@@ -1,0 +1,42 @@
+{
+  "name": "cs-motion-studio",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --import tsx --test src/engine/engine.test.ts src/array2d/model.test.ts tests/mcp.test.ts",
+    "test:browser": "playwright test",
+    "mcp": "node --import tsx mcp/server.ts",
+    "scene": "node --import tsx scripts/scene.ts",
+    "gen": "node --import tsx scripts/scene.ts gen"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource/dm-mono": "^5.3.0",
+    "@fontsource/roboto-condensed": "^5.3.0",
+    "@modelcontextprotocol/server": "^2.0.0",
+    "d3-ease": "^3.0.1",
+    "d3-interpolate": "^3.0.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "three": "^0.186.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.0.0",
+    "@playwright/test": "^1.63.0",
+    "@types/d3-ease": "^3.0.2",
+    "@types/d3-interpolate": "^3.0.4",
+    "@types/node": "^26.6.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
+  }
+}

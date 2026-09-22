@@ -1,0 +1,34 @@
+{
+  "$schema": "./scene.schema.json",
+  "version": 1,
+  "title": "Arrays are a row of lockers",
+  "description": "Numbered lockers stand for indices; what is inside stands for the values. Opening a known locker needs no search.",
+  "stage": { "floorY": -1.24, "lighting": "studio" },
+  "camera": { "position": [-5.2, 1.4, 7.4], "lookAt": [0.4, 0.1, 0], "fov": 36 },
+  "objects": [
+    { "id": "L0", "type": "locker", "number": "0", "contents": "18", "position": [-2, 0, 0] },
+    { "id": "L1", "type": "locker", "number": "1", "contents": "7", "position": [-1, 0, 0] },
+    { "id": "L2", "type": "locker", "number": "2", "contents": "42", "position": [0, 0, 0] },
+    { "id": "L3", "type": "locker", "number": "3", "contents": "11", "position": [1, 0, 0] },
+    { "id": "L4", "type": "locker", "number": "4", "contents": "26", "position": [2, 0, 0] },
+    { "id": "ask", "type": "text", "text": "open locker 2", "size": 0.34, "color": "#f0a58a", "position": [0, 1.75, 0.4], "billboard": true }
+  ],
+  "timeline": [
+    { "do": "caption", "text": "Picture an array as a row of identical lockers.", "duration": 3 },
+    { "do": "appear", "target": ["L0", "L1", "L2", "L3", "L4"], "style": "rise", "stagger": 0.12 },
+    { "do": "camera", "position": [0, 0.6, 8.2], "lookAt": [0, 0, 0], "duration": 1.8, "at": "<+0.4" },
+    { "do": "caption", "text": "The number on each door is its index. Counting starts at 0.", "duration": 2.8 },
+    { "do": "pulse", "target": ["L0", "L1", "L2", "L3", "L4"], "stagger": 0.15, "amount": 0.06 },
+    { "do": "appear", "target": "ask", "style": "fade", "at": ">+0.3" },
+    { "do": "caption", "text": "Knowing the index, we walk straight to locker 2 and open it.", "duration": 3.2 },
+    { "do": "highlight", "target": "L2", "color": "#8a4a36", "glow": 0.15 },
+    { "do": "open", "target": "L2", "duration": 1 },
+    { "do": "camera", "position": [0.6, 0.2, 5.2], "lookAt": [0, -0.4, 0], "duration": 1.4, "at": "<" },
+    { "do": "wait", "duration": 1.2 },
+    { "do": "caption", "text": "The value inside is 42. We never touched lockers 0 or 1.", "duration": 2.8 },
+    { "do": "close", "target": "L2", "at": ">+1.6" },
+    { "do": "unhighlight", "target": "L2", "at": "<" },
+    { "do": "disappear", "target": "ask", "at": "<" },
+    { "do": "camera", "position": [0, 0.6, 8.2], "lookAt": [0, 0, 0], "duration": 1.2, "at": "<" }
+  ]
+}

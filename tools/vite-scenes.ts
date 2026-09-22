@@ -1,0 +1,89 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import type { Plugin, ViteDevServer } from 'vite';
+import { sceneReference, validateScene } from '../src/engine/index.ts';
+import { NAME_PATTERN, ROOT, SCENES_DIR, formatScene, listScenes, readSceneText, withSchema, writeSceneText } from './scene-store.ts';
+
+export const APP_ID = 'cs-motion-studio';
+
+function body(req: IncomingMessage): Promise<string> {
+  return new Promise((resolve, reject) => {
+    let data = '';
+    req.on('data', chunk => { data += chunk; if (data.length > 5_000_000) reject(new Error('Body too large')); });
+    req.on('end', () => resolve(data));
+    req.on('error', reject);
+  });
+}
+
+function send(res: ServerResponse, status: number, payload: unknown, type = 'application/json') {
+  res.statusCode = status;
+  res.setHeader('Content-Type', type);
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(typeof payload === 'string' ? payload : JSON.stringify(payload));
+}
+
+/**
+ * Scene files in scenes/ are the shared source of truth: the studio edits them through
+ * this API, Claude edits them through MCP or the file system, and every change is pushed
+ * to open studios over Vite's websocket.
+ */
+export function scenesApi(): Plugin {
+  return {
+    name: 'cs-motion-scenes',
+    configureServer(server: ViteDevServer) {
+      const ownWrites = new Map<string, string>();
+      const notify = (file: string, removed = false) => {
+        if (path.dirname(file) !== SCENES_DIR || !file.endsWith('.json') || file.endsWith('scene.schema.json')) return;
+        const name = path.basename(file, '.json');
+        if (!NAME_PATTERN.test(name)) return;
+        if (!removed) {
+          try {
+            const text = readFileSync(file, 'utf8');
+            if (ownWrites.get(name) === text) return;
+          } catch { return; }
+        }
+        server.ws.send('cs-motion:scene-changed', { name, removed });
+      };
+      server.watcher.add(SCENES_DIR);
+      server.watcher.on('change', f => notify(f));
+      server.watcher.on('add', f => notify(f));
+      server.watcher.on('unlink', f => notify(f, true));
+
+      server.middlewares.use(async (req, res, next) => {
+        const url = new URL(req.url ?? '/', 'http://localhost');
+        if (!url.pathname.startsWith('/api/')) return next();
+        try {
+          if (url.pathname === '/api/health') return send(res, 200, { app: APP_ID, root: ROOT });
+          if (url.pathname === '/api/reference') return send(res, 200, sceneReference(), 'text/markdown; charset=utf-8');
+          if (url.pathname === '/api/open' && req.method === 'POST') {
+            const { name } = JSON.parse(await body(req));
+            server.ws.send('cs-motion:open', { name });
+            return send(res, 200, { ok: true });
+          }
+          if (url.pathname === '/api/scenes' && req.method === 'GET') return send(res, 200, await listScenes());
+          const match = /^\/api\/scenes\/([^/]+)$/.exec(url.pathname);
+          if (match) {
+            const name = decodeURIComponent(match[1]);
+            if (!NAME_PATTERN.test(name)) return send(res, 400, { error: 'Invalid scene name' });
+            if (req.method === 'GET') return send(res, 200, await readSceneText(name));
+            if (req.method === 'PUT') {
+              const doc = JSON.parse(await body(req));
+              const validation = validateScene(doc);
+              if (!validation.ok) return send(res, 422, validation);
+              const text = formatScene(withSchema(doc));
+              ownWrites.set(name, text);
+              await writeSceneText(name, text);
+              server.ws.send('cs-motion:scene-list', {});
+              return send(res, 200, { ok: true, warnings: validation.warnings });
+            }
+          }
+          send(res, 404, { error: 'Not found' });
+        } catch (e) {
+          const err = e as NodeJS.ErrnoException;
+          send(res, err.code === 'ENOENT' ? 404 : 500, { error: err.message });
+        }
+      });
+    },
+  };
+}

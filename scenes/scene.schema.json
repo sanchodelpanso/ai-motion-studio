@@ -1,0 +1,3097 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CS Motion scene",
+  "type": "object",
+  "required": [
+    "version",
+    "title",
+    "objects",
+    "timeline"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "duration": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "floor": {
+          "type": "boolean"
+        },
+        "floorY": {
+          "type": "number"
+        },
+        "lighting": {
+          "enum": [
+            "studio",
+            "soft",
+            "dramatic"
+          ]
+        },
+        "aspect": {
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:3"
+          ]
+        }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Camera location. Default: [0,1.5,12]."
+        },
+        "lookAt": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Point the camera looks at. Default: [0,0,0]."
+        },
+        "fov": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 120,
+          "description": "Vertical field of view in degrees. Default: 32."
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "block",
+              "locker",
+              "frame",
+              "text",
+              "arrow",
+              "bracket",
+              "pointer",
+              "node",
+              "shape",
+              "group"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "block"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_block"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "locker"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_locker"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "frame"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_frame"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "text"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_text"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "arrow"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_arrow"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "bracket"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_bracket"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "pointer"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_pointer"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "node"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_node"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "shape"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_shape"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "group"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_group"
+            }
+          }
+        ]
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "do"
+        ],
+        "properties": {
+          "do": {
+            "enum": [
+              "to",
+              "by",
+              "set",
+              "move",
+              "swap",
+              "appear",
+              "disappear",
+              "highlight",
+              "unhighlight",
+              "pulse",
+              "shake",
+              "flip",
+              "open",
+              "close",
+              "draw",
+              "camera",
+              "orbit",
+              "caption",
+              "wait",
+              "label"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "to"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_to"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "by"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_by"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "set"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_set"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "move"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_move"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "swap"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_swap"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "appear"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_appear"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "disappear"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_disappear"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "highlight"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_highlight"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "unhighlight"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_unhighlight"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "pulse"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_pulse"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "shake"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_shake"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "flip"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_flip"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "open"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_open"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "close"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_close"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "draw"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_draw"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "camera"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_camera"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "orbit"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_orbit"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "caption"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_caption"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "wait"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_wait"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "label"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_label"
+            }
+          }
+        ]
+      }
+    },
+    "meta": {
+      "type": "object"
+    }
+  },
+  "definitions": {
+    "object_block": {
+      "description": "Rounded cube with text on its front face: a memory cell, array slot, stack plate, queue item.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "block"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Width, height, depth. Default: [1,1,1]."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Body color. Default: \"#ebe7dc\"."
+        },
+        "text": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Text printed on the front face, e.g. a value. Default: \"\"."
+        },
+        "textColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Front-face text color. Default: \"#262a31\"."
+        },
+        "textSize": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1,
+          "description": "Text height as a fraction of the block height. Default: 0.5."
+        },
+        "font": {
+          "enum": [
+            "sans",
+            "mono",
+            "condensed"
+          ],
+          "description": "Typeface for all block text. condensed = tall numerals like stencilled locker numbers. Default: \"sans\"."
+        },
+        "label": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Small text floating above the block, e.g. an index. Default: \"\"."
+        },
+        "sublabel": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Small text below the block, e.g. a memory address. Default: \"\"."
+        },
+        "labelColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Color of label and sublabel. Default: \"#9aa3b0\"."
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5,
+          "description": "Corner rounding, in world units. Default: 0.08."
+        },
+        "glow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_locker": {
+      "description": "Metal locker with a hinged door, number plate, handle and vents. `open` swings the door; `contents` shows an item inside.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "locker"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Width, height, depth. Default: [0.9,2.2,0.8]."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Paint color. Default: \"#3a3f47\"."
+        },
+        "number": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Number printed on the door, e.g. \"01\". Default: \"\"."
+        },
+        "numberColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Door number color. Default: \"#e4e4e4\"."
+        },
+        "open": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Door swing, 0 = closed, 1 = fully open. Default: 0."
+        },
+        "contents": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Text on an item stored inside (visible when open). Empty = empty locker. Default: \"\"."
+        },
+        "contentsColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Color of the stored item. Default: \"#ebe7dc\"."
+        },
+        "glow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_frame": {
+      "description": "Flat rounded outline with a label set into the top edge, like a \"MEMORY BLOCK\" border. Lies in the XY plane.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "frame"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Width and height. Default: [6,2]."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Line and label color. Default: \"#d9d4c7\"."
+        },
+        "label": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Label in the top-left gap of the outline. Default: \"\"."
+        },
+        "labelSize": {
+          "type": "number",
+          "minimum": 0.05,
+          "description": "Label text height. Default: 0.3."
+        },
+        "thickness": {
+          "type": "number",
+          "minimum": 0.005,
+          "description": "Line radius. Default: 0.03."
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Corner radius. Default: 0.15."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_text": {
+      "description": "Free-standing text: headings, annotations, index or address labels.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "text"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "text": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Content. Use \\n for new lines. Default: \"Text\"."
+        },
+        "size": {
+          "type": "number",
+          "minimum": 0.02,
+          "description": "Font size (em height) in world units. Default: 0.4."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Text color. Default: \"#f2efe8\"."
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 100,
+          "maximum": 900,
+          "description": "Font weight 300-900. Default: 700."
+        },
+        "font": {
+          "enum": [
+            "sans",
+            "mono",
+            "condensed"
+          ],
+          "description": "Typeface. Default: \"sans\"."
+        },
+        "align": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "description": "Horizontal anchor at `position`. Default: \"center\"."
+        },
+        "billboard": {
+          "type": "boolean",
+          "description": "Always face the camera. Default: false."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_arrow": {
+      "description": "Tube arrow between two anchors. An anchor is a point [x,y,z], an object id, or {\"id\",\"offset\"}. Endpoints follow moving objects. Lives in world space.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "arrow"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "from": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "description": "Start anchor. Default: [-1,0,0]."
+        },
+        "to": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "description": "End anchor (arrowhead). Animate `to` to re-point it. Default: [1,0,0]."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Color. Default: \"#e8603c\"."
+        },
+        "thickness": {
+          "type": "number",
+          "minimum": 0.005,
+          "description": "Shaft radius. Default: 0.035."
+        },
+        "bend": {
+          "type": "number",
+          "description": "Arc height of the curve (0 = straight, 1 = hops over neighbors). Default: 0."
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Pull both ends back by this distance, e.g. 0.6 to stop at a block surface. Default: 0."
+        },
+        "headSize": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Arrowhead length. Default: 0.16."
+        },
+        "progress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "How much is drawn, 0-1. `draw` animates it. Default: 1."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_bracket": {
+      "description": "Curly brace spanning `width`, with a label at its tip. Groups a range, e.g. \"elements that must shift\".",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "bracket"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.2,
+          "description": "Span along x. Default: 4."
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.05,
+          "description": "Brace depth. Default: 0.4."
+        },
+        "direction": {
+          "enum": [
+            "up",
+            "down"
+          ],
+          "description": "Which way the tip and label point. Default: \"up\"."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Line color. Default: \"#e8603c\"."
+        },
+        "thickness": {
+          "type": "number",
+          "minimum": 0.005,
+          "description": "Line radius. Default: 0.035."
+        },
+        "label": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Text at the tip. Default: \"\"."
+        },
+        "labelSize": {
+          "type": "number",
+          "minimum": 0.05,
+          "description": "Label height. Default: 0.4."
+        },
+        "labelColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Label color. Default: \"#e8603c\"."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_pointer": {
+      "description": "Downward cone marker with a label above it: an index variable (i, lo, mid, head, top). Tip sits at `position`.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "pointer"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "text": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Label, e.g. \"i\" or \"head\". Default: \"\"."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Cone color. Default: \"#e8603c\"."
+        },
+        "textColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Label color. Default: \"#f2efe8\"."
+        },
+        "size": {
+          "type": "number",
+          "minimum": 0.05,
+          "description": "Cone height. Default: 0.3."
+        },
+        "glow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_node": {
+      "description": "Sphere with a camera-facing label: tree, graph and linked-list nodes.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "node"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.05,
+          "description": "Sphere radius. Default: 0.5."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Color. Default: \"#ebe7dc\"."
+        },
+        "text": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Label. Default: \"\"."
+        },
+        "textColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Label color. Default: \"#262a31\"."
+        },
+        "glow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_shape": {
+      "description": "Plain geometry for props and backdrops.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "shape"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "shape": {
+          "enum": [
+            "box",
+            "sphere",
+            "cylinder",
+            "cone",
+            "torus",
+            "plane"
+          ],
+          "description": "Geometry. Default: \"box\"."
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Bounding size [x, y, z]. Default: [1,1,1]."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Color. Default: \"#8a93a3\"."
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Surface roughness 0-1. Default: 0.6."
+        },
+        "metalness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Metalness 0-1. Default: 0."
+        },
+        "glow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_group": {
+      "description": "Invisible container. Set `parent` on children to move, fade or scale them together.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "group"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        }
+      },
+      "additionalProperties": false
+    },
+    "step_to": {
+      "description": "Animate properties to absolute values.",
+      "properties": {
+        "do": {
+          "const": "to"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "props": {
+          "type": "object",
+          "description": "Property values to reach, e.g. {\"position\":[1,0,0],\"color\":\"#e8603c\"}."
+        },
+        "arc": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Bulge a position change into a hop: number = height, or [x,y,z] offset at the midpoint."
+        }
+      },
+      "required": [
+        "do",
+        "props"
+      ],
+      "additionalProperties": false
+    },
+    "step_by": {
+      "description": "Animate properties relative to their current values (adds; scale multiplies).",
+      "properties": {
+        "do": {
+          "const": "by"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "props": {
+          "type": "object",
+          "description": "Deltas, e.g. {\"position\":[1.1,0,0]}."
+        },
+        "arc": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Hop height or midpoint offset for position."
+        }
+      },
+      "required": [
+        "do",
+        "props"
+      ],
+      "additionalProperties": false
+    },
+    "step_set": {
+      "description": "Change properties instantly (duration is always 0).",
+      "properties": {
+        "do": {
+          "const": "set"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "props": {
+          "type": "object",
+          "description": "Property values."
+        }
+      },
+      "required": [
+        "do",
+        "props"
+      ],
+      "additionalProperties": false
+    },
+    "step_move": {
+      "description": "Move to a point, to another object's current position, or by an offset.",
+      "properties": {
+        "do": {
+          "const": "move"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "to": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Destination [x,y,z] or an object id (its position when the step starts)."
+        },
+        "by": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Offset instead of `to`."
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Added to the destination when `to` is an object id."
+        },
+        "arc": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Hop height or midpoint offset."
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "additionalProperties": false
+    },
+    "step_swap": {
+      "description": "Two targets exchange positions; the first hops over, the second slides in front.",
+      "properties": {
+        "do": {
+          "const": "swap"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "arc": {
+          "type": "number",
+          "description": "Hop height."
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "additionalProperties": false
+    },
+    "step_appear": {
+      "description": "Reveal the targets. An object whose first step is `appear` starts hidden automatically.",
+      "properties": {
+        "do": {
+          "const": "appear"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "style": {
+          "enum": [
+            "pop",
+            "fade",
+            "rise",
+            "drop"
+          ],
+          "description": "pop = grow from nothing, fade, rise = fade in moving up, drop = fall in from above with a bounce."
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "additionalProperties": false
+    },
+    "step_disappear": {
+      "description": "Hide the targets. Other properties are restored once hidden, so a later `appear` works.",
+      "properties": {
+        "do": {
+          "const": "disappear"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "style": {
+          "enum": [
+            "fade",
+            "shrink",
+            "sink"
+          ],
+          "description": "fade, shrink, or sink."
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "additionalProperties": false
+    },
+    "step_highlight": {
+      "description": "Tint the targets (color + glow). Stays until `unhighlight`, unless `hold` is set.",
+      "properties": {
+        "do": {
+          "const": "highlight"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Highlight color."
+        },
+        "glow": {
+          "type": "number",
+          "description": "Glow 0-1."
+        },
+        "hold": {
+          "type": "number",
+          "description": "If set, return to the previous look after this many seconds."
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "additionalProperties": false
+    },
+    "step_unhighlight": {
+      "description": "Return color and glow to the object's defined values.",
+      "properties": {
+        "do": {
+          "const": "unhighlight"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "additionalProperties": false
+    },
+    "step_pulse": {
+      "description": "Briefly grow and settle back to draw attention.",
+      "properties": {
+        "do": {
+          "const": "pulse"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Extra scale at the peak."
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "additionalProperties": false
+    },
+    "step_shake": {
+      "description": "Horizontal shake, e.g. for an invalid index.",
+      "properties": {
+        "do": {
+          "const": "shake"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Amplitude in world units."
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "additionalProperties": false
+    },
+    "step_flip": {
+      "description": "Full flip around the x axis; `text` changes at the halfway point (a write).",
+      "properties": {
+        "do": {
+          "const": "flip"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "text": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "New text shown after the flip."
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "additionalProperties": false
+    },
+    "step_open": {
+      "description": "Swing locker doors open.",
+      "properties": {
+        "do": {
+          "const": "open"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "additionalProperties": false
+    },
+    "step_close": {
+      "description": "Swing locker doors closed.",
+      "properties": {
+        "do": {
+          "const": "close"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "additionalProperties": false
+    },
+    "step_draw": {
+      "description": "Draw arrows from start to end. An arrow whose first step is `draw` starts undrawn.",
+      "properties": {
+        "do": {
+          "const": "draw"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "additionalProperties": false
+    },
+    "step_camera": {
+      "description": "Move the camera. Give any of position, lookAt, fov.",
+      "properties": {
+        "do": {
+          "const": "camera"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "New camera position."
+        },
+        "lookAt": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "New look-at point."
+        },
+        "fov": {
+          "type": "number",
+          "description": "New field of view."
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "additionalProperties": false
+    },
+    "step_orbit": {
+      "description": "Circle the camera around its lookAt point.",
+      "properties": {
+        "do": {
+          "const": "orbit"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "degrees": {
+          "type": "number",
+          "description": "Angle around the vertical axis; positive = counter-clockwise from above."
+        }
+      },
+      "required": [
+        "do",
+        "degrees"
+      ],
+      "additionalProperties": false
+    },
+    "step_caption": {
+      "description": "On-screen text over the scene. Marker step: the next step starts with it. A newer caption at the same position replaces it.",
+      "properties": {
+        "do": {
+          "const": "caption"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "text": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Caption text."
+        },
+        "style": {
+          "enum": [
+            "caption",
+            "title"
+          ],
+          "description": "caption = subtitle bar, title = large heading."
+        },
+        "position": {
+          "enum": [
+            "bottom",
+            "top",
+            "center"
+          ],
+          "description": "Screen placement."
+        }
+      },
+      "required": [
+        "do",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "step_wait": {
+      "description": "Hold for `duration` seconds before the next sequential step.",
+      "properties": {
+        "do": {
+          "const": "wait"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "do"
+      ],
+      "additionalProperties": false
+    },
+    "step_label": {
+      "description": "Name this moment so later steps can use it in `at`, e.g. \"at\": \"shift+0.5\". Marker step.",
+      "properties": {
+        "do": {
+          "const": "label"
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Label name."
+        }
+      },
+      "required": [
+        "do",
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "./scene.schema.json",
+  "version": 1,
+  "title": "Linked list: insert by re-pointing",
+  "description": "Nodes can live anywhere in memory. Inserting 7 after 5 takes two pointer changes and moves nothing.",
+  "stage": { "floor": false },
+  "camera": { "position": [0.8, 2.2, 15], "lookAt": [0.8, -0.2, 0], "fov": 34 },
+  "objects": [
+    { "id": "head", "type": "pointer", "text": "head", "color": "#5b9bd5", "position": [-4.5, 1.25, 0] },
+    { "id": "n0", "type": "block", "text": "12", "position": [-4.5, 0.6, 0] },
+    { "id": "n1", "type": "block", "text": "5", "position": [-1.5, 0.6, 0] },
+    { "id": "n2", "type": "block", "text": "9", "position": [1.5, 0.6, 0] },
+    { "id": "n3", "type": "block", "text": "3", "position": [4.5, 0.6, 0] },
+    { "id": "null", "type": "text", "text": "null", "size": 0.36, "color": "#9aa3b0", "font": "mono", "position": [6.7, 0.6, 0] },
+    { "id": "a01", "type": "arrow", "from": "n0", "to": "n1", "gap": 0.62, "color": "#d9d4c7" },
+    { "id": "a12", "type": "arrow", "from": "n1", "to": "n2", "gap": 0.62, "color": "#d9d4c7" },
+    { "id": "a23", "type": "arrow", "from": "n3", "to": "null", "gap": 0.62, "color": "#d9d4c7" },
+    { "id": "a2", "type": "arrow", "from": "n2", "to": "n3", "gap": 0.62, "color": "#d9d4c7" },
+    { "id": "nx", "type": "block", "text": "7", "color": "#e8603c", "textColor": "#fff4ee", "position": [0, -1.8, 0] },
+    { "id": "ax", "type": "arrow", "from": "nx", "to": "n2", "gap": 0.62, "color": "#e8603c" }
+  ],
+  "timeline": [
+    { "do": "caption", "text": "A linked list: each node holds a value and an arrow to the next node.", "duration": 3.4 },
+    { "do": "appear", "target": ["n0", "n1", "n2", "n3"], "stagger": 0.1 },
+    { "do": "appear", "target": ["head", "null"], "style": "fade", "at": "<+0.3" },
+    { "do": "draw", "target": ["a01", "a12", "a2", "a23"], "stagger": 0.15 },
+    { "do": "wait", "duration": 0.8 },
+    { "do": "caption", "text": "Insert 7 after 5. A new node can live anywhere in memory.", "duration": 3 },
+    { "do": "appear", "target": "nx", "style": "drop" },
+    { "do": "wait", "duration": 0.5 },
+    { "do": "caption", "text": "First, point the new node at 9, so the rest of the list stays reachable.", "duration": 3.2 },
+    { "do": "draw", "target": "ax", "duration": 0.8 },
+    { "do": "wait", "duration": 0.8 },
+    { "do": "caption", "text": "Then re-point 5's arrow to the new node.", "duration": 2.8 },
+    { "do": "to", "target": "a12", "props": { "to": "nx", "color": "#e8603c" }, "duration": 0.9 },
+    { "do": "wait", "duration": 0.8 },
+    { "do": "caption", "text": "Two pointer changes. No node had to move.", "duration": 3 },
+    { "do": "highlight", "target": "nx", "color": "#5fb38a", "glow": 0.15 },
+    { "do": "pulse", "target": ["n0", "n1", "nx", "n2", "n3"], "stagger": 0.12, "amount": 0.08 }
+  ]
+}

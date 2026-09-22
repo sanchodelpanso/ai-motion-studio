@@ -1,0 +1,156 @@
+import { ASPECTS, CAMERA_PROPS, COMMON_PROPS, EASES, PALETTE, PRIMITIVES, STAGE_DEFAULTS, STEP_COMMON, TRANSFORM_PROPS, VERBS, type ParamSpec, type PropSpec } from './registry.ts';
+
+const fmt = (v: unknown) => v === '' ? '""' : JSON.stringify(v);
+const kindLabel = (s: PropSpec) => s.kind === 'enum' ? s.options!.map(o => `"${o}"`).join(' \\| ') : s.kind;
+const propRow = (name: string, s: PropSpec) => `| \`${name}\` | ${kindLabel(s)} | ${fmt(s.default)} | ${s.doc}${s.interp === 'step' ? ' *(switches instantly)*' : ''} |`;
+const paramRow = (name: string, s: ParamSpec) => `| \`${name}\` | ${s.kind === 'enum' ? s.options!.map(o => `"${o}"`).join(' \\| ') : s.kind} | ${s.required ? 'required' : s.default !== undefined ? fmt(s.default) : ''} | ${s.doc} |`;
+
+/** Markdown reference for the scene format. Served by the MCP server and copied into the Claude skill. */
+export function sceneReference(): string {
+  const out: string[] = [];
+  out.push('# Scene format reference', '', '_Generated from `src/engine/registry.ts`; do not edit by hand._', '');
+  out.push('## Document', '', '```json', JSON.stringify({
+    $schema: './scene.schema.json', version: 1, title: 'Array insertion', description: 'optional',
+    stage: { background: STAGE_DEFAULTS.background, floor: true, floorY: STAGE_DEFAULTS.floorY, lighting: 'studio', aspect: '16:9' },
+    camera: { position: CAMERA_PROPS.position.default, lookAt: CAMERA_PROPS.lookAt.default, fov: CAMERA_PROPS.fov.default },
+    objects: ['…'], timeline: ['…'], meta: { reference: 'refs/example.png' },
+  }, null, 2), '```', '');
+  out.push(`- \`duration\` (optional): total seconds. Default = end of the last step + 1s hold.`,
+    `- \`stage.lighting\`: "studio" (soft key light + reflections), "soft" (flat, low contrast), "dramatic" (hard key, deep shadows).`,
+    `- \`stage.aspect\`: ${Object.entries(ASPECTS).map(([k, [w, h]]) => `"${k}" (${w}×${h})`).join(', ')}.`,
+    `- \`stage.floor\`: shadow-catching floor at \`floorY\`. Put objects' bottoms at or above it (a unit block at y=0 has its bottom at -0.5).`,
+    `- \`meta.reference\`: optional image path (relative to scenes/) shown as an overlay in the studio for matching a reference.`, '');
+
+  out.push('## Objects', '', 'Every object: `id` (unique, letters/digits/_/-), `type`, optional `parent` (id of a group or any object; transforms become relative).', '');
+  out.push('Transform properties (all types except `arrow`):', '', '| prop | kind | default | notes |', '|---|---|---|---|');
+  for (const [k, s] of Object.entries(TRANSFORM_PROPS)) out.push(propRow(k, s));
+  out.push('', 'Properties on every type:', '', '| prop | kind | default | notes |', '|---|---|---|---|');
+  for (const [k, s] of Object.entries(COMMON_PROPS)) out.push(propRow(k, s));
+  for (const [type, spec] of Object.entries(PRIMITIVES)) {
+    out.push('', `### \`${type}\``, '', spec.doc, '');
+    if (!Object.keys(spec.props).length) { out.push('No extra properties.'); continue; }
+    out.push('| prop | kind | default | notes |', '|---|---|---|---|');
+    for (const [k, s] of Object.entries(spec.props)) out.push(propRow(k, s));
+  }
+  out.push('', 'The camera is not an object, but `to`/`by`/`set` steps can target `"camera"` with props `position`, `lookAt`, `fov`.', '');
+
+  out.push('## Timeline', '', 'The timeline is an ordered list of steps: `{ "do": "<verb>", "target": "id" | ["id", …], …params }`.', '');
+  out.push('Parameters on every step:', '', '| param | kind | default | notes |', '|---|---|---|---|');
+  for (const [k, s] of Object.entries(STEP_COMMON)) out.push(paramRow(k, s));
+  out.push('', '### Timing', '',
+    '- Steps run **one after another** by default: a step with no `at` starts when the previous step ends.',
+    '- `"at": "<"` runs a step **together with** the previous one; `"<+0.1"` starts 0.1s after it started.',
+    '- `"at": ">+0.4"` leaves a 0.4s pause after the previous step. `"+=0.5"` = 0.5s after everything so far.',
+    '- `"at": 3.2` is an absolute time; `"at": "shift+0.5"` is relative to a `label` step named "shift".',
+    '- `caption` and `label` are markers that take no time: the next step starts with the marker (or when the previous step ends, if that is later). Give a caption a delay (`"at": ">+0.5"`) and the following steps start with it.',
+    '- A newer caption at the same screen position replaces the older one, so captions can be written back to back.',
+    '- `stagger` spreads one step over several targets; a step\'s total length is `duration + stagger × (targets − 1)`.',
+    '- A new animation on a property interrupts an older one still running; every step starts from the value the property has at that moment.',
+    '- `set` and text changes are instant. Colors, numbers and vectors interpolate.', '');
+  out.push('### Verbs', '');
+  for (const [verb, spec] of Object.entries(VERBS)) {
+    const target = spec.target === 'required' ? 'target: required' : spec.target === 'two' ? 'target: exactly two ids' : 'no target';
+    out.push(`#### \`${verb}\` — ${spec.doc}`, '', `Default duration ${spec.duration}s, ease ${spec.ease}, ${target}.`);
+    if (Object.keys(spec.params).length) {
+      out.push('', '| param | kind | default | notes |', '|---|---|---|---|');
+      for (const [k, s] of Object.entries(spec.params)) out.push(paramRow(k, s));
+    }
+    out.push('');
+  }
+  out.push('## Eases', '', EASES.map(e => `\`${e}\``).join(', '), '');
+  out.push('## Default palette', '', '| role | hex |', '|---|---|', ...Object.entries(PALETTE).map(([k, v]) => `| ${k} | \`${v}\` |`), '');
+  return out.join('\n');
+}
+
+const vec = (n: number) => ({ type: 'array', items: { type: 'number' }, minItems: n, maxItems: n });
+
+function propSchema(s: PropSpec): Record<string, unknown> {
+  const description = `${s.doc} Default: ${fmt(s.default)}.`;
+  switch (s.kind) {
+    case 'vec3': return { ...vec(3), description };
+    case 'vec2': return { ...vec(2), description };
+    case 'scale': return { oneOf: [{ type: 'number' }, vec(3)], description };
+    case 'number': return { type: 'number', ...(s.min !== undefined && { minimum: s.min }), ...(s.max !== undefined && { maximum: s.max }), description };
+    case 'color': return { type: 'string', pattern: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$', description };
+    case 'string': return { type: ['string', 'number'], description };
+    case 'boolean': return { type: 'boolean', description };
+    case 'enum': return { enum: s.options, description };
+    case 'anchor': return { oneOf: [vec(3), { type: 'string' }, { type: 'object', required: ['id'], properties: { id: { type: 'string' }, offset: vec(3) }, additionalProperties: false }], description };
+  }
+}
+
+function paramSchema(s: ParamSpec): Record<string, unknown> {
+  const description = s.doc;
+  switch (s.kind) {
+    case 'props': return { type: 'object', description };
+    case 'number': return { type: 'number', description };
+    case 'string': return { type: ['string', 'number'], description };
+    case 'color': return { type: 'string', pattern: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$', description };
+    case 'vec3': return { ...vec(3), description };
+    case 'vec3|id': return { oneOf: [vec(3), { type: 'string' }], description };
+    case 'number|vec3': return { oneOf: [{ type: 'number' }, vec(3)], description };
+    case 'enum': return { enum: s.options, description };
+  }
+}
+
+/** JSON Schema (draft-07) for scene files, for editor validation and autocompletion. */
+export function sceneJsonSchema(): Record<string, unknown> {
+  const definitions: Record<string, unknown> = {};
+  const objectBranches = Object.entries(PRIMITIVES).map(([type, spec]) => {
+    const props = { ...(spec.transform ? TRANSFORM_PROPS : {}), ...COMMON_PROPS, ...spec.props };
+    definitions[`object_${type}`] = {
+      description: spec.doc,
+      properties: {
+        id: { type: 'string', pattern: '^[A-Za-z_][\\w-]*$' }, type: { const: type }, parent: { type: 'string' },
+        ...Object.fromEntries(Object.entries(props).map(([k, s]) => [k, propSchema(s)])),
+      },
+      additionalProperties: false,
+    };
+    return { if: { properties: { type: { const: type } } }, then: { $ref: `#/definitions/object_${type}` } };
+  });
+  const stepBranches = Object.entries(VERBS).map(([verb, spec]) => {
+    definitions[`step_${verb}`] = {
+      description: spec.doc,
+      properties: {
+        do: { const: verb },
+        at: { type: ['number', 'string'], description: STEP_COMMON.at.doc },
+        duration: { type: 'number', minimum: 0, description: STEP_COMMON.duration.doc },
+        ease: { enum: EASES },
+        target: { oneOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }] },
+        stagger: { type: 'number', minimum: 0, description: STEP_COMMON.stagger.doc },
+        staggerFrom: { enum: STEP_COMMON.staggerFrom.options },
+        note: { type: 'string' },
+        ...Object.fromEntries(Object.entries(spec.params).map(([k, s]) => [k, paramSchema(s)])),
+      },
+      required: ['do', ...Object.entries(spec.params).filter(([, s]) => s.required).map(([k]) => k)],
+      additionalProperties: false,
+    };
+    return { if: { properties: { do: { const: verb } } }, then: { $ref: `#/definitions/step_${verb}` } };
+  });
+  return {
+    $schema: 'http://json-schema.org/draft-07/schema#',
+    title: 'CS Motion scene',
+    type: 'object',
+    required: ['version', 'title', 'objects', 'timeline'],
+    additionalProperties: false,
+    properties: {
+      $schema: { type: 'string' },
+      version: { const: 1 },
+      title: { type: 'string', minLength: 1 },
+      description: { type: 'string' },
+      duration: { type: 'number', exclusiveMinimum: 0 },
+      stage: {
+        type: 'object', additionalProperties: false, properties: {
+          background: { type: 'string', pattern: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$' },
+          floor: { type: 'boolean' }, floorY: { type: 'number' },
+          lighting: { enum: ['studio', 'soft', 'dramatic'] }, aspect: { enum: Object.keys(ASPECTS) },
+        },
+      },
+      camera: { type: 'object', additionalProperties: false, properties: Object.fromEntries(Object.entries(CAMERA_PROPS).map(([k, s]) => [k, propSchema(s)])) },
+      objects: { type: 'array', items: { type: 'object', required: ['id', 'type'], properties: { type: { enum: Object.keys(PRIMITIVES) } }, allOf: objectBranches } },
+      timeline: { type: 'array', items: { type: 'object', required: ['do'], properties: { do: { enum: Object.keys(VERBS) } }, allOf: stepBranches } },
+      meta: { type: 'object' },
+    },
+    definitions,
+  };
+}

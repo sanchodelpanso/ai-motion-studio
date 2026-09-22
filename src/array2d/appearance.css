@@ -1,0 +1,84 @@
+/* Color and art-direction tokens shared by the editor and recordable SVG. */
+:root,[data-theme="light"] {
+  color-scheme:light;
+  --page:#f0f1f5;--surface:#ffffff;--surface-2:#e8ebf1;--surface-hover:#f2f4f8;
+  --ink:#202633;--muted:#626d7e;--line:#d8dde6;--input-line:#aeb7c6;
+  --accent:#b44721;--accent-soft:#fbe6da;--button:#242c39;--button-ink:#fffdf9;
+  --success:#377957;--error:#ae392e;--focus:#c34f25;--radius:14px;
+  --display:'DM Sans Variable',sans-serif;--display-weight:650;--display-tracking:-1.8px;
+  --panel-shadow:0 8px 28px #202c4010;--card-shadow:0 3px 10px #202c4008;
+  --mini-cell:#dfe5ee;--mini-border:#aeb9cb;--mini-ink:#606e85;
+  --stage-bg:#f0f3fa;--stage-ink:#222b3b;--stage-muted:#53627a;
+  --stage-line:#cdd5e2;--stage-cell:#ffffff;--stage-cell-border:#aebdd1;--stage-depth:#d9e0ed;
+  --stage-blue:#215f94;--stage-blue-soft:#dbeaf8;--stage-purple:#694799;--stage-purple-soft:#e9e0f5;
+  --stage-green:#246644;--stage-green-soft:#dfeee4;--stage-amber:#7b5614;--stage-amber-soft:#f4e8c8;
+  --stage-byte:#dce3ee;--stage-byte-active:#bda2df;--stage-locker:#dfe6f1;
+  --stage-locker-active:#f3c6aa;--stage-locker-line:#99abc2;--stage-plate:#fdfdff;
+  --stage-plate-ink:#435676;--stage-ambient:#a5bde7;--stage-shadow:#25344d;
+}
+[data-theme="dark"] {
+  color-scheme:dark;
+  --page:#17191e;--surface:#202329;--surface-2:#2b3039;--surface-hover:#2a2f39;
+  --ink:#f1f3f7;--muted:#acb5c5;--line:#3b414c;--input-line:#626b7b;
+  --accent:#f7a277;--accent-soft:#43332d;--button:#f5a077;--button-ink:#241a15;
+  --success:#91d3aa;--error:#ffa49b;--focus:#ffc29e;
+  --panel-shadow:0 10px 32px #00000025;--card-shadow:0 4px 14px #0000001a;
+  --mini-cell:#3e485a;--mini-border:#64728a;--mini-ink:#a0aec4;
+  --stage-bg:#1d2430;--stage-ink:#f1f4f9;--stage-muted:#b3bfd3;
+  --stage-line:#414e62;--stage-cell:#303d51;--stage-cell-border:#687b98;--stage-depth:#101722;
+  --stage-blue:#9cd6ff;--stage-blue-soft:#243f58;--stage-purple:#d3b5ff;--stage-purple-soft:#41324f;
+  --stage-green:#a1e1ba;--stage-green-soft:#263f35;--stage-amber:#f5d18e;--stage-amber-soft:#493e29;
+  --stage-byte:#546580;--stage-byte-active:#9877bd;--stage-locker:#394960;
+  --stage-locker-active:#70503f;--stage-locker-line:#7489a6;--stage-plate:#202d42;
+  --stage-plate-ink:#dce8fb;--stage-ambient:#3e537b;--stage-shadow:#000000;
+}
+[data-visual-style="bold"] {
+  --page:#eeebf9;--surface:#fffdf6;--surface-2:#e5dbf8;--surface-hover:#f2e8fc;--ink:#292033;
+  --muted:#62556e;--line:#44324f;--input-line:#574362;--accent:#6b3cb1;--accent-soft:#eaddf7;
+  --button:#f1ce62;--button-ink:#292033;--focus:#6b3cb1;--radius:3px;--display-weight:800;--display-tracking:-2px;
+  --panel-shadow:5px 5px 0 #44324f;--card-shadow:2px 2px 0 #44324f;
+  --stage-bg:#f7e8a6;--stage-ink:#302139;--stage-muted:#62536a;--stage-line:#ad9767;
+  --stage-cell:#fffdf6;--stage-cell-border:#44324f;--stage-depth:#44324f;
+  --stage-blue:#3b528e;--stage-blue-soft:#d9e6ff;--stage-purple:#71409b;--stage-purple-soft:#edd7f7;
+  --stage-green:#28603f;--stage-green-soft:#d4edb9;--stage-amber:#6e4d11;--stage-amber-soft:#f5d181;
+  --stage-byte:#e7dbcd;--stage-byte-active:#b992da;--stage-locker:#d8e5c6;
+  --stage-locker-active:#e3c5f3;--stage-locker-line:#665476;--stage-plate:#fff9e9;
+  --stage-plate-ink:#40304a;--stage-ambient:#ecc761;--stage-shadow:#44324f;
+}
+[data-visual-style="bold"][data-theme="dark"] {
+  --page:#242031;--surface:#30293f;--surface-2:#493a5c;--surface-hover:#413351;--ink:#fff9e7;
+  --muted:#d1c4df;--line:#a18ab9;--input-line:#b29bc9;--accent:#e0b4ff;--accent-soft:#493754;
+  --button:#f1ce62;--button-ink:#292033;--focus:#f1ce62;--panel-shadow:5px 5px 0 #0d0a15;--card-shadow:2px 2px 0 #0d0a15;
+  --stage-bg:#30253f;--stage-ink:#fff8df;--stage-muted:#d4c3e0;--stage-line:#796887;
+  --stage-cell:#453650;--stage-cell-border:#d7bfe8;--stage-depth:#110c19;
+  --stage-blue:#b6d3ff;--stage-blue-soft:#354062;--stage-purple:#e0b4ff;--stage-purple-soft:#533961;
+  --stage-green:#c0e8a3;--stage-green-soft:#344833;--stage-amber:#f6d984;--stage-amber-soft:#51472f;
+  --stage-byte:#76677e;--stage-byte-active:#b189cc;--stage-locker:#534367;
+  --stage-locker-active:#745287;--stage-locker-line:#cbb4d9;--stage-plate:#282031;
+  --stage-plate-ink:#f5dfb0;--stage-ambient:#745578;--stage-shadow:#100915;
+}
+[data-visual-style="editorial"] {
+  --page:#f5f1e9;--surface:#fcfaf5;--surface-2:#ebe5da;--surface-hover:#f0eae0;--ink:#342e28;
+  --muted:#756859;--line:#d4c9b9;--input-line:#b1a18d;--accent:#995834;--accent-soft:#f1e3d4;
+  --button:#443c31;--button-ink:#fff9ed;--focus:#995834;--radius:5px;--display:Georgia,'Times New Roman',serif;--display-weight:400;--display-tracking:-1.5px;
+  --panel-shadow:none;--card-shadow:none;--mini-cell:#e5ddd0;--mini-border:#baad97;--mini-ink:#89795f;
+  --stage-bg:#f8f3e9;--stage-ink:#3e3329;--stage-muted:#77634e;--stage-line:#d2c4ae;
+  --stage-cell:#fffdf5;--stage-cell-border:#baa78b;--stage-depth:#e8dfcd;
+  --stage-blue:#45646b;--stage-blue-soft:#e0e9e6;--stage-purple:#7a597d;--stage-purple-soft:#eee3ec;
+  --stage-green:#4f6a43;--stage-green-soft:#e4ead9;--stage-amber:#805f2c;--stage-amber-soft:#f0e5cc;
+  --stage-byte:#e6ddcc;--stage-byte-active:#c8acc7;--stage-locker:#e5ddca;
+  --stage-locker-active:#eac6ad;--stage-locker-line:#bca585;--stage-plate:#fffaf0;
+  --stage-plate-ink:#68543c;--stage-ambient:#e8d6b6;--stage-shadow:#958061;
+}
+[data-visual-style="editorial"][data-theme="dark"] {
+  --page:#211e1b;--surface:#2a2620;--surface-2:#39332b;--surface-hover:#342e27;--ink:#f2eadd;
+  --muted:#c4b59f;--line:#615441;--input-line:#99836a;--accent:#e2ae84;--accent-soft:#49372c;
+  --button:#e6d1b2;--button-ink:#30271c;--focus:#f0c299;--mini-cell:#544734;--mini-border:#958164;--mini-ink:#c6b08f;
+  --stage-bg:#2b251e;--stage-ink:#f3e8d5;--stage-muted:#c8b497;--stage-line:#6f5b43;
+  --stage-cell:#3d3429;--stage-cell-border:#9d886a;--stage-depth:#191510;
+  --stage-blue:#b4d0cf;--stage-blue-soft:#304343;--stage-purple:#d7b8d8;--stage-purple-soft:#49364a;
+  --stage-green:#c2d8ab;--stage-green-soft:#3a4630;--stage-amber:#ecd09d;--stage-amber-soft:#50432b;
+  --stage-byte:#77634b;--stage-byte-active:#a282a0;--stage-locker:#504330;
+  --stage-locker-active:#73543b;--stage-locker-line:#baa07b;--stage-plate:#2d251a;
+  --stage-plate-ink:#eedabc;--stage-ambient:#67533a;--stage-shadow:#15100c;
+}

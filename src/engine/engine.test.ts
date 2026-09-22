@@ -1,0 +1,182 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { compile, formatIssues, sample, sampleBase, validateScene, type SceneDoc, type Step } from './index.ts';
+
+const scene = (objects: SceneDoc['objects'], timeline: Step[], extra: Partial<SceneDoc> = {}): SceneDoc =>
+  ({ version: 1, title: 'Test', objects, timeline, ...extra });
+const at = (doc: SceneDoc, t: number) => sample(compile(doc), t).objects;
+const near = (actual: unknown, expected: number[] | number) => {
+  const a = Array.isArray(actual) ? actual : [actual as number];
+  const e = Array.isArray(expected) ? expected : [expected];
+  a.forEach((v, i) => assert.ok(Math.abs(v - e[i]) < 1e-6, `${JSON.stringify(actual)} ≠ ${JSON.stringify(expected)}`));
+};
+
+test('steps run sequentially by default and "<" runs with the previous step', () => {
+  const c = compile(scene([{ id: 'a', type: 'block' }, { id: 'b', type: 'block', position: [2, 0, 0] }], [
+    { do: 'by', target: 'a', props: { position: [1, 0, 0] }, duration: 1 },
+    { do: 'by', target: 'b', props: { position: [1, 0, 0] }, duration: 1 },
+    { do: 'by', target: 'a', props: { position: [0, 1, 0] }, duration: 1, at: '<' },
+    { do: 'wait', duration: 0.5 },
+    { do: 'label', name: 'end' },
+    { do: 'set', target: 'a', props: { text: 'x' }, at: 'end+0.25' },
+  ]));
+  assert.deepEqual(c.steps.map(s => [s.start, s.end]), [[0, 1], [1, 2], [1, 2], [2, 2.5], [2.5, 2.5], [2.75, 2.75]]);
+  assert.equal(c.duration, 3.75);
+  near(sample(c, 2).objects.a.position, [1, 1, 0]);
+  assert.equal(sample(c, 2.7).objects.a.text, '');
+  assert.equal(sample(c, 2.75).objects.a.text, 'x');
+});
+
+test('each step starts from the value at its start, so seeking backward restores earlier state', () => {
+  const doc = scene([{ id: 'a', type: 'block', color: '#000000' }], [
+    { do: 'to', target: 'a', props: { position: [4, 0, 0] }, duration: 1, ease: 'linear' },
+    { do: 'by', target: 'a', props: { position: [0, 2, 0] }, duration: 1, ease: 'linear' },
+    { do: 'highlight', target: 'a', color: '#ffffff', duration: 1, ease: 'linear' },
+  ]);
+  near(at(doc, 0.5).a.position, [2, 0, 0]);
+  near(at(doc, 1.5).a.position, [4, 1, 0]);
+  assert.equal(at(doc, 2.5).a.color, '#808080');
+  assert.equal(at(doc, 0).a.color, '#000000');
+  near(at(doc, 0.25).a.position, [1, 0, 0]);
+});
+
+test('stagger from the end shifts right-to-left, as an array insertion must', () => {
+  const doc = scene(['c0', 'c1', 'c2'].map((id, i) => ({ id, type: 'block', position: [i, 0, 0] })), [
+    { do: 'by', target: ['c0', 'c1', 'c2'], props: { position: [1, 0, 0] }, duration: 1, stagger: 1, staggerFrom: 'end', ease: 'linear' },
+  ]);
+  const c = compile(doc);
+  assert.equal(c.steps[0].end, 3);
+  near(sample(c, 1).objects.c2.position, [3, 0, 0]);
+  near(sample(c, 1).objects.c1.position, [1, 0, 0]);
+  near(sample(c, 1).objects.c0.position, [0, 0, 0]);
+});
+
+test('an object whose first step is appear starts hidden; disappear restores other props once hidden', () => {
+  const doc = scene([{ id: 'a', type: 'block' }, { id: 'b', type: 'block', position: [3, 0, 0] }], [
+    { do: 'appear', target: 'a', style: 'pop', duration: 1 },
+    { do: 'disappear', target: 'b', style: 'shrink', duration: 1 },
+  ]);
+  const c = compile(doc);
+  assert.equal(sample(c, 0).objects.a.visible, true, 'appear starting at t=0 is visible at t=0');
+  assert.equal(c.base.a.visible, false);
+  near(sample(c, 0).objects.a.scale, [0.001, 0.001, 0.001]);
+  near(sample(c, 1).objects.a.scale, [1, 1, 1]);
+  assert.equal(sample(c, 1.5).objects.b.visible, true);
+  assert.equal(sample(c, 2).objects.b.visible, false);
+  near(sample(c, 2).objects.b.scale, [1, 1, 1]);
+});
+
+test('swap exchanges positions and returns to the ground', () => {
+  const doc = scene([{ id: 'a', type: 'block' }, { id: 'b', type: 'block', position: [2, 0, 0] }], [{ do: 'swap', target: ['a', 'b'], duration: 1 }]);
+  near(at(doc, 1).a.position, [2, 0, 0]);
+  near(at(doc, 1).b.position, [0, 0, 0]);
+  assert.ok((at(doc, 0.5).a.position as number[])[1] > 1, 'first target hops over');
+});
+
+test('highlight with hold returns to the previous look; pulse settles back', () => {
+  const doc = scene([{ id: 'a', type: 'block', color: '#111111' }], [
+    { do: 'highlight', target: 'a', color: '#e8603c', hold: 1, duration: 0.5 },
+    { do: 'pulse', target: 'a', amount: 0.5, duration: 1 },
+  ]);
+  const c = compile(doc);
+  assert.equal(c.steps[0].end, 2);
+  assert.equal(sample(c, 1).objects.a.color, '#e8603c');
+  assert.equal(sample(c, 2).objects.a.color, '#111111');
+  near(sample(c, 2.5).objects.a.scale, [1.5, 1.5, 1.5]);
+  near(sample(c, 3).objects.a.scale, [1, 1, 1]);
+});
+
+test('move to another object, flip changes text halfway, arrows re-point and draw', () => {
+  const doc = scene([
+    { id: 'a', type: 'block' }, { id: 'b', type: 'block', position: [3, 1, 0] },
+    { id: 'p', type: 'arrow', from: 'a', to: 'b' },
+  ], [
+    { do: 'draw', target: 'p', duration: 1 },
+    { do: 'move', target: 'a', to: 'b', offset: [0, 1, 0], duration: 1 },
+    { do: 'flip', target: 'b', text: '99', duration: 1 },
+    { do: 'to', target: 'p', props: { to: [0, 0, 0] }, duration: 1, ease: 'linear' },
+  ]);
+  const c = compile(doc);
+  assert.equal(c.base.p.progress, 0);
+  near(sample(c, 2).objects.a.position, [3, 2, 0]);
+  assert.equal(sample(c, 2.4).objects.b.text, '');
+  assert.equal(sample(c, 2.5).objects.b.text, '99');
+  assert.deepEqual(sample(c, 3.5).objects.p.to, { mix: ['b', [0, 0, 0]], t: 0.5 });
+});
+
+test('camera orbit keeps its distance from the target', () => {
+  const doc = scene([], [{ do: 'orbit', degrees: 90, duration: 1 }], { camera: { position: [0, 2, 10], lookAt: [0, 0, 0] } });
+  const c = compile(doc);
+  near(sample(c, 1).camera.position, [10, 2, 0]);
+  const mid = sample(c, 0.5).camera.position;
+  near(Math.hypot(mid[0], mid[2]), 10);
+});
+
+test('captions are markers and fade in and out', () => {
+  const c = compile(scene([{ id: 'a', type: 'block' }], [
+    { do: 'caption', text: 'Hello', duration: 2 },
+    { do: 'pulse', target: 'a' },
+  ]));
+  assert.equal(c.steps[1].start, 0);
+  assert.equal(sample(c, 1).captions[0].opacity, 1);
+  assert.equal(sample(c, 0.125).captions[0].opacity, 0.5);
+  assert.equal(sample(c, 2.5).captions.length, 0);
+});
+
+test('a delayed caption carries the sequence: following steps start with it', () => {
+  const c = compile(scene([{ id: 'a', type: 'block' }], [
+    { do: 'pulse', target: 'a', duration: 1 },
+    { do: 'caption', text: 'Now', at: '>+0.5', duration: 2 },
+    { do: 'pulse', target: 'a', at: '<+0.2' },
+    { do: 'caption', text: 'During', at: '<' },
+    { do: 'pulse', target: 'a', duration: 1 },
+    { do: 'caption', text: 'Later' },
+  ]));
+  assert.deepEqual(c.steps.map(s => s.start), [0, 1.5, 1.7, 1.7, 2.2, 3.2]);
+  assert.equal(c.captions[0].end, 1.75, 'the newer caption (after a minimum 0.25s on screen) at the same position replaces the older one');
+  assert.equal(c.captions[2].end, 3.2 + 2.5, 'replacement never extends a caption');
+});
+
+test('validation explains mistakes with paths and suggestions', () => {
+  const v = validateScene({
+    version: 1, title: 'x',
+    objects: [{ id: 'a', type: 'blok' }, { id: 'b', type: 'block', colour: '#fff' }, { id: 'b', type: 'text' }, { id: 'c', type: 'block', color: 'red' }],
+    timeline: [
+      { do: 'tween', target: 'a' },
+      { do: 'to', target: 'bb', props: { position: [1, 0, 0] } },
+      { do: 'to', target: 'c', props: { size: 2 } },
+      { do: 'open', target: 'c' },
+      { do: 'set', target: 'c', props: { text: '1' }, at: 'later' },
+      { do: 'by', target: 'c', props: { color: '#fff' } },
+    ],
+  });
+  const text = formatIssues(v);
+  assert.equal(v.ok, false);
+  for (const expected of ['Did you mean "block"', 'Did you mean "color"', 'duplicate id "b"', 'expected a hex color', 'unknown verb "tween"', 'unknown object "bb"', 'expected [x, y, z]', 'only lockers open', 'unknown label "later"', '"by" only works on numbers']) {
+    assert.ok(text.includes(expected), `missing: ${expected}\n${text}`);
+  }
+});
+
+test('validation warns about overlapping visible objects', () => {
+  const v = validateScene(scene([{ id: 'a', type: 'block' }, { id: 'b', type: 'block' }, { id: 'c', type: 'block' }], [{ do: 'appear', target: 'c' }]));
+  assert.equal(v.ok, true);
+  assert.equal(v.warnings.length, 1);
+  assert.match(v.warnings[0].message, /on top of "a"/);
+});
+
+test('setup pose ignores the timeline', () => {
+  const c = compile(scene([{ id: 'a', type: 'block', position: [1, 2, 3] }], [{ do: 'to', target: 'a', props: { position: [0, 0, 0] } }]));
+  near(sampleBase(c).objects.a.position, [1, 2, 3]);
+});
+
+test('every bundled scene is valid', () => {
+  const dir = new URL('../../scenes/', import.meta.url);
+  const files = readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'scene.schema.json');
+  assert.ok(files.length > 0);
+  for (const f of files) {
+    const v = validateScene(JSON.parse(readFileSync(new URL(f, dir), 'utf8')));
+    assert.equal(v.ok, true, `${f}\n${formatIssues(v)}`);
+    assert.deepEqual(v.warnings, [], `${f}\n${formatIssues(v)}`);
+  }
+});
