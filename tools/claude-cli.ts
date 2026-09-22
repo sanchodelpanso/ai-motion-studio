@@ -1,0 +1,122 @@
+// Runs the local Claude Code CLI (`claude -p`) as a plain text generator: no tools, no MCP servers,
+// no skills, no saved session, in an empty working directory so no project instructions are loaded.
+import { execFile, spawn } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { CLAUDE_EFFORTS, toClaudeTurn, type ClaudeEffort, type ClaudeStatus, type ClaudeStreamEvent, type ClaudeTurn } from '../src/generator/claude.ts';
+import type { ChatClient, ChatRequest, ChatResult } from '../src/generator/ollama.ts';
+
+export const claudeBin = () => process.env.CLAUDE_BIN || 'claude';
+const WORKDIR = path.join(os.tmpdir(), 'cs-motion-claude');
+const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
+/** Per-call spending cap passed to the CLI. */
+const MAX_BUDGET_USD = '2';
+
+// Variables that describe an enclosing Claude Code session. When the dev server is started from inside
+// Claude Code they would confuse the child; auth and config variables are kept.
+const SESSION_VARS = [
+  'CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'CLAUDE_CODE_SESSION_ID', 'CLAUDE_CODE_CHILD_SESSION', 'CLAUDE_CODE_SESSION_ATTENDED',
+  'CLAUDE_CODE_MESSAGING_SOCKET', 'CLAUDE_CODE_MESSAGING_TOKEN', 'CLAUDE_CODE_EXECPATH', 'CLAUDE_PID', 'CLAUDE_EFFORT',
+  'CLAUDE_AGENT_SDK_VERSION', 'CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING', 'CLAUDE_CODE_ENABLE_TASKS',
+];
+
+function childEnv() {
+  const env = { ...process.env };
+  for (const key of SESSION_VARS) delete env[key];
+  return env;
+}
+
+export function claudeStatus(): Promise<ClaudeStatus> {
+  return new Promise(resolve => {
+    execFile(claudeBin(), ['--version'], { timeout: 15_000, env: childEnv() }, (error, stdout, stderr) => {
+      if (error) {
+        const missing = (error as NodeJS.ErrnoException).code === 'ENOENT';
+        resolve({ available: false, error: missing ? `"${claudeBin()}" was not found. Install Claude Code, or set CLAUDE_BIN to its path.` : (stderr || error.message).trim() });
+      } else resolve({ available: true, version: stdout.trim().split(/\s+/)[0] });
+    });
+  });
+}
+
+export function claudeArgs(turn: ClaudeTurn, model: string, effort: ClaudeEffort) {
+  if (!MODEL.test(model)) throw new Error(`Invalid Claude model "${model}".`);
+  if (!CLAUDE_EFFORTS.includes(effort)) throw new Error(`Invalid effort "${effort}".`);
+  return [
+    '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
+    '--model', model, '--effort', effort, '--system-prompt', turn.system,
+    '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--max-budget-usd', MAX_BUDGET_USD,
+  ];
+}
+
+type Done = Extract<ClaudeStreamEvent, { type: 'done' }>;
+
+/** Run one turn and report simplified events: text as it streams, a thinking marker, then the result. */
+export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort: ClaudeEffort; signal?: AbortSignal; onEvent?(e: ClaudeStreamEvent): void }): Promise<Done> {
+  const args = claudeArgs(turn, opts.model, opts.effort);
+  await mkdir(WORKDIR, { recursive: true });
+  const started = performance.now();
+  return new Promise<Done>((resolve, reject) => {
+    const child = spawn(claudeBin(), args, { cwd: WORKDIR, env: childEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
+    let buffer = '', stderr = '', settled = false, thinking = false;
+    const finish = (fn: () => void) => { if (!settled) { settled = true; fn(); } };
+    const onAbort = () => { child.kill('SIGTERM'); finish(() => reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' }))); };
+    if (opts.signal?.aborted) return onAbort();
+    opts.signal?.addEventListener('abort', onAbort, { once: true });
+
+    const handle = (line: string) => {
+      let e: { type?: string; subtype?: string; event?: { type?: string; delta?: { type?: string; text?: string } }; is_error?: boolean; result?: string; usage?: { output_tokens?: number }; duration_api_ms?: number; total_cost_usd?: number };
+      try { e = JSON.parse(line); } catch { return; }
+      if (e.type === 'stream_event' && e.event?.type === 'content_block_delta') {
+        const delta = e.event.delta;
+        if (delta?.type === 'text_delta' && delta.text) opts.onEvent?.({ type: 'text', text: delta.text });
+        if (delta?.type === 'thinking_delta' && !thinking) { thinking = true; opts.onEvent?.({ type: 'thinking' }); }
+      }
+      if (e.type === 'result') {
+        if (e.is_error || e.subtype !== 'success') {
+          finish(() => reject(new Error(`Claude CLI: ${e.result || e.subtype || 'error'}`)));
+          return;
+        }
+        const done: Done = {
+          type: 'done', content: e.result ?? '', outputTokens: e.usage?.output_tokens ?? 0,
+          apiSeconds: (e.duration_api_ms ?? 0) / 1000, totalSeconds: (performance.now() - started) / 1000, cost: e.total_cost_usd ?? 0,
+        };
+        opts.onEvent?.(done);
+        finish(() => resolve(done));
+      }
+    };
+    child.stdout.setEncoding('utf8');
+    child.stdout.on('data', (chunk: string) => {
+      buffer += chunk;
+      let nl: number;
+      while ((nl = buffer.indexOf('\n')) >= 0) { const line = buffer.slice(0, nl).trim(); buffer = buffer.slice(nl + 1); if (line) handle(line); }
+    });
+    child.stderr.setEncoding('utf8');
+    child.stderr.on('data', (chunk: string) => { stderr = (stderr + chunk).slice(-4000); });
+    child.on('error', err => finish(() => reject((err as NodeJS.ErrnoException).code === 'ENOENT'
+      ? new Error(`"${claudeBin()}" was not found. Install Claude Code, or set CLAUDE_BIN to its path.`) : err)));
+    child.on('close', code => {
+      if (buffer.trim()) handle(buffer.trim());
+      opts.signal?.removeEventListener('abort', onAbort);
+      finish(() => reject(new Error(`Claude CLI exited (${code}) without a result. ${stderr.trim().split('\n').slice(-3).join(' ')}`.trim())));
+    });
+    child.stdin.on('error', () => { /* the process may exit before reading its input; reported on close */ });
+    child.stdin.end(`${JSON.stringify({ type: 'user', message: { role: 'user', content: turn.content } })}\n`);
+  });
+}
+
+/** ChatClient for Node scripts (npm run generate); the browser uses ClaudeCliClient through the dev server. */
+export class NodeClaudeClient implements ChatClient {
+  constructor(private effort: ClaudeEffort = 'medium') {}
+
+  async chat(req: ChatRequest): Promise<ChatResult> {
+    let text = '';
+    const done = await runClaude(toClaudeTurn(req.messages), {
+      model: req.model, effort: this.effort, signal: req.signal,
+      onEvent: e => {
+        if (e.type === 'thinking') req.onStatus?.('thinking');
+        if (e.type === 'text') { if (!text) req.onStatus?.('writing'); text += e.text; req.onToken?.(e.text, text); }
+      },
+    });
+    return { content: done.content || text, evalCount: done.outputTokens, evalSeconds: done.apiSeconds, loadSeconds: 0, totalSeconds: done.totalSeconds, cost: done.cost };
+  }
+}

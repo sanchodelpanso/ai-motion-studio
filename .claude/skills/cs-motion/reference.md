@@ -184,6 +184,22 @@ Free-standing text: headings, annotations, index or address labels.
 | `align` | "left" \| "center" \| "right" | "center" | Horizontal anchor at `position`. *(switches instantly)* |
 | `billboard` | boolean | false | Always face the camera. *(switches instantly)* |
 
+### `code`
+
+Code and variable panel for synchronized algorithm traces. Animate activeLine and variables with `set` or `to` steps.
+
+| prop | kind | default | notes |
+|---|---|---|---|
+| `size` | vec2 | [5,3.4] | Panel width and height. |
+| `code` | string | "for i = n - 1 down to index:\\n  a[i + 1] = a[i]" | Code lines separated by \n. *(switches instantly)* |
+| `activeLine` | number | 0 | Zero-based highlighted line; use -1 for no highlight. *(switches instantly)* |
+| `variables` | string | "i = 4" | Variable values shown below the code. *(switches instantly)* |
+| `color` | color | "#171a1f" | Panel background. |
+| `textColor` | color | "#e9eaec" | Code text color. |
+| `highlightColor` | color | "#e8603c" | Active-line highlight color. |
+| `variableColor` | color | "#e8c35a" | Variable text color. |
+| `fontSize` | number | 0.28 | Code text height. |
+
 ### `arrow`
 
 Tube arrow between two anchors. An anchor is a point [x,y,z], an object id, or {"id","offset"}. Endpoints follow moving objects. Lives in world space.
@@ -244,7 +260,7 @@ Plain geometry for props and backdrops.
 
 | prop | kind | default | notes |
 |---|---|---|---|
-| `shape` | "box" \| "sphere" \| "cylinder" \| "cone" \| "torus" \| "plane" | "box" | Geometry. *(switches instantly)* |
+| `shape` | "box" \| "sphere" \| "cylinder" \| "cone" \| "capsule" \| "torus" \| "plane" | "box" | Geometry. *(switches instantly)* |
 | `size` | vec3 | [1,1,1] | Bounding size [x, y, z]. |
 | `color` | color | "#8a93a3" | Color. |
 | `roughness` | number | 0.6 | Surface roughness 0-1. |
@@ -267,12 +283,15 @@ Parameters on every step:
 
 | param | kind | default | notes |
 |---|---|---|---|
+| `id` | string |  | Stable editor identifier for this step. Optional in hand-authored files. |
 | `at` | string |  | When to start. Omit = when the previous step ends. Number = absolute seconds. "<" = with the previous step, "<+0.2" = 0.2s after it starts, ">" / ">+0.3" = after it ends, "+=0.5" = 0.5s after everything so far, "label" / "label+0.5". |
 | `duration` | number |  | Seconds per target. Defaults per verb. |
 | `ease` | "linear" \| "inQuad" \| "outQuad" \| "inOutQuad" \| "inCubic" \| "outCubic" \| "inOutCubic" \| "inOutSine" \| "outBack" \| "inOutBack" \| "outBounce" \| "outElastic" |  | Easing curve. |
 | `target` | string |  | Object id or list of ids. |
 | `stagger` | number |  | With several targets: seconds between each target starting. |
 | `staggerFrom` | "start" \| "end" \| "center" |  | Stagger order. |
+| `repeat` | number |  | Run the step this many times back to back, e.g. keep spinning (whole number, default 1). |
+| `yoyo` | boolean |  | With repeat: every second run goes back to where the step started (bounce, swing, blink). |
 | `note` | string |  | Narration cue shown in the studio timeline. |
 
 ### Timing
@@ -283,7 +302,8 @@ Parameters on every step:
 - `"at": 3.2` is an absolute time; `"at": "shift+0.5"` is relative to a `label` step named "shift".
 - `caption` and `label` are markers that take no time: the next step starts with the marker (or when the previous step ends, if that is later). Give a caption a delay (`"at": ">+0.5"`) and the following steps start with it.
 - A newer caption at the same screen position replaces the older one, so captions can be written back to back.
-- `stagger` spreads one step over several targets; a step's total length is `duration + stagger × (targets − 1)`.
+- `stagger` spreads one step over several targets; a step's total length is `duration × repeat + stagger × (targets − 1)`.
+- `repeat` runs a step again right after itself (a `by` rotation keeps spinning); add `"yoyo": true` to alternate back and forth.
 - A new animation on a property interrupts an older one still running; every step starts from the value the property has at that moment.
 - `set` and text changes are instant. Colors, numbers and vectors interpolate.
 

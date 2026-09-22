@@ -69,6 +69,7 @@ function checkParam(spec: ParamSpec, v: unknown, ids: Set<string>): string | nul
     case 'number|vec3': return typeof v === 'number' || isVec(v, 3) ? null : `expected a number or [x, y, z], got ${q(v)}`;
     case 'vec3|id': return isVec(v, 3) ? null : typeof v === 'string' ? ids.has(v) ? null : `unknown object "${v}".${suggest(v, ids)}` : `expected [x, y, z] or an object id, got ${q(v)}`;
     case 'enum': return spec.options?.includes(v as string) ? null : `expected one of ${spec.options?.map(o => `"${o}"`).join(', ')}, got ${q(v)}`;
+    case 'boolean': return typeof v === 'boolean' ? null : `expected true or false, got ${q(v)}`;
     default: return null;
   }
 }
@@ -148,12 +149,18 @@ export function validateScene(input: unknown): Validation {
   }
 
   const ctx: TimingContext = { prevStart: 0, prevEnd: 0, timelineEnd: 0, labels: {} };
+  const stepIds = new Set<string>();
   timeline.forEach((s, i) => {
     const path = `timeline[${i}]`;
     if (!s || typeof s !== 'object') return err(path, 'must be an object');
     const step = s as Step;
     const verb = VERBS[step.do];
     if (!verb) return err(`${path}.do`, `unknown verb ${q(step.do)}. Use one of: ${Object.keys(VERBS).join(', ')}.${suggest(String(step.do), Object.keys(VERBS))}`);
+    if (step.id !== undefined) {
+      if (typeof step.id !== 'string' || !ID_PATTERN.test(step.id)) err(`${path}.id`, 'must use letters, digits, _ and -, not starting with a digit');
+      else if (stepIds.has(step.id)) err(`${path}.id`, `duplicate step id "${step.id}"`);
+      else stepIds.add(step.id);
+    }
 
     for (const [k, v] of Object.entries(step)) {
       if (k === 'do') continue;
@@ -163,9 +170,11 @@ export function validateScene(input: unknown): Validation {
       const m = checkParam(spec, v, ids);
       if (m) err(`${path}.${k}`, m);
       else if ((k === 'duration' || k === 'stagger') && (v as number) < 0) err(`${path}.${k}`, 'must be ≥ 0');
+      else if (k === 'repeat' && !(Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 1000)) err(`${path}.repeat`, 'must be a whole number from 1 to 1000');
     }
     for (const [k, spec] of Object.entries(verb.params)) if (spec.required && step[k] === undefined) err(`${path}.${k}`, `"${step.do}" requires ${k}`);
     if (step.ease !== undefined && !(EASES as readonly string[]).includes(step.ease)) err(`${path}.ease`, `unknown ease.${suggest(String(step.ease), EASES)}`);
+    if (step.yoyo === true && !(typeof step.repeat === 'number' && step.repeat >= 2)) warn(`${path}.yoyo`, 'has no effect without repeat ≥ 2');
 
     const targets = targetsOf(step);
     if (step.target !== undefined && targets.length !== (Array.isArray(step.target) ? step.target.length : 1)) err(`${path}.target`, 'must be an id or a list of ids');

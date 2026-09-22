@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { compile, formatIssues, sample, sampleBase, validateScene, type SceneDoc, type Step } from './index.ts';
+import { compile, formatIssues, outline, sample, sampleBase, validateScene, type SceneDoc, type Step } from './index.ts';
 
 const scene = (objects: SceneDoc['objects'], timeline: Step[], extra: Partial<SceneDoc> = {}): SceneDoc =>
   ({ version: 1, title: 'Test', objects, timeline, ...extra });
@@ -136,6 +136,28 @@ test('a delayed caption carries the sequence: following steps start with it', ()
   assert.deepEqual(c.steps.map(s => s.start), [0, 1.5, 1.7, 1.7, 2.2, 3.2]);
   assert.equal(c.captions[0].end, 1.75, 'the newer caption (after a minimum 0.25s on screen) at the same position replaces the older one');
   assert.equal(c.captions[2].end, 3.2 + 2.5, 'replacement never extends a caption');
+});
+
+test('repeat runs a step back to back; yoyo alternates back to the start', () => {
+  const doc = scene([{ id: 'rotor', type: 'group' }, { id: 'ball', type: 'shape', shape: 'sphere', position: [0, 1, 0] }], [
+    { do: 'by', target: 'rotor', props: { rotation: [0, 0, 360] }, duration: 1, ease: 'linear', repeat: 3 },
+    { do: 'by', target: 'ball', props: { position: [0, 2, 0] }, duration: 0.5, ease: 'linear', repeat: 4, yoyo: true, at: 0 },
+  ]);
+  const c = compile(doc);
+  assert.deepEqual(c.steps.map(s => s.end), [3, 2]);
+  near(sample(c, 1.5).objects.rotor.rotation, [0, 0, 540]);
+  near(sample(c, 3).objects.rotor.rotation, [0, 0, 1080]);
+  near(sample(c, 0.5).objects.ball.position, [0, 3, 0]);
+  near(sample(c, 1).objects.ball.position, [0, 1, 0]);
+  near(sample(c, 1.25).objects.ball.position, [0, 2, 0]);
+  near(sample(c, 2).objects.ball.position, [0, 1, 0]);
+  assert.match(outline(c), /×3/);
+});
+
+test('a yoyo appear blinks: odd runs restore the hidden state', () => {
+  const c = compile(scene([{ id: 'a', type: 'shape' }], [{ do: 'appear', target: 'a', style: 'fade', duration: 1, repeat: 2, yoyo: true }]));
+  assert.equal(sample(c, 0.5).objects.a.visible, true);
+  assert.equal(sample(c, 2).objects.a.visible, false);
 });
 
 test('validation explains mistakes with paths and suggestions', () => {

@@ -2,28 +2,45 @@ import { useEffect, useState } from 'react';
 import { ASPECTS, EASES, ID_PATTERN, PRIMITIVES, VERBS, propsFor, sample, type Compiled, type SceneDoc, type Step, type Validation } from '../engine';
 import { useTime } from './clock';
 import { ColorField, NumberField, PropField, TextField, VecField } from './fields';
+import { AnimationBuilder, VerbFields } from './AnimationEditor';
+import { createTemplate, templateMeta, TEMPLATE_NAMES, type TemplateParams } from './templates';
+import { api, type SceneVersion } from './api';
+import { baseWorldTransform } from './doc';
 import type { Mode } from './Viewport';
 
-export type Selection = { kind: 'object'; id: string } | { kind: 'step'; index: number } | null;
+export type Selection = { kind: 'object'; id: string; ids?: string[] } | { kind: 'step'; index: number } | null;
+export const selectedObjectIds = (selection: Selection) => selection?.kind === 'object' ? (selection.ids?.length ? selection.ids : [selection.id]) : [];
 
 interface Props {
   doc: SceneDoc;
+  sceneName: string;
   compiled: Compiled;
   mode: Mode;
   playing: boolean;
   selection: Selection;
   validation: Validation;
-  reference: { src: string; opacity: number } | null;
+  reference: { src: string; opacity: number; offset?: [number, number]; scale?: number; blend?: React.CSSProperties['mixBlendMode'] } | null;
+  guides: boolean;
   onObjectProp(id: string, prop: string, value: unknown): void;
+  onObjectWorldProp(id: string, prop: 'position' | 'rotation' | 'scale', value: unknown): void;
   onRename(id: string, next: string): string | null;
   onParent(id: string, parent: string | null): void;
   onDelete(id: string): void;
   onDuplicate(id: string): void;
   onStep(index: number, step: Step): void;
+  onAddStep(step: Step): void;
   onStepAction(index: number, action: 'delete' | 'duplicate' | 'up' | 'down'): void;
+  onGroup(ids: string[]): void;
+  onAlign(ids: string[], axis: 0 | 1 | 2): void;
+  onDistribute(ids: string[], axis: 0 | 1 | 2): void;
+  onDeleteMany(ids: string[]): void;
   onScene(recipe: (doc: SceneDoc) => void, key: string): void;
+  onReplaceScene(doc: SceneDoc): void;
+  onCheckpoint(): Promise<void>;
   onCameraFromView(): void;
   onReferenceOpacity(o: number): void;
+  onUploadReference(file: File): Promise<void>;
+  onGuides(value: boolean): void;
   onSelect(sel: Selection): void;
 }
 
@@ -34,6 +51,8 @@ const GROUPS: [string, string[]][] = [
 
 export default function Inspector(p: Props) {
   const sel = p.selection;
+  const ids = selectedObjectIds(sel);
+  if (ids.length > 1) return <MultiObjectPanel {...p} ids={ids} />;
   if (sel?.kind === 'object' && p.compiled.base[sel.id]) return <ObjectPanel {...p} id={sel.id} />;
   if (sel?.kind === 'step' && p.doc.timeline[sel.index]) return <StepPanel {...p} index={sel.index} />;
   return <ScenePanel {...p} />;
@@ -46,6 +65,7 @@ function ObjectPanel(p: Props & { id: string }) {
   const values = p.mode === 'setup' ? p.compiled.base[p.id] : sample(p.compiled, time).objects[p.id];
   const obj = p.doc.objects.find(o => o.id === p.id)!;
   const [name, setName] = useState(p.id);
+  const [space, setSpace] = useState<'local' | 'world'>('local');
   const [nameError, setNameError] = useState<string | null>(null);
   useEffect(() => { setName(p.id); setNameError(null); }, [p.id]);
   const grouped = new Set(GROUPS.flatMap(([, keys]) => keys));
@@ -65,13 +85,14 @@ function ObjectPanel(p: Props & { id: string }) {
       {nameError && <p className="field-error">{nameError}</p>}
       <p className="panel-doc">{PRIMITIVES[type].doc}</p>
       <p className={`mode-note ${p.mode}`}>{p.mode === 'setup' ? 'Editing the starting state.' : `Edits add keyframes ending at ${time.toFixed(2)}s.`}</p>
+      <AnimationBuilder doc={p.doc} compiled={p.compiled} targets={[p.id]} onAdd={p.onAddStep} />
       {sections.map(([title, keys]) => keys.length > 0 && (
         <section key={title} className="group">
-          <h3>{title}</h3>
+          <header className="group-title"><h3>{title}</h3>{title === 'Transform' && <div className="segmented mini" role="radiogroup" aria-label="Transform space"><button role="radio" aria-checked={space === 'local'} className={space === 'local' ? 'on' : ''} onClick={() => setSpace('local')}>Local</button><button role="radio" aria-checked={space === 'world'} className={space === 'world' ? 'on' : ''} disabled={p.mode === 'animate'} onClick={() => setSpace('world')}>World</button></div>}</header>
           {keys.map(k => (
             <div className="field" key={k}>
               <span className="field-label" title={specs[k].doc}>{k}{obj[k] !== undefined && <i className="set-dot" title="Set in scene file" />}</span>
-              <PropField name={k} spec={specs[k]} value={values[k]} onChange={v => p.onObjectProp(p.id, k, v)} />
+              <PropField name={k} spec={specs[k]} value={space === 'world' && p.mode === 'setup' && ['position', 'rotation', 'scale'].includes(k) ? baseWorldTransform(p.compiled, p.id)[k as 'position'] : values[k]} onChange={v => space === 'world' && p.mode === 'setup' && ['position', 'rotation', 'scale'].includes(k) ? p.onObjectWorldProp(p.id, k as 'position', v) : p.onObjectProp(p.id, k, v)} />
             </div>
           ))}
         </section>
@@ -95,6 +116,22 @@ function ObjectPanel(p: Props & { id: string }) {
       </div>
     </aside>
   );
+}
+
+function MultiObjectPanel(p: Props & { ids: string[] }) {
+  const types = [...new Set(p.ids.map(id => p.compiled.types[id]))];
+  return <aside className="inspector" aria-label="Multiple object inspector">
+    <header className="panel-head"><span className="type-chip scene">{p.ids.length} objects</span><strong>{types.join(', ')}</strong></header>
+    <p className="panel-doc">Add one animation to every selected object, or arrange their starting positions.</p>
+    <AnimationBuilder doc={p.doc} compiled={p.compiled} targets={p.ids} onAdd={p.onAddStep} />
+    <section className="group">
+      <h3>Arrange starting state</h3>
+      <div className="button-grid three"><button className="btn" onClick={() => p.onAlign(p.ids, 0)}>Align X</button><button className="btn" onClick={() => p.onAlign(p.ids, 1)}>Align Y</button><button className="btn" onClick={() => p.onAlign(p.ids, 2)}>Align Z</button></div>
+      <div className="button-grid three"><button className="btn" disabled={p.ids.length < 3} onClick={() => p.onDistribute(p.ids, 0)}>Space X</button><button className="btn" disabled={p.ids.length < 3} onClick={() => p.onDistribute(p.ids, 1)}>Space Y</button><button className="btn" disabled={p.ids.length < 3} onClick={() => p.onDistribute(p.ids, 2)}>Space Z</button></div>
+      <button className="btn" onClick={() => p.onGroup(p.ids)}>Group selection</button>
+    </section>
+    <div className="panel-actions"><button className="btn danger" onClick={() => p.onDeleteMany(p.ids)}>Delete {p.ids.length} objects</button></div>
+  </aside>;
 }
 
 function StepsFor(p: Props & { id: string }) {
@@ -135,7 +172,12 @@ function StepPanel(p: Props & { index: number }) {
     <aside className="inspector" aria-label="Step inspector">
       <header className="panel-head">
         <span className="type-chip step">step {p.index}</span>
-        <strong className="step-verb">{step.do}</strong>
+        <select className="step-verb" aria-label="Action" value={step.do} onChange={e => {
+          const keep = new Set(['id', 'target', 'at', 'duration', 'ease', 'stagger', 'staggerFrom', 'repeat', 'yoyo', 'note']);
+          const next: Step = { do: e.target.value };
+          for (const [key, value] of Object.entries(step)) if (keep.has(key)) next[key] = value;
+          p.onStep(p.index, next);
+        }}>{Object.keys(VERBS).map(action => <option key={action}>{action}</option>)}</select>
       </header>
       <p className="panel-doc">{verb?.doc}</p>
       {rs && <p className="mode-note">Runs {rs.start.toFixed(2)}s → {rs.end.toFixed(2)}s</p>}
@@ -152,15 +194,20 @@ function StepPanel(p: Props & { index: number }) {
         {verb?.target !== 'none' && <div className="field"><span className="field-label">target</span>
           <input aria-label="Targets" value={Array.isArray(step.target) ? step.target.join(', ') : step.target ?? ''}
             onChange={e => { const ids = e.target.value.split(',').map(s => s.trim()).filter(Boolean); set({ target: ids.length > 1 ? ids : ids[0] }); }} /></div>}
+        {Array.isArray(step.target) && step.target.length > 1 && <div className="field"><span className="field-label">stagger</span><NumberField label="s" value={Number(step.stagger ?? 0)} min={0} onChange={v => set({ stagger: v || undefined })} /></div>}
+        {Array.isArray(step.target) && step.target.length > 1 && <div className="field"><span className="field-label">order</span><select aria-label="Stagger order" value={String(step.staggerFrom ?? 'start')} onChange={e => set({ staggerFrom: e.target.value === 'start' ? undefined : e.target.value as 'end' | 'center' })}><option>start</option><option>end</option><option>center</option></select></div>}
+        <VerbFields doc={p.doc} compiled={p.compiled} step={step} onChange={next => p.onStep(p.index, next)} />
+        <div className="field"><span className="field-label">repeat</span><NumberField label="×" value={Number(step.repeat ?? 1)} min={1} step={1} onChange={v => set({ repeat: v <= 1 ? undefined : Math.round(v) })} /></div>
+        {(step.repeat as number | undefined) && Number(step.repeat) > 1 ? <div className="field"><span className="field-label">yoyo</span><input type="checkbox" aria-label="Yoyo" checked={!!step.yoyo} onChange={e => set({ yoyo: e.target.checked || undefined })} /></div> : null}
         <div className="field"><span className="field-label">note</span><TextField label="Narration note" value={step.note ?? ''} onChange={v => set({ note: v || undefined })} /></div>
       </section>
-      <section className="group">
-        <h3>Step JSON</h3>
+      <details className="group advanced">
+        <summary>Advanced JSON</summary>
         <textarea className="code" aria-label="Step JSON" spellCheck={false} value={json} rows={Math.min(16, json.split('\n').length + 1)}
           onChange={e => setJson(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) apply(); }} />
         {error && <p className="field-error">{error}</p>}
         <button className="btn" onClick={apply} disabled={json === JSON.stringify(step, null, 2)}>Apply JSON (⌘↵)</button>
-      </section>
+      </details>
       {issues.length > 0 && <ul className="issues">{issues.map((i, k) => <li key={k}>{i.message}</li>)}</ul>}
       <div className="panel-actions">
         <button className="btn" onClick={() => p.onStepAction(p.index, 'up')} disabled={p.index === 0}>Move up</button>
@@ -179,6 +226,8 @@ function ScenePanel(p: Props) {
   return (
     <aside className="inspector" aria-label="Scene settings">
       <header className="panel-head"><span className="type-chip scene">scene</span><strong>Settings</strong></header>
+      <AnimationBuilder doc={p.doc} compiled={p.compiled} targets={[]} onAdd={p.onAddStep} />
+      {templateMeta(doc) && <TemplateSettings key={JSON.stringify(templateMeta(doc))} doc={doc} onReplace={p.onReplaceScene} onDetach={() => p.onScene(d => { if (d.meta) { delete d.meta.template; if (!Object.keys(d.meta).length) delete d.meta; } }, 'detach-template')} />}
       <section className="group">
         <div className="field"><span className="field-label">title</span><TextField label="Title" value={doc.title} onChange={v => p.onScene(d => { d.title = v; }, 'title')} /></div>
         <div className="field"><span className="field-label">about</span><TextField label="Description" multiline value={doc.description ?? ''} onChange={v => p.onScene(d => { if (v) d.description = v; else delete d.description; }, 'description')} /></div>
@@ -199,6 +248,7 @@ function ScenePanel(p: Props) {
         <div className="field"><span className="field-label">floor</span>
           <input type="checkbox" aria-label="Floor" checked={stage.floor} onChange={e => p.onScene(d => { d.stage = { ...d.stage, floor: e.target.checked }; }, 'floor')} />
           <NumberField label="y" value={stage.floorY} step={0.05} onChange={v => p.onScene(d => { d.stage = { ...d.stage, floorY: v }; }, 'floorY')} /></div>
+        <div className="field"><span className="field-label">guides</span><input type="checkbox" aria-label="Composition guides" checked={p.guides} onChange={e => p.onGuides(e.target.checked)} /></div>
       </section>
       <section className="group">
         <h3>Camera at start</h3>
@@ -206,17 +256,61 @@ function ScenePanel(p: Props) {
         <div className="field"><span className="field-label">lookAt</span><VecField value={cam.lookAt} onChange={v => p.onScene(d => { d.camera = { ...d.camera, lookAt: v as [number, number, number] }; }, 'camLook')} /></div>
         <div className="field"><span className="field-label">fov</span><NumberField label="°" value={cam.fov} min={5} max={120} step={1} onChange={v => p.onScene(d => { d.camera = { ...d.camera, fov: v }; }, 'fov')} /></div>
         <button className="btn" onClick={p.onCameraFromView} title="Switch to Free view, frame the shot, then press this">Use free-view camera</button>
+        <div className="button-grid three"><button className="btn" onClick={() => p.onScene(d => { d.camera = { position: [0, cam.lookAt[1], 12], lookAt: cam.lookAt, fov: cam.fov }; }, 'camera-front')}>Front</button><button className="btn" onClick={() => p.onScene(d => { d.camera = { position: [8, 7, 9], lookAt: cam.lookAt, fov: cam.fov }; }, 'camera-iso')}>Isometric</button><button className="btn" onClick={() => p.onScene(d => { d.camera = { position: [0, 12, 0.01], lookAt: cam.lookAt, fov: cam.fov }; }, 'camera-top')}>Top</button></div>
       </section>
       <section className="group">
         <h3>Reference image</h3>
+        <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Upload reference image" onChange={e => { const file = e.target.files?.[0]; if (file) p.onUploadReference(file); }} />
         <div className="field"><span className="field-label" title="Path inside scenes/, e.g. refs/memory.png">path</span>
           <TextField label="Reference image" value={String(doc.meta?.reference ?? '')} onChange={v => p.onScene(d => { d.meta = { ...d.meta }; if (v) d.meta.reference = v; else delete d.meta.reference; if (!Object.keys(d.meta).length) delete d.meta; }, 'ref')} /></div>
         {p.reference && <div className="field"><span className="field-label">overlay</span>
           <input type="range" aria-label="Reference opacity" min={0} max={1} step={0.05} value={p.reference.opacity} onChange={e => p.onReferenceOpacity(Number(e.target.value))} /></div>}
+        {p.reference && <><div className="field"><span className="field-label">offset %</span><VecField labels={['X', 'Y']} value={p.reference.offset ?? [0, 0]} step={1} onChange={value => p.onScene(d => { d.meta = { ...d.meta, referenceOffset: value }; }, 'reference-offset')} /></div><div className="field"><span className="field-label">scale</span><NumberField label="×" value={p.reference.scale ?? 1} min={0.1} max={5} step={0.05} onChange={value => p.onScene(d => { d.meta = { ...d.meta, referenceScale: value }; }, 'reference-scale')} /></div><div className="field"><span className="field-label">blend</span><select aria-label="Reference blend mode" value={String(p.reference.blend ?? 'screen')} onChange={e => p.onScene(d => { d.meta = { ...d.meta, referenceBlend: e.target.value }; }, 'reference-blend')}><option>screen</option><option>normal</option><option>multiply</option><option>difference</option></select></div></>}
       </section>
+      <Revisions sceneName={p.sceneName} doc={doc} onCheckpoint={p.onCheckpoint} onRestore={p.onReplaceScene} />
       <Issues {...p} />
     </aside>
   );
+}
+
+function Revisions({ sceneName, doc, onCheckpoint, onRestore }: { sceneName: string; doc: SceneDoc; onCheckpoint(): Promise<void>; onRestore(doc: SceneDoc): void }) {
+  const [versions, setVersions] = useState<SceneVersion[]>([]);
+  const [selected, setSelected] = useState<{ version: SceneVersion; doc: SceneDoc } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const load = () => api.history(sceneName).then(setVersions).catch(() => setVersions([]));
+  useEffect(() => { load(); }, [sceneName]);
+  const summary = selected ? (() => {
+    const current = new Map(doc.objects.map(object => [object.id, JSON.stringify(object)]));
+    const prior = new Map(selected.doc.objects.map(object => [object.id, JSON.stringify(object)]));
+    const added = [...current.keys()].filter(id => !prior.has(id)).length;
+    const removed = [...prior.keys()].filter(id => !current.has(id)).length;
+    const changed = [...current].filter(([id, value]) => prior.has(id) && prior.get(id) !== value).length;
+    return `${added} added · ${removed} removed · ${changed} changed · ${selected.doc.timeline.length} → ${doc.timeline.length} steps`;
+  })() : '';
+  return <details className="group revisions">
+    <summary>Revisions <span className="muted">{versions.length}</span></summary>
+    <p className="panel-doc">Automated backups and checkpoints can be reviewed and restored as an undoable edit.</p>
+    <button className="btn" disabled={busy} onClick={async () => { setBusy(true); await onCheckpoint(); await load(); setBusy(false); }}>{busy ? 'Saving…' : 'Create checkpoint'}</button>
+    {versions.length > 0 && <ul className="revision-list">{versions.map(version => <li key={version.id}><button onClick={async () => { const versionDoc = await api.readVersion(sceneName, version.id); setSelected({ version, doc: versionDoc }); }}><strong>{new Date(version.created).toLocaleString()}</strong><span>{version.objects} objects · {version.steps} steps</span></button></li>)}</ul>}
+    {selected && <div className="revision-compare"><p><strong>{selected.version.title}</strong></p><p className="muted">{summary}</p><button className="btn" onClick={() => { onRestore(selected.doc); setSelected(null); }}>Restore this version</button></div>}
+  </details>;
+}
+
+function TemplateSettings({ doc, onReplace, onDetach }: { doc: SceneDoc; onReplace(doc: SceneDoc): void; onDetach(): void }) {
+  const template = templateMeta(doc)!;
+  const [values, setValues] = useState(template.params.values.join(', '));
+  const [index, setIndex] = useState(template.params.index);
+  const [newValue, setNewValue] = useState(template.params.newValue);
+  const parsed = values.split(',').map(value => value.trim()).filter(Boolean).slice(0, 8);
+  const params: TemplateParams = { values: parsed, index, newValue };
+  return <section className="group template-settings">
+    <h3>Template · {TEMPLATE_NAMES[template.kind]}</h3>
+    <p className="panel-doc">Regenerating is one undoable edit. Detach when you want to keep hand-tuned changes independent.</p>
+    <div className="field"><span className="field-label">values</span><input aria-label="Template values" value={values} onChange={e => setValues(e.target.value)} /></div>
+    {template.kind !== 'stack-push' && <div className="field"><span className="field-label">{template.kind === 'linked-list-insert' ? 'after index' : 'index'}</span><NumberField label="#" value={index} min={0} max={Math.max(0, parsed.length)} step={1} onChange={value => setIndex(Math.round(value))} /></div>}
+    <div className="field"><span className="field-label">new value</span><input aria-label="Template new value" value={newValue} onChange={e => setNewValue(e.target.value)} /></div>
+    <div className="panel-actions"><button className="btn primary" disabled={!parsed.length} onClick={() => onReplace(createTemplate(template.kind, doc.title, params))}>Regenerate</button><button className="btn" onClick={onDetach}>Detach template</button></div>
+  </section>;
 }
 
 function Issues(p: Props) {

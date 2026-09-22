@@ -49,9 +49,55 @@ test('studio edits scenes in setup and animate modes, with undo and live reload'
 test('invalid step JSON is reported and not saved', async ({ page }) => {
   await page.goto(`/?scene=${NAME}`);
   await page.locator('.row', { hasText: 'appear fade slots' }).locator('.lane-head').click();
+  await page.getByText('Advanced JSON', { exact: true }).click();
   await page.getByLabel('Step JSON').fill('{ "do": "appear", "target": "nope" }');
   await page.getByRole('button', { name: /Apply JSON/ }).click();
   await expect(page.getByRole('status').first()).toContainText('not saved');
   await expect(page.locator('.issues')).toContainText('unknown object "nope"');
   expect((await disk()).timeline[1].target).toBe('slots');
+});
+
+test('invalid and failed-save drafts survive scene switches', async ({ page }) => {
+  await page.goto(`/?scene=${NAME}`);
+  await expect(page.locator('.timeline .bar').first()).toBeVisible();
+  await page.locator('.row', { hasText: 'appear fade slots' }).locator('.lane-head').click();
+  await page.getByText('Advanced JSON', { exact: true }).click();
+  await page.getByLabel('Step JSON').fill('{ "do": "appear", "target": "missing" }');
+  await page.getByRole('button', { name: /Apply JSON/ }).click();
+  await expect(page.getByRole('status').first()).toContainText('not saved');
+  await page.getByRole('button', { name: /memory-block\.json/ }).click();
+  await page.getByRole('button', { name: new RegExp(`${NAME}\\.json`) }).click();
+  await expect(page.locator('.issues')).toContainText('unknown object "missing"');
+
+  await page.locator('.row', { hasText: 'appear pop missing' }).locator('.lane-head').click();
+  await page.getByText('Advanced JSON', { exact: true }).click();
+  await page.getByLabel('Step JSON').fill('{ "do": "appear", "target": "slots" }');
+  await page.getByRole('button', { name: /Apply JSON/ }).click();
+  await expect(page.getByRole('status').first()).toHaveText('Saved');
+  let fail = true;
+  await page.route(`**/api/scenes/${NAME}`, async route => {
+    if (route.request().method() === 'PUT' && fail) { fail = false; return route.fulfill({ status: 500, json: { error: 'simulated outage' } }); }
+    return route.continue();
+  });
+  await page.getByRole('button', { name: 'Scene settings' }).click();
+  await page.getByLabel('Title').fill('Recovered title');
+  await page.getByRole('button', { name: /memory-block\.json/ }).click();
+  await page.getByRole('button', { name: new RegExp(`${NAME}\\.json`) }).click();
+  await expect(page.getByLabel('Title')).toHaveValue('Recovered title');
+});
+
+test('visual animation builder creates a typed keyframe with a stable ID', async ({ page }) => {
+  await page.goto(`/?scene=${NAME}`);
+  await expect(page.locator('.timeline .bar').first()).toBeVisible();
+  await page.getByRole('button', { name: /^c0/ }).click();
+  await page.getByRole('button', { name: '+ Add animation', exact: true }).click();
+  const builder = page.locator('.animation-builder');
+  await builder.getByLabel('Animation action').selectOption('to');
+  await builder.getByLabel('Add animated property').selectOption('position');
+  await builder.getByLabel('X').fill('-2');
+  await builder.getByRole('button', { name: 'Add to timeline' }).click();
+  await expect.poll(async () => (await disk()).timeline.at(-1)).toMatchObject({
+    do: 'to', target: 'c0', at: 0, duration: 0.6, props: { position: [-2, 0, 0] },
+  });
+  expect((await disk()).timeline.at(-1).id).toMatch(/^step-/);
 });

@@ -2,26 +2,35 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CAMERA_ID, ID_PATTERN, compile, round, validateScene, type SceneDoc, type Step, type Vec3 } from '../engine';
 import { api, onServerEvent, type SceneSummary } from './api';
 import { clock } from './clock';
-import { duplicateObject, makeObject, newScene, removeObject, renameObject, upsertKeyframe } from './doc';
-import { download, recordWebm, snapshot } from './exporter';
-import Inspector, { type Selection } from './Inspector';
+import { alignObjects, distributeObjects, duplicateObject, groupObjects, makeObject, removeObject, renameObject, setObjectBaseWorldTransform, upsertKeyframe } from './doc';
+import { captionsVtt, download, narrationNotes, recordWebm, snapshot } from './exporter';
+import { clearDraft, readDraft, writeDraft } from './drafts';
+import Inspector, { selectedObjectIds, type Selection } from './Inspector';
 import Sidebar from './Sidebar';
 import Timeline from './Timeline';
 import Viewport, { type GizmoMode, type Mode, type TransformChange, type View, type ViewportApi } from './Viewport';
+import NewSceneDialog from './NewSceneDialog';
+import ExportDialog, { type ExportRequest } from './ExportDialog';
+import StoryboardDialog from './StoryboardDialog';
 
 type SaveState = 'saved' | 'pending' | 'saving' | 'invalid' | 'error';
+type HistoryState = { past: SceneDoc[]; future: SceneDoc[]; key: string; at: number };
+type SceneSession = { doc: SceneDoc; history: HistoryState; save: SaveState };
 const LAST_SCENE = 'cs-motion.last-scene';
 const GIZMO_PROP = { translate: 'position', rotate: 'rotation', scale: 'scale' } as const;
 
 const isTyping = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
 const compact = (prop: string, v: unknown) => prop === 'scale' && Array.isArray(v) && v.every(x => x === v[0]) ? v[0] : v;
+const stepId = () => `step-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 
 export default function Studio() {
   const [scenes, setScenes] = useState<SceneSummary[]>([]);
   const [name, setName] = useState<string | null>(null);
   const [doc, setDocState] = useState<SceneDoc | null>(null);
   const docRef = useRef<SceneDoc | null>(null);
-  const history = useRef({ past: [] as SceneDoc[], future: [] as SceneDoc[], key: '', at: 0 });
+  const history = useRef<HistoryState>({ past: [], future: [], key: '', at: 0 });
+  const sessions = useRef(new Map<string, SceneSession>());
+  const revision = useRef(0);
   const [save, setSave] = useState<SaveState>('saved');
   const [notice, setNotice] = useState('');
   const [conflict, setConflict] = useState<SceneDoc | null>(null);
@@ -32,17 +41,34 @@ export default function Studio() {
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [loop, setLoop] = useState(false);
+  const [loopRange, setLoopRange] = useState<[number, number] | null>(null);
   const [showRef, setShowRef] = useState(true);
   const [refOpacity, setRefOpacity] = useState(0.45);
+  const [guides, setGuides] = useState(false);
+  const [leftOpen, setLeftOpen] = useState(() => window.innerWidth >= 900);
+  const [rightOpen, setRightOpen] = useState(() => window.innerWidth >= 760);
+  const [focusMode, setFocusMode] = useState(false);
+  const [sideWidth, setSideWidth] = useState(236);
+  const [inspectorWidth, setInspectorWidth] = useState(300);
+  const [hiddenIds, setHiddenIds] = useState(() => new Set<string>());
+  const [lockedIds, setLockedIds] = useState(() => new Set<string>());
+  const [soloId, setSoloId] = useState<string | null>(null);
   const [exporting, setExporting] = useState<string | null>(null);
-  const [menu, setMenu] = useState<'export' | 'help' | null>(null);
+  const [menu, setMenu] = useState<'help' | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [storyboardOpen, setStoryboardOpen] = useState(false);
+  const exportAbort = useRef<AbortController | null>(null);
+  const importRef = useRef<HTMLInputElement>(null);
   const viewport = useRef<ViewportApi | null>(null);
   const dragKey = useRef(0);
+  const openRequest = useRef(0);
 
   const compiled = useMemo(() => doc && compile(doc), [doc]);
   const validation = useMemo(() => doc ? validateScene(doc) : { ok: true, errors: [], warnings: [] }, [doc]);
   const saveRef = useRef(save);
   saveRef.current = save;
+  const setSaveState = (next: SaveState) => { saveRef.current = next; setSave(next); };
 
   const setDoc = (next: SceneDoc) => { docRef.current = next; setDocState(next); };
 
@@ -56,50 +82,82 @@ export default function Studio() {
     if (!key || key !== h.key || now - h.at > 1500) { h.past.push(prev); if (h.past.length > 200) h.past.shift(); }
     h.key = key; h.at = now; h.future = [];
     setDoc(next);
-    setSave('pending');
-  }, []);
+    revision.current++;
+    setSaveState('pending');
+    if (name && !writeDraft(name, next)) setNotice('This browser could not keep a recovery draft. Valid changes will still save to disk.');
+  }, [name]);
 
   const undo = useCallback(() => {
     const h = history.current, cur = docRef.current;
     const prev = h.past.pop();
     if (!prev || !cur) return;
     h.future.push(cur); h.key = '';
-    setDoc(prev); setSave('pending');
-  }, []);
+    setDoc(prev); revision.current++; setSaveState('pending'); if (name) writeDraft(name, prev);
+  }, [name]);
   const redo = useCallback(() => {
     const h = history.current, cur = docRef.current;
     const next = h.future.pop();
     if (!next || !cur) return;
     h.past.push(cur); h.key = '';
-    setDoc(next); setSave('pending');
-  }, []);
+    setDoc(next); revision.current++; setSaveState('pending'); if (name) writeDraft(name, next);
+  }, [name]);
 
   const refreshList = useCallback(() => api.list().then(setScenes).catch(e => setNotice(`Could not list scenes: ${e.message}`)), []);
 
+  const stash = useCallback(() => {
+    const current = docRef.current;
+    if (!name || !current) return;
+    if (saveRef.current === 'saved') sessions.current.delete(name);
+    else sessions.current.set(name, { doc: current, history: structuredClone(history.current), save: saveRef.current });
+  }, [name]);
+
   const flush = useCallback(async () => {
     const d = docRef.current;
-    if (name && d && saveRef.current === 'pending' && validateScene(d).ok) { await api.save(name, d).catch(() => undefined); setSave('saved'); }
+    if (!name || !d || saveRef.current === 'saved' || saveRef.current === 'invalid') return true;
+    if (!validateScene(d).ok) { setSaveState('invalid'); return true; }
+    const rev = revision.current;
+    setSaveState('saving');
+    try {
+      await api.save(name, d);
+      if (revision.current === rev && docRef.current === d) { setSaveState('saved'); clearDraft(name); sessions.current.delete(name); }
+      return true;
+    } catch (e) {
+      setSaveState('error');
+      writeDraft(name, d);
+      setNotice(`Save failed; your recovery draft is still available: ${(e as Error).message}`);
+      return false;
+    }
   }, [name]);
 
   const open = useCallback(async (next: string, why = '') => {
-    await flush();
+    // Opens can overlap (a quick second click, a slow disk): only the latest request may apply, or a
+    // late response would replace the scene the user switched to and later edits would land in it.
+    const request = ++openRequest.current;
+    const saved = await flush();
+    if (request !== openRequest.current) return;
+    stash();
     try {
-      const d = await api.read(next);
+      const session = sessions.current.get(next);
+      const stored = session ? null : readDraft(next);
+      const d = session?.doc ?? stored ?? await api.read(next);
+      if (request !== openRequest.current) return;
       setName(next);
       setDoc(d);
-      history.current = { past: [], future: [], key: '', at: 0 };
+      history.current = session?.history ?? { past: [], future: [], key: '', at: 0 };
+      revision.current++;
       setSelection(null); setPlaying(false); setConflict(null);
+      setHiddenIds(new Set()); setLockedIds(new Set()); setSoloId(null); setLoopRange(null);
       clock.set(0);
-      setSave(validateScene(d).ok ? 'saved' : 'invalid');
+      setSaveState(session?.save ?? (stored ? (validateScene(d).ok ? 'pending' : 'invalid') : (validateScene(d).ok ? 'saved' : 'invalid')));
       const url = new URL(location.href);
       url.searchParams.set('scene', next);
       window.history.replaceState(null, '', url);
       try { localStorage.setItem(LAST_SCENE, next); } catch { /* optional */ }
-      setNotice(why);
+      setNotice(why || (session || stored ? `Restored your unsaved draft for ${next}.` : !saved ? 'The previous scene still has an unsaved recovery draft.' : ''));
     } catch (e) {
       setNotice(`Could not open ${next}: ${(e as Error).message}`);
     }
-  }, [flush]);
+  }, [flush, stash]);
 
   // First load: ?scene=, then the last scene opened, then the first one.
   useEffect(() => {
@@ -116,11 +174,16 @@ export default function Studio() {
   // Autosave valid documents shortly after the last edit.
   useEffect(() => {
     if (!doc || !name || save !== 'pending') return;
-    if (!validation.ok) { setSave('invalid'); return; }
+    if (!validation.ok) { setSaveState('invalid'); return; }
+    const rev = revision.current;
     const timer = setTimeout(async () => {
-      setSave('saving');
-      try { await api.save(name, doc); setSave(s => s === 'saving' ? 'saved' : s); refreshList(); }
-      catch (e) { setSave('error'); setNotice(`Save failed: ${(e as Error).message}`); }
+      setSaveState('saving');
+      try {
+        await api.save(name, doc);
+        if (revision.current === rev && docRef.current === doc) { setSaveState('saved'); clearDraft(name); sessions.current.delete(name); }
+        refreshList();
+      }
+      catch (e) { if (docRef.current === doc) setSaveState('error'); writeDraft(name, doc); setNotice(`Save failed; your recovery draft is still available: ${(e as Error).message}`); }
     }, 450);
     return () => clearTimeout(timer);
   }, [doc, name, save, validation.ok]);
@@ -132,11 +195,11 @@ export default function Studio() {
       if (ev.name !== name || ev.removed) return;
       let disk: SceneDoc;
       try { disk = await api.read(ev.name); } catch (e) { setNotice(`${ev.name}.json changed but could not be read: ${(e as Error).message}`); return; }
-      if (saveRef.current === 'pending' || saveRef.current === 'invalid') { setConflict(disk); return; }
+      if (saveRef.current !== 'saved') { setConflict(disk); return; }
       const cur = docRef.current;
       if (cur) { history.current.past.push(cur); history.current.key = ''; }
       setDoc(disk);
-      setSave(validateScene(disk).ok ? 'saved' : 'invalid');
+      setSaveState(validateScene(disk).ok ? 'saved' : 'invalid');
       setNotice('Scene updated from disk. Undo (⌘Z) reverts the change.');
     });
     const offList = onServerEvent('cs-motion:scene-list', () => refreshList());
@@ -153,32 +216,34 @@ export default function Studio() {
     const tick = (now: number) => {
       let t = clock.get() + ((now - last) / 1000) * speed;
       last = now;
-      if (t >= compiled.duration) {
-        if (loop) t = 0;
-        else { clock.set(compiled.duration); setPlaying(false); return; }
+      const [start, end] = loopRange ?? [0, compiled.duration];
+      if (t >= end) {
+        if (loop) t = start + (t - end);
+        else { clock.set(end); setPlaying(false); return; }
       }
       clock.set(t);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [playing, speed, loop, compiled]);
+  }, [playing, speed, loop, loopRange, compiled]);
 
   const togglePlay = useCallback(() => {
     if (!compiled) return;
     setMode('animate');
     setPlaying(p => {
-      if (!p && clock.get() >= compiled.duration - 1e-3) clock.set(0);
+      const [start, end] = loopRange ?? [0, compiled.duration];
+      if (!p && clock.get() >= end - 1e-3) clock.set(start);
       return !p;
     });
-  }, [compiled]);
+  }, [compiled, loopRange]);
 
   const seek = useCallback((t: number) => { setPlaying(false); setMode('animate'); clock.set(round(t, 3)); }, []);
 
   // ---------- edits ----------
 
   const keyTime = () => round(clock.get(), 2);
-  const editsBase = () => mode === 'setup' || keyTime() < 0.01;
+  const editsBase = () => mode === 'setup';
 
   const onObjectProp = (id: string, prop: string, value: unknown) => {
     if (editsBase()) edit(d => { const o = d.objects.find(x => x.id === id); if (o) o[prop] = compact(prop, value); }, `prop:${id}:${prop}`);
@@ -225,12 +290,36 @@ export default function Studio() {
 
   const onDelete = (id: string) => { if (compiled) { edit(d => removeObject(d, id, compiled)); setSelection(null); } };
   const onDuplicate = (id: string) => { let copy: string | null = null; edit(d => { copy = duplicateObject(d, id); }); if (copy) setSelection({ kind: 'object', id: copy }); };
+  const onDeleteMany = (ids: string[]) => {
+    edit(d => { for (const id of ids) if (d.objects.some(o => o.id === id)) removeObject(d, id, compile(d)); });
+    setSelection(null);
+  };
+  const onGroup = (ids: string[]) => {
+    let group: string | null = null;
+    edit(d => { group = groupObjects(d, compile(d), ids); });
+    if (group) setSelection({ kind: 'object', id: group });
+  };
+  const onAlign = (ids: string[], axis: 0 | 1 | 2) => edit(d => alignObjects(d, compile(d), ids, axis));
+  const onDistribute = (ids: string[], axis: 0 | 1 | 2) => edit(d => distributeObjects(d, compile(d), ids, axis));
+  const onAddStep = (step: Step) => {
+    let index = 0;
+    edit(d => { index = d.timeline.length; d.timeline.push({ ...step, id: step.id ?? stepId() }); });
+    setSelection({ kind: 'step', index });
+  };
+
+  const selectObject = (id: string | null, additive = false) => {
+    if (!id) { if (!additive) setSelection(null); return; }
+    if (!additive || selection?.kind !== 'object') { setSelection({ kind: 'object', id }); return; }
+    const ids = selectedObjectIds(selection);
+    const next = ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id];
+    setSelection(next.length ? { kind: 'object', id: next.at(-1)!, ids: next } : null);
+  };
 
   const onStepAction = (index: number, action: 'delete' | 'duplicate' | 'up' | 'down') => {
     edit(d => {
       const tl = d.timeline;
       if (action === 'delete') tl.splice(index, 1);
-      if (action === 'duplicate') tl.splice(index + 1, 0, structuredClone(tl[index]));
+      if (action === 'duplicate') tl.splice(index + 1, 0, { ...structuredClone(tl[index]), id: stepId() });
       if (action === 'up' && index > 0) [tl[index - 1], tl[index]] = [tl[index], tl[index - 1]];
       if (action === 'down' && index < tl.length - 1) [tl[index + 1], tl[index]] = [tl[index], tl[index + 1]];
     });
@@ -253,29 +342,45 @@ export default function Studio() {
   };
 
   const onNew = async () => {
-    const raw = window.prompt('Name for the new scene file (lowercase, e.g. "stack-push"):');
-    if (!raw) return;
-    const file = raw.trim().toLowerCase().replace(/\s+/g, '-');
-    if (!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(file)) { setNotice('Use lowercase letters, digits, - and _.'); return; }
-    if (scenes.some(s => s.name === file)) { setNotice(`${file}.json already exists.`); return; }
-    await api.save(file, newScene(raw.trim()));
-    await refreshList();
-    open(file);
+    setCreating(true);
   };
 
-  const exportAs = async (kind: 'png' | 'webm' | 'json') => {
-    setMenu(null);
+  const createScene = async (file: string, scene: SceneDoc) => {
+    await api.save(file, scene);
+    setCreating(false);
+    await refreshList();
+    await open(file, `Created ${scene.title}.`);
+  };
+
+  const importScene = async (file: File) => {
+    try {
+      const scene = JSON.parse(await file.text()) as SceneDoc;
+      const result = validateScene(scene);
+      if (!result.ok) throw new Error(result.errors[0]?.message ?? 'Invalid scene file.');
+      const base = file.name.replace(/\.json$/i, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-|-$/g, '').slice(0, 54) || 'imported-scene';
+      let next = base, n = 2;
+      while (scenes.some(item => item.name === next)) next = `${base}-${n++}`;
+      await api.save(next, scene); await refreshList(); await open(next, `Imported ${file.name}.`);
+    } catch (e) { setNotice(`Import failed: ${(e as Error).message}`); }
+    if (importRef.current) importRef.current.value = '';
+  };
+
+  const exportAs = async (request: ExportRequest) => {
     if (!compiled || !name || !doc) return;
     try {
-      if (kind === 'json') return download(new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json' }), `${name}.json`);
-      if (kind === 'png') return download(await snapshot(compiled, clock.get(), mode === 'setup'), `${name}-${clock.get().toFixed(2)}s.png`);
+      if (request.kind === 'json') { download(new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json' }), `${name}.json`); setExportOpen(false); return; }
+      if (request.kind === 'vtt') { download(new Blob([captionsVtt(compiled)], { type: 'text/vtt' }), `${name}.vtt`); setExportOpen(false); return; }
+      if (request.kind === 'notes') { download(new Blob([narrationNotes(doc, compiled)], { type: 'text/markdown' }), `${name}-notes.md`); setExportOpen(false); return; }
+      if (request.kind === 'png') { download(await snapshot(compiled, clock.get(), mode === 'setup', request.width), `${name}-${clock.get().toFixed(2)}s-${request.width}x${request.height}.png`); setExportOpen(false); return; }
       setPlaying(false);
       setExporting('Recording 0%');
-      const blob = await recordWebm(compiled, { onProgress: f => setExporting(`Recording ${Math.round(f * 100)}%`) });
+      exportAbort.current = new AbortController();
+      const blob = await recordWebm(compiled, { width: request.width, fps: request.fps, from: request.from, to: request.to, audio: request.audio, audioOffset: request.audioOffset, audioVolume: request.audioVolume, signal: exportAbort.current.signal, onProgress: f => setExporting(`Recording ${Math.round(f * 100)}%`) });
       download(blob, `${name}.webm`);
       setNotice(`Saved ${name}.webm (${(blob.size / 1e6).toFixed(1)} MB).`);
-    } catch (e) { setNotice(`Export failed: ${(e as Error).message}`); }
-    finally { setExporting(null); }
+      setExportOpen(false);
+    } catch (e) { setNotice((e as Error).name === 'AbortError' ? 'Export canceled.' : `Export failed: ${(e as Error).message}`); }
+    finally { setExporting(null); exportAbort.current = null; }
   };
 
   // ---------- keyboard ----------
@@ -299,7 +404,12 @@ export default function Studio() {
       else if (k === 'm' || k === 'M') { setPlaying(false); setMode(m => m === 'setup' ? 'animate' : 'setup'); }
       else if (k === 'v' || k === 'V') setView(v => v === 'scene' ? 'free' : 'scene');
       else if (k === 'f' || k === 'F') viewport.current?.focusSelected();
-      else if (k === 'Escape') { setSelection(null); setMenu(null); }
+      else if (k === 'p' || k === 'P') { setPlaying(false); setFocusMode(value => !value); }
+      else if (k === 'Escape') {
+        if (focusMode) setFocusMode(false);
+        else if (exporting) exportAbort.current?.abort();
+        else { setSelection(null); setMenu(null); setExportOpen(false); setCreating(false); setStoryboardOpen(false); }
+      }
       else if ((k === 'Delete' || k === 'Backspace') && selection) {
         e.preventDefault();
         if (selection.kind === 'object') onDelete(selection.id); else onStepAction(selection.index, 'delete');
@@ -309,20 +419,38 @@ export default function Studio() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  // Hooks must run on every render, so this stays above the loading-state return below.
+  const editorHidden = useMemo(() => {
+    if (!soloId || !compiled) return hiddenIds;
+    const visible = new Set<string>([soloId]);
+    for (let p = compiled.parents[soloId]; p; p = compiled.parents[p]) visible.add(p);
+    let changed = true;
+    while (changed) { changed = false; for (const id of compiled.order) if (compiled.parents[id] && visible.has(compiled.parents[id]!) && !visible.has(id)) { visible.add(id); changed = true; } }
+    return new Set(compiled.order.filter(id => !visible.has(id) || hiddenIds.has(id)));
+  }, [compiled, hiddenIds, soloId]);
+
   if (!doc || !compiled || !name) {
     return <div className="studio empty"><div className="empty-card"><Brand /><p>{notice || 'Loading scenes…'}</p>{!scenes.length && <button className="btn primary" onClick={onNew}>Create a scene</button>}</div></div>;
   }
 
-  const ref = doc.meta?.reference && showRef ? { src: `/scenes/${String(doc.meta.reference).replace(/^\.?\//, '')}`, opacity: refOpacity } : null;
-  const selectedId = selection?.kind === 'object' ? selection.id : null;
+  const ref = doc.meta?.reference && showRef ? {
+    src: `/scenes/${String(doc.meta.reference).replace(/^\.?\//, '')}`,
+    opacity: refOpacity,
+    offset: (Array.isArray(doc.meta.referenceOffset) ? doc.meta.referenceOffset : [0, 0]) as [number, number],
+    scale: typeof doc.meta.referenceScale === 'number' ? doc.meta.referenceScale : 1,
+    blend: String(doc.meta.referenceBlend ?? 'screen') as React.CSSProperties['mixBlendMode'],
+  } : null;
+  const selectedIds = selectedObjectIds(selection);
+  const selectedId = selectedIds.at(-1) ?? null;
   const saveLabel = { saved: 'Saved', pending: 'Unsaved', saving: 'Saving…', invalid: `${validation.errors.length} error${validation.errors.length === 1 ? '' : 's'} — not saved`, error: 'Save failed' }[save];
 
   return (
-    <div className="studio">
+    <div className={`studio${leftOpen ? '' : ' side-collapsed'}${rightOpen ? '' : ' inspector-collapsed'}${focusMode ? ' focus-mode' : ''}`} style={{ '--side-width': `${sideWidth}px`, '--inspector-width': `${inspectorWidth}px` } as React.CSSProperties}>
       <header className="topbar">
         <Brand />
+        <button className={`icon-btn panel-toggle${leftOpen ? ' on' : ''}`} aria-label="Toggle scenes and objects" onClick={() => setLeftOpen(value => !value)}>☰</button>
         <div className="doc-title"><strong>{doc.title}</strong><span className="mono muted">scenes/{name}.json</span></div>
-        <span className={`save-state ${save}`} role="status" onClick={() => save === 'invalid' && setSelection(null)}>{saveLabel}</span>
+        <button className={`save-state ${save}`} role="status" title={save === 'error' ? 'Retry saving' : save === 'invalid' ? 'Show scene issues' : undefined} onClick={() => { if (save === 'error') setSaveState('pending'); else if (save === 'invalid') setSelection(null); }}>{saveLabel}</button>
         <div className="tool-group" role="group" aria-label="History">
           <button className="icon-btn" onClick={undo} disabled={!history.current.past.length} aria-label="Undo" title="Undo (⌘Z)"><svg viewBox="0 0 16 16"><path d="M6 3 2 7l4 4M2.5 7H10a4 4 0 0 1 0 8H8" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
           <button className="icon-btn" onClick={redo} disabled={!history.current.future.length} aria-label="Redo" title="Redo (⇧⌘Z)"><svg viewBox="0 0 16 16"><path d="m10 3 4 4-4 4m3.5-4H6a4 4 0 0 0 0 8h2" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
@@ -336,49 +464,62 @@ export default function Studio() {
         </div>
         {doc.meta?.reference !== undefined && <button className={`btn ghost${showRef ? ' on' : ''}`} onClick={() => setShowRef(s => !s)}>Reference</button>}
         <div className="spacer" />
+        <a className="btn generate-link" href="/generate.html">Generate</a>
+        <button className="btn" onClick={() => setStoryboardOpen(true)}>Storyboard</button>
+        <button className={`btn ghost${focusMode ? ' on' : ''}`} onClick={() => { setPlaying(false); setFocusMode(true); }} title="Clean presentation view (P)">Present</button>
+        <button className={`icon-btn panel-toggle${rightOpen ? ' on' : ''}`} aria-label="Toggle inspector" onClick={() => setRightOpen(value => !value)}>◫</button>
+        <input ref={importRef} className="visually-hidden" type="file" accept="application/json,.json" aria-label="Import scene JSON" onChange={e => { const file = e.target.files?.[0]; if (file) importScene(file); }} />
+        <button className="btn" onClick={() => importRef.current?.click()}>Import</button>
         <div className="menu-anchor">
           <button className="btn" aria-expanded={menu === 'help'} onClick={() => setMenu(m => m === 'help' ? null : 'help')}>Shortcuts</button>
           {menu === 'help' && <Shortcuts onClose={() => setMenu(null)} />}
         </div>
-        <div className="menu-anchor">
-          <button className="btn primary" aria-expanded={menu === 'export'} disabled={!!exporting} onClick={() => setMenu(m => m === 'export' ? null : 'export')}>{exporting ?? 'Export'}</button>
-          {menu === 'export' && (
-            <ul className="menu right" role="menu" onMouseLeave={() => setMenu(null)}>
-              <li><button role="menuitem" onClick={() => exportAs('webm')}>Video (WebM, 1080p, real time)</button></li>
-              <li><button role="menuitem" onClick={() => exportAs('png')}>Current frame (PNG, 1080p)</button></li>
-              <li><button role="menuitem" onClick={() => exportAs('json')}>Scene file (JSON)</button></li>
-            </ul>
-          )}
-        </div>
+        <button className="btn primary" aria-expanded={exportOpen} onClick={() => setExportOpen(true)}>{exporting ?? 'Export'}</button>
       </header>
 
       {conflict && (
         <div className="banner" role="alert">
           <span>This scene changed on disk while you had unsaved edits.</span>
-          <button className="btn" onClick={() => { const cur = docRef.current; if (cur) history.current.past.push(cur); setDoc(conflict); setConflict(null); setSave('saved'); }}>Load disk version</button>
-          <button className="btn" onClick={() => { setConflict(null); setSave('pending'); }}>Keep mine</button>
+          <button className="btn" onClick={() => { const cur = docRef.current; if (cur) history.current.past.push(cur); setDoc(conflict); setConflict(null); setSaveState('saved'); if (name) clearDraft(name); }}>Load disk version</button>
+          <button className="btn" onClick={() => { setConflict(null); setSaveState('pending'); }}>Keep mine</button>
         </div>
       )}
 
       <Sidebar scenes={scenes} current={name} doc={doc} compiled={compiled} selection={selection}
-        onOpen={n => open(n)} onNew={onNew} onSelect={setSelection} onAdd={onAdd} />
+        onOpen={n => open(n)} onNew={onNew} onSelect={setSelection} onSelectObject={selectObject} onAdd={onAdd}
+        hiddenIds={hiddenIds} lockedIds={lockedIds} soloId={soloId}
+        onToggleHidden={id => setHiddenIds(current => { const next = new Set(current); if (next.has(id)) next.delete(id); else next.add(id); return next; })}
+        onToggleLocked={id => setLockedIds(current => { const next = new Set(current); if (next.has(id)) next.delete(id); else next.add(id); return next; })}
+        onSolo={id => setSoloId(current => current === id ? null : id)} />
+      {leftOpen && !focusMode && <ResizeHandle side="left" onResize={delta => setSideWidth(width => Math.max(180, Math.min(420, width + delta)))} />}
 
       <main className="stage-area">
-        <Viewport compiled={compiled} mode={mode} view={view} gizmo={gizmo} selectedId={selectedId} reference={ref}
-          onSelect={id => setSelection(id ? { kind: 'object', id } : null)} onTransform={onTransform} apiRef={viewport} />
+        <Viewport compiled={compiled} mode={mode} view={view} gizmo={gizmo} selectedId={selectedId} reference={ref} guides={guides} hiddenIds={editorHidden} lockedIds={lockedIds}
+          onSelect={selectObject} onTransform={onTransform} apiRef={viewport} />
         {notice && <div className="toast" role="status">{notice}</div>}
+        {focusMode && <button className="focus-exit btn" onClick={() => setFocusMode(false)}>Exit presentation <kbd>Esc</kbd></button>}
       </main>
 
-      <Inspector doc={doc} compiled={compiled} mode={mode} playing={playing} selection={selection} validation={validation} reference={ref}
-        onObjectProp={onObjectProp} onRename={onRename} onParent={onParent} onDelete={onDelete} onDuplicate={onDuplicate}
-        onStep={(i, s: Step) => edit(d => { d.timeline[i] = s; }, `step:${i}`)} onStepAction={onStepAction}
+      <Inspector doc={doc} sceneName={name} compiled={compiled} mode={mode} playing={playing} selection={selection} validation={validation} reference={ref} guides={guides}
+        onObjectProp={onObjectProp} onObjectWorldProp={(id, prop, value) => edit(d => setObjectBaseWorldTransform(d, compile(d), id, prop, value), `world:${id}:${prop}`)} onRename={onRename} onParent={onParent} onDelete={onDelete} onDuplicate={onDuplicate}
+        onStep={(i, s: Step) => edit(d => { d.timeline[i] = s; }, `step:${i}`)} onAddStep={onAddStep} onStepAction={onStepAction}
+        onGroup={onGroup} onAlign={onAlign} onDistribute={onDistribute} onDeleteMany={onDeleteMany}
         onScene={(recipe, key) => edit(recipe, `scene:${key}`)} onCameraFromView={onCameraFromView}
-        onReferenceOpacity={setRefOpacity} onSelect={setSelection} />
+        onReplaceScene={next => edit(d => { for (const key of Object.keys(d)) delete (d as unknown as Record<string, unknown>)[key]; Object.assign(d, next); }, 'scene:template')}
+        onCheckpoint={async () => {
+          if (!validation.ok) { setNotice('Fix validation errors before creating a checkpoint.'); return; }
+          if (await flush()) { await api.checkpoint(name); setNotice('Checkpoint created.'); }
+        }}
+        onReferenceOpacity={setRefOpacity} onUploadReference={async file => { try { const result = await api.uploadReference(file); edit(d => { d.meta = { ...d.meta, reference: result.path }; }, 'scene:reference'); setShowRef(true); } catch (e) { setNotice(`Reference upload failed: ${(e as Error).message}`); } }} onGuides={setGuides} onSelect={setSelection} />
+      {rightOpen && !focusMode && <ResizeHandle side="right" onResize={delta => setInspectorWidth(width => Math.max(240, Math.min(520, width - delta)))} />}
 
       <Timeline compiled={compiled} doc={doc} playing={playing} speed={speed} loop={loop} mode={mode}
-        selectedStep={selection?.kind === 'step' ? selection.index : null} selectedId={selectedId}
-        onTogglePlay={togglePlay} onSeek={seek} onSpeed={setSpeed} onLoop={setLoop}
+        loopRange={loopRange} selectedStep={selection?.kind === 'step' ? selection.index : null} selectedId={selectedId} selectedIds={selectedIds}
+        onTogglePlay={togglePlay} onSeek={seek} onSpeed={setSpeed} onLoop={setLoop} onLoopRange={range => { setLoopRange(range); if (range) { setLoop(true); seek(range[0]); } }}
         onMode={m => { setPlaying(false); setMode(m); }} onSelectStep={i => setSelection({ kind: 'step', index: i })} onRetime={onRetime} />
+      {creating && <NewSceneDialog existing={scenes.map(scene => scene.name)} onCancel={() => setCreating(false)} onCreate={createScene} />}
+      {exportOpen && <ExportDialog compiled={compiled} loopRange={loopRange} busy={exporting} onClose={() => setExportOpen(false)} onExport={exportAs} onCancel={() => exportAbort.current?.abort()} />}
+      {storyboardOpen && <StoryboardDialog scenes={scenes} currentName={name} currentDoc={doc} onClose={() => setStoryboardOpen(false)} onOpen={next => { setStoryboardOpen(false); open(next); }} />}
     </div>
   );
 }
@@ -390,10 +531,20 @@ function Brand() {
 function Shortcuts({ onClose }: { onClose(): void }) {
   const rows: [string, string][] = [
     ['Space', 'Play / pause'], ['← →', 'Step 0.1s (⇧ 1s)'], ['Home / End', 'Start / end'], ['M', 'Setup ↔ Animate'],
-    ['V', 'Scene cam ↔ Free cam'], ['W E R', 'Move / rotate / scale'], ['F', 'Focus selection (free cam)'],
+    ['V', 'Scene cam ↔ Free cam'], ['W E R', 'Move / rotate / scale'], ['F', 'Focus selection (free cam)'], ['P', 'Presentation view'],
     ['⌘Z / ⇧⌘Z', 'Undo / redo'], ['⌘D', 'Duplicate object'], ['⌫', 'Delete selection'], ['Esc', 'Clear selection'],
   ];
   return <div className="menu right shortcuts" role="dialog" aria-label="Keyboard shortcuts" onMouseLeave={onClose}>
     <dl>{rows.map(([k, v]) => <div key={k}><dt><kbd>{k}</kbd></dt><dd>{v}</dd></div>)}</dl>
   </div>;
+}
+
+function ResizeHandle({ side, onResize }: { side: 'left' | 'right'; onResize(delta: number): void }) {
+  return <div className={`panel-resize ${side}`} role="separator" aria-orientation="vertical" onPointerDown={e => {
+    const element = e.currentTarget, start = e.clientX; element.setPointerCapture(e.pointerId);
+    let previous = start;
+    const move = (event: PointerEvent) => { onResize(event.clientX - previous); previous = event.clientX; };
+    const up = () => { element.removeEventListener('pointermove', move); element.removeEventListener('pointerup', up); };
+    element.addEventListener('pointermove', move); element.addEventListener('pointerup', up);
+  }} />;
 }

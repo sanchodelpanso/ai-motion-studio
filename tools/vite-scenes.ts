@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin, ViteDevServer } from 'vite';
 import { sceneReference, validateScene } from '../src/engine/index.ts';
-import { NAME_PATTERN, ROOT, SCENES_DIR, formatScene, listScenes, readSceneText, withSchema, writeSceneText } from './scene-store.ts';
+import { NAME_PATTERN, ROOT, SCENES_DIR, backupScene, formatScene, listSceneHistory, listScenes, readSceneHistory, readSceneText, withSchema, writeSceneText } from './scene-store.ts';
 
 export const APP_ID = 'cs-motion-studio';
 
@@ -16,12 +18,24 @@ function body(req: IncomingMessage): Promise<string> {
   });
 }
 
-function send(res: ServerResponse, status: number, payload: unknown, type = 'application/json') {
+function binaryBody(req: IncomingMessage): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = []; let size = 0;
+    req.on('data', chunk => { const value = Buffer.from(chunk); size += value.length; if (size > 10_000_000) reject(new Error('File too large')); else chunks.push(value); });
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
+}
+
+function send(res: ServerResponse, status: number, payload: unknown, type = 'application/json', headers: Record<string, string> = {}) {
   res.statusCode = status;
   res.setHeader('Content-Type', type);
   res.setHeader('Cache-Control', 'no-store');
+  for (const [key, value] of Object.entries(headers)) res.setHeader(key, value);
   res.end(typeof payload === 'string' ? payload : JSON.stringify(payload));
 }
+
+const etag = (text: string) => `"${createHash('sha1').update(text).digest('hex')}"`;
 
 /**
  * Scene files in scenes/ are the shared source of truth: the studio edits them through
@@ -56,26 +70,60 @@ export function scenesApi(): Plugin {
         try {
           if (url.pathname === '/api/health') return send(res, 200, { app: APP_ID, root: ROOT });
           if (url.pathname === '/api/reference') return send(res, 200, sceneReference(), 'text/markdown; charset=utf-8');
+          if (url.pathname === '/api/assets/reference' && req.method === 'POST') {
+            const original = String(req.headers['x-file-name'] ?? 'reference.png');
+            const ext = path.extname(original).toLowerCase();
+            if (!['.png', '.jpg', '.jpeg', '.webp', '.gif'].includes(ext)) return send(res, 400, { error: 'Use PNG, JPEG, WebP or GIF.' });
+            const stem = path.basename(original, ext).toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'reference';
+            const refs = path.join(SCENES_DIR, 'refs'); await mkdir(refs, { recursive: true });
+            const file = `${stem}-${Date.now()}${ext}`;
+            await writeFile(path.join(refs, file), await binaryBody(req));
+            return send(res, 200, { path: `refs/${file}` });
+          }
           if (url.pathname === '/api/open' && req.method === 'POST') {
             const { name } = JSON.parse(await body(req));
             server.ws.send('cs-motion:open', { name });
             return send(res, 200, { ok: true });
           }
           if (url.pathname === '/api/scenes' && req.method === 'GET') return send(res, 200, await listScenes());
+          const history = /^\/api\/scenes\/([^/]+)\/history$/.exec(url.pathname);
+          if (history) {
+            const name = decodeURIComponent(history[1]);
+            if (!NAME_PATTERN.test(name)) return send(res, 400, { error: 'Invalid scene name' });
+            if (req.method === 'GET') return send(res, 200, await listSceneHistory(name));
+          }
+          const checkpoint = /^\/api\/scenes\/([^/]+)\/checkpoint$/.exec(url.pathname);
+          if (checkpoint && req.method === 'POST') {
+            const name = decodeURIComponent(checkpoint[1]);
+            if (!NAME_PATTERN.test(name)) return send(res, 400, { error: 'Invalid scene name' });
+            const file = await backupScene(name);
+            return send(res, 200, { ok: true, id: file ? path.basename(file) : null });
+          }
+          const version = /^\/api\/scenes\/([^/]+)\/history\/([^/]+)$/.exec(url.pathname);
+          if (version && req.method === 'GET') {
+            const name = decodeURIComponent(version[1]), id = decodeURIComponent(version[2]);
+            if (!NAME_PATTERN.test(name)) return send(res, 400, { error: 'Invalid scene name' });
+            return send(res, 200, await readSceneHistory(name, id));
+          }
           const match = /^\/api\/scenes\/([^/]+)$/.exec(url.pathname);
           if (match) {
             const name = decodeURIComponent(match[1]);
             if (!NAME_PATTERN.test(name)) return send(res, 400, { error: 'Invalid scene name' });
-            if (req.method === 'GET') return send(res, 200, await readSceneText(name));
+            if (req.method === 'GET') { const text = await readSceneText(name); return send(res, 200, text, 'application/json', { ETag: etag(text) }); }
             if (req.method === 'PUT') {
               const doc = JSON.parse(await body(req));
               const validation = validateScene(doc);
               if (!validation.ok) return send(res, 422, validation);
               const text = formatScene(withSchema(doc));
+              const expected = req.headers['if-match'];
+              if (expected) {
+                const current = await readSceneText(name).catch(() => '');
+                if (current && expected !== etag(current)) return send(res, 409, { error: 'The scene changed on disk. Review the incoming version before saving again.' });
+              }
               ownWrites.set(name, text);
               await writeSceneText(name, text);
               server.ws.send('cs-motion:scene-list', {});
-              return send(res, 200, { ok: true, warnings: validation.warnings });
+              return send(res, 200, { ok: true, warnings: validation.warnings }, 'application/json', { ETag: etag(text) });
             }
           }
           send(res, 404, { error: 'Not found' });

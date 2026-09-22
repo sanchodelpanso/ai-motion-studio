@@ -245,6 +245,43 @@ class Text extends Primitive {
   }
 }
 
+// ---------- code and variables ----------
+
+class CodePanel extends Primitive {
+  private panelMat = this.track(standard('#171a1f', 0.7));
+  private highlightMat = this.track(new THREE.MeshBasicMaterial({ color: '#e8603c', transparent: true, opacity: 0.28 }), 0.28);
+  private panel = this.mesh(new THREE.BufferGeometry(), this.panelMat);
+  private highlight = this.mesh(new THREE.BufferGeometry(), this.highlightMat, this.root, false);
+  private lines: TextMesh[] = [];
+  private variables = this.text(false);
+  private geo = { panel: '', highlight: '' };
+
+  update(p: Props) {
+    const [w, h] = p.size as [number, number], fontSize = n(p.fontSize), lineHeight = fontSize * 1.45;
+    const panelKey = keyOf(p.size);
+    if (panelKey !== this.geo.panel) { this.geo.panel = panelKey; this.panel.geometry.dispose(); this.panel.geometry = new RoundedBoxGeometry(w, h, 0.12, 4, 0.08); }
+    paint(this.panelMat, p.color, 0);
+    const codeLines = s(p.code).split('\n');
+    while (this.lines.length < codeLines.length) this.lines.push(this.text(true));
+    this.lines.forEach((line, index) => {
+      line.visible = index < codeLines.length;
+      if (!line.visible) return;
+      line.set({ text: codeLines[index], color: s(p.textColor), font: 'mono', size: fontSize, align: 'left', weight: index === Math.round(n(p.activeLine)) ? 650 : 450, maxWidth: w - 0.45 });
+      line.position.set(-w / 2 + 0.22, h / 2 - 0.25 - fontSize / 2 - index * lineHeight, 0.065);
+    });
+    const active = Math.round(n(p.activeLine));
+    this.highlight.visible = active >= 0 && active < codeLines.length;
+    if (this.highlight.visible) {
+      const key = keyOf(w, lineHeight);
+      if (key !== this.geo.highlight) { this.geo.highlight = key; this.highlight.geometry.dispose(); this.highlight.geometry = new THREE.PlaneGeometry(w - 0.24, lineHeight); }
+      this.highlight.position.set(0, h / 2 - 0.25 - fontSize / 2 - active * lineHeight, 0.064);
+      this.highlightMat.color.set(s(p.highlightColor));
+    }
+    this.variables.set({ text: s(p.variables), color: s(p.variableColor), font: 'mono', size: fontSize * 0.92, align: 'left', weight: 600, maxWidth: w - 0.44 });
+    this.variables.position.set(-w / 2 + 0.22, -h / 2 + 0.24, 0.066);
+  }
+}
+
 const tmpQ = new THREE.Quaternion();
 function faceCamera(obj: THREE.Object3D, camera: THREE.Camera) {
   obj.parent!.getWorldQuaternion(tmpQ);
@@ -385,6 +422,11 @@ class Shape extends Primitive {
         case 'sphere': return new THREE.SphereGeometry(0.5, 48, 32).scale(x, y, z);
         case 'cylinder': return new THREE.CylinderGeometry(0.5, 0.5, 1, 48).scale(x, y, z);
         case 'cone': return new THREE.ConeGeometry(0.5, 1, 48).scale(x, y, z);
+        case 'capsule': {
+          // True capsule proportions: rounded ends keep their shape instead of stretching.
+          const r = Math.max(1e-3, Math.min(x, z) / 2);
+          return new THREE.CapsuleGeometry(r, Math.max(0, y - 2 * r), 12, 32).scale(x / (2 * r), 1, z / (2 * r));
+        }
         case 'torus': return new THREE.TorusGeometry(0.4, 0.1, 24, 64).scale(x, y, z);
         case 'plane': return new THREE.PlaneGeometry(1, 1).scale(x, y, 1);
         default: return new THREE.BoxGeometry(x, y, z);
@@ -402,5 +444,5 @@ class Group extends Primitive {
 }
 
 export const PRIMITIVE_CLASSES: Record<string, new (id: string) => Primitive> = {
-  block: Block, locker: Locker, frame: Frame, text: Text, arrow: Arrow, bracket: Bracket, pointer: Pointer, node: Node, shape: Shape, group: Group,
+  block: Block, locker: Locker, frame: Frame, text: Text, code: CodePanel, arrow: Arrow, bracket: Bracket, pointer: Pointer, node: Node, shape: Shape, group: Group,
 };

@@ -24,8 +24,11 @@ interface Props {
   view: View;
   gizmo: GizmoMode;
   selectedId: string | null;
-  reference: { src: string; opacity: number } | null;
-  onSelect(id: string | null): void;
+  reference: { src: string; opacity: number; offset?: [number, number]; scale?: number; blend?: React.CSSProperties['mixBlendMode'] } | null;
+  guides?: boolean;
+  hiddenIds?: Set<string>;
+  lockedIds?: Set<string>;
+  onSelect(id: string | null, additive?: boolean): void;
   onTransform(id: string, change: TransformChange, phase: 'start' | 'move' | 'end'): void;
   apiRef: React.RefObject<ViewportApi | null>;
 }
@@ -38,6 +41,8 @@ export default function Viewport(props: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const latest = useRef(props);
   latest.current = props;
+  const invalidateRef = useRef<() => void>(() => undefined);
+  useEffect(() => { invalidateRef.current(); });
 
   useEffect(() => {
     const renderer = new SceneRenderer(canvas.current!);
@@ -57,7 +62,9 @@ export default function Viewport(props: Props) {
 
     let loaded: Compiled | null = null;
     let drag: { id: string; snapshot: TransformChange } | null = null;
-    let raf = 0;
+    let raf = 0, dirty = true;
+    const invalidate = () => { dirty = true; if (!raf) raf = requestAnimationFrame(tick); };
+    invalidateRef.current = invalidate;
 
     const resetFree = () => {
       const cam = latest.current.compiled.cameraBase;
@@ -89,6 +96,7 @@ export default function Viewport(props: Props) {
       if (p.compiled !== loaded) { renderer.load(p.compiled); loaded = p.compiled; layout(); }
       const state = p.mode === 'setup' ? sampleBase(p.compiled) : sample(p.compiled, clock.get());
       renderer.apply(state, { ghostHidden: p.mode === 'setup' });
+      for (const id of p.hiddenIds ?? []) { const object = renderer.object3d(id); if (object) object.visible = false; }
       const target = p.selectedId ? renderer.object3d(p.selectedId) : undefined;
       // The gizmo owns the dragged transform until the edit round-trips through the document.
       if (drag && target) {
@@ -96,7 +104,7 @@ export default function Viewport(props: Props) {
         target.rotation.set(...(drag.snapshot.rotation.map(d => d * Math.PI / 180) as Vec3));
         target.scale.set(...drag.snapshot.scale);
       }
-      const movable = !!target && p.selectedId !== null && PRIMITIVES[p.compiled.types[p.selectedId]]?.transform;
+      const movable = !!target && p.selectedId !== null && !p.lockedIds?.has(p.selectedId) && PRIMITIVES[p.compiled.types[p.selectedId]]?.transform;
       if (movable && gizmo.object !== target) gizmo.attach(target!);
       if (!movable && gizmo.object) gizmo.detach();
       gizmo.setMode(p.gizmo);
@@ -104,12 +112,15 @@ export default function Viewport(props: Props) {
       gizmo.camera = camera;
       helper.visible = !!movable;
       orbit.enabled = p.view === 'free' && !gizmo.dragging;
-      if (p.view === 'free') orbit.update();
+      const orbitMoving = p.view === 'free' ? orbit.update() : false;
       grid.visible = p.view === 'free';
       grid.position.y = p.compiled.stage.floorY;
       box.visible = !!target && target.visible;
       if (target) box.setFromObject(target);
       renderer.render(camera, { captions: p.view === 'scene' && p.mode === 'animate' });
+      dirty = false;
+      raf = 0;
+      if (orbitMoving || drag) invalidate();
     };
 
     const layout = () => {
@@ -123,9 +134,12 @@ export default function Viewport(props: Props) {
       renderer.setSize(w, h, Math.min(2, window.devicePixelRatio));
       freeCam.aspect = w / h;
       freeCam.updateProjectionMatrix();
+      invalidate();
     };
     const observer = new ResizeObserver(layout);
     observer.observe(wrap.current!);
+    const unsubscribeClock = clock.subscribe(invalidate);
+    orbit.addEventListener('change', invalidate);
 
     let down: { x: number; y: number } | null = null;
     const el = canvas.current!;
@@ -135,7 +149,7 @@ export default function Viewport(props: Props) {
       down = null;
       const rect = el.getBoundingClientRect();
       const ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
-      latest.current.onSelect(renderer.pick(ndc, latest.current.view === 'free' ? freeCam : renderer.camera));
+      latest.current.onSelect(renderer.pick(ndc, latest.current.view === 'free' ? freeCam : renderer.camera), e.shiftKey || e.metaKey || e.ctrlKey);
     };
     el.addEventListener('pointerdown', onDown);
     el.addEventListener('pointerup', onUp);
@@ -152,9 +166,12 @@ export default function Viewport(props: Props) {
       },
     };
 
-    tick();
+    invalidate();
     return () => {
       cancelAnimationFrame(raf);
+      unsubscribeClock();
+      orbit.removeEventListener('change', invalidate);
+      invalidateRef.current = () => undefined;
       observer.disconnect();
       el.removeEventListener('pointerdown', onDown);
       el.removeEventListener('pointerup', onUp);
@@ -168,7 +185,8 @@ export default function Viewport(props: Props) {
     <div className="viewport" ref={wrap}>
       <div className="viewport-frame" ref={frame}>
         <canvas ref={canvas} aria-label="Scene preview" />
-        {props.reference && <img className="reference" src={props.reference.src} alt="" style={{ opacity: props.reference.opacity }} />}
+        {props.reference && <img className="reference" src={props.reference.src} alt="" style={{ opacity: props.reference.opacity, transform: `translate(${props.reference.offset?.[0] ?? 0}%, ${props.reference.offset?.[1] ?? 0}%) scale(${props.reference.scale ?? 1})`, mixBlendMode: props.reference.blend ?? 'screen' }} />}
+        {props.guides && <div className="safe-guides" aria-hidden="true"><span className="guide-title" /><span className="guide-action" /><i className="guide-v" /><i className="guide-h" /></div>}
         {props.mode === 'setup' && <div className="viewport-badge">Setup · editing starting positions</div>}
       </div>
     </div>

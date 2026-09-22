@@ -111,6 +111,21 @@ export const PRIMITIVES: Record<string, PrimitiveSpec> = {
       billboard: p('boolean', false, 'Always face the camera.'),
     },
   },
+  code: {
+    doc: 'Code and variable panel for synchronized algorithm traces. Animate activeLine and variables with `set` or `to` steps.',
+    transform: true,
+    props: {
+      size: p('vec2', [5, 3.4], 'Panel width and height.'),
+      code: p('string', 'for i = n - 1 down to index:\\n  a[i + 1] = a[i]', 'Code lines separated by \\n.'),
+      activeLine: p('number', 0, 'Zero-based highlighted line; use -1 for no highlight.', { min: -1, interp: 'step' }),
+      variables: p('string', 'i = 4', 'Variable values shown below the code.'),
+      color: p('color', '#171a1f', 'Panel background.'),
+      textColor: p('color', '#e9eaec', 'Code text color.'),
+      highlightColor: p('color', PALETTE.accent, 'Active-line highlight color.'),
+      variableColor: p('color', PALETTE.yellow, 'Variable text color.'),
+      fontSize: p('number', 0.28, 'Code text height.', { min: 0.08, max: 0.8 }),
+    },
+  },
   arrow: {
     doc: 'Tube arrow between two anchors. An anchor is a point [x,y,z], an object id, or {"id","offset"}. Endpoints follow moving objects. Lives in world space.',
     transform: false,
@@ -165,7 +180,7 @@ export const PRIMITIVES: Record<string, PrimitiveSpec> = {
     doc: 'Plain geometry for props and backdrops.',
     transform: true,
     props: {
-      shape: p('enum', 'box', 'Geometry.', { options: ['box', 'sphere', 'cylinder', 'cone', 'torus', 'plane'] }),
+      shape: p('enum', 'box', 'Geometry.', { options: ['box', 'sphere', 'cylinder', 'cone', 'capsule', 'torus', 'plane'] }),
       size: p('vec3', [1, 1, 1], 'Bounding size [x, y, z].'),
       color: p('color', '#8a93a3', 'Color.'),
       roughness: p('number', 0.6, 'Surface roughness 0-1.', { min: 0, max: 1 }),
@@ -201,7 +216,7 @@ export const ASPECTS: Record<string, [number, number]> = { '16:9': [1280, 720], 
 export const EASES = ['linear', 'inQuad', 'outQuad', 'inOutQuad', 'inCubic', 'outCubic', 'inOutCubic', 'inOutSine', 'outBack', 'inOutBack', 'outBounce', 'outElastic'] as const;
 export type EaseName = typeof EASES[number];
 
-export type ParamKind = 'props' | 'number' | 'string' | 'color' | 'vec3' | 'vec3|id' | 'number|vec3' | 'enum';
+export type ParamKind = 'props' | 'number' | 'string' | 'color' | 'vec3' | 'vec3|id' | 'number|vec3' | 'enum' | 'boolean';
 export interface ParamSpec { kind: ParamKind; doc: string; required?: boolean; options?: readonly string[]; default?: unknown }
 
 export interface VerbSpec {
@@ -279,12 +294,15 @@ export const VERBS: Record<string, VerbSpec> = {
 };
 
 export const STEP_COMMON: Record<string, ParamSpec> = {
+  id: { kind: 'string', doc: 'Stable editor identifier for this step. Optional in hand-authored files.' },
   at: { kind: 'string', doc: 'When to start. Omit = when the previous step ends. Number = absolute seconds. "<" = with the previous step, "<+0.2" = 0.2s after it starts, ">" / ">+0.3" = after it ends, "+=0.5" = 0.5s after everything so far, "label" / "label+0.5".' },
   duration: { kind: 'number', doc: 'Seconds per target. Defaults per verb.' },
   ease: { kind: 'enum', doc: 'Easing curve.', options: EASES },
   target: { kind: 'string', doc: 'Object id or list of ids.' },
   stagger: { kind: 'number', doc: 'With several targets: seconds between each target starting.' },
   staggerFrom: { kind: 'enum', doc: 'Stagger order.', options: ['start', 'end', 'center'] },
+  repeat: { kind: 'number', doc: 'Run the step this many times back to back, e.g. keep spinning (whole number, default 1).' },
+  yoyo: { kind: 'boolean', doc: 'With repeat: every second run goes back to where the step started (bounce, swing, blink).' },
   note: { kind: 'string', doc: 'Narration cue shown in the studio timeline.' },
 };
 

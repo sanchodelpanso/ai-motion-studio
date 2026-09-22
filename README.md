@@ -52,6 +52,40 @@ npm run scene -- open array-insertion
 npm run scene -- reference                           # full format reference
 ```
 
+## Generate 3D models from a prompt
+
+Open http://127.0.0.1:5173/generate.html (or **Generate** in the Studio's top bar). Describe an object and how it moves, and a model builds it out of shapes and animates it. Choose the engine in the top bar:
+
+| Engine | Setup | Good for |
+| --- | --- | --- |
+| **Local · Ollama** | `ollama serve`, then `ollama pull qwen3-coder:30b` | Private, free, about 10-20 s per model; simple, blocky results |
+| **Claude · CLI** | [Claude Code](https://claude.com/claude-code) installed and signed in (run `claude` once) | Noticeably better models and motion; about 15-30 s and a few cents per model at low effort |
+
+For Claude, pick the model (Sonnet, Opus, Fable, Haiku) and, under Settings, the effort. It runs through your own Claude Code sign-in (plan usage or API key). The dev server starts `claude -p` in an empty temporary folder, with every tool turned off and without this project's MCP servers, skills or saved sessions, so Claude can only reply with text. Requests from other websites are refused. If `claude` is not on your `PATH`, set `CLAUDE_BIN` before `npm run dev`.
+
+- **Live build-up:** parts appear in the preview while the model is still writing. With Claude, "Thinking" shows while it plans.
+- **Refine:** "Change this model" sends the current model plus your request, so edits keep everything else.
+- **Reference image:** attach a picture to model from, with Claude or an Ollama vision model (for example `qwen3-vl:8b-instruct`).
+- **Versions:** every generation and change is kept in this browser. **Save to Studio** writes `scenes/<name>.json`, where you can edit it by hand or ask Claude to improve it.
+- **How it was made:** the attempts, tokens, time, cost (Claude), automatic fixes and the raw reply.
+
+Both engines share one pipeline in `src/generator/`. It exists mostly for small local models, and it also catches Claude's occasional slips:
+
+1. **Constrained output (Ollama).** Decoding follows a JSON Schema with only groups and shapes, one branch per verb. Required fields (sizes, colors, `parent`, durations, `repeat`) can't be skipped.
+2. **Teaching prompt.** Modeling rules plus part recipes: wheels on axles, limbs at joints, hinges, rotors, orbits, bounces, one root group per model.
+3. **Normalizer.** Repairs what models commonly get wrong (named colors, synonyms, bad ids, a forgotten `parent`, motions queued one after another) and reports each fix.
+4. **Repair loop.** Remaining validation errors go back to the model. After the last attempt, only the broken pieces are dropped.
+5. **Framing.** The camera and floor are computed from the model's extent over its whole animation. Large flat props like roads don't shrink the model. A model that travels is followed by a camera that lags a little, so the movement stays visible.
+
+The same pipeline runs from the terminal. It saves the scene and renders a storyboard:
+
+```sh
+npm run generate -- "a lighthouse with a rotating lamp" --model qwen3-coder:30b --name lighthouse
+npm run generate -- "a lighthouse with a rotating lamp" --engine claude --model sonnet --effort low
+```
+
+The dev server forwards `/ollama` to `http://127.0.0.1:11434`. To use another Ollama, set `OLLAMA_HOST` before `npm run dev`, or `OLLAMA_URL` for the CLI.
+
 ## Edit by hand in the studio
 
 - **Setup / Animate** (`M`). Setup edits where objects start. Objects that appear later show as ghosts so you can still select them. In Animate, a drag or inspector change becomes a keyframe step that ends at the playhead.
@@ -97,6 +131,9 @@ Steps run one after another unless `at` says otherwise (`"<"` = with the previou
 | `src/engine/validate.ts` | Errors and warnings with paths and suggestions |
 | `src/render/` | Three.js renderer, primitive library, caption layer, and the headless render page |
 | `src/studio/` | React editor: viewport, timeline, inspector, history, autosave, live reload, export |
+| `src/generator/` | Prompt-to-model generator: Ollama and Claude CLI clients, output schema and prompt, normalizer, auto-framing, repair pipeline, and the `/generate.html` page |
+| `tools/claude-cli.ts`, `tools/vite-claude.ts` | Runs `claude -p` isolated and streams it to the page (`/api/claude/*`) |
+| `scripts/generate.ts` | `npm run generate`: the same pipeline from the terminal |
 | `tools/` | Scene files on disk, the dev-server API plugin, the headless render service, shared authoring helpers |
 | `mcp/` | MCP server and the authoring guide (`guide.md`) |
 | `scripts/scene.ts` | CLI; `npm run gen` regenerates the schema and the skill reference |
@@ -108,8 +145,8 @@ To add a primitive, add its properties to `PRIMITIVES` in `registry.ts` and a cl
 ## Checks
 
 ```sh
-npm test               # engine, MCP server over stdio (renders with Chrome), 2D model
-npm run test:browser   # studio and 2D app in Chrome
+npm test               # engine, generator pipeline, Claude CLI runner (fake CLI), MCP server over stdio (renders with Chrome), 2D model
+npm run test:browser   # studio, generator (Ollama and Claude mocked) and 2D app in Chrome
 npm run build
 ```
 

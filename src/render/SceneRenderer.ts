@@ -79,6 +79,7 @@ export class SceneRenderer {
   private hemi = new THREE.HemisphereLight('#ffffff', '#3a3f47', 0.4);
   private floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.3 }));
   private stageKey = '';
+  private keyDirection = new THREE.Vector3(5, 10, 8).normalize();
 
   constructor(canvas: HTMLCanvasElement | OffscreenCanvas, opts: { preserveDrawingBuffer?: boolean } = {}) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: !!opts.preserveDrawingBuffer, powerPreference: 'high-performance' });
@@ -125,7 +126,7 @@ export class SceneRenderer {
     this.scene.environmentIntensity = light.env;
     this.hemi.intensity = light.hemi;
     this.key.intensity = light.key;
-    this.key.position.set(...(light.keyPos as unknown as Vec3));
+    this.keyDirection.fromArray(light.keyPos as unknown as number[]).normalize();
     this.fill.intensity = light.fill;
     this.renderer.toneMappingExposure = light.exposure;
     this.floor.visible = stage.floor;
@@ -199,6 +200,22 @@ export class SceneRenderer {
     this.camera.fov = fov;
     this.camera.updateProjectionMatrix();
     this.camera.lookAt(...target);
+    this.fitRig(new THREE.Vector3(...target), this.camera.position.distanceTo(new THREE.Vector3(...target)));
+  }
+
+  /** Scale fog, the key light and its shadow volume to what the camera frames, so tiny and huge models both light well. */
+  private fitRig(center: THREE.Vector3, distance: number) {
+    const reach = Math.max(4, distance);
+    this.key.target.position.copy(center);
+    this.key.position.copy(center).addScaledVector(this.keyDirection, reach * 1.6);
+    const cam = this.key.shadow.camera;
+    const extent = reach * 1.1;
+    if (Math.abs(cam.right - extent) > 1e-3) {
+      Object.assign(cam, { left: -extent, right: extent, top: extent, bottom: -extent, near: 0.1, far: reach * 4 });
+      cam.updateProjectionMatrix();
+    }
+    const fog = this.scene.fog as THREE.Fog | null;
+    if (fog) { fog.near = reach * 3.5; fog.far = reach * 9; }
   }
 
   private context(camera: THREE.Camera): UpdateContext {

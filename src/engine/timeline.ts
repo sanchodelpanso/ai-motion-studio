@@ -182,11 +182,19 @@ function staggerDelays(step: Step, count: number): number[] {
   });
 }
 
-export function stepSpan(step: Step, targets: string[]): number {
+export function repeatsOf(step: Step): number {
+  return typeof step.repeat === 'number' && step.repeat >= 1 ? Math.min(1000, Math.floor(step.repeat)) : 1;
+}
+
+/** One run of a step for one target. A highlight with `hold` also includes its return. */
+export function iterationLength(step: Step): number {
   const d = stepDuration(step);
+  return step.do === 'highlight' && typeof step.hold === 'number' ? 2 * d + Math.max(0, step.hold) : d;
+}
+
+export function stepSpan(step: Step, targets: string[]): number {
   const delays = staggerDelays(step, Math.max(1, targets.length));
-  const hold = step.do === 'highlight' && typeof step.hold === 'number' ? d + Math.max(0, step.hold) : 0;
-  return d + hold + Math.max(0, ...delays);
+  return iterationLength(step) * repeatsOf(step) + Math.max(0, ...delays);
 }
 
 function summarize(step: Step, targets: string[]): string {
@@ -292,113 +300,139 @@ export function compile(doc: SceneDoc): Compiled {
     const arcOf = (arc: unknown): Vec3 | undefined => typeof arc === 'number' ? [0, arc, 0] : isVec(arc, 3) ? arc as Vec3 : undefined;
     const props = (step.props && typeof step.props === 'object' ? step.props : {}) as Record<string, unknown>;
 
-    if (step.do === 'camera') {
-      for (const k of ['position', 'lookAt', 'fov'] as const) if (step[k] !== undefined) add(CAMERA_ID, k, rs.start, rs.start + d, () => ({ to: normalizeValue(CAMERA_PROPS[k], step[k]) }));
-      continue;
-    }
-    if (step.do === 'orbit') {
-      add(CAMERA_ID, 'position', rs.start, rs.start + d, cur => ({ to: rotateY(cur as Vec3, valueAt(CAMERA_ID, 'lookAt', rs.start) as Vec3, Number(step.degrees) || 0) }), { orbitDegrees: Number(step.degrees) || 0 });
-      continue;
-    }
-    if (step.do === 'swap') {
-      const [a, b] = rs.targets;
-      if (!a || !b) continue;
-      const h = typeof step.arc === 'number' ? step.arc : 1.2;
-      add(a, 'position', rs.start, rs.start + d, () => ({ to: valueAt(b, 'position', rs.start) }), { arc: [0, h, 0] });
-      add(b, 'position', rs.start, rs.start + d, () => ({ to: valueAt(a, 'position', rs.start) }), { arc: [0, 0, h * 0.9] });
-      continue;
-    }
-    if (targetsOf(step).includes(CAMERA_ID) && (step.do === 'to' || step.do === 'set' || step.do === 'by')) {
-      for (const [k, v] of Object.entries(props)) {
-        if (!CAMERA_PROPS[k]) continue;
-        add(CAMERA_ID, k, rs.start, step.do === 'set' ? rs.start : rs.start + d, cur => ({ to: step.do === 'by' ? addDelta(CAMERA_PROPS[k].kind, cur, v) : normalizeValue(CAMERA_PROPS[k], v) }));
+    const expand = (t0: number) => {
+      if (step.do === 'camera') {
+        for (const k of ['position', 'lookAt', 'fov'] as const) if (step[k] !== undefined) add(CAMERA_ID, k, t0, t0 + d, () => ({ to: normalizeValue(CAMERA_PROPS[k], step[k]) }));
+        return;
       }
-    }
+      if (step.do === 'orbit') {
+        add(CAMERA_ID, 'position', t0, t0 + d, cur => ({ to: rotateY(cur as Vec3, valueAt(CAMERA_ID, 'lookAt', t0) as Vec3, Number(step.degrees) || 0) }), { orbitDegrees: Number(step.degrees) || 0 });
+        return;
+      }
+      if (step.do === 'swap') {
+        const [a, b] = rs.targets;
+        if (!a || !b) return;
+        const h = typeof step.arc === 'number' ? step.arc : 1.2;
+        add(a, 'position', t0, t0 + d, () => ({ to: valueAt(b, 'position', t0) }), { arc: [0, h, 0] });
+        add(b, 'position', t0, t0 + d, () => ({ to: valueAt(a, 'position', t0) }), { arc: [0, 0, h * 0.9] });
+        return;
+      }
+      if (targetsOf(step).includes(CAMERA_ID) && (step.do === 'to' || step.do === 'set' || step.do === 'by')) {
+        for (const [k, v] of Object.entries(props)) {
+          if (!CAMERA_PROPS[k]) continue;
+          add(CAMERA_ID, k, t0, step.do === 'set' ? t0 : t0 + d, cur => ({ to: step.do === 'by' ? addDelta(CAMERA_PROPS[k].kind, cur, v) : normalizeValue(CAMERA_PROPS[k], v) }));
+        }
+      }
 
-    rs.targets.forEach((id, i) => {
-      const s = rs.start + delays[i], e = s + d, spec = specs[id];
-      const shown = (cur: unknown) => (cur as number) < 0.01 ? 1 : cur;
-      switch (step.do) {
-        case 'to': case 'set': case 'by':
-          for (const [k, v] of Object.entries(props)) {
-            if (!spec[k]) continue;
-            add(id, k, s, step.do === 'set' ? s : e,
-              cur => ({ to: step.do === 'by' ? addDelta(spec[k].kind, cur, v) : normalizeValue(spec[k], v) }),
-              k === 'position' ? { arc: arcOf(step.arc) } : {});
-          }
-          break;
-        case 'move': {
-          const dest = step.to, offset = isVec(step.offset, 3) ? step.offset : [0, 0, 0];
-          add(id, 'position', s, e, cur => ({
-            to: typeof dest === 'string' ? vecOp(valueAt(dest, 'position', s), offset, (x, y) => x + y)
-              : isVec(dest, 3) ? [...dest] : isVec(step.by, 3) ? addDelta('vec3', cur, step.by) : cur,
-          }), { arc: arcOf(step.arc) });
-          break;
-        }
-        case 'appear': {
-          const style = (step.style as string) ?? 'pop';
-          add(id, 'visible', s, s, () => ({ to: true }));
-          if (style === 'pop') {
-            add(id, 'opacity', s, s, cur => ({ to: shown(cur) }));
-            add(id, 'scale', s, e, cur => ({ from: vecOp(cur, cur, x => x * 0.001), to: cur }), { ease: step.ease ? ease : 'outBack' });
-          } else {
-            add(id, 'opacity', s, style === 'drop' ? s + d * 0.25 : e, cur => ({ from: 0, to: shown(cur) }));
-            if (style === 'rise') add(id, 'position', s, e, cur => ({ from: vecOp(cur, [0, -0.6, 0], (x, y) => x + y), to: cur }));
-            if (style === 'drop') {
-              add(id, 'position', s, e, cur => ({ from: vecOp(cur, [0, 3, 0], (x, y) => x + y), to: cur }), { ease: step.ease ? ease : 'outBounce' });
-              add(id, 'rotation', s, e, cur => ({ from: vecOp(cur, [10, 0, -24], (x, y) => x + y), to: cur }), { ease: 'outCubic' });
+      rs.targets.forEach((id, i) => {
+        const s = t0 + delays[i], e = s + d, spec = specs[id];
+        const shown = (cur: unknown) => (cur as number) < 0.01 ? 1 : cur;
+        switch (step.do) {
+          case 'to': case 'set': case 'by':
+            for (const [k, v] of Object.entries(props)) {
+              if (!spec[k]) continue;
+              add(id, k, s, step.do === 'set' ? s : e,
+                cur => ({ to: step.do === 'by' ? addDelta(spec[k].kind, cur, v) : normalizeValue(spec[k], v) }),
+                k === 'position' ? { arc: arcOf(step.arc) } : {});
             }
+            break;
+          case 'move': {
+            const dest = step.to, offset = isVec(step.offset, 3) ? step.offset : [0, 0, 0];
+            add(id, 'position', s, e, cur => ({
+              to: typeof dest === 'string' ? vecOp(valueAt(dest, 'position', s), offset, (x, y) => x + y)
+                : isVec(dest, 3) ? [...dest] : isVec(step.by, 3) ? addDelta('vec3', cur, step.by) : cur,
+            }), { arc: arcOf(step.arc) });
+            break;
           }
-          break;
-        }
-        case 'disappear': {
-          const style = (step.style as string) ?? 'fade';
-          const restore = (prop: string) => add(id, prop, e, e, () => ({ to: valueAt(id, prop, s) }));
-          if (style === 'shrink') add(id, 'scale', s, e, cur => ({ to: vecOp(cur, cur, x => x * 0.001) }));
-          else add(id, 'opacity', s, e, () => ({ to: 0 }));
-          if (style === 'sink') add(id, 'position', s, e, cur => ({ to: vecOp(cur, [0, -0.6, 0], (x, y) => x + y) }));
-          add(id, 'visible', e, e, () => ({ to: false }));
-          restore(style === 'shrink' ? 'scale' : 'opacity');
-          if (style === 'sink') restore('position');
-          break;
-        }
-        case 'highlight': {
-          const color = typeof step.color === 'string' && HEX.test(step.color) ? step.color : VERBS.highlight.params.color.default;
-          const glow = typeof step.glow === 'number' ? step.glow : 0.25;
-          add(id, 'color', s, e, () => ({ to: color }));
-          add(id, 'glow', s, e, () => ({ to: glow }));
-          if (typeof step.hold === 'number') {
-            const back = e + Math.max(0, step.hold);
-            add(id, 'color', back, back + d, () => ({ to: valueAt(id, 'color', s) }));
-            add(id, 'glow', back, back + d, () => ({ to: valueAt(id, 'glow', s) }));
+          case 'appear': {
+            const style = (step.style as string) ?? 'pop';
+            add(id, 'visible', s, s, () => ({ to: true }));
+            if (style === 'pop') {
+              add(id, 'opacity', s, s, cur => ({ to: shown(cur) }));
+              add(id, 'scale', s, e, cur => ({ from: vecOp(cur, cur, x => x * 0.001), to: cur }), { ease: step.ease ? ease : 'outBack' });
+            } else {
+              add(id, 'opacity', s, style === 'drop' ? s + d * 0.25 : e, cur => ({ from: 0, to: shown(cur) }));
+              if (style === 'rise') add(id, 'position', s, e, cur => ({ from: vecOp(cur, [0, -0.6, 0], (x, y) => x + y), to: cur }));
+              if (style === 'drop') {
+                add(id, 'position', s, e, cur => ({ from: vecOp(cur, [0, 3, 0], (x, y) => x + y), to: cur }), { ease: step.ease ? ease : 'outBounce' });
+                add(id, 'rotation', s, e, cur => ({ from: vecOp(cur, [10, 0, -24], (x, y) => x + y), to: cur }), { ease: 'outCubic' });
+              }
+            }
+            break;
           }
-          break;
+          case 'disappear': {
+            const style = (step.style as string) ?? 'fade';
+            const restore = (prop: string) => add(id, prop, e, e, () => ({ to: valueAt(id, prop, s) }));
+            if (style === 'shrink') add(id, 'scale', s, e, cur => ({ to: vecOp(cur, cur, x => x * 0.001) }));
+            else add(id, 'opacity', s, e, () => ({ to: 0 }));
+            if (style === 'sink') add(id, 'position', s, e, cur => ({ to: vecOp(cur, [0, -0.6, 0], (x, y) => x + y) }));
+            add(id, 'visible', e, e, () => ({ to: false }));
+            restore(style === 'shrink' ? 'scale' : 'opacity');
+            if (style === 'sink') restore('position');
+            break;
+          }
+          case 'highlight': {
+            const color = typeof step.color === 'string' && HEX.test(step.color) ? step.color : VERBS.highlight.params.color.default;
+            const glow = typeof step.glow === 'number' ? step.glow : 0.25;
+            add(id, 'color', s, e, () => ({ to: color }));
+            add(id, 'glow', s, e, () => ({ to: glow }));
+            if (typeof step.hold === 'number') {
+              const back = e + Math.max(0, step.hold);
+              add(id, 'color', back, back + d, () => ({ to: valueAt(id, 'color', s) }));
+              add(id, 'glow', back, back + d, () => ({ to: valueAt(id, 'glow', s) }));
+            }
+            break;
+          }
+          case 'unhighlight':
+            add(id, 'color', s, e, () => ({ to: base[id].color }));
+            add(id, 'glow', s, e, () => ({ to: base[id].glow }));
+            break;
+          case 'pulse': {
+            const k = 1 + (typeof step.amount === 'number' ? step.amount : 0.15);
+            add(id, 'scale', s, s + d / 2, cur => ({ to: vecOp(cur, cur, x => x * k) }));
+            add(id, 'scale', s + d / 2, e, () => ({ to: valueAt(id, 'scale', s) }));
+            break;
+          }
+          case 'shake':
+            add(id, 'position', s, e, cur => ({ to: cur }), { wiggle: typeof step.amount === 'number' ? step.amount : 0.12 });
+            break;
+          case 'flip':
+            add(id, 'rotation', s, e, cur => ({ to: vecOp(cur, [360, 0, 0], (x, y) => x + y) }));
+            if (step.text !== undefined) add(id, 'text', s + d / 2, s + d / 2, () => ({ to: String(step.text) }));
+            break;
+          case 'open': add(id, 'open', s, e, () => ({ to: 1 })); break;
+          case 'close': add(id, 'open', s, e, () => ({ to: 0 })); break;
+          case 'draw':
+            add(id, 'visible', s, s, () => ({ to: true }));
+            add(id, 'progress', s, e, () => ({ from: 0, to: 1 }));
+            break;
         }
-        case 'unhighlight':
-          add(id, 'color', s, e, () => ({ to: base[id].color }));
-          add(id, 'glow', s, e, () => ({ to: base[id].glow }));
-          break;
-        case 'pulse': {
-          const k = 1 + (typeof step.amount === 'number' ? step.amount : 0.15);
-          add(id, 'scale', s, s + d / 2, cur => ({ to: vecOp(cur, cur, x => x * k) }));
-          add(id, 'scale', s + d / 2, e, () => ({ to: valueAt(id, 'scale', s) }));
-          break;
+      });
+    };
+
+    // Repeats run back to back. A yoyo run returns every property the first run touched
+    // to its value just before the step began.
+    const runs = repeatsOf(step), iter = iterationLength(step);
+    let firstRun: Op[] = [];
+    for (let r = 0; r < runs; r++) {
+      const offset = r * iter;
+      if (step.yoyo === true && r % 2 === 1) {
+        const startOf = new Map<string, number>();
+        for (const op of firstRun) startOf.set(op.id, Math.min(startOf.get(op.id) ?? Infinity, op.start));
+        const done = new Set<string>();
+        for (const op of firstRun) {
+          const key = `${op.id}.${op.prop}`;
+          if (done.has(key)) continue;
+          done.add(key);
+          const s0 = startOf.get(op.id)!;
+          add(op.id, op.prop, s0 + offset, s0 + offset + d, () => ({ to: valueAt(op.id, op.prop, s0 - 1e-6) }), { arc: op.arc });
         }
-        case 'shake':
-          add(id, 'position', s, e, cur => ({ to: cur }), { wiggle: typeof step.amount === 'number' ? step.amount : 0.12 });
-          break;
-        case 'flip':
-          add(id, 'rotation', s, e, cur => ({ to: vecOp(cur, [360, 0, 0], (x, y) => x + y) }));
-          if (step.text !== undefined) add(id, 'text', s + d / 2, s + d / 2, () => ({ to: String(step.text) }));
-          break;
-        case 'open': add(id, 'open', s, e, () => ({ to: 1 })); break;
-        case 'close': add(id, 'open', s, e, () => ({ to: 0 })); break;
-        case 'draw':
-          add(id, 'visible', s, s, () => ({ to: true }));
-          add(id, 'progress', s, e, () => ({ from: 0, to: 1 }));
-          break;
+        continue;
       }
-    });
+      const before = ops.length;
+      expand(rs.start + offset);
+      if (r === 0) firstRun = ops.slice(before);
+    }
   }
 
   // Pass 3: in start order, each operation starts from the property's value at that moment.
@@ -451,7 +485,7 @@ export function outline(c: Compiled): string {
   const fmt = (n: number) => n.toFixed(2).padStart(6);
   const lines = c.steps.map(s => {
     const step = c.doc.timeline[s.index];
-    const extra = step.stagger ? ` (stagger ${step.stagger}${step.staggerFrom ? ` from ${step.staggerFrom}` : ''})` : '';
+    const extra = `${step.stagger ? ` (stagger ${step.stagger}${step.staggerFrom ? ` from ${step.staggerFrom}` : ''})` : ''}${repeatsOf(step) > 1 ? ` ×${repeatsOf(step)}${step.yoyo ? ' yoyo' : ''}` : ''}`;
     return `${fmt(s.start)} – ${fmt(s.end)}  [${s.index}] ${s.summary}${extra}`;
   });
   return [`duration ${c.duration}s, ${c.order.length} objects, ${c.steps.length} steps`, ...lines].join('\n');

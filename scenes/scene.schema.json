@@ -103,6 +103,7 @@
               "locker",
               "frame",
               "text",
+              "code",
               "arrow",
               "bracket",
               "pointer",
@@ -159,6 +160,18 @@
             },
             "then": {
               "$ref": "#/definitions/object_text"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "code"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_code"
             }
           },
           {
@@ -958,6 +971,120 @@
       },
       "additionalProperties": false
     },
+    "object_code": {
+      "description": "Code and variable panel for synchronized algorithm traces. Animate activeLine and variables with `set` or `to` steps.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "code"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Panel width and height. Default: [5,3.4]."
+        },
+        "code": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Code lines separated by \\n. Default: \"for i = n - 1 down to index:\\\\n  a[i + 1] = a[i]\"."
+        },
+        "activeLine": {
+          "type": "number",
+          "minimum": -1,
+          "description": "Zero-based highlighted line; use -1 for no highlight. Default: 0."
+        },
+        "variables": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Variable values shown below the code. Default: \"i = 4\"."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Panel background. Default: \"#171a1f\"."
+        },
+        "textColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Code text color. Default: \"#e9eaec\"."
+        },
+        "highlightColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Active-line highlight color. Default: \"#e8603c\"."
+        },
+        "variableColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Variable text color. Default: \"#e8c35a\"."
+        },
+        "fontSize": {
+          "type": "number",
+          "minimum": 0.08,
+          "maximum": 0.8,
+          "description": "Code text height. Default: 0.28."
+        }
+      },
+      "additionalProperties": false
+    },
     "object_arrow": {
       "description": "Tube arrow between two anchors. An anchor is a point [x,y,z], an object id, or {\"id\",\"offset\"}. Endpoints follow moving objects. Lives in world space.",
       "properties": {
@@ -1429,6 +1556,7 @@
             "sphere",
             "cylinder",
             "cone",
+            "capsule",
             "torus",
             "plane"
           ],
@@ -1588,6 +1716,16 @@
             "center"
           ]
         },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
+        },
         "note": {
           "type": "string"
         },
@@ -1676,6 +1814,16 @@
             "end",
             "center"
           ]
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
         },
         "note": {
           "type": "string"
@@ -1766,6 +1914,16 @@
             "center"
           ]
         },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
+        },
         "note": {
           "type": "string"
         },
@@ -1838,6 +1996,16 @@
             "end",
             "center"
           ]
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
         },
         "note": {
           "type": "string"
@@ -1957,6 +2125,16 @@
             "center"
           ]
         },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
+        },
         "note": {
           "type": "string"
         },
@@ -2028,6 +2206,16 @@
             "end",
             "center"
           ]
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
         },
         "note": {
           "type": "string"
@@ -2106,6 +2294,16 @@
             "center"
           ]
         },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
+        },
         "note": {
           "type": "string"
         },
@@ -2181,6 +2379,16 @@
             "end",
             "center"
           ]
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
         },
         "note": {
           "type": "string"
@@ -2263,6 +2471,16 @@
             "center"
           ]
         },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
+        },
         "note": {
           "type": "string"
         }
@@ -2330,6 +2548,16 @@
             "end",
             "center"
           ]
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
         },
         "note": {
           "type": "string"
@@ -2403,6 +2631,16 @@
             "center"
           ]
         },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
+        },
         "note": {
           "type": "string"
         },
@@ -2474,6 +2712,16 @@
             "end",
             "center"
           ]
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
         },
         "note": {
           "type": "string"
@@ -2550,6 +2798,16 @@
             "center"
           ]
         },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
+        },
         "note": {
           "type": "string"
         }
@@ -2617,6 +2875,16 @@
             "end",
             "center"
           ]
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
         },
         "note": {
           "type": "string"
@@ -2686,6 +2954,16 @@
             "center"
           ]
         },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
+        },
         "note": {
           "type": "string"
         }
@@ -2753,6 +3031,16 @@
             "end",
             "center"
           ]
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
         },
         "note": {
           "type": "string"
@@ -2844,6 +3132,16 @@
             "center"
           ]
         },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
+        },
         "note": {
           "type": "string"
         },
@@ -2916,6 +3214,16 @@
             "end",
             "center"
           ]
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
         },
         "note": {
           "type": "string"
@@ -3008,6 +3316,16 @@
             "center"
           ]
         },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
+        },
         "note": {
           "type": "string"
         }
@@ -3075,6 +3393,16 @@
             "end",
             "center"
           ]
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
         },
         "note": {
           "type": "string"

@@ -31,6 +31,7 @@ export function withSchema(doc: Record<string, unknown>) {
 }
 
 export interface SceneSummary { name: string; title: string; updated: number; objects: number; steps: number; error?: string }
+export interface SceneVersion { id: string; created: number; title: string; objects: number; steps: number; error?: string }
 
 export async function listScenes(): Promise<SceneSummary[]> {
   await mkdir(SCENES_DIR, { recursive: true });
@@ -84,4 +85,23 @@ export async function backupScene(name: string) {
   const old = (await readdir(HISTORY_DIR)).filter(f => f.startsWith(`${name}.`) && f.endsWith('.json')).sort();
   await Promise.all(old.slice(0, Math.max(0, old.length - KEEP_VERSIONS)).map(f => rm(path.join(HISTORY_DIR, f))));
   return out;
+}
+
+export async function listSceneHistory(name: string): Promise<SceneVersion[]> {
+  scenePath(name);
+  const prefix = `${name}.`;
+  const files = (await readdir(HISTORY_DIR).catch(() => [])).filter(file => file.startsWith(prefix) && file.endsWith('.json')).sort().reverse();
+  return Promise.all(files.map(async id => {
+    const full = path.join(HISTORY_DIR, id), created = (await stat(full)).mtimeMs;
+    try {
+      const doc = JSON.parse(await readFile(full, 'utf8'));
+      return { id, created, title: String(doc.title ?? name), objects: doc.objects?.length ?? 0, steps: doc.timeline?.length ?? 0 };
+    } catch (e) { return { id, created, title: name, objects: 0, steps: 0, error: (e as Error).message }; }
+  }));
+}
+
+export async function readSceneHistory(name: string, id: string) {
+  scenePath(name);
+  if (path.basename(id) !== id || !id.startsWith(`${name}.`) || !id.endsWith('.json')) throw new Error('Invalid version id.');
+  return JSON.parse(await readFile(path.join(HISTORY_DIR, id), 'utf8'));
 }

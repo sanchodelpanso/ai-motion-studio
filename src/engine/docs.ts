@@ -44,7 +44,8 @@ export function sceneReference(): string {
     '- `"at": 3.2` is an absolute time; `"at": "shift+0.5"` is relative to a `label` step named "shift".',
     '- `caption` and `label` are markers that take no time: the next step starts with the marker (or when the previous step ends, if that is later). Give a caption a delay (`"at": ">+0.5"`) and the following steps start with it.',
     '- A newer caption at the same screen position replaces the older one, so captions can be written back to back.',
-    '- `stagger` spreads one step over several targets; a step\'s total length is `duration + stagger × (targets − 1)`.',
+    '- `stagger` spreads one step over several targets; a step\'s total length is `duration × repeat + stagger × (targets − 1)`.',
+    '- `repeat` runs a step again right after itself (a `by` rotation keeps spinning); add `"yoyo": true` to alternate back and forth.',
     '- A new animation on a property interrupts an older one still running; every step starts from the value the property has at that moment.',
     '- `set` and text changes are instant. Colors, numbers and vectors interpolate.', '');
   out.push('### Verbs', '');
@@ -90,6 +91,7 @@ function paramSchema(s: ParamSpec): Record<string, unknown> {
     case 'vec3|id': return { oneOf: [vec(3), { type: 'string' }], description };
     case 'number|vec3': return { oneOf: [{ type: 'number' }, vec(3)], description };
     case 'enum': return { enum: s.options, description };
+    case 'boolean': return { type: 'boolean', description };
   }
 }
 
@@ -119,6 +121,8 @@ export function sceneJsonSchema(): Record<string, unknown> {
         target: { oneOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }] },
         stagger: { type: 'number', minimum: 0, description: STEP_COMMON.stagger.doc },
         staggerFrom: { enum: STEP_COMMON.staggerFrom.options },
+        repeat: { type: 'integer', minimum: 1, maximum: 1000, description: STEP_COMMON.repeat.doc },
+        yoyo: { type: 'boolean', description: STEP_COMMON.yoyo.doc },
         note: { type: 'string' },
         ...Object.fromEntries(Object.entries(spec.params).map(([k, s]) => [k, paramSchema(s)])),
       },
