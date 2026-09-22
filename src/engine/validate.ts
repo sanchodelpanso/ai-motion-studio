@@ -1,5 +1,5 @@
 import { ASPECTS, CAMERA_PROPS, EASES, PRIMITIVES, STEP_COMMON, VERBS, propsFor, type ParamSpec, type PropSpec } from './registry.ts';
-import { HEX, isVec } from './math.ts';
+import { HEX, MAX_FACE_INDICES, insidePolygon, isFaces, isPoints, isVec, selfCrossing } from './math.ts';
 import { CAMERA_ID, advance, compile, resolveAt, stepDuration, stepSpan, targetsOf, type TimingContext } from './timeline.ts';
 import type { SceneDoc, Step } from './types.ts';
 
@@ -39,7 +39,11 @@ export function suggest(word: string, options: Iterable<string>) {
 const q = (v: unknown) => JSON.stringify(v)?.slice(0, 60);
 
 export function checkPropValue(spec: PropSpec, v: unknown, ids: Set<string>): string | null {
-  const range = (n: number) => spec.min !== undefined && n < spec.min ? `must be ≥ ${spec.min}` : spec.max !== undefined && n > spec.max ? `must be ≤ ${spec.max}` : null;
+  const range = (n: number) => spec.integer && !Number.isInteger(n) ? 'must be a whole number' : spec.min !== undefined && n < spec.min ? `must be ≥ ${spec.min}` : spec.max !== undefined && n > spec.max ? `must be ≤ ${spec.max}` : null;
+  const points = (value: unknown, dimensions: 2 | 3, min: number, max: number) => {
+    if (!Array.isArray(value) || value.length < min || value.length > max || !value.every(point => isVec(point, dimensions))) return `expected ${min}-${max} [${dimensions === 2 ? 'x, y' : 'x, y, z'}] points, got ${q(value)}`;
+    return null;
+  };
   switch (spec.kind) {
     case 'vec3': return isVec(v, 3) ? null : `expected [x, y, z] numbers, got ${q(v)}`;
     case 'vec2': return isVec(v, 2) ? null : `expected [width, height] numbers, got ${q(v)}`;
@@ -49,6 +53,22 @@ export function checkPropValue(spec: PropSpec, v: unknown, ids: Set<string>): st
     case 'string': return typeof v === 'string' || typeof v === 'number' ? null : `expected text, got ${q(v)}`;
     case 'boolean': return typeof v === 'boolean' ? null : `expected true or false, got ${q(v)}`;
     case 'enum': return spec.options?.includes(v as string) ? null : `expected one of ${spec.options?.map(o => `"${o}"`).join(', ')}, got ${q(v)}`;
+    case 'path2': return points(v, 2, 2, 128);
+    case 'paths2': {
+      if (!Array.isArray(v) || v.length > 16) return `expected up to 16 closed point lists, got ${q(v)}`;
+      for (const path of v) { const message = points(path, 2, 3, 128); if (message) return message; }
+      return null;
+    }
+    case 'path3': return points(v, 3, 2, 512);
+    case 'faces': return isFaces(v) && v.length >= 1 && v.length <= 1024
+      ? null
+      : `expected 1-1024 faces, each 3-${MAX_FACE_INDICES} non-negative vertex indices like [0, 1, 2], got ${q(v)}`;
+    case 'ids': {
+      if (!Array.isArray(v) || !v.every(id => typeof id === 'string')) return `expected a list of object ids like ["spine", "neck"], got ${q(v)}`;
+      if (v.length > 64) return 'at most 64 ids';
+      const missing = v.find(id => !ids.has(id));
+      return missing === undefined ? null : `unknown object "${missing}".${suggest(missing, ids)}`;
+    }
     case 'anchor': {
       if (isVec(v, 3)) return null;
       const ref = typeof v === 'string' ? { id: v } : v as { id?: unknown; offset?: unknown };
@@ -57,6 +77,46 @@ export function checkPropValue(spec: PropSpec, v: unknown, ids: Set<string>): st
       if ('offset' in ref && ref.offset !== undefined && !isVec(ref.offset, 3)) return 'offset must be [x, y, z]';
       return null;
     }
+  }
+}
+
+type Report = (path: string, message: string) => void;
+
+/**
+ * Mistakes that are invisible in the JSON but obvious on screen: an outline listed out of order, a
+ * hole that misses its part, a profile with no width, a face pointing at a vertex that isn't there.
+ */
+function checkGeometry(obj: Record<string, unknown>, path: string, err: Report, warn: Report, types = new Map<string, string>()) {
+  if (Array.isArray(obj.skin)) {
+    obj.skin.forEach((id, i) => {
+      const type = types.get(String(id));
+      if (type && type !== 'bone') err(`${path}.skin[${i}]`, `"${id}" is a ${type}; \`skin\` takes bones. Add bone objects along the part and name those.`);
+    });
+  }
+  if (obj.type === 'extrude' && isPoints(obj.points, 2)) {
+    const outline = obj.points;
+    if (outline.length < 3) err(`${path}.points`, 'an outline needs at least 3 points');
+    else {
+      const crossing = selfCrossing(outline);
+      if (crossing) warn(`${path}.points`, `the outline crosses itself (the edge from point ${crossing[0]} crosses the edge from point ${crossing[1]}); list the points in order around the shape`);
+      if (Array.isArray(obj.holes)) obj.holes.forEach((hole, i) => {
+        if (!isPoints(hole, 2)) return;
+        const outside = hole.findIndex(point => !insidePolygon(point, outline));
+        if (outside >= 0) warn(`${path}.holes[${i}]`, `point ${outside} lies outside the outline; a hole must fit inside \`points\``);
+      });
+    }
+  }
+  if (obj.type === 'lathe' && isPoints(obj.profile, 2)) {
+    obj.profile.forEach((point, i) => { if (point[0] < 0) err(`${path}.profile[${i}][0]`, 'radius must be 0 or more: a profile is the right-hand half of the silhouette'); });
+    if (obj.profile.length && obj.profile.every(point => point[0] <= 0)) warn(`${path}.profile`, 'every radius is 0, so the surface has no width');
+  }
+  if (obj.type === 'tube' && obj.closed === true && isPoints(obj.path, 3) && obj.path.length < 3) err(`${path}.path`, 'a closed tube needs at least 3 path points');
+  if (obj.type === 'mesh' && isPoints(obj.vertices, 3) && isFaces(obj.faces)) {
+    const vertices = obj.vertices;
+    obj.faces.forEach((face, i) => {
+      for (const index of face) if (index >= vertices.length) err(`${path}.faces[${i}]`, `vertex index ${index} is outside 0-${Math.max(0, vertices.length - 1)}`);
+      if (new Set(face).size < face.length) warn(`${path}.faces[${i}]`, 'degenerate face repeats a vertex index');
+    });
   }
 }
 
@@ -72,6 +132,18 @@ function checkParam(spec: ParamSpec, v: unknown, ids: Set<string>): string | nul
     case 'boolean': return typeof v === 'boolean' ? null : `expected true or false, got ${q(v)}`;
     default: return null;
   }
+}
+
+const MORPHABLE = new Set<PropSpec['kind']>(['path2', 'paths2', 'path3']);
+const countOf = (v: unknown) => Array.isArray(v) ? v.length : 0;
+
+/** Steps that move an object's own transform, which skinning overrides. */
+function movesItself(step: Step): boolean {
+  if (['to', 'by', 'set'].includes(step.do)) return ['position', 'rotation', 'scale'].some(k => (step.props as Record<string, unknown>)?.[k] !== undefined);
+  if (['move', 'swap', 'shake', 'pulse', 'flip'].includes(step.do)) return true;
+  if (step.do === 'appear') return (step.style ?? 'pop') !== 'fade';
+  if (step.do === 'disappear') return (step.style ?? 'fade') !== 'fade';
+  return false;
 }
 
 export function validateScene(input: unknown): Validation {
@@ -110,6 +182,8 @@ export function validateScene(input: unknown): Validation {
   const ids = new Set<string>();
   const types = new Map<string, string>();
   const parents = new Map<string, string>();
+  const authored = new Map<string, Record<string, unknown>>();
+  const skinned = new Set<string>();
 
   objects.forEach((o, i) => {
     const path = `objects[${i}]`;
@@ -118,7 +192,11 @@ export function validateScene(input: unknown): Validation {
     if (typeof obj.id !== 'string' || !ID_PATTERN.test(obj.id)) err(`${path}.id`, 'required; letters, digits, _ and - only, not starting with a digit');
     else if (obj.id === CAMERA_ID) err(`${path}.id`, '"camera" is reserved for the scene camera');
     else if (ids.has(obj.id)) err(`${path}.id`, `duplicate id "${obj.id}"`);
-    else { ids.add(obj.id); types.set(obj.id, String(obj.type)); if (typeof obj.parent === 'string') parents.set(obj.id, obj.parent); }
+    else {
+      ids.add(obj.id); types.set(obj.id, String(obj.type)); authored.set(obj.id, obj);
+      if (typeof obj.parent === 'string') parents.set(obj.id, obj.parent);
+      if (Array.isArray(obj.skin) && obj.skin.length) skinned.add(obj.id);
+    }
   });
 
   objects.forEach((o, i) => {
@@ -138,6 +216,7 @@ export function validateScene(input: unknown): Validation {
       const m = checkPropValue(spec, v, ids);
       if (m) err(`${path}.${k}`, m);
     }
+    checkGeometry(obj, path, err, warn, types);
   });
 
   for (const id of ids) {
@@ -150,6 +229,7 @@ export function validateScene(input: unknown): Validation {
 
   const ctx: TimingContext = { prevStart: 0, prevEnd: 0, timelineEnd: 0, labels: {} };
   const stepIds = new Set<string>();
+  const points = new Map<string, number>();
   timeline.forEach((s, i) => {
     const path = `timeline[${i}]`;
     if (!s || typeof s !== 'object') return err(path, 'must be an object');
@@ -203,10 +283,22 @@ export function validateScene(input: unknown): Validation {
             if (step.do === 'by') {
               if (!['vec3', 'vec2', 'number', 'scale'].includes(spec.kind)) err(`${path}.props.${k}`, `"by" only works on numbers and vectors; use "to" for ${k}`);
               else if (spec.kind === 'number' ? typeof v !== 'number' : checkPropValue(spec, v, ids)) err(`${path}.props.${k}`, `expected a ${spec.kind} delta, got ${q(v)}`);
-            } else { const m = checkPropValue(spec, v, ids); if (m) err(`${path}.props.${k}`, m); }
+            } else {
+              const m = checkPropValue(spec, v, ids);
+              if (m) err(`${path}.props.${k}`, m);
+              else if (MORPHABLE.has(spec.kind) && Array.isArray(v)) {
+                const key = `${t}.${k}`;
+                const before = points.get(key) ?? countOf(authored.get(t)?.[k] ?? spec.default);
+                if (before !== v.length) warn(`${path}.props.${k}`, `"${t}" has ${before} and this step gives ${v.length}: geometry morphs only when the number of points matches, so this one switches instantly instead`);
+                points.set(key, v.length);
+              }
+            }
           }
         }
       }
+    }
+    if (movesItself(step)) for (const t of targets) if (skinned.has(t)) {
+      warn(`${path}.target`, `"${t}" is skinned to bones, and they decide where its points go: moving, rotating or scaling the part itself does not show. Animate a bone, or the group the bones sit in${step.do === 'appear' || step.do === 'disappear' ? `, or use "style": "fade"` : ''}.`);
     }
     if (step.do === 'open' || step.do === 'close') for (const t of targets) if (types.get(t) && types.get(t) !== 'locker') err(`${path}.target`, `"${t}" is a ${types.get(t)}; only lockers open`);
     if (step.do === 'draw') for (const t of targets) if (types.get(t) && types.get(t) !== 'arrow') err(`${path}.target`, `"${t}" is a ${types.get(t)}; only arrows draw`);
@@ -225,11 +317,17 @@ export function validateScene(input: unknown): Validation {
 
   if (!errors.length) {
     const c = compile(doc as unknown as SceneDoc);
-    const solid = new Set(['block', 'locker', 'node', 'shape']);
+    const teaching = new Set(['block', 'locker', 'node']);
+    const solid = new Set([...teaching, 'shape', 'extrude', 'lathe', 'tube', 'mesh']);
+    const look = (id: string) => JSON.stringify(Object.entries(c.base[id]).filter(([k]) => k !== 'position'));
     const visible = c.order.filter(id => solid.has(c.types[id]) && c.base[id].visible && (c.base[id].opacity as number) > 0.05);
     for (let a = 0; a < visible.length; a++) for (let b = a + 1; b < visible.length; b++) {
       const [i, j] = [visible[a], visible[b]];
       if (c.parents[i] !== c.parents[j]) continue;
+      // Model parts are concentric on purpose (a hub inside a tyre), so for those only report a true
+      // duplicate: same type, same everything but the position.
+      const both = teaching.has(c.types[i]) && teaching.has(c.types[j]);
+      if (!both && !(c.types[i] === c.types[j] && look(i) === look(j))) continue;
       const [p, r] = [c.base[i].position as number[], c.base[j].position as number[]];
       if (Math.hypot(p[0] - r[0], p[1] - r[1], p[2] - r[2]) < 0.25) warn(`objects (${j})`, `starts on top of "${i}" and both are visible at t=0; hide one or move it`);
     }

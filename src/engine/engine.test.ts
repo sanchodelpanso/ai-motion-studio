@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { compile, formatIssues, outline, sample, sampleBase, validateScene, type SceneDoc, type Step } from './index.ts';
+import { PRIMITIVES, compile, formatIssues, outline, sample, sampleBase, validateScene, type SceneDoc, type Step } from './index.ts';
 
 const scene = (objects: SceneDoc['objects'], timeline: Step[], extra: Partial<SceneDoc> = {}): SceneDoc =>
   ({ version: 1, title: 'Test', objects, timeline, ...extra });
@@ -185,6 +185,100 @@ test('validation warns about overlapping visible objects', () => {
   assert.equal(v.ok, true);
   assert.equal(v.warnings.length, 1);
   assert.match(v.warnings[0].message, /on top of "a"/);
+});
+
+test('modeling primitives validate and keep their geometry', () => {
+  const doc = scene([
+    { id: 'star', type: 'extrude', points: [[0, 1], [0.7, -0.7], [-0.7, -0.7]], holes: [], depth: 0.2 },
+    { id: 'vase', type: 'lathe', profile: [[0, -1], [0.6, -0.8], [0.4, 0.8], [0, 1]], smooth: true, position: [2, 0, 0] },
+    { id: 'pipe', type: 'tube', path: [[-1, 0, 0], [0, 1, 0], [1, 0, 0]], caps: 'round', position: [-2, 0, 0] },
+    { id: 'gem', type: 'mesh', vertices: [[-1, 0, -1], [1, 0, -1], [1, 0, 1], [-1, 0, 1], [0, 1.4, 0]], faces: [[3, 2, 1, 0], [0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]], position: [4, 0, 0] },
+  ], []);
+  const validation = validateScene(doc);
+  assert.equal(validation.ok, true, formatIssues(validation));
+  const compiled = compile(doc);
+  assert.deepEqual(compiled.base.pipe.path, [[-1, 0, 0], [0, 1, 0], [1, 0, 0]]);
+  assert.deepEqual((compiled.base.gem.faces as number[][])[0], [3, 2, 1, 0], 'quads survive compilation');
+});
+
+test('modeling geometry validation catches what the JSON hides', () => {
+  const validation = validateScene(scene([
+    { id: 'flat', type: 'extrude', points: [[0, 0], [1, 0]] },
+    { id: 'badLathe', type: 'lathe', profile: [[-1, 0], [0, 1]] },
+    { id: 'loop', type: 'tube', path: [[0, 0, 0], [1, 0, 0]], closed: true },
+    { id: 'broken', type: 'mesh', vertices: [[0, 0, 0], [1, 0, 0], [0, 1, 0]], faces: [[0, 1, 7]] },
+  ], []));
+  const issues = formatIssues(validation);
+  assert.equal(validation.ok, false);
+  for (const expected of ['at least 3 points', 'radius must be 0 or more', 'closed tube needs at least 3', 'vertex index 7 is outside 0-2']) assert.match(issues, new RegExp(expected));
+});
+
+test('a crossed outline and a stray hole are warnings, not silent mistakes', () => {
+  const v = validateScene(scene([
+    { id: 'bowtie', type: 'extrude', points: [[-1, -1], [1, 1], [1, -1], [-1, 1]] },
+    { id: 'plate', type: 'extrude', points: [[-1, -1], [1, -1], [1, 1], [-1, 1]], holes: [[[1.4, -0.2], [1.8, -0.2], [1.8, 0.2]]], position: [4, 0, 0] },
+  ], []));
+  assert.equal(v.ok, true, formatIssues(v));
+  assert.match(formatIssues(v), /crosses itself/);
+  assert.match(formatIssues(v), /outside the outline/);
+});
+
+test('model parts may sit inside each other, but a duplicate is still reported', () => {
+  const concentric = validateScene(scene([
+    { id: 'tyre', type: 'shape', shape: 'torus', size: [2, 2, 1] },
+    { id: 'hub', type: 'shape', shape: 'cylinder', size: [0.8, 0.5, 0.8], rotation: [90, 0, 0] },
+  ], []));
+  assert.deepEqual(concentric.warnings.filter(w => w.path !== 'timeline'), [], 'a hub inside a tyre is how models are built');
+  const twice = validateScene(scene([{ id: 'a', type: 'shape' }, { id: 'b', type: 'shape' }], []));
+  assert.match(formatIssues(twice), /on top of "a"/);
+});
+
+test('geometry morphs point by point when the count matches, and switches when it does not', () => {
+  const square = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+  const doc = scene([{ id: 'plate', type: 'extrude', points: square }], [
+    { do: 'to', target: 'plate', props: { points: [[-2, -2], [2, -2], [2, 2], [-2, 2]] }, duration: 1, ease: 'linear' },
+    { do: 'to', target: 'plate', props: { points: [[0, 1], [1, -1], [-1, -1]] }, duration: 1, ease: 'linear' },
+  ]);
+  assert.deepEqual(at(doc, 0.5).plate.points, [[-1.5, -1.5], [1.5, -1.5], [1.5, 1.5], [-1.5, 1.5]]);
+  assert.deepEqual(at(doc, 1).plate.points, [[-2, -2], [2, -2], [2, 2], [-2, 2]]);
+  assert.deepEqual(at(doc, 1.5).plate.points, [[-2, -2], [2, -2], [2, 2], [-2, 2]], 'a different count holds until the end');
+  assert.deepEqual(at(doc, 2).plate.points, [[0, 1], [1, -1], [-1, -1]]);
+  const v = validateScene(doc);
+  assert.equal(v.ok, true, formatIssues(v));
+  assert.match(formatIssues(v), /morphs only when the number of points matches/);
+});
+
+test('bones bend the parts skinned to them, and validation explains what a bone drives', () => {
+  const rig = (extra: Step[] = []) => scene([
+    { id: 'root', type: 'group' },
+    { id: 'b0', type: 'bone', parent: 'root' },
+    { id: 'b1', type: 'bone', parent: 'b0', position: [0, 1, 0] },
+    { id: 'tail', type: 'lathe', parent: 'root', profile: [[0, 0], [0.3, 0], [0.1, 2]], skin: ['b0', 'b1'] },
+  ], [{ do: 'to', target: 'b1', props: { rotation: [0, 0, 40] }, duration: 1 }, ...extra]);
+  const ok = validateScene(rig());
+  assert.equal(ok.ok, true, formatIssues(ok));
+  assert.deepEqual(ok.warnings.filter(w => w.path !== 'timeline'), []);
+
+  const wrong = validateScene(scene([
+    { id: 'blob', type: 'shape' },
+    { id: 'tail', type: 'lathe', skin: ['blob'] },
+  ], []));
+  assert.equal(wrong.ok, false);
+  assert.match(formatIssues(wrong), /is a shape; `skin` takes bones/);
+
+  const moved = validateScene(rig([{ do: 'move', target: 'tail', to: [3, 0, 0] }]));
+  assert.match(formatIssues(moved), /skinned to bones/);
+  assert.equal(moved.ok, true, 'it still renders, it just will not move');
+});
+
+test('geometry that could not be drawn falls back to the default instead of reaching the renderer', () => {
+  const c = compile(scene([
+    { id: 'bad', type: 'extrude', points: 'nonsense' as unknown as number[][], holes: [[0, 0]] },
+    { id: 'worse', type: 'mesh', vertices: [[0, 0, 0]], faces: [[0, 1]] },
+  ], []));
+  assert.deepEqual(c.base.bad.points, PRIMITIVES.extrude.props.points.default);
+  assert.deepEqual(c.base.bad.holes, []);
+  assert.deepEqual(c.base.worse.faces, PRIMITIVES.mesh.props.faces.default);
 });
 
 test('setup pose ignores the timeline', () => {

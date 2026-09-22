@@ -7,6 +7,7 @@ import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
 import { compile, sceneReference } from '../src/engine/index.ts';
 import { commitScene, describeMoments, loadScene, parseSceneInput, report } from '../tools/authoring.ts';
+import { listMeshes } from '../tools/mesh-store.ts';
 import { openInStudio, renderFrames, renderStoryboard, saveImage, shutdown } from '../tools/render-service.ts';
 import { NAME_PATTERN, listScenes, readSceneText } from '../tools/scene-store.ts';
 
@@ -15,7 +16,7 @@ const AUTHORING_GUIDE = readFileSync(new URL('./guide.md', import.meta.url), 'ut
 const text = (t: string): Content => ({ type: 'text', text: t });
 const fail = (t: string) => ({ content: [text(t)], isError: true });
 
-const INSTRUCTIONS = `CS Motion turns computer-science ideas into short 3D animations (Three.js). A scene is one JSON file in scenes/: objects (blocks, lockers, frames, arrows, brackets, pointers, nodes, text) plus a timeline of steps (appear, move, swap, highlight, camera, caption…). The user can open and hand-edit the same file in the CS Motion Studio; your writes reload there live.
+const INSTRUCTIONS = `CS Motion turns computer-science ideas into short 3D animations (Three.js). A scene is one JSON file in scenes/: teaching primitives plus composable solid, extruded, lathed, tubular and indexed-mesh geometry, organized with parent groups, and a timeline of steps (appear, move, swap, highlight, camera, caption…). The user can open and hand-edit the same file in the CS Motion Studio; your writes reload there live.
 
 Workflow for any request to create or change an animation:
 1. Call scene_reference once per session before writing scenes. It has every property, verb and timing rule plus the authoring guide.
@@ -46,6 +47,17 @@ function createServer() {
     const scenes = await listScenes();
     if (!scenes.length) return { content: [text('No scenes yet. Create one with write_scene.')] };
     return { content: [text(scenes.map(s => `${s.name}: “${s.title}” (${s.objects} objects, ${s.steps} steps)${s.error ? ` INVALID JSON: ${s.error}` : ''}`).join('\n'))] };
+  });
+
+  server.registerTool('list_meshes', {
+    title: 'List meshes',
+    description: 'List the textured 3D models in scenes/models/ (built from pictures with TRELLIS.2 on the Generate page, or imported GLBs). Place one with a "model" object: {"type": "model", "src": <src>, "size": <its size scaled uniformly>}. Each is one rigid piece: animate it through groups (travel, turn, tilt, hop, squash).',
+    inputSchema: z.object({}),
+    annotations: { readOnlyHint: true },
+  }, async () => {
+    const meshes = await listMeshes();
+    if (!meshes.length) return { content: [text('No meshes yet. Build one from a picture on the Generate page (Build with: Mesh · TRELLIS.2), or run: npm run mesh -- <picture> | --import <file.glb>')] };
+    return { content: [text(meshes.map(m => `${m.src}: “${m.label}” · size [${m.size.join(', ')}] in file units (keep these proportions) · ${m.triangles} triangles · ${m.source === 'trellis' ? 'TRELLIS.2' : 'imported'}`).join('\n'))] };
   });
 
   server.registerTool('read_scene', {

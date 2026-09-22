@@ -5,7 +5,7 @@ import { claudeStatus, runClaude } from './claude-cli.ts';
 
 const MAX_BODY = 25_000_000;
 
-function readBody(req: IncomingMessage): Promise<string> {
+export function readBody(req: IncomingMessage): Promise<string> {
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks: Buffer[] = [];
@@ -16,7 +16,7 @@ function readBody(req: IncomingMessage): Promise<string> {
 }
 
 /** Starting Claude costs the user's usage, so only pages served by this dev server may ask for it. */
-function sameOrigin(req: IncomingMessage) {
+export function sameOrigin(req: IncomingMessage) {
   if (req.headers['sec-fetch-site'] === 'cross-site') return false;
   const origin = req.headers.origin;
   if (!origin) return true;

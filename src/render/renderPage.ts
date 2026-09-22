@@ -4,7 +4,7 @@ import '@fontsource-variable/dm-sans';
 import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import '@fontsource/roboto-condensed/700.css';
-import { compile, sample, type SceneDoc } from '../engine';
+import { compile, sample, sampleBase, type SceneDoc } from '../engine';
 import { SceneRenderer, aspectSize } from './SceneRenderer';
 import { loadFonts } from './text';
 
@@ -15,12 +15,15 @@ const canvas = document.createElement('canvas');
 document.body.append(canvas);
 const renderer = new SceneRenderer(canvas, { preserveDrawingBuffer: true });
 
-function prepare(doc: SceneDoc, width?: number) {
+async function prepare(doc: SceneDoc, width?: number) {
   const compiled = compile(doc);
   const [vw, vh] = aspectSize(compiled.stage);
   const w = Math.round(width ?? vw), h = Math.round(w * vh / vw);
   renderer.load(compiled);
   renderer.setSize(w, h, 1);
+  // Model files load asynchronously; a frame captured before they arrive would show empty boxes.
+  renderer.apply(sampleBase(compiled));
+  await renderer.whenLoaded();
   return { compiled, w, h };
 }
 
@@ -32,13 +35,13 @@ function frameAt(compiled: ReturnType<typeof compile>, t: number) {
 const api = {
   ready: false,
   async renderFrames(doc: SceneDoc, times: number[], opts: FrameOptions = {}) {
-    const { compiled } = prepare(doc, opts.width);
+    const { compiled } = await prepare(doc, opts.width);
     const type = opts.format === 'png' ? 'image/png' : 'image/jpeg';
     return times.map(t => { frameAt(compiled, t); return { time: Math.min(t, compiled.duration), image: canvas.toDataURL(type, opts.quality ?? 0.88) }; });
   },
   /** Several moments tiled into one image, each labeled with its time. */
   async renderStoryboard(doc: SceneDoc, opts: StoryboardOptions = {}) {
-    const { compiled, w, h } = prepare(doc, opts.cellWidth ?? 640);
+    const { compiled, w, h } = await prepare(doc, opts.cellWidth ?? 640);
     const count = Math.max(1, Math.min(16, opts.count ?? 6));
     const times = opts.times?.length ? opts.times.map(t => Math.min(Math.max(0, t), compiled.duration))
       : Array.from({ length: count }, (_, i) => +(compiled.contentEnd * (count === 1 ? 1 : i / (count - 1))).toFixed(2));

@@ -95,7 +95,7 @@ export default function Viewport(props: Props) {
       const p = latest.current;
       if (p.compiled !== loaded) { renderer.load(p.compiled); loaded = p.compiled; layout(); }
       const state = p.mode === 'setup' ? sampleBase(p.compiled) : sample(p.compiled, clock.get());
-      renderer.apply(state, { ghostHidden: p.mode === 'setup' });
+      renderer.apply(state, { ghostHidden: p.mode === 'setup', helpers: true });
       for (const id of p.hiddenIds ?? []) { const object = renderer.object3d(id); if (object) object.visible = false; }
       const target = p.selectedId ? renderer.object3d(p.selectedId) : undefined;
       // The gizmo owns the dragged transform until the edit round-trips through the document.

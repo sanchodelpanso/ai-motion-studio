@@ -32,6 +32,11 @@ const STARTERS: Record<string, Record<string, unknown>> = {
   pointer: { text: 'i' },
   node: { text: 'A' },
   shape: { shape: 'box' },
+  extrude: {},
+  lathe: {},
+  tube: {},
+  mesh: {},
+  bone: {},
   group: {},
 };
 
@@ -42,7 +47,7 @@ export function uniqueId(doc: SceneDoc, base: string) {
 }
 
 export function makeObject(doc: SceneDoc, type: string, position: Vec3 = [0, 0, 0]): SceneObject {
-  const id = uniqueId(doc, { block: 'b', locker: 'locker', frame: 'frame', text: 'label', code: 'code', arrow: 'arrow', bracket: 'brace', pointer: 'ptr', node: 'n', shape: 'shape', group: 'group' }[type] ?? type);
+  const id = uniqueId(doc, { block: 'b', locker: 'locker', frame: 'frame', text: 'label', code: 'code', arrow: 'arrow', bracket: 'brace', pointer: 'ptr', node: 'n', shape: 'shape', extrude: 'extrude', lathe: 'lathe', tube: 'tube', mesh: 'mesh', bone: 'bone', group: 'group' }[type] ?? type);
   return { id, type, ...(PRIMITIVES[type].transform ? { position } : {}), ...structuredClone(STARTERS[type] ?? {}) } as SceneObject;
 }
 

@@ -7,12 +7,15 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node --import tsx --test src/engine/engine.test.ts src/generator/generator.test.ts src/array2d/model.test.ts src/studio/doc.test.ts src/studio/templates.test.ts tests/claude.test.ts tests/mcp.test.ts",
+    "test": "node --import tsx --test src/engine/engine.test.ts src/render/geometry.test.ts src/render/skin.test.ts src/generator/generator.test.ts src/generator/mesh.test.ts src/generator/sequence.test.ts src/array2d/model.test.ts src/studio/doc.test.ts src/studio/templates.test.ts tests/claude.test.ts tests/codex.test.ts tests/trellis.test.ts tests/mcp.test.ts tests/agent.test.ts",
     "test:browser": "playwright test",
     "mcp": "node --import tsx mcp/server.ts",
     "scene": "node --import tsx scripts/scene.ts",
     "gen": "node --import tsx scripts/scene.ts gen",
-    "generate": "node --import tsx scripts/generate.ts"
+    "generate": "node --import tsx scripts/generate.ts",
+    "mesh": "node --import tsx scripts/mesh.ts",
+    "author": "node --import tsx scripts/author.ts",
+    "trellis:setup": "bash scripts/setup-trellis.sh"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",

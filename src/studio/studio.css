@@ -126,6 +126,8 @@ kbd { font-size: 11px; padding: 2px 6px; background: var(--bg); border: 1px soli
 .type-dot.block { background: #ebe7dc; } .type-dot.locker { background: #6e7885; } .type-dot.frame { background: none; border: 1.5px solid #d9d4c7; }
 .type-dot.text { background: #c9ccd1; border-radius: 50%; } .type-dot.code { background: var(--warn); box-shadow: inset 0 0 0 2px #171a1f; } .type-dot.arrow, .type-dot.bracket, .type-dot.pointer { background: var(--accent); }
 .type-dot.node { background: #ebe7dc; border-radius: 50%; } .type-dot.group { background: none; border: 1.5px dashed var(--muted); } .type-dot.shape { background: #8a93a3; }
+.type-dot.extrude { background: #a58bd8; } .type-dot.lathe { background: #5b9bd5; border-radius: 50%; } .type-dot.tube { background: #5fb38a; border-radius: 50%; } .type-dot.mesh { background: #e8c35a; transform: rotate(45deg); }
+.type-dot.bone { background: var(--accent-soft, #f0a58a); transform: rotate(45deg); border-radius: 2px; }
 .claude-hint { font-size: 12px; color: var(--muted); }
 .claude-hint summary { cursor: pointer; text-transform: uppercase; letter-spacing: .8px; font-size: 11px; }
 .claude-hint p { margin: 6px 0; }
@@ -181,6 +183,7 @@ kbd { font-size: 11px; padding: 2px 6px; background: var(--bg); border: 1px soli
 .color input:not([type]) { flex: 1; font-family: var(--mono); font-size: 12px; }
 textarea { resize: vertical; width: 100%; }
 textarea.code { font-family: var(--mono); font-size: 11.5px; line-height: 1.5; white-space: pre; }
+textarea.json-field { min-height: 64px; font-family: var(--mono); font-size: 10.5px; line-height: 1.35; resize: vertical; }
 .panel-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
 .add-animation { width: 100%; margin: 4px 0; }
 .animation-builder { display: grid; gap: 7px; margin: 8px 0; padding: 10px; border: 1px solid #5a3a30; border-radius: 9px; background: var(--accent-bg); }

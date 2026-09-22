@@ -1,7 +1,7 @@
 // Single source of truth for the scene format. Validation, the studio inspector,
 // the JSON Schema and the reference docs Claude reads are all generated from here.
 
-export type PropKind = 'vec3' | 'vec2' | 'number' | 'color' | 'string' | 'boolean' | 'scale' | 'enum' | 'anchor';
+export type PropKind = 'vec3' | 'vec2' | 'number' | 'color' | 'string' | 'boolean' | 'scale' | 'enum' | 'anchor' | 'path2' | 'paths2' | 'path3' | 'faces' | 'ids';
 export type Interp = 'lerp' | 'step';
 
 export interface PropSpec {
@@ -11,6 +11,7 @@ export interface PropSpec {
   doc: string;
   min?: number;
   max?: number;
+  integer?: boolean;
   options?: readonly string[];
 }
 
@@ -21,8 +22,10 @@ export interface PrimitiveSpec {
   props: Record<string, PropSpec>;
 }
 
+// Points interpolate, so geometry morphs when a `to` step keeps the same number of them; topology
+// (faces, bone lists) and text switch instantly.
 const p = (kind: PropKind, def: unknown, doc: string, extra: Partial<PropSpec> = {}): PropSpec => ({
-  kind, default: def, doc, interp: kind === 'string' || kind === 'boolean' || kind === 'enum' ? 'step' : 'lerp', ...extra,
+  kind, default: def, doc, interp: ['string', 'boolean', 'enum', 'faces', 'ids'].includes(kind) ? 'step' : 'lerp', ...extra,
 });
 
 export const PALETTE = {
@@ -53,6 +56,17 @@ export const COMMON_PROPS: Record<string, PropSpec> = {
 };
 
 const glow = p('number', 0, 'Emissive boost in the object color, 0-1. `highlight` animates it.', { min: 0, max: 1 });
+/** Surface and rig properties every modeling part shares. */
+const partProps = () => ({
+  color: p('color', '#8a93a3', 'Surface color.'),
+  roughness: p('number', 0.6, 'Surface roughness 0-1.', { min: 0, max: 1 }),
+  metalness: p('number', 0, 'Metalness 0-1.', { min: 0, max: 1 }),
+  wireframe: p('boolean', false, 'Draw only the triangle edges, to check how the geometry is built.'),
+  flatShading: p('boolean', false, 'Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp.'),
+  doubleSided: p('boolean', false, 'Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already.'),
+  glow,
+  skin: p('ids', [], 'Bones that bend this part, e.g. ["spine", "neck"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position.'),
+});
 
 export const PRIMITIVES: Record<string, PrimitiveSpec> = {
   block: {
@@ -177,14 +191,81 @@ export const PRIMITIVES: Record<string, PrimitiveSpec> = {
     },
   },
   shape: {
-    doc: 'Plain geometry for props and backdrops.',
+    doc: 'Built-in solid: the cheapest part to build a model from. Put several under a group to make machines, characters, furniture and props.',
     transform: true,
     props: {
-      shape: p('enum', 'box', 'Geometry.', { options: ['box', 'sphere', 'cylinder', 'cone', 'capsule', 'torus', 'plane'] }),
-      size: p('vec3', [1, 1, 1], 'Bounding size [x, y, z].'),
-      color: p('color', '#8a93a3', 'Color.'),
-      roughness: p('number', 0.6, 'Surface roughness 0-1.', { min: 0, max: 1 }),
-      metalness: p('number', 0, 'Metalness 0-1.', { min: 0, max: 1 }),
+      shape: p('enum', 'box', 'Which solid. cylinder, cone (tip toward +y) and capsule stand along y; torus, ring and plane lie in the XY plane facing +z.', { options: ['box', 'roundedBox', 'sphere', 'cylinder', 'cone', 'capsule', 'torus', 'ring', 'plane', 'tetrahedron', 'octahedron', 'dodecahedron', 'icosahedron'] }),
+      size: p('vec3', [1, 1, 1], 'Bounding size [x, y, z], centered on `position`: diameters for sphere and polyhedra, [diameter, height, diameter] for cylinder, cone and capsule, [outer width, outer height, tube scale] for torus, [width, height, -] for ring and plane.'),
+      roundness: p('number', 0.12, 'roundedBox only: corner radius in world units, capped at half the smallest side.', { min: 0, max: 10 }),
+      innerRadius: p('number', 0.58, 'ring only: hole width as a fraction of the ring width.', { min: 0, max: 0.98 }),
+      tubeRadius: p('number', 0.16, 'torus only: tube radius at size 1, where the outer radius is 0.5. 0.08 = thin hoop, 0.25 = fat donut.', { min: 0.02, max: 0.48 }),
+      detail: p('number', 0, 'tetrahedron, octahedron, dodecahedron and icosahedron only: subdivision level; higher is rounder.', { min: 0, max: 3, integer: true, interp: 'step' }),
+      ...partProps(),
+    },
+  },
+  extrude: {
+    doc: 'A flat outline you write yourself, given thickness: stars, arrows, signs, plates, brackets, fins, wings and any silhouette.',
+    transform: true,
+    props: {
+      points: p('path2', [[-0.8, -0.6], [0.8, -0.6], [0.8, 0.6], [-0.8, 0.6]], 'The outline in the local XY plane: 3-128 [x, y] points in order around the shape (either direction). It closes itself, so do not repeat the first point.'),
+      holes: p('paths2', [], 'Cut-outs through the part: up to 16 outlines of 3-128 [x, y] points, each one fully inside `points`.'),
+      depth: p('number', 0.35, 'Total thickness along local z, centered on z = 0, so the faces sit at ±depth/2.', { min: 0.001, max: 100 }),
+      bevel: p('number', 0.04, 'Rounds the edges by this much, inset so the part still measures exactly `points` × `depth`. 0 = sharp. Keep it under half the thinnest part of the outline.', { min: 0, max: 10 }),
+      bevelSegments: p('number', 2, 'Bevel subdivisions, 1-8.', { min: 1, max: 8, integer: true, interp: 'step' }),
+      smooth: p('boolean', false, 'Run a smooth curve through the points instead of straight edges: 6-10 points then make a leaf, a heart, a blob or a rounded plate.'),
+      curveSegments: p('number', 8, 'With `smooth`: samples per point-to-point span, 1-32.', { min: 1, max: 32, integer: true, interp: 'step' }),
+      ...partProps(),
+    },
+  },
+  lathe: {
+    doc: 'A [radius, y] profile spun around the y axis: bottles, bowls, cups, wheels, tyres, columns, knobs, domes and rocket bodies.',
+    transform: true,
+    props: {
+      profile: p('path2', [[0, -1], [0.55, -0.9], [0.7, 0], [0.45, 0.9], [0, 1]], 'The silhouette of one half, bottom to top: 2-128 [radius, y] points with radius ≥ 0. Start and end at radius 0 to close the solid; an end with radius > 0 leaves an opening, like a cup rim.'),
+      segments: p('number', 48, 'Sides around the axis, 3-128. A low count is faceted on purpose, e.g. 6 for a nut.', { min: 3, max: 128, integer: true, interp: 'step' }),
+      sweep: p('number', 360, 'Degrees to spin, starting at +z and turning toward +x. Less than 360 leaves a cut-away.', { min: 0.1, max: 360, interp: 'step' }),
+      smooth: p('boolean', false, 'Run a smooth curve through the profile points instead of straight segments: 5-8 points then make a vase or a bottle.'),
+      curveSegments: p('number', 8, 'With `smooth`: samples per point-to-point span, 1-32.', { min: 1, max: 32, integer: true, interp: 'step' }),
+      ...partProps(),
+    },
+  },
+  tube: {
+    doc: 'A round tube swept smoothly through your points: cables, pipes, rails, handles, arms, legs, branches, curved arrows and links.',
+    transform: true,
+    props: {
+      path: p('path3', [[-1, 0, 0], [0, 0.8, 0], [1, 0, 0]], '2-128 local [x, y, z] points. The tube curves through all of them, so 3-5 points draw a bend.'),
+      radius: p('number', 0.1, 'Tube radius, the same along the whole path.', { min: 0.001, max: 100 }),
+      segments: p('number', 64, 'Subdivisions along the path, 2-256.', { min: 2, max: 256, integer: true, interp: 'step' }),
+      radialSegments: p('number', 12, 'Sides around the tube, 3-64.', { min: 3, max: 64, integer: true, interp: 'step' }),
+      closed: p('boolean', false, 'Join the last point back to the first, for a loop. Needs at least 3 points.'),
+      caps: p('enum', 'flat', 'How an open tube ends: "flat" (solid rod), "round" (cable, limb, branch), "none" (hollow pipe, drawn two-sided).', { options: ['flat', 'round', 'none'] }),
+      ...partProps(),
+    },
+  },
+  mesh: {
+    doc: 'Corner points and faces written out by hand, for a form no other type can make: crystals, low-poly rocks, angular shells. Keep it small and build the rest of the model from other parts.',
+    transform: true,
+    props: {
+      vertices: p('path3', [[0, 0.75, 0], [-0.65, -0.5, 0.55], [0.65, -0.5, 0.55], [0, -0.5, -0.65]], '3-512 local [x, y, z] corner points, in the order the faces refer to them.'),
+      faces: p('faces', [[0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 3, 2]], '1-1024 faces, each 3-32 zero-based vertex indices listed around one flat, convex face: triangles, quads or larger polygons. Winding is repaired automatically, so a face is never inside out.'),
+      ...partProps(),
+      flatShading: p('boolean', true, 'Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp.'),
+    },
+  },
+  bone: {
+    doc: 'One joint of a skeleton, drawn as nothing. Chain bones with `parent` (hip \u2192 spine \u2192 neck), name them in a part\'s `skin`, then rotate a bone in the timeline to bend every part skinned to it: tentacles, tails, limbs, ropes, plants, anything that bends instead of hinging.',
+    transform: true,
+    props: {
+      length: p('number', 0, 'How far a bone with no bone parented to it reaches along its own +y, which decides how much of the part its tip drives. 0 = as far as the bone feeding it.', { min: 0, max: 100 }),
+    },
+  },
+  model: {
+    doc: 'A textured 3D model from a GLB file inside scenes/, such as a mesh TRELLIS.2 built from a picture (list_meshes shows the files). It is one rigid piece: animate it as a whole, and put it in a group to turn it around another pivot.',
+    transform: true,
+    props: {
+      src: p('string', '', 'GLB file inside scenes/, e.g. "models/robot.glb".'),
+      size: p('vec3', [1, 1, 1], 'Bounding size [x, y, z] the model is fitted to, centered on position. Keep the file\'s proportions to avoid stretching it.'),
+      color: p('color', '#ffffff', 'Tint multiplied into the model\'s own colors; white keeps them.'),
       glow,
     },
   },

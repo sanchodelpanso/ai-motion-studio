@@ -9,11 +9,26 @@ export interface OllamaModel {
   capabilities: string[];
 }
 
+export interface ToolCall {
+  name: string;
+  arguments: Record<string, unknown>;
+}
+
 export interface ChatMessage {
-  role: 'system' | 'user' | 'assistant';
+  role: 'system' | 'user' | 'assistant' | 'tool';
   content: string;
   /** Base64 images, for vision models. */
   images?: string[];
+  /** On an assistant turn: the calls it asked for. */
+  tool_calls?: { function: { name: string; arguments: Record<string, unknown> } }[];
+  /** On a tool turn: which tool produced this result. */
+  tool_name?: string;
+}
+
+/** A tool the model may call, in Ollama's (OpenAI-shaped) form. */
+export interface ToolSpec {
+  type: 'function';
+  function: { name: string; description?: string; parameters: object };
 }
 
 export interface ChatRequest {
@@ -21,6 +36,8 @@ export interface ChatRequest {
   messages: ChatMessage[];
   /** A JSON Schema: Ollama constrains decoding so the reply always matches it. */
   format?: object;
+  /** Tools the model may call. Streaming is turned off while tools are in play, so calls arrive whole. */
+  tools?: ToolSpec[];
   temperature?: number;
   numCtx?: number;
   numPredict?: number;
@@ -33,6 +50,8 @@ export interface ChatRequest {
 
 export interface ChatResult {
   content: string;
+  /** Tools the model asked to call this turn. */
+  toolCalls?: ToolCall[];
   evalCount: number;
   evalSeconds: number;
   loadSeconds: number;
@@ -77,35 +96,52 @@ export class OllamaClient implements ChatClient {
       body: JSON.stringify({
         model: req.model,
         messages: req.messages,
-        stream: true,
+        // Tool calls arrive in fragments when streaming; a tool turn is short, so take it in one piece.
+        stream: !req.tools?.length,
         ...(req.format && { format: req.format }),
+        ...(req.tools?.length && { tools: req.tools }),
         ...(req.think !== undefined && { think: req.think }),
-        options: { temperature: req.temperature ?? 0.4, num_ctx: req.numCtx ?? 16384, num_predict: req.numPredict ?? 8000 },
+        options: { temperature: req.temperature ?? 0.4, num_ctx: req.numCtx ?? 32768, num_predict: req.numPredict ?? 8000 },
       }),
     });
     if (!res.ok || !res.body) throw new Error(`Ollama chat failed: ${res.status} ${await res.text().catch(() => '')}`.trim());
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
     let buffer = '', content = '';
+    let toolCalls: ToolCall[] | undefined;
     let final: Record<string, number> = {};
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
+    // A streamed reply is one JSON object per line; a tool turn is a single object with no trailing newline.
+    const lines = () => {
+      const out: string[] = [];
       let nl: number;
-      while ((nl = buffer.indexOf('\n')) >= 0) {
-        const line = buffer.slice(0, nl).trim();
-        buffer = buffer.slice(nl + 1);
+      while ((nl = buffer.indexOf('\n')) >= 0) { out.push(buffer.slice(0, nl)); buffer = buffer.slice(nl + 1); }
+      return out;
+    };
+    for (let reading = true; reading;) {
+      const { done, value } = await reader.read();
+      reading = !done;
+      buffer += done ? decoder.decode() : decoder.decode(value, { stream: true });
+      const pending = lines();
+      if (done && buffer.trim()) { pending.push(buffer); buffer = ''; }
+      for (const raw of pending) {
+        const line = raw.trim();
         if (!line) continue;
         const chunk = JSON.parse(line);
         if (chunk.error) throw new Error(`Ollama: ${chunk.error}`);
         const delta: string = chunk.message?.content ?? '';
         if (delta) { content += delta; req.onToken?.(delta, content); }
+        const calls = chunk.message?.tool_calls as { function?: { name?: string; arguments?: unknown } }[] | undefined;
+        for (const call of calls ?? []) {
+          if (!call.function?.name) continue;
+          const args = call.function.arguments;
+          (toolCalls ??= []).push({ name: call.function.name, arguments: (typeof args === 'string' ? JSON.parse(args || '{}') : args ?? {}) as Record<string, unknown> });
+        }
         if (chunk.done) final = chunk;
       }
     }
     return {
       content,
+      ...(toolCalls && { toolCalls }),
       evalCount: final.eval_count ?? 0,
       evalSeconds: (final.eval_duration ?? 0) / 1e9,
       loadSeconds: (final.load_duration ?? 0) / 1e9,

@@ -109,6 +109,11 @@
               "pointer",
               "node",
               "shape",
+              "extrude",
+              "lathe",
+              "tube",
+              "mesh",
+              "model",
               "group"
             ]
           }
@@ -232,6 +237,66 @@
             },
             "then": {
               "$ref": "#/definitions/object_shape"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "extrude"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_extrude"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "lathe"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_lathe"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "tube"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_tube"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "mesh"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_mesh"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "model"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_model"
             }
           },
           {
@@ -1494,7 +1559,7 @@
       "additionalProperties": false
     },
     "object_shape": {
-      "description": "Plain geometry for props and backdrops.",
+      "description": "Built-in solid: the cheapest part to build a model from. Put several under a group to make machines, characters, furniture and props.",
       "properties": {
         "id": {
           "type": "string",
@@ -1553,14 +1618,20 @@
         "shape": {
           "enum": [
             "box",
+            "roundedBox",
             "sphere",
             "cylinder",
             "cone",
             "capsule",
             "torus",
-            "plane"
+            "ring",
+            "plane",
+            "tetrahedron",
+            "octahedron",
+            "dodecahedron",
+            "icosahedron"
           ],
-          "description": "Geometry. Default: \"box\"."
+          "description": "Which solid. cylinder, cone (tip toward +y) and capsule stand along y; torus, ring and plane lie in the XY plane facing +z. Default: \"box\"."
         },
         "size": {
           "type": "array",
@@ -1569,12 +1640,36 @@
           },
           "minItems": 3,
           "maxItems": 3,
-          "description": "Bounding size [x, y, z]. Default: [1,1,1]."
+          "description": "Bounding size [x, y, z], centered on `position`: diameters for sphere and polyhedra, [diameter, height, diameter] for cylinder, cone and capsule, [outer width, outer height, tube scale] for torus, [width, height, -] for ring and plane. Default: [1,1,1]."
+        },
+        "roundness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "roundedBox only: corner radius in world units, capped at half the smallest side. Default: 0.12."
+        },
+        "innerRadius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.98,
+          "description": "ring only: hole width as a fraction of the ring width. Default: 0.58."
+        },
+        "tubeRadius": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 0.48,
+          "description": "torus only: tube radius at size 1, where the outer radius is 0.5. 0.08 = thin hoop, 0.25 = fat donut. Default: 0.16."
+        },
+        "detail": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "tetrahedron, octahedron, dodecahedron and icosahedron only: subdivision level; higher is rounder. Default: 0."
         },
         "color": {
           "type": "string",
           "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
-          "description": "Color. Default: \"#8a93a3\"."
+          "description": "Surface color. Default: \"#8a93a3\"."
         },
         "roughness": {
           "type": "number",
@@ -1587,6 +1682,654 @@
           "minimum": 0,
           "maximum": 1,
           "description": "Metalness 0-1. Default: 0."
+        },
+        "wireframe": {
+          "type": "boolean",
+          "description": "Draw only the triangle edges, to check how the geometry is built. Default: false."
+        },
+        "flatShading": {
+          "type": "boolean",
+          "description": "Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. Default: false."
+        },
+        "doubleSided": {
+          "type": "boolean",
+          "description": "Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. Default: false."
+        },
+        "glow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_extrude": {
+      "description": "A flat outline you write yourself, given thickness: stars, arrows, signs, plates, brackets, fins, wings and any silhouette.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "extrude"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 2,
+          "maxItems": 128,
+          "description": "The outline in the local XY plane: 3-128 [x, y] points in order around the shape (either direction). It closes itself, so do not repeat the first point. Default: [[-0.8,-0.6],[0.8,-0.6],[0.8,0.6],[-0.8,0.6]]."
+        },
+        "holes": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 3,
+            "maxItems": 128
+          },
+          "maxItems": 16,
+          "description": "Cut-outs through the part: up to 16 outlines of 3-128 [x, y] points, each one fully inside `points`. Default: []."
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100,
+          "description": "Total thickness along local z, centered on z = 0, so the faces sit at ±depth/2. Default: 0.35."
+        },
+        "bevel": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Rounds the edges by this much, inset so the part still measures exactly `points` × `depth`. 0 = sharp. Keep it under half the thinnest part of the outline. Default: 0.04."
+        },
+        "bevelSegments": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Bevel subdivisions, 1-8. Default: 2."
+        },
+        "smooth": {
+          "type": "boolean",
+          "description": "Run a smooth curve through the points instead of straight edges: 6-10 points then make a leaf, a heart, a blob or a rounded plate. Default: false."
+        },
+        "curveSegments": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "description": "With `smooth`: samples per point-to-point span, 1-32. Default: 8."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Surface color. Default: \"#8a93a3\"."
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Surface roughness 0-1. Default: 0.6."
+        },
+        "metalness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Metalness 0-1. Default: 0."
+        },
+        "wireframe": {
+          "type": "boolean",
+          "description": "Draw only the triangle edges, to check how the geometry is built. Default: false."
+        },
+        "flatShading": {
+          "type": "boolean",
+          "description": "Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. Default: false."
+        },
+        "doubleSided": {
+          "type": "boolean",
+          "description": "Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. Default: false."
+        },
+        "glow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_lathe": {
+      "description": "A [radius, y] profile spun around the y axis: bottles, bowls, cups, wheels, tyres, columns, knobs, domes and rocket bodies.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "lathe"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "profile": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 2,
+          "maxItems": 128,
+          "description": "The silhouette of one half, bottom to top: 2-128 [radius, y] points with radius ≥ 0. Start and end at radius 0 to close the solid; an end with radius > 0 leaves an opening, like a cup rim. Default: [[0,-1],[0.55,-0.9],[0.7,0],[0.45,0.9],[0,1]]."
+        },
+        "segments": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 128,
+          "description": "Sides around the axis, 3-128. A low count is faceted on purpose, e.g. 6 for a nut. Default: 48."
+        },
+        "sweep": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 360,
+          "description": "Degrees to spin, starting at +z and turning toward +x. Less than 360 leaves a cut-away. Default: 360."
+        },
+        "smooth": {
+          "type": "boolean",
+          "description": "Run a smooth curve through the profile points instead of straight segments: 5-8 points then make a vase or a bottle. Default: false."
+        },
+        "curveSegments": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32,
+          "description": "With `smooth`: samples per point-to-point span, 1-32. Default: 8."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Surface color. Default: \"#8a93a3\"."
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Surface roughness 0-1. Default: 0.6."
+        },
+        "metalness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Metalness 0-1. Default: 0."
+        },
+        "wireframe": {
+          "type": "boolean",
+          "description": "Draw only the triangle edges, to check how the geometry is built. Default: false."
+        },
+        "flatShading": {
+          "type": "boolean",
+          "description": "Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. Default: false."
+        },
+        "doubleSided": {
+          "type": "boolean",
+          "description": "Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. Default: false."
+        },
+        "glow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_tube": {
+      "description": "A round tube swept smoothly through your points: cables, pipes, rails, handles, arms, legs, branches, curved arrows and links.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "tube"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "minItems": 2,
+          "maxItems": 512,
+          "description": "2-128 local [x, y, z] points. The tube curves through all of them, so 3-5 points draw a bend. Default: [[-1,0,0],[0,0.8,0],[1,0,0]]."
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100,
+          "description": "Tube radius, the same along the whole path. Default: 0.1."
+        },
+        "segments": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 256,
+          "description": "Subdivisions along the path, 2-256. Default: 64."
+        },
+        "radialSegments": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 64,
+          "description": "Sides around the tube, 3-64. Default: 12."
+        },
+        "closed": {
+          "type": "boolean",
+          "description": "Join the last point back to the first, for a loop. Needs at least 3 points. Default: false."
+        },
+        "caps": {
+          "enum": [
+            "flat",
+            "round",
+            "none"
+          ],
+          "description": "How an open tube ends: \"flat\" (solid rod), \"round\" (cable, limb, branch), \"none\" (hollow pipe, drawn two-sided). Default: \"flat\"."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Surface color. Default: \"#8a93a3\"."
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Surface roughness 0-1. Default: 0.6."
+        },
+        "metalness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Metalness 0-1. Default: 0."
+        },
+        "wireframe": {
+          "type": "boolean",
+          "description": "Draw only the triangle edges, to check how the geometry is built. Default: false."
+        },
+        "flatShading": {
+          "type": "boolean",
+          "description": "Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. Default: false."
+        },
+        "doubleSided": {
+          "type": "boolean",
+          "description": "Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. Default: false."
+        },
+        "glow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_mesh": {
+      "description": "Corner points and faces written out by hand, for a form no other type can make: crystals, low-poly rocks, angular shells. Keep it small and build the rest of the model from other parts.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "mesh"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "vertices": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "minItems": 2,
+          "maxItems": 512,
+          "description": "3-512 local [x, y, z] corner points, in the order the faces refer to them. Default: [[0,0.75,0],[-0.65,-0.5,0.55],[0.65,-0.5,0.55],[0,-0.5,-0.65]]."
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 32
+          },
+          "minItems": 1,
+          "maxItems": 1024,
+          "description": "1-1024 faces, each 3-32 zero-based vertex indices listed around one flat, convex face: triangles, quads or larger polygons. Winding is repaired automatically, so a face is never inside out. Default: [[0,1,2],[0,2,3],[0,3,1],[1,3,2]]."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Surface color. Default: \"#8a93a3\"."
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Surface roughness 0-1. Default: 0.6."
+        },
+        "metalness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Metalness 0-1. Default: 0."
+        },
+        "wireframe": {
+          "type": "boolean",
+          "description": "Draw only the triangle edges, to check how the geometry is built. Default: false."
+        },
+        "flatShading": {
+          "type": "boolean",
+          "description": "Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. Default: true."
+        },
+        "doubleSided": {
+          "type": "boolean",
+          "description": "Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. Default: false."
+        },
+        "glow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_model": {
+      "description": "A textured 3D model from a GLB file inside scenes/, such as a mesh TRELLIS.2 built from a picture (list_meshes shows the files). It is one rigid piece: animate it as a whole, and put it in a group to turn it around another pivot.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "model"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "src": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "GLB file inside scenes/, e.g. \"models/robot.glb\". Default: \"\"."
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Bounding size [x, y, z] the model is fitted to, centered on position. Keep the file's proportions to avoid stretching it. Default: [1,1,1]."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Tint multiplied into the model's own colors; white keeps them. Default: \"#ffffff\"."
         },
         "glow": {
           "type": "number",
@@ -1662,6 +2405,11 @@
       "properties": {
         "do": {
           "const": "to"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
         },
         "at": {
           "type": [
@@ -1762,6 +2510,11 @@
         "do": {
           "const": "by"
         },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
+        },
         "at": {
           "type": [
             "number",
@@ -1861,6 +2614,11 @@
         "do": {
           "const": "set"
         },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
+        },
         "at": {
           "type": [
             "number",
@@ -1943,6 +2701,11 @@
       "properties": {
         "do": {
           "const": "move"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
         },
         "at": {
           "type": [
@@ -2072,6 +2835,11 @@
         "do": {
           "const": "swap"
         },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
+        },
         "at": {
           "type": [
             "number",
@@ -2153,6 +2921,11 @@
       "properties": {
         "do": {
           "const": "appear"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
         },
         "at": {
           "type": [
@@ -2241,6 +3014,11 @@
         "do": {
           "const": "disappear"
         },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
+        },
         "at": {
           "type": [
             "number",
@@ -2326,6 +3104,11 @@
       "properties": {
         "do": {
           "const": "highlight"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
         },
         "at": {
           "type": [
@@ -2418,6 +3201,11 @@
         "do": {
           "const": "unhighlight"
         },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
+        },
         "at": {
           "type": [
             "number",
@@ -2495,6 +3283,11 @@
       "properties": {
         "do": {
           "const": "pulse"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
         },
         "at": {
           "type": [
@@ -2578,6 +3371,11 @@
         "do": {
           "const": "shake"
         },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
+        },
         "at": {
           "type": [
             "number",
@@ -2659,6 +3457,11 @@
       "properties": {
         "do": {
           "const": "flip"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
         },
         "at": {
           "type": [
@@ -2745,6 +3548,11 @@
         "do": {
           "const": "open"
         },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
+        },
         "at": {
           "type": [
             "number",
@@ -2822,6 +3630,11 @@
       "properties": {
         "do": {
           "const": "close"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
         },
         "at": {
           "type": [
@@ -2901,6 +3714,11 @@
         "do": {
           "const": "draw"
         },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
+        },
         "at": {
           "type": [
             "number",
@@ -2978,6 +3796,11 @@
       "properties": {
         "do": {
           "const": "camera"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
         },
         "at": {
           "type": [
@@ -3079,6 +3902,11 @@
         "do": {
           "const": "orbit"
         },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
+        },
         "at": {
           "type": [
             "number",
@@ -3161,6 +3989,11 @@
       "properties": {
         "do": {
           "const": "caption"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
         },
         "at": {
           "type": [
@@ -3263,6 +4096,11 @@
         "do": {
           "const": "wait"
         },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
+        },
         "at": {
           "type": [
             "number",
@@ -3340,6 +4178,11 @@
       "properties": {
         "do": {
           "const": "label"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
         },
         "at": {
           "type": [

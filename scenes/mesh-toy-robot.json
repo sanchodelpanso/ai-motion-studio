@@ -1,0 +1,124 @@
+{
+  "$schema": "./scene.schema.json",
+  "version": 1,
+  "title": "Toy Robot Hops In and Spins",
+  "objects": [
+    {
+      "id": "stage",
+      "type": "group",
+      "position": [-3, 0, 0]
+    },
+    {
+      "id": "base",
+      "type": "group",
+      "parent": "stage",
+      "position": [0, 0, 0]
+    },
+    {
+      "id": "body",
+      "type": "group",
+      "parent": "base",
+      "position": [0, 1, 0]
+    },
+    {
+      "id": "a_toy_robot",
+      "type": "model",
+      "parent": "body",
+      "position": [0, 0, 0],
+      "rotation": [0, 0, 0],
+      "src": "models/a-toy-robot-mucx0odd.glb",
+      "size": [1.221, 2, 0.579]
+    }
+  ],
+  "timeline": [
+    {
+      "do": "appear",
+      "target": "a_toy_robot",
+      "style": "drop"
+    },
+    {
+      "do": "by",
+      "target": "stage",
+      "duration": 2.4,
+      "ease": "inOutSine",
+      "props": {
+        "position": [3, 0, 0]
+      }
+    },
+    {
+      "do": "by",
+      "target": "camera",
+      "props": {
+        "position": [2.25, 0, 0],
+        "lookAt": [2.25, 0, 0]
+      },
+      "at": "<",
+      "duration": 2.4,
+      "ease": "inOutSine"
+    },
+    {
+      "do": "by",
+      "target": "body",
+      "duration": 0.3,
+      "ease": "outQuad",
+      "repeat": 8,
+      "yoyo": true,
+      "at": "<",
+      "props": {
+        "position": [0, 0.8, 0]
+      }
+    },
+    {
+      "do": "to",
+      "target": "base",
+      "duration": 0.12,
+      "ease": "outQuad",
+      "props": {
+        "scale": [1.15, 0.8, 1.15]
+      }
+    },
+    {
+      "do": "to",
+      "target": "base",
+      "duration": 0.4,
+      "ease": "outBack",
+      "props": {
+        "scale": [1, 1, 1]
+      }
+    },
+    {
+      "do": "by",
+      "target": "base",
+      "duration": 0.8,
+      "ease": "inOutSine",
+      "repeat": 4,
+      "yoyo": true,
+      "props": {
+        "rotation": [0, 35, 0]
+      }
+    },
+    {
+      "do": "by",
+      "target": "base",
+      "duration": 1.2,
+      "ease": "inOutCubic",
+      "repeat": 1,
+      "props": {
+        "rotation": [0, 360, 0]
+      }
+    },
+    {
+      "do": "pulse",
+      "target": "a_toy_robot"
+    }
+  ],
+  "camera": {
+    "position": [0.59, 3.93, 5.19],
+    "lookAt": [-2.62, 1.44, 0],
+    "fov": 34
+  },
+  "stage": {
+    "floor": true,
+    "floorY": -0.003
+  }
+}

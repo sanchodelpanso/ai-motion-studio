@@ -1,0 +1,79 @@
+{
+  "$schema": "./scene.schema.json",
+  "version": 1,
+  "title": "A robot built from modeling parts",
+  "description": "Reference for building a model: a lathed base, an extruded body with a window, a smooth extruded emblem, tube arms on pivot groups, a quad mesh badge and built-in solids, all under one group that turns as a whole.",
+  "stage": {
+    "background": "#2a2e35",
+    "floor": true,
+    "floorY": -1.12,
+    "lighting": "studio",
+    "aspect": "16:9"
+  },
+  "camera": {
+    "position": [4.83, 3.88, 10.12],
+    "lookAt": [0, 1.35, 0],
+    "fov": 34
+  },
+  "objects": [
+    { "id": "bot", "type": "group" },
+
+    { "id": "base", "type": "lathe", "parent": "bot",
+      "profile": [[0, -1.12], [0.86, -1.12], [0.86, -1], [0.58, -0.72], [0.5, -0.6], [0, -0.6]],
+      "segments": 48, "color": "#596273", "metalness": 0.55, "roughness": 0.3 },
+
+    { "id": "torso", "type": "extrude", "parent": "bot", "position": [0, 0.3, 0],
+      "points": [[-0.78, -0.9], [0.78, -0.9], [0.92, 0.5], [0.55, 0.92], [-0.55, 0.92], [-0.92, 0.5]],
+      "holes": [[[-0.3, -0.25], [0.3, -0.25], [0.3, 0.25], [-0.3, 0.25]]],
+      "depth": 0.7, "bevel": 0.06, "color": "#5b9bd5", "metalness": 0.3, "roughness": 0.35 },
+
+    { "id": "heart", "type": "extrude", "parent": "bot", "position": [0, 0.3, 0],
+      "points": [[0, -0.24], [0.22, -0.02], [0.21, 0.16], [0.08, 0.2], [0, 0.1], [-0.08, 0.2], [-0.21, 0.16], [-0.22, -0.02]],
+      "smooth": true, "depth": 0.22, "bevel": 0.03, "color": "#e8603c", "glow": 0.2, "roughness": 0.4 },
+
+    { "id": "badge", "type": "mesh", "parent": "bot", "position": [0, -0.3, 0.35],
+      "vertices": [[-0.22, -0.22, 0], [0.22, -0.22, 0], [0.22, 0.22, 0], [-0.22, 0.22, 0], [-0.13, -0.13, 0.16], [0.13, -0.13, 0.16], [0.13, 0.13, 0.16], [-0.13, 0.13, 0.16]],
+      "faces": [[3, 2, 1, 0], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]],
+      "color": "#e8c35a", "metalness": 0.35, "roughness": 0.4 },
+
+    { "id": "head", "type": "shape", "parent": "bot", "shape": "roundedBox",
+      "size": [1.4, 0.8, 0.78], "roundness": 0.16, "position": [0, 1.62, 0],
+      "color": "#d9d4c7", "roughness": 0.45 },
+
+    { "id": "visor", "type": "shape", "parent": "bot", "shape": "ring",
+      "size": [0.5, 0.5, 1], "innerRadius": 0.5, "position": [0, 1.64, 0.4],
+      "color": "#e8603c", "glow": 0.28 },
+
+    { "id": "antenna", "type": "tube", "parent": "bot",
+      "path": [[0, 2, 0], [0.06, 2.3, 0.02], [-0.06, 2.6, 0], [0.05, 2.85, 0]],
+      "radius": 0.045, "segments": 32, "radialSegments": 8, "caps": "round",
+      "color": "#9aa3b0", "metalness": 0.7, "roughness": 0.25 },
+
+    { "id": "bulb", "type": "shape", "parent": "bot", "shape": "icosahedron",
+      "size": [0.24, 0.24, 0.24], "position": [0.05, 2.9, 0], "color": "#e8c35a", "glow": 0.25 },
+
+    { "id": "shoulderL", "type": "group", "parent": "bot", "position": [-0.92, 0.8, 0] },
+    { "id": "armL", "type": "tube", "parent": "shoulderL",
+      "path": [[0, 0, 0], [-0.3, -0.4, 0], [-0.26, -0.9, 0.08]],
+      "radius": 0.085, "radialSegments": 10, "caps": "round", "color": "#9aa3b0", "metalness": 0.5 },
+    { "id": "handL", "type": "shape", "parent": "shoulderL", "shape": "sphere",
+      "size": [0.24, 0.24, 0.24], "position": [-0.26, -0.95, 0.08], "color": "#d9d4c7", "roughness": 0.45 },
+
+    { "id": "shoulderR", "type": "group", "parent": "bot", "position": [0.92, 0.8, 0] },
+    { "id": "armR", "type": "tube", "parent": "shoulderR",
+      "path": [[0, 0, 0], [0.3, -0.4, 0], [0.26, -0.9, 0.08]],
+      "radius": 0.085, "radialSegments": 10, "caps": "round", "color": "#9aa3b0", "metalness": 0.5 },
+    { "id": "handR", "type": "shape", "parent": "shoulderR", "shape": "sphere",
+      "size": [0.24, 0.24, 0.24], "position": [0.26, -0.95, 0.08], "color": "#d9d4c7", "roughness": 0.45 }
+  ],
+  "timeline": [
+    { "id": "intro", "do": "caption", "text": "A model is a handful of named parts in one group.", "style": "title", "position": "top", "duration": 3 },
+    { "id": "reveal", "do": "appear", "target": "bot", "style": "rise", "duration": 0.9, "note": "The whole model enters as one object." },
+    { "id": "turn", "do": "by", "target": "bot", "props": { "rotation": [0, 360, 0] }, "duration": 4.5, "ease": "inOutCubic", "note": "Turntable: every side of the model." },
+    { "id": "parts", "do": "caption", "text": "lathe base, extruded body, tube arms, mesh badge \u2014 turning as one", "position": "bottom", "duration": 3.6, "at": 3.2 },
+    { "id": "raise", "do": "by", "target": "shoulderR", "props": { "rotation": [0, 0, 115] }, "duration": 0.5, "at": 5.5, "ease": "outCubic", "note": "The arm swings from the shoulder group, which is its pivot." },
+    { "id": "wave", "do": "by", "target": "shoulderR", "props": { "rotation": [0, 0, 28] }, "duration": 0.3, "repeat": 4, "yoyo": true, "ease": "inOutSine" },
+    { "id": "signal", "do": "pulse", "target": ["visor", "bulb"], "stagger": 0.15, "duration": 0.6, "at": "<" },
+    { "id": "lower", "do": "by", "target": "shoulderR", "props": { "rotation": [0, 0, -115] }, "duration": 0.6, "at": 7.2, "ease": "inOutCubic" }
+  ]
+}

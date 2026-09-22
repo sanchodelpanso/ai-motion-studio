@@ -23,7 +23,7 @@ Read [reference.md](reference.md) once per session. It is the authoring guide (l
 
 ## Rules that matter most
 
-- Start from the bundled examples when they fit: `memory-block`, `array-insertion`, `locker-analogy`, `linked-list-insert`.
+- Start from the bundled examples when they fit: `memory-block`, `array-insertion`, `locker-analogy`, `linked-list-insert`, and `procedural-modeling` for anything you have to model (machines, characters, props).
 - Objects that enter later get an `appear` step; never fake it with opacity 0.
 - Index above the value (block `label`), value inside, address below (`sublabel`). When values move, indices stay on fixed slot blocks.
 - One accent color meaning per beat, always paired with a second signal (pointer, bracket, caption).

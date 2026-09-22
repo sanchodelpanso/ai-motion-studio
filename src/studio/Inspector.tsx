@@ -46,8 +46,19 @@ interface Props {
 
 const GROUPS: [string, string[]][] = [
   ['Transform', ['position', 'rotation', 'scale']],
-  ['Content', ['text', 'number', 'contents', 'label', 'sublabel', 'shape', 'from', 'to']],
+  ['Geometry', ['shape', 'size', 'roundness', 'innerRadius', 'tubeRadius', 'detail', 'points', 'holes', 'depth', 'bevel', 'bevelSegments', 'smooth', 'curveSegments', 'profile', 'segments', 'sweep', 'path', 'radius', 'radialSegments', 'closed', 'caps', 'vertices', 'faces', 'skin', 'length', 'width', 'height', 'thickness']],
+  ['Content', ['text', 'number', 'contents', 'label', 'sublabel', 'from', 'to']],
 ];
+
+/** Properties that only do something for one kind of geometry stay out of the way until they apply. */
+const APPLIES: Record<string, (values: Props['compiled']['base'][string]) => boolean> = {
+  roundness: v => v.shape === 'roundedBox',
+  innerRadius: v => v.shape === 'ring',
+  tubeRadius: v => v.shape === 'torus',
+  detail: v => ['tetrahedron', 'octahedron', 'dodecahedron', 'icosahedron'].includes(v.shape as string),
+  curveSegments: v => v.smooth === true,
+  caps: v => v.closed !== true,
+};
 
 export default function Inspector(p: Props) {
   const sel = p.selection;
@@ -70,7 +81,9 @@ function ObjectPanel(p: Props & { id: string }) {
   useEffect(() => { setName(p.id); setNameError(null); }, [p.id]);
   const grouped = new Set(GROUPS.flatMap(([, keys]) => keys));
   const rest = Object.keys(specs).filter(k => !grouped.has(k));
-  const sections: [string, string[]][] = [...GROUPS.map(([t, keys]) => [t, keys.filter(k => k in specs)] as [string, string[]]), ['Look', rest]];
+  // A property the file sets stays visible even when it does nothing, so it can be seen and removed.
+  const shown = (k: string) => k in specs && (obj[k] !== undefined || !APPLIES[k] || APPLIES[k](values));
+  const sections: [string, string[]][] = [...GROUPS.map(([t, keys]) => [t, keys.filter(shown)] as [string, string[]]), ['Look', rest]];
   const parents = p.doc.objects.filter(o => o.id !== p.id && o.type !== 'arrow');
 
   return (

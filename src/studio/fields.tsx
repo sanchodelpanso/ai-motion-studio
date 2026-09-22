@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { round, type PropSpec } from '../engine';
+import { checkPropValue, round, type PropSpec } from '../engine';
 
 let fieldSeq = 0;
 const useFieldId = () => useRef(`f${++fieldSeq}`).current;
@@ -77,6 +77,46 @@ export function AnchorField({ value, onChange, label }: { value: unknown; onChan
     onChange={e => { setDraft(e.target.value); const v = parse(e.target.value); setBad(v === undefined); if (v !== undefined) onChange(v); }} />;
 }
 
+/** One row per point, so outlines, profiles, paths and faces stay readable while they are edited. */
+const compactJson = (value: unknown): string => Array.isArray(value) ? `[${value.map(compactJson).join(', ')}]` : JSON.stringify(value);
+function formatRows(value: unknown) {
+  if (!Array.isArray(value) || !value.length) return compactJson(value);
+  return `[\n${value.map(row => `  ${compactJson(row)}`).join(',\n')}\n]`;
+}
+
+function GeometryField({ value, onChange, label, spec }: { value: unknown; onChange(v: unknown): void; label: string; spec: PropSpec }) {
+  const [draft, setDraft] = useState(() => formatRows(value));
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    // Reformat only when the value changed somewhere else; typing here must not rewrite the draft.
+    setDraft(current => {
+      try { if (JSON.stringify(JSON.parse(current)) === JSON.stringify(value)) return current; } catch { /* a half-typed draft is replaced */ }
+      setError(null);
+      return formatRows(value);
+    });
+  }, [value]);
+  return <textarea className={`json-field${error ? ' invalid' : ''}`} aria-label={label} value={draft} title={error ?? spec.doc} spellCheck={false}
+    rows={Math.min(12, Math.max(3, draft.split('\n').length))}
+    onChange={event => {
+      const next = event.target.value;
+      setDraft(next);
+      let parsed: unknown;
+      try { parsed = JSON.parse(next); } catch (e) { return setError((e as Error).message); }
+      const problem = checkPropValue(spec, parsed, new Set());
+      setError(problem);
+      if (!problem) onChange(parsed);
+    }} />;
+}
+
+/** A list of object ids (the bones a part is skinned to) reads best as plain names. */
+function IdsField({ value, onChange, label }: { value: unknown; onChange(v: unknown): void; label: string }) {
+  const text = (v: unknown) => Array.isArray(v) ? v.join(', ') : '';
+  const [draft, setDraft] = useState(() => text(value));
+  useEffect(() => { setDraft(current => current.split(',').map(s => s.trim()).filter(Boolean).join(', ') === text(value) ? current : text(value)); }, [value]);
+  return <input aria-label={label} value={draft} spellCheck={false} placeholder="spine, neck, head"
+    onChange={e => { setDraft(e.target.value); onChange(e.target.value.split(',').map(s => s.trim()).filter(Boolean)); }} />;
+}
+
 export function PropField({ name, spec, value, onChange }: { name: string; spec: PropSpec; value: unknown; onChange(v: unknown): void }) {
   switch (spec.kind) {
     case 'vec3': return <VecField value={value as number[]} onChange={onChange} step={name === 'rotation' ? 5 : 0.05} />;
@@ -87,6 +127,8 @@ export function PropField({ name, spec, value, onChange }: { name: string; spec:
     case 'boolean': return <input type="checkbox" aria-label={name} checked={!!value} onChange={e => onChange(e.target.checked)} />;
     case 'enum': return <select aria-label={name} value={value as string} onChange={e => onChange(e.target.value)}>{spec.options!.map(o => <option key={o}>{o}</option>)}</select>;
     case 'anchor': return <AnchorField label={name} value={value} onChange={onChange} />;
+    case 'path2': case 'paths2': case 'path3': case 'faces': return <GeometryField label={name} spec={spec} value={value} onChange={onChange} />;
+    case 'ids': return <IdsField label={name} value={value} onChange={onChange} />;
     default: return <TextField label={name} value={String(value ?? '')} onChange={onChange} multiline={name === 'text' && String(value).includes('\n')} />;
   }
 }

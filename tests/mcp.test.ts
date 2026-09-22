@@ -13,6 +13,11 @@ const client = new Client({ name: 'cs-motion-test', version: '1.0.0' });
 type Result = { content: { type: string; text?: string; data?: string }[]; isError?: boolean };
 const call = (name: string, args: Record<string, unknown> = {}) => client.callTool({ name, arguments: args }) as Promise<Result>;
 const textOf = (r: Result) => r.content.filter(c => c.type === 'text').map(c => c.text).join('\n');
+const clean = async () => {
+  await rm(path.join(SCENES_DIR, `${NAME}.json`), { force: true });
+  await rm(path.join(RENDERS_DIR, NAME), { recursive: true, force: true });
+  for (const f of await readdir(HISTORY_DIR).catch(() => [])) if (f.startsWith(`${NAME}.`)) await rm(path.join(HISTORY_DIR, f));
+};
 
 const scene = {
   version: 1, title: 'MCP test',
@@ -21,21 +26,26 @@ const scene = {
 };
 
 before(async () => {
+  await clean();
   await client.connect(new StdioClientTransport({ command: process.execPath, args: ['--import', 'tsx', 'mcp/server.ts'], cwd: ROOT, stderr: 'ignore' }));
 });
 
 after(async () => {
   await client.close();
-  await rm(path.join(SCENES_DIR, `${NAME}.json`), { force: true });
-  await rm(path.join(RENDERS_DIR, NAME), { recursive: true, force: true });
-  for (const f of await readdir(HISTORY_DIR).catch(() => [])) if (f.startsWith(`${NAME}.`)) await rm(path.join(HISTORY_DIR, f));
+  await clean();
 });
 
 test('exposes the authoring tools and the reference', async () => {
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map(t => t.name).sort(), ['list_scenes', 'open_in_studio', 'read_scene', 'render_scene', 'scene_reference', 'validate_scene', 'write_scene']);
+  assert.deepEqual(tools.map(t => t.name).sort(), ['list_meshes', 'list_scenes', 'open_in_studio', 'read_scene', 'render_scene', 'scene_reference', 'validate_scene', 'write_scene']);
   const ref = textOf(await call('scene_reference'));
   assert.match(ref, /### `locker`/);
+  assert.match(ref, /### `extrude`/);
+  assert.match(ref, /### `lathe`/);
+  assert.match(ref, /### `tube`/);
+  assert.match(ref, /### `mesh`/);
+  assert.match(ref, /## Modeling/);
+  assert.match(ref, /\bpivot\b/i);
   assert.match(ref, /Matching a reference image/);
 });
 

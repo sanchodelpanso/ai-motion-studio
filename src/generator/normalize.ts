@@ -17,8 +17,11 @@ const KEY_ALIASES: Record<string, string> = {
 };
 const SHAPE_ALIASES: Record<string, string> = {
   cube: 'box', cuboid: 'box', rectangle: 'box', block: 'box', ball: 'sphere', orb: 'sphere', tube: 'cylinder', pipe: 'cylinder', rod: 'cylinder',
-  disc: 'cylinder', disk: 'cylinder', pyramid: 'cone', ring: 'torus', donut: 'torus', doughnut: 'torus', pill: 'capsule', ground: 'plane', quad: 'plane',
+  disc: 'cylinder', disk: 'cylinder', pyramid: 'cone', donut: 'torus', doughnut: 'torus', pill: 'capsule', ground: 'plane', quad: 'plane',
+  lathe: 'cylinder', extrude: 'box',
 };
+/** The modeling types carry their own geometry; without it the model meant a plain solid. */
+const GEOMETRY_PROP: Record<string, string> = { extrude: 'points', lathe: 'profile', tube: 'path', mesh: 'vertices' };
 const VERB_ALIASES: Record<string, Partial<Step>> = {
   rotate: { do: 'by' }, spin: { do: 'by' }, animate: { do: 'to' }, tween: { do: 'to' }, fadein: { do: 'appear', style: 'fade' },
   fadeout: { do: 'disappear', style: 'fade' }, show: { do: 'appear' }, hide: { do: 'disappear' }, delay: { do: 'wait' }, pause: { do: 'wait' },
@@ -74,7 +77,8 @@ function coerce(spec: PropSpec, name: string, v: unknown): { ok: true; value: un
   }
 }
 
-export function normalizeScene(raw: unknown): Normalized {
+/** `together: false` keeps the reply's own timing: no queued motions are started together. */
+export function normalizeScene(raw: unknown, { together = true }: { together?: boolean } = {}): Normalized {
   const fixes: string[] = [];
   const fix = (m: string) => { if (!fixes.includes(m)) fixes.push(m); };
   let root = isObj(raw) ? raw : {};
@@ -93,11 +97,15 @@ export function normalizeScene(raw: unknown): Normalized {
     if (isObj(o.material)) { for (const k of ['color', 'roughness', 'metalness', 'opacity']) if (o[k] === undefined && o.material[k] !== undefined) o[k] = o.material[k]; delete o.material; }
 
     let type = String(o.type ?? '').toLowerCase();
-    const shapeName = (s: unknown) => { const t = String(s ?? '').toLowerCase(); return SHAPES.includes(t) ? t : SHAPE_ALIASES[t]; };
+    const shapeName = (s: unknown) => { const t = String(s ?? '').toLowerCase(); return SHAPES.find(name => name.toLowerCase() === t) ?? SHAPE_ALIASES[t]; };
+    const asSolid = (asShape: string) => { if (type !== 'shape') fix(`type "${type}" → shape "${asShape}"`); o.shape = shapeName(o.shape) ?? asShape; type = 'shape'; };
     if (!PRIMITIVES[type]) {
-      const asShape = shapeName(type) ?? (['mesh', 'primitive', 'object', 'part', ''].includes(type) ? shapeName(o.shape) ?? 'box' : undefined);
-      if (asShape) { if (type && type !== 'shape') fix(`type "${type}" → shape "${asShape}"`); o.shape = o.shape && shapeName(o.shape) ? shapeName(o.shape) : asShape; type = 'shape'; }
+      const asShape = shapeName(type) ?? (['primitive', 'object', 'part', ''].includes(type) ? shapeName(o.shape) ?? 'box' : undefined);
+      if (asShape) asSolid(asShape);
       else { fix(`dropped "${String(o.id ?? i)}": unknown type "${type}"`); return; }
+    } else if (GEOMETRY_PROP[type] && o[GEOMETRY_PROP[type]] === undefined) {
+      // A modeling type with no geometry: the model named a solid, not a part it had worked out.
+      asSolid(shapeName(type) ?? 'box');
     }
     if (type === 'shape' && o.shape !== undefined && !SHAPES.includes(String(o.shape))) {
       const s = shapeName(o.shape);
@@ -228,7 +236,7 @@ export function normalizeScene(raw: unknown): Normalized {
     timeline.push(step);
   });
 
-  runContinuousTogether(timeline, objects, fix);
+  if (together) runContinuousTogether(timeline, objects, fix);
   const title = typeof root.title === 'string' && root.title.trim() ? root.title.trim().slice(0, 120) : 'Generated model';
   return { doc: { version: 1, title, objects, timeline }, fixes };
 }

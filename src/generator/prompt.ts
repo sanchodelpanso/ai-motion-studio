@@ -5,9 +5,20 @@ export const SHAPES = PRIMITIVES.shape.props.shape.options as readonly string[];
 export const GEN_VERBS = ['appear', 'disappear', 'to', 'by', 'move', 'pulse', 'shake', 'wait', 'orbit'] as const;
 
 const vec3 = { type: 'array', items: { type: 'number' }, minItems: 3, maxItems: 3 };
+const vec2 = { type: 'array', items: { type: 'number' }, minItems: 2, maxItems: 2 };
+const path2 = { type: 'array', items: vec2, minItems: 2, maxItems: 32 };
+const outline2 = { type: 'array', items: vec2, minItems: 3, maxItems: 32 };
+const path3 = { type: 'array', items: vec3, minItems: 2, maxItems: 48 };
+const scale = { anyOf: [{ type: 'number' }, vec3] };
 const target = { anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' }, minItems: 1 }] };
 const at = { anyOf: [{ type: 'number' }, { type: 'string' }] };
-const props = { type: 'object', properties: { position: vec3, rotation: vec3, scale: { type: 'number' }, color: { type: 'string' }, opacity: { type: 'number' } } };
+const props = {
+  type: 'object',
+  properties: {
+    position: vec3, rotation: vec3, scale, color: { type: 'string' }, opacity: { type: 'number' },
+    points: outline2, profile: path2, path: path3, vertices: { type: 'array', items: vec3, minItems: 3, maxItems: 64 },
+  },
+};
 const step = (verb: string, required: Record<string, unknown>, optional: Record<string, unknown> = {}) => ({
   type: 'object',
   required: ['do', ...Object.keys(required)],
@@ -15,7 +26,8 @@ const step = (verb: string, required: Record<string, unknown>, optional: Record<
 });
 
 /**
- * Output schema for Ollama's constrained decoding: a scene restricted to shapes, groups and motion.
+ * Provider-neutral output schema. The same modeling vocabulary is sent to Ollama, Claude and Codex;
+ * Ollama uses it for constrained decoding and the CLI providers receive it as a structured contract.
  * One branch per object type and per verb, so each step carries only its own fields, and fields a
  * small model tends to skip (sizes, colors, durations, repeat) are required.
  */
@@ -29,14 +41,52 @@ export const GENERATION_SCHEMA = {
       minItems: 1,
       items: {
         anyOf: [
-          { type: 'object', required: ['id', 'type', 'parent', 'position'], properties: { id: { type: 'string' }, type: { const: 'group' }, parent: { type: 'string' }, position: vec3, rotation: vec3 } },
+          { type: 'object', required: ['id', 'type', 'parent', 'position'], properties: { id: { type: 'string' }, type: { const: 'group' }, parent: { type: 'string' }, position: vec3, rotation: vec3, scale } },
           {
             type: 'object',
             required: ['id', 'type', 'parent', 'shape', 'size', 'position', 'color'],
             properties: {
               id: { type: 'string' }, type: { const: 'shape' }, parent: { type: 'string' }, shape: { enum: SHAPES }, size: vec3, position: vec3, color: { type: 'string' },
-              rotation: vec3, roughness: { type: 'number' }, metalness: { type: 'number' },
+              rotation: vec3, scale, roughness: { type: 'number' }, metalness: { type: 'number' }, roundness: { type: 'number' }, innerRadius: { type: 'number' }, tubeRadius: { type: 'number' }, detail: { type: 'integer' },
+              wireframe: { type: 'boolean' }, flatShading: { type: 'boolean' }, doubleSided: { type: 'boolean' }, glow: { type: 'number' }, skin: { type: 'array', items: { type: 'string' } },
             },
+          },
+          {
+            type: 'object', required: ['id', 'type', 'parent', 'points', 'depth', 'position', 'color'],
+            properties: {
+              id: { type: 'string' }, type: { const: 'extrude' }, parent: { type: 'string' }, points: outline2,
+              holes: { type: 'array', items: outline2, maxItems: 8 }, depth: { type: 'number' }, bevel: { type: 'number' }, bevelSegments: { type: 'integer' }, smooth: { type: 'boolean' }, curveSegments: { type: 'integer' },
+              position: vec3, rotation: vec3, scale, color: { type: 'string' }, roughness: { type: 'number' }, metalness: { type: 'number' }, flatShading: { type: 'boolean' }, doubleSided: { type: 'boolean' }, glow: { type: 'number' }, skin: { type: 'array', items: { type: 'string' } },
+            },
+          },
+          {
+            type: 'object', required: ['id', 'type', 'parent', 'profile', 'position', 'color'],
+            properties: {
+              id: { type: 'string' }, type: { const: 'lathe' }, parent: { type: 'string' }, profile: path2,
+              segments: { type: 'integer' }, sweep: { type: 'number' }, smooth: { type: 'boolean' }, curveSegments: { type: 'integer' },
+              position: vec3, rotation: vec3, scale, color: { type: 'string' }, roughness: { type: 'number' }, metalness: { type: 'number' }, flatShading: { type: 'boolean' }, doubleSided: { type: 'boolean' }, glow: { type: 'number' }, skin: { type: 'array', items: { type: 'string' } },
+            },
+          },
+          {
+            type: 'object', required: ['id', 'type', 'parent', 'path', 'radius', 'position', 'color'],
+            properties: {
+              id: { type: 'string' }, type: { const: 'tube' }, parent: { type: 'string' }, path: path3, radius: { type: 'number' },
+              segments: { type: 'integer' }, radialSegments: { type: 'integer' }, closed: { type: 'boolean' }, caps: { enum: ['flat', 'round', 'none'] },
+              position: vec3, rotation: vec3, scale, color: { type: 'string' }, roughness: { type: 'number' }, metalness: { type: 'number' }, flatShading: { type: 'boolean' }, doubleSided: { type: 'boolean' }, glow: { type: 'number' }, skin: { type: 'array', items: { type: 'string' } },
+            },
+          },
+          {
+            type: 'object', required: ['id', 'type', 'parent', 'vertices', 'faces', 'position', 'color'],
+            properties: {
+              id: { type: 'string' }, type: { const: 'mesh' }, parent: { type: 'string' },
+              vertices: { type: 'array', items: vec3, minItems: 3, maxItems: 64 },
+              faces: { type: 'array', items: { type: 'array', items: { type: 'integer' }, minItems: 3, maxItems: 16 }, minItems: 1, maxItems: 128 },
+              position: vec3, rotation: vec3, scale, color: { type: 'string' }, roughness: { type: 'number' }, metalness: { type: 'number' }, flatShading: { type: 'boolean' }, doubleSided: { type: 'boolean' }, glow: { type: 'number' }, skin: { type: 'array', items: { type: 'string' } },
+            },
+          },
+          {
+            type: 'object', required: ['id', 'type', 'parent', 'position'],
+            properties: { id: { type: 'string' }, type: { const: 'bone' }, parent: { type: 'string' }, position: vec3, rotation: vec3, scale, length: { type: 'number' } },
           },
         ],
       },
@@ -83,7 +133,7 @@ const EXAMPLE = {
   ],
 };
 
-export const SYSTEM_PROMPT = `You are a 3D modeler and animator. You build a model out of simple shapes, then animate it. Reply with one JSON object: {"title", "objects", "timeline"}.
+export const SYSTEM_PROMPT = `You are a skilled 3D modeler and animator. Build a recognizable, connected model with simple solids and custom geometry, then animate it. Reply with one JSON object: {"title", "objects", "timeline"}.
 
 WORLD
 - y is up. The ground is y = 0. 1 unit is about 1 meter. Center the model on x = 0, z = 0 and rest it on the ground.
@@ -95,14 +145,21 @@ OBJECTS
   - cylinder, capsule and cone stand upright along y, with size [diameter, height, diameter]; the cone's tip points up.
   - sphere: size [d, d, d]. torus: a ring facing +z (rotation [90, 0, 0] lays it flat). plane: a flat sheet facing +z.
 - group: {"id", "type": "group", "parent", "position", "rotation"}. An invisible pivot. Children name it as "parent". Their position and rotation are relative to it, and they turn around the group's position.
+- extrude: {"id", "type":"extrude", "parent", "points":[[x,y],...], "depth", "position", "rotation", "color"}. Draw a closed 2D outline in local XY and give it thickness along local z. Use for wings, fins, signs, stars, blades, brackets and custom silhouettes. Optional "holes", "bevel", "smooth".
+- lathe: {"id", "type":"lathe", "parent", "profile":[[radius,y],...], "position", "color"}. Spin a side profile around y. Use for bottles, bowls, cups, tyres, columns, knobs and rocket bodies. Start/end radius 0 for a closed solid; radius > 0 leaves an opening.
+- tube: {"id", "type":"tube", "parent", "path":[[x,y,z],...], "radius", "position", "color"}. Sweep a round tube through 3-8 useful path points. Use for pipes, cables, handles, branches, tails and curved limbs. Optional "closed" and "caps":"flat|round|none".
+- mesh: {"id", "type":"mesh", "parent", "vertices":[[x,y,z],...], "faces":[[indices...],...], "position", "color"}. Use only for a small irregular low-poly part that the other types cannot express. Faces contain zero-based vertex indices.
+- bone: {"id", "type":"bone", "parent", "position", "rotation", "length"}. Invisible joint. Chain bones and put their ids in a part's "skin" array; animate the bones to bend a tube, extrude, lathe, mesh or shape.
 - "parent" is the id of the group the object sits in, or "" only for the one root group.
 
 HOW TO MODEL
-1. Break the object into 6-40 parts and give each a descriptive id (wheel_front_left, arm_upper).
+1. Break the object into 8-40 meaningful parts and give each a descriptive id (wheel_front_left, arm_upper). Include defining details that make the requested subject recognizable, not just a generic body.
 2. Put the whole model in one root group (e.g. "car" at [0, 0, 0], parent ""). Every other object has a parent: the root or a sub-group. To travel, move the root group, never loose parts.
 3. Parts that move together share a group placed exactly at the pivot (hub, axle, hinge, shoulder). Animate the group, not its parts.
 4. Parts touch or overlap a little so the model looks solid. Check each position against its parent's size.
 5. Use 3-5 different colors that fit the object: body, accents, dark details. Metal: metalness 0.7, roughness 0.3. Wood or stone: roughness 0.8.
+6. Choose the cheapest useful geometry: shape for standard solids, extrude for a silhouette, lathe for rotational forms, tube for curves, and mesh only for an irregular faceted part. Combine types when that improves the outline.
+7. Before replying, mentally inspect the front and side views: all parts must connect, paired parts must be symmetric, pivots must sit at joints, and the model must rest on y=0. Correct floating, buried, duplicate or paper-thin parts.
 
 PART RECIPES
 - Vehicle: faces +x and drives along +x, so the viewer sees its side. Its axles run along z. Each wheel is a group ("wheel_fl") at the axle end, holding a cylinder with rotation [90, 0, 0] and size [d, width, d]. Roll all wheels in one step: {"do": "by", "target": [the 4 wheel groups], "props": {"rotation": [0, 0, -360]}, "ease": "linear", "repeat": 4}.
@@ -150,5 +207,18 @@ export function repairMessages(previous: ChatMessage[], output: string, problems
     ...previous,
     { role: 'assistant', content: output },
     { role: 'user', content: `That scene has problems:\n${problems.map(p => `- ${p}`).join('\n')}\nFix them and return the complete corrected JSON.` },
+  ];
+}
+
+/** Give every provider the same inspect-and-revise turn after a valid first draft. */
+export function reviewMessages(previous: ChatMessage[], output: unknown, feedback: string, images: string[] = []): ChatMessage[] {
+  return [
+    ...previous,
+    { role: 'assistant', content: JSON.stringify(output) },
+    {
+      role: 'user',
+      content: `Review this valid draft before finalizing it. ${feedback}\n\nCheck recognizability, proportions, connected parts, symmetry, pivots, ground contact, camera readability, and whether the sequence clearly shows the requested motion. Fix every issue you can see. Preserve good details. Return the complete revised JSON in exactly the same schema. If the draft is already strong, return it unchanged.`,
+      ...(images.length ? { images } : {}),
+    },
   ];
 }

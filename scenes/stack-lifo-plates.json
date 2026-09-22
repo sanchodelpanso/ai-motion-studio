@@ -1,0 +1,139 @@
+{
+  "$schema": "./scene.schema.json",
+  "camera": {
+    "fov": 32,
+    "lookAt": [0, 0, 0],
+    "position": [0, 1.5, 12]
+  },
+  "objects": [
+    {
+      "color": "#e8603c",
+      "id": "plate1",
+      "position": [0, -0.05, 0],
+      "size": [1.8, 0.1, 1.8],
+      "text": "1",
+      "type": "block",
+      "visible": false
+    },
+    {
+      "color": "#f0a58a",
+      "id": "plate2",
+      "position": [0, 0.15, 0],
+      "size": [1.8, 0.1, 1.8],
+      "text": "2",
+      "type": "block",
+      "visible": false
+    },
+    {
+      "color": "#e8603c",
+      "id": "plate3",
+      "position": [0, 0.35, 0],
+      "size": [1.8, 0.1, 1.8],
+      "text": "3",
+      "type": "block",
+      "visible": false
+    },
+    {
+      "color": "#f0a58a",
+      "id": "plate4",
+      "position": [0, 0.55, 0],
+      "size": [1.8, 0.1, 1.8],
+      "text": "4",
+      "type": "block",
+      "visible": false
+    },
+    {
+      "color": "#f2efe8",
+      "id": "topLabel",
+      "position": [0, 0.7, 0],
+      "size": 0.3,
+      "text": "TOP",
+      "type": "text"
+    },
+    {
+      "color": "#f2efe8",
+      "id": "lifoLabel",
+      "position": [0, -1.5, 0],
+      "size": 0.4,
+      "text": "LAST-IN, FIRST-OUT (LIFO)",
+      "type": "text"
+    }
+  ],
+  "stage": {
+    "background": "#2a2e35",
+    "floor": true,
+    "floorY": -1.2,
+    "lighting": "studio"
+  },
+  "timeline": [
+    {
+      "do": "set",
+      "props": {
+        "opacity": 0
+      },
+      "target": "lifoLabel"
+    },
+    {
+      "do": "wait",
+      "duration": 1
+    },
+    {
+      "do": "to",
+      "duration": 0.5,
+      "props": {
+        "visible": true
+      },
+      "target": "plate1"
+    },
+    {
+      "do": "wait",
+      "duration": 0.5
+    },
+    {
+      "do": "to",
+      "duration": 0.5,
+      "props": {
+        "visible": true
+      },
+      "target": "plate2"
+    },
+    {
+      "do": "wait",
+      "duration": 0.5
+    },
+    {
+      "do": "to",
+      "duration": 0.5,
+      "props": {
+        "visible": true
+      },
+      "target": "plate3"
+    },
+    {
+      "do": "wait",
+      "duration": 1
+    },
+    {
+      "do": "to",
+      "duration": 0.5,
+      "props": {
+        "visible": true
+      },
+      "target": "plate4"
+    },
+    {
+      "do": "wait",
+      "duration": 1
+    },
+    {
+      "do": "by",
+      "duration": 0.5,
+      "props": {
+        "opacity": 1
+      },
+      "target": "lifoLabel"
+    }
+  ],
+  "title": "Stack LIFO with Plates",
+  "version": 1
+}

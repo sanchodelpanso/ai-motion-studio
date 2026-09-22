@@ -3,6 +3,9 @@ import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { claudeApi } from './tools/vite-claude.ts';
+import { codexApi } from './tools/vite-codex.ts';
+import { generatorReviewApi } from './tools/vite-generator-review.ts';
+import { meshesApi } from './tools/vite-meshes.ts';
 import { scenesApi } from './tools/vite-scenes.ts';
 
 /** Ollama's own OLLAMA_HOST convention allows "host:port" without a scheme, and 0.0.0.0 for "all interfaces". */
@@ -33,8 +36,8 @@ function serverCacheDir() {
 
 export default defineConfig(({ command }) => ({
   ...(command === 'serve' && { cacheDir: serverCacheDir() }),
-  // claudeApi goes first: the scenes API answers every other /api/ path itself.
-  plugins: [react(), claudeApi(), scenesApi()],
+  // CLI and mesh APIs go first: the scenes API answers every other /api/ path itself.
+  plugins: [react(), claudeApi(), codexApi(), generatorReviewApi(), meshesApi(), scenesApi()],
   server: {
     watch: { ignored: ['**/renders/**'] },
     // The generator talks to a local Ollama through the dev server, so the browser needs no CORS setup.

@@ -1,17 +1,27 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import type { Props, Vec3 } from '../engine';
+import { PALETTE, type Props, type Vec3 } from '../engine';
+import { extrudeGeometry, latheGeometry, meshGeometry, tubeGeometry, type Built, type Caps, type P2 } from './geometry';
+import { bindSkin, type RestBone } from './skin';
 import { TextMesh, type FontName } from './text';
 
 export interface UpdateContext {
   camera: THREE.Camera;
   resolveAnchor(anchor: unknown): THREE.Vector3 | null;
+  /** World matrix an object has in the scene's setup pose, which is the pose a skin binds in. */
+  restWorld(id: string): THREE.Matrix4 | null;
+  /** The bones named by a part's `skin`, in their rest pose, or null when none of them is a bone. */
+  rig(ids: string[]): { bones: RestBone[]; objects: THREE.Object3D[] } | null;
+  /** Changes whenever the scene is rebuilt, so bindings made against the rest pose are redone. */
+  restVersion: number;
+  /** Editing aids the studio draws and renders leave out, such as bone markers. */
+  helpers: boolean;
 }
 
 const v3 = (v: unknown) => v as Vec3;
 const n = (v: unknown) => v as number;
 const s = (v: unknown) => String(v ?? '');
-const keyOf = (...parts: unknown[]) => parts.map(p => Array.isArray(p) ? p.map(x => (x as number).toFixed(3)).join(',') : String(p)).join('|');
+const keyOf = (...parts: unknown[]) => JSON.stringify(parts);
 
 export abstract class Primitive {
   readonly root = new THREE.Group();
@@ -42,6 +52,17 @@ export abstract class Primitive {
     parent.add(mesh);
     this.meshes.push(mesh);
     return mesh;
+  }
+
+  /** Puts another kind of mesh (a skinned one) in place of this one, keeping its role in the primitive. */
+  protected swapMesh<T extends THREE.Mesh>(old: THREE.Mesh, next: T): T {
+    next.castShadow = old.castShadow;
+    next.receiveShadow = old.receiveShadow;
+    next.userData = { ...old.userData };
+    old.parent?.add(next);
+    old.removeFromParent();
+    this.meshes[this.meshes.indexOf(old)] = next;
+    return next;
   }
 
   protected text(lit: boolean, parent: THREE.Object3D = this.root) {
@@ -86,6 +107,20 @@ function paint(m: THREE.MeshStandardMaterial, color: unknown, glow: unknown) {
   m.color.set(s(color));
   m.emissive.set(s(color));
   m.emissiveIntensity = n(glow ?? 0) * 0.9;
+}
+
+function modelMaterial(m: THREE.MeshStandardMaterial, p: Props, forceDoubleSided = false) {
+  paint(m, p.color, p.glow);
+  m.roughness = n(p.roughness);
+  m.metalness = n(p.metalness);
+  m.wireframe = !!p.wireframe;
+  const flatShading = !!p.flatShading;
+  const side = forceDoubleSided || p.doubleSided ? THREE.DoubleSide : THREE.FrontSide;
+  if (m.flatShading !== flatShading || m.side !== side) {
+    m.flatShading = flatShading;
+    m.side = side;
+    m.needsUpdate = true;
+  }
 }
 
 function setGeometry(mesh: THREE.Mesh, key: string, current: { key: string }, build: () => THREE.BufferGeometry) {
@@ -417,8 +452,9 @@ class Shape extends Primitive {
 
   update(p: Props) {
     const [x, y, z] = v3(p.size);
-    setGeometry(this.body, keyOf(p.shape, p.size), this.geo, () => {
+    setGeometry(this.body, keyOf(p.shape, p.size, p.roundness, p.innerRadius, p.tubeRadius, p.detail), this.geo, () => {
       switch (p.shape) {
+        case 'roundedBox': return new RoundedBoxGeometry(x, y, z, 4, Math.min(n(p.roundness), x / 2, y / 2, z / 2));
         case 'sphere': return new THREE.SphereGeometry(0.5, 48, 32).scale(x, y, z);
         case 'cylinder': return new THREE.CylinderGeometry(0.5, 0.5, 1, 48).scale(x, y, z);
         case 'cone': return new THREE.ConeGeometry(0.5, 1, 48).scale(x, y, z);
@@ -427,15 +463,136 @@ class Shape extends Primitive {
           const r = Math.max(1e-3, Math.min(x, z) / 2);
           return new THREE.CapsuleGeometry(r, Math.max(0, y - 2 * r), 12, 32).scale(x / (2 * r), 1, z / (2 * r));
         }
-        case 'torus': return new THREE.TorusGeometry(0.4, 0.1, 24, 64).scale(x, y, z);
+        case 'torus': { const tube = n(p.tubeRadius); return new THREE.TorusGeometry(0.5 - tube, tube, 24, 64).scale(x, y, z); }
+        case 'ring': return new THREE.RingGeometry(n(p.innerRadius) * 0.5, 0.5, 64).scale(x, y, 1);
         case 'plane': return new THREE.PlaneGeometry(1, 1).scale(x, y, 1);
+        case 'tetrahedron': return new THREE.TetrahedronGeometry(0.5, Math.round(n(p.detail))).scale(x, y, z);
+        case 'octahedron': return new THREE.OctahedronGeometry(0.5, Math.round(n(p.detail))).scale(x, y, z);
+        case 'dodecahedron': return new THREE.DodecahedronGeometry(0.5, Math.round(n(p.detail))).scale(x, y, z);
+        case 'icosahedron': return new THREE.IcosahedronGeometry(0.5, Math.round(n(p.detail))).scale(x, y, z);
         default: return new THREE.BoxGeometry(x, y, z);
       }
     });
-    paint(this.mat, p.color, p.glow);
-    this.mat.roughness = n(p.roughness);
-    this.mat.metalness = n(p.metalness);
-    this.mat.side = p.shape === 'plane' ? THREE.DoubleSide : THREE.FrontSide;
+    modelMaterial(this.mat, p, p.shape === 'plane' || p.shape === 'ring');
+  }
+}
+
+// ---------- modeling parts ----------
+
+/**
+ * One mesh whose geometry is built from coordinates in the scene file. Geometry with edges you can
+ * see through (an open lathe, an uncapped tube, a mesh with gaps) is drawn two-sided, so a part is
+ * never invisible from one side.
+ */
+abstract class Part extends Primitive {
+  private mat = this.track(standard());
+  private body: THREE.Mesh = this.mesh(new THREE.BufferGeometry(), this.mat);
+  private key = '';
+  private open = false;
+  private skeleton: THREE.Skeleton | null = null;
+
+  protected abstract build(p: Props): Built;
+  protected abstract shapeOf(p: Props): unknown[];
+
+  update(p: Props, ctx: UpdateContext) {
+    const skin = (p.skin ?? []) as string[];
+    // The rest pose decides the skin, so a reloaded scene rebinds even when the geometry is the same.
+    const key = keyOf(...this.shapeOf(p), skin, skin.length ? ctx.restVersion : 0);
+    if (key !== this.key) {
+      this.key = key;
+      const built = this.build(p);
+      this.open = built.open;
+      this.rebuild(built.geometry, skin, ctx);
+    }
+    modelMaterial(this.mat, p, this.open);
+  }
+
+  /** Hangs the new geometry on a plain mesh, or on a skinned one bound to the part's bones. */
+  private rebuild(geometry: THREE.BufferGeometry, skin: string[], ctx: UpdateContext) {
+    const rig = skin.length ? ctx.rig(skin) : null;
+    const skeleton = rig ? bindSkin(geometry, ctx.restWorld(this.id) ?? new THREE.Matrix4(), rig.bones, rig.objects) : null;
+    const old = this.body;
+    if (!!skeleton !== ((old as THREE.SkinnedMesh).isSkinnedMesh === true)) {
+      this.body = this.swapMesh(old, skeleton ? new THREE.SkinnedMesh(geometry, this.mat) : new THREE.Mesh(geometry, this.mat));
+    } else {
+      this.body.geometry = geometry;
+    }
+    if (old.geometry !== geometry) old.geometry.dispose();
+    this.skeleton?.dispose();
+    this.skeleton = skeleton;
+    if (skeleton) {
+      const skinned = this.body as THREE.SkinnedMesh;
+      skinned.bind(skeleton, ctx.restWorld(this.id) ?? new THREE.Matrix4());
+      // Bones move vertices outside the bounds computed at rest, so let the part always be drawn.
+      skinned.frustumCulled = false;
+    }
+  }
+
+  dispose() {
+    this.skeleton?.dispose();
+    super.dispose();
+  }
+}
+
+class Extrude extends Part {
+  protected shapeOf = (p: Props) => [p.points, p.holes, p.depth, p.bevel, p.bevelSegments, p.smooth, p.curveSegments];
+  protected build = (p: Props) => extrudeGeometry({
+    points: p.points as P2[], holes: (p.holes ?? []) as P2[][], depth: n(p.depth), bevel: n(p.bevel),
+    bevelSegments: n(p.bevelSegments), smooth: !!p.smooth, curveSegments: n(p.curveSegments),
+  });
+}
+
+class Lathe extends Part {
+  protected shapeOf = (p: Props) => [p.profile, p.segments, p.sweep, p.smooth, p.curveSegments];
+  protected build = (p: Props) => latheGeometry({
+    profile: p.profile as P2[], segments: n(p.segments), sweep: n(p.sweep), smooth: !!p.smooth, curveSegments: n(p.curveSegments),
+  });
+}
+
+class Tube extends Part {
+  protected shapeOf = (p: Props) => [p.path, p.radius, p.segments, p.radialSegments, p.closed, p.caps];
+  protected build = (p: Props) => tubeGeometry({
+    path: p.path as Vec3[], radius: n(p.radius), segments: n(p.segments), radialSegments: n(p.radialSegments),
+    closed: !!p.closed, caps: p.caps as Caps,
+  });
+}
+
+class Mesh extends Part {
+  protected shapeOf = (p: Props) => [p.vertices, p.faces];
+  protected build = (p: Props) => meshGeometry({ vertices: p.vertices as Vec3[], faces: p.faces as number[][] });
+}
+
+/**
+ * A joint of a skeleton. It draws nothing in a render: the parts skinned to it follow its transform.
+ * In the studio it shows as a marker with a line to everything hanging off it, so a rig can be seen
+ * and dragged.
+ */
+class Joint extends Primitive {
+  private marker = this.mesh(new THREE.OctahedronGeometry(0.07), this.track(new THREE.MeshBasicMaterial({ color: PALETTE.accentSoft, transparent: true, depthTest: false }), 0.9), this.root, false);
+  private links = new THREE.LineSegments(new THREE.BufferGeometry(), this.track(new THREE.LineBasicMaterial({ color: PALETTE.accentSoft, transparent: true, depthTest: false }), 0.5));
+
+  constructor(id: string) {
+    super(id);
+    this.marker.renderOrder = 10;
+    this.links.renderOrder = 10;
+    this.links.userData.primId = id;
+    this.root.add(this.links);
+  }
+
+  update(_: Props, ctx: UpdateContext) {
+    this.marker.visible = this.links.visible = ctx.helpers;
+    if (!ctx.helpers) return;
+    const ends: number[] = [];
+    for (const child of this.root.children) {
+      if (!child.userData.primId || child.userData.primId === this.id) continue;
+      ends.push(0, 0, 0, child.position.x, child.position.y, child.position.z);
+    }
+    this.links.geometry.setAttribute('position', new THREE.Float32BufferAttribute(ends, 3));
+  }
+
+  dispose() {
+    this.links.geometry.dispose();
+    super.dispose();
   }
 }
 
@@ -444,5 +601,6 @@ class Group extends Primitive {
 }
 
 export const PRIMITIVE_CLASSES: Record<string, new (id: string) => Primitive> = {
-  block: Block, locker: Locker, frame: Frame, text: Text, code: CodePanel, arrow: Arrow, bracket: Bracket, pointer: Pointer, node: Node, shape: Shape, group: Group,
+  block: Block, locker: Locker, frame: Frame, text: Text, code: CodePanel, arrow: Arrow, bracket: Bracket, pointer: Pointer, node: Node,
+  shape: Shape, extrude: Extrude, lathe: Lathe, tube: Tube, mesh: Mesh, bone: Joint, group: Group,
 };

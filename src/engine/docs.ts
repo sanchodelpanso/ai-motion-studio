@@ -1,7 +1,12 @@
 import { ASPECTS, CAMERA_PROPS, COMMON_PROPS, EASES, PALETTE, PRIMITIVES, STAGE_DEFAULTS, STEP_COMMON, TRANSFORM_PROPS, VERBS, type ParamSpec, type PropSpec } from './registry.ts';
+import { MAX_FACE_INDICES } from './math.ts';
 
 const fmt = (v: unknown) => v === '' ? '""' : JSON.stringify(v);
-const kindLabel = (s: PropSpec) => s.kind === 'enum' ? s.options!.map(o => `"${o}"`).join(' \\| ') : s.kind;
+/** Geometry kinds are named after their shape in the file, so the table shows how to write one. */
+const KIND_LABELS: Partial<Record<PropSpec['kind'], string>> = {
+  path2: '[[x, y], …]', paths2: '[[[x, y], …], …]', path3: '[[x, y, z], …]', faces: '[[a, b, c], …]', ids: '["id", …]',
+};
+const kindLabel = (s: PropSpec) => s.kind === 'enum' ? s.options!.map(o => `"${o}"`).join(' \\| ') : KIND_LABELS[s.kind] ?? s.kind;
 const propRow = (name: string, s: PropSpec) => `| \`${name}\` | ${kindLabel(s)} | ${fmt(s.default)} | ${s.doc}${s.interp === 'step' ? ' *(switches instantly)*' : ''} |`;
 const paramRow = (name: string, s: ParamSpec) => `| \`${name}\` | ${s.kind === 'enum' ? s.options!.map(o => `"${o}"`).join(' \\| ') : s.kind} | ${s.required ? 'required' : s.default !== undefined ? fmt(s.default) : ''} | ${s.doc} |`;
 
@@ -64,6 +69,7 @@ export function sceneReference(): string {
 }
 
 const vec = (n: number) => ({ type: 'array', items: { type: 'number' }, minItems: n, maxItems: n });
+const path = (n: number, minItems: number, maxItems: number) => ({ type: 'array', items: vec(n), minItems, maxItems });
 
 function propSchema(s: PropSpec): Record<string, unknown> {
   const description = `${s.doc} Default: ${fmt(s.default)}.`;
@@ -71,12 +77,17 @@ function propSchema(s: PropSpec): Record<string, unknown> {
     case 'vec3': return { ...vec(3), description };
     case 'vec2': return { ...vec(2), description };
     case 'scale': return { oneOf: [{ type: 'number' }, vec(3)], description };
-    case 'number': return { type: 'number', ...(s.min !== undefined && { minimum: s.min }), ...(s.max !== undefined && { maximum: s.max }), description };
+    case 'number': return { type: s.integer ? 'integer' : 'number', ...(s.min !== undefined && { minimum: s.min }), ...(s.max !== undefined && { maximum: s.max }), description };
     case 'color': return { type: 'string', pattern: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$', description };
     case 'string': return { type: ['string', 'number'], description };
     case 'boolean': return { type: 'boolean', description };
     case 'enum': return { enum: s.options, description };
     case 'anchor': return { oneOf: [vec(3), { type: 'string' }, { type: 'object', required: ['id'], properties: { id: { type: 'string' }, offset: vec(3) }, additionalProperties: false }], description };
+    case 'path2': return { ...path(2, 2, 128), description };
+    case 'paths2': return { type: 'array', items: path(2, 3, 128), maxItems: 16, description };
+    case 'path3': return { ...path(3, 2, 512), description };
+    case 'faces': return { type: 'array', items: { type: 'array', items: { type: 'integer', minimum: 0 }, minItems: 3, maxItems: MAX_FACE_INDICES }, minItems: 1, maxItems: 1024, description };
+    case 'ids': return { type: 'array', items: { type: 'string', pattern: '^[A-Za-z_][\\w-]*$' }, maxItems: 64, description };
   }
 }
 
@@ -115,6 +126,7 @@ export function sceneJsonSchema(): Record<string, unknown> {
       description: spec.doc,
       properties: {
         do: { const: verb },
+        id: { type: 'string', pattern: '^[A-Za-z_][\\w-]*$', description: STEP_COMMON.id.doc },
         at: { type: ['number', 'string'], description: STEP_COMMON.at.doc },
         duration: { type: 'number', minimum: 0, description: STEP_COMMON.duration.doc },
         ease: { enum: EASES },

@@ -15,6 +15,38 @@ Plan in beats before writing JSON. Each beat: **set up** (show the objects) → 
 - Group whole structures (`parent`) so they can move, fade or scale as one. Children positions are relative to the parent.
 - Arrows have no position; give `from`/`to` as object ids so they follow moving objects, with `gap` ≈ half a block so they stop at surfaces. Animate `to` to re-point (linked lists).
 
+## Modeling: anything the teaching primitives do not cover
+A robot, a car, a lamp, a tree, a hard drive, a CPU die: build it as 4-20 named parts under one `group`, not as one big mesh. Parts are easy to name in a caption, move on their own and fix one at a time. Pick the simplest type that says what the part is:
+
+| type | you write | use it for |
+|---|---|---|
+| `shape` | one of 13 built-in solids, sized `[x, y, z]` | most parts: bodies, limbs, panels, wheels, bolts, planets |
+| `extrude` | a flat outline `[[x, y], …]` (+ holes), given `depth` | stars, arrows, signs, plates, fins, wings, any silhouette |
+| `lathe` | a `[radius, y]` profile spun around y | bottles, cups, wheels, tyres, columns, knobs, domes, nozzles |
+| `tube` | a `[x, y, z]` path swept with a `radius` | cables, pipes, rails, arms, legs, branches, curved links |
+| `mesh` | `vertices` plus `faces` of 3+ indices | crystals, low-poly rocks, angular shells — nothing simpler fits |
+
+Rules that decide whether a model reads:
+
+- **Orientation.** cylinder, cone (tip toward +y) and capsule stand along y; torus, ring and plane lie in the XY plane facing +z; `extrude` builds its outline in XY and thickens along z; `lathe` spins around y. Rotate the part, or the group, to point it elsewhere.
+- **Local coordinates.** A child's `position` is relative to its parent, so build each part around its own origin and place it with `position`.
+- **Pivots.** To swing a part (an arm, a door, a wheel), put a `group` at the joint, put the part inside it offset from that origin, and rotate the group. A part rotates around its own origin, never around a point you name.
+- **Sizes meet.** A lathe pedestal ending at y = -0.45 and a torso whose bottom edge is at -0.45 touch exactly; `extrude` measures exactly its outline × `depth`, bevel included, so parts butt together.
+- **Point order.** List outline points in order around the shape (either direction) and lathe profiles bottom to top. Winding is repaired for you: a mesh face, a reversed outline or an upside-down profile still comes out facing the right way.
+- **Openings.** Geometry you can see into is drawn two-sided automatically: a lathe that does not start and end at radius 0, a tube with `"caps": "none"`, a mesh with gaps, a partial `sweep`.
+- **Smooth or faceted.** `"smooth": true` runs a curve through your `extrude` points or `lathe` profile, so 6-10 points make an organic shape; the curve passes through every point and bows out between them. `"flatShading": true` keeps a low-poly look; otherwise curves shade smoothly and edges sharper than 40° stay crisp.
+- **Debugging.** `"wireframe": true` shows how a part is actually built. `render_scene` at two different times during a slow turn shows every side.
+
+```json
+{ "id": "bot", "type": "group", "position": [0, 0, 0] },
+{ "id": "base", "type": "lathe", "parent": "bot", "profile": [[0, -1.1], [0.8, -1.1], [0.8, -1], [0.5, -0.6], [0, -0.6]], "color": "#596273", "metalness": 0.5 },
+{ "id": "torso", "type": "extrude", "parent": "bot", "position": [0, 0.3, 0], "points": [[-0.8, -0.9], [0.8, -0.9], [0.95, 0.5], [0.55, 0.9], [-0.55, 0.9], [-0.95, 0.5]], "holes": [[[-0.3, -0.2], [0.3, -0.2], [0.3, 0.25], [-0.3, 0.25]]], "depth": 0.7, "color": "#5b9bd5" },
+{ "id": "shoulder", "type": "group", "parent": "bot", "position": [0.95, 0.95, 0] },
+{ "id": "arm", "type": "tube", "parent": "shoulder", "path": [[0, 0, 0], [0.3, -0.45, 0], [0.25, -0.95, 0.1]], "radius": 0.09, "caps": "round", "color": "#9aa3b0" }
+```
+
+Then `{ "do": "by", "target": "shoulder", "props": { "rotation": [0, 0, 120] } }` raises the arm from the shoulder, and a step on `bot` moves the whole robot.
+
 ## Visual language
 - Background #2a2e35. Tiles #ebe7dc with ink #262a31. Lockers #3a3f47. Outlines and frame labels #d9d4c7.
 - Accent #e8603c = the thing acted on right now. Soft accent #f0a58a = elements affected by it. Blue #5b9bd5 = read / pointer. Green #5fb38a = done / found. Yellow #e8c35a = comparing. Purple #a58bd8 = memory and addresses.
@@ -37,7 +69,7 @@ array → numbered lockers, or one memory block of equal tiles · stack → plat
 
 ## Matching a reference image
 1. Inventory it: each kind of object and its count, colors (estimate hex), text on objects, background, lighting, camera angle (front-on, three-quarter, top-down), proportions (tile depth vs width, gaps).
-2. Map to primitives: numbered cubes → block (flat tiles: size [1.25, 1.25, 0.5]); bordered box with a caption in its edge → frame; curly brace with text → bracket; metal cabinets → locker; circles → node; arrows → arrow; loose words → text.
+2. Map to primitives: numbered cubes → block (flat tiles: size [1.25, 1.25, 0.5]); bordered box with a caption in its edge → frame; curly brace with text → bracket; metal cabinets → locker; circles → node; arrows → arrow; loose words → text; built-in solids → shape; custom silhouette → extrude; rotational body → lathe; cable/pipe → tube; unusual low-poly form → mesh.
 3. Match the camera: front-on → position [0, y, d], lookAt [0, y, 0]; three-quarter → shift x by ±4-6 and look at the center; top-down board → lay blocks flat with rotation [-90, 0, 0] and put the camera above, e.g. [0, 12, 5].
 4. Render with render_scene layout "frames" at the matching moment and compare with the reference. Fix proportions, spacing, colors and camera, then repeat.
 5. If the image is a file, copy it into scenes/refs/ and set meta.reference = "refs/<file>" so the user can overlay it in the studio.
@@ -51,7 +83,7 @@ array → numbered lockers, or one memory block of equal tiles · stack → plat
 - Lockers are 2.2 tall and centered on their position; their plinth reaches y = -1.24, so use floorY -1.24 for lockers at y = 0.
 
 ## Bundled examples
-read_scene these for complete, working patterns: `memory-block` (frame + tiles + drop-in append), `array-insertion` (slots vs values, bracket, right-to-left shift), `locker-analogy` (lockers, door opening, camera moves), `linked-list-insert` (arrows that follow nodes and re-point, pointer marker, floating diagram).
+read_scene these for complete, working patterns: `memory-block` (frame + tiles + drop-in append), `array-insertion` (slots vs values, bracket, right-to-left shift), `locker-analogy` (lockers, door opening, camera moves), `linked-list-insert` (arrows that follow nodes and re-point, pointer marker, floating diagram), `procedural-modeling` (a robot: lathe, extrude with a hole and a smooth outline, tube arms on pivot groups, a quad mesh, built-in solids, all in one group).
 
 ---
 
@@ -256,15 +288,109 @@ Sphere with a camera-facing label: tree, graph and linked-list nodes.
 
 ### `shape`
 
-Plain geometry for props and backdrops.
+Built-in solid: the cheapest part to build a model from. Put several under a group to make machines, characters, furniture and props.
 
 | prop | kind | default | notes |
 |---|---|---|---|
-| `shape` | "box" \| "sphere" \| "cylinder" \| "cone" \| "capsule" \| "torus" \| "plane" | "box" | Geometry. *(switches instantly)* |
-| `size` | vec3 | [1,1,1] | Bounding size [x, y, z]. |
-| `color` | color | "#8a93a3" | Color. |
+| `shape` | "box" \| "roundedBox" \| "sphere" \| "cylinder" \| "cone" \| "capsule" \| "torus" \| "ring" \| "plane" \| "tetrahedron" \| "octahedron" \| "dodecahedron" \| "icosahedron" | "box" | Which solid. cylinder, cone (tip toward +y) and capsule stand along y; torus, ring and plane lie in the XY plane facing +z. *(switches instantly)* |
+| `size` | vec3 | [1,1,1] | Bounding size [x, y, z], centered on `position`: diameters for sphere and polyhedra, [diameter, height, diameter] for cylinder, cone and capsule, [outer width, outer height, tube scale] for torus, [width, height, -] for ring and plane. |
+| `roundness` | number | 0.12 | roundedBox only: corner radius in world units, capped at half the smallest side. |
+| `innerRadius` | number | 0.58 | ring only: hole width as a fraction of the ring width. |
+| `tubeRadius` | number | 0.16 | torus only: tube radius at size 1, where the outer radius is 0.5. 0.08 = thin hoop, 0.25 = fat donut. |
+| `detail` | number | 0 | tetrahedron, octahedron, dodecahedron and icosahedron only: subdivision level; higher is rounder. *(switches instantly)* |
+| `color` | color | "#8a93a3" | Surface color. |
 | `roughness` | number | 0.6 | Surface roughness 0-1. |
 | `metalness` | number | 0 | Metalness 0-1. |
+| `wireframe` | boolean | false | Draw only the triangle edges, to check how the geometry is built. *(switches instantly)* |
+| `flatShading` | boolean | false | Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. *(switches instantly)* |
+| `doubleSided` | boolean | false | Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. *(switches instantly)* |
+| `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
+
+### `extrude`
+
+A flat outline you write yourself, given thickness: stars, arrows, signs, plates, brackets, fins, wings and any silhouette.
+
+| prop | kind | default | notes |
+|---|---|---|---|
+| `points` | [[x, y], …] | [[-0.8,-0.6],[0.8,-0.6],[0.8,0.6],[-0.8,0.6]] | The outline in the local XY plane: 3-128 [x, y] points in order around the shape (either direction). It closes itself, so do not repeat the first point. *(switches instantly)* |
+| `holes` | [[[x, y], …], …] | [] | Cut-outs through the part: up to 16 outlines of 3-128 [x, y] points, each one fully inside `points`. *(switches instantly)* |
+| `depth` | number | 0.35 | Total thickness along local z, centered on z = 0, so the faces sit at ±depth/2. |
+| `bevel` | number | 0.04 | Rounds the edges by this much, inset so the part still measures exactly `points` × `depth`. 0 = sharp. Keep it under half the thinnest part of the outline. |
+| `bevelSegments` | number | 2 | Bevel subdivisions, 1-8. *(switches instantly)* |
+| `smooth` | boolean | false | Run a smooth curve through the points instead of straight edges: 6-10 points then make a leaf, a heart, a blob or a rounded plate. *(switches instantly)* |
+| `curveSegments` | number | 8 | With `smooth`: samples per point-to-point span, 1-32. *(switches instantly)* |
+| `color` | color | "#8a93a3" | Surface color. |
+| `roughness` | number | 0.6 | Surface roughness 0-1. |
+| `metalness` | number | 0 | Metalness 0-1. |
+| `wireframe` | boolean | false | Draw only the triangle edges, to check how the geometry is built. *(switches instantly)* |
+| `flatShading` | boolean | false | Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. *(switches instantly)* |
+| `doubleSided` | boolean | false | Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. *(switches instantly)* |
+| `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
+
+### `lathe`
+
+A [radius, y] profile spun around the y axis: bottles, bowls, cups, wheels, tyres, columns, knobs, domes and rocket bodies.
+
+| prop | kind | default | notes |
+|---|---|---|---|
+| `profile` | [[x, y], …] | [[0,-1],[0.55,-0.9],[0.7,0],[0.45,0.9],[0,1]] | The silhouette of one half, bottom to top: 2-128 [radius, y] points with radius ≥ 0. Start and end at radius 0 to close the solid; an end with radius > 0 leaves an opening, like a cup rim. *(switches instantly)* |
+| `segments` | number | 48 | Sides around the axis, 3-128. A low count is faceted on purpose, e.g. 6 for a nut. *(switches instantly)* |
+| `sweep` | number | 360 | Degrees to spin, starting at +z and turning toward +x. Less than 360 leaves a cut-away. *(switches instantly)* |
+| `smooth` | boolean | false | Run a smooth curve through the profile points instead of straight segments: 5-8 points then make a vase or a bottle. *(switches instantly)* |
+| `curveSegments` | number | 8 | With `smooth`: samples per point-to-point span, 1-32. *(switches instantly)* |
+| `color` | color | "#8a93a3" | Surface color. |
+| `roughness` | number | 0.6 | Surface roughness 0-1. |
+| `metalness` | number | 0 | Metalness 0-1. |
+| `wireframe` | boolean | false | Draw only the triangle edges, to check how the geometry is built. *(switches instantly)* |
+| `flatShading` | boolean | false | Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. *(switches instantly)* |
+| `doubleSided` | boolean | false | Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. *(switches instantly)* |
+| `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
+
+### `tube`
+
+A round tube swept smoothly through your points: cables, pipes, rails, handles, arms, legs, branches, curved arrows and links.
+
+| prop | kind | default | notes |
+|---|---|---|---|
+| `path` | [[x, y, z], …] | [[-1,0,0],[0,0.8,0],[1,0,0]] | 2-128 local [x, y, z] points. The tube curves through all of them, so 3-5 points draw a bend. *(switches instantly)* |
+| `radius` | number | 0.1 | Tube radius, the same along the whole path. |
+| `segments` | number | 64 | Subdivisions along the path, 2-256. *(switches instantly)* |
+| `radialSegments` | number | 12 | Sides around the tube, 3-64. *(switches instantly)* |
+| `closed` | boolean | false | Join the last point back to the first, for a loop. Needs at least 3 points. *(switches instantly)* |
+| `caps` | "flat" \| "round" \| "none" | "flat" | How an open tube ends: "flat" (solid rod), "round" (cable, limb, branch), "none" (hollow pipe, drawn two-sided). *(switches instantly)* |
+| `color` | color | "#8a93a3" | Surface color. |
+| `roughness` | number | 0.6 | Surface roughness 0-1. |
+| `metalness` | number | 0 | Metalness 0-1. |
+| `wireframe` | boolean | false | Draw only the triangle edges, to check how the geometry is built. *(switches instantly)* |
+| `flatShading` | boolean | false | Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. *(switches instantly)* |
+| `doubleSided` | boolean | false | Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. *(switches instantly)* |
+| `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
+
+### `mesh`
+
+Corner points and faces written out by hand, for a form no other type can make: crystals, low-poly rocks, angular shells. Keep it small and build the rest of the model from other parts.
+
+| prop | kind | default | notes |
+|---|---|---|---|
+| `vertices` | [[x, y, z], …] | [[0,0.75,0],[-0.65,-0.5,0.55],[0.65,-0.5,0.55],[0,-0.5,-0.65]] | 3-512 local [x, y, z] corner points, in the order the faces refer to them. *(switches instantly)* |
+| `faces` | [[a, b, c], …] | [[0,1,2],[0,2,3],[0,3,1],[1,3,2]] | 1-1024 faces, each 3-32 zero-based vertex indices listed around one flat, convex face: triangles, quads or larger polygons. Winding is repaired automatically, so a face is never inside out. *(switches instantly)* |
+| `color` | color | "#8a93a3" | Surface color. |
+| `roughness` | number | 0.6 | Surface roughness 0-1. |
+| `metalness` | number | 0 | Metalness 0-1. |
+| `wireframe` | boolean | false | Draw only the triangle edges, to check how the geometry is built. *(switches instantly)* |
+| `flatShading` | boolean | true | Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. *(switches instantly)* |
+| `doubleSided` | boolean | false | Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. *(switches instantly)* |
+| `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
+
+### `model`
+
+A textured 3D model from a GLB file inside scenes/, such as a mesh TRELLIS.2 built from a picture (list_meshes shows the files). It is one rigid piece: animate it as a whole, and put it in a group to turn it around another pivot.
+
+| prop | kind | default | notes |
+|---|---|---|---|
+| `src` | string | "" | GLB file inside scenes/, e.g. "models/robot.glb". *(switches instantly)* |
+| `size` | vec3 | [1,1,1] | Bounding size [x, y, z] the model is fitted to, centered on position. Keep the file's proportions to avoid stretching it. |
+| `color` | color | "#ffffff" | Tint multiplied into the model's own colors; white keeps them. |
 | `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
 
 ### `group`

@@ -1,5 +1,5 @@
 import { CAMERA_PROPS, EASES, STAGE_DEFAULTS, VERBS, propsFor, type EaseName, type Interp, type PropKind, type PropSpec } from './registry.ts';
-import { EASING, HEX, clamp, isVec, lerp, mixHex, round } from './math.ts';
+import { EASING, HEX, clamp, isFaces, isPoints, isVec, lerp, mixHex, round } from './math.ts';
 import type { Anchor, CameraDef, CaptionState, FrameState, Props, SceneDoc, StageDef, Step, Vec3 } from './types.ts';
 
 export const CAMERA_ID = 'camera';
@@ -76,12 +76,31 @@ export function normalizeValue(spec: PropSpec, value: unknown): unknown {
   if (spec.kind === 'boolean') return typeof value === 'boolean' ? value : spec.default;
   if (spec.kind === 'string') return typeof value === 'string' ? value : String(value);
   if (spec.kind === 'enum') return spec.options?.includes(value as string) ? value : spec.default;
+  // Geometry the renderer walks point by point: a malformed value falls back to the default rather
+  // than reaching three.js, so a half-typed edit in the studio cannot break the viewport.
+  if (spec.kind === 'path2') return isPoints(value, 2) ? structuredClone(value) : structuredClone(spec.default);
+  if (spec.kind === 'path3') return isPoints(value, 3) ? structuredClone(value) : structuredClone(spec.default);
+  if (spec.kind === 'paths2') return Array.isArray(value) && value.every(path => isPoints(path, 2)) ? structuredClone(value) : structuredClone(spec.default);
+  if (spec.kind === 'faces') return isFaces(value) ? structuredClone(value) : structuredClone(spec.default);
+  if (spec.kind === 'ids') return Array.isArray(value) ? value.filter(id => typeof id === 'string') : structuredClone(spec.default);
   return structuredClone(value); // anchor
+}
+
+/**
+ * Morphing: point lists blend point by point when both sides have the same shape, so an outline,
+ * profile, path or vertex list can be animated. A different number of points cannot be blended, so
+ * it switches at the end of the step instead.
+ */
+function morph(a: unknown, b: unknown, e: number, depth: number): unknown {
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return e >= 1 ? b : a;
+  return a.map((item, i) => depth > 1 ? morph(item, b[i], e, depth - 1) : lerp(item as number, b[i] as number, e));
 }
 
 function interpolate(kind: PropKind, a: unknown, b: unknown, e: number): unknown {
   switch (kind) {
     case 'vec3': case 'vec2': case 'scale': return vecOp(a, b, (x, y) => lerp(x, y, e));
+    case 'path2': case 'path3': return morph(a, b, e, 2);
+    case 'paths2': return morph(a, b, e, 3);
     case 'number': return lerp(a as number, b as number, e);
     case 'color': return mixHex(a as string, b as string, e);
     case 'anchor':

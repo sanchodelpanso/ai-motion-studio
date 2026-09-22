@@ -1,0 +1,162 @@
+{
+  "$schema": "./scene.schema.json",
+  "camera": {
+    "fov": 32,
+    "lookAt": [0, 0, 0],
+    "position": [0, 1.5, 12]
+  },
+  "description": "Three people wait in line, the front one leaves, a new one joins at the back.",
+  "meta": {
+    "reference": "refs/queue.png"
+  },
+  "objects": [
+    {
+      "id": "person1",
+      "position": [-1.5, 0, 0],
+      "type": "group"
+    },
+    {
+      "color": "#f0a58a",
+      "id": "person1_head",
+      "parent": "person1",
+      "position": [0, 1.1, 0],
+      "shape": "sphere",
+      "size": [0.4, 0.4, 0.4],
+      "type": "shape"
+    },
+    {
+      "color": "#5b9bd5",
+      "id": "person1_torso",
+      "parent": "person1",
+      "position": [0, 0.6, 0],
+      "roundness": 0.1,
+      "shape": "roundedBox",
+      "size": [0.5, 0.7, 0.3],
+      "type": "shape"
+    },
+    {
+      "id": "person2",
+      "position": [-0.5, 0, 0],
+      "type": "group"
+    },
+    {
+      "color": "#f0a58a",
+      "id": "person2_head",
+      "parent": "person2",
+      "position": [0, 1.1, 0],
+      "shape": "sphere",
+      "size": [0.4, 0.4, 0.4],
+      "type": "shape"
+    },
+    {
+      "color": "#5b9bd5",
+      "id": "person2_torso",
+      "parent": "person2",
+      "position": [0, 0.6, 0],
+      "roundness": 0.1,
+      "shape": "roundedBox",
+      "size": [0.5, 0.7, 0.3],
+      "type": "shape"
+    },
+    {
+      "id": "person3",
+      "position": [0.5, 0, 0],
+      "type": "group"
+    },
+    {
+      "color": "#f0a58a",
+      "id": "person3_head",
+      "parent": "person3",
+      "position": [0, 1.1, 0],
+      "shape": "sphere",
+      "size": [0.4, 0.4, 0.4],
+      "type": "shape"
+    },
+    {
+      "color": "#5b9bd5",
+      "id": "person3_torso",
+      "parent": "person3",
+      "position": [0, 0.6, 0],
+      "roundness": 0.1,
+      "shape": "roundedBox",
+      "size": [0.5, 0.7, 0.3],
+      "type": "shape"
+    },
+    {
+      "id": "new_person",
+      "position": [1.5, 0, 0],
+      "type": "group",
+      "visible": false
+    },
+    {
+      "color": "#f0a58a",
+      "id": "new_person_head",
+      "parent": "new_person",
+      "position": [0, 1.1, 0],
+      "shape": "sphere",
+      "size": [0.4, 0.4, 0.4],
+      "type": "shape"
+    },
+    {
+      "color": "#5b9bd5",
+      "id": "new_person_torso",
+      "parent": "new_person",
+      "position": [0, 0.6, 0],
+      "roundness": 0.1,
+      "shape": "roundedBox",
+      "size": [0.5, 0.7, 0.3],
+      "type": "shape"
+    },
+    {
+      "align": "center",
+      "color": "#f2efe8",
+      "id": "caption",
+      "position": [0, -2.5, 0],
+      "size": 0.5,
+      "text": "queue: first-in, first-out",
+      "type": "text"
+    }
+  ],
+  "stage": {
+    "aspect": "16:9",
+    "background": "#2a2e35",
+    "floor": true,
+    "floorY": -1.2,
+    "lighting": "studio"
+  },
+  "timeline": [
+    {
+      "do": "wait",
+      "duration": 1
+    },
+    {
+      "do": "move",
+      "duration": 1.2,
+      "ease": "inOutCubic",
+      "target": "person1",
+      "to": [-3, 0, 0]
+    },
+    {
+      "do": "wait",
+      "duration": 0.8
+    },
+    {
+      "do": "appear",
+      "duration": 0.4,
+      "target": "new_person"
+    },
+    {
+      "do": "move",
+      "duration": 1.2,
+      "ease": "inOutCubic",
+      "target": "new_person",
+      "to": [1.5, 0, 0]
+    },
+    {
+      "do": "wait",
+      "duration": 1
+    }
+  ],
+  "title": "Queue: First-In, First-Out",
+  "version": 1
+}

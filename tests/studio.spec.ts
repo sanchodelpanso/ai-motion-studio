@@ -86,6 +86,39 @@ test('invalid and failed-save drafts survive scene switches', async ({ page }) =
   await expect(page.getByLabel('Title')).toHaveValue('Recovered title');
 });
 
+test('modeling parts are editable: geometry by hand, and only the fields that apply', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await copyFile('scenes/procedural-modeling.json', FILE);
+  await page.goto(`/?scene=${NAME}`);
+  await expect(page.locator('.timeline .bar').first()).toBeVisible();
+
+  // A built-in solid shows the settings of its own shape and hides the rest.
+  await page.getByRole('button', { name: /^head/ }).click();
+  await expect(page.locator('.inspector .field-label', { hasText: 'roundness' })).toBeVisible();
+  await expect(page.locator('.inspector .field-label', { hasText: 'innerRadius' })).toHaveCount(0);
+  await page.getByRole('button', { name: /^visor/ }).click();
+  await expect(page.locator('.inspector .field-label', { hasText: 'innerRadius' })).toBeVisible();
+  await expect(page.locator('.inspector .field-label', { hasText: 'roundness' })).toHaveCount(0);
+
+  // An outline is edited as points, one per row, and a broken draft is reported, not saved.
+  await page.getByRole('button', { name: /^torso/ }).click();
+  await page.getByRole('radio', { name: 'Setup' }).click();
+  const points = page.getByLabel('points', { exact: true });
+  await expect(points).toHaveValue(/^\[\n {2}\[-0\.78, -0\.9\],/);
+  await points.fill('[[-1, -1], [1, -1], [1');
+  await expect(points).toHaveClass(/invalid/);
+  await points.fill('[[-1, -1], [1, -1], [1, 1], [-1, 1]]');
+  await expect(points).not.toHaveClass(/invalid/);
+  await expect.poll(async () => (await disk()).objects.find((o: { id: string }) => o.id === 'torso').points).toEqual([[-1, -1], [1, -1], [1, 1], [-1, 1]]);
+  // Undo belongs to the studio, not to the textarea, so the field follows the document back.
+  await page.locator('body').click({ position: { x: 5, y: 5 } });
+  await page.keyboard.press('Meta+z');
+  await expect.poll(async () => (await disk()).objects.find((o: { id: string }) => o.id === 'torso').points.length).toBe(6);
+  await expect(points).toHaveValue(/\[-0\.78, -0\.9\]/);
+  expect(errors).toEqual([]);
+});
+
 test('visual animation builder creates a typed keyframe with a stable ID', async ({ page }) => {
   await page.goto(`/?scene=${NAME}`);
   await expect(page.locator('.timeline .bar').first()).toBeVisible();

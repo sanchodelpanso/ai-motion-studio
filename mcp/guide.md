@@ -15,6 +15,38 @@ Plan in beats before writing JSON. Each beat: **set up** (show the objects) → 
 - Group whole structures (`parent`) so they can move, fade or scale as one. Children positions are relative to the parent.
 - Arrows have no position; give `from`/`to` as object ids so they follow moving objects, with `gap` ≈ half a block so they stop at surfaces. Animate `to` to re-point (linked lists).
 
+## Modeling: anything the teaching primitives do not cover
+A robot, a car, a lamp, a tree, a hard drive, a CPU die: build it as 4-20 named parts under one `group`, not as one big mesh. Parts are easy to name in a caption, move on their own and fix one at a time. Pick the simplest type that says what the part is:
+
+| type | you write | use it for |
+|---|---|---|
+| `shape` | one of 13 built-in solids, sized `[x, y, z]` | most parts: bodies, limbs, panels, wheels, bolts, planets |
+| `extrude` | a flat outline `[[x, y], …]` (+ holes), given `depth` | stars, arrows, signs, plates, fins, wings, any silhouette |
+| `lathe` | a `[radius, y]` profile spun around y | bottles, cups, wheels, tyres, columns, knobs, domes, nozzles |
+| `tube` | a `[x, y, z]` path swept with a `radius` | cables, pipes, rails, arms, legs, branches, curved links |
+| `mesh` | `vertices` plus `faces` of 3+ indices | crystals, low-poly rocks, angular shells — nothing simpler fits |
+
+Rules that decide whether a model reads:
+
+- **Orientation.** cylinder, cone (tip toward +y) and capsule stand along y; torus, ring and plane lie in the XY plane facing +z; `extrude` builds its outline in XY and thickens along z; `lathe` spins around y. Rotate the part, or the group, to point it elsewhere.
+- **Local coordinates.** A child's `position` is relative to its parent, so build each part around its own origin and place it with `position`.
+- **Pivots.** To swing a part (an arm, a door, a wheel), put a `group` at the joint, put the part inside it offset from that origin, and rotate the group. A part rotates around its own origin, never around a point you name.
+- **Sizes meet.** A lathe pedestal ending at y = -0.45 and a torso whose bottom edge is at -0.45 touch exactly; `extrude` measures exactly its outline × `depth`, bevel included, so parts butt together.
+- **Point order.** List outline points in order around the shape (either direction) and lathe profiles bottom to top. Winding is repaired for you: a mesh face, a reversed outline or an upside-down profile still comes out facing the right way.
+- **Openings.** Geometry you can see into is drawn two-sided automatically: a lathe that does not start and end at radius 0, a tube with `"caps": "none"`, a mesh with gaps, a partial `sweep`.
+- **Smooth or faceted.** `"smooth": true` runs a curve through your `extrude` points or `lathe` profile, so 6-10 points make an organic shape; the curve passes through every point and bows out between them. `"flatShading": true` keeps a low-poly look; otherwise curves shade smoothly and edges sharper than 40° stay crisp.
+- **Debugging.** `"wireframe": true` shows how a part is actually built. `render_scene` at two different times during a slow turn shows every side.
+
+```json
+{ "id": "bot", "type": "group", "position": [0, 0, 0] },
+{ "id": "base", "type": "lathe", "parent": "bot", "profile": [[0, -1.1], [0.8, -1.1], [0.8, -1], [0.5, -0.6], [0, -0.6]], "color": "#596273", "metalness": 0.5 },
+{ "id": "torso", "type": "extrude", "parent": "bot", "position": [0, 0.3, 0], "points": [[-0.8, -0.9], [0.8, -0.9], [0.95, 0.5], [0.55, 0.9], [-0.55, 0.9], [-0.95, 0.5]], "holes": [[[-0.3, -0.2], [0.3, -0.2], [0.3, 0.25], [-0.3, 0.25]]], "depth": 0.7, "color": "#5b9bd5" },
+{ "id": "shoulder", "type": "group", "parent": "bot", "position": [0.95, 0.95, 0] },
+{ "id": "arm", "type": "tube", "parent": "shoulder", "path": [[0, 0, 0], [0.3, -0.45, 0], [0.25, -0.95, 0.1]], "radius": 0.09, "caps": "round", "color": "#9aa3b0" }
+```
+
+Then `{ "do": "by", "target": "shoulder", "props": { "rotation": [0, 0, 120] } }` raises the arm from the shoulder, and a step on `bot` moves the whole robot.
+
 ## Visual language
 - Background #2a2e35. Tiles #ebe7dc with ink #262a31. Lockers #3a3f47. Outlines and frame labels #d9d4c7.
 - Accent #e8603c = the thing acted on right now. Soft accent #f0a58a = elements affected by it. Blue #5b9bd5 = read / pointer. Green #5fb38a = done / found. Yellow #e8c35a = comparing. Purple #a58bd8 = memory and addresses.
@@ -37,7 +69,7 @@ array → numbered lockers, or one memory block of equal tiles · stack → plat
 
 ## Matching a reference image
 1. Inventory it: each kind of object and its count, colors (estimate hex), text on objects, background, lighting, camera angle (front-on, three-quarter, top-down), proportions (tile depth vs width, gaps).
-2. Map to primitives: numbered cubes → block (flat tiles: size [1.25, 1.25, 0.5]); bordered box with a caption in its edge → frame; curly brace with text → bracket; metal cabinets → locker; circles → node; arrows → arrow; loose words → text.
+2. Map to primitives: numbered cubes → block (flat tiles: size [1.25, 1.25, 0.5]); bordered box with a caption in its edge → frame; curly brace with text → bracket; metal cabinets → locker; circles → node; arrows → arrow; loose words → text; built-in solids → shape; custom silhouette → extrude; rotational body → lathe; cable/pipe → tube; unusual low-poly form → mesh.
 3. Match the camera: front-on → position [0, y, d], lookAt [0, y, 0]; three-quarter → shift x by ±4-6 and look at the center; top-down board → lay blocks flat with rotation [-90, 0, 0] and put the camera above, e.g. [0, 12, 5].
 4. Render with render_scene layout "frames" at the matching moment and compare with the reference. Fix proportions, spacing, colors and camera, then repeat.
 5. If the image is a file, copy it into scenes/refs/ and set meta.reference = "refs/<file>" so the user can overlay it in the studio.
@@ -51,4 +83,4 @@ array → numbered lockers, or one memory block of equal tiles · stack → plat
 - Lockers are 2.2 tall and centered on their position; their plinth reaches y = -1.24, so use floorY -1.24 for lockers at y = 0.
 
 ## Bundled examples
-read_scene these for complete, working patterns: `memory-block` (frame + tiles + drop-in append), `array-insertion` (slots vs values, bracket, right-to-left shift), `locker-analogy` (lockers, door opening, camera moves), `linked-list-insert` (arrows that follow nodes and re-point, pointer marker, floating diagram).
+read_scene these for complete, working patterns: `memory-block` (frame + tiles + drop-in append), `array-insertion` (slots vs values, bracket, right-to-left shift), `locker-analogy` (lockers, door opening, camera moves), `linked-list-insert` (arrows that follow nodes and re-point, pointer marker, floating diagram), `procedural-modeling` (a robot: lathe, extrude with a hole and a smooth outline, tube arms on pivot groups, a quad mesh, built-in solids, all in one group).

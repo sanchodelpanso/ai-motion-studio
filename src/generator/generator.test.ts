@@ -6,6 +6,12 @@ import { normalizeScene, toColor } from './normalize.ts';
 import type { ChatClient, ChatRequest } from './ollama.ts';
 import { parsePartial, parseReply } from './partial.ts';
 import { generateScene, salvage } from './pipeline.ts';
+import { GENERATION_SCHEMA } from './prompt.ts';
+
+test('generation schema exposes the editor\'s advanced modeling primitives', () => {
+  const types = (GENERATION_SCHEMA.properties.objects.items.anyOf as { properties: { type: { const: string } } }[]).map(x => x.properties.type.const);
+  assert.deepEqual(types, ['group', 'shape', 'extrude', 'lathe', 'tube', 'mesh', 'bone']);
+});
 
 test('normalizer repairs common local-model mistakes and reports them', () => {
   const { doc, fixes } = normalizeScene({
@@ -138,4 +144,32 @@ test('the pipeline sends problems back to the model and returns the repaired, fr
   assert.equal(result.doc?.objects.length, 3);
   assert.ok(result.doc?.camera?.position, 'framed');
   assert.ok(seen[0].format, 'constrained by the schema');
+});
+
+test('the pipeline gives every engine a storyboard review turn and keeps its revised draft', async () => {
+  const base = {
+    title: 'First draft',
+    objects: [
+      { id: 'top', type: 'group', parent: '', position: [0, 0, 0] },
+      ...['body', 'rim', 'tip'].map((id, i) => ({ id, type: 'shape', parent: 'top', shape: 'box', size: [1, 1, 1], position: [0, i + 0.5, 0], color: i ? '#eeeeee' : '#e8603c' })),
+    ],
+    timeline: [{ do: 'appear', target: 'top' }, { do: 'by', target: 'top', props: { rotation: [0, 360, 0] }, duration: 2, ease: 'linear', repeat: 3 }],
+  };
+  const replies = [JSON.stringify(base), JSON.stringify({ ...base, title: 'Reviewed draft' })];
+  const seen: ChatRequest[] = [];
+  const modes: string[] = [];
+  const client: ChatClient = { async chat(req) {
+    seen.push(req);
+    return { content: replies[seen.length - 1], evalCount: 1, evalSeconds: 0, loadSeconds: 0, totalSeconds: 0 };
+  } };
+  const result = await generateScene({
+    client, model: 'fake', prompt: 'a top', reviews: 1, numCtx: 65536,
+    review: async () => ({ text: 'Storyboard moments show a weak end pose.', images: ['abc'] }),
+    onProgress: p => { if (p.type === 'attempt') modes.push(p.mode); },
+  });
+  assert.deepEqual(modes, ['initial', 'review']);
+  assert.equal(seen[0].numCtx, 65536);
+  assert.match(seen[1].messages.at(-1)!.content, /weak end pose/);
+  assert.deepEqual(seen[1].messages.at(-1)!.images, ['abc']);
+  assert.equal(result.doc?.title, 'Reviewed draft');
 });

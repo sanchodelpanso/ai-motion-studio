@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { VERBS, compile, round, sample, sampleBase, stepDuration, type FrameState, type SceneDoc, type Step, type Vec3 } from '../engine/index.ts';
 
-const SOLID = new Set(['shape', 'block', 'node', 'locker', 'pointer']);
+const SOLID = new Set(['shape', 'block', 'node', 'locker', 'pointer', 'model']);
 const deg = THREE.MathUtils.degToRad;
 
 /**

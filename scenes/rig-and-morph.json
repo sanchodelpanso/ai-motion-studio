@@ -1,0 +1,51 @@
+{
+  "$schema": "./scene.schema.json",
+  "version": 1,
+  "title": "Bending with bones, morphing with points",
+  "description": "Reference for the two ways a built part can keep changing: a bone chain that bends the skin around it, and a `to` step that moves an outline's points into a new shape.",
+  "stage": {
+    "background": "#2a2e35",
+    "floor": true,
+    "floorY": -1.2,
+    "lighting": "studio",
+    "aspect": "16:9"
+  },
+  "camera": {
+    "position": [0.6, 1.7, 9.2],
+    "lookAt": [0, 0.35, 0],
+    "fov": 36
+  },
+  "objects": [
+    { "id": "rig", "type": "group", "position": [-2.5, -1.2, 0] },
+    { "id": "stem0", "type": "bone", "parent": "rig" },
+    { "id": "stem1", "type": "bone", "parent": "stem0", "position": [0, 0.9, 0] },
+    { "id": "stem2", "type": "bone", "parent": "stem1", "position": [0, 0.9, 0] },
+    { "id": "stem3", "type": "bone", "parent": "stem2", "position": [0, 0.85, 0], "length": 0.5 },
+
+    { "id": "stem", "type": "lathe", "parent": "rig",
+      "profile": [[0, 0], [0.3, 0], [0.27, 0.9], [0.2, 1.8], [0.12, 2.5], [0, 2.7]],
+      "smooth": true, "curveSegments": 6, "segments": 32,
+      "skin": ["stem0", "stem1", "stem2", "stem3"],
+      "color": "#5fb38a", "roughness": 0.45 },
+    { "id": "bud", "type": "shape", "parent": "rig", "shape": "icosahedron", "detail": 1,
+      "size": [0.42, 0.42, 0.42], "position": [0, 2.62, 0],
+      "skin": ["stem3"], "color": "#e8c35a", "glow": 0.18 },
+
+    { "id": "plate", "type": "extrude", "position": [2.5, 0.3, 0], "depth": 0.28, "bevel": 0.05,
+      "points": [[0, 0.8], [-0.47, 0.647], [-0.761, 0.247], [-0.761, -0.247], [-0.47, -0.647], [0, -0.8], [0.47, -0.647], [0.761, -0.247], [0.761, 0.247], [0.47, 0.647]],
+      "color": "#5b9bd5", "metalness": 0.25, "roughness": 0.4 }
+  ],
+  "timeline": [
+    { "id": "intro", "do": "caption", "text": "A part can keep changing after it is built.", "style": "title", "position": "top", "duration": 2.8 },
+    { "id": "reveal", "do": "appear", "target": ["stem", "bud", "plate"], "style": "fade", "duration": 0.6, "note": "Skinned parts fade in: their bones, not their own transform, place them." },
+
+    { "id": "bend", "do": "to", "target": ["stem1", "stem2", "stem3"], "props": { "rotation": [0, 0, 20] }, "duration": 0.9, "at": 0.9, "ease": "inOutSine" },
+    { "id": "sway", "do": "by", "target": ["stem1", "stem2", "stem3"], "props": { "rotation": [0, 0, -15] }, "duration": 0.8, "repeat": 4, "yoyo": true, "ease": "inOutSine" },
+    { "id": "boneNote", "do": "caption", "text": "bones: rotate a joint and the skin around it follows", "position": "bottom", "duration": 3, "at": 1.1 },
+
+    { "id": "morph", "do": "to", "target": "plate",
+      "props": { "points": [[0, 1], [-0.247, 0.34], [-0.951, 0.309], [-0.399, -0.13], [-0.588, -0.809], [0, -0.42], [0.588, -0.809], [0.399, -0.13], [0.951, 0.309], [0.247, 0.34]] },
+      "duration": 1.2, "repeat": 2, "yoyo": true, "at": 4.4, "ease": "inOutCubic", "note": "Ten points in, ten points out, so the outline blends instead of switching." },
+    { "id": "morphNote", "do": "caption", "text": "morphing: the same ten points, moved to a new shape", "position": "bottom", "duration": 3, "at": 4.4 }
+  ]
+}

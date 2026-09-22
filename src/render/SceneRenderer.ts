@@ -1,14 +1,50 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ASPECTS, type CaptionState, type Compiled, type FrameState, type StageDef, type Vec3 } from '../engine';
+import { Model } from './model';
 import { PRIMITIVE_CLASSES, type Primitive, type UpdateContext } from './primitives';
 import { drawText } from './text';
+
+const CLASSES: Record<string, new (id: string) => Primitive> = { ...PRIMITIVE_CLASSES, model: Model };
 
 export interface ApplyOptions {
   /** Drive the render camera from the scene's animated camera. */
   sceneCamera?: boolean;
   /** Show hidden objects as faint ghosts so they can be selected (studio setup view). */
   ghostHidden?: boolean;
+  /** Draw editing aids that belong in the studio and not in a render, such as bone markers. */
+  helpers?: boolean;
+}
+
+/**
+ * World matrices of the setup pose. A skin binds in this pose, so it has to come from the scene as
+ * written rather than from whatever frame happens to be on screen.
+ */
+function restPose(compiled: Compiled) {
+  const world = new Map<string, THREE.Matrix4>();
+  const local = (id: string) => {
+    const p = compiled.base[id] ?? {};
+    if (!p.position) return new THREE.Matrix4();
+    const [rx, ry, rz] = p.rotation as Vec3;
+    return new THREE.Matrix4().compose(
+      new THREE.Vector3(...(p.position as Vec3)),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(THREE.MathUtils.degToRad(rx), THREE.MathUtils.degToRad(ry), THREE.MathUtils.degToRad(rz))),
+      new THREE.Vector3(...(p.scale as Vec3)),
+    );
+  };
+  const resolve = (id: string, seen: Set<string>): THREE.Matrix4 => {
+    const done = world.get(id);
+    if (done) return done;
+    const parent = compiled.parents[id];
+    seen.add(id);
+    const matrix = parent && compiled.base[parent] && !seen.has(parent)
+      ? resolve(parent, seen).clone().multiply(local(id))
+      : local(id);
+    world.set(id, matrix);
+    return matrix;
+  };
+  for (const id of compiled.order) resolve(id, new Set());
+  return world;
 }
 
 const LIGHTING = {
@@ -79,6 +115,9 @@ export class SceneRenderer {
   private hemi = new THREE.HemisphereLight('#ffffff', '#3a3f47', 0.4);
   private floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.3 }));
   private stageKey = '';
+  private rest = new Map<string, THREE.Matrix4>();
+  private restVersion = 0;
+  private showHelpers = false;
   private keyDirection = new THREE.Vector3(5, 10, 8).normalize();
 
   constructor(canvas: HTMLCanvasElement | OffscreenCanvas, opts: { preserveDrawingBuffer?: boolean } = {}) {
@@ -137,6 +176,8 @@ export class SceneRenderer {
   /** Create, reuse or remove primitives to match the compiled scene. */
   load(compiled: Compiled) {
     this.compiled = compiled;
+    this.rest = restPose(compiled);
+    this.restVersion++;
     this.applyStage(compiled.stage);
     const [vw, vh] = aspectSize(compiled.stage);
     this.captions.setSize(vw, vh);
@@ -145,7 +186,7 @@ export class SceneRenderer {
     }
     for (const id of compiled.order) {
       if (this.prims.has(id)) continue;
-      const Cls = PRIMITIVE_CLASSES[compiled.types[id]];
+      const Cls = CLASSES[compiled.types[id]];
       if (!Cls) continue;
       this.prims.set(id, new Cls(id));
       this.types.set(id, compiled.types[id]);
@@ -172,6 +213,7 @@ export class SceneRenderer {
 
   apply(frame: FrameState, opts: ApplyOptions = {}) {
     if (!this.compiled) return;
+    this.showHelpers = !!opts.helpers;
     if (opts.sceneCamera !== false) this.setCamera(frame.camera.position, frame.camera.lookAt, frame.camera.fov);
     const ctx = this.context(this.camera);
     for (const [id, prim] of this.prims) {
@@ -218,6 +260,24 @@ export class SceneRenderer {
     if (fog) { fog.near = reach * 3.5; fog.far = reach * 9; }
   }
 
+  /** The bones a part names in `skin`, with the rest pose each one binds in. */
+  private rig(ids: string[]) {
+    const compiled = this.compiled;
+    if (!compiled) return null;
+    const bones = ids.filter(id => compiled.types[id] === 'bone' && this.prims.has(id) && this.rest.has(id));
+    if (!bones.length) return null;
+    const below = (parent: string) => compiled.order.filter(id => compiled.parents[id] === parent && compiled.types[id] === 'bone');
+    return {
+      bones: bones.map(id => ({
+        id,
+        matrix: this.rest.get(id)!,
+        children: below(id).map(child => new THREE.Vector3().setFromMatrixPosition(this.rest.get(child)!)),
+        length: Number(compiled.base[id].length ?? 0),
+      })),
+      objects: bones.map(id => this.prims.get(id)!.root),
+    };
+  }
+
   private context(camera: THREE.Camera): UpdateContext {
     const tmp = new THREE.Vector3();
     const resolveAnchor = (a: unknown): THREE.Vector3 | null => {
@@ -235,7 +295,13 @@ export class SceneRenderer {
       }
       return null;
     };
-    return { camera, resolveAnchor };
+    return {
+      camera, resolveAnchor,
+      restWorld: (id: string) => this.rest.get(id) ?? null,
+      rig: (ids: string[]) => this.rig(ids),
+      restVersion: this.restVersion,
+      helpers: this.showHelpers,
+    };
   }
 
   /** Arrows and billboards need final world matrices of everything else, and the camera that will draw them. */
@@ -276,6 +342,11 @@ export class SceneRenderer {
   }
 
   object3d(id: string) { return this.prims.get(id)?.root; }
+
+  /** Resolves once the model files of the last applied frame have loaded (or failed), so a capture shows them. */
+  async whenLoaded() {
+    await Promise.all([...this.prims.values()].map(p => p instanceof Model ? p.loading : undefined));
+  }
 
   dispose() {
     for (const prim of this.prims.values()) prim.dispose();

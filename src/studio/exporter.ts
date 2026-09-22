@@ -1,12 +1,15 @@
 import { sample, sampleBase, type Compiled, type SceneDoc } from '../engine';
 import { SceneRenderer, aspectSize } from '../render/SceneRenderer';
 
-function offscreen(compiled: Compiled, width: number, preserve: boolean) {
+async function offscreen(compiled: Compiled, width: number, preserve: boolean) {
   const [vw, vh] = aspectSize(compiled.stage);
   const canvas = document.createElement('canvas');
   const renderer = new SceneRenderer(canvas, { preserveDrawingBuffer: preserve });
   renderer.load(compiled);
   renderer.setSize(width, Math.round(width * vh / vw), 1);
+  // Model files load asynchronously; wait so the export never shows placeholder boxes.
+  renderer.apply(sampleBase(compiled));
+  await renderer.whenLoaded();
   return { canvas, renderer };
 }
 
@@ -18,7 +21,7 @@ export function download(blob: Blob, filename: string) {
 }
 
 export async function snapshot(compiled: Compiled, time: number, setup: boolean, width = 1920): Promise<Blob> {
-  const { canvas, renderer } = offscreen(compiled, width, true);
+  const { canvas, renderer } = await offscreen(compiled, width, true);
   renderer.apply(setup ? sampleBase(compiled) : sample(compiled, time));
   renderer.render(undefined, { captions: !setup });
   const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('Could not encode PNG')), 'image/png'));
@@ -40,7 +43,7 @@ export interface VideoExportOptions {
 }
 
 export async function recordWebm(compiled: Compiled, { width = 1920, fps = 60, from = 0, to = compiled.duration, audio = null, audioOffset = 0, audioVolume = 1, signal, onProgress }: VideoExportOptions = {}): Promise<Blob> {
-  const { canvas, renderer } = offscreen(compiled, width, false);
+  const { canvas, renderer } = await offscreen(compiled, width, false);
   const mimeType = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t));
   if (!mimeType) throw new Error('This browser cannot record WebM video.');
   const stream = canvas.captureStream(fps);
