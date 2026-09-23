@@ -131,6 +131,11 @@ def scene_info():
 # ---- operations ----
 
 def op_reset(_req):
+    if globals().get("LIVE", False):
+        return {"ok": False, "error": (
+            "This is the user's own open Blender, so the scene is not yours to empty. "
+            "Build your model alongside whatever is already there, name everything you add, "
+            "and export with only your own objects selected.")}
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.unit_settings.system = "METRIC"
@@ -295,11 +300,16 @@ def op_export(req):
     for ob, _, _ in hidden:
         ob.hide_render = True
         ob.hide_viewport = True
+    selection = bool(req.get("selected", globals().get("LIVE", False)))
+    if selection and not [ob for ob in scene.objects if ob.select_get()]:
+        return {"ok": False, "error": (
+            "Nothing is selected, so there is nothing to export. Select the objects you built first, "
+            "for example: [ob.select_set(ob.name in (...)) for ob in bpy.context.scene.objects]")}
     try:
         bpy.ops.export_scene.gltf(
             filepath=path,
             export_format="GLB",
-            use_visible=True,
+            **({"use_selection": True} if selection else {"use_visible": True}),
             export_animations=bool(req.get("animation", True)),
             export_animation_mode="ACTIONS",
             export_bake_animation=True,
@@ -349,4 +359,7 @@ def main():
         send({"id": request.get("id"), **result})
 
 
-main()
+# Loaded into a live Blender (LIVE = True) this module only defines the ops; the stdin loop belongs to
+# the headless process Blender started us for.
+if not globals().get("LIVE", False):
+    main()

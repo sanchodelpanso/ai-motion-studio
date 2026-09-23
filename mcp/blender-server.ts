@@ -9,7 +9,7 @@ import path from 'node:path';
 import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
-import { BlenderSession, blenderStatus, type BlenderReply } from '../tools/blender.ts';
+import { BlenderSession, LiveBlenderSession, blenderStatus, liveBlenderStatus, type AnyBlenderSession, type BlenderReply } from '../tools/blender.ts';
 import { saveMesh } from '../tools/mesh-store.ts';
 
 type Content = { type: 'text'; text: string } | { type: 'image'; data: string; mimeType: string };
@@ -17,7 +17,22 @@ const GUIDE = readFileSync(new URL('./blender-guide.md', import.meta.url), 'utf8
 const text = (t: string): Content => ({ type: 'text', text: t });
 const fail = (t: string) => ({ content: [text(t)], isError: true });
 
-const INSTRUCTIONS = `Build 3D models in a headless Blender and file them in the CS Motion mesh library.
+/** Added to the guide when the Blender on the other end is the user's own, with their work in it. */
+const LIVE_RULES = `## This Blender is the user's own, already open
+
+- The scene may already hold their work. **Never delete anything you did not create**, and never empty the
+  scene: blender_reset refuses here for that reason.
+- Name every object you add, and keep them together, so you can select exactly your own work later.
+- Build clear of what is already there, and set the frame range only if nothing else is animated.
+- blender_export writes only the **selected** objects here, so select yours before exporting:
+  \`\`\`python
+  mine = {"body", "roof", "blade_1"}
+  for ob in bpy.context.scene.objects:
+      ob.select_set(ob.name in mine)
+  \`\`\`
+- Everything else in the guide above applies unchanged.`;
+
+const INSTRUCTIONS = `Build 3D models in Blender and file them in the CS Motion mesh library.
 
 The model you build here can carry its own baked animation — a rigged walk, a lid opening, gears turning —
 which a CS Motion scene runs with a "play" step. That is the point of building here rather than generating
@@ -29,17 +44,24 @@ Workflow:
 3. blender_render after each part and LOOK at it. Modeling blind is what makes a bad model.
 4. blender_export when it reads well. Report the file name and its clip names.`;
 
-let session: BlenderSession | null = null;
+/**
+ * Which Blender this server drives, chosen by whoever spawned it. "live" is one the user has open, through
+ * Blender Lab's MCP add-on; the tools are identical either way, because both run the same bridge.
+ */
+const LIVE = process.env.CS_MOTION_BLENDER_TRANSPORT === 'live';
+const status = () => LIVE ? liveBlenderStatus() : blenderStatus();
 
-function live() {
-  if (!session?.running) session = new BlenderSession();
+let session: AnyBlenderSession | null = null;
+
+function blender(): AnyBlenderSession {
+  if (!session?.running) session = LIVE ? new LiveBlenderSession() : new BlenderSession();
   return session;
 }
 
 /** Run one bridge call, turning both a dead session and a refused op into one readable message. */
 async function call(op: string, payload: Record<string, unknown> = {}, timeout?: number): Promise<BlenderReply> {
   try {
-    return await live().request(op, payload, timeout);
+    return await blender().request(op, payload, timeout);
   } catch (e) {
     session = null;
     return { ok: false, error: (e as Error).message };
@@ -93,16 +115,16 @@ function createServer() {
     inputSchema: z.object({}),
     annotations: { readOnlyHint: true },
   }, async () => {
-    const status = await blenderStatus();
-    const header = status.ready
-      ? `Blender ${status.version} is ready.`
-      : `Blender is NOT usable yet:\n${status.problems.map(p => `- ${p.message}${p.fix ? `\n  Fix: ${p.fix}` : ''}`).join('\n')}\nTell the user this before building anything.`;
-    return { content: [text(`${header}\n\n---\n\n${GUIDE}`)] };
+    const s = await status();
+    const header = s.ready
+      ? `Blender ${s.version} is ready${LIVE ? ", and it is the user's own open Blender" : ' (headless, started for you)'}.`
+      : `Blender is NOT usable yet:\n${s.problems.map(p => `- ${p.message}${p.fix ? `\n  Fix: ${p.fix}` : ''}`).join('\n')}\nTell the user this before building anything.`;
+    return { content: [text(`${header}\n\n---\n\n${GUIDE}${LIVE ? `\n\n---\n\n${LIVE_RULES}` : ''}`)] };
   });
 
   server.registerTool('blender_reset', {
     title: 'Empty the scene',
-    description: 'Start from an empty Blender scene in metric units. Call once before building; everything already in the file is discarded.',
+    description: 'Start from an empty Blender scene in metric units. Call once before building; everything already in the file is discarded. Refused when the Blender is one the user has open, whose scene is not yours to empty.',
     inputSchema: z.object({}),
   }, async () => {
     const r = await call('reset');
@@ -166,12 +188,13 @@ function createServer() {
     inputSchema: z.object({
       label: z.string().min(1).max(200).describe('What the model is, in a few words: "a toy robot", "a treasure chest". Long labels are shortened, never refused.'),
       animation: z.boolean().default(true).describe('Bake the actions into the GLB. False exports static geometry only.'),
+      selected: z.boolean().optional().describe('Export only the selected objects. Always on for a Blender the user has open, so their own work stays out of the file.'),
     }),
-  }, async ({ label, animation }) => {
+  }, async ({ label, animation, selected }) => {
     const dir = await mkdtemp(path.join(os.tmpdir(), 'cs-motion-blender-'));
     const file = path.join(dir, 'model.glb');
     try {
-      const r = await call('export', { path: file, animation }, 300_000);
+      const r = await call('export', { path: file, animation, ...(selected !== undefined && { selected }) }, 300_000);
       if (!r.ok) return fail(`Export failed: ${r.error}`);
       const bytes = await readFile(file);
       const mesh = await saveMesh({ glb: new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength), label, source: 'blender' });

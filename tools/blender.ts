@@ -5,7 +5,7 @@
 // This is the execution core. The MCP server (mcp/blender-server.ts) turns these calls into tools; the
 // community blender-mcp addon is a second front end onto the same idea, for a Blender the user has open.
 import { execFile, spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
 import { ROOT } from './scene-store.ts';
@@ -64,8 +64,8 @@ export async function blenderStatus(): Promise<BlenderStatus> {
   return { ready: !problems.length, bin, ...(version && { version }), problems };
 }
 
-/** The port the community blender-mcp addon listens on inside a running Blender. */
-export const LIVE_PORT = Number(process.env.BLENDER_MCP_PORT ?? 9876);
+/** The port the community blender-mcp addon listens on inside a running Blender. Read per call, not once. */
+export const livePort = () => Number(process.env.BLENDER_MCP_PORT ?? 9876) || 9876;
 
 const reachable = (port: number, timeout = 1200) => new Promise<boolean>(resolve => {
   const socket = net.connect({ host: '127.0.0.1', port });
@@ -76,27 +76,58 @@ const reachable = (port: number, timeout = 1200) => new Promise<boolean>(resolve
   socket.once('error', () => settle(false));
 });
 
+const ADDON: BlenderProblem = {
+  message: 'Open Blender, enable its MCP add-on (Preferences > Add-ons > "MCP", by Blender Lab), and start its server from the sidebar panel.',
+  link: 'https://www.blender.org/lab/mcp-server/',
+};
+
 /**
- * The other transport: a Blender the user has open, with the community blender-mcp addon connected. It
- * sees the real viewport and brings asset libraries with it, but it cannot be started for them.
+ * One request to the add-on's socket. It is a null-terminated JSON envelope carrying Python to run, and
+ * the reply carries whatever that Python printed. Every op below is expressed in those terms.
+ */
+export function liveExecute(code: string, timeout = 180_000): Promise<{ status: string; message?: string; stdout?: string; stderr?: string }> {
+  return new Promise((resolve, reject) => {
+    const socket = net.connect({ host: '127.0.0.1', port: livePort() });
+    let buffer = '';
+    let settled = false;
+    const finish = (fn: () => void) => { if (!settled) { settled = true; socket.destroy(); fn(); } };
+    socket.setTimeout(timeout);
+    socket.once('connect', () => socket.write(`${JSON.stringify({ type: 'execute', code, strict_json: false })}\0`));
+    socket.on('data', chunk => {
+      buffer += chunk.toString();
+      const end = buffer.indexOf('\0');
+      if (end < 0) return;
+      try { const reply = JSON.parse(buffer.slice(0, end)); finish(() => resolve(reply)); }
+      catch (e) { finish(() => reject(new Error(`Blender's add-on sent something unreadable: ${(e as Error).message}`))); }
+    });
+    socket.once('timeout', () => finish(() => reject(new Error(`Blender did not answer within ${Math.round(timeout / 1000)} s. It may be busy, or waiting on a dialog.`))));
+    socket.once('error', e => finish(() => reject(new Error(
+      (e as NodeJS.ErrnoException).code === 'ECONNREFUSED'
+        ? `Nothing is listening on 127.0.0.1:${livePort()}. ${ADDON.message}`
+        : (e as Error).message))));
+  });
+}
+
+/**
+ * The other transport: a Blender the user has open, running Blender Lab's own MCP add-on. Its socket runs
+ * Python, which is all the bridge needs, so both transports end up with exactly the same tools.
  */
 export async function liveBlenderStatus(): Promise<BlenderStatus> {
-  const bin = process.env.BLENDER_MCP_BIN || 'uvx';
-  const problems: BlenderProblem[] = [];
-  const runner = await new Promise<boolean>(resolve => execFile(bin, ['--version'], { timeout: 15_000 }, e => resolve(!e)));
-  if (!runner) {
-    problems.push({
-      message: `"${bin}" was not found; it runs the community blender-mcp server.`,
-      fix: 'brew install uv', link: 'https://github.com/ahujasid/blender-mcp',
-    });
+  const port = livePort();
+  const bin = `127.0.0.1:${port}`;
+  if (!await reachable(port)) {
+    return { ready: false, bin, problems: [{ ...ADDON, message: `Nothing is listening on 127.0.0.1:${port}. ${ADDON.message}` }] };
   }
-  if (!await reachable(LIVE_PORT)) {
-    problems.push({
-      message: `Nothing is listening on 127.0.0.1:${LIVE_PORT}. Open Blender, install the blender-mcp addon, then press "Connect to MCP server" in its sidebar panel (View3D > Sidebar > BlenderMCP).`,
-      link: 'https://github.com/ahujasid/blender-mcp#installation',
-    });
+  // Something listening is not the same as something that answers: ask it what Blender it is.
+  try {
+    const reply = await liveExecute('import bpy; print(bpy.app.version_string)', 8000);
+    if (reply.status !== 'ok') {
+      return { ready: false, bin, problems: [{ message: `The add-on on port ${port} refused a simple command: ${reply.message ?? 'no reason given'}. It may not be Blender Lab's MCP add-on.`, link: ADDON.link }] };
+    }
+    return { ready: true, bin, problems: [], version: (reply.stdout ?? '').trim().split(/\s+/)[0] };
+  } catch (e) {
+    return { ready: false, bin, problems: [{ message: (e as Error).message, link: ADDON.link }] };
   }
-  return { ready: !problems.length, bin, problems };
 }
 
 const SENTINEL = '##CSMOTION##';
@@ -223,3 +254,84 @@ export class BlenderSession {
     this.started = null;
   }
 }
+
+
+// ---- the same ops, inside a Blender the user has open ----
+
+/** Marks the one line of a reply that is ours, so Blender's own prints do not get parsed as the result. */
+const MARK = '<<<CSMOTION>>>';
+const MODULE = 'csmotion_bridge';
+
+const py = (value: unknown) => JSON.stringify(JSON.stringify(value));
+
+/**
+ * The live transport. Blender Lab's MCP add-on runs Python and returns what it printed, and plain globals
+ * do not survive between calls — but `sys.modules` does. So the bridge is loaded once as a module there
+ * and every op is a call into it, which gives a live Blender exactly the tools the headless one has,
+ * persistent script namespace included.
+ */
+export class LiveBlenderSession {
+  private loaded: Promise<void> | null = null;
+  private closed = false;
+
+  constructor(private opts: SessionOptions = {}) {}
+
+  get running() { return !this.closed; }
+
+  /** Report the Blender on the other end, and put the bridge into it if it is not there yet. */
+  async start(): Promise<string> {
+    const status = await liveBlenderStatus();
+    if (!status.ready) throw new Error(status.problems.map(p => p.message).join(' '));
+    await this.load();
+    return status.version ?? '';
+  }
+
+  private load(): Promise<void> {
+    if (this.loaded) return this.loaded;
+    const source = readFileSync(BRIDGE, 'utf8');
+    // Reloading on every request would throw away the script namespace the model is building up.
+    const bootstrap = `
+import sys, types
+if ${py(MODULE)}.strip('"') not in sys.modules:
+    __csm = types.ModuleType(${JSON.stringify(MODULE)})
+    __csm.LIVE = True
+    exec(compile(${JSON.stringify(source)}, "csmotion_bridge.py", "exec"), __csm.__dict__)
+    sys.modules[${JSON.stringify(MODULE)}] = __csm
+print(${JSON.stringify(MARK)} + "loaded")
+`;
+    this.loaded = liveExecute(bootstrap, 60_000).then(reply => {
+      if (reply.status !== 'ok') throw new Error(`The build tools could not be loaded into your Blender: ${reply.message ?? 'no reason given'}`);
+    });
+    this.loaded.catch(() => { this.loaded = null; });
+    return this.loaded;
+  }
+
+  async request(op: string, payload: Record<string, unknown> = {}, timeout = this.opts.timeout ?? 180_000): Promise<BlenderReply> {
+    if (this.closed) throw new Error('The Blender session is not running.');
+    await this.load();
+    const call = `
+import sys, json
+__csm = sys.modules[${JSON.stringify(MODULE)}]
+__req = json.loads(${py({ ...payload, op })})
+__handler = __csm.OPS.get(${JSON.stringify(op)})
+__out = {"ok": False, "error": "Unknown op ${op}"} if __handler is None else __handler(__req)
+print(${JSON.stringify(MARK)} + json.dumps(__out))
+`;
+    const reply = await liveExecute(call, timeout);
+    if (reply.status !== 'ok') return { ok: false, error: reply.message ?? 'Blender refused the request.' };
+    const line = (reply.stdout ?? '').split('\n').find(l => l.startsWith(MARK));
+    if (!line) {
+      this.opts.onLog?.(reply.stdout ?? '');
+      return { ok: false, error: `Blender ran the request but printed no result.${reply.stderr ? ` ${reply.stderr.slice(-300)}` : ''}` };
+    }
+    // Anything Blender printed alongside the result is log, not protocol.
+    for (const other of (reply.stdout ?? '').split('\n')) if (other && !other.startsWith(MARK)) this.opts.onLog?.(other);
+    try { return JSON.parse(line.slice(MARK.length)) as BlenderReply; }
+    catch (e) { return { ok: false, error: `Unreadable result from Blender: ${(e as Error).message}` }; }
+  }
+
+  close() { this.closed = true; this.loaded = null; }
+}
+
+/** Either transport, behind the one interface the MCP server uses. */
+export type AnyBlenderSession = Pick<BlenderSession, 'start' | 'request' | 'close' | 'running'>;

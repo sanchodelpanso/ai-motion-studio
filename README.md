@@ -183,13 +183,19 @@ One headless Blender is held open for the whole session (`tools/blender/bridge.p
 its stdin), so the model builds a body, looks at it, and adds the arms to the *same* scene rather than
 re-running one enormous script.
 
-**Two Blenders to choose from.** *Headless* is the default: this server starts one in the background and no
-window opens. *Your open Blender* drives a Blender you already have open through the community
-[blender-mcp](https://github.com/ahujasid/blender-mcp) addon — it sees the real viewport and can pull in
-Poly Haven HDRIs and textures, Sketchfab models and Hyper3D generations, at the cost of needing a window
-open with the addon connected. Install its addon in Blender, press **Connect to MCP server** in the
-BlenderMCP sidebar panel, then pick it in the panel. Set `BLENDER_MCP_BIN` or `BLENDER_MCP_PORT` if it is
-not `uvx` on port 9876.
+**Two Blenders to choose from**, with the same tools either way. *Headless* is the default: the server
+starts a Blender in the background, owns it, and no window opens. *Your open Blender* drives one you
+already have open, through Blender Lab's own **MCP add-on** (Preferences > Add-ons > "MCP", Blender 5.1+;
+start its server from the sidebar panel). That add-on exposes a socket that runs Python, which is all the
+bridge needs, so `tools/blender/bridge.py` is loaded into your session and the model gets exactly the six
+tools above — no third-party server involved. Set `BLENDER_MCP_PORT` if it is not on 9876.
+
+In a Blender you have open, the scene is not the model's to wreck, so the rules tighten:
+
+- `blender_reset` refuses outright — it will not empty a file you are working in.
+- `blender_export` writes only the **selected** objects, and the model is told to name everything it adds
+  and select exactly its own work before exporting. Your own objects stay out of the GLB.
+- The build still leaves what it made in your scene, named, so you can keep editing it by hand.
 
 The same from the terminal:
 

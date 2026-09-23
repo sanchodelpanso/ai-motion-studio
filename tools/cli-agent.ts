@@ -22,7 +22,7 @@ const MAX_BUDGET_USD = '5';
 export const TSX_BIN = path.join(ROOT, 'node_modules', '.bin', 'tsx');
 
 /** An MCP server to hand the CLI, addressed absolutely so it can run from an empty directory. */
-export interface McpServerSpec { name: string; command: string; args: string[]; tools: string[] }
+export interface McpServerSpec { name: string; command: string; args: string[]; tools: string[]; env?: Record<string, string> }
 
 /** This project's own server: a headless Blender it starts and owns. */
 export const BLENDER_MCP: McpServerSpec = {
@@ -33,24 +33,40 @@ export const BLENDER_MCP: McpServerSpec = {
 };
 
 /**
- * The community server (github.com/ahujasid/blender-mcp), which drives a Blender the user has open, with
- * its addon connected. It sees the real viewport and brings Poly Haven and Sketchfab assets with it; in
- * exchange it needs a window open and cannot run unattended.
+ * The same server, pointed at a Blender the user has open through Blender Lab's own MCP add-on. That
+ * add-on runs Python, which is all the bridge needs, so the model gets exactly the tools above — no
+ * third-party server, and one guide covering both.
  */
 export const LIVE_BLENDER_MCP: McpServerSpec = {
-  name: 'blender',
-  command: process.env.BLENDER_MCP_BIN || 'uvx',
-  args: (process.env.BLENDER_MCP_ARGS || 'blender-mcp').split(' ').filter(Boolean),
-  tools: [
-    'get_scene_info', 'get_object_info', 'get_viewport_screenshot', 'execute_blender_code',
-    'get_polyhaven_categories', 'search_polyhaven_assets', 'download_polyhaven_asset', 'set_texture',
-    'get_polyhaven_status', 'get_hyper3d_status', 'get_sketchfab_status', 'search_sketchfab_models',
-    'download_sketchfab_model', 'generate_hyper3d_model_via_text', 'generate_hyper3d_model_via_images',
-    'poll_rodin_job_status', 'import_generated_asset',
-  ],
+  ...BLENDER_MCP,
+  env: { CS_MOTION_BLENDER_TRANSPORT: 'live' },
 };
 
-const mcpConfig = (server: McpServerSpec) => ({ mcpServers: { [server.name]: { command: server.command, args: server.args } } });
+/**
+ * Ask a server what it can do, before handing it to a CLI that needs the names up front. This doubles as
+ * the pre-flight check: a server that cannot be started, or that hangs talking to whatever it drives,
+ * fails here with something to act on instead of silently leaving the model with no tools at all.
+ */
+export async function discoverTools(server: McpServerSpec, timeout = 30_000): Promise<string[]> {
+  const { Client } = await import('@modelcontextprotocol/client');
+  const { StdioClientTransport } = await import('@modelcontextprotocol/client/stdio');
+  const client = new Client({ name: 'cs-motion-preflight', version: '0.1.0' });
+  const transport = new StdioClientTransport({
+    command: server.command, args: server.args, cwd: ROOT, stderr: 'ignore',
+    ...(server.env && { env: { ...process.env, ...server.env } as Record<string, string> }),
+  });
+  const expire = new Promise<never>((_, reject) => setTimeout(
+    () => reject(new Error(`"${[server.command, ...server.args].join(' ')}" did not answer within ${Math.round(timeout / 1000)} s.`)), timeout).unref?.());
+  try {
+    await Promise.race([client.connect(transport), expire]);
+    const { tools } = await Promise.race([client.listTools(), expire]);
+    return tools.map(t => t.name);
+  } finally {
+    await client.close().catch(() => undefined);
+  }
+}
+
+const mcpConfig = (server: McpServerSpec) => ({ mcpServers: { [server.name]: { command: server.command, args: server.args, ...(server.env && { env: server.env }) } } });
 
 export interface CliAgentOptions {
   system: string;
@@ -191,6 +207,7 @@ export async function runCodexAgent(o: CliAgentOptions): Promise<CliAgentResult>
         '-c', 'approval_policy="never"',
         '-c', `mcp_servers.${o.server.name}.command=${JSON.stringify(o.server.command)}`,
         '-c', `mcp_servers.${o.server.name}.args=${JSON.stringify(o.server.args)}`,
+        ...Object.entries(o.server.env ?? {}).flatMap(([k, v]) => ['-c', `mcp_servers.${o.server.name}.env.${k}=${JSON.stringify(v)}`]),
         ...(o.model === CODEX_DEFAULT_MODEL ? [] : ['--model', o.model]),
         '-',
       ],

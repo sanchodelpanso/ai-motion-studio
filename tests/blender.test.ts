@@ -57,17 +57,18 @@ test('the live transport says what the user has to do, since it cannot start the
   assert.equal(status.ready, false);
   const said = status.problems.map(p => p.message).join(' ');
   assert.match(said, /Nothing is listening on 127\.0\.0\.1:9/);
-  assert.match(said, /Connect to MCP server/);
+  assert.match(said, /Preferences > Add-ons/);
 
-  // The two transports are different servers with different tools, and only ours can file a model.
-  assert.notDeepEqual(BLENDER_MCP.tools, LIVE_BLENDER_MCP.tools);
+  // Both transports are the same server with the same tools; only the Blender behind it differs.
+  assert.deepEqual(LIVE_BLENDER_MCP.tools, BLENDER_MCP.tools);
+  assert.deepEqual(LIVE_BLENDER_MCP.env, { CS_MOTION_BLENDER_TRANSPORT: 'live' });
   assert.ok(BLENDER_MCP.tools.includes('blender_export'));
-  assert.ok(LIVE_BLENDER_MCP.tools.includes('execute_blender_code'));
-  const prompt = LIVE_SYSTEM('/tmp/out.glb');
-  assert.match(prompt, /get_viewport_screenshot/);
-  assert.match(prompt, /filepath="\/tmp\/out\.glb"/);
-  assert.match(prompt, /use_selection=True/, 'the user\'s own scene must stay out of the file');
-  assert.match(prompt, /Never delete anything you did not create/);
+  assert.equal(BLENDER_MCP.env, undefined);
+
+  // What changes is the standing order not to touch the user's own scene.
+  assert.match(LIVE_SYSTEM, /Skip blender_reset/);
+  assert.match(LIVE_SYSTEM, /Never delete anything you did not create/);
+  assert.match(LIVE_SYSTEM, /select_set/, 'only the model\'s own objects may be exported');
 });
 
 test('a session runs ops in order and ignores Blender\'s own chatter on stdout', async () => {
