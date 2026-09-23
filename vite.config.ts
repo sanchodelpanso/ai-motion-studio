@@ -2,6 +2,7 @@ import { readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { blenderApi } from './tools/vite-blender.ts';
 import { claudeApi } from './tools/vite-claude.ts';
 import { codexApi } from './tools/vite-codex.ts';
 import { generatorReviewApi } from './tools/vite-generator-review.ts';
@@ -37,7 +38,7 @@ function serverCacheDir() {
 export default defineConfig(({ command }) => ({
   ...(command === 'serve' && { cacheDir: serverCacheDir() }),
   // CLI and mesh APIs go first: the scenes API answers every other /api/ path itself.
-  plugins: [react(), claudeApi(), codexApi(), generatorReviewApi(), meshesApi(), scenesApi()],
+  plugins: [react(), blenderApi(), claudeApi(), codexApi(), generatorReviewApi(), meshesApi(), scenesApi()],
   server: {
     watch: { ignored: ['**/renders/**'] },
     // The generator talks to a local Ollama through the dev server, so the browser needs no CORS setup.

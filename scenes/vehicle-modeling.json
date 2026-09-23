@@ -1,0 +1,581 @@
+{
+  "$schema": "./scene.schema.json",
+  "version": 1,
+  "title": "Vehicle modeling: one extruded body, lathed wheels, a swept bumper",
+  "description": "Reference model for the generator prompt: the body is a single extrusion whose outline carries the hood, cowl, beltline and both wheel arches; the tyres, rims and headlamps are lathes; the bumper and bull bar are swept tubes. Built to show that the modeling vocabulary, not the shape primitive, is what makes a model read.",
+  "stage": {
+    "background": "#2a2e35",
+    "floor": true,
+    "floorY": 0,
+    "lighting": "studio"
+  },
+  "camera": {
+    "position": [5.2, 2.6, 5],
+    "lookAt": [0, 1.05, 0],
+    "fov": 32
+  },
+  "objects": [
+    {
+      "id": "jeep",
+      "type": "group",
+      "position": [0, 0, 0]
+    },
+    {
+      "id": "body",
+      "type": "extrude",
+      "parent": "jeep",
+      "depth": 1.72,
+      "bevel": 0.07,
+      "bevelSegments": 3,
+      "points": [
+        [-2, 0.42],
+        [-1.84, 0.42],
+        [-1.78, 0.84],
+        [-1.5, 1.04],
+        [-1.18, 1.08],
+        [-0.86, 1.04],
+        [-0.58, 0.84],
+        [-0.52, 0.42],
+        [0.52, 0.42],
+        [0.58, 0.84],
+        [0.86, 1.04],
+        [1.2, 1.08],
+        [1.54, 1.04],
+        [1.82, 0.84],
+        [1.88, 0.42],
+        [2.06, 0.44],
+        [2.18, 0.64],
+        [2.18, 1.34],
+        [0.7, 1.38],
+        [0.62, 1.72],
+        [-1.52, 1.74],
+        [-2, 1.54]
+      ],
+      "position": [0, 0, 0],
+      "color": "#c62f2a",
+      "roughness": 0.5
+    },
+    {
+      "id": "sill",
+      "type": "shape",
+      "shape": "roundedBox",
+      "parent": "jeep",
+      "size": [1.16, 0.18, 1.82],
+      "roundness": 0.05,
+      "position": [0, 0.5, 0],
+      "color": "#8e2420",
+      "roughness": 0.6
+    },
+    {
+      "id": "roof",
+      "type": "shape",
+      "shape": "roundedBox",
+      "parent": "jeep",
+      "size": [2.16, 0.14, 1.78],
+      "roundness": 0.06,
+      "position": [-0.48, 2.12, 0],
+      "color": "#ece6d6",
+      "roughness": 0.65
+    },
+    {
+      "id": "pillar_rear",
+      "type": "shape",
+      "shape": "roundedBox",
+      "parent": "jeep",
+      "size": [0.12, 0.44, 1.72],
+      "roundness": 0.03,
+      "position": [-1.5, 1.9, 0],
+      "color": "#c62f2a",
+      "roughness": 0.5
+    },
+    {
+      "id": "windscreen",
+      "type": "shape",
+      "shape": "roundedBox",
+      "parent": "jeep",
+      "size": [0.07, 0.5, 1.58],
+      "roundness": 0.03,
+      "position": [0.52, 1.89, 0],
+      "rotation": [0, 0, -29],
+      "color": "#a9d4e8",
+      "roughness": 0.2
+    },
+    {
+      "id": "window_left",
+      "type": "shape",
+      "shape": "roundedBox",
+      "parent": "jeep",
+      "size": [1.86, 0.4, 0.06],
+      "roundness": 0.03,
+      "position": [-0.56, 1.88, 0.86],
+      "color": "#a9d4e8",
+      "roughness": 0.2
+    },
+    {
+      "id": "window_right",
+      "type": "shape",
+      "shape": "roundedBox",
+      "parent": "jeep",
+      "size": [1.86, 0.4, 0.06],
+      "roundness": 0.03,
+      "position": [-0.56, 1.88, -0.86],
+      "color": "#a9d4e8",
+      "roughness": 0.2
+    },
+    {
+      "id": "grille",
+      "type": "shape",
+      "shape": "roundedBox",
+      "parent": "jeep",
+      "size": [0.1, 0.44, 0.74],
+      "roundness": 0.04,
+      "position": [2.2, 1, 0],
+      "color": "#1d2128",
+      "roughness": 0.5
+    },
+    {
+      "id": "light_left",
+      "type": "lathe",
+      "parent": "jeep",
+      "rotation": [0, 0, -90],
+      "segments": 32,
+      "profile": [
+        [0, -0.06],
+        [0.14, -0.06],
+        [0.15, 0.02],
+        [0.12, 0.06],
+        [0, 0.06]
+      ],
+      "position": [2.18, 1.02, 0.62],
+      "color": "#f2ead0",
+      "roughness": 0.25
+    },
+    {
+      "id": "light_right",
+      "type": "lathe",
+      "parent": "jeep",
+      "rotation": [0, 0, -90],
+      "segments": 32,
+      "profile": [
+        [0, -0.06],
+        [0.14, -0.06],
+        [0.15, 0.02],
+        [0.12, 0.06],
+        [0, 0.06]
+      ],
+      "position": [2.18, 1.02, -0.62],
+      "color": "#f2ead0",
+      "roughness": 0.25
+    },
+    {
+      "id": "bumper",
+      "type": "tube",
+      "parent": "jeep",
+      "path": [
+        [0, 0, -1],
+        [0.06, -0.03, 0],
+        [0, 0, 1]
+      ],
+      "radius": 0.1,
+      "caps": "round",
+      "radialSegments": 16,
+      "position": [2.2, 0.62, 0],
+      "color": "#1d2128",
+      "roughness": 0.5
+    },
+    {
+      "id": "bullbar",
+      "type": "tube",
+      "parent": "jeep",
+      "path": [
+        [0, 0, -0.34],
+        [0, 0.62, -0.34],
+        [0.08, 0.68, 0],
+        [0, 0.62, 0.34],
+        [0, 0, 0.34]
+      ],
+      "radius": 0.05,
+      "caps": "round",
+      "radialSegments": 14,
+      "position": [2.26, 0.62, 0],
+      "color": "#2b2f36",
+      "roughness": 0.55,
+      "metalness": 0.3
+    },
+    {
+      "id": "handle_left",
+      "type": "shape",
+      "shape": "roundedBox",
+      "parent": "jeep",
+      "size": [0.22, 0.07, 0.05],
+      "roundness": 0.02,
+      "position": [-0.35, 1.5, 0.88],
+      "color": "#98a1ae",
+      "metalness": 0.5,
+      "roughness": 0.35
+    },
+    {
+      "id": "handle_right",
+      "type": "shape",
+      "shape": "roundedBox",
+      "parent": "jeep",
+      "size": [0.22, 0.07, 0.05],
+      "roundness": 0.02,
+      "position": [-0.35, 1.5, -0.88],
+      "color": "#98a1ae",
+      "metalness": 0.5,
+      "roughness": 0.35
+    },
+    {
+      "id": "spare",
+      "type": "lathe",
+      "parent": "jeep",
+      "rotation": [0, 0, 90],
+      "segments": 40,
+      "profile": [
+        [0, -0.15],
+        [0.3, -0.15],
+        [0.44, -0.12],
+        [0.48, -0.05],
+        [0.48, 0.05],
+        [0.44, 0.12],
+        [0.3, 0.15],
+        [0, 0.15]
+      ],
+      "position": [-2.14, 1.12, 0],
+      "color": "#23272e",
+      "roughness": 0.85
+    },
+    {
+      "id": "wheel_fl",
+      "type": "group",
+      "parent": "jeep",
+      "position": [1.2, 0.52, 0.94]
+    },
+    {
+      "id": "tyre_fl",
+      "type": "lathe",
+      "parent": "wheel_fl",
+      "rotation": [90, 0, 0],
+      "segments": 44,
+      "profile": [
+        [0, -0.17],
+        [0.32, -0.17],
+        [0.48, -0.13],
+        [0.52, -0.05],
+        [0.52, 0.05],
+        [0.48, 0.13],
+        [0.36, 0.17],
+        [0.3, 0.13],
+        [0, 0.13]
+      ],
+      "color": "#23272e",
+      "roughness": 0.85
+    },
+    {
+      "id": "rim_fl",
+      "type": "lathe",
+      "parent": "wheel_fl",
+      "rotation": [90, 0, 0],
+      "segments": 32,
+      "profile": [
+        [0, 0.08],
+        [0.28, 0.08],
+        [0.32, 0.14],
+        [0.32, 0.16],
+        [0, 0.16]
+      ],
+      "color": "#98a1ae",
+      "metalness": 0.55,
+      "roughness": 0.35
+    },
+    {
+      "id": "spoke_fl_a",
+      "type": "shape",
+      "shape": "box",
+      "parent": "wheel_fl",
+      "size": [0.66, 0.11, 0.06],
+      "position": [0, 0, 0.16],
+      "color": "#6b7280",
+      "metalness": 0.4
+    },
+    {
+      "id": "spoke_fl_b",
+      "type": "shape",
+      "shape": "box",
+      "parent": "wheel_fl",
+      "size": [0.66, 0.11, 0.06],
+      "rotation": [0, 0, 90],
+      "position": [0, 0, 0.16],
+      "color": "#6b7280",
+      "metalness": 0.4
+    },
+    {
+      "id": "wheel_fr",
+      "type": "group",
+      "parent": "jeep",
+      "position": [1.2, 0.52, -0.94]
+    },
+    {
+      "id": "tyre_fr",
+      "type": "lathe",
+      "parent": "wheel_fr",
+      "rotation": [-90, 0, 0],
+      "segments": 44,
+      "profile": [
+        [0, -0.17],
+        [0.32, -0.17],
+        [0.48, -0.13],
+        [0.52, -0.05],
+        [0.52, 0.05],
+        [0.48, 0.13],
+        [0.36, 0.17],
+        [0.3, 0.13],
+        [0, 0.13]
+      ],
+      "color": "#23272e",
+      "roughness": 0.85
+    },
+    {
+      "id": "rim_fr",
+      "type": "lathe",
+      "parent": "wheel_fr",
+      "rotation": [-90, 0, 0],
+      "segments": 32,
+      "profile": [
+        [0, 0.08],
+        [0.28, 0.08],
+        [0.32, 0.14],
+        [0.32, 0.16],
+        [0, 0.16]
+      ],
+      "color": "#98a1ae",
+      "metalness": 0.55,
+      "roughness": 0.35
+    },
+    {
+      "id": "spoke_fr_a",
+      "type": "shape",
+      "shape": "box",
+      "parent": "wheel_fr",
+      "size": [0.66, 0.11, 0.06],
+      "position": [0, 0, -0.16],
+      "color": "#6b7280",
+      "metalness": 0.4
+    },
+    {
+      "id": "spoke_fr_b",
+      "type": "shape",
+      "shape": "box",
+      "parent": "wheel_fr",
+      "size": [0.66, 0.11, 0.06],
+      "rotation": [0, 0, 90],
+      "position": [0, 0, -0.16],
+      "color": "#6b7280",
+      "metalness": 0.4
+    },
+    {
+      "id": "wheel_rl",
+      "type": "group",
+      "parent": "jeep",
+      "position": [-1.18, 0.52, 0.94]
+    },
+    {
+      "id": "tyre_rl",
+      "type": "lathe",
+      "parent": "wheel_rl",
+      "rotation": [90, 0, 0],
+      "segments": 44,
+      "profile": [
+        [0, -0.17],
+        [0.32, -0.17],
+        [0.48, -0.13],
+        [0.52, -0.05],
+        [0.52, 0.05],
+        [0.48, 0.13],
+        [0.36, 0.17],
+        [0.3, 0.13],
+        [0, 0.13]
+      ],
+      "color": "#23272e",
+      "roughness": 0.85
+    },
+    {
+      "id": "rim_rl",
+      "type": "lathe",
+      "parent": "wheel_rl",
+      "rotation": [90, 0, 0],
+      "segments": 32,
+      "profile": [
+        [0, 0.08],
+        [0.28, 0.08],
+        [0.32, 0.14],
+        [0.32, 0.16],
+        [0, 0.16]
+      ],
+      "color": "#98a1ae",
+      "metalness": 0.55,
+      "roughness": 0.35
+    },
+    {
+      "id": "spoke_rl_a",
+      "type": "shape",
+      "shape": "box",
+      "parent": "wheel_rl",
+      "size": [0.66, 0.11, 0.06],
+      "position": [0, 0, 0.16],
+      "color": "#6b7280",
+      "metalness": 0.4
+    },
+    {
+      "id": "spoke_rl_b",
+      "type": "shape",
+      "shape": "box",
+      "parent": "wheel_rl",
+      "size": [0.66, 0.11, 0.06],
+      "rotation": [0, 0, 90],
+      "position": [0, 0, 0.16],
+      "color": "#6b7280",
+      "metalness": 0.4
+    },
+    {
+      "id": "wheel_rr",
+      "type": "group",
+      "parent": "jeep",
+      "position": [-1.18, 0.52, -0.94]
+    },
+    {
+      "id": "tyre_rr",
+      "type": "lathe",
+      "parent": "wheel_rr",
+      "rotation": [-90, 0, 0],
+      "segments": 44,
+      "profile": [
+        [0, -0.17],
+        [0.32, -0.17],
+        [0.48, -0.13],
+        [0.52, -0.05],
+        [0.52, 0.05],
+        [0.48, 0.13],
+        [0.36, 0.17],
+        [0.3, 0.13],
+        [0, 0.13]
+      ],
+      "color": "#23272e",
+      "roughness": 0.85
+    },
+    {
+      "id": "rim_rr",
+      "type": "lathe",
+      "parent": "wheel_rr",
+      "rotation": [-90, 0, 0],
+      "segments": 32,
+      "profile": [
+        [0, 0.08],
+        [0.28, 0.08],
+        [0.32, 0.14],
+        [0.32, 0.16],
+        [0, 0.16]
+      ],
+      "color": "#98a1ae",
+      "metalness": 0.55,
+      "roughness": 0.35
+    },
+    {
+      "id": "spoke_rr_a",
+      "type": "shape",
+      "shape": "box",
+      "parent": "wheel_rr",
+      "size": [0.66, 0.11, 0.06],
+      "position": [0, 0, -0.16],
+      "color": "#6b7280",
+      "metalness": 0.4
+    },
+    {
+      "id": "spoke_rr_b",
+      "type": "shape",
+      "shape": "box",
+      "parent": "wheel_rr",
+      "size": [0.66, 0.11, 0.06],
+      "rotation": [0, 0, 90],
+      "position": [0, 0, -0.16],
+      "color": "#6b7280",
+      "metalness": 0.4
+    }
+  ],
+  "timeline": [
+    {
+      "do": "caption",
+      "text": "The body is ONE extrusion: its outline carries the hood, cowl, beltline and both wheel arches.",
+      "position": "bottom",
+      "duration": 3.4
+    },
+    {
+      "do": "appear",
+      "target": [
+        "body",
+        "sill",
+        "roof",
+        "pillar_rear",
+        "windscreen",
+        "window_left",
+        "window_right",
+        "grille",
+        "light_left",
+        "light_right",
+        "bumper",
+        "bullbar",
+        "handle_left",
+        "handle_right",
+        "spare"
+      ],
+      "style": "rise",
+      "stagger": 0.07,
+      "duration": 0.6
+    },
+    {
+      "do": "caption",
+      "text": "Tyres, rims and lamps are lathes; the bumper and bull bar are swept tubes.",
+      "position": "bottom",
+      "duration": 3.4,
+      "at": ">+0.3"
+    },
+    {
+      "do": "appear",
+      "target": ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"],
+      "style": "pop",
+      "stagger": 0.08,
+      "duration": 0.5
+    },
+    {
+      "do": "wait",
+      "duration": 0.8
+    },
+    {
+      "do": "caption",
+      "text": "Each wheel is a group at the axle, so one step rolls all four.",
+      "position": "bottom",
+      "duration": 3.6
+    },
+    {
+      "do": "by",
+      "target": "jeep",
+      "props": {
+        "rotation": [0, 360, 0]
+      },
+      "duration": 9,
+      "ease": "inOutCubic"
+    },
+    {
+      "do": "by",
+      "target": ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"],
+      "props": {
+        "rotation": [0, 0, -360]
+      },
+      "duration": 2.2,
+      "ease": "linear",
+      "repeat": 4,
+      "at": "<"
+    }
+  ]
+}

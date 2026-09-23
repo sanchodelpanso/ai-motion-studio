@@ -100,6 +100,31 @@ test('generate, refine and save a model with a (mocked) local model', async ({ p
   expect(errors).toEqual([]);
 });
 
+test('a reply that arrives as reasoning still builds a scene', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await mockOllama(page, []);
+  // qwen3-vl keeps its thinking block open through a constrained reply: the whole scene arrives as
+  // reasoning and "content" stays empty. Slowly, so the phase and the live preview are observable.
+  await page.route('**/ollama/api/chat', async r => {
+    const reasoning = 'The windmill needs a tower, a hub and blades that turn. '.repeat(400) + JSON.stringify(SCENE);
+    const chunks = reasoning.match(/.{1,40}/g)!.map(part => JSON.stringify({ message: { thinking: part }, done: false }));
+    chunks.push(JSON.stringify({ message: { content: '' }, done: true, eval_count: 321, eval_duration: 2e9 }));
+    await r.fulfill({ contentType: 'application/x-ndjson', body: chunks.join('\n') + '\n' });
+  });
+  await page.goto('/generate.html');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.getByRole('combobox', { name: 'Ollama model' })).toHaveValue('mock-coder:7b');
+
+  await page.getByRole('button', { name: 'a windmill whose blades turn' }).click();
+  await page.getByRole('button', { name: /^Generate/ }).click();
+  await expect(page.locator('.gen-versions li')).toHaveCount(1);
+  await expect(page.locator('.gen-title')).toHaveText('Spinning top');
+  await expect(page.locator('.gen-attempts li').first()).toContainText('accepted');
+  expect(errors).toEqual([]);
+});
+
 test('explains how to start Ollama when it is not reachable', async ({ page }) => {
   await page.route('**/ollama/**', r => r.fulfill({ status: 502, body: 'Bad gateway' }));
   await page.goto('/generate.html');

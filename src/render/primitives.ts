@@ -600,7 +600,73 @@ class Group extends Primitive {
   update() { /* transform only */ }
 }
 
+/**
+ * A light in the scene graph. Three.js lights are ordinary objects, so parenting, transforms, visibility and
+ * animated properties all come for free: a spot on a turning group sweeps, and a `to` on `intensity` is a
+ * switch. Its own opacity dims it, so a light can fade in with the thing it belongs to.
+ */
+class Light extends Primitive {
+  private light: THREE.Light | null = null;
+  private target = new THREE.Object3D();
+  private marker = this.mesh(new THREE.OctahedronGeometry(0.09), this.track(new THREE.MeshBasicMaterial({ color: '#ffd9a8', transparent: true, depthTest: false }), 0.9), this.root, false);
+  private kind = '';
+  private brightness = 0;
+
+  constructor(id: string) {
+    super(id);
+    this.marker.renderOrder = 10;
+    // Spot and directional lights aim at a target object; putting it one unit down makes -y the aim axis,
+    // so the light is pointed by rotating it like any other part.
+    this.target.position.set(0, -1, 0);
+    this.root.add(this.target);
+  }
+
+  private build(kind: string) {
+    if (this.light) { this.light.dispose(); this.root.remove(this.light); }
+    const light = kind === 'spot' ? new THREE.SpotLight('#ffffff', 1)
+      : kind === 'directional' ? new THREE.DirectionalLight('#ffffff', 1)
+      : new THREE.PointLight('#ffffff', 1);
+    if (light instanceof THREE.SpotLight || light instanceof THREE.DirectionalLight) light.target = this.target;
+    light.shadow.mapSize.set(1024, 1024);
+    light.shadow.bias = -0.0005;
+    light.shadow.normalBias = 0.02;
+    if (light instanceof THREE.DirectionalLight) {
+      Object.assign(light.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 0.5, far: 60 });
+    }
+    this.root.add(light);
+    this.light = light;
+    this.kind = kind;
+  }
+
+  update(p: Props, ctx: UpdateContext) {
+    const kind = s(p.kind) || 'point';
+    if (kind !== this.kind) this.build(kind);
+    const light = this.light!;
+    light.color.set(s(p.color) || '#ffffff');
+    this.brightness = Math.max(0, n(p.intensity ?? 12));
+    light.intensity = this.brightness * this.currentOpacity;
+    light.castShadow = p.castShadow === true;
+    if (light instanceof THREE.PointLight || light instanceof THREE.SpotLight) light.distance = Math.max(0, n(p.distance ?? 0));
+    if (light instanceof THREE.SpotLight) {
+      light.angle = THREE.MathUtils.degToRad(Math.min(89, Math.max(1, n(p.angle ?? 40))));
+      light.penumbra = Math.min(1, Math.max(0, n(p.penumbra ?? 0.5)));
+    }
+    this.marker.visible = ctx.helpers;
+  }
+
+  /** Dimming a light means turning it down, not making it see-through. */
+  setOpacity(opacity: number) {
+    super.setOpacity(opacity);
+    if (this.light) this.light.intensity = this.brightness * opacity;
+  }
+
+  dispose() {
+    this.light?.dispose();
+    super.dispose();
+  }
+}
+
 export const PRIMITIVE_CLASSES: Record<string, new (id: string) => Primitive> = {
   block: Block, locker: Locker, frame: Frame, text: Text, code: CodePanel, arrow: Arrow, bracket: Bracket, pointer: Pointer, node: Node,
-  shape: Shape, extrude: Extrude, lathe: Lathe, tube: Tube, mesh: Mesh, bone: Joint, group: Group,
+  shape: Shape, extrude: Extrude, lathe: Lathe, tube: Tube, mesh: Mesh, bone: Joint, light: Light, group: Group,
 };

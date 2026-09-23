@@ -29,7 +29,7 @@ async function describe(dir: string, name: string): Promise<MeshFile> {
   return {
     name, src: `models/${name}.glb`, label: meta.label || name.replace(/-[a-z0-9]{6,}$/, '').replace(/[-_]+/g, ' '),
     ...(meta.image && { image: `models/${meta.image}` }),
-    size: glb.size, triangles: glb.triangles, bytes: info.size, created: meta.created ?? info.mtimeMs,
+    size: glb.size, triangles: glb.triangles, clips: glb.clips, bytes: info.size, created: meta.created ?? info.mtimeMs,
     source: meta.source ?? 'import', ...(meta.seconds !== undefined && { seconds: meta.seconds }), ...(meta.quality && { quality: meta.quality }),
   };
 }

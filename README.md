@@ -155,6 +155,71 @@ npm run generate -- "hops in from the left, looks around, then spins" --mesh a-t
 
 Claude Code sees the library through the `list_meshes` MCP tool and can place a mesh in any scene it writes. A TRELLIS.2 mesh is a few megabytes, so think before committing a library full of them.
 
+## Build a model in Blender (MCP)
+
+TRELLIS.2 turns a picture into one rigid lump. Blender builds a model with **moving parts**: jointed limbs,
+turning wheels, a lid that opens. The model you pick in the top bar drives a Blender through MCP tools —
+it writes Python, looks at renders of what it built, fixes what reads badly, and exports a GLB.
+
+```sh
+brew install --cask blender     # Blender 4.0+; 5.2 LTS is what this was built against
+```
+
+On the Generate page, switch **Build with** to **Blender · MCP**, describe the model and what moves, and
+press Build. The engine and model in the top bar are the ones that talk to MCP, exactly as for the other
+build modes. The build runs in the dev server and keeps going if you leave the page; the log shows each
+tool call as it happens.
+
+| Tool | What the model does with it |
+| --- | --- |
+| `blender_reference` | The coordinate system, bpy recipes, modifiers, materials, armatures, the export checklist |
+| `blender_reset` | Start from an empty metric scene |
+| `blender_script` | Run Python against the live scene. The namespace persists, so helpers stay callable |
+| `blender_scene` | Every object with its real dimensions, the bounding box, and the actions that become clips |
+| `blender_render` | Render from chosen angles at a chosen frame, and look at the result |
+| `blender_export` | Export a GLB into `scenes/models/`, clips and all |
+
+One headless Blender is held open for the whole session (`tools/blender/bridge.py` serves JSON requests on
+its stdin), so the model builds a body, looks at it, and adds the arms to the *same* scene rather than
+re-running one enormous script.
+
+**Two Blenders to choose from.** *Headless* is the default: this server starts one in the background and no
+window opens. *Your open Blender* drives a Blender you already have open through the community
+[blender-mcp](https://github.com/ahujasid/blender-mcp) addon — it sees the real viewport and can pull in
+Poly Haven HDRIs and textures, Sketchfab models and Hyper3D generations, at the cost of needing a window
+open with the addon connected. Install its addon in Blender, press **Connect to MCP server** in the
+BlenderMCP sidebar panel, then pick it in the panel. Set `BLENDER_MCP_BIN` or `BLENDER_MCP_PORT` if it is
+not `uvx` on port 9876.
+
+The same from the terminal:
+
+```sh
+npm run model -- "a treasure chest whose lid opens" --engine claude --model sonnet
+npm run model -- "a windmill with turning blades" --engine ollama --model qwen3-coder:30b --vision
+npm run model -- "a desk lamp that swings its arm down" --live     # your own open Blender
+```
+
+Set `BLENDER_BIN` if Blender is not in `/Applications` or on your `PATH`.
+
+### Animation the scene can play
+
+A GLB built here carries its own animation. Every Blender **action** becomes a glTF **clip**, and a scene
+runs one with a `play` step:
+
+```json
+{ "do": "play", "target": "windmill", "clip": "RotorSpin", "duration": 2, "repeat": 4 }
+```
+
+`duration` is how long the clip runs in scene seconds — give it the clip's own length for natural speed —
+and `repeat` loops it. The clip is posed from `clipTime` alone, so scrubbing backward in the studio is
+exact, and a clip can run *while* the model travels or turns by giving the later step `"at": "<"`.
+
+The animator is told which clips a file has and can only name one that exists; leaving them unplayed is a
+quality problem worth another turn. A file with no clips is animated the old way, as one rigid piece on the
+three-pivot rig. The turntable preview plays the first clip, so a dead or misnamed one is obvious at once.
+
+Claude Code reaches the same tools through the `cs-motion-blender` MCP server in `.mcp.json`.
+
 ## Edit by hand in the studio
 
 - **Setup / Animate** (`M`). Setup edits where objects start. Objects that appear later show as ghosts so you can still select them. In Animate, a drag or inspector change becomes a keyframe step that ends at the playhead.
@@ -169,7 +234,7 @@ Changes save automatically to `scenes/<name>.json` when the scene is valid. Inva
 
 ## Scene format
 
-A scene lists `objects` (teaching primitives block, locker, frame, text, code, arrow, bracket, pointer, node; modeling parts shape, extrude, lathe, tube, mesh; and group) and a `timeline` of steps (to, by, set, move, swap, appear, disappear, highlight, unhighlight, pulse, shake, flip, open, close, draw, camera, orbit, caption, wait, label).
+A scene lists `objects` (teaching primitives block, locker, frame, text, code, arrow, bracket, pointer, node; modeling parts shape, extrude, lathe, tube, mesh; and group) and a `timeline` of steps (to, by, set, move, swap, appear, disappear, highlight, unhighlight, pulse, shake, flip, open, close, draw, play, camera, orbit, caption, wait, label).
 
 ```json
 {
@@ -205,14 +270,20 @@ Steps run one after another unless `at` says otherwise (`"<"` = with the previou
 | `src/generator/sequence.ts` | Sequence-only prompt and schema; locks the generated model while replacing its animation timeline |
 | `src/generator/review.ts`, `tools/generator-review.ts` | Shared web/CLI draft inspection: timed moment report and optional rendered storyboard |
 | `src/generator/trellis.ts`, `glb.ts` | The mesh API the page talks to, and reading a GLB's bounds and triangle count without decoding it |
-| `src/render/model.ts` | The `model` primitive: loads a GLB, fits it to its `size` box, tints it, and reports when it is ready to capture |
+| `src/render/model.ts` | The `model` primitive: loads a GLB, fits it to its `size` box, tints it, plays its baked clips, and reports when it is ready to capture |
 | `tools/claude-cli.ts`, `tools/vite-claude.ts` | Runs `claude -p` isolated and streams it to the page (`/api/claude/*`) |
 | `tools/codex-cli.ts`, `tools/vite-codex.ts` | Runs `codex exec` isolated with structured output and streams it to the page (`/api/codex/*`) |
 | `scripts/generate.ts` | `npm run generate`: the same pipeline from the terminal, with `--mesh` for a library mesh |
 | `scripts/mesh.ts`, `setup-trellis.sh` | `npm run mesh` (build, import, list) and `npm run trellis:setup` |
 | `tools/` | Scene files on disk, the dev-server API plugins, the headless render service, shared authoring helpers |
 | `tools/trellis.ts`, `mesh-store.ts` | Runs trellis2mlx as one background job at a time; the mesh library in `scenes/models/` |
-| `mcp/` | MCP server and the authoring guide (`guide.md`) |
+| `mcp/` | MCP servers and their authoring guides (`guide.md`, `blender-guide.md`) |
+| `mcp/blender-server.ts` | The Blender MCP tools: reference, reset, script, scene, render, export |
+| `tools/blender.ts`, `tools/blender/bridge.py` | One headless Blender held open, and the script that serves requests inside it |
+| `tools/blender-agent.ts`, `cli-agent.ts` | A prompt built into a model: the tool loop for Ollama, and Claude/Codex holding their own with one MCP server |
+| `tools/blender-job.ts`, `vite-blender.ts` | One build at a time in the dev server, and `/api/blender/*` |
+| `src/generator/BlenderPanel.tsx` | The Build-in-Blender panel and its live tool log |
+| `scripts/model.ts` | `npm run model`: the same build from the terminal |
 | `tools/mcp-agent.ts`, `scripts/author.ts` | `npm run author`: a local model drives the MCP tools (tool loop, history pruning, retries) |
 | `scripts/scene.ts` | CLI; `npm run gen` regenerates the schema and the skill reference |
 | `scenes/` | Scene files: the shared source of truth |

@@ -30,6 +30,11 @@ export interface StageDef {
   floorY: number;
   lighting: 'studio' | 'soft' | 'dramatic';
   aspect: '16:9' | '9:16' | '1:1' | '4:3';
+  /** Multipliers on the chosen preset, so a scene can tune it without needing a preset of its own. */
+  ambient: number;
+  keyLight: number;
+  shadowStrength: number;
+  exposure: number;
 }
 
 export interface CameraDef {

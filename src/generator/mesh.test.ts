@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { compile, validateScene, type SceneDoc } from '../engine/index.ts';
 import { fitSize, glbInfo, isGlb } from './glb.ts';
-import { MESH_SYSTEM_PROMPT, meshAsset, meshPreview, meshQuality, meshSchema, meshTask, placeMesh, type MeshAsset } from './mesh.ts';
+import { MESH_SYSTEM_PROMPT, meshAsset, meshPreview, meshQuality, meshSchema, meshSystemPrompt, meshTask, placeMesh, type MeshAsset } from './mesh.ts';
 import { normalizeScene } from './normalize.ts';
 import type { ChatClient, ChatRequest } from './ollama.ts';
 import { generateScene } from './pipeline.ts';
@@ -58,7 +58,7 @@ test('GLB bounds follow nested node transforms; sizes keep the proportions', () 
 });
 
 test('library files become assets with safe ids that do not clash with the rig', () => {
-  const file = { name: 'stage-x', src: 'models/stage-x.glb', label: 'Stage', size: [2, 1, 1] as [number, number, number], triangles: 1, bytes: 1, created: 0, source: 'import' as const };
+  const file = { name: 'stage-x', src: 'models/stage-x.glb', label: 'Stage', size: [2, 1, 1] as [number, number, number], triangles: 1, bytes: 1, created: 0, clips: [], source: 'import' as const };
   assert.deepEqual(meshAsset(file, 4, 90), { id: 'stage_model', src: 'models/stage-x.glb', label: 'Stage', size: [4, 2, 2], yaw: 90 });
   assert.equal(meshAsset({ ...file, label: '3D printer' }).id, 'm_3d_printer');
   const preview = meshPreview(meshAsset(file));
@@ -173,6 +173,38 @@ test('the mesh task runs through the shared pipeline, repairs timing, and keeps 
   assert.match(first.messages[1].content, /a toy robot.*"robot".*\[1, 2, 0\.5\].*Start from this rig.*Animate it: hops in, looks around, spins/s);
   assert.deepEqual(first.messages[1].images, ['iVBORw0KGgo=']);
   assert.deepEqual(first.format, meshSchema(asset));
+});
+
+test('a model built with its own clips is animated as a model with moving parts, not a rigid lump', () => {
+  const rigged: MeshAsset = { ...asset, clips: [{ name: 'Walk', duration: 1.5 }, { name: 'Wave', duration: 0.8 }] };
+  const prompt = meshSystemPrompt(rigged);
+  assert.ok(!prompt.includes('ONE rigid piece'), 'the rigid-lump rule is dropped for a model that animates itself');
+  assert.match(prompt, /BUILT WITH ITS OWN ANIMATION: "Walk" \(1\.5 s\), "Wave" \(0\.8 s\)/);
+  assert.match(prompt, /"do": "play"/);
+  // A file with no clips keeps the original instructions exactly.
+  assert.equal(meshSystemPrompt(asset), MESH_SYSTEM_PROMPT);
+
+  // Constrained decoding can only ask for a clip the file actually has.
+  const play = meshSchema(rigged).properties.timeline.items.anyOf
+    .find((b: { properties: { do: { const: string } } }) => b.properties.do.const === 'play');
+  assert.deepEqual(play.properties.clip, { enum: ['Walk', 'Wave'] });
+  assert.deepEqual(play.properties.target, { const: 'robot' });
+  assert.ok(!meshSchema(asset).properties.timeline.items.anyOf.some((b: { properties: { do: { const: string } } }) => b.properties.do.const === 'play'));
+
+  // Leaving the clips unplayed is a quality problem worth another turn.
+  const staged = meshPreview({ ...rigged, clips: undefined });
+  assert.match(meshQuality(staged, rigged).join(' '), /carries its own animation.*nothing plays it/);
+  assert.ok(!meshQuality(meshPreview(rigged), rigged).some(p => p.includes('nothing plays it')));
+});
+
+test('the turntable preview runs a clipped model\'s own animation so a dead clip is obvious', () => {
+  const rigged: MeshAsset = { ...asset, clips: [{ name: 'Walk', duration: 1.5 }] };
+  const preview = meshPreview(rigged);
+  assert.equal(validateScene(preview).ok, true, JSON.stringify(validateScene(preview).errors));
+  const play = preview.timeline.find(s => s.do === 'play');
+  assert.equal(play?.clip, 'Walk');
+  assert.equal(play?.at, 0, 'it runs under the turntable rather than after it');
+  assert.ok(!meshPreview(asset).timeline.some(s => s.do === 'play'));
 });
 
 test('changing a mesh scene sends the current scene and keeps the same mesh', () => {

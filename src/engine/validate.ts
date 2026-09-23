@@ -15,7 +15,16 @@ const STAGE_KEYS: Record<string, (v: unknown) => string | null> = {
   floorY: v => typeof v === 'number' && Number.isFinite(v) ? null : 'expected a number',
   lighting: v => ['studio', 'soft', 'dramatic'].includes(v as string) ? null : 'expected "studio", "soft" or "dramatic"',
   aspect: v => typeof v === 'string' && v in ASPECTS ? null : `expected one of ${Object.keys(ASPECTS).map(a => `"${a}"`).join(', ')}`,
+  ambient: v => multiplier(v, 4),
+  keyLight: v => multiplier(v, 4),
+  shadowStrength: v => multiplier(v, 2),
+  exposure: v => multiplier(v, 3),
 };
+
+/** A stage multiplier: 1 leaves the preset alone, 0 removes that contribution entirely. */
+function multiplier(v: unknown, max: number) {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= max ? null : `expected a number between 0 and ${max}`;
+}
 
 function distance(a: string, b: string) {
   const dp = Array.from({ length: b.length + 1 }, (_, i) => i);

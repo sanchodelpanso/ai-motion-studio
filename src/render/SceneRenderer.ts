@@ -162,15 +162,18 @@ export class SceneRenderer {
     this.scene.background = bg;
     this.scene.fog = new THREE.Fog(bg, 40, 110);
     const light = LIGHTING[stage.lighting] ?? LIGHTING.studio;
-    this.scene.environmentIntensity = light.env;
-    this.hemi.intensity = light.hemi;
-    this.key.intensity = light.key;
+    // The preset is the starting point; the stage multipliers tune it. Lifting ambient and dropping the key
+    // flattens the scene into the evenly lit look a low-poly interior wants.
+    const ambient = stage.ambient ?? 1, keyLight = stage.keyLight ?? 1;
+    this.scene.environmentIntensity = light.env * ambient;
+    this.hemi.intensity = light.hemi * ambient;
+    this.key.intensity = light.key * keyLight;
     this.keyDirection.fromArray(light.keyPos as unknown as number[]).normalize();
-    this.fill.intensity = light.fill;
-    this.renderer.toneMappingExposure = light.exposure;
+    this.fill.intensity = light.fill * ambient;
+    this.renderer.toneMappingExposure = light.exposure * (stage.exposure ?? 1);
     this.floor.visible = stage.floor;
     this.floor.position.y = stage.floorY;
-    (this.floor.material as THREE.ShadowMaterial).opacity = light.shadow;
+    (this.floor.material as THREE.ShadowMaterial).opacity = Math.min(1, light.shadow * (stage.shadowStrength ?? 1));
   }
 
   /** Create, reuse or remove primitives to match the compiled scene. */

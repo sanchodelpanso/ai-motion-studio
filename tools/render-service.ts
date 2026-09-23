@@ -74,7 +74,28 @@ export async function renderFrames(doc: SceneDoc, times: number[], opts: { width
 
 export async function renderStoryboard(doc: SceneDoc, opts: { times?: number[]; count?: number; columns?: number; cellWidth?: number } = {}) {
   const result = await withPage(p => p.evaluate(([d, o]) => window.__studio.renderStoryboard(d, o), [doc, opts] as const));
-  return { times: result.times, duration: result.duration, ...split(result.image) };
+  return { times: result.times, duration: result.duration, exposure: result.exposure, ...split(result.image) };
+}
+
+/**
+ * Rasterize standalone SVG markup, reusing the render browser. The orthographic sheet is generated as SVG
+ * because that form is also readable as text; a model that can see is better served by the picture.
+ */
+export async function renderSvg(svg: string, size: number): Promise<RenderedImage> {
+  await ensureStudio();
+  const { chromium } = await import('playwright');
+  browser ??= await chromium.launch({
+    executablePath: process.env.CHROME_PATH || (existsSync(MAC_CHROME) ? MAC_CHROME : undefined),
+    args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+  });
+  const page = await browser.newPage({ viewport: { width: size, height: size } });
+  try {
+    await page.setContent(`<body style="margin:0;background:#fff">${svg}</body>`, { waitUntil: 'load' });
+    const shot = await page.screenshot({ type: 'png' });
+    return { mimeType: 'image/png', data: shot.toString('base64') };
+  } finally {
+    await page.close().catch(() => undefined);
+  }
 }
 
 export async function saveImage(name: string, file: string, image: { data: string }) {

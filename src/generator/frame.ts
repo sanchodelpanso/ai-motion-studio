@@ -1,44 +1,74 @@
 import * as THREE from 'three';
 import { VERBS, compile, round, sample, sampleBase, stepDuration, type FrameState, type SceneDoc, type Step, type Vec3 } from '../engine/index.ts';
+import { partsInFrame, probeScene, type Part } from './parts.ts';
 
-const SOLID = new Set(['shape', 'block', 'node', 'locker', 'pointer', 'model']);
 const deg = THREE.MathUtils.degToRad;
+/** Moments sampled along a timeline when measuring how far a scene moves. */
+const SAMPLES = 16;
+/** How much wider than the model at rest the frame may grow to keep its motion in view. */
+export const MOTION_HEADROOM = 1.35;
+/** Breathing room around the subject once it is fitted. */
+const SUBJECT_PAD = 1.06;
 
 /**
  * World-space bounds of every visible solid in one frame, with large flat props (a road, a floor, a
  * backdrop) kept apart: they only count when the scene has nothing else, so they cannot shrink the
  * model to a speck.
  */
-function frameBounds(frame: FrameState, parents: Record<string, string | undefined>, types: Record<string, string>) {
-  const cache = new Map<string, THREE.Matrix4>();
-  const world = (id: string): THREE.Matrix4 => {
-    const hit = cache.get(id);
-    if (hit) return hit;
-    const p = frame.objects[id];
-    const local = new THREE.Matrix4().compose(
-      new THREE.Vector3(...(p.position as Vec3)),
-      new THREE.Quaternion().setFromEuler(new THREE.Euler(...((p.rotation as Vec3).map(deg) as Vec3))),
-      new THREE.Vector3(...(p.scale as Vec3)),
-    );
-    const parent = parents[id];
-    const m = parent && frame.objects[parent] ? world(parent).clone().multiply(local) : local;
-    cache.set(id, m);
-    return m;
-  };
-  const shown = (id: string): boolean => {
-    const p = frame.objects[id];
-    return !!p && (p.visible as boolean) && (p.opacity as number) > 0.05 && (!parents[id] || shown(parents[id]!));
-  };
+function frameBounds(frame: FrameState, c: Parameters<typeof partsInFrame>[0], opts: { atRest?: boolean } = {}) {
   const box = new THREE.Box3(), flat = new THREE.Box3();
-  for (const id of Object.keys(frame.objects)) {
-    if (!SOLID.has(types[id]) || !shown(id)) continue;
-    const size = (frame.objects[id].size as number[] | undefined) ?? [1, 1, 1];
-    const depth = frame.objects[id].shape === 'plane' ? 0 : size[2] ?? 1;
-    const part = new THREE.Box3(new THREE.Vector3(-size[0] / 2, -size[1] / 2, -depth / 2), new THREE.Vector3(size[0] / 2, size[1] / 2, depth / 2)).applyMatrix4(world(id));
-    const extent = part.getSize(new THREE.Vector3()).toArray().sort((a, b) => a - b);
-    (extent[2] > 2 && extent[0] < extent[2] * 0.03 ? flat : box).union(part);
+  const parts: Part[] = [];
+  for (const part of partsInFrame(c, frame, opts)) {
+    (part.flat ? flat : box).union(part.box);
+    if (!part.flat) parts.push(part);
   }
-  return { box, flat };
+  return { box, flat, parts };
+}
+
+/** One visible solid in world space. */
+export type PartBox = Part;
+
+export interface SceneExtent {
+  /** Every solid at rest, in world space. */
+  parts: Part[];
+  /** Their union at rest. */
+  bounds: THREE.Box3;
+  /** How far the animation carries the model, as a multiple of its own radius. 1 means it stays put. */
+  spread: number;
+}
+
+/**
+ * The model at rest and how far it wanders: what the staging checks judge. Orbit and camera steps are
+ * dropped so only the model's own geometry counts.
+ */
+export function sceneExtent(doc: SceneDoc): SceneExtent {
+  const probe = probeScene(doc);
+  const rest = frameBounds(sampleBase(probe), probe, { atRest: true });
+  const bounds = rest.box.isEmpty() ? rest.flat : rest.box;
+  if (bounds.isEmpty()) return { parts: rest.parts, bounds, spread: 1 };
+  const moved = bounds.clone();
+  for (let i = 0; i <= SAMPLES; i++) {
+    const f = frameBounds(sample(probe, (probe.contentEnd * i) / SAMPLES), probe);
+    moved.union(f.box.isEmpty() ? f.flat : f.box);
+  }
+  const radius = bounds.getBoundingSphere(new THREE.Sphere()).radius;
+  const reach = moved.getBoundingSphere(new THREE.Sphere()).radius;
+  return { parts: rest.parts, bounds, spread: radius > 0 ? reach / radius : 1 };
+}
+
+/**
+ * The first moment solid geometry is actually on screen. Most scenes reveal with `appear`, but some fade
+ * parts in by animating opacity instead, and a storyboard that opens before either has happened spends a
+ * frame on an empty stage. Text and captions do not count: an empty set with a title over it is still empty.
+ */
+export function firstVisibleTime(doc: SceneDoc, samples = 24): number {
+  const probe = probeScene(doc);
+  if (!(probe.contentEnd > 0)) return 0;
+  for (let i = 0; i <= samples; i++) {
+    const t = (probe.contentEnd * i) / samples;
+    if (!frameBounds(sample(probe, t), probe).box.isEmpty()) return +t.toFixed(2);
+  }
+  return 0;
 }
 
 /** The model's main group: the top-level group holding the most parts (props such as a road sit outside it). */
@@ -73,11 +103,11 @@ export function frameScene(doc: SceneDoc, { fov = 34, direction = [0.62, 0.48, 1
     return frameScene({ ...doc, timeline }, { fov, direction });
   }
   const probe = compile({ ...doc, camera: undefined, timeline: doc.timeline.filter((s, i) => s.do !== 'orbit' && s.do !== 'camera' && !travel.has(i)) });
-  const start = frameBounds(sampleBase(probe), probe.parents, probe.types);
+  const start = frameBounds(sampleBase(probe), probe, { atRest: true });
   const solid = start.box.clone(), flat = start.flat.clone();
-  const steps = 16;
+  const steps = SAMPLES;
   for (let i = 0; i <= steps; i++) {
-    const f = frameBounds(sample(probe, (probe.contentEnd * i) / steps), probe.parents, probe.types);
+    const f = frameBounds(sample(probe, (probe.contentEnd * i) / steps), probe);
     solid.union(f.box);
     flat.union(f.flat);
   }
@@ -104,15 +134,24 @@ export function frameScene(doc: SceneDoc, { fov = 34, direction = [0.62, 0.48, 1
     bounds.union(model.clone().translate(lo.multiplyScalar(lag))).union(model.clone().translate(hi.multiplyScalar(lag)));
   }
 
+  // The frame is sized for the model at rest, not for every place it visits. Fitting the union of the whole
+  // animation pushed the camera back until anything that travelled or hopped was a speck on screen, and made
+  // "give it bigger motion" self-defeating: more travel, wider frame, smaller subject. Motion may widen the
+  // frame by a third; past that the model keeps its size and the excursion is allowed to leave the frame.
   const sphere = bounds.getBoundingSphere(new THREE.Sphere());
-  const radius = Math.max(0.5, sphere.radius);
-  const distance = (radius / Math.sin(deg(fov) / 2)) * 1.02;
+  const restBox = start.box.isEmpty() ? start.flat : start.box;
+  const rest = restBox.isEmpty() ? sphere.clone() : restBox.getBoundingSphere(new THREE.Sphere());
+  const capped = rest.radius > 0 && rest.radius * MOTION_HEADROOM < sphere.radius;
+  const radius = Math.max(0.5, (capped ? rest.radius * MOTION_HEADROOM : sphere.radius) * SUBJECT_PAD);
+  // A capped frame leans toward the resting pose, but not all the way: the excursion keeps a foot in shot.
+  const center = capped ? rest.center.clone().lerp(sphere.center, 0.3) : sphere.center;
+  const distance = radius / Math.sin(deg(fov) / 2);
   const dir = new THREE.Vector3(...direction).normalize();
-  const eye = sphere.center.clone().addScaledVector(dir, distance);
+  const eye = center.clone().addScaledVector(dir, distance);
   const floorY = resting.isEmpty() ? bounds.min.y : Math.min(resting.min.y, bounds.min.y);
   const framed: SceneDoc = {
     ...doc,
-    camera: { position: eye.toArray().map(v => round(v, 2)) as Vec3, lookAt: sphere.center.toArray().map(v => round(v, 2)) as Vec3, fov },
+    camera: { position: eye.toArray().map(v => round(v, 2)) as Vec3, lookAt: center.toArray().map(v => round(v, 2)) as Vec3, fov },
     stage: { ...doc.stage, floor: true, floorY: round(floorY - 0.002, 3) },
   };
   return travel.size ? followTravel(framed, [...travel], follow) : framed;

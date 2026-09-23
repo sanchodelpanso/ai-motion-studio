@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { compile, round, sample, validateScene } from '../engine/index.ts';
 import { frameScene } from './frame.ts';
 import { normalizeScene, toColor } from './normalize.ts';
-import type { ChatClient, ChatRequest } from './ollama.ts';
+import { OllamaClient, type ChatClient, type ChatRequest } from './ollama.ts';
 import { parsePartial, parseReply } from './partial.ts';
 import { generateScene, salvage } from './pipeline.ts';
 import { GENERATION_SCHEMA } from './prompt.ts';
@@ -172,4 +172,71 @@ test('the pipeline gives every engine a storyboard review turn and keeps its rev
   assert.match(seen[1].messages.at(-1)!.content, /weak end pose/);
   assert.deepEqual(seen[1].messages.at(-1)!.images, ['abc']);
   assert.equal(result.doc?.title, 'Reviewed draft');
+});
+
+/** A stubbed /api/chat that streams Ollama's NDJSON, one object per line. */
+function streamingOllama(chunks: object[]) {
+  return async (url: string) => {
+    if (!String(url).endsWith('/api/chat')) throw new Error(`unexpected ${url}`);
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        for (const c of chunks) controller.enqueue(new TextEncoder().encode(`${JSON.stringify(c)}\n`));
+        controller.close();
+      },
+    });
+    return new Response(body, { status: 200 });
+  };
+}
+
+test('a model that answers inside its thinking block is reported, not lost', async () => {
+  const reply = '{"title": "Top", "objects": [{"id": "a", "type": "shape"}], "timeline": []}';
+  const original = globalThis.fetch;
+  globalThis.fetch = streamingOllama([
+    ...[...reply.matchAll(/.{1,20}/g)].map(m => ({ message: { role: 'assistant', thinking: m[0] }, done: false })),
+    { message: { role: 'assistant', content: '' }, done: true, eval_count: 40, eval_duration: 1e9 },
+  ]) as typeof globalThis.fetch;
+  try {
+    const statuses: string[] = [];
+    let reasoning = '', tokens = 0;
+    const result = await new OllamaClient('http://stub').chat({
+      model: 'fake', messages: [{ role: 'user', content: 'a top' }],
+      onStatus: s => statuses.push(s),
+      onThinking: (_, text) => { reasoning = text; },
+      onToken: () => { tokens++; },
+    });
+    assert.deepEqual(statuses, ['thinking'], 'the caller is told the model is reasoning');
+    assert.equal(reasoning, reply, 'reasoning streams to the caller');
+    assert.equal(tokens, 0, 'nothing reached content');
+    assert.equal(result.thinking, reply);
+    assert.equal(result.content, reply, 'the answer stuck in the thinking block is still used');
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test('reasoning drives progress and the live preview while content is still empty', async () => {
+  const reply = JSON.stringify({
+    title: 'Stack',
+    objects: ['a', 'b', 'c'].map((id, i) => ({ id, type: 'shape', shape: 'box', size: [1, 1, 1], position: [0, 0.5 + i, 0], color: '#e8603c' })),
+    timeline: [{ do: 'appear', target: ['a', 'b', 'c'] }, { do: 'by', target: 'c', props: { rotation: [0, 360, 0] }, duration: 3, repeat: 3 }],
+  });
+  const client: ChatClient = {
+    async chat(req) {
+      // Everything arrives as reasoning; content stays empty, as qwen3-vl does under a JSON schema.
+      for (let i = 0; i < reply.length; i += 30) {
+        req.onThinking?.(reply.slice(i, i + 30), reply.slice(0, i + 30));
+        await new Promise(r => setTimeout(r, 40));
+      }
+      req.onStatus?.('thinking');
+      return { content: reply, thinking: reply, evalCount: 10, evalSeconds: 0.1, loadSeconds: 0, totalSeconds: 0.1 };
+    },
+  };
+  let reasoned = 0, partials = 0;
+  const result = await generateScene({
+    client, model: 'fake', prompt: 'a stack of boxes', repairs: 0,
+    onProgress: p => { if (p.type === 'reasoning') reasoned = p.count; if (p.type === 'partial') partials++; },
+  });
+  assert.ok(reasoned > 4, `reasoning is counted for the caller: ${reasoned}`);
+  assert.ok(partials > 0, 'the scene previews from the reasoning while content is empty');
+  assert.equal(result.doc?.objects.length, 3);
 });

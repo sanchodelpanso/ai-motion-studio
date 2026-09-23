@@ -305,6 +305,7 @@ Built-in solid: the cheapest part to build a model from. Put several under a gro
 | `flatShading` | boolean | false | Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. *(switches instantly)* |
 | `doubleSided` | boolean | false | Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. *(switches instantly)* |
 | `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
+| `skin` | ["id", …] | [] | Bones that bend this part, e.g. ["spine", "neck"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position. *(switches instantly)* |
 
 ### `extrude`
 
@@ -312,8 +313,8 @@ A flat outline you write yourself, given thickness: stars, arrows, signs, plates
 
 | prop | kind | default | notes |
 |---|---|---|---|
-| `points` | [[x, y], …] | [[-0.8,-0.6],[0.8,-0.6],[0.8,0.6],[-0.8,0.6]] | The outline in the local XY plane: 3-128 [x, y] points in order around the shape (either direction). It closes itself, so do not repeat the first point. *(switches instantly)* |
-| `holes` | [[[x, y], …], …] | [] | Cut-outs through the part: up to 16 outlines of 3-128 [x, y] points, each one fully inside `points`. *(switches instantly)* |
+| `points` | [[x, y], …] | [[-0.8,-0.6],[0.8,-0.6],[0.8,0.6],[-0.8,0.6]] | The outline in the local XY plane: 3-128 [x, y] points in order around the shape (either direction). It closes itself, so do not repeat the first point. |
+| `holes` | [[[x, y], …], …] | [] | Cut-outs through the part: up to 16 outlines of 3-128 [x, y] points, each one fully inside `points`. |
 | `depth` | number | 0.35 | Total thickness along local z, centered on z = 0, so the faces sit at ±depth/2. |
 | `bevel` | number | 0.04 | Rounds the edges by this much, inset so the part still measures exactly `points` × `depth`. 0 = sharp. Keep it under half the thinnest part of the outline. |
 | `bevelSegments` | number | 2 | Bevel subdivisions, 1-8. *(switches instantly)* |
@@ -326,6 +327,7 @@ A flat outline you write yourself, given thickness: stars, arrows, signs, plates
 | `flatShading` | boolean | false | Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. *(switches instantly)* |
 | `doubleSided` | boolean | false | Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. *(switches instantly)* |
 | `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
+| `skin` | ["id", …] | [] | Bones that bend this part, e.g. ["spine", "neck"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position. *(switches instantly)* |
 
 ### `lathe`
 
@@ -333,7 +335,7 @@ A [radius, y] profile spun around the y axis: bottles, bowls, cups, wheels, tyre
 
 | prop | kind | default | notes |
 |---|---|---|---|
-| `profile` | [[x, y], …] | [[0,-1],[0.55,-0.9],[0.7,0],[0.45,0.9],[0,1]] | The silhouette of one half, bottom to top: 2-128 [radius, y] points with radius ≥ 0. Start and end at radius 0 to close the solid; an end with radius > 0 leaves an opening, like a cup rim. *(switches instantly)* |
+| `profile` | [[x, y], …] | [[0,-1],[0.55,-0.9],[0.7,0],[0.45,0.9],[0,1]] | The silhouette of one half, bottom to top: 2-128 [radius, y] points with radius ≥ 0. Start and end at radius 0 to close the solid; an end with radius > 0 leaves an opening, like a cup rim. |
 | `segments` | number | 48 | Sides around the axis, 3-128. A low count is faceted on purpose, e.g. 6 for a nut. *(switches instantly)* |
 | `sweep` | number | 360 | Degrees to spin, starting at +z and turning toward +x. Less than 360 leaves a cut-away. *(switches instantly)* |
 | `smooth` | boolean | false | Run a smooth curve through the profile points instead of straight segments: 5-8 points then make a vase or a bottle. *(switches instantly)* |
@@ -345,6 +347,7 @@ A [radius, y] profile spun around the y axis: bottles, bowls, cups, wheels, tyre
 | `flatShading` | boolean | false | Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. *(switches instantly)* |
 | `doubleSided` | boolean | false | Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. *(switches instantly)* |
 | `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
+| `skin` | ["id", …] | [] | Bones that bend this part, e.g. ["spine", "neck"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position. *(switches instantly)* |
 
 ### `tube`
 
@@ -352,7 +355,7 @@ A round tube swept smoothly through your points: cables, pipes, rails, handles, 
 
 | prop | kind | default | notes |
 |---|---|---|---|
-| `path` | [[x, y, z], …] | [[-1,0,0],[0,0.8,0],[1,0,0]] | 2-128 local [x, y, z] points. The tube curves through all of them, so 3-5 points draw a bend. *(switches instantly)* |
+| `path` | [[x, y, z], …] | [[-1,0,0],[0,0.8,0],[1,0,0]] | 2-128 local [x, y, z] points. The tube curves through all of them, so 3-5 points draw a bend. |
 | `radius` | number | 0.1 | Tube radius, the same along the whole path. |
 | `segments` | number | 64 | Subdivisions along the path, 2-256. *(switches instantly)* |
 | `radialSegments` | number | 12 | Sides around the tube, 3-64. *(switches instantly)* |
@@ -365,6 +368,7 @@ A round tube swept smoothly through your points: cables, pipes, rails, handles, 
 | `flatShading` | boolean | false | Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. *(switches instantly)* |
 | `doubleSided` | boolean | false | Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. *(switches instantly)* |
 | `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
+| `skin` | ["id", …] | [] | Bones that bend this part, e.g. ["spine", "neck"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position. *(switches instantly)* |
 
 ### `mesh`
 
@@ -372,7 +376,7 @@ Corner points and faces written out by hand, for a form no other type can make: 
 
 | prop | kind | default | notes |
 |---|---|---|---|
-| `vertices` | [[x, y, z], …] | [[0,0.75,0],[-0.65,-0.5,0.55],[0.65,-0.5,0.55],[0,-0.5,-0.65]] | 3-512 local [x, y, z] corner points, in the order the faces refer to them. *(switches instantly)* |
+| `vertices` | [[x, y, z], …] | [[0,0.75,0],[-0.65,-0.5,0.55],[0.65,-0.5,0.55],[0,-0.5,-0.65]] | 3-512 local [x, y, z] corner points, in the order the faces refer to them. |
 | `faces` | [[a, b, c], …] | [[0,1,2],[0,2,3],[0,3,1],[1,3,2]] | 1-1024 faces, each 3-32 zero-based vertex indices listed around one flat, convex face: triangles, quads or larger polygons. Winding is repaired automatically, so a face is never inside out. *(switches instantly)* |
 | `color` | color | "#8a93a3" | Surface color. |
 | `roughness` | number | 0.6 | Surface roughness 0-1. |
@@ -381,16 +385,41 @@ Corner points and faces written out by hand, for a form no other type can make: 
 | `flatShading` | boolean | true | Shade every triangle flat (faceted, low-poly). Off = smooth, with edges sharper than 40° kept crisp. *(switches instantly)* |
 | `doubleSided` | boolean | false | Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. *(switches instantly)* |
 | `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
+| `skin` | ["id", …] | [] | Bones that bend this part, e.g. ["spine", "neck"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position. *(switches instantly)* |
+
+### `bone`
+
+One joint of a skeleton, drawn as nothing. Chain bones with `parent` (hip → spine → neck), name them in a part's `skin`, then rotate a bone in the timeline to bend every part skinned to it: tentacles, tails, limbs, ropes, plants, anything that bends instead of hinging.
+
+| prop | kind | default | notes |
+|---|---|---|---|
+| `length` | number | 0 | How far a bone with no bone parented to it reaches along its own +y, which decides how much of the part its tip drives. 0 = as far as the bone feeding it. |
+
+### `light`
+
+A light placed in the scene, on top of the stage lighting: a lamp, a window, a screen, or a spot on the part being explained. It shines along its own -y, so rotate it (or the group holding it) to aim it, and animate `intensity` or `color` to switch it on, dim it, warm it or make it blink. Lights are invisible themselves - pair one with a shape that has `glow` if the source should be seen.
+
+| prop | kind | default | notes |
+|---|---|---|---|
+| `kind` | "point" \| "spot" \| "directional" | "point" | point = a bulb, throwing light every way from its position. spot = a cone aimed along its own -y. directional = parallel rays from far off, like the sun: only its rotation matters, not where it sits. *(switches instantly)* |
+| `color` | color | "#ffffff" | Light color. Warm (#ffd9a8) reads as a lamp or a fire, cool (#cfe4ff) as daylight or a screen. |
+| `intensity` | number | 12 | Brightness. A point or spot falls off with the square of the distance, so it wants 8-60 for a lamp a few units away; a directional light does not fall off and wants 0.5-4. |
+| `distance` | number | 0 | point and spot: how far the light carries before it fades out entirely. 0 = no limit. |
+| `angle` | number | 40 | spot: half-angle of the cone, in degrees. |
+| `penumbra` | number | 0.5 | spot: how feathered the edge of the cone is, 0 = a hard rim, 1 = all falloff. |
+| `castShadow` | boolean | false | Let this light cast shadows. Each light that does costs another shadow pass, so give it to the one light that shapes the scene and leave the rest to fill. *(switches instantly)* |
 
 ### `model`
 
-A textured 3D model from a GLB file inside scenes/, such as a mesh TRELLIS.2 built from a picture (list_meshes shows the files). It is one rigid piece: animate it as a whole, and put it in a group to turn it around another pivot.
+A textured 3D model from a GLB file inside scenes/ (list_meshes shows the files, with the clips each one carries). A mesh TRELLIS.2 built from a picture is one rigid piece: animate it as a whole, in a group that turns it around another pivot. A model built in Blender can also carry baked clips of its own, which `play` runs.
 
 | prop | kind | default | notes |
 |---|---|---|---|
 | `src` | string | "" | GLB file inside scenes/, e.g. "models/robot.glb". *(switches instantly)* |
 | `size` | vec3 | [1,1,1] | Bounding size [x, y, z] the model is fitted to, centered on position. Keep the file's proportions to avoid stretching it. |
 | `color` | color | "#ffffff" | Tint multiplied into the model's own colors; white keeps them. |
+| `clip` | string | "" | Name of a baked animation inside the GLB (a rigged walk, a lid opening, gears turning). Empty = the model holds its rest pose. `play` sets this and runs it. *(switches instantly)* |
+| `clipTime` | number | 0 | How far into `clip` the model is posed, in the clip's own seconds. The pose is read from time alone, so animating this scrubs the clip; past its end it loops. |
 | `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
 
 ### `group`
@@ -573,6 +602,16 @@ Default duration 2.5s, ease linear, no target.
 | `text` | string | required | Caption text. |
 | `style` | "caption" \| "title" | "caption" | caption = subtitle bar, title = large heading. |
 | `position` | "bottom" \| "top" \| "center" | "bottom" | Screen placement. |
+
+#### `play` — Run a model's own baked animation (a clip inside its GLB). `duration` is how long it runs in scene seconds, so give the clip's own length for natural speed, and `repeat` to loop it. Only a `model` has clips; everything else is animated with `to`, `by` and `move`.
+
+Default duration 2s, ease linear, target: required.
+
+| param | kind | default | notes |
+|---|---|---|---|
+| `clip` | string |  | Clip name as the file spells it. Left out, the model's first clip runs. |
+| `from` | number | 0 | Second of the clip to start at. |
+| `speed` | number | 1 | How much clip time passes per scene second: 2 runs it at double speed, 0.5 in slow motion, -1 backwards. |
 
 #### `wait` — Hold for `duration` seconds before the next sequential step.
 

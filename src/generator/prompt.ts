@@ -6,9 +6,12 @@ export const GEN_VERBS = ['appear', 'disappear', 'to', 'by', 'move', 'pulse', 's
 
 const vec3 = { type: 'array', items: { type: 'number' }, minItems: 3, maxItems: 3 };
 const vec2 = { type: 'array', items: { type: 'number' }, minItems: 2, maxItems: 2 };
-const path2 = { type: 'array', items: vec2, minItems: 2, maxItems: 32 };
-const outline2 = { type: 'array', items: vec2, minItems: 3, maxItems: 32 };
-const path3 = { type: 'array', items: vec3, minItems: 2, maxItems: 48 };
+// These match the engine's own limits in registry.ts. They used to be a quarter to an eighth of them,
+// so the renderer could draw detail the model was never allowed to write.
+const path2 = { type: 'array', items: vec2, minItems: 2, maxItems: 128 };
+const outline2 = { type: 'array', items: vec2, minItems: 3, maxItems: 128 };
+const path3 = { type: 'array', items: vec3, minItems: 2, maxItems: 128 };
+const vertices = { type: 'array', items: vec3, minItems: 3, maxItems: 512 };
 const scale = { anyOf: [{ type: 'number' }, vec3] };
 const target = { anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' }, minItems: 1 }] };
 const at = { anyOf: [{ type: 'number' }, { type: 'string' }] };
@@ -16,7 +19,7 @@ const props = {
   type: 'object',
   properties: {
     position: vec3, rotation: vec3, scale, color: { type: 'string' }, opacity: { type: 'number' },
-    points: outline2, profile: path2, path: path3, vertices: { type: 'array', items: vec3, minItems: 3, maxItems: 64 },
+    points: outline2, profile: path2, path: path3, vertices,
   },
 };
 const step = (verb: string, required: Record<string, unknown>, optional: Record<string, unknown> = {}) => ({
@@ -55,7 +58,7 @@ export const GENERATION_SCHEMA = {
             type: 'object', required: ['id', 'type', 'parent', 'points', 'depth', 'position', 'color'],
             properties: {
               id: { type: 'string' }, type: { const: 'extrude' }, parent: { type: 'string' }, points: outline2,
-              holes: { type: 'array', items: outline2, maxItems: 8 }, depth: { type: 'number' }, bevel: { type: 'number' }, bevelSegments: { type: 'integer' }, smooth: { type: 'boolean' }, curveSegments: { type: 'integer' },
+              holes: { type: 'array', items: outline2, maxItems: 16 }, depth: { type: 'number' }, bevel: { type: 'number' }, bevelSegments: { type: 'integer' }, smooth: { type: 'boolean' }, curveSegments: { type: 'integer' },
               position: vec3, rotation: vec3, scale, color: { type: 'string' }, roughness: { type: 'number' }, metalness: { type: 'number' }, flatShading: { type: 'boolean' }, doubleSided: { type: 'boolean' }, glow: { type: 'number' }, skin: { type: 'array', items: { type: 'string' } },
             },
           },
@@ -79,14 +82,22 @@ export const GENERATION_SCHEMA = {
             type: 'object', required: ['id', 'type', 'parent', 'vertices', 'faces', 'position', 'color'],
             properties: {
               id: { type: 'string' }, type: { const: 'mesh' }, parent: { type: 'string' },
-              vertices: { type: 'array', items: vec3, minItems: 3, maxItems: 64 },
-              faces: { type: 'array', items: { type: 'array', items: { type: 'integer' }, minItems: 3, maxItems: 16 }, minItems: 1, maxItems: 128 },
+              vertices,
+              faces: { type: 'array', items: { type: 'array', items: { type: 'integer' }, minItems: 3, maxItems: 32 }, minItems: 1, maxItems: 1024 },
               position: vec3, rotation: vec3, scale, color: { type: 'string' }, roughness: { type: 'number' }, metalness: { type: 'number' }, flatShading: { type: 'boolean' }, doubleSided: { type: 'boolean' }, glow: { type: 'number' }, skin: { type: 'array', items: { type: 'string' } },
             },
           },
           {
             type: 'object', required: ['id', 'type', 'parent', 'position'],
             properties: { id: { type: 'string' }, type: { const: 'bone' }, parent: { type: 'string' }, position: vec3, rotation: vec3, scale, length: { type: 'number' } },
+          },
+          {
+            type: 'object', required: ['id', 'type', 'parent', 'kind', 'position', 'color', 'intensity'],
+            properties: {
+              id: { type: 'string' }, type: { const: 'light' }, parent: { type: 'string' }, kind: { enum: ['point', 'spot', 'directional'] },
+              position: vec3, rotation: vec3, color: { type: 'string' }, intensity: { type: 'number' },
+              distance: { type: 'number' }, angle: { type: 'number' }, penumbra: { type: 'number' }, castShadow: { type: 'boolean' },
+            },
           },
         ],
       },
@@ -111,25 +122,44 @@ export const GENERATION_SCHEMA = {
   },
 };
 
-const EXAMPLE = {
-  title: 'Windmill',
+// One tyre and one rim, shared by the four wheels of the example below.
+const TYRE = [[0, -0.17], [0.32, -0.17], [0.48, -0.13], [0.52, -0.05], [0.52, 0.05], [0.48, 0.13], [0.36, 0.17], [0.3, 0.13], [0, 0.13]];
+const RIM = [[0, 0.08], [0.28, 0.08], [0.32, 0.14], [0.32, 0.16], [0, 0.16]];
+const wheel = (id: string, x: number, z: number) => [
+  { id, type: 'group', parent: 'jeep', position: [x, 0.52, z] },
+  { id: `tyre_${id}`, type: 'lathe', parent: id, profile: TYRE, rotation: [z > 0 ? 90 : -90, 0, 0], position: [0, 0, 0], color: '#23272e', roughness: 0.85 },
+  { id: `rim_${id}`, type: 'lathe', parent: id, profile: RIM, rotation: [z > 0 ? 90 : -90, 0, 0], position: [0, 0, 0], color: '#98a1ae', metalness: 0.55 },
+];
+
+/**
+ * The worked example. It is deliberately not built from boxes: the body is one extruded silhouette
+ * whose outline carries the hood, cowl, beltline and both wheel arches, the tyres and lamps are lathed,
+ * and the bumper is a swept tube. A model copies the example far more readily than it follows prose,
+ * and an all-`shape` example is what taught every generated model to be a stack of blocks.
+ */
+export const EXAMPLE = {
+  title: 'Jeep',
   objects: [
-    { id: 'windmill', type: 'group', parent: '', position: [0, 0, 0] },
-    { id: 'base', type: 'shape', parent: 'windmill', shape: 'cylinder', size: [1.8, 0.3, 1.8], position: [0, 0.15, 0], color: '#8a7f72' },
-    { id: 'tower', type: 'shape', parent: 'windmill', shape: 'cylinder', size: [1, 4, 1], position: [0, 2.3, 0], color: '#e8dcc8', roughness: 0.8 },
-    { id: 'roof', type: 'shape', parent: 'windmill', shape: 'cone', size: [1.3, 0.9, 1.3], position: [0, 4.75, 0], color: '#b5533c' },
-    { id: 'rotor', type: 'group', parent: 'windmill', position: [0, 4, 0.6] },
-    { id: 'hub', type: 'shape', parent: 'rotor', shape: 'cylinder', size: [0.35, 0.3, 0.35], rotation: [90, 0, 0], color: '#3a3f47', metalness: 0.5 },
-    { id: 'blade_up', type: 'shape', parent: 'rotor', shape: 'box', size: [0.35, 2, 0.06], position: [0, 1.1, 0], color: '#f2efe8' },
-    { id: 'blade_right', type: 'shape', parent: 'rotor', shape: 'box', size: [0.35, 2, 0.06], position: [1.1, 0, 0], rotation: [0, 0, 90], color: '#f2efe8' },
-    { id: 'blade_down', type: 'shape', parent: 'rotor', shape: 'box', size: [0.35, 2, 0.06], position: [0, -1.1, 0], color: '#f2efe8' },
-    { id: 'blade_left', type: 'shape', parent: 'rotor', shape: 'box', size: [0.35, 2, 0.06], position: [-1.1, 0, 0], rotation: [0, 0, 90], color: '#f2efe8' },
+    { id: 'jeep', type: 'group', parent: '', position: [0, 0, 0] },
+    {
+      id: 'body', type: 'extrude', parent: 'jeep', depth: 1.72, bevel: 0.07, position: [0, 0, 0], color: '#c62f2a', roughness: 0.5,
+      points: [[-2, 0.42], [-1.84, 0.42], [-1.78, 0.84], [-1.5, 1.04], [-1.18, 1.08], [-0.86, 1.04], [-0.58, 0.84], [-0.52, 0.42], [0.52, 0.42], [0.58, 0.84], [0.86, 1.04], [1.2, 1.08], [1.54, 1.04], [1.82, 0.84], [1.88, 0.42], [2.06, 0.44], [2.18, 0.64], [2.18, 1.34], [0.7, 1.38], [0.62, 1.72], [-1.52, 1.74], [-2, 1.54]],
+    },
+    { id: 'roof', type: 'shape', parent: 'jeep', shape: 'roundedBox', size: [2.16, 0.14, 1.78], position: [-0.48, 2.12, 0], color: '#ece6d6' },
+    { id: 'windscreen', type: 'shape', parent: 'jeep', shape: 'roundedBox', size: [0.07, 0.5, 1.58], position: [0.52, 1.89, 0], rotation: [0, 0, -29], color: '#a9d4e8' },
+    { id: 'window_left', type: 'shape', parent: 'jeep', shape: 'roundedBox', size: [1.86, 0.4, 0.06], position: [-0.56, 1.88, 0.86], color: '#a9d4e8' },
+    { id: 'window_right', type: 'shape', parent: 'jeep', shape: 'roundedBox', size: [1.86, 0.4, 0.06], position: [-0.56, 1.88, -0.86], color: '#a9d4e8' },
+    { id: 'grille', type: 'shape', parent: 'jeep', shape: 'roundedBox', size: [0.1, 0.44, 0.74], position: [2.2, 1, 0], color: '#1d2128' },
+    { id: 'light_left', type: 'lathe', parent: 'jeep', profile: [[0, -0.06], [0.14, -0.06], [0.15, 0.02], [0.12, 0.06], [0, 0.06]], rotation: [0, 0, -90], position: [2.18, 1.02, 0.62], color: '#f2ead0' },
+    { id: 'light_right', type: 'lathe', parent: 'jeep', profile: [[0, -0.06], [0.14, -0.06], [0.15, 0.02], [0.12, 0.06], [0, 0.06]], rotation: [0, 0, -90], position: [2.18, 1.02, -0.62], color: '#f2ead0' },
+    { id: 'bumper', type: 'tube', parent: 'jeep', path: [[0, 0, -1], [0.06, -0.03, 0], [0, 0, 1]], radius: 0.1, caps: 'round', position: [2.2, 0.62, 0], color: '#1d2128' },
+    ...wheel('wheel_fl', 1.2, 0.94), ...wheel('wheel_fr', 1.2, -0.94), ...wheel('wheel_rl', -1.18, 0.94), ...wheel('wheel_rr', -1.18, -0.94),
   ],
   timeline: [
-    { do: 'appear', target: ['base', 'tower', 'roof'], style: 'rise', stagger: 0.15 },
-    { do: 'appear', target: 'rotor', style: 'pop' },
-    { do: 'by', target: 'rotor', props: { rotation: [0, 0, -360] }, duration: 2, ease: 'linear', repeat: 5 },
-    { do: 'orbit', degrees: 60, duration: 10, at: '<' },
+    { do: 'appear', target: ['body', 'roof', 'windscreen', 'window_left', 'window_right', 'grille', 'light_left', 'light_right', 'bumper'], style: 'rise', stagger: 0.08 },
+    { do: 'appear', target: ['wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr'], style: 'pop', stagger: 0.06 },
+    { do: 'by', target: ['wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr'], props: { rotation: [0, 0, -360] }, duration: 1.6, ease: 'linear', repeat: 5 },
+    { do: 'by', target: 'jeep', props: { position: [3.2, 0, 0] }, duration: 8, ease: 'inOutSine', at: '<' },
   ],
 };
 
@@ -145,10 +175,11 @@ OBJECTS
   - cylinder, capsule and cone stand upright along y, with size [diameter, height, diameter]; the cone's tip points up.
   - sphere: size [d, d, d]. torus: a ring facing +z (rotation [90, 0, 0] lays it flat). plane: a flat sheet facing +z.
 - group: {"id", "type": "group", "parent", "position", "rotation"}. An invisible pivot. Children name it as "parent". Their position and rotation are relative to it, and they turn around the group's position.
-- extrude: {"id", "type":"extrude", "parent", "points":[[x,y],...], "depth", "position", "rotation", "color"}. Draw a closed 2D outline in local XY and give it thickness along local z. Use for wings, fins, signs, stars, blades, brackets and custom silhouettes. Optional "holes", "bevel", "smooth".
-- lathe: {"id", "type":"lathe", "parent", "profile":[[radius,y],...], "position", "color"}. Spin a side profile around y. Use for bottles, bowls, cups, tyres, columns, knobs and rocket bodies. Start/end radius 0 for a closed solid; radius > 0 leaves an opening.
-- tube: {"id", "type":"tube", "parent", "path":[[x,y,z],...], "radius", "position", "color"}. Sweep a round tube through 3-8 useful path points. Use for pipes, cables, handles, branches, tails and curved limbs. Optional "closed" and "caps":"flat|round|none".
-- mesh: {"id", "type":"mesh", "parent", "vertices":[[x,y,z],...], "faces":[[indices...],...], "position", "color"}. Use only for a small irregular low-poly part that the other types cannot express. Faces contain zero-based vertex indices.
+- extrude: {"id", "type":"extrude", "parent", "points":[[x,y],...], "depth", "position", "rotation", "color"}. Draw a closed 2D outline in local XY and give it thickness along local z. Up to 128 points, so draw the real silhouette, not a rectangle: a car body whose outline carries the hood, the cowl, the beltline and both wheel arches is ONE part, and it reads far better than six boxes stacked into the same shape. Optional "holes" (up to 16 cut-outs), "bevel" to round the edges, "smooth" to curve through the points.
+- lathe: {"id", "type":"lathe", "parent", "profile":[[radius,y],...], "position", "color"}. Spin a side profile around y, up to 128 points. Use for tyres, wheels, bottles, bowls, cups, columns, knobs, lamps, nozzles and domes. A tyre profile with a shoulder and a recessed rim beats a plain cylinder every time. Start/end radius 0 for a closed solid; radius > 0 leaves an opening. Rotate [90,0,0] to lay the disc on the z axis (a road wheel).
+- tube: {"id", "type":"tube", "parent", "path":[[x,y,z],...], "radius", "position", "color"}. Sweep a round tube through up to 128 path points. Use for bumpers, roll bars, pipes, cables, handles, railings, branches, tails and curved limbs. Optional "closed" and "caps":"flat|round|none".
+- mesh: {"id", "type":"mesh", "parent", "vertices":[[x,y,z],...], "faces":[[indices...],...], "position", "color"}. Up to 512 vertices and 1024 faces of 3-32 zero-based indices. For an irregular faceted form the other types cannot express: crystals, rocks, angular shells. Winding is repaired for you.
+- light: {"id", "type":"light", "parent", "kind":"point|spot|directional", "position", "rotation", "color", "intensity"}. An extra light on top of the stage lighting. It shines along its own -y, so rotate it to aim. point and spot fall off with distance and want intensity 8-60 a few units away; directional does not fall off and wants 0.5-4. Optional "distance", "angle" (spot cone half-angle in degrees), "penumbra", "castShadow". A light is invisible itself: pair it with a shape that has "glow" when the source should be seen.
 - bone: {"id", "type":"bone", "parent", "position", "rotation", "length"}. Invisible joint. Chain bones and put their ids in a part's "skin" array; animate the bones to bend a tube, extrude, lathe, mesh or shape.
 - "parent" is the id of the group the object sits in, or "" only for the one root group.
 
@@ -158,11 +189,12 @@ HOW TO MODEL
 3. Parts that move together share a group placed exactly at the pivot (hub, axle, hinge, shoulder). Animate the group, not its parts.
 4. Parts touch or overlap a little so the model looks solid. Check each position against its parent's size.
 5. Use 3-5 different colors that fit the object: body, accents, dark details. Metal: metalness 0.7, roughness 0.3. Wood or stone: roughness 0.8.
-6. Choose the cheapest useful geometry: shape for standard solids, extrude for a silhouette, lathe for rotational forms, tube for curves, and mesh only for an irregular faceted part. Combine types when that improves the outline.
-7. Before replying, mentally inspect the front and side views: all parts must connect, paired parts must be symmetric, pivots must sit at joints, and the model must rest on y=0. Correct floating, buried, duplicate or paper-thin parts.
+6. The stage is already lit, so most models need no light of their own. Add one only when the subject has a source that should read - a lamp, a headlight, a screen, a fire - or when one part must be picked out. Two or three are plenty; past that they wash each other out.
+7. Choose the geometry that states the form, not the one that is quickest to type. Reach for extrude, lathe and tube first and fall back to shape: a silhouette with any character in it (a body, a wing, a bracket, a sign) is an extrude; anything with a turning axis (wheel, tyre, cup, lamp, column, knob) is a lathe; anything that curves through space (bumper, roll bar, cable, handle, limb) is a tube. Use shape for parts that really are plain solids - panels, blocks, lenses, bolts. A model built only from shape reads as a stack of blocks, which is the most common failure here.
+8. Before replying, mentally inspect the front and side views: all parts must connect, paired parts must be symmetric, pivots must sit at joints, and the model must rest on y=0. Correct floating, buried, duplicate or paper-thin parts.
 
 PART RECIPES
-- Vehicle: faces +x and drives along +x, so the viewer sees its side. Its axles run along z. Each wheel is a group ("wheel_fl") at the axle end, holding a cylinder with rotation [90, 0, 0] and size [d, width, d]. Roll all wheels in one step: {"do": "by", "target": [the 4 wheel groups], "props": {"rotation": [0, 0, -360]}, "ease": "linear", "repeat": 4}.
+- Vehicle: faces +x and drives along +x, so the viewer sees its side. Its axles run along z. Build the body as ONE extrude whose outline is the side view - front, hood, windscreen base, beltline, rear, and an arch notched up over each wheel - with "depth" as the full body width. Each wheel is a group ("wheel_fl") at the axle centre, holding a lathed tyre (profile with a shoulder, then radius back to 0) rotated [90, 0, 0] for the +z side or [-90, 0, 0] for the -z side, plus a second lathe for the rim. Put the arch apex just above the tyre top, or the wheel pokes through the body. Roll all wheels in one step: {"do": "by", "target": [the 4 wheel groups], "props": {"rotation": [0, 0, -360]}, "ease": "linear", "repeat": 4}.
 - Arm or leg: group at the joint (shoulder, hip); the limb hangs down inside it at [0, -length/2, 0]. Wave or swing with a "by" rotation of 40-80 degrees around z (arms) or x (legs), "ease": "inOutSine", "repeat": 6, "yoyo": true.
 - Door or lid: group at the hinge edge; the panel sits beside it at [width/2, 0, 0]. Open with "to" rotation [0, -100, 0].
 - Rotor, fan, propeller: group at the hub facing the viewer; blades inside, rotated around z. Spin the group with "by" rotation [0, 0, -360], "ease": "linear", "repeat": 5.
@@ -179,7 +211,7 @@ TIMELINE (steps run one after another; "at": "<" starts a step together with the
 - Continuous motion is ONE step with "repeat", not many copies. Identical motions share one step with a target list (all four wheels). Different motions at the same time: the later step gets "at": "<" (the car moves while its wheels spin).
 - Plan about 8-15 seconds in total: a short reveal (1-2 s), then the main motion with durations of 1-3 s and repeats.
 
-EXAMPLE for "a windmill whose blades turn":
+EXAMPLE for "a jeep that drives" - note that the body is one extrusion, the tyres and lamps are lathes, and the bumper is a tube:
 ${JSON.stringify(EXAMPLE)}`;
 
 export interface BuildInput {

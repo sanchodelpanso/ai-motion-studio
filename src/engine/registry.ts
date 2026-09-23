@@ -259,13 +259,28 @@ export const PRIMITIVES: Record<string, PrimitiveSpec> = {
       length: p('number', 0, 'How far a bone with no bone parented to it reaches along its own +y, which decides how much of the part its tip drives. 0 = as far as the bone feeding it.', { min: 0, max: 100 }),
     },
   },
+  light: {
+    doc: 'A light placed in the scene, on top of the stage lighting: a lamp, a window, a screen, or a spot on the part being explained. It shines along its own -y, so rotate it (or the group holding it) to aim it, and animate `intensity` or `color` to switch it on, dim it, warm it or make it blink. Lights are invisible themselves - pair one with a shape that has `glow` if the source should be seen.',
+    transform: true,
+    props: {
+      kind: p('enum', 'point', 'point = a bulb, throwing light every way from its position. spot = a cone aimed along its own -y. directional = parallel rays from far off, like the sun: only its rotation matters, not where it sits.', { options: ['point', 'spot', 'directional'] }),
+      color: p('color', '#ffffff', 'Light color. Warm (#ffd9a8) reads as a lamp or a fire, cool (#cfe4ff) as daylight or a screen.'),
+      intensity: p('number', 12, 'Brightness. A point or spot falls off with the square of the distance, so it wants 8-60 for a lamp a few units away; a directional light does not fall off and wants 0.5-4.', { min: 0, max: 400 }),
+      distance: p('number', 0, 'point and spot: how far the light carries before it fades out entirely. 0 = no limit.', { min: 0, max: 500 }),
+      angle: p('number', 40, 'spot: half-angle of the cone, in degrees.', { min: 1, max: 89 }),
+      penumbra: p('number', 0.5, 'spot: how feathered the edge of the cone is, 0 = a hard rim, 1 = all falloff.', { min: 0, max: 1 }),
+      castShadow: p('boolean', false, 'Let this light cast shadows. Each light that does costs another shadow pass, so give it to the one light that shapes the scene and leave the rest to fill.'),
+    },
+  },
   model: {
-    doc: 'A textured 3D model from a GLB file inside scenes/, such as a mesh TRELLIS.2 built from a picture (list_meshes shows the files). It is one rigid piece: animate it as a whole, and put it in a group to turn it around another pivot.',
+    doc: 'A textured 3D model from a GLB file inside scenes/ (list_meshes shows the files, with the clips each one carries). A mesh TRELLIS.2 built from a picture is one rigid piece: animate it as a whole, in a group that turns it around another pivot. A model built in Blender can also carry baked clips of its own, which `play` runs.',
     transform: true,
     props: {
       src: p('string', '', 'GLB file inside scenes/, e.g. "models/robot.glb".'),
       size: p('vec3', [1, 1, 1], 'Bounding size [x, y, z] the model is fitted to, centered on position. Keep the file\'s proportions to avoid stretching it.'),
       color: p('color', '#ffffff', 'Tint multiplied into the model\'s own colors; white keeps them.'),
+      clip: p('string', '', 'Name of a baked animation inside the GLB (a rigged walk, a lid opening, gears turning). Empty = the model holds its rest pose. `play` sets this and runs it.'),
+      clipTime: p('number', 0, 'How far into `clip` the model is posed, in the clip\'s own seconds. The pose is read from time alone, so animating this scrubs the clip; past its end it loops.', { min: 0, max: 3600 }),
       glow,
     },
   },
@@ -290,6 +305,13 @@ export const STAGE_DEFAULTS = {
   floorY: -1.2,
   lighting: 'studio' as 'studio' | 'soft' | 'dramatic',
   aspect: '16:9' as '16:9' | '9:16' | '1:1' | '4:3',
+  // Each multiplies the preset rather than replacing it, so 1 is "as the preset has it" and a scene only
+  // states what it wants changed. Lifting ambient and dropping the key gives the flat, evenly lit look of
+  // a low-poly interior; the opposite gives a hard-lit object on a dark stage.
+  ambient: 1,
+  keyLight: 1,
+  shadowStrength: 1,
+  exposure: 1,
 };
 
 export const ASPECTS: Record<string, [number, number]> = { '16:9': [1280, 720], '9:16': [720, 1280], '1:1': [960, 960], '4:3': [1024, 768] };
@@ -367,6 +389,11 @@ export const VERBS: Record<string, VerbSpec> = {
     text: { kind: 'string', doc: 'Caption text.', required: true },
     style: { kind: 'enum', doc: 'caption = subtitle bar, title = large heading.', options: ['caption', 'title'], default: 'caption' },
     position: { kind: 'enum', doc: 'Screen placement.', options: ['bottom', 'top', 'center'], default: 'bottom' },
+  } },
+  play: { doc: 'Run a model\'s own baked animation (a clip inside its GLB). `duration` is how long it runs in scene seconds, so give the clip\'s own length for natural speed, and `repeat` to loop it. Only a `model` has clips; everything else is animated with `to`, `by` and `move`.', duration: 2, ease: 'linear', target: 'required', params: {
+    clip: { kind: 'string', doc: 'Clip name as the file spells it. Left out, the model\'s first clip runs.' },
+    from: { kind: 'number', doc: 'Second of the clip to start at.', default: 0 },
+    speed: { kind: 'number', doc: 'How much clip time passes per scene second: 2 runs it at double speed, 0.5 in slow motion, -1 backwards.', default: 1 },
   } },
   wait: { doc: 'Hold for `duration` seconds before the next sequential step.', duration: 1, ease: 'linear', target: 'none', params: {} },
   label: { doc: 'Name this moment so later steps can use it in `at`, e.g. "at": "shift+0.5". Marker step.', duration: 0, ease: 'linear', target: 'none', marker: true, params: {

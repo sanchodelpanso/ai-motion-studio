@@ -14,6 +14,12 @@ interface Props {
   onPreview(doc: SceneDoc | null): void;
   onAnimate(asset: MeshAsset, prompt: string, image: string | null): void;
   onStop(): void;
+  /** Off when another panel builds the models, as the Blender flow does; the library and animate stay. */
+  showBuild?: boolean;
+  /** Changing this re-lists the library, for a model another panel just built. */
+  refreshToken?: number;
+  /** Select this file once it appears in the library. */
+  selectName?: string | null;
 }
 
 interface Placement { longest: number; yaw: number }
@@ -89,6 +95,18 @@ export default function MeshPanel(p: Props) {
     meshApi.status().then(s => { setStatus(s); if (s.job) { setJob(s.job); follow(s.job.id); } }).catch(e => setBuildError((e as Error).message));
     return () => following.current?.abort();
   }, [refresh, follow]);
+  useEffect(() => {
+    if (!p.refreshToken) return;
+    refresh().then(() => {
+      const name = latest.current.selectName;
+      if (!name) return;
+      setSelectedName(name);
+      meshApi.list().then(all => {
+        const mesh = all.find(m => m.name === name);
+        if (mesh) latest.current.onPreview(meshPreview(meshAsset(mesh)));
+      }).catch(() => undefined);
+    });
+  }, [p.refreshToken, refresh]);
   useEffect(() => { store.set(KEYS.selected, selectedName); }, [selectedName]);
   useEffect(() => { store.set(KEYS.placement, placements); }, [placements]);
   useEffect(() => { store.set(KEYS.quality, quality); }, [quality]);
@@ -156,7 +174,7 @@ export default function MeshPanel(p: Props) {
 
   return (
     <>
-      <section className="gen-section">
+      {(p.showBuild ?? true) && <section className="gen-section">
         <h2 className="gen-label">1 · Mesh from a picture</h2>
         {status && !status.ready && (
           <div className="mesh-setup">
@@ -206,7 +224,7 @@ export default function MeshPanel(p: Props) {
         )}
         {buildError && <p className="field-error">{buildError}</p>}
         <p className="muted small">Runs on this Mac through trellis2mlx. The build keeps going if you leave the page; finished meshes land in the library below.</p>
-      </section>
+      </section>}
 
       <section className="gen-section">
         <div className="mesh-head">

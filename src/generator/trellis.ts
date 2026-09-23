@@ -1,6 +1,7 @@
 // TRELLIS.2 turns one picture into a textured mesh. The dev server runs it locally through trellis2mlx
 // (tools/trellis.ts) and keeps the results in scenes/models/; this is the browser side of that API.
 import type { Vec3 } from '../engine/index.ts';
+import type { GlbClip } from './glb.ts';
 
 export const TRELLIS_QUALITIES = [
   { id: 'draft', label: 'Draft', note: 'about 1 min · 50k faces' },
@@ -22,7 +23,9 @@ export interface MeshFile {
   triangles: number;
   bytes: number;
   created: number;
-  source: 'trellis' | 'import';
+  /** Baked animations inside the file. TRELLIS.2 never produces any; Blender can. */
+  clips: GlbClip[];
+  source: 'trellis' | 'import' | 'blender';
   seconds?: number;
   quality?: string;
 }

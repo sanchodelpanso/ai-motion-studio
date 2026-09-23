@@ -419,6 +419,15 @@ export function compile(doc: SceneDoc): Compiled {
             add(id, 'rotation', s, e, cur => ({ to: vecOp(cur, [360, 0, 0], (x, y) => x + y) }));
             if (step.text !== undefined) add(id, 'text', s + d / 2, s + d / 2, () => ({ to: String(step.text) }));
             break;
+          case 'play': {
+            // The clip is posed from clipTime alone, so a step is just a ramp through it: the same
+            // scrub-anywhere rule as every other property, and `repeat` replays it as a loop cycle.
+            const speed = typeof step.speed === 'number' && Number.isFinite(step.speed) && step.speed !== 0 ? step.speed : 1;
+            const from = typeof step.from === 'number' && Number.isFinite(step.from) ? Math.max(0, step.from) : 0;
+            if (typeof step.clip === 'string' && step.clip) add(id, 'clip', s, s, () => ({ to: step.clip }));
+            add(id, 'clipTime', s, e, () => ({ from, to: from + d * speed }));
+            break;
+          }
           case 'open': add(id, 'open', s, e, () => ({ to: 1 })); break;
           case 'close': add(id, 'open', s, e, () => ({ to: 0 })); break;
           case 'draw':

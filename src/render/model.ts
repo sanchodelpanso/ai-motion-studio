@@ -1,13 +1,16 @@
 // The `model` primitive: a GLB file from scenes/ (for example a TRELLIS.2 mesh), fitted into its `size` box.
+// A file built in Blender can also carry baked clips; `clip` and `clipTime` pose it, so a rigged walk is
+// sampled from scene time like every other property and scrubbing backward stays exact.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { clone as cloneRigged } from 'three/addons/utils/SkeletonUtils.js';
 import type { Props, Vec3 } from '../engine';
 import { Primitive } from './primitives';
 
 /** Model paths are relative to scenes/, which the dev server serves as /scenes/. */
 export const modelUrl = (src: string) => `/scenes/${src.replace(/^\.?\/+/, '')}`;
 
-interface Template { scene: THREE.Object3D; box: THREE.Box3 }
+interface Template { scene: THREE.Object3D; box: THREE.Box3; clips: THREE.AnimationClip[] }
 
 // One decoded copy per file, shared by every renderer on the page (viewport, exporter, previews).
 // File names are unique per generation, so a cached copy never goes stale.
@@ -23,7 +26,8 @@ export function loadModel(src: string): Promise<Template> {
       scene.updateMatrixWorld(true);
       // Clones share geometry with the template, so disposing one model must not free it.
       scene.traverse(o => { if (o instanceof THREE.Mesh) o.geometry.userData.shared = true; });
-      return { scene, box: new THREE.Box3().setFromObject(scene) };
+      // The rest pose is what `size` is fitted to, so a clip that lunges out of it does not resize the model.
+      return { scene, box: new THREE.Box3().setFromObject(scene), clips: gltf.animations ?? [] };
     });
     // A missing file may be generated later; let the next request try again.
     template.catch(() => templates.delete(url));
@@ -51,6 +55,13 @@ export class Model extends Primitive {
   private fitKey = '';
   private tint = new THREE.Color();
   private disposed = false;
+  private mixer: THREE.AnimationMixer | null = null;
+  private action: THREE.AnimationAction | null = null;
+  /** What the timeline asks for, kept even while the file is still loading so it applies on arrival. */
+  private clipName = '';
+  private clipTime = 0;
+  private posedAt = NaN;
+  private missingClip = '';
   /** Settles once the current file has loaded or failed. Renderers await it before capturing frames. */
   loading: Promise<void> = Promise.resolve();
 
@@ -67,6 +78,9 @@ export class Model extends Primitive {
     this.box.scale.set(...size);
     this.box.visible = !this.template;
     this.fit(size);
+    this.clipName = String(p.clip ?? '');
+    this.clipTime = Number(p.clipTime ?? 0) || 0;
+    this.pose();
     this.tint.set(String(p.color ?? '#ffffff'));
     const glow = Number(p.glow ?? 0);
     for (const part of this.parts) {
@@ -92,7 +106,9 @@ export class Model extends Primitive {
   }
 
   private attach(template: Template) {
-    const copy = template.scene.clone(true);
+    // A plain clone leaves every skinned mesh bound to the template's skeleton, so two copies of a rigged
+    // model would animate as one. SkeletonUtils rebinds each clone to its own bones.
+    const copy = cloneRigged(template.scene);
     copy.traverse(o => {
       if (!(o instanceof THREE.Mesh)) return;
       const materials = (Array.isArray(o.material) ? o.material : [o.material]).map(m => {
@@ -112,7 +128,35 @@ export class Model extends Primitive {
     this.template = template;
     this.fitKey = '';
     this.holder.add(copy);
+    if (template.clips.length) this.mixer = new THREE.AnimationMixer(copy);
+    this.posedAt = NaN;
+    this.pose();
     this.setOpacity(this.currentOpacity);
+  }
+
+  /**
+   * Pose the model at `clipTime` of `clip`. `setTime` is absolute, not a delta, which is what keeps a
+   * scrubbed or re-rendered frame identical to a played one; past the clip's end it wraps, so a walk cycle
+   * loops by animating clipTime straight through.
+   */
+  private pose() {
+    if (!this.mixer || !this.template) return;
+    const wanted = this.clipName ? this.template.clips.find(c => c.name === this.clipName) ?? null : null;
+    if (this.clipName && !wanted && this.missingClip !== this.clipName) {
+      this.missingClip = this.clipName;
+      console.warn(`Model "${this.id}": ${this.src} has no clip "${this.clipName}". It carries ${this.template.clips.map(c => `"${c.name}"`).join(', ') || 'none'}.`);
+    }
+    if ((this.action?.getClip() ?? null) !== wanted) {
+      this.action?.stop();
+      this.action = wanted && this.mixer.clipAction(wanted);
+      this.action?.reset().play();
+      this.posedAt = NaN;
+    }
+    // No clip named, or a name the file does not carry: the model holds its rest pose.
+    if (!this.action) return;
+    if (this.clipTime === this.posedAt) return;
+    this.posedAt = this.clipTime;
+    this.mixer.setTime(this.clipTime);
   }
 
   /** Scale and center the file's own bounding box onto `size`, like a shape's size. */
@@ -146,6 +190,11 @@ export class Model extends Primitive {
   private clear() {
     for (const part of this.parts) part.material.dispose();
     this.parts = [];
+    this.action?.stop();
+    this.mixer?.stopAllAction();
+    this.action = null;
+    this.mixer = null;
+    this.posedAt = NaN;
     this.holder.clear();
     this.template = null;
     this.fitKey = '';

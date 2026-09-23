@@ -113,3 +113,12 @@
 .mesh-item img, .mesh-icon { grid-row: span 2; width: 36px; height: 36px; border-radius: 6px; object-fit: cover; border: 1px solid var(--line); background: var(--bg); }
 .mesh-icon { background: linear-gradient(135deg, #3a3f47 50%, #2a2e35 50%); }
 .mesh-item .muted { font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* What the model is doing inside Blender: one line per tool call, newest at the bottom. */
+.blender-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; max-height: 240px; overflow: auto; font-size: 11px; }
+.blender-log li { display: flex; align-items: baseline; gap: 8px; padding: 3px 8px; border-radius: 6px; border-left: 2px solid var(--line); }
+.blender-log li .mono { flex: none; }
+.blender-log li .muted { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.blender-log li.running { border-left-color: var(--accent); background: var(--panel-2); }
+.blender-log li.ok { border-left-color: var(--line-soft); }
+.blender-log li.failed { border-left-color: var(--danger, #e8603c); background: color-mix(in srgb, var(--danger, #e8603c) 10%, transparent); }

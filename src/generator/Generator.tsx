@@ -5,6 +5,7 @@ import { CLAUDE_EFFORTS, CLAUDE_MODELS, ClaudeCliClient, type ClaudeEffort } fro
 import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, CODEX_MODELS, CodexCliClient, type CodexEffort } from './codex.ts';
 import { OllamaClient, pickDefaultModel, type OllamaModel } from './ollama.ts';
 import { generateScene, type Attempt } from './pipeline.ts';
+import BlenderPanel from './BlenderPanel.tsx';
 import MeshPanel from './MeshPanel.tsx';
 import { meshTask, type MeshAsset } from './mesh.ts';
 import Preview from './Preview.tsx';
@@ -23,6 +24,7 @@ const KEYS = {
   codexModel: 'cs-motion.generator.codex-model',
   codexEffort: 'cs-motion.generator.codex-effort',
   reviews: 'cs-motion.generator.reviews',
+  views: 'cs-motion.generator.views',
   context: 'cs-motion.generator.context',
   versions: 'cs-motion.generator.versions',
   build: 'cs-motion.generator.build',
@@ -55,7 +57,7 @@ interface Version {
   created: number;
 }
 
-interface Running { attempt: number; mode: Attempt['mode']; repair: boolean; tokens: number; started: number; refine: boolean; thinking: boolean; mesh?: boolean; sequence?: boolean }
+interface Running { attempt: number; mode: Attempt['mode']; repair: boolean; tokens: number; reasoning: number; started: number; refine: boolean; thinking: boolean; mesh?: boolean; sequence?: boolean }
 
 const store = {
   get<T>(key: string, fallback: T): T { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) as T : fallback; } catch { return fallback; } },
@@ -88,17 +90,21 @@ export default function Generator() {
   const [image, setImage] = useState<{ name: string; data: string; url: string } | null>(null);
   const [temperature, setTemperature] = useState(0.4);
   const [repairs, setRepairs] = useState(2);
-  const [reviews, setReviews] = useState(() => store.get(KEYS.reviews, 1));
+  const [reviews, setReviews] = useState(() => store.get(KEYS.reviews, 2));
+  const [views, setViews] = useState(() => store.get(KEYS.views, false));
   const [context, setContext] = useState(() => store.get(KEYS.context, 32768));
   const [versions, setVersions] = useState<Version[]>(() => store.get(KEYS.versions, []));
   const [activeId, setActiveId] = useState<string | null>(() => versions[0]?.id ?? null);
   const [running, setRunning] = useState<Running | null>(null);
+  const [elapsed, setElapsed] = useState(0);
   const [live, setLive] = useState<SceneDoc | null>(null);
   const [error, setError] = useState('');
   const [saveName, setSaveName] = useState('');
   const [saved, setSaved] = useState<{ name: string; state: 'saving' | 'done' | 'error'; message?: string } | null>(null);
   const [showRaw, setShowRaw] = useState<number | null>(null);
-  const [build, setBuild] = useState<'shapes' | 'mesh'>(() => store.get(KEYS.build, 'shapes'));
+  const [build, setBuild] = useState<'shapes' | 'mesh' | 'blender'>(() => store.get(KEYS.build, 'shapes'));
+  // Bumped when a Blender build finishes, so the shared library picks the new model up.
+  const [built, setBuilt] = useState<{ token: number; name: string | null }>({ token: 0, name: null });
   // A mesh on its turntable, shown until it is animated or a version is picked.
   const [meshPreview, setMeshPreview] = useState<SceneDoc | null>(null);
   const [previewKey, setPreviewKey] = useState(0);
@@ -150,10 +156,20 @@ export default function Generator() {
   useEffect(() => { store.set(KEYS.codexModel, codexModel); }, [codexModel]);
   useEffect(() => { store.set(KEYS.codexEffort, codexEffort); }, [codexEffort]);
   useEffect(() => { store.set(KEYS.reviews, reviews); }, [reviews]);
+  useEffect(() => { store.set(KEYS.views, views); }, [views]);
   useEffect(() => { store.set(KEYS.context, context); }, [context]);
   useEffect(() => { store.set(KEYS.versions, versions.slice(0, 20)); }, [versions]);
   useEffect(() => { store.set(KEYS.build, build); }, [build]);
   useEffect(() => { if (active) setSaveName(slug(active.doc.title)); setSaved(null); }, [activeId]);
+
+  // The clock has to tick on its own: a model can be quiet for minutes while it loads or reasons.
+  useEffect(() => {
+    if (!running) return;
+    const started = running.started;
+    setElapsed(0);
+    const id = setInterval(() => setElapsed((performance.now() - started) / 1000), 250);
+    return () => clearInterval(id);
+  }, [running?.started]);
 
   const showMesh = useCallback((doc: SceneDoc | null) => { setMeshPreview(doc); setPreviewKey(k => k + 1); }, []);
 
@@ -168,22 +184,23 @@ export default function Generator() {
     const asset = mesh?.asset ?? (refine ? active?.asset : undefined);
     const baseTask = asset ? meshTask({ asset, prompt: text.trim(), current: refine ? active?.doc : null, image: mesh?.image ?? null }) : undefined;
     const task = sequenceOnly && active ? sequenceTask({ current: active.doc, prompt: text.trim(), base: baseTask }) : baseTask;
-    setRunning({ attempt: 1, mode: 'initial', repair: false, tokens: 0, started: performance.now(), refine, thinking: false, mesh: !!asset, sequence: sequenceOnly });
+    setRunning({ attempt: 1, mode: 'initial', repair: false, tokens: 0, reasoning: 0, started: performance.now(), refine, thinking: false, mesh: !!asset, sequence: sequenceOnly });
     try {
       const result = await generateScene({
         task,
         client: engine === 'ollama' ? ollama : engine === 'claude' ? new ClaudeCliClient({ effort: claudeEffort }) : new CodexCliClient({ effort: codexEffort }),
         model: modelName, prompt: text.trim(), repairs, reviews, signal: controller.signal,
-        review: doc => reviewDraft(doc, { vision, signal: controller.signal }),
+        review: doc => reviewDraft(doc, { vision, views, signal: controller.signal }),
         numCtx: engine === 'ollama' ? context : undefined,
         temperature: engine === 'ollama' ? temperature : undefined,
         think: engine === 'ollama' && info?.capabilities.includes('thinking') ? false : undefined,
         current: refine ? active?.doc : null,
         image: !refine && vision ? image?.data : null,
         onProgress: p => {
-          if (p.type === 'attempt') setRunning(r => r && { ...r, attempt: p.n, mode: p.mode, repair: p.repair, tokens: 0, thinking: false });
+          if (p.type === 'attempt') setRunning(r => r && { ...r, attempt: p.n, mode: p.mode, repair: p.repair, tokens: 0, reasoning: 0, thinking: false });
           if (p.type === 'status') setRunning(r => r && { ...r, thinking: p.status === 'thinking' });
           if (p.type === 'token' && p.count % 8 === 0) setRunning(r => r && { ...r, tokens: p.count });
+          if (p.type === 'reasoning' && p.count % 8 === 0) setRunning(r => r && { ...r, reasoning: p.count });
           if (p.type === 'partial') setLive(p.doc);
         },
       });
@@ -235,7 +252,6 @@ export default function Generator() {
   };
 
   const shown = live ?? meshPreview ?? active?.doc ?? null;
-  const elapsed = running ? (performance.now() - running.started) / 1000 : 0;
   const stats = active && !running ? compile(active.doc) : null;
   const totalCost = active?.attempts.reduce((sum, a) => sum + (a.cost ?? 0), 0) ?? 0;
   const engineName = engine === 'ollama' ? 'Ollama' : engine === 'claude' ? 'Claude Code' : 'Codex CLI';
@@ -254,12 +270,13 @@ export default function Generator() {
           {CODEX_EFFORTS.map(x => <option key={x} value={x}>{x}</option>)}
         </select><span /></label>}
       <label className="gen-row">Repair attempts <input type="range" min={0} max={4} step={1} value={repairs} onChange={e => setRepairs(Number(e.target.value))} /><output>{repairs}</output></label>
-      <label className="gen-row">Quality reviews <input type="range" min={0} max={2} step={1} value={reviews} onChange={e => setReviews(Number(e.target.value))} /><output>{reviews}</output></label>
+      <label className="gen-row">Quality reviews <input type="range" min={0} max={5} step={1} value={reviews} onChange={e => setReviews(Number(e.target.value))} /><output>{reviews}</output></label>
+      <label className="gen-row"><input type="checkbox" checked={views} onChange={e => setViews(e.target.checked)} /> Send orthographic views (exact silhouettes, several times the tokens of the table)</label>
       {engine === 'ollama' && <label className="gen-row">Context
         <select aria-label="Ollama context" value={context} onChange={e => setContext(Number(e.target.value))}>
           <option value={16384}>16K</option><option value={32768}>32K</option><option value={65536}>64K</option>
         </select><span /></label>}
-      <p className="muted small">Errors are sent back for repair. Each quality review inspects a storyboard when the model supports vision, then asks the same engine to revise the valid draft. Text-only models receive the geometry and timed motion report.</p>
+      <p className="muted small">Errors are sent back for repair. Each quality review inspects a storyboard when the model supports vision, then asks the same engine to revise the valid draft; text-only models receive the geometry and timed motion report. A revision that stages worse than the draft it was given is discarded, and the remaining passes are skipped. Every review also carries a table of exact world-space bounds and contacts, which a contact sheet cannot resolve.</p>
       {engine === 'claude' && <p className="muted small">Claude runs through your Claude Code sign-in with its tools turned off. Each generation counts toward your plan's usage, or is billed to your API key. Higher effort thinks longer: slower, usually better proportions.</p>}
       {engine === 'codex' && <p className="muted small">Codex runs through your Codex CLI sign-in in an empty, read-only sandbox. The generation uses your plan or API billing. Higher effort spends more time reasoning about structure and motion.</p>}
     </details>
@@ -333,12 +350,20 @@ export default function Generator() {
           <div className="segmented" role="radiogroup" aria-label="Build with">
             <button role="radio" aria-checked={build === 'shapes'} className={build === 'shapes' ? 'on' : ''} disabled={!!running} onClick={() => { setBuild('shapes'); setMeshPreview(null); }} title="The language model builds the object from simple shapes and animates its parts">Shapes</button>
             <button role="radio" aria-checked={build === 'mesh'} className={build === 'mesh' ? 'on' : ''} disabled={!!running} onClick={() => setBuild('mesh')} title="TRELLIS.2 builds a textured mesh from a picture; the language model animates it">Mesh · TRELLIS.2</button>
+            <button role="radio" aria-checked={build === 'blender'} className={build === 'blender' ? 'on' : ''} disabled={!!running} onClick={() => setBuild('blender')} title="The selected model builds the object in a headless Blender through MCP tools, with its own baked animation">Blender · MCP</button>
           </div>
         </div>
 
-        {build === 'mesh' && (
+        {(build === 'mesh' || build === 'blender') && (
           <>
+            {build === 'blender' && (
+              <BlenderPanel engine={engine} model={modelName} engineReady={ready} engineLabel={selectedModelLabel} vision={vision}
+                effort={engine === 'claude' ? claudeEffort : engine === 'codex' ? codexEffort : undefined}
+                numCtx={engine === 'ollama' ? context : undefined}
+                onBuilt={mesh => setBuilt(b => ({ token: b.token + 1, name: mesh.name }))} />
+            )}
             <MeshPanel engineReady={ready} engineLabel={selectedModelLabel} vision={vision}
+              showBuild={build === 'mesh'} refreshToken={built.token} selectName={built.name}
               busy={!!running && !running.refine} onPreview={showMesh} onAnimate={(asset, text, picture) => run(text, false, { asset, image: picture })}
               onStop={() => abort.current?.abort()} />
             <section className="gen-section">{settings}</section>
@@ -421,7 +446,7 @@ export default function Generator() {
         {running && (
           <div className="gen-progress" role="status">
             <span className="spinner" aria-hidden="true" />
-            {phase} · {running.tokens} tokens · {elapsed.toFixed(0)}s
+            {phase} · {running.thinking ? running.reasoning : running.tokens} tokens · {elapsed.toFixed(0)}s
             {live && ` · ${live.objects.length} parts so far`}
           </div>
         )}

@@ -3,7 +3,7 @@
 // reply can move, turn and scale it, never replace it.
 import { compile, round, validateScene, type SceneDoc, type SceneObject, type Vec3 } from '../engine/index.ts';
 import { frameScene } from './frame.ts';
-import { fitSize } from './glb.ts';
+import { fitSize, type GlbClip } from './glb.ts';
 import type { ChatMessage } from './ollama.ts';
 import type { GenerationTask } from './pipeline.ts';
 import { GENERATION_SCHEMA, SHAPES, modelView } from './prompt.ts';
@@ -22,6 +22,8 @@ export interface MeshAsset {
   yaw?: number;
   /** The picture it was built from, inside scenes/; shown to vision models. */
   image?: string;
+  /** Baked animations the file carries. A Blender model has these; a TRELLIS.2 mesh never does. */
+  clips?: GlbClip[];
 }
 
 const RIG = ['stage', 'base', 'body'];
@@ -31,7 +33,10 @@ export function meshAsset(file: MeshFile, longest = 2, yaw = 0): MeshAsset {
   let id = file.label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24) || 'model';
   if (/^\d/.test(id)) id = `m_${id}`;
   if (RIG.includes(id) || id === 'camera') id = `${id}_model`;
-  return { id, src: file.src, label: file.label, size: fitSize(file.size, longest), ...(yaw && { yaw }), ...(file.image && { image: file.image }) };
+  return {
+    id, src: file.src, label: file.label, size: fitSize(file.size, longest),
+    ...(yaw && { yaw }), ...(file.image && { image: file.image }), ...(file.clips?.length && { clips: file.clips }),
+  };
 }
 
 /**
@@ -58,6 +63,10 @@ export function meshPreview(a: MeshAsset): SceneDoc {
       // Hold on the front first, so a model that faces the wrong way is easy to spot.
       { do: 'wait', duration: 1.5 },
       { do: 'by', target: 'base', props: { rotation: [0, 360, 0] }, duration: 8, ease: 'inOutSine', repeat: 3 },
+      // A model that carries its own animation runs it under the turntable, so the preview shows what it does.
+      ...(a.clips?.length
+        ? [{ do: 'play', target: a.id, clip: a.clips[0].name, duration: Math.max(0.2, a.clips[0].duration), repeat: Math.max(1, Math.ceil(24 / Math.max(0.2, a.clips[0].duration))), at: 0 } as SceneDoc['timeline'][number]]
+        : []),
     ],
   });
 }
@@ -83,13 +92,21 @@ const EXAMPLE = {
   ],
 };
 
-export const MESH_SYSTEM_PROMPT = `You are an animator. A finished 3D model is already built: one solid, textured mesh. You stage it and animate it. Reply with one JSON object: {"title", "objects", "timeline"}.
+/** True of a TRELLIS.2 mesh, and of any GLB with no clips in it. */
+const RIGID = `- It is ONE rigid piece. Its parts cannot move on their own: no bending limbs, turning wheels or opening lids. Move the whole model: travel, hop, turn, tilt, sway, spin, flip, squash and stretch, grow, pulse, shake, appear.`;
+
+/** True of a model built in Blender: its own parts move, and a "play" step is what runs them. */
+const clipped = (clips: GlbClip[]) => `- It was BUILT WITH ITS OWN ANIMATION: ${clips.map(c => `"${c.name}" (${c.duration} s)`).join(', ')}. Run one with {"do": "play", "target": the model id, "clip": the name, "duration": the clip's own seconds, "repeat": how many times}. Give "duration" the clip's length for natural speed; "repeat" loops it.
+- Its clips animate its own parts. Everything else about it is rigid, so the groups below move the whole model: travel, hop, turn, tilt, sway, squash and stretch, appear.
+- Play a clip while the model travels or turns by giving the later step "at": "<".`;
+
+export const MESH_SYSTEM_PROMPT = `You are an animator. A finished 3D model is already built. You stage it and animate it. Reply with one JSON object: {"title", "objects", "timeline"}.
 
 WORLD
 - y is up. The ground is y = 0. 1 unit is about 1 meter. The viewer looks from the front (+z), a little from above. The camera is placed for you and follows the model when it travels.
 
 THE MODEL
-- It is ONE rigid piece. Its parts cannot move on their own: no bending limbs, turning wheels or opening lids. Move the whole model: travel, hop, turn, tilt, sway, spin, flip, squash and stretch, grow, pulse, shake, appear.
+${RIGID}
 - It is centered on its position. Its front, the side shown in the reference picture, faces +z (the viewer).
 - In "objects" it is {"id", "type": "model", "parent", "position", "rotation"}, with the id you are given. Its file and size are filled in for you. Keep its rotation as given; turn its groups instead.
 
@@ -131,6 +148,11 @@ ${JSON.stringify(EXAMPLE)}`;
 const vec3 = { type: 'array', items: { type: 'number' }, minItems: 3, maxItems: 3 };
 
 /** The shapes schema, with the model as an object type and "scale" also as [x, y, z] (squash and stretch). */
+/** The animator's instructions for this particular file: rigid, or carrying clips of its own. */
+export function meshSystemPrompt(a: MeshAsset): string {
+  return a.clips?.length ? MESH_SYSTEM_PROMPT.replace(RIGID, clipped(a.clips)) : MESH_SYSTEM_PROMPT;
+}
+
 export function meshSchema(a: MeshAsset) {
   const schema = JSON.parse(JSON.stringify(GENERATION_SCHEMA));
   schema.properties.objects.items.anyOf.push({
@@ -141,6 +163,19 @@ export function meshSchema(a: MeshAsset) {
   for (const branch of schema.properties.timeline.items.anyOf) {
     const props = branch.properties?.props?.properties;
     if (props) props.scale = { anyOf: [{ type: 'number' }, vec3] };
+  }
+  // Only a file that carries clips gets the verb, and only under the names it actually has, so a
+  // constrained model cannot ask for an animation that is not in there.
+  if (a.clips?.length) {
+    schema.properties.timeline.items.anyOf.push({
+      type: 'object',
+      required: ['do', 'target', 'clip', 'duration'],
+      properties: {
+        do: { const: 'play' }, target: { const: a.id }, clip: { enum: a.clips.map(c => c.name) },
+        duration: { type: 'number' }, repeat: { type: 'integer' }, speed: { type: 'number' },
+        at: { anyOf: [{ type: 'number' }, { type: 'string' }] },
+      },
+    });
   }
   return schema;
 }
@@ -263,6 +298,9 @@ export function meshQuality(doc: SceneDoc, a: MeshAsset): string[] {
   if (bottom !== null && bottom < -a.size[1] * 0.25) {
     out.push(`The model starts ${round(-bottom, 2)} units under the ground. Its center must be at height ${round(a.size[1] / 2, 3)} to rest on the ground: keep "body" at [0, ${round(a.size[1] / 2, 3)}, 0] and the model at [0, 0, 0] inside it.`);
   }
+  if (a.clips?.length && !doc.timeline.some(s => s.do === 'play')) {
+    out.push(`The model carries its own animation (${a.clips.map(c => `"${c.name}"`).join(', ')}) and nothing plays it. Add {"do": "play", "target": "${a.id}", "clip": "${a.clips[0].name}", "duration": ${a.clips[0].duration}, "repeat": 3}.`);
+  }
   if (!doc.timeline.some(s => !STILL.has(s.do))) out.push('Nothing moves. Animate the model through its groups: travel, hop, turn, tilt, sway, squash and stretch.');
   else if (validateScene(doc).ok) {
     const compiled = compile(doc);
@@ -287,7 +325,7 @@ export function meshMessages({ asset, prompt, current, image }: { asset: MeshAss
   const text = current
     ? `${describe(asset)}\n\nHere is the current scene:\n${JSON.stringify(modelView(current))}\n\nChange it: ${prompt}\nKeep everything else the same and return the complete updated scene.`
     : `${describe(asset)}${image ? ' The attached picture shows it.' : ''}\n\nStart from this rig:\n${JSON.stringify(meshRig(asset, { withFile: false }).map(o => ({ ...o, parent: o.parent ?? '' })))}\n\nAnimate it: ${prompt}`;
-  return [{ role: 'system', content: MESH_SYSTEM_PROMPT }, { role: 'user', content: text, ...(image ? { images: [image] } : {}) }];
+  return [{ role: 'system', content: meshSystemPrompt(asset) }, { role: 'user', content: text, ...(image ? { images: [image] } : {}) }];
 }
 
 export function meshTask(input: { asset: MeshAsset; prompt: string; current?: SceneDoc | null; image?: string | null }): GenerationTask {

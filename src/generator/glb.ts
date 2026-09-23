@@ -3,7 +3,10 @@
 import * as THREE from 'three';
 import { round, type Vec3 } from '../engine/index.ts';
 
-export interface GlbInfo { min: Vec3; max: Vec3; size: Vec3; meshes: number; triangles: number }
+/** A baked animation the file carries: Blender's actions arrive here as glTF clips. */
+export interface GlbClip { name: string; duration: number }
+
+export interface GlbInfo { min: Vec3; max: Vec3; size: Vec3; meshes: number; triangles: number; clips: GlbClip[] }
 
 interface GltfNode { children?: number[]; mesh?: number; matrix?: number[]; translation?: number[]; rotation?: number[]; scale?: number[] }
 interface Gltf {
@@ -12,6 +15,7 @@ interface Gltf {
   nodes?: GltfNode[];
   meshes?: { primitives: { attributes: Record<string, number>; indices?: number; mode?: number }[] }[];
   accessors?: { count: number; min?: number[]; max?: number[] }[];
+  animations?: { name?: string; samplers?: { input: number }[] }[];
 }
 
 const GLB_MAGIC = 0x46546c67; // "glTF"
@@ -63,7 +67,21 @@ export function glbInfo(bytes: Uint8Array): GlbInfo {
   for (const root of roots) visit(root, new THREE.Matrix4(), 0);
   if (box.isEmpty()) throw new Error('The GLB has no mesh with position bounds.');
   const r = (v: THREE.Vector3) => v.toArray().map(x => round(x, 4)) as Vec3;
-  return { min: r(box.min), max: r(box.max), size: r(box.getSize(new THREE.Vector3())), meshes, triangles };
+  return { min: r(box.min), max: r(box.max), size: r(box.getSize(new THREE.Vector3())), meshes, triangles, clips: clipsOf(gltf) };
+}
+
+/**
+ * The file's animation clips and how long each runs. A sampler's time accessor records its own range, so
+ * the duration is there in the JSON: no need to decode a single keyframe.
+ */
+function clipsOf(gltf: Gltf): GlbClip[] {
+  return (gltf.animations ?? []).map((animation, i) => {
+    const end = (animation.samplers ?? []).reduce((longest, sampler) => {
+      const time = gltf.accessors?.[sampler.input]?.max?.[0];
+      return typeof time === 'number' && Number.isFinite(time) ? Math.max(longest, time) : longest;
+    }, 0);
+    return { name: animation.name || `clip${i}`, duration: round(end, 3) };
+  });
 }
 
 /** A model's size in world units with its proportions kept, scaled so its longest side is `longest`. */

@@ -113,6 +113,8 @@
               "lathe",
               "tube",
               "mesh",
+              "bone",
+              "light",
               "model",
               "group"
             ]
@@ -291,6 +293,30 @@
             "if": {
               "properties": {
                 "type": {
+                  "const": "bone"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_bone"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "light"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/object_light"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
                   "const": "model"
                 }
               }
@@ -342,6 +368,7 @@
               "camera",
               "orbit",
               "caption",
+              "play",
               "wait",
               "label"
             ]
@@ -562,6 +589,18 @@
             },
             "then": {
               "$ref": "#/definitions/step_caption"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "do": {
+                  "const": "play"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/definitions/step_play"
             }
           },
           {
@@ -1700,6 +1739,15 @@
           "minimum": 0,
           "maximum": 1,
           "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        },
+        "skin": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][\\w-]*$"
+          },
+          "maxItems": 64,
+          "description": "Bones that bend this part, e.g. [\"spine\", \"neck\"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position. Default: []."
         }
       },
       "additionalProperties": false
@@ -1855,6 +1903,15 @@
           "minimum": 0,
           "maximum": 1,
           "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        },
+        "skin": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][\\w-]*$"
+          },
+          "maxItems": 64,
+          "description": "Bones that bend this part, e.g. [\"spine\", \"neck\"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position. Default: []."
         }
       },
       "additionalProperties": false
@@ -1986,6 +2043,15 @@
           "minimum": 0,
           "maximum": 1,
           "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        },
+        "skin": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][\\w-]*$"
+          },
+          "maxItems": 64,
+          "description": "Bones that bend this part, e.g. [\"spine\", \"neck\"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position. Default: []."
         }
       },
       "additionalProperties": false
@@ -2125,6 +2191,15 @@
           "minimum": 0,
           "maximum": 1,
           "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        },
+        "skin": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][\\w-]*$"
+          },
+          "maxItems": 64,
+          "description": "Bones that bend this part, e.g. [\"spine\", \"neck\"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position. Default: []."
         }
       },
       "additionalProperties": false
@@ -2249,12 +2324,188 @@
           "minimum": 0,
           "maximum": 1,
           "description": "Emissive boost in the object color, 0-1. `highlight` animates it. Default: 0."
+        },
+        "skin": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][\\w-]*$"
+          },
+          "maxItems": 64,
+          "description": "Bones that bend this part, e.g. [\"spine\", \"neck\"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position. Default: []."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_bone": {
+      "description": "One joint of a skeleton, drawn as nothing. Chain bones with `parent` (hip → spine → neck), name them in a part's `skin`, then rotate a bone in the timeline to bend every part skinned to it: tentacles, tails, limbs, ropes, plants, anything that bends instead of hinging.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "bone"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "length": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "How far a bone with no bone parented to it reaches along its own +y, which decides how much of the part its tip drives. 0 = as far as the bone feeding it. Default: 0."
+        }
+      },
+      "additionalProperties": false
+    },
+    "object_light": {
+      "description": "A light placed in the scene, on top of the stage lighting: a lamp, a window, a screen, or a spot on the part being explained. It shines along its own -y, so rotate it (or the group holding it) to aim it, and animate `intensity` or `color` to switch it on, dim it, warm it or make it blink. Lights are invisible themselves - pair one with a shape that has `glow` if the source should be seen.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$"
+        },
+        "type": {
+          "const": "light"
+        },
+        "parent": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "World units, y is up. Children are relative to their parent. Default: [0,0,0]."
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Euler angles in degrees [x, y, z]. Default: [0,0,0]."
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "description": "Uniform number or [x, y, z]. `by` multiplies scale. Default: 1."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 = transparent, 1 = solid. Multiplies through children. Default: 1."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hidden objects (and their children) are not drawn. Default: true."
+        },
+        "kind": {
+          "enum": [
+            "point",
+            "spot",
+            "directional"
+          ],
+          "description": "point = a bulb, throwing light every way from its position. spot = a cone aimed along its own -y. directional = parallel rays from far off, like the sun: only its rotation matters, not where it sits. Default: \"point\"."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Light color. Warm (#ffd9a8) reads as a lamp or a fire, cool (#cfe4ff) as daylight or a screen. Default: \"#ffffff\"."
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 400,
+          "description": "Brightness. A point or spot falls off with the square of the distance, so it wants 8-60 for a lamp a few units away; a directional light does not fall off and wants 0.5-4. Default: 12."
+        },
+        "distance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500,
+          "description": "point and spot: how far the light carries before it fades out entirely. 0 = no limit. Default: 0."
+        },
+        "angle": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 89,
+          "description": "spot: half-angle of the cone, in degrees. Default: 40."
+        },
+        "penumbra": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "spot: how feathered the edge of the cone is, 0 = a hard rim, 1 = all falloff. Default: 0.5."
+        },
+        "castShadow": {
+          "type": "boolean",
+          "description": "Let this light cast shadows. Each light that does costs another shadow pass, so give it to the one light that shapes the scene and leave the rest to fill. Default: false."
         }
       },
       "additionalProperties": false
     },
     "object_model": {
-      "description": "A textured 3D model from a GLB file inside scenes/, such as a mesh TRELLIS.2 built from a picture (list_meshes shows the files). It is one rigid piece: animate it as a whole, and put it in a group to turn it around another pivot.",
+      "description": "A textured 3D model from a GLB file inside scenes/ (list_meshes shows the files, with the clips each one carries). A mesh TRELLIS.2 built from a picture is one rigid piece: animate it as a whole, in a group that turns it around another pivot. A model built in Blender can also carry baked clips of its own, which `play` runs.",
       "properties": {
         "id": {
           "type": "string",
@@ -2330,6 +2581,19 @@
           "type": "string",
           "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
           "description": "Tint multiplied into the model's own colors; white keeps them. Default: \"#ffffff\"."
+        },
+        "clip": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Name of a baked animation inside the GLB (a rigged walk, a lid opening, gears turning). Empty = the model holds its rest pose. `play` sets this and runs it. Default: \"\"."
+        },
+        "clipTime": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3600,
+          "description": "How far into `clip` the model is posed, in the clip's own seconds. The pose is read from time alone, so animating this scrubs the clip; past its end it loops. Default: 0."
         },
         "glow": {
           "type": "number",
@@ -4087,6 +4351,104 @@
       "required": [
         "do",
         "text"
+      ],
+      "additionalProperties": false
+    },
+    "step_play": {
+      "description": "Run a model's own baked animation (a clip inside its GLB). `duration` is how long it runs in scene seconds, so give the clip's own length for natural speed, and `repeat` to loop it. Only a `model` has clips; everything else is animated with `to`, `by` and `move`.",
+      "properties": {
+        "do": {
+          "const": "play"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][\\w-]*$",
+          "description": "Stable editor identifier for this step. Optional in hand-authored files."
+        },
+        "at": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "When to start. Omit = when the previous step ends. Number = absolute seconds. \"<\" = with the previous step, \"<+0.2\" = 0.2s after it starts, \">\" / \">+0.3\" = after it ends, \"+=0.5\" = 0.5s after everything so far, \"label\" / \"label+0.5\"."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds per target. Defaults per verb."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "inQuad",
+            "outQuad",
+            "inOutQuad",
+            "inCubic",
+            "outCubic",
+            "inOutCubic",
+            "inOutSine",
+            "outBack",
+            "inOutBack",
+            "outBounce",
+            "outElastic"
+          ]
+        },
+        "target": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0,
+          "description": "With several targets: seconds between each target starting."
+        },
+        "staggerFrom": {
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Run the step this many times back to back, e.g. keep spinning (whole number, default 1)."
+        },
+        "yoyo": {
+          "type": "boolean",
+          "description": "With repeat: every second run goes back to where the step started (bounce, swing, blink)."
+        },
+        "note": {
+          "type": "string"
+        },
+        "clip": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "description": "Clip name as the file spells it. Left out, the model's first clip runs."
+        },
+        "from": {
+          "type": "number",
+          "description": "Second of the clip to start at."
+        },
+        "speed": {
+          "type": "number",
+          "description": "How much clip time passes per scene second: 2 runs it at double speed, 0.5 in slow motion, -1 backwards."
+        }
+      },
+      "required": [
+        "do"
       ],
       "additionalProperties": false
     },

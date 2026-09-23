@@ -2,6 +2,7 @@
 // to this project's own MCP server, so it can write, render and fix scenes the way Claude Code does.
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
+import type { AgentEvent } from '../src/generator/agent-events.ts';
 import { OllamaClient, type ChatClient, type ChatMessage, type ToolSpec } from '../src/generator/ollama.ts';
 import { ROOT } from './scene-store.ts';
 
@@ -21,13 +22,7 @@ RULES
 - Keep it small and readable: 6-20 objects, 6-16 steps, captions that name what is happening.
 - Use only the primitives, properties and verbs from scene_reference. Never invent names.`;
 
-export type AgentEvent =
-  | { type: 'step'; step: number; of: number }
-  | { type: 'text'; text: string }
-  | { type: 'tool'; name: string; arguments: Record<string, unknown> }
-  | { type: 'result'; name: string; ok: boolean; summary: string; detail: string; images: number }
-  | { type: 'retry'; attempt: number; message: string }
-  | { type: 'done'; reason: 'answered' | 'out-of-steps' | 'stopped'; text: string };
+export type { AgentEvent } from '../src/generator/agent-events.ts';
 
 export interface AgentOptions {
   model: string;
@@ -40,6 +35,12 @@ export interface AgentOptions {
   client?: ChatClient;
   signal?: AbortSignal;
   onEvent?(e: AgentEvent): void;
+  /** Replaces the scene-authoring instructions, for a loop driving another MCP server. */
+  system?: string;
+  /** Replaces the scene tools; anything speaking MCP over stdio works (see tools/blender-agent.ts). */
+  connect?(): { client: Client; connected: Promise<unknown> };
+  /** Every finished tool call, so a caller can pick the result it cares about out of the run. */
+  onCall?(call: { name: string; arguments: Record<string, unknown>; ok: boolean; text: string }): void;
 }
 
 export interface AgentResult {
@@ -103,15 +104,22 @@ export function connectSceneTools() {
 
 interface McpContent { type: string; text?: string; data?: string; mimeType?: string }
 
-export async function runAuthoringAgent(o: AgentOptions): Promise<AgentResult> {
+/** The scene-authoring loop: a local model driving this project's own MCP server, as Claude Code does. */
+export const runAuthoringAgent = (o: AgentOptions) => runToolAgent(o);
+
+/**
+ * One tool-calling model, one MCP server, until it answers without asking for a tool. The scene author and
+ * the Blender builder are the same loop with different instructions and a different server.
+ */
+export async function runToolAgent(o: AgentOptions): Promise<AgentResult> {
   const maxSteps = Math.max(1, o.maxSteps ?? 14);
   const chat = o.client ?? new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
-  const { client: mcp, connected } = connectSceneTools();
+  const { client: mcp, connected } = (o.connect ?? connectSceneTools)();
   await connected;
   try {
     const { tools } = await mcp.listTools();
     const specs: ToolSpec[] = tools.map(t => ({ type: 'function', function: { name: t.name, description: t.description ?? '', parameters: t.inputSchema as object } }));
-    const messages: ChatMessage[] = [{ role: 'system', content: AGENT_SYSTEM }, { role: 'user', content: o.prompt }];
+    const messages: ChatMessage[] = [{ role: 'system', content: o.system ?? AGENT_SYSTEM }, { role: 'user', content: o.prompt }];
     const calls: AgentResult['calls'] = [];
     const scenes: string[] = [];
     let last = '';
@@ -150,6 +158,7 @@ export async function runAuthoringAgent(o: AgentOptions): Promise<AgentResult> {
         const images = content.filter(c => c.type === 'image' && c.data);
         if (ok && call.name === 'write_scene' && typeof call.arguments.name === 'string') scenes.push(call.arguments.name);
         calls.push({ name: call.name, ok });
+        o.onCall?.({ name: call.name, arguments: call.arguments, ok, text });
         const [headline, ...rest] = text.split('\n');
         o.onEvent?.({ type: 'result', name: call.name, ok, summary: headline?.slice(0, 160) ?? '', detail: rest.join('\n').slice(0, 700), images: images.length });
         messages.push({ role: 'tool', tool_name: call.name, content: trim(text) || (ok ? 'Done.' : 'That call failed.') });

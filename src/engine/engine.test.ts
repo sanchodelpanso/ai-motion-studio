@@ -281,6 +281,39 @@ test('geometry that could not be drawn falls back to the default instead of reac
   assert.deepEqual(c.base.worse.faces, PRIMITIVES.mesh.props.faces.default);
 });
 
+test('"play" scrubs a model through its own baked clip, and repeat loops it', () => {
+  const doc = scene([{ id: 'robot', type: 'model', src: 'models/r.glb', size: [1, 2, 1] }], [
+    { do: 'play', target: 'robot', clip: 'Walk', duration: 2, repeat: 3 },
+  ]);
+  assert.equal(validateScene(doc).ok, true, formatIssues(validateScene(doc)));
+  const c = compile(doc);
+  // The clip is a property ramp, so any frame is read from time alone and scrubbing backward is exact.
+  assert.equal(at(doc, 0).robot.clip, 'Walk');
+  near(at(doc, 0).robot.clipTime, 0);
+  near(at(doc, 1).robot.clipTime, 1);
+  near(at(doc, 1.999).robot.clipTime, 1.999);
+  // Each repeat restarts the clip rather than running on past its end.
+  near(at(doc, 2.5).robot.clipTime, 0.5);
+  near(at(doc, 4.5).robot.clipTime, 0.5);
+  assert.equal(c.contentEnd, 6);
+});
+
+test('"play" speed stretches clip time, and a model with no clip named holds its rest pose', () => {
+  const half = scene([{ id: 'robot', type: 'model', src: 'models/r.glb' }], [
+    { do: 'play', target: 'robot', clip: 'Walk', duration: 2, speed: 0.5 },
+  ]);
+  near(at(half, 2).robot.clipTime, 1);
+
+  const from = scene([{ id: 'robot', type: 'model', src: 'models/r.glb' }], [
+    { do: 'play', target: 'robot', clip: 'Walk', duration: 1, from: 3 },
+  ]);
+  near(at(from, 0).robot.clipTime, 3);
+  near(at(from, 1).robot.clipTime, 4);
+
+  const still = scene([{ id: 'robot', type: 'model', src: 'models/r.glb' }], [{ do: 'wait', duration: 1 }]);
+  assert.equal(at(still, 0.5).robot.clip, '');
+});
+
 test('setup pose ignores the timeline', () => {
   const c = compile(scene([{ id: 'a', type: 'block', position: [1, 2, 3] }], [{ do: 'to', target: 'a', props: { position: [0, 0, 0] } }]));
   near(sampleBase(c).objects.a.position, [1, 2, 3]);

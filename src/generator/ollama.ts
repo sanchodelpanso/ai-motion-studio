@@ -44,12 +44,16 @@ export interface ChatRequest {
   think?: boolean;
   signal?: AbortSignal;
   onToken?(delta: string, text: string): void;
+  /** Reasoning as it streams, for models that think before answering. */
+  onThinking?(delta: string, text: string): void;
   /** Phase changes for engines that reason before answering. */
   onStatus?(status: 'thinking' | 'writing'): void;
 }
 
 export interface ChatResult {
   content: string;
+  /** Reasoning the model streamed before its answer, when it reported any. */
+  thinking?: string;
   /** Tools the model asked to call this turn. */
   toolCalls?: ToolCall[];
   evalCount: number;
@@ -107,7 +111,7 @@ export class OllamaClient implements ChatClient {
     if (!res.ok || !res.body) throw new Error(`Ollama chat failed: ${res.status} ${await res.text().catch(() => '')}`.trim());
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
-    let buffer = '', content = '';
+    let buffer = '', content = '', thinking = '';
     let toolCalls: ToolCall[] | undefined;
     let final: Record<string, number> = {};
     // A streamed reply is one JSON object per line; a tool turn is a single object with no trailing newline.
@@ -128,8 +132,20 @@ export class OllamaClient implements ChatClient {
         if (!line) continue;
         const chunk = JSON.parse(line);
         if (chunk.error) throw new Error(`Ollama: ${chunk.error}`);
+        // Thinking models stream their reasoning in a separate field. Reporting it keeps the caller
+        // informed instead of silent, sometimes for minutes, while nothing lands in `content`.
+        const reasoning: string = chunk.message?.thinking ?? '';
+        if (reasoning) {
+          if (!thinking) req.onStatus?.('thinking');
+          thinking += reasoning;
+          req.onThinking?.(reasoning, thinking);
+        }
         const delta: string = chunk.message?.content ?? '';
-        if (delta) { content += delta; req.onToken?.(delta, content); }
+        if (delta) {
+          if (!content) req.onStatus?.('writing');
+          content += delta;
+          req.onToken?.(delta, content);
+        }
         const calls = chunk.message?.tool_calls as { function?: { name?: string; arguments?: unknown } }[] | undefined;
         for (const call of calls ?? []) {
           if (!call.function?.name) continue;
@@ -140,7 +156,11 @@ export class OllamaClient implements ChatClient {
       }
     }
     return {
-      content,
+      // Some models keep their thinking block open through a constrained reply (qwen3-vl does, even
+      // when `think: false` is asked for), so the whole answer arrives as reasoning and `content`
+      // stays empty. The reply is right there; use it rather than failing the attempt.
+      content: content || thinking,
+      ...(thinking && { thinking }),
       ...(toolCalls && { toolCalls }),
       evalCount: final.eval_count ?? 0,
       evalSeconds: (final.eval_duration ?? 0) / 1e9,

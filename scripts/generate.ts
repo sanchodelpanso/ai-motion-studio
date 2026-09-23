@@ -21,11 +21,12 @@ import { inspectGeneratedScene } from '../tools/generator-review.ts';
 
 const args = process.argv.slice(2);
 const flag = (f: string) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : undefined; };
+const has = (f: string) => args.includes(f);
 const prompt = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--')).join(' ').trim();
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'model';
 
 async function main() {
-  if (!prompt) { console.log('Usage: npm run generate -- "<what to model and animate>" [--engine ollama|claude|codex] [--model name] [--effort low|medium|high|xhigh] [--name file] [--repairs n] [--reviews n] [--ctx 32768] [--no-render]\n       add --mesh <name> [--size 2] [--yaw 0] to animate a mesh from the library instead (npm run mesh -- --list)'); return 1; }
+  if (!prompt) { console.log('Usage: npm run generate -- "<what to model and animate>" [--engine ollama|claude|codex] [--model name] [--effort low|medium|high|xhigh] [--name file] [--repairs n] [--reviews n] [--views] [--ctx 32768] [--no-render]\n       add --mesh <name> [--size 2] [--yaw 0] to animate a mesh from the library instead (npm run mesh -- --list)'); return 1; }
   const engine = flag('--engine') ?? 'ollama';
   let client: ChatClient, model: string, think: boolean | undefined, vision = false;
   if (engine === 'claude') {
@@ -69,9 +70,9 @@ async function main() {
   const result = await generateScene({
     client, model, prompt, think, task,
     repairs: Number(flag('--repairs') ?? 2),
-    reviews: Number(flag('--reviews') ?? 1),
+    reviews: Number(flag('--reviews') ?? 2),
     numCtx: engine === 'ollama' ? Number(flag('--ctx') ?? 32768) : undefined,
-    review: doc => inspectGeneratedScene(doc, vision),
+    review: doc => inspectGeneratedScene(doc, { vision, views: has('--views') }),
     onProgress: p => {
       if (p.type === 'attempt') process.stdout.write(p.mode === 'review' ? '\nQuality review ' : p.repair ? '\nRepair attempt ' : 'Attempt ');
       if (p.type === 'status' && p.status === 'thinking') process.stdout.write('(thinking) ');

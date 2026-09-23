@@ -2,7 +2,19 @@
   "mcpServers": {
     "cs-motion": {
       "command": "node",
-      "args": ["--import", "tsx", "mcp/server.ts"]
+      "args": [
+        "--import",
+        "tsx",
+        "mcp/server.ts"
+      ]
+    },
+    "cs-motion-blender": {
+      "command": "node",
+      "args": [
+        "--import",
+        "tsx",
+        "mcp/blender-server.ts"
+      ]
     }
   }
 }
