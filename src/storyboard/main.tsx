@@ -1,0 +1,18 @@
+import { createRoot } from 'react-dom/client';
+// The storyboard's own faces, from the artifact it was imported from.
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+// The faces 3D text is drawn in, as in the studio.
+import '@fontsource-variable/dm-sans';
+import '@fontsource/dm-mono/400.css';
+import '@fontsource/dm-mono/500.css';
+import '@fontsource/roboto-condensed/700.css';
+import { loadFonts } from '../render/text.ts';
+import '../studio/studio.css';
+import './storyboard.css';
+import StoryboardPage from './Storyboard.tsx';
+
+loadFonts().then(() => createRoot(document.getElementById('root')!).render(<StoryboardPage />));

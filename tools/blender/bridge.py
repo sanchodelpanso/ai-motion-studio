@@ -130,23 +130,66 @@ def scene_info():
 
 # ---- operations ----
 
-def op_reset(_req):
-    if globals().get("LIVE", False):
-        return {"ok": False, "error": (
-            "This is the user's own open Blender, so the scene is not yours to empty. "
-            "Build your model alongside whatever is already there, name everything you add, "
-            "and export with only your own objects selected.")}
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    scene = bpy.context.scene
+WORKSPACE = "CS Motion"
+
+
+def reset_namespace():
+    """Forget the helpers earlier scripts defined, so a new request starts from nothing."""
+    SCRIPT_GLOBALS.clear()
+    SCRIPT_GLOBALS.update({"__name__": "__csmotion__", "bpy": bpy, "mathutils": mathutils, "math": math})
+
+
+def set_metric(scene):
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = 1.0
     scene.frame_start = 1
     scene.frame_end = 1
-    return {"ok": True}
+
+
+def op_reset(_req):
+    """Clear the workspace. Headless, that is an empty file. In a Blender the user has open it is a fresh,
+    empty scene named "CS Motion": the one an earlier request made is removed with everything only it
+    used, and the user's own scenes are never touched."""
+    reset_namespace()
+    if not globals().get("LIVE", False):
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        set_metric(bpy.context.scene)
+        return {"ok": True, "scene": bpy.context.scene.name}
+
+    old = [sc for sc in bpy.data.scenes if sc.get("csmotion_workspace")]
+    fresh = bpy.data.scenes.new(WORKSPACE + " (new)")
+    fresh["csmotion_workspace"] = True
+    set_metric(fresh)
+    for window in bpy.context.window_manager.windows:
+        if window.scene in old or window.scene is None:
+            window.scene = fresh
+    # Show the workspace, so the user sees what is being built.
+    window = bpy.context.window or (bpy.context.window_manager.windows[0] if bpy.context.window_manager.windows else None)
+    if window is not None:
+        window.scene = fresh
+    removed = 0
+    for sc in old:
+        for ob in list(sc.objects):
+            # Only what lives in the old workspace alone; an object linked into a user scene stays.
+            if all(other in old for other in ob.users_scene):
+                bpy.data.objects.remove(ob, do_unlink=True)
+                removed += 1
+        bpy.data.scenes.remove(sc)
+    try:
+        bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=False, do_recursive=True)
+    except Exception:
+        pass  # Older Blenders; the leftovers are unused data, harmless.
+    fresh.name = WORKSPACE
+    return {"ok": True, "scene": fresh.name, "removed": removed}
+
+
+def workspace_is_ours(scene):
+    return not globals().get("LIVE", False) or bool(scene.get("csmotion_workspace"))
 
 
 # One namespace for the whole session, so a helper written in an early script is still callable later.
-SCRIPT_GLOBALS = {"__name__": "__csmotion__", "bpy": bpy, "mathutils": mathutils, "math": math}
+SCRIPT_GLOBALS = {}
+reset_namespace()
 
 
 def op_script(req):
@@ -173,9 +216,9 @@ def op_script(req):
 
 def ensure_lighting():
     """A neutral three-point setup, added once, so a preview shows form instead of a silhouette."""
-    if bpy.data.objects.get("csm_key"):
-        return
     scene = bpy.context.scene
+    if any(ob.name.startswith("csm_key") for ob in scene.objects):
+        return
     if scene.world is None:
         scene.world = bpy.data.worlds.new("csm_world")
     scene.world.use_nodes = True
@@ -247,7 +290,7 @@ def op_render(req):
     previous_engine = scene.render.engine
     scene.render.engine = engine
 
-    camera = bpy.data.objects.get("csm_camera")
+    camera = next((ob for ob in scene.objects if ob.name.startswith("csm_camera") and ob.type == "CAMERA"), None)
     if camera is None:
         camera = bpy.data.objects.new("csm_camera", bpy.data.cameras.new("csm_camera"))
         scene.collection.objects.link(camera)
@@ -300,7 +343,7 @@ def op_export(req):
     for ob, _, _ in hidden:
         ob.hide_render = True
         ob.hide_viewport = True
-    selection = bool(req.get("selected", globals().get("LIVE", False)))
+    selection = bool(req.get("selected", not workspace_is_ours(scene)))
     if selection and not [ob for ob in scene.objects if ob.select_get()]:
         return {"ok": False, "error": (
             "Nothing is selected, so there is nothing to export. Select the objects you built first, "
@@ -327,7 +370,36 @@ def op_export(req):
     return {"ok": True, "path": path, "bytes": os.path.getsize(path), "scene": scene_info()}
 
 
+def op_import(req):
+    """Load a GLB into the scene: its objects, materials and clips (as actions). The start of every change
+    to a model built earlier, since each build starts a fresh Blender."""
+    path = req["path"]
+    scene = bpy.context.scene
+    objects_before = set(bpy.data.objects.keys())
+    actions_before = set(bpy.data.actions.keys())
+    try:
+        bpy.ops.import_scene.gltf(filepath=path)
+    except Exception:
+        return {"ok": False, "error": traceback.format_exc().splitlines()[-1]}
+    added = [ob for ob in scene.objects if ob.name not in objects_before]
+    actions = [a for a in bpy.data.actions if a.name not in actions_before]
+    if actions:
+        # So renders at a mid frame, and the export, cover the whole of every clip that came in.
+        end = max(float(a.frame_range[1]) for a in actions)
+        scene.frame_end = max(scene.frame_end, int(math.ceil(end)))
+    # Selected, so a live Blender exports exactly the model it was given plus what is added to it.
+    for ob in scene.objects:
+        ob.select_set(ob in added)
+    return {
+        "ok": True,
+        "imported": [ob.name for ob in added],
+        "actions": [a.name for a in actions],
+        "scene": scene_info(),
+    }
+
+
 OPS = {
+    "import": op_import,
     "ping": lambda req: {"ok": True, "blender": bpy.app.version_string},
     "reset": op_reset,
     "info": lambda req: {"ok": True, **scene_info()},

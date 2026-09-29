@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   CODEX_DEFAULT_MODEL, CODEX_EFFORTS, codexOutputSchema, toCodexTurn,
-  type CodexEffort, type CodexStatus, type CodexStreamEvent, type CodexTurn,
+  type CodexEffort, type CodexModel, type CodexStatus, type CodexStreamEvent, type CodexTurn,
 } from '../src/generator/codex.ts';
 import type { ChatClient, ChatRequest, ChatResult } from '../src/generator/ollama.ts';
 
@@ -25,7 +25,7 @@ function childEnv() {
 
 function exec(bin: string, args: string[]) {
   return new Promise<{ stdout: string; stderr: string }>((resolve, reject) => {
-    execFile(bin, args, { timeout: 15_000, env: childEnv() }, (error, stdout, stderr) => {
+    execFile(bin, args, { timeout: 15_000, env: childEnv(), maxBuffer: 16 * 1024 * 1024 }, (error, stdout, stderr) => {
       if (error) reject(Object.assign(error, { stdout, stderr }));
       else resolve({ stdout, stderr });
     });
@@ -35,13 +35,28 @@ function exec(bin: string, args: string[]) {
 const cliMessage = (...parts: (string | undefined)[]) => parts.join('\n').split('\n')
   .map(line => line.trim()).filter(line => line && !line.startsWith('WARNING:')).join('\n');
 
+/**
+ * The models this sign-in can use, as the CLI lists them for its own picker. A ChatGPT account can use
+ * fewer than an API key, so a fixed list offers models that then fail. Empty when the CLI cannot say.
+ */
+async function catalog(): Promise<CodexModel[]> {
+  try {
+    const { stdout } = await exec(codexBin(), ['debug', 'models']);
+    const { models } = JSON.parse(stdout) as { models?: { slug?: unknown; display_name?: unknown; description?: unknown; visibility?: unknown }[] };
+    return (models ?? [])
+      .filter(m => typeof m.slug === 'string' && MODEL.test(m.slug) && m.visibility !== 'hide')
+      .map(m => ({ id: m.slug as string, label: typeof m.display_name === 'string' ? m.display_name : m.slug as string, note: typeof m.description === 'string' ? m.description : '' }));
+  } catch { return []; }
+}
+
 export async function codexStatus(): Promise<CodexStatus> {
   try {
     const versionResult = await exec(codexBin(), ['--version']);
     const version = versionResult.stdout.trim().match(/(?:codex-cli\s+)?([^\s]+)$/)?.[1] ?? versionResult.stdout.trim();
     try {
       const login = await exec(codexBin(), ['login', 'status']);
-      return { available: true, version, login: cliMessage(login.stdout, login.stderr) };
+      const models = await catalog();
+      return { available: true, version, login: cliMessage(login.stdout, login.stderr), ...(models.length && { models }) };
     } catch (e) {
       const message = cliMessage((e as { stdout?: string }).stdout, (e as { stderr?: string }).stderr, (e as Error).message);
       return { available: false, version, error: message || 'Codex CLI is not signed in. Run `codex login`.' };

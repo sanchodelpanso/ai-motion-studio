@@ -17,6 +17,8 @@ const ALONGSIDE = new Set(['caption', 'label', 'set', 'wait']);
  * frame - a sixth of the evidence a review turn gets - on the blank stage before the first "appear" ran.
  */
 function reviewTimes(doc: SceneDoc, count = 6) {
+  // A still scene (the generator's first step) looks the same at every moment: one frame says it all.
+  if (!doc.timeline.length) return [0];
   const compiled = compile(doc);
   const end = Math.max(0.1, compiled.contentEnd);
   let opening = 0;
@@ -94,7 +96,7 @@ export async function inspectGeneratedScene(doc: SceneDoc, options: boolean | In
     o.vision
       ? `The attached storyboard is a contact sheet ordered left-to-right, top-to-bottom. Inspect every frame for silhouette, proportions, colour and framing${images.length > 1 ? ', then the orthographic sheet (elevations and plan, drawn to one scale with no perspective) for proportions and fit' : ''}, and use the measurements below to settle anything the images leave in doubt.`
       : 'No image is available to this model, so judge the model from the measurements and the drawing below: together they state exactly where every part is and what shape it is.',
-    `Scene inventory: ${inventory(doc)}. ${doc.timeline.length} timeline steps; ${compiled.contentEnd.toFixed(2)} seconds of authored motion.`,
+    `Scene inventory: ${inventory(doc)}. ${doc.timeline.length ? `${doc.timeline.length} timeline steps; ${compiled.contentEnd.toFixed(2)} seconds of authored motion.` : 'No timeline: this is a still scene, animated in a later step, so judge the model at rest.'}`,
     ...(exposure ? [exposure] : []),
     '',
     `GEOMETRY AT ${at.toFixed(2)}s`,

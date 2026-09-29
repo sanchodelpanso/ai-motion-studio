@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node --import tsx --test src/engine/engine.test.ts src/render/geometry.test.ts src/render/skin.test.ts src/generator/generator.test.ts src/generator/mesh.test.ts src/generator/sequence.test.ts src/array2d/model.test.ts src/studio/doc.test.ts src/studio/templates.test.ts tests/claude.test.ts tests/codex.test.ts tests/trellis.test.ts tests/mcp.test.ts tests/blender.test.ts tests/agent.test.ts",
+    "test": "node --import tsx --test src/engine/engine.test.ts src/render/geometry.test.ts src/render/skin.test.ts src/generator/generator.test.ts src/generator/mesh.test.ts src/generator/sequence.test.ts src/generator/scene.test.ts src/generator/lighting.test.ts src/array2d/model.test.ts src/studio/doc.test.ts src/studio/templates.test.ts src/storyboard/storyboard.test.ts tests/claude.test.ts tests/codex.test.ts tests/trellis.test.ts tests/mcp.test.ts tests/blender.test.ts tests/agent.test.ts tests/shot.test.ts",
     "test:browser": "playwright test",
     "mcp": "node --import tsx mcp/server.ts",
     "scene": "node --import tsx scripts/scene.ts",
@@ -19,8 +19,11 @@
     "model": "node --import tsx scripts/model.ts"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.0",
     "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/source-serif-4": "^5.3.0",
     "@fontsource/dm-mono": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
     "@fontsource/roboto-condensed": "^5.3.0",
     "@modelcontextprotocol/server": "^2.0.0",
     "d3-ease": "^3.0.1",

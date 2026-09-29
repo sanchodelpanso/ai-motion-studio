@@ -1,0 +1,1019 @@
+{
+  "version": 1,
+  "id": "arrays",
+  "title": "Arrays Storyboard",
+  "kicker": "Episode 1 · Data structures series · Bookshelf edition · 8-minute cut",
+  "lede": "A scene-by-scene animatic for the eight-minute arrays video. Scrub the timeline or press play to see each scene’s layout, motion and timing next to its narration. Five scenes are new in this cut and marked New. The sketches are flat 2D blocking for composition and pacing; the final shots are 3D. Turn on Guides to see the thirds grid, title-safe area and focus point.",
+  "source": "https://claude.ai/artifact/L4NWFACLr8V4NpxzviHrZ2",
+  "sketch": "arrays",
+  "frame": "16:9",
+  "duration": 480,
+  "start": 10,
+  "legend": [
+    {
+      "color": "#52D4E4",
+      "label": "Cyan: access, the active array"
+    },
+    {
+      "color": "#F2A33C",
+      "label": "Amber: cost or friction only"
+    },
+    {
+      "color": "#3E3A4C",
+      "label": "Muted tints: other data in memory"
+    },
+    {
+      "color": "#5B6169",
+      "label": "Ghost grey: what we are not doing",
+      "ghost": true
+    }
+  ],
+  "categories": {
+    "hook": {
+      "label": "Hook",
+      "color": "#8C7FC9"
+    },
+    "analogy": {
+      "label": "Analogy",
+      "color": "#6FA68A"
+    },
+    "memory": {
+      "label": "Memory",
+      "color": "#5F90C4"
+    },
+    "cost": {
+      "label": "Cost",
+      "color": "#C4895A"
+    },
+    "payoff": {
+      "label": "Payoff",
+      "color": "#A88DB5"
+    }
+  },
+  "chapters": [
+    {
+      "id": "order",
+      "name": "Order",
+      "title": "Keeping things in order"
+    },
+    {
+      "id": "direct-access",
+      "name": "Direct access",
+      "title": "Direct access and the address formula"
+    },
+    {
+      "id": "memory",
+      "name": "Memory",
+      "title": "How arrays sit in memory"
+    },
+    {
+      "id": "limits",
+      "name": "Limits",
+      "title": "Fixed size and reaching past the end"
+    },
+    {
+      "id": "reshaping",
+      "name": "Reshaping",
+      "title": "Inserting, growing and removing"
+    },
+    {
+      "id": "searching",
+      "name": "Searching",
+      "title": "Finding by value"
+    },
+    {
+      "id": "references",
+      "name": "References",
+      "title": "Storing bigger data"
+    },
+    {
+      "id": "grids",
+      "name": "Grids",
+      "title": "Grids and images"
+    },
+    {
+      "id": "wrap-up",
+      "name": "Wrap-up",
+      "title": "Trade-offs and where arrays are used"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cold-open",
+      "title": "Cold open",
+      "short": "Cold open",
+      "start": 0,
+      "end": 16,
+      "category": "hook",
+      "chapter": "order",
+      "hero": true,
+      "camera": {
+        "shot": "Full frame → extreme close-up",
+        "angle": "Flat, front-on",
+        "move": "Continuous push-in",
+        "transition": "Fade up from black"
+      },
+      "narration": [
+        "Every photo on your phone is made of tiny dots of color. Zoom in far enough, and each dot is just a number. Millions of numbers, in perfect order. So how does a computer keep all of them in line?"
+      ],
+      "visuals": [
+        "A simple, soft-toned photo fills the frame.",
+        "The camera pushes in until pixels become matte tiles, each showing its grayscale value.",
+        "One row lifts out of the grid: 12, 5, 9, 3, 7, 1."
+      ],
+      "motion": [
+        "One continuous push-in, no cuts.",
+        "Surrounding rows dim and fall away as the chosen row rises."
+      ],
+      "onScreen": [
+        "How do we keep things in order?"
+      ],
+      "composition": "Starts full frame, then the push-in drifts down into the dark lower third of the photo. The chosen row ends dead center so it can hand off to the shelf.",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "thumb": 0.62,
+      "shot": {
+        "refs": [
+          "refs/chatgpt-image-sep-29-2026-01_14_13-pm-1790680472175.png",
+          "refs/c0ab9546-6ff9-4b5e-89ac-d08bf9cbd72d-1790680896507.png",
+          "refs/screenshot-2026-09-29-at-13-23-09-1790681051442.png"
+        ],
+        "scene": "arrays-01-cold-open",
+        "gaps": [
+          "Photographic image/texture planes: would allow the real Mona Lisa and gallery photograph instead of reconstructed geometry.",
+          "Independent block-border styling: would allow pale ceramic tiles with a thin cyan active-array rim."
+        ],
+        "runs": [
+          {
+            "at": 1790681341590,
+            "engine": "codex",
+            "model": "gpt-5.6-sol",
+            "direction": "Lets use real mona lisa image and galery image as opening shot, then we scale into painting and visual effect of grid as on reference, lets make grid borders less bold before we transform into cubes in 3d, and also fix blue aquamarine color of cubes with numbers it should be styled in theattachment style",
+            "fresh": false,
+            "ok": false,
+            "summary": "I couldn’t finish or save the revision: this session’s CS Motion write operations are blocked by a read-only approval policy. The existing scene remains unchanged, with its procedural gallery, Mona Lisa reconstruction, pixel grid, and animated array row.",
+            "seconds": 182,
+            "steps": [
+              "scene_reference",
+              "scene_references",
+              "read_scene · refused: Input validation error: Invalid arguments for tool read_scene: name: Invalid input: expected string, received undefined",
+              "read_scene",
+              "list_meshes",
+              "render_scene",
+              "patch_scene · 190 changes · refused: ",
+              "patch_scene · 26 changes · refused: "
+            ],
+            "continues": 1790681080966,
+            "error": "It could not save the scene: Codex refused every write it tried (fixed since)."
+          },
+          {
+            "at": 1790681080966,
+            "engine": "codex",
+            "model": "gpt-5.3-codex",
+            "direction": "Lets use real mona lisa image and galery image as opening shot, then we scale into painting and visual effect of grid as on reference, lets make grid borders less bold before we transform into cubes in 3d, and also fix blue aquamarine color of cubes with numbers it should be styled in theattachment style",
+            "fresh": false,
+            "ok": false,
+            "summary": "",
+            "error": "Codex CLI: {\"type\":\"error\",\"status\":400,\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The 'gpt-5.3-codex' model is not supported when using Codex with a ChatGPT account.\"}}",
+            "seconds": 2
+          },
+          {
+            "at": 1790676563002,
+            "engine": "claude",
+            "model": "claude-opus-5-5",
+            "direction": "",
+            "fresh": false,
+            "ok": true,
+            "summary": "I'm done: the denser grid is finished and the shot moves again.\n\n**What I built:** The stopped run had placed the new half-size tiles, but they held a shrunken copy of the painting and didn't line up with it. I recoloured and renumbered them so they now continue the Mona Lisa underneath: dark robe, warm chest and hair. The grid over the painting is now twice as dense (added 42 lines), and I rebuilt the 16-second timeline:\n- **0–1 s:** fade up from black.\n- **Push-in:** one continuous move from the gallery to an extreme close-up.\n- **About 5–6 s:** the pixels become numbered matte tiles.\n- **About 10 s:** the question caption appears and the row 12, 5, 9, 3, 7, 1 turns its numbers cyan.\n- **From 11.6 s:** the room fades away and the other tiles dim and sink back. The row lifts out as cyan tiles and ends just above centre, with the background softly out of focus.\n\n**One small flaw:** the numbered tiles only cover the middle of the painting. Around 5.4–5.9 s, while they fade in, the plain gridded painting still shows faintly along the frame edges.",
+            "seconds": 509,
+            "cost": 2.2214568000000003,
+            "steps": [
+              "scene_reference",
+              "scene_references",
+              "read_scene",
+              "read_scene · 14 objects",
+              "render_scene",
+              "read_scene · 15 objects",
+              "patch_scene · 176 changes",
+              "patch_scene · 151 changes",
+              "patch_scene · 1 change",
+              "patch_scene · 8 changes",
+              "render_scene"
+            ],
+            "continues": 1790674939755
+          },
+          {
+            "at": 1790674939755,
+            "engine": "claude",
+            "model": "claude-opus-5-5",
+            "direction": "One small change lets make monalisa painting as on second image, twice denser grid, so we zoom in more",
+            "fresh": false,
+            "ok": false,
+            "summary": "",
+            "error": "Claude CLI: You've hit your session limit · resets 1:30pm (Europe/Warsaw)",
+            "seconds": 1175,
+            "steps": [
+              "scene_reference",
+              "scene_references",
+              "read_scene",
+              "render_scene",
+              "read_scene",
+              "read_scene",
+              "a reply cut off at the output token limit (it tried to write too much at once)",
+              "patch_scene · 148 changes · saved: 288 tiles are in, but the timeline is down to 1 step, so the shot no longer moves"
+            ]
+          },
+          {
+            "at": 1790673533576,
+            "engine": "claude",
+            "model": "claude-opus-5-5",
+            "direction": "Lets remove blue outline on tiles, make tiles tighter to each other and make white color softer like on reference, also when we zoom to painting all cells chould become tiles, cause now I could see like we have rows of tiels but on the sides no",
+            "fresh": false,
+            "ok": true,
+            "summary": "I made all four changes to \"arrays-01-cold-open\":\n\n- **Whole painting is tiles now.** All 18 × 24 cells are tiles, 432 in all. Before, only the middle rows had them. The tiles pop in between 2.2 and 4.4 s in the painting's own colours, spreading out from the chosen row. From 4.9 s they turn grey and their numbers appear. The edges and the lower rows stay tiled all the way to the close-up.\n- **Tighter tiles.** The gap between tiles is now 0.035 instead of 0.08, with slightly smaller rounded corners. The spacing from tile to tile is the same, so the slot width still carries into shot 4.\n- **No blue outline.** The cyan frames on the 12, 5, 9, 3, 7, 1 row are gone.\n- **Softer white.** The lifted row is now a matte warm grey (#aeaba4) with dark text. In the 14.5 s frame it reads as soft off-white, close to the reference.\n\nThe camera push, the row lift, surrounding rows dimming and falling away, and the caption at 11.6 s are unchanged.\n\nOne thing to know: the tiles' numbers show very faintly for about half a second before 4.9 s. I hid them by making the text the same colour as the tile, but the renderer still shows a trace. I left it because it's subtle and comes just before \"each dot is just a number\".",
+            "seconds": 679,
+            "cost": 3.1453664
+          },
+          {
+            "at": 1790672744730,
+            "engine": "claude",
+            "model": "claude-opus-5-5",
+            "direction": "Revise the tile part of the shot (from when the painting turns into tiles to the end) to match the last style reference, the tile close-up: matte, rounded keycap tiles printed with their grey value; the row 12, 5, 9, 3, 7, 1 in light tiles, lifted above the wall; a low camera over the tile wall with shallow depth of field (camera aperture) focused on the lifted row, with a focus pull onto the row as it lifts; ambient occlusion so tiles darken where they meet, soft shadows, a subtle vignette and grain. Keep the gallery opening as it is. Make the changes with patch_scene.",
+            "fresh": false,
+            "ok": true,
+            "summary": "I reworked the tile half of \"arrays-01-cold-open\" (from about 4.3 s to 16 s) using patches, and left the gallery opening as it was. The tiles are now matte, rounded keys in neutral greys: each tile's shade follows the number printed on it, with light text on dark tiles and dark text on light ones. From 6.4 s the camera keeps pushing in while it sinks low over the tile wall, and depth of field gets shallower as it goes. At 10.1 s the row 12, 5, 9, 3, 7, 1 turns into light key tiles and lifts above the wall, and the focus pulls onto it as it rises. The surrounding tiles dim to half and sink back while the painting behind goes dark. The row ends in the middle of the frame, about 45% down, with thin cyan outlines (cyan marks the active array) and the caption \"How do we keep things in order?\" at 11.6 s. I also turned on ambient occlusion, soft shadows, a vignette and grain for the whole scene.\n\nTwo changes from the brief to check:\n- **Other tiles stay faintly visible:** the style reference keeps the wall under the lifted row, so the other tiles dim and soften rather than vanishing as in the last blocking frame. The shot therefore ends on a blurred wall behind the row instead of a plain dark background.\n- **Effects affect the gallery too:** occlusion, soft shadows, vignette and grain apply to the whole scene, so the gallery opening gets them as well. It still looked right in the renders.",
+            "seconds": 157,
+            "cost": 0.9435322
+          },
+          {
+            "at": 1790672522627,
+            "engine": "claude",
+            "model": "claude-opus-5-5",
+            "direction": "Revise the tile part of the shot (from when the painting turns into tiles to the end) to match the last style reference, the tile close-up: matte, rounded keycap tiles printed with their grey value; the row 12, 5, 9, 3, 7, 1 in light tiles, lifted above the wall; a low camera over the tile wall with shallow depth of field (camera aperture) focused on the lifted row, with a focus pull onto the row as it lifts; ambient occlusion so tiles darken where they meet, soft shadows, a subtle vignette and grain. Keep the gallery opening as it is. Make the changes with patch_scene.",
+            "fresh": false,
+            "ok": false,
+            "summary": "",
+            "error": "Stopped.",
+            "seconds": 120
+          },
+          {
+            "at": 1790641661383,
+            "engine": "claude",
+            "model": "claude-opus-5-5",
+            "direction": "Lets use mona lisa painting in galery as opening then scaling to grid of pixels and then as 3d tiles liek on last image",
+            "fresh": false,
+            "ok": true,
+            "summary": "I checked the render at 1.6 s, 4.4 s, 5.0 s, 10.6 s, 11.4 s and 15.0 s against the blocking frames, and the scene is complete, so I'm finishing here.\n\n**What I built:** `arrays-01-cold-open` is 16 s long. It fades up from black on a warm, lit gallery wall with a gilded Mona Lisa, a bench, two potted trees and wall light strips. From there one continuous push-in drifts down into the dark robe in the painting's lower third. A pixel grid fades in over the canvas at 2.6–4 s, while the narration is on \"tiny dots of color\". At 4.3 s the pixels near the camera's aim point pop into matte 3D tiles showing numbers, rippling outward from the centre, and by 6.1 s the grid fills the frame. At 9.3 s the surrounding tiles dim. The row 12, 5, 9, 3, 7, 1 lifts toward the camera and gets cyan outlines (the active array). The other tiles sink back into the canvas and the painting fades to near-black. \"How do we keep things in order?\" appears at 11.6 s. The row ends centred, 43% down the frame, ready for the match-morph into the shelf.\n\nTwo things you might not like:\n- **The painting is simple.** It's built from flat cut-out shapes, so it reads as a stylised Mona Lisa rather than the real painting.\n- **A soft blurred shadow sits under the lifted row at the end.** It adds depth, but it could look like a smudge. Turning off the gallery spotlight's shadow removes it, but then the frame loses its shadow on the wall.",
+            "seconds": 528,
+            "cost": 2.1211704
+          }
+        ]
+      }
+    },
+    {
+      "id": "bookshelf",
+      "title": "The bookshelf",
+      "short": "Bookshelf",
+      "start": 16,
+      "end": 34,
+      "category": "analogy",
+      "chapter": "order",
+      "camera": {
+        "shot": "Medium wide",
+        "angle": "Slightly elevated",
+        "move": "Slow glide right",
+        "transition": "Match-morph: the pixel row becomes the shelf"
+      },
+      "narration": [
+        "Picture a bookshelf with identical slots, each exactly the same width. Every slot has a number underneath: 0, 1, 2, 3, and so on. We put one item in each slot. Now we’re not just storing items. We’re storing their order."
+      ],
+      "visuals": [
+        "The lifted row settles into a matte shelf with six identical slots.",
+        "Each value becomes a slim volume with its number on the spine.",
+        "Slot numbers 0 to 5 are engraved on the shelf’s front edge."
+      ],
+      "motion": [
+        "Volumes settle one by one with a soft, magnetic click."
+      ],
+      "onScreen": [
+        "one item per slot"
+      ],
+      "composition": "Shelf centered on the horizontal midline, filling about 56% of frame width. Headroom is left for the query chip in the next scene.",
+      "focus": [
+        0.5,
+        0.47
+      ],
+      "thumb": 0.8
+    },
+    {
+      "id": "direct-access",
+      "title": "Direct access",
+      "short": "Direct access",
+      "start": 34,
+      "end": 56,
+      "category": "analogy",
+      "chapter": "direct-access",
+      "camera": {
+        "shot": "Medium wide",
+        "angle": "Slightly elevated",
+        "move": "Locked-off",
+        "transition": "Continuous, same shot"
+      },
+      "narration": [
+        "Say you want the item in slot 4. You don’t check the first four items to get there. Because every slot is the same width, you know exactly how far along the shelf it sits: four slot-widths from the start. You reach straight for it.",
+        "That’s an array: items stored in order, in numbered positions, that you can reach directly."
+      ],
+      "visuals": [
+        "A query chip reads “slot 4”.",
+        "A ghosted grey pulse starts checking 0, 1, 2, then fades out and is struck through.",
+        "A cyan pulse jumps straight to slot 4, which tilts forward."
+      ],
+      "motion": [
+        "The ghost pulse is slow and dim; the cyan jump is one fast arc.",
+        "Counter reads “steps: 1”."
+      ],
+      "onScreen": [
+        "go straight to it",
+        "array: values in numbered positions"
+      ],
+      "composition": "Query chip top center, counter top right, both inside title safe. The target slot sits near the right-third line, so the jump travels left to right with the reading direction.",
+      "focus": [
+        0.64,
+        0.42
+      ],
+      "thumb": 0.66
+    },
+    {
+      "id": "inside-memory",
+      "title": "Inside memory",
+      "short": "Inside memory",
+      "start": 56,
+      "end": 84,
+      "category": "memory",
+      "chapter": "direct-access",
+      "camera": {
+        "shot": "Medium",
+        "angle": "Rotates to front-on",
+        "move": "Subtle push-in",
+        "transition": "Signature morph: the shelf flattens into cells"
+      },
+      "narration": [
+        "Inside a computer, an array works just like that shelf. Its items sit side by side in memory, in one continuous block, and every slot takes up the same amount of space.",
+        "If the array starts at address 1000, and each slot is 4 units wide, then slot 4 lives at 1000, plus 4 times 4. Address 1016. One tiny calculation, and the computer is there, whether it’s the fifth item or the five-millionth."
+      ],
+      "visuals": [
+        "The shelf rotates and flattens into six clean cells, keeping a thin shelf lip.",
+        "Addresses fade in below: 1000, 1004, 1008, 1012, 1016, 1020.",
+        "The formula builds beside the pulse: 1000 + 4 × 4 = 1016."
+      ],
+      "motion": [
+        "Exact spatial continuity from shelf to cells.",
+        "The pulse starts at 1000 and lands on slot 4 as the result appears."
+      ],
+      "onScreen": [
+        "stored side by side in memory",
+        "1000 + 4 × 4 = 1016"
+      ],
+      "composition": "Same cell positions as scene 3 for exact continuity. The formula owns the upper third; addresses sit just under the midline.",
+      "focus": [
+        0.5,
+        0.2
+      ],
+      "thumb": 0.92
+    },
+    {
+      "id": "count-from-0",
+      "title": "Why we count from zero",
+      "short": "Count from 0",
+      "start": 84,
+      "end": 96,
+      "category": "memory",
+      "chapter": "direct-access",
+      "camera": {
+        "shot": "Close-up",
+        "angle": "Front-on",
+        "move": "Static",
+        "transition": "Continuous push-in on the first cells"
+      },
+      "narration": [
+        "And this is why counting starts at zero. The slot number really means “how many slots from the start.” The first item is zero slots away."
+      ],
+      "visuals": [
+        "Step arcs appear from the start of the block: none to slot 0, one to slot 1, two to slot 2.",
+        "Each slot number pulses as its arcs land."
+      ],
+      "motion": [
+        "Quick, rhythmic, playful."
+      ],
+      "onScreen": [
+        "index = steps from the start"
+      ],
+      "composition": "Tight on the first cells, left-weighted, with the last cell cropped by the frame edge. Arcs rise into empty upper space so they read clearly.",
+      "focus": [
+        0.32,
+        0.5
+      ],
+      "thumb": 0.78
+    },
+    {
+      "id": "one-trip",
+      "title": "One trip, many items",
+      "short": "One trip",
+      "start": 96,
+      "end": 130,
+      "category": "memory",
+      "chapter": "memory",
+      "new": true,
+      "camera": {
+        "shot": "Medium",
+        "angle": "Front-on",
+        "move": "Static",
+        "transition": "Pull back to the full cell row"
+      },
+      "narration": [
+        "There’s a second reason arrays are fast, and it’s easy to miss. When the computer fetches an item from memory, it doesn’t bring back just that one. It grabs a whole armful of neighbors at once, like pulling several books off a shelf together. Because array items sit right next to each other, the next few are already in hand. So reading them in order is quick and smooth."
+      ],
+      "visuals": [
+        "A request reads slot 0.",
+        "A bracket grabs slots 0 to 3 in one trip and sets them in a tray labeled “close at hand”.",
+        "The reading pulse moves through 0, 1, 2, 3 without going back to memory; a second trip brings 4 and 5."
+      ],
+      "motion": [
+        "One slow trip, then several quick reads.",
+        "Counter reads “trips to memory: 1”, then 2.",
+        "Keep it an armful; don’t name the cache."
+      ],
+      "onScreen": [
+        "one trip, many items"
+      ],
+      "composition": "Memory row in the upper half, tray in the lower half. The vertical drop between them is the trip, so give it enough distance to feel.",
+      "focus": [
+        0.5,
+        0.62
+      ],
+      "thumb": 0.4
+    },
+    {
+      "id": "zoom-out",
+      "title": "Zoom out",
+      "short": "Zoom out",
+      "start": 130,
+      "end": 146,
+      "category": "memory",
+      "chapter": "memory",
+      "hero": true,
+      "camera": {
+        "shot": "Medium → extreme wide",
+        "angle": "Front-on",
+        "move": "Fast pull-back, 3 s hold",
+        "transition": "Continuous pull-back"
+      },
+      "narration": [
+        "That neat little block is just one strip in an enormous landscape of memory, packed with everything else your computer is doing.",
+        {
+          "pause": "Pause 3 seconds for the hero shot.",
+          "weight": 7.5
+        }
+      ],
+      "visuals": [
+        "The array becomes one cyan strip in a vast field of memory cells.",
+        "Neighboring cells are filled with other data in muted, varied tints, clearly occupied."
+      ],
+      "motion": [
+        "One continuous pull-back, then a 3-second hold at the widest point.",
+        "Strong sense of scale, no visual noise."
+      ],
+      "onScreen": [
+        "one continuous block"
+      ],
+      "composition": "The array stays at exact center while the field grows around it. No text sits over the strip during the hold.",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "thumb": 0.85
+    },
+    {
+      "id": "fixed-size",
+      "title": "Fixed size",
+      "short": "Fixed size",
+      "start": 146,
+      "end": 164,
+      "category": "cost",
+      "chapter": "limits",
+      "camera": {
+        "shot": "Medium",
+        "angle": "Front-on",
+        "move": "Static, small shake on contact",
+        "transition": "Push back in to close-up"
+      },
+      "narration": [
+        "And that’s where the trouble starts. Our shelf holds six items. A seventh arrives. Can we just add a slot at the end? No. The space right next to our shelf is already taken. Something else lives there, and the shelf can’t stretch into its neighbor."
+      ],
+      "visuals": [
+        "The shelf is full. A new volume, 42, approaches the right end.",
+        "The space next to the shelf is occupied by a muted “other data” block."
+      ],
+      "motion": [
+        "42 nudges down and bounces off the neighbor.",
+        "Amber appears only at the moment of contact."
+      ],
+      "onScreen": [
+        "fixed size",
+        "the neighbor is taken"
+      ],
+      "composition": "Shelf slightly left of center; the occupied neighbor sits on the far right where the eye lands on contact.",
+      "focus": [
+        0.86,
+        0.32
+      ],
+      "thumb": 0.47
+    },
+    {
+      "id": "past-the-end",
+      "title": "Reaching past the end",
+      "short": "Past the end",
+      "start": 164,
+      "end": 190,
+      "category": "cost",
+      "chapter": "limits",
+      "new": true,
+      "camera": {
+        "shot": "Medium",
+        "angle": "Front-on",
+        "move": "Static",
+        "transition": "Continuous from fixed size"
+      },
+      "narration": [
+        "Here’s something the shelf can’t protect you from. Our array has six slots, numbered 0 to 5. Ask for slot 6, and the formula still works out an address: 1000 plus 6 times 4, 1024. That’s past the end of the shelf, in the neighbor’s space. Some languages stop you with an error. Others quietly hand you whatever is there."
+      ],
+      "visuals": [
+        "A query chip reads “slot 6”.",
+        "The formula resolves to 1024, and the pulse jumps past the shelf into the occupied neighbor.",
+        "A “??” item lifts out of the neighbor; two outcomes appear: an error, or the wrong data returned silently."
+      ],
+      "motion": [
+        "Same cyan arc as scene 3, turning amber on landing.",
+        "The neighbor flashes amber once."
+      ],
+      "onScreen": [
+        "slot 6 doesn’t exist",
+        "past the end is someone else’s space"
+      ],
+      "composition": "Same framing as scene 8, so the neighbor is already familiar. The landing point sits where the fixed-size bounce happened; the formula sits below the shelf to keep the arc’s path clear.",
+      "focus": [
+        0.86,
+        0.33
+      ],
+      "thumb": 0.55
+    },
+    {
+      "id": "bigger-shelf",
+      "title": "Moving to a bigger shelf",
+      "short": "Bigger shelf",
+      "start": 190,
+      "end": 210,
+      "category": "cost",
+      "chapter": "limits",
+      "camera": {
+        "shot": "Wide",
+        "angle": "Slightly elevated",
+        "move": "Slow pan following the copies",
+        "transition": "Camera pans to reveal the new shelf"
+      },
+      "narration": [
+        "So when the shelf is full, the computer does what you would do. It finds a longer shelf somewhere with room to spare, moves every item over, one by one, and carries on from there."
+      ],
+      "visuals": [
+        "A longer, empty shelf appears nearby with free space around it.",
+        "Each volume copies across, then 42 slides into slot 6."
+      ],
+      "motion": [
+        "Cell-by-cell transfer with a light sweep.",
+        "The new shelf turns cyan; the old one dims and its slots are released."
+      ],
+      "onScreen": [
+        "copy every item",
+        "bigger shelf → copy → continue"
+      ],
+      "composition": "Diagonal composition: old shelf upper left, new shelf lower right. Copies travel along the diagonal.",
+      "focus": [
+        0.55,
+        0.62
+      ],
+      "thumb": 0.45
+    },
+    {
+      "id": "insert",
+      "title": "Insert in the middle",
+      "short": "Insert",
+      "start": 210,
+      "end": 234,
+      "category": "cost",
+      "chapter": "reshaping",
+      "camera": {
+        "shot": "Medium",
+        "angle": "Front-on",
+        "move": "Static",
+        "transition": "Cut to close-up of the new shelf"
+      },
+      "narration": [
+        "Our new shelf holds 12, 5, 9, 3, 7, 1, with space to spare at the end. Now we want to put 25 right after 5. There’s no gap there.",
+        "So, just like squeezing a book onto a packed shelf, we slide everything after 5 one slot to the right. 1 moves, then 7, then 3, then 9. Only then does 25 fit."
+      ],
+      "visuals": [
+        "25 hovers above the gap between 5 and 9, where there is no room.",
+        "A domino wave from the right end: 1, 7, 3 and 9 each shift one slot.",
+        "25 drops into the freed slot."
+      ],
+      "motion": [
+        "Each volume glows amber only while it moves.",
+        "Counter reads “moves: 4”."
+      ],
+      "onScreen": [
+        "insert in the middle",
+        "everything after it moves"
+      ],
+      "composition": "A wider 10-slot shelf across the midline. 25 hovers near the left-third line; the wave travels right to left toward it.",
+      "focus": [
+        0.3,
+        0.28
+      ],
+      "thumb": 0.55
+    },
+    {
+      "id": "at-scale",
+      "title": "At scale",
+      "short": "At scale",
+      "start": 234,
+      "end": 254,
+      "category": "cost",
+      "chapter": "reshaping",
+      "hero": true,
+      "camera": {
+        "shot": "Extreme wide",
+        "angle": "Low, along the strip",
+        "move": "Dolly along the strip",
+        "transition": "Pull back along the strip"
+      },
+      "narration": [
+        "With six items, that’s four moves. No big deal. But imagine a million items, and we insert at the very front. Every single one has to move.",
+        {
+          "pause": "Pause 3 seconds for the hero shot.",
+          "weight": 7.5
+        },
+        "Reading any item? Still one instant jump. Reshaping the array? That’s where the cost lives."
+      ],
+      "visuals": [
+        "A strip of a million cells recedes into the distance.",
+        "An amber wave rolls down the whole strip while the counter races to 1,000,000.",
+        "Then a cyan pulse jumps instantly to a cell far down the strip."
+      ],
+      "motion": [
+        "The wave runs for about 3 seconds; the jump takes a split second.",
+        "This is the mid-point re-hook: the strongest beat of the video."
+      ],
+      "onScreen": [
+        "reshaping: costly",
+        "reading: instant"
+      ],
+      "composition": "One-point perspective: the strip recedes to a vanishing point near the right edge. Counters top right, text bottom left.",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "room-to-grow",
+      "title": "Room to grow",
+      "short": "Room to grow",
+      "start": 254,
+      "end": 292,
+      "category": "cost",
+      "chapter": "reshaping",
+      "new": true,
+      "camera": {
+        "shot": "Medium wide",
+        "angle": "Front-on",
+        "move": "Static",
+        "transition": "Push in from the million-cell strip to a small shelf"
+      },
+      "narration": [
+        "So if moving is this expensive, how do lists in languages like Python grow all the time? They plan ahead. When the shelf fills up, they don’t grab a shelf just one slot bigger. They grab one twice as big.",
+        "So an array tracks two numbers: how many items it holds, and how much room it has. Most of the time, adding an item just fills a spare slot. The big move happens only now and then, and each time, the next one is further away."
+      ],
+      "visuals": [
+        "A 4-slot shelf with a readout: items and room.",
+        "Adds fill spare slots; when full, a shelf twice as big appears and the items copy across (4 moves, later 8).",
+        "A small bar chart logs the cost of each add: mostly short cyan bars, with rare amber spikes spaced further apart."
+      ],
+      "motion": [
+        "Shelves alternate between two rows, so each copy travels a clear distance.",
+        "Copies glow amber; ordinary adds glow cyan."
+      ],
+      "onScreen": [
+        "double the room",
+        "big moves get rarer"
+      ],
+      "composition": "Shelves on the upper two rows, cost chart along the lower left. The chart is the takeaway, so it stays on screen once it appears.",
+      "focus": [
+        0.28,
+        0.72
+      ],
+      "thumb": 0.62
+    },
+    {
+      "id": "remove",
+      "title": "Remove from the beginning",
+      "short": "Remove",
+      "start": 292,
+      "end": 314,
+      "category": "cost",
+      "chapter": "reshaping",
+      "camera": {
+        "shot": "Wide, split screen",
+        "angle": "Front-on",
+        "move": "Static",
+        "transition": "Split wipe from center"
+      },
+      "narration": [
+        "Removing has the same problem. Take out the first item, and you have a choice. Slide everything left to close the gap, which means a lot of moving. Or leave the slot empty and remember it’s unused. No moving, but now your shelf has holes you have to keep track of."
+      ],
+      "visuals": [
+        "Left: the first volume lifts out and the rest slide left.",
+        "Right: the first volume lifts out and leaves a ghosted empty slot."
+      ],
+      "motion": [
+        "Mirror timing on both sides.",
+        "Left emphasizes movement; right emphasizes the unused slot, which pulses faintly."
+      ],
+      "onScreen": [
+        "shift left",
+        "leave an empty slot"
+      ],
+      "composition": "Symmetrical split with a hairline divider. Each half mirrors the other exactly, so the only difference is the behavior.",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "thumb": 0.8
+    },
+    {
+      "id": "search",
+      "title": "Finding by value",
+      "short": "Search",
+      "start": 314,
+      "end": 358,
+      "category": "cost",
+      "chapter": "searching",
+      "new": true,
+      "camera": {
+        "shot": "Medium → extreme wide",
+        "angle": "Front-on → low",
+        "move": "Cut to a dolly along the strip",
+        "transition": "Cut back to the six-item shelf"
+      },
+      "narration": [
+        "Arrays have one more blind spot. Reaching a position is instant. But what if you don’t know the position? Where is the number 9? The shelf has no idea. The only way to find out is to check the slots one by one, from the start. In a short list, that’s fine. In a million items, you might check every single one.",
+        "Arrays are brilliant when you know where something is, and slow when you only know what it is. That’s exactly the problem hash tables will solve."
+      ],
+      "visuals": [
+        "A chip asks “where is 9?”.",
+        "An amber pulse checks slot 0, then 1, then finds 9 in slot 2: “checks: 3”.",
+        "Cut to the million-cell strip: the pulse crawls along it while the counter races toward 1,000,000.",
+        "End card: “know where it is: 1 step” in cyan, “know what it is: check them all” in amber."
+      ],
+      "motion": [
+        "Checked items dim; the found item lifts with a cyan glow.",
+        "Reuse the scene-12 strip so the two costs visibly rhyme."
+      ],
+      "onScreen": [
+        "check one by one",
+        "a million items, a million checks"
+      ],
+      "composition": "Starts on the familiar shelf, then reuses the one-point perspective strip. The end card sits in the upper half with nothing competing.",
+      "focus": [
+        0.5,
+        0.42
+      ],
+      "thumb": 0.4
+    },
+    {
+      "id": "references",
+      "title": "Names and references",
+      "short": "References",
+      "start": 358,
+      "end": 388,
+      "category": "memory",
+      "chapter": "references",
+      "camera": {
+        "shot": "Medium wide",
+        "angle": "Slightly low",
+        "move": "Slow drift up",
+        "transition": "Cross-dissolve"
+      },
+      "narration": [
+        "So far, our shelf has held small numbers. But what about names? “Leo” is short. “Maximilian” is long. And remember, the shortcut only works if every slot is the same size.",
+        "So instead of squeezing whole names onto the shelf, each slot holds a small, identical ticket that says where the name is really kept. It’s like a valet ticket: you carry a tiny card, and the car is parked somewhere else. The shelf stays neat and fast, no matter how big the real data gets."
+      ],
+      "visuals": [
+        "“Leo” slides into a slot and fits. “Maximilian” overflows its slot, with a brief amber flash.",
+        "Both retract, and every slot fills with an identical small ticket.",
+        "Name cards float elsewhere in memory at different depths, each linked to its ticket by a thin line."
+      ],
+      "motion": [
+        "The shelf stays perfectly aligned while the name cards drift.",
+        "Optional two-second valet inset. Don’t use the word “heap”."
+      ],
+      "onScreen": [
+        "every slot, same size",
+        "stores tickets, not names"
+      ],
+      "composition": "Shelf in the lower third, name cards floating in the upper two thirds. The thin lines are the only thing connecting the two zones.",
+      "focus": [
+        0.5,
+        0.3
+      ],
+      "thumb": 0.82
+    },
+    {
+      "id": "grids",
+      "title": "Grids",
+      "short": "Grids",
+      "start": 388,
+      "end": 428,
+      "category": "memory",
+      "chapter": "grids",
+      "hero": true,
+      "new": true,
+      "camera": {
+        "shot": "Full frame → medium",
+        "angle": "Front-on",
+        "move": "Push-in on the photo, then static",
+        "transition": "Cross-dissolve to the opening photo"
+      },
+      "narration": [
+        "Remember that photo from the start? It’s a grid: rows and columns. But memory is just one long line. So the computer lays the rows end to end, one after another, in a single array.",
+        "To find the pixel in row 2, column 3, it skips two full rows of six, then three more slots. Row times width, plus column. The same shortcut, one step bigger."
+      ],
+      "visuals": [
+        "The opening photo returns; a 4 × 6 block of pixels is outlined and enlarged into a grid.",
+        "Each row peels off and lines up end to end into one long strip, with row brackets underneath.",
+        "A chip asks for row 2, column 3; two rows are skipped, then three slots, and the pulse lands on slot 15."
+      ],
+      "motion": [
+        "Rows peel off one at a time, top to bottom.",
+        "The formula builds as the pulse travels: 2 × 6 + 3 = 15."
+      ],
+      "onScreen": [
+        "a grid is rows and columns",
+        "stored as one long row",
+        "row × width + column"
+      ],
+      "composition": "Opens on the scene-1 framing to close the loop. The strip runs nearly edge to edge along the lower third; the formula owns the upper third.",
+      "focus": [
+        0.6,
+        0.33
+      ],
+      "thumb": 0.8
+    },
+    {
+      "id": "trade-off",
+      "title": "The trade-off",
+      "short": "Trade-off",
+      "start": 428,
+      "end": 446,
+      "category": "payoff",
+      "chapter": "wrap-up",
+      "camera": {
+        "shot": "Wide",
+        "angle": "Front-on",
+        "move": "Static tableau",
+        "transition": "Motifs shrink into four panels"
+      },
+      "narration": [
+        "So here’s the deal with arrays. They’re ordered, predictable, and incredibly fast to read. But growing them, inserting in the middle, removing from the front, or searching by value all take extra work."
+      ],
+      "visuals": [
+        "Four motifs side by side: the cyan jump, the amber shift, the copy to a bigger shelf, and the slow scan."
+      ],
+      "motion": [
+        "Subtle looping movement in each motif."
+      ],
+      "onScreen": [
+        "fast to read",
+        "costly to reshape",
+        "slow to search"
+      ],
+      "composition": "Four equal panels on one horizontal band, in the order the video taught them. Headline words sit above in the upper third.",
+      "focus": [
+        0.5,
+        0.47
+      ],
+      "thumb": 0.5
+    },
+    {
+      "id": "everywhere",
+      "title": "Arrays are everywhere",
+      "short": "Everywhere",
+      "start": 446,
+      "end": 466,
+      "category": "payoff",
+      "chapter": "wrap-up",
+      "camera": {
+        "shot": "Medium",
+        "angle": "Front-on",
+        "move": "Morph cuts, then settle",
+        "transition": "The strip collapses back to six positions"
+      },
+      "narration": [
+        "And arrays are everywhere. A video is a sequence of frames. Step counts, temperature readings, a price history: all numbers in order. Whenever data naturally falls into line, an array is usually the first tool we reach for."
+      ],
+      "visuals": [
+        "Three quick morphs grow from the same six positions: film frames, a bar chart of daily steps, a line of temperatures.",
+        "Collapse back to the clean single shelf."
+      ],
+      "motion": [
+        "Every application grows out of the same array, never a hard cut."
+      ],
+      "onScreen": [
+        "arrays are everywhere"
+      ],
+      "composition": "Every morph uses the same six horizontal positions, so the array stays recognizable underneath.",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "thumb": 0.45
+    },
+    {
+      "id": "whats-next",
+      "title": "What’s next",
+      "short": "What’s next",
+      "start": 466,
+      "end": 480,
+      "category": "payoff",
+      "chapter": "wrap-up",
+      "camera": {
+        "shot": "Wide",
+        "angle": "Front-on",
+        "move": "Slow drift back",
+        "transition": "Continuous"
+      },
+      "narration": [
+        "But what if things need to be added and removed all the time? Then we need a structure that lets data live in separate places and still stay connected. That’s next: linked lists."
+      ],
+      "visuals": [
+        "The volumes lift off the shelf and drift apart to different places.",
+        "Thin connecting lines appear between them as the shelf fades out."
+      ],
+      "motion": [
+        "Slow, calm, a little open-ended."
+      ],
+      "onScreen": [
+        "next: linked lists"
+      ],
+      "composition": "Items spread across the full frame; the empty center is where the shelf used to be.",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "thumb": 0.85
+    }
+  ],
+  "production": {
+    "heroShots": [
+      {
+        "title": "At scale (scene 12, 3:54).",
+        "text": "The million-cell amber wave against the instant cyan jump. It lands near the middle as the re-hook."
+      },
+      {
+        "title": "Cold open and grid bookend (scenes 1 and 17).",
+        "text": "Same photo, same pixel grid, both times."
+      },
+      {
+        "title": "Zoom out (scene 7).",
+        "text": "Neighbors must read as occupied, which sets up scenes 8 and 9."
+      }
+    ],
+    "continuity": [
+      "The shelf and the array are one object: slot width, spacing and camera angle carry through scene 4.",
+      "Values stay 12, 5, 9, 3, 7, 1, then 42 and 25.",
+      "Scenes 12 and 15 reuse the same million-cell strip, so the two costs visibly rhyme.",
+      "Counters share one style and sit top right every time.",
+      "Occupied memory always uses the same muted tints."
+    ],
+    "openQuestions": [
+      "Record a scratch VO to confirm timings. Scenes 9 and 13 are the tightest fits.",
+      "Which photo for the cold open? Simple, clear shapes that read at low resolution.",
+      "Keep or drop the two-second valet inset in scene 16."
+    ]
+  },
+  "look": {
+    "notes": "",
+    "refs": []
+  }
+}

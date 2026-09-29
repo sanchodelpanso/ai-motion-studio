@@ -64,6 +64,8 @@ createInterface({ input: process.stdin }).on('line', line => {
     case 'render':
       return say({ id: req.id, ok: true, engine: 'BLENDER_EEVEE', frame: req.frame ?? 1,
         images: (req.angles ?? [35]).map(a => ({ azimuth: a, data: PIXEL })) });
+    case 'import':
+      return say({ id: req.id, ok: true, imported: ['model'], actions: [], scene: scene() });
     case 'export':
       writeFileSync(req.path, glb(req.animation !== false));
       return say({ id: req.id, ok: true, path: req.path, bytes: 1, scene: scene() });

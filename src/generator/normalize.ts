@@ -1,4 +1,5 @@
-import { CAMERA_PROPS, HEX_COLOR, ID_PATTERN, PRIMITIVES, STEP_COMMON, VERBS, propsFor, type PropSpec, type SceneDoc, type SceneObject, type Step } from '../engine/index.ts';
+import { ASPECTS, CAMERA_PROPS, HEX_COLOR, ID_PATTERN, LIGHTING_PRESETS, PRIMITIVES, STAGE_LIMITS, STEP_COMMON, VERBS, propsFor, type PropSpec, type SceneDoc, type SceneObject, type StageDef, type Step } from '../engine/index.ts';
+import { lightingIds } from './lights.ts';
 import { SHAPES } from './prompt.ts';
 
 // Local models get the idea right more often than the exact format. This turns their output into a
@@ -93,7 +94,9 @@ export function normalizeScene(raw: unknown, { together = true }: { together?: b
   rawObjects.forEach((item, i) => {
     if (!isObj(item)) return fix(`dropped objects[${i}]: not an object`);
     const o: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(item)) o[KEY_ALIASES[k] && !(KEY_ALIASES[k] in item) ? KEY_ALIASES[k] : k] = v;
+    // An alias never renames a property the object's own type has: a light's "kind" is not a shape.
+    const own = propsFor(String(item.type ?? '').toLowerCase());
+    for (const [k, v] of Object.entries(item)) o[KEY_ALIASES[k] && !(KEY_ALIASES[k] in item) && !own?.[k] ? KEY_ALIASES[k] : k] = v;
     if (isObj(o.material)) { for (const k of ['color', 'roughness', 'metalness', 'opacity']) if (o[k] === undefined && o.material[k] !== undefined) o[k] = o.material[k]; delete o.material; }
 
     let type = String(o.type ?? '').toLowerCase();
@@ -238,7 +241,34 @@ export function normalizeScene(raw: unknown, { together = true }: { together?: b
 
   if (together) runContinuousTogether(timeline, objects, fix);
   const title = typeof root.title === 'string' && root.title.trim() ? root.title.trim().slice(0, 120) : 'Generated model';
-  return { doc: { version: 1, title, objects, timeline }, fixes };
+  const stage = normalizeStage(root.stage, fix);
+  return { doc: { version: 1, title, ...(stage && { stage }), objects, timeline }, fixes };
+}
+
+/** The reply's stage settings, each read and brought into range; anything unreadable is left out. */
+function normalizeStage(raw: unknown, fix: (m: string) => void): Partial<StageDef> | undefined {
+  if (!isObj(raw)) return undefined;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(raw)) {
+    if (v === null || v === undefined) continue;
+    const n = num(v);
+    if (k === 'background') {
+      const c = toColor(v);
+      if (c) out[k] = c; else fix(`stage: dropped background ${JSON.stringify(v)?.slice(0, 30)}`);
+    } else if (k === 'lighting' || k === 'aspect') {
+      const options: readonly string[] = k === 'lighting' ? LIGHTING_PRESETS : Object.keys(ASPECTS);
+      if (options.includes(String(v))) out[k] = String(v); else fix(`stage: ignored ${k} "${v}"`);
+    } else if (k === 'floor') out[k] = v === true || v === 'true';
+    else if (k === 'floorY') { if (n !== undefined) out[k] = n; else fix('stage: dropped floorY'); }
+    else if (k in STAGE_LIMITS) {
+      if (n === undefined) { fix(`stage: dropped ${k}`); continue; }
+      const max = STAGE_LIMITS[k as keyof typeof STAGE_LIMITS];
+      const clamped = Math.min(max, Math.max(0, n));
+      if (clamped !== n) fix(`stage.${k} ${n} → ${clamped} (it runs from 0 to ${max})`);
+      out[k] = clamped;
+    } else fix(`stage: removed unsupported "${k}"`);
+  }
+  return Object.keys(out).length ? out as Partial<StageDef> : undefined;
 }
 
 const len = (v: unknown) => Array.isArray(v) ? Math.hypot(...(v as number[])) : 0;
@@ -251,6 +281,8 @@ const isIdentity = (o: SceneObject) => len(o.position) < 1e-6 && len(o.rotation)
  */
 function adoptOrphans(objects: SceneObject[], fix: (m: string) => void) {
   const groups = objects.filter(o => o.type === 'group');
+  // A light left at the top is placed in the world on purpose: a key light must not ride along with the model.
+  const lighting = lightingIds(objects);
   for (const o of objects) {
     if (o.parent || o.type === 'group' && groups.every(g => g === o)) continue;
     const match = groups
@@ -263,7 +295,7 @@ function adoptOrphans(objects: SceneObject[], fix: (m: string) => void) {
   }
   // Only the first object can be the root (the prompt asks for it first): an identity group lower in the
   // list may be an orbit or pivot, and adopting parts into it would make them turn with it.
-  const tops = objects.filter(o => !o.parent);
+  const tops = objects.filter(o => !o.parent && !lighting.has(o.id));
   const root = objects[0]?.type === 'group' && !objects[0].parent && isIdentity(objects[0]) ? objects[0] : undefined;
   if (root && tops.length > 1) {
     for (const o of tops) if (o !== root) o.parent = root.id;

@@ -80,6 +80,23 @@ export function drawText(style: TextStyle, maxPx = PX): DrawnText {
   return { canvas, width: canvas.width / px, height: canvas.height / px };
 }
 
+/**
+ * Glyph edges are blended by alpha. Drawn straight to the screen, three.js blends in display (sRGB) space;
+ * drawn into the linear target the finish renders through (tools like depth of field), it blends in linear
+ * light, and dark text on a light face comes out thinner. Where the output is linear, the edge alpha is
+ * remapped to what display-space blending gives, exactly for dark text on a light face and for light text
+ * on a dark one, so switching an effect on never changes the weight of the type.
+ */
+const DISPLAY_SPACE_EDGES = /* glsl */ `
+  if (linearToOutputTexel(vec4(0.25)).r < 0.3) {
+    float ink = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+    diffuseColor.a = ink < 0.18 ? 1.0 - pow(1.0 - diffuseColor.a, 2.2) : pow(diffuseColor.a, 2.2);
+  }
+  #include <opaque_fragment>`;
+const displaySpaceEdges = (shader: { fragmentShader: string }) => {
+  shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', DISPLAY_SPACE_EDGES);
+};
+
 const GEOMETRY = {
   center: new THREE.PlaneGeometry(1, 1),
   left: new THREE.PlaneGeometry(1, 1).translate(0.5, 0, 0),
@@ -106,6 +123,7 @@ export class TextMesh extends THREE.Mesh<THREE.PlaneGeometry, THREE.MeshStandard
       ? new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.75, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false })
       : new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, depthWrite: false }));
     this.material.userData.alwaysTransparent = true;
+    this.material.onBeforeCompile = displaySpaceEdges;
     this.renderOrder = 1;
   }
 

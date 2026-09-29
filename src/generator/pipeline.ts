@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { compile, validateScene, type Issue, type SceneDoc } from '../engine/index.ts';
 import { MOTION_HEADROOM, frameScene, sceneExtent, type PartBox } from './frame.ts';
+import { withoutLighting } from './lights.ts';
 import { normalizeScene } from './normalize.ts';
 import type { ChatClient, ChatMessage, ChatResult } from './ollama.ts';
 import { parsePartial, parseReply } from './partial.ts';
@@ -44,6 +45,8 @@ export interface GenerationTask {
   /** Serialize a valid draft back into this task's response schema for a review turn. */
   output?(doc: SceneDoc): unknown;
   quality(doc: SceneDoc): string[];
+  /** What a review turn should check, when it differs from a full model-and-motion review. */
+  checklist?: string;
 }
 
 export interface DraftReview {
@@ -138,22 +141,35 @@ export function gradeScene(doc: SceneDoc): number {
   return s.loose.length * 3 + Math.max(0, s.spread - MOTION_HEADROOM) * 2;
 }
 
-/** Problems that pass validation but make a useless result, worth one more try. */
-export function qualityProblems(doc: SceneDoc): string[] {
+/** What is wrong with the model itself, whatever it does over time. */
+export function modelProblems(doc: SceneDoc): string[] {
   const shapes = doc.objects.filter(o => o.type !== 'group' && o.type !== 'bone' && o.type !== 'light');
   const out: string[] = [];
   if (!shapes.length) out.push('The scene has no shapes. Build the model from several shapes.');
-  else if (shapes.length < 3) out.push(`The model has only ${shapes.length} shape(s). Break it into more parts so it is recognizable.`);
+  // A model file (from Blender or TRELLIS) is a whole object in one part.
+  else if (shapes.length < 3 && !shapes.some(o => o.type === 'model')) out.push(`The model has only ${shapes.length} shape(s). Break it into more parts so it is recognizable.`);
   const colors = new Set(shapes.map(o => o.color).filter(c => typeof c === 'string'));
   if (shapes.length >= 6 && colors.size < 2 && !shapes.some(o => o.type === 'model')) out.push('The model is visually flat. Use at least two purposeful colors for body, accents, and details.');
-  const valid = validateScene(doc).ok;
-  if (!doc.timeline.some(s => s.do !== 'wait' && s.do !== 'orbit')) out.push('Nothing is animated. Add steps that move, turn or reveal parts of the model.');
-  else if (valid) {
-    const length = compile(doc).contentEnd;
-    if (length < 4) out.push(`The animation lasts only ${length.toFixed(1)} seconds. Make the main motion last 8-15 seconds: longer durations, and "repeat" for continuous motion.`);
-  }
-  if (valid) out.push(...stagingProblems(doc));
   return out;
+}
+
+/** What is wrong with the animation: missing, or too short to read. Lights switching on and off are not motion. */
+export function motionProblems(doc: SceneDoc): string[] {
+  const motion = withoutLighting(doc);
+  if (!motion.timeline.some(s => s.do !== 'wait' && s.do !== 'orbit')) return ['Nothing is animated. Add steps that move, turn or reveal parts of the model.'];
+  if (!validateScene(doc).ok) return [];
+  const length = compile(motion).contentEnd;
+  return length < 4 ? [`The animation lasts only ${length.toFixed(1)} seconds. Make the main motion last 8-15 seconds: longer durations, and "repeat" for continuous motion.`] : [];
+}
+
+/** Problems that pass validation but make a useless result, worth one more try. */
+export function qualityProblems(doc: SceneDoc): string[] {
+  return [...modelProblems(doc), ...motionProblems(doc), ...(validateScene(doc).ok ? stagingProblems(doc) : [])];
+}
+
+/** The same checks for a still scene, which is not expected to move. */
+export function stillProblems(doc: SceneDoc): string[] {
+  return [...modelProblems(doc), ...(validateScene(doc).ok ? stagingProblems(doc) : [])];
 }
 
 /** Drop the steps and objects that still have errors, so there is always something to look at. */
@@ -285,7 +301,7 @@ export async function generateScene(o: GenerateOptions): Promise<GenerateResult>
           try { feedback = await o.review(framed, reviewsUsed); }
           catch (e) { feedback = { text: `The automatic storyboard could not be rendered (${(e as Error).message}). Perform the same careful visual and timing review yourself.` }; }
         }
-        messages = reviewMessages(first, task.output?.(keep.doc) ?? modelView(keep.doc), feedback.text, feedback.images);
+        messages = reviewMessages(first, task.output?.(keep.doc) ?? modelView(keep.doc), feedback.text, feedback.images, task.checklist);
         mode = 'review';
         continue;
       }

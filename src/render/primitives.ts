@@ -16,6 +16,8 @@ export interface UpdateContext {
   restVersion: number;
   /** Editing aids the studio draws and renders leave out, such as bone markers. */
   helpers: boolean;
+  /** Soft shadow maps are on, which point lights cannot cast into. */
+  softShadows: boolean;
 }
 
 const v3 = (v: unknown) => v as Vec3;
@@ -645,7 +647,8 @@ class Light extends Primitive {
     light.color.set(s(p.color) || '#ffffff');
     this.brightness = Math.max(0, n(p.intensity ?? 12));
     light.intensity = this.brightness * this.currentOpacity;
-    light.castShadow = p.castShadow === true;
+    // Soft (variance) shadow maps have no point-light variant, so a point light casts none while they are on.
+    light.castShadow = p.castShadow === true && !(ctx.softShadows && light instanceof THREE.PointLight);
     if (light instanceof THREE.PointLight || light instanceof THREE.SpotLight) light.distance = Math.max(0, n(p.distance ?? 0));
     if (light instanceof THREE.SpotLight) {
       light.angle = THREE.MathUtils.degToRad(Math.min(89, Math.max(1, n(p.angle ?? 40))));

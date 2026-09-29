@@ -6,7 +6,8 @@ places that file as a `model` object and animates it.
 
 ## The loop
 
-1. `blender_reset` — start from an empty scene. Do this once, first.
+1. The workspace is cleared for you before your first call: an empty scene, metric units, no helpers from
+   an earlier request. `blender_reset` clears it again if you need to start over.
 2. `blender_script` — build geometry with Python. Small scripts, one part at a time.
 3. `blender_render` — look at what you built from two or three angles. **Do this after every part.**
    Modeling blind is the single biggest cause of a bad result.
@@ -172,6 +173,20 @@ scene.frame_start, scene.frame_end = 1, 48      # 48 frames at 24 fps = 2.0 seco
 Make a looping cycle **identical at the first and last frame**, so `play` with `repeat` joins seamlessly.
 
 `blender_render` takes a `frame`, so render the middle of a motion to check it, not only frame 1.
+
+## Changing a model from the library
+
+Every request starts from a cleared workspace, so a change to a model built earlier starts with `blender_open`, which
+imports its GLB. What comes in:
+
+- The parts as they were exported, with their names. Groups from a CS Motion scene arrive as **empties**
+  named after the group, at the group's pivot: rotate the empty to turn everything inside it.
+- glTF is Y-up; the importer converts it, so the model stands on Z = 0 facing -Y as usual.
+- Its clips come back as actions. Keep them, unless you are asked to change them, so they export again.
+- Modifiers were applied on export, so the parts are plain meshes now. Edit them, or replace a part with a
+  new one of the same name at the same pivot.
+
+Check `blender_scene` straight after opening, and render it once, before you change anything.
 
 ## Before you export
 

@@ -54,6 +54,13 @@ Then `{ "do": "by", "target": "shoulder", "props": { "rotation": [0, 0, 120] } }
 - Readable text: block text is half the block height by default; annotation text ≥ 0.3 units; captions ≤ 90 characters. Numbers read best in blocks; words read best in captions and text objects.
 - Lighting "studio" for most scenes; "dramatic" for a reveal; "soft" for dense diagrams.
 
+## Finish: from diagram to photograph
+The finish is what makes a shot look filmed rather than drawn. It is off by default; turn it on for any shot that should feel like motion design rather than a diagram.
+- A tactile, physical look: `stage.ao` 0.7-1 (surfaces darken where they meet, things sit on each other), `stage.shadowSoftness` 0.4-0.6 (a large soft key light), `stage.vignette` 0.3, `stage.grain` 0.2.
+- Depth of field leads the eye: `camera.aperture` 0.3-0.6 and `camera.focus` on the object the narration is about, e.g. `"focus": "row"`; everything nearer or farther softens. Keep anything the viewer must read in focus. Captions are never blurred.
+- A focus pull moves attention without moving the camera: `{ "do": "camera", "focus": "slot4", "duration": 0.8 }`. Focus on an object id follows it while it moves.
+- A tabletop or macro look: the camera low over a surface (looking 25-40° down), a narrow `fov` (20-30), aperture 0.5 and focus on the hero object, so the surface falls off softly in front and behind.
+
 ## Motion rules that keep the explanation honest
 - Direct access (read by index) highlights the target directly. Never scan past earlier cells for it.
 - Search moves a pointer one cell at a time: `move` the pointer, `highlight` with `hold` for each comparison, then mark the match green.
@@ -135,6 +142,8 @@ _Generated from `src/engine/registry.ts`; do not edit by hand._
 - `stage.lighting`: "studio" (soft key light + reflections), "soft" (flat, low contrast), "dramatic" (hard key, deep shadows).
 - `stage.aspect`: "16:9" (1280×720), "9:16" (720×1280), "1:1" (960×960), "4:3" (1024×768).
 - `stage.floor`: shadow-catching floor at `floorY`. Put objects' bottoms at or above it (a unit block at y=0 has its bottom at -0.5).
+- `stage.ambient`, `keyLight`, `shadowStrength`, `exposure`: multipliers on the lighting preset; 1 leaves it as it is.
+- The finish, effects on the rendered frame, each 0-1 and 0 (off) by default: `stage.ao` ambient occlusion, a soft darkening where surfaces meet and contact shadows under things that rest on others (0.6-1 for tactile, physical-looking objects); `stage.shadowSoftness` blurs cast shadows into soft ones (0.3-0.7 for a large, soft key light; point lights cast no shadow while it is on); `stage.vignette` darkens the frame edges (0.2-0.5); `stage.grain` adds film grain (0.1-0.4). Together with the camera's `aperture` (depth of field) they turn a clean diagram into a photographic shot.
 - `meta.reference`: optional image path (relative to scenes/) shown as an overlay in the studio for matching a reference.
 
 ## Objects
@@ -428,7 +437,17 @@ Invisible container. Set `parent` on children to move, fade or scale them togeth
 
 No extra properties.
 
-The camera is not an object, but `to`/`by`/`set` steps can target `"camera"` with props `position`, `lookAt`, `fov`.
+### The camera
+
+The camera is not an object. Its settings (`camera` in the document) are below; the `camera` step animates any of them, and `to`/`by`/`set` steps can target `"camera"` with the same props. Depth of field: `aperture` sets how shallow it is and `focus` what stays sharp; give `focus` an object id to keep a moving object sharp, and animate it for a focus pull.
+
+| prop | kind | default | notes |
+|---|---|---|---|
+| `position` | vec3 | [0,1.5,12] | Camera location. |
+| `lookAt` | vec3 | [0,0,0] | Point the camera looks at. |
+| `fov` | number | 32 | Vertical field of view in degrees. |
+| `aperture` | number | 0 | Depth of field, 0-1: 0 keeps everything sharp; 0.2 softens what is far from the focus; 0.6 is a shallow macro look. Blur grows with distance from the focus, relative to how far away the focus is. |
+| `focus` | anchor | null | What stays sharp: a point, an object id (focus follows it as it moves), or {"id", "offset"}. Left out, the camera focuses on its lookAt point. Animate it for a focus pull. |
 
 ## Timeline
 
@@ -575,7 +594,7 @@ Default duration 0.6s, ease inOutCubic, target: required.
 
 Default duration 0.6s, ease inOutCubic, target: required.
 
-#### `camera` — Move the camera. Give any of position, lookAt, fov.
+#### `camera` — Move the camera. Give any of position, lookAt, fov, aperture, focus.
 
 Default duration 1.2s, ease inOutCubic, no target.
 
@@ -584,6 +603,8 @@ Default duration 1.2s, ease inOutCubic, no target.
 | `position` | vec3 |  | New camera position. |
 | `lookAt` | vec3 |  | New look-at point. |
 | `fov` | number |  | New field of view. |
+| `aperture` | number |  | New depth of field, 0-1. |
+| `focus` | vec3|id |  | New focus: a point or an object id. A focus pull. |
 
 #### `orbit` — Circle the camera around its lookAt point.
 

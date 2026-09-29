@@ -14,7 +14,7 @@ let job: Live | null = null;
 let last: BuildDone | null = null;
 
 const publicJob = (j: Live, since: number): BuildJob => ({
-  id: j.id, prompt: j.prompt, engine: j.engine, transport: j.transport, model: j.model, started: j.started,
+  id: j.id, prompt: j.prompt, engine: j.engine, transport: j.transport, mode: j.mode, ...(j.base && { base: j.base }), model: j.model, started: j.started,
   events: j.events.slice(Math.max(0, since)),
 });
 
@@ -23,7 +23,7 @@ export function startBuildJob(input: BuildRequest): BuildJob {
   if (job && !last) throw Object.assign(new Error('A model is already being built. Wait for it or cancel it.'), { status: 409 });
   const current: Live = {
     id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
-    prompt: input.prompt, engine: input.engine, transport: input.transport ?? 'headless', model: input.model,
+    prompt: input.prompt, engine: input.engine, transport: input.transport ?? 'headless', mode: input.mode ?? 'build', ...(input.base && { base: input.base }), model: input.model,
     started: Date.now(), events: [], controller: new AbortController(),
   };
   job = current;
@@ -31,7 +31,7 @@ export function startBuildJob(input: BuildRequest): BuildJob {
   const push = (e: AgentEvent) => { if (current.events.length < MAX_EVENTS) current.events.push(e); };
 
   runBlenderBuild({
-    engine: input.engine, transport: input.transport, model: input.model, prompt: input.prompt, effort: input.effort,
+    engine: input.engine, transport: input.transport, mode: input.mode, base: input.base, images: input.images, model: input.model, prompt: input.prompt, effort: input.effort,
     vision: input.vision, numCtx: input.numCtx, maxSteps: input.maxSteps,
     signal: current.controller.signal, onEvent: push,
   }).then(

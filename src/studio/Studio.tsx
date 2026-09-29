@@ -464,8 +464,9 @@ export default function Studio() {
         </div>
         {doc.meta?.reference !== undefined && <button className={`btn ghost${showRef ? ' on' : ''}`} onClick={() => setShowRef(s => !s)}>Reference</button>}
         <div className="spacer" />
+        <a className="btn generate-link" href="/storyboard.html">Storyboard</a>
         <a className="btn generate-link" href="/generate.html">Generate</a>
-        <button className="btn" onClick={() => setStoryboardOpen(true)}>Storyboard</button>
+        <button className="btn" onClick={() => setStoryboardOpen(true)} title="Every scene in order, as one sequence">Sequence</button>
         <button className={`btn ghost${focusMode ? ' on' : ''}`} onClick={() => { setPlaying(false); setFocusMode(true); }} title="Clean presentation view (P)">Present</button>
         <button className={`icon-btn panel-toggle${rightOpen ? ' on' : ''}`} aria-label="Toggle inspector" onClick={() => setRightOpen(value => !value)}>◫</button>
         <input ref={importRef} className="visually-hidden" type="file" accept="application/json,.json" aria-label="Import scene JSON" onChange={e => { const file = e.target.files?.[0]; if (file) importScene(file); }} />

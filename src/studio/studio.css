@@ -55,6 +55,11 @@ svg path[fill="none"] { stroke-width: 1.6; }
 .save-state.pending, .save-state.saving { color: var(--ink); }
 .save-state.invalid, .save-state.error { color: var(--err); background: #3a2226; cursor: pointer; }
 .spacer { flex: 1; }
+/* Page navigation, shared by the Generate and Storyboard pages. */
+.gen-nav { display: flex; gap: 2px; padding-left: 12px; border-left: 1px solid var(--line); }
+.gen-nav a { padding: 6px 11px; border-radius: 7px; color: var(--muted); text-decoration: none; }
+.gen-nav a:hover { color: var(--ink); background: var(--raised); }
+.gen-nav a[aria-current="page"] { color: var(--ink); background: var(--raised); box-shadow: inset 0 -2px var(--accent); }
 .tool-group { display: flex; gap: 2px; }
 .icon-btn { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; color: var(--muted); }
 .icon-btn:hover:not(:disabled) { background: var(--raised); color: var(--ink); }

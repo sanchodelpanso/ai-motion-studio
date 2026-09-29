@@ -96,9 +96,13 @@ async function chatWithRetry(chat: ChatClient, request: Parameters<ChatClient['c
 const MAX_RESULT = 30_000;
 const trim = (s: string) => s.length > MAX_RESULT ? `${s.slice(0, MAX_RESULT)}\n…(cut)` : s;
 
-export function connectSceneTools() {
+/** `env` configures the server for one run, such as the reference pictures a shot build hands it. */
+export function connectSceneTools(env: Record<string, string> = {}) {
   const client = new Client({ name: 'cs-motion-agent', version: '0.1.0' });
-  const transport = new StdioClientTransport({ command: process.execPath, args: ['--import', 'tsx', 'mcp/server.ts'], cwd: ROOT, stderr: 'ignore' });
+  const transport = new StdioClientTransport({
+    command: process.execPath, args: ['--import', 'tsx', 'mcp/server.ts'], cwd: ROOT, stderr: 'ignore',
+    ...(Object.keys(env).length && { env: { ...process.env, ...env } as Record<string, string> }),
+  });
   return { client, connected: client.connect(transport) };
 }
 
@@ -164,8 +168,9 @@ export async function runToolAgent(o: AgentOptions): Promise<AgentResult> {
         messages.push({ role: 'tool', tool_name: call.name, content: trim(text) || (ok ? 'Done.' : 'That call failed.') });
         // Images only help a model that can see them; otherwise say they exist and move on.
         if (images.length) {
+          const references = call.name.endsWith('_references');
           messages.push(o.vision
-            ? { role: 'user', content: 'This is what you just rendered. Check it: overlapping or off-frame objects, unreadable text, captions covering something, wrong order.', images: images.map(i => i.data!) }
+            ? { role: 'user', content: references ? 'These are the reference pictures, in the order of the captions above.' : 'This is what you just rendered. Check it: overlapping or off-frame objects, unreadable text, captions covering something, wrong order.', images: images.map(i => i.data!) }
             : { role: 'user', content: `${images.length} image(s) were rendered and saved. You cannot see images, so judge the scene from the timing outline and the validation instead.` });
         }
       }

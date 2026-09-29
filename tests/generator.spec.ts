@@ -16,6 +16,13 @@ const SCENE = {
   ],
 };
 
+// What the lighting step's model replies: a lamp fixed in the world that flickers once the top is spinning.
+const LIGHTING = {
+  stage: { lighting: 'dramatic', ambient: 0.3, keyLight: 0.2, background: '#101522' },
+  lights: [{ id: 'lamp', type: 'light', parent: '', kind: 'spot', position: [2, 4, 3], aim: [0, 0.6, 0], color: '#ffd9a8', intensity: 30 }],
+  timeline: [{ do: 'to', target: 'lamp', props: { intensity: 5 }, at: 1, duration: 0.1, ease: 'linear', repeat: 6, yoyo: true }],
+};
+
 test('draft review endpoint returns a timing report and a rendered storyboard', async ({ request }) => {
   const scene = {
     version: 1, title: 'Review top',
@@ -51,7 +58,8 @@ async function mockOllama(page: Page, requests: OllamaRequest[]) {
     const body = r.request().postDataJSON();
     requests.push(body);
     const refining = body.messages.some((m: { content: string }) => m.content.startsWith('Here is the current scene'));
-    const reply = refining
+    const reply = body.messages[0].content.includes('lighting designer') ? LIGHTING
+      : refining
       ? { ...SCENE, objects: SCENE.objects.map(o => o.id === 'body' ? { ...o, color: '#3b7dd8' } : o) }
       : SCENE;
     const text = JSON.stringify(reply);
@@ -72,22 +80,51 @@ test('generate, refine and save a model with a (mocked) local model', async ({ p
   await expect(page.getByRole('status').filter({ hasText: 'Ollama mock' })).toBeVisible();
   await expect(page.getByRole('combobox', { name: 'Ollama model' })).toHaveValue('mock-coder:7b');
 
-  await page.getByRole('button', { name: 'a windmill whose blades turn' }).click();
+  await page.getByRole('button', { name: 'a windmill with four sails' }).click();
   await page.getByRole('button', { name: /^Generate/ }).click();
   await expect(page.locator('.gen-versions li')).toHaveCount(1);
   await expect(page.locator('.gen-title')).toHaveText('Spinning top');
   await expect(page.locator('.gen-attempts li').first()).toContainText('accepted');
   await page.locator('.gen-attempts details summary').first().click();
   await expect(page.locator('.gen-attempts')).toContainText('removed unsupported "texture"');
-  expect(requests[0].messages[1].content).toContain('a windmill whose blades turn');
+  expect(requests[0].messages[1].content).toContain('Build this still 3D scene: a windmill with four sails');
   expect(requests[0].options?.num_ctx).toBe(32768);
   expect(requests[1].messages.at(-1)!.content).toContain('Storyboard moments');
 
-  await page.getByLabel('Change this model').fill('make the body blue');
+  // Step 1 is a still scene: the timeline in the reply is dropped until the scene is animated.
+  await expect(page.locator('.gen-versions li').first()).toContainText('still');
+  await expect(page.locator('.gen-attempts')).toContainText('stays still until you animate it');
+  await expect(page.getByRole('button', { name: 'Animate', exact: true })).toBeDisabled();
+
+  // Step 2: change the scene as often as needed.
+  await page.getByLabel('Change the scene').fill('make the body blue');
   await page.getByRole('button', { name: 'Apply change' }).click();
   await expect(page.locator('.gen-versions li')).toHaveCount(2);
-  expect(requests[2].messages[1].content).toContain('"id":"body"');
-  expect(requests[2].messages[1].content).toContain('make the body blue');
+  // Found by its content: how many review turns come before it depends on the review setting.
+  const edit = requests.find(r => r.messages[1].content.includes('make the body blue'))!;
+  expect(edit.messages[1].content).toContain('"id":"body"');
+  expect(edit.messages[1].content).not.toContain('"timeline"');
+
+  // Step 3: animate it. Only a timeline is asked for, and the blue body stays.
+  await page.getByRole('button', { name: 'drive forward while the wheels spin' }).click();
+  await page.getByRole('button', { name: 'Animate', exact: true }).click();
+  await expect(page.locator('.gen-versions li')).toHaveCount(3);
+  await expect(page.locator('.gen-versions li').first()).toContainText('animate: drive forward');
+  const animate = requests.find(r => r.messages[1].content.includes('Animate it: drive forward'))!;
+  expect(animate.messages[0].content).toContain('3D animator');
+  expect(animate.messages[1].content).toContain('The scene has no animation yet');
+  await expect(page.getByRole('button', { name: 'Update animation' })).toBeVisible();
+
+  // Step 4: light it. Only the lighting is asked for, and the parts and their motion stay as they are.
+  await page.getByRole('button', { name: 'night, lit by one flickering lamp' }).click();
+  await page.getByRole('button', { name: 'Light scene' }).click();
+  await expect(page.locator('.gen-versions li')).toHaveCount(4);
+  await expect(page.locator('.gen-versions li').first()).toContainText('light: night, lit by one flickering lamp');
+  await expect(page.locator('.gen-versions li').first()).toContainText('1 light');
+  const light = requests.find(r => r.messages[1].content.includes('Light it: night, lit by one flickering lamp'))!;
+  expect(light.messages[0].content).toContain('lighting designer');
+  expect(light.messages[1].content).toContain('body (cone in top, #3b7dd8)');
+  await expect(page.getByRole('button', { name: 'Update lighting' })).toBeVisible();
 
   const name = `zz-gen-test-${test.info().workerIndex}`;
   await page.getByLabel('Scene file name').fill(name);
@@ -95,6 +132,10 @@ test('generate, refine and save a model with a (mocked) local model', async ({ p
   await expect(page.getByRole('link', { name: /Open in Studio/ })).toBeVisible();
   const saved = JSON.parse(await readFile(`scenes/${name}.json`, 'utf8'));
   expect(saved.objects.find((o: { id: string }) => o.id === 'body').color).toBe('#3b7dd8');
+  expect(saved.objects.find((o: { id: string }) => o.id === 'lamp')).toMatchObject({ type: 'light', kind: 'spot' });
+  expect(saved.stage).toMatchObject({ lighting: 'dramatic', background: '#101522' });
+  expect(saved.timeline.filter((s: { target?: string }) => s.target === 'lamp')).toHaveLength(1);
+  expect(saved.timeline.some((s: { do: string }) => s.do === 'by')).toBe(true);
   expect(saved.camera.position).toHaveLength(3);
   await rm(`scenes/${name}.json`, { force: true });
   expect(errors).toEqual([]);
@@ -117,7 +158,7 @@ test('a reply that arrives as reasoning still builds a scene', async ({ page }) 
   await page.reload();
   await expect(page.getByRole('combobox', { name: 'Ollama model' })).toHaveValue('mock-coder:7b');
 
-  await page.getByRole('button', { name: 'a windmill whose blades turn' }).click();
+  await page.getByRole('button', { name: 'a windmill with four sails' }).click();
   await page.getByRole('button', { name: /^Generate/ }).click();
   await expect(page.locator('.gen-versions li')).toHaveCount(1);
   await expect(page.locator('.gen-title')).toHaveText('Spinning top');
@@ -153,7 +194,7 @@ test('Claude engine: switch, generate through the CLI endpoint, and show cost', 
   await page.getByRole('combobox', { name: 'Claude effort' }).selectOption('high');
   await expect(page.locator('.gen-image label.btn')).not.toHaveClass(/disabled/);
 
-  await page.getByLabel('Describe a 3D model and how it moves').fill('a spinning top');
+  await page.getByLabel('Describe the scene').fill('a spinning top');
   await page.getByRole('button', { name: /^Generate/ }).click();
   await expect(page.locator('.gen-title')).toHaveText('Spinning top');
   await expect(page.locator('.gen-versions li').first()).toContainText('Claude Opus');
@@ -183,7 +224,8 @@ test('Claude engine explains a missing CLI', async ({ page }) => {
 test('Codex engine: switch, generate through the CLI endpoint, and persist settings', async ({ page }) => {
   const bodies: { model: string; effort: string; prompt: string; images: unknown[]; format: object }[] = [];
   await mockOllama(page, []);
-  await page.route('**/api/codex/status', route => route.fulfill({ json: { available: true, version: '9.9.9', login: 'Logged in using ChatGPT' } }));
+  // The picker offers what the CLI's catalog says this sign-in can use.
+  await page.route('**/api/codex/status', route => route.fulfill({ json: { available: true, version: '9.9.9', login: 'Logged in using ChatGPT', models: [{ id: 'gpt-5.3-codex', label: 'GPT-5.3 Codex', note: 'agentic coding model' }] } }));
   await page.route('**/api/codex/chat', async route => {
     const body = route.request().postDataJSON();
     bodies.push(body);
@@ -208,7 +250,7 @@ test('Codex engine: switch, generate through the CLI endpoint, and persist setti
   await page.getByRole('combobox', { name: 'Codex effort' }).selectOption('xhigh');
   await expect(page.locator('.gen-image label.btn')).not.toHaveClass(/disabled/);
 
-  await page.getByLabel('Describe a 3D model and how it moves').fill('a spinning top');
+  await page.getByLabel('Describe the scene').fill('a spinning top');
   await page.getByRole('button', { name: /^Generate/ }).click();
   await expect(page.locator('.gen-title')).toHaveText('Spinning top');
   await expect(page.locator('.gen-versions li').first()).toContainText('Codex gpt-5.3-codex');
@@ -218,15 +260,15 @@ test('Codex engine: switch, generate through the CLI endpoint, and persist setti
   expect(bodies[0].prompt).toContain('a spinning top');
   expect(bodies[0].format).toBeTruthy();
 
-  await page.getByLabel('Modify animation sequence').fill('keep the entrance, spin more slowly, and finish facing front');
-  await page.getByRole('button', { name: 'Modify sequence' }).click();
+  await page.getByLabel('Describe the animation').fill('drop in, then spin slowly and finish facing front');
+  await page.getByRole('button', { name: 'Animate', exact: true }).click();
   await expect(page.locator('.gen-versions li')).toHaveCount(2);
-  await expect(page.locator('.gen-versions li').first()).toContainText('sequence: keep the entrance');
+  await expect(page.locator('.gen-versions li').first()).toContainText('animate: drop in');
   expect(bodies[1].prompt).toContain('Storyboard moments');
   expect(bodies[1].images).toHaveLength(1);
   expect(bodies[2].prompt).toContain('animation sequence editor');
   expect(bodies[2].prompt).toContain('Read-only objects');
-  expect(bodies[2].prompt).toContain('Current sequence');
+  expect(bodies[2].prompt).toContain('Animate it: drop in');
   expect(Object.keys((bodies[2].format as { properties: object }).properties)).toEqual(['timeline']);
   expect(bodies[3].prompt).toContain('Storyboard moments');
   const latest = await page.evaluate(() => JSON.parse(localStorage.getItem('cs-motion.generator.versions')!)[0]);

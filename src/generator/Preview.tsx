@@ -23,6 +23,9 @@ export default function Preview({ doc, building, playKey }: Props) {
   const [time, setTime] = useState(0);
   const state = useRef({ time: 0, playing: false, loop: true, view: 'scene' as 'scene' | 'orbit', building, compiled, resetOrbit: () => {} });
   state.current = { ...state.current, playing, loop, view, building, compiled };
+  // Drawn on demand: any change on the React side (a new result, play, seek, the view) asks for a frame.
+  const wake = useRef<() => void>(() => undefined);
+  useEffect(() => { wake.current(); });
 
   useEffect(() => {
     const renderer = new SceneRenderer(canvas.current!);
@@ -30,7 +33,11 @@ export default function Preview({ doc, building, playKey }: Props) {
     const orbit = new OrbitControls(orbitCam, canvas.current!);
     orbit.enableDamping = true;
     let loaded: typeof state.current.compiled = null;
-    let last = performance.now(), raf = 0, shown = -1;
+    let last = 0, raf = 0, shown = -1, disposed = false;
+    // One frame when something changed; frames keep coming only while it plays or the orbit is still moving.
+    const invalidate = () => { if (!raf && !disposed) raf = requestAnimationFrame(tick); };
+    wake.current = invalidate;
+    orbit.addEventListener('change', invalidate);
 
     state.current.resetOrbit = () => {
       const c = state.current.compiled;
@@ -52,37 +59,43 @@ export default function Preview({ doc, building, playKey }: Props) {
       renderer.setSize(w, h, Math.min(2, window.devicePixelRatio));
       orbitCam.aspect = w / h;
       orbitCam.updateProjectionMatrix();
+      invalidate();
     };
     const ro = new ResizeObserver(layout);
     ro.observe(wrap.current!);
 
     const tick = (now: number) => {
-      raf = requestAnimationFrame(tick);
+      raf = 0;
       const s = state.current, c = s.compiled;
-      const dt = (now - last) / 1000;
-      last = now;
-      if (!c) return;
-      if (c !== loaded) {
+      if (!c) { last = 0; return; }
+      const fresh = c !== loaded, moving = s.playing && !s.building;
+      // Time only runs between frames of the same playback, never across an idle gap.
+      const dt = moving && last ? Math.min(0.1, (now - last) / 1000) : 0;
+      last = moving ? now : 0;
+      if (fresh) {
         renderer.load(c);
         const first = !loaded;
         loaded = c;
         layout();
         if (first || s.building) s.resetOrbit();
       }
-      if (s.playing && !s.building) {
+      if (moving) {
         s.time += dt;
         if (s.time >= c.duration) { if (s.loop) s.time = 0; else { s.time = c.duration; setPlaying(false); } }
       }
       const frame = s.building ? sampleBase(c) : sample(c, s.time);
       renderer.apply(frame, { sceneCamera: true });
       orbit.enabled = s.view === 'orbit';
-      if (s.view === 'orbit') orbit.update();
+      const orbiting = s.view === 'orbit' && orbit.update();
       renderer.render(s.view === 'orbit' ? orbitCam : renderer.camera);
+      // Model files load in the background: draw again when they have arrived.
+      if (fresh) renderer.whenLoaded().then(invalidate);
       const rounded = Math.round(s.time * 20) / 20;
       if (rounded !== shown) { shown = rounded; setTime(s.time); }
+      if (moving || orbiting) invalidate();
     };
-    raf = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); orbit.dispose(); renderer.dispose(); };
+    invalidate();
+    return () => { disposed = true; cancelAnimationFrame(raf); ro.disconnect(); orbit.removeEventListener('change', invalidate); orbit.dispose(); renderer.dispose(); };
   }, []);
 
   // A finished result plays from the start and resets the orbit view onto it.

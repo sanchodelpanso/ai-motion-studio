@@ -35,12 +35,21 @@ export interface StageDef {
   keyLight: number;
   shadowStrength: number;
   exposure: number;
+  /** The finish, each 0-1 and 0 when off: ambient occlusion, shadow blur, darkened edges, film grain. */
+  ao: number;
+  shadowSoftness: number;
+  vignette: number;
+  grain: number;
 }
 
 export interface CameraDef {
   position: Vec3;
   lookAt: Vec3;
   fov: number;
+  /** Depth of field, 0-1; 0 keeps everything sharp. */
+  aperture?: number;
+  /** What stays sharp; null or missing is the lookAt point. */
+  focus?: Anchor | AnchorMix | null;
 }
 
 export interface SceneDoc {

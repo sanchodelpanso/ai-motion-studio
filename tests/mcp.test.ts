@@ -37,7 +37,7 @@ after(async () => {
 
 test('exposes the authoring tools and the reference', async () => {
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map(t => t.name).sort(), ['list_meshes', 'list_scenes', 'open_in_studio', 'read_scene', 'render_scene', 'scene_reference', 'validate_scene', 'write_scene']);
+  assert.deepEqual(tools.map(t => t.name).sort(), ['list_meshes', 'list_scenes', 'open_in_studio', 'patch_scene', 'read_scene', 'render_scene', 'scene_reference', 'validate_scene', 'write_scene']);
   const ref = textOf(await call('scene_reference'));
   assert.match(ref, /### `locker`/);
   assert.match(ref, /### `extrude`/);
@@ -75,4 +75,21 @@ test('renders a storyboard image', { skip: !!process.env.CS_MOTION_SKIP_RENDER, 
   const image = r.content.find(c => c.type === 'image');
   assert.ok(image?.data && image.data.length > 10_000, 'storyboard image returned');
   assert.match(textOf(r), /running: swap a, b/);
+});
+
+test('a large scene reads as a map, and its parts can be asked for whole', async () => {
+  const objects = [{ id: 'wall', type: 'group' }, ...Array.from({ length: 400 }, (_, i) => ({ id: `t${i}`, type: 'block', parent: 'wall', text: String(i), color: '#8a8a8a', size: [1, 1, 0.3], position: [i % 20, Math.floor(i / 20), 0], radius: 0.07, textSize: 0.34, font: 'mono' }))];
+  const big = { version: 1, title: 'Wall', objects, timeline: [{ do: 'appear', target: objects.slice(1).map(o => o.id), stagger: 0.01 }, { do: 'camera', aperture: 0.5, focus: 't5' }] };
+  assert.equal((await call('write_scene', { name: NAME, scene: big, preview: false })).isError, undefined);
+  const map = textOf(await call('read_scene', { name: NAME }));
+  assert.match(map, /too large to show whole, so this is its map/);
+  assert.match(map, /^t5 · block · in wall · position \[5,0,0\] · size \[1,1,0\.3\] · radius 0\.07 · text "5" · color "#8a8a8a" · \+ textSize, font$/m);
+  assert.match(map, /^\[0\] \{"do":"appear","target":\["t0","t1","t2","t3","t4","t5","…\+394 more"\]/m);
+  assert.ok(map.length < 60_000);
+  const parts = textOf(await call('read_scene', { name: NAME, ids: ['t5', 'wall', 'zz'], steps: [1] }));
+  assert.match(parts, /"id":"t5","type":"block"/);
+  assert.match(parts, /children of those: t0, t1/);
+  assert.match(parts, /\[1\] \{"do":"camera","aperture":0\.5,"focus":"t5"\}/);
+  assert.match(parts, /no object with id "zz"/);
+  assert.ok(textOf(await call('read_scene', { name: NAME, whole: true })).startsWith('{'));
 });

@@ -12,6 +12,7 @@ import { CLAUDE_EFFORTS, type ClaudeEffort } from '../src/generator/claude.ts';
 import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, type CodexEffort } from '../src/generator/codex.ts';
 import { claudeBin } from './claude-cli.ts';
 import { codexBin } from './codex-cli.ts';
+import type { AgentProgress } from '../src/generator/agent-events.ts';
 import type { AgentEvent } from './mcp-agent.ts';
 import { ROOT } from './scene-store.ts';
 
@@ -29,7 +30,7 @@ export const BLENDER_MCP: McpServerSpec = {
   name: 'blender',
   command: TSX_BIN,
   args: [path.join(ROOT, 'mcp', 'blender-server.ts')],
-  tools: ['blender_reference', 'blender_reset', 'blender_script', 'blender_scene', 'blender_render', 'blender_export'],
+  tools: ['blender_reference', 'blender_references', 'blender_reset', 'blender_open', 'blender_script', 'blender_scene', 'blender_render', 'blender_export'],
 };
 
 /**
@@ -76,6 +77,8 @@ export interface CliAgentOptions {
   server: McpServerSpec;
   signal?: AbortSignal;
   onEvent?(e: AgentEvent): void;
+  /** Live progress within a turn, a few times a second. Claude only: it streams the partial messages. */
+  onProgress?(p: AgentProgress): void;
 }
 
 export interface CliAgentResult {
@@ -85,6 +88,10 @@ export interface CliAgentResult {
   cost?: number;
   seconds: number;
 }
+
+/** One partial-message event of `claude -p --include-partial-messages`, the parts of it that report progress. */
+interface StreamEvent { type?: string; content_block?: { type?: string; name?: string }; delta?: { type?: string; text?: string; thinking?: string; partial_json?: string } }
+const PHASE: Record<string, AgentProgress['phase']> = { thinking: 'thinking', redacted_thinking: 'thinking', tool_use: 'writing', text: 'answering' };
 
 /** Drop the `mcp__<server>__` prefix the CLIs put on a tool, so the event log reads like the Ollama one. */
 const bare = (name: string) => name.replace(/^mcp__[^_]+(?:_[^_]+)*?__/, '').replace(/^blender__/, '');
@@ -137,6 +144,18 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
   const started = performance.now();
   const calls: CliAgentResult['calls'] = [];
   const pending = new Map<string, string>();
+  // Partial messages, folded into one report per content block and passed on at most a few times a second.
+  let block: AgentProgress | null = null, reported = 0;
+  const progress = (ev: StreamEvent) => {
+    if (ev.type === 'content_block_start' && ev.content_block?.type) {
+      const phase = PHASE[ev.content_block.type];
+      block = phase ? { phase, ...(ev.content_block.name && { tool: bare(ev.content_block.name) }), chars: 0 } : null;
+      if (block) { reported = performance.now(); o.onProgress?.({ ...block }); }
+    } else if (ev.type === 'content_block_delta' && block) {
+      block.chars += (ev.delta?.partial_json ?? ev.delta?.thinking ?? ev.delta?.text ?? '').length;
+      if (performance.now() - reported > 400) { reported = performance.now(); o.onProgress?.({ ...block }); }
+    }
+  };
   let text = '';
 
   try {
@@ -148,14 +167,17 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
         '--mcp-config', config, '--strict-mcp-config',
         '--tools', '', '--allowedTools', ...allowed,
         '--disable-slash-commands', '--no-session-persistence', '--max-budget-usd', MAX_BUDGET_USD,
+        ...(o.onProgress ? ['--include-partial-messages'] : []),
       ],
       stdin: o.prompt,
       handle(line) {
         let e: {
           type?: string; subtype?: string; is_error?: boolean; result?: string; total_cost_usd?: number;
+          event?: StreamEvent;
           message?: { content?: { type?: string; text?: string; name?: string; id?: string; input?: Record<string, unknown>; tool_use_id?: string; is_error?: boolean; content?: unknown }[] };
         };
         try { e = JSON.parse(line); } catch { return; }
+        if (e.type === 'stream_event' && e.event) return progress(e.event);
         for (const block of e.message?.content ?? []) {
           if (block.type === 'text' && block.text?.trim()) { text = block.text.trim(); o.onEvent?.({ type: 'text', text }); }
           if (block.type === 'tool_use' && block.name) {
@@ -208,6 +230,10 @@ export async function runCodexAgent(o: CliAgentOptions): Promise<CliAgentResult>
         '-c', `mcp_servers.${o.server.name}.command=${JSON.stringify(o.server.command)}`,
         '-c', `mcp_servers.${o.server.name}.args=${JSON.stringify(o.server.args)}`,
         ...Object.entries(o.server.env ?? {}).flatMap(([k, v]) => ['-c', `mcp_servers.${o.server.name}.env.${k}=${JSON.stringify(v)}`]),
+        // The run is non-interactive (approval_policy never), so a tool that needs approval is refused, and Codex
+        // counts any tool that changes something as needing it: write_scene, patch_scene, blender_script. This
+        // server's tools are the whole job, so they are approved up front; Codex's own shell stays read-only.
+        '-c', `mcp_servers.${o.server.name}.default_tools_approval_mode="approve"`,
         ...(o.model === CODEX_DEFAULT_MODEL ? [] : ['--model', o.model]),
         '-',
       ],

@@ -1,6 +1,6 @@
-import { ASPECTS, CAMERA_PROPS, EASES, PRIMITIVES, STEP_COMMON, VERBS, propsFor, type ParamSpec, type PropSpec } from './registry.ts';
+import { ASPECTS, CAMERA_PROPS, EASES, LIGHTING_PRESETS, PRIMITIVES, STAGE_LIMITS, STEP_COMMON, VERBS, propsFor, type ParamSpec, type PropSpec } from './registry.ts';
 import { HEX, MAX_FACE_INDICES, insidePolygon, isFaces, isPoints, isVec, selfCrossing } from './math.ts';
-import { CAMERA_ID, advance, compile, resolveAt, stepDuration, stepSpan, targetsOf, type TimingContext } from './timeline.ts';
+import { CAMERA_ID, CAMERA_STEP_KEYS, advance, compile, resolveAt, stepDuration, stepSpan, targetsOf, type TimingContext } from './timeline.ts';
 import type { SceneDoc, Step } from './types.ts';
 
 export interface Issue { path: string; message: string }
@@ -13,12 +13,16 @@ const STAGE_KEYS: Record<string, (v: unknown) => string | null> = {
   background: v => typeof v === 'string' && HEX.test(v) ? null : 'expected a hex color like "#2a2e35"',
   floor: v => typeof v === 'boolean' ? null : 'expected true or false',
   floorY: v => typeof v === 'number' && Number.isFinite(v) ? null : 'expected a number',
-  lighting: v => ['studio', 'soft', 'dramatic'].includes(v as string) ? null : 'expected "studio", "soft" or "dramatic"',
+  lighting: v => (LIGHTING_PRESETS as readonly unknown[]).includes(v) ? null : 'expected "studio", "soft" or "dramatic"',
   aspect: v => typeof v === 'string' && v in ASPECTS ? null : `expected one of ${Object.keys(ASPECTS).map(a => `"${a}"`).join(', ')}`,
-  ambient: v => multiplier(v, 4),
-  keyLight: v => multiplier(v, 4),
-  shadowStrength: v => multiplier(v, 2),
-  exposure: v => multiplier(v, 3),
+  ambient: v => multiplier(v, STAGE_LIMITS.ambient),
+  keyLight: v => multiplier(v, STAGE_LIMITS.keyLight),
+  shadowStrength: v => multiplier(v, STAGE_LIMITS.shadowStrength),
+  exposure: v => multiplier(v, STAGE_LIMITS.exposure),
+  ao: v => multiplier(v, STAGE_LIMITS.ao),
+  shadowSoftness: v => multiplier(v, STAGE_LIMITS.shadowSoftness),
+  vignette: v => multiplier(v, STAGE_LIMITS.vignette),
+  grain: v => multiplier(v, STAGE_LIMITS.grain),
 };
 
 /** A stage multiplier: 1 leaves the preset alone, 0 removes that contribution entirely. */
@@ -177,12 +181,14 @@ export function validateScene(input: unknown): Validation {
       else { const m = check(v); if (m) err(`stage.${k}`, m); }
     }
   }
+  // The camera can focus on an object, so it needs the ids before the objects themselves are checked.
+  const objectIds = new Set(Array.isArray(doc.objects) ? doc.objects.flatMap(o => o && typeof o === 'object' && typeof (o as { id?: unknown }).id === 'string' ? [(o as { id: string }).id] : []) : []);
   if (doc.camera !== undefined) {
     if (!doc.camera || typeof doc.camera !== 'object') err('camera', 'must be an object');
     else for (const [k, v] of Object.entries(doc.camera)) {
       const spec = CAMERA_PROPS[k];
       if (!spec) err(`camera.${k}`, `unknown camera setting.${suggest(k, Object.keys(CAMERA_PROPS))}`);
-      else { const m = checkPropValue(spec, v, new Set()); if (m) err(`camera.${k}`, m); }
+      else { const m = checkPropValue(spec, v, objectIds); if (m) err(`camera.${k}`, m); }
     }
   }
 
@@ -275,7 +281,7 @@ export function validateScene(input: unknown): Validation {
     if (verb.target === 'required' && targets.length === 0) err(`${path}.target`, `"${step.do}" needs a target`);
     if (verb.target === 'two' && targets.length !== 2) err(`${path}.target`, `"${step.do}" needs exactly two targets`);
     if (verb.target === 'none' && step.target !== undefined) warn(`${path}.target`, `"${step.do}" ignores target`);
-    if (step.do === 'camera' && !['position', 'lookAt', 'fov'].some(k => step[k] !== undefined)) err(path, '"camera" needs position, lookAt or fov');
+    if (step.do === 'camera' && !CAMERA_STEP_KEYS.some(k => step[k] !== undefined)) err(path, `"camera" needs ${CAMERA_STEP_KEYS.slice(0, -1).join(', ')} or ${CAMERA_STEP_KEYS.at(-1)}`);
     if (step.do === 'move' && step.to === undefined && step.by === undefined) err(path, '"move" needs `to` or `by`');
 
     if (verb.params.props && step.props !== undefined) {

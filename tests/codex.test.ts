@@ -39,8 +39,14 @@ test('flattens chat history and keeps reference images', () => {
   assert.equal(result.images[0].mediaType, 'image/png');
 });
 
-test('reports installation and login status', async () => {
-  assert.deepEqual(await codexStatus(), { available: true, version: '9.9.9', login: 'Logged in using ChatGPT' });
+test('reports installation and login status, and the models the sign-in can use', async () => {
+  assert.deepEqual(await codexStatus(), {
+    available: true, version: '9.9.9', login: 'Logged in using ChatGPT',
+    models: [{ id: 'gpt-6-astra', label: 'GPT-6-Astra', note: 'Frontier intelligence.' }],
+  });
+  process.env.FAKE_CODEX_MODELS = 'none';
+  assert.deepEqual(await codexStatus(), { available: true, version: '9.9.9', login: 'Logged in using ChatGPT' }, 'an older CLI just lists no models');
+  delete process.env.FAKE_CODEX_MODELS;
   process.env.FAKE_CODEX_LOGIN = 'missing';
   assert.match((await codexStatus()).error ?? '', /Not logged in/);
 });

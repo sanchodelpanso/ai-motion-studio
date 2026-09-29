@@ -3,6 +3,8 @@ import { EASING, HEX, clamp, isFaces, isPoints, isVec, lerp, mixHex, round } fro
 import type { Anchor, CameraDef, CaptionState, FrameState, Props, SceneDoc, StageDef, Step, Vec3 } from './types.ts';
 
 export const CAMERA_ID = 'camera';
+/** What a `camera` step can change. */
+export const CAMERA_STEP_KEYS = ['position', 'lookAt', 'fov', 'aperture', 'focus'] as const;
 const FADE = 0.25;
 
 interface Segment {
@@ -222,7 +224,7 @@ function summarize(step: Step, targets: string[]): string {
     case 'caption': return `“${String(step.text ?? '')}”`;
     case 'label': return `# ${String(step.name ?? '')}`;
     case 'wait': return 'wait';
-    case 'camera': return `camera ${['position', 'lookAt', 'fov'].filter(k => step[k] !== undefined).join(' + ')}`;
+    case 'camera': return `camera ${CAMERA_STEP_KEYS.filter(k => step[k] !== undefined).join(' + ')}`;
     case 'orbit': return `orbit ${step.degrees}°`;
     case 'to': case 'by': case 'set': return `${step.do} ${who}: ${Object.keys((step.props as object) ?? {}).join(', ')}`;
     case 'appear': case 'disappear': return `${step.do} ${step.style ?? VERBS[step.do].params.style.default} ${who}`;
@@ -260,6 +262,8 @@ export function compile(doc: SceneDoc): Compiled {
     position: normalizeValue(CAMERA_PROPS.position, doc.camera?.position) as Vec3,
     lookAt: normalizeValue(CAMERA_PROPS.lookAt, doc.camera?.lookAt) as Vec3,
     fov: normalizeValue(CAMERA_PROPS.fov, doc.camera?.fov) as number,
+    aperture: normalizeValue(CAMERA_PROPS.aperture, doc.camera?.aperture) as number,
+    focus: normalizeValue(CAMERA_PROPS.focus, doc.camera?.focus) as CameraDef['focus'],
   };
   base[CAMERA_ID] = cameraBase as unknown as Props;
 
@@ -321,7 +325,7 @@ export function compile(doc: SceneDoc): Compiled {
 
     const expand = (t0: number) => {
       if (step.do === 'camera') {
-        for (const k of ['position', 'lookAt', 'fov'] as const) if (step[k] !== undefined) add(CAMERA_ID, k, t0, t0 + d, () => ({ to: normalizeValue(CAMERA_PROPS[k], step[k]) }));
+        for (const k of CAMERA_STEP_KEYS) if (step[k] !== undefined) add(CAMERA_ID, k, t0, t0 + d, () => ({ to: normalizeValue(CAMERA_PROPS[k], step[k]) }));
         return;
       }
       if (step.do === 'orbit') {

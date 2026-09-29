@@ -2,15 +2,15 @@
 // CS Motion Blender MCP server: a model builds a 3D model in a headless Blender, looks at renders of it,
 // and exports it into the mesh library, where an ordinary CS Motion scene can place and animate it.
 // Speaks JSON-RPC on stdout, so nothing else may be printed there.
-import { readFileSync } from 'node:fs';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
 import { BlenderSession, LiveBlenderSession, blenderStatus, liveBlenderStatus, type AnyBlenderSession, type BlenderReply } from '../tools/blender.ts';
-import { saveMesh } from '../tools/mesh-store.ts';
+import { MODELS_DIR, saveMesh } from '../tools/mesh-store.ts';
 
 type Content = { type: 'text'; text: string } | { type: 'image'; data: string; mimeType: string };
 const GUIDE = readFileSync(new URL('./blender-guide.md', import.meta.url), 'utf8');
@@ -20,16 +20,10 @@ const fail = (t: string) => ({ content: [text(t)], isError: true });
 /** Added to the guide when the Blender on the other end is the user's own, with their work in it. */
 const LIVE_RULES = `## This Blender is the user's own, already open
 
-- The scene may already hold their work. **Never delete anything you did not create**, and never empty the
-  scene: blender_reset refuses here for that reason.
-- Name every object you add, and keep them together, so you can select exactly your own work later.
-- Build clear of what is already there, and set the frame range only if nothing else is animated.
-- blender_export writes only the **selected** objects here, so select yours before exporting:
-  \`\`\`python
-  mine = {"body", "roof", "blade_1"}
-  for ob in bpy.context.scene.objects:
-      ob.select_set(ob.name in mine)
-  \`\`\`
+- You work in a scene of your own named "CS Motion", which was cleared before you started; blender_reset
+  clears it again. The user's other scenes are in the same file: **never touch them**, and never delete
+  anything outside the CS Motion scene.
+- blender_export writes the CS Motion scene, as in a headless Blender.
 - Everything else in the guide above applies unchanged.`;
 
 const INSTRUCTIONS = `Build 3D models in Blender and file them in the CS Motion mesh library.
@@ -40,9 +34,12 @@ a mesh from a picture: TRELLIS.2 produces one rigid lump, Blender produces a mod
 
 Workflow:
 1. blender_reference once, first. It is the coordinate system, the bpy recipes and the export rules.
-2. blender_reset, then build with blender_script in small steps.
+2. The workspace is cleared before your first call, so build straight away with blender_script, in small steps.
 3. blender_render after each part and LOOK at it. Modeling blind is what makes a bad model.
-4. blender_export when it reads well. Report the file name and its clip names.`;
+4. blender_export when it reads well. Report the file name and its clip names.
+
+To change or animate a model that is already in the library, blender_open it, change it, and export it
+again as a new file.`;
 
 /**
  * Which Blender this server drives, chosen by whoever spawned it. "live" is one the user has open, through
@@ -58,14 +55,33 @@ function blender(): AnyBlenderSession {
   return session;
 }
 
-/** Run one bridge call, turning both a dead session and a refused op into one readable message. */
-async function call(op: string, payload: Record<string, unknown> = {}, timeout?: number): Promise<BlenderReply> {
+/**
+ * Each request (one build, one MCP server) starts from a clear workspace, whether or not the model thinks
+ * to ask: a headless Blender opens with the factory cube, camera and light, and a live one still holds the
+ * last request's model and script helpers. Cleared once per server, so a session that restarts halfway
+ * through a build does not throw away the work in a live Blender.
+ */
+let cleared: Promise<BlenderReply> | null = null;
+
+async function send(op: string, payload: Record<string, unknown> = {}, timeout?: number): Promise<BlenderReply> {
   try {
     return await blender().request(op, payload, timeout);
   } catch (e) {
     session = null;
     return { ok: false, error: (e as Error).message };
   }
+}
+
+/** Run one bridge call, turning both a dead session and a refused op into one readable message. */
+async function call(op: string, payload: Record<string, unknown> = {}, timeout?: number): Promise<BlenderReply> {
+  if (op === 'reset') { const r = await send('reset'); if (r.ok) cleared = Promise.resolve(r); return r; }
+  cleared ??= send('reset');
+  const clear = await cleared;
+  if (!clear.ok) {
+    cleared = null;
+    return { ok: false, error: `Could not clear the Blender workspace before starting: ${clear.error}` };
+  }
+  return send(op, payload, timeout);
 }
 
 interface SceneInfo {
@@ -124,11 +140,57 @@ function createServer() {
 
   server.registerTool('blender_reset', {
     title: 'Empty the scene',
-    description: 'Start from an empty Blender scene in metric units. Call once before building; everything already in the file is discarded. Refused when the Blender is one the user has open, whose scene is not yours to empty.',
+    description: 'Clear the workspace again: an empty scene in metric units, and a fresh script namespace. It is already cleared when you start, so call this only to start over. In a Blender the user has open this replaces your own "CS Motion" scene and leaves theirs alone.',
     inputSchema: z.object({}),
   }, async () => {
     const r = await call('reset');
-    return r.ok ? { content: [text('Empty scene, metric units, frame range 1-1. Build with blender_script.')] } : fail(`Could not reset Blender: ${r.error}`);
+    return r.ok ? { content: [text(`Empty scene${LIVE ? ' "CS Motion"' : ''}, metric units, frame range 1-1. Build with blender_script.`)] } : fail(`Could not reset Blender: ${r.error}`);
+  });
+
+  server.registerTool('blender_references', {
+    title: 'Look at the reference pictures',
+    description: 'The pictures the user attached to this request, if any: what the model should look like (or, when animating, how it should move). Look at them before building, and compare your renders against them.',
+    inputSchema: z.object({}),
+    annotations: { readOnlyHint: true },
+  }, async () => {
+    const dir = process.env.CS_MOTION_REFERENCES;
+    const files = dir ? (await readdir(dir).catch(() => [] as string[])).filter(f => /\.(png|jpe?g|webp)$/i.test(f)).sort() : [];
+    if (!files.length) return { content: [text('No reference pictures were attached to this request. Work from the description.')] };
+    const MIME: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
+    const images = await Promise.all(files.map(async f => ({
+      type: 'image' as const, data: (await readFile(path.join(dir!, f))).toString('base64'), mimeType: MIME[f.split('.').pop()!.toLowerCase()],
+    })));
+    return {
+      content: [
+        ...images,
+        text(`${files.length} reference picture${files.length === 1 ? '' : 's'}, in the order the user attached ${files.length === 1 ? 'it' : 'them'}. Match the parts, proportions and colors; the description says which details matter most.`),
+      ],
+    };
+  });
+
+  server.registerTool('blender_open', {
+    title: 'Open a model from the library',
+    description: 'Load a GLB from the mesh library into the scene: its parts, materials and baked clips (each clip becomes an action). Use it to change or animate a model built earlier: the workspace is already clear, so call this first. The imported objects are left selected.',
+    inputSchema: z.object({
+      src: z.string().describe('The file as a scene names it: "models/<name>.glb".'),
+    }),
+  }, async ({ src }) => {
+    const name = /^models\/([a-z0-9][a-z0-9_-]{0,79})\.glb$/.exec(src.trim())?.[1];
+    if (!name) return fail(`"${src}" is not a library file. Use the form "models/<name>.glb".`);
+    const file = path.join(MODELS_DIR, `${name}.glb`);
+    if (!existsSync(file)) return fail(`There is no ${src} in the mesh library.`);
+    const r = await call('import', { path: file }, 300_000);
+    if (!r.ok) return fail(`Could not open ${src}: ${r.error}`);
+    const imported = (r.imported ?? []) as string[];
+    const actions = (r.actions ?? []) as string[];
+    return {
+      content: [text([
+        `Opened ${src}: ${imported.length} object(s)${imported.length ? ` (${imported.slice(0, 40).join(', ')}${imported.length > 40 ? ', …' : ''})` : ''}.`,
+        actions.length ? `Its clips came in as actions: ${actions.join(', ')}. Keep them unless you are asked to change them; they export again as clips.` : 'It has no clips.',
+        '',
+        describeScene((r.scene ?? {}) as SceneInfo),
+      ].join('\n'))],
+    };
   });
 
   server.registerTool('blender_script', {

@@ -264,10 +264,19 @@ function ScenePanel(p: Props) {
         <div className="field"><span className="field-label">guides</span><input type="checkbox" aria-label="Composition guides" checked={p.guides} onChange={e => p.onGuides(e.target.checked)} /></div>
       </section>
       <section className="group">
+        <h3 title="Effects on the rendered frame, seen through the scene camera">Finish</h3>
+        {([['ao', 'occlusion', 'Ambient occlusion: soft darkening where surfaces meet'], ['shadowSoftness', 'soft shadow', 'Blur of cast shadows. Point lights cast none while it is on'], ['vignette', 'vignette', 'Darkened frame edges'], ['grain', 'grain', 'Film grain']] as const).map(([key, label, title]) => (
+          <div className="field" key={key}><span className="field-label" title={title}>{label}</span>
+            <NumberField label="0-1" title={title} value={stage[key]} min={0} max={1} step={0.05} onChange={v => p.onScene(d => { d.stage = { ...d.stage, [key]: v }; if (!v) delete (d.stage as Record<string, unknown>)[key]; }, `finish-${key}`)} /></div>
+        ))}
+      </section>
+      <section className="group">
         <h3>Camera at start</h3>
         <div className="field"><span className="field-label">position</span><VecField value={cam.position} onChange={v => p.onScene(d => { d.camera = { ...d.camera, position: v as [number, number, number] }; }, 'camPos')} /></div>
         <div className="field"><span className="field-label">lookAt</span><VecField value={cam.lookAt} onChange={v => p.onScene(d => { d.camera = { ...d.camera, lookAt: v as [number, number, number] }; }, 'camLook')} /></div>
         <div className="field"><span className="field-label">fov</span><NumberField label="°" value={cam.fov} min={5} max={120} step={1} onChange={v => p.onScene(d => { d.camera = { ...d.camera, fov: v }; }, 'fov')} /></div>
+        <div className="field"><span className="field-label" title="Depth of field, 0-1: 0 keeps everything sharp. Focus is the lookAt point unless camera.focus names a point or an object">aperture</span>
+          <NumberField label="0-1" value={cam.aperture ?? 0} min={0} max={1} step={0.05} onChange={v => p.onScene(d => { d.camera = { ...d.camera, aperture: v }; if (!v) delete d.camera.aperture; }, 'aperture')} /></div>
         <button className="btn" onClick={p.onCameraFromView} title="Switch to Free view, frame the shot, then press this">Use free-view camera</button>
         <div className="button-grid three"><button className="btn" onClick={() => p.onScene(d => { d.camera = { position: [0, cam.lookAt[1], 12], lookAt: cam.lookAt, fov: cam.fov }; }, 'camera-front')}>Front</button><button className="btn" onClick={() => p.onScene(d => { d.camera = { position: [8, 7, 9], lookAt: cam.lookAt, fov: cam.fov }; }, 'camera-iso')}>Isometric</button><button className="btn" onClick={() => p.onScene(d => { d.camera = { position: [0, 12, 0.01], lookAt: cam.lookAt, fov: cam.fov }; }, 'camera-top')}>Top</button></div>
       </section>

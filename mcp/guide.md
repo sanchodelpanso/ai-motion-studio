@@ -54,6 +54,13 @@ Then `{ "do": "by", "target": "shoulder", "props": { "rotation": [0, 0, 120] } }
 - Readable text: block text is half the block height by default; annotation text ≥ 0.3 units; captions ≤ 90 characters. Numbers read best in blocks; words read best in captions and text objects.
 - Lighting "studio" for most scenes; "dramatic" for a reveal; "soft" for dense diagrams.
 
+## Finish: from diagram to photograph
+The finish is what makes a shot look filmed rather than drawn. It is off by default; turn it on for any shot that should feel like motion design rather than a diagram.
+- A tactile, physical look: `stage.ao` 0.7-1 (surfaces darken where they meet, things sit on each other), `stage.shadowSoftness` 0.4-0.6 (a large soft key light), `stage.vignette` 0.3, `stage.grain` 0.2.
+- Depth of field leads the eye: `camera.aperture` 0.3-0.6 and `camera.focus` on the object the narration is about, e.g. `"focus": "row"`; everything nearer or farther softens. Keep anything the viewer must read in focus. Captions are never blurred.
+- A focus pull moves attention without moving the camera: `{ "do": "camera", "focus": "slot4", "duration": 0.8 }`. Focus on an object id follows it while it moves.
+- A tabletop or macro look: the camera low over a surface (looking 25-40° down), a narrow `fov` (20-30), aperture 0.5 and focus on the hero object, so the surface falls off softly in front and behind.
+
 ## Motion rules that keep the explanation honest
 - Direct access (read by index) highlights the target directly. Never scan past earlier cells for it.
 - Search moves a pointer one cell at a time: `move` the pointer, `highlight` with `hold` for each comparison, then mark the match green.

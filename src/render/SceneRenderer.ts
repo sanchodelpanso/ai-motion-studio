@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { ASPECTS, type CaptionState, type Compiled, type FrameState, type StageDef, type Vec3 } from '../engine';
+import { ASPECTS, type CameraDef, type CaptionState, type Compiled, type FrameState, type StageDef, type Vec3 } from '../engine';
+import { Finish, finishActive, type FinishSettings } from './finish';
 import { Model } from './model';
 import { PRIMITIVE_CLASSES, type Primitive, type UpdateContext } from './primitives';
 import { drawText } from './text';
@@ -119,6 +120,10 @@ export class SceneRenderer {
   private restVersion = 0;
   private showHelpers = false;
   private keyDirection = new THREE.Vector3(5, 10, 8).normalize();
+  /** Built the first time a scene asks for an effect, so renderers that never need one never pay for it. */
+  private finish?: Finish;
+  private size = { width: 1, height: 1, pixelRatio: 1 };
+  private softShadows = false;
 
   constructor(canvas: HTMLCanvasElement | OffscreenCanvas, opts: { preserveDrawingBuffer?: boolean } = {}) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: !!opts.preserveDrawingBuffer, powerPreference: 'high-performance' });
@@ -145,6 +150,8 @@ export class SceneRenderer {
   }
 
   setSize(width: number, height: number, pixelRatio = 1) {
+    this.size = { width, height, pixelRatio };
+    this.finish?.setSize(width, height, pixelRatio);
     this.renderer.setPixelRatio(pixelRatio);
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
@@ -171,6 +178,13 @@ export class SceneRenderer {
     this.keyDirection.fromArray(light.keyPos as unknown as number[]).normalize();
     this.fill.intensity = light.fill * ambient;
     this.renderer.toneMappingExposure = light.exposure * (stage.exposure ?? 1);
+    // Soft shadows blur the shadow map itself (variance shadow maps), so a wide blur stays smooth instead of
+    // turning to grain as a wide filter over a few samples does.
+    const soft = stage.shadowSoftness ?? 0;
+    this.softShadows = soft > 0;
+    this.renderer.shadowMap.type = soft > 0 ? THREE.VSMShadowMap : THREE.PCFShadowMap;
+    this.key.shadow.radius = soft > 0 ? 2 + 22 * soft : 6;
+    this.key.shadow.blurSamples = Math.round(8 + 16 * soft);
     this.floor.visible = stage.floor;
     this.floor.position.y = stage.floorY;
     (this.floor.material as THREE.ShadowMaterial).opacity = Math.min(1, light.shadow * (stage.shadowStrength ?? 1));
@@ -304,6 +318,7 @@ export class SceneRenderer {
       rig: (ids: string[]) => this.rig(ids),
       restVersion: this.restVersion,
       helpers: this.showHelpers,
+      softShadows: this.softShadows,
     };
   }
 
@@ -319,10 +334,49 @@ export class SceneRenderer {
     }
   }
 
-  render(camera: THREE.Camera = this.camera, { captions = true } = {}) {
+  /** Where the camera focuses: its focus anchor, or the point it looks at when it has none. */
+  private focusPoint(cam: CameraDef): THREE.Vector3 {
+    const lookAt = new THREE.Vector3(...cam.lookAt);
+    const resolve = this.context(this.camera).resolveAnchor;
+    const point = (a: unknown): THREE.Vector3 => {
+      if (a === null || a === undefined) return lookAt.clone();
+      if (typeof a === 'object' && 'mix' in a) {
+        const { mix: [x, y], t } = a as { mix: [unknown, unknown]; t: number };
+        return point(x).lerp(point(y), t);
+      }
+      return resolve(a) ?? lookAt.clone();
+    };
+    return point(cam.focus);
+  }
+
+  /** The finish this frame asks for. Depth of field belongs to the scene camera, so another view stays sharp. */
+  private finishSettings(camera: THREE.Camera): FinishSettings | null {
+    const stage = this.compiled?.stage, frame = this.lastFrame;
+    if (!stage || !frame) return null;
+    const own = camera === this.camera, aperture = own ? frame.camera.aperture ?? 0 : 0;
+    const focusDistance = aperture > 0
+      ? this.focusPoint(frame.camera).sub(this.camera.position).dot(this.camera.getWorldDirection(new THREE.Vector3()))
+      : 0;
+    return { ao: stage.ao ?? 0, aperture, focusDistance, vignette: stage.vignette ?? 0, grain: stage.grain ?? 0, time: frame.time };
+  }
+
+  /**
+   * Draw the frame. `effects: false` leaves out the finish (ambient occlusion, depth of field, vignette, grain),
+   * for an editing view that should stay fast and plain.
+   */
+  render(camera: THREE.Camera = this.camera, { captions = true, effects = true } = {}) {
     this.late(camera);
-    this.renderer.autoClear = true;
-    this.renderer.render(this.scene, camera);
+    const finish = effects && camera instanceof THREE.PerspectiveCamera ? this.finishSettings(camera) : null;
+    if (finish && finishActive(finish)) {
+      if (!this.finish) {
+        this.finish = new Finish(this.renderer, this.scene, this.camera);
+        this.finish.setSize(this.size.width, this.size.height, this.size.pixelRatio);
+      }
+      this.finish.draw(camera as THREE.PerspectiveCamera, finish);
+    } else {
+      this.renderer.autoClear = true;
+      this.renderer.render(this.scene, camera);
+    }
     if (captions) {
       this.renderer.autoClear = false;
       this.renderer.clearDepth();
@@ -355,6 +409,7 @@ export class SceneRenderer {
     for (const prim of this.prims.values()) prim.dispose();
     this.prims.clear();
     this.envTexture.dispose();
+    this.finish?.dispose();
     this.renderer.dispose();
   }
 }

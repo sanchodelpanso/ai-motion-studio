@@ -66,7 +66,7 @@ test('the live transport says what the user has to do, since it cannot start the
   assert.equal(BLENDER_MCP.env, undefined);
 
   // What changes is the standing order not to touch the user's own scene.
-  assert.match(LIVE_SYSTEM, /Skip blender_reset/);
+  assert.match(LIVE_SYSTEM, /scene of your own named "CS Motion"/);
   assert.match(LIVE_SYSTEM, /Never delete anything you did not create/);
   assert.match(LIVE_SYSTEM, /select_set/, 'only the model\'s own objects may be exported');
 });
@@ -130,7 +130,7 @@ test('the MCP server offers the building tools and the guide', async () => {
   try {
     const { tools } = await client.listTools();
     assert.deepEqual(tools.map(t => t.name).sort(),
-      ['blender_export', 'blender_reference', 'blender_render', 'blender_reset', 'blender_scene', 'blender_script']);
+      ['blender_export', 'blender_open', 'blender_reference', 'blender_references', 'blender_render', 'blender_reset', 'blender_scene', 'blender_script']);
     const guide = textOf(await client.callTool({ name: 'blender_reference', arguments: {} }) as { content: Content[] });
     assert.match(guide, /Blender 5\.2\.2 is ready/);
     assert.match(guide, /Z-up/);

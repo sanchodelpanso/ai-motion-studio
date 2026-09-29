@@ -29,6 +29,9 @@ echo "→ Installing its Python packages"
 VIRTUAL_ENV="$DIR/.venv" uv pip install -q -e "$DIR"
 
 HF="$DIR/.venv/bin/hf"
+# An interrupted or refused download can leave an empty weights file that later downloads take as cached.
+find "$HOME/.cache/huggingface/hub"/models--{microsoft--TRELLIS.2-4B,microsoft--TRELLIS-image-large,${DINO/\//--}}/blobs \
+  -type f -empty -delete 2>/dev/null || true
 echo "→ Downloading the TRELLIS.2 weights (about 23 GB the first time)"
 files=(pipeline.json)
 for f in ss_flow_img_dit_1_3B_64_bf16 slat_flow_img2shape_dit_1_3B_512_bf16 slat_flow_img2shape_dit_1_3B_1024_bf16 \

@@ -297,6 +297,8 @@ export const CAMERA_PROPS: Record<string, PropSpec> = {
   position: p('vec3', [0, 1.5, 12], 'Camera location.'),
   lookAt: p('vec3', [0, 0, 0], 'Point the camera looks at.'),
   fov: p('number', 32, 'Vertical field of view in degrees.', { min: 5, max: 120 }),
+  aperture: p('number', 0, 'Depth of field, 0-1: 0 keeps everything sharp; 0.2 softens what is far from the focus; 0.6 is a shallow macro look. Blur grows with distance from the focus, relative to how far away the focus is.', { min: 0, max: 1 }),
+  focus: p('anchor', null, 'What stays sharp: a point, an object id (focus follows it as it moves), or {"id", "offset"}. Left out, the camera focuses on its lookAt point. Animate it for a focus pull.'),
 };
 
 export const STAGE_DEFAULTS = {
@@ -312,7 +314,17 @@ export const STAGE_DEFAULTS = {
   keyLight: 1,
   shadowStrength: 1,
   exposure: 1,
+  // The finish: effects applied to the rendered frame. Each starts at 0, which is off.
+  ao: 0,
+  shadowSoftness: 0,
+  vignette: 0,
+  grain: 0,
 };
+
+export const LIGHTING_PRESETS = ['studio', 'soft', 'dramatic'] as const;
+
+/** Upper bound of each stage multiplier; every one starts at 0, which removes that contribution. */
+export const STAGE_LIMITS = { ambient: 4, keyLight: 4, shadowStrength: 2, exposure: 3, ao: 1, shadowSoftness: 1, vignette: 1, grain: 1 } as const;
 
 export const ASPECTS: Record<string, [number, number]> = { '16:9': [1280, 720], '9:16': [720, 1280], '1:1': [960, 960], '4:3': [1024, 768] };
 
@@ -377,10 +389,12 @@ export const VERBS: Record<string, VerbSpec> = {
   open: { doc: 'Swing locker doors open.', duration: 0.8, ease: 'inOutCubic', target: 'required', params: {} },
   close: { doc: 'Swing locker doors closed.', duration: 0.6, ease: 'inOutCubic', target: 'required', params: {} },
   draw: { doc: 'Draw arrows from start to end. An arrow whose first step is `draw` starts undrawn.', duration: 0.6, ease: 'inOutCubic', target: 'required', params: {} },
-  camera: { doc: 'Move the camera. Give any of position, lookAt, fov.', duration: 1.2, ease: 'inOutCubic', target: 'none', params: {
+  camera: { doc: 'Move the camera. Give any of position, lookAt, fov, aperture, focus.', duration: 1.2, ease: 'inOutCubic', target: 'none', params: {
     position: { kind: 'vec3', doc: 'New camera position.' },
     lookAt: { kind: 'vec3', doc: 'New look-at point.' },
     fov: { kind: 'number', doc: 'New field of view.' },
+    aperture: { kind: 'number', doc: 'New depth of field, 0-1.' },
+    focus: { kind: 'vec3|id', doc: 'New focus: a point or an object id. A focus pull.' },
   } },
   orbit: { doc: 'Circle the camera around its lookAt point.', duration: 3, ease: 'inOutSine', target: 'none', params: {
     degrees: { kind: 'number', doc: 'Angle around the vertical axis; positive = counter-clockwise from above.', required: true },

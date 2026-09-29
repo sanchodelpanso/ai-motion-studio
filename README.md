@@ -73,9 +73,49 @@ The model calls the same tools Claude does: it reads `scene_reference`, plans th
 
 What to expect: a 30B local model takes a few minutes and usually needs a validation round or two, and unless it is a vision model it judges its work from the timing outline and the validator rather than the storyboard. Claude Code is still the better author; this is the free, offline one. Every rejected attempt is dropped from the history once a newer one exists, so a long repair loop cannot push the authoring guide out of the context window.
 
+## Storyboard: plan a video, then build it shot by shot
+
+Open http://127.0.0.1:5173/storyboard.html (or **Storyboard** in the Studio's top bar). It shows a whole video the way its storyboard artifact did: the timeline with chapters, the 2D animatic of every scene next to its timed narration, camera, visuals, motion, on-screen text and composition, every scene as a card, and the production notes. `storyboards/arrays.json` is the eight-minute arrays episode, imported from its storyboard artifact; its animatic is `src/storyboard/sketches/arrays.ts`.
+
+Each scene can then be built as a **3D shot**: an ordinary scene file (`scenes/arrays-03-direct-access.json`) you can open and hand-edit in the Studio.
+
+1. **Look.** Write the art direction every shot shares and add up to six look references (pick, drop or paste pictures). Every run reads them.
+2. **Build a shot.** Pick a scene, optionally add direction and style references for that shot alone, choose the engine (Claude, Codex or a tool-calling Ollama model), and **Build shot**. The agent drives this project's MCP server the way Claude Code does: it reads the format, looks at the pictures, writes the scene, studies the rendered storyboard against the blocking frames and the look, and revises. Its brief is the storyboard scene itself: duration, camera, narration timed sentence by sentence, visuals, motion, on-screen text, composition and focus point, colour language, continuity rules, and the neighbouring shots (a built neighbour is read so the look carries across). The pictures are four blocking frames drawn from the animatic plus the look and shot references. The run may only write its own scene file.
+3. **Compare.** The player's **Sketch / 3D / Compare** switch shows the animatic, the shot, or both split by a divider you drag, on the storyboard's own clock; **Guides** lays the thirds, title safe and the scene's focus point over either. Scenes without a shot keep showing their sketch, so the video upgrades from 2D to 3D one scene at a time.
+4. **Revise.** With a shot built, say what should change and **Revise shot**; tick **Start over** to rebuild it instead. Every run is listed with its direction, engine, time and cost.
+5. **Renderer backlog.** Each run ends by naming the renderer features its look needed and the scene format could not express. They show on the shot and collect under **Production notes → Renderer backlog**: the list of what to add to the renderer next.
+
+A run happens in the dev server, so it keeps going if the page is closed; one runs at a time. Its outcome is recorded in the storyboard file (`shot.scene`, `shot.gaps`, `shot.runs`), next to the plan.
+
+**Importing a storyboard.** **Import storyboard…** takes a storyboard JSON file (see `StoryboardDoc` in `src/storyboard/types.ts`, and `storyboards/arrays.json` for a complete one). Importing a newer cut of a storyboard with the same `id` keeps the look and the shots of every scene still in it, matched by scene id. A storyboard without an animatic of its own (`sketch`) draws each scene as a text card.
+
+## The finish: depth of field, occlusion, soft shadows
+
+What turns a clean diagram into a filmed-looking shot, all off by default and each 0-1:
+
+| Setting | What it does |
+| --- | --- |
+| `camera.aperture` | Depth of field. `camera.focus` is what stays sharp: a point, or an object id it follows as that moves (the lookAt point when left out). The `camera` step animates both, so a focus pull is one step. |
+| `stage.ao` | Ambient occlusion: surfaces darken where they meet, and things sit on what is under them. |
+| `stage.shadowSoftness` | Blurs cast shadows, as from a large soft light. Point lights cast no shadow while it is on. |
+| `stage.vignette`, `stage.grain` | Darkened frame edges and film grain. |
+
+They are edited under **Finish** in the Studio's scene settings, documented in the scene reference and authoring guide agents read, and rendered the same everywhere: the Studio's scene camera, the storyboard page, the storyboards agents review, and video export. The Studio's free view leaves them out so editing stays fast.
+
 ## Generate 3D models from a prompt
 
-Open http://127.0.0.1:5173/generate.html (or **Generate** in the Studio's top bar). Describe an object and how it moves, and a model builds it out of shapes and animates it. Choose the engine in the top bar:
+Open http://127.0.0.1:5173/generate.html (or **Generate** in the Studio's top bar). A scene is made in three steps, each of which can run with either connector, and then lit in a fourth:
+
+| Step | Shapes | Blender |
+| --- | --- | --- |
+| **1 · Scene** | The model writes the scene as parts (shapes, extrusions, lathes, tubes) in groups at their pivots. No animation yet. | The model builds a still model in Blender through MCP and exports a GLB. |
+| **2 · Edit** | Changes the parts. An existing animation is kept. On a Blender model, the file stays as it is and Shapes adds, moves or recolors parts around it. | Opens the current model in Blender (a Shapes scene is exported to a GLB first, groups becoming empties) and changes it there. |
+| **3 · Animate** | Writes or rewrites only the timeline; every object stays fixed. On a Blender model it moves the model's groups and plays its clips. | Opens the model in Blender and keyframes its parts as clips, which the scene then plays. |
+| **4 · Lighting** | Sets the stage lighting and places lights around the scene, animated in time with its motion. Parts, model files and motion stay exactly as they are. | Not a Blender step: the lights belong to the scene, so they work the same around a Blender model. |
+
+Pick the connector with the **Shapes / Blender** switch in each step's heading, mix them freely (build with Shapes, refine the shape in Blender, animate with Shapes), and repeat steps 2 and 3 as often as you like. Every result is a version in the list, so you can go back to any of them and continue from there. **Start from · A picture** is the separate TRELLIS.2 workflow below.
+
+The engine in the top bar drives both connectors:
 
 | Engine | Setup | Good for |
 | --- | --- | --- |
@@ -83,17 +123,18 @@ Open http://127.0.0.1:5173/generate.html (or **Generate** in the Studio's top ba
 | **Claude · CLI** | [Claude Code](https://claude.com/claude-code) installed and signed in (run `claude` once) | Noticeably better models and motion; about 15-30 s and a few cents per model at low effort |
 | **Codex · CLI** | [Codex CLI](https://developers.openai.com/codex/cli/) installed and signed in (`codex login`) | Strong modeling and animation through your existing ChatGPT or API login; structured JSON output |
 
-For Claude, pick the model (Sonnet, Opus, Fable, Haiku) and, under Settings, the effort. It runs through your own Claude Code sign-in (plan usage or API key). The dev server starts `claude -p` in an empty temporary folder, with every tool turned off and without this project's MCP servers, skills or saved sessions, so Claude can only reply with text. Requests from other websites are refused. If `claude` is not on your `PATH`, set `CLAUDE_BIN` before `npm run dev`.
+For Claude, pick the model (Sonnet, Opus, Opus 5.5, Fable, Haiku) and, under Settings, the effort. It runs through your own Claude Code sign-in (plan usage or API key). The dev server starts `claude -p` in an empty temporary folder, with every tool turned off and without this project's MCP servers, skills or saved sessions, so Claude can only reply with text. Requests from other websites are refused. If `claude` is not on your `PATH`, set `CLAUDE_BIN` before `npm run dev`.
 
 For Codex, choose **Codex default** to use the current CLI default, or select a specific model. The effort setting supports low, medium, high and xhigh. The server starts `codex exec --json` in a fresh temporary directory with a strict copy of the scene JSON Schema, an ephemeral session and a read-only sandbox. User/project config, rules, skills and MCP servers are disabled for the generation run. If `codex` is not on your `PATH`, set `CODEX_BIN` before `npm run dev`.
 
 - **Live build-up:** parts appear in the preview while a streaming model is writing. Claude and Codex show "Thinking" while they plan.
-- **Refine:** "Change this model" sends the current model plus your request, so edits keep everything else.
-- **Modify animation sequence:** describe timing or motion changes after generation. The model receives the current objects and timeline, but its schema allows only a replacement timeline; the pipeline restores the original objects and mesh asset before validation.
-- **Reference image:** attach a picture to model from, with Claude, Codex or an Ollama vision model (for example `qwen3-vl:8b-instruct`).
+- **Edit (Shapes):** sends the current objects plus your request; the reply's schema has no timeline, the existing one is kept, and steps whose objects were removed are dropped.
+- **Animate (Shapes):** the model receives the current objects (read-only) and timeline, but its schema allows only a replacement timeline; the pipeline restores the original objects and mesh asset before validation.
+- **Lighting:** a separate prompt ("night, lit by one flickering lamp") for the stage lighting (preset, ambient, key light, exposure, background), up to a handful of point, spot and directional lights, and the steps that switch, dim, recolor, blink or sweep them, plus a glow on the part a light comes from. The model sees every group pivot and part box in world units and writes lights the same way, aiming spots at a point; the pipeline turns that into positions inside the group each light rides in (a headlight given the car's group travels with it) and into rotations. Its steps are pinned to the second they start, so they run alongside the motion. A spot or directional light placed inside a part is slid out along its aim; a point light inside one, a spot with no aim or one shining straight into its own mount is sent back to the model. The step can't touch the model or its motion, and the other steps can't touch the lighting: Edit and Animate never see it and carry it over (a light whose group an edit removes goes with it), and a Blender step keeps it around a kept model. Relighting replaces it as a whole. The floor only catches shadows, so light shows on the model, not the ground.
+- **Reference pictures:** every step takes up to six (pick several at once, drop them on the step, or paste them into its prompt), with either connector. The scene step models from them, an edit shows how the changed parts should look, an animation shows the poses to aim for, and lighting shows the light to match. Large pictures are scaled down to 1568 px first. They need Claude, Codex or an Ollama vision model (for example `qwen3-vl:8b-instruct`); Blender steps hand them to the model through the `blender_references` tool.
 - **Quality review:** after a valid draft, the same engine receives a six-frame storyboard and timed motion report, then returns a revised scene. Vision models see the storyboard; text-only models receive its timing and geometry inventory. Set **Quality reviews** to 0-2 under Settings.
 - **Advanced geometry:** every engine can combine standard shapes with extruded silhouettes, lathed profiles, curved tubes, low-poly meshes, bones and skinned parts. The same vocabulary works in web generation, the terminal generator and MCP-authored scenes.
-- **Versions:** every generation and change is kept in this browser. **Save to Studio** writes `scenes/<name>.json`, where you can edit it by hand or ask Claude to improve it.
+- **Versions:** every step's result is kept in this browser, labelled Shapes, Blender or TRELLIS. **Save to Studio** writes `scenes/<name>.json`, where you can edit it by hand or ask Claude to improve it.
 - **How it was made:** the attempts, tokens, time, cost (Claude), automatic fixes and the raw reply.
 
 All engines share one pipeline in `src/generator/`. It exists mostly for small local models, and it also catches occasional CLI-model slips:
@@ -130,7 +171,7 @@ npm run trellis:setup     # clones it next to this project, installs it, downloa
 
 The last step needs a Hugging Face account, because Meta gates DINOv3, the image encoder: request access on [its model page](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m), run `../trellis2mlx/.venv/bin/hf auth login`, then run the setup again. Set `TRELLIS2_MLX_DIR` if you keep the checkout somewhere else. The Generate page lists whatever is still missing, with the command that fixes it.
 
-On the Generate page, switch **Build with** to **Mesh · TRELLIS.2**:
+On the Generate page, switch **Start from** to **A picture · TRELLIS.2**:
 
 1. **Mesh from a picture.** Choose a picture of a single object, say what it is, pick a quality, and build. On an M4 Max a draft takes about a minute, high quality about ten. The build runs in the dev server and keeps going if you leave the page; the progress shows which pipeline stage it is in (sparse structure, shape latent, decode, mesh extraction, texture).
 2. **Library.** Finished meshes live in `scenes/models/` next to the picture they came from. **Import GLB…** adds a model you already have, which works without TRELLIS.2 installed.
@@ -165,15 +206,23 @@ it writes Python, looks at renders of what it built, fixes what reads badly, and
 brew install --cask blender     # Blender 4.0+; 5.2 LTS is what this was built against
 ```
 
-On the Generate page, switch **Build with** to **Blender · MCP**, describe the model and what moves, and
-press Build. The engine and model in the top bar are the ones that talk to MCP, exactly as for the other
-build modes. The build runs in the dev server and keeps going if you leave the page; the log shows each
-tool call as it happens.
+On the Generate page, switch any step to **Blender** in its heading. The engine and model in the top bar
+are the ones that talk to MCP, exactly as for Shapes. A Blender step runs in the dev server and keeps
+going if you leave or reload the page (the page picks it back up); the right-hand panel shows each tool
+call as it happens. The **Blender** bar above the steps (shown once a step uses Blender) chooses a headless
+Blender or your open one.
+
+A scene step builds a still model with a pivot for every part that could move. An edit or animate step
+starts a fresh Blender, opens the current model with `blender_open`, changes or animates it, and exports
+it as a new file. A Shapes scene is exported to a GLB first, so Blender can open it too. After an animate
+step the scene plays the model's clips in order; animate again with Shapes to stage them.
 
 | Tool | What the model does with it |
 | --- | --- |
 | `blender_reference` | The coordinate system, bpy recipes, modifiers, materials, armatures, the export checklist |
 | `blender_reset` | Start from an empty metric scene |
+| `blender_open` | Import a GLB from the library, with its parts and clips, to change or animate it |
+| `blender_references` | The reference pictures attached to the request, as images the model can look at |
 | `blender_script` | Run Python against the live scene. The namespace persists, so helpers stay callable |
 | `blender_scene` | Every object with its real dimensions, the bounding box, and the actions that become clips |
 | `blender_render` | Render from chosen angles at a chosen frame, and look at the result |
@@ -187,15 +236,17 @@ re-running one enormous script.
 starts a Blender in the background, owns it, and no window opens. *Your open Blender* drives one you
 already have open, through Blender Lab's own **MCP add-on** (Preferences > Add-ons > "MCP", Blender 5.1+;
 start its server from the sidebar panel). That add-on exposes a socket that runs Python, which is all the
-bridge needs, so `tools/blender/bridge.py` is loaded into your session and the model gets exactly the six
+bridge needs, so `tools/blender/bridge.py` is loaded into your session and the model gets exactly the eight
 tools above — no third-party server involved. Set `BLENDER_MCP_PORT` if it is not on 9876.
 
-In a Blender you have open, the scene is not the model's to wreck, so the rules tighten:
+Every request starts from a cleared workspace: the server clears Blender before the model's first tool
+call, whether or not the model asks. In a headless Blender that is an empty file. In a Blender you have
+open, your work is never touched:
 
-- `blender_reset` refuses outright — it will not empty a file you are working in.
-- `blender_export` writes only the **selected** objects, and the model is told to name everything it adds
-  and select exactly its own work before exporting. Your own objects stay out of the GLB.
-- The build still leaves what it made in your scene, named, so you can keep editing it by hand.
+- The model works in a scene of its own named **CS Motion**, and the window switches to it so you can
+  watch. The next request replaces that scene (and whatever only it used) with a fresh, empty one.
+- Your own scenes in the same file are left alone, and so is any object that is also linked into them.
+- `blender_export` writes the CS Motion scene. Between requests you can inspect or edit what was built there.
 
 The same from the terminal:
 
@@ -273,7 +324,9 @@ Steps run one after another unless `at` says otherwise (`"<"` = with the previou
 | `src/studio/` | React editor: viewport, timeline, inspector, history, autosave, live reload, export |
 | `src/generator/` | Prompt-to-model generator: Ollama, Claude CLI and Codex CLI clients, output schema and prompt, normalizer, auto-framing, repair pipeline, and the `/generate.html` page |
 | `src/generator/mesh.ts`, `MeshPanel.tsx` | Animating a finished mesh: the rig, the animator's prompt and schema, the fix-ups that keep the model fixed, and the mesh panel |
-| `src/generator/sequence.ts` | Sequence-only prompt and schema; locks the generated model while replacing its animation timeline |
+| `src/generator/scene.ts` | Scene and edit steps with Shapes: still-scene prompt and schema, keeps the timeline and any model file |
+| `src/generator/sequence.ts` | Animate step with Shapes: sequence-only prompt and schema; locks the objects while replacing the timeline |
+| `src/generator/steps.ts`, `blender-step.ts`, `export-glb.ts` | The steps and connectors: what each step does to a version, running a step in Blender, and exporting a Shapes scene to GLB for it |
 | `src/generator/review.ts`, `tools/generator-review.ts` | Shared web/CLI draft inspection: timed moment report and optional rendered storyboard |
 | `src/generator/trellis.ts`, `glb.ts` | The mesh API the page talks to, and reading a GLB's bounds and triangle count without decoding it |
 | `src/render/model.ts` | The `model` primitive: loads a GLB, fits it to its `size` box, tints it, plays its baked clips, and reports when it is ready to capture |
@@ -288,7 +341,6 @@ Steps run one after another unless `at` says otherwise (`"<"` = with the previou
 | `tools/blender.ts`, `tools/blender/bridge.py` | One headless Blender held open, and the script that serves requests inside it |
 | `tools/blender-agent.ts`, `cli-agent.ts` | A prompt built into a model: the tool loop for Ollama, and Claude/Codex holding their own with one MCP server |
 | `tools/blender-job.ts`, `vite-blender.ts` | One build at a time in the dev server, and `/api/blender/*` |
-| `src/generator/BlenderPanel.tsx` | The Build-in-Blender panel and its live tool log |
 | `scripts/model.ts` | `npm run model`: the same build from the terminal |
 | `tools/mcp-agent.ts`, `scripts/author.ts` | `npm run author`: a local model drives the MCP tools (tool loop, history pruning, retries) |
 | `scripts/scene.ts` | CLI; `npm run gen` regenerates the schema and the skill reference |

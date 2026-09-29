@@ -4,12 +4,19 @@ import type { ChatClient, ChatMessage, ChatRequest, ChatResult } from './ollama.
 import { imageMediaType } from './claude.ts';
 
 export const CODEX_DEFAULT_MODEL = 'default';
-export const CODEX_MODELS = [
+export interface CodexModel { id: string; label: string; note: string }
+/**
+ * What the picker offers when the CLI cannot say which models this sign-in may use. Which models work
+ * depends on the sign-in (a ChatGPT account has fewer than an API key), so the status check reads the
+ * CLI's own catalog instead, and this is only the fallback.
+ */
+export const CODEX_MODELS: readonly CodexModel[] = [
   { id: CODEX_DEFAULT_MODEL, label: 'Codex default', note: 'current CLI default' },
   { id: 'gpt-6-astra', label: 'GPT-6 Astra', note: 'most capable' },
-  { id: 'gpt-5.3-codex', label: 'GPT-5.3 Codex', note: 'agentic coding model' },
-  { id: 'gpt-5.2-codex', label: 'GPT-5.2 Codex', note: 'previous generation' },
-] as const;
+];
+/** The picker's models: the CLI default first, then the ones this sign-in can use, or the fallback list. */
+export const codexModelsOf = (status?: { models?: CodexModel[] } | null): readonly CodexModel[] =>
+  status?.models?.length ? [CODEX_MODELS[0], ...status.models] : CODEX_MODELS;
 export const CODEX_EFFORTS = ['low', 'medium', 'high', 'xhigh'] as const;
 export type CodexEffort = typeof CODEX_EFFORTS[number];
 
@@ -30,7 +37,14 @@ export function toCodexTurn(messages: ChatMessage[]): CodexTurn {
   };
 }
 
-export interface CodexStatus { available: boolean; version?: string; login?: string; error?: string }
+export interface CodexStatus {
+  available: boolean;
+  version?: string;
+  login?: string;
+  error?: string;
+  /** The models this sign-in can use, from the CLI's catalog (`codex debug models`); missing on older CLIs. */
+  models?: CodexModel[];
+}
 
 type JsonSchema = Record<string, unknown>;
 

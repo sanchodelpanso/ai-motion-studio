@@ -1,0 +1,65 @@
+// Storyboards live in storyboards/<id>.json: the plan for a video, imported from a storyboard artifact, plus
+// the production state of each scene's 3D shot. The page, the shot runs and anyone editing the file by hand
+// all go through the same file, so every change is a read-modify-write, one at a time.
+import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { BOARD_NAME, checkStoryboard, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { ROOT } from './scene-store.ts';
+
+export const STORYBOARDS_DIR = path.join(ROOT, 'storyboards');
+
+export interface StoryboardSummary { name: string; title: string; scenes: number; shots: number; error?: string }
+
+export function storyboardPath(name: string) {
+  if (!BOARD_NAME.test(name)) throw Object.assign(new Error(`Invalid storyboard name "${name}".`), { status: 400 });
+  return path.join(STORYBOARDS_DIR, `${name}.json`);
+}
+
+export async function listStoryboards(): Promise<StoryboardSummary[]> {
+  const files = (await readdir(STORYBOARDS_DIR).catch(() => [] as string[])).filter(f => f.endsWith('.json'));
+  const out = await Promise.all(files.map(async file => {
+    const name = file.replace(/\.json$/, '');
+    try {
+      const doc = JSON.parse(await readFile(path.join(STORYBOARDS_DIR, file), 'utf8')) as StoryboardDoc;
+      return { name, title: String(doc.title ?? name), scenes: doc.scenes?.length ?? 0, shots: doc.scenes?.filter(s => s.shot?.scene).length ?? 0 };
+    } catch (e) { return { name, title: name, scenes: 0, shots: 0, error: (e as Error).message }; }
+  }));
+  return out.filter(s => BOARD_NAME.test(s.name)).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export async function readStoryboard(name: string): Promise<StoryboardDoc> {
+  const raw = JSON.parse(await readFile(storyboardPath(name), 'utf8'));
+  const { doc, errors } = checkStoryboard(raw);
+  if (!doc) throw Object.assign(new Error(`storyboards/${name}.json is not a valid storyboard: ${errors.join(' ')}`), { status: 422 });
+  return doc;
+}
+
+/** Atomic, so a watcher never sees half a file. */
+async function write(name: string, doc: StoryboardDoc) {
+  const file = storyboardPath(name);
+  await mkdir(STORYBOARDS_DIR, { recursive: true });
+  const text = `${JSON.stringify(doc, null, 2)}\n`;
+  const tmp = `${file}.${process.pid}.tmp`;
+  await writeFile(tmp, text);
+  await rename(tmp, file);
+  return text;
+}
+
+const queues = new Map<string, Promise<unknown>>();
+
+/**
+ * Change a storyboard. Updates to one file run one after another, each on the version the last one wrote,
+ * so a shot run finishing while the page saves the look loses neither. `null` creates it from nothing.
+ */
+export function updateStoryboard(name: string, change: (doc: StoryboardDoc | null) => StoryboardDoc): Promise<{ doc: StoryboardDoc; text: string }> {
+  const run = (queues.get(name) ?? Promise.resolve()).catch(() => undefined).then(async () => {
+    const current = await readStoryboard(name).catch(e => { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null; throw e; });
+    const next = change(current);
+    const { doc, errors } = checkStoryboard(next);
+    if (!doc) throw Object.assign(new Error(errors.join(' ')), { status: 422 });
+    if (doc.id !== name) throw Object.assign(new Error(`The storyboard's id is "${doc.id}", but it is being saved as "${name}".`), { status: 422 });
+    return { doc, text: await write(name, doc) };
+  });
+  queues.set(name, run);
+  return run;
+}

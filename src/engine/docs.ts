@@ -1,4 +1,4 @@
-import { ASPECTS, CAMERA_PROPS, COMMON_PROPS, EASES, PALETTE, PRIMITIVES, STAGE_DEFAULTS, STEP_COMMON, TRANSFORM_PROPS, VERBS, type ParamSpec, type PropSpec } from './registry.ts';
+import { ASPECTS, CAMERA_PROPS, COMMON_PROPS, EASES, PALETTE, PRIMITIVES, STAGE_DEFAULTS, STAGE_LIMITS, STEP_COMMON, TRANSFORM_PROPS, VERBS, type ParamSpec, type PropSpec } from './registry.ts';
 import { MAX_FACE_INDICES } from './math.ts';
 
 const fmt = (v: unknown) => v === '' ? '""' : JSON.stringify(v);
@@ -24,6 +24,8 @@ export function sceneReference(): string {
     `- \`stage.lighting\`: "studio" (soft key light + reflections), "soft" (flat, low contrast), "dramatic" (hard key, deep shadows).`,
     `- \`stage.aspect\`: ${Object.entries(ASPECTS).map(([k, [w, h]]) => `"${k}" (${w}×${h})`).join(', ')}.`,
     `- \`stage.floor\`: shadow-catching floor at \`floorY\`. Put objects' bottoms at or above it (a unit block at y=0 has its bottom at -0.5).`,
+    `- \`stage.ambient\`, \`keyLight\`, \`shadowStrength\`, \`exposure\`: multipliers on the lighting preset; 1 leaves it as it is.`,
+    `- The finish, effects on the rendered frame, each 0-1 and 0 (off) by default: \`stage.ao\` ambient occlusion, a soft darkening where surfaces meet and contact shadows under things that rest on others (0.6-1 for tactile, physical-looking objects); \`stage.shadowSoftness\` blurs cast shadows into soft ones (0.3-0.7 for a large, soft key light; point lights cast no shadow while it is on); \`stage.vignette\` darkens the frame edges (0.2-0.5); \`stage.grain\` adds film grain (0.1-0.4). Together with the camera's \`aperture\` (depth of field) they turn a clean diagram into a photographic shot.`,
     `- \`meta.reference\`: optional image path (relative to scenes/) shown as an overlay in the studio for matching a reference.`, '');
 
   out.push('## Objects', '', 'Every object: `id` (unique, letters/digits/_/-), `type`, optional `parent` (id of a group or any object; transforms become relative).', '');
@@ -37,7 +39,10 @@ export function sceneReference(): string {
     out.push('| prop | kind | default | notes |', '|---|---|---|---|');
     for (const [k, s] of Object.entries(spec.props)) out.push(propRow(k, s));
   }
-  out.push('', 'The camera is not an object, but `to`/`by`/`set` steps can target `"camera"` with props `position`, `lookAt`, `fov`.', '');
+  out.push('', '### The camera', '', `The camera is not an object. Its settings (\`camera\` in the document) are below; the \`camera\` step animates any of them, and \`to\`/\`by\`/\`set\` steps can target \`"camera"\` with the same props. Depth of field: \`aperture\` sets how shallow it is and \`focus\` what stays sharp; give \`focus\` an object id to keep a moving object sharp, and animate it for a focus pull.`, '',
+    '| prop | kind | default | notes |', '|---|---|---|---|');
+  for (const [k, s] of Object.entries(CAMERA_PROPS)) out.push(propRow(k, s));
+  out.push('');
 
   out.push('## Timeline', '', 'The timeline is an ordered list of steps: `{ "do": "<verb>", "target": "id" | ["id", …], …params }`.', '');
   out.push('Parameters on every step:', '', '| param | kind | default | notes |', '|---|---|---|---|');
@@ -160,6 +165,7 @@ export function sceneJsonSchema(): Record<string, unknown> {
           background: { type: 'string', pattern: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$' },
           floor: { type: 'boolean' }, floorY: { type: 'number' },
           lighting: { enum: ['studio', 'soft', 'dramatic'] }, aspect: { enum: Object.keys(ASPECTS) },
+          ...Object.fromEntries(Object.entries(STAGE_LIMITS).map(([k, max]) => [k, { type: 'number', minimum: 0, maximum: max }])),
         },
       },
       camera: { type: 'object', additionalProperties: false, properties: Object.fromEntries(Object.entries(CAMERA_PROPS).map(([k, s]) => [k, propSchema(s)])) },

@@ -55,6 +55,46 @@
             "1:1",
             "4:3"
           ]
+        },
+        "ambient": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "keyLight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "shadowStrength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "exposure": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "ao": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "shadowSoftness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "vignette": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "grain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         }
       }
     },
@@ -85,6 +125,48 @@
           "minimum": 5,
           "maximum": 120,
           "description": "Vertical field of view in degrees. Default: 32."
+        },
+        "aperture": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Depth of field, 0-1: 0 keeps everything sharp; 0.2 softens what is far from the focus; 0.6 is a shallow macro look. Blur grows with distance from the focus, relative to how far away the focus is. Default: 0."
+        },
+        "focus": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "description": "What stays sharp: a point, an object id (focus follows it as it moves), or {\"id\", \"offset\"}. Left out, the camera focuses on its lookAt point. Animate it for a focus pull. Default: null."
         }
       }
     },
@@ -4056,7 +4138,7 @@
       "additionalProperties": false
     },
     "step_camera": {
-      "description": "Move the camera. Give any of position, lookAt, fov.",
+      "description": "Move the camera. Give any of position, lookAt, fov, aperture, focus.",
       "properties": {
         "do": {
           "const": "camera"
@@ -4153,6 +4235,26 @@
         "fov": {
           "type": "number",
           "description": "New field of view."
+        },
+        "aperture": {
+          "type": "number",
+          "description": "New depth of field, 0-1."
+        },
+        "focus": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "New focus: a point or an object id. A focus pull."
         }
       },
       "required": [

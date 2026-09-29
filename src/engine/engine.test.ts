@@ -329,3 +329,31 @@ test('every bundled scene is valid', () => {
     assert.deepEqual(v.warnings, [], `${f}\n${formatIssues(v)}`);
   }
 });
+
+test('the camera focuses on its lookAt until told otherwise, and a focus pull blends between anchors', () => {
+  const c = compile(scene([{ id: 'row', type: 'block', position: [0, 1, 0] }], [
+    { do: 'camera', aperture: 0.5, duration: 1 },
+    { do: 'camera', focus: 'row', duration: 1 },
+    { do: 'camera', focus: [0, 0, -4], duration: 1 },
+  ]));
+  assert.equal(c.cameraBase.aperture, 0);
+  assert.equal(c.cameraBase.focus, null);
+  near(sample(c, 0.5).camera.aperture!, 0.25);
+  assert.equal(sample(c, 1).camera.focus, null, 'the lookAt point until the pull starts');
+  assert.equal(sample(c, 2).camera.focus, 'row');
+  assert.deepEqual(sample(c, 2.5).camera.focus, { mix: ['row', [0, 0, -4]], t: 0.5 });
+  assert.deepEqual(sample(c, 3).camera.focus, [0, 0, -4]);
+  assert.match(c.steps[1].summary, /camera focus/);
+});
+
+test('the finish and the camera focus are checked like everything else', () => {
+  const objects = [{ id: 'row', type: 'block' }];
+  assert.ok(validateScene(scene(objects, [], { stage: { ao: 0.8, shadowSoftness: 0.5, vignette: 0.3, grain: 0.2 }, camera: { aperture: 0.4, focus: 'row' } })).ok);
+  const bad = validateScene(scene(objects, [{ do: 'camera', focus: 'rwo' }], { stage: { ao: 1.5 }, camera: { focus: 'nope', aperture: 2 } }));
+  const text = formatIssues(bad);
+  assert.match(text, /stage\.ao: expected a number between 0 and 1/);
+  assert.match(text, /camera\.focus: unknown object "nope"/);
+  assert.match(text, /camera\.aperture/);
+  assert.match(text, /rwo/);
+  assert.match(formatIssues(validateScene(scene(objects, [{ do: 'camera' }]))), /needs position, lookAt, fov, aperture or focus/);
+});

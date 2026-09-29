@@ -8,6 +8,7 @@ import { codexApi } from './tools/vite-codex.ts';
 import { generatorReviewApi } from './tools/vite-generator-review.ts';
 import { meshesApi } from './tools/vite-meshes.ts';
 import { scenesApi } from './tools/vite-scenes.ts';
+import { storyboardApi } from './tools/vite-storyboard.ts';
 
 /** Ollama's own OLLAMA_HOST convention allows "host:port" without a scheme, and 0.0.0.0 for "all interfaces". */
 function ollamaTarget(host = process.env.OLLAMA_HOST ?? '127.0.0.1:11434') {
@@ -38,7 +39,7 @@ function serverCacheDir() {
 export default defineConfig(({ command }) => ({
   ...(command === 'serve' && { cacheDir: serverCacheDir() }),
   // CLI and mesh APIs go first: the scenes API answers every other /api/ path itself.
-  plugins: [react(), blenderApi(), claudeApi(), codexApi(), generatorReviewApi(), meshesApi(), scenesApi()],
+  plugins: [react(), blenderApi(), claudeApi(), codexApi(), generatorReviewApi(), meshesApi(), storyboardApi(), scenesApi()],
   server: {
     watch: { ignored: ['**/renders/**'] },
     // The generator talks to a local Ollama through the dev server, so the browser needs no CORS setup.
@@ -48,7 +49,7 @@ export default defineConfig(({ command }) => ({
     // three.js alone is ~620 kB minified; the studio is a desktop authoring tool.
     chunkSizeWarningLimit: 800,
     rolldownOptions: {
-      input: { studio: 'index.html', generate: 'generate.html', render: 'render.html', array2d: 'array-2d.html' },
+      input: { studio: 'index.html', generate: 'generate.html', storyboard: 'storyboard.html', render: 'render.html', array2d: 'array-2d.html' },
     },
   },
 }));

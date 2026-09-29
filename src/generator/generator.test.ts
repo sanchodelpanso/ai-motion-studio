@@ -10,7 +10,7 @@ import { GENERATION_SCHEMA } from './prompt.ts';
 
 test('generation schema exposes the editor\'s advanced modeling primitives', () => {
   const types = (GENERATION_SCHEMA.properties.objects.items.anyOf as { properties: { type: { const: string } } }[]).map(x => x.properties.type.const);
-  assert.deepEqual(types, ['group', 'shape', 'extrude', 'lathe', 'tube', 'mesh', 'bone']);
+  assert.deepEqual(types, ['group', 'shape', 'extrude', 'lathe', 'tube', 'mesh', 'bone', 'light']);
 });
 
 test('normalizer repairs common local-model mistakes and reports them', () => {

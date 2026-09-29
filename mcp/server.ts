@@ -2,32 +2,57 @@
 // CS Motion MCP server: lets Claude author, validate, preview and open 3D scenes.
 // Speaks JSON-RPC on stdout, so nothing else may be printed there.
 import { readFileSync } from 'node:fs';
+import { readFile, readdir } from 'node:fs/promises';
+import path from 'node:path';
 import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
-import { compile, sceneReference } from '../src/engine/index.ts';
+import { compile, sceneReference, type SceneDoc } from '../src/engine/index.ts';
 import { commitScene, describeMoments, loadScene, parseSceneInput, report } from '../tools/authoring.ts';
 import { listMeshes } from '../tools/mesh-store.ts';
 import { openInStudio, renderFrames, renderStoryboard, saveImage, shutdown } from '../tools/render-service.ts';
+import { FULL_SCENE_CHARS, sceneMap, sceneParts } from '../tools/scene-map.ts';
+import { applyChanges } from '../tools/scene-patch.ts';
 import { NAME_PATTERN, listScenes, readSceneText } from '../tools/scene-store.ts';
 
 type Content = { type: 'text'; text: string } | { type: 'image'; data: string; mimeType: string };
 const AUTHORING_GUIDE = readFileSync(new URL('./guide.md', import.meta.url), 'utf8');
 const text = (t: string): Content => ({ type: 'text', text: t });
 const fail = (t: string) => ({ content: [text(t)], isError: true });
+/** Set by whoever started this server for one job: the pictures it comes with, and the one scene it may write. */
+const REFERENCES = process.env.CS_MOTION_REFERENCES;
+const ONLY_SCENE = process.env.CS_MOTION_ONLY_SCENE;
+const MIME: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
+
+/** The pictures in REFERENCES, in order, with the caption its references.json gives each (if any). */
+async function referencePictures(dir: string): Promise<Content[]> {
+  const listed = await readFile(path.join(dir, 'references.json'), 'utf8').then(t => JSON.parse(t) as { file: string; caption: string }[], () => null);
+  const files = listed ?? (await readdir(dir).catch(() => [] as string[])).filter(f => /\.(png|jpe?g|webp)$/i.test(f)).sort().map(file => ({ file, caption: '' }));
+  const content: Content[] = [];
+  for (const { file, caption } of files) {
+    if (path.basename(file) !== file || !MIME[file.split('.').pop()!.toLowerCase()]) continue;
+    const data = await readFile(path.join(dir, file)).catch(() => null);
+    if (!data) continue;
+    if (caption) content.push(text(caption));
+    content.push({ type: 'image', data: data.toString('base64'), mimeType: MIME[file.split('.').pop()!.toLowerCase()] });
+  }
+  return content;
+}
 
 const INSTRUCTIONS = `CS Motion turns computer-science ideas into short 3D animations (Three.js). A scene is one JSON file in scenes/: teaching primitives plus composable solid, extruded, lathed, tubular and indexed-mesh geometry, organized with parent groups, and a timeline of steps (appear, move, swap, highlight, camera, caption…). The user can open and hand-edit the same file in the CS Motion Studio; your writes reload there live.
 
 Workflow for any request to create or change an animation:
 1. Call scene_reference once per session before writing scenes. It has every property, verb and timing rule plus the authoring guide.
 2. Plan beats before writing: the one idea to teach, the everyday analogy, the 3-6 beats (set up, act, hold, name it).
-3. write_scene validates (nothing is written if invalid), saves, and returns a timing outline and a storyboard image. Read the storyboard critically: overlapping or off-frame objects, unreadable text, wrong order, captions covering objects.
+3. write_scene validates (nothing is written if invalid), saves, and returns a timing outline and a storyboard image. Fix a refused scene, or make a small change, with patch_scene rather than sending the whole scene again. Read the storyboard critically: overlapping or off-frame objects, unreadable text, wrong order, captions covering objects.
 4. Fix and write again until the storyboard reads clearly without narration. Use render_scene with specific times to inspect a moment closely.
 5. Finish with open_in_studio and tell the user the scene name and URL.
 For a reference image: inventory what it shows (objects, colors, layout, camera angle), rebuild it with primitives, then compare your render side by side and iterate.`;
 
 function createServer() {
   const server = new McpServer({ name: 'cs-motion', version: '0.2.0' }, { instructions: INSTRUCTIONS, capabilities: { tools: {}, prompts: {} } });
+  /** The last version of each scene this session sent, saved or refused: what patch_scene applies to. */
+  const drafts = new Map<string, SceneDoc>();
   const sceneArg = z.union([z.record(z.string(), z.unknown()), z.string()]).describe('The full scene document (object or JSON string).');
   const nameArg = z.string().regex(NAME_PATTERN).describe('Scene file name without .json, lowercase with dashes, e.g. "array-insertion".');
 
@@ -37,6 +62,16 @@ function createServer() {
     inputSchema: z.object({}),
     annotations: { readOnlyHint: true },
   }, async () => ({ content: [text(`${AUTHORING_GUIDE}\n\n---\n\n${sceneReference()}`)] }));
+
+  if (REFERENCES) server.registerTool('scene_references', {
+    title: 'Look at the reference pictures',
+    description: 'The pictures that came with this request, each after a caption saying what it is for: blocking frames to match for composition and timing, and style references for the look. Look at them before building, and compare your renders against them.',
+    inputSchema: z.object({}),
+    annotations: { readOnlyHint: true },
+  }, async () => {
+    const content = await referencePictures(REFERENCES);
+    return { content: content.length ? content : [text('No reference pictures came with this request. Work from the description.')] };
+  });
 
   server.registerTool('list_scenes', {
     title: 'List scenes',
@@ -62,15 +97,22 @@ function createServer() {
 
   server.registerTool('read_scene', {
     title: 'Read a scene',
-    description: 'Return a scene file and its computed timing outline (when each step starts and ends). Read before modifying an existing scene, since the user may have edited it in the studio.',
-    inputSchema: z.object({ name: nameArg }),
+    description: `Return a scene file and its computed timing outline (when each step starts and ends). Read before modifying an existing scene, since the user may have edited it in the studio. A scene over ${FULL_SCENE_CHARS / 1000} KB comes back as a map, one line per object and step; then ask for the full JSON of the parts you need with ids and steps, and change them with patch_scene.`,
+    inputSchema: z.object({
+      name: nameArg,
+      ids: z.array(z.string()).max(100).optional().describe('Return the full JSON of just these objects (and name their children).'),
+      steps: z.array(z.number().int()).max(100).optional().describe('Return the full JSON of just these timeline steps, by index.'),
+      whole: z.boolean().default(false).describe('Return the whole file even when it is large.'),
+    }),
     annotations: { readOnlyHint: true },
-  }, async ({ name }) => {
+  }, async ({ name, ids, steps, whole }) => {
     let raw: string;
     try { raw = await readSceneText(name); } catch { return fail(`No scene "${name}". Use list_scenes.`); }
     let doc;
     try { doc = JSON.parse(raw); } catch (e) { return fail(`scenes/${name}.json is not valid JSON: ${(e as Error).message}\n\n${raw}`); }
-    return { content: [text(raw), text(report(doc).text)] };
+    if (ids?.length || steps?.length) return { content: [text(sceneParts(doc, ids, steps))] };
+    const body = whole || raw.length <= FULL_SCENE_CHARS ? raw : sceneMap(doc, raw.length);
+    return { content: [text(body), text(report(doc).text)] };
   });
 
   server.registerTool('validate_scene', {
@@ -96,10 +138,40 @@ function createServer() {
     }),
     annotations: { destructiveHint: false, idempotentHint: true },
   }, async ({ name, scene, preview, open }) => {
+    if (ONLY_SCENE && name !== ONLY_SCENE) return fail(`This session may only write the scene "${ONLY_SCENE}". Write it under that name.`);
     const { doc, error } = parseSceneInput(scene);
     if (!doc) return fail(error!);
+    return save(name, doc, preview, open);
+  });
+
+  server.registerTool('patch_scene', {
+    title: 'Patch a scene',
+    description: 'Change part of a scene without sending all of it again: set, add or remove values by path, then validate and save exactly as write_scene does. It applies to the last version of this scene you sent, even one validation refused, or else to the saved file. Paths read like the ones validation errors print: "objects[25].intensity", "objects[spot].color" (an object by its id), "objects[shelf].position", "timeline[3].at", "stage.exposure", "camera.fov". "objects[+]" or "timeline[+]" appends the value to the list. Use it to fix a refused write and for small revisions; a large scene costs minutes to write out in full.',
+    inputSchema: z.object({
+      name: nameArg,
+      changes: z.array(z.object({
+        path: z.string().describe('Where to change, e.g. "objects[spot].intensity" or "timeline[+]".'),
+        value: z.unknown().optional().describe('The new value: a number, text, list or whole object.'),
+        remove: z.boolean().optional().describe('Remove what is at the path instead of setting it.'),
+      })).min(1).max(200).describe('Applied in order.'),
+      preview: z.boolean().default(true).describe('Render a storyboard after saving.'),
+      open: z.boolean().default(false).describe('Also switch open studios to this scene.'),
+    }),
+    annotations: { destructiveHint: false },
+  }, async ({ name, changes, preview, open }) => {
+    if (ONLY_SCENE && name !== ONLY_SCENE) return fail(`This session may only write the scene "${ONLY_SCENE}". Patch it under that name.`);
+    let base = drafts.get(name);
+    if (!base) { try { base = await loadScene(name); } catch { return fail(`No scene "${name}" to patch: nothing was sent for it in this session and there is no saved file. Use write_scene.`); } }
+    let doc;
+    try { doc = applyChanges(base, changes); } catch (e) { return fail(`Nothing was changed: ${(e as Error).message}`); }
+    return save(name, doc, preview, open);
+  });
+
+  /** Validate, save and preview a scene; a refused one is kept as the draft the next patch applies to. */
+  async function save(name: string, doc: SceneDoc, preview: boolean, open: boolean) {
+    drafts.set(name, doc);
     const saved = await commitScene(name, doc);
-    if (!saved.ok) return fail(saved.text);
+    if (!saved.ok) return fail(`${saved.text}\n\nFix it with patch_scene, using the paths above, instead of sending the whole scene again.`);
     const content: Content[] = [text(`Saved scenes/${name}.json${saved.backup ? ' (previous version backed up)' : ''}.\n\n${saved.text}`)];
     if (preview) {
       try {
@@ -112,7 +184,7 @@ function createServer() {
       try { const o = await openInStudio(name); content.push(text(`Studio: ${o.url}`)); } catch (e) { content.push(text(`Could not reach a studio: ${(e as Error).message}`)); }
     }
     return { content };
-  });
+  }
 
   server.registerTool('render_scene', {
     title: 'Render frames',

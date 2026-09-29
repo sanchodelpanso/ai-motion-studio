@@ -4,6 +4,7 @@
 //
 // This is the execution core. The MCP server (mcp/blender-server.ts) turns these calls into tools; the
 // community blender-mcp addon is a second front end onto the same idea, for a Blender the user has open.
+import { createHash } from 'node:crypto';
 import { execFile, spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import net from 'node:net';
@@ -289,12 +290,18 @@ export class LiveBlenderSession {
   private load(): Promise<void> {
     if (this.loaded) return this.loaded;
     const source = readFileSync(BRIDGE, 'utf8');
-    // Reloading on every request would throw away the script namespace the model is building up.
+    // The module outlives this session inside Blender, so an older copy of the bridge would keep answering
+    // after an update. It is tagged with a hash of its source and replaced when that no longer matches.
+    // Within one version it is loaded once: reloading on every request would throw away the script
+    // namespace the model is building up.
+    const hash = createHash('sha1').update(source).digest('hex').slice(0, 12);
     const bootstrap = `
 import sys, types
-if ${py(MODULE)}.strip('"') not in sys.modules:
+__old = sys.modules.get(${JSON.stringify(MODULE)})
+if __old is None or getattr(__old, "SOURCE_HASH", None) != ${JSON.stringify(hash)}:
     __csm = types.ModuleType(${JSON.stringify(MODULE)})
     __csm.LIVE = True
+    __csm.SOURCE_HASH = ${JSON.stringify(hash)}
     exec(compile(${JSON.stringify(source)}, "csmotion_bridge.py", "exec"), __csm.__dict__)
     sys.modules[${JSON.stringify(MODULE)}] = __csm
 print(${JSON.stringify(MARK)} + "loaded")

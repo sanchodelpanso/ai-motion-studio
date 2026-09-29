@@ -62,8 +62,8 @@ export default function Viewport(props: Props) {
 
     let loaded: Compiled | null = null;
     let drag: { id: string; snapshot: TransformChange } | null = null;
-    let raf = 0, dirty = true;
-    const invalidate = () => { dirty = true; if (!raf) raf = requestAnimationFrame(tick); };
+    let raf = 0, disposed = false;
+    const invalidate = () => { if (!raf && !disposed) raf = requestAnimationFrame(tick); };
     invalidateRef.current = invalidate;
 
     const resetFree = () => {
@@ -90,12 +90,17 @@ export default function Viewport(props: Props) {
       latest.current.onTransform(drag.id, drag.snapshot, 'move');
     });
 
+    // Drawn on demand: something invalidates the view (the clock, a prop, the orbit, a resize, a model file
+    // arriving) and one frame is drawn. An idle viewport costs nothing.
     const tick = () => {
-      raf = requestAnimationFrame(tick);
+      raf = 0;
       const p = latest.current;
-      if (p.compiled !== loaded) { renderer.load(p.compiled); loaded = p.compiled; layout(); }
+      const fresh = p.compiled !== loaded;
+      if (fresh) { renderer.load(p.compiled); loaded = p.compiled; layout(); }
       const state = p.mode === 'setup' ? sampleBase(p.compiled) : sample(p.compiled, clock.get());
       renderer.apply(state, { ghostHidden: p.mode === 'setup', helpers: true });
+      // Model files load in the background: draw again when they have arrived.
+      if (fresh) renderer.whenLoaded().then(invalidate);
       for (const id of p.hiddenIds ?? []) { const object = renderer.object3d(id); if (object) object.visible = false; }
       const target = p.selectedId ? renderer.object3d(p.selectedId) : undefined;
       // The gizmo owns the dragged transform until the edit round-trips through the document.
@@ -117,9 +122,9 @@ export default function Viewport(props: Props) {
       grid.position.y = p.compiled.stage.floorY;
       box.visible = !!target && target.visible;
       if (target) box.setFromObject(target);
-      renderer.render(camera, { captions: p.view === 'scene' && p.mode === 'animate' });
-      dirty = false;
-      raf = 0;
+      // The finish (depth of field, ambient occlusion, grain) is the shot's look: the scene camera shows it, and
+      // the free view stays plain and fast for editing.
+      renderer.render(camera, { captions: p.view === 'scene' && p.mode === 'animate', effects: p.view === 'scene' });
       if (orbitMoving || drag) invalidate();
     };
 
@@ -168,6 +173,7 @@ export default function Viewport(props: Props) {
 
     invalidate();
     return () => {
+      disposed = true;
       cancelAnimationFrame(raf);
       unsubscribeClock();
       orbit.removeEventListener('change', invalidate);

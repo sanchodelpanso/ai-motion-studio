@@ -8,6 +8,15 @@ if (argv[0] === 'login' && argv[1] === 'status') {
   if (process.env.FAKE_CODEX_LOGIN === 'missing') { process.stderr.write('Not logged in\n'); process.exit(1); }
   process.stdout.write('Logged in using ChatGPT\n'); process.exit(0);
 }
+// The model catalog a sign-in gets; an older CLI has no such command.
+if (argv[0] === 'debug' && argv[1] === 'models') {
+  if (process.env.FAKE_CODEX_MODELS === 'none') { process.stderr.write("error: unrecognized subcommand 'debug'\n"); process.exit(2); }
+  process.stdout.write(JSON.stringify({ models: [
+    { slug: 'gpt-6-astra', display_name: 'GPT-6-Astra', description: 'Frontier intelligence.', visibility: 'list' },
+    { slug: 'codex-auto-review', display_name: 'Codex Auto Review', description: 'Internal.', visibility: 'hide' },
+  ] }));
+  process.exit(0);
+}
 
 const input = await new Promise(resolve => { let s = ''; process.stdin.on('data', d => { s += d; }); process.stdin.on('end', () => resolve(s)); });
 if (process.env.FAKE_CODEX_LOG) {

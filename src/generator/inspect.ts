@@ -3,7 +3,7 @@
 // geometry: a table of exact bounds and contacts, and an orthographic drawing of the real silhouettes.
 // Both are text, so a model with no vision at all gets something it can reason over.
 import * as THREE from 'three';
-import type { SceneDoc } from '../engine/index.ts';
+import { stageOf, type SceneDoc } from '../engine/index.ts';
 import { lightsAt, partsAt, type Part, type SceneLight } from './parts.ts';
 
 /** Two parts count as meeting when their boxes overlap or sit within this much of each other. */
@@ -64,7 +64,8 @@ export function geometryTable(doc: SceneDoc, time?: number): string {
     return `${cols} touches:${touching.length ? names : '-'}${flags.length ? `  ** ${flags.join('; ')}` : ''}`;
   });
 
-  const lit = lightRows(lightsAt(doc, time), parts);
+  const stage = stageOf(doc);
+  const lit = lightRows(lightsAt(doc, time), parts, stage.floor ? stage.floorY : null);
   const ground = bounds.min.y;
   const header = [
     `Model bounds x${span(bounds.min.x, bounds.max.x)} y${span(bounds.min.y, bounds.max.y)} z${span(bounds.min.z, bounds.max.z)}`
@@ -80,7 +81,7 @@ export function geometryTable(doc: SceneDoc, time?: number): string {
  * into empty space looks no different in the scene JSON from one that works, and in a render it simply is
  * not there - so both are stated outright.
  */
-function lightRows(lights: SceneLight[], parts: Part[]): string[] {
+function lightRows(lights: SceneLight[], parts: Part[], floorY: number | null): string[] {
   return lights.map(l => {
     const flags: string[] = [];
     if (!l.visible) flags.push('HIDDEN at this moment');
@@ -96,8 +97,13 @@ function lightRows(lights: SceneLight[], parts: Part[]): string[] {
         const d = l.position.distanceTo(at);
         if (d < best) { best = d; who = p.id; }
       }
-      if (who) reach = ` -> first hits ${who} at ${n(best)}`;
-      else if (!inside) flags.push('AIMED AT NOTHING: nothing lies along its -y');
+      // A lamp shining a pool of light onto the ground is aimed at something, even though the floor is no part.
+      const ground = floorY !== null && l.aim.y < -1e-3 && l.position.y > floorY ? (floorY - l.position.y) / l.aim.y : Infinity;
+      if (who && best <= ground) reach = ` -> first hits ${who} at ${n(best)}`;
+      else if (ground < Infinity) {
+        const spot = l.position.clone().addScaledVector(l.aim, ground);
+        reach = ` -> lights the floor at [${n(spot.x)}, ${n(spot.z)}], ${n(ground)} away`;
+      } else if (!inside) flags.push('AIMED AT NOTHING: nothing lies along its -y');
       if (l.distance > 0 && best < Infinity && best > l.distance) {
         flags.push(`OUT OF RANGE: distance ${n(l.distance)} fades out before ${who} at ${n(best)}`);
       }

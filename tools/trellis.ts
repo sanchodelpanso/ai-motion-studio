@@ -1,7 +1,7 @@
 // Runs TRELLIS.2 on Apple Silicon through trellis2mlx (github.com/lyonsno/trellis2mlx): one picture in,
 // one textured GLB out, saved to the mesh library. `npm run trellis:setup` installs it next to this project.
 import { spawn } from 'node:child_process';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -36,6 +36,8 @@ const snapshots = (repo: string) => {
   const dir = path.join(HUB, `models--${repo.replace('/', '--')}`, 'snapshots');
   try { return readdirSync(dir).filter(s => !s.startsWith('.')).map(s => path.join(dir, s)); } catch { return []; }
 };
+// An interrupted or refused download can leave an empty file behind, which Hugging Face then treats as cached.
+const hasWeights = (file: string) => { try { return statSync(file).size > 0; } catch { return false; } };
 
 export function trellisProblems(): TrellisProblem[] {
   const dir = trellisDir();
@@ -44,13 +46,13 @@ export function trellisProblems(): TrellisProblem[] {
   if (!existsSync(path.join(dir, 'generate.py'))) return [{ message: `trellis2mlx is not installed at ${dir}. Set TRELLIS2_MLX_DIR if it is somewhere else.`, fix: setup }];
   const problems: TrellisProblem[] = [];
   if (!existsSync(trellisPython())) problems.push({ message: `Its Python environment is missing (${trellisPython()}).`, fix: setup });
-  const missing = WEIGHTS.flatMap(w => w.files.filter(f => !snapshots(w.repo).some(s => existsSync(path.join(s, 'ckpts', `${f}.safetensors`)))));
+  const missing = WEIGHTS.flatMap(w => w.files.filter(f => !snapshots(w.repo).some(s => hasWeights(path.join(s, 'ckpts', `${f}.safetensors`)))));
   if (missing.length) problems.push({ message: `${missing.length} TRELLIS.2 weight file(s) are missing (about 23 GB in total).`, fix: setup });
-  const dino = snapshots(DINO).some(s => { try { return readdirSync(s).some(f => f.endsWith('.safetensors')); } catch { return false; } });
+  const dino = snapshots(DINO).some(s => { try { return readdirSync(s).some(f => f.endsWith('.safetensors') && hasWeights(path.join(s, f))); } catch { return false; } });
   if (!dino) {
     problems.push({
       message: 'The DINOv3 image encoder is missing. Meta gates it: sign in to Hugging Face, request access on its page, then download it.',
-      fix: `${path.join(dir, '.venv/bin/hf')} auth login && ${path.join(dir, '.venv/bin/hf')} download ${DINO}`,
+      fix: `${path.join(dir, '.venv/bin/hf')} auth login && ${path.join(dir, '.venv/bin/hf')} download ${DINO} --force-download`,
       link: `https://huggingface.co/${DINO}`,
     });
   }

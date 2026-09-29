@@ -2,12 +2,26 @@
 // runs `claude -p` (tools/claude-cli.ts) and streams simplified events back.
 import type { ChatClient, ChatMessage, ChatRequest, ChatResult } from './ollama.ts';
 
-export const CLAUDE_MODELS = [
+export const CLAUDE_MODELS: readonly { id: string; label: string; note: string; minVersion?: string }[] = [
   { id: 'sonnet', label: 'Sonnet', note: 'fast, strong' },
   { id: 'opus', label: 'Opus', note: 'most careful' },
+  // The CLI refuses a model it is too old to know, so the picker says so before a run fails on it.
+  { id: 'claude-opus-5-5', label: 'Opus 5.5', note: 'pinned version', minVersion: '2.1.280' },
   { id: 'fable', label: 'Fable', note: 'most capable' },
   { id: 'haiku', label: 'Haiku', note: 'fastest' },
-] as const;
+];
+
+/** Whether Claude Code `version` ("2.1.267") is at least `min`. Unknown versions are given the benefit of the doubt. */
+export function cliAtLeast(version: string | undefined, min: string | undefined): boolean {
+  if (!min || !version) return true;
+  const parts = (v: string) => (v.match(/\d+(?:\.\d+)*/)?.[0] ?? '').split('.').map(Number);
+  const a = parts(version), b = parts(min);
+  if (!a.length || a.some(Number.isNaN)) return true;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) > (b[i] ?? 0);
+  }
+  return true;
+}
 export const CLAUDE_EFFORTS = ['low', 'medium', 'high'] as const;
 export type ClaudeEffort = typeof CLAUDE_EFFORTS[number];
 

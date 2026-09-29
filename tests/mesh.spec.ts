@@ -60,7 +60,7 @@ async function open(page: Page) {
   await page.goto('/generate.html');
   await page.evaluate(() => { localStorage.clear(); localStorage.setItem('cs-motion.generator.engine', '"ollama"'); });
   await page.reload();
-  await page.getByRole('radio', { name: 'Mesh · TRELLIS.2' }).click();
+  await page.getByRole('radio', { name: 'A picture · TRELLIS.2' }).click();
 }
 
 test('animate a library mesh with a (mocked) local model', async ({ page }) => {
@@ -86,9 +86,10 @@ test('animate a library mesh with a (mocked) local model', async ({ page }) => {
   expect(chat.messages[0].content).toContain('A finished 3D model is already built');
   expect(chat.messages[1].content).toContain('Its id is "a_wooden_crate" and its size is [2, 1.752, 1.619]');
 
-  // "Change this model" keeps animating the same mesh.
-  await page.getByLabel('Change this model').fill('spin twice');
-  await page.getByRole('button', { name: 'Apply change' }).click();
+  // A mesh has no scene to edit, only its animation, which keeps animating the same mesh.
+  await expect(page.getByLabel('Change the scene')).toHaveCount(0);
+  await page.getByLabel('Change the animation').fill('spin twice');
+  await page.getByRole('button', { name: 'Update animation' }).click();
   await expect(page.locator('.gen-versions li')).toHaveCount(2);
   expect(chats[1].messages.at(-1)!.content).toContain('Storyboard moments');
   expect(chats[2].messages[1].content).toContain('"src":"models/crate-abc.glb"');
