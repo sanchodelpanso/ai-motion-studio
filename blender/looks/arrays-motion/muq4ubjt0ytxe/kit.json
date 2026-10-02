@@ -1,0 +1,33 @@
+{
+  "materials": [
+    "Ground Grid",
+    "Ink Black Fill",
+    "Ink Black Highlight",
+    "Line White",
+    "Type White"
+  ],
+  "nodeGroups": [],
+  "world": "Blueprint Black World",
+  "engine": "CYCLES",
+  "view": {
+    "transform": "Standard",
+    "look": "None",
+    "exposure": 0,
+    "gamma": 1
+  },
+  "filter": 1.5,
+  "freestyle": {
+    "thickness": 1,
+    "color": "#F0F0F0",
+    "linestyle": "Highlight Heavy Line"
+  },
+  "camera": {
+    "type": "ORTHO",
+    "orthoScale": 28.8,
+    "rotation": [
+      54.74,
+      0,
+      45
+    ]
+  }
+}

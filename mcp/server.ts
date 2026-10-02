@@ -2,8 +2,6 @@
 // CS Motion MCP server: lets Claude author, validate, preview and open 3D scenes.
 // Speaks JSON-RPC on stdout, so nothing else may be printed there.
 import { readFileSync } from 'node:fs';
-import { readFile, readdir } from 'node:fs/promises';
-import path from 'node:path';
 import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
@@ -11,33 +9,18 @@ import { compile, sceneReference, type SceneDoc } from '../src/engine/index.ts';
 import { commitScene, describeMoments, loadScene, parseSceneInput, report } from '../tools/authoring.ts';
 import { listMeshes } from '../tools/mesh-store.ts';
 import { openInStudio, renderFrames, renderStoryboard, saveImage, shutdown } from '../tools/render-service.ts';
+import { listImages, missingImages } from '../tools/image-store.ts';
 import { FULL_SCENE_CHARS, sceneMap, sceneParts } from '../tools/scene-map.ts';
 import { applyChanges } from '../tools/scene-patch.ts';
 import { NAME_PATTERN, listScenes, readSceneText } from '../tools/scene-store.ts';
+import { referencePictures, type Content } from './references.ts';
 
-type Content = { type: 'text'; text: string } | { type: 'image'; data: string; mimeType: string };
 const AUTHORING_GUIDE = readFileSync(new URL('./guide.md', import.meta.url), 'utf8');
 const text = (t: string): Content => ({ type: 'text', text: t });
 const fail = (t: string) => ({ content: [text(t)], isError: true });
 /** Set by whoever started this server for one job: the pictures it comes with, and the one scene it may write. */
 const REFERENCES = process.env.CS_MOTION_REFERENCES;
 const ONLY_SCENE = process.env.CS_MOTION_ONLY_SCENE;
-const MIME: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
-
-/** The pictures in REFERENCES, in order, with the caption its references.json gives each (if any). */
-async function referencePictures(dir: string): Promise<Content[]> {
-  const listed = await readFile(path.join(dir, 'references.json'), 'utf8').then(t => JSON.parse(t) as { file: string; caption: string }[], () => null);
-  const files = listed ?? (await readdir(dir).catch(() => [] as string[])).filter(f => /\.(png|jpe?g|webp)$/i.test(f)).sort().map(file => ({ file, caption: '' }));
-  const content: Content[] = [];
-  for (const { file, caption } of files) {
-    if (path.basename(file) !== file || !MIME[file.split('.').pop()!.toLowerCase()]) continue;
-    const data = await readFile(path.join(dir, file)).catch(() => null);
-    if (!data) continue;
-    if (caption) content.push(text(caption));
-    content.push({ type: 'image', data: data.toString('base64'), mimeType: MIME[file.split('.').pop()!.toLowerCase()] });
-  }
-  return content;
-}
 
 const INSTRUCTIONS = `CS Motion turns computer-science ideas into short 3D animations (Three.js). A scene is one JSON file in scenes/: teaching primitives plus composable solid, extruded, lathed, tubular and indexed-mesh geometry, organized with parent groups, and a timeline of steps (appear, move, swap, highlight, camera, caption…). The user can open and hand-edit the same file in the CS Motion Studio; your writes reload there live.
 
@@ -82,6 +65,17 @@ function createServer() {
     const scenes = await listScenes();
     if (!scenes.length) return { content: [text('No scenes yet. Create one with write_scene.')] };
     return { content: [text(scenes.map(s => `${s.name}: “${s.title}” (${s.objects} objects, ${s.steps} steps)${s.error ? ` INVALID JSON: ${s.error}` : ''}`).join('\n'))] };
+  });
+
+  server.registerTool('list_images', {
+    title: 'List images',
+    description: 'List the pictures in scenes/ a scene can show, with their pixel sizes: uploaded references (refs/), placed images (images/) and the pictures meshes were built from (models/). Show one with an "image" object, wrap it onto a part with "texture", or turn it into tiles with a "mosaic"; "crop" picks out part of it.',
+    inputSchema: z.object({}),
+    annotations: { readOnlyHint: true },
+  }, async () => {
+    const images = await listImages();
+    if (!images.length) return { content: [text('No pictures yet. The user can add them as references on the storyboard page or in the studio (they land in scenes/refs/).')] };
+    return { content: [text(images.map(i => `${i.src}: ${i.width} × ${i.height} px (height/width ${(i.height / i.width).toFixed(3)}), ${Math.round(i.bytes / 1000)} KB`).join('\n'))] };
   });
 
   server.registerTool('list_meshes', {
@@ -173,6 +167,8 @@ function createServer() {
     const saved = await commitScene(name, doc);
     if (!saved.ok) return fail(`${saved.text}\n\nFix it with patch_scene, using the paths above, instead of sending the whole scene again.`);
     const content: Content[] = [text(`Saved scenes/${name}.json${saved.backup ? ' (previous version backed up)' : ''}.\n\n${saved.text}`)];
+    const missing = await missingImages(doc);
+    if (missing.length) content.push(text(`Warning: ${missing.map(m => `"${m}"`).join(', ')} ${missing.length === 1 ? 'is' : 'are'} not in scenes/, so ${missing.length === 1 ? 'it shows' : 'they show'} as an orange card. list_images shows the pictures there are.`));
     if (preview) {
       try {
         const board = await renderStoryboard(doc, { count: 6 });

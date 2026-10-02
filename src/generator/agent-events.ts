@@ -14,3 +14,19 @@ export type AgentEvent =
  * tool call, for minutes without finishing a message. `chars` counts what it has produced of this block so far.
  */
 export interface AgentProgress { phase: 'thinking' | 'writing' | 'answering'; tool?: string; chars: number }
+
+/**
+ * What a Blender script call was about, for a one-line log: its first comment, else its first line of code.
+ * Agents open a step with a comment ("# Phone body: rounded slab with a bevel"), which says it best.
+ */
+export function scriptHeadline(code: string, max = 90): string {
+  const lines = code.split('\n').map(l => l.trim()).filter(Boolean);
+  const line = (lines.find(l => l.startsWith('#') && l.replace(/^#+/, '').trim()) ?? lines[0] ?? '').replace(/^#+\s*/, '');
+  return line.length > max ? `${line.slice(0, max - 1)}…` : line;
+}
+
+/** Where a look at a shot was taken: "at 2.5, 8 s · frames 1, 76". */
+export function viewedAt(a: Record<string, unknown>): string {
+  const times = Array.isArray(a.times) ? `${(a.times as number[]).join(', ')} s` : '', frames = Array.isArray(a.frames) ? `frames ${(a.frames as number[]).join(', ')}` : '';
+  return times || frames ? `at ${[times, frames].filter(Boolean).join(' · ')}` : '';
+}

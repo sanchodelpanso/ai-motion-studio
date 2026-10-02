@@ -1,20 +1,32 @@
 import { test, expect, type Page } from '@playwright/test';
 
-// Every WebGL draw call a page makes, counted, so "an idle page draws nothing" can be checked.
+// Every WebGL draw call a page makes, counted and timed, so "an idle page draws nothing" can be checked.
 async function countDraws(page: Page) {
   await page.addInitScript(() => {
-    const w = window as unknown as { __draws: number };
+    const w = window as unknown as { __draws: number; __drawTimes: number[] };
     w.__draws = 0;
+    w.__drawTimes = [];
     for (const proto of [WebGL2RenderingContext.prototype, WebGLRenderingContext.prototype] as unknown as Record<string, (...a: unknown[]) => unknown>[]) {
       for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) {
         const original = proto[name];
         if (typeof original !== 'function') continue;
-        proto[name] = function (this: unknown, ...args: unknown[]) { w.__draws++; return original.apply(this, args); };
+        proto[name] = function (this: unknown, ...args: unknown[]) {
+          w.__draws++;
+          if (w.__drawTimes.length < 50_000) w.__drawTimes.push(performance.now());
+          return original.apply(this, args);
+        };
       }
     }
   });
 }
 const draws = (page: Page) => page.evaluate(() => (window as unknown as { __draws: number }).__draws);
+/** Frames that drew anything over a quiet stretch: a page drawing continuously draws ~60 a second. */
+async function idleFrames(page: Page, settle = 1500, window = 2000) {
+  await page.waitForTimeout(settle);
+  const from = await page.evaluate(() => performance.now());
+  await page.waitForTimeout(window);
+  return page.evaluate(start => new Set((window as unknown as { __drawTimes: number[] }).__drawTimes.filter(t => t >= start).map(t => Math.floor(t / 16))).size, from);
+}
 /** Draw calls over a quiet stretch, after whatever was loading has settled. */
 async function idleDraws(page: Page, settle = 1500, window = 2000) {
   await page.waitForTimeout(settle);
@@ -55,7 +67,9 @@ test('the studio viewport draws nothing while nothing changes', async ({ page })
   await countDraws(page);
   await page.goto('/?scene=memory-block');
   await expect(page.locator('.doc-title')).toContainText('memory-block');
-  expect(await idleDraws(page)).toBe(0);
+  // The studio also redraws for real events, such as another test saving a scene file, which refreshes its scene
+  // list: a frame here and there. The bug this guards against drew every frame, over 100 in the window.
+  expect(await idleFrames(page)).toBeLessThan(20);
 });
 
 test('the generator preview draws nothing once paused', async ({ page }) => {

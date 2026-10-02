@@ -11,7 +11,9 @@ import io
 import json
 import math
 import os
+import re
 import sys
+import time
 import traceback
 
 import bpy
@@ -116,6 +118,12 @@ def scene_info():
         "engine": scene.render.engine,
         "totalVertices": sum(len(ob.data.vertices) for ob in objects if ob.type == "MESH"),
         "totalFaces": sum(len(ob.data.polygons) for ob in objects if ob.type == "MESH"),
+        "camera": scene.camera.name if scene.camera else None,
+        "resolution": [scene.render.resolution_x, scene.render.resolution_y],
+        "physics": physics_of(scene),
+        "markers": [{"name": m.name, "frame": m.frame, "camera": m.camera.name if m.camera else None}
+                    for m in sorted(scene.timeline_markers, key=lambda m: m.frame)],
+        "file": bpy.data.filepath,
     }
     if bounds:
         lo, hi = bounds
@@ -131,6 +139,9 @@ def scene_info():
 # ---- operations ----
 
 WORKSPACE = "CS Motion"
+# The shot a headless Blender opened or started: the one existing file `save` may write over. A Blender started
+# after a crash holds an empty scene, and saving that would erase the shot.
+SHOT_PATH = None
 
 
 def reset_namespace():
@@ -150,8 +161,10 @@ def op_reset(_req):
     """Clear the workspace. Headless, that is an empty file. In a Blender the user has open it is a fresh,
     empty scene named "CS Motion": the one an earlier request made is removed with everything only it
     used, and the user's own scenes are never touched."""
+    global SHOT_PATH
     reset_namespace()
     if not globals().get("LIVE", False):
+        SHOT_PATH = None
         bpy.ops.wm.read_factory_settings(use_empty=True)
         set_metric(bpy.context.scene)
         return {"ok": True, "scene": bpy.context.scene.name}
@@ -238,6 +251,24 @@ def ensure_lighting():
         scene.collection.objects.link(ob)
 
 
+def pick_engine(wanted=None):
+    """The real-time engine has been renamed across releases (EEVEE, EEVEE Next, EEVEE again in 5.x), so take
+    the first one this build offers and fall back to Workbench, which is always there. The enum's own item
+    list leaves out engines registered by add-ons (Cycles), so each name is tried rather than looked up."""
+    scene = bpy.context.scene
+    previous = scene.render.engine
+    try:
+        for engine in ([wanted] if wanted else []) + ["BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"]:
+            try:
+                scene.render.engine = engine
+                return engine
+            except TypeError:
+                continue
+        return "BLENDER_WORKBENCH"
+    finally:
+        scene.render.engine = previous
+
+
 def frame_camera(camera, target, azimuth_deg, elevation_deg=22.0, margin=1.15):
     """Place `camera` looking at the target box from a compass angle, far enough to hold all of it."""
     lo, hi = target
@@ -280,13 +311,10 @@ def op_render(req):
     if bounds is None:
         return {"ok": False, "error": "The scene has nothing renderable yet. Build some geometry first."}
 
-    ensure_lighting()
-    # The real-time engine has been renamed across releases (EEVEE, EEVEE Next, EEVEE again in 5.x), so
-    # take the first one this build actually offers and fall back to Workbench, which is always there.
-    available = {item.identifier for item in
-                 bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items}
-    preference = [req["engine"]] if req.get("engine") else ["BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"]
-    engine = next((e for e in preference if e in available), "BLENDER_WORKBENCH")
+    # A shot is lit by its own lights; the helper rig would end up in it and in its renders.
+    if req.get("lighting", True):
+        ensure_lighting()
+    engine = pick_engine(req.get("engine"))
     previous_engine = scene.render.engine
     scene.render.engine = engine
 
@@ -398,6 +426,443 @@ def op_import(req):
     }
 
 
+# ---- storyboard shots: one .blend per shot, opened, changed and saved again on every run ----
+
+SHOT_CAMERA = "Shot Camera"
+SIMULATED = {"CLOTH", "SOFT_BODY", "FLUID", "PARTICLE_SYSTEM", "DYNAMIC_PAINT"}
+
+
+def physics_of(scene):
+    """What in the scene is simulated rather than keyframed, and whether its result is baked."""
+    out = []
+    world = scene.rigidbody_world
+    if world is not None:
+        out.append({"object": None, "type": "RIGID_BODY", "baked": bool(world.point_cache.is_baked)})
+    for ob in scene.objects:
+        for m in ob.modifiers:
+            if m.type not in SIMULATED:
+                continue
+            item = {"object": ob.name, "type": m.type}
+            if m.type == "FLUID":
+                item["role"] = m.fluid_type
+                if m.fluid_type != "DOMAIN":
+                    out.append(item)
+                    continue
+                item["baked"] = bool(getattr(m.domain_settings, "has_cache_baked_data", False))
+            else:
+                cache = m.particle_system.point_cache if m.type == "PARTICLE_SYSTEM" else getattr(m, "point_cache", None)
+                item["baked"] = bool(cache.is_baked) if cache is not None else True
+            out.append(item)
+    return out
+
+
+def same_file(a, b):
+    return bool(a) and bool(b) and os.path.realpath(a) == os.path.realpath(b)
+
+
+def shot_setup(scene, req):
+    """The storyboard owns the shot's length, rate and frame: applied on every open, so a re-timed storyboard
+    reaches the .blend. Everything else in the file is the shot's own."""
+    frames = int(req["frames"])
+    scene.render.fps = int(req["fps"])
+    scene.render.fps_base = 1.0
+    scene.frame_start = 1
+    scene.frame_end = frames
+    scene.render.resolution_x = int(req.get("width") or 1920)
+    scene.render.resolution_y = int(req.get("height") or 1080)
+    scene.render.resolution_percentage = 100
+    if scene.rigidbody_world is not None:
+        scene.rigidbody_world.point_cache.frame_start = 1
+        scene.rigidbody_world.point_cache.frame_end = frames
+    if scene.camera is None:
+        camera = bpy.data.objects.get(SHOT_CAMERA)
+        if camera is None or camera.type != "CAMERA":
+            camera = bpy.data.objects.new(SHOT_CAMERA, bpy.data.cameras.new(SHOT_CAMERA))
+            camera.data.lens = 35
+            camera.location = (0.0, -9.0, 3.0)
+            camera.rotation_euler = (mathutils.Vector((0.0, 0.0, 1.0)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+        if camera.name not in scene.objects:
+            scene.collection.objects.link(camera)
+        scene.camera = camera
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("World")
+    if req.get("shots"):
+        sequence_markers(scene, req["shots"])
+        scene["csmotion_sequence"] = req.get("name") or ""
+    elif req.get("name"):
+        scene["csmotion_shot"] = req["name"]
+
+
+SHOT_MARKER = re.compile(r"^\d{2,3} [a-z0-9][a-z0-9_-]*$")
+
+
+def sequence_markers(scene, shots):
+    """The whole video in one file: a marker on each shot's first frame, named "03 direct-access", placed again
+    on every open so a re-timed storyboard reaches the file. A camera bound to a shot's marker stays bound to
+    that shot; markers of the user's own, named otherwise, are left alone."""
+    cameras = {}
+    for m in list(scene.timeline_markers):
+        if SHOT_MARKER.match(m.name):
+            cameras[m.name.split(" ", 1)[1]] = m.camera
+            scene.timeline_markers.remove(m)
+    for shot in shots:
+        m = scene.timeline_markers.new("%02d %s" % (int(shot["n"]), shot["id"]), frame=int(shot["start"]))
+        camera = cameras.get(shot["id"])
+        if camera is not None and camera.name in bpy.data.objects:
+            m.camera = camera
+
+
+def camera_at(scene, frame):
+    """The camera a render shows at a frame, chosen as Blender's own camera switching does: the one bound to the
+    last marker at or before it, else the earliest bound one, else the scene camera."""
+    bound = [m for m in scene.timeline_markers if m.camera is not None and not m.camera.hide_render]
+    if not bound:
+        return scene.camera
+    before = [m for m in bound if m.frame <= frame]
+    return (max(before, key=lambda m: m.frame) if before else min(bound, key=lambda m: m.frame)).camera
+
+
+def op_shot_open(req):
+    """Open the shot's .blend to carry on with it, or start it: an empty scene with a camera, at the
+    storyboard's length. Headless, the file is opened. In a Blender the user has open, the shot has to be
+    the file it has open: this never swaps out, or saves over, whatever else the user is working on."""
+    global SHOT_PATH
+    path = req["path"]
+    fresh = bool(req.get("fresh"))
+    reset_namespace()
+    if globals().get("LIVE", False):
+        if not same_file(bpy.data.filepath, path):
+            return {"ok": False, "error": (
+                "The open Blender has %s open, not this shot (%s). Open the shot from the storyboard page "
+                "(Open in Blender), or close that Blender so a background one builds it."
+                % ('"%s"' % bpy.data.filepath if bpy.data.filepath else "an unsaved file", path))}
+        existing = not fresh
+        if fresh:
+            scene = bpy.context.scene
+            for ob in list(scene.objects):
+                bpy.data.objects.remove(ob, do_unlink=True)
+            try:
+                bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=False, do_recursive=True)
+            except Exception:
+                pass
+    else:
+        existing = os.path.exists(path) and not fresh
+        if existing:
+            bpy.ops.wm.open_mainfile(filepath=path)
+        else:
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+            set_metric(bpy.context.scene)
+        SHOT_PATH = path
+    shot_setup(bpy.context.scene, req)
+    kit = apply_kit(bpy.context.scene, req["kit"]) if req.get("kit") else None
+    if kit and kit.get("error"):
+        return {"ok": False, "error": kit["error"]}
+    return {"ok": True, "existing": existing, **({"kit": kit} if kit else {}), **scene_info()}
+
+
+KIT_KINDS = ("materials", "node_groups", "worlds", "linestyles")
+
+
+def kit_hex(color):
+    """A linear colour as the sRGB hex a person would name it by."""
+    def srgb(c):
+        c = max(0.0, min(1.0, float(c)))
+        return c * 12.92 if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
+    return "#%02X%02X%02X" % tuple(int(round(srgb(c) * 255)) for c in color[:3])
+
+
+def op_kit_export(req):
+    """Write a look test's look as a kit: the world, the materials its stills use, their node groups, the
+    compositor and the line styles, in a .blend of their own (req["out"]), and the settings they need (engine,
+    colour management, Freestyle, AOVs, the first still's camera) as the reply. Opens req["path"] to do it."""
+    bpy.ops.wm.open_mainfile(filepath=req["path"])
+    scene = bpy.context.scene
+    materials = {slot.material for ob in scene.objects if not ob.hide_render for slot in ob.material_slots if slot.material}
+    groups = set()
+
+    def walk(tree):
+        for node in tree.nodes:
+            sub = getattr(node, "node_tree", None)
+            if sub is not None and sub not in groups:
+                groups.add(sub)
+                walk(sub)
+    for m in materials:
+        if m.node_tree is not None:
+            walk(m.node_tree)
+    compositor = getattr(scene, "compositing_node_group", None)
+    if compositor is not None:
+        groups.add(compositor)
+        walk(compositor)
+    world = scene.world
+    if world is not None and world.node_tree is not None:
+        walk(world.node_tree)
+    layer = scene.view_layers[0]
+    linestyles = {ls.linestyle for ls in layer.freestyle_settings.linesets if ls.linestyle} if scene.render.use_freestyle else set()
+    blocks = set(materials) | groups | linestyles | ({world} if world is not None else set())
+    # A Render Layers node points at its scene, which would carry the whole look test (every set and still)
+    # into the kit and into each shot; the shot's own scene is put back in its place on loading.
+    for g in groups:
+        for node in g.nodes:
+            if node.bl_idname == "CompositorNodeRLayers":
+                node.scene = None
+    os.makedirs(os.path.dirname(req["out"]), exist_ok=True)
+    bpy.data.libraries.write(req["out"], blocks, path_remap="ABSOLUTE", fake_user=True, compress=True)
+    vs = scene.view_settings
+    marked = sorted((m for m in scene.timeline_markers if m.camera is not None), key=lambda m: m.frame)
+    cam = marked[0].camera if marked else scene.camera
+    info = {
+        "materials": sorted(m.name for m in materials),
+        "nodeGroups": sorted(g.name for g in groups if g is not compositor),
+        **({"world": world.name} if world is not None else {}),
+        **({"compositor": compositor.name} if compositor is not None else {}),
+        "engine": scene.render.engine,
+        "view": {"transform": vs.view_transform, "look": vs.look, "exposure": round(vs.exposure, 3), "gamma": round(vs.gamma, 3)},
+        "filter": round(scene.render.filter_size, 3),
+    }
+    if linestyles:
+        style = next(iter(linestyles))
+        info["freestyle"] = {"thickness": round(scene.render.line_thickness, 3), "color": kit_hex(style.color), "linestyle": style.name}
+    aovs = [{"name": a.name, "type": a.type} for a in layer.aovs]
+    if aovs:
+        info["aovs"] = aovs
+    if cam is not None and cam.type == "CAMERA":
+        info["camera"] = {
+            "type": cam.data.type,
+            **({"orthoScale": round(cam.data.ortho_scale, 3)} if cam.data.type == "ORTHO" else {"lens": round(cam.data.lens, 2)}),
+            "rotation": [round(math.degrees(a), 2) for a in cam.matrix_world.to_euler()],
+        }
+    return {"ok": True, **info}
+
+
+def apply_kit(scene, kit):
+    """Load a look kit into the shot once (scene["csmotion_look_kit"] remembers which): its world, materials,
+    node groups and line styles, replacing any of the same name, and the render settings the look needs. A
+    newer kit replaces an older one the same way, so every object using "Ink blue" takes the new "Ink blue"."""
+    if scene.get("csmotion_look_kit") == kit["id"]:
+        return {"applied": False}
+    if not os.path.exists(kit["path"]):
+        return {"error": "The look kit %s is gone. Apply the look again from the storyboard page." % kit["path"]}
+    with bpy.data.libraries.load(kit["path"], link=False) as (src, dst):
+        names = {k: list(getattr(src, k)) for k in KIT_KINDS}
+        for k in KIT_KINDS:
+            setattr(dst, k, list(getattr(src, k)))
+    for k in KIT_KINDS:
+        coll = getattr(bpy.data, k)
+        for name, new in zip(names[k], getattr(dst, k)):
+            if new is None:
+                continue
+            old = coll.get(name)
+            if old is not None and old != new:
+                old.user_remap(new)
+                coll.remove(old)
+            new.name = name
+    info = kit.get("info") or {}
+    r = scene.render
+    try:
+        r.engine = info.get("engine") or r.engine
+    except TypeError:
+        r.engine = pick_engine()
+    view = info.get("view") or {}
+    vs = scene.view_settings
+    for key, attr in (("transform", "view_transform"), ("look", "look"), ("exposure", "exposure"), ("gamma", "gamma")):
+        if key in view:
+            try:
+                setattr(vs, attr, view[key])
+            except (TypeError, ValueError):
+                pass
+    if "filter" in info:
+        r.filter_size = float(info["filter"])
+    if info.get("world") and info["world"] in bpy.data.worlds:
+        scene.world = bpy.data.worlds[info["world"]]
+    if info.get("compositor") and info["compositor"] in bpy.data.node_groups:
+        tree = bpy.data.node_groups[info["compositor"]]
+        scene.compositing_node_group = tree
+        for node in tree.nodes:
+            if node.bl_idname == "CompositorNodeRLayers":
+                node.scene = scene
+    layer = scene.view_layers[0]
+    for a in info.get("aovs") or []:
+        if a["name"] not in layer.aovs:
+            aov = layer.aovs.add()
+            aov.name, aov.type = a["name"], a.get("type", "VALUE")
+    lines = info.get("freestyle")
+    if lines and lines.get("linestyle") in bpy.data.linestyles:
+        r.use_freestyle = True
+        r.line_thickness_mode = "ABSOLUTE"
+        r.line_thickness = float(lines.get("thickness", 1.0))
+        layer.use_freestyle = True
+        fs = layer.freestyle_settings
+        # Trace only the edges in view: a sequence holds every shot's set in one file, and Freestyle tracing all
+        # of them on every frame is what turns a one-second frame into minutes.
+        fs.use_culling = True
+        ls = fs.linesets[0] if len(fs.linesets) else fs.linesets.new("Ink lines")
+        ls.linestyle = bpy.data.linestyles[lines["linestyle"]]
+    scene["csmotion_look_kit"] = kit["id"]
+    return {"applied": True, "materials": info.get("materials", [])}
+
+
+def op_save(req):
+    """Write the shot to disk. Paths inside it (simulation caches) are kept relative to the file."""
+    path = req["path"]
+    if globals().get("LIVE", False):
+        if not same_file(bpy.data.filepath, path):
+            return {"ok": False, "error": "The open Blender no longer has the shot open, so it was not saved."}
+        try:
+            bpy.ops.wm.save_mainfile()
+        except RuntimeError:
+            # A timer has no window in its context; saving needs one.
+            window = bpy.context.window_manager.windows[0]
+            with bpy.context.temp_override(window=window):
+                bpy.ops.wm.save_mainfile()
+    else:
+        # It holds the shot only if it opened or started it and has not opened another file (a look kit's) since.
+        holds = same_file(SHOT_PATH, path) and (not bpy.data.filepath or same_file(bpy.data.filepath, path))
+        if os.path.exists(path) and not holds:
+            return {"ok": False, "error": "This Blender did not open the shot (it restarted?), so it was not saved over it."}
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=path, relative_remap=True)
+    return {"ok": True, "path": path, "bytes": os.path.getsize(path)}
+
+
+def step_to(scene, frame):
+    """Go to a frame. A simulation that is not baked only computes frame by frame from the start, so the
+    frames in between are stepped through rather than jumped over."""
+    if any(not p.get("baked", True) for p in physics_of(scene)):
+        start = scene.frame_current if scene.frame_start <= scene.frame_current <= frame else scene.frame_start
+        for f in range(start, frame + 1):
+            scene.frame_set(f)
+    else:
+        scene.frame_set(frame)
+
+
+def op_view(req):
+    """Render frames of the shot through its own camera, with its own lights and world: what the final
+    render will show, at preview size. Real-time engine unless asked for Cycles, kept to a few samples."""
+    scene = bpy.context.scene
+    if scene.camera is None and not any(m.camera for m in scene.timeline_markers):
+        return {"ok": False, "error": "The shot has no camera. Set bpy.context.scene.camera to a camera object."}
+    frames = sorted({max(scene.frame_start, min(scene.frame_end, int(f))) for f in (req.get("frames") or [scene.frame_start])})[:6]
+    width = int(req.get("width") or 960)
+    render = scene.render
+    previous = (render.filepath, render.resolution_x, render.resolution_y, render.resolution_percentage,
+                render.image_settings.file_format, render.engine, scene.frame_current, scene.camera)
+    border = (render.use_border, render.use_crop_to_border, render.border_min_x, render.border_max_x, render.border_min_y, render.border_max_y)
+    samples = scene.cycles.samples if hasattr(scene, "cycles") else None
+    aspect = render.resolution_y / max(1, render.resolution_x)
+    engine = pick_engine("CYCLES" if req.get("engine") == "CYCLES" else None)
+    # A detail: part of the frame at the output's own size, where texture and line can be judged pixel for
+    # pixel. x, y are its centre from the top left, size its width, as fractions of the frame.
+    detail = req.get("detail")
+    images = []
+    try:
+        render.engine = engine
+        if engine == "CYCLES":
+            use_gpu(scene)
+            scene.cycles.samples = min(scene.cycles.samples, 32)
+        if detail:
+            size = max(0.05, min(1.0, float(detail.get("size", 0.25))))
+            x0 = max(0.0, min(1.0 - size, float(detail.get("x", 0.5)) - size / 2))
+            y0 = max(0.0, min(1.0 - size, 1.0 - float(detail.get("y", 0.5)) - size / 2))
+            render.resolution_x = int(detail.get("width") or render.resolution_x)
+            render.resolution_y = int(detail.get("height") or render.resolution_y)
+            render.use_border, render.use_crop_to_border = True, True
+            render.border_min_x, render.border_max_x, render.border_min_y, render.border_max_y = x0, x0 + size, y0, y0 + size
+        else:
+            render.resolution_x = width
+            render.resolution_y = max(2, int(round(width * aspect / 2)) * 2)
+        render.resolution_percentage = 100
+        render.image_settings.file_format = "PNG"
+        for frame in frames:
+            step_to(scene, frame)
+            # A sequence cuts between cameras bound to its markers; a still render does not switch by itself.
+            scene.camera = camera_at(scene, frame)
+            path = os.path.join(req["dir"], "frame%04d.png" % frame)
+            render.filepath = path
+            started = time.time()
+            bpy.ops.render.render(write_still=True)
+            seconds = round(time.time() - started, 1)
+            with open(path, "rb") as f:
+                images.append({"frame": frame, "data": base64.b64encode(f.read()).decode("ascii"), "seconds": seconds})
+    except Exception:
+        return {"ok": False, "error": traceback.format_exc().splitlines()[-1]}
+    finally:
+        (render.filepath, render.resolution_x, render.resolution_y, render.resolution_percentage,
+         render.image_settings.file_format, render.engine) = previous[:6]
+        (render.use_border, render.use_crop_to_border, render.border_min_x, render.border_max_x,
+         render.border_min_y, render.border_max_y) = border
+        if samples is not None:
+            scene.cycles.samples = samples
+        scene.camera = previous[7]
+        scene.frame_set(previous[6])
+    return {"ok": True, "images": images, "engine": engine}
+
+
+def use_gpu(scene):
+    """Cycles on the GPU when there is one (Metal, OptiX, CUDA, HIP, oneAPI), the CPU otherwise."""
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        for kind in ("METAL", "OPTIX", "CUDA", "HIP", "ONEAPI"):
+            try:
+                prefs.compute_device_type = kind
+            except TypeError:
+                continue
+            prefs.get_devices()
+            gpus = [d for d in prefs.devices if d.type == kind]
+            if gpus:
+                for d in prefs.devices:
+                    d.use = d.type == kind
+                scene.cycles.device = "GPU"
+                return kind
+    except Exception:
+        pass
+    scene.cycles.device = "CPU"
+    return "CPU"
+
+
+def op_bake(req):
+    """Bake every simulation over the shot's frame range: rigid bodies, cloth, soft bodies and particles into
+    the file, fluids and smoke into cache/ beside it. A baked shot renders the same on every frame and in
+    any order, which is what the frame-by-frame render needs."""
+    scene = bpy.context.scene
+    if not bpy.data.filepath:
+        return {"ok": False, "error": "The shot has not been saved yet, so its caches have nowhere to go."}
+    start, end = scene.frame_start, scene.frame_end
+    # A shot simulates over all of its frames. A whole-video sequence keeps the range each simulation was given
+    # (its shot's), within the timeline: baking cloth over eight minutes to use five seconds of it is waste.
+    sequence = "csmotion_sequence" in scene
+
+    def span(a, b):
+        return (max(start, min(a, end)), max(start, min(b, end))) if sequence else (start, end)
+
+    started = time.time()
+    if scene.rigidbody_world is not None:
+        scene.rigidbody_world.point_cache.frame_start = start
+        scene.rigidbody_world.point_cache.frame_end = end
+    domains = []
+    for ob in scene.objects:
+        for m in ob.modifiers:
+            if m.type in {"CLOTH", "SOFT_BODY"}:
+                m.point_cache.frame_start, m.point_cache.frame_end = span(m.point_cache.frame_start, m.point_cache.frame_end)
+            elif m.type == "FLUID" and m.fluid_type == "DOMAIN":
+                domains.append((ob, m))
+    try:
+        with bpy.context.temp_override(scene=scene):
+            bpy.ops.ptcache.free_bake_all()
+            bpy.ops.ptcache.bake_all(bake=True)
+        for ob, m in domains:
+            d = m.domain_settings
+            d.cache_directory = "//cache/fluid_%s" % "".join(c if c.isalnum() else "_" for c in ob.name)
+            d.cache_frame_start, d.cache_frame_end = span(d.cache_frame_start, d.cache_frame_end)
+            d.cache_type = "ALL"
+            with bpy.context.temp_override(scene=scene, object=ob, active_object=ob):
+                bpy.ops.fluid.free_all()
+                bpy.ops.fluid.bake_all()
+    except Exception:
+        return {"ok": False, "error": traceback.format_exc().splitlines()[-1]}
+    scene.frame_set(start)
+    return {"ok": True, "physics": physics_of(scene), "frames": [start, end], "seconds": round(time.time() - started, 1)}
+
+
 OPS = {
     "import": op_import,
     "ping": lambda req: {"ok": True, "blender": bpy.app.version_string},
@@ -406,6 +871,11 @@ OPS = {
     "script": op_script,
     "render": op_render,
     "export": op_export,
+    "shot_open": op_shot_open,
+    "kit_export": op_kit_export,
+    "save": op_save,
+    "view": op_view,
+    "bake": op_bake,
 }
 
 

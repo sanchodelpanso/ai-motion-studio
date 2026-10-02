@@ -75,19 +75,60 @@ What to expect: a 30B local model takes a few minutes and usually needs a valida
 
 ## Storyboard: plan a video, then build it shot by shot
 
-Open http://127.0.0.1:5173/storyboard.html (or **Storyboard** in the Studio's top bar). It shows a whole video the way its storyboard artifact did: the timeline with chapters, the 2D animatic of every scene next to its timed narration, camera, visuals, motion, on-screen text and composition, every scene as a card, and the production notes. `storyboards/arrays.json` is the eight-minute arrays episode, imported from its storyboard artifact; its animatic is `src/storyboard/sketches/arrays.ts`.
+Open http://127.0.0.1:5173/storyboard.html (or **Storyboard** in the Studio's top bar). It shows a whole video the way its storyboard artifact did: the timeline with chapters, the 2D animatic of every scene next to its timed narration, camera, visuals, motion, on-screen text and composition, every scene as a card, and the production notes. `storyboards/arrays.json` is the eight-minute arrays episode, imported from its storyboard artifact; its animatic is `src/storyboard/sketches/arrays.ts`. `storyboards/arrays-motion.json` is the same script restaged as a 2D motion cut (beats, SFX and After Effects notes), with its animatic, transitions included, in `src/storyboard/sketches/arrays-motion.ts`.
+
+**New storyboard…** writes one from a description: chapters, scenes timed to their narration, beats, sound cues and on-screen type, always as 2D motion graphics. As soon as it is saved, the same engine draws its **2D animatic** as a plain schematic **mock**: what is on screen, where, and how it moves, in neutral greys with the colour language as the only colour, whatever the art direction says (the look is chosen later). It is a style (palette, background, helpers for what recurs) written on the motion kit in `src/storyboard/animatic.ts`, then every scene as canvas code, three at a time on Claude or Codex. Each piece is run in a sandbox first (`tools/animatic-check.ts`: no Node, no eval, a time limit, a fake canvas that fails where a browser would) and sent back with what failed until it runs; scenes are saved into the storyboard (`animatic`, `kind: "mock"`) as they land, so the board fills in while you watch. The **2D animatic** tab redraws the whole mock or one scene with a direction ("punchier hook, stagger the cells"), and **Put back the previous one** swaps in the version before the last run.
+
+The flow from there: try looks on the mock's keyframes in **Look & style**, then produce the video in the chosen look in 2D or 3D. Shots and the Blender sequence take the animatic's frames as their blocking. How Blender renders the look (**Renders as**: realistic, toon, print, flat) is set in the **3D sequence** tab.
+
+The motion kit can draw in any look a style sets, for producing the 2D in an art direction: `LOOK` sets drop shadows (soft, none, or a hard offset like a misregistered ink), corner radius, an ink outline on every shape and the faces (Archivo, DM Sans, Source Serif 4, Roboto Condensed, JetBrains Mono, DM Mono); `overlay(c, s)` paints a finish over every frame; `texture()` gives grain, halftone and hatch patterns to fill shapes with, and `grain()` boils grain over the whole frame. The animatic job can already restyle in the art direction and keep the blocking (`AnimaticRequest.restyle`: the style alone, checked to still run every scene, or the style and every scene revised from its code; a hand-made `sketch` is restyled from frames the page sends).
+
+**Delete storyboard…** removes a storyboard and everything made for it: the shots named after it (scene files, Blender projects, renders), its look tests, voice-over and Blender sequence. Exported videos in `renders/video` and scene backups in `scenes/.history` stay. It refuses while a run, render or voice-over is working on that storyboard.
 
 Each scene can then be built as a **3D shot**: an ordinary scene file (`scenes/arrays-03-direct-access.json`) you can open and hand-edit in the Studio.
 
 1. **Look.** Write the art direction every shot shares and add up to six look references (pick, drop or paste pictures). Every run reads them.
 2. **Build a shot.** Pick a scene, optionally add direction and style references for that shot alone, choose the engine (Claude, Codex or a tool-calling Ollama model), and **Build shot**. The agent drives this project's MCP server the way Claude Code does: it reads the format, looks at the pictures, writes the scene, studies the rendered storyboard against the blocking frames and the look, and revises. Its brief is the storyboard scene itself: duration, camera, narration timed sentence by sentence, visuals, motion, on-screen text, composition and focus point, colour language, continuity rules, and the neighbouring shots (a built neighbour is read so the look carries across). The pictures are four blocking frames drawn from the animatic plus the look and shot references. The run may only write its own scene file.
-3. **Compare.** The player's **Sketch / 3D / Compare** switch shows the animatic, the shot, or both split by a divider you drag, on the storyboard's own clock; **Guides** lays the thirds, title safe and the scene's focus point over either. Scenes without a shot keep showing their sketch, so the video upgrades from 2D to 3D one scene at a time.
+3. **Compare.** The player's **2D / 3D / Compare** switch shows the animatic, the shot, or both split by a divider you drag, on the storyboard's own clock; **Guides** lays the thirds, title safe and the scene's focus point over either. Scenes without a shot keep showing their sketch, so the video upgrades from 2D to 3D one scene at a time.
 4. **Revise.** With a shot built, say what should change and **Revise shot**; tick **Start over** to rebuild it instead. Every run is listed with its direction, engine, time and cost.
 5. **Renderer backlog.** Each run ends by naming the renderer features its look needed and the scene format could not express. They show on the shot and collect under **Production notes → Renderer backlog**: the list of what to add to the renderer next.
 
 A run happens in the dev server, so it keeps going if the page is closed; one runs at a time. Its outcome is recorded in the storyboard file (`shot.scene`, `shot.gaps`, `shot.runs`), next to the plan.
 
-**Importing a storyboard.** **Import storyboard…** takes a storyboard JSON file (see `StoryboardDoc` in `src/storyboard/types.ts`, and `storyboards/arrays.json` for a complete one). Importing a newer cut of a storyboard with the same `id` keeps the look and the shots of every scene still in it, matched by scene id. A storyboard without an animatic of its own (`sketch`) draws each scene as a text card.
+### Testing the look
+
+Before anything is animated, **Test the look** (under Art direction and Look references) shows what the words and pictures produce. A Blender run builds a few moments of the video as still frames, one frame each, in a file of its own (`blender/looks/<board>/<test>/look.blend`). The frames are the hero shots and scenes spread across the video at their card moments, or any frame you add from the playhead, up to six. Nothing moves, so a test costs a fraction of a shot. The run reads a lean reference (modeling, materials, light, lens and type; no animation, physics or export), builds the shared look once and reuses it in every still, looks at the stills about twice, and a Claude run stops at $1 plus $1 per still, $6 at most. The dev server then renders the stills with EEVEE (seconds) or Cycles (like the final video) to `renders/looks/<board>/<test>/`, which spends no tokens.
+
+Each test keeps the art direction and references it was given, its stills (each with the animatic of its moment inset for comparison), and what the art direction left open that the run had to decide: the list of things to write into it next. **Use this art direction** puts a test's words back into the field; **+ Look reference** makes a still a reference every later run sees. A new test of the same frames can restyle the last one's file instead of building the sets again, cheaper still; the earlier test stays as it was. The newest twelve tests are kept (`lookTests` in the storyboard file).
+
+**Other art directions to try.** **Write 3 art directions** (2 to 5) has the model above write distinct looks for this video from its storyboard, colour language, the art direction so far and the look references (sent as pictures), optionally steered ("warmer and more tactile"). It is one text-only call, cents rather than dollars, and it can run while Blender is busy. Each art direction can be tested on the frames picked above; **Test the N untested** tests several in a row on one set of stills, the first building them and every next one restyling the first one's file, so the sets are built once. **Apply** makes an art direction the one every run reads (the Art direction field); a test card's **Apply this look** does the same. The newest 24 are kept (`lookVariants` in the storyboard file).
+
+### The whole video in Blender
+
+Under the player, **Whole video in Blender** builds every scene as a shot of **one** Blender project, `blender/sequences/<board>/sequence.blend`, instead of one file per scene. Its timeline is the whole video at 30 fps: each scene is a frame range with a marker (`03 direct-access`) on its first frame, placed again on every open so a re-timed storyboard reaches the file. A camera bound to a marker cuts to it on that frame; one camera bound to two markers travels across the cut. Because it is one file, a set, a material or a recurring prop is built once and carries from shot to shot.
+
+1. **Pick shots, or none.** The shot chips choose what a run works on and what a render renders; none picked is all of them. A run sees the whole storyboard either way (a shot map, the look, the continuity rules), with the picked shots in full: narration, beats, sound cues and type timed in frames of the timeline, and their animatic, which the agent looks at a shot at a time (`blender_references` with a shot number). The other shots are context it keeps continuity with.
+2. **Build or revise.** Write a direction for the whole video ("unify the lighting across chapter 2", "travel between the lockers and the shelf instead of cutting") and **Build** or **Revise**; **Start over** rebuilds it. A Claude run may spend $10 per shot it works on, at most $40. A run that stops can be continued, and every run leaves a version of the file to go back to.
+3. **Render.** A render goes shot by shot: each scene's frame range becomes a take of that scene, recorded as soon as it is done, so the player, the cards and the video export play it like any other Blender take, and a cancelled render keeps the shots it finished. A run that changed the file renders a draft of the shots it worked on.
+
+**Open in Blender** opens the same file in your Blender: runs then build in that window, where you can watch them or edit by hand.
+
+**Edit notes.** While watching the video, mark a range and say what to change there: drag along the lane under the timeline (from anywhere on it, an existing note included), or press **I** and **O** (or **In** and **Out** under the player) at the playhead, then write the note and **Add note** (⌘↩). Notes show as numbered bands on the lane, overlapping ones stacked, and under the voice-over line while the playhead is inside them. The next run on the whole video addresses every open note: it gets each one's range as frames of the timeline and the shots it touches, works on those shots (plus any picked), and answers per note ("Note 3: …"). A run that answered and changed the file marks its notes addressed with that reply; **Reopen** gives one back to the next run, **Done** settles one by hand. Notes are kept in the storyboard file (`sequence.notes`), numbered once and never renumbered.
+
+**Importing a storyboard.** **Import storyboard…** takes a storyboard JSON file (see `StoryboardDoc` in `src/storyboard/types.ts`, and `storyboards/arrays.json` for a complete one). Importing a newer cut of a storyboard with the same `id` keeps the look and the shots of every scene still in it, matched by scene id. A storyboard without an animatic of its own (`sketch`) draws each scene as a text card, in the page and in an exported video; to animate it, add a sketch to `src/storyboard/sketches/` (the artifact's canvas code, one draw function per scene) and name it in `sketch`.
+
+## Pictures: photos, textures and mosaics
+
+A scene can show pictures from `scenes/` (PNG, JPEG or WebP). References uploaded on the storyboard page or in the Studio land in `scenes/refs/`, so a shot can use the very photo it was given.
+
+| Object or property | What it does |
+| --- | --- |
+| `image` | The picture on a plane, sized from its own proportions. `lit: false` shows its exact colors (a photo backdrop, a screen); `fit` decides how it fills a plane of a given size. |
+| `texture` (on shapes, extrudes, lathes, tubes) | The picture wrapped onto a part, repeated by `textureRepeat`. |
+| `mosaic` | The picture sampled into `cols` × `rows` tiles colored like its pixels: an image as the grid of numbers a computer stores. `pixelate` animates from the smooth picture to raised tiles, `tone: "grey"` and `values` print each pixel's brightness, `hidden` leaves cells empty for blocks to lift out, `dim` pushes it back. |
+| `crop` (on image and mosaic) | The part of the picture to use, so a mosaic can turn just the painting in a gallery photo into tiles, exactly in place. |
+
+Agents find the pictures with `list_images`, a scene naming a missing one is warned about when it is written, and the shot brief lists the attached references by path. In the Studio a picture field has a thumbnail and an **Upload…** button.
 
 ## The finish: depth of field, occlusion, soft shadows
 
@@ -195,6 +236,49 @@ npm run generate -- "hops in from the left, looks around, then spins" --mesh a-t
 ```
 
 Claude Code sees the library through the `list_meshes` MCP tool and can place a mesh in any scene it writes. A TRELLIS.2 mesh is a few megabytes, so think before committing a library full of them.
+
+## Voice-over from a script (Kokoro)
+
+### On the storyboard page
+
+The **Voice-over** section under the scene cards speaks the storyboard's narration:
+
+1. **What is spoken.** By default, **the storyboard's narration**: each scene's narration, edited right there (a blank line starts a paragraph, a line in `[brackets]` is a pause) and saved into the scene, so the board's narration and the voice-over never drift apart. Each scene is one clip starting with the scene; a pause splits it in two (`12a`, `12b`), the second starting where the board's narration timing puts it. **Copy into a script…** writes those clips out as clip blocks for when you want to set clip times by hand.
+
+   Or **a script**, pasted or loaded in either form: TTS clip blocks (`--- CLIP 01 · Cold open · starts at 00:00.0 ---`) or a timestamped narration script (`SCENE 01 · COLD OPEN   00:00.0 – 00:16.0` with one timed line per sentence, where a `[PAUSE …]` line splits the scene into two clips). It is saved in the storyboard file (`voice.script`), and `voice.source` says which of the two is spoken; a storyboard with a script and no `source` speaks its script.
+2. **Voice.** Pick a voice and speed. "Speed up a clip that overruns its slot" re-speaks only the clips that would run into the next one, up to the speed you allow. "Read 1016 as one thousand sixteen" writes long numbers out, because Kokoro reads bare four-digit numbers as years.
+3. **Generate.** Kokoro runs in the dev server (about 15 s for eight minutes on an M4 Max) and keeps going if you reload. The table shows every clip's spoken length against its slot; ▶ plays a clip, ↻ speaks it again, and after an edit **Speak N changed clips** redoes only those. Audio goes to `renders/voice/<board>/`.
+4. **Listen.** The **Voice** button in the player plays the voice-over in sync with the animatic and the 3D shots, following seeks, loops and speed.
+
+**Export video** renders the storyboard frame by frame in the page: the 3D shot where a scene has one, the animatic elsewhere. Frames are encoded to H.264 on the GPU (WebCodecs, so Chrome or Edge) and streamed to the dev server, where ffmpeg (`brew install ffmpeg`) adds the voice-over as AAC and the script as a subtitle track, and writes `renders/video/<board>-<date>.mp4` with an `.srt` next to it. Pick size (720p to 4K), frame rate, quality, the whole video or the current scene, shot captions, and voice-over volume. Nothing plays in real time, so nothing drops: the eight-minute arrays board takes under a minute at 1080p30.
+
+### From the terminal
+
+`npm run voice` reads narration out loud with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an open-weights (Apache-2.0) text-to-speech model, running on this Mac through [mlx-audio](https://github.com/Blaizzy/mlx-audio). It speaks every clip of a script and writes one WAV per clip, plus the whole track with each clip placed at its start time, ready to drop into the edit.
+
+```sh
+npm run voice:setup   # a Python env in ../voice-tts, the model and 54 voices (~700 MB)
+npm run voice -- narration/arrays-voiceover-tts.txt --runtime 8:00
+```
+
+The script is plain text: a title line, then one block per clip.
+
+```
+--- CLIP 12a · At scale · starts at 03:54.0 ---
+With six items, that's four moves. No big deal. …
+```
+
+Output goes to `renders/voice/<script name>/`: `clip-01.wav` …, `<script name>.wav` (24 kHz mono) and `manifest.json` with each clip's start, slot and spoken length. Each clip's slot runs until the next clip starts; the last one runs to `--runtime`, or to a `Runtime 8:00` line in the header. Every line of output shows how long the clip runs against its slot and marks a clip that runs into the next one.
+
+| Flag | |
+| --- | --- |
+| `--voice af_heart` | Any voice from `npm run voice -- --voices`: `af_`/`am_` American female/male, `bf_`/`bm_` British |
+| `--speed 1` | Kokoro reads about 180 words a minute at 1; 0.85 is closer to a 140 wpm script |
+| `--fit 1.05` | A clip that overruns its slot is spoken again, faster, up to this speed |
+| `--only 03,12b` | Speak just these clips again; the full track is rebuilt from every clip on disk |
+| `--out dir` | Somewhere other than `renders/voice/<script name>/` |
+
+Write numbers the way they should be spoken where it matters: Kokoro reads "1000" as "one thousand" and "1,024" correctly, but spelling out addresses keeps the reading exact. Set `VOICE_TTS_DIR` to keep the environment elsewhere; espeak-ng, which Kokoro uses for unusual words, refuses a data path of 160 characters or more, so keep that folder short.
 
 ## Build a model in Blender (MCP)
 
@@ -335,6 +419,12 @@ Steps run one after another unless `at` says otherwise (`"<"` = with the previou
 | `scripts/generate.ts` | `npm run generate`: the same pipeline from the terminal, with `--mesh` for a library mesh |
 | `scripts/mesh.ts`, `setup-trellis.sh` | `npm run mesh` (build, import, list) and `npm run trellis:setup` |
 | `tools/` | Scene files on disk, the dev-server API plugins, the headless render service, shared authoring helpers |
+| `src/voice/script.ts`, `tools/voice.ts`, `tools/voice/kokoro.py` | Voice-over: parsing a clip script, running Kokoro in `../voice-tts`, and the Python side that speaks and mixes |
+| `scripts/voice.ts`, `setup-voice.sh` | `npm run voice` and `npm run voice:setup` |
+| `src/storyboard/LookTestPanel.tsx`, `tools/look-test.ts`, `mcp/blender-look-guide.md`, `src/storyboard/look-variants.ts`, `tools/look-variants-job.ts` | Testing the art direction as stills: the panel, the run and its brief (`lookTestBrief` in `prompt.ts`), the render of the stills, writing other art directions to try, and the server routes (`/api/looks/*`) |
+| `src/storyboard/SequencePanel.tsx`, `run-state.tsx`, `tools/shot-job.ts`, `blender-shot-*.ts`, `mcp/blender-sequence-guide.md` | The whole video as one Blender sequence: the panel, the run (`/api/shots/sequence`), its brief (`blenderSequenceBrief` in `prompt.ts`), its versions and its shot-by-shot render into each scene's takes (`/api/blender-sequences/*`, `/api/blender-renders/sequence`) |
+| `src/storyboard/VoicePanel.tsx`, `narration.ts`, `voice-state.ts`, `tools/vite-voice.ts` | The storyboard's voice-over: its clips from the scenes' narration or a script, the settings, the job in the dev server (`/api/voice/*`), and playing it with the board |
+| `src/storyboard/ExportPanel.tsx`, `export-video.ts`, `tools/video-export.ts`, `vite-video.ts` | Exporting a storyboard: frames rendered and H.264-encoded in the page, muxed by ffmpeg with the voice-over and subtitles (`/api/video/*`) |
 | `tools/trellis.ts`, `mesh-store.ts` | Runs trellis2mlx as one background job at a time; the mesh library in `scenes/models/` |
 | `mcp/` | MCP servers and their authoring guides (`guide.md`, `blender-guide.md`) |
 | `mcp/blender-server.ts` | The Blender MCP tools: reference, reset, script, scene, render, export |

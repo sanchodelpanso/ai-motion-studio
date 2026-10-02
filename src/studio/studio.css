@@ -298,3 +298,9 @@ textarea.json-field { min-height: 64px; font-family: var(--mono); font-size: 10.
   .time-readout { min-width: 100px; }
   .export-grid { grid-template-columns: 1fr; }
 }
+
+/* A picture field: thumbnail, path and upload in one row. */
+.image-field { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.image-field img { width: 30px; height: 30px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); flex: none; }
+.image-field input { flex: 1; min-width: 0; }
+.image-field .field-error { color: var(--err); font-size: 11px; }

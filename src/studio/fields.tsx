@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { checkPropValue, round, type PropSpec } from '../engine';
+import { IMAGE_SRC, checkPropValue, round, type PropSpec } from '../engine';
+import { api } from './api';
 
 let fieldSeq = 0;
 const useFieldId = () => useRef(`f${++fieldSeq}`).current;
@@ -117,6 +118,27 @@ function IdsField({ value, onChange, label }: { value: unknown; onChange(v: unkn
     onChange={e => { setDraft(e.target.value); onChange(e.target.value.split(',').map(s => s.trim()).filter(Boolean)); }} />;
 }
 
+/** A picture in scenes/: its path, a thumbnail, and an upload that puts a new one in scenes/refs/. */
+function ImageField({ value, onChange, label }: { value: string; onChange(v: string): void; label: string }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [state, setState] = useState<'idle' | 'uploading' | string>('idle');
+  const upload = async (file?: File) => {
+    if (!file) return;
+    setState('uploading');
+    try { onChange((await api.uploadReference(file)).path); setState('idle'); }
+    catch (e) { setState((e as Error).message); }
+  };
+  return (
+    <div className="image-field">
+      {IMAGE_SRC.test(value) && <img src={`/scenes/${value}`} alt="" />}
+      <input aria-label={label} value={value} placeholder="refs/picture.jpg" spellCheck={false} onChange={e => onChange(e.target.value)} />
+      <button className="btn compact" type="button" disabled={state === 'uploading'} onClick={() => input.current?.click()}>{state === 'uploading' ? 'Uploading…' : 'Upload…'}</button>
+      <input ref={input} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={e => { upload(e.target.files?.[0]); e.target.value = ''; }} />
+      {state !== 'idle' && state !== 'uploading' && <span className="field-error">{state}</span>}
+    </div>
+  );
+}
+
 export function PropField({ name, spec, value, onChange }: { name: string; spec: PropSpec; value: unknown; onChange(v: unknown): void }) {
   switch (spec.kind) {
     case 'vec3': return <VecField value={value as number[]} onChange={onChange} step={name === 'rotation' ? 5 : 0.05} />;
@@ -127,8 +149,9 @@ export function PropField({ name, spec, value, onChange }: { name: string; spec:
     case 'boolean': return <input type="checkbox" aria-label={name} checked={!!value} onChange={e => onChange(e.target.checked)} />;
     case 'enum': return <select aria-label={name} value={value as string} onChange={e => onChange(e.target.value)}>{spec.options!.map(o => <option key={o}>{o}</option>)}</select>;
     case 'anchor': return <AnchorField label={name} value={value} onChange={onChange} />;
-    case 'path2': case 'paths2': case 'path3': case 'faces': return <GeometryField label={name} spec={spec} value={value} onChange={onChange} />;
+    case 'path2': case 'paths2': case 'path3': case 'faces': case 'cells': return <GeometryField label={name} spec={spec} value={value} onChange={onChange} />;
     case 'ids': return <IdsField label={name} value={value} onChange={onChange} />;
+    case 'image': return <ImageField label={name} value={String(value ?? '')} onChange={onChange} />;
     default: return <TextField label={name} value={String(value ?? '')} onChange={onChange} multiline={name === 'text' && String(value).includes('\n')} />;
   }
 }

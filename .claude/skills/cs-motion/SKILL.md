@@ -29,3 +29,7 @@ Read [reference.md](reference.md) once per session. It is the authoring guide (l
 - One accent color meaning per beat, always paired with a second signal (pointer, bracket, caption).
 - The camera's look-at is `lookAt`; step `target` is always object ids.
 - If you change the scene format itself (`src/engine/registry.ts`), run `npm run scene -- gen` to regenerate the schema and reference.
+
+## Working on the app itself (MVP stage)
+
+- **Write no tests for now, and spend no time on them.** CS Motion is being built as an MVP: when you add or change a feature (studio, storyboard, Blender pipeline, MCP tools), don't add or update `*.test.ts`/Playwright specs and don't run the test suite to prove the change. Check it with `npx tsc --noEmit` and by trying it in the running app (`npm run dev`) instead. Leave existing tests alone unless the user asks. This rule holds until the user says the MVP stage is over.

@@ -1,4 +1,4 @@
-import { ASPECTS, CAMERA_PROPS, COMMON_PROPS, EASES, PALETTE, PRIMITIVES, STAGE_DEFAULTS, STAGE_LIMITS, STEP_COMMON, TRANSFORM_PROPS, VERBS, type ParamSpec, type PropSpec } from './registry.ts';
+import { ASPECTS, CAMERA_PROPS, COMMON_PROPS, EASES, IMAGE_SRC, PALETTE, PRIMITIVES, STAGE_DEFAULTS, STAGE_LIMITS, STEP_COMMON, TRANSFORM_PROPS, VERBS, type ParamSpec, type PropSpec } from './registry.ts';
 import { MAX_FACE_INDICES } from './math.ts';
 
 const fmt = (v: unknown) => v === '' ? '""' : JSON.stringify(v);
@@ -93,6 +93,8 @@ function propSchema(s: PropSpec): Record<string, unknown> {
     case 'path3': return { ...path(3, 2, 512), description };
     case 'faces': return { type: 'array', items: { type: 'array', items: { type: 'integer', minimum: 0 }, minItems: 3, maxItems: MAX_FACE_INDICES }, minItems: 1, maxItems: 1024, description };
     case 'ids': return { type: 'array', items: { type: 'string', pattern: '^[A-Za-z_][\\w-]*$' }, maxItems: 64, description };
+    case 'image': return { type: 'string', pattern: `^$|${IMAGE_SRC.source}`, description };
+    case 'cells': return { type: 'array', items: { type: 'array', items: { type: 'integer', minimum: 0 }, minItems: 2, maxItems: 2 }, maxItems: 4096, description };
   }
 }
 

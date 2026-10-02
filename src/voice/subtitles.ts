@@ -1,0 +1,50 @@
+// Subtitles from a voiced script: each clip split into sentences that share its spoken length by character
+// count, so a 25-second clip becomes several short cues instead of one wall of text.
+
+export interface Cue { start: number; end: number; text: string }
+
+/** Longest cue, in characters, before a sentence is split further at a comma. */
+const MAX_CHARS = 90;
+
+function pieces(text: string): string[] {
+  const sentences = text.split(/(?<=[.?!]["”]?)\s+(?=["“A-Z0-9])/).map(s => s.trim()).filter(Boolean);
+  return sentences.flatMap(s => {
+    if (s.length <= MAX_CHARS) return [s];
+    const out: string[] = [];
+    let line = '';
+    for (const part of s.split(/(?<=[,;:])\s+/)) {
+      if (line && (line + ' ' + part).length > MAX_CHARS) { out.push(line); line = part; }
+      else line = line ? `${line} ${part}` : part;
+    }
+    if (line) out.push(line);
+    return out;
+  });
+}
+
+/**
+ * Cues for the clips that have been spoken, clipped to [from, to] and shifted so `from` is 0.
+ * `seconds` is how long the clip's audio actually runs.
+ */
+export function subtitleCues(clips: { start: number; seconds: number; text: string }[], from = 0, to = Infinity): Cue[] {
+  const cues: Cue[] = [];
+  for (const clip of clips) {
+    const parts = pieces(clip.text);
+    const total = parts.reduce((n, p) => n + p.length, 0) || 1;
+    let at = clip.start;
+    for (const text of parts) {
+      const end = at + clip.seconds * text.length / total;
+      const a = Math.max(at, from), b = Math.min(end, to);
+      if (b - a > 0.05) cues.push({ start: +(a - from).toFixed(3), end: +(b - from).toFixed(3), text });
+      at = end;
+    }
+  }
+  return cues;
+}
+
+const srtTime = (s: number) => {
+  const ms = Math.max(0, Math.round(s * 1000));
+  const p = (n: number, w = 2) => String(n).padStart(w, '0');
+  return `${p(Math.floor(ms / 3_600_000))}:${p(Math.floor(ms / 60_000) % 60)}:${p(Math.floor(ms / 1000) % 60)},${p(ms % 1000, 3)}`;
+};
+
+export const toSrt = (cues: Cue[]) => cues.map((c, i) => `${i + 1}\n${srtTime(c.start)} --> ${srtTime(c.end)}\n${c.text}\n`).join('\n');

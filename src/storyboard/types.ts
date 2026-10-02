@@ -24,6 +24,55 @@ export interface ShotRun {
   steps?: string[];
   /** The `at` of the stopped run this one continued. */
   continues?: number;
+  /** What the run built: the CS Motion scene (left out) or the Blender shot. */
+  target?: ShotTarget;
+  /** The version of the Blender shot the run left behind. */
+  version?: string;
+  /** The scenes a whole-video run was asked to work on (their ids); left out, every one of them. */
+  shots?: string[];
+  /** The edit notes a whole-video run was asked to address (their ids). */
+  notes?: string[];
+}
+
+/**
+ * The two ways to build a shot: a CS Motion scene the page renders live, or a Blender project the dev server
+ * renders to frames (lighting, VFX and physics the web renderer cannot do), which the page plays as video.
+ */
+export type ShotTarget = 'scene' | 'blender';
+export type TakeQuality = 'draft' | 'final';
+
+/**
+ * A Blender shot rendered to frames, 0001.<ext>… plus preview.mp4, in renders/blender/<shot>/takes/<id>/. Takes
+ * from before every take was kept have no id and live in renders/blender/<shot>/<quality>/.
+ */
+export interface BlenderTake {
+  id?: string;
+  /**
+   * The version of the .blend it was rendered from: the shot's own (blender/shots/<shot>/versions/<version>.blend),
+   * or the whole-video sequence's when `from` says so.
+   */
+  version?: string;
+  /** Rendered from this scene's frames of the whole-video sequence (blender/sequences/<board>/sequence.blend). */
+  from?: 'sequence';
+  quality: TakeQuality;
+  /** When it finished rendering (epoch ms), which also busts caches of its files. */
+  at: number;
+  fps: number;
+  frames: number;
+  width: number;
+  height: number;
+  ext: 'jpg' | 'png';
+  engine: string;
+  seconds: number;
+  /** When the .blend it was rendered from was last saved (epoch ms): a later save makes the take stale. */
+  source: number;
+}
+
+export interface BlenderShot {
+  /** Every take rendered and kept, newest first. */
+  takes?: BlenderTake[];
+  /** The take the storyboard plays (its takeKey). Left out, or gone: the newest. */
+  take?: string;
 }
 
 /** A scene's 3D shot: which scene file it is, what it should look like, and what the renderer lacked. */
@@ -35,6 +84,10 @@ export interface Shot {
   /** Renderer features the last run needed and could not express. */
   gaps?: string[];
   runs?: ShotRun[];
+  /** The Blender project of this shot (blender/shots/<shot>/shot.blend) and its renders. */
+  blender?: BlenderShot;
+  /** Which build the storyboard plays when there are both. Left out: the Blender render once there is one. */
+  use?: ShotTarget;
 }
 
 export interface StoryScene {
@@ -58,8 +111,15 @@ export interface StoryScene {
   focus: [number, number];
   /** The moment the scene's card shows, as a fraction of the scene. */
   thumb: number;
+  /** What happens when, in seconds into the scene: the beats, the sound cues and the type on screen. */
+  beats?: Cue[];
+  sfx?: Cue[];
+  type?: Cue[];
   shot?: Shot;
 }
+
+/** [seconds into the scene, what happens then]. */
+export type Cue = [number, string];
 
 export interface StoryChapter { id: string; name: string; title: string }
 
@@ -74,6 +134,8 @@ export interface StoryboardDoc {
   source?: string;
   /** The 2D animatic that draws its scenes (src/storyboard/sketches). Without one, scenes draw as text cards. */
   sketch?: string;
+  /** A 2D animatic a model wrote for it, which draws the scenes it has in place of `sketch`. */
+  animatic?: Animatic;
   duration: number;
   /** Where the playhead starts. */
   start?: number;
@@ -83,15 +145,286 @@ export interface StoryboardDoc {
   scenes: StoryScene[];
   production?: { heroShots?: { title: string; text: string }[]; continuity?: string[]; openQuestions?: string[] };
   /** The look every shot shares: art direction in words, and style references. */
-  look?: { notes: string; refs: string[] };
+  look?: StoryLook;
+  /** The voice-over: its script and how it is spoken. The audio itself is in renders/voice/<id>/. */
+  voice?: VoiceSettings;
+  /** The whole video built as one Blender project, every scene a shot on one timeline. */
+  sequence?: BlenderSequence;
+  /** Tries of the art direction as still frames, newest first. */
+  lookTests?: LookTest[];
+  /** Art directions a model wrote for this video, to test and apply, newest first. */
+  lookVariants?: LookVariant[];
 }
+
+/**
+ * 2D motion graphics a model wrote for the storyboard, as canvas code (src/storyboard/animatic.ts has the kit it
+ * is written against). It plays in the 2D view, and 3D shots are built from its frames.
+ */
+export interface Animatic {
+  /** JavaScript: the palette P, background(c, s) and the helpers every scene shares. */
+  style: string;
+  /** Per scene id, JavaScript defining that scene's draw(c, s, d). A scene without one draws as before. */
+  scenes: Record<string, string>;
+  /**
+   * The plain schematic mock every storyboard starts with (left out: one from before there was a choice), or the
+   * video produced in its art direction.
+   */
+  kind?: 'mock' | 'look';
+  /** The art direction it was drawn in (lookStamp), to tell when that has changed since; empty for the mock. */
+  look?: string;
+  /** What the last run on it was asked to change. */
+  direction?: string;
+  at: number;
+  engine: string;
+  model: string;
+  /** The animatic as it was before the last run, to go back to. */
+  previous?: Omit<Animatic, 'previous'>;
+}
+
+/**
+ * How a look is rendered, which decides the recipes, the engine and the words every run is given:
+ * - realistic: modeled objects with physical materials and light (Principled BSDF, Cycles for the final)
+ * - toon: the same forms shaded in a few flat bands with ink outlines
+ * - print: forms printed in a few inks on paper, shading as grain or halftone (risograph, screen print)
+ * - flat: flat fills with no shading, as vector illustration
+ * Every family but realistic needs EEVEE: its shading is built on Shader to RGB, which Cycles lacks.
+ */
+export type LookFamily = 'realistic' | 'toon' | 'print' | 'flat';
+export const LOOK_FAMILIES: LookFamily[] = ['realistic', 'toon', 'print', 'flat'];
+export const FAMILY_LABEL: Record<LookFamily, string> = { realistic: 'Realistic 3D', toon: 'Toon', print: 'Print', flat: 'Flat' };
+export const familyOf = (doc: Pick<StoryboardDoc, 'look'>): LookFamily => doc.look?.spec?.family ?? 'realistic';
+/** Whether the video has a look of its own, so the animatic's colours only mark meanings: its frames go to Blender runs muted. */
+export const animaticMuted = (doc: Pick<StoryboardDoc, 'look'>) => !!(doc.look?.notes.trim() || doc.look?.refs.length || doc.look?.spec);
+/** The engine a family renders with: its own when it needs one, else the preset's. */
+export const familyEngine = <E extends string>(family: LookFamily, preset: E): E | 'BLENDER_EEVEE' => family === 'realistic' ? preset : 'BLENDER_EEVEE';
+
+/**
+ * An art direction as parts a run can check itself against, beside its words: what makes the look this look.
+ * Written with the words, by reading the look references or when art directions are written to try.
+ */
+export interface LookSpec {
+  family: LookFamily;
+  /** What the picture is, as a medium: "two-ink risograph print of an isometric 3D diagram". */
+  medium?: string;
+  /** The background and the inks or key colours, as hex, each with what it is used for. */
+  palette?: { paper: string; inks: { color: string; role: string }[]; limit?: number };
+  /** Grain, halftone, paper tooth or none, and its scale. */
+  texture?: string;
+  /** How light shows: grain density, bands, gradients. */
+  shading?: string;
+  /** How shadows are drawn: their colour and edge. */
+  shadows?: string;
+  /** Outlines and other line work. */
+  line?: string;
+  camera?: { projection: 'perspective' | 'orthographic' | 'isometric'; lens?: number; note?: string };
+  composition?: string;
+  type?: string;
+  /** The few traits that make it this look: what a still is checked against. */
+  signatures: string[];
+  avoid: string[];
+  /** How each meaning of the colour language is shown in this look, when it is not the legend's own colour. */
+  meanings?: { label: string; treatment: string }[];
+}
+
+/** The look a storyboard's runs read: its words, its pictures, its parts, and the Blender kit an applied test made. */
+export interface StoryLook {
+  notes: string;
+  refs: string[];
+  spec?: LookSpec;
+  /** The look test whose world, materials and settings every shot and the sequence load (blender/looks/<board>/<test>/kit.blend). */
+  kit?: { test: string; at: number };
+}
+
+/** An art direction written by a model for the director to try: one of several, each a different look. */
+export interface LookVariant {
+  id: string;
+  /** A short name for the look ("Gallery glass"). */
+  name: string;
+  /** The art direction itself, written as the Art direction field is. */
+  notes: string;
+  /** Its parts: the family, palette and signatures a test is checked against. */
+  spec?: LookSpec;
+  /** Written by reading the look references closely, rather than as one of several looks to try. */
+  read?: boolean;
+  at: number;
+  /** What the director asked the variants to explore, if anything. */
+  ask?: string;
+  /** Pictures the director gave for writing it (refs/…), beside the look references: its tests see them too. */
+  refs?: string[];
+  engine: string;
+  model: string;
+}
+
+/** A moment of the video a look test renders as a still: a scene, and seconds into it. */
+export interface LookMoment { scene: string; t: number }
+export type LookRender = 'eevee' | 'cycles';
+
+/**
+ * A look test: the art direction tried out before anything is animated. A Blender run builds a few moments of
+ * the video as still frames (blender/looks/<board>/<id>/look.blend, one frame each), and they are rendered to
+ * renders/looks/<board>/<id>/0001.jpg… for the page to compare against other tests.
+ */
+export interface LookTest {
+  id: string;
+  /** When it started (epoch ms). */
+  at: number;
+  /** The art direction and look references as they were tested. */
+  notes: string;
+  refs: string[];
+  moments: LookMoment[];
+  engine: string;
+  model: string;
+  render: LookRender;
+  /** It restyled the stills of this earlier test instead of building the sets again. */
+  from?: string;
+  /** The generated art direction it tested (a LookVariant id); left out, the Art direction field. */
+  variant?: string;
+  ok: boolean;
+  error?: string;
+  summary: string;
+  /** What the art direction left open, which the run had to decide itself: what to write into it next. */
+  decided?: string[];
+  /** Stills rendered, in the order of `moments`: fewer than the moments when the run stopped short. */
+  stills: number;
+  seconds: number;
+  cost?: number;
+  /** The art direction's parts as tested. */
+  spec?: LookSpec;
+  /** How the stills compare with the look references, after any fix pass. */
+  review?: LookReview;
+  /** Its look as a kit (kit.blend beside look.blend) that shots load once the test is applied. */
+  kit?: LookKitInfo;
+}
+
+/** What a look test's stills were checked for against the look references, by measure and by eye. */
+export interface LookReview {
+  /** match: it is the look; close: the look with flaws; off: another look. */
+  verdict: 'match' | 'close' | 'off';
+  /** Out of 10. */
+  score: number;
+  /** Each signature of the look, and whether the stills have it. */
+  traits: { trait: string; pass: boolean; seen: string }[];
+  /** What to change, in Blender terms. */
+  fixes: string[];
+  /** Measured on the pictures; the reference side is the look references together. */
+  metrics?: LookMetrics;
+  /** Fix passes run after the first review, and the score before them. */
+  passes: number;
+  first?: number;
+  cost?: number;
+}
+
+export interface LookMetrics {
+  /** The most common colour of each, and how far apart they are (CIE76 ΔE; under about 3 is the same to the eye). */
+  paper: { still: string; ref: string; delta: number };
+  /** The main colours of each, as hex with their share of the picture. */
+  palette: { still: [string, number][]; ref: [string, number][] };
+  /** Main colours of the stills that no reference has. */
+  foreign: string[];
+  /** Fine-scale texture: mean contrast of each pixel with its neighbours, 0–255, at the same picture width. */
+  grain: { still: number; ref: number };
+}
+
+/** What a look kit holds, by name, as written beside the look test it was made from. */
+export interface LookKitInfo {
+  materials: string[];
+  nodeGroups: string[];
+  world?: string;
+  /** The compositor node group, when the look has one. */
+  compositor?: string;
+  engine: string;
+  view: { transform: string; look: string; exposure: number; gamma: number };
+  freestyle?: { thickness: number; color: string };
+  /** The first still's camera: how shots should frame. */
+  camera?: { type: string; lens?: number; orthoScale?: number; rotation: number[] };
+}
+
+/**
+ * The whole video as one Blender project (blender/sequences/<board>/sequence.blend): one timeline at
+ * BLENDER_FPS in which each scene is a frame range, so a set, a material or a camera move can carry from one
+ * shot into the next. Rendered shot by shot, each scene's frames become a take of that scene.
+ */
+export interface BlenderSequence {
+  /** Agent runs on the sequence, newest first. */
+  runs?: ShotRun[];
+  /** Comments on ranges of the video, for runs to address. In the order they were written. */
+  notes?: EditNote[];
+  /** The highest number a note has been given, so a deleted note's number is never given again. */
+  lastNote?: number;
+}
+
+/**
+ * A comment on a range of the video, marked on the storyboard's timeline while watching it: what to change
+ * there. The next run on the whole video is given its range in frames and addresses it.
+ */
+export interface EditNote {
+  id: string;
+  /** Its number, from 1, never reused: "Note 3" in a brief and in the run's answer. */
+  n: number;
+  /** The range it is about, in seconds of the video. */
+  start: number;
+  end: number;
+  text: string;
+  /** When it was written (epoch ms). */
+  at: number;
+  /** Addressed: by a run (its `at`) and what that run said it changed, or marked done by hand. */
+  done?: { at: number; run?: number; reply?: string };
+}
+
+export interface VoiceSettings {
+  /**
+   * What is spoken: the scenes' own narration (one clip per scene, split around a pause), or `script`. Left out,
+   * it is the script when there is one.
+   */
+  source?: VoiceSource;
+  /** Clip blocks ("--- CLIP 01 · Title · starts at 00:00.0 ---") or a timestamped narration script (src/voice/script.ts). */
+  script: string;
+  /** A Kokoro voice: af_/am_ American, bf_/bm_ British. */
+  voice: string;
+  speed: number;
+  /** The fastest a clip that overruns its slot may be spoken again; none to leave it long. */
+  fit?: number;
+  /** Speak numbers of four digits or more as quantities ("1016" → "one thousand sixteen"). */
+  numbers?: boolean;
+}
+
+export type VoiceSource = 'narration' | 'script';
+
+export const VOICE_NAME = /^[ab][fm]_[a-z]+$/;
+export const MAX_SCRIPT_CHARS = 200_000;
 
 export const BOARD_NAME = /^[a-z0-9][a-z0-9_-]{0,47}$/;
 const SCENE_NAME = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 const REF_PATH = /^refs\/[a-z0-9][a-z0-9_.-]{0,120}\.(png|jpe?g|webp|gif)$/;
 
 export const pad2 = (n: number) => String(n).padStart(2, '0');
+
+/** The scene's beats: its own list, or the times its visuals start with ("2.5s Punch-in…"). */
+export function beatsOf(scene: StoryScene): Cue[] {
+  if (scene.beats?.length) return scene.beats;
+  return scene.visuals.flatMap(v => { const m = /^(\d+(?:\.\d+)?)\s*s\s+(.+)$/.exec(v.trim()); return m ? [[Number(m[1]), m[2]] as Cue] : []; });
+}
+
+/**
+ * The moments of a scene worth a picture, as fractions of it: each beat once it has landed (most of a second in,
+ * or halfway to the next beat), and the end. Evenly spaced when the scene has no beats.
+ */
+export function keyMoments(scene: StoryScene, max = 10): number[] {
+  const dur = durationOf(scene), beats = beatsOf(scene).filter(([t]) => t >= 0 && t < dur).sort((a, b) => a[0] - b[0]);
+  if (!beats.length) return [0.1, 0.38, 0.66, 0.94];
+  const at = beats.map(([t], i) => Math.min(t + 0.8, (t + (beats[i + 1]?.[0] ?? dur)) / 2));
+  if (dur - at[at.length - 1] > 1.5) at.push(dur - 0.3);
+  const picked = at.length <= max ? at : Array.from({ length: max }, (_, i) => at[Math.round(i * (at.length - 1) / (max - 1))]);
+  return picked.map(t => Math.round(t / dur * 1000) / 1000);
+}
+
+/** The beat a moment belongs to: the last one that has started by then. */
+export function beatAt(scene: StoryScene, seconds: number): Cue | null {
+  return beatsOf(scene).filter(([t]) => t <= seconds + 1e-6).sort((a, b) => b[0] - a[0])[0] ?? null;
+}
 export const timecode = (s: number) => `${Math.floor(s / 60)}:${pad2(Math.floor(s % 60))}`;
+/** m:ss.s, for a moment chosen on the timeline. */
+export const timecodeTenths = (s: number) => { const t = Math.round(s * 10) / 10; return `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`; };
 export const durationOf = (s: StoryScene) => s.end - s.start;
 
 export function sceneAt(doc: StoryboardDoc, t: number) {
@@ -104,6 +437,108 @@ export function shotName(doc: StoryboardDoc, index: number) {
   const scene = doc.scenes[index];
   return scene.shot?.scene ?? `${doc.id}-${pad2(index + 1)}-${scene.id}`.slice(0, 64).replace(/-+$/, '');
 }
+
+/** Blender shots run at one rate; an export at another picks the nearest rendered frame. */
+export const BLENDER_FPS = 30;
+export const blenderFrames = (scene: StoryScene) => Math.max(1, Math.round(durationOf(scene) * BLENDER_FPS));
+
+/** One scene's place in the whole-video sequence: the frames it covers there, 1-based. */
+export interface SequenceShot {
+  id: string;
+  /** Its number in the storyboard, from 1. */
+  n: number;
+  title: string;
+  /** Its first frame on the sequence's timeline. */
+  start: number;
+  /** As many as its own shot would have (blenderFrames), so its range renders as a take of exactly its length. */
+  frames: number;
+}
+
+/** The storyboard laid end to end on one timeline: every scene's frame range in the sequence. */
+export function sequenceShots(doc: StoryboardDoc): SequenceShot[] {
+  let next = 1;
+  return doc.scenes.map((s, i) => {
+    const shot = { id: s.id, n: i + 1, title: s.title, start: next, frames: blenderFrames(s) };
+    next += shot.frames;
+    return shot;
+  });
+}
+export const sequenceFrames = (doc: StoryboardDoc) => doc.scenes.reduce((n, s) => n + blenderFrames(s), 0);
+
+/** A moment of the video (seconds) as a frame of the sequence's timeline: its scene's range, that far into it. */
+export function videoFrame(doc: StoryboardDoc, t: number) {
+  const i = sceneAt(doc, t), shot = sequenceShots(doc)[i];
+  return shot.start + Math.min(shot.frames - 1, Math.max(0, Math.round((t - doc.scenes[i].start) * BLENDER_FPS)));
+}
+
+/** The scenes a range of the video touches, by index. */
+export function scenesIn(doc: StoryboardDoc, start: number, end: number): number[] {
+  const a = sceneAt(doc, start), b = sceneAt(doc, Math.max(start, end - 1e-3));
+  return Array.from({ length: b - a + 1 }, (_, k) => a + k);
+}
+
+export const openNotes = (doc: StoryboardDoc) => (doc.sequence?.notes ?? []).filter(n => !n.done);
+
+/**
+ * What a run said about each note it was given: its "Note 3: …" lines, as models write them ("- Note 3:",
+ * "**Note 3**:", "Note 3 —").
+ */
+export function parseNoteReplies(text: string): Map<number, string> {
+  const replies = new Map<number, string>();
+  for (const m of text.matchAll(/^\s*[-*•]?\s*\**note\s*#?(\d+)\**\s*[:.—–-]\**\s*(.+)$/gim)) replies.set(Number(m[1]), m[2].replace(/\*\*/g, '').trim());
+  return replies;
+}
+
+/** At most this many stills in a look test. */
+export const MAX_LOOK_MOMENTS = 6;
+export const LOOK_ID = /^[a-z0-9]{4,24}$/;
+
+/**
+ * Moments worth testing a look on: the hero shots first, then scenes spread across the video, each at the
+ * moment its card shows. In the order of the video.
+ */
+export function defaultMoments(doc: StoryboardDoc, count = 4): LookMoment[] {
+  const picked = new Set(doc.scenes.flatMap((s, i) => s.hero ? [i] : []).slice(0, count));
+  for (let k = 0; picked.size < Math.min(count, doc.scenes.length); k++) {
+    // The scene nearest each evenly spaced point of the video that is not taken yet.
+    const want = doc.duration * (k % count + 0.5) / count;
+    const free = doc.scenes.map((s, i) => ({ i, d: Math.abs((s.start + s.end) / 2 - want) })).filter(x => !picked.has(x.i)).sort((a, b) => a.d - b.d);
+    picked.add(free[0].i);
+  }
+  return [...picked].sort((a, b) => a - b).map(i => ({ scene: doc.scenes[i].id, t: Math.round(doc.scenes[i].thumb * durationOf(doc.scenes[i]) * 10) / 10 }));
+}
+
+export const sameMoments = (a: LookMoment[], b: LookMoment[]) => a.length === b.length && a.every((m, i) => m.scene === b[i].scene && Math.abs(m.t - b[i].t) < 0.05);
+
+/** Where a look test's still is served from; `at` makes a new test a new URL. */
+export const lookStillUrl = (board: string, test: Pick<LookTest, 'id' | 'at'>, n: number) =>
+  `/api/looks/${encodeURIComponent(board)}/${test.id}/${String(n).padStart(4, '0')}.jpg?v=${test.at}`;
+
+/** A run's "Decided:" list: what it had to settle that the art direction did not say. */
+export function parseDecided(text: string): { summary: string; decided: string[] } {
+  const heading = /^\s*\**decided\**\s*:\**/im, at = text.search(heading);
+  if (at < 0) return { summary: text.trim(), decided: [] };
+  const decided = text.slice(at).replace(heading, '').split('\n').map(l => l.replace(/^\s*[-*•]\s*/, '').replace(/\*\*/g, '').trim()).filter(l => l && !/^nothing\.?$/i.test(l));
+  return { summary: text.slice(0, at).trim(), decided };
+}
+
+/** A take's name among its shot's takes: its id, or its quality for a take from before ids. */
+export const takeKey = (take: BlenderTake) => take.id ?? take.quality;
+
+/** The take the storyboard plays for a scene: the one picked, else the newest, unless the shot plays its CS Motion scene. */
+export function activeTake(shot: Shot | undefined): BlenderTake | null {
+  if (!shot || shot.use === 'scene') return null;
+  const takes = shot.blender?.takes ?? [];
+  return takes.find(t => takeKey(t) === shot.blender?.take) ?? takes[0] ?? null;
+}
+
+/** The 1-based frame of a take showing `local` seconds into its scene; it holds its last frame past the end. */
+export const takeFrame = (take: BlenderTake, local: number) => Math.min(take.frames, Math.max(1, Math.floor(local * take.fps + 1e-6) + 1));
+
+/** Where a take's files are served from; `at` makes a re-render a new URL. */
+export const takeUrl = (shot: string, take: BlenderTake, file: string) =>
+  `/api/blender-shots/${encodeURIComponent(shot)}/${take.id ? `takes/${take.id}` : take.quality}/${file}?v=${take.at}`;
+export const takeFrameUrl = (shot: string, take: BlenderTake, frame: number) => takeUrl(shot, take, `${String(frame).padStart(4, '0')}.${take.ext}`);
 
 export interface NarrationPart {
   text: string;
@@ -154,7 +589,27 @@ export function parseGaps(text: string): { summary: string; gaps: string[] } {
 }
 
 const strings = (v: unknown) => Array.isArray(v) && v.every(x => typeof x === 'string');
+export const NOTE_ID = /^[a-z0-9]{4,24}$/;
+export const MAX_NOTE_CHARS = 2000;
+const isNote = (n: Partial<EditNote>) => !!n && typeof n.id === 'string' && NOTE_ID.test(n.id) && Number.isInteger(n.n) && n.n! > 0
+  && typeof n.start === 'number' && typeof n.end === 'number' && n.start >= 0 && n.end > n.start
+  && typeof n.text === 'string' && n.text.length <= MAX_NOTE_CHARS && typeof n.at === 'number'
+  && (n.done === undefined || (!!n.done && typeof n.done.at === 'number'));
 const text = (v: unknown) => typeof v === 'string' && v.trim().length > 0;
+export const isSpec = (v: unknown): v is LookSpec => {
+  const s = v as LookSpec;
+  return !!s && typeof s === 'object' && LOOK_FAMILIES.includes(s.family) && strings(s.signatures) && strings(s.avoid);
+};
+const count = (v: unknown) => Number.isInteger(v) && (v as number) > 0;
+export const TAKE_ID = /^[a-z0-9][a-z0-9-]{0,40}$/;
+export const VERSION_ID = /^v\d{1,5}$/;
+const isTake = (t: Partial<BlenderTake>) => !!t && (t.quality === 'draft' || t.quality === 'final') && (t.ext === 'jpg' || t.ext === 'png')
+  && (t.id === undefined || TAKE_ID.test(t.id)) && (t.version === undefined || VERSION_ID.test(t.version)) && (t.from === undefined || t.from === 'sequence')
+  && [t.fps, t.frames, t.width, t.height].every(count) && [t.at, t.seconds, t.source].every(v => typeof v === 'number') && typeof t.engine === 'string';
+
+const isAnimatic = (a: Partial<Animatic>) => !!a && typeof a === 'object' && typeof a.style === 'string' && typeof a.at === 'number'
+  && typeof a.engine === 'string' && typeof a.model === 'string' && (a.kind === undefined || a.kind === 'mock' || a.kind === 'look')
+  && !!a.scenes && typeof a.scenes === 'object' && !Array.isArray(a.scenes) && Object.values(a.scenes).every(v => typeof v === 'string');
 
 /** Structural check of a storyboard file, with the problems in words. */
 export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: string[] } {
@@ -169,7 +624,32 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
   if (!d.categories || typeof d.categories !== 'object') errors.push('categories must be an object.');
   if (!Array.isArray(d.chapters) || !d.chapters.every(c => c && text(c.id) && text(c.name) && text(c.title))) errors.push('chapters must be a list of {id, name, title}.');
   if (!Array.isArray(d.scenes) || !d.scenes.length) errors.push('scenes must be a non-empty list.');
+  if (d.voice && (typeof d.voice.script !== 'string' || d.voice.script.length > MAX_SCRIPT_CHARS || typeof d.voice.voice !== 'string' || !VOICE_NAME.test(d.voice.voice)
+    || typeof d.voice.speed !== 'number' || !(d.voice.speed >= 0.5 && d.voice.speed <= 2)
+    || (d.voice.fit !== undefined && (typeof d.voice.fit !== 'number' || !(d.voice.fit >= d.voice.speed && d.voice.fit <= 2)))
+    || (d.voice.numbers !== undefined && typeof d.voice.numbers !== 'boolean')
+    || (d.voice.source !== undefined && d.voice.source !== 'narration' && d.voice.source !== 'script'))) {
+    errors.push('voice must be {script, voice (e.g. "af_heart"), speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
+  }
   if (d.look && (typeof d.look.notes !== 'string' || !strings(d.look.refs) || !d.look.refs.every(r => REF_PATH.test(r)))) errors.push('look must be {notes, refs} with refs like "refs/<file>.png".');
+  else if (d.look?.spec !== undefined && !isSpec(d.look.spec)) errors.push(`look.spec must be {family: ${LOOK_FAMILIES.join(' | ')}, signatures: [...], avoid: [...], …}.`);
+  else if (d.look?.kit !== undefined && !(d.look.kit && typeof d.look.kit.test === 'string' && LOOK_ID.test(d.look.kit.test) && typeof d.look.kit.at === 'number')) errors.push('look.kit must be {test, at}.');
+  if (d.sequence !== undefined && (!d.sequence || typeof d.sequence !== 'object' || (d.sequence.runs !== undefined && !Array.isArray(d.sequence.runs))
+    || (d.sequence.lastNote !== undefined && !Number.isInteger(d.sequence.lastNote)))) errors.push('sequence must be {runs?: [...], notes?: [...], lastNote?}.');
+  else if (d.sequence?.notes !== undefined && (!Array.isArray(d.sequence.notes) || !d.sequence.notes.every(isNote) || new Set(d.sequence.notes.map(n => n.id)).size !== d.sequence.notes.length)) {
+    errors.push(`sequence.notes must be edit notes ({id, n, start < end in seconds, text of at most ${MAX_NOTE_CHARS} characters, at, done?}), each id once.`);
+  }
+  if (d.lookTests !== undefined && (!Array.isArray(d.lookTests) || !d.lookTests.every(t => t && typeof t.id === 'string' && LOOK_ID.test(t.id) && typeof t.at === 'number'
+    && typeof t.notes === 'string' && strings(t.refs) && Array.isArray(t.moments) && Number.isInteger(t.stills) && typeof t.ok === 'boolean'))) {
+    errors.push('lookTests must be look tests ({id, at, notes, refs, moments, stills, ok, …}).');
+  }
+  if (d.lookVariants !== undefined && (!Array.isArray(d.lookVariants) || !d.lookVariants.every(v => v && typeof v.id === 'string' && LOOK_ID.test(v.id)
+    && text(v.name) && text(v.notes) && typeof v.at === 'number'))) {
+    errors.push('lookVariants must be art directions ({id, name, notes, at, …}).');
+  }
+  if (d.animatic !== undefined && (!isAnimatic(d.animatic) || (d.animatic.previous !== undefined && !isAnimatic(d.animatic.previous)))) {
+    errors.push('animatic must be {style, scenes: {<scene id>: code}, at, engine, model, …}.');
+  }
   if (errors.length) return { errors };
   const ids = new Set<string>();
   d.scenes!.forEach((s, i) => {
@@ -188,28 +668,68 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     if (typeof s.composition !== 'string') errors.push(`${at}.composition must be text.`);
     if (!Array.isArray(s.focus) || s.focus.length !== 2 || !s.focus.every(v => typeof v === 'number')) errors.push(`${at}.focus must be [x, y] fractions.`);
     if (typeof s.thumb !== 'number') errors.push(`${at}.thumb must be a fraction of the scene.`);
+    for (const k of ['beats', 'sfx', 'type'] as const) {
+      if (s[k] !== undefined && (!Array.isArray(s[k]) || !s[k]!.every(c => Array.isArray(c) && typeof c[0] === 'number' && typeof c[1] === 'string'))) errors.push(`${at}.${k} must be a list of [seconds, text].`);
+    }
     if (s.shot) {
       if (s.shot.scene !== undefined && (typeof s.shot.scene !== 'string' || !SCENE_NAME.test(s.shot.scene))) errors.push(`${at}.shot.scene is not a scene name.`);
       if (s.shot.refs !== undefined && (!strings(s.shot.refs) || !s.shot.refs.every(r => REF_PATH.test(r)))) errors.push(`${at}.shot.refs must be paths like "refs/<file>.png".`);
       if (s.shot.gaps !== undefined && !strings(s.shot.gaps)) errors.push(`${at}.shot.gaps must be a list of text.`);
+      if (s.shot.use !== undefined && s.shot.use !== 'scene' && s.shot.use !== 'blender') errors.push(`${at}.shot.use must be "scene" or "blender".`);
+      const takes = s.shot.blender?.takes;
+      if (takes !== undefined && (!Array.isArray(takes) || !takes.every(isTake))) errors.push(`${at}.shot.blender.takes must be rendered takes ({quality, at, fps, frames, width, height, ext, engine, seconds, source}).`);
     }
   });
   return errors.length ? { errors } : { doc: d as StoryboardDoc, errors };
 }
 
-/** A change the page makes to a storyboard: the look, and per scene its shot's fields. */
+/** A change the page makes to a storyboard: the look, the voice-over, and per scene its shot's fields and narration. */
 export interface StoryboardPatch {
-  look?: Partial<NonNullable<StoryboardDoc['look']>>;
+  /** The look's fields to change; a spec or kit of null removes it. */
+  look?: Partial<Pick<StoryLook, 'notes' | 'refs'>> & { spec?: LookSpec | null; kit?: StoryLook['kit'] | null };
+  /** Replaces the voice settings whole; `fit` left out means no retakes. */
+  voice?: VoiceSettings;
   shots?: Record<string, Partial<Shot>>;
+  /** Replaces a scene's narration whole. */
+  narration?: Record<string, NarrationItem[]>;
+  /** Edit notes on the video: new ones (numbered as they are added), changes by id, and ids to delete. */
+  notes?: {
+    add?: Pick<EditNote, 'id' | 'start' | 'end' | 'text' | 'at'>[];
+    change?: Record<string, { text?: string; done?: EditNote['done'] | null }>;
+    remove?: string[];
+  };
 }
 
 export function mergeStoryboard(doc: StoryboardDoc, patch: StoryboardPatch): StoryboardDoc {
-  const look = patch.look ? { notes: '', refs: [], ...doc.look, ...patch.look } : doc.look;
+  const look = patch.look ? withLook(doc.look, patch.look) : doc.look;
   const scenes = doc.scenes.map(s => {
-    const change = patch.shots?.[s.id];
-    return change ? { ...s, shot: { ...s.shot, ...change } } : s;
+    const change = patch.shots?.[s.id], narration = patch.narration?.[s.id];
+    if (!change && !narration) return s;
+    return { ...s, ...(narration && { narration }), ...(change && { shot: { ...s.shot, ...change } }) };
   });
-  return { ...doc, ...(look && { look }), scenes };
+  return { ...doc, ...(look && { look }), ...(patch.voice && { voice: patch.voice }), ...(patch.notes && { sequence: mergeNotes(doc.sequence ?? {}, patch.notes) }), scenes };
+}
+
+function withLook(look: StoryLook | undefined, patch: NonNullable<StoryboardPatch['look']>): StoryLook {
+  const { spec, kit, ...words } = patch;
+  const { spec: oldSpec, kit: oldKit, ...rest } = { notes: '', refs: [], ...look, ...words };
+  const nextSpec = spec === null ? undefined : spec ?? oldSpec, nextKit = kit === null ? undefined : kit ?? oldKit;
+  return { ...rest, ...(nextSpec && { spec: nextSpec }), ...(nextKit && { kit: nextKit }) };
+}
+
+/** Notes after a patch: added ones take the next numbers, so a number is never used twice. */
+function mergeNotes(sequence: BlenderSequence, patch: NonNullable<StoryboardPatch['notes']>): BlenderSequence {
+  const notes = sequence.notes ?? [];
+  let next = notes.reduce((max, n) => Math.max(max, n.n), sequence.lastNote ?? 0);
+  const added: EditNote[] = (patch.add ?? []).filter(a => !notes.some(n => n.id === a.id)).map(a => ({ id: a.id, n: ++next, start: a.start, end: a.end, text: a.text, at: a.at }));
+  const gone = new Set(patch.remove ?? []);
+  const merged = [...notes, ...added].filter(n => !gone.has(n.id)).map(n => {
+    const change = patch.change?.[n.id];
+    if (!change) return n;
+    const { done: _, ...open } = n;
+    return { ...(change.done === null ? open : n), ...(change.text !== undefined && { text: change.text }), ...(change.done && { done: change.done }) };
+  });
+  return { ...sequence, notes: merged, ...(next && { lastNote: next }) };
 }
 
 /**
@@ -222,6 +742,11 @@ export function carryProduction(next: StoryboardDoc, previous: StoryboardDoc | n
   return {
     ...next,
     look: next.look?.notes || next.look?.refs.length ? next.look : previous.look,
+    ...((next.voice ?? previous.voice) && { voice: next.voice ?? previous.voice }),
+    ...((next.sequence ?? previous.sequence) && { sequence: next.sequence ?? previous.sequence }),
+    ...((next.lookTests ?? previous.lookTests) && { lookTests: next.lookTests ?? previous.lookTests }),
+    ...((next.lookVariants ?? previous.lookVariants) && { lookVariants: next.lookVariants ?? previous.lookVariants }),
+    ...((next.animatic ?? previous.animatic) && { animatic: next.animatic ?? previous.animatic }),
     scenes: next.scenes.map(s => s.shot || !shots.get(s.id) ? s : { ...s, shot: shots.get(s.id) }),
   };
 }

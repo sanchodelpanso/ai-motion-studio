@@ -2,11 +2,13 @@
 // set CS_MOTION_SKIP_RENDER=1 to skip it.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdir, rm } from 'node:fs/promises';
+import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import { HISTORY_DIR, RENDERS_DIR, ROOT, SCENES_DIR } from '../tools/scene-store.ts';
+import { imageSize } from '../tools/image-store.ts';
+import { QUADRANTS } from './support/png.ts';
 
 const NAME = 'zz-mcp-test';
 const client = new Client({ name: 'cs-motion-test', version: '1.0.0' });
@@ -37,7 +39,7 @@ after(async () => {
 
 test('exposes the authoring tools and the reference', async () => {
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map(t => t.name).sort(), ['list_meshes', 'list_scenes', 'open_in_studio', 'patch_scene', 'read_scene', 'render_scene', 'scene_reference', 'validate_scene', 'write_scene']);
+  assert.deepEqual(tools.map(t => t.name).sort(), ['list_images', 'list_meshes', 'list_scenes', 'open_in_studio', 'patch_scene', 'read_scene', 'render_scene', 'scene_reference', 'validate_scene', 'write_scene']);
   const ref = textOf(await call('scene_reference'));
   assert.match(ref, /### `locker`/);
   assert.match(ref, /### `extrude`/);
@@ -92,4 +94,31 @@ test('a large scene reads as a map, and its parts can be asked for whole', async
   assert.match(parts, /\[1\] \{"do":"camera","aperture":0\.5,"focus":"t5"\}/);
   assert.match(parts, /no object with id "zz"/);
   assert.ok(textOf(await call('read_scene', { name: NAME, whole: true })).startsWith('{'));
+});
+
+test('pictures are listed with their sizes, and a scene naming a missing one is warned about', async () => {
+  const file = path.join(SCENES_DIR, 'refs', `${NAME}-quadrants.png`);
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, QUADRANTS);
+  try {
+    assert.match(textOf(await call('list_images')), new RegExp(`refs/${NAME}-quadrants\\.png: 2 × 2 px \\(height/width 1\\.000\\)`));
+    const pictured = { version: 1, title: 'Pictures', objects: [
+      { id: 'here', type: 'image', src: `refs/${NAME}-quadrants.png` },
+      { id: 'gone', type: 'mosaic', src: 'refs/zz-not-there.png' },
+    ], timeline: [] };
+    const saved = textOf(await call('write_scene', { name: NAME, scene: pictured, preview: false }));
+    assert.match(saved, /Warning: "refs\/zz-not-there\.png" is not in scenes\//);
+    assert.doesNotMatch(saved, /quadrants\.png" is not/);
+  } finally {
+    await rm(file, { force: true });
+  }
+});
+
+test('picture sizes are read from PNG, JPEG and WebP headers', () => {
+  assert.deepEqual(imageSize(QUADRANTS), { width: 2, height: 2 });
+  const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0, 0xff, 0xc0, 0, 17, 8, 0x01, 0xe0, 0x02, 0x80, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  assert.deepEqual(imageSize(jpeg), { width: 640, height: 480 });
+  const webp = Buffer.alloc(32); webp.write('RIFF', 0); webp.write('WEBPVP8X', 8); webp.writeUIntLE(1919, 24, 3); webp.writeUIntLE(1079, 27, 3);
+  assert.deepEqual(imageSize(webp), { width: 1920, height: 1080 });
+  assert.equal(imageSize(Buffer.from('not a picture at all, just text here')), null);
 });

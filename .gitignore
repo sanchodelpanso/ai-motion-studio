@@ -6,3 +6,6 @@ test-results/
 playwright-report/
 renders/
 scenes/.history/
+# Blender shots: the .blend is the project; its backups and simulation caches are rebuilt from it.
+*.blend1
+blender/shots/*/cache*/

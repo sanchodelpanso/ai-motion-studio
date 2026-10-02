@@ -26,13 +26,14 @@ export interface CodexTurn {
 }
 
 /** Flatten a repair conversation into the single prompt accepted by `codex exec`. */
-export function toCodexTurn(messages: ChatMessage[]): CodexTurn {
+/** `json`: the reply is a JSON object, as every generator asks; a caller that asks for code or prose says false. */
+export function toCodexTurn(messages: ChatMessage[], json = true): CodexTurn {
   const system = messages.filter(m => m.role === 'system').map(m => m.content).join('\n\n');
   const turns = messages.filter(m => m.role !== 'system');
   const images = turns.flatMap(m => (m.images ?? []).map(data => ({ mediaType: imageMediaType(data), data })));
   const conversation = turns.map(m => `${m.role.toUpperCase()}:\n${m.content}`).join('\n\n');
   return {
-    prompt: `<system>\n${system}\n</system>\n\n${conversation}\n\nReturn the requested JSON object only, with no markdown fence or explanation.`,
+    prompt: `<system>\n${system}\n</system>\n\n${conversation}${json ? '\n\nReturn the requested JSON object only, with no markdown fence or explanation.' : ''}`,
     images,
   };
 }

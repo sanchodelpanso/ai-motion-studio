@@ -1,0 +1,410 @@
+// The whole video in Blender: every scene a shot of one .blend, on one timeline, so a set, a material or a
+// camera move carries from one shot into the next. One run builds or revises all of it (or the shots picked),
+// and a render cuts it into each scene's take, which the storyboard, the cards and the video export play.
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { MAX_SEQUENCE_FRAMES, TAKE_PRESETS, blenderShotApi, sequenceApi, sequenceBudget, shotApi, type SequenceStatus, type ShotEngine, type ShotVersion, type TakeDone, type TakeJob } from './api.ts';
+import { ENGINE_LABEL, EnginePicker, store, useEngine } from './engine.tsx';
+import { RunLog, took, usd, useShotRun } from './run-state.tsx';
+import { noteSpan } from './prompt.ts';
+import { blockingFrames } from './sketches/index.ts';
+import { bareSpec } from './look-spec.ts';
+import { BLENDER_FPS, FAMILY_LABEL, LOOK_FAMILIES, MAX_NOTE_CHARS, activeTake, animaticMuted, familyOf, keyMoments, pad2, scenesIn, sequenceFrames, sequenceShots, takeKey, timecode, timecodeTenths, type EditNote, type LookFamily, type StoryboardDoc, type StoryboardPatch, type TakeQuality } from './types.ts';
+
+const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+const clock = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${pad2(Math.floor(s % 3600 / 60))}m` : `${Math.floor(s / 60)}:${pad2(Math.round(s % 60))}`;
+const mb = (bytes: number) => `${Math.max(0.1, bytes / 1e6).toFixed(1)} MB`;
+const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const KIND: Record<ShotVersion['kind'], string> = { run: 'Run', edits: 'Edits', manual: 'Saved' };
+
+/**
+ * How Blender renders the look: physical light, or forms finished by a shader. A 3D setting, so it lives here; a
+ * look written in Look & style sets it too, from what it read.
+ */
+function RendersAs({ doc, onPatch, disabled }: { doc: StoryboardDoc; onPatch(patch: StoryboardPatch): Promise<void>; disabled: boolean }) {
+  const [error, setError] = useState('');
+  const spec = doc.look?.spec, family = familyOf(doc);
+  const set = (f: LookFamily) => { setError(''); onPatch({ look: { spec: { ...(spec ?? bareSpec(f)), family: f } } }).catch(e => setError((e as Error).message)); };
+  return (
+    <div className="engine">
+      <span className="field-label" style={{ margin: 0 }}>Renders as</span>
+      <div className="seg-btns" role="radiogroup" aria-label="Blender renders the look as">
+        {LOOK_FAMILIES.map(f => <button key={f} role="radio" aria-checked={family === f} onClick={() => set(f)} disabled={disabled}>{FAMILY_LABEL[f]}</button>)}
+      </div>
+      <span className="hint">{family === 'realistic' ? 'Physical materials and light; the final render is Cycles.' : 'Real 3D forms finished by a shader (bands, ink grain, flat fills). Every render of it is EEVEE.'}</span>
+      {error && <span className="error">{error}</span>}
+    </div>
+  );
+}
+const directionKey = (board: string) => `cs-motion.storyboard.direction.${board}.~sequence`;
+const pickedKey = (board: string) => `cs-motion.storyboard.sequence-shots.${board}`;
+/** Versions shown before "Show all". */
+const FIRST = 5;
+
+interface Props {
+  doc: StoryboardDoc;
+  /** The scene in the player, for "Only this scene". */
+  index: number;
+  onPatch(patch: StoryboardPatch): Promise<void>;
+  /** Reload the storyboard after a run. */
+  onRefresh(): void;
+  onSeek(index: number): void;
+  /** Move the playhead to a moment of the video (seconds). */
+  onSeekTime(t: number): void;
+  /** The edit note picked on the timeline or here. */
+  selectedNote: string | null;
+  onSelectNote(id: string): void;
+}
+
+export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, onSeekTime, selectedNote, onSelectNote }: Props) {
+  const choice = useEngine({ tools: true });
+  const { engine, model, ready } = choice;
+  const run = useShotRun(onRefresh);
+  const { job, last, error, setError, elapsed } = run;
+  const [direction, setDirection] = useState(() => store.get(directionKey(doc.id), ''));
+  // The shots a run works on and a render renders; none picked is every one.
+  const [picked, setPicked] = useState<string[]>(() => store.get<string[]>(pickedKey(doc.id), []).filter(id => doc.scenes.some(s => s.id === id)));
+  const [fresh, setFresh] = useState(false);
+  const [status, setStatus] = useState<SequenceStatus | null>(null);
+  const [render, setRender] = useState<TakeJob | null>(null);
+  const [rendered, setRendered] = useState<TakeDone | null>(null);
+  const [opening, setOpening] = useState(false);
+  const [working, setWorking] = useState('');
+  const [allVersions, setAllVersions] = useState(false);
+  const [withNotes, setWithNotes] = useState(true);
+  const [editing, setEditing] = useState<{ id: string; text: string } | null>(null);
+  const [now, setNow] = useState(Date.now());
+  const followingRender = useRef(false);
+
+  useEffect(() => { store.set(directionKey(doc.id), direction); }, [direction]);
+  useEffect(() => { store.set(pickedKey(doc.id), picked); }, [picked]);
+
+  const refresh = useCallback(async () => {
+    try { const s = await sequenceApi.status(doc.id); setStatus(s); return s; }
+    catch (e) { setError((e as Error).message); return null; }
+  }, [doc.id]);
+  // A run that ends has changed the file, and its draft render has begun.
+  useEffect(() => { refresh(); }, [refresh, job?.id, last?.id]);
+
+  /** Follow the render in the dev server until it ends; it carries on if the page closes. */
+  const followRender = useCallback(async () => {
+    if (followingRender.current) return;
+    followingRender.current = true;
+    try {
+      for (;;) {
+        const s = await blenderShotApi.renderStatus();
+        setRender(s.job);
+        if (!s.job) { setRendered(s.last); refresh(); return; }
+        await sleep(1000);
+      }
+    } catch (e) { setError((e as Error).message); }
+    finally { followingRender.current = false; }
+  }, [refresh]);
+  useEffect(() => { followRender(); }, [followRender, last?.id]);
+  useEffect(() => {
+    if (!render) return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [render?.id]);
+
+  const shots = sequenceShots(doc), runs = doc.sequence?.runs ?? [];
+  const busy = !!job?.sequence && job.board === doc.id;
+  const built = runs.some(r => r.ok);
+  const begun = !built && !!status?.exists;
+  const lastHere = last?.sequence && last.board === doc.id ? last : null;
+  const stopped = !busy && runs[0] && !runs[0].ok ? runs[0] : null;
+  const notes = doc.sequence?.notes ?? [], unresolved = notes.filter(n => !n.done), sending = withNotes ? unresolved : [];
+  // A run works on the shots picked and the shots its notes are on; with none picked, the notes' shots, or all.
+  const noted = new Set(sending.flatMap(n => scenesIn(doc, n.start, n.end)));
+  const works = picked.length || noted.size ? doc.scenes.flatMap((s, i) => picked.includes(s.id) || noted.has(i) ? [s.id] : []) : [];
+  const count = works.length || doc.scenes.length;
+  const blender = status?.blender;
+  const otherIndex = job && !job.sequence && job.scene ? doc.scenes.findIndex(s => s.id === job.scene) : -1;
+  const scope = (ids: string[] | undefined) => ids?.length ? `shot${ids.length === 1 ? '' : 's'} ${ids.map(id => pad2(doc.scenes.findIndex(s => s.id === id) + 1)).join(', ')}` : 'every shot';
+
+  const toggle = (id: string) => setPicked(p => p.includes(id) ? p.filter(x => x !== id) : doc.scenes.map(s => s.id).filter(x => x === id || p.includes(x)));
+
+  /** Build, revise, or continue the stopped run with this `at`. */
+  const build = async (continues?: number) => {
+    if (job || !ready) return;
+    setError('');
+    try {
+      // Pictures only for the shots the run works on: the others are context, given in words.
+      const shots = continues !== undefined ? runs.find(r => r.at === continues)?.shots ?? [] : works;
+      const blocking = Object.fromEntries(doc.scenes.flatMap((s, i) => {
+        if (shots.length && !shots.includes(s.id)) return [];
+        const at = keyMoments(s, MAX_SEQUENCE_FRAMES);
+        return [[s.id, { at, frames: blockingFrames(doc, i, at, 768, 'image/jpeg', animaticMuted(doc)) }]];
+      }));
+      const started = await shotApi.buildSequence({
+        board: doc.id, engine, model, direction, shots: works, notes: sending.map(n => n.id), blocking,
+        fresh: continues === undefined && (built || begun) && fresh,
+        ...(continues !== undefined && { continues }),
+        ...(choice.effort && { effort: choice.effort }),
+        ...(engine === 'ollama' && { vision: choice.vision }),
+      });
+      run.begin(started);
+      setDirection('');
+      setFresh(false);
+    } catch (e) { setError((e as Error).message); }
+  };
+  const stop = async () => { try { await shotApi.cancel(); } catch (e) { setError((e as Error).message); } };
+
+  const open = async () => {
+    setError(''); setOpening(true);
+    try {
+      const r = await sequenceApi.open(doc.id);
+      // Blender takes a few seconds to come up and start its MCP add-on.
+      for (let i = 0; i < 15 && !r.already; i++) { await sleep(2000); if ((await refresh())?.live === 'open') break; }
+      await refresh();
+    } catch (e) { setError((e as Error).message); }
+    finally { setOpening(false); }
+  };
+
+  const startRender = async (quality: TakeQuality) => {
+    setError(''); setRendered(null);
+    try { setRender(await sequenceApi.render(doc.id, quality, picked)); followRender(); }
+    catch (e) { setError((e as Error).message); }
+  };
+  const cancelRender = async () => { try { await blenderShotApi.cancelRender(); } catch (e) { setError((e as Error).message); } };
+
+  /** Change edit notes: their text, done or open again, or delete them. */
+  const changeNote = (id: string, change: { text?: string; done?: EditNote['done'] | null }) => onPatch({ notes: { change: { [id]: change } } });
+  const saveEdit = async () => {
+    if (!editing?.text.trim()) return;
+    await changeNote(editing.id, { text: editing.text.trim() });
+    setEditing(null);
+  };
+  const removeNote = (n: EditNote) => { if (confirm(`Delete note ${n.n}?\n\n“${n.text}”`)) onPatch({ notes: { remove: [n.id] } }); };
+
+  const act = async (what: string, work: () => Promise<unknown>) => {
+    setWorking(what);
+    try { await work(); await refresh(); onRefresh(); }
+    catch (e) { setError((e as Error).message); }
+    finally { setWorking(''); }
+  };
+  /** The shots with a render made from a version of the sequence, and the newest such render of each. */
+  const rendersOf = (v: ShotVersion) => doc.scenes.flatMap(s => {
+    const take = (s.shot?.blender?.takes ?? []).find(t => t.from === 'sequence' && t.version === v.id);
+    return take ? [{ scene: s.id, take }] : [];
+  });
+  const restore = (v: ShotVersion) => {
+    if (!confirm(`Make ${v.id} the sequence's working file?\n\nWhat is in the file now is kept as a version first, so you can come back to it.`)) return;
+    return act(`restore:${v.id}`, async () => {
+      await sequenceApi.restore(doc.id, v.id);
+      // Going back to a version shows it: every shot rendered from it plays that render again.
+      for (const { scene, take } of rendersOf(v)) await blenderShotApi.pickTake(doc.id, scene, takeKey(take));
+    });
+  };
+  const forget = (v: ShotVersion) => {
+    if (!confirm(`Delete ${v.id} (${v.label})?\n\nIts .blend is removed from disk. Renders made from it stay.`)) return;
+    return act(`delete:${v.id}`, () => sequenceApi.deleteVersion(doc.id, v.id));
+  };
+
+  const renderHere = render?.sequence && render.board === doc.id ? render : null;
+  const renderOther = render && !renderHere ? doc.scenes.findIndex(s => s.id === render.scene) : -1;
+  const lastRender = rendered?.sequence && rendered.board === doc.id ? rendered : null;
+  const renderElapsed = renderHere ? (now - renderHere.started) / 1000 : 0;
+  const progress = renderHere?.sequence;
+  const eta = renderHere && progress && progress.frame > 0 ? renderElapsed / progress.frame * (progress.frames - progress.frame) : null;
+  const toRender = picked.length ? shots.filter(s => picked.includes(s.id)) : shots;
+  const renderFrames = toRender.reduce((n, s) => n + s.frames, 0);
+  const versions = status?.versions ?? [], shownVersions = allVersions ? versions : versions.slice(0, FIRST);
+  const current = versions.find(v => v.id === status?.working);
+  const fromSequence = doc.scenes.filter(s => activeTake(s.shot)?.from === 'sequence').length;
+
+  return (
+    <section aria-labelledby="seq-h">
+      <div className="sec-head">
+        <h2 className="sec" id="seq-h">Whole video in Blender</h2>
+        <p>Every scene a shot of one .blend, on one timeline: one world, shared materials, cameras that cut or travel from shot to shot.</p>
+      </div>
+      <div className="shot sequence">
+        <div className="shot-head">
+          <h3>Sequence {built ? <span className="badge solid">Built</span> : <span className="badge">{begun ? 'Started' : 'Not built'}</span>}</h3>
+          <span className="state">{doc.scenes.length} shots · {sequenceFrames(doc)} frames at {BLENDER_FPS} fps · {timecode(doc.duration)}{fromSequence ? ` · ${fromSequence} play${fromSequence === 1 ? 's' : ''} its render` : ''}</span>
+        </div>
+        <div className="shot-file">
+          <span>blender/sequences/{doc.id}/sequence.blend{status?.exists && status.bytes !== undefined ? ` · ${mb(status.bytes)} · saved ${new Date(status.modified!).toLocaleString()}` : ''}</span>
+          <button className="quiet" onClick={open} disabled={opening || !blender?.ready || status?.live === 'open'}>
+            {status?.live === 'open' ? 'Open in your Blender' : opening ? 'Opening Blender…' : status?.exists ? 'Open in Blender ↗' : 'Create and open in Blender ↗'}
+          </button>
+        </div>
+        {blender && !blender.ready && <p className="error">{blender.problems.map(p => `${p.message}${p.fix ? ` Fix: ${p.fix}` : ''}`).join(' ')}</p>}
+        <p className="hint">{status?.live === 'open'
+          ? 'Your open Blender has the sequence: runs build in it, so you can watch, and renders save it first.'
+          : 'Each scene is a frame range with a marker on its first frame; a camera bound to a marker cuts to it there. Runs open the file in a background Blender and save after every change. Open it in Blender to watch or edit by hand; save there before the next run.'}</p>
+
+        <RendersAs doc={doc} onPatch={onPatch} disabled={busy} />
+
+        <div>
+          <div className="field-label">Shots<span>{picked.length
+            ? `${picked.length} of ${doc.scenes.length} picked: runs work on these${noted.size ? ' and the noted ones' : ''}, renders render these`
+            : noted.size ? `None picked: runs work on the ${noted.size} with notes, renders render all ${doc.scenes.length}` : `None picked: runs work on all ${doc.scenes.length} and render all`}</span></div>
+          <div className="seq-shots" role="group" aria-label="Shots to work on and render">
+            {shots.map((s, i) => {
+              const scene = doc.scenes[i], plays = activeTake(scene.shot)?.from === 'sequence', rendering = renderHere?.scene === s.id;
+              return (
+                <button key={s.id} type="button" aria-pressed={picked.includes(s.id)} onClick={() => toggle(s.id)}
+                  className={`chip${plays ? ' rendered' : ''}${rendering ? ' rendering' : ''}${i === index ? ' here' : ''}`}
+                  title={`${pad2(i + 1)} ${scene.title} · frames ${s.start}–${s.start + s.frames - 1}${plays ? ' · plays its render from the sequence' : ''}${i === index ? ' · in the player' : ''}`}>
+                  <span className="n">{pad2(i + 1)}</span>{scene.short}
+                </button>
+              );
+            })}
+          </div>
+          <div className="actions" style={{ marginTop: 8 }}>
+            <button className="quiet" onClick={() => setPicked([])} disabled={!picked.length}>All shots</button>
+            <button className="quiet" onClick={() => setPicked([doc.scenes[index].id])}>Only scene {pad2(index + 1)}</button>
+            <span className="hint">A mark under a shot: the storyboard plays its render from the sequence.</span>
+          </div>
+        </div>
+
+        <div className="edit-notes">
+          <div className="field-label">Edit notes<span>{notes.length ? `${unresolved.length} open of ${notes.length}` : 'Mark a range on the timeline above (drag under it, or I and O at the playhead) and say what to change there'}</span></div>
+          {!!notes.length && (
+            <ol className="note-list">
+              {[...notes].sort((a, b) => a.start - b.start || a.n - b.n).map(n => {
+                const span = noteSpan(doc, n), run = n.done?.run !== undefined ? runs.find(r => r.at === n.done!.run) : undefined;
+                return (
+                  <li key={n.id} className={`${n.done ? 'done' : ''}${selectedNote === n.id ? ' on' : ''}`.trim() || undefined}>
+                    <div className="note-head">
+                      <b className="mono">{n.n}</b>
+                      <button type="button" className="quiet" onClick={() => { onSelectNote(n.id); onSeekTime(n.start); }} title="Play from here">{timecodeTenths(n.start)}–{timecodeTenths(n.end)}</button>
+                      <span className="hint">{span.where} · frames {span.first}–{span.last}</span>
+                      <span className={`badge${n.done ? '' : ' new'}`}>{n.done ? n.done.run !== undefined ? 'Addressed' : 'Done' : 'Open'}</span>
+                      <span className="row-actions">
+                        {editing?.id !== n.id && <button type="button" className="quiet" onClick={() => setEditing({ id: n.id, text: n.text })}>Edit</button>}
+                        {n.done
+                          ? <button type="button" className="quiet" onClick={() => changeNote(n.id, { done: null })} title="Not fixed yet: the next run addresses it again">Reopen</button>
+                          : <button type="button" className="quiet" onClick={() => changeNote(n.id, { done: { at: Date.now() } })} title="Settled without a run">Done</button>}
+                        <button type="button" className="quiet" onClick={() => removeNote(n)}>Delete</button>
+                      </span>
+                    </div>
+                    {editing?.id === n.id
+                      ? <div className="note-edit">
+                        <textarea autoFocus rows={2} maxLength={MAX_NOTE_CHARS} value={editing.text} onChange={e => setEditing({ id: n.id, text: e.target.value })} aria-label={`Note ${n.n}`}
+                          onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveEdit(); } else if (e.key === 'Escape') setEditing(null); }} />
+                        <div className="actions"><button type="button" className="go" onClick={saveEdit} disabled={!editing.text.trim()}>Save</button><button type="button" className="quiet" onClick={() => setEditing(null)}>Cancel</button></div>
+                      </div>
+                      : <p className="note-text">{n.text}</p>}
+                    {n.done?.reply && <p className="note-reply"><span className="hint">{run ? `${ENGINE_LABEL[run.engine as ShotEngine] ?? run.engine} · ${when(run.at)}: ` : 'The run: '}</span>{n.done.reply}</p>}
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+          {!!unresolved.length && <label className="check" style={{ marginTop: 8 }}><input type="checkbox" checked={withNotes} onChange={e => setWithNotes(e.target.checked)} disabled={busy} /> The next run addresses the {unresolved.length} open note{unresolved.length === 1 ? '' : 's'}{picked.length ? '' : ', on the shots they are on'}</label>}
+        </div>
+
+        <div>
+          <div className="field-label">{built ? 'What should change' : 'Direction'}<span>Every shot's beats, timed narration, cues, look and animatic are sent for you{sending.length ? ', and the open notes' : ''}.</span></div>
+          <textarea value={direction} onChange={e => setDirection(e.target.value)} disabled={busy}
+            placeholder={built
+              ? 'e.g. Unify the lighting across chapters 2 and 3; make every memory cell the same glass material; let the camera travel from the lockers to the shelf instead of cutting.'
+              : 'Optional. e.g. One dark studio world with a station per idea; matte clay cells and cyan light as the only glow; cameras travel between stations at chapter changes and cut within them.'} />
+        </div>
+
+        <EnginePicker choice={choice} disabled={!!job} />
+
+        <div className="actions">
+          {busy
+            ? <button className="go stop" onClick={stop}>Stop</button>
+            : <button className="go" onClick={() => build()} disabled={!!job || !ready || !blender?.ready || !!renderHere} title={renderHere ? 'The whole video is rendering: wait for it or cancel it first' : undefined}>{built && !fresh ? 'Revise' : 'Build'} {works.length ? scope(works) : 'the whole video'} in Blender{sending.length ? ` · ${sending.length} note${sending.length === 1 ? '' : 's'}` : ''}</button>}
+          {(built || begun) && !busy && <label className="check"><input type="checkbox" checked={fresh} onChange={e => setFresh(e.target.checked)} disabled={!!job} /> Start over</label>}
+          {busy && <span className="hint">{ENGINE_LABEL[job.engine]} {job.model} · {scope(job.shots)} · {took(elapsed)}</span>}
+          {!busy && !job && engine === 'claude' && <span className="hint">Claude stops at {usd(sequenceBudget(count))} at most for this run.</span>}
+          {otherIndex >= 0 && <span className="hint">Building shot {pad2(otherIndex + 1)} · <button className="quiet" onClick={() => onSeek(otherIndex)}>Go to it</button></span>}
+          {job?.look && <span className="hint">Testing the look (Look, below)</span>}
+        </div>
+        {error && <p className="error">{error}</p>}
+        {stopped && (
+          <div className="gaps">
+            <div className="field-label">The last run stopped before it finished<span>{new Date(stopped.at).toLocaleString()}</span></div>
+            <p className="hint">{stopped.error} Its saved changes are in the sequence, which may be half-done. Continue it to finish {scope(stopped.shots)}: “{stopped.direction.length > 120 ? `${stopped.direction.slice(0, 120)}…` : stopped.direction || 'the storyboard'}”; anything you write above is added to it.</p>
+            <div className="actions" style={{ marginTop: 8 }}><button className="quiet" onClick={() => build(stopped.at)} disabled={!!job || !ready || !!renderHere}>Continue it</button></div>
+          </div>
+        )}
+
+        {busy && <RunLog run={run} />}
+        {!busy && lastHere && (lastHere.ok
+          ? <p className="said">{lastHere.summary || 'Finished.'} <span className="hint">{took(lastHere.seconds)}{lastHere.cost !== undefined ? ` · ${usd(lastHere.cost)}` : ''}{lastHere.written ? '' : ' · the sequence was not changed'}{lastHere.rendering ? ' · rendering a draft, shot by shot' : ''}</span></p>
+          : <p className="error">{lastHere.error}</p>)}
+
+        <div className="takes">
+          <div className="field-label">Render<span>Each shot's frames become its scene's take, played as soon as that shot is done</span></div>
+          <div className="actions">
+            {renderHere
+              ? <button className="go stop" onClick={cancelRender}>Cancel render</button>
+              : (['draft', 'final'] as const).map(q => (
+                <button key={q} className="quiet" onClick={() => startRender(q)} disabled={!status?.exists || !!render || busy} title={TAKE_PRESETS[q].note}>
+                  Render {TAKE_PRESETS[q].label.toLowerCase()} · {picked.length ? scope(picked) : 'every shot'}
+                </button>
+              ))}
+            {!renderHere && !render && <span className="hint">{renderFrames} frames. Draft: {TAKE_PRESETS.draft.note}. Final: {TAKE_PRESETS.final.note}.</span>}
+            {renderOther >= 0 && <span className="hint">Rendering shot {pad2(renderOther + 1)} · <button className="quiet" onClick={() => onSeek(renderOther)}>Go to it</button></span>}
+          </div>
+          {renderHere && progress && (
+            <div className="progress" role="status">
+              <div className="bar"><i style={{ width: `${progress.frame / progress.frames * 100}%` }} /></div>
+              <span className="hint">{TAKE_PRESETS[renderHere.quality].label} · shot {pad2(doc.scenes.findIndex(s => s.id === renderHere.scene) + 1)} ({progress.done + 1} of {progress.shots.length}){renderHere.phase === 'encoding' ? ' · encoding its preview' : ` · frame ${renderHere.frame} of ${renderHere.frames}`} · {progress.frame} of {progress.frames} frames over all · {clock(renderElapsed)}{eta !== null ? ` · about ${clock(eta)} left` : ''}</span>
+            </div>
+          )}
+          {lastRender && (lastRender.ok
+            ? <p className="hint">Rendered {lastRender.takes} shot{lastRender.takes === 1 ? '' : 's'} in {clock(lastRender.seconds)}.</p>
+            : <p className="error">{lastRender.error}</p>)}
+        </div>
+
+        {(status?.exists || !!versions.length) && (
+          <div className="versions">
+            <div className="field-label">Versions<span>Every run leaves one; go back to any of them</span></div>
+            <div className="actions working">
+              <span className="hint">
+                {current
+                  ? <>The working file is <b>{current.id}</b>{status?.live === 'open' ? ', open in your Blender' : ''}.</>
+                  : versions.length
+                    ? <>The working file has changed since {versions[0].id} (edits in Blender, or a run that is still going). It is kept as a version before the next run, render or restore.</>
+                    : <>No versions yet. The working file becomes v1 before the next run, render or restore.</>}
+              </span>
+              <button type="button" className="quiet" onClick={() => act('save', () => sequenceApi.saveVersion(doc.id))} disabled={!!working || busy || !!renderHere || !status?.exists} title="Keep the working file as a version now (your open Blender saves first)">Save version</button>
+            </div>
+            {!!shownVersions.length && (
+              <ol className="version-list">
+                {shownVersions.map(v => {
+                  const r = v.run !== undefined ? runs.find(x => x.at === v.run) : undefined, renders = rendersOf(v).length, isWorking = v.id === status?.working;
+                  return (
+                    <li key={v.id} className={isWorking ? 'on' : undefined}>
+                      <div className="version-head">
+                        <b className="mono">{v.id}</b>
+                        <span className="badge">{KIND[v.kind]}</span>
+                        <span className="version-label" title={v.label}>{v.label}</span>
+                        <span className="hint">{when(v.at)}{r ? ` · ${ENGINE_LABEL[r.engine as ShotEngine] ?? r.engine} ${r.model}` : ''} · {mb(v.bytes)}{renders ? ` · ${renders} shot render${renders === 1 ? '' : 's'}` : ''}{isWorking ? ' · working file' : ''}</span>
+                        <span className="row-actions">
+                          {!isWorking && <button type="button" className="quiet" onClick={() => restore(v)} disabled={!!working || busy || !!renderHere}>{working === `restore:${v.id}` ? 'Restoring…' : 'Restore'}</button>}
+                          <button type="button" className="quiet" onClick={() => forget(v)} disabled={!!working || busy || isWorking} title={isWorking ? 'The working file is this version' : undefined}>Delete</button>
+                        </span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+            {versions.length > FIRST && <button type="button" className="quiet" onClick={() => setAllVersions(a => !a)}>{allVersions ? 'Show fewer' : `Show all ${versions.length} versions`}</button>}
+          </div>
+        )}
+
+        {!!runs.length && (
+          <details className="runs">
+            <summary>Runs ({runs.length})</summary>
+            <ol>{runs.map(r => (
+              <li key={r.at}>
+                <div className="when">{new Date(r.at).toLocaleString()} · {ENGINE_LABEL[r.engine as ShotEngine] ?? r.engine} {r.model} · {scope(r.shots)}{r.notes?.length ? ` · notes ${r.notes.map(id => notes.find(n => n.id === id)?.n ?? '?').join(', ')}` : ''} · {took(r.seconds)}{r.cost !== undefined ? ` · ${usd(r.cost)}` : ''}{r.fresh ? ' · from scratch' : ''}</div>
+                {r.direction && <div>“{r.direction}”</div>}
+                {r.ok ? <div>{r.summary}</div> : <div className="run-error">{r.error}</div>}
+              </li>
+            ))}</ol>
+          </details>
+        )}
+      </div>
+    </section>
+  );
+}

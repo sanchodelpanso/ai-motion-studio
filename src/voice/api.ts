@@ -1,0 +1,85 @@
+// The storyboard page's side of /api/voice (speaking the voice-over with Kokoro in the dev server) and
+// /api/video (muxing the frames the page encodes with that voice-over into an MP4).
+
+export interface SpokenClip {
+  id: string;
+  title: string;
+  start: number;
+  slot?: number;
+  /** How long the audio runs. */
+  seconds: number;
+  speed: number;
+  voice: string;
+  /** What was spoken, after numbers were written out: a clip whose text changes needs speaking again. */
+  text: string;
+  file: string;
+}
+
+export interface VoiceManifest {
+  script: string;
+  model: string;
+  /** The whole voice-over, every clip at its start time. */
+  track?: string;
+  /** When the track was last built (epoch ms). */
+  built?: number;
+  clips: SpokenClip[];
+}
+
+export interface VoiceJob { id: string; board: string; started: number; total: number; done: SpokenClip[] }
+export interface VoiceDone { id: string; board: string; finished: number; error?: string }
+
+export interface VoiceStatus {
+  ready: boolean;
+  problems: { message: string; fix?: string }[];
+  /** English voices in the downloaded pack. */
+  voices: string[];
+  job: VoiceJob | null;
+  last: VoiceDone | null;
+  /** The board's voice-over as it is on disk. */
+  manifest: VoiceManifest | null;
+}
+
+export interface VideoRequest {
+  board: string;
+  width: number;
+  height: number;
+  fps: number;
+  /** Seconds of the storyboard the video covers. */
+  from: number;
+  to: number;
+  /** Mix in the voice-over at this volume (0–2); none for a silent video. */
+  volume?: number;
+  /** Add the voice-over's text as a subtitle track and an .srt file. */
+  subtitles: boolean;
+  /** What the file is called, before the date is added. */
+  label: string;
+}
+
+export interface VideoFile { name: string; url: string; bytes: number; created: number; subtitles?: string }
+
+async function json<T>(res: Response): Promise<T> {
+  if (!res.ok) throw new Error((await res.json().catch(() => ({})) as { error?: string }).error ?? `${res.status} ${res.statusText}`);
+  return res.json() as Promise<T>;
+}
+const send = (body: unknown) => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+/** Where a voice-over file is served, with the build time so a new take is never a cached old one. */
+export const voiceUrl = (board: string, file: string, built?: number) => `/api/voice/${encodeURIComponent(board)}/${encodeURIComponent(file)}${built ? `?v=${built}` : ''}`;
+
+export const voiceApi = {
+  status: (board: string) => fetch(`/api/voice/status?board=${encodeURIComponent(board)}`).then(r => json<VoiceStatus>(r)),
+  /** Speak the board's saved script: every clip, or only these. */
+  generate: (board: string, only?: string[]) => fetch('/api/voice/generate', send({ board, ...(only && { only }) })).then(r => json<VoiceJob>(r)),
+  cancel: () => fetch('/api/voice/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+};
+
+export const videoApi = {
+  start: (request: VideoRequest) => fetch('/api/video/start', send(request)).then(r => json<{ id: string }>(r)),
+  /** Append encoded H.264 (Annex B) to the session, in order. */
+  chunk: (id: string, bytes: Uint8Array<ArrayBuffer>) => fetch(`/api/video/${id}/chunk`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: bytes }).then(r => json<{ bytes: number }>(r)),
+  finish: (id: string) => fetch(`/api/video/${id}/finish`, { method: 'POST' }).then(r => json<VideoFile>(r)),
+  cancel: (id: string) => fetch(`/api/video/${id}/cancel`, { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  list: (board: string) => fetch(`/api/video/files?board=${encodeURIComponent(board)}`).then(r => json<VideoFile[]>(r)),
+  /** Delete an exported video and its subtitles. */
+  remove: (name: string) => fetch(`/api/video/file/${encodeURIComponent(name)}`, { method: 'DELETE' }).then(r => json<{ ok: boolean }>(r)),
+};

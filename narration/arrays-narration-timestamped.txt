@@ -1,0 +1,193 @@
+ARRAYS: EPISODE 1 · NARRATION SCRIPT
+Runtime 8:00 · 20 scenes · target pace about 140 words per minute
+Timestamps are where each line should start in the edit. [PAUSE 3s] marks a silent hold for a hero shot.
+Numbers in the script are written as digits; the TTS file spells out the addresses so they are read correctly.
+
+================================================================
+SCENE 01 · COLD OPEN   00:00.0 – 00:16.0  (16 s, 40 words, ~150 wpm)
+
+  00:00.0  Every photo on your phone is made of tiny dots of color.
+  00:04.8  Zoom in far enough, and each dot is just a number.
+  00:09.2  Millions of numbers, in perfect order.
+  00:11.6  So how does a computer keep all of them in line?
+
+================================================================
+SCENE 02 · THE BOOKSHELF   00:16.0 – 00:34.0  (18 s, 41 words, ~137 wpm)
+
+  00:16.0  Picture a bookshelf with identical slots, each exactly the same width.
+  00:20.8  Every slot has a number underneath: 0, 1, 2, 3, and so on.
+  00:26.5  We put one item in each slot.
+  00:29.6  Now we're not just storing items.
+  00:32.2  We're storing their order.
+
+================================================================
+SCENE 03 · DIRECT ACCESS   00:34.0 – 00:56.0  (22 s, 60 words, ~164 wpm  ← TIGHT)
+
+  00:34.0  Say you want the item in slot 4.
+  00:36.9  You don't check the first four items to get there.
+  00:40.6  Because every slot is the same width, you know exactly how far along the shelf it sits: four slot-widths from the start.
+  00:48.7  You reach straight for it.
+  00:50.5  That's an array: items stored in order, in numbered positions, that you can reach directly.
+
+================================================================
+SCENE 04 · INSIDE MEMORY   00:56.0 – 01:24.0  (28 s, 74 words, ~159 wpm)
+
+  00:56.0  Inside a computer, an array works just like that shelf.
+  00:59.8  Its items sit side by side in memory, in one continuous block, and every slot takes up the same amount of space.
+  01:08.1  If the array starts at address 1000, and each slot is 4 units wide, then slot 4 lives at 1000, plus 4 times 4.
+  01:17.2  Address 1016.
+  01:17.9  One tiny calculation, and the computer is there, whether it's the fifth item or the five-millionth.
+
+================================================================
+SCENE 05 · WHY WE COUNT FROM ZERO   01:24.0 – 01:36.0  (12 s, 26 words, ~130 wpm)
+
+  01:24.0  And this is why counting starts at zero.
+  01:27.7  The slot number really means "how many slots from the start."
+  01:32.8  The first item is zero slots away.
+
+================================================================
+SCENE 06 · ONE TRIP, MANY ITEMS   01:36.0 – 02:10.0  (34 s, 69 words, ~122 wpm)
+
+  01:36.0  There's a second reason arrays are fast, and it's easy to miss.
+  01:41.9  When the computer fetches an item from memory, it doesn't bring back just that one.
+  01:49.3  It grabs a whole armful of neighbors at once, like pulling several books off a shelf together.
+  01:57.7  Because array items sit right next to each other, the next few are already in hand.
+  02:05.6  So reading them in order is quick and smooth.
+
+================================================================
+SCENE 07 · ZOOM OUT   02:10.0 – 02:26.0  (16 s, 22 words, ~102 wpm)
+
+  02:10.0  That neat little block is just one strip in an enormous landscape of memory, packed with everything else your computer is doing.
+  02:23.0  [PAUSE 3s: hold on the hero shot, no voice]
+
+================================================================
+SCENE 08 · FIXED SIZE   02:26.0 – 02:44.0  (18 s, 46 words, ~153 wpm)
+
+  02:26.0  And that's where the trouble starts.
+  02:28.3  Our shelf holds six items.
+  02:30.3  A seventh arrives.
+  02:31.5  Can we just add a slot at the end?
+  02:35.0  No.
+  02:35.4  The space right next to our shelf is already taken.
+  02:39.3  Something else lives there, and the shelf can't stretch into its neighbor.
+
+================================================================
+SCENE 09 · REACHING PAST THE END   02:44.0 – 03:10.0  (26 s, 60 words, ~138 wpm)
+
+  02:44.0  Here's something the shelf can't protect you from.
+  02:47.5  Our array has six slots, numbered 0 to 5.
+  02:51.4  Ask for slot 6, and the formula still works out an address: 1000 plus 6 times 4, 1024.
+  02:59.2  That's past the end of the shelf, in the neighbor's space.
+  03:03.9  Some languages stop you with an error.
+  03:07.0  Others quietly hand you whatever is there.
+
+================================================================
+SCENE 10 · MOVING TO A BIGGER SHELF   03:10.0 – 03:30.0  (20 s, 35 words, ~105 wpm)
+
+  03:10.0  So when the shelf is full, the computer does what you would do.
+  03:17.4  It finds a longer shelf somewhere with room to spare, moves every item over, one by one, and carries on from there.
+
+================================================================
+SCENE 11 · INSERT IN THE MIDDLE   03:30.0 – 03:54.0  (24 s, 63 words, ~158 wpm)
+
+  03:30.0  Our new shelf holds 12, 5, 9, 3, 7, 1, with space to spare at the end.
+  03:36.5  Now we want to put 25 right after 5.
+  03:39.9  There's no gap there.
+  03:41.4  So, just like squeezing a book onto a packed shelf, we slide everything after 5 one slot to the right.
+  03:49.0  1 moves, then 7, then 3, then 9.
+  03:52.1  Only then does 25 fit.
+
+================================================================
+SCENE 12 · AT SCALE   03:54.0 – 04:14.0  (20 s, 42 words, ~148 wpm)
+
+  03:54.0  With six items, that's four moves.
+  03:56.4  No big deal.
+  03:57.6  But imagine a million items, and we insert at the very front.
+  04:02.5  Every single one has to move.
+  04:04.9  [PAUSE 3s: hold on the hero shot, no voice]
+  04:07.9  Reading any item?
+  04:09.1  Still one instant jump.
+  04:10.8  Reshaping the array?
+  04:12.0  That's where the cost lives.
+
+================================================================
+SCENE 13 · ROOM TO GROW   04:14.0 – 04:52.0  (38 s, 86 words, ~136 wpm)
+
+  04:14.0  So if moving is this expensive, how do lists in languages like Python grow all the time?
+  04:21.5  They plan ahead.
+  04:22.8  When the shelf fills up, they don't grab a shelf just one slot bigger.
+  04:29.0  They grab one twice as big.
+  04:31.7  So an array tracks two numbers: how many items it holds, and how much room it has.
+  04:39.2  Most of the time, adding an item just fills a spare slot.
+  04:44.5  The big move happens only now and then, and each time, the next one is further away.
+
+================================================================
+SCENE 14 · REMOVE FROM THE BEGINNING   04:52.0 – 05:14.0  (22 s, 51 words, ~139 wpm)
+
+  04:52.0  Removing has the same problem.
+  04:54.2  Take out the first item, and you have a choice.
+  04:58.5  Slide everything left to close the gap, which means a lot of moving.
+  05:04.1  Or leave the slot empty and remember it's unused.
+  05:08.0  No moving, but now your shelf has holes you have to keep track of.
+
+================================================================
+SCENE 15 · FINDING BY VALUE   05:14.0 – 05:58.0  (44 s, 88 words, ~120 wpm)
+
+  05:14.0  Arrays have one more blind spot.
+  05:17.0  Reaching a position is instant.
+  05:19.5  But what if you don't know the position?
+  05:23.5  Where is the number 9?
+  05:26.0  The shelf has no idea.
+  05:28.5  The only way to find out is to check the slots one by one, from the start.
+  05:37.0  In a short list, that's fine.
+  05:40.0  In a million items, you might check every single one.
+  05:45.0  Arrays are brilliant when you know where something is, and slow when you only know what it is.
+  05:54.0  That's exactly the problem hash tables will solve.
+
+================================================================
+SCENE 16 · NAMES AND REFERENCES   05:58.0 – 06:28.0  (30 s, 86 words, ~172 wpm  ← TIGHT)
+
+  05:58.0  So far, our shelf has held small numbers.
+  06:00.8  But what about names?
+  06:02.2  "Leo" is short.
+  06:03.2  "Maximilian" is long.
+  06:04.3  And remember, the shortcut only works if every slot is the same size.
+  06:08.8  So instead of squeezing whole names onto the shelf, each slot holds a small, identical ticket that says where the name is really kept.
+  06:17.2  It's like a valet ticket: you carry a tiny card, and the car is parked somewhere else.
+  06:23.1  The shelf stays neat and fast, no matter how big the real data gets.
+
+================================================================
+SCENE 17 · GRIDS   06:28.0 – 07:08.0  (40 s, 66 words, ~99 wpm)
+
+  06:28.0  Remember that photo from the start?
+  06:31.6  It's a grid: rows and columns.
+  06:35.3  But memory is just one long line.
+  06:39.5  So the computer lays the rows end to end, one after another, in a single array.
+  06:49.2  To find the pixel in row 2, column 3, it skips two full rows of six, then three more slots.
+  07:01.3  Row times width, plus column.
+  07:04.4  The same shortcut, one step bigger.
+
+================================================================
+SCENE 18 · THE TRADE-OFF   07:08.0 – 07:26.0  (18 s, 33 words, ~110 wpm)
+
+  07:08.0  So here's the deal with arrays.
+  07:11.3  They're ordered, predictable, and incredibly fast to read.
+  07:15.6  But growing them, inserting in the middle, removing from the front, or searching by value all take extra work.
+
+================================================================
+SCENE 19 · ARRAYS ARE EVERYWHERE   07:26.0 – 07:46.0  (20 s, 38 words, ~114 wpm)
+
+  07:26.0  And arrays are everywhere.
+  07:28.1  A video is a sequence of frames.
+  07:31.8  Step counts, temperature readings, a price history: all numbers in order.
+  07:37.6  Whenever data naturally falls into line, an array is usually the first tool we reach for.
+
+================================================================
+SCENE 20 · WHAT'S NEXT   07:46.0 – 08:00.0  (14 s, 33 words, ~141 wpm)
+
+  07:46.0  But what if things need to be added and removed all the time?
+  07:51.5  Then we need a structure that lets data live in separate places and still stay connected.
+  07:58.3  That's next: linked lists.
+
+================================================================
+Total: 1059 words across 8:00.

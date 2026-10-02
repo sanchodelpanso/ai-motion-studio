@@ -1,4 +1,4 @@
-import { ASPECTS, CAMERA_PROPS, HEX_COLOR, ID_PATTERN, LIGHTING_PRESETS, PRIMITIVES, STAGE_LIMITS, STEP_COMMON, VERBS, propsFor, type PropSpec, type SceneDoc, type SceneObject, type StageDef, type Step } from '../engine/index.ts';
+import { ASPECTS, CAMERA_PROPS, HEX_COLOR, ID_PATTERN, IMAGE_SRC, LIGHTING_PRESETS, PRIMITIVES, STAGE_LIMITS, STEP_COMMON, VERBS, propsFor, type PropSpec, type SceneDoc, type SceneObject, type StageDef, type Step } from '../engine/index.ts';
 import { lightingIds } from './lights.ts';
 import { SHAPES } from './prompt.ts';
 
@@ -131,7 +131,8 @@ export function normalizeScene(raw: unknown, { together = true }: { together?: b
     for (const [k, v] of Object.entries(o)) {
       if (k === 'id' || k === 'type' || k === 'parent' || v === null || v === undefined) continue;
       const spec = specs[k];
-      if (!spec) { fix(`removed unsupported "${k}" from ${type}s`); continue; }
+      // Models ask for "wood" or "metal" as a texture; only a picture file in scenes/ is one.
+      if (!spec || (spec.kind === 'image' && !IMAGE_SRC.test(String(v)))) { fix(`removed unsupported "${k}" from ${type}s`); continue; }
       const c = coerce(spec, k, v);
       if (c.ok) out[k] = c.value; else fix(`dropped ${unique}.${k}: could not read ${JSON.stringify(v)?.slice(0, 30)}`);
     }

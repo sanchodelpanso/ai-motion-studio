@@ -93,7 +93,7 @@ const DISPLAY_SPACE_EDGES = /* glsl */ `
     diffuseColor.a = ink < 0.18 ? 1.0 - pow(1.0 - diffuseColor.a, 2.2) : pow(diffuseColor.a, 2.2);
   }
   #include <opaque_fragment>`;
-const displaySpaceEdges = (shader: { fragmentShader: string }) => {
+export const displaySpaceEdges = (shader: { fragmentShader: string }) => {
   shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', DISPLAY_SPACE_EDGES);
 };
 

@@ -1,5 +1,5 @@
-import { CAMERA_PROPS, EASES, STAGE_DEFAULTS, VERBS, propsFor, type EaseName, type Interp, type PropKind, type PropSpec } from './registry.ts';
-import { EASING, HEX, clamp, isFaces, isPoints, isVec, lerp, mixHex, round } from './math.ts';
+import { CAMERA_PROPS, EASES, IMAGE_SRC, STAGE_DEFAULTS, VERBS, propsFor, type EaseName, type Interp, type PropKind, type PropSpec } from './registry.ts';
+import { EASING, HEX, clamp, isCell, isFaces, isPoints, isVec, lerp, mixHex, round } from './math.ts';
 import type { Anchor, CameraDef, CaptionState, FrameState, Props, SceneDoc, StageDef, Step, Vec3 } from './types.ts';
 
 export const CAMERA_ID = 'camera';
@@ -85,6 +85,8 @@ export function normalizeValue(spec: PropSpec, value: unknown): unknown {
   if (spec.kind === 'paths2') return Array.isArray(value) && value.every(path => isPoints(path, 2)) ? structuredClone(value) : structuredClone(spec.default);
   if (spec.kind === 'faces') return isFaces(value) ? structuredClone(value) : structuredClone(spec.default);
   if (spec.kind === 'ids') return Array.isArray(value) ? value.filter(id => typeof id === 'string') : structuredClone(spec.default);
+  if (spec.kind === 'image') return typeof value === 'string' && (value === '' || IMAGE_SRC.test(value)) ? value : spec.default;
+  if (spec.kind === 'cells') return Array.isArray(value) ? value.filter(isCell).map(([r, c]) => [r, c]) : structuredClone(spec.default);
   return structuredClone(value); // anchor
 }
 

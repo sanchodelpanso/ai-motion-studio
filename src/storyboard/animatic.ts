@@ -1,0 +1,534 @@
+// The 2D animatic a model writes for a storyboard: motion graphics drawn with the Canvas 2D API, the way the
+// arrays motion board was drawn by hand. A small motion kit (easing, kinetic type, boxes, arrows, a 2D camera,
+// transitions) is fixed here; the model writes the video's style on top of it (palette P, background(c, s) and
+// helpers for what recurs), then each scene as draw(c, s, d). The page compiles them with the kit
+// (sketches/index.ts) and the dev server checks them in a sandbox before they are saved (tools/animatic-check.ts).
+import { beatsOf, durationOf, pad2, timecode, type LookFamily, type LookSpec, type StoryboardDoc, type StoryScene } from './types.ts';
+
+export type Transition = 'cut' | 'fade' | 'punch' | 'whip' | 'iris' | 'wipe';
+
+/** The colours every style's palette has, which the kit draws with. */
+export const PALETTE_KEYS = ['bg', 'bg2', 'ink', 'ind', 'muted', 'dim', 'shadow', 'deep', 'accent', 'warn'] as const;
+
+/** The transition a scene opens on, read from its camera notes. */
+export function transitionOf(scene: StoryScene): Transition {
+  // "No black, no title card" is not a fade.
+  const t = scene.camera.transition.toLowerCase().replace(/\b(no|not|without|never)\s+[a-z-]+/g, '');
+  if (/iris|circle/.test(t)) return 'iris';
+  if (/wipe/.test(t)) return 'wipe';
+  if (/whip|swish|swipe/.test(t)) return 'whip';
+  if (/punch|zoom|smash|push/.test(t)) return 'punch';
+  if (/fade|dissolve|black/.test(t)) return 'fade';
+  return 'cut';
+}
+
+/**
+ * The motion kit, as JavaScript every animatic is compiled with. No backticks in it: it is a template string.
+ * It draws with the style's palette P and calls the style's background(c, s).
+ */
+export const ANIMATIC_KIT = `const W = 1600, H = 900;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (s, a, b) => b > a ? clamp((s - a) / (b - a)) : s >= a ? 1 : 0;
+const lerp = (a, b, p) => a + (b - a) * p;
+const ein = p => p * p * p;
+const eout = p => 1 - Math.pow(1 - p, 3);
+const eio = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const expo = p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+const bout = p => { const k = 1.70158; return 1 + (k + 1) * Math.pow(p - 1, 3) + k * Math.pow(p - 1, 2); };
+const elastic = p => p <= 0 ? 0 : p >= 1 ? 1 : Math.pow(2, -10 * p) * Math.sin((p * 10 - .75) * 2 * Math.PI / 3) + 1;
+const pop = (s, t, d = .35) => s < t ? 0 : bout(seg(s, t, t + d));
+const fade = (s, t, d = .3) => 1 - seg(s, t, t + d);
+const land = (s, t, k = .2) => s < t ? 0 : k * Math.exp(-(s - t) * 9) * Math.cos((s - t) * 24);
+const shake = (s, t, amp = 14, d = .3) => s < t || s > t + d ? 0 : amp * (1 - (s - t) / d) * Math.sin((s - t) * 70);
+const count = (s, t0, t1, from, to) => Math.round(lerp(from, to, eio(seg(s, t0, t1))));
+function hash(a, b = 0) { let n = Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263); n = Math.imul(n ^ (n >>> 13), 1274126177); n ^= n >>> 16; return (n >>> 0) / 4294967296; }
+const __L0 = {};
+function __look() { try { return typeof LOOK === 'undefined' || !LOOK ? __L0 : LOOK; } catch (e) { return __L0; } }
+function __shadow(dy) { const o = __look().shadow; return o === false || o === 0 ? null : Array.isArray(o) ? o : [0, dy]; }
+function __ink(c) { const l = __look().line; if (!l) return; c.strokeStyle = l.col || P.ink; c.lineWidth = l.lw || 4; c.lineJoin = 'round'; c.stroke(); }
+const FD = (size, weight) => (weight ?? __look().weight ?? 800) + ' ' + size + 'px ' + (__look().font || '"Archivo Variable", Archivo, "Arial Black", sans-serif');
+const FM = (size, weight = 600) => weight + ' ' + size + 'px ' + (__look().mono || '"JetBrains Mono", Menlo, monospace');
+function rr(c, x, y, w, h, r) {
+  r = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2));
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+function qpt(x0, y0, x1, y1, h, p) { const mx = (x0 + x1) / 2, my = Math.min(y0, y1) - h; return [(1 - p) * (1 - p) * x0 + 2 * (1 - p) * p * mx + p * p * x1, (1 - p) * (1 - p) * y0 + 2 * (1 - p) * p * my + p * p * y1]; }
+function flash(c, a, col = '#fff') { if (a <= 0) return; c.save(); c.globalAlpha = Math.min(1, a); c.fillStyle = col; c.fillRect(0, 0, W, H); c.restore(); }
+function box(c, x, y, w, h, o = {}) {
+  const { fill = P.ink, label = null, txt = P.ind, fs = null, font = FD, sc = 1, sx = 1, sq = 0, rot = 0, a = 1, r = __look().r ?? 16, shadow = true, outline = null, lw = 5, dash = false } = o;
+  if (a <= 0 || sc <= 0) return;
+  c.save(); c.globalAlpha *= Math.min(1, a); c.translate(x, y); c.rotate(rot); c.scale(sc * sx * (1 + sq), sc * (1 - sq));
+  const R = Math.max(0, Math.min(r, w / 2, h / 2));
+  if (dash) { c.setLineDash([12, 10]); c.strokeStyle = P.muted; c.lineWidth = 4; rr(c, -w / 2, -h / 2, w, h, R); c.stroke(); c.restore(); return; }
+  const so = shadow && __shadow(Math.min(8, h * .07));
+  if (so) { c.fillStyle = P.shadow; rr(c, -w / 2 + so[0], -h / 2 + so[1], w, h, R); c.fill(); }
+  c.fillStyle = fill; rr(c, -w / 2, -h / 2, w, h, R); c.fill(); __ink(c);
+  if (outline) { c.strokeStyle = outline; c.lineWidth = lw; rr(c, -w / 2 - lw - 2, -h / 2 - lw - 2, w + 2 * lw + 4, h + 2 * lw + 4, R + lw); c.stroke(); }
+  if (label != null && w > 10) { c.fillStyle = txt; c.font = font(fs || Math.min(w * .46, h * .5, 62)); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(label), 0, h * .03); }
+  c.restore();
+}
+function dot(c, x, y, r, o = {}) {
+  const { fill = P.ink, a = 1, shadow = true, outline = null, lw = 4 } = o;
+  if (a <= 0 || !(r > 0)) return;
+  c.save(); c.globalAlpha *= Math.min(1, a);
+  const so = shadow && __shadow(Math.min(8, r * .12));
+  if (so) { c.fillStyle = P.shadow; c.beginPath(); c.arc(x + so[0], y + so[1], r, 0, Math.PI * 2); c.fill(); }
+  c.fillStyle = fill; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); __ink(c);
+  if (outline) { c.strokeStyle = outline; c.lineWidth = lw; c.beginPath(); c.arc(x, y, r + lw + 2, 0, Math.PI * 2); c.stroke(); }
+  c.restore();
+}
+function kin(c, text, x, y, s, t0, o = {}) {
+  const { size = 64, col = P.ink, align = 'center', hl = [], hlCol = P.accent, out = Infinity, stagger = .07, plate = false } = o;
+  if (s < t0 || s > out + .25) return;
+  const words = String(text).split(' ');
+  c.save(); c.font = FD(size); c.textBaseline = 'middle'; c.textAlign = 'center';
+  const ga = c.globalAlpha, sp = size * .3, ws = words.map(w => c.measureText(w).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+  let xx = align === 'center' ? x - tot / 2 : align === 'right' ? x - tot : x;
+  const oa = 1 - seg(s, out, out + .25);
+  if (plate) { c.globalAlpha = ga * seg(s, t0, t0 + .2) * oa * .9; c.fillStyle = P.deep; rr(c, xx - 28, y - size * .78, tot + 56, size * 1.56, Math.min(18, __look().r ?? 18)); c.fill(); }
+  words.forEach((w, k) => {
+    const ts = t0 + k * stagger, p = seg(s, ts, ts + .3);
+    if (p > 0) {
+      const k2 = bout(p) * (.6 + .4 * oa);
+      c.save(); c.translate(xx + ws[k] / 2, y + (1 - Math.min(1, p * 1.4)) * 20); c.scale(k2, k2); c.globalAlpha = ga * Math.min(1, p * 3) * oa;
+      if (hl.includes(k)) { c.fillStyle = hlCol; rr(c, -ws[k] / 2 - 12, -size * .6, ws[k] + 24, size * 1.14, Math.min(12, __look().r ?? 12)); c.fill(); c.fillStyle = P.ind; } else c.fillStyle = col;
+      c.fillText(w, 0, size * .04); c.restore();
+    }
+    xx += ws[k] + sp;
+  });
+  c.restore();
+}
+function typeOn(c, text, x, y, s, t0, o = {}) {
+  const { size = 34, col = P.ink, cps = 28, mono = true, align = 'left', caret = true, weight } = o;
+  if (s < t0) return;
+  text = String(text);
+  const n = Math.min(text.length, Math.floor((s - t0) * cps)), shown = text.slice(0, n);
+  c.save(); c.font = (mono ? FM : FD)(size, weight); c.fillStyle = col; c.textAlign = align; c.textBaseline = 'middle';
+  c.fillText(shown, x, y);
+  if (caret && (n < text.length || Math.floor(s * 2) % 2 === 0)) {
+    const w = c.measureText(shown).width, at = align === 'left' ? x + w + 4 : align === 'right' ? x + 4 : x + w / 2 + 4;
+    c.fillRect(at, y - size * .5, size * .08 + 2, size);
+  }
+  c.restore();
+}
+function pill(c, text, x, y, sc, o = {}) {
+  if (!(sc > 0)) return;
+  const { fill = P.ink, txt = P.ind, size = 30, rot = 0, font = FM, align = 'center', a = 1 } = o;
+  text = String(text);
+  c.save(); c.globalAlpha *= Math.min(1, a); c.font = font(size);
+  const w = c.measureText(text).width + size * 1.3, h = size * 1.8, x0 = align === 'right' ? -w : align === 'left' ? 0 : -w / 2, R = Math.min(h / 2, __look().r ?? h), so = __shadow(6);
+  c.translate(x, y); c.rotate(rot); c.scale(sc, sc);
+  if (so) { c.fillStyle = P.shadow; rr(c, x0 + so[0], -h / 2 + so[1], w, h, R); c.fill(); }
+  c.fillStyle = fill; rr(c, x0, -h / 2, w, h, R); c.fill(); __ink(c);
+  c.fillStyle = txt; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, x0 + w / 2, 2);
+  c.restore();
+}
+function arrow(c, x0, y0, x1, y1, p, o = {}) {
+  const { col = P.accent, lw = 6, head = true, dash = null, bend = 0 } = o;
+  if (!(p > 0)) return;
+  p = Math.min(1, p);
+  const mx = (x0 + x1) / 2 - (y1 - y0) * bend, my = (y0 + y1) / 2 + (x1 - x0) * bend;
+  const at = t => [(1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * x1, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y1];
+  c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.lineJoin = 'round';
+  if (dash) c.setLineDash(dash);
+  c.beginPath(); c.moveTo(x0, y0);
+  for (let i = 1; i <= 24; i++) { const q = at(p * i / 24); c.lineTo(q[0], q[1]); }
+  c.stroke(); c.setLineDash([]);
+  if (head) {
+    const q = at(p), b = at(Math.max(0, p - .02)), an = Math.atan2(q[1] - b[1], q[0] - b[0]), L = lw * 3.2;
+    c.beginPath(); c.moveTo(q[0] + Math.cos(an) * lw, q[1] + Math.sin(an) * lw); c.lineTo(q[0] - L * Math.cos(an - .5), q[1] - L * Math.sin(an - .5)); c.lineTo(q[0] - L * Math.cos(an + .5), q[1] - L * Math.sin(an + .5)); c.closePath(); c.fill();
+  }
+  c.restore();
+}
+function trace(c, x, y, w, h, r, p, col = P.accent, lw = 5) { if (!(p > 0)) return; const L = 2 * (Math.abs(w) + Math.abs(h)); c.save(); c.strokeStyle = col; c.lineWidth = lw; c.setLineDash([L * Math.min(1, p), L]); rr(c, x, y, w, h, r); c.stroke(); c.restore(); }
+function ring(c, x, y, r, p, o = {}) {
+  const { col = P.accent, lw = 8, from = -Math.PI / 2, track = null } = o;
+  if (!(r > 0)) return;
+  c.save(); c.lineCap = 'round'; c.lineWidth = lw;
+  if (track) { c.strokeStyle = track; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke(); }
+  if (p > 0) { c.strokeStyle = col; c.beginPath(); c.arc(x, y, r, from, from + Math.PI * 2 * Math.min(1, p)); c.stroke(); }
+  c.restore();
+}
+function tick(c, x, y, sc, col = P.accent) {
+  if (!(sc > 0)) return;
+  const so = __shadow(6);
+  c.save(); c.translate(x, y); c.scale(sc, sc); c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = 18;
+  for (const [dx, dy, k] of so ? [[so[0], so[1], P.shadow], [0, 0, col]] : [[0, 0, col]]) { c.strokeStyle = k; c.beginPath(); c.moveTo(-34 + dx, dy); c.lineTo(-10 + dx, 26 + dy); c.lineTo(36 + dx, -28 + dy); c.stroke(); }
+  c.restore();
+}
+function cross(c, x, y, sc, col = P.warn) {
+  if (!(sc > 0)) return;
+  const so = __shadow(6);
+  c.save(); c.translate(x, y); c.rotate(-.12); c.scale(sc, sc); c.lineCap = 'round'; c.lineWidth = 22;
+  for (const [dx, dy, k] of so ? [[so[0], so[1], P.shadow], [0, 0, col]] : [[0, 0, col]]) { c.strokeStyle = k; c.beginPath(); c.moveTo(-40 + dx, -40 + dy); c.lineTo(40 + dx, 40 + dy); c.moveTo(40 + dx, -40 + dy); c.lineTo(-40 + dx, 40 + dy); c.stroke(); }
+  c.restore();
+}
+function burst(c, x, y, s, t0, o = {}) {
+  const { col = P.ink, n = 10, r = 70 } = o, p = seg(s, t0, t0 + .4);
+  if (p <= 0 || p >= 1) return;
+  c.save(); c.strokeStyle = col; c.lineCap = 'round'; c.lineWidth = 7 * (1 - p) + 1;
+  for (let k = 0; k < n; k++) { const an = k / n * Math.PI * 2 + .3, r0 = r * (.55 + eout(p) * .9), r1 = r0 + 34 * (1 - p); c.beginPath(); c.moveTo(x + Math.cos(an) * r0, y + Math.sin(an) * r0); c.lineTo(x + Math.cos(an) * r1, y + Math.sin(an) * r1); c.stroke(); }
+  c.restore();
+}
+function streaks(c, x, y, dir, a, o = {}) {
+  const { len = 180, col = P.ink } = o;
+  if (!(a > 0)) return;
+  c.save(); c.globalAlpha *= Math.min(1, a) * .6; c.strokeStyle = col; c.lineCap = 'round'; c.lineWidth = 5;
+  [-22, 0, 22].forEach((off, k) => { const l = len * (k === 1 ? 1 : .65); c.beginPath(); c.moveTo(x - dir * 20, y + off); c.lineTo(x - dir * (20 + l), y + off); c.stroke(); });
+  c.restore();
+}
+function camera(c, s, keys) {
+  if (!keys || !keys.length) return;
+  let x = keys[0][1], y = keys[0][2], z = keys[0][3] ?? 1;
+  for (let i = 1; i < keys.length; i++) {
+    const a = keys[i - 1], b = keys[i];
+    if (s <= a[0]) break;
+    const p = eio(seg(s, a[0], b[0]));
+    x = lerp(a[1], b[1], p); y = lerp(a[2], b[2], p); z = lerp(a[3] ?? 1, b[3] ?? 1, p);
+  }
+  c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-x, -y);
+}
+function dots(c, s, o = {}) {
+  const { col = P.dim, gap = 50, size = 4, drift = 10 } = o, off = (s * drift) % gap;
+  c.fillStyle = col;
+  for (let x = -gap + off; x < W + gap; x += gap) for (let y = -gap + off * .6; y < H + gap; y += gap) c.fillRect(x - size / 2, y - size / 2, size, size);
+}
+function vignette(c, k = .5) {
+  const g = c.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, W * .75);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,' + clamp(k) + ')');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+}
+const __tex = new Map();
+function __tile(kind, col, size, gap, density, lw) {
+  const T = kind === 'grain' ? 256 : Math.max(3, Math.round(gap)), cv = new OffscreenCanvas(T, T), x = cv.getContext('2d');
+  x.fillStyle = col; x.strokeStyle = col;
+  if (kind === 'grain') {
+    const n = Math.round(T * T * clamp(density) / Math.max(1, size * size));
+    for (let i = 0; i < n; i++) { x.globalAlpha = .35 + .65 * hash(i, 31); x.fillRect(Math.floor(hash(i, 1) * T), Math.floor(hash(i, 2) * T), size, size); }
+  } else if (kind === 'halftone') {
+    const r = T * Math.sqrt(clamp(density) / (2 * Math.PI));
+    for (const [cx, cy] of [[T / 2, T / 2], [0, 0], [T, 0], [0, T], [T, T]]) { x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill(); }
+  } else {
+    x.lineWidth = lw; x.lineCap = 'square';
+    for (const k of [-1, 0, 1]) { x.beginPath(); x.moveTo(k * T, T); x.lineTo(k * T + T, 0); x.stroke(); }
+  }
+  return x.createPattern(cv, 'repeat');
+}
+function texture(kind, o = {}) {
+  const { col = P.ink, size = 2, gap = 10, density = .35, lw = 2, angle = 0 } = o;
+  const key = [kind, col, size, gap, density, lw, angle].join('|');
+  if (!__tex.has(key)) {
+    let made = null;
+    // Patterns need a canvas to draw the tile on; where there is none (the code check), fills are clear.
+    if (typeof OffscreenCanvas === 'function') {
+      try { made = __tile(kind, col, size, gap, density, lw); if (made && angle && typeof DOMMatrix === 'function') made.setTransform(new DOMMatrix().rotateSelf(angle)); } catch (e) { made = null; }
+    }
+    if (__tex.size > 64) __tex.clear();
+    __tex.set(key, made || 'rgba(0,0,0,0)');
+  }
+  return __tex.get(key);
+}
+function grain(c, s, o = {}) {
+  const { amount = .12, col = P.ink, size = 2, density = .35, boil = 12, mode = 'multiply' } = o;
+  if (!(amount > 0)) return;
+  const k = Math.floor(s * boil), dx = Math.floor(hash(k, 3) * 256), dy = Math.floor(hash(k, 4) * 256);
+  c.save(); c.globalAlpha *= Math.min(1, amount); c.globalCompositeOperation = mode; c.fillStyle = texture('grain', { col, size, density });
+  c.translate(-dx, -dy); c.fillRect(dx, dy, W, H); c.restore();
+}
+function __frame(c, s, d, tr, draw) {
+  const p = seg(s, 0, .32);
+  c.fillStyle = P.deep; c.fillRect(0, 0, W, H);
+  c.save();
+  if (p < 1 && tr === 'iris') { c.beginPath(); c.arc(W / 2, H / 2, lerp(0, 960, eout(p)), 0, Math.PI * 2); c.clip(); }
+  if (p < 1 && tr === 'wipe') { c.beginPath(); c.rect(0, 0, W * eout(p), H); c.clip(); }
+  if (p < 1 && tr === 'whip') c.translate((1 - expo(p)) * 760, 0);
+  if (p < 1 && tr === 'punch') { const z = lerp(1.25, 1, eout(p)); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); }
+  c.save(); background(c, s); c.restore();
+  c.save(); draw(c, s, d); c.restore();
+  c.restore();
+  if (p < 1 && tr === 'whip') { c.save(); c.globalAlpha = (1 - p) * .7; c.strokeStyle = P.ink; c.lineCap = 'round'; for (let k = 0; k < 14; k++) { const y = hash(k, 9) * H, l = 200 + hash(k, 8) * 500, x = hash(k, 7) * W; c.lineWidth = 3 + hash(k, 6) * 6; c.beginPath(); c.moveTo(x, y); c.lineTo(x + l, y); c.stroke(); } c.restore(); }
+  if (p < 1 && tr === 'punch') flash(c, .3 * (1 - p));
+  if (p < 1 && tr === 'iris') { c.save(); c.strokeStyle = P.accent; c.lineWidth = 14 * (1 - p) + 2; c.beginPath(); c.arc(W / 2, H / 2, lerp(0, 960, eout(p)), 0, Math.PI * 2); c.stroke(); c.restore(); }
+  if (tr === 'fade') { const a = 1 - seg(s, 0, .6); if (a > 0) { c.save(); c.globalAlpha = a; c.fillStyle = P.deep; c.fillRect(0, 0, W, H); c.restore(); } }
+  if (typeof overlay === 'function') { c.save(); overlay(c, s); c.restore(); }
+}`;
+
+/** What compiling a scene gives: the scene with its background and transition, and its parts on their own. */
+export interface AnimaticScene {
+  frame(c: CanvasRenderingContext2D, s: number, d: number): void;
+  draw(c: CanvasRenderingContext2D, s: number, d: number): void;
+  background(c: CanvasRenderingContext2D, s: number): void;
+  palette: Record<string, unknown>;
+}
+
+const lineCount = (text: string) => text.split('\n').length;
+
+/**
+ * A scene as the body of a function that returns an AnimaticScene: the kit, the style, then the scene's code in a
+ * scope of its own. `style` and `code` are the first lines of each, to tell an error's line back to its author.
+ */
+export function animaticSource(style: string, code: string, transition: Transition) {
+  const head = `"use strict";\n${ANIMATIC_KIT}\n`;
+  const mid = '\nconst __draw = (function () {\n';
+  const source = `${head}${style}${mid}${code}\n;return typeof draw === 'function' ? draw : null;\n})();\n`
+    + `if (!__draw) throw new Error('The scene defines no function draw(c, s, d).');\n`
+    + `return { draw: __draw, background: background, palette: P, frame: function (c, s, d) { __frame(c, s, d, ${JSON.stringify(transition)}, __draw); } };`;
+  const styleLine = lineCount(head);
+  // `mid` starts by ending the style's last line.
+  return { source, styleLine, codeLine: styleLine + lineCount(style) + lineCount(mid) - 2 };
+}
+
+/**
+ * The code in a reply: its longest fenced block, the rest of a block that was cut off, the code in a JSON reply
+ * ({"code": "…"}, as a model told to answer in JSON sends it), or the whole reply.
+ */
+export function extractCode(text: string): string {
+  const blocks = [...text.matchAll(/```[a-zA-Z]*[^\n]*\n([\s\S]*?)```/g)].map(m => m[1]);
+  if (blocks.length) return blocks.sort((a, b) => b.length - a.length)[0].trim();
+  const open = /```[a-zA-Z]*[^\n]*\n([\s\S]*)$/.exec(text);
+  if (open) return open[1].trim();
+  try {
+    const json = JSON.parse(text.trim()) as unknown;
+    const code = typeof json === 'string' ? json : json && typeof json === 'object' ? Object.values(json).filter((v): v is string => typeof v === 'string').sort((a, b) => b.length - a.length)[0] : undefined;
+    if (code) return extractCode(code);
+  } catch { /* not JSON: the reply is the code */ }
+  return text.trim();
+}
+
+export const ANIMATIC_SYSTEM = `You are a motion designer who animates in code. You turn a storyboard into 2D motion graphics drawn with the HTML Canvas 2D API, with the craft of a good After Effects explainer: kinetic type, shape layers that pop in with overshoot, staggered entrances, squash on landing, punch-ins and whips, arrows that draw on, numbers that tick. Every scene reads clearly without its narration and hits its beats on time.
+
+The look is the style's. While the video is blocked out, that is a plain schematic mock: neutral greys, the colour language as the only colour, labelled shapes. Once it is produced in an art direction (a print, a paper cut-out, an ink drawing, a toon or anything else), every frame is drawn in that look: its palette and nothing else, its line, its texture, its type.
+
+THE CANVAS
+- 1600 × 900, origin top left. Title safe is x 80–1520, y 45–855: keep type inside it.
+- A scene is drawn by function draw(c, s, d): c is the CanvasRenderingContext2D, s the seconds into the scene (0 ≤ s ≤ d), d the scene's length in seconds.
+- draw is called for any s in any order (the timeline is scrubbed back and forth, and frames are exported out of order), so it is a pure function of s: no state kept between calls, no Date, no Math.random (use hash(a, b)), no timers, no promises, no DOM, no images, no fetch, no getImageData. Textures come from the kit's texture() and grain().
+- The background and the scene's transition in are drawn for you before draw runs, and draw runs inside c.save()/c.restore(). Do not clear the canvas or repaint the whole backdrop unless the scene's world changes.
+- Fonts: only FD(size, weight) (the display face) and FM(size, weight) (the mono face). The style picks the faces in LOOK, from those the page has: "Archivo Variable" (a grotesque, 100–900 and widths), "DM Sans Variable" (a geometric sans), "Source Serif 4 Variable" (a text serif, italic too), "Roboto Condensed" (700 only), "JetBrains Mono" and "DM Mono" (400 and 500). End a stack with a generic family (sans-serif, serif, monospace).
+- Every c.save() has its c.restore(). Radii are never negative. Colours come from P; a key P lacks is undefined and draws nothing.
+- Keep a frame under a few thousand drawing calls.
+
+THE KIT (defined before your code: call these, never redefine their names)
+Time and numbers
+- W = 1600, H = 900; clamp(v, a = 0, b = 1); lerp(a, b, p)
+- seg(s, a, b): 0 before a, 1 after b, linear between: the progress of anything happening from a to b
+- eases, each 0→1 for p 0→1: ein (accelerates), eout (decelerates), eio (both), expo (snaps to a stop), bout (overshoots, settles), elastic (wobbles in)
+- pop(s, t, d = .35): 0 before t, then overshoots to 1 over d: scale things in with it
+- fade(s, t, d = .3): 1 before t, 0 after t + d: fade things out with it
+- land(s, t, k = .2): a squash that rings out after a landing at t: pass it as sq
+- shake(s, t, amp = 14, d = .3): an offset that shakes after an impact at t
+- count(s, t0, t1, from, to): a whole number ticking from → to between t0 and t1
+- hash(a, b): a stable pseudo-random number 0–1 for integers a, b
+Type
+- FD(size, weight = 800), FM(size, weight = 600): font strings for c.font
+- kin(c, text, x, y, s, t0, {size = 64, col = P.ink, align = 'center', hl = [], hlCol = P.accent, out = Infinity, stagger = .07, plate = false}): kinetic type whose words pop in one by one from t0; the words at the indexes in hl sit on a coloured plate; it leaves at out
+- typeOn(c, text, x, y, s, t0, {size = 34, col = P.ink, cps = 28, mono = true, align = 'left', caret = true}): typed out at cps characters a second
+- pill(c, text, x, y, sc, {fill = P.ink, txt = P.ind, size = 30, rot = 0, font = FM, align = 'center', a = 1}): a label on a rounded pill, scaled by sc (0 hides it)
+Shapes
+- rr(c, x, y, w, h, r): a rounded-rectangle path, then c.fill() or c.stroke()
+- box(c, x, y, w, h, {fill = P.ink, label, txt = P.ind, fs, font = FD, sc = 1, sx = 1, sq = 0, rot = 0, a = 1, r = LOOK.r, shadow = true, outline, lw = 5, dash = false}): a rounded box centred on x, y with the look's drop shadow and line and an optional label; sc scales it, sx squeezes or flips it, sq squashes it (pass land(...)), outline rings it, dash draws an empty dashed slot
+- dot(c, x, y, r, {fill = P.ink, a = 1, shadow = true, outline, lw = 4}): a disc
+- arrow(c, x0, y0, x1, y1, p, {col = P.accent, lw = 6, head = true, dash, bend = 0}): an arrow drawing on from x0, y0 towards x1, y1 as p goes 0→1; bend ±0.1–0.4 curves it
+- trace(c, x, y, w, h, r, p, col = P.accent, lw = 5): a rounded rectangle's outline drawing on as p goes 0→1
+- ring(c, x, y, r, p, {col = P.accent, lw = 8, from = -π/2, track}): a circle drawing on as p goes 0→1; track colours the full circle behind it
+- tick(c, x, y, sc, col = P.accent), cross(c, x, y, sc, col = P.warn): a check mark and an X, scaled by sc
+- burst(c, x, y, s, t0, {col = P.ink, n = 10, r = 70}): rays bursting out at t0 for 0.4 s: an impact, a "found it"
+- streaks(c, x, y, dir, a, {len = 180, col = P.ink}): speed lines behind something moving in direction dir (1 right, -1 left)
+- qpt(x0, y0, x1, y1, h, p): [x, y], the point p of the way along an arc h pixels high: things that hop
+Frame
+- camera(c, s, [[t, x, y, zoom], …]): a 2D camera framing the point x, y at zoom, easing from key to key. Call it after c.save(), draw what it films, then c.restore() before type that stays put.
+- flash(c, a, col = '#fff'): a full-frame flash of opacity a
+- dots(c, s, {col = P.dim, gap = 50, size = 4, drift = 10}), vignette(c, k = .5): texture for a background
+Texture
+- texture(kind, {col = P.ink, size = 2, gap = 10, density = .35, lw = 2, angle = 0}): a pattern to fill or stroke with (c.fillStyle = texture(...)): 'grain' specks size px across covering density of the area; 'halftone' a dot screen gap px apart whose dots cover density of it; 'hatch' diagonal lines gap px apart, lw thick. angle turns it. Fill a shape's path with it to shade that shape: the dark side in halftone, a cast shadow in hatch, a fill in grain.
+- grain(c, s, {amount = .12, col = P.ink, size = 2, density = .35, boil = 12, mode = 'multiply'}): grain over the whole frame that changes boil times a second: paper tooth, print grain, film
+
+THE STYLE
+Each video has style code, written once, that every scene shares: the palette P (P.bg, P.bg2, P.ink, P.ind, P.muted, P.dim, P.shadow, P.deep, P.accent, P.warn and a key per colour of the colour language), background(c, s), the look the kit draws in (LOOK), a finish over every frame (overlay), and helpers for the things that recur in the video. A colour of the colour language means the same thing in every scene.
+- const LOOK = {shadow, r, line, font, weight, mono}: how the kit's own shapes and type look, so they belong to the art direction. shadow: true (a soft drop shadow below in P.shadow, the default), false (none) or [dx, dy] (a hard offset in P.shadow, like a second ink printed out of register); r: the corner radius of boxes and pills (16; 0 for cut paper or print); line: null, or {col, lw} for an outline round every box, dot and pill (ink line work, toon); font and weight: FD's face and its usual weight; mono: FM's face.
+- function overlay(c, s): drawn over every finished frame, after the scene and its transition: grain, a halftone screen, paper tooth, a colour wash, a vignette. Leave it out when the look has no finish over everything.
+
+HOW A SCENE MOVES
+- Time every beat to the storyboard: a beat at 3.0 s starts at s = 3. Type cues appear at their times.
+- Things enter with pop or slide in with eout, leave with ein or fade, stagger groups by 0.05–0.12 s, land with a squash. Hold still for a beat after each change so it can be read.
+- Something always moves a little (a drift, a pulse, a bob), so no frame is frozen; the eye always has one clear place to land.
+- Objects are big and bold (60–400 px), not tiny diagrams. On-screen type is at most four words at a time, 48–120 px, in capitals unless the art direction sets type otherwise.
+- Use camera() to push in on what matters and pull out to reveal.
+- The last beat holds to the end of the scene; it never goes blank before d.
+
+AN EXAMPLE of a scene, for its density and timing ("Halve it, then halve it again", d = 18; beats: 0 a row of 16 tiles, 3 the right half slides away, 7 the cursor jumps to the middle of what is left, 11 a counter ticks to four looks, 15 type TEN LOOKS):
+\`\`\`js
+function draw(c, s, d) {
+  c.save();
+  camera(c, s, [[0, 800, 450, 1], [6, 800, 450, 1], [9, 620, 470, 1.18]]);
+  for (let i = 0; i < 16; i++) {
+    const t0 = 0.2 + i * 0.05, gone = i >= 8 ? eio(seg(s, 3, 3.7)) : 0;
+    const y = lerp(-120, 500, eout(seg(s, t0, t0 + 0.4))) + Math.sin(s * 2 + i) * 3;
+    box(c, 230 + i * 76 + gone * 500, y, 62, 92, { label: i + 1, fill: i === 3 && s > 7.5 ? P.accent : P.ink, sq: land(s, t0 + 0.4), a: 1 - gone });
+  }
+  const q = s < 7 ? [800, 380] : qpt(800, 380, 458, 380, 90, eout(seg(s, 7, 7.5)));
+  dot(c, q[0], q[1], 14 * pop(s, 0.6), { fill: P.accent });
+  burst(c, 458, 380, s, 7.5, { col: P.accent });
+  c.restore();
+  pill(c, 'LOOKS: ' + count(s, 11, 13, 1, 4), 1420, 90, pop(s, 11));
+  kin(c, 'TEN LOOKS', 800, 190, s, 15, { size: 96, hl: [1] });
+}
+\`\`\``;
+
+const sceneLine = (s: StoryScene, i: number) => `- ${pad2(i + 1)} ${s.title} (${s.category}, ${durationOf(s)} s): ${s.visuals.slice(0, 4).join(' · ')}`;
+
+/**
+ * The look an animatic is drawn in, as one string: the art direction's words, its look references and its parts.
+ * Saved with the style it was written in, to tell when the look has changed since. Only the words when there is
+ * nothing else, as animatics from before saved it.
+ */
+export function lookStamp(doc: Pick<StoryboardDoc, 'look'>): string {
+  const l = doc.look;
+  if (!l) return '';
+  return [l.notes, ...(l.refs.length ? [`refs: ${l.refs.join(', ')}`] : []), ...(l.spec ? [`spec: ${JSON.stringify(l.spec)}`] : [])].join('\n');
+}
+
+/** Whether the storyboard has a look to draw in: words, pictures or parts. */
+export const hasLook = (doc: Pick<StoryboardDoc, 'look'>) => !!(doc.look?.notes.trim() || doc.look?.refs.length || doc.look?.spec);
+
+/** What each family of look is when it is drawn flat. */
+const FAMILY_2D: Record<LookFamily, string> = {
+  realistic: 'a lit 3D look; in 2D, soft gradients for light and shade, soft cast shadows, depth from overlap and scale',
+  toon: 'toon: flat colour in two or three hard bands of light, ink outlines',
+  print: 'print: a few inks on paper, shading as grain, halftone or hatching, never a gradient',
+  flat: 'flat vector: flat fills, no shading',
+};
+
+/** The art direction's parts as a 2D brief: what the style is written to, and every scene holds to. */
+export function lookLines(spec: LookSpec, legend: StoryboardDoc['legend']): string[] {
+  const p = spec.palette, meant = new Map((spec.meanings ?? []).map(m => [m.label, m.treatment]));
+  return [
+    `- Medium: ${FAMILY_2D[spec.family]}${spec.medium ? `. ${spec.medium}` : ''}`,
+    p && `- Palette: background ${p.paper}; ${p.inks.length ? p.inks.map(i => `${i.color}${i.role ? ` (${i.role})` : ''}`).join(', ') : 'no inks named'}${p.limit ? `. At most ${p.limit} ink${p.limit === 1 ? '' : 's'} besides the background: every colour in P is one of these or a tint of one` : ''}`,
+    spec.texture && `- Texture: ${spec.texture}`,
+    spec.shading && `- Shading: ${spec.shading}`,
+    spec.shadows && `- Shadows: ${spec.shadows}`,
+    spec.line && `- Line: ${spec.line}`,
+    spec.camera && spec.camera.projection !== 'perspective' && `- Projection: ${spec.camera.projection}; draw floors, boxes and objects in it${spec.camera.note ? ` (${spec.camera.note})` : ''}`,
+    spec.composition && `- Composition: ${spec.composition}`,
+    spec.type && `- Type: ${spec.type}`,
+    spec.signatures.length && `- What makes it this look (every frame shows these):\n${spec.signatures.map(x => `  - ${x}`).join('\n')}`,
+    spec.avoid.length && `- Avoid: ${spec.avoid.join('; ')}`,
+    meant.size && legend.length && `- The colour language in this look (keep every meaning; show it this way, not in the legend's own colour):\n${legend.map(l => `  - ${l.label}: ${meant.get(l.label) ?? `in ${l.color}`}`).join('\n')}`,
+  ].filter((l): l is string => !!l);
+}
+
+/** Whether the look shows the colour language in colours of its own rather than the legend's. */
+const ownColours = (doc: Pick<StoryboardDoc, 'look'>) => !!(doc.look?.spec?.meanings?.length || doc.look?.spec?.palette?.limit);
+
+export interface StylePromptInput {
+  doc: StoryboardDoc;
+  /** What the director wants changed, in their words. */
+  direction?: string;
+  /** The style the video has now, when it is being restyled. */
+  current?: string;
+  /** How many look reference pictures are attached. */
+  pictures: number;
+  /**
+   * The look is redone and the blocking kept: the scenes run on the new style as they are ('style'), or until
+   * each is revised in it ('scenes'), so P and the helpers keep their names. Left out, the style is the mock's.
+   */
+  restyle?: 'style' | 'scenes';
+}
+
+/** What the mock looks like: plain enough that it reads as blocking, not as a look. */
+const MOCK_LOOK = `## This is the mock
+The video's look is chosen later. This animatic is the mock: it shows what is on screen, where, and how it moves, and the finished 2D and the 3D shots are built from it. Keep it plain and schematic:
+- A neutral ground (a dark or a light grey, no hue), shapes and type in a few neutral greys, and the colour language as the only colour: each meaning in its own colour, nothing else coloured.
+- Things as simple labelled shapes: a box with its name, a few rounded shapes for a character or an object, plain arrows and leader lines. Recognisable at a glance, never illustrated.
+- LOOK: a soft shadow or none, r about 10, no line, the default faces. No overlay, no texture, no grain, no gradients, no vignette.`;
+
+/** The style request: the video's subject, colour language, look and recurring things. */
+export function stylePrompt({ doc, direction, current, pictures, restyle }: StylePromptInput): string {
+  const look = doc.look?.notes.trim(), spec = doc.look?.spec, own = !!restyle && ownColours(doc);
+  return [
+    `# ${doc.title}${doc.kicker ? ` · ${doc.kicker}` : ''}`,
+    doc.lede ?? '',
+    `${timecode(doc.duration)} long, ${doc.scenes.length} scenes.`,
+    !restyle ? MOCK_LOOK : `## Art direction\n${look || (spec ? '' : pictures ? 'None written: the look references below are the look.' : 'None written. Choose a look that suits the subject and its audience: flat, bold and warm rather than corporate.')}${spec ? `${look ? '\n\n' : ''}Its parts:\n${lookLines(spec, doc.legend).join('\n')}` : ''}`,
+    restyle && pictures ? `## Look references\nThe ${pictures === 1 ? 'picture attached is' : `${pictures} pictures attached are`} the video's look references: take the palette, shapes, line, texture, type and mood from them.${restyle ? ' Match them: someone who knows these pictures should recognise the look in any frame.' : ''}` : '',
+    doc.legend.length ? `## Colour language (each colour means one thing in every scene)\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}${own ? '\nThese are meanings, not the palette: give each its key of P in the look\'s own colours, as the art direction shows it.' : ''}` : '',
+    doc.production?.continuity?.length ? `## Continuity rules\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
+    `## The scenes\n${doc.scenes.map(sceneLine).join('\n')}`,
+    current && restyle ? `## The style it has now\n\`\`\`js\n${current}\n\`\`\`\nRedo its look in the art direction above: the palette, the background, LOOK, overlay and how every helper draws. The scenes call this style as it is and ${restyle === 'style' ? 'are not redrawn' : 'keep running on it until each is revised in it'}: keep every key of P and every helper's name and arguments (add more if the look needs them), and change what they draw.`
+      : current ? `## The style it has now\n\`\`\`js\n${current}\n\`\`\`\nRewrite it as asked below. Keep the helpers' names and arguments where you can, so the scenes keep working.` : '',
+    direction?.trim() ? `## ${restyle ? 'Also change' : 'What to change'}\n${direction.trim()}` : '',
+    `## Write the style
+Reply with one \`\`\`js block, nothing else, that defines:
+- const P = { … }: the palette as hex strings. bg the backdrop; bg2 a raised surface; ink the main colour of shapes and type; ind the colour of type on an ink or coloured fill; muted and dim for secondary and inactive things; shadow for drop shadows (darker than bg); deep for plates and the frame behind transitions; accent the brightest highlight${restyle ? '' : ' (white or the lightest grey, unless the colour language names a highlight)'}; warn a wrong answer or a cost. Then one key per colour of the colour language, named by what it means (e.g. P.found, P.cost), with ${own ? 'the colour the look gives that meaning' : 'its colour'}.
+- const LOOK = { … }: the kit's shadow, corner radius, line and faces in this look.
+- function background(c, s): paints the whole W × H frame: the world every scene sits in, ${restyle ? 'with a little life that is a function of s (a slow drift, grain, a vignette)' : 'plain: a flat ground, at most faint dots or a grid'}.
+${restyle ? '- function overlay(c, s), if the look has a finish over everything (grain, a screen, paper tooth).\n' : ''}- 4 to 10 helpers for the things that recur in the scenes above (the objects, characters and diagrams they name), each drawn in this look${restyle ? '' : ' (schematic, labelled)'}, positioned by its centre and scaled, with a one-line comment giving its arguments, e.g. function boat(c, x, y, sc = 1, o = {}). Scenes will call them.
+Do not redefine the kit's names. No draw function here.`,
+  ].filter(Boolean).join('\n\n');
+}
+
+export interface ScenePromptInput {
+  doc: StoryboardDoc;
+  index: number;
+  style: string;
+  direction?: string;
+  /** The scene's code now, when it is being revised. */
+  current?: string;
+  /** Revise `current` in the style and look and keep its blocking: what is where, and when. */
+  keepBlocking?: boolean;
+  /**
+   * The scene as drawn now (a hand-made animatic) is attached as pictures, first, taken at these seconds into it:
+   * it is drawn again keeping their blocking.
+   */
+  frames?: number[];
+  /** How many look references are attached after the frames. */
+  refs?: number;
+  /** The frames have most of their colour taken out, so their colours are not copied. */
+  muted?: boolean;
+  /** Drawn in a look (being produced), rather than as the mock. */
+  styled?: boolean;
+}
+
+const cueLines = (cues: [number, string][]) => cues.map(([t, what]) => `- ${t.toFixed(1)} s ${what}`).join('\n');
+
+/** The look as a scene needs it beside the style's code: the words, and the traits every frame shows. */
+function sceneLook(doc: StoryboardDoc): string {
+  const notes = doc.look?.notes.trim(), spec = doc.look?.spec;
+  const lines = spec ? lookLines(spec, doc.legend).filter(l => /^- (What makes|Avoid|The colour language|Projection|Type|Shading|Line)/.test(l)) : [];
+  if (!notes && !lines.length) return '';
+  return `## The look (the style draws in it: hold every frame to it)\n${[notes, lines.join('\n')].filter(Boolean).join('\n\n')}`;
+}
+
+/** One scene's request: its storyboard entry, its neighbours, and the style it is drawn in. */
+export function scenePrompt({ doc, index, style, direction, current, keepBlocking, frames, refs = 0, muted, styled }: ScenePromptInput): string {
+  const s = doc.scenes[index], d = durationOf(s), prev = doc.scenes[index - 1], next = doc.scenes[index + 1];
+  const beats = beatsOf(s), spoken = s.narration.map(n => typeof n === 'string' ? n : `[${n.pause}]`).join(' ');
+  return [
+    `# Scene ${pad2(index + 1)} of ${doc.scenes.length}: ${s.title}`,
+    `d = ${d} s. It opens on a ${transitionOf(s)} transition, drawn for you.${s.hero ? ' A hero shot: make it the most striking scene of the video.' : ''}`,
+    `## The storyboard for it
+Camera: ${[s.camera.shot, s.camera.angle, s.camera.move].filter(Boolean).join(' · ')}
+${beats.length ? `Beats (seconds into the scene):\n${cueLines(beats)}` : `Visuals:\n${s.visuals.map(v => `- ${v}`).join('\n')}`}
+${s.motion.length ? `Motion:\n${s.motion.map(m => `- ${m}`).join('\n')}` : ''}
+${s.type?.length ? `Type on screen:\n${cueLines(s.type)}` : s.onScreen.length ? `Type on screen: ${s.onScreen.join(' · ')}` : ''}
+${s.sfx?.length ? `Sound cues (animate a hit on each):\n${cueLines(s.sfx)}` : ''}
+Composition: ${s.composition || 'free'}
+The eye lands at ${Math.round(s.focus[0] * 1600)}, ${Math.round(s.focus[1] * 900)}.
+Narration over it (not to put on screen): ${spoken}`.replace(/\n{2,}/g, '\n'),
+    doc.legend.length ? `## Colour language${styled && ownColours(doc) ? ' (each meaning has its key in P: draw it with that key, never a colour of its own)' : ''}\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}` : '',
+    `## Around it\n${prev ? `Before it: ${pad2(index)} ${prev.title}, ending on: ${prev.visuals.at(-1) ?? prev.composition}` : 'It opens the video.'}\n${next ? `After it: ${pad2(index + 2)} ${next.title} (${next.camera.transition}), opening on: ${next.visuals[0] ?? next.composition}` : 'It ends the video: land the payoff and hold.'}`,
+    styled ? sceneLook(doc) : '## The mock\nDraw it as the style draws: plain and schematic, labelled shapes, colour only where the colour language puts it. What matters is what is on screen, where, and how it moves, every beat on time.',
+    `## The video's style (loaded before your code: use its P, LOOK and helpers)\n\`\`\`js\n${style}\n\`\`\``,
+    frames?.length ? `## The scene as it is drawn now\n${frames.length === 1 ? 'The first picture attached is' : `The first ${frames.length} pictures attached are`} this scene as it is drawn now, at s = ${frames.map(t => t.toFixed(1)).join(', ')}${muted ? ', with most of their colour taken out: the colours are the look\'s, not theirs' : ''}. Redraw it in the style and look above and keep its blocking: what is where in the frame, what appears, moves and leaves when, the framing and the type on screen. Change how things are drawn, not where or when.` : '',
+    refs ? `## Look references\nThe ${refs === 1 ? 'last picture attached is a look reference' : `last ${refs} pictures attached are look references`}: draw so that this scene could sit beside ${refs === 1 ? 'it' : 'them'}.` : '',
+    current && keepBlocking ? `## The scene as it is now\n\`\`\`js\n${current}\n\`\`\`\nRedraw it in the style and look above and keep its blocking: what is where, what appears, moves and leaves when (every beat at its time), the camera keys and the type. Change only how things are drawn: colours from P (none written into the scene), the style's helpers in place of the scene's own drawing wherever one fits, and the line, texture, shading and type the look asks for.`
+      : current ? `## The scene as it is now\n\`\`\`js\n${current}\n\`\`\`\nRevise it as asked below; keep what works.` : '',
+    direction?.trim() ? `## ${keepBlocking ? 'Also change' : 'What to change'}\n${direction.trim()}` : '',
+    `## Write it\nReply with one \`\`\`js block, nothing else, that defines function draw(c, s, d) and any helpers only this scene needs.`,
+  ].filter(Boolean).join('\n\n');
+}
+
+/** The repair turn after code that failed its check. */
+export const repairCodePrompt = (errors: string[]) =>
+  `That code failed when it was run:\n${errors.slice(0, 8).map(e => `- ${e}`).join('\n')}\n\nFix it and reply with the whole corrected code in one \`\`\`js block, nothing else.`;

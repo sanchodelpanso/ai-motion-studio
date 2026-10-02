@@ -91,3 +91,6 @@ export function selfCrossing(points: number[][]): [number, number] | null {
 }
 
 export const round = (n: number, digits = 3) => Math.round(n * 10 ** digits) / 10 ** digits;
+
+/** A mosaic cell, [row, col], counted from the top left. */
+export const isCell = (v: unknown): v is [number, number] => Array.isArray(v) && v.length === 2 && v.every(x => Number.isInteger(x) && x >= 0);

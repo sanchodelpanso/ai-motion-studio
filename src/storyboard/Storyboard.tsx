@@ -3,6 +3,7 @@ import type { SceneDoc } from '../engine/index.ts';
 import { api, onServerEvent } from '../studio/api.ts';
 import { boardApi, type StoryboardSummary } from './api.ts';
 import Board from './Board.tsx';
+import NewStoryboard, { jobLine, useBoardJob } from './NewStoryboard.tsx';
 import { checkStoryboard, shotName, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 
 const Brand = () => <div className="brand"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>CS Motion</div>;
@@ -13,6 +14,7 @@ export default function StoryboardPage() {
   const [doc, setDoc] = useState<StoryboardDoc | null>(null);
   const [shots, setShots] = useState<Record<string, SceneDoc>>({});
   const [error, setError] = useState('');
+  const [writing, setWriting] = useState(false);
   const file = useRef<HTMLInputElement>(null);
 
   const loadList = useCallback(async () => {
@@ -24,8 +26,14 @@ export default function StoryboardPage() {
     try { setDoc(await boardApi.read(board)); setError(''); } catch (e) { setError((e as Error).message); }
   }, []);
   useEffect(() => { loadList().catch(e => setError((e as Error).message)); }, [loadList]);
+  // A storyboard written from a prompt opens as soon as it is saved.
+  const boardJob = useBoardJob(useCallback(async (made: string) => {
+    await loadList().catch(() => undefined);
+    setName(made);
+    setWriting(false);
+  }, [loadList]));
   useEffect(() => {
-    if (!name) return;
+    if (!name) { setDoc(null); history.replaceState(null, '', location.pathname); return; }
     loadDoc(name);
     history.replaceState(null, '', `?board=${encodeURIComponent(name)}`);
   }, [name, loadDoc]);
@@ -49,6 +57,31 @@ export default function StoryboardPage() {
     try { setDoc(await boardApi.patch(doc.id, change)); } catch (e) { setError((e as Error).message); }
   }, [doc?.id]);
   const refresh = useCallback(() => { if (name) loadDoc(name); loadShots().catch(() => undefined); }, [name, loadDoc, loadShots]);
+
+  // Deleting takes what was made for the storyboard with it, so the question says what that is.
+  const remove = async () => {
+    if (!doc) return;
+    const own = doc.scenes.map((_, i) => shotName(doc, i)).filter(n => n.startsWith(`${doc.id}-`));
+    const plural = (n: number, what: string) => `${n} ${what}${n === 1 ? '' : 's'}`;
+    const built = own.filter(n => shots[n]).length;
+    const blender = doc.scenes.filter(s => s.shot?.blender || s.shot?.runs?.some(r => r.target === 'blender')).length;
+    const made = [
+      built && `${plural(built, 'built shot')} (scene files)`,
+      blender && `the Blender projects and renders of ${plural(blender, 'shot')}`,
+      doc.lookTests?.length && plural(doc.lookTests.length, 'look test'),
+      doc.sequence?.runs?.length && 'the whole-video Blender sequence',
+      doc.voice && 'the voice-over audio',
+    ].filter(Boolean);
+    const also = made.length ? `This also deletes what was made for it: ${made.join(', ')}. Exported videos in renders/video stay.\n\n` : '';
+    if (!confirm(`Delete “${doc.title}”?\n\n${also}This cannot be undone.`)) return;
+    setError('');
+    try {
+      await boardApi.remove(doc.id);
+      setDoc(null);
+      setShots({});
+      await loadList();
+    } catch (e) { setError((e as Error).message); }
+  };
 
   const importFile = async (f: File) => {
     setError('');
@@ -75,10 +108,19 @@ export default function StoryboardPage() {
         <div className="spacer" />
         {boards && boards.length > 1 && (
           <select aria-label="Storyboard" value={name ?? ''} onChange={e => setName(e.target.value)}>
-            {boards.map(b => <option key={b.name} value={b.name}>{b.title} · {b.shots}/{b.scenes} shots</option>)}
+            {boards.map(b => <option key={b.name} value={b.name}>{b.title}</option>)}
           </select>
         )}
-        <button className="btn" onClick={() => file.current?.click()} title="A storyboard JSON file (storyboards/<id>.json format)">Import storyboard…</button>
+        {boardJob.job && !writing && <button className="btn writing" onClick={() => setWriting(true)} title="Show the storyboard being written">{jobLine(boardJob.job)}</button>}
+        <button className="btn" onClick={() => setWriting(true)} title="Write a new storyboard from a description of the video">New storyboard…</button>
+        <details className="board-actions" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }} onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus(); } }}>
+          <summary className="btn" aria-label="Board actions">Board actions ▾</summary>
+          <div className="board-actions-menu" onClick={e => { e.currentTarget.closest('details')!.open = false; }}>
+            <button className="btn" onClick={() => setWriting(true)}>New storyboard…</button>
+            <button className="btn" onClick={() => file.current?.click()}>Import storyboard…</button>
+            {doc && <button className="btn danger" onClick={remove}>Delete storyboard…</button>}
+          </div>
+        </details>
         <input ref={file} type="file" accept="application/json,.json" hidden onChange={e => { const f = e.target.files?.[0]; if (f) importFile(f); e.target.value = ''; }} />
       </header>
       {error && <div className="wrap" style={{ paddingBlock: '16px 0' }}><p className="error" role="alert">{error}</p></div>}
@@ -87,10 +129,14 @@ export default function StoryboardPage() {
         : boards && !boards.length && (
           <div className="wrap"><div className="empty">
             <h1>No storyboard yet</h1>
-            <p>Import a storyboard JSON file: the plan for a video, scene by scene, with timing, narration, camera, visuals and motion. Each scene can then be built as a 3D shot.</p>
-            <button className="go" onClick={() => file.current?.click()}>Import storyboard…</button>
+            <p>Write one from a description of the video, or import a storyboard JSON file: the plan for a video, scene by scene, with timing, narration, camera, visuals and motion. Each scene can then be built as a 3D shot.</p>
+            <div className="actions" style={{ justifyContent: 'center' }}>
+              <button className="go" onClick={() => setWriting(true)}>New storyboard…</button>
+              <button className="quiet" onClick={() => file.current?.click()}>Import storyboard…</button>
+            </div>
           </div></div>
         )}
+      <NewStoryboard open={writing} onClose={() => setWriting(false)} state={boardJob} />
     </div>
   );
 }

@@ -3,10 +3,11 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ASPECTS, type CameraDef, type CaptionState, type Compiled, type FrameState, type StageDef, type Vec3 } from '../engine';
 import { Finish, finishActive, type FinishSettings } from './finish';
 import { Model } from './model';
+import { ImagePlane, Mosaic } from './picture';
 import { PRIMITIVE_CLASSES, type Primitive, type UpdateContext } from './primitives';
 import { drawText } from './text';
 
-const CLASSES: Record<string, new (id: string) => Primitive> = { ...PRIMITIVE_CLASSES, model: Model };
+const CLASSES: Record<string, new (id: string) => Primitive> = { ...PRIMITIVE_CLASSES, model: Model, image: ImagePlane, mosaic: Mosaic };
 
 export interface ApplyOptions {
   /** Drive the render camera from the scene's animated camera. */
@@ -402,7 +403,7 @@ export class SceneRenderer {
 
   /** Resolves once the model files of the last applied frame have loaded (or failed), so a capture shows them. */
   async whenLoaded() {
-    await Promise.all([...this.prims.values()].map(p => p instanceof Model ? p.loading : undefined));
+    await Promise.all([...this.prims.values()].map(p => p.loading));
   }
 
   dispose() {

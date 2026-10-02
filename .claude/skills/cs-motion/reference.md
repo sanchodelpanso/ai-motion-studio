@@ -54,6 +54,13 @@ Then `{ "do": "by", "target": "shoulder", "props": { "rotation": [0, 0, 120] } }
 - Readable text: block text is half the block height by default; annotation text ≥ 0.3 units; captions ≤ 90 characters. Numbers read best in blocks; words read best in captions and text objects.
 - Lighting "studio" for most scenes; "dramatic" for a reveal; "soft" for dense diagrams.
 
+## Pictures: photos, textures and mosaics
+Pictures live in scenes/ (list_images shows them with their pixel sizes); the user's style references are there too, in refs/, so a scene can show the very photo it was given. Three ways to use one, each with `crop` ([[left, top], [right, bottom]] as fractions) to take part of it:
+- `image`: the picture on a flat plane facing +z, its height from its own proportions. A photo as the backdrop of an opening shot (`lit: false` keeps its exact colors, and a front-on camera filling the frame with it reads as the photo itself), a painting inside a modeled frame, a poster on a wall, a phone screen.
+- `texture` on a shape, extrude, lathe or tube: the picture wrapped onto a part, with `color: "#ffffff"` so it is not tinted. A canvas in its frame, a label on a bottle, wood on a crate.
+- `mosaic`: the picture sampled into cols × rows tiles: an image as the grid of numbers a computer stores. Animate `pixelate` from 0 (the smooth picture) to 1 (raised tiles) to turn a picture into its pixels; `tone: "grey"` and `values: true` print each pixel's 0-255 brightness on its tile. To lift cells out (a row read as an array), list them in `hidden` and put blocks exactly where they were, using the cell formula in the reference, then move the blocks. `dim` pushes the rest of the mosaic back.
+- Photo to pixels in one continuous shot: an `image` of the whole photo, and a `mosaic` of the same file with `crop` set to the part that turns into tiles, sized and placed exactly over that part of the image (its width is the crop's share of the image width), a hair in front of it. The mosaic at `pixelate` 0 is invisible against the photo; animating it to 1 turns just that part into tiles.
+
 ## Finish: from diagram to photograph
 The finish is what makes a shot look filmed rather than drawn. It is off by default; turn it on for any shot that should feel like motion design rather than a diagram.
 - A tactile, physical look: `stage.ao` 0.7-1 (surfaces darken where they meet, things sit on each other), `stage.shadowSoftness` 0.4-0.6 (a large soft key light), `stage.vignette` 0.3, `stage.grain` 0.2.
@@ -315,6 +322,8 @@ Built-in solid: the cheapest part to build a model from. Put several under a gro
 | `doubleSided` | boolean | false | Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. *(switches instantly)* |
 | `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
 | `skin` | ["id", …] | [] | Bones that bend this part, e.g. ["spine", "neck"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position. *(switches instantly)* |
+| `texture` | image | "" | A picture wrapped onto the part: a PNG, JPEG or WebP inside scenes/, e.g. "refs/wood.jpg" (list_images shows them). `color` tints it, so use "#ffffff" to show the picture as it is. *(switches instantly)* |
+| `textureRepeat` | vec2 | [1,1] | How many times the picture repeats across the part, [across, up]. On an extrude it spans one world unit per repeat. |
 
 ### `extrude`
 
@@ -337,6 +346,8 @@ A flat outline you write yourself, given thickness: stars, arrows, signs, plates
 | `doubleSided` | boolean | false | Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. *(switches instantly)* |
 | `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
 | `skin` | ["id", …] | [] | Bones that bend this part, e.g. ["spine", "neck"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position. *(switches instantly)* |
+| `texture` | image | "" | A picture wrapped onto the part: a PNG, JPEG or WebP inside scenes/, e.g. "refs/wood.jpg" (list_images shows them). `color` tints it, so use "#ffffff" to show the picture as it is. *(switches instantly)* |
+| `textureRepeat` | vec2 | [1,1] | How many times the picture repeats across the part, [across, up]. On an extrude it spans one world unit per repeat. |
 
 ### `lathe`
 
@@ -357,6 +368,8 @@ A [radius, y] profile spun around the y axis: bottles, bowls, cups, wheels, tyre
 | `doubleSided` | boolean | false | Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. *(switches instantly)* |
 | `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
 | `skin` | ["id", …] | [] | Bones that bend this part, e.g. ["spine", "neck"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position. *(switches instantly)* |
+| `texture` | image | "" | A picture wrapped onto the part: a PNG, JPEG or WebP inside scenes/, e.g. "refs/wood.jpg" (list_images shows them). `color` tints it, so use "#ffffff" to show the picture as it is. *(switches instantly)* |
+| `textureRepeat` | vec2 | [1,1] | How many times the picture repeats across the part, [across, up]. On an extrude it spans one world unit per repeat. |
 
 ### `tube`
 
@@ -378,6 +391,8 @@ A round tube swept smoothly through your points: cables, pipes, rails, handles, 
 | `doubleSided` | boolean | false | Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already. *(switches instantly)* |
 | `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
 | `skin` | ["id", …] | [] | Bones that bend this part, e.g. ["spine", "neck"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position. *(switches instantly)* |
+| `texture` | image | "" | A picture wrapped onto the part: a PNG, JPEG or WebP inside scenes/, e.g. "refs/wood.jpg" (list_images shows them). `color` tints it, so use "#ffffff" to show the picture as it is. *(switches instantly)* |
+| `textureRepeat` | vec2 | [1,1] | How many times the picture repeats across the part, [across, up]. On an extrude it spans one world unit per repeat. |
 
 ### `mesh`
 
@@ -430,6 +445,43 @@ A textured 3D model from a GLB file inside scenes/ (list_meshes shows the files,
 | `clip` | string | "" | Name of a baked animation inside the GLB (a rigged walk, a lid opening, gears turning). Empty = the model holds its rest pose. `play` sets this and runs it. *(switches instantly)* |
 | `clipTime` | number | 0 | How far into `clip` the model is posed, in the clip's own seconds. The pose is read from time alone, so animating this scrubs the clip; past its end it loops. |
 | `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
+
+### `image`
+
+A picture on a flat plane facing +z: a photo, a painting in its frame, a poster, a screen. Its height follows the picture's own proportions unless you give both sizes. It is lit like a print; `lit: false` shows its exact colors, like a screen.
+
+| prop | kind | default | notes |
+|---|---|---|---|
+| `src` | image | "" | The picture: a PNG, JPEG or WebP inside scenes/, e.g. "refs/mona-lisa.jpg" (list_images shows them, with their pixel sizes). *(switches instantly)* |
+| `width` | number | 2 | Width in world units. |
+| `height` | number | 0 | Height in world units. 0 keeps the picture's proportions. |
+| `crop` | [[x, y], …] | [[0,0],[1,1]] | The part of the picture to use: [[left, top], [right, bottom]] as fractions of its width and height, so [[0, 0], [1, 1]] is all of it. Crop a painting out of a photo of its gallery, or a face out of a portrait. *(switches instantly)* |
+| `fit` | "cover" \| "contain" \| "stretch" | "cover" | With both width and height: "cover" fills the plane and crops the picture, "contain" shows all of it inside the plane, "stretch" distorts it to the plane. *(switches instantly)* |
+| `lit` | boolean | true | Lit by the scene like a printed picture. false shows its exact colors, like a screen or a projection. *(switches instantly)* |
+| `color` | color | "#ffffff" | Tint multiplied into the picture; white keeps it. |
+| `roughness` | number | 0.85 | Surface roughness 0-1: 0.85 is matte paper or canvas, 0.2 a glossy print. |
+| `glow` | number | 0 | Emissive boost in the object color, 0-1. `highlight` animates it. |
+
+### `mosaic`
+
+A picture made of tiles: the picture sampled into cols × rows cells, each one a rounded tile colored like its pixel, facing +z. This is the image a computer stores, made physical. `pixelate` animates from the smooth picture (0) to raised, separate tiles (1). Cell (row r, column c), counted from the top left, sits at x = (c - (cols - 1) / 2) × pitch, y = ((rows - 1) / 2 - r) × pitch in the mosaic's own space, where pitch = width / cols; its face is at z = depth × pitch / 2 once pixelated.
+
+| prop | kind | default | notes |
+|---|---|---|---|
+| `src` | image | "" | The picture: a PNG, JPEG or WebP inside scenes/, e.g. "refs/mona-lisa.jpg" (list_images shows them). *(switches instantly)* |
+| `crop` | [[x, y], …] | [[0,0],[1,1]] | The part of the picture to use: [[left, top], [right, bottom]] as fractions of its width and height, so [[0, 0], [1, 1]] is all of it. Crop a painting out of a photo of its gallery, or a face out of a portrait. *(switches instantly)* |
+| `cols` | number | 24 | Tiles across, 1-240. *(switches instantly)* |
+| `rows` | number | 0 | Tiles down, 1-240. 0 keeps the picture's proportions. cols × rows is at most 20000. *(switches instantly)* |
+| `width` | number | 6 | Width in world units; the height follows from rows. |
+| `pixelate` | number | 1 | 0 = the smooth picture; 0.5 = flat pixels; 1 = raised, separate tiles. Animate it to turn the picture into its pixels. |
+| `tone` | "color" \| "grey" | "color" | Tile color: "color" is the pixel's color, "grey" its brightness, as a grayscale image stores it. *(switches instantly)* |
+| `values` | boolean | false | Print each tile's brightness, 0-255, on it: dark digits on light tiles, light on dark. *(switches instantly)* |
+| `depth` | number | 0.3 | Tile thickness as a share of the pitch. |
+| `gap` | number | 0.08 | Space between tiles as a share of the pitch. |
+| `radius` | number | 0.12 | Corner rounding as a share of the pitch. |
+| `hidden` | cells | [] | Cells left empty, as [row, col] pairs, so separate blocks can stand in for them: a row lifted out, a highlighted pixel. Up to 4096. *(switches instantly)* |
+| `dim` | number | 0 | Darkens every tile, 0-1, to push the mosaic back behind what is in front of it. |
+| `roughness` | number | 0.7 | Surface roughness 0-1. |
 
 ### `group`
 

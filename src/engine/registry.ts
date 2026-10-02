@@ -1,7 +1,10 @@
 // Single source of truth for the scene format. Validation, the studio inspector,
 // the JSON Schema and the reference docs Claude reads are all generated from here.
 
-export type PropKind = 'vec3' | 'vec2' | 'number' | 'color' | 'string' | 'boolean' | 'scale' | 'enum' | 'anchor' | 'path2' | 'paths2' | 'path3' | 'faces' | 'ids';
+export type PropKind = 'vec3' | 'vec2' | 'number' | 'color' | 'string' | 'boolean' | 'scale' | 'enum' | 'anchor' | 'path2' | 'paths2' | 'path3' | 'faces' | 'ids' | 'image' | 'cells';
+
+/** A picture a scene can show: a PNG, JPEG or WebP inside scenes/, e.g. "refs/mona-lisa.jpg". */
+export const IMAGE_SRC = /^(?!.*\.\.)[\w][\w./-]{0,200}\.(png|jpe?g|webp)$/i;
 export type Interp = 'lerp' | 'step';
 
 export interface PropSpec {
@@ -25,7 +28,7 @@ export interface PrimitiveSpec {
 // Points interpolate, so geometry morphs when a `to` step keeps the same number of them; topology
 // (faces, bone lists) and text switch instantly.
 const p = (kind: PropKind, def: unknown, doc: string, extra: Partial<PropSpec> = {}): PropSpec => ({
-  kind, default: def, doc, interp: ['string', 'boolean', 'enum', 'faces', 'ids'].includes(kind) ? 'step' : 'lerp', ...extra,
+  kind, default: def, doc, interp: ['string', 'boolean', 'enum', 'faces', 'ids', 'image', 'cells'].includes(kind) ? 'step' : 'lerp', ...extra,
 });
 
 export const PALETTE = {
@@ -66,6 +69,12 @@ const partProps = () => ({
   doubleSided: p('boolean', false, 'Also draw back faces. Geometry you can see into (ring, plane, a lathe that is open or partly swept, an uncapped tube, a mesh with gaps) is two-sided already.'),
   glow,
   skin: p('ids', [], 'Bones that bend this part, e.g. ["spine", "neck"]. Every point of it follows the nearest of those bones automatically. A skinned part is driven by its bones, so move it by animating them (or the group they sit in), not its own position.'),
+});
+
+/** A picture wrapped onto a modeling part. */
+const textureProps = () => ({
+  texture: p('image', '', 'A picture wrapped onto the part: a PNG, JPEG or WebP inside scenes/, e.g. "refs/wood.jpg" (list_images shows them). `color` tints it, so use "#ffffff" to show the picture as it is.'),
+  textureRepeat: p('vec2', [1, 1], 'How many times the picture repeats across the part, [across, up]. On an extrude it spans one world unit per repeat.'),
 });
 
 export const PRIMITIVES: Record<string, PrimitiveSpec> = {
@@ -201,6 +210,7 @@ export const PRIMITIVES: Record<string, PrimitiveSpec> = {
       tubeRadius: p('number', 0.16, 'torus only: tube radius at size 1, where the outer radius is 0.5. 0.08 = thin hoop, 0.25 = fat donut.', { min: 0.02, max: 0.48 }),
       detail: p('number', 0, 'tetrahedron, octahedron, dodecahedron and icosahedron only: subdivision level; higher is rounder.', { min: 0, max: 3, integer: true, interp: 'step' }),
       ...partProps(),
+      ...textureProps(),
     },
   },
   extrude: {
@@ -215,6 +225,7 @@ export const PRIMITIVES: Record<string, PrimitiveSpec> = {
       smooth: p('boolean', false, 'Run a smooth curve through the points instead of straight edges: 6-10 points then make a leaf, a heart, a blob or a rounded plate.'),
       curveSegments: p('number', 8, 'With `smooth`: samples per point-to-point span, 1-32.', { min: 1, max: 32, integer: true, interp: 'step' }),
       ...partProps(),
+      ...textureProps(),
     },
   },
   lathe: {
@@ -227,6 +238,7 @@ export const PRIMITIVES: Record<string, PrimitiveSpec> = {
       smooth: p('boolean', false, 'Run a smooth curve through the profile points instead of straight segments: 5-8 points then make a vase or a bottle.'),
       curveSegments: p('number', 8, 'With `smooth`: samples per point-to-point span, 1-32.', { min: 1, max: 32, integer: true, interp: 'step' }),
       ...partProps(),
+      ...textureProps(),
     },
   },
   tube: {
@@ -240,6 +252,7 @@ export const PRIMITIVES: Record<string, PrimitiveSpec> = {
       closed: p('boolean', false, 'Join the last point back to the first, for a loop. Needs at least 3 points.'),
       caps: p('enum', 'flat', 'How an open tube ends: "flat" (solid rod), "round" (cable, limb, branch), "none" (hollow pipe, drawn two-sided).', { options: ['flat', 'round', 'none'] }),
       ...partProps(),
+      ...textureProps(),
     },
   },
   mesh: {
@@ -282,6 +295,41 @@ export const PRIMITIVES: Record<string, PrimitiveSpec> = {
       clip: p('string', '', 'Name of a baked animation inside the GLB (a rigged walk, a lid opening, gears turning). Empty = the model holds its rest pose. `play` sets this and runs it.'),
       clipTime: p('number', 0, 'How far into `clip` the model is posed, in the clip\'s own seconds. The pose is read from time alone, so animating this scrubs the clip; past its end it loops.', { min: 0, max: 3600 }),
       glow,
+    },
+  },
+  image: {
+    doc: 'A picture on a flat plane facing +z: a photo, a painting in its frame, a poster, a screen. Its height follows the picture\'s own proportions unless you give both sizes. It is lit like a print; `lit: false` shows its exact colors, like a screen.',
+    transform: true,
+    props: {
+      src: p('image', '', 'The picture: a PNG, JPEG or WebP inside scenes/, e.g. "refs/mona-lisa.jpg" (list_images shows them, with their pixel sizes).'),
+      width: p('number', 2, 'Width in world units.', { min: 0.01, max: 1000 }),
+      height: p('number', 0, 'Height in world units. 0 keeps the picture\'s proportions.', { min: 0, max: 1000 }),
+      crop: p('path2', [[0, 0], [1, 1]], 'The part of the picture to use: [[left, top], [right, bottom]] as fractions of its width and height, so [[0, 0], [1, 1]] is all of it. Crop a painting out of a photo of its gallery, or a face out of a portrait.', { interp: 'step' }),
+      fit: p('enum', 'cover', 'With both width and height: "cover" fills the plane and crops the picture, "contain" shows all of it inside the plane, "stretch" distorts it to the plane.', { options: ['cover', 'contain', 'stretch'] }),
+      lit: p('boolean', true, 'Lit by the scene like a printed picture. false shows its exact colors, like a screen or a projection.'),
+      color: p('color', '#ffffff', 'Tint multiplied into the picture; white keeps it.'),
+      roughness: p('number', 0.85, 'Surface roughness 0-1: 0.85 is matte paper or canvas, 0.2 a glossy print.', { min: 0, max: 1 }),
+      glow,
+    },
+  },
+  mosaic: {
+    doc: 'A picture made of tiles: the picture sampled into cols × rows cells, each one a rounded tile colored like its pixel, facing +z. This is the image a computer stores, made physical. `pixelate` animates from the smooth picture (0) to raised, separate tiles (1). Cell (row r, column c), counted from the top left, sits at x = (c - (cols - 1) / 2) × pitch, y = ((rows - 1) / 2 - r) × pitch in the mosaic\'s own space, where pitch = width / cols; its face is at z = depth × pitch / 2 once pixelated.',
+    transform: true,
+    props: {
+      src: p('image', '', 'The picture: a PNG, JPEG or WebP inside scenes/, e.g. "refs/mona-lisa.jpg" (list_images shows them).'),
+      crop: p('path2', [[0, 0], [1, 1]], 'The part of the picture to use: [[left, top], [right, bottom]] as fractions of its width and height, so [[0, 0], [1, 1]] is all of it. Crop a painting out of a photo of its gallery, or a face out of a portrait.', { interp: 'step' }),
+      cols: p('number', 24, 'Tiles across, 1-240.', { min: 1, max: 240, integer: true, interp: 'step' }),
+      rows: p('number', 0, 'Tiles down, 1-240. 0 keeps the picture\'s proportions. cols × rows is at most 20000.', { min: 0, max: 240, integer: true, interp: 'step' }),
+      width: p('number', 6, 'Width in world units; the height follows from rows.', { min: 0.01, max: 1000 }),
+      pixelate: p('number', 1, '0 = the smooth picture; 0.5 = flat pixels; 1 = raised, separate tiles. Animate it to turn the picture into its pixels.', { min: 0, max: 1 }),
+      tone: p('enum', 'color', 'Tile color: "color" is the pixel\'s color, "grey" its brightness, as a grayscale image stores it.', { options: ['color', 'grey'] }),
+      values: p('boolean', false, 'Print each tile\'s brightness, 0-255, on it: dark digits on light tiles, light on dark.'),
+      depth: p('number', 0.3, 'Tile thickness as a share of the pitch.', { min: 0.01, max: 3 }),
+      gap: p('number', 0.08, 'Space between tiles as a share of the pitch.', { min: 0, max: 0.5 }),
+      radius: p('number', 0.12, 'Corner rounding as a share of the pitch.', { min: 0, max: 0.5 }),
+      hidden: p('cells', [], 'Cells left empty, as [row, col] pairs, so separate blocks can stand in for them: a row lifted out, a highlighted pixel. Up to 4096.'),
+      dim: p('number', 0, 'Darkens every tile, 0-1, to push the mosaic back behind what is in front of it.', { min: 0, max: 1 }),
+      roughness: p('number', 0.7, 'Surface roughness 0-1.', { min: 0, max: 1 }),
     },
   },
   group: {

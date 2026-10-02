@@ -1,7 +1,10 @@
-// 2D animatics: flat blocking drawn per scene, which the 3D shots are built from. A storyboard names its
-// animatic in `sketch`; one without an animatic draws each scene as a text card instead.
-import { durationOf, type StoryboardDoc, type StoryScene } from '../types.ts';
+// 2D animatics: flat blocking drawn per scene, which the 3D shots are built from. A storyboard's scenes draw
+// from the animatic a model wrote for it (`animatic`, compiled here with the motion kit), else from the
+// hand-made one it names in `sketch`, else as text cards.
+import { animaticSource, transitionOf, type AnimaticScene } from '../animatic.ts';
+import { beatAt, beatsOf, durationOf, type StoryboardDoc, type StoryScene } from '../types.ts';
 import * as arrays from './arrays.ts';
+import * as arraysMotion from './arrays-motion.ts';
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -10,25 +13,46 @@ interface Sketch {
   draw(c: Ctx, id: string, t: number, sec: number): boolean;
 }
 
-const SKETCHES: Record<string, Sketch> = { arrays };
+const SKETCHES: Record<string, Sketch> = { arrays, 'arrays-motion': arraysMotion };
 
 /** Every animatic draws on a 1600 × 900 canvas, scaled to whatever it is shown in. */
 export const FRAME_W = 1600, FRAME_H = 900;
-/** The faces the animatics use; canvas text falls back silently until these load. */
-export const SKETCH_FONTS = ['700 40px "Archivo Variable"', '600 28px "Archivo Variable"', '500 20px "JetBrains Mono"'];
+/** The faces the animatics use (a style picks among them in LOOK); canvas text falls back silently until these load. */
+export const SKETCH_FONTS = [
+  '700 40px "Archivo Variable"', '600 28px "Archivo Variable"', '500 20px "JetBrains Mono"', '400 20px "JetBrains Mono"',
+  '700 40px "DM Sans Variable"', '400 28px "DM Sans Variable"', '600 40px "Source Serif 4 Variable"', '400 28px "Source Serif 4 Variable"',
+  'italic 400 28px "Source Serif 4 Variable"', '700 40px "Roboto Condensed"', '400 20px "DM Mono"', '500 20px "DM Mono"',
+];
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
+/**
+ * A scene without an animatic: its title and camera, its beats with the current one lit as the scene plays, and
+ * its type once each line is due. Agents building shots see these too, so the beat in play is unmistakable.
+ */
 function textCard(c: Ctx, s: StoryScene, t: number) {
+  const sec = t * durationOf(s), beats = beatsOf(s), now = beatAt(s, sec);
   c.fillStyle = '#121417'; c.fillRect(0, 0, FRAME_W, FRAME_H);
   c.fillStyle = '#E7E9EC'; c.font = '700 64px "Archivo Variable", Arial, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-  c.fillText(s.title, 120, 220);
+  c.fillText(s.title, 120, 200);
   c.fillStyle = '#8C939C'; c.font = '500 24px "JetBrains Mono", Menlo, monospace';
-  c.fillText(`${s.camera.shot} · ${s.camera.angle} · ${s.camera.move}`.toUpperCase(), 120, 280);
-  c.font = '400 30px "Archivo Variable", Arial, sans-serif'; c.fillStyle = '#C4C9CF';
-  s.visuals.slice(0, 5).forEach((v, i) => c.fillText(`— ${v}`.slice(0, 90), 120, 370 + i * 54));
-  const text = s.onScreen[Math.min(s.onScreen.length - 1, Math.floor(t * s.onScreen.length))];
-  if (text) { c.fillStyle = '#E7E9EC'; c.font = '700 46px "Archivo Variable", Arial, sans-serif'; c.fillText(text, 120, 808); }
+  c.fillText(`${s.camera.shot} · ${s.camera.angle} · ${s.camera.move}`.toUpperCase().slice(0, 100), 120, 256);
+  if (beats.length) {
+    beats.slice(0, 8).forEach(([at, what], i) => {
+      const on = now?.[0] === at && now[1] === what, y = 340 + i * 54;
+      c.fillStyle = on ? '#52D4E4' : at <= sec ? '#6B737C' : '#454B53';
+      c.font = '500 22px "JetBrains Mono", Menlo, monospace';
+      c.fillText(`${at.toFixed(1)}s`, 120, y);
+      c.fillStyle = on ? '#F2F4F6' : at <= sec ? '#8C939C' : '#5E656E';
+      c.font = `${on ? 700 : 400} 30px "Archivo Variable", Arial, sans-serif`;
+      c.fillText(what.slice(0, 80), 230, y);
+    });
+  } else {
+    c.font = '400 30px "Archivo Variable", Arial, sans-serif'; c.fillStyle = '#C4C9CF';
+    s.visuals.slice(0, 5).forEach((v, i) => c.fillText(`— ${v}`.slice(0, 90), 120, 350 + i * 54));
+  }
+  const typed = s.type?.length ? s.type.filter(([at]) => at <= sec).at(-1)?.[1] : s.onScreen[Math.min(s.onScreen.length - 1, Math.floor(t * s.onScreen.length))];
+  if (typed) { c.fillStyle = '#E7E9EC'; c.font = '700 46px "Archivo Variable", Arial, sans-serif'; c.fillText(typed, 120, 808); }
   c.fillStyle = '#2B3037'; c.fillRect(0, FRAME_H - 6, FRAME_W, 6);
   c.fillStyle = '#52D4E4'; c.fillRect(0, FRAME_H - 6, FRAME_W * t, 6);
 }
@@ -50,23 +74,79 @@ export function drawGuides(c: Ctx, s: StoryScene) {
   c.restore();
 }
 
+/** Compiled animatic scenes by their source, so a scene compiles once however often it is drawn. */
+const compiled = new Map<string, AnimaticScene | null>();
+const warned = new Set<string>();
+const warnOnce = (what: string, e: unknown) => {
+  const message = `${what}: ${(e as Error)?.message ?? e}`;
+  if (!warned.has(message)) { warned.add(message); console.warn(`[animatic] ${message}`); }
+};
+
+/** The animatic's scene `index`, compiled, or null when it has none or it does not compile. */
+function animaticScene(doc: StoryboardDoc, index: number): AnimaticScene | null {
+  const s = doc.scenes[index], code = doc.animatic?.scenes[s.id];
+  if (!code || !doc.animatic?.style) return null;
+  const { source } = animaticSource(doc.animatic.style, code, transitionOf(s));
+  if (!compiled.has(source)) {
+    let made: AnimaticScene | null = null;
+    // Code a model wrote for this storyboard, checked in a sandbox before it was saved.
+    try { made = new Function(source)() as AnimaticScene; } catch (e) { warnOnce(`scene "${s.id}" does not compile`, e); }
+    if (compiled.size > 400) compiled.delete(compiled.keys().next().value!);
+    compiled.set(source, made);
+  }
+  return compiled.get(source)!;
+}
+
 /** Draw scene `index` at t (a fraction of the scene) onto a canvas of any size. */
 export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number) {
-  const s = doc.scenes[index], sketch = doc.sketch ? SKETCHES[doc.sketch] : undefined;
+  const s = doc.scenes[index], sketch = doc.sketch ? SKETCHES[doc.sketch] : undefined, d = durationOf(s);
   const scale = c.canvas.width / FRAME_W;
   t = clamp(t);
   c.setTransform(scale, 0, 0, scale, 0, 0);
   c.clearRect(0, 0, FRAME_W, FRAME_H);
   c.save();
-  if (sketch) sketch.background(c);
-  if (!sketch?.draw(c, s.id, t, t * durationOf(s))) textCard(c, s, t);
+  const generated = animaticScene(doc, index);
+  let drawn = false;
+  if (generated) {
+    try { generated.frame(c, t * d, d); drawn = true; } catch (e) {
+      warnOnce(`scene "${s.id}" failed at ${(t * d).toFixed(2)} s`, e);
+      // It may have stopped inside its own save()s: unwind them all, then draw it the other way.
+      for (let k = 0; k < 64; k++) c.restore();
+      c.setTransform(scale, 0, 0, scale, 0, 0);
+      c.clearRect(0, 0, FRAME_W, FRAME_H);
+      c.save();
+    }
+  }
+  if (!drawn && sketch) sketch.background(c);
+  if (!drawn && !sketch?.draw(c, s.id, t, t * d)) textCard(c, s, t);
   c.restore();
 }
 
-/** Blocking frames for an agent: the scene drawn at each fraction, as PNG data URLs. */
-export function blockingFrames(doc: StoryboardDoc, index: number, at: number[], width = 960): string[] {
+/** How much colour a muted blocking frame keeps: enough to tell which thing carries which meaning, not a palette. */
+const MUTED = 0.3;
+
+/** Take most of the colour out of a frame, keeping its lightness. */
+function mute(c: CanvasRenderingContext2D, width: number, height: number) {
+  const img = c.getImageData(0, 0, width, height), d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const y = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+    d[i] = y + (d[i] - y) * MUTED; d[i + 1] = y + (d[i + 1] - y) * MUTED; d[i + 2] = y + (d[i + 2] - y) * MUTED;
+  }
+  c.putImageData(img, 0, 0);
+}
+
+/**
+ * Blocking frames for an agent: the scene drawn at each fraction, as PNG (or, for many at once, JPEG) data URLs.
+ * Muted, they keep only a little of their colour, for a video with a look of its own: a run copies the colours it
+ * sees, and the animatic's are meanings there, not the palette.
+ */
+export function blockingFrames(doc: StoryboardDoc, index: number, at: number[], width = 960, type: 'image/png' | 'image/jpeg' = 'image/png', muted = false): string[] {
   const canvas = document.createElement('canvas');
   canvas.width = width; canvas.height = Math.round(width * FRAME_H / FRAME_W);
-  const c = canvas.getContext('2d')!;
-  return at.map(t => { drawSketch(c, doc, index, t); return canvas.toDataURL('image/png'); });
+  const c = canvas.getContext('2d', { willReadFrequently: muted })!;
+  return at.map(t => {
+    drawSketch(c, doc, index, t);
+    if (muted) mute(c, canvas.width, canvas.height);
+    return canvas.toDataURL(type, 0.86);
+  });
 }

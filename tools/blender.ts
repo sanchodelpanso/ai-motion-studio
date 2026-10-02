@@ -131,6 +131,48 @@ export async function liveBlenderStatus(): Promise<BlenderStatus> {
   }
 }
 
+/**
+ * The file the user's open Blender has loaded ("" for an unsaved one), or null when no Blender is listening
+ * with the MCP add-on. Quick enough to ask before every shot run and on page load.
+ */
+export async function liveOpenFile(timeout = 4000): Promise<{ file: string; dirty: boolean } | null> {
+  if (!await reachable(livePort(), Math.min(timeout, 1200))) return null;
+  try {
+    const reply = await liveExecute('import bpy, json\nprint(json.dumps({"file": bpy.data.filepath, "dirty": bpy.data.is_dirty}))', timeout);
+    if (reply.status !== 'ok') return null;
+    const line = (reply.stdout ?? '').trim().split('\n').at(-1) ?? '';
+    return JSON.parse(line) as { file: string; dirty: boolean };
+  } catch { return null; }
+}
+
+/** Save the open Blender's file, so a render started from disk sees what is on screen there. */
+export async function liveSave(timeout = 60_000): Promise<boolean> {
+  try {
+    const reply = await liveExecute(`import bpy
+try:
+    bpy.ops.wm.save_mainfile()
+except RuntimeError:
+    with bpy.context.temp_override(window=bpy.context.window_manager.windows[0]):
+        bpy.ops.wm.save_mainfile()
+print("saved")`, timeout);
+    return reply.status === 'ok';
+  } catch { return false; }
+}
+
+/** Reload the open Blender's file from disk, after it was replaced there (a version restored). */
+export async function liveRevert(timeout = 60_000): Promise<boolean> {
+  try {
+    const reply = await liveExecute(`import bpy
+try:
+    bpy.ops.wm.revert_mainfile()
+except RuntimeError:
+    with bpy.context.temp_override(window=bpy.context.window_manager.windows[0]):
+        bpy.ops.wm.revert_mainfile()
+print("reverted")`, timeout);
+    return reply.status === 'ok';
+  } catch { return false; }
+}
+
 const SENTINEL = '##CSMOTION##';
 
 export interface BlenderReply { ok: boolean; error?: string; [key: string]: unknown }

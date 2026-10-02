@@ -1,7 +1,7 @@
 // The storyboard page's side of /api/storyboards and /api/shots. A shot is built by an agent in the dev
 // server, so it keeps going if the page is closed; the page follows it by polling for new events.
 import type { AgentEvent, AgentProgress } from '../generator/agent-events.ts';
-import type { StoryboardDoc, StoryboardPatch } from './types.ts';
+import type { BlenderTake, LookMoment, LookRender, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
 
 export type ShotEngine = 'ollama' | 'claude' | 'codex';
 
@@ -11,6 +11,8 @@ export interface StoryboardSummary { name: string; title: string; scenes: number
 export const BLOCKING_AT = [0.1, 0.38, 0.66, 0.94];
 /** Each blocking frame is a PNG data URL of about 960 × 540. */
 export const MAX_BLOCKING_CHARS = 4_000_000;
+/** A Blender run sees the animatic at every beat (keyMoments), up to this many frames. */
+export const MAX_KEY_FRAMES = 10;
 
 export interface ShotRequest {
   board: string;
@@ -22,8 +24,12 @@ export interface ShotRequest {
   direction: string;
   /** Build it again from scratch instead of revising the existing shot. */
   fresh: boolean;
-  /** The animatic at BLOCKING_AT, as PNG data URLs. */
+  /** A CS Motion scene (the default) or a Blender shot. */
+  target?: ShotTarget;
+  /** The animatic at `blockingAt` (BLOCKING_AT when left out), as PNG data URLs. */
   blocking: string[];
+  /** The fractions of the scene the blocking frames were drawn at. */
+  blockingAt?: number[];
   /** Continue the stopped run with this `at`: its direction, and a brief that says where it got to. */
   continues?: number;
   /** A local model that can see pictures. */
@@ -34,12 +40,21 @@ export interface ShotRequest {
 export interface ShotJob {
   id: string;
   board: string;
+  /** The scene it builds; empty for a run on the whole video. */
   scene: string;
   /** The scene file it writes. */
   name: string;
   engine: ShotEngine;
   model: string;
   direction: string;
+  target?: ShotTarget;
+  /** A run on the whole video, as one Blender sequence, and the scenes it works on (left out: all). */
+  sequence?: boolean;
+  shots?: string[];
+  /** A look test (its id is `name`), the generated art direction it tests, and its place in a run of several. */
+  look?: boolean;
+  variant?: string;
+  batch?: { index: number; of: number };
   started: number;
   events: AgentEvent[];
   /** What the model is producing right now, and since when (epoch ms); none between turns or for a local model. */
@@ -60,6 +75,13 @@ export interface ShotDone {
   error?: string;
   seconds: number;
   cost?: number;
+  target?: ShotTarget;
+  /** A run on the whole video. */
+  sequence?: boolean;
+  /** A look test (its id is `name`). */
+  look?: boolean;
+  /** A draft render of the Blender shot (or of the sequence's shots) was started when the run ended. */
+  rendering?: boolean;
 }
 
 export interface ShotStatus { job: ShotJob | null; last: ShotDone | null }
@@ -76,10 +98,361 @@ export const boardApi = {
   /** Replace a storyboard with a newer cut; the look and each surviving scene's shot carry over. */
   import: (doc: StoryboardDoc) => fetch(`/api/storyboards/${encodeURIComponent(doc.id)}`, send('PUT', doc)).then(r => json<StoryboardDoc>(r)),
   patch: (name: string, patch: StoryboardPatch) => fetch(`/api/storyboards/${encodeURIComponent(name)}`, send('PATCH', patch)).then(r => json<StoryboardDoc>(r)),
+  /** Delete a storyboard and everything made for it; says which files went. */
+  remove: (name: string) => fetch(`/api/storyboards/${encodeURIComponent(name)}`, { method: 'DELETE' }).then(r => json<{ removed: string[] }>(r)),
 };
 
 export const shotApi = {
   status: (since = 0) => fetch(`/api/shots/status?since=${since}`).then(r => json<ShotStatus>(r)),
   build: (request: ShotRequest) => fetch('/api/shots/build', send('POST', request)).then(r => json<ShotJob>(r)),
+  /** Build or revise the whole video as one Blender sequence. Followed through `status`, like a shot run. */
+  buildSequence: (request: SequenceRequest) => fetch('/api/shots/sequence', send('POST', request)).then(r => json<ShotJob>(r)),
   cancel: () => fetch('/api/shots/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+};
+
+/**
+ * A designed 3D shot is many more steps than a scene, and every look at it is an image: a Claude run may spend
+ * up to this much (a cap, not a target; scene runs keep the CLI default).
+ */
+export const BLENDER_SHOT_BUDGET_USD = 10;
+/** What a Claude run on the whole video may spend: as much as a shot run for each shot it works on, within a cap. */
+export const sequenceBudget = (shots: number) => Math.min(40, BLENDER_SHOT_BUDGET_USD * Math.max(1, shots));
+
+/** How a look test's stills are rendered: fast, or with the renderer of the final video. */
+export const LOOK_PRESETS: Record<LookRender, { label: string; width: number; height: number; engine: 'BLENDER_EEVEE' | 'CYCLES'; samples: number; ext: 'jpg'; note: string }> = {
+  eevee: { label: 'EEVEE', width: 1280, height: 720, engine: 'BLENDER_EEVEE', samples: 32, ext: 'jpg', note: 'a few seconds a still' },
+  cycles: { label: 'Cycles', width: 1280, height: 720, engine: 'CYCLES', samples: 64, ext: 'jpg', note: 'like the final video; about half a minute a still' },
+};
+/** What a Claude look test may spend: a still costs a fraction of a shot. */
+export const lookBudget = (stills: number) => Math.min(6, 1 + stills);
+
+export interface LookTestRequest {
+  board: string;
+  engine: ShotEngine;
+  model: string;
+  effort?: string;
+  /** The art direction to test: the field as it is now, saved or not. */
+  notes: string;
+  moments: LookMoment[];
+  render: LookRender;
+  /** Restyle this earlier test's stills (it must have the same moments) instead of building them again. */
+  from?: string;
+  /**
+   * Test generated art directions (LookVariant ids) instead of `notes`, one after another: the first builds the
+   * stills (or restyles `from`), each next one restyles the first one's.
+   */
+  variants?: string[];
+  /** The animatic at each moment, as a JPEG or PNG data URL, in the order of `moments`. */
+  frames: string[];
+  /** Review the stills against the look references and fix once when they miss (on unless false). */
+  review?: boolean;
+  vision?: boolean;
+  numCtx?: number;
+}
+
+export const lookApi = {
+  /** Start a look test. Followed through shotApi.status, like a shot run: it takes the same one place. */
+  test: (request: LookTestRequest) => fetch('/api/looks/test', send('POST', request)).then(r => json<ShotJob>(r)),
+  /** Make a test's look the one every run reads: its words and parts, and its kit for every shot to load. */
+  apply: (board: string, test: string) => fetch('/api/looks/apply', send('POST', { board, test })).then(r => json<StoryboardDoc>(r)),
+  remove: (board: string, test: string) => fetch('/api/looks/delete', send('POST', { board, test })).then(r => json<StoryboardDoc>(r)),
+};
+
+/** Writing art directions to try. */
+export interface VariantsJobRequest {
+  board: string;
+  engine: ShotEngine;
+  model: string;
+  effort?: string;
+  count: number;
+  /** What the variants should explore, in the director's words. */
+  ask?: string;
+  /** Pictures to write them from (refs/… paths, uploaded as look references are), beside the look references. */
+  refs?: string[];
+  /** Read the look from the look references (and `refs`): one art direction that reproduces them. */
+  read?: boolean;
+}
+
+export interface VariantsJob {
+  id: string;
+  board: string;
+  count: number;
+  read?: boolean;
+  engine: ShotEngine;
+  model: string;
+  started: number;
+  phase: 'thinking' | 'writing';
+  chars: number;
+}
+
+export interface VariantsDone {
+  id: string;
+  board: string;
+  finished: number;
+  seconds: number;
+  ok: boolean;
+  /** The new variants' ids. */
+  variants?: string[];
+  cost?: number;
+  error?: string;
+}
+
+export interface VariantsStatus { job: VariantsJob | null; last: VariantsDone | null }
+
+export const variantsApi = {
+  start: (request: VariantsJobRequest) => fetch('/api/looks/variants/start', send('POST', request)).then(r => json<VariantsJob>(r)),
+  status: () => fetch('/api/looks/variants/status').then(r => json<VariantsStatus>(r)),
+  cancel: () => fetch('/api/looks/variants/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  remove: (board: string, variant: string) => fetch('/api/looks/variants/delete', send('POST', { board, variant })).then(r => json<StoryboardDoc>(r)),
+};
+
+/** A sequence run sees each scene's animatic at up to this many of its key moments. */
+export const MAX_SEQUENCE_FRAMES = 4;
+/** Each sequence animatic frame is a JPEG data URL of about 768 × 432. */
+export const MAX_SEQUENCE_FRAME_CHARS = 1_000_000;
+
+export interface SequenceRequest {
+  board: string;
+  engine: ShotEngine;
+  model: string;
+  effort?: string;
+  direction: string;
+  /** Build the whole video again from scratch. */
+  fresh: boolean;
+  /** The scenes this run works on, by id; empty for every one. */
+  shots: string[];
+  /** The open edit notes to address, by id. Their shots are worked on too. */
+  notes?: string[];
+  /** Per scene id: the fractions of the scene its animatic was drawn at, and the frames as PNG or JPEG data URLs. */
+  blocking: Record<string, { at: number[]; frames: string[] }>;
+  continues?: number;
+  vision?: boolean;
+  numCtx?: number;
+}
+
+/** How a Blender shot is rendered: a quick EEVEE draft to judge it by, or the final Cycles render for the video. */
+export const TAKE_PRESETS: Record<TakeQuality, { label: string; width: number; height: number; engine: 'BLENDER_EEVEE' | 'CYCLES'; samples: number; ext: 'jpg' | 'png'; note: string }> = {
+  draft: { label: 'Draft', width: 960, height: 540, engine: 'BLENDER_EEVEE', samples: 16, ext: 'jpg', note: 'EEVEE · 960 × 540 · about a second a frame or less' },
+  final: { label: 'Final', width: 1920, height: 1080, engine: 'CYCLES', samples: 128, ext: 'png', note: 'Cycles on the GPU · 1920 × 1080 · denoised, many seconds a frame' },
+};
+
+/**
+ * A saved state of a shot's .blend (blender/shots/<shot>/versions/<id>.blend): what a run left behind, the
+ * user's own edits caught before something changed the file, or one saved by hand.
+ */
+export interface ShotVersion {
+  /** "v1", "v2"…, in the order they were saved. */
+  id: string;
+  at: number;
+  label: string;
+  kind: 'run' | 'edits' | 'manual';
+  /** The run (its `at`) that made it. */
+  run?: number;
+  bytes: number;
+}
+
+/** A shot's Blender project as the dev server sees it. */
+export interface BlenderShotStatus {
+  /** Every saved version, newest first. */
+  versions: ShotVersion[];
+  /** The version the working file is, or null when it has changed since (or was never saved as one). */
+  working: string | null;
+  /** blender/shots/<shot>/shot.blend, absolute. */
+  file: string;
+  exists: boolean;
+  modified?: number;
+  bytes?: number;
+  /** Whether the user's open Blender (with its MCP add-on) has this shot open, another file, or is not running. */
+  live: 'open' | 'other' | 'none';
+  blender: { ready: boolean; version?: string; problems: { message: string; fix?: string }[] };
+}
+
+export interface TakeJob {
+  id: string;
+  board: string;
+  /** The scene rendering: the shot, or the sequence's shot being rendered now. */
+  scene: string;
+  name: string;
+  quality: TakeQuality;
+  started: number;
+  /** Frames written so far, of `frames`. */
+  frame: number;
+  frames: number;
+  phase: 'rendering' | 'encoding';
+  /** A render of the whole-video sequence: the scenes it renders in turn, how many are done, and its frames over all. */
+  sequence?: { shots: string[]; done: number; frame: number; frames: number };
+}
+
+export interface TakeDone {
+  id: string;
+  board: string;
+  scene: string;
+  name: string;
+  quality: TakeQuality;
+  finished: number;
+  ok: boolean;
+  error?: string;
+  /** The take it made; a sequence render's last one. */
+  take?: BlenderTake;
+  seconds: number;
+  /** A render of the whole-video sequence, and how many of its shots it rendered and kept. */
+  sequence?: boolean;
+  takes?: number;
+}
+
+export interface TakeStatus { job: TakeJob | null; last: TakeDone | null }
+
+export const blenderShotApi = {
+  status: (name: string) => fetch(`/api/blender-shots/${encodeURIComponent(name)}/status`).then(r => json<BlenderShotStatus>(r)),
+  /** Open the shot in Blender's own window, creating its file first when there is none yet. */
+  open: (board: string, scene: string) => fetch('/api/blender-shots/open', send('POST', { board, scene })).then(r => json<{ file: string; already: boolean }>(r)),
+  render: (board: string, scene: string, quality: TakeQuality) => fetch('/api/blender-renders/start', send('POST', { board, scene, quality })).then(r => json<TakeJob>(r)),
+  renderStatus: () => fetch('/api/blender-renders/status').then(r => json<TakeStatus>(r)),
+  /** Keep the working file as a version (an open Blender saves first). */
+  saveVersion: (board: string, scene: string, label?: string) => fetch('/api/blender-shots/version', send('POST', { board, scene, label })).then(r => json<ShotVersion>(r)),
+  /** Make a version the working file again; what is there is kept as a version first. */
+  restore: (board: string, scene: string, version: string) => fetch('/api/blender-shots/restore', send('POST', { board, scene, version })).then(r => json<{ version: ShotVersion; reloaded?: boolean }>(r)),
+  deleteVersion: (board: string, scene: string, version: string) => fetch('/api/blender-shots/version-delete', send('POST', { board, scene, version })).then(r => json<{ ok: boolean }>(r)),
+  /** Play this take in the storyboard (by its takeKey). */
+  pickTake: (board: string, scene: string, take: string) => fetch('/api/blender-shots/take', send('POST', { board, scene, take })).then(r => json<StoryboardDoc>(r)),
+  deleteTake: (board: string, scene: string, take: string) => fetch('/api/blender-shots/take-delete', send('POST', { board, scene, take })).then(r => json<StoryboardDoc>(r)),
+  cancelRender: () => fetch('/api/blender-renders/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+};
+
+/** The whole video as one Blender project, as the dev server sees it. Versions are the sequence's own. */
+export type SequenceStatus = BlenderShotStatus;
+
+export const sequenceApi = {
+  status: (board: string) => fetch(`/api/blender-sequences/${encodeURIComponent(board)}/status`).then(r => json<SequenceStatus>(r)),
+  /** Open the sequence in Blender's own window, creating its file first when there is none yet. */
+  open: (board: string) => fetch('/api/blender-sequences/open', send('POST', { board })).then(r => json<{ file: string; already: boolean }>(r)),
+  /** Render the sequence's shots (all of them when `scenes` is empty), each into a take of its scene. */
+  render: (board: string, quality: TakeQuality, scenes: string[]) => fetch('/api/blender-renders/sequence', send('POST', { board, quality, scenes })).then(r => json<TakeJob>(r)),
+  saveVersion: (board: string, label?: string) => fetch('/api/blender-sequences/version', send('POST', { board, label })).then(r => json<ShotVersion>(r)),
+  restore: (board: string, version: string) => fetch('/api/blender-sequences/restore', send('POST', { board, version })).then(r => json<{ version: ShotVersion; reloaded?: boolean }>(r)),
+  deleteVersion: (board: string, version: string) => fetch('/api/blender-sequences/version-delete', send('POST', { board, version })).then(r => json<{ ok: boolean }>(r)),
+};
+
+/** Writing a new storyboard from a prompt, in the dev server. */
+export interface BoardJobRequest {
+  prompt: string;
+  minutes: number;
+  /** The art direction: the storyboard's look, which its 2D animatic is drawn in. */
+  look?: string;
+  engine: ShotEngine;
+  model: string;
+  effort?: string;
+}
+
+export interface BoardJob {
+  id: string;
+  prompt: string;
+  minutes: number;
+  engine: ShotEngine;
+  model: string;
+  started: number;
+  /** Thinking before it writes, writing (with the characters and scenes so far), or checking what it wrote. */
+  phase: 'thinking' | 'writing' | 'checking';
+  /** 1, then 2 and 3 when a reply had to be sent back with what was wrong. */
+  attempt: number;
+  chars: number;
+  scenes: number;
+}
+
+export interface BoardDone {
+  id: string;
+  finished: number;
+  seconds: number;
+  ok: boolean;
+  /** The new storyboard. */
+  name?: string;
+  title?: string;
+  scenes?: number;
+  duration?: number;
+  /** Its 2D animatic is being drawn now (followed through animaticApi). */
+  animating?: boolean;
+  cost?: number;
+  error?: string;
+}
+
+export interface BoardStatus { job: BoardJob | null; last: BoardDone | null }
+
+export const newBoardApi = {
+  start: (request: BoardJobRequest) => fetch('/api/storyboards-new/start', send('POST', request)).then(r => json<BoardJob>(r)),
+  status: () => fetch('/api/storyboards-new/status').then(r => json<BoardStatus>(r)),
+  cancel: () => fetch('/api/storyboards-new/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+};
+
+/** Drawing a storyboard's 2D animatic in the dev server: the style and every scene, or some scenes again. */
+export interface AnimaticRequest {
+  board: string;
+  engine: ShotEngine;
+  model: string;
+  effort?: string;
+  /** What to change, in the director's words. */
+  direction?: string;
+  /** Only these scenes (ids), in the style the animatic has; left out, the style and every scene. */
+  scenes?: string[];
+  /**
+   * Redo the look in the art direction and keep the blocking: the style is written again from the art direction
+   * and the scenes are revised in it from their code, not drawn afresh. 'style' rewrites only the style, and every
+   * scene draws in it as it is (one call). With `scenes`, those scenes are revised in the style the animatic has.
+   */
+  restyle?: AnimaticRestyle;
+  /**
+   * With `restyle`, per scene id that has no code of the model's yet (a hand-made animatic): its frames as drawn
+   * now, as JPEG or PNG data URLs, and the seconds into the scene each shows. The scene keeps the blocking they show.
+   */
+  blocking?: Record<string, AnimaticFrames>;
+}
+
+export type AnimaticRestyle = 'style' | 'scenes';
+export interface AnimaticFrames { at: number[]; frames: string[] }
+/** A restyle sees each hand-drawn scene at up to this many of its key moments. */
+export const MAX_ANIMATIC_FRAMES = 4;
+
+export interface AnimaticFailure { scene: string; error: string }
+
+export interface AnimaticJob {
+  id: string;
+  board: string;
+  engine: ShotEngine;
+  model: string;
+  started: number;
+  /** Writing the style, then drawing the scenes. */
+  phase: 'style' | 'scenes';
+  /** Whether it writes the style again. */
+  restyle: boolean;
+  /** Redoing the look and keeping the blocking, rather than drawing. */
+  relook?: AnimaticRestyle;
+  /** The scenes it draws (ids), in order: being drawn now, drawn, and given up on. */
+  scenes: string[];
+  drawing: string[];
+  done: string[];
+  failed: AnimaticFailure[];
+  /** Replies sent back with what failed when they were run. */
+  repairs: number;
+}
+
+export interface AnimaticDone {
+  id: string;
+  board: string;
+  finished: number;
+  seconds: number;
+  ok: boolean;
+  drawn: number;
+  failed: AnimaticFailure[];
+  cost?: number;
+  error?: string;
+  relook?: AnimaticRestyle;
+}
+
+export interface AnimaticStatus { job: AnimaticJob | null; last: AnimaticDone | null }
+
+export const animaticApi = {
+  start: (request: AnimaticRequest) => fetch('/api/animatics/start', send('POST', request)).then(r => json<AnimaticJob>(r)),
+  status: (board: string) => fetch(`/api/animatics/${encodeURIComponent(board)}/status`).then(r => json<AnimaticStatus>(r)),
+  cancel: (board: string) => fetch('/api/animatics/cancel', send('POST', { board })).then(r => json<{ ok: boolean }>(r)),
+  /** Swap in the animatic as it was before the last run; this one becomes the one to go back to. */
+  restore: (board: string) => fetch('/api/animatics/restore', send('POST', { board })).then(r => json<StoryboardDoc>(r)),
 };

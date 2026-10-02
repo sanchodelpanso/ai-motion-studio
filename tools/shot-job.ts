@@ -1,18 +1,27 @@
 // One shot build at a time, held in the dev server so it survives the page being closed or reloaded, the
 // same shape as a Blender build. When it ends, the run is recorded in the storyboard: which scene file the
 // shot is, what the agent said, and the renderer features it reported missing.
+//
+// A run on the whole video (every scene in one Blender sequence) takes the same one place: the two would
+// fight over the same Blender and the same shots.
 import { stat } from 'node:fs/promises';
-import type { AgentEvent, AgentProgress } from '../src/generator/agent-events.ts';
+import { scriptHeadline, viewedAt, type AgentEvent, type AgentProgress } from '../src/generator/agent-events.ts';
 import type { ShotDone, ShotJob, ShotStatus } from '../src/storyboard/api.ts';
-import { shotName, type ShotRun } from '../src/storyboard/types.ts';
-import { runShotBuild, type ShotOptions } from './shot-agent.ts';
+import { parseNoteReplies, shotName, type LookTest, type ShotRun, type ShotTarget, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { runBlenderSequenceBuild, runBlenderShotBuild, type SequenceOptions } from './blender-shot-agent.ts';
+import { startSequenceRender, startTakeRender } from './blender-shot-render.ts';
+import { ensureVersion, saveVersion, shotFileInfo, type BlenderProject } from './blender-shot-store.ts';
+import { lookFile, lookRefs, removeLookTest, runLookTest, type LookOptions } from './look-test.ts';
+import { runShotBuild, type ShotOptions, type ShotResult } from './shot-agent.ts';
 import { scenePath } from './scene-store.ts';
-import { updateStoryboard } from './storyboard-store.ts';
+import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 
 /** Enough log for a long run without letting one runaway agent eat the server's memory. */
 const MAX_EVENTS = 2000;
 /** Runs kept per shot. */
 const KEEP_RUNS = 12;
+/** Look tests kept per storyboard; an older one's files go with it. */
+export const KEEP_LOOK_TESTS = 12;
 
 interface Live extends ShotJob { controller: AbortController }
 
@@ -20,7 +29,9 @@ let job: Live | null = null;
 let last: ShotDone | null = null;
 
 const publicJob = (j: Live, since: number): ShotJob => ({
-  id: j.id, board: j.board, scene: j.scene, name: j.name, engine: j.engine, model: j.model, direction: j.direction, started: j.started,
+  id: j.id, board: j.board, scene: j.scene, name: j.name, engine: j.engine, model: j.model, direction: j.direction, ...(j.target && { target: j.target }),
+  ...(j.sequence && { sequence: true, ...(j.shots && { shots: j.shots }) }), ...(j.look && { look: true }), ...(j.variant && { variant: j.variant }),
+  ...(j.batch && { batch: j.batch }), started: j.started,
   events: j.events.slice(Math.max(0, since)), ...(j.activity && { activity: j.activity }),
 });
 
@@ -32,7 +43,8 @@ export function stepsOf(events: AgentEvent[], max = 40): string[] {
     if (e.type === 'tool') {
       const a = e.arguments;
       const detail = Array.isArray(a.changes) ? `${a.changes.length} change${a.changes.length === 1 ? '' : 's'}`
-        : Array.isArray(a.ids) ? `${a.ids.length} objects` : a.scene !== undefined ? 'the whole scene' : '';
+        : Array.isArray(a.ids) ? `${a.ids.length} objects` : a.scene !== undefined ? 'the whole scene'
+          : typeof a.code === 'string' ? scriptHeadline(a.code) : viewedAt(a);
       open.push(lines.push(`${e.name}${detail ? ` · ${detail}` : ''}`) - 1);
     } else if (e.type === 'result') {
       const i = open.findLastIndex(k => lines[k].startsWith(e.name));
@@ -53,89 +65,274 @@ export function refusedWrites(events: AgentEvent[]) {
 }
 
 export interface ShotJobInput extends Omit<ShotOptions, 'signal' | 'onEvent' | 'onProgress'> {
+  /** Build a CS Motion scene (left out) or the Blender shot. */
+  target?: ShotTarget;
   /** The stopped run this one continues, recorded with the new run. */
   continues?: number;
   /** Told when the storyboard file has recorded the run. */
   onRecorded?(board: string): void;
 }
 
-export function startShotJob(input: ShotJobInput): ShotJob {
+/** The run options every job passes on to its agent. */
+type RunHooks = Pick<ShotOptions, 'signal' | 'onEvent' | 'onProgress'>;
+
+/** What sets one kind of job apart: what it builds, how it runs, where its run is recorded. */
+interface JobSpec {
+  doc: StoryboardDoc;
+  /** The scene it builds, or '' for the whole video. */
+  scene: string;
+  /** The scene file or Blender project it writes. */
+  name: string;
+  input: Pick<ShotJobInput, 'engine' | 'model' | 'direction' | 'fresh' | 'continuing' | 'continues' | 'onRecorded'>;
+  target?: ShotTarget;
+  /** The whole video, the scenes it was asked to work on (empty for all), and the edit notes it addresses. */
+  sequence?: { shots: string[]; notes: string[] };
+  /** A look test, the generated art direction it tests, and its place in a run of several. */
+  look?: true;
+  variant?: string;
+  batch?: { index: number; of: number };
+  /** Told once the run has ended and been recorded, and the next job may start. */
+  after?(done: ShotDone): void;
+  /** The Blender project a run changes: kept as a version before it starts and after it ends. */
+  project?: BlenderProject;
+  run(o: RunHooks): Promise<ShotResult>;
+  /** Whether the run saved what it builds since this time. */
+  savedSince(since: number): Promise<boolean>;
+  /** The storyboard with the run written into it. */
+  record(board: StoryboardDoc, run: ShotRun, done: ShotDone): StoryboardDoc;
+  /** Start the draft render a changed Blender project gets. */
+  draft?(): Promise<unknown>;
+}
+
+function launch(spec: JobSpec): ShotJob {
   // `last` is set exactly when the current job ends, so an unfinished job is the only thing in the way.
-  if (job && !last) throw Object.assign(new Error('A shot is already being built. Wait for it or stop it.'), { status: 409 });
-  const { doc, index } = input, scene = doc.scenes[index];
+  // The job stays after it ends, with its events, and `last` keeps the newest result even as the next job starts:
+  // a page polling a moment late still sees how its run ended when another one (the next of a batch) has begun.
+  if (running()) throw Object.assign(new Error('A shot is already being built. Wait for it or stop it.'), { status: 409 });
+  const { doc, input } = spec, blender = !!spec.project;
   const current: Live = {
     id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
-    board: doc.id, scene: scene.id, name: shotName(doc, index), engine: input.engine, model: input.model, direction: input.direction,
+    board: doc.id, scene: spec.scene, name: spec.name, engine: input.engine, model: input.model, direction: input.direction,
+    ...(spec.target && { target: spec.target }), ...(spec.sequence && { sequence: true, ...(spec.sequence.shots.length && { shots: spec.sequence.shots }) }),
+    ...(spec.look && { look: true }), ...(spec.variant && { variant: spec.variant }), ...(spec.batch && { batch: spec.batch }),
     started: Date.now(), events: [], controller: new AbortController(),
   };
   job = current;
-  last = null;
   // A finished message is an event; what came before it was the progress towards it.
   const push = (e: AgentEvent) => { current.activity = undefined; if (current.events.length < MAX_EVENTS) current.events.push(e); };
   const progress = (p: AgentProgress) => {
     const same = current.activity && current.activity.phase === p.phase && current.activity.tool === p.tool && p.chars >= current.activity.chars;
     current.activity = { ...p, since: same ? current.activity!.since : Date.now() };
   };
+  const tags = { ...(spec.target && { target: spec.target }), ...(spec.sequence && { sequence: true as const }), ...(spec.look && { look: true as const }) };
 
-  const record = async (done: ShotDone) => {
+  /** What a Blender run left behind, kept as a version to come back to, named for what the run did. */
+  const keep = async (done: ShotDone) => {
+    if (!spec.project || !done.written) return undefined;
+    const said = done.summary.split(/(?<=[.!?])\s/)[0] ?? '';
+    const asked = input.direction.trim();
+    const label = done.ok ? said || asked || 'Built by a run' : `Stopped (${done.error ?? 'unfinished'}): ${asked || 'the storyboard'}`;
+    return (await saveVersion(spec.project, { label, kind: 'run', run: current.started }).catch(() => null))?.id;
+  };
+
+  const record = async (done: ShotDone, version?: string) => {
     const steps = stepsOf(current.events);
     const run: ShotRun = {
       // A continuation carries on its stopped run's ask, so continuing it again still knows what was wanted.
       at: current.started, engine: current.engine, model: current.model, fresh: input.fresh,
       direction: input.continuing ? [input.continuing.direction.trim(), current.direction.trim()].filter(Boolean).join('\n\n') : current.direction,
       ok: done.ok, summary: done.summary, ...(done.error && { error: done.error }), seconds: Math.round(done.seconds), ...(done.cost !== undefined && { cost: done.cost }),
-      ...(steps.length && { steps }), ...(input.continues !== undefined && { continues: input.continues }),
+      ...(steps.length && { steps }), ...(input.continues !== undefined && { continues: input.continues }), ...(spec.target === 'blender' && { target: 'blender' as const }),
+      ...(version && { version }), ...(spec.sequence?.shots.length && { shots: spec.sequence.shots }),
+      ...(spec.sequence?.notes.length && { notes: spec.sequence.notes }),
     };
     await updateStoryboard(doc.id, board => {
       if (!board) throw new Error(`The storyboard "${doc.id}" is gone.`);
-      return {
-        ...board,
-        scenes: board.scenes.map(s => s.id !== scene.id ? s : {
-          ...s,
-          shot: {
-            ...s.shot,
-            // The shot is its scene file once one has been written; a failed first run leaves it unbuilt.
-            ...(done.written && { scene: done.name }),
-            // Only an answered run knows what was missing; a stopped or failed one keeps the last list.
-            ...(done.ok && { gaps: done.gaps }),
-            runs: [run, ...(s.shot?.runs ?? [])].slice(0, KEEP_RUNS),
-          },
-        }),
-      };
+      return spec.record(board, run, done);
     }).then(() => input.onRecorded?.(doc.id), e => push({ type: 'text', text: `Could not record the run in the storyboard: ${(e as Error).message}` }));
   };
 
-  runShotBuild({ ...input, signal: current.controller.signal, onEvent: push, onProgress: progress }).then(
+  /** A Blender project that changed is rendered as a draft straight away, so the storyboard plays the new version. */
+  const draft = async () => {
+    try { await spec.draft!(); return true; }
+    catch (e) { push({ type: 'text', text: `The draft render did not start: ${(e as Error).message}` }); return false; }
+  };
+
+  const options = { signal: current.controller.signal, onEvent: push, onProgress: progress };
+  // A Blender run changes the project's file: whatever is in it now (edits made by hand in Blender) is kept first.
+  (spec.project ? ensureVersion(spec.project, 'Before a run: edits made outside a run').then(() => spec.run(options)) : spec.run(options)).then(
     async r => {
       // An answer is not a finished shot when every save was refused: the agent gave up on writing, or was not
       // allowed to. That run stopped short, so it can be continued.
-      const refused = !r.written && refusedWrites(current.events);
+      const refused = !blender && !r.written && refusedWrites(current.events);
       const done: ShotDone = {
-        id: current.id, board: doc.id, scene: scene.id, name: r.name, finished: Date.now(), ok: !refused, written: r.written, summary: r.summary, gaps: r.gaps, seconds: r.seconds,
-        ...(refused && { error: 'It could not save the scene: every write it tried was refused.' }), ...(r.cost !== undefined && { cost: r.cost }),
+        id: current.id, board: doc.id, scene: spec.scene, name: r.name, finished: Date.now(), ok: !refused, written: r.written, summary: r.summary, gaps: r.gaps, seconds: r.seconds,
+        ...(refused && { error: 'It could not save the scene: every write it tried was refused.' }), ...(r.cost !== undefined && { cost: r.cost }), ...tags,
       };
-      await record(done);
+      await record(done, await keep(done));
+      if (spec.draft && r.written && await draft()) done.rendering = true;
       last = done;
+      spec.after?.(done);
     },
     async e => {
       const stopped = current.controller.signal.aborted;
       push({ type: 'done', reason: stopped ? 'stopped' : 'answered', text: '' });
       // A run stopped or failed after a write still leaves a shot behind.
-      const written = await stat(scenePath(current.name)).then(s => s.mtimeMs > current.started, () => false);
+      const written = await spec.savedSince(current.started);
       const done: ShotDone = {
-        id: current.id, board: doc.id, scene: scene.id, name: current.name, finished: Date.now(), ok: false, written, summary: '', gaps: [],
-        error: stopped ? 'Stopped.' : (e as Error).message, seconds: (Date.now() - current.started) / 1000,
+        id: current.id, board: doc.id, scene: spec.scene, name: current.name, finished: Date.now(), ok: false, written, summary: '', gaps: [],
+        error: stopped ? 'Stopped.' : (e as Error).message, seconds: (Date.now() - current.started) / 1000, ...tags,
       };
-      await record(done);
+      await record(done, await keep(done));
       last = done;
+      spec.after?.(done);
     },
   );
   return publicJob(current, 0);
 }
 
+export function startShotJob(input: ShotJobInput): ShotJob {
+  const { doc, index } = input, scene = doc.scenes[index], blender = input.target === 'blender', name = shotName(doc, index);
+  return launch({
+    doc, scene: scene.id, name, input, ...(blender && { target: 'blender' as const, project: name }),
+    run: o => blender ? runBlenderShotBuild({ ...input, ...o }) : runShotBuild({ ...input, ...o }),
+    /** Whether the run saved its shot: the scene file, or the Blender project. */
+    savedSince: since => blender
+      ? shotFileInfo(name).then(f => (f.modified ?? 0) > since)
+      : stat(scenePath(name)).then(s => s.mtimeMs > since, () => false),
+    record: (board, run, done) => ({
+      ...board,
+      scenes: board.scenes.map(s => s.id !== scene.id ? s : {
+        ...s,
+        shot: {
+          ...s.shot,
+          // The shot is its scene file once one has been written; a failed first run leaves it unbuilt.
+          ...(!blender && done.written && { scene: done.name }),
+          // Only an answered run knows what was missing; a stopped or failed one keeps the last list.
+          ...(!blender && done.ok && { gaps: done.gaps }),
+          runs: [run, ...(s.shot?.runs ?? [])].slice(0, KEEP_RUNS),
+        },
+      }),
+    }),
+    ...(blender && { draft: () => startTakeRender({ doc, index, quality: 'draft', onRecorded: input.onRecorded }) }),
+  });
+}
+
+export interface SequenceJobInput extends Omit<SequenceOptions, 'signal' | 'onEvent' | 'onProgress'> {
+  /** The stopped run this one continues, recorded with the new run. */
+  continues?: number;
+  /** Told when the storyboard file has recorded the run (and each shot of the draft that follows). */
+  onRecorded?(board: string): void;
+}
+
+/**
+ * Build or revise the whole video as one Blender sequence; the shots it worked on render as a draft after. A run
+ * that answered and changed the file has addressed the notes it was given, each with what it said about it.
+ */
+export function startSequenceJob(input: SequenceJobInput): ShotJob {
+  const { doc } = input, project = { sequence: doc.id }, notes = input.notes ?? [];
+  return launch({
+    doc, scene: '', name: doc.id, input, target: 'blender', sequence: { shots: input.focus, notes: notes.map(n => n.id) }, project,
+    run: o => runBlenderSequenceBuild({ ...input, ...o }),
+    savedSince: since => shotFileInfo(project).then(f => (f.modified ?? 0) > since),
+    record: (board, run, done) => {
+      const replies = parseNoteReplies(done.summary), addressed = done.ok && done.written;
+      return {
+        ...board,
+        sequence: {
+          ...board.sequence,
+          runs: [run, ...(board.sequence?.runs ?? [])].slice(0, KEEP_RUNS),
+          ...(board.sequence?.notes && {
+            notes: board.sequence.notes.map(n => !addressed || n.done || !run.notes?.includes(n.id) ? n
+              : { ...n, done: { at: Date.now(), run: run.at, ...(replies.has(n.n) && { reply: replies.get(n.n)!.slice(0, 1000) }) } }),
+          }),
+        },
+      };
+    },
+    draft: () => startSequenceRender({ doc, quality: 'draft', scenes: input.focus, onRecorded: input.onRecorded }),
+  });
+}
+
+export interface LookJobInput extends Omit<LookOptions, 'signal' | 'onEvent' | 'onProgress' | 'onStills' | 'from'> {
+  /** The earlier test whose stills this one restyles. */
+  from?: LookTest;
+  /** The generated art direction it tests; `notes` is its text. */
+  variant?: string;
+  batch?: { index: number; of: number };
+  onRecorded?(board: string): void;
+  /** Told once it has ended and been recorded. */
+  after?(done: ShotDone): void;
+}
+
+/**
+ * Test the art direction as stills. It takes the one place shot runs take: both drive Blender. When it ends the
+ * test is recorded in the storyboard, newest first, with the art direction and references it was given, so
+ * tests can be compared; the oldest beyond KEEP_LOOK_TESTS are dropped with their files.
+ */
+export function startLookJob(input: LookJobInput): ShotJob {
+  const { doc, from } = input;
+  let stills = 0, decided: string[] = [], review: LookTest['review'], kit: LookTest['kit'];
+  return launch({
+    doc, scene: '', name: input.id, input: { ...input, direction: '', fresh: !from }, target: 'blender', look: true,
+    ...(input.variant && { variant: input.variant }), ...(input.batch && { batch: input.batch }), ...(input.after && { after: input.after }),
+    run: async o => {
+      const r = await runLookTest({ ...input, ...o, ...(from && { from: { id: from.id, notes: from.notes } }), onStills: n => { stills = n; } });
+      ({ decided, review, kit } = r);
+      return r;
+    },
+    savedSince: since => stat(lookFile(doc.id, input.id)).then(s => s.mtimeMs > since, () => false),
+    record: (board, run, done) => {
+      const test: LookTest = {
+        id: input.id, at: run.at, notes: input.notes, refs: lookRefs(board, input.refs), moments: input.moments, engine: run.engine, model: run.model, render: input.render,
+        ...(from && { from: from.id }), ...(input.variant && { variant: input.variant }), ok: done.ok && stills > 0, ...(done.error ? { error: done.error } : !stills && done.ok ? { error: 'The run built nothing to render.' } : {}),
+        summary: done.summary, ...(decided.length && { decided }), stills, seconds: run.seconds, ...(run.cost !== undefined && { cost: run.cost }),
+        ...(input.spec && { spec: input.spec }), ...(review && { review }), ...(kit && { kit }),
+      };
+      const tests = [test, ...(board.lookTests ?? []).filter(t => t.id !== test.id)];
+      for (const old of tests.slice(KEEP_LOOK_TESTS)) removeLookTest(doc.id, old.id).catch(() => undefined);
+      return { ...board, lookTests: tests.slice(0, KEEP_LOOK_TESTS) };
+    },
+  });
+}
+
+/**
+ * Test several art directions on the same stills, one after another: the first builds them (or restyles `from`),
+ * every next one restyles the first one's file, so the sets are built once and each look starts from the same
+ * place. A test that is stopped, or leaves nothing to restyle, ends the run of them.
+ */
+export function startLookBatch(inputs: LookJobInput[]): ShotJob {
+  const of = inputs.length;
+  const next = (k: number, base: LookTest | undefined) => {
+    const input = inputs[k];
+    return startLookJob({
+      ...input, ...(base && { from: base }), batch: { index: k + 1, of },
+      after: done => {
+        if (k + 1 >= of || /^Stopped/.test(done.error ?? '')) return;
+        readStoryboard(input.doc.id).then(board => {
+          const made = board.lookTests?.find(t => t.id === input.id);
+          const first = base && k > 0 ? base : made;
+          if (!first?.stills) return;
+          next(k + 1, first);
+        }).catch(() => undefined);
+      },
+    });
+  };
+  return next(0, inputs[0].from);
+}
+
+/** The job that has not ended yet, if any. */
+const running = () => job && last?.id !== job.id ? job : null;
+
+/** The run going now, for what must wait for it: shotJobStatus().job is also the last one, once it has ended. */
+export function runningShotJob(): ShotJob | null {
+  const j = running();
+  return j && publicJob(j, Number.MAX_SAFE_INTEGER);
+}
+
 export function cancelShotJob() {
-  if (!job || last) return false;
-  job.controller.abort();
+  const j = running();
+  if (!j) return false;
+  j.controller.abort();
   return true;
 }
 

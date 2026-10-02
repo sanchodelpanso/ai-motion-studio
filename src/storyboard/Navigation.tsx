@@ -1,0 +1,81 @@
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
+
+export const WORKSPACES = [
+  { id: 'review', label: 'Review' },
+  { id: 'scenes', label: 'All scenes' },
+  { id: 'animatic', label: '2D animatic' },
+  { id: 'sequence', label: '3D sequence' },
+  { id: 'voice', label: 'Voice-over' },
+  { id: 'look', label: 'Look & style' },
+  { id: 'export', label: 'Export' },
+  { id: 'production', label: 'Production notes' },
+] as const;
+export type Workspace = typeof WORKSPACES[number]['id'];
+
+/** Roving focus keeps a tab set to one stop in the keyboard's Tab order. */
+export function Tabs<T extends string>({ id, label, items, value, onChange }: {
+  id: string; label: string; items: readonly { id: T; label: string }[]; value: T; onChange(value: T): void;
+}) {
+  return <div className="workspace-tabs" role="tablist" aria-label={label}>
+    {items.map((item, index) => <button key={item.id} id={`${id}-tab-${item.id}`} role="tab"
+      aria-selected={value === item.id} aria-controls={`${id}-panel-${item.id}`} tabIndex={value === item.id ? 0 : -1}
+      onClick={() => onChange(item.id)} onKeyDown={e => {
+        const next = e.key === 'ArrowRight' ? (index + 1) % items.length : e.key === 'ArrowLeft' ? (index + items.length - 1) % items.length
+          : e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : -1;
+        if (next < 0) return;
+        e.preventDefault();
+        onChange(items[next].id);
+        document.getElementById(`${id}-tab-${items[next].id}`)?.focus();
+      }}>{item.label}</button>)}
+  </div>;
+}
+
+export function SceneNavigator({ doc, index, built, onSelect }: {
+  doc: StoryboardDoc; index: number; built: boolean[]; onSelect(index: number): void;
+}) {
+  const [query, setQuery] = useState('');
+  const [chapter, setChapter] = useState('');
+  const list = useRef<HTMLDivElement>(null);
+  const needle = query.trim().toLocaleLowerCase();
+  const scenes = doc.scenes.map((scene, i) => ({ scene, i })).filter(({ scene, i }) =>
+    (!chapter || scene.chapter === chapter) && `${pad2(i + 1)} ${scene.title} ${scene.short} ${doc.categories[scene.category]?.label}`.toLocaleLowerCase().includes(needle));
+  useEffect(() => {
+    const root = list.current;
+    if (!root) return;
+    const reveal = () => {
+      const current = root.querySelector<HTMLElement>('[aria-current="true"]');
+      if (!current) return;
+      const a = root.getBoundingClientRect(), b = current.getBoundingClientRect();
+      if (b.left < a.left) root.scrollLeft -= a.left - b.left;
+      else if (b.right > a.right) root.scrollLeft += b.right - a.right;
+      if (b.top < a.top) root.scrollTop -= a.top - b.top;
+      else if (b.bottom > a.bottom) root.scrollTop += b.bottom - a.bottom;
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [index, query, chapter]);
+
+  return <aside className="scene-browser" aria-label="Scene navigator">
+    <div className="scene-browser-heading"><h2>Scenes</h2><span>{doc.scenes.length}</span></div>
+    <div className="scene-search">
+      <input type="search" aria-label="Search scenes" placeholder="Search scenes…" value={query} onChange={e => setQuery(e.target.value)} />
+      <select aria-label="Filter scenes by chapter" value={chapter} onChange={e => setChapter(e.target.value)}>
+        <option value="">All chapters</option>
+        {doc.chapters.map((c, i) => <option key={c.id} value={c.id}>{i + 1}. {c.title}</option>)}
+      </select>
+    </div>
+    <div className="scene-list" ref={list}>
+      {scenes.map(({ scene, i }) => <button key={scene.id} className="scene-item" aria-current={i === index ? 'true' : undefined}
+        aria-label={`Go to scene ${i + 1}: ${scene.title}`} onClick={() => onSelect(i)} style={{ '--cat': doc.categories[scene.category]?.color } as CSSProperties}>
+        <span className="scene-number">{pad2(i + 1)}</span>
+        <span className="scene-copy"><strong>{scene.short || scene.title}</strong><span>{timecode(scene.start)} <span aria-hidden="true">·</span> {durationOf(scene)}s{scene.hero ? ' · Hero' : ''}</span></span>
+        {built[i] && <span className="scene-built" title="Built in 3D">3D</span>}
+      </button>)}
+      {!scenes.length && <div className="scene-empty"><p>No scenes found.</p><button className="quiet" onClick={() => { setQuery(''); setChapter(''); }}>Clear filters</button></div>}
+    </div>
+    <div className="scene-browser-footer">Scene {pad2(index + 1)} of {doc.scenes.length}<span>{built.filter(Boolean).length} ready in 3D</span></div>
+  </aside>;
+}

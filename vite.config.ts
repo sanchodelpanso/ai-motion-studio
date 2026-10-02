@@ -3,12 +3,15 @@ import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { blenderApi } from './tools/vite-blender.ts';
+import { blenderShotsApi } from './tools/vite-blender-shots.ts';
 import { claudeApi } from './tools/vite-claude.ts';
 import { codexApi } from './tools/vite-codex.ts';
 import { generatorReviewApi } from './tools/vite-generator-review.ts';
 import { meshesApi } from './tools/vite-meshes.ts';
 import { scenesApi } from './tools/vite-scenes.ts';
 import { storyboardApi } from './tools/vite-storyboard.ts';
+import { videoApi } from './tools/vite-video.ts';
+import { voiceApi } from './tools/vite-voice.ts';
 
 /** Ollama's own OLLAMA_HOST convention allows "host:port" without a scheme, and 0.0.0.0 for "all interfaces". */
 function ollamaTarget(host = process.env.OLLAMA_HOST ?? '127.0.0.1:11434') {
@@ -39,9 +42,10 @@ function serverCacheDir() {
 export default defineConfig(({ command }) => ({
   ...(command === 'serve' && { cacheDir: serverCacheDir() }),
   // CLI and mesh APIs go first: the scenes API answers every other /api/ path itself.
-  plugins: [react(), blenderApi(), claudeApi(), codexApi(), generatorReviewApi(), meshesApi(), storyboardApi(), scenesApi()],
+  plugins: [react(), blenderApi(), blenderShotsApi(), claudeApi(), codexApi(), generatorReviewApi(), meshesApi(), storyboardApi(), voiceApi(), videoApi(), scenesApi()],
   server: {
-    watch: { ignored: ['**/renders/**'] },
+    // Blender shots save their .blend and simulation caches as they are built: nothing the page imports.
+    watch: { ignored: ['**/renders/**', '**/blender/shots/**'] },
     // The generator talks to a local Ollama through the dev server, so the browser needs no CORS setup.
     proxy: { '/ollama': { target: ollamaTarget(), changeOrigin: true, rewrite: path => path.replace(/^\/ollama/, '') } },
   },

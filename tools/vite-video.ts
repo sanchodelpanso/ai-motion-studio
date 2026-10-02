@@ -1,0 +1,84 @@
+import { existsSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
+import path from 'node:path';
+import type { ServerResponse } from 'node:http';
+import type { Plugin } from 'vite';
+import type { VideoRequest } from '../src/voice/api.ts';
+import { serveFile } from './serve-file.ts';
+import { appendVideo, cancelVideo, finishVideo, listVideos, startVideo, VIDEO_DIR } from './video-export.ts';
+import { readBody, sameOrigin } from './vite-claude.ts';
+
+const reply = (res: ServerResponse, status: number, body: unknown) => {
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json');
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(JSON.stringify(body));
+};
+
+const BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
+const FILE = /^[a-z0-9][a-z0-9_.-]{0,120}\.(mp4|srt)$/;
+
+/**
+ * Exporting a storyboard as a video. The page encodes the frames; this side stores them and muxes the MP4.
+ *   POST /api/video/start               VideoRequest → {id}
+ *   POST /api/video/<id>/chunk          encoded H.264 (Annex B), appended in the order sent
+ *   POST /api/video/<id>/finish         mux with the voice-over and subtitles → VideoFile
+ *   POST /api/video/<id>/cancel
+ *   GET  /api/video/files?board=<name>  exported videos, newest first
+ *   GET  /api/video/file/<name>         an exported .mp4 or .srt from renders/video/
+ *   DELETE /api/video/file/<name>.mp4   delete an exported video, and its .srt
+ */
+export function videoApi(): Plugin {
+  return {
+    name: 'cs-motion-video',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const [url, query] = (req.url ?? '').split('?');
+        if (!url.startsWith('/api/video/')) return next();
+        if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });
+        try {
+          if (url === '/api/video/start' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as Partial<VideoRequest>;
+            if (typeof body.board !== 'string' || !BOARD.test(body.board)) return reply(res, 400, { error: 'Say which storyboard.' });
+            const request: VideoRequest = {
+              board: body.board, width: Number(body.width), height: Number(body.height), fps: Number(body.fps),
+              from: Number(body.from), to: Number(body.to), subtitles: body.subtitles === true,
+              label: typeof body.label === 'string' ? body.label.slice(0, 80) : body.board,
+              ...(typeof body.volume === 'number' && { volume: body.volume }),
+            };
+            return reply(res, 200, await startVideo(request));
+          }
+          if (url === '/api/video/files' && req.method === 'GET') {
+            const board = new URLSearchParams(query ?? '').get('board') ?? '';
+            return reply(res, 200, BOARD.test(board) ? await listVideos(board) : []);
+          }
+          const file = /^\/api\/video\/file\/([^/]+)$/.exec(url);
+          if (file && req.method === 'DELETE') {
+            const name = decodeURIComponent(file[1]);
+            if (!FILE.test(name) || !name.endsWith('.mp4')) return reply(res, 400, { error: 'Not an exported video.' });
+            await Promise.all([name, name.replace(/\.mp4$/, '.srt')].map(f => rm(path.join(VIDEO_DIR, f), { force: true })));
+            return reply(res, 200, { ok: true });
+          }
+          if (file && (req.method === 'GET' || req.method === 'HEAD')) {
+            const name = decodeURIComponent(file[1]);
+            if (!FILE.test(name)) return reply(res, 400, { error: 'Not an exported file.' });
+            const full = path.join(VIDEO_DIR, name);
+            if (!existsSync(full)) return reply(res, 404, { error: 'No such video.' });
+            return await serveFile(req, res, full, name.endsWith('.mp4') ? 'video/mp4' : 'application/x-subrip');
+          }
+          const action = /^\/api\/video\/([a-z0-9]+)\/(chunk|finish|cancel)$/.exec(url);
+          if (action && req.method === 'POST') {
+            const [, id, verb] = action;
+            if (verb === 'chunk') return reply(res, 200, await appendVideo(id, req));
+            if (verb === 'finish') return reply(res, 200, await finishVideo(id));
+            return reply(res, 200, await cancelVideo(id));
+          }
+          reply(res, 404, { error: 'Not found' });
+        } catch (e) {
+          const err = e as NodeJS.ErrnoException & { status?: number };
+          reply(res, err.status ?? (err.code === 'ENOENT' ? 404 : err instanceof SyntaxError ? 400 : 500), { error: err.code === 'ENOENT' ? 'No such storyboard.' : err.message });
+        }
+      });
+    },
+  };
+}

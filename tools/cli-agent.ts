@@ -75,6 +75,8 @@ export interface CliAgentOptions {
   model: string;
   effort: string;
   server: McpServerSpec;
+  /** The most this run may spend, in US dollars (Claude only). Default MAX_BUDGET_USD. */
+  budget?: number;
   signal?: AbortSignal;
   onEvent?(e: AgentEvent): void;
   /** Live progress within a turn, a few times a second. Claude only: it streams the partial messages. */
@@ -166,7 +168,7 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
         '--system-prompt', o.system,
         '--mcp-config', config, '--strict-mcp-config',
         '--tools', '', '--allowedTools', ...allowed,
-        '--disable-slash-commands', '--no-session-persistence', '--max-budget-usd', MAX_BUDGET_USD,
+        '--disable-slash-commands', '--no-session-persistence', '--max-budget-usd', String(o.budget ?? MAX_BUDGET_USD),
         ...(o.onProgress ? ['--include-partial-messages'] : []),
       ],
       stdin: o.prompt,

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { PictureSlot, pictureTexture } from './pictures';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { PALETTE, type Props, type Vec3 } from '../engine';
 import { extrudeGeometry, latheGeometry, meshGeometry, tubeGeometry, type Built, type Caps, type P2 } from './geometry';
@@ -34,6 +35,8 @@ export abstract class Primitive {
   private materials: { m: THREE.Material; base: number }[] = [];
   private meshes: THREE.Mesh[] = [];
   private opacity = 1;
+  /** Settles once any file this object shows (a model, a picture) has loaded or failed. Captures wait for it. */
+  loading: Promise<unknown> = Promise.resolve();
 
   constructor(readonly id: string) {
     this.root.userData.primId = id;
@@ -123,6 +126,30 @@ function modelMaterial(m: THREE.MeshStandardMaterial, p: Props, forceDoubleSided
     m.side = side;
     m.needsUpdate = true;
   }
+}
+
+/** A part's `texture`: its picture as the material's map, repeated as `textureRepeat` asks. */
+class PartTexture {
+  private map: THREE.Texture | null = null;
+  readonly slot: PictureSlot;
+
+  constructor(private mat: THREE.MeshStandardMaterial, label: string) {
+    this.slot = new PictureSlot(img => {
+      this.map?.dispose();
+      this.map = img ? pictureTexture(img) : null;
+      this.mat.map = this.map;
+      this.mat.needsUpdate = true;
+    }, label);
+  }
+
+  update(p: Props) {
+    this.slot.set(s(p.texture ?? ''));
+    const [u, v] = Array.isArray(p.textureRepeat) ? p.textureRepeat as number[] : [1, 1];
+    this.map?.repeat.set(u || 1, v || 1);
+    return this.slot.loading;
+  }
+
+  dispose() { this.map?.dispose(); }
 }
 
 function setGeometry(mesh: THREE.Mesh, key: string, current: { key: string }, build: () => THREE.BufferGeometry) {
@@ -451,6 +478,7 @@ class Shape extends Primitive {
   private mat = this.track(standard());
   private body = this.mesh(new THREE.BufferGeometry(), this.mat);
   private geo = { key: '' };
+  private picture = new PartTexture(this.mat, `Shape "${this.id}"`);
 
   update(p: Props) {
     const [x, y, z] = v3(p.size);
@@ -476,6 +504,12 @@ class Shape extends Primitive {
       }
     });
     modelMaterial(this.mat, p, p.shape === 'plane' || p.shape === 'ring');
+    this.loading = this.picture.update(p);
+  }
+
+  dispose() {
+    this.picture.dispose();
+    super.dispose();
   }
 }
 
@@ -492,6 +526,7 @@ abstract class Part extends Primitive {
   private key = '';
   private open = false;
   private skeleton: THREE.Skeleton | null = null;
+  private picture = new PartTexture(this.mat, `Part "${this.id}"`);
 
   protected abstract build(p: Props): Built;
   protected abstract shapeOf(p: Props): unknown[];
@@ -507,6 +542,7 @@ abstract class Part extends Primitive {
       this.rebuild(built.geometry, skin, ctx);
     }
     modelMaterial(this.mat, p, this.open);
+    this.loading = this.picture.update(p);
   }
 
   /** Hangs the new geometry on a plain mesh, or on a skinned one bound to the part's bones. */
@@ -532,6 +568,7 @@ abstract class Part extends Primitive {
 
   dispose() {
     this.skeleton?.dispose();
+    this.picture.dispose();
     super.dispose();
   }
 }

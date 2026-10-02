@@ -1,0 +1,31 @@
+{
+  "versions": [
+    {
+      "id": "v3",
+      "at": 1790876850636,
+      "label": "Finished the contour-style 3D shot: the phone becomes numbered pixels, a sage row survives the simulated crumble, and six tiles flip beneath the title.",
+      "kind": "run",
+      "run": 1790876364683,
+      "bytes": 7340991
+    },
+    {
+      "id": "v2",
+      "at": 1790876256069,
+      "label": "Stopped (Claude CLI: You've hit your session limit · resets 11:10pm (Europe/Warsaw)): Lets rework this scene in style attached on image",
+      "kind": "run",
+      "run": 1790875810570,
+      "bytes": 7345363
+    },
+    {
+      "id": "v1",
+      "at": 1790875810577,
+      "label": "The shot as it was before versions were kept",
+      "kind": "edits",
+      "bytes": 7306986
+    }
+  ],
+  "working": {
+    "version": "v3",
+    "mtime": 1790876832240.4734
+  }
+}

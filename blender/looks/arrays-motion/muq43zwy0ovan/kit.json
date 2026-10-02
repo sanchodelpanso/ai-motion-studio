@@ -1,0 +1,37 @@
+{
+  "materials": [
+    "Blue Accent",
+    "Blue Deep",
+    "Blue Light",
+    "Blue Mid",
+    "Caption Grey",
+    "Card White",
+    "Paper",
+    "Paper White",
+    "Type Ink"
+  ],
+  "nodeGroups": [],
+  "world": "Cool Sky",
+  "engine": "CYCLES",
+  "view": {
+    "transform": "Standard",
+    "look": "None",
+    "exposure": 0,
+    "gamma": 1
+  },
+  "filter": 1.5,
+  "freestyle": {
+    "thickness": 1,
+    "color": "#24335E",
+    "linestyle": "Ink Line"
+  },
+  "camera": {
+    "type": "ORTHO",
+    "orthoScale": 36,
+    "rotation": [
+      54.74,
+      0,
+      45
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "materials": [
+    "Graphite",
+    "Graphite Dark",
+    "Ink Mauve (other data)",
+    "Ink Olive (other data)",
+    "Ink Sage (access)",
+    "Panel Dark",
+    "Signal Brick (error)",
+    "Signal Mauve (other data)",
+    "Signal Ochre (cost)",
+    "Signal Olive (other data)",
+    "Signal Sage (access)",
+    "Type Bone"
+  ],
+  "nodeGroups": [
+    "Toon Ink"
+  ],
+  "world": "Charcoal World",
+  "compositor": "Signal Bloom",
+  "engine": "BLENDER_EEVEE",
+  "view": {
+    "transform": "Standard",
+    "look": "None",
+    "exposure": 0,
+    "gamma": 1
+  },
+  "filter": 1,
+  "freestyle": {
+    "thickness": 1.3,
+    "color": "#8FE07C",
+    "linestyle": "Neon Stroke Sage"
+  },
+  "camera": {
+    "type": "PERSP",
+    "lens": 50,
+    "rotation": [
+      21.94,
+      0,
+      0
+    ]
+  }
+}

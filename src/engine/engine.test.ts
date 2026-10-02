@@ -357,3 +357,36 @@ test('the finish and the camera focus are checked like everything else', () => {
   assert.match(text, /rwo/);
   assert.match(formatIssues(validateScene(scene(objects, [{ do: 'camera' }]))), /needs position, lookAt, fov, aperture or focus/);
 });
+
+test('pictures: image, mosaic and part textures take pictures inside scenes/ and nothing else', () => {
+  const ok = validateScene(scene([
+    { id: 'photo', type: 'image', src: 'refs/gallery.png', width: 16, lit: false, crop: [[0.1, 0.2], [0.6, 0.9]] },
+    { id: 'tiles', type: 'mosaic', src: 'refs/gallery.jpg', cols: 24, pixelate: 0, tone: 'grey', values: true, hidden: [[20, 9], [20, 10]] },
+    { id: 'crate', type: 'shape', texture: 'images/wood.webp', textureRepeat: [2, 1], color: '#ffffff' },
+  ], [{ do: 'to', target: 'tiles', props: { pixelate: 1, dim: 0.5 } }]));
+  assert.deepEqual(ok.errors, []);
+  const bad = formatIssues(validateScene(scene([
+    { id: 'a', type: 'image', src: '../secret.png' },
+    { id: 'b', type: 'image', src: 'refs/notes.txt' },
+    { id: 'c', type: 'mosaic', src: 'refs/x.png', hidden: [[1, -2]], cols: 500 },
+    { id: 'd', type: 'shape', texture: 'wood' },
+  ], [])));
+  assert.match(bad, /objects\[0\] \(a\)\.src: expected a PNG, JPEG or WebP path/);
+  assert.match(bad, /objects\[1\] \(b\)\.src/);
+  assert.match(bad, /hidden: expected up to 4096 \[row, col\] pairs/);
+  assert.match(bad, /cols/);
+  assert.match(bad, /objects\[3\] \(d\)\.texture/);
+  // A mesh has no surface coordinates to wrap a picture with.
+  assert.match(formatIssues(validateScene(scene([{ id: 'm', type: 'mesh', texture: 'refs/x.png' }], []))), /has no property "texture"|unknown property "texture"|texture/);
+});
+
+test('a mosaic animates pixelate and dim, and its picture settings switch at once', () => {
+  const c = compile(scene([{ id: 't', type: 'mosaic', src: 'refs/x.png', pixelate: 0 }], [
+    { do: 'to', target: 't', props: { pixelate: 1 }, duration: 2 },
+    { do: 'set', target: 't', props: { tone: 'grey', hidden: [[0, 0]] } },
+  ]));
+  near(sample(c, 1).objects.t.pixelate as number, 0.5);
+  assert.equal(sample(c, 1).objects.t.tone, 'color');
+  assert.deepEqual(sample(c, 2.5).objects.t.hidden, [[0, 0]]);
+  assert.deepEqual(sample(c, 0).objects.t.crop, [[0, 0], [1, 1]]);
+});

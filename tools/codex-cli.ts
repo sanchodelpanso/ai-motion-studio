@@ -155,11 +155,12 @@ export async function runCodex(turn: CodexTurn, opts: {
 
 /** ChatClient for Node scripts; the browser uses CodexCliClient through the Vite server. */
 export class NodeCodexClient implements ChatClient {
-  constructor(private effort: CodexEffort = 'medium') {}
+  /** `json` false: the replies asked for are code or prose, so Codex is not told to answer in JSON. */
+  constructor(private effort: CodexEffort = 'medium', private json = true) {}
 
   async chat(req: ChatRequest): Promise<ChatResult> {
     let text = '';
-    const done = await runCodex(toCodexTurn(req.messages), {
+    const done = await runCodex(toCodexTurn(req.messages, this.json), {
       model: req.model, effort: this.effort, format: req.format, signal: req.signal,
       onEvent: e => {
         if (e.type === 'thinking') req.onStatus?.('thinking');

@@ -1,0 +1,16 @@
+{
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1790910270833,
+      "label": "Stopped (Claude CLI: You've hit your session limit · resets 8am (Europe/Warsaw)): dont use isometric view that much only where it might be usefull but keep overall style to art direction",
+      "kind": "run",
+      "run": 1790905794229,
+      "bytes": 2969439
+    }
+  ],
+  "working": {
+    "version": "v1",
+    "mtime": 1790910246173.6846
+  }
+}

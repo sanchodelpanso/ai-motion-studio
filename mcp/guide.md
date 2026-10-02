@@ -54,6 +54,13 @@ Then `{ "do": "by", "target": "shoulder", "props": { "rotation": [0, 0, 120] } }
 - Readable text: block text is half the block height by default; annotation text ≥ 0.3 units; captions ≤ 90 characters. Numbers read best in blocks; words read best in captions and text objects.
 - Lighting "studio" for most scenes; "dramatic" for a reveal; "soft" for dense diagrams.
 
+## Pictures: photos, textures and mosaics
+Pictures live in scenes/ (list_images shows them with their pixel sizes); the user's style references are there too, in refs/, so a scene can show the very photo it was given. Three ways to use one, each with `crop` ([[left, top], [right, bottom]] as fractions) to take part of it:
+- `image`: the picture on a flat plane facing +z, its height from its own proportions. A photo as the backdrop of an opening shot (`lit: false` keeps its exact colors, and a front-on camera filling the frame with it reads as the photo itself), a painting inside a modeled frame, a poster on a wall, a phone screen.
+- `texture` on a shape, extrude, lathe or tube: the picture wrapped onto a part, with `color: "#ffffff"` so it is not tinted. A canvas in its frame, a label on a bottle, wood on a crate.
+- `mosaic`: the picture sampled into cols × rows tiles: an image as the grid of numbers a computer stores. Animate `pixelate` from 0 (the smooth picture) to 1 (raised tiles) to turn a picture into its pixels; `tone: "grey"` and `values: true` print each pixel's 0-255 brightness on its tile. To lift cells out (a row read as an array), list them in `hidden` and put blocks exactly where they were, using the cell formula in the reference, then move the blocks. `dim` pushes the rest of the mosaic back.
+- Photo to pixels in one continuous shot: an `image` of the whole photo, and a `mosaic` of the same file with `crop` set to the part that turns into tiles, sized and placed exactly over that part of the image (its width is the crop's share of the image width), a hair in front of it. The mosaic at `pixelate` 0 is invisible against the photo; animating it to 1 turns just that part into tiles.
+
 ## Finish: from diagram to photograph
 The finish is what makes a shot look filmed rather than drawn. It is off by default; turn it on for any shot that should feel like motion design rather than a diagram.
 - A tactile, physical look: `stage.ao` 0.7-1 (surfaces darken where they meet, things sit on each other), `stage.shadowSoftness` 0.4-0.6 (a large soft key light), `stage.vignette` 0.3, `stage.grain` 0.2.

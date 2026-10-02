@@ -1,5 +1,5 @@
-import { ASPECTS, CAMERA_PROPS, EASES, LIGHTING_PRESETS, PRIMITIVES, STAGE_LIMITS, STEP_COMMON, VERBS, propsFor, type ParamSpec, type PropSpec } from './registry.ts';
-import { HEX, MAX_FACE_INDICES, insidePolygon, isFaces, isPoints, isVec, selfCrossing } from './math.ts';
+import { ASPECTS, CAMERA_PROPS, EASES, IMAGE_SRC, LIGHTING_PRESETS, PRIMITIVES, STAGE_LIMITS, STEP_COMMON, VERBS, propsFor, type ParamSpec, type PropSpec } from './registry.ts';
+import { HEX, MAX_FACE_INDICES, insidePolygon, isCell, isFaces, isPoints, isVec, selfCrossing } from './math.ts';
 import { CAMERA_ID, CAMERA_STEP_KEYS, advance, compile, resolveAt, stepDuration, stepSpan, targetsOf, type TimingContext } from './timeline.ts';
 import type { SceneDoc, Step } from './types.ts';
 
@@ -76,6 +76,10 @@ export function checkPropValue(spec: PropSpec, v: unknown, ids: Set<string>): st
     case 'faces': return isFaces(v) && v.length >= 1 && v.length <= 1024
       ? null
       : `expected 1-1024 faces, each 3-${MAX_FACE_INDICES} non-negative vertex indices like [0, 1, 2], got ${q(v)}`;
+    case 'image': return v === '' || (typeof v === 'string' && IMAGE_SRC.test(v)) ? null
+      : `expected a PNG, JPEG or WebP path inside scenes/ like "refs/photo.jpg" (list_images shows them), got ${q(v)}`;
+    case 'cells': return Array.isArray(v) && v.length <= 4096 && v.every(isCell) ? null
+      : `expected up to 4096 [row, col] pairs of whole numbers from 0, like [[24, 21], [24, 22]], got ${q(v)}`;
     case 'ids': {
       if (!Array.isArray(v) || !v.every(id => typeof id === 'string')) return `expected a list of object ids like ["spine", "neck"], got ${q(v)}`;
       if (v.length > 64) return 'at most 64 ids';

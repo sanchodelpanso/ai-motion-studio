@@ -1,13 +1,41 @@
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
-import { BLOCKING_AT, MAX_BLOCKING_CHARS, type ShotEngine, type ShotRequest } from '../src/storyboard/api.ts';
-import { carryProduction, checkStoryboard, mergeStoryboard, type StoryboardPatch } from '../src/storyboard/types.ts';
+import { VARIANT_COUNTS, MAX_ASK_CHARS, MAX_VARIANT_REFS } from '../src/storyboard/look-variants.ts';
+import { BLOCKING_AT, LOOK_PRESETS, MAX_ANIMATIC_FRAMES, MAX_BLOCKING_CHARS, MAX_KEY_FRAMES, MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type AnimaticRequest, type BoardJobRequest, type LookTestRequest, type VariantsJobRequest, type SequenceRequest, type ShotEngine, type ShotRequest } from '../src/storyboard/api.ts';
+import { BOARD_MINUTES } from '../src/storyboard/generate.ts';
+import { animaticJobStatus, cancelAnimaticJob, restoreAnimatic, startAnimaticJob } from './animatic-job.ts';
+import { boardJobStatus, cancelBoardJob, startBoardJob } from './storyboard-job.ts';
+import { removeStoryboard } from './storyboard-delete.ts';
+import { voiceJobStatus } from './voice.ts';
+import { LOOK_ID, MAX_LOOK_MOMENTS, MAX_NOTE_CHARS, NOTE_ID, carryProduction, checkStoryboard, durationOf, mergeStoryboard, openNotes, sameMoments, scenesIn, type LookRender, type LookVariant, type StoryboardDoc, type StoryboardPatch } from '../src/storyboard/types.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
-import { startShotJob, cancelShotJob, shotJobStatus } from './shot-job.ts';
+import { takeRenderStatus } from './blender-shot-render.ts';
+import { exportKit, lookFile, lookStillsDir, removeLookTest } from './look-test.ts';
+import { serveFile } from './serve-file.ts';
+import { cancelVariantsJob, startVariantsJob, variantsJobStatus } from './look-variants-job.ts';
+import { runningShotJob, startLookBatch, startLookJob, startSequenceJob, startShotJob, cancelShotJob, shotJobStatus, type LookJobInput } from './shot-job.ts';
 import { STORYBOARDS_DIR, listStoryboards, readStoryboard, updateStoryboard } from './storyboard-store.ts';
 
 const ENGINES: ShotEngine[] = ['ollama', 'claude', 'codex'];
+const bad = (message: string) => Object.assign(new Error(message), { status: 400 });
+
+/** A note change the page sends: new notes inside the video with something to say, changes to notes that exist. */
+function checkNotes(notes: NonNullable<StoryboardPatch['notes']>, doc: StoryboardDoc) {
+  const ids = new Set((doc.sequence?.notes ?? []).map(n => n.id));
+  for (const a of notes.add ?? []) {
+    if (!a || typeof a.id !== 'string' || !NOTE_ID.test(a.id)) throw bad('A new note needs an id of 4 to 24 lowercase letters and digits.');
+    if (typeof a.start !== 'number' || typeof a.end !== 'number' || !(a.start >= 0 && a.end > a.start && a.end <= doc.duration + 0.5)) throw bad(`A note's range must lie inside the video (0–${doc.duration} s), its end after its start.`);
+    if (typeof a.text !== 'string' || !a.text.trim() || a.text.length > MAX_NOTE_CHARS) throw bad(`Say what to change, in at most ${MAX_NOTE_CHARS} characters.`);
+    if (typeof a.at !== 'number') throw bad('A new note needs the time it was written.');
+  }
+  const unknown = [...Object.keys(notes.change ?? {}), ...(notes.remove ?? [])].filter(id => !ids.has(id));
+  if (unknown.length) throw Object.assign(new Error(`No note ${unknown.map(id => `"${id}"`).join(', ')} in "${doc.id}".`), { status: 404 });
+  for (const c of Object.values(notes.change ?? {})) {
+    if (c.text !== undefined && (typeof c.text !== 'string' || !c.text.trim() || c.text.length > MAX_NOTE_CHARS)) throw bad(`A note says what to change, in at most ${MAX_NOTE_CHARS} characters.`);
+  }
+}
 
 const reply = (res: ServerResponse, status: number, body: unknown) => {
   res.statusCode = status;
@@ -17,16 +45,38 @@ const reply = (res: ServerResponse, status: number, body: unknown) => {
 };
 
 const png = (dataUrl: string) => Buffer.from(dataUrl.replace(/^data:image\/png;base64,/, ''), 'base64');
+const PICTURE = /^data:image\/(png|jpeg);base64,/;
+/** An uploaded reference picture, as /api/assets/reference names it. */
+const REF_PATH = /^refs\/[a-z0-9_-]+\.(png|jpe?g|webp)$/;
+const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), 'base64');
 
 /**
  * Storyboards and the 3D shots built from their scenes.
  *   GET   /api/storyboards               every storyboard in storyboards/
  *   GET   /api/storyboards/<name>        one storyboard
  *   PUT   /api/storyboards/<name>        import a (newer cut of a) storyboard; production state carries over
- *   PATCH /api/storyboards/<name>        {look?, shots?: {<scene id>: {...}}} change the look or a shot
+ *   PATCH /api/storyboards/<name>        {look?, voice?, shots?: {<scene id>: {...}}, narration?: {<scene id>: [...]}}
+ *                                        change the look, the voice-over, a shot or a scene's narration
+ *   DELETE /api/storyboards/<name>       delete it and everything made for it (not while anything runs on it)
  *   GET   /api/shots/status?since=N      the running shot build and its events after N, and the last result
  *   POST  /api/shots/build               ShotRequest: build or revise one scene's shot
+ *   POST  /api/shots/sequence            SequenceRequest: build or revise the whole video as one Blender sequence
  *   POST  /api/shots/cancel              stop the running build
+ *   POST  /api/looks/test                LookTestRequest: test the art direction as stills (followed like a build)
+ *   GET   /api/looks/<board>/<test>/<NNNN>.jpg   a look test's still
+ *   POST  /api/looks/delete              {board, test}: remove a look test and its files
+ *   POST  /api/looks/apply               {board, test}: make a test's look the one every run reads, with its kit
+ *   POST  /api/looks/variants/start      VariantsJobRequest: write art directions to try
+ *   GET   /api/looks/variants/status     the art directions being written, and the last result
+ *   POST  /api/looks/variants/cancel
+ *   POST  /api/looks/variants/delete     {board, variant}: forget a written art direction
+ *   POST  /api/storyboards-new/start     BoardJobRequest: write a new storyboard from a prompt
+ *   GET   /api/storyboards-new/status    the storyboard being written, and the last result
+ *   POST  /api/storyboards-new/cancel
+ *   POST  /api/animatics/start           AnimaticRequest: draw a storyboard's 2D animatic, some of its scenes again, or redo its look
+ *   GET   /api/animatics/<board>/status  the animatic being drawn, and the last result
+ *   POST  /api/animatics/cancel          {board}
+ *   POST  /api/animatics/restore         {board}: swap in the animatic as it was before the last run
  * Open pages hear `cs-motion:storyboard-changed` whenever a storyboard file changes.
  */
 export function storyboardApi(): Plugin {
@@ -41,16 +91,80 @@ export function storyboardApi(): Plugin {
 
       server.middlewares.use(async (req, res, next) => {
         const [url, query] = (req.url ?? '').split('?');
-        if (!url.startsWith('/api/storyboards') && !url.startsWith('/api/shots/')) return next();
+        if (!url.startsWith('/api/storyboards') && !url.startsWith('/api/shots/') && !url.startsWith('/api/looks/') && !url.startsWith('/api/animatics/')) return next();
         // A build runs a language model and writes files, and a storyboard is the brief it follows: only this
         // server's own pages may ask for either.
         if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });
         try {
           if (url === '/api/storyboards' && req.method === 'GET') return reply(res, 200, await listStoryboards());
+          if (url === '/api/storyboards-new/status' && req.method === 'GET') return reply(res, 200, boardJobStatus());
+          if (url === '/api/storyboards-new/cancel' && req.method === 'POST') return reply(res, 200, { ok: cancelBoardJob() });
+          if (url === '/api/storyboards-new/start' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as Partial<BoardJobRequest>;
+            if (typeof body.prompt !== 'string' || body.prompt.trim().length < 8) return reply(res, 400, { error: 'Say what the video is about, in a sentence or two.' });
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
+            if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
+            const minutes = Number(body.minutes);
+            if (!(BOARD_MINUTES as readonly number[]).includes(minutes)) return reply(res, 400, { error: `Length must be one of ${BOARD_MINUTES.join(', ')} minutes.` });
+            return reply(res, 202, startBoardJob({
+              prompt: body.prompt.slice(0, 8000), minutes, engine: body.engine as ShotEngine, model: body.model,
+              ...(typeof body.look === 'string' && body.look.trim() && { look: body.look.slice(0, 4000) }),
+              ...(typeof body.effort === 'string' && { effort: body.effort }),
+              onSaved: changed,
+            }));
+          }
+          const animaticStatus = /^\/api\/animatics\/([^/]+)\/status$/.exec(url);
+          if (animaticStatus && req.method === 'GET') return reply(res, 200, animaticJobStatus(decodeURIComponent(animaticStatus[1])));
+          if (url === '/api/animatics/cancel' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as { board?: unknown };
+            return reply(res, 200, { ok: typeof body.board === 'string' && cancelAnimaticJob(body.board) });
+          }
+          if (url === '/api/animatics/restore' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as { board?: unknown };
+            if (typeof body.board !== 'string') return reply(res, 400, { error: 'Say which storyboard.' });
+            return reply(res, 200, (await restoreAnimatic(body.board)).doc);
+          }
+          if (url === '/api/animatics/start' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as Partial<AnimaticRequest>;
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
+            if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
+            if (typeof body.board !== 'string') return reply(res, 400, { error: 'Say which storyboard.' });
+            const doc = await readStoryboard(body.board), scenes = body.scenes ?? [];
+            if (!Array.isArray(scenes) || !scenes.every(id => typeof id === 'string' && doc.scenes.some(s => s.id === id))) return reply(res, 400, { error: 'scenes must be scene ids of this storyboard.' });
+            if (body.direction !== undefined && (typeof body.direction !== 'string' || body.direction.length > 4000)) return reply(res, 400, { error: 'Say what to change in at most 4000 characters.' });
+            if (body.restyle !== undefined && body.restyle !== 'style' && body.restyle !== 'scenes') return reply(res, 400, { error: 'restyle must be "style" or "scenes".' });
+            const blocking = body.blocking ?? {};
+            if (!blocking || typeof blocking !== 'object' || Array.isArray(blocking) || !Object.entries(blocking).every(([id, b]) => doc.scenes.some(s => s.id === id)
+              && !!b && Array.isArray(b.at) && b.at.length <= MAX_ANIMATIC_FRAMES && b.at.every(t => typeof t === 'number' && t >= 0)
+              && Array.isArray(b.frames) && b.frames.length === b.at.length && b.frames.every(f => typeof f === 'string' && PICTURE.test(f) && f.length <= MAX_SEQUENCE_FRAME_CHARS))) {
+              return reply(res, 400, { error: `blocking must map scene ids to at most ${MAX_ANIMATIC_FRAMES} frames each ({at: seconds, frames: PNG or JPEG data URLs}).` });
+            }
+            return reply(res, 202, startAnimaticJob({
+              doc, engine: body.engine as ShotEngine, model: body.model,
+              ...(typeof body.effort === 'string' && { effort: body.effort }),
+              ...(body.direction?.trim() && { direction: body.direction }),
+              ...(scenes.length && { scenes }),
+              ...(body.restyle && { restyle: body.restyle }),
+              ...(body.restyle && Object.keys(blocking).length && { blocking }),
+              onSaved: changed,
+            }));
+          }
           const board = /^\/api\/storyboards\/([^/]+)$/.exec(url);
           if (board) {
             const name = decodeURIComponent(board[1]);
             if (req.method === 'GET') return reply(res, 200, await readStoryboard(name));
+            if (req.method === 'DELETE') {
+              // Nothing may be writing into its files while they go.
+              const busy = [
+                runningShotJob()?.board === name && 'A run is working on one of its shots',
+                takeRenderStatus().job?.board === name && 'Its shots are rendering',
+                voiceJobStatus().job?.board === name && 'Its voice-over is being spoken',
+                variantsJobStatus().job?.board === name && 'Art directions are being written for it',
+                animaticJobStatus(name).job && 'Its 2D animatic is being drawn',
+              ].find(Boolean);
+              if (busy) return reply(res, 409, { error: `${busy}. Stop that first, then delete it.` });
+              return reply(res, 200, { removed: await removeStoryboard(name) });
+            }
             if (req.method === 'PUT') {
               const { doc, errors } = checkStoryboard(JSON.parse(await readBody(req)));
               if (!doc) return reply(res, 422, { error: errors.join(' ') });
@@ -61,9 +175,10 @@ export function storyboardApi(): Plugin {
               const patch = JSON.parse(await readBody(req)) as StoryboardPatch;
               const saved = await updateStoryboard(name, doc => {
                 if (!doc) throw Object.assign(new Error(`No storyboard "${name}".`), { status: 404 });
-                const unknown = Object.keys(patch.shots ?? {}).filter(id => !doc.scenes.some(s => s.id === id));
+                const unknown = [...Object.keys(patch.shots ?? {}), ...Object.keys(patch.narration ?? {})].filter(id => !doc.scenes.some(s => s.id === id));
                 if (unknown.length) throw Object.assign(new Error(`No scene ${unknown.map(id => `"${id}"`).join(', ')} in "${name}".`), { status: 400 });
-                return mergeStoryboard(doc, { ...(patch.look && { look: patch.look }), ...(patch.shots && { shots: patch.shots }) });
+                if (patch.notes) checkNotes(patch.notes, doc);
+                return mergeStoryboard(doc, { ...(patch.look && { look: patch.look }), ...(patch.voice && { voice: patch.voice }), ...(patch.shots && { shots: patch.shots }), ...(patch.narration && { narration: patch.narration }), ...(patch.notes && { notes: patch.notes }) });
               });
               return reply(res, 200, saved.doc);
             }
@@ -73,6 +188,159 @@ export function storyboardApi(): Plugin {
             return reply(res, 200, shotJobStatus(Number.isFinite(since) ? since : 0));
           }
           if (url === '/api/shots/cancel' && req.method === 'POST') return reply(res, 200, { ok: cancelShotJob() });
+          const still = /^\/api\/looks\/([^/]+)\/([^/]+)\/(\d{4}\.jpg)$/.exec(url);
+          if (still && (req.method === 'GET' || req.method === 'HEAD')) {
+            const full = path.join(lookStillsDir(decodeURIComponent(still[1]), still[2]), still[3]);
+            if (!existsSync(full)) return reply(res, 404, { error: 'No such still.' });
+            return await serveFile(req, res, full, 'image/jpeg');
+          }
+          if (url === '/api/looks/delete' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as { board?: unknown; test?: unknown };
+            if (typeof body.board !== 'string' || typeof body.test !== 'string' || !LOOK_ID.test(body.test)) return reply(res, 400, { error: 'Say which look test.' });
+            const job = runningShotJob();
+            if (job?.look && job.name === body.test) return reply(res, 409, { error: 'That look test is still running. Stop it first.' });
+            const test = body.test;
+            const saved = await updateStoryboard(body.board, doc => {
+              if (!doc) throw Object.assign(new Error(`No storyboard "${body.board}".`), { status: 404 });
+              return { ...doc, lookTests: (doc.lookTests ?? []).filter(t => t.id !== test) };
+            });
+            await removeLookTest(body.board, test);
+            return reply(res, 200, saved.doc);
+          }
+          if (url === '/api/looks/variants/status' && req.method === 'GET') return reply(res, 200, variantsJobStatus());
+          if (url === '/api/looks/variants/cancel' && req.method === 'POST') return reply(res, 200, { ok: cancelVariantsJob() });
+          if (url === '/api/looks/variants/start' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as Partial<VariantsJobRequest>;
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
+            if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
+            if (typeof body.board !== 'string') return reply(res, 400, { error: 'Say which storyboard.' });
+            const read = body.read === true;
+            if (!read && !(VARIANT_COUNTS as readonly number[]).includes(body.count as number)) return reply(res, 400, { error: `Ask for ${VARIANT_COUNTS.join(', ')} art directions.` });
+            if (body.ask !== undefined && (typeof body.ask !== 'string' || body.ask.length > MAX_ASK_CHARS)) return reply(res, 400, { error: `Say what to explore in at most ${MAX_ASK_CHARS} characters.` });
+            const given = body.refs ?? [];
+            if (!Array.isArray(given) || given.length > MAX_VARIANT_REFS || !given.every(r => typeof r === 'string' && REF_PATH.test(r))) {
+              return reply(res, 400, { error: `Give at most ${MAX_VARIANT_REFS} pictures, each an uploaded reference (refs/…).` });
+            }
+            return reply(res, 202, startVariantsJob({
+              doc: await readStoryboard(body.board), engine: body.engine as ShotEngine, model: body.model, count: read ? 1 : body.count as number, ...(read && { read }),
+              ...(body.ask?.trim() && { ask: body.ask.trim() }), ...(given.length && { refs: given }), ...(typeof body.effort === 'string' && { effort: body.effort }), onSaved: changed,
+            }));
+          }
+          if (url === '/api/looks/variants/delete' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as { board?: unknown; variant?: unknown };
+            if (typeof body.board !== 'string' || typeof body.variant !== 'string') return reply(res, 400, { error: 'Say which art direction.' });
+            const variant = body.variant;
+            const saved = await updateStoryboard(body.board, doc => {
+              if (!doc) throw Object.assign(new Error(`No storyboard "${body.board}".`), { status: 404 });
+              return { ...doc, lookVariants: (doc.lookVariants ?? []).filter(v => v.id !== variant) };
+            });
+            return reply(res, 200, saved.doc);
+          }
+          if (url === '/api/looks/test' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as Partial<LookTestRequest>;
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
+            if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
+            if (typeof body.board !== 'string') return reply(res, 400, { error: 'Say which storyboard.' });
+            const doc = await readStoryboard(body.board);
+            if (typeof body.notes !== 'string' || body.notes.length > 8000) return reply(res, 400, { error: 'The art direction is text of at most 8000 characters.' });
+            const moments = body.moments;
+            if (!Array.isArray(moments) || !moments.length || moments.length > MAX_LOOK_MOMENTS || !moments.every(m => {
+              const scene = m && typeof m.scene === 'string' ? doc.scenes.find(s => s.id === m.scene) : undefined;
+              return scene && typeof m.t === 'number' && m.t >= 0 && m.t <= durationOf(scene);
+            })) return reply(res, 400, { error: `Pick 1 to ${MAX_LOOK_MOMENTS} moments, each a scene of this storyboard and seconds into it.` });
+            if (typeof body.render !== 'string' || !Object.hasOwn(LOOK_PRESETS, body.render)) return reply(res, 400, { error: 'Render the stills with eevee or cycles.' });
+            const frames = body.frames ?? [];
+            if (!Array.isArray(frames) || frames.length > moments.length || !frames.every(f => typeof f === 'string' && PICTURE.test(f) && f.length <= MAX_SEQUENCE_FRAME_CHARS)) {
+              return reply(res, 400, { error: 'Send at most one animatic frame per moment, as PNG or JPEG data URLs.' });
+            }
+            // Restyling needs the earlier test's file, made for the very same moments.
+            const from = body.from !== undefined ? doc.lookTests?.find(t => t.id === body.from) : undefined;
+            if (body.from !== undefined && (!from || !existsSync(lookFile(doc.id, from.id)))) return reply(res, 404, { error: 'That look test is gone, or has no file to restyle.' });
+            if (from && !sameMoments(from.moments, moments)) return reply(res, 400, { error: 'Only a test of the same moments can be restyled. Build the stills again instead.' });
+            // Generated art directions are tested by their own text, as saved; several run one after another.
+            const asked = body.variants ?? [];
+            if (!Array.isArray(asked) || asked.length > MAX_LOOK_MOMENTS || !asked.every(id => typeof id === 'string')) return reply(res, 400, { error: `variants must be at most ${MAX_LOOK_MOMENTS} art direction ids.` });
+            const variants = asked.map(id => doc.lookVariants?.find(v => v.id === id));
+            if (variants.some(v => !v)) return reply(res, 404, { error: 'Some of those art directions are gone. Reload the page.' });
+            const base: Omit<LookJobInput, 'id' | 'notes'> = {
+              doc, engine: body.engine as ShotEngine, model: body.model, moments: moments.map(m => ({ scene: m.scene, t: Math.round(m.t * 100) / 100 })),
+              render: body.render as LookRender, frames: frames.map(picture), ...(from && { from }), ...(body.review === false && { review: false }),
+              ...(typeof body.effort === 'string' && { effort: body.effort }),
+              ...(typeof body.vision === 'boolean' && { vision: body.vision }),
+              ...(typeof body.numCtx === 'number' && { numCtx: body.numCtx }),
+              onRecorded: changed,
+            };
+            const newId = (k: number) => `${Date.now().toString(36)}${k}${Math.random().toString(36).slice(2, 6)}`;
+            // A variant written from pictures of its own is tested with them beside the look references.
+            const own = (v?: LookVariant) => v?.refs?.length ? { refs: v.refs } : {};
+            // A variant is tested with its own parts; the field with the look's, as long as it has them.
+            const spec = (v?: LookVariant) => v ? v.spec && { spec: v.spec } : doc.look?.spec && { spec: doc.look.spec };
+            if (variants.length > 1) return reply(res, 202, startLookBatch(variants.map((v, k) => ({ ...base, id: newId(k), notes: v!.notes, variant: v!.id, ...own(v), ...spec(v) }))));
+            return reply(res, 202, startLookJob({ ...base, id: newId(0), notes: variants[0]?.notes ?? body.notes, ...(variants[0] && { variant: variants[0].id }), ...own(variants[0]), ...spec(variants[0]) }));
+          }
+          if (url === '/api/looks/apply' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as { board?: unknown; test?: unknown };
+            if (typeof body.board !== 'string' || typeof body.test !== 'string' || !LOOK_ID.test(body.test)) return reply(res, 400, { error: 'Say which look test.' });
+            const doc = await readStoryboard(body.board), test = doc.lookTests?.find(t => t.id === body.test);
+            if (!test) return reply(res, 404, { error: 'That look test is gone. Reload the page.' });
+            const job = runningShotJob();
+            if (job?.look && job.name === test.id) return reply(res, 409, { error: 'That look test is still running.' });
+            // A test from before kits were written gets one now, from its file.
+            const kit = test.kit ?? (test.stills && existsSync(lookFile(doc.id, test.id)) ? await exportKit(doc.id, test.id) : undefined);
+            const id = test.id;
+            const saved = await updateStoryboard(body.board, board => {
+              if (!board) throw Object.assign(new Error(`No storyboard "${body.board}".`), { status: 404 });
+              return {
+                ...mergeStoryboard(board, { look: { notes: test.notes, spec: test.spec ?? board.look?.spec ?? null, kit: kit ? { test: id, at: Date.now() } : null } }),
+                lookTests: (board.lookTests ?? []).map(t => t.id === id && kit && !t.kit ? { ...t, kit } : t),
+              };
+            });
+            return reply(res, 200, saved.doc);
+          }
+          if (url === '/api/shots/sequence' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as Partial<SequenceRequest>;
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
+            if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
+            if (typeof body.board !== 'string') return reply(res, 400, { error: 'Say which storyboard to build.' });
+            const doc = await readStoryboard(body.board), ids = new Set(doc.scenes.map(s => s.id));
+            // A render of the sequence opens the file again for every shot: changing it halfway would mix two versions.
+            const render = takeRenderStatus().job;
+            if (render?.sequence && render.board === doc.id) return reply(res, 409, { error: 'The whole video is rendering. Wait for it or cancel it first.' });
+            const shots = body.shots ?? [];
+            if (!Array.isArray(shots) || !shots.every(id => typeof id === 'string' && ids.has(id))) return reply(res, 400, { error: 'shots must be scene ids of this storyboard.' });
+            const blocking = body.blocking ?? {};
+            if (!blocking || typeof blocking !== 'object' || Array.isArray(blocking)) return reply(res, 400, { error: 'blocking must map scene ids to their animatic frames.' });
+            for (const [id, b] of Object.entries(blocking)) {
+              if (!ids.has(id)) return reply(res, 400, { error: `No scene "${id}" in "${doc.id}".` });
+              if (!b || !Array.isArray(b.at) || b.at.length > MAX_SEQUENCE_FRAMES || !b.at.every(f => typeof f === 'number' && f >= 0 && f <= 1)
+                || !Array.isArray(b.frames) || b.frames.length > b.at.length || !b.frames.every(f => typeof f === 'string' && PICTURE.test(f) && f.length <= MAX_SEQUENCE_FRAME_CHARS)) {
+                return reply(res, 400, { error: `Send at most ${MAX_SEQUENCE_FRAMES} animatic frames per scene, as PNG or JPEG data URLs, each with its fraction of the scene.` });
+              }
+            }
+            const stopped = typeof body.continues === 'number' ? doc.sequence?.runs?.find(r => r.at === body.continues) : undefined;
+            if (body.continues !== undefined && !stopped) return reply(res, 404, { error: 'That run is not in the sequence\'s history.' });
+            // The notes to address: the ones asked for, or the stopped run's that are still open.
+            const asked = stopped ? stopped.notes ?? [] : body.notes ?? [];
+            if (!Array.isArray(asked) || !asked.every(id => typeof id === 'string')) return reply(res, 400, { error: 'notes must be note ids.' });
+            const notes = openNotes(doc).filter(n => asked.includes(n.id));
+            if (!stopped && notes.length < asked.length) return reply(res, 409, { error: 'Some of those notes are gone or already addressed. Reload the page and try again.' });
+            // A run given notes works on their shots too, unless it works on every shot.
+            const picked = stopped ? stopped.shots ?? [] : shots;
+            const focus = picked.length ? doc.scenes.flatMap((s, i) => picked.includes(s.id) || notes.some(n => scenesIn(doc, n.start, n.end).includes(i)) ? [s.id] : []) : [];
+            return reply(res, 202, startSequenceJob({
+              doc, engine: body.engine as ShotEngine, model: body.model,
+              ...(typeof body.effort === 'string' && { effort: body.effort }),
+              direction: typeof body.direction === 'string' ? body.direction.slice(0, 4000) : '',
+              fresh: body.fresh === true,
+              // A run that continues works on what the stopped one was asked to.
+              focus, notes,
+              ...(stopped && { continues: stopped.at, continuing: { direction: stopped.direction, error: stopped.error ?? '', steps: stopped.steps ?? [] } }),
+              blocking: Object.fromEntries(Object.entries(blocking).map(([id, b]) => [id, b.frames.map((f, i) => ({ at: b.at[i], image: picture(f) }))])),
+              ...(typeof body.vision === 'boolean' && { vision: body.vision }),
+              ...(typeof body.numCtx === 'number' && { numCtx: body.numCtx }),
+              onRecorded: changed,
+            }));
+          }
           if (url === '/api/shots/build' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as Partial<ShotRequest>;
             if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
@@ -82,8 +350,12 @@ export function storyboardApi(): Plugin {
             const index = doc.scenes.findIndex(s => s.id === body.scene);
             if (index < 0) return reply(res, 404, { error: `No scene "${body.scene}" in "${body.board}".` });
             const blocking = body.blocking ?? [];
-            if (!Array.isArray(blocking) || blocking.length > BLOCKING_AT.length || !blocking.every(b => typeof b === 'string' && b.startsWith('data:image/png;base64,') && b.length <= MAX_BLOCKING_CHARS)) {
-              return reply(res, 400, { error: `Send at most ${BLOCKING_AT.length} blocking frames, as PNG data URLs.` });
+            const at = body.blockingAt ?? BLOCKING_AT;
+            if (!Array.isArray(at) || at.length > MAX_KEY_FRAMES || !at.every(f => typeof f === 'number' && f >= 0 && f <= 1)) {
+              return reply(res, 400, { error: `blockingAt must be at most ${MAX_KEY_FRAMES} fractions of the scene.` });
+            }
+            if (!Array.isArray(blocking) || blocking.length > at.length || !blocking.every(b => typeof b === 'string' && b.startsWith('data:image/png;base64,') && b.length <= MAX_BLOCKING_CHARS)) {
+              return reply(res, 400, { error: `Send at most ${at.length} blocking frames, as PNG data URLs.` });
             }
             const studioUrl = server.resolvedUrls?.local[0]?.replace(/\/$/, '');
             const stopped = typeof body.continues === 'number' ? doc.scenes[index].shot?.runs?.find(r => r.at === body.continues) : undefined;
@@ -93,8 +365,9 @@ export function storyboardApi(): Plugin {
               ...(typeof body.effort === 'string' && { effort: body.effort }),
               direction: typeof body.direction === 'string' ? body.direction.slice(0, 4000) : '',
               fresh: body.fresh === true,
+              ...(body.target === 'blender' && { target: 'blender' as const }),
               ...(stopped && { continues: stopped.at, continuing: { direction: stopped.direction, error: stopped.error ?? '', steps: stopped.steps ?? [] } }),
-              blocking: blocking.map((b, i) => ({ at: BLOCKING_AT[i], image: png(b) })),
+              blocking: blocking.map((b, i) => ({ at: at[i], image: png(b) })),
               ...(typeof body.vision === 'boolean' && { vision: body.vision }),
               ...(typeof body.numCtx === 'number' && { numCtx: body.numCtx }),
               ...(studioUrl && { studioUrl }),
