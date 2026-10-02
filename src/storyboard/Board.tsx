@@ -7,6 +7,7 @@ import { SceneNavigator, Tabs, WORKSPACES, type Workspace } from './Navigation.t
 import AnimaticPanel, { useAnimatic } from './AnimaticPanel.tsx';
 import ExportPanel from './ExportPanel.tsx';
 import LookTestPanel from './LookTestPanel.tsx';
+import LibraryLooks from './LibraryLooks.tsx';
 import RefStrip from './RefStrip.tsx';
 import SequencePanel from './SequencePanel.tsx';
 import ShotPanel from './ShotPanel.tsx';
@@ -542,9 +543,10 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       <div id="workspace-panel-look" role="tabpanel" aria-labelledby="workspace-tab-look" hidden={workspace !== 'look'}>
       <section aria-labelledby="look-h">
         <div className="sec-head"><h2 className="sec" id="look-h">Look</h2><p>The look the video is produced in. The 2D animatic stays a plain mock until then; every 3D shot run reads these notes and sees these pictures. Try a look as stills before you build.</p></div>
+        <LibraryLooks doc={doc} onRefresh={onRefresh} onUsed={setNotes} />
         <div className="look">
           <div>
-            <div className="field-label">Art direction</div>
+            <div className="field-label">Art direction{doc.look?.library && <span>From the library: {doc.look.library.name} {doc.look.library.version}</span>}</div>
             <textarea value={notes} onChange={e => setNotes(e.target.value)} onFocus={() => setNotesFocused(true)} onBlur={saveNotes} aria-label="Art direction for every shot"
               placeholder="The look every shot shares: materials, lighting, lens and camera language, how things move, what to avoid. e.g. Matte, tactile clay-like volumes on a near-black stage; one soft key light; cyan light is the only glow; eased, weighty motion with small overshoot." />
           </div>

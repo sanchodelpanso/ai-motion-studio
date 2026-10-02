@@ -10,6 +10,9 @@ export const MIME: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg
 
 export interface ReferenceEntry { file: string; caption: string; shot?: number }
 
+/** What references.json lists in `dir`, or nothing. */
+export const referenceEntries = (dir: string) => readFile(path.join(dir, 'references.json'), 'utf8').then(t => JSON.parse(t) as ReferenceEntry[], () => [] as ReferenceEntry[]);
+
 /** The pictures in `dir`, in order, each after the caption references.json gives it (if any); only those `keep` keeps. */
 export async function referencePictures(dir: string, keep: (entry: ReferenceEntry) => boolean = () => true): Promise<Content[]> {
   const listed = await readFile(path.join(dir, 'references.json'), 'utf8').then(t => JSON.parse(t) as ReferenceEntry[], () => null);

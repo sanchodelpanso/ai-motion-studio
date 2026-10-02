@@ -14,6 +14,7 @@ import { claudeBin } from './claude-cli.ts';
 import { codexBin } from './codex-cli.ts';
 import type { AgentProgress } from '../src/generator/agent-events.ts';
 import type { AgentEvent } from './mcp-agent.ts';
+import { SessionTrace, type TraceTarget } from './agent-trace.ts';
 import { ROOT } from './scene-store.ts';
 
 const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
@@ -30,7 +31,7 @@ export const BLENDER_MCP: McpServerSpec = {
   name: 'blender',
   command: TSX_BIN,
   args: [path.join(ROOT, 'mcp', 'blender-server.ts')],
-  tools: ['blender_reference', 'blender_references', 'blender_reset', 'blender_open', 'blender_script', 'blender_scene', 'blender_render', 'blender_export'],
+  tools: ['blender_reference', 'blender_references', 'blender_reset', 'blender_open', 'blender_script', 'blender_help', 'blender_scene', 'blender_render', 'blender_export', 'skill_read'],
 };
 
 /**
@@ -81,15 +82,27 @@ export interface CliAgentOptions {
   onEvent?(e: AgentEvent): void;
   /** Live progress within a turn, a few times a second. Claude only: it streams the partial messages. */
   onProgress?(p: AgentProgress): void;
+  /** Where this session's trace goes (a job's run folder); left out, it gets a run folder of its own. */
+  trace?: TraceTarget;
 }
+
+/** Tokens a session used: input not read from the cache, read from it, written to it (Claude), and output. */
+export interface AgentUsage { input: number; cached: number; cacheWrite?: number; output: number }
 
 export interface CliAgentResult {
   text: string;
   reason: 'answered' | 'stopped';
   calls: { name: string; ok: boolean }[];
   cost?: number;
+  usage?: AgentUsage;
   seconds: number;
 }
+
+/** "312k input (290k cached), 9.4k output": a session's tokens for the run log. */
+export const usageLine = (u: AgentUsage) => {
+  const k = (n: number) => n >= 1000 ? `${(n / 1000).toFixed(n >= 100_000 ? 0 : 1)}k` : String(n);
+  return `${k(u.input + u.cached + (u.cacheWrite ?? 0))} input (${k(u.cached)} cached), ${k(u.output)} output`;
+};
 
 /** One partial-message event of `claude -p --include-partial-messages`, the parts of it that report progress. */
 interface StreamEvent { type?: string; content_block?: { type?: string; name?: string }; delta?: { type?: string; text?: string; thinking?: string; partial_json?: string } }
@@ -104,14 +117,24 @@ interface Spawned {
   handle(line: string): void;
 }
 
-/** Shared child-process plumbing: line-split stdout, forward aborts, fail with the CLI's last words. */
-function drive(bin: string, cwd: string, o: CliAgentOptions, started: number, build: (finish: (fn: () => void) => void, resolve: (r: CliAgentResult) => void, reject: (e: Error) => void) => Spawned) {
-  return new Promise<CliAgentResult>((resolve, reject) => {
+/** Shared child-process plumbing: line-split stdout, forward aborts, fail with the CLI's last words; every line traced. */
+async function drive(bin: string, cwd: string, o: CliAgentOptions, started: number, build: (finish: (fn: () => void) => void, resolve: (r: CliAgentResult) => void, reject: (e: Error) => void) => Spawned) {
+  let stderr = '', trace: SessionTrace | null = null, opened: Promise<void> = Promise.resolve();
+  const run = new Promise<CliAgentResult>((resolve, reject) => {
     let settled = false;
     const finish = (fn: () => void) => { if (!settled) { settled = true; fn(); } };
     const plan = build(finish, resolve, reject);
+    const engine = path.basename(bin).startsWith('codex') ? 'codex' : 'claude';
+    // The system prompt is in the trace's prompt file: the arguments keep only its size.
+    const args = plan.args.map(a => a.startsWith(o.system) && a.length > 200 ? `<system prompt, ${a.length} chars>` : a);
+    opened = SessionTrace.open(o.trace, { system: o.system, prompt: o.prompt, meta: { engine, model: o.model, effort: o.effort, bin, args } }).then(t => { trace = t; });
     const child = spawn(bin, plan.args, { cwd, stdio: ['pipe', 'pipe', 'pipe'] });
-    let buffer = '', stderr = '';
+    let buffer = '';
+    // Partial-message deltas (a few per token) are progress, not the run: the trace keeps the rest.
+    const take = (line: string) => {
+      if (!(line.startsWith('{"type":"stream_event"') && line.includes('"content_block_delta"'))) void opened.then(() => trace?.line(line));
+      plan.handle(line);
+    };
     const onAbort = () => { child.kill('SIGTERM'); finish(() => reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' }))); };
     if (o.signal?.aborted) return onAbort();
     o.signal?.addEventListener('abort', onAbort, { once: true });
@@ -119,21 +142,32 @@ function drive(bin: string, cwd: string, o: CliAgentOptions, started: number, bu
     child.stdout.on('data', (chunk: string) => {
       buffer += chunk;
       let nl: number;
-      while ((nl = buffer.indexOf('\n')) >= 0) { const line = buffer.slice(0, nl).trim(); buffer = buffer.slice(nl + 1); if (line) plan.handle(line); }
+      while ((nl = buffer.indexOf('\n')) >= 0) { const line = buffer.slice(0, nl).trim(); buffer = buffer.slice(nl + 1); if (line) take(line); }
     });
     child.stderr.setEncoding('utf8');
     child.stderr.on('data', (chunk: string) => { stderr = (stderr + chunk).slice(-4000); });
     child.on('error', err => finish(() => reject((err as NodeJS.ErrnoException).code === 'ENOENT'
       ? new Error(`"${bin}" was not found.`) : err)));
     child.on('close', code => {
-      if (buffer.trim()) plan.handle(buffer.trim());
+      if (buffer.trim()) take(buffer.trim());
       o.signal?.removeEventListener('abort', onAbort);
       finish(() => reject(new Error(`${path.basename(bin)} exited (${code}) without a result. ${stderr.trim().split('\n').slice(-3).join(' ')}`.trim())));
     });
     child.stdin.on('error', () => { /* an early exit is reported on close */ });
     child.stdin.end(plan.stdin);
   });
+  return run.then(
+    async r => { await opened; await trace?.close({ ok: true, ...(r.cost !== undefined && { cost: r.cost }), ...(r.usage && { usage: r.usage }), calls: r.calls.length }); return r; },
+    async (e: Error) => { await opened; await trace?.close({ ok: false, error: e.message, stderr: stderr.slice(-1500) }); throw e; },
+  );
 }
+
+/**
+ * The prompts name tools by their own names (source_write); Claude Code calls them mcp__<server>__source_write,
+ * and a model that takes the prompt's word for it gets "No such tool" and sends the whole call again.
+ */
+const toolNames = (server: McpServerSpec) =>
+  `\n\nTOOL NAMES\nThis prompt calls the tools by their short names (${server.tools.slice(0, 3).join(', ')}, …). Their full names are mcp__${server.name}__ and the short name (mcp__${server.name}__${server.tools[0]}): always call them by the full name.`;
 
 /** Claude Code, with one MCP server and nothing else. */
 export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult> {
@@ -165,9 +199,11 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
       args: [
         '-p', '--output-format', 'stream-json', '--verbose',
         '--model', o.model, '--effort', effort,
-        '--system-prompt', o.system,
+        '--system-prompt', `${o.system}${toolNames(o.server)}`,
         '--mcp-config', config, '--strict-mcp-config',
         '--tools', '', '--allowedTools', ...allowed,
+        // No user, project or local settings: the user's CLAUDE.md, hooks and plugins stay out of the run.
+        '--setting-sources', 'local',
         '--disable-slash-commands', '--no-session-persistence', '--max-budget-usd', String(o.budget ?? MAX_BUDGET_USD),
         ...(o.onProgress ? ['--include-partial-messages'] : []),
       ],
@@ -175,6 +211,7 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
       handle(line) {
         let e: {
           type?: string; subtype?: string; is_error?: boolean; result?: string; total_cost_usd?: number;
+          usage?: { input_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number; output_tokens?: number };
           event?: StreamEvent;
           message?: { content?: { type?: string; text?: string; name?: string; id?: string; input?: Record<string, unknown>; tool_use_id?: string; is_error?: boolean; content?: unknown }[] };
         };
@@ -204,7 +241,9 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
           if (e.is_error || e.subtype !== 'success') return finish(() => reject(new Error(`Claude CLI: ${e.result || e.subtype || 'error'}`)));
           const answer = (e.result ?? text).trim();
           o.onEvent?.({ type: 'done', reason: 'answered', text: answer });
-          finish(() => resolve({ text: answer, reason: 'answered', calls, cost: e.total_cost_usd, seconds: (performance.now() - started) / 1000 }));
+          const u = e.usage;
+          const usage = u && { input: u.input_tokens ?? 0, cached: u.cache_read_input_tokens ?? 0, cacheWrite: u.cache_creation_input_tokens ?? 0, output: u.output_tokens ?? 0 };
+          finish(() => resolve({ text: answer, reason: 'answered', calls, cost: e.total_cost_usd, ...(usage && { usage }), seconds: (performance.now() - started) / 1000 }));
         }
       },
     }));
@@ -236,6 +275,9 @@ export async function runCodexAgent(o: CliAgentOptions): Promise<CliAgentResult>
         // counts any tool that changes something as needing it: write_scene, patch_scene, blender_script. This
         // server's tools are the whole job, so they are approved up front; Codex's own shell stays read-only.
         '-c', `mcp_servers.${o.server.name}.default_tools_approval_mode="approve"`,
+        // --ignore-user-config leaves Codex's own features on: each adds tools to every turn's context, and the
+        // shell let a run read the user's skills. The server's tools are the whole job.
+        ...CODEX_FEATURES_OFF.flatMap(f => ['-c', `features.${f}=false`]),
         ...(o.model === CODEX_DEFAULT_MODEL ? [] : ['--model', o.model]),
         '-',
       ],
@@ -243,7 +285,9 @@ export async function runCodexAgent(o: CliAgentOptions): Promise<CliAgentResult>
       handle(line) {
         let e: {
           type?: string; message?: string; error?: { message?: string };
+          usage?: { input_tokens?: number; cached_input_tokens?: number; output_tokens?: number };
           item?: { type?: string; text?: string; tool?: string; server?: string; arguments?: unknown; status?: string; error?: unknown;
+                   command?: string; aggregated_output?: string; exit_code?: number | null;
                    result?: { content?: { type?: string; text?: string }[] } | string | null };
         };
         try { e = JSON.parse(line); } catch { return; }
@@ -257,9 +301,20 @@ export async function runCodexAgent(o: CliAgentOptions): Promise<CliAgentResult>
             const ok = item.status !== 'failed' && !item.error;
             const parts = typeof item.result === 'string' ? [] : item.result?.content ?? [];
             const body = typeof item.result === 'string' ? item.result : parts.filter(c => c.type === 'text').map(c => c.text ?? '').join('\n');
-            const [headline, ...rest] = body.split('\n');
+            // A result over Codex's size limit reaches the model as its JSON, pictures as base64 text it cannot see.
+            const lost = body.startsWith('{"content":[') ? (body.match(/"type":"image"/g) ?? []).length : 0;
+            const [headline, ...rest] = lost ? [`${lost} picture${lost === 1 ? '' : 's'} came back as text, too large for Codex to show: ${body.slice(0, 120)}`] : body.split('\n');
             calls.push({ name, ok });
             o.onEvent?.({ type: 'result', name, ok, summary: headline?.slice(0, 160) ?? '', detail: rest.join('\n').slice(0, 700), images: parts.filter(c => c.type === 'image').length });
+          }
+        }
+        // Codex's own shell, should a run reach it: in the log like any other call.
+        if (item?.type === 'command_execution' && item.command) {
+          if (e.type === 'item.started') o.onEvent?.({ type: 'tool', name: 'shell', arguments: { command: item.command } });
+          else if (e.type === 'item.completed') {
+            const ok = item.exit_code === 0;
+            calls.push({ name: 'shell', ok });
+            o.onEvent?.({ type: 'result', name: 'shell', ok, summary: `exit ${item.exit_code ?? '?'}: ${item.command.slice(0, 120)}`, detail: (item.aggregated_output ?? '').slice(0, 700), images: 0 });
           }
         }
         if (e.type === 'item.completed' && ['agent_message', 'assistant_message'].includes(item?.type ?? '') && item?.text) {
@@ -270,8 +325,10 @@ export async function runCodexAgent(o: CliAgentOptions): Promise<CliAgentResult>
           finish(() => reject(new Error(`Codex CLI: ${e.message || e.error?.message || 'the run failed'}`)));
         }
         if (e.type === 'turn.completed') {
+          const u = e.usage, cached = u?.cached_input_tokens ?? 0;
+          const usage = u && { input: Math.max(0, (u.input_tokens ?? 0) - cached), cached, output: u.output_tokens ?? 0 };
           o.onEvent?.({ type: 'done', reason: 'answered', text });
-          finish(() => resolve({ text, reason: 'answered', calls, seconds: (performance.now() - started) / 1000 }));
+          finish(() => resolve({ text, reason: 'answered', calls, ...(usage && { usage }), seconds: (performance.now() - started) / 1000 }));
         }
       },
     }));
@@ -279,6 +336,10 @@ export async function runCodexAgent(o: CliAgentOptions): Promise<CliAgentResult>
     await rm(dir, { recursive: true, force: true }).catch(() => undefined);
   }
 }
+
+/** Codex features a Blender run has no use for, turned off for it (`codex features list` names them). */
+const CODEX_FEATURES_OFF = ['shell_tool', 'unified_exec', 'shell_snapshot', 'code_mode_host', 'view_image', 'browser_use', 'computer_use', 'image_generation',
+  'multi_agent', 'apps', 'plugins', 'skill_search', 'tool_suggest', 'goals', 'hooks', 'in_app_browser'];
 
 function safeJson(s: string): Record<string, unknown> {
   try { return JSON.parse(s) as Record<string, unknown>; } catch { return {}; }

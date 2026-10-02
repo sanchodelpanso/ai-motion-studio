@@ -7,7 +7,7 @@ import type { BlenderShotStatus } from '../src/storyboard/api.ts';
 import { TAKE_ID, VERSION_ID, shotName, takeKey, type StoryboardDoc, type TakeQuality } from '../src/storyboard/types.ts';
 import { openSequenceInBlender, openShotInBlender } from './blender-shot-agent.ts';
 import { cancelTakeRender, startSequenceRender, startTakeRender, takeRenderStatus } from './blender-shot-render.ts';
-import { deleteVersion, ensureVersion, restoreVersion, saveVersion, sequenceFile, shotFile, shotFileInfo, shotVersions, takeFolder, type BlenderProject } from './blender-shot-store.ts';
+import { builtFromSource, deleteVersion, ensureVersion, restoreVersion, saveVersion, sequenceFile, shotFile, shotFileInfo, shotVersions, takeFolder, type BlenderProject } from './blender-shot-store.ts';
 import { blenderStatus, liveOpenFile, liveRevert, liveSave, type BlenderStatus } from './blender.ts';
 import { serveFile } from './serve-file.ts';
 import { runningShotJob } from './shot-job.ts';
@@ -122,7 +122,10 @@ export function blenderShotsApi(): Plugin {
           const status = /^\/api\/blender-shots\/([^/]+)\/status$/.exec(url);
           if (status && req.method === 'GET') return reply(res, 200, await projectStatus(decodeURIComponent(status[1])));
           const sequence = /^\/api\/blender-sequences\/([^/]+)\/status$/.exec(url);
-          if (sequence && req.method === 'GET') return reply(res, 200, await projectStatus({ sequence: decodeURIComponent(sequence[1]) }));
+          if (sequence && req.method === 'GET') {
+            const board = decodeURIComponent(sequence[1]);
+            return reply(res, 200, { ...await projectStatus({ sequence: board }), source: await builtFromSource(board) });
+          }
           if (url === '/api/blender-sequences/open' && req.method === 'POST') return reply(res, 200, await openSequenceInBlender(await boardOf(JSON.parse(await readBody(req)))));
           if (url === '/api/blender-sequences/version' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as { board?: unknown; label?: unknown };

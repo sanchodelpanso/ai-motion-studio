@@ -11,8 +11,9 @@ brief says the shot exists, everything earlier runs built is already in the scen
 `blender_scene` and `blender_view` and change it; never rebuild what is there unless the brief says to start
 over.** The user may also have edited it by hand in Blender.
 
-Every change you make is saved to the file automatically. Your Python helpers do not survive to the next run,
-but the scene does, so name everything clearly: the next run (or the user) finds its way by those names.
+Every change you make is saved to the file automatically. The motion library is loaded in every script (see
+"The library" below); helpers of your own do not survive to the next run, but the scene does, so name everything
+clearly: the next run finds its way by those names.
 
 ## Time, frames and the camera
 
@@ -112,47 +113,40 @@ lines on, leave `bevel_depth` at 0 and `resolution_u` at 3: see "Render cost".
 This is what separates a finished shot from a diagram that moves. Every move has an ease; things arrive with
 weight and settle; groups move in a stagger, never all at once; the camera breathes.
 
-Keyframe helpers worth defining in your first script (they work on Blender 5's layered actions):
+### The library: loaded in every script
 
-```python
-def curves_of(action):
-    curves = getattr(action, "fcurves", None)
-    if curves is not None:
-        return list(curves)
-    return [fc for layer in action.layers for strip in layer.strips for bag in strip.channelbags for fc in bag.fcurves]
+Every script starts with the motion library loaded. Do not write keyframe, pop, box, type or camera helpers of
+your own: call these. `blender_help` lists the library one line each; `blender_help` with `names` gives the
+full signatures.
 
-def key(ob, path, frame, value, kind="BEZIER", ease="EASE_IN_OUT", index=-1):
-    """Set a property and key it, with the interpolation INTO the next key: BEZIER (smooth), BACK (overshoot),
-    ELASTIC, BOUNCE, EXPO, LINEAR, CONSTANT (a hard cut)."""
-    if index < 0:
-        setattr(ob, path, value)
-    else:
-        getattr(ob, path)[index] = value
-    ob.keyframe_insert(path, frame=frame, index=index)
-    for fc in curves_of(ob.animation_data.action):
-        if fc.data_path == path:
-            for kp in fc.keyframe_points:
-                if int(round(kp.co.x)) == frame:
-                    kp.interpolation, kp.easing = kind, ease
+- **Time**: `sh = shot(3)` in a sequence (`shot()` in a one-shot file). `sh.start`, `sh.end`, `sh.t(2.5)` (2.5 s
+  into it), and the storyboard's named moments: `sh.beat(2)`, `sh.sfx("tick", 3)` (the third sound with "tick"
+  in its name), `sh.typed(1)`; `print(sh.cues())` lists them all. **Key to these, not to frame numbers**: a
+  re-timed storyboard then re-times the shot when it is built again. `sh.coll` is the shot's collection and
+  `sh.label` its marker's name.
+- **Keys and moves**: `kf(ob, path, frame, value, interp, ease)` (works on Blender 5's layered actions), `pop`,
+  `unpop`, `popc`/`unpopc` (a group under an empty), `slam`, `land`, `snap`, `hop`, `stagger(items, f)`,
+  `vis(ob, f_on, f_off)`, `bob`, `blink`.
+- **Making things**: `box(name, size, c, loc, mat)` (rounded), `ball`, `cylinder`, `cone`, `arrow`,
+  `text(name, body, c, size, loc)`, `chip` (a label on a pill), `headline`, `xmark`, `empty`, `coll`,
+  `clear_collection`. They use `bpy.data` and `bmesh`, never operators.
+- **Cameras and cuts**: `make_cam(sh.label, loc, look)` (bound to the shot's marker), `cam_key`, `punch_in`,
+  `whip_in`, `shake`, `hud` (an anchor locked to the screen, for lower thirds and counters), `flash`,
+  `fade_card`, `iris`.
+- **The look, in three layers**: what things are made of is a meaning, `mat("ink")`, `mat("access")`: the look
+  kit's material with that word in its name, one mapped with `meaning("access", "Sage Access")`, or one made with
+  `meaning("access", hex="#9FB48E", like="card")`. Never put a colour inline in a shot. Bevels, type faces and
+  type depth come from `FORM`; lengths of pops, overshoot and camera energy from `MOTION`. Change them with
+  `style(form={...}, motion={...})`, not per object, so a restyle reaches every shot.
+- Parts this video alone needs (a book, a shelf, a character) are yours to define once, built from these.
 
-def pop_in(ob, frame, length=10, scale=1.0):
-    """0 → overshoot → rest, the motion-graphics 'pop', with real weight."""
-    key(ob, "scale", frame, (0.001,) * 3, kind="BACK", ease="EASE_OUT")
-    key(ob, "scale", frame + length, (scale,) * 3)
-```
+**Look in the same call.** `blender_script` takes `view` (a shot, times in it, a width): it runs the script,
+saves, and renders those moments in one call. Use it whenever a script changes what is on screen.
 
-- **Stagger**: `for k, ob in enumerate(items): pop_in(ob, start + k * 2)`: two or three frames apart reads as a
-  ripple; order it along the direction the eye travels.
-- **Hard cut / punch-in**: keys with `kind="CONSTANT"` jump; a fast camera dolly over 4-6 frames with motion
-  blur reads as a punch-in in 3D. A one-frame emission spike on a big light or a glare strength key gives the flash.
-- **Camera shake**: a noise modifier on the camera's location curves, limited to a few frames:
-  ```python
-  for fc in curves_of(cam.animation_data.action):
-      if fc.data_path == "location":
-          n = fc.modifiers.new("NOISE")
-          n.scale, n.strength = 3, 0.06
-          n.use_restricted_range, n.frame_start, n.frame_end, n.blend_in, n.blend_out = True, 75, 85, 2, 6
-  ```
+- **Stagger**: `stagger(items, f)`, `MOTION.stagger` frames apart, reads as a ripple; order the items along the
+  direction the eye travels.
+- **Hard cut / punch-in**: keys with `"CONSTANT"` jump; `punch_in(cam, f, final_loc, target)` is a fast dolly
+  with a cut flash, which motion blur sells in 3D. `shake(cam, f0, f1)` after the camera is keyed.
 - **A line drawing itself on** (outlines, brackets, paths): a curve with `bevel_depth` and an emission material,
   keying `curve.bevel_factor_end` from 0 to 1.
 - **Many similar parts** (pixels, cells, tiles, books): one mesh shared by many objects,

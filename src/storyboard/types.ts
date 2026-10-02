@@ -233,6 +233,8 @@ export interface StoryLook {
   spec?: LookSpec;
   /** The look test whose world, materials and settings every shot and the sequence load (blender/looks/<board>/<test>/kit.blend). */
   kit?: { test: string; at: number };
+  /** The library look (and its version) these words, pictures and parts were taken from. */
+  library?: { look: string; version: string; name: string; at: number };
 }
 
 /** An art direction written by a model for the director to try: one of several, each a different look. */
@@ -464,6 +466,20 @@ export function sequenceShots(doc: StoryboardDoc): SequenceShot[] {
   });
 }
 export const sequenceFrames = (doc: StoryboardDoc) => doc.scenes.reduce((n, s) => n + blenderFrames(s), 0);
+
+/** The three ways a restyle changes a video built from source: what things are made of, how they are shaped, how they move. */
+export type RestyleLayer = 'surface' | 'form' | 'motion';
+export const RESTYLE_LABEL: Record<RestyleLayer, string> = { surface: 'Shaders, background & VFX', form: 'Geometry', motion: 'Animation' };
+
+/** A shot's named moments as frames of its Blender file: what its build keys to (sh.beat(2), sh.sfx("tick", 3)). */
+export interface ShotCues { beats: [number, string][]; sfx: [number, string][]; type: [number, string][] }
+
+/** A scene's beats, sound effects and on-screen type as frames of a file where it starts on `start`. */
+export function shotCues(scene: StoryScene, start = 1): ShotCues {
+  const frames = blenderFrames(scene);
+  const at = (cues: Cue[] = []) => cues.map(([t, text]) => [start + Math.min(frames - 1, Math.max(0, Math.round(t * BLENDER_FPS))), text] as [number, string]);
+  return { beats: at(scene.beats), sfx: at(scene.sfx), type: at(scene.type) };
+}
 
 /** A moment of the video (seconds) as a frame of the sequence's timeline: its scene's range, that far into it. */
 export function videoFrame(doc: StoryboardDoc, t: number) {

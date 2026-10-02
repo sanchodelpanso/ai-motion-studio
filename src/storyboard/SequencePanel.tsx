@@ -7,8 +7,7 @@ import { ENGINE_LABEL, EnginePicker, store, useEngine } from './engine.tsx';
 import { RunLog, took, usd, useShotRun } from './run-state.tsx';
 import { noteSpan } from './prompt.ts';
 import { blockingFrames } from './sketches/index.ts';
-import { bareSpec } from './look-spec.ts';
-import { BLENDER_FPS, FAMILY_LABEL, LOOK_FAMILIES, MAX_NOTE_CHARS, activeTake, animaticMuted, familyOf, keyMoments, pad2, scenesIn, sequenceFrames, sequenceShots, takeKey, timecode, timecodeTenths, type EditNote, type LookFamily, type StoryboardDoc, type StoryboardPatch, type TakeQuality } from './types.ts';
+import { BLENDER_FPS, MAX_NOTE_CHARS, RESTYLE_LABEL, type RestyleLayer, activeTake, animaticMuted, keyMoments, pad2, scenesIn, sequenceFrames, sequenceShots, takeKey, timecode, timecodeTenths, type EditNote, type StoryboardDoc, type StoryboardPatch, type TakeQuality } from './types.ts';
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const clock = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${pad2(Math.floor(s % 3600 / 60))}m` : `${Math.floor(s / 60)}:${pad2(Math.round(s % 60))}`;
@@ -16,25 +15,6 @@ const mb = (bytes: number) => `${Math.max(0.1, bytes / 1e6).toFixed(1)} MB`;
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const KIND: Record<ShotVersion['kind'], string> = { run: 'Run', edits: 'Edits', manual: 'Saved' };
 
-/**
- * How Blender renders the look: physical light, or forms finished by a shader. A 3D setting, so it lives here; a
- * look written in Look & style sets it too, from what it read.
- */
-function RendersAs({ doc, onPatch, disabled }: { doc: StoryboardDoc; onPatch(patch: StoryboardPatch): Promise<void>; disabled: boolean }) {
-  const [error, setError] = useState('');
-  const spec = doc.look?.spec, family = familyOf(doc);
-  const set = (f: LookFamily) => { setError(''); onPatch({ look: { spec: { ...(spec ?? bareSpec(f)), family: f } } }).catch(e => setError((e as Error).message)); };
-  return (
-    <div className="engine">
-      <span className="field-label" style={{ margin: 0 }}>Renders as</span>
-      <div className="seg-btns" role="radiogroup" aria-label="Blender renders the look as">
-        {LOOK_FAMILIES.map(f => <button key={f} role="radio" aria-checked={family === f} onClick={() => set(f)} disabled={disabled}>{FAMILY_LABEL[f]}</button>)}
-      </div>
-      <span className="hint">{family === 'realistic' ? 'Physical materials and light; the final render is Cycles.' : 'Real 3D forms finished by a shader (bands, ink grain, flat fills). Every render of it is EEVEE.'}</span>
-      {error && <span className="error">{error}</span>}
-    </div>
-  );
-}
 const directionKey = (board: string) => `cs-motion.storyboard.direction.${board}.~sequence`;
 const pickedKey = (board: string) => `cs-motion.storyboard.sequence-shots.${board}`;
 /** Versions shown before "Show all". */
@@ -64,6 +44,8 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
   // The shots a run works on and a render renders; none picked is every one.
   const [picked, setPicked] = useState<string[]>(() => store.get<string[]>(pickedKey(doc.id), []).filter(id => doc.scenes.some(s => s.id === id)));
   const [fresh, setFresh] = useState(false);
+  // A video built from source can change one layer of its look everywhere instead of building shots.
+  const [restyle, setRestyle] = useState<RestyleLayer | null>(null);
   const [status, setStatus] = useState<SequenceStatus | null>(null);
   const [render, setRender] = useState<TakeJob | null>(null);
   const [rendered, setRendered] = useState<TakeDone | null>(null);
@@ -118,6 +100,7 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
   const works = picked.length || noted.size ? doc.scenes.flatMap((s, i) => picked.includes(s.id) || noted.has(i) ? [s.id] : []) : [];
   const count = works.length || doc.scenes.length;
   const blender = status?.blender;
+  const canRestyle = built && !!status?.source;
   const otherIndex = job && !job.sequence && job.scene ? doc.scenes.findIndex(s => s.id === job.scene) : -1;
   const scope = (ids: string[] | undefined) => ids?.length ? `shot${ids.length === 1 ? '' : 's'} ${ids.map(id => pad2(doc.scenes.findIndex(s => s.id === id) + 1)).join(', ')}` : 'every shot';
 
@@ -135,9 +118,11 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
         const at = keyMoments(s, MAX_SEQUENCE_FRAMES);
         return [[s.id, { at, frames: blockingFrames(doc, i, at, 768, 'image/jpeg', animaticMuted(doc)) }]];
       }));
+      const restyling = continues === undefined && canRestyle && restyle ? restyle : null;
       const started = await shotApi.buildSequence({
-        board: doc.id, engine, model, direction, shots: works, notes: sending.map(n => n.id), blocking,
-        fresh: continues === undefined && (built || begun) && fresh,
+        board: doc.id, engine, model, direction, shots: restyling ? [] : works, notes: restyling ? [] : sending.map(n => n.id), blocking,
+        fresh: !restyling && continues === undefined && (built || begun) && fresh,
+        ...(restyling && { restyle: restyling }),
         ...(continues !== undefined && { continues }),
         ...(choice.effort && { effort: choice.effort }),
         ...(engine === 'ollama' && { vision: choice.vision }),
@@ -145,6 +130,7 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
       run.begin(started);
       setDirection('');
       setFresh(false);
+      setRestyle(null);
     } catch (e) { setError((e as Error).message); }
   };
   const stop = async () => { try { await shotApi.cancel(); } catch (e) { setError((e as Error).message); } };
@@ -234,8 +220,6 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
           ? 'Your open Blender has the sequence: runs build in it, so you can watch, and renders save it first.'
           : 'Each scene is a frame range with a marker on its first frame; a camera bound to a marker cuts to it there. Runs open the file in a background Blender and save after every change. Open it in Blender to watch or edit by hand; save there before the next run.'}</p>
 
-        <RendersAs doc={doc} onPatch={onPatch} disabled={busy} />
-
         <div>
           <div className="field-label">Shots<span>{picked.length
             ? `${picked.length} of ${doc.scenes.length} picked: runs work on these${noted.size ? ' and the noted ones' : ''}, renders render these`
@@ -304,13 +288,25 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
               : 'Optional. e.g. One dark studio world with a station per idea; matte clay cells and cyan light as the only glow; cameras travel between stations at chapter changes and cut within them.'} />
         </div>
 
+        {canRestyle && (
+          <div className="engine">
+            <span className="field-label" style={{ margin: 0 }}>Restyle</span>
+            <div className="seg-btns" role="radiogroup" aria-label="Restyle one layer of the look across the video">
+              <button role="radio" aria-checked={!restyle} onClick={() => setRestyle(null)} disabled={busy}>No: build shots</button>
+              {(Object.keys(RESTYLE_LABEL) as RestyleLayer[]).map(l => <button key={l} role="radio" aria-checked={restyle === l} onClick={() => setRestyle(l)} disabled={busy}>{RESTYLE_LABEL[l]}</button>)}
+            </div>
+            <span className="hint">{restyle ? 'Changes only this layer of the look, in every shot, with what you write above. The shots keep their content and timing.' : 'Pick a layer to change the look of the whole video without rebuilding its shots.'}</span>
+          </div>
+        )}
+        {built && status?.exists && status.source === false && <p className="hint">This video was built before sources. Tick Start over to build it again from source: then a revision reads one shot instead of all of them, and the look can be restyled layer by layer.</p>}
+
         <EnginePicker choice={choice} disabled={!!job} />
 
         <div className="actions">
           {busy
             ? <button className="go stop" onClick={stop}>Stop</button>
-            : <button className="go" onClick={() => build()} disabled={!!job || !ready || !blender?.ready || !!renderHere} title={renderHere ? 'The whole video is rendering: wait for it or cancel it first' : undefined}>{built && !fresh ? 'Revise' : 'Build'} {works.length ? scope(works) : 'the whole video'} in Blender{sending.length ? ` · ${sending.length} note${sending.length === 1 ? '' : 's'}` : ''}</button>}
-          {(built || begun) && !busy && <label className="check"><input type="checkbox" checked={fresh} onChange={e => setFresh(e.target.checked)} disabled={!!job} /> Start over</label>}
+            : <button className="go" onClick={() => build()} disabled={!!job || !ready || !blender?.ready || !!renderHere} title={renderHere ? 'The whole video is rendering: wait for it or cancel it first' : undefined}>{canRestyle && restyle ? `Restyle the whole video: ${RESTYLE_LABEL[restyle].toLowerCase()}` : `${built && !fresh ? 'Revise' : 'Build'} ${works.length ? scope(works) : 'the whole video'} in Blender${sending.length ? ` · ${sending.length} note${sending.length === 1 ? '' : 's'}` : ''}`}</button>}
+          {(built || begun) && !busy && !(canRestyle && restyle) && <label className="check"><input type="checkbox" checked={fresh} onChange={e => setFresh(e.target.checked)} disabled={!!job} /> Start over</label>}
           {busy && <span className="hint">{ENGINE_LABEL[job.engine]} {job.model} · {scope(job.shots)} · {took(elapsed)}</span>}
           {!busy && !job && engine === 'claude' && <span className="hint">Claude stops at {usd(sequenceBudget(count))} at most for this run.</span>}
           {otherIndex >= 0 && <span className="hint">Building shot {pad2(otherIndex + 1)} · <button className="quiet" onClick={() => onSeek(otherIndex)}>Go to it</button></span>}

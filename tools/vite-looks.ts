@@ -1,0 +1,229 @@
+// The look library's API, for looks.html:
+//   GET  /api/library/looks                     every look, newest first
+//   POST /api/library/looks                     {name, notes, refs}: a new look, its v1 a draft
+//   GET  /api/library/looks/<id>                the look with every version
+//   POST /api/library/looks/<id>/rename         {name}
+//   POST /api/library/looks/<id>/delete
+//   POST /api/library/looks/<id>/edit           {version, notes?, refs?, applications?}: change a draft in place
+//   POST /api/library/looks/<id>/branch         {from}: a new draft made from a version
+//   POST /api/library/looks/<id>/current        {version}: the version boards take
+//   POST /api/library/looks/<id>/version-delete {version}
+//   POST /api/library/looks/<id>/propose        {version, engine, model, effort?, ask?, keep?}: plan the showcase
+//   POST /api/library/looks/<id>/sketch         {version, engine, model, effort?, feedback?, notes?}: draw a draft,
+//                                                or make the next version of a drawn one with this feedback
+//   GET  /api/library/looks/<id>/status         the run going now, and the last one
+//   POST /api/library/looks/<id>/cancel
+//   POST /api/library/looks/<id>/build3d        {version, engine, model, effort?, blocking, loops, layer?, ask?, notes?,
+//                                                renderOnly?}: the showcase in 3D (a shot job: its progress is
+//                                                /api/shots/status); on a version built in 3D, the next version
+//   POST /api/library/looks/<id>/apply          {version, board}: make a version a storyboard's look
+// sketch and build3d take rebuild: true to replace the version's 2D or 3D with one made from nothing.
+import type { ServerResponse } from 'node:http';
+import type { Plugin } from 'vite';
+import { cp, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { MAX_FEEDBACK, MAX_LOOK_NOTES, MAX_LOOK_REFS, MAX_LOOPS, isDraft, normalizeApplications, type LookRunRequest } from '../src/looks/library.ts';
+import { MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type ShotEngine } from '../src/storyboard/api.ts';
+import type { RestyleLayer } from '../src/storyboard/types.ts';
+import { sequenceSource, srcHasWorld } from './blender-shot-store.ts';
+import { runningShotJob, startShowcaseJob } from './shot-job.ts';
+import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
+import { cancelLookJob, lookBusy, lookJobStatus, startPropose, startSketch } from './look-library-job.ts';
+import { branchVersion, clearShowcase, createLibraryLook, deleteLibraryLook, listLibraryLooks, readLibraryLook, showcaseSource, updateLibraryLook, versionOf } from './look-library-store.ts';
+import { readBody, sameOrigin } from './vite-claude.ts';
+
+const reply = (res: ServerResponse, status: number, body: unknown) => {
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json');
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(JSON.stringify(body));
+};
+const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
+
+const ENGINES = ['claude', 'codex', 'ollama'];
+const PICTURE = /^data:image\/(png|jpeg);base64,/;
+const LAYERS: RestyleLayer[] = ['surface', 'form', 'motion'];
+/** The look's layers a storyboard's sequence starts from, when it takes a look built in 3D. */
+const SEEDED = ['surface.py', 'form.py', 'motion.py', 'lib.py'];
+const REF = /^refs\/[\w.-]{1,200}\.(png|jpe?g|webp)$/i;
+
+const text = (v: unknown, max: number, what: string) => {
+  if (typeof v !== 'string') throw fail(400, `${what} must be text.`);
+  return v.slice(0, max);
+};
+const refsOf = (v: unknown) => {
+  if (!Array.isArray(v) || !v.every(r => typeof r === 'string' && REF.test(r))) throw fail(400, 'refs must be pictures under refs/.');
+  return v.slice(0, MAX_LOOK_REFS) as string[];
+};
+const runOf = (b: Record<string, unknown>): LookRunRequest => {
+  if (!ENGINES.includes(b.engine as string)) throw fail(400, 'Choose an engine: claude, codex or ollama.');
+  if (typeof b.model !== 'string' || !b.model) throw fail(400, 'Choose a model.');
+  return { engine: b.engine as string, model: b.model, ...(typeof b.effort === 'string' && { effort: b.effort }) };
+};
+/** A look being worked on is not changed under its run. */
+const idle = (id: string) => { if (lookBusy(id)) throw fail(409, 'A run is working on this look. Wait for it or stop it.'); };
+
+export function looksApi(): Plugin {
+  return {
+    name: 'cs-motion-looks',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const url = (req.url ?? '').split('?')[0];
+        if (!url.startsWith('/api/library/looks')) return next();
+        if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });
+        try {
+          if (url === '/api/library/looks') {
+            if (req.method === 'GET') return reply(res, 200, await listLibraryLooks());
+            if (req.method === 'POST') {
+              const b = JSON.parse(await readBody(req)) as Record<string, unknown>;
+              const name = text(b.name, 80, 'name').trim();
+              if (!name) throw fail(400, 'Give the look a name.');
+              return reply(res, 200, await createLibraryLook(name, text(b.notes ?? '', MAX_LOOK_NOTES, 'notes'), refsOf(b.refs ?? [])));
+            }
+          }
+          const m = /^\/api\/library\/looks\/([^/]+)(?:\/([a-z0-9-]+))?$/.exec(url);
+          if (!m) return reply(res, 404, { error: 'No such look route.' });
+          const id = decodeURIComponent(m[1]), action = m[2] ?? '';
+          if (req.method === 'GET') {
+            if (!action) return reply(res, 200, await readLibraryLook(id));
+            if (action === 'status') return reply(res, 200, lookJobStatus(id));
+            return reply(res, 404, { error: 'No such look route.' });
+          }
+          if (req.method !== 'POST') return reply(res, 405, { error: 'POST only.' });
+          const b = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>;
+
+          if (action === 'cancel') return reply(res, 200, { ok: await cancelLookJob(id) });
+          if (action === 'delete') { idle(id); await readLibraryLook(id); await deleteLibraryLook(id); return reply(res, 200, { ok: true }); }
+          if (action === 'rename') {
+            const name = text(b.name, 80, 'name').trim();
+            if (!name) throw fail(400, 'Give the look a name.');
+            return reply(res, 200, await updateLibraryLook(id, l => ({ ...l, name })));
+          }
+          if (action === 'edit') {
+            idle(id);
+            return reply(res, 200, await updateLibraryLook(id, l => {
+              const v = versionOf(l, String(b.version));
+              if (!isDraft(v)) throw fail(409, `${v.id} is drawn and kept as it is: make a new version from it to change it.`);
+              const next = {
+                ...v,
+                ...(b.notes !== undefined && { notes: text(b.notes, MAX_LOOK_NOTES, 'notes') }),
+                ...(b.refs !== undefined && { refs: refsOf(b.refs) }),
+                ...(b.applications !== undefined && { applications: normalizeApplications(b.applications) }),
+              };
+              return { ...l, versions: l.versions.map(x => x.id === v.id ? next : x) };
+            }));
+          }
+          if (action === 'branch') {
+            idle(id);
+            return reply(res, 200, await updateLibraryLook(id, l => branchVersion(l, versionOf(l, String(b.from))).look));
+          }
+          if (action === 'current') {
+            return reply(res, 200, await updateLibraryLook(id, l => ({ ...l, current: versionOf(l, String(b.version)).id })));
+          }
+          if (action === 'version-delete') {
+            idle(id);
+            return reply(res, 200, await updateLibraryLook(id, l => {
+              const v = versionOf(l, String(b.version));
+              if (l.versions.length === 1) throw fail(409, 'A look keeps at least one version: delete the look instead.');
+              return { ...l, versions: l.versions.filter(x => x !== v), ...(l.current === v.id && { current: undefined }) };
+            }));
+          }
+          if (action === 'propose') {
+            const run = runOf(b), look = await readLibraryLook(id);
+            const keep = Array.isArray(b.keep) ? b.keep.filter((k): k is string => typeof k === 'string') : [];
+            return reply(res, 202, startPropose({ ...run, look, version: String(b.version), ...(typeof b.ask === 'string' && { ask: b.ask.slice(0, MAX_FEEDBACK) }), keep }));
+          }
+          if (action === 'sketch') {
+            const run = runOf(b);
+            let look = await readLibraryLook(id), version = String(b.version);
+            const v = versionOf(look, version);
+            const feedback = typeof b.feedback === 'string' ? b.feedback.slice(0, MAX_FEEDBACK) : '';
+            const notes = b.notes && typeof b.notes === 'object' ? Object.fromEntries(Object.entries(b.notes as Record<string, unknown>)
+              .filter(([, t]) => typeof t === 'string' && t.trim()).map(([k, t]) => [k, (t as string).slice(0, 600)])) : {};
+            // Rebuilding: the version's drawing replaced by one drawn from nothing, with the engine asked for.
+            if (b.rebuild === true) {
+              idle(id);
+              look = await updateLibraryLook(id, l => ({ ...l, versions: l.versions.map(x => x.id === v.id ? (({ sketch: _, ...rest }) => rest)(x) : x) }));
+              return reply(res, 202, startSketch({ ...run, look, version, fresh: true }));
+            }
+            // Iterating on a drawn version, complete or not, with something asked: the next version, made from it.
+            const complete = !!v.sketch && v.applications.every(a => v.sketch!.scenes[a.id]);
+            if (v.sketch && (complete || feedback.trim() || Object.keys(notes).length)) {
+              if (!feedback.trim() && !Object.keys(notes).length) throw fail(400, 'Say what to change: for the whole look, or on an application.');
+              idle(id);
+              const made = await updateLibraryLook(id, l => branchVersion(l, versionOf(l, version), { ask: feedback, notes }).look);
+              look = made;
+              version = made.versions[0].id;
+            }
+            return reply(res, 202, startSketch({ ...run, look, version }));
+          }
+          if (action === 'build3d') {
+            const run = runOf(b);
+            let look = await readLibraryLook(id), version = String(b.version);
+            const v = versionOf(look, version), ids = new Set(v.applications.map(a => a.id));
+            if (lookBusy(id)) throw fail(409, 'The look is being drawn in 2D. Wait for it or stop it.');
+            const blocking = (b.blocking ?? {}) as Record<string, { at?: unknown; frames?: unknown }>;
+            if (typeof blocking !== 'object' || Array.isArray(blocking)) throw fail(400, 'blocking must map applications to their frames.');
+            for (const [app, f] of Object.entries(blocking)) {
+              if (!ids.has(app) || !Array.isArray(f.at) || f.at.length > MAX_SEQUENCE_FRAMES || !f.at.every(t => typeof t === 'number' && t >= 0 && t <= 1)
+                || !Array.isArray(f.frames) || f.frames.length > f.at.length || !f.frames.every(x => typeof x === 'string' && PICTURE.test(x) && x.length <= MAX_SEQUENCE_FRAME_CHARS)) {
+                throw fail(400, `Send at most ${MAX_SEQUENCE_FRAMES} frames per application, as PNG or JPEG data URLs, each with its fraction of it.`);
+              }
+            }
+            const layer = LAYERS.includes(b.layer as RestyleLayer) ? b.layer as RestyleLayer : undefined;
+            const ask = typeof b.ask === 'string' ? b.ask.slice(0, MAX_FEEDBACK).trim() : '';
+            const notes = b.notes && typeof b.notes === 'object' ? Object.fromEntries(Object.entries(b.notes as Record<string, unknown>)
+              .filter(([k, t]) => ids.has(k) && typeof t === 'string' && t.trim()).map(([k, t]) => [k, (t as string).slice(0, 600)])) : {};
+            const renderOnly = b.renderOnly === true, rebuild = b.rebuild === true;
+            if (renderOnly && !v.blender) throw fail(400, `${v.id} is not built in 3D yet.`);
+            // Rebuilding: the version's 3D (source, file and renders) replaced by one built from nothing.
+            if (rebuild) {
+              if (runningShotJob()) throw fail(409, 'Blender is busy with another run. Wait for it or stop it.');
+              await clearShowcase(id, v.id);
+              look = await updateLibraryLook(id, l => ({ ...l, versions: l.versions.map(x => x.id === v.id ? (({ blender: _, ...rest }) => rest)(x) : x) }));
+            }
+            // A version built in 3D is kept as it is: what is asked of it makes the next version, its 2D drawing
+            // kept. A build that failed carries on in its own version.
+            if (v.blender?.ok && !v.blender.unbuilt?.length && !renderOnly && !rebuild) {
+              if (!layer && !ask && !Object.keys(notes).length) throw fail(400, 'Say what to change: a layer of the look, the whole showcase, or an application.');
+              const made = await updateLibraryLook(id, l => branchVersion(l, versionOf(l, version), { ask, notes, keepSketch: true }).look);
+              look = made;
+              version = made.versions[0].id;
+            }
+            const loops = (Array.isArray(b.loops) ? b.loops : []).filter((x): x is string => typeof x === 'string' && ids.has(x)).slice(0, MAX_LOOPS);
+            const picture = (d: string) => Buffer.from(d.replace(PICTURE, ''), 'base64');
+            const job = startShowcaseJob({
+              look, version, engine: run.engine as ShotEngine, model: run.model, ...(run.effort && { effort: run.effort }), loops,
+              blocking: Object.fromEntries(Object.entries(blocking).map(([k, f]) => [k, (f.frames as string[]).map((x, i) => ({ at: (f.at as number[])[i], image: picture(x) }))])),
+              ...(layer && { layer }), ...(ask && { ask }), ...(Object.keys(notes).length && { notes }), ...(renderOnly && { renderOnly }), ...(rebuild && { fresh: true }),
+            });
+            return reply(res, 202, { ...job, version });
+          }
+          if (action === 'apply') {
+            const look = await readLibraryLook(id), v = versionOf(look, String(b.version));
+            const doc = await readStoryboard(String(b.board));
+            if (runningShotJob()?.board === doc.id) throw fail(409, 'A run is building this storyboard. Wait for it or stop it.');
+            await updateStoryboard(doc.id, d => {
+              if (!d) throw fail(404, `No storyboard "${doc.id}".`);
+              const { kit: _, spec: __, ...was } = d.look ?? { notes: '', refs: [] };
+              return { ...d, look: { ...was, notes: v.notes, refs: [...v.refs], ...(v.spec && { spec: v.spec }), library: { look: look.id, version: v.id, name: look.name, at: Date.now() } } };
+            });
+            // A sequence not built yet starts from the look's 3D layers: its setup revises them instead of starting from nothing.
+            const seeded: string[] = [], from = showcaseSource(look.id, v.id), to = sequenceSource(doc.id);
+            if (v.blender?.ok && !await srcHasWorld(to)) {
+              await mkdir(to, { recursive: true });
+              for (const f of SEEDED) {
+                if (await cp(path.join(from, f), path.join(to, f), { force: false, errorOnExist: false }).then(() => true, () => false)) seeded.push(f);
+              }
+            }
+            return reply(res, 200, { ok: true, seeded });
+          }
+          return reply(res, 404, { error: 'No such look route.' });
+        } catch (e) {
+          const err = e as Error & { status?: number };
+          reply(res, err.status ?? (err instanceof SyntaxError ? 400 : 500), { error: err.message });
+        }
+      });
+    },
+  };
+}

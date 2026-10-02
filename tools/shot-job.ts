@@ -15,6 +15,9 @@ import { lookFile, lookRefs, removeLookTest, runLookTest, type LookOptions } fro
 import { runShotBuild, type ShotOptions, type ShotResult } from './shot-agent.ts';
 import { scenePath } from './scene-store.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
+import { showcaseDoc, type LookBlender } from '../src/looks/library.ts';
+import { runShowcaseBuild, type ShowcaseOptions } from './look-library-3d.ts';
+import { showcaseFile, updateLibraryLook, versionOf } from './look-library-store.ts';
 
 /** Enough log for a long run without letting one runaway agent eat the server's memory. */
 const MAX_EVENTS = 2000;
@@ -99,7 +102,9 @@ interface JobSpec {
   /** Whether the run saved what it builds since this time. */
   savedSince(since: number): Promise<boolean>;
   /** The storyboard with the run written into it. */
-  record(board: StoryboardDoc, run: ShotRun, done: ShotDone): StoryboardDoc;
+  record?(board: StoryboardDoc, run: ShotRun, done: ShotDone): StoryboardDoc;
+  /** Where a run is kept when it is not a storyboard's (a library look's showcase): in place of `record`. */
+  persist?(run: ShotRun, done: ShotDone): Promise<unknown>;
   /** Start the draft render a changed Blender project gets. */
   draft?(): Promise<unknown>;
 }
@@ -146,10 +151,11 @@ function launch(spec: JobSpec): ShotJob {
       ...(version && { version }), ...(spec.sequence?.shots.length && { shots: spec.sequence.shots }),
       ...(spec.sequence?.notes.length && { notes: spec.sequence.notes }),
     };
-    await updateStoryboard(doc.id, board => {
+    const saved = spec.persist ? spec.persist(run, done) : updateStoryboard(doc.id, board => {
       if (!board) throw new Error(`The storyboard "${doc.id}" is gone.`);
-      return spec.record(board, run, done);
-    }).then(() => input.onRecorded?.(doc.id), e => push({ type: 'text', text: `Could not record the run in the storyboard: ${(e as Error).message}` }));
+      return spec.record!(board, run, done);
+    });
+    await saved.then(() => input.onRecorded?.(doc.id), e => push({ type: 'text', text: `Could not record the run: ${(e as Error).message}` }));
   };
 
   /** A Blender project that changed is rendered as a draft straight away, so the storyboard plays the new version. */
@@ -318,6 +324,35 @@ export function startLookBatch(inputs: LookJobInput[]): ShotJob {
     });
   };
   return next(0, inputs[0].from);
+}
+
+export interface ShowcaseJobInput extends Omit<ShowcaseOptions, 'signal' | 'onEvent' | 'onProgress' | 'onRendered'> {}
+
+/**
+ * Build a library look's showcase in 3D. It takes the one place shot runs take (both drive Blender), and is
+ * kept in the look's version rather than a storyboard: its stills, its loops, and how the run went.
+ */
+export function startShowcaseJob(input: ShowcaseJobInput): ShotJob {
+  const { look } = input, v = versionOf(look, input.version), doc = showcaseDoc(look, v), file = showcaseFile(look.id, v.id);
+  let rendered: { stills: Record<string, string>; loops: Record<string, string> } = { stills: v.blender?.stills ?? {}, loops: v.blender?.loops ?? {} };
+  let unbuilt: string[] = [];
+  const keep = (blender: LookBlender) => updateLibraryLook(look.id, l => ({ ...l, versions: l.versions.map(x => x.id === v.id ? { ...x, blender } : x) }));
+  return launch({
+    doc, scene: '', name: `${look.name} ${v.id}`, target: 'blender',
+    input: { engine: input.engine, model: input.model, direction: input.ask ?? '', fresh: false },
+    run: async o => {
+      const r = await runShowcaseBuild({ ...input, ...o, onRendered: x => { rendered = x; } });
+      unbuilt = r.unbuilt;
+      return r;
+    },
+    savedSince: since => stat(file).then(s => s.mtimeMs > since, () => false),
+    persist: (run, done) => keep({
+      at: run.at, engine: run.engine, model: run.model, ok: done.ok && Object.keys(rendered.stills).length > 0,
+      ...(done.error ? { error: done.error } : !Object.keys(rendered.stills).length ? { error: 'Nothing was rendered.' } : {}),
+      stills: rendered.stills, loops: rendered.loops, ...(unbuilt.length && { unbuilt }), ...(input.layer && { layer: input.layer }), ...(input.ask?.trim() && { ask: input.ask.trim() }),
+      ...(done.summary && { summary: done.summary.slice(0, 4000) }), seconds: run.seconds, ...(run.cost !== undefined && { cost: run.cost }),
+    }),
+  });
 }
 
 /** The job that has not ended yet, if any. */

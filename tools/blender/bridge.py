@@ -7,6 +7,7 @@
 # every reply is one line tagged with a sentinel and the Node side reads only those.
 import base64
 import contextlib
+import inspect
 import io
 import json
 import math
@@ -167,6 +168,7 @@ def op_reset(_req):
         SHOT_PATH = None
         bpy.ops.wm.read_factory_settings(use_empty=True)
         set_metric(bpy.context.scene)
+        load_library()
         return {"ok": True, "scene": bpy.context.scene.name}
 
     old = [sc for sc in bpy.data.scenes if sc.get("csmotion_workspace")]
@@ -193,6 +195,7 @@ def op_reset(_req):
     except Exception:
         pass  # Older Blenders; the leftovers are unused data, harmless.
     fresh.name = WORKSPACE
+    load_library(scene=fresh)
     return {"ok": True, "scene": fresh.name, "removed": removed}
 
 
@@ -200,9 +203,96 @@ def workspace_is_ours(scene):
     return not globals().get("LIVE", False) or bool(scene.get("csmotion_workspace"))
 
 
+# The motion library (tools/blender/csm): run into the script namespace whenever a file opens, so every
+# script has kf, pop, box, text, make_cam, shot(3)… without defining them, and a restart loses none of it.
+# A live Blender has no __file__ for this module; its loader sets LIB_DIR.
+LIB_DIR = globals().get("LIB_DIR") or os.path.join(os.path.dirname(os.path.abspath(globals().get("__file__") or ".")), "csm")
+LIB_FILES = ("style", "timing", "keys", "build", "camera", "finish")
+# Each part of the library and the names it defines, for blender_help.
+LIB_INDEX = {}
+# The library's own namespace: its functions call each other here, so a script that names a variable after one of
+# them (obj = …, box = …) changes its own namespace and never breaks the library.
+LIB = {}
+
+
+def load_library(setup=None, scene=None):
+    """Run the library into the script namespace, bound to `scene` and the storyboard's shot map (`setup`,
+    the shot_open request). Returns what failed to load, which leaves the rest usable."""
+    sc = scene or bpy.context.scene
+    own = "__csmotion_lib__"
+    LIB.clear()
+    LIB.update({"__name__": own, "bpy": bpy, "mathutils": mathutils, "math": math, "scene": sc})
+    problems = []
+    for part in LIB_FILES:
+        path = os.path.join(LIB_DIR, part + ".py")
+        before = set(LIB)
+        try:
+            with open(path, encoding="utf-8") as f:
+                exec(compile(f.read(), path, "exec"), LIB)
+        except Exception:
+            problems.append("%s: %s" % (part, traceback.format_exc().splitlines()[-1]))
+            continue
+        # What the part defines, not what it imports.
+        LIB_INDEX[part] = sorted(k for k in set(LIB) - before if not k.startswith("_") and getattr(LIB[k], "__module__", None) == own)
+    try:
+        LIB["_configure"](setup or {})
+    except Exception:
+        problems.append("timing: %s" % traceback.format_exc().splitlines()[-1])
+    # Scripts see every name the library has (its functions, layers and imports), as theirs to use or shadow.
+    SCRIPT_GLOBALS.update({k: v for k, v in LIB.items() if not k.startswith("__")})
+    SCRIPT_GLOBALS["scene"] = sc
+    return problems
+
+
+def op_help(req):
+    """The library: with `names`, each one's signature and whole docstring; without, one line per name."""
+    lib = {**SCRIPT_GLOBALS, **LIB}
+
+    def sig(name):
+        try:
+            return "%s%s" % (name, inspect.signature(lib[name]))
+        except (TypeError, ValueError):
+            return name
+
+    def layer(v):
+        return type(v).__name__ == "_Layer"
+
+    def value(name):
+        v = lib[name]
+        return "%s = %s" % (name, vars(v)) if layer(v) else sig(name)
+
+    def sentence(v):
+        doc = " ".join((inspect.getdoc(v) or "").split())
+        end = doc.find(". ")
+        return doc[:end + 1] if end >= 0 else doc
+
+    names = req.get("names") or []
+    if names:
+        out = []
+        for n in names:
+            if n not in lib:
+                out.append("%s: not in the library." % n)
+                continue
+            doc = inspect.getdoc(lib[n]) or ""
+            out.append(value(n) + ("\n    " + doc.replace("\n", "\n    ") if doc and not layer(lib[n]) else ""))
+        return {"ok": True, "text": "\n\n".join(out)}
+    lines = []
+    for part in LIB_FILES:
+        lines.append("## %s" % part)
+        for n in LIB_INDEX.get(part, []):
+            v = lib.get(n)
+            if layer(v):
+                lines.append(value(n))
+                continue
+            first = sentence(v)
+            lines.append("%s: %s" % (sig(n), first) if first else sig(n))
+    return {"ok": True, "text": "\n".join(lines)}
+
+
 # One namespace for the whole session, so a helper written in an early script is still callable later.
 SCRIPT_GLOBALS = {}
 reset_namespace()
+load_library()
 
 
 def op_script(req):
@@ -557,7 +647,10 @@ def op_shot_open(req):
     kit = apply_kit(bpy.context.scene, req["kit"]) if req.get("kit") else None
     if kit and kit.get("error"):
         return {"ok": False, "error": kit["error"]}
-    return {"ok": True, "existing": existing, **({"kit": kit} if kit else {}), **scene_info()}
+    SETUP.clear()
+    SETUP.update(req)
+    problems = load_library(req)
+    return {"ok": True, "existing": existing, **({"kit": kit} if kit else {}), **({"library": problems} if problems else {}), **scene_info()}
 
 
 KIT_KINDS = ("materials", "node_groups", "worlds", "linestyles")
@@ -746,6 +839,7 @@ def op_view(req):
     render = scene.render
     previous = (render.filepath, render.resolution_x, render.resolution_y, render.resolution_percentage,
                 render.image_settings.file_format, render.engine, scene.frame_current, scene.camera)
+    colour = (render.image_settings.color_mode, render.image_settings.quality)
     border = (render.use_border, render.use_crop_to_border, render.border_min_x, render.border_max_x, render.border_min_y, render.border_max_y)
     samples = scene.cycles.samples if hasattr(scene, "cycles") else None
     aspect = render.resolution_y / max(1, render.resolution_x)
@@ -771,23 +865,35 @@ def op_view(req):
             render.resolution_x = width
             render.resolution_y = max(2, int(round(width * aspect / 2)) * 2)
         render.resolution_percentage = 100
-        render.image_settings.file_format = "PNG"
+        # Frames as JPEG: a grain or line look makes a PNG frame several hundred KB, and a few of them overflow
+        # what an agent CLI passes on as pictures. A detail stays PNG, to judge texture pixel for pixel, and so
+        # does a still kept as a file (format "png").
+        png = bool(detail) or req.get("format") == "png"
+        render.image_settings.file_format = "PNG" if png else "JPEG"
+        if not png:
+            render.image_settings.color_mode = "RGB"
+            render.image_settings.quality = 80
         for frame in frames:
             step_to(scene, frame)
             # A sequence cuts between cameras bound to its markers; a still render does not switch by itself.
             scene.camera = camera_at(scene, frame)
-            path = os.path.join(req["dir"], "frame%04d.png" % frame)
+            path = os.path.join(req["dir"], "frame%04d.%s" % (frame, "png" if png else "jpg"))
             render.filepath = path
             started = time.time()
             bpy.ops.render.render(write_still=True)
             seconds = round(time.time() - started, 1)
             with open(path, "rb") as f:
-                images.append({"frame": frame, "data": base64.b64encode(f.read()).decode("ascii"), "seconds": seconds})
+                images.append({"frame": frame, "data": base64.b64encode(f.read()).decode("ascii"), "seconds": seconds,
+                               "mime": "image/png" if png else "image/jpeg"})
     except Exception:
         return {"ok": False, "error": traceback.format_exc().splitlines()[-1]}
     finally:
         (render.filepath, render.resolution_x, render.resolution_y, render.resolution_percentage,
          render.image_settings.file_format, render.engine) = previous[:6]
+        try:
+            render.image_settings.color_mode, render.image_settings.quality = colour
+        except TypeError:
+            pass
         (render.use_border, render.use_crop_to_border, render.border_min_x, render.border_max_x,
          render.border_min_y, render.border_max_y) = border
         if samples is not None:
@@ -863,12 +969,112 @@ def op_bake(req):
     return {"ok": True, "physics": physics_of(scene), "frames": [start, end], "seconds": round(time.time() - started, 1)}
 
 
+# ---- building a sequence from its source ----
+# A sequence made from source (blender/sequences/<board>/src) is its look's layers, this video's own parts, the
+# shared world and one file per shot; the .blend is what they build. Any part is built again from its file: a
+# shot's collection is emptied and its file run, so a fix is an edit to the file, never a patch on the scene.
+
+# The last shot_open request: the shot map the library is loaded with again before a build.
+SETUP = {}
+# Files that only define (style changes, this video's own builders): run before anything is built.
+SOURCE_DEFS = ("form.py", "motion.py", "lib.py")
+SOURCE_SHOT = re.compile(r"^shots/(\d{2,3})-[a-z0-9][a-z0-9_-]*\.py$")
+
+
+def source_error(src):
+    """The exception being handled, as the frames of the source and the library only: the file and line that
+    failed, not the bridge's own."""
+    kind, value, tb = sys.exc_info()
+    lines = []
+    for f in traceback.extract_tb(tb):
+        if os.path.basename(f.filename) == "bridge.py":
+            continue
+        name = os.path.relpath(f.filename, src) if f.filename.startswith(src) else "library " + os.path.basename(f.filename)
+        lines.append("  %s, line %d, in %s\n    %s" % (name, f.lineno, f.name, (f.line or "").strip()))
+    return "Traceback (most recent call last):\n%s\n%s: %s" % ("\n".join(lines[-8:]), kind.__name__, value)
+
+
+def run_source(src, rel, ns=None):
+    """Run one source file, under its own path so a traceback names its lines: into the script namespace, or
+    into `ns` (a shot's own, so its variables neither leak into the next shot nor shadow anything for it)."""
+    path = os.path.join(src, rel)
+    if not os.path.exists(path):
+        return False
+    with open(path, encoding="utf-8") as f:
+        exec(compile(f.read(), path, "exec"), SCRIPT_GLOBALS if ns is None else ns)
+    return True
+
+
+def empty_scene(scene):
+    """Remove every object, its collection, and the geometry and animation only they used. Materials (the
+    kit's, the meanings'), the world and the render settings stay."""
+    for ob in list(scene.objects):
+        bpy.data.objects.remove(ob, do_unlink=True)
+    for c in list(scene.collection.children):
+        bpy.data.collections.remove(c)
+    for pool in (bpy.data.meshes, bpy.data.curves, bpy.data.cameras, bpy.data.lights, bpy.data.actions):
+        for block in list(pool):
+            if block.users == 0:
+                pool.remove(block)
+
+
+def op_build(req):
+    """Build parts of a sequence from its source in req["src"]: "look" (surface.py, into the "Look"
+    collection), "world" (world.py, into "Shared"), shot files ("shots/03-direct-access.py", into the shot's
+    collection, with `sh` set to it), or "all": the whole file again from an empty scene. The library and the
+    files that only define (form, motion, lib) run first every time. Stops at the first file that fails."""
+    src, parts = req["src"], list(req.get("parts") or [])
+    scene = bpy.context.scene
+    full = "all" in parts
+    out = io.StringIO()
+    built = []
+    g = SCRIPT_GLOBALS
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            if full:
+                empty_scene(scene)
+                shot_setup(scene, SETUP)
+            problems = load_library(SETUP, scene)
+            if problems:
+                raise RuntimeError("The library did not load: " + "; ".join(problems))
+            # A session's first build runs the look and the world too: shots use what they define (STATIONS).
+            first = not g.get("_source_ran")
+            if full or first or "look" in parts:
+                g["clear_collection"]("Look")
+                if run_source(src, "surface.py"):
+                    built.append("surface.py")
+            for rel in SOURCE_DEFS:
+                if run_source(src, rel):
+                    built.append(rel)
+            if full or first or "world" in parts:
+                g["clear_collection"]("Shared")
+                if run_source(src, "world.py"):
+                    built.append("world.py")
+            g["_source_ran"] = True
+            shots_dir = os.path.join(src, "shots")
+            shots = (sorted("shots/" + f for f in os.listdir(shots_dir)) if os.path.isdir(shots_dir) else []) if full \
+                else [p for p in parts if p.startswith("shots/")]
+            for rel in shots:
+                m = SOURCE_SHOT.match(rel)
+                if not m:
+                    continue
+                sh = g["shot"](int(m.group(1)))
+                g["clear_collection"](sh.label)
+                if run_source(src, rel, {**g, "sh": sh}):
+                    built.append(rel)
+    except Exception:
+        return {"ok": False, "error": source_error(src), "built": built, "stdout": out.getvalue()[-4000:]}
+    return {"ok": True, "built": built, "stdout": out.getvalue()[-6000:]}
+
+
 OPS = {
+    "build": op_build,
     "import": op_import,
     "ping": lambda req: {"ok": True, "blender": bpy.app.version_string},
     "reset": op_reset,
     "info": lambda req: {"ok": True, **scene_info()},
     "script": op_script,
+    "help": op_help,
     "render": op_render,
     "export": op_export,
     "shot_open": op_shot_open,

@@ -1,7 +1,7 @@
 // The storyboard page's side of /api/storyboards and /api/shots. A shot is built by an agent in the dev
 // server, so it keeps going if the page is closed; the page follows it by polling for new events.
 import type { AgentEvent, AgentProgress } from '../generator/agent-events.ts';
-import type { BlenderTake, LookMoment, LookRender, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
+import type { BlenderTake, LookMoment, LookRender, RestyleLayer, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
 
 export type ShotEngine = 'ollama' | 'claude' | 'codex';
 
@@ -228,6 +228,8 @@ export interface SequenceRequest {
   continues?: number;
   vision?: boolean;
   numCtx?: number;
+  /** Change one layer of the look across the video instead of building shots: a video built from source only. */
+  restyle?: RestyleLayer;
 }
 
 /** How a Blender shot is rendered: a quick EEVEE draft to judge it by, or the final Cycles render for the video. */
@@ -265,6 +267,8 @@ export interface BlenderShotStatus {
   /** Whether the user's open Blender (with its MCP add-on) has this shot open, another file, or is not running. */
   live: 'open' | 'other' | 'none';
   blender: { ready: boolean; version?: string; problems: { message: string; fix?: string }[] };
+  /** A sequence built from source (its look's layers, its world, a file per shot), which can be restyled. */
+  source?: boolean;
 }
 
 export interface TakeJob {

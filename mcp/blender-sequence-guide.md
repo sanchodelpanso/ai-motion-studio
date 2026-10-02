@@ -13,24 +13,13 @@ the next instead of being rebuilt per shot.
 - The storyboard owns the frame range and the markers and places them again on every open: never move,
   rename or delete them. Markers of your own, named any other way, are left alone.
 - Everything is keyed on the whole timeline. A shot's beats, narration and type are given in the brief with
-  frames of the timeline already (shot 03's first frame is its marker's frame). A helper keeps it straight:
-
-  ```python
-  FPS = scene.render.fps
-  def at(shot_start, seconds):
-      """The timeline frame `seconds` into the shot that starts on `shot_start`."""
-      return shot_start + round(seconds * FPS)
-  ```
+  frames of the timeline already (shot 03's first frame is its marker's frame). The library knows them too:
+  `sh = shot(3)`, then `sh.t(2.5)`, `sh.beat(2)`, `sh.sfx("ding")`, `sh.typed(1)` are frames of the timeline.
 
 ## Cameras and cuts
 
-Blender cuts to a camera bound to a marker on that marker's frame, in `blender_view` and in the render:
-
-```python
-cam = bpy.data.objects.new("Cam 03", bpy.data.cameras.new("Cam 03"))
-scene.collection.objects.link(cam)
-scene.timeline_markers["03 direct-access"].camera = cam
-```
+Blender cuts to a camera bound to a marker on that marker's frame, in `blender_view` and in the render.
+`make_cam(sh.label, loc, look)` makes the shot's camera in its collection and binds it to its marker.
 
 - **A cut** between shots: a camera of its own, bound to the next shot's marker.
 - **A continuous move** across shots (a match move, the camera travelling on to the next idea): bind the
@@ -44,9 +33,9 @@ scene.timeline_markers["03 direct-access"].camera = cam
   second shot starts exactly where the first one ended.
 - A camera travelling from one station to the next is the 3D version of a transition; a cut between
   stations is a cut.
-- Put what belongs to one shot alone in a collection named for its marker (`"03 direct-access"`), and what
-  several shots share (the floor, the world, recurring props) in `"Shared"`. The next run and the user find
-  their way by these names.
+- Put what belongs to one shot alone in its collection (`sh.coll`, named for its marker: `"03 direct-access"`),
+  and what several shots share (the floor, the world, recurring props) in `"Shared"`. The next run finds its way
+  by these names. End each shot's build with `confine(sh)`: it hides the shot's own things outside its frames.
 - One material per colour meaning, used everywhere it appears, so the colour language holds across the
   video. Build a recurring prop once and reuse its mesh (`bpy.data.objects.new(name, proto.data)`).
 - Something that has to leave between shots is hidden with keyed `hide_render` and `hide_viewport`

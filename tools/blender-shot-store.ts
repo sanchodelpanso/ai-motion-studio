@@ -7,10 +7,10 @@
 // The whole video can also be one project, blender/sequences/<board>/sequence.blend: every scene a frame range
 // on one timeline. It keeps versions the same way, and its renders are cut into each scene's takes.
 import { constants } from 'node:fs';
-import { copyFile, mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { ShotVersion } from '../src/storyboard/api.ts';
-import { BLENDER_FPS, BOARD_NAME, TAKE_ID, VERSION_ID, blenderFrames, sequenceFrames, sequenceShots, shotName, type BlenderTake, type LookFamily, type LookKitInfo, type SequenceShot, type StoryboardDoc, type TakeQuality } from '../src/storyboard/types.ts';
+import { BLENDER_FPS, BOARD_NAME, TAKE_ID, VERSION_ID, blenderFrames, sequenceFrames, sequenceShots, shotCues, shotName, type BlenderTake, type LookFamily, type LookKitInfo, type SequenceShot, type ShotCues, type StoryboardDoc, type TakeQuality } from '../src/storyboard/types.ts';
 import { RENDERS_DIR, ROOT } from './scene-store.ts';
 
 export const BLENDER_SHOTS_DIR = path.join(ROOT, 'blender', 'shots');
@@ -28,8 +28,10 @@ export interface ShotSetup {
   height: number;
   /** Start the shot over instead of opening what is saved. */
   fresh?: boolean;
-  /** The file is the whole video: each scene's frame range on its timeline, marked there on every open. */
-  shots?: SequenceShot[];
+  /** The file is the whole video: each scene's frame range on its timeline, marked there on every open, with its named moments. */
+  shots?: (SequenceShot & { cues?: ShotCues })[];
+  /** A single shot's named moments (beats, sound effects, type) as frames of its file, for the library's shot(). */
+  cues?: ShotCues;
   /** A look test: each of `shots` is a still, one frame of the file, built without motion. */
   still?: boolean;
   /** The look's family: a stylised one adds its recipes to the guide. */
@@ -38,6 +40,8 @@ export interface ShotSetup {
   output?: { engine: string; width: number; height: number };
   /** A look kit loaded into the file on open, when it is not in it yet (the bridge marks the scene). */
   kit?: { id: string; path: string; info: LookKitInfo };
+  /** A sequence built from source: the folder of its files (the look's layers, the world, a file per shot). */
+  src?: string;
 }
 
 /** The environment variable that puts the Blender MCP server in shot mode, as JSON ShotSetup. */
@@ -63,6 +67,19 @@ export const sequenceDir = (board: string) => {
   return path.join(BLENDER_SEQUENCES_DIR, board);
 };
 export const sequenceFile = (board: string) => path.join(sequenceDir(board), 'sequence.blend');
+/** The source a sequence is built from: surface.py, form.py, motion.py, lib.py, world.py and shots/NN-<id>.py. */
+export const sequenceSource = (board: string) => path.join(sequenceDir(board), 'src');
+/** Whether a source folder has its world: what makes a project built from source. */
+export const srcHasWorld = (src: string) => stat(path.join(src, 'world.py')).then(() => true, () => false);
+/** Whether a sequence is built from source (a sequence built before sources is not). */
+export const builtFromSource = (board: string) => srcHasWorld(sequenceSource(board));
+
+/** The shots of a source folder that have a file, by number. */
+export async function srcShots(src: string): Promise<Set<number>> {
+  const names = await readdir(path.join(src, 'shots')).catch(() => [] as string[]);
+  return new Set(names.flatMap(n => /^\d{2,3}-.*\.py$/.test(n) ? [Number(n.slice(0, n.indexOf('-')))] : []));
+}
+export const sourceShots = (board: string) => srcShots(sequenceSource(board));
 
 /** A Blender project: a storyboard shot's, by its shot name, or a storyboard's whole-video sequence. */
 export type BlenderProject = string | { sequence: string };
@@ -72,12 +89,13 @@ const locate = (project: BlenderProject) => typeof project === 'string'
 
 export function shotSetup(doc: StoryboardDoc, index: number, fresh = false): ShotSetup {
   const name = shotName(doc, index);
-  return { path: shotFile(name), name, fps: BLENDER_FPS, frames: blenderFrames(doc.scenes[index]), width: 1920, height: 1080, ...(fresh && { fresh }) };
+  return { path: shotFile(name), name, fps: BLENDER_FPS, frames: blenderFrames(doc.scenes[index]), width: 1920, height: 1080, cues: shotCues(doc.scenes[index]), ...(fresh && { fresh }) };
 }
 
 /** The whole video as one .blend: its frames are every scene's, end to end. */
 export function sequenceSetup(doc: StoryboardDoc, fresh = false): ShotSetup {
-  return { path: sequenceFile(doc.id), name: doc.id, fps: BLENDER_FPS, frames: sequenceFrames(doc), width: 1920, height: 1080, shots: sequenceShots(doc), ...(fresh && { fresh }) };
+  return { path: sequenceFile(doc.id), name: doc.id, fps: BLENDER_FPS, frames: sequenceFrames(doc), width: 1920, height: 1080,
+    shots: sequenceShots(doc).map((s, i) => ({ ...s, cues: shotCues(doc.scenes[i], s.start) })), ...(fresh && { fresh }) };
 }
 
 /** The project's .blend as it is on disk: whether there is one, and when it was last saved. */
@@ -90,6 +108,8 @@ export async function shotFileInfo(project: BlenderProject): Promise<{ exists: b
 // ---- versions: every state of the .blend worth going back to ----
 
 const versionsDir = (project: BlenderProject) => path.join(locate(project).dir, 'versions');
+/** A sequence version's source files, beside its .blend. */
+const sourceVersion = (project: { sequence: string }, id: string) => path.join(versionsDir(project), `${id}.src`);
 export const versionFile = (project: BlenderProject, id: string) => {
   if (!VERSION_ID.test(id)) throw Object.assign(new Error(`Invalid version "${id}".`), { status: 400 });
   return path.join(versionsDir(project), `${id}.blend`);
@@ -138,6 +158,10 @@ async function snapshot(project: BlenderProject, m: Manifest, what: Pick<ShotVer
   const n = m.versions.reduce((max, v) => Math.max(max, Number(v.id.slice(1))), 0) + 1, id = `v${n}`, file = locate(project).file;
   await mkdir(versionsDir(project), { recursive: true });
   await clone(file, versionFile(project, id));
+  // A sequence built from source keeps its source with the file: the two are one version.
+  if (typeof project !== 'string' && await builtFromSource(project.sequence)) {
+    await cp(sequenceSource(project.sequence), sourceVersion(project, id), { recursive: true });
+  }
   const info = await stat(file);
   const version: ShotVersion = { id, at: Date.now(), label: what.label.trim().slice(0, 200) || id, kind: what.kind, ...(what.run !== undefined && { run: what.run }), bytes: info.size };
   await writeManifest(project, { versions: [version, ...m.versions], working: { version: id, mtime: info.mtimeMs } });
@@ -174,6 +198,11 @@ export function restoreVersion(project: BlenderProject, id: string): Promise<Sho
     const tmp = `${file}.restoring`;
     await clone(versionFile(project, id), tmp);
     await rename(tmp, file);
+    if (typeof project !== 'string' && await stat(sourceVersion(project, id)).then(() => true, () => false)) {
+      const src = sequenceSource(project.sequence);
+      await rm(src, { recursive: true, force: true });
+      await cp(sourceVersion(project, id), src, { recursive: true });
+    }
     await writeManifest(project, { ...m, working: { version: id, mtime: (await stat(file)).mtimeMs } });
     return version;
   });
@@ -184,6 +213,7 @@ export function deleteVersion(project: BlenderProject, id: string): Promise<void
     const m = await readManifest(project);
     if (!m.versions.some(v => v.id === id)) throw Object.assign(new Error(`There is no version ${id} of ${what(project)}.`), { status: 404 });
     await rm(versionFile(project, id), { force: true });
+    if (typeof project !== 'string') await rm(sourceVersion(project, id), { recursive: true, force: true });
     await writeManifest(project, { ...m, versions: m.versions.filter(v => v.id !== id), ...(m.working?.version === id ? { working: undefined } : {}) });
   });
 }

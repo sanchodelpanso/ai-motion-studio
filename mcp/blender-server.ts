@@ -2,8 +2,8 @@
 // CS Motion Blender MCP server: a model builds a 3D model in a headless Blender, looks at renders of it,
 // and exports it into the mesh library, where an ordinary CS Motion scene can place and animate it.
 // Speaks JSON-RPC on stdout, so nothing else may be printed there.
-import { existsSync, readFileSync } from 'node:fs';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { existsSync, readdirSync } from 'node:fs';
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { McpServer } from '@modelcontextprotocol/server';
@@ -12,21 +12,9 @@ import { z } from 'zod';
 import { BlenderSession, LiveBlenderSession, blenderStatus, liveBlenderStatus, type AnyBlenderSession, type BlenderReply } from '../tools/blender.ts';
 import { SHOT_ENV, type ShotSetup } from '../tools/blender-shot-store.ts';
 import { MODELS_DIR, saveMesh } from '../tools/mesh-store.ts';
-import { referencePictures, type Content } from './references.ts';
-
-const GUIDE = readFileSync(new URL('./blender-guide.md', import.meta.url), 'utf8');
-const SHOT_GUIDE = readFileSync(new URL('./blender-shot-guide.md', import.meta.url), 'utf8');
-const SEQUENCE_GUIDE = readFileSync(new URL('./blender-sequence-guide.md', import.meta.url), 'utf8');
-const LOOK_GUIDE = readFileSync(new URL('./blender-look-guide.md', import.meta.url), 'utf8');
-const NPR_GUIDE = readFileSync(new URL('./blender-npr-guide.md', import.meta.url), 'utf8');
-
-/** The part of a guide from one heading up to another (or its end); the whole guide when the first is missing. */
-function section(guide: string, from: string, to?: string) {
-  const a = guide.indexOf(from);
-  if (a < 0) return guide;
-  const b = to ? guide.indexOf(to, a + from.length) : -1;
-  return guide.slice(a, b < 0 ? undefined : b).trim();
-}
+import { SKILLS_DIR, readSkill } from '../tools/skills.ts';
+import { GUIDE, LOOK_GUIDE, SEQUENCE_GUIDE, SHOT_GUIDE, section, stylisedReference } from './blender-guides.ts';
+import { referenceEntries, referencePictures, type Content } from './references.ts';
 
 /**
  * What a look test reads: modeling and materials (not animation or export), light, lens and type (not motion or
@@ -37,13 +25,6 @@ const LOOK_REFERENCE = [
   section(SHOT_GUIDE, '## Light and look', '## Motion design'),
   LOOK_GUIDE,
 ].join('\n\n---\n\n');
-/** The recipes for a stylised look: the ground rules every one shares, then its own family's part. */
-function stylisedReference(family: ShotSetup['family']) {
-  if (!family || family === 'realistic') return '';
-  const head = section(NPR_GUIDE, '# A stylised look', '## Print');
-  const own = { print: section(NPR_GUIDE, '## Print', '## Toon'), toon: section(NPR_GUIDE, '## Toon', '## Flat'), flat: section(NPR_GUIDE, '## Flat') }[family];
-  return `\n\n---\n\n${head}\n\n${own}`;
-}
 const text = (t: string): Content => ({ type: 'text', text: t });
 const fail = (t: string) => ({ content: [text(t)], isError: true });
 
@@ -88,6 +69,26 @@ const SHOT: ShotSetup | null = (() => {
 const SHOTS = SHOT?.shots?.length ? SHOT.shots : null;
 /** A look test: the "shots" are stills, one frame each. */
 const STILLS = !!SHOT?.still && !!SHOTS;
+/**
+ * A sequence built from source: its reference is in the session's system prompt and the scene is only what the
+ * source builds, so the mesh library's tools (open, turntable render, export) and starting over are left out.
+ */
+const SOURCE = !!SHOT?.src && !!SHOTS;
+
+/** How blender_view looks: moments of a shot (or frames of the file), at a width, with an engine. */
+interface ViewArgs { shot?: number; times?: number[]; frames?: number[]; width: number; engine: 'eevee' | 'cycles'; detail?: { x: number; y: number; size: number } }
+/** blender_script's `view`: the same look, taken right after the script ran. */
+type ScriptView = Omit<ViewArgs, 'engine' | 'detail'>;
+const scriptView = z.object({
+  shot: z.number().int().min(1).optional().describe(SHOTS ? 'The shot the times are in.' : 'Leave it out: the file is one shot.'),
+  times: z.array(z.number().min(0)).max(6).optional().describe('Seconds into the shot.'),
+  frames: z.array(z.number().int().min(1)).max(6).optional().describe('Frames of the timeline.'),
+  width: z.number().int().min(320).max(1280).default(480),
+}).optional().describe(SHOT
+  ? 'Look through the shot camera right after the script runs, as blender_view does: one call instead of two. Leave it out when the script changes nothing on screen.'
+  : 'For storyboard shots only; ignored here (look with blender_render).');
+/** The shot tools' look, set when they are registered, for blender_script's `view`. */
+let shotView: ((a: ViewArgs) => Promise<{ content: Content[]; isError?: boolean }>) | null = null;
 
 /** Added to the guides when the shot is open in the user's own Blender. */
 const LIVE_SHOT_RULES = `## This Blender is the user's own, with the shot open
@@ -123,7 +124,7 @@ async function send(op: string, payload: Record<string, unknown> = {}, timeout?:
 }
 
 /** Ops that change a shot, after which it is saved. A script that failed halfway still changed it. */
-const CHANGES = new Set(['script', 'import', 'bake']);
+const CHANGES = new Set(['script', 'import', 'bake', 'build']);
 let opened: Promise<BlenderReply> | null = null;
 /** Only the first open of a "start over" run starts over; reopening after a crash reopens the saved file. */
 let fresh = SHOT?.fresh ?? false;
@@ -155,7 +156,7 @@ async function shotCall(shot: ShotSetup, op: string, payload: Record<string, unk
   // and save that over the shot; the next call reopens what was last saved instead.
   if (!session) {
     const lost = LIVE ? '' : `The shot reopens as it was last saved${CHANGES.has(op) ? ', without this call\'s changes' : ''}. `;
-    return { ...r, error: `${r.error}\n\n${lost}The helpers your scripts defined are gone: define them again before using them.` };
+    return { ...r, error: `${r.error}\n\n${lost}The library is loaded again, but helpers your scripts defined are gone: define them again before using them.` };
   }
   if (CHANGES.has(op)) {
     const saved = await send('save', { path: shot.path });
@@ -299,9 +300,12 @@ function shotMap(info: SceneInfo): string {
 }
 
 function createServer() {
-  const server = new McpServer({ name: 'cs-motion-blender', version: '0.1.0' }, { instructions: INSTRUCTIONS, capabilities: { tools: {} } });
+  // A shot or a sequence has its workflow in the run's own prompt; the mesh library's (reference, render, export)
+  // would contradict it, so it only goes to a model building for the library.
+  const instructions = SHOT ? 'Build the storyboard\'s Blender file with these tools, as the run\'s own instructions say.' : INSTRUCTIONS;
+  const server = new McpServer({ name: 'cs-motion-blender', version: '0.1.0' }, { instructions, capabilities: { tools: {} } });
 
-  server.registerTool('blender_reference', {
+  if (!SOURCE) server.registerTool('blender_reference', {
     title: 'Blender modeling guide',
     description: 'How to build a model here: the coordinate system and units, bpy recipes for geometry, modifiers, materials, object and armature animation, the export checklist, and what makes a model read well. Read once before building.',
     inputSchema: z.object({}),
@@ -324,7 +328,7 @@ function createServer() {
     return { content: [text(`${header}\n\n---\n\n${GUIDE}${LIVE ? `\n\n---\n\n${LIVE_RULES}` : ''}`)] };
   });
 
-  server.registerTool('blender_reset', SHOT ? {
+  if (!SOURCE) server.registerTool('blender_reset', SHOT ? {
     title: SHOTS ? 'Start the video over' : 'Start the shot over',
     description: SHOTS
       ? 'Throw the whole sequence away: an empty scene with only a camera and the shot markers, at the video\'s length. Every shot built so far is lost. Only when the brief says to start over.'
@@ -342,16 +346,29 @@ function createServer() {
 
   server.registerTool('blender_references', SHOTS ? {
     title: 'Look at the reference pictures',
-    description: `A shot's animatic frames (what happens, where, and when) and its own style references: give its number, 1 to ${SHOTS.length}. Without a shot, the look references every shot shares. Look at a shot's pictures before building it.`,
-    inputSchema: z.object({ shot: z.number().int().min(1).max(SHOTS.length).optional().describe('The shot number, as in the brief\'s shot map.') }),
+    description: `A shot's animatic frames (what happens, where, and when) and its own style references: give its number, 1 to ${SHOTS.length}. Without a shot, the look references every shot shares; with overview, one animatic frame of every shot, to plan the world from. Look at a shot's pictures before building it.`,
+    inputSchema: z.object({
+      shot: z.number().int().min(1).max(SHOTS.length).optional().describe('The shot number, as in the brief\'s shot map.'),
+      overview: z.boolean().optional().describe('One frame from the middle of every shot\'s animatic, in place of the look references.'),
+    }),
     annotations: { readOnlyHint: true },
   } : {
     title: 'Look at the reference pictures',
     description: 'The pictures the user attached to this request, if any: what the model should look like (or, when animating, how it should move). Look at them before building, and compare your renders against them.',
     inputSchema: z.object({}),
     annotations: { readOnlyHint: true },
-  }, async (args: { shot?: number }) => {
+  }, async (args: { shot?: number; overview?: boolean }) => {
     const dir = process.env.CS_MOTION_REFERENCES;
+    if (SHOTS && args.overview && args.shot === undefined) {
+      // The middle frame of each shot's animatic: enough to picture every set without every beat of every shot.
+      const frames = (dir ? await referenceEntries(dir) : []).filter(e => e.shot && e.file.includes('-animatic-'));
+      const middle = new Set(SHOTS.flatMap((_, i) => {
+        const own = frames.filter(e => e.shot === i + 1);
+        return own.length ? [own[Math.floor(own.length / 2)].file] : [];
+      }));
+      const content = dir && middle.size ? await referencePictures(dir, e => middle.has(e.file)) : [];
+      return { content: content.length ? [...content, text(`One frame of each of the ${middle.size} shots with an animatic. A shot's whole animatic: blender_references with its number.`)] : [text('No animatic frames were sent: work from the brief.')] };
+    }
     if (SHOTS) {
       const shot = args.shot;
       const content = dir ? await referencePictures(dir, entry => (entry.shot ?? null) === (shot ?? null)) : [];
@@ -375,7 +392,7 @@ function createServer() {
     };
   });
 
-  server.registerTool('blender_open', {
+  if (!SOURCE) server.registerTool('blender_open', {
     title: 'Open a model from the library',
     description: SHOT
       ? 'Bring a GLB from the mesh library into the shot: its parts, materials and baked clips (each clip becomes an action). Place and scale it after. The imported objects are left selected.'
@@ -404,16 +421,33 @@ function createServer() {
 
   server.registerTool('blender_script', {
     title: 'Run Python in Blender',
-    description: 'Run Python against the live Blender scene. `bpy`, `mathutils` and `math` are imported, and the namespace persists between calls, so a helper defined once stays callable. Printed output comes back. Build in small steps and render after each one. Prefer bpy.data over bpy.ops.',
+    description: `Run Python against the live Blender scene. The motion library is loaded (blender_help lists it), with \`bpy\`, \`bmesh\`, \`math\`, \`mathutils\`, \`Vector\` and \`scene\`; the namespace persists between calls, so a helper defined once stays callable. Printed output comes back. Build in small steps and look after each one${SHOT ? ' (with `view`, in the same call)' : ''}. Prefer bpy.data over bpy.ops.`,
     inputSchema: z.object({
       code: z.string().min(1).max(60_000).describe('Python source. Build one part or one change per call.'),
+      view: scriptView,
     }),
-  }, async ({ code }) => {
+  }, async ({ code, view }: { code: string; view?: ScriptView }) => {
     const r = await call('script', { code });
     if (!r.ok) return fail(`The script failed:\n${r.error}${r.stdout ? `\n\nOutput before it failed:\n${r.stdout}` : ''}`);
     const out = String(r.stdout ?? '').trim();
     const warn = String(r.stderr ?? '').trim();
-    return { content: [text(`Ran.${out ? `\n\n${out}` : ''}${warn ? `\n\nWarnings:\n${warn}` : ''}`)] };
+    const ran = text(`Ran.${out ? `\n\n${out}` : ''}${warn ? `\n\nWarnings:\n${warn}` : ''}`);
+    if (!view || !shotView) return { content: [ran] };
+    // The look is part of what the call reports, not its outcome: the script ran even when the render fails.
+    const looked = await shotView({ ...view, engine: STILLS && SHOT?.output?.engine === 'CYCLES' ? 'cycles' : 'eevee' });
+    return { content: [ran, ...looked.content] };
+  });
+
+  server.registerTool('blender_help', {
+    title: 'Look up the motion library',
+    description: 'The library every script has loaded: keys and moves (pop, land, slam, snap, hop, stagger, vis, confine), building (box, ball, cylinder, arrow, text, chip, headline), cameras and cuts (make_cam, cam_key, punch_in, whip_in, shake, hud, flash, fade_card, iris), the shot map with its named moments (shot(3).beat(2), .sfx("tick", 2)), and the look\'s layers (SURFACE, FORM, MOTION, mat, meaning). Without names: one line each. With names: full signatures and docs.',
+    inputSchema: z.object({
+      names: z.array(z.string()).max(20).optional().describe('Functions or layers to read in full, e.g. ["pop", "make_cam", "FORM"].'),
+    }),
+    annotations: { readOnlyHint: true },
+  }, async ({ names }) => {
+    const r = await call('help', { names: names ?? [] });
+    return r.ok ? { content: [text(String(r.text ?? ''))] } : fail(`Could not read the library: ${r.error}`);
   });
 
   server.registerTool('blender_scene', {
@@ -428,7 +462,7 @@ function createServer() {
     return r.ok ? { content: [text((SHOT ? describeShot : describeScene)(r as SceneInfo))] } : fail(`Could not read the scene: ${r.error}`);
   });
 
-  server.registerTool('blender_render', {
+  if (!SOURCE) server.registerTool('blender_render', {
     title: 'Look at the model',
     description: SHOT
       ? 'Inspect one object (or the whole set) from compass angles with a helper camera that frames it automatically, in the shot\'s own light. 0 = front, 90 = its left, 180 = back, 35 = a three-quarter view. To see the shot as the video will, use blender_view.'
@@ -458,6 +492,7 @@ function createServer() {
   });
 
   if (SHOT) registerShotTools(server, SHOT);
+  if (SHOT?.src && SHOTS) registerSourceTools(server, SHOT.src, SHOTS);
   else server.registerTool('blender_export', {
     title: 'Export to the mesh library',
     description: 'Export the model as a GLB into scenes/models/, where a CS Motion scene can place it as a "model" object. Every action in the file becomes a clip a scene plays with a "play" step. Returns the file name, its size, triangle count and clip names.',
@@ -491,6 +526,19 @@ function createServer() {
     }
   });
 
+  // The project's skills (library/skills), when it has any: the system prompt lists them.
+  if (existsSync(SKILLS_DIR) && readdirSync(SKILLS_DIR, { withFileTypes: true }).some(d => d.isDirectory() && existsSync(path.join(SKILLS_DIR, d.name, 'SKILL.md')))) {
+    server.registerTool('skill_read', {
+      title: 'Read a skill',
+      description: 'One of the project\'s skills, listed in your instructions with what each is for: its SKILL.md, or with file, one of the files it names. Read a skill when its description fits what you are doing, then follow it.',
+      inputSchema: z.object({ name: z.string(), file: z.string().optional().describe('A file the skill names, e.g. "reference/timing.md".') }),
+      annotations: { readOnlyHint: true },
+    }, async ({ name, file }) => {
+      const r = await readSkill(name, file);
+      return r.ok ? { content: [text(r.text)] } : fail(r.error);
+    });
+  }
+
   return server;
 }
 
@@ -514,7 +562,7 @@ function registerShotTools(server: McpServer, shot: ShotSetup) {
   // A stylised look renders with EEVEE whatever the preset; a look test previews with the engine its stills render with.
   const out = shot.output, finalEngine = out?.engine === 'CYCLES' ? 'cycles' : 'eevee';
   const look = {
-    width: z.number().int().min(320).max(1280).default(960),
+    width: z.number().int().min(320).max(1280).default(640),
     engine: z.enum(['eevee', 'cycles']).default(shot.still ? finalEngine : 'eevee').describe(shot.still
       ? `The stills render with ${finalEngine === 'cycles' ? 'Cycles' : 'EEVEE'}, the default here: preview with it.`
       : 'cycles previews the final render (slower, few samples). eevee is the draft render.'),
@@ -545,7 +593,10 @@ function registerShotTools(server: McpServer, shot: ShotSetup) {
       ...look,
     }),
     annotations: { readOnlyHint: true },
-  }, async ({ shot: n, times, frames, width, engine, detail }: { shot?: number; times?: number[]; frames?: number[]; width: number; engine: 'eevee' | 'cycles'; detail?: { x: number; y: number; size: number } }) => {
+  }, view);
+  shotView = view;
+
+  async function view({ shot: n, times, frames, width, engine, detail }: ViewArgs): Promise<{ content: Content[]; isError?: boolean }> {
     const first = n !== undefined && shots ? shots[n - 1]?.start : undefined;
     const asked = [...(frames ?? []), ...(times ?? []).map(t => frameOf(t, n))].slice(0, 6);
     if (!asked.length && first !== undefined) asked.push(first);
@@ -563,10 +614,10 @@ function registerShotTools(server: McpServer, shot: ShotSetup) {
           ? '\n\nWhen the look draws Freestyle lines, a preview frame this slow is usually Freestyle tracing too many edges: see "Render cost" in blender_reference. Find the heavy frame by rendering one at a time.' : '';
         return fail(`Render failed: ${r.error}${slow}`);
       }
-      const images = (r.images ?? []) as { frame: number; data: string; seconds?: number }[];
+      const images = (r.images ?? []) as { frame: number; data: string; seconds?: number; mime?: string }[];
       return {
         content: [
-          ...images.flatMap(i => [text(`${label(i.frame)}${i.seconds !== undefined ? ` · rendered in ${i.seconds} s` : ''}`), { type: 'image' as const, data: i.data, mimeType: 'image/png' }]),
+          ...images.flatMap(i => [text(`${label(i.frame)}${i.seconds !== undefined ? ` · rendered in ${i.seconds} s` : ''}`), { type: 'image' as const, data: i.data, mimeType: i.mime ?? 'image/png' }]),
           text(detail
             ? `A detail at full size (${Math.round(detail.size * 100)}% of the frame's width around ${Math.round(detail.x * 100)}%, ${Math.round(detail.y * 100)}%), with ${r.engine === 'CYCLES' ? 'Cycles' : 'EEVEE'}. Judge the texture, grain, edges and line work pixel for pixel against the look references.`
             : `Through the shot camera with ${r.engine === 'CYCLES' ? 'Cycles' : 'EEVEE'}. Judge it as a frame of a film: where the eye lands, the light, depth and separation, legibility of any text, and whether it matches the brief's composition and look.`),
@@ -575,7 +626,7 @@ function registerShotTools(server: McpServer, shot: ShotSetup) {
     } finally {
       await rm(dir, { recursive: true, force: true }).catch(() => undefined);
     }
-  });
+  }
 
   server.registerTool('blender_bake', {
     title: 'Bake the simulations',
@@ -595,3 +646,139 @@ const stop = async () => { session?.close(); await handle.close().catch(() => un
 process.stdin.on('end', stop);
 process.on('SIGINT', stop);
 process.on('SIGTERM', stop);
+
+
+// ---- a sequence built from source ----
+
+/** The source files a sequence is made of, and the shot files' names: "shots/03-direct-access.py". */
+const LAYER_FILES = ['surface.py', 'form.py', 'motion.py', 'lib.py', 'world.py'];
+const pad2 = (n: number) => String(n).padStart(2, '0');
+
+/**
+ * Building the sequence from its source: each file is the truth for its part, and writing one builds that part
+ * again (a shot's collection is emptied and its file run), saves, and can look in the same call.
+ */
+function registerSourceTools(server: McpServer, src: string, shots: NonNullable<ShotSetup['shots']>) {
+  const shotFile = (n: number) => `shots/${pad2(n)}-${shots[n - 1].id}.py`;
+  const files = () => [...LAYER_FILES, ...shots.map(s => shotFile(s.n))];
+
+  /** The file name as given, or why it is not one: a shot file must carry its shot's number and id. */
+  const checked = (file: string): string => {
+    const f = file.trim().replace(/^\.?\//, '').replace(/^src\//, '');
+    if (files().includes(f)) return f;
+    const m = /^shots\/(\d{2,3})/.exec(f), n = m ? Number(m[1]) : NaN;
+    const hint = m && shots[n - 1] ? ` Shot ${n}'s file is "${shotFile(n)}".` : '';
+    throw new Error(`"${file}" is not a source file of this sequence.${hint} The files are ${LAYER_FILES.join(', ')} and shots/NN-<id>.py.`);
+  };
+
+  /** What writing a file builds again: a shot itself; the world; the look; everything for a change of form or motion. */
+  const partsOf = (f: string) => f === 'surface.py' ? ['look'] : f === 'world.py' ? ['world'] : f === 'form.py' || f === 'motion.py' ? ['all'] : f === 'lib.py' ? [] : [f];
+
+  const write = async (f: string, code: string) => {
+    const file = path.join(src, f), tmp = `${file}.${process.pid}.tmp`;
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(tmp, code.endsWith('\n') ? code : `${code}\n`);
+    await rename(tmp, file);
+  };
+
+  const build = async (parts: string[], view?: ScriptView): Promise<{ content: Content[]; isError?: boolean }> => {
+    const r = await call('build', { src, parts: parts.length ? parts : ['lib'] }, 900_000);
+    const out = String(r.stdout ?? '').trim();
+    if (!r.ok) {
+      const done = (r.built as string[] | undefined)?.length ? `Built ${(r.built as string[]).join(', ')}, then it stopped:` : 'The build stopped:';
+      return fail(`${done}\n${r.error}${out ? `\n\nOutput before it stopped:\n${out}` : ''}\n\nThe file is saved as written: fix it with source_edit.`);
+    }
+    const built = (r.built as string[]) ?? [];
+    const note = parts.length ? '' : '\nlib.py only defines: shots already built keep what its old version made. Build them again with source_build if the change should reach them.';
+    const ran = text(`Built ${built.join(', ') || 'nothing'}.${note}${out ? `\n\n${out}` : ''}`);
+    if (!view || !shotView) return { content: [ran] };
+    const looked = await shotView({ ...view, engine: 'eevee' });
+    return { content: [ran, ...looked.content] };
+  };
+
+  const viewArg = { view: scriptView };
+
+  server.registerTool('source_read', {
+    title: 'Read the source',
+    description: 'The sequence\'s source files. Without files: every file with its size and first comment, and which shots have no file yet. With files: their contents, to read before editing.',
+    inputSchema: z.object({ files: z.array(z.string()).max(8).optional().describe('e.g. ["world.py", "shots/03-direct-access.py"]') }),
+    annotations: { readOnlyHint: true },
+  }, async ({ files: asked }) => {
+    try {
+      if (asked?.length) {
+        const parts = await Promise.all(asked.map(async a => {
+          const f = checked(a);
+          const code = await readFile(path.join(src, f), 'utf8').catch(() => null);
+          return code === null ? `=== ${f} ===\n(not written yet)` : `=== ${f} ===\n${code}`;
+        }));
+        return { content: [text(parts.join('\n\n'))] };
+      }
+      const rows: string[] = [], missing: string[] = [];
+      for (const f of files()) {
+        const code = await readFile(path.join(src, f), 'utf8').catch(() => null);
+        if (code === null) { if (f.startsWith('shots/')) missing.push(f); else rows.push(`${f} · not written`); continue; }
+        const first = code.split('\n').find(l => l.trim().startsWith('#'))?.replace(/^\s*#+\s*/, '') ?? '';
+        rows.push(`${f} · ${code.split('\n').length} lines${first ? ` · ${first.slice(0, 110)}` : ''}`);
+      }
+      return { content: [text(`${rows.join('\n')}${missing.length ? `\n\nNo file yet: ${missing.join(', ')}` : ''}`)] };
+    } catch (e) {
+      return fail((e as Error).message);
+    }
+  });
+
+  server.registerTool('source_write', {
+    title: 'Write a source file and build it',
+    description: 'Write a whole source file, then build what it makes: a shot file empties that shot\'s collection and runs (with `sh` set to the shot); world.py rebuilds "Shared"; surface.py rebuilds the look (materials by meaning, world, light, lines); form.py or motion.py rebuild everything; lib.py only defines. The file is saved, and with `view` you look in the same call. For a change to an existing file, source_edit is cheaper.',
+    inputSchema: z.object({ file: z.string(), code: z.string().min(1).max(60_000), ...viewArg }),
+  }, async ({ file, code, view }) => {
+    let f: string;
+    try { f = checked(file); } catch (e) { return fail((e as Error).message); }
+    await write(f, code);
+    return build(partsOf(f), view);
+  });
+
+  server.registerTool('source_edit', {
+    title: 'Edit a source file and build it',
+    description: 'Replace exact pieces of one source file, then build what the file makes once, as source_write does. The cheap way to fix a beat, a timing or a camera: change those lines, not the whole file. Each `old` is copied exactly from the file, a few lines long: enough to occur once, never a whole section. Every change to one file goes in one call, as edits, applied in order: one build and one look for all of them.',
+    inputSchema: z.object({
+      file: z.string(),
+      edits: z.array(z.object({
+        old: z.string().min(1).describe('The exact text to replace, as it is in the file: a few lines, enough to occur once.'),
+        new: z.string().describe('What replaces it.'),
+      })).min(1).max(20).optional().describe('The changes to this file, applied in order.'),
+      old: z.string().min(1).optional().describe('One change: the exact text to replace (or use edits).'),
+      new: z.string().optional().describe('One change: what replaces it.'),
+      ...viewArg,
+    }),
+  }, async ({ file, edits, old, new: replacement, view }) => {
+    let f: string;
+    try { f = checked(file); } catch (e) { return fail((e as Error).message); }
+    const changes = [...(edits ?? []), ...(old !== undefined ? [{ old, new: replacement ?? '' }] : [])];
+    if (!changes.length) return fail('Give the changes as edits: [{ old, new }].');
+    let code = await readFile(path.join(src, f), 'utf8').catch(() => null);
+    if (code === null) return fail(`${f} is not written yet: use source_write.`);
+    // All or nothing: a change whose text is not there once leaves the file as it was.
+    for (const [k, c] of changes.entries()) {
+      const count = code.split(c.old).length - 1;
+      const which = changes.length > 1 ? `Edit ${k + 1} of ${changes.length}: the` : 'The';
+      if (count !== 1) return fail(`${which} old text occurs ${count} times in ${f}, not once. Nothing was changed. ${count ? 'Give more of the lines around it.' : 'Read the file with source_read and copy the text exactly.'}`);
+      code = code.replace(c.old, () => c.new);
+    }
+    await write(f, code);
+    return build(partsOf(f), view);
+  });
+
+  server.registerTool('source_build', {
+    title: 'Build from the source',
+    description: 'Build parts again from their files without changing them: "all" (the whole sequence from an empty scene), "look", "world", or shot files. For after a change to lib.py that shots should pick up.',
+    inputSchema: z.object({ parts: z.array(z.string()).min(1).max(30), ...viewArg }),
+  }, async ({ parts, view }) => {
+    try {
+      const named = parts.map(p => ['all', 'look', 'world'].includes(p) ? p : checked(p));
+      return build(named, view);
+    } catch (e) {
+      return fail((e as Error).message);
+    }
+  });
+}
+

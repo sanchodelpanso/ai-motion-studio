@@ -306,7 +306,7 @@ export function renderBlend(file: string, setup: string, hooks: { frame?(): void
 }
 
 /** The take as an H.264 MP4 the page can play and seek: libx264 where ffmpeg has it, the Mac's encoder otherwise. */
-async function encodePreview(dir: string, ext: string) {
+export async function encodePreview(dir: string, ext: string) {
   const input = ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(BLENDER_FPS), '-i', path.join(dir, `%04d.${ext}`)];
   const output = ['-pix_fmt', 'yuv420p', '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-movflags', '+faststart', path.join(dir, 'preview.mp4')];
   try {

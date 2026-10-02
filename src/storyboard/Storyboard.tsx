@@ -104,6 +104,7 @@ export default function StoryboardPage() {
           <a href="/">Studio</a>
           <a href="/generate.html">Generate</a>
           <a href="/storyboard.html" aria-current="page">Storyboard</a>
+          <a href="/looks.html">Looks</a>
         </nav>
         <div className="spacer" />
         {boards && boards.length > 1 && (

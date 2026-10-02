@@ -344,6 +344,7 @@ if __old is None or getattr(__old, "SOURCE_HASH", None) != ${JSON.stringify(hash
     __csm = types.ModuleType(${JSON.stringify(MODULE)})
     __csm.LIVE = True
     __csm.SOURCE_HASH = ${JSON.stringify(hash)}
+    __csm.LIB_DIR = ${JSON.stringify(path.join(path.dirname(BRIDGE), 'csm'))}
     exec(compile(${JSON.stringify(source)}, "csmotion_bridge.py", "exec"), __csm.__dict__)
     sys.modules[${JSON.stringify(MODULE)}] = __csm
 print(${JSON.stringify(MARK)} + "loaded")

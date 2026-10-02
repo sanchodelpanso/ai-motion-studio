@@ -1,7 +1,7 @@
 // What a storyboard scene becomes when an agent builds it as a 3D shot: the instructions, and the scene written
 // out as a brief. The agent drives this project's own MCP server (scene_reference, write_scene, render_scene…).
 import { colourLanguage, specLines } from './look-spec.ts';
-import { BLENDER_FPS, FAMILY_LABEL, animaticMuted, beatAt, beatsOf, blenderFrames, durationOf, familyOf, narrationParts, pad2, scenesIn, sequenceFrames, sequenceShots, shotName, timecode, timecodeTenths, videoFrame, type Cue, type EditNote, type LookFamily, type LookKitInfo, type LookMoment, type LookReview, type LookSpec, type StoryboardDoc } from './types.ts';
+import { BLENDER_FPS, FAMILY_LABEL, RESTYLE_LABEL, type RestyleLayer, animaticMuted, beatAt, beatsOf, blenderFrames, durationOf, familyOf, narrationParts, pad2, scenesIn, sequenceFrames, sequenceShots, shotName, timecode, timecodeTenths, videoFrame, type Cue, type EditNote, type LookFamily, type LookKitInfo, type LookMoment, type LookReview, type LookSpec, type StoryboardDoc } from './types.ts';
 
 export const SHOT_SYSTEM = `You are a motion designer who authors CS Motion scenes. You turn one shot of an educational video's storyboard into a finished 3D shot, by calling tools.
 
@@ -407,6 +407,40 @@ export function noteSpan(doc: StoryboardDoc, note: Pick<EditNote, 'start' | 'end
   return { first, last, scenes, where };
 }
 
+/** A shot of the sequence in full, timed in frames of the timeline: what a run building it needs. */
+export function sequenceShotDetail(doc: StoryboardDoc, i: number, o: { pictures?: { blocking: number[]; refs: string[] }; own?: string | null; notes?: EditNote[] } = {}): string {
+  const shots = sequenceShots(doc), s = doc.scenes[i], dur = durationOf(s), frame = sequenceFrame(doc, i);
+  const tag = pad2(i + 1), range = `frames ${shots[i].start}–${shots[i].start + shots[i].frames - 1}`;
+  const category = doc.categories[s.category]?.label ?? s.category;
+  const chapter = doc.chapters.find(c => c.id === s.chapter);
+  const tags = [s.hero && 'hero shot', s.new && 'new in this cut'].filter(Boolean).join(', ');
+  const pictures = o.pictures, own = o.own, notes = (o.notes ?? []).filter(n => noteSpan(doc, n).scenes.includes(i));
+  return [
+    `### Shot ${tag} of ${doc.scenes.length}: ${s.title}`,
+    `Marker "${tag} ${s.id}" · ${range} (${dur} seconds) · ${category} · ${timecode(s.start)}–${timecode(s.end)} in the video${tags ? ` · ${tags}` : ''}${chapter ? `\nChapter: ${chapter.title}` : ''}`,
+    `#### Camera\n- Shot size: ${s.camera.shot}\n- Angle: ${s.camera.angle}\n- Camera move: ${s.camera.move}\n- Transition in: ${s.camera.transition}`,
+    `#### Narration, timed from the start of the shot\n${narrationParts(s).map(p => `- ${(p.a * dur).toFixed(1)}–${(p.b * dur).toFixed(1)} s (frames ${frame(p.a * dur)}–${frame(p.b * dur)}) ${p.pause ? `[${p.text}]` : `“${p.text}”`}`).join('\n')}`,
+    `#### Visuals\n${list(s.visuals)}`,
+    `#### Motion\n${list(s.motion)}`,
+    ...timedCues(s, frame, '####'),
+    `#### On-screen text\n${list(s.onScreen.map(t => `“${t}”`))}`,
+    `#### Composition\n${s.composition}\nFocus point: ${Math.round(s.focus[0] * 100)}% across, ${Math.round(s.focus[1] * 100)}% down the frame.`,
+    [
+      pictures?.blocking.length || pictures?.refs.length
+        ? `Pictures: blender_references with shot ${i + 1} shows ${[pictures.blocking.length && `its animatic at ${pictures.blocking.map(f => `${(f * dur).toFixed(1)} s`).join(', ')}`, pictures.refs.length && `${pictures.refs.length} style reference${pictures.refs.length === 1 ? '' : 's'} for it alone`].filter(Boolean).join(' and ')}.`
+        : 'No pictures were sent for this shot: work from its brief.',
+      own ? `It was also built as a shot of its own, in ${own}: bring across what works with bpy.data.libraries.load(path, link=False), then move its keys to this shot's frames (its frame 1 is frame ${shots[i].start} here).` : '',
+      notes.length ? `Edit notes on this shot: ${notes.map(n => `Note ${n.n}`).join(', ')} (under Edit notes on the video).` : '',
+    ].filter(Boolean).join('\n'),
+  ].join('\n\n');
+}
+
+/** A shot in a few lines: enough to keep continuity with it. */
+export function sequenceShotContext(doc: StoryboardDoc, i: number): string {
+  const shots = sequenceShots(doc), s = doc.scenes[i];
+  return `- ${pad2(i + 1)} “${s.title}” (frames ${shots[i].start}–${shots[i].start + shots[i].frames - 1}): ${s.camera.shot}, ${s.camera.move}. ${s.visuals[0] ?? ''}${s.onScreen.length ? ` On screen: ${s.onScreen.map(t => `“${t}”`).join(', ')}.` : ''}`;
+}
+
 /** The whole storyboard as a brief for an agent building it in Blender as one sequence. */
 export function blenderSequenceBrief(b: BlenderSequenceBrief): string {
   const { doc } = b, shots = sequenceShots(doc), total = sequenceFrames(doc);
@@ -420,38 +454,8 @@ export function blenderSequenceBrief(b: BlenderSequenceBrief): string {
     return `- ${tag(i)} ${s.id} · ${range(i)} · ${timecode(s.start)}–${timecode(s.end)} · “${s.title}” · in: ${s.camera.transition}${marks ? ` · ${marks}` : ''}`;
   });
 
-  /** A shot this run works on, in full, timed in frames of the timeline. */
-  const detail = (i: number) => {
-    const s = doc.scenes[i], dur = durationOf(s), frame = sequenceFrame(doc, i);
-    const category = doc.categories[s.category]?.label ?? s.category;
-    const chapter = doc.chapters.find(c => c.id === s.chapter);
-    const tags = [s.hero && 'hero shot', s.new && 'new in this cut'].filter(Boolean).join(', ');
-    const pictures = b.references.shots[s.id], own = b.blendOf(i);
-    return [
-      `### Shot ${tag(i)} of ${doc.scenes.length}: ${s.title}`,
-      `Marker "${tag(i)} ${s.id}" · ${range(i)} (${dur} seconds) · ${category} · ${timecode(s.start)}–${timecode(s.end)} in the video${tags ? ` · ${tags}` : ''}${chapter ? `\nChapter: ${chapter.title}` : ''}`,
-      `#### Camera\n- Shot size: ${s.camera.shot}\n- Angle: ${s.camera.angle}\n- Camera move: ${s.camera.move}\n- Transition in: ${s.camera.transition}`,
-      `#### Narration, timed from the start of the shot\n${narrationParts(s).map(p => `- ${(p.a * dur).toFixed(1)}–${(p.b * dur).toFixed(1)} s (frames ${frame(p.a * dur)}–${frame(p.b * dur)}) ${p.pause ? `[${p.text}]` : `“${p.text}”`}`).join('\n')}`,
-      `#### Visuals\n${list(s.visuals)}`,
-      `#### Motion\n${list(s.motion)}`,
-      ...timedCues(s, frame, '####'),
-      `#### On-screen text\n${list(s.onScreen.map(t => `“${t}”`))}`,
-      `#### Composition\n${s.composition}\nFocus point: ${Math.round(s.focus[0] * 100)}% across, ${Math.round(s.focus[1] * 100)}% down the frame.`,
-      [
-        pictures?.blocking.length || pictures?.refs.length
-          ? `Pictures: blender_references with shot ${i + 1} shows ${[pictures.blocking.length && `its animatic at ${pictures.blocking.map(f => `${(f * dur).toFixed(1)} s`).join(', ')}`, pictures.refs.length && `${pictures.refs.length} style reference${pictures.refs.length === 1 ? '' : 's'} for it alone`].filter(Boolean).join(' and ')}.`
-          : 'No pictures were sent for this shot: work from its brief.',
-        own ? `It was also built as a shot of its own, in ${own}: bring across what works with bpy.data.libraries.load(path, link=False), then move its keys to this shot's frames (its frame 1 is frame ${shots[i].start} here).` : '',
-        (b.notes ?? []).some(n => noteSpan(doc, n).scenes.includes(i)) ? `Edit notes on this shot: ${(b.notes ?? []).filter(n => noteSpan(doc, n).scenes.includes(i)).map(n => `Note ${n.n}`).join(', ')} (under Edit notes on the video).` : '',
-      ].filter(Boolean).join('\n'),
-    ].join('\n\n');
-  };
-
-  /** A shot outside this run, in a few lines: enough to keep continuity with it. */
-  const context = (i: number) => {
-    const s = doc.scenes[i];
-    return `- ${tag(i)} “${s.title}” (${range(i)}): ${s.camera.shot}, ${s.camera.move}. ${s.visuals[0] ?? ''}${s.onScreen.length ? ` On screen: ${s.onScreen.map(t => `“${t}”`).join(', ')}.` : ''}`;
-  };
+  const detail = (i: number) => sequenceShotDetail(doc, i, { pictures: b.references.shots[doc.scenes[i].id], own: b.blendOf(i), notes: b.notes });
+  const context = (i: number) => sequenceShotContext(doc, i);
 
   const state = !b.exists
     ? 'The sequence has not been built yet: it is open as an empty scene with a camera and the shot markers. Build it from scratch.'
@@ -501,12 +505,215 @@ export function blenderSequenceBrief(b: BlenderSequenceBrief): string {
 }
 
 /** The caption of a sequence run's animatic frame: its shot, its moment on the timeline, its beat. */
-export function sequenceCaption(doc: StoryboardDoc, index: number) {
+export function sequenceCaption(doc: StoryboardDoc, index: number, inLook = false) {
   const s = doc.scenes[index], dur = durationOf(s), frame = sequenceFrame(doc, index);
+  const note = inLook
+    ? 'A 2D drawing of it in the look itself: its palette, line, texture and type are the look. Build the 3D version in the same look and keep what happens where and when; design the 3D forms, do not trace the drawing.'
+    : sketchNote(doc);
   return (f: number, i: number, n: number) => {
     const t = f * dur, beat = beatAt(s, t);
-    return `Shot ${pad2(index + 1)} “${s.title}”, animatic ${i + 1} of ${n}, at ${t.toFixed(1)} s into the shot (frame ${frame(t)})${beat ? `, beat “${beat[1]}”` : ''}. ${sketchNote(doc)}`;
+    return `Shot ${pad2(index + 1)} “${s.title}”, animatic ${i + 1} of ${n}, at ${t.toFixed(1)} s into the shot (frame ${frame(t)})${beat ? `, beat “${beat[1]}”` : ''}. ${note}`;
   };
+}
+
+// ---- a sequence built from source ----
+// The video is Python source (the look's three layers, this video's parts, the world, a file per shot) that
+// builds one .blend. A run is a few sessions: one that sets up the look and the world, then one per shot, each
+// reading only its shot, its neighbours and the source it calls; or one that restyles a layer.
+
+export type SourceKind = 'setup' | 'shot' | 'restyle';
+export const RESTYLE_LAYERS: Record<RestyleLayer, { label: string; files: string[]; about: string }> = {
+  surface: {
+    label: RESTYLE_LABEL.surface, files: ['surface.py'],
+    about: 'What things are made of and how they are lit: the material for each meaning, the world and background, the lights, the render effects and lines. A change to surface.py builds the look again and nothing else: every object keeps its meaning and wears the new material.',
+  },
+  form: {
+    label: RESTYLE_LABEL.form, files: ['form.py', 'lib.py'],
+    about: 'How things are shaped: bevels, type faces and depth (form.py), and the shapes of this video\'s own parts (lib.py). A change to form.py builds the whole video again; after changing lib.py, build it with source_build ["all"].',
+  },
+  motion: {
+    label: RESTYLE_LABEL.motion, files: ['motion.py'],
+    about: 'How things move: entrance lengths, overshoot, eases and camera energy (motion.py). A change to it builds the whole video again.',
+  },
+};
+
+const SOURCE_FILES = `THE SOURCE
+The video is one Blender file built from Python source files, which you write. The .blend is only what they build: never change the scene any other way, because the next build of a part replaces it from its file.
+- surface.py: what things are made of. A meaning for each colour meaning of the video, with meaning() (meaning("access", hex="#9FB48E", like="card"), or meaning("ink", "Type Ink") for a material the look kit brought); the world and background; the lights, in coll("Look"); render effects (motion blur, bloom or glare, Freestyle lines).
+- form.py: style(form={...}): bevels, type faces and type depth. motion.py: style(motion={...}): entrance lengths, overshoot, camera energy. Leave out what keeps the library's default.
+- lib.py: this video's own parts (a book, a shelf, a character), as functions built from the library. It only defines.
+- world.py: what the shots share, in coll("Shared"): the floor, recurring props, and STATIONS = {1: (x, y, z), …}: where each shot's set stands, far enough apart that one never shows in another's frame. Shots that continue an idea share a station.
+- shots/NN-<id>.py: one shot. It runs with \`sh\` set to its shot, builds into sh.coll, keys to sh.beat(k), sh.sfx(name, k), sh.typed(k) and sh.t(seconds), makes its camera with make_cam(sh.label, …), and ends with confine(sh).
+They run in that order, each after the motion library (blender_help lists it). A shot file never names a colour, a bevel size or a pop length: it names meanings and leaves sizes and energy to the layers, so a restyle reaches it. It places things by STATIONS and never parents them to world objects.`;
+
+export function blenderSourceSystem(family: LookFamily, kind: SourceKind, reference: string, skills: { name: string; description: string }[] = []): string {
+  const f = FAMILY_WORDS[family];
+  const how = {
+    setup: `HOW TO WORK
+1. The reference is above: follow it. Do not call blender_reference.
+2. Call blender_references without a shot for the look references, and with overview for one frame of every shot. Look at a whole shot's animatic only for a set you still cannot picture.
+3. Plan the whole video in a few lines: the world and where each idea's set stands in it, the props that recur, the material for each colour meaning, the lens family.
+4. The brief carries the source as it is: files already written (from templates made from the look's spec, or by an earlier run) are revised with source_edit, keeping what fits; a file is written whole with source_write only when it is missing or most of it changes. Do surface.py, form.py and motion.py, then lib.py with the parts several shots use, then world.py. Look with \`view\` after surface.py and world.py.
+5. Write what you decided about the look at the top of surface.py, in its first comment: the shot sessions after this one keep it.
+6. Do not build any shot: each is built in a run of its own after this one. Stop and answer in two to four sentences: the world, its stations and the recurring parts. Do not call any more tools.`,
+    shot: `HOW TO WORK
+1. The reference is above: follow it. Do not call blender_reference.
+2. Build every shot the brief lists, one at a time: the session is done only when each one has its file. Give them equal care, and polish one only once all are built. For each, call blender_references with its number for its animatic at every beat.
+3. Plan the shot in a few lines: its set at its station, its hero objects, the 3D version of each beat, its camera and the cut into it.
+4. Write the shot's file with source_write: the set, the camera and the first beats, with \`view\` on those beats. Then grow and fix it with source_edit, beat by beat, each with \`view\` on what it changed. Compare each beat with its animatic: does the 3D version read as the same moment, ${f.better}?${f.detail}
+5. A part other shots could use goes in lib.py; the shot calls it.
+6. The look is decided: surface.py, form.py and motion.py are as the setup run left them, and its decisions (the first comment of surface.py) hold. Do not restyle them from a shot. You may add a meaning a shot needs and the look lacks, in the look's own treatment; anything more is a restyle, which is a run of its own.
+7. Finish every shot against the quality bar in the reference. Then stop and answer in two to four sentences: what the shots show now. Do not call any more tools.`,
+    restyle: `HOW TO WORK
+1. The reference is above: follow it. Do not call blender_reference.
+2. Call blender_references without a shot for the look references.
+3. Change the layer the brief names with source_edit; the build carries it to what it reaches. Update the decisions in surface.py's first comment when they change.
+4. Look across the video with blender_view: a few key moments of four or five different shots, in one or two calls. Fix what does not hold, then look again.
+5. Stop and answer in two to four sentences: what changed in the look. Do not call any more tools.`,
+  }[kind];
+  // What every kind shares comes first and the reference after it, so sessions of every kind share one cached
+  // prefix; what this session does comes last.
+  return `${f.who} You build an educational video from its storyboard as 3D motion design: every shot in one Blender file, on one timeline. You work by calling tools.
+
+The storyboard and its animatic were made for flat 2D motion graphics, After Effects style. Do not copy that look. Keep what each shot means: the idea each beat teaches, the order and timing of the beats, the colour meaning, the words on screen, the energy of the cuts. ${f.design}
+
+${SOURCE_FILES}
+
+RULES
+- Never change the frame range, frame rate, resolution or the shot markers: the storyboard owns them.
+- blender_script is for inspecting and measuring: what it changes is not in the source and is gone at the next build.
+- Change a written file with source_edit, with every change to that file in one call (edits): never by writing it whole again, and never with two calls on one file at once.
+- The look's own parts in the brief (its shading, shadows, line, signatures and what to avoid) outrank the family's recipes in the reference: where they disagree, follow the look.
+${f.rules}
+- Motion is eased and staggered, and lands on the beats and sound cues.
+- On-screen words appear verbatim as ${f.type} at the frames the brief gives.
+- Keep the draft render affordable: EEVEE at about a second a frame or less.
+
+# Reference
+
+${reference}
+${skills.length ? `\n# Skills\n\nThe project's skills: know-how to apply where it fits. Before the work one is for, read it with skill_read and follow it.\n${skills.map(k => `- ${k.name}: ${k.description}`).join('\n')}\n` : ''}
+# This session
+
+${how}`;
+}
+
+export interface SourceBrief {
+  doc: StoryboardDoc;
+  /** What the director asked for on this run, if anything. */
+  direction: string;
+  /** The source files as they are now, by name ("world.py", "shots/03-direct-access.py"); missing ones are not written. */
+  files: Record<string, string>;
+  kit?: LookKitInfo | null;
+  references: BlenderSequenceBrief['references'];
+  notes?: EditNote[];
+  /** What the project is, when it is not a video (a look's showcase), put before everything else. */
+  about?: string;
+}
+
+/** The meanings surface.py makes and the parts lib.py defines, a line each: what a shot file can call. */
+export function sourceIndex(files: Record<string, string>): string {
+  const meanings = [...new Set([...(files['surface.py'] ?? '').matchAll(/meaning\(\s*["']([\w -]+)["']/g)].map(m => m[1]))];
+  const defs = [...(files['lib.py'] ?? '').matchAll(/^def (\w+)\(([^)]*)\):\s*\n(?:\s+"""\s*([^\n]*))?/gm)]
+    .map(m => `- ${m[1]}(${m[2].replace(/\s+/g, ' ').trim()})${m[3] ? `: ${m[3].replace(/"""\s*$/, '').trim()}` : ''}`);
+  return [
+    meanings.length ? `Meanings (surface.py): ${meanings.join(', ')}.` : '',
+    defs.length ? `This video's parts (lib.py):\n${defs.join('\n')}` : '',
+  ].filter(Boolean).join('\n\n');
+}
+
+const python = (name: string, code: string) => `### ${name}\n\`\`\`python\n${code.trimEnd()}\n\`\`\``;
+
+/** The first comment of a file (a docstring or a run of # lines): where surface.py records what was decided. */
+export const firstComment = (code: string) => {
+  const m = /^\s*(?:(?:"""|''')([\s\S]*?)(?:"""|''')|((?:[ \t]*#[^\n]*\n?)+))/.exec(code);
+  return (m?.[1] ?? m?.[2]?.replace(/^[ \t]*#\s?/gm, '') ?? '').trim();
+};
+
+/** The look as the setup run decided it, for a shot session: surface.py's decisions and the small layers whole. */
+function decidedLook(files: Record<string, string>): string {
+  const decided = firstComment(files['surface.py'] ?? '');
+  return [
+    decided ? `### The look, as decided (surface.py)\n${decided}` : '',
+    ...['form.py', 'motion.py'].flatMap(f => files[f] && files[f].length <= 4000 ? [python(`${f}, as it is`, files[f])] : []),
+  ].filter(Boolean).join('\n\n');
+}
+const header = (doc: StoryboardDoc) => `# ${doc.title}${doc.kicker ? ` · ${doc.kicker}` : ''}`;
+/** The name of a shot's source file: "shots/03-direct-access.py". */
+export const sourceShotFile = (doc: StoryboardDoc, i: number) => `shots/${pad2(i + 1)}-${doc.scenes[i].id}.py`;
+
+/** The setup session: the look's layers and the world, for every shot to build on. */
+export function sourceSetupBrief(b: SourceBrief): string {
+  const { doc } = b, total = sequenceFrames(doc);
+  const written = ['surface.py', 'form.py', 'motion.py', 'lib.py', 'world.py'].filter(f => b.files[f]);
+  return [
+    header(doc),
+    b.about ?? '',
+    `## Setting up the whole video: ${doc.scenes.length} shots, ${timecode(doc.duration)}`,
+    `One Blender scene, frames 1–${total} at ${BLENDER_FPS} fps, 1920 × 1080; every storyboard scene is a shot with a marker on its first frame. This run writes the look's layers (surface.py, form.py, motion.py), this video's shared parts (lib.py) and the world (world.py). Each shot is built in a run of its own after this one, from its own file.`,
+    written.length ? `Some of it is written already (${written.join(', ')}), below: revise it with source_edit rather than starting over.` : '',
+    fromTwoD(familyOf(doc)),
+    lookSection(doc, { kit: b.kit, everyShot: true }),
+    doc.production?.continuity?.length ? `### Continuity across shots\n${list(doc.production.continuity)}` : '',
+    `### The shots\n${doc.scenes.map((_, i) => sequenceShotContext(doc, i)).join('\n')}`,
+    `### Pictures\n${b.references.look.length ? `blender_references without a shot shows the ${b.references.look.length} look reference${b.references.look.length === 1 ? '' : 's'}; with` : 'blender_references with'} overview, one frame of every shot; with a shot number, that shot's whole animatic.`,
+    ...written.map(f => python(`${f}, as it is`, b.files[f])),
+    `### Direction for this run\n${b.direction.trim() || 'Nothing beyond the storyboard.'}`,
+  ].filter(Boolean).join('\n\n');
+}
+
+/**
+ * One session's shots in full (one for a video, a few for a look's showcase), their neighbours, the world they
+ * stand in and what they can call.
+ */
+export function sourceShotBrief(b: SourceBrief & { indices: number[]; own?(index: number): string | null }): string {
+  const { doc, indices } = b, n = doc.scenes.length;
+  const several = indices.length > 1, files = indices.map(i => sourceShotFile(doc, i));
+  const notes = (b.notes ?? []).filter(nt => noteSpan(doc, nt).scenes.some(i => indices.includes(i)));
+  // A video's shots cut into each other; a showcase's stand apart.
+  const around = b.about ? [] : [Math.min(...indices) - 1, Math.max(...indices) + 1].filter(k => k >= 0 && k < n)
+    .map(k => `${k < indices[0] ? 'Before' : 'After'}${b.files[sourceShotFile(doc, k)] ? ` (${sourceShotFile(doc, k)})` : ' (not built yet)'}:\n${sequenceShotContext(doc, k)}`);
+  return [
+    header(doc),
+    b.about ?? '',
+    several
+      ? `## Shots ${indices.map(i => pad2(i + 1)).join(', ')} of ${n}: ${indices.map(i => doc.scenes[i].title).join('; ')}. Their files are ${files.join(', ')}.`
+      : `## Shot ${pad2(indices[0] + 1)} of ${n}: ${doc.scenes[indices[0]].title}. Its file is ${files[0]}.`,
+    ...indices.map((i, k) => [
+      b.files[files[k]] ? `${files[k]} is built: it is below. Revise it with source_edit and keep what works.` : `${files[k]} has no file yet: write it with source_write.`,
+      sequenceShotDetail(doc, i, { pictures: b.references.shots[doc.scenes[i].id], own: b.own?.(i), notes: b.notes }),
+    ].join('\n\n')),
+    colourLanguage(doc, true).trim(),
+    around.length ? `### Around ${several ? 'them' : 'it'}\n${around.join('\n\n')}\nRead a neighbour's file with source_read to match the cut.` : '',
+    decidedLook(b.files),
+    b.files['world.py'] ? python('The world (world.py), as it is: no need to read it', b.files['world.py']) : 'world.py is not written yet.',
+    sourceIndex(b.files),
+    ...indices.flatMap((i, k) => b.files[files[k]] ? [python(`${files[k]}, as it is`, b.files[files[k]])] : []),
+    notes.length ? [
+      '### Edit notes',
+      'The director watched the rendered video and marked these ranges with what to change there. Address every one, and look at each range before and after.',
+      notes.map(nt => { const span = noteSpan(doc, nt); return `- Note ${nt.n} · ${span.where} · frames ${span.first}–${span.last}: “${nt.text.trim()}”`; }).join('\n'),
+      'When you answer, add one line per note, saying what you changed for it: "Note 3: Slowed the push-in to 40 frames."',
+    ].join('\n\n') : '',
+    `### Direction for this run\n${b.direction.trim() || (notes.length ? 'Address the edit notes above.' : `Nothing beyond the brief: make ${several ? 'these shots' : 'this shot'} the best ${several ? 'they' : 'it'} can be.`)}`,
+  ].filter(Boolean).join('\n\n');
+}
+
+/** A restyle: one layer of the look changed across the whole video. */
+export function sourceRestyleBrief(b: SourceBrief & { layer: RestyleLayer }): string {
+  const { doc } = b, layer = RESTYLE_LAYERS[b.layer], shots = sequenceShots(doc);
+  const moments = doc.scenes.map((s, i) => `- ${pad2(i + 1)} “${s.title}”: frames ${shots[i].start}–${shots[i].start + shots[i].frames - 1}${s.beats?.length ? `; beats at ${s.beats.slice(0, 4).map(([t]) => `${t.toFixed(1)} s`).join(', ')}` : ''}`);
+  return [
+    header(doc),
+    b.about ?? '',
+    `## Restyle: ${layer.label.toLowerCase()}`,
+    `${layer.about} Change only this layer: ${layer.files.join(' and ')}. The shots' own files stay as they are.`,
+    lookSection(doc, { kit: b.kit, everyShot: true }),
+    ...layer.files.map(f => b.files[f] ? python(`${f}, as it is`, b.files[f]) : `${f} is not written yet: write it with source_write.`),
+    b.layer === 'form' ? sourceIndex({ 'lib.py': b.files['lib.py'] ?? '' }) : '',
+    `### The shots, to look across\n${moments.join('\n')}`,
+    `### Direction for this run\n${b.direction.trim() || 'Bring this layer closer to the look above.'}`,
+  ].filter(Boolean).join('\n\n');
 }
 
 export const blenderLookSystem = (family: LookFamily) => `You are a senior 3D look-development artist working in Blender. Before an educational video is animated, you test its art direction: you build a few moments of it as still frames, so the director can see how the look feels and refine the words. You work by calling tools, economically: a look test should cost a fraction of an animated shot.${family === 'realistic' ? '' : `

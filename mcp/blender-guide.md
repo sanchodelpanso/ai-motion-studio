@@ -28,8 +28,9 @@ file. Use it when you need numbers rather than a picture.
 
 ## Writing the scripts
 
-`bpy`, `mathutils` and `math` are already imported. The namespace persists, so a helper you define in one
-script is still callable in the next.
+`bpy`, `bmesh`, `mathutils`, `math` and `Vector` are already imported, with a library of helpers for
+keyframes, rounded boxes, round primitives, type and cameras (`blender_help` lists it). The namespace
+persists, so a helper you define in one script is still callable in the next.
 
 **Prefer `bpy.data` over `bpy.ops`.** Operators depend on a UI context that background mode barely has, and
 they are slow. Create data directly:

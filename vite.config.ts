@@ -9,6 +9,7 @@ import { codexApi } from './tools/vite-codex.ts';
 import { generatorReviewApi } from './tools/vite-generator-review.ts';
 import { meshesApi } from './tools/vite-meshes.ts';
 import { scenesApi } from './tools/vite-scenes.ts';
+import { looksApi } from './tools/vite-looks.ts';
 import { storyboardApi } from './tools/vite-storyboard.ts';
 import { videoApi } from './tools/vite-video.ts';
 import { voiceApi } from './tools/vite-voice.ts';
@@ -42,7 +43,7 @@ function serverCacheDir() {
 export default defineConfig(({ command }) => ({
   ...(command === 'serve' && { cacheDir: serverCacheDir() }),
   // CLI and mesh APIs go first: the scenes API answers every other /api/ path itself.
-  plugins: [react(), blenderApi(), blenderShotsApi(), claudeApi(), codexApi(), generatorReviewApi(), meshesApi(), storyboardApi(), voiceApi(), videoApi(), scenesApi()],
+  plugins: [react(), blenderApi(), blenderShotsApi(), claudeApi(), codexApi(), generatorReviewApi(), meshesApi(), storyboardApi(), looksApi(), voiceApi(), videoApi(), scenesApi()],
   server: {
     // Blender shots save their .blend and simulation caches as they are built: nothing the page imports.
     watch: { ignored: ['**/renders/**', '**/blender/shots/**'] },
@@ -53,7 +54,7 @@ export default defineConfig(({ command }) => ({
     // three.js alone is ~620 kB minified; the studio is a desktop authoring tool.
     chunkSizeWarningLimit: 800,
     rolldownOptions: {
-      input: { studio: 'index.html', generate: 'generate.html', storyboard: 'storyboard.html', render: 'render.html', array2d: 'array-2d.html' },
+      input: { studio: 'index.html', generate: 'generate.html', storyboard: 'storyboard.html', looks: 'looks.html', render: 'render.html', array2d: 'array-2d.html' },
     },
   },
 }));

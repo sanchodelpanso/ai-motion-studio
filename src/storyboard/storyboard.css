@@ -545,3 +545,13 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .playback-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex-basis: 100%; padding-top: 2px; }
 .sb .playback-tools button, .sb .playback-tools select { height: 30px; color: var(--soft); font-size: 11px; }
 .sb .player { scroll-margin-top: 126px; }
+
+/* The look library, from a storyboard's Look section: a strip of looks with previews. */
+.sb .library-looks { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.sb .library-strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+.sb .library-look { flex: 0 0 300px; display: flex; flex-direction: column; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.sb .library-look.on { border-color: var(--cyan); }
+.sb .library-previews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; min-height: 52px; }
+.sb .library-previews img, .sb .library-previews canvas { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 4px; background: var(--ground); display: block; }
+.sb .library-meta { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.sb .library-look button { align-self: flex-start; }

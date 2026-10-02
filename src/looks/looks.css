@@ -1,0 +1,43 @@
+/* The look library page: a list of looks beside the one open, its versions, art direction and showcase. */
+.sb.looks .looks-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; padding: 20px 24px 48px; align-items: start; }
+.sb.looks .looks-list { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 8px; }
+.sb.looks .looks-new { display: flex; gap: 6px; margin-bottom: 8px; }
+.sb.looks .looks-new input { flex: 1; min-width: 0; }
+.sb.looks .looks-item { display: grid; gap: 4px; text-align: left; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); font: inherit; }
+.sb.looks .looks-item.on { border-color: var(--cyan); box-shadow: inset 3px 0 var(--cyan); }
+.sb.looks .looks-thumbs { display: flex; gap: 4px; min-height: 0; }
+.sb.looks .looks-thumbs img { width: 44px; height: 30px; object-fit: cover; border-radius: 3px; }
+.sb.looks .looks-name { font-weight: 600; }
+.sb.looks .looks-main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.sb.looks .looks-head { display: flex; gap: 12px; align-items: center; }
+.sb.looks .looks-title { flex: 1; font: 700 24px var(--display); background: transparent; border: 1px solid transparent; color: var(--text); padding: 4px 6px; border-radius: 6px; }
+.sb.looks .looks-title:hover, .sb.looks .looks-title:focus { border-color: var(--line); }
+.sb.looks .looks-versions { display: flex; flex-wrap: wrap; gap: 6px; }
+.sb.looks .looks-version { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel2); color: var(--soft); font: inherit; font-size: 13px; }
+.sb.looks .looks-version[aria-selected="true"] { color: var(--text); border-color: var(--cyan); }
+.sb.looks .looks-direction, .sb.looks .looks-run { display: flex; flex-direction: column; gap: 10px; }
+.sb.looks .looks-direction textarea, .sb.looks .looks-run textarea, .sb.looks .looks-run > input { width: 100%; }
+.sb.looks .looks-notes { white-space: pre-wrap; margin: 0; color: var(--soft); font-size: 14px; line-height: 1.5; }
+.sb.looks .look-spec summary { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.sb.looks .look-spec ul { margin: 4px 0 8px; padding-left: 18px; color: var(--soft); font-size: 13px; }
+.sb.looks .swatches { display: inline-flex; gap: 3px; }
+.sb.looks .swatches i { width: 16px; height: 16px; border-radius: 3px; border: 1px solid var(--line); }
+.sb.looks .looks-showcase-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.sb.looks .looks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.sb.looks .look-app { margin: 0; display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 8px; }
+.sb.looks .look-app figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.sb.looks .look-app figcaption input { font-size: 12.5px; }
+.sb.looks .look-loop { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 5px; background: var(--ground); display: block; }
+.sb.looks .empty-loop { display: grid; place-items: center; color: var(--faint); font-size: 12.5px; padding: 12px; text-align: center; }
+.sb.looks .look-app.plan { padding: 10px; }
+.sb.looks .look-app.plan input:not([type="checkbox"]), .sb.looks .look-app.plan textarea { width: 100%; font-size: 13px; }
+.sb.looks .look-app-head { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+.sb.looks .look-app-head input { font-weight: 600; }
+.sb.looks .look-app-tags { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12.5px; }
+.sb.looks .look-app-tags input { flex: 1; min-width: 0; }
+.sb.looks .empty { max-width: 620px; }
+@media (max-width: 860px) { .sb.looks .looks-layout { grid-template-columns: 1fr; } .sb.looks .looks-list { position: static; } }
+.sb.looks .looks-plan, .sb.looks .looks-showcase, .sb.looks .looks-3d { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.sb.looks .looks-showcase-head .hint { text-align: right; }
+.sb.looks video.look-loop, .sb.looks img.look-loop { object-fit: cover; }
+.sb.looks .looks-3d details summary { cursor: pointer; }

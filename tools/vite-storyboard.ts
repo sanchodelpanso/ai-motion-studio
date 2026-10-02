@@ -317,6 +317,7 @@ export function storyboardApi(): Plugin {
                 return reply(res, 400, { error: `Send at most ${MAX_SEQUENCE_FRAMES} animatic frames per scene, as PNG or JPEG data URLs, each with its fraction of the scene.` });
               }
             }
+            if (body.restyle !== undefined && !['surface', 'form', 'motion'].includes(body.restyle)) return reply(res, 400, { error: 'restyle is surface, form or motion.' });
             const stopped = typeof body.continues === 'number' ? doc.sequence?.runs?.find(r => r.at === body.continues) : undefined;
             if (body.continues !== undefined && !stopped) return reply(res, 404, { error: 'That run is not in the sequence\'s history.' });
             // The notes to address: the ones asked for, or the stopped run's that are still open.
@@ -338,6 +339,7 @@ export function storyboardApi(): Plugin {
               blocking: Object.fromEntries(Object.entries(blocking).map(([id, b]) => [id, b.frames.map((f, i) => ({ at: b.at[i], image: picture(f) }))])),
               ...(typeof body.vision === 'boolean' && { vision: body.vision }),
               ...(typeof body.numCtx === 'number' && { numCtx: body.numCtx }),
+              ...(body.restyle && { restyle: body.restyle }),
               onRecorded: changed,
             }));
           }
