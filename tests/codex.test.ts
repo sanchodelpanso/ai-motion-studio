@@ -5,8 +5,7 @@ import { access, mkdtemp, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CODEX_DEFAULT_MODEL, toCodexTurn } from '../src/generator/codex.ts';
-import { generateScene } from '../src/generator/pipeline.ts';
+import { CODEX_DEFAULT_MODEL, toCodexTurn } from '../src/agents/codex.ts';
 import { NodeCodexClient, codexStatus, runCodex } from '../tools/codex-cli.ts';
 
 const FAKE = fileURLToPath(new URL('./fixtures/fake-codex.mjs', import.meta.url));
@@ -88,28 +87,4 @@ test('reports Codex errors, bad model names and cancellation', async () => {
   const running = runCodex(turn, { model: CODEX_DEFAULT_MODEL, effort: 'low', signal: controller.signal });
   setTimeout(() => controller.abort(), 200);
   await assert.rejects(running, { name: 'AbortError' });
-});
-
-test('the generator pipeline works end to end on the Codex engine', async () => {
-  process.env.FAKE_CODEX_REPLY = JSON.stringify({
-    title: 'Top', objects: [
-      { id: 'top', type: 'group', position: [0, 0, 0] },
-      { id: 'body', type: 'shape', parent: 'top', shape: 'cone', size: [1, 1, 1], position: [0, 0.5, 0], color: '#e8603c' },
-      { id: 'rim', type: 'shape', parent: 'top', shape: 'torus', size: [1, 1, 1], position: [0, 1, 0], color: '#f2c94c' },
-      { id: 'tip', type: 'shape', parent: 'top', shape: 'sphere', size: [0.2, 0.2, 0.2], position: [0, 0.05, 0], color: '#333333' },
-    ],
-    timeline: [{ do: 'appear', target: 'top' }, { do: 'by', target: 'top', props: { rotation: [0, 360, 0] }, duration: 1, ease: 'linear', repeat: 5 }],
-  });
-  const statuses: string[] = [];
-  const result = await generateScene({
-    client: new NodeCodexClient('medium'), model: CODEX_DEFAULT_MODEL, prompt: 'a spinning top',
-    onProgress: p => { if (p.type === 'status') statuses.push(p.status); },
-  });
-  assert.equal(result.attempts[0].ok, true);
-  assert.equal(result.attempts[0].stats?.evalCount, 432);
-  assert.equal(result.doc?.objects.length, 4);
-  assert.deepEqual(statuses, ['thinking', 'writing']);
-  const [call] = await calls();
-  assert.match(call.input, /3D modeler/);
-  assert.ok(call.argv.includes('--output-schema'));
 });

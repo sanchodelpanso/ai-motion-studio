@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// CS Motion MCP server: lets Claude author, validate, preview and open 3D scenes.
+// CS Motion MCP server: lets Claude author, validate, and preview 3D scenes.
 // Speaks JSON-RPC on stdout, so nothing else may be printed there.
 import { readFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/server';
@@ -8,7 +8,7 @@ import { z } from 'zod';
 import { compile, sceneReference, type SceneDoc } from '../src/engine/index.ts';
 import { commitScene, describeMoments, loadScene, parseSceneInput, report } from '../tools/authoring.ts';
 import { listMeshes } from '../tools/mesh-store.ts';
-import { openInStudio, renderFrames, renderStoryboard, saveImage, shutdown } from '../tools/render-service.ts';
+import { renderFrames, renderStoryboard, saveImage, shutdown } from '../tools/render-service.ts';
 import { listImages, missingImages } from '../tools/image-store.ts';
 import { FULL_SCENE_CHARS, sceneMap, sceneParts } from '../tools/scene-map.ts';
 import { applyChanges } from '../tools/scene-patch.ts';
@@ -22,14 +22,14 @@ const fail = (t: string) => ({ content: [text(t)], isError: true });
 const REFERENCES = process.env.CS_MOTION_REFERENCES;
 const ONLY_SCENE = process.env.CS_MOTION_ONLY_SCENE;
 
-const INSTRUCTIONS = `CS Motion turns computer-science ideas into short 3D animations (Three.js). A scene is one JSON file in scenes/: teaching primitives plus composable solid, extruded, lathed, tubular and indexed-mesh geometry, organized with parent groups, and a timeline of steps (appear, move, swap, highlight, camera, caption…). The user can open and hand-edit the same file in the CS Motion Studio; your writes reload there live.
+const INSTRUCTIONS = `CS Motion turns computer-science ideas into short 3D animations (Three.js). A scene is one JSON file in scenes/: teaching primitives plus composable solid, extruded, lathed, tubular and indexed-mesh geometry, organized with parent groups, and a timeline of steps (appear, move, swap, highlight, camera, caption…).
 
 Workflow for any request to create or change an animation:
 1. Call scene_reference once per session before writing scenes. It has every property, verb and timing rule plus the authoring guide.
 2. Plan beats before writing: the one idea to teach, the everyday analogy, the 3-6 beats (set up, act, hold, name it).
 3. write_scene validates (nothing is written if invalid), saves, and returns a timing outline and a storyboard image. Fix a refused scene, or make a small change, with patch_scene rather than sending the whole scene again. Read the storyboard critically: overlapping or off-frame objects, unreadable text, wrong order, captions covering objects.
 4. Fix and write again until the storyboard reads clearly without narration. Use render_scene with specific times to inspect a moment closely.
-5. Finish with open_in_studio and tell the user the scene name and URL.
+5. Finish by telling the user the scene name and its beats.
 For a reference image: inventory what it shows (objects, colors, layout, camera angle), rebuild it with primitives, then compare your render side by side and iterate.`;
 
 function createServer() {
@@ -128,14 +128,13 @@ function createServer() {
       name: nameArg,
       scene: sceneArg,
       preview: z.boolean().default(true).describe('Render a storyboard after saving.'),
-      open: z.boolean().default(false).describe('Also switch open studios to this scene.'),
     }),
     annotations: { destructiveHint: false, idempotentHint: true },
-  }, async ({ name, scene, preview, open }) => {
+  }, async ({ name, scene, preview }) => {
     if (ONLY_SCENE && name !== ONLY_SCENE) return fail(`This session may only write the scene "${ONLY_SCENE}". Write it under that name.`);
     const { doc, error } = parseSceneInput(scene);
     if (!doc) return fail(error!);
-    return save(name, doc, preview, open);
+    return save(name, doc, preview);
   });
 
   server.registerTool('patch_scene', {
@@ -149,20 +148,19 @@ function createServer() {
         remove: z.boolean().optional().describe('Remove what is at the path instead of setting it.'),
       })).min(1).max(200).describe('Applied in order.'),
       preview: z.boolean().default(true).describe('Render a storyboard after saving.'),
-      open: z.boolean().default(false).describe('Also switch open studios to this scene.'),
     }),
     annotations: { destructiveHint: false },
-  }, async ({ name, changes, preview, open }) => {
+  }, async ({ name, changes, preview }) => {
     if (ONLY_SCENE && name !== ONLY_SCENE) return fail(`This session may only write the scene "${ONLY_SCENE}". Patch it under that name.`);
     let base = drafts.get(name);
     if (!base) { try { base = await loadScene(name); } catch { return fail(`No scene "${name}" to patch: nothing was sent for it in this session and there is no saved file. Use write_scene.`); } }
     let doc;
     try { doc = applyChanges(base, changes); } catch (e) { return fail(`Nothing was changed: ${(e as Error).message}`); }
-    return save(name, doc, preview, open);
+    return save(name, doc, preview);
   });
 
   /** Validate, save and preview a scene; a refused one is kept as the draft the next patch applies to. */
-  async function save(name: string, doc: SceneDoc, preview: boolean, open: boolean) {
+  async function save(name: string, doc: SceneDoc, preview: boolean) {
     drafts.set(name, doc);
     const saved = await commitScene(name, doc);
     if (!saved.ok) return fail(`${saved.text}\n\nFix it with patch_scene, using the paths above, instead of sending the whole scene again.`);
@@ -175,9 +173,6 @@ function createServer() {
         await saveImage(name, 'storyboard.jpg', board);
         content.push({ type: 'image', data: board.data, mimeType: board.mimeType }, text(`Storyboard moments:\n${describeMoments(saved.compiled!, board.times)}`));
       } catch (e) { content.push(text(`Saved, but the preview could not render: ${(e as Error).message}`)); }
-    }
-    if (open) {
-      try { const o = await openInStudio(name); content.push(text(`Studio: ${o.url}`)); } catch (e) { content.push(text(`Could not reach a studio: ${(e as Error).message}`)); }
     }
     return { content };
   }
@@ -214,17 +209,6 @@ function createServer() {
     } catch (e) { return fail(`Render failed: ${(e as Error).message}`); }
   });
 
-  server.registerTool('open_in_studio', {
-    title: 'Open in studio',
-    description: 'Switch any open CS Motion Studio to this scene and return its URL. Starts a studio server if none is running.',
-    inputSchema: z.object({ name: nameArg }),
-  }, async ({ name }) => {
-    try {
-      const o = await openInStudio(name);
-      return { content: [text(`Open ${o.url} to play, scrub and hand-edit "${name}". Studios already open have switched to it.`)] };
-    } catch (e) { return fail(`Could not start or reach the studio: ${(e as Error).message}`); }
-  });
-
   server.registerPrompt('animate', {
     title: 'Animate a CS concept',
     description: 'Plan, build and review a 3D teaching animation.',
@@ -238,7 +222,7 @@ function createServer() {
       `Create a CS Motion animation that teaches: ${concept}.`,
       scene ? `Save it as scene "${scene}" (read it first if it exists).` : 'Pick a short, descriptive scene name.',
       reference ? `Match the look of this reference: ${reference}.` : '',
-      'Read scene_reference, plan the beats, write the scene, then review the storyboard and iterate until it reads clearly. Finish with open_in_studio.',
+      'Read scene_reference, plan the beats, write the scene, then review the storyboard and iterate until it reads clearly.',
     ].filter(Boolean).join('\n') } }],
   }));
 

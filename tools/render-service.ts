@@ -106,13 +106,6 @@ export async function saveImage(name: string, file: string, image: { data: strin
   return out;
 }
 
-/** Ask open studios to switch to a scene. Returns false when no studio is reachable. */
-export async function openInStudio(name: string) {
-  const url = await ensureStudio();
-  const res = await fetch(`${url}/api/open`, { method: 'POST', body: JSON.stringify({ name }), headers: { 'Content-Type': 'application/json' } });
-  return { url: `${url}/?scene=${encodeURIComponent(name)}`, ok: res.ok };
-}
-
 export async function shutdown() {
   await browser?.close().catch(() => undefined);
   await ownServer?.close().catch(() => undefined);

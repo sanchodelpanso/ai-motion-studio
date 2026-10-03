@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { compile, sample, type Compiled, type SceneDoc } from '../engine/index.ts';
 import { SceneRenderer } from '../render/SceneRenderer.ts';
-import { snapshot } from '../studio/exporter.ts';
+import { snapshot } from '../render/exporter.ts';
 import { voiceUrl } from '../voice/api.ts';
 import { SceneNavigator, Tabs, WORKSPACES, type Workspace } from './Navigation.tsx';
 import AnimaticPanel, { useAnimatic } from './AnimaticPanel.tsx';

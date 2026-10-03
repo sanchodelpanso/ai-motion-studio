@@ -2,8 +2,8 @@
 // to this project's own MCP server, so it can write, render and fix scenes the way Claude Code does.
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
-import type { AgentEvent } from '../src/generator/agent-events.ts';
-import { OllamaClient, type ChatClient, type ChatMessage, type ToolSpec } from '../src/generator/ollama.ts';
+import type { AgentEvent } from '../src/agents/agent-events.ts';
+import { OllamaClient, type ChatClient, type ChatMessage, type ToolSpec } from '../src/agents/ollama.ts';
 import { ROOT } from './scene-store.ts';
 
 export const AGENT_SYSTEM = `You are a CS Motion author. You build short 3D animations that teach computer-science ideas, by calling tools.
@@ -13,8 +13,7 @@ HOW TO WORK
 2. Plan the beats in two or three sentences: the one idea to teach, the everyday analogy, then 3-6 beats (set up, act, hold, name it).
 3. Call write_scene with the finished scene. Use a lowercase-with-dashes name. It validates first and saves nothing if the scene is invalid.
 4. If write_scene reports errors, fix exactly those and call write_scene again with the complete scene.
-5. Call open_in_studio when the scene is good.
-6. Then stop: answer in one or two sentences, naming the scene. Do not call any more tools.
+5. Then stop: answer in one or two sentences, naming the scene. Do not call any more tools.
 
 RULES
 - One tool call per turn, and never the same call twice in a row.
@@ -22,7 +21,7 @@ RULES
 - Keep it small and readable: 6-20 objects, 6-16 steps, captions that name what is happening.
 - Use only the primitives, properties and verbs from scene_reference. Never invent names.`;
 
-export type { AgentEvent } from '../src/generator/agent-events.ts';
+export type { AgentEvent } from '../src/agents/agent-events.ts';
 
 export interface AgentOptions {
   model: string;

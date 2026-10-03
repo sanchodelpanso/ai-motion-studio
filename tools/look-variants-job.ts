@@ -5,10 +5,10 @@ import type { VariantsDone, VariantsJob, VariantsJobRequest, VariantsStatus } fr
 import { extractJson } from '../src/storyboard/generate.ts';
 import { LOOK_VARIANTS_SYSTEM, normalizeVariants, variantsPrompt } from '../src/storyboard/look-variants.ts';
 import type { LookVariant, StoryboardDoc } from '../src/storyboard/types.ts';
-import type { ChatClient, ChatMessage } from '../src/generator/ollama.ts';
-import { OllamaClient } from '../src/generator/ollama.ts';
-import type { ClaudeEffort } from '../src/generator/claude.ts';
-import type { CodexEffort } from '../src/generator/codex.ts';
+import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
+import { OllamaClient } from '../src/agents/ollama.ts';
+import type { ClaudeEffort } from '../src/agents/claude.ts';
+import type { CodexEffort } from '../src/agents/codex.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { readRef } from './shot-agent.ts';

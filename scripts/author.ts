@@ -2,7 +2,7 @@
 //   npm run author -- "Animate why a stack is last-in, first-out, using plates"
 //   npm run author -- "..." --model glm-4.7-flash --steps 14 [--vision] [--temperature 0.3]
 // Any Ollama model with tool support works; GLM-4.7-Flash and Qwen3-Coder are good local choices.
-import { OllamaClient } from '../src/generator/ollama.ts';
+import { OllamaClient } from '../src/agents/ollama.ts';
 import { runAuthoringAgent } from '../tools/mcp-agent.ts';
 import { shutdown } from '../tools/render-service.ts';
 

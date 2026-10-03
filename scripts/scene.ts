@@ -1,14 +1,13 @@
 // CLI for the same operations the MCP server offers, for use without MCP:
 //   npm run scene -- validate <name>
 //   npm run scene -- render <name> [--times 0,1.5,3] [--frames] [--count 6]
-//   npm run scene -- open <name>
 //   npm run scene -- reference
 //   npm run scene -- gen            (regenerates scenes/scene.schema.json and the skill reference)
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { compile, sceneJsonSchema, sceneReference } from '../src/engine/index.ts';
 import { describeMoments, loadScene, report } from '../tools/authoring.ts';
-import { openInStudio, renderFrames, renderStoryboard, saveImage, shutdown } from '../tools/render-service.ts';
+import { renderFrames, renderStoryboard, saveImage, shutdown } from '../tools/render-service.ts';
 import { ROOT, SCENES_DIR } from '../tools/scene-store.ts';
 
 const [command, name, ...rest] = process.argv.slice(2);
@@ -39,11 +38,6 @@ async function main() {
       }
       return 0;
     }
-    case 'open': {
-      const o = await openInStudio(need(name));
-      console.log(o.url);
-      return 0;
-    }
     case 'reference':
       console.log(sceneReference());
       return 0;
@@ -57,7 +51,7 @@ async function main() {
       return 0;
     }
     default:
-      console.log('Usage: npm run scene -- <validate|render|open> <name> | reference | gen');
+      console.log('Usage: npm run scene -- <validate|render> <name> | reference | gen');
       return command ? 1 : 0;
   }
 }

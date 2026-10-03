@@ -182,26 +182,3 @@ test('exporting files the model in the library with its clips, and a long label 
     if (made) await rm(path.join(MODELS_DIR, `${made}.glb`), { force: true }).then(() => rm(path.join(MODELS_DIR, `${made}.json`), { force: true }));
   }
 });
-
-// ---- the background job ----
-
-test('one build at a time, and its events stay readable after it ends', async () => {
-  const { cancelBuildJob, buildJobStatus, startBuildJob } = await import('../tools/blender-job.ts');
-  const idle = await buildJobStatus();
-  assert.equal(idle.ready, true);
-  assert.equal(idle.job, null);
-
-  // No engine is reachable in tests, so the run fails fast; the job bookkeeping is what matters here.
-  const job = startBuildJob({ prompt: 'a cube', engine: 'ollama', model: 'nothing-installed' });
-  assert.equal(job.prompt, 'a cube');
-  assert.equal(job.transport, 'headless', 'headless is the default transport');
-  assert.throws(() => startBuildJob({ prompt: 'another', engine: 'ollama', model: 'x' }), /already being built/);
-
-  for (let i = 0; i < 100 && !(await buildJobStatus()).last; i++) await new Promise(r => setTimeout(r, 50));
-  const done = await buildJobStatus();
-  assert.equal(done.last?.id, job.id);
-  assert.ok(done.last?.error, 'the failure is reported');
-  // The finished job is still there, so a page that polls late still gets the log.
-  assert.equal(done.job?.id, job.id);
-  assert.equal(cancelBuildJob(), false);
-});

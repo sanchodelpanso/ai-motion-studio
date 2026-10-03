@@ -7,7 +7,7 @@
 // the same way (several on one set of stills, built once), and the one the director likes is applied to the Art
 // direction field.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { api } from '../studio/api.ts';
+import { api } from './scenes-api.ts';
 import { LOOK_PRESETS, lookApi, lookBudget, shotApi, variantsApi, type ShotEngine, type VariantsDone, type VariantsJob } from './api.ts';
 import { MAX_VARIANT_REFS, VARIANT_COUNTS } from './look-variants.ts';
 import RefStrip from './RefStrip.tsx';

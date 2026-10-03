@@ -2,12 +2,9 @@ import { readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { blenderApi } from './tools/vite-blender.ts';
 import { blenderShotsApi } from './tools/vite-blender-shots.ts';
 import { claudeApi } from './tools/vite-claude.ts';
 import { codexApi } from './tools/vite-codex.ts';
-import { generatorReviewApi } from './tools/vite-generator-review.ts';
-import { meshesApi } from './tools/vite-meshes.ts';
 import { scenesApi } from './tools/vite-scenes.ts';
 import { looksApi } from './tools/vite-looks.ts';
 import { storyboardApi } from './tools/vite-storyboard.ts';
@@ -43,18 +40,18 @@ function serverCacheDir() {
 export default defineConfig(({ command }) => ({
   ...(command === 'serve' && { cacheDir: serverCacheDir() }),
   // CLI and mesh APIs go first: the scenes API answers every other /api/ path itself.
-  plugins: [react(), blenderApi(), blenderShotsApi(), claudeApi(), codexApi(), generatorReviewApi(), meshesApi(), storyboardApi(), looksApi(), voiceApi(), videoApi(), scenesApi()],
+  plugins: [react(), blenderShotsApi(), claudeApi(), codexApi(), storyboardApi(), looksApi(), voiceApi(), videoApi(), scenesApi()],
   server: {
     // Blender shots save their .blend and simulation caches as they are built: nothing the page imports.
     watch: { ignored: ['**/renders/**', '**/blender/shots/**'] },
-    // The generator talks to a local Ollama through the dev server, so the browser needs no CORS setup.
+    // Agents talk to a local Ollama through the dev server, so the browser needs no CORS setup.
     proxy: { '/ollama': { target: ollamaTarget(), changeOrigin: true, rewrite: path => path.replace(/^\/ollama/, '') } },
   },
   build: {
     // three.js alone is ~620 kB minified; the studio is a desktop authoring tool.
     chunkSizeWarningLimit: 800,
     rolldownOptions: {
-      input: { studio: 'index.html', generate: 'generate.html', storyboard: 'storyboard.html', looks: 'looks.html', render: 'render.html', array2d: 'array-2d.html' },
+      input: { index: 'index.html', storyboard: 'storyboard.html', looks: 'looks.html', render: 'render.html', array2d: 'array-2d.html' },
     },
   },
 }));

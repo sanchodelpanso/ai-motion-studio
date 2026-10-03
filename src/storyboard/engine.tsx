@@ -2,9 +2,9 @@
 // with its model and effort. The choice is remembered, and each engine is checked once so the picker can say
 // which are usable before a run fails on one.
 import { useEffect, useState } from 'react';
-import { CLAUDE_EFFORTS, CLAUDE_MODELS, ClaudeCliClient, cliAtLeast } from '../generator/claude.ts';
-import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, CODEX_MODELS, CodexCliClient, codexModelsOf, type CodexModel } from '../generator/codex.ts';
-import { OllamaClient, pickDefaultModel, type OllamaModel } from '../generator/ollama.ts';
+import { CLAUDE_EFFORTS, CLAUDE_MODELS, ClaudeCliClient, cliAtLeast } from '../agents/claude.ts';
+import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, CODEX_MODELS, CodexCliClient, codexModelsOf, type CodexModel } from '../agents/codex.ts';
+import { OllamaClient, pickDefaultModel, type OllamaModel } from '../agents/ollama.ts';
 import type { ShotEngine } from './api.ts';
 
 interface Connection { state: 'checking' | 'ok' | 'down'; version?: string; error?: string }

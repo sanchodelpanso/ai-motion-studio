@@ -2,8 +2,8 @@
 // sidecar (label, how it was made). Scenes refer to them as "models/<name>.glb".
 import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { glbInfo } from '../src/generator/glb.ts';
-import type { MeshFile } from '../src/generator/trellis.ts';
+import { glbInfo } from '../src/mesh/glb.ts';
+import type { MeshFile } from '../src/mesh/mesh-file.ts';
 import { SCENES_DIR } from './scene-store.ts';
 
 export const MODELS_DIR = path.join(SCENES_DIR, 'models');

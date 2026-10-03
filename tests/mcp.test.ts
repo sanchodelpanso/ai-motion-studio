@@ -39,7 +39,7 @@ after(async () => {
 
 test('exposes the authoring tools and the reference', async () => {
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map(t => t.name).sort(), ['list_images', 'list_meshes', 'list_scenes', 'open_in_studio', 'patch_scene', 'read_scene', 'render_scene', 'scene_reference', 'validate_scene', 'write_scene']);
+  assert.deepEqual(tools.map(t => t.name).sort(), ['list_images', 'list_meshes', 'list_scenes', 'patch_scene', 'read_scene', 'render_scene', 'scene_reference', 'validate_scene', 'write_scene']);
   const ref = textOf(await call('scene_reference'));
   assert.match(ref, /### `locker`/);
   assert.match(ref, /### `extrude`/);

@@ -9,10 +9,10 @@
 import { ANIMATIC_SYSTEM, extractCode, repairCodePrompt, scenePrompt, stylePrompt, transitionOf } from '../src/storyboard/animatic.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { beatsOf, durationOf } from '../src/storyboard/types.ts';
-import type { ChatClient, ChatMessage } from '../src/generator/ollama.ts';
-import { OllamaClient } from '../src/generator/ollama.ts';
-import type { ClaudeEffort } from '../src/generator/claude.ts';
-import type { CodexEffort } from '../src/generator/codex.ts';
+import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
+import { OllamaClient } from '../src/agents/ollama.ts';
+import type { ClaudeEffort } from '../src/agents/claude.ts';
+import type { CodexEffort } from '../src/agents/codex.ts';
 import { SHOWCASE_SIZE, normalizeApplications, showcaseDoc, specOf, type LibraryLook, type LookApplication, type LookJob, type LookJobDone, type LookJobStatus, type LookRunRequest, type LookSketch, type LookVersion } from '../src/looks/library.ts';
 import { addPrompt, addSystem, proposePrompt, proposeSystem } from '../src/looks/propose.ts';
 import { checkAnimaticCode, probeTimes, type CodeCheck } from './animatic-check.ts';

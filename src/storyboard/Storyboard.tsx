@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { SceneDoc } from '../engine/index.ts';
-import { api, onServerEvent } from '../studio/api.ts';
+import { api, onServerEvent } from './scenes-api.ts';
 import { boardApi, type StoryboardSummary } from './api.ts';
 import Board from './Board.tsx';
 import NewStoryboard, { jobLine, useBoardJob } from './NewStoryboard.tsx';
@@ -101,8 +101,6 @@ export default function StoryboardPage() {
       <header className="topbar">
         <Brand />
         <nav className="gen-nav" aria-label="Sections">
-          <a href="/">Studio</a>
-          <a href="/generate.html">Generate</a>
           <a href="/storyboard.html" aria-current="page">Storyboard</a>
           <a href="/looks.html">Looks</a>
         </nav>

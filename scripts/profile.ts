@@ -281,7 +281,7 @@ async function testRun(args: string[]) {
   const look = await readLibraryLook(lookId);
   const v0 = versionOf(look, flag('version', look.current ?? look.versions.find(v => v.sketch)?.id ?? look.versions[0].id));
   const apps = Math.max(1, Math.min(v0.applications.length, Number(flag('apps', '2'))));
-  const { CODEX_DEFAULT_MODEL } = await import('../src/generator/codex.ts');
+  const { CODEX_DEFAULT_MODEL } = await import('../src/agents/codex.ts');
   const engine = flag('engine', 'claude'), model = flag('model', engine === 'claude' ? 'opus' : CODEX_DEFAULT_MODEL), effort = flag('effort', 'medium');
   const skipSetup = args.includes('--skip-setup');
   const v = { ...v0, applications: v0.applications.slice(0, apps) };

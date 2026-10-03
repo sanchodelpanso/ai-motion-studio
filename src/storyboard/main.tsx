@@ -11,7 +11,7 @@ import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import '@fontsource/roboto-condensed/700.css';
 import { loadFonts } from '../render/text.ts';
-import '../studio/studio.css';
+import '../app.css';
 import './storyboard.css';
 import StoryboardPage from './Storyboard.tsx';
 

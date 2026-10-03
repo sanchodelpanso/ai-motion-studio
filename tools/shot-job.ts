@@ -5,7 +5,7 @@
 // A run on the whole video (every scene in one Blender sequence) takes the same one place: the two would
 // fight over the same Blender and the same shots.
 import { stat } from 'node:fs/promises';
-import { scriptHeadline, viewedAt, type AgentEvent, type AgentProgress } from '../src/generator/agent-events.ts';
+import { scriptHeadline, viewedAt, type AgentEvent, type AgentProgress } from '../src/agents/agent-events.ts';
 import type { ShotDone, ShotJob, ShotStatus } from '../src/storyboard/api.ts';
 import { parseNoteReplies, shotName, type LookTest, type ShotRun, type ShotTarget, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { runBlenderSequenceBuild, runBlenderShotBuild, type SequenceOptions } from './blender-shot-agent.ts';

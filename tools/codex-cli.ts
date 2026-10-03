@@ -7,8 +7,8 @@ import path from 'node:path';
 import {
   CODEX_DEFAULT_MODEL, CODEX_EFFORTS, codexOutputSchema, toCodexTurn,
   type CodexEffort, type CodexModel, type CodexStatus, type CodexStreamEvent, type CodexTurn,
-} from '../src/generator/codex.ts';
-import type { ChatClient, ChatRequest, ChatResult } from '../src/generator/ollama.ts';
+} from '../src/agents/codex.ts';
+import type { ChatClient, ChatRequest, ChatResult } from '../src/agents/ollama.ts';
 
 export const codexBin = () => process.env.CODEX_BIN || 'codex';
 const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;

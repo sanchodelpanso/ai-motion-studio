@@ -1,6 +1,6 @@
 // The storyboard page's side of /api/storyboards and /api/shots. A shot is built by an agent in the dev
 // server, so it keeps going if the page is closed; the page follows it by polling for new events.
-import type { AgentEvent, AgentProgress } from '../generator/agent-events.ts';
+import type { AgentEvent, AgentProgress } from '../agents/agent-events.ts';
 import type { BlenderTake, LookMoment, LookRender, RestyleLayer, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
 
 export type ShotEngine = 'ollama' | 'claude' | 'codex';

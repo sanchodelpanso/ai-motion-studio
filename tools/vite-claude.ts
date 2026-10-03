@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
-import { CLAUDE_EFFORTS, type ClaudeEffort, type ContentBlock } from '../src/generator/claude.ts';
+import { CLAUDE_EFFORTS, type ClaudeEffort, type ContentBlock } from '../src/agents/claude.ts';
 import { claudeStatus, runClaude } from './claude-cli.ts';
 
 const MAX_BODY = 25_000_000;

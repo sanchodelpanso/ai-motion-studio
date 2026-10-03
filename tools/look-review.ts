@@ -7,7 +7,7 @@ import { readFile } from 'node:fs/promises';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { specLines } from '../src/storyboard/look-spec.ts';
 import type { LookMetrics, LookReview, LookSpec, StoryboardDoc } from '../src/storyboard/types.ts';
-import type { ChatClient } from '../src/generator/ollama.ts';
+import type { ChatClient } from '../src/agents/ollama.ts';
 import { clientFor } from './look-variants-job.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 

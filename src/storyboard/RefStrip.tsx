@@ -1,5 +1,5 @@
 import { useRef, useState, type ClipboardEvent, type DragEvent } from 'react';
-import { api } from '../studio/api.ts';
+import { api } from './scenes-api.ts';
 
 /** Pictures an agent can look at; GIFs upload fine for the studio, but a model is never shown one. */
 const PICTURE = /^image\/(png|jpeg|webp)$/;

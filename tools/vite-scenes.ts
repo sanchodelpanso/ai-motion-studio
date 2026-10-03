@@ -80,11 +80,6 @@ export function scenesApi(): Plugin {
             await writeFile(path.join(refs, file), await binaryBody(req));
             return send(res, 200, { path: `refs/${file}` });
           }
-          if (url.pathname === '/api/open' && req.method === 'POST') {
-            const { name } = JSON.parse(await body(req));
-            server.ws.send('cs-motion:open', { name });
-            return send(res, 200, { ok: true });
-          }
           if (url.pathname === '/api/scenes' && req.method === 'GET') return send(res, 200, await listScenes());
           const history = /^\/api\/scenes\/([^/]+)\/history$/.exec(url.pathname);
           if (history) {

@@ -3,7 +3,7 @@ import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
-import type { ChatClient, ChatRequest, ToolCall } from '../src/generator/ollama.ts';
+import type { ChatClient, ChatRequest, ToolCall } from '../src/agents/ollama.ts';
 import { AGENT_SYSTEM, pruneHistory, runAuthoringAgent } from '../tools/mcp-agent.ts';
 import { HISTORY_DIR, SCENES_DIR } from '../tools/scene-store.ts';
 

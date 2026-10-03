@@ -28,7 +28,7 @@ export const api = {
 type Handler<T> = (data: T) => void;
 
 /** Server pushes: a scene file changed on disk, the scene list changed, Claude asked to open a scene, or a storyboard file changed. */
-export function onServerEvent<T>(event: 'cs-motion:scene-changed' | 'cs-motion:scene-list' | 'cs-motion:open' | 'cs-motion:storyboard-changed', handler: Handler<T>) {
+export function onServerEvent<T>(event: 'cs-motion:scene-changed' | 'cs-motion:scene-list' | 'cs-motion:storyboard-changed', handler: Handler<T>) {
   if (!import.meta.hot) return () => undefined;
   import.meta.hot.on(event, handler);
   return () => import.meta.hot?.off(event, handler);

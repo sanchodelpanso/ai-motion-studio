@@ -2,7 +2,7 @@
 // going when the page closes. The page polls for its new events, folds them into a log of tool calls, and
 // picks a run back up after a reload.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { scriptHeadline, viewedAt, type AgentEvent } from '../generator/agent-events.ts';
+import { scriptHeadline, viewedAt, type AgentEvent } from '../agents/agent-events.ts';
 import { shotApi, type ShotDone, type ShotJob } from './api.ts';
 import { pad2 } from './types.ts';
 

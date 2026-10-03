@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
-import type { ChatClient, ChatRequest, ToolCall } from '../src/generator/ollama.ts';
+import type { ChatClient, ChatRequest, ToolCall } from '../src/agents/ollama.ts';
 import { BLENDER_LOOK_SYSTEM, lookTestBrief, stillId } from '../src/storyboard/prompt.ts';
 import { LOOK_VARIANTS_SYSTEM, normalizeVariants, variantsPrompt } from '../src/storyboard/look-variants.ts';
 import { checkStoryboard, defaultMoments, durationOf, parseDecided, sameMoments, type LookMoment, type StoryboardDoc } from '../src/storyboard/types.ts';

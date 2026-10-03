@@ -4,7 +4,7 @@ import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rm } from 'node:fs/promises';
 import path from 'node:path';
-import type { ChatClient, ChatRequest } from '../src/generator/ollama.ts';
+import type { ChatClient, ChatRequest } from '../src/agents/ollama.ts';
 import { STORYBOARD_SYSTEM, WORDS_PER_SECOND, boardPrompt, extractJson, freeBoardId, normalizeBoard } from '../src/storyboard/generate.ts';
 import { checkStoryboard } from '../src/storyboard/types.ts';
 import { boardJobStatus, startBoardJob } from '../tools/storyboard-job.ts';

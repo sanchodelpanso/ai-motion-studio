@@ -1,6 +1,6 @@
 import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
-import { CODEX_EFFORTS, type CodexEffort, type CodexTurn } from '../src/generator/codex.ts';
+import { CODEX_EFFORTS, type CodexEffort, type CodexTurn } from '../src/agents/codex.ts';
 import { codexStatus, runCodex } from './codex-cli.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 

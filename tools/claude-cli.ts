@@ -4,8 +4,8 @@ import { execFile, spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { CLAUDE_EFFORTS, toClaudeTurn, type ClaudeEffort, type ClaudeStatus, type ClaudeStreamEvent, type ClaudeTurn } from '../src/generator/claude.ts';
-import type { ChatClient, ChatRequest, ChatResult } from '../src/generator/ollama.ts';
+import { CLAUDE_EFFORTS, toClaudeTurn, type ClaudeEffort, type ClaudeStatus, type ClaudeStreamEvent, type ClaudeTurn } from '../src/agents/claude.ts';
+import type { ChatClient, ChatRequest, ChatResult } from '../src/agents/ollama.ts';
 
 export const claudeBin = () => process.env.CLAUDE_BIN || 'claude';
 const WORKDIR = path.join(os.tmpdir(), 'cs-motion-claude');
@@ -104,7 +104,7 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
   });
 }
 
-/** ChatClient for Node scripts (npm run generate); the browser uses ClaudeCliClient through the dev server. */
+/** ChatClient for Node scripts (storyboard and look jobs); the browser uses ClaudeCliClient through the dev server. */
 export class NodeClaudeClient implements ChatClient {
   constructor(private effort: ClaudeEffort = 'medium') {}
 

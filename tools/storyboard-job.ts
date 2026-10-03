@@ -4,10 +4,10 @@
 // Then the same engine draws its 2D animatic (animatic-job.ts), scene by scene, while the page shows it.
 import type { BoardDone, BoardJob, BoardJobRequest, BoardStatus } from '../src/storyboard/api.ts';
 import { STORYBOARD_SYSTEM, boardPrompt, extractJson, freeBoardId, normalizeBoard, repairPrompt } from '../src/storyboard/generate.ts';
-import type { ChatClient, ChatMessage } from '../src/generator/ollama.ts';
-import { OllamaClient } from '../src/generator/ollama.ts';
-import type { ClaudeEffort } from '../src/generator/claude.ts';
-import type { CodexEffort } from '../src/generator/codex.ts';
+import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
+import { OllamaClient } from '../src/agents/ollama.ts';
+import type { ClaudeEffort } from '../src/agents/claude.ts';
+import type { CodexEffort } from '../src/agents/codex.ts';
 import { startAnimaticJob } from './animatic-job.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';

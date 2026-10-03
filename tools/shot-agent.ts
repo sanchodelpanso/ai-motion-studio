@@ -6,8 +6,8 @@
 import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import type { AgentEvent, AgentProgress } from '../src/generator/agent-events.ts';
-import type { ChatClient } from '../src/generator/ollama.ts';
+import type { AgentEvent, AgentProgress } from '../src/agents/agent-events.ts';
+import type { ChatClient } from '../src/agents/ollama.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { SHOT_SYSTEM, referenceCaptions, shotBrief, type ShotReferences } from '../src/storyboard/prompt.ts';
 import { parseGaps, shotName, type StoryboardDoc } from '../src/storyboard/types.ts';

@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
-import type { ChatClient, ToolCall } from '../src/generator/ollama.ts';
+import type { ChatClient, ToolCall } from '../src/agents/ollama.ts';
 import { BLENDER_SHOT_SYSTEM, animaticCaption, blenderShotBrief } from '../src/storyboard/prompt.ts';
 import { activeTake, beatsOf, blenderFrames, checkStoryboard, keyMoments, takeFrame, takeUrl, type BlenderTake, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { BLENDER_SHOT_MCP } from '../tools/blender-shot-agent.ts';

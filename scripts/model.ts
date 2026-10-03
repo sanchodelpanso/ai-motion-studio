@@ -2,7 +2,6 @@
 // Python, looks at renders of what it built, fixes it, and exports a GLB into scenes/models/.
 //   npm run model -- "a treasure chest whose lid opens" --engine claude --model sonnet
 //   npm run model -- "a windmill with turning blades" --model qwen3-coder:30b-a3b-q8_0
-// Then animate it: npm run generate -- "hops in and opens its lid" --mesh <name>
 import { runBlenderBuild, type BuildEngine } from '../tools/blender-agent.ts';
 import { blenderStatus, liveBlenderStatus } from '../tools/blender.ts';
 
@@ -58,7 +57,7 @@ async function main() {
       ? `  clips: ${m.clips.map(c => `"${c.name}" (${c.duration}s)`).join(', ')}`
       : '  no baked animation: it will be animated as one rigid piece',
     '',
-    `Animate it: npm run generate -- "comes in and shows what it does" --mesh ${m.name}`,
+    `Use it in a scene as a model object with src "${m.src}".`,
   ].join('\n'));
   return 0;
 }

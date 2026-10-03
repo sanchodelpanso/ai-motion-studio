@@ -5,8 +5,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { toClaudeTurn } from '../src/generator/claude.ts';
-import { generateScene } from '../src/generator/pipeline.ts';
+import { toClaudeTurn } from '../src/agents/claude.ts';
 import { NodeClaudeClient, runClaude } from '../tools/claude-cli.ts';
 
 const FAKE = fileURLToPath(new URL('./fixtures/fake-claude.mjs', import.meta.url));
@@ -71,24 +70,4 @@ test('stopping kills the CLI', async () => {
   const run = runClaude(turn, { model: 'sonnet', effort: 'low', signal: controller.signal });
   setTimeout(() => controller.abort(), 300);
   await assert.rejects(run, { name: 'AbortError' });
-});
-
-test('the generator pipeline works end to end on the Claude engine', async () => {
-  process.env.FAKE_CLAUDE_REPLY = JSON.stringify({
-    title: 'Top', objects: [
-      { id: 'top', type: 'group', position: [0, 0, 0] },
-      { id: 'body', type: 'shape', parent: 'top', shape: 'cone', size: [1, 1, 1], position: [0, 0.5, 0], color: '#e8603c' },
-      { id: 'rim', type: 'shape', parent: 'top', shape: 'torus', size: [1, 1, 1], position: [0, 1, 0], color: '#f2c94c' },
-      { id: 'tip', type: 'shape', parent: 'top', shape: 'sphere', size: [0.2, 0.2, 0.2], position: [0, 0.05, 0], color: '#333333' },
-    ],
-    timeline: [{ do: 'appear', target: 'top' }, { do: 'by', target: 'top', props: { rotation: [0, 360, 0] }, duration: 1, ease: 'linear', repeat: 5 }],
-  });
-  const statuses: string[] = [];
-  const result = await generateScene({ client: new NodeClaudeClient('low'), model: 'haiku', prompt: 'a spinning top', onProgress: p => { if (p.type === 'status') statuses.push(p.status); } });
-  assert.equal(result.attempts[0].ok, true);
-  assert.equal(result.attempts[0].stats?.cost, 0.0123);
-  assert.equal(result.doc?.objects.length, 4);
-  assert.deepEqual(statuses, ['thinking', 'writing']);
-  const [call] = await calls();
-  assert.match(call.argv[call.argv.indexOf('--system-prompt') + 1], /3D modeler/);
 });

@@ -1,7 +1,7 @@
 // Blender builds: the browser side of /api/blender. A build runs in the dev server, so it keeps going if
 // the page is closed, and the page follows it by polling for new events.
 import type { AgentEvent } from './agent-events.ts';
-import type { MeshFile } from './trellis.ts';
+import type { MeshFile } from '../mesh/mesh-file.ts';
 
 export type BuildEngine = 'ollama' | 'claude' | 'codex';
 

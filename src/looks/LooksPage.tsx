@@ -317,8 +317,6 @@ export default function LooksPage() {
       <header className="topbar">
         <Brand />
         <nav className="gen-nav" aria-label="Sections">
-          <a href="/">Studio</a>
-          <a href="/generate.html">Generate</a>
           <a href="/storyboard.html">Storyboard</a>
           <a href="/looks.html" aria-current="page">Looks</a>
         </nav>
