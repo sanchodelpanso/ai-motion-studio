@@ -18,6 +18,7 @@ import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { showcaseDoc, type LookBlender } from '../src/looks/library.ts';
 import { runShowcaseBuild, type ShowcaseOptions } from './look-library-3d.ts';
 import { showcaseFile, updateLibraryLook, versionOf } from './look-library-store.ts';
+import { hold } from './busy.ts';
 
 /** Enough log for a long run without letting one runaway agent eat the server's memory. */
 const MAX_EVENTS = 2000;
@@ -33,7 +34,7 @@ let last: ShotDone | null = null;
 
 const publicJob = (j: Live, since: number): ShotJob => ({
   id: j.id, board: j.board, scene: j.scene, name: j.name, engine: j.engine, model: j.model, direction: j.direction, ...(j.target && { target: j.target }),
-  ...(j.sequence && { sequence: true, ...(j.shots && { shots: j.shots }) }), ...(j.look && { look: true }), ...(j.variant && { variant: j.variant }),
+  ...(j.sequence && { sequence: true }), ...(j.shots && { shots: j.shots }), ...(j.look && { look: true }), ...(j.variant && { variant: j.variant }),
   ...(j.batch && { batch: j.batch }), started: j.started,
   events: j.events.slice(Math.max(0, since)), ...(j.activity && { activity: j.activity }),
 });
@@ -90,6 +91,8 @@ interface JobSpec {
   target?: ShotTarget;
   /** The whole video, the scenes it was asked to work on (empty for all), and the edit notes it addresses. */
   sequence?: { shots: string[]; notes: string[] };
+  /** The scenes a run that is not the whole video builds, when not all of them: a showcase's applications. */
+  shots?: string[];
   /** A look test, the generated art direction it tests, and its place in a run of several. */
   look?: true;
   variant?: string;
@@ -119,6 +122,7 @@ function launch(spec: JobSpec): ShotJob {
     id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
     board: doc.id, scene: spec.scene, name: spec.name, engine: input.engine, model: input.model, direction: input.direction,
     ...(spec.target && { target: spec.target }), ...(spec.sequence && { sequence: true, ...(spec.sequence.shots.length && { shots: spec.sequence.shots }) }),
+    ...(spec.shots?.length && { shots: spec.shots }),
     ...(spec.look && { look: true }), ...(spec.variant && { variant: spec.variant }), ...(spec.batch && { batch: spec.batch }),
     started: Date.now(), events: [], controller: new AbortController(),
   };
@@ -166,7 +170,7 @@ function launch(spec: JobSpec): ShotJob {
 
   const options = { signal: current.controller.signal, onEvent: push, onProgress: progress };
   // A Blender run changes the project's file: whatever is in it now (edits made by hand in Blender) is kept first.
-  (spec.project ? ensureVersion(spec.project, 'Before a run: edits made outside a run').then(() => spec.run(options)) : spec.run(options)).then(
+  hold((spec.project ? ensureVersion(spec.project, 'Before a run: edits made outside a run').then(() => spec.run(options)) : spec.run(options)).then(
     async r => {
       // An answer is not a finished shot when every save was refused: the agent gave up on writing, or was not
       // allowed to. That run stopped short, so it can be continued.
@@ -193,7 +197,7 @@ function launch(spec: JobSpec): ShotJob {
       last = done;
       spec.after?.(done);
     },
-  );
+  ));
   return publicJob(current, 0);
 }
 
@@ -338,7 +342,7 @@ export function startShowcaseJob(input: ShowcaseJobInput): ShotJob {
   let unbuilt: string[] = [];
   const keep = (blender: LookBlender) => updateLibraryLook(look.id, l => ({ ...l, versions: l.versions.map(x => x.id === v.id ? { ...x, blender } : x) }));
   return launch({
-    doc, scene: '', name: `${look.name} ${v.id}`, target: 'blender',
+    doc, scene: '', name: `${look.name} ${v.id}`, target: 'blender', ...(input.only?.length && { shots: input.only }),
     input: { engine: input.engine, model: input.model, direction: input.ask ?? '', fresh: false },
     run: async o => {
       const r = await runShowcaseBuild({ ...input, ...o, onRendered: x => { rendered = x; } });

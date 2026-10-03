@@ -14,7 +14,7 @@ import os from 'node:os';
 import path from 'node:path';
 import type { BuildTransport } from './blender-agent.ts';
 import { connectBlenderTools } from './blender-agent.ts';
-import { SHOT_ENV, builtFromSource, sequenceSetup, sequenceSource, shotFile, shotFileInfo, shotSetup, srcHasWorld, srcShots, type ShotSetup } from './blender-shot-store.ts';
+import { SHOT_ENV, builtFromSource, clearSession, cutSession, markSession, sequenceSetup, sequenceSource, shotFile, shotFileInfo, shotSetup, srcHasWorld, srcShots, type ShotSetup } from './blender-shot-store.ts';
 import { BlenderSession, blenderBin, liveOpenFile } from './blender.ts';
 import { BLENDER_MCP, runClaudeAgent, runCodexAgent, usageLine, type AgentUsage, type McpServerSpec } from './cli-agent.ts';
 import { keepReferences, newTraceRun, type TraceTarget } from './agent-trace.ts';
@@ -320,10 +320,12 @@ export async function runSourceSessions(o: SessionOptions, target: SourceTarget,
         ...(transport === 'live' && { CS_MOTION_BLENDER_TRANSPORT: 'live' }),
       };
       const name = `s${k + 1}-${step.kind}${step.layer ? `-${step.layer}` : ''}${step.indices ? `-${step.indices.map(i => pad2(i + 1)).join('-')}` : ''}`;
+      await markSession(src, { kind: step.kind, title: step.title, ...(step.indices && { indices: step.indices }), started: Date.now() });
       const r = await session(blenderSourceSystem(family, step.kind, reference, skills), brief, env, Math.min(BLENDER_SHOT_BUDGET_USD * Math.max(1, step.indices?.length ?? 1), cap - cost),
         run ? { dir: run, name } : undefined);
       if (r.usage || r.cost !== undefined) o.onEvent?.({ type: 'text', text: `Session ${k + 1} used ${[r.usage && usageLine(r.usage), r.cost !== undefined && `$${r.cost.toFixed(2)}`].filter(Boolean).join(', ')}.` });
       if (!r.calls.length) throw new Error(`${o.model} made no tool calls at all: the Blender tools never reached it.`);
+      await clearSession(src);
       answers.push(`${step.title}: ${r.text.trim()}`);
       calls.push(...r.calls);
       if (r.cost !== undefined) { cost += r.cost; priced = true; }
@@ -367,8 +369,8 @@ async function runBlenderSourceBuild(o: SequenceOptions, before: { exists: boole
     let indices = o.focus.length ? doc.scenes.flatMap((s, i) => o.focus.includes(s.id) ? [i] : []) : noted.length ? noted : doc.scenes.map((_, i) => i);
     // Carrying on a stopped run: the shots it did not reach, and the one it was most likely in the middle of.
     if (o.continuing) {
-      const [written, newest] = await Promise.all([srcShots(src), newestShot(src)]);
-      indices = indices.filter(i => !written.has(i + 1) || i + 1 === newest);
+      const [written, newest, cut] = await Promise.all([srcShots(src), newestShot(src), cutSession(src)]);
+      indices = indices.filter(i => !written.has(i + 1) || i + 1 === newest || cut?.indices?.includes(i));
     }
     for (const i of indices) plan.push({ kind: 'shot', indices: [i], title: `Shot ${pad2(i + 1)} of ${doc.scenes.length}: ${doc.scenes[i].title}` });
   }

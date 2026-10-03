@@ -19,6 +19,7 @@ import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { readRef } from './shot-agent.ts';
 import { updateStoryboard } from './storyboard-store.ts';
+import { hold } from './busy.ts';
 
 /** Replies sent back with what failed before a piece is given up on. */
 const REPAIRS = 2;
@@ -121,7 +122,7 @@ export function startAnimaticJob(input: AnimaticJobInput): AnimaticJob {
     return { errors: broken.slice(0, 6), warnings: own.warnings };
   };
 
-  (async () => {
+  hold((async () => {
     const system: ChatMessage = { role: 'system', content: ANIMATIC_SYSTEM };
     // The look references go along as pictures when the look is produced: all of them where the style sets it, a
     // few where a scene is restyled. The mock has no look.
@@ -163,7 +164,7 @@ export function startAnimaticJob(input: AnimaticJobInput): AnimaticJob {
       for (let id = queue.shift(); id; id = queue.shift()) await one(id);
     }));
     finish(current.done.length || !ids.length ? { ok: true } : { ok: false, error: 'No scene could be drawn.' });
-  })().catch(e => finish({ ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message }));
+  })().catch(e => finish({ ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message })));
   return publicJob(current);
 }
 

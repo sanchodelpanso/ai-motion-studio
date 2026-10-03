@@ -2,14 +2,8 @@ import { readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { blenderShotsApi } from './tools/vite-blender-shots.ts';
-import { claudeApi } from './tools/vite-claude.ts';
-import { codexApi } from './tools/vite-codex.ts';
+import { apiProcess, storyboardChanges } from './tools/vite-api.ts';
 import { scenesApi } from './tools/vite-scenes.ts';
-import { looksApi } from './tools/vite-looks.ts';
-import { storyboardApi } from './tools/vite-storyboard.ts';
-import { videoApi } from './tools/vite-video.ts';
-import { voiceApi } from './tools/vite-voice.ts';
 
 /** Ollama's own OLLAMA_HOST convention allows "host:port" without a scheme, and 0.0.0.0 for "all interfaces". */
 function ollamaTarget(host = process.env.OLLAMA_HOST ?? '127.0.0.1:11434') {
@@ -39,8 +33,9 @@ function serverCacheDir() {
 
 export default defineConfig(({ command }) => ({
   ...(command === 'serve' && { cacheDir: serverCacheDir() }),
-  // CLI and mesh APIs go first: the scenes API answers every other /api/ path itself.
-  plugins: [react(), blenderShotsApi(), claudeApi(), codexApi(), storyboardApi(), looksApi(), voiceApi(), videoApi(), scenesApi()],
+  // The API that runs agents and Blender lives in a process of its own (tools/api-server.ts), so its runs outlive
+  // this server; it goes first, and the scenes API answers every other /api/ path itself.
+  plugins: [react(), apiProcess(), storyboardChanges(), scenesApi()],
   server: {
     // Blender shots save their .blend and simulation caches as they are built: nothing the page imports.
     watch: { ignored: ['**/renders/**', '**/blender/shots/**'] },

@@ -16,7 +16,7 @@ import { exportKit, lookFile, lookStillsDir, removeLookTest } from './look-test.
 import { serveFile } from './serve-file.ts';
 import { cancelVariantsJob, startVariantsJob, variantsJobStatus } from './look-variants-job.ts';
 import { runningShotJob, startLookBatch, startLookJob, startSequenceJob, startShotJob, cancelShotJob, shotJobStatus, type LookJobInput } from './shot-job.ts';
-import { STORYBOARDS_DIR, listStoryboards, readStoryboard, updateStoryboard } from './storyboard-store.ts';
+import { listStoryboards, readStoryboard, updateStoryboard } from './storyboard-store.ts';
 
 const ENGINES: ShotEngine[] = ['ollama', 'claude', 'codex'];
 const bad = (message: string) => Object.assign(new Error(message), { status: 400 });
@@ -77,18 +77,12 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   GET   /api/animatics/<board>/status  the animatic being drawn, and the last result
  *   POST  /api/animatics/cancel          {board}
  *   POST  /api/animatics/restore         {board}: swap in the animatic as it was before the last run
- * Open pages hear `cs-motion:storyboard-changed` whenever a storyboard file changes.
+ * Open pages hear `cs-motion:storyboard-changed` whenever a storyboard file changes (storyboardChanges in vite-api.ts).
  */
 export function storyboardApi(): Plugin {
   return {
     name: 'cs-motion-storyboards',
     configureServer(server) {
-      const changed = (name: string) => server.ws.send('cs-motion:storyboard-changed', { name });
-      const watched = (file: string) => { if (path.dirname(file) === STORYBOARDS_DIR && file.endsWith('.json')) changed(path.basename(file, '.json')); };
-      server.watcher.add(STORYBOARDS_DIR);
-      server.watcher.on('change', watched);
-      server.watcher.on('add', watched);
-
       server.middlewares.use(async (req, res, next) => {
         const [url, query] = (req.url ?? '').split('?');
         if (!url.startsWith('/api/storyboards') && !url.startsWith('/api/shots/') && !url.startsWith('/api/looks/') && !url.startsWith('/api/animatics/')) return next();
@@ -110,7 +104,6 @@ export function storyboardApi(): Plugin {
               prompt: body.prompt.slice(0, 8000), minutes, engine: body.engine as ShotEngine, model: body.model,
               ...(typeof body.look === 'string' && body.look.trim() && { look: body.look.slice(0, 4000) }),
               ...(typeof body.effort === 'string' && { effort: body.effort }),
-              onSaved: changed,
             }));
           }
           const animaticStatus = /^\/api\/animatics\/([^/]+)\/status$/.exec(url);
@@ -146,7 +139,6 @@ export function storyboardApi(): Plugin {
               ...(scenes.length && { scenes }),
               ...(body.restyle && { restyle: body.restyle }),
               ...(body.restyle && Object.keys(blocking).length && { blocking }),
-              onSaved: changed,
             }));
           }
           const board = /^\/api\/storyboards\/([^/]+)$/.exec(url);
@@ -223,7 +215,7 @@ export function storyboardApi(): Plugin {
             }
             return reply(res, 202, startVariantsJob({
               doc: await readStoryboard(body.board), engine: body.engine as ShotEngine, model: body.model, count: read ? 1 : body.count as number, ...(read && { read }),
-              ...(body.ask?.trim() && { ask: body.ask.trim() }), ...(given.length && { refs: given }), ...(typeof body.effort === 'string' && { effort: body.effort }), onSaved: changed,
+              ...(body.ask?.trim() && { ask: body.ask.trim() }), ...(given.length && { refs: given }), ...(typeof body.effort === 'string' && { effort: body.effort }),
             }));
           }
           if (url === '/api/looks/variants/delete' && req.method === 'POST') {
@@ -268,7 +260,6 @@ export function storyboardApi(): Plugin {
               ...(typeof body.effort === 'string' && { effort: body.effort }),
               ...(typeof body.vision === 'boolean' && { vision: body.vision }),
               ...(typeof body.numCtx === 'number' && { numCtx: body.numCtx }),
-              onRecorded: changed,
             };
             const newId = (k: number) => `${Date.now().toString(36)}${k}${Math.random().toString(36).slice(2, 6)}`;
             // A variant written from pictures of its own is tested with them beside the look references.
@@ -340,7 +331,6 @@ export function storyboardApi(): Plugin {
               ...(typeof body.vision === 'boolean' && { vision: body.vision }),
               ...(typeof body.numCtx === 'number' && { numCtx: body.numCtx }),
               ...(body.restyle && { restyle: body.restyle }),
-              onRecorded: changed,
             }));
           }
           if (url === '/api/shots/build' && req.method === 'POST') {
@@ -359,7 +349,8 @@ export function storyboardApi(): Plugin {
             if (!Array.isArray(blocking) || blocking.length > at.length || !blocking.every(b => typeof b === 'string' && b.startsWith('data:image/png;base64,') && b.length <= MAX_BLOCKING_CHARS)) {
               return reply(res, 400, { error: `Send at most ${at.length} blocking frames, as PNG data URLs.` });
             }
-            const studioUrl = server.resolvedUrls?.local[0]?.replace(/\/$/, '');
+            // The studio this request came through, which the run renders its scene in.
+            const studioUrl = req.headers.host ? `http://${req.headers.host}` : undefined;
             const stopped = typeof body.continues === 'number' ? doc.scenes[index].shot?.runs?.find(r => r.at === body.continues) : undefined;
             if (body.continues !== undefined && !stopped) return reply(res, 404, { error: 'That run is not in this shot\'s history.' });
             return reply(res, 202, startShotJob({
@@ -373,7 +364,6 @@ export function storyboardApi(): Plugin {
               ...(typeof body.vision === 'boolean' && { vision: body.vision }),
               ...(typeof body.numCtx === 'number' && { numCtx: body.numCtx }),
               ...(studioUrl && { studioUrl }),
-              onRecorded: changed,
             }));
           }
           reply(res, 404, { error: 'Not found' });

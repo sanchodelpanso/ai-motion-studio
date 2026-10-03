@@ -18,7 +18,7 @@
 //   GET  /api/library/looks/<id>/status         the run going now, and the last one
 //   POST /api/library/looks/<id>/cancel
 //   POST /api/library/looks/<id>/build3d        {version, engine, model, effort?, blocking, loops, layer?, ask?, notes?,
-//                                                renderOnly?}: the showcase in 3D (a shot job: its progress is
+//                                                renderOnly?, only?}: the showcase in 3D (a shot job: its progress is
 //                                                /api/shots/status); on a version built in 3D, the next version
 //   POST /api/library/looks/<id>/apply          {version, board}: make a version a storyboard's look
 //   POST /api/library/export/start             {width, height, fps}: export the 2D library as a page to share
@@ -30,10 +30,10 @@ import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { cp, mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { MAX_FEEDBACK, MAX_LOOK_NOTES, MAX_LOOK_REFS, MAX_LOOPS, isDraft, normalizeApplications, type LookRunRequest } from '../src/looks/library.ts';
+import { MAX_FEEDBACK, MAX_LOOK_NOTES, MAX_LOOK_REFS, MAX_LOOPS, isDraft, normalizeApplications, type LibraryLook, type LookRunRequest } from '../src/looks/library.ts';
 import { MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type ShotEngine } from '../src/storyboard/api.ts';
 import type { RestyleLayer } from '../src/storyboard/types.ts';
-import { sequenceSource, srcHasWorld } from './blender-shot-store.ts';
+import { cutSession, sequenceSource, srcHasWorld } from './blender-shot-store.ts';
 import { runningShotJob, startShowcaseJob } from './shot-job.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { cancelLookJob, lookBusy, lookJobStatus, startAdd, startPropose, startSketch } from './look-library-job.ts';
@@ -70,6 +70,16 @@ const runOf = (b: Record<string, unknown>): LookRunRequest => {
   if (typeof b.model !== 'string' || !b.model) throw fail(400, 'Choose a model.');
   return { engine: b.engine as string, model: b.model, ...(typeof b.effort === 'string' && { effort: b.effort }) };
 };
+/** The look as served: each version with the applications a 3D session was cut off part way through. */
+async function withCut(look: LibraryLook): Promise<LibraryLook> {
+  return {
+    ...look, versions: await Promise.all(look.versions.map(async v => {
+      const cut = await cutSession(showcaseSource(look.id, v.id));
+      const ids = cut?.kind === 'shot' ? (cut.indices ?? []).flatMap(i => v.applications[i] ? [v.applications[i].id] : []) : [];
+      return ids.length ? { ...v, cut: ids } : v;
+    })),
+  };
+}
 /** A look being worked on is not changed under its run. */
 const idle = (id: string) => { if (lookBusy(id)) throw fail(409, 'A run is working on this look. Wait for it or stop it.'); };
 
@@ -115,7 +125,7 @@ export function looksApi(): Plugin {
           if (!m) return reply(res, 404, { error: 'No such look route.' });
           const id = decodeURIComponent(m[1]), action = m[2] ?? '';
           if (req.method === 'GET') {
-            if (!action) return reply(res, 200, await readLibraryLook(id));
+            if (!action) return reply(res, 200, await withCut(await readLibraryLook(id)));
             if (action === 'status') return reply(res, 200, lookJobStatus(id));
             return reply(res, 404, { error: 'No such look route.' });
           }
@@ -222,6 +232,10 @@ export function looksApi(): Plugin {
             const notes = b.notes && typeof b.notes === 'object' ? Object.fromEntries(Object.entries(b.notes as Record<string, unknown>)
               .filter(([k, t]) => ids.has(k) && typeof t === 'string' && t.trim()).map(([k, t]) => [k, (t as string).slice(0, 600)])) : {};
             const renderOnly = b.renderOnly === true, rebuild = b.rebuild === true;
+            const only = (Array.isArray(b.only) ? b.only : []).filter((x): x is string => typeof x === 'string' && ids.has(x));
+            // One cut off part way is finished on its own even when an earlier render of it is kept.
+            const cut = (await withCut(look)).versions.find(x => x.id === v.id)?.cut ?? [];
+            if (only.length && only.some(a => v.blender?.stills[a] && !cut.includes(a))) throw fail(400, 'Only an application not built in 3D yet, or cut off part way, can be built on its own.');
             if (renderOnly && !v.blender) throw fail(400, `${v.id} is not built in 3D yet.`);
             // Rebuilding: the version's 3D (source, file and renders) replaced by one built from nothing.
             if (rebuild) {
@@ -231,7 +245,7 @@ export function looksApi(): Plugin {
             }
             // A version built in 3D is kept as it is: what is asked of it makes the next version, its 2D drawing
             // kept. A build that failed carries on in its own version.
-            if (v.blender?.ok && !v.blender.unbuilt?.length && !renderOnly && !rebuild) {
+            if (v.blender?.ok && !v.blender.unbuilt?.length && !renderOnly && !rebuild && !only.length) {
               if (!layer && !ask && !Object.keys(notes).length) throw fail(400, 'Say what to change: a layer of the look, the whole showcase, or an application.');
               const made = await updateLibraryLook(id, l => branchVersion(l, versionOf(l, version), { ask, notes, keepSketch: true }).look);
               look = made;
@@ -242,7 +256,7 @@ export function looksApi(): Plugin {
             const job = startShowcaseJob({
               look, version, engine: run.engine as ShotEngine, model: run.model, ...(run.effort && { effort: run.effort }), loops,
               blocking: Object.fromEntries(Object.entries(blocking).map(([k, f]) => [k, (f.frames as string[]).map((x, i) => ({ at: (f.at as number[])[i], image: picture(x) }))])),
-              ...(layer && { layer }), ...(ask && { ask }), ...(Object.keys(notes).length && { notes }), ...(renderOnly && { renderOnly }), ...(rebuild && { fresh: true }),
+              ...(layer && { layer }), ...(ask && { ask }), ...(Object.keys(notes).length && { notes }), ...(renderOnly && { renderOnly }), ...(rebuild && { fresh: true }), ...(only.length && { only }),
             });
             return reply(res, 202, { ...job, version });
           }

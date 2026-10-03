@@ -1,0 +1,158 @@
+// The dev server's side of the API process (tools/api-server.ts): the routes it answers are passed on to it, it is
+// started when it is not running, and its log is printed here as if it were still part of the dev server. A dev
+// server restarted (by hand, or by Vite for a changed config) finds it still running, with its runs.
+import { spawn, type ChildProcess } from 'node:child_process';
+import { closeSync, existsSync, mkdirSync, openSync, readSync, renameSync, statSync, unwatchFile, watchFile } from 'node:fs';
+import http, { type IncomingMessage, type OutgoingHttpHeaders, type ServerResponse } from 'node:http';
+import path from 'node:path';
+import type { Logger, Plugin } from 'vite';
+import { API_HEALTH, API_LOG, API_PORT, apiRoute, type ApiHealth } from './api-process.ts';
+import { ROOT } from './scene-store.ts';
+import { STORYBOARDS_DIR } from './storyboard-store.ts';
+
+/** Its log starts afresh past this size, the last one kept beside it. */
+const MAX_LOG = 5_000_000;
+/** Headers about one connection, not the request. */
+const HOP = ['connection', 'keep-alive', 'proxy-connection', 'transfer-encoding', 'upgrade'];
+
+const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+function health(): Promise<ApiHealth | null> {
+  return new Promise(resolve => {
+    const req = http.get({ host: '127.0.0.1', port: API_PORT, path: API_HEALTH, timeout: 1000 }, res => {
+      let text = '';
+      res.on('data', c => { text += c; });
+      res.on('end', () => { try { resolve(res.statusCode === 200 ? JSON.parse(text) as ApiHealth : null); } catch { resolve(null); } });
+    });
+    req.on('timeout', () => req.destroy());
+    req.on('error', () => resolve(null));
+  });
+}
+
+/** In a process group of its own, so stopping the dev server (Ctrl-C) does not reach it or the agents it runs. */
+function spawnApi(): ChildProcess {
+  mkdirSync(path.dirname(API_LOG), { recursive: true });
+  try { if (statSync(API_LOG).size > MAX_LOG) renameSync(API_LOG, `${API_LOG}.old`); } catch { /* no log yet */ }
+  const out = openSync(API_LOG, 'a');
+  const child = spawn(process.execPath, ['--import', 'tsx', path.join('tools', 'api-server.ts')], { cwd: ROOT, detached: true, stdio: ['ignore', out, out], env: process.env });
+  closeSync(out);
+  child.unref();
+  return child;
+}
+
+let starting: Promise<ApiHealth> | null = null;
+
+/** The API process, started when it is not running (and again if it dies starting, as when the last one is still letting go of the port). */
+function ensureApi(): Promise<ApiHealth> {
+  return starting ??= (async () => {
+    try {
+      const up = await health();
+      if (up) return up;
+      let child = spawnApi(), tries = 1;
+      for (const until = Date.now() + 30_000; Date.now() < until;) {
+        await sleep(200);
+        const now = await health();
+        if (now) return now;
+        if (child.exitCode !== null && tries < 3) { child = spawnApi(); tries++; }
+      }
+      throw new Error(`The API process did not start: see ${path.relative(ROOT, API_LOG)}.`);
+    } finally {
+      starting = null;
+    }
+  })();
+}
+
+function readAll(req: IncomingMessage): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    req.on('data', (c: Buffer) => chunks.push(c));
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
+}
+
+/** Pass a request on and stream the answer back as it comes (an agent's events are written as they happen). */
+function forward(req: IncomingMessage, res: ServerResponse, body: Buffer): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const headers: OutgoingHttpHeaders = Object.fromEntries(Object.entries(req.headers).filter(([k]) => !HOP.includes(k)));
+    headers['content-length'] = String(body.length);
+    const up = http.request({ host: '127.0.0.1', port: API_PORT, method: req.method, path: req.url, headers }, answer => {
+      res.writeHead(answer.statusCode ?? 502, Object.fromEntries(Object.entries(answer.headers).filter(([k]) => !HOP.includes(k))));
+      answer.pipe(res);
+      answer.on('close', () => resolve());
+    });
+    up.on('error', reject);
+    // A page that goes away stops what it asked for: a chat answered as it is written ends with its request.
+    res.on('close', () => { if (!res.writableFinished) up.destroy(); });
+    up.end(body);
+  });
+}
+
+/** Print the API process's log as it grows: whichever dev server started it, each shows what it says. */
+function tailLog(logger: Logger) {
+  let offset = existsSync(API_LOG) ? statSync(API_LOG).size : 0, partial = '';
+  const grew = (now: { size: number }) => {
+    if (now.size < offset) offset = 0;
+    if (now.size === offset) return;
+    const fd = openSync(API_LOG, 'r'), buf = Buffer.alloc(now.size - offset);
+    try { readSync(fd, buf, 0, buf.length, offset); } finally { closeSync(fd); }
+    offset = now.size;
+    const lines = (partial + buf.toString('utf8')).split('\n');
+    partial = lines.pop() ?? '';
+    for (const line of lines) if (line.trim()) logger.info(`\x1b[2m[api]\x1b[22m ${line}`);
+  };
+  // Only this server's listener goes with it: Vite restarting itself starts the next one before closing this one.
+  watchFile(API_LOG, { interval: 400 }, grew);
+  return () => unwatchFile(API_LOG, grew);
+}
+
+/** The API routes, answered by the API process. */
+export function apiProcess(): Plugin {
+  return {
+    name: 'cs-motion-api-process',
+    configureServer(server) {
+      const { logger } = server.config;
+      server.httpServer?.once('close', tailLog(logger));
+      ensureApi().then(
+        h => logger.info(`API process ${h.pid}, up since ${new Date(h.started).toLocaleTimeString()}${h.busy ? ', busy' : ''}: runs keep going when this dev server restarts.`),
+        e => logger.error((e as Error).message),
+      );
+
+      server.middlewares.use(async (req, res, next) => {
+        if (!apiRoute(req.url ?? '')) return next();
+        try {
+          const body = await readAll(req);
+          // Not running (stopped to take changed code, or never started): start it and ask again. A refused
+          // connection never reached it, so asking again cannot start anything twice; nor can a read cut off as
+          // it stopped.
+          await forward(req, res, body).catch(async e => {
+            const code = (e as NodeJS.ErrnoException).code, read = req.method === 'GET' || req.method === 'HEAD';
+            if (res.headersSent || !(code === 'ECONNREFUSED' || (code === 'ECONNRESET' && read))) throw e;
+            await ensureApi();
+            await forward(req, res, body);
+          });
+        } catch (e) {
+          if (res.headersSent) return void res.end();
+          res.statusCode = 502;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(JSON.stringify({ error: `The API process did not answer: ${(e as Error).message}` }));
+        }
+      });
+    },
+  };
+}
+
+/** What stays in the dev server of the storyboard API: telling open pages that a storyboard file changed. */
+export function storyboardChanges(): Plugin {
+  return {
+    name: 'cs-motion-storyboard-changes',
+    configureServer(server) {
+      const watched = (file: string) => {
+        if (path.dirname(file) === STORYBOARDS_DIR && file.endsWith('.json')) server.ws.send('cs-motion:storyboard-changed', { name: path.basename(file, '.json') });
+      };
+      server.watcher.add(STORYBOARDS_DIR);
+      server.watcher.on('change', watched);
+      server.watcher.on('add', watched);
+    },
+  };
+}

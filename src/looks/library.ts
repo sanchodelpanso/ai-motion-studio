@@ -89,6 +89,8 @@ export interface LookVersion {
   sketch?: LookSketch;
   /** Built in 3D. */
   blender?: LookBlender;
+  /** Applications a 3D session was cut off part way through: read from the build's folder when served, not kept. */
+  cut?: string[];
 }
 
 export interface LibraryLook {
@@ -240,7 +242,7 @@ export const libraryApi = {
    * Build a version's showcase in 3D (the shot-job runs it: one Blender at a time). On a version built already:
    * with a layer, an ask or notes, the next version made from it; with renderOnly, its stills and loops again.
    */
-  build3d: (id: string, b: LookRunRequest & { version: string; blocking: Record<string, { at: number[]; frames: string[] }>; loops: string[]; layer?: RestyleLayer; ask?: string; notes?: Record<string, string>; renderOnly?: boolean; rebuild?: boolean }) =>
+  build3d: (id: string, b: LookRunRequest & { version: string; blocking: Record<string, { at: number[]; frames: string[] }>; loops: string[]; layer?: RestyleLayer; ask?: string; notes?: Record<string, string>; renderOnly?: boolean; rebuild?: boolean; only?: string[] }) =>
     fetch(`${base(id)}/build3d`, post(b)).then(r => json<ShotJob & { version: string }>(r)),
   /** Make a version a storyboard's look: its words, pictures and parts, and its 3D layers for a sequence not built yet. */
   apply: (id: string, b: { version: string; board: string }) => fetch(`${base(id)}/apply`, post(b)).then(r => json<{ ok: boolean; seeded: string[] }>(r)),

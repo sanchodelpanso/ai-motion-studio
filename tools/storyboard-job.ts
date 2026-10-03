@@ -12,6 +12,7 @@ import { startAnimaticJob } from './animatic-job.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { listStoryboards, updateStoryboard } from './storyboard-store.ts';
+import { hold } from './busy.ts';
 
 /** Replies sent back with what was wrong before the run gives up. */
 const REPAIRS = 2;
@@ -54,7 +55,7 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
     job = null;
   };
 
-  (async () => {
+  hold((async () => {
     const messages: ChatMessage[] = [{ role: 'system', content: STORYBOARD_SYSTEM }, { role: 'user', content: boardPrompt(input) }];
     let cost = 0;
     for (let attempt = 1; attempt <= REPAIRS + 1; attempt++) {
@@ -98,7 +99,7 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
       messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: repairPrompt(errors) });
       if (attempt > REPAIRS) throw new Error(`The storyboard could not be used: ${errors.slice(0, 3).join(' ')}`);
     }
-  })().catch(e => finish({ ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message }));
+  })().catch(e => finish({ ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message })));
   return publicJob(current);
 }
 

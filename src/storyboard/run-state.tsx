@@ -1,6 +1,6 @@
-// Following an agent run in the dev server: one run at a time, on a shot or on the whole video, which keeps
-// going when the page closes. The page polls for its new events, folds them into a log of tool calls, and
-// picks a run back up after a reload.
+// Following an agent run in the API process: one run at a time, on a shot or on the whole video, which keeps
+// going when the page closes or the dev server restarts. The page polls for its new events, folds them into a
+// log of tool calls, and picks a run back up after a reload.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { scriptHeadline, viewedAt, type AgentEvent } from '../agents/agent-events.ts';
 import { shotApi, type ShotDone, type ShotJob } from './api.ts';
@@ -12,6 +12,13 @@ const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 export const usd = (n: number) => n < 0.01 ? `$${n.toFixed(4)}` : `$${n.toFixed(2)}`;
 const kilo = (n: number) => n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
 export const took = (s: number) => s >= 90 ? `${Math.floor(s / 60)}m ${pad2(Math.round(s % 60))}s` : `${Math.round(s)}s`;
+
+/** A moment the API process is not answering (it is starting) is waited out, not taken for the run being lost. */
+async function statusOf(since: number) {
+  for (let k = 0; ; k++) {
+    try { return await shotApi.status(since); } catch (e) { if (k >= 10) throw e; await sleep(1000); }
+  }
+}
 
 /** Fold an agent event into the log: one line per tool call, marked when its result comes back. */
 function fold(lines: Line[], e: AgentEvent): Line[] {
@@ -80,7 +87,7 @@ export function useShotRun(onRefresh: () => void): ShotRunState {
     setLines([]); setSaid(''); setQuietSince(Date.now());
     try {
       while (following.current === id) {
-        const status = await shotApi.status(since);
+        const status = await statusOf(since);
         if (status.job?.id === id) {
           for (const e of status.job.events) { folded = fold(folded, e); if (e.type === 'text' && e.text.trim()) setSaid(e.text.trim()); }
           if (status.job.events.length) setQuietSince(Date.now());
@@ -98,10 +105,12 @@ export function useShotRun(onRefresh: () => void): ShotRunState {
           }
           return;
         }
-        // A restarted dev server forgets its runs. One still going carries on and its work appears when saved.
+        // Runs live in the API process, which outlives the dev server: it forgets one only when it is killed or crashes.
         if (status.job?.id !== id) {
-          setError('The dev server no longer knows this run: it restarted. If the run was still going, its work appears here once it is saved.');
+          setError('The run was lost: the API process running it stopped (it was killed or crashed). What it saved before that is kept, and building again carries on from there.');
           setJob(null);
+          // What it left (a build cut off part way) shows on the page.
+          onRefresh();
           return;
         }
         await sleep(1000);

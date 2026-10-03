@@ -2,22 +2,24 @@
 // as a still of each and short loops of a few. Built once per version; what is asked of it after (a layer of the
 // look restyled, notes on applications) makes the next version, its 2D drawing kept, so versions compare.
 import { useEffect, useMemo, useState } from 'react';
-import { MAX_SEQUENCE_FRAMES, shotApi } from '../storyboard/api.ts';
+import { MAX_SEQUENCE_FRAMES, shotApi, type ShotJob } from '../storyboard/api.ts';
 import { EnginePicker, useEngine } from '../storyboard/engine.tsx';
 import { RunLog, took, usd, useShotRun } from '../storyboard/run-state.tsx';
 import { blockingFrames } from '../storyboard/sketches/index.ts';
 import { RESTYLE_LABEL, type RestyleLayer, type StoryboardDoc } from '../storyboard/types.ts';
-import { MAX_LOOPS, libraryApi, showcaseBoard, type LibraryLook, type LookVersion } from './library.ts';
+import { MAX_LOOPS, libraryApi, showcaseBoard, type LibraryLook, type LookApplication, type LookVersion } from './library.ts';
 
 /** The applications with the most happening: the ones a loop shows best. */
 const busiest = (v: LookVersion) => [...v.applications].sort((a, b) => b.beats.length - a.beats.length).slice(0, MAX_LOOPS).map(a => a.id);
 
-export default function Showcase3D({ look, v, doc, busy2d, onChanged, onVersion }: {
+export default function Showcase3D({ look, v, doc, busy2d, onChanged, onVersion, onRun }: {
   look: LibraryLook; v: LookVersion; doc: StoryboardDoc; busy2d: boolean;
   /** Reload the look: a run saved something. */
   onChanged(): void;
   /** Show this version: the one a run is making. */
   onVersion(id: string): void;
+  /** Told of the run Blender is on, whichever look (or storyboard) it is building, and when it ends. */
+  onRun?(job: ShotJob | null): void;
 }) {
   const choice = useEngine({ tools: true });
   const run = useShotRun(onChanged);
@@ -28,25 +30,32 @@ export default function Showcase3D({ look, v, doc, busy2d, onChanged, onVersion 
   const [layer, setLayer] = useState<RestyleLayer | null>(null);
   const [ask, setAsk] = useState('');
   const [notes, setNotes] = useState<Record<string, string>>({});
+  /** The applications the run is building: all of them unless it was asked for some. */
+  const inRun = (id: string) => mine && (!run.job!.shots?.length || run.job!.shots.includes(id));
+  /** Applications a build was cut off part way through, to finish. */
+  const cut = mine ? [] : v.applications.filter(a => v.cut?.includes(a.id));
+  /** Applications as a status line names them: all of them, or each by its title. */
+  const named = (apps: LookApplication[]) => apps.length === v.applications.length ? 'every application' : apps.map(a => `“${a.title}”`).join(', ');
+  useEffect(() => { onRun?.(run.job); }, [run.job?.id]);
   useEffect(() => { setLoops(v.blender ? Object.keys(v.blender.loops) : busiest(v)); setNotes({}); setAsk(''); setLayer(null); }, [v.id]);
 
   const noted = Object.values(notes).filter(n => n.trim()).length;
   const next = useMemo(() => `v${look.versions.reduce((n, x) => Math.max(n, Number(x.id.slice(1))), 0) + 1}`, [look]);
 
   /** Each application's 2D drawing at its beats, in the look: what its 3D version is built to. */
-  const blocking = () => Object.fromEntries(v.sketch ? doc.scenes.flatMap((s, i) => {
-    if (!v.sketch!.scenes[s.id]) return [];
+  const blocking = (only?: string[]) => Object.fromEntries(v.sketch ? doc.scenes.flatMap((s, i) => {
+    if (!v.sketch!.scenes[s.id] || (only && !only.includes(s.id))) return [];
     const d = s.end - s.start;
     const at = (s.beats?.length ? s.beats.map(([t]) => Math.min(0.97, (t + 0.6) / d)) : [0.25, 0.6, 0.9]).slice(0, MAX_SEQUENCE_FRAMES);
     return [[s.id, { at, frames: blockingFrames(doc, i, at, 768, 'image/jpeg', false) }]];
   }) : []);
 
-  const start = async (o: { layer?: RestyleLayer; ask?: string; notes?: Record<string, string>; renderOnly?: boolean; rebuild?: boolean } = {}) => {
+  const start = async (o: { layer?: RestyleLayer; ask?: string; notes?: Record<string, string>; renderOnly?: boolean; rebuild?: boolean; only?: string[] } = {}) => {
     run.setError('');
     try {
       const job = await libraryApi.build3d(look.id, {
         engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }),
-        version: v.id, blocking: o.renderOnly ? {} : blocking(), loops, ...o,
+        version: v.id, blocking: o.renderOnly ? {} : blocking(o.only), loops, ...o,
       });
       run.begin(job);
       if (job.version !== v.id) onVersion(job.version);
@@ -63,20 +72,35 @@ export default function Showcase3D({ look, v, doc, busy2d, onChanged, onVersion 
           ? built.ok ? `Built ${new Date(built.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })} · ${built.model}${built.seconds ? ` · ${took(built.seconds)}` : ''}${built.cost ? ` · ${usd(built.cost)}` : ''}${built.layer ? ` · restyled ${RESTYLE_LABEL[built.layer].toLowerCase()}` : ''}` : `The build stopped: ${built.error ?? 'no reason given'}`
           : 'The applications built in Blender, guided by their 2D drawings: a still of each, and loops of a few.'}</span>
       </div>
+      {mine && <p className="looks-status building" role="status">Building {named(v.applications.filter(a => inRun(a.id)))} in 3D · {took(run.elapsed)}. What it is doing shows under the applications.</p>}
+      {blocked && <p className="looks-status" role="status">Blender is busy with {run.job!.name}. This look can be built in 3D once that run ends.</p>}
+      {cut.length > 0 && (
+        <div className="looks-status cut" role="status">
+          <p>The last build was cut off part way through {named(cut)}. What it wrote is kept, and finishing carries on from there.</p>
+          <button className="go" disabled={!choice.ready || blocked || busy2d} onClick={() => start({ only: cut.map(a => a.id) })}>Finish {cut.length === 1 ? 'it' : 'them'} in 3D</button>
+        </div>
+      )}
 
       <div className="looks-grid">
         {v.applications.map(a => {
           const still = built?.stills[a.id], loop = built?.loops[a.id];
           return (
-            <figure key={a.id} className="look-app">
+            <figure key={a.id} className={`look-app${cut.includes(a) ? ' cut' : ''}`}>
               {loop
                 ? <video className="look-loop" src={`/${loop}`} poster={still ? `/${still}` : undefined} autoPlay loop muted playsInline />
                 : still
                   ? <img className="look-loop" src={`/${still}`} alt={`${a.title} in 3D`} />
-                  : <div className="look-loop empty-loop">{mine ? 'Building…' : built?.unbuilt?.includes(a.id) ? 'The build left it out' : built ? 'Not rendered' : 'Not built yet'}</div>}
+                  : inRun(a.id)
+                    ? <div className="look-loop empty-loop building">Building in 3D…</div>
+                    : <div className="look-loop empty-loop">{mine ? 'Not in this run' : v.cut?.includes(a.id) ? 'Cut off part way' : !built || built.unbuilt?.includes(a.id) ? 'Not built yet' : 'Not rendered'}</div>}
               <figcaption>
                 <strong>{a.title}</strong>
-                <span className="hint">{a.perspective} · {a.domain}{loop ? ' · loop' : ''}</span>
+                <span className="hint">{a.perspective} · {a.domain}{loop ? ' · loop' : ''}{inRun(a.id) ? ' · building' : still ? ' · built' : ''}</span>
+                {!still && !mine && (!built || built.ok) && (
+                  <button className="quiet" disabled={!choice.ready || blocked || busy2d}
+                    title={v.cut?.includes(a.id) ? 'Carry on from where the session building it was cut off: what it wrote, and the look set up before it, are kept' : 'Build only this application in 3D, to try the look on it before the rest'}
+                    onClick={() => start({ only: [a.id] })}>{v.cut?.includes(a.id) ? 'Finish this in 3D' : 'Build only this in 3D'}</button>
+                )}
                 <label className="check"><input type="checkbox" checked={loops.includes(a.id)} disabled={mine || (!loops.includes(a.id) && loops.length >= MAX_LOOPS)}
                   onChange={e => toggleLoop(a.id, e.target.checked)} /> Render a loop</label>
                 {built?.ok && <input aria-label={`Note on ${a.title} for the next version in 3D`} placeholder="Note for the next version" value={notes[a.id] ?? ''} disabled={mine}

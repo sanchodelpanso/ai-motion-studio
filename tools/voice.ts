@@ -8,6 +8,7 @@ import path from 'node:path';
 import type { SpokenClip, VoiceDone, VoiceJob, VoiceManifest } from '../src/voice/api.ts';
 import { speakable, type VoiceClip, type VoiceScript } from '../src/voice/script.ts';
 import { RENDERS_DIR, ROOT } from './scene-store.ts';
+import { hold } from './busy.ts';
 
 export type { SpokenClip, VoiceManifest };
 
@@ -167,10 +168,10 @@ export function startVoiceJob(board: string, run: Omit<VoiceRun, 'out' | 'name' 
   if (job) throw Object.assign(new Error(`The voice-over for "${job.board}" is being spoken. Wait for it or stop it.`), { status: 409 });
   const current = { id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, board, started: Date.now(), total: (run.clips ?? run.script.clips).length, done: [] as SpokenClip[], controller: new AbortController() };
   job = current;
-  runVoice({ ...run, out: boardVoiceDir(board), name: board, signal: current.controller.signal, onClip: c => current.done.push(c) })
+  hold(runVoice({ ...run, out: boardVoiceDir(board), name: board, signal: current.controller.signal, onClip: c => current.done.push(c) })
     .then(() => { last = { id: current.id, board, finished: Date.now() }; },
       e => { last = { id: current.id, board, finished: Date.now(), error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message }; })
-    .finally(() => { if (job === current) job = null; onDone?.(); });
+    .finally(() => { if (job === current) job = null; onDone?.(); }));
   return publicJob(current);
 }
 

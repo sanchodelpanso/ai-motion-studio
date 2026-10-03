@@ -14,7 +14,7 @@ import { took, usd } from '../storyboard/run-state.tsx';
 import { FRAME_H, FRAME_W, drawSketch } from '../storyboard/sketches/index.ts';
 import { FAMILY_LABEL, type StoryboardDoc } from '../storyboard/types.ts';
 import {
-  SHOWCASE_SIZE, currentVersion, isDraft, libraryApi, showcaseDoc,
+  SHOWCASE_SIZE, currentVersion, isDraft, libraryApi, showcaseBoard, showcaseDoc,
   type LibraryLook, type LibraryLookSummary, type LookApplication, type LookJobDone, type LookJobStatus, type LookVersion,
 } from './library.ts';
 
@@ -194,6 +194,8 @@ export default function LooksPage() {
   const [look, setLook] = useState<LibraryLook | null>(null);
   const [versionId, setVersionId] = useState('');
   const [status, setStatus] = useState<LookJobStatus>({ job: null, last: null });
+  /** The storyboard (a look's showcase is one) Blender is building in 3D, if any. */
+  const [building3d, setBuilding3d] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [newName, setNewName] = useState('');
   const [ask, setAsk] = useState('');
@@ -222,6 +224,12 @@ export default function LooksPage() {
       loadList();
     }
   }, [id, loadList]);
+  // Back on the tab: what changed meanwhile shows (a run that ended, or a build cut off part way).
+  useEffect(() => {
+    const back = () => { if (document.visibilityState === 'visible') { loadLook(); loadList(); } };
+    document.addEventListener('visibilitychange', back);
+    return () => document.removeEventListener('visibilitychange', back);
+  }, [loadLook, loadList]);
   useEffect(() => {
     // The look picked before stays on screen only until this one arrives, never in its place.
     setLook(l => l?.id === id ? l : null);
@@ -334,7 +342,7 @@ export default function LooksPage() {
             <button key={l.id} type="button" className={`looks-item${l.id === id ? ' on' : ''}`} onClick={() => setId(l.id)}>
               <LookPreview look={l} playing={playing} />
               <span className="looks-name">{l.name}</span>
-              <span className="hint">{l.versions} version{l.versions === 1 ? '' : 's'}{l.current ? ` · ${l.current} current` : ''}</span>
+              <span className="hint">{l.versions} version{l.versions === 1 ? '' : 's'}{l.current ? ` · ${l.current} current` : ''}{building3d === showcaseBoard(l.id) && <span className="busy3d"> · building in 3D</span>}</span>
             </button>
           ))}
           {looks && !looks.length && <p className="hint">No looks yet. Name one above to start: describe it in words and pictures, and its showcase is planned and drawn from them.</p>}
@@ -462,7 +470,7 @@ export default function LooksPage() {
                 </section>
               )}
 
-              {v.applications.length > 0 && <Showcase3D key={look.id} look={look} v={v} doc={doc} busy2d={busy} onChanged={() => { loadLook(); loadList(); }} onVersion={setVersionId} />}
+              {v.applications.length > 0 && <Showcase3D key={look.id} look={look} v={v} doc={doc} busy2d={busy} onChanged={() => { loadLook(); loadList(); }} onVersion={setVersionId} onRun={j => setBuilding3d(j?.board ?? null)} />}
             </>
           )}
         </main>

@@ -13,6 +13,7 @@ import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { readRef } from './shot-agent.ts';
 import { updateStoryboard } from './storyboard-store.ts';
+import { hold } from './busy.ts';
 
 /** Variants kept per storyboard. */
 export const KEEP_VARIANTS = 24;
@@ -54,7 +55,7 @@ export function startVariantsJob(input: VariantsJobInput): VariantsJob {
     job = null;
   };
 
-  (async () => {
+  hold((async () => {
     // The look references go along as pictures, then the ones given for this writing: the variants are written with them in view.
     const read = async (srcs: string[]) => (await Promise.all(srcs.map(readRef))).filter(r => r !== null);
     const refs = await read(doc.look?.refs ?? []), given = await read(input.refs ?? []);
@@ -95,7 +96,7 @@ export function startVariantsJob(input: VariantsJobInput): VariantsJob {
       if (attempt === 2) throw new Error(`The art directions could not be used: ${errors.slice(0, 3).join(' ')}`);
       messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: `That reply could not be used: ${errors.join(' ')} Reply again with JSON only.` });
     }
-  })().catch(e => finish({ ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message }));
+  })().catch(e => finish({ ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message })));
   return publicJob(current);
 }
 

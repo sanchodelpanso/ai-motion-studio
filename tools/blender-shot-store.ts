@@ -81,6 +81,19 @@ export async function srcShots(src: string): Promise<Set<number>> {
 }
 export const sourceShots = (board: string) => srcShots(sequenceSource(board));
 
+/**
+ * The session a build from source is in, kept in its folder until the session ends. One cut off (the run stopped,
+ * or the process running it) leaves it behind with its shots half written: the next build does them again.
+ */
+export interface SourceSession { kind: string; title: string; indices?: number[]; started: number }
+const sessionFile = (src: string) => path.join(src, '.session.json');
+export async function markSession(src: string, session: SourceSession) {
+  await mkdir(src, { recursive: true });
+  await writeFile(sessionFile(src), JSON.stringify(session));
+}
+export const clearSession = (src: string) => rm(sessionFile(src), { force: true });
+export const cutSession = (src: string): Promise<SourceSession | null> => readFile(sessionFile(src), 'utf8').then(t => JSON.parse(t) as SourceSession, () => null);
+
 /** A Blender project: a storyboard shot's, by its shot name, or a storyboard's whole-video sequence. */
 export type BlenderProject = string | { sequence: string };
 const locate = (project: BlenderProject) => typeof project === 'string'

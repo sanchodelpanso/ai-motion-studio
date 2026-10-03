@@ -270,6 +270,27 @@
         "model": "claude-opus-5-5",
         "failed": [],
         "cost": 2.7517284
+      },
+      "blender": {
+        "at": 1791055102091,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "ok": true,
+        "stills": {
+          "guessing-the-next-word": "renders/library/clay-mascots/v1/guessing-the-next-word.png"
+        },
+        "loops": {
+          "guessing-the-next-word": "renders/library/clay-mascots/v1/loops/guessing-the-next-word.mp4"
+        },
+        "unbuilt": [
+          "the-agent-picks-a-tool",
+          "close-words-sit-together",
+          "look-it-up-then-answer",
+          "models-come-in-shapes"
+        ],
+        "summary": "Applications 01 of 5: Shot 01 is finished, and I checked it through its camera at every beat.\n\n- **Start:** the slate card stands on two clay legs and holds \"the cat sat on the\" as cream tiles, with larger type than before. A caret blinks in the empty last slot.\n- **1.5 s:** the \"NEXT TOKEN?\" chip pops in, hanging from the card on two short clay hangers. Five pills (mat, floor, sofa, roof, moon) pop up in a ripple, and their clay bars grow while the percentage labels count up.\n- **3.5 s:** the tallest bar, \"mat\", turns orange at 62%.\n- **4.5 s:** \"mat\" becomes an orange tile and hops up into the sentence. The other words nod as it lands, and the mascot on the left watches and hops.\n\nThere were two faults:\n- **Pill and bar hidden:** a missing \"show\" key kept the grey 'mat' pill and its bar hidden until 3.5 s, so its percentage floated in the air. They now appear at 1.5 s.\n- **Unreadable label:** the single centre stand sat behind the 'sofa' percentage and made it unreadable. The two legs now stand in the gaps between the pills.\n\nI also moved the camera slightly left and made its push-in a little smaller, so the mascot no longer touches the left edge. Each draft frame renders in about 0.2 s.\n\nOnly shot 01 was in this brief, so shots 02 to 05 still have no files.",
+        "seconds": 186,
+        "cost": 0.35103200000000007
       }
     }
   ]

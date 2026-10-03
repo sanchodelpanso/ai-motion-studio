@@ -17,6 +17,7 @@ import { BLENDER_FPS, blenderFrames, familyEngine, familyOf, pad2, sequenceShots
 import { ensureVersion, sequenceFile, shotFile, takeFolder } from './blender-shot-store.ts';
 import { blenderBin, liveOpenFile, liveSave } from './blender.ts';
 import { updateStoryboard } from './storyboard-store.ts';
+import { hold } from './busy.ts';
 
 const FFMPEG = () => process.env.FFMPEG_PATH || 'ffmpeg';
 /** What the render setup prints, and exits on, when the shot has nothing to render. */
@@ -114,7 +115,7 @@ export async function startTakeRender({ doc, index, quality, onRecorded }: TakeI
   last = null;
   const finish = finisher(current);
 
-  (async () => {
+  hold((async () => {
     // What is rendered is a version, so the take can always be traced back to the shot that made it.
     const { version, source } = await renderable(file, name);
     try {
@@ -125,7 +126,7 @@ export async function startTakeRender({ doc, index, quality, onRecorded }: TakeI
     } catch (e) {
       finish({ ok: false, error: current.cancelled ? 'Cancelled.' : (e as Error).message });
     }
-  })().catch(e => finish({ ok: false, error: (e as Error).message }));
+  })().catch(e => finish({ ok: false, error: (e as Error).message })));
   return publicJob(current);
 }
 
@@ -157,7 +158,7 @@ export async function startSequenceRender({ doc, quality, scenes, onRecorded }: 
   last = null;
   const finish = finisher(current);
 
-  (async () => {
+  hold((async () => {
     const { version, source } = await renderable(file, { sequence: doc.id });
     let take: BlenderTake | undefined;
     for (const shot of wanted) {
@@ -178,7 +179,7 @@ export async function startSequenceRender({ doc, quality, scenes, onRecorded }: 
       current.sequence!.done++;
     }
     finish(current.cancelled ? { ok: false, error: 'Cancelled.', ...(take && { take }) } : { ok: true, ...(take && { take }) });
-  })().catch(e => finish({ ok: false, error: (e as Error).message }));
+  })().catch(e => finish({ ok: false, error: (e as Error).message })));
   return publicJob(current);
 }
 

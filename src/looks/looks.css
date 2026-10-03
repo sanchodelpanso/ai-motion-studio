@@ -28,6 +28,16 @@
 .sb.looks .look-app figcaption input { font-size: 12.5px; }
 .sb.looks .look-loop { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 5px; background: var(--ground); display: block; }
 .sb.looks .empty-loop { display: grid; place-items: center; color: var(--faint); font-size: 12.5px; padding: 12px; text-align: center; }
+.sb.looks .empty-loop.building { color: var(--accent, currentColor); outline: 2px solid var(--accent, currentColor); outline-offset: -2px; animation: looks-building 1.6s ease-in-out infinite; }
+@keyframes looks-building { 50% { opacity: .55; } }
+.sb.looks .looks-status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
+.sb.looks .looks-status p { margin: 0; flex: 1 1 320px; }
+.sb.looks .looks-status.building { border-color: var(--accent); background: var(--accent-bg); }
+.sb.looks .looks-status.cut { border-color: var(--warn); }
+.sb.looks .look-app.cut { border-color: var(--warn); }
+.sb.looks .look-app.cut .empty-loop { color: var(--warn); }
+.sb.looks .looks-item .busy3d { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .sb.looks .empty-loop.building { animation: none; } }
 .sb.looks .look-app.plan { padding: 10px; }
 .sb.looks .look-app.plan input:not([type="checkbox"]), .sb.looks .look-app.plan textarea { width: 100%; font-size: 13px; }
 .sb.looks .look-app-head { display: flex; gap: 6px; align-items: center; font-weight: 600; }

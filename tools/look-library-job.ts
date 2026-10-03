@@ -20,6 +20,7 @@ import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readRef } from './shot-agent.ts';
+import { hold } from './busy.ts';
 
 /** Replies sent back with what failed before an application is given up on. */
 const REPAIRS = 2;
@@ -73,7 +74,7 @@ export function startPropose(input: ProposeInput): LookJob {
   const current = begin(look, v.id, 'propose', input);
   const client = input.client ?? clientFor(input, true);
 
-  (async () => {
+  hold((async () => {
     const refs = await pictures(v.refs);
     const messages: ChatMessage[] = [
       { role: 'system', content: proposeSystem(!!input.topics) },
@@ -104,7 +105,7 @@ export function startPropose(input: ProposeInput): LookJob {
       if (attempt === 2) throw new Error(`The applications could not be used: ${problem}`);
       messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: `That reply could not be used: ${problem} Reply again with JSON only, as asked.` });
     }
-  })().catch(e => end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message }));
+  })().catch(e => end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message })));
   return publicJob(current);
 }
 
@@ -160,7 +161,7 @@ export function startAdd(input: AddInput): LookJob {
     }
   };
 
-  (async () => {
+  hold((async () => {
     const app = input.app ?? await plan();
     if (input.suggest) return end(current, { ok: true, suggestion: app });
     const saved = await updateLibraryLook(look.id, l => ({
@@ -171,7 +172,7 @@ export function startAdd(input: AddInput): LookJob {
   })().catch(async e => {
     if (input.branched) await updateLibraryLook(look.id, l => ({ ...l, versions: l.versions.filter(x => x.id !== v.id) })).catch(() => undefined);
     end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message });
-  });
+  }));
   return publicJob(current);
 }
 
@@ -243,7 +244,7 @@ export function startSketch(input: SketchInput): LookJob {
     return { errors: broken.slice(0, 6), warnings: own.warnings };
   };
 
-  (async () => {
+  hold((async () => {
     const system: ChatMessage = { role: 'system', content: ANIMATIC_SYSTEM };
     const refs = await pictures(v.refs);
     const images = (n: number) => refs.slice(0, n).map(r => r.bytes.toString('base64'));
@@ -283,7 +284,7 @@ export function startSketch(input: SketchInput): LookJob {
     }));
     await save(s => ({ ...s, ...(current.cost && { cost: current.cost }) }));
     end(current, current.done.length || !todo.length ? { ok: true } : { ok: false, error: 'No application could be drawn.' });
-  })().catch(e => end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message }));
+  })().catch(e => end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message })));
   return publicJob(current);
 }
 

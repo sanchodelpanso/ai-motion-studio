@@ -13,12 +13,14 @@ import { BLENDER_FPS, familyEngine, pad2, sequenceFrames, sequenceShots, shotCue
 import { showcaseDoc, type LibraryLook } from '../src/looks/library.ts';
 import { runSourceSessions, type SessionOptions, type SourceStep } from './blender-shot-agent.ts';
 import { encodePreview, renderBlend, renderSetup } from './blender-shot-render.ts';
-import { srcHasWorld, srcShots, type ShotSetup } from './blender-shot-store.ts';
+import { cutSession, srcHasWorld, srcShots, type ShotSetup } from './blender-shot-store.ts';
 import { BlenderSession } from './blender.ts';
 import { showcaseFile, showcaseRenders, showcaseSource, versionOf } from './look-library-store.ts';
 import { ROOT } from './scene-store.ts';
 import type { ShotResult } from './shot-agent.ts';
 
+/** Told to a session that takes over applications a session cut off part way had started. */
+const CUT = 'A session building this was cut off before it finished (its run was stopped, or the process running it): its file is as far as it got. Read it, finish it, and check it through the camera.';
 /** Applications one session builds: enough to share a session's reading, few enough to keep its context small. */
 const PER_SESSION = 5;
 /** Stills render at this width, with Cycles for a realistic look and EEVEE for a stylised one. */
@@ -41,6 +43,8 @@ export interface ShowcaseOptions extends Omit<SessionOptions, 'doc' | 'direction
   renderOnly?: boolean;
   /** Build it from nothing: not started from the 3D of the version it came from. */
   fresh?: boolean;
+  /** Build only these applications, by id: one tried in 3D before the rest. */
+  only?: string[];
   /** Told how far rendering has got. */
   onRendered?(what: { stills: Record<string, string>; loops: Record<string, string> }): void;
 }
@@ -99,9 +103,13 @@ export async function runShowcaseBuild(o: ShowcaseOptions): Promise<ShowcaseResu
         const part = indices.slice(k * PER_SESSION, (k + 1) * PER_SESSION);
         return { kind: 'shot', indices: part, title: `Applications ${part.map(i => pad2(i + 1)).join(', ')} of ${n}`, ...(direction && { direction }) };
       });
-    const all = v.applications.map((_, i) => i);
-    if (!await srcHasWorld(src)) return [{ kind: 'setup', title: 'The look and the stations' }, ...batches(all)];
-    const written = await srcShots(src), missing = all.filter(i => !written.has(i + 1));
+    const all = v.applications.map((_, i) => i).filter(i => !o.only?.length || o.only.includes(v.applications[i].id));
+    // A session cut off part way: its setup is done again, or its applications, half written, are finished.
+    const cut = await cutSession(src), redo = new Set(cut?.kind === 'shot' ? cut.indices : []);
+    if (!await srcHasWorld(src) || cut?.kind === 'setup') return [{ kind: 'setup', title: 'The look and the stations' }, ...batches(all)];
+    const build = (indices: number[]) => [...batches(indices.filter(i => redo.has(i)), CUT), ...batches(indices.filter(i => !redo.has(i)))];
+    const written = await srcShots(src), missing = all.filter(i => !written.has(i + 1) || redo.has(i));
+    if (o.only?.length) return build(missing);
     const plan: SourceStep[] = [];
     if (o.layer) plan.push({ kind: 'restyle', layer: o.layer, title: `Restyle: ${RESTYLE_LAYERS[o.layer].label.toLowerCase()}`, ...(o.ask && { direction: o.ask }) });
     const noted = all.filter(i => o.notes?.[v.applications[i].id]?.trim());
@@ -119,7 +127,7 @@ export async function runShowcaseBuild(o: ShowcaseOptions): Promise<ShowcaseResu
       if (words || drawn) plan.push(...batches(all, `The ${words ? 'art direction' : "look's 2D drawings"} changed${v.ask ? ` (asked: ${v.ask})` : ''}: revise each application to follow ${drawn ? 'its new drawing' : 'the look as it is now'}.`));
     }
     const left = missing.filter(i => !plan.some(s => s.indices?.includes(i)));
-    if (left.length) plan.push(...batches(left));
+    if (left.length) plan.push(...build(left));
     return plan;
   }
 }
