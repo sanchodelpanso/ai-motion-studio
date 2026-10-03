@@ -64,7 +64,7 @@ export interface ExportProgress { frame: number; frames: number; fps: number; ph
 /** High profile at the lowest level that fits, then Main and Baseline for encoders without High. */
 const CODECS = ['avc1.640034', 'avc1.640033', 'avc1.64002a', 'avc1.4d0034', 'avc1.4d0033', 'avc1.42e034', 'avc1.42e033'];
 
-async function encoderConfig(width: number, height: number, fps: number, bitrate: number): Promise<VideoEncoderConfig> {
+export async function encoderConfig(width: number, height: number, fps: number, bitrate: number): Promise<VideoEncoderConfig> {
   if (typeof VideoEncoder === 'undefined') throw new Error('This browser cannot encode video (WebCodecs). Use Chrome or Edge.');
   for (const codec of CODECS) {
     for (const hardwareAcceleration of ['prefer-hardware', 'no-preference'] as const) {
@@ -76,7 +76,7 @@ async function encoderConfig(width: number, height: number, fps: number, bitrate
 }
 
 /** Yield to the event loop without timers, which background tabs throttle to once a second. */
-const yieldTask = () => new Promise<void>(resolve => { const ch = new MessageChannel(); ch.port1.onmessage = () => resolve(); ch.port2.postMessage(0); });
+export const yieldTask = () => new Promise<void>(resolve => { const ch = new MessageChannel(); ch.port1.onmessage = () => resolve(); ch.port2.postMessage(0); });
 
 export async function exportVideo(doc: StoryboardDoc, compiled: (Compiled | null)[], settings: ExportSettings, { signal, onProgress }: { signal?: AbortSignal; onProgress?(p: ExportProgress): void } = {}): Promise<VideoFile> {
   const { width, height, fps, from, to, quality, shots3d, captions } = settings;

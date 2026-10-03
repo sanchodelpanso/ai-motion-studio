@@ -21,6 +21,10 @@
 //                                                renderOnly?}: the showcase in 3D (a shot job: its progress is
 //                                                /api/shots/status); on a version built in 3D, the next version
 //   POST /api/library/looks/<id>/apply          {version, board}: make a version a storyboard's look
+//   POST /api/library/export/start             {width, height, fps}: export the 2D library as a page to share
+//   POST /api/library/export/<id>/clip?name=   an application's frames (H.264, Annex B) → clips/<look>--<app>.webp
+//   POST /api/library/export/<id>/finish       the index.html beside them
+//   GET  /api/library/export/file/<id>/<path>  a file of an export
 // sketch and build3d take rebuild: true to replace the version's 2D or 3D with one made from nothing.
 import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
@@ -35,6 +39,8 @@ import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { cancelLookJob, lookBusy, lookJobStatus, startAdd, startPropose, startSketch } from './look-library-job.ts';
 import { branchVersion, clearShowcase, createLibraryLook, deleteLibraryLook, listLibraryLooks, readLibraryLook, showcaseSource, updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
+import { addClip, exportFile, finishExport, startExport } from './look-library-export.ts';
+import { serveFile } from './serve-file.ts';
 
 const reply = (res: ServerResponse, status: number, body: unknown) => {
   res.statusCode = status;
@@ -73,6 +79,26 @@ export function looksApi(): Plugin {
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const url = (req.url ?? '').split('?')[0];
+        if (url.startsWith('/api/library/export/')) {
+          try {
+            const file = /^\/api\/library\/export\/file\/([^/]+)\/(.+)$/.exec(url);
+            if (file && (req.method === 'GET' || req.method === 'HEAD')) {
+              const f = exportFile(file[1], decodeURIComponent(file[2]));
+              return f ? await serveFile(req, res, f.file, f.type) : reply(res, 404, { error: 'No such file.' });
+            }
+            if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });
+            if (req.method !== 'POST') return reply(res, 405, { error: 'POST only.' });
+            if (url === '/api/library/export/start') return reply(res, 200, await startExport(JSON.parse(await readBody(req))));
+            const m = /^\/api\/library\/export\/([^/]+)\/(clip|finish)$/.exec(url);
+            if (!m) return reply(res, 404, { error: 'No such export route.' });
+            if (m[2] === 'finish') return reply(res, 200, await finishExport(m[1]));
+            const name = new URL(req.url ?? '', 'http://x').searchParams.get('name') ?? '';
+            return reply(res, 200, await addClip(m[1], name, req));
+          } catch (e) {
+            const err = e as Error & { status?: number };
+            return reply(res, err.status ?? (err instanceof SyntaxError ? 400 : 500), { error: err.message });
+          }
+        }
         if (!url.startsWith('/api/library/looks')) return next();
         if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });
         try {

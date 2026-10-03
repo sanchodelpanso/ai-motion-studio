@@ -8,6 +8,7 @@ import LookPreview from './LookPreview.tsx';
 import Showcase3D from './Showcase3D.tsx';
 import { TOPICS } from './topics.ts';
 import { DOMAINS, PERSPECTIVES } from './propose.ts';
+import { exportLibrary, type LibraryExportProgress, type LibraryExportResult } from './export-library.ts';
 import { EnginePicker, store, useEngine } from '../storyboard/engine.tsx';
 import { took, usd } from '../storyboard/run-state.tsx';
 import { FRAME_H, FRAME_W, drawSketch } from '../storyboard/sketches/index.ts';
@@ -121,6 +122,52 @@ function AddApp({ v, draft, busy, ready, job, last, now, onAdd }: {
       {job?.kind === 'add' && <span className="hint">Planning one from {domain || 'the domain'} ({job.phase}) · {took((now - job.started) / 1000)}</span>}
       {!job && last?.kind === 'add' && !last.ok && <span className="error">{last.error}</span>}
     </div>
+  );
+}
+
+const EXPORT_KEY = 'cs-motion.looks.export-v2';
+const kb = (bytes: number) => bytes > 1024 ** 2 ? `${(bytes / 1024 ** 2).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
+
+/** The whole 2D library as a page to share: every look's current version, each application a looping WebP. */
+function ExportLibrary() {
+  const [settings, setSettings] = useState(() => store.get(EXPORT_KEY, { width: 640, fps: 15 }));
+  const [progress, setProgress] = useState<LibraryExportProgress | null>(null);
+  const [result, setResult] = useState<LibraryExportResult | null>(null);
+  const [error, setError] = useState('');
+  const abort = useRef<AbortController | null>(null);
+  useEffect(() => { store.set(EXPORT_KEY, settings); }, [settings]);
+  const start = async () => {
+    setError(''); setResult(null);
+    abort.current = new AbortController();
+    try {
+      setResult(await exportLibrary(settings, { signal: abort.current.signal, onProgress: setProgress }));
+    } catch (e) {
+      setError((e as Error).name === 'AbortError' ? 'Export cancelled.' : (e as Error).message);
+    } finally {
+      abort.current = null;
+      setProgress(null);
+    }
+  };
+  const running = !!progress;
+  return (
+    <details className="looks-export">
+      <summary>Export 2D library</summary>
+      <p className="hint">Every look's current version, each application a looping animated WebP, on one page with filters. 3D is left out.</p>
+      <div className="looks-add-row">
+        <select aria-label="Size" value={settings.width} disabled={running} onChange={e => setSettings(s => ({ ...s, width: Number(e.target.value) }))}>
+          <option value={480}>480 × 270 (smallest)</option><option value={640}>640 × 360</option><option value={854}>854 × 480 (about 4× the size)</option>
+        </select>
+        <select aria-label="Frames per second" value={settings.fps} disabled={running} onChange={e => setSettings(s => ({ ...s, fps: Number(e.target.value) }))}>
+          <option value={12}>12 fps</option><option value={15}>15 fps</option><option value={24}>24 fps (heavier)</option>
+        </select>
+        {running
+          ? <button className="go stop" onClick={() => abort.current?.abort()}>Stop</button>
+          : <button className="go" onClick={start}>Export</button>}
+      </div>
+      {progress && <span className="hint">{progress.clip < progress.clips ? `${progress.clip + 1} of ${progress.clips} · ${progress.look}: ${progress.title}` : 'Writing the page'}</span>}
+      {result && <span className="hint"><a href={result.url} target="_blank" rel="noreferrer">Open the page</a> · {result.clips} clips · {kb(result.bytes)} · {result.dir}</span>}
+      {error && <span className="error">{error}</span>}
+    </details>
   );
 }
 
@@ -284,6 +331,7 @@ export default function LooksPage() {
             <input value={newName} onChange={e => setNewName(e.target.value)} placeholder="New look's name" aria-label="New look's name" />
             <button className="go" disabled={!newName.trim()}>New look</button>
           </form>
+          <ExportLibrary />
           {looks?.map(l => (
             <button key={l.id} type="button" className={`looks-item${l.id === id ? ' on' : ''}`} onClick={() => setId(l.id)}>
               <LookPreview look={l} playing={playing} />
