@@ -1,0 +1,313 @@
+{
+  "id": "white-blue-isomentrics",
+  "name": "White/Blue Isomentrics",
+  "at": 1790975920381,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1790975920381,
+      "notes": "Important not to focus on isometric view here, but rather on styles",
+      "refs": [
+        "refs/c0c085f4f3a4681f972e37b48b417afe-1790975926839.jpg"
+      ],
+      "applications": [
+        {
+          "id": "shards-split-apart",
+          "title": "Shards Split Apart",
+          "perspective": "isometric diorama",
+          "domain": "How Database Replication & Sharding Work",
+          "brief": "A single tall white database cylinder with blue rims sits on a pedestal at the centre of the grid. It slices horizontally into three shards that slide out to three new pedestals, each joined back by blue pipes. Two small replica cylinders then rise beside each shard, and blue dots pulse along the pipes to copy data across.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "One tall database cylinder rests on its pedestal with a callout above."
+            ],
+            [
+              2,
+              "The cylinder splits into three bands, which glide out along new pipes to three pedestals."
+            ],
+            [
+              4.5,
+              "Twin replica cylinders pop up beside each shard."
+            ],
+            [
+              6,
+              "Blue dots stream from each shard to its replicas."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "ONE DATABASE"
+            ],
+            [
+              3,
+              "SHARDS"
+            ]
+          ]
+        },
+        {
+          "id": "cpu-die-floorplan",
+          "title": "CPU Die Floorplan",
+          "perspective": "top-down plan",
+          "domain": "How a CPU Actually Works",
+          "brief": "A dense straight-down plan of a CPU die laid out as a grid of white blocks: eight cores, a large L3 cache made of hundreds of small identical cells, a memory controller and an I/O strip. Each block is outlined in blue with tiny grey labels. A highlight sweeps through one core as an instruction flows from fetch to execute.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The die floorplan fades in with all blocks pale and every small label visible."
+            ],
+            [
+              1.5,
+              "One core fills deep cobalt and zooms slightly."
+            ],
+            [
+              3,
+              "Fetch, decode and execute sub-blocks light up in sequence, with a dot travelling between them."
+            ],
+            [
+              5,
+              "The result dot drops into an L3 cache cell, which turns blue."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "8 CORES"
+            ],
+            [
+              2.5,
+              "FETCH DECODE EXECUTE"
+            ]
+          ]
+        },
+        {
+          "id": "down-the-server-aisle",
+          "title": "Down The Server Aisle",
+          "perspective": "3D perspective at eye level",
+          "domain": "How Millions of Servers Work Together",
+          "brief": "An eye-level 35mm view down a long data-centre aisle. Identical white racks with cobalt sides recede to a vanishing point, and the room falls into dim deep-blue shade with only the rack fronts lit. The camera dollies forward as rows of small blue status slots blink in a wave.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Still view of a seemingly endless aisle in dim blue light."
+            ],
+            [
+              2,
+              "The camera begins a slow dolly forward."
+            ],
+            [
+              4,
+              "A wave of blinking slots ripples down the racks toward the vanishing point."
+            ],
+            [
+              7,
+              "The camera stops at one rack and a callout leader drops in."
+            ]
+          ],
+          "type": [
+            [
+              1,
+              "MILLIONS OF SERVERS"
+            ],
+            [
+              7,
+              "RACK 4,812"
+            ]
+          ]
+        },
+        {
+          "id": "two-distant-cities",
+          "title": "Two Distant Cities",
+          "perspective": "wide establishing shot",
+          "domain": "How the Internet Actually Works",
+          "brief": "A vast, nearly empty white grid with one tiny laptop on a pedestal far left and one tiny server far right, joined by a single long thin blue cable. The camera pushes in slowly as a lone blue packet dot crosses the empty space between them.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Wide view of mostly empty grid, with the two small objects at opposite edges."
+            ],
+            [
+              2,
+              "A packet leaves the laptop."
+            ],
+            [
+              4,
+              "The camera pushes in as the packet passes a grey ground panel midway."
+            ],
+            [
+              6.5,
+              "The packet reaches the server, which flashes blue."
+            ]
+          ],
+          "type": [
+            [
+              1,
+              "YOUR LAPTOP"
+            ],
+            [
+              5,
+              "6,000 KM AWAY"
+            ]
+          ]
+        },
+        {
+          "id": "next-token-title",
+          "title": "Next Token Title",
+          "perspective": "typography-led title card",
+          "domain": "How LLMs Actually Work",
+          "brief": "Big bold dark type sits on the white grid, with each word in its own pale-blue rounded token tile. The final empty tile cycles through faint candidate words, then locks to one in cobalt as a small probability bar appears beneath it.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "Tiles slide in one by one: THE CAT SAT ON."
+            ],
+            [
+              2,
+              "An empty tile appears with faint grey candidates flickering in it."
+            ],
+            [
+              3.5,
+              "It settles on THE in cobalt."
+            ],
+            [
+              4.5,
+              "A thin probability bar fills under the chosen tile."
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "THE CAT SAT ON"
+            ],
+            [
+              3.5,
+              "THE"
+            ]
+          ]
+        },
+        {
+          "id": "cache-latency-ladder",
+          "title": "Cache Latency Ladder",
+          "perspective": "chart or data graphic",
+          "domain": "Every Type of Cache Explained",
+          "brief": "A horizontal bar chart grows from the left with rows for L1, L2, L3, RAM and SSD. The bars run from near-white for fast to deep cobalt for slow, which tests a gradient of meaning inside the single hue. Tiny grey nanosecond values label each bar.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Row labels and axis appear on the grid."
+            ],
+            [
+              1.5,
+              "The L1, L2 and L3 bars grow short and pale."
+            ],
+            [
+              3.5,
+              "The RAM bar stretches far in mid blue."
+            ],
+            [
+              5,
+              "The SSD bar shoots off-frame in deep cobalt."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "HOW FAR AWAY?"
+            ],
+            [
+              2,
+              "1 NS"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "flat",
+        "medium": "Clean vector-style technical illustration rendered as soft, untextured 3D. Simple white-and-blue primitive objects stand on a gridded white ground and are annotated like an architecture diagram.",
+        "palette": {
+          "paper": "#F6F7F9",
+          "inks": [
+            {
+              "color": "#2F5BD6",
+              "role": "Primary cobalt. Used for side faces, pedestal rims, connector pipes, icons and leader dots."
+            },
+            {
+              "color": "#1E3FA8",
+              "role": "Deep blue. Used for the darkest side faces, slots and vents, and the shadowed side of rims."
+            },
+            {
+              "color": "#8FA8EC",
+              "role": "Mid blue. Used for lit side faces and translucent glass bodies."
+            },
+            {
+              "color": "#DCE4F8",
+              "role": "Pale blue tint. Used for cast shadows, glass fill and screen backgrounds."
+            },
+            {
+              "color": "#E3E6EB",
+              "role": "Grid lines and the large soft grey ground panels."
+            },
+            {
+              "color": "#1F2328",
+              "role": "Bold heading type."
+            },
+            {
+              "color": "#9AA0A8",
+              "role": "Small body text lines and dotted leader lines."
+            }
+          ],
+          "limit": 7
+        },
+        "texture": "None. Surfaces are perfectly clean digital fills with gentle smooth gradients on the larger faces, with no grain or noise.",
+        "shading": "Three-tone face shading from a high soft key light at upper left. Top faces are near-white, one side is a light-to-mid blue gradient and the other side is saturated cobalt. Edges carry a faint lighter bevel highlight.",
+        "shadows": "Long, diffuse cast shadows in pale blue-grey (#DCE4F8 to #C9D3EE) fall to the lower right. They are soft-edged and low-contrast, and never black. Large pale grey rectangles lie on the ground like ambient shadow planes.",
+        "line": "No black outlines. Forms are defined by the contrast of their blue faces. Thin crisp blue lines appear only on panel seams and details. Annotations use thin grey dotted vertical leader lines that end in a small solid blue dot.",
+        "camera": {
+          "projection": "isometric",
+          "note": "The default is a high, true isometric diorama with the whole system in frame and generous margins. The style must hold in perspective and flat views too, so the identity is carried by the material, palette and annotation, not by the projection."
+        },
+        "composition": "Medium density on a large field of white. Objects sit on round pedestals spaced across a faint square grid and are linked by straight blue pipes with square joint nodes. Callout labels float in the margins. At least a third of the frame stays empty grid.",
+        "type": "A bold, dark, compact grotesque (Inter Bold or Söhne Halbfett style) sets short headings. Under each heading sit three to four lines of tiny light-grey body text, left-aligned and anchored to an object by a dotted leader. The type sits flat on the picture plane, never on surfaces.",
+        "signatures": [
+          "Strictly two-hue: every object is white on top with blue sides and rims, and no other hue appears anywhere.",
+          "A faint light-grey square grid covers the whole ground, overlaid with large soft grey rectangles.",
+          "Callouts use a bold dark heading above tiny grey text lines, tied to an object by a grey dotted leader ending in a blue dot.",
+          "Soft, long, pale-blue cast shadows fall to the lower right, with no black anywhere.",
+          "Objects stand on round white discs with thick cobalt rims and are joined by straight blue pipes with small square nodes."
+        ],
+        "avoid": [
+          "Any accent hue such as red, green, orange or purple, including for errors or alerts.",
+          "Black or dark outlines, cel ink lines or hand-drawn wobble.",
+          "Dark or black backgrounds, neon glows or bloom.",
+          "Paper texture, grain, halftone or noise.",
+          "Photoreal materials, reflections, chrome or detailed wear.",
+          "Hard-edged black drop shadows.",
+          "Busy illustrative scenery, characters with realistic proportions, or painterly gradients."
+        ]
+      },
+      "sketch": {
+        "style": "const P = {\n  bg: '#F6F7F9', bg2: '#FFFFFF', ink: '#1F2328', ind: '#FFFFFF',\n  muted: '#9AA0A8', dim: '#E3E6EB', shadow: '#DCE4F8', deep: '#1E3FA8',\n  accent: '#2F5BD6', warn: '#1E3FA8',\n  side: '#2F5BD6',   // primary cobalt: side faces, rims, pipes, icons, leader dots\n  dark: '#1E3FA8',   // deep blue: darkest faces, slots, vents, shadowed rims\n  lit: '#8FA8EC',    // mid blue: lit faces, glass bodies\n  tint: '#DCE4F8',   // pale blue: cast shadows, glass fill, screens\n  grid: '#E3E6EB',   // grid lines, ground panels\n  head: '#1F2328',   // bold heading type\n  text: '#9AA0A8',   // body text lines, dotted leaders\n  shade2: '#C9D3EE', face: '#EEF2FC', top: '#FFFFFF'\n};\n\nconst LOOK = {\n  shadow: true, r: 10, line: null,\n  font: \"'Archivo Variable', 'DM Sans Variable', sans-serif\", weight: 750,\n  mono: \"'DM Mono', 'JetBrains Mono', monospace\"\n};\n\nfunction background(c, s) {\n  c.fillStyle = P.bg; c.fillRect(0, 0, W, H);\n  // large soft ground panels, drifting slowly\n  const planes = [[-60, 120, 620, 260], [980, 40, 700, 220], [300, 600, 760, 240], [1180, 560, 520, 380]];\n  c.save();\n  c.fillStyle = P.grid;\n  planes.forEach((q, i) => {\n    c.globalAlpha = 0.38 + 0.08 * Math.sin(s * 0.3 + i);\n    c.fillRect(q[0] + Math.sin(s * 0.12 + i * 1.7) * 14, q[1] + Math.cos(s * 0.1 + i) * 8, q[2], q[3]);\n  });\n  c.restore();\n  // faint square grid\n  c.save();\n  c.strokeStyle = P.grid; c.lineWidth = 1; c.globalAlpha = 0.9;\n  c.beginPath();\n  for (let x = 0; x <= W; x += 40) { c.moveTo(x + 0.5, 0); c.lineTo(x + 0.5, H); }\n  for (let y = 0; y <= H; y += 40) { c.moveTo(0, y + 0.5); c.lineTo(W, y + 0.5); }\n  c.stroke();\n  c.globalAlpha = 0.5; c.lineWidth = 1.5; c.beginPath();\n  for (let x = 0; x <= W; x += 200) { c.moveTo(x, 0); c.lineTo(x, H); }\n  for (let y = 0; y <= H; y += 200) { c.moveTo(0, y); c.lineTo(W, y); }\n  c.stroke();\n  c.restore();\n}\n\n// mix(a, b, t): blend two hex colours, returns rgb()\nfunction mix(a, b, t) {\n  const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16), k = clamp(t);\n  const ch = (n, sh) => (n >> sh) & 255;\n  const m = sh => Math.round(lerp(ch(A, sh), ch(B, sh), k));\n  return 'rgb(' + m(16) + ',' + m(8) + ',' + m(0) + ')';\n}\n\n// ramp(t): single-hue scale, 0 near-white (fast) → 1 deep cobalt (slow)\nfunction ramp(t) {\n  const st = [P.face, P.tint, P.lit, P.side, P.dark];\n  const x = clamp(t) * (st.length - 1), i = Math.min(st.length - 2, Math.floor(x));\n  return mix(st[i], st[i + 1], x - i);\n}\n\n// isoP(x, y, sc, u, v, z): screen point of iso coords (u right-down, v left-down, z up) around ground centre x, y\nfunction isoP(x, y, sc, u, v, z) {\n  return [x + (u - v) * 0.866 * sc, y + (u + v) * 0.5 * sc - z * sc];\n}\n\nfunction _hull(pts) {\n  pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);\n  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);\n  const lo = [], up = [];\n  for (const p of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }\n  for (let i = pts.length - 1; i >= 0; i--) { const p = pts[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }\n  up.pop(); lo.pop(); return lo.concat(up);\n}\n\n// castShadow(c, pts, dx, dy, a): soft pale-blue shadow swept from a footprint to the lower right\nfunction castShadow(c, pts, dx, dy, a = 1) {\n  const h = _hull(pts.concat(pts.map(p => [p[0] + dx, p[1] + dy])));\n  if (h.length < 3) return;\n  c.save();\n  c.filter = 'blur(9px)'; c.globalAlpha *= 0.75 * a; c.fillStyle = P.shade2;\n  c.beginPath(); h.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill();\n  c.restore();\n}\n\nfunction _poly(c, pts, fill) {\n  c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath();\n  c.fillStyle = fill; c.fill();\n}\n\n// isoBox(c, x, y, w, dp, h, sc = 1, {a, shadow, slots, leds:[0..1], top, left, right}): iso block on ground centre x, y; returns its point fn (u, v, z)\nfunction isoBox(c, x, y, w, dp, h, sc = 1, o = {}) {\n  const Pt = (u, v, z) => isoP(x, y, sc, u, v, z), hw = w / 2, hd = dp / 2;\n  c.save(); c.globalAlpha *= (o.a ?? 1);\n  if (o.shadow !== false) castShadow(c, [Pt(-hw, -hd, 0), Pt(hw, -hd, 0), Pt(hw, hd, 0), Pt(-hw, hd, 0)], h * sc * 0.95, h * sc * 0.5);\n  const L = [Pt(-hw, hd, 0), Pt(hw, hd, 0), Pt(hw, hd, h), Pt(-hw, hd, h)];\n  let g = c.createLinearGradient(0, L[3][1], 0, L[0][1]);\n  g.addColorStop(0, o.left || P.face); g.addColorStop(1, o.left || mix(P.face, P.lit, 0.55));\n  _poly(c, L, g);\n  const R = [Pt(hw, hd, 0), Pt(hw, -hd, 0), Pt(hw, -hd, h), Pt(hw, hd, h)];\n  g = c.createLinearGradient(0, R[2][1], 0, R[0][1]);\n  g.addColorStop(0, o.right || P.side); g.addColorStop(1, o.right || P.dark);\n  _poly(c, R, g);\n  const T = [Pt(-hw, -hd, h), Pt(hw, -hd, h), Pt(hw, hd, h), Pt(-hw, hd, h)];\n  _poly(c, T, o.top || P.top);\n  // bevel highlights and seam\n  c.strokeStyle = '#FFFFFF'; c.lineWidth = 1.5 * sc; c.globalAlpha *= 0.9;\n  c.beginPath(); c.moveTo(T[3][0], T[3][1]); c.lineTo(T[2][0], T[2][1]); c.lineTo(T[1][0], T[1][1]); c.stroke();\n  c.strokeStyle = P.lit; c.lineWidth = 1 * sc;\n  c.beginPath(); c.moveTo(L[1][0], L[1][1]); c.lineTo(L[2][0], L[2][1]); c.stroke();\n  c.globalAlpha /= 0.9;\n  const n = o.slots || 0;\n  for (let i = 0; i < n; i++) {\n    const zc = h * (i + 0.5) / n, th = Math.max(3, h / n * 0.32);\n    _poly(c, [Pt(-hw * 0.82, hd, zc - th / 2), Pt(hw * 0.45, hd, zc - th / 2), Pt(hw * 0.45, hd, zc + th / 2), Pt(-hw * 0.82, hd, zc + th / 2)], P.dark);\n    const v = o.leds ? clamp(o.leds[i] ?? 0) : 0, q = Pt(hw * 0.7, hd, zc);\n    c.beginPath(); c.arc(q[0], q[1], 3.2 * sc, 0, Math.PI * 2); c.fillStyle = mix(P.side, P.lit, v); c.fill();\n    if (v > 0.05) { c.save(); c.globalAlpha *= v * 0.6; c.strokeStyle = P.tint; c.lineWidth = 2 * sc; c.beginPath(); c.arc(q[0], q[1], 6 * sc, 0, Math.PI * 2); c.stroke(); c.restore(); }\n  }\n  c.restore();\n  return Pt;\n}\n\n// server(c, x, y, sc = 1, {units = 4, w = 110, a, leds:(i)=>0..1}): stacked rack units on ground centre x, y\nfunction server(c, x, y, sc = 1, o = {}) {\n  const n = o.units || 4, w = o.w || 110, uh = 34, gap = 4, H0 = n * (uh + gap);\n  const hw = w / 2;\n  c.save(); c.globalAlpha *= (o.a ?? 1);\n  castShadow(c, [isoP(x, y, sc, -hw, -hw, 0), isoP(x, y, sc, hw, -hw, 0), isoP(x, y, sc, hw, hw, 0), isoP(x, y, sc, -hw, hw, 0)], H0 * sc * 0.95, H0 * sc * 0.5);\n  for (let i = 0; i < n; i++) {\n    isoBox(c, x, y - i * (uh + gap) * sc, w, w, uh, sc, { shadow: false, slots: 1, leds: [o.leds ? o.leds(i) : 0.3] });\n  }\n  c.restore();\n  return y - H0 * sc;\n}\n\nfunction _cylSide(c, x, y, rx, ry, h, fill) {\n  c.beginPath();\n  c.moveTo(x - rx, y - h); c.lineTo(x - rx, y);\n  c.ellipse(x, y, rx, ry, 0, Math.PI, 0, true);\n  c.lineTo(x + rx, y - h);\n  c.ellipse(x, y - h, rx, ry, 0, 0, Math.PI, false);\n  c.closePath(); c.fillStyle = fill; c.fill();\n}\n\nfunction _elPts(x, y, rx, ry) {\n  const a = []; for (let i = 0; i < 12; i++) { const t = i / 12 * Math.PI * 2; a.push([x + Math.cos(t) * rx, y + Math.sin(t) * ry]); } return a;\n}\n\n// pedestal(c, x, y, r = 90, sc = 1, {a}): round white disc with thick cobalt rim on ground centre x, y; returns the top y\nfunction pedestal(c, x, y, r = 90, sc = 1, o = {}) {\n  const rx = r * sc, ry = rx * 0.5, t = r * 0.24 * sc;\n  c.save(); c.globalAlpha *= (o.a ?? 1);\n  castShadow(c, _elPts(x, y, rx, ry), t * 2.2, t * 1.1);\n  let g = c.createLinearGradient(x - rx, 0, x + rx, 0);\n  g.addColorStop(0, P.side); g.addColorStop(0.6, P.side); g.addColorStop(1, P.dark);\n  _cylSide(c, x, y, rx, ry, t * 0.62, g);\n  g = c.createLinearGradient(x - rx, 0, x + rx, 0);\n  g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, P.tint);\n  _cylSide(c, x, y - t * 0.62, rx, ry, t * 0.38, g);\n  c.beginPath(); c.ellipse(x, y - t, rx, ry, 0, 0, Math.PI * 2); c.fillStyle = P.top; c.fill();\n  c.strokeStyle = P.face; c.lineWidth = 2 * sc;\n  c.beginPath(); c.ellipse(x, y - t, rx * 0.8, ry * 0.8, 0, 0, Math.PI * 2); c.stroke();\n  c.restore();\n  return y - t;\n}\n\n// cylinder(c, x, y, r = 60, h = 150, sc = 1, {a, bands = 3, glass}): database drum standing on x, y\nfunction cylinder(c, x, y, r = 60, h = 150, sc = 1, o = {}) {\n  const rx = r * sc, ry = rx * 0.5, hh = h * sc, nb = o.bands ?? 3;\n  c.save(); c.globalAlpha *= (o.a ?? 1);\n  castShadow(c, _elPts(x, y, rx, ry), hh * 0.9, hh * 0.45);\n  const g = c.createLinearGradient(x - rx, 0, x + rx, 0);\n  if (o.glass) { g.addColorStop(0, 'rgba(220,228,248,.75)'); g.addColorStop(1, 'rgba(143,168,236,.75)'); }\n  else { g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.55, P.face); g.addColorStop(1, P.lit); }\n  _cylSide(c, x, y, rx, ry, hh, g);\n  c.lineWidth = 7 * sc; c.lineCap = 'butt';\n  for (let i = 0; i < nb; i++) {\n    const yy = y - (nb > 1 ? i / (nb - 1) * (hh - 8 * sc) : 0) - 4 * sc;\n    const sg = c.createLinearGradient(x - rx, 0, x + rx, 0);\n    sg.addColorStop(0, P.side); sg.addColorStop(0.7, P.side); sg.addColorStop(1, P.dark);\n    c.strokeStyle = sg; c.beginPath(); c.ellipse(x, yy, rx, ry, 0, Math.PI, 0, true); c.stroke();\n  }\n  c.beginPath(); c.ellipse(x, y - hh, rx, ry, 0, 0, Math.PI * 2); c.fillStyle = o.glass ? P.tint : P.top; c.fill();\n  c.strokeStyle = P.side; c.lineWidth = 4 * sc; c.stroke();\n  c.strokeStyle = P.tint; c.lineWidth = 2 * sc;\n  c.beginPath(); c.ellipse(x, y - hh, rx * 0.62, ry * 0.62, 0, 0, Math.PI * 2); c.stroke();\n  c.restore();\n  return y - hh;\n}\n\n// pipe(c, x0, y0, x1, y1, p = 1, {sc = 1, lw = 6, pk: 0..1 or [..], a, nodes = true}): straight blue connector drawing on, square joint nodes, packets\nfunction pipe(c, x0, y0, x1, y1, p = 1, o = {}) {\n  const sc = o.sc ?? 1, lw = (o.lw ?? 6) * sc, k = clamp(p);\n  if (k <= 0) return;\n  const xe = lerp(x0, x1, k), ye = lerp(y0, y1, k);\n  c.save(); c.globalAlpha *= (o.a ?? 1); c.lineCap = 'butt';\n  c.strokeStyle = P.dark; c.lineWidth = lw; c.beginPath(); c.moveTo(x0, y0 + lw * 0.35); c.lineTo(xe, ye + lw * 0.35); c.stroke();\n  c.strokeStyle = P.side; c.lineWidth = lw * 0.8; c.beginPath(); c.moveTo(x0, y0); c.lineTo(xe, ye); c.stroke();\n  c.strokeStyle = P.lit; c.lineWidth = Math.max(1, lw * 0.18); c.beginPath(); c.moveTo(x0, y0 - lw * 0.2); c.lineTo(xe, ye - lw * 0.2); c.stroke();\n  if (o.nodes !== false) {\n    isoBox(c, x0, y0 + 5 * sc, 14, 14, 10, sc, { shadow: false, left: P.face, right: P.side });\n    const pe = eout(seg(k, 0.85, 1));\n    if (pe > 0) isoBox(c, x1, y1 + 5 * sc, 14 * pe, 14 * pe, 10 * pe, sc, { shadow: false, left: P.face, right: P.side });\n  }\n  const pk = o.pk == null ? [] : [].concat(o.pk);\n  pk.forEach(t => {\n    if (t < 0 || t > 1 || t > k) return;\n    const px = lerp(x0, x1, t), py = lerp(y0, y1, t);\n    c.fillStyle = P.tint; c.beginPath(); c.arc(px, py, 13 * sc, 0, Math.PI * 2); c.fill();\n    c.fillStyle = P.side; c.beginPath(); c.arc(px, py, 7 * sc, 0, Math.PI * 2); c.fill();\n    c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(px - 2 * sc, py - 2 * sc, 2 * sc, 0, Math.PI * 2); c.fill();\n  });\n  c.restore();\n}\n\n// callout(c, x, y, title, {p = 1, to:[tx, ty], lines = 3, w = 220, size = 28, seed = 1}): bold heading at top-left x, y, grey text lines, dotted leader ending in a blue dot\nfunction callout(c, x, y, title, o = {}) {\n  const p = clamp(o.p ?? 1); if (p <= 0) return;\n  const size = o.size || 28, n = o.lines ?? 3, w = o.w || 220, seed = o.seed || 1;\n  c.save();\n  c.globalAlpha *= eout(seg(p, 0, 0.5));\n  const dy = (1 - eout(seg(p, 0, 0.6))) * 14;\n  c.font = FD(size, 800); c.fillStyle = P.head; c.textAlign = 'left'; c.textBaseline = 'alphabetic';\n  c.fillText(title, x, y + size + dy);\n  c.fillStyle = P.text;\n  const ly0 = y + size + 16 + dy;\n  for (let i = 0; i < n; i++) {\n    const lw = w * (0.55 + 0.45 * hash(seed, i)) * eout(seg(p, 0.2 + i * 0.1, 0.6 + i * 0.1));\n    if (lw > 1) { rr(c, x, ly0 + i * 13, lw, 5, 2.5); c.fill(); }\n  }\n  if (o.to) {\n    const tx = o.to[0], ty = o.to[1];\n    const sy = ty > y ? ly0 + n * 13 + 6 : y - 8;\n    const lp = eio(seg(p, 0.3, 1));\n    c.strokeStyle = P.text; c.lineWidth = 1.6; c.setLineDash([2, 5]);\n    c.beginPath(); c.moveTo(tx, sy); c.lineTo(tx, lerp(sy, ty, lp)); c.stroke(); c.setLineDash([]);\n    if (lp >= 1) { c.fillStyle = P.side; c.beginPath(); c.arc(tx, ty, 5.5, 0, Math.PI * 2); c.fill(); }\n  }\n  c.restore();\n}\n\n// laptop(c, x, y, sc = 1, {a, glow = 0}): small iso laptop on ground centre x, y\nfunction laptop(c, x, y, sc = 1, o = {}) {\n  const w = 96, d = 66, hw = w / 2, hd = d / 2, Pt = (u, v, z) => isoP(x, y, sc, u, v, z);\n  c.save(); c.globalAlpha *= (o.a ?? 1);\n  castShadow(c, [Pt(-hw, -hd, 0), Pt(hw, -hd, 0), Pt(hw, hd, 0), Pt(-hw, hd, 0)], 60 * sc, 30 * sc);\n  _poly(c, [Pt(-hw, -hd, 6), Pt(hw, -hd, 6), Pt(hw, -hd - 10, 66), Pt(-hw, -hd - 10, 66)], P.side);\n  _poly(c, [Pt(-hw + 7, -hd - 1, 13), Pt(hw - 7, -hd - 1, 13), Pt(hw - 7, -hd - 9, 60), Pt(-hw + 7, -hd - 9, 60)], mix(P.tint, P.lit, o.glow || 0));\n  isoBox(c, x, y, w, d, 6, sc, { shadow: false });\n  _poly(c, [Pt(-hw + 10, -hd + 8, 6.2), Pt(hw - 10, -hd + 8, 6.2), Pt(hw - 10, hd - 22, 6.2), Pt(-hw + 10, hd - 22, 6.2)], P.tint);\n  c.restore();\n}\n\n// token(c, x, y, w, h, text, {sc = 1, a = 1, size, col = P.head, fill = P.tint, stroke = P.lit, dash}): rounded word tile centred on x, y\nfunction token(c, x, y, w, h, text, o = {}) {\n  const sc = o.sc ?? 1; if (sc <= 0.001) return;\n  c.save(); c.globalAlpha *= (o.a ?? 1);\n  c.translate(x, y); c.scale(sc, sc);\n  c.save();\n  c.shadowColor = P.shade2; c.shadowBlur = 18; c.shadowOffsetX = 6; c.shadowOffsetY = 8;\n  rr(c, -w / 2, -h / 2, w, h, 14); c.fillStyle = o.fill || P.tint; c.fill();\n  c.restore();\n  rr(c, -w / 2, -h / 2, w, h, 14);\n  c.strokeStyle = o.stroke || P.lit; c.lineWidth = 2;\n  if (o.dash) c.setLineDash([8, 7]);\n  c.stroke(); c.setLineDash([]);\n  if (text) {\n    c.font = FD(o.size || h * 0.5, 800); c.fillStyle = o.col || P.head;\n    c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText(text, 0, h * 0.03);\n  }\n  c.restore();\n}\n\n// rackFace(c, x, y, w, h, {rows = 10, led:(i)=>0..1, shade = 0, a}): flat front of a rack centred on x, y (for eye-level and plan views)\nfunction rackFace(c, x, y, w, h, o = {}) {\n  const n = o.rows || 10, x0 = x - w / 2, y0 = y - h / 2;\n  c.save(); c.globalAlpha *= (o.a ?? 1);\n  const g = c.createLinearGradient(0, y0, 0, y0 + h);\n  g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, P.face);\n  c.fillStyle = g; c.fillRect(x0, y0, w, h);\n  const rh = h / n;\n  for (let i = 0; i < n; i++) {\n    const yy = y0 + i * rh;\n    c.fillStyle = P.dark; c.fillRect(x0 + w * 0.08, yy + rh * 0.34, w * 0.6, Math.max(1, rh * 0.3));\n    const v = o.led ? clamp(o.led(i)) : 0.2, r = Math.max(1.2, Math.min(w, rh) * 0.09);\n    if (v > 0.05) { c.globalAlpha *= v * 0.5; c.fillStyle = P.tint; c.beginPath(); c.arc(x0 + w * 0.82, yy + rh * 0.5, r * 2.2, 0, Math.PI * 2); c.fill(); c.globalAlpha /= v * 0.5; }\n    c.fillStyle = mix(P.side, P.lit, v); c.beginPath(); c.arc(x0 + w * 0.82, yy + rh * 0.5, r, 0, Math.PI * 2); c.fill();\n    c.strokeStyle = P.tint; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, yy); c.lineTo(x0 + w, yy); c.stroke();\n  }\n  if (o.shade) { c.globalAlpha *= clamp(o.shade); c.fillStyle = P.dark; c.fillRect(x0, y0, w, h); }\n  c.restore();\n}",
+        "scenes": {
+          "down-the-server-aisle": "function draw(c, s, d) {\n  const f = 700, ey = 120, N = 55, TGT = 16;\n  const cz = 900 * eio(seg(s, 2, 7)) + Math.sin(s * 0.9) * 4;\n  const pr = (X, Y, Z) => { const k = f / Math.max(Z - cz, 20); return [800 + X * k, 450 + (ey - Y) * k]; };\n  const quad = (pts, fill) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fillStyle = fill; c.fill(); };\n\n  // the world changes: an aisle in dim blue light\n  c.save();\n  let g = c.createLinearGradient(0, 0, 0, 450);\n  g.addColorStop(0, mix(P.tint, P.lit, 0.35)); g.addColorStop(1, P.bg);\n  c.fillStyle = g; c.fillRect(0, 0, W, 450);\n  g = c.createLinearGradient(0, 450, 0, H);\n  g.addColorStop(0, P.bg); g.addColorStop(1, mix(P.tint, P.dim, 0.4));\n  c.fillStyle = g; c.fillRect(0, 450, W, 450);\n  const rg = c.createRadialGradient(800, 450, 0, 800, 450, 260);\n  rg.addColorStop(0, 'rgba(255,255,255,0.9)'); rg.addColorStop(1, 'rgba(255,255,255,0)');\n  c.fillStyle = rg; c.fillRect(540, 190, 520, 520);\n\n  // floor grid in perspective\n  c.strokeStyle = P.shade2; c.lineWidth = 1.2; c.globalAlpha = 0.7;\n  c.beginPath();\n  for (let X = -240; X <= 240; X += 80) { const a = pr(X, 0, cz + 22), b = pr(X, 0, 5200); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); }\n  for (let Z = Math.ceil((cz + 30) / 80) * 80; Z < 5000; Z += 80) { const a = pr(-260, 0, Z), b = pr(260, 0, Z); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); }\n  c.stroke();\n  // ceiling light strips\n  for (let Z = Math.ceil((cz + 60) / 240) * 240; Z < 4800; Z += 240) {\n    c.globalAlpha = clamp(1 - (Z - cz) / 4200) * 0.9;\n    quad([pr(-50, 330, Z), pr(50, 330, Z), pr(50, 330, Z + 110), pr(-50, 330, Z + 110)], P.bg2);\n  }\n  // soft pale-blue shadow strips along rack bases\n  c.globalAlpha = 0.55;\n  quad([pr(-260, 0, cz + 22), pr(-190, 0, cz + 22), pr(-190, 0, 4800), pr(-260, 0, 4800)], P.shade2);\n  c.globalAlpha = 0.3;\n  quad([pr(260, 0, cz + 22), pr(215, 0, cz + 22), pr(215, 0, 4800), pr(260, 0, 4800)], P.shade2);\n  c.restore();\n\n  // LED state: idle flicker, then a wave rippling toward the vanishing point\n  const wf = (s - 4) * 10;\n  const led = (side, i, r) => {\n    if (side === 1 && i === TGT && s > 7) return 0.75 + 0.25 * Math.sin(s * 9 + r);\n    let v = hash(i * 7 + r + (side > 0 ? 300 : 0), Math.floor(s * 3)) > 0.72 ? 0.45 : 0.12;\n    if (s >= 4) {\n      const q = i + r * 0.35 - wf;\n      v = Math.max(v, Math.exp(-q * q / 3));\n      if (q < -2) v = Math.max(v, hash(i * 13 + r, Math.floor(s * 7) + side) > 0.45 ? 0.85 : 0.3);\n    }\n    return v;\n  };\n\n  const ROWS = 6, HT = 230;\n  for (let i = N - 1; i >= 0; i--) {\n    const z0 = 100 + i * 80, z1 = z0 + 60;\n    if (z1 <= cz + 25) continue;\n    const zn = Math.max(z0, cz + 25), dep = z0 - cz;\n    c.save();\n    c.globalAlpha = clamp(1.12 - dep / 4300, 0.12, 1);\n    for (const side of [-1, 1]) {\n      const XA = side * 260, XB = side * 430;\n      // front face toward camera: cobalt\n      quad([pr(XA, 0, zn), pr(XB, 0, zn), pr(XB, HT, zn), pr(XA, HT, zn)], side < 0 ? P.side : mix(P.side, P.dark, 0.5));\n      // aisle face: lit\n      const face = [pr(XA, 0, zn), pr(XA, 0, z1), pr(XA, HT, z1), pr(XA, HT, zn)];\n      quad(face, side < 0 ? mix(P.face, P.lit, 0.45) : mix(P.bg2, P.face, 0.6));\n      // bevel highlight on the near top edge\n      const e0 = pr(XA, HT, zn), e1 = pr(XA, 0, zn);\n      c.strokeStyle = '#FFFFFF'; c.lineWidth = Math.max(1, 2 * f / Math.max(zn - cz, 20) * 0.5);\n      c.beginPath(); c.moveTo(e0[0], e0[1]); c.lineTo(e1[0], e1[1]); c.stroke();\n      // slots and LEDs\n      const rows = dep > 2600 ? 3 : ROWS;\n      for (let r = 0; r < rows; r++) {\n        const yc = HT * (r + 0.5) / rows, th = rows === 3 ? 12 : 8;\n        const za = Math.max(z0 + 6, zn), zb = z0 + 38;\n        if (zb > za) quad([pr(XA, yc - th, za), pr(XA, yc - th, zb), pr(XA, yc + th, zb), pr(XA, yc + th, za)], P.dark);\n        const lz = z0 + 50;\n        if (lz > cz + 25) {\n          const v = led(side, i * 2, r * (ROWS / rows)), k = f / (lz - cz), p = pr(XA, yc, lz);\n          const rad = Math.max(0.9, 5 * k);\n          if (v > 0.4) { c.save(); c.globalAlpha *= (v - 0.3) * 0.6; c.fillStyle = P.tint; c.beginPath(); c.arc(p[0], p[1], rad * 2.4, 0, Math.PI * 2); c.fill(); c.restore(); }\n          c.fillStyle = mix(P.side, P.lit, v); c.beginPath(); c.arc(p[0], p[1], rad, 0, Math.PI * 2); c.fill();\n        }\n      }\n      // the chosen rack\n      if (side === 1 && i === TGT && s > 7) {\n        c.save();\n        c.globalAlpha = eout(seg(s, 7, 7.4));\n        c.strokeStyle = P.side; c.lineWidth = 4;\n        c.beginPath(); face.forEach((p, k) => k ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.stroke();\n        c.restore();\n      }\n    }\n    c.restore();\n  }\n\n  const tp = pr(260, HT, 100 + TGT * 80 + 30);\n  burst(c, tp[0], tp[1] + 60, s, 7.1, { col: P.side, n: 10, r: 60 });\n\n  // type\n  kin(c, 'MILLIONS OF SERVERS', 800, 140, s, 1, { size: 80, col: P.head, hl: [0], hlCol: P.side, out: 6.5 });\n  callout(c, tp[0] - 60, 104, 'RACK 4,812', { p: eout(seg(s, 7, 7.85)), to: [tp[0], tp[1] + 4], lines: 3, w: 240, size: 46, seed: 4812 });\n}",
+          "shards-split-apart": "function draw(c, s, d) {\n  const HUB = [800, 470];\n  const SH = [[360, 640], [800, 720], [1240, 640]];\n  const TARGET = [1, 0, 2];\n  const ROFF = [[-125, -65], [125, -65]];\n  const BH = 64, BR = 72;\n\n  c.save();\n  camera(c, s, [[0, 800, 470, 1.05], [2, 800, 470, 1.05], [3.5, 800, 540, 0.86], [7, 800, 548, 0.88]]);\n\n  // hub-to-shard pipes, drawn on the ground first\n  for (let j = 0; j < 3; j++) {\n    pipe(c, HUB[0], HUB[1], SH[j][0], SH[j][1], eio(seg(s, 2 + j * 0.1, 2.8 + j * 0.1)), { lw: 7 });\n  }\n  // shard-to-replica pipes, with data packets from 6 s\n  for (let j = 0; j < 3; j++) {\n    for (let k = 0; k < 2; k++) {\n      const rx = SH[j][0] + ROFF[k][0], ry = SH[j][1] + ROFF[k][1];\n      const pk = [];\n      if (s >= 6) for (let m = 0; m < 3; m++) pk.push((((s - 6) * 0.75 + m / 3 + k * 0.17) % 1));\n      pipe(c, SH[j][0], SH[j][1], rx, ry, eout(seg(s, 4.5 + j * 0.08, 5.0 + j * 0.08)), { lw: 5, pk });\n    }\n  }\n\n  // the three bands: where each one is now\n  const gap = 22 * eout(seg(s, 2, 2.4));\n  const jit = s > 2 && s < 2.4 ? shake(s, 2, 4, 0.35) : 0;\n  const hubTop = HUB[1] - 120 * 0.24;\n  const bands = [];\n  for (let i = 0; i < 3; i++) {\n    const j = TARGET[i];\n    const t0 = 2.45 + i * 0.12, t1 = 3.35 + i * 0.12;\n    const p = eio(seg(s, t0, t1));\n    const sx = HUB[0] + jit, sy = hubTop - i * (BH + gap);\n    const tx = SH[j][0], ty = SH[j][1] - 95 * 0.24;\n    const q = p <= 0 ? [sx, sy] : qpt(sx, sy, tx, ty, 90 + i * 30, p);\n    const sq = s >= t1 ? land(s, t1, 0.25) : 0;\n    bands.push({ i, j, x: q[0], y: q[1], landed: s >= t1, sq, p });\n  }\n  const drawBand = b => {\n    cylinder(c, b.x, b.y, BR * (1 + b.sq * 0.4), BH * (1 - b.sq), 1, { bands: 2 });\n  };\n\n  // painter's order: back to front\n  const items = [];\n  items.push({ y: HUB[1], f: () => {\n    pedestal(c, HUB[0], HUB[1], 120, 1);\n    const rp = pop(s, 3.6);\n    if (rp > 0.01) {\n      const top = hubTop + Math.sin(s * 2) * 2;\n      isoBox(c, HUB[0], top, 70 * rp, 70 * rp, 34 * rp, 1, { slots: 1, leds: [0.5 + 0.5 * Math.sin(s * 5)] });\n    }\n  } });\n  for (let j = 0; j < 3; j++) {\n    const ps = pop(s, 2.1 + j * 0.1);\n    items.push({ y: SH[j][1], f: () => {\n      if (ps > 0.01) pedestal(c, SH[j][0], SH[j][1], 95, ps);\n      bands.filter(b => b.j === j && b.landed).forEach(drawBand);\n    } });\n    for (let k = 0; k < 2; k++) {\n      const rx = SH[j][0] + ROFF[k][0], ry = SH[j][1] + ROFF[k][1];\n      const t = 4.5 + j * 0.1 + k * 0.08, rp = pop(s, t);\n      items.push({ y: ry, f: () => {\n        if (rp <= 0.01) return;\n        const top = pedestal(c, rx, ry, 50, rp);\n        const g = eout(seg(s, t + 0.1, t + 0.55)), bob = Math.sin(s * 2.4 + j + k) * 1.5;\n        if (g > 0.01) cylinder(c, rx, top + bob, 34 * rp, 82 * g, 1, { glass: true, bands: 2 });\n        if (s > 6) {\n          const pl = (s * 1.6 + j + k * 0.5) % 1;\n          c.save(); c.globalAlpha *= (1 - pl) * 0.6 * seg(s, 6, 6.4);\n          c.strokeStyle = P.lit; c.lineWidth = 2;\n          c.beginPath(); c.ellipse(rx, top - 82 + bob, 34 + pl * 24, (34 + pl * 24) * 0.5, 0, 0, Math.PI * 2); c.stroke();\n          c.restore();\n        }\n      } });\n    }\n  }\n  items.sort((a, b) => a.y - b.y).forEach(it => it.f());\n\n  // bands on the hub or in flight, bottom first\n  bands.filter(b => !b.landed).sort((a, b) => a.i - b.i).forEach(b => {\n    if (b.p > 0 && b.p < 1) {\n      c.save(); c.globalAlpha *= 0.5 * Math.sin(b.p * Math.PI);\n      c.strokeStyle = P.lit; c.lineWidth = 3; c.setLineDash([3, 7]);\n      c.beginPath(); c.moveTo(b.x, b.y - BH / 2); c.lineTo(b.x - (SH[b.j][0] - HUB[0]) * 0.12, b.y - BH / 2 + 30); c.stroke();\n      c.restore();\n    }\n    drawBand(b);\n  });\n\n  // callouts, flat on the picture plane\n  c.save(); c.globalAlpha *= fade(s, 1.8, 0.4);\n  callout(c, 900, 250, 'Database', { p: seg(s, 0.6, 1.6), to: [905, 455], w: 200, seed: 3 });\n  c.restore();\n  callout(c, 200, 320, 'Shard 1', { p: seg(s, 3.7, 4.6), to: [290, 622], w: 170, size: 26, seed: 5 });\n  callout(c, 1290, 320, 'Shard 3', { p: seg(s, 3.85, 4.75), to: [1300, 622], w: 170, size: 26, seed: 7 });\n  callout(c, 980, 770, 'Shard 2', { p: seg(s, 4.0, 4.9), to: [860, 700], w: 160, size: 26, seed: 9 });\n  c.restore();\n\n  // headline type\n  kin(c, 'ONE DATABASE', 800, 110, s, 0.5, { size: 80, col: P.head, hl: [0], hlCol: P.tint, out: 2.0 });\n  kin(c, 'SHARDS', 800, 110, s, 3.0, { size: 88, col: P.head });\n}",
+          "next-token-title": "function draw(c, s, d) {\n  const words = ['THE', 'CAT', 'SAT', 'ON'];\n  const ws = [190, 190, 190, 160], EW = 210, TH = 130, GAP = 26;\n  const total = ws.reduce((a, b) => a + b, 0) + EW + GAP * 4;\n  let x = 800 - total / 2;\n  const xs = [];\n  for (let i = 0; i < 4; i++) { xs.push(x + ws[i] / 2); x += ws[i] + GAP; }\n  const ex = x + EW / 2, Y = 470;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [2, 820, 450, 1.03], [3.5, 860, 455, 1.07], [5, 870, 458, 1.09]]);\n\n  // soft ground strip under the sentence\n  c.save();\n  c.globalAlpha = 0.5 * eout(seg(s, 0, 0.6));\n  c.fillStyle = P.tint;\n  rr(c, 800 - total / 2 - 40, Y + 95, total + 80, 14, 7); c.fill();\n  c.restore();\n\n  // word tiles slide in one by one\n  for (let i = 0; i < 4; i++) {\n    const t0 = 0.15 + i * 0.35, p = eout(seg(s, t0, t0 + 0.5));\n    if (p <= 0) continue;\n    const sq = land(s, t0 + 0.5, 0.12);\n    const bob = Math.sin(s * 1.8 + i * 0.9) * 3;\n    c.save();\n    c.translate(xs[i] + (1 - p) * 320, Y + bob + TH / 2);\n    c.scale(1 + sq * 0.5, 1 - sq);\n    token(c, 0, -TH / 2, ws[i], TH, words[i], { a: p, size: 64, fill: P.bg2, stroke: P.tint, col: P.head });\n    c.restore();\n    if (p > 0.05 && p < 1) streaks(c, xs[i] + (1 - p) * 320 + ws[i] / 2 + 20, Y, -1, (1 - p) * 0.6, { len: 120, col: P.lit });\n  }\n\n  // empty tile with flickering candidates\n  const ep = pop(s, 2.0, 0.4);\n  const chosen = s >= 3.5;\n  const cp = pop(s, 3.5, 0.4);\n  const pulse = chosen ? 1 + Math.sin((s - 3.5) * 4) * 0.012 * seg(s, 3.9, 4.3) : 1;\n  if (ep > 0) {\n    const bob = Math.sin(s * 1.8 + 4 * 0.9) * 3;\n    if (!chosen) {\n      token(c, ex, Y + bob, EW, TH, '', { sc: ep, fill: P.bg2, stroke: P.lit, dash: true });\n      if (s > 2.2) {\n        const cands = ['A', 'MY', 'HIS', 'THE', 'ITS', 'TOP', 'HER', 'ONE'];\n        const k = Math.floor(s * 11);\n        const w = cands[Math.floor(hash(k, 7) * cands.length)];\n        const fl = 0.35 + 0.35 * hash(k, 3);\n        c.save();\n        c.globalAlpha = fl * eout(seg(s, 2.2, 2.5));\n        c.font = FD(60, 800); c.fillStyle = P.text; c.textAlign = 'center'; c.textBaseline = 'middle';\n        c.fillText(w, ex + (hash(k, 9) - 0.5) * 8, Y + bob + 4);\n        c.restore();\n      }\n    } else {\n      token(c, ex, Y + bob, EW, TH, 'THE', { sc: Math.max(0.6, cp) * pulse, fill: P.side, stroke: P.dark, col: P.ind, size: 66 });\n      burst(c, ex, Y, s, 3.5, { col: P.side, n: 12, r: 150 });\n    }\n  }\n\n  // probability bar fills under the chosen tile\n  if (s > 4.5) {\n    const bp = eout(seg(s, 4.5, 4.95));\n    const bw = EW - 20, by = Y + TH / 2 + 26;\n    c.save();\n    c.globalAlpha = eout(seg(s, 4.5, 4.65));\n    c.fillStyle = P.dim; rr(c, ex - bw / 2, by, bw, 10, 5); c.fill();\n    c.fillStyle = P.side; rr(c, ex - bw / 2, by, Math.max(10, bw * 0.72 * bp), 10, 5); c.fill();\n    c.font = FM(20, 500); c.fillStyle = P.text; c.textAlign = 'left'; c.textBaseline = 'top';\n    c.fillText('p = 0.' + String(count(s, 4.5, 4.95, 0, 72)).padStart(2, '0'), ex - bw / 2, by + 20);\n    c.restore();\n  }\n\n  // annotation callout tied to the slot\n  callout(c, ex - 40, Y - 290, 'Next token', { p: seg(s, 2.2, 3.1), to: [ex, Y - TH / 2 - 14], lines: 3, w: 200, size: 30, seed: 5 });\n\n  c.restore();\n}",
+          "two-distant-cities": "function draw(c, s, d) {\n  const A = [300, 642], B = [1300, 398];\n  const k = eio(seg(s, 2, 6.5));\n  const PX = lerp(A[0], B[0], k), PY = lerp(A[1], B[1], k);\n  const arrived = s >= 6.5;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [3.7, 800, 450, 1], [5.0, 860, 450, 1.28], [6.4, 1180, 380, 1.36], [7, 1200, 375, 1.4]]);\n\n  // midway grey ground panel\n  const pass = clamp(1 - Math.abs(k - 0.5) * 5);\n  isoBox(c, 800, 528, 300, 220, 5 + pass * 3, 1, { top: mix(P.grid, P.tint, pass * 0.8), left: P.face, right: P.lit, shadow: false });\n  c.save();\n  c.globalAlpha *= 0.55 + pass * 0.45;\n  c.strokeStyle = P.text; c.lineWidth = 1.2; c.setLineDash([2, 5]);\n  c.beginPath();\n  for (let i = -2; i <= 2; i++) {\n    const p0 = isoP(800, 520, 1, i * 50, -110, 0), p1 = isoP(800, 520, 1, i * 50, 110, 0);\n    c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]);\n  }\n  c.stroke(); c.setLineDash([]);\n  c.restore();\n\n  // dotted route waiting to be travelled\n  const rp = eio(seg(s, 0.6, 1.8));\n  if (rp > 0) {\n    c.save();\n    c.strokeStyle = P.text; c.lineWidth = 2; c.setLineDash([3, 9]); c.lineDashOffset = -s * 12;\n    c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(lerp(A[0], B[0], rp), lerp(A[1], B[1], rp)); c.stroke();\n    c.restore();\n  }\n\n  // laptop on its disc\n  const pl = pop(s, 0.1, 0.45);\n  if (pl > 0) {\n    c.save(); c.translate(220, 660); c.scale(pl, pl); c.translate(-220, -660);\n    const ty = pedestal(c, 220, 680, 92, 0.95);\n    const glow = 0.25 + 0.15 * Math.sin(s * 3) + 0.6 * clamp(1 - Math.abs(s - 2.1) * 2.5);\n    laptop(c, 220, ty + 4 + Math.sin(s * 1.6) * 1.5, 0.95, { glow });\n    c.restore();\n  }\n\n  // server on its disc\n  const ps = pop(s, 0.3, 0.45);\n  if (ps > 0) {\n    const hit = arrived ? land(s, 6.5, 0.25) * 18 : 0;\n    c.save(); c.translate(1390, 380); c.scale(ps, ps); c.translate(-1390, -380);\n    const ty = pedestal(c, 1390, 400, 104, 0.95);\n    const fl = arrived ? clamp(1 - (s - 6.5) * 1.6) : 0;\n    const topY = server(c, 1390, ty + 6 + hit, 0.82, {\n      units: 4,\n      leds: i => arrived ? 0.75 + 0.25 * Math.sin(s * 8 + i) : 0.2 + 0.3 * (0.5 + 0.5 * Math.sin(s * 3 - i * 0.9))\n    });\n    if (fl > 0) {\n      c.save(); c.globalAlpha *= fl * 0.45; c.fillStyle = P.lit;\n      c.beginPath(); c.ellipse(1390, (topY + ty) / 2, 120, 130, 0, 0, Math.PI * 2); c.fill();\n      c.restore();\n    }\n    c.restore();\n    if (arrived) {\n      const e = eout(seg(s, 6.5, 7));\n      c.save(); c.globalAlpha *= 1 - e;\n      ring(c, 1390, 300, 50 + 110 * e, 1, { col: P.side, lw: 7 });\n      c.restore();\n      burst(c, 1390, 300, s, 6.5, { col: P.side, n: 12, r: 110 });\n    }\n  }\n\n  // pipe drawing on behind the packet, packet riding it\n  if (s >= 2) {\n    // short trail\n    for (let i = 1; i <= 5; i++) {\n      const kt = eio(seg(s - i * 0.06, 2, 6.5));\n      if (kt <= 0 || arrived) continue;\n      c.save(); c.globalAlpha *= 0.35 * (1 - i / 6); c.fillStyle = P.lit;\n      c.beginPath(); c.arc(lerp(A[0], B[0], kt), lerp(A[1], B[1], kt), 9 - i, 0, Math.PI * 2); c.fill();\n      c.restore();\n    }\n    pipe(c, A[0], A[1], B[0], B[1], Math.max(k, 0.001), { lw: 7, pk: arrived ? [] : [k] });\n    if (!arrived) {\n      c.save(); c.globalAlpha *= 0.5 + 0.5 * Math.sin(s * 10);\n      c.strokeStyle = P.lit; c.lineWidth = 2;\n      c.beginPath(); c.arc(PX, PY, 18 + 3 * Math.sin(s * 10), 0, Math.PI * 2); c.stroke();\n      c.restore();\n    }\n  }\n\n  // callout: YOUR LAPTOP\n  callout(c, 120, 360, 'YOUR LAPTOP', { p: seg(s, 1, 2), to: [220, 560], w: 230, size: 40, seed: 3 });\n  // callout on the panel\n  callout(c, 700, 640, 'HALFWAY', { p: seg(s, 4.1, 4.9), to: [800, 560], w: 170, size: 26, lines: 2, seed: 7 });\n  c.restore();\n\n  // fixed headline\n  kin(c, '6,000 KM AWAY', 800, 110, s, 5.0, { size: 84, col: P.head, hl: [0], hlCol: P.side });\n  if (s >= 5.3) {\n    const lp = eout(seg(s, 5.3, 6));\n    c.save(); c.strokeStyle = P.text; c.lineWidth = 2; c.setLineDash([2, 6]);\n    c.beginPath(); c.moveTo(800 - 280 * lp, 168); c.lineTo(800 + 280 * lp, 168); c.stroke();\n    c.setLineDash([]); c.fillStyle = P.side;\n    c.beginPath(); c.arc(800 - 280 * lp, 168, 5, 0, Math.PI * 2); c.arc(800 + 280 * lp, 168, 5, 0, Math.PI * 2); c.fill();\n    c.restore();\n  }\n  if (arrived) flash(c, 0.25 * clamp(1 - (s - 6.5) * 3), P.tint);\n}",
+          "cache-latency-ladder": "// Scene 06: Cache Latency Ladder (final scene, hold the payoff)\n\nconst ROWS = [\n  { k: 'L1',  y: 285, len: 60,   t: 1.5, dur: 0.5, col: P.face, dk: P.tint, val: '1 NS',   vt: 2.0 },\n  { k: 'L2',  y: 385, len: 110,  t: 1.7, dur: 0.5, col: P.face, dk: P.tint, val: '4 NS',   vt: 2.3 },\n  { k: 'L3',  y: 485, len: 200,  t: 1.9, dur: 0.5, col: P.tint, dk: P.lit,  val: '40 NS',  vt: 2.6 },\n  { k: 'RAM', y: 585, len: 760,  t: 3.5, dur: 0.8, col: P.lit,  dk: P.side, val: '100 NS', vt: 4.3 },\n  { k: 'SSD', y: 700, len: 1700, t: 5.0, dur: 0.5, col: P.side, dk: P.dark, val: '',       vt: 5.6 }\n];\nconst BX = 300, BH = 54, BD = 14;\n\n// a flat chart bar with a white top face, a blue front gradient and a darker end cap\nfunction ladderBar(c, x, y, len, h, col, dk, a = 1) {\n  if (len < 1) return;\n  c.save(); c.globalAlpha *= a;\n  const y0 = y - h / 2;\n  castShadow(c, [[x, y0 + h], [x + len, y0 + h], [x + len, y0], [x, y0]], 34, 22, 0.8);\n  // top face\n  _poly(c, [[x, y0], [x + len, y0], [x + len + BD, y0 - BD], [x + BD, y0 - BD]], P.top);\n  // front face\n  const g = c.createLinearGradient(0, y0, 0, y0 + h);\n  g.addColorStop(0, col); g.addColorStop(1, mix(col, dk, 0.6));\n  c.fillStyle = g; c.fillRect(x, y0, len, h);\n  // end cap\n  _poly(c, [[x + len, y0], [x + len + BD, y0 - BD], [x + len + BD, y0 + h - BD], [x + len, y0 + h]], dk);\n  // bevel highlight\n  c.strokeStyle = '#FFFFFF'; c.lineWidth = 1.5; c.globalAlpha *= 0.9;\n  c.beginPath(); c.moveTo(x, y0 + 0.5); c.lineTo(x + len, y0 + 0.5); c.stroke();\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  // ---- the chart, filmed by the camera\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [4.9, 800, 450, 1], [5.4, 830, 470, 1.04], [7, 845, 472, 1.06]]);\n  const sh = shake(s, 5.3, 10, 0.35);\n  c.translate(sh, sh * 0.4);\n\n  // axis: vertical spine, then a dotted baseline with ticks\n  const ap = eio(seg(s, 0, 0.6));\n  c.strokeStyle = P.side; c.lineWidth = 4; c.lineCap = 'butt';\n  c.beginPath(); c.moveTo(BX - 8, 220); c.lineTo(BX - 8, lerp(220, 770, ap)); c.stroke();\n  const bp = eio(seg(s, 0.3, 1.1));\n  c.save();\n  c.strokeStyle = P.text; c.lineWidth = 1.6; c.setLineDash([2, 6]);\n  c.beginPath(); c.moveTo(BX - 8, 770); c.lineTo(lerp(BX - 8, 1560, bp), 770); c.stroke();\n  c.setLineDash([]);\n  for (let i = 0; i < 7; i++) {\n    const tx = BX + i * 200, tp = seg(bp, i / 7, i / 7 + 0.15);\n    if (tp <= 0) continue;\n    c.globalAlpha = tp; c.fillStyle = P.side;\n    c.beginPath(); c.arc(tx, 770, 5, 0, Math.PI * 2); c.fill();\n  }\n  c.restore();\n\n  // row labels with tiny grey body lines\n  ROWS.forEach((r, i) => {\n    const p = pop(s, 0.1 + i * 0.09);\n    if (p <= 0) return;\n    c.save();\n    c.translate(130, r.y); c.scale(p, p);\n    c.font = FD(44, 800); c.fillStyle = P.head; c.textAlign = 'left'; c.textBaseline = 'alphabetic';\n    c.fillText(r.k, 0, 6);\n    c.fillStyle = P.text;\n    for (let j = 0; j < 2; j++) { rr(c, 0, 18 + j * 11, 70 + 40 * hash(i, j), 4, 2); c.fill(); }\n    c.restore();\n    // small leader dot on the spine\n    dot(c, BX - 8, r.y, 6 * p, { fill: P.side, shadow: false });\n  });\n\n  // bars\n  ROWS.forEach((r, i) => {\n    const p = seg(s, r.t, r.t + r.dur);\n    let k;\n    if (i < 3) k = bout(p);\n    else if (i === 3) k = eout(p);\n    else k = expo(p);\n    const bob = Math.sin(s * 1.6 + i) * 1.5;\n    ladderBar(c, BX, r.y + bob, r.len * k, BH, r.col, r.dk);\n    if (i === 4 && p > 0 && p < 1) streaks(c, BX + r.len * k - 40, r.y, 1, 1 - p, { len: 220, col: P.lit });\n    if (i === 3 && p > 0 && p < 1) streaks(c, BX + r.len * k - 30, r.y, 1, (1 - p) * 0.7, { len: 140, col: P.lit });\n  });\n  burst(c, 1560, 700, s, 5.35, { col: P.side, n: 10, r: 60 });\n\n  // value tags at the bar ends\n  ROWS.forEach((r, i) => {\n    if (!r.val) return;\n    const ex = BX + r.len + BD + 70;\n    pill(c, r.val, ex, r.y - 4, pop(s, r.vt), {\n      fill: i === 0 ? P.side : P.bg2, txt: i === 0 ? '#FFFFFF' : P.head, size: 28\n    });\n  });\n\n  // SSD: value printed on the bar, a packet crawling the long way along it\n  const sp = seg(s, 5.6, 6.0);\n  if (sp > 0) {\n    c.save();\n    c.globalAlpha = eout(sp);\n    c.font = FD(34, 800); c.fillStyle = '#FFFFFF'; c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillText(count(s, 5.6, 6.3, 100, 100000).toLocaleString('en-US') + ' NS', 360, 702);\n    c.restore();\n  }\n  const pk = seg(s, 5.5, 7.6);\n  if (pk > 0) {\n    const px = lerp(BX + 30, 1560, eio(pk)), py = 700 - BH / 2 - BD / 2;\n    c.fillStyle = P.tint; c.beginPath(); c.arc(px, py, 12, 0, Math.PI * 2); c.fill();\n    c.fillStyle = P.side; c.beginPath(); c.arc(px, py, 6.5, 0, Math.PI * 2); c.fill();\n  }\n\n  // payoff callout pinned to the SSD bar\n  callout(c, 1140, 300, 'FAR, FAR AWAY', { p: seg(s, 5.8, 6.6), to: [1200, 664], lines: 3, w: 230, size: 34, seed: 6 });\n  c.restore();\n\n  // ---- type that stays put\n  kin(c, 'HOW FAR AWAY?', 800, 135, s, 0.5, { size: 76, hl: [2], col: P.head, hlCol: P.side });\n}",
+          "cpu-die-floorplan": "const CW = 150, CH = 165, SEL = 1;\nfunction coreXY(i) { return [450 + (i % 4) * 170, i < 4 ? 230 : 605]; }\nfunction cellXY(r, k) { return [450 + k * 83.5, 414 + r * 88]; }\n\nfunction slab(c, x, y, w, h, dz, o) {\n  o = o || {};\n  const ox = dz * 0.55, oy = dz;\n  c.save(); c.globalAlpha *= (o.a == null ? 1 : o.a);\n  if (o.shadow) castShadow(c, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], dz * 2.4 + 6, dz * 1.8 + 6, o.sa == null ? 1 : o.sa);\n  const g = c.createLinearGradient(0, y + h, 0, y + h + oy);\n  g.addColorStop(0, o.lo || mix(P.face, P.lit, 0.45)); g.addColorStop(1, o.lo || P.lit);\n  _poly(c, [[x, y + h], [x + w, y + h], [x + w + ox, y + h + oy], [x + ox, y + h + oy]], g);\n  _poly(c, [[x + w, y], [x + w + ox, y + oy], [x + w + ox, y + h + oy], [x + w, y + h]], o.side || P.side);\n  c.fillStyle = o.top || P.top; c.fillRect(x, y, w, h);\n  c.strokeStyle = '#FFFFFF'; c.globalAlpha *= 0.85; c.lineWidth = 1.5;\n  c.beginPath(); c.moveTo(x + 1, y + h); c.lineTo(x + 1, y + 1); c.lineTo(x + w, y + 1); c.stroke();\n  c.restore();\n}\n\nfunction coreScale(s) { return 1 + 0.05 * eout(seg(s, 1.5, 1.9)); }\n\nfunction subPt(s, j) {\n  const S = coreScale(s), cy = 230 + CH / 2, y = 230 + 40 + j * 40 + 15;\n  return [695, cy + (y - cy) * S];\n}\n\nfunction drawCore(c, s, i, k, S) {\n  const xy = coreXY(i), x = xy[0], y = xy[1], cx = x + CW / 2, cy = y + CH / 2;\n  c.save(); c.translate(cx, cy); c.scale(S, S); c.translate(-cx, -cy);\n  slab(c, x, y, CW, CH, 10 + 8 * k, { shadow: true, sa: 0.6 + 0.6 * k, top: mix(P.top, P.side, k), lo: k > 0.01 ? mix(P.lit, P.dark, k) : null, side: mix(P.side, P.dark, k) });\n  c.font = FM(13, 500); c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillStyle = mix(P.text, '#FFFFFF', k); c.fillText('CORE ' + i, x + 14, y + 20);\n  c.fillStyle = mix(P.dim, P.lit, k);\n  rr(c, x + 92, y + 15, 44, 4, 2); c.fill(); rr(c, x + 92, y + 23, 30, 4, 2); c.fill();\n  const names = ['FETCH', 'DECODE', 'EXECUTE'];\n  for (let j = 0; j < 3; j++) {\n    const t = 3 + j * 0.6, lj = i === SEL ? eout(seg(s, t, t + 0.25)) : 0;\n    const bump = i === SEL ? 1 + 0.08 * Math.sin(Math.PI * seg(s, t, t + 0.35)) : 1;\n    const bx = x + 14, by = y + 40 + j * 40, bw = 122, bh = 30;\n    c.save(); c.translate(bx + bw / 2, by + bh / 2); c.scale(bump, bump); c.translate(-(bx + bw / 2), -(by + bh / 2));\n    slab(c, bx, by, bw, bh, 4, { top: mix(P.face, P.dark, k), side: mix(P.lit, P.dark, k), lo: mix(P.tint, P.dark, k) });\n    if (lj > 0) { c.save(); c.globalAlpha *= lj; slab(c, bx, by, bw, bh, 4, { top: P.top, side: P.side, lo: P.lit }); c.restore(); }\n    c.fillStyle = lj > 0.5 ? P.dark : mix(P.text, P.lit, k);\n    c.font = FM(12, 500); c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillText(names[j], bx + 10, by + bh / 2 + 1);\n    c.fillStyle = lj > 0.5 ? P.side : mix(P.dim, P.side, k);\n    rr(c, bx + bw - 30, by + 12, 18, 6, 3); c.fill();\n    c.restore();\n  }\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [[0, 790, 510, 0.98], [1.5, 780, 500, 1], [2.3, 730, 430, 1.14], [6, 720, 425, 1.16]]);\n  c.globalAlpha = eout(seg(s, 0, 0.6));\n  slab(c, 404, 186, 752, 628, 10, { shadow: true, top: P.face });\n  c.fillStyle = P.lit;\n  for (let x = 445; x <= 1115; x += 28) { c.fillRect(x, 194, 8, 8); c.fillRect(x, 798, 8, 8); }\n  for (let y = 226; y <= 775; y += 28) { c.fillRect(412, y, 8, 8); c.fillRect(1140, y, 8, 8); }\n  slab(c, 430, 210, 700, 580, 14, { shadow: true });\n  for (let r = 0; r < 2; r++) for (let k = 0; k < 8; k++) {\n    const xy = cellXY(r, k), x = xy[0], y = xy[1], w = 75.5, h = 80;\n    const on = r === 0 && k === 2 ? eout(seg(s, 5.45, 5.7)) : 0;\n    const sq = r === 0 && k === 2 && s > 5.45 ? land(s, 5.45) : 0;\n    c.save(); c.globalAlpha *= eout(seg(s, 0.15 + (k + r * 8) * 0.02, 0.55 + (k + r * 8) * 0.02));\n    c.translate(x + w / 2, y + h); c.scale(1 + sq, 1 - sq); c.translate(-(x + w / 2), -(y + h));\n    slab(c, x, y, w, h, 5, { top: mix(P.top, P.side, on), side: mix(P.lit, P.dark, on), lo: mix(P.tint, P.lit, on) });\n    c.strokeStyle = mix(P.dim, P.lit, on); c.lineWidth = 1.5;\n    c.beginPath(); c.moveTo(x + 8, y + 30); c.lineTo(x + w - 8, y + 30); c.moveTo(x + 8, y + 55); c.lineTo(x + w - 8, y + 55); c.stroke();\n    c.font = FM(11, 500); c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillStyle = mix(P.text, '#FFFFFF', on); c.fillText('L3', x + 8, y + 15);\n    c.restore();\n  }\n  for (let i = 0; i < 8; i++) {\n    if (i === SEL) continue;\n    c.save(); c.globalAlpha *= eout(seg(s, 0.1 + i * 0.05, 0.5 + i * 0.05));\n    drawCore(c, s, i, 0, 1);\n    c.restore();\n  }\n  c.save(); c.globalAlpha *= eout(seg(s, 0.15, 0.55));\n  drawCore(c, s, SEL, eout(seg(s, 1.5, 1.9)), coreScale(s));\n  c.restore();\n  for (let j = 0; j < 3; j++) { const q = subPt(s, j); burst(c, q[0], q[1], s, 3 + j * 0.6, { col: P.lit, n: 8, r: 46 }); }\n  pipe(c, 428, 312, 268, 312, eout(seg(s, 0.3, 1.1)), { sc: 0.9, pk: (s * 0.45) % 1 });\n  pipe(c, 1140, 454, 1200, 454, eout(seg(s, 0.5, 1.1)), { sc: 0.9, pk: s > 5.5 ? ((s - 5.5) * 0.9) % 1 : -1 });\n  callout(c, 240, 392, 'CORE 1', { p: seg(s, 1.7, 2.6), to: [268, 312], w: 170, size: 26, seed: 3 });\n  callout(c, 1170, 560, 'L3 CACHE', { p: seg(s, 0.4, 1.3), to: [1200, 454], w: 150, size: 26, seed: 7 });\n  if (s >= 3) {\n    const f = subPt(s, 0), dd = subPt(s, 1), e = subPt(s, 2);\n    let q;\n    if (s < 3.3) q = f;\n    else if (s < 3.9) { const p = eio(seg(s, 3.3, 3.6)); q = [lerp(f[0], dd[0], p), lerp(f[1], dd[1], p)]; }\n    else if (s < 5) { const p = eio(seg(s, 3.9, 4.2)); q = [lerp(dd[0], e[0], p), lerp(dd[1], e[1], p)]; }\n    else q = qpt(e[0], e[1], 654.75, 454, 50, ein(seg(s, 5, 5.45)));\n    const r = 9 * pop(s, 3) * (1 - seg(s, 5.45, 5.65)) * (1 + 0.08 * Math.sin(s * 9));\n    if (r > 0.3) {\n      c.save(); c.globalAlpha *= 0.8; c.fillStyle = P.tint; c.beginPath(); c.arc(q[0], q[1], r * 1.9, 0, Math.PI * 2); c.fill(); c.restore();\n      c.fillStyle = P.top; c.beginPath(); c.arc(q[0], q[1], r * 1.35, 0, Math.PI * 2); c.fill();\n      c.fillStyle = P.side; c.beginPath(); c.arc(q[0], q[1], r, 0, Math.PI * 2); c.fill();\n    }\n  }\n  burst(c, 654.75, 454, s, 5.45, { col: P.side, n: 10, r: 70 });\n  c.restore();\n  kin(c, '8 CORES', 800, 110, s, 0.5, { size: 64, hl: [0], out: 2.3 });\n  kin(c, 'FETCH DECODE EXECUTE', 800, 110, s, 2.5, { size: 58, hl: [2] });\n}"
+        },
+        "at": 1790976190853,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.8428902
+      }
+    }
+  ]
+}

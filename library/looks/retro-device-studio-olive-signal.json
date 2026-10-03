@@ -1,0 +1,285 @@
+{
+  "id": "retro-device-studio-olive-signal",
+  "name": "Retro Device Studio · Olive Signal",
+  "at": 1791048163952,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1791048163952,
+      "notes": "The same studio render as Retro Device Studio — chunky retro-futurist modular hardware with rounded bevels, worn chipped paint, fine film grain, a faint chromatic fringe, condensed italic caps on the panels, tiny lowercase corner captions, floating in a seamless void — repainted like field equipment: olive drab and khaki housings, bone-white keys and dial faces, dark olive knobs and screens, and one signal-red module as the live part, glowing ember-red. The void turns a warm khaki grey.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "the-core-wakes-up",
+          "title": "The Core Wakes Up",
+          "perspective": "low-angle hero close-up",
+          "domain": "How a CPU Actually Works",
+          "brief": "A chunky olive CPU module the size of a toaster, seen from low and close: its pin grid underneath, a dark olive heat spreader on top with a signal-red core window. The camera pushes in as the core lights ember and a clock dial on its side starts ticking.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The module floats in the void; only its chipped olive edges catch the light."
+            ],
+            [
+              1.5,
+              "The signal-red core window glows ember, blooming onto the bevels."
+            ],
+            [
+              3,
+              "The camera pushes in under the module; the clock dial on its side starts ticking."
+            ],
+            [
+              5,
+              "Printed panel caps 'CORE 01' come into focus beside the glow."
+            ]
+          ],
+          "type": [
+            [
+              3,
+              "3.2 GHZ"
+            ]
+          ]
+        },
+        {
+          "id": "thousands-of-little-cores",
+          "title": "Thousands of Little Cores",
+          "perspective": "isometric diorama",
+          "domain": "How GPUs Actually Work",
+          "brief": "A GPU card opened like a tray holds a grid of 64 identical bone core modules; beside it a lone olive CPU module. The CPU lights its cores one at a time while a signal-red wave sweeps across every GPU core at once.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The open GPU tray with 64 small grey cores, and a lone CPU module beside it."
+            ],
+            [
+              1.5,
+              "The CPU lights its four cores one after another, slowly."
+            ],
+            [
+              3.5,
+              "Every GPU core flashes signal-red together in one sweeping wave."
+            ],
+            [
+              5.5,
+              "The wave repeats twice more while the CPU is still on its fourth core."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "ONE AT A TIME"
+            ],
+            [
+              3.5,
+              "ALL AT ONCE"
+            ]
+          ]
+        },
+        {
+          "id": "power-button-to-desktop",
+          "title": "Power Button to Desktop",
+          "perspective": "3D perspective at eye level",
+          "domain": "How a Computer Starts: From Power Button to Desktop",
+          "brief": "At eye level, four chunky modules float in a row: power supply, firmware chip, disk and screen. The camera dollies along the row as each wakes in turn, from a pressed signal-red button to a tiny desktop lighting up on the screen.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Four dark modules in a row; a signal-red power button on the first."
+            ],
+            [
+              1.5,
+              "The button presses in; a warm glow runs to the firmware module."
+            ],
+            [
+              3.5,
+              "The camera dollies right; the disk module's dial spins up."
+            ],
+            [
+              6,
+              "The screen module lights with a tiny desktop."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "POWER"
+            ],
+            [
+              6,
+              "BOOTED"
+            ]
+          ]
+        },
+        {
+          "id": "inside-the-transistor",
+          "title": "Inside the Transistor",
+          "perspective": "cutaway or cross-section",
+          "domain": "How a Computer Actually Works — From Transistors to Software",
+          "brief": "A chunky olive block splits along a seam to show a transistor's layers in khaki and dark olive paint. A signal-red gate plate on top lowers, and small ember beads stream through the channel beneath it from source to drain.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The block floats whole, then splits along a seam to show its layers."
+            ],
+            [
+              2,
+              "The signal-red gate plate lowers with a soft click."
+            ],
+            [
+              3.5,
+              "Ember beads stream through the channel from left to right."
+            ],
+            [
+              5,
+              "The gate lifts and the beads stop."
+            ]
+          ],
+          "type": [
+            [
+              2,
+              "GATE ON"
+            ],
+            [
+              5,
+              "OFF"
+            ]
+          ]
+        },
+        {
+          "id": "multiply-accumulate",
+          "title": "Multiply, Accumulate",
+          "perspective": "macro detail",
+          "domain": "How a GPU Runs an AI Model",
+          "brief": "Macro on one slot of a chunky GPU module: two bone tiles printed with tiny numerals slide in from either side, meet in a signal-red multiply-accumulate unit, and an ember-warm result tile drops out below. Grain and fringe hold at extreme close range.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "Close on the slot; tiny printed numerals cover two bone tiles."
+            ],
+            [
+              1.5,
+              "The tiles slide into the signal-red unit from left and right."
+            ],
+            [
+              3,
+              "The unit glows ember."
+            ],
+            [
+              4,
+              "A result tile drops out of the bottom, still glowing."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "MULTIPLY"
+            ],
+            [
+              3.5,
+              "ACCUMULATE"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "realistic",
+        "medium": "Studio 3D product render of chunky retro-futurist hardware: stacked modular boxes with rounded bevels in matte painted metal and plastic, floating in a seamless khaki-grey void, finished with fine film grain and a faint chromatic fringe at the silhouette.",
+        "palette": {
+          "paper": "#D9D5C8",
+          "inks": [
+            {
+              "color": "#6E7048",
+              "role": "olive drab painted housings, the main body of every machine"
+            },
+            {
+              "color": "#A39C80",
+              "role": "khaki for secondary casings, plates and grilles"
+            },
+            {
+              "color": "#D2302C",
+              "role": "signal red: the one live module, active data"
+            },
+            {
+              "color": "#FF6A3D",
+              "role": "ember glow from emissive parts, blooming onto nearby paint"
+            },
+            {
+              "color": "#ECE5D0",
+              "role": "bone white keys, dial faces and small repeated parts"
+            },
+            {
+              "color": "#2F3324",
+              "role": "dark olive-black knobs, wells, screens, screws and glyphs"
+            }
+          ],
+          "limit": 6
+        },
+        "texture": "Fine monochrome film grain over the whole frame at about 1 px; bead-blast micro-stipple on metal; chipped paint and light scuff flecks along bevel edges at millimetre scale.",
+        "shading": "Soft large-area studio key from upper left with gentle falloff and broad soft speculars on rounded bevels. Matte painted metal and plastic, physically based, with no mirror reflections. Top faces are lightest.",
+        "shadows": "Soft khaki-grey ambient occlusion and contact shadows with feathered edges, never black. No floor shadow: objects float. Emissive parts throw a warm ember bloom onto adjacent olive and khaki surfaces.",
+        "line": "None. Edges read through chamfer highlights, panel seams and occlusion. A faint 1 to 2 px magenta and cyan fringe on the outermost silhouette only, like lens aberration.",
+        "camera": {
+          "projection": "perspective",
+          "lens": 85,
+          "note": "Slightly elevated three-quarter view tilted about 20° so the object floats; subject centred at about 60% of frame height with generous void. Long lens, low distortion; slow orbits and push-ins."
+        },
+        "composition": "One chunky modular machine, or a tight cluster of them, alone in the void. Dense detail on the object, empty around it. Silhouettes are blocky stacks of rounded boxes. Small lowercase captions pinned to the frame corners.",
+        "type": "Two voices. On the hardware: small condensed bold italic ALL CAPS printed onto panels in white or near-black, with a playful tone ('CORE 01', 'RUNS HOT'). In the frame: tiny lowercase light neo-grotesk captions in grey #6E6E6C at top-left, top-centre and top-right, like a spec sheet.",
+        "signatures": [
+          "Chunky retro-futurist hardware built from stacked, rounded modular boxes in olive drab and khaki paint",
+          "Exactly one signal-red module per frame, the live part, often with an ember glow blooming onto the olive",
+          "A real studio render: matte painted metal with bead-blast stipple, worn chipped bevels and fine film grain",
+          "Bone-white keys and dial faces, and a faint magenta and cyan chromatic fringe along the outer silhouette",
+          "Condensed italic caps printed on the panels, and tiny lowercase captions in the frame corners"
+        ],
+        "avoid": [
+          "Sage, yellow or amber: the palette is olive, khaki, bone and one red",
+          "Camouflage patterns or military insignia",
+          "Cel shading, outlines or flat vector fills",
+          "Glossy chrome, mirror reflections or neon",
+          "Pristine, wear-free surfaces",
+          "More than one red element",
+          "Busy environments, desks or rooms"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "the signal-red module, lit with an ember glow"
+          },
+          {
+            "label": "inactive",
+            "treatment": "olive housing with the glow off, paint slightly darker"
+          },
+          {
+            "label": "highlight",
+            "treatment": "an ember LED ring or strip around the part"
+          },
+          {
+            "label": "error",
+            "treatment": "the red module's glow flickers off and a small panel label flips to 'ERR'"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "const P = {\n  bg: '#D9D5C8', bg2: '#E4E0D4', ink: '#6E7048', ind: '#ECE5D0', muted: '#A39C80', dim: '#BDB7A3',\n  shadow: '#9E9884', deep: '#2F3324', accent: '#D2302C', warn: '#FF6A3D',\n  housing: '#6E7048', plate: '#A39C80', live: '#D2302C', glow: '#FF6A3D', bone: '#ECE5D0', well: '#2F3324',\n  cap: '#6E6E6C', fm: '#C0508A', fc: '#4FA8B8'\n};\n\nconst LOOK = {\n  shadow: true, r: 18, line: null,\n  font: \"'Roboto Condensed', 'Archivo Variable', sans-serif\", weight: 700,\n  mono: \"'DM Mono', 'JetBrains Mono', monospace\"\n};\n\n// mixc(a, b, t): blend two hex colours, returns an rgb() string\nfunction mixc(a, b, t) {\n  const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16));\n  const A = h(a), B = h(b);\n  return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * clamp(t))).join(',') + ')';\n}\n// rpath(c, x, y, w, h, r): rounded-rect path from its top-left corner\nfunction rpath(c, x, y, w, h, r) {\n  r = Math.max(0, Math.min(r, w / 2, h / 2));\n  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);\n  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();\n}\n\nfunction background(c, s) {\n  c.fillStyle = P.bg; c.fillRect(0, 0, W, H);\n  const lx = 520 + Math.sin(s * 0.2) * 40, ly = 230 + Math.cos(s * 0.15) * 20;\n  let g = c.createRadialGradient(lx, ly, 0, lx, ly, 1100);\n  g.addColorStop(0, P.bg2 + 'ee'); g.addColorStop(1, P.bg2 + '00');\n  c.fillStyle = g; c.fillRect(0, 0, W, H);\n  g = c.createRadialGradient(800, 450, 380, 800, 450, 1000);\n  g.addColorStop(0, P.shadow + '00'); g.addColorStop(1, P.shadow + '55');\n  c.fillStyle = g; c.fillRect(0, 0, W, H);\n}\n\nfunction overlay(c, s) {\n  grain(c, s, { amount: 0.1, col: P.deep, size: 1, density: 0.45, boil: 12 });\n}\n\n// emberGlow(c, x, y, r, a): a warm ember bloom of radius r and strength a onto nearby paint\nfunction emberGlow(c, x, y, r, a = 1) {\n  if (a <= 0 || r <= 0) return;\n  c.save(); c.globalAlpha *= clamp(a);\n  const g = c.createRadialGradient(x, y, 0, x, y, r);\n  g.addColorStop(0, P.glow + 'cc'); g.addColorStop(0.35, P.glow + '55'); g.addColorStop(1, P.glow + '00');\n  c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);\n  c.restore();\n}\n\n// panelText(c, text, x, y, {size=22, col=P.bone, align='left', a=1}): condensed italic caps printed on a panel\nfunction panelText(c, text, x, y, o = {}) {\n  const { size = 22, col = P.bone, align = 'left', a = 1 } = o;\n  c.save(); c.globalAlpha *= a;\n  c.font = 'italic ' + FD(size, 700); c.textAlign = align; c.textBaseline = 'middle';\n  c.fillStyle = col; c.fillText(String(text).toUpperCase(), x, y);\n  c.restore();\n}\n\n// captions(c, tl, tc, tr, a=1): tiny lowercase spec-sheet captions pinned to the top corners\nfunction captions(c, tl = '', tc = '', tr = '', a = 1) {\n  c.save(); c.globalAlpha *= a; c.font = FM(15, 400); c.fillStyle = P.cap; c.textBaseline = 'top';\n  c.textAlign = 'left'; c.fillText(String(tl).toLowerCase(), 80, 52);\n  c.textAlign = 'center'; c.fillText(String(tc).toLowerCase(), 800, 52);\n  c.textAlign = 'right'; c.fillText(String(tr).toLowerCase(), 1520, 52);\n  c.restore();\n}\n\n// block(c, x, y, w, h, {col=P.housing, sc=1, r, a=1, sq=0, label, lcol, lsize, glow=0, shadow=true, chips=true, fringe=true}): a bevelled, worn, matte module centred on x, y\nfunction block(c, x, y, w, h, o = {}) {\n  const { col = P.housing, sc = 1, r = LOOK.r, a = 1, sq = 0, label, lcol = P.bone, lsize, glow = 0,\n    shadow = true, chips = true, fringe = true } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save(); c.globalAlpha *= a; c.translate(x, y); c.scale(sc * (1 + sq), sc * (1 - sq));\n  const x0 = -w / 2, y0 = -h / 2;\n  if (shadow) {\n    c.save(); c.shadowColor = P.shadow; c.shadowBlur = 44; c.shadowOffsetY = 22; c.shadowOffsetX = 10;\n    c.globalAlpha *= 0.6; c.fillStyle = P.shadow; rpath(c, x0 + 6, y0 + 10, w - 12, h - 10, r); c.fill(); c.restore();\n  }\n  if (fringe) {\n    c.save(); c.lineWidth = 2; c.globalAlpha *= 0.3;\n    c.strokeStyle = P.fm; rpath(c, x0 - 1.5, y0 - 1, w, h, r); c.stroke();\n    c.strokeStyle = P.fc; rpath(c, x0 + 1.5, y0 + 1, w, h, r); c.stroke(); c.restore();\n  }\n  let g = c.createLinearGradient(x0, y0, x0 + w * 0.3, y0 + h);\n  g.addColorStop(0, mixc(col, P.bone, 0.28)); g.addColorStop(0.45, col); g.addColorStop(1, mixc(col, P.deep, 0.35));\n  c.fillStyle = g; rpath(c, x0, y0, w, h, r); c.fill();\n  c.save(); rpath(c, x0, y0, w, h, r); c.clip();\n  // top face lightest, bottom seam in occlusion\n  c.fillStyle = mixc(col, P.bone, 0.4); c.globalAlpha *= 0.55; c.fillRect(x0, y0, w, Math.min(10, h * 0.12));\n  c.globalAlpha = a; c.fillStyle = mixc(col, P.deep, 0.5); c.globalAlpha *= 0.45;\n  c.fillRect(x0, y0 + h - Math.min(9, h * 0.1), w, Math.min(9, h * 0.1));\n  c.globalAlpha = a;\n  // broad soft specular from the upper-left key\n  const sg = c.createRadialGradient(x0 + w * 0.22, y0 + h * 0.15, 0, x0 + w * 0.22, y0 + h * 0.15, Math.max(w, h) * 0.7);\n  sg.addColorStop(0, P.bone + '40'); sg.addColorStop(1, P.bone + '00');\n  c.fillStyle = sg; c.fillRect(x0, y0, w, h);\n  // bead-blast stipple\n  c.globalAlpha = a * 0.22; c.fillStyle = texture('grain', { col: P.deep, size: 1, density: 0.3 }); c.fillRect(x0, y0, w, h);\n  c.globalAlpha = a;\n  // chipped paint along the bevels\n  if (chips) {\n    const n = Math.min(26, Math.round((w + h) / 38)), k = (w * 7 + h) | 0;\n    for (let i = 0; i < n; i++) {\n      const top = hash(i, k) < 0.6, u = hash(k, i);\n      const cx = top ? x0 + r + u * (w - 2 * r) : x0 + 2 + hash(i, 3) * 3, cy = top ? y0 + 2 + hash(i, 5) * 3 : y0 + r + u * (h - 2 * r);\n      const cs = 1 + hash(i, 9) * 2.6;\n      c.fillStyle = P.bone; c.globalAlpha = a * (0.35 + hash(i, 11) * 0.35); c.fillRect(cx, cy, cs * 1.6, cs);\n    }\n    c.globalAlpha = a;\n  }\n  c.restore();\n  if (glow > 0) emberGlow(c, 0, 0, Math.max(w, h) * 0.75, glow * 0.45);\n  if (label) panelText(c, label, x0 + 18, y0 + h - (lsize || 22) * 0.9, { size: lsize || 22, col: lcol });\n  c.restore();\n}\n\n// knob(c, x, y, r, {rot=0, col=P.well, sc=1}): a dark olive grip knob with a bone index line\nfunction knob(c, x, y, r, o = {}) {\n  const { rot = 0, col = P.well, sc = 1 } = o;\n  if (sc <= 0 || r <= 0) return;\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  c.save(); c.shadowColor = P.shadow; c.shadowBlur = r * 0.8; c.shadowOffsetY = r * 0.35;\n  c.fillStyle = col; c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill(); c.restore();\n  const g = c.createRadialGradient(-r * 0.4, -r * 0.45, 0, 0, 0, r);\n  g.addColorStop(0, mixc(col, P.bone, 0.3)); g.addColorStop(1, col);\n  c.fillStyle = g; c.beginPath(); c.arc(0, 0, r * 0.82, 0, Math.PI * 2); c.fill();\n  c.rotate(rot); c.strokeStyle = P.bone; c.lineWidth = Math.max(2, r * 0.14); c.lineCap = 'round';\n  c.beginPath(); c.moveTo(0, -r * 0.2); c.lineTo(0, -r * 0.72); c.stroke();\n  c.restore();\n}\n\n// dial(c, x, y, r, p, {live=false, sc=1}): a bone dial face in an olive bezel, needle sweeping with p 0→1\nfunction dial(c, x, y, r, p = 0, o = {}) {\n  const { live = false, sc = 1 } = o;\n  if (sc <= 0 || r <= 0) return;\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  c.save(); c.shadowColor = P.shadow; c.shadowBlur = r * 0.5; c.shadowOffsetY = r * 0.2;\n  c.fillStyle = mixc(P.housing, P.deep, 0.3); c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill(); c.restore();\n  const g = c.createRadialGradient(-r * 0.3, -r * 0.35, 0, 0, 0, r * 0.84);\n  g.addColorStop(0, P.bone); g.addColorStop(1, mixc(P.bone, P.plate, 0.35));\n  c.fillStyle = g; c.beginPath(); c.arc(0, 0, r * 0.84, 0, Math.PI * 2); c.fill();\n  c.strokeStyle = P.well; c.lineWidth = Math.max(1.5, r * 0.04); c.beginPath();\n  for (let i = 0; i < 12; i++) {\n    const t = -Math.PI * 0.75 + i / 11 * Math.PI * 1.5 - Math.PI / 2;\n    c.moveTo(Math.cos(t) * r * 0.62, Math.sin(t) * r * 0.62); c.lineTo(Math.cos(t) * r * 0.76, Math.sin(t) * r * 0.76);\n  }\n  c.stroke();\n  const t = -Math.PI * 0.75 + clamp(p) * Math.PI * 1.5;\n  c.rotate(t); c.strokeStyle = live ? P.live : P.well; c.lineWidth = Math.max(2, r * 0.07); c.lineCap = 'round';\n  c.beginPath(); c.moveTo(0, r * 0.12); c.lineTo(0, -r * 0.7); c.stroke();\n  c.fillStyle = P.well; c.beginPath(); c.arc(0, 0, r * 0.1, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n\n// key(c, x, y, w, h, {pressed=0, col=P.bone, label, lcol=P.well, sc=1, glow=0}): a chunky key that sinks as pressed goes 0→1\nfunction key(c, x, y, w, h, o = {}) {\n  const { pressed = 0, col = P.bone, label, lcol = P.well, sc = 1, glow = 0 } = o;\n  if (sc <= 0) return;\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  const d = 10 * (1 - clamp(pressed)) + 2;\n  c.fillStyle = mixc(col, P.deep, 0.45); rpath(c, -w / 2, -h / 2 + 4, w, h + 6, 10); c.fill();\n  c.translate(0, -d + 8);\n  block(c, 0, 0, w, h, { col, r: 10, shadow: false, fringe: false, chips: w > 50 });\n  if (label) panelText(c, label, 0, 0, { size: Math.min(h * 0.4, 26), col: lcol, align: 'center' });\n  c.restore();\n  if (glow > 0) emberGlow(c, x, y, Math.max(w, h) * 1.3 * sc, glow);\n}\n\n// screen(c, x, y, w, h, {on=0, sc=1}): a recessed dark olive screen well; on 0→1 warms it with an ember image\nfunction screen(c, x, y, w, h, o = {}) {\n  const { on = 0, sc = 1 } = o;\n  if (sc <= 0) return;\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  const x0 = -w / 2, y0 = -h / 2;\n  c.fillStyle = mixc(P.housing, P.deep, 0.6); rpath(c, x0 - 8, y0 - 8, w + 16, h + 16, 14); c.fill();\n  c.fillStyle = P.well; rpath(c, x0, y0, w, h, 10); c.fill();\n  c.save(); rpath(c, x0, y0, w, h, 10); c.clip();\n  if (on > 0) {\n    c.globalAlpha = clamp(on) * 0.85;\n    const g = c.createRadialGradient(0, 0, 0, 0, 0, Math.max(w, h) * 0.7);\n    g.addColorStop(0, P.glow + 'aa'); g.addColorStop(1, P.glow + '22');\n    c.fillStyle = g; c.fillRect(x0, y0, w, h);\n    c.globalAlpha = clamp(on) * 0.25; c.fillStyle = P.well;\n    for (let yy = y0; yy < y0 + h; yy += 4) c.fillRect(x0, yy, w, 1.5);\n    c.globalAlpha = 1;\n  }\n  c.fillStyle = P.deep; c.globalAlpha = 0.5; c.fillRect(x0, y0, w, 6);\n  const sh = c.createLinearGradient(x0, y0, x0 + w * 0.5, y0 + h);\n  sh.addColorStop(0, P.bone + '22'); sh.addColorStop(0.5, P.bone + '00');\n  c.globalAlpha = 1; c.fillStyle = sh; c.fillRect(x0, y0, w, h);\n  c.restore(); c.restore();\n}\n\n// core(c, x, y, sz=60, {live=0, a=1}): a cheap small bone core module (for grids of 64); live 0→1 warms it to signal red\nfunction core(c, x, y, sz = 60, o = {}) {\n  const { live = 0, a = 1 } = o;\n  if (sz <= 0 || a <= 0) return;\n  c.save(); c.globalAlpha *= a;\n  const h = sz / 2, L = clamp(live);\n  c.fillStyle = P.shadow + '99'; rpath(c, x - h + 4, y - h + 8, sz, sz, sz * 0.16); c.fill();\n  c.fillStyle = mixc(P.bone, P.live, L); rpath(c, x - h, y - h, sz, sz, sz * 0.16); c.fill();\n  c.fillStyle = L > 0.5 ? P.glow : '#ffffff'; c.globalAlpha = a * 0.35; c.fillRect(x - h + sz * 0.16, y - h + 2, sz * 0.68, sz * 0.1);\n  c.globalAlpha = a; c.fillStyle = mixc(P.plate, P.deep, L * 0.5);\n  c.fillRect(x - h + 3, y + h - sz * 0.12, sz - 6, sz * 0.09);\n  c.fillStyle = P.well; c.fillRect(x - sz * 0.14, y - sz * 0.14, sz * 0.28, sz * 0.28);\n  if (L > 0.6) emberGlow(c, x, y, sz * 0.9, (L - 0.6) * 1.2);\n  c.restore();\n}\n\n// chip(c, x, y, sc=1, {heat=0, clock=0, pins=true, label='CORE 01'}): the toaster-sized olive CPU module: pin grid below, dark spreader on top with the red core window glowing by heat, a clock dial at clock 0→1\nfunction chip(c, x, y, sc = 1, o = {}) {\n  const { heat = 0, clock = 0, pins = true, label = 'CORE 01' } = o;\n  if (sc <= 0) return;\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  if (pins) {\n    for (let r = 0; r < 2; r++) for (let i = 0; i < 14; i++) {\n      const px = -143 + i * 22 + r * 11, py = 100 + r * 14;\n      c.fillStyle = P.well; c.fillRect(px - 3, py, 6, 18);\n      c.fillStyle = P.bone; c.fillRect(px - 3, py + 14, 6, 4);\n    }\n  }\n  block(c, 0, 0, 340, 200, { col: P.housing, r: 26 });\n  block(c, -60, 28, 150, 70, { col: P.plate, r: 12, shadow: false, fringe: false });\n  c.fillStyle = mixc(P.plate, P.deep, 0.55);\n  for (let i = 0; i < 6; i++) rpath(c, -125 + i * 23, 8, 10, 42, 5), c.fill();\n  dial(c, 105, 20, 46, clock);\n  knob(c, 105, 80, 12, { rot: clock * 6 });\n  block(c, 0, -118, 260, 56, { col: P.well, r: 16 });\n  const wg = c.createLinearGradient(0, -134, 0, -102);\n  wg.addColorStop(0, mixc(P.live, P.glow, heat * 0.6)); wg.addColorStop(1, mixc(P.live, P.deep, 0.35 * (1 - heat)));\n  c.fillStyle = wg; rpath(c, -55, -134, 110, 32, 8); c.fill();\n  c.fillStyle = P.bone; c.globalAlpha = 0.3 + heat * 0.4; c.fillRect(-45, -131, 90, 4); c.globalAlpha = 1;\n  emberGlow(c, 0, -118, 120 + heat * 140, heat * 0.9);\n  emberGlow(c, 0, -60, 180, heat * 0.35);\n  panelText(c, label, -150, -70, { size: 26, col: P.bone });\n  panelText(c, heat > 0.5 ? 'RUNS HOT' : 'STANDBY', -150, 82, { size: 16, col: P.well });\n  c.restore();\n}",
+        "scenes": {
+          "the-core-wakes-up": "function draw(c, s, d) {\n  // floating hero module, slow bob and drift\n  const sc = 1.5;\n  const cx = 800 + Math.sin(s * 0.5) * 6;\n  const cy = 470 + Math.sin(s * 1.2) * 8;\n\n  // ember heat: glows up at 1.5 s, then breathes\n  const heatIn = eio(seg(s, 1.5, 2.5));\n  const heat = heatIn * (0.9 + 0.1 * Math.sin(s * 7.3) * Math.sin(s * 3.1 + 1));\n\n  // clock dial ticks from 3.0 s: stepped needle with a little overshoot per tick\n  let clock = 0;\n  if (s >= 3) {\n    const t = (s - 3) / 0.25, n = Math.floor(t), f = t - n;\n    clock = Math.min(0.85, (n + bout(clamp(f * 3))) * 0.07);\n  }\n\n  c.save();\n  camera(c, s, [[0, 800, 440, 0.94], [1.5, 800, 450, 1], [3, 800, 455, 1.02], [4.6, 900, 520, 1.38], [6, 905, 525, 1.42]]);\n\n  // soft contact shadow in the void far below\n  c.save();\n  const sg = c.createRadialGradient(cx, cy + 260, 0, cx, cy + 260, 300);\n  sg.addColorStop(0, P.shadow + '88'); sg.addColorStop(1, P.shadow + '00');\n  c.fillStyle = sg; c.translate(cx, cy + 260); c.scale(1, 0.22); c.translate(-cx, -(cy + 260));\n  c.beginPath(); c.arc(cx, cy + 260, 300, 0, Math.PI * 2); c.fill();\n  c.restore();\n\n  // the module, low angle: slight vertical stretch for a looming feel\n  c.save();\n  c.translate(cx, cy); c.rotate(-0.025 + Math.sin(s * 0.7) * 0.006); c.scale(1, 1.04); c.translate(-cx, -cy);\n  chip(c, cx, cy, sc, { heat, clock, label: ' ' });\n\n  // ignition bloom on the core window at 1.5 s\n  const wx = cx, wy = cy - 118 * sc;\n  emberGlow(c, wx, wy, 260 * (0.6 + seg(s, 1.5, 2.2)), (1 - seg(s, 2.0, 3.0)) * seg(s, 1.5, 1.7) * 0.8);\n\n  // CORE 01 racks into focus at 5.0 s\n  const fp = eout(seg(s, 5, 5.7));\n  if (fp > 0) {\n    const lx = cx - 150 * sc, ly = cy - 70 * sc, k = (1 - fp) * 10;\n    for (let i = 0; i < 4; i++) {\n      const ox = Math.cos(i * Math.PI / 2) * k, oy = Math.sin(i * Math.PI / 2) * k;\n      panelText(c, 'CORE 01', lx + ox, ly + oy, { size: 26 * sc, col: P.bone, a: fp * 0.22 });\n    }\n    panelText(c, 'CORE 01', lx, ly, { size: 26 * sc, col: P.bone, a: fp * fp });\n  }\n  c.restore();\n  c.restore();\n\n  // opening darkness: only the chipped edges catch light, lifting by 1.5 s\n  const dark = 1 - eio(seg(s, 0.2, 1.7));\n  if (dark > 0) {\n    c.save();\n    const vg = c.createRadialGradient(560, 300, 60, 800, 450, 900);\n    vg.addColorStop(0, P.deep + '22'); vg.addColorStop(1, P.deep + 'cc');\n    c.globalAlpha = dark * 0.85; c.fillStyle = vg; c.fillRect(0, 0, W, H);\n    c.restore();\n  }\n\n  // type: the clock speed\n  kin(c, '3.2 GHZ', 800, 150, s, 3.0, { size: 92, col: P.well, stagger: 0.09 });\n\n  captions(c, 'fig. 01 — the core', 'how a cpu actually works', s >= 3 ? 'clk ' + count(s, 3, 4.5, 0, 32) / 10 + ' ghz' : 'clk idle', seg(s, 0.3, 1));\n}",
+          "inside-the-transistor": "function draw(c, s, d) {\n  const bob = Math.sin(s * 1.6) * 4;\n  const tt = Math.min(s, 5);\n  const flowA = seg(s, 3.5, 3.8) * (1 - 0.6 * seg(s, 5, 5.6));\n  const gateDown = eout(seg(s, 2, 2.35)) * (1 - eio(seg(s, 5, 5.45)));\n  const split = s >= 0.7;\n\n  c.save();\n  camera(c, s, [[0, 800, 470, 0.96], [1.8, 800, 470, 1], [3.5, 800, 480, 1.06], [6, 800, 480, 1.08]]);\n\n  if (!split) {\n    // the block floats whole\n    const sc = pop(s, 0, 0.45);\n    block(c, 800, 475 + bob, 900, 390, { sc, label: 'TR-01 · SWITCH', lsize: 26 });\n    // seam appears along it\n    const sp = eio(seg(s, 0.35, 0.65));\n    if (sp > 0) {\n      c.save(); c.globalAlpha = 0.8; c.fillStyle = P.well;\n      c.fillRect(350, 449 + bob, 900 * sp, 3);\n      c.fillStyle = P.bone; c.globalAlpha = 0.6; c.fillRect(350, 453 + bob, 900 * sp, 1.5);\n      c.restore();\n    }\n  } else {\n    const shk = shake(s, 0.7, 6, 0.25);\n    // substrate body\n    block(c, 800 + shk, 560 + bob, 900, 220, { label: 'SILICON BASE', lsize: 22 });\n    // channel well between source and drain\n    const cx0 = 580, cx1 = 1020, cy = 478 + bob;\n    c.save();\n    c.fillStyle = P.well; rpath(c, cx0, cy - 34, cx1 - cx0, 68, 10); c.fill();\n    c.fillStyle = mixc(P.plate, P.deep, 0.45); rpath(c, cx0 + 6, cy + 4, cx1 - cx0 - 12, 26, 8); c.fill();\n    c.restore();\n    emberGlow(c, 800, cy, 300, flowA * 0.7);\n    // source and drain wells\n    block(c, 470, 478 + bob, 220, 120, { col: P.bone, r: 14, label: 'SOURCE', lcol: P.well, lsize: 20, shadow: false });\n    block(c, 1130, 478 + bob, 220, 120, { col: P.bone, r: 14, label: 'DRAIN', lcol: P.well, lsize: 20, shadow: false });\n    for (const x of [430, 470, 510, 1090, 1130, 1170]) {\n      c.fillStyle = P.well; c.beginPath(); c.arc(x, 455 + bob, 6, 0, Math.PI * 2); c.fill();\n    }\n    // insulator plate\n    block(c, 800, 432 + bob, 460, 22, { col: P.plate, r: 8, shadow: false, fringe: false, chips: false });\n\n    // beads streaming through the channel\n    if (s >= 3.5) {\n      for (let i = 0; i < 24; i++) {\n        const x = 560 + (tt - 3.5) * 340 - i * 52;\n        if (x < 585 || x > 1015) continue;\n        const y = cy + Math.sin(x * 0.04 + i) * 6;\n        const r = 13 * (s < 5 ? 1 : 1 - 0.15 * seg(s, 5, 5.4));\n        c.save(); c.globalAlpha = 0.4 + 0.6 * flowA;\n        emberGlow(c, x, y, 40, flowA);\n        const g = c.createRadialGradient(x - 4, y - 4, 0, x, y, r);\n        g.addColorStop(0, P.bone); g.addColorStop(0.4, P.glow); g.addColorStop(1, mixc(P.glow, P.deep, 0.3));\n        c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n        c.restore();\n      }\n      if (s < 5) streaks(c, 600, cy, 1, 0.35 * flowA, { len: 120, col: P.glow });\n    }\n\n    // top cover lifts away along the seam\n    const lift = ein(seg(s, 0.7, 1.7));\n    if (lift < 1) block(c, 800, 370 + bob - lift * 520, 900, 170, { a: 1 - lift * 0.3, label: 'TR-01 · SWITCH', lsize: 26 });\n\n    // the signal-red gate: the one live part\n    const gs = pop(s, 1.5, 0.4);\n    const gy = lerp(250, 384, gateDown) + bob * (1 - gateDown);\n    const sq = land(s, 2.35, 0.12);\n    if (gateDown > 0.5) emberGlow(c, 800, gy + 40, 260, gateDown * 0.4);\n    block(c, 800, gy, 400, 70, { col: P.live, r: 14, sc: gs, sq, label: 'GATE', lsize: 22 });\n    knob(c, 980, gy, 14 * gs, { rot: gateDown * 1.2 });\n    if (s > 2.3 && s < 2.8) burst(c, 800, 420 + bob, s, 2.35, { col: P.bone, n: 8, r: 60 });\n  }\n  c.restore();\n\n  kin(c, 'GATE ON', 800, 150, s, 2.0, { size: 84, col: P.well, out: 5 });\n  kin(c, 'OFF', 800, 150, s, 5.0, { size: 84, col: P.well });\n  captions(c, 'fig. 04 — cross-section', 'inside the transistor', s < 5 ? (s >= 3.5 ? 'channel: flowing' : 'channel: idle') : 'channel: blocked');\n}",
+          "power-button-to-desktop": "// ember line lit along the conduit\nfunction bootHead(s) {\n  if (s < 1.7) return 280;\n  if (s < 3.0) return lerp(280, 660, eio(seg(s, 1.7, 3.0)));\n  if (s < 3.6) return 660;\n  if (s < 4.6) return lerp(660, 1040, eio(seg(s, 3.6, 4.6)));\n  if (s < 5.0) return 1040;\n  return lerp(1040, 1420, eio(seg(s, 5.0, 6.0)));\n}\n\n// a slim top face so each module reads in eye-level perspective\nfunction topFace(c, x, y, w, h, col) {\n  const vx = 800, vy = 300, k = 0.12, yt = y - h / 2 + 6;\n  const x0 = x - w / 2 + 14, x1 = x + w / 2 - 14;\n  const bx0 = x0 + (vx - x0) * k, bx1 = x1 + (vx - x1) * k, by = yt + (vy - yt) * k;\n  c.save();\n  c.fillStyle = mixc(col, P.bone, 0.42);\n  c.beginPath(); c.moveTo(x0, yt); c.lineTo(bx0, by); c.lineTo(bx1, by); c.lineTo(x1, yt); c.closePath(); c.fill();\n  c.globalAlpha = 0.2; c.fillStyle = texture('grain', { col: P.deep, size: 1, density: 0.3 }); c.fill();\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const MX = [280, 660, 1040, 1420], MY = 520, MW = 320, MH = 250;\n  const hx = bootHead(s);\n\n  c.save();\n  camera(c, s, [[0, 850, 470, 0.92], [1.5, 820, 470, 0.95], [2.8, 520, 480, 1.08], [3.5, 540, 480, 1.08],\n    [5.2, 1170, 480, 1.08], [6, 1240, 480, 1.15], [8, 1270, 470, 1.2]]);\n\n  // conduit behind the row\n  c.save(); c.lineCap = 'round';\n  c.strokeStyle = mixc(P.housing, P.deep, 0.45); c.lineWidth = 26;\n  c.beginPath(); c.moveTo(280, 672); c.lineTo(1420, 672); c.stroke();\n  c.strokeStyle = mixc(P.plate, P.bone, 0.2); c.globalAlpha = 0.5; c.lineWidth = 5;\n  c.beginPath(); c.moveTo(280, 664); c.lineTo(1420, 664); c.stroke();\n  c.globalAlpha = 1;\n  for (let i = 0; i < 4; i++) { c.fillStyle = P.plate; rpath(c, MX[i] - 22, 640, 44, 50, 8); c.fill(); }\n  if (s > 1.7) {\n    c.strokeStyle = P.glow; c.globalAlpha = 0.85; c.lineWidth = 9;\n    c.beginPath(); c.moveTo(280, 672); c.lineTo(hx, 672); c.stroke(); c.globalAlpha = 1;\n    emberGlow(c, hx, 672, 70 + Math.sin(s * 14) * 6, 1);\n  }\n  c.restore();\n\n  // modules\n  const labels = ['PWR 01', 'FIRMWARE', 'DISK 02', 'SCREEN'];\n  for (let i = 0; i < 4; i++) {\n    const t0 = 0.05 + i * 0.08, x = MX[i];\n    const y = MY + Math.sin(s * 1.3 + i) * 3 + (1 - eout(seg(s, t0, t0 + 0.4))) * 40;\n    const a = seg(s, t0, t0 + 0.25);\n    c.save(); c.globalAlpha = a;\n    topFace(c, x, y, MW, MH, P.housing);\n    c.restore();\n    const lit = i === 1 ? seg(s, 3.0, 3.4) : i === 2 ? seg(s, 4.6, 5.0) : i === 3 ? seg(s, 6.0, 6.4) : seg(s, 1.6, 1.9);\n    block(c, x, y, MW, MH, { col: P.housing, a, label: labels[i], glow: lit * 0.5 });\n  }\n\n  const bob = i => Math.sin(s * 1.3 + i) * 3;\n\n  // power module: khaki grille, red button\n  {\n    const x = MX[0], y = MY + bob(0);\n    block(c, x + 90, y - 20, 90, 120, { col: P.plate, r: 10, shadow: false, fringe: false, chips: false });\n    c.fillStyle = mixc(P.plate, P.deep, 0.55);\n    for (let k = 0; k < 6; k++) { rpath(c, x + 58, y - 68 + k * 18, 64, 7, 3); c.fill(); }\n    const pr = s < 1.5 ? 0 : s < 1.65 ? eout(seg(s, 1.5, 1.65)) : lerp(1, 0.45, eout(seg(s, 1.8, 2.2)));\n    const bx = x - 50, by = y - 15;\n    c.save(); c.fillStyle = P.well; c.beginPath(); c.arc(bx, by + 6, 54, 0, Math.PI * 2); c.fill(); c.restore();\n    const bsc = pop(s, 0.3) * (1 - pr * 0.08);\n    if (bsc > 0) {\n      c.save(); c.translate(bx, by - 8 + pr * 10); c.scale(bsc, bsc * (1 - pr * 0.06));\n      c.fillStyle = mixc(P.live, P.deep, 0.45); c.beginPath(); c.arc(0, 8, 42, 0, Math.PI * 2); c.fill();\n      const g = c.createRadialGradient(-14, -16, 0, 0, 0, 42);\n      g.addColorStop(0, mixc(P.live, P.bone, 0.3)); g.addColorStop(0.5, P.live); g.addColorStop(1, mixc(P.live, P.deep, 0.25));\n      c.fillStyle = g; c.beginPath(); c.arc(0, 0, 42, 0, Math.PI * 2); c.fill();\n      c.strokeStyle = P.bone; c.lineWidth = 6; c.lineCap = 'round';\n      c.beginPath(); c.arc(0, 2, 17, -Math.PI * 0.3, Math.PI * 1.3); c.stroke();\n      c.beginPath(); c.moveTo(0, -20); c.lineTo(0, -2); c.stroke();\n      c.restore();\n    }\n    emberGlow(c, bx, by, 150, seg(s, 1.55, 1.8) * (0.8 + Math.sin(s * 5) * 0.1));\n    burst(c, bx, by, s, 1.55, { col: P.glow, n: 12, r: 90 });\n    knob(c, x + 90, y + 70, 16, { rot: 0.4 });\n  }\n\n  // firmware module: rows of bone cells warming up\n  {\n    const x = MX[1], y = MY + bob(1);\n    block(c, x, y - 30, 250, 130, { col: P.well, r: 12, shadow: false, fringe: false, chips: false });\n    for (let r = 0; r < 3; r++) for (let k = 0; k < 6; k++) {\n      const n = r * 6 + k, w = seg(s, 3.0 + n * 0.04, 3.2 + n * 0.04);\n      const cx = x - 100 + k * 40, cy = y - 66 + r * 36;\n      c.fillStyle = mixc(mixc(P.bone, P.plate, 0.5).replace(/rgb\\(|\\)/g, '').split(',').map(v => (+v).toString(16).padStart(2, '0')).reduce((a2, v) => a2 + v, '#'), P.glow, w * (0.75 + 0.25 * Math.sin(s * 9 + n)));\n      rpath(c, cx - 14, cy - 10, 28, 20, 5); c.fill();\n    }\n    emberGlow(c, x, y - 30, 160, seg(s, 3.0, 3.6) * 0.5);\n    panelText(c, 'CHECKS OUT', x + 140, y + 92, { size: 16, col: P.well, align: 'right' });\n  }\n\n  // disk module: platter spinning up and a gauge\n  {\n    const x = MX[2], y = MY + bob(2);\n    const u = clamp(s - 3.5, 0, 1.5), ang = 9 * (u * u / 3) + 9 * Math.max(0, s - 5);\n    const px = x - 50, py = y - 15;\n    c.fillStyle = P.well; c.beginPath(); c.arc(px, py, 84, 0, Math.PI * 2); c.fill();\n    const g = c.createRadialGradient(px - 24, py - 28, 0, px, py, 74);\n    g.addColorStop(0, P.bone); g.addColorStop(1, mixc(P.bone, P.plate, 0.45));\n    c.fillStyle = g; c.beginPath(); c.arc(px, py, 74, 0, Math.PI * 2); c.fill();\n    c.save(); c.translate(px, py); c.rotate(ang);\n    c.strokeStyle = P.well; c.lineWidth = 5; c.lineCap = 'round';\n    for (let k = 0; k < 4; k++) {\n      const t = k * Math.PI / 2;\n      c.beginPath(); c.moveTo(Math.cos(t) * 18, Math.sin(t) * 18); c.lineTo(Math.cos(t) * 62, Math.sin(t) * 62); c.stroke();\n    }\n    const blur = seg(s, 4.2, 5);\n    c.globalAlpha = blur * 0.35; c.fillStyle = P.plate; c.beginPath(); c.arc(0, 0, 66, 0, Math.PI * 2); c.fill();\n    c.restore();\n    c.fillStyle = P.well; c.beginPath(); c.arc(px, py, 14, 0, Math.PI * 2); c.fill();\n    dial(c, x + 100, y - 40, 44, eout(seg(s, 3.5, 5.2)) * 0.9 + Math.sin(s * 30) * 0.01 * seg(s, 5, 5.3));\n    knob(c, x + 100, y + 40, 14, { rot: ang * 0.2 });\n    emberGlow(c, px, py, 120, seg(s, 4.6, 5.0) * 0.4);\n  }\n\n  // screen module: a tiny desktop lights up\n  {\n    const x = MX[3], y = MY + bob(3), on = eout(seg(s, 6.0, 6.4));\n    const sx = x, sy = y - 25, w = 250, h = 160;\n    screen(c, sx, sy, w, h, { on });\n    if (on > 0) {\n      c.save(); rpath(c, sx - w / 2, sy - h / 2, w, h, 10); c.clip();\n      c.fillStyle = mixc(P.plate, P.deep, 0.3); c.globalAlpha = on;\n      c.fillRect(sx - w / 2, sy + h / 2 - 22, w, 22);\n      c.globalAlpha = 1;\n      for (let k = 0; k < 3; k++) {\n        const sc = pop(s, 6.35 + k * 0.08, 0.3);\n        if (sc <= 0) continue;\n        c.save(); c.translate(sx - 100, sy - 52 + k * 36); c.scale(sc, sc);\n        c.fillStyle = P.bone; rpath(c, -12, -12, 24, 24, 5); c.fill(); c.restore();\n      }\n      const ws = pop(s, 6.6, 0.4);\n      if (ws > 0) {\n        c.save(); c.translate(sx + 25, sy - 8); c.scale(ws, ws);\n        c.fillStyle = P.bone; rpath(c, -70, -45, 140, 90, 6); c.fill();\n        c.fillStyle = P.plate; rpath(c, -70, -45, 140, 16, 6); c.fill();\n        c.fillStyle = P.well;\n        for (let k = 0; k < 3; k++) c.fillRect(-56, -16 + k * 16, 70 + hash(k, 3) * 40 - 20, 6);\n        c.restore();\n      }\n      c.restore();\n      emberGlow(c, sx, sy, 230, on * (0.55 + Math.sin(s * 3) * 0.05));\n    }\n    panelText(c, on > 0.5 ? 'ALL GOOD' : 'NO SIGNAL', x + 140, y + 92, { size: 16, col: P.well, align: 'right' });\n  }\n  c.restore();\n\n  captions(c, 'fig. 03', 'power button to desktop', 'boot seq. ' + (s < 1.5 ? 'idle' : s < 6 ? 'running' : 'done'));\n  kin(c, 'POWER', 800, 190, s, 1.5, { size: 104, col: P.well, out: 3.4 });\n  kin(c, 'BOOTED', 800, 190, s, 6.0, { size: 104, col: P.well });\n}",
+          "multiply-accumulate": "function macTile(c, x, y, sz, num, o = {}) {\n  const { sc = 1, sq = 0, glow = 0, seed = 1 } = o;\n  if (sc <= 0) return;\n  if (glow > 0) emberGlow(c, x, y, sz * 1.25 * sc, glow);\n  block(c, x, y, sz, sz, { col: P.bone, r: 14, sc, sq, chips: true });\n  c.save(); c.translate(x, y); c.scale(sc * (1 + sq), sc * (1 - sq));\n  // tiny printed numerals in rows\n  c.fillStyle = P.well; c.font = FM(9, 400); c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.globalAlpha = 0.55;\n  for (let r = 0; r < 4; r++) {\n    let t = '';\n    for (let k = 0; k < 7; k++) t += Math.floor(hash(seed * 13 + r, k) * 10);\n    c.fillText(t, -sz / 2 + 14, -sz / 2 + 18 + r * 11);\n  }\n  c.globalAlpha = 1;\n  c.font = FM(Math.round(sz * 0.24), 500); c.textAlign = 'center';\n  c.fillStyle = P.well; c.fillText(num, 0, sz * 0.14);\n  panelText(c, 'w' + seed, sz / 2 - 14, sz / 2 - 16, { size: 12, col: P.well, align: 'right', a: 0.7 });\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  captions(c, 'fig. 05 — multiply, accumulate', 'how a gpu runs an ai model', 'mac unit · macro');\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1.2], [1.5, 800, 450, 1.1], [3, 800, 445, 1.17], [4, 800, 480, 1.1], [5, 800, 486, 1.13]]);\n\n  // olive housing and the slot\n  block(c, 800, 500, 1240, 520, { col: P.housing, r: 30, label: 'ARRAY 05 · MAC', lsize: 22 });\n  block(c, 800, 432, 1120, 190, { col: P.plate, r: 18, shadow: false, fringe: false });\n  c.fillStyle = P.well; rpath(c, 270, 372, 1060, 120, 16); c.fill();\n  c.fillStyle = mixc(P.well, P.bone, 0.08); c.fillRect(280, 376, 1040, 6);\n  // grille + screws\n  c.fillStyle = mixc(P.plate, P.deep, 0.55);\n  for (let i = 0; i < 9; i++) { rpath(c, 250 + i * 26, 600, 12, 90, 6); c.fill(); }\n  for (let i = 0; i < 9; i++) { rpath(c, 1130 + i * 26, 600, 12, 90, 6); c.fill(); }\n  [[210, 270], [1390, 270], [210, 730], [1390, 730]].forEach(([x, y]) => knob(c, x, y, 13, { rot: x * 0.01 }));\n\n  // result chute under the unit\n  c.fillStyle = mixc(P.housing, P.deep, 0.6); rpath(c, 712, 540, 176, 210, 14); c.fill();\n  c.fillStyle = P.well; rpath(c, 722, 548, 156, 196, 10); c.fill();\n\n  const heat = eout(seg(s, 3, 3.6));\n  const pulse = 0.85 + 0.15 * Math.sin(s * 7);\n\n  // result tile drops out at 4\n  if (s >= 4) {\n    const p = eout(seg(s, 4, 4.45));\n    const ry = lerp(440, 652, p) + (s > 4.5 ? Math.sin(s * 3) * 2 : 0);\n    macTile(c, 800, ry, 130, '0.51', { sq: land(s, 4.45, 0.18), glow: (0.75 + 0.15 * Math.sin(s * 6)) * (1 - 0.3 * seg(s, 4.5, 5)), seed: 9 });\n    burst(c, 800, 720, s, 4.45, { col: P.glow, n: 10, r: 90 });\n  }\n\n  // input tiles slide into the unit\n  const sl = eio(seg(s, 1.5, 2.35));\n  const bob = Math.sin(s * 2.2) * 3 * (1 - sl);\n  macTile(c, lerp(430, 760, sl), 432 + bob, 120, '0.73', { seed: 3 });\n  macTile(c, lerp(1170, 840, sl), 432 - bob, 120, '0.70', { seed: 4 });\n  if (s > 1.5 && s < 2.5) {\n    streaks(c, lerp(430, 760, sl) - 70, 432, 1, (1 - sl) * 0.6, { len: 160, col: P.bone });\n    streaks(c, lerp(1170, 840, sl) + 70, 432, -1, (1 - sl) * 0.6, { len: 160, col: P.bone });\n  }\n\n  // the one live red module\n  const imp = pop(s, 2.35, 0.3);\n  const sqU = land(s, 2.35, 0.08);\n  const sh = shake(s, 2.35, 5, 0.25);\n  const ux = 800 + sh, uy = 418;\n  emberGlow(c, ux, uy + 20, 260 + heat * 140, heat * pulse * 0.9);\n  block(c, ux, uy, 260, 250, { col: P.live, r: 26, sq: sqU, glow: heat * pulse, label: heat > 0.5 ? 'RUNS HOT' : 'MAC 01', lsize: 22 });\n  // ember warmth inside the paint\n  if (heat > 0) {\n    c.save(); c.globalAlpha = heat * 0.45 * pulse;\n    const g = c.createRadialGradient(ux, uy + 10, 0, ux, uy + 10, 150);\n    g.addColorStop(0, P.glow); g.addColorStop(1, P.glow + '00');\n    c.fillStyle = g; rpath(c, ux - 130, uy - 125, 260, 250, 26); c.fill();\n    c.restore();\n  }\n  screen(c, ux, uy - 40, 170, 70, { on: heat * pulse });\n  panelText(c, '× +', ux, uy - 40, { size: 40, col: heat > 0.3 ? P.bone : P.ind, align: 'center', a: 0.9 });\n  knob(c, ux - 70, uy + 40, 14, { rot: s * (0.5 + heat * 4) });\n  knob(c, ux + 70, uy + 40, 14, { rot: -s * (0.5 + heat * 4) });\n  if (imp > 0 && s < 2.8) flash(c, (1 - seg(s, 2.35, 2.7)) * 0.12, P.bone);\n  burst(c, ux, uy, s, 3, { col: P.glow, n: 12, r: 190 });\n  c.restore();\n\n  kin(c, 'MULTIPLY', 800, 150, s, 1.5, { size: 96, col: P.deep, out: 3.3 });\n  kin(c, 'ACCUMULATE', 800, 150, s, 3.5, { size: 96, col: P.deep });\n}",
+          "thousands-of-little-cores": "// mx: blend two colours given as hex or rgb() strings (mixc only reads hex)\nfunction cparse(x) {\n  if (x[0] === '#') return [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16));\n  const m = x.match(/[\\d.]+/g) || [0, 0, 0];\n  return [+m[0], +m[1], +m[2]];\n}\nfunction mx(a, b, t) {\n  const A = cparse(a), B = cparse(b);\n  return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * clamp(t))).join(',') + ')';\n}\n\n// iso projection of the GPU grid\nconst GX = 960, GY = 310, GDX = 40, GDY = 20;\nfunction gpt(i, j) { return [GX + (i - j) * GDX, GY + (i + j + 1) * GDY]; }\n\n// isoBox: an isometric slab, top diamond centred on cx, cy, sides dep deep\nfunction isoBox(c, cx, cy, hw, hh, dep, col, o = {}) {\n  const { top = mx(col, P.bone, 0.3), shadow = false, a = 1, fringe = false, stip = true } = o;\n  c.save(); c.globalAlpha *= a;\n  if (shadow) {\n    c.save(); c.shadowColor = P.shadow; c.shadowBlur = 50; c.shadowOffsetY = 30; c.shadowOffsetX = 14;\n    c.globalAlpha *= 0.55; c.fillStyle = P.shadow;\n    c.beginPath(); c.moveTo(cx - hw, cy + dep); c.lineTo(cx, cy + hh + dep); c.lineTo(cx + hw, cy + dep); c.lineTo(cx, cy - hh + dep); c.closePath(); c.fill();\n    c.restore();\n  }\n  const L = () => { c.beginPath(); c.moveTo(cx - hw, cy); c.lineTo(cx, cy + hh); c.lineTo(cx, cy + hh + dep); c.lineTo(cx - hw, cy + dep); c.closePath(); };\n  const R = () => { c.beginPath(); c.moveTo(cx, cy + hh); c.lineTo(cx + hw, cy); c.lineTo(cx + hw, cy + dep); c.lineTo(cx, cy + hh + dep); c.closePath(); };\n  const T = () => { c.beginPath(); c.moveTo(cx - hw, cy); c.lineTo(cx, cy - hh); c.lineTo(cx + hw, cy); c.lineTo(cx, cy + hh); c.closePath(); };\n  if (fringe) {\n    c.save(); c.lineWidth = 2; c.globalAlpha *= 0.3; c.lineJoin = 'round';\n    const sil = (ox, oy) => { c.beginPath(); c.moveTo(cx - hw + ox, cy + oy); c.lineTo(cx + ox, cy - hh + oy); c.lineTo(cx + hw + ox, cy + oy);\n      c.lineTo(cx + hw + ox, cy + dep + oy); c.lineTo(cx + ox, cy + hh + dep + oy); c.lineTo(cx - hw + ox, cy + dep + oy); c.closePath(); c.stroke(); };\n    c.strokeStyle = P.fm; sil(-1.5, -1); c.strokeStyle = P.fc; sil(1.5, 1); c.restore();\n  }\n  if (dep > 0) {\n    c.fillStyle = col; L(); c.fill();\n    c.fillStyle = mx(col, P.deep, 0.38); R(); c.fill();\n  }\n  const g = c.createLinearGradient(cx - hw, cy - hh, cx + hw * 0.4, cy + hh);\n  g.addColorStop(0, mx(top, P.bone, 0.25)); g.addColorStop(1, mx(top, top, 0));\n  c.fillStyle = g; T(); c.fill();\n  // chamfer highlight along the front edges of the top\n  c.strokeStyle = P.bone; c.globalAlpha *= 0.35; c.lineWidth = 1.5;\n  c.beginPath(); c.moveTo(cx - hw, cy); c.lineTo(cx, cy + hh); c.lineTo(cx + hw, cy); c.stroke();\n  c.globalAlpha = a;\n  if (stip) {\n    c.globalAlpha = a * 0.22; c.fillStyle = texture('grain', { col: P.deep, size: 1, density: 0.3 });\n    if (dep > 0) { L(); c.fill(); R(); c.fill(); }\n    T(); c.fill();\n  }\n  c.restore();\n}\n\nfunction waveL(s, i, j) {\n  let v = 0;\n  for (const t0 of [3.5, 5.5, 6.25]) {\n    const l = s - t0 - (i + j) / 14 * 0.45;\n    if (l >= 0 && l < 0.65) v = Math.max(v, l < 0.07 ? l / 0.07 : 1 - eio((l - 0.07) / 0.58));\n  }\n  return v;\n}\n\nfunction draw(c, s, d) {\n  const T = [1.5, 2.6, 3.7, 4.8];\n  const coreGrey = mx(P.bone, P.plate, 0.25);\n  c.save();\n  camera(c, s, [[0, 820, 470, 1], [3.4, 800, 455, 1.03], [3.62, 830, 450, 1.09], [4.6, 820, 455, 1.06], [7, 800, 450, 1.1]]);\n\n  // ---- GPU tray\n  const tcx = GX, tcy = GY + 8 * GDY, thw = 9.2 * GDX, thh = 9.2 * GDY;\n  isoBox(c, tcx, tcy, thw, thh, 54, P.housing, { shadow: true, fringe: true });\n  isoBox(c, tcx, tcy + 4, thw - 26, thh - 13, 0, P.plate, { top: mx(P.plate, P.deep, 0.35) });\n  for (const [ci, cj] of [[-0.3, -0.3], [8.3, -0.3], [8.3, 8.3], [-0.3, 8.3]]) {\n    const [x, y] = gpt(ci, cj); c.fillStyle = P.well; c.beginPath(); c.ellipse(x, y - GDY, 5, 3, 0, 0, Math.PI * 2); c.fill();\n  }\n  // printed on the faces\n  c.save(); c.translate(tcx - thw + 30, tcy + 30); c.transform(1, 0.5, 0, 1, 0, 0);\n  panelText(c, 'GPU TRAY · 64 CORES', 0, 0, { size: 22, col: P.bone }); c.restore();\n  c.save(); c.translate(tcx + 40, tcy + thh + 6); c.transform(1, -0.5, 0, 1, 0, 0);\n  panelText(c, 'WIDE NOT FAST', 0, 0, { size: 18, col: P.well }); c.restore();\n\n  // wave glow onto the tray\n  let wsum = 0;\n  for (let k = 0; k < 15; k++) wsum += waveL(s, Math.min(k, 7), k - Math.min(k, 7));\n  emberGlow(c, tcx, tcy, 420, wsum / 15 * 0.8);\n\n  for (let k = 0; k <= 14; k++) for (let i = 0; i < 8; i++) {\n    const j = k - i; if (j < 0 || j > 7) continue;\n    const [x, y] = gpt(i, j);\n    const t0 = 0.05 + k * 0.035, ent = eout(seg(s, t0, t0 + 0.35));\n    if (ent <= 0) continue;\n    const Lv = waveL(s, i, j);\n    const lift = (1 - ent) * -70 - Lv * 6 + Math.sin(s * 2.2 + i * 0.7 + j) * 0.8;\n    const col = mx(coreGrey, P.live, Lv);\n    isoBox(c, x, y - 8 + lift, GDX * 0.72, GDY * 0.72, 12, col, { top: mx(P.bone, P.live, Lv), a: ent, stip: false });\n    c.fillStyle = Lv > 0.5 ? P.glow : P.well; c.globalAlpha = ent * 0.85;\n    c.beginPath(); c.ellipse(x, y - 8 + lift, 6, 3, 0, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1;\n    if (Lv > 0.25) emberGlow(c, x, y - 8 + lift, 46, Lv * 0.5);\n  }\n  burst(c, tcx, tcy - 40, s, 3.5, { col: P.glow, n: 14, r: 260 });\n\n  // ---- CPU module\n  const cx = 290, cy = 545;\n  isoBox(c, cx, cy, 150, 75, 90, P.housing, { shadow: true, fringe: true });\n  isoBox(c, cx, cy + 2, 118, 59, 0, P.well, { top: P.well });\n  c.save(); c.translate(cx - 140, cy + 40); c.transform(1, 0.5, 0, 1, 0, 0);\n  panelText(c, 'CPU · CORE 01', 0, 0, { size: 22, col: P.bone }); c.restore();\n  c.save(); c.translate(cx + 28, cy + 92); c.transform(1, -0.5, 0, 1, 0, 0);\n  panelText(c, 'ONE BY ONE', 0, 0, { size: 17, col: P.well }); c.restore();\n  dial(c, cx + 85, cy + 62, 24, seg(s, 1.5, 7) * 0.6);\n  const order = [[0, 0, 0], [1, 0, 1], [0, 1, 3], [1, 1, 2]];\n  for (const [i, j, n] of order) {\n    const x = cx + (i - j) * 52, y = cy + (i + j - 1) * 26 - 12;\n    const on = seg(s, T[n], T[n] + 0.25) * (n < 3 ? 1 - seg(s, T[n + 1], T[n + 1] + 0.3) : 1);\n    const done = n < 3 && s > T[n + 1] + 0.3;\n    const pulse = on * (0.85 + Math.sin(s * 6) * 0.15);\n    const lift = on * -6 + Math.sin(s * 1.8 + n) * 0.8;\n    isoBox(c, x, y + lift, 40, 20, 18, mx(coreGrey, P.glow, pulse * 0.8),\n      { top: mx(P.bone, P.glow, pulse * 0.85), stip: false });\n    c.fillStyle = P.well; c.beginPath(); c.ellipse(x, y + lift, 8, 4, 0, 0, Math.PI * 2); c.fill();\n    if (on > 0) emberGlow(c, x, y + lift, 110, pulse * 0.8);\n    if (done) tick(c, x, y - 4, 0.35 * pop(s, T[n + 1] + 0.3), P.well);\n  }\n  c.restore();\n\n  // ---- type that stays put\n  const nOn = s < 1.5 ? 0 : s < 2.6 ? 1 : s < 3.7 ? 2 : s < 4.8 ? 3 : 4;\n  pill(c, 'CORE ' + Math.max(1, nOn) + '/4', 290, 790, pop(s, 1.5), { fill: P.well, txt: P.bone, size: 26 });\n  pill(c, '64 / 64 LIVE', 960, 790, pop(s, 3.5), { fill: P.well, txt: P.bone, size: 26 });\n  kin(c, 'ONE AT A TIME', 800, 160, s, 1.5, { size: 84, col: P.well, out: 3.35 });\n  kin(c, 'ALL AT ONCE', 800, 160, s, 3.5, { size: 96, col: P.well, hl: [2], hlCol: P.housing });\n  captions(c, 'fig. 02 — thousands of little cores', 'how gpus actually work', 'cpu ×4 · gpu ×64');\n}"
+        },
+        "at": 1791048403467,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.3602702000000002
+      }
+    }
+  ]
+}

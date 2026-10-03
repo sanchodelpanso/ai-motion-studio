@@ -1,0 +1,281 @@
+{
+  "id": "mint-maquette",
+  "name": "Mint Maquette",
+  "at": 1791020490347,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1791020490347,
+      "notes": "Mix: Minimal Low Poly Geometry × Architectural Decomposition.\n\nMinimal Low Poly Geometry's poster world — simple cream blocks with ruled windows, lollipop trees, a mint ground, exactly one vermilion path that leads the eye, serif all-caps headings and little numbered flag-tags — built as a physical architect's scale model and photographed the way Architectural Decomposition is: soft overcast studio light, gentle ambient occlusion in every joint, blurred cool-grey contact shadows, and a seamless pale paper cyclorama with faint plan drawings on it.\n\nThe materials are a model-maker's: cream card and foam board, a mint baseboard, the vermilion path as painted card or a taut red string, flags as tiny pins. A little depth of field makes it feel tabletop-sized. Made for cloud and scale: cities of servers, crowds of users, roads of traffic.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "one-server-then-a-city",
+          "title": "One Server, Then a City",
+          "perspective": "wide establishing shot",
+          "domain": "How Software Scales From 1 to 10 Million Users",
+          "brief": "Tight on a single cream server block with one tiny figure, then the camera pulls back wide as more blocks, a gate block, a cache and a database tower grow across the mint baseboard, the vermilion path branching to each.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Tight on one cream server block and a single tiny figure; one vermilion path."
+            ],
+            [
+              2,
+              "The camera pulls back; a gate block and two more servers appear."
+            ],
+            [
+              4.5,
+              "A database tower and a cache block rise; the path branches."
+            ],
+            [
+              6.5,
+              "Wide: dozens of blocks and figures, with flags pinned at the start and the end."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "1 USER"
+            ],
+            [
+              6.5,
+              "10,000,000 USERS"
+            ]
+          ]
+        },
+        {
+          "id": "the-gate-spreads-the-crowd",
+          "title": "The Gate Spreads the Crowd",
+          "perspective": "top-down plan",
+          "domain": "How Load Balancers Actually Work",
+          "brief": "Straight down on the baseboard: a crowd of tiny cream figure-pins enters from the left through a gate block, and the vermilion path forks into three lanes toward three server blocks, filling them evenly one figure at a time.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Top-down: a gate block and three server blocks, with a crowd at the left."
+            ],
+            [
+              1.5,
+              "Figures pass the gate one by one."
+            ],
+            [
+              3,
+              "The vermilion path forks into three lanes."
+            ],
+            [
+              5,
+              "Each server collects an even row of figures."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "ROUND ROBIN"
+            ]
+          ]
+        },
+        {
+          "id": "rows-without-end",
+          "title": "Rows Without End",
+          "perspective": "3D perspective at eye level",
+          "domain": "How Millions of Servers Work Together",
+          "brief": "Eye level, low on the baseboard, looking down a long aisle of identical cream rack blocks with ruled vents receding into soft focus. A vermilion string runs along the aisle floor and a tiny figure walks it toward the camera.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Eye level in a long aisle of identical racks; the far end is soft."
+            ],
+            [
+              1.5,
+              "The vermilion string runs along the aisle floor."
+            ],
+            [
+              3,
+              "A tiny figure walks toward the camera along it."
+            ],
+            [
+              4.5,
+              "A flag-tag pinned on one rack comes into focus."
+            ]
+          ],
+          "type": [
+            [
+              4.5,
+              "40,000 RACKS"
+            ]
+          ]
+        },
+        {
+          "id": "letters-on-the-belt",
+          "title": "Letters on the Belt",
+          "perspective": "isometric diorama",
+          "domain": "How Message Queues Actually Work",
+          "brief": "A producer block drops cream letter tiles onto a vermilion conveyor belt that carries them to a row of three consumer blocks, which pick them off in turn. When one consumer stops, tiles pile up waiting on the belt.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Producer, conveyor and three consumers on the mint baseboard."
+            ],
+            [
+              1.5,
+              "Tiles drop onto the vermilion belt one by one."
+            ],
+            [
+              3.5,
+              "The consumers pick tiles off in turn."
+            ],
+            [
+              5,
+              "One consumer stops; tiles queue up on the belt."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "PUBLISH"
+            ],
+            [
+              5,
+              "WAITING: 6"
+            ]
+          ]
+        },
+        {
+          "id": "rent-a-room-in-the-cloud",
+          "title": "Rent a Room in the Cloud",
+          "perspective": "cutaway or cross-section",
+          "domain": "How Cloud Computing Actually Works",
+          "brief": "A large cream data-centre block in front of three small houses; its facade lifts away to show floors of identical rooms. Vermilion paths run from each house to one room, while the rest of the floors stay bare card.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "A large cream data-centre block, with three small houses in front."
+            ],
+            [
+              1.5,
+              "Its facade lifts away to show floors of identical rooms."
+            ],
+            [
+              3.5,
+              "A vermilion path runs from the first house to one room."
+            ],
+            [
+              5,
+              "Two more paths connect the other houses to their rooms."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "THE CLOUD"
+            ],
+            [
+              5,
+              "SOMEONE ELSE'S COMPUTER"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "realistic",
+        "medium": "Photographed architect's scale model: cream card and foam-board blocks on a mint baseboard, joined by one vermilion path, under soft overcast studio light on a pale paper cyclorama.",
+        "palette": {
+          "paper": "#E9EAE6",
+          "inks": [
+            {
+              "color": "#A8D3C2",
+              "role": "mint baseboard: the ground everything stands on"
+            },
+            {
+              "color": "#F3EAD9",
+              "role": "cream card: the body of every block, building, machine and figure"
+            },
+            {
+              "color": "#E2D2B6",
+              "role": "beige shade faces and cut foam edges"
+            },
+            {
+              "color": "#E1542D",
+              "role": "vermilion: the one path or flow, painted card or string"
+            },
+            {
+              "color": "#2A2A28",
+              "role": "charcoal ruled windows, pins, flag-tags and small details"
+            },
+            {
+              "color": "#8CBAA7",
+              "role": "darker mint for recessed ground, road cuts and shade on the base"
+            }
+          ],
+          "limit": 6
+        },
+        "texture": "Physical model texture at millimetre scale: matte card with faint fibre, crisp cut foam edges, the vermilion slightly glossier as paint. Faint grey plan drawings printed on the backdrop.",
+        "shading": "Soft overcast studio light from high front-left: a big diffuse key with gentle ambient occlusion in every corner and joint. Low contrast, values held in creams and mints.",
+        "shadows": "Soft cool-grey (#A7A8A8) contact shadows under every block onto the mint base, blurred, never black and never coloured.",
+        "line": "No outlines. Windows, vents and doors are ruled charcoal rectangles printed on or cut into the card. Faint thin grey plan drawings on the backdrop only.",
+        "camera": {
+          "projection": "perspective",
+          "lens": 70,
+          "note": "High three-quarter view looking down about 30 to 40° at the model, mild perspective and a slight shallow depth of field like a tabletop model photograph. Slow slides and dollies along the path."
+        },
+        "composition": "Clusters of small cream blocks strung along one vermilion path on the mint baseboard, with open mint between clusters. The baseboard sits on a round plinth of paper floor that curves up into the backdrop. Serif headings sit off to the side.",
+        "type": "Charcoal condensed serif all caps on short underline rules, set flat in the frame like poster annotations, off the model; numbers on tiny white-on-black flag-tags pinned into the model.",
+        "signatures": [
+          "A physical tabletop scale model: matte cream card blocks with ruled charcoal windows on a mint baseboard",
+          "Exactly one vermilion path or string that the eye follows through the model",
+          "Soft overcast studio light with gentle ambient occlusion and blurred grey contact shadows",
+          "Tiny black flag-tags with white numerals pinned into the model",
+          "A pale seamless paper cyclorama with faint plan drawings, and serif all-caps annotations beside the model"
+        ],
+        "avoid": [
+          "Flat 2D vector fills or outlines",
+          "Concrete or photoreal city materials",
+          "Several saturated colours or neon",
+          "Hard sunlight, crisp cast shadows or dramatic contrast",
+          "Wide-angle distortion",
+          "Dark backgrounds",
+          "Sans-serif tech HUD type"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "the vermilion path, or a part painted vermilion"
+          },
+          {
+            "label": "inactive",
+            "treatment": "bare cream card, slightly in shade"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a black flag-tag with a white numeral pinned beside it"
+          },
+          {
+            "label": "error",
+            "treatment": "the vermilion string goes slack or is cut, its end dangling"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "// ───────── Mint Maquette: an architect's scale model photographed under soft studio light ─────────\nconst P = {\n  bg: '#E9EAE6',      // seamless pale paper cyclorama\n  bg2: '#F6F1E6',     // raised surface: a light cream card\n  ink: '#2A2A28',     // charcoal: type, windows, pins\n  ind: '#F7F3EA',     // type on charcoal or vermilion\n  muted: '#6E6E6A',   // secondary annotation (charcoal tint)\n  dim: '#C9CBC5',     // inactive, faint (charcoal tint toward paper)\n  shadow: '#A7A8A8',  // cool-grey contact shadow\n  deep: '#2A2A28',    // plates, frame behind transitions\n  accent: '#E1542D',  // the one vermilion path\n  warn: '#B8452A',    // a cost: a deeper vermilion\n  // colour language\n  ground: '#A8D3C2',  // mint baseboard: the ground everything stands on\n  card: '#F3EAD9',    // cream card: the body of every block, building, machine, figure\n  shade: '#E2D2B6',   // beige shade faces and cut foam edges\n  path: '#E1542D',    // vermilion: the one path or flow\n  detail: '#2A2A28',  // charcoal windows, pins, flag-tags, small details\n  recess: '#8CBAA7',  // darker mint: recessed ground, road cuts, shade on the base\n};\n\nconst LOOK = {\n  shadow: true,\n  r: 4,\n  line: null,\n  font: \"'Source Serif 4 Variable', serif\",\n  weight: 600,\n  mono: \"'DM Mono', 'JetBrains Mono', monospace\",\n};\n\n// the paper cyclorama: a soft sweep, a paper floor curving up, faint plan drawings\nfunction background(c, s) {\n  const g = c.createLinearGradient(0, 0, 0, H);\n  g.addColorStop(0, '#E2E3DF');\n  g.addColorStop(0.55, '#ECEDE9');\n  g.addColorStop(1, '#E7E8E4');\n  c.fillStyle = g;\n  c.fillRect(0, 0, W, H);\n  // the paper floor: a pale round pool where the model sits\n  c.save();\n  c.translate(800, 690);\n  c.scale(1, 0.38);\n  const f = c.createRadialGradient(0, 0, 0, 0, 0, 900);\n  f.addColorStop(0, 'rgba(247,246,242,0.85)');\n  f.addColorStop(0.6, 'rgba(242,242,238,0.35)');\n  f.addColorStop(1, 'rgba(233,234,230,0)');\n  c.fillStyle = f;\n  c.beginPath(); c.arc(0, 0, 900, 0, Math.PI * 2); c.fill();\n  c.restore();\n  // faint plan drawings printed on the backdrop\n  const dx = Math.sin(s * 0.06) * 8, dy = Math.cos(s * 0.05) * 4;\n  c.save();\n  c.translate(dx, dy);\n  c.strokeStyle = 'rgba(42,42,40,0.075)';\n  c.lineWidth = 1;\n  const plans = [[110, 70, 300, 190], [1180, 60, 320, 210], [1260, 600, 250, 170], [90, 620, 230, 160]];\n  plans.forEach(([x, y, w, h], i) => {\n    c.strokeRect(x, y, w, h);\n    c.beginPath();\n    c.moveTo(x + w * (0.35 + hash(i, 1) * 0.2), y); c.lineTo(x + w * (0.35 + hash(i, 1) * 0.2), y + h);\n    c.moveTo(x, y + h * (0.45 + hash(i, 2) * 0.2)); c.lineTo(x + w * 0.6, y + h * (0.45 + hash(i, 2) * 0.2));\n    // dimension line with end ticks\n    c.moveTo(x, y - 14); c.lineTo(x + w, y - 14);\n    c.moveTo(x, y - 20); c.lineTo(x, y - 8);\n    c.moveTo(x + w, y - 20); c.lineTo(x + w, y - 8);\n    c.stroke();\n    // a door swing\n    c.beginPath();\n    c.arc(x + w, y + h, 26, Math.PI, Math.PI * 1.5);\n    c.stroke();\n  });\n  // a site circle with a crosshair\n  c.beginPath(); c.arc(520, 150, 70, 0, Math.PI * 2);\n  c.moveTo(430, 150); c.lineTo(610, 150); c.moveTo(520, 60); c.lineTo(520, 240);\n  c.stroke();\n  // a construction grid, very faint\n  c.strokeStyle = 'rgba(42,42,40,0.035)';\n  c.beginPath();\n  for (let x = 40; x < W; x += 80) { c.moveTo(x, 0); c.lineTo(x, 330); }\n  for (let y = 30; y < 330; y += 80) { c.moveTo(0, y); c.lineTo(W, y); }\n  c.stroke();\n  c.restore();\n}\n\n// the finish: matte card tooth and a touch of tabletop depth of field at the edges\nfunction overlay(c, s) {\n  const t = c.createLinearGradient(0, 0, 0, H);\n  t.addColorStop(0, 'rgba(236,237,233,0.22)');\n  t.addColorStop(0.14, 'rgba(236,237,233,0)');\n  t.addColorStop(0.9, 'rgba(236,237,233,0)');\n  t.addColorStop(1, 'rgba(236,237,233,0.18)');\n  c.fillStyle = t;\n  c.fillRect(0, 0, W, H);\n  grain(c, s, { amount: 0.05, col: P.ink, size: 1.5, density: 0.3, boil: 8 });\n}\n\n// ───────── helpers ─────────\n\n// cshadow(c, x, y, rx, ry, a = .5): a soft, blurred cool-grey contact shadow ellipse\nfunction cshadow(c, x, y, rx, ry, a = 0.5) {\n  if (rx <= 0 || ry <= 0 || a <= 0) return;\n  c.save();\n  c.translate(x, y);\n  c.scale(1, ry / rx);\n  const g = c.createRadialGradient(0, 0, 0, 0, 0, rx);\n  g.addColorStop(0, 'rgba(140,143,145,' + a + ')');\n  g.addColorStop(0.55, 'rgba(167,168,168,' + a * 0.5 + ')');\n  g.addColorStop(1, 'rgba(167,168,168,0)');\n  c.fillStyle = g;\n  c.beginPath(); c.arc(0, 0, rx, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n\n// plinth(c, x, y, w, h, {edge = 22, a = 1}): the mint baseboard centred on x, y, with its cut front edge\nfunction plinth(c, x, y, w, h, o = {}) {\n  const e = o.edge ?? 22, a = o.a ?? 1;\n  if (a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  cshadow(c, x, y + h / 2 + e, w * 0.58, 46, 0.45);\n  c.fillStyle = P.recess;\n  rr(c, x - w / 2, y - h / 2 + e, w, h, 10); c.fill();\n  const g = c.createLinearGradient(0, y - h / 2, 0, y + h / 2);\n  g.addColorStop(0, '#B7DBCD');\n  g.addColorStop(1, P.ground);\n  c.fillStyle = g;\n  rr(c, x - w / 2, y - h / 2, w, h, 10); c.fill();\n  c.fillStyle = texture('grain', { col: '#ffffff', size: 1.5, density: 0.12 });\n  c.globalAlpha *= 0.35;\n  rr(c, x - w / 2, y - h / 2, w, h, 10); c.fill();\n  c.restore();\n}\n\n// block(c, x, y, w, h, dp = 40, {sc, grow, a, win: 'grid'|'vents'|'none', rows, cols, door, top}): a cream card block standing with its footprint centred on x, y\nfunction block(c, x, y, w, h, dp = 40, o = {}) {\n  const sc = o.sc ?? 1, a = o.a ?? 1;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y);\n  c.scale(sc, sc);\n  const hh = Math.max(0, h * (o.grow ?? 1)), ox = dp * 0.55, oy = -dp * 0.45, l = -w / 2, r = w / 2, b = dp * 0.2;\n  cshadow(c, ox * 0.5 + 10, b + oy * 0.4 + 4, w * 0.62 + dp * 0.4, dp * 0.35 + 12, 0.55);\n  if (hh > 0.5) {\n    // shade face (right)\n    const sg = c.createLinearGradient(r, 0, r + ox, 0);\n    sg.addColorStop(0, '#D8C6A7'); sg.addColorStop(1, P.shade);\n    c.fillStyle = sg;\n    c.beginPath();\n    c.moveTo(r, b); c.lineTo(r + ox, b + oy); c.lineTo(r + ox, b + oy - hh); c.lineTo(r, b - hh);\n    c.closePath(); c.fill();\n    // top face\n    c.fillStyle = o.top ?? '#F8F3E8';\n    c.beginPath();\n    c.moveTo(l, b - hh); c.lineTo(r, b - hh); c.lineTo(r + ox, b + oy - hh); c.lineTo(l + ox, b + oy - hh);\n    c.closePath(); c.fill();\n    // front face, lit from high front-left, ambient occlusion at the foot\n    const fg = c.createLinearGradient(0, b - hh, 0, b);\n    fg.addColorStop(0, '#F7F0E3');\n    fg.addColorStop(0.75, P.card);\n    fg.addColorStop(1, '#E6DAC4');\n    c.fillStyle = fg;\n    c.fillRect(l, b - hh, w, hh);\n    const lg = c.createLinearGradient(l, 0, r, 0);\n    lg.addColorStop(0, 'rgba(255,255,255,0.18)'); lg.addColorStop(1, 'rgba(226,210,182,0.25)');\n    c.fillStyle = lg;\n    c.fillRect(l, b - hh, w, hh);\n    // ruled details\n    c.fillStyle = P.detail;\n    const win = o.win ?? 'grid';\n    if (win === 'grid') {\n      const cols = o.cols ?? Math.max(1, Math.round(w / 28));\n      const rows = o.rows ?? Math.max(1, Math.floor((hh - 14) / 30));\n      const cw = (w - 12) / cols, ch = Math.min(30, (hh - 14) / rows);\n      for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {\n        const wy = b - hh + 10 + i * ch;\n        if (wy + ch * 0.45 > b - (o.door ? 26 : 6)) continue;\n        c.globalAlpha = a * 0.85;\n        c.fillRect(l + 6 + j * cw + cw * 0.28, wy, cw * 0.44, ch * 0.45);\n      }\n    } else if (win === 'vents') {\n      c.globalAlpha = a * 0.7;\n      for (let vy = b - hh + 10; vy < b - 8; vy += 9) c.fillRect(l + 8, vy, w - 16, 2);\n    }\n    if (o.door) { c.globalAlpha = a * 0.9; c.fillRect(-7, b - 20, 14, 20); }\n  }\n  c.restore();\n}\n\n// cyl(c, x, y, rad, h, {sc, grow, a, bands = 3}): a cream card drum (the database tower) standing on x, y\nfunction cyl(c, x, y, rad, h, o = {}) {\n  const sc = o.sc ?? 1, a = o.a ?? 1;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y);\n  c.scale(sc, sc);\n  const hh = h * (o.grow ?? 1), ry = rad * 0.32;\n  cshadow(c, 10, 6, rad * 1.35, ry + 14, 0.55);\n  const g = c.createLinearGradient(-rad, 0, rad, 0);\n  g.addColorStop(0, '#F8F2E6'); g.addColorStop(0.55, P.card); g.addColorStop(1, P.shade);\n  c.fillStyle = g;\n  c.beginPath();\n  c.ellipse(0, 0, rad, ry, 0, 0, Math.PI);\n  c.lineTo(-rad, -hh);\n  c.ellipse(0, -hh, rad, ry, 0, Math.PI, 0, true);\n  c.closePath(); c.fill();\n  c.strokeStyle = P.detail; c.lineWidth = 2; c.globalAlpha = a * 0.6;\n  const n = o.bands ?? 3;\n  for (let i = 1; i <= n; i++) {\n    const by = -hh * i / (n + 1);\n    c.beginPath(); c.ellipse(0, by, rad, ry, 0, 0.15, Math.PI - 0.15); c.stroke();\n  }\n  c.globalAlpha = a;\n  c.fillStyle = '#FAF5EC';\n  c.beginPath(); c.ellipse(0, -hh, rad, ry, 0, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n\n// figure(c, x, y, sc = 1, {a, bob}): a tiny cream figure-pin standing with its feet at x, y\nfunction figure(c, x, y, sc = 1, o = {}) {\n  const a = o.a ?? 1;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y);\n  c.scale(sc, sc);\n  cshadow(c, 4, 1, 13, 5, 0.6);\n  const by = -(o.bob ?? 0);\n  const g = c.createLinearGradient(-7, 0, 7, 0);\n  g.addColorStop(0, '#FAF4EA'); g.addColorStop(1, P.shade);\n  c.fillStyle = g;\n  c.beginPath();\n  c.moveTo(-7, by); c.lineTo(7, by); c.lineTo(2.5, by - 22); c.lineTo(-2.5, by - 22);\n  c.closePath(); c.fill();\n  const hg = c.createRadialGradient(-2, by - 29, 1, 0, by - 27, 6);\n  hg.addColorStop(0, '#FCF8F0'); hg.addColorStop(1, P.shade);\n  c.fillStyle = hg;\n  c.beginPath(); c.arc(0, by - 27, 5.5, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n\n// tree(c, x, y, sc = 1, {a}): a lollipop tree on a card stick, standing at x, y\nfunction tree(c, x, y, sc = 1, o = {}) {\n  const a = o.a ?? 1;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y);\n  c.scale(sc, sc);\n  cshadow(c, 10, 2, 22, 8, 0.5);\n  c.fillStyle = P.shade;\n  c.fillRect(-2, -26, 4, 26);\n  const g = c.createRadialGradient(-6, -44, 2, 0, -38, 18);\n  g.addColorStop(0, '#BFE0D2'); g.addColorStop(1, P.recess);\n  c.fillStyle = g;\n  c.beginPath(); c.arc(0, -38, 16, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n\n// flag(c, x, y, n, sc = 1): a pin stuck into the model at x, y with a tiny black flag-tag and a white numeral\nfunction flag(c, x, y, n, sc = 1) {\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y);\n  c.scale(sc, sc);\n  cshadow(c, 6, 1, 8, 3, 0.5);\n  c.strokeStyle = P.detail; c.lineWidth = 2;\n  c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -46); c.stroke();\n  c.fillStyle = P.detail;\n  c.fillRect(0, -46, 30, 20);\n  c.beginPath(); c.arc(0, -47, 3, 0, Math.PI * 2); c.fill();\n  c.fillStyle = P.ind;\n  c.font = FM(13, 500);\n  c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.fillText(String(n), 15, -35.5);\n  c.restore();\n}\n\n// route(c, pts, p = 1, {lw = 14, string = false, a}): the vermilion path along points [[x,y],…] drawing on as p 0→1; returns its head [x, y]\nfunction route(c, pts, p = 1, o = {}) {\n  if (!pts || pts.length < 2) return pts ? pts[0] : [0, 0];\n  const lens = [];\n  let tot = 0;\n  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); lens.push(l); tot += l; }\n  let rem = tot * clamp(p);\n  const sub = [pts[0]];\n  for (let i = 1; i < pts.length && rem > 0; i++) {\n    const l = lens[i - 1];\n    if (rem >= l) { sub.push(pts[i]); rem -= l; }\n    else { const k = rem / l; sub.push([lerp(pts[i - 1][0], pts[i][0], k), lerp(pts[i - 1][1], pts[i][1], k)]); rem = 0; }\n  }\n  const head = sub[sub.length - 1];\n  if (p <= 0) return head;\n  const lw = o.string ? 3 : (o.lw ?? 14);\n  const line = (dy) => { c.beginPath(); c.moveTo(sub[0][0], sub[0][1] + dy); for (let i = 1; i < sub.length; i++) c.lineTo(sub[i][0], sub[i][1] + dy); c.stroke(); };\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.lineCap = 'round'; c.lineJoin = 'round';\n  if (!o.string) {\n    c.strokeStyle = 'rgba(140,143,145,0.35)'; c.lineWidth = lw + 6; line(5);\n    c.strokeStyle = P.warn; c.lineWidth = lw; line(3);\n  } else {\n    c.strokeStyle = 'rgba(140,143,145,0.4)'; c.lineWidth = 3; line(4);\n  }\n  c.strokeStyle = P.path; c.lineWidth = lw; line(0);\n  c.strokeStyle = 'rgba(255,255,255,0.28)'; c.lineWidth = Math.max(1, lw * 0.22); line(-lw * 0.2);\n  c.restore();\n  return head;\n}\n\n// belt(c, x0, x1, y, s, {speed = 60, h = 24, run = 1}): a vermilion conveyor belt from x0 to x1 at y; run 0 stops it\nfunction belt(c, x0, x1, y, s, o = {}) {\n  const h = o.h ?? 24, sp = (o.speed ?? 60) * (o.run ?? 1);\n  c.save();\n  cshadow(c, (x0 + x1) / 2 + 10, y + h + 10, (x1 - x0) * 0.55, 18, 0.5);\n  c.fillStyle = P.shade;\n  rr(c, x0 - 8, y + h * 0.4, x1 - x0 + 16, h * 0.9, 6); c.fill();\n  c.fillStyle = P.warn;\n  rr(c, x0, y + 4, x1 - x0, h, h / 2); c.fill();\n  const g = c.createLinearGradient(0, y, 0, y + h);\n  g.addColorStop(0, '#EA7353'); g.addColorStop(1, P.path);\n  c.fillStyle = g;\n  rr(c, x0, y, x1 - x0, h, h / 2); c.fill();\n  c.save();\n  rr(c, x0, y, x1 - x0, h, h / 2); c.clip();\n  c.fillStyle = 'rgba(42,42,40,0.2)';\n  const off = ((s * sp) % 32 + 32) % 32;\n  for (let x = x0 - 32 + off; x < x1; x += 32) c.fillRect(x, y + 3, 3, h - 6);\n  c.restore();\n  c.fillStyle = P.detail;\n  [x0 + h / 2, x1 - h / 2].forEach(rx => { c.beginPath(); c.arc(rx, y + h / 2, 4, 0, Math.PI * 2); c.fill(); });\n  c.restore();\n}\n\n// tile(c, x, y, ch, sc = 1, {a}): a small cream letter tile standing on x, y with a charcoal letter on its face\nfunction tile(c, x, y, ch, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  block(c, x, y, 44, 44, 16, { sc, win: 'none', a: o.a ?? 1 });\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.translate(x, y);\n  c.scale(sc, sc);\n  c.fillStyle = P.detail;\n  c.font = FD(30, 700);\n  c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.fillText(String(ch), 0, -12);\n  c.restore();\n}\n\n// heading(c, text, x, y, s, t0, {size = 56, align = 'left', out = Infinity, sub}): a charcoal serif caps annotation on a short underline rule\nfunction heading(c, text, x, y, s, t0, o = {}) {\n  const size = o.size ?? 56, al = o.align ?? 'left';\n  const a = eout(seg(s, t0, t0 + 0.5)) * fade(s, o.out ?? Infinity);\n  if (a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.font = FD(size, 600);\n  if ('letterSpacing' in c) c.letterSpacing = Math.round(size * 0.06) + 'px';\n  c.textAlign = al; c.textBaseline = 'alphabetic';\n  c.fillStyle = P.ink;\n  const ty = y + (1 - a) * 14;\n  c.fillText(String(text).toUpperCase(), x, ty);\n  const w = c.measureText(String(text).toUpperCase()).width;\n  const rw = Math.min(w, 140 + size) * eio(seg(s, t0 + 0.15, t0 + 0.75));\n  const rx = al === 'center' ? x - rw / 2 : al === 'right' ? x - rw : x;\n  c.fillRect(rx, ty + size * 0.24, rw, 2);\n  if (o.sub) {\n    if ('letterSpacing' in c) c.letterSpacing = '2px';\n    c.font = FM(Math.round(size * 0.34), 500);\n    c.fillStyle = P.muted;\n    c.fillText(String(o.sub).toUpperCase(), x, ty + size * 0.24 + size * 0.5);\n  }\n  c.restore();\n}",
+        "scenes": {
+          "one-server-then-a-city": "function draw(c, s, d) {\n  c.save();\n  camera(c, s, [[0, 740, 585, 2.3], [2, 740, 585, 2.2], [3.8, 800, 580, 1.5], [4.6, 830, 570, 1.42], [5.9, 800, 560, 1.12], [6.8, 800, 540, 0.97], [8, 800, 540, 0.93]]);\n\n  plinth(c, 800, 600, 1320, 400);\n\n  // darker mint road cut under the path\n  c.save();\n  c.globalAlpha *= 0.55;\n  c.fillStyle = P.recess;\n  rr(c, 180, 630, 1020 * eio(seg(s, 5.8, 6.8)) + 440 * (1 - eio(seg(s, 5.8, 6.8))) + (s < 5.8 ? 0 : 0), 22, 6);\n  c.restore();\n\n  // ── the one vermilion path ──\n  const pBack = eio(seg(s, 6.0, 6.8));\n  if (pBack > 0) route(c, [[600, 640], [240, 640]], pBack);\n  route(c, [[600, 640], [730, 640], [870, 640]], eio(seg(s, 0, 1.2)));\n  route(c, [[730, 640], [800, 640], [800, 545], [880, 545]], eio(seg(s, 2.6, 3.4)), { lw: 11 });\n  route(c, [[730, 640], [800, 640], [800, 752], [880, 752]], eio(seg(s, 2.75, 3.55)), { lw: 11 });\n  route(c, [[870, 640], [1120, 640]], eio(seg(s, 4.6, 5.4)), { lw: 11 });\n  route(c, [[1000, 640], [1000, 485], [1095, 485]], eio(seg(s, 4.85, 5.7)), { lw: 9 });\n\n  // ── the model, depth sorted ──\n  const items = [];\n  const B = (x, y, w, h, dp, o) => items.push({ y, f: () => block(c, x, y, w, h, dp, o) });\n\n  // the first server\n  B(870, 610, 110, 150, 50, { door: true, cols: 3 });\n  // the gate\n  B(730, 646, 70, 64, 34, { grow: bout(seg(s, 2.0, 2.5)), win: 'vents', a: seg(s, 2.0, 2.1) });\n  // two more servers\n  B(880, 520, 104, 140, 46, { grow: bout(seg(s, 2.3, 2.85)), cols: 3, a: seg(s, 2.3, 2.4) });\n  B(880, 728, 104, 130, 46, { grow: bout(seg(s, 2.45, 3.0)), cols: 3, a: seg(s, 2.45, 2.55) });\n  // database tower and cache\n  items.push({ y: 612, f: () => cyl(c, 1125, 612, 48, 170, { grow: bout(seg(s, 4.5, 5.1)), a: seg(s, 4.5, 4.6), bands: 4 }) });\n  B(1110, 470, 90, 62, 40, { grow: bout(seg(s, 4.75, 5.3)), win: 'vents', a: seg(s, 4.75, 4.85) });\n\n  // the city: a back row and a right-hand cluster\n  for (let i = 0; i < 14; i++) {\n    const t0 = 5.8 + hash(i, 3) * 0.8, h = 70 + hash(i, 4) * 110;\n    B(215 + i * 88, 440 + hash(i, 5) * 18, 66, h, 34, { grow: bout(seg(s, t0, t0 + 0.45)), a: seg(s, t0, t0 + 0.08), cols: 2 });\n  }\n  for (let i = 0; i < 9; i++) {\n    const t0 = 5.9 + hash(i, 6) * 0.7, h = 50 + hash(i, 7) * 90;\n    B(1250 + (i % 3) * 70, 545 + Math.floor(i / 3) * 90, 52, h, 28, { grow: bout(seg(s, t0, t0 + 0.45)), a: seg(s, t0, t0 + 0.08), cols: 2 });\n  }\n  for (let i = 0; i < 5; i++) {\n    const t0 = 6.0 + hash(i, 8) * 0.6, h = 40 + hash(i, 9) * 50;\n    B(240 + i * 70, 520 + hash(i, 10) * 20, 48, h, 26, { grow: bout(seg(s, t0, t0 + 0.45)), a: seg(s, t0, t0 + 0.08), cols: 2 });\n  }\n\n  // trees\n  [[985, 705, 0.3], [640, 560, 0.4], [1050, 760, 5.9], [560, 760, 6.1], [1200, 760, 6.3], [1180, 520, 6.0], [470, 760, 6.4]].forEach(([x, y, t], i) => {\n    items.push({ y, f: () => tree(c, x, y, pop(s, t, 0.4)) });\n  });\n\n  // the one user\n  items.push({ y: 641, f: () => figure(c, 600, 641, 1.15, { bob: Math.abs(Math.sin(s * 3)) * 2.5 }) });\n\n  // the crowd\n  for (let i = 0; i < 44; i++) {\n    const x = 200 + hash(i, 11) * 340, y = 575 + hash(i, 12) * 175;\n    if (Math.abs(y - 640) < 14) continue;\n    const t = 6.0 + i * 0.018;\n    items.push({ y, f: () => figure(c, x, y, pop(s, t, 0.35), { bob: Math.abs(Math.sin(s * 5 + i)) * 2 }) });\n  }\n\n  // flags at the start and the end\n  items.push({ y: 646, f: () => flag(c, 232, 646, 1, pop(s, 6.5, 0.4)) });\n  items.push({ y: 662, f: () => flag(c, 1185, 662, '10M', pop(s, 6.65, 0.4)) });\n\n  items.sort((a, b) => a.y - b.y).forEach(it => it.f());\n\n  // a small pulse travelling the path, so the eye follows it\n  const k = (s * 0.45) % 1;\n  const px = lerp(600, 870, k);\n  dot(c, px, 640, 5 * seg(s, 1.2, 1.5), { fill: P.ind, shadow: false, a: 0.85 });\n\n  c.restore();\n\n  // annotations, flat in the frame\n  heading(c, '1 user', 120, 150, s, 0.5, { size: 64, out: 6.0 });\n  heading(c, '10,000,000 users', 800, 140, s, 6.5, { size: 72, align: 'center' });\n}",
+          "the-gate-spreads-the-crowd": "// Scene 02: The Gate Spreads the Crowd (d = 7)\nconst S2 = {\n  gate: [620, 500], fork: [880, 500], entry: [575, 500],\n  servers: [[1300, 330], [1300, 515], [1300, 700]],\n  v: 420, N: 12,\n};\n\nfunction s2Len(pts) {\n  let t = 0;\n  for (let i = 1; i < pts.length; i++) t += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);\n  return t;\n}\nfunction s2At(pts, dist) {\n  let rem = Math.max(0, dist);\n  for (let i = 1; i < pts.length; i++) {\n    const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);\n    if (rem <= l) { const k = l ? rem / l : 0; return [lerp(pts[i - 1][0], pts[i][0], k), lerp(pts[i - 1][1], pts[i][1], k)]; }\n    rem -= l;\n  }\n  return pts[pts.length - 1];\n}\nfunction s2Lane(k) {\n  const sy = S2.servers[k][1];\n  return [S2.fork, [980, sy], [1218, sy]];\n}\n\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [[0, 800, 470, 1], [2.5, 800, 470, 1.02], [5, 850, 475, 1.06], [7, 860, 478, 1.08]]);\n\n  // the mint baseboard\n  plinth(c, 800, 505, 1380, 620);\n  // recessed road cut under the trunk\n  c.fillStyle = P.recess;\n  c.globalAlpha = 0.45;\n  rr(c, 400, 482, 490, 36, 8); c.fill();\n  c.globalAlpha = 1;\n\n  // lollipop trees at the corners\n  [[170, 260], [240, 760], [1050, 250], [1080, 790], [470, 780]].forEach(([x, y], i) => tree(c, x, y, 1.1 + Math.sin(s * 1.3 + i) * 0.01));\n\n  // the one vermilion path: trunk, then the fork into three lanes\n  route(c, [[400, 500], S2.fork], 1);\n  for (let k = 0; k < 3; k++) {\n    route(c, s2Lane(k), eio(seg(s, 3 + k * 0.12, 3.7 + k * 0.12)));\n  }\n  burst(c, S2.fork[0], S2.fork[1], s, 3.0, { col: P.ink, n: 8, r: 50 });\n\n  // three server blocks\n  S2.servers.forEach(([x, y], k) => {\n    const bump = s > 5 ? 0.035 * Math.sin(seg(s, 5 + k * 0.12, 5.4 + k * 0.12) * Math.PI) : 0;\n    block(c, x, y + 30, 150, 96, 40, { win: 'vents', sc: 1 + bump });\n  });\n\n  // gate: back pillar\n  block(c, S2.gate[0], 455, 74, 78, 34, { win: 'grid', cols: 2, rows: 2 });\n\n  // the static crowd that stays behind\n  for (let i = 0; i < 9; i++) {\n    const x = 200 + hash(i, 11) * 170, y = 400 + hash(i, 12) * 220;\n    figure(c, x, y, 1.15, { bob: Math.abs(Math.sin(s * 3 + i * 1.7)) * 1.5 });\n  }\n\n  // the moving figures, round robin\n  const figs = [];\n  for (let i = 0; i < S2.N; i++) {\n    const k = i % 3, j = Math.floor(i / 3), sy = S2.servers[k][1];\n    const ti = 1.5 + i * 0.22;\n    const home = [300 + hash(i, 3) * 160 - 40, 500 + (hash(i, 4) - 0.5) * 230];\n    const lane = s2Lane(k);\n    const pts = [S2.entry, S2.gate, S2.fork, lane[1], [1192 - j * 36, sy]];\n    const total = s2Len(pts);\n    const dFork = s2Len([S2.entry, S2.gate, S2.fork]);\n    const cap = dFork - 30 * i - 8;\n    const R = 3.3 + i * 0.08;\n    let pos, moving = false;\n    if (s < ti - 0.9) {\n      pos = home;\n    } else if (s < ti) {\n      const p = eio(seg(s, ti - 0.9, ti));\n      pos = [lerp(home[0], S2.entry[0], p), lerp(home[1], S2.entry[1], p)];\n      moving = true;\n    } else {\n      let dist;\n      if (ti >= R) dist = S2.v * (s - ti);\n      else if (s < R) dist = Math.min(cap, S2.v * (s - ti));\n      else dist = Math.min(cap, S2.v * (R - ti)) + S2.v * (s - R);\n      dist = Math.min(dist, total);\n      moving = dist < total && !(s < R && dist >= cap);\n      pos = s2At(pts, dist);\n    }\n    const bob = moving ? Math.abs(Math.sin(s * 14 + i)) * 4 : Math.abs(Math.sin(s * 3 + i)) * 1.2;\n    figs.push([pos[0], pos[1], bob]);\n  }\n  figs.sort((a, b) => a[1] - b[1]).forEach(f => figure(c, f[0], f[1], 1.15, { bob: f[2] }));\n\n  // gate: front pillar, with a charcoal lamp that blinks as each figure passes\n  block(c, S2.gate[0], 568, 74, 78, 34, { win: 'grid', cols: 2, rows: 2 });\n  let blink = 0;\n  for (let i = 0; i < S2.N; i++) blink = Math.max(blink, 1 - seg(s, 1.5 + i * 0.22, 1.5 + i * 0.22 + 0.18));\n  dot(c, S2.gate[0] + 22, 470, 5 + 3 * (s >= 1.5 ? blink : 0), { fill: P.detail, shadow: false });\n\n  // numbered flag-tags pinned at each server as its row fills\n  S2.servers.forEach(([x, y], k) => {\n    flag(c, x - 50, y - 70, k + 1, pop(s, 5 + k * 0.12));\n    burst(c, x - 50, y - 100, s, 5 + k * 0.12, { col: P.ink, n: 8, r: 40 });\n  });\n  flag(c, S2.gate[0] - 30, 418, 'LB', 1);\n\n  c.restore();\n\n  // annotation, flat in the frame, off the model\n  heading(c, 'Round Robin', 110, 130, s, 1.5, { size: 64 });\n}",
+          "rows-without-end": "// Scene 03: Rows Without End: eye level down a long aisle of identical racks\nconst F3 = 600, HZ3 = 430;\nfunction pj3(X, Y, z) { return [800 + X * F3 / z, HZ3 + Y * F3 / z]; }\nfunction hx3(h) {\n  if (h.charAt(0) === '#') return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];\n  const m = h.match(/[\\d.]+/g) || ['0', '0', '0'];\n  return [parseFloat(m[0]), parseFloat(m[1]), parseFloat(m[2])];\n}\nfunction hb3(v) { const n = Math.max(0, Math.min(255, Math.round(v))); return (n < 16 ? '0' : '') + n.toString(16); }\nfunction mix3(a, b, k) {\n  const A = hx3(a), B = hx3(b);\n  return '#' + hb3(lerp(A[0], B[0], k)) + hb3(lerp(A[1], B[1], k)) + hb3(lerp(A[2], B[2], k));\n}\nfunction poly3(c, pts) {\n  c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);\n  for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);\n  c.closePath(); c.fill();\n}\nfunction fog3(z) { return Math.pow(clamp((z - 5) / 42), 0.7) * 0.9; }\n\nfunction draw(c, s, d) {\n  const camZ = s * 0.35;\n  const ZN = 0.45, ZF = 72;\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [4.2, 800, 450, 1.04], [5.1, 772, 440, 1.1], [6, 766, 440, 1.12]]);\n\n  // the aisle floor: mint baseboard fading into the soft far end\n  const fg = c.createLinearGradient(0, 444, 0, 900);\n  fg.addColorStop(0, mix3(P.ground, P.bg, 0.85));\n  fg.addColorStop(0.25, mix3(P.ground, P.bg, 0.4));\n  fg.addColorStop(1, P.ground);\n  c.fillStyle = fg;\n  poly3(c, [pj3(-2, 1.6, ZN), pj3(-2, 1.6, ZF), pj3(2, 1.6, ZF), pj3(2, 1.6, ZN)]);\n  // recessed darker mint at the rack feet\n  const rg = c.createLinearGradient(0, 444, 0, 900);\n  rg.addColorStop(0, mix3(P.recess, P.bg, 0.85));\n  rg.addColorStop(0.3, mix3(P.recess, P.bg, 0.3));\n  rg.addColorStop(1, P.recess);\n  c.fillStyle = rg;\n  for (const sg of [-1, 1]) poly3(c, [pj3(sg * 2, 1.6, ZN), pj3(sg * 2, 1.6, ZF), pj3(sg * 1.72, 1.6, ZF), pj3(sg * 1.72, 1.6, ZN)]);\n\n  // the vermilion string along the floor, running away from us\n  const sp = eio(seg(s, 1.5, 3));\n  if (sp > 0) {\n    const iz0 = 1 / 0.6, iz1 = lerp(iz0, 1 / 70, sp), n = 36;\n    const L = [], R = [], S1 = [], S2 = [];\n    for (let i = 0; i <= n; i++) {\n      const z = 1 / lerp(iz0, iz1, i / n);\n      L.push(pj3(-0.03, 1.6, z)); R.push(pj3(0.03, 1.6, z));\n      S1.push(pj3(0.03, 1.6, z)); S2.push(pj3(0.13, 1.6, z));\n    }\n    c.fillStyle = 'rgba(140,143,145,0.35)';\n    poly3(c, S1.concat(S2.slice().reverse()));\n    c.fillStyle = P.path;\n    poly3(c, L.concat(R.slice().reverse()));\n    const hd = L[n];\n    if (sp > 0.02) { c.fillStyle = P.detail; c.beginPath(); c.arc(hd[0] + 1, hd[1], 2.5, 0, Math.PI * 2); c.fill(); }\n  }\n\n  // the racks, far to near\n  let hazed = false;\n  const kMax = Math.ceil((ZF + camZ) / 1.3);\n  for (let k = kMax; k >= 0; k--) {\n    const z0w = k * 1.3, z1w = z0w + 1.2;\n    let zr0 = z0w - camZ, zr1 = z1w - camZ;\n    if (zr1 < ZN + 0.05 || zr0 > ZF) continue;\n    zr0 = Math.max(zr0, ZN);\n    if (!hazed && zr0 < 14) {\n      hazed = true;\n      const hg = c.createRadialGradient(800, HZ3, 0, 800, HZ3, 110);\n      hg.addColorStop(0, 'rgba(233,234,230,0.85)');\n      hg.addColorStop(1, 'rgba(233,234,230,0)');\n      c.fillStyle = hg;\n      c.fillRect(680, HZ3 - 120, 240, 240);\n    }\n    const fk = fog3((zr0 + zr1) / 2);\n    for (const sg of [-1, 1]) {\n      const X = sg * 2;\n      c.fillStyle = mix3('#D8C6A7', P.bg, fk);\n      poly3(c, [pj3(X, -1.4, zr0), pj3(sg * 3.4, -1.4, zr0), pj3(sg * 3.4, 1.6, zr0), pj3(X, 1.6, zr0)]);\n      const base = sg > 0 ? P.card : mix3(P.card, P.shade, 0.55);\n      c.fillStyle = mix3(base, P.bg, fk);\n      poly3(c, [pj3(X, -1.4, zr0), pj3(X, -1.4, zr1), pj3(X, 1.6, zr1), pj3(X, 1.6, zr0)]);\n      c.fillStyle = mix3(P.shade, P.bg, fk);\n      poly3(c, [pj3(X, 1.42, zr0), pj3(X, 1.42, zr1), pj3(X, 1.6, zr1), pj3(X, 1.6, zr0)]);\n      if (zr0 < 50) {\n        const a0 = Math.max(zr0, z0w - camZ + 0.12), a1 = zr1 - 0.12;\n        if (a1 > a0) {\n          c.fillStyle = mix3(P.detail, P.bg, Math.min(0.95, fk * 1.1 + 0.15));\n          for (let u = 0; u < 5; u++) {\n            const y0 = -1.15 + u * 0.5;\n            poly3(c, [pj3(X, y0, a0), pj3(X, y0, a1), pj3(X, y0 + 0.07, a1), pj3(X, y0 + 0.07, a0)]);\n            const m0 = lerp(a0, a1, 0.08), m1 = lerp(a0, a1, 0.2);\n            poly3(c, [pj3(X, y0 + 0.16, m0), pj3(X, y0 + 0.16, m1), pj3(X, y0 + 0.3, m1), pj3(X, y0 + 0.3, m0)]);\n          }\n        }\n      }\n    }\n  }\n\n  // a tiny figure walks toward us along the string\n  const fa = seg(s, 3, 3.5);\n  if (fa > 0) {\n    const zr = lerp(36, 14, seg(s, 3, 6)) - camZ;\n    const p = pj3(0.22, 1.6, zr);\n    const sc = 1.7 * F3 / zr / 32;\n    figure(c, p[0], p[1], sc, { a: fa * (1 - fog3(zr) * 0.6), bob: Math.abs(Math.sin(s * 10)) * 1.4 });\n  }\n\n  // the flag-tag on one rack comes into focus\n  {\n    const zr = 9.5 - camZ;\n    const p = pj3(-1.98, -0.35, zr);\n    const foc = eout(seg(s, 4.5, 5));\n    const sc = F3 / zr * 0.028 * (0.8 + 0.2 * pop(s, 4.5, 0.45));\n    c.save();\n    c.globalAlpha *= lerp(0.3, 1, foc);\n    if (foc < 1) {\n      c.save();\n      c.globalAlpha *= (1 - foc) * 0.5;\n      flag(c, p[0] + 3, p[1], '40K', sc);\n      flag(c, p[0] - 3, p[1] + 2, '40K', sc);\n      c.restore();\n    }\n    flag(c, p[0], p[1], '40K', sc);\n    c.restore();\n    burst(c, p[0] + 30 * sc, p[1] - 36 * sc, s, 4.55, { col: P.ink, n: 8, r: 60 });\n  }\n  c.restore();\n\n  heading(c, '40,000 Racks', 800, 165, s, 4.5, { size: 70, align: 'center' });\n}",
+          "rent-a-room-in-the-cloud": "// Scene 05: Rent a Room in the Cloud: the data centre lifts its facade, three houses each get a room\nconst DC = { L: 560, T: 192, w: 480, h: 380, rows: 4, cols: 5, dp: 60 };\n\nfunction roomPt(r, col) {\n  const cw = DC.w / DC.cols, rh = DC.h / DC.rows;\n  return [DC.L + cw * (col + 0.5), DC.T + rh * (r + 1) - 6];\n}\n\nfunction dcInterior(c, s) {\n  const { L, T, w, h, rows, cols } = DC, cw = w / cols, rh = h / rows;\n  c.save();\n  c.fillStyle = '#D9C8A9';\n  c.fillRect(L, T, w, h);\n  for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {\n    const x = L + k * cw + 4, y = T + r * rh + 5, rw = cw - 8, rhh = rh - 12;\n    const g = c.createLinearGradient(0, y, 0, y + rhh);\n    g.addColorStop(0, '#E4D6BC'); g.addColorStop(0.35, P.card); g.addColorStop(1, '#EFE4D0');\n    c.fillStyle = g;\n    c.fillRect(x, y, rw, rhh);\n    // ambient occlusion in the room's corners\n    const ag = c.createLinearGradient(x, 0, x + rw, 0);\n    ag.addColorStop(0, 'rgba(180,165,140,0.35)'); ag.addColorStop(0.15, 'rgba(180,165,140,0)');\n    ag.addColorStop(0.85, 'rgba(180,165,140,0)'); ag.addColorStop(1, 'rgba(180,165,140,0.3)');\n    c.fillStyle = ag;\n    c.fillRect(x, y, rw, rhh);\n    // the server rack in each room\n    const [rx, fy] = roomPt(r, k);\n    cshadow(c, rx + 6, fy - 1, 22, 5, 0.5);\n    c.fillStyle = P.detail;\n    c.globalAlpha = 0.88;\n    c.fillRect(rx - 13, fy - 54, 26, 52);\n    c.globalAlpha = 1;\n    c.fillStyle = P.dim;\n    for (let v = 0; v < 5; v++) c.fillRect(rx - 9, fy - 48 + v * 9, 18, 2);\n    const blink = (Math.sin(s * 3 + r * 1.7 + k * 2.3) + 1) / 2;\n    c.fillStyle = P.ind;\n    c.globalAlpha = 0.4 + blink * 0.6;\n    c.fillRect(rx + 6, fy - 50, 3, 3);\n    c.globalAlpha = 1;\n  }\n  // floor slabs and partitions: cut foam edges\n  c.fillStyle = P.shade;\n  for (let r = 0; r <= rows; r++) c.fillRect(L, T + r * rh - 4, w, 8);\n  for (let k = 0; k <= cols; k++) c.fillRect(L + k * cw - 3, T, 6, h);\n  c.fillStyle = 'rgba(150,135,110,0.35)';\n  for (let r = 0; r <= rows; r++) c.fillRect(L, T + r * rh + 4, w, 3);\n  c.restore();\n}\n\nfunction facade(c, lift, a) {\n  if (a <= 0) return;\n  const { L, T, w, h } = DC, y = T - lift * 720, rot = -lift * 0.06;\n  c.save();\n  c.globalAlpha *= a;\n  cshadow(c, L + w / 2 + 14, T + h + 10 - lift * 120, w * 0.5, 22, 0.4 * (1 - lift) + 0.1);\n  c.translate(L + w / 2, y + h / 2);\n  c.rotate(rot);\n  const fg = c.createLinearGradient(0, -h / 2, 0, h / 2);\n  fg.addColorStop(0, '#F7F0E3'); fg.addColorStop(0.75, P.card); fg.addColorStop(1, '#E6DAC4');\n  c.fillStyle = fg;\n  c.fillRect(-w / 2, -h / 2, w, h);\n  const lg = c.createLinearGradient(-w / 2, 0, w / 2, 0);\n  lg.addColorStop(0, 'rgba(255,255,255,0.18)'); lg.addColorStop(1, 'rgba(226,210,182,0.25)');\n  c.fillStyle = lg;\n  c.fillRect(-w / 2, -h / 2, w, h);\n  // cut foam edge along the bottom once it lifts\n  c.fillStyle = P.shade;\n  c.fillRect(-w / 2, h / 2 - 6, w, 6);\n  c.fillStyle = P.detail;\n  c.globalAlpha *= 0.85;\n  for (let i = 0; i < 11; i++) for (let j = 0; j < 14; j++) {\n    const wx = -w / 2 + 14 + j * ((w - 28) / 14), wy = -h / 2 + 16 + i * 31;\n    c.fillRect(wx + 8, wy, 14, 14);\n  }\n  c.globalAlpha = a;\n  c.fillRect(-20, h / 2 - 46, 40, 40);\n  c.restore();\n}\n\nfunction house(c, x, y, sc) {\n  if (sc <= 0) return;\n  block(c, x, y, 84, 56, 34, { sc, win: 'none', door: true });\n  c.save();\n  c.translate(x, y);\n  c.scale(sc, sc);\n  const b = 34 * 0.2, top = b - 56, ox = 34 * 0.55, oy = -34 * 0.45;\n  c.fillStyle = P.shade;\n  c.beginPath();\n  c.moveTo(0, top - 32); c.lineTo(ox, top - 32 + oy); c.lineTo(42 + ox, top + oy); c.lineTo(42, top);\n  c.closePath(); c.fill();\n  const g = c.createLinearGradient(0, top - 32, 0, top);\n  g.addColorStop(0, '#FAF4EA'); g.addColorStop(1, P.card);\n  c.fillStyle = g;\n  c.beginPath();\n  c.moveTo(-42, top); c.lineTo(0, top - 32); c.lineTo(42, top);\n  c.closePath(); c.fill();\n  c.fillStyle = P.detail;\n  c.globalAlpha = 0.85;\n  c.fillRect(-30, top + 14, 12, 12);\n  c.fillRect(18, top + 14, 12, 12);\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const lift = eio(seg(s, 1.5, 2.7));\n  const faceA = 1 - seg(s, 2.2, 2.8);\n  const houses = [[520, 762], [800, 772], [1080, 762]];\n  const r1 = roomPt(1, 1), r2 = roomPt(2, 2), r3 = roomPt(0, 4);\n  const paths = [\n    { pts: [[520, 752], [520, 640], [r1[0] - 24, 640], [r1[0] - 24, r1[1] - 4]], t: 3.5, room: r1 },\n    { pts: [[800, 760], [800, 640], [r2[0] - 24, 640], [r2[0] - 24, r2[1] - 4]], t: 5.0, room: r2 },\n    { pts: [[1080, 752], [1080, 640], [r3[0] - 24, 640], [r3[0] - 24, r3[1] - 4]], t: 5.15, room: r3 },\n  ];\n\n  c.save();\n  camera(c, s, [[0, 800, 470, 0.98], [1.5, 800, 455, 1.0], [3.5, 800, 450, 1.03], [7, 800, 455, 1.07]]);\n\n  plinth(c, 800, 650, 1240, 300);\n  // a recessed road cut in front of the houses\n  c.fillStyle = P.recess;\n  c.globalAlpha = 0.55;\n  rr(c, 300, 790, 1000, 14, 7); c.fill();\n  c.globalAlpha = 1;\n\n  tree(c, 330, 700, 1.3);\n  tree(c, 380, 760, 1.0);\n  tree(c, 1260, 700, 1.25);\n  tree(c, 1210, 770, 1.0);\n\n  // the data-centre shell, then its rooms, then the facade lifting away\n  block(c, 800, 560, DC.w, DC.h, DC.dp, { win: 'none' });\n  dcInterior(c, s);\n  facade(c, lift, faceA);\n\n  // the vermilion strings from each house to its rented room\n  paths.forEach((pt, i) => {\n    const p = eio(seg(s, pt.t, pt.t + 1.0));\n    if (p <= 0) return;\n    route(c, pt.pts, p, { lw: 10 });\n    if (p >= 1) {\n      // a cream bead of data travelling along it\n      const q = ((s - pt.t - 1) * 0.45 + i * 0.3) % 1;\n      const hd = route(c, pt.pts, q, { a: 0 });\n      dot(c, hd[0], hd[1], 6, { fill: P.card, shadow: false });\n      flag(c, pt.room[0] + 22, pt.room[1] - 2, i + 1, pop(s, pt.t + 1.0));\n    }\n    burst(c, pt.room[0] - 24, pt.room[1] - 30, s, pt.t + 1.0, { col: P.ink, n: 8, r: 40 });\n  });\n\n  houses.forEach(([x, y], i) => {\n    house(c, x, y, pop(s, 0.15 + i * 0.1, 0.4));\n    flag(c, x - 54, y + 4, i + 1, pop(s, 0.5 + i * 0.1));\n  });\n  // tiny figures by the houses\n  figure(c, 590, 790, 1, { bob: Math.abs(Math.sin(s * 4)) * 2 });\n  figure(c, 880, 800, 1, { bob: Math.abs(Math.sin(s * 4 + 1)) * 2 });\n\n  c.restore();\n\n  heading(c, 'The Cloud', 110, 300, s, 0.5, { size: 64 });\n  heading(c, \"Someone else's\", 1500, 290, s, 5.0, { size: 42, align: 'right' });\n  heading(c, 'computer', 1500, 350, s, 5.15, { size: 42, align: 'right' });\n}",
+          "letters-on-the-belt": "// Scene 04: Letters on the Belt. Producer, vermilion conveyor, three consumers; one stops and the queue backs up.\nconst S4 = {\n  BY: 494,                // belt top\n  DROPX: 470,             // where tiles land on the belt\n  XE: 1080,               // head of the belt, where consumers pick\n  V: 330,                 // belt speed, px/s\n  GAP: 0.3,               // a tile published every 0.3 s\n  N: 19,\n  WORD: 'MESSAGEQUEUESWORKS!',\n  CONS: [[1330, 392], [1352, 540], [1330, 690]],\n};\n\n// pure schedule of the queue: when each tile lands, reaches the head, and is picked (Infinity = never)\nfunction s4sched() {\n  const out = [];\n  let prev = -1, blocked = false;\n  for (let i = 0; i < S4.N; i++) {\n    const spawn = 1.5 + i * S4.GAP, land = spawn + 0.4;\n    const arrive = land + (S4.XE - S4.DROPX) / S4.V;\n    const k = i % 3;\n    let pick = Math.max(arrive, prev + 0.3);\n    if (blocked || (k === 1 && pick >= 4.9)) { blocked = true; pick = Infinity; }\n    else prev = pick;\n    out.push({ spawn, land, arrive, pick, k });\n  }\n  return out;\n}\n\nfunction draw(c, s, d) {\n  const T = s4sched();\n  const { BY, XE, V } = S4;\n\n  c.save();\n  camera(c, s, [[0, 800, 470, 1], [4.6, 800, 470, 1.03], [5.6, 960, 500, 1.12], [7, 975, 500, 1.15]]);\n\n  // the mint baseboard\n  plinth(c, 800, 545, 1380, 400);\n  // darker mint cut where the belt runs\n  c.fillStyle = P.recess;\n  c.globalAlpha = 0.55;\n  rr(c, 400, BY + 30, 760, 26, 8); c.fill();\n  c.globalAlpha = 1;\n  tree(c, 210, 400, 1.1 * pop(s, 0.35));\n  tree(c, 255, 720, 0.9 * pop(s, 0.45));\n  tree(c, 1190, 735, 1 * pop(s, 0.5));\n\n  // consumer bumps when a tile drops in\n  const bump = [0, 0, 0];\n  T.forEach(t => {\n    if (!isFinite(t.pick)) return;\n    const r = t.pick + 0.45;\n    bump[t.k] = Math.max(bump[t.k], Math.sin(Math.PI * seg(s, r, r + 0.28)) * 8);\n  });\n  const stopped = s >= 5;\n\n  // a back consumer first (behind the belt)\n  const drawCons = k => {\n    const [cx, cy] = S4.CONS[k];\n    const sc = pop(s, 0.25 + k * 0.1);\n    const idle = k === 1 && stopped;\n    const bob = idle ? 0 : Math.sin(s * 3 + k) * 1.5;\n    block(c, cx, cy - bump[k] - bob, 120, 120, 50, { sc, win: idle ? 'none' : 'vents', door: false, a: idle ? lerp(1, 0.82, seg(s, 5, 5.4)) : 1 });\n    if (idle && sc > 0) {\n      // ruled pause bars cut into the face\n      const a = eout(seg(s, 5, 5.35));\n      c.save();\n      c.globalAlpha *= a;\n      c.fillStyle = P.detail;\n      c.fillRect(cx - 22, cy - 92, 14, 54);\n      c.fillRect(cx + 8, cy - 92, 14, 54);\n      c.restore();\n    }\n    flag(c, cx + 52, cy - 128 * sc - bump[k], k + 1, pop(s, 0.6 + k * 0.1));\n  };\n  drawCons(0);\n\n  // producer\n  const pulse = T.reduce((m, t) => Math.max(m, Math.sin(Math.PI * seg(s, t.spawn - 0.05, t.spawn + 0.2)) * 5), 0);\n  block(c, 300, 545 - pulse, 160, 190, 60, { sc: pop(s, 0.1), win: 'grid', door: true });\n  flag(c, 380, 360 - pulse, 0, pop(s, 0.5));\n\n  // the belt: the one vermilion path\n  belt(c, 410, 1150, BY, s, { speed: V, h: 26 });\n\n  // tiles\n  const hopping = [];\n  for (let i = 0; i < S4.N; i++) {\n    const t = T[i];\n    if (s < t.spawn) continue;\n    const ch = S4.WORD[i % S4.WORD.length];\n    if (s >= t.pick) { hopping.push([t, ch]); continue; }\n    if (s < t.land) {\n      const p = seg(s, t.spawn, t.land);\n      const y = lerp(BY - 170, BY + 10, ein(p));\n      tile(c, S4.DROPX, y, ch, 0.9 * eout(seg(s, t.spawn, t.spawn + 0.15)));\n      continue;\n    }\n    // ride, or sit in the queue behind the unpicked tiles ahead\n    let rank = 0;\n    for (let j = 0; j < i; j++) {\n      const pj = T[j].pick;\n      rank += s < pj ? 1 : 1 - eout(seg(s, pj, pj + 0.35));\n    }\n    const xf = S4.DROPX + V * (s - t.land);\n    const x = Math.min(xf, XE - rank * 50);\n    const sqz = s - t.land < 0.25 ? Math.sin(Math.PI * seg(s, t.land, t.land + 0.25)) * 4 : 0;\n    tile(c, x, BY + 10 + sqz, ch, 0.9);\n  }\n\n  drawCons(1);\n  drawCons(2);\n\n  // tiles hopping off the head into their consumer\n  hopping.forEach(([t, ch]) => {\n    const p = seg(s, t.pick, t.pick + 0.45);\n    if (p >= 1) return;\n    const [cx, cy] = S4.CONS[t.k];\n    const q = qpt(XE, BY + 10, cx, cy - 110, 90, eio(p));\n    tile(c, q[0], q[1], ch, 0.9 * (1 - 0.55 * p));\n  });\n\n  // the stalled consumer: a charcoal cross pinned above it\n  if (stopped) {\n    const [cx, cy] = S4.CONS[1];\n    cross(c, cx - 70, cy - 150, 0.7 * pop(s, 5.1), P.detail);\n  }\n  c.restore();\n\n  // annotations, off the model\n  heading(c, 'Publish', 120, 150, s, 1.5, { size: 64, out: 4.7, sub: 'producer → belt' });\n  heading(c, 'Waiting: ' + count(s, 5, 6.2, 0, 6), 1480, 150, s, 5.0, { size: 64, align: 'right', sub: 'consumer 2 stopped' });\n}"
+        },
+        "at": 1791021028722,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.4293278
+      }
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "id": "black-white-schematics",
+  "name": "Black&White Schematics",
+  "at": 1790975884193,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1790975884193,
+      "notes": "Important not to focus on isometric view here, but rather on styles",
+      "refs": [
+        "refs/style_1-1790975889705.png"
+      ],
+      "applications": [
+        {
+          "id": "binary-tree-grows",
+          "title": "Binary Tree Grows",
+          "perspective": "flat front-on 2D",
+          "domain": "Every Data Structure Explained Visually",
+          "brief": "A front-on orthographic view shows square nodes, each an outlined box holding a number, over the faint grid. New values drop in from the top, and each one descends past comparisons and snaps in as a left or right child while its connecting line draws.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The root node 50 sits at the centre top"
+            ],
+            [
+              1.5,
+              "Value 30 drops in, passes left and its link draws"
+            ],
+            [
+              3,
+              "Values 70, 20 and 60 follow, and their paths flash white briefly"
+            ],
+            [
+              5,
+              "The finished tree holds while older links fade to grey"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "INSERT ▶▶▶ 30"
+            ],
+            [
+              4.5,
+              "DEPTH: 3"
+            ]
+          ]
+        },
+        {
+          "id": "requests-split-evenly",
+          "title": "Requests Split Evenly",
+          "perspective": "top-down plan",
+          "domain": "How Load Balancers Actually Work",
+          "brief": "A plan view, like a floor plan, has an entry corridor on the left feeding a single load balancer square, which branches to 4 server footprints on the right. Small white dots stream in, and the balancer deals them round-robin down each branch.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The plan outline draws, with every server in grey"
+            ],
+            [
+              1.5,
+              "Request dots stream in from the left edge"
+            ],
+            [
+              3,
+              "The balancer routes one dot to each server in turn, and each server lights as it is hit"
+            ],
+            [
+              5,
+              "Server 3 is crossed out with dashes and its traffic reroutes to the other three"
+            ]
+          ],
+          "type": [
+            [
+              1,
+              "ROUND ROBIN"
+            ],
+            [
+              5,
+              "NODE 3: DOWN"
+            ]
+          ]
+        },
+        {
+          "id": "primary-copies-to-replicas",
+          "title": "Primary Copies to Replicas",
+          "perspective": "3D perspective at eye level",
+          "domain": "How Database Replication & Sharding Work",
+          "brief": "The camera sits at eye level with a 35 mm feel and dollies slowly along a row of three wireframe database cylinders standing on the grid floor. A write packet lands in the primary, then white copy lines run to the two replicas, and their disk stacks gain a ring each.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The camera starts beside the primary as a packet descends into it"
+            ],
+            [
+              2,
+              "The primary's stack grows by one ring"
+            ],
+            [
+              3.5,
+              "The camera dollies right as copy lines streak to replica 1 and then replica 2"
+            ],
+            [
+              6,
+              "All three stacks are equal in height"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "WRITE ▶▶▶ PRIMARY"
+            ],
+            [
+              5.5,
+              "REPLICAS IN SYNC"
+            ]
+          ]
+        },
+        {
+          "id": "the-cpu-rises",
+          "title": "The CPU Rises",
+          "perspective": "low-angle hero close-up",
+          "domain": "How a CPU Actually Works",
+          "brief": "A low angle looks up at a CPU package on its socket. The metal heat spreader is drawn with machined edge bevels and a parallel-line sheen, and the pin grid is a crowd of hundreds of tiny squares underneath. The chip lowers into the socket, and fine white traces race outward across the motherboard.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "The CPU hovers above the socket and the camera looks up at its underside of pins"
+            ],
+            [
+              1.5,
+              "It descends and the pins align with the socket holes"
+            ],
+            [
+              3,
+              "It locks into place and traces fan out from the socket edges"
+            ],
+            [
+              4.2,
+              "The HUD box appears"
+            ]
+          ],
+          "type": [
+            [
+              4.2,
+              "CLOCK: 3.2 GHZ"
+            ]
+          ]
+        },
+        {
+          "id": "one-cable-across-ocean",
+          "title": "One Cable Across Ocean",
+          "perspective": "wide establishing shot",
+          "domain": "How the Internet Actually Works",
+          "brief": "The frame is almost empty black grid. A tiny city slab sits at the far left and another at the far right, joined by a single thin white undersea cable. The camera trucks slowly along the cable as one white pulse crosses the void.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "A vast empty grid with only a tiny city at the left"
+            ],
+            [
+              2,
+              "The cable draws rightward as the camera trucks with it"
+            ],
+            [
+              5,
+              "The second city slab enters on the right"
+            ],
+            [
+              7,
+              "The pulse arrives and the HUD appears"
+            ]
+          ],
+          "type": [
+            [
+              1,
+              "6,000 KM"
+            ],
+            [
+              7,
+              "LATENCY: 70 MS"
+            ]
+          ]
+        },
+        {
+          "id": "password-becomes-hash",
+          "title": "Password Becomes Hash",
+          "perspective": "screen or interface",
+          "domain": "How Passwords Are Actually Stored",
+          "brief": "A flat wireframe login form holds username and password fields. The typed password is pulled out into a salt-plus-hash function box, and a long hash string in small monospaced caps scrolls into a database row table set in tiny type.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Characters type into the password field as dots"
+            ],
+            [
+              1.5,
+              "The plaintext lifts out and a salt string joins it"
+            ],
+            [
+              3,
+              "Both pass through the HASH box and scramble into hex"
+            ],
+            [
+              4.5,
+              "The hex string fills a row of the users table"
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "+ SALT"
+            ],
+            [
+              3,
+              "BCRYPT"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "flat",
+        "medium": "Vector technical line drawing: white single-weight outlines on a pure black ground, like an inverted architectural or CAD axonometric, with a faint grid underlay and boxed HUD-style labels",
+        "palette": {
+          "paper": "#000000",
+          "inks": [
+            {
+              "color": "#FFFFFF",
+              "role": "all object outlines, cables, active wires, HUD text and label boxes"
+            },
+            {
+              "color": "#3A3A3A",
+              "role": "the faint diagonal isometric ground grid and receding guide lines"
+            },
+            {
+              "color": "#9A9A9A",
+              "role": "secondary lines: hatching, distant or inactive parts, dimmed labels"
+            },
+            {
+              "color": "#0A0A0A",
+              "role": "solid fill inside every object, so outlines occlude what is behind them"
+            }
+          ],
+          "limit": 4
+        },
+        "texture": "none; perfectly clean vector edges. The only texture is a fine dot-and-diagonal hatch on select faces, about 4 px pitch at 1080p",
+        "shading": "no tonal shading. Form comes only from edges: every visible face is the black fill, and faces are told apart only by their outlines. Occasionally one face gets a sparse hatch to mark a side or a material",
+        "shadows": "none; no cast or contact shadows. Depth is shown only by occlusion: black fills hide the lines behind them",
+        "line": "uniform white hairline outlines, about 1.5 to 2 px, with square ends and no taper. Active connections such as power lines or data links are drawn as thicker or doubled white strokes, about 3 to 4 px. Small details like windows, louvres, panel ribs and vents are drawn as repeated short parallel lines",
+        "camera": {
+          "projection": "isometric",
+          "note": "True isometric with 30° axes, seen from a high three-quarter view. Scenes sit on thin white-edged ground slabs that float on a grid running to infinity, and slabs are often cropped by the frame edge. Orthographic is acceptable when a shot needs a flat or plan view"
+        },
+        "composition": "Mid-to-high density clusters arranged along a diagonal zig-zag of slabs, linked by cables, with generous black negative space around them. Repeated modules such as houses, poles and racks are set in strict grid rows. The HUD sits in the upper-left corner and the staging runs diagonally from upper left to lower right",
+        "type": "A neo-grotesk sans in the style of Inter or Helvetica Neue, regular weight, mostly all caps and in white only. Status labels sit inside a 2 px white rectangle that bleeds off the left frame edge. Secondary lines use solid triangle ▶▶▶ markers. Type is flat to the screen and is never projected into the scene",
+        "signatures": [
+          "Pure black ground with every object drawn only as white hairline outlines over a black fill, and no grey tone fills",
+          "A faint grey isometric diamond grid covers the whole background, beneath thin white-edged ground slabs",
+          "True isometric projection with 30° axes and no perspective convergence",
+          "A boxed all-caps sans HUD label, white rectangle outline, that bleeds off the left edge, with ▶▶▶ triangle markers",
+          "Connections such as cables and links are drawn as bolder white strokes than the object outlines, fanning between nodes"
+        ],
+        "avoid": [
+          "colour accents or glows such as neon cyan or blue",
+          "gradients, soft shading, ambient occlusion or cast shadows",
+          "perspective lenses with vanishing points in the main isometric scenes",
+          "hand-drawn wobble, varied line weight or textured paper",
+          "a white or blueprint-blue background",
+          "filled solid white shapes larger than small indicator squares",
+          "serif or rounded display type"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "drawn in full white, with a thicker stroke on links; dashes or small white squares travel along the line"
+          },
+          {
+            "label": "inactive",
+            "treatment": "drawn in mid-grey #9A9A9A hairlines that are allowed to sink toward the grid"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a white rectangular bracket or HUD box around the object, plus a small solid white indicator square"
+          },
+          {
+            "label": "error",
+            "treatment": "the HUD box text changes and the affected lines switch to dashed white with a slow on/off blink, with no colour used"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "const P = {\n  bg: '#000000', bg2: '#0A0A0A', ink: '#FFFFFF', ind: '#000000',\n  muted: '#9A9A9A', dim: '#3A3A3A', shadow: '#000000', deep: '#000000',\n  accent: '#FFFFFF', warn: '#9A9A9A',\n  line: '#FFFFFF',      // all object outlines, cables, active wires, HUD text and label boxes\n  grid: '#3A3A3A',      // the faint diagonal isometric ground grid and receding guide lines\n  secondary: '#9A9A9A', // hatching, distant or inactive parts, dimmed labels\n  fill: '#0A0A0A'       // solid fill inside every object, so outlines occlude what is behind\n};\n\nconst LOOK = {\n  shadow: false, r: 0,\n  line: { col: '#FFFFFF', lw: 2 },\n  font: '\"Archivo Variable\", \"Helvetica Neue\", Arial, sans-serif', weight: 400,\n  mono: '\"JetBrains Mono\", \"DM Mono\", monospace'\n};\n\nconst ISO_A = Math.cos(Math.PI / 6);\n\n// the faint isometric diamond grid running to infinity, drifting very slowly\nfunction background(c, s) {\n  c.save();\n  c.fillStyle = P.bg; c.fillRect(0, 0, W, H);\n  const gap = 64, t = Math.tan(Math.PI / 6), off = (s * 6) % gap;\n  c.strokeStyle = P.grid; c.lineWidth = 1; c.lineCap = 'butt';\n  c.beginPath();\n  const span = H + W * t;\n  for (let b = -W * t - gap; b < span + gap; b += gap) {\n    const y0 = b + off;\n    c.moveTo(0, y0); c.lineTo(W, y0 + W * t);\n    c.moveTo(0, y0 + W * t - W * t * 2 + W * t); c.lineTo(W, y0 + W * t - W * t * 2 + W * t - W * t);\n  }\n  c.stroke();\n  c.restore();\n}\n\n// iso point: base origin ox, oy; u right-down axis, v left-down axis, w up; k scale → [x, y]\nfunction isoP(ox, oy, u, v, w = 0, k = 1) {\n  return [ox + (u - v) * ISO_A * k, oy + (u + v) * 0.5 * k - w * k];\n}\n\nfunction _poly(c, pts) { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); }\n\n// isoBox(c, x, y, w, d, h, sc = 1, {col, lw, hatch: 'left'|'right'|'top', a}): an iso box on ground point x, y\nfunction isoBox(c, x, y, w, d, h, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const col = o.col || P.line, lw = o.lw || 2, hw = w / 2, hd = d / 2;\n  const Q = (u, v, z) => isoP(x, y, u, v, z, sc);\n  const top = [Q(-hw, -hd, h), Q(hw, -hd, h), Q(hw, hd, h), Q(-hw, hd, h)];\n  const left = [Q(-hw, hd, 0), Q(hw, hd, 0), Q(hw, hd, h), Q(-hw, hd, h)];\n  const right = [Q(hw, -hd, 0), Q(hw, hd, 0), Q(hw, hd, h), Q(hw, -hd, h)];\n  c.save();\n  c.globalAlpha *= o.a == null ? 1 : o.a;\n  c.lineWidth = lw; c.strokeStyle = col; c.lineJoin = 'miter'; c.lineCap = 'square';\n  [['left', left], ['right', right], ['top', top]].forEach(([k, f]) => {\n    _poly(c, f); c.fillStyle = P.fill; c.fill();\n    if (o.hatch === k) { c.fillStyle = texture('hatch', { col: P.secondary, gap: 5, lw: 1 }); c.fill(); }\n    c.stroke();\n  });\n  c.restore();\n}\n\n// slab(c, x, y, w, d, sc = 1, {th = 6, col, a}): a thin white-edged ground slab centred on x, y\nfunction slab(c, x, y, w, d, sc = 1, o = {}) {\n  isoBox(c, x, y, w, d, o.th || 6, sc, { col: o.col || P.line, lw: 1.5, a: o.a });\n}\n\n// hud(c, text, s, t0 = 0, {y = 150, size = 46, sub, subT}): boxed status label bleeding off the left edge, optional ▶▶▶ sub line\nfunction hud(c, text, s, t0 = 0, o = {}) {\n  const y = o.y || 150, size = o.size || 46, p = eout(seg(s, t0, t0 + 0.5));\n  if (p <= 0) return;\n  c.save();\n  c.font = FD(size, 400);\n  const tw = c.measureText(text).width, bw = (tw + 150) * p;\n  c.strokeStyle = P.line; c.lineWidth = 2; c.fillStyle = P.bg;\n  c.fillRect(-10, y - size * 0.95, bw + 10, size * 1.9);\n  c.strokeRect(-10, y - size * 0.95, bw + 10, size * 1.9);\n  c.beginPath(); c.rect(0, y - size, bw, size * 2); c.clip();\n  c.fillStyle = P.line; c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText(text, 100, y + 2);\n  c.restore();\n  if (o.sub) {\n    const q = eout(seg(s, o.subT == null ? t0 + 0.4 : o.subT, (o.subT == null ? t0 + 0.4 : o.subT) + 0.4));\n    if (q <= 0) return;\n    c.save(); c.globalAlpha *= q;\n    const sy = y + size * 1.9, ts = size * 0.36;\n    c.fillStyle = P.line;\n    for (let i = 0; i < 3; i++) {\n      const tx = 84 + i * ts * 1.4 + (1 - q) * -20;\n      c.beginPath(); c.moveTo(tx, sy - ts * 0.6); c.lineTo(tx + ts, sy); c.lineTo(tx, sy + ts * 0.6); c.closePath(); c.fill();\n    }\n    c.font = FD(size * 0.85, 400); c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillText(o.sub, 84 + ts * 4.6, sy + 2);\n    c.restore();\n  }\n}\n\n// node(c, x, y, size = 110, label, {sc = 1, col, dim, fs}): a flat outlined square holding a value\nfunction node(c, x, y, size = 110, label, o = {}) {\n  const sc = o.sc == null ? 1 : o.sc;\n  if (sc <= 0) return;\n  const col = o.dim ? P.secondary : (o.col || P.line), h = size * sc / 2;\n  c.save();\n  c.fillStyle = P.fill; c.strokeStyle = col; c.lineWidth = 2;\n  c.fillRect(x - h, y - h, h * 2, h * 2); c.strokeRect(x - h, y - h, h * 2, h * 2);\n  c.fillStyle = col; c.fillRect(x + h - 14 * sc, y - h + 6 * sc, 8 * sc, 8 * sc);\n  if (label != null) {\n    c.font = FD((o.fs || size * 0.42) * sc, 400); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText(String(label), x, y + 2 * sc);\n  }\n  c.restore();\n}\n\nfunction _len(pts) { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; }\n// along(pts, p): [x, y] the point p of the way along a polyline\nfunction along(pts, p) {\n  let L = _len(pts) * clamp(p), i = 1;\n  for (; i < pts.length; i++) {\n    const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);\n    if (L <= l || i === pts.length - 1) { const k = l ? clamp(L / l) : 0; return [lerp(pts[i - 1][0], pts[i][0], k), lerp(pts[i - 1][1], pts[i][1], k)]; }\n    L -= l;\n  }\n  return pts[pts.length - 1];\n}\n\n// cable(c, pts, p = 1, {lw = 3.5, col, double = false, gap = 5}): a bold active connection drawing on along polyline pts\nfunction cable(c, pts, p = 1, o = {}) {\n  if (p <= 0 || pts.length < 2) return;\n  const total = _len(pts), lw = o.lw || 3.5;\n  c.save();\n  c.strokeStyle = o.col || P.line; c.lineCap = 'square'; c.lineJoin = 'miter';\n  const pass = (w) => {\n    c.lineWidth = w; c.setLineDash([total * clamp(p), total + 1]);\n    c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke();\n  };\n  if (o.double) { pass(lw * 2 + (o.gap || 5)); c.strokeStyle = P.bg; pass(o.gap || 5); }\n  else pass(lw);\n  c.restore();\n}\n\n// packet(c, x, y, sz = 14, {sc = 1, col, outline}): a small solid indicator square / data packet\nfunction packet(c, x, y, sz = 14, o = {}) {\n  const sc = o.sc == null ? 1 : o.sc, h = sz * sc / 2;\n  if (h <= 0) return;\n  c.save();\n  if (o.outline) { c.fillStyle = P.fill; c.fillRect(x - h, y - h, h * 2, h * 2); c.strokeStyle = o.col || P.line; c.lineWidth = 2; c.strokeRect(x - h, y - h, h * 2, h * 2); }\n  else { c.fillStyle = o.col || P.line; c.fillRect(x - h, y - h, h * 2, h * 2); }\n  c.restore();\n}\n\n// dbCyl(c, x, y, rw = 90, h = 200, sc = 1, {rings = 3, newP = 1, col}): a wireframe database cylinder on ground point x, y; the last ring pops in with newP\nfunction dbCyl(c, x, y, rw = 90, h = 200, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const r = rw * sc, ry = r * 0.32, H2 = h * sc, col = o.col || P.line, n = o.rings == null ? 3 : o.rings;\n  c.save();\n  c.strokeStyle = col; c.lineWidth = 2; c.fillStyle = P.fill;\n  c.beginPath(); c.moveTo(x - r, y - H2); c.lineTo(x - r, y);\n  c.ellipse(x, y, r, ry, 0, Math.PI, 0, true); c.lineTo(x + r, y - H2);\n  c.ellipse(x, y - H2, r, ry, 0, 0, Math.PI, true); c.closePath(); c.fill(); c.stroke();\n  c.beginPath(); c.ellipse(x, y - H2, r, ry, 0, 0, Math.PI * 2); c.fill(); c.stroke();\n  for (let i = 0; i < n; i++) {\n    const last = i === n - 1, k = last ? (o.newP == null ? 1 : clamp(o.newP)) : 1;\n    if (k <= 0) continue;\n    const yy = y - H2 + (H2 / (n + 1)) * (i + 1);\n    c.lineWidth = last && k < 1 ? 3.5 : 2;\n    c.beginPath(); c.ellipse(x, yy, r, ry, 0, Math.PI - Math.PI * k, Math.PI, true); c.stroke();\n  }\n  c.lineWidth = 1.5; c.strokeStyle = P.secondary; c.beginPath();\n  for (let i = 0; i < 4; i++) { const yy = y - H2 * 0.15 - i * 6 * sc; c.moveTo(x + r * 0.45, yy); c.lineTo(x + r * 0.75, yy); }\n  c.stroke();\n  c.restore();\n}\n\n// ribs(c, x, y, w, h, n = 6, {col, dir = 'v', lw = 1.5}): repeated short parallel lines (louvres, vents, windows) in a w × h area centred on x, y\nfunction ribs(c, x, y, w, h, n = 6, o = {}) {\n  c.save();\n  c.strokeStyle = o.col || P.secondary; c.lineWidth = o.lw || 1.5; c.lineCap = 'butt';\n  c.beginPath();\n  for (let i = 0; i < n; i++) {\n    const k = (i + 0.5) / n;\n    if (o.dir === 'h') { const yy = y - h / 2 + k * h; c.moveTo(x - w / 2, yy); c.lineTo(x + w / 2, yy); }\n    else { const xx = x - w / 2 + k * w; c.moveTo(xx, y - h / 2); c.lineTo(xx, y + h / 2); }\n  }\n  c.stroke(); c.restore();\n}\n\n// field(c, x, y, w, h, label, {value, focus = false, a = 1, mono = true}): a flat wireframe form field / table row centred on x, y, label dimmed above\nfunction field(c, x, y, w, h, label, o = {}) {\n  c.save();\n  c.globalAlpha *= o.a == null ? 1 : o.a;\n  c.fillStyle = P.fill; c.strokeStyle = o.focus ? P.line : P.secondary; c.lineWidth = o.focus ? 3 : 2;\n  c.fillRect(x - w / 2, y - h / 2, w, h); c.strokeRect(x - w / 2, y - h / 2, w, h);\n  c.textBaseline = 'middle'; c.textAlign = 'left';\n  if (label) { c.fillStyle = P.secondary; c.font = FD(Math.max(18, h * 0.32), 400); c.fillText(label, x - w / 2, y - h / 2 - h * 0.3); }\n  if (o.value != null) { c.fillStyle = P.line; c.font = (o.mono === false ? FD : FM)(h * 0.42, 400); c.fillText(String(o.value), x - w / 2 + 18, y + 2); }\n  c.restore();\n}",
+        "scenes": {
+          "primary-copies-to-replicas": "function draw(c, s, d) {\n  const O = [300, 330], U = [0, 460, 920], G = [2.0, 4.45, 5.35];\n  const names = ['PRIMARY', 'REPLICA 1', 'REPLICA 2'];\n  const hgt = n => 40 + 50 * n;\n  const base = U.map(u => isoP(O[0], O[1], u, 0, 0));\n  const hOf = i => hgt(3) + 50 * (s < G[i] ? 0 : bout(seg(s, G[i], G[i] + 0.45)));\n\n  c.save();\n  camera(c, s, [[0, 330, 250, 1.45], [3.4, 330, 250, 1.45], [5.9, 700, 430, 0.95], [7, 705, 432, 0.93]]);\n\n  // slabs, back to front\n  for (let i = 0; i < 3; i++) {\n    const p = i === 0 ? 1 : eout(seg(s, 0, 0.6));\n    slab(c, base[i][0], base[i][1], 320, 320, 1, { th: 8 });\n    // corner indicator marks, like the reference's slab badges\n    const m = isoP(base[i][0], base[i][1], 130, 130, 8);\n    c.save(); c.strokeStyle = P.secondary; c.lineWidth = 1.5;\n    c.strokeRect(m[0] - 18, m[1] - 8, 14, 10); c.restore();\n    packet(c, m[0] + 8, m[1] - 3, 8, { sc: p });\n  }\n\n  // receding guide line along the row\n  const g0 = isoP(O[0], O[1], -260, 0, 0), g1 = isoP(O[0], O[1], 1180, 0, 0);\n  c.save(); c.strokeStyle = P.grid; c.lineWidth = 1.5; c.setLineDash([10, 8]);\n  c.beginPath(); c.moveTo(g0[0], g0[1]); c.lineTo(g1[0], g1[1]); c.stroke(); c.restore();\n\n  // the three stacks\n  for (let i = 0; i < 3; i++) {\n    const [x, y] = base[i], grown = s >= G[i];\n    const appear = i === 0 ? 1 : pop(s, 0.15 + i * 0.1, 0.45);\n    dbCyl(c, x, y, 90, hOf(i), appear, { rings: grown ? 4 : 3, newP: grown ? seg(s, G[i], G[i] + 0.4) : 1 });\n    if (grown) burst(c, x, y - hOf(i), s, G[i], { col: P.line, n: 10, r: 80 });\n    // dimmed name, flat to screen\n    c.save();\n    c.fillStyle = s > G[i] + 0.3 ? P.line : P.secondary;\n    c.font = FD(26, 400); c.textAlign = 'center'; c.textBaseline = 'top';\n    c.globalAlpha *= clamp(appear);\n    c.fillText(names[i], x, y + 48);\n    c.font = FM(20, 400); c.fillStyle = P.secondary;\n    c.fillText('ROWS ' + (grown ? 4 : 3), x, y + 82);\n    c.restore();\n  }\n\n  // the write packet descending into the primary\n  const [px, py] = base[0];\n  if (s < 2.05) {\n    const k = ein(seg(s, 0.2, 2));\n    const yy = py - hgt(3) - 380 * (1 - k) + Math.sin(s * 6) * 2 * (1 - k);\n    c.save(); c.strokeStyle = P.secondary; c.lineWidth = 1.5; c.beginPath();\n    for (let j = 0; j < 3; j++) {\n      const len = 40 + 60 * k, xx = px - 10 + j * 10;\n      c.moveTo(xx, yy - 20 - j * 6); c.lineTo(xx, yy - 20 - j * 6 - len);\n    }\n    c.stroke(); c.restore();\n    packet(c, px, yy, 24, { sc: pop(s, 0.05) });\n  }\n\n  // copy lines streaking primary -> replicas\n  const top0 = [px, py - hgt(4)];\n  for (let i = 1; i < 3; i++) {\n    const t0 = i === 1 ? 3.6 : 4.5, t1 = G[i];\n    const p = eio(seg(s, t0, t1));\n    if (p <= 0) continue;\n    const [rx, ry] = base[i], tgt = [rx, ry - hgt(3)];\n    const mid = [lerp(top0[0], tgt[0], 0.5), Math.min(top0[1], tgt[1]) - 70];\n    const pts = [top0, mid, tgt];\n    cable(c, pts, p, { double: true, lw: 2, gap: 4 });\n    if (p < 1) {\n      const q = along(pts, p);\n      packet(c, q[0], q[1], 18);\n      const dir = Math.atan2(tgt[1] - top0[1], tgt[0] - top0[0]);\n      c.save(); c.strokeStyle = P.line; c.lineWidth = 2; c.beginPath();\n      for (let j = 1; j <= 3; j++) { const b = along(pts, Math.max(0, p - j * 0.05)); c.moveTo(b[0], b[1]); c.lineTo(b[0] + Math.cos(dir) * 6, b[1] + Math.sin(dir) * 6); }\n      c.stroke(); c.restore();\n    }\n  }\n\n  // equal-height guide across the tops\n  const lp = eout(seg(s, 6.0, 6.6));\n  if (lp > 0) {\n    const a = isoP(O[0], O[1], -180, 0, hgt(4)), b = isoP(O[0], O[1], 1100, 0, hgt(4));\n    c.save(); c.strokeStyle = P.secondary; c.lineWidth = 2; c.setLineDash([12, 8]);\n    c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(lerp(a[0], b[0], lp), lerp(a[1], b[1], lp)); c.stroke(); c.restore();\n    for (let i = 0; i < 3; i++) tick(c, base[i][0] + 120, base[i][1] - hgt(4) - 30, pop(s, 6.15 + i * 0.1) * 0.8, P.line);\n  }\n  c.restore();\n\n  // HUD, flat to screen\n  const outA = 1 - seg(s, 5.15, 5.45);\n  if (outA > 0) {\n    c.save(); c.globalAlpha *= outA;\n    hud(c, 'WRITE', s, 0.5, { y: 150, size: 46, sub: 'PRIMARY', subT: 0.85 });\n    c.restore();\n  }\n  hud(c, 'REPLICAS IN SYNC', s, 5.5, { y: 150, size: 46, sub: 'ROWS ' + count(s, 5.6, 6.0, 3, 4) + ' / ' + 4, subT: 5.8 });\n}",
+          "binary-tree-grows": "function draw(c, s, d) {\n  const N = { 50: [800, 230], 30: [520, 420], 70: [1080, 420], 20: [360, 610], 60: [940, 610] };\n  const I = [\n    { v: 30, t: 1.5, path: [50], dur: 1.0 },\n    { v: 70, t: 3.0, path: [50], dur: 0.75 },\n    { v: 20, t: 3.3, path: [50, 30], dur: 0.95 },\n    { v: 60, t: 3.6, path: [50, 70], dur: 0.95 }\n  ];\n  const bob = (k) => Math.sin(s * 2.2 + k) * 2;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [4.6, 800, 450, 1], [6, 800, 440, 1.04]]);\n\n  // depth guide lines\n  const lv = [[230, 0, 'L1'], [420, 1.5, 'L2'], [610, 3.3, 'L3']];\n  lv.forEach(([y, t, lab]) => {\n    const a = eout(seg(s, t, t + 0.6));\n    if (a <= 0) return;\n    c.save();\n    c.globalAlpha *= a;\n    c.strokeStyle = P.grid; c.lineWidth = 1.5; c.setLineDash([10, 10]);\n    c.beginPath(); c.moveTo(lerp(800, 200, a), y); c.lineTo(lerp(800, 1380, a), y); c.stroke();\n    c.setLineDash([]);\n    c.fillStyle = P.secondary; c.font = FD(26, 400); c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillText(lab, 1410, y + 2);\n    c.restore();\n  });\n\n  // ground plate under the tree\n  const gp = eout(seg(s, 0, 0.8));\n  c.save();\n  c.strokeStyle = P.line; c.lineWidth = 1.5;\n  c.beginPath(); c.moveTo(800 - 560 * gp, 735); c.lineTo(800 + 560 * gp, 735);\n  c.moveTo(800 - 560 * gp, 745); c.lineTo(800 + 560 * gp, 745); c.stroke();\n  c.restore();\n  ribs(c, 800, 740, 1100 * gp, 10, 40, { col: P.grid, lw: 1 });\n\n  // insert states\n  const st = I.map((o) => {\n    const pts = [[800, 70]].concat(o.path.map((k) => N[k]), [N[o.v]]);\n    const p = eio(seg(s, o.t + 0.25, o.t + o.dur));\n    const L = _len(pts), Lb = _len(pts.slice(0, -1)), Lf = L - Lb;\n    const fp = clamp((p * L - Lb) / Lf);\n    return { o, pts, p, fp };\n  });\n\n  // links\n  const grey = eio(seg(s, 5, 5.6));\n  st.forEach((q, i) => {\n    const par = N[q.o.path[q.o.path.length - 1]], ch = N[q.o.v];\n    const ln = [par, ch];\n    const older = i < st.length - 1;\n    if (older && grey > 0) {\n      cable(c, ln, q.fp, { col: P.secondary, lw: 3 });\n      c.save(); c.globalAlpha *= 1 - grey; cable(c, ln, q.fp, { lw: 3.5 }); c.restore();\n    } else cable(c, ln, q.fp, { lw: 3.5, double: !older && s > 5, gap: 3 });\n  });\n\n  // path flash: edges traversed by an insert brighten briefly\n  st.forEach((q) => {\n    const o = q.o;\n    const a = seg(s, o.t, o.t + 0.15) * (1 - seg(s, o.t + o.dur, o.t + o.dur + 0.5));\n    if (a <= 0) return;\n    const chain = o.path.map((k) => N[k]).concat([N[o.v]]);\n    for (let k = 0; k < chain.length - 1; k++) {\n      const pr = k === chain.length - 2 ? q.fp : 1;\n      c.save(); c.globalAlpha *= a;\n      cable(c, [chain[k], chain[k + 1]], pr, { lw: 7 });\n      c.restore();\n    }\n  });\n\n  // root\n  node(c, 800, 230 + bob(0), 120, 50, { sc: 1 + 0.03 * Math.sin(s * 3) });\n\n  // landed nodes\n  st.forEach((q, i) => {\n    if (q.p < 1) return;\n    const [x, y] = N[q.o.v], tl = q.o.t + q.o.dur;\n    node(c, x, y + bob(i + 1), 110, q.o.v, { sc: 1 + 0.25 * land(s, tl) });\n    burst(c, x, y, s, tl, { col: P.line, n: 8, r: 85 });\n  });\n\n  // moving nodes on top\n  st.forEach((q) => {\n    if (s < q.o.t || q.p >= 1) return;\n    const [x, y] = along(q.pts, q.p);\n    node(c, x, y, 110, q.o.v, { sc: pop(s, q.o.t) });\n    if (q.p > 0.05) packet(c, x, y + 75, 12);\n  });\n\n  c.restore();\n\n  // HUD\n  const cur = s < 3 ? '30' : s < 3.3 ? '70' : s < 3.6 ? '20' : '60';\n  hud(c, 'INSERT', s, 0.5, { sub: cur, subT: 0.8 });\n  hud(c, 'DEPTH: 3', s, 4.5, { y: 790 });\n}",
+          "requests-split-evenly": "function draw(c, s, d) {\n  const BX = 700, BY = 510, SX = 1220, SY = [300, 430, 560, 690];\n  const DOWN = 5.0;\n  const paths = SY.map(y => [[BX + 75, BY], [960, BY], [960, y], [SX - 120, y]]);\n\n  // ---- request schedule: pure function of s ----\n  const N = 16, dots = [], hits = [[], [], [], []];\n  for (let i = 0; i < N; i++) {\n    const t0 = 1.5 + i * 0.28, arr = t0 + 1.0;\n    const rs = Math.max(arr, 3.0 + Math.max(0, i - 0) * 0) , start = Math.max(arr, 3.0 + 0.28 * Math.max(0, i - 0) * 0);\n    const k = i, tgt = start < DOWN ? k % 4 : [0, 1, 3][k % 3];\n    const hit = start + 0.55;\n    dots.push({ t0, arr, start, tgt, hit });\n    hits[tgt].push(hit);\n  }\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [3, 805, 455, 1.02], [6, 820, 465, 1.05]]);\n\n  // ---- plan outline ----\n  const px0 = 460, py0 = 220, px1 = 1440, py1 = 790;\n  const fillA = eio(seg(s, 0.2, 1.0));\n  c.save(); c.globalAlpha *= fillA; c.fillStyle = P.fill;\n  c.fillRect(px0, py0, px1 - px0, py1 - py0); c.restore();\n  const op = eio(seg(s, 0, 1.2));\n  cable(c, [[px0, py0], [px1, py0], [px1, py1], [px0, py1], [px0, py0]], op, { lw: 2, col: P.line });\n  cable(c, [[px0 + 14, py0 + 14], [px1 - 14, py0 + 14], [px1 - 14, py1 - 14], [px0 + 14, py1 - 14], [px0 + 14, py0 + 14]], eio(seg(s, 0.2, 1.4)), { lw: 1, col: P.secondary });\n  // zone divider + guide ticks\n  cable(c, [[900, py0 + 14], [900, py1 - 14]], eio(seg(s, 0.6, 1.3)), { lw: 1, col: P.dim });\n  c.save(); c.globalAlpha *= seg(s, 0.8, 1.3);\n  c.fillStyle = P.secondary; c.font = FM(16, 400); c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText('ZONE A / EDGE', px0 + 30, py0 + 40);\n  c.fillText('ZONE B / POOL', 930, py0 + 40);\n  c.restore();\n\n  // ---- cables balancer → servers ----\n  paths.forEach((pt, i) => {\n    const p = eio(seg(s, 0.6 + i * 0.1, 1.5 + i * 0.1));\n    const dead = i === 2 && s >= DOWN;\n    if (dead) {\n      c.save(); c.setLineDash([10, 10]); c.strokeStyle = P.secondary; c.lineWidth = 2;\n      c.beginPath(); pt.forEach((q, j) => j ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); c.restore();\n    } else cable(c, pt, p, { lw: s > 3 ? 3.5 : 2, col: s > 3 ? P.line : P.secondary });\n  });\n  // feed line from left edge\n  cable(c, [[-40, BY], [BX - 75, BY]], eio(seg(s, 1.2, 1.7)), { lw: 3.5, double: true, gap: 4 });\n\n  // ---- balancer ----\n  const bsc = pop(s, 0.4);\n  if (bsc > 0) {\n    const h = 75 * bsc, pulse = s > 3 ? 1 + 0.03 * Math.sin(s * 14) : 1;\n    c.save(); c.translate(BX, BY); c.scale(pulse, pulse);\n    c.fillStyle = P.fill; c.strokeStyle = P.line; c.lineWidth = 2;\n    c.fillRect(-h, -h, h * 2, h * 2); c.strokeRect(-h, -h, h * 2, h * 2);\n    c.strokeRect(-h + 10 * bsc, -h + 10 * bsc, (h - 10 * bsc) * 2, (h - 10 * bsc) * 2);\n    ribs(c, 0, h * 0.5, h * 1.2, h * 0.35, 8, {});\n    c.fillStyle = P.line; c.font = FD(40 * bsc, 400); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText('LB', 0, -h * 0.15);\n    c.fillRect(h - 22 * bsc, -h + 16 * bsc, 9 * bsc, 9 * bsc);\n    c.restore();\n  }\n\n  // ---- servers ----\n  SY.forEach((y, i) => {\n    const sc = pop(s, 0.5 + i * 0.12);\n    if (sc <= 0) return;\n    let lit = 0;\n    hits[i].forEach(t => { if (s >= t) lit = Math.max(lit, 1 - seg(s, t, t + 0.6)); });\n    const down = i === 2 && s >= DOWN;\n    if (down) lit = 0;\n    const sh = i === 2 ? shake(s, DOWN, 10, 0.35) : 0;\n    const w = 240 * sc * (1 + lit * 0.05), h = 100 * sc * (1 + lit * 0.05), x = SX + sh;\n    const col = lit > 0.02 ? P.line : P.secondary;\n    c.save();\n    c.fillStyle = P.fill; c.fillRect(x - w / 2, y - h / 2, w, h);\n    c.strokeStyle = col; c.lineWidth = 2 + lit * 2;\n    if (down) c.setLineDash([8, 6]);\n    c.strokeRect(x - w / 2, y - h / 2, w, h);\n    c.setLineDash([]);\n    ribs(c, x + w * 0.27, y, w * 0.32, h * 0.6, 7, { col: lit > 0.02 ? P.line : P.secondary });\n    c.fillStyle = down ? P.secondary : col; c.font = FD(30 * sc, 400); c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillText('NODE ' + (i + 1), x - w / 2 + 22 * sc, y + 2);\n    // indicator\n    const iz = 12 * sc;\n    if (lit > 0.02) { c.fillStyle = P.line; c.fillRect(x + w / 2 - 22 * sc, y - h / 2 + 10 * sc, iz, iz); }\n    else { c.strokeStyle = P.secondary; c.lineWidth = 1.5; c.strokeRect(x + w / 2 - 22 * sc, y - h / 2 + 10 * sc, iz, iz); }\n    c.restore();\n    // hit count tick\n    const n = hits[i].filter(t => s >= t).length;\n    if (n > 0) {\n      c.save(); c.fillStyle = down ? P.secondary : P.line; c.font = FM(18, 400); c.textAlign = 'left'; c.textBaseline = 'middle';\n      c.fillText('×' + n, x + w / 2 + 16, y); c.restore();\n    }\n    if (down) {\n      const p = eout(seg(s, DOWN, DOWN + 0.4));\n      c.save(); c.strokeStyle = P.line; c.lineWidth = 3; c.setLineDash([12, 8]); c.lineCap = 'square';\n      const ax = x - w / 2 - 14, ay = y - h / 2 - 14, bx = x + w / 2 + 14, by = y + h / 2 + 14;\n      c.beginPath(); c.moveTo(ax, ay); c.lineTo(lerp(ax, bx, p), lerp(ay, by, p));\n      c.moveTo(bx, ay); c.lineTo(lerp(bx, ax, p), lerp(ay, by, p)); c.stroke();\n      c.restore();\n    }\n  });\n  // impact at failure\n  burst(c, SX, SY[2], s, DOWN, { col: P.line, n: 12, r: 150 });\n\n  // ---- request dots ----\n  dots.forEach(o => {\n    if (s < o.t0 || s > o.hit + 0.05) return;\n    let q;\n    if (s < o.arr) q = [lerp(-30, BX - 60, eio(seg(s, o.t0, o.arr))), BY];\n    else if (s < o.start) {\n      // queued inside the balancer\n      q = [BX - 40 + ((o.t0 * 37) % 1) * 0, BY];\n    } else q = along(paths[o.tgt], eio(seg(s, o.start, o.hit)));\n    if (s >= o.arr && s < o.start) return; // hidden while held in the balancer\n    packet(c, q[0], q[1], 16, { sc: s < o.t0 + 0.15 ? pop(s, o.t0, 0.15) : 1 });\n  });\n  // waiting queue indicator before routing starts\n  const waiting = dots.filter(o => s >= o.arr && s < o.start).length;\n  for (let k = 0; k < waiting; k++) packet(c, BX - 45 + k * 22, BY - 35, 10, { outline: true });\n\n  c.restore();\n\n  // ---- HUD ----\n  hud(c, 'ROUND ROBIN', s, 1.0, { y: 150, size: 46, sub: 'NODE 3: DOWN', subT: DOWN });\n}",
+          "the-cpu-rises": "function draw(c, s, d) {\n  const gx = 800, gy = 560, SH = 34, PIN = 18, N = 10;\n  const bob = Math.sin(s * 2.2) * 6 * (1 - seg(s, 1.5, 2.2));\n  const desc = eio(seg(s, 1.5, 3.0));\n  let zb = lerp(250, SH + 2, desc) + bob;\n  if (s > 3) zb = SH + 2 + Math.abs(Math.sin((s - 3) * 18)) * 6 * Math.exp(-(s - 3) * 7);\n  const align = seg(s, 1.5, 2.8);\n\n  c.save();\n  camera(c, s, [[0, 800, 330, 1.3], [1.5, 800, 360, 1.25], [3, 800, 470, 1.12], [3.6, 800, 480, 1.05], [5, 800, 470, 1.09]]);\n  const sh = shake(s, 3, 8, 0.3);\n  c.translate(sh, sh * 0.5);\n\n  slab(c, gx, gy, 1100, 1100);\n\n  // traces fanning out from the socket edges\n  const sides = [[1, 0], [-1, 0], [0, 1], [0, -1]];\n  sides.forEach((sd, si) => {\n    for (let k = 0; k < 5; k++) {\n      const off = (k - 2) * 50, t0 = 3 + si * 0.06 + k * 0.04;\n      const p = eout(seg(s, t0, t0 + 0.8));\n      const P2 = (a, b) => sd[0] ? isoP(gx, gy, sd[0] * a, b, 6) : isoP(gx, gy, b, sd[1] * a, 6);\n      const pts = [P2(150, off), P2(230, off), P2(330, off * 2.2), P2(520, off * 2.2)];\n      cable(c, pts, p, { lw: 3.5 });\n      if (s > 3.9) {\n        const q = ((s - 3.9) * 0.7 + k * 0.17 + si * 0.11) % 1;\n        const pt = along(pts, q);\n        packet(c, pt[0], pt[1], 9);\n      }\n    }\n  });\n\n  // socket\n  isoBox(c, gx, gy, 300, 300, SH, 1, { hatch: 'left' });\n  // socket holes\n  c.save();\n  c.lineWidth = 1.5;\n  c.strokeStyle = align > 0.7 ? P.line : P.secondary;\n  c.beginPath();\n  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {\n    const u = -108 + i * 24, v = -108 + j * 24;\n    const [x, y] = isoP(gx, gy, u, v, SH);\n    c.moveTo(x - 4, y); c.lineTo(x, y - 2.5); c.lineTo(x + 4, y); c.lineTo(x, y + 2.5); c.closePath();\n  }\n  c.stroke();\n  c.restore();\n  // lever detail\n  ribs(c, ...isoP(gx, gy, 0, 160, 14), 120, 10, 8, { col: P.secondary });\n\n  // guide lines from CPU corners down to socket corners\n  const ga = seg(s, 1.3, 1.7) * (1 - seg(s, 3, 3.4));\n  if (ga > 0) {\n    c.save(); c.globalAlpha *= ga;\n    c.strokeStyle = P.grid; c.lineWidth = 1.5; c.setLineDash([6, 6]);\n    c.beginPath();\n    [[-130, -130], [130, -130], [130, 130], [-130, 130]].forEach(([u, v]) => {\n      const a = isoP(gx, gy, u, v, zb), b = isoP(gx, gy, u * 1.15, v * 1.15, SH);\n      c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]);\n    });\n    c.stroke(); c.restore();\n  }\n\n  // pins on the CPU underside, hidden once inside the socket\n  const vis = Math.min(PIN, zb - SH);\n  if (vis > 0) {\n    c.save();\n    c.strokeStyle = P.line; c.lineWidth = 1.5; c.lineCap = 'butt';\n    c.beginPath();\n    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {\n      const u = -108 + i * 24, v = -108 + j * 24;\n      const [x, y] = isoP(gx, gy, u, v, zb);\n      c.moveTo(x, y); c.lineTo(x, y + vis);\n      c.moveTo(x - 2, y + vis); c.lineTo(x + 2, y + vis);\n    }\n    c.stroke(); c.restore();\n  }\n\n  // CPU body\n  isoBox(c, gx, gy - zb, 260, 260, 22, 1, { hatch: 'right' });\n  isoBox(c, gx, gy - zb - 22, 190, 190, 10);\n  // heat-spreader ribs and corner indicator\n  c.save();\n  c.strokeStyle = P.secondary; c.lineWidth = 1.5; c.beginPath();\n  for (let k = 0; k < 6; k++) {\n    const v = -70 + k * 28, a = isoP(gx, gy, -70, v, zb + 32), b = isoP(gx, gy, 70, v, zb + 32);\n    c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]);\n  }\n  c.stroke(); c.restore();\n  const ci = isoP(gx, gy, -115, 115, zb + 22);\n  packet(c, ci[0], ci[1], 10);\n\n  // lock impact\n  const lp = isoP(gx, gy, 0, 0, SH);\n  burst(c, lp[0], lp[1] + 40, s, 3, { col: P.line, n: 12, r: 260 });\n  c.restore();\n\n  hud(c, 'CLOCK: 3.2 GHZ', s, 4.2, { y: 150, size: 46 });\n}",
+          "one-cable-across-ocean": "// Scene 05: One Cable Across Ocean (d = 8)\nconst C5 = { ax: 250, ay: 520, bx: 2891, by: 520, sc: 0.7 };\n\nfunction cablePts5() {\n  const pts = [[C5.ax + 121, C5.ay]];\n  const dx = 239, dy = 138;\n  for (let i = 0; i < 10; i++) {\n    const q = pts[pts.length - 1];\n    pts.push([q[0] + dx, q[1] + (i % 2 === 0 ? dy : -dy)]);\n  }\n  return pts;\n}\n\nfunction city5(c, x, y, sc, seed, lit) {\n  if (sc <= 0) return;\n  slab(c, x, y, 200, 200, sc);\n  const cells = [];\n  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) cells.push([i * 62, j * 62, i, j]);\n  cells.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));\n  cells.forEach(([u, v, i, j]) => {\n    const h = 40 + hash(i + 3 + seed, j + 7) * 130;\n    const g = isoP(x, y, u, v, 6, sc);\n    const hatch = hash(i + 11, j + seed) > 0.7 ? 'right' : null;\n    isoBox(c, g[0], g[1], 44, 44, h, sc, { hatch, lw: 1.8 });\n    // window ribs on the left face\n    c.save();\n    c.strokeStyle = lit ? P.line : P.secondary; c.lineWidth = 1.2; c.lineCap = 'butt';\n    c.beginPath();\n    for (let k = 1; k <= 3; k++) {\n      const uu = -22 + k * 11;\n      const a = isoP(g[0], g[1], uu, 22, 8, sc), b = isoP(g[0], g[1], uu, 22, h - 8, sc);\n      c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]);\n    }\n    c.stroke(); c.restore();\n  });\n}\n\nfunction ocean5(c, s) {\n  c.save();\n  c.strokeStyle = P.grid; c.lineWidth = 1.5; c.lineCap = 'butt';\n  c.beginPath();\n  for (let x = -200; x <= 3400; x += 200) for (let y = -500; y <= 1400; y += 200) {\n    c.moveTo(x - 8, y); c.lineTo(x + 8, y); c.moveTo(x, y - 8); c.lineTo(x, y + 8);\n  }\n  c.stroke();\n  c.strokeStyle = P.secondary; c.globalAlpha *= 0.5; c.lineWidth = 1.2;\n  c.beginPath();\n  for (let k = 0; k < 60; k++) {\n    const x = 420 + hash(k, 1) * 2300 + Math.sin(s * 0.8 + k) * 5, y = hash(k, 2) * 1500 - 250;\n    for (let r = 0; r < 3; r++) {\n      const ox = x + r * 6, oy = y + r * 7;\n      c.moveTo(ox, oy); c.lineTo(ox + 26 * ISO_A, oy + 13);\n    }\n  }\n  c.stroke();\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const pts = cablePts5();\n  const p = eio(seg(s, 2, 5.6));\n  const total = _len(pts);\n\n  c.save();\n  camera(c, s, [[0, 800, 470, 1], [2, 800, 470, 1], [5.4, 2300, 480, 1], [6.4, 1600, 480, 0.48], [8, 1600, 480, 0.5]]);\n\n  ocean5(c, s);\n\n  // cable trench guide, faint, ahead of the tip\n  c.save(); c.setLineDash([8, 12]);\n  cable(c, pts, 1, { lw: 1, col: P.grid });\n  c.restore();\n\n  cable(c, pts, p, { lw: 4 });\n\n  // repeaters pop in as the tip passes each corner\n  let acc = 0;\n  for (let i = 1; i < pts.length - 1; i++) {\n    acc += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);\n    const f = acc / total, k = bout(clamp((p - f) * 12));\n    isoBox(c, pts[i][0], pts[i][1] + 4, 26, 26, 14 + Math.sin(s * 3 + i) * 1.5, k, { lw: 1.6 });\n  }\n\n  // cable tip marker while drawing\n  if (p > 0 && p < 1) {\n    const t = along(pts, p);\n    packet(c, t[0], t[1], 16, { outline: true });\n  }\n\n  // city A: tiny, there from the start\n  const aSc = C5.sc * bout(seg(s, 0.1, 0.6));\n  city5(c, C5.ax, C5.ay + Math.sin(s * 1.4) * 2, aSc, 1, false);\n\n  // city B enters on the right at 5\n  const bp = seg(s, 5, 5.5);\n  if (bp > 0) city5(c, C5.bx, C5.by + (1 - eout(bp)) * 80, C5.sc * bout(bp), 5, s > 7);\n\n  // the pulse\n  const pp = seg(s, 5.9, 7.0);\n  if (pp > 0 && pp < 1) {\n    for (let k = 0; k < 4; k++) {\n      const q = along(pts, eio(pp) - k * 0.025);\n      packet(c, q[0], q[1], (22 - k * 4) / 0.6, { sc: 1 });\n    }\n  }\n  burst(c, C5.bx, C5.by - 60, s, 7, { col: P.line, n: 12, r: 150 });\n  c.restore();\n\n  // type\n  kin(c, '6,000 KM', 800, 800, s, 1, { size: 72, col: P.line });\n  if (s > 1.2) {\n    const q = eout(seg(s, 1.2, 1.8));\n    c.save();\n    c.strokeStyle = P.secondary; c.lineWidth = 2; c.lineCap = 'butt';\n    const w = 380 * q;\n    c.beginPath();\n    c.moveTo(800 - w, 845); c.lineTo(800 + w, 845);\n    c.moveTo(800 - w, 833); c.lineTo(800 - w, 857);\n    c.moveTo(800 + w, 833); c.lineTo(800 + w, 857);\n    c.stroke(); c.restore();\n  }\n  hud(c, 'LATENCY: 70 MS', s, 7, { y: 150, size: 46, sub: 'ARRIVED', subT: 7.3 });\n}",
+          "password-becomes-hash": "function tok(c, x, y, w, h, txt, o = {}) {\n  const sc = o.sc == null ? 1 : o.sc;\n  if (sc <= 0) return;\n  c.save();\n  c.globalAlpha *= o.a == null ? 1 : o.a;\n  c.translate(x, y); c.scale(sc, sc);\n  c.fillStyle = P.fill; c.strokeStyle = o.col || P.line; c.lineWidth = o.lw || 2;\n  c.fillRect(-w / 2, -h / 2, w, h); c.strokeRect(-w / 2, -h / 2, w, h);\n  c.fillStyle = P.line; c.fillRect(w / 2 - 14, -h / 2 + 6, 8, 8);\n  c.font = FM(o.fs || 34, 400); c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.fillStyle = o.col || P.line; c.fillText(txt, 0, 2);\n  if (o.label) {\n    c.font = FD(20, 400); c.textAlign = 'left'; c.fillStyle = P.secondary;\n    c.fillText(o.label, -w / 2, -h / 2 - 18);\n  }\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const FINAL = '$2b$12$Xq7pL9zR4eKm1VbT0aWc8u';\n  const CH = '0123456789abcdefABCDEF$./';\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [2.8, 800, 450, 1], [3.4, 800, 440, 1.05], [4.4, 800, 450, 1], [6, 800, 455, 1.02]]);\n\n  // ground slab under the hash unit\n  slab(c, 800, 560, 300, 300, pop(s, 0.1, 0.5), { col: P.secondary });\n\n  // --- password field\n  const fp = eout(seg(s, 0, 0.4));\n  field(c, 420, 330, 560, 96, 'PASSWORD', { focus: s < 1.6, a: fp });\n  const n = Math.floor(seg(s, 0.2, 1.4) * 10);\n  c.save(); c.globalAlpha *= fp; c.fillStyle = P.line;\n  for (let i = 0; i < n; i++) {\n    const k = i === n - 1 ? pop(s, 0.2 + (i + 1) * 0.12, 0.2) : 1;\n    c.beginPath(); c.arc(170 + i * 34, 332, 8 * Math.max(0, k), 0, Math.PI * 2); c.fill();\n  }\n  if (s < 1.6 && Math.floor(s * 3) % 2 === 0) c.fillRect(160 + n * 34, 306, 3, 52);\n  c.restore();\n\n  // --- hash unit\n  const hx = 800 + shake(s, 3.55, 8, 0.45), hy = 560;\n  const active = s >= 3;\n  isoBox(c, hx, hy, 210, 210, 150, pop(s, 0.3, 0.5), { col: active ? P.line : P.secondary, hatch: 'right', lw: active ? 2.5 : 2 });\n  if (pop(s, 0.3) > 0) {\n    c.save();\n    c.font = FD(40, 400); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillStyle = active ? P.line : P.secondary;\n    c.fillText('HASH', hx, hy - 255);\n    // vent ribs flicker while hashing\n    const run = seg(s, 3.2, 4.2) > 0 && seg(s, 3.2, 4.2) < 1;\n    ribs(c, hx - 90, hy - 40 + (run ? (Math.floor(s * 20) % 3) * 3 : 0), 70, 40, 6, { col: run ? P.line : P.secondary });\n    c.restore();\n  }\n\n  // --- plaintext + salt\n  const lp = eout(seg(s, 1.5, 2.1)), sp = eout(seg(s, 1.8, 2.4));\n  const m = ein(seg(s, 3, 3.6));\n  const gx = 760, gy = 400;\n  const ptx = lerp(420, gx, m), pty = lerp(lerp(330, 470, lp), gy, m);\n  const sx = lerp(lerp(-220, 420, sp), gx, m), sy = lerp(590, gy, m);\n  const shr = 1 - m * 0.85, fa = 1 - seg(s, 3.45, 3.6);\n  // cables into the hash unit\n  const cp = eio(seg(s, 2.5, 2.95)) * fa * (1 - m);\n  if (cp > 0) {\n    cable(c, [[570, 470], [640, 470], [690, 430]], cp, { lw: 3.5 });\n    cable(c, [[570, 590], [640, 590], [690, 470]], cp, { lw: 3.5 });\n  }\n  if (lp > 0 && fa > 0) {\n    tok(c, ptx, pty + Math.sin(s * 3) * 2 * (1 - m), 300, 80, 'hunter2', { sc: shr, a: lp * fa, label: m < 0.1 ? 'PLAINTEXT' : null });\n  }\n  if (sp > 0 && fa > 0) {\n    tok(c, sx, sy + Math.sin(s * 3 + 1) * 2 * (1 - m), 300, 80, 'Xq7pL9zR', { sc: shr, a: sp * fa, col: P.line, label: m < 0.1 ? 'SALT' : null });\n    if (m < 0.05) streaks(c, sx - 170, sy, 1, (1 - sp) * 0.8, { col: P.secondary, len: 160 });\n  }\n\n  // --- hex output\n  const ep = eout(seg(s, 3.6, 4.1));\n  const dp = eio(seg(s, 4.5, 5.0));\n  if (ep > 0) {\n    cable(c, [[950, 420], [1010, 420], [1010, 330], [1030, 330]], eio(seg(s, 3.55, 3.85)) * (1 - seg(s, 4.5, 4.8)), { lw: 3.5 });\n    const shown = Math.floor(ep * FINAL.length);\n    let str = '';\n    for (let i = 0; i < shown; i++) {\n      str += s > 3.9 + i * 0.018 ? FINAL[i] : CH[Math.floor(hash(i, Math.floor(s * 24)) * CH.length)];\n    }\n    const ox = lerp(1265, 1180, dp), oy = lerp(330, 770, dp) + Math.sin(s * 3) * 2 * (1 - dp);\n    c.save();\n    if (dp < 1) {\n      c.fillStyle = P.fill; c.strokeStyle = P.line; c.lineWidth = 2;\n      c.globalAlpha *= 1 - dp;\n      c.fillRect(1030, 290 + (oy - 330), 470, 80); c.strokeRect(1030, 290 + (oy - 330), 470, 80);\n      c.globalAlpha = 1;\n    }\n    c.font = FM(26, 400); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillStyle = P.line; c.fillText(str, ox, oy + 2);\n    c.restore();\n  }\n\n  // --- users table\n  const ta = eout(seg(s, 0.4, 0.9));\n  if (ta > 0) {\n    c.save(); c.globalAlpha *= ta;\n    const filled = s >= 5.0;\n    c.fillStyle = P.fill; c.strokeStyle = P.secondary; c.lineWidth = 2;\n    c.fillRect(620, 660, 880, 70); c.strokeRect(620, 660, 880, 70);\n    c.beginPath(); c.moveTo(860, 660); c.lineTo(860, 805); c.stroke();\n    c.font = FD(24, 400); c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillStyle = P.secondary;\n    c.fillText('USER', 645, 696); c.fillText('PASSWORD_HASH', 885, 696);\n    c.font = FD(22, 400); c.fillText('USERS TABLE', 620, 635);\n    c.strokeStyle = s >= 4.5 ? P.line : P.secondary; c.lineWidth = s >= 4.5 ? 3 : 2;\n    c.fillStyle = P.fill;\n    c.strokeRect(620, 735, 880, 70);\n    c.font = FM(26, 400); c.fillStyle = P.line;\n    c.fillText('alice', 645, 772);\n    if (!(ep > 0) || dp <= 0) {\n      if (Math.floor(s * 3) % 2 === 0 && s < 4.5) c.fillRect(885, 752, 3, 40);\n    }\n    c.restore();\n    if (filled) {\n      const k = 0.5 + 0.5 * Math.sin(s * 4);\n      packet(c, 1488, 747, 10, { sc: pop(s, 5.0) });\n      c.save(); c.strokeStyle = P.line; c.lineWidth = 2; c.globalAlpha *= 0.4 + 0.3 * k;\n      c.strokeRect(612, 727, 896, 86); c.restore();\n    }\n    burst(c, 1180, 770, s, 5.0, { col: P.line, n: 12, r: 90 });\n  }\n\n  // type cues\n  kin(c, '+ SALT', 420, 700, s, 1.5, { size: 56, col: P.line, out: 3.0 });\n  kin(c, 'BCRYPT', 800, 210, s, 3.0, { size: 72, col: P.line });\n  c.restore();\n\n  hud(c, s < 5 ? 'STATUS: HASHING' : 'STATUS: STORED', s, 0.2, { y: 110, size: 42, sub: s < 5 ? 'PLAINTEXT' : 'HASH ONLY', subT: 0.6 });\n}"
+        },
+        "at": 1790976049778,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.3322981999999999
+      }
+    }
+  ]
+}

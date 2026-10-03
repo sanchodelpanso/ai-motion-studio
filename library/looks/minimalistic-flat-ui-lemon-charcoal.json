@@ -1,0 +1,272 @@
+{
+  "id": "minimalistic-flat-ui-lemon-charcoal",
+  "name": "Minimalistic flat UI · Lemon Charcoal",
+  "at": 1791048165952,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1791048165952,
+      "notes": "The same soft matte 3D interface world as Minimalistic flat UI — rounded cards, discs, rings and pills extruded a few millimetres and lit like clay in a studio, tiled in a grid with narrow dark gutters, two dots of chrome and placeholder lines — in a bold new palette: charcoal tiles and gutters, warm cream cards, lemon yellow as the hot element, pale butter for its partner, and a rare sky blue for success. Graphic and confident, closer to a signage system than a pastel dashboard.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "inside-the-cpu-tile",
+          "title": "Inside the CPU Tile",
+          "perspective": "isometric diorama",
+          "domain": "How a CPU Actually Works",
+          "brief": "An isometric charcoal tile carries a raised cream chip with four lemon core pills, a butter cache slab and a sky-blue control disc. Small rounded data pucks slide along inset grooves from cache into the cores, which pulse up a millimetre as they execute.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Chip tile rises from the dark ground and settles with a soft shadow"
+            ],
+            [
+              1.5,
+              "Butter pucks leave the cache slab along inset grooves"
+            ],
+            [
+              3.5,
+              "Each core pill pops up as a puck enters, then settles"
+            ],
+            [
+              5,
+              "Result pucks return to the cache; the control disc ticks"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "FETCH · EXECUTE"
+            ]
+          ]
+        },
+        {
+          "id": "the-server-wall",
+          "title": "The Server Wall",
+          "perspective": "wide establishing shot",
+          "domain": "How Millions of Servers Work Together",
+          "brief": "A dark scene and a camera move. Out of the charcoal ground, a vast wall of charcoal server tiles, each with two tiny dots and a status disc, stretches past frame. The camera pulls back and up as lemon request pucks streak across, and status discs blink sky-blue in waves.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Close on one charcoal tile with a sky-blue status disc"
+            ],
+            [
+              2,
+              "Camera pulls back; the tile becomes one of hundreds"
+            ],
+            [
+              5,
+              "Lemon pucks streak across the wall along the gutters"
+            ],
+            [
+              7,
+              "Status discs blink sky-blue in a rolling wave"
+            ]
+          ],
+          "type": [
+            [
+              5.5,
+              "ONE OF MILLIONS"
+            ]
+          ]
+        },
+        {
+          "id": "resolver-lookup-card",
+          "title": "Resolver Lookup Card",
+          "perspective": "screen or interface",
+          "domain": "How DNS Actually Works",
+          "brief": "A small-type test. A tall cream interface card with a search pill at top lists four stacked rows (cache, root, TLD, authoritative), each with a small status dot and placeholder lines. Rows check off in turn, each dot going grey then lemon then sky-blue, until an IP pill slides out.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Card with an empty search pill and four grey rows"
+            ],
+            [
+              1,
+              "Domain types into the pill"
+            ],
+            [
+              2,
+              "Rows light lemon one by one, then turn sky-blue"
+            ],
+            [
+              5,
+              "An IP address pill slides out of the bottom row"
+            ]
+          ],
+          "type": [
+            [
+              1,
+              "example.com"
+            ],
+            [
+              2,
+              "ROOT · TLD"
+            ]
+          ]
+        },
+        {
+          "id": "branch-title-card",
+          "title": "Branch Title Card",
+          "perspective": "typography-led title card",
+          "domain": "How Git Actually Works",
+          "brief": "A sparse shot that tests big empty space. A huge cream field shows one embossed word in matte geometric sans. A thin engraved commit line runs beneath it, then a lemon branch peels off and rejoins as three small discs drop onto the lines.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "Empty cream field with a soft vignette"
+            ],
+            [
+              0.8,
+              "BRANCH rises out of the surface in raised letters"
+            ],
+            [
+              2.2,
+              "Engraved line draws beneath; a lemon fork splits off"
+            ],
+            [
+              3.8,
+              "Commit discs drop in; the fork merges back"
+            ]
+          ],
+          "type": [
+            [
+              0.8,
+              "BRANCH"
+            ]
+          ]
+        },
+        {
+          "id": "meaning-as-distance",
+          "title": "Meaning as Distance",
+          "perspective": "chart or data graphic",
+          "domain": "How Embeddings Turn Meaning Into Geometry",
+          "brief": "A gradient-of-meaning colour test. On a square cream chart tile with faint engraved gridlines, dozens of small extruded word discs drift from random spots into clusters. Colour runs sky-blue through butter to lemon by topic, and two near neighbours get a thin connecting groove.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Grey discs scattered evenly over the grid"
+            ],
+            [
+              2,
+              "Discs tint along a sky-blue-to-lemon gradient"
+            ],
+            [
+              4,
+              "They glide into three clusters"
+            ],
+            [
+              5.5,
+              "A groove links 'cat' and 'kitten'; the distance shrinks"
+            ]
+          ],
+          "type": [
+            [
+              5.5,
+              "cat ≈ kitten"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "realistic",
+        "medium": "Soft matte 3D render of flat UI elements: rounded-corner cards, discs, rings and pills, extruded a few millimetres and lit like clay or soft plastic in a studio. The pieces are flat graphic shapes given gentle physical depth.",
+        "palette": {
+          "paper": "#F1EDE2",
+          "inks": [
+            {
+              "color": "#1C1C1F",
+              "role": "charcoal ground in the gutters between tiles; the dark stage behind everything"
+            },
+            {
+              "color": "#34353B",
+              "role": "charcoal tiles and dark panels; the quiet surface"
+            },
+            {
+              "color": "#F2D34A",
+              "role": "lemon: the active, important or hot element, buttons, key segments"
+            },
+            {
+              "color": "#F7EEC4",
+              "role": "pale butter: partner segments and large warm tiles"
+            },
+            {
+              "color": "#7CC3F0",
+              "role": "sky blue, rare: success, a third category"
+            },
+            {
+              "color": "#CFC9BA",
+              "role": "warm grey for inset fields, placeholder lines and secondary discs"
+            }
+          ],
+          "limit": 6
+        },
+        "texture": "Near none: smooth matte surfaces with very faint render noise in shadow falloffs. There is no grain, halftone or paper tooth. The only tactile texture is the occasional lumpy clay blob used as a 'material' swatch, at button scale.",
+        "shading": "Soft, broad top-left key light with heavy ambient fill. Forms read through gentle gradients over rounded bevels, a subtle lighter rim on top edges and soft ambient occlusion where pieces meet the surface. There are no specular hotspots; everything stays matte.",
+        "shadows": "Soft, short, diffuse contact shadows falling down and right. They are tinted a darker version of the surface beneath, charcoal on charcoal and warm grey on cream, never pure black. Edges are fully blurred.",
+        "line": "None. Shapes are defined only by value, bevel and shadow. Thin engraved or inset hairlines appear only as UI rules, placeholder text bars and chart gridlines, in a slightly darker tone of the tile.",
+        "camera": {
+          "projection": "orthographic",
+          "note": "Mostly straight-on or straight-down at the tiles, as if looking at a pinboard of UI cards, with framing cropped tight to the cards. The applications below loosen this into isometric and perspective shots."
+        },
+        "composition": "A modular grid of rounded rectangular tiles of varied size separated by narrow dark gutters. Each tile holds one hero shape (ring, disc, sphere, small chart) with generous negative space, small UI chrome at the top (two tiny dots, a short label pill) and a few placeholder lines. The density sits in the grid; the space sits inside each tile.",
+        "type": "Small, quiet sans-serif in charcoal, set in short label pills and card headers at top-left. It is low-contrast and often placeholder-like. Large type is rare and, when used, appears as a clean geometric sans embossed slightly into or raised off the surface in the same matte material.",
+        "signatures": [
+          "Every element is a rounded, slightly extruded matte shape casting a soft, short, tinted shadow onto its card",
+          "A bold palette of charcoal, warm cream, lemon and pale butter, with sky blue only for success",
+          "Rounded cards tiled in a grid with thin charcoal gutters, each holding one dominant geometric form",
+          "Donut rings and discs split into flat lemon, butter and charcoal segments, extruded like plastic",
+          "Interface chrome as decoration: two tiny dots top-left, a short label pill and grey placeholder lines"
+        ],
+        "avoid": [
+          "Coral, apricot, mint or slate blue",
+          "Outlines, ink lines or cel shading",
+          "Glossy reflections, glass, chrome or neon glow",
+          "Acid or greenish yellow: the lemon is warm",
+          "Photographic texture, grain or halftone",
+          "Sharp corners or hard black shadows",
+          "Busy detailed illustration"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "lemon fill on the part"
+          },
+          {
+            "label": "inactive",
+            "treatment": "charcoal or warm grey, flush with its tile"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a pale butter ring or pill around it"
+          },
+          {
+            "label": "error",
+            "treatment": "the lemon part dims to warm grey and a charcoal tile tips up at one corner"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "const P = {\n  bg: '#1C1C1F', bg2: '#34353B', ink: '#F1EDE2', ind: '#1C1C1F',\n  muted: '#CFC9BA', dim: '#5A5B62', shadow: '#111113', deep: '#141416',\n  accent: '#F2D34A', warn: '#8A8B92',\n  ground: '#1C1C1F',   // charcoal ground in the gutters, the dark stage\n  tile: '#34353B',     // charcoal tiles and dark panels, the quiet surface\n  hot: '#F2D34A',      // lemon: active, important, hot\n  partner: '#F7EEC4',  // pale butter: partner segments, large warm tiles\n  success: '#7CC3F0',  // sky blue, rare: success, third category\n  field: '#CFC9BA',    // warm grey: inset fields, placeholder lines, secondary discs\n  card: '#F1EDE2'      // warm cream card surface\n};\n\nconst LOOK = {\n  shadow: true, r: 22, line: null,\n  font: '\"DM Sans Variable\", \"Archivo Variable\", sans-serif', weight: 700,\n  mono: '\"DM Mono\", \"JetBrains Mono\", monospace'\n};\n\n// colour utilities (hex in, hex out)\nfunction lcHex(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join(''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); }\nfunction lcMix(a, b, t) { const A = lcHex(a), B = lcHex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); }\nfunction lcRgba(h, a) { const A = lcHex(h); return 'rgba(' + A[0] + ',' + A[1] + ',' + A[2] + ',' + a + ')'; }\nfunction lcLum(h) { const A = lcHex(h); return (A[0] * .3 + A[1] * .59 + A[2] * .11) / 255; }\nfunction lcChrome(fill, k) { return lcLum(fill) < .45 ? lcMix(fill, '#ffffff', k) : lcMix(fill, '#000000', k); }\n\nfunction background(c, s) {\n  c.fillStyle = P.ground; c.fillRect(0, 0, W, H);\n  const dx = Math.sin(s * 0.18) * 8, dy = Math.cos(s * 0.13) * 5;\n  const T = [[0, 0, 6, 5], [6, 0, 5, 3], [11, 0, 5, 4], [6, 3, 5, 6], [0, 5, 6, 4], [11, 4, 5, 5]];\n  const u = 103, g = 14, ox = -24 + dx, oy = -24 + dy;\n  const tc = lcMix(P.tile, P.ground, 0.5);\n  for (const [a, b, w, h] of T) {\n    const x = ox + a * u + g / 2, y = oy + b * u + g / 2, ww = w * u - g, hh = h * u - g;\n    const gr = c.createLinearGradient(x, y, x + ww, y + hh);\n    gr.addColorStop(0, lcMix(tc, '#ffffff', 0.04)); gr.addColorStop(1, lcMix(tc, '#000000', 0.08));\n    c.fillStyle = gr; rr(c, x, y, ww, hh, 26); c.fill();\n    c.strokeStyle = lcRgba('#ffffff', 0.035); c.lineWidth = 2; rr(c, x + 1, y + 1, ww - 2, hh - 2, 25); c.stroke();\n  }\n  const lx = 300 + Math.sin(s * 0.1) * 60, ly = 120;\n  const rg = c.createRadialGradient(lx, ly, 0, lx, ly, 1300);\n  rg.addColorStop(0, 'rgba(255,255,255,0.05)'); rg.addColorStop(1, 'rgba(0,0,0,0.12)');\n  c.fillStyle = rg; c.fillRect(0, 0, W, H);\n}\n\nfunction overlay(c, s) {\n  const rg = c.createRadialGradient(W / 2, H / 2, 380, W / 2, H / 2, 1000);\n  rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(10,10,12,0.16)');\n  c.fillStyle = rg; c.fillRect(0, 0, W, H);\n}\n\n// slab(c, x, y, w, h, {fill, r, depth, sc, a, lift, on}): extruded matte rounded card centred on x,y; on = surface beneath (tints the shadow)\nfunction slab(c, x, y, w, h, o = {}) {\n  const fill = o.fill || P.tile, depth = o.depth ?? 6, sc = o.sc ?? 1, a = o.a ?? 1, lift = o.lift || 0, on = o.on || P.ground;\n  if (sc <= 0.001 || a <= 0.001 || w <= 0 || h <= 0) return;\n  const r = Math.max(0, Math.min(o.r ?? LOOK.r, w / 2, h / 2));\n  c.save(); c.globalAlpha *= a; c.translate(x, y - lift * sc); c.scale(sc, sc);\n  c.save();\n  c.shadowColor = lcRgba(lcMix(on, '#000000', 0.55), 0.6);\n  c.shadowBlur = (14 + lift * 1.2) * sc; c.shadowOffsetX = (4 + lift * 0.5) * sc; c.shadowOffsetY = (7 + lift * 0.9) * sc;\n  c.fillStyle = lcMix(fill, '#000000', 0.3); rr(c, -w / 2, -h / 2 + depth, w, h, r); c.fill();\n  c.restore();\n  const g = c.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);\n  g.addColorStop(0, lcMix(fill, '#ffffff', 0.12)); g.addColorStop(1, lcMix(fill, '#000000', 0.07));\n  c.fillStyle = g; rr(c, -w / 2, -h / 2, w, h, r); c.fill();\n  c.save(); rr(c, -w / 2, -h / 2, w, h, r); c.clip();\n  c.strokeStyle = lcRgba('#ffffff', 0.25); c.lineWidth = 2.5;\n  rr(c, -w / 2 + 1.5, -h / 2 + 1.5, w - 3, h + 30, Math.max(0, r - 1.5)); c.stroke();\n  c.restore();\n  c.restore();\n}\n\n// disc(c, x, y, rad, {fill, depth, sc, a, lift, on}): extruded matte disc\nfunction disc(c, x, y, rad, o = {}) {\n  if (rad <= 0) return;\n  slab(c, x, y, rad * 2, rad * 2, Object.assign({}, o, { r: rad, depth: o.depth ?? Math.min(6, rad * 0.25) }));\n}\n\n// card(c, x, y, w, h, {fill, label, lines, dots, sc, a, lift, depth, r, on}): UI card with two chrome dots, label pill and placeholder lines\nfunction card(c, x, y, w, h, o = {}) {\n  const sc = o.sc ?? 1, a = o.a ?? 1, fill = o.fill || P.card, lift = o.lift || 0;\n  if (sc <= 0.001 || a <= 0.001) return;\n  c.save(); c.globalAlpha *= a; c.translate(x, y); c.scale(sc, sc);\n  slab(c, 0, 0, w, h, { fill, r: o.r, depth: o.depth ?? 7, on: o.on, lift });\n  c.translate(0, -lift);\n  const ch = lcChrome(fill, 0.2), m = Math.max(16, Math.min(w, h) * 0.07);\n  const dotsOn = o.dots !== false;\n  if (dotsOn) for (let i = 0; i < 2; i++) { c.fillStyle = ch; c.beginPath(); c.arc(-w / 2 + m + 4 + i * 15, -h / 2 + m + 4, 4.5, 0, Math.PI * 2); c.fill(); }\n  if (o.label) {\n    c.font = FM(15, 500); const tw = c.measureText(o.label).width;\n    const px = -w / 2 + m + (dotsOn ? 36 : 0), py = -h / 2 + m - 7;\n    c.fillStyle = lcChrome(fill, 0.1); rr(c, px, py, tw + 22, 23, 11.5); c.fill();\n    c.fillStyle = lcChrome(fill, 0.6); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(o.label, px + 11, py + 12);\n  }\n  const n = o.lines ?? 2;\n  for (let i = 0; i < n; i++) {\n    const lw = (w - 2 * m) * (0.55 - 0.25 * hash(i, 7)), ly = h / 2 - m - (n - 1 - i) * 17;\n    c.fillStyle = lcChrome(fill, 0.12); rr(c, -w / 2 + m, ly - 4, Math.max(8, lw), 8, 4); c.fill();\n  }\n  c.restore();\n}\n\n// inset(c, x, y, w, h, {on, r, a}): a field pressed into the surface (search pill, row, groove bed)\nfunction inset(c, x, y, w, h, o = {}) {\n  const on = o.on || P.card, r = Math.max(0, Math.min(o.r ?? h / 2, w / 2, h / 2));\n  c.save(); c.globalAlpha *= o.a ?? 1;\n  c.fillStyle = lcChrome(on, 0.07); rr(c, x - w / 2, y - h / 2, w, h, r); c.fill();\n  c.save(); rr(c, x - w / 2, y - h / 2, w, h, r); c.clip();\n  c.shadowColor = lcRgba(lcMix(on, '#000000', 0.5), 0.45); c.shadowBlur = 8; c.shadowOffsetX = 2; c.shadowOffsetY = 3;\n  c.strokeStyle = lcMix(on, '#000000', 0.3); c.lineWidth = 6; rr(c, x - w / 2 - 3, y - h / 2 - 3, w + 6, h + 6, r + 3); c.stroke();\n  c.restore(); c.restore();\n}\n\n// groove(c, pts, {p, lw, on, col}): an engraved line along [[x,y],…] drawing on as p goes 0→1 (commit lines, data grooves, gridlines)\nfunction groove(c, pts, o = {}) {\n  const p = clamp(o.p ?? 1), lw = o.lw ?? 6, on = o.on || P.card;\n  if (p <= 0 || pts.length < 2) return;\n  let L = 0; const seglen = [];\n  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seglen.push(l); L += l; }\n  const path = (dx, dy) => {\n    let left = L * p; c.beginPath(); c.moveTo(pts[0][0] + dx, pts[0][1] + dy);\n    for (let i = 1; i < pts.length && left > 0; i++) {\n      const k = Math.min(1, left / seglen[i - 1]); left -= seglen[i - 1];\n      c.lineTo(lerp(pts[i - 1][0], pts[i][0], k) + dx, lerp(pts[i - 1][1], pts[i][1], k) + dy);\n    }\n  };\n  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';\n  c.strokeStyle = lcRgba('#ffffff', lcLum(on) < .45 ? 0.08 : 0.55); c.lineWidth = lw; path(1, 1.5); c.stroke();\n  c.strokeStyle = o.col || lcChrome(on, 0.18); c.lineWidth = lw; path(0, 0); c.stroke();\n  c.restore();\n}\n\n// donut(c, x, y, r, segs = [[frac, col], …], {th, p, sc, depth, gap, on}): extruded plastic ring split into flat segments, sweeping on with p\nfunction donut(c, x, y, r, segs, o = {}) {\n  const th = o.th ?? r * 0.36, p = clamp(o.p ?? 1), sc = o.sc ?? 1, depth = o.depth ?? 6, gap = o.gap ?? 0.04, on = o.on || P.card;\n  if (sc <= 0.001 || p <= 0) return;\n  c.save(); c.translate(x, y); c.scale(sc, sc); c.lineCap = 'butt';\n  const start = -Math.PI / 2, end = start + Math.PI * 2 * p;\n  c.save(); c.shadowColor = lcRgba(lcMix(on, '#000000', 0.5), 0.55); c.shadowBlur = 16 * sc; c.shadowOffsetX = 4 * sc; c.shadowOffsetY = 7 * sc;\n  c.strokeStyle = lcMix(on, '#000000', 0.3); c.lineWidth = th; c.beginPath(); c.arc(0, depth, r, start, end); c.stroke(); c.restore();\n  const arcs = []; let a0 = start;\n  for (const [f, col] of segs) { const a1 = a0 + f * Math.PI * 2; const b0 = a0 + gap / 2, b1 = Math.min(a1 - gap / 2, end); if (b1 > b0) arcs.push([b0, b1, col]); a0 = a1; }\n  c.lineWidth = th;\n  for (const [b0, b1, col] of arcs) { c.strokeStyle = lcMix(col, '#000000', 0.28); c.beginPath(); c.arc(0, depth, r, b0, b1); c.stroke(); }\n  for (const [b0, b1, col] of arcs) {\n    const g = c.createLinearGradient(-r, -r, r, r); g.addColorStop(0, lcMix(col, '#ffffff', 0.12)); g.addColorStop(1, lcMix(col, '#000000', 0.06));\n    c.strokeStyle = g; c.beginPath(); c.arc(0, 0, r, b0, b1); c.stroke();\n    c.strokeStyle = lcRgba('#ffffff', 0.22); c.lineWidth = 2; c.beginPath(); c.arc(0, 0, r + th / 2 - 1.5, b0, b1); c.stroke(); c.lineWidth = th;\n  }\n  c.restore();\n}\n\n// isoBox(c, x, y, w, d, h, {fill, sc, lift, on, round}): isometric extruded tile / slab / puck, top-face centre at x,y; round = cylinder of diameter w. Point on its top face: x + (u - v) * .866, y + (u + v) * .5\nfunction isoBox(c, x, y, w, d, h, o = {}) {\n  const fill = o.fill || P.tile, sc = o.sc ?? 1, lift = o.lift || 0, on = o.on || P.ground;\n  if (sc <= 0.001) return;\n  c.save(); c.translate(x, y - lift * sc); c.scale(sc, sc); c.lineJoin = 'round';\n  const at = (u, v, z) => [(u - v) * 0.866, (u + v) * 0.5 - z];\n  const poly = (pts) => { c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); };\n  c.save(); c.shadowColor = lcRgba(lcMix(on, '#000000', 0.55), 0.6); c.shadowBlur = (12 + lift) * sc; c.shadowOffsetX = (6 + lift * 0.6) * sc; c.shadowOffsetY = (8 + lift * 0.8) * sc;\n  c.fillStyle = lcMix(fill, '#000000', 0.35);\n  if (o.round) { c.beginPath(); c.ellipse(0, h + lift, w * 0.61, w * 0.35, 0, 0, Math.PI * 2); c.fill(); }\n  else { poly([at(-w / 2, -d / 2, -h - lift), at(w / 2, -d / 2, -h - lift), at(w / 2, d / 2, -h - lift), at(-w / 2, d / 2, -h - lift)]); c.fill(); }\n  c.restore();\n  const tg = c.createLinearGradient(-w * 0.6, -d * 0.4, w * 0.6, d * 0.4);\n  tg.addColorStop(0, lcMix(fill, '#ffffff', 0.14)); tg.addColorStop(1, lcMix(fill, '#000000', 0.05));\n  if (o.round) {\n    const rx = w * 0.61, ry = w * 0.35;\n    c.fillStyle = lcMix(fill, '#000000', 0.26);\n    c.beginPath(); c.ellipse(0, h, rx, ry, 0, 0, Math.PI); c.lineTo(-rx, 0); c.ellipse(0, 0, rx, ry, 0, Math.PI, 0, true); c.closePath(); c.fill();\n    c.fillStyle = tg; c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); c.fill();\n    c.strokeStyle = lcRgba('#ffffff', 0.25); c.lineWidth = 2; c.beginPath(); c.ellipse(0, 0, rx - 1.5, ry - 1.5, 0, Math.PI * 1.05, Math.PI * 1.95); c.stroke();\n  } else {\n    const L = [at(-w / 2, d / 2, 0), at(w / 2, d / 2, 0), at(w / 2, d / 2, -h), at(-w / 2, d / 2, -h)];\n    const R = [at(w / 2, -d / 2, 0), at(w / 2, d / 2, 0), at(w / 2, d / 2, -h), at(w / 2, -d / 2, -h)];\n    const T = [at(-w / 2, -d / 2, 0), at(w / 2, -d / 2, 0), at(w / 2, d / 2, 0), at(-w / 2, d / 2, 0)];\n    c.lineWidth = 6;\n    c.fillStyle = c.strokeStyle = lcMix(fill, '#000000', 0.3); poly(L); c.fill(); c.stroke();\n    c.fillStyle = c.strokeStyle = lcMix(fill, '#000000', 0.17); poly(R); c.fill(); c.stroke();\n    c.fillStyle = tg; c.strokeStyle = lcMix(fill, '#ffffff', 0.08); poly(T); c.fill(); c.stroke();\n    c.strokeStyle = lcRgba('#ffffff', 0.25); c.lineWidth = 2; c.beginPath(); c.moveTo(T[3][0], T[3][1]); c.lineTo(T[0][0], T[0][1]); c.lineTo(T[1][0], T[1][1]); c.stroke();\n  }\n  c.restore();\n}\n\n// server(c, x, y, sc = 1, {status, w, h, a, on}): charcoal server tile with two chrome dots, a status disc and placeholder bars\nfunction server(c, x, y, sc = 1, o = {}) {\n  const w = o.w ?? 160, h = o.h ?? 120;\n  if (sc <= 0.001) return;\n  c.save(); c.globalAlpha *= o.a ?? 1; c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, w, h, { fill: P.tile, lines: 2, on: o.on || P.ground, depth: 6 });\n  disc(c, w / 2 - 34, -2, 15, { fill: o.status || P.field, on: P.tile, depth: 4 });\n  c.restore();\n}\n\n// lookupRow(c, x, y, w, label, state, {sc, a, on}): inset list row on a cream card; state 0 waiting (grey dot), 1 working (lemon), 2 done (sky + tick)\nfunction lookupRow(c, x, y, w, label, state, o = {}) {\n  const sc = o.sc ?? 1, h = 76, on = o.on || P.card;\n  if (sc <= 0.001) return;\n  c.save(); c.globalAlpha *= o.a ?? 1; c.translate(x, y); c.scale(sc, sc);\n  inset(c, 0, 0, w, h, { on, r: 22 });\n  const col = state >= 2 ? P.success : state >= 1 ? P.hot : P.field;\n  disc(c, -w / 2 + 44, 0, 20, { fill: col, on: lcChrome(on, 0.07), depth: 4, lift: state === 1 ? 2 : 0 });\n  if (state >= 2) tick(c, -w / 2 + 44, -2, 0.42, P.ind);\n  c.font = FM(24, 500); c.fillStyle = lcMix(P.ground, on, 0.15); c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText(label, -w / 2 + 84, -9);\n  c.fillStyle = lcChrome(on, 0.16); rr(c, -w / 2 + 84, 14, w * 0.32, 8, 4); c.fill(); rr(c, -w / 2 + 84 + w * 0.36, 14, w * 0.14, 8, 4); c.fill();\n  c.restore();\n}\n\n// emboss(c, text, x, y, size, {fill, col, weight, sc, a, align, sunk}): big type raised off (or pressed into, sunk) the surface in the same matte material\nfunction emboss(c, text, x, y, size, o = {}) {\n  const fill = o.fill || P.card, sc = o.sc ?? 1, sunk = !!o.sunk;\n  if (sc <= 0.001) return;\n  c.save(); c.globalAlpha *= o.a ?? 1; c.translate(x, y); c.scale(sc, sc);\n  c.font = FD(size, o.weight ?? 700); c.textAlign = o.align || 'center'; c.textBaseline = 'middle';\n  const k = sunk ? -1 : 1, off = size * 0.035;\n  c.save(); c.shadowColor = lcRgba(lcMix(fill, '#000000', 0.5), 0.5); c.shadowBlur = size * 0.07; c.shadowOffsetX = k * off; c.shadowOffsetY = k * off * 1.5;\n  c.fillStyle = lcMix(fill, '#000000', 0.22); c.fillText(text, 0, 0); c.restore();\n  c.fillStyle = lcRgba('#ffffff', sunk ? 0.35 : 0.6); c.fillText(text, -k * 1.5, -k * 1.5);\n  const face = o.col || (sunk ? lcMix(fill, '#000000', 0.08) : lcMix(fill, '#ffffff', 0.08));\n  const g = c.createLinearGradient(0, -size / 2, 0, size / 2);\n  g.addColorStop(0, lcMix(face, '#ffffff', 0.06)); g.addColorStop(1, lcMix(face, '#000000', 0.05));\n  c.fillStyle = g; c.fillText(text, 0, 0);\n  c.restore();\n}",
+        "scenes": {
+          "resolver-lookup-card": "function draw(c, s, d) {\n  const CX = 800, CY = 455, CW = 780, CH = 640;\n  const bob = Math.sin(s * 1.3) * 2;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [1, 800, 450, 1], [4.6, 800, 450, 1.03], [5.6, 860, 470, 1.06]]);\n\n  // rows timing: lemon at 2 + i*0.6, sky 0.5 s later\n  const rowY = [i => 340 + i * 98];\n  const ry = i => 340 + i * 98 + bob;\n  const stateOf = i => {\n    const t = 2 + i * 0.6;\n    return s >= t + 0.5 ? 2 : s >= t ? 1 : 0;\n  };\n\n  // IP pill: slides out from under the card, beside the bottom row\n  if (s >= 4.9) {\n    const p = seg(s, 5, 5.55);\n    const px = lerp(CX + 120, 1330, bout(p));\n    const py = ry(3) + Math.sin(s * 2.4) * 2;\n    const sq = land(s, 5.55, 0.12);\n    c.save();\n    c.translate(px, py);\n    c.scale(1 + sq * 0.6, 1 - sq * 0.6);\n    slab(c, 0, 0, 250, 74, { fill: P.success, r: 37, depth: 6, lift: 2 });\n    c.font = FM(26, 500); c.fillStyle = P.ind; c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText('93.184.216.34', 0, -1);\n    c.restore();\n    streaks(c, px - 140, py, 1, (1 - p) * 0.8, { len: 140, col: P.partner });\n  }\n\n  // the card\n  const cs = lerp(0.96, 1, eout(seg(s, 0, 0.4)));\n  card(c, CX, CY + bob, CW, CH, { fill: P.card, label: 'RESOLVER', lines: 0, sc: cs, on: P.ground, depth: 8 });\n\n  // search pill\n  const sy = 232 + bob, sw = 680, sh = 80, sx0 = CX - sw / 2;\n  inset(c, CX, sy, sw, sh, { on: P.card });\n  // magnifier\n  c.save();\n  c.strokeStyle = lcChrome(P.card, 0.35); c.lineWidth = 5; c.lineCap = 'round';\n  c.beginPath(); c.arc(sx0 + 44, sy - 4, 13, 0, Math.PI * 2); c.stroke();\n  c.beginPath(); c.moveTo(sx0 + 54, sy + 6); c.lineTo(sx0 + 63, sy + 15); c.stroke();\n  c.restore();\n  if (s < 1) {\n    c.fillStyle = lcChrome(P.card, 0.18);\n    rr(c, sx0 + 84, sy - 5, 220, 10, 5); c.fill();\n  } else {\n    typeOn(c, 'example.com', sx0 + 84, sy + 1, s, 1, { size: 34, col: P.ind, cps: 14, caret: s < 2 });\n  }\n  // lemon go button, pressed at 1.9\n  const press = seg(s, 1.85, 1.95) - seg(s, 2.0, 2.2);\n  disc(c, CX + sw / 2 - 46, sy, 26, { fill: P.hot, on: lcChrome(P.card, 0.07), depth: 5 - press * 3, lift: 3 - press * 3, sc: pop(s, 0.3) });\n\n  // rows\n  const labels = ['RESOLVER', 'ROOT  .', 'TLD  .com', 'NS  example.com'];\n  for (let i = 0; i < 4; i++) {\n    const st = stateOf(i);\n    const t = 2 + i * 0.6;\n    const k = st === 1 ? 1 + 0.03 * Math.sin((s - t) * 18) * (1 - seg(s, t, t + 0.5)) : 1;\n    const sc = lerp(0.9, 1, eout(seg(s, 0.1 + i * 0.08, 0.45 + i * 0.08))) * k;\n    lookupRow(c, CX, ry(i), 680, labels[i], st, { sc, a: seg(s, 0.05 + i * 0.08, 0.3 + i * 0.08), on: P.card });\n    if (st >= 1) burst(c, CX - 340 + 44, ry(i), s, t + 0.5, { col: P.success, n: 8, r: 46 });\n  }\n\n  // connecting groove down the row discs, drawing on as rows resolve\n  const gp = seg(s, 2, 4.3);\n  if (gp > 0) {\n    c.save(); c.globalAlpha *= 0.6;\n    groove(c, [[CX - 340 + 44, ry(0) + 26], [CX - 340 + 44, ry(3) - 26]], { p: gp, lw: 4, on: P.card });\n    c.restore();\n  }\n  c.restore();\n\n  // on-screen type: ROOT · TLD\n  const ts = pop(s, 2);\n  if (ts > 0) {\n    c.save(); c.translate(800, 76 + Math.sin(s * 1.6) * 1.5); c.scale(ts, ts);\n    slab(c, 0, 0, 300, 64, { fill: P.tile, r: 32, depth: 5 });\n    c.font = FD(34, 700); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillStyle = P.partner; c.fillText('ROOT · TLD', 0, 1);\n    c.restore();\n  }\n}",
+          "the-server-wall": "function draw(c, s, d) {\n  const PX = 184, PY = 144, CX = 800, CY = 450;\n  const pz = eio(seg(s, 2, 4.8));\n  let z = (s < 2 ? lerp(3.2, 3.0, s / 2) : 3.0 * Math.pow(0.42 / 3.0, pz)) * (1 - 0.04 * seg(s, 4.8, 8));\n  const cx = CX + Math.sin(s * 0.4) * 6 * (1 - pz) + Math.sin(s * 0.25) * 30 * pz;\n  const cy = CY + Math.cos(s * 0.35) * 4 * (1 - pz) + Math.cos(s * 0.2) * 18 * pz;\n\n  c.save();\n  c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-cx, -cy);\n  const hw = W / 2 / z + 200, hh = H / 2 / z + 200;\n  c.fillStyle = P.ground; c.fillRect(cx - hw, cy - hh, hw * 2, hh * 2);\n\n  const i0 = Math.floor((cx - hw - CX) / PX), i1 = Math.ceil((cx + hw - CX) / PX);\n  const j0 = Math.floor((cy - hh - CY) / PY), j1 = Math.ceil((cy + hh - CY) / PY);\n  const shadowCol = lcMix(P.ground, '#000000', 0.45), faceCol = lcMix(P.tile, '#ffffff', 0.04);\n  const chromeCol = lcChrome(P.tile, 0.2), barCol = lcChrome(P.tile, 0.12);\n\n  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {\n    const x = CX + i * PX, y = CY + j * PY;\n    const hero = i === 0 && j === 0;\n    // status colour\n    let st = P.field, blink = 0;\n    const h1 = hash(i + 50, j + 50);\n    if (h1 < 0.05) st = P.hot;\n    if (s >= 7) {\n      const dist = Math.hypot(i * PX, j * PY), front = (s - 7) * 2600;\n      blink = Math.exp(-Math.pow((dist - front) / 260, 2));\n      if (blink > 0.35) st = P.success;\n    }\n    if (hero) st = P.success;\n    const near = Math.abs(i) <= 2 && Math.abs(j) <= 2;\n    if (near) {\n      const lift = hero ? 2 + Math.sin(s * 2.2) * 1.5 : 0;\n      c.save(); c.translate(0, -lift);\n      server(c, x, y, 1, { status: st });\n      c.restore();\n      if (hero) {\n        // gentle pulse ring of the status disc, drawn as a soft extruded halo disc behind nothing: just a breathing scale\n        disc(c, x + 80 - 34, y - 2 - lift, 15 * (1 + 0.06 * Math.sin(s * 3)), { fill: P.success, on: P.tile, depth: 4 });\n      }\n      if (blink > 0.35 && !hero) disc(c, x + 80 - 34, y - 2, 15 * (1 + 0.15 * blink), { fill: P.success, on: P.tile, depth: 4 });\n    } else {\n      c.fillStyle = shadowCol; rr(c, x - 78 + 4, y - 60 + 8, 160, 120, 22); c.fill();\n      c.fillStyle = faceCol; rr(c, x - 80, y - 60, 160, 120, 22); c.fill();\n      c.fillStyle = chromeCol; c.beginPath();\n      c.arc(x - 80 + 20, y - 60 + 20, 4.5, 0, 6.283); c.moveTo(x - 80 + 35 + 4.5, y - 40); c.arc(x - 80 + 35, y - 40, 4.5, 0, 6.283); c.fill();\n      c.fillStyle = barCol; c.beginPath();\n      rr(c, x - 64, y + 23, 60, 8, 4); rr(c, x - 64, y + 40, 44 + h1 * 30, 8, 4); c.fill();\n      const rad = 15 * (1 + 0.2 * blink);\n      c.fillStyle = lcMix(st, '#000000', 0.3); c.beginPath(); c.arc(x + 46, y + 2, rad, 0, 6.283); c.fill();\n      c.fillStyle = lcMix(st, '#ffffff', 0.06); c.beginPath(); c.arc(x + 46, y - 2, rad, 0, 6.283); c.fill();\n    }\n  }\n\n  // lemon pucks streaking along the gutters\n  for (let k = 0; k < 16; k++) {\n    const t0 = 5 + hash(k, 3) * 1.6;\n    if (s < t0) continue;\n    const dir = hash(k, 2) < 0.5 ? 1 : -1, sp = 2200 + hash(k, 4) * 1600;\n    const travel = (s - t0) * sp;\n    const vert = k % 3 === 2;\n    const lane = Math.floor(hash(k, 1) * 12) - 6;\n    let hx, hy, tx, ty;\n    if (!vert) {\n      hy = ty = CY + PY / 2 + lane * PY;\n      hx = CX - dir * 2300 + dir * travel; tx = hx - dir * 520;\n    } else {\n      hx = tx = CX + PX / 2 + lane * PX;\n      hy = CY - dir * 1500 + dir * travel; ty = hy - dir * 420;\n    }\n    const g = c.createLinearGradient(tx, ty, hx, hy);\n    g.addColorStop(0, lcRgba(P.hot, 0)); g.addColorStop(1, lcRgba(P.hot, 0.45));\n    c.strokeStyle = g; c.lineWidth = 8; c.lineCap = 'round';\n    c.beginPath(); c.moveTo(tx, ty); c.lineTo(hx, hy); c.stroke();\n    const pw = vert ? 18 : 78, ph = vert ? 78 : 18;\n    c.fillStyle = lcMix(P.hot, '#000000', 0.3); rr(c, hx - pw / 2 + 2, hy - ph / 2 + 4, pw, ph, 9); c.fill();\n    c.fillStyle = lcMix(P.hot, '#ffffff', 0.08); rr(c, hx - pw / 2, hy - ph / 2, pw, ph, 9); c.fill();\n  }\n  c.restore();\n\n  // type plate\n  const tp = pop(s, 5.5, 0.45);\n  if (tp > 0.001) {\n    const bob = Math.sin(s * 1.6) * 3;\n    slab(c, 800, 780 + bob, 720, 126, { fill: P.card, sc: tp, depth: 8, r: 30 });\n    emboss(c, 'ONE OF MILLIONS', 800, 782 + bob, 68, { fill: P.card, col: P.tile, sc: tp, weight: 800 });\n  }\n}",
+          "branch-title-card": "function forkPts(x0, x1) {\n  const pts = [];\n  for (let x = x0; x <= x1 + 0.1; x += 10) {\n    const up = clamp((x - 600) / 130), dn = clamp((1070 - x) / 130);\n    const b = Math.min(eio(up), eio(dn));\n    pts.push([x, 610 + 92 * b]);\n  }\n  return pts;\n}\n\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [2.2, 800, 455, 1.02], [5, 800, 470, 1.05]]);\n\n  // the cream field\n  card(c, 800, 450, 1380, 740, { fill: P.card, label: 'GIT / 04', lines: 2, r: 34 });\n\n  // soft vignette on the field\n  const vg = c.createRadialGradient(800, 450, 220, 800, 450, 820);\n  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, lcRgba(lcMix(P.card, '#000000', 0.5), 0.14));\n  c.save(); rr(c, 110, 80, 1380, 740, 34); c.clip(); c.fillStyle = vg; c.fillRect(110, 80, 1380, 740); c.restore();\n\n  // BRANCH rises letter by letter out of a slot in the surface\n  const word = 'BRANCH', size = 210, by = 380;\n  c.save();\n  c.font = FD(size, 700);\n  const widths = [...word].map(ch => c.measureText(ch).width);\n  const total = widths.reduce((a, b) => a + b, 0) + (word.length - 1) * 6;\n  c.restore();\n  c.save();\n  c.beginPath(); c.rect(0, 0, W, by + size * 0.42); c.clip();\n  let lx = 800 - total / 2;\n  for (let i = 0; i < word.length; i++) {\n    const t0 = 0.8 + i * 0.08;\n    const p = seg(s, t0, t0 + 0.55);\n    if (p > 0) {\n      const rise = (1 - bout(p)) * size * 0.95;\n      const bob = Math.sin(s * 1.6 + i * 0.7) * 1.5 * seg(s, 2, 2.6);\n      emboss(c, word[i], lx + widths[i] / 2, by + rise + bob, size, { fill: P.card, weight: 700, a: clamp(p * 3) });\n    }\n    lx += widths[i] + 6;\n  }\n  c.restore();\n  // seam where the letters emerge, fading as they settle\n  const seam = seg(s, 0.6, 0.9) * (1 - seg(s, 1.9, 2.4));\n  if (seam > 0) inset(c, 800, by + size * 0.42, total + 60, 10, { on: P.card, a: seam });\n\n  // engraved main line\n  groove(c, [[330, 610], [1270, 610]], { p: eio(seg(s, 2.2, 3.0)), lw: 10, on: P.card });\n\n  // lemon fork splits off, then merges back\n  const split = forkPts(600, 960), merge = forkPts(960, 1070);\n  groove(c, split, { p: eio(seg(s, 2.6, 3.5)), lw: 10, on: P.card, col: P.hot });\n  groove(c, merge, { p: eio(seg(s, 3.8, 4.3)), lw: 10, on: P.card, col: P.hot });\n\n  // commit discs drop in\n  const commits = [\n    [420, 610, 3.8, P.field], [520, 610, 3.88, P.field], [800, 610, 3.96, P.field],\n    [760, 702, 4.04, P.hot], [880, 702, 4.12, P.hot], [1160, 610, 4.2, P.field],\n    [1070, 610, 4.45, P.success]\n  ];\n  for (const [x, y, t, col] of commits) {\n    const p = seg(s, t, t + 0.4);\n    if (p <= 0) continue;\n    const lift = 180 * (1 - eout(p)) + Math.max(0, Math.sin((s - t - 0.4) * 9)) * 6 * fade(s, t + 0.4, 0.4) * (p >= 1 ? 1 : 0);\n    disc(c, x, y, col === P.success ? 26 : 22, { fill: col, on: P.card, lift, a: clamp(p * 4) });\n  }\n  burst(c, 1070, 610, s, 4.85, { col: P.hot, n: 10, r: 70 });\n\n  c.restore();\n}",
+          "inside-the-cpu-tile": "function draw(c, s, d) {\n  const rise = seg(s, 0, 1.2), oy = lerp(420, 0, bout(rise));\n  const lanes = [-165, -55, 55, 165];\n  c.save();\n  camera(c, s, [[0, 800, 470, 0.96], [1.5, 800, 470, 1], [6, 800, 460, 1.06]]);\n  const cx = 800, cy = 470 + oy;\n  const pt = (u, v, z = 0) => [cx + (u - v) * 0.866, cy + (u + v) * 0.5 - z];\n  c.save();\n  c.globalAlpha *= clamp(rise * 3);\n\n  // the chip tile rising out of the ground\n  isoBox(c, cx, cy, 600, 600, 40, { fill: P.tile, on: P.ground });\n\n  // engraved border on the die\n  const edge = 268;\n  groove(c, [pt(-edge, -edge), pt(edge, -edge), pt(edge, edge), pt(-edge, edge), pt(-edge, -edge)],\n    { p: eout(seg(s, 0.7, 1.6)), lw: 3, on: P.tile, col: lcMix(P.tile, P.ground, 0.55) });\n\n  // data grooves from cache to cores\n  lanes.forEach((v, i) => {\n    groove(c, [pt(-108, v), pt(112, v)], { p: eout(seg(s, 1.0 + i * 0.08, 1.5 + i * 0.08)), lw: 10, on: P.tile, col: lcMix(P.tile, P.ground, 0.6) });\n  });\n\n  // cache slab\n  const cacheBump = Math.sin(seg(s, 5.8, 6.2) * Math.PI) * 3;\n  const cp = pt(-170, 0, 24);\n  isoBox(c, cp[0], cp[1], 120, 470, 24, { fill: P.partner, sc: pop(s, 0.8, 0.4), on: P.tile, lift: cacheBump });\n\n  // control disc\n  const dp = pt(-10, 245, 14);\n  let k = 0, tickBump = 0;\n  for (let j = 0; j < 4; j++) {\n    const t = 5 + j * 0.25;\n    k += bout(seg(s, t, t + 0.2));\n    tickBump += Math.sin(seg(s, t, t + 0.2) * Math.PI) * 4;\n  }\n  const dsc = pop(s, 1.0, 0.4);\n  isoBox(c, dp[0], dp[1], 84, 84, 14, { fill: P.field, round: true, sc: dsc, on: P.tile, lift: tickBump });\n  if (dsc > 0.01) {\n    const rx = 84 * 0.61, ry = 84 * 0.35, dy = dp[1] - tickBump * dsc;\n    for (let m = 0; m < 8; m++) {\n      const a = m * Math.PI / 4;\n      c.fillStyle = lcMix(P.field, P.ground, 0.25);\n      c.beginPath(); c.ellipse(dp[0] + Math.cos(a) * rx * 0.78 * dsc, dy + Math.sin(a) * ry * 0.78 * dsc, 2.6 * dsc, 1.6 * dsc, 0, 0, Math.PI * 2); c.fill();\n    }\n    const a = -Math.PI / 2 + k * Math.PI / 4;\n    const hx = dp[0] + Math.cos(a) * rx * 0.5 * dsc, hy = dy + Math.sin(a) * ry * 0.5 * dsc;\n    c.fillStyle = lcMix(P.hot, '#000000', 0.3);\n    c.beginPath(); c.ellipse(hx, hy + 3, 11 * dsc, 6.5 * dsc, 0, 0, Math.PI * 2); c.fill();\n    c.fillStyle = P.hot;\n    c.beginPath(); c.ellipse(hx, hy, 11 * dsc, 6.5 * dsc, 0, 0, Math.PI * 2); c.fill();\n  }\n\n  // pucks and cores, back to front\n  lanes.forEach((v, i) => {\n    const t0 = 1.5 + i * 0.2, t1 = 3.5 + i * 0.2, r0 = 5.0 + i * 0.1, r1 = r0 + 0.8;\n    const zOf = (u) => lerp(24, 0, clamp((u + 125) / 25));\n    const bob = Math.sin(s * 3 + i) * 1.5;\n\n    // outgoing butter puck\n    if (s < t1 + 0.12) {\n      const u = lerp(-170, 140, eio(seg(s, t0, t1)));\n      const sc = pop(s, 1.0 + i * 0.06, 0.35) * (1 - seg(s, t1 - 0.05, t1 + 0.1));\n      const q = pt(u, v, zOf(u) + 14);\n      isoBox(c, q[0], q[1], 46, 46, 14, { fill: P.partner, round: true, sc, on: P.tile, lift: bob });\n    }\n    // returning lemon result puck\n    if (s >= r0) {\n      const u = lerp(130, -170, eio(seg(s, r0, r1)));\n      const q = pt(u, v, zOf(u) + 14);\n      isoBox(c, q[0], q[1], 46, 46, 14, { fill: P.hot, round: true, sc: pop(s, r0, 0.25), on: P.tile, lift: bob });\n    }\n\n    // core pill\n    const pp = pop(s, t1, 0.4);\n    const h = lerp(6, 26, pp);\n    const lift = Math.sin(seg(s, t1, t1 + 0.5) * Math.PI) * 14;\n    const fill = s < t1 ? lcMix(P.tile, P.field, 0.22) : (s < r0 ? P.hot : P.partner);\n    const q = pt(165, v, h);\n    isoBox(c, q[0], q[1], 104, 82, h, { fill, sc: pop(s, 1.0 + i * 0.07, 0.4), on: P.tile, lift });\n  });\n\n  // quiet labels\n  const lc = pt(-170, 265), lr = pt(165, -245), lt = pt(-10, 245);\n  pill(c, 'CACHE', lc[0], lc[1] + 10, pop(s, 1.2), { fill: P.field, txt: P.ind, size: 18 });\n  pill(c, 'CORES', lr[0], lr[1] - 6, pop(s, 1.3), { fill: P.field, txt: P.ind, size: 18 });\n  pill(c, 'CTRL', lt[0], lt[1] + 58, pop(s, 1.4), { fill: P.field, txt: P.ind, size: 18 });\n\n  c.restore();\n  c.restore();\n\n  kin(c, 'FETCH · EXECUTE', 800, 95, s, 0.5, { size: 60, col: P.ink, hl: [2], hlCol: P.hot });\n}",
+          "meaning-as-distance": "function draw(c, s, d) {\n  const CX = 800, CY = 500, CW = 1320, CH = 620;\n  const CAT = 1, KIT = 16;\n  const centres = [[440, 640], [1170, 630], [820, 520]];\n  const cols = [P.success, P.partner, P.hot];\n  const names = ['VEHICLES', 'FOOD', 'PETS'];\n  const pairY = 365, pairX = 820;\n\n  // assign clusters and spiral slots (pure, recomputed each frame)\n  const disc0 = [];\n  const slot = [0, 0, 0];\n  for (let i = 0; i < 24; i++) {\n    const gx = 300 + (i % 6) * 200, gy = 290 + Math.floor(i / 6) * 135;\n    const k = (i === CAT || i === KIT) ? 2 : i % 3;\n    let tx, ty;\n    if (i === CAT || i === KIT) { tx = pairX; ty = pairY; }\n    else {\n      const j = slot[k]++;\n      const ang = j * 2.4 + k, rad = j === 0 ? 0 : 31 * Math.sqrt(j);\n      tx = centres[k][0] + Math.cos(ang) * rad;\n      ty = centres[k][1] + Math.sin(ang) * rad * 0.85;\n    }\n    disc0.push({ gx, gy, k, tx, ty });\n  }\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [5.2, 800, 450, 1], [6.4, 820, 440, 1.12], [7, 822, 440, 1.13]]);\n\n  // chart card\n  const cardSc = lerp(0.96, 1, eout(seg(s, 0, 0.5)));\n  card(c, CX, CY, CW, CH, { label: 'EMBEDDING SPACE', lines: 0, sc: cardSc, on: P.ground });\n\n  // gridlines engraved into the card\n  for (let i = 0; i < 6; i++) {\n    const x = 300 + i * 200;\n    groove(c, [[x, 230], [x, 770]], { p: eout(seg(s, 0.1 + i * 0.04, 0.7 + i * 0.04)), lw: 2, on: P.card });\n  }\n  for (let r = 0; r < 4; r++) {\n    const y = 290 + r * 135;\n    groove(c, [[200, y], [1400, y]], { p: eout(seg(s, 0.2 + r * 0.05, 0.9 + r * 0.05)), lw: 2, on: P.card });\n  }\n\n  // cluster labels\n  for (let k = 0; k < 3; k++) {\n    const [x, y] = centres[k];\n    const ly = k === 2 ? y + 125 : y - 120;\n    pill(c, names[k], x, ly, pop(s, 5.0 + k * 0.1), { fill: P.tile, txt: P.card, size: 20 });\n  }\n\n  // pair positions for cat and kitten\n  const sep = lerp(150, 52, eio(seg(s, 5.6, 6.5)));\n  const pairTarget = { [CAT]: [pairX - sep, pairY], [KIT]: [pairX + sep, pairY] };\n\n  // groove linking cat and kitten (drawn under discs)\n  const catP = [], kitP = [];\n  const pos = [];\n  for (let i = 0; i < 24; i++) {\n    const o = disc0[i];\n    const special = i === CAT || i === KIT;\n    const mv = eio(seg(s, 4.0 + i * 0.02, special ? 5.0 : 5.0 + i * 0.02));\n    let tx = o.tx, ty = o.ty;\n    if (special) { tx = pairTarget[i][0]; ty = pairTarget[i][1]; }\n    const arcH = 40 + 30 * hash(i, 5);\n    let x, y;\n    if (mv <= 0) { x = o.gx; y = o.gy; }\n    else { const q = qpt(o.gx, o.gy, tx, ty, arcH, mv); x = q[0]; y = q[1]; }\n    y += Math.sin(s * 1.8 + i * 0.9) * 2.5;\n    pos.push([x, y, mv]);\n  }\n  const gp = eout(seg(s, 5.5, 5.95));\n  if (gp > 0) {\n    const a = pos[CAT], b = pos[KIT];\n    inset(c, (a[0] + b[0]) / 2, a[1], Math.abs(b[0] - a[0]) + 40, 20, { on: P.card, a: gp });\n    groove(c, [[a[0], a[1]], [b[0], b[1]]], { p: gp, lw: 6, on: P.card, col: lcMix(P.hot, '#000000', 0.12) });\n  }\n\n  // discs\n  for (let i = 0; i < 24; i++) {\n    const o = disc0[i];\n    const special = i === CAT || i === KIT;\n    const [x, y, mv] = pos[i];\n    const x01 = (o.gx - 300) / 1000;\n    const tp = eio(seg(s, 2 + x01 * 0.9, 2.45 + x01 * 0.9));\n    const col = lcMix(P.field, cols[o.k], tp);\n    const bump = 1 + 0.16 * Math.sin(Math.PI * tp);\n    const base = special ? 32 : 24;\n    const r = base * pop(s, 0.15 + i * 0.035) * bump;\n    const lift = Math.sin(Math.PI * mv) * 10;\n    disc(c, x, y, r, { fill: col, on: P.card, lift });\n  }\n\n  // labels on cat & kitten\n  for (const [i, t] of [[CAT, 'cat'], [KIT, 'kitten']]) {\n    const [x, y] = pos[i];\n    pill(c, t, x, y + 60, pop(s, 2.7 + (i === KIT ? 0.1 : 0)), { fill: P.tile, txt: P.hot, size: 22 });\n  }\n\n  // distance readout ticking down\n  if (s >= 5.6) {\n    const mx = (pos[CAT][0] + pos[KIT][0]) / 2;\n    const v = count(s, 5.6, 6.5, 84, 12);\n    pill(c, 'd 0.' + String(v).padStart(2, '0'), mx, pairY - 62, pop(s, 5.6), { fill: P.ground, txt: P.card, size: 22 });\n  }\n  burst(c, pairX, pairY, s, 6.5, { col: P.hot, n: 10, r: 110 });\n  if (s > 6.5) {\n    const pr = eout(seg(s, 6.5, 6.95));\n    ring(c, pairX, pairY, 105 + Math.sin(s * 4) * 3, pr, { col: lcRgba(P.hot, 0.55), lw: 5 });\n  }\n  c.restore();\n\n  // payoff type, embossed off the stage\n  emboss(c, 'cat ≈ kitten', 800, 100, 78, { fill: P.card, sc: pop(s, 5.5, 0.45) * (1 + Math.sin(s * 2) * 0.006) });\n}"
+        },
+        "at": 1791048623596,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.2732356
+      }
+    }
+  ]
+}

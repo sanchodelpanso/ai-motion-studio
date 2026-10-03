@@ -1,0 +1,276 @@
+{
+  "id": "clay-mascots",
+  "name": "Clay Mascots",
+  "at": 1791020485347,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1791020485347,
+      "notes": "Mix: Penil Drawing × Minimalistic flat UI.\n\nPenil Drawing's world — small chunky rounded-box characters with simple dot eyes, an orange box mascot as the hero, putty-grey devices, one horizon, most of the frame empty, monospace labels on near-black chips led by an orange ✦ — built as soft matte clay 3D, the way Minimalistic flat UI renders its tiles: extruded rounded forms with fat bevels, a soft studio key with heavy fill, short tinted contact shadows.\n\nThe pencil goes; the toy proportions, the sparseness and the charm stay. Interface pieces from the UI look — rounded cards, pills, donut rings, inset placeholder lines — become props the mascot handles, in slate, apricot and putty. Mint appears only for the right answer. Made for AI: the agent, the model and the data become characters and objects you can watch think.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "guessing-the-next-word",
+          "title": "Guessing the Next Word",
+          "perspective": "screen or interface",
+          "domain": "How LLMs Actually Work",
+          "brief": "A slate clay card stands like a screen holding 'The cat sat on the' as raised cream word tiles. Five clay pills of candidate words rise beneath it with bars of different heights; the tallest, 'mat', turns orange and slides up into the sentence.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The card holds five word tiles; the end of the sentence blinks."
+            ],
+            [
+              1.5,
+              "Five pills rise below with clay bars: mat, floor, sofa, roof, moon."
+            ],
+            [
+              3.5,
+              "The tallest bar, 'mat', turns orange."
+            ],
+            [
+              4.5,
+              "The 'mat' tile slides up into the sentence."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "NEXT TOKEN?"
+            ]
+          ]
+        },
+        {
+          "id": "the-agent-picks-a-tool",
+          "title": "The Agent Picks a Tool",
+          "perspective": "character moment",
+          "domain": "How AI Agents Actually Work",
+          "brief": "The orange box mascot stands small beside a shelf of three putty tools: a magnifier, a calculator and a slate terminal. A thinking chip appears, its eyes move from tool to tool, it hops to the calculator, taps it, and holds up a mint answer card.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The mascot stands small in the centre beside a shelf of three tools."
+            ],
+            [
+              1.5,
+              "A thinking chip appears; its eyes look from tool to tool."
+            ],
+            [
+              3.5,
+              "It hops to the calculator and taps it twice."
+            ],
+            [
+              5.5,
+              "It holds up a mint card with the answer."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "✦ thinking"
+            ],
+            [
+              5.5,
+              "✦ 42"
+            ]
+          ]
+        },
+        {
+          "id": "close-words-sit-together",
+          "title": "Close Words Sit Together",
+          "perspective": "chart or data graphic",
+          "domain": "How Embeddings Turn Meaning Into Geometry",
+          "brief": "Seen from above, a slate clay tray with a faint inset grid. Small clay word beads (cat, dog, kitten, car, truck) drop onto it and roll into two clusters; a mint ring settles around the animals and an apricot ring around the vehicles.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "An empty slate tray seen from above with inset grid lines."
+            ],
+            [
+              1,
+              "Five word beads drop in, one after another."
+            ],
+            [
+              2.5,
+              "They roll into two clusters."
+            ],
+            [
+              4,
+              "A mint ring settles around the animals, an apricot ring around the vehicles."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "MEANING = DISTANCE"
+            ]
+          ]
+        },
+        {
+          "id": "look-it-up-then-answer",
+          "title": "Look It Up, Then Answer",
+          "perspective": "isometric diorama",
+          "domain": "How RAG Actually Works",
+          "brief": "A small isometric clay diorama: the mascot holds a question card at the left, a tall putty filing cabinet stands in the middle and a slate desk at the right. Three cards float from the cabinet to the mascot, which stacks them, walks to the desk and writes an answer.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Mascot, cabinet and desk on the warm floor; the mascot holds a question card."
+            ],
+            [
+              2,
+              "Three drawers slide open; three cards float out to the mascot."
+            ],
+            [
+              4.5,
+              "The mascot stacks the cards and walks to the desk."
+            ],
+            [
+              6.5,
+              "It writes; an answer card with a mint tick rises."
+            ]
+          ],
+          "type": [
+            [
+              2,
+              "RETRIEVE"
+            ],
+            [
+              6.5,
+              "GENERATE"
+            ]
+          ]
+        },
+        {
+          "id": "models-come-in-shapes",
+          "title": "Models Come in Shapes",
+          "perspective": "typography-led title card",
+          "domain": "Every Type of AI Model Explained",
+          "brief": "Chunky extruded clay letters spelling the title drop onto the floor; then five small rounded-box characters of different shapes (tall, wide, round, tiny, and the orange one) march in from the right and line up beneath it.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "Clay letters drop onto the floor one by one."
+            ],
+            [
+              2,
+              "Five small characters march in from the right."
+            ],
+            [
+              3.5,
+              "They stop in a tidy row; the orange one waves."
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "AI MODELS"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "realistic",
+        "medium": "Soft matte clay 3D render: chunky rounded-box characters with dot eyes and simple interface props (cards, pills, rings) on a seamless warm off-white floor, lit like toy photography in a studio.",
+        "palette": {
+          "paper": "#ECE8E1",
+          "inks": [
+            {
+              "color": "#E06A3E",
+              "role": "hero orange: the mascot and the active part"
+            },
+            {
+              "color": "#DDD7CB",
+              "role": "warm putty for devices, props and inactive parts"
+            },
+            {
+              "color": "#56656C",
+              "role": "slate blue-grey for cards, screens and dark props"
+            },
+            {
+              "color": "#F2A65E",
+              "role": "apricot for partner items and warm secondary segments"
+            },
+            {
+              "color": "#8FD3BE",
+              "role": "mint, rare: success, the right answer"
+            },
+            {
+              "color": "#1F1D1B",
+              "role": "near-black eyes and label chips"
+            },
+            {
+              "color": "#D3CEC6",
+              "role": "warm light grey placeholder lines and inset fields"
+            }
+          ],
+          "limit": 7
+        },
+        "texture": "Smooth matte clay with the faintest softness on large faces and very faint render noise in the shadow falloff. No grain, halftone or paper texture.",
+        "shading": "Broad soft top-left key with heavy ambient fill; forms read through gentle gradients over fat rounded bevels and a subtle lighter rim on top edges. No specular hotspots: everything stays matte.",
+        "shadows": "Short soft contact shadows down and to the right, tinted a darker warm grey of the floor, fully blurred, never black. A soft occlusion pool under every character.",
+        "line": "None. Shapes are defined by value, bevel and shadow. Eyes are matte near-black ovals; interface rules and placeholder lines are inset grooves in the clay.",
+        "camera": {
+          "projection": "orthographic",
+          "note": "Mostly front-on at character height, subject small and centred, 60 to 80% of the frame empty floor and backdrop on a seamless cyclorama whose horizon is a soft curve. Gentle three-quarter and top-down views are fine; keep it long-lens and low-distortion."
+        },
+        "composition": "Sparse and centred: one small mascot or a tidy row of identical chunky units on the floor, few props. Labels pinned to the corners as near-black chips. Busy ideas become tidy grids of identical rounded boxes.",
+        "type": "Monospace (JetBrains Mono-like) in cream on near-black rounded chips, led by a small orange ✦. Hero titles are chunky rounded geometric sans letters extruded in the same matte clay, standing on the floor.",
+        "signatures": [
+          "Chunky rounded-box characters with simple dot eyes, with an orange box mascot as the hero",
+          "Everything is soft matte clay with fat bevels and short, soft, tinted contact shadows",
+          "A sparse seamless warm off-white floor with the subject small and centred",
+          "Interface props as clay pieces: rounded cards, pills, donut rings and inset placeholder lines in slate, apricot and putty",
+          "Monospace labels on near-black rounded chips led by an orange ✦"
+        ],
+        "avoid": [
+          "Outlines, pencil texture or cel shading",
+          "Glossy plastic, specular highlights, glass or chrome",
+          "Dense, full-frame scenes",
+          "Realistic human proportions",
+          "Neon, saturated primaries or purple",
+          "Hard black shadows",
+          "Thin serif or script type"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "the orange mascot, or a part turned orange clay"
+          },
+          {
+            "label": "inactive",
+            "treatment": "putty grey, slightly sunk into the floor"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a near-black chip with an orange ✦ pinned beside it"
+          },
+          {
+            "label": "error",
+            "treatment": "the mascot's eyes become small × shapes and a slate card tips over"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "// ───────── palette: soft matte clay, warm studio cyclorama ─────────\nconst P = {\n  bg: '#ECE8E1',       // seamless warm off-white floor and backdrop\n  bg2: '#F6F3EE',      // raised cream surfaces (word tiles, card faces)\n  ink: '#1F1D1B',      // main dark for shapes and kinetic type\n  ind: '#F6F1E8',      // cream type on near-black chips and coloured fills\n  muted: '#8C969A',    // slate tint: secondary things\n  dim: '#D3CEC6',      // inactive and placeholder\n  shadow: '#B9AFA2',   // contact shadows: darker warm grey of the floor, never black\n  deep: '#1F1D1B',     // plates and the frame behind transitions\n  accent: '#E06A3E',   // brightest highlight: hero orange\n  warn: '#A9472A',     // a wrong answer or cost: a burnt shade of the hero orange\n  // colour language\n  hero: '#E06A3E',     // the mascot and the active part\n  putty: '#DDD7CB',    // devices, props and inactive parts\n  slate: '#56656C',    // cards, screens and dark props\n  partner: '#F2A65E',  // partner items and warm secondary segments\n  right: '#8FD3BE',    // rare: success, the right answer\n  chip: '#1F1D1B',     // eyes and label chips\n  eye: '#1F1D1B',\n  inset: '#D3CEC6'     // placeholder lines and inset fields\n};\n\nconst LOOK = {\n  shadow: true,\n  r: 18,\n  line: null,\n  font: '\"DM Sans Variable\", sans-serif',\n  weight: 800,\n  mono: '\"JetBrains Mono\", monospace'\n};\n\n// ───────── colour utilities (tints only) ─────────\nfunction clayHex(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }\nfunction clayMix(a, b, t) {\n  const A = clayHex(a), B = clayHex(b);\n  return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')';\n}\nfunction clayRGBA(h, a) { const A = clayHex(h); return 'rgba(' + A[0] + ',' + A[1] + ',' + A[2] + ',' + a + ')'; }\n\n// ───────── world ─────────\nfunction background(c, s) {\n  const g = c.createLinearGradient(0, 0, 0, H);\n  g.addColorStop(0, clayMix(P.bg, P.shadow, .26));\n  g.addColorStop(.5, P.bg);\n  g.addColorStop(.68, clayMix(P.bg, P.bg2, .7));\n  g.addColorStop(1, clayMix(P.bg, P.shadow, .14));\n  c.fillStyle = g; c.fillRect(0, 0, W, H);\n  // soft curved horizon of the cyclorama: a lit pool of floor\n  c.save();\n  c.translate(800, 740); c.scale(1, .26);\n  const f = c.createRadialGradient(0, 0, 0, 0, 0, 1050);\n  f.addColorStop(0, clayRGBA(P.bg2, .75)); f.addColorStop(1, clayRGBA(P.bg2, 0));\n  c.fillStyle = f; c.fillRect(-1100, -1100, 2200, 2200);\n  c.restore();\n  // broad top-left studio key, drifting very slowly\n  const lx = 380 + Math.sin(s * .25) * 40, ly = 60 + Math.cos(s * .2) * 20;\n  const k = c.createRadialGradient(lx, ly, 0, lx, ly, 1100);\n  k.addColorStop(0, clayRGBA(P.bg2, .5)); k.addColorStop(1, clayRGBA(P.bg2, 0));\n  c.fillStyle = k; c.fillRect(0, 0, W, H);\n}\n\nfunction overlay(c, s) {\n  // a gentle warm studio falloff at the edges; no grain\n  const v = c.createRadialGradient(800, 470, 380, 800, 470, 1000);\n  v.addColorStop(0, clayRGBA(P.shadow, 0)); v.addColorStop(1, clayRGBA(P.shadow, .22));\n  c.fillStyle = v; c.fillRect(0, 0, W, H);\n}\n\n// ───────── internal clay drawing ─────────\n// contact(c, x, y, w, a): soft tinted contact shadow on the floor at x, y, w wide, down and right\nfunction contact(c, x, y, w, a = 1) {\n  if (w <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x + w * .09, y + 3); c.scale(w * .62, Math.max(5, w * .1));\n  const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);\n  g.addColorStop(0, clayRGBA(P.shadow, .85)); g.addColorStop(.45, clayRGBA(P.shadow, .45)); g.addColorStop(1, clayRGBA(P.shadow, 0));\n  c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n// clayBody(c, cx, cy, w, h, col, r): a bevelled matte block centred at cx, cy in the current transform\nfunction clayBody(c, cx, cy, w, h, col, r) {\n  if (w <= 0 || h <= 0) return;\n  const R = Math.max(0, Math.min(r, w / 2, h / 2)), x0 = cx - w / 2, y0 = cy - h / 2;\n  const g = c.createLinearGradient(x0, y0, x0 + w * .6, y0 + h);\n  g.addColorStop(0, clayMix(col, '#FFFFFF', .17)); g.addColorStop(.55, col); g.addColorStop(1, clayMix(col, '#2A231E', .17));\n  rr(c, x0, y0, w, h, R); c.fillStyle = g; c.fill();\n  c.save();\n  rr(c, x0, y0, w, h, R); c.clip();\n  const rb = Math.max(6, R * .9);\n  const t = c.createLinearGradient(0, y0, 0, y0 + rb);\n  t.addColorStop(0, 'rgba(255,255,255,.3)'); t.addColorStop(1, 'rgba(255,255,255,0)');\n  c.fillStyle = t; c.fillRect(x0, y0, w, rb);\n  const b = c.createLinearGradient(0, y0 + h - rb, 0, y0 + h);\n  b.addColorStop(0, 'rgba(42,35,30,0)'); b.addColorStop(1, 'rgba(42,35,30,.2)');\n  c.fillStyle = b; c.fillRect(x0, y0 + h - rb, w, rb);\n  const l = c.createLinearGradient(x0, 0, x0 + rb, 0);\n  l.addColorStop(0, 'rgba(255,255,255,.16)'); l.addColorStop(1, 'rgba(255,255,255,0)');\n  c.fillStyle = l; c.fillRect(x0, y0, rb, h);\n  c.restore();\n}\n\n// ───────── helpers the scenes call ─────────\n\n// clay(c, x, y, w, h, col, {r, sq, a, sc, rot, shadow}): a matte clay block centred at x, y standing on the floor\nfunction clay(c, x, y, w, h, col, o = {}) {\n  const { r = Math.min(w, h) * .24, sq = 0, a = 1, shadow = true, rot = 0, sc = 1 } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y + h / 2 * sc);\n  if (shadow) contact(c, 0, 0, w * sc * (1 + sq));\n  c.scale(sc * (1 + sq), sc * (1 - sq)); c.rotate(rot); c.translate(0, -h / 2);\n  clayBody(c, 0, 0, w, h, col, r);\n  c.restore();\n}\n\n// mascot(c, x, y, sc = 1, {col, look (-1..1), lookY, blink (0..1), sq, a, w, h, tilt}): the chunky orange box character, body centred at x, y\nfunction mascot(c, x, y, sc = 1, o = {}) {\n  const { col = P.hero, look = 0, lookY = 0, blink = 0, sq = 0, a = 1, w = 120, h = 108, tilt = 0 } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y + (h / 2 + 10) * sc);\n  contact(c, 0, 0, w * sc * 1.08);\n  c.scale(sc * (1 + sq), sc * (1 - sq)); c.rotate(tilt);\n  const fc = clayMix(col, '#2A231E', .24);\n  clayBody(c, -w * .24, -6, w * .26, 14, fc, 7);\n  clayBody(c, w * .24, -6, w * .26, 14, fc, 7);\n  clayBody(c, 0, -10 - h / 2, w, h, col, w * .26);\n  const ey = -10 - h * .6 + lookY * 7, ex = look * 10, ry = Math.max(.8, 9 * (1 - clamp(blink)));\n  for (const sx of [-1, 1]) {\n    c.beginPath(); c.ellipse(sx * w * .17 + ex, ey, 7, ry, 0, 0, Math.PI * 2);\n    c.fillStyle = P.eye; c.fill();\n  }\n  c.restore();\n}\n\n// chip(c, text, x, y, sc = 1, {size, align: 'center'|'left'|'right', a, star}): near-black label chip led by an orange ✦\nfunction chip(c, text, x, y, sc = 1, o = {}) {\n  const { size = 26, align = 'center', a = 1, star = true } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.font = FM(size, 500);\n  const tw = c.measureText(String(text)).width, sw = star ? size * 1.15 : 0;\n  const pw = tw + sw + size * 1.2, ph = size * 1.8;\n  const cx = align === 'left' ? x + pw / 2 * sc : align === 'right' ? x - pw / 2 * sc : x;\n  c.translate(cx, y); c.scale(sc, sc);\n  c.shadowColor = clayRGBA(P.shadow, .8); c.shadowBlur = 16; c.shadowOffsetX = 3; c.shadowOffsetY = 6;\n  const g = c.createLinearGradient(0, -ph / 2, 0, ph / 2);\n  g.addColorStop(0, clayMix(P.chip, '#FFFFFF', .14)); g.addColorStop(1, P.chip);\n  rr(c, -pw / 2, -ph / 2, pw, ph, ph / 2); c.fillStyle = g; c.fill();\n  c.shadowColor = 'rgba(0,0,0,0)'; c.shadowBlur = 0; c.shadowOffsetX = 0; c.shadowOffsetY = 0;\n  c.textBaseline = 'middle'; c.textAlign = 'left';\n  let tx = -pw / 2 + size * .6;\n  if (star) { c.fillStyle = P.hero; c.fillText('✦', tx, 1); tx += sw; }\n  c.fillStyle = P.ind; c.fillText(String(text), tx, 1);\n  c.restore();\n}\n\n// card(c, x, y, w, h, {col, lines, lineCol, sc, sq, rot, a, r}): a clay interface card with inset placeholder grooves\nfunction card(c, x, y, w, h, o = {}) {\n  const { col = P.slate, lines = 3, lineCol = P.inset, sc = 1, sq = 0, rot = 0, a = 1, r = 26 } = o;\n  clay(c, x, y, w, h, col, { r, sq, rot, a, sc });\n  if (!lines || sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y + h / 2 * sc); c.scale(sc * (1 + sq), sc * (1 - sq)); c.rotate(rot); c.translate(0, -h / 2);\n  const gap = Math.min(34, h / (lines + 1.5)), t = Math.max(6, gap * .32);\n  c.lineCap = 'round';\n  for (let i = 0; i < lines; i++) {\n    const ly = -((lines - 1) * gap) / 2 + i * gap;\n    const lw = w * .68 * (i === lines - 1 && lines > 1 ? .55 : .78 + hash(i, 7) * .22), lx = -w * .34;\n    c.strokeStyle = lineCol; c.lineWidth = t;\n    c.beginPath(); c.moveTo(lx, ly); c.lineTo(lx + lw, ly); c.stroke();\n    c.strokeStyle = clayRGBA(P.chip, .18); c.lineWidth = 2;\n    c.beginPath(); c.moveTo(lx, ly - t * .32); c.lineTo(lx + lw, ly - t * .32); c.stroke();\n  }\n  c.restore();\n}\n\n// tile(c, text, x, y, sc = 1, {col, txt, size, w, h, r, sq, a, font}): a raised clay tile or pill with a word on it (r = h/2 for a pill)\nfunction tile(c, text, x, y, sc = 1, o = {}) {\n  const { col = P.bg2, txt = P.chip, size = 40, sq = 0, a = 1, font = FD } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.font = font(size, 700);\n  const tw = c.measureText(String(text)).width;\n  const w = o.w || tw + size * 1.0, h = o.h || size * 1.65, r = o.r == null ? h * .3 : o.r;\n  clay(c, x, y, w, h, col, { r, sq, a, sc });\n  c.globalAlpha *= a;\n  c.translate(x, y + h / 2 * sc); c.scale(sc * (1 + sq), sc * (1 - sq)); c.translate(0, -h / 2);\n  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = txt;\n  c.fillText(String(text), 0, size * .04);\n  c.restore();\n}\n\n// donut(c, x, y, r, p, {col, lw, track, from, a, sc}): a clay donut ring filled to p (0..1) over an inset track\nfunction donut(c, x, y, r, p, o = {}) {\n  const { col = P.partner, lw = r * .34, track = P.inset, from = -Math.PI / 2, a = 1, sc = 1 } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y); c.scale(sc, sc);\n  contact(c, 0, r + lw * .5, r * 1.9, .9);\n  c.lineCap = 'round';\n  c.strokeStyle = track; c.lineWidth = lw;\n  c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke();\n  c.strokeStyle = clayRGBA(P.chip, .12); c.lineWidth = 3;\n  c.beginPath(); c.arc(0, 0, r - lw * .3, Math.PI * .9, Math.PI * 1.9); c.stroke();\n  const pp = clamp(p);\n  if (pp > 0) {\n    const e = from + pp * Math.PI * 2;\n    c.strokeStyle = clayMix(col, '#2A231E', .2); c.lineWidth = lw;\n    c.beginPath(); c.arc(lw * .06, lw * .1, r, from, e); c.stroke();\n    c.strokeStyle = col; c.lineWidth = lw * .9;\n    c.beginPath(); c.arc(0, 0, r, from, e); c.stroke();\n    c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = lw * .3;\n    c.beginPath(); c.arc(-lw * .1, -lw * .14, r, from, e); c.stroke();\n  }\n  c.restore();\n}\n\n// bead(c, x, y, r, {col, label, txt, size, a, sc}): a clay sphere seen from above with an optional mono word on it\nfunction bead(c, x, y, r, o = {}) {\n  const { col = P.putty, label, txt = P.chip, size = Math.max(12, r * .42), a = 1, sc = 1 } = o;\n  if (sc <= 0 || a <= 0) return;\n  const R = r * sc;\n  c.save();\n  c.globalAlpha *= a;\n  contact(c, x + R * .2, y + R * .75, R * 2.1);\n  const g = c.createRadialGradient(x - R * .35, y - R * .4, R * .1, x, y, R);\n  g.addColorStop(0, clayMix(col, '#FFFFFF', .26)); g.addColorStop(.6, col); g.addColorStop(1, clayMix(col, '#2A231E', .2));\n  c.fillStyle = g; c.beginPath(); c.arc(x, y, R, 0, Math.PI * 2); c.fill();\n  if (label != null) {\n    c.font = FM(size * sc, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillStyle = txt; c.fillText(String(label), x, y + 1);\n  }\n  c.restore();\n}\n\n// clayText(c, text, x, y, size, {col, sc, sq, a, depth}): chunky extruded clay letters standing with their baseline on the floor at x, y\nfunction clayText(c, text, x, y, size, o = {}) {\n  const { col = P.hero, sc = 1, sq = 0, a = 1, depth = size * .09 } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.font = FD(size, 800);\n  const tw = c.measureText(String(text)).width;\n  c.translate(x, y);\n  contact(c, 0, 0, tw * sc * (1 + sq) * 1.02);\n  c.scale(sc * (1 + sq), sc * (1 - sq));\n  c.textAlign = 'center'; c.textBaseline = 'alphabetic';\n  const n = Math.max(1, Math.round(depth)), side = clayMix(col, '#2A231E', .3);\n  c.translate(0, -depth * .6);\n  c.fillStyle = side;\n  for (let k = n; k >= 1; k--) c.fillText(String(text), k * .35, k * .6);\n  const g = c.createLinearGradient(0, -size * .78, 0, 0);\n  g.addColorStop(0, clayMix(col, '#FFFFFF', .2)); g.addColorStop(1, col);\n  c.fillStyle = g; c.fillText(String(text), 0, 0);\n  c.restore();\n}\n\n// tool(c, kind: 'calc'|'search'|'term', x, y, sc = 1, {a, sq, hi, txt}): a clay tool prop centred at x, y; hi lights its active part orange\nfunction tool(c, kind, x, y, sc = 1, o = {}) {\n  const { a = 1, sq = 0, hi = false, txt } = o;\n  if (sc <= 0 || a <= 0) return;\n  const w = kind === 'term' ? 150 : 124, h = kind === 'term' ? 124 : 152;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y + h / 2 * sc);\n  contact(c, 0, 0, w * sc * (1 + sq));\n  c.scale(sc * (1 + sq), sc * (1 - sq)); c.translate(0, -h / 2);\n  if (kind === 'calc') {\n    clayBody(c, 0, 0, w, h, P.putty, 28);\n    rr(c, -44, -60, 88, 34, 10); c.fillStyle = P.slate; c.fill();\n    if (txt != null) { c.font = FM(20, 500); c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillStyle = P.right; c.fillText(String(txt), 36, -42); }\n    for (let i = 0; i < 9; i++) {\n      const bx = -30 + (i % 3) * 30, by = -2 + Math.floor(i / 3) * 24;\n      clayBody(c, bx, by, 22, 16, hi && i === 4 ? P.hero : clayMix(P.putty, P.slate, .18), 6);\n    }\n  } else if (kind === 'search') {\n    c.save();\n    c.translate(28, 34); c.rotate(-.7);\n    clayBody(c, 0, 0, 22, 70, P.putty, 11);\n    c.restore();\n    const ring = hi ? P.hero : P.putty;\n    c.beginPath(); c.arc(-10, -22, 34, 0, Math.PI * 2); c.fillStyle = P.inset; c.fill();\n    c.strokeStyle = clayMix(ring, '#2A231E', .18); c.lineWidth = 20;\n    c.beginPath(); c.arc(-8, -19, 40, 0, Math.PI * 2); c.stroke();\n    c.strokeStyle = ring; c.lineWidth = 18;\n    c.beginPath(); c.arc(-10, -22, 40, 0, Math.PI * 2); c.stroke();\n    c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 6;\n    c.beginPath(); c.arc(-13, -25, 40, Math.PI * 1.05, Math.PI * 1.7); c.stroke();\n  } else {\n    clayBody(c, 0, 0, w, h, P.slate, 26);\n    rr(c, -56, -44, 112, 72, 12); c.fillStyle = clayMix(P.slate, P.chip, .45); c.fill();\n    c.font = FM(24, 500); c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillStyle = hi ? P.hero : P.inset; c.fillText('>_', -44, -24);\n    c.lineCap = 'round'; c.strokeStyle = clayRGBA(P.inset, .7); c.lineWidth = 6;\n    c.beginPath(); c.moveTo(-44, 0); c.lineTo(20, 0); c.moveTo(-44, 14); c.lineTo(-4, 14); c.stroke();\n    clayBody(c, 0, 46, 60, 10, clayMix(P.slate, P.chip, .2), 5);\n  }\n  c.restore();\n}",
+        "scenes": {
+          "the-agent-picks-a-tool": "// Scene 02: The Agent Picks a Tool\nconst S2 = { floor: 640, shelfX: 960, shelfW: 460, shelfH: 60, tools: [['calc', 830], ['search', 960], ['term', 1095]] };\n\n// hex mixer: returns '#rrggbb' so the result can be fed back into clayBody\nfunction s2Mix(a, b, t) {\n  const A = clayHex(a), B = clayHex(b);\n  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');\n}\n\nfunction s2Pulse(s, t, d) { const p = seg(s, t, t + d); return Math.sin(p * Math.PI); }\n\nfunction s2Blink(s) {\n  let b = 0;\n  for (const t of [1.0, 3.2, 6.3]) b = Math.max(b, s2Pulse(s, t, .18));\n  return b;\n}\n\n// the orange box character (scene copy with hex-safe foot colour)\nfunction s2Mascot(c, x, y, sc = 1, o = {}) {\n  const { col = P.hero, look = 0, lookY = 0, blink = 0, sq = 0, a = 1, w = 120, h = 108, tilt = 0 } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y + (h / 2 + 10) * sc);\n  contact(c, 0, 0, w * sc * 1.08);\n  c.scale(sc * (1 + sq), sc * (1 - sq)); c.rotate(tilt);\n  const fc = s2Mix(col, '#2A231E', .24);\n  clayBody(c, -w * .24, -6, w * .26, 14, fc, 7);\n  clayBody(c, w * .24, -6, w * .26, 14, fc, 7);\n  clayBody(c, 0, -10 - h / 2, w, h, col, w * .26);\n  const ey = -10 - h * .6 + lookY * 7, ex = look * 10, ry = Math.max(.8, 9 * (1 - clamp(blink)));\n  for (const sx of [-1, 1]) {\n    c.beginPath(); c.ellipse(sx * w * .17 + ex, ey, 7, ry, 0, 0, Math.PI * 2);\n    c.fillStyle = P.eye; c.fill();\n  }\n  c.restore();\n}\n\n// clay tool props (scene copy with hex-safe tints)\nfunction s2Tool(c, kind, x, y, sc = 1, o = {}) {\n  const { a = 1, sq = 0, hi = false, txt } = o;\n  if (sc <= 0 || a <= 0) return;\n  const w = kind === 'term' ? 150 : 124, h = kind === 'term' ? 124 : 152;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y + h / 2 * sc);\n  contact(c, 0, 0, w * sc * (1 + sq));\n  c.scale(sc * (1 + sq), sc * (1 - sq)); c.translate(0, -h / 2);\n  if (kind === 'calc') {\n    clayBody(c, 0, 0, w, h, P.putty, 28);\n    rr(c, -44, -60, 88, 34, 10); c.fillStyle = P.slate; c.fill();\n    if (txt != null) { c.font = FM(20, 500); c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillStyle = P.right; c.fillText(String(txt), 36, -42); }\n    const kc = s2Mix(P.putty, P.slate, .18);\n    for (let i = 0; i < 9; i++) {\n      const bx = -30 + (i % 3) * 30, by = -2 + Math.floor(i / 3) * 24;\n      clayBody(c, bx, by, 22, 16, hi && i === 4 ? P.hero : kc, 6);\n    }\n  } else if (kind === 'search') {\n    c.save();\n    c.translate(28, 34); c.rotate(-.7);\n    clayBody(c, 0, 0, 22, 70, P.putty, 11);\n    c.restore();\n    const ring = hi ? P.hero : P.putty;\n    c.beginPath(); c.arc(-10, -22, 34, 0, Math.PI * 2); c.fillStyle = P.inset; c.fill();\n    c.strokeStyle = s2Mix(ring, '#2A231E', .18); c.lineWidth = 20;\n    c.beginPath(); c.arc(-8, -19, 40, 0, Math.PI * 2); c.stroke();\n    c.strokeStyle = ring; c.lineWidth = 18;\n    c.beginPath(); c.arc(-10, -22, 40, 0, Math.PI * 2); c.stroke();\n    c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 6;\n    c.beginPath(); c.arc(-13, -25, 40, Math.PI * 1.05, Math.PI * 1.7); c.stroke();\n  } else {\n    clayBody(c, 0, 0, w, h, P.slate, 26);\n    rr(c, -56, -44, 112, 72, 12); c.fillStyle = s2Mix(P.slate, P.chip, .45); c.fill();\n    c.font = FM(24, 500); c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillStyle = hi ? P.hero : P.inset; c.fillText('>_', -44, -24);\n    c.lineCap = 'round'; c.strokeStyle = clayRGBA(P.inset, .7); c.lineWidth = 6;\n    c.beginPath(); c.moveTo(-44, 0); c.lineTo(20, 0); c.moveTo(-44, 14); c.lineTo(-4, 14); c.stroke();\n    clayBody(c, 0, 46, 60, 10, s2Mix(P.slate, P.chip, .2), 5);\n  }\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const F = S2.floor, shelfTop = F - S2.shelfH;\n  c.save();\n  camera(c, s, [[0, 800, 500, 1], [1.5, 790, 500, 1.1], [3.3, 790, 500, 1.1], [4.2, 760, 490, 1.22], [5.5, 740, 470, 1.16], [7, 740, 465, 1.2]]);\n\n  // shelf: a low putty plinth\n  const shIn = eout(seg(s, 0, .5));\n  if (shIn > 0) {\n    clay(c, S2.shelfX, F - S2.shelfH / 2 - (1 - shIn) * 20, S2.shelfW, S2.shelfH, P.putty, { r: 20, a: shIn });\n    c.save();\n    c.globalAlpha *= shIn;\n    c.lineCap = 'round'; c.strokeStyle = P.inset; c.lineWidth = 6;\n    c.beginPath(); c.moveTo(S2.shelfX - S2.shelfW * .4, F - S2.shelfH * .45); c.lineTo(S2.shelfX + S2.shelfW * .4, F - S2.shelfH * .45); c.stroke();\n    c.restore();\n  }\n\n  // tool taps\n  const taps = [4.3, 4.8];\n  let tapLean = 0;\n  for (const t of taps) tapLean = Math.max(tapLean, s2Pulse(s, t - .12, .26));\n  const tapped = s > taps[0] - .02;\n\n  // tools on the shelf\n  S2.tools.forEach(([k, x], i) => {\n    const h = k === 'term' ? 124 : 152;\n    const t0 = .15 + i * .1;\n    const bob = Math.sin(s * 1.6 + i * 1.3) * 1.5;\n    let sq = land(s, t0 + .35, .14);\n    if (k === 'calc') for (const t of taps) sq += land(s, t, .1);\n    const dimmed = s > 3.5 && k !== 'calc' ? .75 : 1;\n    s2Tool(c, k, x, shelfTop - h / 2 + bob, pop(s, t0), {\n      sq, a: dimmed, hi: k === 'calc' ? tapped : false, txt: k === 'calc' && s > taps[1] + .1 ? '42' : null\n    });\n  });\n  for (const t of taps) burst(c, 830, shelfTop - 120, s, t, { col: P.hero, n: 8, r: 55 });\n\n  // mascot: idle, think, hop, tap, hold up\n  const y0 = F - 64;\n  const hp = eout(seg(s, 3.5, 3.95));\n  let mx, my;\n  if (s < 3.5) { mx = 560; my = y0; }\n  else { const q = qpt(560, y0, 700, y0, 110, hp); mx = q[0]; my = q[1]; }\n  const breathe = Math.sin(s * 3) * .02;\n  let sq = s < .6 ? 0 : breathe;\n  sq += land(s, 3.95, .22) + land(s, 5.5, .14);\n  if (s > 3.5 && s < 3.95) sq -= .12 * Math.sin(hp * Math.PI);\n  let look = 0, lookY = 0;\n  if (s >= 1.5 && s < 3.5) {\n    const keys = [[1.6, .55], [2.1, .55], [2.3, .8], [2.7, .8], [2.9, 1], [3.2, 1], [3.4, .55]];\n    for (let i = 0; i < keys.length; i++) {\n      const [t, v] = keys[i];\n      const prev = i ? keys[i - 1][1] : 0, pt = i ? keys[i - 1][0] : 1.5;\n      if (s >= pt) look = lerp(prev, v, expo(seg(s, pt, t)));\n    }\n    lookY = -.35 * eio(seg(s, 1.5, 1.8));\n  } else if (s >= 3.5 && s < 5.4) { look = .7; lookY = -.4; }\n  else if (s >= 5.4) { look = lerp(.7, 0, eout(seg(s, 5.4, 5.8))); lookY = lerp(-.4, -.6, eout(seg(s, 5.4, 5.8))); }\n  const tilt = tapLean * .18 + (s > 5.5 ? Math.sin(s * 2.4) * .03 : 0);\n  s2Mascot(c, mx + tapLean * 18, my, pop(s, .1, .45), { look, lookY, blink: s2Blink(s), sq, tilt });\n\n  // thinking beads bubbling above the head\n  const thinkA = seg(s, 1.5, 1.8) * fade(s, 3.4, .25);\n  if (thinkA > 0) {\n    for (let i = 0; i < 3; i++) {\n      const r = 7 + i * 3, ph = ((s * 2.2 - i * .35) % 1 + 1) % 1;\n      bead(c, mx + 40 + i * 22, my - 92 - i * 22 + Math.sin(s * 4 + i) * 3, r, { col: P.inset, a: thinkA * (.6 + .4 * Math.sin(ph * Math.PI)) });\n    }\n  }\n\n  // the mint answer card held up\n  const cp = pop(s, 5.5, .45);\n  if (cp > 0) {\n    const cy = lerp(my - 40, my - 150, eout(seg(s, 5.5, 5.95))) + Math.sin(s * 3) * 3;\n    tile(c, '42', mx, cy, cp, { col: P.right, txt: P.chip, size: 64, w: 150, h: 104, r: 24, font: FD, sq: land(s, 5.95, .12) });\n    burst(c, mx, cy + 52, s, 5.75, { col: P.right, n: 12, r: 110 });\n  }\n  c.restore();\n\n  // type\n  chip(c, 'thinking', 800, 200 + Math.sin(s * 2) * 3, pop(s, 1.5), { size: 34, a: fade(s, 3.4, .3) });\n  chip(c, '42', 800, 200 + Math.sin(s * 2) * 3, pop(s, 5.5), { size: 40 });\n}",
+          "close-words-sit-together": "function hexMix3(a, b, t) {\n  const A = clayHex(a), B = clayHex(b);\n  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');\n}\n\nfunction draw(c, s, d) {\n  const TX = 800, TY = 490, TW = 940, TH = 500;\n  const words = [\n    { t: 'CAT', a: [600, 610], b: [578, 440] },\n    { t: 'BUS', a: [740, 380], b: [970, 488] },\n    { t: 'DOG', a: [920, 600], b: [692, 440] },\n    { t: 'CAR', a: [1070, 400], b: [1082, 488] },\n    { t: 'FOX', a: [830, 500], b: [635, 540] }\n  ];\n  const AC = [635, 474], VC = [1026, 488];\n  const ROLLCOL = hexMix3(P.putty, P.hero, 0.12);\n\n  c.save();\n  camera(c, s, [[0, 800, 470, 0.98], [2.4, 800, 470, 1.0], [4.0, 810, 480, 1.06], [6, 815, 482, 1.08]]);\n\n  // the slate tray, seen from above\n  const tp = eout(seg(s, 0, 0.5));\n  const ty = TY + (1 - tp) * 30;\n  contact(c, TX, ty + TH / 2 - 10, TW * 1.02, 0.9 * tp);\n  clayBody(c, TX, ty, TW, TH, P.slate, 46);\n  // inset well\n  const ix = TX - TW / 2 + 34, iy = ty - TH / 2 + 34, iw = TW - 68, ih = TH - 68;\n  rr(c, ix, iy, iw, ih, 28);\n  const wg = c.createLinearGradient(ix, iy, ix, iy + ih);\n  wg.addColorStop(0, clayMix(P.slate, P.chip, 0.32));\n  wg.addColorStop(0.25, clayMix(P.slate, P.chip, 0.16));\n  wg.addColorStop(1, clayMix(P.slate, '#FFFFFF', 0.04));\n  c.fillStyle = wg; c.fill();\n  // inset grid grooves\n  c.save();\n  rr(c, ix, iy, iw, ih, 28); c.clip();\n  c.lineCap = 'round';\n  const gp = eio(seg(s, 0.2, 1.0));\n  for (let k = 1; k < 8; k++) {\n    const gx = ix + (iw / 8) * k;\n    c.strokeStyle = clayRGBA(P.chip, 0.22); c.lineWidth = 4;\n    c.beginPath(); c.moveTo(gx, iy + 16); c.lineTo(gx, iy + 16 + (ih - 32) * gp); c.stroke();\n    c.strokeStyle = clayRGBA(P.inset, 0.12); c.lineWidth = 2;\n    c.beginPath(); c.moveTo(gx + 3, iy + 16); c.lineTo(gx + 3, iy + 16 + (ih - 32) * gp); c.stroke();\n  }\n  for (let k = 1; k < 5; k++) {\n    const gy = iy + (ih / 5) * k;\n    c.strokeStyle = clayRGBA(P.chip, 0.22); c.lineWidth = 4;\n    c.beginPath(); c.moveTo(ix + 16, gy); c.lineTo(ix + 16 + (iw - 32) * gp, gy); c.stroke();\n    c.strokeStyle = clayRGBA(P.inset, 0.12); c.lineWidth = 2;\n    c.beginPath(); c.moveTo(ix + 16, gy + 3); c.lineTo(ix + 16 + (iw - 32) * gp, gy + 3); c.stroke();\n  }\n  c.restore();\n\n  // rings settle around each cluster\n  const r1 = seg(s, 4.0, 4.7), r2 = seg(s, 4.15, 4.85);\n  if (s >= 4.0) {\n    const breathe = 1 + Math.sin(s * 3) * 0.008;\n    donut(c, AC[0], AC[1], 138, eout(r1), {\n      col: P.right, lw: 20, track: 'rgba(0,0,0,0)', from: -Math.PI / 2,\n      sc: lerp(1.3, 1, bout(r1)) * breathe, a: clamp(r1 * 4)\n    });\n    donut(c, VC[0], VC[1], 124, eout(r2), {\n      col: P.partner, lw: 20, track: 'rgba(0,0,0,0)', from: -Math.PI / 2,\n      sc: lerp(1.3, 1, bout(r2)) * breathe, a: clamp(r2 * 4)\n    });\n  }\n\n  // five word beads drop in, then roll into two clusters\n  for (let i = 0; i < words.length; i++) {\n    const w = words[i], t0 = 1.0 + i * 0.25, tl = t0 + 0.35;\n    if (s < t0) continue;\n    const fp = seg(s, t0, tl);\n    const st = 2.5 + i * 0.08, rp = eio(seg(s, st, st + 1.1));\n    let x = lerp(w.a[0], w.b[0], rp), y = lerp(w.a[1], w.b[1], rp);\n    const roll = Math.sin(rp * Math.PI) * 6;\n    y += Math.sin(rp * Math.PI * 4) * roll * 0.4;\n    x += Math.sin(s * 1.6 + i * 1.7) * 1.5;\n    y += Math.cos(s * 1.3 + i) * 1.5;\n    const sc = Math.max(0.01, lerp(1.9, 1, ein(fp)) * (1 - land(s, tl, 0.25) * 0.5));\n    const active = rp > 0 && rp < 1;\n    bead(c, x, y, 54, { label: w.t, size: 24, sc, a: clamp(fp * 3), col: active ? ROLLCOL : P.putty });\n    if (s >= tl && s < tl + 0.4) burst(c, x, y, s, tl, { col: P.inset, n: 8, r: 80 });\n  }\n\n  // cluster label chips\n  chip(c, 'ANIMALS', AC[0], AC[1] + 186, pop(s, 4.6), { size: 22 });\n  chip(c, 'VEHICLES', VC[0], VC[1] + 172, pop(s, 4.75), { size: 22 });\n\n  c.restore();\n\n  // type on screen\n  chip(c, 'MEANING = DISTANCE', 800, 110, pop(s, 0.5, 0.4) * (1 + Math.sin(s * 2) * 0.006), { size: 34 });\n}",
+          "guessing-the-next-word": "function hexMixS(a, b, t) {\n  const A = clayHex(a), B = clayHex(b);\n  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');\n}\n\nfunction heroBot(c, x, y, sc, o = {}) {\n  const { col = P.hero, look = 0, lookY = 0, blink = 0, sq = 0, w = 120, h = 108 } = o;\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y + (h / 2 + 10) * sc);\n  contact(c, 0, 0, w * sc * 1.08);\n  c.scale(sc * (1 + sq), sc * (1 - sq));\n  const fc = hexMixS(col, '#2A231E', .24);\n  clayBody(c, -w * .24, -6, w * .26, 14, fc, 7);\n  clayBody(c, w * .24, -6, w * .26, 14, fc, 7);\n  clayBody(c, 0, -10 - h / 2, w, h, col, w * .26);\n  const ey = -10 - h * .6 + lookY * 7, ex = look * 10, ry = Math.max(.8, 9 * (1 - clamp(blink)));\n  for (const sx of [-1, 1]) {\n    c.beginPath(); c.ellipse(sx * w * .17 + ex, ey, 7, ry, 0, 0, Math.PI * 2);\n    c.fillStyle = P.eye; c.fill();\n  }\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const words = ['the', 'cat', 'sat', 'on', 'the'];\n  const opts = [['mat', .62], ['floor', .16], ['sofa', .11], ['roof', .07], ['moon', .04]];\n  const CY = 250, SX = 1225, BOT = 755, PY = 790;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [4.3, 800, 450, 1], [5.4, 850, 425, 1.05], [6, 856, 422, 1.06]]);\n\n  const cp = eout(seg(s, 0, .45));\n  card(c, 800, CY + (1 - cp) * 18, 1110, 170, { col: P.slate, lines: 0, sc: lerp(.97, 1, cp), r: 34 });\n\n  for (let i = 0; i < 5; i++) {\n    const x = 365 + i * 170, bob = Math.sin(s * 2.2 + i * .9) * 2;\n    tile(c, words[i], x, CY + bob, pop(s, .1 + i * .07), { w: 150, h: 84, r: 22, size: 44, col: P.bg2, txt: P.chip });\n  }\n\n  const landed = s >= 5.2;\n  c.save();\n  rr(c, SX - 85, CY - 42, 170, 84, 22); c.fillStyle = P.inset; c.fill();\n  c.save();\n  rr(c, SX - 85, CY - 42, 170, 84, 22); c.clip();\n  const ig = c.createLinearGradient(0, CY - 42, 0, CY - 20);\n  ig.addColorStop(0, clayRGBA(P.chip, .22)); ig.addColorStop(1, clayRGBA(P.chip, 0));\n  c.fillStyle = ig; c.fillRect(SX - 85, CY - 42, 170, 22);\n  c.restore();\n  if (!landed && Math.floor(s * 2.4) % 2 === 0) {\n    rr(c, SX - 52, CY - 24, 8, 48, 4); c.fillStyle = P.chip; c.fill();\n  }\n  c.restore();\n\n  for (let i = 0; i < 5; i++) {\n    const [w, v] = opts[i], x = 400 + i * 200;\n    const g = eout(seg(s, 1.7 + i * .08, 2.5 + i * .08));\n    const hot = i === 0 && s >= 3.5;\n    const bump = i === 0 && s >= 3.5 ? pop(s, 3.5, .4) : 0;\n    const bw = 90 * (hot ? lerp(1.14, 1, bump) : 1);\n    const bh = 355 * v * g * (1 + Math.sin(s * 3 + i) * .012);\n    if (bh > 1) clay(c, x, BOT - bh / 2, bw, bh, hot ? P.hero : P.putty, { r: 16 });\n    if (g > 0) {\n      c.save();\n      c.globalAlpha *= g;\n      c.font = FM(24, 500); c.textAlign = 'center'; c.textBaseline = 'alphabetic';\n      c.fillStyle = hot ? P.hero : P.slate;\n      c.fillText(count(s, 1.8 + i * .08, 2.6 + i * .08, 0, Math.round(v * 100)) + '%', x, BOT - bh - 16);\n      c.restore();\n    }\n    if (i === 0 && s >= 4.5) continue;\n    const pr = eout(seg(s, 1.5 + i * .08, 2.05 + i * .08));\n    tile(c, w, x, PY + (1 - pr) * 50, pr > 0 ? 1 : 0, {\n      w: 150, h: 60, r: 30, size: 30, font: FM, a: pr,\n      col: hot ? P.hero : P.putty, txt: hot ? P.ind : P.chip\n    });\n  }\n  burst(c, 400, BOT - 220 - 40, s, 3.5, { col: P.hero, n: 10, r: 70 });\n\n  if (s >= 4.5) {\n    const p = eio(seg(s, 4.5, 5.2));\n    const [mx, my] = qpt(400, PY, SX, CY, 140, p);\n    if (p > .05 && p < .95) streaks(c, mx - 60, my, 1, .5 * Math.sin(p * Math.PI), { len: 140, col: P.hero });\n    tile(c, 'mat', mx, my + (landed ? Math.sin(s * 2.2 + 5) * 2 : 0), 1, {\n      w: lerp(150, 170, p), h: lerp(60, 84, p), r: lerp(30, 22, p), size: lerp(30, 44, p),\n      font: p > .5 ? FD : FM, col: P.hero, txt: P.ind, sq: land(s, 5.2, .18)\n    });\n  }\n  burst(c, SX, CY, s, 5.2, { col: P.hero, n: 12, r: 100 });\n\n  const look = s < 1.5 ? .6 : s < 4.5 ? .9 : 1;\n  const lookY = s < 1.5 ? -1 : s < 4.5 ? .4 : -1;\n  const hop = s >= 5.2 ? Math.sin(seg(s, 5.2, 5.6) * Math.PI) * 22 : 0;\n  const blink = Math.abs(s - 1.1) < .08 || Math.abs(s - 3.9) < .08 ? 1 : 0;\n  heroBot(c, 190, 707 + Math.sin(s * 2.6) * 2 - hop, .78, {\n    look, lookY, blink, sq: land(s, 5.6, .14) + (s > 5.2 && s < 5.25 ? -.06 : 0)\n  });\n\n  c.restore();\n\n  chip(c, 'NEXT TOKEN?', 800, 430, pop(s, 1.5), { size: 30 });\n}",
+          "models-come-in-shapes": "function hexMix(a, b, t) {\n  const A = clayHex(a), B = clayHex(b);\n  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');\n}\n\nfunction crewBox(c, x, y, sc, o = {}) {\n  const { col = P.hero, look = 0, blink = 0, sq = 0, w = 120, h = 108, tilt = 0 } = o;\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y + (h / 2 + 10) * sc);\n  contact(c, 0, 0, w * sc * 1.08);\n  c.scale(sc * (1 + sq), sc * (1 - sq)); c.rotate(tilt);\n  const fc = hexMix(col, '#2A231E', .24);\n  clayBody(c, -w * .24, -6, w * .26, 14, fc, 7);\n  clayBody(c, w * .24, -6, w * .26, 14, fc, 7);\n  clayBody(c, 0, -10 - h / 2, w, h, col, w * .26);\n  const ey = -10 - h * .6, ex = look * 10, ry = Math.max(.8, 9 * (1 - clamp(blink)));\n  c.fillStyle = P.eye;\n  for (const sx of [-1, 1]) {\n    c.beginPath(); c.ellipse(sx * w * .17 + ex, ey, 7, ry, 0, 0, Math.PI * 2); c.fill();\n  }\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const TITLE = 'AI MODELS', SIZE = 168, BASE = 470;\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [2, 800, 460, 1.02], [5, 800, 470, 1.06]]);\n\n  // ── clay letters drop onto the floor one by one ──\n  c.font = FD(SIZE, 800);\n  const total = c.measureText(TITLE).width;\n  const x0 = 800 - total / 2;\n  let k = 0;\n  for (let i = 0; i < TITLE.length; i++) {\n    const ch = TITLE[i];\n    if (ch === ' ') continue;\n    c.font = FD(SIZE, 800);\n    const pre = c.measureText(TITLE.slice(0, i)).width, w = c.measureText(ch).width;\n    const cx = x0 + pre + w / 2;\n    const t0 = 0.15 + k * 0.16, tl = t0 + 0.38;\n    const fall = ein(seg(s, t0, tl));\n    const y = lerp(BASE - 620, BASE, fall);\n    const breathe = s > tl ? Math.sin(s * 1.6 + k * .7) * 2 : 0;\n    const col = i < 2 ? P.hero : P.slate;\n    if (s >= t0) {\n      if (fall < 1) contact(c, cx, BASE, w * (0.4 + 0.6 * fall), 0.3 + 0.7 * fall);\n      clayText(c, ch, cx, y + breathe, SIZE, { col, sq: land(s, tl, .22) });\n    }\n    k++;\n  }\n\n  // ── five small characters march in from the right ──\n  const FLOOR = 720, sc = 0.72;\n  const crew = [\n    { col: P.putty, w: 104, h: 96 },\n    { col: P.slate, w: 116, h: 120 },\n    { col: P.hero, w: 120, h: 108 },\n    { col: P.partner, w: 110, h: 92 },\n    { col: P.putty, w: 124, h: 112 }\n  ];\n  const gap = 150, xs = crew.map((_, i) => 800 + (i - 2) * gap);\n  for (let i = 0; i < 5; i++) {\n    const m = crew[i];\n    const ts = 2.0 + i * 0.1, te = 3.5 + i * 0.04;\n    if (s < ts) continue;\n    const p = eout(seg(s, ts, te));\n    const x = xs[i] + (1 - p) * (1050 + i * 40);\n    const moving = s < te ? 1 - seg(s, te - 0.25, te) : 0;\n    const step = Math.sin(s * 15 + i * 1.7);\n    const bob = -Math.abs(step) * 12 * moving;\n    const tilt = step * 0.07 * moving;\n    const bodyY = FLOOR - (m.h / 2 + 10) * sc;\n    const idle = Math.sin(s * 2.4 + i) * 1.5;\n    const isHero = i === 2;\n    const hop = isHero ? -Math.max(0, Math.sin(seg(s, 3.6, 4.0) * Math.PI)) * 22 : 0;\n    const look = s < te ? -1 : (isHero ? 0 : (i < 2 ? 0.8 : -0.8) * eio(seg(s, te + 0.1, te + 0.4)));\n    const blink = Math.max(0, 1 - Math.abs(s - (4.3 + i * 0.12)) * 12);\n    if (moving > 0.05) streaks(c, x + 70, bodyY, 1, 0.25 * moving, { len: 90, col: P.shadow });\n\n    // the orange one waves\n    if (isHero) {\n      const wa = pop(s, 3.6, .3);\n      if (wa > 0) {\n        const wave = Math.sin((s - 3.6) * 13) * 0.45 * (1 - seg(s, 4.7, 5));\n        c.save();\n        c.translate(x + m.w * 0.42 * sc, bodyY + hop + idle - 14 * sc);\n        c.rotate(0.5 + wave);\n        c.scale(wa, wa);\n        clayBody(c, 0, -26 * sc, 18 * sc, 52 * sc, hexMix(P.hero, '#2A231E', .08), 9 * sc);\n        c.restore();\n      }\n    }\n    crewBox(c, x, bodyY + bob + hop + idle, sc, {\n      col: m.col, w: m.w, h: m.h, look, blink, tilt,\n      sq: land(s, te, .14) + (isHero ? land(s, 4.0, .16) : 0)\n    });\n  }\n\n  burst(c, 800 + 70, FLOOR - 130, s, 3.65, { col: P.hero, n: 8, r: 46 });\n  c.restore();\n}",
+          "look-it-up-then-answer": "// safe hex mixing: only ever outputs '#rrggbb', and passes through anything that isn't hex\nfunction isHex(h) { return typeof h === 'string' && /^#[0-9a-fA-F]{6}$/.test(h); }\nfunction mixHex(a, b, t) {\n  if (!isHex(a)) return isHex(b) ? b : '#DDD7CB';\n  if (!isHex(b)) return a;\n  const A = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16));\n  const B = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16));\n  return '#' + A.map((v, i) => clamp(Math.round(v + (B[i] - v) * t), 0, 255).toString(16).padStart(2, '0')).join('');\n}\n\n// a bevelled matte clay block centred at cx, cy (own version, hex-safe)\nfunction myBody(c, cx, cy, w, h, col, r) {\n  if (w <= 0 || h <= 0) return;\n  const R = Math.max(0, Math.min(r, w / 2, h / 2)), x0 = cx - w / 2, y0 = cy - h / 2;\n  const g = c.createLinearGradient(x0, y0, x0 + w * .6, y0 + h);\n  g.addColorStop(0, mixHex(col, '#FFFFFF', .17)); g.addColorStop(.55, mixHex(col, col, 0)); g.addColorStop(1, mixHex(col, '#2A231E', .17));\n  rr(c, x0, y0, w, h, R); c.fillStyle = g; c.fill();\n  c.save();\n  rr(c, x0, y0, w, h, R); c.clip();\n  const rb = Math.max(6, R * .9);\n  const t = c.createLinearGradient(0, y0, 0, y0 + rb);\n  t.addColorStop(0, 'rgba(255,255,255,.3)'); t.addColorStop(1, 'rgba(255,255,255,0)');\n  c.fillStyle = t; c.fillRect(x0, y0, w, rb);\n  const b = c.createLinearGradient(0, y0 + h - rb, 0, y0 + h);\n  b.addColorStop(0, 'rgba(42,35,30,0)'); b.addColorStop(1, 'rgba(42,35,30,.2)');\n  c.fillStyle = b; c.fillRect(x0, y0 + h - rb, w, rb);\n  const l = c.createLinearGradient(x0, 0, x0 + rb, 0);\n  l.addColorStop(0, 'rgba(255,255,255,.16)'); l.addColorStop(1, 'rgba(255,255,255,0)');\n  c.fillStyle = l; c.fillRect(x0, y0, rb, h);\n  c.restore();\n}\n\n// a clay block centred at x, y, optionally with a floor contact shadow\nfunction myClay(c, x, y, w, h, col, o = {}) {\n  const { r = Math.min(w, h) * .24, sq = 0, a = 1, shadow = true, rot = 0, sc = 1 } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y + h / 2 * sc);\n  if (shadow) contact(c, 0, 0, w * sc * (1 + sq));\n  c.scale(sc * (1 + sq), sc * (1 - sq)); c.rotate(rot); c.translate(0, -h / 2);\n  myBody(c, 0, 0, w, h, col, r);\n  c.restore();\n}\n\n// the orange box mascot (hex-safe copy of the style's)\nfunction myMascot(c, x, y, sc = 1, o = {}) {\n  const { col = P.hero, look = 0, lookY = 0, blink = 0, sq = 0, w = 120, h = 108, tilt = 0 } = o;\n  c.save();\n  c.translate(x, y + (h / 2 + 10) * sc);\n  contact(c, 0, 0, w * sc * 1.08);\n  c.scale(sc * (1 + sq), sc * (1 - sq)); c.rotate(tilt);\n  const fc = mixHex(col, '#2A231E', .24);\n  myBody(c, -w * .24, -6, w * .26, 14, fc, 7);\n  myBody(c, w * .24, -6, w * .26, 14, fc, 7);\n  myBody(c, 0, -10 - h / 2, w, h, col, w * .26);\n  const ey = -10 - h * .6 + lookY * 7, ex = look * 10, ry = Math.max(.8, 9 * (1 - clamp(blink)));\n  for (const sx of [-1, 1]) {\n    c.beginPath(); c.ellipse(sx * w * .17 + ex, ey, 7, ry, 0, 0, Math.PI * 2);\n    c.fillStyle = P.eye; c.fill();\n  }\n  c.restore();\n}\n\n// held or floating clay card (no floor shadow), with inset grooves drawn on by prog\nfunction heldCard(c, x, y, w, h, col, o = {}) {\n  const { rot = 0, sc = 1, lines = 3, a = 1, lineCol = P.inset, prog = 1, glyph } = o;\n  if (sc <= 0 || a <= 0) return;\n  myClay(c, x, y, w, h, col, { rot, sc, shadow: false, a, r: w * .2 });\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y + h / 2 * sc); c.scale(sc, sc); c.rotate(rot); c.translate(0, -h / 2);\n  let top = -h * .5 + h * .2;\n  if (glyph) {\n    c.font = FD(h * .34, 800); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillStyle = P.chip; c.fillText(glyph, 0, -h * .2);\n    top = h * .05;\n  }\n  const gap = Math.min(18, (h * .5 - top) / (lines + .3)), t = Math.max(5, gap * .38);\n  c.lineCap = 'round';\n  for (let i = 0; i < lines; i++) {\n    const pp = clamp(prog * lines - i);\n    if (pp <= 0) continue;\n    const ly = top + i * gap, lx = -w * .32;\n    const lw = w * .64 * (i === lines - 1 && lines > 1 ? .55 : .8 + hash(i, 3) * .2) * pp;\n    c.strokeStyle = lineCol; c.lineWidth = t;\n    c.beginPath(); c.moveTo(lx, ly); c.lineTo(lx + lw, ly); c.stroke();\n    c.strokeStyle = 'rgba(31,29,27,.16)'; c.lineWidth = 1.5;\n    c.beginPath(); c.moveTo(lx, ly - t * .32); c.lineTo(lx + lw, ly - t * .32); c.stroke();\n  }\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const FLOOR = 660, CX = 480, DX = 1185;\n  const drawerBack = mixHex(P.putty, P.shadow, .45);\n  const drawerFront = mixHex(P.putty, '#FFFFFF', .2);\n  const handleOff = mixHex(P.putty, P.slate, .25);\n  const legCol = mixHex(P.putty, P.shadow, .3);\n  const slotCol = mixHex(P.inset, P.shadow, .5);\n  // mascot walk\n  const wp = seg(s, 5.0, 6.3), walking = wp > 0 && wp < 1;\n  const mx = lerp(800, 1005, eio(wp));\n  const stepPh = wp * Math.PI * 5;\n  const hop = walking ? Math.abs(Math.sin(stepPh)) * 16 : 0;\n  const breathe = Math.sin(s * 2.4) * .015;\n  const writing = s > 6.5;\n  const my = 596 - hop + (writing ? Math.abs(Math.sin(s * 16)) * -3 : 0);\n\n  c.save();\n  camera(c, s, [[0, 800, 480, 1], [2, 740, 480, 1.05], [4.5, 800, 480, 1.03], [6.4, 920, 470, 1.08], [8, 930, 465, 1.11]]);\n\n  // ── cabinet ──\n  myClay(c, CX, 510, 210, 300, P.putty, { r: 34 });\n  const dy = [430, 510, 590];\n  const open = i => eout(seg(s, 2 + i * .15, 2.5 + i * .15)) * (1 - eio(seg(s, 4.2 + i * .1, 4.7 + i * .1)));\n  for (let i = 0; i < 3; i++) {\n    rr(c, CX - 84, dy[i] - 30, 168, 60, 14); c.fillStyle = slotCol; c.fill();\n  }\n  for (let i = 0; i < 3; i++) {\n    const o = open(i) * 74, active = o > 4;\n    if (o > 1) myClay(c, CX + 70 + o / 2, dy[i] - 2, o + 20, 46, drawerBack, { shadow: false, r: 8 });\n    myClay(c, CX + o, dy[i] - 25, 160, 52, drawerFront, { shadow: false, r: 14 });\n    myClay(c, CX + o, dy[i] - 6, 46, 12, active ? P.hero : handleOff, { shadow: false, r: 6 });\n  }\n\n  // ── desk ──\n  contact(c, DX, FLOOR, 280, .8);\n  myClay(c, DX - 105, 616, 24, 88, legCol, { shadow: false, r: 10 });\n  myClay(c, DX + 105, 616, 24, 88, legCol, { shadow: false, r: 10 });\n  myClay(c, DX, 560, 280, 28, P.putty, { shadow: false, r: 12 });\n\n  // ── answer card rises ──\n  const ar = eout(seg(s, 6.6, 7.3));\n  if (s > 6.55) {\n    const ay = lerp(520, 420, ar) + Math.sin(s * 2.2) * 3;\n    heldCard(c, DX + 20, ay, 140, 170, P.bg2, { sc: pop(s, 6.55, .4), lines: 3, prog: seg(s, 6.8, 7.6), lineCol: P.inset });\n    const tp = pop(s, 7.25, .35);\n    if (tp > 0) {\n      const tx = DX + 70, ty = ay - 72;\n      bead(c, tx, ty, 26, { col: P.right, sc: tp });\n      c.save();\n      c.translate(tx, ty); c.scale(tp, tp);\n      c.strokeStyle = P.ind; c.lineWidth = 7; c.lineCap = 'round'; c.lineJoin = 'round';\n      c.beginPath(); c.moveTo(-11, 1); c.lineTo(-3, 9); c.lineTo(12, -8); c.stroke();\n      c.restore();\n      burst(c, tx, ty, s, 7.25, { col: P.right, n: 10, r: 70 });\n    }\n  }\n\n  // ── retrieved cards ──\n  const fan = [[730, 445, -.14], [810, 425, 0], [890, 445, .14]];\n  for (let k = 0; k < 3; k++) {\n    const tL = 2.4 + k * .2;\n    if (s < tL) continue;\n    const fp = eout(seg(s, tL, tL + .8));\n    const sx = CX + 74, sy = dy[k] - 30;\n    let [x, y] = qpt(sx, sy, fan[k][0], fan[k][1], 90, fp);\n    let rot = lerp(0, fan[k][2], fp), w = lerp(70, 88, fp), h = lerp(84, 108, fp);\n    y += Math.sin(s * 2.5 + k) * 4 * fp;\n    const st = eio(seg(s, 4.5, 5.0));\n    const hx = mx + 82, hy = my + 4 - k * 8;\n    x = lerp(x, hx, st); y = lerp(y, hy, st); rot = lerp(rot, .05, st);\n    w = lerp(w, 76, st); h = lerp(h, 94, st);\n    const dp = eio(seg(s, 6.2, 6.6));\n    const [px, py] = qpt(x, y, 1088, 500 - k * 8, 40, dp);\n    if (dp > 0) { x = px; y = py; rot = lerp(rot, 0, dp); }\n    heldCard(c, x, y, w, h, P.slate, { rot, sc: clamp(fp * 3) * (1 + .12 * Math.sin(Math.PI * clamp(fp))), lines: 3 });\n  }\n\n  // ── mascot ──\n  let look = 0, lookY = 0;\n  if (s > 2 && s < 2.8) look = -1;\n  else if (s >= 2.8 && s < 4.5) { look = .2; lookY = -.8; }\n  else if (s >= 4.5 && s < 6.4) look = 1;\n  else if (s >= 6.4) { look = .7; lookY = s > 7.2 ? -.4 : .5; }\n  const blink = Math.max(1 - Math.abs(s - 1.2) * 8, 1 - Math.abs(s - 4.0) * 8, 0);\n  const sq = breathe + (walking ? Math.sin(stepPh * 2) * .03 : 0) + land(s, 6.3, .12);\n  const tilt = writing ? Math.sin(s * 16) * .03 : (walking ? Math.sin(stepPh) * .05 : 0);\n  myMascot(c, mx, my, 1, { look, lookY, blink, sq, tilt });\n\n  // question card held in front\n  heldCard(c, mx - 74, my + 14 + Math.sin(s * 2.4) * 2, 64, 82, P.partner, { rot: -.16, lines: 2, glyph: '?' });\n  c.restore();\n\n  // ── type ──\n  chip(c, 'RETRIEVE', 800, 140, pop(s, 2.0), { size: 40, a: fade(s, 6.2, .3) });\n  chip(c, 'GENERATE', 800, 140, pop(s, 6.5), { size: 40 });\n}"
+        },
+        "at": 1791020508444,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 2.7517284
+      }
+    }
+  ]
+}

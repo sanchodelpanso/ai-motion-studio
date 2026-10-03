@@ -1,0 +1,285 @@
+{
+  "id": "black-anodised-oxblood-brass",
+  "name": "Black Anodised · Oxblood Brass",
+  "at": 1791048158952,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1791048158952,
+      "notes": "The same studio product render as Black Anodised — one object floating in a dark seamless void, matte bead-blasted anodised metal, low-key soft box light with thin rim lights, fine grain, white hairline engravings, a boxed HUD label bleeding off the left edge — in a new palette: deep oxblood anodised metal in a near-black wine-dark void, ivory engravings and type, and one brass part with a warm gold glow. Rich and quiet, like a jeweller's safe rather than a server room.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "the-lock-takes-the-key",
+          "title": "The Lock Takes the Key",
+          "perspective": "macro detail",
+          "domain": "How HTTPS & Encryption Actually Work",
+          "brief": "Macro on an oxblood anodised padlock with engraved tick marks around its keyhole. A brass key with a tiny engraved pattern slides in, the shackle closes, and gold light spills from the seam.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "Macro on the padlock's keyhole; the rim light traces its edge."
+            ],
+            [
+              1.5,
+              "The brass key slides in."
+            ],
+            [
+              3,
+              "The shackle clicks shut; gold light spills from the seam."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "HANDSHAKE"
+            ],
+            [
+              3,
+              "TLS SESSION"
+            ]
+          ]
+        },
+        {
+          "id": "salt-then-hash",
+          "title": "Salt, Then Hash",
+          "perspective": "cutaway or cross-section",
+          "domain": "How Passwords Are Actually Stored",
+          "brief": "An oxblood machine whose side lifts away to show a funnel, a mixing chamber and an output slot. An ivory engraved tile reading 'hunter2' and a brass salt grain drop in, the chamber glows gold, and a long ivory hash string slides out onto an oxblood tray.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The machine floats; its side lifts away to show the chamber."
+            ],
+            [
+              1.5,
+              "An ivory 'hunter2' tile drops into the funnel."
+            ],
+            [
+              3,
+              "A brass salt grain falls in after it; the chamber glows gold."
+            ],
+            [
+              5,
+              "A long hash string slides out onto the tray."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "PASSWORD + SALT"
+            ],
+            [
+              5,
+              "$2B$12$..."
+            ]
+          ]
+        },
+        {
+          "id": "one-letter-changes-everything",
+          "title": "One Letter Changes Everything",
+          "perspective": "flat front-on 2D",
+          "domain": "How Hashing Actually Works",
+          "brief": "Front-on, three oxblood document plates in a row, each passing through a narrow engraved slot that prints a short ivory hash beneath it. One letter on the third plate turns brass and its hash scrambles into a completely different string.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Three oxblood plates in a row, each with engraved lines of text."
+            ],
+            [
+              1.5,
+              "Each passes through the slot; a short ivory hash prints below."
+            ],
+            [
+              3.5,
+              "One letter on the third plate turns brass."
+            ],
+            [
+              4.5,
+              "Its hash scrambles into a different string."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "SHA-256"
+            ],
+            [
+              4.5,
+              "ALL DIFFERENT"
+            ]
+          ]
+        },
+        {
+          "id": "thousands-at-the-gate",
+          "title": "Thousands at the Gate",
+          "perspective": "wide establishing shot",
+          "domain": "Every Type of Cyberattack Explained",
+          "brief": "Wide: a lone oxblood server module at the right, and a vast grid of tiny identical oxblood bot modules at the left fading into the void. They blink gold row by row, hundreds of ivory hairlines converge on the server, and its HUD flips to UNDER ATTACK.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Wide: a lone server and a vast grid of tiny oxblood bots, barely lit."
+            ],
+            [
+              1.5,
+              "The bots blink gold, row by row, toward the back."
+            ],
+            [
+              3.5,
+              "Hundreds of ivory hairlines converge on the server."
+            ],
+            [
+              5.5,
+              "The HUD box flips to UNDER ATTACK; the server's brass part flashes."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "STATUS: NORMAL"
+            ],
+            [
+              5.5,
+              "UNDER ATTACK"
+            ]
+          ]
+        },
+        {
+          "id": "the-forged-answer",
+          "title": "The Forged Answer",
+          "perspective": "screen or interface",
+          "domain": "How DNS Actually Works",
+          "brief": "An oxblood display module with an engraved bezel shows a DNS lookup as ivory lines of text. The true answer arrives, then a forged line in brass slips in above it, and an ivory HUD bracket snaps around the forgery.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "An oxblood display module floats; a query line types in ivory."
+            ],
+            [
+              1.5,
+              "The true answer arrives as an ivory line."
+            ],
+            [
+              3,
+              "A forged brass line slips in above it."
+            ],
+            [
+              4.5,
+              "An ivory HUD bracket snaps around the forged line."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "DNS LOOKUP"
+            ],
+            [
+              4.5,
+              "SPOOFED"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "realistic",
+        "medium": "Low-key studio product render: matte oxblood anodised aluminium and oxblood plastic objects floating in a wine-dark void, with ivory hairline engravings, a single brass part and one gold glow, finished with fine grain.",
+        "palette": {
+          "paper": "#160709",
+          "inks": [
+            {
+              "color": "#4A1820",
+              "role": "oxblood anodised aluminium housings, the main body"
+            },
+            {
+              "color": "#7A2E36",
+              "role": "rim-lit edges and chamfer highlights, a warmer red"
+            },
+            {
+              "color": "#F0E4D0",
+              "role": "ivory hairline engravings, HUD boxes and type"
+            },
+            {
+              "color": "#9C7F78",
+              "role": "dusty rose-grey: secondary engravings, faint grid, inactive labels"
+            },
+            {
+              "color": "#C9A257",
+              "role": "brass: the single live part, the key"
+            },
+            {
+              "color": "#FFD27A",
+              "role": "warm gold glow blooming onto the oxblood metal"
+            }
+          ],
+          "limit": 6
+        },
+        "texture": "Fine monochrome noise grain at about 1 px over the whole frame; bead-blast micro-stipple shows on anodised surfaces where the rim light grazes them.",
+        "shading": "Low key: a soft top-left box light skims the top faces and thin cool rim lights trace silhouettes against the dark void; faces fall off quickly into near-black. Matte and physically based, with soft speculars only on chamfers.",
+        "shadows": "Soft, barely visible contact shadows and occlusion within the darks. The only light thrown onto surfaces is the gold bloom from emissive parts. Never a hard shadow.",
+        "line": "No outlines. Edges read through rim light and chamfer highlights. Ivory hairline engravings about 1 px on surfaces: ruled panels, tick marks, glyphs and serials.",
+        "camera": {
+          "projection": "perspective",
+          "lens": 85,
+          "note": "Slightly elevated three-quarter view tilted about 20°, subject centred at about 60% of frame height floating in the wine-dark void. Long lens; slow push-ins and orbits."
+        },
+        "composition": "Sparse: one hero object in a wine-dark void, or a strict grid of identical oxblood modules, with only one brass element per frame. An ivory boxed HUD label bleeds off the upper-left edge; tiny lowercase captions sit in the other corners.",
+        "type": "Two voices. HUD: ivory neo-grotesk caps inside a 2 px ivory rectangle bleeding off the left edge, with ▶▶▶ markers on a second line. Captions: tiny lowercase light grotesk in grey in the top corners. On objects: engraved ivory monoline glyphs and serials.",
+        "signatures": [
+          "Matte oxblood anodised metal floating in a wine-dark void, read through soft rim light and warm red chamfer highlights",
+          "Fine ivory hairline engravings on surfaces: ruled panels, ticks and serials",
+          "Exactly one brass part per frame, with a single warm gold glow blooming on the oxblood",
+          "An ivory boxed caps HUD label bleeding off the left edge with ▶▶▶ markers",
+          "Fine film grain across the dark frame"
+        ],
+        "avoid": [
+          "Pure black or grey metal: the body is always oxblood",
+          "Bright red, pink or orange: the red is deep and wine-dark",
+          "Glossy chrome, mirror gold or wet-look surfaces",
+          "Cool blue, cyan or green light",
+          "Light or grey backgrounds",
+          "Outlines, cel shading or flat vector fills",
+          "More than one brass element"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "the brass part, with its gold glow"
+          },
+          {
+            "label": "inactive",
+            "treatment": "oxblood metal with rose-grey engravings and no glow"
+          },
+          {
+            "label": "highlight",
+            "treatment": "an ivory HUD bracket around the object"
+          },
+          {
+            "label": "error",
+            "treatment": "the gold glow cuts out and the HUD text flips to a blinking 'DENIED'"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "const P = {\n  bg: '#160709',\n  bg2: '#2A0D12',\n  ink: '#F0E4D0',\n  ind: '#160709',\n  muted: '#9C7F78',\n  dim: '#5A3F3E',\n  shadow: '#080203',\n  deep: '#0E0405',\n  accent: '#FFD27A',\n  warn: '#9A3A44',\n  body: '#4A1820',\n  rim: '#7A2E36',\n  engrave: '#F0E4D0',\n  faint: '#9C7F78',\n  brass: '#C9A257',\n  glow: '#FFD27A'\n};\n\nconst LOOK = {\n  shadow: true,\n  r: 6,\n  line: null,\n  font: \"'Archivo Variable', sans-serif\",\n  weight: 600,\n  mono: \"'JetBrains Mono', monospace\"\n};\n\n// tint(hex, a): an rgba string of a palette colour at opacity a\nfunction tint(hex, a) {\n  const n = parseInt(hex.slice(1), 16);\n  return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;\n}\n\nfunction background(c, s) {\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n  const cx = 800 + Math.sin(s * 0.15) * 40, cy = 400 + Math.cos(s * 0.11) * 20;\n  const g = c.createRadialGradient(cx, cy, 40, cx, cy, 950);\n  g.addColorStop(0, tint(P.body, 0.38));\n  g.addColorStop(0.45, tint(P.body, 0.14));\n  g.addColorStop(1, tint(P.bg, 0));\n  c.fillStyle = g;\n  c.fillRect(0, 0, W, H);\n  // soft box spill from top-left\n  const b = c.createRadialGradient(260, -80, 0, 260, -80, 760);\n  b.addColorStop(0, tint(P.rim, 0.16 + Math.sin(s * 0.4) * 0.02));\n  b.addColorStop(1, tint(P.rim, 0));\n  c.fillStyle = b;\n  c.fillRect(0, 0, W, H);\n  vignette(c, 0.6);\n}\n\nfunction overlay(c, s) {\n  grain(c, s, { amount: 0.07, col: P.engrave, size: 1, density: 0.3, boil: 12, mode: 'screen' });\n  grain(c, s, { amount: 0.12, col: P.shadow, size: 1, density: 0.35, boil: 12, mode: 'multiply' });\n}\n\n// glow(c, x, y, r, a = 1): the warm gold bloom thrown onto the oxblood around a brass part\nfunction glow(c, x, y, r, a = 1) {\n  if (a <= 0 || r <= 0) return;\n  c.save();\n  c.globalCompositeOperation = 'lighter';\n  const g = c.createRadialGradient(x, y, 0, x, y, r);\n  g.addColorStop(0, tint(P.glow, 0.5 * a));\n  g.addColorStop(0.35, tint(P.glow, 0.16 * a));\n  g.addColorStop(1, tint(P.glow, 0));\n  c.fillStyle = g;\n  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n\n// metal(c, x, y, w, h, {r = 10, sc = 1, a = 1, rot = 0, panel = true, shade = 1, contact = true}): a matte oxblood anodised slab centred on x, y\nfunction metal(c, x, y, w, h, o = {}) {\n  const { r = 10, sc = 1, a = 1, rot = 0, panel = true, shade = 1, contact = true } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.translate(x, y); c.rotate(rot); c.scale(sc, sc);\n  c.globalAlpha *= a;\n  if (contact) {\n    c.save();\n    c.translate(0, h / 2 + 22); c.scale(1, 0.12);\n    const sg = c.createRadialGradient(0, 0, 0, 0, 0, w * 0.6);\n    sg.addColorStop(0, tint(P.shadow, 0.7)); sg.addColorStop(1, tint(P.shadow, 0));\n    c.fillStyle = sg; c.beginPath(); c.arc(0, 0, w * 0.6, 0, Math.PI * 2); c.fill();\n    c.restore();\n  }\n  const rad = Math.max(0, Math.min(r, w / 2, h / 2));\n  const g = c.createLinearGradient(-w / 2, -h / 2, w * 0.2, h / 2);\n  g.addColorStop(0, shade > 0.5 ? '#5E212A' : P.body);\n  g.addColorStop(0.35, P.body);\n  g.addColorStop(1, '#1E080C');\n  rr(c, -w / 2, -h / 2, w, h, rad); c.fillStyle = g; c.fill();\n  c.save();\n  rr(c, -w / 2, -h / 2, w, h, rad); c.clip();\n  const l = c.createRadialGradient(-w * 0.35, -h * 0.6, 0, -w * 0.35, -h * 0.6, Math.max(w, h) * 0.8);\n  l.addColorStop(0, tint(P.rim, 0.45 * shade)); l.addColorStop(1, tint(P.rim, 0));\n  c.fillStyle = l; c.fillRect(-w / 2, -h / 2, w, h);\n  c.globalAlpha *= 0.35;\n  c.fillStyle = texture('grain', { col: P.rim, size: 1, density: 0.3 });\n  c.fillRect(-w / 2, -h / 2, w, h * 0.4);\n  c.restore();\n  const e = c.createLinearGradient(0, -h / 2, 0, h / 2);\n  e.addColorStop(0, tint(P.rim, 0.95)); e.addColorStop(0.5, tint(P.rim, 0.25)); e.addColorStop(1, tint(P.rim, 0.05));\n  rr(c, -w / 2 + 1, -h / 2 + 1, w - 2, h - 2, Math.max(0, rad - 1));\n  c.strokeStyle = e; c.lineWidth = 2; c.stroke();\n  c.strokeStyle = tint(P.engrave, 0.12); c.lineWidth = 1;\n  c.beginPath(); c.moveTo(-w / 2 + rad, -h / 2 + 2.5); c.lineTo(w / 2 - rad, -h / 2 + 2.5); c.stroke();\n  if (panel && w > 40 && h > 40) {\n    c.strokeStyle = tint(P.engrave, 0.32); c.lineWidth = 1;\n    c.strokeRect(-w / 2 + 14, -h / 2 + 14, w - 28, h - 28);\n  }\n  c.restore();\n}\n\n// hud(c, text, s, t0 = 0, {y = 72, size = 34, sub = '▶▶▶', out = Infinity}): the ivory boxed caps label bleeding off the left edge\nfunction hud(c, text, s, t0 = 0, o = {}) {\n  const { y = 72, size = 34, sub = '▶▶▶', out = Infinity } = o;\n  const p = eout(seg(s, t0, t0 + 0.5)) * (1 - ein(seg(s, out, out + 0.35)));\n  if (p <= 0) return;\n  c.save();\n  c.font = FD(size, 600);\n  const tw = c.measureText(text).width;\n  const bw = (tw + 120) * p, bh = size * 1.55;\n  c.strokeStyle = P.engrave; c.lineWidth = 2;\n  c.strokeRect(-10, y - bh / 2, bw + 10, bh);\n  c.beginPath(); c.rect(0, y - bh / 2, bw, bh); c.clip();\n  c.fillStyle = P.engrave; c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText(text, 90, y + 1);\n  c.restore();\n  c.save();\n  c.globalAlpha *= p;\n  c.font = FM(16, 500); c.textBaseline = 'top'; c.textAlign = 'left';\n  for (let i = 0; i < sub.length; i++) {\n    const on = Math.sin(s * 5 - i * 0.9) > -0.3;\n    c.fillStyle = on ? P.engrave : P.faint;\n    c.fillText(sub[i], 90 + i * 18, y + bh / 2 + 12);\n  }\n  c.restore();\n}\n\n// caption(c, text, corner = 'tr', a = 1): a tiny lowercase grey caption in a top corner ('tr') or bottom corner ('bl', 'br')\nfunction caption(c, text, corner = 'tr', a = 1) {\n  c.save();\n  c.globalAlpha *= a;\n  c.font = FD(18, 300); c.fillStyle = P.faint;\n  c.textBaseline = corner[0] === 't' ? 'top' : 'bottom';\n  c.textAlign = corner[1] === 'r' ? 'right' : 'left';\n  c.fillText(String(text).toLowerCase(), corner[1] === 'r' ? 1520 : 80, corner[0] === 't' ? 58 : 842);\n  c.restore();\n}\n\n// engrave(c, text, x, y, size = 18, {col = P.engrave, align = 'center', a = .85}): an engraved monoline serial or glyph\nfunction engrave(c, text, x, y, size = 18, o = {}) {\n  const { col = P.engrave, align = 'center', a = 0.85 } = o;\n  c.save();\n  c.globalAlpha *= a;\n  c.font = FM(size, 400); c.fillStyle = col;\n  c.textAlign = align; c.textBaseline = 'middle';\n  c.fillText(text, x, y);\n  c.restore();\n}\n\n// hexStr(seed, n = 16): a stable hex string for a hash readout\nfunction hexStr(seed, n = 16) {\n  const k = '0123456789abcdef';\n  let t = '';\n  for (let i = 0; i < n; i++) t += k[Math.floor(hash(seed, i) * 16)];\n  return t;\n}\n\n// padlock(c, x, y, sc = 1, {shut = 1, glow: g = 0}): oxblood padlock (body 300×240 centred on x, y + 60·sc; keyhole at x, y + 50·sc) with ticks round the keyhole\nfunction padlock(c, x, y, sc = 1, o = {}) {\n  const { shut = 1, glow: gl = 0 } = o;\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  const lift = (1 - shut) * 70;\n  const sg = c.createLinearGradient(-110, 0, 110, 0);\n  sg.addColorStop(0, P.rim); sg.addColorStop(0.3, P.body); sg.addColorStop(1, '#22090D');\n  c.strokeStyle = sg; c.lineWidth = 34; c.lineCap = 'butt';\n  c.beginPath();\n  c.moveTo(-85, -40 - lift); c.lineTo(-85, -120 - lift);\n  c.arc(0, -120 - lift, 85, Math.PI, 0);\n  c.lineTo(85, -40 - lift + (1 - shut) * 30);\n  c.stroke();\n  c.strokeStyle = tint(P.rim, 0.8); c.lineWidth = 2;\n  c.beginPath(); c.arc(0, -120 - lift, 101, Math.PI * 1.05, Math.PI * 1.55); c.stroke();\n  metal(c, 0, 60, 300, 240, { r: 22 });\n  c.fillStyle = '#0A0304';\n  c.beginPath(); c.arc(0, 38, 16, 0, Math.PI * 2); c.fill();\n  c.beginPath(); c.moveTo(-8, 44); c.lineTo(8, 44); c.lineTo(11, 84); c.lineTo(-11, 84); c.closePath(); c.fill();\n  c.strokeStyle = tint(P.rim, 0.7); c.lineWidth = 1.5;\n  c.beginPath(); c.arc(0, 38, 18, Math.PI * 1.1, Math.PI * 1.7); c.stroke();\n  for (let i = 0; i < 36; i++) {\n    const an = (i / 36) * Math.PI * 2, r0 = 60, r1 = i % 3 === 0 ? 74 : 68;\n    c.strokeStyle = i % 3 === 0 ? tint(P.engrave, 0.8) : tint(P.faint, 0.7);\n    c.lineWidth = 1;\n    c.beginPath();\n    c.moveTo(Math.cos(an) * r0, 50 + Math.sin(an) * r0);\n    c.lineTo(Math.cos(an) * r1, 50 + Math.sin(an) * r1);\n    c.stroke();\n  }\n  engrave(c, 'OX-0417', 0, 156, 14, { col: P.faint });\n  if (gl > 0) {\n    c.strokeStyle = tint(P.glow, 0.9 * gl); c.lineWidth = 2;\n    c.beginPath(); c.moveTo(-136, -58); c.lineTo(136, -58); c.stroke();\n    glow(c, 0, -58, 260, gl);\n  }\n  c.restore();\n}\n\n// brassKey(c, x, y, sc = 1, {rot = 0, a = 1}): the brass key, 280 long, pointing right, centred on x, y (tip at x + 140·sc)\nfunction brassKey(c, x, y, sc = 1, o = {}) {\n  const { rot = 0, a = 1 } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.translate(x, y); c.rotate(rot); c.scale(sc, sc);\n  c.globalAlpha *= a;\n  const g = c.createLinearGradient(0, -40, 0, 40);\n  g.addColorStop(0, tint(P.glow, 1)); g.addColorStop(0.35, P.brass); g.addColorStop(1, '#6E5528');\n  c.fillStyle = g;\n  c.beginPath(); c.arc(-100, 0, 40, 0, Math.PI * 2); c.arc(-100, 0, 15, 0, Math.PI * 2, true); c.fill('evenodd');\n  rr(c, -64, -9, 204, 18, 3); c.fill();\n  c.beginPath();\n  c.moveTo(70, 9); c.lineTo(70, 30); c.lineTo(86, 30); c.lineTo(86, 20); c.lineTo(100, 20);\n  c.lineTo(100, 34); c.lineTo(118, 34); c.lineTo(118, 22); c.lineTo(140, 9); c.closePath(); c.fill();\n  c.strokeStyle = tint(P.bg, 0.5); c.lineWidth = 1;\n  for (let i = 0; i < 10; i++) {\n    const an = (i / 10) * Math.PI * 2;\n    c.beginPath();\n    c.moveTo(-100 + Math.cos(an) * 22, Math.sin(an) * 22);\n    c.lineTo(-100 + Math.cos(an) * 33, Math.sin(an) * 33);\n    c.stroke();\n  }\n  c.beginPath(); c.moveTo(-50, 0); c.lineTo(130, 0); c.stroke();\n  c.restore();\n}\n\n// docPlate(c, x, y, {w = 240, h = 300, title = 'DOC', lines = 5, hl = -1, sc = 1, a = 1}): an oxblood document plate; the title letter at index hl turns brass\nfunction docPlate(c, x, y, o = {}) {\n  const { w = 240, h = 300, title = 'DOC', lines = 5, hl = -1, sc = 1, a = 1 } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  c.globalAlpha *= a;\n  metal(c, 0, 0, w, h, { r: 8 });\n  c.font = FM(34, 500); c.textBaseline = 'middle'; c.textAlign = 'left';\n  const tw = c.measureText(title).width;\n  let tx = -tw / 2;\n  for (let i = 0; i < title.length; i++) {\n    const ch = title[i], cw = c.measureText(ch).width;\n    if (i === hl) { glow(c, tx + cw / 2, -h / 2 + 62, 90, 0.8); c.fillStyle = P.brass; }\n    else c.fillStyle = P.engrave;\n    c.fillText(ch, tx, -h / 2 + 62);\n    tx += cw;\n  }\n  c.strokeStyle = tint(P.faint, 0.6); c.lineWidth = 1;\n  for (let i = 0; i < lines; i++) {\n    const ly = -h / 2 + 110 + i * 30, lw = (w - 70) * (0.55 + hash(i, title.length) * 0.45);\n    c.beginPath(); c.moveTo(-w / 2 + 35, ly); c.lineTo(-w / 2 + 35 + lw, ly); c.stroke();\n  }\n  c.restore();\n}\n\n// module(c, x, y, sc = 1, {w = 220, h = 90, lit = 0, label = ''}): an oxblood server module with vents and an engraved label; lit 0–1 is its brass status light\nfunction module(c, x, y, sc = 1, o = {}) {\n  const { w = 220, h = 90, lit = 0, label = '' } = o;\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  metal(c, 0, 0, w, h, { r: 8, panel: false });\n  c.strokeStyle = tint(P.engrave, 0.4); c.lineWidth = 1;\n  for (let i = 0; i < 10; i++) {\n    const vx = -w / 2 + 24 + i * 9;\n    c.beginPath(); c.moveTo(vx, -h / 4); c.lineTo(vx, h / 4); c.stroke();\n  }\n  if (label) engrave(c, label, w / 2 - 22, 0, 13, { align: 'right' });\n  const lx = w / 2 - 22, ly = -h / 2 + 16;\n  c.fillStyle = lit > 0 ? P.brass : P.dim;\n  c.beginPath(); c.arc(lx, ly, 4, 0, Math.PI * 2); c.fill();\n  if (lit > 0) glow(c, lx, ly, 40 + lit * 50, lit);\n  c.restore();\n}\n\n// bot(c, x, y, size = 14, lit = 0, a = 1): a tiny cheap oxblood bot module for big grids; lit 0–1 flashes it gold\nfunction bot(c, x, y, size = 14, lit = 0, a = 1) {\n  if (a <= 0) return;\n  c.globalAlpha = a;\n  c.fillStyle = P.body; c.fillRect(x - size / 2, y - size / 2, size, size);\n  c.fillStyle = P.rim; c.fillRect(x - size / 2, y - size / 2, size, Math.max(1, size * 0.14));\n  if (lit > 0) {\n    c.fillStyle = tint(P.glow, 0.85 * lit);\n    c.fillRect(x - size * 0.2, y - size * 0.1, size * 0.4, size * 0.4);\n  }\n  c.globalAlpha = 1;\n}\n\n// display(c, x, y, w, h, lines, {hl = -1, sc = 1, size = 26, shown = lines.length}): a bezelled oxblood display of ivory text lines (line hl in brass); returns each line's [x, y, width] on the canvas\nfunction display(c, x, y, w, h, lines, o = {}) {\n  const { hl = -1, sc = 1, size = 26, shown = lines.length } = o;\n  const out = [];\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  metal(c, 0, 0, w + 60, h + 60, { r: 18, panel: false });\n  const g = c.createLinearGradient(0, -h / 2, 0, h / 2);\n  g.addColorStop(0, '#120507'); g.addColorStop(1, '#0A0304');\n  rr(c, -w / 2, -h / 2, w, h, 6); c.fillStyle = g; c.fill();\n  c.strokeStyle = tint(P.rim, 0.5); c.lineWidth = 1; c.stroke();\n  c.strokeStyle = tint(P.faint, 0.6);\n  for (let i = 0; i <= 20; i++) {\n    const tx = -w / 2 + (w * i) / 20, len = i % 5 === 0 ? 10 : 5;\n    c.beginPath(); c.moveTo(tx, h / 2 + 12); c.lineTo(tx, h / 2 + 12 + len); c.stroke();\n  }\n  c.font = FM(size, 400); c.textBaseline = 'middle'; c.textAlign = 'left';\n  const lh = size * 1.7;\n  for (let i = 0; i < Math.min(shown, lines.length); i++) {\n    const lx = -w / 2 + 34, ly = -h / 2 + 40 + i * lh, tw = c.measureText(lines[i]).width;\n    if (i === hl) { glow(c, lx + tw / 2, ly, tw * 0.7, 0.55); c.fillStyle = P.brass; }\n    else c.fillStyle = P.engrave;\n    c.fillText(lines[i], lx, ly);\n    out.push([x + lx * sc, y + ly * sc, tw * sc]);\n  }\n  c.restore();\n  return out;\n}\n\n// bracket(c, x, y, w, h, p, col = P.engrave): an ivory HUD bracket of four corners snapping in around a box centred on x, y as p goes 0→1\nfunction bracket(c, x, y, w, h, p, col = P.engrave) {\n  if (p <= 0) return;\n  const k = bout(clamp(p)), off = (1 - k) * 60, arm = 26;\n  c.save();\n  c.globalAlpha *= clamp(p * 3);\n  c.strokeStyle = col; c.lineWidth = 2;\n  for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {\n    const cx = x + sx * (w / 2 + off), cy = y + sy * (h / 2 + off);\n    c.beginPath();\n    c.moveTo(cx - sx * arm, cy); c.lineTo(cx, cy); c.lineTo(cx, cy - sy * arm);\n    c.stroke();\n  }\n  c.restore();\n}\n\n// machine(c, x, y, sc = 1, {open = 0, heat = 0}): the 420×420 oxblood hash machine; side panel lifts away as open 0→1; funnel mouth at (x, y − 150·sc), chamber at (x, y), output slot at (x + 210·sc, y + 140·sc); heat 0–1 glows the chamber\nfunction machine(c, x, y, sc = 1, o = {}) {\n  const { open = 0, heat = 0 } = o;\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  metal(c, 0, 0, 420, 420, { r: 18, panel: false });\n  rr(c, -180, -180, 360, 360, 10); c.fillStyle = '#0E0405'; c.fill();\n  c.strokeStyle = tint(P.engrave, 0.7); c.lineWidth = 1.5;\n  c.beginPath(); c.moveTo(-110, -170); c.lineTo(110, -170); c.lineTo(22, -70); c.lineTo(-22, -70); c.closePath(); c.stroke();\n  c.beginPath(); c.moveTo(-22, -70); c.lineTo(-22, -50); c.moveTo(22, -70); c.lineTo(22, -50); c.stroke();\n  const cg = c.createRadialGradient(-20, -20, 4, 0, 0, 70);\n  cg.addColorStop(0, P.rim); cg.addColorStop(1, P.body);\n  c.fillStyle = cg; c.beginPath(); c.arc(0, 10, 62, 0, Math.PI * 2); c.fill();\n  c.strokeStyle = tint(P.engrave, 0.7); c.stroke();\n  for (let i = 0; i < 24; i++) {\n    const an = (i / 24) * Math.PI * 2;\n    c.strokeStyle = tint(P.faint, 0.7); c.lineWidth = 1;\n    c.beginPath(); c.moveTo(Math.cos(an) * 68, 10 + Math.sin(an) * 68); c.lineTo(Math.cos(an) * 76, 10 + Math.sin(an) * 76); c.stroke();\n  }\n  if (heat > 0) {\n    c.fillStyle = tint(P.glow, 0.35 * heat);\n    c.beginPath(); c.arc(0, 10, 60, 0, Math.PI * 2); c.fill();\n    glow(c, 0, 10, 240, heat);\n  }\n  c.strokeStyle = tint(P.engrave, 0.7); c.lineWidth = 1.5;\n  c.beginPath(); c.moveTo(0, 72); c.lineTo(0, 140); c.lineTo(180, 140); c.stroke();\n  c.fillStyle = '#060102'; c.fillRect(180, 128, 34, 24);\n  engrave(c, 'H-256', -150, 160, 13, { col: P.faint, align: 'left' });\n  if (open < 1) {\n    metal(c, 0, -open * 520, 380, 380, { r: 12, a: 1 - ein(clamp(open)) * 0.9, contact: false });\n    engrave(c, 'SALT · HASH', 0, -open * 520, 16, { a: 0.8 * (1 - open) });\n  }\n  c.restore();\n}",
+        "scenes": {
+          "the-lock-takes-the-key": "function draw(c, s, d) {\n  const bob = Math.sin(s * 1.2) * 3;\n  const px = 800, py = 380 + bob, ps = 1.3;\n  const khx = px, khy = py + 38 * ps;\n  const shut = s < 2.85 ? 0 : bout(seg(s, 2.85, 3.05));\n  const gl = seg(s, 3.0, 3.35) * (0.85 + Math.sin(s * 3) * 0.15);\n  const sq = land(s, 3.05, 0.15);\n\n  c.save();\n  camera(c, s, [[0, 800, 429, 2.0], [1.4, 800, 429, 1.85], [2.7, 770, 420, 1.06], [5, 775, 410, 1.0]]);\n  c.translate(0, shake(s, 3.05, 7, 0.3));\n\n  // padlock\n  padlock(c, px, py, ps * (1 + sq * 0.03), { shut, glow: gl });\n\n  // rim light tracing the keyhole edge\n  const rp = eio(seg(s, 0.1, 1.4));\n  ring(c, khx, khy, 26 * ps * 0.85, rp, { col: P.rim, lw: 2, from: Math.PI * 0.9 });\n  if (rp > 0 && rp < 1) {\n    const an = Math.PI * 0.9 + rp * Math.PI * 2;\n    glow(c, khx + Math.cos(an) * 22 * ps * 0.85, khy + Math.sin(an) * 22 * ps * 0.85, 30, 0.35);\n  }\n\n  // brass key sliding in, its tip vanishing into the keyhole\n  const kin_ = eout(seg(s, 1.5, 2.6));\n  if (s >= 1.5) {\n    const endX = khx - 140 * ps + 70;\n    const kx = lerp(endX - 900, endX, kin_);\n    const ky = khy + 2;\n    glow(c, kx - 60, ky, 220, 0.55 * clamp(kin_ * 2));\n    streaks(c, kx - 180, ky, 1, (1 - kin_) * 0.6, { len: 220, col: P.faint });\n    c.save();\n    c.beginPath(); c.rect(-2000, -2000, khx + 2000 + 2, 5000); c.clip();\n    brassKey(c, kx, ky, ps, { rot: 0 });\n    c.restore();\n  }\n\n  // the click: gold spill from the shackle seam\n  burst(c, px, py - 58 * ps, s, 3.05, { col: P.glow, n: 14, r: 210 });\n\n  // engraved readout under the lock\n  const ra = clamp(seg(s, 3.4, 3.8));\n  if (ra > 0) engrave(c, 'SESSION ' + hexStr(17, 8).toUpperCase(), px, py + 230 * ps, 15, { col: P.faint, a: 0.8 * ra });\n  c.restore();\n\n  if (s > 3.0) flash(c, 0.25 * (1 - seg(s, 3.05, 3.4)), P.glow);\n\n  hud(c, 'HANDSHAKE', s, 0.5, { out: 2.75 });\n  hud(c, 'TLS SESSION', s, 3.0);\n  caption(c, 'how https & encryption actually work', 'tr', clamp(seg(s, 0.2, 0.8)));\n  caption(c, 'macro · lock ox-0417', 'br', 0.7 * clamp(seg(s, 0.4, 1)));\n}",
+          "one-letter-changes-everything": "function draw(c, s, d) {\n  const X = [400, 800, 1200], PY = 300, BAR = 525;\n  const t0s = [1.5, 1.85, 2.2];\n  const changed = s >= 3.5;\n  const titles = ['hunter2', 'hunter3', changed ? 'Hunter2' : 'hunter2'];\n  const hashA = hexStr(11, 12), hashB = hexStr(23, 12), hashC = hexStr(47, 12);\n  const hashes = [hashA, hashB, hashA];\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [3.3, 800, 450, 1], [4.3, 860, 460, 1.05], [6, 850, 458, 1.06]]);\n\n  // plates\n  for (let i = 0; i < 3; i++) {\n    const t = t0s[i];\n    let dip = eio(seg(s, t, t + 0.35)) * (1 - eio(seg(s, t + 0.4, t + 0.75)));\n    if (i === 2) dip = Math.max(dip, eio(seg(s, 4.0, 4.3)) * (1 - eio(seg(s, 4.5, 4.85))));\n    const enter = pop(s, 0.1 + i * 0.12, 0.45);\n    const bob = Math.sin(s * 1.6 + i * 1.3) * 4;\n    const y = PY + dip * 110 + bob;\n    docPlate(c, X[i], y, { w: 240, h: 270, title: titles[i], lines: 4, hl: i === 2 && changed ? 0 : -1, sc: enter });\n    engrave(c, 'PL-0' + (i + 1), X[i] + 84, y + 118, 11, { col: P.faint, a: 0.7 * enter });\n  }\n  if (changed) {\n    // a brief ring pulse at the changed letter\n    const k = seg(s, 3.5, 4.1);\n    if (k < 1) {\n      c.save(); c.globalAlpha *= 1 - k;\n      c.strokeStyle = P.engrave; c.lineWidth = 1.5;\n      c.beginPath(); c.arc(X[2] - 62, PY - 73, 18 + k * 50, 0, Math.PI * 2); c.stroke();\n      c.restore();\n    }\n  }\n\n  // the slot rail, drawn over the plates so they sink into it\n  const ra = eout(seg(s, 0.3, 0.9));\n  metal(c, 800, BAR + (1 - ra) * 40, 1300, 80, { r: 10, panel: false, a: ra });\n  c.save(); c.globalAlpha *= ra;\n  for (let i = 0; i < 3; i++) {\n    c.fillStyle = '#060102';\n    c.fillRect(X[i] - 135, BAR - 30, 270, 10);\n    c.strokeStyle = tint(P.rim, 0.7); c.lineWidth = 1;\n    c.beginPath(); c.moveTo(X[i] - 135, BAR - 19); c.lineTo(X[i] + 135, BAR - 19); c.stroke();\n  }\n  c.strokeStyle = tint(P.engrave, 0.35); c.lineWidth = 1;\n  for (let k = 0; k <= 60; k++) {\n    const tx = 170 + k * 21, len = k % 5 === 0 ? 12 : 6;\n    c.beginPath(); c.moveTo(tx, BAR + 10); c.lineTo(tx, BAR + 10 + len); c.stroke();\n  }\n  engrave(c, 'H-256 · DIGEST RAIL', 180, BAR - 2, 12, { col: P.faint, align: 'left' });\n  c.restore();\n\n  // hashes print below\n  for (let i = 0; i < 3; i++) {\n    const t = t0s[i] + 0.35;\n    const n = Math.floor(clamp((s - t) / 0.45) * 12);\n    if (n <= 0) continue;\n    let str = hashes[i];\n    if (i === 2 && s >= 4.5) {\n      str = s < 5.05 ? hexStr(100 + Math.floor(s * 24), 12) : hashC;\n    }\n    const hy = 640 + (1 - eout(seg(s, t, t + 0.3))) * -20;\n    c.strokeStyle = tint(P.faint, 0.5); c.lineWidth = 1;\n    c.beginPath(); c.moveTo(X[i] - 120, hy + 26); c.lineTo(X[i] + 120, hy + 26); c.stroke();\n    engrave(c, str.slice(0, n), X[i], hy, 24, { a: 0.95 });\n    engrave(c, '0' + (i + 1), X[i], hy + 46, 12, { col: P.faint, a: 0.8 });\n    if (i === 2 && s >= 4.5) {\n      bracket(c, X[i], hy, 230, 44, seg(s, 5.05, 5.4));\n    }\n  }\n  // early on: matching hashes 1 and 3 get a faint link\n  const same = seg(s, 2.9, 3.2) * (1 - seg(s, 4.5, 4.7));\n  if (same > 0) {\n    c.save(); c.globalAlpha *= same * 0.7;\n    c.setLineDash([4, 6]); c.strokeStyle = P.faint; c.lineWidth = 1;\n    c.beginPath(); c.moveTo(X[0], 712); c.lineTo(X[0], 740); c.lineTo(X[2], 740); c.lineTo(X[2], 712); c.stroke();\n    c.restore();\n    engrave(c, 'match', 800, 758, 13, { col: P.faint, a: same });\n  }\n  c.restore();\n\n  caption(c, 'one letter changes everything', 'tr');\n  hud(c, 'SHA-256', s, 1.5, { out: 4.15 });\n  hud(c, 'ALL DIFFERENT', s, 4.5);\n}",
+          "salt-then-hash": "function draw(c, s, d) {\n  const bob = Math.sin(s * 1.3) * 6;\n  const mx = 800, my = 450 + bob;\n  const open = eio(seg(s, 0.2, 1.4));\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [3.6, 800, 430, 1.08], [5.0, 940, 460, 1], [d, 960, 460, 1.02]]);\n\n  // tray beside the output slot\n  metal(c, 1265, my + 196, 470, 34, { r: 6, panel: false });\n  c.save();\n  c.strokeStyle = tint(P.faint, 0.6); c.lineWidth = 1;\n  for (let i = 0; i <= 24; i++) {\n    const tx = 1045 + i * 18.5, len = i % 4 === 0 ? 9 : 4;\n    c.beginPath(); c.moveTo(tx, my + 220); c.lineTo(tx, my + 220 + len); c.stroke();\n  }\n  c.restore();\n  engrave(c, 'OUT · TRAY 02', 1490, my + 240, 12, { col: P.faint, align: 'right' });\n\n  // machine with side lifting away\n  const heat = eout(seg(s, 3.5, 4.2)) * (0.85 + Math.sin(s * 4) * 0.15);\n  machine(c, mx, my, 1, { open, heat });\n\n  // hunter2 tile drops into funnel\n  if (s >= 1.5 && s < 3.0) {\n    const fall = ein(seg(s, 1.5, 2.1));\n    const slide = eio(seg(s, 2.3, 2.9));\n    const ty = lerp(lerp(-80, my - 140, fall), my - 75, slide);\n    const sc = lerp(1, 0.28, slide);\n    box(c, mx, ty, 180, 62, { fill: P.ink, label: 'hunter2', txt: P.ind, font: FM, fs: 28, sc, sq: land(s, 2.1), a: 1 - seg(s, 2.75, 2.95) });\n    if (fall < 1) streaks(c, mx, ty - 40, 0, 0, {});\n  }\n\n  // the brass salt grain: hangs, then falls in, then sits as the live core\n  const gp = pop(s, 0.3);\n  let gx = mx, gy, gr = 13;\n  const drop = ein(seg(s, 3.0, 3.5));\n  if (s < 3.0) gy = my - 270 + Math.sin(s * 2.4) * 5;\n  else gy = lerp(my - 270, my + 10, drop);\n  if (s >= 3.5) gr = 13 + Math.sin(s * 5) * 1.5 + 4 * pop(s, 3.5);\n  if (gp > 0) {\n    glow(c, gx, gy, 90 + heat * 60, s < 3.5 ? 0.7 : 0.4);\n    c.save();\n    const g = c.createRadialGradient(gx - 4, gy - 5, 1, gx, gy, gr * gp);\n    g.addColorStop(0, P.glow); g.addColorStop(0.5, P.brass); g.addColorStop(1, '#6E5528');\n    c.fillStyle = g;\n    c.beginPath();\n    for (let i = 0; i < 6; i++) {\n      const an = i / 6 * Math.PI * 2 + 0.3, rr0 = gr * gp * (0.85 + hash(i, 3) * 0.3);\n      i ? c.lineTo(gx + Math.cos(an) * rr0, gy + Math.sin(an) * rr0) : c.moveTo(gx + Math.cos(an) * rr0, gy + Math.sin(an) * rr0);\n    }\n    c.closePath(); c.fill();\n    c.restore();\n    if (s < 3.0) engrave(c, 'SALT · 16B', gx + 30, gy, 13, { col: P.faint, align: 'left', a: 0.8 * gp });\n  }\n  burst(c, mx, my + 10, s, 3.5, { col: P.glow, n: 12, r: 110 });\n\n  // hash string slides out onto the tray\n  const hs = '$2b$12$' + hexStr(7, 22);\n  if (s >= 5.0) {\n    const p = eout(seg(s, 5.0, 6.0));\n    c.save();\n    c.font = FM(26, 400);\n    const tw = c.measureText(hs).width;\n    c.beginPath(); c.rect(mx + 214, my + 150, 480, 60); c.clip();\n    const lx = lerp(mx + 214 - tw, mx + 236, p);\n    engrave(c, hs, lx, my + 166, 26, { align: 'left', a: 0.95 });\n    c.restore();\n    bracket(c, mx + 236 + tw / 2, my + 166, tw + 20, 40, seg(s, 6.0, 6.4));\n  }\n  c.restore();\n\n  // HUD and captions\n  hud(c, 'PASSWORD + SALT', s, 1.5, { out: 4.7 });\n  hud(c, '$2B$12$...', s, 5.0);\n  caption(c, 'cutaway · salt, then hash', 'tr');\n  caption(c, 'chamber h-256 · ' + (s < 3.5 ? 'idle' : 'mixing'), 'br', 0.8);\n}",
+          "the-forged-answer": "function draw(c, s, d) {\n  const bob = Math.sin(s * 1.1) * 4;\n  const cx = 800, cy = 470 + bob;\n  const sw = 900, sh = 340;\n  const top = cy - sh / 2, lx = cx - sw / 2 + 44;\n  const r0 = top + 62, r1 = top + 150, r2 = top + 238;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 0.96], [4.3, 800, 450, 1.0], [5.1, 800, 440, 1.1], [6, 800, 438, 1.12]]);\n\n  // housing\n  const inP = eout(seg(s, 0, 0.6));\n  metal(c, cx, cy + (1 - inP) * 40, sw + 70, sh + 70, { r: 18, panel: false, a: inP });\n  // screen\n  c.save();\n  c.globalAlpha *= inP;\n  const g = c.createLinearGradient(0, top, 0, top + sh);\n  g.addColorStop(0, '#120507'); g.addColorStop(1, '#0A0304');\n  rr(c, cx - sw / 2, top, sw, sh, 6); c.fillStyle = g; c.fill();\n  c.strokeStyle = tint(P.rim, 0.5); c.lineWidth = 1; c.stroke();\n  // faint grid\n  c.strokeStyle = tint(P.faint, 0.1);\n  for (let i = 1; i < 18; i++) {\n    const x = cx - sw / 2 + (sw * i) / 18;\n    c.beginPath(); c.moveTo(x, top + 6); c.lineTo(x, top + sh - 6); c.stroke();\n  }\n  for (let i = 1; i < 4; i++) {\n    const y = top + i * 88 + 18;\n    c.beginPath(); c.moveTo(cx - sw / 2 + 6, y); c.lineTo(cx + sw / 2 - 6, y); c.stroke();\n  }\n  // ticks under screen\n  c.strokeStyle = tint(P.faint, 0.6);\n  for (let i = 0; i <= 30; i++) {\n    const tx = cx - sw / 2 + (sw * i) / 30, len = i % 5 === 0 ? 10 : 5;\n    c.beginPath(); c.moveTo(tx, top + sh + 12); c.lineTo(tx, top + sh + 12 + len); c.stroke();\n  }\n  engrave(c, 'RSLV-53 · OX', cx + sw / 2, top - 18, 13, { col: P.faint, align: 'right' });\n  engrave(c, 'PORT 53/UDP', cx - sw / 2, top - 18, 13, { col: P.faint, align: 'left' });\n  c.restore();\n\n  c.font = FM(34, 400); c.textBaseline = 'middle'; c.textAlign = 'left';\n\n  // query typing\n  const q = '> dig example.com A';\n  const n = clamp(Math.floor((s - 0.3) * 24), 0, q.length);\n  c.fillStyle = P.engrave;\n  c.fillText(q.slice(0, n), lx, r0);\n  if (n < q.length || (s < 1.5 && Math.floor(s * 3) % 2 === 0)) {\n    const w = c.measureText(q.slice(0, n)).width;\n    if (s > 0.3) c.fillRect(lx + w + 4, r0 - 16, 16, 32);\n  }\n\n  // true answer\n  const tA = eout(seg(s, 1.5, 1.9));\n  if (tA > 0) {\n    const ty = lerp(r1, r2, eio(seg(s, 3.0, 3.5)));\n    const dimK = seg(s, 3.2, 3.8);\n    c.save();\n    c.globalAlpha *= tA * (1 - dimK * 0.45);\n    c.fillStyle = dimK > 0.5 ? P.faint : P.engrave;\n    c.fillText('example.com  A  93.184.216.34', lx + (1 - tA) * 60, ty);\n    c.restore();\n  }\n\n  // forged line slips in above\n  const fA = eout(seg(s, 3.0, 3.5));\n  const ftxt = 'example.com  A  6.6.6.6';\n  const fw = c.measureText(ftxt).width;\n  if (fA > 0) {\n    const fx = lx - (1 - fA) * 140;\n    const pulse = 0.5 + Math.sin(s * 3) * 0.08;\n    glow(c, fx + fw / 2, r1, fw * 0.75, fA * pulse);\n    c.save();\n    c.globalAlpha *= fA;\n    c.fillStyle = P.brass;\n    c.fillText(ftxt, fx, r1);\n    c.restore();\n    if (fA < 1) streaks(c, fx - 20, r1, 1, (1 - fA) * 0.5, { len: 160, col: P.faint });\n  }\n\n  // HUD bracket snaps round the forged line\n  const bp = seg(s, 4.5, 4.9);\n  const br = 1 + Math.sin(s * 4) * 0.004 * (s > 5 ? 1 : 0);\n  bracket(c, lx + fw / 2, r1, (fw + 50) * br, 64 * br, bp);\n  if (s > 4.6) engrave(c, 'MISMATCH · TTL 86400', lx + fw + 40, r1 - 50, 13, { col: P.engrave, align: 'right', a: 0.85 * seg(s, 4.6, 5.0) });\n\n  c.restore();\n\n  caption(c, 'how dns actually works', 'tr');\n  hud(c, 'DNS LOOKUP', s, 0.5, { out: 4.1 });\n  hud(c, 'SPOOFED', s, 4.5);\n}",
+          "thousands-at-the-gate": "function draw(c, s, d) {\n  const SX = 800, SY = 430, PX = 800, PY = 585;\n  const attack = seg(s, 5.5, 5.8);\n  c.save();\n  c.translate(shake(s, 5.5, 8, 0.4), 0);\n  camera(c, s, [[0, 800, 470, 1], [5.4, 800, 465, 1.04], [5.8, 800, 455, 1.07], [7, 800, 452, 1.08]]);\n\n  // bot field, back to front\n  const R = 12, lines = [];\n  for (let r = R - 1; r >= 0; r--) {\n    const t = r / (R - 1);\n    const y = lerp(845, 578, Math.pow(t, 0.75));\n    const sz = lerp(15, 4, t), gap = lerp(58, 15, t);\n    const n = Math.floor(1720 / gap), x0 = 800 - ((n - 1) / 2) * gap;\n    const baseA = (0.4 + 0.45 * seg(s, 1.5, 3.5)) * (0.55 + 0.45 * (1 - t));\n    for (let i = 0; i < n; i++) {\n      const x = x0 + i * gap + Math.sin(s * 1.3 + i * 0.7 + r) * 0.6;\n      if (Math.abs(x - SX) < 125 && y < 625) continue;\n      const tr = 1.5 + (R - 1 - (R - 1 - r)) * 0.15 + hash(i, r) * 0.12;\n      let lit = s < tr ? 0 : 0.28 + 0.72 * Math.exp(-(s - tr) * 5);\n      if (s > 3.5) lit *= 0.75 + 0.25 * Math.sin(s * 9 + i * 1.7 + r);\n      lit = clamp(lit + attack * 0.35 * (0.5 + 0.5 * Math.sin(s * 14 + i + r * 2)));\n      bot(c, x, y, sz, lit, baseA);\n      if (hash(i, r + 7) < 0.33) lines.push([x, y - sz / 2, hash(i, r + 31)]);\n    }\n  }\n\n  // hairlines converging on the server\n  if (s > 3.5) {\n    c.save();\n    c.strokeStyle = tint(P.engrave, 0.2 + 0.1 * attack);\n    c.lineWidth = 1;\n    c.beginPath();\n    const heads = [];\n    for (const [x, y, h] of lines) {\n      const t0 = 3.5 + h * 1.4, p = eout(seg(s, t0, t0 + 0.7));\n      if (p <= 0) continue;\n      const ex = lerp(x, PX, p), ey = lerp(y, PY, p);\n      c.moveTo(x, y); c.lineTo(ex, ey);\n      if (p < 1) heads.push([ex, ey]);\n    }\n    c.stroke();\n    c.fillStyle = tint(P.engrave, 0.8);\n    for (const [x, y] of heads) c.fillRect(x - 1, y - 1, 2, 2);\n    c.restore();\n  }\n\n  // the lone server\n  metal(c, SX, SY, 240, 380, { r: 12 });\n  for (let k = 0; k < 4; k++) module(c, SX, 300 + k * 64, 0.85, { w: 220, h: 54, label: 'SRV-0' + (k + 1) });\n  engrave(c, 'OX-01', SX - 80, 610, 12, { col: P.faint, align: 'left' });\n  // tick marks down the right edge\n  c.strokeStyle = tint(P.faint, 0.6); c.lineWidth = 1;\n  c.beginPath();\n  for (let k = 0; k < 14; k++) { const ty = 270 + k * 22; c.moveTo(SX + 108, ty); c.lineTo(SX + 108 - (k % 5 === 0 ? 10 : 5), ty); }\n  c.stroke();\n\n  // the brass port: the single live part\n  const fl = s >= 5.5 ? Math.exp(-(s - 5.5) * 3) : 0;\n  const pulse = attack * (0.55 + 0.25 * Math.sin(s * 10));\n  const gA = 0.25 + 0.1 * Math.sin(s * 2) + seg(s, 3.5, 5.5) * 0.2 + pulse + fl * 0.8;\n  glow(c, PX, PY, 90 + 160 * attack + fl * 200, clamp(gA));\n  const bg = c.createLinearGradient(0, PY - 8, 0, PY + 8);\n  bg.addColorStop(0, fl > 0.3 ? P.glow : P.brass); bg.addColorStop(1, '#6E5528');\n  rr(c, PX - 36, PY - 7, 72, 14, 3); c.fillStyle = bg; c.fill();\n  c.restore();\n\n  if (fl > 0) flash(c, fl * 0.18, P.glow);\n\n  // type\n  hud(c, 'STATUS: NORMAL', s, 0.5, { out: 5.15 });\n  hud(c, 'UNDER ATTACK', s, 5.5);\n  caption(c, 'node ox-01 · ' + count(s, 3.5, 6.5, 120, 48000) + ' req/s', 'tr', seg(s, 0.3, 0.8));\n}"
+        },
+        "at": 1791048203345,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.110061
+      }
+    }
+  ]
+}

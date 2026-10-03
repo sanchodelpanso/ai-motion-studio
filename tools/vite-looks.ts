@@ -8,7 +8,11 @@
 //   POST /api/library/looks/<id>/branch         {from}: a new draft made from a version
 //   POST /api/library/looks/<id>/current        {version}: the version boards take
 //   POST /api/library/looks/<id>/version-delete {version}
-//   POST /api/library/looks/<id>/propose        {version, engine, model, effort?, ask?, keep?}: plan the showcase
+//   POST /api/library/looks/<id>/propose        {version, engine, model, effort?, ask?, keep?, topics?}: plan the showcase
+//   POST /api/library/looks/<id>/add            {version, engine, model, effort?, domain, perspective?, ask?, app?,
+//                                                suggest?}: one more application (app: as given); on a drawn version,
+//                                                in the next version, then drawn; suggest: only planned, handed back
+//                                                as the run's last.suggestion
 //   POST /api/library/looks/<id>/sketch         {version, engine, model, effort?, feedback?, notes?}: draw a draft,
 //                                                or make the next version of a drawn one with this feedback
 //   GET  /api/library/looks/<id>/status         the run going now, and the last one
@@ -28,7 +32,7 @@ import type { RestyleLayer } from '../src/storyboard/types.ts';
 import { sequenceSource, srcHasWorld } from './blender-shot-store.ts';
 import { runningShotJob, startShowcaseJob } from './shot-job.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
-import { cancelLookJob, lookBusy, lookJobStatus, startPropose, startSketch } from './look-library-job.ts';
+import { cancelLookJob, lookBusy, lookJobStatus, startAdd, startPropose, startSketch } from './look-library-job.ts';
 import { branchVersion, clearShowcase, createLibraryLook, deleteLibraryLook, listLibraryLooks, readLibraryLook, showcaseSource, updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 
@@ -131,7 +135,24 @@ export function looksApi(): Plugin {
           if (action === 'propose') {
             const run = runOf(b), look = await readLibraryLook(id);
             const keep = Array.isArray(b.keep) ? b.keep.filter((k): k is string => typeof k === 'string') : [];
-            return reply(res, 202, startPropose({ ...run, look, version: String(b.version), ...(typeof b.ask === 'string' && { ask: b.ask.slice(0, MAX_FEEDBACK) }), keep }));
+            return reply(res, 202, startPropose({ ...run, look, version: String(b.version), ...(typeof b.ask === 'string' && { ask: b.ask.slice(0, MAX_FEEDBACK) }), keep, topics: b.topics === true }));
+          }
+          if (action === 'add') {
+            const run = runOf(b), domain = text(b.domain, 120, 'domain').trim();
+            if (!domain) throw fail(400, 'Choose the domain it comes from.');
+            idle(id);
+            let look = await readLibraryLook(id), version = versionOf(look, String(b.version)).id;
+            const perspective = typeof b.perspective === 'string' ? b.perspective.slice(0, 60).trim() : '';
+            const ask = typeof b.ask === 'string' ? b.ask.slice(0, MAX_FEEDBACK).trim() : '';
+            const suggest = b.suggest === true, [app] = b.app !== undefined ? normalizeApplications([b.app]) : [];
+            if (b.app !== undefined && !app) throw fail(400, 'The application needs a title and a brief.');
+            // A drawn version is kept as it is: the application goes into the next version, its drawing kept.
+            const v = versionOf(look, version), branched = !suggest && !isDraft(v);
+            if (branched) {
+              look = await updateLibraryLook(id, l => branchVersion(l, versionOf(l, version), { keepSketch: true }).look);
+              version = look.versions[0].id;
+            }
+            return reply(res, 202, startAdd({ ...run, look, version, domain, ...(perspective && { perspective }), ...(ask && { ask }), ...(app && { app }), suggest, branched }));
           }
           if (action === 'sketch') {
             const run = runOf(b);

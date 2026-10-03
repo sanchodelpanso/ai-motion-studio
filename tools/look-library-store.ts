@@ -28,7 +28,8 @@ export async function listLibraryLooks(): Promise<LibraryLookSummary[]> {
     const built = shown?.blender?.ok ? shown : l.versions.find(v => v.blender?.ok);
     return {
       id: l.id, name: l.name, at: l.at, versions: l.versions.length, ...(l.current && { current: l.current }), refs: shown?.refs.slice(0, 4) ?? [],
-      version: shown?.id ?? 'v1', stills: Object.values(built?.blender?.stills ?? {}).slice(0, 4), drawn: !!shown?.sketch,
+      version: shown?.id ?? 'v1', stills: Object.values(built?.blender?.stills ?? {}).slice(0, 4), loops: Object.values(built?.blender?.loops ?? {}).slice(0, 4),
+      drawn: Object.keys(shown?.sketch?.scenes ?? {}).length, ...(shown?.sketch && { drawnAt: shown.sketch.at }),
     };
   });
 }

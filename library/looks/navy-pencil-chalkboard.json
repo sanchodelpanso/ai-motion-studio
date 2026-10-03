@@ -1,0 +1,280 @@
+{
+  "id": "navy-pencil-chalkboard",
+  "name": "Navy Pencil · Chalkboard",
+  "at": 1791048161952,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1791048161952,
+      "notes": "The same hand as Navy Pencil — light coloured pencil on a dark drafting ground, a slightly wobbly outline, directional strokes in every fill, chunky rounded toy forms, ruled panels, numbered step circles, one accent item at a time — moved onto a deep green schoolroom board: chalk-white and pale sage pencil, darker green chips, and a single chalk-yellow item for what the algorithm is looking at now. Dusty, warm and patient, like a teacher's board worked through step by step.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "bubble-sort-pass-one",
+          "title": "Bubble Sort, Pass One",
+          "perspective": "flat front-on 2D",
+          "domain": "Every Sorting Algorithm Explained Visually",
+          "brief": "Front-on, eight chunky pencil bars of different heights stand on a ruled baseline inside a headed panel. The two being compared turn yellow and swap with a small hop, moving right pass by pass, until the tallest settles at the end.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Eight chalk-white pencil bars stand on a ruled line in a panel headed BUBBLE SORT."
+            ],
+            [
+              1,
+              "The first two bars turn yellow; the taller hops over the shorter."
+            ],
+            [
+              3,
+              "The yellow pair moves right, comparing and swapping."
+            ],
+            [
+              5.5,
+              "The tallest bar settles at the right end and turns back to white."
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "BUBBLE SORT"
+            ],
+            [
+              5.5,
+              "PASS 1 DONE"
+            ]
+          ]
+        },
+        {
+          "id": "stack-versus-queue",
+          "title": "Stack Versus Queue",
+          "perspective": "3D perspective at eye level",
+          "domain": "Every Data Structure Explained Visually",
+          "brief": "At eye level, two chunky pencil structures stand side by side: a stack of rounded boxes and a queue of boxes on a conveyor line. A yellow box enters each one; it leaves the stack first, but waits its turn at the back of the queue.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "A stack and a queue stand side by side at eye level, each in its own panel."
+            ],
+            [
+              1.5,
+              "A yellow box drops onto the top of the stack."
+            ],
+            [
+              3.5,
+              "The top box pops off: the yellow one leaves first."
+            ],
+            [
+              5.5,
+              "In the queue, the yellow box joins at the back and must wait."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "LAST IN, FIRST OUT"
+            ],
+            [
+              5.5,
+              "FIRST IN, FIRST OUT"
+            ]
+          ]
+        },
+        {
+          "id": "shortest-path-across-town",
+          "title": "Shortest Path Across Town",
+          "perspective": "top-down plan",
+          "domain": "Every Essential Algorithm Explained",
+          "brief": "A top-down pencil map of eight round nodes joined by roads with distances pencilled on them. Dijkstra spreads out from the start node, each visited node getting a numbered step circle, and a yellow token walks the final shortest route.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Eight nodes and their roads, with pencilled numbers on the grid."
+            ],
+            [
+              1.5,
+              "The start node gets step circle 1; its neighbours get distances."
+            ],
+            [
+              4,
+              "Step circles spread outward node by node."
+            ],
+            [
+              6,
+              "The yellow token walks the shortest route to the goal."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "DIJKSTRA"
+            ],
+            [
+              6,
+              "SHORTEST: 14"
+            ]
+          ]
+        },
+        {
+          "id": "into-the-right-bucket",
+          "title": "Into the Right Bucket",
+          "perspective": "cutaway or cross-section",
+          "domain": "How Hashing Actually Works",
+          "brief": "A chunky hash machine drawn cut open beside a row of eight numbered buckets. A word card enters the top, a pencilled wheel inside spins to a number, and the card drops into its bucket; a second word spins to the same number and lands on top.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The machine is cut open beside a row of eight numbered buckets."
+            ],
+            [
+              1.5,
+              "The card 'apple' enters; the wheel spins to 3."
+            ],
+            [
+              3.5,
+              "It drops into bucket 3, in yellow."
+            ],
+            [
+              5,
+              "'grape' also spins to 3 and stacks on top of it."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "HASH(APPLE) = 3"
+            ],
+            [
+              5,
+              "COLLISION"
+            ]
+          ]
+        },
+        {
+          "id": "you-might-like-this",
+          "title": "You Might Like This",
+          "perspective": "character moment",
+          "domain": "How Recommendation Algorithms Know What You Want",
+          "brief": "A small chalk-drawn box character with dot eyes sits beside a grid of nine pencil cards. It taps two it likes, pale-sage lines link them to similar cards, and one card turns yellow and slides over to the character, which perks up.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "A small box character sits by a grid of nine pencil cards."
+            ],
+            [
+              1.5,
+              "It taps two cards; small pencil hearts appear."
+            ],
+            [
+              3.5,
+              "Pale-sage lines link the liked cards to similar ones."
+            ],
+            [
+              5.5,
+              "One card turns yellow and slides to the character, which perks up."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "YOU MIGHT LIKE"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "print",
+        "medium": "White and pale-sage coloured pencil on deep green board paper with a fine lighter grid: hand-drawn wobbly outlines, directional pencil fills, ruled panels and numbered step circles, with one chalk-yellow pencil accent.",
+        "palette": {
+          "paper": "#22372D",
+          "inks": [
+            {
+              "color": "#F1EFE6",
+              "role": "chalk white: outlines, headings and main fills"
+            },
+            {
+              "color": "#A6C0AE",
+              "role": "pale sage: secondary lines, inactive items, arrows and notes"
+            },
+            {
+              "color": "#2E4639",
+              "role": "the faint ruled grid and panel lines, a step lighter than the board"
+            },
+            {
+              "color": "#F2CF5B",
+              "role": "chalk yellow: the one item compared, moved or visited now"
+            },
+            {
+              "color": "#18281F",
+              "role": "darker green chips behind monospace labels, pressed-in shadow"
+            }
+          ],
+          "limit": 5
+        },
+        "texture": "The green paper tooth catches the pencil: every fill is visible short directional strokes about 2 to 4 px at 1080p with green showing through, denser at the edges. A fine lighter square grid at about 1/60 of frame width; faint smudges of chalk-white pencil dust.",
+        "shading": "Form comes from stroke density only: fuller chalk-white strokes on the lit left faces, sparser strokes and pale-sage hatching on the right and lower faces. No gradients, no glow.",
+        "shadows": "A loose pale-sage hatched smudge under objects that sit on a line; no cast shadows otherwise.",
+        "line": "Thin chalk-white pencil outline about 2 to 3 px with slight wobble and pressure variation, closed around every shape. Hand-drawn arrows with small open heads, dimension-style brackets with ticks, and numbered step circles, all in pale-sage pencil.",
+        "camera": {
+          "projection": "orthographic",
+          "note": "Front-on to the sheet like a drawing lying on a desk; the camera pans across panels and pushes in on one. Objects keep flat, slightly squashed toy proportions in any view."
+        },
+        "composition": "The sheet is divided into a few ruled panels with small uppercase headers; each panel holds one tidy row, tree or grid of chunky rounded cells with plenty of green around it. Numbered step circles walk the eye. Only one item is yellow at a time.",
+        "type": "Two voices, both hand-drawn. Headings: tall condensed capitals drawn as chalk-white pencil outline letters. Labels: small monospace caps in pale sage on darker-green rounded chips, and numerals written inside cells.",
+        "signatures": [
+          "A deep green board with a faint lighter grid, drawn on in chalk-white and pale sage coloured pencil",
+          "Visible directional strokes and dusty tooth in every fill, and a slightly wobbly chalk-white outline around every shape",
+          "Chunky rounded cells and boxes with toy proportions, sometimes with dot eyes",
+          "Exactly one chalk-yellow item at a time: the one being compared, moved or visited",
+          "Ruled panels with uppercase headers, numbered step circles and hand-drawn dimension-style brackets"
+        ],
+        "avoid": [
+          "Navy or black grounds: the board is green",
+          "Orange or any accent besides the one chalk yellow",
+          "Crisp vector technical-pen lines with no wobble",
+          "Flat digital fills or smooth gradients",
+          "Glow, bloom or photographic light",
+          "Thick black cartoon outlines",
+          "Script or serif type"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "chalk-yellow fill on the one item"
+          },
+          {
+            "label": "inactive",
+            "treatment": "pale sage outline with sparse strokes"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a chalk-white circle scribbled around it, with a numbered step circle"
+          },
+          {
+            "label": "error",
+            "treatment": "a pale sage cross through the cell and a wobbly yellow underline"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "// ── Palette: chalk and pale-sage pencil on a deep green board, one chalk-yellow accent ──\nconst P = {\n  bg: '#22372D',      // deep green board\n  bg2: '#2E4639',     // raised surface: a step lighter\n  ink: '#F1EFE6',     // chalk white\n  ind: '#18281F',     // type on chalk or yellow fills\n  muted: '#A6C0AE',   // pale sage\n  dim: '#5F7D6B',     // inactive things: sage pressed toward the board\n  shadow: '#18281F',\n  deep: '#18281F',\n  accent: '#F2CF5B',  // chalk yellow\n  warn: '#A6C0AE',    // no second accent in this look: a cost reads in sage\n  // colour language\n  chalk: '#F1EFE6',   // outlines, headings, main fills\n  note: '#A6C0AE',    // secondary lines, inactive items, arrows, notes\n  rule: '#2E4639',    // faint ruled grid and panel lines\n  now: '#F2CF5B',     // the one item compared, moved or visited now\n  chip: '#18281F'     // chips behind monospace labels, pressed-in shadow\n};\n\nconst LOOK = {\n  shadow: false,\n  r: 14,\n  line: { col: '#F1EFE6', lw: 2.5 },\n  font: '\"Roboto Condensed\", \"Archivo Variable\", sans-serif',\n  weight: 700,\n  mono: '\"DM Mono\", \"JetBrains Mono\", monospace'\n};\n\n// ── The board: green paper, a fine lighter grid, a few drifting chalk-dust smudges ──\nfunction background(c, s) {\n  c.save();\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n  const g = W / 60;\n  c.beginPath();\n  for (let x = g; x < W; x += g) { c.moveTo(Math.round(x) + .5, 0); c.lineTo(Math.round(x) + .5, H); }\n  for (let y = g; y < H; y += g) { c.moveTo(0, Math.round(y) + .5); c.lineTo(W, Math.round(y) + .5); }\n  c.strokeStyle = P.rule; c.lineWidth = 1.2; c.stroke();\n  // chalk dust smudges\n  for (let i = 0; i < 6; i++) {\n    const x = hash(i, 1) * W + Math.sin(s * .12 + i) * 14, y = hash(i, 2) * H + Math.cos(s * .1 + i * 2) * 8;\n    const rx = 120 + hash(i, 3) * 220, ry = 40 + hash(i, 4) * 70;\n    c.globalAlpha = .07 + hash(i, 5) * .05;\n    c.fillStyle = texture('grain', { col: P.ink, size: 2, density: .18 });\n    c.beginPath(); c.ellipse(x, y, rx, ry, hash(i, 6) - .5, 0, Math.PI * 2); c.fill();\n  }\n  c.restore();\n}\n\n// ── Finish: pencil dust over everything, and the board's tooth pressing back ──\nfunction overlay(c, s) {\n  grain(c, s, { amount: .06, col: P.ink, size: 2, density: .22, boil: 8, mode: 'screen' });\n  grain(c, s, { amount: .12, col: P.chip, size: 2, density: .3, boil: 8, mode: 'multiply' });\n}\n\n// wob(c, x, y, w, h, r = 14, seed = 1, j = 1.3): a wobbly hand-drawn rounded-rect PATH centred on x, y (then fill/stroke)\nfunction wob(c, x, y, w, h, r = 14, seed = 1, j = 1.3) {\n  const hw = Math.abs(w) / 2, hh = Math.abs(h) / 2;\n  r = Math.max(0, Math.min(r, hw, hh));\n  const PI = Math.PI;\n  const cs = [[x - hw + r, y - hh + r, PI], [x + hw - r, y - hh + r, 1.5 * PI], [x + hw - r, y + hh - r, 0], [x - hw + r, y + hh - r, .5 * PI]];\n  const pts = [];\n  for (let k = 0; k < 4; k++) {\n    const [cx, cy, a0] = cs[k];\n    for (let i = 0; i <= 3; i++) { const a = a0 + i / 3 * PI / 2; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }\n    const [nx, ny, na] = cs[(k + 1) % 4];\n    const ex = cx + Math.cos(a0 + PI / 2) * r, ey = cy + Math.sin(a0 + PI / 2) * r;\n    const fx = nx + Math.cos(na) * r, fy = ny + Math.sin(na) * r;\n    const n = Math.max(1, Math.floor(Math.hypot(fx - ex, fy - ey) / 36));\n    for (let i = 1; i < n; i++) pts.push([lerp(ex, fx, i / n), lerp(ey, fy, i / n)]);\n  }\n  for (let i = 0; i < pts.length; i++) { pts[i][0] += (hash(seed, i) - .5) * 2 * j; pts[i][1] += (hash(seed + 31, i) - .5) * 2 * j; }\n  const N = pts.length, mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];\n  const m0 = mid(pts[N - 1], pts[0]);\n  c.beginPath(); c.moveTo(m0[0], m0[1]);\n  for (let i = 0; i < N; i++) { const p = pts[i], m = mid(p, pts[(i + 1) % N]); c.quadraticCurveTo(p[0], p[1], m[0], m[1]); }\n  c.closePath();\n}\n\n// cell(c, x, y, w, h, {fill, a, sc, sq, r, label, txt, fs, seed, eyes, look, outline, lw}): a chunky pencil-filled toy cell centred on x, y\nfunction cell(c, x, y, w, h, o = {}) {\n  const { fill = P.ink, a = 1, sc = 1, sq = 0, r = 16, label, txt = P.ind, fs, seed = 3, eyes = false, look = 0, outline = P.ink, lw = 2.6, ang = -0.95 } = o;\n  if (sc <= 0 || a <= 0 || w <= 0 || h <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  const ga = c.globalAlpha;\n  c.translate(x, y);\n  c.scale(sc * (1 + sq), sc * (1 - sq));\n  wob(c, 0, 0, w, h, r, seed, 1.2);\n  c.save(); c.clip();\n  // pencil strokes: the board shows through\n  c.globalAlpha = ga * .18; c.fillStyle = fill; c.fillRect(-w / 2 - 4, -h / 2 - 4, w + 8, h + 8);\n  c.globalAlpha = ga;\n  c.fillStyle = texture('hatch', { col: fill, gap: 4, lw: 2.2, angle: ang });\n  c.fillRect(-w / 2 - 4, -h / 2 - 4, w + 8, h + 8);\n  // lit left face: fuller strokes\n  c.fillStyle = texture('hatch', { col: fill, gap: 5, lw: 2, angle: ang + .3 });\n  c.fillRect(-w / 2 - 4, -h / 2 - 4, w * .45, h + 8);\n  // tooth: green specks through the fill\n  c.fillStyle = texture('grain', { col: P.bg, size: 2, density: .22 });\n  c.fillRect(-w / 2 - 4, -h / 2 - 4, w + 8, h + 8);\n  // right and lower faces: sparser, with sage hatching\n  c.fillStyle = texture('grain', { col: P.bg, size: 3, density: .3 });\n  c.fillRect(w * .22, -h / 2 - 4, w * .3, h + 8);\n  c.fillRect(-w / 2 - 4, h * .28, w + 8, h * .25);\n  c.fillStyle = texture('hatch', { col: P.muted, gap: 6, lw: 1.5, angle: .75 });\n  c.fillRect(w * .22, -h / 2 - 4, w * .3, h + 8);\n  c.fillRect(-w / 2 - 4, h * .28, w + 8, h * .25);\n  // denser at the edges\n  c.lineWidth = 8; c.strokeStyle = texture('hatch', { col: fill, gap: 3, lw: 2, angle: ang });\n  c.stroke();\n  c.restore();\n  // wobbly outline with a second, lighter pass for pressure\n  c.lineJoin = 'round'; c.lineCap = 'round';\n  c.strokeStyle = outline; c.lineWidth = lw; c.stroke();\n  wob(c, 0, 0, w, h, r, seed + 11, 1.6);\n  c.globalAlpha = ga * .45; c.lineWidth = lw * .5; c.stroke();\n  c.globalAlpha = ga;\n  if (eyes) {\n    const er = Math.max(3, Math.min(w, h) * .055);\n    c.fillStyle = P.ind;\n    for (const ex of [-w * .16, w * .16]) { c.beginPath(); c.arc(ex + look * er, -h * .1, er, 0, Math.PI * 2); c.fill(); }\n  }\n  if (label !== undefined && label !== '') {\n    c.fillStyle = txt;\n    c.font = fs ? FD(fs, 700) : FD(Math.round(Math.min(h * .5, w * .55)), 700);\n    c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText(String(label), 0, eyes ? h * .18 : 2);\n  }\n  c.restore();\n}\n\n// smudge(c, x, y, w, a = 1): a loose pale-sage hatched smudge under something sitting on a line at x, y\nfunction smudge(c, x, y, w, a = 1) {\n  if (w <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= .6 * a;\n  c.fillStyle = texture('hatch', { col: P.muted, gap: 5, lw: 1.5, angle: .8 });\n  c.beginPath(); c.ellipse(x, y, w / 2, Math.max(2, w * .07), 0, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n\n// chip(c, text, x, y, sc = 1, {size, col, bg, align, a, hot}): a monospace label on a darker-green rounded chip\nfunction chip(c, text, x, y, sc = 1, o = {}) {\n  const { size = 24, col = P.muted, bg = P.chip, align = 'center', a = 1, hot = false } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.font = FM(size, 500);\n  const t = String(text).toUpperCase(), tw = c.measureText(t).width, w = tw + size * 1.1, h = size * 1.6;\n  const cx = align === 'left' ? x + w / 2 * sc : align === 'right' ? x - w / 2 * sc : x;\n  c.translate(cx, y); c.scale(sc, sc);\n  wob(c, 0, 0, w, h, h / 2, 7 + t.length, .9);\n  c.fillStyle = bg; c.fill();\n  c.strokeStyle = hot ? P.now : P.muted; c.lineWidth = 1.6; c.globalAlpha *= .8; c.stroke();\n  c.globalAlpha /= .8;\n  c.fillStyle = hot ? P.now : col; c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.fillText(t, 0, 1);\n  c.restore();\n}\n\n// panel(c, x, y, w, h, title, {p, a, n}): a ruled panel centred on x, y with an uppercase header chip; p draws it on, n adds a step circle\nfunction panel(c, x, y, w, h, title, o = {}) {\n  const { p = 1, a = 1, n } = o;\n  if (p <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  const L = 2 * (w + h) + 40;\n  c.setLineDash([L * p, L + 20]);\n  c.lineCap = 'round';\n  wob(c, x, y, w, h, 8, 41 + Math.round(w), 1.5);\n  c.strokeStyle = P.rule; c.lineWidth = 5; c.stroke();\n  wob(c, x, y, w - 14, h - 14, 6, 43 + Math.round(h), 1.2);\n  c.lineWidth = 1.6; c.globalAlpha *= .7; c.stroke();\n  c.globalAlpha /= .7;\n  c.setLineDash([]);\n  // header rule\n  const hy = y - h / 2 + 62, x0 = x - w / 2 + 20, x1 = lerp(x0, x + w / 2 - 20, eio(seg(p, .2, 1)));\n  c.beginPath(); c.moveTo(x0, hy); c.quadraticCurveTo((x0 + x1) / 2, hy + 1.5, x1, hy);\n  c.strokeStyle = P.rule; c.lineWidth = 3; c.stroke();\n  c.restore();\n  const k = seg(p, .4, 1);\n  if (title) chip(c, title, x - w / 2 + (n !== undefined ? 84 : 30), y - h / 2 + 32, k, { size: 22, align: 'left', a });\n  if (n !== undefined) stepCircle(c, x - w / 2 + 48, y - h / 2 + 32, n, k * .8, { a });\n}\n\n// stepCircle(c, x, y, n, sc = 1, {col, hot, a}): a numbered pale-sage step circle\nfunction stepCircle(c, x, y, n, sc = 1, o = {}) {\n  const { col = P.muted, hot = false, a = 1 } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y); c.scale(sc, sc);\n  wob(c, 0, 0, 52, 52, 26, 90 + n, .9);\n  c.fillStyle = P.chip; c.fill();\n  c.strokeStyle = hot ? P.now : col; c.lineWidth = 2.6; c.stroke();\n  c.fillStyle = hot ? P.now : col; c.font = FM(26, 500);\n  c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.fillText(String(n), 0, 1);\n  c.restore();\n}\n\n// heading(c, text, x, y, {size, p, align, col, a}): tall condensed chalk outline capitals; p wipes them on left to right\nfunction heading(c, text, x, y, o = {}) {\n  const { size = 96, p = 1, align = 'center', col = P.ink, a = 1 } = o;\n  if (p <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  const t = String(text).toUpperCase();\n  c.font = FD(size, 700);\n  c.textAlign = align; c.textBaseline = 'middle';\n  const tw = c.measureText(t).width, x0 = align === 'center' ? x - tw / 2 : align === 'right' ? x - tw : x;\n  c.beginPath(); c.rect(x0 - 10, y - size, (tw + 20) * p, size * 2); c.clip();\n  c.fillStyle = texture('hatch', { col, gap: 5, lw: 1.6, angle: -.9 });\n  c.fillText(t, x, y);\n  c.lineJoin = 'round';\n  c.strokeStyle = col; c.lineWidth = 2.6; c.strokeText(t, x, y);\n  c.globalAlpha *= .45; c.lineWidth = 1.3; c.strokeText(t, x + .9, y - .7);\n  c.restore();\n}\n\n// bracket(c, x0, x1, y, label, p = 1, {col, tick, a}): a hand-drawn dimension bracket with end ticks and a chip label\nfunction bracket(c, x0, x1, y, label, p = 1, o = {}) {\n  const { col = P.muted, tick = 14, a = 1 } = o;\n  if (p <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.strokeStyle = col; c.lineWidth = 2.6; c.lineCap = 'round';\n  const xe = lerp(x0, x1, eio(clamp(p)));\n  c.beginPath();\n  c.moveTo(x0, y - tick); c.lineTo(x0 + .8, y + tick);\n  c.moveTo(x0, y); c.quadraticCurveTo((x0 + xe) / 2, y + 1.6, xe, y);\n  if (p >= 1) { c.moveTo(x1, y - tick); c.lineTo(x1 - .8, y + tick); }\n  c.stroke();\n  c.restore();\n  if (label !== undefined) chip(c, label, (x0 + x1) / 2, y + 34, pop(p, .7, .3), { size: 20, a });\n}\n\n// sketchArrow(c, x0, y0, x1, y1, p, {col, lw, bend, head, a}): a wobbly hand-drawn pencil arrow drawing on, with a small open head\nfunction sketchArrow(c, x0, y0, x1, y1, p, o = {}) {\n  const { col = P.muted, lw = 3, bend = .2, head = 14, a = 1 } = o;\n  if (p <= 0 || a <= 0) return;\n  const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy) || 1;\n  const cx = (x0 + x1) / 2 - dy / len * bend * len, cy = (y0 + y1) / 2 + dx / len * bend * len;\n  const at = t => [(1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1];\n  const N = 22, pe = clamp(p);\n  c.save();\n  c.globalAlpha *= a;\n  c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.lineJoin = 'round';\n  c.beginPath();\n  for (let i = 0; i <= N; i++) {\n    const t = i / N * pe, q = at(t), w = i > 0 && i < N ? (hash(i, Math.round(x0 + y1)) - .5) * 1.6 : 0;\n    i ? c.lineTo(q[0] + w, q[1] - w) : c.moveTo(q[0], q[1]);\n  }\n  c.stroke();\n  if (pe > .05) {\n    const e = at(pe), b = at(Math.max(0, pe - .04)), an = Math.atan2(e[1] - b[1], e[0] - b[0]);\n    c.beginPath();\n    c.moveTo(e[0] + Math.cos(an + 2.6) * head, e[1] + Math.sin(an + 2.6) * head);\n    c.lineTo(e[0], e[1]);\n    c.lineTo(e[0] + Math.cos(an - 2.6) * head, e[1] + Math.sin(an - 2.6) * head);\n    c.stroke();\n  }\n  c.restore();\n}\n\n// buddy(c, x, y, sc = 1, {s, perk, look, fill, a}): the chalk box character standing with its feet at x, y; perk 0–1 lifts it and makes it smile, look -1..1 turns its eyes\nfunction buddy(c, x, y, sc = 1, o = {}) {\n  const { s = 0, perk = 0, look = 0, fill = P.ink, a = 1 } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y); c.scale(sc, sc);\n  const bob = Math.sin(s * 2.4) * 3, lift = perk * 14;\n  smudge(c, 0, 4, 150);\n  // legs\n  c.strokeStyle = P.ink; c.lineWidth = 3; c.lineCap = 'round';\n  c.beginPath(); c.moveTo(-28, -18 - lift); c.lineTo(-30, 0); c.moveTo(28, -18 - lift); c.lineTo(31, 0); c.stroke();\n  const bw = 150, bh = 118 + perk * 12, by = -18 - lift - bh / 2 + bob;\n  cell(c, 0, by, bw, bh, { fill, r: 34, seed: 17 });\n  // eyes: blink every few seconds\n  const ph = (s * .55) % 1, blink = ph > .96 ? .15 : 1;\n  c.fillStyle = P.ind;\n  for (const ex of [-30, 30]) { c.beginPath(); c.ellipse(ex + look * 7, by - 12 - perk * 4, 7, 7 * blink + perk * 1.5, 0, 0, Math.PI * 2); c.fill(); }\n  // mouth\n  c.strokeStyle = P.ind; c.lineWidth = 3;\n  c.beginPath();\n  c.moveTo(-14 + look * 5, by + 16); c.quadraticCurveTo(look * 5, by + 16 + 4 + perk * 12, 14 + look * 5, by + 16); c.stroke();\n  // perk marks\n  if (perk > 0.05) {\n    c.strokeStyle = P.muted; c.lineWidth = 3; c.globalAlpha *= clamp(perk * 1.5);\n    c.beginPath();\n    for (const [ax, ay, an] of [[-62, -56, -2.3], [0, -74, -1.57], [62, -56, -.84]]) {\n      const r0 = 6 + 6 * perk;\n      c.moveTo(ax * .9, by + ay + r0 * Math.sin(an)); c.lineTo(ax * .9 + Math.cos(an) * (10 + 10 * perk), by + ay + r0 * Math.sin(an) + Math.sin(an) * (10 + 10 * perk));\n    }\n    c.stroke();\n  }\n  c.restore();\n}",
+        "scenes": {
+          "stack-versus-queue": "function draw(c, s, d) {\n  // ── camera: settle on the stack for its beats, then glide to the queue ──\n  c.save();\n  camera(c, s, [[0, 800, 470, 1], [1.2, 800, 470, 1], [2.0, 640, 480, 1.06], [4.7, 640, 480, 1.06], [5.4, 980, 480, 1.08], [8, 1000, 480, 1.1]]);\n\n  const LX = 440, RX = 1160, PY = 470, PW = 640, PH = 560;\n  const lp = eout(seg(s, 0, .5)), rp = eout(seg(s, .1, .6));\n  panel(c, LX, PY, PW, PH, 'STACK', { p: lp, n: 1 });\n  panel(c, RX, PY, PW, PH, 'QUEUE', { p: rp, n: 2 });\n\n  // ── STACK ──\n  const FL = 700, CW = 210, CH = 78, STEP = 84;\n  // floor rule\n  c.save();\n  c.strokeStyle = P.muted; c.lineWidth = 2.6; c.lineCap = 'round';\n  c.beginPath(); c.moveTo(LX - 170, FL + 2); c.quadraticCurveTo(LX, FL + 4, LX + 170, FL + 1); c.stroke();\n  c.restore();\n  for (let i = 0; i < 3; i++) {\n    const t0 = .15 + i * .08, y = FL - CH / 2 - i * STEP + Math.sin(s * 1.6 + i) * 1.2;\n    if (i === 0) smudge(c, LX, FL + 4, 230, pop(s, t0));\n    cell(c, LX, y, CW, CH, { sc: pop(s, t0), label: i + 1, seed: 5 + i, fill: P.ink, r: 18 });\n  }\n  // yellow pushed on\n  const ty = FL - CH / 2 - 3 * STEP;\n  if (s >= 1.5) {\n    let x = LX, y, a = 1, rot = 0;\n    if (s < 3.5) {\n      y = lerp(80, ty, ein(seg(s, 1.5, 1.9)));\n    } else {\n      const q = qpt(LX, ty, 720, 170, 140, eout(seg(s, 3.5, 4.2)));\n      x = q[0]; y = q[1]; a = fade(s, 3.95, .35);\n    }\n    if (s > 3.5) streaks(c, x - 40, y + 30, -1, .5 * a, { len: 120, col: P.muted });\n    cell(c, x, y, CW, CH, { fill: P.now, a, sq: land(s, 1.9, .22), eyes: true, look: s > 3.3 ? 1 : 0, seed: 21, r: 18 });\n    if (s < 3.5) smudge(c, LX, ty + CH / 2 + 2, 200, seg(s, 1.85, 1.95) * .5);\n  }\n  // push / pop notes\n  sketchArrow(c, LX - 250, 250, LX - 130, ty - 10, seg(s, 1.4, 1.9), { bend: -.25 });\n  chip(c, 'PUSH', LX - 240, 222, pop(s, 1.6), { size: 20 });\n  sketchArrow(c, LX + 130, ty - 20, LX + 250, 240, seg(s, 3.4, 3.9), { bend: -.25 });\n  chip(c, 'POP', LX + 240, 214, pop(s, 3.6), { size: 20 });\n  chip(c, 'TOP', LX + 200, FL - CH / 2 - 2 * STEP, pop(s, .7) * (s > 1.5 && s < 3.6 ? 0 : 1), { size: 18 });\n\n  // ── QUEUE ──\n  const QY = 540, QW = 100, QG = 116, SX = 925, QF = QY + QW / 2;\n  c.save();\n  c.strokeStyle = P.muted; c.lineWidth = 2.6; c.lineCap = 'round';\n  c.beginPath(); c.moveTo(SX - 70, QF + 4); c.quadraticCurveTo(RX, QF + 7, SX + 4 * QG + 60, QF + 3); c.stroke();\n  c.restore();\n  const shift = eio(seg(s, 6.8, 7.3)) * QG;\n  for (let i = 0; i < 3; i++) {\n    const t0 = .25 + i * .08;\n    let x = SX + i * QG - shift, a = 1;\n    if (i === 0) { x = SX - eio(seg(s, 6.5, 7.1)) * 170; a = fade(s, 6.8, .3); }\n    const y = QY + Math.sin(s * 1.6 + i * 1.3) * 1.2;\n    smudge(c, x, QF + 5, 110, pop(s, t0) * a);\n    cell(c, x, y, QW, QW, { sc: pop(s, t0), a, label: i + 1, seed: 50 + i, r: 20 });\n  }\n  if (s >= 5.5) {\n    const x = lerp(1640, SX + 3 * QG, expo(seg(s, 5.5, 6.0))) - shift;\n    if (s < 6.0) streaks(c, x + 60, QY, 1, .6, { len: 140, col: P.muted });\n    smudge(c, x, QF + 5, 110, seg(s, 5.9, 6.0));\n    cell(c, x, QY + Math.sin(s * 3) * 1.5 * seg(s, 6.2, 6.5), QW, QW, { fill: P.now, sq: land(s, 6.0, .2), eyes: true, look: -1, seed: 77, r: 20 });\n  }\n  // front / back notes\n  chip(c, 'FRONT', SX, QF + 48, pop(s, .8), { size: 18 });\n  chip(c, 'BACK', SX + 3 * QG, QF + 48, pop(s, 5.7), { size: 18 });\n  sketchArrow(c, SX - 60, QY - 90, SX - 170, QY - 30, seg(s, 6.4, 6.9), { bend: .2 });\n  chip(c, 'OUT', SX - 120, QY - 120, pop(s, 6.5), { size: 18 });\n  sketchArrow(c, SX + 4 * QG + 40, QY - 100, SX + 3 * QG + 20, QY - 70, seg(s, 5.6, 6.0), { bend: .25 });\n  chip(c, 'WAIT', SX + 3 * QG + 20, QY - 140, pop(s, 6.2), { size: 18 });\n  bracket(c, SX - 50, SX + 3 * QG - 60, QY - 85, undefined, seg(s, 6.1, 6.6) * fade(s, 6.6, .3));\n  c.restore();\n\n  // ── type ──\n  heading(c, 'LAST IN, FIRST OUT', 800, 822, { size: 64, p: eout(seg(s, 1.5, 2.1)), a: fade(s, 5.1, .3) });\n  heading(c, 'FIRST IN, FIRST OUT', 800, 822, { size: 64, p: eout(seg(s, 5.5, 6.1)) });\n}",
+          "bubble-sort-pass-one": "const BS_V = [6, 3, 8, 2, 5, 1, 7, 4];\nconst BS_BASE = 700;\nfunction bsX(i) { return 310 + i * 140; }\nfunction bsH(v) { return 20 + v * 44; }\nfunction bsT(k) { return k === 0 ? 1.0 : 3.0 + (k - 1) * 0.42; }\n\nfunction bsState(s) {\n  const order = [0, 1, 2, 3, 4, 5, 6, 7];\n  let anim = null, hot = null, active = -1, lands = {};\n  for (let k = 0; k < 7; k++) {\n    const tk = bsT(k);\n    if (s < tk) break;\n    const a = order[k], b = order[k + 1];\n    const swap = BS_V[a] > BS_V[b];\n    const dur = k === 0 ? 0.6 : 0.3, t0 = tk + (k === 0 ? 0.3 : 0.06);\n    const p = seg(s, t0, t0 + dur);\n    active = k; hot = [a, b];\n    if (swap) {\n      lands[a] = t0 + dur; lands[b] = t0 + dur;\n      if (p < 1) anim = { a, b, k, p };\n      else { order[k] = b; order[k + 1] = a; }\n    }\n  }\n  return { order, anim, hot, active, lands };\n}\n\nfunction draw(c, s, d) {\n  const st = bsState(s);\n  const done = s >= 5.5;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [2.8, 800, 450, 1], [4.6, 830, 470, 1.04], [5.5, 800, 455, 1.02], [7, 800, 450, 1.0]]);\n\n  panel(c, 800, 450, 1360, 760, 'PASS 1', { p: eio(seg(s, 0, 0.8)), n: 1 });\n  heading(c, 'BUBBLE SORT', 800, 200, { size: 90, p: eout(seg(s, 0.15, 0.9)) });\n\n  // ruled base line\n  const lp = eio(seg(s, 0.1, 0.7));\n  if (lp > 0) {\n    c.save();\n    c.strokeStyle = P.ink; c.lineWidth = 2.6; c.lineCap = 'round';\n    const x0 = 200, x1 = lerp(200, 1400, lp);\n    c.beginPath(); c.moveTo(x0, BS_BASE + 2); c.quadraticCurveTo((x0 + x1) / 2, BS_BASE + 4, x1, BS_BASE + 1); c.stroke();\n    c.globalAlpha = 0.4; c.lineWidth = 1.2;\n    c.beginPath(); c.moveTo(x0 + 6, BS_BASE + 5); c.lineTo(x1 - 4, BS_BASE + 4); c.stroke();\n    c.restore();\n  }\n\n  // bars\n  for (let i = 0; i < 8; i++) {\n    const id = st.order[i], v = BS_V[id], h = bsH(v), w = 100;\n    const te = 0.25 + i * 0.07;\n    const sc = pop(s, te, 0.4);\n    if (sc <= 0) continue;\n    let x = bsX(i), lift = 0;\n    let sq = land(s, te + 0.35, 0.12);\n    if (st.lands[id] !== undefined) sq += land(s, st.lands[id], 0.16);\n    if (st.anim && id === st.anim.a) {\n      const q = qpt(bsX(st.anim.k), 0, bsX(st.anim.k + 1), 0, st.anim.k === 0 ? 150 : 110, eio(st.anim.p));\n      x = q[0]; lift = -q[1];\n    } else if (st.anim && id === st.anim.b) {\n      x = lerp(bsX(st.anim.k + 1), bsX(st.anim.k), eio(st.anim.p));\n    }\n    // the tallest settles at the right end\n    if (id === 2 && done) {\n      const p = seg(s, 5.5, 5.85);\n      lift += Math.sin(p * Math.PI) * 34;\n      sq += land(s, 5.85, 0.2);\n    }\n    sq += Math.sin(s * 2.2 + i * 0.9) * 0.008;\n    const isHot = !done && st.hot && (id === st.hot[0] || id === st.hot[1]);\n    smudge(c, x, BS_BASE + 4, w * 1.1 * sc * (1 - clamp(lift / 200)));\n    const hh = h * (1 - sq);\n    const cy = BS_BASE - lift - hh / 2 * sc;\n    cell(c, x, cy, w, h, {\n      fill: isHot ? P.now : P.ink, sc, sq, r: 16, seed: 5 + id * 3,\n      label: v, fs: Math.round(Math.min(40, h * 0.6)), eyes: v >= 4, look: isHot ? (id === st.hot[0] ? 1 : -1) : 0\n    });\n  }\n\n  // bracket under the pair being compared\n  if (st.active >= 0 && !done) {\n    const k = st.active, tk = bsT(k);\n    const pk = k === 0 ? 1 : eio(seg(s, tk - 0.02, tk + 0.2));\n    const px = lerp(bsX(Math.max(0, k - 1)) + 70, bsX(k) + 70, pk);\n    bracket(c, px - 120, px + 120, 735, undefined, k === 0 ? eout(seg(s, 1.0, 1.3)) : 1);\n  }\n\n  // settle burst and sorted bracket\n  burst(c, bsX(7), BS_BASE - bsH(8) - 20, s, 5.85, { col: P.muted, n: 9, r: 70 });\n  bracket(c, bsX(7) - 62, bsX(7) + 62, 735, 'SORTED', eout(seg(s, 5.9, 6.3)));\n\n  heading(c, 'PASS 1 DONE', 790, 785, { size: 56, p: eout(seg(s, 5.5, 6.1)) });\n\n  c.restore();\n\n  // compare counter\n  const cmp = st.active + 1;\n  if (s >= 1.0 && !done) chip(c, 'COMPARE ' + cmp + '/7', 1360, 150, pop(s, 1.0), { size: 22, hot: true });\n  if (done) chip(c, '7 COMPARES', 1360, 150, pop(s, 5.5), { size: 22 });\n}",
+          "shortest-path-across-town": "const NODES = [[240, 480, 'A'], [520, 300, 'B'], [520, 680, 'C'], [800, 480, 'D'], [1080, 300, 'E'], [1080, 680, 'F'], [1360, 480, 'G'], [800, 780, 'H']];\nconst EDGES = [[0, 1, 4], [0, 2, 2], [2, 1, 1], [1, 3, 5], [2, 7, 9], [3, 4, 3], [3, 5, 7], [7, 5, 3], [4, 6, 3], [5, 6, 2]];\nconst ORDER = [0, 2, 1, 3, 4, 7, 5, 6];\nconst VT = [1.5, 4.0, 4.28, 4.56, 4.84, 5.12, 5.4, 5.68];\n// [time, node, dist, from]\nconst RELAX = [[1.8, 1, 4, 0], [2.0, 2, 2, 0], [4.1, 1, 3, 2], [4.15, 7, 11, 2], [4.4, 3, 8, 1], [4.68, 4, 11, 3], [4.72, 5, 15, 3], [4.96, 6, 14, 4], [5.24, 5, 14, 7]];\nconst PATH = [0, 2, 1, 3, 4, 6];\n\nfunction pencilLine(c, x0, y0, x1, y1, p, col, lw, seed) {\n  if (p <= 0) return;\n  const N = 14;\n  c.save();\n  c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.lineJoin = 'round';\n  c.beginPath();\n  for (let i = 0; i <= N; i++) {\n    const t = i / N * clamp(p), w = i > 0 && i < N ? (hash(seed, i) - .5) * 2.2 : 0;\n    const x = lerp(x0, x1, t) + w, y = lerp(y0, y1, t) - w;\n    i ? c.lineTo(x, y) : c.moveTo(x, y);\n  }\n  c.stroke();\n  c.globalAlpha *= .4; c.lineWidth = lw * .5; c.translate(1, -1); c.stroke();\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [[0, 800, 500, .95], [3, 800, 490, 1], [6, 800, 490, 1.02], [8, 830, 490, 1.05]]);\n\n  // roads\n  EDGES.forEach(([a, b, w], i) => {\n    const [x0, y0] = NODES[a], [x1, y1] = NODES[b];\n    const p = eout(seg(s, .15 + i * .07, .75 + i * .07));\n    pencilLine(c, x0, y0, x1, y1, p, P.muted, 3, i + 5);\n    // pencilled weight\n    const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);\n    const mx = (x0 + x1) / 2 - dy / L * 26, my = (y0 + y1) / 2 + dx / L * 26;\n    const k = pop(s, .6 + i * .07);\n    if (k > 0) {\n      c.save(); c.translate(mx, my); c.scale(k, k); c.rotate((hash(i, 9) - .5) * .2);\n      c.font = FM(30, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n      c.fillStyle = P.ink; c.globalAlpha *= .85; c.fillText(String(w), 0, 0);\n      c.restore();\n    }\n  });\n\n  // token route measurement\n  const segL = [], cum = [0];\n  for (let k = 0; k < PATH.length - 1; k++) {\n    const a = NODES[PATH[k]], b = NODES[PATH[k + 1]];\n    segL.push(Math.hypot(b[0] - a[0], b[1] - a[1])); cum.push(cum[k] + segL[k]);\n  }\n  const total = cum[cum.length - 1], u = eio(seg(s, 6, 7.6)) * total;\n\n  // shortest route drawn over in chalk as the token walks\n  if (s >= 6) for (let k = 0; k < PATH.length - 1; k++) {\n    const a = NODES[PATH[k]], b = NODES[PATH[k + 1]];\n    pencilLine(c, a[0], a[1], b[0], b[1], clamp((u - cum[k]) / segL[k]), P.ink, 6, 60 + k);\n  }\n\n  // relax arrows\n  RELAX.forEach(([t, n, dist, f]) => {\n    const a = NODES[f], b = NODES[n], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);\n    const ux = dx / L, uy = dy / L;\n    sketchArrow(c, a[0] + ux * 62, a[1] + uy * 62, b[0] - ux * 62, b[1] - uy * 62, eout(seg(s, t - .25, t)), { a: fade(s, t + .5, .4), bend: .12, lw: 3 });\n  });\n\n  // current visited node (only before the walk)\n  let cur = -1;\n  if (s < 6) for (let i = 0; i < 8; i++) if (s >= VT[i]) cur = ORDER[i];\n\n  NODES.forEach(([x, y, L], i) => {\n    const vi = ORDER.indexOf(i), visited = s >= VT[vi];\n    const k = pop(s, .1 + i * .06, .4);\n    const bob = Math.sin(s * 2 + i) * 2.5;\n    const hot = i === cur;\n    smudge(c, x, y + 48, 90, k);\n    cell(c, x, y + bob, 100, 86, {\n      fill: hot ? P.now : visited ? P.ink : P.dim, outline: visited || hot ? P.ink : P.muted,\n      sc: k * (hot ? 1 + .06 * Math.sin(s * 8) : 1), sq: land(s, VT[vi]) * .6, r: 26, seed: 20 + i,\n      label: L, fs: 44, txt: P.ind, eyes: false\n    });\n    stepCircle(c, x - 60, y - 50 + bob, vi + 1, pop(s, VT[vi]) * .8, { hot });\n    // distance chip\n    let dist = i === 0 && s >= 1.5 ? 0 : null, tLast = 1.5;\n    RELAX.forEach(([t, n, dv]) => { if (n === i && s >= t) { dist = dv; tLast = t; } });\n    if (dist !== null) chip(c, 'D=' + dist, x + 34, y - 76 + bob, .6 + .4 * pop(s, tLast), { size: 22, col: visited ? P.ink : P.muted });\n  });\n\n  // the yellow token walks the route\n  if (s >= 6) {\n    let k = 0;\n    while (k < segL.length - 1 && u > cum[k + 1]) k++;\n    const lt = clamp((u - cum[k]) / segL[k]);\n    const a = NODES[PATH[k]], b = NODES[PATH[k + 1]];\n    const x = lerp(a[0], b[0], lt), y = lerp(a[1], b[1], lt) - Math.sin(Math.PI * lt) * 22 - 6;\n    cell(c, x, y, 54, 50, { fill: P.now, r: 22, seed: 77, eyes: true, look: Math.sign(b[0] - a[0]) * .6, sc: pop(s, 6), sq: land(s, 7.6) * .8 });\n    burst(c, NODES[6][0], NODES[6][1], s, 7.6, { col: P.ink, n: 12, r: 90 });\n  }\n  c.restore();\n\n  heading(c, 'DIJKSTRA', 110, 110, { size: 96, p: eout(seg(s, .5, 1.2)), align: 'left' });\n  heading(c, 'SHORTEST: 14', 1500, 110, { size: 72, p: eout(seg(s, 6, 6.6)), align: 'right' });\n  if (s >= 6.4) bracket(c, 1500 - 300 * eout(seg(s, 6.3, 6.9)), 1500, 168, undefined, seg(s, 6.3, 6.9));\n}",
+          "you-might-like-this": "function draw(c, s, d) {\n  const cols = [820, 1010, 1200], rows = [330, 480, 630];\n  const CW = 150, CH = 112;\n  const icons = ['o', '^', '#', '~', 'o', '^', 'o', '#', '~'];\n  const liked = [[0, 1.5], [4, 2.3]];\n  const pick = 6;\n  const pos = i => [cols[i % 3], rows[Math.floor(i / 3)]];\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [5.2, 800, 450, 1], [6.6, 720, 500, 1.08]]);\n\n  // faint panel behind the grid\n  panel(c, 1010, 455, 640, 520, 'SHELF', { p: eout(seg(s, 0, 0.9)) });\n\n  // links from liked cards to the similar one\n  const linkA = 1 - eio(seg(s, 5.5, 6.0));\n  const links = [[0, pick, 0.25, 3.5], [4, pick, -0.2, 3.9]];\n  for (const [a, b, bend, t] of links) {\n    const [x0, y0] = pos(a), [x1, y1] = pos(b);\n    sketchArrow(c, x0 + (x1 > x0 ? 40 : -40) * 0, y0 + 50, x1 + 30, y1 - 50, eout(seg(s, t, t + 0.8)),\n      { col: P.note, lw: 3, bend, a: linkA });\n  }\n  chip(c, 'similar', 700, 470, pop(s, 4.4) * linkA, { size: 20 });\n\n  // empty slot where the pick was\n  if (s > 5.6) {\n    const [px, py] = pos(pick);\n    c.save();\n    c.globalAlpha *= eout(seg(s, 5.6, 6.0));\n    c.setLineDash([8, 9]);\n    wob(c, px, py, CW, CH, 16, 77, 1.2);\n    c.strokeStyle = P.dim; c.lineWidth = 2.4; c.stroke();\n    c.restore();\n  }\n\n  // cards\n  for (let i = 0; i < 9; i++) {\n    let [x, y] = pos(i);\n    const t0 = 0.1 + i * 0.06;\n    const sc = pop(s, t0, 0.4);\n    let fill = P.ink, sq = land(s, t0 + 0.4, 0.12);\n    const tap = liked.find(l => l[0] === i);\n    if (tap) sq += land(s, tap[1], 0.18);\n    y += Math.sin(s * 1.8 + i * 1.3) * 2.5;\n    if (i === pick) {\n      if (s > 5.5) fill = P.now;\n      const m = eio(seg(s, 5.6, 6.2));\n      if (m > 0) {\n        const q = qpt(pos(i)[0], pos(i)[1], 600, 600, 90, m);\n        x = q[0]; y = q[1] + Math.sin(s * 1.8 + i * 1.3) * 2.5 * (m >= 1 ? 1 : 0);\n      }\n      sq += land(s, 6.2, 0.22);\n      if (s > 5.6 && s < 6.2) streaks(c, x + 80, y, -1, 0.6 * (1 - seg(s, 6.0, 6.2)), { len: 140, col: P.note });\n    }\n    cell(c, x, y, CW, CH, { fill, sc, sq, seed: 20 + i, r: 16 });\n    if (sc > 0) drawIcon(c, x, y, icons[i], sc);\n    if (tap) {\n      // tap ring\n      const tp = seg(s, tap[1], tap[1] + 0.45);\n      if (tp > 0 && tp < 1) ring(c, x, y, 40 + tp * 50, 1, { col: P.note, lw: 4 * (1 - tp) + 0.5 });\n      heart(c, x + 62, y - 52 + Math.sin(s * 3 + i) * 3, pop(s, tap[1] + 0.12, 0.4));\n    }\n  }\n  burst(c, 600, 600, s, 6.2, { col: P.note, n: 10, r: 110 });\n\n  // the character\n  const perk = bout(seg(s, 6.0, 6.45));\n  let look = 0.9;\n  if (s > 5.5) look = lerp(0.9, 0.5, eio(seg(s, 5.5, 6.1)));\n  const hop = (seg(s, 1.4, 1.7) > 0 && s < 1.9 ? Math.sin(seg(s, 1.4, 1.8) * Math.PI) * 10 : 0)\n    + (s > 2.2 && s < 2.7 ? Math.sin(seg(s, 2.2, 2.6) * Math.PI) * 10 : 0);\n  buddy(c, 380, 720 - hop, 1.2 * pop(s, 0, 0.45), { s, perk, look });\n  // little reaching arm toward the cards during taps\n  const reach = Math.max(Math.sin(seg(s, 1.3, 1.9) * Math.PI), Math.sin(seg(s, 2.1, 2.7) * Math.PI));\n  if (reach > 0.01) {\n    c.save();\n    c.strokeStyle = P.ink; c.lineWidth = 3.4; c.lineCap = 'round';\n    c.beginPath(); c.moveTo(470, 620); c.quadraticCurveTo(510, 590 - reach * 20, 470 + reach * 90, 600 - reach * 40); c.stroke();\n    c.restore();\n  }\n  c.restore();\n\n  heading(c, 'YOU MIGHT LIKE', 800, 112, { size: 104, p: eout(seg(s, 0.5, 1.2)) });\n  chip(c, 'for you', 800, 820, pop(s, 6.4), { size: 24 });\n}\n\nfunction drawIcon(c, x, y, k, sc) {\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  c.strokeStyle = P.ind; c.lineWidth = 4; c.lineCap = 'round'; c.lineJoin = 'round';\n  c.beginPath();\n  if (k === 'o') c.arc(0, 0, 24, 0, Math.PI * 2);\n  else if (k === '^') { c.moveTo(-26, 20); c.lineTo(0, -24); c.lineTo(26, 20); c.closePath(); }\n  else if (k === '#') { wob(c, 0, 0, 46, 46, 6, 5, 1); }\n  else { c.moveTo(-30, 0); c.quadraticCurveTo(-15, -22, 0, 0); c.quadraticCurveTo(15, 22, 30, 0); }\n  c.stroke();\n  c.restore();\n}\n\nfunction heart(c, x, y, sc) {\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  c.beginPath();\n  c.moveTo(0, 14);\n  c.bezierCurveTo(-26, -4, -16, -26, 0, -12);\n  c.bezierCurveTo(16, -26, 26, -4, 0, 14);\n  c.closePath();\n  c.fillStyle = P.chip; c.fill();\n  c.fillStyle = texture('hatch', { col: P.note, gap: 4, lw: 1.6, angle: -0.9 });\n  c.fill();\n  c.strokeStyle = P.ink; c.lineWidth = 2.4; c.lineJoin = 'round'; c.stroke();\n  c.restore();\n}",
+          "into-the-right-bucket": "// ── Scene 04: Into the Right Bucket ──\nconst BX = i => 270 + i * 151.4, BY = 715, BW = 128, BH = 150;\n\nfunction wheel04(c, x, y, R, rot) {\n  c.save();\n  wob(c, x, y, R * 2, R * 2, R, 61, 1.2);\n  c.fillStyle = P.chip; c.fill();\n  c.save(); c.clip();\n  c.fillStyle = texture('hatch', { col: P.muted, gap: 7, lw: 1.3, angle: .8 });\n  c.globalAlpha = .35; c.fillRect(x - R, y - R, R * 2, R * 2);\n  c.restore();\n  c.strokeStyle = P.ink; c.lineWidth = 2.6; c.lineJoin = 'round'; c.stroke();\n  // spokes\n  c.strokeStyle = P.muted; c.lineWidth = 2; c.lineCap = 'round';\n  c.beginPath();\n  for (let k = 0; k < 8; k++) {\n    const a = -Math.PI / 2 + (k + .5) * Math.PI / 4 + rot;\n    c.moveTo(x + Math.cos(a) * R * .22, y + Math.sin(a) * R * .22);\n    c.lineTo(x + Math.cos(a) * R * .92, y + Math.sin(a) * R * .92);\n  }\n  c.stroke();\n  // numerals\n  c.fillStyle = P.ink; c.font = FD(30, 700); c.textAlign = 'center'; c.textBaseline = 'middle';\n  for (let k = 0; k < 8; k++) {\n    const a = -Math.PI / 2 + k * Math.PI / 4 + rot;\n    c.fillText(String(k + 1), x + Math.cos(a) * R * .68, y + Math.sin(a) * R * .68 + 1);\n  }\n  dot(c, x, y, 10, { fill: P.muted, shadow: false });\n  // pointer\n  c.beginPath();\n  c.moveTo(x - 13, y - R - 22); c.lineTo(x + 13, y - R - 21); c.lineTo(x + .5, y - R - 3); c.closePath();\n  c.fillStyle = P.chip; c.fill();\n  c.strokeStyle = P.muted; c.lineWidth = 2.6; c.stroke();\n  c.restore();\n}\n\nfunction bucket04(c, x, y, w, h, n, sc) {\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  const hw = w / 2, hh = h / 2;\n  const path = () => {\n    c.beginPath();\n    c.moveTo(-hw - 6, -hh);\n    c.lineTo(-hw + 6, hh - 18);\n    c.quadraticCurveTo(-hw + 9, hh + 1, -hw + 26, hh);\n    c.lineTo(hw - 26, hh + 1);\n    c.quadraticCurveTo(hw - 8, hh, hw - 6, hh - 18);\n    c.lineTo(hw + 6, -hh);\n  };\n  path(); c.closePath();\n  c.save(); c.clip();\n  c.fillStyle = texture('hatch', { col: P.muted, gap: 8, lw: 1.3, angle: .8 });\n  c.globalAlpha = .4; c.fillRect(-hw - 8, -hh, w + 16, h + 4);\n  c.restore();\n  c.lineJoin = 'round'; c.lineCap = 'round';\n  path(); c.strokeStyle = P.ink; c.lineWidth = 2.8; c.stroke();\n  c.save(); c.translate(1, -.8); c.globalAlpha *= .45; c.lineWidth = 1.3; path(); c.stroke(); c.restore();\n  // rim\n  c.strokeStyle = P.muted; c.lineWidth = 2;\n  c.beginPath(); c.moveTo(-hw - 12, -hh); c.lineTo(-hw, -hh + 1); c.moveTo(hw, -hh + 1); c.lineTo(hw + 12, -hh); c.stroke();\n  c.restore();\n  stepCircle(c, x, y + h / 2 + 28, n, sc * .9);\n}\n\nfunction card04(c, s, word, t, tc, td, yEnd, hot) {\n  if (s < t) return;\n  let x, y, sq = 0;\n  const pe = eout(seg(s, t, t + .45));\n  x = lerp(-140, 610, pe); y = 372;\n  if (s < tc) y += Math.sin(s * 9) * (s > t + .45 ? 1.5 : 0);\n  const pc = eio(seg(s, tc, tc + .25));\n  x = lerp(x, 790, pc); y = lerp(y, 528, pc);\n  const pd = seg(s, td, td + .4);\n  if (pd > 0) { const q = qpt(790, 528, BX(2), yEnd, 80, ein(pd)); x = q[0]; y = q[1]; }\n  const tl = td + .4;\n  if (s > tl) { sq = land(s, tl, .22); x += shake(s, 6.6, 5, .3) * (word === 'APPLE' ? 1 : 1); }\n  if (pc > 0 && pc < 1) streaks(c, x - 60, y, 1, .5, { len: 90, col: P.muted });\n  cell(c, x, y, 112, 52, { fill: hot ? P.now : P.ink, label: word, fs: 28, sq, seed: word.length * 5, r: 12 });\n}\n\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [3.4, 800, 450, 1], [4.1, 740, 480, 1.04], [4.9, 800, 450, 1], [6.3, 800, 450, 1], [6.9, 720, 500, 1.07]]);\n\n  // ── machine, cut open ──\n  const mp = eout(seg(s, 0, .6));\n  c.save();\n  c.globalAlpha *= mp;\n  c.translate(0, (1 - mp) * 30);\n  // cross-section walls\n  wob(c, 800, 345, 620, 300, 22, 71, 1.5);\n  wob(c, 800, 345, 572, 252, 14, 73, 1.3);\n  c.fillStyle = texture('hatch', { col: P.muted, gap: 6, lw: 1.6, angle: .78 });\n  c.fill('evenodd');\n  c.strokeStyle = P.ink; c.lineWidth = 2.6; c.lineJoin = 'round';\n  wob(c, 800, 345, 620, 300, 22, 71, 1.5); c.stroke();\n  wob(c, 800, 345, 572, 252, 14, 73, 1.3); c.lineWidth = 2; c.stroke();\n  // slot in, chute out\n  c.fillStyle = P.bg;\n  c.fillRect(486, 340, 30, 64); c.fillRect(752, 468, 76, 32);\n  c.strokeStyle = P.ink; c.lineWidth = 2.4; c.lineCap = 'round';\n  c.beginPath();\n  c.moveTo(488, 340); c.lineTo(514, 341); c.moveTo(488, 404); c.lineTo(514, 403);\n  c.moveTo(752, 470); c.lineTo(749, 506); c.moveTo(828, 470); c.lineTo(831, 506);\n  c.stroke();\n  c.restore();\n  chip(c, 'HASH MACHINE', 520, 235, pop(s, .3), { size: 20, align: 'left' });\n  chip(c, 'CUTAWAY', 1080, 235, pop(s, .45), { size: 18, align: 'right' });\n\n  // wheel\n  const r1 = -(Math.PI / 2 + 4 * Math.PI) * eout(seg(s, 1.95, 3.15));\n  const r2 = -4 * Math.PI * eout(seg(s, 5.35, 5.95));\n  const idle = Math.sin(s * 1.6) * .02 * (1 - seg(s, 1.8, 1.95));\n  wheel04(c, 900, 378, 86 * pop(s, .35, .45), r1 + r2 + idle);\n\n  // feed arrows\n  sketchArrow(c, 680, 330, 805, 360, seg(s, 1.95, 2.3), { bend: -.2, a: fade(s, 3.1, .2) });\n  sketchArrow(c, 680, 330, 805, 360, seg(s, 5.35, 5.65), { bend: -.2, a: fade(s, 5.95, .2) });\n\n  // ── buckets ──\n  const shk = shake(s, 6.6, 5, .3);\n  for (let i = 0; i < 8; i++) {\n    const sc = pop(s, .15 + i * .06, .4), bob = Math.sin(s * 1.8 + i) * 1.5;\n    bucket04(c, BX(i) + (i === 2 ? shk : 0), BY + bob, BW, BH, i + 1, sc);\n  }\n  smudge(c, 800, 800, 1180, .5 * mp);\n\n  // ── cards ──\n  card04(c, s, 'APPLE', 1.5, 3.2, 3.45, 760, s < 5);\n  burst(c, BX(2), 730, s, 3.85, { col: P.muted, n: 10, r: 80 });\n  card04(c, s, 'GRAPE', 5.0, 6.0, 6.2, 704, true);\n  burst(c, BX(2), 680, s, 6.6, { col: P.muted, n: 12, r: 95 });\n\n  if (s > 6.6) {\n    sketchArrow(c, 780, 600, BX(2) + 80, 690, seg(s, 6.65, 6.9), { bend: .25 });\n    chip(c, '2 KEYS · 1 BUCKET', 790, 588, pop(s, 6.7), { size: 20, align: 'left' });\n  }\n  c.restore();\n\n  // ── type ──\n  heading(c, 'HASH(APPLE) = 3', 800, 112, { size: 76, p: eout(seg(s, 1.5, 2.1)), a: fade(s, 4.75, .25) });\n  const cp = pop(s, 5.0, .4);\n  if (s >= 5) {\n    c.save();\n    c.translate(800, 112); c.scale(cp, cp);\n    heading(c, 'COLLISION', 0, 0, { size: 84, p: eout(seg(s, 5.0, 5.4)) });\n    c.restore();\n  }\n}"
+        },
+        "at": 1791048403461,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.2854396
+      }
+    }
+  ]
+}

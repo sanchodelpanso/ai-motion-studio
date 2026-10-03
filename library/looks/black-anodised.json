@@ -1,0 +1,285 @@
+{
+  "id": "black-anodised",
+  "name": "Black Anodised",
+  "at": 1791020487347,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1791020487347,
+      "notes": "Mix: Minimalistic Tech × Black&White Schematics.\n\nMinimalistic Tech's studio product render — one object floating in a seamless void, matte bead-blasted materials, soft large light, fine grain, one orange part and an amber glow, tiny corner captions — turned to night. The void is black, the materials are black anodised aluminium and matte black plastic, and the light is a low-key soft box with thin rim lights tracing the silhouettes.\n\nFrom Black&White Schematics come fine white hairline engravings on the surfaces (ruled panels, ticks, serials), a white boxed caps HUD label bleeding off the left edge with ▶▶▶ markers, and a faint grey grid when there is a floor. The only colour is the orange part and its amber glow. Made for security: locks, keys, vaults and machines that keep secrets.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "the-lock-takes-the-key",
+          "title": "The Lock Takes the Key",
+          "perspective": "macro detail",
+          "domain": "How HTTPS & Encryption Actually Work",
+          "brief": "Macro on a black anodised padlock with engraved tick marks around its keyhole. An orange key with a tiny engraved pattern slides in, the shackle closes, and amber light spills from the seam.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "Macro on the padlock's keyhole; the rim light traces its edge."
+            ],
+            [
+              1.5,
+              "The orange key slides in."
+            ],
+            [
+              3,
+              "The shackle clicks shut; amber light spills from the seam."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "HANDSHAKE"
+            ],
+            [
+              3,
+              "TLS SESSION"
+            ]
+          ]
+        },
+        {
+          "id": "salt-then-hash",
+          "title": "Salt, Then Hash",
+          "perspective": "cutaway or cross-section",
+          "domain": "How Passwords Are Actually Stored",
+          "brief": "A black machine whose side lifts away to show a funnel, a mixing chamber and an output slot. A white engraved tile reading 'hunter2' and an orange salt grain drop in, the chamber glows amber, and a long white hash string slides out onto a black tray.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The machine floats; its side lifts away to show the chamber."
+            ],
+            [
+              1.5,
+              "A white 'hunter2' tile drops into the funnel."
+            ],
+            [
+              3,
+              "An orange salt grain falls in after it; the chamber glows amber."
+            ],
+            [
+              5,
+              "A long hash string slides out onto the tray."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "PASSWORD + SALT"
+            ],
+            [
+              5,
+              "$2B$12$..."
+            ]
+          ]
+        },
+        {
+          "id": "one-letter-changes-everything",
+          "title": "One Letter Changes Everything",
+          "perspective": "flat front-on 2D",
+          "domain": "How Hashing Actually Works",
+          "brief": "Front-on, three black document plates in a row, each passing through a narrow engraved slot that prints a short white hash beneath it. One letter on the third plate turns orange and its hash scrambles into a completely different string.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Three black plates in a row, each with engraved lines of text."
+            ],
+            [
+              1.5,
+              "Each passes through the slot; a short white hash prints below."
+            ],
+            [
+              3.5,
+              "One letter on the third plate turns orange."
+            ],
+            [
+              4.5,
+              "Its hash scrambles into a different string."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "SHA-256"
+            ],
+            [
+              4.5,
+              "ALL DIFFERENT"
+            ]
+          ]
+        },
+        {
+          "id": "thousands-at-the-gate",
+          "title": "Thousands at the Gate",
+          "perspective": "wide establishing shot",
+          "domain": "Every Type of Cyberattack Explained",
+          "brief": "Wide: a lone black server module at the right, and a vast grid of tiny identical black bot modules at the left fading into the void. They blink amber row by row, hundreds of white hairlines converge on the server, and its HUD flips to UNDER ATTACK.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Wide: a lone server and a vast grid of tiny black bots, barely lit."
+            ],
+            [
+              1.5,
+              "The bots blink amber, row by row, toward the back."
+            ],
+            [
+              3.5,
+              "Hundreds of white hairlines converge on the server."
+            ],
+            [
+              5.5,
+              "The HUD box flips to UNDER ATTACK; the server's orange part flashes."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "STATUS: NORMAL"
+            ],
+            [
+              5.5,
+              "UNDER ATTACK"
+            ]
+          ]
+        },
+        {
+          "id": "the-forged-answer",
+          "title": "The Forged Answer",
+          "perspective": "screen or interface",
+          "domain": "How DNS Actually Works",
+          "brief": "A black display module with an engraved bezel shows a DNS lookup as white lines of text. The true answer arrives, then a forged line in orange slips in above it, and a white HUD bracket snaps around the forgery.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "A black display module floats; a query line types in white."
+            ],
+            [
+              1.5,
+              "The true answer arrives as a white line."
+            ],
+            [
+              3,
+              "A forged orange line slips in above it."
+            ],
+            [
+              4.5,
+              "A white HUD bracket snaps around the forged line."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "DNS LOOKUP"
+            ],
+            [
+              4.5,
+              "SPOOFED"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "realistic",
+        "medium": "Low-key studio product render: matte black anodised aluminium and black plastic objects floating in a black void, with white hairline engravings, a single orange part and one amber glow, finished with fine grain.",
+        "palette": {
+          "paper": "#0B0B0C",
+          "inks": [
+            {
+              "color": "#1C1D1F",
+              "role": "black anodised aluminium housings, the main body"
+            },
+            {
+              "color": "#3A3B3E",
+              "role": "rim-lit edges and chamfer highlights"
+            },
+            {
+              "color": "#ECECEC",
+              "role": "white hairline engravings, HUD boxes and type"
+            },
+            {
+              "color": "#8A8B8E",
+              "role": "grey secondary engravings, faint floor grid, inactive labels"
+            },
+            {
+              "color": "#CC4F2A",
+              "role": "the single orange part: the key, the live element"
+            },
+            {
+              "color": "#FFA126",
+              "role": "amber glow: signal, something live, blooming on black metal"
+            }
+          ],
+          "limit": 6
+        },
+        "texture": "Fine monochrome noise grain at about 1 px over the whole frame; bead-blast micro-stipple shows on anodised surfaces where the rim light grazes them.",
+        "shading": "Low key: a soft top-left box light skims the top faces and thin cool rim lights trace silhouettes against the black; faces fall off quickly into near-black. Matte and physically based, with soft speculars only on chamfers.",
+        "shadows": "Soft, barely visible contact shadows and occlusion within the blacks. The only light thrown onto surfaces is the amber bloom from emissive parts. Never a hard shadow.",
+        "line": "No outlines. Edges read through rim light and chamfer highlights. White hairline engravings about 1 px on surfaces: ruled panels, tick marks, glyphs and serials.",
+        "camera": {
+          "projection": "perspective",
+          "lens": 85,
+          "note": "Slightly elevated three-quarter view tilted about 20°, subject centred at about 60% of frame height floating in black. Long lens; slow push-ins and orbits."
+        },
+        "composition": "Sparse: one hero object in a black void, or a strict grid of identical black modules, with only one orange element per frame. A white boxed HUD label bleeds off the upper-left edge; tiny lowercase captions sit in the other corners.",
+        "type": "Two voices. HUD: white neo-grotesk caps inside a 2 px white rectangle bleeding off the left edge, with ▶▶▶ markers on a second line. Captions: tiny lowercase light grotesk in grey in the top corners. On objects: engraved white monoline glyphs and serials.",
+        "signatures": [
+          "Matte black anodised metal floating in a black void, read only through soft rim light and chamfer highlights",
+          "Fine white hairline engravings on surfaces: ruled panels, ticks and serials",
+          "Exactly one orange part per frame, with a single amber glow blooming on the black metal",
+          "A white boxed caps HUD label bleeding off the left edge with ▶▶▶ markers",
+          "Fine film grain across the dark frame"
+        ],
+        "avoid": [
+          "Glossy chrome, mirror reflections or wet-look surfaces",
+          "Neon cyan, blue or green glows, or cyberpunk colour",
+          "Light or grey backgrounds",
+          "Outlines, cel shading or flat vector fills",
+          "More than one accent colour",
+          "Busy environments, rooms or desks",
+          "Bold display type inside the scene"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "the orange part, with its amber glow"
+          },
+          {
+            "label": "inactive",
+            "treatment": "black metal with grey engravings and no glow"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a white HUD bracket around the object"
+          },
+          {
+            "label": "error",
+            "treatment": "the amber glow cuts out and the HUD text flips to a blinking 'DENIED'"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "const P = {\n  bg: '#0B0B0C',\n  bg2: '#1C1D1F',\n  ink: '#ECECEC',\n  ind: '#0B0B0C',\n  muted: '#8A8B8E',\n  dim: '#3A3B3E',\n  shadow: '#050506',\n  deep: '#070708',\n  accent: '#FFA126',\n  warn: '#CC4F2A',\n  // colour language\n  body: '#1C1D1F',      // black anodised aluminium housings, the main body\n  rim: '#3A3B3E',       // rim-lit edges and chamfer highlights\n  engrave: '#ECECEC',   // white hairline engravings, HUD boxes and type\n  inactive: '#8A8B8E',  // grey secondary engravings, faint floor grid, inactive labels\n  key: '#CC4F2A',       // the single orange part: the key, the live element\n  glow: '#FFA126',      // amber glow: signal, something live\n  // tints of the above\n  bodyHi: '#2B2C2F', bodyLo: '#101112', keyHi: '#E2683F', keyLo: '#8E3720'\n};\n\nconst LOOK = {\n  shadow: true,\n  r: 6,\n  line: null,\n  font: '\"Archivo Variable\", \"DM Sans Variable\", sans-serif',\n  weight: 500,\n  mono: '\"DM Mono\", \"JetBrains Mono\", monospace'\n};\n\nfunction background(c, s) {\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n  // low-key soft box, top left, drifting very slowly\n  const lx = 520 + Math.sin(s * 0.12) * 40, ly = 240 + Math.cos(s * 0.09) * 20;\n  const g = c.createRadialGradient(lx, ly, 0, lx, ly, 950);\n  g.addColorStop(0, 'rgba(58,59,62,0.20)');\n  g.addColorStop(0.5, 'rgba(58,59,62,0.06)');\n  g.addColorStop(1, 'rgba(58,59,62,0)');\n  c.fillStyle = g;\n  c.fillRect(0, 0, W, H);\n  vignette(c, 0.6);\n}\n\nfunction overlay(c, s) {\n  grain(c, s, { amount: 0.07, col: P.ink, size: 1, density: 0.45, boil: 12, mode: 'screen' });\n  grain(c, s, { amount: 0.18, col: P.shadow, size: 1, density: 0.4, boil: 12, mode: 'multiply' });\n}\n\n// glow(c, x, y, r, a = 1): the amber bloom of something live, added onto the black\nfunction glow(c, x, y, r, a = 1) {\n  a = clamp(a);\n  if (r <= 0 || a <= 0) return;\n  c.save();\n  c.globalCompositeOperation = 'lighter';\n  const g = c.createRadialGradient(x, y, 0, x, y, r);\n  g.addColorStop(0, `rgba(255,161,38,${0.5 * a})`);\n  g.addColorStop(0.3, `rgba(255,161,38,${0.16 * a})`);\n  g.addColorStop(1, 'rgba(255,161,38,0)');\n  c.fillStyle = g;\n  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n\n// slab(c, x, y, w, h, {r, a, rules, ticks, serial, lit, cheap, shadow}): a black anodised block centred on x, y; rules = ruled engraved lines, ticks = tick marks, lit 0–1 amber light on its face\nfunction slab(c, x, y, w, h, o = {}) {\n  const { r = 10, a = 1, rules = 0, ticks = 0, serial = null, lit = 0, cheap = false, shadow = true } = o;\n  if (w <= 0 || h <= 0) return;\n  const rad = Math.max(0, Math.min(r, w / 2, h / 2));\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y);\n  if (cheap) {\n    c.fillStyle = P.body; rr(c, -w / 2, -h / 2, w, h, rad); c.fill();\n    c.fillStyle = P.rim; c.fillRect(-w / 2 + rad, -h / 2, w - 2 * rad, Math.max(1, h * 0.04));\n    c.restore(); return;\n  }\n  if (shadow) {\n    c.save();\n    c.translate(0, h / 2 + 6);\n    c.scale(w * 0.6, h * 0.06 + 8);\n    const sg = c.createRadialGradient(0, 0, 0, 0, 0, 1);\n    sg.addColorStop(0, 'rgba(5,5,6,0.6)'); sg.addColorStop(1, 'rgba(5,5,6,0)');\n    c.fillStyle = sg; c.beginPath(); c.arc(0, 0, 1, 0, Math.PI * 2); c.fill();\n    c.restore();\n  }\n  const bg = c.createLinearGradient(-w / 2, -h / 2, w * 0.2, h / 2);\n  bg.addColorStop(0, P.bodyHi); bg.addColorStop(0.35, P.body); bg.addColorStop(1, P.bodyLo);\n  c.fillStyle = bg; rr(c, -w / 2, -h / 2, w, h, rad); c.fill();\n  // bead-blast stipple where the light grazes\n  c.save();\n  rr(c, -w / 2, -h / 2, w, h, rad); c.clip();\n  c.globalAlpha *= 0.16;\n  c.fillStyle = texture('grain', { col: P.muted, size: 1, density: 0.3 });\n  c.fillRect(-w / 2, -h / 2, w, h * 0.3);\n  c.restore();\n  if (lit > 0) {\n    c.save();\n    rr(c, -w / 2, -h / 2, w, h, rad); c.clip();\n    c.globalCompositeOperation = 'lighter';\n    const lg = c.createRadialGradient(0, -h / 2, 0, 0, -h / 2, w * 0.8);\n    lg.addColorStop(0, `rgba(255,161,38,${0.32 * clamp(lit)})`); lg.addColorStop(1, 'rgba(255,161,38,0)');\n    c.fillStyle = lg; c.fillRect(-w / 2, -h / 2, w, h);\n    c.restore();\n  }\n  // rim light and chamfer highlight\n  c.strokeStyle = P.rim; c.lineWidth = 1.2; rr(c, -w / 2, -h / 2, w, h, rad); c.stroke();\n  const hg = c.createLinearGradient(-w / 2, 0, w / 2, 0);\n  hg.addColorStop(0, 'rgba(138,139,142,0)'); hg.addColorStop(0.3, 'rgba(200,200,202,0.55)'); hg.addColorStop(1, 'rgba(138,139,142,0)');\n  c.strokeStyle = hg; c.lineWidth = 1.5;\n  c.beginPath(); c.moveTo(-w / 2 + rad, -h / 2 + 0.8); c.lineTo(w / 2 - rad, -h / 2 + 0.8); c.stroke();\n  const vg = c.createLinearGradient(0, -h / 2, 0, h / 2);\n  vg.addColorStop(0, 'rgba(160,160,162,0.4)'); vg.addColorStop(0.6, 'rgba(58,59,62,0)');\n  c.strokeStyle = vg;\n  c.beginPath(); c.moveTo(-w / 2 + 0.8, -h / 2 + rad); c.lineTo(-w / 2 + 0.8, h / 2 - rad); c.stroke();\n  // engravings\n  const pad = Math.min(24, w * 0.08, h * 0.12);\n  c.lineWidth = 1;\n  if (rules > 0) {\n    c.save();\n    c.globalAlpha *= 0.5; c.strokeStyle = P.engrave;\n    c.strokeRect(-w / 2 + pad, -h / 2 + pad, w - 2 * pad, h - 2 * pad);\n    c.strokeStyle = P.inactive;\n    for (let i = 1; i <= rules; i++) {\n      const yy = -h / 2 + pad + (h - 2 * pad) * i / (rules + 1);\n      c.beginPath(); c.moveTo(-w / 2 + pad * 1.6, yy); c.lineTo(w / 2 - pad * 1.6, yy); c.stroke();\n    }\n    c.restore();\n  }\n  if (ticks > 0) {\n    c.save();\n    c.globalAlpha *= 0.6; c.strokeStyle = P.engrave;\n    for (let i = 0; i <= ticks; i++) {\n      const xx = -w / 2 + pad + (w - 2 * pad) * i / ticks, l = i % 5 === 0 ? 10 : 5;\n      c.beginPath(); c.moveTo(xx, h / 2 - pad * 0.6); c.lineTo(xx, h / 2 - pad * 0.6 - l); c.stroke();\n    }\n    c.restore();\n  }\n  if (serial) {\n    c.font = FM(Math.max(9, Math.min(14, h * 0.06)), 400);\n    c.fillStyle = P.inactive; c.textAlign = 'right'; c.textBaseline = 'alphabetic';\n    c.fillText(serial, w / 2 - pad, h / 2 - pad * 0.5);\n  }\n  c.restore();\n}\n\n// hud(c, text, s, t0 = 0, {y, size, sub, out}): the white boxed caps label bleeding off the left edge, ▶▶▶ markers beneath; slides in at t0, leaves at out\nfunction hud(c, text, s, t0 = 0, o = {}) {\n  const { y = 58, size = 28, sub = '▶▶▶', out = Infinity } = o;\n  const a = seg(s, t0, t0 + 0.15) * fade(s, out, 0.3);\n  if (a <= 0) return;\n  const p = expo(seg(s, t0, t0 + 0.45));\n  c.save();\n  c.font = FD(size, 600);\n  const tw = c.measureText(text).width, bw = 80 + tw + 30, bh = size * 1.75;\n  const fl = s - t0 < 0.4 ? (hash(Math.floor(s * 30), 7) > 0.3 ? 1 : 0.4) : 1;\n  c.globalAlpha *= a * fl;\n  c.translate(-bw * (1 - p), 0);\n  c.strokeStyle = P.engrave; c.lineWidth = 2;\n  c.strokeRect(-4, y, bw + 4, bh);\n  c.fillStyle = P.engrave; c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText(text, 80, y + bh / 2 + 1);\n  c.font = FM(size * 0.6, 500);\n  const ch = [...sub], step = size * 0.62, lead = Math.floor(s * 5) % ch.length;\n  ch.forEach((m, i) => {\n    c.globalAlpha = a * fl * (i === lead ? 1 : 0.55);\n    c.fillText(m, 80 + i * step, y + bh + size * 0.75);\n  });\n  c.restore();\n}\n\n// caption(c, text, corner = 'tr', a = 1): a tiny lowercase grey caption in a corner ('tr', 'br', 'bl', 'tl')\nfunction caption(c, text, corner = 'tr', a = 1) {\n  const pos = { tr: [1520, 62, 'right'], br: [1520, 842, 'right'], bl: [80, 842, 'left'], tl: [80, 62, 'left'] }[corner] || [1520, 62, 'right'];\n  c.save();\n  c.globalAlpha *= clamp(a);\n  c.font = FD(17, 300); c.fillStyle = P.inactive;\n  c.textAlign = pos[2]; c.textBaseline = 'middle';\n  c.fillText(String(text).toLowerCase(), pos[0], pos[1]);\n  c.restore();\n}\n\n// padlock(c, x, y, sc = 1, {shut 0–1, glow 0–1, a, serial}): a black anodised padlock, ticks round its keyhole; returns the keyhole's {kx, ky}\nfunction padlock(c, x, y, sc = 1, o = {}) {\n  const { shut = 1, glow: gl = 0, a = 1, serial = 'ba-07 · 4471' } = o;\n  const lift = (1 - clamp(shut)) * 80, top = -50, R = 96, ky = top + 140;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y); c.scale(sc, sc);\n  const sh = () => {\n    c.beginPath();\n    c.moveTo(-R, top + 30); c.lineTo(-R, top - 110 - lift);\n    c.arc(0, top - 110 - lift, R, Math.PI, 0);\n    c.lineTo(R, top + 30 - lift);\n  };\n  c.lineCap = 'butt';\n  sh(); c.strokeStyle = P.rim; c.lineWidth = 40; c.stroke();\n  const sg = c.createLinearGradient(-R - 20, 0, R + 20, 0);\n  sg.addColorStop(0, P.bodyLo); sg.addColorStop(0.3, P.bodyHi); sg.addColorStop(0.6, P.body); sg.addColorStop(1, P.bodyLo);\n  sh(); c.strokeStyle = sg; c.lineWidth = 36; c.stroke();\n  slab(c, 0, top + 130, 340, 260, { r: 26, serial });\n  if (gl > 0) {\n    c.save();\n    c.globalCompositeOperation = 'lighter';\n    c.globalAlpha *= clamp(gl);\n    c.fillStyle = P.glow; c.fillRect(-150, top - 1, 300, 2);\n    c.restore();\n    glow(c, 0, top, 240, gl * 0.8);\n  }\n  c.save();\n  c.strokeStyle = P.engrave; c.lineWidth = 1;\n  for (let i = 0; i < 36; i++) {\n    const an = i / 36 * Math.PI * 2, l = i % 9 === 0 ? 14 : i % 3 === 0 ? 9 : 5;\n    c.globalAlpha = a * (i % 9 === 0 ? 0.9 : 0.55);\n    c.beginPath();\n    c.moveTo(Math.cos(an) * 58, ky + Math.sin(an) * 58);\n    c.lineTo(Math.cos(an) * (58 + l), ky + Math.sin(an) * (58 + l));\n    c.stroke();\n  }\n  c.globalAlpha = a * 0.4;\n  c.beginPath(); c.arc(0, ky, 50, 0, Math.PI * 2); c.stroke();\n  c.restore();\n  c.fillStyle = P.deep;\n  c.beginPath(); c.arc(0, ky - 8, 15, 0, Math.PI * 2); c.fill();\n  c.beginPath(); c.moveTo(-9, ky); c.lineTo(9, ky); c.lineTo(14, ky + 32); c.lineTo(-14, ky + 32); c.closePath(); c.fill();\n  c.strokeStyle = P.rim; c.lineWidth = 1;\n  c.beginPath(); c.arc(0, ky - 8, 15, Math.PI * 1.1, Math.PI * 1.9); c.stroke();\n  c.restore();\n  return { kx: x, ky: y + ky * sc };\n}\n\n// key(c, x, y, sc = 1, {rot, a, gl}): the orange key pointing right, tip at x + 122·sc, with an engraved pattern and its amber bloom\nfunction key(c, x, y, sc = 1, o = {}) {\n  const { rot = 0, a = 1, gl = 1 } = o;\n  glow(c, x, y, 190 * sc, 0.35 * gl * a);\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y); c.rotate(rot); c.scale(sc, sc);\n  const g = c.createLinearGradient(0, -50, 0, 50);\n  g.addColorStop(0, P.keyHi); g.addColorStop(0.45, P.key); g.addColorStop(1, P.keyLo);\n  c.fillStyle = g;\n  c.beginPath(); c.arc(-110, 0, 46, 0, Math.PI * 2); c.moveTo(-92, 0); c.arc(-110, 0, 18, 0, Math.PI * 2, true); c.fill('evenodd');\n  c.fillRect(-68, -11, 190, 22);\n  c.beginPath();\n  c.moveTo(40, 11); c.lineTo(40, 30); c.lineTo(56, 30); c.lineTo(62, 20); c.lineTo(76, 20);\n  c.lineTo(80, 34); c.lineTo(96, 34); c.lineTo(102, 22); c.lineTo(122, 11); c.closePath(); c.fill();\n  c.strokeStyle = 'rgba(255,161,38,0.6)'; c.lineWidth = 1.5;\n  c.beginPath(); c.moveTo(-66, -10.3); c.lineTo(121, -10.3); c.stroke();\n  c.beginPath(); c.arc(-110, 0, 45, Math.PI * 1.05, Math.PI * 1.7); c.stroke();\n  c.strokeStyle = P.engrave; c.lineWidth = 1; c.globalAlpha *= 0.65;\n  for (let i = 0; i < 16; i++) {\n    const an = i / 16 * Math.PI * 2;\n    c.beginPath();\n    c.moveTo(-110 + Math.cos(an) * 28, Math.sin(an) * 28);\n    c.lineTo(-110 + Math.cos(an) * (i % 4 === 0 ? 38 : 33), Math.sin(an) * (i % 4 === 0 ? 38 : 33));\n    c.stroke();\n  }\n  c.beginPath(); c.moveTo(-58, 0); c.lineTo(112, 0); c.stroke();\n  for (let xx = -50; xx <= 30; xx += 10) {\n    c.beginPath(); c.moveTo(xx, -6); c.lineTo(xx, xx % 20 === 0 ? -2 : -4); c.stroke();\n  }\n  c.restore();\n}\n\n// module(c, x, y, sc = 1, {lit 0–1, label, a, cheap, leds}): a black server / bot unit 220×110 at sc; cheap (default when sc < .35) for big grids\nfunction module(c, x, y, sc = 1, o = {}) {\n  const { lit = 0, label = '', a = 1, cheap = sc < 0.35, leds = 4 } = o;\n  const w = 220 * sc, h = 110 * sc;\n  if (cheap) {\n    c.save();\n    c.globalAlpha *= a;\n    c.fillStyle = P.body; c.fillRect(x - w / 2, y - h / 2, w, h);\n    c.fillStyle = P.rim; c.fillRect(x - w / 2, y - h / 2, w, Math.max(1, h * 0.06));\n    if (lit > 0) {\n      c.globalAlpha *= clamp(lit);\n      c.fillStyle = P.glow; c.fillRect(x - w * 0.38, y - h * 0.1, Math.max(1.5, w * 0.12), Math.max(1.5, h * 0.2));\n      c.globalAlpha *= 0.22; c.fillRect(x - w * 0.5, y - h * 0.5, w * 0.5, h);\n    }\n    c.restore();\n    return;\n  }\n  c.save();\n  c.globalAlpha *= a;\n  slab(c, x, y, w, h, { r: 8 * sc, lit: lit * 0.6, serial: label ? null : 'srv · 0' + Math.floor(hash(Math.round(x), Math.round(y)) * 90 + 10) });\n  c.strokeStyle = P.inactive; c.lineWidth = 1; c.globalAlpha *= 0.7;\n  for (let i = 0; i < 6; i++) {\n    const vx = x + w * 0.05 + i * w * 0.06;\n    c.beginPath(); c.moveTo(vx, y - h * 0.25); c.lineTo(vx, y + h * 0.15); c.stroke();\n  }\n  c.globalAlpha = a;\n  for (let i = 0; i < leds; i++) {\n    const lx = x - w * 0.38 + i * w * 0.07, on = i === 0 && lit > 0;\n    c.fillStyle = on ? P.glow : P.rim;\n    c.beginPath(); c.arc(lx, y - h * 0.18, Math.max(1, 3.5 * sc), 0, Math.PI * 2); c.fill();\n    if (on) glow(c, lx, y - h * 0.18, 60 * sc, lit);\n  }\n  if (label) {\n    c.font = FM(Math.max(9, 13 * sc), 400); c.fillStyle = P.engrave; c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillText(label, x - w * 0.42, y + h * 0.22);\n  }\n  c.restore();\n}\n\n// plate(c, x, y, sc = 1, {text, hi, a, lines, glowA, serial}): a black document plate 240×320 at sc; its engraved title letter at index hi turns orange\nfunction plate(c, x, y, sc = 1, o = {}) {\n  const { text = 'INVOICE', hi = -1, a = 1, lines = 5, glowA = 1, serial = 'doc · 01' } = o;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y); c.scale(sc, sc);\n  slab(c, 0, 0, 240, 320, { r: 10, serial });\n  c.font = FM(30, 500); c.textBaseline = 'middle'; c.textAlign = 'left';\n  const chars = [...text], cw = c.measureText('M').width, x0 = -chars.length * cw / 2;\n  chars.forEach((ch, i) => {\n    if (i === hi) { glow(c, x0 + i * cw + cw / 2, -100, 60, glowA * 0.8); c.fillStyle = P.key; }\n    else c.fillStyle = P.engrave;\n    c.fillText(ch, x0 + i * cw, -100);\n  });\n  c.strokeStyle = P.engrave; c.lineWidth = 1; c.globalAlpha *= 0.6;\n  c.beginPath(); c.moveTo(-90, -76); c.lineTo(90, -76); c.stroke();\n  c.strokeStyle = P.inactive;\n  for (let i = 0; i < lines; i++) {\n    const yy = -40 + i * 26, ww = 180 * (0.55 + 0.45 * hash(i, 3));\n    c.beginPath(); c.moveTo(-90, yy); c.lineTo(-90 + ww, yy); c.stroke();\n  }\n  c.restore();\n}\n\n// hexStr(seed, n = 16): a stable hex string n characters long, for hashes; a new seed gives a completely different one\nfunction hexStr(seed, n = 16) {\n  let t = '';\n  for (let i = 0; i < n; i++) t += '0123456789abcdef'[Math.min(15, Math.floor(hash(seed, i) * 16))];\n  return t;\n}\n\n// bracket(c, x, y, w, h, p, {label, col, lw, len}): white HUD corner brackets snapping round a w×h area centred on x, y as p goes 0→1, with an optional boxed tag\nfunction bracket(c, x, y, w, h, p = 1, o = {}) {\n  const { label = '', col = P.engrave, lw = 2, len = 24 } = o;\n  if (p <= 0) return;\n  const q = bout(clamp(p)), off = (1 - q) * 40, hw = w / 2 + off, hh = h / 2 + off;\n  c.save();\n  c.globalAlpha *= clamp(p * 3);\n  c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'square';\n  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {\n    c.beginPath();\n    c.moveTo(x + sx * hw, y + sy * (hh - len));\n    c.lineTo(x + sx * hw, y + sy * hh);\n    c.lineTo(x + sx * (hw - len), y + sy * hh);\n    c.stroke();\n  }\n  if (label) {\n    c.font = FD(16, 600);\n    const tw = c.measureText(label).width;\n    c.fillStyle = col; c.fillRect(x - hw, y - hh - 28, tw + 18, 22);\n    c.fillStyle = P.ind; c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillText(label, x - hw + 9, y - hh - 16);\n  }\n  c.restore();\n}",
+        "scenes": {
+          "the-lock-takes-the-key": "// pure: rim-light trace around a rounded rect drawn on with a dash, p 0→1\nfunction rimTrace(c, x, y, w, h, r, p, a = 1) {\n  if (p <= 0) return;\n  const L = 2 * (w + h) - 8 * r + 2 * Math.PI * r;\n  c.save();\n  c.globalAlpha *= a;\n  c.lineWidth = 2;\n  c.strokeStyle = P.engrave;\n  c.setLineDash([L * clamp(p), L + 10]);\n  c.beginPath();\n  c.moveTo(x - w / 2 + r, y - h / 2);\n  c.lineTo(x + w / 2 - r, y - h / 2);\n  c.arcTo(x + w / 2, y - h / 2, x + w / 2, y - h / 2 + r, r);\n  c.lineTo(x + w / 2, y + h / 2 - r);\n  c.arcTo(x + w / 2, y + h / 2, x + w / 2 - r, y + h / 2, r);\n  c.lineTo(x - w / 2 + r, y + h / 2);\n  c.arcTo(x - w / 2, y + h / 2, x - w / 2, y + h / 2 - r, r);\n  c.lineTo(x - w / 2, y - h / 2 + r);\n  c.arcTo(x - w / 2, y - h / 2, x - w / 2 + r, y - h / 2, r);\n  c.stroke();\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const LX = 800, LY = 420, SC = 1.4;\n  const KX = LX, KY = LY + 90 * SC;\n\n  // shackle: open, then clicks shut at 3.0 with a small ring-out\n  let shut = ein(seg(s, 2.72, 3.0));\n  if (s > 3) shut = 1 + Math.sin((s - 3) * 38) * Math.exp(-(s - 3) * 9) * 0.05;\n  const lit = seg(s, 3.0, 3.25) * (0.85 + 0.15 * Math.sin(s * 4)) + 0.25 * Math.exp(-Math.max(0, s - 3) * 3) * (s >= 3 ? 1 : 0);\n\n  c.save();\n  const sh = shake(s, 3.0, 9, 0.3);\n  c.translate(sh, sh * 0.5);\n  camera(c, s, [\n    [0, KX, KY, 2.5],\n    [1.4, KX - 20, KY, 2.25],\n    [2.5, KX - 60, KY - 30, 1.7],\n    [3.3, 800, 430, 1.05],\n    [5, 800, 425, 1.1]\n  ]);\n\n  // the lock\n  padlock(c, LX, LY + Math.sin(s * 1.3) * 2, SC, { shut, glow: lit, serial: 'tls · 1.3 · 4471' });\n\n  // rim light traces the keyhole, then the body edge\n  const rp = eio(seg(s, 0.1, 1.4));\n  ring(c, KX, KY, 74, rp, { col: P.engrave, lw: 1.6, from: -Math.PI * 0.75 });\n  glow(c, KX + Math.cos(-Math.PI * 0.75 + rp * Math.PI * 2) * 74, KY + Math.sin(-Math.PI * 0.75 + rp * Math.PI * 2) * 74, 30, rp < 1 && rp > 0 ? 0.25 : 0);\n  rimTrace(c, LX, LY + 80 * SC, 340 * SC, 260 * SC, 26 * SC, eio(seg(s, 0.6, 2.4)), 0.35 * (1 - seg(s, 3.2, 4)) + 0.1);\n\n  // the orange key slides in from the left, tip to the keyhole, then turns\n  if (s >= 1.5) {\n    const ksc = lerp(1.1, 0.75, eout(seg(s, 1.5, 2.5)));\n    const kin_ = expo(seg(s, 1.5, 2.45));\n    const tipX = lerp(KX - 900, KX, kin_);\n    const kx = tipX - 122 * ksc, ky = KY + 2;\n    const turn = eio(seg(s, 2.45, 2.85));\n    c.save();\n    streaks(c, kx - 150 * ksc, ky, 1, (1 - seg(s, 1.9, 2.4)) * 0.4, { len: 220, col: P.rim });\n    c.translate(0, ky);\n    c.scale(1, lerp(1, 0.35, turn) * (1 - land(s, 2.45, 0.08)));\n    c.translate(0, -ky);\n    key(c, kx, ky, ksc, { gl: 0.6 + 0.4 * lit });\n    c.restore();\n  }\n\n  // the click\n  burst(c, LX, LY - 50 * SC, s, 3.0, { col: P.glow, n: 12, r: 110 });\n  c.restore();\n\n  flash(c, 0.12 * fade(s, 3.0, 0.25) * (s >= 3 ? 1 : 0), P.glow);\n\n  // HUD and captions\n  hud(c, 'HANDSHAKE', s, 0.5, { out: 2.8 });\n  hud(c, 'TLS SESSION', s, 3.0);\n  caption(c, 'how https & encryption actually work', 'tr', seg(s, 0.2, 0.8));\n  caption(c, 'macro · keyhole · ' + (s < 3 ? 'open' : 'sealed'), 'br', seg(s, 0.4, 1));\n}",
+          "one-letter-changes-everything": "function draw(c, s, d) {\n  const X = [400, 800, 1200];\n  const BEFORE = ['ALICE', 'BOB-42', 'PAY 100'];\n  const changed = s >= 3.5;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [3.3, 800, 450, 1], [4.1, 880, 460, 1.06], [6, 880, 465, 1.075]]);\n\n  // print glow under each slot as its plate passes\n  for (let i = 0; i < 3; i++) {\n    const tp = 1.5 + i * 0.45;\n    let g = Math.sin(Math.PI * seg(s, tp, tp + 0.7));\n    if (i === 2) g = Math.max(g, Math.sin(Math.PI * seg(s, 4.3, 5.1)));\n    glow(c, X[i], 600, 220, g * 0.9);\n  }\n\n  // the three plates\n  for (let i = 0; i < 3; i++) {\n    const tin = 0.1 + i * 0.12;\n    const y0 = lerp(-260, 320, eout(seg(s, tin, tin + 0.55)));\n    const tp = 1.5 + i * 0.45;\n    let dip = Math.sin(Math.PI * eio(seg(s, tp, tp + 0.6))) * 70;\n    if (i === 2) dip += Math.sin(Math.PI * eio(seg(s, 4.2, 4.8))) * 55;\n    const bob = Math.sin(s * 1.6 + i * 1.3) * 3;\n    const isLive = i === 2 && changed;\n    const text = isLive ? 'PAY 900' : BEFORE[i];\n    const sq = 1 + land(s, tin + 0.55, 0.06);\n    c.save();\n    c.translate(X[i], y0 + dip + bob);\n    c.scale(1 / Math.sqrt(sq), sq);\n    plate(c, 0, 0, 0.75, {\n      text, hi: isLive ? 4 : -1, lines: 5,\n      glowA: isLive ? pop(s, 3.5, 0.4) : 0,\n      serial: 'doc · 0' + (i + 1)\n    });\n    c.restore();\n  }\n  // the changed letter: a flick of light\n  if (changed) {\n    burst(c, X[2] + 22, 320 - 75 + Math.sin(s * 1.6 + 2.6) * 3, s, 3.5, { col: P.glow, n: 10, r: 55 });\n  }\n\n  // the slot bar\n  slab(c, 800, 600, 1320, 72, { r: 8, ticks: 60, serial: 'sha-256 · unit 03' });\n  for (let i = 0; i < 3; i++) {\n    c.fillStyle = P.deep;\n    c.fillRect(X[i] - 110, 594, 220, 9);\n    c.strokeStyle = P.rim; c.lineWidth = 1;\n    c.beginPath(); c.moveTo(X[i] - 110, 604); c.lineTo(X[i] + 110, 604); c.stroke();\n    const tp = 1.5 + i * 0.45;\n    let live = Math.sin(Math.PI * seg(s, tp, tp + 0.7));\n    if (i === 2) live = Math.max(live, Math.sin(Math.PI * seg(s, 4.3, 5.1)));\n    if (live > 0) {\n      c.save();\n      c.globalCompositeOperation = 'lighter';\n      c.globalAlpha = live;\n      c.fillStyle = P.glow;\n      c.fillRect(X[i] - 108, 597, 216, 3);\n      c.restore();\n    }\n  }\n  // orange status indicator: the one orange part until the letter takes over\n  const ind = 1 - seg(s, 3.4, 3.6);\n  if (ind > 0) {\n    c.save();\n    c.globalAlpha = ind;\n    c.fillStyle = P.key;\n    rr(c, 1388, 592, 34, 12, 3); c.fill();\n    c.restore();\n    glow(c, 1405, 598, 70, ind * (0.6 + 0.2 * Math.sin(s * 4)));\n  }\n\n  // hash strings printed below\n  for (let i = 0; i < 3; i++) {\n    const t0 = 1.75 + i * 0.45;\n    if (i === 2 && s >= 4.5) hashLine(c, X[i], 700, s, 4.5, 77, 0.75);\n    else if (!(i === 2 && s >= 4.3)) hashLine(c, X[i], 700, s, t0, 11 + i * 5, 0.45);\n    else hashLine(c, X[i], 700, s, -10, 11 + i * 5, 0.45, true);\n  }\n\n  // brackets on the outputs\n  for (let i = 0; i < 3; i++) {\n    bracket(c, X[i], 700, 270, 64, seg(s, 4.6 + i * 0.08, 4.95 + i * 0.08), { len: 16 });\n  }\n  bracket(c, X[2], 320, 210, 270, seg(s, 3.5, 3.85) * fade(s, 4.4, 0.3), { label: 'EDIT · 1 CHAR', len: 20 });\n  c.restore();\n\n  // type\n  hud(c, 'SHA-256', s, 1.5, { out: 4.3 });\n  hud(c, 'ALL DIFFERENT', s, 4.5);\n  caption(c, 'how hashing actually works', 'tr');\n  caption(c, '03 · one letter changes everything', 'br', seg(s, 0.3, 0.8));\n}\n\n// hashLine: a short hash printed out of the slot; unrevealed characters flicker in grey\nfunction hashLine(c, x, y, s, t0, seed, dur, scrambling = false) {\n  if (s < t0 && !scrambling) return;\n  const n = 12, str = hexStr(seed, n);\n  const k = scrambling ? 0 : Math.floor(seg(s, t0, t0 + dur) * n + 0.0001);\n  const rise = scrambling ? 0 : (1 - eout(seg(s, t0, t0 + 0.3))) * -26;\n  c.save();\n  c.font = FM(30, 500);\n  c.textBaseline = 'middle'; c.textAlign = 'left';\n  const cw = c.measureText('0').width, x0 = x - n * cw / 2;\n  c.globalAlpha = scrambling ? 1 : seg(s, t0, t0 + 0.15);\n  const fr = Math.floor(s * 30);\n  for (let j = 0; j < n; j++) {\n    if (j < k) { c.fillStyle = P.engrave; c.fillText(str[j], x0 + j * cw, y + rise); }\n    else {\n      const ch = '0123456789abcdef'[Math.min(15, Math.floor(hash(fr + seed * 13, j) * 16))];\n      c.fillStyle = P.inactive;\n      c.fillText(ch, x0 + j * cw, y + rise);\n    }\n  }\n  // engraved rule and serial under it\n  c.globalAlpha *= 0.5;\n  c.strokeStyle = P.inactive; c.lineWidth = 1;\n  c.beginPath(); c.moveTo(x0, y + 26); c.lineTo(x0 + n * cw, y + 26); c.stroke();\n  c.font = FM(12, 400); c.fillStyle = P.inactive;\n  c.fillText('out · ' + String(seed).padStart(3, '0'), x0, y + 42);\n  c.restore();\n}",
+          "salt-then-hash": "function draw(c, s, d) {\n  const bob = Math.sin(s * 1.3) * 5, mx = 720, my = 470 + bob;\n  const cx = mx, cy = my - 15, cw = 380, ch = 290;\n  const gA = eout(seg(s, 3.3, 4.2)) * (0.85 + 0.15 * Math.sin(s * 5));\n  const sh = shake(s, 3.6, 6, 0.3);\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1.05], [1.4, 780, 430, 1], [3, 740, 450, 1.06], [4.8, 760, 460, 1.04], [5.6, 920, 520, 1.08], [7, 940, 530, 1.1]]);\n  c.translate(sh, 0);\n\n  // floor shadow under the floating machine\n  c.save();\n  c.translate(mx + 120, 760);\n  c.scale(520, 26);\n  const fg = c.createRadialGradient(0, 0, 0, 0, 0, 1);\n  fg.addColorStop(0, 'rgba(5,5,6,0.8)'); fg.addColorStop(1, 'rgba(5,5,6,0)');\n  c.fillStyle = fg; c.beginPath(); c.arc(0, 0, 1, 0, Math.PI * 2); c.fill();\n  c.restore();\n\n  // tray\n  slab(c, 1225, my + 175, 500, 24, { r: 4, ticks: 40 });\n\n  // funnel\n  const ft = my - 330, fn = my - 200;\n  c.save();\n  c.beginPath();\n  c.moveTo(mx - 160, ft); c.lineTo(mx + 160, ft); c.lineTo(mx + 90, fn); c.lineTo(mx - 90, fn); c.closePath();\n  const fgr = c.createLinearGradient(mx - 160, ft, mx + 160, fn);\n  fgr.addColorStop(0, P.bodyHi); fgr.addColorStop(0.4, P.body); fgr.addColorStop(1, P.bodyLo);\n  c.fillStyle = fgr; c.fill();\n  c.strokeStyle = P.rim; c.lineWidth = 1.2; c.stroke();\n  c.strokeStyle = 'rgba(200,200,202,0.5)'; c.lineWidth = 1.5;\n  c.beginPath(); c.moveTo(mx - 155, ft + 1); c.lineTo(mx + 155, ft + 1); c.stroke();\n  c.fillStyle = P.deep;\n  c.beginPath(); c.ellipse(mx, ft + 4, 140, 10, 0, 0, Math.PI * 2); c.fill();\n  c.strokeStyle = P.inactive; c.lineWidth = 1; c.globalAlpha = 0.6;\n  for (let i = 1; i < 4; i++) {\n    const yy = lerp(ft, fn, i / 4), hw = lerp(160, 90, i / 4) - 12;\n    c.beginPath(); c.moveTo(mx - hw, yy); c.lineTo(mx + hw, yy); c.stroke();\n  }\n  c.restore();\n\n  // body\n  slab(c, mx, my, 520, 400, { r: 14, serial: 'hx-12 · bcrypt · 0x2b', lit: gA * 0.8 });\n\n  // output slot\n  c.fillStyle = P.deep; rr(c, mx + 230, my + 150, 34, 30, 3); c.fill();\n\n  // chamber cavity\n  c.save();\n  rr(c, cx - cw / 2, cy - ch / 2, cw, ch, 8); c.clip();\n  const cg = c.createLinearGradient(0, cy - ch / 2, 0, cy + ch / 2);\n  cg.addColorStop(0, P.deep); cg.addColorStop(1, P.bodyLo);\n  c.fillStyle = cg; c.fillRect(cx - cw / 2, cy - ch / 2, cw, ch);\n  // engraved rotating rings\n  const ang = s * 0.4 + 7 * eio(seg(s, 3.5, 5));\n  c.strokeStyle = P.inactive; c.lineWidth = 1;\n  c.globalAlpha = 0.5;\n  c.beginPath(); c.arc(cx, cy - 10, 70, 0, Math.PI * 2); c.stroke();\n  c.beginPath(); c.arc(cx, cy - 10, 105, 0, Math.PI * 2); c.stroke();\n  c.strokeStyle = P.engrave;\n  for (let i = 0; i < 48; i++) {\n    const a = ang + i / 48 * Math.PI * 2, l = i % 6 === 0 ? 12 : 5;\n    c.globalAlpha = i % 6 === 0 ? 0.8 : 0.4;\n    c.beginPath();\n    c.moveTo(cx + Math.cos(a) * 105, cy - 10 + Math.sin(a) * 105);\n    c.lineTo(cx + Math.cos(a) * (105 - l), cy - 10 + Math.sin(a) * (105 - l));\n    c.stroke();\n  }\n  for (let i = 0; i < 24; i++) {\n    const a = -ang * 1.5 + i / 24 * Math.PI * 2;\n    c.globalAlpha = 0.45;\n    c.beginPath();\n    c.moveTo(cx + Math.cos(a) * 70, cy - 10 + Math.sin(a) * 70);\n    c.lineTo(cx + Math.cos(a) * 78, cy - 10 + Math.sin(a) * 78);\n    c.stroke();\n  }\n  c.globalAlpha = 1;\n  // chamber floor rule\n  c.strokeStyle = P.rim; c.lineWidth = 1.5;\n  c.beginPath(); c.moveTo(cx - cw / 2, cy + ch / 2 - 8); c.lineTo(cx + cw / 2, cy + ch / 2 - 8); c.stroke();\n  glow(c, cx, cy - 10, 260, gA);\n  c.restore();\n  c.strokeStyle = P.rim; c.lineWidth = 1.2; rr(c, cx - cw / 2, cy - ch / 2, cw, ch, 8); c.stroke();\n  // neck opening into chamber\n  c.fillStyle = P.deep; c.fillRect(mx - 88, fn - 2, 176, cy - ch / 2 - fn + 4);\n\n  // contents: tile and salt\n  const mix = eio(seg(s, 3.8, 4.8)), gone = 1 - seg(s, 4.5, 4.85);\n  const floorY = cy + ch / 2 - 8;\n  const tileLand = floorY - 30;\n  if (s >= 1.5 && gone > 0) {\n    let ty = lerp(-80, tileLand, ein(seg(s, 1.5, 2.3)));\n    let tx = mx - 50;\n    const sa = Math.PI + mix * 4;\n    tx = lerp(tx, cx + Math.cos(sa) * 40 * (1 - mix), mix);\n    ty = lerp(ty, cy - 10 + Math.sin(sa) * 40 * (1 - mix), mix);\n    box(c, tx, ty, 150, 56, {\n      fill: P.engrave, label: 'hunter2', txt: P.ind, font: FM, fs: 26, r: 4, shadow: false,\n      sq: land(s, 2.3), sc: lerp(1, 0.2, mix), rot: mix * 3 + (s < 2.3 ? Math.sin(s * 6) * 0.05 : 0), a: gone\n    });\n  }\n  if (s >= 3 && gone > 0) {\n    let gx = mx + 70, gy = lerp(-40, floorY - 13, ein(seg(s, 3.0, 3.6)));\n    const sa = mix * 4;\n    gx = lerp(gx, cx + Math.cos(sa) * 40 * (1 - mix), mix);\n    gy = lerp(gy, cy - 10 + Math.sin(sa) * 40 * (1 - mix), mix);\n    glow(c, gx, gy, 90, gone);\n    const sq = land(s, 3.6);\n    c.save();\n    c.globalAlpha *= gone;\n    c.translate(gx, gy); c.scale(1 + sq, 1 - sq);\n    dot(c, 0, 0, 13 * lerp(1, 0.3, mix), { fill: P.key, shadow: false });\n    c.restore();\n  }\n  burst(c, mx + 70, floorY - 13, s, 3.6, { col: P.glow, n: 10, r: 60 });\n\n  // side cover lifting away\n  const lift = eio(seg(s, 0.2, 1.3));\n  if (lift < 1) {\n    c.save();\n    c.translate(cx + lift * 160, cy - lift * 340);\n    c.rotate(-lift * 0.12);\n    slab(c, 0, 0, cw + 8, ch + 8, { r: 8, rules: 4, serial: 'panel · a-02', a: 1 - seg(s, 0.8, 1.3) });\n    c.restore();\n  }\n  if (lift > 0 && s < 2.5) {\n    c.save();\n    c.globalAlpha = 0.5 * fade(s, 2, 0.5);\n    c.strokeStyle = P.inactive; c.setLineDash([6, 6]); c.lineWidth = 1;\n    rr(c, cx - cw / 2 - 4, cy - ch / 2 - 4, cw + 8, ch + 8, 8); c.stroke();\n    c.restore();\n  }\n\n  // hash string sliding onto the tray\n  if (s >= 5) {\n    const hs = '$2b$12$' + hexStr(12, 10) + hexStr(41, 12);\n    const p = eout(seg(s, 5, 5.9));\n    c.save();\n    c.beginPath(); c.rect(mx + 247, 0, 900, H); c.clip();\n    c.font = FM(26, 500); c.textAlign = 'left'; c.textBaseline = 'alphabetic';\n    const tw = c.measureText(hs).width;\n    const x0 = lerp(mx + 247 - tw, mx + 275, p);\n    glow(c, x0 + tw / 2, my + 150, 240, 0.35 * p);\n    c.fillStyle = P.engrave;\n    c.fillText(hs, x0, my + 158);\n    c.strokeStyle = P.inactive; c.lineWidth = 1; c.globalAlpha = 0.6 * p;\n    c.beginPath(); c.moveTo(x0, my + 166); c.lineTo(x0 + tw, my + 166); c.stroke();\n    c.restore();\n    streaks(c, mx + 300, my + 150, 1, seg(s, 5, 5.3) * fade(s, 5.6, 0.3), { len: 140, col: P.inactive });\n  }\n\n  c.restore();\n\n  hud(c, 'PASSWORD + SALT', s, 1.5, { out: 4.85 });\n  hud(c, '$2B$12$...', s, 5.0);\n  caption(c, 'fig. 02 — salt, then hash', 'tr');\n  caption(c, 'bcrypt · cost 12 · cutaway', 'br', 0.8);\n}",
+          "the-forged-answer": "function draw(c, s, d) {\n  const bob = Math.sin(s * 1.1) * 4;\n  const cx = 800, cy = 450 + bob, sw = 980, sh = 470;\n  const L = cx - sw / 2 + 70;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 0.96], [1.4, 800, 450, 1], [4.4, 800, 455, 1.02], [5.3, 820, 455, 1.12], [6, 822, 455, 1.13]]);\n\n  // the display module floats in\n  const inP = eout(seg(s, 0, 0.6));\n  c.save();\n  c.globalAlpha *= inP;\n  slab(c, cx, cy + (1 - inP) * 30, sw, sh, { r: 14, ticks: 40, serial: 'res · 05 · 53/udp' });\n  c.restore();\n\n  // header engravings\n  c.save();\n  c.globalAlpha *= inP;\n  c.strokeStyle = P.engrave; c.lineWidth = 1; c.globalAlpha *= 0.45;\n  c.beginPath(); c.moveTo(L, cy - 150); c.lineTo(cx + sw / 2 - 70, cy - 150); c.stroke();\n  c.globalAlpha = inP * 0.8;\n  c.font = FM(14, 400); c.fillStyle = P.inactive; c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText('resolver console', L, cy - 172);\n  c.textAlign = 'right';\n  c.fillText('q-id 0x' + hexStr(5, 4), cx + sw / 2 - 70, cy - 172);\n  for (let i = 0; i < 3; i++) {\n    c.fillStyle = P.rim;\n    c.beginPath(); c.arc(cx + sw / 2 - 200 - i * 18, cy - 172, 4, 0, Math.PI * 2); c.fill();\n  }\n  c.restore();\n\n  // query line types in\n  if (s > 0.3) typeOn(c, '> dig bank.com A', L, cy - 110, s, 0.3, { size: 38, col: P.engrave, cps: 16, caret: s < 1.6 });\n\n  c.font = FM(38, 500); c.textBaseline = 'middle'; c.textAlign = 'left';\n\n  // true answer: arrives at 1.5, slides down when the forged line slips in\n  const tA = eout(seg(s, 1.5, 1.9));\n  if (tA > 0) {\n    const drop = eio(seg(s, 3.0, 3.5));\n    const ty = lerp(cy - 10, cy + 110, drop);\n    c.save();\n    c.globalAlpha *= tA;\n    c.fillStyle = drop > 0.5 ? P.inactive : P.engrave;\n    c.fillText('bank.com  A  93.184.216.34', L + (1 - tA) * 40, ty);\n    c.font = FM(14, 400); c.fillStyle = P.inactive; c.textAlign = 'right';\n    c.fillText(drop > 0.5 ? 'late · ignored' : 'ns1 · authoritative', cx + sw / 2 - 70, ty);\n    c.restore();\n  }\n\n  // forged line slips in above it\n  const fA = eout(seg(s, 3.0, 3.45));\n  if (fA > 0) {\n    const fy = cy - 5;\n    const fl = s < 3.5 ? (hash(Math.floor(s * 40), 11) > 0.35 ? 1 : 0.3) : 1;\n    const jx = s < 3.5 ? (hash(Math.floor(s * 40), 3) - 0.5) * 16 : 0;\n    const pulse = 0.75 + 0.25 * Math.sin(s * 4);\n    glow(c, L + 300, fy, 340, fA * pulse * 0.55);\n    c.save();\n    c.globalAlpha *= fA * fl;\n    c.font = FM(38, 500); c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillStyle = P.key;\n    c.fillText('bank.com  A  66.6.6.66', L - (1 - fA) * 120 + jx, fy);\n    c.font = FM(14, 400); c.fillStyle = P.inactive; c.textAlign = 'right';\n    c.fillText('first · accepted', cx + sw / 2 - 70, fy);\n    c.restore();\n    if (s < 3.45) streaks(c, L - 20, fy, 1, 1 - fA, { len: 160, col: P.inactive });\n\n    // HUD bracket snaps round it\n    bracket(c, L + 255, fy, 600, 72, seg(s, 4.5, 4.85), { label: 'FORGED' });\n  }\n\n  c.restore();\n\n  // HUD and captions\n  hud(c, 'DNS LOOKUP', s, 0.5, { out: 4.2 });\n  hud(c, 'SPOOFED', s, 4.5);\n  caption(c, 'how dns actually works · 05', 'tr', seg(s, 0.2, 0.8));\n  caption(c, 'cache poisoned', 'br', seg(s, 4.7, 5.2));\n}",
+          "thousands-at-the-gate": "// Scene 04: Thousands at the Gate\nconst SV = { x: 800, y: 470, sc: 1.3 };   // the lone server\nconst PORT = { x: SV.x + 78, y: SV.y + 14 }; // its orange intake: the one orange part\nconst ROWS = 12;\n\nfunction botField() {\n  const out = [];\n  for (let r = 0; r < ROWS; r++) {\n    const z = r / (ROWS - 1);                 // 0 back, 1 front\n    const f = z * z * 0.55 + z * 0.45;\n    const y = lerp(205, 840, f);\n    const sc = lerp(0.05, 0.2, f);\n    const gap = lerp(34, 120, f);\n    const n = Math.ceil(1700 / gap) | 1;\n    for (let i = 0; i < n; i++) {\n      const x = 800 + (i - (n - 1) / 2) * gap + (r % 2 ? gap / 2 : 0);\n      if (Math.abs(x - SV.x) < 210 && Math.abs(y - SV.y) < 125) continue;\n      if (x < -40 || x > 1640) continue;\n      out.push({ x, y, sc, r, i });\n    }\n  }\n  return out;\n}\n\nfunction floorGrid(c, s) {\n  c.save();\n  c.strokeStyle = P.inactive; c.lineWidth = 1;\n  for (let k = 0; k < 14; k++) {\n    const z = k / 13, f = z * z * 0.55 + z * 0.45;\n    c.globalAlpha = 0.05 + 0.08 * f;\n    const y = lerp(230, 870, f) + 22 * f;\n    c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();\n  }\n  c.globalAlpha = 0.07;\n  for (let k = -12; k <= 12; k++) {\n    c.beginPath(); c.moveTo(800 + k * 40, 225); c.lineTo(800 + k * 190, 900); c.stroke();\n  }\n  c.restore();\n}\n\nfunction hitOffset(s) {\n  const v = shake(s, 5.5, 6, 0.4);\n  let hx = 0, hy = 0;\n  if (Array.isArray(v)) { hx = +v[0]; hy = +v[1]; }\n  else if (v && typeof v === 'object') { hx = +v.x; hy = +v.y; }\n  else { hx = +v; hy = +v * 0.5; }\n  if (!Number.isFinite(hx)) hx = 0;\n  if (!Number.isFinite(hy)) hy = 0;\n  return [hx, hy];\n}\n\nfunction draw(c, s, d) {\n  const bots = botField();\n  const wake = 0.35 + 0.35 * eio(seg(s, 0, 1.4));\n  const atk = s >= 5.5;\n  const hit = hitOffset(s);\n\n  c.save();\n  camera(c, s, [[0, 800, 470, 1], [7, 800, 470, 1.05]]);\n\n  floorGrid(c, s);\n\n  // field-wide amber bloom as the bots wake, back toward front\n  const field = seg(s, 1.5, 3.4);\n  if (field > 0) {\n    c.save();\n    c.globalCompositeOperation = 'lighter';\n    const g = c.createLinearGradient(0, 840, 0, 200);\n    const pa = 0.07 * field * (0.85 + 0.15 * Math.sin(s * 5));\n    g.addColorStop(0, `rgba(255,161,38,${pa})`);\n    g.addColorStop(clamp(field, 0.01, 0.99), `rgba(255,161,38,${pa * 0.6})`);\n    g.addColorStop(1, 'rgba(255,161,38,0)');\n    c.fillStyle = g; c.fillRect(-100, 180, W + 200, 720);\n    c.restore();\n  }\n\n  const litOf = b => {\n    const t = 1.5 + (ROWS - 1 - b.r) * 0.16 + hash(b.i, b.r) * 0.12;\n    if (s < t) return 0;\n    if (s < t + 0.3) return hash(Math.floor(s * 24), b.i * 31 + b.r) > 0.45 ? 1 : 0.15;\n    return 0.75 + 0.25 * Math.sin(s * 6 + b.i * 1.7 + b.r);\n  };\n\n  const drawBot = b => {\n    const bob = Math.sin(s * 1.6 + b.i * 0.9 + b.r) * 1.2 * b.sc * 5;\n    module(c, b.x, b.y + bob, b.sc, { cheap: true, a: wake, lit: litOf(b) });\n  };\n\n  bots.forEach(b => { if (b.y < SV.y) drawBot(b); });\n\n  // the lone server\n  const sx = SV.x + hit[0] * 0.6, sy = SV.y + hit[1] * 0.6 + Math.sin(s * 1.1) * 2;\n  c.save();\n  c.globalAlpha = 0.6;\n  c.fillStyle = P.shadow;\n  c.beginPath(); c.ellipse(sx, SV.y + 110, 200, 18, 0, 0, Math.PI * 2); c.fill();\n  c.restore();\n  module(c, sx, sy, SV.sc, { label: 'origin · 01', lit: 0.5 + 0.5 * seg(s, 3.5, 5.5), leds: 4 });\n\n  bots.forEach(b => { if (b.y >= SV.y) drawBot(b); });\n\n  // hundreds of white hairlines converging on the port\n  const px = PORT.x + hit[0] * 0.6, py = PORT.y + hit[1] * 0.6 + Math.sin(s * 1.1) * 2;\n  if (s > 3.5) {\n    c.save();\n    c.strokeStyle = P.engrave; c.lineWidth = 0.8;\n    bots.forEach((b, k) => {\n      if (hash(k, 11) > 0.72) return;\n      const t0 = 3.5 + hash(k, 5) * 1.3, p = eout(seg(s, t0, t0 + 0.55));\n      if (p <= 0) return;\n      c.globalAlpha = Math.min(1, (0.12 + 0.22 * hash(k, 9)) * (atk ? 1.25 : 1));\n      c.beginPath(); c.moveTo(b.x, b.y);\n      c.lineTo(lerp(b.x, px, p), lerp(b.y, py, p)); c.stroke();\n    });\n    // amber packets riding a few of the lines\n    c.globalCompositeOperation = 'lighter';\n    c.fillStyle = P.glow;\n    bots.forEach((b, k) => {\n      if (hash(k, 13) > 0.12) return;\n      const t0 = 3.5 + hash(k, 5) * 1.3 + 0.55;\n      if (s < t0) return;\n      const q = ((s - t0) * (0.8 + hash(k, 2)) + hash(k, 4)) % 1;\n      c.globalAlpha = 0.8 * (1 - q * 0.5);\n      c.fillRect(lerp(b.x, px, q) - 1.5, lerp(b.y, py, q) - 1.5, 3, 3);\n    });\n    c.restore();\n  }\n\n  // the orange intake port: the single orange part\n  const fl = atk ? (s < 6.2 ? (Math.floor((s - 5.5) * 14) % 2 ? 1 : 0.35) : 0.75 + 0.25 * Math.sin(s * 9)) : 0.25;\n  glow(c, px, py, atk ? 230 + 40 * fl : 90, atk ? fl : 0.25 + 0.3 * seg(s, 3.5, 5.5));\n  c.save();\n  c.fillStyle = atk && fl > 0.5 ? P.keyHi : P.key;\n  c.fillRect(px - 32, py - 7, 64, 14);\n  c.fillStyle = P.keyLo; c.fillRect(px - 32, py + 4, 64, 3);\n  c.strokeStyle = P.engrave; c.lineWidth = 1; c.globalAlpha = 0.6;\n  c.strokeRect(px - 38, py - 13, 76, 26);\n  c.restore();\n  burst(c, px, py, s, 5.5, { col: P.engrave, n: 14, r: 90 });\n\n  c.restore();\n\n  if (atk) flash(c, 0.18 * (1 - seg(s, 5.5, 5.8)), P.ink);\n\n  hud(c, 'STATUS: NORMAL', s, 0.5, { out: 5.35 });\n  hud(c, 'UNDER ATTACK', s, 5.5);\n  caption(c, 'fig. 04 — distributed flood', 'tr', seg(s, 0.3, 0.9));\n  caption(c, 'nodes ' + count(s, 1.5, 3.4, 0, bots.length) + ' · req/s ' + (atk ? '∞' : count(s, 3.5, 5.5, 12, 98000)), 'br', seg(s, 1.2, 1.8));\n}"
+        },
+        "at": 1791020748562,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.4755782
+      }
+    }
+  ]
+}

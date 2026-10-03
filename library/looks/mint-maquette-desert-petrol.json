@@ -1,0 +1,281 @@
+{
+  "id": "mint-maquette-desert-petrol",
+  "name": "Mint Maquette · Desert Petrol",
+  "at": 1791048164952,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1791048164952,
+      "notes": "The same photographed architect's scale model as Mint Maquette — matte card blocks with ruled windows on a baseboard, one path the eye follows, soft overcast studio light, blurred contact shadows, a pale paper cyclorama with faint plans, serif annotations and pinned flag-tags — rebuilt in desert materials: a sand baseboard, bone-white card blocks, warm cut-foam edges, and one path in deep petrol blue-green. Warm, dry and calm, with the cool petrol as the only thing that is not sand or bone.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "one-server-then-a-city",
+          "title": "One Server, Then a City",
+          "perspective": "wide establishing shot",
+          "domain": "How Software Scales From 1 to 10 Million Users",
+          "brief": "Tight on a single bone server block with one tiny figure, then the camera pulls back wide as more blocks, a gate block, a cache and a database tower grow across the sand baseboard, the petrol path branching to each.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Tight on one bone server block and a single tiny figure; one petrol path."
+            ],
+            [
+              2,
+              "The camera pulls back; a gate block and two more servers appear."
+            ],
+            [
+              4.5,
+              "A database tower and a cache block rise; the path branches."
+            ],
+            [
+              6.5,
+              "Wide: dozens of blocks and figures, with flags pinned at the start and the end."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "1 USER"
+            ],
+            [
+              6.5,
+              "10,000,000 USERS"
+            ]
+          ]
+        },
+        {
+          "id": "the-gate-spreads-the-crowd",
+          "title": "The Gate Spreads the Crowd",
+          "perspective": "top-down plan",
+          "domain": "How Load Balancers Actually Work",
+          "brief": "Straight down on the baseboard: a crowd of tiny bone figure-pins enters from the left through a gate block, and the petrol path forks into three lanes toward three server blocks, filling them evenly one figure at a time.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Top-down: a gate block and three server blocks, with a crowd at the left."
+            ],
+            [
+              1.5,
+              "Figures pass the gate one by one."
+            ],
+            [
+              3,
+              "The petrol path forks into three lanes."
+            ],
+            [
+              5,
+              "Each server collects an even row of figures."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "ROUND ROBIN"
+            ]
+          ]
+        },
+        {
+          "id": "rows-without-end",
+          "title": "Rows Without End",
+          "perspective": "3D perspective at eye level",
+          "domain": "How Millions of Servers Work Together",
+          "brief": "Eye level, low on the baseboard, looking down a long aisle of identical bone rack blocks with ruled vents receding into soft focus. A petrol string runs along the aisle floor and a tiny figure walks it toward the camera.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Eye level in a long aisle of identical racks; the far end is soft."
+            ],
+            [
+              1.5,
+              "The petrol string runs along the aisle floor."
+            ],
+            [
+              3,
+              "A tiny figure walks toward the camera along it."
+            ],
+            [
+              4.5,
+              "A flag-tag pinned on one rack comes into focus."
+            ]
+          ],
+          "type": [
+            [
+              4.5,
+              "40,000 RACKS"
+            ]
+          ]
+        },
+        {
+          "id": "letters-on-the-belt",
+          "title": "Letters on the Belt",
+          "perspective": "isometric diorama",
+          "domain": "How Message Queues Actually Work",
+          "brief": "A producer block drops bone letter tiles onto a petrol conveyor belt that carries them to a row of three consumer blocks, which pick them off in turn. When one consumer stops, tiles pile up waiting on the belt.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Producer, conveyor and three consumers on the sand baseboard."
+            ],
+            [
+              1.5,
+              "Tiles drop onto the petrol belt one by one."
+            ],
+            [
+              3.5,
+              "The consumers pick tiles off in turn."
+            ],
+            [
+              5,
+              "One consumer stops; tiles queue up on the belt."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "PUBLISH"
+            ],
+            [
+              5,
+              "WAITING: 6"
+            ]
+          ]
+        },
+        {
+          "id": "rent-a-room-in-the-cloud",
+          "title": "Rent a Room in the Cloud",
+          "perspective": "cutaway or cross-section",
+          "domain": "How Cloud Computing Actually Works",
+          "brief": "A large bone data-centre block in front of three small houses; its facade lifts away to show floors of identical rooms. Petrol paths run from each house to one room, while the rest of the floors stay bare card.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "A large bone data-centre block, with three small houses in front."
+            ],
+            [
+              1.5,
+              "Its facade lifts away to show floors of identical rooms."
+            ],
+            [
+              3.5,
+              "A petrol path runs from the first house to one room."
+            ],
+            [
+              5,
+              "Two more paths connect the other houses to their rooms."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "THE CLOUD"
+            ],
+            [
+              5,
+              "SOMEONE ELSE'S COMPUTER"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "realistic",
+        "medium": "Photographed architect's scale model: bone card and foam-board blocks on a sand baseboard, joined by one petrol path, under soft overcast studio light on a pale paper cyclorama.",
+        "palette": {
+          "paper": "#EEE9E1",
+          "inks": [
+            {
+              "color": "#E2CCA2",
+              "role": "sand baseboard: the ground everything stands on"
+            },
+            {
+              "color": "#F7F2E8",
+              "role": "bone card: the body of every block, building, machine and figure"
+            },
+            {
+              "color": "#E4D6BC",
+              "role": "warm shade faces and cut foam edges"
+            },
+            {
+              "color": "#116A72",
+              "role": "petrol: the one path or flow, painted card or string"
+            },
+            {
+              "color": "#2B2A27",
+              "role": "charcoal ruled windows, pins, flag-tags and small details"
+            },
+            {
+              "color": "#CDB183",
+              "role": "darker sand for recessed ground, road cuts and shade on the base"
+            }
+          ],
+          "limit": 6
+        },
+        "texture": "Physical model texture at millimetre scale: matte card with faint fibre, crisp cut foam edges, the petrol slightly glossier as paint. Faint grey plan drawings printed on the backdrop.",
+        "shading": "Soft overcast studio light from high front-left: a big diffuse key with gentle ambient occlusion in every corner and joint. Low contrast, values held in bone and sand.",
+        "shadows": "Soft warm-grey (#B4AA9A) contact shadows under every block onto the sand base, blurred, never black and never coloured.",
+        "line": "No outlines. Windows, vents and doors are ruled charcoal rectangles printed on or cut into the card. Faint thin grey plan drawings on the backdrop only.",
+        "camera": {
+          "projection": "perspective",
+          "lens": 70,
+          "note": "High three-quarter view looking down about 30 to 40° at the model, mild perspective and a slight shallow depth of field like a tabletop model photograph. Slow slides and dollies along the path."
+        },
+        "composition": "Clusters of small bone blocks strung along one petrol path on the sand baseboard, with open sand between clusters. The baseboard sits on a round plinth of paper floor that curves up into the backdrop. Serif headings sit off to the side.",
+        "type": "Charcoal condensed serif all caps on short underline rules, set flat in the frame like poster annotations, off the model; numbers on tiny white-on-black flag-tags pinned into the model.",
+        "signatures": [
+          "A physical tabletop scale model: matte bone-white card blocks with ruled charcoal windows on a sand baseboard",
+          "Exactly one petrol blue-green path or string that the eye follows through the model",
+          "Soft overcast studio light with gentle ambient occlusion and blurred warm-grey contact shadows",
+          "Tiny black flag-tags with white numerals pinned into the model",
+          "A pale seamless paper cyclorama with faint plan drawings, and serif all-caps annotations beside the model"
+        ],
+        "avoid": [
+          "Mint, green or vermilion",
+          "Flat 2D vector fills or outlines",
+          "Concrete or photoreal city materials",
+          "Several saturated colours or neon",
+          "Hard sunlight, crisp cast shadows or dramatic contrast",
+          "Dark backgrounds",
+          "Sans-serif tech HUD type"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "the petrol path, or a part painted petrol"
+          },
+          {
+            "label": "inactive",
+            "treatment": "bare bone card, slightly in shade"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a black flag-tag with a white numeral pinned beside it"
+          },
+          {
+            "label": "error",
+            "treatment": "the petrol string goes slack or is cut, its end dangling"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "// ───────── Mint Maquette · Desert Petrol ─────────\nconst P = {\n  bg: '#EEE9E1',      // pale paper cyclorama\n  bg2: '#F7F2E8',     // raised surface: bone card\n  ink: '#2B2A27',     // charcoal: type, windows, pins\n  ind: '#F7F2E8',     // type on charcoal (flag-tags)\n  muted: '#CDB183',   // darker sand\n  dim: '#E4D6BC',     // warm foam shade\n  shadow: '#B4AA9A',  // warm-grey contact shadow\n  deep: '#2B2A27',    // frame behind transitions\n  accent: '#116A72',  // petrol: the one path\n  warn: '#8C7550',    // a cost: deep tint of sand\n  // colour language\n  sand: '#E2CCA2',    // sand baseboard: the ground\n  bone: '#F7F2E8',    // bone card: every body\n  foam: '#E4D6BC',    // warm shade faces, cut foam edges\n  path: '#116A72',    // petrol: the one path or flow\n  detail: '#2B2A27',  // charcoal windows, pins, tags\n  recess: '#CDB183',  // darker sand: recessed ground, cuts\n};\n\nconst LOOK = {\n  shadow: true,\n  r: 4,\n  line: null,\n  font: \"'Source Serif 4 Variable', serif\",\n  weight: 600,\n  mono: \"'DM Mono', monospace\",\n};\n\n// hex → rgba string with alpha a\nfunction tint(hex, a = 1) {\n  const n = parseInt(hex.slice(1), 16);\n  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;\n}\n\n// soft blurred warm-grey contact shadow: centre x,y, half-width w, half-height h, opacity a\nfunction soft(c, x, y, w, h, a = .5) {\n  if (w <= 0 || h <= 0) return;\n  c.save();\n  c.translate(x, y);\n  c.scale(1, h / w);\n  const g = c.createRadialGradient(0, 0, 0, 0, 0, w);\n  g.addColorStop(0, tint(P.shadow, a));\n  g.addColorStop(.55, tint(P.shadow, a * .55));\n  g.addColorStop(1, tint(P.shadow, 0));\n  c.fillStyle = g;\n  c.beginPath(); c.arc(0, 0, w, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n\nfunction background(c, s) {\n  // seamless paper cyclorama, lit from high front-left\n  const g = c.createLinearGradient(0, 0, 0, H);\n  g.addColorStop(0, '#E8E2D8');\n  g.addColorStop(.55, P.bg);\n  g.addColorStop(1, '#F3EFE8');\n  c.fillStyle = g;\n  c.fillRect(0, 0, W, H);\n  const k = c.createRadialGradient(380, 120, 40, 380, 120, 1100);\n  k.addColorStop(0, tint(P.bone, .7));\n  k.addColorStop(1, tint(P.bone, 0));\n  c.fillStyle = k;\n  c.fillRect(0, 0, W, H);\n  // where the paper curves into the floor: the round plinth\n  c.save();\n  const f = c.createRadialGradient(800, 760, 80, 800, 760, 820);\n  f.addColorStop(0, tint(P.bone, .55));\n  f.addColorStop(.7, tint(P.bone, .2));\n  f.addColorStop(1, tint(P.bone, 0));\n  c.fillStyle = f;\n  c.beginPath(); c.ellipse(800, 760, 820, 260, 0, 0, Math.PI * 2); c.fill();\n  c.restore();\n  // faint plan drawings printed on the backdrop, drifting slowly\n  c.save();\n  c.translate(Math.sin(s * .06) * 8, Math.cos(s * .05) * 4);\n  c.strokeStyle = tint(P.shadow, .22);\n  c.lineWidth = 1.2;\n  for (let i = 0; i < 7; i++) {\n    const x = 90 + hash(i, 1) * 1380, y = 50 + hash(i, 2) * 380;\n    const w = 90 + hash(i, 3) * 170, h = 60 + hash(i, 4) * 110;\n    c.strokeRect(x, y, w, h);\n    c.beginPath();\n    c.moveTo(x + w * .4, y); c.lineTo(x + w * .4, y + h);\n    c.moveTo(x, y + h * .6); c.lineTo(x + w * .4, y + h * .6);\n    c.stroke();\n    if (i % 2) { c.beginPath(); c.arc(x + w * .4, y + h * .6, h * .3, -Math.PI / 2, 0); c.stroke(); }\n  }\n  c.setLineDash([6, 8]);\n  c.beginPath(); c.moveTo(60, 470); c.lineTo(1540, 470); c.stroke();\n  c.setLineDash([]);\n  c.restore();\n}\n\nfunction overlay(c, s) {\n  grain(c, s, { amount: .07, col: P.ink, size: 1.5, density: .3, boil: 8 });\n  const v = c.createRadialGradient(800, 450, 380, 800, 450, 1000);\n  v.addColorStop(0, tint(P.shadow, 0));\n  v.addColorStop(1, tint(P.shadow, .28));\n  c.fillStyle = v;\n  c.fillRect(0, 0, W, H);\n}\n\n// baseboard(c, x, y, w, h, o): sand slab, x,y the centre of its top, w×h its top; o.t edge thickness, o.a alpha\nfunction baseboard(c, x, y, w, h, o = {}) {\n  const t = o.t ?? 22, a = o.a ?? 1;\n  c.save();\n  c.globalAlpha *= a;\n  soft(c, x + 20, y + h / 2 + t, w * .56, 34, .5);\n  // front cut edge: foam then darker sand\n  c.fillStyle = P.foam;\n  c.fillRect(x - w / 2, y + h / 2, w, t * .35);\n  c.fillStyle = P.recess;\n  c.fillRect(x - w / 2, y + h / 2 + t * .35, w, t * .65);\n  // top face with soft overcast light\n  const g = c.createLinearGradient(x - w / 2, y - h / 2, x + w / 2, y + h / 2);\n  g.addColorStop(0, '#E9D6B1');\n  g.addColorStop(1, P.sand);\n  c.fillStyle = g;\n  c.fillRect(x - w / 2, y - h / 2, w, h);\n  c.fillStyle = texture('grain', { col: P.recess, size: 1.5, density: .18 });\n  c.fillRect(x - w / 2, y - h / 2, w, h);\n  c.restore();\n}\n\n// block(c, x, y, w, h, o): bone card block in 3/4 view; x,y the centre of its front base; o: d depth, sc scale, grow 0–1 rise, rows, cols, win, vents, fill, a\nfunction block(c, x, y, w, h, o = {}) {\n  const sc = o.sc ?? 1, grow = o.grow ?? 1;\n  if (sc <= 0 || grow <= 0) return;\n  const d = o.d ?? w * .5, dx = d * .55, dy = -d * .4, hh = h * grow, a = o.a ?? 1;\n  const fill = o.fill || P.bone;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y);\n  c.scale(sc, sc);\n  soft(c, w * .1 + dx * .4, 2, w * .62 + dx * .5, 12 + d * .14, .6);\n  // side face (shade)\n  const gs = c.createLinearGradient(w / 2, 0, w / 2 + dx, 0);\n  gs.addColorStop(0, P.foam); gs.addColorStop(1, '#D9C7A8');\n  c.fillStyle = gs;\n  c.beginPath();\n  c.moveTo(w / 2, 0); c.lineTo(w / 2, -hh); c.lineTo(w / 2 + dx, -hh + dy); c.lineTo(w / 2 + dx, dy);\n  c.closePath(); c.fill();\n  // top face (lightest)\n  c.fillStyle = '#FBF8F1';\n  c.beginPath();\n  c.moveTo(-w / 2, -hh); c.lineTo(w / 2, -hh); c.lineTo(w / 2 + dx, -hh + dy); c.lineTo(-w / 2 + dx, -hh + dy);\n  c.closePath(); c.fill();\n  // front face with ambient occlusion at the base\n  const gf = c.createLinearGradient(0, -hh, 0, 0);\n  gf.addColorStop(0, fill); gf.addColorStop(.8, fill); gf.addColorStop(1, P.foam);\n  c.fillStyle = gf;\n  c.fillRect(-w / 2, -hh, w, hh);\n  // cut foam edge highlight\n  c.fillStyle = tint('#FFFFFF', .5);\n  c.fillRect(-w / 2, -hh, w, 1.5);\n  // ruled windows or vents\n  if (grow > .25) {\n    c.fillStyle = tint(P.detail, .82);\n    if (o.vents) {\n      const n = Math.max(2, Math.floor(hh / 14));\n      for (let i = 0; i < n; i++) c.fillRect(-w / 2 + w * .14, -hh + 12 + i * ((hh - 24) / n), w * .72, 2);\n    } else if (o.win !== false) {\n      const rows = o.rows ?? Math.max(1, Math.floor(hh / 40)), cols = o.cols ?? Math.max(1, Math.floor(w / 32));\n      const cw = w / cols, rh = (hh - 16) / rows;\n      for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++)\n        c.fillRect(-w / 2 + q * cw + cw * .32, -hh + 10 + r * rh + rh * .22, cw * .36, rh * .46);\n    }\n  }\n  c.restore();\n}\n\n// plan(c, x, y, w, h, o): a block seen straight down; x,y its centre; o: sc, a, fill, vents (roof rules)\nfunction plan(c, x, y, w, h, o = {}) {\n  const sc = o.sc ?? 1;\n  if (sc <= 0) return;\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.translate(x, y);\n  c.scale(sc, sc);\n  soft(c, 10, 12, w * .62, h * .62, .55);\n  c.fillStyle = P.foam;\n  c.fillRect(-w / 2 + 3, -h / 2 + 4, w, h);\n  const g = c.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);\n  g.addColorStop(0, '#FBF8F1'); g.addColorStop(1, o.fill || P.bone);\n  c.fillStyle = g;\n  c.fillRect(-w / 2, -h / 2, w, h);\n  c.fillStyle = tint(P.detail, .75);\n  const n = o.vents ?? 3;\n  for (let i = 0; i < n; i++) c.fillRect(-w * .3, -h * .3 + i * (h * .6 / Math.max(1, n - 1)), w * .6, 3);\n  c.restore();\n}\n\n// figure(c, x, y, sc, o): a tiny bone figure-pin standing at its feet x,y; o.top draws it seen from above; o.walk phase for a bob; o.a\nfunction figure(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.translate(x, y);\n  c.scale(sc, sc);\n  if (o.top) {\n    soft(c, 3, 4, 13, 13, .6);\n    c.fillStyle = P.foam;\n    c.beginPath(); c.arc(1, 1.5, 9, 0, Math.PI * 2); c.fill();\n    c.fillStyle = P.bone;\n    c.beginPath(); c.arc(0, 0, 9, 0, Math.PI * 2); c.fill();\n    c.fillStyle = tint(P.detail, .7);\n    c.beginPath(); c.arc(0, 0, 2.2, 0, Math.PI * 2); c.fill();\n  } else {\n    const b = o.walk != null ? Math.abs(Math.sin(o.walk * 9)) * -3 : 0;\n    soft(c, 4, 1, 14, 4, .65);\n    c.translate(0, b);\n    c.fillStyle = P.foam;\n    rr(c, -5, -30, 10, 30, 5); c.fill();\n    c.fillStyle = P.bone;\n    rr(c, -6, -31, 9, 30, 4.5); c.fill();\n    c.beginPath(); c.arc(-1, -38, 6, 0, Math.PI * 2); c.fill();\n    c.fillStyle = tint(P.foam, .9);\n    c.beginPath(); c.arc(1, -37, 4.5, -.4, 1.6); c.fill();\n  }\n  c.restore();\n}\n\n// tag(c, x, y, text, sc): a tiny charcoal flag-tag with white numeral, pinned into the model at x,y\nfunction tag(c, x, y, text, sc = 1) {\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y);\n  c.scale(sc, sc);\n  soft(c, 4, 0, 6, 2.5, .6);\n  c.strokeStyle = P.detail; c.lineWidth = 2;\n  c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -46); c.stroke();\n  c.font = FM(15, 500);\n  const tw = c.measureText(String(text)).width + 14;\n  c.fillStyle = P.detail;\n  c.fillRect(0, -46, tw, 20);\n  c.fillStyle = P.ind;\n  c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText(String(text), 7, -35.5);\n  c.beginPath(); c.arc(0, -46, 3, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n\n// along(pts, p): [x, y] the point p (0–1) of the way along the polyline pts [[x,y],…]\nfunction along(pts, p) {\n  let L = 0; const seglen = [];\n  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seglen.push(l); L += l; }\n  let t = clamp(p) * L;\n  for (let i = 0; i < seglen.length; i++) {\n    if (t <= seglen[i] || i === seglen.length - 1) {\n      const k = seglen[i] ? clamp(t / seglen[i]) : 0;\n      return [lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k)];\n    }\n    t -= seglen[i];\n  }\n  return pts[pts.length - 1];\n}\n\n// petrol(c, pts, p, o): the one petrol path, painted card laid along pts, drawn on as p 0→1; o.lw width, o.a; returns its head [x, y]\nfunction petrol(c, pts, p = 1, o = {}) {\n  const lw = o.lw ?? 14;\n  if (p <= 0 || pts.length < 2) return pts[0];\n  let L = 0; const seglen = [];\n  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seglen.push(l); L += l; }\n  let rem = clamp(p) * L;\n  const sub = [pts[0]];\n  for (let i = 0; i < seglen.length && rem > 0; i++) {\n    if (rem >= seglen[i]) { sub.push(pts[i + 1]); rem -= seglen[i]; }\n    else { const k = rem / seglen[i]; sub.push([lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k)]); rem = 0; }\n  }\n  const line = (dx, dy) => { c.beginPath(); c.moveTo(sub[0][0] + dx, sub[0][1] + dy); for (let i = 1; i < sub.length; i++) c.lineTo(sub[i][0] + dx, sub[i][1] + dy); };\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.lineCap = 'round'; c.lineJoin = 'round';\n  c.strokeStyle = tint(P.shadow, .55); c.lineWidth = lw + 4; line(2, 4); c.stroke();\n  c.strokeStyle = '#0D565C'; c.lineWidth = lw; line(0, 1.5); c.stroke();\n  c.strokeStyle = P.path; c.lineWidth = lw * .82; line(0, 0); c.stroke();\n  c.strokeStyle = tint(P.bone, .28); c.lineWidth = Math.max(1, lw * .14); line(-lw * .12, -lw * .18); c.stroke();\n  c.restore();\n  return sub[sub.length - 1];\n}\n\n// note(c, text, x, y, s, t0, o): charcoal serif all-caps annotation on a short underline rule; o: size, align, out, rule length\nfunction note(c, text, x, y, s, t0, o = {}) {\n  const size = o.size ?? 56, align = o.align ?? 'left', out = o.out ?? Infinity;\n  const pin = eout(seg(s, t0, t0 + .5)), gone = 1 - ein(seg(s, out, out + .4));\n  const a = clamp(seg(s, t0 + .1, t0 + .45)) * gone;\n  if (a <= 0 && pin <= 0) return;\n  c.save();\n  c.font = FD(size, 600);\n  c.textAlign = align; c.textBaseline = 'alphabetic';\n  const tw = c.measureText(text.toUpperCase()).width;\n  const rule = (o.rule ?? Math.min(tw, 220)) * pin * gone;\n  const rx = align === 'left' ? x : align === 'right' ? x - rule : x - rule / 2;\n  c.fillStyle = P.detail;\n  c.fillRect(rx, y + size * .26, rule, 3);\n  c.globalAlpha *= a;\n  c.fillText(text.toUpperCase(), x, y + (1 - pin) * 14);\n  c.restore();\n}\n\n// tile(c, x, y, ch, sc, o): a small bone letter tile, x,y the centre of its base; o.a, o.rot\nfunction tile(c, x, y, ch, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y);\n  c.rotate(o.rot ?? 0);\n  block(c, 0, 0, 44, 40, { d: 22, win: false, sc, a: o.a ?? 1 });\n  c.globalAlpha *= o.a ?? 1;\n  c.scale(sc, sc);\n  c.fillStyle = P.detail;\n  c.font = FD(28, 600);\n  c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.fillText(String(ch).toUpperCase(), 0, -19);\n  c.restore();\n}\n\n// tower(c, x, y, sc, o): a database tower — stacked bone drums with ruled bands; x,y its base centre; o.grow 0–1, o.n drums, o.a\nfunction tower(c, x, y, sc = 1, o = {}) {\n  const grow = o.grow ?? 1, n = o.n ?? 4;\n  if (sc <= 0 || grow <= 0) return;\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.translate(x, y);\n  c.scale(sc, sc);\n  soft(c, 16, 2, 74, 16, .6);\n  const r = 52, e = 16, hh = 44;\n  const shown = Math.max(1, Math.ceil(n * grow));\n  for (let i = 0; i < shown; i++) {\n    const by = -i * hh, ty = by - hh;\n    const g = c.createLinearGradient(-r, 0, r, 0);\n    g.addColorStop(0, P.bone); g.addColorStop(.6, P.bone); g.addColorStop(1, P.foam);\n    c.fillStyle = g;\n    c.beginPath();\n    c.ellipse(0, by, r, e, 0, 0, Math.PI);\n    c.lineTo(-r, ty);\n    c.ellipse(0, ty, r, e, 0, Math.PI, 0, true);\n    c.closePath(); c.fill();\n    c.fillStyle = tint(P.detail, .75);\n    c.fillRect(-r * .55, ty + hh * .5, r * .5, 3);\n    c.fillStyle = '#FBF8F1';\n    c.beginPath(); c.ellipse(0, ty, r, e, 0, 0, Math.PI * 2); c.fill();\n    c.fillStyle = tint(P.foam, .8);\n    c.beginPath(); c.ellipse(0, ty, r, e, 0, 0, Math.PI); c.lineTo(-r, ty); c.ellipse(0, ty + 2, r, e, 0, Math.PI, 0, true); c.fill();\n  }\n  c.restore();\n}",
+        "scenes": {
+          "the-gate-spreads-the-crowd": "// Scene 02 · The Gate Spreads the Crowd (top-down plan)\nconst G2 = { gx: 580, gy: 500, fx: 820, fy: 500, sx: 1310, ys: [300, 500, 700] };\n\nfunction crowdPos(i) {\n  const col = Math.floor(i / 4), row = i % 4;\n  return [372 - col * 44 + (hash(i, 7) - .5) * 14, 500 + (row - 1.5) * 44 + (hash(i, 8) - .5) * 14];\n}\n\nfunction moverTimes(i) {\n  const t0 = 1.5 + i * 0.2;\n  const ta = t0 + 0.7;\n  const td = Math.max(ta, 3.4 + i * 0.12);\n  return { t0, ta, td, tz: td + 0.9 };\n}\n\nfunction moverPos(i, s) {\n  const k = i % 3, j = Math.floor(i / 3), Y = G2.ys[k];\n  const { t0, ta, td, tz } = moverTimes(i);\n  const c0 = crowdPos(i);\n  const spot = i < 6 ? [790 - i * 26, G2.fy] : [G2.fx, G2.fy];\n  const slot = [1140 - j * 40, Y];\n  if (s < t0) return { p: c0, mv: 0 };\n  if (s < t0 + .35) {\n    const q = eio(seg(s, t0, t0 + .35));\n    return { p: [lerp(c0[0], G2.gx, q), lerp(c0[1], G2.gy, q)], mv: 1 };\n  }\n  if (s < ta) {\n    const q = eout(seg(s, t0 + .35, ta));\n    return { p: [lerp(G2.gx, spot[0], q), lerp(G2.gy, spot[1], q)], mv: 1 };\n  }\n  if (s < td) return { p: spot, mv: 0 };\n  const q = eio(seg(s, td, tz));\n  return { p: along([spot, [G2.fx, G2.fy], [900, Y], slot], q), mv: s < tz ? 1 : 0 };\n}\n\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [[0, 800, 470, 1], [3, 800, 470, 1.02], [7, 820, 480, 1.05]]);\n\n  baseboard(c, 800, 500, 1320, 600, { t: 20 });\n\n  // recessed road cut under the trunk and lanes\n  c.save();\n  c.strokeStyle = tint(P.recess, .55);\n  c.lineWidth = 34; c.lineCap = 'round';\n  c.beginPath(); c.moveTo(390, 500); c.lineTo(G2.fx, G2.fy); c.stroke();\n  c.restore();\n\n  // trunk: crowd → gate → fork\n  petrol(c, [[400, 500], [G2.gx, G2.gy], [G2.fx, G2.fy]], 1, { lw: 14 });\n  // lanes fork at 3.0\n  G2.ys.forEach((Y, k) => {\n    const p = eout(seg(s, 3 + k * .12, 3.9 + k * .12));\n    petrol(c, [[G2.fx, G2.fy], [900, Y], [1205, Y]], p, { lw: 14 });\n  });\n\n  // gate: two halves with the gap the path runs through\n  const gb = Math.sin(s * 2) * 1.5;\n  plan(c, G2.gx, 420 + gb * .3, 110, 120, { vents: 3 });\n  plan(c, G2.gx, 580 - gb * .3, 110, 120, { vents: 3 });\n\n  // servers, each with a small nudge when a figure arrives\n  const arrived = [0, 0, 0];\n  for (let i = 0; i < 12; i++) if (s >= moverTimes(i).tz) arrived[i % 3]++;\n  G2.ys.forEach((Y, k) => {\n    let bump = 0;\n    for (let i = k; i < 12; i += 3) bump = Math.max(bump, land(s, moverTimes(i).tz, .06));\n    plan(c, G2.sx, Y + Math.sin(s * 1.6 + k) * 1.5, 200, 130, { vents: 4, sc: 1 + bump });\n  });\n\n  // crowd that stays behind\n  for (let i = 0; i < 9; i++) {\n    const x = 190 + (i % 3) * 44 + (hash(i, 3) - .5) * 16;\n    const y = 430 + Math.floor(i / 3) * 52 + (hash(i, 4) - .5) * 18;\n    figure(c, x + Math.sin(s * 3 + i) * 1.5, y + Math.cos(s * 2.5 + i) * 1.5, 1.4, { top: true });\n  }\n\n  // the twelve that pass the gate one by one\n  for (let i = 11; i >= 0; i--) {\n    const m = moverPos(i, s);\n    const idle = m.mv ? 0 : Math.sin(s * 3 + i * 1.7) * 1.2;\n    const sc = 1.4 * (1 + (m.mv ? Math.abs(Math.sin(s * 14 + i)) * .06 : 0));\n    figure(c, m.p[0] + idle, m.p[1] + idle * .6, sc, { top: true });\n  }\n\n  // flag-tags pinned into each server: the even count\n  G2.ys.forEach((Y, k) => {\n    const first = moverTimes(k).tz;\n    tag(c, G2.sx + 70, Y - 40, arrived[k], pop(s, first, .4));\n  });\n\n  c.restore();\n\n  note(c, 'Round Robin', 120, 150, s, 1.5, { size: 64 });\n}",
+          "one-server-then-a-city": "// Scene 01 · One Server, Then a City\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [\n    [0, 600, 560, 2.4], [2.0, 610, 560, 2.3], [3.6, 660, 575, 1.45],\n    [4.5, 700, 575, 1.4], [5.6, 790, 580, 1.15], [6.1, 790, 575, 1.12],\n    [7.3, 800, 515, 0.86], [8, 800, 512, 0.83]\n  ]);\n\n  baseboard(c, 800, 540, 1700, 440, { t: 26 });\n\n  // recessed road cut under the main run\n  c.fillStyle = tint(P.recess, .55);\n  c.fillRect(200, 630, 1180, 10);\n\n  // ── the one petrol path, branching as the model grows\n  petrol(c, [[520, 615], [660, 615], [660, 582]], eout(seg(s, .3, 1.3)));\n  petrol(c, [[230, 615], [400, 615], [520, 615]], eio(seg(s, 2.2, 3.0)));\n  petrol(c, [[660, 615], [800, 615], [800, 582]], eout(seg(s, 2.6, 3.3)));\n  petrol(c, [[800, 615], [940, 615], [940, 582]], eout(seg(s, 2.9, 3.6)));\n  petrol(c, [[940, 615], [1120, 615], [1120, 585]], eout(seg(s, 4.6, 5.3)));\n  petrol(c, [[870, 615], [870, 700], [948, 700]], eout(seg(s, 4.9, 5.6)));\n  petrol(c, [[1120, 615], [1340, 615], [1340, 605]], eout(seg(s, 6.2, 6.9)));\n\n  const items = [];\n  const add = (y, f) => items.push({ y, f });\n\n  // ── the city around it, rising at the wide beat\n  for (let i = 0; i < 15; i++) {\n    const x = 150 + i * 93 + (hash(i, 1) - .5) * 30;\n    const y = 400 + hash(i, 2) * 70;\n    const w = 60 + hash(i, 3) * 50, h = 70 + hash(i, 4) * 110;\n    const t = 5.5 + hash(i, 5) * .9;\n    add(y, () => block(c, x, y, w, h, { sc: pop(s, t, .4), grow: eout(seg(s, t, t + .6)), vents: hash(i, 6) > .7 }));\n  }\n  for (let i = 0; i < 9; i++) {\n    const x = 170 + i * 158 + (hash(i, 11) - .5) * 30;\n    const y = 735 + hash(i, 12) * 14;\n    const w = 54 + hash(i, 13) * 40, h = 34 + hash(i, 14) * 40;\n    const t = 5.8 + hash(i, 15) * .8;\n    add(y, () => block(c, x, y, w, h, { sc: pop(s, t, .4), grow: eout(seg(s, t, t + .5)), rows: 1 }));\n  }\n\n  // ── core: servers, gate, tower, cache\n  add(575, () => block(c, 660, 575, 96, 130, { vents: true, sc: pop(s, .05, .4) }));\n  add(575, () => block(c, 800, 575, 96, 130, { vents: true, sc: pop(s, 2.4), grow: eout(seg(s, 2.4, 2.9)) }));\n  add(575, () => block(c, 940, 575, 96, 130, { vents: true, sc: pop(s, 2.7), grow: eout(seg(s, 2.7, 3.2)) }));\n  const gs = pop(s, 2.1), gq = land(s, 2.45);\n  add(598, () => {\n    block(c, 365, 598, 30, 92 * (1 - gq * .3), { win: false, sc: gs, d: 26 });\n    block(c, 435, 598, 30, 92 * (1 - gq * .3), { win: false, sc: gs, d: 26 });\n  });\n  add(599, () => block(c, 400, 598 - 92 * gs * (1 - gq * .3), 104, 22, { win: false, sc: gs, d: 26 }));\n  add(560, () => tower(c, 1120, 560, 1, { grow: eout(seg(s, 4.5, 5.4)), a: clamp(seg(s, 4.5, 4.7)) }));\n  add(690, () => block(c, 1000, 690, 100, 52, { rows: 1, cols: 3, sc: pop(s, 4.9), grow: eout(seg(s, 4.9, 5.4)) }));\n\n  // ── the one user\n  add(615, () => figure(c, 505, 612, 1.15, { walk: s * .25 }));\n\n  // ── the crowd\n  for (let i = 0; i < 34; i++) {\n    const x = 260 + ((hash(i, 7) * 1080 + s * 38) % 1080);\n    const y = 628 + hash(i, 8) * 30;\n    const t = 6.0 + i * .025;\n    add(y, () => figure(c, x, y, pop(s, t, .3), { walk: s + i }));\n  }\n  for (let i = 0; i < 12; i++) {\n    const x = 200 + hash(i, 21) * 1200, y = 492 + hash(i, 22) * 24;\n    add(y, () => figure(c, x, y, pop(s, 6.2 + i * .03, .3) * .9, { walk: s * .5 + i }));\n  }\n\n  items.sort((a, b) => a.y - b.y);\n  for (const it of items) it.f();\n\n  // ── flag-tags pinned into the model\n  tag(c, 528, 616, '1', pop(s, .8) * (1 - ein(seg(s, 6.0, 6.3))));\n  tag(c, 230, 618, '1', pop(s, 6.6));\n  tag(c, 1342, 606, '10M', pop(s, 6.9));\n\n  c.restore();\n\n  // ── annotations, flat in the frame\n  note(c, '1 user', 120, 170, s, .5, { size: 76, out: 6.0 });\n  note(c, '10,000,000 users', 800, 150, s, 6.5, { size: 80, align: 'center', rule: 420 });\n}",
+          "rows-without-end": "// Scene 03 · Rows Without End — one-point aisle of racks, petrol string, walker, flag-tag\nconst AK = 600, AVX = 800, AVY = 420, AFL = 0.9, ATOP = -1.7, AAX = 0.9, ABX = 1.7;\nfunction apt(X, Y, z) { return [AVX + X * AK / z, AVY + Y * AK / z]; }\nfunction aquad(c, a, b, e, f) {\n  c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(e[0], e[1]); c.lineTo(f[0], f[1]); c.closePath();\n}\nfunction aisleZ(i, s) { return 0.8 + i * 0.95 - s * 0.14; }\n\nfunction aisleRack(c, sg, z0, z1) {\n  const fog = clamp((z0 - 3.5) / 18), a = 1 - fog * 0.92;\n  if (a <= 0.02) return;\n  c.save();\n  c.globalAlpha *= a;\n  // aisle-facing side: lit on the right rack, shaded on the left (key from front-left)\n  const n0 = apt(sg * AAX, AFL, z0), n1 = apt(sg * AAX, ATOP, z0), f1 = apt(sg * AAX, ATOP, z1), f0 = apt(sg * AAX, AFL, z1);\n  aquad(c, n0, n1, f1, f0);\n  c.fillStyle = sg < 0 ? '#E6D8BF' : '#F2ECE0';\n  c.fill();\n  if (z0 < 10) {\n    c.strokeStyle = tint(P.detail, 0.55);\n    c.lineWidth = Math.max(0.8, 1.6 * AK / z0 / 200);\n    c.beginPath();\n    for (let r = 0; r < 8; r++) {\n      const Y = lerp(ATOP + 0.18, AFL - 0.2, r / 7);\n      const p0 = apt(sg * AAX, Y, z0 + 0.06), p1 = apt(sg * AAX, Y, z1 - 0.06);\n      c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]);\n    }\n    c.stroke();\n  }\n  // front face toward camera: bone card with AO at the base\n  const tl = apt(sg < 0 ? -ABX : AAX, ATOP, z0), br = apt(sg < 0 ? -AAX : ABX, AFL, z0);\n  const g = c.createLinearGradient(0, tl[1], 0, br[1]);\n  g.addColorStop(0, '#FBF8F1'); g.addColorStop(0.8, P.bone); g.addColorStop(1, P.foam);\n  c.fillStyle = g;\n  c.fillRect(tl[0], tl[1], br[0] - tl[0], br[1] - tl[1]);\n  // cut foam edge on the aisle corner\n  c.fillStyle = sg < 0 ? P.foam : tint('#FFFFFF', 0.6);\n  const ew = Math.max(1, 0.02 * AK / z0);\n  c.fillRect(sg < 0 ? br[0] - ew : tl[0], tl[1], ew, br[1] - tl[1]);\n  if (z0 < 15) {\n    c.fillStyle = tint(P.detail, 0.78);\n    const fw = br[0] - tl[0], fh = br[1] - tl[1], rh = Math.max(1, 0.012 * AK / z0);\n    for (let r = 0; r < 10; r++) c.fillRect(tl[0] + fw * 0.16, tl[1] + fh * (0.07 + r * 0.088), fw * 0.68, rh);\n  }\n  if (z0 < 6) soft(c, (tl[0] + br[0]) / 2, br[1], (br[0] - tl[0]) * 0.6, 6 * AK / z0 / 100, 0.45);\n  c.restore();\n}\n\nfunction aisleString(c, p) {\n  if (p <= 0) return;\n  const n = 40, X = 0.12;\n  const layers = [[tint(P.shadow, 0.55), 1.3, 2, 4], ['#0D565C', 1, 0, 1.5], [P.path, 0.82, 0, 0], [tint(P.bone, 0.3), 0.15, -0.1, -0.2]];\n  c.save();\n  c.lineCap = 'round';\n  for (const [col, wk, ox, oy] of layers) {\n    c.strokeStyle = col;\n    for (let j = 0; j < n; j++) {\n      const t0 = (j / n) * p, t1 = ((j + 1) / n) * p;\n      const za = 0.6 * Math.pow(60, t0), zb = 0.6 * Math.pow(60, t1);\n      const a = apt(X, AFL, za), b = apt(X, AFL, zb);\n      const lw = Math.max(0.6, 0.03 * AK / za);\n      c.globalAlpha = 1 - clamp((za - 6) / 30) * 0.85;\n      c.lineWidth = lw * wk;\n      c.beginPath(); c.moveTo(a[0] + ox * lw, a[1] + oy * lw / 4); c.lineTo(b[0] + ox * lw, b[1] + oy * lw / 4); c.stroke();\n    }\n  }\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [4.4, 800, 450, 1.02], [5.5, 880, 410, 1.12]]);\n\n  // the sand floor of the aisle, fading into the far haze\n  const fg = c.createLinearGradient(0, AVY, 0, H + 60);\n  fg.addColorStop(0, tint(P.sand, 0));\n  fg.addColorStop(0.12, tint(P.sand, 0.85));\n  fg.addColorStop(1, '#DCC498');\n  c.fillStyle = fg;\n  c.fillRect(-200, AVY, W + 400, H - AVY + 200);\n  c.fillStyle = texture('grain', { col: P.recess, size: 1.5, density: 0.18 });\n  c.fillRect(-200, AVY + 20, W + 400, H - AVY + 200);\n  // recessed sand where the racks meet the floor\n  for (const sg of [-1, 1]) {\n    aquad(c, apt(sg * AAX, AFL, 0.5), apt(sg * (AAX - 0.08), AFL, 0.5), apt(sg * (AAX - 0.08), AFL, 60), apt(sg * AAX, AFL, 60));\n    c.fillStyle = tint(P.recess, 0.75);\n    c.fill();\n  }\n\n  // 1.5 s: the petrol string runs down the aisle\n  aisleString(c, eio(seg(s, 1.5, 3.0)));\n\n  // racks, far to near\n  for (let i = 44; i >= 0; i--) {\n    const z0 = aisleZ(i, s);\n    if (z0 < 0.42) continue;\n    aisleRack(c, -1, z0, z0 + 0.8);\n    aisleRack(c, 1, z0, z0 + 0.8);\n  }\n\n  // the far end is soft: a haze of studio light at the vanishing point\n  const hz = c.createRadialGradient(AVX, AVY, 10, AVX, AVY, 300);\n  hz.addColorStop(0, tint('#F3EFE8', 0.95));\n  hz.addColorStop(0.5, tint('#F3EFE8', 0.55));\n  hz.addColorStop(1, tint('#F3EFE8', 0));\n  c.fillStyle = hz;\n  c.fillRect(AVX - 320, AVY - 320, 640, 640);\n\n  // 3.0 s: a tiny figure walks toward the camera along the string\n  if (s > 3) {\n    const zr = lerp(16, 3.6, seg(s, 3, 6.2));\n    const q = apt(0.12, AFL, zr);\n    const sc = 0.34 * AK / zr / 45;\n    figure(c, q[0], q[1], sc, { walk: s * 0.9, a: clamp(seg(s, 3, 3.7)) });\n  }\n\n  // 4.5 s: a flag-tag pinned on one rack comes into focus\n  const zt = aisleZ(3, s);\n  if (s > 3.4 && zt > 0.5) {\n    const q = apt(AAX + 0.14, -0.35, zt);\n    const tsc = AK / zt / 160;\n    const foc = eout(seg(s, 4.5, 5.1)), pre = clamp(seg(s, 3.4, 4.2));\n    const bob = Math.sin(s * 3) * 0.02;\n    if (foc < 1) {\n      c.save();\n      c.globalAlpha *= 0.22 * pre * (1 - foc);\n      for (let k = 0; k < 4; k++) {\n        const ang = k * Math.PI / 2 + 0.6, r = 5 * (1 - foc) + 1;\n        tag(c, q[0] + Math.cos(ang) * r, q[1] + Math.sin(ang) * r, 'R-31207', tsc * 0.96);\n      }\n      c.restore();\n    }\n    if (foc > 0) {\n      c.save();\n      c.globalAlpha *= foc;\n      tag(c, q[0], q[1], 'R-31207', tsc * (1 + 0.12 * (1 - pop(s, 4.5, 0.4)) + bob));\n      c.restore();\n    }\n  }\n  c.restore();\n\n  // type, flat in the frame\n  note(c, '40,000 racks', 130, 160, s, 4.5, { size: 78 });\n}",
+          "letters-on-the-belt": "// Scene 04 · Letters on the Belt\nconst BELT_Y = 648, HEAD_X = 1100, GAP = 52, DROP_X = 440, SPEED = 450;\nconst LETTERS = 'HELLOWORLD';\nconst PICKS = [3.5, 3.9, 4.3, 4.7];      // pick times, in turn\nconst WHO = [0, 1, 2, 0];                // which consumer takes each\nconst CONS = [[1300, 500], [1310, 632], [1300, 760]];\n\nfunction arriveT(i) { return 1.8 + i * 0.3; }\n\nfunction consBump(s, k) {\n  let b = 0;\n  for (let j = 0; j < PICKS.length; j++) {\n    if (WHO[j] !== k) continue;\n    const t = PICKS[j] + 0.45;\n    if (s > t) b += Math.exp(-(s - t) * 7) * Math.sin((s - t) * 24) * 0.06;\n  }\n  return b;\n}\n\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [4.8, 800, 450, 1], [5.9, 900, 520, 1.1]]);\n\n  // sand baseboard\n  baseboard(c, 800, 560, 1380, 430, { t: 24 });\n  // recessed cut under the belt\n  c.fillStyle = tint(P.recess, .55);\n  c.fillRect(350, BELT_Y - 6, 790, 22);\n\n  // producer\n  block(c, 265, 700, 170, 210, { d: 90, rows: 3, cols: 3, sc: pop(s, 0.05, .45) });\n  tag(c, 200, 704, 'P', pop(s, 0.5));\n\n  // consumers behind the belt line first\n  const drawCons = (k) => {\n    const [x, y] = CONS[k];\n    const stopped = k === 1 && s > 5;\n    block(c, x, y, 120, 110, { d: 64, vents: true, sc: pop(s, 0.15 + k * 0.1, .45) * (1 + consBump(s, k)), fill: stopped ? P.foam : P.bone });\n    tag(c, x - 70, y + 4, String(k + 1), pop(s, 0.6 + k * 0.08));\n    if (stopped) cross(c, x + 8, y - 160, pop(s, 5.0, .4) * 0.9, P.warn);\n  };\n  drawCons(0);\n\n  // the petrol belt\n  const bp = eout(seg(s, 0.1, 1.1));\n  petrol(c, [[360, BELT_Y - 4], [1130, BELT_Y - 4]], bp, { lw: 34 });\n  // moving belt ribs\n  if (bp > .98) {\n    c.fillStyle = tint(P.bone, .3);\n    for (let k = 0; k < 14; k++) {\n      const x = 370 + ((s * 140 + k * 56) % 750);\n      c.fillRect(x, BELT_Y - 17, 2, 22);\n    }\n  }\n\n  // tiles\n  const hops = [];\n  let waiting = 0;\n  for (let i = 0; i < LETTERS.length; i++) {\n    const a = arriveT(i);\n    if (s < a - 0.3) continue;\n    if (i < PICKS.length && s >= PICKS[i]) {\n      const p = seg(s, PICKS[i], PICKS[i] + 0.45);\n      if (p < 1) hops.push([i, p]);\n      continue;\n    }\n    if (s >= a) waiting++;\n    let shifted = 0;\n    for (let k = 0; k < Math.min(i, PICKS.length); k++) shifted += eio(seg(s, PICKS[k], PICKS[k] + 0.35));\n    const target = HEAD_X - (i - shifted) * GAP;\n    if (s < a) {\n      const q = ein(seg(s, a - 0.3, a));\n      soft(c, DROP_X + 6, BELT_Y, 26 * q + 4, 7, .4 * q);\n      tile(c, DROP_X, lerp(470, BELT_Y, q), LETTERS[i], 1, { rot: (1 - q) * 0.2 });\n    } else {\n      const x = Math.min(DROP_X + SPEED * (s - a), target);\n      const moving = x < target - 1;\n      const sqz = s - a < 0.3 ? 1 + Math.exp(-(s - a) * 12) * Math.sin((s - a) * 30) * 0.08 : 1;\n      tile(c, x, BELT_Y + (moving ? 0 : Math.sin(s * 3 + i) * 0.6), LETTERS[i], sqz);\n      if (moving && x > DROP_X + 30) streaks(c, x - 30, BELT_Y - 20, 1, 0.25, { len: 50, col: P.shadow });\n    }\n  }\n\n  drawCons(1);\n  drawCons(2);\n\n  // tiles hopping off to their consumer\n  for (const [i, p] of hops) {\n    const [cx, cy] = CONS[WHO[i]];\n    const e = eio(p);\n    const pt = qpt(HEAD_X, BELT_Y, cx, cy - 115, 110, e);\n    tile(c, pt[0], pt[1], LETTERS[i], 1 - 0.6 * ein(seg(p, 0.6, 1)), { rot: Math.sin(p * Math.PI) * 0.25, a: 1 - seg(p, 0.85, 1) });\n  }\n\n  // the queue tag: live count of waiting tiles\n  if (s > 5) {\n    tag(c, HEAD_X - 5 * GAP - 30, BELT_Y + 22, waiting, pop(s, 5.0, .4));\n  }\n  c.restore();\n\n  // annotations, flat in the frame\n  note(c, 'Publish', 120, 150, s, 1.5, { size: 64, out: 4.6 });\n  note(c, 'Waiting: 6', 1480, 150, s, 5.0, { size: 64, align: 'right' });\n}",
+          "rent-a-room-in-the-cloud": "// Scene 05 · Rent a Room in the Cloud\nconst DC = { x: 800, y: 560, w: 700, h: 340, d: 160, cols: 5, rows: 4 };\nconst HOUSES = [560, 800, 1040];\nconst HY = 742;\nfunction roomXY(i, j) {\n  const cw = DC.w / DC.cols, rh = DC.h / DC.rows;\n  return [DC.x - DC.w / 2 + cw * (i + .5), DC.y - DC.h + rh * (j + .5)];\n}\nconst TARGETS = [[1, 2], [2, 0], [3, 1]];\nfunction routes() {\n  const r1 = roomXY(1, 2), r2 = roomXY(2, 0), r3 = roomXY(3, 1);\n  return [\n    [[560, 672], [560, 604], [r1[0], 604], [r1[0], r1[1] + 18]],\n    [[800, 672], [800, 594], [r2[0], r2[1] + 18]],\n    [[1040, 672], [1040, 604], [r3[0], 604], [r3[0], r3[1] + 18]],\n  ];\n}\n\nfunction interior(c, s) {\n  const x0 = DC.x - DC.w / 2, y0 = DC.y - DC.h, cw = DC.w / DC.cols, rh = DC.h / DC.rows;\n  for (let j = 0; j < DC.rows; j++) for (let i = 0; i < DC.cols; i++) {\n    const rx = x0 + i * cw, ry = y0 + j * rh;\n    const g = c.createLinearGradient(0, ry, 0, ry + rh);\n    g.addColorStop(0, '#D9C7A8'); g.addColorStop(.3, P.foam); g.addColorStop(.85, P.foam); g.addColorStop(1, '#D5C2A0');\n    c.fillStyle = g;\n    c.fillRect(rx, ry, cw, rh);\n    // ambient occlusion in the corners\n    c.fillStyle = tint(P.shadow, .25);\n    c.fillRect(rx, ry, 10, rh);\n    // a small bone rack in every room\n    const bx = rx + cw * .3, bw = cw * .4, by = ry + rh * .28, bh = rh * .62;\n    soft(c, bx + bw * .6, by + bh, bw * .6, 5, .55);\n    c.fillStyle = P.bone;\n    c.fillRect(bx, by, bw, bh);\n    c.fillStyle = P.foam;\n    c.fillRect(bx + bw - 6, by, 6, bh);\n    c.fillStyle = tint(P.detail, .8);\n    for (let k = 0; k < 4; k++) c.fillRect(bx + 6, by + 8 + k * (bh - 14) / 4, bw - 16, 2);\n  }\n  // floor slabs and dividers: cut card edges\n  for (let j = 1; j < DC.rows; j++) {\n    const y = y0 + j * rh;\n    c.fillStyle = P.bone; c.fillRect(x0, y - 4, DC.w, 6);\n    c.fillStyle = P.foam; c.fillRect(x0, y + 2, DC.w, 3);\n  }\n  for (let i = 1; i < DC.cols; i++) {\n    const x = x0 + i * cw;\n    c.fillStyle = P.bone; c.fillRect(x - 3, y0, 6, DC.h);\n    c.fillStyle = tint(P.shadow, .3); c.fillRect(x + 3, y0, 3, DC.h);\n  }\n  // outer cut edge of the shell\n  c.fillStyle = P.bone;\n  c.fillRect(x0 - 6, y0 - 6, DC.w + 12, 7);\n  c.fillRect(x0 - 6, y0, 7, DC.h);\n  c.fillRect(x0 + DC.w - 1, y0, 7, DC.h);\n}\n\nfunction facade(c, lift) {\n  if (lift >= 1) return;\n  const x0 = DC.x - DC.w / 2, y0 = DC.y - DC.h - lift * 560, a = 1 - clamp((lift - .45) / .55);\n  c.save();\n  c.globalAlpha *= a;\n  if (lift > 0) soft(c, DC.x + 30, DC.y - DC.h - lift * 120 + 20, DC.w * .5 * (1 - lift * .3), 30, .35 * a);\n  const g = c.createLinearGradient(0, y0, 0, y0 + DC.h);\n  g.addColorStop(0, P.bone); g.addColorStop(.85, P.bone); g.addColorStop(1, P.foam);\n  c.fillStyle = g;\n  c.fillRect(x0, y0, DC.w, DC.h);\n  c.fillStyle = tint('#FFFFFF', .5);\n  c.fillRect(x0, y0, DC.w, 1.5);\n  c.fillStyle = tint(P.detail, .82);\n  const cw = DC.w / DC.cols, rh = DC.h / DC.rows;\n  for (let j = 0; j < DC.rows; j++) for (let i = 0; i < DC.cols; i++) {\n    const rx = x0 + i * cw, ry = y0 + j * rh;\n    for (let k = 0; k < 3; k++) c.fillRect(rx + cw * .18, ry + rh * .3 + k * rh * .18, cw * .64, 3);\n  }\n  c.restore();\n}\n\nfunction house(c, x, y, sc) {\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y); c.scale(sc, sc); c.translate(-x, -y);\n  const w = 112, h = 62, dx = 33, dy = -24;\n  block(c, x, y, w, h, { d: 60, rows: 1, cols: 2 });\n  // gabled roof: bone front, foam slope\n  const top = y - h;\n  c.fillStyle = P.foam;\n  c.beginPath(); c.moveTo(x, top - 40); c.lineTo(x + dx, top - 40 + dy); c.lineTo(x + w / 2 + dx, top + dy); c.lineTo(x + w / 2, top); c.closePath(); c.fill();\n  c.fillStyle = P.bone;\n  c.beginPath(); c.moveTo(x - w / 2, top); c.lineTo(x, top - 40); c.lineTo(x + w / 2, top); c.closePath(); c.fill();\n  c.fillStyle = tint(P.detail, .85);\n  c.fillRect(x - 9, y - 28, 18, 28);\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [[0, 800, 470, .96], [1.5, 800, 470, .96], [3.2, 800, 430, 1.07], [4.9, 800, 430, 1.07], [6.4, 800, 450, 1.0]]);\n\n  baseboard(c, 800, 650, 1320, 270, { t: 24 });\n  // a darker sand road cut along the front of the building\n  c.fillStyle = tint(P.recess, .7);\n  c.fillRect(380, 584, 840, 30);\n\n  // the data centre: shell, cutaway interior, lifting facade\n  const rise = pop(s, 0, .5);\n  block(c, DC.x, DC.y, DC.w, DC.h, { d: DC.d, win: false, sc: 1, grow: clamp(rise, .01, 1.05) });\n  if (rise >= .99) interior(c, s);\n  const lift = eio(seg(s, 1.5, 2.7));\n  if (rise >= .99) facade(c, lift);\n  if (s < 2.7) tag(c, DC.x + DC.w / 2 - 30, DC.y - DC.h + 2, 'DC', pop(s, .6) * (1 - seg(s, 1.5, 1.8)));\n\n  // petrol paths from each house to its room\n  const R = routes();\n  const starts = [3.5, 5.0, 5.15];\n  R.forEach((pts, k) => {\n    const p = eio(seg(s, starts[k], starts[k] + 1.1));\n    if (p <= 0) return;\n    const head = petrol(c, pts, p, { lw: 12 });\n    const end = pts[pts.length - 1];\n    if (p >= 1) {\n      // a bone bead travelling along the finished path\n      const q = ((s - starts[k] - 1.1) * .5) % 1;\n      const b = along(pts, eio(q));\n      dot(c, b[0], b[1], 5, { fill: P.bone, shadow: false });\n      const [ti, tj] = TARGETS[k];\n      const r = roomXY(ti, tj);\n      figure(c, r[0] - 38, r[1] + 38, .8 * pop(s, starts[k] + 1.1), {});\n      tag(c, end[0] + 26, r[1] + 30, String(k + 1), pop(s, starts[k] + 1.2) * .8);\n    } else {\n      dot(c, head[0], head[1], 8, { fill: P.path, shadow: false });\n    }\n  });\n\n  // three small houses in front\n  HOUSES.forEach((x, k) => {\n    const t = .25 + k * .1;\n    house(c, x, HY + 0 * land(s, t + .35), pop(s, t, .4));\n    tag(c, x - 70, HY - 4, String(k + 1), pop(s, starts[k] + .2) * .85);\n  });\n\n  c.restore();\n\n  // annotations, flat in the frame\n  note(c, 'The Cloud', 90, 110, s, .5, { size: 64, out: 4.6 });\n  note(c, \"Someone else's computer\", 800, 104, s, 5.0, { size: 58, align: 'center', rule: 420 });\n}"
+        },
+        "at": 1791048463517,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.2790396
+      }
+    }
+  ]
+}

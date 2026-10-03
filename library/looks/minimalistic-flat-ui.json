@@ -1,0 +1,292 @@
+{
+  "id": "minimalistic-flat-ui",
+  "name": "Minimalistic flat UI",
+  "at": 1790975272007,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1790975272007,
+      "notes": "",
+      "refs": [
+        "refs/33a47bda5071279ddf4d3099e65bf32c-1790975284050.jpg"
+      ],
+      "applications": [
+        {
+          "id": "inside-the-cpu-tile",
+          "title": "Inside the CPU Tile",
+          "perspective": "isometric diorama",
+          "domain": "How a CPU Actually Works",
+          "brief": "An isometric slate tile carries a raised off-white chip with four coral core pills, an apricot cache slab and a mint control disc. Small rounded data pucks slide along inset grooves from cache into the cores, which pulse up a millimetre as they execute.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Chip tile rises from the dark ground and settles with a soft shadow"
+            ],
+            [
+              1.5,
+              "Apricot pucks leave the cache slab along inset grooves"
+            ],
+            [
+              3.5,
+              "Each core pill pops up as a puck enters, then settles"
+            ],
+            [
+              5,
+              "Result pucks return to the cache; the control disc ticks"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "FETCH · EXECUTE"
+            ]
+          ]
+        },
+        {
+          "id": "b-tree-finds-a-row",
+          "title": "B-Tree Finds a Row",
+          "perspective": "flat front-on 2D",
+          "domain": "How Databases Actually Find Your Data",
+          "brief": "Front-on on an off-white card sits a three-level tree of rounded key pills joined by engraved grooves. A coral disc drops from the root, picks a branch at each level and lands on one leaf pill, which turns coral and extends into a row card.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Tree of grey key pills sits flat on the card"
+            ],
+            [
+              1.5,
+              "Coral disc enters the root and its pill brightens"
+            ],
+            [
+              3,
+              "Disc slides down one groove per level"
+            ],
+            [
+              4.5,
+              "Leaf pill turns coral and unfolds into a row card"
+            ]
+          ],
+          "type": [
+            [
+              0.3,
+              "FIND id = 42"
+            ],
+            [
+              4.8,
+              "3 STEPS"
+            ]
+          ]
+        },
+        {
+          "id": "the-server-wall",
+          "title": "The Server Wall",
+          "perspective": "wide establishing shot",
+          "domain": "How Millions of Servers Work Together",
+          "brief": "A dark scene and a camera move. Out of the near-black ground, a vast wall of slate server tiles, each with two tiny dots and a status disc, stretches past frame. The camera pulls back and up as coral request pucks streak across, and status discs blink mint in waves.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Close on one slate tile with a mint status disc"
+            ],
+            [
+              2,
+              "Camera pulls back; the tile becomes one of hundreds"
+            ],
+            [
+              5,
+              "Coral pucks streak across the wall along the gutters"
+            ],
+            [
+              7,
+              "Status discs blink mint in a rolling wave"
+            ]
+          ],
+          "type": [
+            [
+              5.5,
+              "ONE OF MILLIONS"
+            ]
+          ]
+        },
+        {
+          "id": "resolver-lookup-card",
+          "title": "Resolver Lookup Card",
+          "perspective": "screen or interface",
+          "domain": "How DNS Actually Works",
+          "brief": "A small-type test. A tall off-white interface card with a search pill at top lists four stacked rows (cache, root, TLD, authoritative), each with a small status dot and placeholder lines. Rows check off in turn, each dot going grey then coral then mint, until an IP pill slides out.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Card with an empty search pill and four grey rows"
+            ],
+            [
+              1,
+              "Domain types into the pill"
+            ],
+            [
+              2,
+              "Rows light coral one by one, then turn mint"
+            ],
+            [
+              5,
+              "An IP address pill slides out of the bottom row"
+            ]
+          ],
+          "type": [
+            [
+              1,
+              "example.com"
+            ],
+            [
+              2,
+              "ROOT · TLD"
+            ]
+          ]
+        },
+        {
+          "id": "branch-title-card",
+          "title": "Branch Title Card",
+          "perspective": "typography-led title card",
+          "domain": "How Git Actually Works",
+          "brief": "A sparse shot that tests big empty space. A huge off-white field shows one embossed word in matte geometric sans. A thin engraved commit line runs beneath it, then a coral branch peels off and rejoins as three small discs drop onto the lines.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "Empty off-white field with a soft vignette"
+            ],
+            [
+              0.8,
+              "BRANCH rises out of the surface in raised letters"
+            ],
+            [
+              2.2,
+              "Engraved line draws beneath; a coral fork splits off"
+            ],
+            [
+              3.8,
+              "Commit discs drop in; the fork merges back"
+            ]
+          ],
+          "type": [
+            [
+              0.8,
+              "BRANCH"
+            ]
+          ]
+        },
+        {
+          "id": "meaning-as-distance",
+          "title": "Meaning as Distance",
+          "perspective": "chart or data graphic",
+          "domain": "How Embeddings Turn Meaning Into Geometry",
+          "brief": "A gradient-of-meaning colour test. On a square off-white chart tile with faint engraved gridlines, dozens of small extruded word discs drift from random spots into clusters. Colour runs mint through apricot to coral by topic, and two near neighbours get a thin connecting groove.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Grey discs scattered evenly over the grid"
+            ],
+            [
+              2,
+              "Discs tint along a mint-to-coral gradient"
+            ],
+            [
+              4,
+              "They glide into three clusters"
+            ],
+            [
+              5.5,
+              "A groove links 'cat' and 'kitten'; the distance shrinks"
+            ]
+          ],
+          "type": [
+            [
+              5.5,
+              "cat ≈ kitten"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "realistic",
+        "medium": "Soft matte 3D render of flat UI elements: rounded-corner cards, discs, rings and pills, extruded a few millimetres and lit like clay or soft plastic in a studio. The pieces are flat graphic shapes given gentle physical depth.",
+        "palette": {
+          "paper": "#E9E6E1",
+          "inks": [
+            {
+              "color": "#1F2328",
+              "role": "near-black ground showing in the gutters between tiles; the dark stage behind everything"
+            },
+            {
+              "color": "#56656C",
+              "role": "slate blue-grey tiles and dark panels; the cool, quiet surface"
+            },
+            {
+              "color": "#E8775A",
+              "role": "coral accent: the active, important or 'hot' element, buttons, key segments"
+            },
+            {
+              "color": "#F2A65E",
+              "role": "apricot / warm orange: secondary accent, large warm tiles, partner segments in charts"
+            },
+            {
+              "color": "#8FD3BE",
+              "role": "mint: rare cool accent for success, a third category or a highlight glow"
+            },
+            {
+              "color": "#D3CEC6",
+              "role": "warm light grey for inset fields, placeholder lines and secondary discs"
+            }
+          ],
+          "limit": 6
+        },
+        "texture": "Near none: smooth matte surfaces with very faint render noise in shadow falloffs. There is no grain, halftone or paper tooth. The only tactile texture is the occasional lumpy clay blob used as a 'material' swatch, at button scale.",
+        "shading": "Soft, broad top-left key light with heavy ambient fill. Forms read through gentle gradients over rounded bevels, a subtle lighter rim on top edges and soft ambient occlusion where pieces meet the surface. There are no specular hotspots; everything stays matte.",
+        "shadows": "Soft, short, diffuse contact shadows falling down and right. They are tinted a darker version of the surface beneath, slate on slate and warm grey on off-white, never pure black. Edges are fully blurred.",
+        "line": "None. Shapes are defined only by value, bevel and shadow. Thin engraved or inset hairlines appear only as UI rules, placeholder text bars and chart gridlines, in a slightly darker tone of the tile.",
+        "camera": {
+          "projection": "orthographic",
+          "note": "Mostly straight-on or straight-down at the tiles, as if looking at a pinboard of UI cards, with framing cropped tight to the cards. The applications below loosen this into isometric and perspective shots."
+        },
+        "composition": "A modular grid of rounded rectangular tiles of varied size separated by narrow dark gutters. Each tile holds one hero shape (ring, disc, sphere, small chart) with generous negative space, small UI chrome at the top (two tiny dots, a short label pill) and a few placeholder lines. The density sits in the grid; the space sits inside each tile.",
+        "type": "Small, quiet sans-serif in dark slate or charcoal, set in short label pills and card headers at top-left. It is low-contrast and often placeholder-like. Large type is rare and, when used, appears as a clean geometric sans embossed slightly into or raised off the surface in the same matte material.",
+        "signatures": [
+          "Every element is a rounded, slightly extruded matte shape casting a soft, short, tinted shadow onto its card",
+          "A restricted palette of off-white, slate blue-grey, coral, apricot and occasional mint on a near-black ground",
+          "Rounded cards tiled in a grid with thin dark gutters, each holding one dominant geometric form (ring, disc, sphere, bar)",
+          "Donut rings and discs split into flat colour segments, extruded like plastic",
+          "UI chrome as decoration: two tiny dots top-left, a short label pill and grey placeholder lines"
+        ],
+        "avoid": [
+          "Outlines, ink lines or cel shading",
+          "Glossy reflections, glass refraction, chrome, metallic speculars or neon glow",
+          "Saturated primaries, purple, pure blue or rainbow gradients",
+          "Photographic texture, grain, halftone or paper tooth",
+          "Sharp corners, hard-edged black shadows or dramatic rim lighting",
+          "Busy detailed illustration or realistic objects with fine surface detail"
+        ]
+      },
+      "sketch": {
+        "style": "const P = {\n  bg: '#E9E6E1',\n  bg2: '#F4F2EE',\n  ink: '#56656C',\n  ind: '#F4F2EE',\n  muted: '#D3CEC6',\n  dim: '#BFB9B0',\n  shadow: '#B5AEA4',\n  deep: '#1F2328',\n  accent: '#E8775A',\n  warn: '#E8775A',\n  type: '#3A4247',\n  ground: '#1F2328',\n  surface: '#56656C',\n  hot: '#E8775A',\n  warm: '#F2A65E',\n  ok: '#8FD3BE',\n  field: '#D3CEC6'\n};\n\nconst LOOK = {\n  shadow: true,\n  r: 22,\n  line: null,\n  font: \"'DM Sans Variable', 'Archivo Variable', sans-serif\",\n  weight: 600,\n  mono: \"'DM Mono', 'JetBrains Mono', monospace\"\n};\n\n// tint(hex, k): k > 0 mixes toward white, k < 0 toward black, |k| 0–1\nfunction tint(h, k) {\n  const n = parseInt(h.slice(1), 16);\n  let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;\n  const t = k > 0 ? 255 : 0, a = Math.min(1, Math.abs(k));\n  r = Math.round(r + (t - r) * a); g = Math.round(g + (t - g) * a); b = Math.round(b + (t - b) * a);\n  return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);\n}\nfunction isLight(h) {\n  const n = parseInt(h.slice(1), 16);\n  return (((n >> 16) & 255) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) > 140;\n}\n\nfunction background(c, s) {\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n  const gx = W * .28 + Math.sin(s * .21) * 50, gy = H * .18 + Math.cos(s * .17) * 30;\n  const g = c.createRadialGradient(gx, gy, 40, gx, gy, 1250);\n  g.addColorStop(0, 'rgba(255,255,255,0.42)');\n  g.addColorStop(.55, 'rgba(255,255,255,0.08)');\n  g.addColorStop(1, 'rgba(31,35,40,0.10)');\n  c.fillStyle = g;\n  c.fillRect(0, 0, W, H);\n}\n\n// tile(c, x, y, w, h, {fill, r, chrome, label, lines, sc, a, on}): a raised UI card centred on x, y with two dots, a label pill and placeholder lines\nfunction tile(c, x, y, w, h, o = {}) {\n  const { fill = P.bg2, r = 30, chrome = true, label, lines: nl = 0, sc = 1, a = 1, on = P.bg } = o;\n  if (sc <= 0 || a <= 0) return;\n  const light = isLight(fill);\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y); c.scale(sc, sc);\n  c.save();\n  c.shadowColor = tint(on, -.38); c.shadowBlur = 34; c.shadowOffsetX = 8; c.shadowOffsetY = 14;\n  c.fillStyle = tint(fill, -.08);\n  rr(c, -w / 2, -h / 2 + 5, w, h, r); c.fill();\n  c.restore();\n  const g = c.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);\n  g.addColorStop(0, tint(fill, .07)); g.addColorStop(.6, fill); g.addColorStop(1, tint(fill, -.05));\n  c.fillStyle = g;\n  rr(c, -w / 2, -h / 2, w, h, r); c.fill();\n  const rim = c.createLinearGradient(0, -h / 2, 0, -h / 2 + 40);\n  rim.addColorStop(0, light ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.22)');\n  rim.addColorStop(1, 'rgba(255,255,255,0)');\n  c.strokeStyle = rim; c.lineWidth = 2.5;\n  rr(c, -w / 2 + 1.5, -h / 2 + 1.5, w - 3, h - 3, Math.max(0, r - 1.5)); c.stroke();\n  if (chrome) {\n    const dc = tint(fill, light ? -.2 : -.25);\n    for (let i = 0; i < 2; i++) { c.fillStyle = dc; c.beginPath(); c.arc(-w / 2 + 30 + i * 17, -h / 2 + 30, 5, 0, Math.PI * 2); c.fill(); }\n    if (label) {\n      c.font = FD(17, 500);\n      const tw = c.measureText(label).width + 30, lx = -w / 2 + 62, ly = -h / 2 + 16;\n      c.save();\n      c.shadowColor = tint(fill, -.25); c.shadowBlur = 8; c.shadowOffsetX = 2; c.shadowOffsetY = 3;\n      c.fillStyle = tint(fill, light ? .35 : .1);\n      rr(c, lx, ly, tw, 28, 14); c.fill();\n      c.restore();\n      c.fillStyle = light ? P.type : P.muted;\n      c.textAlign = 'left'; c.textBaseline = 'middle';\n      c.fillText(label, lx + 15, ly + 15);\n    }\n  }\n  if (nl > 0) lines(c, 0, h / 2 - 30 - nl * 13, w - 80, nl, { on: fill });\n  c.restore();\n}\n\n// lines(c, x, y, w, n, {on, gap, lw, seed}): n engraved placeholder text bars in a block centred on x, y\nfunction lines(c, x, y, w, n, o = {}) {\n  const { on = P.bg2, gap = 26, lw = 9, seed = 3 } = o;\n  const light = isLight(on), top = y - (n - 1) * gap / 2;\n  for (let i = 0; i < n; i++) {\n    const len = w * (i === n - 1 ? .45 + hash(seed, i) * .2 : .7 + hash(seed, i) * .3);\n    const yy = top + i * gap;\n    c.fillStyle = light ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.1)';\n    rr(c, x - w / 2, yy - lw / 2 + 1.5, len, lw, lw / 2); c.fill();\n    c.fillStyle = light ? P.field : tint(on, -.2);\n    rr(c, x - w / 2, yy - lw / 2, len, lw, lw / 2); c.fill();\n  }\n}\n\n// puck(c, x, y, r, {fill, depth, sc, a, on}): an extruded matte disc lit from the top left, casting a short tinted shadow on surface `on`\nfunction puck(c, x, y, r, o = {}) {\n  const { fill = P.hot, depth = r * .2, sc = 1, a = 1, on = P.bg2 } = o;\n  const R = r * sc;\n  if (R <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.save();\n  c.shadowColor = tint(on, -.4); c.shadowBlur = R * .7 + 6; c.shadowOffsetX = R * .15 + 2; c.shadowOffsetY = R * .25 + 3;\n  c.fillStyle = tint(fill, -.22);\n  c.beginPath(); c.arc(x, y + depth * sc, R, 0, Math.PI * 2); c.fill();\n  c.restore();\n  const g = c.createRadialGradient(x - R * .45, y - R * .5, R * .1, x, y, R * 1.15);\n  g.addColorStop(0, tint(fill, .2)); g.addColorStop(.6, fill); g.addColorStop(1, tint(fill, -.08));\n  c.fillStyle = g;\n  c.beginPath(); c.arc(x, y, R, 0, Math.PI * 2); c.fill();\n  c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = Math.max(1, R * .06);\n  c.beginPath(); c.arc(x, y, R * .95, Math.PI * .95, Math.PI * 1.65); c.stroke();\n  c.restore();\n}\n\n// donut(c, x, y, R, ri, segs = [{v, col}], p = 1, {depth, rot, sc, on}): an extruded segmented ring drawing on as p goes 0→1\nfunction donut(c, x, y, R, ri, segs, p = 1, o = {}) {\n  const { depth = R * .12, rot = -Math.PI / 2, sc = 1, on = P.bg2 } = o;\n  if (sc <= 0 || p <= 0) return;\n  const tot = segs.reduce((a, q) => a + q.v, 0), sweep = Math.PI * 2 * clamp(p);\n  const wedge = (yy, a0, a1) => { c.beginPath(); c.arc(x, yy, R * sc, a0, a1); c.arc(x, yy, ri * sc, a1, a0, true); c.closePath(); };\n  c.save();\n  for (let pass = 0; pass < 2; pass++) {\n    let a = rot;\n    for (const q of segs) {\n      const a1 = Math.min(a + q.v / tot * Math.PI * 2, rot + sweep);\n      if (a1 > a) {\n        if (pass === 0) {\n          c.save();\n          c.shadowColor = tint(on, -.38); c.shadowBlur = R * .25 * sc; c.shadowOffsetX = 6 * sc; c.shadowOffsetY = 10 * sc;\n          c.fillStyle = tint(q.col, -.22); wedge(y + depth * sc, a, a1); c.fill();\n          c.restore();\n        } else {\n          const g = c.createLinearGradient(x - R * sc, y - R * sc, x + R * sc, y + R * sc);\n          g.addColorStop(0, tint(q.col, .14)); g.addColorStop(1, tint(q.col, -.06));\n          c.fillStyle = g; wedge(y, a, a1); c.fill();\n        }\n      }\n      a += q.v / tot * Math.PI * 2;\n    }\n  }\n  c.strokeStyle = 'rgba(255,255,255,0.3)'; c.lineWidth = 2;\n  c.beginPath(); c.arc(x, y, R * sc - 1.5, Math.PI * .95, Math.min(Math.PI * 1.7, rot + sweep)); c.stroke();\n  c.restore();\n}\n\n// keyPill(c, x, y, w, h, label, {fill, txt, sc, lift, on, font}): a raised rounded pill key with a label; lift raises it off its card\nfunction keyPill(c, x, y, w, h, label, o = {}) {\n  const { fill = P.bg2, txt, sc = 1, lift = 0, on = P.bg2, font = FD } = o;\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y - lift); c.scale(sc, sc);\n  c.save();\n  c.shadowColor = tint(on, -.35); c.shadowBlur = 10 + lift * 1.2; c.shadowOffsetX = 3 + lift * .3; c.shadowOffsetY = 5 + lift * .6;\n  c.fillStyle = tint(fill, -.16);\n  rr(c, -w / 2, -h / 2 + 5, w, h, h / 2); c.fill();\n  c.restore();\n  const g = c.createLinearGradient(0, -h / 2, 0, h / 2);\n  g.addColorStop(0, tint(fill, .12)); g.addColorStop(1, fill);\n  c.fillStyle = g;\n  rr(c, -w / 2, -h / 2, w, h, h / 2); c.fill();\n  if (label !== undefined && label !== '') {\n    c.fillStyle = txt || (isLight(fill) ? P.type : P.ind);\n    c.font = font(Math.round(h * .42), 600);\n    c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText(String(label), 0, 1);\n  }\n  c.restore();\n}\n\n// groove(c, pts = [[x, y], …], p = 1, {on, lw}): an engraved channel along a polyline, cut in as p goes 0→1\nfunction groove(c, pts, p = 1, o = {}) {\n  const { on = P.bg2, lw = 6 } = o;\n  if (p <= 0 || pts.length < 2) return;\n  let L = 0;\n  for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);\n  const path = (dx, dy) => {\n    let left = L * clamp(p);\n    c.beginPath(); c.moveTo(pts[0][0] + dx, pts[0][1] + dy);\n    for (let i = 1; i < pts.length && left > 0; i++) {\n      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], l = Math.hypot(x1 - x0, y1 - y0), k = Math.min(1, left / (l || 1));\n      c.lineTo(x0 + (x1 - x0) * k + dx, y0 + (y1 - y0) * k + dy);\n      left -= l;\n    }\n  };\n  c.save();\n  c.lineCap = 'round'; c.lineJoin = 'round';\n  c.strokeStyle = isLight(on) ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.12)';\n  c.lineWidth = lw; path(0, 1.8); c.stroke();\n  c.strokeStyle = tint(on, isLight(on) ? -.16 : -.28);\n  c.lineWidth = lw; path(0, 0); c.stroke();\n  c.strokeStyle = tint(on, isLight(on) ? -.26 : -.4);\n  c.lineWidth = lw * .35; path(0, -lw * .2); c.stroke();\n  c.restore();\n}\n\n// statusDot(c, x, y, r, col, {glow = 0, on}): a small status disc; glow 0–1 adds a soft halo (mint highlight)\nfunction statusDot(c, x, y, r, col, o = {}) {\n  const { glow = 0, on = P.bg2 } = o;\n  if (glow > 0) {\n    c.save();\n    c.globalAlpha *= clamp(glow) * .55;\n    const g = c.createRadialGradient(x, y, r * .5, x, y, r * 3.2);\n    g.addColorStop(0, col); g.addColorStop(1, 'rgba(143,211,190,0)');\n    c.fillStyle = g;\n    c.beginPath(); c.arc(x, y, r * 3.2, 0, Math.PI * 2); c.fill();\n    c.restore();\n  }\n  puck(c, x, y, r, { fill: col, on, depth: r * .25 });\n}\n\n// clay(c, x, y, r, col, seed = 1, {sc}): a lumpy matte clay blob, the material swatch\nfunction clay(c, x, y, r, col = P.bg2, seed = 1, o = {}) {\n  const R = r * (o.sc === undefined ? 1 : o.sc);\n  if (R <= 0) return;\n  const n = 16, blob = (yy) => {\n    c.beginPath();\n    for (let i = 0; i <= n; i++) {\n      const a = i / n * Math.PI * 2, k = 1 + (hash(seed, i % n) - .5) * .22;\n      const px = x + Math.cos(a) * R * k, py = yy + Math.sin(a) * R * k * .82;\n      i === 0 ? c.moveTo(px, py) : c.lineTo(px, py);\n    }\n    c.closePath();\n  };\n  c.save();\n  c.lineJoin = 'round';\n  c.save();\n  c.shadowColor = tint(P.bg, -.35); c.shadowBlur = R * .6; c.shadowOffsetX = R * .15; c.shadowOffsetY = R * .25;\n  c.fillStyle = tint(col, -.2); blob(y + R * .15); c.fill();\n  c.restore();\n  const g = c.createRadialGradient(x - R * .4, y - R * .45, R * .1, x, y, R * 1.2);\n  g.addColorStop(0, tint(col, .25)); g.addColorStop(1, tint(col, -.08));\n  c.fillStyle = g; blob(y); c.fill();\n  for (let i = 0; i < 6; i++) {\n    const a = hash(seed, i + 30) * Math.PI * 2, d = hash(seed, i + 50) * R * .6;\n    c.fillStyle = tint(col, -.1);\n    c.beginPath(); c.arc(x + Math.cos(a) * d, y + Math.sin(a) * d * .8, R * (.08 + hash(seed, i + 70) * .1), 0, Math.PI * 2); c.fill();\n  }\n  c.restore();\n}\n\n// emboss(c, text, x, y, size, {col, a, weight}): big matte type raised off the surface in the card's own material\nfunction emboss(c, text, x, y, size, o = {}) {\n  const { col = P.bg2, a = 1, weight = 700, on = P.bg2 } = o;\n  if (a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.font = FD(size, weight);\n  c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.save();\n  c.shadowColor = tint(on, -.35); c.shadowBlur = size * .12; c.shadowOffsetX = size * .03; c.shadowOffsetY = size * .05;\n  c.fillStyle = tint(col, -.12); c.fillText(text, x + 1, y + size * .025);\n  c.restore();\n  c.fillStyle = 'rgba(255,255,255,0.9)'; c.fillText(text, x - 2, y - 2);\n  const g = c.createLinearGradient(0, y - size / 2, 0, y + size / 2);\n  g.addColorStop(0, tint(col, .1)); g.addColorStop(1, tint(col, -.04));\n  c.fillStyle = g; c.fillText(text, x, y);\n  c.restore();\n}\n\n// isoPt(x, y, u, v, z): screen point of iso coords (u, v on the floor, z up) around origin x, y\nfunction isoPt(x, y, u, v, z = 0) {\n  return [x + (u - v) * .866, y + (u + v) * .5 - z];\n}\n\n// isoSlab(c, x, y, w, d, h, col, {sc, on, lift}): an isometric rounded slab w × d, h tall, centred on x, y (top face lit, sides shaded)\nfunction isoSlab(c, x, y, w, d, h, col = P.surface, o = {}) {\n  const { sc = 1, on = P.deep, lift = 0 } = o;\n  if (sc <= 0) return;\n  const W2 = w * sc / 2, D2 = d * sc / 2, Hh = h * sc, Z = lift;\n  const p = (u, v, z) => isoPt(x, y, u, v, z + Z);\n  const poly = (pts, fill) => {\n    c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath();\n    c.fillStyle = fill; c.fill(); c.strokeStyle = fill; c.stroke();\n  };\n  c.save();\n  c.lineJoin = 'round'; c.lineWidth = Math.max(2, 10 * sc);\n  c.save();\n  c.shadowColor = tint(on, -.3); c.shadowBlur = 30 * sc; c.shadowOffsetX = 10 * sc; c.shadowOffsetY = 14 * sc + Z * .6;\n  poly([p(-W2, -D2, 0), p(W2, -D2, 0), p(W2, D2, 0), p(-W2, D2, 0)], tint(col, -.3));\n  c.restore();\n  poly([p(-W2, D2, 0), p(W2, D2, 0), p(W2, D2, Hh), p(-W2, D2, Hh)], tint(col, -.12));\n  poly([p(W2, -D2, 0), p(W2, D2, 0), p(W2, D2, Hh), p(W2, -D2, Hh)], tint(col, -.24));\n  const t0 = p(-W2, -D2, Hh), t2 = p(W2, D2, Hh);\n  const g = c.createLinearGradient(t0[0], t0[1], t2[0], t2[1]);\n  g.addColorStop(0, tint(col, .1)); g.addColorStop(1, tint(col, -.03));\n  poly([t0, p(W2, -D2, Hh), t2, p(-W2, D2, Hh)], g);\n  c.restore();\n}",
+        "scenes": {
+          "inside-the-cpu-tile": "function draw(c, s, d) {\n  // dark stage: the diorama sits on the near-black ground\n  c.fillStyle = P.deep; c.fillRect(0, 0, W, H);\n  const lg = c.createRadialGradient(560, 260, 60, 800, 450, 1000);\n  lg.addColorStop(0, tint(P.deep, .1)); lg.addColorStop(1, tint(P.deep, -.2));\n  c.fillStyle = lg; c.fillRect(0, 0, W, H);\n\n  c.save();\n  camera(c, s, [[0, 800, 470, 1], [1.4, 800, 470, 1], [6, 800, 465, 1.06]]);\n\n  const rise = eout(seg(s, 0, 1.2));\n  const ox = 800, oy = lerp(1180, 505, rise) + Math.sin(s * 1.3) * 2;\n  const Z = 40;\n  const P3 = (u, v, z = 0) => isoPt(ox, oy, u, v, z + Z);\n\n  // chip tile\n  isoSlab(c, ox, oy, 620, 620, Z, P.surface, { on: P.deep });\n\n  // lanes\n  const lanes = [-170, -57, 57, 170];\n  const arr = lanes.map((v, i) => 1.5 + i * .3 + 1.6);\n\n  // grooves cut in\n  lanes.forEach((v, i) => {\n    groove(c, [P3(-95, v), P3(55, v)], eio(seg(s, 1.0 + i * .08, 1.6 + i * .08)), { on: P.surface, lw: 9 });\n  });\n\n  // cache slab\n  const cs = pop(s, .8, .45);\n  if (cs > 0) {\n    const cc = P3(-170, 0);\n    isoSlab(c, cc[0], cc[1], 150, 460, 30, P.field, { sc: cs, on: P.surface });\n    for (let k = 0; k < 3; k++) {\n      const a = P3(-150 + k * 0, -150 + k * 60, 30), b = P3(-150, 150 - k * 0, 30);\n    }\n  }\n\n  // pucks: fetch out, results back\n  const hopTop = (v) => P3(-170, v, 30);\n  lanes.forEach((v, i) => {\n    const t0 = 1.5 + i * .3, ta = arr[i];\n    // waiting on cache\n    if (s < t0) {\n      const q = hopTop(v);\n      puck(c, q[0], q[1] - 8, 16 * pop(s, .95 + i * .07), { fill: P.warm, on: P.field });\n    } else if (s < ta) {\n      const k = seg(s, t0, ta);\n      let q;\n      if (k < .2) {\n        const a = hopTop(v), b = P3(-95, v);\n        q = qpt(a[0], a[1], b[0], b[1], 40, eout(k / .2));\n      } else {\n        const a = P3(-95, v), b = P3(55, v);\n        const e = eio((k - .2) / .8);\n        q = [lerp(a[0], b[0], e), lerp(a[1], b[1], e)];\n      }\n      const fadeIn = 1 - seg(s, ta - .12, ta);\n      puck(c, q[0], q[1] - 8, 16, { fill: P.warm, on: P.surface, a: fadeIn });\n    }\n    // results return\n    const r0 = 5.0 + i * .08, r1 = r0 + .6;\n    if (s >= r0) {\n      const k = seg(s, r0, r1);\n      let q;\n      if (k < .75) {\n        const a = P3(55, v), b = P3(-95, v), e = eio(k / .75);\n        q = [lerp(a[0], b[0], e), lerp(a[1], b[1], e)];\n      } else {\n        const a = P3(-95, v), b = hopTop(v);\n        q = qpt(a[0], a[1], b[0], b[1], 40, eout((k - .75) / .25));\n      }\n      puck(c, q[0], q[1] - 8, 16 * pop(s, r0, .25), { fill: P.ok, on: k < 1 ? P.surface : P.field });\n    }\n  });\n\n  // cores\n  lanes.forEach((v, i) => {\n    const ta = arr[i];\n    const sc0 = pop(s, 1.0 + i * .07, .4);\n    if (sc0 <= 0) return;\n    const up = s >= ta ? pop(s, ta, .4) - .55 * eio(seg(s, ta + .5, ta + .9)) : 0;\n    const h = 14 + 34 * up;\n    const hot = s >= ta;\n    const cc = P3(110, v);\n    isoSlab(c, cc[0], cc[1], 110, 76, h, hot ? P.hot : P.field, { sc: sc0, on: P.surface });\n  });\n\n  // control disc\n  const ds = pop(s, 1.2, .45);\n  if (ds > 0) {\n    const dc = P3(240, 0);\n    const step = s < 5 ? 0 : Math.floor((s - 5) / .25) + eout(seg((s - 5) % .25, 0, .12));\n    c.save();\n    c.translate(dc[0], dc[1]);\n    c.scale(1.225, .707);\n    const segs = [];\n    for (let k = 0; k < 8; k++) segs.push({ v: 1, col: k === 0 ? P.hot : k % 2 ? P.field : P.warm });\n    donut(c, 0, 0, 52, 26, segs, eout(seg(s, 1.2, 1.9)), { on: P.surface, sc: ds, rot: -Math.PI / 2 + step * Math.PI / 4 });\n    c.restore();\n  }\n\n  // labels riding with the chip\n  const lc = P3(-170, -230, 30);\n  keyPill(c, lc[0] - 40, lc[1] - 40, 130, 36, 'CACHE', { sc: pop(s, 1.3), on: P.deep, fill: P.bg2 });\n  const lr = P3(110, 230, 50);\n  keyPill(c, lr[0] + 30, lr[1] + 40, 120, 36, 'CORES', { sc: pop(s, 1.5), on: P.deep, fill: P.bg2 });\n  c.restore();\n\n  // title type, embossed\n  const ta = seg(s, .5, .95);\n  if (ta > 0) {\n    emboss(c, 'FETCH · EXECUTE', 800, lerp(120, 100, eout(ta)) + Math.sin(s * 1.1) * 1.5, 66,\n      { col: P.bg2, on: P.deep, a: ta, weight: 700 });\n  }\n}",
+          "b-tree-finds-a-row": "function mixCol(a, b, t) {\n  t = clamp(t);\n  const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16);\n  const ch = (n, sh) => (n >> sh) & 255;\n  const r = Math.round(lerp(ch(A, 16), ch(B, 16), t)), g = Math.round(lerp(ch(A, 8), ch(B, 8), t)), bl = Math.round(lerp(ch(A, 0), ch(B, 0), t));\n  return '#' + ((1 << 24) | (r << 16) | (g << 8) | bl).toString(16).slice(1);\n}\n\nfunction draw(c, s, d) {\n  const ROOT = [800, 300], MIDS = [[400, 480], [800, 480], [1200, 480]];\n  const LEAVES = [[270, 650], [530, 650], [680, 650], [920, 650], [1070, 650], [1330, 650]];\n  const midLab = ['8      14', '35      50', '72      90'];\n  const leafLab = ['1  4  6', '10  13', '22  30', '38  42  47', '55  58', '66  80'];\n  const tArr = [1.9, 3.6, 4.35];\n\n  // the big index card\n  c.save();\n  camera(c, s, [[0, 800, 480, 1], [4.3, 800, 480, 1], [5.3, 880, 560, 1.12]]);\n  tile(c, 800, 500, 1380, 680, { fill: P.bg2, label: 'users_pkey', sc: 1 });\n\n  // grooves cut into the card\n  const gp = eout(seg(s, 0, 0.8));\n  MIDS.forEach((m, i) => groove(c, [ROOT, [ROOT[0], 390], [m[0], 390], m], gp, { lw: 8 }));\n  LEAVES.forEach((l, i) => { const m = MIDS[Math.floor(i / 2)]; groove(c, [m, [m[0], 565], [l[0], 565], l], gp, { lw: 8 }); });\n\n  // coral trail along the visited path\n  const trail = (pts, p) => {\n    if (p <= 0) return;\n    let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);\n    let left = L * p;\n    c.save(); c.strokeStyle = P.hot; c.lineWidth = 3.5; c.lineCap = 'round'; c.lineJoin = 'round'; c.globalAlpha = .85;\n    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);\n    for (let i = 1; i < pts.length && left > 0; i++) {\n      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], l = Math.hypot(x1 - x0, y1 - y0), k = Math.min(1, left / l);\n      c.lineTo(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k); left -= l;\n    }\n    c.stroke(); c.restore();\n  };\n  const path1 = [ROOT, [800, 390], MIDS[1]], path2 = [MIDS[1], [800, 565], [920, 565], LEAVES[3]];\n  const p1 = eio(seg(s, 3.0, 3.6)), p2 = eio(seg(s, 3.75, 4.35));\n  trail(path1, p1); trail(path2, p2);\n\n  // pills\n  const lit = (t) => eout(seg(s, t, t + 0.3));\n  const rootLit = lit(tArr[0]);\n  keyPill(c, ROOT[0], ROOT[1], 240, 66, '20      60', {\n    fill: mixCol(P.muted, P.bg2, rootLit), lift: rootLit * 6 + (rootLit > 0 && s < 3.6 ? Math.sin(s * 5) * 1.5 : 0)\n  });\n  MIDS.forEach((m, i) => {\n    const k = i === 1 ? lit(tArr[1]) : 0;\n    keyPill(c, m[0], m[1], 220, 62, midLab[i], { fill: mixCol(P.muted, P.bg2, k), lift: k * 6 });\n  });\n  const leafHot = eout(seg(s, 4.5, 4.75)), unfold = seg(s, 4.6, 5.3);\n  LEAVES.forEach((l, i) => {\n    const k = i === 3 ? lit(tArr[2]) : 0;\n    if (i === 3 && unfold > 0) return;\n    keyPill(c, l[0], l[1], i === 3 ? 230 : 170, 58, leafLab[i], {\n      fill: i === 3 ? mixCol(mixCol(P.muted, P.bg2, k), P.hot, leafHot) : P.muted, lift: k * 6\n    });\n  });\n\n  // the coral search disc\n  let dx = 800, dy = 300;\n  if (s < 3.0) { dy = lerp(130, 300, eout(seg(s, 1.5, 1.9))); }\n  else if (s < 3.75) { const q = p1 < .5 ? [800, lerp(300, 390, p1 * 2)] : [800, lerp(390, 480, p1 * 2 - 1)]; dx = q[0]; dy = q[1]; }\n  else {\n    const pts = path2; const seglen = [85, 120, 85], L = 290; let left = p2 * L; dx = pts[0][0]; dy = pts[0][1];\n    for (let i = 1; i < pts.length; i++) {\n      const k = clamp(left / seglen[i - 1]); dx = lerp(pts[i - 1][0], pts[i][0], k); dy = lerp(pts[i - 1][1], pts[i][1], k);\n      left -= seglen[i - 1]; if (left <= 0) break;\n    }\n  }\n  const sq = land(s, 1.9) + land(s, 3.6, .12) + land(s, 4.35, .12);\n  const discA = 1 - seg(s, 4.55, 4.8);\n  if (s >= 1.5 && discA > 0) {\n    c.save(); c.translate(dx, dy - 52); c.scale(1 + sq * .6, 1 - sq * .6);\n    puck(c, 0, Math.sin(s * 4) * 2, 22, { fill: P.hot, sc: pop(s, 1.5), a: discA });\n    c.restore();\n  }\n  burst(c, 920, 640, s, 4.5, { col: P.hot, n: 10, r: 80 });\n\n  // leaf unfolds into a row card\n  if (unfold > 0) {\n    const k = bout(unfold), w = lerp(230, 600, k), h = lerp(58, 170, k), cy = lerp(650, 690, eout(unfold));\n    tile(c, 920, cy, w, h, { fill: mixCol(P.hot, P.bg2, eout(seg(s, 4.8, 5.3))), label: unfold > .7 ? 'row  id 42' : undefined, r: lerp(29, 26, k), chrome: unfold > .5, on: P.bg2 });\n    const fy = cy + 25;\n    puck(c, 920 - 230, fy, 22, { fill: P.hot, sc: pop(s, 5.2) });\n    keyPill(c, 920 - 120, fy, 120, 48, '42', { fill: P.hot, sc: pop(s, 5.3) });\n    keyPill(c, 920 + 30, fy, 140, 48, 'ada', { fill: P.field, sc: pop(s, 5.38) });\n    keyPill(c, 920 + 190, fy, 150, 48, 'london', { fill: P.field, sc: pop(s, 5.46) });\n  }\n\n  // step counters per level\n  [300, 480, 650].forEach((y, i) => {\n    const on = lit(tArr[i]);\n    keyPill(c, 175, y, 56, 56, String(i + 1), { fill: mixCol(P.muted, P.hot, on), lift: on * 4, sc: pop(s, 0.4 + i * 0.08) });\n  });\n  c.restore();\n\n  // type\n  kin(c, 'FIND id = 42', 800, 95, s, 0.3, { size: 56, col: P.type, hl: [3], hlCol: P.hot, out: 4.6 });\n  kin(c, '3 STEPS', 800, 95, s, 4.8, { size: 64, col: P.type, hl: [0], hlCol: P.hot });\n}",
+          "the-server-wall": "function draw(c, s, d) {\n  // the world changes: a dark stage of gutters\n  c.fillStyle = P.deep;\n  c.fillRect(0, 0, W, H);\n  const bgG = c.createRadialGradient(420, 200, 50, 420, 200, 1500);\n  bgG.addColorStop(0, 'rgba(86,101,108,0.22)');\n  bgG.addColorStop(1, 'rgba(31,35,40,0)');\n  c.fillStyle = bgG;\n  c.fillRect(0, 0, W, H);\n\n  const PX = 140, PY = 110, TW = 124, TH = 94;\n  const fills = [P.surface, P.bg2, P.warm];\n  const rimC = fills.map(f => tint(f, .14));\n  const barC = fills.map(f => tint(f, isLight(f) ? -.14 : -.2));\n  const offDot = tint(P.surface, .3);\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 5.2], [2, 800, 450, 5], [5, 800, 450, 0.52], [8, 792, 446, 0.47]]);\n\n  // the wall of tiles\n  for (let j = -9; j <= 9; j++) {\n    for (let i = -13; i <= 13; i++) {\n      if (i === 0 && j === 0) continue;\n      const cx = 800 + i * PX, cy = 450 + j * PY;\n      const h = hash(i + 50, j + 50);\n      const k = h < .76 ? 0 : h < .91 ? 1 : 2;\n      const f = fills[k];\n      c.fillStyle = 'rgba(0,0,0,0.38)';\n      rr(c, cx - TW / 2 + 4, cy - TH / 2 + 7, TW, TH, 14); c.fill();\n      c.fillStyle = rimC[k];\n      rr(c, cx - TW / 2, cy - TH / 2, TW, TH, 14); c.fill();\n      c.fillStyle = f;\n      rr(c, cx - TW / 2, cy - TH / 2 + 2, TW, TH - 2, 14); c.fill();\n      c.fillStyle = barC[k];\n      rr(c, cx - 48, cy + 22, 40 + hash(i + 9, j + 9) * 34, 7, 3.5); c.fill();\n      rr(c, cx - 48, cy - 34, 30, 7, 3.5); c.fill();\n      // status disc: rolling mint wave from the centre at 7 s\n      const dist = Math.hypot(i * PX, j * PY);\n      const dt = s - (7 + dist / 2400);\n      const pre = hash(i + 7, j + 3);\n      let col = pre < .18 ? P.ok : pre < .26 ? P.warm : offDot;\n      let r = 9;\n      if (dt > 0) {\n        col = P.ok;\n        const b = Math.sin(clamp(dt / .45) * Math.PI);\n        r = 9 * (1 + .55 * b);\n        if (b > .02) {\n          c.globalAlpha = .35 * b;\n          c.fillStyle = P.ok;\n          c.beginPath(); c.arc(cx + 34, cy - 8, r * 2.2, 0, Math.PI * 2); c.fill();\n          c.globalAlpha = 1;\n        }\n      }\n      c.fillStyle = col;\n      c.beginPath(); c.arc(cx + 34, cy - 8, r, 0, Math.PI * 2); c.fill();\n    }\n  }\n\n  // coral pucks streaking along the gutters\n  for (let k = 0; k < 9; k++) {\n    const t0 = 5 + hash(k, 3) * .9;\n    if (s < t0) continue;\n    const dir = hash(k, 2) > .5 ? 1 : -1, sp = 1500 + hash(k, 4) * 900;\n    const trav = ((s - t0) * sp) % 4200;\n    const horiz = k % 3 !== 2;\n    for (let t = 5; t >= 0; t--) {\n      const along = -2100 + trav - t * 34;\n      let x, y;\n      if (horiz) {\n        const jj = Math.floor(hash(k, 1) * 16) - 8;\n        y = 450 + (jj + .5) * PY; x = 800 + dir * along;\n      } else {\n        const ii = Math.floor(hash(k, 1) * 22) - 11;\n        x = 800 + (ii + .5) * PX; y = 450 + dir * along * .6;\n      }\n      if (t === 0) puck(c, x, y, 12, { fill: P.hot, on: P.deep });\n      else {\n        c.globalAlpha = .45 * (1 - t / 6);\n        c.fillStyle = P.hot;\n        c.beginPath(); c.arc(x, y, 12 * (1 - t * .12), 0, Math.PI * 2); c.fill();\n        c.globalAlpha = 1;\n      }\n    }\n  }\n\n  // the hero tile, the one we started on\n  const bob = Math.sin(s * 1.6) * 1.2;\n  tile(c, 800, 450 + bob, 620, 470, { fill: P.surface, r: 70, label: 'NODE 0412', lines: 3, sc: .2, on: P.deep });\n  const glow = .6 + .4 * Math.sin(s * 3);\n  statusDot(c, 830, 442 + bob, 18, P.ok, { glow, on: P.surface });\n  // a mint halo marks it in the wide shot\n  const rp = eout(seg(s, 4.2, 5.2));\n  if (rp > 0) ring(c, 800, 450, 92 + Math.sin(s * 2.4) * 4, rp, { col: P.ok, lw: 7 });\n  c.restore();\n\n  // type: ONE OF MILLIONS on a raised plate\n  const ps = pop(s, 5.5, .45);\n  if (ps > 0) {\n    tile(c, 800, 782, 860, 132, { fill: P.bg2, chrome: false, r: 40, sc: ps, on: P.deep });\n    const words = ['ONE', 'OF', 'MILLIONS'], size = 74;\n    c.font = FD(size, 700);\n    const sp = c.measureText(' ').width;\n    const ws = words.map(w => c.measureText(w).width);\n    const tot = ws.reduce((a, b) => a + b, 0) + sp * 2;\n    let x = 800 - tot / 2;\n    words.forEach((w, i) => {\n      const sc = pop(s, 5.65 + i * .09);\n      if (sc > 0) {\n        c.save();\n        c.translate(x + ws[i] / 2, 782);\n        c.scale(sc, sc);\n        emboss(c, w, 0, 0, size, { col: i === 2 ? P.hot : P.type, weight: 700, on: P.bg2 });\n        c.restore();\n      }\n      x += ws[i] + sp;\n    });\n  }\n\n  vignette(c, .35);\n}",
+          "branch-title-card": "function draw(c, s, d) {\n  // soft vignette over the off-white field\n  const vg = c.createRadialGradient(800, 450, 260, 800, 450, 1000);\n  vg.addColorStop(0, 'rgba(31,35,40,0)');\n  vg.addColorStop(1, 'rgba(31,35,40,0.16)');\n  c.fillStyle = vg; c.fillRect(0, 0, W, H);\n\n  // quiet UI chrome, top left\n  const ca = eout(seg(s, 0.2, 0.7));\n  c.save();\n  c.globalAlpha *= ca;\n  for (let i = 0; i < 2; i++) { c.fillStyle = tint(P.bg, -.18); c.beginPath(); c.arc(112 + i * 18, 92, 6, 0, Math.PI * 2); c.fill(); }\n  c.restore();\n  keyPill(c, 250, 92, 170, 38, 'git branch', { sc: pop(s, 0.35), on: P.bg, font: FM });\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [0.8, 800, 450, 1], [3.6, 800, 470, 1.04], [5, 800, 476, 1.06]]);\n\n  // BRANCH rises letter by letter\n  const word = 'BRANCH', size = 220;\n  c.font = FD(size, 700);\n  const ws = [...word].map(ch => c.measureText(ch).width), track = 10;\n  const tot = ws.reduce((a, b) => a + b, 0) + track * (word.length - 1);\n  let x = 800 - tot / 2;\n  for (let i = 0; i < word.length; i++) {\n    const t0 = 0.8 + i * 0.09, p = seg(s, t0, t0 + 0.6);\n    const rise = (1 - bout(p)) * 50;\n    emboss(c, word[i], x + ws[i] / 2, 400 + rise + Math.sin(s * 1.4 + i * .7) * 1.5, size, { a: eout(seg(s, t0, t0 + 0.3)), on: P.bg });\n    x += ws[i] + track;\n  }\n\n  // engraved line beneath\n  const LY = 600, X0 = 340, X1 = 1260;\n  groove(c, [[X0, LY], [X1, LY]], eio(seg(s, 2.2, 3.0)), { on: P.bg, lw: 10 });\n\n  // coral fork: splits off, then merges back at 3.8\n  const FA = 600, FB = 1000;\n  const fpt = t => [lerp(FA, FB, t), LY + 100 * Math.pow(Math.sin(Math.PI * t), 0.8)];\n  const fp = s < 3.8 ? 0.72 * eout(seg(s, 2.6, 3.4)) : 0.72 + 0.28 * eio(seg(s, 3.8, 4.4));\n  if (fp > 0) {\n    const n = 40, m = Math.max(1, Math.round(n * fp));\n    const path = (dy) => {\n      c.beginPath();\n      for (let i = 0; i <= m; i++) { const q = fpt(i / n * (fp * n / m)); i ? c.lineTo(q[0], q[1] + dy) : c.moveTo(q[0], q[1] + dy); }\n    };\n    c.save();\n    c.lineCap = 'round'; c.lineJoin = 'round';\n    c.save();\n    c.shadowColor = tint(P.bg, -.35); c.shadowBlur = 10; c.shadowOffsetX = 3; c.shadowOffsetY = 6;\n    c.strokeStyle = tint(P.hot, -.2); c.lineWidth = 14; path(3); c.stroke();\n    c.restore();\n    c.strokeStyle = P.hot; c.lineWidth = 14; path(0); c.stroke();\n    c.strokeStyle = 'rgba(255,255,255,0.3)'; c.lineWidth = 3; path(-4); c.stroke();\n    c.restore();\n    // growing tip\n    const tip = fpt(fp);\n    if (fp < 1) puck(c, tip[0], tip[1], 12 + Math.sin(s * 6) * 1.5, { fill: P.hot, on: P.bg });\n  }\n\n  // split point marker\n  puck(c, FA, LY, 18, { fill: P.hot, on: P.bg, sc: pop(s, 2.6) });\n\n  // commit discs drop in\n  const commits = [\n    [450, LY, P.surface, 22],\n    [fpt(.3)[0], fpt(.3)[1], P.hot, 20],\n    [fpt(.62)[0], fpt(.62)[1], P.hot, 20],\n    [800, LY, P.surface, 22],\n    [FB, LY, P.ok, 24],\n    [1150, LY, P.surface, 22]\n  ];\n  commits.forEach(([cx, cy, col, r], i) => {\n    const t0 = 3.8 + i * 0.1, p = seg(s, t0, t0 + 0.32);\n    if (p <= 0) return;\n    const yy = cy - 160 * (1 - ein(p)) + Math.sin(s * 2 + i) * 1.2;\n    const sq = land(s, t0 + 0.32);\n    c.save();\n    c.translate(cx, yy); c.scale(1 + sq, 1 - sq);\n    if (col === P.ok) statusDot(c, 0, 0, r, col, { on: P.bg, glow: seg(s, 4.4, 4.8) * (0.8 + Math.sin(s * 4) * .2) });\n    else puck(c, 0, 0, r, { fill: col, on: P.bg, a: eout(seg(p, 0, .3)) });\n    c.restore();\n  });\n  c.restore();\n}",
+          "resolver-lookup-card": "// mixC(a, b, t): blend two palette hexes, t 0→1\nfunction mixC(a, b, t) {\n  t = clamp(t);\n  const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16);\n  const ch = (n, k) => (n >> k) & 255;\n  const m = k => Math.round(ch(A, k) + (ch(B, k) - ch(A, k)) * t);\n  return '#' + ((1 << 24) | (m(16) << 16) | (m(8) << 8) | m(0)).toString(16).slice(1);\n}\n\nfunction draw(c, s, d) {\n  // dark stage, the world of the pinboard\n  c.fillStyle = P.deep;\n  c.fillRect(0, 0, W, H);\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [1, 800, 450, 1.0], [4.5, 800, 470, 1.04], [6, 800, 490, 1.06]]);\n\n  // surrounding tiles, cropped by the frame\n  const dr = Math.sin(s * .8) * 3;\n  tile(c, 170, 230 + dr, 330, 400, { fill: P.surface, on: P.deep });\n  donut(c, 170, 250 + dr, 110, 62, [{ v: 3, col: P.hot }, { v: 2, col: P.warm }, { v: 1, col: P.field }], 1, { on: P.surface, rot: -Math.PI / 2 + s * .15 });\n  tile(c, 170, 700 - dr, 330, 440, { fill: P.bg2, on: P.deep, label: 'Cache', lines: 3 });\n  puck(c, 120, 640 - dr, 34, { fill: P.ok });\n  puck(c, 215, 640 - dr, 34, { fill: P.warm });\n  tile(c, 1430, 260 - dr, 330, 470, { fill: P.warm, on: P.deep, label: 'Zones' });\n  puck(c, 1450, 290 - dr, 105, { fill: P.warm, on: P.warm });\n  tile(c, 1430, 735 + dr, 330, 380, { fill: P.surface, on: P.deep });\n  for (let i = 0; i < 3; i++) {\n    const on = s > 2 + i * .5;\n    statusDot(c, 1350 + i * 80, 760 + dr, 18, on ? P.ok : P.field, { on: P.surface, glow: on ? .6 + .3 * Math.sin(s * 3 + i) : 0 });\n  }\n\n  // the resolver card\n  const cy = 450 + Math.sin(s * 1.1) * 2;\n  tile(c, 800, cy, 700, 770, { fill: P.bg2, on: P.deep, label: 'Resolver', r: 34 });\n  const oy = cy - 450;\n\n  // inset search field\n  const fy = 180 + oy;\n  c.save();\n  c.fillStyle = 'rgba(255,255,255,0.85)';\n  rr(c, 540, fy - 34 + 2, 520, 70, 35); c.fill();\n  c.fillStyle = tint(P.field, -.12);\n  rr(c, 540, fy - 36, 520, 70, 35); c.fill();\n  c.fillStyle = P.field;\n  rr(c, 542, fy - 32, 516, 66, 33); c.fill();\n  c.strokeStyle = P.type; c.lineWidth = 4; c.globalAlpha = .55;\n  c.beginPath(); c.arc(582, fy - 3, 12, 0, Math.PI * 2); c.stroke();\n  c.beginPath(); c.moveTo(591, fy + 6); c.lineTo(600, fy + 15); c.stroke();\n  c.restore();\n  if (s < 1) {\n    // blinking empty-field caret\n    if (Math.floor(s * 2.5) % 2 === 0) { c.fillStyle = P.type; c.fillRect(622, fy - 18, 3, 34); }\n  } else {\n    typeOn(c, 'example.com', 622, fy, s, 1, { size: 34, col: P.type, cps: 14, caret: s < 2.2 });\n  }\n\n  // connecting groove between status discs\n  const rowY = [300, 410, 520, 630].map(v => v + oy);\n  const gp = seg(s, 2, 4);\n  groove(c, [[506 + 22 + 24, rowY[0]], [552, rowY[3]]], gp, { on: P.bg2, lw: 7 });\n\n  // IP pill slides out from behind the bottom row\n  const ip = eout(seg(s, 5, 5.55));\n  if (s >= 5) {\n    keyPill(c, 800, lerp(rowY[3], 745 + oy, ip) + Math.sin(s * 2) * 2 * ip, 400, 72, '93.184.216.34', {\n      fill: P.hot, txt: P.ind, on: P.bg2, lift: 6 * ip, font: FM, sc: lerp(.9, 1, ip)\n    });\n  }\n\n  // the four rows\n  const labs = ['ROOT', 'TLD', 'AUTH NS', 'A RECORD'];\n  for (let i = 0; i < 4; i++) {\n    const t = 2 + i * .5, y = rowY[i];\n    const hot = eout(seg(s, t, t + .2)), cool = eio(seg(s, t + .5, t + .8));\n    const col = cool > 0 ? mixC(P.hot, P.ok, cool) : mixC(P.field, P.hot, hot);\n    const bump = s > t ? Math.sin(clamp((s - t) / .35) * Math.PI) * .045 : 0;\n    const lift = hot * 4 + Math.sin(s * 2 + i) * 1;\n    keyPill(c, 800, y, 520, 78, '', { fill: col, on: P.bg2, lift, sc: 1 + bump });\n    const yy = y - lift;\n    puck(c, 576, yy, 18, { fill: cool > .5 ? P.bg2 : (hot > .5 ? P.bg2 : tint(P.field, -.15)), on: col });\n    if (hot > 0) {\n      c.save();\n      c.globalAlpha *= hot;\n      c.font = FD(30, 600);\n      c.textAlign = 'left'; c.textBaseline = 'middle';\n      c.fillStyle = cool > .5 ? P.type : P.ind;\n      c.fillText(labs[i], 612 + (1 - hot) * 14, yy + 1);\n      c.restore();\n    }\n    if (hot < 1) {\n      c.save();\n      c.globalAlpha *= 1 - hot;\n      lines(c, 700, yy, 150, 1, { on: P.field, lw: 10, seed: i + 2 });\n      c.restore();\n    }\n    lines(c, 935, yy, 170, 2, { on: col, gap: 18, lw: 7, seed: i + 7 });\n    if (cool > 0) burst(c, 576, yy, s, t + .5, { col: P.ok, n: 8, r: 40 });\n  }\n  burst(c, 800, 745 + oy, s, 5.45, { col: P.ok, n: 12, r: 110 });\n\n  c.restore();\n}",
+          "meaning-as-distance": "const CL6 = [[470, 560], [800, 650], [1110, 470]];\n\nfunction mixHex(a, b, p) {\n  const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16), q = clamp(p);\n  const ch = (n, sh) => (n >> sh) & 255;\n  const r = Math.round(lerp(ch(A, 16), ch(B, 16), q)), g = Math.round(lerp(ch(A, 8), ch(B, 8), q)), bl = Math.round(lerp(ch(A, 0), ch(B, 0), q));\n  return '#' + ((1 << 24) | (r << 16) | (g << 8) | bl).toString(16).slice(1);\n}\nfunction grad6(g) {\n  return g < .5 ? mixHex(P.ok, P.warm, g * 2) : mixHex(P.warm, P.hot, (g - .5) * 2);\n}\n\nfunction draw(c, s, d) {\n  // ---- world (filmed by camera)\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [5.4, 800, 450, 1], [6.6, 980, 440, 1.1]]);\n\n  // the chart card\n  tile(c, 800, 470, 1380, 740, { fill: P.surface, label: 'EMBEDDING SPACE', on: P.bg });\n\n  // engraved gridlines\n  c.save();\n  c.lineWidth = 2;\n  for (let x = 200; x <= 1400; x += 100) {\n    c.strokeStyle = 'rgba(255,255,255,0.07)';\n    c.beginPath(); c.moveTo(x + 1, 200); c.lineTo(x + 1, 800); c.stroke();\n    c.strokeStyle = tint(P.surface, -.16);\n    c.beginPath(); c.moveTo(x, 200); c.lineTo(x, 800); c.stroke();\n  }\n  for (let y = 200; y <= 800; y += 75) {\n    c.strokeStyle = 'rgba(255,255,255,0.07)';\n    c.beginPath(); c.moveTo(200, y + 1); c.lineTo(1400, y + 1); c.stroke();\n    c.strokeStyle = tint(P.surface, -.16);\n    c.beginPath(); c.moveTo(200, y); c.lineTo(1400, y); c.stroke();\n  }\n  c.restore();\n\n  // legend dots, bottom right chrome\n  [P.ok, P.warm, P.hot].forEach((col, i) => statusDot(c, 1330 + i * 26, 812, 7 * pop(s, 2.4 + i * .08), col, { on: P.surface }));\n\n  // compute discs\n  const N = 35, counts = [12, 12, 11];\n  const discs = [];\n  let catP = null, kitP = null;\n  const kMove = eio(seg(s, 5.7, 6.6));\n  for (let i = 0; i < N; i++) {\n    const k = i % 3, j = Math.floor(i / 3), slot = (i * 13) % N;\n    const gx = 290 + (slot % 7) * 170 + (hash(i, 1) - .5) * 60;\n    const gy = 280 + Math.floor(slot / 7) * 120 + (hash(i, 2) - .5) * 50;\n    const isCat = k === 2 && j === 0, isKit = k === 2 && j === 1;\n    let tx, ty, g, r = 24;\n    if (isCat) { tx = CL6[2][0]; ty = CL6[2][1]; g = .97; r = 32; }\n    else if (isKit) {\n      tx = lerp(CL6[2][0] + 180, CL6[2][0] + 60, kMove);\n      ty = lerp(CL6[2][1] - 75, CL6[2][1] - 20, kMove);\n      g = .86; r = 32;\n    } else {\n      const m = k === 2 ? j - 2 : j, cnt = k === 2 ? counts[2] - 2 : counts[k];\n      const rmin = k === 2 ? 115 : 30, span = k === 2 ? 70 : 100;\n      const rad = rmin + span * Math.sqrt((m + .5) / cnt), ang = m * 2.39996 + k * 1.3;\n      tx = CL6[k][0] + Math.cos(ang) * rad; ty = CL6[k][1] + Math.sin(ang) * rad * .85;\n      g = k === 0 ? .04 + hash(i, 3) * .24 : k === 1 ? .42 + hash(i, 3) * .16 : .74 + hash(i, 3) * .2;\n    }\n    const t0 = 4 + j * .03 + k * .05, gp = eio(seg(s, t0, t0 + 1));\n    const bob = Math.sin(s * 1.6 + i * 1.7) * 3;\n    const x = lerp(gx, tx, gp), y = lerp(gy, ty, gp) + bob;\n    const sw = (gx - 290) / 1020 * .8, tp = eio(seg(s, 2 + sw, 2.6 + sw));\n    const col = mixHex(P.field, grad6(g), tp);\n    const sc = pop(s, .05 + slot * .012, .4);\n    discs.push({ x, y, r, col, sc });\n    if (isCat) catP = [x, y];\n    if (isKit) kitP = [x, y];\n  }\n\n  // groove linking cat and kitten (under the discs)\n  const gp6 = eout(seg(s, 5.5, 5.9));\n  if (catP && kitP) groove(c, [catP, kitP], gp6, { on: P.surface, lw: 10 });\n\n  // soft mint halo when they meet\n  if (catP && kitP) {\n    const meet = seg(s, 6.5, 6.9) * (0.75 + Math.sin(s * 3) * .25);\n    statusDot(c, (catP[0] + kitP[0]) / 2, (catP[1] + kitP[1]) / 2, 0.01 + 0, P.ok, { glow: 0, on: P.surface });\n    if (meet > 0) {\n      c.save();\n      c.globalAlpha *= meet * .35;\n      const mx = (catP[0] + kitP[0]) / 2, my = (catP[1] + kitP[1]) / 2;\n      const hg = c.createRadialGradient(mx, my, 20, mx, my, 130);\n      hg.addColorStop(0, P.ok); hg.addColorStop(1, 'rgba(143,211,190,0)');\n      c.fillStyle = hg; c.beginPath(); c.arc(mx, my, 130, 0, Math.PI * 2); c.fill();\n      c.restore();\n    }\n  }\n\n  // the discs\n  for (const q of discs) puck(c, q.x, q.y, q.r, { fill: q.col, sc: q.sc, on: P.surface });\n\n  // labels and distance\n  if (catP && kitP) {\n    keyPill(c, catP[0] - 10, catP[1] + 60, 96, 38, 'cat', { on: P.surface, sc: pop(s, 5.2) });\n    keyPill(c, kitP[0] + 30, kitP[1] - 62, 124, 38, 'kitten', { on: P.surface, sc: pop(s, 5.3) });\n    const v = count(s, 5.7, 6.6, 84, 9);\n    const mx = (catP[0] + kitP[0]) / 2 + 40, my = Math.max(catP[1], kitP[1]) + 70 + (1 - kMove) * 10;\n    keyPill(c, mx + 80, my, 150, 40, 'd ' + (v / 100).toFixed(2), { font: FM, on: P.surface, fill: P.field, sc: pop(s, 5.6) });\n  }\n  c.restore();\n\n  // ---- headline, fixed\n  const hs = pop(s, 5.5, .45);\n  if (hs > 0) {\n    c.save();\n    c.translate(800, 186 + Math.sin(s * 1.4) * 2);\n    c.scale(hs, hs);\n    keyPill(c, 0, 0, 580, 110, '', { fill: P.bg2, on: P.surface, lift: 4 });\n    emboss(c, 'cat ≈ kitten', 0, -2, 62, { col: P.type, on: P.bg2, weight: 600 });\n    c.restore();\n  }\n}"
+        },
+        "at": 1790975467991,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.4562222
+      }
+    }
+  ]
+}

@@ -4,20 +4,24 @@
 // as its guide.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import RefStrip from '../storyboard/RefStrip.tsx';
+import LookPreview from './LookPreview.tsx';
 import Showcase3D from './Showcase3D.tsx';
+import { TOPICS } from './topics.ts';
+import { DOMAINS, PERSPECTIVES } from './propose.ts';
 import { EnginePicker, store, useEngine } from '../storyboard/engine.tsx';
 import { took, usd } from '../storyboard/run-state.tsx';
 import { FRAME_H, FRAME_W, drawSketch } from '../storyboard/sketches/index.ts';
 import { FAMILY_LABEL, type StoryboardDoc } from '../storyboard/types.ts';
 import {
   SHOWCASE_SIZE, currentVersion, isDraft, libraryApi, showcaseDoc,
-  type LibraryLook, type LibraryLookSummary, type LookApplication, type LookJobStatus, type LookVersion,
+  type LibraryLook, type LibraryLookSummary, type LookApplication, type LookJobDone, type LookJobStatus, type LookVersion,
 } from './library.ts';
 
 const Brand = () => <div className="brand"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>CS Motion</div>;
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const PLAY_KEY = 'cs-motion.looks.play';
+const TOPICS_KEY = 'cs-motion.looks.topics';
 
 /** An application drawn in the look: a loop at its own speed while playing, else its card moment. */
 function Loop({ doc, index, playing }: { doc: StoryboardDoc; index: number; playing: boolean }) {
@@ -41,7 +45,7 @@ function Loop({ doc, index, playing }: { doc: StoryboardDoc; index: number; play
 
 /** An application as planned: editable while its version is a draft. */
 function AppCard({ app, draft, kept, onKeep, onChange, onRemove }: {
-  app: LookApplication; draft: boolean; kept: boolean; onKeep(on: boolean): void; onChange(app: LookApplication): void; onRemove(): void;
+  app: LookApplication; draft: boolean; kept?: boolean; onKeep?(on: boolean): void; onChange(app: LookApplication): void; onRemove(): void;
 }) {
   const field = (key: 'title' | 'perspective' | 'domain' | 'brief', label: string, rows = 0) => draft
     ? rows
@@ -57,7 +61,65 @@ function AppCard({ app, draft, kept, onKeep, onChange, onRemove }: {
       <div className="look-app-tags">{field('perspective', 'Perspective')}<span aria-hidden="true">·</span>{field('domain', 'Subject')}</div>
       {field('brief', 'What it shows', 3)}
       <div className="hint">{app.d} s · {app.beats.map(([t, w]) => `${t}s ${w}`).join(' · ')}</div>
-      {draft && <label className="check"><input type="checkbox" checked={kept} onChange={e => onKeep(e.target.checked)} /> Keep when proposing again</label>}
+      {draft && onKeep && <label className="check"><input type="checkbox" checked={!!kept} onChange={e => onKeep(e.target.checked)} /> Keep when proposing again</label>}
+    </div>
+  );
+}
+
+const OWN = '__own';
+
+type AddAsk = { domain: string; perspective?: string; ask?: string; app?: LookApplication; suggest?: boolean };
+
+/**
+ * One more application, from a domain the director picks. Suggest plans one around the ones the version has and
+ * shows it to edit; Add adds the suggestion as it is, or with none showing, plans one and adds it straight away.
+ */
+function AddApp({ v, draft, busy, ready, job, last, now, onAdd }: {
+  v: LookVersion; draft: boolean; busy: boolean; ready: boolean; job: LookJobStatus['job']; last: LookJobDone | null; now: number;
+  onAdd(b: AddAsk): Promise<unknown>;
+}) {
+  const [pick, setPick] = useState(DOMAINS[0]);
+  const [own, setOwn] = useState('');
+  const [perspective, setPerspective] = useState('');
+  const [ask, setAsk] = useState('');
+  const [suggestion, setSuggestion] = useState<LookApplication | null>(null);
+  // A suggest run that ends here shows what it planned; one for another version is not this one's.
+  useEffect(() => {
+    if (last?.kind === 'add' && last.suggestion && last.version === v.id) setSuggestion(last.suggestion);
+  }, [last?.id]);
+  useEffect(() => { setSuggestion(null); }, [v.id]);
+  const domain = pick === OWN ? own.trim() : pick;
+  const asked = { domain, ...(perspective && { perspective }), ...(ask.trim() && { ask: ask.trim() }) };
+  const add = () => onAdd(suggestion ? { ...asked, domain: suggestion.domain, app: suggestion } : asked).then(() => { setAsk(''); setSuggestion(null); });
+  return (
+    <div className="looks-add">
+      <div className="field-label">Add an application<span>{draft ? 'Planned around the ones above, added to this version.' : `Planned around the ones above, added to a new version made from ${v.id}, and drawn.`}</span></div>
+      <div className="looks-add-row">
+        <select aria-label="Domain" value={pick} disabled={busy} onChange={e => setPick(e.target.value)}>
+          <optgroup label="Subjects">{DOMAINS.map(d => <option key={d} value={d}>{d}</option>)}</optgroup>
+          <optgroup label="This quarter's videos">{TOPICS.map(t => <option key={t} value={t}>{t}</option>)}</optgroup>
+          <option value={OWN}>Other…</option>
+        </select>
+        {pick === OWN && <input value={own} onChange={e => setOwn(e.target.value)} disabled={busy} placeholder="The domain, e.g. astronomy" aria-label="Your own domain" />}
+        <select aria-label="Perspective" value={perspective} disabled={busy} onChange={e => setPerspective(e.target.value)}>
+          <option value="">Any unused perspective</option>
+          {PERSPECTIVES.map(p => <option key={p} value={p}>{p}</option>)}
+        </select>
+      </div>
+      <div className="looks-add-row">
+        <input value={ask} onChange={e => setAsk(e.target.value)} disabled={busy} placeholder="Optional: what it should show, e.g. a packet crossing routers." aria-label="What the application should show" />
+        <button className="quiet" disabled={busy || !ready || !domain} onClick={() => onAdd({ ...asked, suggest: true })}
+          title="Plan one from this domain and show it here to edit, without adding it">{suggestion ? 'Suggest another' : 'Suggest'}</button>
+        <button className={suggestion ? 'go' : 'quiet'} disabled={busy || !ready || (!suggestion && !domain)} onClick={add}
+          title={suggestion ? 'Add the suggestion as it is shown' : 'Plan one from this domain and add it'}>{suggestion ? 'Add this one' : 'Add'}</button>
+      </div>
+      {suggestion && (
+        <div className="looks-grid">
+          <AppCard key={last?.id} app={suggestion} draft={!busy} onChange={setSuggestion} onRemove={() => setSuggestion(null)} />
+        </div>
+      )}
+      {job?.kind === 'add' && <span className="hint">Planning one from {domain || 'the domain'} ({job.phase}) · {took((now - job.started) / 1000)}</span>}
+      {!job && last?.kind === 'add' && !last.ok && <span className="error">{last.error}</span>}
     </div>
   );
 }
@@ -92,9 +154,11 @@ export default function LooksPage() {
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [keep, setKeep] = useState<string[]>([]);
   const [playing, setPlaying] = useState(() => store.get(PLAY_KEY, true));
+  const [topics, setTopics] = useState(() => store.get(TOPICS_KEY, false));
   const [now, setNow] = useState(Date.now());
 
   useEffect(() => { store.set(PLAY_KEY, playing); }, [playing]);
+  useEffect(() => { store.set(TOPICS_KEY, topics); }, [topics]);
   const loadList = useCallback(() => libraryApi.list().then(setLooks).catch(e => setError((e as Error).message)), []);
   useEffect(() => { loadList(); }, [loadList]);
 
@@ -127,7 +191,7 @@ export default function LooksPage() {
     if (!id) return;
     let stop = false;
     (async () => {
-      let seen = -1;
+      let seen = -1, ran = false;
       for (;;) {
         const s = await libraryApi.status(id).catch(() => null);
         if (stop) return;
@@ -135,13 +199,15 @@ export default function LooksPage() {
           setStatus(s);
           const progress = s.job ? s.job.done.length + s.job.failed.length : -2;
           if (progress !== seen) { seen = progress; loadLook(); }
-          if (!s.job) return;
+          // A run that ends changes what the look renders: its preview in the list too.
+          if (!s.job) { if (ran) loadList(); return; }
+          ran = true;
         }
         await sleep(1500);
       }
     })();
     return () => { stop = true; };
-  }, [id, job?.id, loadLook]);
+  }, [id, job?.id, loadLook, loadList]);
   useEffect(() => {
     if (!job) return;
     const t = setInterval(() => setNow(Date.now()), 1000);
@@ -177,7 +243,7 @@ export default function LooksPage() {
     setLook(l);
     setVersionId(l.versions[0].id);
   });
-  const propose = () => v && begin(libraryApi.propose(id, { ...run, version: v.id, ask, keep: keep.filter(k => v.applications.some(a => a.id === k)) }));
+  const propose = () => v && begin(libraryApi.propose(id, { ...run, version: v.id, ask, keep: keep.filter(k => v.applications.some(a => a.id === k)), topics }));
   const sketch = () => v && begin(libraryApi.sketch(id, { ...run, version: v.id }).then(j => { setVersionId(j.version); return j; }));
   const redraw = () => v && confirm(`Redraw ${v.id} in 2D from scratch with ${choice.model}? Its current drawing is replaced.`)
     && begin(libraryApi.sketch(id, { ...run, version: v.id, rebuild: true }));
@@ -187,6 +253,9 @@ export default function LooksPage() {
     setNotes({});
     return j;
   }));
+  const addApp = (b: AddAsk) => v
+    ? begin(libraryApi.add(id, { ...run, version: v.id, ...b }).then(j => { setVersionId(j.version); return j; }))
+    : Promise.resolve();
   const removeLook = () => look && confirm(`Delete the look "${look.name}" and all its versions?`) && act(async () => {
     await libraryApi.remove(look.id);
     setId('');
@@ -217,7 +286,7 @@ export default function LooksPage() {
           </form>
           {looks?.map(l => (
             <button key={l.id} type="button" className={`looks-item${l.id === id ? ' on' : ''}`} onClick={() => setId(l.id)}>
-              <span className="looks-thumbs">{l.refs.map(r => <img key={r} src={`/scenes/${r}`} alt="" />)}</span>
+              <LookPreview look={l} playing={playing} />
               <span className="looks-name">{l.name}</span>
               <span className="hint">{l.versions} version{l.versions === 1 ? '' : 's'}{l.current ? ` · ${l.current} current` : ''}</span>
             </button>
@@ -279,10 +348,14 @@ export default function LooksPage() {
                           onRemove={() => edit({ applications: v.applications.filter((_, k) => k !== i) })} />
                       ))}
                     </div>
-                  ) : <p className="hint">Propose the showcase: ten applications of the look, each from a different subject and seen a different way (isometric, flat front-on, top-down, close-up, wide, cutaway…).</p>}
+                  ) : <p className="hint">Propose the showcase: ten applications of the look, each from a different {topics ? "one of this quarter's videos" : 'subject'} and seen a different way (isometric, flat front-on, top-down, close-up, wide, cutaway…).</p>}
+                  {v.applications.length > 0 && <AddApp v={v} draft busy={busy} ready={choice.ready} job={job} last={lastHere} now={now} onAdd={addApp} />}
                   <div className="looks-run">
                     <input value={ask} onChange={e => setAsk(e.target.value)} disabled={busy} placeholder="Optional: what the applications should explore, e.g. more data graphics; one dark scene; a character." aria-label="What the applications should explore" />
                     <div className="actions">
+                      <label className="check" title={`Take every application from the ${TOPICS.length} videos planned this quarter (CS, dev, AI: src/looks/topics.ts), never from maths, biology and the other general subjects.`}>
+                        <input type="checkbox" checked={topics} disabled={busy} onChange={e => setTopics(e.target.checked)} /> Quarter's topics only
+                      </label>
                       <button className={v.applications.length ? 'quiet' : 'go'} disabled={busy || !choice.ready || (!v.notes.trim() && !v.refs.length)} onClick={propose}
                         title={!v.notes.trim() && !v.refs.length ? 'Describe the look in words or pictures first' : undefined}>{v.applications.length ? `Propose again${keep.length ? ` (keeping ${keep.length})` : ''}` : 'Propose the showcase'}</button>
                       {job?.kind === 'propose' && <span className="hint">Planning ({job.phase}) · {took((now - job.started) / 1000)}</span>}
@@ -316,6 +389,7 @@ export default function LooksPage() {
                       ))}
                     </div>
                   )}
+                  {!draft && <AddApp v={v} draft={false} busy={busy} ready={choice.ready} job={job} last={lastHere} now={now} onAdd={addApp} />}
                   <div className="looks-run">
                     {v.sketch && (
                       <>
@@ -331,18 +405,18 @@ export default function LooksPage() {
                         : !v.sketch
                           ? <button className="go" disabled={!choice.ready} onClick={sketch}>Draw it in 2D</button>
                           : <>
-                            {missing.length > 0 && <button className="quiet" disabled={!choice.ready} onClick={sketch}>Draw the {missing.length} missing</button>}
+                            {missing.length > 0 && <button className="go" disabled={!choice.ready} onClick={sketch} title="Carry on the drawing: only the applications not drawn yet, in the style it has">Continue: draw the {missing.length} missing</button>}
                             <button className="quiet" disabled={!choice.ready} onClick={redraw} title="Draw this version again from nothing, replacing its drawing: for a drawing that went wrong, or with a better model">Redraw from scratch</button>
                             <button className="go" disabled={!choice.ready || (!feedback.trim() && !noted)} onClick={iterate}>Make {`v${look.versions.reduce((n, x) => Math.max(n, Number(x.id.slice(1))), 0) + 1}`}</button>
                           </>}
-                      {job?.kind === 'sketch' && <span className="hint">{job.phase === 'style' ? 'Writing the style' : `Drawing ${job.done.length + job.failed.length} of ${v.applications.length}`} · {job.version} · {took((now - job.started) / 1000)}</span>}
+                      {job?.kind === 'sketch' && <span className="hint">{job.phase === 'style' ? 'Writing the style' : `Drawing ${job.done.length + job.failed.length} of ${job.todo.length}${job.todo.length < v.applications.length ? ` (the rest kept)` : ''}`} · {job.version} · {took((now - job.started) / 1000)}</span>}
                       {!job && lastHere && <span className={lastHere.ok ? 'hint' : 'error'}>{lastHere.ok ? `Done in ${took(lastHere.seconds)}` : lastHere.error}{lastHere.cost ? ` · ${usd(lastHere.cost)}` : ''}</span>}
                     </div>
                   </div>
                 </section>
               )}
 
-              {v.applications.length > 0 && <Showcase3D key={look.id} look={look} v={v} doc={doc} busy2d={busy} onChanged={() => loadLook()} onVersion={setVersionId} />}
+              {v.applications.length > 0 && <Showcase3D key={look.id} look={look} v={v} doc={doc} busy2d={busy} onChanged={() => { loadLook(); loadList(); }} onVersion={setVersionId} />}
             </>
           )}
         </main>

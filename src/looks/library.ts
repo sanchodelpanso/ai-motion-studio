@@ -103,10 +103,13 @@ export interface LibraryLook {
 
 export interface LibraryLookSummary {
   id: string; name: string; at: number; versions: number; current?: string; refs: string[];
-  /** The version shown (current, else newest), and the 3D stills of the newest version built in 3D, if any. */
+  /** The version shown (current, else newest), and the 3D stills and loops of the newest version built in 3D, if any. */
   version: string;
   stills: string[];
-  drawn: boolean;
+  loops: string[];
+  /** Applications of the version shown drawn in 2D (0: not drawn), and when its drawing was made. */
+  drawn: number;
+  drawnAt?: number;
 }
 
 /** A version can change in place until it is drawn or built; after that, a change makes a new version. */
@@ -133,7 +136,7 @@ export function showcaseDoc(look: Pick<LibraryLook, 'id' | 'name'>, v: LookVersi
   });
   return {
     version: 1, id: `look-${look.id}`, title: `${look.name}: showcase`,
-    lede: `Ten applications of one art direction, each from another subject and seen another way: what the look does to anything an explainer shows.`,
+    lede: `${v.applications.length} applications of one art direction, each from another subject and seen another way: what the look does to anything an explainer shows.`,
     duration: t, legend: (v.spec?.palette?.inks ?? []).map(i => ({ color: i.color, label: i.role || 'ink' })),
     categories: { showcase: { label: 'Showcase', color: '#888888' } }, chapters: [{ id: 'showcase', name: 'Showcase', title: 'Showcase' }], scenes,
     look: { notes: v.notes, refs: v.refs, ...(v.spec && { spec: v.spec }) },
@@ -177,22 +180,28 @@ export const specOf = (raw: unknown) => normalizeSpec((raw as { spec?: unknown }
 
 // ---- what the page asks the dev server ----
 
-/** A run on a look: proposing its applications, or drawing its showcase. */
+/** A run on a look: proposing its applications, adding one, or drawing its showcase. */
 export interface LookJob {
   id: string;
   look: string;
   version: string;
-  kind: 'propose' | 'sketch';
+  kind: 'propose' | 'add' | 'sketch';
   engine: string;
   model: string;
   started: number;
   phase: 'thinking' | 'writing' | 'style' | 'applications';
+  /** Applications this run draws (a drawing carried on, or one added, is just the ones missing). */
+  todo: string[];
   /** Applications being drawn now, drawn, and given up on. */
   drawing: string[];
   done: string[];
   failed: { scene: string; error: string }[];
 }
-export interface LookJobDone { id: string; look: string; version: string; kind: LookJob['kind']; ok: boolean; error?: string; seconds: number; cost?: number }
+export interface LookJobDone {
+  id: string; look: string; version: string; kind: LookJob['kind']; ok: boolean; error?: string; seconds: number; cost?: number;
+  /** What a suggest run planned: not saved until the director adds it. */
+  suggestion?: LookApplication;
+}
 export interface LookJobStatus { job: LookJob | null; last: LookJobDone | null }
 
 export interface LookRunRequest { engine: string; model: string; effort?: string }
@@ -217,7 +226,13 @@ export const libraryApi = {
   branch: (id: string, from: string) => fetch(`${base(id)}/branch`, post({ from })).then(r => json<LibraryLook>(r)),
   setCurrent: (id: string, version: string) => fetch(`${base(id)}/current`, post({ version })).then(r => json<LibraryLook>(r)),
   removeVersion: (id: string, version: string) => fetch(`${base(id)}/version-delete`, post({ version })).then(r => json<LibraryLook>(r)),
-  propose: (id: string, b: LookRunRequest & { version: string; ask?: string; keep?: string[] }) => fetch(`${base(id)}/propose`, post(b)).then(r => json<LookJob>(r)),
+  propose: (id: string, b: LookRunRequest & { version: string; ask?: string; keep?: string[]; topics?: boolean }) => fetch(`${base(id)}/propose`, post(b)).then(r => json<LookJob>(r)),
+  /**
+   * Plan one more application from a domain. On a draft it is added in place; on a drawn version, to the next
+   * version made from it, which then draws just that one (the version it lands in is returned). With app, that
+   * application is added as it is; with suggest, it is only planned, and handed back as the run's suggestion.
+   */
+  add: (id: string, b: LookRunRequest & { version: string; domain: string; perspective?: string; ask?: string; app?: LookApplication; suggest?: boolean }) => fetch(`${base(id)}/add`, post(b)).then(r => json<LookJob>(r)),
   /** Draw a draft; on a drawn version, make the next version from it with this feedback and these notes. */
   sketch: (id: string, b: LookRunRequest & { version: string; feedback?: string; notes?: Record<string, string>; rebuild?: boolean }) => fetch(`${base(id)}/sketch`, post(b)).then(r => json<LookJob>(r)),
   status: (id: string) => fetch(`${base(id)}/status`).then(r => json<LookJobStatus>(r)),

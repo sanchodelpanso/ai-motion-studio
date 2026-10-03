@@ -1,0 +1,264 @@
+{
+  "id": "two-ink-riso",
+  "name": "Two-Ink Riso",
+  "at": 1791020484347,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1791020484347,
+      "notes": "Mix: White/Blue Isometrics × Minimal Low Poly Geometry.\n\nWhite/Blue Isometrics' architecture-diagram world — primitive objects on round pedestals, joined by straight pipes with square nodes, annotated with bold headings over tiny body lines on dotted leaders — printed as a two-ink risograph on warm cream stock, the way Minimal Low Poly Geometry is printed.\n\nOnly two inks exist: riso blue for everything, and vermilion for the one live thing (the query, the write, the row found). Every tone is built from them: bare paper, a coarse blue halftone, solid blue, and a purple-brown where the two overprint. No gradients, ever; where a gradient would be, the halftone dot steps. Slight misregistration between the passes and grain in the solids. Made for data: tables, trees and stores as tidy printed diagrams.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "four-kinds-of-database",
+          "title": "Four Kinds of Database",
+          "perspective": "isometric diorama",
+          "domain": "SQL vs NoSQL vs Graph vs Vector Databases",
+          "brief": "Four pedestals in a diamond: a cylinder of table rows (SQL), a box of loose documents (NoSQL), a ball-and-stick graph and a cloud of points (vector), each under a bold heading. One vermilion query token hops between them and each answers in its own way.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Four pedestals with their objects and blue headings print in one by one."
+            ],
+            [
+              2,
+              "A vermilion query token lands on the SQL pedestal; one row turns vermilion."
+            ],
+            [
+              4,
+              "It hops to the graph; one path of edges turns vermilion."
+            ],
+            [
+              6,
+              "It hops to the vector cloud; its three nearest points turn vermilion."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "FOUR DATABASES"
+            ],
+            [
+              6,
+              "NEAREST MATCH"
+            ]
+          ]
+        },
+        {
+          "id": "the-b-tree-path",
+          "title": "The B-Tree Path",
+          "perspective": "flat front-on 2D",
+          "domain": "How Databases Actually Find Your Data",
+          "brief": "A front-on B-tree of blue outlined pages in three tiers with keys in tiny blue numerals. A vermilion search path descends from the root to one leaf, and the leaf's record lifts out on a vermilion flag-tag.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The tree prints in, root first: blue outlines and pale halftone fills."
+            ],
+            [
+              1.5,
+              "The key 42 appears above the root on a vermilion tag."
+            ],
+            [
+              3,
+              "A vermilion path descends to the middle child, then to a leaf."
+            ],
+            [
+              5,
+              "The leaf's row lifts out with its record."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "FIND 42"
+            ]
+          ]
+        },
+        {
+          "id": "primary-and-two-replicas",
+          "title": "Primary and Two Replicas",
+          "perspective": "top-down plan",
+          "domain": "How Database Replication & Sharding Work",
+          "brief": "A top-down plan of three pedestals joined by pipes: the primary in the centre, replicas left and right. A vermilion write lands on the primary and copies pulse along the pipes; then the primary's table splits and half slides to a new pedestal.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Three pedestals and their pipes in plan over a pale halftone grid."
+            ],
+            [
+              1.5,
+              "A vermilion write lands on the primary."
+            ],
+            [
+              3,
+              "Two vermilion pulses travel the pipes to the replicas."
+            ],
+            [
+              5,
+              "The primary's table splits; half slides to a new pedestal."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "WRITE"
+            ],
+            [
+              5,
+              "SHARD"
+            ]
+          ]
+        },
+        {
+          "id": "every-database",
+          "title": "Every Database",
+          "perspective": "typography-led title card",
+          "domain": "Every Type of Database Explained",
+          "brief": "A big bold blue headline spans the page with a halftone shadow behind it; six small database icons print in beneath it on tiny pedestals as the camera pans across, and the last one prints in vermilion. Misregistration shows at large size.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "The blue headline prints, its halftone shadow offset behind it."
+            ],
+            [
+              1.5,
+              "Six small icons print in on their pedestals, left to right."
+            ],
+            [
+              3.5,
+              "The camera pans right; the last icon prints vermilion."
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "EVERY DATABASE"
+            ]
+          ]
+        },
+        {
+          "id": "the-inverted-index",
+          "title": "The Inverted Index",
+          "perspective": "chart or data graphic",
+          "domain": "How Search Engines Actually Work",
+          "brief": "A two-column data graphic: words stacked as blue labels on the left, rows of document chips on the right, with dotted blue links fanning from each word to its documents. Searching 'cache' turns that word and its three documents vermilion, and they rise as ranked results.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The word list and the document rows print in."
+            ],
+            [
+              1.5,
+              "Dotted links fan from each word to its documents."
+            ],
+            [
+              3,
+              "The word 'cache' turns vermilion."
+            ],
+            [
+              4.5,
+              "Its three documents turn vermilion and rise to the top in rank order."
+            ]
+          ],
+          "type": [
+            [
+              3,
+              "SEARCH: CACHE"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "print",
+        "medium": "Two-colour risograph print on warm cream stock: an isometric architecture diagram of pedestals, pipes and primitive objects, every tone built from blue solids, blue halftone screens and one vermilion pass.",
+        "palette": {
+          "paper": "#F3EBDC",
+          "inks": [
+            {
+              "color": "#2F4FB3",
+              "role": "riso blue: outlines, dark side faces, pipes and type"
+            },
+            {
+              "color": "#8EA0D8",
+              "role": "the blue as a coarse halftone screen: lit side faces, ground panels, shadows"
+            },
+            {
+              "color": "#E1542D",
+              "role": "riso vermilion: the one live object, the query, the active path"
+            },
+            {
+              "color": "#6A3A6E",
+              "role": "blue over vermilion overprint: the live thing in shadow or overlapping blue"
+            }
+          ],
+          "limit": 4
+        },
+        "texture": "Riso grain throughout: speckled, slightly uneven ink density in solids, a coarse round halftone dot of about 3 to 4 px at 1080p for every tint, and a 1 to 2 px misregistration between the blue and vermilion passes. Faint cream paper fibres.",
+        "shading": "Three values from one ink: top faces bare cream, lit sides a blue halftone, dark sides solid blue. No gradients: where one would be, the halftone dot size steps.",
+        "shadows": "Long flat cast shadows to the lower right in a light blue halftone with crisp edges; never black, never blurred.",
+        "line": "Thin solid blue outline around every form, slightly thickened by ink spread. Pipes are straight blue bands with small square nodes. Dotted blue leader lines end in a small solid vermilion dot.",
+        "camera": {
+          "projection": "isometric",
+          "note": "High true isometric diorama with the whole system in frame and generous margins. Flat and plan views are welcome: the identity is the two inks, the halftone and the misregistration, not the projection."
+        },
+        "composition": "Medium density on lots of cream: objects on round pedestals spaced across a faint halftone square grid, linked by pipes. Exactly one element is vermilion. Callouts sit in the margins; a third of the frame stays empty.",
+        "type": "Bold compact grotesque headings in solid blue (Inter Bold style), with three or four tiny blue body lines beneath, tied to objects by dotted leaders. Numbers on small vermilion flag-tags with cream numerals. Type is flat on the page and slightly ink-spread.",
+        "signatures": [
+          "Only two inks, riso blue and vermilion, on warm cream stock; every other tone is a halftone or overprint of them",
+          "Visible coarse halftone dots for tints and shadows, and a slight misregistration between blue and vermilion",
+          "Primitive objects on round pedestals joined by straight pipes with square nodes, on a halftone grid",
+          "Exactly one vermilion element per frame: the live object or path",
+          "Bold blue headings over tiny body lines, tied to objects by dotted leaders"
+        ],
+        "avoid": [
+          "Smooth digital gradients, glows or soft blurred shadows",
+          "Any third hue, black, or full colour",
+          "Clean, perfectly registered vector fills with no grain",
+          "Pure white paper",
+          "Photoreal materials or reflections",
+          "Hand-drawn wobble or pencil texture",
+          "Dark backgrounds"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "solid vermilion fill"
+          },
+          {
+            "label": "inactive",
+            "treatment": "a pale blue halftone with a thin blue outline"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a vermilion flag-tag and a dotted leader ending in a vermilion dot"
+          },
+          {
+            "label": "error",
+            "treatment": "vermilion diagonal hatching over the object with an overprint-purple edge"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "const P = {\n  bg: '#F3EBDC',\n  bg2: '#E8E2DA',\n  ink: '#2F4FB3',\n  ind: '#F3EBDC',\n  muted: '#8EA0D8',\n  dim: '#C4CBE2',\n  shadow: '#B4BEE0',\n  deep: '#2F4FB3',\n  accent: '#E1542D',\n  warn: '#6A3A6E',\n  line: '#2F4FB3',\n  screen: '#8EA0D8',\n  live: '#E1542D',\n  over: '#6A3A6E'\n};\n\nconst LOOK = {\n  shadow: [6, 6],\n  r: 4,\n  line: { col: '#2F4FB3', lw: 2.5 },\n  font: \"'Archivo Variable', 'Inter', sans-serif\",\n  weight: 800,\n  mono: \"'JetBrains Mono', 'DM Mono', monospace\"\n};\n\n// HT(col, density, gap): a coarse riso halftone screen to fill with\nfunction HT(col = P.screen, den = 0.42, gap = 7) {\n  return texture('halftone', { col, gap, density: den });\n}\n\nfunction background(c, s) {\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n  // faint paper fibres\n  c.save();\n  c.strokeStyle = P.dim;\n  c.lineWidth = 1;\n  c.globalAlpha = 0.35;\n  for (let i = 0; i < 60; i++) {\n    const x = hash(i, 1) * W, y = hash(i, 2) * H, a = hash(i, 3) * Math.PI, l = 10 + hash(i, 4) * 26;\n    c.beginPath();\n    c.moveTo(x, y);\n    c.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + 4, y + Math.sin(a) * l * 0.5, x + Math.cos(a) * l, y + Math.sin(a) * l);\n    c.stroke();\n  }\n  c.restore();\n  // halftone square grid: dots at every crossing, dotted rules every third\n  c.save();\n  c.fillStyle = texture('halftone', { col: P.dim, gap: 40, density: 0.006 });\n  c.fillRect(0, 0, W, H);\n  c.strokeStyle = P.dim;\n  c.lineWidth = 1.5;\n  c.globalAlpha = 0.55;\n  c.setLineDash([1.5, 6]);\n  c.beginPath();\n  for (let x = 40; x < W; x += 120) { c.moveTo(x, 0); c.lineTo(x, H); }\n  for (let y = 60; y < H; y += 120) { c.moveTo(0, y); c.lineTo(W, y); }\n  c.stroke();\n  c.restore();\n  // uneven ink tooth that boils slowly\n  grain(c, s, { amount: 0.05, col: P.screen, size: 3, density: 0.2, boil: 4 });\n}\n\nfunction overlay(c, s) {\n  grain(c, s, { amount: 0.13, col: P.ink, size: 2, density: 0.3, boil: 8, mode: 'multiply' });\n  grain(c, s + 0.37, { amount: 0.08, col: P.bg, size: 2, density: 0.25, boil: 8, mode: 'source-over' });\n}\n\n// isoBox(c, x, y, w, d, h, {live, a, mis}): an isometric prism standing on ground point x,y; returns [x, topY]\nfunction isoBox(c, x, y, w, d, h, o = {}) {\n  const live = !!o.live, m = o.mis ?? 1.5;\n  const Q = (u, v, z) => [x + (u - v) * 0.866, y + (u + v) * 0.5 - z];\n  const hw = w / 2, hd = d / 2;\n  const poly = (pts, dx = 0, dy = 0) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0] + dx, p[1] + dy) : c.moveTo(p[0] + dx, p[1] + dy)); c.closePath(); };\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  const ox = h * 0.9 + 8, oy = h * 0.45 + 4;\n  const B0 = Q(-hw, -hd, 0), B1 = Q(hw, -hd, 0), B2 = Q(hw, hd, 0), B3 = Q(-hw, hd, 0);\n  poly([B0, B1, [B1[0] + ox, B1[1] + oy], [B2[0] + ox, B2[1] + oy], [B3[0] + ox, B3[1] + oy], B3]);\n  c.fillStyle = HT(P.screen, 0.38); c.fill();\n  const L = [B3, B2, Q(hw, hd, h), Q(-hw, hd, h)];\n  const R = [B1, B2, Q(hw, hd, h), Q(hw, -hd, h)];\n  const T = [Q(-hw, -hd, h), Q(hw, -hd, h), Q(hw, hd, h), Q(-hw, hd, h)];\n  const dx = live ? m : 0, dy = live ? m * 0.6 : 0;\n  poly(L, dx, dy); c.fillStyle = P.bg; c.fill(); c.fillStyle = HT(live ? P.live : P.screen, 0.5); c.fill();\n  poly(R, dx, dy); c.fillStyle = live ? P.over : P.ink; c.fill();\n  poly(T, dx, dy); c.fillStyle = live ? P.live : P.bg; c.fill();\n  c.strokeStyle = P.ink; c.lineWidth = 2.5; c.lineJoin = 'round';\n  [L, R, T].forEach(f => { poly(f); c.stroke(); });\n  c.restore();\n  return [x, y - h];\n}\n\n// pedestal(c, x, y, sc = 1, {r = 120, plan, live, a}): a round pedestal whose top centre is x,y (plan: seen from above)\nfunction pedestal(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const rx = (o.r ?? 120) * sc, t = 16 * sc;\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.lineWidth = 2.5; c.strokeStyle = P.ink;\n  if (o.plan) {\n    c.beginPath(); c.arc(x + 26 * sc, y + 20 * sc, rx, 0, Math.PI * 2);\n    c.fillStyle = HT(P.screen, 0.4); c.fill();\n    c.beginPath(); c.arc(x, y, rx, 0, Math.PI * 2);\n    c.fillStyle = P.bg; c.fill(); c.stroke();\n    c.beginPath(); c.arc(x, y, rx * 0.82, 0, Math.PI * 2);\n    c.lineWidth = 1.5; c.setLineDash([2, 5]); c.stroke(); c.setLineDash([]);\n    if (o.live) { c.beginPath(); c.arc(x + 1.5, y + 1, rx + 5, 0, Math.PI * 2); c.strokeStyle = P.live; c.lineWidth = 4; c.stroke(); }\n    c.restore();\n    return;\n  }\n  const ry = rx * 0.5;\n  c.beginPath(); c.ellipse(x + 46 * sc, y + t + 22 * sc, rx * 1.04, ry * 1.04, 0, 0, Math.PI * 2);\n  c.fillStyle = HT(P.screen, 0.36); c.fill();\n  c.beginPath();\n  c.moveTo(x - rx, y); c.lineTo(x - rx, y + t);\n  c.ellipse(x, y + t, rx, ry, 0, Math.PI, 0, true);\n  c.lineTo(x + rx, y); c.closePath();\n  c.fillStyle = P.bg; c.fill();\n  c.fillStyle = HT(P.screen, 0.5); c.fill();\n  c.save(); c.clip(); c.fillStyle = P.ink; c.fillRect(x + rx * 0.4, y - 10, rx, t + ry + 20); c.restore();\n  c.stroke();\n  c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);\n  c.fillStyle = P.bg; c.fill(); c.stroke();\n  c.beginPath(); c.ellipse(x, y, rx * 0.72, ry * 0.72, 0, 0, Math.PI * 2);\n  c.lineWidth = 1.5; c.setLineDash([2, 5]); c.stroke(); c.setLineDash([]);\n  if (o.live) { c.beginPath(); c.ellipse(x + 1.5, y + 1, rx + 4, ry + 2, 0, 0, Math.PI * 2); c.strokeStyle = P.live; c.lineWidth = 4; c.stroke(); }\n  c.restore();\n}\n\n// cylinder(c, x, y, sc = 1, {rows = 4, hl, live, a}): a database drum of table rows standing on x,y; hl = index of the vermilion row\nfunction cylinder(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const r = 58 * sc, ry = r * 0.5, h = 96 * sc, rows = o.rows ?? 4;\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.lineWidth = 2.5; c.strokeStyle = P.ink; c.lineJoin = 'round';\n  c.beginPath(); c.ellipse(x + h * 0.5, y + h * 0.22, r * 1.25, ry * 1.1, 0, 0, Math.PI * 2);\n  c.fillStyle = HT(P.screen, 0.36); c.fill();\n  const body = () => { c.beginPath(); c.moveTo(x - r, y - h); c.lineTo(x - r, y); c.ellipse(x, y, r, ry, 0, Math.PI, 0, true); c.lineTo(x + r, y - h); c.closePath(); };\n  body(); c.fillStyle = P.bg; c.fill(); c.fillStyle = HT(P.screen, 0.5); c.fill();\n  c.save(); body(); c.clip();\n  c.fillStyle = P.ink; c.fillRect(x + r * 0.3, y - h - ry, r, h + ry * 2);\n  for (let i = 1; i <= rows; i++) {\n    const yy = y - h + (i * h) / (rows + 1);\n    const isHl = o.hl === i - 1;\n    c.beginPath(); c.ellipse(x + (isHl ? 1.5 : 0), yy + (isHl ? 1 : 0), r, ry, 0, 0, Math.PI);\n    c.strokeStyle = isHl ? P.live : P.ink; c.lineWidth = isHl ? 7 : 2; c.stroke();\n    if (!isHl) { c.save(); c.beginPath(); c.rect(x + r * 0.3, yy - 2, r, ry + 4); c.clip(); c.beginPath(); c.ellipse(x, yy, r, ry, 0, 0, Math.PI); c.strokeStyle = P.bg; c.lineWidth = 1.5; c.stroke(); c.restore(); }\n  }\n  c.restore();\n  body(); c.strokeStyle = P.ink; c.lineWidth = 2.5; c.stroke();\n  c.beginPath(); c.ellipse(x + (o.live ? 1.5 : 0), y - h + (o.live ? 1 : 0), r, ry, 0, 0, Math.PI * 2);\n  c.fillStyle = o.live ? P.live : P.bg; c.fill();\n  c.beginPath(); c.ellipse(x, y - h, r, ry, 0, 0, Math.PI * 2); c.stroke();\n  c.restore();\n}\n\n// pipe(c, x0, y0, x1, y1, p = 1, {lw = 10, live, pulse, nodes = []}): a straight band with square nodes drawing on; pulse 0–1 sends a vermilion packet along it\nfunction pipe(c, x0, y0, x1, y1, p = 1, o = {}) {\n  if (p <= 0) return;\n  const lw = o.lw ?? 10, ex = lerp(x0, x1, p), ey = lerp(y0, y1, p);\n  c.save();\n  c.lineCap = 'butt';\n  c.strokeStyle = o.live ? P.live : P.ink; c.lineWidth = lw;\n  c.beginPath(); c.moveTo(x0 + (o.live ? 1.5 : 0), y0 + (o.live ? 1 : 0)); c.lineTo(ex + (o.live ? 1.5 : 0), ey + (o.live ? 1 : 0)); c.stroke();\n  const node = (x, y, n = 16) => { c.fillStyle = P.bg; c.fillRect(x - n / 2, y - n / 2, n, n); c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(x - n / 2, y - n / 2, n, n); };\n  node(x0, y0);\n  (o.nodes || []).forEach(f => { if (f <= p) node(lerp(x0, x1, f), lerp(y0, y1, f), 12); });\n  if (p >= 0.98) node(x1, y1);\n  if (o.pulse != null && o.pulse >= 0 && o.pulse <= 1) {\n    const px = lerp(x0, x1, o.pulse), py = lerp(y0, y1, o.pulse);\n    c.fillStyle = P.live; c.fillRect(px - 10.5, py - 10, 21, 21);\n    c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(px - 12, py - 11, 21, 21);\n  }\n  c.restore();\n}\n\n// callout(c, ax, ay, tx, ty, head, lines = [], p = 1, {align, size = 30, dot = true}): bold heading + tiny body lines at tx,ty, tied to the object at ax,ay by a dotted leader\nfunction callout(c, ax, ay, tx, ty, head, lines = [], p = 1, o = {}) {\n  if (p <= 0) return;\n  const align = o.align ?? (tx < ax ? 'right' : 'left'), size = o.size ?? 30;\n  const sx = tx + (align === 'right' ? 14 : align === 'left' ? -14 : 0), sy = ty - size * 0.35;\n  const lp = eout(seg(p, 0, 0.6));\n  c.save();\n  c.strokeStyle = P.ink; c.lineWidth = 2.5; c.lineCap = 'round';\n  c.setLineDash([0.5, 7]);\n  c.beginPath(); c.moveTo(sx, sy); c.lineTo(lerp(sx, ax, lp), lerp(sy, ay, lp)); c.stroke();\n  c.setLineDash([]);\n  if (o.dot !== false) {\n    const dr = 6.5 * pop(p, 0.55, 0.3);\n    if (dr > 0) { c.beginPath(); c.arc(ax + 1.5, ay + 1, dr, 0, Math.PI * 2); c.fillStyle = P.live; c.fill(); }\n  }\n  c.globalAlpha *= eout(seg(p, 0.35, 0.9));\n  c.textAlign = align; c.textBaseline = 'alphabetic';\n  c.fillStyle = P.ink;\n  c.font = FD(size, 800);\n  c.fillText(head, tx, ty);\n  c.font = FM(Math.max(12, size * 0.43), 400);\n  lines.forEach((l, i) => c.fillText(l, tx, ty + size * 0.62 + i * size * 0.58));\n  c.restore();\n}\n\n// flagTag(c, x, y, text, sc = 1, {left}): a vermilion flag-tag with cream numerals on a blue pole planted at x,y\nfunction flagTag(c, x, y, text, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y); c.scale(o.left ? -sc : sc, sc);\n  c.strokeStyle = P.ink; c.lineWidth = 3;\n  c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -74); c.stroke();\n  c.fillStyle = P.ink; c.fillRect(-5, -5, 10, 10);\n  c.font = FM(22, 500);\n  const fw = c.measureText(String(text)).width + 34;\n  c.beginPath();\n  c.moveTo(3.5, -73); c.lineTo(3.5 + fw, -73); c.lineTo(3.5 + fw - 11, -55.5); c.lineTo(3.5 + fw, -38); c.lineTo(3.5, -38); c.closePath();\n  c.fillStyle = P.live; c.fill();\n  if (o.left) c.scale(-1, 1);\n  c.fillStyle = P.bg; c.textBaseline = 'middle';\n  c.textAlign = o.left ? 'right' : 'left';\n  c.fillText(String(text), o.left ? -14 : 14, -55);\n  c.restore();\n}\n\n// page(c, x, y, keys = [], {cw = 56, h = 58, sc = 1, live, hl, a}): a front-on B-tree page of key cells centred on x,y; hl = index of the vermilion key\nfunction page(c, x, y, keys = [], o = {}) {\n  const sc = o.sc ?? 1;\n  if (sc <= 0) return;\n  const cw = o.cw ?? 56, h = o.h ?? 58, w = Math.max(1, keys.length) * cw;\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.translate(x, y); c.scale(sc, sc); c.translate(-w / 2, -h / 2);\n  c.fillStyle = HT(P.screen, 0.42); c.fillRect(9, 9, w, h);\n  c.fillStyle = o.live ? P.live : P.bg; c.fillRect(o.live ? 1.5 : 0, o.live ? 1 : 0, w, h);\n  if (o.hl != null && !o.live) { c.fillStyle = P.live; c.fillRect(o.hl * cw + 1.5, 1, cw, h); }\n  c.strokeStyle = P.ink; c.lineWidth = 2.5;\n  c.strokeRect(0, 0, w, h);\n  c.beginPath();\n  for (let i = 1; i < keys.length; i++) { c.moveTo(i * cw, 0); c.lineTo(i * cw, h); }\n  c.stroke();\n  c.font = FM(20, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n  keys.forEach((k, i) => { c.fillStyle = o.live || o.hl === i ? P.bg : P.ink; c.fillText(String(k), i * cw + cw / 2, h / 2 + 1); });\n  c.fillStyle = P.ink;\n  for (let i = 0; i <= keys.length; i++) c.fillRect(i * cw - 4, h - 4, 8, 8);\n  c.restore();\n}\n\n// docChip(c, x, y, {w = 90, h = 110, sc = 1, rot = 0, label, live, seed = 0, a}): a document sheet with a folded corner and text bars, centred on x,y\nfunction docChip(c, x, y, o = {}) {\n  const sc = o.sc ?? 1;\n  if (sc <= 0) return;\n  const w = o.w ?? 90, h = o.h ?? 110, f = Math.min(w, h) * 0.22, seed = o.seed ?? 0;\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.translate(x, y); c.rotate(o.rot ?? 0); c.scale(sc, sc); c.translate(-w / 2, -h / 2);\n  const sheet = (dx, dy) => { c.beginPath(); c.moveTo(dx, dy); c.lineTo(dx + w - f, dy); c.lineTo(dx + w, dy + f); c.lineTo(dx + w, dy + h); c.lineTo(dx, dy + h); c.closePath(); };\n  sheet(8, 8); c.fillStyle = HT(P.screen, 0.42); c.fill();\n  sheet(o.live ? 1.5 : 0, o.live ? 1 : 0); c.fillStyle = o.live ? P.live : P.bg; c.fill();\n  sheet(0, 0); c.strokeStyle = P.ink; c.lineWidth = 2.5; c.lineJoin = 'round'; c.stroke();\n  c.beginPath(); c.moveTo(w - f, 0); c.lineTo(w - f, f); c.lineTo(w, f); c.stroke();\n  c.fillStyle = o.live ? P.bg : P.ink;\n  const top = o.label ? h * 0.42 : h * 0.3, n = Math.max(2, Math.floor((h - top - 10) / 14));\n  for (let i = 0; i < n; i++) c.fillRect(10, top + i * 14, (w - 20) * (0.45 + 0.55 * hash(seed, i)), 4);\n  if (o.label) { c.font = FM(Math.min(16, w * 0.17), 500); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(String(o.label), 10, h * 0.2); }\n  c.restore();\n}\n\n// nodeGraph(c, x, y, sc = 1, s = 0, {cloud, live, a}): a ball-and-stick graph (or, with cloud, a vector cloud of points) centred on x,y; live = index of the vermilion node\nfunction nodeGraph(c, x, y, sc = 1, s = 0, o = {}) {\n  if (sc <= 0) return;\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.translate(x, y); c.scale(sc, sc);\n  c.strokeStyle = P.ink; c.lineWidth = 2.5;\n  if (o.cloud) {\n    c.beginPath(); c.ellipse(0, 0, 92, 62, 0, 0, Math.PI * 2);\n    c.setLineDash([2, 6]); c.stroke(); c.setLineDash([]);\n    for (let i = 0; i < 34; i++) {\n      const a = hash(i, 11) * Math.PI * 2, rr2 = Math.sqrt(hash(i, 12));\n      const px = Math.cos(a) * rr2 * 80 + Math.sin(s * 0.8 + i) * 2, py = Math.sin(a) * rr2 * 52 + Math.cos(s * 0.7 + i) * 2;\n      const isL = o.live === i, r = isL ? 10 : 3.5 + hash(i, 13) * 3.5;\n      c.beginPath(); c.arc(px + (isL ? 1.5 : 0), py + (isL ? 1 : 0), r, 0, Math.PI * 2);\n      c.fillStyle = isL ? P.live : (i % 3 ? P.ink : P.screen); c.fill();\n      if (isL) { c.beginPath(); c.arc(px, py, r + 5, 0, Math.PI * 2); c.stroke(); }\n    }\n  } else {\n    const N = [[0, -62], [-70, -20], [64, -28], [-40, 46], [44, 50], [0, 4]];\n    const E = [[0, 1], [0, 2], [1, 5], [2, 5], [1, 3], [3, 5], [5, 4], [2, 4]];\n    const pos = N.map((p, i) => [p[0], p[1] + Math.sin(s * 1.6 + i * 1.3) * 3]);\n    c.lineWidth = 4;\n    c.beginPath(); E.forEach(([a, b]) => { c.moveTo(pos[a][0], pos[a][1]); c.lineTo(pos[b][0], pos[b][1]); }); c.stroke();\n    c.lineWidth = 2.5;\n    pos.forEach((p, i) => {\n      const isL = o.live === i, r = i === 5 ? 18 : 14;\n      c.beginPath(); c.arc(p[0] + 9, p[1] + 9, r, 0, Math.PI * 2); c.fillStyle = HT(P.screen, 0.4); c.fill();\n      c.beginPath(); c.arc(p[0] + (isL ? 1.5 : 0), p[1] + (isL ? 1 : 0), r, 0, Math.PI * 2);\n      c.fillStyle = isL ? P.live : P.bg; c.fill();\n      if (!isL) { c.fillStyle = HT(P.screen, 0.5); c.fill(); }\n      c.beginPath(); c.arc(p[0] + r * 0.35, p[1] + r * 0.35, r * 0.55, 0, Math.PI * 2); c.fillStyle = isL ? P.over : P.ink; c.fill();\n      c.beginPath(); c.arc(p[0], p[1], r, 0, Math.PI * 2); c.stroke();\n    });\n  }\n  c.restore();\n}\n\n// token(c, x, y, sc = 1, {gy}): the vermilion query token, a faceted diamond centred on x,y; gy = ground y for its halftone shadow\nfunction token(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  if (o.gy != null) {\n    const k = clamp(1 - (o.gy - y) / 300, 0.3, 1);\n    c.save(); c.beginPath(); c.ellipse(x + 14 * sc, o.gy, 22 * sc * k, 8 * sc * k, 0, 0, Math.PI * 2);\n    c.fillStyle = HT(P.screen, 0.45); c.fill(); c.restore();\n  }\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  const T = [0, -30], Rr = [20, 0], B = [0, 30], Lf = [-20, 0];\n  const tri = (a, b, cc, dx, dy) => { c.beginPath(); c.moveTo(a[0] + dx, a[1] + dy); c.lineTo(b[0] + dx, b[1] + dy); c.lineTo(cc[0] + dx, cc[1] + dy); c.closePath(); };\n  tri(T, B, Lf, 1.5, 1); c.fillStyle = P.live; c.fill();\n  tri(T, B, Rr, 1.5, 1); c.fillStyle = P.over; c.fill();\n  c.strokeStyle = P.ink; c.lineWidth = 2.5; c.lineJoin = 'round';\n  c.beginPath(); c.moveTo(T[0], T[1]); c.lineTo(Rr[0], Rr[1]); c.lineTo(B[0], B[1]); c.lineTo(Lf[0], Lf[1]); c.closePath(); c.stroke();\n  c.beginPath(); c.moveTo(T[0], T[1]); c.lineTo(B[0], B[1]); c.stroke();\n  c.restore();\n}",
+        "scenes": {
+          "the-b-tree-path": "function draw(c, s, d) {\n  const RY = 250, CY = 470, LY = 680;\n  const kids = [[380, [10, 20]], [800, [40, 45]], [1220, [70, 85]]];\n  const leaves = [[560, [33, 36, 38]], [800, [41, 42, 44]], [1040, [46, 47, 49]]];\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [4.2, 800, 450, 1], [5.6, 860, 500, 1.08]]);\n\n  // edges, drawing on as each level prints\n  const rootPtr = [744, 800, 856];\n  kids.forEach(([x], i) => {\n    pipe(c, rootPtr[i], RY + 29, x, CY - 29, eio(seg(s, 0.35 + i * 0.08, 0.85 + i * 0.08)), { lw: 4 });\n  });\n  leaves.forEach(([x], i) => {\n    pipe(c, rootPtr[i], CY + 29, x, LY - 29, eio(seg(s, 0.75 + i * 0.08, 1.25 + i * 0.08)), { lw: 4 });\n  });\n  // dotted stubs hinting at more of the tree under the side pages\n  [380, 1220].forEach((x, j) => {\n    const p = eout(seg(s, 1.0 + j * 0.1, 1.5 + j * 0.1));\n    if (p <= 0) return;\n    c.save();\n    c.strokeStyle = P.ink; c.lineWidth = 3; c.setLineDash([2, 8]); c.lineCap = 'round';\n    c.beginPath();\n    [-40, 40].forEach(o => { c.moveTo(x + o, CY + 29); c.lineTo(x + o * (1 + p), CY + 29 + 90 * p); });\n    c.stroke();\n    c.restore();\n  });\n\n  // the live path\n  const p1 = eio(seg(s, 3, 3.8)), p2 = eio(seg(s, 3.9, 4.6));\n  pipe(c, 800, RY + 29, 800, CY - 29, p1, { lw: 9, live: true });\n  pipe(c, 800, CY + 29, 800, LY - 29, p2, { lw: 9, live: true });\n\n  // pages, root first\n  const bob = (i) => Math.sin(s * 1.4 + i) * 2;\n  page(c, 800, RY + bob(0), [30, 60], { sc: pop(s, 0.05) });\n  kids.forEach(([x, k], i) => page(c, x, CY + bob(i + 1), k, { sc: pop(s, 0.45 + i * 0.08) }));\n  leaves.forEach(([x, k], i) => page(c, x, LY + bob(i + 4), k, {\n    sc: pop(s, 0.85 + i * 0.08), hl: i === 1 && s >= 4.6 ? 1 : undefined,\n  }));\n\n  // token riding the head of the path\n  if (s >= 3 && s < 4.9) {\n    const y = s < 3.85 ? lerp(RY + 29, CY - 29, p1) : lerp(CY + 29, LY - 29, p2);\n    const sc = 0.75 * pop(s, 3, 0.3) * (1 - eio(seg(s, 4.6, 4.9)));\n    token(c, 800 + 46, y, sc);\n  }\n  burst(c, 800, LY, s, 4.6, { col: P.ink, n: 12, r: 90 });\n\n  // the query tag on the root\n  flagTag(c, 800, RY - 29 + bob(0), '42', pop(s, 1.5, 0.4));\n\n  // heading tied to the root\n  callout(c, 744, RY + 10, 560, 130, 'FIND 42', ['key = 42', 'root → page → leaf'], seg(s, 1.5, 2.4), { size: 56 });\n\n  // the leaf's row lifts out with its record\n  const lp = eout(seg(s, 5, 5.65));\n  if (lp > 0) {\n    const rx = lerp(800, 1210, lp), ry = lerp(LY, 560, lp) + Math.sin(s * 3) * 2 * lp;\n    c.save();\n    c.strokeStyle = P.ink; c.lineWidth = 2.5; c.setLineDash([2, 7]); c.lineCap = 'round';\n    c.beginPath(); c.moveTo(800, LY - 29); c.lineTo(rx - 120, ry + 2); c.stroke();\n    c.restore();\n    page(c, rx, ry, ['42', 'ADA', 'LONDON'], { cw: 96, sc: lerp(0.6, 1, lp), live: true });\n    callout(c, rx + 60, ry + 30, 1300, 680, 'THE RECORD', ['id 42 · ada', 'city london', '3 page reads'], seg(s, 5.4, 6), { size: 36, dot: false });\n  }\n  c.restore();\n}",
+          "four-kinds-of-database": "function draw(c, s, d) {\n  const X = [290, 630, 970, 1310], PY = 560;\n  const tIn = i => 0.2 + i * 0.3;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [3.5, 780, 455, 1.02], [6, 830, 455, 1.03], [8, 840, 455, 1.04]]);\n\n  // pipes between pedestals (behind)\n  for (let i = 0; i < 3; i++) {\n    const p = eout(seg(s, 1.4 + i * 0.12, 1.9 + i * 0.12));\n    pipe(c, X[i] + 110, PY + 8, X[i + 1] - 110, PY + 8, p, { lw: 9, nodes: [0.5] });\n  }\n\n  // pedestals\n  for (let i = 0; i < 4; i++) pedestal(c, X[i], PY, pop(s, tIn(i), 0.4), { r: 115 });\n\n  // SQL: drum of rows\n  const sqlRow = s >= 2.25 && s < 4.05 ? 1 : undefined;\n  cylinder(c, X[0], PY + 2, 1.1 * pop(s, tIn(0) + 0.15), { rows: 4, hl: sqlRow });\n\n  // NoSQL: stack of documents\n  const dsc = pop(s, tIn(1) + 0.15);\n  [[-38, 4, -0.12, 1], [0, -10, 0, 2], [38, 6, 0.12, 3]].forEach(([dx, dy, r, k], j) => {\n    docChip(c, X[1] + dx, PY - 70 + dy + Math.sin(s * 1.5 + j) * 3, { w: 80, h: 100, rot: r, seed: k, sc: dsc * pop(s, tIn(1) + 0.15 + j * 0.07) });\n  });\n\n  // Graph\n  const gx = X[2], gy = PY - 85, gs = 1.1;\n  nodeGraph(c, gx, gy, gs * pop(s, tIn(2) + 0.15), s);\n  // active path 0 -> 1 -> 5 -> 4\n  const gp = seg(s, 4.6, 5.3) * (s < 6.05 ? 1 : 0);\n  if (gp > 0) {\n    const N = [[0, -62], [-70, -20], [64, -28], [-40, 46], [44, 50], [0, 4]];\n    const pos = N.map((p, i) => [p[0], p[1] + Math.sin(s * 1.6 + i * 1.3) * 3]);\n    const path = [0, 1, 5, 4], rad = i => (i === 5 ? 18 : 14);\n    c.save();\n    c.translate(gx, gy); c.scale(gs, gs);\n    c.strokeStyle = P.live; c.lineWidth = 6; c.lineCap = 'butt';\n    for (let k = 0; k < 3; k++) {\n      const sp = clamp(gp * 3 - k);\n      if (sp <= 0) continue;\n      const a = pos[path[k]], b = pos[path[k + 1]];\n      const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L;\n      const x0 = a[0] + ux * rad(path[k]), y0 = a[1] + uy * rad(path[k]);\n      const x1 = b[0] - ux * rad(path[k + 1]), y1 = b[1] - uy * rad(path[k + 1]);\n      c.beginPath(); c.moveTo(x0 + 1.5, y0 + 1); c.lineTo(lerp(x0, x1, sp) + 1.5, lerp(y0, y1, sp) + 1); c.stroke();\n    }\n    c.restore();\n  }\n\n  // Vector cloud\n  const cx = X[3], cy = PY - 90, cs = 1.2, qx = 18, qy = -6;\n  nodeGraph(c, cx, cy, cs * pop(s, tIn(3) + 0.15), s, { cloud: true });\n  if (s >= 6.5) {\n    const pts = [];\n    for (let i = 0; i < 34; i++) {\n      const a = hash(i, 11) * Math.PI * 2, r2 = Math.sqrt(hash(i, 12));\n      const px = Math.cos(a) * r2 * 80 + Math.sin(s * 0.8 + i) * 2, py = Math.sin(a) * r2 * 52 + Math.cos(s * 0.7 + i) * 2;\n      const dd = Math.hypot(Math.cos(a) * r2 * 80 - qx, Math.sin(a) * r2 * 52 - qy);\n      pts.push([dd, px, py, i]);\n    }\n    pts.sort((u, v) => u[0] - v[0]);\n    c.save();\n    c.translate(cx, cy); c.scale(cs, cs);\n    for (let k = 0; k < 3; k++) {\n      const t0 = 6.5 + k * 0.15, lp = eout(seg(s, t0, t0 + 0.35));\n      const [, px, py] = pts[k];\n      c.strokeStyle = P.live; c.lineWidth = 3; c.setLineDash([3, 4]);\n      c.beginPath(); c.moveTo(qx + 1.5, qy + 1); c.lineTo(lerp(qx, px, lp) + 1.5, lerp(qy, py, lp) + 1); c.stroke();\n      c.setLineDash([]);\n      const r = 8 * pop(s, t0 + 0.3);\n      if (r > 0) {\n        c.beginPath(); c.arc(px + 1.5, py + 1, r, 0, Math.PI * 2); c.fillStyle = P.live; c.fill();\n        c.beginPath(); c.arc(px, py, r + 4, 0, Math.PI * 2); c.strokeStyle = P.ink; c.lineWidth = 2; c.stroke();\n      }\n    }\n    c.restore();\n  }\n\n  // headings below pedestals, leaders up to the rims\n  const heads = [\n    ['SQL', ['tables of rows', 'joins + schema']],\n    ['NOSQL', ['documents', 'flexible shape']],\n    ['GRAPH', ['nodes + edges', 'walk the links']],\n    ['VECTOR', ['embeddings', 'nearest by distance']]\n  ];\n  heads.forEach(([h, l], i) => {\n    callout(c, X[i], PY + 76, X[i], 770, h, l, seg(s, tIn(i) + 0.3, tIn(i) + 1.1), { align: 'center', size: 34, dot: false });\n  });\n\n  // query token\n  const A = [X[0], PY - 106 - 40], B = [gx, gy - 62 * gs - 44], C = [cx + qx * cs, cy + qy * cs];\n  let tp = null, tsc = 1;\n  if (s >= 1.5 && s < 4) {\n    const f = ein(seg(s, 1.5, 2.0));\n    tp = [A[0], lerp(-80, A[1], f)];\n    tsc = 1 + land(s, 2.0) * 0.6;\n  } else if (s >= 4 && s < 6) {\n    tp = qpt(A[0], A[1], B[0], B[1], 140, eio(seg(s, 4, 4.6)));\n    tsc = 1 + land(s, 4.6) * 0.6;\n  } else if (s >= 6) {\n    tp = qpt(B[0], B[1], C[0], C[1], 140, eio(seg(s, 6, 6.6)));\n    tsc = lerp(1, 0.75, eout(seg(s, 6.3, 6.6)));\n  }\n  if (tp) {\n    const bob = s > 2.1 ? Math.sin(s * 3) * 3 : 0;\n    if (s < 2.0) streaks(c, tp[0], tp[1] - 30, 1, 0.6 * (1 - seg(s, 1.85, 2.0)), { len: 60, col: P.ink });\n    token(c, tp[0], tp[1] + bob, tsc);\n  }\n  burst(c, A[0], A[1] + 20, s, 2.0, { col: P.ink, n: 10, r: 70 });\n  burst(c, B[0], B[1] + 20, s, 4.6, { col: P.ink, n: 10, r: 70 });\n  burst(c, C[0], C[1], s, 6.6, { col: P.ink, n: 10, r: 90 });\n  flagTag(c, cx + 96, cy - 50, 'k=3', pop(s, 7.0));\n\n  c.restore();\n\n  // title type\n  kin(c, 'FOUR DATABASES', 800, 150, s, 0.5, { size: 84, col: P.ink, out: 5.7 });\n  kin(c, 'NEAREST MATCH', 800, 150, s, 6.0, { size: 84, col: P.ink });\n}",
+          "primary-and-two-replicas": "// a table seen from above: header strip, ruled rows, halftone cast shadow\nfunction planTable(c, x, y, w, nRows, o = {}) {\n  const rh = 24, hh = o.header === false ? 0 : 20 * (o.hk ?? 1), h = hh + nRows * rh;\n  const x0 = x - w / 2, y0 = y - h / 2;\n  c.save();\n  c.fillStyle = HT(P.screen, 0.45);\n  c.fillRect(x0 + 9, y0 + 9, w, h);\n  const live = !!o.live;\n  c.fillStyle = live ? P.live : P.bg;\n  c.fillRect(x0 + (live ? 1.5 : 0), y0 + (live ? 1 : 0), w, h);\n  if (hh > 0) { c.fillStyle = live ? P.over : P.ink; c.fillRect(x0, y0, w, hh); }\n  for (let i = 0; i < nRows; i++) {\n    const ry = y0 + hh + i * rh;\n    if (o.rowLive === i) { c.fillStyle = P.live; c.fillRect(x0 + 1.5, ry + 1, w, rh); }\n    else if (o.rowInk === i) { c.fillStyle = HT(P.ink, 0.55, 6); c.fillRect(x0, ry, w, rh); }\n    const fill = live || o.rowLive === i ? P.bg : P.ink;\n    c.fillStyle = fill;\n    c.fillRect(x0 + 10, ry + 10, 18, 4);\n    c.fillRect(x0 + 44, ry + 10, (w - 60) * (0.45 + 0.5 * hash(i + (o.seed ?? 0), 7)), 4);\n  }\n  c.strokeStyle = P.ink; c.lineWidth = 2.5;\n  c.strokeRect(x0, y0, w, h);\n  c.beginPath();\n  for (let i = 1; i < nRows; i++) { c.moveTo(x0, y0 + hh + i * rh); c.lineTo(x0 + w, y0 + hh + i * rh); }\n  c.moveTo(x0 + 34, y0 + hh); c.lineTo(x0 + 34, y0 + h);\n  c.stroke();\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const PX = 800, PY = 400, RL = [330, 560], RR = [1270, 560], SH = [800, 745];\n  const TW = 150;\n\n  c.save();\n  camera(c, s, [[0, 800, 440, 1.05], [4.6, 800, 450, 1], [6.3, 800, 480, 0.96], [7, 800, 482, 0.955]]);\n\n  // pipes primary -> replicas\n  const edge = (a, b, r) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); return [a[0] + dx / L * r, a[1] + dy / L * r]; };\n  [RL, RR].forEach((R, i) => {\n    const a = edge([PX, PY], R, 112), b = edge(R, [PX, PY], 102);\n    const t0 = 3 + i * 0.12;\n    const pu = s >= t0 && s <= t0 + 1.2 ? eio(seg(s, t0, t0 + 1.2)) : null;\n    pipe(c, a[0], a[1], b[0], b[1], eout(seg(s, 0.25 + i * 0.1, 0.85 + i * 0.1)), { nodes: [0.5], pulse: pu });\n  });\n  // pipe to the shard\n  pipe(c, PX, PY + 112, SH[0], SH[1] - 92, eout(seg(s, 5.1, 5.5)), { nodes: [0.5] });\n\n  // pedestals\n  pedestal(c, PX, PY, pop(s, 0.05), { plan: true, r: 110 });\n  pedestal(c, RL[0], RL[1], pop(s, 0.15), { plan: true, r: 100 });\n  pedestal(c, RR[0], RR[1], pop(s, 0.22), { plan: true, r: 100 });\n  pedestal(c, SH[0], SH[1], pop(s, 5.0), { plan: true, r: 90 });\n\n  // replica tables: copy row prints in when the pulse arrives\n  [RL, RR].forEach((R, i) => {\n    const sc = pop(s, 0.3 + i * 0.08);\n    if (sc <= 0) return;\n    const arr = 4.2 + i * 0.12, sq = land(s, arr, 0.12);\n    c.save(); c.translate(R[0], R[1]); c.scale(sc * (1 + sq), sc * (1 - sq));\n    planTable(c, 0, 0, 130, 4, { rowInk: s >= arr ? 1 : -1, seed: 3 + i });\n    c.restore();\n    burst(c, R[0], R[1], s, arr, { col: P.ink, n: 10, r: 95 });\n  });\n\n  // primary table: squash on the write, split at 5\n  const tsc = pop(s, 0.12);\n  if (tsc > 0) {\n    const sq = land(s, 1.85, 0.16);\n    const sh = shake(s, 1.85, 6, 0.25);\n    const crack = eout(seg(s, 5.0, 5.35)), slide = eio(seg(s, 5.4, 6.2));\n    const rowLive = s >= 1.95 && s < 3.0 ? 1 : -1;\n    c.save();\n    c.translate(PX + sh, PY); c.scale(tsc * (1 + sq), tsc * (1 - sq));\n    if (s < 5.0) {\n      planTable(c, 0, 0, TW, 4, { rowLive });\n    } else {\n      // top half stays (header + 2 rows), lifts slightly\n      planTable(c, 0, -10 * crack - 24, TW, 2);\n    }\n    c.restore();\n    if (s >= 5.0) {\n      // bottom half: cracks off, slides down the pipe to the new pedestal, live while moving\n      const y0 = PY + 34 + 16 * crack, y1 = SH[1];\n      const y = lerp(y0, y1, slide);\n      const arrived = s >= 6.2;\n      const lq = land(s, 6.2, 0.18);\n      c.save(); c.translate(PX, y); c.scale(1 + lq, 1 - lq);\n      planTable(c, 0, 0, TW, 2, { header: arrived, hk: eout(seg(s, 6.2, 6.45)), live: !arrived, seed: 2 });\n      c.restore();\n      burst(c, SH[0], SH[1], s, 6.2, { col: P.ink, n: 12, r: 100 });\n    }\n  }\n\n  // the write lands on the primary\n  if (s >= 1.5 && s < 2.2) {\n    const p = eout(seg(s, 1.5, 1.85));\n    const sc = lerp(2.6, 1, p) * (1 - eio(seg(s, 1.9, 2.2)));\n    c.save(); c.globalAlpha *= seg(s, 1.5, 1.62);\n    token(c, PX, PY - 10 + lerp(-60, 0, p), sc);\n    c.restore();\n  }\n  burst(c, PX, PY, s, 1.85, { col: P.ink, n: 10, r: 120 });\n\n  // labels\n  callout(c, PX - 80, PY - 80, 560, 250, 'PRIMARY', ['accepts writes', 'source of truth'], seg(s, 0.5, 1.3), { dot: false });\n  callout(c, RL[0], RL[1] + 100, RL[0], 735, 'REPLICA', ['read copy', 'async apply'], seg(s, 0.8, 1.6), { dot: false, align: 'center' });\n  callout(c, RR[0], RR[1] + 100, RR[0], 735, 'REPLICA', ['read copy', 'async apply'], seg(s, 0.9, 1.7), { dot: false, align: 'center' });\n  callout(c, SH[0] + 90, SH[1] + 10, 980, 775, 'SHARD B', ['rows 50k–99k', 'own node'], seg(s, 6.3, 6.95), { dot: false });\n  c.restore();\n\n  // type\n  kin(c, 'WRITE', 800, 140, s, 1.5, { size: 88, col: P.ink, out: 4.8 });\n  kin(c, 'SHARD', 800, 140, s, 5.0, { size: 88, col: P.ink });\n}",
+          "every-database": "const NAMES = ['RELATIONAL', 'KEY-VALUE', 'DOCUMENT', 'GRAPH', 'SEARCH', 'VECTOR'];\n\nfunction headline(c, s) {\n  const p = expo(seg(s, 0, 0.55));\n  const sh = lerp(0, 10, eout(seg(s, 0.15, 0.9)));\n  const sc = lerp(1.08, 1, p);\n  c.save();\n  c.translate(800, 290);\n  c.scale(sc, sc);\n  c.font = FD(124, 900);\n  c.textAlign = 'center';\n  c.textBaseline = 'alphabetic';\n  c.globalAlpha = clamp(p * 1.6);\n  // halftone shadow, printed as a second pass offset behind\n  c.fillStyle = HT(P.screen, 0.55, 6);\n  c.fillText('EVERY DATABASE', sh, sh);\n  // solid blue pass, ink-spread\n  c.fillStyle = P.ink;\n  c.strokeStyle = P.ink;\n  c.lineWidth = 1.5;\n  c.lineJoin = 'round';\n  c.fillText('EVERY DATABASE', 0, 0);\n  c.strokeText('EVERY DATABASE', 0, 0);\n  c.restore();\n  // printed rule under it\n  const rp = eout(seg(s, 0.5, 1.2));\n  c.save();\n  c.fillStyle = P.ink;\n  c.fillRect(800 - 420 * rp, 322, 840 * rp, 6);\n  c.restore();\n}\n\nfunction icon(c, i, x, y, s, live) {\n  if (i === 0) cylinder(c, x, y + 14, 0.82);\n  else if (i === 1) { isoBox(c, x - 4, y + 8, 56, 56, 34); isoBox(c, x - 4, y - 28, 44, 44, 30); }\n  else if (i === 2) {\n    docChip(c, x + 16, y - 66, { w: 66, h: 82, seed: 7, rot: 0.1 });\n    docChip(c, x - 12, y - 58, { w: 66, h: 82, seed: 3, rot: -0.08, label: '{ }' });\n  }\n  else if (i === 3) nodeGraph(c, x, y - 58, 0.62, s);\n  else if (i === 4) page(c, x, y - 52, ['A', 'F', 'M'], { sc: 0.82 });\n  else nodeGraph(c, x, y - 56, 0.72, s, { cloud: true, live: live ? 5 : undefined });\n}\n\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [3.5, 800, 450, 1], [4.4, 880, 470, 1.05]]);\n\n  headline(c, s);\n\n  const y0 = 650, gap = 210, x0 = 275;\n  for (let i = 0; i < 6; i++) {\n    const x = x0 + i * gap, t = 1.5 + i * 0.3;\n    const ps = pop(s, t, 0.35);\n    const live = i === 5 && s >= 3.5;\n    pedestal(c, x, y0, ps * 0.72, { r: 110, live });\n    // icon drops onto its pedestal and squashes\n    const dp = eout(seg(s, t + 0.08, t + 0.4));\n    if (dp > 0) {\n      const re = i === 5 ? pop(s, 3.5, 0.4) : 1;\n      const bump = i === 5 && s >= 3.5 ? 1 + 0.12 * Math.sin(Math.PI * seg(s, 3.5, 3.9)) : 1;\n      const sq = land(s, t + 0.4) + (i === 5 ? land(s, 3.9, 0.15) : 0);\n      const bob = Math.sin(s * 2.2 + i * 1.1) * 2.5;\n      const yy = y0 - (1 - dp) * 140 + bob;\n      c.save();\n      c.globalAlpha *= clamp(dp * 2);\n      c.translate(x, y0);\n      c.scale((1 + sq) * bump, (1 - sq) * bump);\n      c.translate(-x, -y0);\n      icon(c, i, x, yy - y0 + y0, s, live && re > 0);\n      c.restore();\n    }\n    // tiny printed label\n    const la = eout(seg(s, t + 0.3, t + 0.7));\n    if (la > 0) {\n      c.save();\n      c.globalAlpha *= la;\n      c.font = FM(18, 500);\n      c.textAlign = 'center';\n      c.textBaseline = 'alphabetic';\n      c.fillStyle = P.ink;\n      c.fillText(NAMES[i], x, y0 + 92 + (1 - la) * 8);\n      c.fillRect(x - 6, y0 + 102, 12, 3);\n      c.restore();\n    }\n  }\n\n  // ground pipe joining the pedestals\n  const pp = eio(seg(s, 1.4, 3.2));\n  pipe(c, x0 - 40, y0 + 140, lerp(x0 - 40, x0 + 5 * gap + 40, pp), y0 + 140, 1, { lw: 6, nodes: [] });\n  for (let i = 0; i < 6; i++) {\n    const t = 1.5 + i * 0.3;\n    const q = eout(seg(s, t + 0.2, t + 0.5));\n    if (q > 0) {\n      c.save();\n      c.fillStyle = P.ink;\n      c.fillRect(x0 + i * gap - 3, y0 + 112, 6, 28 * q);\n      c.fillStyle = P.bg;\n      c.fillRect(x0 + i * gap - 7, y0 + 133, 14, 14);\n      c.strokeStyle = P.ink; c.lineWidth = 2.5;\n      c.strokeRect(x0 + i * gap - 7, y0 + 133, 14, 14);\n      c.restore();\n    }\n  }\n\n  c.restore();\n}",
+          "the-inverted-index": "// Scene 05: The Inverted Index. Terms on the left, document rows on the right.\n// Dotted postings links fan out, \"cache\" goes live, and its three docs rise in rank order.\n\nconst IX_WORDS = ['cache', 'index', 'query', 'page', 'rank', 'disk'];\nconst IX_POST = [[1, 4, 3], [0, 2], [2, 5], [0, 3, 5], [1, 5], [4, 2]];\nconst IX_RANK = [1, 4, 3, 0, 2, 5]; // final slot order: cache's docs first, in rank order\nconst IX_WX = 420, IX_DX = 1120, IX_Y0 = 250, IX_GAP = 92;\n\nfunction ixWordCell(c, x, y, text, sc, live) {\n  if (sc <= 0) return;\n  const w = 230, h = 66;\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  c.fillStyle = HT(P.screen, 0.42); c.fillRect(-w / 2 + 9, -h / 2 + 9, w, h);\n  c.fillStyle = live ? P.live : P.bg;\n  c.fillRect(-w / 2 + (live ? 1.5 : 0), -h / 2 + (live ? 1 : 0), w, h);\n  c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(-w / 2, -h / 2, w, h);\n  c.fillStyle = P.ink; c.fillRect(-w / 2 - 4, -h / 2 - 4, 8, 8); c.fillRect(w / 2 - 4, h / 2 - 4, 8, 8);\n  c.font = FM(32, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.fillStyle = live ? P.bg : P.ink;\n  c.fillText(text, 0, 2);\n  c.restore();\n}\n\nfunction ixDocRow(c, x, y, j, a, live) {\n  if (a <= 0) return;\n  const w = 440, h = 70, x0 = x - w / 2, y0 = y - h / 2;\n  c.save();\n  c.globalAlpha *= a;\n  c.fillStyle = HT(P.screen, 0.42); c.fillRect(x0 + 9, y0 + 9, w, h);\n  c.fillStyle = live ? P.live : P.bg;\n  c.fillRect(x0 + (live ? 1.5 : 0), y0 + (live ? 1 : 0), w, h);\n  c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(x0, y0, w, h);\n  c.restore();\n  docChip(c, x0 + 40, y, { w: 38, h: 48, seed: j, a, live: false });\n  c.save();\n  c.globalAlpha *= a;\n  c.font = FD(26, 800); c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillStyle = live ? P.bg : P.ink;\n  c.fillText('DOC ' + (j + 1), x0 + 80, y - 10);\n  for (let k = 0; k < 2; k++) c.fillRect(x0 + 80, y + 10 + k * 11, 260 * (0.5 + 0.5 * hash(j + 7, k)), 4);\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const slotOf = j => IX_RANK.indexOf(j);\n  const isLiveDoc = j => IX_POST[0].includes(j);\n  const docLive = j => isLiveDoc(j) && s >= 4.5 + slotOf(j) * 0.12;\n  const docPos = j => {\n    const r = slotOf(j);\n    const m = eio(seg(s, 4.6 + r * 0.1, 5.4 + r * 0.1));\n    let y = lerp(IX_Y0 + j * IX_GAP, IX_Y0 + r * IX_GAP, m) + Math.sin(s * 1.5 + j) * 2;\n    let x = IX_DX + (1 - eout(seg(s, 0.15 + j * 0.08, 0.65 + j * 0.08))) * 120;\n    if (isLiveDoc(j)) x += Math.sin(Math.PI * m) * 46;\n    return [x, y];\n  };\n  const wordY = i => IX_Y0 + i * IX_GAP + Math.sin(s * 1.3 + i * 0.7) * 2;\n\n  c.save();\n  camera(c, s, [[0, 800, 470, 0.97], [3, 800, 465, 1.0], [6, 800, 440, 1.05]]);\n\n  // column headings with tiny body lines\n  const hA = eout(seg(s, 0.2, 0.6));\n  c.save();\n  c.globalAlpha *= hA;\n  c.fillStyle = P.ink; c.textAlign = 'center'; c.textBaseline = 'alphabetic';\n  c.font = FD(32, 800);\n  c.fillText('TERMS', IX_WX, 190);\n  c.fillText('DOCUMENTS', IX_DX, 190);\n  c.font = FM(13, 400);\n  c.fillText('one entry per word', IX_WX, 210);\n  c.fillText('postings, ranked', IX_DX, 210);\n  c.restore();\n\n  // dotted postings links\n  const dim = seg(s, 3, 3.4);\n  for (let pass = 0; pass < 2; pass++) {\n    IX_POST.forEach((docs, i) => {\n      const live = i === 0 && s >= 3;\n      if ((pass === 1) !== live) return;\n      docs.forEach((j, k) => {\n        const t0 = 1.5 + i * 0.12 + k * 0.06;\n        const p = eout(seg(s, t0, t0 + 0.5));\n        if (p <= 0) return;\n        const x0 = IX_WX + 118, y0 = wordY(i);\n        const [dx, dy] = docPos(j);\n        const x1 = dx - 228, y1 = dy;\n        const ex = lerp(x0, x1, p), ey = lerp(y0, y1, p);\n        c.save();\n        c.globalAlpha *= live ? 1 : lerp(1, 0.3, dim);\n        c.strokeStyle = live ? P.live : P.ink;\n        c.lineWidth = live ? 4 : 2.5; c.lineCap = 'round';\n        c.setLineDash([0.5, 8]);\n        c.beginPath();\n        c.moveTo(x0 + (live ? 1.5 : 0), y0 + (live ? 1 : 0));\n        c.lineTo(ex + (live ? 1.5 : 0), ey + (live ? 1 : 0));\n        c.stroke();\n        c.setLineDash([]);\n        if (p > 0.97) {\n          c.beginPath(); c.arc(x1 + (live ? 1.5 : 0), y1 + (live ? 1 : 0), live ? 6.5 : 4, 0, Math.PI * 2);\n          c.fillStyle = live ? P.live : P.ink; c.fill();\n        }\n        c.restore();\n      });\n    });\n  }\n\n  // terms\n  IX_WORDS.forEach((w, i) => {\n    const live = i === 0 && s >= 3;\n    const sc = pop(s, 0.1 + i * 0.08) * (live ? 1 + 0.06 * pop(s, 3, 0.3) * (1 - seg(s, 3.3, 3.6)) + 0.015 * Math.sin(s * 5) : 1);\n    ixWordCell(c, IX_WX, wordY(i), w, sc, live);\n  });\n  burst(c, IX_WX, wordY(0), s, 3, { col: P.ink, n: 10, r: 150 });\n\n  // documents: non-live first, rising ones on top\n  const order = [0, 1, 2, 3, 4, 5].sort((a, b) => (isLiveDoc(a) ? 1 : 0) - (isLiveDoc(b) ? 1 : 0));\n  order.forEach(j => {\n    const [x, y] = docPos(j);\n    ixDocRow(c, x, y, j, eout(seg(s, 0.15 + j * 0.08, 0.5 + j * 0.08)), docLive(j));\n  });\n\n  // rank flag-tags\n  IX_POST[0].forEach(j => {\n    const r = slotOf(j);\n    const [x, y] = docPos(j);\n    flagTag(c, x + 236, y + 34, '#' + (r + 1), pop(s, 5.4 + r * 0.12));\n  });\n\n  c.restore();\n\n  kin(c, 'SEARCH: CACHE', 800, 110, s, 3, { size: 64, hl: [1], hlCol: P.live, col: P.ink });\n}"
+        },
+        "at": 1791020508443,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.3401196000000002
+      }
+    }
+  ]
+}

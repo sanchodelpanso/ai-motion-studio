@@ -1,0 +1,292 @@
+{
+  "id": "cobalt-cel",
+  "name": "Cobalt Cel",
+  "at": 1791020491347,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1791020491347,
+      "notes": "Mix: Futuristic V1 × White/Blue Isometrics.\n\nFuturistic V1's illustration craft — chunky modular retro-futurist hardware, cel shading in two or three flat tones, a thin dark outline, worn chipped bevels, fine film grain and a magenta/cyan misregistration fringe on the silhouette — painted in White/Blue Isometrics' palette and system: white tops, cobalt sides, pale-blue shadows, objects on round cobalt-rimmed pedestals over a faint grid, joined by straight pipes with square nodes, annotated with bold headings and dotted leaders.\n\nThe one hot colour is Futuristic V1's yellow module: the bit, the cache hit, the data that matters. No other accent. Made for memory and storage: cells, chips, sticks and drives as chunky, slightly worn hardware.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "the-memory-pyramid",
+          "title": "The Memory Pyramid",
+          "perspective": "chart or data graphic",
+          "domain": "Every Type of Computer Memory Explained",
+          "brief": "A stepped isometric pyramid of five chunky tiers on one pedestal (registers, cache, RAM, SSD, disk), wide and slow at the bottom, tiny and fast at the top. Callouts give each speed, and a yellow data block climbs from the disk tier to the registers.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Five tiers stack up on a pedestal, bottom first."
+            ],
+            [
+              2,
+              "Callouts with speeds slide in on dotted leaders."
+            ],
+            [
+              3.5,
+              "A yellow data block appears on the disk tier."
+            ],
+            [
+              5,
+              "It climbs tier by tier to the registers at the top."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "MEMORY HIERARCHY"
+            ],
+            [
+              5,
+              "1 NS"
+            ]
+          ]
+        },
+        {
+          "id": "hit-or-miss",
+          "title": "Hit or Miss",
+          "perspective": "isometric diorama",
+          "domain": "Every Type of Cache Explained",
+          "brief": "A CPU module on a pedestal, a small cache box beside it, and a big RAM module at the far end of a long pipe. The first request travels all the way to RAM; the second finds the yellow block waiting in the cache and returns at once.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "CPU, cache and a distant RAM module on pedestals joined by pipes."
+            ],
+            [
+              1.5,
+              "A request travels past the empty cache all the way to RAM."
+            ],
+            [
+              3.5,
+              "A yellow block comes back and a copy stays in the cache."
+            ],
+            [
+              5,
+              "The next request stops at the cache."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "MISS"
+            ],
+            [
+              5,
+              "HIT"
+            ]
+          ]
+        },
+        {
+          "id": "charge-in-the-cell",
+          "title": "Charge in the Cell",
+          "perspective": "macro detail",
+          "domain": "How SSDs Actually Store Data",
+          "brief": "Macro on one chunky NAND cell column: cobalt layers stacked like a tower with a small gate in the middle. Yellow electron pellets are pushed into the gate and stay trapped, and a little printed panel label flips from 1 to 0.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Macro on a cell column of cobalt layers; its gate is empty."
+            ],
+            [
+              1.5,
+              "Yellow pellets push into the gate."
+            ],
+            [
+              3,
+              "They stay trapped; the gate glows faintly yellow."
+            ],
+            [
+              4.5,
+              "The panel label flips from 1 to 0."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "PROGRAM"
+            ],
+            [
+              4.5,
+              "STORED: 0"
+            ]
+          ]
+        },
+        {
+          "id": "rows-of-tiny-cells",
+          "title": "Rows of Tiny Cells",
+          "perspective": "low-angle hero close-up",
+          "domain": "How Computer Memory Actually Works",
+          "brief": "From low, a chunky RAM stick stands like a building on its pedestal, its chips as rounded modules. The camera tilts up its face as rows of tiny cells flicker white and cobalt, until one cell holds yellow and a callout gives its address.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Low under the RAM stick; its cobalt pins catch the light."
+            ],
+            [
+              1.5,
+              "The camera tilts up across the chips."
+            ],
+            [
+              3,
+              "Tiny cell grids flicker white and cobalt in rows."
+            ],
+            [
+              4.5,
+              "One cell holds yellow; a callout reads its address."
+            ]
+          ],
+          "type": [
+            [
+              4.5,
+              "0x7FFE"
+            ]
+          ]
+        },
+        {
+          "id": "where-the-file-really-lives",
+          "title": "Where the File Really Lives",
+          "perspective": "cutaway or cross-section",
+          "domain": "Every Type of File System Explained",
+          "brief": "A disk module splits open to show a grid of white and blue blocks with a small index box on top. Opening a file sends pointers from the index to four scattered blocks, which turn yellow one after another and slide together into one file card.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The disk module splits open to show its block grid and index box."
+            ],
+            [
+              1.5,
+              "A file name in the index lights up."
+            ],
+            [
+              3,
+              "Pointers drop to four scattered blocks, each turning yellow."
+            ],
+            [
+              5,
+              "The yellow blocks slide together into one file card."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "REPORT.PDF"
+            ],
+            [
+              5,
+              "4 BLOCKS"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "toon",
+        "medium": "Cel-painted digital illustration of chunky modular hardware in white and cobalt on a gridded white ground, with thin dark outlines, worn bevels, fine film grain and a chromatic fringe.",
+        "palette": {
+          "paper": "#F4F5F8",
+          "inks": [
+            {
+              "color": "#2F5BD6",
+              "role": "cobalt: side faces, pedestal rims, pipes and icons"
+            },
+            {
+              "color": "#1E3FA8",
+              "role": "deep blue: darkest faces, slots and vents"
+            },
+            {
+              "color": "#8FA8EC",
+              "role": "mid blue: lit side faces"
+            },
+            {
+              "color": "#DCE4F8",
+              "role": "pale blue: cast shadows, screen backgrounds, grid panels"
+            },
+            {
+              "color": "#F2B42E",
+              "role": "hot yellow: the one live module, the bit, the hit"
+            },
+            {
+              "color": "#232838",
+              "role": "dark navy-umber: thin outlines and printed glyphs"
+            },
+            {
+              "color": "#E14BE0",
+              "role": "magenta fringe offset on the outer silhouette"
+            },
+            {
+              "color": "#72DCDC",
+              "role": "cyan fringe and thin rim highlights"
+            }
+          ],
+          "limit": 8
+        },
+        "texture": "Fine even monochrome film grain over the whole image at 1 to 2 px, heavier in the flat fills; chipped bevel edges with small light flecks. The grid ground itself stays clean.",
+        "shading": "Two or three flat cel tones per surface from a soft upper-left key: white tops, mid-blue lit sides, cobalt shade sides. Hard white specular strips on glass and metal. No smooth gradients except a faint warm one inside the yellow.",
+        "shadows": "Long flat pale-blue cast shadows to the lower right with soft-to-hard edges; occlusion painted in darker blue, never black.",
+        "line": "Thin dark navy-umber outline of even weight on silhouettes and major panel seams; interior detail by tone change. A 1 to 2 px magenta and cyan fringe offset on the outer silhouette.",
+        "camera": {
+          "projection": "isometric",
+          "note": "Classic isometric three-quarter from slightly above, objects on pedestals with the whole system in frame. Other views keep a long-lens, low-distortion feel."
+        },
+        "composition": "Medium density on lots of white grid: chunky modules on round cobalt-rimmed pedestals, joined by straight blue pipes with square nodes, with callouts in the margins. Exactly one yellow element per frame.",
+        "type": "Two voices. Callouts: bold compact dark grotesque headings over tiny grey text lines, tied to objects by dotted leaders ending in a cobalt dot. On hardware: small condensed bold italic caps printed on panels in white or navy.",
+        "signatures": [
+          "Chunky retro-futurist modules cel-shaded with white tops and cobalt sides, under a thin dark outline",
+          "A magenta and cyan chromatic fringe on the outer silhouette, and fine film grain over everything",
+          "Worn, chipped bevels with light flecks on otherwise clean white-and-blue hardware",
+          "Exactly one hot yellow module per frame: the live bit or the hit",
+          "Round cobalt-rimmed pedestals on a faint grid, linked by blue pipes, with bold headings on dotted leaders"
+        ],
+        "avoid": [
+          "Smooth soft 3D shading or photoreal materials",
+          "Any accent besides yellow: no red, green or orange",
+          "Neon glow, bloom or dark backgrounds",
+          "Clean, wear-free vector icons",
+          "Thick wobbly cartoon outlines",
+          "Black shadows",
+          "Sage or brown housings"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "the yellow module"
+          },
+          {
+            "label": "inactive",
+            "treatment": "white and pale blue, slightly faded"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a bold callout on a dotted leader ending in a cobalt dot"
+          },
+          {
+            "label": "error",
+            "treatment": "the module's top darkens to deep blue with a small yellow '!' panel label"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "// ───────────────────────── COBALT CEL: style ─────────────────────────\nconst P = {\n  bg: '#F4F5F8',        // gridded white ground\n  bg2: '#FFFFFF',       // raised surface: white tops\n  ink: '#232838',       // outlines and printed type\n  ind: '#FFFFFF',       // type on cobalt / navy fills\n  muted: '#8FA8EC',     // secondary things\n  dim: '#DCE4F8',       // inactive things\n  shadow: '#DCE4F8',    // pale-blue cast shadow (darker than bg)\n  deep: '#1E3FA8',      // plates, the frame behind transitions\n  accent: '#F2B42E',    // the one hot module\n  warn: '#1E3FA8',      // cost / wrong: deep blue (no other accent in this look)\n  // colour language\n  side: '#2F5BD6',      // cobalt: side faces, pedestal rims, pipes, icons\n  slot: '#1E3FA8',      // deep blue: darkest faces, slots, vents\n  lit: '#8FA8EC',       // mid blue: lit side faces\n  pale: '#DCE4F8',      // pale blue: cast shadows, screens, grid panels\n  cast: '#DCE4F8',      // cast shadow alias\n  hot: '#F2B42E',       // hot yellow: the live bit, the hit\n  hotLt: '#F8CE6E',     // yellow top (tint)\n  hotDk: '#DA9A1F',     // yellow shade side (warm tone of the same yellow)\n  line: '#232838',      // navy-umber outline and glyphs\n  fringeM: '#E14BE0',   // magenta misregistration fringe\n  fringeC: '#72DCDC',   // cyan fringe and rim highlights\n  top: '#FFFFFF',       // white tops\n  grey: '#8A90A2'       // tiny grey callout text (tint of navy)\n};\n\nconst LOOK = {\n  shadow: [12, 8],\n  r: 10,\n  line: { col: '#232838', lw: 2.5 },\n  font: '\"Archivo Variable\", \"DM Sans Variable\", sans-serif',\n  weight: 800,\n  mono: '\"JetBrains Mono\", \"DM Mono\", monospace'\n};\n\nfunction background(c, s) {\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n  c.save();\n  const g = 64, t = 0.57735, off = (s * 5) % g;\n  c.strokeStyle = P.pale; c.globalAlpha = 0.75; c.lineWidth = 1;\n  c.beginPath();\n  for (let b = -W * t - g; b < H + g; b += g) { c.moveTo(0, b + off); c.lineTo(W, b + off + W * t); }\n  for (let b = -g; b < H + W * t + g; b += g) { c.moveTo(0, b + off); c.lineTo(W, b + off - W * t); }\n  c.stroke();\n  // registration ticks in the safe corners\n  c.globalAlpha = 0.9; c.strokeStyle = P.lit; c.lineWidth = 2;\n  c.beginPath();\n  [[80, 45], [1520, 45], [80, 855], [1520, 855]].forEach(([x, y]) => {\n    c.moveTo(x - 10, y); c.lineTo(x + 10, y); c.moveTo(x, y - 10); c.lineTo(x, y + 10);\n  });\n  c.stroke();\n  c.restore();\n}\n\nfunction overlay(c, s) {\n  grain(c, s, { amount: 0.09, col: P.line, size: 1.5, density: 0.32, boil: 12 });\n}\n\n// ───────────────────────── helpers ─────────────────────────\nconst ISO_C = 0.866, ISO_S = 0.5;\n// iso(X, Y, Z): [x, y] screen offset of an isometric point (X right-down, Y left-down, Z up)\nfunction iso(X, Y, Z = 0) { return [(X - Y) * ISO_C, (X + Y) * ISO_S - Z]; }\n\nfunction _poly(c, pts, dx = 0, dy = 0) {\n  c.beginPath(); c.moveTo(pts[0][0] + dx, pts[0][1] + dy);\n  for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0] + dx, pts[i][1] + dy);\n  c.closePath();\n}\n\n// printed(c, text, x, y, size = 22, col = P.top, {align, rot}): condensed bold italic caps printed on hardware\nfunction printed(c, text, x, y, size = 22, col = P.top, o = {}) {\n  c.save();\n  c.translate(x, y); if (o.rot) c.rotate(o.rot);\n  c.transform(1, 0, -0.2, 1, 0, 0);\n  c.font = `700 ${size}px \"Roboto Condensed\", \"Archivo Variable\", sans-serif`;\n  c.textAlign = o.align || 'center'; c.textBaseline = 'middle';\n  c.fillStyle = col; c.fillText(String(text).toUpperCase(), 0, 0);\n  c.restore();\n}\n\n// isoBlock(c, x, y, w, d, h, {sc, sq, a, hot, top, left, right, label, labelCol, fs, vents, seed, shadow, lw}): chunky cel-shaded iso module, (x, y) = centre of its footprint\nfunction isoBlock(c, x, y, w, d, h, o = {}) {\n  const sc = o.sc ?? 1; if (sc <= 0) return;\n  const sq = o.sq || 0, hot = !!o.hot, seed = o.seed ?? 7;\n  const top = hot ? P.hotLt : (o.top || P.top), lf = hot ? P.hot : (o.left || P.lit), rt = hot ? P.hotDk : (o.right || P.side);\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n  c.translate(x, y); c.scale(sc * (1 + sq * 0.5), sc * (1 - sq));\n  const a = iso(-w / 2, -d / 2, h), b = iso(w / 2, -d / 2, h), f = iso(w / 2, d / 2, h), l = iso(-w / 2, d / 2, h);\n  const ba = iso(-w / 2, -d / 2, 0), bb = iso(w / 2, -d / 2, 0), bf = iso(w / 2, d / 2, 0), bl = iso(-w / 2, d / 2, 0);\n  const sil = [a, b, bb, bf, bl, l];\n  if (o.shadow !== false) {\n    const k = h * 0.9 + 14, sh = p => [p[0] + k, p[1] + k * 0.5];\n    c.fillStyle = P.cast; _poly(c, [ba, bb, sh(bb), sh(bf), sh(bl), bl]); c.fill();\n  }\n  // chromatic fringe\n  c.lineWidth = 2; c.lineJoin = 'round';\n  c.strokeStyle = P.fringeM; _poly(c, sil, -2.5, -1); c.stroke();\n  c.strokeStyle = P.fringeC; _poly(c, sil, 2.5, 1); c.stroke();\n  // cel faces\n  c.fillStyle = lf; _poly(c, [l, f, bf, bl]); c.fill();\n  c.fillStyle = rt; _poly(c, [f, b, bb, bf]); c.fill();\n  c.fillStyle = top; _poly(c, [a, b, f, l]); c.fill();\n  if (hot) { // faint warm inner tone\n    c.fillStyle = P.hot; c.globalAlpha *= 0.35;\n    _poly(c, [iso(0, 0, h), b, f, iso(0, d / 2, h)]); c.fill();\n    c.globalAlpha /= 0.35;\n  }\n  // occlusion strip at foot\n  if (h > 30) {\n    c.fillStyle = hot ? P.hotDk : P.slot; c.globalAlpha *= 0.55;\n    _poly(c, [iso(w / 2, d / 2, 6), iso(w / 2, -d / 2, 6), bb, bf]); c.fill();\n    c.globalAlpha /= 0.55;\n  }\n  // vents on the shade side\n  if (o.vents) {\n    c.save();\n    const vc = iso(w / 2, 0, h / 2); c.translate(vc[0], vc[1]); c.transform(ISO_C, -ISO_S, 0, 1, 0, 0);\n    const n = o.vents, gap = Math.min(14, h * 0.6 / n);\n    c.fillStyle = P.slot;\n    for (let i = 0; i < n; i++) { rr(c, -d * 0.3, -((n - 1) * gap) / 2 + i * gap - 2.5, d * 0.6, 5, 2.5); c.fill(); }\n    c.restore();\n  }\n  // printed label on the lit face\n  if (o.label != null) {\n    c.save();\n    const lc = iso(0, d / 2, h / 2); c.translate(lc[0], lc[1]); c.transform(ISO_C, ISO_S, 0, 1, 0, 0);\n    printed(c, o.label, 0, 0, o.fs || Math.min(h * 0.45, 30), o.labelCol || (hot ? P.line : P.top));\n    c.restore();\n  }\n  // worn bevel: cyan rim + chipped flecks\n  c.strokeStyle = P.fringeC; c.lineWidth = 1.5;\n  c.beginPath(); c.moveTo(l[0] + 3, l[1] + 3); c.lineTo(f[0], f[1] + 3); c.lineTo(b[0] - 3, b[1] + 3); c.stroke();\n  c.fillStyle = P.top;\n  for (let i = 0; i < 6; i++) {\n    const t = hash(seed, i), e = hash(seed + 3, i) > 0.5;\n    const p0 = e ? l : f, p1 = e ? f : b;\n    const px = lerp(p0[0], p1[0], 0.08 + t * 0.84), py = lerp(p0[1], p1[1], 0.08 + t * 0.84) + 2 + hash(i, seed) * 4;\n    const r = 1.5 + hash(seed, i + 9) * 2.5;\n    c.beginPath(); c.moveTo(px - r, py); c.lineTo(px + r, py + r * 0.3); c.lineTo(px, py + r); c.closePath(); c.fill();\n  }\n  // outline and seams\n  c.strokeStyle = P.line; c.lineWidth = o.lw || 2.5;\n  _poly(c, sil); c.stroke();\n  c.lineWidth = 1.5; c.beginPath();\n  c.moveTo(l[0], l[1]); c.lineTo(f[0], f[1]); c.lineTo(b[0], b[1]); c.moveTo(f[0], f[1]); c.lineTo(bf[0], bf[1]);\n  c.stroke();\n  c.restore();\n}\n\n// dataBit(c, x, y, sc = 1, {label, sq, a, shadow}): the hot yellow data block (a small iso cube)\nfunction dataBit(c, x, y, sc = 1, o = {}) {\n  isoBlock(c, x, y, 44, 44, 36, { ...o, sc, hot: true, fs: 20, seed: 31 });\n}\n\n// pedestal(c, x, y, rx, {sc, h, a}): round cobalt-rimmed pedestal, (x, y) = centre of its white top\nfunction pedestal(c, x, y, rx, o = {}) {\n  const sc = o.sc ?? 1; if (sc <= 0) return;\n  const ry = rx * 0.5, hh = o.h ?? 28;\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n  c.translate(x, y); c.scale(sc, sc);\n  const sil = (dx = 0, dy = 0) => {\n    c.beginPath(); c.ellipse(dx, dy, rx, ry, 0, Math.PI, 2 * Math.PI);\n    c.lineTo(rx + dx, hh + dy); c.ellipse(dx, hh + dy, rx, ry, 0, 0, Math.PI); c.closePath();\n  };\n  c.fillStyle = P.cast; c.beginPath(); c.ellipse(hh * 0.9 + 22, hh + 12, rx * 1.02, ry * 1.02, 0, 0, 2 * Math.PI); c.fill();\n  c.lineWidth = 2;\n  c.strokeStyle = P.fringeM; sil(-2.5, -1); c.stroke();\n  c.strokeStyle = P.fringeC; sil(2.5, 1); c.stroke();\n  c.fillStyle = P.side; sil(); c.fill();\n  c.save(); sil(); c.clip();\n  c.fillStyle = P.lit; c.fillRect(-rx, -ry, rx * 0.55, hh + ry * 2);\n  c.strokeStyle = P.slot; c.lineWidth = 9; c.beginPath(); c.ellipse(0, hh, rx, ry, 0, 0, Math.PI); c.stroke();\n  c.restore();\n  // top\n  c.fillStyle = P.top; c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, 2 * Math.PI); c.fill();\n  c.strokeStyle = P.pale; c.lineWidth = 4; c.beginPath(); c.ellipse(0, 0, rx * 0.8, ry * 0.8, 0, 0, 2 * Math.PI); c.stroke();\n  // cyan rim highlight + chipped flecks\n  c.strokeStyle = P.fringeC; c.lineWidth = 1.5;\n  c.beginPath(); c.ellipse(0, 4, rx - 3, ry, 0, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();\n  c.fillStyle = P.top;\n  for (let i = 0; i < 7; i++) {\n    const t = 0.1 + hash(rx | 0, i) * 0.8, ang = t * Math.PI;\n    const px = Math.cos(ang) * rx * 0.97, py = Math.sin(ang) * ry + 4 + hash(i, 5) * 5, r = 1.5 + hash(i, 2) * 2;\n    c.fillRect(px - r, py - r * 0.5, r * 2, r);\n  }\n  c.strokeStyle = P.line; c.lineWidth = 2.5; sil(); c.stroke();\n  c.lineWidth = 2; c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, 2 * Math.PI); c.stroke();\n  c.restore();\n}\n\n// pipe(c, x0, y0, x1, y1, p = 1, {lw, a}): straight cobalt pipe drawing on from x0,y0, with square nodes at its ends\nfunction pipe(c, x0, y0, x1, y1, p = 1, o = {}) {\n  if (p <= 0) return;\n  const lw = o.lw ?? 12, x = lerp(x0, x1, clamp(p)), y = lerp(y0, y1, clamp(p));\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n  c.lineCap = 'butt';\n  c.strokeStyle = P.line; c.lineWidth = lw + 5; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x, y); c.stroke();\n  c.strokeStyle = P.side; c.lineWidth = lw; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x, y); c.stroke();\n  c.strokeStyle = P.lit; c.lineWidth = lw * 0.3; c.beginPath(); c.moveTo(x0, y0 - lw * 0.22); c.lineTo(x, y - lw * 0.22); c.stroke();\n  const node = (nx, ny) => {\n    const n = lw * 1.8;\n    c.fillStyle = P.top; c.fillRect(nx - n / 2, ny - n / 2, n, n);\n    c.strokeStyle = P.line; c.lineWidth = 2.5; c.strokeRect(nx - n / 2, ny - n / 2, n, n);\n    c.fillStyle = P.side; c.fillRect(nx - n / 4, ny - n / 4, n / 2, n / 2);\n  };\n  node(x0, y0); if (p >= 1) node(x1, y1);\n  c.restore();\n}\n\n// callout(c, ax, ay, tx, ty, head, sub, p, {size, align}): bold heading + grey lines, dotted leader to a cobalt dot at the object (ax, ay); p 0→1 draws it on\nfunction callout(c, ax, ay, tx, ty, head, sub = '', p = 1, o = {}) {\n  if (p <= 0) return;\n  const align = o.align || (tx < ax ? 'right' : 'left'), dir = align === 'right' ? -1 : 1;\n  const q = eout(clamp(p * 2)), a = eout(clamp(p * 2 - 1)), size = o.size || 40;\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n  c.strokeStyle = P.line; c.lineWidth = 2.5; c.lineCap = 'round'; c.setLineDash([1, 7]);\n  c.beginPath(); c.moveTo(ax, ay); c.lineTo(lerp(ax, tx, q), lerp(ay, ty, q)); c.stroke();\n  c.setLineDash([]);\n  c.fillStyle = P.side; c.beginPath(); c.arc(ax, ay, 7 * clamp(q * 3), 0, 2 * Math.PI); c.fill();\n  c.strokeStyle = P.line; c.lineWidth = 2; c.stroke();\n  if (a > 0) {\n    c.globalAlpha *= a;\n    const hx = tx + dir * (12 + (1 - a) * 18);\n    c.textAlign = align; c.textBaseline = 'alphabetic';\n    c.font = FD(size, 800); c.fillStyle = P.line; c.fillText(head, hx, ty - 8);\n    if (sub) { c.font = FM(18, 500); c.fillStyle = P.grey; c.fillText(sub, hx, ty + 20); }\n    c.fillStyle = P.pale;\n    const bw = size * 3.2, bx = align === 'right' ? hx - bw : hx;\n    c.fillRect(bx, ty + (sub ? 32 : 4), bw, 5);\n    c.fillRect(align === 'right' ? hx - bw * 0.65 : hx, ty + (sub ? 43 : 15), bw * 0.65, 5);\n  }\n  c.restore();\n}\n\n// cellGrid(c, x, y, cols, rows, size, s, {seed, rate, hot: [col, row], gap, a}): a flat panel of tiny cells flickering white/cobalt; returns the hot cell's centre\nfunction cellGrid(c, x, y, cols, rows, size, s, o = {}) {\n  const gap = o.gap ?? size * 0.25, seed = o.seed ?? 3, rate = o.rate ?? 6;\n  const tw = cols * size + (cols - 1) * gap, th = rows * size + (rows - 1) * gap;\n  const x0 = x - tw / 2, y0 = y - th / 2;\n  let hc = null;\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n  c.fillStyle = P.pale; rr(c, x0 - gap * 1.5, y0 - gap * 1.5, tw + gap * 3, th + gap * 3, 6); c.fill();\n  c.strokeStyle = P.line; c.lineWidth = 2; c.stroke();\n  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {\n    const cx = x0 + i * (size + gap), cy = y0 + j * (size + gap);\n    const isHot = o.hot && o.hot[0] === i && o.hot[1] === j;\n    if (isHot) { hc = [cx + size / 2, cy + size / 2]; continue; }\n    const k = Math.floor(s * rate + hash(i + seed, j) * 7);\n    const on = hash(i * 31 + j + seed, k) > 0.5;\n    c.fillStyle = on ? P.top : P.side; c.fillRect(cx, cy, size, size);\n    c.fillStyle = on ? P.lit : P.slot; c.fillRect(cx, cy + size * 0.7, size, size * 0.3);\n  }\n  if (hc) {\n    const r = size * 0.5;\n    c.lineWidth = 1.5;\n    c.strokeStyle = P.fringeM; c.strokeRect(hc[0] - r - 2, hc[1] - r - 1, size, size);\n    c.strokeStyle = P.fringeC; c.strokeRect(hc[0] - r + 2, hc[1] - r + 1, size, size);\n    c.fillStyle = P.hot; c.fillRect(hc[0] - r, hc[1] - r, size, size);\n    c.fillStyle = P.hotDk; c.fillRect(hc[0] - r, hc[1] + r * 0.4, size, size * 0.3);\n    c.strokeStyle = P.line; c.lineWidth = 2; c.strokeRect(hc[0] - r, hc[1] - r, size, size);\n  }\n  c.restore();\n  return hc;\n}\n\n// ramStick(c, x, y, sc = 1, {chips = 4, label, a}): an upright RAM stick seen face-on like a building, centred at x, y; returns chip rects [{x, y, w, h}] in screen space\nfunction ramStick(c, x, y, sc = 1, o = {}) {\n  const out = []; if (sc <= 0) return out;\n  const w = 300, h = 760, dp = 28, n = o.chips ?? 4;\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n  c.translate(x, y); c.scale(sc, sc);\n  const L = -w / 2, T = -h / 2;\n  // cast shadow and side thickness\n  c.fillStyle = P.cast; _poly(c, [[L + w, T + h], [L + w + 160, T + h + 70], [L + 160, T + h + 70], [L, T + h]]); c.fill();\n  const silPts = [[L, T], [L + dp, T - dp * 0.55], [L + w + dp, T - dp * 0.55], [L + w + dp, T + h - dp * 0.55], [L + w, T + h], [L, T + h]];\n  c.lineWidth = 2;\n  c.strokeStyle = P.fringeM; _poly(c, silPts, -2.5, -1); c.stroke();\n  c.strokeStyle = P.fringeC; _poly(c, silPts, 2.5, 1); c.stroke();\n  c.fillStyle = P.top; _poly(c, [[L, T], [L + dp, T - dp * 0.55], [L + w + dp, T - dp * 0.55], [L + w, T]]); c.fill();\n  c.fillStyle = P.side; _poly(c, [[L + w, T], [L + w + dp, T - dp * 0.55], [L + w + dp, T + h - dp * 0.55], [L + w, T + h]]); c.fill();\n  // board face\n  c.fillStyle = P.lit; c.fillRect(L, T, w, h);\n  c.fillStyle = P.side; c.fillRect(L, T + h * 0.5, w * 0.12, h * 0.5);\n  // contacts at foot\n  c.fillStyle = P.slot; c.fillRect(L, T + h - 46, w, 46);\n  c.fillStyle = P.lit;\n  for (let i = 0; i < 12; i++) c.fillRect(L + 10 + i * ((w - 20) / 12), T + h - 40, (w - 20) / 12 - 6, 34);\n  c.fillStyle = P.bg; c.fillRect(L + w * 0.4, T + h - 46, 16, 46);\n  // chips\n  const ch = (h - 140) / n - 20, cw = w * 0.72;\n  for (let i = 0; i < n; i++) {\n    const cx = L + w * 0.56 - cw / 2, cy = T + 30 + i * (ch + 20);\n    c.fillStyle = P.slot; c.fillRect(cx + 8, cy + 8, cw, ch);\n    c.fillStyle = P.top; c.fillRect(cx, cy, cw, ch);\n    c.fillStyle = P.pale; c.fillRect(cx, cy + ch * 0.62, cw, ch * 0.38);\n    c.fillStyle = P.side; c.fillRect(cx, cy + ch * 0.86, cw, ch * 0.14);\n    c.strokeStyle = P.line; c.lineWidth = 2; c.strokeRect(cx, cy, cw, ch);\n    printed(c, o.label || 'DDR5', cx + 14, cy + 22, 20, P.line, { align: 'left' });\n    c.fillStyle = P.top;\n    for (let k = 0; k < 3; k++) c.fillRect(cx + hash(i, k) * cw, cy - 1, 3 + hash(k, i) * 4, 2);\n    out.push({ x: x + (cx + cw / 2) * sc, y: y + (cy + ch * 0.4) * sc, w: cw * sc, h: ch * sc });\n  }\n  // cyan rim + outline\n  c.strokeStyle = P.fringeC; c.lineWidth = 1.5; c.beginPath(); c.moveTo(L + 3, T + 3); c.lineTo(L + w - 3, T + 3); c.stroke();\n  c.strokeStyle = P.line; c.lineWidth = 2.5; _poly(c, silPts); c.stroke();\n  c.beginPath(); c.moveTo(L, T); c.lineTo(L + w, T); c.lineTo(L + w, T + h); c.stroke();\n  c.restore();\n  return out;\n}\n\n// nandTower(c, x, y, sc = 1, {layers = 9, gate = 4, w = 200, lh = 34, a}): a stacked NAND cell column with a narrow gate layer; returns the gate's front-face centre [x, y]\nfunction nandTower(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return [x, y];\n  const n = o.layers ?? 9, gi = o.gate ?? 4, w = o.w ?? 200, lh = o.lh ?? 34;\n  let g = [x, y];\n  for (let i = 0; i < n; i++) {\n    const yy = y - i * lh * sc;\n    if (i === gi) {\n      isoBlock(c, x, yy, w * 0.72, w * 0.72, lh, { sc, a: o.a, shadow: false, top: P.pale, left: P.side, right: P.slot, label: 'GATE', fs: 18, seed: 50 + i });\n      const f = iso(0, w * 0.36, lh / 2); g = [x + f[0] * sc, yy + f[1] * sc];\n    } else {\n      const dark = i % 2 === 1;\n      isoBlock(c, x, yy, w, w, lh, { sc, a: o.a, shadow: i === 0, top: P.top, left: dark ? P.side : P.lit, right: dark ? P.slot : P.side, seed: 20 + i, vents: i === 0 ? 2 : 0 });\n    }\n  }\n  return g;\n}",
+        "scenes": {
+          "the-memory-pyramid": "function draw(c, s, d) {\n  const X = 800, Y0 = 660, TH = 56;\n  const tiers = [\n    { w: 300, lab: 'DISK' },\n    { w: 245, lab: 'SSD' },\n    { w: 190, lab: 'RAM' },\n    { w: 135, lab: 'CACHE' },\n    { w: 80, lab: 'REG', fs: 18 }\n  ];\n  const baseY = i => Y0 - i * TH;\n  const restY = i => i === 4 ? baseY(4) - TH : baseY(i) - TH + (tiers[i].w / 2 - 16);\n\n  c.save();\n  camera(c, s, [[0, 800, 480, 0.96], [4.6, 800, 480, 1], [6.6, 800, 450, 1.05]]);\n\n  // pedestal\n  pedestal(c, X, Y0, 310, { sc: pop(s, 0, 0.45), h: 30 });\n\n  // tiers stack up, bottom first\n  for (let i = 0; i < 5; i++) {\n    const t0 = 0.15 + i * 0.3;\n    if (s < t0) continue;\n    const p = eout(seg(s, t0, t0 + 0.32));\n    const y = baseY(i) - (1 - p) * 420;\n    isoBlock(c, X, y, tiers[i].w, tiers[i].w, TH, {\n      label: tiers[i].lab, fs: tiers[i].fs || 24, vents: i < 3 ? 2 : 0,\n      seed: 11 + i * 4, sq: land(s, t0 + 0.32, 0.14), a: seg(s, t0, t0 + 0.08),\n      shadow: i === 0\n    });\n  }\n\n  // callouts on dotted leaders\n  const cl = [\n    { i: 0, side: -1, head: '10 MS', sub: 'HARD DISK', tx: 410, ty: 735 },\n    { i: 1, side: 1, head: '100 µS', sub: 'SSD / FLASH', tx: 1170, ty: 660 },\n    { i: 2, side: -1, head: '100 NS', sub: 'MAIN MEMORY', tx: 410, ty: 585 },\n    { i: 3, side: 1, head: '4 NS', sub: 'CPU CACHE', tx: 1170, ty: 510 },\n    { i: 4, side: -1, head: 'REGISTERS', sub: 'INSIDE THE CPU', tx: 410, ty: 425 }\n  ];\n  cl.forEach((k, j) => {\n    const w = tiers[k.i].w, by = baseY(k.i);\n    const a = k.side < 0 ? iso(0, w / 2, TH / 2) : iso(w / 2, 0, TH / 2);\n    const p = seg(s, 2 + j * 0.1, 2.75 + j * 0.1);\n    callout(c, X + a[0], by + a[1], k.tx, k.ty, k.head, k.sub, p, { size: 36, align: k.side < 0 ? 'right' : 'left' });\n  });\n\n  // the data block: appears on disk, climbs to registers\n  if (s >= 3.5) {\n    let x = X, y = restY(0), sq = land(s, 3.85, 0.18);\n    const k = seg(s, 5, 6.6) * 4;\n    if (k > 0) {\n      const i = Math.min(3, Math.floor(k)), p = k >= 4 ? 1 : k - i;\n      const q = qpt(X, restY(i), X, restY(i + 1), 46, eio(p));\n      x = q[0]; y = q[1];\n      sq = 0;\n      for (let h = 0; h < 4; h++) sq += land(s, 5 + 0.4 * (h + 1), 0.16);\n    }\n    if (s >= 6.6) y += Math.sin((s - 6.6) * 5) * 2.5;\n    else if (s < 5) y += Math.sin((s - 3.5) * 4) * 2;\n    const sc = lerp(0.7, 0.85, seg(s, 6.2, 6.6));\n    dataBit(c, x, y - 4 * pop(s, 3.5) + 4, sc * pop(s, 3.5, 0.4), { sq });\n    burst(c, X, restY(0) - 20, s, 3.55, { col: P.side, n: 10, r: 70 });\n    burst(c, X, restY(4) - 24, s, 6.6, { col: P.side, n: 12, r: 80 });\n  }\n  c.restore();\n\n  // type\n  kin(c, 'MEMORY HIERARCHY', 800, 120, s, 0.5, { size: 72, col: P.line, stagger: 0.09 });\n  if (s >= 5) {\n    pill(c, 'FASTEST', 1250, 270, pop(s, 6.6), { fill: P.side, txt: P.top, size: 24 });\n    kin(c, '1 NS', 1250, 350, s, 5, { size: 96, col: P.line, hl: [0], hlCol: P.hot });\n  }\n}",
+          "hit-or-miss": "// Scene 02: Hit or Miss\nconst HM = {\n  cpu: [420, 690], cache: [800, 470], ram: [1180, 252],\n  ph: 46 // pipe height above pedestal tops\n};\nfunction hmPt(p) {\n  return [lerp(HM.cpu[0], HM.ram[0], p), lerp(HM.cpu[1], HM.ram[1], p) - HM.ph];\n}\nfunction hmPacket(c, x, y, sc, s) {\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  c.lineWidth = 2;\n  c.strokeStyle = P.fringeM; c.beginPath(); c.arc(-2, -1, 16, 0, 2 * Math.PI); c.stroke();\n  c.strokeStyle = P.fringeC; c.beginPath(); c.arc(2, 1, 16, 0, 2 * Math.PI); c.stroke();\n  c.fillStyle = P.side; c.beginPath(); c.arc(0, 0, 16, 0, 2 * Math.PI); c.fill();\n  c.fillStyle = P.lit; c.beginPath(); c.arc(-4, -4, 7, 0, 2 * Math.PI); c.fill();\n  c.strokeStyle = P.line; c.lineWidth = 2.5; c.beginPath(); c.arc(0, 0, 16, 0, 2 * Math.PI); c.stroke();\n  printed(c, '?', 2, 1, 18, P.top);\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  c.save();\n  const sh = shake(s, 5.5, 8, 0.3);\n  camera(c, s, [[0, 800, 460, 0.95], [1.4, 800, 450, 1], [4.6, 800, 450, 1], [5.5, 800, 440, 1.12], [7, 800, 440, 1.15]]);\n  c.translate(sh, 0);\n\n  const [cx, cy] = HM.cpu, [kx, ky] = HM.cache, [rx, ry] = HM.ram;\n  const bob = Math.sin(s * 2.2) * 3;\n\n  // pedestals, back to front for depth\n  pedestal(c, rx, ry, 110, { sc: pop(s, 0.2) });\n  // RAM module: tall, vented, distant\n  const rIn = eout(seg(s, 0.35, 0.75));\n  if (rIn > 0) isoBlock(c, rx, ry - (1 - rIn) * 200, 70, 150, 120, { a: rIn, label: 'RAM', fs: 26, vents: 4, seed: 12, sq: land(s, 0.75), shadow: false });\n  // miss: RAM ping\n  burst(c, rx, ry - 70, s, 2.9, { col: P.side, n: 10, r: 90 });\n\n  // pipe cache → RAM\n  const a1 = hmPt(0.5), a2 = hmPt(1);\n  pipe(c, a1[0] + 40, a1[1] - 23, a2[0] - 40, a2[1] + 23, eout(seg(s, 0.5, 1.1)));\n\n  pedestal(c, kx, ky, 120, { sc: pop(s, 0.1) });\n  // cache module\n  const kIn = eout(seg(s, 0.25, 0.65));\n  const kPulse = s > 5.5 ? 1 + Math.sin((s - 5.5) * 5) * 0.015 : 1;\n  if (kIn > 0) isoBlock(c, kx, ky - (1 - kIn) * 200, 150, 150, 44, { a: kIn, sc: kPulse, label: 'L1 CACHE', fs: 18, seed: 4, sq: land(s, 0.65) + land(s, 5.5, 0.12), shadow: false });\n\n  // pipe CPU → cache\n  const a0 = hmPt(0);\n  pipe(c, a0[0] + 40, a0[1] - 23, a1[0] - 40, a1[1] + 23, eout(seg(s, 0.4, 0.9)));\n\n  // empty slot on cache top (before the copy lands)\n  const slotTop = [kx, ky - 44];\n  if (s < 4.2 && kIn > 0) {\n    c.save();\n    c.globalAlpha *= kIn * (0.7 + 0.3 * Math.sin(s * 4));\n    c.strokeStyle = P.side; c.lineWidth = 2.5; c.setLineDash([6, 6]);\n    const q = [iso(-22, -22), iso(22, -22), iso(22, 22), iso(-22, 22)];\n    c.beginPath(); q.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](slotTop[0] + p[0], slotTop[1] + p[1])); c.closePath(); c.stroke();\n    c.restore();\n  }\n\n  // the yellow bit: appears at RAM, travels back, stays in cache\n  if (s >= 3.1) {\n    let bx, by, bsc = pop(s, 3.1), bsq = 0;\n    if (s < 3.5) { const p = hmPt(1); bx = p[0]; by = p[1] + 18 + bob; }\n    else if (s < 4.2) {\n      const t = eio(seg(s, 3.5, 4.2));\n      const p = hmPt(lerp(1, 0.5, t));\n      const hop = Math.sin(t * Math.PI) * 30;\n      bx = p[0]; by = lerp(p[1] + 18, slotTop[1], seg(t, 0.8, 1)) - hop;\n      streaks(c, bx + 40, by - 20, -1, 0.5 * Math.sin(t * Math.PI), { len: 120, col: P.lit });\n    } else { bx = slotTop[0]; by = slotTop[1]; bsq = land(s, 4.2) + land(s, 5.5, 0.15); }\n    dataBit(c, bx, by, bsc, { sq: bsq, label: 'B', shadow: false });\n  }\n  burst(c, slotTop[0], slotTop[1] - 20, s, 4.2, { col: P.side, n: 8, r: 60 });\n\n  // pale copy that carries on to the CPU (after the miss, and again after the hit)\n  const copyRun = (t0, t1) => {\n    if (s < t0 || s > t1 + 0.35) return;\n    const t = eio(seg(s, t0, t1));\n    const p = hmPt(lerp(0.5, 0, t));\n    const a = 1 - seg(s, t1, t1 + 0.35);\n    isoBlock(c, p[0], p[1] + 14 - Math.sin(t * Math.PI) * 24, 34, 34, 28, { a, top: P.top, left: P.lit, right: P.side, shadow: false, seed: 40 });\n  };\n  copyRun(4.25, 4.9);\n  copyRun(5.65, 6.3);\n\n  pedestal(c, cx, cy, 130, { sc: pop(s, 0) });\n  const cIn = eout(seg(s, 0.15, 0.55));\n  if (cIn > 0) isoBlock(c, cx, cy - (1 - cIn) * 200, 160, 160, 64, { a: cIn, label: 'CPU', fs: 30, vents: 3, seed: 2, sq: land(s, 0.55) + land(s, 4.9, 0.1) + land(s, 6.3, 0.1), shadow: false });\n\n  // requests (cobalt packets)\n  if (s >= 1.5 && s < 3.0) {\n    const t = eio(seg(s, 1.5, 2.9));\n    const p = hmPt(t);\n    streaks(c, p[0] - 30, p[1] + 10, 1, 0.6 * Math.sin(t * Math.PI), { len: 140, col: P.lit });\n    hmPacket(c, p[0], p[1] - 8, pop(s, 1.5) * (1 - seg(s, 2.85, 3.0)), s);\n  }\n  if (s >= 5.0 && s < 5.75) {\n    const t = expo(seg(s, 5.0, 5.5));\n    const p = hmPt(lerp(0, 0.5, t));\n    streaks(c, p[0] - 30, p[1] + 10, 1, 0.6 * (1 - t), { len: 140, col: P.lit });\n    hmPacket(c, p[0] - (s > 5.5 ? 0 : 0), p[1] - 30 * seg(s, 5.4, 5.5), pop(s, 5.0) * (1 - seg(s, 5.55, 5.75)), s);\n  }\n  burst(c, slotTop[0], slotTop[1] - 20, s, 5.5, { col: P.hot, n: 12, r: 95 });\n\n  // callouts\n  callout(c, rx + 50, ry - 140, rx + 120, ry - 200, 'RAM', '~100 NS AWAY', seg(s, 0.9, 1.6), { size: 36 });\n  callout(c, kx - 70, ky - 30, kx - 190, ky - 150, 'CACHE', s < 4.2 ? 'EMPTY' : 'HOLDS A COPY', seg(s, 0.8, 1.5), { size: 36 });\n  callout(c, cx - 110, cy - 20, cx - 200, cy - 130, 'CPU', 'ASKS FOR B', seg(s, 0.7, 1.4), { size: 36 });\n  c.restore();\n\n  // type\n  kin(c, 'MISS', 400, 190, s, 1.5, { size: 110, out: 4.9, hl: [0], hlCol: P.side, plate: true });\n  kin(c, 'HIT', 400, 190, s, 5.0, { size: 120, hl: [0], hlCol: P.hot, plate: true });\n}",
+          "charge-in-the-cell": "// Scene 03: Charge in the Cell (d = 6)\nconst C3 = { X: 760, B: 700, SC: 1.3, LH: 34, W0: 200, GW: 144, GI: 4, N: 9 };\n\n// a face of the gate block mapped to screen (u0..u1 along X, on Y = GW/2, z from z0..z1)\nfunction c3Face(yy, pts) {\n  return pts.map(([X, Y, Z]) => { const p = iso(X, Y, Z); return [C3.X + p[0] * C3.SC, yy + p[1] * C3.SC]; });\n}\n\nfunction c3Pellet(c, x, y, r, sc = 1) {\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  c.lineWidth = 1.5;\n  c.strokeStyle = P.fringeM; c.beginPath(); c.arc(-1.5, -0.8, r, 0, Math.PI * 2); c.stroke();\n  c.strokeStyle = P.fringeC; c.beginPath(); c.arc(1.5, 0.8, r, 0, Math.PI * 2); c.stroke();\n  c.fillStyle = P.hot; c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill();\n  c.fillStyle = P.hotDk; c.beginPath(); c.arc(0, 0, r, 0.15 * Math.PI, 0.85 * Math.PI); c.closePath(); c.fill();\n  c.fillStyle = P.hotLt; c.beginPath(); c.arc(-r * 0.3, -r * 0.35, r * 0.32, 0, Math.PI * 2); c.fill();\n  c.strokeStyle = P.line; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke();\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const { X, B, SC, LH, W0, GW, GI, N } = C3;\n  const NP = 6, g2 = GW / 2;\n  const tIn = i => 1.5 + i * 0.2;          // pellet leaves the pipe mouth\n  const tArr = i => tIn(i) + 0.75;         // pellet lands in the gate\n  const gateY = B - GI * LH * SC;\n  const faceC = c3Face(gateY, [[0, g2, LH / 2]])[0];\n  const pipeS = [faceC[0] - 0.866 * 300, faceC[1] + 150];\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1.0], [1.4, 785, 470, 1.08], [3, 760, 500, 1.18], [4.4, 775, 485, 1.13], [6, 790, 470, 1.1]]);\n\n  // ── the cell column, bottom to top, with the gate drawn in place ──\n  for (let i = 0; i < N; i++) {\n    const yy = B - i * LH * SC;\n    if (i === GI) {\n      isoBlock(c, X, yy, GW, GW, LH, { sc: SC, shadow: false, top: P.pale, left: P.side, right: P.slot, seed: 54 });\n      const left = c3Face(yy, [[-g2, g2, LH], [g2, g2, LH], [g2, g2, 0], [-g2, g2, 0]]);\n      const right = c3Face(yy, [[g2, g2, LH], [g2, -g2, LH], [g2, -g2, 0], [g2, g2, 0]]);\n      // charge fills in, then the faint yellow glow of trapped charge\n      const fill = seg(s, tArr(0), tArr(NP - 1)) * 0.12;\n      const glow = fill + seg(s, 3, 3.6) * (0.2 + 0.06 * Math.sin(s * 5));\n      if (glow > 0) {\n        c.save();\n        c.fillStyle = P.hot;\n        c.globalAlpha = glow; _poly(c, left); c.fill();\n        c.globalAlpha = glow * 0.7; _poly(c, right); c.fill();\n        c.restore();\n      }\n      // trapped pellets on the gate's lit face\n      c.save();\n      _poly(c, left); c.clip();\n      for (let i2 = 0; i2 < NP; i2++) {\n        const sc = pop(s, tArr(i2), 0.3);\n        if (sc <= 0) continue;\n        const u = -50 + i2 * 20 + Math.sin(s * 7 + i2 * 2) * 2.5;\n        const v = (i2 % 2 ? 23 : 11) + Math.cos(s * 6 + i2) * 1.5;\n        const p = c3Face(yy, [[u, g2, v]])[0];\n        c3Pellet(c, p[0], p[1], 7.5, sc);\n      }\n      c.restore();\n      // re-ink the gate's front seam over the glow\n      c.strokeStyle = P.line; c.lineWidth = 2.5; _poly(c, left); c.stroke();\n    } else {\n      const dark = i % 2 === 1;\n      isoBlock(c, X, yy, W0, W0, LH, { sc: SC, shadow: i === 0, top: P.top, left: dark ? P.side : P.lit, right: dark ? P.slot : P.side, seed: 20 + i, vents: i === 0 ? 2 : 0 });\n    }\n  }\n\n  // ── feed pipe into the gate's face ──\n  pipe(c, pipeS[0], pipeS[1], faceC[0], faceC[1], eout(seg(s, 0.2, 1.0)), { lw: 18 });\n\n  // pellets pushing along the pipe\n  for (let i = 0; i < NP; i++) {\n    const p = seg(s, tIn(i) - 0.15, tArr(i));\n    if (p <= 0 || p >= 1) continue;\n    const e = ein(p) * 0.4 + eio(p) * 0.6;\n    const x = lerp(pipeS[0] - 40, faceC[0], e), y = lerp(pipeS[1] + 23, faceC[1], e);\n    c3Pellet(c, x, y, 12, 1 - seg(p, 0.85, 1) * 0.4);\n  }\n  // the gate snaps shut on the last one\n  burst(c, faceC[0], faceC[1], s, 3.0, { col: P.side, n: 10, r: 80 });\n\n  // callout naming the gate\n  const rf = c3Face(gateY, [[g2, 0, LH / 2]])[0];\n  callout(c, rf[0], rf[1], 960, 700, 'FLOATING GATE', 'CHARGE TRAPPED', eout(seg(s, 3.2, 4.0)), { size: 34 });\n  c.restore();\n\n  // ── cell-state panel (holds still on screen) ──\n  const ps = pop(s, 0.3, 0.4);\n  if (ps > 0) {\n    c.save();\n    c.translate(1310, 470 + Math.sin(s * 1.6) * 3); c.scale(ps, ps);\n    c.lineWidth = 2;\n    c.strokeStyle = P.fringeM; rr(c, -142.5, -171, 280, 340, 10); c.stroke();\n    c.strokeStyle = P.fringeC; rr(c, -137.5, -169, 280, 340, 10); c.stroke();\n    box(c, 0, 0, 280, 340, { fill: P.top, r: 10 });\n    c.strokeStyle = P.line; c.lineWidth = 2.5; rr(c, -140, -170, 280, 340, 10); c.stroke();\n    printed(c, 'CELL STATE', 0, -132, 28, P.line);\n    // screen\n    c.fillStyle = P.pale; rr(c, -110, -100, 220, 210, 8); c.fill();\n    c.strokeStyle = P.line; c.lineWidth = 2; c.stroke();\n    c.fillStyle = P.lit; c.fillRect(-110, 86, 220, 6);\n    // the digit flips 1 → 0\n    const fp = seg(s, 4.5, 4.85);\n    const sy = Math.abs(Math.cos(Math.PI * fp)) * (1 + (fp >= 1 ? 0.12 * land(s, 4.85, 1) : 0));\n    c.save();\n    c.translate(0, 5); c.scale(1, Math.max(0.02, sy));\n    c.font = FD(170, 900); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillStyle = P.side; c.fillText(fp < 0.5 ? '1' : '0', 5, 6);\n    c.fillStyle = P.line; c.fillText(fp < 0.5 ? '1' : '0', 0, 0);\n    c.restore();\n    printed(c, 'BIT 0x3A', 0, 140, 22, P.grey);\n    // worn flecks on the bevel\n    c.fillStyle = P.pale;\n    for (let k = 0; k < 5; k++) c.fillRect(-130 + hash(k, 3) * 250, 158 + hash(3, k) * 6, 3 + hash(k, 8) * 4, 2);\n    c.restore();\n  }\n\n  // ── type ──\n  kin(c, 'PROGRAM', 310, 190, s, 1.5, { size: 80, out: 4.3 });\n  kin(c, 'STORED: 0', 330, 190, s, 4.55, { size: 76, hl: [1] });\n}",
+          "rows-of-tiny-cells": "// Scene 04: Rows of Tiny Cells. Low-angle hero on the RAM stick, a tilt up the chips, then a push into one live cell.\nconst S4 = { x: 800, y: 520, sc: 1.5 };\nconst S4_COLS = 12, S4_ROWS = 5, S4_SIZE = 18, S4_GAP = 4.5, S4_HOT = [8, 2];\n\nfunction s4Chip(i) { // world centre of chip i (matches ramStick's layout)\n  const L = -150, w = 300, h = 760, ch = (h - 140) / 4 - 20;\n  const lx = L + w * 0.56, ly = -h / 2 + 30 + i * (ch + 20) + ch * 0.4;\n  return [S4.x + lx * S4.sc, S4.y + ly * S4.sc];\n}\nfunction s4HotCell() {\n  const [cx, cy] = s4Chip(1);\n  const tw = S4_COLS * S4_SIZE + (S4_COLS - 1) * S4_GAP, th = S4_ROWS * S4_SIZE + (S4_ROWS - 1) * S4_GAP;\n  return [cx - tw / 2 + S4_HOT[0] * (S4_SIZE + S4_GAP) + S4_SIZE / 2, cy - th / 2 + S4_HOT[1] * (S4_SIZE + S4_GAP) + S4_SIZE / 2];\n}\n\nfunction draw(c, s, d) {\n  const [hx, hy] = s4HotCell();\n  const live = s >= 4.5;\n\n  c.save();\n  camera(c, s, [[0, 800, 960, 1.35], [1.5, 800, 960, 1.35], [3.0, 820, 440, 1.0], [3.4, 820, 440, 1.0], [4.4, hx, hy, 1.9], [d, hx, hy, 1.95]]);\n  // a slow handheld drift so no frame is frozen\n  c.translate(Math.sin(s * 0.9) * 3, Math.cos(s * 0.7) * 2);\n\n  // pedestal the stick stands on\n  pedestal(c, S4.x, S4.y + 380 * S4.sc + 6, 330, { h: 40 });\n\n  // the stick\n  ramStick(c, S4.x, S4.y, S4.sc, { chips: 4 });\n\n  // cobalt pins catch the light: a specular sweep across the contacts\n  {\n    const L = -150, w = 300, pw = (w - 20) / 12;\n    const sweep = lerp(-2, 14, eio(seg(s, 0.2, 2.6)));\n    for (let i = 0; i < 12; i++) {\n      const k = clamp(1 - Math.abs(i - sweep) / 2.2);\n      const px = S4.x + (L + 10 + i * pw) * S4.sc, py = S4.y + (380 - 40) * S4.sc;\n      const ww = (pw - 6) * S4.sc, hh = 34 * S4.sc;\n      c.fillStyle = P.side; c.fillRect(px, py + hh * 0.55, ww, hh * 0.45);\n      if (k > 0) {\n        c.globalAlpha = k;\n        c.fillStyle = P.top; c.fillRect(px + ww * 0.15, py + 4, ww * 0.28, hh - 8);\n        c.fillStyle = P.fringeC; c.fillRect(px + ww * 0.5, py + 4, 2, hh - 8);\n        c.globalAlpha = 1;\n      }\n    }\n  }\n\n  // status LED: the one yellow until the cell takes over\n  {\n    const a = 1 - seg(s, 4.3, 4.6);\n    if (a > 0) {\n      c.save(); c.globalAlpha = a;\n      const lx = S4.x - 118 * S4.sc, ly = S4.y + 300 * S4.sc, lw = 28, lh = 18;\n      c.lineWidth = 1.5;\n      c.strokeStyle = P.fringeM; c.strokeRect(lx - 2, ly - 1, lw, lh);\n      c.strokeStyle = P.fringeC; c.strokeRect(lx + 2, ly + 1, lw, lh);\n      c.fillStyle = P.hot; c.fillRect(lx, ly, lw, lh);\n      c.fillStyle = P.hotDk; c.fillRect(lx, ly + lh * 0.65, lw, lh * 0.35);\n      c.fillStyle = P.hotLt; c.fillRect(lx + 4, ly + 3, lw * 0.4, 3);\n      c.strokeStyle = P.line; c.lineWidth = 2; c.strokeRect(lx, ly, lw, lh);\n      c.restore();\n    }\n  }\n\n  // tiny cell grids flicker up on every chip, staggered\n  for (let i = 0; i < 4; i++) {\n    const p = pop(s, 3.0 + i * 0.1, 0.4);\n    if (p <= 0) continue;\n    const [cx, cy] = s4Chip(i);\n    c.save();\n    c.translate(cx, cy); c.scale(1, p); c.translate(-cx, -cy);\n    cellGrid(c, cx, cy, S4_COLS, S4_ROWS, S4_SIZE, s, {\n      seed: 3 + i * 5, rate: live && i === 1 ? 5 : 8, gap: S4_GAP,\n      hot: live && i === 1 ? S4_HOT : null\n    });\n    c.restore();\n  }\n  c.restore();\n\n  // the hit: the camera has settled with the hot cell at frame centre\n  if (live) {\n    burst(c, 800, 450, s, 4.5, { col: P.line, n: 10, r: 70 });\n    const pulse = 0.5 + 0.5 * Math.sin((s - 4.5) * 7);\n    const box = 34 * pop(s, 4.5) + 10 + pulse * 6;\n    c.save();\n    c.strokeStyle = P.line; c.lineWidth = 3;\n    c.strokeRect(800 - box / 2, 450 - box / 2, box, box);\n    c.restore();\n\n    // address callout on a white panel\n    const pp = pop(s, 4.6, 0.4);\n    if (pp > 0) {\n      c.save();\n      c.translate(1240, 300); c.scale(pp, pp);\n      c.fillStyle = P.cast; rr(c, -190 + 12, -88 + 8, 380, 168, 10); c.fill();\n      c.fillStyle = P.top; rr(c, -190, -88, 380, 168, 10); c.fill();\n      c.strokeStyle = P.line; c.lineWidth = 2.5; c.stroke();\n      c.strokeStyle = P.fringeC; c.lineWidth = 1.5;\n      c.beginPath(); c.moveTo(-184, -82); c.lineTo(184, -82); c.stroke();\n      c.restore();\n    }\n    callout(c, 818, 438, 1070, 300, '0x7FFE', 'ROW 2 · COL 8', seg(s, 4.5, 5.3), { size: 72, align: 'left' });\n  }\n}",
+          "where-the-file-really-lives": "// Scene 05: Where the File Really Lives (d = 7)\nfunction _p3(X, Y, Z) { const p = iso(X, Y, Z); return [800 + p[0], 560 + p[1]]; }\nfunction _flat(c, X0, Y0, X1, Y1, Z) {\n  _poly(c, [_p3(X0, Y0, Z), _p3(X1, Y0, Z), _p3(X1, Y1, Z), _p3(X0, Y1, Z)]);\n}\n\nfunction draw(c, s, d) {\n  const TILES = [[0, 1], [3, 0], [1, 5], [4, 4]];\n  const NAMES = ['NOTES.TXT', 'REPORT.PDF', 'IMG_042', 'SONG.MP3', 'DATA.CSV'];\n  const tX = i => -30 + i * 50, tY = j => -150 + j * 50;\n  const rowY = k => -130 + k * 65;\n  const hotIdx = (i, j) => TILES.findIndex(t => t[0] === i && t[1] === j);\n  const arrive = k => 3 + k * 0.35 + 0.45;\n  const flyT = k => 5 + k * 0.1;\n  const MERGE = 6.1;\n  const bob = Math.sin(s * 2.4) * 4;\n  const CC = [800, 250 + bob];\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 0.95], [1.3, 800, 450, 1], [1.5, 790, 450, 1], [2.6, 730, 440, 1.12], [4.2, 800, 450, 1], [5, 800, 445, 1], [6.3, 800, 420, 1.04]]);\n\n  // pedestal + pipe out to the system\n  pedestal(c, 800, 585, 480, { h: 30 });\n  pipe(c, 1270, 650, 1480, 650, eout(seg(s, 0.4, 1.2)), { lw: 12 });\n\n  // the tray (lower half of the disk module)\n  isoBlock(c, 800, 560, 440, 380, 50, { vents: 3, seed: 11, shadow: false });\n  c.fillStyle = P.pale; _flat(c, -205, -178, 205, 178, 50); c.fill();\n  c.strokeStyle = P.line; c.lineWidth = 1.5; c.stroke();\n\n  // index box\n  const ixs = pop(s, 0.55, 0.4);\n  if (ixs > 0) {\n    const ip = _p3(-140, 0, 50);\n    isoBlock(c, ip[0], ip[1], 130, 340, 30, { sc: ixs, shadow: false, seed: 41, label: 'INDEX', fs: 14 });\n  }\n  if (ixs >= 0.98) {\n    for (let k = 0; k < 5; k++) {\n      const Y = rowY(k), isHot = k === 1 && s > 1.5 && (s > 1.85 || Math.floor(s * 20) % 2 === 0);\n      c.fillStyle = isHot ? P.hot : P.pale;\n      _flat(c, -195, Y - 22, -85, Y + 22, 80); c.fill();\n      c.strokeStyle = P.line; c.lineWidth = 1.5; c.stroke();\n      const q = _p3(-140, Y, 80);\n      c.save();\n      c.transform(ISO_C, ISO_S, -ISO_C, ISO_S, q[0], q[1]);\n      printed(c, NAMES[k], 0, 0, 15, isHot ? P.line : P.side);\n      c.restore();\n    }\n  }\n\n  // block grid, painter's order\n  for (let sum = 0; sum <= 10; sum++) for (let i = 0; i < 5; i++) {\n    const j = sum - i; if (j < 0 || j > 6) continue;\n    const X = tX(i), Y = tY(j), k = hotIdx(i, j);\n    const [x, y] = _p3(X, Y, 50);\n    const flying = k >= 0 && s >= flyT(k);\n    if (flying) { c.fillStyle = P.slot; _flat(c, X - 20, Y - 20, X + 20, Y + 20, 50); c.fill(); continue; }\n    const sc = pop(s, 0.65 + sum * 0.04, 0.35);\n    const isHot = k >= 0 && s >= arrive(k);\n    isoBlock(c, x, y, 40, 40, 14, {\n      sc, shadow: false, seed: i * 7 + j, hot: isHot,\n      top: hash(i, j) > 0.62 ? P.pale : P.top,\n      sq: isHot ? land(s, arrive(k), 0.3) : 0\n    });\n  }\n\n  // pointers drop from the index entry\n  const o = _p3(-140, rowY(1), 80);\n  c.save();\n  c.globalAlpha *= fade(s, 5, 0.4);\n  for (let k = 0; k < 4; k++) {\n    const t = 3 + k * 0.35, [i, j] = TILES[k], tg = _p3(tX(i), tY(j), 66);\n    arrow(c, o[0], o[1], tg[0], tg[1], eout(seg(s, t, t + 0.45)), { col: P.side, lw: 5, bend: -0.28 });\n    burst(c, tg[0], tg[1] - 6, s, arrive(k), { col: P.side, n: 8, r: 50 });\n  }\n  c.restore();\n\n  // lid splits off and lifts away\n  const lift = ein(seg(s, 0.3, 1.1));\n  if (lift < 1) {\n    const sh = shake(s, 0.05, 7, 0.25);\n    isoBlock(c, 800 - lift * 120 + sh, 510 - lift * 760, 440, 380, 40, { vents: 4, label: 'SSD · DISK 01', fs: 26, seed: 13, shadow: false });\n  }\n  if (lift > 0 && lift < 1) streaks(c, 800, 500 - lift * 760 + 240, 1, 0.5 * (1 - lift), { len: 200, col: P.lit });\n\n  // the four blocks slide together into one file card\n  if (s >= 5 && s < MERGE + 0.06) {\n    for (let k = 0; k < 4; k++) {\n      if (s < flyT(k)) continue;\n      const [i, j] = TILES[k], st = _p3(tX(i), tY(j), 50);\n      const off = iso(k % 2 ? 26 : -26, k < 2 ? -26 : 26, 0);\n      const p = eio(seg(s, flyT(k), flyT(k) + 0.75));\n      const q = qpt(st[0], st[1], CC[0] + off[0], CC[1] + off[1], 150, p);\n      isoBlock(c, q[0], q[1], 44, 44, 30, { hot: true, seed: 31 + k, shadow: false });\n    }\n  }\n  if (s >= MERGE) {\n    isoBlock(c, CC[0], CC[1], 116, 116, 34, { sc: pop(s, MERGE, 0.4), hot: true, seed: 77, label: 'PDF', fs: 18, sq: land(s, MERGE + 0.35, 0.25), shadow: false });\n    burst(c, CC[0], CC[1] - 20, s, MERGE, { col: P.side, n: 12, r: 110 });\n  }\n\n  // callout on the index entry\n  const ap = _p3(-110, rowY(1), 80);\n  callout(c, ap[0], ap[1], 520, 200, 'REPORT.PDF', 'INDEX ENTRY → 4 PTRS', clamp((s - 1.5) / 0.8), { size: 52, align: 'right' });\n  c.restore();\n\n  kin(c, '4 BLOCKS', 1215, 250, s, 5, { size: 92, col: P.line });\n}"
+        },
+        "at": 1791021068745,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.2897612
+      }
+    }
+  ]
+}

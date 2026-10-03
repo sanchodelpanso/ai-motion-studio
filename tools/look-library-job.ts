@@ -14,7 +14,7 @@ import { OllamaClient } from '../src/generator/ollama.ts';
 import type { ClaudeEffort } from '../src/generator/claude.ts';
 import type { CodexEffort } from '../src/generator/codex.ts';
 import { SHOWCASE_SIZE, normalizeApplications, showcaseDoc, specOf, type LibraryLook, type LookApplication, type LookJob, type LookJobDone, type LookJobStatus, type LookRunRequest, type LookSketch, type LookVersion } from '../src/looks/library.ts';
-import { PROPOSE_SYSTEM, proposePrompt } from '../src/looks/propose.ts';
+import { addPrompt, addSystem, proposePrompt, proposeSystem } from '../src/looks/propose.ts';
 import { checkAnimaticCode, probeTimes, type CodeCheck } from './animatic-check.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
@@ -32,7 +32,7 @@ interface Live extends LookJob { controller: AbortController; cost: number }
 const jobs = new Map<string, Live>();
 const lasts = new Map<string, LookJobDone>();
 
-const publicJob = ({ controller: _, cost: __, ...j }: Live): LookJob => ({ ...j, drawing: [...j.drawing], done: [...j.done], failed: [...j.failed] });
+const publicJob = ({ controller: _, cost: __, ...j }: Live): LookJob => ({ ...j, todo: [...j.todo], drawing: [...j.drawing], done: [...j.done], failed: [...j.failed] });
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 /** The chat client for an engine; Codex answers JSON when asked to, and code in a fenced block otherwise. */
@@ -46,14 +46,14 @@ function begin(look: LibraryLook, version: string, kind: LookJob['kind'], r: Loo
   if (jobs.has(look.id)) throw fail(409, `"${look.name}" is already being worked on. Wait for it or stop it.`);
   const current: Live = {
     id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, look: look.id, version, kind, engine: r.engine, model: r.model,
-    started: Date.now(), phase: kind === 'propose' ? 'thinking' : 'style', drawing: [], done: [], failed: [], controller: new AbortController(), cost: 0,
+    started: Date.now(), phase: kind === 'sketch' ? 'style' : 'thinking', todo: [], drawing: [], done: [], failed: [], controller: new AbortController(), cost: 0,
   };
   jobs.set(look.id, current);
   lasts.delete(look.id);
   return current;
 }
 
-function end(current: Live, done: { ok: boolean; error?: string }) {
+function end(current: Live, done: { ok: boolean; error?: string; suggestion?: LookApplication }) {
   lasts.set(current.look, {
     id: current.id, look: current.look, version: current.version, kind: current.kind, seconds: (Date.now() - current.started) / 1000,
     ...(current.cost && { cost: current.cost }), ...done,
@@ -63,7 +63,7 @@ function end(current: Live, done: { ok: boolean; error?: string }) {
 
 const pictures = async (refs: string[]) => (await Promise.all(refs.map(readRef))).filter(r => r !== null);
 
-export interface ProposeInput extends LookRunRequest { look: LibraryLook; version: string; ask?: string; keep?: string[]; client?: ChatClient }
+export interface ProposeInput extends LookRunRequest { look: LibraryLook; version: string; ask?: string; keep?: string[]; topics?: boolean; client?: ChatClient }
 
 /** Plan a draft version's showcase: its spec and its applications, around the ones the director keeps. */
 export function startPropose(input: ProposeInput): LookJob {
@@ -76,8 +76,8 @@ export function startPropose(input: ProposeInput): LookJob {
   (async () => {
     const refs = await pictures(v.refs);
     const messages: ChatMessage[] = [
-      { role: 'system', content: PROPOSE_SYSTEM },
-      { role: 'user', content: proposePrompt({ name: look.name, notes: v.notes, pictures: refs.length, ask: input.ask, keep: kept }), ...(refs.length && { images: refs.map(r => r.bytes.toString('base64')) }) },
+      { role: 'system', content: proposeSystem(!!input.topics) },
+      { role: 'user', content: proposePrompt({ name: look.name, notes: v.notes, pictures: refs.length, ask: input.ask, keep: kept, topics: input.topics }), ...(refs.length && { images: refs.map(r => r.bytes.toString('base64')) }) },
     ];
     for (let attempt = 1; attempt <= 2; attempt++) {
       Object.assign(current, { phase: 'thinking' });
@@ -105,6 +105,73 @@ export function startPropose(input: ProposeInput): LookJob {
       messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: `That reply could not be used: ${problem} Reply again with JSON only, as asked.` });
     }
   })().catch(e => end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message }));
+  return publicJob(current);
+}
+
+export interface AddInput extends LookRunRequest {
+  look: LibraryLook;
+  version: string;
+  domain: string;
+  perspective?: string;
+  ask?: string;
+  /** The application to add as it is (a suggestion the director kept, maybe edited): nothing is planned. */
+  app?: LookApplication;
+  /** Only plan it: nothing is saved, and the run ends with it as its suggestion. */
+  suggest?: boolean;
+  /** The version was made for this run from a drawn one: removed again if nothing is added to it. */
+  branched?: boolean;
+  client?: ChatClient;
+}
+
+/**
+ * One more application of a version, from the domain asked for: planned around the ones it has (or given), and
+ * added. A version with a drawing (one made from a drawn version for this) then draws just the new one, in the
+ * style it has. A suggestion is planned the same way and only handed back.
+ */
+export function startAdd(input: AddInput): LookJob {
+  const { look } = input, v = versionOf(look, input.version);
+  const current = begin(look, v.id, 'add', input);
+
+  const plan = async (): Promise<LookApplication> => {
+    const client = input.client ?? clientFor(input, true);
+    const refs = await pictures(v.refs);
+    const messages: ChatMessage[] = [
+      { role: 'system', content: addSystem },
+      { role: 'user', content: addPrompt({ name: look.name, notes: v.notes, pictures: refs.length, have: v.applications, domain: input.domain, perspective: input.perspective, ask: input.ask }), ...(refs.length && { images: refs.map(r => r.bytes.toString('base64')) }) },
+    ];
+    for (let attempt = 1; ; attempt++) {
+      current.phase = 'thinking';
+      const reply = await client.chat({
+        model: input.model, messages, signal: current.controller.signal, temperature: 0.9, numCtx: 16_384, numPredict: 2_000,
+        onStatus: s => { current.phase = s === 'writing' ? 'writing' : 'thinking'; },
+        onToken: () => { current.phase = 'writing'; },
+      });
+      current.cost += reply.cost ?? 0;
+      let problem: string;
+      try {
+        const [made] = normalizeApplications(extractJson(reply.content), v.applications.map(a => a.id));
+        if (made) return { ...made, domain: input.domain.slice(0, 60), ...(input.perspective && { perspective: input.perspective.slice(0, 60) }) };
+        problem = 'It has no application with a title and a brief.';
+      } catch (e) {
+        problem = (e as Error).message;
+      }
+      if (attempt === 2) throw new Error(`The application could not be used: ${problem}`);
+      messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: `That reply could not be used: ${problem} Reply again with JSON only, as asked.` });
+    }
+  };
+
+  (async () => {
+    const app = input.app ?? await plan();
+    if (input.suggest) return end(current, { ok: true, suggestion: app });
+    const saved = await updateLibraryLook(look.id, l => ({
+      ...l, versions: l.versions.map(x => x.id !== v.id ? x : { ...x, applications: [...x.applications, ...normalizeApplications([app], x.applications.map(a => a.id))] }),
+    }));
+    end(current, { ok: true });
+    if (versionOf(saved, v.id).sketch) startSketch({ engine: input.engine, model: input.model, ...(input.effort && { effort: input.effort }), look: saved, version: v.id });
+  })().catch(async e => {
+    if (input.branched) await updateLibraryLook(look.id, l => ({ ...l, versions: l.versions.filter(x => x.id !== v.id) })).catch(() => undefined);
+    end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message });
+  });
   return publicJob(current);
 }
 
@@ -141,6 +208,7 @@ export function startSketch(input: SketchInput): LookJob {
   const todo = resume ? missing : v.applications.filter(a => restyle || !!a.note || !same(a) || !before?.scenes[a.id]);
   const current = begin(look, v.id, 'sketch', input);
   current.phase = restyle ? 'style' : 'applications';
+  current.todo = todo.map(a => a.id);
   const client = input.client ?? clientFor(input, false);
   const meta = { at: Date.now(), engine: input.engine, model: input.model };
 

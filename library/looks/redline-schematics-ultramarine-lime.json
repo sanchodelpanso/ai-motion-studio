@@ -1,0 +1,284 @@
+{
+  "id": "redline-schematics-ultramarine-lime",
+  "name": "Redline Schematics · Ultramarine Lime",
+  "at": 1791048157952,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1791048157952,
+      "notes": "The same drawing as Redline Schematics — hairline outlines over solid fills on an isometric grid, simple low-detail blocks, one route that carries the story, serif all-caps headings and numbered flag-tags — in a new palette: a deep saturated ultramarine ground instead of black, pale near-white hairlines, periwinkle for what is inactive, and a single acid-lime route. Electric and cold, like a schematic printed on a blue that glows; the lime is the only warm thing on screen.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "one-packet-twelve-hops",
+          "title": "One Packet, Twelve Hops",
+          "perspective": "wide establishing shot",
+          "domain": "How the Internet Actually Works",
+          "brief": "A wide isometric map of two city slabs joined by an undersea cable, with dozens of near-white-outlined routers and buildings. One lime route lights hop by hop from a laptop in one city to a server in the other while the camera slides along it.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Both city slabs and the cable sit in near-white hairline on the ultramarine grid; nothing is lime yet."
+            ],
+            [
+              1.5,
+              "The lime route starts at the laptop and turns through the first three routers."
+            ],
+            [
+              4,
+              "The camera slides with the route's head across the ocean slab."
+            ],
+            [
+              6.5,
+              "The route reaches the server and a near-white flag-tag reading 12 pops up on a post."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "THE INTERNET"
+            ],
+            [
+              6.5,
+              "12 HOPS"
+            ]
+          ]
+        },
+        {
+          "id": "where-is-example-com",
+          "title": "Where Is example.com",
+          "perspective": "typography-led title card",
+          "domain": "How DNS Actually Works",
+          "brief": "A large serif headline sits on its underline rule; beneath it four small near-white-outlined servers (resolver, root, TLD, authoritative) stand in a row, and a lime line threads from server to server until an IP address appears on a flag-tag.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The serif headline types in letter by letter above its rule."
+            ],
+            [
+              1.5,
+              "Four small servers rise below in a row, each with a tiny grey label."
+            ],
+            [
+              3,
+              "A lime line runs from the first server to the second, third and fourth."
+            ],
+            [
+              5,
+              "A near-white flag-tag reading 93.184.216.34 pops up on the last server."
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "WHERE IS EXAMPLE.COM?"
+            ],
+            [
+              5,
+              "93.184.216.34"
+            ]
+          ]
+        },
+        {
+          "id": "signal-through-the-walls",
+          "title": "Signal Through the Walls",
+          "perspective": "top-down plan",
+          "domain": "How Wi-Fi Actually Works",
+          "brief": "A top-down apartment plan in near-white hairlines: the router in the hall sends out concentric grey rings that thin where they cross walls. A phone moves from room to room and a lime link follows it, breaking into a dashed stub behind the thickest wall.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The apartment plan sits on the grid; the router emits slow grey rings."
+            ],
+            [
+              2,
+              "A phone in the kitchen links to the router by a solid lime line."
+            ],
+            [
+              4,
+              "The phone moves behind the bathroom wall; the link breaks into a dashed stub."
+            ],
+            [
+              6,
+              "It steps into the doorway and the solid line returns."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "2.4 GHZ"
+            ],
+            [
+              4,
+              "SIGNAL LOST"
+            ]
+          ]
+        },
+        {
+          "id": "the-edge-answers-first",
+          "title": "The Edge Answers First",
+          "perspective": "isometric diorama",
+          "domain": "How CDNs Make the Internet Fast",
+          "brief": "A dense isometric diorama: a far origin data centre at the back, three small edge servers on slabs near a cluster of houses. A request first takes a long lime route to the origin; a neighbour then gets the same page by a short route to the nearby edge.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Houses, three edge boxes and a far origin building, all in near-white hairline."
+            ],
+            [
+              1.5,
+              "A long lime route runs from one house to the origin and back."
+            ],
+            [
+              4,
+              "A near-white flag-tag marked COPY appears on the nearest edge server."
+            ],
+            [
+              5,
+              "A second house's request takes a short route to the edge; the long route fades to grey."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "220 MS"
+            ],
+            [
+              5,
+              "18 MS"
+            ]
+          ]
+        },
+        {
+          "id": "waterfall-of-a-page-load",
+          "title": "Waterfall of a Page Load",
+          "perspective": "chart or data graphic",
+          "domain": "How a Website Actually Loads",
+          "brief": "A front-on waterfall chart: near-white outlined bars for DNS, TCP, TLS, HTML, CSS, JS and images on a grey time grid. One lime critical-path line steps down through the bars that block rendering while the others stay outlined.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "An empty grey time grid with seven row labels in small grey caps."
+            ],
+            [
+              1,
+              "Near-white outlined bars grow left to right, staggered, one per row."
+            ],
+            [
+              3.5,
+              "A lime line steps down through DNS, TLS, HTML and CSS: the critical path."
+            ],
+            [
+              5,
+              "A near-white flag-tag marks first paint at 1.2 s."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "PAGE LOAD"
+            ],
+            [
+              5,
+              "FIRST PAINT"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "flat",
+        "medium": "Vector technical line drawing on deep ultramarine: near-white single-weight hairline outlines over ultramarine fills on a faint isometric grid, with one lime route printed through it like a single riso ink pass.",
+        "palette": {
+          "paper": "#13238F",
+          "inks": [
+            {
+              "color": "#F2F4FF",
+              "role": "near-white: every outline, heading, flag-tag and rule"
+            },
+            {
+              "color": "#8E9AE0",
+              "role": "periwinkle: inactive or distant lines and small secondary labels"
+            },
+            {
+              "color": "#2A3BB0",
+              "role": "the faint isometric diamond grid, a step lighter than the ground"
+            },
+            {
+              "color": "#0F1D80",
+              "role": "fill inside every object, a step darker than the ground, so outlines occlude"
+            },
+            {
+              "color": "#C8F23A",
+              "role": "acid lime: the one route, the live link, the thing to follow"
+            }
+          ],
+          "limit": 5
+        },
+        "texture": "Clean vector edges everywhere. Only the lime carries slight riso ink mottling and a 1 px misregistration offset; nothing else is textured.",
+        "shading": "No tonal shading. Faces are told apart by outlines alone; the darkest planes (roofs, undersides, inner walls) get sparse near-white parallel hatching at about 4 px pitch.",
+        "shadows": "None. Depth comes only from occlusion: ultramarine fills hide the lines behind them.",
+        "line": "Uniform near-white hairline about 1.5 px with square ends on every form and inner edge. The lime route is a solid 4 to 6 px band with rounded turns lying on the ground plane, never outlined. Windows, vents and ports are tiny ruled rectangles.",
+        "camera": {
+          "projection": "isometric",
+          "note": "True isometric 30° axes from a high three-quarter view; ground slabs float on the grid and are cropped by the frame. Flat and plan views keep the same hairline and route. Moves are slow slides along the route."
+        },
+        "composition": "Clusters of small near-white-outlined blocks strung along one lime route that enters at one frame edge and leaves at another, with wide ultramarine space between clusters. Headings sit off to the side like poster annotations, never on the model.",
+        "type": "Condensed serif all caps (Playfair Display SC or a condensed Bodoni) in near-white, slightly tracked, each heading on a short near-white underline rule with one tiny grey regular-weight line beneath. Steps and numbers on near-white flag-tags with ultramarine numerals on thin posts. Type is flat to the screen.",
+        "signatures": [
+          "A deep saturated ultramarine ground; every object is a near-white hairline outline over a darker blue fill",
+          "Exactly one warm colour: a solid acid-lime route snaking through the scene, nothing else lime",
+          "A faint lighter-blue isometric diamond grid under thin pale-edged ground slabs",
+          "Condensed serif all-caps headings on short underline rules, set off to the side like poster annotations",
+          "Small near-white flag-tags with ultramarine numerals on posts marking steps along the route"
+        ],
+        "avoid": [
+          "Black, navy or dull blueprint blue grounds: the blue is saturated ultramarine",
+          "Any second accent colour, glow or neon bloom",
+          "Gradients, soft shading or cast shadows",
+          "Light tone fills on objects",
+          "Vermilion, orange or yellow",
+          "Hand-drawn wobble or textured paper",
+          "Intricate CAD detail on every surface"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "the lime route itself; what travels moves along it as a short near-white dash"
+          },
+          {
+            "label": "inactive",
+            "treatment": "periwinkle hairlines sinking toward the grid"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a near-white flag-tag pinned beside it and a near-white underline rule"
+          },
+          {
+            "label": "error",
+            "treatment": "the route breaks into a dashed lime stub ending in a small near-white ×"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "const P = {\n  bg: '#13238F',\n  bg2: '#0F1D80',\n  ink: '#F2F4FF',\n  ind: '#13238F',\n  muted: '#8E9AE0',\n  dim: '#2A3BB0',\n  shadow: '#0B166B',\n  deep: '#0F1D80',\n  accent: '#C8F23A',\n  warn: '#8E9AE0',\n  line: '#F2F4FF',\n  inactive: '#8E9AE0',\n  grid: '#2A3BB0',\n  fill: '#0F1D80',\n  route: '#C8F23A'\n};\n\nconst LOOK = {\n  shadow: false,\n  r: 2,\n  line: { col: '#F2F4FF', lw: 1.5 },\n  font: \"'Source Serif 4 Variable', serif\",\n  weight: 600,\n  mono: \"'DM Mono', 'JetBrains Mono', monospace\"\n};\n\nconst C30 = Math.cos(Math.PI / 6);\n\nfunction background(c, s) {\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n  const k = Math.tan(Math.PI / 6), g = 56, off = (s * 5) % g;\n  c.save();\n  c.strokeStyle = P.grid;\n  c.lineWidth = 1;\n  c.beginPath();\n  for (let b = -W * k - g; b < H + W * k + g; b += g) {\n    c.moveTo(0, b + off); c.lineTo(W, b + off + W * k);\n    c.moveTo(0, b - off + W * k); c.lineTo(W, b - off);\n  }\n  c.stroke();\n  c.restore();\n}\n\n// isoPt(x, y, gx, gy, gz = 0, u = 1): screen [x, y] of ground point gx, gy at height gz, origin at x, y\nfunction isoPt(x, y, gx, gy, gz = 0, u = 1) {\n  return [x + (gx - gy) * C30 * u, y + (gx + gy) * 0.5 * u - gz * u];\n}\n\nfunction _poly(c, pts, fill, stroke = P.line, lw = 1.5) {\n  c.beginPath();\n  pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])));\n  c.closePath();\n  if (fill) { c.fillStyle = fill; c.fill(); }\n  if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.lineJoin = 'miter'; c.lineCap = 'square'; c.stroke(); }\n}\n\nfunction _hatch(c, pts, pitch = 4, col = P.line, lw = 0.8) {\n  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;\n  for (const p of pts) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }\n  const h = y1 - y0;\n  c.save();\n  c.beginPath();\n  pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])));\n  c.closePath();\n  c.clip();\n  c.beginPath();\n  for (let k = x0 - h; k < x1; k += pitch) { c.moveTo(k, y1); c.lineTo(k + h, y0); }\n  c.strokeStyle = col; c.lineWidth = lw; c.globalAlpha *= 0.75;\n  c.stroke();\n  c.restore();\n}\n\n// isoBox(c, x, y, w, d, h, sc = 1, o = {stroke, fill, hatch:'top'|'right'|'left', win:[cols,rows], slots:n, led:bool, a}): an isometric block whose ground centre is x, y\nfunction isoBox(c, x, y, w, d, h, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const st = o.stroke || P.line, fl = o.fill || P.fill, lw = 1.5 / sc;\n  const g = (a, b, z) => isoPt(0, 0, a, b, z);\n  const hw = w / 2, hd = d / 2;\n  c.save();\n  c.globalAlpha *= o.a == null ? 1 : o.a;\n  c.translate(x, y); c.scale(sc, sc);\n  const L = [g(-hw, hd, 0), g(hw, hd, 0), g(hw, hd, h), g(-hw, hd, h)];\n  const R = [g(hw, hd, 0), g(hw, -hd, 0), g(hw, -hd, h), g(hw, hd, h)];\n  const T = [g(-hw, -hd, h), g(hw, -hd, h), g(hw, hd, h), g(-hw, hd, h)];\n  _poly(c, L, fl, st, lw);\n  _poly(c, R, fl, st, lw);\n  _poly(c, T, fl, st, lw);\n  if (o.hatch === 'top') _hatch(c, T, 4, st, 0.8 / sc);\n  if (o.hatch === 'right') _hatch(c, R, 4, st, 0.8 / sc);\n  if (o.hatch === 'left') _hatch(c, L, 4, st, 0.8 / sc);\n  if (o.win) {\n    const [cols, rows] = o.win, ww = (w / cols) * 0.4, wh = (h / rows) * 0.3;\n    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {\n      const cx = -hw + (i + 0.5) * (w / cols), cz = (j + 0.5) * (h / rows);\n      _poly(c, [g(cx - ww / 2, hd, cz - wh / 2), g(cx + ww / 2, hd, cz - wh / 2), g(cx + ww / 2, hd, cz + wh / 2), g(cx - ww / 2, hd, cz + wh / 2)], null, st, lw);\n    }\n  }\n  if (o.slots) {\n    c.beginPath();\n    for (let j = 1; j <= o.slots; j++) {\n      const z = h * (j / (o.slots + 1));\n      const a = g(-hw * 0.8, hd, z), b = g(hw * 0.5, hd, z);\n      c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]);\n    }\n    c.strokeStyle = st; c.lineWidth = lw; c.stroke();\n  }\n  if (o.led) {\n    const p = g(hw * 0.72, hd, h * 0.85);\n    c.fillStyle = P.route; c.beginPath(); c.arc(p[0], p[1], 3, 0, Math.PI * 2); c.fill();\n  }\n  c.restore();\n}\n\n// slab(c, x, y, w, d, sc = 1, o = {h = 6, stroke, a}): a thin pale-edged ground slab floating on the grid\nfunction slab(c, x, y, w, d, sc = 1, o = {}) {\n  isoBox(c, x, y, w, d, o.h || 6, sc, { fill: P.fill, stroke: o.stroke || P.line, a: o.a });\n}\n\n// route(c, pts, p = 1, o = {lw = 5, dash, a}): the lime route through [[x,y],…] drawing on as p goes 0→1; returns its head [x, y]\nfunction route(c, pts, p = 1, o = {}) {\n  if (!pts || pts.length < 2) return pts ? pts[0] : [0, 0];\n  const lens = [];\n  let tot = 0;\n  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); lens.push(l); tot += l; }\n  let left = clamp(p) * tot, head = pts[0];\n  const path = [pts[0]];\n  for (let i = 1; i < pts.length && left > 0; i++) {\n    const f = Math.min(1, left / (lens[i - 1] || 1));\n    head = [lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)];\n    path.push(head);\n    left -= lens[i - 1];\n  }\n  if (p <= 0) return pts[0];\n  const trace = () => { c.beginPath(); path.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); };\n  c.save();\n  c.globalAlpha *= o.a == null ? 1 : o.a;\n  c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = o.lw || 5;\n  if (o.dash) c.setLineDash(Array.isArray(o.dash) ? o.dash : [10, 9]);\n  c.save(); c.translate(1, 1); c.globalAlpha *= 0.35; c.strokeStyle = P.route; trace(); c.stroke(); c.restore();\n  c.strokeStyle = P.route; trace(); c.stroke();\n  c.save(); c.globalAlpha *= 0.3; c.strokeStyle = texture('grain', { col: P.bg, size: 1.5, density: 0.2 }); trace(); c.stroke(); c.restore();\n  c.restore();\n  return head;\n}\n\n// flag(c, x, y, label, sc = 1, o = {post = 56}): a near-white flag-tag with an ultramarine numeral on a thin post standing at x, y\nfunction flag(c, x, y, label, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const post = o.post || 56;\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  c.strokeStyle = P.line; c.lineWidth = 1.5 / sc; c.lineCap = 'square';\n  c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -post); c.stroke();\n  _poly(c, [[-6, 0], [0, -3], [6, 0], [0, 3]], P.fill, P.line, 1.5 / sc);\n  c.font = FM(18, 500);\n  const tw = c.measureText(String(label)).width, fw = tw + 20, fh = 28;\n  c.fillStyle = P.line;\n  c.fillRect(0, -post - 2, fw, fh);\n  c.fillStyle = P.ind; c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText(String(label), 10, -post - 2 + fh / 2 + 1);\n  c.restore();\n}\n\n// heading(c, text, x, y, s, t0, o = {size = 64, sub, align = 'left', out = Infinity}): serif caps poster annotation on a short underline rule with a small grey line beneath\nfunction heading(c, text, x, y, s, t0, o = {}) {\n  const size = o.size || 64, align = o.align || 'left';\n  const k = eout(seg(s, t0, t0 + 0.5)) * (o.out == null ? 1 : fade(s, o.out, 0.4));\n  if (k <= 0) return;\n  c.save();\n  c.globalAlpha *= k;\n  if ('letterSpacing' in c) c.letterSpacing = Math.round(size * 0.06) + 'px';\n  c.font = FD(size, 600);\n  c.textAlign = align; c.textBaseline = 'alphabetic';\n  c.fillStyle = P.line;\n  const tw = c.measureText(text.toUpperCase()).width;\n  c.fillText(text.toUpperCase(), x, y + (1 - k) * 18);\n  const rw = Math.min(tw, 170) * eout(seg(s, t0 + 0.2, t0 + 0.75));\n  const rx = align === 'center' ? x - Math.min(tw, 170) / 2 : align === 'right' ? x - Math.min(tw, 170) : x;\n  c.fillRect(rx, y + size * 0.22, rw, 2);\n  if (o.sub) {\n    if ('letterSpacing' in c) c.letterSpacing = '1px';\n    c.globalAlpha *= eout(seg(s, t0 + 0.4, t0 + 0.8));\n    c.font = FM(16, 400); c.fillStyle = P.inactive;\n    c.fillText(o.sub, x, y + size * 0.22 + 26);\n  }\n  c.restore();\n}\n\n// server(c, x, y, sc = 1, o = {kind:'server'|'router'|'tower', live, stroke, label, a}): a server, router or data-centre tower in isometric\nfunction server(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const kind = o.kind || 'server', st = o.stroke || P.line;\n  if (kind === 'router') {\n    isoBox(c, x, y, 40, 40, 16, sc, { stroke: st, led: o.live, a: o.a });\n    c.save(); c.globalAlpha *= o.a == null ? 1 : o.a;\n    c.strokeStyle = st; c.lineWidth = 1.5; c.lineCap = 'square';\n    const a = isoPt(x, y, -12, -14, 16, sc), b = isoPt(x, y, 12, -14, 16, sc);\n    c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(a[0] - 4 * sc, a[1] - 26 * sc);\n    c.moveTo(b[0], b[1]); c.lineTo(b[0] + 4 * sc, b[1] - 26 * sc); c.stroke();\n    c.restore();\n  } else if (kind === 'tower') {\n    isoBox(c, x, y, 70, 60, 150, sc, { stroke: st, win: [3, 6], hatch: 'top', led: o.live, a: o.a });\n  } else {\n    isoBox(c, x, y, 42, 42, 92, sc, { stroke: st, slots: 6, led: o.live, a: o.a });\n  }\n  if (o.label) {\n    c.save(); c.globalAlpha *= o.a == null ? 1 : o.a;\n    c.font = FM(15, 400); c.fillStyle = P.inactive; c.textAlign = 'center'; c.textBaseline = 'top';\n    c.fillText(String(o.label).toUpperCase(), x, y + 34 * sc);\n    c.restore();\n  }\n}\n\n// house(c, x, y, sc = 1, o = {stroke, a}): a small isometric house with a hatched gable roof\nfunction house(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const w = 50, d = 40, h = 28, r = 22, hw = w / 2, hd = d / 2, st = o.stroke || P.line, lw = 1.5 / sc;\n  isoBox(c, x, y, w, d, h, sc, { stroke: st, a: o.a });\n  const g = (a, b, z) => isoPt(0, 0, a, b, z);\n  c.save();\n  c.globalAlpha *= o.a == null ? 1 : o.a;\n  c.translate(x, y); c.scale(sc, sc);\n  _poly(c, [g(-hw, -hd, h), g(hw, -hd, h), g(hw, 0, h + r), g(-hw, 0, h + r)], P.fill, st, lw);\n  _poly(c, [g(hw, hd, h), g(hw, -hd, h), g(hw, 0, h + r)], P.fill, st, lw);\n  const F = [g(-hw, hd, h), g(hw, hd, h), g(hw, 0, h + r), g(-hw, 0, h + r)];\n  _poly(c, F, P.fill, st, lw);\n  _hatch(c, F, 4, st, 0.8 / sc);\n  _poly(c, [g(-6, hd, 0), g(6, hd, 0), g(6, hd, 16), g(-6, hd, 16)], null, st, lw);\n  c.restore();\n}\n\n// device(c, x, y, sc = 1, o = {kind:'laptop'|'phone', rot = 0, stroke, a}): an isometric laptop or a plan-view phone\nfunction device(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const st = o.stroke || P.line;\n  if ((o.kind || 'laptop') === 'laptop') {\n    isoBox(c, x, y, 60, 40, 4, sc, { stroke: st, a: o.a });\n    const g = (a, b, z) => isoPt(0, 0, a, b, z);\n    c.save(); c.globalAlpha *= o.a == null ? 1 : o.a;\n    c.translate(x, y); c.scale(sc, sc);\n    _poly(c, [g(-30, -20, 4), g(30, -20, 4), g(30, -26, 44), g(-30, -26, 44)], P.fill, st, 1.5 / sc);\n    _poly(c, [g(-25, -21, 9), g(25, -21, 9), g(25, -25, 39), g(-25, -25, 39)], null, P.inactive, 1.5 / sc);\n    c.restore();\n  } else {\n    c.save(); c.globalAlpha *= o.a == null ? 1 : o.a;\n    c.translate(x, y); c.rotate(o.rot || 0); c.scale(sc, sc);\n    rr(c, -17, -31, 34, 62, 6); c.fillStyle = P.fill; c.fill();\n    c.strokeStyle = st; c.lineWidth = 1.5 / sc; c.stroke();\n    c.strokeStyle = P.inactive; c.strokeRect(-12, -23, 24, 40);\n    c.beginPath(); c.moveTo(-4, 24); c.lineTo(4, 24); c.strokeStyle = st; c.stroke();\n    c.restore();\n  }\n}\n\n// planWall(c, x0, y0, x1, y1, th = 10, o = {hatch, stroke, a}): a plan-view wall from x0, y0 to x1, y1, th thick, hatched when thick\nfunction planWall(c, x0, y0, x1, y1, th = 10, o = {}) {\n  const L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L * th / 2, ny = (x1 - x0) / L * th / 2;\n  const pts = [[x0 + nx, y0 + ny], [x1 + nx, y1 + ny], [x1 - nx, y1 - ny], [x0 - nx, y0 - ny]];\n  c.save();\n  c.globalAlpha *= o.a == null ? 1 : o.a;\n  _poly(c, pts, P.fill, o.stroke || P.line, 1.5);\n  if (o.hatch || th >= 18) _hatch(c, pts, 4, o.stroke || P.line, 0.8);\n  c.restore();\n}",
+        "scenes": {
+          "where-is-example-com": "function draw(c, s, d) {\n  const T = 'WHERE IS EXAMPLE.COM?';\n  const xs = [410, 670, 930, 1190], gy = 640, sc = 1.3;\n  const labels = ['RESOLVER', 'ROOT', '.COM TLD', 'AUTHORITY'];\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [6, 800, 460, 1.04]]);\n\n  // ground slab under the row\n  const sk = eout(seg(s, 1.3, 1.9));\n  if (sk > 0) slab(c, 800, gy + 10, 520 * sk + 1, 120, 1, { h: 6, a: sk });\n\n  // the lime route, running through the server bases (servers occlude it)\n  const pts = xs.map(x => [x, gy]);\n  const rp = eio(seg(s, 3.0, 4.6));\n  if (rp > 0) route(c, pts, rp, { lw: 5 });\n\n  // servers rise in\n  const tot = (xs[3] - xs[0]);\n  for (let i = 0; i < 4; i++) {\n    const t0 = 1.5 + i * 0.1;\n    const k = eout(seg(s, t0, t0 + 0.5));\n    if (k <= 0) continue;\n    const y = gy + (1 - k) * 60 + Math.sin(s * 1.6 + i) * 1.5 * k;\n    const reached = rp * tot >= xs[i] - xs[0] - 1 && rp > 0;\n    const p = 0.6 + 0.4 * pop(s, t0, 0.4);\n    server(c, xs[i], y, sc * p, { live: reached, label: labels[i], a: k });\n  }\n\n  // flag-tag on the last server\n  const fk = pop(s, 5.0, 0.4);\n  if (fk > 0) {\n    const top = isoPt(xs[3], gy + Math.sin(s * 1.6 + 3) * 1.5, 0, 0, 92, sc);\n    flag(c, top[0], top[1], '93.184.216.34', fk, { post: 64 });\n  }\n  c.restore();\n\n  // headline typed in letter by letter, serif caps on a rule\n  const n = Math.floor(clamp(seg(s, 0.05, 1.45)) * T.length);\n  const shown = T.slice(0, n);\n  const size = 84, hx = 800, hy = 300;\n  c.save();\n  if ('letterSpacing' in c) c.letterSpacing = Math.round(size * 0.06) + 'px';\n  c.font = FD(size, 600);\n  c.textAlign = 'left'; c.textBaseline = 'alphabetic';\n  const full = c.measureText(T).width;\n  const x0 = hx - full / 2;\n  c.fillStyle = P.line;\n  c.fillText(shown, x0, hy);\n  const sw = c.measureText(shown).width;\n  if (s < 1.9 && Math.floor(s * 4) % 2 === 0) c.fillRect(x0 + sw + 6, hy - size * 0.72, 3, size * 0.78);\n  // rule\n  const rw = 200 * eout(seg(s, 1.3, 1.9));\n  if (rw > 0) c.fillRect(hx - 100, hy + size * 0.24, rw, 2);\n  // small grey line beneath\n  const ga = eout(seg(s, 1.6, 2.1));\n  if (ga > 0) {\n    c.globalAlpha *= ga;\n    if ('letterSpacing' in c) c.letterSpacing = '2px';\n    c.font = FM(16, 400); c.fillStyle = P.inactive; c.textAlign = 'center';\n    c.fillText('HOW DNS ACTUALLY WORKS', hx, hy + size * 0.24 + 32);\n  }\n  c.restore();\n}",
+          "one-packet-twelve-hops": "function draw(c, s, d) {\n  // world layout (camera slides along the route)\n  const lap = [255, 590];\n  const R = [[385, 515], [515, 590], [645, 515]];\n  const A = [lap, R[0], R[1], R[2], [775, 590]];\n  const B = [[775, 590], [975, 475], [1175, 590], [1375, 475], [1575, 590], [1735, 498], [1885, 585]];\n  const nodes = [[975, 475], [1175, 590], [1375, 475], [1575, 590], [1735, 498]];\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [4, 800, 450, 1], [6.5, 1420, 450, 1], [8, 1440, 452, 1.02]]);\n\n  // ground slabs\n  slab(c, 470, 470, 420, 330, 1);\n  slab(c, 1175, 455, 520, 210, 1);\n  slab(c, 1930, 470, 400, 320, 1);\n\n  // ocean ripples on the middle slab\n  c.save();\n  c.strokeStyle = P.inactive; c.lineWidth = 1.5; c.lineCap = 'square';\n  c.beginPath();\n  for (let i = 0; i < 14; i++) {\n    const gx = -220 + (i % 7) * 70 + Math.sin(s * 0.8 + i) * 6, gy = -60 + Math.floor(i / 7) * 90 + (i % 2) * 30;\n    const a = isoPt(1175, 455, gx, gy, 6), b = isoPt(1175, 455, gx + 34, gy, 6);\n    c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]);\n  }\n  c.stroke();\n  c.restore();\n\n  // cable: near-white hairline under where the route will lie\n  c.save();\n  c.strokeStyle = P.line; c.lineWidth = 1.5; c.lineCap = 'square'; c.lineJoin = 'miter';\n  c.beginPath();\n  [...A, ...B.slice(1)].forEach((q, i) => (i ? c.lineTo(q[0], q[1] - 2) : c.moveTo(q[0], q[1] - 2)));\n  c.stroke();\n  c.restore();\n\n  // left city: houses\n  const LH = [[330, 400], [450, 380], [590, 400], [700, 460], [300, 680], [430, 700], [620, 680]];\n  LH.forEach((q, i) => house(c, q[0], q[1], 0.9 + 0.1 * hash(i, 3)));\n\n  // right city: tower and houses\n  server(c, 2060, 470, 0.95, { kind: 'tower' });\n  [[1780, 400], [1930, 360], [2120, 620], [1990, 680]].forEach((q, i) => house(c, q[0], q[1], 0.85 + 0.1 * hash(i, 7)));\n\n  // route timing\n  const pA = seg(s, 1.5, 4), pB = eio(seg(s, 4, 6.5));\n\n  // repeater nodes on the cable\n  nodes.forEach((q, i) => {\n    const on = s > 4 + 2.5 * (i + 1) / 6;\n    _poly(c, [[q[0] - 9, q[1]], [q[0], q[1] - 5], [q[0] + 9, q[1]], [q[0], q[1] + 5]], P.fill, on ? P.line : P.inactive, 1.5);\n  });\n\n  // route\n  route(c, A, pA, { lw: 5 });\n  const head = pB > 0 ? route(c, B, pB, { lw: 5 }) : route(c, A, pA, { lw: 0.01, a: 0 });\n\n  // laptop and routers on top\n  device(c, lap[0], lap[1] - 4, 1.2);\n  R.forEach((q, i) => {\n    const tl = 1.5 + 2.5 * (i + 1) / 4;\n    const bump = 1 + 0.12 * Math.sin(Math.PI * seg(s, tl, tl + 0.3));\n    server(c, q[0], q[1] - 4, 1.25 * bump, { kind: 'router', live: s > tl });\n  });\n\n  // destination server\n  server(c, B[6][0], B[6][1] - 4, 1.3 * (1 + 0.1 * Math.sin(Math.PI * seg(s, 6.5, 6.85))), { kind: 'server', live: s > 6.5, label: 'server' });\n\n  // moving head\n  if (s > 1.5 && s < 6.6) {\n    const h = pB > 0 ? head : (() => {\n      let tot = 0; const L = [];\n      for (let i = 1; i < A.length; i++) { L.push(Math.hypot(A[i][0] - A[i - 1][0], A[i][1] - A[i - 1][1])); tot += L[i - 1]; }\n      let left = pA * tot;\n      for (let i = 1; i < A.length; i++) { if (left <= L[i - 1]) { const f = left / L[i - 1]; return [lerp(A[i - 1][0], A[i][0], f), lerp(A[i - 1][1], A[i][1], f)]; } left -= L[i - 1]; }\n      return A[A.length - 1];\n    })();\n    c.save();\n    c.fillStyle = P.route;\n    c.beginPath(); c.arc(h[0], h[1], 7 + Math.sin(s * 10) * 1.5, 0, Math.PI * 2); c.fill();\n    c.restore();\n  }\n\n  // flag-tag: 12\n  flag(c, B[6][0] + 46, B[6][1] + 10, '12', pop(s, 6.5), { post: 150 + Math.sin(s * 2) * 2 });\n\n  c.restore();\n\n  // type, flat to the screen\n  heading(c, 'The Internet', 110, 150, s, 0.5, { size: 72, sub: 'HOW THE INTERNET ACTUALLY WORKS' });\n  heading(c, '12 Hops', 1490, 800, s, 6.5, { size: 80, align: 'right', sub: 'ONE PACKET' });\n}",
+          "signal-through-the-walls": "const RT = [560, 420];\nconst P0 = [1060, 320], PM = [1000, 470], P1 = [1110, 640], P2 = [1000, 478];\n\nfunction phonePos(s) {\n  if (s < 4) return [P0[0], P0[1] + Math.sin(s * 2.2) * 3];\n  if (s < 4.45) { const k = eio(seg(s, 4, 4.45)); return [lerp(P0[0], PM[0], k), lerp(P0[1], PM[1], k)]; }\n  if (s < 6) { const k = eio(seg(s, 4.45, 5)); return [lerp(PM[0], P1[0], k), lerp(PM[1], P1[1], k) + (s > 5 ? Math.sin(s * 2.2) * 2 : 0)]; }\n  const k = eio(seg(s, 6, 6.6));\n  return [lerp(P1[0], P2[0], k), lerp(P1[1], P2[1], k) + Math.sin(s * 2.2) * 2 * seg(s, 6.6, 7)];\n}\n\nfunction furn(c, x, y, w, h, a = 1, hatch = false) {\n  const pts = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];\n  c.save(); c.globalAlpha *= a;\n  _poly(c, pts, P.fill, P.line, 1.5);\n  if (hatch) _hatch(c, pts, 4, P.line, 0.8);\n  c.restore();\n}\n\nfunction roomLabel(c, t, x, y, a) {\n  c.save(); c.globalAlpha *= a;\n  if ('letterSpacing' in c) c.letterSpacing = '2px';\n  c.font = FM(15, 400); c.fillStyle = P.inactive; c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.fillText(t, x, y);\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const inA = eout(seg(s, 0, 0.5));\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [3.8, 800, 455, 1.02], [4.8, 860, 490, 1.08], [6.2, 860, 490, 1.08], [7, 830, 470, 1.05]]);\n\n  // floor\n  c.save(); c.globalAlpha *= inA;\n  _poly(c, [[360, 180], [1240, 180], [1240, 740], [360, 740]], P.fill, null);\n  c.restore();\n\n  // radio rings from the router (slow, grey)\n  c.save();\n  c.beginPath(); c.rect(360, 180, 880, 560); c.clip();\n  for (let i = 0; i < 4; i++) {\n    const ph = ((s / 2.6) + i / 4) % 1, r = 40 + ph * 640;\n    c.globalAlpha = (1 - ph) * 0.7 * inA;\n    c.strokeStyle = P.inactive; c.lineWidth = 1.5;\n    c.beginPath(); c.arc(RT[0], RT[1], r, 0, Math.PI * 2); c.stroke();\n  }\n  c.restore();\n\n  // furniture\n  furn(c, 410, 560, 230, 90, inA);           // sofa\n  furn(c, 410, 560, 230, 22, inA, true);     // sofa back\n  furn(c, 470, 250, 150, 90, inA);           // table\n  furn(c, 940, 200, 280, 50, inA);           // counter\n  furn(c, 1160, 250, 60, 160, inA);          // counter side\n  for (let i = 0; i < 4; i++) { c.strokeStyle = P.line; c.lineWidth = 1.5; c.strokeRect(960 + i * 64, 212, 26, 26); }\n  furn(c, 1120, 560, 90, 150, inA);          // bath tub\n  furn(c, 930, 640, 60, 70, inA);            // basin\n\n  // walls\n  const wa = { a: inA };\n  planWall(c, 360, 180, 1240, 180, 14, wa);\n  planWall(c, 1240, 180, 1240, 740, 14, wa);\n  planWall(c, 1240, 740, 360, 740, 14, wa);\n  planWall(c, 360, 740, 360, 180, 14, wa);\n  planWall(c, 900, 180, 900, 300, 14, wa);\n  // bathroom: thick hatched walls, doorway gap 960–1040\n  planWall(c, 900, 500, 900, 740, 26, wa);\n  planWall(c, 887, 500, 960, 500, 26, wa);\n  planWall(c, 1040, 500, 1240, 500, 26, wa);\n\n  roomLabel(c, 'LIVING', 640, 700, inA);\n  roomLabel(c, 'KITCHEN', 1060, 450, inA);\n  roomLabel(c, 'BATH', 1060, 700, inA);\n\n  // link\n  const ph = phonePos(s);\n  const blocked = ph[0] > 900 && ph[1] > 512;\n  if (s >= 2) {\n    if (!blocked) {\n      const p = s < 4 ? eout(seg(s, 2, 2.6)) : s >= 6 ? eout(seg(s, 6.3, 6.7)) : 1;\n      route(c, [RT, ph], p, { lw: 5 });\n    } else {\n      const ty = RT[1] + (ph[1] - RT[1]) * (887 - RT[0]) / (ph[0] - RT[0]);\n      const hit = [887, ty];\n      const sk = eout(seg(s, 4.5, 4.9));\n      const mid = [lerp(RT[0], hit[0], 0.35 + 0.65 * (1 - sk * 0.4)), lerp(RT[1], hit[1], 0.35 + 0.65 * (1 - sk * 0.4))];\n      route(c, [RT, mid], 1, { lw: 5, dash: [12, 10] });\n      cross(c, hit[0] - 14, hit[1], pop(s, 4.6) * 0.8);\n      burst(c, hit[0], hit[1], s, 4.55, { col: P.ink, n: 8, r: 50 });\n    }\n  }\n\n  // router (plan)\n  const rs = pop(s, 0.1) * (1 + Math.sin(s * 3) * 0.02);\n  if (rs > 0) {\n    c.save(); c.translate(RT[0], RT[1]); c.scale(rs, rs);\n    rr(c, -38, -22, 76, 44, 3); c.fillStyle = P.fill; c.fill();\n    c.strokeStyle = P.line; c.lineWidth = 1.5; c.stroke();\n    c.lineCap = 'square';\n    c.beginPath(); c.moveTo(-26, -22); c.lineTo(-32, -44); c.moveTo(26, -22); c.lineTo(32, -44); c.stroke();\n    c.strokeStyle = P.inactive;\n    for (let i = 0; i < 4; i++) c.strokeRect(-26 + i * 14, 4, 8, 6);\n    c.restore();\n  }\n  flag(c, RT[0] - 10, RT[1] - 30, '01', pop(s, 0.4), { post: 50 });\n\n  // phone\n  device(c, ph[0], ph[1], 1.1 * pop(s, 0.3), { kind: 'phone', rot: Math.sin(s * 1.3) * 0.04 });\n  flag(c, ph[0] + 22, ph[1] - 20, '02', pop(s, 2.1), { post: 46 });\n\n  c.restore();\n\n  heading(c, '2.4 GHz', 360, 130, s, 0.5, { size: 60, sub: 'ROUTER · ONE CHANNEL' });\n  heading(c, 'Signal Lost', 1240, 820, s, 4.0, { size: 56, align: 'right', out: 6.0 });\n}",
+          "waterfall-of-a-page-load": "function draw(c, s, d) {\n  const X0 = 330, X1 = 1430, TM = 2.0, Y0 = 300, RH = 64, AX = 760;\n  const tx = (t) => X0 + (t / TM) * (X1 - X0);\n  const ry = (i) => Y0 + i * RH;\n  const rows = [\n    ['DNS', 0, 0.15], ['TCP', 0.15, 0.35], ['TLS', 0.35, 0.6], ['HTML', 0.6, 0.95],\n    ['CSS', 0.95, 1.2], ['JS', 0.95, 1.5], ['IMAGES', 1.1, 1.9]\n  ];\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [4.6, 800, 450, 1], [6, 820, 460, 1.04]]);\n\n  // chart plate\n  const ga = eout(seg(s, 0, 0.4));\n  c.save();\n  c.globalAlpha *= ga;\n  c.fillStyle = P.fill;\n  c.fillRect(X0 - 10, Y0 - 50, X1 - X0 + 20, AX - Y0 + 50);\n  c.strokeStyle = P.line; c.lineWidth = 1.5; c.lineCap = 'square';\n  c.strokeRect(X0 - 10, Y0 - 50, X1 - X0 + 20, AX - Y0 + 50);\n  // vertical time grid\n  c.beginPath();\n  for (let k = 1; k < 10; k++) { const x = tx(k * 0.2); c.moveTo(x, Y0 - 50); c.lineTo(x, AX); }\n  c.strokeStyle = P.grid; c.lineWidth = 1; c.stroke();\n  // row rules\n  c.beginPath();\n  for (let i = 0; i < rows.length; i++) { const y = ry(i) + RH / 2; c.moveTo(X0 - 10, y); c.lineTo(X1 + 10, y); }\n  c.strokeStyle = P.grid; c.stroke();\n  // axis ticks + labels\n  c.font = FM(15, 400); c.fillStyle = P.inactive; c.textAlign = 'center'; c.textBaseline = 'top';\n  c.strokeStyle = P.line; c.lineWidth = 1.5;\n  c.beginPath();\n  for (let k = 0; k <= 10; k++) {\n    const x = tx(k * 0.2);\n    c.moveTo(x, AX); c.lineTo(x, AX + 8);\n    if (k % 2 === 0) c.fillText((k * 0.2).toFixed(1) + ' S', x, AX + 16);\n  }\n  c.stroke();\n  c.restore();\n\n  // row labels\n  for (let i = 0; i < rows.length; i++) {\n    const a = eout(seg(s, 0.1 + i * 0.06, 0.45 + i * 0.06));\n    if (a <= 0) continue;\n    c.save();\n    c.globalAlpha *= a;\n    if ('letterSpacing' in c) c.letterSpacing = '2px';\n    c.font = FM(17, 500); c.fillStyle = P.inactive; c.textAlign = 'right'; c.textBaseline = 'middle';\n    c.fillText(rows[i][0], X0 - 30 + (1 - a) * -12, ry(i));\n    c.restore();\n  }\n\n  // bars\n  for (let i = 0; i < rows.length; i++) {\n    const [, a, b] = rows[i];\n    const t0 = 1.0 + i * 0.25, p = eout(seg(s, t0, t0 + 0.5));\n    if (p <= 0) continue;\n    const x = tx(a), w = Math.max(2, (tx(b) - x) * p), h = 34;\n    c.fillStyle = P.fill;\n    c.fillRect(x, ry(i) - h / 2, w, h);\n    c.strokeStyle = P.line; c.lineWidth = 1.5; c.lineCap = 'square';\n    c.strokeRect(x, ry(i) - h / 2, w, h);\n    if (i === 6) _hatch(c, [[x, ry(i) - h / 2], [x + w, ry(i) - h / 2], [x + w, ry(i) + h / 2], [x, ry(i) + h / 2]], 6, P.line, 0.8);\n    const la = eout(seg(s, t0 + 0.4, t0 + 0.7));\n    if (la > 0) {\n      c.save(); c.globalAlpha *= la;\n      c.font = FM(14, 400); c.fillStyle = P.inactive; c.textAlign = 'left'; c.textBaseline = 'middle';\n      c.fillText(Math.round((b - a) * 1000) + ' MS', tx(b) + 12, ry(i));\n      c.restore();\n    }\n  }\n\n  // critical path\n  const rp = eio(seg(s, 3.5, 4.8));\n  const pts = [\n    [tx(0), ry(0)], [tx(0.15), ry(0)], [tx(0.15), ry(2)], [tx(0.6), ry(2)],\n    [tx(0.6), ry(3)], [tx(0.95), ry(3)], [tx(0.95), ry(4)], [tx(1.2), ry(4)]\n  ];\n  if (rp > 0) {\n    const hd = route(c, pts, rp, { lw: 5 });\n    const pr = 7 + (s > 4.8 ? Math.sin(s * 5) * 1.5 : 0);\n    c.fillStyle = P.route; c.beginPath(); c.arc(hd[0], hd[1], pr, 0, Math.PI * 2); c.fill();\n  }\n  const cpa = eout(seg(s, 4.0, 4.4));\n  if (cpa > 0) {\n    c.save(); c.globalAlpha *= cpa;\n    if ('letterSpacing' in c) c.letterSpacing = '2px';\n    c.font = FM(14, 500); c.fillStyle = P.inactive; c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillText('CRITICAL PATH', tx(0.62), ry(2) + 30);\n    c.restore();\n  }\n\n  // first paint flag\n  const fp = eout(seg(s, 5.0, 5.45));\n  if (fp > 0) {\n    const x = tx(1.2);\n    flag(c, x, AX, '1.2 S', pop(s, 5.0, 0.3), { post: 20 + (AX - Y0 + 75) * fp });\n  }\n  c.restore();\n\n  heading(c, 'Page Load', 110, 150, s, 0.5, { size: 64, sub: 'WATERFALL · 7 REQUESTS · 0–2.0 S' });\n  heading(c, 'First Paint', 1490, 150, s, 5.0, { size: 56, align: 'right' });\n}",
+          "the-edge-answers-first": "function _line(c, pts, col, lw, a) {\n  if (a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.lineJoin = 'round';\n  c.beginPath();\n  pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])));\n  c.stroke();\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const OUT = [[300, 620], [646, 420], [869, 549], [1299, 300]];\n  const LONG = OUT.concat(OUT.map(([x, y]) => [x, y + 16]).reverse());\n  const SOUT = [[420, 740], [565, 656], [640, 700]];\n  const SHORT = SOUT.concat(SOUT.map(([x, y]) => [x, y + 14]).reverse());\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [4, 780, 470, 1.03], [5.2, 700, 560, 1.12], [7, 690, 570, 1.14]]);\n\n  // ground slabs: near diorama and the far origin plot\n  slab(c, 560, 640, 700, 720, 1);\n  slab(c, 1300, 320, 260, 260, eout(seg(s, 0.1, 0.6)));\n\n  // the long route: lime while live, grey once the edge answers\n  const k = eio(seg(s, 5, 5.6));\n  _line(c, LONG, P.inactive, 2.5, k);\n  const lp = eio(seg(s, 1.5, 3.6));\n  const head = route(c, LONG, lp, { lw: 5, a: 1 - k });\n  if (lp > 0 && lp < 1) dot(c, head[0], head[1], 7, { fill: P.line, shadow: false });\n\n  // the short route from the second house\n  const sp = eout(seg(s, 5, 5.7));\n  const sh = route(c, SHORT, sp, { lw: 6 });\n  if (sp > 0 && sp < 1) dot(c, sh[0], sh[1], 7, { fill: P.line, shadow: false });\n\n  // objects, back to front\n  const bob = (i) => Math.sin(s * 1.6 + i) * 0;\n  server(c, 1300, 300, 1.1 * pop(s, 0.5, 0.45), { kind: 'tower', label: 'ORIGIN', live: s > 3 && s < 5 });\n  server(c, 760, 420, 0.85 * pop(s, 0.35), { label: 'EDGE' });\n  house(c, 220, 500, 1.2 * pop(s, 0.2));\n  house(c, 300, 620, 1.3 * pop(s, 0.1));\n  server(c, 980, 700, 0.85 * pop(s, 0.4), { label: 'EDGE' });\n  server(c, 640, 700, 0.95 * pop(s, 0.3), { label: 'EDGE', live: s > 4 });\n  house(c, 420, 740, 1.3 * pop(s, 0.15));\n\n  // the cached copy on the nearest edge\n  const fy = 700 - 92 * 0.95 + Math.sin(s * 2.2) * 2;\n  flag(c, 640, fy, 'COPY', pop(s, 4, 0.4), { post: 60 });\n  burst(c, 640, 640, s, 5.65, { col: P.line, n: 8, r: 60 });\n  c.restore();\n\n  // annotations, flat to the screen\n  heading(c, '220 ms', 120, 180, s, 1.5, { size: 88, sub: 'TO THE ORIGIN AND BACK', out: 4.7 });\n  heading(c, '18 ms', 120, 180, s, 5.0, { size: 88, sub: 'FROM THE NEAREST EDGE' });\n}"
+        },
+        "at": 1791048203341,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.077397
+      }
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "id": "penil-drawing-cherry-sky",
+  "name": "Penil Drawing · Cherry Sky",
+  "at": 1791048166952,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1791048166952,
+      "notes": "The same hand as Penil Drawing — coloured pencil and graphite with visible directional strokes, a thin wobbly graphite outline, chunky rounded-box characters with dot eyes, one horizon line, lots of empty paper, monospace labels on near-black chips — in a cooler palette: pale sky-blue paper, sky-grey devices instead of putty, and a cherry-red box mascot as the hero, shaded in deep cherry. Fresh and bright, the cherry the only warm thing on the page.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "inside-the-cpu-city",
+          "title": "Inside the CPU City",
+          "perspective": "isometric diorama",
+          "domain": "How a CPU Actually Works",
+          "brief": "An isometric pencil-drawn CPU die is laid out as a busy little town of chunky blocks: fetch, decode, ALU, registers and cache, joined by ruled wire roads. A small cherry instruction block travels the loop, and each unit it passes lights cherry and puffs. This is the dense scene and tests a crowd of small parts.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Diorama at rest, sky-grey blocks on a paper slab with hatched contact shadow"
+            ],
+            [
+              2,
+              "Cherry instruction cube leaves cache and slides along the wire to fetch, then decode"
+            ],
+            [
+              4.5,
+              "Reaches the ALU, which squashes and stretches as it computes"
+            ],
+            [
+              6,
+              "Result cube drops into the registers and the cycle tick-mark pencils in"
+            ]
+          ],
+          "type": [
+            [
+              2,
+              "FETCH"
+            ],
+            [
+              3.5,
+              "DECODE"
+            ]
+          ]
+        },
+        {
+          "id": "the-server-hall",
+          "title": "The Server Hall",
+          "perspective": "wide establishing shot",
+          "domain": "How Millions of Servers Work Together",
+          "brief": "Wide shot of a dim data hall whose rows of identical racks recede to a vanishing point, the paper toned down to cool grey. Only tiny cherry status LEDs glow. The camera dollies slowly forward as the LEDs ripple on in a wave. This tests a dark scene and a crowd of similar parts.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Near-dark hall, racks as faint graphite silhouettes"
+            ],
+            [
+              2,
+              "Camera begins a slow push down the centre aisle"
+            ],
+            [
+              4,
+              "A ripple of cherry LEDs runs rack to rack into the distance"
+            ],
+            [
+              7,
+              "The tiny cherry box mascot stands small at the far end of the aisle"
+            ]
+          ],
+          "type": [
+            [
+              4.5,
+              "ONE OF MILLIONS"
+            ]
+          ]
+        },
+        {
+          "id": "trapped-electrons",
+          "title": "Trapped Electrons",
+          "perspective": "cutaway or cross-section",
+          "domain": "How SSDs Actually Store Data",
+          "brief": "An SSD in side cross-section, its casing sliced open to show a stack of NAND layers, then a zoom into one cell drawn as layered pencil bands. Cherry electron dots tunnel up into the floating gate and stay stuck there.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Sky-grey SSD stick on the ground line, a slice line pencilled across it"
+            ],
+            [
+              1.5,
+              "Top half lifts away to reveal stacked NAND layers in hatched cross-section"
+            ],
+            [
+              3.5,
+              "Zoom into one cell with gate, oxide and channel labelled by chips"
+            ],
+            [
+              5,
+              "Cherry dots tunnel into the floating gate and the cell flips to '0'"
+            ]
+          ],
+          "type": [
+            [
+              3.5,
+              "FLOATING GATE"
+            ],
+            [
+              5.5,
+              "BIT = 0"
+            ]
+          ]
+        },
+        {
+          "id": "where-is-example-com",
+          "title": "Where Is Example.com",
+          "perspective": "typography-led title card",
+          "domain": "How DNS Actually Works",
+          "brief": "Pale sky paper, nearly empty. A heavy condensed all-caps title pencils in stroke by stroke at the centre-left with a cherry pill below it, and a tiny graphite globe sits far off at bottom-right. This is the sparse scene, with type as the hero, and tests a big empty space.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "Blank pale sky paper with faint specks"
+            ],
+            [
+              0.8,
+              "Title letters hatch in left to right"
+            ],
+            [
+              2.5,
+              "Cherry pill chip slides up beneath with the domain in monospace"
+            ],
+            [
+              3.8,
+              "The pill's text resolves into an IP address"
+            ]
+          ],
+          "type": [
+            [
+              0.8,
+              "WHERE DOES IT LIVE?"
+            ],
+            [
+              2.5,
+              "example.com"
+            ]
+          ]
+        },
+        {
+          "id": "password-into-mush",
+          "title": "Password Into Mush",
+          "perspective": "character moment",
+          "domain": "How Passwords Are Actually Stored",
+          "brief": "The cherry box mascot stands on the ground line holding a pale sky card reading 'hunter2', next to a chunky grey hash grinder. It feeds the card in and gets back an unreadable strip, then stares at it with flat, unimpressed eyes.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Mascot proudly holds up the password card"
+            ],
+            [
+              1.5,
+              "Feeds it into the grinder, which shakes with pencil motion lines"
+            ],
+            [
+              3,
+              "A long strip of gibberish curls out of the slot"
+            ],
+            [
+              4.5,
+              "Mascot looks at the strip, then deadpans at camera"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "hunter2"
+            ],
+            [
+              3,
+              "f52fbd32b2b3b86f…"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "toon",
+        "medium": "Hand-drawn colored-pencil and graphite illustration on paper, animated as a 2D cut-out. The shapes are soft, chunky and rounded-boxy. Fills are laid in with visible pencil strokes, and a thin dark graphite outline wobbles slightly.",
+        "palette": {
+          "paper": "#E9EEF3",
+          "inks": [
+            {
+              "color": "#2A2D35",
+              "role": "cool graphite outline, eyes, ground line and hatched shadow"
+            },
+            {
+              "color": "#D9363E",
+              "role": "cherry: the character, the active part, the thing to watch"
+            },
+            {
+              "color": "#9E1F2B",
+              "role": "deep cherry pencil shading, darker edges and folds"
+            },
+            {
+              "color": "#C9D6E2",
+              "role": "pale sky-grey for devices, casings and inactive parts"
+            },
+            {
+              "color": "#1C1F26",
+              "role": "near-black rounded chips behind monospace labels"
+            },
+            {
+              "color": "#DCE8F3",
+              "role": "alternate pale sky paper for title cards and calm scenes"
+            }
+          ],
+          "limit": 6
+        },
+        "texture": "Visible pencil tooth inside every fill: short directional strokes about 2–4 px at 1080p, with slightly darker strokes along the edges. There are faint paper fibres and scattered graphite specks across the background. No halftone.",
+        "shading": "Light comes from the upper-left. Form is built by layering denser pencil strokes of a darker tone of the same hue on the right and lower faces, with a lighter, less-filled band on the left. There are no smooth gradients and no specular highlights. A lit face is only a few lighter strokes.",
+        "shadows": "Contact shadows are flat horizontal smudges of graphite hatching directly under objects, soft at the ends and darkest at the centre. Cast shadows are rare and shown as loose grey cross-hatching. Shadows are never colored.",
+        "line": "Thin graphite outline about 2–3 px with slight wobble and pressure variation, closed around every shape. Inner details such as seams, buttons and eyes are the same pencil line. The ground is a single long thin ruled line.",
+        "camera": {
+          "projection": "orthographic",
+          "note": "Mostly front-on at subject height, with the subject small and centred on a single ground line and lots of paper around it. Other projections are allowed when the moment needs them, but objects keep the same flat, slightly squashed toy proportions."
+        },
+        "composition": "Sparse and centred. One small hero group sits on a horizon line, and 60–80% of the frame is empty textured paper. Supporting UI or labels sit pinned to the corners. Busy scenes are still arranged as tidy rows or grids of identical chunky units.",
+        "type": "Two voices. Labels and UI use a monospace face (JetBrains Mono-like) in pale sky on near-black rounded-corner chips, sometimes led by a small cherry ✦. Hero titles use a heavy condensed grotesque in graphite, all caps, set big on the paper with tight leading. Small captions are spaced-out monospace caps in grey.",
+        "signatures": [
+          "Every coloured fill shows visible directional pencil strokes and paper tooth, never flat vector colour",
+          "Thin wobbly graphite outline closes every shape",
+          "Chunky rounded boxes with simple dot eyes, often a cherry-red box mascot, on pale sky-blue paper",
+          "A single hand-ruled horizon line with a hatched graphite contact smudge under the subject",
+          "Monospace text on near-black rounded chips, with a cherry ✦ or cherry pill as the accent"
+        ],
+        "avoid": [
+          "Orange, rust or warm beige paper",
+          "Clean flat vector fills or smooth gradients",
+          "Glossy 3D rendering, specular highlights or bloom",
+          "Pink or washed-out red: the cherry is deep and saturated",
+          "Thick black cartoon outlines or cel shading",
+          "Saturated multi-colour palettes or neon",
+          "Dense full-bleed backgrounds"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "cherry pencil fill on the part"
+          },
+          {
+            "label": "inactive",
+            "treatment": "pale sky-grey with sparse strokes"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a near-black chip with a cherry ✦ beside it"
+          },
+          {
+            "label": "error",
+            "treatment": "the mascot frowns and a graphite scribble crosses the part"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "const P = {\n  bg: '#E9EEF3', bg2: '#DCE8F3', ink: '#2A2D35', ind: '#DCE8F3',\n  muted: '#5E6573', dim: '#C9D6E2', shadow: '#B7C2CE', deep: '#1C1F26',\n  accent: '#D9363E', warn: '#9E1F2B',\n  // colour language\n  line: '#2A2D35',   // graphite outline, eyes, ground line, hatched shadow\n  active: '#D9363E', // cherry: the character, the active part, the thing to watch\n  fold: '#9E1F2B',   // deep cherry pencil shading, darker edges and folds\n  device: '#C9D6E2', // pale sky-grey devices, casings, inactive parts\n  chip: '#1C1F26',   // near-black chips behind mono labels\n  calm: '#DCE8F3',   // alternate pale sky paper, cards, calm scenes\n  // tints\n  deviceShade: '#9FB0C2', dusk: '#7E8896', paper: '#F4F7FA'\n};\n\nconst LOOK = {\n  shadow: false,\n  r: 14,\n  line: { col: '#2A2D35', lw: 2.4 },\n  font: '\"Roboto Condensed\", \"Archivo Variable\", sans-serif',\n  weight: 700,\n  mono: '\"JetBrains Mono\", \"DM Mono\", monospace'\n};\n\nfunction background(c, s) {\n  c.fillStyle = P.bg; c.fillRect(0, 0, W, H);\n  const b = Math.floor(s * 4) % 3;\n  c.save();\n  c.translate(b * 5, b * 3);\n  c.globalAlpha = .5; c.fillStyle = texture('grain', { col: P.shadow, size: 2, density: .18 });\n  c.fillRect(-10, -10, W + 20, H + 20);\n  c.globalAlpha = .35; c.fillStyle = texture('grain', { col: P.line, size: 1.2, density: .015 });\n  c.fillRect(-10, -10, W + 20, H + 20);\n  c.restore();\n  c.save();\n  c.strokeStyle = P.dusk; c.lineWidth = 1; c.globalAlpha = .12; c.beginPath();\n  for (let i = 0; i < 36; i++) {\n    const x = hash(i, 1) * W, y = hash(i, 2) * H, L = 20 + hash(i, 3) * 50, a = hash(i, 4) * Math.PI;\n    c.moveTo(x, y);\n    c.quadraticCurveTo(x + Math.cos(a) * L * .5 + 5, y + Math.sin(a) * L * .5 - 4, x + Math.cos(a) * L, y + Math.sin(a) * L);\n  }\n  c.stroke();\n  c.restore();\n  vignette(c, .18);\n}\n\nfunction overlay(c, s) {\n  grain(c, s, { amount: .07, col: P.line, size: 1.6, density: .3, boil: 8 });\n}\n\n// --- internal pencil primitives ---\nfunction bseed(s, seed) { return seed * 13 + (Math.floor((s || 0) * 6) % 3) * 97; }\n\n// wobbly rounded-rect path centred on x, y\nfunction wob(c, x, y, w, h, r, seed = 1, amp = 1.3) {\n  const x0 = x - w / 2, y0 = y - h / 2;\n  r = Math.max(0, Math.min(r, w / 2 - 1, h / 2 - 1));\n  const cs = [[x0 + w - r, y0 + r, -Math.PI / 2], [x0 + w - r, y0 + h - r, 0], [x0 + r, y0 + h - r, Math.PI / 2], [x0 + r, y0 + r, Math.PI]];\n  const pts = [];\n  cs.forEach(k => { for (let j = 0; j <= 4; j++) { const a = k[2] + j / 4 * Math.PI / 2; pts.push([k[0] + Math.cos(a) * r, k[1] + Math.sin(a) * r]); } });\n  c.beginPath();\n  const n = pts.length;\n  for (let i = 0; i < n; i++) {\n    const p = pts[i], q = pts[(i + 1) % n];\n    const jx = (hash(i, seed) - .5) * amp * 2, jy = (hash(seed, i) - .5) * amp * 2;\n    if (i === 0) c.moveTo(p[0] + jx, p[1] + jy); else c.lineTo(p[0] + jx, p[1] + jy);\n    const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), m = Math.floor(L / 40);\n    for (let k = 1; k <= m; k++) {\n      const t = k / (m + 1);\n      c.lineTo(p[0] + dx * t + (hash(i * 7 + k, seed + 3) - .5) * amp * 2, p[1] + dy * t + (hash(seed + 5, i * 7 + k) - .5) * amp * 2);\n    }\n  }\n  c.closePath();\n}\n\n// fills the current path with pencil strokes: light band left, dense shade right and below\nfunction pencilShade(c, x0, y0, w, h, fill, shade) {\n  c.fillStyle = fill; c.fill();\n  c.save(); c.clip();\n  c.globalAlpha = .5; c.fillStyle = texture('hatch', { col: P.paper, gap: 7, lw: 1.6, angle: -.9 });\n  c.fillRect(x0, y0, w * .3, h);\n  c.globalAlpha = .55; c.fillStyle = texture('hatch', { col: shade, gap: 4, lw: 1.8, angle: -.9 });\n  c.fillRect(x0 + w * .6, y0, w * .4 + 2, h);\n  c.fillRect(x0, y0 + h * .72, w, h * .28 + 2);\n  c.globalAlpha = .35; c.fillStyle = texture('grain', { col: shade, size: 2, density: .3 });\n  c.fillRect(x0, y0, w, h);\n  c.globalAlpha = .4; c.strokeStyle = shade; c.lineWidth = 6; c.stroke();\n  c.restore();\n}\n\nfunction pencilLine(c, lw = 2.4) { c.strokeStyle = P.line; c.lineWidth = lw; c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke(); }\n\n// --- helpers for scenes ---\n\n// pbox(c, x, y, w, h, {fill, shade, r, seed, s, sq, sc, a, line}): pencil-shaded wobbly rounded box centred on x, y; squash anchors at its base\nfunction pbox(c, x, y, w, h, o = {}) {\n  const { fill = P.device, shade = P.deviceShade, r = 14, seed = 1, s = 0, sq = 0, sc = 1, a = 1, line = true } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save(); c.globalAlpha *= a;\n  c.translate(x, y + h / 2 * sc); c.scale(sc * (1 + sq), sc * (1 - sq)); c.translate(0, -h / 2);\n  const k = bseed(s, seed);\n  wob(c, 0, 0, w, h, r, k);\n  pencilShade(c, -w / 2, -h / 2, w, h, fill, shade);\n  if (line) { pencilLine(c, 2.4); c.globalAlpha *= .45; wob(c, 0, 0, w, h, r, k + 7, 1.8); pencilLine(c, 1); }\n  c.restore();\n}\n\n// smudge(c, x, y, w, a = 1): hatched graphite contact shadow centred on x, y, w wide\nfunction smudge(c, x, y, w, a = 1) {\n  if (w <= 0 || a <= 0) return;\n  c.save(); c.globalAlpha *= .5 * a;\n  c.beginPath(); c.ellipse(x, y, w / 2, Math.max(2, w * .06), 0, 0, Math.PI * 2);\n  c.fillStyle = texture('hatch', { col: P.line, gap: 4, lw: 1.3, angle: .25 }); c.fill();\n  c.beginPath(); c.ellipse(x, y, w * .3, Math.max(1.5, w * .035), 0, 0, Math.PI * 2);\n  c.fillStyle = texture('hatch', { col: P.line, gap: 3, lw: 1.4, angle: -.4 }); c.fill();\n  c.restore();\n}\n\n// groundLine(c, y, {x0, x1, s, col, a}): the single hand-ruled horizon line\nfunction groundLine(c, y, o = {}) {\n  const { x0 = 80, x1 = 1520, s = 0, col = P.line, a = 1 } = o;\n  const k = bseed(s, 4);\n  c.save(); c.globalAlpha *= a; c.strokeStyle = col; c.lineCap = 'round';\n  for (let pass = 0; pass < 2; pass++) {\n    c.lineWidth = pass ? .8 : 2; c.globalAlpha = a * (pass ? .4 : .9);\n    c.beginPath();\n    const n = 14;\n    for (let i = 0; i <= n; i++) {\n      const xx = lerp(x0, x1, i / n), yy = y + (hash(i, k + pass) - .5) * 1.4 + pass * 1.2;\n      i ? c.lineTo(xx, yy) : c.moveTo(xx, yy);\n    }\n    c.stroke();\n  }\n  c.restore();\n}\n\n// mascot(c, x, y, sc = 1, {s, mood:'open'|'happy'|'flat', look, sq, reach, a, seed}): cherry box hero, x, y = body centre, feet at y + 88*sc; returns right hand [x, y]\nfunction mascot(c, x, y, sc = 1, o = {}) {\n  const { s = 0, mood = 'open', look = 0, sq = 0, reach = 0, a = 1, seed = 3 } = o;\n  const re = [lerp(98, 122, reach), lerp(48, -4, reach)];\n  if (sc <= 0) return [x + re[0] * sc, y + re[1] * sc];\n  c.save(); c.globalAlpha *= a; c.translate(x, y); c.scale(sc, sc);\n  smudge(c, 0, 90, 180);\n  c.fillStyle = P.line;\n  rr(c, -40, 60, 16, 28, 6); c.fill(); rr(c, 24, 60, 16, 28, 6); c.fill();\n  // arms\n  c.beginPath(); c.moveTo(-72, 12); c.quadraticCurveTo(-92, 26, -96, 48);\n  c.moveTo(72, 12); c.quadraticCurveTo(lerp(92, 100, reach), lerp(26, 6, reach), re[0], re[1]);\n  pencilLine(c, 4);\n  dot(c, -96, 48, 6, { fill: P.line, shadow: false });\n  dot(c, re[0], re[1], 6, { fill: P.line, shadow: false });\n  pbox(c, 0, 0, 150, 130, { fill: P.active, shade: P.fold, r: 26, seed, s, sq });\n  const yo = -sq * 40, blink = mood !== 'flat' && (s % 3.3) < .12;\n  for (const ex of [-28 + look, 28 + look]) {\n    const ey = -12 + yo;\n    c.fillStyle = P.line; c.strokeStyle = P.line; c.lineCap = 'round';\n    if (blink) { c.beginPath(); c.moveTo(ex - 8, ey); c.lineTo(ex + 8, ey); c.lineWidth = 3; c.stroke(); }\n    else if (mood === 'happy') { c.beginPath(); c.arc(ex, ey + 4, 8, Math.PI * 1.1, Math.PI * 1.9); c.lineWidth = 3.5; c.stroke(); }\n    else if (mood === 'flat') {\n      c.beginPath(); c.arc(ex, ey + 1, 8, 0, Math.PI); c.fill();\n      c.beginPath(); c.moveTo(ex - 11, ey + 1); c.lineTo(ex + 11, ey + 1); c.lineWidth = 2.6; c.stroke();\n    } else { c.beginPath(); c.arc(ex, ey, 8, 0, Math.PI * 2); c.fill(); }\n  }\n  if (mood === 'flat') { c.beginPath(); c.moveTo(-14 + look, 24 + yo); c.lineTo(14 + look, 24 + yo); pencilLine(c, 2.6); }\n  if (mood === 'happy') { c.beginPath(); c.arc(look, 16 + yo, 12, .2, Math.PI - .2); pencilLine(c, 2.6); }\n  c.restore();\n  return [x + re[0] * sc, y + re[1] * sc];\n}\n\n// chip(c, text, x, y, sc = 1, {size, star, a, fill, col}): mono label on a near-black rounded chip, optional cherry ✦\nfunction chip(c, text, x, y, sc = 1, o = {}) {\n  const { size = 26, star = false, a = 1, fill = P.chip, col = P.ind } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save(); c.globalAlpha *= a; c.translate(x, y); c.scale(sc, sc);\n  c.font = FM(size, 500);\n  const lab = String(text), tw = c.measureText(lab).width, sw = star ? size * 1.1 : 0;\n  const w = tw + sw + size * 1.1, h = size * 1.7;\n  c.fillStyle = fill; rr(c, -w / 2, -h / 2, w, h, h * .32); c.fill();\n  c.textBaseline = 'middle'; c.textAlign = 'left';\n  let tx = -w / 2 + size * .55;\n  if (star) { c.fillStyle = P.active; c.fillText('✦', tx, 1); tx += sw; }\n  c.fillStyle = col; c.fillText(lab, tx, 1);\n  c.restore();\n}\n\nfunction isoFace(c, pts, fill, shade, k, seed) {\n  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;\n  c.beginPath();\n  pts.forEach((p, i) => {\n    const px = p[0] + (hash(i, seed) - .5) * 1.6, py = p[1] + (hash(seed, i + 9) - .5) * 1.6;\n    i ? c.lineTo(px, py) : c.moveTo(px, py);\n    x0 = Math.min(x0, px); y0 = Math.min(y0, py); x1 = Math.max(x1, px); y1 = Math.max(y1, py);\n  });\n  c.closePath();\n  c.fillStyle = fill; c.fill();\n  c.save(); c.clip();\n  if (k > 0) { c.globalAlpha *= k; c.fillStyle = texture('hatch', { col: shade, gap: 4, lw: 1.6, angle: -.9 }); c.fillRect(x0, y0, x1 - x0, y1 - y0); }\n  c.globalAlpha = .3; c.fillStyle = texture('grain', { col: shade, size: 2, density: .3 }); c.fillRect(x0, y0, x1 - x0, y1 - y0);\n  c.restore();\n  pencilLine(c, 2);\n}\n\n// isoBlock(c, x, y, w, d, h, {lit 0..1, puff 0..1, label, s, seed, a}): isometric chunky block, x, y = centre of its footprint on the ground\nfunction isoBlock(c, x, y, w, d, h, o = {}) {\n  const { lit = 0, puff = 0, label, s = 0, seed = 1, a = 1 } = o;\n  const cx = Math.cos(Math.PI / 6), sn = .5;\n  const pt = (u, v, z) => [x + (u - v) * cx, y + (u + v) * sn - z];\n  const u = w / 2, v = d / 2, k = bseed(s, seed);\n  const top = [pt(-u, -v, h), pt(u, -v, h), pt(u, v, h), pt(-u, v, h)];\n  const left = [pt(-u, v, 0), pt(u, v, 0), pt(u, v, h), pt(-u, v, h)];\n  const right = [pt(u, -v, 0), pt(u, v, 0), pt(u, v, h), pt(u, -v, h)];\n  c.save(); c.globalAlpha *= a;\n  const paint = (cTop, cSide, cShade) => {\n    isoFace(c, left, cSide, cShade, .3, k + 1);\n    isoFace(c, right, cSide, cShade, .75, k + 2);\n    isoFace(c, top, cTop, cShade, 0, k + 3);\n  };\n  paint(P.calm, P.device, P.deviceShade);\n  if (lit > 0) { c.globalAlpha *= lit; paint(P.active, P.active, P.fold); c.globalAlpha = a; }\n  if (puff > 0 && puff < 1) {\n    c.globalAlpha = a * (1 - puff);\n    for (let i = 0; i < 3; i++) {\n      const px = x + (i - 1) * 18, py = y - h - 20 - puff * 50 - i % 2 * 10, pr = 8 + puff * 14 + i * 3;\n      c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2); c.fillStyle = P.paper; c.fill(); pencilLine(c, 1.6);\n    }\n    c.globalAlpha = a;\n  }\n  if (label) chip(c, label, x, y - h, .62);\n  c.restore();\n}\n\n// rack(c, x, y, sc = 1, {on 0..1 fraction of LEDs lit, leds [0..1 per unit], n, fill, shade, s, seed}): front-on server rack centred on x, y (320 tall at sc 1)\nfunction rack(c, x, y, sc = 1, o = {}) {\n  const { on = 0, leds, n = 7, fill = P.device, shade = P.deviceShade, s = 0, seed = 2 } = o;\n  if (sc <= 0) return;\n  const w = 130, h = 320;\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  smudge(c, 0, h / 2 + 4, w * 1.3);\n  pbox(c, 0, 0, w, h, { fill, shade, r: 8, seed, s });\n  const step = (h - 40) / n;\n  for (let i = 0; i < n; i++) {\n    const sy = -h / 2 + 20 + i * step;\n    c.beginPath(); c.rect(-w / 2 + 14, sy + 4, w - 28, step - 8); pencilLine(c, 1.4);\n    c.beginPath(); c.moveTo(-w / 2 + 22, sy + step / 2); c.lineTo(10, sy + step / 2); pencilLine(c, 1);\n    const lv = leds ? clamp(leds[i] || 0) : (on * n > i ? 1 : 0);\n    const lx = w / 2 - 26, ly = sy + step / 2;\n    c.fillStyle = P.line; c.globalAlpha = .5; c.beginPath(); c.arc(lx, ly, 5, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1;\n    if (lv > 0) {\n      c.globalAlpha = .22 * lv; c.fillStyle = P.active; c.beginPath(); c.arc(lx, ly, 12, 0, Math.PI * 2); c.fill();\n      c.globalAlpha = lv; c.beginPath(); c.arc(lx, ly, 5.5, 0, Math.PI * 2); c.fill(); pencilLine(c, 1.2);\n      c.globalAlpha = 1;\n    }\n  }\n  c.restore();\n}\n\n// globe(c, x, y, r, s, {a}): small graphite-pencilled globe with turning meridians, centred on x, y\nfunction globe(c, x, y, r, s, o = {}) {\n  const { a = 1 } = o;\n  if (r <= 0) return;\n  c.save(); c.globalAlpha *= a;\n  smudge(c, x, y + r + 6, r * 1.6);\n  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);\n  pencilShade(c, x - r, y - r, 2 * r, 2 * r, P.calm, P.deviceShade);\n  c.save(); c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.clip();\n  c.beginPath();\n  for (let k = 0; k < 3; k++) {\n    const ph = s * .6 + k * Math.PI / 3, rx = Math.abs(Math.cos(ph)) * r;\n    c.moveTo(x + rx, y); c.ellipse(x, y, Math.max(.5, rx), r, 0, 0, Math.PI * 2);\n  }\n  c.moveTo(x - r, y); c.lineTo(x + r, y);\n  c.moveTo(x - r, y - r * .5); c.lineTo(x + r, y - r * .5);\n  c.moveTo(x - r, y + r * .5); c.lineTo(x + r, y + r * .5);\n  c.globalAlpha *= .7; pencilLine(c, 1.3);\n  c.restore();\n  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); pencilLine(c, 2.2);\n  c.restore();\n}\n\n// card(c, text, x, y, sc = 1, {w, h, mush 0..1, rot, s, seed, size}): pale sky card with mono text; mush scrambles it into an unreadable strip\nfunction card(c, text, x, y, sc = 1, o = {}) {\n  const { w = 230, h = 110, mush = 0, rot = 0, s = 0, seed = 5, size = 36 } = o;\n  if (sc <= 0) return;\n  c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc);\n  pbox(c, 0, 0, w, h, { fill: P.calm, shade: P.device, r: 8, seed, s });\n  c.font = FM(size, 500); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = P.line;\n  const g = '#%&@$*?!~/\\\\=', str = String(text), f = Math.floor(s * 10);\n  let out = '';\n  for (let i = 0; i < str.length; i++) out += hash(i, seed) < mush ? g[Math.floor(hash(i + f, seed + 2) * g.length)] : str[i];\n  c.fillText(out, 0, 2);\n  if (mush > .5) {\n    c.save(); c.globalAlpha = (mush - .5) * 1.4; c.beginPath();\n    for (let i = 0; i < 4; i++) { const yy = -h * .25 + i * h * .16; c.moveTo(-w * .38, yy + hash(i, seed) * 6); c.lineTo(w * .38, yy + hash(seed, i) * 6); }\n    pencilLine(c, 1.4); c.restore();\n  }\n  c.restore();\n}\n\n// grinder(c, x, y, sc = 1, {s, spin radians, label}): chunky grey hash grinder centred on x, y; returns {in:[x,y] top slot, out:[x,y] side slot}\nfunction grinder(c, x, y, sc = 1, o = {}) {\n  const { s = 0, spin = 0, label = 'HASH' } = o;\n  const ports = { in: [x - 10 * sc, y - 150 * sc], out: [x + 152 * sc, y + 72 * sc] };\n  if (sc <= 0) return ports;\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  smudge(c, 0, 130, 320);\n  c.fillStyle = P.line; rr(c, -110, 112, 30, 18, 5); c.fill(); rr(c, 80, 112, 30, 18, 5); c.fill();\n  // hopper\n  c.beginPath(); c.moveTo(-90, -168); c.lineTo(70, -168); c.lineTo(40, -112); c.lineTo(-60, -112); c.closePath();\n  pencilShade(c, -90, -168, 160, 56, P.device, P.deviceShade); pencilLine(c, 2.4);\n  pbox(c, 0, 0, 280, 230, { fill: P.device, shade: P.deviceShade, r: 30, seed: 9, s });\n  c.fillStyle = P.line; rr(c, -60, -128, 100, 12, 5); c.fill();\n  // window with turning gear\n  c.beginPath(); c.arc(-30, -5, 62, 0, Math.PI * 2); c.fillStyle = P.calm; c.fill(); pencilLine(c, 2.4);\n  c.save(); c.translate(-30, -5); c.rotate(spin); c.beginPath();\n  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; c.moveTo(Math.cos(a) * 30, Math.sin(a) * 30); c.lineTo(Math.cos(a) * 48, Math.sin(a) * 48); }\n  c.moveTo(30, 0); c.arc(0, 0, 30, 0, Math.PI * 2); pencilLine(c, 3);\n  c.beginPath(); c.arc(0, 0, 8, 0, Math.PI * 2); c.fillStyle = P.line; c.fill();\n  c.restore();\n  // crank\n  c.save(); c.translate(150, -20);\n  c.beginPath(); c.arc(0, 0, 26, 0, Math.PI * 2); pencilShade(c, -26, -26, 52, 52, P.device, P.deviceShade); pencilLine(c, 2.2);\n  const hx = Math.cos(spin * .5) * 40, hy = Math.sin(spin * .5) * 40;\n  c.beginPath(); c.moveTo(0, 0); c.lineTo(hx, hy); pencilLine(c, 5);\n  dot(c, hx, hy, 9, { fill: P.active, shadow: false });\n  c.restore();\n  c.fillStyle = P.line; rr(c, 128, 60, 30, 26, 6); c.fill();\n  if (label) chip(c, label, 60, 78, .8, { size: 22 });\n  c.restore();\n  return ports;\n}\n\n// pencilBands(c, x, y, w, layers [{h, fill, shade, label}], {s, seed}): stacked pencil layers (top to bottom) centred on x, y; returns each band's centre y\nfunction pencilBands(c, x, y, w, layers, o = {}) {\n  const { s = 0, seed = 11 } = o;\n  const tot = layers.reduce((t, l) => t + l.h, 0);\n  let yy = y - tot / 2;\n  const ys = [];\n  layers.forEach((l, i) => {\n    const cy = yy + l.h / 2; ys.push(cy);\n    const k = bseed(s, seed + i);\n    wob(c, x, cy, w, l.h, 4, k, 1);\n    pencilShade(c, x - w / 2, yy, w, l.h, l.fill || P.device, l.shade || P.deviceShade);\n    pencilLine(c, 2);\n    if (l.label) { c.font = FM(Math.min(22, l.h * .5), 500); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = l.txt || P.line; c.fillText(l.label, x - w / 2 + 16, cy + 1); }\n    yy += l.h;\n  });\n  return ys;\n}\n\n// electron(c, x, y, r = 11, {a, trail 0..1, dy}): cherry electron dot with a minus; trail leaves fading dots back along dy\nfunction electron(c, x, y, r = 11, o = {}) {\n  const { a = 1, trail = 0, dy = 1 } = o;\n  if (r <= 0 || a <= 0) return;\n  c.save(); c.globalAlpha *= a;\n  for (let i = 1; i <= 3 && trail > 0; i++) {\n    c.globalAlpha = a * trail * (.4 - i * .1); c.fillStyle = P.active;\n    c.beginPath(); c.arc(x, y + dy * i * r * 1.4, r * (1 - i * .2), 0, Math.PI * 2); c.fill();\n  }\n  c.globalAlpha = a;\n  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);\n  pencilShade(c, x - r, y - r, 2 * r, 2 * r, P.active, P.fold); pencilLine(c, 1.8);\n  c.beginPath(); c.moveTo(x - r * .45, y); c.lineTo(x + r * .45, y);\n  c.strokeStyle = P.paper; c.lineWidth = Math.max(1.5, r * .18); c.lineCap = 'round'; c.stroke();\n  c.restore();\n}\n\n// pencilTitle(c, text, x, y, s, t0, {size, align, col, dur, gap}): heavy condensed caps pencilled in stroke by stroke; '\\n' splits lines, y = block centre\nfunction pencilTitle(c, text, x, y, s, t0, o = {}) {\n  const { size = 150, align = 'left', col = P.ink, dur = 1.2, gap = .5 } = o;\n  const lines = String(text).split('\\n');\n  c.save(); c.font = FD(size, 700); c.textAlign = align; c.textBaseline = 'middle';\n  lines.forEach((ln, i) => {\n    const p = seg(s, t0 + i * gap, t0 + i * gap + dur);\n    if (p <= 0) return;\n    const tw = c.measureText(ln).width;\n    const lx = align === 'left' ? x : align === 'center' ? x - tw / 2 : x - tw;\n    const ly = y + (i - (lines.length - 1) / 2) * size * .92;\n    const e = eio(p);\n    c.save();\n    c.beginPath(); c.rect(lx - 10, ly - size * .75, (tw + 20) * e, size * 1.5); c.clip();\n    c.globalAlpha = .9; c.fillStyle = texture('hatch', { col, gap: 3.2, lw: 1.7, angle: -.95 });\n    c.fillText(ln, x, ly);\n    c.globalAlpha = seg(p, .35, 1) * .85; c.fillStyle = col;\n    c.fillText(ln, x, ly);\n    c.restore();\n    if (p < 1) {\n      const tx = lx + tw * e, ty = ly + Math.sin(s * 40) * size * .3;\n      c.fillStyle = P.line; c.beginPath(); c.arc(tx, ty, 3, 0, Math.PI * 2); c.fill();\n    }\n  });\n  c.restore();\n}",
+        "scenes": {
+          "the-server-hall": "function draw(c, s, d) {\n  const VX = 800, VY = 430;\n  const kz = z => 1.25 / (1 + z * 0.5);\n  const lit = seg(s, 4, 6);\n\n  // near-dark hall: a graphite hatch wash over the paper, lifting a touch as the LEDs wake\n  c.save();\n  c.globalAlpha = lerp(0.42, 0.26, eio(lit));\n  c.fillStyle = texture('hatch', { col: P.line, gap: 5, lw: 1.4, angle: -0.9 });\n  c.fillRect(0, 0, W, H);\n  c.globalAlpha = lerp(0.25, 0.12, lit);\n  c.fillStyle = texture('grain', { col: P.line, size: 2, density: 0.35 });\n  c.fillRect(0, 0, W, H);\n  c.restore();\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [2, 800, 450, 1], [8, 800, 445, 1.38]]);\n\n  // horizon and aisle edges, hand-ruled\n  groundLine(c, VY, { x0: 60, x1: 1540, s, a: 0.8 });\n  c.save();\n  c.globalAlpha = 0.35;\n  c.beginPath();\n  for (const sd of [-1, 1]) {\n    for (let i = 0; i <= 8; i++) {\n      const t = i / 8, y = lerp(VY, 940, t), x = VX + sd * 1.2 * (y - VY);\n      const j = (hash(i, sd + 5) - 0.5) * 1.6;\n      i ? c.lineTo(x + j, y) : c.moveTo(x, y);\n    }\n  }\n  for (let z = 0; z <= 9; z++) {\n    const k = kz(z), y = VY + 200 * k;\n    c.moveTo(VX - 240 * k, y); c.lineTo(VX + 240 * k, y + (hash(z, 9) - 0.5) * 1.5);\n  }\n  pencilLine(c, 1.2);\n  c.restore();\n\n  // racks, far to near\n  const vis = lerp(0.38, 0.85, eio(seg(s, 0, 3.5)));\n  for (let z = 9; z >= 0; z--) {\n    const k = kz(z), base = VY + 200 * k, cy = base - 160 * k;\n    for (const sd of [-1, 1]) {\n      const x = VX + sd * 330 * k;\n      const tz = 4 + z * 0.22 + (sd > 0 ? 0.06 : 0);\n      const leds = [];\n      for (let i = 0; i < 7; i++) {\n        const t = tz + i * 0.035;\n        const on = seg(s, t, t + 0.12);\n        const crest = Math.exp(-Math.pow((s - t - 0.15) * 5, 2));\n        const idle = 0.55 + 0.3 * Math.sin(s * 3 + hash(z * 2 + (sd > 0 ? 1 : 0), i) * 6.28);\n        leds.push(on * clamp(idle + crest * 0.6));\n      }\n      c.save();\n      c.globalAlpha = vis * lerp(1, 0.7, z / 9);\n      rack(c, x, cy, k, { leds, s, seed: 2 + z * 3 + (sd > 0 ? 1 : 0) });\n      c.restore();\n    }\n  }\n\n  // the tiny mascot at the far end of the aisle\n  const mk = kz(7.6), mBase = VY + 200 * mk, msc = 0.3 * pop(s, 7, 0.4);\n  if (msc > 0) {\n    const bob = Math.sin(s * 4) * 1.2;\n    mascot(c, VX, mBase - 88 * 0.3 + bob, msc, { s, mood: 'open', sq: land(s, 7.35, 0.18), seed: 3 });\n    burst(c, VX, mBase - 30, s, 7.05, { col: P.active, n: 8, r: 34 });\n  }\n  c.restore();\n\n  // hero type\n  pencilTitle(c, 'ONE OF MILLIONS', 800, 140, s, 4.5, { size: 110, align: 'center', dur: 1 });\n  if (s > 7.3) chip(c, 'RACK 7 · UNIT 3', 800, 790, pop(s, 7.3), { size: 24, star: true });\n}",
+          "where-is-example-com": "function draw(c, s, d) {\n  // calm title-card paper: the world changes from the SSD scene\n  c.save();\n  c.fillStyle = P.calm; c.fillRect(0, 0, W, H);\n  const b = Math.floor(s * 4) % 3;\n  c.translate(b * 4, b * 3);\n  c.globalAlpha = .45; c.fillStyle = texture('grain', { col: P.shadow, size: 2, density: .16 });\n  c.fillRect(-10, -10, W + 20, H + 20);\n  c.globalAlpha = .3; c.fillStyle = texture('grain', { col: P.line, size: 1.2, density: .012 });\n  c.fillRect(-10, -10, W + 20, H + 20);\n  c.restore();\n  vignette(c, .15);\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [2.4, 800, 450, 1.02], [3.8, 800, 470, 1.06], [5, 800, 470, 1.075]]);\n  const bob = Math.sin(s * 1.6) * 3;\n\n  // small spaced caption\n  const capA = seg(s, .3, .8);\n  if (capA > 0) {\n    c.save(); c.globalAlpha = capA * .8;\n    c.font = FM(22, 500); c.fillStyle = P.muted; c.textAlign = 'center'; c.textBaseline = 'middle';\n    if ('letterSpacing' in c) c.letterSpacing = '8px';\n    c.fillText('HOW DNS ACTUALLY WORKS', 800, 175 + (1 - eout(capA)) * 10);\n    c.restore();\n  }\n\n  // hero title, hatched in left to right\n  c.save(); c.translate(0, bob * .5);\n  pencilTitle(c, 'WHERE DOES\\nIT LIVE?', 800, 365, s, .8, { size: 150, align: 'center', dur: 1.0, gap: .45 });\n  c.restore();\n\n  // ground line + floating smudge under the pill\n  groundLine(c, 735, { x0: 500, x1: 1100, s, a: seg(s, 2.3, 2.8) * .8 });\n\n  // cherry pill slides up\n  const pin = eout(seg(s, 2.5, 3.05));\n  if (pin > 0) {\n    const py = lerp(780, 610, pin) + bob;\n    smudge(c, 800, 728, 360 * pin, pin * .8);\n    const pw = 560, ph = 104;\n    pbox(c, 800, py, pw, ph, { fill: P.active, shade: P.fold, r: 50, seed: 21, s, sq: land(s, 3.05, .12), a: pin });\n\n    // domain resolves into an IP\n    const dom = 'example.com', ip = '93.184.215.14', g = '0123456789.#%/:';\n    const p = seg(s, 3.8, 4.5);\n    let txt = dom;\n    if (p > 0) {\n      const n = Math.round(lerp(dom.length, ip.length, eio(p))), f = Math.floor(s * 20);\n      txt = '';\n      for (let i = 0; i < n; i++) {\n        if (p >= 1 || hash(i, 7) < p * 1.25 - .15) txt += ip[i];\n        else txt += g[Math.floor(hash(i + f, 13) * g.length)];\n      }\n    }\n    c.save(); c.globalAlpha *= pin;\n    c.font = FM(50, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillStyle = P.paper; c.fillText(txt, 800, py + 3);\n    c.restore();\n\n    // small chip above the pill names what it became\n    const tag = pop(s, 4.5);\n    chip(c, 'IP ADDRESS', 800, py - 92, tag, { size: 22, star: true });\n    burst(c, 800, py, s, 4.45, { col: P.fold, n: 12, r: 330 });\n  }\n  c.restore();\n}",
+          "inside-the-cpu-city": "function iso(u, v, z) { return [800 + (u - v) * .866, 470 + (u + v) * .5 - (z || 0)]; }\n\nconst BL = {\n  cache:  { u: -220, v: -110, h: 80,  l: 'CACHE',  seed: 41 },\n  fetch:  { u: -60,  v: -110, h: 90,  l: 'FETCH',  seed: 42 },\n  decode: { u: 100,  v: -110, h: 90,  l: 'DECODE', seed: 43 },\n  alu:    { u: 240,  v: -110, h: 110, l: 'ALU',    seed: 44 },\n  reg:    { u: 100,  v: 120,  h: 70,  l: 'REGS',   seed: 45 }\n};\n\nfunction slab01(c, s) {\n  const T = 30, a = iso(-300, -200), b = iso(300, -200), cc = iso(300, 200), dd = iso(-300, 200);\n  isoFace(c, [dd, cc, [cc[0], cc[1] + T], [dd[0], dd[1] + T]], P.dim, P.deviceShade, .3, bseed(s, 31));\n  isoFace(c, [b, cc, [cc[0], cc[1] + T], [b[0], b[1] + T]], P.dim, P.deviceShade, .75, bseed(s, 32));\n  isoFace(c, [a, b, cc, dd], P.paper, P.dim, 0, bseed(s, 33));\n}\n\nfunction block01(c, b, s, o = {}) {\n  const { lit = 0, sq = 0, star = false, sc = 1 } = o;\n  if (sc <= 0) return;\n  const [x, y] = iso(b.u, b.v);\n  smudge(c, x, y + 50, 130, .6 * sc);\n  c.save(); c.translate(x, y); c.scale(sc * (1 + sq), sc * (1 - sq));\n  isoBlock(c, 0, 0, 110, 110, b.h, { lit, s, seed: b.seed });\n  chip(c, b.l, -48, 27.5 - b.h / 2, .6, { size: 24, star });\n  c.restore();\n}\n\nfunction cubeState(s) {\n  if (s < 2) return { u: -220, v: -110, z: 80 + Math.abs(Math.sin(s * 3)) * 5, sq: 0 };\n  if (s < 2.4) { const p = seg(s, 2, 2.4); return { u: -220, v: lerp(-110, 0, p), z: lerp(80, 0, p) + Math.sin(Math.PI * p) * 60, sq: 0 }; }\n  if (s < 3.1) return { u: lerp(-220, -60, eio(seg(s, 2.4, 3.1))), v: 0, z: 0, sq: land(s, 2.4, .2) };\n  if (s < 3.5) return { u: -60, v: 0, z: 0, sq: land(s, 3.1, .12) };\n  if (s < 4.1) return { u: lerp(-60, 100, eio(seg(s, 3.5, 4.1))), v: 0, z: 0, sq: land(s, 4.1, .12) };\n  if (s < 4.5) { const p = seg(s, 4.1, 4.5); return { u: lerp(100, 240, p), v: lerp(0, -110, p), z: lerp(0, 110, p) + Math.sin(Math.PI * p) * 90, sq: 0 }; }\n  if (s < 5.65) { const q = aluSq(s); return { u: 240, v: -110, z: 110 * (1 - q), sq: q * .8 + land(s, 4.5, .15) * .5 }; }\n  if (s < 6) { const p = seg(s, 5.65, 6); return { u: lerp(240, 100, p), v: lerp(-110, 120, p), z: lerp(110, 70, p) + Math.sin(Math.PI * p) * 100, sq: 0 }; }\n  return { u: 100, v: 120, z: 70, sq: land(s, 6, .25) };\n}\n\nfunction aluSq(s) {\n  if (s < 4.5 || s > 5.7) return 0;\n  return .12 * Math.sin((s - 4.5) * 16) * (1 - eio(seg(s, 5.2, 5.65)));\n}\n\nfunction cube01(c, st, s) {\n  const [x, y] = iso(st.u, st.v, st.z);\n  c.save(); c.translate(x, y); c.scale(1 + st.sq, 1 - st.sq);\n  isoBlock(c, 0, 0, 46, 46, 46, { lit: 1, s, seed: 21 });\n  const blink = (s % 3.1) < .1;\n  for (const e of [[-28.6, -21.5], [-11.3, -11.5]]) {\n    if (blink) { c.beginPath(); c.moveTo(e[0] - 4, e[1]); c.lineTo(e[0] + 4, e[1]); pencilLine(c, 2.4); }\n    else { c.fillStyle = P.line; c.beginPath(); c.arc(e[0], e[1], 3.6, 0, Math.PI * 2); c.fill(); }\n  }\n  c.restore();\n}\n\nfunction wire01(c, pts, col, lw) {\n  c.beginPath();\n  pts.forEach((p, i) => { const q = iso(p[0], p[1]); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); });\n  c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke();\n}\n\nfunction draw(c, s, d) {\n  const st = cubeState(s);\n  c.save();\n  camera(c, s, [[0, 800, 470, 1], [2, 800, 470, 1], [3.2, 770, 470, 1.05], [4.4, 870, 455, 1.08], [5.6, 880, 455, 1.1], [6.3, 820, 470, 1.05], [7, 812, 470, 1.05]]);\n\n  // ground, slab\n  groundLine(c, 778, { s, x0: 120, x1: 1480 });\n  smudge(c, 800, 762, 980, .9);\n  slab01(c, s);\n\n  // wire\n  const WP = [[-220, 0], [240, 0], [240, 120], [155, 120]];\n  for (const b of [BL.cache, BL.fetch, BL.decode, BL.alu]) wire01(c, [[b.u, -55], [b.u, 0]], P.line, 2);\n  wire01(c, WP, P.line, 8);\n  wire01(c, WP, P.dim, 3.5);\n  if (s >= 2.4) {\n    const lu = s < 4.1 ? st.u : 100;\n    c.save(); c.globalAlpha = s < 4.1 ? 1 : 1 - seg(s, 4.4, 5) * .6;\n    wire01(c, [[-220, 0], [lu, 0]], P.active, 4.5);\n    c.restore();\n  }\n\n  // back blocks\n  const bob = i => Math.sin(s * 1.6 + i) * 0;\n  const fl = .55 * seg(s, 2.9, 3.1) * (1 - seg(s, 3.6, 4));\n  const dl = .55 * seg(s, 3.95, 4.1) * (1 - seg(s, 4.5, 4.9));\n  const al = (.65 + .25 * Math.sin(s * 20)) * seg(s, 4.45, 4.6) * (1 - seg(s, 5.6, 5.9));\n  const sqA = aluSq(s);\n  block01(c, BL.cache, s, { sc: pop(s, .1, .4), star: s < 2 });\n  block01(c, BL.fetch, s, { sc: pop(s, .2, .4), lit: fl, star: fl > .2, sq: land(s, 3, .08) * (s > 2.9 ? 1 : 0) });\n  block01(c, BL.decode, s, { sc: pop(s, .3, .4), lit: dl, star: dl > .2, sq: s > 4 ? land(s, 4.05, .08) : 0 });\n  block01(c, BL.alu, s, { sc: pop(s, .4, .4), lit: al, star: al > .2, sq: sqA });\n\n  // cube on the wire (in front of back blocks, behind registers)\n  if (s < 4.1) {\n    if (s >= 2) { const g = iso(st.u, st.v); smudge(c, g[0], g[1] + 18, lerp(70, 30, clamp(st.z / 90)), .8); }\n    cube01(c, st, s);\n  }\n\n  block01(c, BL.reg, s, { sc: pop(s, .5, .4), lit: .4 * seg(s, 6, 6.2), star: s > 6, sq: s > 6 ? land(s, 6, .12) : 0 });\n\n  if (s >= 4.1) cube01(c, st, s);\n\n  // ALU result readout\n  const ap = iso(240, -110, 230);\n  const rs = pop(s, 4.7) * (1 - ein(seg(s, 5.55, 5.75)));\n  chip(c, s < 5.15 ? '3 + 4' : '= 7', ap[0], ap[1] + Math.sin(s * 3) * 3, rs, { size: 26, star: true });\n\n  const at = iso(240, -110, 156);\n  burst(c, at[0], at[1], s, 4.5, { col: P.active, n: 10, r: 80 });\n  const rt = iso(100, 120, 116);\n  burst(c, rt[0], rt[1], s, 6, { col: P.line, n: 9, r: 70 });\n  c.restore();\n\n  // fixed type\n  chip(c, 'INSIDE THE CPU', 250, 92, pop(s, .3), { size: 24, star: true });\n  chip(c, 'CYCLE', 1370, 92, pop(s, .5), { size: 24 });\n  pbox(c, 1462, 92, 44, 44, { fill: P.calm, shade: P.device, r: 6, seed: 7, s, sc: pop(s, .6) });\n  const tp = seg(s, 6.05, 6.5);\n  if (tp > 0) {\n    const A = [1446, 92], B = [1458, 106], Cc = [1482, 72];\n    const L1 = Math.hypot(B[0] - A[0], B[1] - A[1]), L2 = Math.hypot(Cc[0] - B[0], Cc[1] - B[1]);\n    const L = eout(tp) * (L1 + L2);\n    c.save();\n    c.beginPath(); c.moveTo(A[0], A[1]);\n    if (L <= L1) c.lineTo(lerp(A[0], B[0], L / L1), lerp(A[1], B[1], L / L1));\n    else { c.lineTo(B[0], B[1]); const k = (L - L1) / L2; c.lineTo(lerp(B[0], Cc[0], k), lerp(B[1], Cc[1], k)); }\n    c.strokeStyle = P.active; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke();\n    c.globalAlpha = .6; c.strokeStyle = P.fold; c.lineWidth = 2; c.stroke();\n    c.restore();\n  }\n\n  kin(c, 'FETCH', 800, 120, s, 2, { size: 100, col: P.ink, out: 3.4 });\n  kin(c, 'DECODE', 800, 120, s, 3.5, { size: 100, col: P.ink, out: 4.45 });\n}",
+          "trapped-electrons": "function sliceLine(c, s) {\n  const p = eio(seg(s, 0.3, 1.2)), a = fade(s, 1.7, 0.4);\n  if (p <= 0 || a <= 0) return;\n  const x0 = 210, x1 = 1390, y = 510, xe = lerp(x0, x1, p);\n  c.save(); c.globalAlpha *= a;\n  c.setLineDash([16, 10]); c.beginPath(); c.moveTo(x0, y);\n  for (let i = 1; i <= 12; i++) { const xx = lerp(x0, xe, i / 12); c.lineTo(xx, y + (hash(i, 77) - .5) * 1.6); }\n  pencilLine(c, 2.4); c.setLineDash([]);\n  if (p < 1) { c.fillStyle = P.line; c.beginPath(); c.arc(xe, y + Math.sin(s * 40) * 2, 4, 0, Math.PI * 2); c.fill(); }\n  c.beginPath(); c.moveTo(x0, y - 14); c.lineTo(x0, y + 14); c.moveTo(x1, y - 14); c.lineTo(x1, y + 14);\n  c.globalAlpha *= seg(s, 1.1, 1.3); pencilLine(c, 2);\n  c.restore();\n}\n\nfunction lidDecor(c, x, y, s) {\n  for (let i = 0; i < 3; i++) {\n    pbox(c, x - 220 + i * 260, y, 210, 76, { fill: P.deviceShade, shade: P.dusk, r: 8, seed: 40 + i, s });\n    chip(c, 'NAND', x - 220 + i * 260, y, .62, { size: 22 });\n  }\n  pbox(c, x - 460, y, 90, 70, { fill: P.calm, shade: P.device, r: 8, seed: 45, s });\n  c.beginPath();\n  for (let i = 0; i < 6; i++) { const yy = y - 40 + i * 16; c.moveTo(x + 500, yy); c.lineTo(x + 530, yy); }\n  pencilLine(c, 2);\n}\n\nfunction nandStack(c, s) {\n  const layers = [];\n  for (let i = 0; i < 8; i++) layers.push({ h: 15, fill: i % 2 ? P.calm : P.device, shade: i % 2 ? P.device : P.deviceShade });\n  pencilBands(c, 800, 447, 1060, layers, { s, seed: 50 });\n  for (let i = 0; i < 13; i++) {\n    const x = 800 + (i - 6) * 80;\n    c.save(); c.beginPath(); c.rect(x - 11, 387, 22, 120);\n    c.globalAlpha = .85; c.fillStyle = P.deviceShade; c.fill();\n    c.globalAlpha = .5; c.fillStyle = texture('hatch', { col: P.dusk, gap: 4, lw: 1.4, angle: -.9 }); c.fill();\n    c.globalAlpha = 1; pencilLine(c, 1.4); c.restore();\n  }\n  c.save(); c.beginPath(); c.rect(270, 387, 1060, 120); c.clip();\n  c.globalAlpha = .2; c.fillStyle = texture('hatch', { col: P.line, gap: 6, lw: 1.2, angle: .8 }); c.fillRect(270, 387, 1060, 120);\n  c.restore();\n  const h = seg(s, 2.6, 3.0);\n  if (h > 0) {\n    const pu = 1 + Math.sin(s * 8) * .08;\n    c.save(); c.globalAlpha = h * .55; c.fillStyle = P.active;\n    rr(c, 800 - 20 * pu, 440 - 15 * pu, 40 * pu, 30 * pu, 6); c.fill();\n    c.globalAlpha = h; c.strokeStyle = P.active; c.lineWidth = 3;\n    rr(c, 800 - 26 * pu, 440 - 21 * pu, 52 * pu, 42 * pu, 8); c.stroke();\n    c.restore();\n  }\n}\n\nfunction wide(c, s) {\n  groundLine(c, 640, { s });\n  smudge(c, 800, 643, 1150);\n  if (s < 1.5) {\n    pbox(c, 800, 510, 1100, 260, { r: 18, seed: 21, s });\n    lidDecor(c, 800, 445, s);\n  } else {\n    nandStack(c, s);\n    pbox(c, 800, 575, 1100, 130, { r: 12, seed: 22, s });\n    for (let i = 0; i < 2; i++) dot(c, 300 + i * 1000, 600, 7, { fill: P.deviceShade, shadow: false, outline: P.line, lw: 2 });\n    const lift = ein(seg(s, 1.5, 2.4));\n    if (lift < 1) {\n      c.save(); c.translate(800 + lift * 120, 445 - lift * 820); c.rotate(-lift * .12);\n      pbox(c, 0, 0, 1100, 130, { r: 12, seed: 23, s });\n      lidDecor(c, 0, 0, s);\n      c.restore();\n      streaks(c, 800, 445 - lift * 820 + 120, 1, seg(s, 1.6, 2.2) * (1 - lift) * .6, { len: 160, col: P.line });\n    }\n  }\n  sliceLine(c, s);\n}\n\nfunction leader(c, x0, y0, x1, y1, a) {\n  c.save(); c.globalAlpha *= a; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); pencilLine(c, 1.8);\n  dot(c, x0, y0, 4, { fill: P.line, shadow: false }); c.restore();\n}\n\nfunction diagram(c, s, wash) {\n  groundLine(c, 572, { x0: 300, x1: 1300, s, a: wash });\n  smudge(c, 800, 575, 700, wash);\n  const sc = t => pop(s, t);\n  pbox(c, 800, 535, 640, 70, { fill: P.calm, shade: P.device, r: 10, seed: 31, s, sc: sc(3.9) });\n  pbox(c, 800, 489, 380, 22, { fill: P.paper, shade: P.device, r: 6, seed: 32, s, sc: sc(3.98) });\n  pbox(c, 800, 433, 360, 90, { fill: P.device, shade: P.deviceShade, r: 12, seed: 33, s, sc: sc(4.06) });\n  const charge = seg(s, 5.25, 5.8);\n  if (charge > 0) pbox(c, 800, 433, 360, 90, { fill: P.active, shade: P.fold, r: 12, seed: 33, s, a: charge * .55 });\n  pbox(c, 800, 377, 380, 22, { fill: P.paper, shade: P.device, r: 6, seed: 34, s, sc: sc(4.14) });\n  pbox(c, 800, 321, 360, 90, { fill: P.device, shade: P.deviceShade, r: 12, seed: 35, s, sc: sc(4.22) });\n  trace(c, 612, 380, 376, 106, 16, eio(seg(s, 4.3, 4.9)), P.active, 4);\n\n  // label chips\n  const la = seg(s, 4.35, 4.6), lb = seg(s, 4.45, 4.7), lc = seg(s, 4.55, 4.8);\n  leader(c, 990, 321, 1140, 321, la); chip(c, 'CONTROL GATE', 1250, 321, pop(s, 4.35), { size: 22 });\n  leader(c, 990, 489, 1140, 470, lb); chip(c, 'OXIDE', 1210, 470, pop(s, 4.45), { size: 22 });\n  leader(c, 480, 535, 410, 535, lc); chip(c, 'CHANNEL', 340, 535, pop(s, 4.55), { size: 22, star: true });\n  chip(c, '+20V', 800, 321 + Math.sin(s * 9) * 1.5, pop(s, 4.9), { size: 26, star: true });\n\n  // electrons flowing along the channel\n  for (let i = 0; i < 5; i++) {\n    const x = 500 + ((s * 90 + i * 124) % 600), y = 535 + Math.sin(s * 5 + i) * 6;\n    electron(c, x, y, 10 * pop(s, 4.2 + i * .05), { a: wash * (x > 1080 ? clamp((1120 - x) / 40) : x < 540 ? clamp((x - 500) / 40) : 1) });\n  }\n  // electrons tunnelling into the floating gate\n  for (let i = 0; i < 6; i++) {\n    const t0 = 5.0 + i * .07, p = eio(seg(s, t0, t0 + .5));\n    const x0 = 650 + i * 60, y0 = 548, x1 = x0 + (hash(i, 7) - .5) * 24, y1 = 418 + (i % 2) * 28;\n    let x = lerp(x0, x1, p) + Math.sin(p * 18 + i) * 5 * (p > 0 && p < 1 ? 1 : 0), y = lerp(y0, y1, p);\n    if (p >= 1) { x += Math.sin(s * 6 + i) * 3; y += Math.cos(s * 5 + i * 2) * 2; }\n    electron(c, x, y, 12 * pop(s, 4.85 + i * .04), { trail: p > 0 && p < 1 ? 1 : 0, dy: 1 });\n  }\n  burst(c, 800, 433, s, 5.65, { col: P.active, n: 12, r: 240 });\n\n  // the stored bit\n  const f = seg(s, 5.55, 5.85), flipped = f >= .5;\n  const sx = Math.max(.02, Math.abs(Math.cos(Math.PI * f)));\n  c.save(); c.translate(390, 433); c.scale(sx, 1);\n  pbox(c, 0, 0, 130, 130, { fill: flipped ? P.active : P.calm, shade: flipped ? P.fold : P.device, r: 22, seed: 36, s, sc: pop(s, 4.3), sq: land(s, 5.85, .12) });\n  if (pop(s, 4.3) > .5) {\n    c.font = FD(96, 700); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillStyle = flipped ? P.paper : P.line; c.fillText(flipped ? '0' : '1', 0, 6);\n  }\n  c.restore();\n  c.save(); c.globalAlpha = seg(s, 4.4, 4.7); c.font = FM(20, 500); c.fillStyle = P.muted; c.textAlign = 'center';\n  c.fillText('S T O R E D   B I T', 390, 345); c.restore();\n}\n\nfunction draw(c, s, d) {\n  const wash = eio(seg(s, 3.75, 4.3));\n  if (wash < 1) {\n    c.save();\n    camera(c, s, [[0, 800, 470, 1], [1.5, 800, 462, 1.03], [3.4, 800, 450, 1.08], [4.2, 800, 440, 3.4]]);\n    wide(c, s);\n    c.restore();\n  }\n  if (wash > 0) {\n    c.save(); c.globalAlpha = wash; background(c, s); c.restore();\n    c.save(); c.globalAlpha = wash; diagram(c, s, wash); c.restore();\n  }\n  chip(c, 'SSD · CROSS-SECTION', 800, 150, pop(s, .3), { size: 24, star: true, a: fade(s, 3.2, .3) });\n  pencilTitle(c, 'FLOATING GATE', 800, 165, s, 3.5, { size: 96, align: 'center', dur: .7 });\n  pencilTitle(c, 'BIT = 0', 800, 745, s, 5.5, { size: 110, align: 'center', dur: .5 });\n}",
+          "password-into-mush": "// Scene 05: Password Into Mush — the payoff. Mascot feeds \"hunter2\" to the grinder; gibberish curls out; deadpan.\nconst GY = 640;             // ground line\nconst MX = 430, MY = 552;   // mascot body centre (feet on the ground)\nconst GX = 900, GYC = 510;  // grinder centre\nconst HASHTXT = 'f52fbd32b2b3b86f…';\n\nfunction stripPath(s) {\n  const pts = [], x0 = 1050, x1 = 1380, y0 = 582;\n  for (let x = x0; x <= x1; x += 6) pts.push([x, y0]);\n  const breathe = Math.sin(s * 2.2) * 1.5;\n  const cx = x1, cy = y0 + 28;\n  for (let i = 1; i <= 44; i++) {\n    const t = i / 44, a = -Math.PI / 2 + t * Math.PI * 1.65, r = 28 - 11 * t + breathe * t;\n    pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);\n  }\n  return pts;\n}\n\nfunction drawStrip(c, s, L) {\n  if (L <= 0) return;\n  const pts = stripPath(s), out = [pts[0]];\n  let acc = 0;\n  for (let i = 1; i < pts.length; i++) {\n    const a = pts[i - 1], b = pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]);\n    if (acc + l >= L) { const t = (L - acc) / l; out.push([lerp(a[0], b[0], t), lerp(a[1], b[1], t)]); break; }\n    acc += l; out.push(b);\n  }\n  const path = () => { c.beginPath(); out.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); };\n  c.save(); c.lineCap = 'butt'; c.lineJoin = 'round';\n  path(); c.strokeStyle = P.line; c.lineWidth = 38; c.stroke();\n  path(); c.strokeStyle = P.paper; c.lineWidth = 33; c.stroke();\n  path(); c.globalAlpha = .45; c.strokeStyle = texture('hatch', { col: P.device, gap: 5, lw: 1.5, angle: -.9 }); c.stroke();\n  c.globalAlpha = .3; path(); c.strokeStyle = texture('grain', { col: P.deviceShade, size: 2, density: .3 }); c.stroke();\n  c.restore();\n  // the printed hash, revealed as the strip feeds out\n  c.save(); c.font = FM(28, 500); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = P.line;\n  for (let i = 0; i < HASHTXT.length; i++) {\n    const x = 1072 + i * 17.5;\n    if (x + 10 > 1050 + L) break;\n    c.fillText(HASHTXT[i], x, 583 + (hash(i, 7) - .5) * 1.5);\n  }\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [\n    [0, 580, 455, 1.15], [1.3, 600, 455, 1.12], [2.3, 840, 445, 1.1],\n    [3.2, 930, 455, 1.0], [4.5, 930, 455, 1.0], [5.05, 680, 470, 1.22], [6, 670, 470, 1.25]\n  ]);\n\n  groundLine(c, GY, { x0: -200, x1: 1800, s });\n\n  // ---- mascot\n  const throwP = eio(seg(s, 1.45, 1.9));\n  const reach = s < 1.45 ? lerp(.4, 1, eout(seg(s, 0, .35))) : lerp(1, 0, throwP);\n  let mood = 'happy', look = 0;\n  if (s >= 1.6) { mood = 'open'; look = 10; }\n  if (s >= 3.0) look = 13;\n  if (s >= 4.5) look = 16;\n  if (s >= 5.0) { mood = 'flat'; look = 0; }\n  const bob = s < 1.5 ? -Math.abs(Math.sin(s * 5)) * 6 : Math.sin(s * 2) * 1.5;\n  const sq = s < 1.5 ? land(s, .15, .1) : (s >= 5 ? land(s, 5.0, .07) : land(s, 2.4, .05));\n  const lean = s >= 4.5 && s < 5 ? Math.sin(seg(s, 4.5, 5) * Math.PI) * 8 : 0;\n  const hand = mascot(c, MX + lean, MY + bob, 1, { s, mood, look, sq, reach });\n\n  // ---- the password card\n  const hold = [hand[0] + 24, hand[1] - 62];\n  if (s < 1.5) {\n    card(c, 'hunter2', hold[0], hold[1] + Math.sin(s * 3) * 3, .82 * pop(s, .25, .35), { rot: -.06 + Math.sin(s * 2.5) * .03, s, size: 40 });\n  } else if (s < 2.45) {\n    const p = eio(seg(s, 1.5, 2.1));\n    const q = qpt(hold[0], hold[1], 890, 300, 140, p);\n    const drop = ein(seg(s, 2.1, 2.4));\n    const sc = lerp(.82, .6, p);\n    card(c, 'hunter2', q[0], q[1] + drop * 130, sc, { rot: Math.sin(p * Math.PI) * .5 - .06 * (1 - p), s, size: 40, mush: seg(s, 1.7, 2.3) });\n  }\n\n  // ---- grinder, shaking while it grinds\n  const env = seg(s, 2.2, 2.4) * (1 - seg(s, 2.85, 3.0));\n  const gx = Math.sin(s * 70) * 5 * env, gy = Math.abs(Math.sin(s * 53)) * -4 * env;\n  const spin = s * .8 + 16 * eio(seg(s, 2.2, 3.3));\n  c.save(); c.translate(gx, gy);\n  grinder(c, GX, GYC, 1, { s, spin, label: 'HASH' });\n  c.restore();\n  burst(c, 890, 335, s, 2.35, { col: P.line, n: 8, r: 60 });\n\n  // pencil motion lines\n  if (env > 0) {\n    const flick = Math.floor(s * 12) % 2;\n    c.save(); c.globalAlpha = env;\n    for (const side of [-1, 1]) for (let i = 0; i < 3; i++) {\n      const ox = GX + side * (172 + i * 16 + flick * 6), oy = 450 + i * 42;\n      c.beginPath(); c.arc(ox, oy, 26, side > 0 ? -.7 : Math.PI - .7, side > 0 ? .7 : Math.PI + .7);\n      pencilLine(c, 2.4);\n    }\n    c.restore();\n  }\n\n  // ---- the hash strip curls out\n  const Ltot = 330 + 150;\n  drawStrip(c, s, Ltot * eout(seg(s, 3.0, 4.2)));\n\n  c.restore();\n\n  // deadpan payoff: a small ✦ chip names it\n  chip(c, 'hunter2 → mush', 800, 790, pop(s, 5.2, .35), { size: 28, star: true });\n}"
+        },
+        "at": 1791048683614,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 0.672978
+      }
+    }
+  ]
+}

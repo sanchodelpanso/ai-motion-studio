@@ -1,0 +1,454 @@
+{
+  "id": "minimalistic-tech",
+  "name": "Minimalistic Tech",
+  "at": 1790980669258,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1790980669258,
+      "notes": "",
+      "refs": [
+        "refs/444c7f6813ae86b7c830f5d8d444fb50-1790980673667.jpg"
+      ],
+      "applications": [
+        {
+          "id": "containers-on-a-tray",
+          "title": "Containers on a Tray",
+          "perspective": "isometric diorama",
+          "domain": "How Docker & Containers Actually Work",
+          "brief": "An aluminium host plate with screwed corners carries a recessed kernel slab. Off-white capsule modules drop into a grid of slots on top of it, and one orange container clicks in last and powers its amber status LED.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "An empty host plate floats, with a dark kernel slab inset"
+            ],
+            [
+              1.5,
+              "Three off-white containers lower into their slots one by one"
+            ],
+            [
+              3.5,
+              "An orange container drops in with a small settle bounce"
+            ],
+            [
+              4.8,
+              "Its amber LED glows and the light spills across the plate"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "host kernel"
+            ],
+            [
+              4,
+              "isolated, shared kernel"
+            ]
+          ]
+        },
+        {
+          "id": "balancer-knob-routing",
+          "title": "Balancer Knob Routing",
+          "perspective": "top-down plan",
+          "domain": "How Load Balancers Actually Work",
+          "brief": "Seen from above, a large knurled aluminium dial sits at the left, with four keycap-like server tiles in a column to its right. Small white request pellets roll from the dial along engraved grooves to each server in turn, and the dial rotates a notch for each one.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The dial sits still, with grooves running to four servers"
+            ],
+            [
+              1.5,
+              "The dial clicks and a pellet rolls to server 1"
+            ],
+            [
+              3,
+              "It clicks again for server 2, then 3, then 4"
+            ],
+            [
+              5,
+              "Server 3 turns orange and is skipped, so its pellet routes to server 4"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "round robin"
+            ],
+            [
+              5,
+              "unhealthy: skipped"
+            ]
+          ]
+        },
+        {
+          "id": "the-core-awakens",
+          "title": "The Core Awakens",
+          "perspective": "low-angle hero close-up",
+          "domain": "How a CPU Actually Works",
+          "brief": "Low under a square aluminium CPU lid with chamfered edges, the camera looks up as the heat spreader slides back to reveal an orange die. An amber glow pulses outward through fine engraved traces, once per clock tick.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "The CPU lid towers overhead in soft grain"
+            ],
+            [
+              1.2,
+              "The lid slides back to expose the orange die"
+            ],
+            [
+              2.5,
+              "An amber pulse runs out along the traces"
+            ],
+            [
+              3.8,
+              "Pulses repeat on a steady clock rhythm"
+            ]
+          ],
+          "type": [
+            [
+              3,
+              "one tick"
+            ]
+          ]
+        },
+        {
+          "id": "a-field-of-racks",
+          "title": "A Field of Racks",
+          "perspective": "wide establishing shot",
+          "domain": "How Millions of Servers Work Together",
+          "brief": "A vast warm-grey void is tiled with hundreds of identical small aluminium racks in a precise grid that fades into grain at the edges. The camera dollies slowly back and up, and a single orange rack near the centre lights amber as a ripple of tiny LEDs spreads out from it.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Close on one orange rack among grey neighbours"
+            ],
+            [
+              2,
+              "The camera pulls back and racks multiply into a grid"
+            ],
+            [
+              5,
+              "An amber ripple of LEDs spreads across the field"
+            ],
+            [
+              7,
+              "The wide frame holds, with thousands of points and lots of empty grey"
+            ]
+          ],
+          "type": [
+            [
+              1,
+              "one server"
+            ],
+            [
+              6,
+              "one million"
+            ]
+          ]
+        },
+        {
+          "id": "inside-the-ssd",
+          "title": "Inside the SSD",
+          "perspective": "cutaway or cross-section",
+          "domain": "How SSDs Actually Store Data",
+          "brief": "A slim aluminium SSD with a frosted-glass top is sliced lengthwise to show a stacked tower of off-white NAND layers. Amber electrons are pushed into one cell's charge trap, and that cell turns orange.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The whole drive floats under its frosted glass lid"
+            ],
+            [
+              1.5,
+              "A section plane cuts it, and the half slides away"
+            ],
+            [
+              3,
+              "NAND layers are revealed as a fine stack of plates"
+            ],
+            [
+              4.5,
+              "Amber charge flows into one cell, which turns orange"
+            ]
+          ],
+          "type": [
+            [
+              0.3,
+              "m.2 ssd // nand"
+            ],
+            [
+              4.5,
+              "charge = 1"
+            ]
+          ]
+        },
+        {
+          "id": "one-bit-of-dram",
+          "title": "One Bit of DRAM",
+          "perspective": "macro detail",
+          "domain": "How Computer Memory Actually Works",
+          "brief": "In a darkened frame, an extreme macro shows a single memory cell: a tiny capacitor well beside a transistor gate. Amber charge fills the well, then slowly leaks until a refresh pulse tops it back up.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "A dim frame shows the cell, with grain dominant"
+            ],
+            [
+              1.5,
+              "The gate opens and an amber glow fills the capacitor"
+            ],
+            [
+              3.5,
+              "The glow fades as charge leaks"
+            ],
+            [
+              5.5,
+              "A refresh pulse flashes and the glow returns to full"
+            ]
+          ],
+          "type": [
+            [
+              2,
+              "stored: 1"
+            ],
+            [
+              5.5,
+              "refresh"
+            ]
+          ]
+        },
+        {
+          "id": "commit-graph-display",
+          "title": "Commit Graph Display",
+          "perspective": "screen or interface",
+          "domain": "How Git Actually Works",
+          "brief": "A small inset OLED panel on an aluminium device shows a monochrome commit graph in tiny grotesk labels. A branch splits off, two commits are added, and an orange merge dot joins it back to main.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The screen shows main as three white dots"
+            ],
+            [
+              1.5,
+              "A branch line forks up with label feat"
+            ],
+            [
+              3,
+              "Two commits tick onto the branch"
+            ],
+            [
+              4.5,
+              "An orange merge commit joins the branch back to main"
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "git branch feat"
+            ],
+            [
+              4.5,
+              "merged"
+            ]
+          ]
+        },
+        {
+          "id": "https-lowercase",
+          "title": "https, lowercase",
+          "perspective": "typography-led title card",
+          "domain": "How HTTPS & Encryption Actually Work",
+          "brief": "The word 'https' floats in light lowercase extruded aluminium on an empty grey void. A small orange padlock keycap presses down beside the 's', and an amber line of light seals beneath the word.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "An empty void with corner captions only"
+            ],
+            [
+              1,
+              "The letters 'http' rise in, matte metal"
+            ],
+            [
+              2.5,
+              "The 's' arrives and the orange lock key presses down"
+            ],
+            [
+              3.5,
+              "An amber underline glows and the text settles"
+            ]
+          ],
+          "type": [
+            [
+              1,
+              "https"
+            ],
+            [
+              3.5,
+              "encrypted in transit"
+            ]
+          ]
+        },
+        {
+          "id": "the-agent-thinks",
+          "title": "The Agent Thinks",
+          "perspective": "character moment",
+          "domain": "How AI Agents Actually Work",
+          "brief": "A small character built from the big aluminium dial, with one amber ring for a face and two keycap feet, looks at three floating tool keycaps. It turns its knurled head, picks the orange tool, and presses it.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The dial character idles, its amber ring breathing"
+            ],
+            [
+              1.5,
+              "Three tool keys float up around it"
+            ],
+            [
+              3.5,
+              "Its head rotates, scanning, and stops on the orange key"
+            ],
+            [
+              5,
+              "It hops and presses the key, which clicks, and the ring flashes"
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "plan"
+            ],
+            [
+              5,
+              "act"
+            ]
+          ]
+        },
+        {
+          "id": "scan-vs-index",
+          "title": "Scan vs Index",
+          "perspective": "chart or data graphic",
+          "domain": "How Databases Actually Find Your Data",
+          "brief": "A bar chart is built from stacked off-white keycap blocks on an aluminium base plate. The 'full scan' bar keeps stacking tall, while the orange 'index' bar stops at two keys. Small axis labels sit in grey grotesk.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "An empty base plate with two engraved slots and axis ticks"
+            ],
+            [
+              1,
+              "The scan bar stacks key after key, climbing high"
+            ],
+            [
+              3,
+              "The orange index bar stacks only two keys"
+            ],
+            [
+              4.5,
+              "An amber marker lights the gap between the bars"
+            ]
+          ],
+          "type": [
+            [
+              1,
+              "full scan"
+            ],
+            [
+              3,
+              "b-tree index"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "realistic",
+        "medium": "Clean studio 3D product render with a fine film-grain finish, shown like an industrial-design concept sheet: one bead-blasted aluminium and matte-plastic object floating in a seamless warm-grey void, with tiny corner captions",
+        "palette": {
+          "paper": "#D8D7D4",
+          "inks": [
+            {
+              "color": "#A8A9A7",
+              "role": "bead-blasted aluminium housings, plates, chassis"
+            },
+            {
+              "color": "#E3E1DC",
+              "role": "matte off-white keycap plastic, modules, data blocks"
+            },
+            {
+              "color": "#CC4F2A",
+              "role": "the single saturated accent: the one active or important part"
+            },
+            {
+              "color": "#FFA126",
+              "role": "warm amber glow light: signal, energy, something live"
+            },
+            {
+              "color": "#2B2B2B",
+              "role": "near-black for screws, sensors, recesses and small type"
+            },
+            {
+              "color": "#8A5A3E",
+              "role": "rare copper/bronze knurled detail, used sparingly"
+            }
+          ],
+          "limit": 6
+        },
+        "texture": "Fine monochrome noise grain over the whole frame at about 1px, plus micro-stipple bead-blast tooth on metal and plastic surfaces. No halftone.",
+        "shading": "Soft large-area studio light from upper left. Gentle falloff and soft speculars on rounded edges. Matte surfaces with no mirror reflections. Physically based materials with crisp chamfers.",
+        "shadows": "Soft, low-contrast warm-grey contact and ambient-occlusion shadows with feathered edges, never black. Emissive parts cast a warm amber bloom onto nearby grey surfaces.",
+        "line": "None. Edges are read through chamfer highlights and AO seams. Glyphs on surfaces are thin monoline grotesk marks, printed or engraved.",
+        "camera": {
+          "projection": "perspective",
+          "lens": 85,
+          "note": "Slightly elevated three-quarter view, tilted about 20° so the object reads as floating. Subject centred and occupying about 60% of the frame, with generous void around it."
+        },
+        "composition": "Sparse and centred: one hero object on an empty seamless backdrop. Order comes from grids of identical modules, and only one element carries the orange accent. Margins are calm, with small captions pinned to the corners.",
+        "type": "Small lowercase neo-grotesk (Inter or Helvetica style), light weight, grey #6E6E6C. Set like a spec sheet in the top-left, top-centre and top-right corners. Glyphs on objects are thin monoline icons and numerals. Type is never large unless it is the hero, and then it stays light and lowercase.",
+        "signatures": [
+          "A single object floats in a seamless warm-grey void with no floor horizon",
+          "Matte bead-blasted aluminium and off-white plastic, with visible fine grain",
+          "Exactly one saturated orange element per frame marks the active part",
+          "One warm amber emissive glow that blooms onto the grey metal",
+          "Tiny lowercase grotesk captions in the frame corners, concept-sheet style"
+        ],
+        "avoid": [
+          "Glossy chrome or mirror reflections",
+          "Neon, cyberpunk or saturated blue tech palettes",
+          "Outlines, cel shading or flat vector fills",
+          "Busy environments, desks or rooms",
+          "Hard black shadows",
+          "Multiple competing accent colours",
+          "Bold or uppercase display type"
+        ]
+      },
+      "sketch": {
+        "style": "// ───────── palette: a warm-grey studio void, aluminium, off-white plastic, one orange, one amber ─────────\nconst P = {\n  bg: '#D8D7D4',      // seamless warm-grey void\n  bg2: '#E3E1DC',     // raised surface: off-white plastic\n  ink: '#6E6E6C',     // main shape/type grey (a tint of near-black)\n  ind: '#E3E1DC',     // type on an ink or coloured fill\n  muted: '#A8A9A7',   // secondary: aluminium\n  dim: '#C4C3C0',     // inactive: pale aluminium tint\n  shadow: '#B3B0AA',  // warm-grey drop shadow, never black\n  deep: '#9C9D9B',    // plates, the frame behind transitions\n  accent: '#CC4F2A',  // the single saturated orange\n  warn: '#8A5A3E',    // a cost: bronze\n  // colour language\n  metal: '#A8A9A7',   // bead-blasted aluminium housings, plates, chassis\n  plastic: '#E3E1DC', // matte off-white keycaps, modules, data blocks\n  active: '#CC4F2A',  // the one active or important part\n  glow: '#FFA126',    // warm amber light: signal, energy, something live\n  recess: '#2B2B2B',  // screws, sensors, recesses, small type\n  copper: '#8A5A3E',  // rare knurled bronze detail\n  label: '#6E6E6C',   // spec-sheet caption grey\n  hi: '#F4F2EE',      // chamfer highlight (tint of off-white)\n  lo: '#8E8F8D'       // shade side of aluminium\n};\n\nconst LOOK = {\n  shadow: true,\n  r: 14,\n  line: null,\n  font: '\"Archivo Variable\", \"DM Sans Variable\", sans-serif',\n  weight: 300,\n  mono: '\"DM Mono\", \"JetBrains Mono\", monospace'\n};\n\n// hex → rgba string\nfunction hexA(h, a) {\n  const n = parseInt(h.slice(1), 16);\n  return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + clamp(a, 0, 1) + ')';\n}\n\nfunction background(c, s) {\n  // seamless sweep: lit softly from upper left, no horizon\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n  const lx = 520 + Math.sin(s * 0.15) * 40, ly = 260 + Math.cos(s * 0.12) * 25;\n  const g = c.createRadialGradient(lx, ly, 40, lx, ly, 1250);\n  g.addColorStop(0, 'rgba(240,238,234,.55)');\n  g.addColorStop(0.55, 'rgba(216,215,212,0)');\n  g.addColorStop(1, 'rgba(160,156,150,.28)');\n  c.fillStyle = g;\n  c.fillRect(0, 0, W, H);\n}\n\nfunction overlay(c, s) {\n  // fine monochrome film grain, ~1px, boiling\n  grain(c, s, { amount: 0.1, col: P.recess, size: 1, density: 0.45, boil: 12, mode: 'multiply' });\n  grain(c, s + 0.37, { amount: 0.05, col: P.hi, size: 1, density: 0.3, boil: 12, mode: 'screen' });\n  vignette(c, 0.18);\n}\n\n// softShadow(c, x, y, w, h, a = .35): a feathered warm-grey contact/AO shadow, an ellipse w × h centred on x, y\nfunction softShadow(c, x, y, w, h, a = 0.35) {\n  if (w <= 0 || h <= 0 || a <= 0) return;\n  c.save();\n  c.translate(x, y); c.scale(w / 2, h / 2);\n  const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);\n  g.addColorStop(0, hexA('#7A746C', a));\n  g.addColorStop(0.6, hexA('#7A746C', a * 0.4));\n  g.addColorStop(1, hexA('#7A746C', 0));\n  c.fillStyle = g;\n  c.beginPath(); c.arc(0, 0, 1, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n\n// glow(c, x, y, r, a = 1, col = P.glow): an amber emissive bloom of radius r that tints the grey around it\nfunction glow(c, x, y, r, a = 1, col = P.glow) {\n  if (r <= 0 || a <= 0) return;\n  c.save();\n  const g = c.createRadialGradient(x, y, 0, x, y, r);\n  g.addColorStop(0, hexA(col, 0.75 * a));\n  g.addColorStop(0.35, hexA(col, 0.32 * a));\n  g.addColorStop(1, hexA(col, 0));\n  c.fillStyle = g;\n  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n\n// screw(c, x, y, r = 9): a near-black hex socket screw set in a counterbore\nfunction screw(c, x, y, r = 9) {\n  c.save();\n  c.fillStyle = hexA(P.recess, 0.25);\n  c.beginPath(); c.arc(x + 1, y + 1.5, r * 1.25, 0, Math.PI * 2); c.fill();\n  const g = c.createRadialGradient(x - r * 0.4, y - r * 0.4, 1, x, y, r);\n  g.addColorStop(0, '#5A5A59'); g.addColorStop(1, P.recess);\n  c.fillStyle = g;\n  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n  c.strokeStyle = hexA(P.hi, 0.5); c.lineWidth = 1.2;\n  c.beginPath();\n  for (let i = 0; i < 6; i++) {\n    const a = i * Math.PI / 3 + 0.3;\n    c[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * r * 0.45, y + Math.sin(a) * r * 0.45);\n  }\n  c.closePath(); c.stroke();\n  c.restore();\n}\n\n// solid(c, w, h, r, col, o = {lift = 1, tooth = .22, hi = .55}): a lit matte rounded slab centred on the origin (internal)\nfunction solid(c, w, h, r, col, o = {}) {\n  const lift = o.lift ?? 1, tooth = o.tooth ?? 0.22, hiA = o.hi ?? 0.55;\n  r = Math.max(0, Math.min(r, w / 2, h / 2));\n  c.save();\n  c.shadowColor = hexA('#6E665C', 0.32 * lift);\n  c.shadowBlur = 34 * lift; c.shadowOffsetX = 10 * lift; c.shadowOffsetY = 22 * lift;\n  c.fillStyle = col; rr(c, -w / 2, -h / 2, w, h, r); c.fill();\n  c.restore();\n  c.save();\n  rr(c, -w / 2, -h / 2, w, h, r); c.clip();\n  const g = c.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);\n  g.addColorStop(0, 'rgba(255,255,255,.26)');\n  g.addColorStop(0.5, 'rgba(255,255,255,0)');\n  g.addColorStop(1, 'rgba(60,55,50,.16)');\n  c.fillStyle = g; c.fillRect(-w / 2, -h / 2, w, h);\n  if (tooth > 0) {\n    c.globalAlpha = tooth;\n    c.fillStyle = texture('grain', { col: P.recess, size: 1, density: 0.22 });\n    c.fillRect(-w / 2, -h / 2, w, h);\n    c.globalAlpha = 1;\n  }\n  // chamfer: bright top-left edge, dark bottom-right seam\n  const e = c.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);\n  e.addColorStop(0, hexA(P.hi, hiA)); e.addColorStop(0.45, hexA(P.hi, 0));\n  e.addColorStop(0.6, 'rgba(40,38,36,0)'); e.addColorStop(1, 'rgba(40,38,36,.28)');\n  c.strokeStyle = e; c.lineWidth = 5;\n  rr(c, -w / 2 + 1.5, -h / 2 + 1.5, w - 3, h - 3, Math.max(0, r - 1.5)); c.stroke();\n  c.restore();\n}\n\n// plate(c, x, y, w, h, o = {sc = 1, r = 22, fill = P.metal, screws = true, a = 1, rot = 0, lift = 1}): a bead-blasted aluminium housing plate with corner screws\nfunction plate(c, x, y, w, h, o = {}) {\n  const sc = o.sc ?? 1, a = o.a ?? 1;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y); c.rotate(o.rot || 0); c.scale(sc, sc);\n  solid(c, w, h, o.r ?? 22, o.fill || P.metal, { lift: o.lift ?? 1, tooth: 0.28 });\n  if (o.screws !== false) {\n    const m = Math.min(26, Math.min(w, h) * 0.12);\n    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([i, j]) => screw(c, i * (w / 2 - m), j * (h / 2 - m), Math.min(9, m * 0.35)));\n  }\n  c.restore();\n}\n\n// recessSlot(c, x, y, w, h, r = 12, a = 1): an engraved AO well cut into metal (a slot, groove or kernel bay)\nfunction recessSlot(c, x, y, w, h, r = 12, a = 1) {\n  r = Math.max(0, Math.min(r, w / 2, h / 2));\n  c.save();\n  c.globalAlpha *= a;\n  rr(c, x - w / 2, y - h / 2, w, h, r);\n  c.fillStyle = hexA(P.lo, 0.55); c.fill();\n  c.clip();\n  const g = c.createLinearGradient(x - w / 2, y - h / 2, x + w / 2, y + h / 2);\n  g.addColorStop(0, 'rgba(50,46,42,.35)'); g.addColorStop(0.4, 'rgba(50,46,42,0)'); g.addColorStop(1, hexA(P.hi, 0.35));\n  c.fillStyle = g; c.fillRect(x - w / 2, y - h / 2, w, h);\n  c.restore();\n}\n\n// keycap(c, x, y, w = 90, h = 90, o = {sc = 1, fill = P.plastic, glyph, press = 0, a = 1, sq = 0, lit = 0}): a matte keycap; glyph is text or 'dot' / 'ring' / 'lock'; press 0–1 pushes it down; lit 0–1 adds amber bloom\nfunction keycap(c, x, y, w = 90, h = 90, o = {}) {\n  const sc = o.sc ?? 1, a = o.a ?? 1, p = clamp(o.press || 0), sq = o.sq || 0;\n  if (sc <= 0 || a <= 0) return;\n  const col = o.fill || P.plastic, dark = col === P.active || col === P.recess || col === P.copper;\n  c.save();\n  c.globalAlpha *= a;\n  if (o.lit) glow(c, x, y + h * 0.1, Math.max(w, h) * 1.1 * sc, o.lit);\n  c.translate(x, y + p * 6 * sc); c.scale(sc * (1 + sq), sc * (1 - sq));\n  const r = Math.min(w, h) * 0.18;\n  // skirt\n  solid(c, w, h, r, col, { lift: 0.75 - p * 0.45, tooth: 0.18 });\n  // top face, dished, offset up-left toward the light\n  const tw = w * 0.76, th = h * 0.72, ox = -w * 0.03, oy = -h * 0.08 + p * 2;\n  c.save();\n  c.translate(ox, oy);\n  rr(c, -tw / 2, -th / 2, tw, th, r * 0.8);\n  const g = c.createRadialGradient(-tw * 0.2, -th * 0.25, 2, 0, 0, Math.max(tw, th) * 0.75);\n  g.addColorStop(0, 'rgba(255,255,255,.3)'); g.addColorStop(1, 'rgba(70,64,58,.10)');\n  c.fillStyle = col; c.fill(); c.fillStyle = g; c.fill();\n  c.strokeStyle = hexA(P.hi, dark ? 0.25 : 0.6); c.lineWidth = 1.5; c.stroke();\n  // glyph: thin monoline\n  const gc = dark ? hexA(P.hi, 0.9) : P.label, gl = o.glyph;\n  c.strokeStyle = gc; c.fillStyle = gc; c.lineWidth = Math.max(1.5, tw * 0.025);\n  const gs = Math.min(tw, th);\n  if (gl === 'dot') { c.fillStyle = P.recess; c.beginPath(); c.arc(0, 0, gs * 0.13, 0, Math.PI * 2); c.fill(); }\n  else if (gl === 'ring') { c.beginPath(); c.arc(0, 0, gs * 0.14, 0, Math.PI * 2); c.stroke(); }\n  else if (gl === 'lock') {\n    rr(c, -gs * 0.17, -gs * 0.02, gs * 0.34, gs * 0.26, 3); c.stroke();\n    c.beginPath(); c.arc(0, -gs * 0.02, gs * 0.11, Math.PI, 0); c.stroke();\n  } else if (gl !== undefined && gl !== null && gl !== '') {\n    c.font = FD(Math.round(gs * 0.24), 300); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText(String(gl), 0, 1);\n  }\n  c.restore();\n  c.restore();\n}\n\n// dial(c, x, y, r = 160, o = {sc = 1, rot = 0, glow = 0, fill = P.metal, knurl = true, a = 1}): the big knurled aluminium knob seen from above; rot turns its ridges and notch; glow 0–1 lights its amber ring\nfunction dial(c, x, y, r = 160, o = {}) {\n  const sc = o.sc ?? 1, a = o.a ?? 1, rot = o.rot || 0, gl = o.glow || 0;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y); c.scale(sc, sc);\n  if (gl > 0) {\n    glow(c, r * 0.12, r * 0.16, r * 1.65, gl);\n    c.strokeStyle = hexA(P.glow, gl); c.lineWidth = r * 0.05;\n    c.beginPath(); c.arc(r * 0.05, r * 0.07, r * 1.04, 0, Math.PI * 2); c.stroke();\n  }\n  softShadow(c, r * 0.22, r * 0.3, r * 2.5, r * 2.3, 0.4);\n  // side wall (cylinder seen slightly off-axis)\n  c.fillStyle = P.lo;\n  c.beginPath(); c.arc(r * 0.05, r * 0.08, r, 0, Math.PI * 2); c.fill();\n  // top face\n  const g = c.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.1, 0, 0, r * 1.05);\n  g.addColorStop(0, '#C9CAC8'); g.addColorStop(0.7, o.fill || P.metal); g.addColorStop(1, '#969795');\n  c.fillStyle = g;\n  c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill();\n  c.save();\n  c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.clip();\n  c.globalAlpha *= 0.25;\n  c.fillStyle = texture('grain', { col: P.recess, size: 1, density: 0.25 });\n  c.fillRect(-r, -r, 2 * r, 2 * r);\n  c.restore();\n  // knurled rim\n  if (o.knurl !== false) {\n    c.lineWidth = Math.max(1, r * 0.012);\n    const n = 72;\n    for (let i = 0; i < n; i++) {\n      const an = rot + i * Math.PI * 2 / n, lit = 0.5 + 0.5 * Math.cos(an + 2.35);\n      c.strokeStyle = lit > 0.5 ? hexA(P.hi, 0.35 + lit * 0.3) : hexA(P.recess, 0.12 + (1 - lit) * 0.18);\n      c.beginPath();\n      c.moveTo(Math.cos(an) * r * 0.9, Math.sin(an) * r * 0.9);\n      c.lineTo(Math.cos(an) * r * 0.99, Math.sin(an) * r * 0.99);\n      c.stroke();\n    }\n  }\n  // inner chamfer and centre dish\n  c.strokeStyle = hexA(P.hi, 0.5); c.lineWidth = 2;\n  c.beginPath(); c.arc(0, 0, r * 0.86, Math.PI * 0.75, Math.PI * 1.85); c.stroke();\n  c.strokeStyle = 'rgba(50,46,42,.18)';\n  c.beginPath(); c.arc(0, 0, r * 0.86, -Math.PI * 0.15, Math.PI * 0.75); c.stroke();\n  // index notch\n  c.fillStyle = P.recess;\n  c.beginPath(); c.arc(Math.cos(rot - Math.PI / 2) * r * 0.7, Math.sin(rot - Math.PI / 2) * r * 0.7, r * 0.045, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n\n// led(c, x, y, r = 6, on = 0): a tiny status LED in a black recess; on 0–1 lights it amber with bloom\nfunction led(c, x, y, r = 6, on = 0) {\n  c.save();\n  c.fillStyle = P.recess;\n  c.beginPath(); c.arc(x, y, r * 1.35, 0, Math.PI * 2); c.fill();\n  if (on > 0) {\n    glow(c, x, y, r * 7, on * 0.8);\n    c.fillStyle = hexA(P.glow, on);\n    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n    c.fillStyle = hexA('#FFF4E0', on * 0.9);\n    c.beginPath(); c.arc(x - r * 0.25, y - r * 0.25, r * 0.4, 0, Math.PI * 2); c.fill();\n  }\n  c.restore();\n}\n\n// rack(c, x, y, sc = 1, o = {fill = P.metal, on = 0, a = 1}): a small cheap aluminium server rack (60 × 90 at sc 1) for big fields; on lights its LED\nfunction rack(c, x, y, sc = 1, o = {}) {\n  const a = o.a ?? 1;\n  if (sc <= 0 || a <= 0) return;\n  const w = 60 * sc, h = 90 * sc, on = o.on || 0;\n  c.save();\n  c.globalAlpha *= a;\n  c.fillStyle = hexA('#7A746C', 0.22);\n  rr(c, x - w / 2 + 5 * sc, y - h / 2 + 8 * sc, w, h, 6 * sc); c.fill();\n  c.fillStyle = o.fill || P.metal;\n  rr(c, x - w / 2, y - h / 2, w, h, 6 * sc); c.fill();\n  c.fillStyle = hexA(P.hi, 0.45);\n  c.fillRect(x - w / 2 + 3 * sc, y - h / 2 + 2 * sc, w - 6 * sc, 2 * sc);\n  c.fillStyle = hexA(P.recess, 0.35);\n  for (let i = 0; i < 3; i++) c.fillRect(x - w * 0.32, y - h * 0.28 + i * h * 0.2, w * 0.5, 2.2 * sc);\n  c.fillStyle = on > 0 ? hexA(P.glow, 0.35 + on * 0.65) : P.recess;\n  c.beginPath(); c.arc(x + w * 0.28, y + h * 0.32, 3.2 * sc, 0, Math.PI * 2); c.fill();\n  c.restore();\n  if (on > 0.05) glow(c, x + w * 0.28, y + h * 0.32, 22 * sc * (0.6 + on), on * 0.7);\n}\n\n// captions(c, o = {tl, tc, tr, a = 1}): spec-sheet corner captions, small light lowercase grey; '\\n' breaks lines\nfunction captions(c, o = {}) {\n  const a = o.a ?? 1;\n  if (a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.font = FD(17, 300); c.fillStyle = P.label; c.textBaseline = 'top';\n  const put = (t, x, al) => {\n    if (!t) return;\n    c.textAlign = al;\n    String(t).toLowerCase().split('\\n').forEach((ln, i) => c.fillText(ln, x, 58 + i * 22));\n  };\n  put(o.tl, 80, 'left'); put(o.tc, 560, 'left'); put(o.tr, 1520, 'right');\n  c.restore();\n}",
+        "scenes": {
+          "containers-on-a-tray": "function draw(c, s, d) {\n  const bob = Math.sin(s * 1.1) * 4;\n  const rise = 1 - eout(seg(s, 0, 0.9));\n  c.save();\n  camera(c, s, [[0, 800, 450, 0.97], [3.4, 800, 455, 1.02], [6, 800, 460, 1.07]]);\n\n  // floating host plate shadow in the void\n  softShadow(c, 840, 760 + bob * 0.3, 1100 * (1 - rise * 0.05), 120, 0.28);\n\n  c.save();\n  // oblique diorama view\n  c.transform(1, -0.09, 0.16, 0.9, 800, 470 + bob + rise * 30);\n\n  // host plate\n  plate(c, 0, 0, 980, 540, { r: 26, lift: 1.1 });\n\n  // kernel slab inset\n  recessSlot(c, 0, 185, 880, 96, 16);\n  c.save();\n  rr(c, -430, 145, 860, 78, 12);\n  c.fillStyle = P.recess; c.fill();\n  c.clip();\n  const kg = c.createLinearGradient(0, 145, 0, 223);\n  kg.addColorStop(0, 'rgba(255,255,255,.08)'); kg.addColorStop(1, 'rgba(0,0,0,.2)');\n  c.fillStyle = kg; c.fillRect(-430, 145, 860, 78);\n  c.globalAlpha = 0.25;\n  c.fillStyle = texture('grain', { col: P.hi, size: 1, density: 0.12 });\n  c.fillRect(-430, 145, 860, 78);\n  c.globalAlpha = 1;\n  // engraved kernel ribs\n  c.strokeStyle = hexA(P.hi, 0.12); c.lineWidth = 1.5;\n  for (let i = 0; i < 24; i++) {\n    const x = -400 + i * 34;\n    c.beginPath(); c.moveTo(x, 200); c.lineTo(x, 214); c.stroke();\n  }\n  const ka = seg(s, 0.5, 1.0);\n  c.globalAlpha = ka;\n  c.font = FD(22, 300); c.fillStyle = hexA(P.hi, 0.75);\n  c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText('host kernel', -405 + (1 - eout(ka)) * 14, 172);\n  c.globalAlpha = 1;\n  c.restore();\n\n  // slots\n  const xs = [-330, -110, 110, 330], sy = -55;\n  xs.forEach(x => recessSlot(c, x, sy, 186, 226, 30));\n\n  // amber spill across the plate (under the containers)\n  const on = eout(seg(s, 4.8, 5.4)) * (0.9 + 0.1 * Math.sin(s * 6));\n  if (on > 0) {\n    glow(c, 360, 0, 620 * on, 0.42 * on);\n    c.save();\n    rr(c, -490, -270, 980, 540, 26); c.clip();\n    c.globalCompositeOperation = 'soft-light';\n    glow(c, 300, -20, 900, 0.5 * on);\n    c.restore();\n  }\n\n  // shared-kernel links\n  xs.forEach((x, i) => {\n    const t = 4.0 + i * 0.1;\n    arrow(c, x, 66, x, 140, eout(seg(s, t, t + 0.4)), { col: i === 3 ? P.active : P.ink, lw: 3, head: true });\n  });\n\n  // containers\n  xs.forEach((x, i) => {\n    const orange = i === 3;\n    const t0 = orange ? 3.5 : 1.5 + i * 0.5;\n    const dur = orange ? 0.6 : 0.65;\n    const p = seg(s, t0, t0 + dur);\n    if (p <= 0) return;\n    const e = orange ? bout(p) : eout(p);\n    const dy = lerp(-340, 0, e);\n    // contact shadow grows as it lowers\n    softShadow(c, x + 14, sy + 30, 200 * (0.6 + 0.4 * e), 230 * (0.6 + 0.4 * e), 0.3 * e);\n    const sq = land(s, t0 + dur, orange ? 0.14 : 0.06);\n    const idle = s > t0 + dur + 0.3 ? Math.sin(s * 2 + i) * 1.5 : 0;\n    keycap(c, x, sy + dy + idle, 168, 206, {\n      fill: orange ? P.active : P.plastic,\n      glyph: ['ring', 'dot', 'ring', 'lock'][i],\n      a: clamp(p * 3),\n      sq,\n      press: orange ? 0 : 0.15\n    });\n    if (orange) {\n      led(c, x + 52, sy + dy + idle + 68, 6, on);\n    }\n  });\n\n  c.restore();\n  c.restore();\n\n  // spec-sheet captions\n  captions(c, {\n    tl: 'how docker & containers\\nactually work',\n    tc: s < 4 ? (s > 0.5 ? 'host kernel\\none plate, one kernel' : '') : 'isolated, shared kernel\\n' + count(s, 4, 4.6, 3, 4) + ' containers',\n    tr: 'scene 01\\ncontainers on a tray',\n    a: 1\n  });\n\n  // hero line, light lowercase\n  const ha = seg(s, 4.0, 4.5);\n  if (ha > 0) {\n    c.save();\n    c.globalAlpha = ha;\n    c.font = FD(46, 300); c.fillStyle = P.label;\n    c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText('isolated, shared kernel', 800, 822 + (1 - eout(ha)) * 16);\n    c.restore();\n  }\n}",
+          "the-core-awakens": "// scene 03: the core awakens\nconst S3_TICKS = [2.5, 3.8, 4.35, 4.9];\nconst S3_RUN = 0.85;\n\nfunction s3Traces() {\n  const out = [];\n  for (let k = 0; k < 4; k++) {\n    const ca = Math.cos(k * Math.PI / 2), sa = Math.sin(k * Math.PI / 2);\n    for (let i = 0; i < 6; i++) {\n      const t = -105 + i * 42;\n      const fan = clamp(t * 1.75, -290, 290);\n      const loc = [[132, t], [178, t], [255, fan], [322, fan]];\n      out.push(loc.map(([x, y]) => [800 + x * ca - y * sa, 450 + x * sa + y * ca]));\n    }\n  }\n  return out;\n}\n\nfunction s3Pt(pts, p) {\n  let L = 0; const ls = [];\n  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); ls.push(l); L += l; }\n  let d = clamp(p) * L;\n  for (let i = 0; i < ls.length; i++) {\n    if (d <= ls[i] || i === ls.length - 1) { const q = ls[i] ? clamp(d / ls[i]) : 0; return [lerp(pts[i][0], pts[i + 1][0], q), lerp(pts[i][1], pts[i + 1][1], q)]; }\n    d -= ls[i];\n  }\n  return pts[pts.length - 1];\n}\n\nfunction s3Path(c, pts, p0, p1, n = 14) {\n  c.beginPath();\n  for (let i = 0; i <= n; i++) { const q = s3Pt(pts, lerp(p0, p1, i / n)); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }\n}\n\nfunction draw(c, s, d) {\n  const traces = s3Traces();\n  // live tick level for the die\n  let beat = 0;\n  S3_TICKS.forEach(t => { if (s >= t) beat = Math.max(beat, Math.exp(-(s - t) * 5)); });\n  const awake = eout(seg(s, 2.3, 2.8));\n\n  c.save();\n  camera(c, s, [[0, 800, 470, 1.12], [1.2, 800, 462, 1.1], [2.7, 800, 450, 1.0], [5, 800, 448, 1.04]]);\n  // low-angle foreshortening\n  c.translate(800, 450); c.scale(1, 0.84); c.translate(-800, -450);\n\n  // substrate\n  softShadow(c, 840, 520, 980, 900, 0.3);\n  plate(c, 800, 450, 760, 760, { r: 26, lift: 1.4 });\n  recessSlot(c, 800, 450, 300, 300, 16);\n\n  // traces: engraved grooves\n  c.save();\n  c.lineCap = 'round'; c.lineJoin = 'round';\n  traces.forEach(pts => {\n    c.strokeStyle = hexA(P.recess, 0.28); c.lineWidth = 4;\n    s3Path(c, pts, 0, 1, 3); c.stroke();\n    c.save(); c.translate(-1, -1.2);\n    c.strokeStyle = hexA(P.hi, 0.35); c.lineWidth = 1.2;\n    s3Path(c, pts, 0, 1, 3); c.stroke();\n    c.restore();\n    const e = pts[pts.length - 1];\n    c.fillStyle = P.dim; c.beginPath(); c.arc(e[0], e[1], 7, 0, Math.PI * 2); c.fill();\n    c.fillStyle = hexA(P.recess, 0.3); c.beginPath(); c.arc(e[0] + 1, e[1] + 1.5, 3, 0, Math.PI * 2); c.fill();\n  });\n  c.restore();\n\n  // amber pulses running out along the traces\n  S3_TICKS.forEach((t0, ti) => {\n    const p = seg(s, t0, t0 + S3_RUN);\n    if (p <= 0 || s > t0 + S3_RUN + 0.35) return;\n    const fadeA = 1 - seg(s, t0 + S3_RUN, t0 + S3_RUN + 0.35);\n    const head = eout(p);\n    traces.forEach((pts, j) => {\n      const h = clamp(head - (hash(j, 7) * 0.08));\n      c.save();\n      c.lineCap = 'round';\n      c.strokeStyle = hexA(P.glow, 0.85 * fadeA); c.lineWidth = 3.5;\n      s3Path(c, pts, Math.max(0, h - 0.28), h, 6); c.stroke();\n      c.restore();\n      const q = s3Pt(pts, h);\n      glow(c, q[0], q[1], 26, 0.7 * fadeA);\n      if (h > 0.97) glow(c, pts[3][0], pts[3][1], 34, fadeA * 0.8);\n    });\n  });\n\n  // the die: the one orange part\n  glow(c, 800, 450, 300 + beat * 90, awake * (0.35 + beat * 0.6));\n  c.save();\n  c.translate(800, 450);\n  const dsq = land(s, 2.5, 0.04);\n  c.scale(1 + dsq, 1 - dsq);\n  solid(c, 250, 250, 12, P.active, { lift: 0.5, tooth: 0.25, hi: 0.4 });\n  c.strokeStyle = hexA(P.hi, 0.22); c.lineWidth = 1;\n  for (let i = 1; i < 5; i++) {\n    c.beginPath(); c.moveTo(-105, -125 + i * 50); c.lineTo(105, -125 + i * 50); c.stroke();\n    c.beginPath(); c.moveTo(-125 + i * 50, -105); c.lineTo(-125 + i * 50, 105); c.stroke();\n  }\n  c.fillStyle = hexA(P.glow, awake * (0.15 + beat * 0.45));\n  rr(c, -125, -125, 250, 250, 12); c.fill();\n  c.restore();\n\n  // status led on the substrate\n  led(c, 1110, 760, 6, awake * (0.4 + beat * 0.6));\n\n  // the lid: towers overhead, then slides back\n  const sl = eio(seg(s, 1.2, 2.4));\n  const ly = lerp(455, 40, sl) + Math.sin(s * 1.6) * 4 * (1 - sl);\n  const lsc = lerp(1.14, 0.88, sl);\n  softShadow(c, 830, lerp(490, 120, sl), 520 * lsc, 500 * lsc, 0.45 * (1 - sl * 0.6));\n  plate(c, 800, ly, 420, 420, { sc: lsc, r: 30, screws: false, lift: lerp(2.2, 1.2, sl) });\n  c.save();\n  c.translate(800, ly); c.scale(lsc, lsc);\n  recessSlot(c, 0, 0, 300, 300, 22, 0.5);\n  c.font = FD(20, 300); c.fillStyle = P.label; c.textAlign = 'left'; c.textBaseline = 'top';\n  c.fillText('core 01', -130, -130);\n  c.fillStyle = P.recess;\n  c.beginPath(); c.arc(-155, 155, 6, 0, Math.PI * 2); c.fill();\n  c.restore();\n  c.restore();\n\n  // hero type: light, lowercase\n  const words = ['one', 'tick'];\n  c.save();\n  c.font = FD(84, 300); c.textBaseline = 'middle'; c.textAlign = 'center';\n  words.forEach((w, i) => {\n    const k = pop(s, 3 + i * 0.1);\n    if (k <= 0) return;\n    const x = 800 + (i ? 92 : -112), y = 815 + (1 - clamp(k)) * 14;\n    c.save();\n    c.translate(x, y); c.scale(k, k);\n    c.fillStyle = i ? P.label : hexA(P.label, 0.85);\n    c.fillText(w, 0, 0);\n    c.restore();\n  });\n  c.restore();\n\n  captions(c, { tl: 'how a cpu actually works\\n// 03', tc: 'the core awakens\\nlid off, die exposed', tr: 'clock ' + (s < 2.5 ? '0' : S3_TICKS.filter(t => s >= t).length) + ' ticks' });\n}",
+          "balancer-knob-routing": "function draw(c, s, d) {\n  const DX = 520, DY = 470, R = 150;\n  const SX = 1160, SY = [210, 380, 550, 720];\n  const sick = seg(s, 5.0, 5.25);\n\n  const gpath = (i) => {\n    const ang = Math.atan2(SY[i] - DY, SX - DX);\n    const p0 = [DX + Math.cos(ang) * (R + 34), DY + Math.sin(ang) * (R + 34)];\n    const p2 = [SX - 58, SY[i]];\n    const p1 = [lerp(p0[0], p2[0], 0.55), SY[i]];\n    return [p0, p1, p2, ang];\n  };\n  const bez = (g, t) => {\n    const u = 1 - t;\n    return [u * u * g[0][0] + 2 * u * t * g[1][0] + t * t * g[2][0], u * u * g[0][1] + 2 * u * t * g[1][1] + t * t * g[2][1]];\n  };\n  const G = [0, 1, 2, 3].map(gpath);\n  const A = G.map(g => g[3]);\n\n  // pointer angle: click to click\n  const keys = [[1.3, A[0]], [2.8, A[1]], [3.4, A[2]], [4.0, A[3]], [5.0, A[2]], [5.3, A[3]], [5.95, A[0]]];\n  let ang = -0.9;\n  for (const k of keys) ang = lerp(ang, k[1], expo(seg(s, k[0], k[0] + 0.22)));\n  let click = 0;\n  for (const k of keys) click = Math.max(click, s >= k[0] ? Math.exp(-(s - k[0]) * 7) : 0);\n\n  const pellets = [[1.5, 0], [3.0, 1], [3.6, 2], [4.2, 3], [5.45, 3], [6.15, 0]];\n  const TR = 0.7;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [7, 815, 458, 1.04]]);\n\n  // base plate under everything\n  plate(c, 800, 465, 1260, 700, { r: 30, lift: 0.9 });\n\n  // grooves\n  c.lineCap = 'round';\n  G.forEach((g, i) => {\n    const path = () => { c.beginPath(); c.moveTo(g[0][0], g[0][1]); c.quadraticCurveTo(g[1][0], g[1][1], g[2][0], g[2][1]); };\n    path(); c.strokeStyle = hexA(P.lo, 0.6); c.lineWidth = 30; c.stroke();\n    path(); c.strokeStyle = hexA(P.recess, 0.16); c.lineWidth = 20; c.stroke();\n    c.save(); c.translate(0, 12); path(); c.strokeStyle = hexA(P.hi, 0.45); c.lineWidth = 2; c.stroke(); c.restore();\n  });\n\n  // amber trail on the live groove\n  pellets.forEach(([t0, i]) => {\n    const p = eio(seg(s, t0, t0 + TR)), f = 1 - seg(s, t0 + TR, t0 + TR + 0.5);\n    if (s < t0 || f <= 0) return;\n    const g = G[i];\n    c.beginPath();\n    for (let k = 0; k <= 24; k++) { const q = bez(g, p * k / 24); c[k ? 'lineTo' : 'moveTo'](q[0], q[1]); }\n    c.strokeStyle = hexA(P.glow, 0.45 * f); c.lineWidth = 8; c.stroke();\n  });\n\n  // blocking bar on groove 3 once unhealthy\n  if (sick > 0) {\n    const q = bez(G[2], 0.12);\n    c.save(); c.translate(q[0], q[1]); c.rotate(A[2] + Math.PI / 2); c.scale(pop(s, 5.05), pop(s, 5.05));\n    c.fillStyle = P.recess; rr(c, -24, -5, 48, 10, 4); c.fill();\n    c.restore();\n  }\n\n  // entry LEDs at groove mouths\n  G.forEach((g, i) => {\n    const live = Math.abs(ang - A[i]) < 0.05 && !(i === 2 && s > 5.0);\n    led(c, g[0][0], g[0][1], 4, live ? 0.6 + click * 0.4 : 0);\n  });\n\n  // servers\n  SY.forEach((y, i) => {\n    let on = 0, sq = 0;\n    pellets.forEach(([t0, j]) => {\n      if (j !== i) return;\n      const ta = t0 + TR;\n      if (s >= ta) on = Math.max(on, 0.35 + 0.65 * Math.exp(-(s - ta) * 3));\n      sq += land(s, ta, 0.08);\n    });\n    const bob = Math.sin(s * 1.6 + i) * 1.5;\n    const isSick = i === 2 && sick > 0;\n    c.save();\n    c.translate(SX, y + bob); c.scale(1 + sq, 1 - sq);\n    softShadow(c, 10, 18, 140, 160, 0.25);\n    rack(c, 0, 0, 1.4, { fill: isSick ? P.active : P.metal, on: isSick ? 0 : on });\n    c.restore();\n    c.font = FD(16, 300); c.fillStyle = P.label; c.textAlign = 'center'; c.textBaseline = 'top';\n    c.fillText('srv ' + (i + 1), SX, y + 74);\n  });\n\n  // pellets\n  pellets.forEach(([t0, i]) => {\n    if (s < t0) return;\n    const p = eio(seg(s, t0, t0 + TR)), a = 1 - seg(s, t0 + TR, t0 + TR + 0.15);\n    if (a <= 0) return;\n    const q = bez(G[i], p);\n    const sc = pop(s, t0, 0.2);\n    glow(c, q[0], q[1], 46 * sc, 0.5 * a);\n    softShadow(c, q[0] + 4, q[1] + 7, 34 * sc, 26 * sc, 0.4 * a);\n    c.save(); c.globalAlpha *= a;\n    const gr = c.createRadialGradient(q[0] - 4, q[1] - 5, 1, q[0], q[1], 13 * sc);\n    gr.addColorStop(0, P.hi); gr.addColorStop(1, '#C9C6BF');\n    c.fillStyle = gr; c.beginPath(); c.arc(q[0], q[1], 13 * sc, 0, Math.PI * 2); c.fill();\n    c.restore();\n  });\n\n  // the dial\n  const dsc = 1 - click * 0.025;\n  dial(c, DX, DY, R, { sc: dsc, rot: ang + Math.PI / 2, glow: 0.45 + click * 0.5 + Math.sin(s * 2) * 0.05 });\n\n  c.restore();\n\n  // type\n  const tA = eout(seg(s, 0.5, 1.0));\n  c.save();\n  c.globalAlpha = tA;\n  c.font = FD(58, 300); c.fillStyle = P.label; c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.fillText('round robin', 800 + (1 - tA) * 20, 840 - 12);\n  c.restore();\n\n  if (s >= 5.0) {\n    const a = eout(seg(s, 5.0, 5.4));\n    c.save();\n    c.globalAlpha = a;\n    c.strokeStyle = P.label; c.lineWidth = 1.2;\n    c.beginPath(); c.moveTo(1215, 550); c.lineTo(1215 + 30 * a, 550); c.stroke();\n    c.fillStyle = P.active; c.beginPath(); c.arc(1215, 550, 3, 0, Math.PI * 2); c.fill();\n    c.font = FD(26, 300); c.fillStyle = P.label; c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillText('unhealthy: skipped', 1252, 550);\n    c.restore();\n  }\n\n  captions(c, {\n    tl: 'how load balancers actually work\\nplan view',\n    tc: 'scene 02\\nbalancer knob routing\\nround robin, 4 servers',\n    tr: 'k•no•b•less',\n    a: eout(seg(s, 0, 0.6))\n  });\n}",
+          "a-field-of-racks": "// Scene 04: A Field of Racks. The camera pulls back from one orange rack to a sparse field, then an amber ripple spreads out.\nconst SX = 78, SY = 118, RX = 2700, RY = 1350;\n\nfunction camZ(s) {\n  if (s < 2) return lerp(4, 3.7, eio(seg(s, 0, 2)));\n  const p = eio(seg(s, 2, 5.3));\n  return 3.7 * Math.pow(0.3 / 3.7, p) * lerp(1, 0.9, eio(seg(s, 5.3, 8)));\n}\n\nfunction fmtN(n) {\n  return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ' ');\n}\n\n// a detailed rack for the close-up\nfunction detailRack(c, x, y, sc, fill, on) {\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  solid(c, 60, 90, 5, fill, { lift: 0.35, tooth: 0.2, hi: 0.5 });\n  const dark = fill === P.active;\n  for (let k = 0; k < 4; k++) {\n    const yy = -30 + k * 15;\n    recessSlot(c, -5, yy, 38, 9, 2, 0.9);\n    c.fillStyle = hexA(P.plastic, dark ? 0.75 : 0.6);\n    c.fillRect(-21, yy - 2.5, 20, 5);\n    if (k === 0) led(c, 19, yy, 1.7, on);\n    else { c.fillStyle = P.recess; c.beginPath(); c.arc(19, yy, 1.6, 0, Math.PI * 2); c.fill(); }\n  }\n  c.fillStyle = hexA(P.recess, dark ? 0.35 : 0.28);\n  for (let k = 0; k < 5; k++) c.fillRect(-20 + k * 9, 30, 4, 8);\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const z = camZ(s);\n  const cx = 800 + Math.sin(s * 0.4) * 6 / z, cy = 450 + Math.cos(s * 0.33) * 4 / z;\n  const R = eout(seg(s, 5, 7)) * 3100;\n  const heroOn = s < 5 ? 0.55 + 0.45 * Math.sin(s * 4) : 1;\n\n  c.save();\n  c.translate(800, 450); c.scale(z, z); c.translate(-cx, -cy);\n\n  // whole-field contact shadow as the field appears\n  softShadow(c, 830, 520, RX * 2.1, RY * 2.2, 0.22 * eout(seg(s, 2.5, 5)));\n\n  // visible bounds\n  const hw = 800 / z + 80, hh = 450 / z + 100;\n  const list = [];\n  for (let j = -16; j <= 16; j++) {\n    if ((j + 100) % 4 === 2) continue;\n    const y = 450 + j * SY;\n    if (Math.abs(y - cy) > hh) continue;\n    for (let i = -40; i <= 40; i++) {\n      if ((i + 100) % 7 === 3) continue;\n      const x = 800 + i * SX;\n      if (Math.abs(x - cx) > hw) continue;\n      const h1 = hash(i + 50, j + 50);\n      const hero = i === 0 && j === 0;\n      if (!hero) {\n        const e = (i * SX / RX) ** 2 + (j * SY / RY) ** 2;\n        if (e > 1 - h1 * 0.2) continue;\n        if (hash(i + 7, j + 91) < 0.07) continue;\n      }\n      const dist = Math.hypot(i * SX, j * SY);\n      const ring = Math.max(Math.abs(i), Math.abs(j));\n      const tA = ring <= 2 ? -1 : 2 + (dist - 150) / RX * 2.7 + h1 * 0.15;\n      const sc = tA < 0 ? 1 : pop(s, tA, 0.35);\n      if (sc <= 0) continue;\n      let on = 0;\n      if (s >= 5) {\n        const band = clamp(1 - Math.abs(dist - R) / 280);\n        const after = dist < R ? 0.3 + 0.2 * Math.sin(s * 3 + h1 * 6.28) : 0;\n        on = Math.max(band, after);\n      }\n      if (hero) on = Math.max(on, heroOn);\n      list.push({ x, y: y + Math.sin(s * 1.3 + h1 * 6) * 1.2, sc, on, hero });\n    }\n  }\n\n  if (z >= 1.4) {\n    for (const r of list) detailRack(c, r.x, r.y, r.sc, r.hero ? P.active : P.metal, r.on);\n  } else if (z >= 0.6) {\n    for (const r of list) rack(c, r.x, r.y, r.sc, { fill: r.hero ? P.active : P.metal, on: r.on });\n  } else {\n    // batched field: bodies, top highlights, LEDs in brightness bins\n    c.fillStyle = P.metal; c.beginPath();\n    for (const r of list) if (!r.hero) c.rect(r.x - 30 * r.sc, r.y - 45 * r.sc, 60 * r.sc, 90 * r.sc);\n    c.fill();\n    c.fillStyle = hexA(P.lo, 0.6); c.beginPath();\n    for (const r of list) if (!r.hero) c.rect(r.x - 30 * r.sc, r.y + 33 * r.sc, 60 * r.sc, 12 * r.sc);\n    c.fill();\n    c.fillStyle = hexA(P.hi, 0.55); c.beginPath();\n    for (const r of list) if (!r.hero) c.rect(r.x - 27 * r.sc, r.y - 44 * r.sc, 54 * r.sc, 5 * r.sc);\n    c.fill();\n    const bins = [[0, 0.15, P.recess, 1, 9], [0.15, 0.45, P.glow, 0.45, 11], [0.45, 0.75, P.glow, 0.75, 13], [0.75, 1.01, P.glow, 1, 15]];\n    for (const [lo, hi, col, al, sz] of bins) {\n      c.fillStyle = hexA(col, al); c.beginPath();\n      for (const r of list) if (!r.hero && r.on >= lo && r.on < hi) {\n        const q = sz * r.sc;\n        c.rect(r.x + 17 * r.sc - q / 2, r.y + 29 * r.sc - q / 2, q, q);\n      }\n      c.fill();\n    }\n    let g = 0;\n    for (const r of list) if (!r.hero && r.on > 0.7 && g < 220) { glow(c, r.x + 17, r.y + 29, 75, (r.on - 0.6) * 1.2); g++; }\n    const hr = list.find(r => r.hero);\n    if (hr) rack(c, hr.x, hr.y, 1, { fill: P.active, on: hr.on });\n  }\n  c.restore();\n\n  // hero type, light and lowercase on a soft clearing\n  const t1 = eout(seg(s, 1, 1.6)) * fade(s, 3.2, 0.5);\n  const t2 = eout(seg(s, 6, 6.7));\n  const heroType = (txt, a, size) => {\n    if (a <= 0) return;\n    c.save();\n    c.globalAlpha = a;\n    const g = c.createRadialGradient(800, 770, 10, 800, 770, 360);\n    g.addColorStop(0, hexA(P.bg, 0.85)); g.addColorStop(1, hexA(P.bg, 0));\n    c.fillStyle = g; c.fillRect(380, 640, 840, 260);\n    c.font = FD(size, 300); c.fillStyle = P.label;\n    c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText(txt, 800, 775 + (1 - a) * 18);\n    c.restore();\n  };\n  heroType('one server', t1, 62);\n  heroType('one million', t2, 76);\n\n  const n = s < 2 ? 1 : count(s, 2, 6.5, 1, 1000000);\n  captions(c, {\n    tl: 'knob.design // fleet',\n    tc: 'scene 04\\nfield of racks\\nwide establishing',\n    tr: 'nodes ' + fmtN(n)\n  });\n}",
+          "one-bit-of-dram": "// Scene 06: One Bit of DRAM: one gate, one capacitor, one bit of charge\nfunction dramOpen(s) {\n  const a = seg(s, 1.5, 1.8) * (1 - seg(s, 2.6, 2.9));\n  const b = seg(s, 5.5, 5.7) * (1 - seg(s, 6.3, 6.6));\n  return Math.max(a, b);\n}\nfunction dramCharge(s) {\n  let q = eout(seg(s, 1.6, 2.6));\n  q *= lerp(1, 0.28, eio(seg(s, 3.5, 5.4)));\n  q = lerp(q, 1, eout(seg(s, 5.55, 6.1)));\n  return q;\n}\nfunction softText(c, t, x, y, a, size = 44, al = 'center', col = P.label) {\n  if (a <= 0) return;\n  c.save();\n  c.globalAlpha *= clamp(a);\n  c.font = FD(size, 300); c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle';\n  c.fillText(t, x, y);\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const open = dramOpen(s), q = dramCharge(s);\n  const CX = 1020, CY = 470, CR = 140;\n  const GX = 680, GY = 470, BX = 450, WY = 320;\n  const refP = seg(s, 5.5, 6.1);\n\n  c.save();\n  camera(c, s, [[0, 800, 460, 1.0], [5.4, 812, 462, 1.05], [5.6, 812, 462, 1.08], [7, 820, 462, 1.07]]);\n\n  // housing plate\n  plate(c, 800, 470, 1080, 560, { r: 26, lift: 1 });\n\n  // engraved lines: bit line (vertical), word line (horizontal), channel\n  recessSlot(c, BX, 470, 26, 470, 13);\n  recessSlot(c, 800, WY, 820, 22, 11);\n  recessSlot(c, GX, (WY + GY) / 2 - 20, 18, 120, 9);\n  recessSlot(c, (BX + CX - CR) / 2, GY, CX - CR - BX, 30, 15);\n\n  // word line energised while the gate is open\n  if (open > 0) {\n    c.save();\n    c.fillStyle = hexA(P.glow, 0.85 * open);\n    rr(c, 395, WY - 5, 810, 10, 5); c.fill();\n    c.fillStyle = hexA(P.glow, 0.6 * open);\n    rr(c, GX - 4, WY, 8, 90, 4); c.fill();\n    // channel conducts\n    c.fillStyle = hexA(P.glow, 0.5 * open);\n    rr(c, BX, GY - 7, CX - CR - BX, 14, 7); c.fill();\n    c.restore();\n    glow(c, GX, WY, 140, open * 0.5);\n  }\n  // charge carriers flowing bit line → gate → capacitor\n  for (let i = 0; i < 7; i++) {\n    const t = (s * 1.3 + i / 7) % 1;\n    const x = lerp(BX, CX - CR + 10, t), a = open * Math.sin(t * Math.PI);\n    if (a <= 0.02) continue;\n    glow(c, x, GY, 26, a * 0.8);\n    c.fillStyle = hexA('#FFF4E0', a);\n    c.beginPath(); c.arc(x, GY, 4.5, 0, Math.PI * 2); c.fill();\n  }\n\n  // capacitor: a cylindrical well in the plate\n  softShadow(c, CX + 18, CY + 26, CR * 2.6, CR * 2.4, 0.35);\n  glow(c, CX, CY, CR * 2.4, q * 0.85);\n  c.save();\n  c.fillStyle = P.lo;\n  c.beginPath(); c.arc(CX, CY, CR + 16, 0, Math.PI * 2); c.fill();\n  const rim = c.createLinearGradient(CX - CR, CY - CR, CX + CR, CY + CR);\n  rim.addColorStop(0, hexA(P.hi, 0.55)); rim.addColorStop(0.5, hexA(P.hi, 0)); rim.addColorStop(1, 'rgba(40,38,36,.3)');\n  c.strokeStyle = rim; c.lineWidth = 5;\n  c.beginPath(); c.arc(CX, CY, CR + 14, 0, Math.PI * 2); c.stroke();\n  // well interior\n  const wg = c.createRadialGradient(CX - CR * 0.3, CY - CR * 0.35, 4, CX, CY, CR);\n  wg.addColorStop(0, '#8A8B89'); wg.addColorStop(1, '#5E5F5D');\n  c.fillStyle = wg;\n  c.beginPath(); c.arc(CX, CY, CR, 0, Math.PI * 2); c.fill();\n  // stored charge: amber filling the well\n  if (q > 0.005) {\n    const pulse = 1 + Math.sin(s * 3) * 0.03;\n    const ag = c.createRadialGradient(CX, CY, 0, CX, CY, CR);\n    ag.addColorStop(0, hexA('#FFF4E0', 0.85 * q * pulse));\n    ag.addColorStop(0.35, hexA(P.glow, 0.95 * q));\n    ag.addColorStop(1, hexA(P.glow, 0.45 * q));\n    c.fillStyle = ag;\n    c.beginPath(); c.arc(CX, CY, CR, 0, Math.PI * 2); c.fill();\n  }\n  // inner AO lip\n  c.strokeStyle = 'rgba(40,38,36,.35)'; c.lineWidth = 6;\n  c.beginPath(); c.arc(CX, CY, CR - 2, Math.PI * 0.9, Math.PI * 1.9); c.stroke();\n  // engraved monoline plates glyph\n  c.strokeStyle = hexA(P.hi, 0.55); c.lineWidth = 2;\n  c.beginPath(); c.moveTo(CX - 34, CY - 12); c.lineTo(CX + 34, CY - 12);\n  c.moveTo(CX - 34, CY + 12); c.lineTo(CX + 34, CY + 12); c.stroke();\n  c.restore();\n\n  // charge gauge round the well\n  ring(c, CX, CY, CR + 40, q, { col: P.glow, lw: 4, track: P.dim });\n\n  // leaking charge drifts out\n  const leak = seg(s, 3.5, 3.8) * (1 - seg(s, 5.4, 5.6));\n  for (let i = 0; i < 10; i++) {\n    const t = (s * 0.45 + hash(i, 1)) % 1;\n    const an = 0.2 + hash(i, 2) * 2.4, r = CR + 20 + t * 150;\n    const a = leak * (1 - t) * 0.9;\n    if (a <= 0.02) continue;\n    const x = CX + Math.cos(an) * r, y = CY + Math.sin(an) * r;\n    glow(c, x, y, 18, a * 0.6);\n    c.fillStyle = hexA(P.glow, a);\n    c.beginPath(); c.arc(x, y, 3, 0, Math.PI * 2); c.fill();\n  }\n\n  // refresh pulse: an amber ring rippling off the well\n  if (s >= 5.5) {\n    const rp = eout(refP);\n    c.save();\n    c.strokeStyle = hexA(P.glow, (1 - refP) * 0.9); c.lineWidth = 6 * (1 - refP) + 1;\n    c.beginPath(); c.arc(CX, CY, lerp(CR, CR + 230, rp), 0, Math.PI * 2); c.stroke();\n    c.restore();\n  }\n\n  // the gate: the one orange part, pressed down when open\n  keycap(c, GX, GY, 130, 130, { fill: P.active, press: open, sq: land(s, 1.8, 0.06) + land(s, 5.7, 0.06) });\n\n  // status LED\n  led(c, 1290, 690, 6, q);\n\n  // engraved spec labels\n  softText(c, 'bit line', BX, 225, 1, 16, 'center');\n  softText(c, 'word line', 1215, WY - 26, 1, 16, 'right');\n  softText(c, 'gate', GX, GY + 92, 1, 16, 'center');\n  softText(c, 'capacitor', CX, CY + CR + 64, 1, 16, 'center');\n  c.restore();\n\n  // dim opening: grain dominates, the light comes up\n  const dim = 1 - eio(seg(s, 0, 1.5));\n  if (dim > 0) {\n    c.fillStyle = hexA(P.recess, 0.42 * dim);\n    c.fillRect(0, 0, W, H);\n    grain(c, s, { amount: 0.28 * dim, col: P.recess, size: 1, density: 0.6, boil: 12, mode: 'multiply' });\n  }\n  if (s >= 5.5) flash(c, 0.28 * (1 - seg(s, 5.5, 5.85)), P.hi);\n\n  // corner captions\n  captions(c, { tl: 'memory // dram', tc: 'one bit\\n1 transistor · 1 capacitor', tr: '06 / 10' });\n\n  // on-screen type: light, lowercase\n  const a1 = eout(seg(s, 2.0, 2.4));\n  const dimTxt = lerp(1, 0.5, eio(seg(s, 3.5, 5.4))) * lerp(1, 2, eout(seg(s, 5.55, 6.1)));\n  softText(c, 'stored: 1', 1020, 812 + (1 - a1) * 14, a1 * Math.min(1, dimTxt), 46, 'center', P.recess);\n  const a2 = eout(seg(s, 5.5, 5.85));\n  softText(c, 'refresh', 680, 812 + (1 - a2) * 14, a2, 46, 'center', P.recess);\n}",
+          "https-lowercase": "function draw(c, s, d) {\n  // spec-sheet corner captions, present from the first frame\n  captions(c, {\n    tl: 'knob.design // protocol notes',\n    tc: 'title card 08\\nhttps, lowercase\\ntransport layer',\n    tr: 's•e•c•u•r•e'\n  });\n\n  // gentle drift and a settle when the underline lands\n  const settle = 1 + 0.025 * (1 - eout(seg(s, 3.5, 4.3))) * seg(s, 2.9, 3.5);\n  const drift = 1 + s * 0.006;\n  c.save();\n  c.translate(800, 450);\n  c.scale(drift * settle, drift * settle);\n  c.translate(-800, -450);\n\n  const size = 230, by = 470;\n  c.font = FD(size, 300);\n  const word = 'https';\n  const ww = c.measureText(word).width;\n  const kw = 140, gap = 56;\n  const x0 = 800 - (ww + gap + kw) / 2;\n  const kx = x0 + ww + gap + kw / 2, ky = by - size * 0.3;\n\n  // amber underline bloom sits under everything, lights the metal from below\n  const ul = eout(seg(s, 3.5, 4.1));\n  const ulBreath = 0.85 + 0.15 * Math.sin(s * 5);\n  const uy = by + 46;\n  if (ul > 0) {\n    const ux1 = lerp(x0, x0 + ww, ul);\n    for (let k = 0; k <= 4; k++) {\n      const gx = lerp(x0, ux1, k / 4);\n      glow(c, gx, uy, 150, 0.35 * ul * ulBreath);\n    }\n  }\n\n  // letters\n  for (let i = 0; i < word.length; i++) {\n    const ch = word[i];\n    c.font = FD(size, 300);\n    const lx = x0 + c.measureText(word.slice(0, i)).width;\n    const lw = c.measureText(ch).width;\n    let dy, a, sq = 0;\n    if (i < 4) {\n      const t0 = 1 + i * 0.12;\n      const p = eout(seg(s, t0, t0 + 0.6));\n      dy = (1 - p) * 140;\n      a = seg(s, t0, t0 + 0.3);\n      sq = land(s, t0 + 0.6, 0.06);\n    } else {\n      const p = ein(seg(s, 2.5, 2.8));\n      dy = (1 - p) * -260;\n      a = seg(s, 2.5, 2.62);\n      sq = land(s, 2.8, 0.2);\n    }\n    if (a <= 0) continue;\n    const bob = Math.sin(s * 1.6 + i * 0.9) * 2;\n    metalGlyph(c, ch, lx + lw / 2, by + dy + bob, size, a, sq, ul * ulBreath);\n  }\n  // impact as the s lands\n  if (s > 2.8 && s < 3.3) {\n    c.font = FD(size, 300);\n    const sx = x0 + c.measureText('http').width + c.measureText('s').width / 2;\n    softShadow(c, sx, by + 14, 160 * (1 + seg(s, 2.8, 3.2)), 26, 0.3 * (1 - seg(s, 2.8, 3.3)));\n  }\n\n  // the one orange key: the lock, pressed as the s lands\n  const kp = pop(s, 2.3, 0.4);\n  const press = eout(seg(s, 2.72, 2.88)) * (1 - 0.55 * eio(seg(s, 3.1, 3.5)));\n  const sh = shake(s, 2.8, 4, 0.25);\n  keycap(c, kx + sh, ky, kw, kw, {\n    sc: kp, fill: P.active, glyph: 'lock', press,\n    sq: land(s, 2.3 + 0.35, 0.08)\n  });\n\n  // underline itself\n  if (ul > 0) {\n    const ux1 = lerp(x0, x0 + ww, ul);\n    c.save();\n    c.lineCap = 'round';\n    c.shadowColor = hexA(P.glow, 0.9);\n    c.shadowBlur = 28;\n    c.strokeStyle = hexA(P.glow, 0.95);\n    c.lineWidth = 6;\n    c.beginPath(); c.moveTo(x0, uy); c.lineTo(ux1, uy); c.stroke();\n    c.shadowBlur = 0;\n    c.strokeStyle = hexA('#FFF4E0', 0.8);\n    c.lineWidth = 2;\n    c.beginPath(); c.moveTo(x0 + 3, uy - 1); c.lineTo(ux1 - 3, uy - 1); c.stroke();\n    c.restore();\n  }\n  c.restore();\n\n  // subtitle\n  const ta = seg(s, 3.6, 4.1);\n  if (ta > 0) {\n    c.save();\n    c.globalAlpha = ta;\n    c.font = FD(34, 300);\n    c.fillStyle = P.label;\n    c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText('encrypted in transit', 800, 640 + (1 - eout(ta)) * 18);\n    c.restore();\n  }\n}\n\n// a light lowercase glyph rendered as matte bead-blasted aluminium\nfunction metalGlyph(c, ch, x, y, size, a, sq, under) {\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y);\n  c.scale(1 + sq, 1 - sq);\n  c.font = FD(size, 300);\n  c.textAlign = 'center'; c.textBaseline = 'alphabetic';\n  // soft cast shadow\n  c.save();\n  c.shadowColor = hexA('#6E665C', 0.35);\n  c.shadowBlur = 26; c.shadowOffsetX = 9; c.shadowOffsetY = 18;\n  c.fillStyle = P.metal;\n  c.fillText(ch, 0, 0);\n  c.restore();\n  // extrusion side (shade)\n  c.fillStyle = P.lo;\n  c.fillText(ch, 3, 4);\n  // face: lit from upper left\n  const g = c.createLinearGradient(-size * 0.3, -size * 0.75, size * 0.3, 0);\n  g.addColorStop(0, '#CBCCCA');\n  g.addColorStop(0.55, P.metal);\n  g.addColorStop(1, '#979896');\n  c.fillStyle = g;\n  c.fillText(ch, 0, 0);\n  // fine grain\n  c.globalAlpha *= 0.3;\n  c.fillStyle = texture('grain', { col: P.recess, size: 1, density: 0.3 });\n  c.fillText(ch, 0, 0);\n  c.globalAlpha /= 0.3;\n  // amber spill from the underline onto the lower letterforms\n  if (under > 0) {\n    const ag = c.createLinearGradient(0, -size * 0.5, 0, 0);\n    ag.addColorStop(0, hexA(P.glow, 0));\n    ag.addColorStop(1, hexA(P.glow, 0.28 * under));\n    c.fillStyle = ag;\n    c.fillText(ch, 0, 0);\n  }\n  // chamfer highlight\n  c.strokeStyle = hexA(P.hi, 0.45);\n  c.lineWidth = 1.2;\n  c.strokeText(ch, -1, -1);\n  c.restore();\n}",
+          "commit-graph-display": "function bezPt(a, b, cc, e, t) {\n  const u = 1 - t;\n  return [u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*cc[0] + t*t*t*e[0],\n          u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*cc[1] + t*t*t*e[1]];\n}\nfunction groove(c, pts) {\n  if (pts.length < 2) return;\n  c.save();\n  c.lineCap = 'round'; c.lineJoin = 'round';\n  const path = (dx, dy) => { c.beginPath(); pts.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q[0] + dx, q[1] + dy)); };\n  c.strokeStyle = hexA(P.recess, 0.5); c.lineWidth = 7; path(0, 0); c.stroke();\n  c.strokeStyle = hexA(P.hi, 0.35); c.lineWidth = 1.5; path(-1, -2.5); c.stroke();\n  c.restore();\n}\nfunction curvePts(a, b, cc, e, p) {\n  const out = [], n = 36;\n  for (let i = 0; i <= n; i++) { const t = (i / n) * p; out.push(bezPt(a, b, cc, e, t)); }\n  return p > 0 ? out : [];\n}\nfunction commit(c, x, y, r, sc, col, sq = 0) {\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y); c.scale(sc * (1 + sq), sc * (1 - sq));\n  softShadow(c, r * 0.25, r * 0.45, r * 2.6, r * 1.6, 0.4);\n  const g = c.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.1, 0, 0, r);\n  g.addColorStop(0, col === P.active ? '#E0704C' : '#FAF8F4');\n  g.addColorStop(0.7, col);\n  g.addColorStop(1, col === P.active ? '#A63E20' : '#C8C5BF');\n  c.fillStyle = g;\n  c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill();\n  c.strokeStyle = hexA(P.hi, col === P.active ? 0.35 : 0.8); c.lineWidth = 2;\n  c.beginPath(); c.arc(0, 0, r * 0.82, Math.PI * 0.8, Math.PI * 1.7); c.stroke();\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const MY = 560, BY = 380;\n  c.save();\n  camera(c, s, [[0, 800, 465, 1], [4.3, 815, 465, 1.03], [5.3, 880, 470, 1.07], [6, 885, 470, 1.075]]);\n\n  // the device: an aluminium display housing with a recessed screen bay\n  softShadow(c, 830, 820, 1300, 120, 0.3);\n  plate(c, 800, 470, 1260, 620, { r: 26 });\n  recessSlot(c, 800, 480, 1110, 470, 18);\n  led(c, 1300, 760, 6, 0.25 + 0.75 * eout(seg(s, 4.95, 5.3)) + 0.08 * Math.sin(s * 3));\n\n  // main line\n  const mEnd = s < 4.5 ? lerp(330, 760, eout(seg(s, 0, 0.8))) : lerp(760, 1250, eio(seg(s, 4.5, 5.1)));\n  groove(c, [[330, MY], [mEnd, MY]]);\n\n  // branch fork\n  const A = [680, MY], B1 = [750, MY], B2 = [720, BY], E = [800, BY];\n  groove(c, curvePts(A, B1, B2, E, eout(seg(s, 1.5, 2.1))));\n  const bx = lerp(800, 990, eout(seg(s, 2.9, 3.5)));\n  if (s > 2.9) groove(c, [[800, BY], [bx, BY]]);\n\n  // merge curve\n  const M0 = [990, BY], M1 = [1080, BY], M2 = [1060, MY], M3 = [1140, MY];\n  groove(c, curvePts(M0, M1, M2, M3, eio(seg(s, 4.5, 5.0))));\n\n  // main commits\n  [400, 540, 680].forEach((x, i) => {\n    const t = 0.1 + i * 0.12;\n    commit(c, x, MY + Math.sin(s * 2 + i) * 1.5, 26, pop(s, t), P.plastic, land(s, t + 0.35));\n  });\n  // branch commits tick on\n  [840, 980].forEach((x, i) => {\n    const t = 3.0 + i * 0.4;\n    commit(c, x, BY + Math.sin(s * 2 + i + 3) * 1.5, 24, pop(s, t), P.plastic, land(s, t + 0.35));\n  });\n  // merge commit: the one orange part, with amber bloom\n  const mg = pop(s, 4.95);\n  if (mg > 0) {\n    glow(c, 1140, MY, 130 * mg * (1 + 0.05 * Math.sin(s * 4)), 0.7);\n    commit(c, 1140, MY, 30, mg, P.active, land(s, 5.3));\n    burst(c, 1140, MY, s, 4.95, { col: P.glow, n: 10, r: 70 });\n  }\n\n  // branch label on the screen\n  const fa = eout(seg(s, 1.9, 2.3));\n  if (fa > 0) {\n    c.save(); c.globalAlpha *= fa;\n    c.font = FM(24, 400); c.fillStyle = P.label; c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillText('feat', 820 + (1 - fa) * 12, BY - 52);\n    c.fillText('main', 330, MY + 52);\n    c.restore();\n  }\n\n  // typed command\n  if (s > 1.5) typeOn(c, 'git branch feat', 300, 305, s, 1.5, { size: 34, col: P.label, cps: 22, caret: s < 4.5 });\n\n  // merged\n  const ma = eout(seg(s, 4.6, 5.0));\n  if (ma > 0) {\n    c.save(); c.globalAlpha *= ma;\n    c.font = FD(54, 300); c.fillStyle = P.ink; c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText('merged', 1140, MY + 90 + (1 - ma) * 16);\n    c.restore();\n  }\n  c.restore();\n\n  captions(c, { tl: 'how git actually works\\n07 / 10', tc: 'commit graph\\nbranch · commit · merge', tr: 'main ← feat' });\n}",
+          "inside-the-ssd": "// Scene 05: Inside the SSD. A floating m.2 drive is sectioned, revealing the NAND stack; one cell takes charge.\n\nfunction ssdChip(c, x, y, w, h, t) {\n  c.save();\n  c.translate(x, y);\n  solid(c, w, h, 10, P.plastic, { lift: 0.45, tooth: 0.2 });\n  c.fillStyle = P.recess;\n  c.beginPath(); c.arc(-w / 2 + 16, -h / 2 + 16, 4, 0, Math.PI * 2); c.fill();\n  c.font = FD(16, 300); c.fillStyle = P.label; c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.fillText(t, 0, h / 2 - 22);\n  c.restore();\n}\n\nfunction ssdDrive(c, s, lidA) {\n  plate(c, 800, 450, 1100, 280, { r: 22, screws: false });\n  // m.2 edge connector\n  recessSlot(c, 266, 450, 24, 44, 6);\n  c.fillStyle = hexA(P.hi, 0.7);\n  for (let i = 0; i < 9; i++) {\n    if (i === 4) continue;\n    c.fillRect(252, 340 + i * 26, 30, 12);\n  }\n  // mounting half-moon and screw\n  recessSlot(c, 1326, 450, 44, 44, 22);\n  screw(c, 1326, 450, 10);\n  // chips\n  ssdChip(c, 520, 450, 150, 150, 'ctrl');\n  ssdChip(c, 780, 450, 200, 200, 'nand');\n  ssdChip(c, 1040, 450, 200, 200, 'nand');\n  // small passives\n  c.fillStyle = hexA(P.recess, 0.55);\n  for (let i = 0; i < 5; i++) {\n    rr(c, 634, 360 + i * 40, 18, 9, 2); c.fill();\n    rr(c, 1170, 360 + i * 22, 14, 8, 2); c.fill();\n  }\n  // the one orange part before the cut: a small pull latch\n  c.save();\n  c.translate(1250, 372);\n  solid(c, 46, 26, 6, P.active, { lift: 0.4, tooth: 0.15, hi: 0.35 });\n  c.restore();\n  // activity LED\n  led(c, 1210, 530, 5, 0.75 + 0.25 * Math.sin(s * 5));\n  // frosted glass lid, lifted toward the light\n  if (lidA > 0) {\n    c.save();\n    c.globalAlpha *= lidA;\n    const lx = 800 - 575 - 16, ly = 450 - 160 - 24;\n    rr(c, lx, ly, 1150, 320, 26);\n    c.fillStyle = 'rgba(244,242,238,0.3)'; c.fill();\n    const g = c.createLinearGradient(lx, ly, lx + 700, ly + 500);\n    g.addColorStop(0, 'rgba(255,255,255,0.35)');\n    g.addColorStop(0.4, 'rgba(255,255,255,0.04)');\n    g.addColorStop(1, 'rgba(255,255,255,0.12)');\n    c.fillStyle = g; c.fill();\n    c.globalAlpha *= 0.18;\n    c.fillStyle = texture('grain', { col: P.hi, size: 1, density: 0.4 });\n    c.fill();\n    c.globalAlpha /= 0.18;\n    c.strokeStyle = hexA(P.hi, 0.75); c.lineWidth = 2;\n    rr(c, lx + 1, ly + 1, 1148, 318, 25); c.stroke();\n    c.restore();\n  }\n}\n\nfunction ssdCutFace(c, s) {\n  // AO seam along the cut\n  c.fillStyle = hexA(P.recess, 0.28);\n  c.fillRect(252, 450, 1096, 4);\n  c.fillStyle = hexA(P.hi, 0.5);\n  c.fillRect(252, 454, 1096, 1.5);\n  // section face of the NAND chip\n  const a = eout(seg(s, 2.7, 3.2));\n  if (a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  softShadow(c, 786, 482, 250, 110, 0.3);\n  c.fillStyle = P.lo; rr(c, 674, 434, 212, 80, 5); c.fill();\n  c.fillStyle = hexA(P.recess, 0.45); rr(c, 678, 438, 204, 72, 3); c.fill();\n  // fine stack of plates\n  for (let j = 0; j < 16; j++) {\n    const t0 = 3.0 + j * 0.035, p = eout(seg(s, t0, t0 + 0.45));\n    if (p <= 0) continue;\n    const y = 442 + j * 4;\n    c.fillStyle = j % 2 ? P.metal : P.plastic;\n    c.fillRect(680, y, 200 * p, 2.6);\n    c.fillStyle = hexA(P.hi, 0.6);\n    c.fillRect(680, y, 200 * p, 0.5);\n  }\n  // vertical channels\n  for (let k = 0; k < 10; k++) {\n    const p = eout(seg(s, 3.7 + k * 0.04, 4.1 + k * 0.04));\n    if (p <= 0) continue;\n    c.fillStyle = hexA(P.recess, 0.55);\n    c.fillRect(690 + k * 20 - 0.6, 440, 1.2, 68 * p);\n  }\n  // bit line along the bottom\n  c.fillStyle = hexA(P.recess, 0.6);\n  c.fillRect(680, 506.4, 200 * eout(seg(s, 3.9, 4.4)), 1.2);\n  c.restore();\n}\n\nfunction ssdCell(c, s) {\n  if (s < 4.3) return;\n  const f = eout(seg(s, 4.9, 5.4));\n  // charge path lights up\n  const lp = seg(s, 4.5, 4.9) * (1 - 0.6 * seg(s, 5.4, 5.9));\n  if (lp > 0) {\n    c.strokeStyle = hexA(P.glow, 0.7 * lp); c.lineWidth = 1.2;\n    c.beginPath(); c.moveTo(690, 507); c.lineTo(790, 507); c.lineTo(790, 470); c.stroke();\n  }\n  // charge particles flowing along the bit line, then up the channel\n  if (s < 5.7) {\n    for (let i = 0; i < 7; i++) {\n      const u = (s - 4.5) * 1.5 - i * 0.1;\n      if (u < 0 || u > 1) continue;\n      const L = u * 137;\n      const x = L < 100 ? 690 + L : 790, y = L < 100 ? 507 : 507 - (L - 100);\n      glow(c, x, y, 8, 0.8);\n      c.fillStyle = P.glow;\n      c.beginPath(); c.arc(x, y, 1.6, 0, Math.PI * 2); c.fill();\n    }\n  }\n  // the cell fills and turns orange\n  const pulse = 0.5 + 0.5 * Math.sin(s * 4);\n  glow(c, 790, 470, (36 + pulse * 6) * Math.max(f, seg(s, 4.6, 5.0) * 0.4), Math.max(f * 0.9, seg(s, 4.6, 5.0) * 0.4));\n  const sc = 1 + 0.3 * Math.sin(Math.PI * seg(s, 4.9, 5.5));\n  c.save();\n  c.translate(790, 470.5); c.scale(sc, sc);\n  c.fillStyle = P.plastic; rr(c, -6, -3, 12, 6, 1); c.fill();\n  c.fillStyle = hexA(P.active, f); rr(c, -6, -3, 12, 6, 1); c.fill();\n  c.fillStyle = hexA(P.hi, 0.5 * f); c.fillRect(-5, -2.6, 10, 0.6);\n  c.restore();\n  const rp = seg(s, 5.3, 5.9);\n  if (rp > 0 && rp < 1) ring(c, 790, 470, 8 + rp * 14, 1, { col: hexA(P.glow, 1 - rp), lw: 0.8 });\n}\n\nfunction draw(c, s, d) {\n  const bob = Math.sin(s * 1.1) * 5 * (1 - seg(s, 2.6, 3.4));\n  const cutP = eio(seg(s, 1.5, 2.0));\n  const slide = eio(seg(s, 2.0, 2.8));\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [2.9, 800, 450, 1], [3.9, 785, 468, 3.2], [6, 785, 468, 3.35]]);\n  c.translate(0, bob);\n  softShadow(c, 840, 650, 1150, 80, 0.28 * (1 - seg(s, 2.8, 3.6)));\n\n  if (s < 2) {\n    ssdDrive(c, s, 1);\n  } else {\n    if (slide < 1) {\n      c.save();\n      c.translate(0, -slide * 480);\n      c.globalAlpha *= 1 - slide;\n      c.beginPath(); c.rect(0, -1000, W, 1450); c.clip();\n      ssdDrive(c, s, 1);\n      c.restore();\n    }\n    c.save();\n    c.beginPath(); c.rect(0, 450, W, 1200); c.clip();\n    ssdDrive(c, s, 1 - seg(s, 2.4, 3.0));\n    c.restore();\n    ssdCutFace(c, s);\n  }\n\n  // section plane sweeping through\n  const pa = seg(s, 1.4, 1.55) * fade(s, 2.2, 0.4);\n  if (pa > 0) {\n    const x = lerp(200, 1400, cutP);\n    c.fillStyle = hexA(P.hi, 0.22 * pa);\n    c.fillRect(200, 438, x - 200, 24);\n    c.strokeStyle = hexA(P.hi, 0.95 * pa); c.lineWidth = 3;\n    c.beginPath(); c.moveTo(200, 450); c.lineTo(x, 450); c.stroke();\n    c.fillStyle = hexA(P.hi, pa);\n    c.beginPath(); c.arc(x, 450, 6, 0, Math.PI * 2); c.fill();\n    c.font = FD(18, 300); c.fillStyle = hexA(P.label, pa); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText('a', 186, 450);\n    if (cutP > 0.95) c.fillText('a', 1414, 450);\n  }\n\n  ssdCell(c, s);\n  c.restore();\n\n  // spec-sheet corners\n  captions(c, { tl: 'm.2 ssd // nand', a: eout(seg(s, 0.3, 0.8)) });\n  captions(c, {\n    tc: s < 3 ? 'cutaway\\nsection a–a' : 'nand stack\\n16 layers shown',\n    tr: '05 / 10',\n    a: eout(seg(s, 0.5, 1.0))\n  });\n\n  // charge = 1 callout\n  const lp = eout(seg(s, 4.5, 5.0));\n  if (lp > 0) {\n    const z = lerp(3.2, 3.35, clamp((s - 3.9) / 2.1));\n    const sx = 800 + (790 - 785) * z, sy = 450 + (470 - 468) * z;\n    const x0 = sx + 26, y0 = sy - 14, x1 = 1060, y1 = 300;\n    c.save();\n    c.strokeStyle = P.label; c.lineWidth = 1.2;\n    c.beginPath();\n    const p1 = clamp(lp * 1.6), p2 = clamp(lp * 1.6 - 0.6) / 0.4;\n    c.moveTo(x0, y0);\n    c.lineTo(lerp(x0, x1, p1), lerp(y0, y1, p1));\n    if (p2 > 0) c.lineTo(x1 + 200 * Math.min(1, p2), y1);\n    c.stroke();\n    c.fillStyle = P.label;\n    c.beginPath(); c.arc(x0, y0, 2.5, 0, Math.PI * 2); c.fill();\n    c.globalAlpha = seg(s, 4.7, 5.1);\n    c.font = FD(40, 300); c.textAlign = 'left'; c.textBaseline = 'alphabetic';\n    c.fillText('charge = 1', x1 + 4, y1 - 12 + (1 - eout(seg(s, 4.7, 5.1))) * 10);\n    c.font = FM(15, 400); c.textBaseline = 'top';\n    c.fillText('cell 05 · layer 08', x1 + 6, y1 + 10);\n    c.restore();\n  }\n}",
+          "the-agent-thinks": "function draw(c, s, d) {\n  const DX = 800, DY = 470, R = 150;\n  const keys = [\n    { x: 470, y: 320, g: 'ring', fill: P.plastic },\n    { x: 500, y: 650, g: '×', fill: P.plastic },\n    { x: 1160, y: 450, g: 'go', fill: P.active }\n  ];\n\n  // notch angles (unwrapped so the sweep reads as one scanning turn)\n  const aUp = -Math.PI / 2;\n  const a0 = Math.atan2(keys[0].y - DY, keys[0].x - DX);\n  let a1 = Math.atan2(keys[1].y - DY, keys[1].x - DX); if (a1 > a0) a1 -= Math.PI * 2;\n  const a2 = Math.atan2(keys[2].y - DY, keys[2].x - DX);\n  let ang = aUp + Math.sin(s * 0.9) * 0.12;\n  if (s >= 3.5) {\n    const idle = aUp + Math.sin(3.5 * 0.9) * 0.12;\n    if (s < 4.0) ang = lerp(idle, a0, eio(seg(s, 3.5, 4.0)));\n    else if (s < 4.45) ang = lerp(a0, a1, eio(seg(s, 4.0, 4.45)));\n    else ang = lerp(a1, a2, bout(seg(s, 4.45, 4.95)));\n  }\n  const rot = ang + Math.PI / 2;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [3.5, 800, 450, 1.03], [4.9, 840, 450, 1.05], [5.6, 960, 450, 1.12], [7, 975, 450, 1.13]]);\n\n  // the three tool keys float up\n  const press = s < 5.45 ? 0 : (s < 5.55 ? eout(seg(s, 5.45, 5.55)) : lerp(1, 0.35, eio(seg(s, 5.7, 6.3))));\n  keys.forEach((k, i) => {\n    const t0 = 1.5 + i * 0.1;\n    const p = eout(seg(s, t0, t0 + 0.6));\n    if (p <= 0) return;\n    const bob = Math.sin(s * 1.6 + i * 2.1) * 5;\n    const y = k.y + (1 - p) * 140 + bob;\n    softShadow(c, k.x + 14, y + 78, 150 * p, 40 * p, 0.3 * p);\n    const lit = i === 2 ? (s > 4.95 ? 0.25 + 0.8 * (1 - seg(s, 5.5, 6.6)) * seg(s, 4.95, 5.5) + 0.2 : 0) : 0;\n    keycap(c, k.x, y, 130, 130, { sc: pop(s, t0, 0.45), fill: k.fill, glyph: k.g, a: p, press: i === 2 ? press : 0, lit: Math.min(1, lit) });\n  });\n  burst(c, keys[2].x, keys[2].y - 20, s, 5.5, { col: P.glow, n: 12, r: 120 });\n\n  // the dial character\n  let x = DX, y = DY + Math.sin(s * 1.8) * 6, sc = 1;\n  const lean = s > 3.5 && s < 5 ? Math.cos(ang) * 14 : 0;\n  x += lean; \n  if (s >= 5.0) {\n    const p = seg(s, 5.0, 5.45);\n    const q = qpt(DX, DY, keys[2].x - 4, keys[2].y - 38, 190, eio(p));\n    x = q[0]; y = q[1]; sc = lerp(1, 0.6, eout(p));\n    if (s > 5.45) y += press * 6 + Math.sin(s * 1.8) * 2;\n  }\n  // anticipation crouch before hop\n  const crouch = seg(s, 4.8, 5.0) * (1 - seg(s, 5.0, 5.1)) * 0.08;\n  const sq = s >= 5.45 ? land(s, 5.45, 0.18) : crouch;\n  const breathe = 0.5 + 0.2 * Math.sin(s * 2.4);\n  const flashA = s > 5.45 ? (1 - eout(seg(s, 5.45, 6.4))) * 0.9 : 0;\n  const scan = s > 3.5 && s < 5 ? 0.15 : 0;\n  c.save();\n  c.translate(x, y + R * sc);\n  c.scale(1 + sq, 1 - sq);\n  c.translate(0, -R * sc);\n  dial(c, 0, 0, R, { sc: sc * (0.96 + 0.04 * pop(s, 0, 0.5)), rot, glow: Math.min(1.6, breathe + scan + flashA) });\n  c.restore();\n  c.restore();\n\n  if (flashA > 0) flash(c, flashA * 0.18, P.glow);\n\n  // hero type, light lowercase\n  const word = (t, t0, out) => {\n    const a = seg(s, t0, t0 + 0.35) * (out ? fade(s, out, 0.25) : 1);\n    if (a <= 0) return;\n    c.save();\n    c.globalAlpha = a;\n    c.font = FD(72, 300); c.fillStyle = P.label; c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText(t, 800, 150 + (1 - eout(seg(s, t0, t0 + 0.4))) * 18);\n    c.restore();\n  };\n  word('plan', 1.5, 4.75);\n  word('act', 5.0);\n\n  captions(c, { tl: 'knob.design // agent loop', tc: 'scene 09\\nthe agent thinks\\nplan → act', tr: 'k•no•b•less' });\n}",
+          "scan-vs-index": "function draw(c, s, d) {\n  const PX = 800, PY = 450, PW = 760, PH = 700;\n  const SX = 640, IX = 960, SY = 440, SH = 580, SW = 150, BOT = SY + SH / 2;\n  const KW = 124, KH = 56, STEP = 62;\n  const keyY = i => BOT - 36 - i * STEP;\n  const NS = 9;\n\n  captions(c, { tl: 'knob.design // query planner', tc: 'scan vs index\\nreads per lookup\\nfinal', tr: 'k•no•b•less', a: seg(s, 0, 0.6) });\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [4.4, 800, 450, 1], [6, 800, 430, 1.06]]);\n\n  // base plate\n  const bob = Math.sin(s * 1.3) * 2;\n  c.translate(0, bob);\n  softShadow(c, PX + 30, PY + 330, PW * 1.1, 120, 0.3);\n  plate(c, PX, PY, PW, PH, { sc: lerp(0.96, 1, eout(seg(s, 0, 0.5))), r: 26 });\n\n  // engraved slots\n  recessSlot(c, SX, SY, SW, SH, 16);\n  recessSlot(c, IX, SY, SW, SH, 16);\n\n  // axis ticks, engraved\n  c.save();\n  for (let i = 0; i < NS; i++) {\n    const a = seg(s, 0.2 + i * 0.04, 0.5 + i * 0.04);\n    const y = keyY(i) + KH / 2 + 3;\n    c.fillStyle = hexA(P.recess, 0.35 * a);\n    c.fillRect(478, y - 1, i % 2 ? 16 : 26, 2);\n    c.fillStyle = hexA(P.hi, 0.5 * a);\n    c.fillRect(478, y + 1, i % 2 ? 16 : 26, 1);\n  }\n  c.fillStyle = hexA(P.recess, 0.3 * seg(s, 0.2, 0.6));\n  c.fillRect(476, keyY(NS - 1) - 30, 2, BOT - keyY(NS - 1) + 30);\n  c.font = FD(15, 300); c.fillStyle = hexA(P.label, seg(s, 0.3, 0.8)); c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText('reads', 470, keyY(NS - 1) - 48);\n  c.restore();\n\n  // scan stack: key after key\n  let scanN = 0;\n  for (let i = 0; i < NS; i++) {\n    const t = 1 + i * 0.19;\n    if (s < t) continue;\n    const p = eout(seg(s, t, t + 0.28));\n    if (p >= 1) scanN = i + 1;\n    const y = lerp(-90, keyY(i), p);\n    keycap(c, SX, y, KW, KH, { glyph: String(i + 1), sq: land(s, t + 0.28, 0.12), a: seg(s, t, t + 0.1) });\n  }\n\n  // index stack: two orange keys\n  for (let i = 0; i < 2; i++) {\n    const t = 3 + i * 0.28;\n    if (s < t) continue;\n    const p = eout(seg(s, t, t + 0.3));\n    const y = lerp(-90, keyY(i), p);\n    keycap(c, IX, y, KW, KH, { fill: P.active, glyph: i ? 'ring' : 'dot', sq: land(s, t + 0.3, 0.14), a: seg(s, t, t + 0.1) });\n  }\n\n  // read counts above stacks\n  c.save();\n  c.font = FD(30, 300); c.textAlign = 'center'; c.textBaseline = 'alphabetic';\n  if (s > 1) {\n    const top = s < 1 + NS * 0.19 + 0.3 ? keyY(Math.max(0, scanN - 1)) : keyY(NS - 1);\n    c.fillStyle = hexA(P.label, seg(s, 1, 1.3));\n    c.fillText(count(s, 1, 2.8, 1, NS) + ' reads', SX, top - 44);\n  }\n  if (s > 3.3) {\n    c.fillStyle = hexA(P.label, seg(s, 3.3, 3.6));\n    c.fillText(count(s, 3.3, 3.6, 1, 2) + ' reads', IX, keyY(1) - 44);\n  }\n  c.restore();\n\n  // amber marker lights the gap\n  if (s > 4.5) {\n    const p = eio(seg(s, 4.5, 5.1));\n    const yHi = keyY(NS - 1) - KH / 2, yLo = keyY(1) - KH / 2;\n    const pulse = 0.85 + 0.15 * Math.sin(s * 6);\n    // guides from bar tops\n    c.save();\n    c.setLineDash([6, 8]); c.lineWidth = 1.5;\n    c.strokeStyle = hexA(P.label, 0.6 * seg(s, 4.5, 4.8));\n    c.beginPath(); c.moveTo(SX + KW / 2 + 6, yHi); c.lineTo(SX + KW / 2 + 6 + (PX + 10 - SX - KW / 2) * p, yHi); c.stroke();\n    c.beginPath(); c.moveTo(IX - KW / 2 - 6, yLo); c.lineTo(IX - KW / 2 - 6 - (IX - KW / 2 - PX + 10) * p, yLo); c.stroke();\n    c.restore();\n    const yTop = lerp(yLo, yHi, p);\n    glow(c, PX, (yTop + yLo) / 2, 60 + (yLo - yTop) * 0.55, 0.55 * pulse);\n    c.save();\n    c.strokeStyle = P.glow; c.lineWidth = 6; c.lineCap = 'round';\n    c.beginPath(); c.moveTo(PX, yLo); c.lineTo(PX, yTop); c.stroke();\n    c.lineWidth = 4;\n    c.beginPath(); c.moveTo(PX - 14, yLo); c.lineTo(PX + 14, yLo); c.stroke();\n    if (p > 0.95) { c.beginPath(); c.moveTo(PX - 14, yHi); c.lineTo(PX + 14, yHi); c.stroke(); }\n    c.strokeStyle = hexA('#FFF4E0', 0.8); c.lineWidth = 1.5;\n    c.beginPath(); c.moveTo(PX - 1, yLo); c.lineTo(PX - 1, yTop); c.stroke();\n    c.restore();\n    led(c, PX, yTop, 7, pulse * seg(s, 4.5, 4.7));\n    c.save();\n    c.font = FD(26, 300); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillStyle = hexA(P.recess, 0.85 * seg(s, 5.0, 5.4));\n    c.fillText('7 fewer', PX, (yHi + yLo) / 2 + 10 + (1 - eout(seg(s, 5, 5.4))) * 12);\n    c.restore();\n  }\n\n  // engraved slot labels\n  c.save();\n  c.font = FD(30, 300); c.textAlign = 'center'; c.textBaseline = 'middle';\n  const la = eout(seg(s, 1, 1.4)), lb = eout(seg(s, 3, 3.4));\n  c.fillStyle = hexA(P.recess, 0.8 * la);\n  c.fillText('full scan', SX, BOT + 32 + (1 - la) * 10);\n  c.fillStyle = hexA(P.recess, 0.8 * lb);\n  c.fillText('b-tree index', IX, BOT + 32 + (1 - lb) * 10);\n  c.fillStyle = hexA(P.hi, 0.5 * la);\n  c.fillText('full scan', SX, BOT + 33.5 + (1 - la) * 10);\n  c.fillStyle = hexA(P.hi, 0.5 * lb);\n  c.fillText('b-tree index', IX, BOT + 33.5 + (1 - lb) * 10);\n  c.restore();\n\n  c.restore();\n}"
+        },
+        "at": 1790981028257,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 2.2822405999999997
+      }
+    }
+  ]
+}

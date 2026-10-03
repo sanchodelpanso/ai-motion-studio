@@ -1,0 +1,289 @@
+{
+  "id": "retro-device-studio",
+  "name": "Retro Device Studio",
+  "at": 1791020483347,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1791020483347,
+      "notes": "Mix: Futuristic V1 × Minimalistic Tech.\n\nFuturistic V1's chunky retro-futurist hardware — stacked modular boxes with rounded bevels, sage and warm-stone painted housings, one hot yellow module as the focal part, condensed italic caps printed on the panels — rendered the way Minimalistic Tech photographs a product: a real studio 3D render floating in a seamless warm-grey void, matte bead-blasted surfaces, soft large light, fine film grain and tiny lowercase captions in the frame corners.\n\nKeep the wear: chipped bevels and scuffs, these are well-used machines, not pristine concepts. The magenta/cyan fringe survives as a faint lens chromatic aberration on the outer silhouette. Live parts glow amber and the glow blooms onto the grey metal. Made for hardware: every chip, card and board becomes a chunky object you could hold.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "the-core-wakes-up",
+          "title": "The Core Wakes Up",
+          "perspective": "low-angle hero close-up",
+          "domain": "How a CPU Actually Works",
+          "brief": "A chunky sage CPU module the size of a toaster, seen from low and close: its pin grid underneath, a deep-teal heat spreader on top with a yellow core window. The camera pushes in as the core lights amber and a clock dial on its side starts ticking.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The module floats in the void; only its chipped sage edges catch the light."
+            ],
+            [
+              1.5,
+              "The yellow core window glows amber, blooming onto the bevels."
+            ],
+            [
+              3,
+              "The camera pushes in under the module; the clock dial on its side starts ticking."
+            ],
+            [
+              5,
+              "Printed panel caps 'CORE 01' come into focus beside the glow."
+            ]
+          ],
+          "type": [
+            [
+              3,
+              "3.2 GHZ"
+            ]
+          ]
+        },
+        {
+          "id": "thousands-of-little-cores",
+          "title": "Thousands of Little Cores",
+          "perspective": "isometric diorama",
+          "domain": "How GPUs Actually Work",
+          "brief": "A GPU card opened like a tray holds a grid of 64 identical lavender-grey core modules; beside it a lone sage CPU module. The CPU lights its cores one at a time while a yellow wave sweeps across every GPU core at once.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The open GPU tray with 64 small grey cores, and a lone CPU module beside it."
+            ],
+            [
+              1.5,
+              "The CPU lights its four cores one after another, slowly."
+            ],
+            [
+              3.5,
+              "Every GPU core flashes yellow together in one sweeping wave."
+            ],
+            [
+              5.5,
+              "The wave repeats twice more while the CPU is still on its fourth core."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "ONE AT A TIME"
+            ],
+            [
+              3.5,
+              "ALL AT ONCE"
+            ]
+          ]
+        },
+        {
+          "id": "power-button-to-desktop",
+          "title": "Power Button to Desktop",
+          "perspective": "3D perspective at eye level",
+          "domain": "How a Computer Starts: From Power Button to Desktop",
+          "brief": "At eye level, four chunky modules float in a row: power supply, firmware chip, disk and screen. The camera dollies along the row as each wakes in turn, from a pressed yellow button to a tiny desktop lighting up on the screen.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Four dark modules in a row; a yellow power button on the first."
+            ],
+            [
+              1.5,
+              "The button presses in; a warm glow runs to the firmware module."
+            ],
+            [
+              3.5,
+              "The camera dollies right; the disk module's dial spins up."
+            ],
+            [
+              6,
+              "The screen module lights with a tiny desktop."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "POWER"
+            ],
+            [
+              6,
+              "BOOTED"
+            ]
+          ]
+        },
+        {
+          "id": "inside-the-transistor",
+          "title": "Inside the Transistor",
+          "perspective": "cutaway or cross-section",
+          "domain": "How a Computer Actually Works — From Transistors to Software",
+          "brief": "A chunky sage block splits along a seam to show a transistor's layers in stone and teal paint. A yellow gate plate on top lowers, and small amber beads stream through the channel beneath it from source to drain.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The block floats whole, then splits along a seam to show its layers."
+            ],
+            [
+              2,
+              "The yellow gate plate lowers with a soft click."
+            ],
+            [
+              3.5,
+              "Amber beads stream through the channel from left to right."
+            ],
+            [
+              5,
+              "The gate lifts and the beads stop."
+            ]
+          ],
+          "type": [
+            [
+              2,
+              "GATE ON"
+            ],
+            [
+              5,
+              "OFF"
+            ]
+          ]
+        },
+        {
+          "id": "multiply-accumulate",
+          "title": "Multiply, Accumulate",
+          "perspective": "macro detail",
+          "domain": "How a GPU Runs an AI Model",
+          "brief": "Macro on one slot of a chunky GPU module: two lavender-grey tiles printed with tiny numerals slide in from either side, meet in a yellow multiply-accumulate unit, and an amber-warm result tile drops out below. Grain and fringe hold at extreme close range.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "Close on the slot; tiny printed numerals cover two grey tiles."
+            ],
+            [
+              1.5,
+              "The tiles slide into the yellow unit from left and right."
+            ],
+            [
+              3,
+              "The unit glows amber."
+            ],
+            [
+              4,
+              "A result tile drops out of the bottom, still glowing."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "MULTIPLY"
+            ],
+            [
+              3.5,
+              "ACCUMULATE"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "realistic",
+        "medium": "Studio 3D product render of chunky retro-futurist hardware: stacked modular boxes with rounded bevels in matte painted metal and plastic, floating in a seamless warm-grey void, finished with fine film grain and a faint chromatic fringe at the silhouette.",
+        "palette": {
+          "paper": "#D6D4CF",
+          "inks": [
+            {
+              "color": "#8F9B8C",
+              "role": "sage painted housings, the main body of every machine"
+            },
+            {
+              "color": "#77706A",
+              "role": "warm stone grey for secondary casings, plates and grilles"
+            },
+            {
+              "color": "#F2B42E",
+              "role": "the one hot yellow module: the live part, active data"
+            },
+            {
+              "color": "#FFA126",
+              "role": "amber glow from emissive parts, blooming onto nearby metal"
+            },
+            {
+              "color": "#3D4C49",
+              "role": "deep teal knobs, wells, screens and recesses"
+            },
+            {
+              "color": "#A79FA9",
+              "role": "lavender grey keys, cores and small repeated parts"
+            },
+            {
+              "color": "#2B2B2B",
+              "role": "near-black screws, sensors and printed glyphs"
+            }
+          ],
+          "limit": 7
+        },
+        "texture": "Fine monochrome film grain over the whole frame at about 1 px; bead-blast micro-stipple on metal; chipped paint and light scuff flecks along bevel edges at millimetre scale.",
+        "shading": "Soft large-area studio key from upper left with gentle falloff and broad soft speculars on rounded bevels. Matte painted metal and plastic, physically based, with no mirror reflections. Top faces are lightest.",
+        "shadows": "Soft warm-grey ambient occlusion and contact shadows with feathered edges, never black. No floor shadow: objects float. Emissive parts throw a warm amber bloom onto adjacent sage and stone surfaces.",
+        "line": "None. Edges read through chamfer highlights, panel seams and occlusion. A faint 1 to 2 px magenta and cyan fringe on the outermost silhouette only, like lens aberration.",
+        "camera": {
+          "projection": "perspective",
+          "lens": 85,
+          "note": "Slightly elevated three-quarter view tilted about 20° so the object floats; subject centred at about 60% of frame height with generous void. Long lens, low distortion; slow orbits and push-ins."
+        },
+        "composition": "One chunky modular machine, or a tight cluster of them, alone in the void. Dense detail on the object, empty around it. Silhouettes are blocky stacks of rounded boxes. Small lowercase captions pinned to the frame corners.",
+        "type": "Two voices. On the hardware: small condensed bold italic ALL CAPS printed onto panels in white or near-black, with a playful tone ('CORE 01', 'RUNS HOT'). In the frame: tiny lowercase light neo-grotesk captions in grey #6E6E6C at top-left, top-centre and top-right, like a spec sheet.",
+        "signatures": [
+          "Chunky retro-futurist hardware built from stacked, rounded modular boxes in sage and warm-stone paint",
+          "Exactly one hot yellow module per frame, the live part, often with an amber glow blooming onto the grey",
+          "A real studio render: matte painted metal with bead-blast stipple, worn chipped bevels and fine film grain",
+          "A faint magenta and cyan chromatic fringe along the outer silhouette",
+          "Condensed italic caps printed on the panels, and tiny lowercase captions in the frame corners"
+        ],
+        "avoid": [
+          "Cel shading, outlines or flat vector fills",
+          "Glossy chrome, mirror reflections or neon cyberpunk",
+          "Pristine, sleek minimal products with no wear",
+          "Busy environments, desks or rooms",
+          "Hard black shadows",
+          "Competing hot colours: yellow is the only one",
+          "Wide-angle distortion"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "the yellow module, lit with an amber glow"
+          },
+          {
+            "label": "inactive",
+            "treatment": "sage housing with the glow off, paint slightly darker"
+          },
+          {
+            "label": "highlight",
+            "treatment": "an amber LED ring or strip around the part"
+          },
+          {
+            "label": "error",
+            "treatment": "the yellow module's glow flickers off and a small panel label flips to 'ERR'"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "// ───────── palette: warm-grey void, sage + stone hardware, one hot yellow ─────────\nconst P = {\n  bg: '#D6D4CF', bg2: '#E3E1DC', ink: '#2B2B2B', ind: '#F4F2EE',\n  muted: '#77706A', dim: '#B4B0AA', shadow: '#A29D96', deep: '#3D4C49',\n  accent: '#F2B42E', warn: '#3D4C49', caption: '#6E6E6C',\n  housing: '#8F9B8C',  // sage painted housings, the main body of every machine\n  casing: '#77706A',   // warm stone grey secondary casings, plates, grilles\n  live: '#F2B42E',     // the one hot yellow module: the live part, active data\n  glow: '#FFA126',     // amber glow from emissive parts\n  well: '#3D4C49',     // deep teal knobs, wells, screens, recesses\n  key: '#A79FA9',      // lavender grey keys, cores, small repeated parts\n  glyph: '#2B2B2B'     // near-black screws, sensors, printed glyphs\n};\n\nconst LOOK = {\n  shadow: true, r: 18, line: null,\n  font: '\"Roboto Condensed\", \"Archivo Variable\", sans-serif', weight: 700,\n  mono: '\"DM Mono\", monospace'\n};\n\n// colour maths (tints of palette inks only)\nfunction hx(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }\nfunction tint(a, b, t) { const A = hx(a), B = hx(b); return `rgb(${Math.round(lerp(A[0], B[0], t))},${Math.round(lerp(A[1], B[1], t))},${Math.round(lerp(A[2], B[2], t))})`; }\nfunction tintA(a, al) { const A = hx(a); return `rgba(${A[0]},${A[1]},${A[2]},${clamp(al)})`; }\n\n// ───────── the seamless studio void ─────────\nfunction background(c, s) {\n  const gx = 560 + Math.sin(s * 0.2) * 40, gy = 280 + Math.cos(s * 0.15) * 20;\n  const g = c.createRadialGradient(gx, gy, 40, 800, 450, 1150);\n  g.addColorStop(0, P.bg2); g.addColorStop(0.5, P.bg); g.addColorStop(1, tint(P.bg, P.casing, 0.28));\n  c.fillStyle = g; c.fillRect(0, 0, W, H);\n}\n\n// ───────── finish: fine 1px film grain + soft warm falloff ─────────\nfunction overlay(c, s) {\n  grain(c, s, { amount: 0.09, col: P.glyph, size: 1, density: 0.45, boil: 12 });\n  const v = c.createRadialGradient(800, 450, 380, 800, 450, 1000);\n  v.addColorStop(0, tintA(P.casing, 0)); v.addColorStop(1, tintA(P.casing, 0.16));\n  c.fillStyle = v; c.fillRect(0, 0, W, H);\n}\n\n// printed panel type: condensed bold italic caps. printed(c, text, x, y, size=22, col=P.ind, align='left', rot=0)\nfunction printed(c, text, x, y, size = 22, col = P.ind, align = 'left', rot = 0) {\n  c.save(); c.translate(x, y); c.rotate(rot);\n  c.font = 'italic ' + FD(size, 700); c.textAlign = align; c.textBaseline = 'middle';\n  c.fillStyle = col; c.fillText(String(text).toUpperCase(), 0, 0);\n  c.restore();\n}\n\n// spec-sheet corner captions, tiny lowercase grey. captions(c, tl, tc, tr)\nfunction captions(c, tl = '', tc = '', tr = '') {\n  c.save(); c.font = FM(15, 400); c.fillStyle = P.caption; c.textBaseline = 'top';\n  c.textAlign = 'left'; c.fillText(String(tl).toLowerCase(), 84, 56);\n  c.textAlign = 'center'; c.fillText(String(tc).toLowerCase(), 800, 56);\n  c.textAlign = 'right'; c.fillText(String(tr).toLowerCase(), 1516, 56);\n  c.restore();\n}\n\n// amber bloom thrown onto nearby metal. bloom(c, x, y, r, a=1)\nfunction bloom(c, x, y, r, a = 1) {\n  if (a <= 0 || r <= 0) return;\n  const g = c.createRadialGradient(x, y, 0, x, y, r);\n  g.addColorStop(0, tintA(P.glow, 0.55 * a)); g.addColorStop(0.4, tintA(P.glow, 0.22 * a)); g.addColorStop(1, tintA(P.glow, 0));\n  c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);\n}\n\n// the core primitive: a matte bevelled module, centred. bevelBox(c, x, y, w, h, {col, r, label, lc, ls, seed, wear, glow, glowAt:[dx,dy], a, shadow, fringe, stipple})\nfunction bevelBox(c, x, y, w, h, o = {}) {\n  const col = o.col || P.housing, r = Math.max(0, Math.min(o.r ?? Math.min(w, h) * 0.16, w / 2, h / 2));\n  const seed = o.seed || 1, wear = o.wear ?? 1, x0 = x - w / 2, y0 = y - h / 2;\n  c.save(); c.globalAlpha *= (o.a ?? 1);\n  if (o.fringe !== false) {\n    c.lineWidth = 1.5;\n    c.strokeStyle = 'rgba(214,60,170,.22)'; rr(c, x0 - 1.5, y0 - 1, w, h, r); c.stroke();\n    c.strokeStyle = 'rgba(40,190,210,.22)'; rr(c, x0 + 1.5, y0 + 1, w, h, r); c.stroke();\n  }\n  if (o.shadow !== false) {\n    c.save(); c.shadowColor = tintA(P.casing, 0.4); c.shadowBlur = Math.min(60, 14 + h * 0.18); c.shadowOffsetY = 8 + h * 0.08;\n    c.fillStyle = col; rr(c, x0, y0, w, h, r); c.fill(); c.restore();\n  }\n  const g = c.createLinearGradient(x0, y0, x0 + w * 0.6, y0 + h);\n  g.addColorStop(0, tint(col, '#FFFFFF', 0.24)); g.addColorStop(0.5, col); g.addColorStop(1, tint(col, P.glyph, 0.22));\n  c.fillStyle = g; rr(c, x0, y0, w, h, r); c.fill();\n  c.save(); rr(c, x0, y0, w, h, r); c.clip();\n  if (o.stipple !== false) { c.globalAlpha *= 0.22; c.fillStyle = texture('grain', { col: P.glyph, size: 1, density: 0.18 }); c.fillRect(x0, y0, w, h); c.globalAlpha /= 0.22; }\n  const sp = c.createRadialGradient(x0 + w * 0.28, y0 + h * 0.2, 0, x0 + w * 0.28, y0 + h * 0.2, Math.max(w, h) * 0.7);\n  sp.addColorStop(0, 'rgba(255,255,255,.2)'); sp.addColorStop(1, 'rgba(255,255,255,0)');\n  c.fillStyle = sp; c.fillRect(x0, y0, w, h);\n  if (o.glow) bloom(c, x + (o.glowAt ? o.glowAt[0] : 0), y + (o.glowAt ? o.glowAt[1] : 0), Math.max(w, h) * 0.8, o.glow);\n  const bl = c.createLinearGradient(0, y0, 0, y0 + h);\n  bl.addColorStop(0, 'rgba(255,255,255,.55)'); bl.addColorStop(0.18, 'rgba(255,255,255,0)');\n  bl.addColorStop(0.85, tintA(P.glyph, 0)); bl.addColorStop(1, tintA(P.glyph, 0.3));\n  c.strokeStyle = bl; c.lineWidth = Math.max(2, Math.min(w, h) * 0.05); rr(c, x0 + 1, y0 + 1, w - 2, h - 2, Math.max(0, r - 1)); c.stroke();\n  c.restore();\n  const n = Math.round(wear * Math.min(9, 3 + (w + h) / 120));\n  for (let i = 0; i < n; i++) {\n    const side = hash(seed, i) < 0.6 ? 0 : 1, t = 0.12 + hash(seed + 7, i) * 0.76, sz = 2 + hash(seed + 3, i) * 4;\n    const px = side === 0 ? x0 + w * t : x0 + 1, py = side === 0 ? y0 + 1 : y0 + h * t;\n    c.fillStyle = hash(seed + 11, i) < 0.55 ? tint(col, '#FFFFFF', 0.55) : tint(col, P.glyph, 0.45);\n    c.fillRect(px, py, sz * (side === 0 ? 1.6 : 0.8), sz * (side === 0 ? 0.7 : 1.4));\n  }\n  if (o.label) printed(c, o.label, x0 + Math.min(w, h) * 0.14, y0 + h * 0.24, o.ls || Math.max(14, Math.min(34, h * 0.16)), o.lc || P.ind);\n  c.restore();\n}\n\n// near-black screw with a slot. screw(c, x, y, r=6, ang=0.6)\nfunction screw(c, x, y, r = 6, ang = 0.6) {\n  c.save(); c.fillStyle = P.glyph; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n  c.strokeStyle = tint(P.glyph, '#FFFFFF', 0.3); c.lineWidth = Math.max(1, r * 0.3);\n  c.beginPath(); c.moveTo(x - Math.cos(ang) * r * 0.65, y - Math.sin(ang) * r * 0.65); c.lineTo(x + Math.cos(ang) * r * 0.65, y + Math.sin(ang) * r * 0.65); c.stroke();\n  c.restore();\n}\n\n// clock dial: stone bezel, teal face, lavender ticks, white hand. dial(c, x, y, r, ang, {lit=0})\nfunction dial(c, x, y, r, ang = 0, o = {}) {\n  c.save();\n  c.fillStyle = tint(P.casing, '#FFFFFF', 0.12); c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n  const g = c.createRadialGradient(x - r * 0.3, y - r * 0.3, 0, x, y, r * 0.85);\n  g.addColorStop(0, tint(P.well, '#FFFFFF', 0.15)); g.addColorStop(1, P.well);\n  c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 0.8, 0, Math.PI * 2); c.fill();\n  if (o.lit) bloom(c, x, y, r * 1.2, o.lit * 0.5);\n  c.strokeStyle = P.key; c.lineWidth = Math.max(1.5, r * 0.06);\n  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; c.beginPath(); c.moveTo(x + Math.cos(a) * r * 0.62, y + Math.sin(a) * r * 0.62); c.lineTo(x + Math.cos(a) * r * 0.74, y + Math.sin(a) * r * 0.74); c.stroke(); }\n  c.strokeStyle = P.ind; c.lineWidth = Math.max(2, r * 0.09); c.lineCap = 'round';\n  c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(ang - Math.PI / 2) * r * 0.6, y + Math.sin(ang - Math.PI / 2) * r * 0.6); c.stroke();\n  screw(c, x, y, r * 0.1);\n  c.restore();\n}\n\n// chunky CPU module: pin grid under, sage body, teal spreader, yellow core window, side dial. cpuModule(c, x, y, sc=1, {lit=0, ang=0, label='CORE 01', seed=3, cores=0 (0-4 lit core pips)})\nfunction cpuModule(c, x, y, sc = 1, o = {}) {\n  const lit = o.lit || 0;\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  c.fillStyle = P.glyph;\n  for (let i = 0; i < 14; i++) { const px = -156 + i * 24; c.fillRect(px - 4, 100, 8, 34 + (i % 2) * 6); c.fillStyle = tint(P.glyph, '#FFFFFF', 0.25); c.fillRect(px - 4, 100, 3, 30); c.fillStyle = P.glyph; }\n  bevelBox(c, 0, 20, 380, 200, { col: P.housing, seed: o.seed || 3, label: o.label || 'CORE 01', glow: lit * 0.6, glowAt: [0, -100] });\n  c.fillStyle = tint(P.casing, P.glyph, 0.1);\n  for (let i = 0; i < 6; i++) rr(c, -170 + i * 20, 60, 10, 50, 5), c.fill();\n  bevelBox(c, -10, -95, 290, 64, { col: P.well, seed: (o.seed || 3) + 5, r: 16, wear: 0.7 });\n  const wc = tint(P.live, P.well, 0.5 * (1 - lit));\n  c.save(); c.shadowColor = tintA(P.glow, lit * 0.9); c.shadowBlur = 40 * lit;\n  c.fillStyle = wc; rr(c, -75, -114, 130, 38, 10); c.fill(); c.restore();\n  c.fillStyle = `rgba(255,255,255,${0.2 + 0.25 * lit})`; rr(c, -69, -110, 118, 8, 4); c.fill();\n  bloom(c, -10, -95, 220, lit * 0.7);\n  printed(c, 'RUNS HOT', 60, -95, 18, P.ind);\n  const nc = o.cores || 0;\n  for (let i = 0; i < 4; i++) { c.fillStyle = i < nc ? P.live : P.key; rr(c, -40 + i * 30, 30, 22, 22, 6); c.fill(); if (i < nc) bloom(c, -29 + i * 30, 41, 34, 0.6); }\n  dial(c, 128, 30, 46, o.ang || 0, { lit: lit * 0.6 });\n  screw(c, -172, -62, 6); screw(c, 172, -62, 6, 1.2); screw(c, -172, 102, 6, 2); screw(c, 172, 102, 6, 0.3);\n  c.restore();\n}\n\n// one small lavender core / number tile; lit blends it to hot yellow with bloom. coreTile(c, x, y, sz=56, {lit=0, label, seed=1, sc=1})\nfunction coreTile(c, x, y, sz = 56, o = {}) {\n  const lit = clamp(o.lit || 0), k = sz * (o.sc ?? 1);\n  if (k <= 0) return;\n  const x0 = x - k / 2, y0 = y - k / 2, r = k * 0.2;\n  c.save();\n  if (lit > 0.05) bloom(c, x, y, k * 1.1, lit * 0.6);\n  c.fillStyle = tintA(P.casing, 0.35); rr(c, x0 + 2, y0 + k * 0.12, k, k, r); c.fill();\n  const g = c.createLinearGradient(x0, y0, x0, y0 + k);\n  const base = lit > 0 ? tint(P.key, P.live, lit) : P.key;\n  g.addColorStop(0, lit > 0 ? tint(P.key, '#FFF6DA', lit * 0.6 + 0.2) : tint(P.key, '#FFFFFF', 0.28)); g.addColorStop(1, base);\n  c.fillStyle = g; rr(c, x0, y0, k, k, r); c.fill();\n  c.fillStyle = 'rgba(255,255,255,.35)'; rr(c, x0 + k * 0.12, y0 + k * 0.07, k * 0.76, k * 0.1, k * 0.05); c.fill();\n  if (hash(o.seed || 1, 9) < 0.5) { c.fillStyle = tint(P.key, '#FFFFFF', 0.6); c.fillRect(x0 + k * 0.08, y0 + 1, k * 0.12, k * 0.05); }\n  if (o.label != null) printed(c, o.label, x, y + k * 0.04, k * 0.42, P.glyph, 'center');\n  c.restore();\n}\n\n// GPU card opened like a tray: sage lid tipped up behind, stone tray, teal well, n×n core tiles. gpuTray(c, x, y, sc=1, {n=8, lit:(i,j)=>0..1, open=1, label='GPU 64', seed=8})\nfunction gpuTray(c, x, y, sc = 1, o = {}) {\n  const n = o.n || 8, cell = 58, gw = n * cell, open = o.open ?? 1;\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  const lh = 120 * open;\n  if (lh > 2) bevelBox(c, 0, -gw / 2 - 40 - lh / 2, gw + 70, lh, { col: P.housing, seed: (o.seed || 8) + 2, label: open > 0.5 ? (o.label || 'GPU 64') : null, r: 18 });\n  bevelBox(c, 0, 0, gw + 90, gw + 90, { col: P.casing, seed: o.seed || 8, r: 26 });\n  c.fillStyle = P.well; rr(c, -gw / 2 - 12, -gw / 2 - 12, gw + 24, gw + 24, 16); c.fill();\n  const ig = c.createLinearGradient(0, -gw / 2, 0, -gw / 2 + 30);\n  ig.addColorStop(0, tintA(P.glyph, 0.4)); ig.addColorStop(1, tintA(P.glyph, 0));\n  c.fillStyle = ig; rr(c, -gw / 2 - 12, -gw / 2 - 12, gw + 24, 40, 16); c.fill();\n  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++)\n    coreTile(c, -gw / 2 + cell / 2 + i * cell, -gw / 2 + cell / 2 + j * cell, 46, { lit: o.lit ? o.lit(i, j) : 0, seed: i * 31 + j });\n  screw(c, -gw / 2 - 30, -gw / 2 - 30, 7); screw(c, gw / 2 + 30, -gw / 2 - 30, 7, 1.1);\n  screw(c, -gw / 2 - 30, gw / 2 + 30, 7, 2.2); screw(c, gw / 2 + 30, gw / 2 + 30, 7, 0.2);\n  c.restore();\n}\n\n// chunky push button in a stone collar; press 0-1 sinks it, lit glows it. button(c, x, y, sc=1, {press=0, lit=0, label='PWR'})\nfunction button(c, x, y, sc = 1, o = {}) {\n  const pr = o.press || 0, lit = o.lit || 0;\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  bevelBox(c, 0, 0, 150, 150, { col: P.casing, r: 34, seed: 21 });\n  c.fillStyle = P.well; rr(c, -56, -56, 112, 112, 26); c.fill();\n  bloom(c, 0, 0, 150, lit * 0.8);\n  bevelBox(c, 0, -8 + pr * 8, 96, 96 - pr * 8, { col: tint(P.live, P.well, 0.35 * (1 - lit)), r: 22, seed: 22, shadow: pr < 0.9, fringe: false, label: o.label || 'PWR', lc: P.glyph, ls: 20 });\n  c.restore();\n}\n\n// amber bead of current, glowing. bead(c, x, y, r=10, a=1)\nfunction bead(c, x, y, r = 10, a = 1) {\n  if (a <= 0 || r <= 0) return;\n  c.save(); c.globalAlpha *= a;\n  bloom(c, x, y, r * 3.2, 0.8);\n  const g = c.createRadialGradient(x - r * 0.3, y - r * 0.3, 0, x, y, r);\n  g.addColorStop(0, tint(P.live, '#FFFFFF', 0.6)); g.addColorStop(1, P.glow);\n  c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n  c.restore();\n}",
+        "scenes": {
+          "thousands-of-little-cores": "function draw(c, s, d) {\n  // wave starts: one at 3.5, then two more from 5.5 while the CPU is still on its fourth core\n  const WAVES = [3.5, 5.5, 6.2];\n  const pulse = (u) => u < 0 ? 0 : u < 0.07 ? u / 0.07 : Math.max(0, 1 - (u - 0.07) / 0.55);\n  const lit = (i, j) => {\n    let v = 0;\n    for (const t of WAVES) v = Math.max(v, pulse(s - (t + (i + j) / 14 * 0.42)));\n    return v;\n  };\n  // CPU cores: one at a time, slowly; the fourth lights at 5.4\n  const CORE_T = [1.5, 2.8, 4.1, 5.4];\n  let cores = 0;\n  for (const t of CORE_T) if (s >= t) cores++;\n  const lastT = cores ? CORE_T[cores - 1] : 0;\n  const cpuLit = cores ? 0.55 + 0.35 * Math.exp(-(s - lastT) * 3) + 0.05 * Math.sin(s * 5) : 0.1;\n\n  // how bright the whole tray is (for the bloom thrown onto the metal)\n  let trayGlow = 0;\n  for (const t of WAVES) trayGlow = Math.max(trayGlow, pulse(s - t - 0.2) * 0.9);\n\n  // the camera holds wide, then gently pushes in when the wave fires\n  c.save();\n  camera(c, s, [[0, 800, 470, 0.97], [3.3, 800, 465, 1.0], [3.7, 820, 460, 1.04], [7, 830, 458, 1.06]]);\n\n  // floor contact shadows\n  const fl = (x, y, rx, ry, a) => {\n    const g = c.createRadialGradient(x, y, 0, x, y, rx);\n    g.addColorStop(0, tintA(P.casing, a)); g.addColorStop(1, tintA(P.casing, 0));\n    c.save(); c.translate(x, y); c.scale(1, ry / rx); c.translate(-x, -y);\n    c.fillStyle = g; c.fillRect(x - rx, y - rx, rx * 2, rx * 2); c.restore();\n  };\n\n  // ── CPU module, small and alone on the left ──\n  const cpuIn = eout(seg(s, 0, 0.6));\n  const cx = 360, cy = 560 + Math.sin(s * 1.6) * 4 + (1 - cpuIn) * 30;\n  fl(cx, 700, 200, 34, 0.45);\n  const tickAng = cores ? (cores - 1) * Math.PI / 2 + eout(seg(s, lastT, lastT + 0.3)) * Math.PI / 2 : 0;\n  const coreSq = cores ? land(s, lastT, 0.06) : 0;\n  c.save(); c.translate(cx, cy); c.scale(1 + coreSq, 1 - coreSq); c.translate(-cx, -cy);\n  cpuModule(c, cx, cy, 0.72, { lit: cpuLit, ang: tickAng, cores, label: 'CPU', seed: 3 });\n  c.restore();\n  // a tiny core counter printed below the module\n  printed(c, 'CORE ' + cores + '/4', cx, 742, 26, P.glyph, 'center');\n\n  // ── GPU tray, big, open, on the right ──\n  const gIn = eout(seg(s, 0.1, 0.8));\n  let gsq = 0;\n  for (const t of WAVES) gsq = Math.max(gsq, Math.abs(land(s, t, 0.025)));\n  const gx = 1060, gy = 520 + Math.sin(s * 1.3 + 1) * 4 + (1 - gIn) * 40;\n  fl(gx, 760, 340, 46, 0.5);\n  c.save(); c.translate(gx, gy); c.scale(1 + gsq, 1 - gsq); c.translate(-gx, -gy);\n  gpuTray(c, gx, gy, 0.7, { n: 8, lit, open: 1, label: 'GPU 64', seed: 8 });\n  bloom(c, gx, gy, 420, trayGlow * 0.55);\n  c.restore();\n\n  // a bright sweep edge riding across the grid with each wave\n  for (const t of WAVES) {\n    const p = seg(s, t, t + 0.55);\n    if (p <= 0 || p >= 1) continue;\n    const half = 232 * 0.7, ex = gx - half + p * half * 2.6;\n    c.save();\n    rr(c, gx - half - 8, gy - half - 8, half * 2 + 16, half * 2 + 16, 12); c.clip();\n    c.translate(ex, gy); c.rotate(-Math.PI / 4);\n    const g = c.createLinearGradient(-40, 0, 40, 0);\n    g.addColorStop(0, tintA(P.glow, 0)); g.addColorStop(0.5, tintA(P.glow, 0.35 * Math.sin(p * Math.PI))); g.addColorStop(1, tintA(P.glow, 0));\n    c.fillStyle = g; c.fillRect(-40, -600, 80, 1200);\n    c.restore();\n  }\n  c.restore();\n\n  // ── type on screen ──\n  kin(c, 'ONE AT A TIME', 360, 330, s, 1.5, { size: 54, col: P.glyph, hl: [1], hlCol: P.live });\n  kin(c, 'ALL AT ONCE', 1060, 150, s, 3.5, { size: 64, col: P.glyph, hl: [1], hlCol: P.live });\n  // a wave counter, small, once the waves repeat\n  pill(c, 'waves ' + (s >= 6.2 ? 3 : s >= 5.5 ? 2 : 1), 1430, 820, pop(s, 5.5) * (s >= 3.5 ? 1 : 0), { fill: P.well, txt: P.ind, size: 22 });\n\n  captions(c, 'fig. 02 — cores', 'thousands of little cores', 'cpu ×4 · gpu ×64');\n}",
+          "the-core-wakes-up": "function draw(c, s, d) {\n  // module floats; slow bob and drift\n  const bob = Math.sin(s * 1.3) * 6, sway = Math.sin(s * 0.7) * 0.012;\n  const mx = 800, my = 470 + bob, sc = 1.5;\n\n  // core glow from 1.5 s, gentle breathing after\n  const lit = eio(seg(s, 1.5, 2.4)) * (0.92 + 0.08 * Math.sin(s * 5));\n\n  // dial ticks from 3.0 s: snaps one step per tick\n  let ang = 0;\n  if (s > 3) {\n    const k = (s - 3) * 3, n = Math.floor(k), f = k - n;\n    ang = (n + expo(clamp(f / 0.35))) * Math.PI / 6;\n  }\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [3, 800, 450, 1], [4.6, 860, 540, 1.3], [6, 872, 552, 1.36]]);\n\n  // soft contact shadow on the void floor below the floating module\n  c.save();\n  const sh = c.createRadialGradient(mx, 760, 0, mx, 760, 360);\n  sh.addColorStop(0, tintA(P.casing, 0.32 - bob * 0.01)); sh.addColorStop(1, tintA(P.casing, 0));\n  c.translate(mx, 760); c.scale(1, 0.18); c.translate(-mx, -760);\n  c.fillStyle = sh; c.fillRect(mx - 360, 400, 720, 720);\n  c.restore();\n\n  // amber bloom spilling into the void behind the window\n  bloom(c, mx - 15, my - 140, 420 * (0.6 + 0.4 * lit), lit * 0.55);\n\n  c.save();\n  c.translate(mx, my); c.rotate(sway); c.translate(-mx, -my);\n  cpuModule(c, mx, my, sc, { lit, ang, label: ' ', seed: 3, cores: 0 });\n\n  // light catching the chipped sage edges before the core wakes\n  const sweep = seg(s, 0.1, 1.6);\n  if (sweep > 0 && sweep < 1) {\n    c.save();\n    c.beginPath(); rr(c, mx - 285, my - 120, 570, 300, 30); c.clip();\n    const sx = lerp(mx - 420, mx + 420, eio(sweep));\n    const gl = c.createLinearGradient(sx - 90, 0, sx + 90, 0);\n    gl.addColorStop(0, 'rgba(255,255,255,0)'); gl.addColorStop(0.5, `rgba(255,255,255,${0.28 * Math.sin(sweep * Math.PI)})`); gl.addColorStop(1, 'rgba(255,255,255,0)');\n    c.fillStyle = gl; c.fillRect(mx - 300, my - 130, 600, 40);\n    c.restore();\n  }\n\n  // dial tick pulses\n  if (s > 3) {\n    const k = (s - 3) * 3, f = k - Math.floor(k);\n    const dx = mx + 128 * sc, dy = my + 30 * sc;\n    ring(c, dx, dy, 46 * sc + 10 + f * 26, 1, { col: tintA(P.glow, 0.45 * (1 - f)), lw: 3 });\n  }\n\n  // 5.0 s: printed panel caps 'CORE 01' pull into focus beside the glow\n  const fp = eout(seg(s, 5, 5.6));\n  if (s > 4.9) {\n    const lx = mx - 162 * sc, ly = my - 32 * sc, sz = 34 * sc * 0.82;\n    const spread = (1 - fp) * 14;\n    c.save();\n    c.globalAlpha *= 0.25 + 0.75 * fp;\n    for (let i = 0; i < 4; i++) {\n      if (spread < 0.5 && i > 0) break;\n      const a = i / 4 * Math.PI * 2;\n      c.save(); c.globalAlpha *= i === 0 ? 1 : 0.35;\n      printed(c, 'CORE 01', lx + Math.cos(a) * spread, ly + Math.sin(a) * spread * 0.6, sz * (1.06 - 0.06 * fp), P.ind);\n      c.restore();\n    }\n    c.restore();\n  }\n  c.restore();\n  c.restore();\n\n  // type that stays put\n  kin(c, '3.2 GHZ', 800, 800, s, 3.0, { size: 96, col: P.ink });\n\n  captions(c, 'fig. 01 — the core', 'how a cpu actually works', 'clock ' + (s > 3 ? '3.2 ghz' : 'idle'));\n}",
+          "power-button-to-desktop": "function modBody(c, x, y, w, h, col, seed, label) {\n  c.save();\n  c.fillStyle = tintA(P.casing, 0.28);\n  c.beginPath(); c.ellipse(x + 10, y + h / 2 + 10, w * 0.56, 16, 0, 0, Math.PI * 2); c.fill();\n  const x0 = x - w / 2, x1 = x + w / 2, y0 = y - h / 2;\n  c.fillStyle = tint(col, '#FFFFFF', 0.34);\n  c.beginPath(); c.moveTo(x0 + 14, y0 + 6); c.lineTo(x0 + 34, y0 - 22); c.lineTo(x1 - 34, y0 - 22); c.lineTo(x1 - 14, y0 + 6); c.closePath(); c.fill();\n  c.fillStyle = 'rgba(255,255,255,.18)'; c.fillRect(x0 + 40, y0 - 20, w - 80, 3);\n  c.restore();\n  bevelBox(c, x, y, w, h, { col, seed, label, r: 30 });\n}\n\nfunction draw(c, s, d) {\n  const Y = 450, MW = 320, MH = 300, XS = [400, 800, 1200, 1600];\n  const bob = i => Math.sin(s * 1.3 + i * 0.9) * 3;\n  const hx0 = s < 1.7 ? 400 : s < 3.5 ? lerp(400, 800, eio(seg(s, 1.7, 3.0)))\n    : s < 5 ? lerp(800, 1200, eio(seg(s, 3.5, 4.6))) : lerp(1200, 1600, eio(seg(s, 5.0, 6.0)));\n  const fw = seg(s, 2.9, 3.3), dk = seg(s, 4.5, 4.9), scr = eout(seg(s, 6, 6.4));\n\n  c.save();\n  camera(c, s, [[0, 620, 450, 0.95], [3.5, 620, 450, 0.95], [6, 1200, 450, 0.95], [8, 1240, 455, 1.0]]);\n\n  // floor cable\n  c.lineCap = 'round';\n  c.strokeStyle = tint(P.casing, P.glyph, 0.15); c.lineWidth = 14;\n  c.beginPath(); c.moveTo(400, 640); c.lineTo(1600, 640); c.stroke();\n  for (const x of XS) { c.beginPath(); c.moveTo(x, 600); c.lineTo(x, 640); c.stroke(); }\n  c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 3;\n  c.beginPath(); c.moveTo(400, 635); c.lineTo(1600, 635); c.stroke();\n  if (s > 1.7) {\n    c.strokeStyle = P.glow; c.lineWidth = 7;\n    c.beginPath(); c.moveTo(400, 640); c.lineTo(hx0, 640); c.stroke();\n    for (let x = 400; x < hx0; x += 60) bloom(c, x, 640, 50, 0.35);\n  }\n\n  // 1 power module\n  modBody(c, XS[0], Y + bob(0), MW, MH, P.housing, 31, 'POWER');\n  const press = eout(seg(s, 1.5, 1.65)) - 0.6 * eio(seg(s, 1.9, 2.3));\n  const blit = eout(seg(s, 1.6, 2.0));\n  bloom(c, XS[0], Y + 20 + bob(0), 220, blit * 0.6);\n  button(c, XS[0], Y + 25 + bob(0), 1.05, { press, lit: blit, label: 'PWR' });\n  screw(c, XS[0] - 130, Y - 120 + bob(0), 6); screw(c, XS[0] + 130, Y + 125 + bob(0), 6, 1.4);\n  burst(c, XS[0], Y + 25, s, 1.55, { col: P.glow, n: 12, r: 110 });\n\n  // 2 firmware module\n  const y1 = Y + bob(1);\n  modBody(c, XS[1], y1, MW, MH, P.housing, 32, 'FIRMWARE');\n  bloom(c, XS[1], y1 + 20, 260, fw * 0.55);\n  c.fillStyle = P.well; rr(c, XS[1] - 120, y1 - 20, 240, 70, 16); c.fill();\n  for (let i = 0; i < 5; i++) {\n    const l = seg(s, 2.95 + i * 0.08, 3.15 + i * 0.08);\n    const lx = XS[1] - 92 + i * 46;\n    c.fillStyle = l > 0 ? tint(P.key, P.glow, l) : P.key;\n    rr(c, lx - 15, y1 + 2, 30, 26, 6); c.fill();\n    if (l > 0) bloom(c, lx, y1 + 15, 44, l * 0.7);\n  }\n  c.fillStyle = tint(P.casing, P.glyph, 0.1);\n  for (let i = 0; i < 7; i++) { rr(c, XS[1] - 120 + i * 36, y1 + 80, 20, 40, 6); c.fill(); }\n  screw(c, XS[1] - 130, y1 - 120, 6, 2); screw(c, XS[1] + 130, y1 + 125, 6);\n  printed(c, 'BIOS v2', XS[1] + 120, y1 - 76, 18, P.ind, 'right');\n\n  // 3 disk module\n  const y2 = Y + bob(2);\n  modBody(c, XS[2], y2, MW, MH, P.casing, 33, 'DISK 0');\n  const t = s - 3.8, vmax = 16;\n  const ang = t <= 0 ? 0.4 : t < 1.5 ? 0.4 + vmax * t * t / 3 : 0.4 + vmax * 0.75 + vmax * (t - 1.5);\n  const spd = clamp(t / 1.5);\n  bloom(c, XS[2], y2 + 15, 230, dk * 0.5);\n  dial(c, XS[2], y2 + 15, 96, ang, { lit: Math.max(dk, spd * 0.5) });\n  if (spd > 0.1) {\n    c.save(); c.strokeStyle = tintA(P.ind, 0.35 * spd); c.lineWidth = 6; c.lineCap = 'round';\n    c.beginPath(); c.arc(XS[2], y2 + 15, 50, ang - Math.PI / 2 - 1.6 * spd, ang - Math.PI / 2); c.stroke(); c.restore();\n  }\n  printed(c, 'SPINS UP', XS[2] + 140, y2 - 76, 18, P.ind, 'right');\n  screw(c, XS[2] - 130, y2 + 125, 6, 0.9); screw(c, XS[2] + 130, y2 + 125, 6, 2.1);\n\n  // 4 screen module\n  const y3 = Y + bob(3) - 6 * land(s, 6.05, 0.15) * 0;\n  modBody(c, XS[3], y3, MW, MH, P.housing, 34, 'DISPLAY');\n  const sx0 = XS[3] - 125, sy0 = y3 - 50, sw = 250, sh = 160;\n  bloom(c, XS[3], y3 + 30, 320, scr * 0.6);\n  c.fillStyle = P.well; rr(c, sx0 - 8, sy0 - 8, sw + 16, sh + 16, 18); c.fill();\n  c.save(); rr(c, sx0, sy0, sw, sh, 12); c.clip();\n  const sg = c.createLinearGradient(sx0, sy0, sx0, sy0 + sh);\n  sg.addColorStop(0, tint(P.well, P.bg2, 0.55 * scr)); sg.addColorStop(1, tint(P.well, P.glow, 0.35 * scr));\n  c.fillStyle = sg; c.fillRect(sx0, sy0, sw, sh);\n  if (scr > 0) {\n    c.globalAlpha = scr;\n    c.fillStyle = tint(P.ind, P.casing, 0.15); c.fillRect(sx0, sy0, sw, 16);\n    for (let i = 0; i < 3; i++) coreTile(c, sx0 + 30, sy0 + 44 + i * 40, 26, { sc: pop(s, 6.15 + i * 0.08), seed: i });\n    const wp = pop(s, 6.45);\n    if (wp > 0) {\n      c.save(); c.translate(sx0 + 150, sy0 + 88); c.scale(wp, wp);\n      c.fillStyle = tintA(P.glyph, 0.25); rr(c, -62, -36, 128, 82, 8); c.fill();\n      c.fillStyle = P.ind; rr(c, -66, -42, 128, 82, 8); c.fill();\n      c.fillStyle = P.key; c.fillRect(-66, -42, 128, 14);\n      c.fillStyle = P.muted; for (let k = 0; k < 3; k++) c.fillRect(-54, -14 + k * 16, 70 - k * 18, 6);\n      c.restore();\n    }\n    c.globalAlpha = 1;\n  }\n  c.fillStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.moveTo(sx0, sy0); c.lineTo(sx0 + 90, sy0); c.lineTo(sx0 + 30, sy0 + sh); c.lineTo(sx0, sy0 + sh); c.fill();\n  c.restore();\n  burst(c, XS[3], y3 + 30, s, 6.0, { col: P.glow, n: 12, r: 190 });\n  screw(c, XS[3] - 130, y3 + 125, 6); screw(c, XS[3] + 130, y3 + 125, 6, 1.7);\n\n  // current head\n  if (s > 1.7 && s < 6.1) bead(c, hx0, 640, 12, 1 - seg(s, 5.9, 6.1));\n  c.restore();\n\n  captions(c, 'boot sequence', 'scene 03 / power on', s < 6 ? 'state: cold start' : 'state: booted');\n  kin(c, 'POWER', 800, 165, s, 1.5, { size: 96, out: 5.6 });\n  kin(c, 'BOOTED', 800, 165, s, 6.0, { size: 104, hl: [0] });\n}",
+          "multiply-accumulate": "function draw(c, s, d) {\n  const slide = eio(seg(s, 1.5, 2.4));\n  const hit = land(s, 2.4, 0.14);\n  const glow = eout(seg(s, 3, 3.6)) * (0.85 + 0.15 * Math.sin(s * 7));\n  const drop = seg(s, 4, 4.4);\n  const dropY = drop < 1 ? lerp(470, 722, ein(drop)) : 722;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1.0], [2.4, 800, 450, 1.06], [3.6, 800, 470, 1.1], [5, 800, 480, 1.12]]);\n\n  // landing ledge for the result\n  bevelBox(c, 800, 800, 300, 44, { col: P.casing, seed: 41, r: 14, wear: 0.8 });\n  c.fillStyle = P.well; rr(c, 690, 780, 220, 10, 5); c.fill();\n\n  // sage main housing\n  bevelBox(c, 800, 440, 1240, 360, { col: P.housing, seed: 33, r: 40, label: 'CORE 01 · RUNS HOT', ls: 22 });\n  screw(c, 212, 292, 8, 0.4); screw(c, 1388, 292, 8, 1.3);\n  screw(c, 212, 588, 8, 2.1); screw(c, 1388, 588, 8, 0.2);\n  // exit slot beneath unit\n  c.fillStyle = P.well; rr(c, 720, 560, 160, 70, 14); c.fill();\n\n  // amber bloom on the sage metal\n  bloom(c, 800, 440, 520, glow * 0.9);\n\n  // stone rails, teal grooves\n  for (const side of [-1, 1]) {\n    const rx = 800 + side * 420;\n    bevelBox(c, rx, 450, 400, 150, { col: P.casing, seed: side > 0 ? 51 : 52, r: 20, wear: 0.9 });\n    c.fillStyle = P.well; rr(c, rx - 190, 395, 380, 110, 16); c.fill();\n    const ig = c.createLinearGradient(0, 395, 0, 425);\n    ig.addColorStop(0, tintA(P.glyph, 0.45)); ig.addColorStop(1, tintA(P.glyph, 0));\n    c.fillStyle = ig; rr(c, rx - 190, 395, 380, 30, 16); c.fill();\n    printed(c, side < 0 ? 'IN A' : 'IN B', rx + side * 150, 365, 18, P.ind, 'center');\n  }\n\n  // the two number tiles sliding in\n  const bob = s < 1.5 ? Math.sin(s * 3) * 3 : 0;\n  const lx = lerp(360, 800, slide), rx2 = lerp(1240, 800, slide);\n  const ta = 1 - seg(s, 2.25, 2.4);\n  if (ta > 0) {\n    c.save(); c.globalAlpha *= ta;\n    coreTile(c, lx, 450 + bob, 104, { label: '3', seed: 2, sc: pop(s, 0.1, 0.4) });\n    coreTile(c, rx2, 450 - bob, 104, { label: '7', seed: 5, sc: pop(s, 0.2, 0.4) });\n    c.restore();\n  }\n  if (s > 1.5 && s < 2.4) {\n    streaks(c, lx - 60, 450, 1, 0.5 * (1 - slide), { len: 140, col: P.ind });\n    streaks(c, rx2 + 60, 450, -1, 0.5 * (1 - slide), { len: 140, col: P.ind });\n  }\n\n  // result tile emerging below (drawn before unit so it slides out from under)\n  if (s >= 4) {\n    coreTile(c, 800, dropY, 118, { lit: 0.75 + 0.25 * Math.sin(s * 6), label: '21', seed: 7 });\n  }\n\n  // the hot yellow MAC unit\n  c.save();\n  c.translate(800, 440);\n  c.scale(1 + hit, 1 - hit);\n  bloom(c, 0, 0, 300, glow);\n  bevelBox(c, 0, 0, 340, 230, { col: P.live, seed: 61, r: 34, label: 'MAC UNIT', lc: P.glyph, ls: 24, glow: glow * 0.8, glowAt: [0, 20] });\n  // intake wells\n  c.fillStyle = P.well; rr(c, -178, -50, 26, 100, 10); c.fill(); rr(c, 152, -50, 26, 100, 10); c.fill();\n  // accumulator screen\n  c.fillStyle = P.well; rr(c, -110, -10, 220, 80, 14); c.fill();\n  c.save(); c.shadowColor = tintA(P.glow, glow); c.shadowBlur = 24 * glow;\n  printed(c, s < 3 ? '× ×' : 'Σ ' + count(s, 3, 3.8, 0, 21), 0, 32, 44, s < 3 ? P.key : P.live, 'center');\n  c.restore();\n  printed(c, 'ACC', 92, -60, 16, P.glyph, 'right');\n  screw(c, -150, -95, 6, 0.9); screw(c, 150, -95, 6, 2.0);\n  c.restore();\n\n  burst(c, 800, 450, s, 2.4, { col: P.ind, n: 12, r: 210 });\n  burst(c, 800, 780, s, 4.4, { col: P.glow, n: 10, r: 110 });\n  c.restore();\n\n  kin(c, 'MULTIPLY', 800, 170, s, 1.5, { size: 88, out: 3.4, hl: [0] });\n  kin(c, 'ACCUMULATE', 800, 170, s, 3.5, { size: 88, hl: [0] });\n\n  captions(c, 'scene 05 · multiply, accumulate', 'how a gpu runs an ai model', 'mac unit · 1 cycle');\n}",
+          "inside-the-transistor": "// Scene 04: Inside the Transistor. A cross-section of one switch.\nfunction draw(c, s, d) {\n  const sp = eio(seg(s, 0.5, 1.7));            // the block splits along its seams\n  const g = bout(seg(s, 2, 2.45));             // the gate lowers, overshooting softly\n  const lift = eio(seg(s, 5, 5.45));           // the gate lifts again\n  const down = g * (1 - lift);\n  const on = clamp(down);\n  const fy = Math.sin(s * 1.3) * 4;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [1.8, 800, 450, 1], [3.4, 800, 445, 1.08], [5, 800, 450, 1.05], [6, 800, 452, 1.03]]);\n  c.translate(0, fy);\n\n  // soft contact shadow on the void\n  c.save();\n  const sh = c.createRadialGradient(800, 0, 0, 800, 0, 420);\n  sh.addColorStop(0, tintA(P.casing, 0.28)); sh.addColorStop(1, tintA(P.casing, 0));\n  c.translate(0, 720 + 40 * sp); c.scale(1, 0.12);\n  c.fillStyle = sh; c.fillRect(380, -420, 840, 840);\n  c.restore();\n\n  // substrate: the stone base\n  const subY = 590 + 50 * sp;\n  bevelBox(c, 800, subY, 720, 90, { col: P.casing, seed: 41, label: 'SUBSTRATE', ls: 18, lc: P.ind });\n  screw(c, 470, subY + 18, 6, 0.4); screw(c, 1130, subY + 18, 6, 1.9);\n\n  // channel slab: the sage body\n  bevelBox(c, 800, 490, 720, 110, { col: P.housing, seed: 42 });\n  // the channel groove: a teal recess\n  c.save();\n  c.fillStyle = P.well; rr(c, 590, 468, 420, 46, 14); c.fill();\n  const ig = c.createLinearGradient(0, 468, 0, 490);\n  ig.addColorStop(0, tintA(P.glyph, 0.45)); ig.addColorStop(1, tintA(P.glyph, 0));\n  c.fillStyle = ig; rr(c, 590, 468, 420, 22, 12); c.fill();\n  c.restore();\n  bloom(c, 800, 490, 300, on * 0.45);\n  printed(c, 'CHANNEL', 800, 532, 16, P.ind, 'center');\n\n  // the current: amber beads streaming source to drain\n  const u1 = clamp(s - 3.5, 0, 1.5), u2 = clamp(s - 5, 0, 0.4);\n  const ft = u1 + (u2 - u2 * u2 / 0.8);\n  for (let i = 0; i < 7; i++) {\n    const appear = eout(seg(s, 3.5 + i * 0.06, 3.85 + i * 0.06));\n    if (appear <= 0) continue;\n    const x = 600 + ((ft * 270 + i * 57.5) % 400);\n    const edge = clamp((x - 600) / 30) * clamp((1000 - x) / 30);\n    const dimk = lerp(1, 0.4, eio(seg(s, 5, 5.6)));\n    bead(c, x, 491 + Math.sin(i * 2.1 + ft * 6) * 3, 11, appear * edge * dimk);\n  }\n\n  // source and drain: lavender terminals\n  bevelBox(c, 520, 490, 110, 84, { col: P.key, label: 'S', lc: P.glyph, ls: 26, seed: 43 });\n  bevelBox(c, 1080, 490, 110, 84, { col: P.key, label: 'D', lc: P.glyph, ls: 26, seed: 47 });\n\n  // the gate: the one hot yellow part\n  const gy = 410 - 80 * sp + 60 * down;\n  bloom(c, 800, gy + 50, 320, on * 0.55);\n  const sq = land(s, 2.45, 0.12) * (1 - lift);\n  c.save();\n  c.translate(800, gy); c.scale(1 + sq, 1 - sq);\n  bevelBox(c, 0, 0, 460, 50, { col: P.live, seed: 44, label: 'GATE', lc: P.glyph, ls: 20, glow: on * 0.6, r: 14 });\n  c.restore();\n  // the soft click\n  burst(c, 560, gy + 22, s, 2.45, { col: P.casing, n: 7, r: 46 });\n  burst(c, 1040, gy + 22, s, 2.45, { col: P.casing, n: 7, r: 46 });\n\n  // the lid group: spacers and the sage housing rise together\n  const ly = -140 * sp;\n  bevelBox(c, 505, 410 + ly, 130, 50, { col: P.casing, seed: 45, r: 12 });\n  bevelBox(c, 1095, 410 + ly, 130, 50, { col: P.casing, seed: 46, r: 12 });\n  bevelBox(c, 800, 330 + ly, 720, 110, { col: P.housing, seed: 48, label: 'Q1 · SWITCH' });\n  for (let i = 0; i < 5; i++) { c.fillStyle = tint(P.casing, P.glyph, 0.1); rr(c, 960 + i * 22, 310 + ly, 10, 46, 5); c.fill(); }\n  screw(c, 470, 300 + ly, 6, 0.6); screw(c, 1130, 300 + ly, 6, 1.4);\n\n  // the seam glints before the split\n  const gl = seg(s, 0.1, 0.5) * fade(s, 0.55, 0.3);\n  if (gl > 0) {\n    c.save();\n    c.strokeStyle = 'rgba(255,255,255,' + (0.7 * gl) + ')'; c.lineWidth = 3;\n    const sx = lerp(440, 1160, eout(seg(s, 0.1, 0.5)));\n    c.beginPath(); c.moveTo(440, 385); c.lineTo(sx, 385); c.stroke();\n    c.beginPath(); c.moveTo(440, 435); c.lineTo(sx, 435); c.stroke();\n    c.restore();\n  }\n  c.restore();\n\n  // spec-sheet captions\n  captions(c, 'fig. 04, cross-section', 'n-channel switch', s < 2 ? 'gate: idle' : s < 5 ? 'gate: on' : 'gate: off');\n\n  // on-screen type\n  kin(c, 'GATE ON', 800, 790, s, 2.0, { size: 72, col: P.ink, out: 4.9 });\n  kin(c, 'OFF', 800, 790, s, 5.0, { size: 84, col: P.ink });\n}"
+        },
+        "at": 1791020508441,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.1068636
+      }
+    }
+  ]
+}

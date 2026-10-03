@@ -1,0 +1,264 @@
+{
+  "id": "two-ink-riso-teal-fluoro-pink",
+  "name": "Two-Ink Riso · Teal & Fluoro Pink",
+  "at": 1791048159952,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1791048159952,
+      "notes": "The same two-ink risograph as Two-Ink Riso — isometric architecture diagrams on pedestals and pipes, every tone a halftone or overprint of two inks, slight misregistration and grain — printed with a different pair of riso drums: Teal for everything and Fluorescent Pink for the one live thing, on a cool bright white stock. Where they overprint they make a deep slate-violet. Louder and more playful than blue-and-vermilion, still strictly two inks.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "four-kinds-of-database",
+          "title": "Four Kinds of Database",
+          "perspective": "isometric diorama",
+          "domain": "SQL vs NoSQL vs Graph vs Vector Databases",
+          "brief": "Four pedestals in a diamond: a cylinder of table rows (SQL), a box of loose documents (NoSQL), a ball-and-stick graph and a cloud of points (vector), each under a bold heading. One pink query token hops between them and each answers in its own way.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Four pedestals with their objects and teal headings print in one by one."
+            ],
+            [
+              2,
+              "A pink query token lands on the SQL pedestal; one row turns pink."
+            ],
+            [
+              4,
+              "It hops to the graph; one path of edges turns pink."
+            ],
+            [
+              6,
+              "It hops to the vector cloud; its three nearest points turn pink."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "FOUR DATABASES"
+            ],
+            [
+              6,
+              "NEAREST MATCH"
+            ]
+          ]
+        },
+        {
+          "id": "the-b-tree-path",
+          "title": "The B-Tree Path",
+          "perspective": "flat front-on 2D",
+          "domain": "How Databases Actually Find Your Data",
+          "brief": "A front-on B-tree of teal outlined pages in three tiers with keys in tiny teal numerals. A pink search path descends from the root to one leaf, and the leaf's record lifts out on a pink flag-tag.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The tree prints in, root first: teal outlines and pale halftone fills."
+            ],
+            [
+              1.5,
+              "The key 42 appears above the root on a pink tag."
+            ],
+            [
+              3,
+              "A pink path descends to the middle child, then to a leaf."
+            ],
+            [
+              5,
+              "The leaf's row lifts out with its record."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "FIND 42"
+            ]
+          ]
+        },
+        {
+          "id": "primary-and-two-replicas",
+          "title": "Primary and Two Replicas",
+          "perspective": "top-down plan",
+          "domain": "How Database Replication & Sharding Work",
+          "brief": "A top-down plan of three pedestals joined by pipes: the primary in the centre, replicas left and right. A pink write lands on the primary and copies pulse along the pipes; then the primary's table splits and half slides to a new pedestal.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Three pedestals and their pipes in plan over a pale halftone grid."
+            ],
+            [
+              1.5,
+              "A pink write lands on the primary."
+            ],
+            [
+              3,
+              "Two pink pulses travel the pipes to the replicas."
+            ],
+            [
+              5,
+              "The primary's table splits; half slides to a new pedestal."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "WRITE"
+            ],
+            [
+              5,
+              "SHARD"
+            ]
+          ]
+        },
+        {
+          "id": "every-database",
+          "title": "Every Database",
+          "perspective": "typography-led title card",
+          "domain": "Every Type of Database Explained",
+          "brief": "A big bold teal headline spans the page with a halftone shadow behind it; six small database icons print in beneath it on tiny pedestals as the camera pans across, and the last one prints in pink. Misregistration shows at large size.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "The teal headline prints, its halftone shadow offset behind it."
+            ],
+            [
+              1.5,
+              "Six small icons print in on their pedestals, left to right."
+            ],
+            [
+              3.5,
+              "The camera pans right; the last icon prints pink."
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "EVERY DATABASE"
+            ]
+          ]
+        },
+        {
+          "id": "the-inverted-index",
+          "title": "The Inverted Index",
+          "perspective": "chart or data graphic",
+          "domain": "How Search Engines Actually Work",
+          "brief": "A two-column data graphic: words stacked as teal labels on the left, rows of document chips on the right, with dotted teal links fanning from each word to its documents. Searching 'cache' turns that word and its three documents pink, and they rise as ranked results.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The word list and the document rows print in."
+            ],
+            [
+              1.5,
+              "Dotted links fan from each word to its documents."
+            ],
+            [
+              3,
+              "The word 'cache' turns pink."
+            ],
+            [
+              4.5,
+              "Its three documents turn pink and rise to the top in rank order."
+            ]
+          ],
+          "type": [
+            [
+              3,
+              "SEARCH: CACHE"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "print",
+        "medium": "Two-colour risograph print on bright white stock: an isometric architecture diagram of pedestals, pipes and primitive objects, every tone built from teal solids, teal halftone screens and one pink pass.",
+        "palette": {
+          "paper": "#F7F3EC",
+          "inks": [
+            {
+              "color": "#0F7F86",
+              "role": "riso teal: outlines, dark side faces, pipes and type"
+            },
+            {
+              "color": "#85C3C4",
+              "role": "the teal as a coarse halftone screen: lit faces, ground panels, shadows"
+            },
+            {
+              "color": "#FF4FA3",
+              "role": "riso fluorescent pink: the one live object, the query, the active path"
+            },
+            {
+              "color": "#4C4A78",
+              "role": "teal over pink overprint: the live thing in shadow or overlapping teal"
+            }
+          ],
+          "limit": 4
+        },
+        "texture": "Riso grain throughout: speckled, slightly uneven ink density in solids, a coarse round halftone dot of about 3 to 4 px at 1080p for every tint, and a 1 to 2 px misregistration between the teal and pink passes. Faint white paper fibres.",
+        "shading": "Three values from one ink: top faces bare paper, lit sides a teal halftone, dark sides solid teal. No gradients: where one would be, the halftone dot size steps.",
+        "shadows": "Long flat cast shadows to the lower right in a light teal halftone with crisp edges; never black, never blurred.",
+        "line": "Thin solid teal outline around every form, slightly thickened by ink spread. Pipes are straight teal bands with small square nodes. Dotted teal leader lines end in a small solid pink dot.",
+        "camera": {
+          "projection": "isometric",
+          "note": "High true isometric diorama with the whole system in frame and generous margins. Flat and plan views are welcome: the identity is the two inks, the halftone and the misregistration, not the projection."
+        },
+        "composition": "Medium density on lots of white: objects on round pedestals spaced across a faint halftone square grid, linked by pipes. Exactly one element is pink. Callouts sit in the margins; a third of the frame stays empty.",
+        "type": "Bold compact grotesque headings in solid teal (Inter Bold style), with three or four tiny teal body lines beneath, tied to objects by dotted leaders. Numbers on small pink flag-tags with white numerals. Type is flat on the page and slightly ink-spread.",
+        "signatures": [
+          "Only two inks, riso teal and fluorescent pink, on bright white stock; every other tone is a halftone or overprint of them",
+          "Visible coarse halftone dots for tints and shadows, and a slight misregistration between teal and pink",
+          "Primitive objects on round pedestals joined by straight pipes with square nodes, on a halftone grid",
+          "Exactly one fluorescent pink element per frame: the live object or path",
+          "Bold teal headings over tiny body lines, tied to objects by dotted leaders"
+        ],
+        "avoid": [
+          "Blue, vermilion or any third hue",
+          "Smooth digital gradients, glows or soft blurred shadows",
+          "Black anywhere: the darkest tone is solid teal or the slate-violet overprint",
+          "Clean, perfectly registered vector fills with no grain",
+          "Warm cream or yellowed paper",
+          "Photoreal materials or reflections",
+          "Dark backgrounds"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "solid fluorescent pink fill"
+          },
+          {
+            "label": "inactive",
+            "treatment": "a pale teal halftone with a thin teal outline"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a pink flag-tag and a dotted leader ending in a pink dot"
+          },
+          {
+            "label": "error",
+            "treatment": "pink diagonal hatching over the object with a slate-violet overprint edge"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "const P = {\n  bg: '#F7F3EC',\n  bg2: '#E3EEEA',\n  ink: '#0F7F86',\n  ind: '#F7F3EC',\n  muted: '#85C3C4',\n  dim: '#C3DEDB',\n  shadow: '#85C3C4',\n  deep: '#0F7F86',\n  accent: '#FF4FA3',\n  warn: '#4C4A78',\n  line: '#0F7F86',\n  screen: '#85C3C4',\n  live: '#FF4FA3',\n  overprint: '#4C4A78'\n};\n\nconst LOOK = {\n  shadow: [5, 4],\n  r: 3,\n  line: { col: '#0F7F86', lw: 2.5 },\n  font: \"'Archivo Variable', 'Archivo', sans-serif\",\n  weight: 800,\n  mono: \"'DM Mono', 'JetBrains Mono', monospace\"\n};\n\n// riso misregistration of the pink pass against the teal pass\nconst MIS = [2, 1.5];\n\n// ht(col, density, gap): a coarse riso halftone screen to fill with\nfunction ht(col = P.screen, density = .45, gap = 7) {\n  return texture('halftone', { col, gap, density });\n}\n\n// poly(c, pts): a closed polygon path from [[x, y], …]\nfunction poly(c, pts) {\n  c.beginPath();\n  c.moveTo(pts[0][0], pts[0][1]);\n  for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);\n  c.closePath();\n}\n\nfunction background(c, s) {\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n  const g = 100, ox = (s * 3) % g;\n  // a few ground panels in a sparse halftone\n  c.save();\n  c.globalAlpha = .28;\n  c.fillStyle = ht(P.screen, .22, 8);\n  for (let i = 0; i < 7; i++) {\n    const gx = Math.floor(hash(i, 3) * 16), gy = Math.floor(hash(i, 7) * 9);\n    c.fillRect(gx * g + ox - g, gy * g, g, g);\n  }\n  c.restore();\n  // faint dotted square grid\n  c.save();\n  c.strokeStyle = P.dim;\n  c.lineWidth = 1.6;\n  c.lineCap = 'round';\n  c.setLineDash([0.5, 7]);\n  c.globalAlpha = .75;\n  c.beginPath();\n  for (let x = ox - g; x <= W + g; x += g) { c.moveTo(x, 0); c.lineTo(x, H); }\n  for (let y = 0; y <= H; y += g) { c.moveTo(0, y); c.lineTo(W, y); }\n  c.stroke();\n  c.restore();\n  // faint white paper fibres\n  c.save();\n  c.strokeStyle = '#FFFFFF';\n  c.lineWidth = 1;\n  c.globalAlpha = .8;\n  c.beginPath();\n  for (let i = 0; i < 46; i++) {\n    const x = hash(i, 11) * W, y = hash(i, 12) * H, a = hash(i, 13) * Math.PI, l = 8 + hash(i, 14) * 22;\n    c.moveTo(x, y);\n    c.quadraticCurveTo(x + Math.cos(a) * l * .5 + 3, y + Math.sin(a) * l * .5 - 3, x + Math.cos(a) * l, y + Math.sin(a) * l);\n  }\n  c.stroke();\n  c.restore();\n}\n\nfunction overlay(c, s) {\n  // ink grain, then paper specks knocking holes in the solids\n  grain(c, s, { amount: .16, col: P.ink, size: 2, density: .3, boil: 8 });\n  grain(c, s, { amount: .35, col: P.bg, size: 1.5, density: .06, boil: 8, mode: 'source-over' });\n}\n\n// _cyl: an iso cylinder standing on base centre x, y (rx, ry radii, h height)\nfunction _cyl(c, x, y, rx, ry, h, o = {}) {\n  const lw = o.lw || 2.5, mis = o.mis ? MIS : [0, 0];\n  if (o.shadow !== false) {\n    const L = rx * 1.1 + h * 1.2, K = L * .42;\n    c.fillStyle = ht(P.screen, .5);\n    c.beginPath(); c.ellipse(x + L, y + K, rx, ry, 0, 0, Math.PI * 2); c.fill();\n    poly(c, [[x, y - ry], [x, y + ry], [x + L, y + K + ry], [x + L, y + K - ry]]); c.fill();\n  }\n  const side = () => {\n    c.beginPath();\n    c.moveTo(x - rx, y - h); c.lineTo(x - rx, y);\n    c.ellipse(x, y, rx, ry, 0, Math.PI, 0, true);\n    c.lineTo(x + rx, y - h);\n    c.ellipse(x, y - h, rx, ry, 0, 0, Math.PI, false);\n    c.closePath();\n  };\n  c.save();\n  c.translate(mis[0], mis[1]);\n  side(); c.fillStyle = o.lit || ht(); c.fill();\n  c.save(); side(); c.clip();\n  c.fillStyle = o.dark || P.ink; c.fillRect(x + rx * .3, y - h - ry, rx, h + ry * 2 + 2);\n  c.restore();\n  c.beginPath(); c.ellipse(x, y - h, rx, ry, 0, 0, Math.PI * 2);\n  c.fillStyle = o.top || P.bg; c.fill();\n  c.restore();\n  c.strokeStyle = P.ink; c.lineWidth = lw; c.lineJoin = 'round';\n  side(); c.stroke();\n  c.beginPath(); c.ellipse(x, y - h, rx, ry, 0, 0, Math.PI * 2); c.stroke();\n  if (o.rows) {\n    c.lineWidth = lw * .8;\n    c.strokeStyle = o.dark === P.ink || !o.dark ? P.ink : P.ink;\n    for (let i = 1; i <= o.rows; i++) {\n      const yy = y - h + (h * i) / (o.rows + 1);\n      c.beginPath(); c.ellipse(x, yy, rx, ry, 0, 0, Math.PI, false); c.stroke();\n    }\n  }\n}\n\n// pedestal(c, x, y, sc = 1, {w = 1, live, a = 1}): a round iso pedestal on ground point x, y; returns the y of its top\nfunction pedestal(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0.01) return y;\n  const rx = 90 * sc * (o.w || 1), ry = rx * .5, h = 24 * sc;\n  c.save();\n  c.globalAlpha *= o.a == null ? 1 : o.a;\n  _cyl(c, x, y, rx, ry, h, { lw: 2 + sc });\n  if (o.live) {\n    c.save(); c.translate(MIS[0], MIS[1]);\n    c.strokeStyle = P.live; c.lineWidth = 5 * sc;\n    c.beginPath(); c.ellipse(x, y - h, rx * .82, ry * .82, 0, 0, Math.PI * 2); c.stroke();\n    c.restore();\n  }\n  c.restore();\n  return y - h;\n}\n\n// isoBox(c, x, y, sc = 1, {w = 60, h = 60, live, a = 1, shadow = true}): an iso box standing on base centre x, y; returns its top y\nfunction isoBox(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0.01) return y;\n  const a = (o.w || 60) * sc, b = a * .5, hh = (o.h == null ? 60 : o.h) * sc;\n  c.save();\n  c.globalAlpha *= o.a == null ? 1 : o.a;\n  if (o.shadow !== false) {\n    const L = a * .6 + hh * 1.4, K = L * .42;\n    c.fillStyle = ht(P.screen, .5);\n    poly(c, [[x - a, y], [x, y + b], [x + L, y + b + K], [x + a + L, y + K], [x + a, y], [x, y - b]]); c.fill();\n  }\n  const top = [[x, y - hh - b], [x + a, y - hh], [x, y - hh + b], [x - a, y - hh]];\n  const left = [[x - a, y - hh], [x, y - hh + b], [x, y + b], [x - a, y]];\n  const right = [[x, y - hh + b], [x + a, y - hh], [x + a, y], [x, y + b]];\n  c.save();\n  if (o.live) c.translate(MIS[0], MIS[1]);\n  poly(c, left); c.fillStyle = o.live ? ht(P.live, .6, 6) : ht(); c.fill();\n  poly(c, right); c.fillStyle = o.live ? P.overprint : P.ink; c.fill();\n  poly(c, top); c.fillStyle = o.live ? P.live : P.bg; c.fill();\n  c.restore();\n  c.strokeStyle = P.ink; c.lineWidth = 1.5 + sc; c.lineJoin = 'round';\n  poly(c, left); c.stroke(); poly(c, right); c.stroke(); poly(c, top); c.stroke();\n  c.restore();\n  return y - hh;\n}\n\n// ball(c, x, y, r, live): a shaded sphere: halftone body, solid crescent on the dark side\nfunction ball(c, x, y, r, live) {\n  c.save();\n  if (live) c.translate(MIS[0], MIS[1]);\n  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);\n  c.fillStyle = live ? P.live : ht(); c.fill();\n  c.save(); c.clip();\n  c.beginPath(); c.arc(x - r * .45, y - r * .45, r * 1.15, 0, Math.PI * 2);\n  c.rect(x + r * 2, y - r * 2, -r * 4, r * 4);\n  c.fillStyle = live ? P.overprint : P.ink; c.fill('evenodd');\n  c.restore();\n  c.restore();\n  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);\n  c.strokeStyle = P.ink; c.lineWidth = 2; c.stroke();\n}\n\n// dbIcon(c, x, y, kind, sc = 1, {live, a = 1, bare, t = 0}): a database object on its pedestal at ground x, y; kind 'sql' | 'doc' | 'graph' | 'vector' | 'kv' | 'ts'; t animates a little idle motion\nfunction dbIcon(c, x, y, kind, sc = 1, o = {}) {\n  if (sc <= 0.01) return;\n  const live = !!o.live, t = o.t || 0;\n  c.save();\n  c.globalAlpha *= o.a == null ? 1 : o.a;\n  const ty = o.bare ? y : pedestal(c, x, y, sc);\n  const by = ty - 8 * sc;\n  if (kind === 'sql') {\n    _cyl(c, x, by, 44 * sc, 22 * sc, 74 * sc, { rows: 3, lw: 1.5 + sc, mis: live, lit: live ? ht(P.live, .6, 6) : ht(), dark: live ? P.overprint : P.ink, top: live ? P.live : P.bg, shadow: false });\n  } else if (kind === 'doc') {\n    for (let i = 0; i < 4; i++) {\n      const dx = (hash(i, 21) - .5) * 22 * sc, dy = -i * 13 * sc;\n      isoBox(c, x + dx, by + dy, sc, { w: 40 - i * 3, h: 9, live: live && i === 3, shadow: i === 0 });\n    }\n    isoBox(c, x + 16 * sc, by - 58 * sc + Math.sin(t * 2) * 3 * sc, sc, { w: 18, h: 4, live, shadow: false });\n  } else if (kind === 'graph') {\n    const N = [[0, -78], [-38, -48], [36, -40], [-14, -14], [24, -98]];\n    const E = [[0, 1], [0, 2], [1, 3], [2, 3], [0, 4], [2, 4]];\n    c.strokeStyle = P.ink; c.lineWidth = 3 * sc; c.lineCap = 'round';\n    c.beginPath();\n    for (const [i, j] of E) { c.moveTo(x + N[i][0] * sc, by + N[i][1] * sc); c.lineTo(x + N[j][0] * sc, by + N[j][1] * sc); }\n    c.stroke();\n    N.forEach((n, i) => ball(c, x + n[0] * sc, by + (n[1] + Math.sin(t * 2 + i) * 2) * sc, (i === 0 ? 14 : 10) * sc, live && i === 0));\n  } else if (kind === 'vector') {\n    for (let i = 0; i < 26; i++) {\n      const a = hash(i, 31) * Math.PI * 2, r = Math.sqrt(hash(i, 32));\n      const px = x + Math.cos(a) * r * 52 * sc, py = by - 55 * sc + Math.sin(a) * r * 34 * sc + Math.sin(t * 1.5 + i) * 2 * sc;\n      const rr = (3 + hash(i, 33) * 5) * sc;\n      c.beginPath(); c.arc(px, py, rr, 0, Math.PI * 2);\n      c.fillStyle = hash(i, 34) > .55 ? P.ink : P.screen; c.fill();\n    }\n    if (live) { ball(c, x + 6 * sc, by - 58 * sc, 9 * sc, true); }\n  } else if (kind === 'kv') {\n    const top = isoBox(c, x, by, sc, { w: 36, h: 46, live, shadow: false });\n    c.save(); c.translate(x, top); c.scale(1, .5); c.rotate(Math.PI / 4);\n    c.strokeStyle = live ? P.bg : P.ink; c.lineWidth = 2.5 * sc;\n    c.beginPath(); c.arc(-6 * sc, 0, 7 * sc, 0, Math.PI * 2); c.moveTo(1 * sc, 0); c.lineTo(16 * sc, 0); c.moveTo(11 * sc, 0); c.lineTo(11 * sc, 6 * sc); c.stroke();\n    c.restore();\n  } else if (kind === 'ts') {\n    [30, 54, 40, 76].forEach((h, i) => isoBox(c, x - 33 * sc + i * 22 * sc, by - 6 * sc + i * 4 * sc, sc, { w: 10, h: h + Math.sin(t * 2 + i) * 4, live: live && i === 3, shadow: false }));\n  }\n  c.restore();\n}\n\n// heading(c, text, x, y, {size = 40, align = 'left', lines = 3, body, a = 1, sc = 1, shadow = true}): a bold teal heading with a halftone print shadow and tiny body lines beneath\nfunction heading(c, text, x, y, o = {}) {\n  const sc = o.sc == null ? 1 : o.sc;\n  if (sc <= 0.01) return;\n  const size = o.size || 40, align = o.align || 'left';\n  c.save();\n  c.globalAlpha *= o.a == null ? 1 : o.a;\n  c.translate(x, y); c.scale(sc, sc);\n  c.font = FD(size, 800); c.textAlign = align; c.textBaseline = 'alphabetic';\n  if (o.shadow !== false) { c.fillStyle = ht(P.screen, .55, 6); c.fillText(text, size * .07, size * .07); }\n  c.fillStyle = P.ink;\n  c.fillText(text, 0, 0); c.fillText(text, .6, .4);\n  const n = o.body ? o.body.length : (o.lines == null ? 3 : o.lines);\n  const tw = c.measureText(text).width;\n  const x0 = align === 'center' ? -tw / 2 : align === 'right' ? -tw : 0;\n  if (o.body) {\n    c.font = FM(Math.max(13, size * .3), 500);\n    o.body.forEach((l, i) => c.fillText(l, align === 'center' ? 0 : align === 'right' ? 0 : 0, size * .55 + 18 * i));\n  } else {\n    for (let i = 0; i < n; i++) {\n      const w = tw * (.55 + hash(i, size | 0) * .4) * (i === n - 1 ? .6 : 1);\n      const bx = align === 'center' ? -w / 2 : align === 'right' ? -w : x0;\n      c.fillRect(bx, size * .32 + i * 11, w, 3);\n    }\n  }\n  c.restore();\n}\n\n// leader(c, x0, y0, x1, y1, p = 1, {end = P.live, col = P.ink}): a dotted teal leader line drawing on, ending in a small solid dot\nfunction leader(c, x0, y0, x1, y1, p = 1, o = {}) {\n  if (p <= 0) return;\n  const ex = lerp(x0, x1, p), ey = lerp(y0, y1, p);\n  c.save();\n  c.strokeStyle = o.col || P.ink; c.lineWidth = 2.5; c.lineCap = 'round';\n  c.setLineDash([0.5, 7]);\n  c.beginPath(); c.moveTo(x0, y0); c.lineTo(ex, ey); c.stroke();\n  c.setLineDash([]);\n  if (p > .95) {\n    c.fillStyle = o.end || P.live;\n    c.beginPath(); c.arc(ex + MIS[0], ey + MIS[1], 6, 0, Math.PI * 2); c.fill();\n  }\n  c.restore();\n}\n\n// pipe(c, x0, y0, x1, y1, p = 1, {lw = 12, pulse = -1, live, nodes = true}): a straight teal pipe band drawing on with square nodes; pulse 0–1 runs a pink packet along it\nfunction pipe(c, x0, y0, x1, y1, p = 1, o = {}) {\n  if (p <= 0) return;\n  const lw = o.lw || 12, ex = lerp(x0, x1, p), ey = lerp(y0, y1, p);\n  const ang = Math.atan2(y1 - y0, x1 - x0);\n  c.save();\n  c.lineCap = 'butt';\n  if (o.live) {\n    c.strokeStyle = P.overprint; c.lineWidth = lw;\n    c.beginPath(); c.moveTo(x0, y0); c.lineTo(ex, ey); c.stroke();\n    c.strokeStyle = P.live; c.lineWidth = lw * .7;\n    c.beginPath(); c.moveTo(x0 + MIS[0], y0 + MIS[1]); c.lineTo(ex + MIS[0], ey + MIS[1]); c.stroke();\n  } else {\n    c.strokeStyle = P.ink; c.lineWidth = lw;\n    c.beginPath(); c.moveTo(x0, y0); c.lineTo(ex, ey); c.stroke();\n    c.strokeStyle = ht(P.bg, .4, 5); c.lineWidth = lw * .3;\n    const nx = -Math.sin(ang) * lw * .2, ny = Math.cos(ang) * lw * .2;\n    c.beginPath(); c.moveTo(x0 - nx, y0 - ny); c.lineTo(ex - nx, ey - ny); c.stroke();\n  }\n  const node = (nx, ny) => {\n    const z = lw * 1.7;\n    c.fillStyle = P.bg; c.strokeStyle = P.ink; c.lineWidth = 2.5;\n    c.fillRect(nx - z / 2, ny - z / 2, z, z); c.strokeRect(nx - z / 2, ny - z / 2, z, z);\n  };\n  if (o.nodes !== false) { node(x0, y0); if (p >= 1) node(x1, y1); }\n  if (o.pulse != null && o.pulse >= 0 && o.pulse <= 1) {\n    const px = lerp(x0, x1, o.pulse), py = lerp(y0, y1, o.pulse), z = lw * 1.5;\n    c.fillStyle = P.overprint; c.fillRect(px - z / 2, py - z / 2, z, z);\n    c.fillStyle = P.live; c.fillRect(px - z / 2 + MIS[0] + 1, py - z / 2 + MIS[1] - 1, z, z);\n  }\n  c.restore();\n}\n\n// flagTag(c, text, x, y, sc = 1, {pole = 46}): a pink flag-tag with pale numerals on a teal pole planted at x, y\nfunction flagTag(c, text, x, y, sc = 1, o = {}) {\n  if (sc <= 0.01) return;\n  const pole = o.pole == null ? 46 : o.pole;\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  c.strokeStyle = P.ink; c.lineWidth = 3;\n  c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -pole - 34); c.stroke();\n  c.fillStyle = P.ink; c.fillRect(-4, -4, 8, 8);\n  c.font = FM(22, 500);\n  const tw = c.measureText(String(text)).width + 26;\n  poly(c, [[0, -pole - 34], [tw, -pole - 34], [tw - 8, -pole - 17], [tw, -pole], [0, -pole]]);\n  c.fillStyle = P.overprint; c.save(); c.translate(4, 4); c.fill(); c.restore();\n  c.save(); c.translate(MIS[0], MIS[1]); c.fillStyle = P.live; c.fill(); c.restore();\n  c.fillStyle = P.bg; c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText(String(text), 10 + MIS[0], -pole - 17 + MIS[1]);\n  c.restore();\n}\n\n// page(c, x, y, w, h, keys = [], {hl = -1, live, sc = 1, a = 1, fs = 18}): a front-on B-tree page centred on x, y with keys in tiny teal numerals; hl puts one key on pink, live rings the page in pink\nfunction page(c, x, y, w, h, keys = [], o = {}) {\n  const sc = o.sc == null ? 1 : o.sc;\n  if (sc <= 0.01) return;\n  c.save();\n  c.globalAlpha *= o.a == null ? 1 : o.a;\n  c.translate(x, y); c.scale(sc, sc);\n  c.fillStyle = ht(P.screen, .5);\n  c.fillRect(-w / 2 + 12, -h / 2 + 10, w, h);\n  c.fillStyle = P.bg; c.fillRect(-w / 2, -h / 2, w, h);\n  c.fillStyle = ht(P.screen, .4, 6); c.fillRect(-w / 2, -h / 2, w, h * .2);\n  const n = Math.max(1, keys.length), cw = w / n;\n  c.strokeStyle = P.ink; c.lineWidth = 1.5;\n  c.beginPath();\n  for (let i = 1; i < n; i++) { c.moveTo(-w / 2 + i * cw, -h / 2 + h * .2); c.lineTo(-w / 2 + i * cw, h / 2); }\n  c.moveTo(-w / 2, -h / 2 + h * .2); c.lineTo(w / 2, -h / 2 + h * .2);\n  c.stroke();\n  c.font = FM(o.fs || 18, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n  keys.forEach((k, i) => {\n    const kx = -w / 2 + cw * (i + .5), ky = h * .1;\n    if (i === o.hl) {\n      c.fillStyle = P.live; c.fillRect(kx - cw * .4 + MIS[0], ky - h * .3 + MIS[1], cw * .8, h * .6);\n      c.fillStyle = P.bg;\n    } else c.fillStyle = P.ink;\n    c.fillText(String(k), kx, ky);\n  });\n  if (o.live) {\n    c.strokeStyle = P.live; c.lineWidth = 5;\n    c.strokeRect(-w / 2 - 5 + MIS[0], -h / 2 - 5 + MIS[1], w + 10, h + 10);\n  }\n  c.strokeStyle = P.ink; c.lineWidth = 2.5;\n  c.strokeRect(-w / 2, -h / 2, w, h);\n  c.restore();\n}\n\n// docChip(c, x, y, label, sc = 1, {w = 150, h = 46, live, a = 1, fs = 18}): a flat document or word chip centred on x, y with a hard halftone shadow\nfunction docChip(c, x, y, label, sc = 1, o = {}) {\n  if (sc <= 0.01) return;\n  const w = o.w || 150, h = o.h || 46, live = !!o.live;\n  c.save();\n  c.globalAlpha *= o.a == null ? 1 : o.a;\n  c.translate(x, y); c.scale(sc, sc);\n  c.fillStyle = ht(P.screen, .5);\n  c.fillRect(-w / 2 + 8, -h / 2 + 7, w, h);\n  if (live) {\n    c.fillStyle = P.overprint; c.fillRect(-w / 2, -h / 2, w, h);\n    c.fillStyle = P.live; c.fillRect(-w / 2 + MIS[0], -h / 2 + MIS[1], w, h);\n  } else {\n    c.fillStyle = P.bg; c.fillRect(-w / 2, -h / 2, w, h);\n    c.fillStyle = ht(P.screen, .55, 6); c.fillRect(-w / 2, -h / 2, h * .32, h);\n  }\n  c.strokeStyle = P.ink; c.lineWidth = 2.5;\n  c.strokeRect(-w / 2, -h / 2, w, h);\n  c.font = FM(o.fs || 18, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.fillStyle = live ? P.bg : P.ink;\n  c.fillText(String(label), h * .16 + (live ? MIS[0] : 0), 1 + (live ? MIS[1] : 0));\n  c.restore();\n}\n\n// queryToken(c, x, y, sc = 1, {lift = 0, label}): the pink query: a small iso cube hovering lift px above ground point x, y, its halftone shadow on the ground, an optional mono label beside it\nfunction queryToken(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0.01) return;\n  const lift = o.lift || 0;\n  const k = clamp(1 - lift / 300, .35, 1);\n  c.save();\n  c.fillStyle = ht(P.screen, .55);\n  c.beginPath(); c.ellipse(x + lift * .35, y + 4, 30 * sc * k, 15 * sc * k, 0, 0, Math.PI * 2); c.fill();\n  isoBox(c, x, y - lift, sc, { w: 26, h: 28, live: true, shadow: false });\n  if (o.label) {\n    c.font = FM(20 * sc, 500); c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillStyle = P.ink;\n    c.fillText(o.label, x + 36 * sc, y - lift - 30 * sc);\n  }\n  c.restore();\n}",
+        "scenes": {
+          "the-b-tree-path": "function livePath(c, x0, y0, x1, y1, p) {\n  if (p <= 0) return;\n  const ex = lerp(x0, x1, p), ey = lerp(y0, y1, p);\n  c.save();\n  c.lineCap = 'round';\n  c.strokeStyle = P.overprint; c.lineWidth = 12;\n  c.beginPath(); c.moveTo(x0, y0); c.lineTo(ex, ey); c.stroke();\n  c.strokeStyle = P.live; c.lineWidth = 9;\n  c.beginPath(); c.moveTo(x0 + MIS[0], y0 + MIS[1]); c.lineTo(ex + MIS[0], ey + MIS[1]); c.stroke();\n  c.fillStyle = P.live;\n  c.beginPath(); c.arc(ex + MIS[0], ey + MIS[1], 9, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n\nfunction edge(c, x0, y0, x1, y1, p) {\n  if (p <= 0) return;\n  c.save();\n  c.strokeStyle = P.ink; c.lineWidth = 4; c.lineCap = 'butt';\n  c.beginPath(); c.moveTo(x0, y0); c.lineTo(lerp(x0, x1, p), lerp(y0, y1, p)); c.stroke();\n  c.fillStyle = P.bg; c.strokeStyle = P.ink; c.lineWidth = 2;\n  c.fillRect(x0 - 6, y0 - 6, 12, 12); c.strokeRect(x0 - 6, y0 - 6, 12, 12);\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const bob = Math.sin(s * 1.6) * 2;\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [3, 800, 450, 1], [5.2, 800, 480, 1.06], [6, 800, 482, 1.065]]);\n\n  const R = [800, 250], RW = 300, RH = 70;\n  const M = [[330, 440, [10, 20]], [800, 440, [40, 50]], [1270, 440, [70, 80]]];\n  const LW = 210, LH = 60, LY = 640;\n  const L = [[260, [3, 7, 9]], [560, [31, 35, 38]], [800, [40, 42, 46]], [1040, [50, 55, 58]], [1340, [72, 77, 79]]];\n  const Lpar = [0, 1, 1, 1, 2];\n\n  // edges root -> mid\n  M.forEach((m, i) => {\n    const px = R[0] + (i - 1) * 110, t = 0.35 + i * 0.08;\n    edge(c, px, R[1] + RH / 2, m[0], m[1] - RH / 2, eout(seg(s, t, t + 0.45)));\n  });\n  // edges mid -> leaves\n  L.forEach((l, j) => {\n    const m = M[Lpar[j]], k = Lpar[j] === 1 ? j - 2 : 0;\n    const px = m[0] + k * 75, t = 0.85 + j * 0.07;\n    edge(c, px, m[1] + RH / 2, l[0], LY - LH / 2, eout(seg(s, t, t + 0.4)));\n  });\n\n  // active path\n  const p1 = eio(seg(s, 3, 3.8)), p2 = eio(seg(s, 4, 4.7));\n  livePath(c, R[0], R[1] + RH / 2, M[1][0], M[1][1] - RH / 2, p1);\n  livePath(c, M[1][0], M[1][1] + RH / 2, L[2][0], LY - LH / 2, p2);\n\n  // pages\n  page(c, R[0], R[1] + bob * .5, RW, RH, [30, 60], { sc: pop(s, 0.05, .4), fs: 22, live: s > 3 && s < 3.8 });\n  M.forEach((m, i) => page(c, m[0], m[1] + Math.sin(s * 1.6 + i) * 2, 220, RH, m[2], {\n    sc: pop(s, 0.5 + i * 0.1, .4), fs: 22, live: i === 1 && s >= 3.8 && s < 4.7\n  }));\n  const found = s >= 4.7;\n  L.forEach((l, j) => page(c, l[0], LY + Math.sin(s * 1.6 + j + 2) * 2, LW, LH, l[1], {\n    sc: pop(s, 1.0 + j * 0.08, .4), fs: 20, hl: j === 2 && found && s < 5 ? 1 : -1\n  }));\n  burst(c, L[2][0], LY, s, 4.7, { col: P.ink, n: 12, r: 90 });\n\n  // the record lifts out of the leaf\n  if (s >= 5) {\n    const q = eout(seg(s, 5, 5.6));\n    const y = lerp(LY, 785, q) + (q >= 1 ? Math.sin(s * 3) * 2 : 0);\n    docChip(c, L[2][0], y, '42 · ADA LOVELACE · 1815', lerp(.6, 1, bout(seg(s, 5, 5.5))), { w: 460, h: 58, live: true, fs: 22 });\n  }\n\n  // the key tag above the root\n  const tagSc = pop(s, 1.5, .4);\n  flagTag(c, '42', R[0] + 170, R[1] - 30 + bob, tagSc, { pole: 40 });\n\n  c.restore();\n\n  // heading\n  const hs = pop(s, 1.5, .4);\n  heading(c, 'FIND 42', 120, 150, { size: 72, sc: hs, lines: 3 });\n  leader(c, 420, 125, 950, 160, eout(seg(s, 1.8, 2.4)), { end: P.ink });\n}",
+          "every-database": "const KINDS = ['sql', 'doc', 'graph', 'vector', 'kv', 'ts'];\nconst NAMES = ['RELATIONAL', 'DOCUMENT', 'GRAPH', 'VECTOR', 'KEY-VALUE', 'TIME-SERIES'];\n\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [3.5, 800, 450, 1], [4.5, 900, 462, 1.06]]);\n\n  // headline prints: drops onto the page with a slight overshoot\n  const hp = eout(seg(s, 0, .45));\n  const hsc = lerp(1.12, 1, hp) + (s > .45 ? Math.sin(s * 1.6) * .004 : 0);\n  heading(c, 'EVERY DATABASE', 800, 330 + (1 - hp) * -18, { size: 138, align: 'center', lines: 3, sc: hsc, a: clamp(hp * 1.6) });\n\n  // a pink print mark after the headline until the last icon takes the pink\n  c.font = FD(138, 800);\n  const tw = c.measureText('EVERY DATABASE').width * hsc;\n  const pm = pop(s, .35, .3) * fade(s, 3.4, .2);\n  if (pm > .01) {\n    const z = 22 * pm, px = 800 + tw / 2 + 26, py = 318;\n    c.fillStyle = P.live;\n    c.fillRect(px - z / 2 + MIS[0], py - z / 2 + MIS[1], z, z);\n  }\n\n  // six icons print in on their pedestals, left to right\n  const gy = 700;\n  for (let i = 0; i < 6; i++) {\n    const t0 = 1.5 + i * .28;\n    let sc = pop(s, t0, .4) * .82;\n    const last = i === 5, live = last && s >= 3.5;\n    if (last) sc *= 1 + (s >= 3.5 ? .18 * (1 - bout(seg(s, 3.5, 3.9))) * Math.sin(seg(s, 3.5, 3.9) * Math.PI) : 0);\n    const x = 800 + (i - 2.5) * 220;\n    const bob = s > t0 + .4 ? Math.sin(s * 2 + i) * 2 : 0;\n    const sq = land(s, t0 + .3, .15);\n    c.save();\n    c.translate(x, gy); c.scale(1 + sq * .5, 1 - sq * .5); c.translate(-x, -gy);\n    dbIcon(c, x, gy + bob, KINDS[i], sc, { live, t: s });\n    c.restore();\n    // small mono label beneath\n    const la = clamp(seg(s, t0 + .2, t0 + .45));\n    if (la > 0) {\n      c.save();\n      c.globalAlpha = la;\n      c.font = FM(17, 500); c.textAlign = 'center'; c.textBaseline = 'top';\n      c.fillStyle = P.ink;\n      c.fillText(NAMES[i], x, gy + 62);\n      c.fillRect(x - 22, gy + 88, 44, 3);\n      c.restore();\n    }\n  }\n  burst(c, 800 + 2.5 * 220, 600, s, 3.5, { col: P.ink, n: 12, r: 110 });\n  c.restore();\n}",
+          "four-kinds-of-database": "// Scene 01: Four Kinds of Database\nconst S01 = {\n  sc: 1.3,\n  st: [[260, 640, 'sql', 'SQL', 'TABLES · ROWS'], [620, 580, 'doc', 'NOSQL', 'DOCUMENTS'], [980, 640, 'graph', 'GRAPH', 'NODES · EDGES'], [1340, 580, 'vector', 'VECTOR', 'EMBEDDINGS']],\n  N: [[0, -78], [-38, -48], [36, -40], [-14, -14], [24, -98]]\n};\n\nfunction s01by(y, sc) { return y - 24 * sc - 8 * sc; }\n\nfunction s01vecPts(x, y, sc, t) {\n  const by = s01by(y, sc), out = [];\n  for (let i = 0; i < 26; i++) {\n    const a = hash(i, 31) * Math.PI * 2, r = Math.sqrt(hash(i, 32));\n    out.push([x + Math.cos(a) * r * 52 * sc, by - 55 * sc + Math.sin(a) * r * 34 * sc + Math.sin(t * 1.5 + i) * 2 * sc, (3 + hash(i, 33) * 5) * sc]);\n  }\n  return out;\n}\n\nfunction draw(c, s, d) {\n  const SC = S01.sc, st = S01.st;\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [2, 800, 460, 1.02], [5.5, 820, 460, 1.03], [7, 900, 450, 1.06], [8, 905, 450, 1.065]]);\n\n  // pipes between pedestals\n  for (let i = 0; i < 3; i++) {\n    const a = st[i], b = st[i + 1];\n    pipe(c, a[0] + 100, a[1] - 4, b[0] - 100, b[1] - 4, eout(seg(s, 1.0 + i * .25, 1.6 + i * .25)), { lw: 11 });\n  }\n\n  // pedestals, objects, headings\n  st.forEach(([x, y, kind, name, body], i) => {\n    const t0 = .1 + i * .35, sc = SC * pop(s, t0, .45);\n    dbIcon(c, x, y, kind, sc, { t: s });\n    const hs = pop(s, t0 + .2, .4), hy = y - 300;\n    heading(c, name, x, hy, { size: 44, align: 'center', body: [body], sc: hs });\n    leader(c, x, hy + 34, x, y - 205, eout(seg(s, t0 + .4, t0 + .8)), { end: P.ink });\n  });\n\n  // live overlays: exactly one pink thing at a time\n  const [sx, sy] = st[0], [gx, gy] = st[2], [vx, vy] = st[3];\n  // SQL row\n  if (s >= 2 && s < 3.6) {\n    const by = s01by(sy, SC), rx = 44 * SC, ry = 22 * SC, h = 74 * SC;\n    const y1 = by - h + h * 2 / 4, y2 = by - h + h * 3 / 4;\n    const k = eout(seg(s, 2, 2.25)) * (1 - seg(s, 3.4, 3.6));\n    const band = () => {\n      c.beginPath();\n      c.moveTo(x0(), y1); c.ellipse(sx, y1, rx, ry, 0, Math.PI, 0, true);\n      c.lineTo(sx + rx, y2); c.ellipse(sx, y2, rx, ry, 0, 0, Math.PI, false);\n      c.closePath();\n    };\n    function x0() { return sx - rx; }\n    c.save();\n    c.globalAlpha *= k;\n    c.translate(MIS[0], MIS[1]);\n    band(); c.fillStyle = P.live; c.fill();\n    c.save(); band(); c.clip();\n    c.fillStyle = P.overprint; c.fillRect(sx + rx * .3, y1 - ry, rx, y2 - y1 + ry * 2 + 2);\n    c.restore();\n    c.restore();\n    c.strokeStyle = P.ink; c.lineWidth = 2.5;\n    band(); c.stroke();\n  }\n  // graph path\n  if (s >= 4 && s < 5.6) {\n    const by = s01by(gy, SC), N = S01.N;\n    const np = i => [gx + N[i][0] * SC, by + (N[i][1] + Math.sin(s * 2 + i) * 2) * SC];\n    const path = [3, 1, 0, 4], p = eio(seg(s, 4, 4.6)) * 3, k = 1 - seg(s, 5.4, 5.6);\n    c.save();\n    c.globalAlpha *= k;\n    c.lineCap = 'round';\n    for (let pass = 0; pass < 2; pass++) {\n      c.strokeStyle = pass ? P.live : P.overprint; c.lineWidth = pass ? 6 : 9;\n      const o = pass ? MIS : [0, 0];\n      c.beginPath();\n      for (let j = 0; j < 3; j++) {\n        const q = clamp(p - j); if (q <= 0) break;\n        const A = np(path[j]), B = np(path[j + 1]);\n        c.moveTo(A[0] + o[0], A[1] + o[1]); c.lineTo(lerp(A[0], B[0], q) + o[0], lerp(A[1], B[1], q) + o[1]);\n      }\n      c.stroke();\n    }\n    c.restore();\n  }\n\n  // stations for the token: [ground x, ground y, rest lift]\n  const sBy = s01by(sy, SC), gBy = s01by(gy, SC), vBy = s01by(vy, SC);\n  const A = [sx, sBy - 74 * SC, 6], B = [gx, gBy - 92 * SC, 26], C = [vx, vBy - 55 * SC, 72];\n\n  // vector nearest three\n  if (s >= 6) {\n    const pts = s01vecPts(vx, vy, SC, s).map(q => [q[0], q[1], q[2], Math.hypot(q[0] - C[0], q[1] - C[1])]).sort((a, b) => a[3] - b[3]).slice(0, 3);\n    pts.forEach((q, j) => {\n      const k = pop(s, 6.3 + j * .12, .35);\n      if (k <= 0) return;\n      c.save();\n      c.fillStyle = P.overprint; c.beginPath(); c.arc(q[0], q[1], (q[2] + 3) * k, 0, Math.PI * 2); c.fill();\n      c.fillStyle = P.live; c.beginPath(); c.arc(q[0] + MIS[0], q[1] + MIS[1], (q[2] + 3) * k, 0, Math.PI * 2); c.fill();\n      c.restore();\n    });\n    pts.forEach((q, j) => leader(c, C[0], C[1] - C[2] + 6, q[0], q[1], eout(seg(s, 6.5 + j * .12, 7 + j * .12))));\n  }\n\n  // the query token\n  if (s >= 1.4) {\n    const bob = Math.sin(s * 4) * 3;\n    let gxp, gyp, lift;\n    if (s < 2) { gxp = A[0]; gyp = A[1]; lift = A[2] + 340 * (1 - ein(seg(s, 1.4, 2))); }\n    else if (s < 3.5) { gxp = A[0]; gyp = A[1]; lift = A[2] + bob * seg(s, 2.3, 2.6); }\n    else if (s < 4) { const p = eio(seg(s, 3.5, 4)), q = qpt(A[0], A[1], B[0], B[1], 170, p); gxp = q[0]; gyp = q[1]; lift = lerp(A[2], B[2], p); }\n    else if (s < 5.5) { gxp = B[0]; gyp = B[1]; lift = B[2] + bob * seg(s, 4.3, 4.6); }\n    else if (s < 6) { const p = eio(seg(s, 5.5, 6)), q = qpt(B[0], B[1], C[0], C[1], 190, p); gxp = q[0]; gyp = q[1]; lift = lerp(B[2], C[2], p); }\n    else { gxp = C[0]; gyp = C[1]; lift = C[2] + bob * seg(s, 6.3, 6.6); }\n    const sq = land(s, 2) + land(s, 4) + land(s, 6);\n    c.save();\n    c.translate(gxp, gyp); c.scale(1 + sq * .6, 1 - sq * .6); c.translate(-gxp, -gyp);\n    queryToken(c, gxp, gyp, 1.5, { lift });\n    c.restore();\n    [[2, A], [4, B], [6, C]].forEach(([t, P0]) => burst(c, P0[0], P0[1] - P0[2] - 20, s, t, { col: P.ink, n: 10, r: 70 }));\n  }\n  c.restore();\n\n  // type\n  kin(c, 'FOUR DATABASES', 800, 130, s, .5, { size: 76, out: 5.6 });\n  kin(c, 'NEAREST MATCH', 800, 130, s, 6, { size: 76 });\n}",
+          "primary-and-two-replicas": "function planPed(c, x, y, r, s, sc = 1, sq = 0) {\n  if (sc <= 0.01) return;\n  c.save();\n  c.translate(x, y); c.scale(sc * (1 + sq), sc * (1 - sq));\n  c.fillStyle = ht(P.screen, .5);\n  c.beginPath(); c.arc(14, 11, r, 0, Math.PI * 2); c.fill();\n  c.fillStyle = P.ink;\n  c.beginPath(); c.arc(4, 5, r, 0, Math.PI * 2); c.fill();\n  c.fillStyle = P.bg;\n  c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill();\n  c.strokeStyle = P.ink; c.lineWidth = 3;\n  c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke();\n  c.fillStyle = ht(P.screen, .35, 7);\n  c.beginPath(); c.arc(0, 0, r * .9, 0, Math.PI * 2); c.arc(0, 0, r * .8, 0, Math.PI * 2, true); c.fill();\n  c.lineWidth = 2; c.setLineDash([6, 9]); c.lineDashOffset = -s * 12;\n  c.beginPath(); c.arc(0, 0, r * .8, 0, Math.PI * 2); c.stroke();\n  c.restore();\n}\n\nfunction planTable(c, x, y, w, h, o = {}) {\n  const sc = o.sc == null ? 1 : o.sc, sq = o.sq || 0, cols = o.cols || 2, rows = o.rows || 4, live = !!o.live;\n  if (sc <= 0.01) return;\n  c.save();\n  c.translate(x, y); c.scale(sc * (1 + sq), sc * (1 - sq));\n  c.fillStyle = ht(P.screen, .5);\n  c.fillRect(-w / 2 + 8, -h / 2 + 7, w, h);\n  if (live) {\n    c.fillStyle = P.overprint; c.fillRect(-w / 2, -h / 2, w, h);\n    c.fillStyle = P.live; c.fillRect(-w / 2 + MIS[0], -h / 2 + MIS[1], w, h);\n  } else {\n    c.fillStyle = P.bg; c.fillRect(-w / 2, -h / 2, w, h);\n  }\n  const hh = h * .22;\n  c.fillStyle = live ? P.overprint : ht(P.screen, .55, 6);\n  c.fillRect(-w / 2, -h / 2, w, hh);\n  if (o.newRow > 0) {\n    const rh = (h - hh) / rows;\n    c.save(); c.globalAlpha *= clamp(o.newRow);\n    c.fillStyle = ht(P.ink, .55, 5);\n    c.fillRect(-w / 2, h / 2 - rh, w * clamp(o.newRow), rh);\n    c.restore();\n  }\n  c.strokeStyle = P.ink; c.lineWidth = 2;\n  c.beginPath();\n  for (let i = 1; i < cols; i++) { c.moveTo(-w / 2 + i * w / cols, -h / 2); c.lineTo(-w / 2 + i * w / cols, h / 2); }\n  for (let j = 0; j < rows; j++) { const yy = -h / 2 + hh + j * (h - hh) / rows; c.moveTo(-w / 2, yy); c.lineTo(w / 2, yy); }\n  c.stroke();\n  c.lineWidth = 2.5; c.strokeRect(-w / 2, -h / 2, w, h);\n  c.restore();\n}\n\nfunction edgePts(ax, ay, ar, bx, by, br) {\n  const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;\n  return [ax + ux * (ar + 14), ay + uy * (ar + 14), bx - ux * (br + 14), by - uy * (br + 14)];\n}\n\nfunction draw(c, s, d) {\n  const PX = 800, PY = 430, PR = 140;\n  const REP = [[380, 690], [1220, 690]], RR = 110;\n  const SX = 1290, SY = 290, SR = 105;\n\n  c.save();\n  camera(c, s, [[0, 800, 460, 1], [1.4, 800, 460, 1], [2, 800, 440, 1.06], [2.8, 800, 440, 1.06], [3.4, 800, 470, 1], [4.8, 800, 470, 1], [5.6, 880, 430, 1.02], [7, 880, 430, 1.04]]);\n\n  // pipes to replicas, with the write's pulses\n  REP.forEach((r, i) => {\n    const e = edgePts(PX, PY, PR, r[0], r[1], RR);\n    const pp = seg(s, 3, 4.4);\n    pipe(c, e[0], e[1], e[2], e[3], eout(seg(s, .3 + i * .1, 1.1 + i * .1)), { lw: 14, pulse: s >= 3 && s < 4.4 ? eio(pp) : -1 });\n  });\n  // pipe to the new shard\n  if (s >= 5.2) {\n    const e = edgePts(PX, PY, PR, SX, SY, SR);\n    pipe(c, e[0], e[1], e[2], e[3], eout(seg(s, 5.2, 5.8)), { lw: 14 });\n  }\n\n  // pedestals\n  planPed(c, PX, PY, PR, s, pop(s, 0, .45));\n  REP.forEach((r, i) => planPed(c, r[0], r[1], RR, s, pop(s, .12 + i * .1, .45)));\n  planPed(c, SX, SY, SR, s, pop(s, 5, .4), land(s, 6.2, .08));\n\n  // replica tables, each gaining the copied row\n  REP.forEach((r, i) => {\n    const bob = Math.sin(s * 1.6 + i * 2) * 2;\n    planTable(c, r[0], r[1] + bob, 130, 92, { cols: 2, rows: 4, sc: pop(s, .6 + i * .08), newRow: eout(seg(s, 4.4, 4.8)), sq: land(s, 4.4, .06) });\n    burst(c, r[0], r[1], s, 4.4, { col: P.ink, n: 10, r: 90 });\n  });\n\n  // primary's table: two halves; at 5 the right half splits off\n  const gap = eout(seg(s, 5, 5.35)) * 18;\n  const sl = eio(seg(s, 5.35, 6.2));\n  const lx = PX - 55 + eio(seg(s, 5.4, 6.2)) * 55;\n  const tsc = pop(s, .5);\n  planTable(c, lx, PY, 110, 132, { cols: 2, rows: 4, sc: tsc, sq: land(s, 1.85, .05) });\n  const rx0 = PX + 55 + gap, rx = lerp(rx0, SX, sl), ry = lerp(PY, SY, sl);\n  if (sl > 0 && sl < 1) streaks(c, rx - 60, ry + 20, 1, Math.sin(sl * Math.PI) * .8, { len: 150, col: P.ink });\n  planTable(c, rx, ry, 110, 132, { cols: 2, rows: 4, sc: tsc * lerp(1, .88, sl), live: s >= 5, sq: land(s, 6.2, .1) || land(s, 1.85, .05) });\n  burst(c, SX, SY, s, 6.2, { col: P.ink, n: 12, r: 120 });\n\n  // the write lands on the primary\n  if (s >= 1.5 && s < 3.05) {\n    const p = ein(seg(s, 1.5, 1.85));\n    const out = 1 - eio(seg(s, 2.7, 3.0));\n    const z = 54 * lerp(2.4, 1, p) * out, off = (1 - p) * 46;\n    const sq = land(s, 1.85, .2);\n    const zx = z * (1 + sq), zy = z * (1 - sq);\n    const tx = PX, ty = PY + Math.sin(s * 5) * (p >= 1 ? 2 : 0);\n    if (z > 1) {\n      c.fillStyle = ht(P.screen, .55);\n      c.fillRect(tx - zx / 2 + 8 + off, ty - zy / 2 + 7 + off, zx, zy);\n      c.fillStyle = P.overprint; c.fillRect(tx - zx / 2, ty - zy / 2, zx, zy);\n      c.fillStyle = P.live; c.fillRect(tx - zx / 2 + MIS[0], ty - zy / 2 + MIS[1], zx, zy);\n      c.strokeStyle = P.bg; c.lineWidth = 3;\n      c.beginPath(); c.moveTo(tx - zx * .25, ty); c.lineTo(tx + zx * .25, ty); c.moveTo(tx, ty - zy * .25); c.lineTo(tx, ty + zy * .25); c.stroke();\n    }\n    burst(c, PX, PY, s, 1.85, { col: P.ink, n: 10, r: 110 });\n  }\n\n  // tiny mono labels\n  c.font = FM(17, 500); c.fillStyle = P.ink; c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.save(); c.globalAlpha *= seg(s, .5, .9);\n  c.fillText('PRIMARY', PX, PY + PR + 30);\n  c.fillText('REPLICA A', REP[0][0], REP[0][1] + RR + 28);\n  c.fillText('REPLICA B', REP[1][0], REP[1][1] + RR + 28);\n  c.restore();\n  if (s >= 5.2) { c.save(); c.globalAlpha *= seg(s, 5.4, 5.8); c.fillText('SHARD 2', SX, SY + SR + 28); c.restore(); }\n\n  // type\n  const wa = fade(s, 4.8, .3);\n  heading(c, 'WRITE', 430, 200, { size: 66, align: 'center', sc: pop(s, 1.5), a: wa });\n  if (wa > 0) leader(c, 470, 250, PX - 50, PY - 50, eout(seg(s, 1.7, 2.1)) * (s < 4.8 ? 1 : 1), { end: P.ink });\n  heading(c, 'SHARD', 1290, 118, { size: 66, align: 'center', sc: pop(s, 5) });\n  c.restore();\n}",
+          "the-inverted-index": "function draw(c, s, d) {\n  const WORDS = ['index', 'cache', 'query', 'tree', 'disk'];\n  const LINKS = [[1, 3], [2, 4, 5], [1, 6], [3, 6], [2, 4]];\n  const RANK = { 4: 0, 2: 1, 5: 2 };\n  const NEWSLOT = { 4: 0, 2: 1, 5: 2, 1: 3, 3: 4, 6: 5 };\n  const wx = 430, dx = 1140, wW = 210, dW = 300;\n  const live = s >= 3, ranked = s >= 4.5;\n\n  const wordY = i => 280 + i * 100 + Math.sin(s * 1.6 + i) * 2;\n  const docPos = id => {\n    const r0 = 250 + (id - 1) * 88, r1 = 250 + NEWSLOT[id] * 88;\n    const st = RANK[id] != null ? RANK[id] * .12 : .2 + (id % 3) * .05;\n    const p = eio(seg(s, 4.5 + st, 5.3 + st));\n    const out = RANK[id] != null ? Math.sin(p * Math.PI) * 70 : 0;\n    return [dx + out, lerp(r0, r1, p) + Math.sin(s * 1.4 + id * 2) * 2];\n  };\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [4.4, 800, 450, 1], [6, 820, 430, 1.05]]);\n\n  // column headings\n  heading(c, 'WORDS', wx, 205, { size: 30, align: 'center', lines: 1, sc: pop(s, .1) });\n  heading(c, 'DOCUMENTS', dx, 190, { size: 30, align: 'center', lines: 1, sc: pop(s, .25) });\n\n  // links: dotted leaders fanning from words to docs\n  LINKS.forEach((docs, i) => {\n    const isCache = i === 1;\n    docs.forEach((id, j) => {\n      const p = eout(seg(s, 1.5 + i * .12 + j * .06, 2.1 + i * .12 + j * .06));\n      const [x1, y1] = docPos(id);\n      const a = live && !isCache ? .35 : 1;\n      c.save();\n      c.globalAlpha *= a;\n      leader(c, wx + wW / 2, wordY(i), x1 - dW / 2 - 8, y1, p,\n        { col: live && isCache ? P.live : P.ink, end: live && isCache ? P.live : P.ink });\n      c.restore();\n    });\n  });\n\n  // documents\n  for (let id = 1; id <= 6; id++) {\n    const [x, y] = docPos(id);\n    const isHit = RANK[id] != null;\n    const t0 = .2 + (id - 1) * .08;\n    const sc = pop(s, t0) * (isHit ? 1 + .08 * pop(s, 4.5 + RANK[id] * .12, .3) - .08 * seg(s, 4.5, 4.9) : 1);\n    const dim = live && !isHit ? lerp(1, .55, seg(s, 4.5, 5)) : 1;\n    docChip(c, x, y + (1 - eout(seg(s, t0, t0 + .4))) * -30, 'DOC ' + id, sc,\n      { w: dW, h: 60, fs: 24, live: ranked && isHit, a: dim });\n    if (isHit) flagTag(c, String(RANK[id] + 1), x + dW / 2 + 22, y + 28, .8 * pop(s, 5.35 + RANK[id] * .1), { pole: 14 });\n  }\n\n  // word list\n  WORDS.forEach((w, i) => {\n    const t0 = .05 + i * .08;\n    const isCache = i === 1;\n    let sc = pop(s, t0);\n    if (isCache && live) sc *= 1 + .12 * Math.max(0, 1 - seg(s, 3, 3.5)) * Math.sin(seg(s, 3, 3.5) * Math.PI);\n    docChip(c, wx, wordY(i) + (1 - eout(seg(s, t0, t0 + .4))) * -30, w.toUpperCase(), sc,\n      { w: wW, h: 60, fs: 26, live: isCache && live, a: live && !isCache ? .7 : 1 });\n  });\n  burst(c, wx, wordY(1), s, 3, { col: P.live, n: 12, r: 150 });\n\n  c.restore();\n\n  // the query\n  heading(c, 'SEARCH: CACHE', 800, 120, { size: 64, align: 'center', lines: 2, sc: pop(s, 3, .4) });\n}"
+        },
+        "at": 1791048203346,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.3607849999999997
+      }
+    }
+  ]
+}
