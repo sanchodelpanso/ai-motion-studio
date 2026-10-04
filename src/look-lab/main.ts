@@ -1,6 +1,7 @@
-// The look lab: each case's Canvas reference beside the WebGL renderer, at the same time and size, with a wipe, an
-// amplified difference and exact statistics. The same page is driven headless by experiments/webgl-looks/lab.ts,
-// through window.lab, so what the report measures is what this page shows.
+// The look lab, a tab of the studio beside Storyboard and Looks: each case's Canvas reference beside the WebGL
+// renderer, at the same time and size, with a wipe, an amplified difference and exact statistics. The same page is
+// driven headless by experiments/webgl-looks/lab.ts through window.lab, so what the report measures is what this
+// page shows.
 import '@fontsource-variable/archivo';
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/source-serif-4';
@@ -10,12 +11,14 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '@fontsource/roboto-condensed/700.css';
+import '../app.css';
+import '../storyboard/storyboard.css';
 import './lab.css';
 import { animaticSource, type AnimaticScene } from '../storyboard/animatic.ts';
 import { LookRenderer } from '../look-renderer/LookRenderer.ts';
 import type { Look, Scene } from '../look-renderer/schema.ts';
 import { validateLook, validateScene } from '../look-renderer/validate.ts';
-import { compare, diffImage, heatImage, meetsTargets, objectMask, worstInterior, type Frame, type Rect, type Stats } from './compare.ts';
+import { compare, comparisonStatus, diffImage, heatImage, objectMask, worstInterior, type Frame, type Rect, type Stats } from './compare.ts';
 
 const W = 1600, H = 900;
 const FONTS = ['700 40px "Archivo Variable"', '800 40px "Archivo Variable"', '600 28px "Archivo Variable"', '500 20px "JetBrains Mono"', '400 20px "JetBrains Mono"',
@@ -138,7 +141,7 @@ async function run(id: string, r: RenderRequest & { images?: boolean }): Promise
   const object = c.canvas.plain ? compare(reference, candidate, undefined, objectMask(reference, c.canvas.plain)) : undefined;
   const regions = Object.fromEntries(Object.entries(c.regions ?? {}).map(([name, rect]) => [name, compare(reference, candidate, rect)]));
   return {
-    case: id, time: r.time, status: whole.differing === 0 ? 'exact' : meetsTargets(whole) ? 'within-targets' : 'outside-targets', whole, object, regions,
+    case: id, time: r.time, status: comparisonStatus(whole, regions, object), whole, object, regions,
     images: r.images ? { reference: toPng(reference), candidate: toPng(candidate), diff: toPng(diffImage(reference, candidate)), heat: toPng(heatImage(reference, candidate)) } : undefined,
   };
 }
@@ -207,41 +210,129 @@ window.lab = {
 
 if (!new URLSearchParams(location.search).has('headless')) void fontsReady.then(mountUi);
 
+const esc = (t: string) => t.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+type Status = Result['status'] | 'error' | 'running';
+const STATUS_LABEL: Record<Status, [string, string]> = {
+  exact: ['exact', 'exact'], 'within-targets': ['within targets', 'within'], 'outside-targets': ['outside targets', 'outside'],
+  error: ['error', 'error'], running: ['checking…', 'running'],
+};
+const RANK: Record<Result['status'], number> = { exact: 0, 'within-targets': 1, 'outside-targets': 2 };
+
+/** One GPU user at a time: a check of every case and the open comparison share the renderer. */
+let queue: Promise<unknown> = Promise.resolve();
+function serial<T>(f: () => Promise<T>): Promise<T> {
+  const p = queue.then(f, f);
+  queue = p.catch(() => undefined);
+  return p;
+}
+
+/** Where a case's named regions are, padded and widened to 16:9, for orbit sheets that show the subject. */
+function subjectRect(c: Case): Rect | undefined {
+  const rects = Object.values(c.regions ?? {});
+  if (!rects.length) return undefined;
+  let x0 = Math.min(...rects.map(r => r[0])) - 120, y0 = Math.min(...rects.map(r => r[1])) - 120;
+  let x1 = Math.max(...rects.map(r => r[0] + r[2])) + 120, y1 = Math.max(...rects.map(r => r[1] + r[3])) + 120;
+  const w = x1 - x0, h = y1 - y0;
+  if (w / h < W / H) { const grow = (h * W / H - w) / 2; x0 -= grow; x1 += grow; } else { const grow = (w * H / W - h) / 2; y0 -= grow; y1 += grow; }
+  const sw = Math.min(W, x1 - x0), sh = Math.min(H, y1 - y0);
+  return [Math.max(0, Math.min(W - sw, x0)), Math.max(0, Math.min(H - sh, y0)), sw, sh];
+}
+
 function mountUi() {
-  const app = document.getElementById('app')!;
-  app.innerHTML = `
-    <header>
-      <h1>Look lab</h1>
-      <select id="case"></select>
-      <label>time <input id="time" type="range" min="0" max="1" step="0.01" value="0"><output id="time-out"></output></label>
-      <span class="modes">${['canvas', 'webgl', 'wipe', 'diff', 'heat'].map(m => `<button data-mode="${m}">${m}</button>`).join('')}</span>
-      <label>yaw <input id="yaw" type="range" min="-180" max="180" step="1" value="0"><output id="yaw-out"></output></label>
-      <label>elevation <input id="el" type="range" min="-29" max="55" step="1" value="0"><output id="el-out"></output></label>
-      <label>gradients follow <select id="follow"><option value="view">view</option><option value="reference">reference</option></select></label>
-      <button id="reset">reset view</button>
-    </header>
-    <p id="note"></p>
-    <div id="stage"><canvas id="view" width="${W}" height="${H}"></canvas><input id="wipe" type="range" min="0" max="1" step="0.001" value="0.5"></div>
-    <table id="stats"></table>`;
+  const root = document.getElementById('root')!;
+  const sorted = Object.values(CASES).sort((a, b) => a.gate - b.gate || a.id.localeCompare(b.id));
+  const env = gl.environment();
+  root.innerHTML = `
+    <div class="sb lab">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>CS Motion</div>
+        <nav class="gen-nav" aria-label="Sections">
+          <a href="/storyboard.html">Storyboard</a>
+          <a href="/looks.html">Looks</a>
+          <a href="/look-lab.html" aria-current="page">Look lab</a>
+        </nav>
+        <div class="spacer"></div>
+        <span class="lab-env" title="${esc(env.webgl)}">${esc(env.webgl)} · three r${esc(String(env.three))} · ${env.samples}× MSAA</span>
+      </header>
+      <div class="lab-layout">
+        <aside class="lab-list" aria-label="Cases">
+          <div class="lab-check">
+            <button class="go" id="check-all">Check every case</button>
+            <p class="hint" id="check-state">Compares each case at all its times: Canvas reference against WebGL.</p>
+          </div>
+          ${[...new Set(sorted.map(c => c.gate))].map(g => `
+            <p class="lab-gate">Gate ${g}</p>
+            ${sorted.filter(c => c.gate === g).map(c => `
+              <button class="lab-item" data-case="${esc(c.id)}">
+                <span>${esc(c.title)}</span>
+                <span class="status" data-status="${esc(c.id)}">not checked</span>
+              </button>`).join('')}`).join('')}
+        </aside>
+        <main class="lab-main">
+          <div class="lab-head"><h1 id="title"></h1><span class="status" id="status"></span></div>
+          <p class="lab-note" id="note"></p>
+          <div class="lab-tools">
+            <span class="modes" role="group" aria-label="View">${['wipe', 'canvas', 'webgl', 'diff', 'heat'].map(m => `<button data-mode="${m}" title="${({ wipe: 'Canvas left of the line, WebGL right of it', canvas: 'The Canvas reference', webgl: 'The WebGL renderer', diff: 'Absolute difference, 8× brighter', heat: 'Red where a pixel is off by more than 2 levels' } as Record<string, string>)[m]}">${m}</button>`).join('')}</span>
+            <label>time <input id="time" type="range" min="0" max="1" step="0.01" value="0"><output id="time-out"></output></label>
+            <label>yaw <input id="yaw" type="range" min="-180" max="180" step="1" value="0"><output id="yaw-out"></output></label>
+            <label>elevation <input id="el" type="range" min="-29" max="55" step="1" value="0"><output id="el-out"></output></label>
+            <label>gradients follow <select id="follow"><option value="view">view</option><option value="reference">reference</option></select></label>
+            <button class="btn" id="reset">Reset view</button>
+          </div>
+          <div class="lab-stage" id="stage">
+            <canvas id="view" width="${W}" height="${H}"></canvas>
+            <input class="lab-wipe" id="wipe" type="range" min="0" max="1" step="0.001" value="0.5" aria-label="Wipe position">
+            <div class="lab-legend" id="legend"><span>◀ Canvas reference</span><span>WebGL ▶</span></div>
+          </div>
+          <div class="lab-stats-wrap"><table class="lab-stats" id="stats"></table></div>
+          <section class="lab-orbit">
+            <button class="btn" id="orbit">Orbit sheet: ±15° yaw, ±10° elevation</button>
+            <p class="hint">WebGL only, nine views around the reference camera, gradients following the choice above.</p>
+            <img id="orbit-img" alt="" hidden>
+          </section>
+        </main>
+      </div>
+    </div>`;
+
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const select = $<HTMLSelectElement>('case'), time = $<HTMLInputElement>('time'), view = $<HTMLCanvasElement>('view');
+  const time = $<HTMLInputElement>('time'), view = $<HTMLCanvasElement>('view'), stage = $('stage');
   const yaw = $<HTMLInputElement>('yaw'), el = $<HTMLInputElement>('el'), follow = $<HTMLSelectElement>('follow'), wipe = $<HTMLInputElement>('wipe');
-  let mode = 'wipe';
-  for (const c of Object.values(CASES).sort((a, b) => a.gate - b.gate || a.id.localeCompare(b.id))) select.add(new Option(`Gate ${c.gate} · ${c.title}`, c.id));
   const vctx = view.getContext('2d')!;
-  let busy = false, again = false;
+  const statuses = new Map<string, Status>();
+  const params = new URLSearchParams(location.search);
+  let current = CASES[params.get('case') ?? ''] ? params.get('case')! : 'db-cylinder';
+  let mode = 'wipe';
+
+  const badge = (target: HTMLElement, status: Status | undefined) => {
+    const [label, cls] = status ? STATUS_LABEL[status] : ['not checked', ''];
+    target.textContent = label;
+    target.className = `status ${cls}`;
+  };
+  const showStatus = (id: string, status: Status) => {
+    statuses.set(id, status);
+    badge(root.querySelector<HTMLElement>(`[data-status="${CSS.escape(id)}"]`)!, status);
+  };
+
+  let again = false, drawing = false;
   const draw = async () => {
-    if (busy) { again = true; return; }
-    busy = true;
+    if (drawing) { again = true; return; }
+    drawing = true;
+    stage.classList.add('busy');
     try {
-      const c = CASES[select.value];
+      const c = CASES[current];
+      $('title').textContent = c.title;
+      $('note').textContent = c.note ?? '';
       time.max = String(c.duration);
       $('time-out').textContent = `${Number(time.value).toFixed(2)} s`;
-      $('yaw-out').textContent = `${yaw.value}°`; $('el-out').textContent = `${30 + Number(el.value)}°`;
-      $('note').textContent = c.note ?? '';
-      const t = Number(time.value), inspecting = Number(yaw.value) !== 0 || Number(el.value) !== 0;
+      $('yaw-out').textContent = `${Number(yaw.value) > 0 ? '+' : ''}${yaw.value}°`;
+      $('el-out').textContent = `${30 + Number(el.value)}°`;
+      const baseline = c.kind === 'baseline';
+      for (const input of [yaw, el, follow]) input.disabled = baseline;
+      ($('orbit') as HTMLButtonElement).disabled = baseline;
+      $('legend').innerHTML = baseline ? '<span>◀ Frozen reference PNG</span><span>Live Canvas ▶</span>' : '<span>◀ Canvas reference</span><span>WebGL ▶</span>';
+      const t = Number(time.value), inspecting = !baseline && (Number(yaw.value) !== 0 || Number(el.value) !== 0);
       const request: RenderRequest = { time: t, follow: follow.value as 'view' | 'reference', inspect: inspecting ? { yawDeg: Number(yaw.value), elevationDeg: Number(el.value) } : undefined };
-      const { reference, candidate } = await candidateAndReference(c, request);
+      const { reference, candidate } = await serial(() => candidateAndReference(c, request));
       const put = (f: Frame) => vctx.putImageData(new ImageData(new Uint8ClampedArray(f.data), W, H), 0, 0);
       if (mode === 'canvas') put(reference);
       else if (mode === 'webgl') put(candidate);
@@ -251,29 +342,84 @@ function mountUi() {
         put(candidate);
         const cut = Math.round(W * Number(wipe.value));
         vctx.putImageData(new ImageData(new Uint8ClampedArray(reference.data), W, H), 0, 0, 0, 0, cut, H);
-        vctx.fillStyle = '#E8603C'; vctx.fillRect(cut - 1, 0, 2, H);
+        vctx.fillStyle = '#52D4E4'; vctx.fillRect(cut - 1, 0, 2, H);
       }
       wipe.hidden = mode !== 'wipe';
+      $('legend').hidden = mode !== 'wipe';
       const whole = compare(reference, candidate);
       const rows: [string, Stats][] = [['whole frame', whole]];
-      if (c.canvas.plain) rows.push(['drawn pixels', compare(reference, candidate, undefined, objectMask(reference, c.canvas.plain))]);
-      for (const [name, rect] of Object.entries(c.regions ?? {})) rows.push([name, compare(reference, candidate, rect)]);
-      const status = inspecting ? 'inspection view: differences are expected' : whole.differing === 0 ? 'exact' : meetsTargets(whole) ? 'within provisional targets' : 'outside provisional targets';
-      $('stats').innerHTML = `<tr><th>${status}</th><th>pixels</th><th>differ</th><th>&gt;2</th><th>&gt;8</th><th>&gt;32</th><th>max</th><th>interior max</th><th>edge p95 / max px</th><th>MAE r/g/b</th><th>SSIM</th></tr>`
-        + rows.map(([name, s]) => `<tr><td>${name}</td><td>${s.pixels}</td><td>${s.differing}</td><td>${s.over2}</td><td>${s.over8}</td><td>${s.over32}</td><td>${s.maxDiff}</td><td>${s.interior.maxDiff}</td><td>${s.edges.p95.toFixed(2)} / ${s.edges.max.toFixed(2)}</td><td>${s.mae.map(v => v.toFixed(3)).join(' / ')}</td><td>${s.ssim.toFixed(5)}</td></tr>`).join('');
+      const object = c.canvas.plain ? compare(reference, candidate, undefined, objectMask(reference, c.canvas.plain)) : undefined;
+      if (object) rows.push(['drawn pixels', object]);
+      const regions = Object.fromEntries(Object.entries(c.regions ?? {}).map(([name, rect]) => [name, compare(reference, candidate, rect)]));
+      rows.push(...Object.entries(regions));
+      const result = comparisonStatus(whole, regions, object);
+      if (inspecting) { $('status').textContent = 'inspection view: differences expected'; $('status').className = 'status'; }
+      else badge($('status'), result);
+      $('stats').innerHTML = `<tr><th>region</th><th>pixels</th><th>differ</th><th>&gt;2</th><th>&gt;8</th><th>&gt;32</th><th>max</th><th>interior max</th><th>edge p95 / max / worst part px</th><th>MAE r/g/b</th><th>SSIM</th></tr>`
+        + rows.map(([name, st]) => `<tr><td>${esc(name)}</td><td>${st.pixels}</td><td>${st.differing}</td><td>${st.over2}</td><td>${st.over8}</td><td>${st.over32}</td><td>${st.maxDiff}</td><td>${st.interior.maxDiff}</td><td>${st.edges.p95.toFixed(2)} / ${st.edges.max.toFixed(2)} / ${st.edges.componentP95.toFixed(2)}</td><td>${st.mae.map(v => v.toFixed(3)).join(' / ')}</td><td>${st.ssim.toFixed(5)}</td></tr>`).join('');
     } catch (e) {
-      $('stats').innerHTML = `<tr><td class="error">${String((e as Error).message ?? e)}</td></tr>`;
+      $('stats').innerHTML = `<tr><td><p class="lab-error">${esc(String((e as Error).message ?? e))}</p></td></tr>`;
     } finally {
-      busy = false;
+      stage.classList.remove('busy');
+      drawing = false;
       if (again) { again = false; void draw(); }
     }
   };
-  for (const b of app.querySelectorAll<HTMLButtonElement>('[data-mode]')) b.onclick = () => { mode = b.dataset.mode!; app.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b)); void draw(); };
-  app.querySelector<HTMLButtonElement>('[data-mode="wipe"]')!.classList.add('on');
+
+  const open = (id: string) => {
+    current = id;
+    for (const b of root.querySelectorAll<HTMLButtonElement>('.lab-item')) b.classList.toggle('on', b.dataset.case === id);
+    time.value = String(CASES[id].times[0] ?? 0);
+    ($('orbit-img') as HTMLImageElement).hidden = true;
+    history.replaceState(null, '', `?case=${encodeURIComponent(id)}`);
+    void draw();
+  };
+  for (const b of root.querySelectorAll<HTMLButtonElement>('.lab-item')) b.onclick = () => open(b.dataset.case!);
+  for (const b of root.querySelectorAll<HTMLButtonElement>('[data-mode]')) {
+    b.classList.toggle('on', b.dataset.mode === mode);
+    b.onclick = () => { mode = b.dataset.mode!; root.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b)); void draw(); };
+  }
   for (const input of [time, yaw, el, wipe]) input.oninput = () => void draw();
-  select.onchange = () => { time.value = String(CASES[select.value].times[0] ?? 0); void draw(); };
   follow.onchange = () => void draw();
   $('reset').onclick = () => { yaw.value = '0'; el.value = '0'; void draw(); };
-  select.value = 'db-cylinder';
-  void draw();
+
+  $('orbit').onclick = async () => {
+    const button = $<HTMLButtonElement>('orbit'), img = $<HTMLImageElement>('orbit-img');
+    button.disabled = true;
+    try {
+      const offsets: [number, number][] = [[-15, 10], [0, 10], [15, 10], [-15, 0], [0, 0], [15, 0], [-15, -10], [0, -10], [15, -10]];
+      img.src = await serial(() => orbitSheet(current, { time: Number(time.value), offsets, follow: follow.value as 'view' | 'reference', rect: subjectRect(CASES[current]) }));
+      img.alt = `${CASES[current].title}: nine WebGL views around the reference camera`;
+      img.hidden = false;
+    } finally { button.disabled = false; }
+  };
+
+  $('check-all').onclick = async () => {
+    const button = $<HTMLButtonElement>('check-all');
+    button.disabled = true;
+    let done = 0;
+    const counts: Record<string, number> = {};
+    for (const c of sorted) {
+      showStatus(c.id, 'running');
+      let worstStatus: Result['status'] = 'exact';
+      try {
+        for (const t of c.times) {
+          const r = await serial(() => run(c.id, { time: t }));
+          if (RANK[r.status] > RANK[worstStatus]) worstStatus = r.status;
+        }
+        showStatus(c.id, worstStatus);
+        counts[worstStatus] = (counts[worstStatus] ?? 0) + 1;
+      } catch (e) {
+        showStatus(c.id, 'error');
+        counts.error = (counts.error ?? 0) + 1;
+        console.error(c.id, e);
+      }
+      $('check-state').textContent = `Checked ${++done} of ${sorted.length}…`;
+    }
+    $('check-state').textContent = `${sorted.length} cases: ${Object.entries(counts).map(([k, n]) => `${n} ${STATUS_LABEL[k as Status][0]}`).join(', ')}. Each case shows its worst time.`;
+    button.disabled = false;
+    void draw();
+  };
+
+  open(current);
 }

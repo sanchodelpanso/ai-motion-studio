@@ -12,7 +12,7 @@ mkdirSync(out, { recursive: true });
 
 interface Stats {
   pixels: number; differing: number; over2: number; over8: number; over32: number; maxDiff: number; mae: number[]; ssim: number;
-  interior: { pixels: number; maxDiff: number; over1: number }; edges: { reference: number; candidate: number; p95: number; max: number; over1: number };
+  interior: { pixels: number; maxDiff: number; over1: number }; edges: { reference: number; candidate: number; p95: number; max: number; over1: number; componentP95: number };
 }
 interface Result { case: string; time: number; status: string; whole: Stats; object?: Stats; regions: Record<string, Stats>; images?: Record<string, string> }
 interface CaseInfo { id: string; title: string; gate: number; kind: string; times: number[]; note?: string }
@@ -56,14 +56,14 @@ try {
   }
 
   writeFileSync(path.join(out, 'report.json'), JSON.stringify({ stamp, environment, results, sheets, pageErrors: errors }, null, 1));
-  const fmt = (s: Stats) => `${s.differing} | ${s.over2} | ${s.over8} | ${s.over32} | ${s.maxDiff} | ${s.interior.maxDiff} (${s.interior.over1} >1) | ${s.edges.p95.toFixed(2)} / ${s.edges.max.toFixed(2)} | ${s.mae.map(v => v.toFixed(3)).join(' / ')} | ${s.ssim.toFixed(5)}`;
+  const fmt = (s: Stats) => `${s.differing} | ${s.over2} | ${s.over8} | ${s.over32} | ${s.maxDiff} | ${s.interior.maxDiff} (${s.interior.over1} >1) | ${s.edges.p95.toFixed(2)} / ${s.edges.max.toFixed(2)} / ${s.edges.componentP95.toFixed(2)} | ${s.mae.map(v => v.toFixed(3)).join(' / ')} | ${s.ssim.toFixed(5)}`;
   const md = [
     `# Look lab report ${stamp}`, '',
     `Environment: ${environment.browser}; WebGL ${String((environment as Record<string, unknown>).webgl)}; three r${String((environment as Record<string, unknown>).three)}; MSAA samples ${String((environment as Record<string, unknown>).samples)}. Frames are 1600 × 900.`, '',
-    'Status is "exact" only when no byte differs. "within-targets" means the doc\'s provisional targets hold (interior pixels, more than 2 px from any edge, within 1 level; 95th-percentile two-way edge distance within 1 px): still pending human review. "outside-targets" means at least one does not.', '',
+    'Status is "exact" only when no byte differs. "within-targets" requires the whole frame, drawn pixels and every named region to meet the provisional targets: all differences within 1 level, or interiors within 1 level and overall/per-connected-component edge p95 within 1 px. The first rule tolerates edge-detector threshold changes from one-level dither. Empty required regions fail. Human review is still required; "outside-targets" means at least one check failed.', '',
     ...results.flatMap(r => [
       `## Gate ${r.gate} · ${r.title} (${r.case}, ${r.time.toFixed(2)} s): ${r.status}`, ...(r.note ? ['', r.note] : []), '',
-      '| region | pixels | differing | >2 | >8 | >32 | max | interior max | edge p95 / max (px) | MAE r/g/b | SSIM |', '|---|---|---|---|---|---|---|---|---|---|---|',
+      '| region | pixels | differing | >2 | >8 | >32 | max | interior max | edge p95 / max / component p95 (px) | MAE r/g/b | SSIM |', '|---|---|---|---|---|---|---|---|---|---|---|',
       `| whole frame | ${r.whole.pixels} | ${fmt(r.whole)} |`,
       ...(r.object ? [`| drawn pixels | ${r.object.pixels} | ${fmt(r.object)} |`] : []),
       ...Object.entries(r.regions).map(([name, s]) => `| ${name} | ${s.pixels} | ${fmt(s)} |`),

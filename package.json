@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node --import tsx --test src/engine/engine.test.ts src/render/geometry.test.ts src/render/skin.test.ts src/render/mosaic.test.ts src/array2d/model.test.ts src/storyboard/storyboard.test.ts src/voice/script.test.ts tests/claude.test.ts tests/codex.test.ts tests/mcp.test.ts tests/blender.test.ts tests/agent.test.ts tests/shot.test.ts tests/blender-shot.test.ts tests/blender-sequence.test.ts tests/look-test.test.ts tests/storyboard-new.test.ts",
+    "test": "node --import tsx --test src/engine/engine.test.ts src/render/geometry.test.ts src/render/skin.test.ts src/render/mosaic.test.ts src/array2d/model.test.ts src/storyboard/storyboard.test.ts src/voice/script.test.ts tests/claude.test.ts tests/codex.test.ts tests/mcp.test.ts tests/blender.test.ts tests/agent.test.ts tests/shot.test.ts tests/blender-shot.test.ts tests/blender-sequence.test.ts tests/look-test.test.ts tests/storyboard-new.test.ts src/look-renderer/look-renderer.test.ts",
     "test:browser": "playwright test",
     "mcp": "node --import tsx mcp/server.ts",
     "scene": "node --import tsx scripts/scene.ts",
@@ -16,7 +16,9 @@
     "voice": "node --import tsx scripts/voice.ts",
     "voice:setup": "bash scripts/setup-voice.sh",
     "model": "node --import tsx scripts/model.ts",
-    "profile": "node --import tsx scripts/profile.ts"
+    "profile": "node --import tsx scripts/profile.ts",
+    "test:look-renderer": "node --import tsx --test src/look-renderer/look-renderer.test.ts",
+    "test:look-renderer:browser": "node --import tsx --test experiments/webgl-looks/regressions.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

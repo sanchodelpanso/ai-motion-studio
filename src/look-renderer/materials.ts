@@ -5,8 +5,9 @@ import * as THREE from 'three';
 import { hexToRgb } from './color.ts';
 import type { Vec3 } from './camera.ts';
 import type { Look, Material } from './schema.ts';
+import { MAX_GRADIENT_STOPS } from './registry.ts';
 
-export const MAX_STOPS = 8;
+export const MAX_STOPS = MAX_GRADIENT_STOPS;
 
 /** A material resolved against the palette: what one draw needs. */
 export type Paint =

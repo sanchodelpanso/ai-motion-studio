@@ -2,7 +2,7 @@
 // state, so seeking anywhere (including backwards) gives the same frame.
 import type { OrbitState, Vec3 } from './camera.ts';
 import { EASE, type Ease } from './ease.ts';
-import { CAMERA_TARGET } from './registry.ts';
+import { boundedTrack, CAMERA_TARGET } from './registry.ts';
 import type { Scene, SceneNode, Track } from './schema.ts';
 
 export interface NodeState { node: SceneNode; position: Vec3; world: Vec3; opacity: number }
@@ -17,9 +17,15 @@ export function trackValue(track: Track, t: number): Value {
   for (let i = 1; i < keys.length; i++) {
     const a = keys[i - 1], b = keys[i];
     if (t > b.time) continue;
-    const p = EASE[(b.ease ?? 'linear') as Ease]((t - a.time) / (b.time - a.time));
+    const eased = EASE[(b.ease ?? 'linear') as Ease]((t - a.time) / (b.time - a.time));
+    // Valid endpoints stay valid throughout a bounded segment, including back/overshoot easing.
+    const bounded = boundedTrack(track.target, track.property);
+    const p = bounded ? Math.min(1, Math.max(0, eased)) : eased;
     if (Array.isArray(a.value) && Array.isArray(b.value)) return a.value.map((v, k) => v + ((b.value as Vec3)[k] - v) * p) as Vec3;
-    return (a.value as number) + ((b.value as number) - (a.value as number)) * p;
+    const from = a.value as number, to = b.value as number;
+    const value = from + (to - from) * p;
+    // Also contain floating-point cancellation when a positive camera value approaches a tiny endpoint.
+    return bounded ? Math.min(Math.max(from, to), Math.max(Math.min(from, to), value)) : value;
   }
   return keys[keys.length - 1].value as Value;
 }

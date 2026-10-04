@@ -12,10 +12,13 @@ node --import tsx experiments/webgl-looks/build-cases.ts             # write the
 node --import tsx experiments/webgl-looks/validate.ts <look.json> <scene.json>
 node --import tsx experiments/webgl-looks/lab.ts [case …]            # report → renders/look-lab/<stamp>/report.md
 node --import tsx experiments/webgl-looks/inspect.ts <case> <x,y,w,h> [zoom] [time] [yaw,elevation]
+npm run test:look-renderer                                        # validation, sampling and comparison regressions
+npm run test:look-renderer:browser                                # camera transparency and text reload regressions
 ```
 
-Interactive: open `/look-lab.html` on the dev server. It offers wipe, difference, heat map, time, an inspection orbit
-and the gradient-follow switch. The scripts start their own Vite server with no project config, so they do not touch
+Interactive: the **Look lab** tab in the studio's top bar (`/look-lab.html`). It lists every case with its status
+after **Check every case**, and opens one as a wipe, Canvas, WebGL, difference or heat view, with time, an inspection
+orbit, the gradient-follow switch, the statistics table and an orbit sheet. The scripts start their own Vite server with no project config, so they do not touch
 the dev server or the API process.
 
 ## Files
@@ -46,8 +49,27 @@ the dev server or the API process.
   (`isoBox`) use true isometric axes, which no 30° camera gives. Gate 2 must choose how to reconcile the two.
 - **Stroke depth.** A stroke takes its depth from the surface it lies on, by casting the fragment's ray at the cap
   plane or the cylinder wall. The depth is pulled forward by `fwidth`, so every MSAA sample passes.
+- **Body order.** Transparent world bodies sort back-to-front for the current camera. This covers separated solids;
+  intersecting transparent geometry still needs a dedicated composition policy.
 - **Decoration order.** Strokes and shadow decals composite in authoring order, with each shadow at its caster's
   place. This reproduces Canvas layering, where a drum's shadow falls over the drum below's strokes but under its
   own. Bodies still occlude decorations through depth.
 - **Edges.** Canvas uses analytic coverage and WebGL uses 4× MSAA, so edge pixels differ by up to about 100
   levels. Their positions agree: the 95th-percentile two-way contour distance is 1 px.
+
+## Validation and comparison contracts
+
+GPU limits are shared with validation: at most 8 gradient stops, 32 shadow footprint segments (a swept footprint
+fits in 64 hull points), and blur sigma at most 128/3 output pixels. Invalid documents return JSON-path findings
+before allocating render resources.
+
+Track keys obey the static property domains. Opacity stays in [0, 1], elevation in [-89, 89], and camera distance
+and view height stay positive. For these bounded tracks, easing progress is clamped to [0, 1] and rounding is
+contained within the segment endpoints. Position and yaw retain back-easing overshoot.
+
+Comparison status requires every named region to pass, as well as the whole frame and nonempty drawn-pixel mask.
+An empty required region fails. Edge p95 is checked for each connected component in both images, so a missing or
+extra small glyph cannot be hidden by a large matching shape. These remain provisional numerical gates, not human
+acceptance of a look. Reports include the worst component p95 alongside the overall edge measurements.
+Frames/regions whose pixel differences are all at most one level already meet the colour tolerance; they are not
+failed by an edge-detector threshold change caused solely by dithering at that tolerance.

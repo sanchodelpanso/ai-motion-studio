@@ -6,9 +6,10 @@
 // are handed back to the renderer, which composites them among the strokes in authoring order.
 import * as THREE from 'three';
 import type { RGB } from './color.ts';
+import { MAX_SHADOW_BLUR_RADIUS, MAX_SHADOW_HULL_POINTS } from './registry.ts';
 
 /** Most hull points a shadow carries (a footprint of up to 32 points, swept). */
-export const MAX_HULL = 64;
+export const MAX_HULL = MAX_SHADOW_HULL_POINTS;
 
 /** Andrew's monotone chain, as the style's _hull: points in order around the hull. */
 export function convexHull(points: [number, number][]): [number, number][] {
@@ -57,7 +58,7 @@ void main() {
   ivec2 p = ivec2(gl_FragCoord.xy);
   int radius = int(ceil(uSigma * 3.0));
   float sum = 0.0, weight = 0.0;
-  for (int i = -128; i <= 128; i++) {
+  for (int i = -${MAX_SHADOW_BLUR_RADIUS}; i <= ${MAX_SHADOW_BLUR_RADIUS}; i++) {
     if (i < -radius || i > radius) continue;
     float w = exp(-float(i * i) / (2.0 * uSigma * uSigma));
     ivec2 q = p + ivec2(uDirection) * i;

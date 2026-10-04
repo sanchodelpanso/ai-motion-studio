@@ -440,6 +440,7 @@ export default function NewStoryboardPage() {
         <nav className="gen-nav" aria-label="Sections">
           <a href="/storyboard.html">Storyboard</a>
           <a href="/looks.html">Looks</a>
+          <a href="/look-lab.html">Look lab</a>
         </nav>
         <div className="spacer" />
         <a className="btn" href="/storyboard.html">Back to the storyboards</a>

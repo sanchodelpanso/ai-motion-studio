@@ -22,7 +22,7 @@ export interface Stats {
    * Edge pixels (a jump of 6+ levels to the right or below; dithered gradients and soft shadows step by 3 at most) matched both ways to the nearest edge on the other side,
    * searched out to 6 px (beyond counts as 7: missing). Target: p95 ≤ 1 px.
    */
-  edges: { reference: number; candidate: number; p95: number; max: number; over1: number };
+  edges: { reference: number; candidate: number; p95: number; max: number; over1: number; componentP95: number };
 }
 
 const EDGE_STEP = 6, EDGE_SEARCH = 6, NEAR_EDGE = 2;
@@ -89,12 +89,13 @@ export function compare(ref: Frame, cand: Frame, rect: Rect = [0, 0, ref.width, 
 function edgeStats(ref: Frame, cand: Frame, [x0, y0, w, h]: Rect, mask?: Uint8Array): Pick<Stats, 'interior' | 'edges'> {
   const W = ref.width, H = ref.height, re = edgeMap(ref), ce = edgeMap(cand);
   const distances: number[] = [];
+  const referenceDistances = new Map<number, number>(), candidateDistances = new Map<number, number>();
   let refCount = 0, candCount = 0, interiorPixels = 0, interiorMax = 0, interiorOver1 = 0;
   for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) {
     const p = y * W + x;
     if (mask && !mask[p]) continue;
-    if (re[p]) { refCount++; distances.push(nearest(ce, W, H, x, y)); }
-    if (ce[p]) { candCount++; distances.push(nearest(re, W, H, x, y)); }
+    if (re[p]) { refCount++; const d = nearest(ce, W, H, x, y); distances.push(d); referenceDistances.set(p, d); }
+    if (ce[p]) { candCount++; const d = nearest(re, W, H, x, y); distances.push(d); candidateDistances.set(p, d); }
     let near = false;
     for (let dy = -NEAR_EDGE; dy <= NEAR_EDGE && !near; dy++) for (let dx = -NEAR_EDGE; dx <= NEAR_EDGE; dx++) {
       const xx = x + dx, yy = y + dy;
@@ -115,8 +116,32 @@ function edgeStats(ref: Frame, cand: Frame, [x0, y0, w, h]: Rect, mask?: Uint8Ar
       p95: distances.length ? distances[Math.min(distances.length - 1, Math.floor(distances.length * 0.95))] : 0,
       max: distances.length ? distances[distances.length - 1] : 0,
       over1: distances.filter(d => d > 1).length,
+      componentP95: Math.max(componentP95(referenceDistances, W, H), componentP95(candidateDistances, W, H)),
     },
   };
+}
+
+/** Worst p95 of any connected edge component, so large matching shapes cannot hide a missing small glyph. */
+function componentP95(remaining: Map<number, number>, width: number, height: number): number {
+  let worst = 0;
+  while (remaining.size) {
+    const first = remaining.keys().next().value!;
+    const stack = [first], values = [remaining.get(first)!];
+    remaining.delete(first);
+    while (stack.length) {
+      const p = stack.pop()!, x = p % width, y = Math.floor(p / width);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const xx = x + dx, yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= width || yy >= height) continue;
+        const q = yy * width + xx, d = remaining.get(q);
+        if (d === undefined) continue;
+        remaining.delete(q); values.push(d); stack.push(q);
+      }
+    }
+    values.sort((a, b) => a - b);
+    worst = Math.max(worst, values[Math.min(values.length - 1, Math.floor(values.length * 0.95))]);
+  }
+  return worst;
 }
 
 /** The interior pixels (away from every edge) that differ most, for finding what breaks the interior target. */
@@ -137,8 +162,16 @@ export function worstInterior(ref: Frame, cand: Frame, limit = 20) {
   return { count: out.length, worst: out.sort((a, b) => b.d - a.d).slice(0, limit) };
 }
 
-/** The doc's provisional targets: interiors within 1 level, 95 % of edges within 1 px both ways. */
-export const meetsTargets = (s: Stats) => s.interior.maxDiff <= 1 && s.edges.p95 <= 1;
+/** Pixel differences ≤1 already meet the colour tolerance; threshold-only edge changes must not fail them. */
+export const meetsTargets = (s: Stats) => s.pixels > 0 && (s.maxDiff <= 1 || (s.interior.maxDiff <= 1 && s.edges.p95 <= 1 && s.edges.componentP95 <= 1));
+
+/** The same decision for the interactive lab and reports: every declared region is required. */
+export function comparisonStatus(whole: Stats, regions: Record<string, Stats> = {}, object?: Stats): 'exact' | 'within-targets' | 'outside-targets' {
+  const required = [whole, ...Object.values(regions), ...(object && object.pixels > 0 ? [object] : [])];
+  if (required.some(s => s.pixels === 0)) return 'outside-targets';
+  if (required.every(s => s.differing === 0)) return 'exact';
+  return required.every(meetsTargets) ? 'within-targets' : 'outside-targets';
+}
 
 function clampRect([x, y, w, h]: Rect, f: Frame): Rect {
   const x0 = Math.max(0, Math.floor(x)), y0 = Math.max(0, Math.floor(y));

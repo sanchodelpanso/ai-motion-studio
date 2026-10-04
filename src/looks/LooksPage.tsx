@@ -327,6 +327,7 @@ export default function LooksPage() {
         <nav className="gen-nav" aria-label="Sections">
           <a href="/storyboard.html">Storyboard</a>
           <a href="/looks.html" aria-current="page">Looks</a>
+          <a href="/look-lab.html">Look lab</a>
         </nav>
         <div className="spacer" />
       </header>

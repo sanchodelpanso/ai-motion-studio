@@ -106,6 +106,7 @@ export default function StoryboardPage() {
         <nav className="gen-nav" aria-label="Sections">
           <a href="/storyboard.html" aria-current="page">Storyboard</a>
           <a href="/looks.html">Looks</a>
+          <a href="/look-lab.html">Look lab</a>
         </nav>
         <div className="spacer" />
         {boards && boards.length > 1 && (

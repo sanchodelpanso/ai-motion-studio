@@ -46,7 +46,11 @@ export class TextLayer {
 
   /** Repaints when the text, its styles or the size change. `scale` is device pixels per logical pixel. */
   update(look: Look, graphics: Graphic[], width: number, height: number, scale: number) {
-    const key = `${width}x${height}@${scale}|${JSON.stringify(graphics)}`;
+    const styles = graphics.map(g => {
+      const style = look.textStyles[g.style];
+      return { ...style, color: look.palette[style.color] };
+    });
+    const key = `${width}x${height}@${scale}|${JSON.stringify(styles)}|${JSON.stringify(graphics)}`;
     if (key === this.key) return;
     this.key = key;
     if (this.canvas.width !== width || this.canvas.height !== height) {

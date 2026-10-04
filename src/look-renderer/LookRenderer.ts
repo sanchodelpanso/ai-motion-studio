@@ -1,7 +1,7 @@
 // The experimental WebGL look renderer: a validated look and scene, rendered at any time from a deterministic sample.
 // Order within a frame (each step depth-tested against the bodies; none of this is Canvas draw order):
 //   1. background colour (screen)
-//   2. bodies: opaque faces write depth; translucent faces follow in authoring order without writing it
+//   2. bodies: opaque faces write depth; translucent faces sort back-to-front for the current camera without writing it
 //   3. decorations, in authoring order: strokes at the depth of the surface each lies on, and each caster's shadow as
 //      a decal on its base plane, at the caster's place in that order. Neither writes depth, so between themselves they
 //      layer by that order (a drum's shadow falls over the drum below's strokes and under its own), as Canvas paints.
@@ -93,7 +93,7 @@ export class LookRenderer {
           : [paintOf(look, m)];
         const parts = paints.map(paint => ({ paint, material: surfaceMaterial(paint, !isOpaque(paint)) }));
         const mesh = new THREE.Mesh(geometry, parts.length === 6 ? parts.map(p => p.material) : parts[0].material);
-        mesh.renderOrder = order;
+        // Leave world bodies at the same renderOrder so Three sorts transparency by camera depth.
         this.bodyScene.add(mesh);
         this.bodies.push({ node, object: mesh, parts, halfWorld: node.size[0] / 2, height: node.size[1], order });
       } else if (node.kind === 'cylinder') {
@@ -104,7 +104,6 @@ export class LookRenderer {
         const addPart = (geometry: THREE.BufferGeometry, ref: string) => {
           const paint = paintOf(look, ref), material = surfaceMaterial(paint, !isOpaque(paint));
           const mesh = new THREE.Mesh(geometry, material);
-          mesh.renderOrder = order;
           group.add(mesh);
           parts.push({ paint, material });
         };

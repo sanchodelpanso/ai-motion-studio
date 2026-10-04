@@ -1,6 +1,11 @@
 // What the experimental look renderer supports, in one place. Validation reads it, and so will the capability
 // reference the authoring agent is given: a name that is not here is reported as unsupported, never ignored.
 export const SCHEMA_VERSION = 1;
+/** Shared authoring/GPU limits. Keep validation and shader array/loop sizes in agreement. */
+export const MAX_GRADIENT_STOPS = 8;
+export const MAX_SHADOW_HULL_POINTS = 64;
+export const MAX_SHADOW_SEGMENTS = Math.floor(MAX_SHADOW_HULL_POINTS / 2);
+export const MAX_SHADOW_BLUR_RADIUS = 128;
 
 export const NODE_KINDS = ['group', 'box', 'cylinder', 'circle-stroke'] as const;
 export const GRAPHIC_KINDS = ['text'] as const;
@@ -24,3 +29,10 @@ export const NODE_TRACK_PROPERTIES = { position: 'vec3', opacity: 'number' } as 
 /** Camera properties a track may animate, and the value each takes. */
 export const CAMERA_TRACK_PROPERTIES = { target: 'vec3', yawDeg: 'number', elevationDeg: 'number', distance: 'number', viewHeight: 'number' } as const;
 export const CAMERA_TARGET = '$camera';
+
+/** Bounded tracks clamp easing progress to [0, 1]; position and yaw may overshoot. */
+export function boundedTrack(target: string, property: string): boolean {
+  return target === CAMERA_TARGET
+    ? ['distance', 'viewHeight', 'elevationDeg'].includes(property)
+    : property === 'opacity';
+}

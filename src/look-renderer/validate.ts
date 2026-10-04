@@ -5,7 +5,7 @@ import {
   CAMERA_TARGET, CAMERA_TRACK_PROPERTIES, EASES, FACES, GRAPHIC_KINDS, MATERIAL_MODELS, NODE_KINDS, NODE_TRACK_PROPERTIES, PROJECTIONS, SHADOW_MODELS,
 } from './registry.ts';
 import {
-  CameraSchema, GraphicSchemas, LookSchema, MaterialSchemas, NodeSchemas, SceneSchema, ShadowSchemas, TrackSchema,
+  CameraSchema, CameraTrackSchemas, GraphicSchemas, LookSchema, MaterialSchemas, NodeSchemas, NodeTrackSchemas, SceneSchema, ShadowSchemas, TrackSchema,
   type Graphic, type Look, type Material, type Scene, type SceneNode, type Shadow,
 } from './schema.ts';
 
@@ -114,7 +114,7 @@ export function validateScene(raw: unknown, look?: Look): Checked<Scene> {
     const isCamera = t.target === CAMERA_TARGET;
     if (!isCamera && !nodes.has(t.target)) { findings.push({ path: `${path}.target`, kind: 'invalid', message: `"${t.target}" is not a node (use "${CAMERA_TARGET}" for the camera)` }); return; }
     const props: Record<string, string> = isCamera ? CAMERA_TRACK_PROPERTIES : NODE_TRACK_PROPERTIES;
-    const want = props[t.property];
+    const want = Object.hasOwn(props, t.property) ? props[t.property] : undefined;
     if (!want) { findings.push({ path: `${path}.property`, kind: 'unsupported', message: `"${t.property}" cannot be animated on ${isCamera ? 'the camera' : 'a node'} (have: ${Object.keys(props).join(', ')})` }); return; }
     const key = `${t.target}.${t.property}`;
     if (written.has(key)) findings.push({ path: `${path}.property`, kind: 'invalid', message: `${key} is already animated by ${written.get(key)}` });
@@ -123,7 +123,9 @@ export function validateScene(raw: unknown, look?: Look): Checked<Scene> {
       const kp = `${path}.keys[${j}]`;
       if (k.time > parsed.data.duration) findings.push({ path: `${kp}.time`, kind: 'invalid', message: `time ${k.time} is after the scene's ${parsed.data.duration} s` });
       if (j > 0 && k.time <= t.keys[j - 1].time) findings.push({ path: `${kp}.time`, kind: 'invalid', message: 'key times must strictly increase' });
-      if ((want === 'vec3') !== Array.isArray(k.value)) findings.push({ path: `${kp}.value`, kind: 'invalid', message: `"${t.property}" takes ${want === 'vec3' ? '[x, y, z]' : 'a number'}` });
+      const valueSchemas: Record<string, z.ZodType> = isCamera ? CameraTrackSchemas : NodeTrackSchemas;
+      const value = valueSchemas[t.property].safeParse(k.value);
+      if (!value.success) findings.push(...fromZod(value.error, `${kp}.value`));
       if (k.ease !== undefined && !has(EASES, k.ease)) findings.push({ path: `${kp}.ease`, kind: 'unsupported', message: `ease "${k.ease}" is not in the renderer yet (have: ${EASES.join(', ')})` });
     });
   });

@@ -5,7 +5,7 @@
 // positions and stroke widths are world units; a stroke's width is measured across the screen, so it does not
 // foreshorten. Shadow blur is in output pixels, as Canvas blurs (its filter ignores the transform).
 import { z } from 'zod';
-import { DITHERS, FACES, GRADIENT_AXES, GRADIENT_FOLLOW, SCHEMA_VERSION, STROKE_ARCS, STROKE_SURFACES } from './registry.ts';
+import { DITHERS, FACES, GRADIENT_AXES, GRADIENT_FOLLOW, MAX_GRADIENT_STOPS, MAX_SHADOW_BLUR_RADIUS, MAX_SHADOW_SEGMENTS, SCHEMA_VERSION, STROKE_ARCS, STROKE_SURFACES } from './registry.ts';
 
 const finite = z.number().finite();
 const vec3 = z.tuple([finite, finite, finite]);
@@ -23,7 +23,7 @@ export const MaterialSchemas = {
   'face-palette': z.strictObject({ model: z.literal('face-palette'), faces: z.record(z.enum(FACES), id) }),
   gradient: z.strictObject({
     model: z.literal('gradient'),
-    stops: z.array(stop).min(2).refine(s => s.every((x, i) => i === 0 || x[0] >= s[i - 1][0]), 'stops must not go back'),
+    stops: z.array(stop).min(2).max(MAX_GRADIENT_STOPS).refine(s => s.every((x, i) => i === 0 || x[0] >= s[i - 1][0]), 'stops must not go back'),
     axis: z.enum(GRADIENT_AXES),
     follow: z.enum(GRADIENT_FOLLOW),
     dither: z.enum(DITHERS),
@@ -33,7 +33,7 @@ export const MaterialSchemas = {
 export const ShadowSchemas = {
   'swept-hull': z.strictObject({
     model: z.literal('swept-hull'), color: id, opacity: unit,
-    blur: finite.min(0), blurUnits: z.literal('output-px'),
+    blur: finite.min(0).max(MAX_SHADOW_BLUR_RADIUS / 3), blurUnits: z.literal('output-px'),
   }),
 };
 
@@ -56,7 +56,7 @@ const castShadow = z.strictObject({
   /** World vector [x, z] the footprint is swept along, on the caster's base plane. */
   sweep: vec2,
   /** Points the round footprint is sampled at (the library's helpers use 12). */
-  segments: z.number().int().min(3).max(256).optional(),
+  segments: z.number().int().min(3).max(MAX_SHADOW_SEGMENTS).optional(),
   opacity: unit.optional(),
 });
 
@@ -104,6 +104,14 @@ export const CameraSchema = z.strictObject({
   near: positive,
   far: positive,
 });
+
+/** Tracks obey the same value constraints as the corresponding static properties. */
+export const NodeTrackSchemas = { position: vec3, opacity: unit };
+export const CameraTrackSchemas = {
+  target: CameraSchema.shape.target, yawDeg: CameraSchema.shape.yawDeg,
+  elevationDeg: CameraSchema.shape.elevationDeg, distance: CameraSchema.shape.distance,
+  viewHeight: CameraSchema.shape.viewHeight,
+};
 
 export const TrackSchema = z.strictObject({
   target: z.string(),
