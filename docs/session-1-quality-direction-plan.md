@@ -1,6 +1,6 @@
 **Session 1 — explanation continuity, visual direction and pacing**
 
-Status: **Implementation plan for review, 4 October 2026; revised the same day after review.** This turns the Session 1 proposal into code-level steps, checked against the working tree at `b46d747`. Nothing is implemented yet. It builds on the creator's review of `renders/video/from-brief-to-video-inside-cs-motion-20261004-093247.mp4` and on [the Session 0 verification record](session-0-verification-2026-10-04.md).
+Status: **Implementation plan and progress record, 4 October 2026; revised the same day after review.** It was checked against the working tree at `b46d747`; build steps 0 and 1 are now implemented, while the later steps remain planned. It builds on the creator's review of `renders/video/from-brief-to-video-inside-cs-motion-20261004-093247.mp4` and on [the Session 0 verification record](session-0-verification-2026-10-04.md).
 
 The review revision added:
 
@@ -27,6 +27,7 @@ A second review tightened four contracts:
 - **Older boards.** Every existing board loads through the upgrade with its sketch and look hashes still matching, and its voice clips unchanged.
 - **Preparation.** One run on the working copy flagged only scene 3's missing link into scene 4. The proposal is left unkept for the creator.
 - **Keep path.** Keeping a preparation was checked on a throwaway copy, which was then deleted.
+- **Step 1 review fixes.** Browser imports use the same legacy upgrade as the server; a preparation keeps existing pause timing; keeping or discarding names the exact proposal reviewed; incomplete v5 replies enter the repair turn.
 
 Plans carry no engineering time estimates. Work follows [the roadmap](../ROADMAP.md) in order. Section and decision IDs are stable so comments can refer to them.
 
@@ -201,8 +202,8 @@ Stored form:
 
 Preparing a board planned before v5:
 
-- **What it proposes.** `prepareForReview(board)` makes one opus/medium call that proposes everything the director and the review need from an older plan: board-level entities with their states; each scene's purpose, assumptions, what it establishes and its link; each beat's attention entity and its anchor, in place of the inferred one; and each pause's reason and seconds.
-- **How it is saved.** It is a proposal with a base (S1-10), shown before and after. Accepting it saves one revision with author `review`. Entities are recorded under `$board`, as `planChanges` already does for board-level fields, and scene fields are recorded per scene.
+- **What it proposes.** `prepareForReview(board)` makes one opus/medium call that proposes everything the director and the review need from an older plan: board-level entities with their states; each scene's purpose, assumptions, what it establishes and its link; each beat's attention entity and its anchor, in place of the inferred one; and each pause's reason. The old estimated pause duration stays unchanged until measured timing.
+- **How it is saved.** It is a proposal with a unique id and a base (S1-10), shown before and after. Keeping or discarding names that id, so another proposal made on the same revision cannot be accepted unseen. Accepting it saves one revision with author `review`. Entities are recorded under `$board`, as `planChanges` already does for board-level fields, and scene fields are recorded per scene.
 - **Why it matters.** The director requires entities, so a board without them cannot get a direction. This is how the working copy of the architecture board acquires the director's input contract instead of being planned again.
 
 The production profile:

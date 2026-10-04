@@ -5,6 +5,7 @@ import { boardApi, type StoryboardSummary } from './api.ts';
 import Board from './Board.tsx';
 import NewStoryboard, { jobLine, useBoardJob } from './NewStoryboard.tsx';
 import { checkStoryboard, shotName, type StoryboardDoc, type StoryboardPatch } from './types.ts';
+import { upgradeStoryboard } from './upgrade.ts';
 
 const Brand = () => <div className="brand"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>CS Motion</div>;
 
@@ -86,7 +87,8 @@ export default function StoryboardPage() {
   const importFile = async (f: File) => {
     setError('');
     try {
-      const { doc: next, errors } = checkStoryboard(JSON.parse(await f.text()));
+      // Match the server import path: old narration strings become stable parts before validation.
+      const { doc: next, errors } = checkStoryboard(upgradeStoryboard(JSON.parse(await f.text())));
       if (!next) throw new Error(`Not a storyboard: ${errors.slice(0, 4).join(' ')}`);
       if (boards?.some(b => b.name === next.id) && !confirm(`Replace “${next.title}” with this cut? The look and the shots of scenes that are still in it carry over.`)) return;
       await boardApi.import(next);

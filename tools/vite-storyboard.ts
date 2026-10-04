@@ -219,10 +219,13 @@ export function storyboardApi(): Plugin {
             }
             if (what === 'findings') return reply(res, 200, await changeFindings(name, body as FindingChange));
             if (what === 'prepare') return reply(res, 200, await prepareForReview(name));
-            if (what === 'prepare/discard') { await discardPreparation(name); return reply(res, 200, { ok: true }); }
+            if (what === 'prepare/discard') {
+              if (typeof body.proposal !== 'string') return reply(res, 400, { error: 'Say which preparation you reviewed.' });
+              await discardPreparation(name, body.proposal); return reply(res, 200, { ok: true });
+            }
             if (what === 'prepare/accept') {
-              if (!Number.isInteger(body.revision)) return reply(res, 400, { error: 'Say which revision the preparation was reviewed on.' });
-              return reply(res, 200, await acceptPreparation(name, body.revision as number));
+              if (!Number.isInteger(body.revision) || typeof body.proposal !== 'string') return reply(res, 400, { error: 'Say which revision and preparation you reviewed.' });
+              return reply(res, 200, await acceptPreparation(name, body.revision as number, body.proposal));
             }
             if (what === 'accept') {
               if (!Number.isInteger(body.revision)) return reply(res, 400, { error: 'Say which revision you reviewed.' });

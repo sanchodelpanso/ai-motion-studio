@@ -1,6 +1,6 @@
 // Preparing a plan written before planning v5 for review and visual direction: a model proposes what such plans
 // lacked (the entities, each scene's purpose, assumptions, what it establishes and its link, the narration part
-// each beat and type cue lands with, a reason and a length for each pause) without changing anything the plan
+// each beat and type cue lands with, and a reason for each pause) without changing anything the plan
 // says. It is a proposal, made against one revision of the plan and shown before it is kept; keeping it is one
 // revision. Cue times stay as they are: anchoring a cue says what it lands with, the timing step moves it.
 import { boardPrompt, slug, type BoardRequest } from './generate.ts';
@@ -19,10 +19,12 @@ export interface ScenePreparation {
   /** One per type cue, in order. */
   type: ProposedAnchor[];
   /** Per pause part id. */
-  pauses: Record<string, { reason: PauseReason; seconds: number }>;
+  pauses: Record<string, { reason: PauseReason }>;
 }
 
 export interface Preparation {
+  /** The exact proposal the creator reviewed, distinct from another proposal on the same plan revision. */
+  id: string;
   board: string;
   /** The plan revision it was made against: keeping it is refused once the plan has moved on. */
   revision: number;
@@ -65,7 +67,7 @@ The plan below was written before plans named their entities, linked their scene
       "purpose": "…", "assumes": ["…"], "establishes": ["…"], "link": "…",
       "beats": [{"says": "<part id>", "at": "start", "attend": "<entity id>"}, …],
       "type": [{"says": "<part id>", "at": "start"}, …],
-      "pauses": {"<pause part id>": {"reason": "${PAUSE_REASONS.join(' | ')}", "seconds": 2}}
+      "pauses": {"<pause part id>": {"reason": "${PAUSE_REASONS.join(' | ')}"}}
     },
     … every scene, by its id
   }
@@ -75,7 +77,7 @@ The plan below was written before plans named their entities, linked their scene
 - "link": how the scene leads into the next one, as the narration has it now. Where the narration makes no connection, begin with "No link:" and say what changes between them; the review decides what to do about it. For the last scene, how the video closes.
 - "beats": exactly one per beat listed above, in the same order. "says" is the id of the narration part the beat lands with: the words it illustrates, which are usually the ones spoken at its time. "at": "end" when it lands as those words finish (a result after its explanation), otherwise "start". "attend": the entity the eye should go to, if one.
 - "type": exactly one per type cue listed, the same way.
-- "pauses": every pause part, with the reason it holds (the viewer reads, predicts, compares, observes a change, or moves to a new idea) and the seconds that reason needs.`,
+- "pauses": every pause part, with the reason it holds (the viewer reads, predicts, compares, observes a change, or moves to a new idea). Keep its current estimated duration; measured timing changes durations later.`,
   ].join('\n\n');
 }
 
@@ -114,9 +116,9 @@ export function readPreparation(raw: unknown, doc: StoryboardDoc): { entities?: 
     for (const n of s.narration) {
       if (!isPause(n)) continue;
       const q = ((p.pauses && typeof p.pauses === 'object' ? p.pauses : {}) as Record<string, Record<string, unknown>>)[n.id];
-      const reason = PAUSE_REASONS.find(x => x === q?.reason), seconds = Number(q?.seconds);
-      if (!reason || !(seconds >= 0.3 && seconds <= 20)) { errors.push(`${where}: pause ${n.id} needs a reason (${PAUSE_REASONS.join(', ')}) and 0.3 to 20 seconds.`); continue; }
-      pauses[n.id] = { reason, seconds: Math.round(seconds * 10) / 10 };
+      const reason = PAUSE_REASONS.find(x => x === q?.reason);
+      if (!reason) { errors.push(`${where}: pause ${n.id} needs a reason (${PAUSE_REASONS.join(', ')}).`); continue; }
+      pauses[n.id] = { reason };
     }
     const purpose = text(p.purpose), link = text(p.link);
     if (!purpose || !link) errors.push(`${where} needs a purpose and a link.`);
@@ -141,11 +143,8 @@ export function applyPreparation(doc: StoryboardDoc, prep: Pick<Preparation, 'en
         link: p.link,
         ...(p.assumes.length ? { assumes: p.assumes } : {}),
         ...(p.establishes.length ? { establishes: p.establishes } : {}),
-        narration: s.narration.map(n => {
-          if (!isPause(n) || !p.pauses[n.id]) return n;
-          const { weight: _, ...rest } = n;
-          return { ...rest, ...p.pauses[n.id] };
-        }),
+        // Keep the existing weight/seconds exactly: preparation explains a hold, while measured timing sizes it.
+        narration: s.narration.map(n => !isPause(n) || !p.pauses[n.id] ? n : { ...n, reason: p.pauses[n.id].reason }),
         ...(beats.length && { beats: anchored(beats, p.beats) }),
         ...(s.type?.length && { type: anchored(s.type, p.type) }),
       };

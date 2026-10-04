@@ -337,9 +337,12 @@ export function normalizeBoard(raw: unknown, id: string, look?: string, target?:
   const chapters: StoryboardDoc['chapters'] = (Array.isArray(r.chapters) ? r.chapters as Record<string, unknown>[] : [])
     .map(c => ({ id: slug(text(c?.id) || text(c?.name)), name: text(c?.name) || text(c?.title), title: text(c?.title) || text(c?.name) }))
     .filter(c => c.id && c.name && c.title);
+  const rawEntities = Array.isArray(r.entities) ? r.entities : [];
   const entities = entitiesFrom(r.entities), known = entities.length ? new Set(entities.map(e => e.id)) : null;
 
   const ids = new Set<string>(), problems: string[] = [];
+  if (!rawEntities.length) problems.push('"entities" is missing or empty.');
+  else if (entities.length !== rawEntities.length || entities.some(e => !e.means.trim())) problems.push('"entities" must give each entity a unique id, name and meaning.');
   let start = 0;
   const scenes: StoryScene[] = rawScenes.map((s, i) => {
     let sceneId = slug(text(s.id) || text(s.title)) || `scene-${i + 1}`;
@@ -351,6 +354,14 @@ export function normalizeBoard(raw: unknown, id: string, look?: string, target?:
     if (!chapters.some(c => c.id === chapter)) chapter = chapters.at(-1)?.id ?? 'main';
     const { scene, errors } = sceneFrom(s, i, { id: sceneId, category, chapter, start, entities: known });
     problems.push(...errors);
+    const where = `Scene "${sceneId}"`;
+    if (!scene.purpose) problems.push(`${where} needs a purpose.`);
+    if (!Array.isArray(s.assumes) || !(s.assumes as unknown[]).every(x => typeof x === 'string')) problems.push(`${where} needs an "assumes" list (it may be empty).`);
+    if (!Array.isArray(s.establishes) || !strings(s.establishes).length) problems.push(`${where} needs at least one thing it establishes.`);
+    if (!scene.link) problems.push(`${where} needs a link to the next scene, or how the video closes.`);
+    if (!scene.beats?.length) problems.push(`${where} needs at least one beat.`);
+    else if (scene.beats.some(c => !c[2])) problems.push(`${where}: every beat must say which narration item it lands with.`);
+    if (scene.type?.some(c => !c[2])) problems.push(`${where}: every type cue must say which narration item it lands with.`);
     start = scene.end;
     return scene;
   });

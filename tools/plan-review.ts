@@ -2,6 +2,7 @@
 // plan's revision log (storyboards/revisions/<id>.json, kept beside the board and with it in Git). Entry 0 is the
 // plan as it was written; every change after it is an entry with what it changed, field by field. The board's
 // review says which entry it is at, so an edit made on an older one is refused rather than lost.
+import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { applyPreparation, preparePrompt, readPreparation, type Preparation } from '../src/storyboard/prepare.ts';
 import { RENDERS_DIR } from './scene-store.ts';
@@ -206,7 +207,11 @@ const preparing = new Set<string>();
 
 /** The preparation proposed for a board and not kept or discarded yet, or null. */
 export async function readPreparationProposal(board: string): Promise<Preparation | null> {
-  try { return JSON.parse(await readFile(preparationPath(board), 'utf8')) as Preparation; } catch { return null; }
+  try {
+    const proposal = JSON.parse(await readFile(preparationPath(board), 'utf8')) as Preparation;
+    // The first Step 1 proposal predates ids. Identify it stably without modifying the saved proposal.
+    return proposal.id ? proposal : { ...proposal, id: `legacy-${proposal.revision}-${proposal.at}` };
+  } catch { return null; }
 }
 
 /**
@@ -237,9 +242,12 @@ export function prepareForReview(board: string): Promise<Preparation> {
           const read = readPreparation(extractJson(reply.content), doc);
           if (read.entities && read.scenes) {
             const guidance: GuidanceStamp = { prompt, hash, cards, engine, model, ...(effort && { effort }), at: Date.now(), ...(cost && { cost }) };
-            const proposal: Preparation = { board, revision: doc.review?.revision ?? 0, at: Date.now(), entities: read.entities, scenes: read.scenes, guidance, ...(cost && { cost }) };
-            await mkdir(path.dirname(preparationPath(board)), { recursive: true });
-            await writeFile(preparationPath(board), `${JSON.stringify(proposal, null, 2)}\n`);
+            const proposal: Preparation = { id: randomUUID(), board, revision: doc.review?.revision ?? 0, at: Date.now(), entities: read.entities, scenes: read.scenes, guidance, ...(cost && { cost }) };
+            // In the board's queue, so it cannot land between a keep's check of the proposal and its removal.
+            await serially(board, async () => {
+              await mkdir(path.dirname(preparationPath(board)), { recursive: true });
+              await writeFile(preparationPath(board), `${JSON.stringify(proposal, null, 2)}\n`);
+            });
             return proposal;
           }
           errors = read.errors;
@@ -255,10 +263,12 @@ export function prepareForReview(board: string): Promise<Preparation> {
 }
 
 /** Keep the proposed preparation as one revision (author "review"), if the plan is still at the revision it was made on. */
-export function acceptPreparation(board: string, revision: number, onSaved?: (board: string) => void) {
+export function acceptPreparation(board: string, revision: number, proposalId: string, onSaved?: (board: string) => void) {
   return serially(board, async () => {
+    if (preparing.has(board)) throw fail(409, 'A new preparation is still being written. Wait for it, then review that proposal.');
     const proposal = await readPreparationProposal(board);
     if (!proposal || proposal.board !== board) throw fail(404, 'There is no preparation to keep. Prepare the plan first.');
+    if (proposal.id !== proposalId) throw fail(409, 'This is not the preparation currently waiting to be kept. Review the newer proposal first.');
     let before: StoryboardDoc | null = null;
     const saved = await updateStoryboard(board, doc => {
       if (!doc) throw fail(404, `No storyboard "${board}".`);
@@ -282,7 +292,15 @@ export function acceptPreparation(board: string, revision: number, onSaved?: (bo
   });
 }
 
-export const discardPreparation = (board: string) => rm(preparationPath(board), { force: true });
+export function discardPreparation(board: string, proposalId: string) {
+  return serially(board, async () => {
+    if (preparing.has(board)) throw fail(409, 'A new preparation is still being written. Wait for it, then review that proposal.');
+    const proposal = await readPreparationProposal(board);
+    if (!proposal) return;
+    if (proposal.id !== proposalId) throw fail(409, 'This is not the preparation currently waiting to be discarded. Review the newer proposal first.');
+    await rm(preparationPath(board), { force: true });
+  });
+}
 
 /** A change to a board's findings: one added, one settled or reopened, one removed. */
 export interface FindingChange {

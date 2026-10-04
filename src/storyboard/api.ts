@@ -427,8 +427,8 @@ export const planApi = {
   /** A plan from before planning v5 prepared for review: entities, links, anchors, pause reasons. Proposed, not saved. */
   preparation: (name: string) => fetch(board(name, 'prepare')).then(r => json<{ proposal: Preparation | null }>(r)),
   prepare: (name: string) => fetch(board(name, 'prepare'), send('POST', {})).then(r => json<Preparation>(r)),
-  keepPreparation: (name: string, revision: number) => fetch(board(name, 'prepare/accept'), send('POST', { revision })).then(r => json<StoryboardDoc>(r)),
-  discardPreparation: (name: string) => fetch(board(name, 'prepare/discard'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
+  keepPreparation: (name: string, revision: number, proposal: string) => fetch(board(name, 'prepare/accept'), send('POST', { revision, proposal })).then(r => json<StoryboardDoc>(r)),
+  discardPreparation: (name: string, proposal: string) => fetch(board(name, 'prepare/discard'), send('POST', { proposal })).then(r => json<{ ok: boolean }>(r)),
 };
 
 /** The video in a look, in 2D: tries, more scenes, connecting them, and the look it is produced in. */

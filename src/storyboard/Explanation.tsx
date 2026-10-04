@@ -70,8 +70,8 @@ export default function Explanation({ doc, onRefresh, onSeek }: Props) {
     try { await work(); } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
   };
   const prepare = () => run('preparing', async () => setProposal(await planApi.prepare(doc.id)));
-  const keep = () => run('keeping', async () => { await planApi.keepPreparation(doc.id, revision); setProposal(null); onRefresh(); });
-  const discard = () => run('keeping', async () => { await planApi.discardPreparation(doc.id); setProposal(null); });
+  const keep = () => proposal && run('keeping', async () => { await planApi.keepPreparation(doc.id, revision, proposal.id); setProposal(null); onRefresh(); });
+  const discard = () => proposal && run('keeping', async () => { await planApi.discardPreparation(doc.id, proposal.id); setProposal(null); });
 
   const linked = doc.scenes.filter(s => s.purpose && s.link).length, needs = needsPreparation(doc);
   const stale = !!proposal && proposal.revision !== revision;
