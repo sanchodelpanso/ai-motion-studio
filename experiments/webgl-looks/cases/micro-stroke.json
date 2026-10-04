@@ -1,0 +1,33 @@
+{
+ "id": "micro-stroke",
+ "title": "Ellipse strokes: front half (butt) and full ring",
+ "gate": 0,
+ "kind": "webgl",
+ "webgl": {
+  "look": "white-blue-isomentrics-v1",
+  "scene": "micro-stroke"
+ },
+ "times": [
+  0
+ ],
+ "duration": 1,
+ "canvas": {
+  "fixture": "white-blue-isomentrics--v1--shards-split-apart",
+  "plain": "#F6F7F9",
+  "code": "function draw(c, s, d) {\n  c.lineCap = 'butt';\n  c.lineWidth = 7; c.strokeStyle = P.side; c.beginPath(); c.ellipse(500, 450, 200, 100, 0, Math.PI, 0, true); c.stroke();\n  c.lineWidth = 4; c.strokeStyle = P.dark; c.beginPath(); c.ellipse(1100, 450, 200, 100, 0, 0, Math.PI * 2); c.stroke();\n}"
+ },
+ "regions": {
+  "front arc": [
+   290,
+   440,
+   420,
+   120
+  ],
+  "ring": [
+   890,
+   340,
+   420,
+   220
+  ]
+ }
+}

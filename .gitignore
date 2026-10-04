@@ -9,3 +9,6 @@ scenes/.history/
 # Blender shots: the .blend is the project; its backups and simulation caches are rebuilt from it.
 *.blend1
 blender/shots/*/cache*/
+
+# Scratch output of the WebGL look experiment
+experiments/webgl-looks/.work/

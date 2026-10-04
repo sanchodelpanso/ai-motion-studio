@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "chip-camera-study",
+  "look": "white-blue-experiment",
+  "frame": { "width": 1600, "height": 900 },
+  "duration": 6,
+  "seed": 1,
+  "background": { "color": "paper", "space": "screen" },
+  "nodes": [
+    { "id": "assembly", "kind": "group", "position": [0, 0, 0] },
+    {
+      "id": "chip", "parent": "assembly", "kind": "box",
+      "size": [620, 40, 420], "position": [0, 20, 0], "material": "chip"
+    },
+    {
+      "id": "token-0", "parent": "assembly", "kind": "cylinder",
+      "radius": 32, "height": 12, "position": [-180, 46, 0], "material": "token"
+    }
+  ],
+  "graphics": [
+    {
+      "id": "title", "kind": "text", "space": "screen",
+      "position": [80, 100], "text": "FETCH · EXECUTE", "style": "heading"
+    }
+  ],
+  "camera": {
+    "projection": "orthographic", "rig": "orbit", "target": [0, 0, 0],
+    "distance": 1800, "yawDeg": 45, "elevationDeg": 35.2643897,
+    "viewHeight": 900, "near": 1, "far": 4000
+  },
+  "tracks": [
+    {
+      "target": "token-0", "property": "position",
+      "keys": [
+        { "time": 0, "value": [-180, 46, 0] },
+        { "time": 1.5, "value": [-180, 46, 0], "ease": "linear" },
+        { "time": 2.4, "value": [180, 46, 0], "ease": "eio" }
+      ]
+    },
+    {
+      "target": "$camera", "property": "yawDeg",
+      "keys": [
+        { "time": 0, "value": 45 },
+        { "time": 3, "value": 45, "ease": "linear" },
+        { "time": 5, "value": 60, "ease": "eio" },
+        { "time": 6, "value": 60, "ease": "linear" }
+      ]
+    }
+  ]
+}

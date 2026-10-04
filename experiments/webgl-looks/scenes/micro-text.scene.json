@@ -1,0 +1,56 @@
+{
+ "schemaVersion": 1,
+ "id": "micro-text",
+ "look": "white-blue-isomentrics-v1",
+ "frame": {
+  "width": 1600,
+  "height": 900
+ },
+ "duration": 1,
+ "seed": 1,
+ "background": {
+  "color": "bg",
+  "space": "screen"
+ },
+ "nodes": [],
+ "graphics": [
+  {
+   "id": "headline",
+   "kind": "text",
+   "space": "screen",
+   "position": [
+    200,
+    300
+   ],
+   "text": "ONE DATABASE",
+   "style": "headline-80"
+  },
+  {
+   "id": "callout",
+   "kind": "text",
+   "space": "screen",
+   "position": [
+    200,
+    420
+   ],
+   "text": "Shard 1",
+   "style": "callout-26"
+  }
+ ],
+ "camera": {
+  "projection": "orthographic",
+  "rig": "orbit",
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "distance": 3000,
+  "yawDeg": 0,
+  "elevationDeg": 0,
+  "viewHeight": 900,
+  "near": 1,
+  "far": 6000
+ },
+ "tracks": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "db-cylinder-zoom",
+ "title": "Database stack under the scene's 0 s camera (800, 470, ×1.05)",
+ "gate": 1,
+ "kind": "webgl",
+ "webgl": {
+  "look": "white-blue-isomentrics-v1",
+  "scene": "db-cylinder-zoom"
+ },
+ "times": [
+  0
+ ],
+ "duration": 1,
+ "canvas": {
+  "fixture": "white-blue-isomentrics--v1--shards-split-apart",
+  "plain": "#F6F7F9",
+  "code": "function draw(c, s, d) {\n  camera(c, s, [[0, 800, 470, 1.05]]);\n  pedestal(c, 800, 470, 120, 1);\n  const hubTop = 470 - 120 * 0.24;\n  for (let i = 0; i < 3; i++) cylinder(c, 800, hubTop - i * 64, 72, 64, 1, { bands: 2 });\n}"
+ }
+}

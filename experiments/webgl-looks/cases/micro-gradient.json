@@ -1,0 +1,40 @@
+{
+ "id": "micro-gradient",
+ "title": "Gradients, with and without dither",
+ "gate": 0,
+ "kind": "webgl",
+ "webgl": {
+  "look": "white-blue-isomentrics-v1",
+  "scene": "micro-gradient"
+ },
+ "times": [
+  0
+ ],
+ "duration": 1,
+ "canvas": {
+  "fixture": "white-blue-isomentrics--v1--shards-split-apart",
+  "plain": "#F6F7F9",
+  "code": "function draw(c, s, d) {\n  const rows = [[['#FFFFFF', 0], [P.face, 0.55], [P.lit, 1]], [[P.side, 0], [P.side, 0.7], [P.dark, 1]], [['#FFFFFF', 0], [P.face, 0.55], [P.lit, 1]]];\n  rows.forEach((stops, i) => { const g = c.createLinearGradient(200, 0, 1400, 0); stops.forEach(([col, at]) => g.addColorStop(at, col)); c.fillStyle = g; c.fillRect(200, 100 + i * 250, 1200, 200); });\n}"
+ },
+ "regions": {
+  "drum-side (dithered)": [
+   200,
+   100,
+   1200,
+   200
+  ],
+  "drum-band (dithered)": [
+   200,
+   350,
+   1200,
+   200
+  ],
+  "drum-side (not dithered)": [
+   200,
+   600,
+   1200,
+   200
+  ]
+ },
+ "note": "The third row is drawn without dither in WebGL on purpose: it shows what the dither accounts for."
+}

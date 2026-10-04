@@ -1,0 +1,33 @@
+{
+ "id": "micro-shadow",
+ "title": "Swept-hull shadow, full and half opacity",
+ "gate": 0,
+ "kind": "webgl",
+ "webgl": {
+  "look": "white-blue-isomentrics-v1",
+  "scene": "micro-shadow"
+ },
+ "times": [
+  0
+ ],
+ "duration": 1,
+ "canvas": {
+  "fixture": "white-blue-isomentrics--v1--shards-split-apart",
+  "plain": "#F6F7F9",
+  "code": "function draw(c, s, d) {\n  \n  const caster = (x, y, a) => {\n    castShadow(c, _elPts(x, y, 150, 75), 120, 60, a);\n    _cylSide(c, x, y, 150, 75, 80, P.side);\n    c.beginPath(); c.ellipse(x, y - 80, 150, 75, 0, 0, Math.PI * 2); c.fillStyle = P.top; c.fill();\n  };\n  caster(560, 470, 1);\n  caster(1100, 470, 0.5);\n}"
+ },
+ "regions": {
+  "shadow a (outside body)": [
+   600,
+   470,
+   260,
+   170
+  ],
+  "shadow b (outside body)": [
+   1140,
+   470,
+   260,
+   170
+  ]
+ }
+}

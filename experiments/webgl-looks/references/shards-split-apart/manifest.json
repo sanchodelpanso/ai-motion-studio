@@ -1,0 +1,38 @@
+{
+ "fixture": "white-blue-isomentrics/v1/shards-split-apart",
+ "hashes": {
+  "style": "8404f7d350955e7e28695dd48638ad8eeefebe80a33d9439cd70b0f5e3e4c0c5",
+  "code": "aabbebad6ef34f0374887f1fc3283f6ca65e97cddfdc695d4cb4c18428c3cc16",
+  "frameSource": "c227f63bd652faebe1630e9371498c805cb0ff910b69aa4ff4a2864087e49784"
+ },
+ "frame": {
+  "width": 1600,
+  "height": 900
+ },
+ "times": [
+  0,
+  0.25,
+  0.75,
+  1.25,
+  1.75,
+  2,
+  2.25,
+  2.75,
+  3.25,
+  3.75,
+  4.25,
+  4.5,
+  4.75,
+  5.25,
+  5.75,
+  6,
+  6.25,
+  6.75,
+  6.99
+ ],
+ "captured": "2026-10-04T22:17:57.908Z",
+ "environment": "chromium 151.0.7922.34",
+ "executable": "/Users/osalivonenko/Library/Caches/ms-playwright/chromium-1234/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+ "raster": "GPU-accelerated Canvas 2D: one fresh canvas per frame, read back once",
+ "repeatDrift": 0
+}

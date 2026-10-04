@@ -1,0 +1,17 @@
+{
+ "id": "baseline-shards",
+ "title": "Harness check: live Canvas vs frozen references",
+ "gate": 0,
+ "kind": "baseline",
+ "canvas": {
+  "fixture": "white-blue-isomentrics--v1--shards-split-apart"
+ },
+ "times": [
+  0,
+  2.25,
+  4.5,
+  6.75
+ ],
+ "duration": 7,
+ "note": "The lab must reproduce the frozen PNGs byte for byte, or no other comparison can be trusted."
+}

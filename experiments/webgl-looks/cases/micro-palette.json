@@ -1,0 +1,27 @@
+{
+ "id": "micro-palette",
+ "title": "Opaque palette fills",
+ "gate": 0,
+ "kind": "webgl",
+ "webgl": {
+  "look": "white-blue-isomentrics-v1",
+  "scene": "micro-palette"
+ },
+ "times": [
+  0
+ ],
+ "duration": 1,
+ "canvas": {
+  "fixture": "white-blue-isomentrics--v1--shards-split-apart",
+  "plain": "#F6F7F9",
+  "code": "function draw(c, s, d) {\n  [P.side, P.dark, P.lit, P.tint, P.shade2, P.face, P.head, P.text].forEach((col, i) => { c.fillStyle = col; c.fillRect(100 + i * 175, 300, 150, 300); });\n}"
+ },
+ "regions": {
+  "swatches": [
+   100,
+   300,
+   1375,
+   300
+  ]
+ }
+}

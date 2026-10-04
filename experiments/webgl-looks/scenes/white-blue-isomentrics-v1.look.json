@@ -1,0 +1,212 @@
+{
+ "schemaVersion": 1,
+ "id": "white-blue-isomentrics-v1",
+ "palette": {
+  "bg": "#F6F7F9",
+  "white": "#FFFFFF",
+  "top": "#FFFFFF",
+  "face": "#EEF2FC",
+  "lit": "#8FA8EC",
+  "side": "#2F5BD6",
+  "dark": "#1E3FA8",
+  "tint": "#DCE4F8",
+  "shade2": "#C9D3EE",
+  "head": "#1F2328",
+  "text": "#9AA0A8",
+  "grid": "#E3E6EB",
+  "muted": "#9AA0A8"
+ },
+ "materials": {
+  "drum-side": {
+   "model": "gradient",
+   "stops": [
+    [
+     0,
+     "white"
+    ],
+    [
+     0.55,
+     "face"
+    ],
+    [
+     1,
+     "lit"
+    ]
+   ],
+   "axis": "view-x",
+   "follow": "view",
+   "dither": "ordered-8x8"
+  },
+  "drum-top": {
+   "model": "solid",
+   "color": "top"
+  },
+  "drum-band": {
+   "model": "gradient",
+   "stops": [
+    [
+     0,
+     "side"
+    ],
+    [
+     0.7,
+     "side"
+    ],
+    [
+     1,
+     "dark"
+    ]
+   ],
+   "axis": "view-x",
+   "follow": "view",
+   "dither": "ordered-8x8"
+  },
+  "drum-rim": {
+   "model": "solid",
+   "color": "side"
+  },
+  "drum-inner-ring": {
+   "model": "solid",
+   "color": "tint"
+  },
+  "pedestal-base": {
+   "model": "gradient",
+   "stops": [
+    [
+     0,
+     "side"
+    ],
+    [
+     0.6,
+     "side"
+    ],
+    [
+     1,
+     "dark"
+    ]
+   ],
+   "axis": "view-x",
+   "follow": "view",
+   "dither": "ordered-8x8"
+  },
+  "pedestal-collar": {
+   "model": "gradient",
+   "stops": [
+    [
+     0,
+     "white"
+    ],
+    [
+     1,
+     "tint"
+    ]
+   ],
+   "axis": "view-x",
+   "follow": "view",
+   "dither": "ordered-8x8"
+  },
+  "pedestal-top": {
+   "model": "solid",
+   "color": "top"
+  },
+  "pedestal-ring": {
+   "model": "solid",
+   "color": "face"
+  },
+  "flat-side": {
+   "model": "solid",
+   "color": "side"
+  },
+  "flat-dark": {
+   "model": "solid",
+   "color": "dark"
+  },
+  "flat-top": {
+   "model": "solid",
+   "color": "top"
+  },
+  "drum-side-plain": {
+   "model": "gradient",
+   "stops": [
+    [
+     0,
+     "white"
+    ],
+    [
+     0.55,
+     "face"
+    ],
+    [
+     1,
+     "lit"
+    ]
+   ],
+   "axis": "view-x",
+   "follow": "view",
+   "dither": "none"
+  },
+  "swatch-side": {
+   "model": "solid",
+   "color": "side"
+  },
+  "swatch-dark": {
+   "model": "solid",
+   "color": "dark"
+  },
+  "swatch-lit": {
+   "model": "solid",
+   "color": "lit"
+  },
+  "swatch-tint": {
+   "model": "solid",
+   "color": "tint"
+  },
+  "swatch-shade2": {
+   "model": "solid",
+   "color": "shade2"
+  },
+  "swatch-face": {
+   "model": "solid",
+   "color": "face"
+  },
+  "swatch-head": {
+   "model": "solid",
+   "color": "head"
+  },
+  "swatch-text": {
+   "model": "solid",
+   "color": "text"
+  }
+ },
+ "shadows": {
+  "soft": {
+   "model": "swept-hull",
+   "color": "shade2",
+   "opacity": 0.75,
+   "blur": 9,
+   "blurUnits": "output-px"
+  }
+ },
+ "textStyles": {
+  "headline-80": {
+   "fontFamily": "'Archivo Variable', 'DM Sans Variable', sans-serif",
+   "fontWeight": 800,
+   "fontSize": 80,
+   "units": "logical-px",
+   "color": "head",
+   "align": "left",
+   "baseline": "alphabetic",
+   "letterSpacing": 0
+  },
+  "callout-26": {
+   "fontFamily": "'Archivo Variable', 'DM Sans Variable', sans-serif",
+   "fontWeight": 800,
+   "fontSize": 26,
+   "units": "logical-px",
+   "color": "head",
+   "align": "left",
+   "baseline": "alphabetic",
+   "letterSpacing": 0
+  }
+ }
+}

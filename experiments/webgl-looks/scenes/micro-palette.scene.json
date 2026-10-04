@@ -1,0 +1,154 @@
+{
+ "schemaVersion": 1,
+ "id": "micro-palette",
+ "look": "white-blue-isomentrics-v1",
+ "frame": {
+  "width": 1600,
+  "height": 900
+ },
+ "duration": 1,
+ "seed": 1,
+ "background": {
+  "color": "bg",
+  "space": "screen"
+ },
+ "nodes": [
+  {
+   "id": "swatch-side",
+   "kind": "box",
+   "size": [
+    150,
+    300,
+    10
+   ],
+   "position": [
+    -625,
+    0,
+    0
+   ],
+   "material": "swatch-side"
+  },
+  {
+   "id": "swatch-dark",
+   "kind": "box",
+   "size": [
+    150,
+    300,
+    10
+   ],
+   "position": [
+    -450,
+    0,
+    0
+   ],
+   "material": "swatch-dark"
+  },
+  {
+   "id": "swatch-lit",
+   "kind": "box",
+   "size": [
+    150,
+    300,
+    10
+   ],
+   "position": [
+    -275,
+    0,
+    0
+   ],
+   "material": "swatch-lit"
+  },
+  {
+   "id": "swatch-tint",
+   "kind": "box",
+   "size": [
+    150,
+    300,
+    10
+   ],
+   "position": [
+    -100,
+    0,
+    0
+   ],
+   "material": "swatch-tint"
+  },
+  {
+   "id": "swatch-shade2",
+   "kind": "box",
+   "size": [
+    150,
+    300,
+    10
+   ],
+   "position": [
+    75,
+    0,
+    0
+   ],
+   "material": "swatch-shade2"
+  },
+  {
+   "id": "swatch-face",
+   "kind": "box",
+   "size": [
+    150,
+    300,
+    10
+   ],
+   "position": [
+    250,
+    0,
+    0
+   ],
+   "material": "swatch-face"
+  },
+  {
+   "id": "swatch-head",
+   "kind": "box",
+   "size": [
+    150,
+    300,
+    10
+   ],
+   "position": [
+    425,
+    0,
+    0
+   ],
+   "material": "swatch-head"
+  },
+  {
+   "id": "swatch-text",
+   "kind": "box",
+   "size": [
+    150,
+    300,
+    10
+   ],
+   "position": [
+    600,
+    0,
+    0
+   ],
+   "material": "swatch-text"
+  }
+ ],
+ "graphics": [],
+ "camera": {
+  "projection": "orthographic",
+  "rig": "orbit",
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "distance": 3000,
+  "yawDeg": 0,
+  "elevationDeg": 0,
+  "viewHeight": 900,
+  "near": 1,
+  "far": 6000
+ },
+ "tracks": []
+}

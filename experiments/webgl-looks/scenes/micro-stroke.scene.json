@@ -1,0 +1,62 @@
+{
+ "schemaVersion": 1,
+ "id": "micro-stroke",
+ "look": "white-blue-isomentrics-v1",
+ "frame": {
+  "width": 1600,
+  "height": 900
+ },
+ "duration": 1,
+ "seed": 1,
+ "background": {
+  "color": "bg",
+  "space": "screen"
+ },
+ "nodes": [
+  {
+   "id": "front-arc",
+   "kind": "circle-stroke",
+   "radius": 200,
+   "position": [
+    -300,
+    0,
+    0
+   ],
+   "width": 7,
+   "material": "flat-side",
+   "surface": "plane",
+   "arc": "view-front"
+  },
+  {
+   "id": "ring",
+   "kind": "circle-stroke",
+   "radius": 200,
+   "position": [
+    300,
+    0,
+    0
+   ],
+   "width": 4,
+   "material": "flat-dark",
+   "surface": "plane",
+   "arc": "full"
+  }
+ ],
+ "graphics": [],
+ "camera": {
+  "projection": "orthographic",
+  "rig": "orbit",
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "distance": 3000,
+  "yawDeg": 0,
+  "elevationDeg": 30,
+  "viewHeight": 900,
+  "near": 1,
+  "far": 6000
+ },
+ "tracks": []
+}

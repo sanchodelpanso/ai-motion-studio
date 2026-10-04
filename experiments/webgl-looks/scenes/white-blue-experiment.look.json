@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "white-blue-experiment",
+  "palette": {
+    "paper": "#F6F7F9",
+    "top": "#FFFFFF",
+    "side": "#2F5BD6",
+    "dark": "#1E3FA8",
+    "ink": "#1F2328"
+  },
+  "materials": {
+    "chip": {
+      "model": "face-palette",
+      "faces": {
+        "positiveY": "top", "negativeY": "dark",
+        "positiveX": "side", "negativeX": "side",
+        "positiveZ": "dark", "negativeZ": "side"
+      }
+    },
+    "token": { "model": "solid", "color": "side" }
+  },
+  "textStyles": {
+    "heading": {
+      "fontFamily": "Archivo Variable", "fontWeight": 800,
+      "fontSize": 40, "units": "logical-px", "color": "ink",
+      "align": "left", "baseline": "alphabetic", "letterSpacing": 0
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "micro-alpha",
+ "title": "Translucent overlap",
+ "gate": 0,
+ "kind": "webgl",
+ "webgl": {
+  "look": "white-blue-isomentrics-v1",
+  "scene": "micro-alpha"
+ },
+ "times": [
+  0
+ ],
+ "duration": 1,
+ "canvas": {
+  "fixture": "white-blue-isomentrics--v1--shards-split-apart",
+  "plain": "#F6F7F9",
+  "code": "function draw(c, s, d) {\n  c.globalAlpha = 0.5; c.fillStyle = P.side; c.fillRect(300, 200, 600, 400);\n  c.globalAlpha = 0.6; c.fillStyle = P.dark; c.fillRect(700, 350, 600, 400);\n}"
+ },
+ "regions": {
+  "a only": [
+   300,
+   200,
+   400,
+   150
+  ],
+  "overlap": [
+   700,
+   350,
+   200,
+   250
+  ],
+  "b only": [
+   900,
+   600,
+   400,
+   150
+  ]
+ }
+}

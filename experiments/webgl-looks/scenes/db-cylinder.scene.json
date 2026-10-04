@@ -1,0 +1,379 @@
+{
+ "schemaVersion": 1,
+ "id": "db-cylinder",
+ "look": "white-blue-isomentrics-v1",
+ "frame": {
+  "width": 1600,
+  "height": 900
+ },
+ "duration": 1,
+ "seed": 1,
+ "background": {
+  "color": "bg",
+  "space": "screen"
+ },
+ "nodes": [
+  {
+   "id": "hub",
+   "kind": "group",
+   "position": [
+    0,
+    0,
+    40
+   ]
+  },
+  {
+   "id": "hub/base",
+   "parent": "hub",
+   "kind": "cylinder",
+   "radius": 120,
+   "height": 20.6183,
+   "position": [
+    0,
+    10.3092,
+    0
+   ],
+   "material": {
+    "side": "pedestal-base"
+   },
+   "shadow": {
+    "style": "soft",
+    "sweep": [
+     63.36,
+     63.36
+    ],
+    "segments": 12
+   }
+  },
+  {
+   "id": "hub/collar",
+   "parent": "hub",
+   "kind": "cylinder",
+   "radius": 120,
+   "height": 12.6371,
+   "position": [
+    0,
+    26.9369,
+    0
+   ],
+   "material": {
+    "side": "pedestal-collar",
+    "top": "pedestal-top"
+   }
+  },
+  {
+   "id": "hub/ring",
+   "parent": "hub",
+   "kind": "circle-stroke",
+   "radius": 96,
+   "position": [
+    0,
+    33.2554,
+    0
+   ],
+   "width": 2,
+   "material": "pedestal-ring",
+   "surface": "plane",
+   "arc": "full"
+  },
+  {
+   "id": "drum-0",
+   "parent": "hub",
+   "kind": "group",
+   "position": [
+    0,
+    33.2554,
+    0
+   ]
+  },
+  {
+   "id": "drum-0/body",
+   "parent": "drum-0",
+   "kind": "cylinder",
+   "radius": 72,
+   "height": 73.9008,
+   "position": [
+    0,
+    36.9504,
+    0
+   ],
+   "material": {
+    "side": "drum-side",
+    "top": "drum-top"
+   },
+   "shadow": {
+    "style": "soft",
+    "sweep": [
+     57.6,
+     57.6
+    ],
+    "segments": 12
+   }
+  },
+  {
+   "id": "drum-0/band-0",
+   "parent": "drum-0",
+   "kind": "circle-stroke",
+   "radius": 72,
+   "position": [
+    0,
+    4.6188,
+    0
+   ],
+   "width": 7,
+   "material": "drum-band",
+   "surface": "cylinder",
+   "arc": "view-front"
+  },
+  {
+   "id": "drum-0/band-1",
+   "parent": "drum-0",
+   "kind": "circle-stroke",
+   "radius": 72,
+   "position": [
+    0,
+    69.282,
+    0
+   ],
+   "width": 7,
+   "material": "drum-band",
+   "surface": "cylinder",
+   "arc": "view-front"
+  },
+  {
+   "id": "drum-0/rim",
+   "parent": "drum-0",
+   "kind": "circle-stroke",
+   "radius": 72,
+   "position": [
+    0,
+    73.9008,
+    0
+   ],
+   "width": 4,
+   "material": "drum-rim",
+   "surface": "plane",
+   "arc": "full"
+  },
+  {
+   "id": "drum-0/inner-ring",
+   "parent": "drum-0",
+   "kind": "circle-stroke",
+   "radius": 44.64,
+   "position": [
+    0,
+    73.9008,
+    0
+   ],
+   "width": 2,
+   "material": "drum-inner-ring",
+   "surface": "plane",
+   "arc": "full"
+  },
+  {
+   "id": "drum-1",
+   "parent": "hub",
+   "kind": "group",
+   "position": [
+    0,
+    107.1562,
+    0
+   ]
+  },
+  {
+   "id": "drum-1/body",
+   "parent": "drum-1",
+   "kind": "cylinder",
+   "radius": 72,
+   "height": 73.9008,
+   "position": [
+    0,
+    36.9504,
+    0
+   ],
+   "material": {
+    "side": "drum-side",
+    "top": "drum-top"
+   },
+   "shadow": {
+    "style": "soft",
+    "sweep": [
+     57.6,
+     57.6
+    ],
+    "segments": 12
+   }
+  },
+  {
+   "id": "drum-1/band-0",
+   "parent": "drum-1",
+   "kind": "circle-stroke",
+   "radius": 72,
+   "position": [
+    0,
+    4.6188,
+    0
+   ],
+   "width": 7,
+   "material": "drum-band",
+   "surface": "cylinder",
+   "arc": "view-front"
+  },
+  {
+   "id": "drum-1/band-1",
+   "parent": "drum-1",
+   "kind": "circle-stroke",
+   "radius": 72,
+   "position": [
+    0,
+    69.282,
+    0
+   ],
+   "width": 7,
+   "material": "drum-band",
+   "surface": "cylinder",
+   "arc": "view-front"
+  },
+  {
+   "id": "drum-1/rim",
+   "parent": "drum-1",
+   "kind": "circle-stroke",
+   "radius": 72,
+   "position": [
+    0,
+    73.9008,
+    0
+   ],
+   "width": 4,
+   "material": "drum-rim",
+   "surface": "plane",
+   "arc": "full"
+  },
+  {
+   "id": "drum-1/inner-ring",
+   "parent": "drum-1",
+   "kind": "circle-stroke",
+   "radius": 44.64,
+   "position": [
+    0,
+    73.9008,
+    0
+   ],
+   "width": 2,
+   "material": "drum-inner-ring",
+   "surface": "plane",
+   "arc": "full"
+  },
+  {
+   "id": "drum-2",
+   "parent": "hub",
+   "kind": "group",
+   "position": [
+    0,
+    181.057,
+    0
+   ]
+  },
+  {
+   "id": "drum-2/body",
+   "parent": "drum-2",
+   "kind": "cylinder",
+   "radius": 72,
+   "height": 73.9008,
+   "position": [
+    0,
+    36.9504,
+    0
+   ],
+   "material": {
+    "side": "drum-side",
+    "top": "drum-top"
+   },
+   "shadow": {
+    "style": "soft",
+    "sweep": [
+     57.6,
+     57.6
+    ],
+    "segments": 12
+   }
+  },
+  {
+   "id": "drum-2/band-0",
+   "parent": "drum-2",
+   "kind": "circle-stroke",
+   "radius": 72,
+   "position": [
+    0,
+    4.6188,
+    0
+   ],
+   "width": 7,
+   "material": "drum-band",
+   "surface": "cylinder",
+   "arc": "view-front"
+  },
+  {
+   "id": "drum-2/band-1",
+   "parent": "drum-2",
+   "kind": "circle-stroke",
+   "radius": 72,
+   "position": [
+    0,
+    69.282,
+    0
+   ],
+   "width": 7,
+   "material": "drum-band",
+   "surface": "cylinder",
+   "arc": "view-front"
+  },
+  {
+   "id": "drum-2/rim",
+   "parent": "drum-2",
+   "kind": "circle-stroke",
+   "radius": 72,
+   "position": [
+    0,
+    73.9008,
+    0
+   ],
+   "width": 4,
+   "material": "drum-rim",
+   "surface": "plane",
+   "arc": "full"
+  },
+  {
+   "id": "drum-2/inner-ring",
+   "parent": "drum-2",
+   "kind": "circle-stroke",
+   "radius": 44.64,
+   "position": [
+    0,
+    73.9008,
+    0
+   ],
+   "width": 2,
+   "material": "drum-inner-ring",
+   "surface": "plane",
+   "arc": "full"
+  }
+ ],
+ "graphics": [],
+ "camera": {
+  "projection": "orthographic",
+  "rig": "orbit",
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "distance": 3000,
+  "yawDeg": 0,
+  "elevationDeg": 30,
+  "viewHeight": 900,
+  "near": 1,
+  "far": 6000
+ },
+ "tracks": []
+}

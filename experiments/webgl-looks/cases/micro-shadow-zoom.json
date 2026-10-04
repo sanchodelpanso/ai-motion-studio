@@ -1,0 +1,20 @@
+{
+ "id": "micro-shadow-zoom",
+ "title": "Swept-hull shadow under the 2D camera zoom (1.05)",
+ "gate": 0,
+ "kind": "webgl",
+ "webgl": {
+  "look": "white-blue-isomentrics-v1",
+  "scene": "micro-shadow-zoom"
+ },
+ "times": [
+  0
+ ],
+ "duration": 1,
+ "canvas": {
+  "fixture": "white-blue-isomentrics--v1--shards-split-apart",
+  "plain": "#F6F7F9",
+  "code": "function draw(c, s, d) {\n  camera(c, s, [[0, 800, 450, 1.05]]);\n  const caster = (x, y, a) => {\n    castShadow(c, _elPts(x, y, 150, 75), 120, 60, a);\n    _cylSide(c, x, y, 150, 75, 80, P.side);\n    c.beginPath(); c.ellipse(x, y - 80, 150, 75, 0, 0, Math.PI * 2); c.fillStyle = P.top; c.fill();\n  };\n  caster(560, 470, 1);\n  caster(1100, 470, 0.5);\n}"
+ },
+ "note": "Canvas blur ignores the transform, so the blur stays 9 output pixels while the shapes scale."
+}

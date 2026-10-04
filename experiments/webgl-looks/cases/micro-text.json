@@ -1,0 +1,33 @@
+{
+ "id": "micro-text",
+ "title": "Text edges",
+ "gate": 0,
+ "kind": "webgl",
+ "webgl": {
+  "look": "white-blue-isomentrics-v1",
+  "scene": "micro-text"
+ },
+ "times": [
+  0
+ ],
+ "duration": 1,
+ "canvas": {
+  "fixture": "white-blue-isomentrics--v1--shards-split-apart",
+  "plain": "#F6F7F9",
+  "code": "function draw(c, s, d) {\n  c.fillStyle = P.head; c.textAlign = 'left'; c.textBaseline = 'alphabetic';\n  c.font = FD(80, 800); c.fillText('ONE DATABASE', 200, 300);\n  c.font = FD(26, 800); c.fillText('Shard 1', 200, 420);\n}"
+ },
+ "regions": {
+  "headline": [
+   190,
+   220,
+   700,
+   100
+  ],
+  "callout": [
+   190,
+   390,
+   140,
+   40
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "db-cylinder",
+ "title": "Database stack and pedestal, reference view",
+ "gate": 1,
+ "kind": "webgl",
+ "webgl": {
+  "look": "white-blue-isomentrics-v1",
+  "scene": "db-cylinder"
+ },
+ "times": [
+  0
+ ],
+ "duration": 1,
+ "canvas": {
+  "fixture": "white-blue-isomentrics--v1--shards-split-apart",
+  "plain": "#F6F7F9",
+  "code": "function draw(c, s, d) {\n  pedestal(c, 800, 470, 120, 1);\n  const hubTop = 470 - 120 * 0.24;\n  for (let i = 0; i < 3; i++) cylinder(c, 800, hubTop - i * 64, 72, 64, 1, { bands: 2 });\n}"
+ },
+ "regions": {
+  "pedestal": [
+   670,
+   380,
+   260,
+   160
+  ],
+  "drums": [
+   720,
+   200,
+   160,
+   280
+  ],
+  "shadow side": [
+   860,
+   300,
+   160,
+   300
+  ]
+ }
+}
