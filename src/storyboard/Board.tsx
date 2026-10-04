@@ -296,6 +296,8 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
     if (workspace !== 'review' || r.top < 108 || r.bottom > innerHeight) workspaceTop.current?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
   };
   const goTo = (i: number) => seekTo(doc.scenes[i].start);
+  /** Make a scene the selected one without leaving the workspace: what a workspace acts on, not what the player shows. */
+  const pick = (i: number) => seek(doc.scenes[i].start);
 
   // Marking a range by dragging along the lane under the timeline, from anywhere on it, a note's band included.
   // A press without a drag picks the note it was on, or moves the playhead there.
@@ -527,9 +529,9 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       </div>
 
       <div id="workspace-panel-animatic" role="tabpanel" aria-labelledby="workspace-tab-animatic" hidden={workspace !== 'animatic'}>
-      <AnimaticPanel doc={doc} index={index} run={sketch} onRefresh={onRefresh} onSeek={goTo} />
+      <AnimaticPanel doc={doc} index={index} run={sketch} onRefresh={onRefresh} onSeek={pick} />
       <section aria-label="The 2D in its look" className="look-production">
-      <LookProduction doc={doc} index={index} run={look2d} onRefresh={onRefresh} onSeek={goTo} onChoose={() => openWorkspace('look')} />
+      <LookProduction doc={doc} index={index} run={look2d} onRefresh={onRefresh} onSeek={pick} onWatch={() => { setView('look'); goTo(index); }} onChoose={() => openWorkspace('look')} />
       </section>
       </div>
 

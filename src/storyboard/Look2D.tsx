@@ -243,13 +243,16 @@ interface ProductionProps {
   index: number;
   run: Look2DRun;
   onRefresh(): void;
+  /** Select a scene, staying in this workspace. */
   onSeek(index: number): void;
+  /** Play the selected scene in the player, in the look. */
+  onWatch(): void;
   /** Open the Look & style tab, where looks are tried and chosen. */
   onChoose(): void;
 }
 
 /** The 2D animatic tab: the video drawn in the look chosen, scene by scene or whole, and its scenes connected. */
-export function LookProduction({ doc, index, run, onRefresh, onSeek, onChoose }: ProductionProps) {
+export function LookProduction({ doc, index, run, onRefresh, onSeek, onWatch, onChoose }: ProductionProps) {
   const choice = useEngine({ tools: false });
   const { job, last, start, cancel } = run;
   const [direction, setDirection] = useState('');
@@ -319,7 +322,14 @@ export function LookProduction({ doc, index, run, onRefresh, onSeek, onChoose }:
           );
         })}
       </div>
-      <p className="hint">Watch it in the player with the <b>Look</b> view. Scenes not drawn in the look yet play their mock, in the look's colours.</p>
+      <div className="look-preview">
+        <SceneLoop doc={shown} index={index} playing onClick={onWatch} />
+        <div>
+          <strong>{pad2(index + 1)} {scene.title}</strong>
+          <p className="hint">{here ? `In the look${here.connected ? ', connected to the scene before' : ''}${stale(scene.id) ? ', but changed since it was drawn' : ''}.` : 'Not in the look yet: it plays its mock, in the look\'s colours.'} Pick a scene above to draw it or connect it.</p>
+          <button className="quiet" onClick={onWatch}>Watch it in the player</button>
+        </div>
+      </div>
       <textarea rows={2} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} aria-label="What to ask of the scenes drawn now"
         placeholder="Optional. e.g. Slower entrances; the formula sits on a paper card." />
       <EnginePicker choice={choice} disabled={!!job} />

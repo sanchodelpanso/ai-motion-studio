@@ -171,7 +171,13 @@ function placedAt(plan: MockScene, t: number): Placed[] {
       continue;
     }
     const b = bounds({ ...o, at: p })!;
-    out.push({ id: o.id, part: '', text: o.kind === 'box', what: o.kind === 'box' ? `${name} ("${texts.get(o.id) ?? o.text}")` : name, box: o.kind === 'icon' || o.kind === 'plot' ? [x - w / 2, y - h / 2, x + w / 2, y + h / 2] : b });
+    out.push({ id: o.id, part: '', text: false, what: name, box: o.kind === 'icon' || o.kind === 'plot' ? [x - w / 2, y - h / 2, x + w / 2, y + h / 2] : b });
+    // A box's own words, sized as the runtime fits them: something may sit on the box, never on these.
+    const words = o.kind === 'box' ? texts.get(o.id) ?? o.text ?? '' : '';
+    if (words) {
+      const size = Math.max(14, Math.min(44, h * 0.46, (w - 24) / Math.max(1, words.length * 0.58))), tw = textWidth(words, size);
+      out.push({ id: o.id, part: 'text', text: true, what: `${name}'s words ("${words}")`, box: [x - tw / 2, y - size * 0.4, x + tw / 2, y + size * 0.45] });
+    }
     const caption = texts.get(o.id) ?? o.text;
     if ((o.kind === 'icon' || o.kind === 'plot') && caption) {
       const tw = textWidth(caption, 24, true), cy = y + h / 2 + (o.kind === 'icon' ? 26 : 30);
@@ -195,14 +201,15 @@ export function layoutProblems(plan: MockScene, d: number): string[] {
   const times = [...new Set([...plan.steps.map(([t, verb, , args]) => t + (verb === 'move' ? Number(args?.dur ?? 0.6) : verb === 'count' ? Number(args?.dur ?? 1) : 0.45)), d - 0.05]
     .filter(t => t >= 0 && t <= d).map(t => Math.round(t * 100) / 100))].sort((a, b) => a - b);
   const on = new Map(plan.objects.map(o => [o.id, o.on]));
-  const meant = (a: string, b: string) => on.get(a) === b || on.get(b) === a;
+  const sits = (x: Placed, y: Placed) => on.get(x.id) === y.id;
   const box = (b: Placed['box']) => `x ${Math.round(b[0])}–${Math.round(b[2])}, y ${Math.round(b[1])}–${Math.round(b[3])}`;
   /** The pairs of things too close at `t`, each with how. */
   const clashes = (t: number) => {
     const out = new Map<string, string>(), placed = placedAt(plan, t);
     for (let i = 0; i < placed.length; i++) for (let j = i + 1; j < placed.length; j++) {
       const a = placed[i], b = placed[j], key = [`${a.id}:${a.part}`, `${b.id}:${b.part}`].sort().join('|');
-      if (a.id === b.id || meant(a.id, b.id)) continue;
+      // What sits on another thing may overlap that thing's shape, never its words.
+      if (a.id === b.id || (sits(a, b) && b.part !== 'text') || (sits(b, a) && a.part !== 'text')) continue;
       // Words need clear space around them to read apart; shapes only must not touch.
       const gap = a.text || b.text ? TEXT_GAP : GAP;
       const w = Math.min(a.box[2], b.box[2]) - Math.max(a.box[0], b.box[0]) + gap, h = Math.min(a.box[3], b.box[3]) - Math.max(a.box[1], b.box[1]) + gap;

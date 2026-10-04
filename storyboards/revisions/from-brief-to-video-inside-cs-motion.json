@@ -1,0 +1,3242 @@
+{
+  "board": "from-brief-to-video-inside-cs-motion",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1791102508814,
+      "author": "plan",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "one-prompt",
+          "title": "One prompt, one video?",
+          "short": "Hook",
+          "start": 0,
+          "end": 20,
+          "category": "question",
+          "chapter": "intro",
+          "camera": {
+            "shot": "Wide",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Fade in"
+          },
+          "narration": [
+            "Type a teaching brief, and an eight-minute explainer video comes out.",
+            "It is easy to picture one big prompt, and one model making the whole thing in a single pass.",
+            {
+              "pause": "one prompt flows into one model box and a finished film appears",
+              "weight": 4
+            },
+            "So what really happens between the brief and the video?"
+          ],
+          "visuals": [
+            "0.0s A brief document on the left, an empty video frame on the right",
+            "4.6s One arrow labelled 'one prompt' runs from the brief into a single model box, then on to the video frame",
+            "12.5s A finished film fills the frame; hold on the one-pass picture",
+            "14.2s The film is replaced by a large question mark"
+          ],
+          "motion": [
+            "The single prompt travels along its arrow from brief to model to video; nothing else moves.",
+            "The film dissolves into the question mark."
+          ],
+          "onScreen": [
+            "Brief",
+            "One prompt",
+            "Model",
+            "Video"
+          ],
+          "composition": "Brief at left, model box at centre, video frame at right; one straight arrow joins them left to right.",
+          "keep": [
+            "Exactly one prompt arrow and one model box",
+            "Brief and video both stay in view",
+            "The scene ends on a question mark where the finished video was"
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.675,
+          "beats": [
+            [
+              0,
+              "Brief and empty video frame"
+            ],
+            [
+              4.6,
+              "One prompt runs through one model to the video"
+            ],
+            [
+              12.5,
+              "Hold on the one-pass picture"
+            ],
+            [
+              14.2,
+              "Video replaced by a question mark"
+            ]
+          ],
+          "type": [
+            [
+              4.6,
+              "One prompt?"
+            ]
+          ]
+        },
+        {
+          "id": "five-layers",
+          "title": "Five layers, many calls",
+          "short": "Layers",
+          "start": 20,
+          "end": 40,
+          "category": "correction",
+          "chapter": "intro",
+          "camera": {
+            "shot": "Wide",
+            "angle": "Straight on",
+            "move": "Slow push in",
+            "transition": "Cut"
+          },
+          "narration": [
+            "In CS Motion, the brief passes through five layers.",
+            "A plan. A cheap sketch. Human review. A look. And production.",
+            {
+              "pause": "the five layers hold in order, brief at one end and video at the other",
+              "weight": 3
+            },
+            "There are many narrow model calls, not one big one, and each result is checked before the next layer uses it."
+          ],
+          "visuals": [
+            "0.0s The one-prompt picture shrinks into the top-left corner; the brief sits at the left edge",
+            "3.8s Five layer blocks appear one by one, left to right: Plan, Sketch, Review, Look, Production",
+            "8.3s Hold on the full stack, brief at the left end and video at the right",
+            "9.6s Many small call arrows appear inside the layers, each passing a small checkpoint before reaching the next layer",
+            "15.0s Hold on the layers with their checkpoints"
+          ],
+          "motion": [
+            "Each layer block appears as it is named.",
+            "Small call arrows pop in along the stack; each stops at its checkpoint, then continues."
+          ],
+          "onScreen": [
+            "Plan",
+            "Sketch",
+            "Review",
+            "Look",
+            "Production"
+          ],
+          "composition": "The five layers run as a horizontal chain across the middle, brief at left, video at right; the shrunken one-prompt picture stays small in the corner for contrast.",
+          "keep": [
+            "Five layers in this order: Plan, Sketch, Review, Look, Production",
+            "Many small calls, each passing a checkpoint before the next layer",
+            "All five layer names readable"
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.465,
+          "beats": [
+            [
+              0,
+              "One-prompt picture shrinks to the corner"
+            ],
+            [
+              3.8,
+              "Five layers appear in order"
+            ],
+            [
+              8.3,
+              "Hold on the full stack"
+            ],
+            [
+              9.6,
+              "Many narrow calls, each through a checkpoint"
+            ],
+            [
+              15,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              3.8,
+              "Plan"
+            ],
+            [
+              4.8,
+              "Sketch"
+            ],
+            [
+              5.8,
+              "Review"
+            ],
+            [
+              6.8,
+              "Look"
+            ],
+            [
+              7.6,
+              "Production"
+            ]
+          ]
+        },
+        {
+          "id": "checked-not-trusted",
+          "title": "Checked, not trusted",
+          "short": "Checked",
+          "start": 40,
+          "end": 60.5,
+          "category": "principle",
+          "chapter": "intro",
+          "hero": true,
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "You might expect the model's answer to go straight into the video.",
+            {
+              "pause": "the amber draft slides along the direct path, which is then crossed out",
+              "weight": 3
+            },
+            "Instead, the answer is treated as a draft.",
+            "It is checked, rebuilt or compiled, and only then used.",
+            "Think of it like input typed by a stranger into a web form."
+          ],
+          "visuals": [
+            "0.0s A model box emits an amber draft; a dashed direct path labelled 'used as is' leads to the video",
+            "2.5s The amber draft starts sliding along the direct path",
+            "5.0s The direct path is struck through in red and the draft stops",
+            "6.3s The draft is diverted into a gate on a second path",
+            "9.2s The gate shows three ways through: check, rebuild, compile; the draft leaves the gate teal and reaches the video",
+            "13.3s A web form with a stranger's typed text appears below, passing through the same kind of gate"
+          ],
+          "motion": [
+            "The draft moves along the direct path, stops at the red strike, then reroutes into the gate.",
+            "The colour change from amber to teal happens inside the gate and nowhere else."
+          ],
+          "onScreen": [
+            "Used as is",
+            "Check",
+            "Rebuild",
+            "Compile"
+          ],
+          "composition": "Model at left, video at right; the crossed-out direct path above, the gated path below; the web form sits under the gate as a parallel.",
+          "keep": [
+            "Output is amber before the gate and teal after it",
+            "The direct 'used as is' path is shown and crossed out",
+            "The gate names check, rebuild and compile"
+          ],
+          "focus": [
+            0.5,
+            0.6
+          ],
+          "thumb": 0.35609756097560974,
+          "beats": [
+            [
+              0,
+              "Model output and the direct path"
+            ],
+            [
+              2.5,
+              "Draft heads straight for the video"
+            ],
+            [
+              5,
+              "Direct path crossed out"
+            ],
+            [
+              6.3,
+              "Draft diverted into the gate"
+            ],
+            [
+              9.2,
+              "Checked, rebuilt or compiled, then used"
+            ],
+            [
+              13.3,
+              "Like untrusted form input"
+            ]
+          ],
+          "sfx": [
+            [
+              5,
+              "soft buzz as the path is struck"
+            ]
+          ],
+          "type": [
+            [
+              1,
+              "Used as is"
+            ],
+            [
+              9.2,
+              "Check · Rebuild · Compile"
+            ]
+          ]
+        },
+        {
+          "id": "one-file",
+          "title": "One file per video",
+          "short": "Storyboard",
+          "start": 60.5,
+          "end": 79,
+          "category": "mechanism",
+          "chapter": "plan",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Everything about one video lives in one file: a storyboard, written in JSON.",
+            "It holds the plan, and the production state of every scene.",
+            "Edits from review are kept in a second file with the same id, in a revisions folder."
+          ],
+          "visuals": [
+            "0.0s The layer stack appears briefly with Plan lit, then gives way to one file icon labelled storyboards/<id>.json",
+            "5.4s The file opens into two parts: the plan, and a row of scene cards, each with a small production-state tag",
+            "10.8s A second file, storyboards/revisions/<id>.json, appears beside it; the shared id is highlighted in both paths",
+            "15.0s Hold on both files"
+          ],
+          "motion": [
+            "The storyboard file unfolds to show its two parts; the revisions file slides in beside it."
+          ],
+          "onScreen": [
+            "storyboards/<id>.json",
+            "Plan",
+            "Scene state",
+            "storyboards/revisions/<id>.json"
+          ],
+          "composition": "Storyboard file at left centre, revisions file at right; the matching id is the link between them.",
+          "keep": [
+            "Both paths readable exactly: storyboards/<id>.json and storyboards/revisions/<id>.json",
+            "The storyboard holds the plan and a state for each scene",
+            "Both files share the same id"
+          ],
+          "focus": [
+            0.4,
+            0.5
+          ],
+          "thumb": 0.6378378378378379,
+          "beats": [
+            [
+              0,
+              "One storyboard file"
+            ],
+            [
+              5.4,
+              "Plan plus per-scene production state"
+            ],
+            [
+              10.8,
+              "Revisions file with the same id"
+            ],
+            [
+              15,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              0.8,
+              "storyboards/<id>.json"
+            ],
+            [
+              10.8,
+              "storyboards/revisions/<id>.json"
+            ]
+          ]
+        },
+        {
+          "id": "planner-inputs",
+          "title": "What the planner is given",
+          "short": "Inputs",
+          "start": 79,
+          "end": 98.5,
+          "category": "mechanism",
+          "chapter": "plan",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Planning sends three things to a model.",
+            "The brief.",
+            "Eight evidence cards: short rules, from research, on how people learn from words and pictures.",
+            "And a planning procedure to work through.",
+            "You pick the model: Claude Code, Codex, or a local Ollama model."
+          ],
+          "visuals": [
+            "0.0s A model box in the centre with an empty input tray",
+            "2.9s The brief card drops into the tray",
+            "3.8s Eight small evidence cards fan in from a shelf labelled library/learning, counted 1 to 8",
+            "10.0s A procedure checklist drops in from the same shelf",
+            "12.9s The model box shows three swappable labels: Claude Code, Codex, Ollama (local)",
+            "15.5s Hold on the three inputs and the model choices"
+          ],
+          "motion": [
+            "Each input arrives as it is named; the eight cards fan in one after another so they can be counted."
+          ],
+          "onScreen": [
+            "Brief",
+            "Evidence cards",
+            "Procedure",
+            "library/learning",
+            "Claude Code",
+            "Codex",
+            "Ollama (local)"
+          ],
+          "composition": "Inputs arrive from the left into the model box at centre; the model choices sit as tabs on the box.",
+          "keep": [
+            "Exactly eight evidence cards",
+            "Three inputs: brief, evidence cards, procedure",
+            "Three model choices readable: Claude Code, Codex, Ollama (local)"
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.5641025641025641,
+          "beats": [
+            [
+              0,
+              "Model with an empty tray"
+            ],
+            [
+              2.9,
+              "The brief"
+            ],
+            [
+              3.8,
+              "Eight evidence cards"
+            ],
+            [
+              10,
+              "The planning procedure"
+            ],
+            [
+              12.9,
+              "Three model choices"
+            ],
+            [
+              15.5,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              3.8,
+              "8 evidence cards"
+            ],
+            [
+              12.9,
+              "Claude Code · Codex · Ollama"
+            ]
+          ]
+        },
+        {
+          "id": "hash-stamp",
+          "title": "Stamped with a hash",
+          "short": "Hash",
+          "start": 98.5,
+          "end": 121.5,
+          "category": "check",
+          "chapter": "plan",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "A hash is a short fingerprint of some text: change one letter, and the fingerprint changes.",
+            "The plan is stamped with a hash of exactly the instructions it was given.",
+            "Those instructions are saved under that hash.",
+            {
+              "pause": "a line joins the plan's stamp to the saved instructions",
+              "weight": 3
+            },
+            "So any plan can be traced back to what produced it."
+          ],
+          "visuals": [
+            "0.0s A line of text with its short fingerprint beside it: a3f9c2",
+            "3.5s One letter in the text changes; the fingerprint becomes 71be04",
+            "6.7s The instruction bundle (brief, eight cards, procedure) produces a fingerprint; the finished plan is stamped with it",
+            "12.5s The instructions are filed into a folder labelled with the same fingerprint",
+            "15.4s A line joins the plan's stamp to the saved folder",
+            "18.5s Hold on plan, stamp and folder"
+          ],
+          "motion": [
+            "Only the changed letter and the fingerprint change in the first demonstration.",
+            "The stamp lands on the plan; the link line draws from stamp to folder."
+          ],
+          "onScreen": [
+            "a3f9c2",
+            "71be04",
+            "Plan",
+            "Saved instructions"
+          ],
+          "composition": "Fingerprint demo across the top; below, instructions at left, plan at centre, saved folder at right.",
+          "keep": [
+            "Changing one letter gives a completely different fingerprint",
+            "The plan's stamp and the saved folder show the same fingerprint",
+            "The stamp covers the exact instructions given: brief, eight cards, procedure"
+          ],
+          "focus": [
+            0.55,
+            0.6
+          ],
+          "thumb": 0.5869565217391305,
+          "beats": [
+            [
+              0,
+              "Text and its fingerprint"
+            ],
+            [
+              3.5,
+              "One letter changes, fingerprint changes"
+            ],
+            [
+              6.7,
+              "Plan stamped with the instructions' hash"
+            ],
+            [
+              12.5,
+              "Instructions saved under that hash"
+            ],
+            [
+              15.4,
+              "Plan linked to its instructions"
+            ],
+            [
+              18.5,
+              "Hold"
+            ]
+          ],
+          "sfx": [
+            [
+              6.7,
+              "stamp thud"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "Hash = fingerprint"
+            ]
+          ]
+        },
+        {
+          "id": "timing-rebuilt",
+          "title": "Timing rebuilt from words",
+          "short": "Timing",
+          "start": 121.5,
+          "end": 139,
+          "category": "check",
+          "chapter": "plan",
+          "camera": {
+            "shot": "Close",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "The model also suggests how long each scene runs.",
+            "That guess is not trusted.",
+            "Timing is rebuilt from the narration, at about 2.4 words a second.",
+            {
+              "pause": "36 words divided by 2.4 gives 15 seconds, replacing the model's 9",
+              "weight": 3
+            },
+            "Thirty-six words become fifteen seconds, whatever the model wrote."
+          ],
+          "visuals": [
+            "0.0s A scene card shows a duration field: 'model: 9 s'",
+            "3.8s The 9 s field turns amber and is tagged as a guess",
+            "5.8s The scene's narration appears on the card; a counter tallies the words to 36",
+            "10.8s The sum is written out: 36 ÷ 2.4 = 15; the 9 s is replaced by 15 s in teal",
+            "12.5s Hold on the rebuilt timing"
+          ],
+          "motion": [
+            "The word counter ticks up as the narration lines highlight; the duration value swaps from 9 to 15."
+          ],
+          "onScreen": [
+            "model: 9 s",
+            "36 words",
+            "36 ÷ 2.4 = 15",
+            "15 s"
+          ],
+          "composition": "One scene card fills the frame: duration field at top, narration in the middle, the sum below.",
+          "keep": [
+            "36 words at 2.4 words a second gives 15 seconds",
+            "The model's 9 seconds is replaced, not averaged",
+            "The sum stays readable while it is spoken"
+          ],
+          "focus": [
+            0.5,
+            0.65
+          ],
+          "thumb": 0.38857142857142857,
+          "beats": [
+            [
+              0,
+              "Model's duration on a scene card"
+            ],
+            [
+              3.8,
+              "Marked as an unchecked guess"
+            ],
+            [
+              5.8,
+              "Narration counted: 36 words"
+            ],
+            [
+              10.8,
+              "36 ÷ 2.4 = 15 replaces 9"
+            ],
+            [
+              12.5,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              10.8,
+              "36 ÷ 2.4 = 15 s"
+            ]
+          ]
+        },
+        {
+          "id": "long-jobs",
+          "title": "Where long jobs run",
+          "short": "API process",
+          "start": 139,
+          "end": 160,
+          "category": "mechanism",
+          "chapter": "jobs",
+          "camera": {
+            "shot": "Wide",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Planning a whole video can take minutes.",
+            "The browser talks to the Vite dev server, which serves the app while you work.",
+            "Long jobs run in a separate API process, written in Node, on port 5189.",
+            "The dev server starts it, and passes requests through to it."
+          ],
+          "visuals": [
+            "0.0s A browser page on the left with a long progress bar labelled 'planning: minutes'",
+            "2.9s The Vite dev server appears in the middle; the browser's requests go to it",
+            "9.2s A separate box appears on the right: API process, Node, port 5189; the progress bar moves into it",
+            "15.0s An arrow from the dev server starts the API box; a request passes through the dev server to it",
+            "19.0s Hold on the three boxes"
+          ],
+          "motion": [
+            "The job, shown as the progress bar, moves from the browser into the API process.",
+            "A request travels browser → dev server → API process."
+          ],
+          "onScreen": [
+            "Browser",
+            "Vite dev server",
+            "API process",
+            "Node",
+            "port 5189"
+          ],
+          "composition": "Browser at left, dev server at centre, API process at right; requests travel left to right.",
+          "keep": [
+            "Three parts in order: browser, Vite dev server, API process",
+            "The API process is labelled Node and port 5189",
+            "The long job runs in the API process, not the page"
+          ],
+          "focus": [
+            0.72,
+            0.5
+          ],
+          "thumb": 0.48571428571428565,
+          "beats": [
+            [
+              0,
+              "A job that takes minutes"
+            ],
+            [
+              2.9,
+              "Browser talks to the Vite dev server"
+            ],
+            [
+              9.2,
+              "Separate API process on port 5189"
+            ],
+            [
+              15,
+              "Dev server starts it and proxies to it"
+            ],
+            [
+              19,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              2.9,
+              "Vite dev server"
+            ],
+            [
+              9.2,
+              "API process · Node · port 5189"
+            ]
+          ]
+        },
+        {
+          "id": "survives-restarts",
+          "title": "Jobs survive restarts",
+          "short": "Restarts",
+          "start": 160,
+          "end": 177.5,
+          "category": "mechanism",
+          "chapter": "jobs",
+          "camera": {
+            "shot": "Wide",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "That split pays off while you work.",
+            "If the dev server restarts, the API process keeps running, and so does the job.",
+            {
+              "pause": "the dev server blinks off and back on while the job's bar keeps filling",
+              "weight": 3
+            },
+            "When its own code changes, it restarts only once no job is running."
+          ],
+          "visuals": [
+            "0.0s The three boxes from before; a job's progress bar fills inside the API process",
+            "2.9s The dev server blinks off and back on; the API box stays lit and its bar keeps filling",
+            "10.4s A code-change note arrives at the API process and waits beside it while the bar fills",
+            "13.5s The bar completes; only then does the API process restart",
+            "15.0s Hold"
+          ],
+          "motion": [
+            "The dev server's restart is the only thing that flickers; the job bar never pauses.",
+            "The API restart happens after the bar is full."
+          ],
+          "onScreen": [
+            "Restart",
+            "Code changed",
+            "Waiting for job"
+          ],
+          "composition": "Same layout as the previous scene, so the only changes are the restart and the waiting note.",
+          "keep": [
+            "The job keeps progressing while the dev server restarts",
+            "The API process restarts for a code change only after the job finishes",
+            "Box positions match the previous scene"
+          ],
+          "focus": [
+            0.72,
+            0.5
+          ],
+          "thumb": 0.6514285714285715,
+          "beats": [
+            [
+              0,
+              "A job running in the API process"
+            ],
+            [
+              2.9,
+              "Dev server restarts, job keeps going"
+            ],
+            [
+              10.4,
+              "Code change waits for the job"
+            ],
+            [
+              13.5,
+              "Job done, then the API restarts"
+            ],
+            [
+              15,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              10.4,
+              "Waits until no job is running"
+            ]
+          ]
+        },
+        {
+          "id": "why-sketch",
+          "title": "Why a cheap sketch",
+          "short": "Sketch",
+          "start": 177.5,
+          "end": 192,
+          "category": "mechanism",
+          "chapter": "sketch",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Next, the plan becomes a sketch you can watch: the mock.",
+            "It must be cheap: you will watch it, change your mind, and watch again.",
+            "So a cheaper model plans it."
+          ],
+          "visuals": [
+            "0.0s The layer stack appears with Sketch lit; the plan file sits at left and a grey sketch frame appears beside it",
+            "4.6s A loop arrow circles the frame: watch, change, watch, going round twice",
+            "10.4s A smaller model box labelled 'cheaper model' takes the job",
+            "11.5s Hold"
+          ],
+          "motion": [
+            "The loop arrow goes round twice to show repeated viewing."
+          ],
+          "onScreen": [
+            "Mock",
+            "Watch",
+            "Change",
+            "Cheaper model"
+          ],
+          "composition": "Plan file at left, grey mock frame at centre with the loop around it, cheaper model at right.",
+          "keep": [
+            "The mock is a plain grey sketch",
+            "The watch, change, watch loop repeats",
+            "A smaller, cheaper model plans the mock"
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.7862068965517242,
+          "beats": [
+            [
+              0,
+              "Plan becomes a watchable mock"
+            ],
+            [
+              4.6,
+              "Watch, change, watch again"
+            ],
+            [
+              10.4,
+              "A cheaper model plans it"
+            ],
+            [
+              11.5,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              1,
+              "Mock"
+            ]
+          ]
+        },
+        {
+          "id": "small-plans",
+          "title": "Small plans, six at a time",
+          "short": "Small plans",
+          "start": 192,
+          "end": 210,
+          "category": "mechanism",
+          "chapter": "sketch",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "That model does not write drawing code.",
+            "It writes small JSON plans: the things on the frame, and timed steps that change them.",
+            "It plans six scenes in each call.",
+            {
+              "pause": "thirty scene cards group into five blocks of six, one call each",
+              "weight": 3
+            },
+            "A thirty-scene video takes five calls."
+          ],
+          "visuals": [
+            "0.0s The cheaper model beside a block of drawing code, which is crossed out in grey",
+            "2.9s A small JSON plan appears: a list of things (box, arrow, label) and a list of timed steps",
+            "9.6s Thirty scene cards in a row group into blocks of six",
+            "12.5s Five call arrows, one per block, counted 1 to 5",
+            "14.5s Hold"
+          ],
+          "motion": [
+            "The thirty cards slide together into five groups of six; one arrow fires per group."
+          ],
+          "onScreen": [
+            "Things",
+            "Steps",
+            "6 scenes per call",
+            "5 calls"
+          ],
+          "composition": "Small plan at left; the row of thirty cards across the lower half, grouping into five blocks.",
+          "keep": [
+            "A small plan has two parts: things on the frame and timed steps",
+            "30 scenes in groups of 6 make 5 calls",
+            "The model writes plans, not drawing code"
+          ],
+          "focus": [
+            0.5,
+            0.65
+          ],
+          "thumb": 0.5888888888888889,
+          "beats": [
+            [
+              0,
+              "Not drawing code"
+            ],
+            [
+              2.9,
+              "Small plan: things and timed steps"
+            ],
+            [
+              9.6,
+              "Six scenes per call"
+            ],
+            [
+              12.5,
+              "Thirty scenes, five calls"
+            ],
+            [
+              14.5,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              9.6,
+              "6 scenes per call"
+            ],
+            [
+              12.5,
+              "30 ÷ 6 = 5 calls"
+            ]
+          ]
+        },
+        {
+          "id": "plan-checker",
+          "title": "Checking each small plan",
+          "short": "Checker",
+          "start": 210,
+          "end": 229.5,
+          "category": "check",
+          "chapter": "sketch",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Each small plan is checked before anything is drawn.",
+            "Is every thing inside the frame?",
+            "Does every step refer to a thing that exists?",
+            "Do any labels overlap?",
+            {
+              "pause": "the overlap check fails and the plan is held back",
+              "weight": 3
+            },
+            "A mistake is caught here, as data, not found later on screen."
+          ],
+          "visuals": [
+            "0.0s An amber small plan enters a checker listing three checks",
+            "3.8s Check 1 lights: every thing inside the frame; it passes",
+            "6.3s Check 2 lights: every step refers to an existing thing; it passes",
+            "10.0s Check 3 lights: two labels collide on a preview, marked red; it fails",
+            "11.7s The failing plan is held at the checker and does not reach the frame",
+            "15.0s Hold"
+          ],
+          "motion": [
+            "One check lights at a time, as it is asked."
+          ],
+          "onScreen": [
+            "Inside the frame",
+            "References exist",
+            "Labels don't overlap"
+          ],
+          "composition": "Checker list at centre, the plan entering from the left, the empty frame at right that it never reaches.",
+          "keep": [
+            "Three checks named: inside the frame, references, overlapping labels",
+            "A failing plan does not reach the frame",
+            "Only one check lights at a time"
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.5641025641025641,
+          "beats": [
+            [
+              0,
+              "Plan enters the checker"
+            ],
+            [
+              3.8,
+              "Inside the frame: pass"
+            ],
+            [
+              6.3,
+              "References exist: pass"
+            ],
+            [
+              10,
+              "Labels overlap: fail"
+            ],
+            [
+              11.7,
+              "Caught before drawing"
+            ],
+            [
+              15,
+              "Hold"
+            ]
+          ],
+          "sfx": [
+            [
+              10,
+              "soft buzz on the failed check"
+            ]
+          ],
+          "type": [
+            [
+              3.8,
+              "Inside the frame"
+            ],
+            [
+              6.3,
+              "References exist"
+            ],
+            [
+              10,
+              "Labels overlap"
+            ]
+          ]
+        },
+        {
+          "id": "fixed-compiler",
+          "title": "A fixed compiler",
+          "short": "Compiler",
+          "start": 229.5,
+          "end": 247.5,
+          "category": "check",
+          "chapter": "sketch",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Plans that pass go to a fixed compiler, which turns them into code that draws on a browser canvas.",
+            "The compiler is ordinary code, not a model.",
+            "So the same plan always gives the same drawing code.",
+            {
+              "pause": "the same plan compiled twice gives two identical code blocks",
+              "weight": 3
+            }
+          ],
+          "visuals": [
+            "0.0s A teal plan enters a box labelled 'fixed compiler'; canvas drawing code comes out",
+            "7.9s The compiler is labelled 'ordinary code, not a model'",
+            "11.3s The same plan goes in twice; two code blocks appear side by side, marked equal",
+            "15.0s Hold on the matching outputs"
+          ],
+          "motion": [
+            "The plan passes through the compiler; the second pass produces an output identical line for line."
+          ],
+          "onScreen": [
+            "Fixed compiler",
+            "Not a model",
+            "Same plan → same code"
+          ],
+          "composition": "Plan at left, compiler at centre, the two identical outputs stacked at right.",
+          "keep": [
+            "Only plans that passed the checks enter the compiler",
+            "The compiler is not a model",
+            "Same plan in, identical code out"
+          ],
+          "focus": [
+            0.7,
+            0.5
+          ],
+          "thumb": 0.6833333333333333,
+          "beats": [
+            [
+              0,
+              "Passing plan compiled to canvas code"
+            ],
+            [
+              7.9,
+              "Ordinary code, not a model"
+            ],
+            [
+              11.3,
+              "Same plan, same code"
+            ],
+            [
+              15,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              11.3,
+              "Same plan → same code"
+            ]
+          ]
+        },
+        {
+          "id": "sandbox",
+          "title": "Code runs in a sandbox first",
+          "short": "Sandbox",
+          "start": 247.5,
+          "end": 272,
+          "category": "check",
+          "chapter": "sketch",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Where a model does write code, it runs in a sandbox before it is saved.",
+            "The sandbox is Node's vm module, with a fake canvas and a time limit.",
+            "If the code throws or runs too long, the errors go back to the model to fix.",
+            {
+              "pause": "the fixed code runs cleanly and turns teal",
+              "weight": 3
+            },
+            "Only code that runs is saved."
+          ],
+          "visuals": [
+            "0.0s A model writes an amber code block; a sandbox box stands between it and a save folder",
+            "6.3s The sandbox is labelled: vm module, fake canvas, time limit with a small clock",
+            "12.1s The code throws; red error lines travel back to the model",
+            "16.5s The model sends revised code into the sandbox",
+            "19.2s The revised code runs cleanly and turns teal",
+            "20.4s The teal code moves into the save folder"
+          ],
+          "motion": [
+            "Errors travel backwards along the path to the model; the revised code travels forward again."
+          ],
+          "onScreen": [
+            "vm module",
+            "Fake canvas",
+            "Time limit",
+            "Errors",
+            "Saved"
+          ],
+          "composition": "Model at left, sandbox at centre, save folder at right; errors loop back along an arc above.",
+          "keep": [
+            "Code reaches the save folder only through the sandbox",
+            "Sandbox parts readable: vm module, fake canvas, time limit",
+            "Failed code returns to the model with its errors"
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.7142857142857143,
+          "beats": [
+            [
+              0,
+              "Model-written code meets the sandbox"
+            ],
+            [
+              6.3,
+              "vm module, fake canvas, time limit"
+            ],
+            [
+              12.1,
+              "Errors go back to the model"
+            ],
+            [
+              16.5,
+              "Revised code tried again"
+            ],
+            [
+              19.2,
+              "It runs cleanly"
+            ],
+            [
+              20.4,
+              "Only then is it saved"
+            ]
+          ],
+          "sfx": [
+            [
+              12.1,
+              "soft buzz on the error"
+            ]
+          ],
+          "type": [
+            [
+              6.3,
+              "Node vm · fake canvas · time limit"
+            ]
+          ]
+        },
+        {
+          "id": "mock-not-final",
+          "title": "The mock is not the look",
+          "short": "Not final",
+          "start": 272,
+          "end": 292,
+          "category": "correction",
+          "chapter": "sketch",
+          "hero": true,
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "This sketch is grey boxes, arrows and labels.",
+            "It is tempting to think the finished video is this, polished.",
+            {
+              "pause": "the arrow from mock to a polished final frame is crossed out",
+              "weight": 3
+            },
+            "It is not. The mock is blocking: where things sit, what moves, and when.",
+            "The look comes later, on top of it."
+          ],
+          "visuals": [
+            "0.0s A grey mock frame of boxes, arrows and labels",
+            "3.3s An arrow from the mock to a 'final video' frame labelled 'polished?'",
+            "7.9s That arrow is crossed out in red",
+            "9.2s The mock is relabelled 'blocking'; three tags point at it: where, what moves, when",
+            "15.0s An empty 'look' layer slides over the mock, still blank"
+          ],
+          "motion": [
+            "The look layer slides in over the mock without touching or moving anything in it."
+          ],
+          "onScreen": [
+            "Polished?",
+            "Blocking",
+            "Where",
+            "What moves",
+            "When",
+            "Look"
+          ],
+          "composition": "Mock at centre; the crossed-out final frame to its right; the three blocking tags around the mock.",
+          "keep": [
+            "The 'mock becomes the final video' arrow is shown and crossed out",
+            "Blocking means three things: where, what moves, when",
+            "The look layer sits on top of the mock and does not change it"
+          ],
+          "focus": [
+            0.45,
+            0.5
+          ],
+          "thumb": 0.445,
+          "beats": [
+            [
+              0,
+              "Grey mock"
+            ],
+            [
+              3.3,
+              "Mistaken idea: mock, polished"
+            ],
+            [
+              7.9,
+              "Crossed out"
+            ],
+            [
+              9.2,
+              "The mock is blocking"
+            ],
+            [
+              15,
+              "A look will go on top"
+            ]
+          ],
+          "type": [
+            [
+              9.2,
+              "Blocking"
+            ]
+          ]
+        },
+        {
+          "id": "review-revisions",
+          "title": "Every edit is a revision",
+          "short": "Review",
+          "start": 292,
+          "end": 306,
+          "category": "mechanism",
+          "chapter": "review",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Now a person watches the sketch and edits it.",
+            "Rewrite a sentence, move a beat, cut a scene.",
+            "Every edit to a planned scene is saved as a revision."
+          ],
+          "visuals": [
+            "0.0s The layer stack with Review lit; a person icon watches the mock",
+            "3.8s Three blue edits happen in turn: a sentence rewritten, a beat dragged later, a scene removed",
+            "7.5s Each edit drops a numbered revision card onto a stack: r1, r2, r3",
+            "12.0s Hold on the revision stack"
+          ],
+          "motion": [
+            "Each edit is shown as it is named; a card drops onto the stack with each one."
+          ],
+          "onScreen": [
+            "Edit",
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "composition": "Mock at left with the person in front of it, revision stack at right.",
+          "keep": [
+            "Edits are blue",
+            "Each edit adds one numbered revision",
+            "Three edits make three revisions"
+          ],
+          "focus": [
+            0.65,
+            0.5
+          ],
+          "thumb": 0.6071428571428571,
+          "beats": [
+            [
+              0,
+              "A person reviews the mock"
+            ],
+            [
+              3.8,
+              "Three edits"
+            ],
+            [
+              7.5,
+              "Each edit saved as a revision"
+            ],
+            [
+              12,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              7.5,
+              "Revision"
+            ]
+          ]
+        },
+        {
+          "id": "stale-edit",
+          "title": "A stale edit is refused",
+          "short": "Refused",
+          "start": 306,
+          "end": 326,
+          "category": "check",
+          "chapter": "review",
+          "hero": true,
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Say two tabs are open on the same scene, both at revision three.",
+            "One tab saves, and the scene becomes revision four.",
+            {
+              "pause": "tab B still shows revision three",
+              "weight": 3
+            },
+            "The other tab is still on revision three, so its edit is refused instead of overwriting the newer one."
+          ],
+          "visuals": [
+            "0.0s Two browser tabs, A and B, both show the same scene at r3; the saved scene sits between them",
+            "5.4s Tab A saves a blue edit; the saved scene becomes r4",
+            "9.2s Hold: tab B still reads r3",
+            "10.4s Tab B saves; its edit stops at the scene, marked red 'refused'",
+            "15.0s The saved scene still reads r4 with tab A's edit intact"
+          ],
+          "motion": [
+            "Tab A's edit travels into the scene; tab B's edit travels toward it and stops short."
+          ],
+          "onScreen": [
+            "Tab A",
+            "Tab B",
+            "r3",
+            "r4",
+            "Refused"
+          ],
+          "composition": "Tab A at left, tab B at right, the saved scene with its revision number at centre.",
+          "keep": [
+            "Both tabs start at r3; tab A's save makes r4",
+            "Tab B's edit from r3 is refused and r4 is not overwritten",
+            "Revision numbers readable on both tabs and the scene"
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.51,
+          "beats": [
+            [
+              0,
+              "Two tabs at revision three"
+            ],
+            [
+              5.4,
+              "Tab A saves: revision four"
+            ],
+            [
+              9.2,
+              "Tab B still on three"
+            ],
+            [
+              10.4,
+              "Tab B's edit refused"
+            ],
+            [
+              15,
+              "Newer work intact"
+            ]
+          ],
+          "sfx": [
+            [
+              10.4,
+              "soft buzz on refusal"
+            ]
+          ],
+          "type": [
+            [
+              10.4,
+              "Refused"
+            ]
+          ]
+        },
+        {
+          "id": "look-in-2d",
+          "title": "Trying a look in 2D",
+          "short": "2D look",
+          "start": 326,
+          "end": 344,
+          "category": "mechanism",
+          "chapter": "looks",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Next comes the look: how the video is drawn, like chalk on a board, or paper cut-outs.",
+            "To try a look in 2D, a model writes a style in that look.",
+            "Then it redraws scenes you choose, from the mock."
+          ],
+          "visuals": [
+            "0.0s The layer stack with Look lit; the row of mock scenes along the bottom",
+            "3.0s Two look swatches appear: chalk on a board, paper cut-outs",
+            "7.1s A model writes a style card labelled 'chalk'",
+            "12.9s Two chosen scenes lift out of the mock row and are redrawn in the chalk look beside their originals",
+            "16.0s Hold"
+          ],
+          "motion": [
+            "The chosen scenes lift and are redrawn; the mock row below stays where it is."
+          ],
+          "onScreen": [
+            "Look",
+            "Chalk",
+            "Paper",
+            "Style"
+          ],
+          "composition": "Mock row along the bottom, style card at upper left, redrawn scenes at upper right above their originals.",
+          "keep": [
+            "The style is written first, then chosen scenes are redrawn",
+            "Redrawn scenes come from the mock",
+            "The mock row stays in view and unchanged"
+          ],
+          "focus": [
+            0.65,
+            0.4
+          ],
+          "thumb": 0.44999999999999996,
+          "beats": [
+            [
+              0,
+              "Mock scenes"
+            ],
+            [
+              3,
+              "Two example looks"
+            ],
+            [
+              7.1,
+              "Model writes a style"
+            ],
+            [
+              12.9,
+              "Chosen scenes redrawn from the mock"
+            ],
+            [
+              16,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              7.1,
+              "Style"
+            ]
+          ]
+        },
+        {
+          "id": "mock-stays",
+          "title": "The mock never changes",
+          "short": "Mock stays",
+          "start": 344,
+          "end": 358.5,
+          "category": "correction",
+          "chapter": "looks",
+          "camera": {
+            "shot": "Wide",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "The mock itself is never changed.",
+            {
+              "pause": "chalk and paper versions appear, linked part for part to the mock",
+              "weight": 3
+            },
+            "It stays the blocking for every look, in 2D and in 3D.",
+            "Swap the look, and the explanation underneath stays the same."
+          ],
+          "visuals": [
+            "0.0s The mock at centre, marked locked",
+            "2.5s A chalk version at left and a paper version at right; thin lines link matching parts to the mock: same count, same places",
+            "8.8s A 3D version joins below, also linked to the mock",
+            "12.0s Hold on one mock and three looks"
+          ],
+          "motion": [
+            "The link lines draw from each look to the mock, part for part."
+          ],
+          "onScreen": [
+            "Mock",
+            "2D",
+            "3D",
+            "Locked"
+          ],
+          "composition": "Locked mock at centre; chalk at left, paper at right, 3D below, all linked to it.",
+          "keep": [
+            "The mock is unchanged and central",
+            "Every look has the same parts in the same places as the mock",
+            "Both 2D and 3D looks are linked to the same mock"
+          ],
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "thumb": 0.6758620689655173,
+          "beats": [
+            [
+              0,
+              "Mock locked"
+            ],
+            [
+              2.5,
+              "2D looks match the mock part for part"
+            ],
+            [
+              8.8,
+              "3D matches it too"
+            ],
+            [
+              12,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              2.5,
+              "Same blocking"
+            ]
+          ]
+        },
+        {
+          "id": "blender",
+          "title": "3D in Blender",
+          "short": "Blender",
+          "start": 358.5,
+          "end": 372.5,
+          "category": "mechanism",
+          "chapter": "looks",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Slightly high",
+            "move": "Slow orbit",
+            "transition": "Cut"
+          },
+          "narration": [
+            "For 3D, the tool uses Blender: a free app for building, animating and rendering 3D scenes.",
+            "3D shots are built in Blender, but not by hand."
+          ],
+          "visuals": [
+            "0.0s A Blender window: a 3D viewport with a cube, a camera and a light",
+            "6.7s A hand icon at the viewport is crossed out in grey",
+            "10.0s An empty slot appears where the builder will be",
+            "12.0s Hold"
+          ],
+          "motion": [
+            "A slow orbit around the viewport shows it is a 3D space."
+          ],
+          "onScreen": [
+            "Blender",
+            "Not by hand"
+          ],
+          "composition": "Blender viewport fills the centre; the crossed-out hand at its edge.",
+          "keep": [
+            "Blender shown as a 3D viewport with an object, a camera and a light",
+            "The hand is crossed out: shots are not built by hand"
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.7857142857142857,
+          "beats": [
+            [
+              0,
+              "Blender, a 3D app"
+            ],
+            [
+              6.7,
+              "Not built by hand"
+            ],
+            [
+              10,
+              "Who builds it?"
+            ],
+            [
+              12,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "Blender"
+            ]
+          ]
+        },
+        {
+          "id": "mcp-agents",
+          "title": "Agents and MCP servers",
+          "short": "MCP",
+          "start": 372.5,
+          "end": 394,
+          "category": "mechanism",
+          "chapter": "looks",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "An agent is a model that works in steps, calling tools as it goes.",
+            "An MCP server is where those tools come from: a program that lists what it can do, and carries out each call.",
+            "Here, the MCP server acts inside Blender, so agents build each shot."
+          ],
+          "visuals": [
+            "0.0s An agent box with a loop: think, call a tool, read the result",
+            "5.8s An MCP server appears between the agent and Blender, showing a list of tools",
+            "11.0s One call travels agent → MCP server → Blender; a result returns along the same path",
+            "15.0s The agent builds a shot in the Blender viewport, with the mock beside it as reference",
+            "19.0s Hold"
+          ],
+          "motion": [
+            "One call and its result travel the path; the loop arrow turns once per call."
+          ],
+          "onScreen": [
+            "Agent",
+            "MCP server",
+            "Tools",
+            "Blender"
+          ],
+          "composition": "Agent at left, MCP server at centre, Blender at right; the mock small beside Blender.",
+          "keep": [
+            "The agent reaches Blender only through the MCP server",
+            "The MCP server lists tools and carries out calls",
+            "Calls go out and results come back"
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.5581395348837209,
+          "beats": [
+            [
+              0,
+              "An agent works in steps"
+            ],
+            [
+              5.8,
+              "The MCP server provides the tools"
+            ],
+            [
+              11,
+              "A call and its result"
+            ],
+            [
+              15,
+              "Agents build the shot from the mock"
+            ],
+            [
+              19,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "Agent"
+            ],
+            [
+              5.8,
+              "MCP server"
+            ]
+          ]
+        },
+        {
+          "id": "one-blender-file",
+          "title": "One file, one range per scene",
+          "short": "Frame ranges",
+          "start": 394,
+          "end": 413.5,
+          "category": "mechanism",
+          "chapter": "looks",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Each shot can be its own file.",
+            "Or the whole video can be one Blender file, with a range of frames for each scene.",
+            {
+              "pause": "a playhead crosses the timeline, lighting each scene's range",
+              "weight": 3
+            },
+            "Scene one owns the first range, scene two the next, and so on down the timeline."
+          ],
+          "visuals": [
+            "0.0s Three separate Blender file icons, one per shot",
+            "2.9s The three merge into one Blender file with a timeline bar beneath",
+            "10.0s The timeline divides into consecutive ranges labelled scene 1, scene 2, scene 3",
+            "11.3s A playhead moves across; each range lights as the playhead passes through it",
+            "16.5s Hold"
+          ],
+          "motion": [
+            "The files merge into one; the playhead sweeps left to right once."
+          ],
+          "onScreen": [
+            "Scene 1",
+            "Scene 2",
+            "Scene 3"
+          ],
+          "composition": "Files above, the single file and its timeline below; ranges laid end to end.",
+          "keep": [
+            "One file, one timeline, a separate frame range per scene",
+            "Ranges are consecutive and in scene order",
+            "Separate files remain an option"
+          ],
+          "focus": [
+            0.5,
+            0.7
+          ],
+          "thumb": 0.5641025641025641,
+          "beats": [
+            [
+              0,
+              "One file per shot"
+            ],
+            [
+              2.9,
+              "Or one file for the whole video"
+            ],
+            [
+              10,
+              "A frame range per scene"
+            ],
+            [
+              11.3,
+              "Playhead crosses the ranges"
+            ],
+            [
+              16.5,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              10,
+              "One frame range per scene"
+            ]
+          ]
+        },
+        {
+          "id": "threejs-format",
+          "title": "A scene format for CS animations",
+          "short": "Three.js",
+          "start": 413.5,
+          "end": 431.5,
+          "category": "mechanism",
+          "chapter": "looks",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "There is also a second route, made for computer science animations.",
+            "A separate scene format, written in JSON, is rendered in the browser with Three.js, a 3D library for the web.",
+            "Agents author these animations through their own MCP tools."
+          ],
+          "visuals": [
+            "0.0s Two routes branch from 3D: Blender, and a second route",
+            "4.6s A JSON scene file renders in a browser window via Three.js: an array shown as a row of blocks in 3D",
+            "12.9s An agent connects to its own MCP tool list labelled 'scene tools', separate from Blender's",
+            "16.0s Hold"
+          ],
+          "motion": [
+            "The JSON file turns into the rendered scene in the browser window."
+          ],
+          "onScreen": [
+            "Scene JSON",
+            "Three.js",
+            "Browser",
+            "Scene tools"
+          ],
+          "composition": "Branch at left; JSON file and browser window at centre; agent and its tool list at right.",
+          "keep": [
+            "Two separate 3D routes: Blender and the JSON scene format",
+            "The scene format renders in the browser with Three.js",
+            "Agents use separate MCP tools for this route"
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.7722222222222223,
+          "beats": [
+            [
+              0,
+              "A second 3D route"
+            ],
+            [
+              4.6,
+              "JSON scenes rendered with Three.js"
+            ],
+            [
+              12.9,
+              "Authored by agents through their own MCP tools"
+            ],
+            [
+              16,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              4.6,
+              "JSON → Three.js"
+            ]
+          ]
+        },
+        {
+          "id": "voice",
+          "title": "A local voice",
+          "short": "Voice",
+          "start": 431.5,
+          "end": 443.5,
+          "category": "mechanism",
+          "chapter": "production",
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Last comes production, starting with the voice.",
+            "The narration is spoken locally with Kokoro, a text-to-speech model that runs on your own machine."
+          ],
+          "visuals": [
+            "0.0s The layer stack with Production lit; narration text beside it",
+            "2.9s The text goes into Kokoro on a local machine icon; a waveform comes out",
+            "10.0s Hold on the waveform"
+          ],
+          "motion": [
+            "The text flows in and the waveform draws out from it."
+          ],
+          "onScreen": [
+            "Kokoro",
+            "Local"
+          ],
+          "composition": "Narration text at left, the local machine with Kokoro at centre, waveform at right.",
+          "keep": [
+            "Kokoro runs on the local machine",
+            "Narration text in, voice waveform out"
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.325,
+          "beats": [
+            [
+              0,
+              "Production begins"
+            ],
+            [
+              2.9,
+              "Kokoro speaks the narration locally"
+            ],
+            [
+              10,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              2.9,
+              "Kokoro · local"
+            ]
+          ]
+        },
+        {
+          "id": "export",
+          "title": "How export works in the browser",
+          "short": "Export",
+          "start": 443.5,
+          "end": 467.5,
+          "category": "mechanism",
+          "chapter": "production",
+          "camera": {
+            "shot": "Wide",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Export happens in the browser, in three steps.",
+            "First, every frame is drawn, one after another.",
+            "Second, the frames are encoded: compressed into H.264 video with WebCodecs, the browser's built-in video encoder.",
+            "Third, ffmpeg muxes the video with the voice and subtitles: it weaves them into one file.",
+            {
+              "pause": "the three steps hold, ending in one finished file",
+              "weight": 3
+            }
+          ],
+          "visuals": [
+            "0.0s A browser window with three numbered, empty steps",
+            "3.3s Step 1: frames are drawn one after another into a strip",
+            "6.7s Step 2: the frame strip passes through WebCodecs and becomes a compact H.264 video track",
+            "13.8s Step 3: the video track, the voice waveform and a subtitle track go into ffmpeg; one file comes out",
+            "20.4s Hold on the three steps and the finished file"
+          ],
+          "motion": [
+            "Each step activates as it is named; the strip visibly shrinks into a compact track in step 2."
+          ],
+          "onScreen": [
+            "1 Draw frames",
+            "2 Encode: H.264, WebCodecs",
+            "3 Mux: ffmpeg",
+            "Voice",
+            "Subtitles"
+          ],
+          "composition": "Three steps left to right inside the browser window; the finished file at the far right.",
+          "keep": [
+            "Three steps in order: draw, encode, mux",
+            "Encoding is H.264 with WebCodecs; muxing is ffmpeg",
+            "Voice and subtitles join the video in the mux step"
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.32083333333333336,
+          "beats": [
+            [
+              0,
+              "Three export steps"
+            ],
+            [
+              3.3,
+              "Draw every frame"
+            ],
+            [
+              6.7,
+              "Encode to H.264 with WebCodecs"
+            ],
+            [
+              13.8,
+              "Mux video, voice and subtitles with ffmpeg"
+            ],
+            [
+              20.4,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              3.3,
+              "Draw"
+            ],
+            [
+              6.7,
+              "Encode · H.264 · WebCodecs"
+            ],
+            [
+              13.8,
+              "Mux · ffmpeg"
+            ]
+          ]
+        },
+        {
+          "id": "one-prompt-revisited",
+          "title": "No single prompt",
+          "short": "Revisited",
+          "start": 467.5,
+          "end": 484.5,
+          "category": "correction",
+          "chapter": "recap",
+          "camera": {
+            "shot": "Wide",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "So, back to that single prompt.",
+            {
+              "pause": "the opening one-prompt picture beside the five-layer stack",
+              "weight": 3
+            },
+            "There is no one prompt.",
+            "There are many narrow calls, and around each, something firmer: a hash, a timing rule, a checker, a compiler, a sandbox, a revision."
+          ],
+          "visuals": [
+            "0.0s The one-prompt picture from the opening returns at the left",
+            "2.5s The five-layer stack appears at the right",
+            "3.8s The one-prompt picture is crossed out in red",
+            "5.8s Six checkpoints light along the stack, one at a time as named: hash, timing rule, checker, compiler, sandbox, revision",
+            "14.0s Hold"
+          ],
+          "motion": [
+            "Checkpoints light in order as each is spoken."
+          ],
+          "onScreen": [
+            "Hash",
+            "Timing rule",
+            "Checker",
+            "Compiler",
+            "Sandbox",
+            "Revision"
+          ],
+          "composition": "Crossed-out one-prompt picture at left, small; the stack with its checkpoints large at right.",
+          "keep": [
+            "The one-prompt picture is shown and crossed out",
+            "Six checkpoints named and lit in order",
+            "The five layers stay in their usual order"
+          ],
+          "focus": [
+            0.65,
+            0.5
+          ],
+          "thumb": 0.2823529411764706,
+          "beats": [
+            [
+              0,
+              "The one-prompt idea returns"
+            ],
+            [
+              2.5,
+              "Beside the real layers"
+            ],
+            [
+              3.8,
+              "Crossed out"
+            ],
+            [
+              5.8,
+              "Six checkpoints light along the stack"
+            ],
+            [
+              14,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              3.8,
+              "No single prompt"
+            ]
+          ]
+        },
+        {
+          "id": "layers-recap",
+          "title": "Why each layer exists",
+          "short": "Recap",
+          "start": 484.5,
+          "end": 508,
+          "category": "recap",
+          "chapter": "recap",
+          "camera": {
+            "shot": "Wide",
+            "angle": "Straight on",
+            "move": "Slow pull out",
+            "transition": "Fade out at end"
+          },
+          "narration": [
+            "A plan, written with evidence.",
+            "A cheap sketch, checked and compiled.",
+            "Review by a person, with revisions.",
+            "A look, in 2D or 3D, over a mock that never changes.",
+            "Then voice and export.",
+            "Each layer exists to hold the model's output in check before the next layer relies on it.",
+            {
+              "pause": "teal gates hold between every pair of layers, brief to video",
+              "weight": 3
+            }
+          ],
+          "visuals": [
+            "0.0s Plan lights, with the eight evidence cards",
+            "2.1s Sketch lights, with a check mark and the compiler",
+            "4.6s Review lights, with the blue revision stack",
+            "7.1s Look lights: the locked mock with a 2D and a 3D version",
+            "12.1s Production lights: waveform and finished file",
+            "13.8s A teal gate appears between each pair of layers, from brief to video",
+            "20.0s Hold on the full chain"
+          ],
+          "motion": [
+            "Each layer lights as it is named; the gates appear together at the end."
+          ],
+          "onScreen": [
+            "Plan",
+            "Sketch",
+            "Review",
+            "Look",
+            "Production"
+          ],
+          "composition": "The five layers across the frame in their usual order, brief at left, video at right.",
+          "keep": [
+            "Five layers in order with their names readable",
+            "Each layer carries its key element: evidence cards, check and compiler, revisions, unchanged mock, voice and file",
+            "A gate between every pair of layers"
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.3446808510638298,
+          "beats": [
+            [
+              0,
+              "Plan with evidence"
+            ],
+            [
+              2.1,
+              "Checked, compiled sketch"
+            ],
+            [
+              4.6,
+              "Review with revisions"
+            ],
+            [
+              7.1,
+              "Look over an unchanged mock"
+            ],
+            [
+              12.1,
+              "Voice and export"
+            ],
+            [
+              13.8,
+              "Every layer checks before the next"
+            ],
+            [
+              20,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              13.8,
+              "Constrain, then check"
+            ]
+          ]
+        }
+      ],
+      "guidance": {
+        "prompt": 4,
+        "hash": "45e4b504931f",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "opus",
+        "effort": "medium",
+        "at": 1791102508813,
+        "cost": 0.7177258000000001
+      }
+    },
+    {
+      "n": 1,
+      "parent": 0,
+      "at": 1791104181942,
+      "author": "rewrite",
+      "note": "Fix where things run, keeping three steps: in the browser, every frame is drawn, then encoded into H.264 with WebCodecs; the encoded frames are streamed to the dev server, where ffmpeg muxes them with the voice-over and subtitles into one MP4 file. Show the browser and the dev server as two places.",
+      "scenes": [
+        "export"
+      ],
+      "changes": [
+        {
+          "scene": "export",
+          "field": "title",
+          "before": "How export works in the browser",
+          "after": "How export works: browser and dev server"
+        },
+        {
+          "scene": "export",
+          "field": "narration",
+          "before": [
+            "Export happens in the browser, in three steps.",
+            "First, every frame is drawn, one after another.",
+            "Second, the frames are encoded: compressed into H.264 video with WebCodecs, the browser's built-in video encoder.",
+            "Third, ffmpeg muxes the video with the voice and subtitles: it weaves them into one file.",
+            {
+              "pause": "the three steps hold, ending in one finished file",
+              "weight": 3
+            }
+          ],
+          "after": [
+            "Export takes three steps, in two places.",
+            "In the browser, every frame is drawn, one after another.",
+            "Then the frames are encoded into H.264 video by WebCodecs, the browser's built-in encoder.",
+            "The encoded frames stream to the dev server.",
+            "There, ffmpeg muxes them with the voice-over and subtitles: it weaves all three into one MP4 file.",
+            {
+              "pause": "hold on both places, the stream between them, and the finished MP4 file",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "scene": "export",
+          "field": "visuals",
+          "before": [
+            "0.0s A browser window with three numbered, empty steps",
+            "3.3s Step 1: frames are drawn one after another into a strip",
+            "6.7s Step 2: the frame strip passes through WebCodecs and becomes a compact H.264 video track",
+            "13.8s Step 3: the video track, the voice waveform and a subtitle track go into ffmpeg; one file comes out",
+            "20.4s Hold on the three steps and the finished file"
+          ],
+          "after": [
+            "0.0s Browser and dev server, three step slots",
+            "3.0s Draw every frame in the browser",
+            "7.2s Encode to H.264 with WebCodecs, in the browser",
+            "13.0s Encoded frames stream to the dev server",
+            "16.4s ffmpeg muxes video, voice-over and subtitles",
+            "21.5s One MP4 file comes out",
+            "23.2s Hold"
+          ]
+        },
+        {
+          "scene": "export",
+          "field": "motion",
+          "before": [
+            "Each step activates as it is named; the strip visibly shrinks into a compact track in step 2."
+          ],
+          "after": [
+            "Frames appear one by one in step 1; the strip visibly shrinks into a compact track in step 2; encoded frames travel along the arrow from browser to dev server; the three tracks merge into one file in step 3."
+          ]
+        },
+        {
+          "scene": "export",
+          "field": "onScreen",
+          "before": [
+            "1 Draw frames",
+            "2 Encode: H.264, WebCodecs",
+            "3 Mux: ffmpeg",
+            "Voice",
+            "Subtitles"
+          ],
+          "after": [
+            "Browser",
+            "Dev server",
+            "Draw frames",
+            "Encode · H.264 · WebCodecs",
+            "Mux · ffmpeg",
+            "MP4"
+          ]
+        },
+        {
+          "scene": "export",
+          "field": "composition",
+          "before": "Three steps left to right inside the browser window; the finished file at the far right.",
+          "after": "Browser window on the left two-thirds holding steps 1 and 2; dev server on the right third holding step 3; the stream arrow crosses the gap between them; the MP4 file sits at the far right."
+        },
+        {
+          "scene": "export",
+          "field": "keep",
+          "before": [
+            "Three steps in order: draw, encode, mux",
+            "Encoding is H.264 with WebCodecs; muxing is ffmpeg",
+            "Voice and subtitles join the video in the mux step"
+          ],
+          "after": [
+            "Two separate places, labelled: browser and dev server",
+            "Draw and encode happen in the browser; mux happens on the dev server",
+            "Encoding is H.264 with WebCodecs; muxing is ffmpeg",
+            "Encoded frames stream from browser to dev server",
+            "Voice-over and subtitles join the video in the mux step, giving one MP4 file"
+          ]
+        },
+        {
+          "scene": "export",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Three export steps"
+            ],
+            [
+              3.3,
+              "Draw every frame"
+            ],
+            [
+              6.7,
+              "Encode to H.264 with WebCodecs"
+            ],
+            [
+              13.8,
+              "Mux video, voice and subtitles with ffmpeg"
+            ],
+            [
+              20.4,
+              "Hold"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Browser and dev server, three step slots"
+            ],
+            [
+              3,
+              "Draw every frame in the browser"
+            ],
+            [
+              7.2,
+              "Encode to H.264 with WebCodecs, in the browser"
+            ],
+            [
+              13,
+              "Encoded frames stream to the dev server"
+            ],
+            [
+              16.4,
+              "ffmpeg muxes video, voice-over and subtitles"
+            ],
+            [
+              21.5,
+              "One MP4 file comes out"
+            ],
+            [
+              23.2,
+              "Hold"
+            ]
+          ]
+        },
+        {
+          "scene": "export",
+          "field": "type",
+          "before": [
+            [
+              3.3,
+              "Draw"
+            ],
+            [
+              6.7,
+              "Encode · H.264 · WebCodecs"
+            ],
+            [
+              13.8,
+              "Mux · ffmpeg"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Browser"
+            ],
+            [
+              0,
+              "Dev server"
+            ],
+            [
+              3,
+              "Draw frames"
+            ],
+            [
+              7.2,
+              "Encode · H.264 · WebCodecs"
+            ],
+            [
+              16.4,
+              "Mux · ffmpeg"
+            ],
+            [
+              21.5,
+              "MP4"
+            ]
+          ]
+        },
+        {
+          "scene": "export",
+          "field": "duration",
+          "before": 24,
+          "after": 26
+        }
+      ],
+      "rewrite": {
+        "board": "from-brief-to-video-inside-cs-motion",
+        "scene": "export",
+        "revision": 0,
+        "note": "Fix where things run, keeping three steps: in the browser, every frame is drawn, then encoded into H.264 with WebCodecs; the encoded frames are streamed to the dev server, where ffmpeg muxes them with the voice-over and subtitles into one MP4 file. Show the browser and the dev server as two places.",
+        "guidance": {
+          "prompt": 4,
+          "hash": "45e4b504931f",
+          "cards": [
+            "p01@1",
+            "p02@1",
+            "p03@1",
+            "p05@1",
+            "p06@1",
+            "p07@1",
+            "p08@1",
+            "p09@1"
+          ],
+          "engine": "claude",
+          "model": "opus",
+          "effort": "medium",
+          "at": 1791104172187,
+          "cost": 0.0817578
+        }
+      },
+      "guidance": {
+        "prompt": 4,
+        "hash": "45e4b504931f",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "opus",
+        "effort": "medium",
+        "at": 1791104172187,
+        "cost": 0.0817578
+      }
+    },
+    {
+      "n": 2,
+      "parent": 1,
+      "at": 1791104215592,
+      "author": "rewrite",
+      "note": "Keep the misconception and its correction, but fix what the mock is: it fixes what each scene shows and when (the beats, the words on screen, and the scene's keep lines), for review. A look does not sit on top of it or keep its layout: it may stage the scene anew, with its own shapes, camera and composition, as long as it keeps those. Do not say the look goes on top of the mock.",
+      "scenes": [
+        "mock-not-final"
+      ],
+      "changes": [
+        {
+          "scene": "mock-not-final",
+          "field": "narration",
+          "before": [
+            "This sketch is grey boxes, arrows and labels.",
+            "It is tempting to think the finished video is this, polished.",
+            {
+              "pause": "the arrow from mock to a polished final frame is crossed out",
+              "weight": 3
+            },
+            "It is not. The mock is blocking: where things sit, what moves, and when.",
+            "The look comes later, on top of it."
+          ],
+          "after": [
+            "This sketch is grey boxes, arrows and labels.",
+            "It is easy to think the final video is this, polished.",
+            {
+              "pause": "the arrow from the mock to a polished copy of its own layout is crossed out",
+              "weight": 3
+            },
+            "It is not. The mock fixes what each scene shows, and when: the beats, the words, and what must stay true.",
+            "A look can restage all of it, as long as it keeps those."
+          ]
+        },
+        {
+          "scene": "mock-not-final",
+          "field": "visuals",
+          "before": [
+            "0.0s A grey mock frame of boxes, arrows and labels",
+            "3.3s An arrow from the mock to a 'final video' frame labelled 'polished?'",
+            "7.9s That arrow is crossed out in red",
+            "9.2s The mock is relabelled 'blocking'; three tags point at it: where, what moves, when",
+            "15.0s An empty 'look' layer slides over the mock, still blank"
+          ],
+          "after": [
+            "0.0s Grey mock",
+            "3.3s Mistaken idea: the mock, polished",
+            "7.9s Crossed out",
+            "9.2s The mock is blocking for review",
+            "11.0s Beats",
+            "13.5s Words",
+            "15.5s Must stay true",
+            "17.5s Two looks, staged anew",
+            "20.0s Both keep the three things",
+            "22.0s Hold"
+          ]
+        },
+        {
+          "scene": "mock-not-final",
+          "field": "motion",
+          "before": [
+            "The look layer slides in over the mock without touching or moving anything in it."
+          ],
+          "after": [
+            "The arrow is struck through once; the beats, words and checklist light one at a time; the two restaged frames appear without anything in the mock moving."
+          ]
+        },
+        {
+          "scene": "mock-not-final",
+          "field": "onScreen",
+          "before": [
+            "Polished?",
+            "Blocking",
+            "Where",
+            "What moves",
+            "When",
+            "Look"
+          ],
+          "after": [
+            "Polished?",
+            "Blocking for review",
+            "Beats",
+            "Words",
+            "Must stay true",
+            "Look"
+          ]
+        },
+        {
+          "scene": "mock-not-final",
+          "field": "composition",
+          "before": "Mock at centre; the crossed-out final frame to its right; the three blocking tags around the mock.",
+          "after": "Mock at left centre with its timeline strip below and checklist beside it; the right half holds first the crossed-out polished copy, then the two restaged looks side by side."
+        },
+        {
+          "scene": "mock-not-final",
+          "field": "keep",
+          "before": [
+            "The 'mock becomes the final video' arrow is shown and crossed out",
+            "Blocking means three things: where, what moves, when",
+            "The look layer sits on top of the mock and does not change it"
+          ],
+          "after": [
+            "The 'mock, polished, is the final video' idea is shown and crossed out",
+            "The mock fixes three things: beats, words on screen, what must stay true",
+            "The two looks are staged differently from the mock and from each other, yet both keep the same three things",
+            "'Blocking for review' and 'Look' are readable"
+          ]
+        },
+        {
+          "scene": "mock-not-final",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Grey mock"
+            ],
+            [
+              3.3,
+              "Mistaken idea: mock, polished"
+            ],
+            [
+              7.9,
+              "Crossed out"
+            ],
+            [
+              9.2,
+              "The mock is blocking"
+            ],
+            [
+              15,
+              "A look will go on top"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Grey mock"
+            ],
+            [
+              3.3,
+              "Mistaken idea: the mock, polished"
+            ],
+            [
+              7.9,
+              "Crossed out"
+            ],
+            [
+              9.2,
+              "The mock is blocking for review"
+            ],
+            [
+              11,
+              "Beats"
+            ],
+            [
+              13.5,
+              "Words"
+            ],
+            [
+              15.5,
+              "Must stay true"
+            ],
+            [
+              17.5,
+              "Two looks, staged anew"
+            ],
+            [
+              20,
+              "Both keep the three things"
+            ],
+            [
+              22,
+              "Hold"
+            ]
+          ]
+        },
+        {
+          "scene": "mock-not-final",
+          "field": "type",
+          "before": [
+            [
+              9.2,
+              "Blocking"
+            ]
+          ],
+          "after": [
+            [
+              3.3,
+              "Polished?"
+            ],
+            [
+              9.2,
+              "Blocking for review"
+            ],
+            [
+              11,
+              "Beats"
+            ],
+            [
+              13.5,
+              "Words"
+            ],
+            [
+              15.5,
+              "Must stay true"
+            ],
+            [
+              17.5,
+              "Look"
+            ]
+          ]
+        },
+        {
+          "scene": "mock-not-final",
+          "field": "duration",
+          "before": 20,
+          "after": 25
+        }
+      ],
+      "rewrite": {
+        "board": "from-brief-to-video-inside-cs-motion",
+        "scene": "mock-not-final",
+        "revision": 1,
+        "note": "Keep the misconception and its correction, but fix what the mock is: it fixes what each scene shows and when (the beats, the words on screen, and the scene's keep lines), for review. A look does not sit on top of it or keep its layout: it may stage the scene anew, with its own shapes, camera and composition, as long as it keeps those. Do not say the look goes on top of the mock.",
+        "guidance": {
+          "prompt": 4,
+          "hash": "45e4b504931f",
+          "cards": [
+            "p01@1",
+            "p02@1",
+            "p03@1",
+            "p05@1",
+            "p06@1",
+            "p07@1",
+            "p08@1",
+            "p09@1"
+          ],
+          "engine": "claude",
+          "model": "opus",
+          "effort": "medium",
+          "at": 1791104206781,
+          "cost": 0.0826698
+        }
+      },
+      "guidance": {
+        "prompt": 4,
+        "hash": "45e4b504931f",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "opus",
+        "effort": "medium",
+        "at": 1791104206781,
+        "cost": 0.0826698
+      }
+    },
+    {
+      "n": 3,
+      "parent": 2,
+      "at": 1791104238774,
+      "author": "rewrite",
+      "note": "Remove the claim that every look has the same parts in the same places as the mock: looks may stage scenes their own way. Keep the point that the mock itself is never changed, and that every look, in 2D and in 3D, is made from the same mock and keeps what it fixes, so swapping the look keeps the explanation. Do not repeat scene 15's wording.",
+      "scenes": [
+        "mock-stays"
+      ],
+      "changes": [
+        {
+          "scene": "mock-stays",
+          "field": "narration",
+          "before": [
+            "The mock itself is never changed.",
+            {
+              "pause": "chalk and paper versions appear, linked part for part to the mock",
+              "weight": 3
+            },
+            "It stays the blocking for every look, in 2D and in 3D.",
+            "Swap the look, and the explanation underneath stays the same."
+          ],
+          "after": [
+            "The mock itself is never changed.",
+            {
+              "pause": "a chalk look and a paper look branch out of the locked mock, each staged its own way",
+              "weight": 3
+            },
+            "Every look, in 2D or 3D, is made from that one mock, and keeps what it pins down.",
+            "Swap the look, and the explanation stays."
+          ]
+        },
+        {
+          "scene": "mock-stays",
+          "field": "visuals",
+          "before": [
+            "0.0s The mock at centre, marked locked",
+            "2.5s A chalk version at left and a paper version at right; thin lines link matching parts to the mock: same count, same places",
+            "8.8s A 3D version joins below, also linked to the mock",
+            "12.0s Hold on one mock and three looks"
+          ],
+          "after": [
+            "0.0s Mock locked, three pins",
+            "2.5s Chalk and paper looks branch from the mock, each staged its own way",
+            "6.5s 3D look joins, fed by the same mock",
+            "8.5s Each look keeps the mock's pins",
+            "11.0s Swap the look; the mock stays",
+            "12.5s Hold"
+          ]
+        },
+        {
+          "scene": "mock-stays",
+          "field": "motion",
+          "before": [
+            "The link lines draw from each look to the mock, part for part."
+          ],
+          "after": [
+            "Arrows draw outward from the mock to each look as it appears; the mock never moves or changes.",
+            "At the swap, only the highlight moves between looks."
+          ]
+        },
+        {
+          "scene": "mock-stays",
+          "field": "onScreen",
+          "before": [
+            "Mock",
+            "2D",
+            "3D",
+            "Locked"
+          ],
+          "after": [
+            "Locked",
+            "2D",
+            "3D"
+          ]
+        },
+        {
+          "scene": "mock-stays",
+          "field": "composition",
+          "before": "Locked mock at centre; chalk at left, paper at right, 3D below, all linked to it.",
+          "after": "Locked mock at centre; chalk look at left, paper look at right, 3D look below, each fed by an arrow from the mock."
+        },
+        {
+          "scene": "mock-stays",
+          "field": "keep",
+          "before": [
+            "The mock is unchanged and central",
+            "Every look has the same parts in the same places as the mock",
+            "Both 2D and 3D looks are linked to the same mock"
+          ],
+          "after": [
+            "The mock stays unchanged and in view at the centre",
+            "Every look, both 2D and 3D, comes from the same one mock",
+            "The looks differ from the mock and from each other in how they are staged",
+            "The same three pinned points appear in the mock and in every look"
+          ]
+        },
+        {
+          "scene": "mock-stays",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Mock locked"
+            ],
+            [
+              2.5,
+              "2D looks match the mock part for part"
+            ],
+            [
+              8.8,
+              "3D matches it too"
+            ],
+            [
+              12,
+              "Hold"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Mock locked, three pins"
+            ],
+            [
+              2.5,
+              "Chalk and paper looks branch from the mock, each staged its own way"
+            ],
+            [
+              6.5,
+              "3D look joins, fed by the same mock"
+            ],
+            [
+              8.5,
+              "Each look keeps the mock's pins"
+            ],
+            [
+              11,
+              "Swap the look; the mock stays"
+            ],
+            [
+              12.5,
+              "Hold"
+            ]
+          ]
+        },
+        {
+          "scene": "mock-stays",
+          "field": "type",
+          "before": [
+            [
+              2.5,
+              "Same blocking"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Locked"
+            ],
+            [
+              2.5,
+              "2D"
+            ],
+            [
+              6.5,
+              "3D"
+            ]
+          ]
+        },
+        {
+          "scene": "mock-stays",
+          "field": "duration",
+          "before": 14.5,
+          "after": 15.5
+        }
+      ],
+      "rewrite": {
+        "board": "from-brief-to-video-inside-cs-motion",
+        "scene": "mock-stays",
+        "revision": 2,
+        "note": "Remove the claim that every look has the same parts in the same places as the mock: looks may stage scenes their own way. Keep the point that the mock itself is never changed, and that every look, in 2D and in 3D, is made from the same mock and keeps what it fixes, so swapping the look keeps the explanation. Do not repeat scene 15's wording.",
+        "guidance": {
+          "prompt": 4,
+          "hash": "45e4b504931f",
+          "cards": [
+            "p01@1",
+            "p02@1",
+            "p03@1",
+            "p05@1",
+            "p06@1",
+            "p07@1",
+            "p08@1",
+            "p09@1"
+          ],
+          "engine": "claude",
+          "model": "opus",
+          "effort": "medium",
+          "at": 1791104232663,
+          "cost": 0.0775698
+        }
+      },
+      "guidance": {
+        "prompt": 4,
+        "hash": "45e4b504931f",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "opus",
+        "effort": "medium",
+        "at": 1791104232663,
+        "cost": 0.0775698
+      }
+    },
+    {
+      "n": 4,
+      "parent": 3,
+      "at": 1791104266253,
+      "author": "rewrite",
+      "note": "After the overlap check fails, show what happens next: the plan goes back to the model once, with what was wrong, and comes back fixed; an overlap that still stays is kept as an issue the creator sees and can fix. Keep the three checks and keep it brief.",
+      "scenes": [
+        "plan-checker"
+      ],
+      "changes": [
+        {
+          "scene": "plan-checker",
+          "field": "narration",
+          "before": [
+            "Each small plan is checked before anything is drawn.",
+            "Is every thing inside the frame?",
+            "Does every step refer to a thing that exists?",
+            "Do any labels overlap?",
+            {
+              "pause": "the overlap check fails and the plan is held back",
+              "weight": 3
+            },
+            "A mistake is caught here, as data, not found later on screen."
+          ],
+          "after": [
+            "Each small plan is checked before anything is drawn.",
+            "Is every thing inside the frame?",
+            "Does every step refer to a thing that exists?",
+            "Do any labels overlap?",
+            {
+              "pause": "the overlap check fails and the plan is held at the checker",
+              "weight": 2
+            },
+            "A failed plan goes back to the model once, with what was wrong.",
+            "It comes back fixed.",
+            "An overlap that remains is kept as an issue you can see and fix."
+          ]
+        },
+        {
+          "scene": "plan-checker",
+          "field": "visuals",
+          "before": [
+            "0.0s An amber small plan enters a checker listing three checks",
+            "3.8s Check 1 lights: every thing inside the frame; it passes",
+            "6.3s Check 2 lights: every step refers to an existing thing; it passes",
+            "10.0s Check 3 lights: two labels collide on a preview, marked red; it fails",
+            "11.7s The failing plan is held at the checker and does not reach the frame",
+            "15.0s Hold"
+          ],
+          "after": [
+            "0.0s Plan enters the checker",
+            "3.8s Inside the frame: pass",
+            "6.3s References exist: pass",
+            "10.0s Labels overlap: fail",
+            "11.7s Held at the checker",
+            "12.9s Back to the model once, with the error",
+            "18.3s Fixed plan passes and reaches the frame",
+            "20.2s A remaining overlap is kept as an issue",
+            "24.0s Hold"
+          ]
+        },
+        {
+          "scene": "plan-checker",
+          "field": "motion",
+          "before": [
+            "One check lights at a time, as it is asked."
+          ],
+          "after": [
+            "One check lights at a time, as it is asked.",
+            "The plan moves only on the trip up to the model and back, then on to the frame."
+          ]
+        },
+        {
+          "scene": "plan-checker",
+          "field": "onScreen",
+          "before": [
+            "Inside the frame",
+            "References exist",
+            "Labels don't overlap"
+          ],
+          "after": [
+            "Inside the frame",
+            "References exist",
+            "Labels overlap",
+            "Retry 1 of 1",
+            "Issue: labels overlap"
+          ]
+        },
+        {
+          "scene": "plan-checker",
+          "field": "composition",
+          "before": "Checker list at centre, the plan entering from the left, the empty frame at right that it never reaches.",
+          "after": "Checker list at centre, the plan entering from the left, the model above the checker, the frame at right."
+        },
+        {
+          "scene": "plan-checker",
+          "field": "keep",
+          "before": [
+            "Three checks named: inside the frame, references, overlapping labels",
+            "A failing plan does not reach the frame",
+            "Only one check lights at a time"
+          ],
+          "after": [
+            "Three checks named: inside the frame, references, overlapping labels",
+            "A failing plan does not reach the frame until it is fixed",
+            "It goes back to the model once, with what was wrong",
+            "A remaining overlap reaches the frame marked as an issue, readable to the creator",
+            "Only one check lights at a time"
+          ]
+        },
+        {
+          "scene": "plan-checker",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Plan enters the checker"
+            ],
+            [
+              3.8,
+              "Inside the frame: pass"
+            ],
+            [
+              6.3,
+              "References exist: pass"
+            ],
+            [
+              10,
+              "Labels overlap: fail"
+            ],
+            [
+              11.7,
+              "Caught before drawing"
+            ],
+            [
+              15,
+              "Hold"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Plan enters the checker"
+            ],
+            [
+              3.8,
+              "Inside the frame: pass"
+            ],
+            [
+              6.3,
+              "References exist: pass"
+            ],
+            [
+              10,
+              "Labels overlap: fail"
+            ],
+            [
+              11.7,
+              "Held at the checker"
+            ],
+            [
+              12.9,
+              "Back to the model once, with the error"
+            ],
+            [
+              18.3,
+              "Fixed plan passes and reaches the frame"
+            ],
+            [
+              20.2,
+              "A remaining overlap is kept as an issue"
+            ],
+            [
+              24,
+              "Hold"
+            ]
+          ]
+        },
+        {
+          "scene": "plan-checker",
+          "field": "type",
+          "before": [
+            [
+              3.8,
+              "Inside the frame"
+            ],
+            [
+              6.3,
+              "References exist"
+            ],
+            [
+              10,
+              "Labels overlap"
+            ]
+          ],
+          "after": [
+            [
+              3.8,
+              "Inside the frame"
+            ],
+            [
+              6.3,
+              "References exist"
+            ],
+            [
+              10,
+              "Labels overlap"
+            ],
+            [
+              12.9,
+              "Retry 1 of 1"
+            ],
+            [
+              20.2,
+              "Issue: labels overlap"
+            ]
+          ]
+        },
+        {
+          "scene": "plan-checker",
+          "field": "duration",
+          "before": 19.5,
+          "after": 27
+        }
+      ],
+      "rewrite": {
+        "board": "from-brief-to-video-inside-cs-motion",
+        "scene": "plan-checker",
+        "revision": 3,
+        "note": "After the overlap check fails, show what happens next: the plan goes back to the model once, with what was wrong, and comes back fixed; an overlap that still stays is kept as an issue the creator sees and can fix. Keep the three checks and keep it brief.",
+        "guidance": {
+          "prompt": 4,
+          "hash": "45e4b504931f",
+          "cards": [
+            "p01@1",
+            "p02@1",
+            "p03@1",
+            "p05@1",
+            "p06@1",
+            "p07@1",
+            "p08@1",
+            "p09@1"
+          ],
+          "engine": "claude",
+          "model": "opus",
+          "effort": "medium",
+          "at": 1791104256657,
+          "cost": 0.0824978
+        }
+      },
+      "guidance": {
+        "prompt": 4,
+        "hash": "45e4b504931f",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "opus",
+        "effort": "medium",
+        "at": 1791104256657,
+        "cost": 0.0824978
+      }
+    }
+  ]
+}

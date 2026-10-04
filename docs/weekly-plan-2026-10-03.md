@@ -13,7 +13,7 @@ The creator flow is **brief → one explanation plan → plain sketch → edit a
 - Guidance snapshots identified by hash, including the actual guidance of each rewrite. Rewrites use current guidance and explicitly say so.
 - Hand-fixed mock JSON retains before/after history; a changed sketch needs review again.
 
-**Close the review-integrity gaps**
+**Review-integrity work implemented**
 
 Bind rewrite proposals to their board, scene and revision. Reject stale proposals and stale mock saves. Record imported changes to scene order, camera/focus and board-level explanation content; imported files cannot overwrite local acceptance or the original brief. New factual blockers or missing misconception findings clear acceptance. Preserve evidence of human corrections through subsequent sketch generation.
 
@@ -30,3 +30,7 @@ Manually review a complete accepted explanation in a selected look: exact labels
 Add explicit conceptual purposes, explanation patterns, stable semantic entities and narration links when a downstream consumer uses them. Keep explanation intent, visual staging and rendering distinct; the mock's Canvas coordinates are not the universal MotionPlan. Extend correction records into curated evaluation cases when repeated work shows what to measure. Future comparisons may compare variants within the new system; no prototype baseline is required.
 
 No A/B page, compatibility project, exhaustive manual beat annotations, native Three.js migration or automated test suite is part of this work.
+
+**Update after the full architecture video**
+
+The 27-scene, 8:43 export and persisted revision/acceptance records close S0's functional workflow verification. The next priority is the creator's four quality findings, not another prototype comparison. Review [Session 1 — explanation continuity, visual direction and pacing](session-1-quality-direction-plan.md) before implementation. Loudness and an ending fade remain separate export follow-ups.

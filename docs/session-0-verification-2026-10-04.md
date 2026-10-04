@@ -29,11 +29,13 @@ A separate board, `storyboards/session-0-review-check.json`, copies the existing
 | Import comparison helper | In-memory inspection detected scene reordering, a focus-only change and a title-only change as distinct changes. Full import/save playback was not exercised in this pass. |
 | Guidance snapshot | Loading the current guidance and reading its saved snapshot returned identical assembled instructions and all eight card identities. |
 
-**Pending live verification**
+**End-to-end verification completed on the architecture board**
 
-Saving the live rewrite also starts a Claude re-sketch. Automatic approval review rejected that save as an additional external model call after allowing the rewrite itself. Explicit approval has been requested for saving it, its automatic one-scene re-sketch, and a complete five-scene generation in the existing Minimalistic flat UI look. The returned proposal is held locally at `/tmp/session0-rewrite.json` until then.
+The creator subsequently completed `from-brief-to-video-inside-cs-motion`, a 27-scene board. Its saved history contains four rewrite revisions with guidance provenance, and revision 4 is accepted. All 27 scenes have the selected look with free staging. This supersedes the outstanding small-board workflow demonstration above; the older load-balancer proposal itself was not saved in that check.
 
-Once approved: save the rewrite, verify its persisted revision/provenance and targeted re-sketch, review and accept the copy, generate the look, and visually inspect labels, values, order, required context and stationary holds. A prompt change alone is not evidence of faithful production output.
+The exported `renders/video/from-brief-to-video-inside-cs-motion-20261004-093247.mp4` was independently inspected with local ffprobe: H.264, 1920 × 1080, 30 fps, 523.5 seconds, AAC audio and an English `mov_text` subtitle stream. The creator reviewed extracted frames and reported every scene in the art direction. This follow-up did not independently watch the entire export.
+
+S0 can close as the functional authoring baseline. Human review found remaining quality problems: schematic visual choices inherited from the mock, excessive waits, label collisions and abrupt conceptual transitions. These are recorded in [the Session 1 proposal](session-1-quality-direction-plan.md). A successful export is not a claim that those quality problems are solved.
 
 **Remaining limits**
 

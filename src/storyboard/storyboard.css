@@ -632,5 +632,9 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .look2d-scenes canvas.look-loop { width: 160px; height: 90px; flex: none; border-radius: 6px; background: var(--ground); cursor: pointer; }
 .sb .look2d-scenes canvas.look-loop:hover { outline: 2px solid var(--cyan); outline-offset: 1px; }
 .sb .look-production { margin-top: 14px; }
+.sb .look-preview { display: flex; gap: 14px; align-items: flex-start; margin: 10px 0; }
+.sb .look-preview canvas.look-loop { width: 320px; max-width: 50%; aspect-ratio: 16 / 9; height: auto; flex: none; border-radius: 6px; background: var(--ground); cursor: pointer; }
+.sb .look-preview p { margin: 4px 0 8px; }
+@media (max-width: 640px) { .sb .look-preview { flex-direction: column; } .sb .look-preview canvas.look-loop { width: 100%; max-width: none; } }
 .sb .look-production .shot { margin-top: 0; }
 .sb .look2d-depicts { margin: -4px 0 0; }

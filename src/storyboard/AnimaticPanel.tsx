@@ -52,6 +52,7 @@ interface Props {
   /** Its sketch being drawn, from useSketch. */
   run: SketchRun;
   onRefresh(): void;
+  /** Select a scene, staying in this workspace. */
   onSeek(index: number): void;
 }
 

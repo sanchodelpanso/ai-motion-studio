@@ -12,8 +12,8 @@ export const PALETTE_KEYS = ['bg', 'bg2', 'ink', 'ind', 'muted', 'dim', 'shadow'
 
 /** The transition a scene opens on, read from its camera notes. */
 export function transitionOf(scene: StoryScene): Transition {
-  // "No black, no title card" is not a fade.
-  const t = scene.camera.transition.toLowerCase().replace(/\b(no|not|without|never)\s+[a-z-]+/g, '');
+  // "No black, no title card" is not a fade, and how a scene ends ("fade out at the end") is not how it opens.
+  const t = scene.camera.transition.toLowerCase().replace(/\b(no|not|without|never)\s+[a-z-]+/g, '').replace(/\b(fades?|dissolves?)\s+(out|to black)\b[^,;.]*/g, '');
   if (/iris|circle/.test(t)) return 'iris';
   if (/wipe/.test(t)) return 'wipe';
   if (/whip|swish|swipe/.test(t)) return 'whip';
@@ -325,11 +325,11 @@ Type
 - typeOn(c, text, x, y, s, t0, {size = 34, col = P.ink, cps = 28, mono = true, align = 'left', caret = true}): typed out at cps characters a second
 - pill(c, text, x, y, sc, {fill = P.ink, txt = P.ind, size = 30, rot = 0, font = FM, align = 'center', a = 1}): a label on a rounded pill, scaled by sc (0 hides it)
 Shapes
-- rr(c, x, y, w, h, r): a rounded-rectangle path, then c.fill() or c.stroke()
+- rr(c, x, y, w, h, r): a rounded-rectangle path from its top-left corner x, y (unlike box, which is centred), then c.fill() or c.stroke()
 - box(c, x, y, w, h, {fill = P.ink, label, txt = P.ind, fs, font = FD, sc = 1, sx = 1, sq = 0, rot = 0, a = 1, r = LOOK.r, shadow = true, outline, lw = 5, dash = false}): a rounded box centred on x, y with the look's drop shadow and line and an optional label; sc scales it, sx squeezes or flips it, sq squashes it (pass land(...)), outline rings it, dash draws an empty dashed slot
 - dot(c, x, y, r, {fill = P.ink, a = 1, shadow = true, outline, lw = 4}): a disc
 - arrow(c, x0, y0, x1, y1, p, {col = P.accent, lw = 6, head = true, dash, bend = 0}): an arrow drawing on from x0, y0 towards x1, y1 as p goes 0→1; bend ±0.1–0.4 curves it
-- trace(c, x, y, w, h, r, p, col = P.accent, lw = 5): a rounded rectangle's outline drawing on as p goes 0→1
+- trace(c, x, y, w, h, r, p, col = P.accent, lw = 5): a rounded rectangle's outline from its top-left corner x, y, drawing on as p goes 0→1; to ring a box centred on bx, by, trace from bx - w / 2, by - h / 2
 - ring(c, x, y, r, p, {col = P.accent, lw = 8, from = -π/2, track}): a circle drawing on as p goes 0→1; track colours the full circle behind it
 - tick(c, x, y, sc, col = P.accent), cross(c, x, y, sc, col = P.warn): a check mark and an X, scaled by sc
 - burst(c, x, y, s, t0, {col = P.ink, n = 10, r = 70}): rays bursting out at t0 for 0.4 s: an impact, a "found it"
