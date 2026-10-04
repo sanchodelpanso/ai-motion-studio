@@ -3,7 +3,7 @@ import type { Compiled } from '../engine/index.ts';
 import { videoApi, type VideoFile, type VoiceStatus } from '../voice/api.ts';
 import { exportVideo, type ExportProgress, type VideoQuality } from './export-video.ts';
 import { drawnInLook } from './sketches/index.ts';
-import { activeTake, pad2, timecode, type StoryboardDoc } from './types.ts';
+import { activeTake, pad2, shotName, takeUrl, timecode, type StoryboardDoc } from './types.ts';
 
 const SIZES = [
   { id: '720p', width: 1280, height: 720 },
@@ -14,6 +14,10 @@ const SIZES = [
 const RATES = [24, 30, 60] as const;
 const QUALITIES: { id: VideoQuality; label: string }[] = [{ id: 'draft', label: 'Draft' }, { id: 'standard', label: 'Standard' }, { id: 'high', label: 'High' }];
 const BPP: Record<VideoQuality, number> = { draft: 0.05, standard: 0.1, high: 0.18 };
+type ExportMode = '2d' | '3d' | 'mixed';
+const MODE_LABEL: Record<ExportMode, string> = { '2d': '2D', '3d': '3D', mixed: '2D + 3D' };
+/** The mode an export was made in, read from its file name (exports before the mode was named have none). */
+const modeTag = (name: string): ExportMode | null => /-(2d|3d|mixed)-\d{8}-/.exec(name)?.[1] as ExportMode | null;
 
 interface Settings {
   size: (typeof SIZES)[number]['id'];
@@ -75,6 +79,8 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
   const withVoice = settings.voice && hasTrack;
   const takes = doc.scenes.map(s => activeTake(s.shot));
   const built = compiled.filter((c, i) => c || takes[i]).length;
+  // What the export is made of, named in its file name and its list: 3D where every scene is built, 2D where none is.
+  const modeOf = (): ExportMode => !settings.shots3d || !built ? '2d' : built === doc.scenes.length ? '3d' : 'mixed';
   // A Blender draft is rendered small: scaled up into a bigger export it goes soft.
   const drafts = takes.filter(t => t && (t.width < size.width || t.height < size.height)).length;
   const estimate = (size.width * size.height * settings.fps * BPP[settings.quality] + (withVoice ? 192_000 : 0)) / 8 * (to - from);
@@ -91,7 +97,7 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
       const file = await exportVideo(flat, compiled, {
         width: size.width, height: size.height, fps: settings.fps, from, to, quality: settings.quality,
         shots3d: settings.shots3d, captions: settings.captions, subtitles: withVoice && settings.subtitles,
-        label: settings.range === 'scene' ? `${doc.id}-${pad2(index + 1)}-${scene.id}` : doc.id,
+        label: `${settings.range === 'scene' ? `${doc.id}-${pad2(index + 1)}-${scene.id}` : doc.id}-${modeOf()}`,
         ...(withVoice && { volume: settings.volume }),
       }, { signal: abort.signal, onProgress: setProgress });
       setResult(file);
@@ -174,13 +180,24 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
             </div>
           </div>
         )}
+        <div className="blender-renders">
+          <span className="field-label">Blender renders in this video<span>Each scene's draft or final MP4, the 3D part of an export</span></span>
+          {takes.some(Boolean) ? (
+            <ul className="take-list">{doc.scenes.map((s, i) => takes[i] && (
+              <li key={s.id}>
+                <span className="mono">{pad2(i + 1)} {s.short}</span> <span className="when">{takes[i]!.quality} · {takes[i]!.width}×{takes[i]!.height}</span>
+                <a href={takeUrl(shotName(doc, i), takes[i]!, 'preview.mp4')} target="_blank" rel="noreferrer">MP4 ↗</a>
+              </li>
+            ))}</ul>
+          ) : <p className="hint">No scene has a Blender render yet. Render a scene in its Build tab, or the whole sequence in 3D sequence.</p>}
+        </div>
         {!!files.length && (
           <details className="runs" open={!result}>
             <summary>Exported videos ({files.length})</summary>
             <ol className="video-list">{files.map(f => (
               <li key={f.name} className={shown?.name === f.name ? 'on' : undefined}>
                 <button type="button" className="quiet" onClick={() => setShown(f)} aria-pressed={shown?.name === f.name}>{shown?.name === f.name ? 'Playing' : 'Play'}</button>
-                <span className="mono">{f.name}</span> <span className="when">{mb(f.bytes)} · {new Date(f.created).toLocaleString()}</span>
+                {modeTag(f.name) && <span className={`badge ${modeTag(f.name)!.toLowerCase()}`}>{MODE_LABEL[modeTag(f.name)!]}</span>} <span className="mono">{f.name}</span> <span className="when">{mb(f.bytes)} · {new Date(f.created).toLocaleString()}</span>
                 {f.subtitles && <> · <a href={f.subtitles} download>.srt</a></>}
                 <span className="row-actions"><a href={f.url} download={f.name}>Download</a><button type="button" className="quiet" onClick={() => remove(f)} disabled={busy}>Delete</button></span>
               </li>

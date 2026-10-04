@@ -1077,6 +1077,21 @@
         "blender": {
           "takes": [
             {
+              "id": "draft-muubbq0n",
+              "version": "v2",
+              "from": "sequence",
+              "quality": "draft",
+              "at": 1791148201400,
+              "fps": 30,
+              "frames": 480,
+              "width": 960,
+              "height": 540,
+              "ext": "jpg",
+              "engine": "BLENDER_EEVEE",
+              "seconds": 113,
+              "source": 1791145963680.338
+            },
+            {
               "id": "draft-muuahpxy",
               "version": "v2",
               "from": "sequence",
@@ -1092,7 +1107,7 @@
               "source": 1791145963680.338
             }
           ],
-          "take": "draft-muuahpxy"
+          "take": "draft-muubbq0n"
         }
       }
     },
@@ -1186,6 +1201,21 @@
         "blender": {
           "takes": [
             {
+              "id": "draft-muube5dm",
+              "version": "v2",
+              "from": "sequence",
+              "quality": "draft",
+              "at": 1791148278942,
+              "fps": 30,
+              "frames": 300,
+              "width": 960,
+              "height": 540,
+              "ext": "jpg",
+              "engine": "BLENDER_EEVEE",
+              "seconds": 78,
+              "source": 1791145963680.338
+            },
+            {
               "id": "draft-muuak5pm",
               "version": "v2",
               "from": "sequence",
@@ -1201,7 +1231,7 @@
               "source": 1791145963680.338
             }
           ],
-          "take": "draft-muuak5pm"
+          "take": "draft-muube5dm"
         }
       }
     }
