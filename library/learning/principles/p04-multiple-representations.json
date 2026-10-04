@@ -1,0 +1,22 @@
+{
+  "id": "p04",
+  "version": 1,
+  "title": "Make the job of each representation explicit",
+  "status": "deferred",
+  "claim": "Multiple representations (a diagram, a formula, an analogy) can support learning through different functions — complementing, constraining interpretation, or building deeper understanding — but each adds tasks for the learner, such as relating the representations to one another; their benefit depends on design, function and task.",
+  "evidence": "conceptual framework",
+  "source": {
+    "authors": "Ainsworth, S.",
+    "year": 2006,
+    "title": "DeFT: A conceptual framework for considering learning with multiple representations",
+    "url": "https://www.researchgate.net/profile/Shaaron-Ainsworth/publication/222410911_DeFT_A_conceptual_framework_for_learning_with_multiple_representations_Learning_and_Instruction_16_183-198/links/5ea69ecb45851553fab2dd69/DeFT-A-conceptual-framework-for-learning-with-multiple-representations-Learning-and-Instruction-16-183-198.pdf",
+    "locator": "Design, functions and tasks sections (author's prepublication manuscript)",
+    "access": "full-text"
+  },
+  "rule": "When the plan uses a second representation of the same idea, say what it adds, show how its parts map onto the first, and name where the analogy stops.",
+  "boundary": "Adding representations is not automatically beneficial; a short clip may do best with one.",
+  "example": "Lockers and memory cells side by side, with the locker number lit at the same time as the index.",
+  "counterexample": "Switching from lockers to a formula to a city map without showing what corresponds to what.",
+  "reviewQuestion": "Does each representation have a job the others do not, and is the mapping between them shown?",
+  "review": { "claimChecked": null, "approved": null }
+}

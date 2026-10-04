@@ -1,0 +1,22 @@
+{
+  "id": "p03",
+  "version": 1,
+  "title": "Keep everything relevant to the objective",
+  "status": "active",
+  "claim": "Adding interesting but extraneous material to an instructional video does not improve learning (the seductive details principle); among the paper's five design principles, dynamic drawing (drawing while explaining) helped, with a boundary noted in the paper when the instructor's hand was not visible.",
+  "evidence": "research review",
+  "source": {
+    "authors": "Mayer, R. E., Fiorella, L., & Stull, A.",
+    "year": 2020,
+    "title": "Five ways to increase the effectiveness of instructional video",
+    "url": "https://learningglass.eu/de/wp-content/uploads/sites/4/Mayer2020_5-ways-to-increase-the-effectiveness-of-instructional-video.pdf",
+    "locator": "Seductive details section; dynamic drawing principle and its boundary conditions",
+    "access": "full-text"
+  },
+  "rule": "Every scene, visual and sentence must serve the objective or a stated motivational purpose. Use a hook, analogy or aside only when it helps the viewer understand or care about the idea.",
+  "boundary": "Not a ban on appeal, humour or hooks: a hook that poses the question the video answers serves the objective. Whether drawn-on arrows carry the dynamic-drawing benefit without a visible hand is untested for our format.",
+  "example": "A hook that asks 'why can the computer jump straight to item 900 but not find the 7?' sets up the objective.",
+  "counterexample": "A history of the first computers before the mechanism, or a joke scene that needs its own explanation.",
+  "reviewQuestion": "Could any scene, visual or sentence be cut without the viewer understanding less?",
+  "review": { "claimChecked": null, "approved": null }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "p06",
+  "version": 1,
+  "title": "Point attention at what the words are about",
+  "status": "active",
+  "claim": "Signaling the relations between text and pictures (highlighting, colour coding, labels, pointers) improved learning overall in this meta-analysis, and prior knowledge moderated the effect: learners with low prior knowledge benefited more.",
+  "evidence": "meta-analysis",
+  "source": {
+    "authors": "Richter, J., Scheiter, K., & Eitel, A.",
+    "year": 2016,
+    "title": "Signaling text-picture relations in multimedia learning: A comprehensive meta-analysis",
+    "url": "https://www.sciencedirect.com/science/article/pii/S1747938X15000664",
+    "locator": "Abstract and introduction; moderator analysis by prior knowledge",
+    "access": "abstract"
+  },
+  "rule": "When the narration refers to part of the picture, make that part stand out at that moment: a highlight, a label or a pointer. Use one signal at a time, and only for what the words are about.",
+  "boundary": "More highlighting is not better: signals compete when several fire at once. The benefit is larger for viewers new to the topic, so experts need fewer.",
+  "example": "As the narration says 'the third cell', a pointer lands on index 2 and that cell alone lights up.",
+  "counterexample": "Four elements pulsing while one sentence is spoken.",
+  "reviewQuestion": "At each beat, is it clear where to look, with one signal on the thing being talked about?",
+  "review": { "claimChecked": null, "approved": null }
+}

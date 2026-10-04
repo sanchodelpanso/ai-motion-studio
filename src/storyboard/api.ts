@@ -1,7 +1,8 @@
 // The storyboard page's side of /api/storyboards and /api/shots. A shot is built by an agent in the dev
 // server, so it keeps going if the page is closed; the page follows it by polling for new events.
 import type { AgentEvent, AgentProgress } from '../agents/agent-events.ts';
-import type { BlenderTake, LookMoment, LookRender, RestyleLayer, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
+import type { SceneEdit } from './edit.ts';
+import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, RestyleLayer, RevisionLog, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
 
 export type ShotEngine = 'ollama' | 'claude' | 'codex';
 
@@ -337,12 +338,15 @@ export const sequenceApi = {
   deleteVersion: (board: string, version: string) => fetch('/api/blender-sequences/version-delete', send('POST', { board, version })).then(r => json<{ ok: boolean }>(r)),
 };
 
-/** Writing a new storyboard from a prompt, in the dev server. */
+/** Planning a new storyboard from a brief, in the API process. */
 export interface BoardJobRequest {
+  /** What the video is about: the brief's topic. */
   prompt: string;
   minutes: number;
-  /** The art direction: the storyboard's look, which its 2D animatic is drawn in. */
+  /** The art direction: kept as the storyboard's look for Look & style; the plan is not written to it. */
   look?: string;
+  /** What to explain and to whom. */
+  brief?: ExplanationBrief;
   engine: ShotEngine;
   model: string;
   effort?: string;
@@ -385,6 +389,58 @@ export const newBoardApi = {
   start: (request: BoardJobRequest) => fetch('/api/storyboards-new/start', send('POST', request)).then(r => json<BoardJob>(r)),
   status: () => fetch('/api/storyboards-new/status').then(r => json<BoardStatus>(r)),
   cancel: () => fetch('/api/storyboards-new/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  /** The audience profiles (library/learning/audiences), the default first. */
+  profiles: () => fetch('/api/storyboards-new/profiles').then(r => json<AudienceProfile[]>(r)),
+  /** Save an audience as a profile by its name; the same name again updates it. */
+  saveProfile: (profile: Omit<AudienceProfile, 'id'>) => fetch('/api/storyboards-new/profiles', send('POST', profile)).then(r => json<AudienceProfile>(r)),
+  /** The example briefs the form can start from (library/learning/briefs). */
+  briefs: () => fetch('/api/storyboards-new/briefs').then(r => json<{ id: string; brief: ExplanationBrief }[]>(r)),
+};
+
+/** A finding to add, settle, reopen or remove (tools/plan-review.ts). */
+export interface FindingRequest {
+  add?: { kind: 'factual' | 'misconception' | 'note'; text: string; misconception?: number; addressed?: boolean; scenes?: string[] };
+  resolve?: { id: string; why?: string };
+  reopen?: string;
+  remove?: string;
+}
+
+/** A scene rewritten from a note: the edit that would make it, not saved yet. */
+export interface SceneRewrite { scene: string; edit: Required<SceneEdit>; cost?: number }
+
+const board = (name: string, what: string) => `/api/storyboards/${encodeURIComponent(name)}/${what}`;
+
+/** Reviewing a planned storyboard: its edits, rewrites, findings, acceptance and revision log. */
+export const planApi = {
+  /** Change one scene, made on revision `revision`; refused (409) when the plan has moved on since. */
+  edit: (name: string, request: { revision: number; scene: string; edit: SceneEdit; author?: 'creator' | 'rewrite'; note?: string }) =>
+    fetch(board(name, 'edit'), send('POST', request)).then(r => json<{ doc: StoryboardDoc; warnings: string[] }>(r)),
+  /** A scene rewritten from a note by the engine that planned it; nothing is saved until it is kept as an edit. */
+  rewrite: (name: string, scene: string, note: string) => fetch(board(name, 'rewrite'), send('POST', { scene, note })).then(r => json<SceneRewrite>(r)),
+  revisions: (name: string) => fetch(board(name, 'revisions')).then(r => json<RevisionLog>(r)),
+  findings: (name: string, change: FindingRequest) => fetch(board(name, 'findings'), send('POST', change)).then(r => json<StoryboardDoc>(r)),
+  accept: (name: string, revision: number) => fetch(board(name, 'accept'), send('POST', { revision })).then(r => json<StoryboardDoc>(r)),
+};
+
+/** The video in a look, in 2D: tries, more scenes, connecting them, and the look it is produced in. */
+export const look2dApi = {
+  start: (name: string, request: Look2DRequest) => fetch(board(name, 'look2d'), send('POST', request)).then(r => json<Look2DJob>(r)),
+  status: (name: string) => fetch(board(name, 'look2d/status')).then(r => json<Look2DStatus>(r)),
+  cancel: (name: string) => fetch(board(name, 'look2d/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  /** Produce the video in this look from now on; null for none. */
+  use: (name: string, look: string | null) => fetch(board(name, 'look2d/use'), send('POST', look ? { look } : {})).then(r => json<StoryboardDoc>(r)),
+  remove: (name: string, look: string) => fetch(board(name, 'look2d/delete'), send('POST', { look })).then(r => json<StoryboardDoc>(r)),
+  /** Put back a scene's drawing from before the last run on it. */
+  restore: (name: string, look: string, scene: string) => fetch(board(name, 'look2d/restore'), send('POST', { look, scene })).then(r => json<StoryboardDoc>(r)),
+};
+
+/** The sketch mock: planned by a cheap model and compiled (src/storyboard/mock-plan.ts). */
+export const mockApi = {
+  start: (name: string, request: MockRequest = {}) => fetch(board(name, 'sketch'), send('POST', request)).then(r => json<MockJob>(r)),
+  status: (name: string) => fetch(board(name, 'sketch/status')).then(r => json<MockStatus>(r)),
+  cancel: (name: string) => fetch(board(name, 'sketch/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  /** Save a scene's mock plan fixed by hand: checked and compiled, or refused with what is wrong. */
+  savePlan: (name: string, scene: string, plan: unknown) => fetch(board(name, 'sketch/plan'), send('POST', { scene, plan })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** Drawing a storyboard's 2D animatic in the dev server: the style and every scene, or some scenes again. */
@@ -452,6 +508,107 @@ export interface AnimaticDone {
 }
 
 export interface AnimaticStatus { job: AnimaticJob | null; last: AnimaticDone | null }
+
+/**
+ * Drawing the video in a look, in 2D: a new try in a library look or the art direction (`source`), more scenes of
+ * one drawn already (`look`), or its scenes connected to the ones before them (`connect`).
+ */
+export interface Look2DRequest {
+  /** A new try: a library look's version, or (left out) the storyboard's own art direction. */
+  source?: { library?: { look: string; version: string } };
+  /** Draw more of this one (a Look2D id). */
+  look?: string;
+  /** A new try: staged anew in the look (the default), or in the mock's own layout. */
+  staging?: 'free' | 'keep';
+  scenes: string[];
+  connect?: boolean;
+  /**
+   * Per scene id, the mock as drawn now at a few seconds into the scene; to connect a scene, the last frame of the
+   * scene before it and its own first frame. JPEG or PNG data URLs.
+   */
+  frames?: Record<string, AnimaticFrames>;
+  direction?: string;
+  engine: ShotEngine;
+  model: string;
+  effort?: string;
+}
+
+export interface Look2DJob {
+  id: string;
+  board: string;
+  /** The Look2D it draws, and its name. */
+  look: string;
+  name: string;
+  kind: 'try' | 'draw' | 'connect';
+  engine: ShotEngine;
+  model: string;
+  started: number;
+  /** Writing the style in the look, then drawing (or connecting) the scenes. */
+  phase: 'style' | 'scenes';
+  scenes: string[];
+  drawing: string[];
+  done: string[];
+  failed: AnimaticFailure[];
+  repairs: number;
+}
+
+export interface Look2DDone {
+  id: string;
+  board: string;
+  look: string;
+  kind: Look2DJob['kind'];
+  finished: number;
+  seconds: number;
+  ok: boolean;
+  drawn: number;
+  failed: AnimaticFailure[];
+  cost?: number;
+  error?: string;
+}
+
+export interface Look2DStatus { job: Look2DJob | null; last: Look2DDone | null }
+
+/** At most this many mock frames a scene is drawn from. */
+export const MAX_LOOK2D_FRAMES = 3;
+
+/** Sketching a storyboard's mock: a model plans the scenes (a few to a call), and each is compiled as it lands. */
+export interface MockRequest {
+  /** Only these scenes (ids); left out, every scene. */
+  scenes?: string[];
+  /** Only the scenes whose sketch is missing or out of date. */
+  stale?: boolean;
+  /** What to change, in the creator's words. */
+  direction?: string;
+}
+
+export interface MockJob {
+  id: string;
+  board: string;
+  engine: ShotEngine;
+  model: string;
+  started: number;
+  /** The scenes it sketches (ids), in order: being planned now, saved, and given up on. */
+  scenes: string[];
+  drawing: string[];
+  done: string[];
+  failed: AnimaticFailure[];
+  /** Replies sent back with what was wrong. */
+  repairs: number;
+}
+
+export interface MockDone {
+  id: string;
+  board: string;
+  finished: number;
+  seconds: number;
+  ok: boolean;
+  drawn: number;
+  failed: AnimaticFailure[];
+  cost?: number;
+  error?: string;
+}
+
+export interface MockStatus { job: MockJob | null; last: MockDone | null }
 
 export const animaticApi = {
   start: (request: AnimaticRequest) => fetch('/api/animatics/start', send('POST', request)).then(r => json<AnimaticJob>(r)),

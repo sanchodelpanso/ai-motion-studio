@@ -1,0 +1,22 @@
+{
+  "id": "p02",
+  "version": 1,
+  "title": "Match step-by-step guidance to expertise",
+  "status": "active",
+  "claim": "Worked examples and detailed step-by-step guidance help novices, who would otherwise have to coordinate many unfamiliar elements at once; as expertise grows, the same guidance becomes redundant and can hinder learning (the expertise reversal effect), so guidance should fade as learners gain knowledge.",
+  "evidence": "review",
+  "source": {
+    "authors": "Sweller, J., van Merriënboer, J. J. G., & Paas, F.",
+    "year": 2019,
+    "title": "Cognitive Architecture and Instructional Design: 20 Years Later",
+    "url": "https://link.springer.com/article/10.1007/s10648-019-09465-5",
+    "locator": "Sections on the worked example effect, the expertise reversal effect and guidance fading",
+    "access": "full-text"
+  },
+  "rule": "Where an idea is new to the audience, show it as a worked sequence: each step visible and named. Where the audience already knows it, show the key step and its consequence, and spend the time on what is new.",
+  "boundary": "Expertise is relative to the idea, not the person: a senior engineer can be a novice in a new field. This does not mean experts get no visuals, only fewer scaffolding steps.",
+  "example": "Address calculation for viewers new to it: base, then index times size, then the sum, each on screen in turn. For viewers who know it: the formula appears whole and the video moves to why it means no search is needed.",
+  "counterexample": "Walking professionals through every cell of a ten-cell scan after the second one has made the point.",
+  "reviewQuestion": "Is the step-by-step detail spent where this audience needs it, and cut where it does not?",
+  "review": { "claimChecked": null, "approved": null }
+}

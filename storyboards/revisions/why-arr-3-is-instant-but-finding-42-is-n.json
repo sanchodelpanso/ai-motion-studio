@@ -1,0 +1,528 @@
+{
+  "board": "why-arr-3-is-instant-but-finding-42-is-n",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1791068198991,
+      "author": "plan",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "two-lookups",
+          "title": "Two lookups, two costs",
+          "short": "Question",
+          "start": 0,
+          "end": 10.5,
+          "category": "hook",
+          "chapter": "question",
+          "camera": {
+            "shot": "Wide",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Reading the element at index 3 is one quick jump.",
+            "Finding where the value 42 sits can mean checking every element.",
+            "Why?"
+          ],
+          "visuals": [
+            "0.0s Row of six cells holding 17, 8, 29, 5, 13, 42, indexes 0 to 5 above",
+            "1.0s Label arr[3]; cell 3 lights amber at once",
+            "4.5s Label find 42; a question mark hovers over the whole row, all six cells outlined",
+            "8.5s Hold on both labels"
+          ],
+          "motion": [
+            "Cell 3 lights in one step with no travel; nothing else moves."
+          ],
+          "onScreen": [
+            "arr[3]",
+            "find 42"
+          ],
+          "composition": "Array row centred; arr[3] label above cell 3, find 42 label above the row's right end.",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.5238095238095238,
+          "beats": [
+            [
+              0,
+              "Six-cell array with indexes"
+            ],
+            [
+              1,
+              "arr[3]: cell 3 lights amber at once"
+            ],
+            [
+              4.5,
+              "find 42: question mark over the whole row"
+            ],
+            [
+              8.5,
+              "Hold on the question"
+            ]
+          ],
+          "type": [
+            [
+              1,
+              "arr[3]"
+            ],
+            [
+              4.5,
+              "find 42"
+            ]
+          ]
+        },
+        {
+          "id": "memory-layout",
+          "title": "An array in memory",
+          "short": "Layout",
+          "start": 10.5,
+          "end": 29.5,
+          "category": "model",
+          "chapter": "layout",
+          "camera": {
+            "shot": "Wide",
+            "angle": "Straight on",
+            "move": "Slow push in on the array block",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Memory is a row of bytes, each with a numbered address.",
+            "The array is one unbroken block: 4 bytes per element, from address 1000.",
+            "Index i sits at base plus i times size.",
+            "Index 3: 1000 plus 3 times 4, 1012."
+          ],
+          "visuals": [
+            "0.0s A long strip of small byte cells, each numbered: 996, 997, 998 and on",
+            "4.5s The six array cells settle onto the strip, each covering 4 bytes, starting at 1000",
+            "7.0s Start addresses appear under the cells: 1000, 1004, 1008, 1012, 1016, 1020; 1000 marked base",
+            "10.0s Formula appears top left: address = base + i × size",
+            "13.5s Substitution appears below it: 1000 + 3 × 4 = 1012; cell 3 and address 1012 turn amber",
+            "17.0s Hold on formula and cell 3"
+          ],
+          "motion": [
+            "The array cells drop onto the byte strip to show they occupy consecutive bytes; the rest is still."
+          ],
+          "onScreen": [
+            "address = base + i × size",
+            "1000 + 3 × 4 = 1012",
+            "base",
+            "4 bytes"
+          ],
+          "composition": "Byte strip across the middle; formula top left; addresses under the cells.",
+          "focus": [
+            0.45,
+            0.55
+          ],
+          "thumb": 0.5789473684210527,
+          "beats": [
+            [
+              0,
+              "Numbered byte strip"
+            ],
+            [
+              4.5,
+              "Array lands as one block, 4 bytes per cell, from 1000"
+            ],
+            [
+              7,
+              "Start addresses labelled, base at 1000"
+            ],
+            [
+              10,
+              "Formula appears"
+            ],
+            [
+              13.5,
+              "Index 3 worked through to 1012, amber"
+            ],
+            [
+              17,
+              "Hold to read"
+            ]
+          ],
+          "type": [
+            [
+              4.5,
+              "4 bytes"
+            ],
+            [
+              7,
+              "base"
+            ],
+            [
+              10,
+              "address = base + i × size"
+            ],
+            [
+              13.5,
+              "1000 + 3 × 4 = 1012"
+            ]
+          ]
+        },
+        {
+          "id": "direct-jump",
+          "title": "Straight to the address",
+          "short": "Jump",
+          "start": 29.5,
+          "end": 46.5,
+          "category": "mechanism",
+          "chapter": "read",
+          "hero": true,
+          "camera": {
+            "shot": "Medium",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "You might picture it stepping past elements 0, 1 and 2.",
+            {
+              "pause": "the red pointer finishes its walk and is crossed out",
+              "weight": 2
+            },
+            "Instead: one multiply, one add, straight to 1012.",
+            "Any index, the same few steps.",
+            "And reading copies the 5; it doesn't remove it."
+          ],
+          "visuals": [
+            "0.0s Red dashed pointer hops along cells 0, 1, 2, then 3",
+            "4.5s Red path crossed out and fades",
+            "5.0s Amber arrow runs from the formula straight to cell 3 at 1012; step tally shows × then +",
+            "8.5s Index in the formula changes to 0, then 5; address updates to 1000, then 1020; tally stays × and +",
+            "11.0s Red ghost shows cell 3 emptying, then is crossed out",
+            "12.5s Teal copy of 5 slides out of cell 3 into a box x; cell 3 still shows 5",
+            "15.0s Hold on x = 5 beside the unchanged row"
+          ],
+          "motion": [
+            "Only the meaningful moves animate: the wrong walk, the single jump, and the copied 5 leaving its cell."
+          ],
+          "onScreen": [
+            "× +",
+            "x = 5"
+          ],
+          "composition": "Array row centre with addresses below; formula and step tally top left; box x bottom right.",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "thumb": 0.5588235294117647,
+          "beats": [
+            [
+              0,
+              "Mistaken walk through cells 0, 1, 2 to 3"
+            ],
+            [
+              4.5,
+              "Walk crossed out"
+            ],
+            [
+              5,
+              "One amber jump to 1012, two operations"
+            ],
+            [
+              8.5,
+              "Index 0 and 5: same two operations"
+            ],
+            [
+              11,
+              "Mistaken empty slot, crossed out"
+            ],
+            [
+              12.5,
+              "Teal copy of 5 to x; cell keeps 5"
+            ],
+            [
+              15,
+              "Hold on the unchanged array"
+            ]
+          ],
+          "type": [
+            [
+              5,
+              "× +"
+            ],
+            [
+              12.5,
+              "x = 5"
+            ]
+          ]
+        },
+        {
+          "id": "search",
+          "title": "No formula for a value",
+          "short": "Search",
+          "start": 46.5,
+          "end": 60.5,
+          "category": "contrast",
+          "chapter": "search",
+          "camera": {
+            "shot": "Wide",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "But finding 42 has no formula: a value doesn't tell you its address.",
+            "So it checks one element after another.",
+            "Here that's all 6: n checks in the worst case."
+          ],
+          "visuals": [
+            "0.0s Same row; formula shows a question mark where i would be; target 42 on the left",
+            "5.5s Checks sweep left to right: 17, 8, 29, 5, 13 each marked not equal in grey",
+            "8.0s Sixth check: 42 matches at index 5",
+            "9.0s Counter reads 6 checks = n",
+            "12.0s Side by side below: arr[3] same few steps, find 42 up to n checks; hold"
+          ],
+          "motion": [
+            "A check marker moves cell by cell because the one-at-a-time sweep is the point."
+          ],
+          "onScreen": [
+            "find 42",
+            "6 checks = n",
+            "arr[3]: same few steps",
+            "find 42: up to n checks"
+          ],
+          "composition": "Array row centre; target at left; check counter top right; summary pair along the bottom.",
+          "focus": [
+            0.55,
+            0.5
+          ],
+          "thumb": 0.6428571428571429,
+          "beats": [
+            [
+              0,
+              "No index to put in the formula"
+            ],
+            [
+              5.5,
+              "Check marker sweeps cells 0 to 4"
+            ],
+            [
+              8,
+              "Match on the sixth check"
+            ],
+            [
+              9,
+              "6 checks = n"
+            ],
+            [
+              12,
+              "Summary pair; hold"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "find 42"
+            ],
+            [
+              9,
+              "6 checks = n"
+            ],
+            [
+              12,
+              "arr[3]: same few steps"
+            ],
+            [
+              12,
+              "find 42: up to n checks"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 1,
+      "parent": 0,
+      "at": 1791068892521,
+      "author": "creator",
+      "note": "Tighter wording",
+      "scenes": [
+        "two-lookups"
+      ],
+      "changes": [
+        {
+          "scene": "two-lookups",
+          "field": "narration",
+          "before": [
+            "Reading the element at index 3 is one quick jump.",
+            "Finding where the value 42 sits can mean checking every element.",
+            "Why?"
+          ],
+          "after": [
+            "Reading the element at index 3 takes one jump.",
+            "Finding where the value 42 sits can mean checking every element.",
+            "Why the difference?"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "parent": 1,
+      "at": 1791068938892,
+      "author": "rewrite",
+      "note": "Too basic for people who write code: end on the contrast.",
+      "scenes": [
+        "search"
+      ],
+      "changes": [
+        {
+          "scene": "search",
+          "field": "narration",
+          "before": [
+            "But finding 42 has no formula: a value doesn't tell you its address.",
+            "So it checks one element after another.",
+            "Here that's all 6: n checks in the worst case."
+          ],
+          "after": [
+            "But 42 has no formula: a value doesn't tell you its address.",
+            "So the search checks elements in turn, here all 6: n in the worst case.",
+            {
+              "pause": "still hold on the two summary lines, index read against value search",
+              "weight": 8
+            }
+          ]
+        },
+        {
+          "scene": "search",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "No index to put in the formula"
+            ],
+            [
+              5.5,
+              "Check marker sweeps cells 0 to 4"
+            ],
+            [
+              8,
+              "Match on the sixth check"
+            ],
+            [
+              9,
+              "6 checks = n"
+            ],
+            [
+              12,
+              "Summary pair; hold"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "No index to put in the formula: ? highlighted"
+            ],
+            [
+              5.5,
+              "Quick sweep across cells 0 to 4"
+            ],
+            [
+              7.5,
+              "Match at index 5, the sixth check"
+            ],
+            [
+              8.8,
+              "6 checks = n"
+            ],
+            [
+              10.5,
+              "Summary pair; still hold"
+            ]
+          ]
+        },
+        {
+          "scene": "search",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "find 42"
+            ],
+            [
+              9,
+              "6 checks = n"
+            ],
+            [
+              12,
+              "arr[3]: same few steps"
+            ],
+            [
+              12,
+              "find 42: up to n checks"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "find 42"
+            ],
+            [
+              0,
+              "base + ? × size"
+            ],
+            [
+              8.8,
+              "6 checks = n"
+            ],
+            [
+              10.5,
+              "arr[3]: same few steps"
+            ],
+            [
+              10.5,
+              "find 42: up to n checks"
+            ]
+          ]
+        },
+        {
+          "scene": "search",
+          "field": "motion",
+          "before": [
+            "A check marker moves cell by cell because the one-at-a-time sweep is the point."
+          ],
+          "after": [
+            "The check marker moves across the cells in one quick run: the one-at-a-time order is all that matters, and this audience already knows it, so the sweep is brief.",
+            "From 10.5s nothing moves: the scene ends on a still hold."
+          ]
+        },
+        {
+          "scene": "search",
+          "field": "composition",
+          "before": "Array row centre; target at left; check counter top right; summary pair along the bottom.",
+          "after": "Array row centre with the address formula above it; target 42 at left; check counter top right; the two summary lines along the bottom, stacked and left-aligned so they read as a pair."
+        },
+        {
+          "scene": "search",
+          "field": "duration",
+          "before": 14,
+          "after": 16
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "parent": 2,
+      "at": 1791068992360,
+      "author": "import",
+      "note": "A newer cut was imported.",
+      "scenes": [
+        "direct-jump"
+      ],
+      "changes": [
+        {
+          "scene": "direct-jump",
+          "field": "title",
+          "before": "Straight to the address",
+          "after": "Straight to the address, in two steps"
+        }
+      ]
+    }
+  ]
+}

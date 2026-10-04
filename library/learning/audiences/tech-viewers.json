@@ -1,0 +1,14 @@
+{
+  "id": "tech-viewers",
+  "name": "Tech viewers",
+  "knows": [
+    "Programming basics in at least one language: variables, loops, functions, lists and arrays as things you use",
+    "Basic arithmetic and simple algebra",
+    "Everyday computing: files, apps, the web"
+  ],
+  "newTo": [
+    "What happens underneath: memory, operating systems, networks, databases, compilers",
+    "Specialised systems and tools (Kafka, the Linux kernel) unless an earlier video covered them"
+  ],
+  "notes": "From CS beginners to graduates and working professionals. Respect their time: skip programming basics, and introduce internals and specialised concepts before relying on them."
+}

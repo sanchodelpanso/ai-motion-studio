@@ -3,7 +3,7 @@
 // transitions) is fixed here; the model writes the video's style on top of it (palette P, background(c, s) and
 // helpers for what recurs), then each scene as draw(c, s, d). The page compiles them with the kit
 // (sketches/index.ts) and the dev server checks them in a sandbox before they are saved (tools/animatic-check.ts).
-import { beatsOf, durationOf, pad2, timecode, type LookFamily, type LookSpec, type StoryboardDoc, type StoryScene } from './types.ts';
+import { beatsOf, durationOf, pad2, timecode, type LookFamily, type LookSpec, type Staging, type StoryboardDoc, type StoryScene } from './types.ts';
 
 export type Transition = 'cut' | 'fade' | 'punch' | 'whip' | 'iris' | 'wipe';
 
@@ -351,8 +351,8 @@ Each video has style code, written once, that every scene shares: the palette P 
 HOW A SCENE MOVES
 - Time every beat to the storyboard: a beat at 3.0 s starts at s = 3. Type cues appear at their times.
 - Things enter with pop or slide in with eout, leave with ein or fade, stagger groups by 0.05–0.12 s, land with a squash. Hold still for a beat after each change so it can be read.
-- Something always moves a little (a drift, a pulse, a bob), so no frame is frozen; the eye always has one clear place to land.
-- Objects are big and bold (60–400 px), not tiny diagrams. On-screen type is at most four words at a time, 48–120 px, in capitals unless the art direction sets type otherwise.
+- Between beats things settle, and the eye always has one clear place to land. A long stretch can keep a slow drift or pulse, but a hold the storyboard asks for stays still.
+- Objects are big and bold (60–400 px), not tiny diagrams. On-screen type is short and large (48–120 px), in the words and the letter case the storyboard gives it.
 - Use camera() to push in on what matters and pull out to reveal.
 - The last beat holds to the end of the scene; it never goes blank before d.
 
@@ -434,6 +434,10 @@ export interface StylePromptInput {
    * each is revised in it ('scenes'), so P and the helpers keep their names. Left out, the style is the mock's.
    */
   restyle?: 'style' | 'scenes';
+  /** The look's style as the look library drew it for its own showcase: where its palette and hand come from. */
+  reference?: string;
+  /** The video's recurring things (what each stands for), when the look stages it anew: depicted once, here. */
+  depict?: string[];
 }
 
 /** What the mock looks like: plain enough that it reads as blocking, not as a look. */
@@ -444,7 +448,7 @@ The video's look is chosen later. This animatic is the mock: it shows what is on
 - LOOK: a soft shadow or none, r about 10, no line, the default faces. No overlay, no texture, no grain, no gradients, no vignette.`;
 
 /** The style request: the video's subject, colour language, look and recurring things. */
-export function stylePrompt({ doc, direction, current, pictures, restyle }: StylePromptInput): string {
+export function stylePrompt({ doc, direction, current, pictures, restyle, reference, depict }: StylePromptInput): string {
   const look = doc.look?.notes.trim(), spec = doc.look?.spec, own = !!restyle && ownColours(doc);
   return [
     `# ${doc.title}${doc.kicker ? ` · ${doc.kicker}` : ''}`,
@@ -452,6 +456,11 @@ export function stylePrompt({ doc, direction, current, pictures, restyle }: Styl
     `${timecode(doc.duration)} long, ${doc.scenes.length} scenes.`,
     !restyle ? MOCK_LOOK : `## Art direction\n${look || (spec ? '' : pictures ? 'None written: the look references below are the look.' : 'None written. Choose a look that suits the subject and its audience: flat, bold and warm rather than corporate.')}${spec ? `${look ? '\n\n' : ''}Its parts:\n${lookLines(spec, doc.legend).join('\n')}` : ''}`,
     restyle && pictures ? `## Look references\nThe ${pictures === 1 ? 'picture attached is' : `${pictures} pictures attached are`} the video's look references: take the palette, shapes, line, texture, type and mood from them.${restyle ? ' Match them: someone who knows these pictures should recognise the look in any frame.' : ''}` : '',
+    reference ? `## This look as the look library draws it\nIts style for its own showcase, which draws other subjects. Take its palette, LOOK, background, overlay and textures from it, and draw this video's things in the same hand:\n\`\`\`js\n${reference}\n\`\`\`` : '',
+    depict?.length ? `## This video's things, and how this look depicts them
+The scenes will be staged anew in this look, not copied from the mock. These are the things the video shows, by what each stands for:
+${depict.map(t => `- ${t}`).join('\n')}
+Decide here, once, how this look depicts each: plain shapes, or a picture that fits both what it stands for and the look (lockers, books, tiles, cards…), so a viewer reads it at once. Begin the style with one comment line per thing, "// Depicts: <thing> as <depiction>", and write a helper for each, so every scene draws a thing the same way.` : '',
     doc.legend.length ? `## Colour language (each colour means one thing in every scene)\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}${own ? '\nThese are meanings, not the palette: give each its key of P in the look\'s own colours, as the art direction shows it.' : ''}` : '',
     doc.production?.continuity?.length ? `## Continuity rules\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
     `## The scenes\n${doc.scenes.map(sceneLine).join('\n')}`,
@@ -488,6 +497,10 @@ export interface ScenePromptInput {
   muted?: boolean;
   /** Drawn in a look (being produced), rather than as the mock. */
   styled?: boolean;
+  /** The scene's mock plan (src/storyboard/mock-plan.ts), as JSON: the blocking to keep, from a sketched mock. */
+  plan?: string;
+  /** With a plan: stage the scene anew in the look ('free'), or keep the mock's layout ('keep', the default). */
+  stage?: Staging;
 }
 
 const cueLines = (cues: [number, string][]) => cues.map(([t, what]) => `- ${t.toFixed(1)} s ${what}`).join('\n');
@@ -501,7 +514,7 @@ function sceneLook(doc: StoryboardDoc): string {
 }
 
 /** One scene's request: its storyboard entry, its neighbours, and the style it is drawn in. */
-export function scenePrompt({ doc, index, style, direction, current, keepBlocking, frames, refs = 0, muted, styled }: ScenePromptInput): string {
+export function scenePrompt({ doc, index, style, direction, current, keepBlocking, frames, refs = 0, muted, styled, plan, stage = 'keep' }: ScenePromptInput): string {
   const s = doc.scenes[index], d = durationOf(s), prev = doc.scenes[index - 1], next = doc.scenes[index + 1];
   const beats = beatsOf(s), spoken = s.narration.map(n => typeof n === 'string' ? n : `[${n.pause}]`).join(' ');
   return [
@@ -512,15 +525,34 @@ Camera: ${[s.camera.shot, s.camera.angle, s.camera.move].filter(Boolean).join(' 
 ${beats.length ? `Beats (seconds into the scene):\n${cueLines(beats)}` : `Visuals:\n${s.visuals.map(v => `- ${v}`).join('\n')}`}
 ${s.motion.length ? `Motion:\n${s.motion.map(m => `- ${m}`).join('\n')}` : ''}
 ${s.type?.length ? `Type on screen:\n${cueLines(s.type)}` : s.onScreen.length ? `Type on screen: ${s.onScreen.join(' · ')}` : ''}
-${s.sfx?.length ? `Sound cues (animate a hit on each):\n${cueLines(s.sfx)}` : ''}
+${s.sfx?.length ? `Sound cues (something visible happens on each):\n${cueLines(s.sfx)}` : ''}
 Composition: ${s.composition || 'free'}
+${s.keep?.length ? `Must keep true, in any look:\n${s.keep.map(k => `- ${k}`).join('\n')}` : ''}
 The eye lands at ${Math.round(s.focus[0] * 1600)}, ${Math.round(s.focus[1] * 900)}.
 Narration over it (not to put on screen): ${spoken}`.replace(/\n{2,}/g, '\n'),
     doc.legend.length ? `## Colour language${styled && ownColours(doc) ? ' (each meaning has its key in P: draw it with that key, never a colour of its own)' : ''}\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}` : '',
-    `## Around it\n${prev ? `Before it: ${pad2(index)} ${prev.title}, ending on: ${prev.visuals.at(-1) ?? prev.composition}` : 'It opens the video.'}\n${next ? `After it: ${pad2(index + 2)} ${next.title} (${next.camera.transition}), opening on: ${next.visuals[0] ?? next.composition}` : 'It ends the video: land the payoff and hold.'}`,
+    `## Around it\n${prev ? `Before it: ${pad2(index)} ${prev.title}, ending on: ${prev.visuals.at(-1) ?? prev.composition}` : 'It opens the video.'}\n${next ? `After it: ${pad2(index + 2)} ${next.title} (${next.camera.transition}), opening on: ${next.visuals[0] ?? next.composition}` : 'It ends the video: hold its last beat to the end.'}`,
     styled ? sceneLook(doc) : '## The mock\nDraw it as the style draws: plain and schematic, labelled shapes, colour only where the colour language puts it. What matters is what is on screen, where, and how it moves, every beat on time.',
     `## The video's style (loaded before your code: use its P, LOOK and helpers)\n\`\`\`js\n${style}\n\`\`\``,
-    frames?.length ? `## The scene as it is drawn now\n${frames.length === 1 ? 'The first picture attached is' : `The first ${frames.length} pictures attached are`} this scene as it is drawn now, at s = ${frames.map(t => t.toFixed(1)).join(', ')}${muted ? ', with most of their colour taken out: the colours are the look\'s, not theirs' : ''}. Redraw it in the style and look above and keep its blocking: what is where in the frame, what appears, moves and leaves when, the framing and the type on screen. Change how things are drawn, not where or when.` : '',
+    frames?.length && !(plan && stage === 'free') ? `## The scene as it is drawn now\n${frames.length === 1 ? 'The first picture attached is' : `The first ${frames.length} pictures attached are`} this scene as it is drawn now, at s = ${frames.map(t => t.toFixed(1)).join(', ')}${muted ? ', with most of their colour taken out: the colours are the look\'s, not theirs' : ''}. Redraw it in the style and look above and keep its blocking: what is where in the frame, what appears, moves and leaves when, the framing and the type on screen. Change how things are drawn, not where or when.` : '',
+    plan && stage === 'free' ? `## What the scene must show
+${frames?.length ? `The first ${frames.length === 1 ? 'picture attached is' : `${frames.length} pictures attached are`} its mock at s = ${frames.map(t => t.toFixed(1)).join(', ')}: a plain schematic, for review.` : 'Its mock is a plain schematic, for review.'} Its plan, with what each thing stands for ("means"):
+\`\`\`json
+${plan}
+\`\`\`
+This says what the scene shows and when, not how or where to draw it. Stage it anew in the look: depict each thing as this look does (the style's depiction of it, from its helpers), and choose where things sit, the camera (push in, pan, pull out to reveal) and the scale, so the scene is a designed frame of this look and not the mock recoloured. Keep exactly:
+- every beat at its time, and what each beat makes visible;
+- the one thing to look at in each beat: the eye goes there;
+- the counts, order, values and words on screen (the same words, in the same letter case);
+- every line under "Must keep" above;
+- the holds: where the plan has no step, nothing moves.
+Give every label, number and sign clear space of its own: nothing sits on another thing unless the plan puts it "on" it.` : '',
+    plan && stage === 'keep' ? `## The scene as blocked in its mock
+Its mock plan: things at positions on the 1600 × 900 frame (centres and sizes) and timed steps (show, hide, move, highlight, set, point, count, at seconds into the scene)${frames?.length ? ', drawn in the pictures above' : ''}:
+\`\`\`json
+${plan}
+\`\`\`
+Redraw it in the style and look above and keep this blocking: every thing where the plan puts it, every step at its time, the same words on screen in the same letter case. The plan says what is where and when, not how it looks: draw each thing as this look draws it (the style's helpers wherever one fits) and show a highlight, a pointer or a count the way the look would. The plan comes from the reviewed storyboard: where it has no step, nothing moves, and its words are kept exactly. Every label, number and sign keeps clear space of its own.` : '',
     refs ? `## Look references\nThe ${refs === 1 ? 'last picture attached is a look reference' : `last ${refs} pictures attached are look references`}: draw so that this scene could sit beside ${refs === 1 ? 'it' : 'them'}.` : '',
     current && keepBlocking ? `## The scene as it is now\n\`\`\`js\n${current}\n\`\`\`\nRedraw it in the style and look above and keep its blocking: what is where, what appears, moves and leaves when (every beat at its time), the camera keys and the type. Change only how things are drawn: colours from P (none written into the scene), the style's helpers in place of the scene's own drawing wherever one fits, and the line, texture, shading and type the look asks for.`
       : current ? `## The scene as it is now\n\`\`\`js\n${current}\n\`\`\`\nRevise it as asked below; keep what works.` : '',
@@ -532,3 +564,34 @@ Narration over it (not to put on screen): ${spoken}`.replace(/\n{2,}/g, '\n'),
 /** The repair turn after code that failed its check. */
 export const repairCodePrompt = (errors: string[]) =>
   `That code failed when it was run:\n${errors.slice(0, 8).map(e => `- ${e}`).join('\n')}\n\nFix it and reply with the whole corrected code in one \`\`\`js block, nothing else.`;
+
+export interface ConnectPromptInput {
+  doc: StoryboardDoc;
+  /** The scene to connect to the one before it. */
+  index: number;
+  style: string;
+  /** Its code, and the code of the scene before it, both in the look. */
+  code: string;
+  before: string;
+}
+
+/**
+ * Connecting a scene to the one before it, once both are drawn in the look: the pictures attached are the last
+ * frame of the scene before and the first frame of this one. Only the opening changes.
+ */
+export function connectPrompt({ doc, index, style, code, before }: ConnectPromptInput): string {
+  const s = doc.scenes[index], prev = doc.scenes[index - 1];
+  return [
+    `# Connecting scene ${pad2(index + 1)} (${s.title}) to scene ${pad2(index)} (${prev.title})`,
+    `Each scene was drawn on its own. The two pictures attached are the last frame of scene ${pad2(index)} and the first frame of scene ${pad2(index + 1)} as drawn now. Make the cut between them read as one video.`,
+    `## What to change
+- Anything both scenes show (the same object, label or row of cells) starts this scene where the scene before left it: the same place, size, colour and state. Where it moves on, it moves from there.
+- What the scene before shows and this one does not leaves at the cut or within the opening; what is new enters as this scene's beats say.
+- Keep the transition into this scene (${transitionOf(s)}, drawn for you) and every beat at its time. Change the opening, about its first second, and nothing after it unless it contradicts the scene before.`,
+    `## The scene before, as drawn\n\`\`\`js\n${before}\n\`\`\``,
+    `## This scene, as drawn\n\`\`\`js\n${code}\n\`\`\``,
+    doc.production?.continuity?.length ? `## Continuity rules\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
+    `## The video's style (loaded before your code)\n\`\`\`js\n${style}\n\`\`\``,
+    'Reply with one ```js block, nothing else: this scene\'s whole code, connected.',
+  ].filter(Boolean).join('\n\n');
+}

@@ -3,6 +3,7 @@ import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
 
 export const WORKSPACES = [
   { id: 'review', label: 'Review' },
+  { id: 'plan', label: 'Plan' },
   { id: 'scenes', label: 'All scenes' },
   { id: 'animatic', label: '2D animatic' },
   { id: 'sequence', label: '3D sequence' },

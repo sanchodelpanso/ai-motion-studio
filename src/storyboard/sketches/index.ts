@@ -2,7 +2,7 @@
 // from the animatic a model wrote for it (`animatic`, compiled here with the motion kit), else from the
 // hand-made one it names in `sketch`, else as text cards.
 import { animaticSource, transitionOf, type AnimaticScene } from '../animatic.ts';
-import { beatAt, beatsOf, durationOf, type StoryboardDoc, type StoryScene } from '../types.ts';
+import { beatAt, beatsOf, durationOf, type Look2D, type StoryboardDoc, type StoryScene } from '../types.ts';
 import * as arrays from './arrays.ts';
 import * as arraysMotion from './arrays-motion.ts';
 
@@ -95,6 +95,15 @@ function animaticScene(doc: StoryboardDoc, index: number): AnimaticScene | null 
     compiled.set(source, made);
   }
   return compiled.get(source)!;
+}
+
+/**
+ * The storyboard as it draws in a 2D look: the look's style, the scenes drawn in it, and the mock's scenes for the
+ * rest, which run on the look's style until they are drawn in it.
+ */
+export function drawnInLook(doc: StoryboardDoc, look: Look2D): StoryboardDoc {
+  const mock = doc.animatic, scenes = { ...mock?.scenes, ...Object.fromEntries(Object.entries(look.scenes).map(([id, s]) => [id, s.code])) };
+  return { ...doc, animatic: { style: look.style, scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model } };
 }
 
 /** Draw scene `index` at t (a fraction of the scene) onto a canvas of any size. */

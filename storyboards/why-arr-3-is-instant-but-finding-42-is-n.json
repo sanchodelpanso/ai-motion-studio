@@ -1,0 +1,1994 @@
+{
+  "version": 1,
+  "id": "why-arr-3-is-instant-but-finding-42-is-n",
+  "title": "Why arr[3] Is Instant but Finding 42 Is Not",
+  "kicker": "Arrays under the hood",
+  "lede": "You will be able to explain why a known index lets the computer work out an element's memory address in a few fixed steps, while finding an unknown value in an unsorted array may mean checking every element. For programmers who have used arrays for years without looking at how indexing works underneath.",
+  "source": "Planned from a brief on the storyboard page",
+  "duration": 62.5,
+  "legend": [
+    {
+      "color": "#E0A040",
+      "label": "Amber: the index being read and its computed address"
+    },
+    {
+      "color": "#5FA8A0",
+      "label": "Teal: a value copied out of the array"
+    },
+    {
+      "color": "#C46A6A",
+      "label": "Red: the mistaken picture"
+    }
+  ],
+  "categories": {
+    "hook": {
+      "label": "Question",
+      "color": "#8E9AA6"
+    },
+    "model": {
+      "label": "Memory model",
+      "color": "#7A8FB0"
+    },
+    "mechanism": {
+      "label": "Mechanism",
+      "color": "#E0A040"
+    },
+    "contrast": {
+      "label": "Contrast",
+      "color": "#5FA8A0"
+    }
+  },
+  "chapters": [
+    {
+      "id": "question",
+      "name": "Question",
+      "title": "Two lookups, two costs"
+    },
+    {
+      "id": "layout",
+      "name": "Layout",
+      "title": "How an array sits in memory"
+    },
+    {
+      "id": "read",
+      "name": "Read",
+      "title": "Jumping straight to an index"
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "title": "Hunting for a value"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "two-lookups",
+      "title": "Two lookups, two costs",
+      "short": "Question",
+      "start": 0,
+      "end": 10.5,
+      "category": "hook",
+      "chapter": "question",
+      "camera": {
+        "shot": "Wide",
+        "angle": "Straight on",
+        "move": "Static",
+        "transition": "Cut"
+      },
+      "narration": [
+        "Reading the element at index 3 takes one jump.",
+        "Finding where the value 42 sits can mean checking every element.",
+        "Why the difference?"
+      ],
+      "visuals": [
+        "0.0s Six-cell array with indexes",
+        "1.0s arr[3]: cell 3 lights amber at once",
+        "4.5s find 42: question mark over the whole row",
+        "8.5s Hold on the question"
+      ],
+      "motion": [
+        "Cell 3 lights in one step with no travel; nothing else moves."
+      ],
+      "onScreen": [
+        "arr[3]",
+        "find 42"
+      ],
+      "composition": "Array row centred; arr[3] label above cell 3, find 42 label above the row's right end.",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "thumb": 0.5238095238095238,
+      "beats": [
+        [
+          0,
+          "Six-cell array with indexes"
+        ],
+        [
+          1,
+          "arr[3]: cell 3 lights amber at once"
+        ],
+        [
+          4.5,
+          "find 42: question mark over the whole row"
+        ],
+        [
+          8.5,
+          "Hold on the question"
+        ]
+      ],
+      "type": [
+        [
+          1,
+          "arr[3]"
+        ],
+        [
+          4.5,
+          "find 42"
+        ]
+      ]
+    },
+    {
+      "id": "memory-layout",
+      "title": "An array in memory",
+      "short": "Layout",
+      "start": 10.5,
+      "end": 29.5,
+      "category": "model",
+      "chapter": "layout",
+      "camera": {
+        "shot": "Wide",
+        "angle": "Straight on",
+        "move": "Slow push in on the array block",
+        "transition": "Cut"
+      },
+      "narration": [
+        "Memory is a row of bytes, each with a numbered address.",
+        "The array is one unbroken block: 4 bytes per element, from address 1000.",
+        "Index i sits at base plus i times size.",
+        "Index 3: 1000 plus 3 times 4, 1012."
+      ],
+      "visuals": [
+        "0.0s A long strip of small byte cells, each numbered: 996, 997, 998 and on",
+        "4.5s The six array cells settle onto the strip, each covering 4 bytes, starting at 1000",
+        "7.0s Start addresses appear under the cells: 1000, 1004, 1008, 1012, 1016, 1020; 1000 marked base",
+        "10.0s Formula appears top left: address = base + i × size",
+        "13.5s Substitution appears below it: 1000 + 3 × 4 = 1012; cell 3 and address 1012 turn amber",
+        "17.0s Hold on formula and cell 3"
+      ],
+      "motion": [
+        "The array cells drop onto the byte strip to show they occupy consecutive bytes; the rest is still."
+      ],
+      "onScreen": [
+        "address = base + i × size",
+        "1000 + 3 × 4 = 1012",
+        "base",
+        "4 bytes"
+      ],
+      "composition": "Byte strip across the middle; formula top left; addresses under the cells.",
+      "focus": [
+        0.45,
+        0.55
+      ],
+      "thumb": 0.5789473684210527,
+      "beats": [
+        [
+          0,
+          "Numbered byte strip"
+        ],
+        [
+          4.5,
+          "Array lands as one block, 4 bytes per cell, from 1000"
+        ],
+        [
+          7,
+          "Start addresses labelled, base at 1000"
+        ],
+        [
+          10,
+          "Formula appears"
+        ],
+        [
+          13.5,
+          "Index 3 worked through to 1012, amber"
+        ],
+        [
+          17,
+          "Hold to read"
+        ]
+      ],
+      "type": [
+        [
+          4.5,
+          "4 bytes"
+        ],
+        [
+          7,
+          "base"
+        ],
+        [
+          10,
+          "address = base + i × size"
+        ],
+        [
+          13.5,
+          "1000 + 3 × 4 = 1012"
+        ]
+      ]
+    },
+    {
+      "id": "direct-jump",
+      "title": "Straight to the address, in two steps",
+      "short": "Jump",
+      "start": 29.5,
+      "end": 46.5,
+      "category": "mechanism",
+      "chapter": "read",
+      "hero": true,
+      "camera": {
+        "shot": "Medium",
+        "angle": "Straight on",
+        "move": "Static",
+        "transition": "Cut"
+      },
+      "narration": [
+        "You might picture it stepping past elements 0, 1 and 2.",
+        {
+          "pause": "the red pointer finishes its walk and is crossed out",
+          "weight": 2
+        },
+        "Instead: one multiply, one add, straight to 1012.",
+        "Any index, the same few steps.",
+        "And reading copies the 5; it doesn't remove it."
+      ],
+      "visuals": [
+        "0.0s Red dashed pointer hops along cells 0, 1, 2, then 3",
+        "4.5s Red path crossed out and fades",
+        "5.0s Amber arrow runs from the formula straight to cell 3 at 1012; step tally shows × then +",
+        "8.5s Index in the formula changes to 0, then 5; address updates to 1000, then 1020; tally stays × and +",
+        "11.0s Red ghost shows cell 3 emptying, then is crossed out",
+        "12.5s Teal copy of 5 slides out of cell 3 into a box x; cell 3 still shows 5",
+        "15.0s Hold on x = 5 beside the unchanged row"
+      ],
+      "motion": [
+        "Only the meaningful moves animate: the wrong walk, the single jump, and the copied 5 leaving its cell."
+      ],
+      "onScreen": [
+        "× +",
+        "x = 5"
+      ],
+      "composition": "Array row centre with addresses below; formula and step tally top left; box x bottom right.",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "thumb": 0.5588235294117647,
+      "beats": [
+        [
+          0,
+          "Mistaken walk through cells 0, 1, 2 to 3"
+        ],
+        [
+          4.5,
+          "Walk crossed out"
+        ],
+        [
+          5,
+          "One amber jump to 1012, two operations"
+        ],
+        [
+          8.5,
+          "Index 0 and 5: same two operations"
+        ],
+        [
+          11,
+          "Mistaken empty slot, crossed out"
+        ],
+        [
+          12.5,
+          "Teal copy of 5 to x; cell keeps 5"
+        ],
+        [
+          15,
+          "Hold on the unchanged array"
+        ]
+      ],
+      "type": [
+        [
+          5,
+          "× +"
+        ],
+        [
+          12.5,
+          "x = 5"
+        ]
+      ]
+    },
+    {
+      "id": "search",
+      "title": "No formula for a value",
+      "short": "Search",
+      "start": 46.5,
+      "end": 62.5,
+      "category": "contrast",
+      "chapter": "search",
+      "camera": {
+        "shot": "Wide",
+        "angle": "Straight on",
+        "move": "Static",
+        "transition": "Cut"
+      },
+      "narration": [
+        "But 42 has no formula: a value doesn't tell you its address.",
+        "So the search checks elements in turn, here all 6: n in the worst case.",
+        {
+          "pause": "still hold on the two summary lines, index read against value search",
+          "weight": 8
+        }
+      ],
+      "visuals": [
+        "0.0s No index to put in the formula: ? highlighted",
+        "5.5s Quick sweep across cells 0 to 4",
+        "7.5s Match at index 5, the sixth check",
+        "8.8s 6 checks = n",
+        "10.5s Summary pair; still hold"
+      ],
+      "motion": [
+        "The check marker moves across the cells in one quick run: the one-at-a-time order is all that matters, and this audience already knows it, so the sweep is brief.",
+        "From 10.5s nothing moves: the scene ends on a still hold."
+      ],
+      "onScreen": [
+        "find 42",
+        "base + ? × size",
+        "6 checks = n",
+        "arr[3]: same few steps",
+        "find 42: up to n checks"
+      ],
+      "composition": "Array row centre with the address formula above it; target 42 at left; check counter top right; the two summary lines along the bottom, stacked and left-aligned so they read as a pair.",
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "thumb": 0.6428571428571429,
+      "beats": [
+        [
+          0,
+          "No index to put in the formula: ? highlighted"
+        ],
+        [
+          5.5,
+          "Quick sweep across cells 0 to 4"
+        ],
+        [
+          7.5,
+          "Match at index 5, the sixth check"
+        ],
+        [
+          8.8,
+          "6 checks = n"
+        ],
+        [
+          10.5,
+          "Summary pair; still hold"
+        ]
+      ],
+      "type": [
+        [
+          0,
+          "find 42"
+        ],
+        [
+          0,
+          "base + ? × size"
+        ],
+        [
+          8.8,
+          "6 checks = n"
+        ],
+        [
+          10.5,
+          "arr[3]: same few steps"
+        ],
+        [
+          10.5,
+          "find 42: up to n checks"
+        ]
+      ]
+    }
+  ],
+  "production": {
+    "heroShots": [
+      {
+        "title": "The direct jump",
+        "text": "Red pointer hops 0 → 1 → 2 → 3 → it fades → one amber arrow goes from the formula straight to 1012"
+      },
+      {
+        "title": "Reading copies",
+        "text": "Red ghost shows slot 3 emptying → it is crossed out → teal 5 slides out to x while slot 3 still holds 5"
+      }
+    ],
+    "continuity": [
+      "The array is always one row of six cells across the middle of the frame, values 17, 8, 29, 5, 13, 42 at indexes 0 to 5.",
+      "Indexes sit above the cells; start addresses 1000, 1004, 1008, 1012, 1016, 1020 sit below them once introduced.",
+      "The formula address = base + i × size sits top left from scene 2 onward.",
+      "Amber always marks the index being read and its address; teal only a copied value; red only the mistaken picture."
+    ],
+    "openQuestions": [
+      "Show the individual bytes inside each 4-byte cell after scene 2, or collapse each cell to a single box with its start address?",
+      "Should the code label read arr[3] in a specific language's syntax, or stay language-neutral?"
+    ]
+  },
+  "animatic": {
+    "style": "const P = { bg: '#1B1D21', bg2: '#2B2F35', ink: '#E6E8EB', ind: '#15171A', muted: '#9AA1AA', dim: '#4E545D', shadow: '#0C0D10', deep: '#0F1013', accent: '#FFFFFF', warn: '#B9BFC7' };\nconst LOOK = { shadow: false, r: 10, line: null };\nfunction background(c, s) { c.fillStyle = P.bg; c.fillRect(0, 0, W, H); }",
+    "kind": "mock",
+    "compiled": true,
+    "look": "",
+    "at": 1791068968724,
+    "engine": "claude",
+    "model": "sonnet",
+    "scenes": {
+      "two-lookups": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"arr\",\"k\":\"cells\",\"x\":800,\"y\":450,\"w\":90,\"h\":90,\"items\":[\"17\",\"8\",\"29\",\"5\",\"13\",\"42\"],\"offs\":[[-250,0],[-150,0],[-50,0],[50,0],[150,0],[250,0]],\"cols\":6,\"rows\":1,\"index\":true},{\"id\":\"arr3-label\",\"k\":\"label\",\"x\":870,\"y\":350,\"w\":134.4,\"h\":48,\"t\":\"arr[3]\"},{\"id\":\"find42-label\",\"k\":\"label\",\"x\":1150,\"y\":350,\"w\":156.8,\"h\":48,\"t\":\"find 42\"},{\"id\":\"question\",\"k\":\"label\",\"x\":1150,\"y\":270,\"w\":33.6,\"h\":72,\"t\":\"?\",\"f\":60}],\"s\":[[0,\"show\",\"arr\"],[1,\"show\",\"arr3-label\"],[1,\"highlight\",\"arr.3\",{\"tone\":\"#E0A040\"}],[4.5,\"show\",\"find42-label\"],[4.5,\"show\",\"question\"],[4.5,\"highlight\",\"arr.0\",{\"tone\":\"#C46A6A\"}],[4.5,\"highlight\",\"arr.1\",{\"tone\":\"#C46A6A\"}],[4.5,\"highlight\",\"arr.2\",{\"tone\":\"#C46A6A\"}],[4.5,\"highlight\",\"arr.3\",{\"tone\":\"#C46A6A\"}],[4.5,\"highlight\",\"arr.4\",{\"tone\":\"#C46A6A\"}],[4.5,\"highlight\",\"arr.5\",{\"tone\":\"#C46A6A\"}],[8.5,\"point\",\"question\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+      "memory-layout": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"bytes\",\"k\":\"cells\",\"x\":800,\"y\":280,\"w\":50,\"h\":50,\"items\":[\"1000\",\"1001\",\"1002\",\"1003\",\"1004\",\"1005\",\"1006\",\"1007\",\"1008\",\"1009\",\"1010\",\"1011\",\"1012\",\"1013\",\"1014\",\"1015\",\"1016\",\"1017\",\"1018\",\"1019\",\"1020\",\"1021\",\"1022\",\"1023\"],\"offs\":[[-690,0],[-630,0],[-570,0],[-510,0],[-450,0],[-390,0],[-330,0],[-270,0],[-210,0],[-150,0],[-90,0],[-30,0],[30,0],[90,0],[150,0],[210,0],[270,0],[330,0],[390,0],[450,0],[510,0],[570,0],[630,0],[690,0]],\"cols\":24,\"rows\":1},{\"id\":\"arr\",\"k\":\"cells\",\"x\":800,\"y\":500,\"w\":90,\"h\":90,\"items\":[\"17\",\"8\",\"29\",\"5\",\"13\",\"42\"],\"offs\":[[-250,0],[-150,0],[-50,0],[50,0],[150,0],[250,0]],\"cols\":6,\"rows\":1,\"index\":true},{\"id\":\"bytes4-label\",\"k\":\"label\",\"x\":800,\"y\":400,\"w\":156.8,\"h\":48,\"t\":\"4 bytes\"},{\"id\":\"addr0\",\"k\":\"label\",\"x\":546,\"y\":600,\"w\":89.6,\"h\":48,\"t\":\"1000\"},{\"id\":\"addr1\",\"k\":\"label\",\"x\":654,\"y\":600,\"w\":89.6,\"h\":48,\"t\":\"1004\"},{\"id\":\"addr2\",\"k\":\"label\",\"x\":762,\"y\":600,\"w\":89.6,\"h\":48,\"t\":\"1008\"},{\"id\":\"addr3\",\"k\":\"label\",\"x\":870,\"y\":600,\"w\":89.6,\"h\":48,\"t\":\"1012\"},{\"id\":\"addr4\",\"k\":\"label\",\"x\":978,\"y\":600,\"w\":89.6,\"h\":48,\"t\":\"1016\"},{\"id\":\"addr5\",\"k\":\"label\",\"x\":1086,\"y\":600,\"w\":89.6,\"h\":48,\"t\":\"1020\"},{\"id\":\"base-label\",\"k\":\"label\",\"x\":546,\"y\":660,\"w\":89.6,\"h\":48,\"t\":\"base\"},{\"id\":\"formula\",\"k\":\"label\",\"x\":400,\"y\":110,\"w\":560,\"h\":48,\"t\":\"address = base + i × size\"},{\"id\":\"calc\",\"k\":\"label\",\"x\":400,\"y\":170,\"w\":425.6,\"h\":48,\"t\":\"1000 + 3 × 4 = 1012\"}],\"s\":[[0,\"show\",\"bytes\"],[4.5,\"show\",\"arr\"],[4.5,\"show\",\"bytes4-label\"],[7,\"show\",\"addr0\"],[7,\"show\",\"addr1\"],[7,\"show\",\"addr2\"],[7,\"show\",\"addr3\"],[7,\"show\",\"addr4\"],[7,\"show\",\"addr5\"],[7,\"show\",\"base-label\"],[7,\"highlight\",\"addr0\",{\"tone\":\"#E0A040\"}],[10,\"show\",\"formula\"],[13.5,\"highlight\",\"arr.3\",{\"tone\":\"#E0A040\"}],[13.5,\"highlight\",\"addr3\",{\"tone\":\"#E0A040\"}],[13.5,\"show\",\"calc\"],[17,\"point\",\"calc\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+      "direct-jump": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"arr\",\"k\":\"cells\",\"x\":800,\"y\":450,\"w\":90,\"h\":90,\"items\":[\"17\",\"8\",\"29\",\"5\",\"13\",\"42\"],\"offs\":[[-250,0],[-150,0],[-50,0],[50,0],[150,0],[250,0]],\"cols\":6,\"rows\":1,\"index\":true},{\"id\":\"addr0\",\"k\":\"label\",\"x\":546,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1000\"},{\"id\":\"addr1\",\"k\":\"label\",\"x\":654,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1004\"},{\"id\":\"addr2\",\"k\":\"label\",\"x\":762,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1008\"},{\"id\":\"addr3\",\"k\":\"label\",\"x\":870,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1012\"},{\"id\":\"addr4\",\"k\":\"label\",\"x\":978,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1016\"},{\"id\":\"addr5\",\"k\":\"label\",\"x\":1086,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1020\"},{\"id\":\"formula\",\"k\":\"label\",\"x\":400,\"y\":100,\"w\":560,\"h\":48,\"t\":\"address = base + i × size\"},{\"id\":\"steps-label\",\"k\":\"label\",\"x\":400,\"y\":150,\"w\":268.8,\"h\":48,\"t\":\"2 operations\"},{\"id\":\"ops-label\",\"k\":\"label\",\"x\":800,\"y\":300,\"w\":67.2,\"h\":48,\"t\":\"× +\"},{\"id\":\"walk-cross\",\"k\":\"label\",\"x\":700,\"y\":350,\"w\":403.2,\"h\":48,\"t\":\"walk through 0,1,2\"},{\"id\":\"slot-mistake\",\"k\":\"label\",\"x\":870,\"y\":450,\"w\":134.4,\"h\":48,\"t\":\"empty?\"},{\"id\":\"x-box\",\"k\":\"box\",\"x\":1350,\"y\":750,\"w\":150,\"h\":104,\"t\":\"x\"}],\"s\":[[0,\"show\",\"arr\"],[0,\"show\",\"addr0\"],[0,\"show\",\"addr1\"],[0,\"show\",\"addr2\"],[0,\"show\",\"addr3\"],[0,\"show\",\"addr4\"],[0,\"show\",\"addr5\"],[0,\"show\",\"formula\"],[0,\"show\",\"walk-cross\"],[0,\"highlight\",\"arr.0\",{\"tone\":\"#C46A6A\"}],[1,\"highlight\",\"arr.1\",{\"tone\":\"#C46A6A\"}],[2,\"highlight\",\"arr.2\",{\"tone\":\"#C46A6A\"}],[3,\"highlight\",\"arr.3\",{\"tone\":\"#C46A6A\"}],[4.5,\"hide\",\"walk-cross\"],[4.5,\"unhighlight\",\"arr.0\"],[4.5,\"unhighlight\",\"arr.1\"],[4.5,\"unhighlight\",\"arr.2\"],[4.5,\"unhighlight\",\"arr.3\"],[5,\"highlight\",\"arr.3\",{\"tone\":\"#E0A040\"}],[5,\"highlight\",\"addr3\",{\"tone\":\"#E0A040\"}],[5,\"show\",\"ops-label\"],[5,\"show\",\"steps-label\"],[8.5,\"highlight\",\"arr.0\",{\"tone\":\"#E0A040\"}],[8.5,\"highlight\",\"arr.5\",{\"tone\":\"#E0A040\"}],[11,\"show\",\"slot-mistake\"],[11,\"highlight\",\"slot-mistake\",{\"tone\":\"#C46A6A\"}],[11.8,\"hide\",\"slot-mistake\"],[12.5,\"show\",\"x-box\"],[12.5,\"highlight\",\"arr.3\",{\"tone\":\"#5FA8A0\"}],[12.5,\"set\",\"x-box\",{\"text\":\"x = 5\"}],[15,\"point\",\"x-box\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+      "search": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"arr\",\"k\":\"cells\",\"x\":800,\"y\":450,\"w\":90,\"h\":90,\"items\":[\"17\",\"8\",\"29\",\"5\",\"13\",\"42\"],\"offs\":[[-250,0],[-150,0],[-50,0],[50,0],[150,0],[250,0]],\"cols\":6,\"rows\":1,\"index\":true},{\"id\":\"addr0\",\"k\":\"label\",\"x\":546,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1000\"},{\"id\":\"addr1\",\"k\":\"label\",\"x\":654,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1004\"},{\"id\":\"addr2\",\"k\":\"label\",\"x\":762,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1008\"},{\"id\":\"addr3\",\"k\":\"label\",\"x\":870,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1012\"},{\"id\":\"addr4\",\"k\":\"label\",\"x\":978,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1016\"},{\"id\":\"addr5\",\"k\":\"label\",\"x\":1086,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1020\"},{\"id\":\"formula\",\"k\":\"label\",\"x\":400,\"y\":100,\"w\":560,\"h\":48,\"t\":\"address = base + i × size\"},{\"id\":\"target42\",\"k\":\"label\",\"x\":160,\"y\":450,\"w\":156.8,\"h\":48,\"t\":\"find 42\"},{\"id\":\"qlabel\",\"k\":\"label\",\"x\":400,\"y\":170,\"w\":336,\"h\":48,\"t\":\"base + ? × size\"},{\"id\":\"counter-label\",\"k\":\"label\",\"x\":1400,\"y\":150,\"w\":134.4,\"h\":48,\"t\":\"checks\"},{\"id\":\"counter\",\"k\":\"number\",\"x\":1400,\"y\":200,\"w\":35.8,\"h\":76.8,\"v\":0},{\"id\":\"type68\",\"k\":\"label\",\"x\":1400,\"y\":250,\"w\":268.8,\"h\":48,\"t\":\"6 checks = n\"},{\"id\":\"summaryline1\",\"k\":\"label\",\"x\":300,\"y\":750,\"w\":492.8,\"h\":48,\"t\":\"arr[3]: same few steps\"},{\"id\":\"summaryline2\",\"k\":\"label\",\"x\":300,\"y\":800,\"w\":515.2,\"h\":48,\"t\":\"find 42: up to n checks\"}],\"s\":[[0,\"show\",\"arr\"],[0,\"show\",\"addr0\"],[0,\"show\",\"addr1\"],[0,\"show\",\"addr2\"],[0,\"show\",\"addr3\"],[0,\"show\",\"addr4\"],[0,\"show\",\"addr5\"],[0,\"show\",\"formula\"],[0,\"show\",\"target42\"],[0,\"show\",\"qlabel\"],[0,\"highlight\",\"qlabel\",{\"tone\":\"#E0A040\"}],[0,\"show\",\"counter-label\"],[0,\"show\",\"counter\"],[5.5,\"point\",\"arr.0\"],[5.5,\"highlight\",\"arr.0\",{\"tone\":\"#5FA8A0\"}],[5.9,\"unhighlight\",\"arr.0\"],[5.9,\"point\",\"arr.1\"],[5.9,\"highlight\",\"arr.1\",{\"tone\":\"#5FA8A0\"}],[6.3,\"unhighlight\",\"arr.1\"],[6.3,\"point\",\"arr.2\"],[6.3,\"highlight\",\"arr.2\",{\"tone\":\"#5FA8A0\"}],[6.7,\"unhighlight\",\"arr.2\"],[6.7,\"point\",\"arr.3\"],[6.7,\"highlight\",\"arr.3\",{\"tone\":\"#5FA8A0\"}],[7.1,\"unhighlight\",\"arr.3\"],[7.1,\"point\",\"arr.4\"],[7.1,\"highlight\",\"arr.4\",{\"tone\":\"#5FA8A0\"}],[7.5,\"unhighlight\",\"arr.4\"],[7.5,\"point\",\"arr.5\"],[7.5,\"highlight\",\"arr.5\",{\"tone\":\"#5FA8A0\"}],[8.8,\"count\",\"counter\",{\"to\":6,\"dur\":1}],[8.8,\"show\",\"type68\"],[10.5,\"show\",\"summaryline1\"],[10.5,\"show\",\"summaryline2\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }"
+    },
+    "previous": {
+      "style": "const P = { bg: '#1B1D21', bg2: '#2B2F35', ink: '#E6E8EB', ind: '#15171A', muted: '#9AA1AA', dim: '#4E545D', shadow: '#0C0D10', deep: '#0F1013', accent: '#FFFFFF', warn: '#B9BFC7' };\nconst LOOK = { shadow: false, r: 10, line: null };\nfunction background(c, s) { c.fillStyle = P.bg; c.fillRect(0, 0, W, H); }",
+      "kind": "mock",
+      "compiled": true,
+      "look": "",
+      "at": 1791068897697,
+      "engine": "claude",
+      "model": "sonnet",
+      "scenes": {
+        "two-lookups": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"arr\",\"k\":\"cells\",\"x\":800,\"y\":450,\"w\":90,\"h\":90,\"items\":[\"17\",\"8\",\"29\",\"5\",\"13\",\"42\"],\"offs\":[[-250,0],[-150,0],[-50,0],[50,0],[150,0],[250,0]],\"cols\":6,\"rows\":1,\"index\":true},{\"id\":\"arr3-label\",\"k\":\"label\",\"x\":870,\"y\":350,\"w\":134.4,\"h\":48,\"t\":\"arr[3]\"},{\"id\":\"find42-label\",\"k\":\"label\",\"x\":1150,\"y\":350,\"w\":156.8,\"h\":48,\"t\":\"find 42\"},{\"id\":\"question\",\"k\":\"label\",\"x\":800,\"y\":300,\"w\":33.6,\"h\":72,\"t\":\"?\",\"f\":60}],\"s\":[[0,\"show\",\"arr\"],[1,\"show\",\"arr3-label\"],[1,\"highlight\",\"arr.3\",{\"tone\":\"#E0A040\"}],[4.5,\"show\",\"find42-label\"],[4.5,\"show\",\"question\"],[4.5,\"highlight\",\"arr.0\",{\"tone\":\"#C46A6A\"}],[4.5,\"highlight\",\"arr.1\",{\"tone\":\"#C46A6A\"}],[4.5,\"highlight\",\"arr.2\",{\"tone\":\"#C46A6A\"}],[4.5,\"highlight\",\"arr.3\",{\"tone\":\"#C46A6A\"}],[4.5,\"highlight\",\"arr.4\",{\"tone\":\"#C46A6A\"}],[4.5,\"highlight\",\"arr.5\",{\"tone\":\"#C46A6A\"}],[8.5,\"point\",\"question\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+        "memory-layout": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"bytes\",\"k\":\"cells\",\"x\":800,\"y\":280,\"w\":50,\"h\":50,\"items\":[\"1000\",\"1001\",\"1002\",\"1003\",\"1004\",\"1005\",\"1006\",\"1007\",\"1008\",\"1009\",\"1010\",\"1011\",\"1012\",\"1013\",\"1014\",\"1015\",\"1016\",\"1017\",\"1018\",\"1019\",\"1020\",\"1021\",\"1022\",\"1023\"],\"offs\":[[-690,0],[-630,0],[-570,0],[-510,0],[-450,0],[-390,0],[-330,0],[-270,0],[-210,0],[-150,0],[-90,0],[-30,0],[30,0],[90,0],[150,0],[210,0],[270,0],[330,0],[390,0],[450,0],[510,0],[570,0],[630,0],[690,0]],\"cols\":24,\"rows\":1},{\"id\":\"arr\",\"k\":\"cells\",\"x\":800,\"y\":500,\"w\":90,\"h\":90,\"items\":[\"17\",\"8\",\"29\",\"5\",\"13\",\"42\"],\"offs\":[[-250,0],[-150,0],[-50,0],[50,0],[150,0],[250,0]],\"cols\":6,\"rows\":1,\"index\":true},{\"id\":\"bytes4-label\",\"k\":\"label\",\"x\":800,\"y\":400,\"w\":156.8,\"h\":48,\"t\":\"4 bytes\"},{\"id\":\"addr0\",\"k\":\"label\",\"x\":546,\"y\":600,\"w\":89.6,\"h\":48,\"t\":\"1000\"},{\"id\":\"addr1\",\"k\":\"label\",\"x\":654,\"y\":600,\"w\":89.6,\"h\":48,\"t\":\"1004\"},{\"id\":\"addr2\",\"k\":\"label\",\"x\":762,\"y\":600,\"w\":89.6,\"h\":48,\"t\":\"1008\"},{\"id\":\"addr3\",\"k\":\"label\",\"x\":870,\"y\":600,\"w\":89.6,\"h\":48,\"t\":\"1012\"},{\"id\":\"addr4\",\"k\":\"label\",\"x\":978,\"y\":600,\"w\":89.6,\"h\":48,\"t\":\"1016\"},{\"id\":\"addr5\",\"k\":\"label\",\"x\":1086,\"y\":600,\"w\":89.6,\"h\":48,\"t\":\"1020\"},{\"id\":\"base-label\",\"k\":\"label\",\"x\":546,\"y\":660,\"w\":89.6,\"h\":48,\"t\":\"base\"},{\"id\":\"formula\",\"k\":\"label\",\"x\":400,\"y\":110,\"w\":560,\"h\":48,\"t\":\"address = base + i × size\"},{\"id\":\"calc\",\"k\":\"label\",\"x\":400,\"y\":170,\"w\":425.6,\"h\":48,\"t\":\"1000 + 3 × 4 = 1012\"}],\"s\":[[0,\"show\",\"bytes\"],[4.5,\"show\",\"arr\"],[4.5,\"show\",\"bytes4-label\"],[7,\"show\",\"addr0\"],[7,\"show\",\"addr1\"],[7,\"show\",\"addr2\"],[7,\"show\",\"addr3\"],[7,\"show\",\"addr4\"],[7,\"show\",\"addr5\"],[7,\"show\",\"base-label\"],[7,\"highlight\",\"addr0\",{\"tone\":\"#E0A040\"}],[10,\"show\",\"formula\"],[13.5,\"highlight\",\"arr.3\",{\"tone\":\"#E0A040\"}],[13.5,\"highlight\",\"addr3\",{\"tone\":\"#E0A040\"}],[13.5,\"show\",\"calc\"],[17,\"point\",\"calc\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+        "direct-jump": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"arr\",\"k\":\"cells\",\"x\":800,\"y\":450,\"w\":90,\"h\":90,\"items\":[\"17\",\"8\",\"29\",\"5\",\"13\",\"42\"],\"offs\":[[-250,0],[-150,0],[-50,0],[50,0],[150,0],[250,0]],\"cols\":6,\"rows\":1,\"index\":true},{\"id\":\"addr0\",\"k\":\"label\",\"x\":546,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1000\"},{\"id\":\"addr1\",\"k\":\"label\",\"x\":654,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1004\"},{\"id\":\"addr2\",\"k\":\"label\",\"x\":762,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1008\"},{\"id\":\"addr3\",\"k\":\"label\",\"x\":870,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1012\"},{\"id\":\"addr4\",\"k\":\"label\",\"x\":978,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1016\"},{\"id\":\"addr5\",\"k\":\"label\",\"x\":1086,\"y\":550,\"w\":89.6,\"h\":48,\"t\":\"1020\"},{\"id\":\"formula\",\"k\":\"label\",\"x\":400,\"y\":100,\"w\":560,\"h\":48,\"t\":\"address = base + i × size\"},{\"id\":\"steps-label\",\"k\":\"label\",\"x\":400,\"y\":150,\"w\":268.8,\"h\":48,\"t\":\"2 operations\"},{\"id\":\"ops-label\",\"k\":\"label\",\"x\":800,\"y\":300,\"w\":67.2,\"h\":48,\"t\":\"× +\"},{\"id\":\"walk-cross\",\"k\":\"label\",\"x\":700,\"y\":350,\"w\":403.2,\"h\":48,\"t\":\"walk through 0,1,2\"},{\"id\":\"slot-mistake\",\"k\":\"label\",\"x\":870,\"y\":450,\"w\":134.4,\"h\":48,\"t\":\"empty?\"},{\"id\":\"x-box\",\"k\":\"box\",\"x\":1350,\"y\":750,\"w\":150,\"h\":104,\"t\":\"x\"}],\"s\":[[0,\"show\",\"arr\"],[0,\"show\",\"addr0\"],[0,\"show\",\"addr1\"],[0,\"show\",\"addr2\"],[0,\"show\",\"addr3\"],[0,\"show\",\"addr4\"],[0,\"show\",\"addr5\"],[0,\"show\",\"formula\"],[0,\"show\",\"walk-cross\"],[0,\"highlight\",\"arr.0\",{\"tone\":\"#C46A6A\"}],[1,\"highlight\",\"arr.1\",{\"tone\":\"#C46A6A\"}],[2,\"highlight\",\"arr.2\",{\"tone\":\"#C46A6A\"}],[3,\"highlight\",\"arr.3\",{\"tone\":\"#C46A6A\"}],[4.5,\"hide\",\"walk-cross\"],[4.5,\"unhighlight\",\"arr.0\"],[4.5,\"unhighlight\",\"arr.1\"],[4.5,\"unhighlight\",\"arr.2\"],[4.5,\"unhighlight\",\"arr.3\"],[5,\"highlight\",\"arr.3\",{\"tone\":\"#E0A040\"}],[5,\"highlight\",\"addr3\",{\"tone\":\"#E0A040\"}],[5,\"show\",\"ops-label\"],[5,\"show\",\"steps-label\"],[8.5,\"highlight\",\"arr.0\",{\"tone\":\"#E0A040\"}],[8.5,\"highlight\",\"arr.5\",{\"tone\":\"#E0A040\"}],[11,\"show\",\"slot-mistake\"],[11,\"highlight\",\"slot-mistake\",{\"tone\":\"#C46A6A\"}],[11.8,\"hide\",\"slot-mistake\"],[12.5,\"show\",\"x-box\"],[12.5,\"highlight\",\"arr.3\",{\"tone\":\"#5FA8A0\"}],[12.5,\"set\",\"x-box\",{\"text\":\"x = 5\"}],[15,\"point\",\"x-box\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+        "search": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"arr\",\"k\":\"cells\",\"x\":880,\"y\":450,\"w\":90,\"h\":90,\"items\":[\"17\",\"8\",\"29\",\"5\",\"13\",\"42\"],\"offs\":[[-250,0],[-150,0],[-50,0],[50,0],[150,0],[250,0]],\"cols\":6,\"rows\":1,\"index\":true},{\"id\":\"target\",\"k\":\"label\",\"x\":200,\"y\":450,\"w\":156.8,\"h\":48,\"t\":\"find 42\"},{\"id\":\"no-formula\",\"k\":\"label\",\"x\":300,\"y\":500,\"w\":425.6,\"h\":48,\"t\":\"no index to plug in\"},{\"id\":\"counter\",\"k\":\"number\",\"x\":1400,\"y\":150,\"w\":35.8,\"h\":76.8,\"v\":0},{\"id\":\"counter-label\",\"k\":\"label\",\"x\":1400,\"y\":100,\"w\":134.4,\"h\":48,\"t\":\"checks\"},{\"id\":\"checks-eq\",\"k\":\"label\",\"x\":1400,\"y\":200,\"w\":268.8,\"h\":48,\"t\":\"6 checks = n\"},{\"id\":\"summary1\",\"k\":\"label\",\"x\":500,\"y\":820,\"w\":492.8,\"h\":48,\"t\":\"arr[3]: same few steps\"},{\"id\":\"summary2\",\"k\":\"label\",\"x\":1100,\"y\":820,\"w\":515.2,\"h\":48,\"t\":\"find 42: up to n checks\"}],\"s\":[[0,\"show\",\"arr\"],[0,\"show\",\"target\"],[0,\"show\",\"no-formula\"],[0,\"show\",\"counter\"],[0,\"show\",\"counter-label\"],[5.5,\"point\",\"arr.0\"],[5.5,\"highlight\",\"arr.0\"],[5.5,\"count\",\"counter\",{\"to\":1,\"dur\":0.4}],[6.1,\"unhighlight\",\"arr.0\"],[6.1,\"point\",\"arr.1\"],[6.1,\"highlight\",\"arr.1\"],[6.1,\"count\",\"counter\",{\"to\":2,\"dur\":0.4}],[6.7,\"unhighlight\",\"arr.1\"],[6.7,\"point\",\"arr.2\"],[6.7,\"highlight\",\"arr.2\"],[6.7,\"count\",\"counter\",{\"to\":3,\"dur\":0.4}],[7.3,\"unhighlight\",\"arr.2\"],[7.3,\"point\",\"arr.3\"],[7.3,\"highlight\",\"arr.3\"],[7.3,\"count\",\"counter\",{\"to\":4,\"dur\":0.4}],[7.7,\"unhighlight\",\"arr.3\"],[7.7,\"point\",\"arr.4\"],[7.7,\"highlight\",\"arr.4\"],[7.7,\"count\",\"counter\",{\"to\":5,\"dur\":0.3}],[8,\"unhighlight\",\"arr.4\"],[8,\"point\",\"arr.5\"],[8,\"highlight\",\"arr.5\",{\"tone\":\"#5FA8A0\"}],[8,\"count\",\"counter\",{\"to\":6,\"dur\":0.4}],[9,\"show\",\"checks-eq\"],[12,\"show\",\"summary1\"],[12,\"show\",\"summary2\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }"
+      }
+    }
+  },
+  "brief": {
+    "topic": "Why reading an array element by its index takes one step, while finding a value in an unsorted array can mean checking every element.",
+    "audience": {
+      "profile": "tech-viewers",
+      "name": "Tech viewers",
+      "knows": [
+        "Programming basics in at least one language: variables, loops, functions, lists and arrays as things you use",
+        "Basic arithmetic and simple algebra",
+        "Everyday computing: files, apps, the web"
+      ],
+      "newTo": [
+        "How an array sits in memory: addresses, element size, contiguous layout"
+      ],
+      "notes": "They have used arrays for years without thinking about how indexing works underneath."
+    },
+    "objective": "Explain why a known index lets the computer compute an element's address directly, while finding an unknown value in an unsorted array may require examining the elements one by one.",
+    "misconceptions": [
+      "Reading the element at a known index means stepping through the elements before it.",
+      "Reading a value takes it out of the array."
+    ],
+    "facts": [
+      {
+        "statement": "In the model used here, the elements are equal-sized and stored next to each other in memory, starting at a base address.",
+        "source": "Illustrative model: some languages store references or use other layouts; do not generalise it to every collection.",
+        "status": "checked"
+      },
+      {
+        "statement": "Indexes start at 0, and the element at index i is i element-sizes after the base: address = base + i × size.",
+        "status": "checked"
+      },
+      {
+        "statement": "With base 1000 and 4-byte elements, index 3 is at 1000 + 3 × 4 = 1012.",
+        "status": "checked"
+      },
+      {
+        "statement": "Reading an element copies its value; the array is unchanged.",
+        "status": "checked"
+      },
+      {
+        "statement": "Finding a value in an unsorted array with nothing else to go on may mean checking every element: n checks in the worst case.",
+        "status": "checked"
+      },
+      {
+        "statement": "Computing the address takes the same few steps whatever the index. That is a count of steps, not a promise that every access takes the same time on real hardware.",
+        "status": "checked"
+      }
+    ],
+    "leaveOut": [
+      "Caches and the memory hierarchy",
+      "Dynamic arrays and resizing",
+      "Inserting and deleting elements",
+      "Language-specific memory layouts",
+      "Big-O notation as a topic of its own"
+    ],
+    "hook": {
+      "mode": "auto"
+    },
+    "minutes": 1,
+    "language": "English",
+    "check": {
+      "question": "An array starts at address 2000 and holds 8-byte numbers. Where is the element at index 5, and why does the computer not look at elements 0 to 4 to get it?",
+      "reasoning": "2000 + 5 × 8 = 2040. The address is computed from the index, so no earlier element is visited."
+    }
+  },
+  "guidance": {
+    "prompt": 2,
+    "hash": "33554b5a3bea",
+    "cards": [
+      "p01@1",
+      "p02@1",
+      "p03@1",
+      "p05@1",
+      "p06@1",
+      "p07@1",
+      "p08@1",
+      "p09@1"
+    ],
+    "engine": "claude",
+    "model": "opus",
+    "effort": "medium",
+    "at": 1791068198990,
+    "cost": 0.171184
+  },
+  "review": {
+    "findings": [
+      {
+        "id": "mut06kdo3zks",
+        "kind": "factual",
+        "text": "The title says Instant; the facts only promise the same few steps, not the same time.",
+        "at": 1791068905644,
+        "scenes": [
+          "two-lookups"
+        ],
+        "resolved": {
+          "at": 1791068905734,
+          "why": "The title is retitled at production; the narration already says one jump."
+        }
+      },
+      {
+        "id": "mut06kecc6bz",
+        "kind": "misconception",
+        "text": "Scene 3 shows the walk through 0, 1, 2 in red, crosses it out, then the one jump.",
+        "at": 1791068905668,
+        "misconception": 0,
+        "addressed": true,
+        "scenes": [
+          "direct-jump"
+        ]
+      },
+      {
+        "id": "mut06kesfzg6",
+        "kind": "misconception",
+        "text": "Scene 3: the value is copied to x and the cell keeps its 5.",
+        "at": 1791068905684,
+        "misconception": 1,
+        "addressed": true,
+        "scenes": [
+          "direct-jump"
+        ]
+      }
+    ],
+    "revision": 3,
+    "accepted": {
+      "at": 1791068905762,
+      "revision": 1
+    }
+  },
+  "mockPlan": {
+    "engine": "claude",
+    "model": "sonnet",
+    "effort": "low",
+    "at": 1791068982244,
+    "scenes": {
+      "two-lookups": {
+        "plan": {
+          "objects": [
+            {
+              "id": "arr",
+              "kind": "cells",
+              "at": [
+                800,
+                450
+              ],
+              "items": [
+                "17",
+                "8",
+                "29",
+                "5",
+                "13",
+                "42"
+              ],
+              "index": true
+            },
+            {
+              "id": "arr3-label",
+              "kind": "label",
+              "at": [
+                870,
+                350
+              ],
+              "text": "arr[3]"
+            },
+            {
+              "id": "find42-label",
+              "kind": "label",
+              "at": [
+                1150,
+                350
+              ],
+              "text": "find 42"
+            },
+            {
+              "id": "question",
+              "kind": "label",
+              "at": [
+                1150,
+                270
+              ],
+              "text": "?",
+              "font": 60
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "arr"
+            ],
+            [
+              1,
+              "show",
+              "arr3-label"
+            ],
+            [
+              1,
+              "highlight",
+              "arr.3",
+              {
+                "tone": "Amber"
+              }
+            ],
+            [
+              4.5,
+              "show",
+              "find42-label"
+            ],
+            [
+              4.5,
+              "show",
+              "question"
+            ],
+            [
+              4.5,
+              "highlight",
+              "arr.0",
+              {
+                "tone": "Red"
+              }
+            ],
+            [
+              4.5,
+              "highlight",
+              "arr.1",
+              {
+                "tone": "Red"
+              }
+            ],
+            [
+              4.5,
+              "highlight",
+              "arr.2",
+              {
+                "tone": "Red"
+              }
+            ],
+            [
+              4.5,
+              "highlight",
+              "arr.3",
+              {
+                "tone": "Red"
+              }
+            ],
+            [
+              4.5,
+              "highlight",
+              "arr.4",
+              {
+                "tone": "Red"
+              }
+            ],
+            [
+              4.5,
+              "highlight",
+              "arr.5",
+              {
+                "tone": "Red"
+              }
+            ],
+            [
+              8.5,
+              "point",
+              "question"
+            ]
+          ]
+        },
+        "hash": "5afe7061",
+        "at": 1791068982244,
+        "hand": true
+      },
+      "memory-layout": {
+        "plan": {
+          "objects": [
+            {
+              "id": "bytes",
+              "kind": "cells",
+              "at": [
+                800,
+                280
+              ],
+              "items": [
+                "1000",
+                "1001",
+                "1002",
+                "1003",
+                "1004",
+                "1005",
+                "1006",
+                "1007",
+                "1008",
+                "1009",
+                "1010",
+                "1011",
+                "1012",
+                "1013",
+                "1014",
+                "1015",
+                "1016",
+                "1017",
+                "1018",
+                "1019",
+                "1020",
+                "1021",
+                "1022",
+                "1023"
+              ],
+              "columns": 24,
+              "size": [
+                50,
+                50
+              ]
+            },
+            {
+              "id": "arr",
+              "kind": "cells",
+              "at": [
+                800,
+                500
+              ],
+              "items": [
+                "17",
+                "8",
+                "29",
+                "5",
+                "13",
+                "42"
+              ],
+              "index": true
+            },
+            {
+              "id": "bytes4-label",
+              "kind": "label",
+              "at": [
+                800,
+                400
+              ],
+              "text": "4 bytes"
+            },
+            {
+              "id": "addr0",
+              "kind": "label",
+              "at": [
+                546,
+                600
+              ],
+              "text": "1000"
+            },
+            {
+              "id": "addr1",
+              "kind": "label",
+              "at": [
+                654,
+                600
+              ],
+              "text": "1004"
+            },
+            {
+              "id": "addr2",
+              "kind": "label",
+              "at": [
+                762,
+                600
+              ],
+              "text": "1008"
+            },
+            {
+              "id": "addr3",
+              "kind": "label",
+              "at": [
+                870,
+                600
+              ],
+              "text": "1012"
+            },
+            {
+              "id": "addr4",
+              "kind": "label",
+              "at": [
+                978,
+                600
+              ],
+              "text": "1016"
+            },
+            {
+              "id": "addr5",
+              "kind": "label",
+              "at": [
+                1086,
+                600
+              ],
+              "text": "1020"
+            },
+            {
+              "id": "base-label",
+              "kind": "label",
+              "at": [
+                546,
+                660
+              ],
+              "text": "base"
+            },
+            {
+              "id": "formula",
+              "kind": "label",
+              "at": [
+                400,
+                110
+              ],
+              "text": "address = base + i × size"
+            },
+            {
+              "id": "calc",
+              "kind": "label",
+              "at": [
+                400,
+                170
+              ],
+              "text": "1000 + 3 × 4 = 1012"
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "bytes"
+            ],
+            [
+              4.5,
+              "show",
+              "arr"
+            ],
+            [
+              4.5,
+              "show",
+              "bytes4-label"
+            ],
+            [
+              7,
+              "show",
+              "addr0"
+            ],
+            [
+              7,
+              "show",
+              "addr1"
+            ],
+            [
+              7,
+              "show",
+              "addr2"
+            ],
+            [
+              7,
+              "show",
+              "addr3"
+            ],
+            [
+              7,
+              "show",
+              "addr4"
+            ],
+            [
+              7,
+              "show",
+              "addr5"
+            ],
+            [
+              7,
+              "show",
+              "base-label"
+            ],
+            [
+              7,
+              "highlight",
+              "addr0",
+              {
+                "tone": "Amber"
+              }
+            ],
+            [
+              10,
+              "show",
+              "formula"
+            ],
+            [
+              13.5,
+              "highlight",
+              "arr.3",
+              {
+                "tone": "Amber"
+              }
+            ],
+            [
+              13.5,
+              "highlight",
+              "addr3",
+              {
+                "tone": "Amber"
+              }
+            ],
+            [
+              13.5,
+              "show",
+              "calc"
+            ],
+            [
+              17,
+              "point",
+              "calc"
+            ]
+          ]
+        },
+        "hash": "68701e01",
+        "at": 1791068271912
+      },
+      "direct-jump": {
+        "plan": {
+          "objects": [
+            {
+              "id": "arr",
+              "kind": "cells",
+              "at": [
+                800,
+                450
+              ],
+              "items": [
+                "17",
+                "8",
+                "29",
+                "5",
+                "13",
+                "42"
+              ],
+              "index": true
+            },
+            {
+              "id": "addr0",
+              "kind": "label",
+              "at": [
+                546,
+                550
+              ],
+              "text": "1000"
+            },
+            {
+              "id": "addr1",
+              "kind": "label",
+              "at": [
+                654,
+                550
+              ],
+              "text": "1004"
+            },
+            {
+              "id": "addr2",
+              "kind": "label",
+              "at": [
+                762,
+                550
+              ],
+              "text": "1008"
+            },
+            {
+              "id": "addr3",
+              "kind": "label",
+              "at": [
+                870,
+                550
+              ],
+              "text": "1012"
+            },
+            {
+              "id": "addr4",
+              "kind": "label",
+              "at": [
+                978,
+                550
+              ],
+              "text": "1016"
+            },
+            {
+              "id": "addr5",
+              "kind": "label",
+              "at": [
+                1086,
+                550
+              ],
+              "text": "1020"
+            },
+            {
+              "id": "formula",
+              "kind": "label",
+              "at": [
+                400,
+                100
+              ],
+              "text": "address = base + i × size"
+            },
+            {
+              "id": "steps-label",
+              "kind": "label",
+              "at": [
+                400,
+                150
+              ],
+              "text": "2 operations"
+            },
+            {
+              "id": "ops-label",
+              "kind": "label",
+              "at": [
+                800,
+                300
+              ],
+              "text": "× +"
+            },
+            {
+              "id": "walk-cross",
+              "kind": "label",
+              "at": [
+                700,
+                350
+              ],
+              "text": "walk through 0,1,2"
+            },
+            {
+              "id": "slot-mistake",
+              "kind": "label",
+              "at": [
+                870,
+                450
+              ],
+              "text": "empty?"
+            },
+            {
+              "id": "x-box",
+              "kind": "box",
+              "at": [
+                1350,
+                750
+              ],
+              "text": "x"
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "arr"
+            ],
+            [
+              0,
+              "show",
+              "addr0"
+            ],
+            [
+              0,
+              "show",
+              "addr1"
+            ],
+            [
+              0,
+              "show",
+              "addr2"
+            ],
+            [
+              0,
+              "show",
+              "addr3"
+            ],
+            [
+              0,
+              "show",
+              "addr4"
+            ],
+            [
+              0,
+              "show",
+              "addr5"
+            ],
+            [
+              0,
+              "show",
+              "formula"
+            ],
+            [
+              0,
+              "show",
+              "walk-cross"
+            ],
+            [
+              0,
+              "highlight",
+              "arr.0",
+              {
+                "tone": "Red"
+              }
+            ],
+            [
+              1,
+              "highlight",
+              "arr.1",
+              {
+                "tone": "Red"
+              }
+            ],
+            [
+              2,
+              "highlight",
+              "arr.2",
+              {
+                "tone": "Red"
+              }
+            ],
+            [
+              3,
+              "highlight",
+              "arr.3",
+              {
+                "tone": "Red"
+              }
+            ],
+            [
+              4.5,
+              "hide",
+              "walk-cross"
+            ],
+            [
+              4.5,
+              "unhighlight",
+              "arr.0"
+            ],
+            [
+              4.5,
+              "unhighlight",
+              "arr.1"
+            ],
+            [
+              4.5,
+              "unhighlight",
+              "arr.2"
+            ],
+            [
+              4.5,
+              "unhighlight",
+              "arr.3"
+            ],
+            [
+              5,
+              "highlight",
+              "arr.3",
+              {
+                "tone": "Amber"
+              }
+            ],
+            [
+              5,
+              "highlight",
+              "addr3",
+              {
+                "tone": "Amber"
+              }
+            ],
+            [
+              5,
+              "show",
+              "ops-label"
+            ],
+            [
+              5,
+              "show",
+              "steps-label"
+            ],
+            [
+              8.5,
+              "highlight",
+              "arr.0",
+              {
+                "tone": "Amber"
+              }
+            ],
+            [
+              8.5,
+              "highlight",
+              "arr.5",
+              {
+                "tone": "Amber"
+              }
+            ],
+            [
+              11,
+              "show",
+              "slot-mistake"
+            ],
+            [
+              11,
+              "highlight",
+              "slot-mistake",
+              {
+                "tone": "Red"
+              }
+            ],
+            [
+              11.8,
+              "hide",
+              "slot-mistake"
+            ],
+            [
+              12.5,
+              "show",
+              "x-box"
+            ],
+            [
+              12.5,
+              "highlight",
+              "arr.3",
+              {
+                "tone": "Teal"
+              }
+            ],
+            [
+              12.5,
+              "set",
+              "x-box",
+              {
+                "text": "x = 5"
+              }
+            ],
+            [
+              15,
+              "point",
+              "x-box"
+            ]
+          ]
+        },
+        "hash": "32954e46",
+        "at": 1791068271912
+      },
+      "search": {
+        "plan": {
+          "objects": [
+            {
+              "id": "arr",
+              "kind": "cells",
+              "at": [
+                800,
+                450
+              ],
+              "items": [
+                "17",
+                "8",
+                "29",
+                "5",
+                "13",
+                "42"
+              ],
+              "index": true
+            },
+            {
+              "id": "addr0",
+              "kind": "label",
+              "at": [
+                546,
+                550
+              ],
+              "text": "1000"
+            },
+            {
+              "id": "addr1",
+              "kind": "label",
+              "at": [
+                654,
+                550
+              ],
+              "text": "1004"
+            },
+            {
+              "id": "addr2",
+              "kind": "label",
+              "at": [
+                762,
+                550
+              ],
+              "text": "1008"
+            },
+            {
+              "id": "addr3",
+              "kind": "label",
+              "at": [
+                870,
+                550
+              ],
+              "text": "1012"
+            },
+            {
+              "id": "addr4",
+              "kind": "label",
+              "at": [
+                978,
+                550
+              ],
+              "text": "1016"
+            },
+            {
+              "id": "addr5",
+              "kind": "label",
+              "at": [
+                1086,
+                550
+              ],
+              "text": "1020"
+            },
+            {
+              "id": "formula",
+              "kind": "label",
+              "at": [
+                400,
+                100
+              ],
+              "text": "address = base + i × size"
+            },
+            {
+              "id": "target42",
+              "kind": "label",
+              "at": [
+                160,
+                450
+              ],
+              "text": "find 42"
+            },
+            {
+              "id": "qlabel",
+              "kind": "label",
+              "at": [
+                400,
+                170
+              ],
+              "text": "base + ? × size"
+            },
+            {
+              "id": "counter-label",
+              "kind": "label",
+              "at": [
+                1400,
+                150
+              ],
+              "text": "checks"
+            },
+            {
+              "id": "counter",
+              "kind": "number",
+              "at": [
+                1400,
+                200
+              ],
+              "value": 0
+            },
+            {
+              "id": "type68",
+              "kind": "label",
+              "at": [
+                1400,
+                250
+              ],
+              "text": "6 checks = n"
+            },
+            {
+              "id": "summaryline1",
+              "kind": "label",
+              "at": [
+                300,
+                750
+              ],
+              "text": "arr[3]: same few steps"
+            },
+            {
+              "id": "summaryline2",
+              "kind": "label",
+              "at": [
+                300,
+                800
+              ],
+              "text": "find 42: up to n checks"
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "arr"
+            ],
+            [
+              0,
+              "show",
+              "addr0"
+            ],
+            [
+              0,
+              "show",
+              "addr1"
+            ],
+            [
+              0,
+              "show",
+              "addr2"
+            ],
+            [
+              0,
+              "show",
+              "addr3"
+            ],
+            [
+              0,
+              "show",
+              "addr4"
+            ],
+            [
+              0,
+              "show",
+              "addr5"
+            ],
+            [
+              0,
+              "show",
+              "formula"
+            ],
+            [
+              0,
+              "show",
+              "target42"
+            ],
+            [
+              0,
+              "show",
+              "qlabel"
+            ],
+            [
+              0,
+              "highlight",
+              "qlabel",
+              {
+                "tone": "Amber"
+              }
+            ],
+            [
+              0,
+              "show",
+              "counter-label"
+            ],
+            [
+              0,
+              "show",
+              "counter"
+            ],
+            [
+              5.5,
+              "point",
+              "arr.0"
+            ],
+            [
+              5.5,
+              "highlight",
+              "arr.0",
+              {
+                "tone": "Teal"
+              }
+            ],
+            [
+              5.9,
+              "unhighlight",
+              "arr.0"
+            ],
+            [
+              5.9,
+              "point",
+              "arr.1"
+            ],
+            [
+              5.9,
+              "highlight",
+              "arr.1",
+              {
+                "tone": "Teal"
+              }
+            ],
+            [
+              6.3,
+              "unhighlight",
+              "arr.1"
+            ],
+            [
+              6.3,
+              "point",
+              "arr.2"
+            ],
+            [
+              6.3,
+              "highlight",
+              "arr.2",
+              {
+                "tone": "Teal"
+              }
+            ],
+            [
+              6.7,
+              "unhighlight",
+              "arr.2"
+            ],
+            [
+              6.7,
+              "point",
+              "arr.3"
+            ],
+            [
+              6.7,
+              "highlight",
+              "arr.3",
+              {
+                "tone": "Teal"
+              }
+            ],
+            [
+              7.1,
+              "unhighlight",
+              "arr.3"
+            ],
+            [
+              7.1,
+              "point",
+              "arr.4"
+            ],
+            [
+              7.1,
+              "highlight",
+              "arr.4",
+              {
+                "tone": "Teal"
+              }
+            ],
+            [
+              7.5,
+              "unhighlight",
+              "arr.4"
+            ],
+            [
+              7.5,
+              "point",
+              "arr.5"
+            ],
+            [
+              7.5,
+              "highlight",
+              "arr.5",
+              {
+                "tone": "Teal"
+              }
+            ],
+            [
+              8.8,
+              "count",
+              "counter",
+              {
+                "to": 6,
+                "dur": 1
+              }
+            ],
+            [
+              8.8,
+              "show",
+              "type68"
+            ],
+            [
+              10.5,
+              "show",
+              "summaryline1"
+            ],
+            [
+              10.5,
+              "show",
+              "summaryline2"
+            ]
+          ]
+        },
+        "hash": "9793b9b7",
+        "at": 1791068968724
+      }
+    }
+  },
+  "look": {
+    "notes": "The same sheet as Exploded Ink Axonometric — one subject exploded into floating layers on a vertical axis, hand-inked with hatching, construction lines through the stack, dimension lines between layers, handwritten callouts, one marker-coloured layer at a time — drawn in indigo ink on pale rice paper instead of black on parchment. The active layer is filled in streaky jade marker with a deep plum accent stripe; recesses get a cool grey wash. Calm and clean, closer to a Japanese technical print than an old engineer's sheet.",
+    "refs": [],
+    "spec": {
+      "family": "print",
+      "medium": "Hand-inked exploded axonometric on pale rice paper: one subject separated into floating horizontal layers on a vertical axis, in indigo ink with grey-indigo pencil hatching, with only the active layer filled in flat alcohol marker.",
+      "palette": {
+        "paper": "#F2EEE4",
+        "inks": [
+          {
+            "color": "#1E2654",
+            "role": "indigo ink: line, hatching, lettering and dimension lines"
+          },
+          {
+            "color": "#3E9E84",
+            "role": "jade marker: the one active layer's main fill"
+          },
+          {
+            "color": "#276B5A",
+            "role": "darker jade pass on the active layer's shaded faces"
+          },
+          {
+            "color": "#8A2D5E",
+            "role": "deep plum accent stripe: the single thing that matters most"
+          },
+          {
+            "color": "#6D6A78",
+            "role": "cool grey wash for gaps, recesses and the axis rods"
+          },
+          {
+            "color": "#D8D0BF",
+            "role": "faint tea stains and the soft edge tone of the paper"
+          }
+        ],
+        "limit": 6
+      },
+      "texture": "Pale rice paper with long faint fibres and a few soft tea stains at sheet scale; fine paper tooth through the marker; jade marker streaks and overlap bands about 2 to 4% of frame width. No halftone.",
+      "shading": "Bare layers are shaded only by ink hatching and cross-hatching on undersides and inner walls. The active layer gets two flat streaky marker values plus bare-paper highlights. Implied soft key from the top left; no gradients, no glow.",
+      "shadows": "Each floating layer drops a band of loose grey-indigo pencil hatching onto the layer below, offset down and right; the base casts a flat cool grey wash band (#A9A7B3) on the rice paper. Never black fills.",
+      "line": "Confident indigo ink contours of uneven weight, heavier on layer silhouettes and hair-thin on inner parts. Thin vertical construction lines run through every layer along the shared axis and overshoot past the top and bottom. Dimension lines with tick ends and handwritten numbers mark the gaps.",
+      "camera": {
+        "projection": "isometric",
+        "note": "High three-quarter axonometric looking down about 30°, with no perspective convergence; the stack centred and tall. In motion the camera stays square to the sheet and pans up or down the stack as if reading the page."
+      },
+      "composition": "One subject exploded into 3 to 5 horizontal layers on a vertical axis with even gaps, the base densest and the upper layers sparser. Callouts fan out left and right on leaders. A ruled border, a small title block in a corner and generous rice paper margins.",
+      "type": "Hand-lettered narrow technical capitals in ink, small and slightly uneven, in short left-aligned blocks at the ends of leader lines; upright handwritten dimension numbers; titles only inside the ruled title block, in heavier condensed caps.",
+      "signatures": [
+        "The subject exploded into horizontal layers floating apart on one vertical axis with equal gaps",
+        "Indigo ink and hatching on pale rice paper with long faint fibres",
+        "Exactly one layer coloured in streaky jade marker with a deep plum accent stripe; every other layer is bare indigo ink",
+        "Construction lines running through the whole stack along its axis, and dimension lines between the layers",
+        "Handwritten capital callouts on leader lines fanning out from each layer"
+      ],
+      "avoid": [
+        "Black ink, parchment, foxing or burnt edges",
+        "Mustard, orange or red",
+        "Colour on more than one layer at a time",
+        "Smooth gradients, glow or bloom",
+        "Typeset fonts or sans-serif interface type",
+        "Perspective convergence or wide-angle drama",
+        "Clean, uniform vector line"
+      ],
+      "meanings": [
+        {
+          "label": "active",
+          "treatment": "the one jade-marker layer with a plum stripe"
+        },
+        {
+          "label": "inactive",
+          "treatment": "bare indigo outline with sparse hatching"
+        },
+        {
+          "label": "highlight",
+          "treatment": "a handwritten callout on an arrowhead leader with a plum tick"
+        },
+        {
+          "label": "error",
+          "treatment": "a plum marker cross scribbled over the part with a handwritten note"
+        }
+      ]
+    },
+    "library": {
+      "look": "exploded-ink-axonometric-indigo-jade",
+      "version": "v1",
+      "name": "Exploded Ink Axonometric · Indigo Jade",
+      "at": 1791069366516
+    }
+  },
+  "lookTests": [
+    {
+      "id": "mut0glyr0704n",
+      "at": 1791069374259,
+      "notes": "The same sheet as Exploded Ink Axonometric — one subject exploded into floating layers on a vertical axis, hand-inked with hatching, construction lines through the stack, dimension lines between layers, handwritten callouts, one marker-coloured layer at a time — drawn in indigo ink on pale rice paper instead of black on parchment. The active layer is filled in streaky jade marker with a deep plum accent stripe; recesses get a cool grey wash. Calm and clean, closer to a Japanese technical print than an old engineer's sheet.",
+      "refs": [],
+      "moments": [
+        {
+          "scene": "two-lookups",
+          "t": 5.5
+        },
+        {
+          "scene": "memory-layout",
+          "t": 11
+        },
+        {
+          "scene": "direct-jump",
+          "t": 9.5
+        },
+        {
+          "scene": "search",
+          "t": 9
+        }
+      ],
+      "engine": "claude",
+      "model": "claude-opus-5-5",
+      "render": "cycles",
+      "ok": true,
+      "summary": "I built all four stills as one hand-inked exploded axonometric on pale rice paper, and they read as the brief describes. Each still shows the array as one stack of four floating layers: memory bytes at the bottom, then the six cells, the index tabs, and a thin query plate on top. They share one central grey rod, overshooting indigo construction lines and \"18\" dimension ticks between the layers. Only the active layer is coloured, in streaky jade marker with a plum stripe; the rest is indigo outline and loose hatching, with a grey wash band where the base shadows the paper.\n\nI looked at all four stills twice and at one detail of still 1 at full size, as the process allows. After that check I made the hatching lighter and the marker streaks stronger, but I didn't look at full size again.\n\nA few things are still wrong:\n- In stills 1 and 4 the cell tops look darker than in still 3, probably from the plate's shadow.\n- In still 3 the jump arrow lands next to cell 5 rather than squarely on it.\n- I couldn't confirm that the ✓ in the still 4 check labels renders in the Noteworthy hand font.\n- At preview size the callouts and title-block lettering are small; they're about three times bigger in the 1920 px render.\n\n- **Still 1 (two lookups):** jade cells with cell 3 in amber and a plum stripe along the whole row. \"arr[3]\" sits above cell 3, \"find 42\" above the right end, and a bracket with a \"?\" spans the row.\n- **Still 2 (memory layout):** the byte strip is the active jade layer, with a plum stripe on byte 1000. The bytes are numbered 998–1025, start addresses 1000–1020 sit under the cells, a \"BASE\" leader points to 1000, and \"address = base + i × size\" is top left.\n- **Still 3 (direct jump):** cell 5 is amber with a plum stripe, the formula and \"1000 + 5 × 4 = 1020\" are top left, a boxed \"× +\" tally sits beneath them, and an ink arrow runs from the formula to cell 5.\n- **Still 4 (search):** jade cells with a plum stripe across all six and numbered checks 1–6. \"address = base + ? × size\" is top left, a circled target 42 is at the left, and \"6 checks = n\" is top right.",
+      "decided": [
+        "Colour-language hexes against the six-ink palette: I used the given colour-language hexes (#E0A040 amber; teal and red are built but not needed in these moments), even though \"Avoid mustard/orange/red\" conflicts. Amber only ever fills cells on the active layer, so there's still colour on just one layer.",
+        "What the plum stripe marks: the thing that matters most in each moment. That's the whole row when every cell must be checked (stills 1 and 4), base byte 1000 (still 2) and the landed cell 5 (still 3).",
+        "The exploded subject: four layers (memory bytes, six cells, index tabs, query plate) with equal 1.8 m gaps, kept the same in every still.",
+        "Which layer is active: the cell layer in stills 1, 3 and 4; the memory strip in still 2.",
+        "Array values: 17, 8, 23, 5, 31, 42.",
+        "Still 3's index: 5 (address 1020), since by 9.5 s the index has changed to 0 and then 5.",
+        "The animatic's \"straight on\" camera: replaced by the art direction's fixed isometric camera (ortho scale 23.5), with the subject's row running along the X axis.",
+        "Extra text beyond the on-screen words: callouts QUERY, INDEX 0 – 5, 6 CELLS / 4 BYTES EACH, MEMORY / ONE BYTE PER SLOT, BASE, STEPS, TARGET; dimension numbers \"18\"; and a title block reading \"ARRAYS UNDER THE HOOD\", the sheet name and \"SHEET n/4\".",
+        "Hand lettering: Noteworthy for callouts and numbers; Marker Felt squeezed to 80% width for the title-block heading. Both are fonts standing in for real hand lettering.",
+        "Sun direction: from the upper left, so shadows fall down and to the right on screen.",
+        "Kit names: \"Rice Paper World\", \"Rice Paper\", \"Ink Hatch\" and \"Marker Streak\" node groups; materials \"Paper Ground\", \"Paper Hatch\", \"Marker Jade\", \"Marker Plum\", \"Grey Wash\", \"Marker Amber\", \"Marker Teal\", \"Marker Red\", \"Ink Indigo\", \"Ink Pencil\"."
+      ],
+      "stills": 4,
+      "seconds": 500,
+      "cost": 1.5779758,
+      "spec": {
+        "family": "print",
+        "medium": "Hand-inked exploded axonometric on pale rice paper: one subject separated into floating horizontal layers on a vertical axis, in indigo ink with grey-indigo pencil hatching, with only the active layer filled in flat alcohol marker.",
+        "palette": {
+          "paper": "#F2EEE4",
+          "inks": [
+            {
+              "color": "#1E2654",
+              "role": "indigo ink: line, hatching, lettering and dimension lines"
+            },
+            {
+              "color": "#3E9E84",
+              "role": "jade marker: the one active layer's main fill"
+            },
+            {
+              "color": "#276B5A",
+              "role": "darker jade pass on the active layer's shaded faces"
+            },
+            {
+              "color": "#8A2D5E",
+              "role": "deep plum accent stripe: the single thing that matters most"
+            },
+            {
+              "color": "#6D6A78",
+              "role": "cool grey wash for gaps, recesses and the axis rods"
+            },
+            {
+              "color": "#D8D0BF",
+              "role": "faint tea stains and the soft edge tone of the paper"
+            }
+          ],
+          "limit": 6
+        },
+        "texture": "Pale rice paper with long faint fibres and a few soft tea stains at sheet scale; fine paper tooth through the marker; jade marker streaks and overlap bands about 2 to 4% of frame width. No halftone.",
+        "shading": "Bare layers are shaded only by ink hatching and cross-hatching on undersides and inner walls. The active layer gets two flat streaky marker values plus bare-paper highlights. Implied soft key from the top left; no gradients, no glow.",
+        "shadows": "Each floating layer drops a band of loose grey-indigo pencil hatching onto the layer below, offset down and right; the base casts a flat cool grey wash band (#A9A7B3) on the rice paper. Never black fills.",
+        "line": "Confident indigo ink contours of uneven weight, heavier on layer silhouettes and hair-thin on inner parts. Thin vertical construction lines run through every layer along the shared axis and overshoot past the top and bottom. Dimension lines with tick ends and handwritten numbers mark the gaps.",
+        "camera": {
+          "projection": "isometric",
+          "note": "High three-quarter axonometric looking down about 30°, with no perspective convergence; the stack centred and tall. In motion the camera stays square to the sheet and pans up or down the stack as if reading the page."
+        },
+        "composition": "One subject exploded into 3 to 5 horizontal layers on a vertical axis with even gaps, the base densest and the upper layers sparser. Callouts fan out left and right on leaders. A ruled border, a small title block in a corner and generous rice paper margins.",
+        "type": "Hand-lettered narrow technical capitals in ink, small and slightly uneven, in short left-aligned blocks at the ends of leader lines; upright handwritten dimension numbers; titles only inside the ruled title block, in heavier condensed caps.",
+        "signatures": [
+          "The subject exploded into horizontal layers floating apart on one vertical axis with equal gaps",
+          "Indigo ink and hatching on pale rice paper with long faint fibres",
+          "Exactly one layer coloured in streaky jade marker with a deep plum accent stripe; every other layer is bare indigo ink",
+          "Construction lines running through the whole stack along its axis, and dimension lines between the layers",
+          "Handwritten capital callouts on leader lines fanning out from each layer"
+        ],
+        "avoid": [
+          "Black ink, parchment, foxing or burnt edges",
+          "Mustard, orange or red",
+          "Colour on more than one layer at a time",
+          "Smooth gradients, glow or bloom",
+          "Typeset fonts or sans-serif interface type",
+          "Perspective convergence or wide-angle drama",
+          "Clean, uniform vector line"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "the one jade-marker layer with a plum stripe"
+          },
+          {
+            "label": "inactive",
+            "treatment": "bare indigo outline with sparse hatching"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a handwritten callout on an arrowhead leader with a plum tick"
+          },
+          {
+            "label": "error",
+            "treatment": "a plum marker cross scribbled over the part with a handwritten note"
+          }
+        ]
+      },
+      "kit": {
+        "materials": [
+          "Grey Wash",
+          "Ink Indigo",
+          "Marker Amber",
+          "Marker Jade",
+          "Marker Plum",
+          "Paper Ground",
+          "Paper Hatch"
+        ],
+        "nodeGroups": [
+          "Ink Hatch",
+          "Marker Streak",
+          "Rice Paper"
+        ],
+        "world": "Rice Paper World",
+        "engine": "BLENDER_EEVEE",
+        "view": {
+          "transform": "Standard",
+          "look": "None",
+          "exposure": 0,
+          "gamma": 1
+        },
+        "filter": 0.75,
+        "freestyle": {
+          "thickness": 1,
+          "color": "#1E2654",
+          "linestyle": "Look Outline"
+        },
+        "camera": {
+          "type": "ORTHO",
+          "orthoScale": 23.5,
+          "rotation": [
+            54.74,
+            0,
+            45
+          ]
+        }
+      }
+    }
+  ],
+  "looks2d": [
+    {
+      "id": "mut1520jhf5f",
+      "name": "Two-Ink Riso",
+      "library": {
+        "look": "two-ink-riso",
+        "version": "v1"
+      },
+      "notes": "Mix: White/Blue Isometrics × Minimal Low Poly Geometry.\n\nWhite/Blue Isometrics' architecture-diagram world — primitive objects on round pedestals, joined by straight pipes with square nodes, annotated with bold headings over tiny body lines on dotted leaders — printed as a two-ink risograph on warm cream stock, the way Minimal Low Poly Geometry is printed.\n\nOnly two inks exist: riso blue for everything, and vermilion for the one live thing (the query, the write, the row found). Every tone is built from them: bare paper, a coarse blue halftone, solid blue, and a purple-brown where the two overprint. No gradients, ever; where a gradient would be, the halftone dot steps. Slight misregistration between the passes and grain in the solids. Made for data: tables, trees and stores as tidy printed diagrams.",
+      "refs": [],
+      "spec": {
+        "family": "print",
+        "medium": "Two-colour risograph print on warm cream stock: an isometric architecture diagram of pedestals, pipes and primitive objects, every tone built from blue solids, blue halftone screens and one vermilion pass.",
+        "palette": {
+          "paper": "#F3EBDC",
+          "inks": [
+            {
+              "color": "#2F4FB3",
+              "role": "riso blue: outlines, dark side faces, pipes and type"
+            },
+            {
+              "color": "#8EA0D8",
+              "role": "the blue as a coarse halftone screen: lit side faces, ground panels, shadows"
+            },
+            {
+              "color": "#E1542D",
+              "role": "riso vermilion: the one live object, the query, the active path"
+            },
+            {
+              "color": "#6A3A6E",
+              "role": "blue over vermilion overprint: the live thing in shadow or overlapping blue"
+            }
+          ],
+          "limit": 4
+        },
+        "texture": "Riso grain throughout: speckled, slightly uneven ink density in solids, a coarse round halftone dot of about 3 to 4 px at 1080p for every tint, and a 1 to 2 px misregistration between the blue and vermilion passes. Faint cream paper fibres.",
+        "shading": "Three values from one ink: top faces bare cream, lit sides a blue halftone, dark sides solid blue. No gradients: where one would be, the halftone dot size steps.",
+        "shadows": "Long flat cast shadows to the lower right in a light blue halftone with crisp edges; never black, never blurred.",
+        "line": "Thin solid blue outline around every form, slightly thickened by ink spread. Pipes are straight blue bands with small square nodes. Dotted blue leader lines end in a small solid vermilion dot.",
+        "camera": {
+          "projection": "isometric",
+          "note": "High true isometric diorama with the whole system in frame and generous margins. Flat and plan views are welcome: the identity is the two inks, the halftone and the misregistration, not the projection."
+        },
+        "composition": "Medium density on lots of cream: objects on round pedestals spaced across a faint halftone square grid, linked by pipes. Exactly one element is vermilion. Callouts sit in the margins; a third of the frame stays empty.",
+        "type": "Bold compact grotesque headings in solid blue (Inter Bold style), with three or four tiny blue body lines beneath, tied to objects by dotted leaders. Numbers on small vermilion flag-tags with cream numerals. Type is flat on the page and slightly ink-spread.",
+        "signatures": [
+          "Only two inks, riso blue and vermilion, on warm cream stock; every other tone is a halftone or overprint of them",
+          "Visible coarse halftone dots for tints and shadows, and a slight misregistration between blue and vermilion",
+          "Primitive objects on round pedestals joined by straight pipes with square nodes, on a halftone grid",
+          "Exactly one vermilion element per frame: the live object or path",
+          "Bold blue headings over tiny body lines, tied to objects by dotted leaders"
+        ],
+        "avoid": [
+          "Smooth digital gradients, glows or soft blurred shadows",
+          "Any third hue, black, or full colour",
+          "Clean, perfectly registered vector fills with no grain",
+          "Pure white paper",
+          "Photoreal materials or reflections",
+          "Hand-drawn wobble or pencil texture",
+          "Dark backgrounds"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "solid vermilion fill"
+          },
+          {
+            "label": "inactive",
+            "treatment": "a pale blue halftone with a thin blue outline"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a vermilion flag-tag and a dotted leader ending in a vermilion dot"
+          },
+          {
+            "label": "error",
+            "treatment": "vermilion diagonal hatching over the object with an overprint-purple edge"
+          }
+        ]
+      },
+      "style": "const P = {\n  bg: '#F3EBDC',\n  bg2: '#E8E2DA',\n  ink: '#2F4FB3',\n  ind: '#F3EBDC',\n  muted: '#8EA0D8',\n  dim: '#C4CBE2',\n  shadow: '#B4BEE0',\n  deep: '#2F4FB3',\n  accent: '#E1542D',\n  warn: '#6A3A6E',\n  line: '#2F4FB3',\n  screen: '#8EA0D8',\n  live: '#E1542D',\n  over: '#6A3A6E',\n  // colour language, in the two inks\n  idx: '#E1542D',     // the index being read and its computed address: the vermilion pass\n  copied: '#8EA0D8',  // a value copied out of the array: the blue halftone screen\n  wrong: '#6A3A6E'    // the mistaken picture: blue-over-vermilion overprint, dashed\n};\n\nconst LOOK = {\n  shadow: [6, 6],\n  r: 4,\n  line: { col: '#2F4FB3', lw: 2.5 },\n  font: \"'Archivo Variable', 'Inter', sans-serif\",\n  weight: 800,\n  mono: \"'JetBrains Mono', 'DM Mono', monospace\"\n};\n\n// the array every scene shows, and the misregistration of the vermilion pass\nconst ARR = [17, 8, 29, 5, 13, 42];\nconst MX = 1.5, MY = 1;\n\n// HT(col, density, gap): a coarse riso halftone screen to fill with\nfunction HT(col = P.screen, den = 0.42, gap = 7) {\n  return texture('halftone', { col, gap, density: den });\n}\n\nfunction background(c, s) {\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n  c.save();\n  c.strokeStyle = P.dim;\n  c.lineWidth = 1;\n  c.globalAlpha = 0.35;\n  for (let i = 0; i < 60; i++) {\n    const x = hash(i, 1) * W, y = hash(i, 2) * H, a = hash(i, 3) * Math.PI, l = 10 + hash(i, 4) * 26;\n    c.beginPath();\n    c.moveTo(x, y);\n    c.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + 4, y + Math.sin(a) * l * 0.5, x + Math.cos(a) * l, y + Math.sin(a) * l);\n    c.stroke();\n  }\n  c.restore();\n  c.save();\n  c.fillStyle = texture('halftone', { col: P.dim, gap: 40, density: 0.006 });\n  c.fillRect(0, 0, W, H);\n  c.strokeStyle = P.dim;\n  c.lineWidth = 1.5;\n  c.globalAlpha = 0.55;\n  c.setLineDash([1.5, 6]);\n  c.beginPath();\n  for (let x = 40; x < W; x += 120) { c.moveTo(x, 0); c.lineTo(x, H); }\n  for (let y = 60; y < H; y += 120) { c.moveTo(0, y); c.lineTo(W, y); }\n  c.stroke();\n  c.restore();\n  grain(c, s, { amount: 0.05, col: P.screen, size: 3, density: 0.2, boil: 4 });\n}\n\nfunction overlay(c, s) {\n  grain(c, s, { amount: 0.13, col: P.ink, size: 2, density: 0.3, boil: 8, mode: 'multiply' });\n  grain(c, s + 0.37, { amount: 0.08, col: P.bg, size: 2, density: 0.25, boil: 8, mode: 'source-over' });\n}\n\n// cellX(i, cx = 800, cw = 150): the centre x of array cell i in a row centred on cx\nfunction cellX(i, cx = 800, cw = 150) {\n  return cx + (i - 2.5) * cw;\n}\n\n// arrCell(c, x, y, val, {w = 132, h = 108, sc = 1, sq = 0, live, ghost, dash, fs = 52, a}): one printed array cell centred on x,y; live = vermilion\nfunction arrCell(c, x, y, val, o = {}) {\n  const sc = o.sc ?? 1;\n  if (sc <= 0) return;\n  const w = o.w ?? 132, h = o.h ?? 108, live = !!o.live, sq = o.sq ?? 0;\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.translate(x, y + h / 2);\n  c.scale(sc * (1 + sq), sc * (1 - sq));\n  c.translate(0, -h / 2);\n  c.lineWidth = 2.5; c.strokeStyle = P.ink; c.lineJoin = 'miter';\n  if (o.dash) {\n    c.setLineDash([8, 7]); c.strokeRect(-w / 2, -h / 2, w, h); c.setLineDash([]);\n    c.restore();\n    return;\n  }\n  c.fillStyle = HT(P.screen, 0.42); c.fillRect(-w / 2 + 11, -h / 2 + 10, w, h);\n  const m = live ? MX : 0, n = live ? MY : 0;\n  c.fillStyle = live ? P.live : P.bg; c.fillRect(-w / 2 + m, -h / 2 + n, w, h);\n  if (o.ghost && !live) { c.fillStyle = HT(P.screen, 0.32); c.fillRect(-w / 2, -h / 2, w, h); }\n  c.fillStyle = live ? P.over : P.ink; c.fillRect(-w / 2 + m, h / 2 - 11 + n, w, 11);\n  c.strokeRect(-w / 2, -h / 2, w, h);\n  if (val != null) {\n    c.font = FD(o.fs ?? 52, 800); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillStyle = live ? P.bg : P.ink;\n    c.fillText(String(val), m, -5 + n);\n  }\n  c.restore();\n}\n\n// arrayRow(c, cx = 800, cy = 470, s = 99, {vals = ARR, cw = 150, t0, live = -1, idx = true, addr = 0, base = 0, ghost = [], cellA = [], plinth = true}): the six-cell array on its slab; t0 pops it in; addr 0–1 reveals start addresses; base 0–1 the \"base\" tag\nfunction arrayRow(c, cx = 800, cy = 470, s = 99, o = {}) {\n  const vals = o.vals ?? ARR, cw = o.cw ?? 150, t0 = o.t0, live = o.live ?? -1, n = vals.length;\n  const ch = 108, pw = cw * n + 36, ph = ch + 36;\n  const pp = t0 == null ? 1 : eout(seg(s, t0, t0 + 0.5));\n  if (o.plinth !== false && pp > 0) {\n    c.save();\n    const ww = pw * pp;\n    c.fillStyle = HT(P.screen, 0.38); c.fillRect(cx - ww / 2 + 18, cy - ph / 2 + 16, ww, ph);\n    c.fillStyle = P.bg; c.fillRect(cx - ww / 2, cy - ph / 2, ww, ph);\n    c.fillStyle = HT(P.screen, 0.18, 8); c.fillRect(cx - ww / 2, cy - ph / 2, ww, ph);\n    c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(cx - ww / 2, cy - ph / 2, ww, ph);\n    c.fillStyle = P.ink;\n    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => c.fillRect(cx + a * ww / 2 - 6, cy + b * ph / 2 - 6, 12, 12));\n    c.restore();\n  }\n  vals.forEach((v, i) => {\n    const x = cx + (i - (n - 1) / 2) * cw;\n    const ti = t0 == null ? null : t0 + 0.15 + i * 0.08;\n    const sc = ti == null ? 1 : pop(s, ti);\n    const sq = ti == null ? 0 : land(s, ti + 0.35, 0.12);\n    const isL = i === live;\n    arrCell(c, x, cy, v, { sc, sq, live: isL, ghost: (o.ghost || []).includes(i), a: o.cellA?.[i] ?? 1 });\n    if (sc <= 0) return;\n    c.save();\n    c.globalAlpha *= Math.min(1, sc);\n    c.textAlign = 'center'; c.textBaseline = 'middle';\n    if (o.idx !== false) {\n      const iy = cy - ph / 2 - 34;\n      c.font = FM(30, 500);\n      if (isL) {\n        c.fillStyle = P.live; c.fillRect(x - 24 + MX, iy - 21 + MY, 48, 42);\n        c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(x - 24, iy - 21, 48, 42);\n        c.fillStyle = P.bg;\n      } else c.fillStyle = P.ink;\n      c.fillText(String(i), x + (isL ? MX : 0), iy + 1);\n    }\n    const ap = clamp((o.addr ?? 0) * 1.6 - i * 0.12);\n    if (ap > 0) {\n      const ay = cy + ph / 2 + 36, a = 1000 + i * 4;\n      c.globalAlpha *= eout(ap);\n      const yy = ay + (1 - eout(ap)) * 14;\n      c.font = FM(28, 500);\n      if (isL) {\n        c.fillStyle = P.live; c.fillRect(x - 46 + MX, yy - 20 + MY, 92, 40);\n        c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(x - 46, yy - 20, 92, 40);\n        c.fillStyle = P.bg;\n      } else c.fillStyle = P.ink;\n      c.fillText(String(a), x + (isL ? MX : 0), yy + 1);\n      if (i === 0 && (o.base ?? 0) > 0) {\n        const bs = o.base;\n        c.save();\n        c.translate(x, yy + 48); c.scale(bs, bs);\n        c.fillStyle = P.ink; c.fillRect(-38, -16, 76, 32);\n        c.fillStyle = P.bg; c.font = FD(22, 800); c.fillText('BASE', 0, 1);\n        c.beginPath(); c.moveTo(-8, -16); c.lineTo(0, -26); c.lineTo(8, -16); c.fillStyle = P.ink; c.fill();\n        c.restore();\n      }\n    }\n    c.restore();\n  });\n}\n\n// byteStrip(c, cx, cy, {from = 996, n = 40, bw = 37.5, h = 46, p = 1, a}): a long strip of numbered byte cells centred on cx,cy, drawing on left to right as p goes 0→1\nfunction byteStrip(c, cx, cy, o = {}) {\n  const from = o.from ?? 996, n = o.n ?? 40, bw = o.bw ?? 37.5, h = o.h ?? 46, p = o.p ?? 1;\n  if (p <= 0) return;\n  const x0 = cx - (n * bw) / 2, shown = n * eout(clamp(p));\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.fillStyle = HT(P.screen, 0.38); c.fillRect(x0 + 10, cy - h / 2 + 10, shown * bw, h);\n  c.fillStyle = P.bg; c.fillRect(x0, cy - h / 2, shown * bw, h);\n  c.fillStyle = P.ink; c.fillRect(x0, cy + h / 2 - 6, shown * bw, 6);\n  c.strokeStyle = P.ink; c.lineWidth = 2;\n  c.font = FM(12, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n  for (let i = 0; i < n; i++) {\n    const k = clamp(shown - i);\n    if (k <= 0) break;\n    const x = x0 + i * bw;\n    c.globalAlpha = (o.a ?? 1) * k;\n    c.strokeRect(x, cy - h / 2, bw, h);\n    c.fillStyle = (from + i) % 4 === 0 ? P.ink : P.screen;\n    c.fillText(String(from + i), x + bw / 2, cy - 3);\n  }\n  c.restore();\n}\n\n// runs(c, parts, x, y, size, font = FD): draws [{t, live}] left to right from x on middle line y, live parts on misregistered vermilion plates; returns the width\nfunction runs(c, parts, x, y, size, font = FD) {\n  c.save();\n  c.font = typeof font === 'function' ? font(size, font === FM ? 500 : 800) : font;\n  c.textAlign = 'left'; c.textBaseline = 'middle';\n  let xx = x;\n  parts.forEach(p => {\n    const t = String(p.t), w = c.measureText(t).width;\n    if (p.live) {\n      const k = p.k ?? 1, pw = (w + 16) * k, ph = size * 1.15 * k, mx = xx + w / 2;\n      c.fillStyle = P.live; c.fillRect(mx - pw / 2 + MX, y - ph / 2 + MY, pw, ph);\n      c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(mx - pw / 2, y - ph / 2, pw, ph);\n      c.fillStyle = P.bg; c.fillText(t, xx + MX, y + MY + 1);\n    } else {\n      c.fillStyle = p.col ?? P.ink; c.fillText(t, xx, y + 1);\n    }\n    xx += w + (p.gap ?? 0);\n  });\n  c.restore();\n  return xx - x;\n}\n\n// formula(c, x = 90, y = 70, {sc = 1, a, i = 'i', hl = 'i'|'addr'|'both'|null, q, vals: {base, i, size, addr}, k = 1}): the printed formula card, top-left corner at x,y; q swaps i for a vermilion ?; vals adds the worked line\nfunction formula(c, x = 90, y = 70, o = {}) {\n  const sc = o.sc ?? 1;\n  if (sc <= 0) return;\n  const hl = o.hl ?? null, k = o.k ?? 1, v = o.vals;\n  const iT = o.q ? '?' : String(o.i ?? 'i');\n  const liveI = !!o.q || hl === 'i' || hl === 'both';\n  const L1 = [{ t: 'address = base + ' }, { t: iT, live: liveI && !v, k }, { t: ' × size' }];\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.translate(x, y); c.scale(sc, sc);\n  c.font = FD(44, 800);\n  const w1 = c.measureText('address = base + ' + iT + ' × size').width;\n  let w2 = 0, L2 = null;\n  if (v) {\n    L2 = [{ t: String(v.base ?? 1000) + ' + ' }, { t: String(v.i ?? iT), live: liveI, k }, { t: ' × ' + (v.size ?? 4) + ' = ' }, { t: String(v.addr ?? '?'), live: hl === 'addr' || hl === 'both', k }];\n    c.font = FM(36, 500);\n    w2 = c.measureText(L2.map(p => p.t).join('')).width;\n  }\n  const cw = Math.max(w1, w2) + 64, chh = v ? 160 : 104;\n  c.fillStyle = HT(P.screen, 0.42); c.fillRect(12, 12, cw, chh);\n  c.fillStyle = P.bg; c.fillRect(0, 0, cw, chh);\n  c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(0, 0, cw, chh);\n  c.fillStyle = P.ink; c.fillRect(0, 0, cw, 8);\n  c.font = FM(14, 500); c.textBaseline = 'middle'; c.textAlign = 'left';\n  c.fillText('INDEX → ADDRESS', 32, 28);\n  runs(c, L1, 32, 66, 44, FD);\n  if (L2) {\n    c.strokeStyle = P.ink; c.lineWidth = 1.5; c.setLineDash([1, 6]);\n    c.beginPath(); c.moveTo(32, 100); c.lineTo(cw - 32, 100); c.stroke(); c.setLineDash([]);\n    runs(c, L2, 32, 128, 36, FM);\n  }\n  c.restore();\n}\n\n// tally(c, x, y, ops = ['×', '+'], {sc = [], live = -1, head = 'STEPS', size = 64}): a row of printed step chips, heading above, left edge at x, chip centres on y; sc[i] pops chip i\nfunction tally(c, x, y, ops = ['×', '+'], o = {}) {\n  const size = o.size ?? 64, gap = size + 14, scs = o.sc || [];\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  if (o.head !== null && (scs.length === 0 || (scs[0] ?? 1) > 0)) {\n    c.fillStyle = P.ink; c.font = FD(26, 800); c.textAlign = 'left'; c.textBaseline = 'alphabetic';\n    c.fillText(o.head ?? 'STEPS', x, y - size / 2 - 16);\n  }\n  ops.forEach((op, i) => {\n    const sc = scs[i] ?? 1;\n    if (sc <= 0) return;\n    const cx = x + size / 2 + i * gap, isL = i === o.live;\n    c.save();\n    c.translate(cx, y); c.scale(sc, sc);\n    c.fillStyle = HT(P.screen, 0.42); c.fillRect(-size / 2 + 8, -size / 2 + 8, size, size);\n    c.fillStyle = isL ? P.live : P.bg; c.fillRect(-size / 2 + (isL ? MX : 0), -size / 2 + (isL ? MY : 0), size, size);\n    c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(-size / 2, -size / 2, size, size);\n    c.fillStyle = isL ? P.bg : P.ink; c.font = FD(size * 0.62, 800); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText(String(op), isL ? MX : 0, 2);\n    c.restore();\n  });\n  c.restore();\n}\n\n// qmark(c, x, y, sc = 1, {r = 70, live = true, a}): a big printed question-mark disc centred on x,y\nfunction qmark(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const r = o.r ?? 70, live = o.live ?? true;\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.translate(x, y); c.scale(sc, sc);\n  c.beginPath(); c.arc(16, 14, r, 0, Math.PI * 2); c.fillStyle = HT(P.screen, 0.42); c.fill();\n  c.beginPath(); c.arc(live ? MX : 0, live ? MY : 0, r, 0, Math.PI * 2); c.fillStyle = live ? P.live : P.bg; c.fill();\n  c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.strokeStyle = P.ink; c.lineWidth = 3; c.stroke();\n  c.beginPath(); c.arc(0, 0, r * 0.84, 0, Math.PI * 2); c.lineWidth = 1.5; c.setLineDash([2, 5]); c.stroke(); c.setLineDash([]);\n  c.font = FD(r * 1.35, 900); c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.fillStyle = live ? P.bg : P.ink; c.fillText('?', live ? MX : 0, r * 0.08);\n  c.restore();\n}\n\n// hop(c, x0, y0, x1, y1, p, {col = P.wrong, h = 80, lw = 5, dash = [10, 8], head = true, a}): a dashed pointer arcing from x0,y0 to x1,y1, drawing on as p goes 0→1\nfunction hop(c, x0, y0, x1, y1, p, o = {}) {\n  if (p <= 0) return;\n  const h = o.h ?? 80, N = 28, col = o.col ?? P.wrong;\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.strokeStyle = col; c.lineWidth = o.lw ?? 5; c.lineCap = 'butt';\n  if (o.dash !== null) c.setLineDash(o.dash ?? [10, 8]);\n  c.beginPath();\n  for (let i = 0; i <= N; i++) {\n    const q = qpt(x0, y0, x1, y1, h, (i / N) * clamp(p));\n    i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]);\n  }\n  c.stroke(); c.setLineDash([]);\n  c.fillStyle = col; c.fillRect(x0 - 6, y0 - 6, 12, 12);\n  if (o.head !== false) {\n    const pe = clamp(p), a = qpt(x0, y0, x1, y1, h, Math.max(0, pe - 0.04)), b = qpt(x0, y0, x1, y1, h, pe);\n    const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);\n    c.translate(b[0], b[1]); c.rotate(ang);\n    c.beginPath(); c.moveTo(4, 0); c.lineTo(-14, -9); c.lineTo(-14, 9); c.closePath(); c.fill();\n  }\n  c.restore();\n}\n\n// probe(c, x, y, sc = 1, {w = 150, h = 132, live = true, a}): square corner brackets framing the cell being checked at x,y\nfunction probe(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const w = (o.w ?? 150) / 2, h = (o.h ?? 132) / 2, l = 26;\n  c.save();\n  c.globalAlpha *= o.a ?? 1;\n  c.translate(x, y); c.scale(sc, sc);\n  c.strokeStyle = o.live === false ? P.ink : P.live; c.lineWidth = 6; c.lineCap = 'square';\n  c.beginPath();\n  [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => {\n    const px = a * w + MX, py = b * h + MY;\n    c.moveTo(px, py - b * l); c.lineTo(px, py); c.lineTo(px - a * l, py);\n  });\n  c.stroke();\n  c.restore();\n}\n\n// rowBrace(c, x0, x1, y, p = 1, {label, col = P.ink}): a printed bracket over the row from x0 to x1 at y, drawing out from the middle, an optional label above\nfunction rowBrace(c, x0, x1, y, p = 1, o = {}) {\n  if (p <= 0) return;\n  const m = (x0 + x1) / 2, hw = ((x1 - x0) / 2) * eout(clamp(p));\n  c.save();\n  c.strokeStyle = o.col ?? P.ink; c.lineWidth = 3.5;\n  c.beginPath(); c.moveTo(m - hw, y + 18); c.lineTo(m - hw, y); c.lineTo(m + hw, y); c.lineTo(m + hw, y + 18);\n  c.moveTo(m, y); c.lineTo(m, y - 14); c.stroke();\n  c.fillStyle = P.ink; c.fillRect(m - hw - 6, y + 14, 12, 12); c.fillRect(m + hw - 6, y + 14, 12, 12);\n  if (o.label) {\n    c.globalAlpha *= eout(seg(p, 0.5, 1));\n    c.font = FD(34, 800); c.textAlign = 'center'; c.textBaseline = 'alphabetic';\n    c.fillText(o.label, m, y - 26);\n  }\n  c.restore();\n}\n\n// callout(c, ax, ay, tx, ty, head, lines = [], p = 1, {align, size = 30, dot = true}): bold heading + tiny body lines at tx,ty, tied to ax,ay by a dotted leader\nfunction callout(c, ax, ay, tx, ty, head, lines = [], p = 1, o = {}) {\n  if (p <= 0) return;\n  const align = o.align ?? (tx < ax ? 'right' : 'left'), size = o.size ?? 30;\n  const sx = tx + (align === 'right' ? 14 : align === 'left' ? -14 : 0), sy = ty - size * 0.35;\n  const lp = eout(seg(p, 0, 0.6));\n  c.save();\n  c.strokeStyle = P.ink; c.lineWidth = 2.5; c.lineCap = 'round';\n  c.setLineDash([0.5, 7]);\n  c.beginPath(); c.moveTo(sx, sy); c.lineTo(lerp(sx, ax, lp), lerp(sy, ay, lp)); c.stroke();\n  c.setLineDash([]);\n  if (o.dot !== false) {\n    const dr = 6.5 * pop(p, 0.55, 0.3);\n    if (dr > 0) { c.beginPath(); c.arc(ax + MX, ay + MY, dr, 0, Math.PI * 2); c.fillStyle = P.live; c.fill(); }\n  }\n  c.globalAlpha *= eout(seg(p, 0.35, 0.9));\n  c.textAlign = align; c.textBaseline = 'alphabetic';\n  c.fillStyle = P.ink;\n  c.font = FD(size, 800);\n  c.fillText(head, tx, ty);\n  c.font = FM(Math.max(12, size * 0.43), 400);\n  lines.forEach((l, i) => c.fillText(l, tx, ty + size * 0.62 + i * size * 0.58));\n  c.restore();\n}\n\n// flagTag(c, x, y, text, sc = 1, {left}): a vermilion flag-tag with cream numerals on a blue pole planted at x,y\nfunction flagTag(c, x, y, text, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  c.save();\n  c.translate(x, y); c.scale(o.left ? -sc : sc, sc);\n  c.strokeStyle = P.ink; c.lineWidth = 3;\n  c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -74); c.stroke();\n  c.fillStyle = P.ink; c.fillRect(-5, -5, 10, 10);\n  c.font = FM(22, 500);\n  const fw = c.measureText(String(text)).width + 34;\n  c.beginPath();\n  c.moveTo(3.5, -73); c.lineTo(3.5 + fw, -73); c.lineTo(3.5 + fw - 11, -55.5); c.lineTo(3.5 + fw, -38); c.lineTo(3.5, -38); c.closePath();\n  c.fillStyle = P.live; c.fill();\n  if (o.left) c.scale(-1, 1);\n  c.fillStyle = P.bg; c.textBaseline = 'middle';\n  c.textAlign = o.left ? 'right' : 'left';\n  c.fillText(String(text), o.left ? -14 : 14, -55);\n  c.restore();\n}\n\n// pipe(c, x0, y0, x1, y1, p = 1, {lw = 10, live, pulse, nodes = []}): a straight band with square nodes drawing on; pulse 0–1 sends a vermilion packet along it\nfunction pipe(c, x0, y0, x1, y1, p = 1, o = {}) {\n  if (p <= 0) return;\n  const lw = o.lw ?? 10, ex = lerp(x0, x1, p), ey = lerp(y0, y1, p), m = o.live ? MX : 0, n = o.live ? MY : 0;\n  c.save();\n  c.lineCap = 'butt';\n  c.strokeStyle = o.live ? P.live : P.ink; c.lineWidth = lw;\n  c.beginPath(); c.moveTo(x0 + m, y0 + n); c.lineTo(ex + m, ey + n); c.stroke();\n  const node = (x, y, s2 = 16) => { c.fillStyle = P.bg; c.fillRect(x - s2 / 2, y - s2 / 2, s2, s2); c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(x - s2 / 2, y - s2 / 2, s2, s2); };\n  node(x0, y0);\n  (o.nodes || []).forEach(f => { if (f <= p) node(lerp(x0, x1, f), lerp(y0, y1, f), 12); });\n  if (p >= 0.98) node(x1, y1);\n  if (o.pulse != null && o.pulse >= 0 && o.pulse <= 1) {\n    const px = lerp(x0, x1, o.pulse), py = lerp(y0, y1, o.pulse);\n    c.fillStyle = P.live; c.fillRect(px - 10.5, py - 10, 21, 21);\n    c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(px - 12, py - 11, 21, 21);\n  }\n  c.restore();\n}",
+      "scenes": {
+        "memory-layout": {
+          "code": "function draw(c, s, d) {\n  const CW = 108, AX0 = 546, AY = 500, BW = 56, SY = 280;\n  const cellCx = i => AX0 + i * CW;\n  const prevCx = i => 800 + (i - 2.5) * 150;\n  const stripX0 = 800 - (24 * BW) / 2;\n  const live3 = s >= 13.5;\n\n  // opening: fade out what scene 1 left that this scene doesn't continue\n  const op = 1 - eout(seg(s, 0, 0.6));\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [4.5, 800, 450, 1], [13, 780, 470, 1.04], [19, 780, 470, 1.04]]);\n\n  // 0.0 numbered byte strip (new this scene)\n  byteStrip(c, 800, SY, { from: 1000, n: 24, bw: BW, h: 46, p: seg(s, 0, 1.0) });\n\n  // the array row itself: carried over from scene 1's position, repositioning into this\n  // scene's row (4.5s onward) instead of re-entering from the strip\n  for (let i = 0; i < 6; i++) {\n    const t = 4.5 + i * 0.1, rp = eout(seg(s, t, t + 0.45));\n    const x = lerp(prevCx(i), cellCx(i), rp);\n    const y = lerp(450, AY, rp);\n    const sq = land(s, t + 0.45, 0.14) + (live3 && i === 3 ? land(s, 13.5, 0.12) : 0);\n    const leftoverLive = i === 3 && s < 0.6;\n    arrCell(c, x, y, ARR[i], { w: lerp(132, 96, rp), h: lerp(108, 90, rp), fs: lerp(52, 44, rp), sq, live: leftoverLive || (live3 && i === 3), a: 1 });\n\n    // index label: carried-over pill up top, settling into the plain number below once repositioned\n    c.save();\n    if (rp <= 0) {\n      c.font = FM(30, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n      if (leftoverLive) {\n        c.fillStyle = P.live; c.fillRect(x - 24 + MX, 344 - 21 + MY, 48, 42);\n        c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(x - 24, 344 - 21, 48, 42);\n        c.fillStyle = P.bg; c.fillText(String(i), x + MX, 344 + 1);\n      } else {\n        c.fillStyle = P.ink; c.fillText(String(i), x, 344 + 1);\n      }\n    } else {\n      const yy = lerp(344, 562, rp);\n      c.globalAlpha *= Math.min(1, rp * 2 + 0.2);\n      c.fillStyle = P.ink; c.font = FM(lerp(30, 18, rp), 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n      c.fillText(String(i), x, yy);\n    }\n    c.restore();\n  }\n\n  // leftover \"arr[3]\" / \"find 42\" overprint tags, the wrong dashed frames and the\n  // giant question mark from scene 1 — fade out fast as this scene's own picture takes over\n  if (op > 0) {\n    const x3 = prevCx(3);\n    c.save(); c.globalAlpha *= op;\n    c.font = FM(32, 500); c.textAlign = 'center'; c.textBaseline = 'alphabetic';\n    let t = 'arr[3]', w = c.measureText(t).width + 30;\n    c.fillStyle = P.live; c.fillRect(x3 - w / 2 + MX, 350 - 28 + MY, w, 42);\n    c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(x3 - w / 2, 350 - 28, w, 42);\n    c.fillStyle = P.bg; c.fillText(t, x3, 350 + 4);\n\n    const rx = prevCx(5.5) - 10;\n    t = 'find 42'; w = c.measureText(t).width + 30;\n    c.fillStyle = P.live; c.fillRect(rx - w / 2 + MX, 350 - 28 + MY, w, 42);\n    c.strokeStyle = P.ink; c.strokeRect(rx - w / 2, 350 - 28, w, 42);\n    c.fillStyle = P.bg; c.fillText(t, rx, 350 + 4);\n\n    for (let i = 0; i < 6; i++) {\n      const x = prevCx(i);\n      c.strokeStyle = P.wrong; c.lineWidth = 4; c.setLineDash([9, 7]);\n      c.strokeRect(x - 66 + MX, 450 - 54 + MY, 132, 108);\n      c.setLineDash([]);\n    }\n    c.restore();\n    qmark(c, 1150, 270, 1, { r: 70, live: true, a: op });\n  }\n\n  // 4.5 groups of 4 bytes: halftone tint and a bracket under each, dotted leaders down to its cell\n  for (let i = 0; i < 6; i++) {\n    const t = 4.5 + i * 0.1, gp = eout(seg(s, t, t + 0.35));\n    if (gp <= 0) continue;\n    const gx0 = stripX0 + i * 4 * BW, gx1 = gx0 + 4 * BW;\n    c.save();\n    c.globalAlpha *= gp;\n    c.fillStyle = HT(live3 && i === 3 ? P.live : P.screen, 0.3, 7);\n    c.fillRect(gx0 + 3, SY - 20, 4 * BW - 6, 34);\n    c.strokeStyle = P.ink; c.lineWidth = 3;\n    c.beginPath();\n    c.moveTo(gx0 + 4, SY + 30); c.lineTo(gx0 + 4, SY + 38); c.lineTo(gx1 - 4, SY + 38); c.lineTo(gx1 - 4, SY + 30);\n    c.stroke();\n    c.fillStyle = P.ink;\n    c.fillRect(gx0 + 4 - 5, SY + 33, 10, 10); c.fillRect(gx1 - 4 - 5, SY + 33, 10, 10);\n    const lp = eout(seg(s, t + 0.1, t + 0.55));\n    c.lineWidth = 2; c.lineCap = 'round'; c.setLineDash([0.5, 6]);\n    const ex0 = cellCx(i) - 48, ex1 = cellCx(i) + 48, ey = AY - 48;\n    c.beginPath();\n    c.moveTo(gx0 + 4, SY + 44); c.lineTo(lerp(gx0 + 4, ex0, lp), lerp(SY + 44, ey, lp));\n    c.moveTo(gx1 - 4, SY + 44); c.lineTo(lerp(gx1 - 4, ex1, lp), lerp(SY + 44, ey, lp));\n    c.stroke(); c.setLineDash([]);\n    c.restore();\n  }\n\n  // \"4 bytes\" heading on a paper knock-out\n  const lb = pop(s, 4.7);\n  if (lb > 0) {\n    c.save();\n    c.translate(800, 400); c.scale(lb, lb);\n    c.font = FD(40, 800);\n    const tw = c.measureText('4 bytes').width;\n    c.fillStyle = P.bg; c.fillRect(-tw / 2 - 16, -28, tw + 32, 56);\n    c.fillStyle = P.ink; c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText('4 bytes', 0, 2);\n    c.restore();\n  }\n\n  // 7.0 start addresses, base at 1000\n  for (let i = 0; i < 6; i++) {\n    const t = 7 + i * 0.08, ap = eout(seg(s, t, t + 0.35));\n    if (ap <= 0) continue;\n    const x = cellCx(i), y = 600 + (1 - ap) * 14, txt = String(1000 + i * 4);\n    let mode = 0;\n    if (i === 0 && s >= 7) mode = live3 ? 2 : 1;\n    if (i === 3 && live3) mode = 1;\n    c.save();\n    c.globalAlpha *= ap;\n    c.font = FM(30, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n    const k = mode === 1 ? (i === 3 ? pop(s, 13.5) : pop(s, 7)) : 1;\n    const m = mode === 1 ? MX : 0, n = mode === 1 ? MY : 0;\n    if (mode > 0) {\n      c.fillStyle = mode === 1 ? P.live : P.ink;\n      c.fillRect(x - 48 * k + m, y - 21 * k + n, 96 * k, 42 * k);\n      c.strokeStyle = P.ink; c.lineWidth = 2.5;\n      c.strokeRect(x - 48 * k, y - 21 * k, 96 * k, 42 * k);\n      c.fillStyle = P.bg;\n    } else c.fillStyle = P.ink;\n    c.fillText(txt, x + m, y + n + 1);\n    c.restore();\n  }\n  const bp = eout(seg(s, 7.3, 7.7));\n  if (bp > 0) {\n    c.save();\n    c.globalAlpha *= bp;\n    c.strokeStyle = P.ink; c.lineWidth = 2.5; c.lineCap = 'round'; c.setLineDash([0.5, 6]);\n    c.beginPath(); c.moveTo(AX0, 624); c.lineTo(AX0, 634); c.stroke(); c.setLineDash([]);\n    c.fillStyle = P.ink; c.font = FD(34, 800); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText('base', AX0, 660 + (1 - bp) * 10);\n    c.restore();\n  }\n\n  // 17.0 corner brackets frame cell 3\n  probe(c, cellCx(3), AY, pop(s, 17), { w: 122, h: 116 });\n  c.restore();\n\n  // 10.0 the formula card, top left; 13.5 the worked line prints in\n  const fs = pop(s, 10);\n  if (fs > 0) {\n    if (!live3) formula(c, 96, 48, { sc: fs });\n    else {\n      const hh = lerp(118, 176, eout(seg(s, 13.5, 14.1)));\n      c.save();\n      c.beginPath(); c.rect(80, 40, 760, hh); c.clip();\n      formula(c, 96, 48, { vals: { base: 1000, i: 3, size: 4, addr: 1012 }, hl: 'both', k: pop(s, 13.5) });\n      c.restore();\n    }\n  }\n\n  // 17.0 dotted leader from the result down to address 1012\n  const pp = eout(seg(s, 17, 17.6));\n  if (pp > 0) {\n    const x0 = 498, y0 = 204, x1 = 893, y1 = 560;\n    c.save();\n    c.strokeStyle = P.ink; c.lineWidth = 3; c.lineCap = 'round'; c.setLineDash([0.5, 8]);\n    c.beginPath(); c.moveTo(x0, y0); c.lineTo(lerp(x0, x1, pp), lerp(y0, y1, pp)); c.stroke();\n    c.setLineDash([]);\n    c.fillStyle = P.ink;\n    c.fillRect(x0 - 6, y0 - 6, 12, 12);\n    if (pp > 0.97) c.fillRect(x1 - 6, y1 - 6, 12, 12);\n    c.restore();\n  }\n}",
+          "hash": "68701e01",
+          "at": 1791070878855,
+          "previous": "function draw(c, s, d) {\n  const CW = 108, AX0 = 546, AY = 500, BW = 56, SY = 280;\n  const cellCx = i => AX0 + i * CW;\n  const stripX0 = 800 - (24 * BW) / 2;\n  const live3 = s >= 13.5;\n\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [4.5, 800, 450, 1], [13, 780, 470, 1.04], [19, 780, 470, 1.04]]);\n\n  // 0.0 numbered byte strip\n  byteStrip(c, 800, SY, { from: 1000, n: 24, bw: BW, h: 46, p: seg(s, 0, 1.0) });\n\n  // 4.5 groups of 4 bytes: halftone tint and a bracket under each, dotted leaders down to its cell\n  for (let i = 0; i < 6; i++) {\n    const t = 4.5 + i * 0.1, gp = eout(seg(s, t, t + 0.35));\n    if (gp <= 0) continue;\n    const gx0 = stripX0 + i * 4 * BW, gx1 = gx0 + 4 * BW;\n    c.save();\n    c.globalAlpha *= gp;\n    c.fillStyle = HT(live3 && i === 3 ? P.live : P.screen, 0.3, 7);\n    c.fillRect(gx0 + 3, SY - 20, 4 * BW - 6, 34);\n    c.strokeStyle = P.ink; c.lineWidth = 3;\n    c.beginPath();\n    c.moveTo(gx0 + 4, SY + 30); c.lineTo(gx0 + 4, SY + 38); c.lineTo(gx1 - 4, SY + 38); c.lineTo(gx1 - 4, SY + 30);\n    c.stroke();\n    c.fillStyle = P.ink;\n    c.fillRect(gx0 + 4 - 5, SY + 33, 10, 10); c.fillRect(gx1 - 4 - 5, SY + 33, 10, 10);\n    const lp = eout(seg(s, t + 0.1, t + 0.55));\n    c.lineWidth = 2; c.lineCap = 'round'; c.setLineDash([0.5, 6]);\n    const ex0 = cellCx(i) - 48, ex1 = cellCx(i) + 48, ey = AY - 48;\n    c.beginPath();\n    c.moveTo(gx0 + 4, SY + 44); c.lineTo(lerp(gx0 + 4, ex0, lp), lerp(SY + 44, ey, lp));\n    c.moveTo(gx1 - 4, SY + 44); c.lineTo(lerp(gx1 - 4, ex1, lp), lerp(SY + 44, ey, lp));\n    c.stroke(); c.setLineDash([]);\n    c.restore();\n  }\n\n  // \"4 bytes\" heading on a paper knock-out\n  const lb = pop(s, 4.7);\n  if (lb > 0) {\n    c.save();\n    c.translate(800, 400); c.scale(lb, lb);\n    c.font = FD(40, 800);\n    const tw = c.measureText('4 bytes').width;\n    c.fillStyle = P.bg; c.fillRect(-tw / 2 - 16, -28, tw + 32, 56);\n    c.fillStyle = P.ink; c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText('4 bytes', 0, 2);\n    c.restore();\n  }\n\n  // the array cells drop from the strip onto their row\n  for (let i = 0; i < 6; i++) {\n    const t = 4.5 + i * 0.1, fp = seg(s, t, t + 0.45);\n    if (fp <= 0) continue;\n    const y = lerp(SY + 30, AY, ein(fp));\n    const sq = land(s, t + 0.45, 0.14) + (live3 && i === 3 ? land(s, 13.5, 0.12) : 0);\n    arrCell(c, cellCx(i), y, ARR[i], { w: 96, h: 90, fs: 44, sq, live: live3 && i === 3, a: Math.min(1, fp * 3) });\n    if (fp >= 1) {\n      c.save();\n      c.fillStyle = P.ink; c.font = FM(18, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n      c.globalAlpha *= eout(seg(s, t + 0.45, t + 0.7));\n      c.fillText(String(i), cellCx(i), 562);\n      c.restore();\n    }\n  }\n\n  // 7.0 start addresses, base at 1000\n  for (let i = 0; i < 6; i++) {\n    const t = 7 + i * 0.08, ap = eout(seg(s, t, t + 0.35));\n    if (ap <= 0) continue;\n    const x = cellCx(i), y = 600 + (1 - ap) * 14, txt = String(1000 + i * 4);\n    let mode = 0;\n    if (i === 0 && s >= 7) mode = live3 ? 2 : 1;\n    if (i === 3 && live3) mode = 1;\n    c.save();\n    c.globalAlpha *= ap;\n    c.font = FM(30, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n    const k = mode === 1 ? (i === 3 ? pop(s, 13.5) : pop(s, 7)) : 1;\n    const m = mode === 1 ? MX : 0, n = mode === 1 ? MY : 0;\n    if (mode > 0) {\n      c.fillStyle = mode === 1 ? P.live : P.ink;\n      c.fillRect(x - 48 * k + m, y - 21 * k + n, 96 * k, 42 * k);\n      c.strokeStyle = P.ink; c.lineWidth = 2.5;\n      c.strokeRect(x - 48 * k, y - 21 * k, 96 * k, 42 * k);\n      c.fillStyle = P.bg;\n    } else c.fillStyle = P.ink;\n    c.fillText(txt, x + m, y + n + 1);\n    c.restore();\n  }\n  const bp = eout(seg(s, 7.3, 7.7));\n  if (bp > 0) {\n    c.save();\n    c.globalAlpha *= bp;\n    c.strokeStyle = P.ink; c.lineWidth = 2.5; c.lineCap = 'round'; c.setLineDash([0.5, 6]);\n    c.beginPath(); c.moveTo(AX0, 624); c.lineTo(AX0, 634); c.stroke(); c.setLineDash([]);\n    c.fillStyle = P.ink; c.font = FD(34, 800); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText('base', AX0, 660 + (1 - bp) * 10);\n    c.restore();\n  }\n\n  // 17.0 corner brackets frame cell 3\n  probe(c, cellCx(3), AY, pop(s, 17), { w: 122, h: 116 });\n  c.restore();\n\n  // 10.0 the formula card, top left; 13.5 the worked line prints in\n  const fs = pop(s, 10);\n  if (fs > 0) {\n    if (!live3) formula(c, 96, 48, { sc: fs });\n    else {\n      const hh = lerp(118, 176, eout(seg(s, 13.5, 14.1)));\n      c.save();\n      c.beginPath(); c.rect(80, 40, 760, hh); c.clip();\n      formula(c, 96, 48, { vals: { base: 1000, i: 3, size: 4, addr: 1012 }, hl: 'both', k: pop(s, 13.5) });\n      c.restore();\n    }\n  }\n\n  // 17.0 dotted leader from the result down to address 1012\n  const pp = eout(seg(s, 17, 17.6));\n  if (pp > 0) {\n    const x0 = 498, y0 = 204, x1 = 893, y1 = 560;\n    c.save();\n    c.strokeStyle = P.ink; c.lineWidth = 3; c.lineCap = 'round'; c.setLineDash([0.5, 8]);\n    c.beginPath(); c.moveTo(x0, y0); c.lineTo(lerp(x0, x1, pp), lerp(y0, y1, pp)); c.stroke();\n    c.setLineDash([]);\n    c.fillStyle = P.ink;\n    c.fillRect(x0 - 6, y0 - 6, 12, 12);\n    if (pp > 0.97) c.fillRect(x1 - 6, y1 - 6, 12, 12);\n    c.restore();\n  }\n}",
+          "connected": true
+        },
+        "two-lookups": {
+          "code": "function draw(c, s, d) {\n  const cx = 800, cy = 450;\n\n  arrayRow(c, cx, cy, s, { t0: 0, live: s >= 1 ? 3 : -1, idx: true });\n\n  // arr[3] label above cell 3\n  if (s >= 1) {\n    const x3 = cellX(3, cx), p = eout(seg(s, 1, 1.4));\n    c.save();\n    c.globalAlpha *= p;\n    c.translate(0, (1 - p) * 10);\n    c.font = FM(32, 500);\n    c.textAlign = 'center'; c.textBaseline = 'alphabetic';\n    const t = 'arr[3]', w = c.measureText(t).width + 30;\n    c.fillStyle = P.live; c.fillRect(x3 - w / 2 + MX, 350 - 28 + MY, w, 42);\n    c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(x3 - w / 2, 350 - 28, w, 42);\n    c.fillStyle = P.bg;\n    c.fillText(t, x3, 350 + 4);\n    c.restore();\n  }\n\n  // 4.5s: find 42 label + question mark + whole row turns red (wrong overprint)\n  const findP = eout(seg(s, 4.5, 4.9));\n  if (findP > 0) {\n    const rx = cellX(5.5, cx) - 10;\n    c.save();\n    c.globalAlpha *= findP;\n    c.translate(0, (1 - findP) * 10);\n    c.font = FM(32, 500);\n    c.textAlign = 'center'; c.textBaseline = 'alphabetic';\n    const t = 'find 42', w = c.measureText(t).width + 30;\n    c.fillStyle = P.live; c.fillRect(rx - w / 2 + MX, 350 - 28 + MY, w, 42);\n    c.strokeStyle = P.ink; c.lineWidth = 2.5; c.strokeRect(rx - w / 2, 350 - 28, w, 42);\n    c.fillStyle = P.bg;\n    c.fillText(t, rx, 350 + 4);\n    c.restore();\n\n    // whole row highlighted red/wrong: dashed overprint frames over each cell\n    for (let i = 0; i < 6; i++) {\n      const x = cellX(i, cx);\n      c.save();\n      c.globalAlpha *= findP;\n      c.strokeStyle = P.wrong; c.lineWidth = 4;\n      c.setLineDash([9, 7]);\n      c.strokeRect(x - 66 + MX, cy - 54 + MY, 132, 108);\n      c.setLineDash([]);\n      c.restore();\n    }\n\n    // question mark over the whole row\n    const qSc = pop(s, 4.5, 0.45);\n    const pointP = seg(s, 8.5, 8.9);\n    const qy = 1150, qx = 270 - (pointP * 20);\n    qmark(c, 1150, 270, qSc, { r: 70, live: true });\n\n    // at 8.5s, point: a small pulse/emphasis on the question mark\n    if (pointP > 0) {\n      const pulse = 1 + Math.sin(s * 6) * 0.04 * eout(pointP);\n      c.save();\n      c.translate(1150, 270);\n      c.scale(pulse, pulse);\n      c.translate(-1150, -270);\n      c.strokeStyle = P.live; c.lineWidth = 3;\n      c.setLineDash([2, 6]);\n      c.beginPath(); c.arc(1150, 270, 70 * 1.25, 0, Math.PI * 2); c.stroke();\n      c.setLineDash([]);\n      c.restore();\n    }\n  }\n}",
+          "hash": "5afe7061",
+          "at": 1791070769029
+        }
+      },
+      "at": 1791070654575,
+      "engine": "claude",
+      "model": "opus",
+      "failed": [],
+      "cost": 0.9579519999999999
+    }
+  ],
+  "look2d": "mut1520jhf5f"
+}

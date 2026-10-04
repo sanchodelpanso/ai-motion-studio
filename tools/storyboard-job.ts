@@ -1,16 +1,22 @@
-// Writing a new storyboard from a prompt, one at a time, in the dev server so it survives the page closing. The
-// chosen engine writes it as one JSON object; it is normalized (src/storyboard/generate.ts), sent back once or
-// twice with what was wrong if it cannot be used, and saved as storyboards/<id>.json under a name of its own.
-// Then the same engine draws its 2D animatic (animatic-job.ts), scene by scene, while the page shows it.
+// Planning a new storyboard from a brief, one at a time, in the API process so it survives the page closing. The
+// chosen engine writes it as one JSON object from the planning instructions and the guidance in library/learning
+// (read fresh, and stamped on the board with a hash); it is normalized (src/storyboard/generate.ts), sent back once
+// or twice with what was wrong if it cannot be used, and saved as storyboards/<id>.json under a name of its own,
+// with the brief, an empty review and the first entry of its revision log. Then its mock is sketched (mock-job.ts),
+// cheaply, scene by scene, while the page shows it.
 import type { BoardDone, BoardJob, BoardJobRequest, BoardStatus } from '../src/storyboard/api.ts';
-import { STORYBOARD_SYSTEM, boardPrompt, extractJson, freeBoardId, normalizeBoard, repairPrompt } from '../src/storyboard/generate.ts';
+import { PLANNING_VERSION, boardPrompt, extractJson, freeBoardId, normalizeBoard, repairPrompt } from '../src/storyboard/generate.ts';
+import type { StoryboardDoc } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';
 import type { ClaudeEffort } from '../src/agents/claude.ts';
 import type { CodexEffort } from '../src/agents/codex.ts';
-import { startAnimaticJob } from './animatic-job.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
+import { earlierVideos, loadGuidance } from './learning.ts';
+import { explainFailure } from './limits.ts';
+import { startMockJob } from './mock-job.ts';
+import { startRevisions } from './plan-review.ts';
 import { listStoryboards, updateStoryboard } from './storyboard-store.ts';
 import { hold } from './busy.ts';
 
@@ -33,9 +39,9 @@ function clientFor(r: BoardJobRequest): ChatClient {
 export interface BoardJobInput extends BoardJobRequest {
   /** The engine's client, replaceable by a scripted one in tests. */
   client?: ChatClient;
-  /** Told when the new storyboard is saved, and as its animatic is. */
+  /** Told when the new storyboard is saved, and as its sketch is. */
   onSaved?(name: string): void;
-  /** Draw its 2D animatic once it is saved (the default). */
+  /** Sketch its mock once it is saved (the default). */
   animate?: boolean;
 }
 
@@ -56,7 +62,10 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
   };
 
   hold((async () => {
-    const messages: ChatMessage[] = [{ role: 'system', content: STORYBOARD_SYSTEM }, { role: 'user', content: boardPrompt(input) }];
+    // The guidance as it is now: an edit to a card or the skill reaches the next plan, never this one.
+    const { system, hash, cards } = await loadGuidance();
+    const earlier = await earlierVideos(input.brief?.buildsOn);
+    const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: boardPrompt({ ...input, earlier }) }];
     let cost = 0;
     for (let attempt = 1; attempt <= REPAIRS + 1; attempt++) {
       Object.assign(current, { attempt, phase: 'thinking', chars: 0, scenes: 0 });
@@ -80,16 +89,22 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
         const id = freeBoardId(String((raw as { title?: unknown }).title ?? input.prompt), taken);
         const result = normalizeBoard(raw, id, input.look);
         if (result.doc) {
-          await updateStoryboard(id, () => result.doc!);
+          const doc: StoryboardDoc = {
+            ...result.doc,
+            ...(input.brief && { source: 'Planned from a brief on the storyboard page', brief: input.brief, review: { revision: 0, findings: [] } }),
+            guidance: { prompt: PLANNING_VERSION, hash, cards, engine: input.engine, model: input.model, ...(input.effort && { effort: input.effort }), at: Date.now(), ...(cost && { cost }) },
+          };
+          await updateStoryboard(id, () => doc);
+          await startRevisions(id, doc.scenes);
           input.onSaved?.(id);
           let animating = false;
           if (input.animate !== false) {
             try {
-              startAnimaticJob({ doc: result.doc, engine: input.engine, model: input.model, ...(input.effort && { effort: input.effort }), ...(input.client && { client: input.client }), onSaved: input.onSaved });
+              startMockJob({ doc, ...(input.onSaved && { onSaved: input.onSaved }) });
               animating = true;
-            } catch { /* the board is saved; its animatic can be drawn from the page */ }
+            } catch { /* the board is saved; its sketch can be drawn from the page */ }
           }
-          finish({ ok: true, name: id, title: result.doc.title, scenes: result.doc.scenes.length, duration: result.doc.duration, animating, ...(cost && { cost }) });
+          finish({ ok: true, name: id, title: doc.title, scenes: doc.scenes.length, duration: doc.duration, animating, ...(cost && { cost }) });
           return;
         }
         errors = result.errors;
@@ -99,7 +114,7 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
       messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: repairPrompt(errors) });
       if (attempt > REPAIRS) throw new Error(`The storyboard could not be used: ${errors.slice(0, 3).join(' ')}`);
     }
-  })().catch(e => finish({ ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message })));
+  })().catch(e => finish({ ok: false, error: current.controller.signal.aborted ? 'Stopped.' : explainFailure((e as Error).message) })));
   return publicJob(current);
 }
 

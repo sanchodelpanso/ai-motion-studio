@@ -1,0 +1,22 @@
+{
+  "id": "p05",
+  "version": 1,
+  "title": "Animate change only when the change is the point",
+  "status": "active",
+  "claim": "Animations were more effective than static pictures when the learning goal required learning features of change (simple or complex); when the features of change were irrelevant to the goal, the format made no difference to learning.",
+  "evidence": "systematic review and meta-analytic reanalysis",
+  "source": {
+    "authors": "Ploetzner, R., Berney, S., & Bétrancourt, M.",
+    "year": 2020,
+    "title": "A review of learning demands in instructional animations: The educational effectiveness of animations unfolds if the features of change need to be learned",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1111/jcal.12476",
+    "locator": "Abstract; results by kind of learning demand; implications for practice",
+    "access": "full-text"
+  },
+  "rule": "Animate a change when what changes is what the viewer must learn (a value copied, a pointer moving, a range halving). Otherwise hold a still picture long enough to read; a still hold is a valid beat.",
+  "boundary": "This does not set a cut frequency or forbid motion for transitions; it says where motion carries meaning.",
+  "example": "The search cursor stepping cell by cell, because the steps are the point; then a still hold on the address formula while it is read.",
+  "counterexample": "Every label bouncing in with overshoot while the narration explains a static layout.",
+  "reviewQuestion": "Does each animated change show something the viewer must learn, and does each still moment last long enough to read?",
+  "review": { "claimChecked": null, "approved": null }
+}

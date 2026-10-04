@@ -1,0 +1,39 @@
+{
+  "materials": [
+    "Grey Wash",
+    "Ink Indigo",
+    "Marker Amber",
+    "Marker Jade",
+    "Marker Plum",
+    "Paper Ground",
+    "Paper Hatch"
+  ],
+  "nodeGroups": [
+    "Ink Hatch",
+    "Marker Streak",
+    "Rice Paper"
+  ],
+  "world": "Rice Paper World",
+  "engine": "BLENDER_EEVEE",
+  "view": {
+    "transform": "Standard",
+    "look": "None",
+    "exposure": 0,
+    "gamma": 1
+  },
+  "filter": 0.75,
+  "freestyle": {
+    "thickness": 1,
+    "color": "#1E2654",
+    "linestyle": "Look Outline"
+  },
+  "camera": {
+    "type": "ORTHO",
+    "orthoScale": 23.5,
+    "rotation": [
+      54.74,
+      0,
+      45
+    ]
+  }
+}

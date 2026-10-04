@@ -95,7 +95,8 @@ export function startAnimaticJob(input: AnimaticJobInput): AnimaticJob {
   let kept = false;
   const save = (change: (a: Animatic) => Animatic) => updateStoryboard(doc.id, board => {
     if (!board) throw new Error(`The storyboard "${doc.id}" is gone.`);
-    const now = board.animatic, next = change(now ?? { style: '', scenes: {}, ...meta });
+    // What a model writes here is code: the animatic is no longer a sketch compiled from mock plans.
+    const now = board.animatic, { compiled: _compiled, ...next } = change(now ?? { style: '', scenes: {}, ...meta });
     if (kept) return { ...board, animatic: next };
     kept = true;
     const { previous: _, ...fresh } = next;

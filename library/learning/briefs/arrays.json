@@ -1,0 +1,43 @@
+{
+  "topic": "Why reading an array element by its index takes one step, while finding a value in an unsorted array can mean checking every element.",
+  "audience": {
+    "profile": "tech-viewers",
+    "name": "Tech viewers",
+    "knows": [
+      "Programming basics in at least one language: variables, loops, functions, lists and arrays as things you use",
+      "Basic arithmetic and simple algebra",
+      "Everyday computing: files, apps, the web"
+    ],
+    "newTo": [
+      "How an array sits in memory: addresses, element size, contiguous layout"
+    ],
+    "notes": "They have used arrays for years without thinking about how indexing works underneath."
+  },
+  "objective": "Explain why a known index lets the computer compute an element's address directly, while finding an unknown value in an unsorted array may require examining the elements one by one.",
+  "misconceptions": [
+    "Reading the element at a known index means stepping through the elements before it.",
+    "Reading a value takes it out of the array."
+  ],
+  "facts": [
+    { "statement": "In the model used here, the elements are equal-sized and stored next to each other in memory, starting at a base address.", "source": "Illustrative model: some languages store references or use other layouts; do not generalise it to every collection.", "status": "checked" },
+    { "statement": "Indexes start at 0, and the element at index i is i element-sizes after the base: address = base + i × size.", "status": "checked" },
+    { "statement": "With base 1000 and 4-byte elements, index 3 is at 1000 + 3 × 4 = 1012.", "status": "checked" },
+    { "statement": "Reading an element copies its value; the array is unchanged.", "status": "checked" },
+    { "statement": "Finding a value in an unsorted array with nothing else to go on may mean checking every element: n checks in the worst case.", "status": "checked" },
+    { "statement": "Computing the address takes the same few steps whatever the index. That is a count of steps, not a promise that every access takes the same time on real hardware.", "status": "checked" }
+  ],
+  "leaveOut": [
+    "Caches and the memory hierarchy",
+    "Dynamic arrays and resizing",
+    "Inserting and deleting elements",
+    "Language-specific memory layouts",
+    "Big-O notation as a topic of its own"
+  ],
+  "hook": { "mode": "auto" },
+  "minutes": 1,
+  "language": "English",
+  "check": {
+    "question": "An array starts at address 2000 and holds 8-byte numbers. Where is the element at index 5, and why does the computer not look at elements 0 to 4 to get it?",
+    "reasoning": "2000 + 5 × 8 = 2040. The address is computed from the index, so no earlier element is visited."
+  }
+}

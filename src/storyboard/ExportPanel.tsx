@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Compiled } from '../engine/index.ts';
 import { videoApi, type VideoFile, type VoiceStatus } from '../voice/api.ts';
 import { exportVideo, type ExportProgress, type VideoQuality } from './export-video.ts';
+import { drawnInLook } from './sketches/index.ts';
 import { activeTake, pad2, timecode, type StoryboardDoc } from './types.ts';
 
 const SIZES = [
@@ -19,13 +20,15 @@ interface Settings {
   fps: (typeof RATES)[number];
   quality: VideoQuality;
   shots3d: boolean;
+  /** The 2D in its look where a scene is drawn in it, the mock elsewhere; off, the mock throughout. */
+  look2d: boolean;
   captions: boolean;
   voice: boolean;
   volume: number;
   subtitles: boolean;
   range: 'all' | 'scene';
 }
-const DEFAULTS: Settings = { size: '1080p', fps: 30, quality: 'standard', shots3d: true, captions: true, voice: true, volume: 1, subtitles: true, range: 'all' };
+const DEFAULTS: Settings = { size: '1080p', fps: 30, quality: 'standard', shots3d: true, look2d: true, captions: true, voice: true, volume: 1, subtitles: true, range: 'all' };
 const KEY = 'cs-motion.storyboard.export';
 const load = (): Settings => { try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { return DEFAULTS; } };
 
@@ -66,7 +69,7 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
 
   const set = (change: Partial<Settings>) => setSettings(s => ({ ...s, ...change }));
   const size = SIZES.find(s => s.id === settings.size) ?? SIZES[1];
-  const scene = doc.scenes[index];
+  const scene = doc.scenes[index], produced = doc.looks2d?.find(l => l.id === doc.look2d);
   const [from, to] = settings.range === 'scene' ? [scene.start, scene.end] : [0, doc.duration];
   const hasTrack = !!voice?.manifest?.track;
   const withVoice = settings.voice && hasTrack;
@@ -83,7 +86,9 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
     controller.current = abort;
     setProgress({ frame: 0, frames: Math.round((to - from) * settings.fps), fps: 0, phase: 'rendering' });
     try {
-      const file = await exportVideo(doc, compiled, {
+      // The 2D comes from the look the video is produced in, when it has one and it is wanted.
+      const flat = settings.look2d && produced ? drawnInLook(doc, produced) : doc;
+      const file = await exportVideo(flat, compiled, {
         width: size.width, height: size.height, fps: settings.fps, from, to, quality: settings.quality,
         shots3d: settings.shots3d, captions: settings.captions, subtitles: withVoice && settings.subtitles,
         label: settings.range === 'scene' ? `${doc.id}-${pad2(index + 1)}-${scene.id}` : doc.id,
@@ -133,6 +138,7 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
           <div className="vfield">
             <span className="field-label">Picture<span>{built} of {doc.scenes.length} scenes built in 3D</span></span>
             <label className="check"><input type="checkbox" checked={settings.shots3d} disabled={busy} onChange={e => set({ shots3d: e.target.checked })} /> 3D shots and Blender renders where built, the animatic elsewhere</label>
+            {produced && <label className="check"><input type="checkbox" checked={settings.look2d} disabled={busy} onChange={e => set({ look2d: e.target.checked })} /> The 2D in its look, {produced.name} ({Object.keys(produced.scenes).filter(id => doc.scenes.some(x => x.id === id)).length} of {doc.scenes.length} scenes drawn in it; the mock elsewhere)</label>}
             {settings.shots3d && drafts > 0 && <span className="hint">{drafts} Blender render{drafts === 1 ? ' is' : 's are'} smaller than {size.id}, and will be scaled up: render {drafts === 1 ? 'it' : 'them'} final for a sharp export.</span>}
             <label className="check"><input type="checkbox" checked={settings.captions} disabled={busy || !settings.shots3d} onChange={e => set({ captions: e.target.checked })} /> The shots' own captions</label>
           </div>

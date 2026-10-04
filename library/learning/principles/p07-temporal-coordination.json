@@ -1,0 +1,22 @@
+{
+  "id": "p07",
+  "version": 1,
+  "title": "Keep words and pictures in step",
+  "status": "active",
+  "claim": "Learning improved when related words and pictures were integrated: presented near each other in space, or at the same time rather than one after the other (the spatial and temporal contiguity effects).",
+  "evidence": "meta-analysis",
+  "source": {
+    "authors": "Ginns, P.",
+    "year": 2006,
+    "title": "Integrating information: A meta-analysis of the spatial contiguity and temporal contiguity effects",
+    "url": "https://doi.org/10.1016/j.learninstruc.2006.10.001",
+    "locator": "Abstract; temporal contiguity results",
+    "access": "excerpt"
+  },
+  "rule": "Put each visual event at the words that explain it, and keep the context the viewer needs on screen while it is being talked about.",
+  "boundary": "Exact cue offsets and hold lengths are design choices, not sourced constants.",
+  "example": "The formula appears as the narration says 'base plus index times size', and stays while the result is computed.",
+  "counterexample": "The diagram finishes animating, then a long stretch of narration explains what already happened, over a frame that has moved on.",
+  "reviewQuestion": "Does each visual event land with the words about it, and does the needed context stay on screen?",
+  "review": { "claimChecked": null, "approved": null }
+}

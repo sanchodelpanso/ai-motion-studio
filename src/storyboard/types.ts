@@ -1,6 +1,7 @@
 // A storyboard: the plan for a whole video, scene by scene, imported from a storyboard artifact. Each of its
 // scenes can be built as a 3D shot, which is an ordinary CS Motion scene file in scenes/. The storyboard file
 // (storyboards/<id>.json) holds the plan and, per scene, the production state of its shot.
+import type { MockScene } from './mock-plan.ts';
 
 export interface StoryPause { pause: string; weight: number }
 export type NarrationItem = string | StoryPause;
@@ -107,6 +108,11 @@ export interface StoryScene {
   motion: string[];
   onScreen: string[];
   composition: string;
+  /**
+   * What any picture of the scene must keep true for the explanation to work (counts, order, values, the words that
+   * must read, an analogy it relies on). The mock is one plain picture of it; a look is free to stage everything else.
+   */
+  keep?: string[];
   /** Where the eye should land, as fractions of the frame. */
   focus: [number, number];
   /** The moment the scene's card shows, as a fraction of the scene. */
@@ -154,6 +160,185 @@ export interface StoryboardDoc {
   lookTests?: LookTest[];
   /** Art directions a model wrote for this video, to test and apply, newest first. */
   lookVariants?: LookVariant[];
+  /** What it was planned from on New storyboard: the topic, the audience, the objective. */
+  brief?: ExplanationBrief;
+  /** The planning prompt and the guidance the plan was written with. */
+  guidance?: GuidanceStamp;
+  /** The plan's review: findings, the newest revision of the plan, and whether it is accepted. */
+  review?: BoardReview;
+  /** What the sketch mock in `animatic` was compiled from, scene by scene. */
+  mockPlan?: StoryMockPlan;
+  /** Looks tried in 2D on this video's own scenes, newest first: each a style and scenes drawn in it from the mock. */
+  looks2d?: Look2D[];
+  /** The one of them the video is produced in (a Look2D id): the 2D in its look, scene by scene. */
+  look2d?: string;
+}
+
+/**
+ * A look in 2D motion graphics on this video: a style written in the look (as the look library draws its
+ * showcase) and scenes redrawn in it from the mock, keeping its blocking. A try draws a few scenes; the one the
+ * video is produced in gets them all, and its scenes can be connected so cuts read as one video.
+ */
+export interface Look2D {
+  id: string;
+  /** What it is called: the library look's name, or "Art direction". */
+  name: string;
+  /** The library look and version it was drawn from, when it was. */
+  library?: { look: string; version: string };
+  /** The look as it was drawn: its words, pictures and parts. */
+  notes: string;
+  refs: string[];
+  spec?: LookSpec;
+  /**
+   * How the scenes are drawn from the mock: staged anew in the look (its own depictions, camera and composition,
+   * keeping the beats and each scene's keep), or in the mock's own layout. Left out: in the mock's layout.
+   */
+  staging?: Staging;
+  /** JavaScript: P, LOOK, background, overlay and the helpers, in the look. The mock's scenes run on it too. */
+  style: string;
+  scenes: Record<string, Look2DScene>;
+  at: number;
+  engine: string;
+  model: string;
+  /** What the runs on it reported, in USD: estimates at API prices. */
+  cost?: number;
+  /** Scenes the last run could not draw, and why. */
+  failed?: { scene: string; error: string }[];
+}
+
+export type Staging = 'free' | 'keep';
+
+export interface Look2DScene {
+  /** draw(c, s, d) in the look's style. */
+  code: string;
+  /** The scene content it was drawn for (contentHash): a scene edited since is out of date in the look. */
+  hash: string;
+  at: number;
+  /** Its opening was made to carry on from the scene before it. */
+  connected?: boolean;
+  /** Its code before the last run on it, to put back. */
+  previous?: string;
+}
+
+/** Who a video is for: a profile from library/learning/audiences, adjusted for the video. */
+export interface Audience {
+  /** The profile it started from. */
+  profile?: string;
+  name: string;
+  /** What a viewer can be assumed to know. */
+  knows: string[];
+  /** What is usually new to them, and so introduced before anything relies on it. */
+  newTo: string[];
+  notes?: string;
+}
+
+export interface AudienceProfile extends Omit<Audience, 'profile'> { id: string }
+
+/** A fact the plan must agree with: checked by the creator, or supplied and taken as given. */
+export interface BriefFact { statement: string; source?: string; status: 'checked' | 'supplied' }
+
+export type HookMode = 'auto' | 'supplied' | 'none';
+
+/** What a video is to explain and to whom: the New storyboard form, kept on the board planned from it. */
+export interface ExplanationBrief {
+  topic: string;
+  audience: Audience;
+  /** Earlier storyboards (ids) whose objectives this video can take as known. */
+  buildsOn?: string[];
+  /** What the viewer can explain afterwards. Left out, the plan chooses one and says so. */
+  objective?: string;
+  /** Mistaken ideas the plan must correct; each needs a review finding before the plan is accepted. */
+  misconceptions?: string[];
+  facts?: BriefFact[];
+  /** Topics the plan must not cover. */
+  leaveOut?: string[];
+  hook?: { mode: HookMode; text?: string };
+  minutes: number;
+  language?: string;
+  /** A question the viewer should be able to answer afterwards. Never sent to the planner; shown at review. */
+  check?: { question: string; reasoning?: string };
+}
+
+/** What a plan was written with, to tell plans made with different guidance apart. */
+export interface GuidanceStamp {
+  /** The planning prompt's version (PLANNING_VERSION in generate.ts). */
+  prompt: number;
+  /** A short hash of the prompt, the active evidence cards and the planning skill. */
+  hash: string;
+  /** The active evidence cards, as id@version. */
+  cards: string[];
+  engine: string;
+  model: string;
+  effort?: string;
+  at: number;
+  /** What the CLI reported, in USD: an estimate at API prices, not money spent on a subscription. */
+  cost?: number;
+}
+
+export type FindingKind = 'factual' | 'misconception' | 'note';
+export const FINDING_KINDS: FindingKind[] = ['factual', 'misconception', 'note'];
+
+/** Something the creator noticed reviewing the plan. An open factual finding blocks acceptance. */
+export interface Finding {
+  id: string;
+  kind: FindingKind;
+  text: string;
+  /** A misconception finding: which of the brief's misconceptions (its index), and whether the plan addresses it. */
+  misconception?: number;
+  addressed?: boolean;
+  /** The scenes it is about (ids). */
+  scenes?: string[];
+  at: number;
+  /** Settled: by the revision that fixed it, or with why no change was needed. */
+  resolved?: { at: number; revision?: number; why?: string };
+}
+
+export interface BoardReview {
+  /** The newest entry of the plan's revision log (storyboards/revisions/<id>.json); 0 is the plan as written. */
+  revision: number;
+  findings: Finding[];
+  /** Accepted at this revision; an edit since makes it stale. */
+  accepted?: { at: number; revision: number };
+}
+
+/** One change to a board's plan, as its revision log keeps it. */
+export interface Revision {
+  n: number;
+  /** The revision it was made on; none for the first. */
+  parent: number | null;
+  at: number;
+  /** The plan as the model wrote it, an edit by hand, a scene a model rewrote from a note, or a newer cut imported. */
+  author: 'plan' | 'creator' | 'rewrite' | 'import';
+  /** Why: the creator's reason, or the note a rewrite was asked with. */
+  note?: string;
+  scenes: string[];
+  /** What changed, field by field. */
+  changes: SceneChange[];
+  /** The first entry only: the scenes as written. */
+  plan?: StoryScene[];
+}
+
+export interface SceneChange { scene: string; field: string; before: unknown; after: unknown }
+
+export interface RevisionLog { board: string; revisions: Revision[] }
+
+/** A scene's sketch: the plan it was compiled from, and the scene content it was drawn for (contentHash). */
+export interface MockPlanEntry {
+  plan: MockScene;
+  hash: string;
+  at: number;
+  /** Fixed by hand: drawn again by a model only once the scene itself changes. */
+  hand?: boolean;
+  /** Things that still overlap without being meant to, after the plan was sent back once (layoutProblems). */
+  issues?: string[];
+}
+
+export interface StoryMockPlan {
+  engine: string;
+  model: string;
+  effort?: string;
+  at: number;
+  scenes: Record<string, MockPlanEntry>;
 }
 
 /**
@@ -170,6 +355,8 @@ export interface Animatic {
    * video produced in its art direction.
    */
   kind?: 'mock' | 'look';
+  /** Sketched: every scene compiled from its mock plan (`mockPlan`), not written as code. */
+  compiled?: boolean;
   /** The art direction it was drawn in (lookStamp), to tell when that has changed since; empty for the mock. */
   look?: string;
   /** What the last run on it was asked to change. */
@@ -627,6 +814,45 @@ const isAnimatic = (a: Partial<Animatic>) => !!a && typeof a === 'object' && typ
   && typeof a.engine === 'string' && typeof a.model === 'string' && (a.kind === undefined || a.kind === 'mock' || a.kind === 'look')
   && !!a.scenes && typeof a.scenes === 'object' && !Array.isArray(a.scenes) && Object.values(a.scenes).every(v => typeof v === 'string');
 
+/** How long a brief's fields may be: generous for a form, small enough for a prompt. */
+export const MAX_BRIEF_CHARS = 4000;
+const MAX_BRIEF_ITEMS = 20;
+const items = (v: unknown, max = MAX_BRIEF_ITEMS) => v === undefined || (strings(v) && (v as string[]).length <= max && (v as string[]).every(x => x.length <= MAX_BRIEF_CHARS));
+const short = (v: unknown) => v === undefined || (typeof v === 'string' && v.length <= MAX_BRIEF_CHARS);
+
+/** What is wrong with a brief, in words; none when it can be planned from. */
+export function briefErrors(raw: unknown): string[] {
+  const b = raw as Partial<ExplanationBrief>, a = b?.audience;
+  if (!b || typeof b !== 'object' || Array.isArray(b)) return ['A brief is an object.'];
+  const errors: string[] = [];
+  if (!text(b.topic) || b.topic!.length > MAX_BRIEF_CHARS) errors.push('Say what the video explains.');
+  if (!a || !text(a.name) || !items(a.knows) || !items(a.newTo) || !short(a.notes) || !short(a.profile)) errors.push('Say who the video is for: a name, what they know and what is new to them.');
+  if (!(typeof b.minutes === 'number' && b.minutes > 0 && b.minutes <= 20)) errors.push('The length is a number of minutes.');
+  if (!short(b.objective) || !short(b.language)) errors.push('The objective and the language are short text.');
+  if (!items(b.misconceptions) || !items(b.leaveOut) || !items(b.buildsOn)) errors.push(`Misconceptions, what to leave out and earlier videos are lists of at most ${MAX_BRIEF_ITEMS}.`);
+  if (b.facts !== undefined && !(Array.isArray(b.facts) && b.facts.length <= MAX_BRIEF_ITEMS && b.facts.every(f => f && text(f.statement) && short(f.statement) && short(f.source) && (f.status === 'checked' || f.status === 'supplied')))) {
+    errors.push('Each fact is a statement, an optional source, and "checked" or "supplied".');
+  }
+  if (b.hook !== undefined && !(b.hook && ['auto', 'supplied', 'none'].includes(b.hook.mode) && short(b.hook.text) && (b.hook.mode !== 'supplied' || text(b.hook.text)))) errors.push('The hook is auto, none, or supplied with its text.');
+  if (b.check !== undefined && !(b.check && text(b.check.question) && short(b.check.question) && short(b.check.reasoning))) errors.push('The check question needs its question.');
+  return errors;
+}
+
+const isFinding = (f: Partial<Finding>) => !!f && typeof f.id === 'string' && NOTE_ID.test(f.id) && FINDING_KINDS.includes(f.kind as FindingKind)
+  && typeof f.text === 'string' && f.text.length <= MAX_NOTE_CHARS && typeof f.at === 'number'
+  && (f.misconception === undefined || Number.isInteger(f.misconception)) && (f.scenes === undefined || strings(f.scenes))
+  && (f.resolved === undefined || (!!f.resolved && typeof f.resolved.at === 'number'));
+const isReview = (r: Partial<BoardReview>) => !!r && Number.isInteger(r.revision) && r.revision! >= 0 && Array.isArray(r.findings) && r.findings.every(isFinding)
+  && new Set(r.findings.map(f => f.id)).size === r.findings.length
+  && (r.accepted === undefined || (!!r.accepted && typeof r.accepted.at === 'number' && Number.isInteger(r.accepted.revision)));
+const isLook2D = (l: Partial<Look2D>) => !!l && typeof l.id === 'string' && LOOK_ID.test(l.id) && text(l.name) && typeof l.notes === 'string' && strings(l.refs)
+  && (l.staging === undefined || l.staging === 'free' || l.staging === 'keep')
+  && typeof l.style === 'string' && typeof l.at === 'number' && typeof l.engine === 'string' && typeof l.model === 'string' && (l.spec === undefined || isSpec(l.spec))
+  && !!l.scenes && typeof l.scenes === 'object' && !Array.isArray(l.scenes) && Object.values(l.scenes).every(s => !!s && typeof s.code === 'string' && typeof s.hash === 'string' && typeof s.at === 'number');
+const isMockPlan = (m: Partial<StoryMockPlan>) => !!m && typeof m.at === 'number' && typeof m.engine === 'string' && typeof m.model === 'string'
+  && !!m.scenes && typeof m.scenes === 'object' && !Array.isArray(m.scenes)
+  && Object.values(m.scenes).every(e => !!e && typeof e.hash === 'string' && typeof e.at === 'number' && !!e.plan && typeof e.plan === 'object');
+
 /** Structural check of a storyboard file, with the problems in words. */
 export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: string[] } {
   const errors: string[] = [];
@@ -666,6 +892,15 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
   if (d.animatic !== undefined && (!isAnimatic(d.animatic) || (d.animatic.previous !== undefined && !isAnimatic(d.animatic.previous)))) {
     errors.push('animatic must be {style, scenes: {<scene id>: code}, at, engine, model, …}.');
   }
+  if (d.brief !== undefined) errors.push(...briefErrors(d.brief).map(e => `brief: ${e}`));
+  if (d.guidance !== undefined && !(d.guidance && typeof d.guidance.prompt === 'number' && typeof d.guidance.hash === 'string' && strings(d.guidance.cards)
+    && typeof d.guidance.engine === 'string' && typeof d.guidance.model === 'string' && typeof d.guidance.at === 'number')) errors.push('guidance must be {prompt, hash, cards, engine, model, at}.');
+  if (d.review !== undefined && !isReview(d.review)) errors.push('review must be {revision, findings: [{id, kind, text, at, …}], accepted?}, each finding id once.');
+  if (d.mockPlan !== undefined && !isMockPlan(d.mockPlan)) errors.push('mockPlan must be {engine, model, at, scenes: {<scene id>: {plan, hash, at}}}.');
+  if (d.looks2d !== undefined && !(Array.isArray(d.looks2d) && d.looks2d.every(isLook2D) && new Set(d.looks2d.map(l => l.id)).size === d.looks2d.length)) {
+    errors.push('looks2d must be 2D looks ({id, name, notes, refs, style, scenes: {<scene id>: {code, hash, at}}, at, engine, model}), each id once.');
+  }
+  if (d.look2d !== undefined && !d.looks2d?.some(l => l.id === d.look2d)) errors.push('look2d must be the id of one of looks2d.');
   if (errors.length) return { errors };
   const ids = new Set<string>();
   d.scenes!.forEach((s, i) => {
@@ -681,6 +916,7 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     if (!s.camera || ![s.camera.shot, s.camera.angle, s.camera.move, s.camera.transition].every(v => typeof v === 'string')) errors.push(`${at}.camera needs shot, angle, move and transition.`);
     if (!Array.isArray(s.narration) || !s.narration.every(n => typeof n === 'string' || (n && typeof n.pause === 'string' && typeof n.weight === 'number'))) errors.push(`${at}.narration must be sentences and {pause, weight} items.`);
     if (!strings(s.visuals) || !strings(s.motion) || !strings(s.onScreen)) errors.push(`${at} needs visuals, motion and onScreen lists.`);
+    if (s.keep !== undefined && !strings(s.keep)) errors.push(`${at}.keep must be a list of text.`);
     if (typeof s.composition !== 'string') errors.push(`${at}.composition must be text.`);
     if (!Array.isArray(s.focus) || s.focus.length !== 2 || !s.focus.every(v => typeof v === 'number')) errors.push(`${at}.focus must be [x, y] fractions.`);
     if (typeof s.thumb !== 'number') errors.push(`${at}.thumb must be a fraction of the scene.`);
@@ -749,8 +985,8 @@ function mergeNotes(sequence: BlenderSequence, patch: NonNullable<StoryboardPatc
 }
 
 /**
- * Bring production state across when a newer cut of a storyboard is imported: the look, and each shot whose
- * scene still exists (matched by id). Everything else comes from the new cut.
+ * Bring production state across when a newer cut of a storyboard is imported: the look, the brief and review of
+ * its plan, and each shot whose scene still exists (matched by id). Everything else comes from the new cut.
  */
 export function carryProduction(next: StoryboardDoc, previous: StoryboardDoc | null): StoryboardDoc {
   if (!previous) return next;
@@ -763,6 +999,13 @@ export function carryProduction(next: StoryboardDoc, previous: StoryboardDoc | n
     ...((next.lookTests ?? previous.lookTests) && { lookTests: next.lookTests ?? previous.lookTests }),
     ...((next.lookVariants ?? previous.lookVariants) && { lookVariants: next.lookVariants ?? previous.lookVariants }),
     ...((next.animatic ?? previous.animatic) && { animatic: next.animatic ?? previous.animatic }),
+    ...((next.brief ?? previous.brief) && { brief: next.brief ?? previous.brief }),
+    ...((next.guidance ?? previous.guidance) && { guidance: next.guidance ?? previous.guidance }),
+    ...((next.review ?? previous.review) && { review: next.review ?? previous.review }),
+    // Scenes whose content changed in the new cut no longer match their sketch's hash, and are sketched again.
+    ...((next.mockPlan ?? previous.mockPlan) && { mockPlan: next.mockPlan ?? previous.mockPlan }),
+    ...((next.looks2d ?? previous.looks2d) && { looks2d: next.looks2d ?? previous.looks2d }),
+    ...((next.look2d ?? previous.look2d) && { look2d: next.look2d ?? previous.look2d }),
     scenes: next.scenes.map(s => s.shot || !shots.get(s.id) ? s : { ...s, shot: shots.get(s.id) }),
   };
 }

@@ -1,0 +1,22 @@
+{
+  "id": "p08",
+  "version": 1,
+  "title": "On-screen words are labels, not the narration again",
+  "status": "active",
+  "claim": "Across studies, the effect of presenting the same words both spoken and written depended on the presentation and the learners; with pictures or animation present, adding the full written text showed no clear benefit.",
+  "evidence": "meta-analysis",
+  "source": {
+    "authors": "Adesope, O. O., & Nesbit, J. C.",
+    "year": 2012,
+    "title": "Verbal redundancy in multimedia learning environments: A meta-analysis",
+    "url": "https://rex.libraries.wsu.edu/esploro/outputs/journalArticle/Verbal-Redundancy-in-Multimedia-Learning-Environments/99900601157101842",
+    "locator": "Abstract; moderator analyses (presence of images, pacing)",
+    "access": "abstract"
+  },
+  "rule": "Use on-screen words as labels and key terms the viewer needs to read or remember (names, numbers, a formula), not the narration repeated. Choose length and letter case for reading: there is no fixed word count.",
+  "boundary": "Accessibility captions and subtitles are separate from on-screen text and are not affected by this rule.",
+  "example": "'address = base + i × size' on screen while the narration explains it in plain words.",
+  "counterexample": "The narration's whole sentence typed out word by word under the diagram.",
+  "reviewQuestion": "Is every on-screen word something the viewer needs to read, rather than a copy of what is being said?",
+  "review": { "claimChecked": null, "approved": null }
+}

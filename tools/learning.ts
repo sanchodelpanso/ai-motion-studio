@@ -1,0 +1,88 @@
+// The planner's guidance on disk (library/learning, see its README): the evidence cards, the planning procedure,
+// the audience profiles and the example briefs. Read fresh for every plan, so an edit there changes the next plan
+// and never one already made: each plan is stamped with a hash of exactly the instructions it was given.
+import { createHash } from 'node:crypto';
+import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { PLANNING_VERSION, planningSystem, slug, type PlanningGuidance } from '../src/storyboard/generate.ts';
+import { MAX_BRIEF_CHARS, briefErrors, type AudienceProfile, type ExplanationBrief } from '../src/storyboard/types.ts';
+import { ROOT } from './scene-store.ts';
+import { readStoryboard } from './storyboard-store.ts';
+
+export const LEARNING_DIR = path.join(ROOT, 'library', 'learning');
+const PRINCIPLES_DIR = path.join(LEARNING_DIR, 'principles');
+const SKILL_FILE = path.join(LEARNING_DIR, 'skills', 'explanation-planning', 'SKILL.md');
+const AUDIENCES_DIR = path.join(LEARNING_DIR, 'audiences');
+const BRIEFS_DIR = path.join(LEARNING_DIR, 'briefs');
+export const PROFILE_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
+
+const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
+
+interface Card { id: string; version: number; title: string; status: 'active' | 'deferred'; rule: string; boundary: string }
+
+/** What a plan is written with: the guidance, the instructions made from it, and what identifies them. */
+export interface LoadedGuidance {
+  guidance: PlanningGuidance;
+  system: string;
+  /** A short hash of the instructions, the cards and skill in them included. */
+  hash: string;
+  /** The active cards, as id@version. */
+  cards: string[];
+}
+
+export async function loadGuidance(): Promise<LoadedGuidance> {
+  const files = (await readdir(PRINCIPLES_DIR).catch(() => [] as string[])).filter(f => f.endsWith('.json')).sort();
+  const cards: Card[] = [];
+  for (const f of files) {
+    const c = JSON.parse(await readFile(path.join(PRINCIPLES_DIR, f), 'utf8')) as Partial<Card>;
+    if (typeof c.id !== 'string' || !Number.isInteger(c.version) || typeof c.title !== 'string' || typeof c.rule !== 'string' || typeof c.boundary !== 'string') {
+      throw new Error(`library/learning/principles/${f} is not an evidence card: it needs id, version, title, rule and boundary.`);
+    }
+    if (c.status === 'active') cards.push(c as Card);
+  }
+  const skill = (await readFile(SKILL_FILE, 'utf8').catch(() => '')).replace(/^---[\s\S]*?---\s*/, '');
+  const guidance: PlanningGuidance = { cards: cards.map(({ id, version, title, rule, boundary }) => ({ id, version, title, rule, boundary })), skill };
+  const system = planningSystem(guidance);
+  return { guidance, system, hash: createHash('sha256').update(`${PLANNING_VERSION}\n${system}`).digest('hex').slice(0, 12), cards: cards.map(c => `${c.id}@${c.version}`) };
+}
+
+/** The earlier videos a brief builds on, as the planner is told of them: what each was and what it explained. */
+export async function earlierVideos(ids: string[] = []): Promise<{ title: string; objective: string }[]> {
+  const boards = await Promise.all(ids.map(id => readStoryboard(id).catch(() => null)));
+  return boards.flatMap(b => b ? [{ title: b.title, objective: b.brief?.objective ?? b.lede ?? '' }] : []);
+}
+
+const isProfile = (p: Partial<AudienceProfile>): p is AudienceProfile => !!p && typeof p.id === 'string' && PROFILE_ID.test(p.id)
+  && typeof p.name === 'string' && !!p.name.trim() && Array.isArray(p.knows) && p.knows.every(k => typeof k === 'string')
+  && Array.isArray(p.newTo) && p.newTo.every(k => typeof k === 'string') && (p.notes === undefined || typeof p.notes === 'string');
+
+/** Every audience profile, the default (tech-viewers) first. */
+export async function listProfiles(): Promise<AudienceProfile[]> {
+  const files = (await readdir(AUDIENCES_DIR).catch(() => [] as string[])).filter(f => f.endsWith('.json'));
+  const read = await Promise.all(files.map(f => readFile(path.join(AUDIENCES_DIR, f), 'utf8').then(t => JSON.parse(t) as Partial<AudienceProfile>).catch(() => null)));
+  return read.filter((p): p is AudienceProfile => !!p && isProfile(p)).sort((a, b) => Number(b.id === 'tech-viewers') - Number(a.id === 'tech-viewers') || a.name.localeCompare(b.name));
+}
+
+/** Save an audience as a profile, by its name: saving one with the same name again updates it. */
+export async function saveProfile(raw: Partial<Omit<AudienceProfile, 'id'>>): Promise<AudienceProfile> {
+  const clean = (v: unknown) => Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && !!x.trim()).map(x => x.trim().slice(0, MAX_BRIEF_CHARS)).slice(0, 20) : [];
+  const name = typeof raw.name === 'string' ? raw.name.trim().slice(0, 120) : '';
+  const id = slug(name, 48);
+  if (!name || !PROFILE_ID.test(id)) throw fail(400, 'A profile needs a name with letters or digits in it.');
+  const profile: AudienceProfile = { id, name, knows: clean(raw.knows), newTo: clean(raw.newTo), ...(typeof raw.notes === 'string' && raw.notes.trim() && { notes: raw.notes.trim().slice(0, MAX_BRIEF_CHARS) }) };
+  const file = path.join(AUDIENCES_DIR, `${id}.json`), tmp = `${file}.${process.pid}.tmp`;
+  await mkdir(AUDIENCES_DIR, { recursive: true });
+  await writeFile(tmp, `${JSON.stringify(profile, null, 2)}\n`);
+  await rename(tmp, file);
+  return profile;
+}
+
+/** The example briefs the New storyboard form can start from, each by its file name. */
+export async function listBriefs(): Promise<{ id: string; brief: ExplanationBrief }[]> {
+  const files = (await readdir(BRIEFS_DIR).catch(() => [] as string[])).filter(f => f.endsWith('.json')).sort();
+  const read = await Promise.all(files.map(async f => {
+    const brief = await readFile(path.join(BRIEFS_DIR, f), 'utf8').then(t => JSON.parse(t) as ExplanationBrief).catch(() => null);
+    return brief && !briefErrors(brief).length ? { id: f.replace(/\.json$/, ''), brief } : null;
+  }));
+  return read.filter((b): b is { id: string; brief: ExplanationBrief } => !!b);
+}

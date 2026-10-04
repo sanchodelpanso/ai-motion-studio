@@ -1,0 +1,457 @@
+{
+  "board": "how-a-load-balancer-picks-a-server",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1791072071008,
+      "author": "plan",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "which-one",
+          "title": "Many servers, one choice",
+          "short": "Question",
+          "start": 0,
+          "end": 13,
+          "category": "hook",
+          "chapter": "question",
+          "camera": {
+            "shot": "Wide",
+            "angle": "Straight on",
+            "move": "Slow push in on the balancer at the end",
+            "transition": "Fade in"
+          },
+          "narration": [
+            "One server can't handle every request, so sites run several behind a load balancer, which sends each request to one of them.",
+            "But which one?",
+            {
+              "pause": "the balancer holds a request, three possible paths lit",
+              "weight": 3
+            }
+          ],
+          "visuals": [
+            "0.0s A stream of requests piles up in front of a single server",
+            "3.0s Two more servers appear; the three are labelled A, B, C",
+            "4.5s A load balancer appears in front of them; the stream now enters it",
+            "6.5s The balancer sends one request along a path to one server",
+            "9.0s A new request waits in the balancer; paths to A, B and C are all lit with a question mark",
+            "10.5s Hold on the open question"
+          ],
+          "motion": [
+            "Requests slide from the left into the server, then into the balancer; the one routed request slides along its path."
+          ],
+          "onScreen": [
+            "Load balancer",
+            "A",
+            "B",
+            "C",
+            "?"
+          ],
+          "composition": "Request stream enters from the left edge; balancer at left centre; servers A, B, C stacked at right.",
+          "keep": [
+            "First one server overwhelmed, then three servers behind one balancer",
+            "Every request passes through the balancer before reaching a server",
+            "The servers are labelled A, B, C, top to bottom",
+            "The final frame poses the choice: one request, three possible servers"
+          ],
+          "focus": [
+            0.35,
+            0.5
+          ],
+          "thumb": 0.5769230769230769,
+          "beats": [
+            [
+              0,
+              "One server overwhelmed by requests"
+            ],
+            [
+              3,
+              "Servers B and C appear"
+            ],
+            [
+              4.5,
+              "Load balancer appears in front"
+            ],
+            [
+              6.5,
+              "It sends one request to one server"
+            ],
+            [
+              9,
+              "Next request waits: which server?"
+            ],
+            [
+              10.5,
+              "Hold on the question"
+            ]
+          ],
+          "type": [
+            [
+              4.5,
+              "Load balancer"
+            ],
+            [
+              9,
+              "?"
+            ]
+          ]
+        },
+        {
+          "id": "round-robin",
+          "title": "Taking turns",
+          "short": "Round robin",
+          "start": 13,
+          "end": 25.5,
+          "category": "mechanism",
+          "chapter": "turns",
+          "camera": {
+            "shot": "Wide",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "The simplest rule is round robin: take turns.",
+            "Request one goes to A, two to B, three to C, then back to A.",
+            {
+              "pause": "hold on the rotation A, B, C, A",
+              "weight": 3
+            }
+          ],
+          "visuals": [
+            "0.0s Balancer and servers A, B, C, all idle",
+            "1.5s Label 'Round robin' appears above the balancer",
+            "3.5s Request 1 travels to A",
+            "5.0s Request 2 travels to B",
+            "6.0s Request 3 travels to C",
+            "7.5s Request 4 travels back to A; A is highlighted",
+            "9.0s Hold on the rotation"
+          ],
+          "motion": [
+            "Each numbered request slides along its path to its server; nothing else moves."
+          ],
+          "onScreen": [
+            "Round robin",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "composition": "Balancer at left centre, A, B, C stacked at right; the label sits above the balancer.",
+          "keep": [
+            "Requests are numbered 1 to 4 and land in order A, B, C, then A",
+            "The balancer and all three servers stay in view",
+            "'Round robin' is readable"
+          ],
+          "focus": [
+            0.65,
+            0.5
+          ],
+          "thumb": 0.48,
+          "beats": [
+            [
+              0,
+              "Idle balancer and three servers"
+            ],
+            [
+              1.5,
+              "Round robin label"
+            ],
+            [
+              3.5,
+              "Request 1 to A"
+            ],
+            [
+              5,
+              "Request 2 to B"
+            ],
+            [
+              6,
+              "Request 3 to C"
+            ],
+            [
+              7.5,
+              "Request 4 back to A, highlighted"
+            ],
+            [
+              9,
+              "Hold on the rotation"
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "Round robin"
+            ]
+          ]
+        },
+        {
+          "id": "slow-server",
+          "title": "When one server is slow",
+          "short": "Slow B",
+          "start": 25.5,
+          "end": 39,
+          "category": "problem",
+          "chapter": "turns",
+          "camera": {
+            "shot": "Medium wide",
+            "angle": "Straight on",
+            "move": "Slight push toward B",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Now say B is slow.",
+            "Round robin never checks, so B still gets every third request.",
+            "Its line grows while A and C keep up easily.",
+            {
+              "pause": "hold on B's line of three against A's one and C's none",
+              "weight": 3
+            }
+          ],
+          "visuals": [
+            "0.0s B turns amber and is labelled slow",
+            "2.0s Requests keep rotating A, B, C, A, B, C; every third one lands on B",
+            "5.5s Requests at A and C finish and leave; requests at B stack into a line",
+            "8.0s B's line reaches three waiting or in progress; A has one, C has none",
+            "9.5s Hold on the uneven picture"
+          ],
+          "motion": [
+            "Requests slide to servers in strict rotation; at A and C they finish and fade out, at B they stack up in amber."
+          ],
+          "onScreen": [
+            "Slow",
+            "A: 1",
+            "B: 3",
+            "C: 0"
+          ],
+          "composition": "Same layout as before; B's line extends toward the balancer so its length is easy to compare with A and C.",
+          "keep": [
+            "B is marked slow and shown in amber",
+            "The rotation is unchanged: B still receives every third request",
+            "At the end, B holds 3 requests, A holds 1, C holds 0"
+          ],
+          "focus": [
+            0.65,
+            0.5
+          ],
+          "thumb": 0.48148148148148145,
+          "beats": [
+            [
+              0,
+              "B turns amber: slow"
+            ],
+            [
+              2,
+              "Rotation continues, every third request to B"
+            ],
+            [
+              5.5,
+              "A and C clear their work, B's line grows"
+            ],
+            [
+              8,
+              "Counts: A 1, B 3, C 0"
+            ],
+            [
+              9.5,
+              "Hold on B's backlog"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Slow"
+            ],
+            [
+              8,
+              "A: 1   B: 3   C: 0"
+            ]
+          ]
+        },
+        {
+          "id": "least-connections",
+          "title": "Fewest requests in progress",
+          "short": "Least conn.",
+          "start": 39,
+          "end": 57.5,
+          "category": "fix",
+          "chapter": "least",
+          "hero": true,
+          "camera": {
+            "shot": "Medium wide",
+            "angle": "Straight on",
+            "move": "Static",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Least connections instead counts each server's requests in progress: A has one, B three, C none.",
+            "The new request goes to C.",
+            "Then A finishes, and the next one goes to A.",
+            "B gets nothing until it catches up.",
+            {
+              "pause": "hold on B's untouched backlog while A and C share the new work",
+              "weight": 2
+            }
+          ],
+          "visuals": [
+            "0.0s Label 'Least connections' replaces 'Round robin'; counters show A 1, B 3, C 0",
+            "5.5s C's counter, the lowest, turns blue",
+            "7.0s A new request travels to C; C's counter becomes 1",
+            "9.0s A's request finishes; A's counter drops to 0 and turns blue",
+            "10.5s The next request travels to A; A's counter becomes 1",
+            "12.5s B is highlighted: no new path to it, still 3",
+            "14.0s Hold"
+          ],
+          "motion": [
+            "Only the counters and the two new requests change: each counter ticks as a request arrives or finishes, and each request slides to the blue server."
+          ],
+          "onScreen": [
+            "Least connections",
+            "A: 1",
+            "B: 3",
+            "C: 0",
+            "Fewest in progress"
+          ],
+          "composition": "Counters sit beside each server at right; the balancer at left; the label above the balancer.",
+          "keep": [
+            "Counts start at A 1, B 3, C 0, matching the end of the previous scene",
+            "The first new request goes to C (0 in progress), then C shows 1",
+            "A drops to 0, the next request goes to A, then A shows 1",
+            "B stays at 3 and receives no new request",
+            "'Least connections' and the counters are readable"
+          ],
+          "focus": [
+            0.7,
+            0.5
+          ],
+          "thumb": 0.5405405405405406,
+          "beats": [
+            [
+              0,
+              "Least connections, counters A 1, B 3, C 0"
+            ],
+            [
+              5.5,
+              "C has the fewest: blue"
+            ],
+            [
+              7,
+              "Request to C, C becomes 1"
+            ],
+            [
+              9,
+              "A finishes, drops to 0: blue"
+            ],
+            [
+              10.5,
+              "Request to A, A becomes 1"
+            ],
+            [
+              12.5,
+              "B still at 3, no new work"
+            ],
+            [
+              14,
+              "Hold"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Least connections"
+            ],
+            [
+              5.5,
+              "Fewest in progress"
+            ]
+          ]
+        },
+        {
+          "id": "not-faster",
+          "title": "It chooses, it doesn't speed up",
+          "short": "Not faster",
+          "start": 57.5,
+          "end": 70.5,
+          "category": "correction",
+          "chapter": "least",
+          "camera": {
+            "shot": "Wide",
+            "angle": "Straight on",
+            "move": "Slow pull back to the full layout",
+            "transition": "Cut"
+          },
+          "narration": [
+            "Does balancing make servers faster?",
+            "No: B is as slow as ever.",
+            "The balancer only chooses where requests go, and keeps work off the slow server.",
+            {
+              "pause": "hold on new requests flowing to A and C",
+              "weight": 2
+            }
+          ],
+          "visuals": [
+            "0.0s B in amber with a label 'Faster?' beside it",
+            "2.0s The label is struck out; B's 'Slow' label stays, its count still 3",
+            "4.5s The balancer is highlighted",
+            "6.5s New requests flow to A and C, each going to whichever has fewer in progress; none go to B",
+            "9.0s Hold on the full layout"
+          ],
+          "motion": [
+            "Only the new requests move, sliding to A and C; B's line stays as it is."
+          ],
+          "onScreen": [
+            "Faster?",
+            "Slow",
+            "Chooses where requests go"
+          ],
+          "composition": "Full layout again: balancer at left centre, A, B, C at right; the question label beside B.",
+          "keep": [
+            "The mistaken idea is shown first ('Faster?') and then rejected",
+            "B is still marked slow and in amber, with 3 requests in progress",
+            "New requests go only to A and C, never to B",
+            "The balancer and all three servers stay in view"
+          ],
+          "focus": [
+            0.65,
+            0.5
+          ],
+          "thumb": 0.4230769230769231,
+          "beats": [
+            [
+              0,
+              "'Faster?' beside B"
+            ],
+            [
+              2,
+              "Struck out: B still slow, still 3"
+            ],
+            [
+              4.5,
+              "Balancer highlighted"
+            ],
+            [
+              6.5,
+              "New requests go to A and C only"
+            ],
+            [
+              9,
+              "Hold on the full layout"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Faster?"
+            ],
+            [
+              4.5,
+              "Chooses where requests go"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

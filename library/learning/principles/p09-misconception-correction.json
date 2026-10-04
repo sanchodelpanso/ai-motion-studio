@@ -1,0 +1,22 @@
+{
+  "id": "p09",
+  "version": 1,
+  "title": "Correct a misconception by contrast",
+  "status": "active",
+  "claim": "Refutation texts — which state a common misconception, refute it and explain the accurate account — produced better learning than traditional expository texts across between-subjects experiments.",
+  "evidence": "meta-analysis",
+  "source": {
+    "authors": "Schroeder, N. L., & Kucera, A. C.",
+    "year": 2022,
+    "title": "Refutation text facilitates learning: A meta-analysis of between-subjects experiments",
+    "url": "https://link.springer.com/article/10.1007/s10648-021-09656-z",
+    "locator": "Abstract (repository copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC8784251/)",
+    "access": "abstract"
+  },
+  "rule": "For each misconception in the brief: show the mistaken prediction, contrast it with what actually happens, then state the mechanism. Keep the correction close to the idea it concerns.",
+  "boundary": "Our adaptation: the evidence comes from text, not narrated animation. Do not invent misconceptions the brief does not name just to correct them.",
+  "example": "'You might expect the computer to count its way to item 900' — the counting starts, stops — 'it does not: it computes the address in one step.'",
+  "counterexample": "Stating the right answer only, so a viewer holding the misconception never sees it addressed.",
+  "reviewQuestion": "Is each misconception in the brief named, contrasted with what happens, and replaced with the mechanism?",
+  "review": { "claimChecked": null, "approved": null }
+}

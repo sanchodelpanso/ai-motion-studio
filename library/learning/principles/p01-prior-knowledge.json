@@ -1,0 +1,22 @@
+{
+  "id": "p01",
+  "version": 1,
+  "title": "Build on what the audience already knows",
+  "status": "active",
+  "claim": "What learners already know shapes what they notice and how they interpret new information; instruction that connects to and builds on that knowledge supports learning.",
+  "evidence": "research synthesis",
+  "source": {
+    "authors": "National Academies of Sciences, Engineering, and Medicine",
+    "year": 2018,
+    "title": "How People Learn II: Learners, Contexts, and Cultures — Chapter 5, Knowledge and Reasoning",
+    "url": "https://www.nationalacademies.org/read/24783/chapter/7",
+    "locator": "Chapter 5, Conclusions 5-1 and 5-4",
+    "access": "full-text"
+  },
+  "rule": "Pitch the explanation to the stated audience: do not explain what they know, introduce every concept that is new to them before relying on it, and connect new ideas to what they already know.",
+  "boundary": "A label such as 'beginner' does not establish what someone knows; use the brief's stated knowledge, and when it is silent, introduce rather than assume.",
+  "example": "For viewers who write code daily, 'an index is an offset from the start' needs one line; 'memory addresses' gets a scene of its own if the brief says addressing is new to them.",
+  "counterexample": "Opening with 'what is a list' for professionals, or using 'pointer arithmetic' unexplained for viewers the brief says have never seen memory addresses.",
+  "reviewQuestion": "Is every concept the plan relies on either known to this audience or introduced before it is used?",
+  "review": { "claimChecked": null, "approved": null }
+}

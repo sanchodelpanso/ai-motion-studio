@@ -9,6 +9,7 @@ import { TAKES_DIR, sequenceDir, shotDir } from './blender-shot-store.ts';
 import { LOOKS_DIR, LOOK_RENDERS_DIR } from './look-test.ts';
 import { RENDERS_DIR, ROOT, scenePath } from './scene-store.ts';
 import { readStoryboard, storyboardPath } from './storyboard-store.ts';
+import { revisionsPath } from './plan-review.ts';
 import { boardVoiceDir } from './voice.ts';
 
 /** Delete storyboard `name` and what was made for it; returns the files and folders removed, relative to the project. */
@@ -20,7 +21,7 @@ export async function removeStoryboard(name: string): Promise<string[]> {
   // Only shots named after this storyboard: a shot pointed at another scene file leaves that file alone.
   const shots = doc ? doc.scenes.map((_, i) => shotName(doc, i)).filter(n => n.startsWith(`${name}-`)) : [];
   const targets = [
-    sequenceDir(name), path.join(LOOKS_DIR, name), path.join(LOOK_RENDERS_DIR, name), boardVoiceDir(name),
+    sequenceDir(name), path.join(LOOKS_DIR, name), path.join(LOOK_RENDERS_DIR, name), boardVoiceDir(name), revisionsPath(name),
     ...shots.flatMap(shot => {
       try { return [scenePath(shot), shotDir(shot), path.join(TAKES_DIR, shot), path.join(RENDERS_DIR, shot)]; } catch { return []; }
     }),
