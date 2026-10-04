@@ -295,7 +295,7 @@ export function extractCode(text: string): string {
   return text.trim();
 }
 
-export const ANIMATIC_SYSTEM = `You are a motion designer who animates in code. You turn a storyboard into 2D motion graphics drawn with the HTML Canvas 2D API, with the craft of a good After Effects explainer: kinetic type, shape layers that pop in with overshoot, staggered entrances, squash on landing, punch-ins and whips, arrows that draw on, numbers that tick. Every scene reads clearly without its narration and hits its beats on time.
+export const ANIMATIC_SYSTEM = `You produce an accepted visual explanation in its chosen art direction, using the HTML Canvas 2D API. The storyboard decides what the viewer learns, what is shown, its exact words, and when each event happens. The art direction decides how it is depicted. Preserve the narration, counts, order, values, attention targets, holds and every scene's "Must keep" constraints. Do not add a hook, payoff, label, sound hit or decorative event.
 
 The look is the style's. While the video is blocked out, that is a plain schematic mock: neutral greys, the colour language as the only colour, labelled shapes. Once it is produced in an art direction (a print, a paper cut-out, an ink drawing, a toon or anything else), every frame is drawn in that look: its palette and nothing else, its line, its texture, its type.
 
@@ -349,29 +349,26 @@ Each video has style code, written once, that every scene shares: the palette P 
 - function overlay(c, s): drawn over every finished frame, after the scene and its transition: grain, a halftone screen, paper tooth, a colour wash, a vignette. Leave it out when the look has no finish over everything.
 
 HOW A SCENE MOVES
-- Time every beat to the storyboard: a beat at 3.0 s starts at s = 3. Type cues appear at their times.
-- Things enter with pop or slide in with eout, leave with ein or fade, stagger groups by 0.05–0.12 s, land with a squash. Hold still for a beat after each change so it can be read.
-- Between beats things settle, and the eye always has one clear place to land. A long stretch can keep a slow drift or pulse, but a hold the storyboard asks for stays still.
-- Objects are big and bold (60–400 px), not tiny diagrams. On-screen type is short and large (48–120 px), in the words and the letter case the storyboard gives it.
-- Use camera() to push in on what matters and pull out to reveal.
+- Time every beat to the storyboard: a beat at 3.0 s starts at s = 3. Type cues appear at their times, in their exact words and letter case. Do not impose a word count or uppercase style.
+- Animate only a planned change. Use transitions that make that change legible in the chosen look; pop, overshoot, squash and camera moves are optional tools, never defaults or extra beats.
+- Keep the eye on the relevant thing. After an event settles, leave the scene still until the next planned event. Preserve every requested hold and enough visible context to follow the explanation.
+- A hold includes the whole frame: no drifting background, pulsing marker, animated texture, blinking caret or camera motion. Shared background and overlay functions use a static finish (e.g. grain with a fixed time), so they cannot animate over a scene's hold.
+- Make labels readable and keep them apart. Use the storyboard's text without shortening, rewriting or changing its case. Captions are handled separately.
 - The last beat holds to the end of the scene; it never goes blank before d.
 
-AN EXAMPLE of a scene, for its density and timing ("Halve it, then halve it again", d = 18; beats: 0 a row of 16 tiles, 3 the right half slides away, 7 the cursor jumps to the middle of what is left, 11 a counter ticks to four looks, 15 type TEN LOOKS):
+AN EXAMPLE of implementing events and a hold (d = 12; at 0 show a client and a server; at 3 a request travels to the server, settling at 4; hold until 12). The example demonstrates the API, not a required composition or storytelling pattern:
 \`\`\`js
 function draw(c, s, d) {
-  c.save();
-  camera(c, s, [[0, 800, 450, 1], [6, 800, 450, 1], [9, 620, 470, 1.18]]);
-  for (let i = 0; i < 16; i++) {
-    const t0 = 0.2 + i * 0.05, gone = i >= 8 ? eio(seg(s, 3, 3.7)) : 0;
-    const y = lerp(-120, 500, eout(seg(s, t0, t0 + 0.4))) + Math.sin(s * 2 + i) * 3;
-    box(c, 230 + i * 76 + gone * 500, y, 62, 92, { label: i + 1, fill: i === 3 && s > 7.5 ? P.accent : P.ink, sq: land(s, t0 + 0.4), a: 1 - gone });
+  box(c, 400, 450, 240, 120, { label: 'Client', fill: P.ink });
+  box(c, 1200, 450, 240, 120, { label: 'Server', fill: P.ink });
+  if (s >= 3) {
+    const progress = eio(seg(s, 3, 4));
+    arrow(c, 550, 450, 1050, 450, progress, { col: P.accent });
+    c.fillStyle = P.ink;
+    c.font = FM(36);
+    c.textAlign = 'center';
+    c.fillText('Request', 800, 370);
   }
-  const q = s < 7 ? [800, 380] : qpt(800, 380, 458, 380, 90, eout(seg(s, 7, 7.5)));
-  dot(c, q[0], q[1], 14 * pop(s, 0.6), { fill: P.accent });
-  burst(c, 458, 380, s, 7.5, { col: P.accent });
-  c.restore();
-  pill(c, 'LOOKS: ' + count(s, 11, 13, 1, 4), 1420, 90, pop(s, 11));
-  kin(c, 'TEN LOOKS', 800, 190, s, 15, { size: 96, hl: [1] });
 }
 \`\`\``;
 
@@ -471,8 +468,8 @@ Decide here, once, how this look depicts each: plain shapes, or a picture that f
 Reply with one \`\`\`js block, nothing else, that defines:
 - const P = { … }: the palette as hex strings. bg the backdrop; bg2 a raised surface; ink the main colour of shapes and type; ind the colour of type on an ink or coloured fill; muted and dim for secondary and inactive things; shadow for drop shadows (darker than bg); deep for plates and the frame behind transitions; accent the brightest highlight${restyle ? '' : ' (white or the lightest grey, unless the colour language names a highlight)'}; warn a wrong answer or a cost. Then one key per colour of the colour language, named by what it means (e.g. P.found, P.cost), with ${own ? 'the colour the look gives that meaning' : 'its colour'}.
 - const LOOK = { … }: the kit's shadow, corner radius, line and faces in this look.
-- function background(c, s): paints the whole W × H frame: the world every scene sits in, ${restyle ? 'with a little life that is a function of s (a slow drift, grain, a vignette)' : 'plain: a flat ground, at most faint dots or a grid'}.
-${restyle ? '- function overlay(c, s), if the look has a finish over everything (grain, a screen, paper tooth).\n' : ''}- 4 to 10 helpers for the things that recur in the scenes above (the objects, characters and diagrams they name), each drawn in this look${restyle ? '' : ' (schematic, labelled)'}, positioned by its centre and scaled, with a one-line comment giving its arguments, e.g. function boat(c, x, y, sc = 1, o = {}). Scenes will call them.
+- function background(c, s): paints the whole W × H frame: the world every scene sits in, ${restyle ? 'in the look, with static texture, grain or a vignette; no drift or animation' : 'plain: a flat ground, at most faint static dots or a grid'}.
+${restyle ? '- function overlay(c, s), if the look has a finish over everything (static grain, a screen, paper tooth). It must stay still during holds; use a fixed time for grain and no animation.\n' : ''}- 4 to 10 helpers for the things that recur in the scenes above (the objects, characters and diagrams they name), each drawn in this look${restyle ? '' : ' (schematic, labelled)'}, positioned by its centre and scaled, with a one-line comment giving its arguments, e.g. function boat(c, x, y, sc = 1, o = {}). Scenes will call them.
 Do not redefine the kit's names. No draw function here.`,
   ].filter(Boolean).join('\n\n');
 }
@@ -525,7 +522,7 @@ Camera: ${[s.camera.shot, s.camera.angle, s.camera.move].filter(Boolean).join(' 
 ${beats.length ? `Beats (seconds into the scene):\n${cueLines(beats)}` : `Visuals:\n${s.visuals.map(v => `- ${v}`).join('\n')}`}
 ${s.motion.length ? `Motion:\n${s.motion.map(m => `- ${m}`).join('\n')}` : ''}
 ${s.type?.length ? `Type on screen:\n${cueLines(s.type)}` : s.onScreen.length ? `Type on screen: ${s.onScreen.join(' · ')}` : ''}
-${s.sfx?.length ? `Sound cues (something visible happens on each):\n${cueLines(s.sfx)}` : ''}
+${s.sfx?.length ? `Sound cues (only those planned; do not invent a visual event for a sound):\n${cueLines(s.sfx)}` : ''}
 Composition: ${s.composition || 'free'}
 ${s.keep?.length ? `Must keep true, in any look:\n${s.keep.map(k => `- ${k}`).join('\n')}` : ''}
 The eye lands at ${Math.round(s.focus[0] * 1600)}, ${Math.round(s.focus[1] * 900)}.
@@ -587,7 +584,13 @@ export function connectPrompt({ doc, index, style, code, before }: ConnectPrompt
     `## What to change
 - Anything both scenes show (the same object, label or row of cells) starts this scene where the scene before left it: the same place, size, colour and state. Where it moves on, it moves from there.
 - What the scene before shows and this one does not leaves at the cut or within the opening; what is new enters as this scene's beats say.
-- Keep the transition into this scene (${transitionOf(s)}, drawn for you) and every beat at its time. Change the opening, about its first second, and nothing after it unless it contradicts the scene before.`,
+- Keep the transition into this scene (${transitionOf(s)}, drawn for you) and every beat at its time. Change only the opening, without delaying a cue or animating over a hold. The accepted plan below wins if either drawing contradicts it; do not carry a mistake forward for continuity.`,
+    `## Accepted scene constraints
+Narration: ${s.narration.map(n => typeof n === 'string' ? n : `[${n.pause}]`).join(' ')}
+Beats: ${JSON.stringify(beatsOf(s))}
+Exact text cues: ${JSON.stringify(s.type ?? [])}
+Must keep: ${JSON.stringify(s.keep ?? [])}
+Preserve counts, order, values and letter case. Keep the last beat visible through ${durationOf(s)} seconds. No new event, decorative motion or sound hit.`,
     `## The scene before, as drawn\n\`\`\`js\n${before}\n\`\`\``,
     `## This scene, as drawn\n\`\`\`js\n${code}\n\`\`\``,
     doc.production?.continuity?.length ? `## Continuity rules\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',

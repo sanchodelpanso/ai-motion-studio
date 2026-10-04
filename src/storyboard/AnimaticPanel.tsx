@@ -94,7 +94,8 @@ export default function AnimaticPanel({ doc, index, run, onRefresh, onSeek }: Pr
     setPlanError('');
     let parsed: unknown;
     try { parsed = JSON.parse(text); } catch (e) { setPlanError(`Not JSON: ${(e as Error).message}`); return; }
-    try { await mockApi.savePlan(doc.id, scene.id, parsed); onRefresh(); } catch (e) { setPlanError((e as Error).message); }
+    if (!plan) return;
+    try { await mockApi.savePlan(doc.id, scene.id, parsed, { revision: doc.review?.revision ?? 0, at: plan.at, hash: plan.hash }); onRefresh(); } catch (e) { setPlanError((e as Error).message); }
   };
 
   const progress = job && `Sketching · ${job.done.length} of ${job.scenes.length} done${job.drawing.length ? ` · now ${job.drawing.map(name).join(', ')}` : ''}${job.failed.length ? ` · ${job.failed.length} failed` : ''}${job.repairs ? ` · ${job.repairs} sent back` : ''}`;

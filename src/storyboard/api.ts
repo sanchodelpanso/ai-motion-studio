@@ -2,6 +2,7 @@
 // server, so it keeps going if the page is closed; the page follows it by polling for new events.
 import type { AgentEvent, AgentProgress } from '../agents/agent-events.ts';
 import type { SceneEdit } from './edit.ts';
+import type { RewriteOrigin } from './types.ts';
 import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, RestyleLayer, RevisionLog, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
 
 export type ShotEngine = 'ollama' | 'claude' | 'codex';
@@ -406,14 +407,14 @@ export interface FindingRequest {
 }
 
 /** A scene rewritten from a note: the edit that would make it, not saved yet. */
-export interface SceneRewrite { scene: string; edit: Required<SceneEdit>; cost?: number }
+export interface SceneRewrite extends RewriteOrigin { edit: Required<SceneEdit>; cost?: number }
 
 const board = (name: string, what: string) => `/api/storyboards/${encodeURIComponent(name)}/${what}`;
 
 /** Reviewing a planned storyboard: its edits, rewrites, findings, acceptance and revision log. */
 export const planApi = {
   /** Change one scene, made on revision `revision`; refused (409) when the plan has moved on since. */
-  edit: (name: string, request: { revision: number; scene: string; edit: SceneEdit; author?: 'creator' | 'rewrite'; note?: string }) =>
+  edit: (name: string, request: { revision: number; scene: string; edit: SceneEdit; author?: 'creator' | 'rewrite'; note?: string; rewrite?: RewriteOrigin }) =>
     fetch(board(name, 'edit'), send('POST', request)).then(r => json<{ doc: StoryboardDoc; warnings: string[] }>(r)),
   /** A scene rewritten from a note by the engine that planned it; nothing is saved until it is kept as an edit. */
   rewrite: (name: string, scene: string, note: string) => fetch(board(name, 'rewrite'), send('POST', { scene, note })).then(r => json<SceneRewrite>(r)),
@@ -440,7 +441,7 @@ export const mockApi = {
   status: (name: string) => fetch(board(name, 'sketch/status')).then(r => json<MockStatus>(r)),
   cancel: (name: string) => fetch(board(name, 'sketch/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   /** Save a scene's mock plan fixed by hand: checked and compiled, or refused with what is wrong. */
-  savePlan: (name: string, scene: string, plan: unknown) => fetch(board(name, 'sketch/plan'), send('POST', { scene, plan })).then(r => json<StoryboardDoc>(r)),
+  savePlan: (name: string, scene: string, plan: unknown, expected: { revision: number; at: number; hash: string }) => fetch(board(name, 'sketch/plan'), send('POST', { scene, plan, ...expected })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** Drawing a storyboard's 2D animatic in the dev server: the style and every scene, or some scenes again. */

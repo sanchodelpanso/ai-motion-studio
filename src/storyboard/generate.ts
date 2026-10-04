@@ -22,7 +22,7 @@ export interface BoardRequest {
 export const WORDS_PER_SECOND = 2.4;
 export const BOARD_MINUTES = [1, 2, 3, 5, 8] as const;
 /** Raised whenever the planning instructions change, so a board says which ones planned it. */
-export const PLANNING_VERSION = 3;
+export const PLANNING_VERSION = 4;
 
 /**
  * The planner's instructions before the guidance is added (planningSystem). Domain-neutral: the plan is drawn
@@ -103,7 +103,7 @@ export interface PlanningGuidance {
 export function planningSystem(g: PlanningGuidance): string {
   return [
     STORYBOARD_SYSTEM,
-    g.cards.length ? `EVIDENCE-BASED RULES (follow each within its boundary)\n${g.cards.map(c => `- ${c.title}. ${c.rule} Boundary: ${c.boundary}`).join('\n')}` : '',
+    g.cards.length ? `EVIDENCE-BASED RULES (follow each within its boundary)\n${g.cards.map(c => `- [${c.id}@${c.version}] ${c.title}. ${c.rule} Boundary: ${c.boundary}`).join('\n')}` : '',
     g.skill.trim() ? `THE PLANNING PROCEDURE\n${g.skill.trim()}` : '',
   ].filter(Boolean).join('\n\n');
 }

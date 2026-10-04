@@ -1,8 +1,8 @@
 **Session 0 — brief → plan → sketch mock → review**
 
-Status: **Revised 3 October 2026 after review. Replaces the earlier Session 0 drafts. No implementation has started.**
+Status: **Implemented; review-integrity and Canvas handoff refinements on 4 October 2026.** See [the verification record](session-0-verification-2026-10-04.md) for exercised paths and remaining limits. The prototype was a feasibility exercise; the renderer and art directions are reusable foundations, not an obligation to retain its authoring workflow.
 
-Plans carry no engineering time estimates. Work follows [the roadmap](../ROADMAP.md) in order, and the next session is chosen when this one is done. The [weekly plan](weekly-plan-2026-10-03.md) predates these decisions; where the two differ, this document wins. Section and decision IDs are stable so comments can refer to them.
+Plans carry no engineering time estimates. Work follows [the roadmap](../ROADMAP.md) in order, and the next session is chosen when this one is done. The [working plan](weekly-plan-2026-10-03.md) records the current sequence of work. Section and decision IDs are stable so comments can refer to them.
 
 **S0-01 · Outcome and scope**
 
@@ -32,7 +32,7 @@ Not in Session 0:
 - comparing prompts or generating competing candidates
 - automated tests (MVP rule)
 - voice during review
-- changes to the Canvas look-production prompt and to the Blender prompts (S0-12)
+- the Blender prompt audit (S0-12); Canvas look instructions have been refined alongside Session 0 review fixes
 - a visual editor for the mock
 - MotionPlan beyond the mock plan
 - the native Three.js engine
@@ -152,7 +152,7 @@ Every generated board records a `guidance` stamp:
 - the time
 - the estimated cost
 
-The prompt, cards and skill are in Git, so the hash identifies them without storing full copies.
+Each guidance version is stored once in `library/learning/snapshots/<hash>.json`, containing the prompt version, exact assembled system instructions, card rules and skill. Commit these snapshots with the boards that use them; this preserves uncommitted guidance variations too. Earlier boards without snapshots retain their original stamp, but the old text cannot be reconstructed from a hash alone. Rewrites use current guidance, show that choice in the UI, and store its stamp and source board/scene/revision with the accepted edit.
 
 **S0-06 · Evidence cards**
 
@@ -247,7 +247,7 @@ The compiler:
 
 The mock plan is stored on the board: for each scene, the plan and a hash of the scene content it was drawn from. When the scene content changes, the hash stops matching and that scene is sketched again.
 
-A plain JSON editor per scene allows hand fixes, such as a label or a timing; it validates and compiles on save. A hand-fixed scene is sketched again by the model only when its content changes, and the editor says so before that happens.
+A plain JSON editor per scene allows hand fixes, such as a label or a timing; it validates and compiles on save. A hand-fixed scene is sketched again by the model only when its content changes, and the editor says so before that happens. Each hand fix saves the before/after JSON and source plan revision atomically with the board, in `mockPlan.corrections`; the Plan tab shows it even after a later sketch. Stale saves are refused. Fixing the sketch clears acceptance because the reviewed picture changed.
 
 Playback is silent, using the existing player and scrubbing, with the narration shown as text.
 
@@ -275,7 +275,7 @@ The scene editor has one editable copy of each thing. It never offers competing 
 Rewriting a scene works like this:
 
 1. The creator writes a note, such as "too basic, they know pointers".
-2. One model call gets the planning prompt's rules, the brief, the whole plan and that scene, and returns the scene in the same shape.
+2. One model call gets the current planning rules, the brief, the plan context and that scene, and returns the scene in the same shape, bound to the source board, scene and revision. The current rules are snapshotted; this can differ from the original board's guidance.
 3. The creator sees it before and after. Accepting saves a revision whose author is the rewrite, with the note; discarding changes nothing.
 4. Other scenes are untouched, and the accepted scene is sketched again.
 
@@ -293,7 +293,7 @@ Acceptance:
 
 - It is possible once no factual finding is open and every misconception in the brief has a finding.
 - It is stored as `review.accepted` with the time and revision.
-- Any later edit marks it stale.
+- Any later plan edit marks it stale. A new/reopened factual blocker, a missing misconception finding, or a hand-fixed mock clears acceptance and requires review again. Recording a misconception as unaddressed remains permitted by the original review policy; this is an editorial decision, not automatic proof of learning quality.
 - Look & style and production show a warning on an unaccepted board, but don't block.
 
 The revision log, `storyboards/revisions/<board>.json`, is committed with the board:
@@ -349,7 +349,7 @@ There are no automated tests. Work through these and note what was actually exer
 
 **S0-12 · Known follow-ups after Session 0**
 
-- **Producing in a look.** `ANIMATIC_SYSTEM` in [animatic.ts](../src/storyboard/animatic.ts) forces on-screen type of at most four words in capitals, constant idle motion, pop and overshoot, a sound hit on every cue, and a closing payoff. Before a board is produced in a look, that prompt must keep the accepted words, holds and events.
+- **Producing in a look.** Canvas system, style and scene instructions now preserve accepted words, holds and events. The system example uses a planned transfer followed by a hold. Backgrounds and overlays stay static. A complete styled result still needs manual visual review; prompt instructions alone do not guarantee faithful output.
 - **Blender prompts.** They need the same audit.
 - **Toward MotionPlan.** The mock plan grows toward the roadmap's MotionPlan: explanation patterns, entity identities, and what enters, leaves and changes at each beat.
 - **Later additions.** "Another take" for a weak plan, a visual mock editor, a restore button, and more kinds and icons as videos need them.

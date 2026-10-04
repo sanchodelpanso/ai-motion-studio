@@ -95,7 +95,7 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
             guidance: { prompt: PLANNING_VERSION, hash, cards, engine: input.engine, model: input.model, ...(input.effort && { effort: input.effort }), at: Date.now(), ...(cost && { cost }) },
           };
           await updateStoryboard(id, () => doc);
-          await startRevisions(id, doc.scenes);
+          await startRevisions(id, doc.scenes, 'plan', doc.guidance);
           input.onSaved?.(id);
           let animating = false;
           if (input.animate !== false) {

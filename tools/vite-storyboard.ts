@@ -194,8 +194,8 @@ export function storyboardApi(): Plugin {
               return reply(res, 202, startMockJob({ doc, ...(scenes.length && { scenes: scenes as string[] }), ...(body.stale === true && { stale: true }), ...(typeof body.direction === 'string' && body.direction.trim() && { direction: body.direction }) }));
             }
             if (what === 'sketch/plan') {
-              if (typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which scene.' });
-              return reply(res, 200, await saveMockScene(name, body.scene, body.plan));
+              if (typeof body.scene !== 'string' || !Number.isInteger(body.revision) || typeof body.at !== 'number' || !Number.isFinite(body.at) || typeof body.hash !== 'string') return reply(res, 400, { error: 'A mock fix needs scene, revision, at and hash from the plan being edited.' });
+              return reply(res, 200, await saveMockScene(name, body.scene, body.plan, { revision: body.revision as number, at: body.at, hash: body.hash }));
             }
             if (what === 'edit') {
               const edit = readSceneEdit(body.edit);
@@ -204,6 +204,7 @@ export function storyboardApi(): Plugin {
               return reply(res, 200, await editPlan(name, {
                 parent: body.revision as number, scene: body.scene, edit, author: body.author === 'rewrite' ? 'rewrite' : 'creator',
                 ...(typeof body.note === 'string' && { note: body.note }),
+                ...(body.author === 'rewrite' && { rewrite: body.rewrite }),
               }));
             }
             if (what === 'rewrite') {

@@ -94,7 +94,7 @@ export function startMockJob(input: MockJobInput): MockJob {
       ...(keep ? { previous: strip(now!) } : base?.previous && { previous: base.previous }),
     };
     const entries: Record<string, MockPlanEntry> = Object.fromEntries(Object.entries(done).map(([id, d]) => [id, { plan: d.plan, hash: contentHash(doc.scenes.find(s => s.id === id)!), at, ...(d.issues.length && { issues: d.issues }) }]));
-    return { ...board, animatic, mockPlan: { engine, model, effort, at, scenes: { ...board.mockPlan?.scenes, ...entries } } };
+    return { ...board, animatic, mockPlan: { ...board.mockPlan, engine, model, effort, at, scenes: { ...board.mockPlan?.scenes, ...entries } } };
   }).then(() => input.onSaved?.(doc.id));
 
   /**
@@ -168,7 +168,7 @@ export function sketchStale(board: string, onSaved?: (board: string) => void) {
 }
 
 /** A scene's mock plan fixed by hand: checked, compiled and saved, and kept until the scene itself changes. */
-export async function saveMockScene(board: string, sceneId: string, raw: unknown): Promise<StoryboardDoc> {
+export async function saveMockScene(board: string, sceneId: string, raw: unknown, expected: { revision: number; at: number; hash: string }): Promise<StoryboardDoc> {
   if (jobs.has(board)) throw fail(409, 'Its sketch is being drawn. Wait for it or stop it first.');
   const doc = await readStoryboard(board), scene = doc.scenes.find(s => s.id === sceneId);
   if (!scene) throw fail(404, `No scene "${sceneId}" in "${board}".`);
@@ -180,12 +180,21 @@ export async function saveMockScene(board: string, sceneId: string, raw: unknown
   if (run.errors.length) throw fail(422, `Drawing it failed: ${run.errors[0]}`);
   const saved = await updateStoryboard(board, now => {
     if (!now) throw fail(404, `No storyboard "${board}".`);
-    const at = Date.now(), a = now.animatic?.compiled ? now.animatic : { style: MOCK_STYLE, scenes: {}, kind: 'mock' as const, compiled: true, at, engine: 'hand', model: 'hand' };
+    const currentScene = now.scenes.find(s => s.id === sceneId), before = now.mockPlan?.scenes[sceneId];
+    if (jobs.has(board) || !sketchable(now) || !currentScene || !before || (now.review?.revision ?? 0) !== expected.revision
+      || before.at !== expected.at || before.hash !== expected.hash || contentHash(currentScene) !== expected.hash
+      || JSON.stringify(doc.legend) !== JSON.stringify(now.legend)) throw fail(409, 'The scene or its sketch changed. Reload the mock plan before saving your fix.');
+    if (JSON.stringify(before.plan) === JSON.stringify(plan)) return now;
+    const at = Math.max(Date.now(), before.at + 1), a = now.animatic!;
     // A hand fix is kept even when things in it still overlap: they show as its issues.
-    const entry: MockPlanEntry = { plan, hash: contentHash(now.scenes.find(s => s.id === sceneId) ?? scene), at, hand: true, ...(issues.length && { issues }) };
+    const entry: MockPlanEntry = { plan, hash: expected.hash, at, hand: true, ...(issues.length && { issues }) };
+    const review = now.review ? { ...now.review } : undefined;
+    if (review) delete review.accepted;
     return {
       ...now, animatic: { ...a, scenes: { ...a.scenes, [sceneId]: code } },
-      mockPlan: { engine: now.mockPlan?.engine ?? 'hand', model: now.mockPlan?.model ?? 'hand', ...(now.mockPlan?.effort && { effort: now.mockPlan.effort }), at, scenes: { ...now.mockPlan?.scenes, [sceneId]: entry } },
+      ...(review && { review }),
+      mockPlan: { ...now.mockPlan!, at, scenes: { ...now.mockPlan!.scenes, [sceneId]: entry },
+        corrections: [...(now.mockPlan?.corrections ?? []), { scene: sceneId, revision: expected.revision, at, before: before.plan, after: plan }] },
     };
   });
   return saved.doc;

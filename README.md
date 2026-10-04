@@ -330,3 +330,11 @@ npm run build
 ```
 
 Set `CS_MOTION_SKIP_RENDER=1` to skip the render test where Chrome is not available.
+
+### Session 0 review integrity
+
+The prototype established feasibility; the roadmap defines the new authoring workflow. The renderer and art directions remain reusable foundations. See [the working plan](docs/weekly-plan-2026-10-03.md) and [manual verification](docs/session-0-verification-2026-10-04.md).
+
+Rewrites use current guidance and are bound to their original board, scene and revision. Each accepted rewrite records its guidance and request; exact guidance snapshots live in `library/learning/snapshots/`. Imported cuts record scene order and board-level explanation changes as well as scene edits, and cannot replace the original brief or local review. New factual blockers clear acceptance.
+
+Hand fixes to mock JSON reject stale saves and keep before/after history in `mockPlan.corrections`, visible in the Plan tab. The history survives re-sketching. A hand fix clears acceptance so its visual effect can be reviewed. Canvas generation preserves the accepted events, words and holds, including static background and overlay finishes.

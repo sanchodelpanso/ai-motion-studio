@@ -275,6 +275,15 @@ export interface GuidanceStamp {
   cost?: number;
 }
 
+/** The exact source of a rewrite proposal; kept even if the creator edits the proposal before saving. */
+export interface RewriteOrigin {
+  board: string;
+  scene: string;
+  revision: number;
+  note: string;
+  guidance: GuidanceStamp;
+}
+
 export type FindingKind = 'factual' | 'misconception' | 'note';
 export const FINDING_KINDS: FindingKind[] = ['factual', 'misconception', 'note'];
 
@@ -316,6 +325,8 @@ export interface Revision {
   changes: SceneChange[];
   /** The first entry only: the scenes as written. */
   plan?: StoryScene[];
+  guidance?: GuidanceStamp;
+  rewrite?: RewriteOrigin;
 }
 
 export interface SceneChange { scene: string; field: string; before: unknown; after: unknown }
@@ -339,6 +350,8 @@ export interface StoryMockPlan {
   effort?: string;
   at: number;
   scenes: Record<string, MockPlanEntry>;
+  /** Human corrections survive subsequent model sketches. Stored atomically with the corrected plan. */
+  corrections?: { scene: string; revision: number; at: number; before: MockScene; after: MockScene }[];
 }
 
 /**
@@ -851,7 +864,11 @@ const isLook2D = (l: Partial<Look2D>) => !!l && typeof l.id === 'string' && LOOK
   && !!l.scenes && typeof l.scenes === 'object' && !Array.isArray(l.scenes) && Object.values(l.scenes).every(s => !!s && typeof s.code === 'string' && typeof s.hash === 'string' && typeof s.at === 'number');
 const isMockPlan = (m: Partial<StoryMockPlan>) => !!m && typeof m.at === 'number' && typeof m.engine === 'string' && typeof m.model === 'string'
   && !!m.scenes && typeof m.scenes === 'object' && !Array.isArray(m.scenes)
-  && Object.values(m.scenes).every(e => !!e && typeof e.hash === 'string' && typeof e.at === 'number' && !!e.plan && typeof e.plan === 'object');
+  && Object.values(m.scenes).every(e => !!e && typeof e.hash === 'string' && typeof e.at === 'number' && !!e.plan && typeof e.plan === 'object')
+  && (m.corrections === undefined || (Array.isArray(m.corrections) && m.corrections.every(c => !!c && typeof c.scene === 'string'
+    && Number.isInteger(c.revision) && c.revision >= 0 && typeof c.at === 'number' && Number.isFinite(c.at)
+    && !!c.before && Array.isArray(c.before.objects) && Array.isArray(c.before.steps)
+    && !!c.after && Array.isArray(c.after.objects) && Array.isArray(c.after.steps))));
 
 /** Structural check of a storyboard file, with the problems in words. */
 export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: string[] } {

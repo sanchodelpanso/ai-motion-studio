@@ -5,7 +5,7 @@
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { ShotEngine } from '../src/storyboard/api.ts';
-import { acceptBlockers, applySceneEdit, sceneChanges, type SceneEdit } from '../src/storyboard/edit.ts';
+import { acceptBlockers, applySceneEdit, planChanges, sceneChanges, type SceneEdit } from '../src/storyboard/edit.ts';
 import { extractJson, normalizeScene, repairPrompt, rewritePrompt } from '../src/storyboard/generate.ts';
 import { BOARD_NAME, FINDING_KINDS, MAX_NOTE_CHARS, carryProduction, durationOf, type Finding, type FindingKind, type Revision, type RevisionLog, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
@@ -15,7 +15,8 @@ import type { CodexEffort } from '../src/agents/codex.ts';
 import { hold } from './busy.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
-import { earlierVideos, loadGuidance } from './learning.ts';
+import { earlierVideos, loadGuidance, readGuidanceSnapshot } from './learning.ts';
+import type { GuidanceStamp, RewriteOrigin } from '../src/storyboard/types.ts';
 import { explainFailure } from './limits.ts';
 import { sketchStale } from './mock-job.ts';
 import { STORYBOARDS_DIR, readStoryboard, updateStoryboard } from './storyboard-store.ts';
@@ -40,7 +41,13 @@ const logs = new Map<string, Promise<unknown>>();
 function append(board: string, ...entries: Revision[]): Promise<RevisionLog> {
   const run = (logs.get(board) ?? Promise.resolve()).catch(() => undefined).then(async () => {
     const log = await readRevisions(board), file = revisionsPath(board), tmp = `${file}.${process.pid}.tmp`;
-    const next = { board, revisions: [...log.revisions.filter(r => !entries.some(e => e.n === r.n)), ...entries].sort((a, b) => a.n - b.n) };
+    const added: Revision[] = [];
+    for (const entry of entries) {
+      const previous = [...log.revisions, ...added].find(r => r.n === entry.n);
+      if (previous && JSON.stringify(previous) !== JSON.stringify(entry)) throw fail(409, `Revision ${entry.n} already exists; history was not overwritten.`);
+      if (!previous) added.push(entry);
+    }
+    const next = { board, revisions: [...log.revisions, ...added].sort((a, b) => a.n - b.n) };
     await mkdir(REVISIONS_DIR, { recursive: true });
     await writeFile(tmp, `${JSON.stringify(next, null, 2)}\n`);
     await rename(tmp, file);
@@ -51,8 +58,8 @@ function append(board: string, ...entries: Revision[]): Promise<RevisionLog> {
 }
 
 /** Start a new plan's log: the scenes as they were written. */
-export const startRevisions = (board: string, scenes: StoryScene[], author: Revision['author'] = 'plan') =>
-  append(board, { n: 0, parent: null, at: Date.now(), author, scenes: [], changes: [], plan: scenes });
+export const startRevisions = (board: string, scenes: StoryScene[], author: Revision['author'] = 'plan', guidance?: GuidanceStamp) =>
+  append(board, { n: 0, parent: null, at: Date.now(), author, scenes: [], changes: [], plan: scenes, ...(guidance && { guidance }) });
 
 export const removeRevisions = (board: string) => rm(revisionsPath(board), { force: true });
 
@@ -69,8 +76,20 @@ function serially<T>(board: string, work: () => Promise<T>): Promise<T> {
  * as the next revision with what it changed, and the scene sketched again. A board planned before reviews had a
  * log starts one here, with the plan as it was.
  */
-export function editPlan(board: string, o: { parent: number; scene: string; edit: SceneEdit; author: 'creator' | 'rewrite'; note?: string; onSaved?(board: string): void }) {
+export function editPlan(board: string, o: { parent: number; scene: string; edit: SceneEdit; author: 'creator' | 'rewrite'; note?: string; rewrite?: unknown; onSaved?(board: string): void }) {
   return serially(board, async () => {
+    let rewrite: RewriteOrigin | undefined;
+    if (o.author === 'rewrite') {
+      const origin = o.rewrite as Partial<RewriteOrigin> | undefined;
+      if (!origin || origin.board !== board || origin.scene !== o.scene || origin.revision !== o.parent) throw fail(409, 'This rewrite belongs to a different board, scene or revision. Request a new rewrite.');
+      const g = origin.guidance;
+      if (typeof origin.note !== 'string' || !origin.note.trim() || origin.note.length > MAX_NOTE_CHARS || !g
+        || typeof g.hash !== 'string' || !['claude', 'codex', 'ollama'].includes(g.engine) || typeof g.model !== 'string'
+        || typeof g.at !== 'number' || !Number.isFinite(g.at) || (g.effort !== undefined && typeof g.effort !== 'string')) throw fail(400, 'The rewrite is missing its guidance or original note.');
+      const snapshot = await readGuidanceSnapshot(g.hash);
+      if (!snapshot || snapshot.prompt !== g.prompt || JSON.stringify(snapshot.cards) !== JSON.stringify(g.cards)) throw fail(400, 'The rewrite guidance snapshot is missing or does not match.');
+      rewrite = { board, scene: o.scene, revision: o.parent, note: origin.note, guidance: g };
+    }
     let before: StoryboardDoc | null = null, warnings: string[] = [];
     const saved = await updateStoryboard(board, doc => {
       if (!doc) throw fail(404, `No storyboard "${board}".`);
@@ -84,10 +103,11 @@ export function editPlan(board: string, o: { parent: number; scene: string; edit
       return { ...result.doc, review: { findings: [], ...doc.review, revision: revision + 1 } };
     });
     const was = before as unknown as StoryboardDoc, revision = saved.doc.review!.revision;
-    if (!(await readRevisions(board)).revisions.length) await startRevisions(board, was.scenes, 'import');
+    if (!(await readRevisions(board)).revisions.length) await startRevisions(board, was.scenes, 'import', was.guidance);
     await append(board, {
       n: revision, parent: revision - 1, at: Date.now(), author: o.author, ...(o.note?.trim() && { note: o.note.trim().slice(0, MAX_NOTE_CHARS) }),
       scenes: [o.scene], changes: sceneChanges(was.scenes, saved.doc.scenes),
+      ...(rewrite && { rewrite, guidance: rewrite.guidance }),
     });
     sketchStale(board, o.onSaved);
     return { doc: saved.doc, warnings };
@@ -100,14 +120,23 @@ export function importCut(board: string, doc: StoryboardDoc) {
     let before: StoryboardDoc | null = null;
     const saved = await updateStoryboard(board, previous => {
       before = previous;
+      if (previous?.brief && doc.brief && JSON.stringify(previous.brief) !== JSON.stringify(doc.brief)) throw fail(409, 'A changed brief needs a new storyboard, not an imported cut of this one.');
       const next = carryProduction(doc, previous);
-      const changed = previous?.review && sceneChanges(previous.scenes, next.scenes).length;
-      return changed ? { ...next, review: { ...next.review!, revision: previous.review!.revision + 1 } } : next;
+      if (!previous) return next;
+      // An imported file cannot replace the local review, original guidance or correction record.
+      next.brief = previous.brief ?? next.brief;
+      next.guidance = previous.guidance ?? next.guidance;
+      next.review = previous.review;
+      if (next.mockPlan && previous.mockPlan?.corrections) next.mockPlan = { ...next.mockPlan, corrections: previous.mockPlan.corrections };
+      const changes = planChanges(previous, next);
+      // Colour/continuity changes and reordering affect sketches beyond a single scene's content hash.
+      if (changes.some(c => c.scene === '$board') && next.mockPlan) next.mockPlan = { ...next.mockPlan, scenes: {} };
+      return previous.review && changes.length ? { ...next, review: { ...previous.review, revision: previous.review.revision + 1 } } : next;
     });
     const was = before as StoryboardDoc | null;
     if (was?.review && saved.doc.review && saved.doc.review.revision !== was.review.revision) {
       if (!(await readRevisions(board)).revisions.length) await startRevisions(board, was.scenes, 'import');
-      const changes = sceneChanges(was.scenes, saved.doc.scenes);
+      const changes = planChanges(was, saved.doc);
       await append(board, { n: saved.doc.review.revision, parent: was.review.revision, at: Date.now(), author: 'import', note: 'A newer cut was imported.', scenes: [...new Set(changes.map(c => c.scene))], changes });
     }
     // Scenes the cut changed no longer match their sketch.
@@ -123,10 +152,10 @@ function clientFor(engine: ShotEngine, effort?: string): ChatClient {
 }
 
 /** A rewritten scene as the edit that would make it, for the creator to look at before keeping it. */
-export interface Rewrite { scene: string; edit: Required<SceneEdit>; cost?: number }
+export interface Rewrite extends RewriteOrigin { edit: Required<SceneEdit>; cost?: number }
 
 /**
- * Scene `sceneId` rewritten from the creator's note, with the engine and guidance the plan was written with.
+ * Scene `sceneId` rewritten with the original engine and today's guidance, snapshotted and returned with its origin.
  * Nothing is saved: the creator keeps it as an edit (author "rewrite") or drops it.
  */
 export function rewriteScene(board: string, sceneId: string, note: string): Promise<Rewrite> {
@@ -134,9 +163,10 @@ export function rewriteScene(board: string, sceneId: string, note: string): Prom
     const doc = await readStoryboard(board), index = doc.scenes.findIndex(s => s.id === sceneId);
     if (index < 0) throw fail(404, `No scene "${sceneId}" in "${board}".`);
     if (!doc.brief) throw fail(400, 'Rewriting needs the brief the board was planned from; edit this one by hand.');
-    const { system } = await loadGuidance();
+    const { system, hash, cards, prompt } = await loadGuidance();
     const engine = (doc.guidance?.engine ?? 'claude') as ShotEngine, model = doc.guidance?.model ?? 'opus';
-    const client = clientFor(engine, doc.guidance?.effort);
+    const effort = doc.guidance?.effort ?? (engine === 'ollama' ? undefined : 'medium');
+    const client = clientFor(engine, effort);
     const request = { prompt: doc.brief.topic, minutes: doc.brief.minutes, brief: doc.brief, earlier: await earlierVideos(doc.brief.buildsOn) };
     const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: rewritePrompt(request, doc, index, note) }];
     let cost = 0;
@@ -152,7 +182,8 @@ export function rewriteScene(board: string, sceneId: string, note: string): Prom
               title: scene.title, narration: scene.narration, beats: scene.beats ?? [], type: scene.type ?? [], sfx: scene.sfx ?? [],
               motion: scene.motion, composition: scene.composition, keep: scene.keep ?? [], duration: durationOf(scene),
             };
-            return { scene: sceneId, edit, ...(cost && { cost }) };
+            const guidance: GuidanceStamp = { prompt, hash, cards, engine, model, ...(effort && { effort }), at: Date.now(), ...(cost && { cost }) };
+            return { board, scene: sceneId, revision: doc.review?.revision ?? 0, note, guidance, edit, ...(cost && { cost }) };
           }
           errors = wrong;
         } catch (e) { errors = [(e as Error).message]; }
@@ -199,7 +230,9 @@ export function changeFindings(board: string, change: FindingChange): Promise<St
     }
     if (change.reopen) { const id = find(change.reopen); findings = findings.map(f => { if (f.id !== id) return f; const { resolved: _, ...open } = f; return open; }); }
     if (change.remove) { const id = find(change.remove); findings = findings.filter(f => f.id !== id); }
-    return { ...doc, review: { ...review, findings } };
+    const next = { ...doc, review: { ...review, findings } };
+    if (acceptBlockers(next).length) delete next.review.accepted;
+    return next;
   })).doc);
 }
 

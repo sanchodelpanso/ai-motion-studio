@@ -122,9 +122,10 @@ export function readSceneEdit(raw: unknown): SceneEdit | null {
 }
 
 /** A scene's fields as an edit compares them: what the creator changes, not what is worked out from it. */
-const fieldsOf = (s: StoryScene): Record<string, unknown> => ({
-  title: s.title, narration: s.narration, beats: s.beats ?? [], type: s.type ?? [], sfx: s.sfx ?? [], motion: s.motion, composition: s.composition, keep: s.keep ?? [], duration: durationOf(s),
-});
+const fieldsOf = (s: StoryScene): Record<string, unknown> => {
+  const { shot: _, start: _start, end: _end, ...content } = s;
+  return { ...content, beats: s.beats ?? [], type: s.type ?? [], sfx: s.sfx ?? [], keep: s.keep ?? [], duration: durationOf(s) };
+};
 
 /** What changed between two versions of the scenes, field by field, scenes added or removed included. */
 export function sceneChanges(before: StoryScene[], after: StoryScene[]): SceneChange[] {
@@ -133,9 +134,21 @@ export function sceneChanges(before: StoryScene[], after: StoryScene[]): SceneCh
     const old = was.get(s.id);
     if (!old) { changes.push({ scene: s.id, field: 'scene', before: null, after: fieldsOf(s) }); continue; }
     const a = fieldsOf(old), b = fieldsOf(s);
-    for (const k of Object.keys(b)) if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) changes.push({ scene: s.id, field: k, before: a[k], after: b[k] });
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) changes.push({ scene: s.id, field: k, before: a[k] ?? null, after: b[k] ?? null });
   }
   for (const s of before) if (!after.some(x => x.id === s.id)) changes.push({ scene: s.id, field: 'scene', before: fieldsOf(s), after: null });
+  return changes;
+}
+
+/** Imported cuts can change the argument's order and board-level content without changing a scene's words. */
+export function planChanges(before: StoryboardDoc, after: StoryboardDoc): SceneChange[] {
+  const changes = sceneChanges(before.scenes, after.scenes);
+  const add = (field: string, a: unknown, b: unknown) => {
+    if (JSON.stringify(a) !== JSON.stringify(b)) changes.push({ scene: '$board', field, before: a ?? null, after: b ?? null });
+  };
+  add('scene order', before.scenes.map(s => s.id), after.scenes.map(s => s.id));
+  add('timeline', before.scenes.map(s => [s.id, s.start, s.end]), after.scenes.map(s => [s.id, s.start, s.end]));
+  for (const key of ['title', 'kicker', 'lede', 'legend', 'categories', 'chapters', 'production', 'duration'] as const) add(key, before[key], after[key]);
   return changes;
 }
 
@@ -160,3 +173,7 @@ export function acceptBlockers(doc: StoryboardDoc): string[] {
   });
   return blockers;
 }
+
+/** Old saved stamps cannot override a current blocker. */
+export const isPlanAccepted = (doc: StoryboardDoc) => !!doc.review?.accepted
+  && doc.review.accepted.revision === doc.review.revision && acceptBlockers(doc).length === 0;

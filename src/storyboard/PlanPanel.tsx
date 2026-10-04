@@ -49,7 +49,7 @@ export default function PlanPanel({ doc, index, onRefresh, onSeek }: Props) {
   useEffect(() => { planApi.revisions(doc.id).then(setLog).catch(() => setLog(null)); }, [doc.id, revision]);
 
   const scene = doc.scenes[index];
-  const name = (id: string) => { const i = doc.scenes.findIndex(s => s.id === id); return i < 0 ? id : `SC ${pad2(i + 1)}`; };
+  const name = (id: string) => { if (id === '$board') return 'Board'; const i = doc.scenes.findIndex(s => s.id === id); return i < 0 ? id : `SC ${pad2(i + 1)}`; };
   const change = async (request: FindingRequest) => {
     setError('');
     try { await planApi.findings(doc.id, request); onRefresh(); return true; } catch (e) { setError((e as Error).message); return false; }
@@ -66,7 +66,7 @@ export default function PlanPanel({ doc, index, onRefresh, onSeek }: Props) {
     setError('');
     try { await planApi.accept(doc.id, revision); onRefresh(); } catch (e) { setError((e as Error).message); }
   };
-  const blockers = acceptBlockers(doc), accepted = review?.accepted, findings = review?.findings ?? [];
+  const blockers = acceptBlockers(doc), accepted = blockers.length ? undefined : review?.accepted, findings = review?.findings ?? [];
   const misconceptions = b?.misconceptions ?? [];
 
   return (
@@ -186,6 +186,8 @@ export default function PlanPanel({ doc, index, onRefresh, onSeek }: Props) {
                     <span className="mono">r{r.n}</span> {AUTHOR_LABEL[r.author] ?? r.author}{r.scenes.length ? ` · ${r.scenes.map(name).join(', ')}` : ''} · {when(r.at)}{r.note ? ` · “${r.note}”` : ''}
                     {r.changes.length ? <span className="hint"> · {r.changes.map(c => c.field).filter((f, i, all) => all.indexOf(f) === i).join(', ')}</span> : null}
                   </summary>
+                  {r.guidance && <p className="hint">Guidance {r.guidance.hash} · {r.guidance.engine} / {r.guidance.model}{r.guidance.effort ? ` / ${r.guidance.effort}` : ''}</p>}
+                  {r.rewrite && <p className="hint">Rewrite requested at r{r.rewrite.revision}: “{r.rewrite.note}”</p>}
                   {r.plan
                     ? <p className="hint">The plan as {r.author === 'plan' ? 'it was written' : 'it was before the first edit'}: {r.plan.length} scenes, {Math.round(r.plan.reduce((n, s) => n + s.end - s.start, 0))} s.</p>
                     : <div className="proposal">{r.changes.map((c, k) => <Change key={k} c={c} scene={name(c.scene)} />)}</div>}
@@ -195,6 +197,14 @@ export default function PlanPanel({ doc, index, onRefresh, onSeek }: Props) {
           </ol>
         )}
       </div>
+      {!!doc.mockPlan?.corrections?.length && <div className="shot">
+        <div className="shot-head"><h3>Sketch corrections</h3><span className="state">{doc.mockPlan.corrections.length} kept</span></div>
+        <p className="hint">Hand fixes are kept here even after a scene is sketched again. A new fix clears acceptance so you can review its effect.</p>
+        {[...doc.mockPlan.corrections].reverse().map((c, i) => <details key={`${c.at}-${i}`}>
+          <summary>{name(c.scene)} · plan r{c.revision} · {when(c.at)}</summary>
+          <Change scene={name(c.scene)} c={{ scene: c.scene, field: 'mock plan', before: c.before, after: c.after }} />
+        </details>)}
+      </div>}
     </section>
   );
 }

@@ -1,0 +1,2184 @@
+{
+  "version": 1,
+  "id": "session-0-review-check",
+  "title": "Session 0 review — load balancer",
+  "kicker": "Systems basics: load balancing",
+  "lede": "You will be able to explain how a load balancer chooses a server for each request, and why sending work to the server with the fewest requests in progress beats taking turns when one server is slow. It is for tech viewers who know what a web server and a request are but have not yet looked inside a load balancer.",
+  "source": "Manual Session 0 verification copy of how-a-load-balancer-picks-a-server; original board unchanged.",
+  "duration": 70.5,
+  "legend": [
+    {
+      "color": "#5FA8A0",
+      "label": "Teal: a request"
+    },
+    {
+      "color": "#E0A43A",
+      "label": "Amber: the slow server and its backlog"
+    },
+    {
+      "color": "#5B7FD1",
+      "label": "Blue: the server the rule picks next"
+    }
+  ],
+  "categories": {
+    "hook": {
+      "label": "Hook",
+      "color": "#8E9AA6"
+    },
+    "mechanism": {
+      "label": "Mechanism",
+      "color": "#5FA8A0"
+    },
+    "problem": {
+      "label": "Problem",
+      "color": "#E0A43A"
+    },
+    "fix": {
+      "label": "Fix",
+      "color": "#5B7FD1"
+    },
+    "correction": {
+      "label": "Correction",
+      "color": "#B0707A"
+    }
+  },
+  "chapters": [
+    {
+      "id": "question",
+      "name": "Question",
+      "title": "Many servers, one choice"
+    },
+    {
+      "id": "turns",
+      "name": "Turns",
+      "title": "Round robin and the slow server"
+    },
+    {
+      "id": "least",
+      "name": "Least",
+      "title": "Least connections"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "which-one",
+      "title": "Many servers, one choice",
+      "short": "Question",
+      "start": 0,
+      "end": 13,
+      "category": "hook",
+      "chapter": "question",
+      "camera": {
+        "shot": "Wide",
+        "angle": "Straight on",
+        "move": "Slow push in on the balancer at the end",
+        "transition": "Fade in"
+      },
+      "narration": [
+        "One server can't handle every request, so sites run several behind a load balancer, which sends each request to one of them.",
+        "But which one?",
+        {
+          "pause": "the balancer holds a request, three possible paths lit",
+          "weight": 3
+        }
+      ],
+      "visuals": [
+        "0.0s A stream of requests piles up in front of a single server",
+        "3.0s Two more servers appear; the three are labelled A, B, C",
+        "4.5s A load balancer appears in front of them; the stream now enters it",
+        "6.5s The balancer sends one request along a path to one server",
+        "9.0s A new request waits in the balancer; paths to A, B and C are all lit with a question mark",
+        "10.5s Hold on the open question"
+      ],
+      "motion": [
+        "Requests slide from the left into the server, then into the balancer; the one routed request slides along its path."
+      ],
+      "onScreen": [
+        "Load balancer",
+        "A",
+        "B",
+        "C",
+        "?"
+      ],
+      "composition": "Request stream enters from the left edge; balancer at left centre; servers A, B, C stacked at right.",
+      "keep": [
+        "First one server overwhelmed, then three servers behind one balancer",
+        "Every request passes through the balancer before reaching a server",
+        "The servers are labelled A, B, C, top to bottom",
+        "The final frame poses the choice: one request, three possible servers"
+      ],
+      "focus": [
+        0.35,
+        0.5
+      ],
+      "thumb": 0.5769230769230769,
+      "beats": [
+        [
+          0,
+          "One server overwhelmed by requests"
+        ],
+        [
+          3,
+          "Servers B and C appear"
+        ],
+        [
+          4.5,
+          "Load balancer appears in front"
+        ],
+        [
+          6.5,
+          "It sends one request to one server"
+        ],
+        [
+          9,
+          "Next request waits: which server?"
+        ],
+        [
+          10.5,
+          "Hold on the question"
+        ]
+      ],
+      "type": [
+        [
+          4.5,
+          "Load balancer"
+        ],
+        [
+          9,
+          "?"
+        ]
+      ]
+    },
+    {
+      "id": "round-robin",
+      "title": "Taking turns",
+      "short": "Round robin",
+      "start": 13,
+      "end": 25.5,
+      "category": "mechanism",
+      "chapter": "turns",
+      "camera": {
+        "shot": "Wide",
+        "angle": "Straight on",
+        "move": "Static",
+        "transition": "Cut"
+      },
+      "narration": [
+        "The simplest rule is round robin: take turns.",
+        "Request one goes to A, two to B, three to C, then back to A.",
+        {
+          "pause": "hold on the rotation A, B, C, A",
+          "weight": 3
+        }
+      ],
+      "visuals": [
+        "0.0s Balancer and servers A, B, C, all idle",
+        "1.5s Label 'Round robin' appears above the balancer",
+        "3.5s Request 1 travels to A",
+        "5.0s Request 2 travels to B",
+        "6.0s Request 3 travels to C",
+        "7.5s Request 4 travels back to A; A is highlighted",
+        "9.0s Hold on the rotation"
+      ],
+      "motion": [
+        "Each numbered request slides along its path to its server; nothing else moves."
+      ],
+      "onScreen": [
+        "Round robin",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "composition": "Balancer at left centre, A, B, C stacked at right; the label sits above the balancer.",
+      "keep": [
+        "Requests are numbered 1 to 4 and land in order A, B, C, then A",
+        "The balancer and all three servers stay in view",
+        "'Round robin' is readable"
+      ],
+      "focus": [
+        0.65,
+        0.5
+      ],
+      "thumb": 0.48,
+      "beats": [
+        [
+          0,
+          "Idle balancer and three servers"
+        ],
+        [
+          1.5,
+          "Round robin label"
+        ],
+        [
+          3.5,
+          "Request 1 to A"
+        ],
+        [
+          5,
+          "Request 2 to B"
+        ],
+        [
+          6,
+          "Request 3 to C"
+        ],
+        [
+          7.5,
+          "Request 4 back to A, highlighted"
+        ],
+        [
+          9,
+          "Hold on the rotation"
+        ]
+      ],
+      "type": [
+        [
+          1.5,
+          "Round robin"
+        ]
+      ]
+    },
+    {
+      "id": "slow-server",
+      "title": "When one server is slow",
+      "short": "Slow B",
+      "start": 25.5,
+      "end": 39,
+      "category": "problem",
+      "chapter": "turns",
+      "camera": {
+        "shot": "Medium wide",
+        "angle": "Straight on",
+        "move": "Slight push toward B",
+        "transition": "Cut"
+      },
+      "narration": [
+        "Now say B is slow.",
+        "Round robin never checks, so B still gets every third request.",
+        "Its line grows while A and C keep up easily.",
+        {
+          "pause": "hold on B's line of three against A's one and C's none",
+          "weight": 3
+        }
+      ],
+      "visuals": [
+        "0.0s B turns amber and is labelled slow",
+        "2.0s Requests keep rotating A, B, C, A, B, C; every third one lands on B",
+        "5.5s Requests at A and C finish and leave; requests at B stack into a line",
+        "8.0s B's line reaches three waiting or in progress; A has one, C has none",
+        "9.5s Hold on the uneven picture"
+      ],
+      "motion": [
+        "Requests slide to servers in strict rotation; at A and C they finish and fade out, at B they stack up in amber."
+      ],
+      "onScreen": [
+        "Slow",
+        "A: 1",
+        "B: 3",
+        "C: 0"
+      ],
+      "composition": "Same layout as before; B's line extends toward the balancer so its length is easy to compare with A and C.",
+      "keep": [
+        "B is marked slow and shown in amber",
+        "The rotation is unchanged: B still receives every third request",
+        "At the end, B holds 3 requests, A holds 1, C holds 0"
+      ],
+      "focus": [
+        0.65,
+        0.5
+      ],
+      "thumb": 0.48148148148148145,
+      "beats": [
+        [
+          0,
+          "B turns amber: slow"
+        ],
+        [
+          2,
+          "Rotation continues, every third request to B"
+        ],
+        [
+          5.5,
+          "A and C clear their work, B's line grows"
+        ],
+        [
+          8,
+          "Counts: A 1, B 3, C 0"
+        ],
+        [
+          9.5,
+          "Hold on B's backlog"
+        ]
+      ],
+      "type": [
+        [
+          0,
+          "Slow"
+        ],
+        [
+          8,
+          "A: 1   B: 3   C: 0"
+        ]
+      ]
+    },
+    {
+      "id": "least-connections",
+      "title": "Fewest requests in progress",
+      "short": "Least conn.",
+      "start": 39,
+      "end": 57.5,
+      "category": "fix",
+      "chapter": "least",
+      "hero": true,
+      "camera": {
+        "shot": "Medium wide",
+        "angle": "Straight on",
+        "move": "Static",
+        "transition": "Cut"
+      },
+      "narration": [
+        "Least connections instead counts each server's requests in progress: A has one, B three, C none.",
+        "The new request goes to C.",
+        "Then A finishes, and the next one goes to A.",
+        "B gets nothing until it catches up.",
+        {
+          "pause": "hold on B's untouched backlog while A and C share the new work",
+          "weight": 2
+        }
+      ],
+      "visuals": [
+        "0.0s Label 'Least connections' replaces 'Round robin'; counters show A 1, B 3, C 0",
+        "5.5s C's counter, the lowest, turns blue",
+        "7.0s A new request travels to C; C's counter becomes 1",
+        "9.0s A's request finishes; A's counter drops to 0 and turns blue",
+        "10.5s The next request travels to A; A's counter becomes 1",
+        "12.5s B is highlighted: no new path to it, still 3",
+        "14.0s Hold"
+      ],
+      "motion": [
+        "Only the counters and the two new requests change: each counter ticks as a request arrives or finishes, and each request slides to the blue server."
+      ],
+      "onScreen": [
+        "Least connections",
+        "A: 1",
+        "B: 3",
+        "C: 0",
+        "Fewest in progress"
+      ],
+      "composition": "Counters sit beside each server at right; the balancer at left; the label above the balancer.",
+      "keep": [
+        "Counts start at A 1, B 3, C 0, matching the end of the previous scene",
+        "The first new request goes to C (0 in progress), then C shows 1",
+        "A drops to 0, the next request goes to A, then A shows 1",
+        "B stays at 3 and receives no new request",
+        "'Least connections' and the counters are readable"
+      ],
+      "focus": [
+        0.7,
+        0.5
+      ],
+      "thumb": 0.5405405405405406,
+      "beats": [
+        [
+          0,
+          "Least connections, counters A 1, B 3, C 0"
+        ],
+        [
+          5.5,
+          "C has the fewest: blue"
+        ],
+        [
+          7,
+          "Request to C, C becomes 1"
+        ],
+        [
+          9,
+          "A finishes, drops to 0: blue"
+        ],
+        [
+          10.5,
+          "Request to A, A becomes 1"
+        ],
+        [
+          12.5,
+          "B still at 3, no new work"
+        ],
+        [
+          14,
+          "Hold"
+        ]
+      ],
+      "type": [
+        [
+          0,
+          "Least connections"
+        ],
+        [
+          5.5,
+          "Fewest in progress"
+        ]
+      ]
+    },
+    {
+      "id": "not-faster",
+      "title": "It chooses, it doesn't speed up",
+      "short": "Not faster",
+      "start": 57.5,
+      "end": 70.5,
+      "category": "correction",
+      "chapter": "least",
+      "camera": {
+        "shot": "Wide",
+        "angle": "Straight on",
+        "move": "Slow pull back to the full layout",
+        "transition": "Cut"
+      },
+      "narration": [
+        "Does balancing make servers faster?",
+        "No: B is as slow as ever.",
+        "The balancer only chooses where requests go, and keeps work off the slow server.",
+        {
+          "pause": "hold on new requests flowing to A and C",
+          "weight": 2
+        }
+      ],
+      "visuals": [
+        "0.0s B in amber with a label 'Faster?' beside it",
+        "2.0s The label is struck out; B's 'Slow' label stays, its count still 3",
+        "4.5s The balancer is highlighted",
+        "6.5s New requests flow to A and C, each going to whichever has fewer in progress; none go to B",
+        "9.0s Hold on the full layout"
+      ],
+      "motion": [
+        "Only the new requests move, sliding to A and C; B's line stays as it is."
+      ],
+      "onScreen": [
+        "Faster?",
+        "Slow",
+        "Chooses where requests go"
+      ],
+      "composition": "Full layout again: balancer at left centre, A, B, C at right; the question label beside B.",
+      "keep": [
+        "The mistaken idea is shown first ('Faster?') and then rejected",
+        "B is still marked slow and in amber, with 3 requests in progress",
+        "New requests go only to A and C, never to B",
+        "The balancer and all three servers stay in view"
+      ],
+      "focus": [
+        0.65,
+        0.5
+      ],
+      "thumb": 0.4230769230769231,
+      "beats": [
+        [
+          0,
+          "'Faster?' beside B"
+        ],
+        [
+          2,
+          "Struck out: B still slow, still 3"
+        ],
+        [
+          4.5,
+          "Balancer highlighted"
+        ],
+        [
+          6.5,
+          "New requests go to A and C only"
+        ],
+        [
+          9,
+          "Hold on the full layout"
+        ]
+      ],
+      "type": [
+        [
+          0,
+          "Faster?"
+        ],
+        [
+          4.5,
+          "Chooses where requests go"
+        ]
+      ]
+    }
+  ],
+  "production": {
+    "heroShots": [
+      {
+        "title": "Least connections steers around B",
+        "text": "Counts A 1, B 3, C 0 → C lights blue, request goes to C → A finishes, drops to 0 → next request goes to A → B gets nothing new"
+      }
+    ],
+    "continuity": [
+      "The balancer always sits at left centre; servers A, B, C are stacked top to bottom on the right in that order",
+      "Requests always travel left to right, from the balancer to a server",
+      "Teal is always a request, amber is always slow server B and its backlog, blue is always the server the rule picks next",
+      "From scene 3 on, B stays amber; its in-progress count is 3 at the end of scene 3 and stays 3 through scene 5",
+      "In-progress counts, once shown, sit beside each server in the same place"
+    ],
+    "openQuestions": [
+      "Should B's slowness be shown as a longer processing bar per request, or only by its growing line?",
+      "Do the in-progress counters appear already in scene 3, or only when least connections introduces them in scene 4?"
+    ]
+  },
+  "brief": {
+    "topic": "How a load balancer spreads incoming requests across several servers, and why sending each request to the least busy server beats simple turns when one server is slow.",
+    "audience": {
+      "profile": "tech-viewers",
+      "name": "Tech viewers",
+      "knows": [
+        "Programming basics in at least one language: variables, loops, functions, lists and arrays as things you use",
+        "Basic arithmetic and simple algebra",
+        "Everyday computing: files, apps, the web",
+        "What a web server and a request are"
+      ],
+      "newTo": [
+        "Load balancers and their strategies"
+      ],
+      "notes": "From CS beginners to graduates and working professionals. Respect their time: skip programming basics, and introduce internals and specialised concepts before relying on them."
+    },
+    "objective": "Explain how a load balancer picks a server for each request, and why least-connections handles a slow server better than round robin.",
+    "misconceptions": [
+      "A load balancer makes each server faster."
+    ],
+    "facts": [
+      {
+        "statement": "Round robin sends requests to servers in a fixed rotation, regardless of how busy each one is.",
+        "status": "checked"
+      },
+      {
+        "statement": "Least connections sends each new request to the server with the fewest requests in progress.",
+        "status": "checked"
+      }
+    ],
+    "leaveOut": [
+      "Health checks",
+      "Sticky sessions",
+      "DNS load balancing"
+    ],
+    "hook": {
+      "mode": "auto"
+    },
+    "minutes": 1,
+    "language": "English"
+  },
+  "review": {
+    "findings": [
+      {
+        "id": "mut3e7figsf6",
+        "kind": "misconception",
+        "text": "Workflow verification copy: the final scene contrasts Faster? with B still slow. This review exercises the acceptance flow, not final editorial sign-off.",
+        "at": 1791074300958,
+        "misconception": 0,
+        "addressed": true,
+        "scenes": [
+          "not-faster"
+        ]
+      },
+      {
+        "id": "mut3ebv17b8w",
+        "kind": "factual",
+        "text": "Temporary local verification: adding a factual blocker must clear acceptance.",
+        "at": 1791074306701,
+        "resolved": {
+          "at": 1791074387926,
+          "why": "Temporary workflow check; no factual change required."
+        }
+      }
+    ],
+    "revision": 0
+  },
+  "guidance": {
+    "prompt": 3,
+    "hash": "2a789fa0ed91",
+    "cards": [
+      "p01@1",
+      "p02@1",
+      "p03@1",
+      "p05@1",
+      "p06@1",
+      "p07@1",
+      "p08@1",
+      "p09@1"
+    ],
+    "engine": "claude",
+    "model": "opus",
+    "effort": "medium",
+    "at": 1791072071007,
+    "cost": 0.20569199999999999
+  },
+  "animatic": {
+    "style": "const P = { bg: '#1B1D21', bg2: '#2B2F35', ink: '#E6E8EB', ind: '#15171A', muted: '#9AA1AA', dim: '#4E545D', shadow: '#0C0D10', deep: '#0F1013', accent: '#FFFFFF', warn: '#B9BFC7' };\nconst LOOK = { shadow: false, r: 10, line: null };\nfunction background(c, s) { c.fillStyle = P.bg; c.fillRect(0, 0, W, H); }",
+    "kind": "mock",
+    "compiled": true,
+    "look": "",
+    "at": 1791073095892,
+    "engine": "claude",
+    "model": "sonnet",
+    "scenes": {
+      "which-one": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"balancer\",\"k\":\"box\",\"x\":350,\"y\":450,\"w\":337,\"h\":104,\"t\":\"Load balancer\"},{\"id\":\"server-a\",\"k\":\"icon\",\"x\":1150,\"y\":250,\"w\":110,\"h\":110,\"t\":\"A\",\"icon\":\"server\"},{\"id\":\"server-b\",\"k\":\"icon\",\"x\":1150,\"y\":450,\"w\":110,\"h\":110,\"t\":\"B\",\"icon\":\"server\"},{\"id\":\"server-c\",\"k\":\"icon\",\"x\":1150,\"y\":650,\"w\":110,\"h\":110,\"t\":\"C\",\"icon\":\"server\"},{\"id\":\"queue\",\"k\":\"cells\",\"x\":700,\"y\":250,\"w\":90,\"h\":90,\"items\":[\"1\",\"2\",\"3\",\"4\",\"5\"],\"offs\":[[-200,0],[-100,0],[0,0],[100,0],[200,0]],\"cols\":5,\"rows\":1},{\"id\":\"arrow-req\",\"k\":\"arrow\",\"x\":0,\"y\":0,\"w\":156.8,\"h\":48,\"t\":\"request\",\"from\":\"balancer\",\"to\":\"server-a\"},{\"id\":\"next-req\",\"k\":\"icon\",\"x\":350,\"y\":650,\"w\":110,\"h\":110,\"t\":\"Request\",\"icon\":\"file\"},{\"id\":\"path-a\",\"k\":\"arrow\",\"x\":0,\"y\":0,\"w\":22.4,\"h\":48,\"from\":\"next-req\",\"to\":\"server-a\"},{\"id\":\"path-b\",\"k\":\"arrow\",\"x\":0,\"y\":0,\"w\":22.4,\"h\":48,\"from\":\"next-req\",\"to\":\"server-b\"},{\"id\":\"path-c\",\"k\":\"arrow\",\"x\":0,\"y\":0,\"w\":22.4,\"h\":48,\"from\":\"next-req\",\"to\":\"server-c\"},{\"id\":\"question\",\"k\":\"label\",\"x\":560,\"y\":154,\"w\":22.4,\"h\":48,\"t\":\"?\"}],\"s\":[[0,\"show\",\"server-a\"],[0,\"show\",\"queue\",{\"stagger\":0.1}],[3,\"show\",\"server-b\"],[3,\"show\",\"server-c\"],[3,\"hide\",\"queue\"],[4.5,\"show\",\"balancer\"],[6.5,\"show\",\"arrow-req\"],[6.5,\"point\",\"server-a\"],[8,\"hide\",\"arrow-req\"],[9,\"show\",\"next-req\"],[9,\"show\",\"path-a\",{\"stagger\":0.1}],[9,\"show\",\"path-b\",{\"stagger\":0.1}],[9,\"show\",\"path-c\",{\"stagger\":0.1}],[9,\"show\",\"question\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+      "round-robin": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"balancer\",\"k\":\"box\",\"x\":350,\"y\":450,\"w\":337,\"h\":104,\"t\":\"Load balancer\"},{\"id\":\"server-a\",\"k\":\"icon\",\"x\":1150,\"y\":250,\"w\":110,\"h\":110,\"t\":\"A\",\"icon\":\"server\"},{\"id\":\"server-b\",\"k\":\"icon\",\"x\":1150,\"y\":450,\"w\":110,\"h\":110,\"t\":\"B\",\"icon\":\"server\"},{\"id\":\"server-c\",\"k\":\"icon\",\"x\":1150,\"y\":650,\"w\":110,\"h\":110,\"t\":\"C\",\"icon\":\"server\"},{\"id\":\"rr-label\",\"k\":\"label\",\"x\":350,\"y\":300,\"w\":246.4,\"h\":48,\"t\":\"Round robin\"},{\"id\":\"req1\",\"k\":\"number\",\"x\":500,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":1},{\"id\":\"req2\",\"k\":\"number\",\"x\":500,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":2},{\"id\":\"req3\",\"k\":\"number\",\"x\":500,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":3},{\"id\":\"req4\",\"k\":\"number\",\"x\":500,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":4}],\"s\":[[0,\"show\",\"balancer\"],[0,\"show\",\"server-a\"],[0,\"show\",\"server-b\"],[0,\"show\",\"server-c\"],[1.5,\"show\",\"rr-label\"],[3.5,\"show\",\"req1\"],[3.5,\"move\",\"req1\",{\"to\":[1300,250]}],[5,\"hide\",\"req1\"],[5,\"show\",\"req2\"],[5,\"move\",\"req2\",{\"to\":[1300,450]}],[6,\"hide\",\"req2\"],[6,\"show\",\"req3\"],[6,\"move\",\"req3\",{\"to\":[1300,650]}],[7.5,\"hide\",\"req3\"],[7.5,\"show\",\"req4\"],[7.5,\"move\",\"req4\",{\"to\":[1300,250]}],[7.5,\"highlight\",\"req4\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+      "slow-server": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"balancer\",\"k\":\"box\",\"x\":300,\"y\":450,\"w\":232,\"h\":104,\"t\":\"Balancer\"},{\"id\":\"server-a\",\"k\":\"icon\",\"x\":1200,\"y\":250,\"w\":110,\"h\":110,\"t\":\"A\",\"icon\":\"server\"},{\"id\":\"server-b\",\"k\":\"icon\",\"x\":1200,\"y\":450,\"w\":110,\"h\":110,\"t\":\"B\",\"icon\":\"server\"},{\"id\":\"server-c\",\"k\":\"icon\",\"x\":1200,\"y\":650,\"w\":110,\"h\":110,\"t\":\"C\",\"icon\":\"server\"},{\"id\":\"num-a\",\"k\":\"number\",\"x\":1330,\"y\":250,\"w\":35.8,\"h\":76.8,\"v\":0},{\"id\":\"num-b\",\"k\":\"number\",\"x\":1330,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":0},{\"id\":\"num-c\",\"k\":\"number\",\"x\":1330,\"y\":650,\"w\":35.8,\"h\":76.8,\"v\":0},{\"id\":\"title\",\"k\":\"label\",\"x\":800,\"y\":100,\"w\":89.6,\"h\":48,\"t\":\"Slow\"}],\"s\":[[0,\"show\",\"balancer\"],[0,\"show\",\"server-a\"],[0,\"show\",\"server-b\"],[0,\"show\",\"server-c\",{\"stagger\":0.1}],[0,\"show\",\"num-a\"],[0,\"show\",\"num-b\"],[0,\"show\",\"num-c\"],[0,\"show\",\"title\"],[0,\"highlight\",\"server-b\",{\"tone\":\"#E0A43A\"}],[2,\"point\",\"server-a\"],[2.5,\"point\",\"server-b\"],[3,\"point\",\"server-c\"],[5.5,\"count\",\"num-a\",{\"to\":1,\"dur\":1}],[5.5,\"count\",\"num-b\",{\"to\":2,\"dur\":1}],[6.5,\"count\",\"num-b\",{\"to\":3,\"dur\":1}],[8,\"set\",\"title\",{\"text\":\"A: 1   B: 3   C: 0\"}],[9.5,\"highlight\",\"num-b\",{\"tone\":\"#E0A43A\"}]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+      "least-connections": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"balancer\",\"k\":\"box\",\"x\":300,\"y\":450,\"w\":232,\"h\":104,\"t\":\"Balancer\"},{\"id\":\"server-a\",\"k\":\"icon\",\"x\":1200,\"y\":250,\"w\":110,\"h\":110,\"t\":\"A\",\"icon\":\"server\"},{\"id\":\"server-b\",\"k\":\"icon\",\"x\":1200,\"y\":450,\"w\":110,\"h\":110,\"t\":\"B\",\"icon\":\"server\"},{\"id\":\"server-c\",\"k\":\"icon\",\"x\":1200,\"y\":650,\"w\":110,\"h\":110,\"t\":\"C\",\"icon\":\"server\"},{\"id\":\"num-a\",\"k\":\"number\",\"x\":1330,\"y\":250,\"w\":35.8,\"h\":76.8,\"v\":1},{\"id\":\"num-b\",\"k\":\"number\",\"x\":1330,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":3},{\"id\":\"num-c\",\"k\":\"number\",\"x\":1330,\"y\":650,\"w\":35.8,\"h\":76.8,\"v\":0},{\"id\":\"title\",\"k\":\"label\",\"x\":800,\"y\":100,\"w\":380.8,\"h\":48,\"t\":\"Least connections\"},{\"id\":\"req1\",\"k\":\"label\",\"x\":300,\"y\":450,\"w\":67.2,\"h\":48,\"t\":\"Req\"},{\"id\":\"req2\",\"k\":\"label\",\"x\":300,\"y\":450,\"w\":67.2,\"h\":48,\"t\":\"Req\"}],\"s\":[[0,\"show\",\"balancer\"],[0,\"show\",\"server-a\"],[0,\"show\",\"server-b\"],[0,\"show\",\"server-c\"],[0,\"show\",\"num-a\"],[0,\"show\",\"num-b\"],[0,\"show\",\"num-c\"],[0,\"show\",\"title\"],[0,\"highlight\",\"server-b\",{\"tone\":\"#E0A43A\"}],[5.5,\"set\",\"title\",{\"text\":\"Fewest in progress\"}],[5.5,\"highlight\",\"server-c\",{\"tone\":\"#5B7FD1\"}],[7,\"show\",\"req1\"],[7,\"highlight\",\"req1\",{\"tone\":\"#5FA8A0\"}],[7,\"move\",\"req1\",{\"to\":[1200,650],\"dur\":1}],[8,\"hide\",\"req1\"],[8,\"count\",\"num-c\",{\"to\":1,\"dur\":0.5}],[9,\"unhighlight\",\"server-c\"],[9,\"highlight\",\"server-a\",{\"tone\":\"#5B7FD1\"}],[9,\"count\",\"num-a\",{\"to\":0,\"dur\":0.5}],[10.5,\"show\",\"req2\"],[10.5,\"highlight\",\"req2\",{\"tone\":\"#5FA8A0\"}],[10.5,\"move\",\"req2\",{\"to\":[1200,250],\"dur\":1}],[11.5,\"hide\",\"req2\"],[11.5,\"count\",\"num-a\",{\"to\":1,\"dur\":0.5}],[11.5,\"unhighlight\",\"server-a\"],[12.5,\"highlight\",\"num-b\",{\"tone\":\"#E0A43A\"}],[14,\"highlight\",\"server-c\",{\"tone\":\"#5B7FD1\"}]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+      "not-faster": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"balancer\",\"k\":\"box\",\"x\":300,\"y\":450,\"w\":232,\"h\":104,\"t\":\"Balancer\"},{\"id\":\"server-a\",\"k\":\"icon\",\"x\":1200,\"y\":250,\"w\":110,\"h\":110,\"t\":\"A\",\"icon\":\"server\"},{\"id\":\"server-b\",\"k\":\"icon\",\"x\":1200,\"y\":450,\"w\":110,\"h\":110,\"t\":\"B\",\"icon\":\"server\"},{\"id\":\"server-c\",\"k\":\"icon\",\"x\":1200,\"y\":650,\"w\":110,\"h\":110,\"t\":\"C\",\"icon\":\"server\"},{\"id\":\"num-b\",\"k\":\"number\",\"x\":1330,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":3},{\"id\":\"question\",\"k\":\"label\",\"x\":1330,\"y\":330,\"w\":156.8,\"h\":48,\"t\":\"Faster?\"},{\"id\":\"title\",\"k\":\"label\",\"x\":800,\"y\":100,\"w\":560,\"h\":48,\"t\":\"Chooses where requests go\"},{\"id\":\"req1\",\"k\":\"label\",\"x\":300,\"y\":450,\"w\":67.2,\"h\":48,\"t\":\"Req\"},{\"id\":\"req2\",\"k\":\"label\",\"x\":300,\"y\":450,\"w\":67.2,\"h\":48,\"t\":\"Req\"}],\"s\":[[0,\"show\",\"balancer\"],[0,\"show\",\"server-a\"],[0,\"show\",\"server-b\"],[0,\"show\",\"server-c\",{\"stagger\":0.1}],[0,\"show\",\"num-b\"],[0,\"highlight\",\"server-b\",{\"tone\":\"#E0A43A\"}],[0,\"show\",\"question\"],[2,\"set\",\"question\",{\"text\":\"B still slow, still 3\"}],[4.5,\"show\",\"title\"],[4.5,\"highlight\",\"balancer\"],[6.5,\"show\",\"req1\"],[6.5,\"highlight\",\"req1\",{\"tone\":\"#5FA8A0\"}],[6.5,\"move\",\"req1\",{\"to\":[1200,250],\"dur\":1}],[7,\"show\",\"req2\"],[7,\"highlight\",\"req2\",{\"tone\":\"#5FA8A0\"}],[7,\"move\",\"req2\",{\"to\":[1200,650],\"dur\":1}],[7.5,\"hide\",\"req1\"],[8,\"hide\",\"req2\"],[9,\"unhighlight\",\"balancer\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }"
+    },
+    "previous": {
+      "style": "const P = { bg: '#1B1D21', bg2: '#2B2F35', ink: '#E6E8EB', ind: '#15171A', muted: '#9AA1AA', dim: '#4E545D', shadow: '#0C0D10', deep: '#0F1013', accent: '#FFFFFF', warn: '#B9BFC7' };\nconst LOOK = { shadow: false, r: 10, line: null };\nfunction background(c, s) { c.fillStyle = P.bg; c.fillRect(0, 0, W, H); }",
+      "kind": "mock",
+      "compiled": true,
+      "look": "",
+      "at": 1791072469208,
+      "engine": "claude",
+      "model": "sonnet",
+      "scenes": {
+        "which-one": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"balancer\",\"k\":\"box\",\"x\":350,\"y\":450,\"w\":337,\"h\":104,\"t\":\"Load balancer\"},{\"id\":\"server-a\",\"k\":\"icon\",\"x\":1150,\"y\":250,\"w\":110,\"h\":110,\"t\":\"A\",\"icon\":\"server\"},{\"id\":\"server-b\",\"k\":\"icon\",\"x\":1150,\"y\":450,\"w\":110,\"h\":110,\"t\":\"B\",\"icon\":\"server\"},{\"id\":\"server-c\",\"k\":\"icon\",\"x\":1150,\"y\":650,\"w\":110,\"h\":110,\"t\":\"C\",\"icon\":\"server\"},{\"id\":\"queue\",\"k\":\"cells\",\"x\":700,\"y\":250,\"w\":90,\"h\":90,\"items\":[\"1\",\"2\",\"3\",\"4\",\"5\"],\"offs\":[[-200,0],[-100,0],[0,0],[100,0],[200,0]],\"cols\":5,\"rows\":1},{\"id\":\"arrow-req\",\"k\":\"arrow\",\"x\":0,\"y\":0,\"w\":156.8,\"h\":48,\"t\":\"request\",\"from\":\"balancer\",\"to\":\"server-a\"},{\"id\":\"next-req\",\"k\":\"icon\",\"x\":350,\"y\":650,\"w\":110,\"h\":110,\"t\":\"Request\",\"icon\":\"file\"},{\"id\":\"path-a\",\"k\":\"arrow\",\"x\":0,\"y\":0,\"w\":22.4,\"h\":48,\"from\":\"next-req\",\"to\":\"server-a\"},{\"id\":\"path-b\",\"k\":\"arrow\",\"x\":0,\"y\":0,\"w\":22.4,\"h\":48,\"from\":\"next-req\",\"to\":\"server-b\"},{\"id\":\"path-c\",\"k\":\"arrow\",\"x\":0,\"y\":0,\"w\":22.4,\"h\":48,\"from\":\"next-req\",\"to\":\"server-c\"},{\"id\":\"question\",\"k\":\"label\",\"x\":560,\"y\":150,\"w\":22.4,\"h\":48,\"t\":\"?\"}],\"s\":[[0,\"show\",\"server-a\"],[0,\"show\",\"queue\",{\"stagger\":0.1}],[3,\"show\",\"server-b\"],[3,\"show\",\"server-c\"],[3,\"hide\",\"queue\"],[4.5,\"show\",\"balancer\"],[6.5,\"show\",\"arrow-req\"],[6.5,\"point\",\"server-a\"],[8,\"hide\",\"arrow-req\"],[9,\"show\",\"next-req\"],[9,\"show\",\"path-a\",{\"stagger\":0.1}],[9,\"show\",\"path-b\",{\"stagger\":0.1}],[9,\"show\",\"path-c\",{\"stagger\":0.1}],[9,\"show\",\"question\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+        "round-robin": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"balancer\",\"k\":\"box\",\"x\":350,\"y\":450,\"w\":337,\"h\":104,\"t\":\"Load balancer\"},{\"id\":\"server-a\",\"k\":\"icon\",\"x\":1150,\"y\":250,\"w\":110,\"h\":110,\"t\":\"A\",\"icon\":\"server\"},{\"id\":\"server-b\",\"k\":\"icon\",\"x\":1150,\"y\":450,\"w\":110,\"h\":110,\"t\":\"B\",\"icon\":\"server\"},{\"id\":\"server-c\",\"k\":\"icon\",\"x\":1150,\"y\":650,\"w\":110,\"h\":110,\"t\":\"C\",\"icon\":\"server\"},{\"id\":\"rr-label\",\"k\":\"label\",\"x\":350,\"y\":300,\"w\":246.4,\"h\":48,\"t\":\"Round robin\"},{\"id\":\"req1\",\"k\":\"number\",\"x\":500,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":1},{\"id\":\"req2\",\"k\":\"number\",\"x\":500,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":2},{\"id\":\"req3\",\"k\":\"number\",\"x\":500,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":3},{\"id\":\"req4\",\"k\":\"number\",\"x\":500,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":4}],\"s\":[[0,\"show\",\"balancer\"],[0,\"show\",\"server-a\"],[0,\"show\",\"server-b\"],[0,\"show\",\"server-c\"],[1.5,\"show\",\"rr-label\"],[3.5,\"show\",\"req1\"],[3.5,\"move\",\"req1\",{\"to\":[1300,250]}],[5,\"hide\",\"req1\"],[5,\"show\",\"req2\"],[5,\"move\",\"req2\",{\"to\":[1300,450]}],[6,\"hide\",\"req2\"],[6,\"show\",\"req3\"],[6,\"move\",\"req3\",{\"to\":[1300,650]}],[7.5,\"hide\",\"req3\"],[7.5,\"show\",\"req4\"],[7.5,\"move\",\"req4\",{\"to\":[1300,250]}],[7.5,\"highlight\",\"req4\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+        "slow-server": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"balancer\",\"k\":\"icon\",\"x\":200,\"y\":450,\"w\":110,\"h\":110,\"t\":\"Balancer\",\"icon\":\"server\"},{\"id\":\"server-a\",\"k\":\"icon\",\"x\":1200,\"y\":250,\"w\":110,\"h\":110,\"t\":\"A\",\"icon\":\"server\"},{\"id\":\"server-b\",\"k\":\"icon\",\"x\":1200,\"y\":450,\"w\":110,\"h\":110,\"t\":\"B\",\"icon\":\"server\"},{\"id\":\"server-c\",\"k\":\"icon\",\"x\":1200,\"y\":650,\"w\":110,\"h\":110,\"t\":\"C\",\"icon\":\"server\"},{\"id\":\"count-a\",\"k\":\"number\",\"x\":1360,\"y\":250,\"w\":35.8,\"h\":76.8,\"v\":0},{\"id\":\"count-b\",\"k\":\"number\",\"x\":1360,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":0},{\"id\":\"count-c\",\"k\":\"number\",\"x\":1360,\"y\":650,\"w\":35.8,\"h\":76.8,\"v\":0},{\"id\":\"label-slow\",\"k\":\"label\",\"x\":1200,\"y\":340,\"w\":89.6,\"h\":48,\"t\":\"Slow\"},{\"id\":\"label-rotation\",\"k\":\"label\",\"x\":800,\"y\":120,\"w\":828.8,\"h\":48,\"t\":\"Round robin: every third request to B\"},{\"id\":\"label-counts\",\"k\":\"label\",\"x\":800,\"y\":800,\"w\":403.2,\"h\":48,\"t\":\"A: 1   B: 3   C: 0\"},{\"id\":\"line-b\",\"k\":\"arrow\",\"x\":0,\"y\":0,\"w\":156.8,\"h\":48,\"t\":\"backlog\",\"from\":\"balancer\",\"to\":\"server-b\"}],\"s\":[[0,\"show\",\"balancer\"],[0,\"show\",\"server-a\"],[0,\"show\",\"server-b\"],[0,\"show\",\"server-c\"],[0,\"highlight\",\"server-b\",{\"tone\":\"#E0A43A\"}],[0,\"show\",\"label-slow\"],[2,\"show\",\"label-rotation\"],[2,\"show\",\"line-b\"],[5.5,\"show\",\"count-a\"],[5.5,\"show\",\"count-b\"],[5.5,\"show\",\"count-c\"],[5.5,\"point\",\"server-b\"],[8,\"count\",\"count-a\",{\"to\":1}],[8,\"count\",\"count-b\",{\"to\":3}],[8,\"highlight\",\"line-b\",{\"tone\":\"#E0A43A\"}],[8,\"set\",\"line-b\",{\"text\":\"3 in progress\"}],[8,\"show\",\"label-counts\"],[9.5,\"highlight\",\"server-b\",{\"tone\":\"#E0A43A\"}]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+        "least-connections": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"balancer\",\"k\":\"icon\",\"x\":200,\"y\":450,\"w\":110,\"h\":110,\"t\":\"Balancer\",\"icon\":\"server\"},{\"id\":\"server-a\",\"k\":\"icon\",\"x\":1200,\"y\":250,\"w\":110,\"h\":110,\"t\":\"A\",\"icon\":\"server\"},{\"id\":\"server-b\",\"k\":\"icon\",\"x\":1200,\"y\":450,\"w\":110,\"h\":110,\"t\":\"B\",\"icon\":\"server\"},{\"id\":\"server-c\",\"k\":\"icon\",\"x\":1200,\"y\":650,\"w\":110,\"h\":110,\"t\":\"C\",\"icon\":\"server\"},{\"id\":\"count-a\",\"k\":\"number\",\"x\":1360,\"y\":250,\"w\":35.8,\"h\":76.8,\"v\":1},{\"id\":\"count-b\",\"k\":\"number\",\"x\":1360,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":3},{\"id\":\"count-c\",\"k\":\"number\",\"x\":1360,\"y\":650,\"w\":35.8,\"h\":76.8,\"v\":0},{\"id\":\"label-lc\",\"k\":\"label\",\"x\":800,\"y\":100,\"w\":380.8,\"h\":48,\"t\":\"Least connections\"},{\"id\":\"label-fewest\",\"k\":\"label\",\"x\":800,\"y\":180,\"w\":403.2,\"h\":48,\"t\":\"Fewest in progress\"},{\"id\":\"req1\",\"k\":\"box\",\"x\":200,\"y\":450,\"w\":150,\"h\":104,\"t\":\"Req\"},{\"id\":\"req2\",\"k\":\"box\",\"x\":200,\"y\":450,\"w\":150,\"h\":104,\"t\":\"Req\"}],\"s\":[[0,\"show\",\"balancer\"],[0,\"show\",\"server-a\"],[0,\"show\",\"server-b\"],[0,\"highlight\",\"server-b\",{\"tone\":\"#E0A43A\"}],[0,\"show\",\"server-c\"],[0,\"show\",\"count-a\"],[0,\"show\",\"count-b\"],[0,\"show\",\"count-c\"],[0,\"show\",\"label-lc\"],[5.5,\"show\",\"label-fewest\"],[5.5,\"highlight\",\"server-c\",{\"tone\":\"#5B7FD1\"}],[7,\"show\",\"req1\",{\"tone\":\"#5FA8A0\"}],[7,\"move\",\"req1\",{\"to\":[1200,650],\"dur\":1}],[8,\"hide\",\"req1\"],[8,\"set\",\"count-c\",{\"value\":1}],[9,\"highlight\",\"server-a\",{\"tone\":\"#5B7FD1\"}],[9,\"set\",\"count-a\",{\"value\":0}],[10.5,\"show\",\"req2\",{\"tone\":\"#5FA8A0\"}],[10.5,\"move\",\"req2\",{\"to\":[1200,250],\"dur\":1}],[11.5,\"hide\",\"req2\"],[11.5,\"set\",\"count-a\",{\"value\":1}],[12.5,\"highlight\",\"server-b\",{\"tone\":\"#E0A43A\"}],[14,\"point\",\"server-b\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+        "not-faster": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"balancer\",\"k\":\"icon\",\"x\":200,\"y\":450,\"w\":110,\"h\":110,\"t\":\"Balancer\",\"icon\":\"server\"},{\"id\":\"server-a\",\"k\":\"icon\",\"x\":1200,\"y\":250,\"w\":110,\"h\":110,\"t\":\"A\",\"icon\":\"server\"},{\"id\":\"server-b\",\"k\":\"icon\",\"x\":1200,\"y\":450,\"w\":110,\"h\":110,\"t\":\"B\",\"icon\":\"server\"},{\"id\":\"server-c\",\"k\":\"icon\",\"x\":1200,\"y\":650,\"w\":110,\"h\":110,\"t\":\"C\",\"icon\":\"server\"},{\"id\":\"count-a\",\"k\":\"number\",\"x\":1360,\"y\":250,\"w\":35.8,\"h\":76.8,\"v\":1},{\"id\":\"count-b\",\"k\":\"number\",\"x\":1360,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":3},{\"id\":\"count-c\",\"k\":\"number\",\"x\":1360,\"y\":650,\"w\":35.8,\"h\":76.8,\"v\":1},{\"id\":\"label-faster\",\"k\":\"label\",\"x\":1200,\"y\":340,\"w\":156.8,\"h\":48,\"t\":\"Faster?\"},{\"id\":\"label-struck\",\"k\":\"label\",\"x\":1200,\"y\":340,\"w\":448,\"h\":48,\"t\":\"Still slow — still 3\"},{\"id\":\"label-chooses\",\"k\":\"label\",\"x\":800,\"y\":150,\"w\":560,\"h\":48,\"t\":\"Chooses where requests go\"},{\"id\":\"req1\",\"k\":\"box\",\"x\":200,\"y\":450,\"w\":150,\"h\":104,\"t\":\"Req\"},{\"id\":\"req2\",\"k\":\"box\",\"x\":200,\"y\":450,\"w\":150,\"h\":104,\"t\":\"Req\"}],\"s\":[[0,\"show\",\"balancer\"],[0,\"show\",\"server-a\"],[0,\"show\",\"server-b\"],[0,\"highlight\",\"server-b\",{\"tone\":\"#E0A43A\"}],[0,\"show\",\"server-c\"],[0,\"show\",\"count-a\"],[0,\"show\",\"count-b\"],[0,\"show\",\"count-c\"],[0,\"show\",\"label-faster\"],[2,\"hide\",\"label-faster\"],[2,\"show\",\"label-struck\"],[4.5,\"highlight\",\"balancer\"],[4.5,\"show\",\"label-chooses\"],[6.5,\"show\",\"req1\",{\"tone\":\"#5FA8A0\"}],[6.5,\"move\",\"req1\",{\"to\":[1200,250],\"dur\":1}],[6.5,\"show\",\"req2\",{\"tone\":\"#5FA8A0\"}],[6.5,\"move\",\"req2\",{\"to\":[1200,650],\"dur\":1}],[7.5,\"hide\",\"req1\"],[7.5,\"hide\",\"req2\"],[9,\"point\",\"server-b\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }"
+      }
+    }
+  },
+  "mockPlan": {
+    "engine": "claude",
+    "model": "sonnet",
+    "effort": "low",
+    "at": 1791074393793,
+    "scenes": {
+      "which-one": {
+        "plan": {
+          "objects": [
+            {
+              "id": "balancer",
+              "kind": "box",
+              "means": "the load balancer choosing a server",
+              "at": [
+                350,
+                450
+              ],
+              "text": "Load balancer"
+            },
+            {
+              "id": "server-a",
+              "kind": "icon",
+              "means": "server A, one of three behind the balancer",
+              "at": [
+                1150,
+                250
+              ],
+              "icon": "server",
+              "text": "A"
+            },
+            {
+              "id": "server-b",
+              "kind": "icon",
+              "means": "server B, one of three behind the balancer",
+              "at": [
+                1150,
+                450
+              ],
+              "icon": "server",
+              "text": "B"
+            },
+            {
+              "id": "server-c",
+              "kind": "icon",
+              "means": "server C, one of three behind the balancer",
+              "at": [
+                1150,
+                650
+              ],
+              "icon": "server",
+              "text": "C"
+            },
+            {
+              "id": "queue",
+              "kind": "cells",
+              "means": "requests piling onto the single overwhelmed server",
+              "at": [
+                700,
+                250
+              ],
+              "items": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            {
+              "id": "arrow-req",
+              "kind": "arrow",
+              "from": "balancer",
+              "to": "server-a",
+              "text": "request"
+            },
+            {
+              "id": "next-req",
+              "kind": "icon",
+              "means": "the next request waiting to be assigned",
+              "at": [
+                350,
+                650
+              ],
+              "icon": "file",
+              "text": "Request"
+            },
+            {
+              "id": "path-a",
+              "kind": "arrow",
+              "from": "next-req",
+              "to": "server-a"
+            },
+            {
+              "id": "path-b",
+              "kind": "arrow",
+              "from": "next-req",
+              "to": "server-b"
+            },
+            {
+              "id": "path-c",
+              "kind": "arrow",
+              "from": "next-req",
+              "to": "server-c"
+            },
+            {
+              "id": "question",
+              "kind": "label",
+              "means": "the open question of which server to choose",
+              "at": [
+                560,
+                154
+              ],
+              "text": "?"
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "server-a"
+            ],
+            [
+              0,
+              "show",
+              "queue",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              3,
+              "show",
+              "server-b"
+            ],
+            [
+              3,
+              "show",
+              "server-c"
+            ],
+            [
+              3,
+              "hide",
+              "queue"
+            ],
+            [
+              4.5,
+              "show",
+              "balancer"
+            ],
+            [
+              6.5,
+              "show",
+              "arrow-req"
+            ],
+            [
+              6.5,
+              "point",
+              "server-a"
+            ],
+            [
+              8,
+              "hide",
+              "arrow-req"
+            ],
+            [
+              9,
+              "show",
+              "next-req"
+            ],
+            [
+              9,
+              "show",
+              "path-a",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              9,
+              "show",
+              "path-b",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              9,
+              "show",
+              "path-c",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              9,
+              "show",
+              "question"
+            ]
+          ]
+        },
+        "hash": "87f4d2ab",
+        "at": 1791074393793,
+        "hand": true
+      },
+      "round-robin": {
+        "plan": {
+          "objects": [
+            {
+              "id": "balancer",
+              "kind": "box",
+              "means": "the load balancer choosing a server",
+              "at": [
+                350,
+                450
+              ],
+              "text": "Load balancer"
+            },
+            {
+              "id": "server-a",
+              "kind": "icon",
+              "means": "server A, one of three behind the balancer",
+              "at": [
+                1150,
+                250
+              ],
+              "icon": "server",
+              "text": "A"
+            },
+            {
+              "id": "server-b",
+              "kind": "icon",
+              "means": "server B, one of three behind the balancer",
+              "at": [
+                1150,
+                450
+              ],
+              "icon": "server",
+              "text": "B"
+            },
+            {
+              "id": "server-c",
+              "kind": "icon",
+              "means": "server C, one of three behind the balancer",
+              "at": [
+                1150,
+                650
+              ],
+              "icon": "server",
+              "text": "C"
+            },
+            {
+              "id": "rr-label",
+              "kind": "label",
+              "means": "the round robin rule",
+              "at": [
+                350,
+                300
+              ],
+              "text": "Round robin"
+            },
+            {
+              "id": "req1",
+              "kind": "number",
+              "means": "the first request, sent to A",
+              "at": [
+                500,
+                450
+              ],
+              "value": 1
+            },
+            {
+              "id": "req2",
+              "kind": "number",
+              "means": "the second request, sent to B",
+              "at": [
+                500,
+                450
+              ],
+              "value": 2
+            },
+            {
+              "id": "req3",
+              "kind": "number",
+              "means": "the third request, sent to C",
+              "at": [
+                500,
+                450
+              ],
+              "value": 3
+            },
+            {
+              "id": "req4",
+              "kind": "number",
+              "means": "the fourth request, back to A",
+              "at": [
+                500,
+                450
+              ],
+              "value": 4
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "balancer"
+            ],
+            [
+              0,
+              "show",
+              "server-a"
+            ],
+            [
+              0,
+              "show",
+              "server-b"
+            ],
+            [
+              0,
+              "show",
+              "server-c"
+            ],
+            [
+              1.5,
+              "show",
+              "rr-label"
+            ],
+            [
+              3.5,
+              "show",
+              "req1"
+            ],
+            [
+              3.5,
+              "move",
+              "req1",
+              {
+                "to": [
+                  1300,
+                  250
+                ]
+              }
+            ],
+            [
+              5,
+              "hide",
+              "req1"
+            ],
+            [
+              5,
+              "show",
+              "req2"
+            ],
+            [
+              5,
+              "move",
+              "req2",
+              {
+                "to": [
+                  1300,
+                  450
+                ]
+              }
+            ],
+            [
+              6,
+              "hide",
+              "req2"
+            ],
+            [
+              6,
+              "show",
+              "req3"
+            ],
+            [
+              6,
+              "move",
+              "req3",
+              {
+                "to": [
+                  1300,
+                  650
+                ]
+              }
+            ],
+            [
+              7.5,
+              "hide",
+              "req3"
+            ],
+            [
+              7.5,
+              "show",
+              "req4"
+            ],
+            [
+              7.5,
+              "move",
+              "req4",
+              {
+                "to": [
+                  1300,
+                  250
+                ]
+              }
+            ],
+            [
+              7.5,
+              "highlight",
+              "req4"
+            ]
+          ]
+        },
+        "hash": "e52deabb",
+        "at": 1791072378721
+      },
+      "slow-server": {
+        "plan": {
+          "objects": [
+            {
+              "id": "balancer",
+              "kind": "box",
+              "means": "the load balancer",
+              "at": [
+                300,
+                450
+              ],
+              "text": "Balancer"
+            },
+            {
+              "id": "server-a",
+              "kind": "icon",
+              "means": "server A",
+              "at": [
+                1200,
+                250
+              ],
+              "icon": "server",
+              "text": "A"
+            },
+            {
+              "id": "server-b",
+              "kind": "icon",
+              "means": "server B, the slow server",
+              "at": [
+                1200,
+                450
+              ],
+              "icon": "server",
+              "text": "B"
+            },
+            {
+              "id": "server-c",
+              "kind": "icon",
+              "means": "server C",
+              "at": [
+                1200,
+                650
+              ],
+              "icon": "server",
+              "text": "C"
+            },
+            {
+              "id": "num-a",
+              "kind": "number",
+              "means": "A's requests in progress",
+              "at": [
+                1330,
+                250
+              ],
+              "value": 0
+            },
+            {
+              "id": "num-b",
+              "kind": "number",
+              "means": "B's requests in progress, its backlog",
+              "at": [
+                1330,
+                450
+              ],
+              "value": 0
+            },
+            {
+              "id": "num-c",
+              "kind": "number",
+              "means": "C's requests in progress",
+              "at": [
+                1330,
+                650
+              ],
+              "value": 0
+            },
+            {
+              "id": "title",
+              "kind": "label",
+              "means": "what the viewer should read right now",
+              "at": [
+                800,
+                100
+              ],
+              "text": "Slow"
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "balancer"
+            ],
+            [
+              0,
+              "show",
+              "server-a"
+            ],
+            [
+              0,
+              "show",
+              "server-b"
+            ],
+            [
+              0,
+              "show",
+              "server-c",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              0,
+              "show",
+              "num-a"
+            ],
+            [
+              0,
+              "show",
+              "num-b"
+            ],
+            [
+              0,
+              "show",
+              "num-c"
+            ],
+            [
+              0,
+              "show",
+              "title"
+            ],
+            [
+              0,
+              "highlight",
+              "server-b",
+              {
+                "tone": "amber"
+              }
+            ],
+            [
+              2,
+              "point",
+              "server-a"
+            ],
+            [
+              2.5,
+              "point",
+              "server-b"
+            ],
+            [
+              3,
+              "point",
+              "server-c"
+            ],
+            [
+              5.5,
+              "count",
+              "num-a",
+              {
+                "to": 1,
+                "dur": 1
+              }
+            ],
+            [
+              5.5,
+              "count",
+              "num-b",
+              {
+                "to": 2,
+                "dur": 1
+              }
+            ],
+            [
+              6.5,
+              "count",
+              "num-b",
+              {
+                "to": 3,
+                "dur": 1
+              }
+            ],
+            [
+              8,
+              "set",
+              "title",
+              {
+                "text": "A: 1   B: 3   C: 0"
+              }
+            ],
+            [
+              9.5,
+              "highlight",
+              "num-b",
+              {
+                "tone": "amber"
+              }
+            ]
+          ]
+        },
+        "hash": "e9db0c0d",
+        "at": 1791073095892
+      },
+      "least-connections": {
+        "plan": {
+          "objects": [
+            {
+              "id": "balancer",
+              "kind": "box",
+              "means": "the load balancer",
+              "at": [
+                300,
+                450
+              ],
+              "text": "Balancer"
+            },
+            {
+              "id": "server-a",
+              "kind": "icon",
+              "means": "server A",
+              "at": [
+                1200,
+                250
+              ],
+              "icon": "server",
+              "text": "A"
+            },
+            {
+              "id": "server-b",
+              "kind": "icon",
+              "means": "server B, the slow server",
+              "at": [
+                1200,
+                450
+              ],
+              "icon": "server",
+              "text": "B"
+            },
+            {
+              "id": "server-c",
+              "kind": "icon",
+              "means": "server C",
+              "at": [
+                1200,
+                650
+              ],
+              "icon": "server",
+              "text": "C"
+            },
+            {
+              "id": "num-a",
+              "kind": "number",
+              "means": "A's requests in progress",
+              "at": [
+                1330,
+                250
+              ],
+              "value": 1
+            },
+            {
+              "id": "num-b",
+              "kind": "number",
+              "means": "B's requests in progress, its backlog",
+              "at": [
+                1330,
+                450
+              ],
+              "value": 3
+            },
+            {
+              "id": "num-c",
+              "kind": "number",
+              "means": "C's requests in progress",
+              "at": [
+                1330,
+                650
+              ],
+              "value": 0
+            },
+            {
+              "id": "title",
+              "kind": "label",
+              "means": "what the viewer should read right now",
+              "at": [
+                800,
+                100
+              ],
+              "text": "Least connections"
+            },
+            {
+              "id": "req1",
+              "kind": "label",
+              "means": "a request",
+              "at": [
+                300,
+                450
+              ],
+              "text": "Req"
+            },
+            {
+              "id": "req2",
+              "kind": "label",
+              "means": "a request",
+              "at": [
+                300,
+                450
+              ],
+              "text": "Req"
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "balancer"
+            ],
+            [
+              0,
+              "show",
+              "server-a"
+            ],
+            [
+              0,
+              "show",
+              "server-b"
+            ],
+            [
+              0,
+              "show",
+              "server-c"
+            ],
+            [
+              0,
+              "show",
+              "num-a"
+            ],
+            [
+              0,
+              "show",
+              "num-b"
+            ],
+            [
+              0,
+              "show",
+              "num-c"
+            ],
+            [
+              0,
+              "show",
+              "title"
+            ],
+            [
+              0,
+              "highlight",
+              "server-b",
+              {
+                "tone": "amber"
+              }
+            ],
+            [
+              5.5,
+              "set",
+              "title",
+              {
+                "text": "Fewest in progress"
+              }
+            ],
+            [
+              5.5,
+              "highlight",
+              "server-c",
+              {
+                "tone": "blue"
+              }
+            ],
+            [
+              7,
+              "show",
+              "req1"
+            ],
+            [
+              7,
+              "highlight",
+              "req1",
+              {
+                "tone": "teal"
+              }
+            ],
+            [
+              7,
+              "move",
+              "req1",
+              {
+                "to": [
+                  1200,
+                  650
+                ],
+                "dur": 1
+              }
+            ],
+            [
+              8,
+              "hide",
+              "req1"
+            ],
+            [
+              8,
+              "count",
+              "num-c",
+              {
+                "to": 1,
+                "dur": 0.5
+              }
+            ],
+            [
+              9,
+              "unhighlight",
+              "server-c"
+            ],
+            [
+              9,
+              "highlight",
+              "server-a",
+              {
+                "tone": "blue"
+              }
+            ],
+            [
+              9,
+              "count",
+              "num-a",
+              {
+                "to": 0,
+                "dur": 0.5
+              }
+            ],
+            [
+              10.5,
+              "show",
+              "req2"
+            ],
+            [
+              10.5,
+              "highlight",
+              "req2",
+              {
+                "tone": "teal"
+              }
+            ],
+            [
+              10.5,
+              "move",
+              "req2",
+              {
+                "to": [
+                  1200,
+                  250
+                ],
+                "dur": 1
+              }
+            ],
+            [
+              11.5,
+              "hide",
+              "req2"
+            ],
+            [
+              11.5,
+              "count",
+              "num-a",
+              {
+                "to": 1,
+                "dur": 0.5
+              }
+            ],
+            [
+              11.5,
+              "unhighlight",
+              "server-a"
+            ],
+            [
+              12.5,
+              "highlight",
+              "num-b",
+              {
+                "tone": "amber"
+              }
+            ],
+            [
+              14,
+              "highlight",
+              "server-c",
+              {
+                "tone": "blue"
+              }
+            ]
+          ]
+        },
+        "hash": "4a18cfd4",
+        "at": 1791073095892
+      },
+      "not-faster": {
+        "plan": {
+          "objects": [
+            {
+              "id": "balancer",
+              "kind": "box",
+              "means": "the load balancer",
+              "at": [
+                300,
+                450
+              ],
+              "text": "Balancer"
+            },
+            {
+              "id": "server-a",
+              "kind": "icon",
+              "means": "server A",
+              "at": [
+                1200,
+                250
+              ],
+              "icon": "server",
+              "text": "A"
+            },
+            {
+              "id": "server-b",
+              "kind": "icon",
+              "means": "server B, the slow server",
+              "at": [
+                1200,
+                450
+              ],
+              "icon": "server",
+              "text": "B"
+            },
+            {
+              "id": "server-c",
+              "kind": "icon",
+              "means": "server C",
+              "at": [
+                1200,
+                650
+              ],
+              "icon": "server",
+              "text": "C"
+            },
+            {
+              "id": "num-b",
+              "kind": "number",
+              "means": "B's requests in progress, its backlog",
+              "at": [
+                1330,
+                450
+              ],
+              "value": 3
+            },
+            {
+              "id": "question",
+              "kind": "label",
+              "means": "the mistaken idea that balancing speeds servers up",
+              "at": [
+                1330,
+                330
+              ],
+              "text": "Faster?"
+            },
+            {
+              "id": "title",
+              "kind": "label",
+              "means": "what the viewer should read right now",
+              "at": [
+                800,
+                100
+              ],
+              "text": "Chooses where requests go"
+            },
+            {
+              "id": "req1",
+              "kind": "label",
+              "means": "a request",
+              "at": [
+                300,
+                450
+              ],
+              "text": "Req"
+            },
+            {
+              "id": "req2",
+              "kind": "label",
+              "means": "a request",
+              "at": [
+                300,
+                450
+              ],
+              "text": "Req"
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "balancer"
+            ],
+            [
+              0,
+              "show",
+              "server-a"
+            ],
+            [
+              0,
+              "show",
+              "server-b"
+            ],
+            [
+              0,
+              "show",
+              "server-c",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              0,
+              "show",
+              "num-b"
+            ],
+            [
+              0,
+              "highlight",
+              "server-b",
+              {
+                "tone": "amber"
+              }
+            ],
+            [
+              0,
+              "show",
+              "question"
+            ],
+            [
+              2,
+              "set",
+              "question",
+              {
+                "text": "B still slow, still 3"
+              }
+            ],
+            [
+              4.5,
+              "show",
+              "title"
+            ],
+            [
+              4.5,
+              "highlight",
+              "balancer"
+            ],
+            [
+              6.5,
+              "show",
+              "req1"
+            ],
+            [
+              6.5,
+              "highlight",
+              "req1",
+              {
+                "tone": "teal"
+              }
+            ],
+            [
+              6.5,
+              "move",
+              "req1",
+              {
+                "to": [
+                  1200,
+                  250
+                ],
+                "dur": 1
+              }
+            ],
+            [
+              7,
+              "show",
+              "req2"
+            ],
+            [
+              7,
+              "highlight",
+              "req2",
+              {
+                "tone": "teal"
+              }
+            ],
+            [
+              7,
+              "move",
+              "req2",
+              {
+                "to": [
+                  1200,
+                  650
+                ],
+                "dur": 1
+              }
+            ],
+            [
+              7.5,
+              "hide",
+              "req1"
+            ],
+            [
+              8,
+              "hide",
+              "req2"
+            ],
+            [
+              9,
+              "unhighlight",
+              "balancer"
+            ]
+          ]
+        },
+        "hash": "6c53183c",
+        "at": 1791073095892,
+        "issues": [
+          "\"server-a\"'s caption (x 1193–1207, y 319–343) overlaps \"question\" (\"B still slow, still 3\") (x 1086–1574, y 314–348) from 2.5 s: give each its own space (words keep 8 px clear), or set \"on\" if one is meant to sit on the other."
+        ]
+      }
+    },
+    "corrections": [
+      {
+        "scene": "which-one",
+        "revision": 0,
+        "at": 1791074393793,
+        "before": {
+          "objects": [
+            {
+              "id": "balancer",
+              "kind": "box",
+              "means": "the load balancer choosing a server",
+              "at": [
+                350,
+                450
+              ],
+              "text": "Load balancer"
+            },
+            {
+              "id": "server-a",
+              "kind": "icon",
+              "means": "server A, one of three behind the balancer",
+              "at": [
+                1150,
+                250
+              ],
+              "icon": "server",
+              "text": "A"
+            },
+            {
+              "id": "server-b",
+              "kind": "icon",
+              "means": "server B, one of three behind the balancer",
+              "at": [
+                1150,
+                450
+              ],
+              "icon": "server",
+              "text": "B"
+            },
+            {
+              "id": "server-c",
+              "kind": "icon",
+              "means": "server C, one of three behind the balancer",
+              "at": [
+                1150,
+                650
+              ],
+              "icon": "server",
+              "text": "C"
+            },
+            {
+              "id": "queue",
+              "kind": "cells",
+              "means": "requests piling onto the single overwhelmed server",
+              "at": [
+                700,
+                250
+              ],
+              "items": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            {
+              "id": "arrow-req",
+              "kind": "arrow",
+              "from": "balancer",
+              "to": "server-a",
+              "text": "request"
+            },
+            {
+              "id": "next-req",
+              "kind": "icon",
+              "means": "the next request waiting to be assigned",
+              "at": [
+                350,
+                650
+              ],
+              "icon": "file",
+              "text": "Request"
+            },
+            {
+              "id": "path-a",
+              "kind": "arrow",
+              "from": "next-req",
+              "to": "server-a"
+            },
+            {
+              "id": "path-b",
+              "kind": "arrow",
+              "from": "next-req",
+              "to": "server-b"
+            },
+            {
+              "id": "path-c",
+              "kind": "arrow",
+              "from": "next-req",
+              "to": "server-c"
+            },
+            {
+              "id": "question",
+              "kind": "label",
+              "means": "the open question of which server to choose",
+              "at": [
+                560,
+                150
+              ],
+              "text": "?"
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "server-a"
+            ],
+            [
+              0,
+              "show",
+              "queue",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              3,
+              "show",
+              "server-b"
+            ],
+            [
+              3,
+              "show",
+              "server-c"
+            ],
+            [
+              3,
+              "hide",
+              "queue"
+            ],
+            [
+              4.5,
+              "show",
+              "balancer"
+            ],
+            [
+              6.5,
+              "show",
+              "arrow-req"
+            ],
+            [
+              6.5,
+              "point",
+              "server-a"
+            ],
+            [
+              8,
+              "hide",
+              "arrow-req"
+            ],
+            [
+              9,
+              "show",
+              "next-req"
+            ],
+            [
+              9,
+              "show",
+              "path-a",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              9,
+              "show",
+              "path-b",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              9,
+              "show",
+              "path-c",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              9,
+              "show",
+              "question"
+            ]
+          ]
+        },
+        "after": {
+          "objects": [
+            {
+              "id": "balancer",
+              "kind": "box",
+              "means": "the load balancer choosing a server",
+              "at": [
+                350,
+                450
+              ],
+              "text": "Load balancer"
+            },
+            {
+              "id": "server-a",
+              "kind": "icon",
+              "means": "server A, one of three behind the balancer",
+              "at": [
+                1150,
+                250
+              ],
+              "icon": "server",
+              "text": "A"
+            },
+            {
+              "id": "server-b",
+              "kind": "icon",
+              "means": "server B, one of three behind the balancer",
+              "at": [
+                1150,
+                450
+              ],
+              "icon": "server",
+              "text": "B"
+            },
+            {
+              "id": "server-c",
+              "kind": "icon",
+              "means": "server C, one of three behind the balancer",
+              "at": [
+                1150,
+                650
+              ],
+              "icon": "server",
+              "text": "C"
+            },
+            {
+              "id": "queue",
+              "kind": "cells",
+              "means": "requests piling onto the single overwhelmed server",
+              "at": [
+                700,
+                250
+              ],
+              "items": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            {
+              "id": "arrow-req",
+              "kind": "arrow",
+              "from": "balancer",
+              "to": "server-a",
+              "text": "request"
+            },
+            {
+              "id": "next-req",
+              "kind": "icon",
+              "means": "the next request waiting to be assigned",
+              "at": [
+                350,
+                650
+              ],
+              "icon": "file",
+              "text": "Request"
+            },
+            {
+              "id": "path-a",
+              "kind": "arrow",
+              "from": "next-req",
+              "to": "server-a"
+            },
+            {
+              "id": "path-b",
+              "kind": "arrow",
+              "from": "next-req",
+              "to": "server-b"
+            },
+            {
+              "id": "path-c",
+              "kind": "arrow",
+              "from": "next-req",
+              "to": "server-c"
+            },
+            {
+              "id": "question",
+              "kind": "label",
+              "means": "the open question of which server to choose",
+              "at": [
+                560,
+                154
+              ],
+              "text": "?"
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "server-a"
+            ],
+            [
+              0,
+              "show",
+              "queue",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              3,
+              "show",
+              "server-b"
+            ],
+            [
+              3,
+              "show",
+              "server-c"
+            ],
+            [
+              3,
+              "hide",
+              "queue"
+            ],
+            [
+              4.5,
+              "show",
+              "balancer"
+            ],
+            [
+              6.5,
+              "show",
+              "arrow-req"
+            ],
+            [
+              6.5,
+              "point",
+              "server-a"
+            ],
+            [
+              8,
+              "hide",
+              "arrow-req"
+            ],
+            [
+              9,
+              "show",
+              "next-req"
+            ],
+            [
+              9,
+              "show",
+              "path-a",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              9,
+              "show",
+              "path-b",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              9,
+              "show",
+              "path-c",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              9,
+              "show",
+              "question"
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

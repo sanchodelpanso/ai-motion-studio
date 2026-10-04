@@ -1,3 +1,4 @@
+import { isPlanAccepted } from './edit.ts';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { compile, sample, type Compiled, type SceneDoc } from '../engine/index.ts';
 import { SceneRenderer } from '../render/SceneRenderer.ts';
@@ -340,7 +341,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   // A scene the sketch has not reached shows as a text card, and one edited since it was sketched shows its old
   // sketch: say which, and where to look.
   // Producing a plan nobody has accepted is allowed, but said: the explanation may still change.
-  const unaccepted = !!doc.brief && doc.review?.accepted?.revision !== (doc.review?.revision ?? 0);
+  const unaccepted = !!doc.brief && !isPlanAccepted(doc);
   const planWarning = unaccepted && <p className="hint warn-text plan-warning">The plan is {doc.review?.accepted ? 'changed since it was accepted' : 'not accepted yet'}: what is produced now may have to follow later edits. Review it in the Plan tab.</p>;
   const mj = sketch.job, ml = sketch.last, sketched = doc.mockPlan?.scenes[s.id];
   const outdated = !!doc.animatic?.compiled && !!sketched && sketched.hash !== contentHash(s);

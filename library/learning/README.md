@@ -46,3 +46,9 @@ or set it `deferred`) before relying on plans written with it.
 
 The fields of the New storyboard form, as JSON (see `ExplanationBrief` in `src/storyboard/types.ts`). They are
 starting points, not records: a board keeps its own copy of the brief it was written from.
+
+## Guidance snapshots
+
+Every planning or rewriting call preserves its assembled system instructions once under `snapshots/<hash>.json`, with the prompt version, card rules and skill. These are part of the research record: commit them with the boards and revisions that reference them. A hash alone cannot recover an earlier uncommitted prompt.
+
+Rewriting uses **current guidance**, which may differ from the original plan. The proposal displays its hash and source revision; accepting it records that provenance, including the original rewrite note, even when the creator edits the proposal first. Missing guidance files fail explicitly rather than silently running an unguided planner.

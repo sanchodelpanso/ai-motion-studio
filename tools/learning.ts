@@ -1,7 +1,7 @@
 // The planner's guidance on disk (library/learning, see its README): the evidence cards, the planning procedure,
 // the audience profiles and the example briefs. Read fresh for every plan, so an edit there changes the next plan
 // and never one already made: each plan is stamped with a hash of exactly the instructions it was given.
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { PLANNING_VERSION, planningSystem, slug, type PlanningGuidance } from '../src/storyboard/generate.ts';
@@ -22,6 +22,7 @@ interface Card { id: string; version: number; title: string; status: 'active' | 
 
 /** What a plan is written with: the guidance, the instructions made from it, and what identifies them. */
 export interface LoadedGuidance {
+  prompt: number;
   guidance: PlanningGuidance;
   system: string;
   /** A short hash of the instructions, the cards and skill in them included. */
@@ -31,7 +32,7 @@ export interface LoadedGuidance {
 }
 
 export async function loadGuidance(): Promise<LoadedGuidance> {
-  const files = (await readdir(PRINCIPLES_DIR).catch(() => [] as string[])).filter(f => f.endsWith('.json')).sort();
+  const files = (await readdir(PRINCIPLES_DIR)).filter(f => f.endsWith('.json')).sort();
   const cards: Card[] = [];
   for (const f of files) {
     const c = JSON.parse(await readFile(path.join(PRINCIPLES_DIR, f), 'utf8')) as Partial<Card>;
@@ -40,10 +41,36 @@ export async function loadGuidance(): Promise<LoadedGuidance> {
     }
     if (c.status === 'active') cards.push(c as Card);
   }
-  const skill = (await readFile(SKILL_FILE, 'utf8').catch(() => '')).replace(/^---[\s\S]*?---\s*/, '');
+  const skill = (await readFile(SKILL_FILE, 'utf8')).replace(/^---[\s\S]*?---\s*/, '');
+  if (!cards.length || !skill.trim()) throw new Error('Planning needs active evidence cards and a non-empty planning skill.');
   const guidance: PlanningGuidance = { cards: cards.map(({ id, version, title, rule, boundary }) => ({ id, version, title, rule, boundary })), skill };
   const system = planningSystem(guidance);
-  return { guidance, system, hash: createHash('sha256').update(`${PLANNING_VERSION}\n${system}`).digest('hex').slice(0, 12), cards: cards.map(c => `${c.id}@${c.version}`) };
+  const loaded = { prompt: PLANNING_VERSION, guidance, system, hash: guidanceHash(PLANNING_VERSION, system), cards: cards.map(c => `${c.id}@${c.version}`) };
+  const dir = path.join(LEARNING_DIR, 'snapshots');
+  await mkdir(dir, { recursive: true });
+  const previous = await readGuidanceSnapshot(loaded.hash);
+  if (previous) {
+    if (previous.system !== system) throw new Error('Guidance hash collision; the saved snapshot was not replaced.');
+  } else {
+    const tmp = path.join(dir, `${loaded.hash}.${process.pid}.${randomUUID()}.tmp`);
+    await writeFile(tmp, `${JSON.stringify(loaded, null, 2)}\n`);
+    await rename(tmp, path.join(dir, `${loaded.hash}.json`));
+  }
+  return loaded;
+}
+
+const guidanceHash = (prompt: number, system: string) => createHash('sha256').update(`${prompt}\n${system}`).digest('hex').slice(0, 12);
+
+/** A missing historical snapshot cannot be reconstructed from its hash. Never substitute today's rules. */
+export async function readGuidanceSnapshot(hash: string): Promise<LoadedGuidance | null> {
+  if (!/^[a-f0-9]{12}$/.test(hash)) throw fail(400, 'Invalid guidance hash.');
+  let raw: string;
+  try { raw = await readFile(path.join(LEARNING_DIR, 'snapshots', `${hash}.json`), 'utf8'); }
+  catch (e) { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null; throw e; }
+  const snapshot = JSON.parse(raw) as LoadedGuidance;
+  if (!Number.isInteger(snapshot.prompt) || typeof snapshot.system !== 'string' || !Array.isArray(snapshot.cards)
+    || snapshot.hash !== hash || guidanceHash(snapshot.prompt, snapshot.system) !== hash) throw new Error(`Guidance snapshot ${hash} is invalid.`);
+  return snapshot;
 }
 
 /** The earlier videos a brief builds on, as the planner is told of them: what each was and what it explained. */

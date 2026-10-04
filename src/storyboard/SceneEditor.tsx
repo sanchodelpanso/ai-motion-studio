@@ -1,9 +1,10 @@
 // Editing the scene in the player: its words, its timed beats and type, its length, by hand or rewritten from a
 // note by the engine that planned it. The preview applies the rules the save applies (src/storyboard/edit.ts), so
 // what is shown before saving is what is saved; every save is a revision of the plan, and sketches the scene again.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { RewriteOrigin } from './types.ts';
 import { planApi, type SceneRewrite } from './api.ts';
-import { applySceneEdit, cueLine, parseCueLines, spokenSeconds, type SceneEdit } from './edit.ts';
+import { applySceneEdit, isPlanAccepted, cueLine, parseCueLines, spokenSeconds, type SceneEdit } from './edit.ts';
 import { contentHash } from './mock-plan.ts';
 import { narrationText, parseNarrationText } from './narration.ts';
 import { usd } from './run-state.tsx';
@@ -59,15 +60,19 @@ export default function SceneEditor({ doc, index, onRefresh }: Props) {
   const [fields, setFields] = useState<Fields>(() => fieldsOf(scene));
   const [why, setWhy] = useState('');
   // The rewrite the form holds, when it came from one: saving it keeps its note and says a model wrote it.
-  const [fromRewrite, setFromRewrite] = useState<string | null>(null);
+  const [fromRewrite, setFromRewrite] = useState<RewriteOrigin | null>(null);
   const [note, setNote] = useState('');
   const [proposal, setProposal] = useState<SceneRewrite | null>(null);
   const [busy, setBusy] = useState<'' | 'saving' | 'rewriting'>('');
   const [error, setError] = useState('');
   const [said, setSaid] = useState('');
+  const context = `${doc.id}/${scene.id}/${revision}/${contentHash(scene)}`;
+  const currentContext = useRef(context);
+  currentContext.current = context;
+  const request = useRef(0);
+  useEffect(() => () => { request.current++; }, []);
   // A new scene, or the plan changing under the form (a save, a rewrite kept, another tab): start from what is saved.
-  useEffect(() => { setFields(fieldsOf(scene)); setFromRewrite(null); setError(''); }, [scene.id, revision, contentHash(scene)]);
-  useEffect(() => { setProposal(null); setNote(''); setSaid(''); }, [scene.id]);
+  useEffect(() => { request.current++; setFields(fieldsOf(scene)); setFromRewrite(null); setError(''); setProposal(null); setNote(''); setSaid(''); setBusy(''); }, [context]);
 
   const { edit, bad } = useMemo(() => editOf(fields, scene), [fields, scene]);
   const changed = Object.keys(edit).length > 0;
@@ -76,27 +81,38 @@ export default function SceneEditor({ doc, index, onRefresh }: Props) {
   const handFixed = !!doc.mockPlan?.scenes[scene.id]?.hand;
   const speak = spokenSeconds(parseNarrationText(fields.narration, scene.narration));
 
-  const save = async (change: SceneEdit, author: 'creator' | 'rewrite', reason: string) => {
+  const save = async (change: SceneEdit, author: 'creator' | 'rewrite', reason: string, origin?: RewriteOrigin) => {
+    if (origin && (origin.board !== doc.id || origin.scene !== scene.id || origin.revision !== revision)) {
+      setError('This rewrite belongs to an earlier scene or revision. Request a new rewrite.'); return;
+    }
+    const savingContext = context, token = ++request.current;
     setBusy('saving'); setError(''); setSaid('');
     try {
-      const r = await planApi.edit(doc.id, { revision, scene: scene.id, edit: change, author, ...(reason.trim() && { note: reason.trim() }) });
+      const r = await planApi.edit(doc.id, { revision, scene: scene.id, edit: change, author, ...(origin && { rewrite: origin }), ...(reason.trim() && { note: reason.trim() }) });
+      onRefresh();
+      if (currentContext.current !== savingContext || token !== request.current) return;
       setWhy(''); setProposal(null); setFromRewrite(null);
       setSaid(`Saved as revision ${r.doc.review?.revision ?? revision + 1}; the scene is being sketched again.${r.warnings.length ? ` ${r.warnings.join(' ')}` : ''}`);
-      onRefresh();
-    } catch (e) { setError((e as Error).message); }
-    finally { setBusy(''); }
+    } catch (e) { if (currentContext.current === savingContext && token === request.current) setError((e as Error).message); }
+    finally { if (currentContext.current === savingContext && token === request.current) setBusy(''); }
   };
   const rewrite = async () => {
+    const rewritingContext = context, token = ++request.current;
     setBusy('rewriting'); setError(''); setSaid(''); setProposal(null);
-    try { setProposal(await planApi.rewrite(doc.id, scene.id, note)); } catch (e) { setError((e as Error).message); }
-    finally { setBusy(''); }
+    try {
+      const result = await planApi.rewrite(doc.id, scene.id, note);
+      if (currentContext.current !== rewritingContext || token !== request.current) return;
+      if (result.board !== doc.id || result.scene !== scene.id || result.revision !== revision) { setError('The plan changed while this rewrite was requested. Reload and request it again.'); return; }
+      setProposal(result);
+    } catch (e) { if (currentContext.current === rewritingContext && token === request.current) setError((e as Error).message); }
+    finally { if (currentContext.current === rewritingContext && token === request.current) setBusy(''); }
   };
   const lines = proposal ? proposalLines(proposal, scene) : [];
   const after = preview?.doc, shift = after ? after.scenes[index].end - scene.end : 0;
 
   return (
     <aside className="notes scene-edit" aria-label={`Edit scene ${index + 1}`}>
-      <div className="n-head"><span className="n-num">Scene {pad2(index + 1)} · edit</span><span>Revision {revision}{doc.review?.accepted ? (doc.review.accepted.revision === revision ? ' · accepted' : ' · changed since accepted') : ''}</span></div>
+      <div className="n-head"><span className="n-num">Scene {pad2(index + 1)} · edit</span><span>Revision {revision}{doc.review?.accepted ? (isPlanAccepted(doc) ? ' · accepted' : ' · needs review') : ''}</span></div>
 
       <label className="vfield"><span className="field-label">Title</span>
         <input value={fields.title} onChange={set('title')} disabled={!!busy} /></label>
@@ -128,9 +144,9 @@ export default function SceneEditor({ doc, index, onRefresh }: Props) {
         {after && <p className="hint">The video runs {timecode(after.duration)}{shift ? `; every later scene moves ${shift > 0 ? 'later' : 'earlier'} by ${Math.abs(Math.round(shift * 10) / 10)} s` : ''}.</p>}
         {handFixed && <p className="hint warn-text">This scene's mock plan was fixed by hand: saving sketches the scene again and replaces that fix.</p>}
         <label className="vfield"><span className="field-label">Why<span>Optional · kept in the revision log</span></span>
-          <input value={why} onChange={e => setWhy(e.target.value)} disabled={!!busy} placeholder={fromRewrite ? `Rewritten: ${fromRewrite}` : 'e.g. Too basic for this audience; hold on the formula'} /></label>
+          <input value={why} onChange={e => setWhy(e.target.value)} disabled={!!busy} placeholder={fromRewrite ? `Rewritten: ${fromRewrite.note}` : 'e.g. Too basic for this audience; hold on the formula'} /></label>
         <div className="actions">
-          <button className="go" disabled={!!busy || !!bad.length || !preview?.doc} onClick={() => save(edit, fromRewrite ? 'rewrite' : 'creator', why || fromRewrite || '')}>{busy === 'saving' ? 'Saving…' : 'Save the scene'}</button>
+          <button className="go" disabled={!!busy || !!bad.length || !preview?.doc} onClick={() => save(edit, fromRewrite ? 'rewrite' : 'creator', why || fromRewrite?.note || '', fromRewrite ?? undefined)}>{busy === 'saving' ? 'Saving…' : 'Save the scene'}</button>
           <button className="quiet" disabled={!!busy} onClick={() => { setFields(fieldsOf(scene)); setFromRewrite(null); }}>Undo changes</button>
         </div>
       </>}
@@ -145,18 +161,19 @@ export default function SceneEditor({ doc, index, onRefresh }: Props) {
               placeholder="What should change, e.g. Too basic: they know what an index is. Spend the time on why no search is needed." />
             <div className="actions">
               <button className="quiet" disabled={!!busy || !note.trim()} onClick={rewrite}>{busy === 'rewriting' ? 'Rewriting…' : 'Rewrite this scene'}</button>
-              <span className="hint">{busy === 'rewriting' ? 'The engine that planned it is rewriting it with the same guidance; a minute or two.' : 'Nothing is saved until you keep it.'}</span>
+              <span className="hint">{busy === 'rewriting' ? 'The engine that planned it is rewriting it with the current planning guidance; a minute or two.' : 'Nothing is saved until you keep it.'}</span>
             </div>
           </>
           : <p className="hint">This storyboard was not planned from a brief, so it can be edited by hand only.</p>}
         {proposal && (
           <div className="proposal">
+            <p className="hint">Requested at revision {proposal.revision} · guidance {proposal.guidance.hash}{proposal.guidance.hash !== doc.guidance?.hash ? " (different from the original plan)" : ""}</p>
             {lines.length
               ? lines.map(l => <div key={l.field} className="proposal-field"><div className="field-label">{l.field}</div><div className="proposal-pair"><pre className="before">{l.before || '—'}</pre><pre className="after">{l.after || '—'}</pre></div></div>)
               : <p className="hint">The rewrite came back the same as the scene.</p>}
             <div className="actions">
-              <button className="go" disabled={!!busy || !lines.length} onClick={() => save(proposal.edit, 'rewrite', note)}>Keep the rewrite</button>
-              <button className="quiet" disabled={!!busy || !lines.length} onClick={() => { setFields(fieldsOf(proposal.edit)); setFromRewrite(note); setProposal(null); }}>Edit it first</button>
+              <button className="go" disabled={!!busy || !lines.length} onClick={() => save(proposal.edit, 'rewrite', proposal.note, proposal)}>Keep the rewrite</button>
+              <button className="quiet" disabled={!!busy || !lines.length} onClick={() => { setFields(fieldsOf(proposal.edit)); setFromRewrite(proposal); setProposal(null); }}>Edit it first</button>
               <button className="quiet" disabled={!!busy} onClick={() => setProposal(null)}>Discard</button>
               {proposal.cost ? <span className="hint">≈ {usd(proposal.cost)} at API prices</span> : null}
             </div>
