@@ -111,10 +111,20 @@ function toneColour(tone: string | undefined, legend: StoryboardDoc['legend']): 
   if (!tone) return undefined;
   const own = ({ accent: 'accent', highlight: 'accent', warn: 'warn', muted: 'muted' } as Record<string, string>)[tone.toLowerCase()];
   if (own) return own;
-  // By its label ("Amber: the slow server"), its name ("Amber") or what it means ("the slow server").
-  const want = tone.toLowerCase().trim(), parts = (l: { label: string }) => l.label.toLowerCase().split(/\s*[:—–]\s*/);
-  return legend.find(l => l.label.toLowerCase() === want || parts(l)[0] === want || parts(l).slice(1).join(': ') === want)?.color;
+  // By its label ("Teal: RAM (on the desk)"), its name ("Teal") or what it means, whole ("RAM (on the desk)"), without
+  // its aside ("RAM", "on the desk") or up to its first comma ("storage" for "storage, SSD or hard drive").
+  const want = tone.toLowerCase().trim();
+  return legend.find(l => toneNames(l.label).includes(want))?.color;
 }
+
+function toneNames(label: string): string[] {
+  const parts = label.toLowerCase().split(/\s*[:—–]\s*/), meaning = parts.slice(1).join(': ');
+  const bare = meaning.replace(/\s*\([^)]*\)\s*/g, ' ').trim(), aside = [...meaning.matchAll(/\(([^)]*)\)/g)].map(m => m[1].trim());
+  return [label.toLowerCase(), parts[0], meaning, bare, bare.split(/\s*,\s*/)[0], ...aside].filter(Boolean);
+}
+
+/** The tones a mock can use, for an error that names a wrong one. */
+const tonesHint = (legend: StoryboardDoc['legend']) => [...legend.map(l => l.label), 'accent', 'warn', 'muted'].join('; ');
 
 export interface MockCheck {
   plan?: MockScene;
@@ -247,7 +257,7 @@ export function checkMockScene(raw: unknown, scene: StoryScene, legend: Storyboa
     if (o.size !== undefined && !(pair(o.size) && o.size[0] > 0 && o.size[1] > 0 && o.size[0] <= W && o.size[1] <= H)) errors.push(`${at}.size must be [width, height] in px.`);
     if (o.text !== undefined && (typeof o.text !== 'string' || o.text.length > MAX_TEXT)) errors.push(`${at}.text must be at most ${MAX_TEXT} characters.`);
     if (o.font !== undefined && !(finite(o.font) && o.font >= 14 && o.font <= 160)) errors.push(`${at}.font must be 14 to 160 px.`);
-    if (o.tone !== undefined && (typeof o.tone !== 'string' || !toneColour(o.tone, legend))) errors.push(`${at}.tone "${o.tone}" is not a meaning of the colour language (${[...legend.map(l => l.label), 'accent', 'warn', 'muted'].join('; ')}).`);
+    if (o.tone !== undefined && (typeof o.tone !== 'string' || !toneColour(o.tone, legend))) errors.push(`${at}.tone "${o.tone}" is not a meaning of the colour language (${tonesHint(legend)}).`);
     if (o.kind === 'cells' && !(Array.isArray(o.items) && o.items.length && o.items.length <= MAX_CELLS && o.items.every(v => typeof v === 'string' && v.length <= 16))) errors.push(`${at}.items must be 1 to ${MAX_CELLS} cell values, each text of at most 16 characters.`);
     if (o.kind === 'cells' && o.columns !== undefined && !(Number.isInteger(o.columns) && o.columns > 0)) errors.push(`${at}.columns must be a whole number.`);
     if ((o.kind === 'box' || o.kind === 'label') && !(typeof o.text === 'string' && o.text.trim())) errors.push(`${at} needs its text.`);
@@ -290,7 +300,7 @@ export function checkMockScene(raw: unknown, scene: StoryScene, legend: Storyboa
     if (verb === 'move' && target.object?.kind === 'arrow') errors.push(`${label}: an arrow follows its ends; move them instead.`);
     if (verb === 'set' && !((typeof a.text === 'string' && a.text.length <= MAX_TEXT) || finite(a.value))) errors.push(`${label}: set needs {"text": "…"} or {"value": n}.`);
     if (verb === 'count' && !(target.object?.kind === 'number' && finite(a.to))) errors.push(`${label}: count needs a number object and {"to": n}.`);
-    if (verb === 'highlight' && a.tone !== undefined && !(typeof a.tone === 'string' && toneColour(a.tone, legend))) errors.push(`${label}: tone "${String(a.tone)}" is not a meaning of the colour language.`);
+    if (verb === 'highlight' && a.tone !== undefined && !(typeof a.tone === 'string' && toneColour(a.tone, legend))) errors.push(`${label}: tone "${String(a.tone)}" is not a meaning of the colour language (${tonesHint(legend)}).`);
     if (a.dur !== undefined && !(finite(a.dur) && a.dur > 0 && a.dur <= 10)) errors.push(`${label}: dur is 0 to 10 seconds.`);
     if (a.stagger !== undefined && !(finite(a.stagger) && a.stagger >= 0 && a.stagger <= 1)) errors.push(`${label}: stagger is 0 to 1 second.`);
     plan.steps.push([r1(t), verb as MockVerb, ref as string, ...(Object.keys(a).length ? [a] : [])] as MockStep);
@@ -499,7 +509,7 @@ OBJECTS (each has an id: lowercase letters, digits, - and _, and "means": what i
 - group: {"id", "kind": "group", "means", "at": [x, y], "size": [w, h], "text"?}: a dashed frame around things that belong together, titled.
 - icon: {"id", "kind": "icon", "means", "at": [x, y], "icon": one of ${MOCK_ICONS.join(', ')}, "text"?: caption, "size"?: [w, h]}.
 - plot: {"id", "kind": "plot", "means", "at": [x, y], "size": [w, h], "points": [[x, y], …] from 0 to 1, "line"?: true, "text"?: caption}.
-- "tone": a meaning of the colour language, by its label, to colour a thing that carries that meaning. Nothing else has colour.
+- "tone": a meaning of the colour language, by its colour's name ("Amber"), to colour a thing that carries that meaning. Nothing else has colour.
 
 STEPS: [seconds into the scene, verb, target, {arguments}?], in time order
 - show: fades an object in. Every object appears only when shown. Cells can come one by one: {"stagger": 0.1}.

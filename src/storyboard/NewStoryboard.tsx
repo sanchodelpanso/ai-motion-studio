@@ -1,17 +1,22 @@
-// Planning a new storyboard from a brief: what the video explains, to whom, and what the plan must get right. The
-// planning runs in the API process, so it carries on if the dialog is closed or the page reloads; the page
-// follows it and opens the storyboard when it is saved. Its mock is sketched as soon as it is saved; the look is
-// chosen after, and the video produced in it in 2D or 3D.
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { boardApi, newBoardApi, type BoardDone, type BoardJob, type StoryboardSummary } from './api.ts';
+// New storyboard, a page of its own: what the video explains, to whom, what the plan must get right, and the
+// looks to try it in. The brief's lists are points that can be edited, removed, dragged from one section to
+// another (or moved with their ⇄ menu) and added anywhere. A fast model can fill the audience, the objective and
+// the facts in from the description: its points come in marked as suggestions beside the creator's own, never in
+// their place. The planning runs in the API process, so it carries on if the page is closed or reloaded; the page
+// follows it and opens the storyboard when it is saved. Its mock is sketched as soon as it is saved.
+import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent } from 'react';
+import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
+import LookPreview from '../looks/LookPreview.tsx';
+import { boardApi, newBoardApi, type BoardDone, type BoardJob, type BriefPoints, type BriefSuggestion, type StoryboardSummary } from './api.ts';
 import { ENGINE_LABEL, EnginePicker, store, useEngine } from './engine.tsx';
 import { BOARD_MINUTES } from './generate.ts';
-import { pad2, type AudienceProfile, type ExplanationBrief, type HookMode, type ProductionTarget } from './types.ts';
+import { took, usd } from './run-state.tsx';
+import { MAX_LOOK_PICKS, pad2, pointsOf, type AudienceProfile, type ExplanationBrief, type HookMode, type ProductionTarget } from './types.ts';
 
-const DRAFT = 'cs-motion.storyboard.brief';
+const DRAFT = 'cs-motion.storyboard.new-brief';
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const kilo = (n: number) => n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
-const took = (s: number) => `${Math.floor(s / 60)}:${pad2(Math.floor(s % 60))}`;
+const clock = (s: number) => `${Math.floor(s / 60)}:${pad2(Math.floor(s % 60))}`;
 
 /** The storyboard being written in the dev server, followed until it ends; `onSaved` hears the new one's name. */
 export function useBoardJob(onSaved: (name: string) => void) {
@@ -50,8 +55,6 @@ export function useBoardJob(onSaved: (name: string) => void) {
   return { job, last, start, cancel };
 }
 
-export type BoardJobState = ReturnType<typeof useBoardJob>;
-
 /** What the planner is doing, in words. */
 export function jobLine(job: BoardJob) {
   const retry = job.attempt > 1 ? `Fixing what was wrong (try ${job.attempt}) · ` : '';
@@ -60,42 +63,101 @@ export function jobLine(job: BoardJob) {
   return `${retry}Working out the explanation…`;
 }
 
-/** The form as typed: lists one item to a line, a fact's source after " | ". */
+type Section = 'knows' | 'newTo' | 'about' | 'objective' | 'misconceptions' | 'facts' | 'leaveOut';
+/** One point of a list. A fact has a source and is checked by the creator or taken as supplied; `ai` marks a suggestion. */
+interface Point { id: string; text: string; source?: string; checked?: boolean; ai?: boolean }
+type Points = Record<Section, Point[]>;
+
+const SECTIONS: Record<Section, { label: string; hint: string; placeholder: string }> = {
+  knows: { label: 'They know', hint: 'Taken as known', placeholder: 'What they can be assumed to know' },
+  newTo: { label: 'New to them', hint: 'Introduced before it is relied on', placeholder: 'An idea or term the video introduces' },
+  about: { label: 'About them', hint: 'Who they are, why they watch', placeholder: 'Their context or what they want' },
+  objective: { label: 'Objective', hint: 'Empty: the plan chooses one', placeholder: 'What the viewer can explain afterwards' },
+  misconceptions: { label: 'Misconceptions to correct', hint: 'Each gets a review finding', placeholder: 'A mistaken idea the plan corrects' },
+  facts: { label: 'Facts the plan must agree with', hint: 'A source after “ | ” · ✓ checked', placeholder: 'A fact | where to check it' },
+  leaveOut: { label: 'Leave out', hint: 'Not covered', placeholder: 'A topic the plan must not cover' },
+};
+const WHO: Section[] = ['knows', 'newTo', 'about'];
+const RIGHT: Section[] = ['objective', 'misconceptions', 'facts', 'leaveOut'];
+const ALL: Section[] = [...WHO, ...RIGHT];
+/** A brief list holds at most this many (MAX_BRIEF_ITEMS in types.ts). */
+const MAX_POINTS = 20;
+
+const newId = () => Math.random().toString(36).slice(2, 10);
+const point = (text: string, more: Partial<Point> = {}): Point => ({ id: newId(), text, ...more });
+const emptyPoints = (): Points => ({ knows: [], newTo: [], about: [], objective: [], misconceptions: [], facts: [], leaveOut: [] });
+
+/** What was typed or pasted into a section: one point to a line, a fact's source after " | ". */
+function typed(section: Section, value: string): Point[] {
+  return pointsOf(value).map(line => {
+    if (section !== 'facts') return point(line);
+    const [statement, ...source] = line.split(' | ');
+    return point(statement.trim(), { ...(source.length && { source: source.join(' | ').trim() }), checked: true });
+  });
+}
+
+/** `id` taken out of its section and put in `to`, before `before` or last; a full section takes nothing. */
+function movePoint(points: Points, id: string, to: Section, before?: string): Points {
+  const from = ALL.find(s => points[s].some(p => p.id === id));
+  if (!from || before === id || (from !== to && points[to].length >= MAX_POINTS)) return points;
+  const moving = points[from].find(p => p.id === id)!;
+  const next = { ...points, [from]: points[from].filter(p => p.id !== id) };
+  const list = [...next[to]], at = before ? list.findIndex(p => p.id === before) : -1;
+  list.splice(at < 0 ? list.length : at, 0, moving);
+  return { ...next, [to]: list };
+}
+
+/** The page as typed. */
 interface Draft {
-  topic: string; minutes: number; look: string; target: '' | ProductionTarget;
-  profile: string; audience: string; knows: string; newTo: string; notes: string;
-  buildsOn: string[]; objective: string; misconceptions: string; facts: string; checked: boolean; leaveOut: string;
-  hook: HookMode; hookText: string; language: string; question: string; reasoning: string;
+  topic: string; minutes: number; language: string; target: '' | ProductionTarget;
+  profile: string; audience: string; points: Points; buildsOn: string[];
+  hook: HookMode; hookText: string; question: string; reasoning: string;
+  looks: { look: string; version: string }[];
 }
 const EMPTY: Draft = {
-  topic: '', minutes: 3, look: '', target: '', profile: '', audience: '', knows: '', newTo: '', notes: '',
-  buildsOn: [], objective: '', misconceptions: '', facts: '', checked: true, leaveOut: '', hook: 'auto', hookText: '', language: 'English', question: '', reasoning: '',
+  topic: '', minutes: 3, language: 'English', target: '', profile: '', audience: '', points: emptyPoints(), buildsOn: [],
+  hook: 'auto', hookText: '', question: '', reasoning: '', looks: [],
 };
-const lines = (text: string) => text.split('\n').map(l => l.trim()).filter(Boolean);
 
-/** A brief as the form shows it. */
+/** The draft kept in this browser; the dialog's topic carries over to a first one. */
+function savedDraft(): Draft {
+  const saved = store.get<Partial<Draft> | null>(DRAFT, null);
+  if (saved) return { ...EMPTY, ...saved, points: { ...emptyPoints(), ...saved.points } };
+  return { ...EMPTY, topic: store.get<{ topic?: string }>('cs-motion.storyboard.brief', {}).topic ?? '' };
+}
+
+const profilePoints = (p: AudienceProfile, points: Points): Points =>
+  ({ ...points, knows: p.knows.map(t => point(t)), newTo: p.newTo.map(t => point(t)), about: pointsOf(p.notes).map(t => point(t)) });
+
+/** A brief as the page shows it. */
 function draftOf(b: ExplanationBrief, keep: Draft): Draft {
+  const of = (items: string[] = []) => items.map(t => point(t));
   return {
-    ...keep, topic: b.topic, minutes: (BOARD_MINUTES as readonly number[]).includes(b.minutes) ? b.minutes : keep.minutes,
-    profile: b.audience.profile ?? '', audience: b.audience.name, knows: b.audience.knows.join('\n'), newTo: b.audience.newTo.join('\n'), notes: b.audience.notes ?? '',
-    buildsOn: b.buildsOn ?? [], objective: b.objective ?? '', misconceptions: (b.misconceptions ?? []).join('\n'),
-    facts: (b.facts ?? []).map(f => f.source ? `${f.statement} | ${f.source}` : f.statement).join('\n'), checked: (b.facts ?? []).every(f => f.status === 'checked'),
-    leaveOut: (b.leaveOut ?? []).join('\n'), hook: b.hook?.mode ?? 'auto', hookText: b.hook?.text ?? '', language: b.language ?? 'English',
-    question: b.check?.question ?? '', reasoning: b.check?.reasoning ?? '',
+    ...keep, topic: b.topic, minutes: (BOARD_MINUTES as readonly number[]).includes(b.minutes) ? b.minutes : keep.minutes, language: b.language ?? 'English',
+    profile: b.audience.profile ?? '', audience: b.audience.name, buildsOn: b.buildsOn ?? [],
+    points: {
+      knows: of(b.audience.knows), newTo: of(b.audience.newTo), about: of(pointsOf(b.audience.notes)), objective: of(pointsOf(b.objective)),
+      misconceptions: of(b.misconceptions), leaveOut: of(b.leaveOut),
+      facts: (b.facts ?? []).map(f => point(f.statement, { ...(f.source && { source: f.source }), checked: f.status === 'checked' })),
+    },
+    hook: b.hook?.mode ?? 'auto', hookText: b.hook?.text ?? '', question: b.check?.question ?? '', reasoning: b.check?.reasoning ?? '',
   };
 }
 
-/** The form as a brief, leaving out what was left empty. */
+const textsOf = (d: Draft, s: Section) => d.points[s].map(p => p.text.trim()).filter(Boolean);
+
+/** The page as a brief, leaving out what was left empty. Points join one to a line where the brief keeps text. */
 function briefOf(d: Draft): ExplanationBrief {
-  const facts = lines(d.facts).map(l => { const [statement, ...source] = l.split(' | '); return { statement: statement.trim(), ...(source.length && { source: source.join(' | ').trim() }), status: d.checked ? 'checked' as const : 'supplied' as const }; });
+  const t = (s: Section) => textsOf(d, s);
+  const facts = d.points.facts.filter(p => p.text.trim()).map(p => ({ statement: p.text.trim(), ...(p.source?.trim() && { source: p.source.trim() }), status: p.checked ? 'checked' as const : 'supplied' as const }));
   return {
     topic: d.topic.trim(),
-    audience: { ...(d.profile && { profile: d.profile }), name: d.audience.trim(), knows: lines(d.knows), newTo: lines(d.newTo), ...(d.notes.trim() && { notes: d.notes.trim() }) },
+    audience: { ...(d.profile && { profile: d.profile }), name: d.audience.trim(), knows: t('knows'), newTo: t('newTo'), ...(t('about').length && { notes: t('about').join('\n') }) },
     ...(d.buildsOn.length && { buildsOn: d.buildsOn }),
-    ...(d.objective.trim() && { objective: d.objective.trim() }),
-    ...(lines(d.misconceptions).length && { misconceptions: lines(d.misconceptions) }),
+    ...(t('objective').length && { objective: t('objective').join('\n') }),
+    ...(t('misconceptions').length && { misconceptions: t('misconceptions') }),
     ...(facts.length && { facts }),
-    ...(lines(d.leaveOut).length && { leaveOut: lines(d.leaveOut) }),
+    ...(t('leaveOut').length && { leaveOut: t('leaveOut') }),
     hook: { mode: d.hook, ...(d.hook === 'supplied' && { text: d.hookText.trim() }) },
     minutes: d.minutes,
     ...(d.language.trim() && { language: d.language.trim() }),
@@ -105,187 +167,422 @@ function briefOf(d: Draft): ExplanationBrief {
 
 const HOOKS: { id: HookMode; label: string }[] = [{ id: 'auto', label: 'If it helps' }, { id: 'supplied', label: 'This one' }, { id: 'none', label: 'None' }];
 
-export default function NewStoryboard({ open, onClose, state }: { open: boolean; onClose(): void; state: BoardJobState }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  // A draft from before briefs was a prompt: it becomes the topic.
-  const [draft, setDraft] = useState<Draft>(() => {
-    const saved = store.get<Partial<Draft>>(DRAFT, {}), old = store.get<{ prompt?: string; minutes?: number; look?: string }>('cs-motion.storyboard.new', {});
-    return { ...EMPTY, ...(old.prompt && { topic: old.prompt }), ...(old.minutes && { minutes: old.minutes }), ...(old.look && { look: old.look }), ...saved };
-  });
+interface ChipProps {
+  p: Point;
+  section: Section;
+  disabled: boolean;
+  /** A point is being dragged, and this one is where it would land (before it). */
+  target: boolean;
+  dragged: boolean;
+  onDrag(id: string | null): void;
+  onOver(id: string): void;
+  onChange(change: Partial<Point>): void;
+  onRemove(): void;
+  onMove(to: Section): void;
+}
+
+/** A point: click its words to edit them, drag it or use ⇄ to move it, × to remove it. */
+function Chip({ p, section, disabled, target, dragged, onDrag, onOver, onChange, onRemove, onMove }: ChipProps) {
+  const [editing, setEditing] = useState<string | null>(null);
+  const closed = useRef(false);
+  const edit = () => { closed.current = false; setEditing(section === 'facts' && p.source ? `${p.text} | ${p.source}` : p.text); };
+  const finish = (keep: boolean) => {
+    if (closed.current || editing === null) return;
+    closed.current = true;
+    const [next] = keep ? typed(section, editing) : [];
+    setEditing(null);
+    if (!keep) return;
+    if (!next) return onRemove();
+    // Edited words are the creator's own: no longer a suggestion.
+    if (next.text !== p.text || next.source !== p.source) onChange({ text: next.text, source: next.source, ai: false });
+  };
+
+  if (editing !== null) {
+    return (
+      <li className="chip editing">
+        <input autoFocus value={editing} aria-label={`Edit the point in ${SECTIONS[section].label}`} onChange={e => setEditing(e.target.value)} onBlur={() => finish(true)}
+          onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); finish(true); } if (e.key === 'Escape') { e.preventDefault(); finish(false); } }} />
+      </li>
+    );
+  }
+  return (
+    <li className={`chip${p.ai ? ' ai' : ''}${dragged ? ' dragged' : ''}${target ? ' target' : ''}`} draggable={!disabled}
+      title={p.ai ? 'Suggested by AI: keep it, edit it, move it or remove it' : undefined}
+      // Marked as dragged a frame later, once the browser has taken its picture of the point to drag.
+      onDragStart={e => { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', p.text); requestAnimationFrame(() => onDrag(p.id)); }}
+      onDragEnd={() => onDrag(null)}
+      onDragOver={() => onOver(p.id)}>
+      {section === 'facts' && (
+        <button type="button" className="chip-check" aria-pressed={!!p.checked} disabled={disabled} onClick={() => onChange({ checked: !p.checked })}
+          title={p.checked ? 'You checked this fact. Click if you have not.' : 'Taken as supplied. Click once you have checked it.'}>✓</button>
+      )}
+      {p.ai && <span className="chip-ai" aria-label="Suggested">✦</span>}
+      <button type="button" className="chip-text" disabled={disabled} onClick={edit} title="Edit">
+        {p.text}{section === 'facts' && p.source && <span className="chip-source"> · {p.source}</span>}
+      </button>
+      <details className="chip-move" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }}
+        onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus(); } }}>
+        <summary className="chip-icon" aria-label="Move to another section" title="Move to another section">⇄</summary>
+        <div className="chip-menu">
+          {ALL.filter(s => s !== section).map(s => <button key={s} type="button" disabled={disabled} onClick={() => onMove(s)}>{SECTIONS[s].label}</button>)}
+        </div>
+      </details>
+      <button type="button" className="chip-icon" disabled={disabled} onClick={onRemove} aria-label="Remove" title="Remove">×</button>
+    </li>
+  );
+}
+
+interface SectionProps {
+  section: Section;
+  points: Points;
+  disabled: boolean;
+  dragging: string | null;
+  onDrag(id: string | null): void;
+  setPoints(change: (points: Points) => Points): void;
+}
+
+/** A list of the brief as points, with a field to add more and room to drop a point dragged from another list. */
+function PointSection({ section, points, disabled, dragging, onDrag, setPoints }: SectionProps) {
+  const meta = SECTIONS[section], list = points[section], full = list.length >= MAX_POINTS;
+  const [adding, setAdding] = useState('');
+  // While a point is dragged over this list: the point it would land before, or '' for last.
+  const [over, setOver] = useState<string | null>(null);
+  useEffect(() => { if (!dragging) setOver(null); }, [dragging]);
+
+  const add = (value: string) => {
+    const fresh = typed(section, value);
+    if (fresh.length) setPoints(all => ({ ...all, [section]: [...all[section], ...fresh].slice(0, MAX_POINTS) }));
+    setAdding('');
+  };
+  const paste = (e: ClipboardEvent<HTMLInputElement>) => {
+    const text = e.clipboardData.getData('text');
+    if (!text.includes('\n')) return;
+    e.preventDefault();
+    add(`${adding}${text}`);
+  };
+  const dragOver = (e: DragEvent<HTMLDivElement>) => {
+    if (!dragging) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    if (!(e.target as HTMLElement).closest('.chip')) setOver('');
+  };
+  const drop = (e: DragEvent<HTMLDivElement>) => {
+    if (!dragging) return;
+    e.preventDefault();
+    setPoints(all => movePoint(all, dragging, section, over || undefined));
+    onDrag(null);
+  };
+  const update = (id: string, change: Partial<Point>) => setPoints(all => ({ ...all, [section]: all[section].map(p => p.id === id ? { ...p, ...change } : p) }));
+  const remove = (id: string) => setPoints(all => ({ ...all, [section]: all[section].filter(p => p.id !== id) }));
+
+  return (
+    <div className={`points${over !== null ? ' over' : ''}`} data-section={section} onDragOver={dragOver} onDrop={drop}
+      onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOver(null); }}>
+      <div className="field-label">{meta.label}<span>{meta.hint}</span></div>
+      <ul className="chips" aria-label={meta.label}>
+        {list.map(p => (
+          <Chip key={p.id} p={p} section={section} disabled={disabled} dragged={dragging === p.id} target={over === p.id && dragging !== p.id}
+            onDrag={onDrag} onOver={id => setOver(id)} onChange={change => update(p.id, change)} onRemove={() => remove(p.id)}
+            onMove={to => setPoints(all => movePoint(all, p.id, to))} />
+        ))}
+        <li className={`chip-add${over === '' ? ' target' : ''}`}>
+          <input value={adding} disabled={disabled || full} aria-label={`Add to ${meta.label}`} placeholder={full ? `${MAX_POINTS} points at most` : `+ ${meta.placeholder}`}
+            onChange={e => setAdding(e.target.value)} onPaste={paste} onBlur={() => { if (adding.trim()) add(adding); }}
+            onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => { if (e.key === 'Enter') { e.preventDefault(); add(adding); } }} />
+        </li>
+      </ul>
+    </div>
+  );
+}
+
+/** The look library as a grid of previews; up to MAX_LOOK_PICKS are picked to try the video in first. */
+function LookPicks({ picked, disabled, onChange }: { picked: Draft['looks']; disabled: boolean; onChange(change: (picked: Draft['looks']) => Draft['looks']): void }) {
+  const [looks, setLooks] = useState<LibraryLookSummary[] | null>(null);
+  const [hovered, setHovered] = useState('');
+  useEffect(() => {
+    libraryApi.list().then(list => {
+      setLooks(list);
+      // A look gone from the library since it was picked is let go.
+      onChange(all => all.every(p => list.some(l => l.id === p.look)) ? all : all.filter(p => list.some(l => l.id === p.look)));
+    }).catch(() => setLooks([]));
+  }, []);
+  if (!looks) return <p className="hint">Loading the look library…</p>;
+  if (!looks.length) return <p className="hint">No looks in the library yet. <a href="/looks.html">Make one</a>, or choose a look on the board later.</p>;
+  const full = picked.length >= MAX_LOOK_PICKS;
+  return (
+    <div className="look-picks" role="group" aria-label="Looks to try">
+      {looks.map(l => {
+        const n = picked.findIndex(p => p.look === l.id), on = n >= 0, off = disabled || (!on && full);
+        return (
+          <button key={l.id} type="button" className={`look-pick${on ? ' on' : ''}`} aria-pressed={on} aria-disabled={off}
+            title={!on && full ? `Up to ${MAX_LOOK_PICKS} looks: unpick one to pick this one` : `${on ? 'Unpick' : 'Pick'} "${l.name}"`}
+            onClick={() => { if (!off) onChange(all => on ? all.filter(p => p.look !== l.id) : [...all, { look: l.id, version: l.version }]); }}
+            onMouseEnter={() => setHovered(l.id)} onMouseLeave={() => setHovered('')} onFocus={() => setHovered(l.id)} onBlur={() => setHovered('')}>
+            <span className="look-pick-frame">
+              <LookPreview look={l} playing={hovered === l.id} />
+              {on && <span className="look-pick-n">{n + 1}</span>}
+            </span>
+            <span className="look-pick-name">{l.name}</span>
+            <span className="look-pick-meta">{l.version}{l.drawn ? ' · 2D' : ''}{l.stills.length ? ' · 3D' : ''}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+const Brand = () => <div className="brand"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>CS Motion</div>;
+
+export default function NewStoryboardPage() {
+  const [draft, setDraft] = useState<Draft>(savedDraft);
   const [profiles, setProfiles] = useState<AudienceProfile[]>([]);
   const [examples, setExamples] = useState<{ id: string; brief: ExplanationBrief }[]>([]);
   const [boards, setBoards] = useState<StoryboardSummary[]>([]);
   const [error, setError] = useState('');
-  const [saved, setSaved] = useState('');
+  const [said, setSaid] = useState('');
+  const [dragging, setDragging] = useState<string | null>(null);
+  const [suggesting, setSuggesting] = useState<number | null>(null);
+  const [suggested, setSuggested] = useState<BriefSuggestion | null>(null);
   const [now, setNow] = useState(Date.now());
   // Writing needs no tools, so any local model will do.
   const choice = useEngine({ tools: false });
+  const state = useBoardJob(useCallback((name: string) => { location.href = `/storyboard.html?board=${encodeURIComponent(name)}`; }, []));
   const { job, last } = state;
 
   useEffect(() => { store.set(DRAFT, draft); }, [draft]);
   useEffect(() => {
-    const d = dialog.current!;
-    if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
-    if (!open) return;
     newBoardApi.profiles().then(list => {
       setProfiles(list);
       // A first brief starts from the default audience.
-      setDraft(d => d.audience || !list[0] ? d : { ...d, profile: list[0].id, audience: list[0].name, knows: list[0].knows.join('\n'), newTo: list[0].newTo.join('\n'), notes: list[0].notes ?? '' });
+      setDraft(d => d.audience || !list[0] ? d : { ...d, profile: list[0].id, audience: list[0].name, points: profilePoints(list[0], d.points) });
     }).catch(() => undefined);
     newBoardApi.briefs().then(setExamples).catch(() => undefined);
     boardApi.list().then(setBoards).catch(() => undefined);
-  }, [open]);
+  }, []);
   useEffect(() => {
-    if (!job) return;
+    if (!job && suggesting === null) return;
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
-  }, [job?.id]);
+  }, [job?.id, suggesting]);
 
   const set = (change: Partial<Draft>) => setDraft(d => ({ ...d, ...change }));
+  // An edit to who it is for is no longer the profile as saved.
+  const setPoints = useCallback((change: (points: Points) => Points) => setDraft(d => {
+    const points = change(d.points);
+    return { ...d, points, ...(WHO.some(s => points[s] !== d.points[s]) && { profile: '' }) };
+  }), []);
+  const setLooks = useCallback((change: (picked: Draft['looks']) => Draft['looks']) => setDraft(d => { const looks = change(d.looks); return looks === d.looks ? d : { ...d, looks }; }), []);
+
   const pickProfile = (id: string) => {
     const p = profiles.find(x => x.id === id);
-    if (p) set({ profile: p.id, audience: p.name, knows: p.knows.join('\n'), newTo: p.newTo.join('\n'), notes: p.notes ?? '' });
+    if (p) setDraft(d => ({ ...d, profile: p.id, audience: p.name, points: profilePoints(p, d.points) }));
   };
   const saveProfile = async () => {
-    setError(''); setSaved('');
+    setError(''); setSaid('');
     try {
-      const p = await newBoardApi.saveProfile({ name: draft.audience, knows: lines(draft.knows), newTo: lines(draft.newTo), ...(draft.notes.trim() && { notes: draft.notes.trim() }) });
+      const about = textsOf(draft, 'about');
+      const p = await newBoardApi.saveProfile({ name: draft.audience, knows: textsOf(draft, 'knows'), newTo: textsOf(draft, 'newTo'), ...(about.length && { notes: about.join('\n') }) });
       setProfiles(list => [...list.filter(x => x.id !== p.id), p]);
       set({ profile: p.id });
-      setSaved(`Saved as the profile “${p.name}”.`);
+      setSaid(`Saved as the profile “${p.name}”.`);
     } catch (e) { setError((e as Error).message); }
   };
-  const ready = draft.topic.trim().length >= 8 && !!draft.audience.trim() && (draft.hook !== 'supplied' || !!draft.hookText.trim()) && choice.ready && !job;
+
+  const suggest = async () => {
+    setError(''); setSuggested(null); setSuggesting(Date.now());
+    const current: BriefPoints = {
+      knows: textsOf(draft, 'knows'), newTo: textsOf(draft, 'newTo'), about: textsOf(draft, 'about'), objective: textsOf(draft, 'objective'),
+      facts: draft.points.facts.filter(p => p.text.trim()).map(p => ({ statement: p.text.trim(), ...(p.source && { source: p.source }) })),
+    };
+    try {
+      const s = await newBoardApi.suggest({ topic: draft.topic, ...(draft.audience.trim() && { audience: draft.audience.trim() }), minutes: draft.minutes, language: draft.language, ...(draft.buildsOn.length && { buildsOn: draft.buildsOn }), current });
+      const ai = (texts: string[]) => texts.map(t => point(t, { ai: true }));
+      // Suggested facts are the model's, not checked: they go to the planner as supplied until you tick them.
+      setPoints(all => ({
+        ...all, knows: [...all.knows, ...ai(s.knows)], newTo: [...all.newTo, ...ai(s.newTo)], about: [...all.about, ...ai(s.about)], objective: [...all.objective, ...ai(s.objective)],
+        facts: [...all.facts, ...s.facts.map(f => point(f.statement, { ...(f.source && { source: f.source }), checked: false, ai: true }))],
+      }));
+      setSuggested(s);
+    } catch (e) { setError((e as Error).message); }
+    finally { setSuggesting(null); }
+  };
+  const suggestions = ALL.reduce((n, s) => n + draft.points[s].filter(p => p.ai).length, 0);
+  const settle = (keep: boolean) => setPoints(all => Object.fromEntries(ALL.map(s => [s, !all[s].some(p => p.ai) ? all[s] : keep ? all[s].map(({ ai: _, ...p }) => p) : all[s].filter(p => !p.ai)])) as Points);
+  const added = suggested ? suggested.knows.length + suggested.newTo.length + suggested.about.length + suggested.objective.length + suggested.facts.length : 0;
+
+  const startOver = () => {
+    if (!confirm('Clear the whole brief and start over?')) return;
+    const p = profiles[0];
+    setDraft({ ...EMPTY, ...(p && { profile: p.id, audience: p.name, points: profilePoints(p, emptyPoints()) }) });
+    setSuggested(null); setSaid(''); setError('');
+  };
+
+  const busy = !!job;
+  const topicReady = draft.topic.trim().length >= 8;
+  const ready = topicReady && !!draft.audience.trim() && (draft.hook !== 'supplied' || !!draft.hookText.trim()) && choice.ready && !job;
   const write = async () => {
     setError('');
     try {
       await state.start({
-        prompt: draft.topic, minutes: draft.minutes, brief: briefOf(draft), ...(draft.look.trim() && { look: draft.look }), ...(draft.target && { target: draft.target }),
+        prompt: draft.topic, minutes: draft.minutes, brief: briefOf(draft), ...(draft.target && { target: draft.target }), ...(draft.looks.length && { looks: draft.looks }),
         engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }),
       });
     } catch (e) { setError((e as Error).message); }
   };
-  const more = [draft.objective, draft.misconceptions, draft.facts, draft.leaveOut, draft.question].filter(v => v.trim()).length + draft.buildsOn.length + (draft.hook !== 'auto' ? 1 : 0);
+  const count = ALL.reduce((n, s) => n + draft.points[s].length, 0);
+  const missing = [!topicReady && 'say what the video explains', !draft.audience.trim() && 'name the audience', draft.hook === 'supplied' && !draft.hookText.trim() && 'write the hook'].filter(Boolean);
+  const section = (s: Section) => <PointSection key={s} section={s} points={draft.points} disabled={busy} dragging={dragging} onDrag={setDragging} setPoints={setPoints} />;
 
   return (
-    <dialog ref={dialog} className="new-board" aria-labelledby="new-board-h" onClose={onClose} onCancel={onClose}>
-      <form method="dialog" onSubmit={e => { e.preventDefault(); if (ready) write(); }}>
-        <div className="sec-head">
-          <h2 className="sec" id="new-board-h">New storyboard</h2>
-          <button type="button" className="quiet" onClick={onClose} aria-label="Close">Close</button>
-        </div>
-        <p className="hint">Say what the video explains and to whom. One plan is written from it, with the evidence-based rules in library/learning: narration, scenes timed to it, beats, on-screen words. Then every scene is sketched as a plain mock, cheaply, to review the explanation by; edit it in the Plan and Edit scene tabs, then choose its look and produce it in 2D or 3D.</p>
+    <div className="sb new-page">
+      <header className="topbar">
+        <Brand />
+        <nav className="gen-nav" aria-label="Sections">
+          <a href="/storyboard.html">Storyboard</a>
+          <a href="/looks.html">Looks</a>
+        </nav>
+        <div className="spacer" />
+        <a className="btn" href="/storyboard.html">Back to the storyboards</a>
+      </header>
 
-        {!!examples.length && (
-          <label className="vfield">
-            <span className="field-label">Start from<span>An example brief fills every field</span></span>
-            <select value="" disabled={!!job} onChange={e => { const b = examples.find(x => x.id === e.target.value); if (b) setDraft(d => draftOf(b.brief, d)); }}>
-              <option value="">Your own brief</option>
-              {examples.map(x => <option key={x.id} value={x.id}>Example: {x.brief.topic.slice(0, 70)}{x.brief.topic.length > 70 ? '…' : ''}</option>)}
-            </select>
-          </label>
-        )}
+      <div className="wrap new-wrap">
+        <header className="new-head">
+          <div className="kicker">Storyboard</div>
+          <h1>New storyboard</h1>
+          <p className="lede">Say what the video explains and to whom. One plan is written from it, with the evidence-based rules in library/learning: narration, scenes timed to it, beats, on-screen words. Then every scene is sketched as a plain mock to review the explanation by, before it is produced in a look.</p>
+        </header>
 
-        <label className="vfield">
-          <span className="field-label">What does the video explain?</span>
-          <textarea rows={3} value={draft.topic} disabled={!!job} onChange={e => set({ topic: e.target.value })} autoFocus
-            placeholder="e.g. How a hash table finds a value in one step, and what a collision costs." />
-        </label>
-
-        <fieldset className="brief-audience" disabled={!!job}>
-          <legend className="field-label">Who is it for?<span>One audience per video</span></legend>
-          <div className="new-board-row">
-            <select aria-label="Audience profile" value={draft.profile} onChange={e => pickProfile(e.target.value)}>
-              <option value="">No profile</option>
-              {profiles.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>
-            <input aria-label="Audience name" value={draft.audience} onChange={e => set({ audience: e.target.value, profile: '' })} placeholder="e.g. Backend engineers" />
-            <button type="button" className="quiet" onClick={saveProfile} disabled={!draft.audience.trim()}>Save as profile</button>
-          </div>
-          <div className="brief-pair">
-            <label className="vfield"><span className="field-label">They know<span>One to a line</span></span>
-              <textarea rows={4} value={draft.knows} onChange={e => set({ knows: e.target.value, profile: '' })} /></label>
-            <label className="vfield"><span className="field-label">New to them<span>Introduced before it is relied on</span></span>
-              <textarea rows={4} value={draft.newTo} onChange={e => set({ newTo: e.target.value, profile: '' })} /></label>
-          </div>
-          <label className="vfield"><span className="field-label">About them<span>Optional</span></span>
-            <textarea rows={2} value={draft.notes} onChange={e => set({ notes: e.target.value, profile: '' })} /></label>
-          {saved && <p className="hint" role="status">{saved}</p>}
-        </fieldset>
-
-        <div className="new-board-row">
-          <div className="vfield">
-            <span className="field-label">Length</span>
-            <div className="seg-btns" role="radiogroup" aria-label="Length">
-              {BOARD_MINUTES.map(m => <button key={m} type="button" role="radio" aria-checked={draft.minutes === m} disabled={!!job} onClick={() => set({ minutes: m })}>{m} min</button>)}
-            </div>
-          </div>
-          <label className="vfield"><span className="field-label">Language</span>
-            <input value={draft.language} disabled={!!job} onChange={e => set({ language: e.target.value })} /></label>
-        </div>
-
-        <details className="brief-more">
-          <summary>The objective, misconceptions, facts and the rest{more ? ` · ${more} filled in` : ''}</summary>
-          <fieldset disabled={!!job}>
-            <label className="vfield"><span className="field-label">Objective<span>What the viewer can explain afterwards; left empty, the plan chooses one</span></span>
-              <textarea rows={2} value={draft.objective} onChange={e => set({ objective: e.target.value })} /></label>
-            <label className="vfield"><span className="field-label">Misconceptions to correct<span>One to a line; each gets a review finding before the plan is accepted</span></span>
-              <textarea rows={2} value={draft.misconceptions} onChange={e => set({ misconceptions: e.target.value })} /></label>
-            <label className="vfield"><span className="field-label">Facts the plan must agree with<span>One to a line; a source after “ | ”</span></span>
-              <textarea rows={3} value={draft.facts} onChange={e => set({ facts: e.target.value })} /></label>
-            <label className="check"><input type="checkbox" checked={draft.checked} onChange={e => set({ checked: e.target.checked })} /> I checked these facts (otherwise they are taken as supplied)</label>
-            <label className="vfield"><span className="field-label">Leave out<span>One to a line</span></span>
-              <textarea rows={2} value={draft.leaveOut} onChange={e => set({ leaveOut: e.target.value })} /></label>
-            <div className="vfield">
-              <span className="field-label">Hook</span>
-              <div className="seg-btns" role="radiogroup" aria-label="Hook">
-                {HOOKS.map(h => <button key={h.id} type="button" role="radio" aria-checked={draft.hook === h.id} onClick={() => set({ hook: h.id })}>{h.label}</button>)}
+        <div className="new-layout">
+          <div className="new-main">
+            <section className="new-sec" aria-labelledby="new-video">
+              <div className="sec-head"><h2 className="sec" id="new-video"><span className="new-n">1</span>The video</h2>
+                {!!examples.length && (
+                  <select aria-label="Start from an example" value="" disabled={busy} onChange={e => { const b = examples.find(x => x.id === e.target.value); if (b) { setDraft(d => draftOf(b.brief, d)); setSuggested(null); } }}>
+                    <option value="">Start from an example…</option>
+                    {examples.map(x => <option key={x.id} value={x.id}>{x.brief.topic.slice(0, 70)}{x.brief.topic.length > 70 ? '…' : ''}</option>)}
+                  </select>
+                )}
               </div>
-              {draft.hook === 'supplied' && <textarea rows={2} aria-label="The hook" value={draft.hookText} onChange={e => set({ hookText: e.target.value })} placeholder="The question or moment to open on" />}
-            </div>
-            {!!boards.length && (
+              <label className="vfield">
+                <span className="field-label">What does the video explain?</span>
+                <textarea rows={4} value={draft.topic} disabled={busy} onChange={e => set({ topic: e.target.value })} autoFocus
+                  placeholder="e.g. How a hash table finds a value in one step, and what a collision costs." />
+              </label>
+              <div className="new-row">
+                <div className="vfield">
+                  <span className="field-label">Length</span>
+                  <div className="seg-btns" role="radiogroup" aria-label="Length">
+                    {BOARD_MINUTES.map(m => <button key={m} type="button" role="radio" aria-checked={draft.minutes === m} disabled={busy} onClick={() => set({ minutes: m })}>{m} min</button>)}
+                  </div>
+                </div>
+                <label className="vfield"><span className="field-label">Language</span>
+                  <input value={draft.language} disabled={busy} onChange={e => set({ language: e.target.value })} /></label>
+              </div>
+              <div className="new-suggest">
+                <button type="button" className="go" disabled={!topicReady || busy || suggesting !== null} onClick={suggest}>
+                  {suggesting !== null ? `Filling in… ${clock((now - suggesting) / 1000)}` : '✦ Fill in with AI'}
+                </button>
+                <p className="hint">
+                  {suggesting !== null ? 'Claude Sonnet is writing what they know, what is new to them, about them, the objective and the facts.'
+                    : !topicReady ? 'Describe the video first, then let AI suggest the points below.'
+                      : 'Claude Sonnet suggests what they know, what is new to them, about them, the objective and facts from the description. Your own points stay; its points are marked ✦.'}
+                </p>
+              </div>
+              {suggested && suggesting === null && (
+                <p className="hint" role="status">
+                  {added ? `Added ${added} suggestion${added === 1 ? '' : 's'}` : 'Nothing to add: the brief already has what it needs'} in {took(suggested.seconds)}{suggested.cost ? ` · ≈ ${usd(suggested.cost)} at API prices` : ''}. Suggested facts are taken as supplied until you tick ✓.
+                </p>
+              )}
+              {!!suggestions && (
+                <div className="new-settle">
+                  <span className="hint">{suggestions} suggested point{suggestions === 1 ? '' : 's'} marked ✦</span>
+                  <button type="button" className="quiet" disabled={busy} onClick={() => settle(true)}>Keep them all</button>
+                  <button type="button" className="quiet" disabled={busy} onClick={() => settle(false)}>Remove them</button>
+                </div>
+              )}
+            </section>
+
+            <section className="new-sec" aria-labelledby="new-who">
+              <div className="sec-head"><h2 className="sec" id="new-who"><span className="new-n">2</span>Who it is for</h2><p>One audience per video</p></div>
+              <div className="new-row new-audience">
+                <select aria-label="Audience profile" value={draft.profile} disabled={busy} onChange={e => pickProfile(e.target.value)}>
+                  <option value="">No profile</option>
+                  {profiles.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+                </select>
+                <input aria-label="Audience name" value={draft.audience} disabled={busy} onChange={e => set({ audience: e.target.value, profile: '' })} placeholder="e.g. Backend engineers" />
+                <button type="button" className="quiet" onClick={saveProfile} disabled={busy || !draft.audience.trim()}>Save as profile</button>
+              </div>
+              {said && <p className="hint" role="status">{said}</p>}
+              <div className="points-grid three">{WHO.map(section)}</div>
+            </section>
+
+            <section className="new-sec" aria-labelledby="new-right">
+              <div className="sec-head"><h2 className="sec" id="new-right"><span className="new-n">3</span>What the plan must get right</h2><p>Drag a point between any lists, or move it with ⇄</p></div>
+              <div className="points-grid">{RIGHT.map(section)}</div>
+            </section>
+
+            <section className="new-sec" aria-labelledby="new-looks">
+              <div className="sec-head"><h2 className="sec" id="new-looks"><span className="new-n">4</span>Looks to try</h2><p>Up to {MAX_LOOK_PICKS} · {draft.looks.length} picked · hover to play</p></div>
+              <p className="hint">The plan and its mock stay plain. The looks you pick come first in Look &amp; style, to try in 2D on this video's own scenes.</p>
+              <LookPicks picked={draft.looks} disabled={busy} onChange={setLooks} />
               <div className="vfield">
-                <span className="field-label">Builds on<span>Earlier videos whose objectives the viewer already has</span></span>
-                <div className="brief-boards">
-                  {boards.map(b => <label key={b.name} className="check"><input type="checkbox" checked={draft.buildsOn.includes(b.name)}
-                    onChange={e => set({ buildsOn: e.target.checked ? [...draft.buildsOn, b.name] : draft.buildsOn.filter(x => x !== b.name) })} /> {b.title}</label>)}
+                <span className="field-label">Produce in<span>Optional · decides what the visual direction can do; the plan is the same either way</span></span>
+                <div className="seg-btns" role="radiogroup" aria-label="Produce in">
+                  {([['', 'Decide later'], ['canvas', 'Canvas 2D'], ['blender', 'Blender 3D']] as const).map(([v, label]) => (
+                    <button key={v} type="button" role="radio" aria-checked={draft.target === v} disabled={busy} onClick={() => set({ target: v })}>{label}</button>
+                  ))}
                 </div>
               </div>
-            )}
-            <label className="vfield"><span className="field-label">Check question<span>Never shown to the planner; asked of the plan at review</span></span>
-              <textarea rows={2} value={draft.question} onChange={e => set({ question: e.target.value })} placeholder="A question the viewer should be able to answer afterwards" /></label>
-            {draft.question.trim() && <label className="vfield"><span className="field-label">Its expected reasoning</span>
-              <textarea rows={2} value={draft.reasoning} onChange={e => set({ reasoning: e.target.value })} /></label>}
-          </fieldset>
-        </details>
+            </section>
 
-        <div className="vfield">
-          <span className="field-label">Produce in<span>Optional · decides what the visual direction can do; the plan itself is the same either way</span></span>
-          <div className="seg-btns" role="radiogroup" aria-label="Produce in">
-            {([['', 'Decide later'], ['canvas', 'Canvas 2D'], ['blender', 'Blender 3D']] as const).map(([v, label]) => (
-              <button key={v} type="button" role="radio" aria-checked={draft.target === v} disabled={!!job} onClick={() => set({ target: v })}>{label}</button>
-            ))}
+            <section className="new-sec" aria-labelledby="new-more">
+              <div className="sec-head"><h2 className="sec" id="new-more"><span className="new-n">5</span>The rest</h2><p>Optional</p></div>
+              <div className="vfield">
+                <span className="field-label">Hook</span>
+                <div className="seg-btns" role="radiogroup" aria-label="Hook">
+                  {HOOKS.map(h => <button key={h.id} type="button" role="radio" aria-checked={draft.hook === h.id} disabled={busy} onClick={() => set({ hook: h.id })}>{h.label}</button>)}
+                </div>
+                {draft.hook === 'supplied' && <textarea rows={2} aria-label="The hook" value={draft.hookText} disabled={busy} onChange={e => set({ hookText: e.target.value })} placeholder="The question or moment to open on" />}
+              </div>
+              {!!boards.length && (
+                <div className="vfield">
+                  <span className="field-label">Builds on<span>Earlier videos whose objectives the viewer already has</span></span>
+                  <div className="brief-boards">
+                    {boards.map(b => <label key={b.name} className="check"><input type="checkbox" disabled={busy} checked={draft.buildsOn.includes(b.name)}
+                      onChange={e => set({ buildsOn: e.target.checked ? [...draft.buildsOn, b.name] : draft.buildsOn.filter(x => x !== b.name) })} /> {b.title}</label>)}
+                  </div>
+                </div>
+              )}
+              <label className="vfield"><span className="field-label">Check question<span>Never shown to the planner; asked of the plan at review</span></span>
+                <textarea rows={2} value={draft.question} disabled={busy} onChange={e => set({ question: e.target.value })} placeholder="A question the viewer should be able to answer afterwards" /></label>
+              {draft.question.trim() && <label className="vfield"><span className="field-label">Its expected reasoning</span>
+                <textarea rows={2} value={draft.reasoning} disabled={busy} onChange={e => set({ reasoning: e.target.value })} /></label>}
+            </section>
           </div>
-        </div>
-        <label className="vfield">
-          <span className="field-label">Look<span>Optional · the art direction, kept for Look &amp; style: the plan and its mock stay plain</span></span>
-          <textarea rows={2} value={draft.look} disabled={!!job} onChange={e => set({ look: e.target.value })}
-            placeholder="e.g. Warm charcoal ground, cream paper shapes with soft shadows, one sage accent; chunky rounded type." />
-        </label>
 
-        <EnginePicker choice={choice} disabled={!!job} />
-
-        <div className="actions">
-          {job
-            ? <button type="button" className="go stop" onClick={state.cancel}>Stop</button>
-            : <button type="submit" className="go" disabled={!ready}>Plan the storyboard</button>}
-          {job && <span className="hint" role="status">{jobLine(job)} · {ENGINE_LABEL[job.engine]} {job.model} · {took((now - job.started) / 1000)}</span>}
-          {!job && <span className="hint">A few minutes for a long video, then the board opens and its scenes are sketched one by one. It keeps going if you close this.</span>}
+          <aside className="new-aside" aria-label="Plan it">
+            <h2 className="sec">Plan it</h2>
+            <dl className="new-summary">
+              <div><dt>Video</dt><dd>{topicReady ? `${draft.minutes} min · ${draft.language || 'English'}` : 'Not described yet'}</dd></div>
+              <div><dt>Audience</dt><dd>{draft.audience.trim() || 'Not named yet'}</dd></div>
+              <div><dt>Points</dt><dd>{count}{suggestions ? ` · ${suggestions} suggested` : ''}</dd></div>
+              <div><dt>Looks</dt><dd>{draft.looks.length ? `${draft.looks.length} of ${MAX_LOOK_PICKS}` : 'Choose later'}</dd></div>
+            </dl>
+            <EnginePicker choice={choice} disabled={busy} />
+            <div className="actions">
+              {job
+                ? <button type="button" className="go stop" onClick={state.cancel}>Stop</button>
+                : <button type="button" className="go" disabled={!ready} onClick={write}>Plan the storyboard</button>}
+            </div>
+            {job && <p className="hint" role="status">{jobLine(job)} · {ENGINE_LABEL[job.engine]} {job.model} · {clock((now - job.started) / 1000)}</p>}
+            {!job && !!missing.length && <p className="hint">To plan it, {missing.join(' and ')}.</p>}
+            {!job && !missing.length && <p className="hint">A few minutes for a long video, then the board opens and its scenes are sketched one by one. It keeps going if you leave this page.</p>}
+            {error && <p className="error" role="alert">{error}</p>}
+            {!job && last && !last.ok && <p className="error">{last.error}</p>}
+            <button type="button" className="quiet new-over" disabled={busy} onClick={startOver}>Start over</button>
+          </aside>
         </div>
-        {error && <p className="error">{error}</p>}
-        {!job && last && !last.ok && <p className="error">{last.error}</p>}
-      </form>
-    </dialog>
+      </div>
+    </div>
   );
 }

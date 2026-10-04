@@ -6,7 +6,7 @@
 // cheaply, scene by scene, while the page shows it.
 import type { BoardDone, BoardJob, BoardJobRequest, BoardStatus } from '../src/storyboard/api.ts';
 import { PLANNING_VERSION, boardPrompt, extractJson, freeBoardId, normalizeBoard, repairPrompt } from '../src/storyboard/generate.ts';
-import type { StoryboardDoc } from '../src/storyboard/types.ts';
+import type { LookPick, StoryboardDoc } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';
 import type { ClaudeEffort } from '../src/agents/claude.ts';
@@ -36,7 +36,9 @@ function clientFor(r: BoardJobRequest): ChatClient {
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
 }
 
-export interface BoardJobInput extends BoardJobRequest {
+export interface BoardJobInput extends Omit<BoardJobRequest, 'looks'> {
+  /** The library looks picked to try it in first, with their names: kept on the board for Look & style. */
+  lookPicks?: LookPick[];
   /** The engine's client, replaceable by a scripted one in tests. */
   client?: ChatClient;
   /** Told when the new storyboard is saved, and as its sketch is. */
@@ -92,6 +94,7 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
           const doc: StoryboardDoc = {
             ...result.doc,
             ...(input.brief && { source: 'Planned from a brief on the storyboard page', brief: input.brief, review: { revision: 0, findings: [] } }),
+            ...(input.lookPicks?.length && { lookPicks: input.lookPicks }),
             guidance: { prompt: PLANNING_VERSION, hash, cards, engine: input.engine, model: input.model, ...(input.effort && { effort: input.effort }), at: Date.now(), ...(cost && { cost }) },
           };
           await updateStoryboard(id, () => doc);

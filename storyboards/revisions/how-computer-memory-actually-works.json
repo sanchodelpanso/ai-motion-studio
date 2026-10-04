@@ -1,0 +1,900 @@
+{
+  "board": "how-computer-memory-actually-works",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1791129168339,
+      "author": "plan",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "desk-analogy",
+          "title": "A desk and a warehouse",
+          "short": "Desk",
+          "start": 0,
+          "end": 19,
+          "category": "analogy",
+          "chapter": "desk",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Fade up from black"
+          },
+          "narration": [
+            {
+              "id": "pmdq2ap",
+              "say": "Picture yourself working at a desk."
+            },
+            {
+              "id": "pt9q60m",
+              "say": "Papers in your hands, you use instantly."
+            },
+            {
+              "id": "p9sn9oj",
+              "say": "Papers on the desk take a moment to reach."
+            },
+            {
+              "id": "pe5uznz",
+              "say": "Everything else sits in a warehouse across town: room for everything, but a long trip."
+            },
+            {
+              "id": "p74pt9k",
+              "pause": "hands, desk and warehouse all in view, with their reach getting longer and their room getting bigger",
+              "reason": "compare",
+              "seconds": 2
+            }
+          ],
+          "visuals": [
+            "0.0s A person at a desk, with papers in their hands and papers on the desk",
+            "2.7s A paper in the hands is used at once",
+            "5.9s Reaching for a paper on the desk takes a short moment",
+            "10.0s A vast warehouse far away, full of papers; fetching one is a long trip",
+            "16.8s All three places together: few papers close at hand, many on the desk, everything in the warehouse"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Warehouse"
+          ],
+          "composition": "",
+          "purpose": "Set up a familiar picture of three places to keep things, each further away, bigger and slower to reach than the last",
+          "establishes": [
+            "things in your hands are instant but few",
+            "things on the desk take a moment to reach",
+            "the warehouse holds everything but takes a long trip"
+          ],
+          "link": "The computer keeps its data in the same three kinds of place; the next scene names them.",
+          "keep": [
+            "Hands, Desk and Warehouse stay told apart, each in its own legend colour",
+            "Room grows from Hands to Desk to Warehouse, and so does the trip to reach them",
+            "The Warehouse is clearly far away from the Desk"
+          ],
+          "thumb": 0.3631578947368421,
+          "beats": [
+            [
+              0,
+              "A person at a desk, with papers in their hands and papers on the desk",
+              {
+                "part": "pmdq2ap",
+                "attend": "desk"
+              }
+            ],
+            [
+              2.7,
+              "A paper in the hands is used at once",
+              {
+                "part": "pt9q60m",
+                "attend": "hands"
+              }
+            ],
+            [
+              5.9,
+              "Reaching for a paper on the desk takes a short moment",
+              {
+                "part": "p9sn9oj",
+                "attend": "desk"
+              }
+            ],
+            [
+              10,
+              "A vast warehouse far away, full of papers; fetching one is a long trip",
+              {
+                "part": "pe5uznz",
+                "attend": "warehouse"
+              }
+            ],
+            [
+              16.8,
+              "All three places together: few papers close at hand, many on the desk, everything in the warehouse",
+              {
+                "part": "p74pt9k",
+                "attend": "warehouse"
+              }
+            ]
+          ],
+          "type": [
+            [
+              10,
+              "Warehouse",
+              {
+                "part": "pe5uznz"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tiers-mapping",
+          "title": "The three tiers",
+          "short": "Tiers",
+          "start": 19,
+          "end": 35,
+          "category": "mapping",
+          "chapter": "tiers",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "piqc099",
+              "say": "Your computer stores data the same way."
+            },
+            {
+              "id": "pvwsbvq",
+              "say": "In its hands: the CPU cache, tiny and fastest."
+            },
+            {
+              "id": "p6sk155",
+              "say": "On the desk: RAM, the working memory of running programs."
+            },
+            {
+              "id": "p014u0t",
+              "say": "In the warehouse: storage, your SSD or hard drive."
+            }
+          ],
+          "visuals": [
+            "0.0s The CPU appears where the person was, with three tiers still to be named",
+            "3.2s The hands become the CPU cache, right beside the CPU",
+            "7.3s The desk becomes RAM, larger and one step further out",
+            "11.9s The warehouse becomes storage, the largest and furthest"
+          ],
+          "motion": [],
+          "onScreen": [
+            "CPU cache",
+            "RAM",
+            "Storage (SSD / HDD)"
+          ],
+          "composition": "",
+          "purpose": "Map hands, desk and warehouse onto CPU cache, RAM and storage",
+          "assumes": [
+            "the desk analogy",
+            "files have sizes and live somewhere"
+          ],
+          "establishes": [
+            "CPU cache is the tiny, fastest memory beside the CPU",
+            "RAM is the working memory of running programs",
+            "storage (SSD or hard drive) is where files live"
+          ],
+          "link": "RAM is where your program's variables live, so the next scene looks inside it.",
+          "keep": [
+            "Each tier visibly pairs with its analogy place: Hands to CPU cache, Desk to RAM, Warehouse to Storage",
+            "The order from the CPU outwards is CPU cache, RAM, Storage",
+            "Each tier keeps its legend colour",
+            "The tier names are readable"
+          ],
+          "thumb": 0.51875,
+          "beats": [
+            [
+              0,
+              "The CPU appears where the person was, with three tiers still to be named",
+              {
+                "part": "piqc099",
+                "attend": "cpu"
+              }
+            ],
+            [
+              3.2,
+              "The hands become the CPU cache, right beside the CPU",
+              {
+                "part": "pvwsbvq",
+                "attend": "cache"
+              }
+            ],
+            [
+              7.3,
+              "The desk becomes RAM, larger and one step further out",
+              {
+                "part": "p6sk155",
+                "attend": "ram"
+              }
+            ],
+            [
+              11.9,
+              "The warehouse becomes storage, the largest and furthest",
+              {
+                "part": "p014u0t",
+                "attend": "storage"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3.2,
+              "CPU cache",
+              {
+                "part": "pvwsbvq"
+              }
+            ],
+            [
+              7.3,
+              "RAM",
+              {
+                "part": "p6sk155"
+              }
+            ],
+            [
+              11.9,
+              "Storage (SSD / HDD)",
+              {
+                "part": "p014u0t"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "addresses",
+          "title": "Numbered slots",
+          "short": "Addresses",
+          "start": 35,
+          "end": 50,
+          "category": "mechanism",
+          "chapter": "tiers",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "peysy20",
+              "say": "Look inside RAM: it's a long row of slots, one byte each."
+            },
+            {
+              "id": "psksxcv",
+              "say": "Every byte has its own number, its address."
+            },
+            {
+              "id": "pgl8gym",
+              "say": "Reading a variable means the CPU fetching the bytes at its address."
+            }
+          ],
+          "visuals": [
+            "0.0s RAM opens into a long row of identical one-byte slots",
+            "5.6s The slots are numbered in order, each number different",
+            "9.4s A variable from code points to its address; the CPU reads the bytes there",
+            "14.5s The bytes arrive at the CPU"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Address",
+            "score = 42"
+          ],
+          "composition": "",
+          "purpose": "Show that RAM is a row of byte slots, each with a unique address the CPU uses to read it",
+          "assumes": [
+            "RAM is the working memory of running programs",
+            "variables hold data a program uses"
+          ],
+          "establishes": [
+            "every byte in RAM has a unique numeric address",
+            "reading a variable means the CPU fetching the bytes at its address"
+          ],
+          "link": "Every fetch is a trip from the CPU to some tier, and the next scene times those trips.",
+          "keep": [
+            "Each Address slot holds one byte, and no two slots share a number",
+            "Addresses run in order along the row",
+            "The variable's name, its value and the Address it lives at are readable together"
+          ],
+          "thumb": 0.6933333333333334,
+          "beats": [
+            [
+              0,
+              "RAM opens into a long row of identical one-byte slots",
+              {
+                "part": "peysy20",
+                "attend": "ram"
+              }
+            ],
+            [
+              5.6,
+              "The slots are numbered in order, each number different",
+              {
+                "part": "psksxcv",
+                "attend": "address"
+              }
+            ],
+            [
+              9.4,
+              "A variable from code points to its address; the CPU reads the bytes there",
+              {
+                "part": "pgl8gym",
+                "attend": "address"
+              }
+            ],
+            [
+              14.5,
+              "The bytes arrive at the CPU",
+              {
+                "part": "pgl8gym",
+                "at": "end",
+                "attend": "cpu"
+              }
+            ]
+          ],
+          "type": [
+            [
+              5.6,
+              "Address",
+              {
+                "part": "psksxcv"
+              }
+            ],
+            [
+              9.4,
+              "score = 42",
+              {
+                "part": "pgl8gym"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "speed-gap",
+          "title": "The speed gap",
+          "short": "Speed",
+          "start": 50,
+          "end": 66,
+          "category": "comparison",
+          "chapter": "tradeoff",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pk4geso",
+              "say": "Reaching into RAM takes about 100 nanoseconds."
+            },
+            {
+              "id": "p9yjkn2",
+              "say": "A trip to an SSD takes tens of microseconds: at least a hundred times longer."
+            },
+            {
+              "id": "p5cmqyn",
+              "pause": "the RAM trip and the SSD trip side by side, the SSD trip far longer",
+              "reason": "compare",
+              "seconds": 2
+            },
+            {
+              "id": "p3ea1ms",
+              "say": "Cache is faster than RAM, but much smaller."
+            }
+          ],
+          "visuals": [
+            "0.0s The CPU fetches from RAM: a short trip, marked about 100 ns",
+            "3.2s The CPU fetches from the SSD: a trip at least a hundred times longer, marked tens of µs",
+            "10.1s Both trips side by side, so the difference in length can be read",
+            "12.3s The cache: a shorter trip than RAM, with far less room"
+          ],
+          "motion": [],
+          "onScreen": [
+            "RAM: ~100 ns",
+            "SSD: tens of µs",
+            "≥100× slower"
+          ],
+          "composition": "",
+          "purpose": "Show how much slower a trip to storage is than a trip to RAM, and that cache is faster again but smaller",
+          "assumes": [
+            "the three tiers",
+            "the CPU fetches data by address"
+          ],
+          "establishes": [
+            "RAM access takes about 100 nanoseconds",
+            "SSD access takes tens of microseconds, at least a hundred times longer",
+            "cache is faster than RAM but much smaller"
+          ],
+          "link": "If faster is so much better, it is fair to ask why everything isn't kept in the fastest memory, and the next scene answers that.",
+          "keep": [
+            "The two trips are drawn on one scale, with the SSD trip at least 100 times the RAM trip",
+            "The values '~100 ns' and 'tens of µs' are readable",
+            "The CPU cache is visibly smaller than RAM"
+          ],
+          "thumb": 0.69375,
+          "beats": [
+            [
+              0,
+              "The CPU fetches from RAM: a short trip, marked about 100 ns",
+              {
+                "part": "pk4geso",
+                "attend": "ram"
+              }
+            ],
+            [
+              3.2,
+              "The CPU fetches from the SSD: a trip at least a hundred times longer, marked tens of µs",
+              {
+                "part": "p9yjkn2",
+                "attend": "storage"
+              }
+            ],
+            [
+              10.1,
+              "Both trips side by side, so the difference in length can be read",
+              {
+                "part": "p5cmqyn",
+                "attend": "storage"
+              }
+            ],
+            [
+              12.3,
+              "The cache: a shorter trip than RAM, with far less room",
+              {
+                "part": "p3ea1ms",
+                "attend": "cache"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "RAM: ~100 ns",
+              {
+                "part": "pk4geso"
+              }
+            ],
+            [
+              3.2,
+              "SSD: tens of µs",
+              {
+                "part": "p9yjkn2"
+              }
+            ],
+            [
+              10.1,
+              "≥100× slower",
+              {
+                "part": "p5cmqyn"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "why-hierarchy",
+          "title": "Why not one big store?",
+          "short": "Why tiers",
+          "start": 66,
+          "end": 81.5,
+          "category": "mechanism",
+          "chapter": "tradeoff",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "puknt8y",
+              "say": "So why not one big, fast store?"
+            },
+            {
+              "id": "p8jdub7",
+              "say": "Because fast memory is small, and big memory is slow."
+            },
+            {
+              "id": "pbgfl7f",
+              "say": "A hierarchy gives you both: what's in use now stays close, everything else waits further out."
+            }
+          ],
+          "visuals": [
+            "0.0s An imagined single store that is both huge and instant, marked as the question",
+            "3.3s The three tiers in order, with size growing and speed falling from the CPU outwards",
+            "8.0s Data in use moves inward to the cache and RAM; the rest stays in storage"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Faster ↔ smaller"
+          ],
+          "composition": "",
+          "purpose": "Explain the trade-off that makes a hierarchy necessary",
+          "assumes": [
+            "each tier's speed and size",
+            "faster tiers are smaller"
+          ],
+          "establishes": [
+            "fast memory is small and big memory is slow",
+            "a hierarchy keeps data in use close to the CPU and everything else further out"
+          ],
+          "link": "Speed and size are not the only differences between the tiers: RAM also forgets, and the next scene shows when.",
+          "keep": [
+            "The tiers appear in the order CPU cache, RAM, Storage, with size growing outwards",
+            "Speed visibly falls as size grows",
+            "Data in use is visibly closest to the CPU"
+          ],
+          "thumb": 0.27741935483870966,
+          "beats": [
+            [
+              0,
+              "An imagined single store that is both huge and instant, marked as the question",
+              {
+                "part": "puknt8y",
+                "attend": "cpu"
+              }
+            ],
+            [
+              3.3,
+              "The three tiers in order, with size growing and speed falling from the CPU outwards",
+              {
+                "part": "p8jdub7",
+                "attend": "cache"
+              }
+            ],
+            [
+              8,
+              "Data in use moves inward to the cache and RAM; the rest stays in storage",
+              {
+                "part": "pbgfl7f",
+                "attend": "ram"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3.3,
+              "Faster ↔ smaller",
+              {
+                "part": "p8jdub7"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "volatility",
+          "title": "RAM forgets",
+          "short": "Volatile",
+          "start": 81.5,
+          "end": 97.5,
+          "category": "consequence",
+          "chapter": "use",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pi7eqey",
+              "say": "RAM has one more catch."
+            },
+            {
+              "id": "p83cd8w",
+              "say": "It's volatile: cut the power and its contents are erased, like a desk cleared every night."
+            },
+            {
+              "id": "pr38imi",
+              "say": "Storage keeps its data with the power off, which is why you save files."
+            }
+          ],
+          "visuals": [
+            "0.0s RAM full of data next to storage full of files, with the power on",
+            "2.3s The power goes off; RAM empties completely, and the desk is cleared alongside it",
+            "9.6s Storage is unchanged; a save copies data from RAM into storage"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Volatile"
+          ],
+          "composition": "",
+          "purpose": "Show that RAM is erased when the power is cut and storage is not",
+          "assumes": [
+            "RAM and storage are different tiers",
+            "the desk analogy"
+          ],
+          "establishes": [
+            "RAM is volatile: its contents are erased when the power is lost",
+            "storage keeps its data with the power off",
+            "saving copies data from RAM to storage"
+          ],
+          "link": "Knowing where data lives and how long trips take, the viewer can now predict how fast a real action is.",
+          "keep": [
+            "RAM before the power cut (full) and after it (erased) are told apart",
+            "Storage is visibly unchanged after the power cut",
+            "The cleared Desk is shown with RAM"
+          ],
+          "thumb": 0.20625,
+          "beats": [
+            [
+              0,
+              "RAM full of data next to storage full of files, with the power on",
+              {
+                "part": "pi7eqey",
+                "attend": "ram"
+              }
+            ],
+            [
+              2.3,
+              "The power goes off; RAM empties completely, and the desk is cleared alongside it",
+              {
+                "part": "p83cd8w",
+                "attend": "power"
+              }
+            ],
+            [
+              9.6,
+              "Storage is unchanged; a save copies data from RAM into storage",
+              {
+                "part": "pr38imi",
+                "attend": "storage"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              2.3,
+              "A power-off click",
+              {
+                "part": "p83cd8w"
+              }
+            ]
+          ],
+          "type": [
+            [
+              2.3,
+              "Volatile",
+              {
+                "part": "p83cd8w"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "predict",
+          "title": "Fast or slow?",
+          "short": "Predict",
+          "start": 97.5,
+          "end": 113.5,
+          "category": "check",
+          "chapter": "use",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pynn3xb",
+              "say": "So: opening a big file, fast or slow?"
+            },
+            {
+              "id": "p4kyscp",
+              "pause": "the file sits in storage, the CPU waits in front of it",
+              "reason": "predict",
+              "seconds": 3
+            },
+            {
+              "id": "pgvpqg8",
+              "say": "Slow: it has to come from storage into RAM."
+            },
+            {
+              "id": "pz4mtvl",
+              "say": "Editing it once it's open is fast: it's already in RAM."
+            }
+          ],
+          "visuals": [
+            "0.0s A large file in storage, and the CPU about to need it",
+            "3.6s Nothing moves: the question stands",
+            "6.9s The file makes the long trip from storage into RAM",
+            "11.0s Edits go back and forth between the CPU and RAM in quick, short trips"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Fast or slow?",
+            "Slow",
+            "Fast"
+          ],
+          "composition": "",
+          "purpose": "Have the viewer predict the speed of a real operation from where its data lives",
+          "assumes": [
+            "a trip to storage is far slower than a trip to RAM",
+            "programs work on data in RAM"
+          ],
+          "establishes": [
+            "opening a file is slow because it is copied from storage into RAM",
+            "working on the file once it is open is fast because it is already in RAM"
+          ],
+          "link": "Everything so far fits into one rule, and the recap states it.",
+          "keep": [
+            "The File is told apart in storage only and once it has been copied into RAM",
+            "The trip from storage is visibly much longer than the trips from RAM",
+            "'Fast or slow?' is readable during the hold"
+          ],
+          "thumb": 0.49375,
+          "beats": [
+            [
+              0,
+              "A large file in storage, and the CPU about to need it",
+              {
+                "part": "pynn3xb",
+                "attend": "file"
+              }
+            ],
+            [
+              3.6,
+              "Nothing moves: the question stands",
+              {
+                "part": "p4kyscp",
+                "attend": "file"
+              }
+            ],
+            [
+              6.9,
+              "The file makes the long trip from storage into RAM",
+              {
+                "part": "pgvpqg8",
+                "attend": "file"
+              }
+            ],
+            [
+              11,
+              "Edits go back and forth between the CPU and RAM in quick, short trips",
+              {
+                "part": "pz4mtvl",
+                "attend": "ram"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Fast or slow?",
+              {
+                "part": "pynn3xb"
+              }
+            ],
+            [
+              6.9,
+              "Slow",
+              {
+                "part": "pgvpqg8"
+              }
+            ],
+            [
+              11,
+              "Fast",
+              {
+                "part": "pz4mtvl"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "recap",
+          "title": "The whole picture",
+          "short": "Recap",
+          "start": 113.5,
+          "end": 123.5,
+          "category": "recap",
+          "chapter": "use",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pul8uzp",
+              "say": "Small and fast near the CPU, big and slow further out, and only storage remembers."
+            },
+            {
+              "id": "pqxdwwj",
+              "pause": "the three tiers with their analogy places, ready to read",
+              "reason": "read",
+              "seconds": 2
+            }
+          ],
+          "visuals": [
+            "0.0s The CPU cache, RAM and storage in order, each paired with hands, desk or warehouse",
+            "7.6s Storage is marked as the only tier that keeps its data with the power off",
+            "7.6s The full picture held still"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Cache · RAM · Storage"
+          ],
+          "composition": "",
+          "purpose": "State the rule in one line, with the analogy and the hardware side by side",
+          "assumes": [
+            "the three tiers, their trade-off and volatility"
+          ],
+          "establishes": [
+            "the memory hierarchy is small and fast near the CPU, big and slow further out, and only storage survives a power-off"
+          ],
+          "link": "This is the end of the video: the rule gathers the speed, size and volatility of all three tiers.",
+          "keep": [
+            "All three tiers appear in order from the CPU outwards, each in its legend colour and paired with its analogy place",
+            "Storage is marked as the only tier that keeps its data",
+            "The tier names are readable"
+          ],
+          "thumb": 0.86,
+          "beats": [
+            [
+              0,
+              "The CPU cache, RAM and storage in order, each paired with hands, desk or warehouse",
+              {
+                "part": "pul8uzp",
+                "attend": "cache"
+              }
+            ],
+            [
+              7.6,
+              "Storage is marked as the only tier that keeps its data with the power off",
+              {
+                "part": "pul8uzp",
+                "at": "end",
+                "attend": "storage"
+              }
+            ],
+            [
+              7.6,
+              "The full picture held still",
+              {
+                "part": "pqxdwwj",
+                "attend": "storage"
+              }
+            ]
+          ],
+          "type": [
+            [
+              7.6,
+              "Cache · RAM · Storage",
+              {
+                "part": "pqxdwwj"
+              }
+            ]
+          ]
+        }
+      ],
+      "guidance": {
+        "prompt": 5,
+        "hash": "251c4813e4b8",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "at": 1791129168337,
+        "cost": 0.23302000000000003
+      }
+    }
+  ]
+}

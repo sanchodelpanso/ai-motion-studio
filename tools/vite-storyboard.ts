@@ -3,16 +3,19 @@ import path from 'node:path';
 import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { VARIANT_COUNTS, MAX_ASK_CHARS, MAX_VARIANT_REFS } from '../src/storyboard/look-variants.ts';
-import { BLOCKING_AT, LOOK_PRESETS, MAX_ANIMATIC_FRAMES, MAX_BLOCKING_CHARS, MAX_KEY_FRAMES, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type AnimaticRequest, type BoardJobRequest, type Look2DRequest, type LookTestRequest, type VariantsJobRequest, type SequenceRequest, type ShotEngine, type ShotRequest } from '../src/storyboard/api.ts';
+import { BLOCKING_AT, LOOK_PRESETS, MAX_ANIMATIC_FRAMES, MAX_BLOCKING_CHARS, MAX_KEY_FRAMES, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type AnimaticRequest, type BoardJobRequest, type BriefSuggestRequest, type Look2DRequest, type LookTestRequest, type VariantsJobRequest, type SequenceRequest, type ShotEngine, type ShotRequest } from '../src/storyboard/api.ts';
 import { BOARD_MINUTES } from '../src/storyboard/generate.ts';
 import { animaticJobStatus, cancelAnimaticJob, restoreAnimatic, startAnimaticJob } from './animatic-job.ts';
 import { boardJobStatus, cancelBoardJob, startBoardJob } from './storyboard-job.ts';
 import { removeStoryboard } from './storyboard-delete.ts';
 import { voiceJobStatus } from './voice.ts';
 import { readSceneEdit } from '../src/storyboard/edit.ts';
-import { LOOK_ID, MAX_LOOK_MOMENTS, MAX_NOTE_CHARS, NOTE_ID, briefErrors, checkStoryboard, durationOf, mergeStoryboard, openNotes, sameMoments, scenesIn, type LookRender, type LookVariant, type StoryboardDoc, type StoryboardPatch } from '../src/storyboard/types.ts';
+import { LOOK_ID, MAX_LOOK_MOMENTS, MAX_LOOK_PICKS, MAX_NOTE_CHARS, NOTE_ID, briefErrors, checkStoryboard, durationOf, mergeStoryboard, openNotes, sameMoments, scenesIn, type LookRender, type LookVariant, type LookPick, type StoryboardDoc, type StoryboardPatch } from '../src/storyboard/types.ts';
 import { listBriefs, listProfiles, saveProfile } from './learning.ts';
+import { suggestBrief, suggestErrors } from './brief-suggest.ts';
+import { listLibraryLooks } from './look-library-store.ts';
 import { cancelMockJob, mockJobStatus, saveMockScene, startMockJob } from './mock-job.ts';
+import { activityOf, during } from './activity.ts';
 import { cancelLook2DJob, deleteLook2D, look2DJobStatus, restoreLook2DScene, startLook2DJob, useLook2D } from './look2d-job.ts';
 import { acceptPlan, acceptPreparation, changeFindings, discardPreparation, editPlan, importCut, prepareForReview, readPreparationProposal, readRevisions, rewriteScene, type FindingChange } from './plan-review.ts';
 import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
@@ -81,9 +84,11 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   POST  /api/storyboards-new/cancel
  *   GET   /api/storyboards-new/profiles  the audience profiles; POST {name, knows, newTo, notes?} saves one
  *   GET   /api/storyboards-new/briefs    the example briefs the form can start from
+ *   POST  /api/storyboards-new/suggest   BriefSuggestRequest: new points for the brief from what the video explains
  *   POST  /api/storyboards/<name>/edit   {revision, scene, edit, author?, note?}: change one scene of a planned board
  *   POST  /api/storyboards/<name>/rewrite  {scene, note}: that scene rewritten from the note, not saved
  *   GET   /api/storyboards/<name>/revisions  the plan's revision log
+ *   GET   /api/storyboards/<name>/activity   everything running for it, and how each kind of work last ended
  *   POST  /api/storyboards/<name>/findings   {add? | resolve? | reopen? | remove?}: the review's findings
  *   POST  /api/storyboards/<name>/accept     {revision}: accept the plan as reviewed
  *   GET   /api/storyboards/<name>/prepare    the preparation proposed and not kept yet ({proposal: … | null})
@@ -131,9 +136,17 @@ export function storyboardApi(): Plugin {
               const boards = new Set((await listStoryboards()).map(b => b.name));
               if (!brief.buildsOn.every(id => boards.has(id))) return reply(res, 400, { error: 'Some of the earlier videos it builds on are gone. Pick them again.' });
             }
+            // Looks to try it in first: library looks that still exist, each once, kept with their names.
+            const asked = body.looks ?? [];
+            if (!Array.isArray(asked) || asked.length > MAX_LOOK_PICKS || !asked.every(l => l && typeof l.look === 'string' && typeof l.version === 'string')
+              || new Set(asked.map(l => l.look)).size !== asked.length) return reply(res, 400, { error: `Pick at most ${MAX_LOOK_PICKS} looks from the library, each once.` });
+            const library = asked.length ? await listLibraryLooks() : [];
+            const lookPicks: LookPick[] = asked.flatMap(l => { const found = library.find(x => x.id === l.look); return found ? [{ look: found.id, version: l.version, name: found.name }] : []; });
+            if (lookPicks.length < asked.length) return reply(res, 400, { error: 'Some of the looks picked are no longer in the library. Pick them again.' });
             return reply(res, 202, startBoardJob({
               prompt: prompt.slice(0, 8000), minutes, engine: body.engine as ShotEngine, model: body.model,
               ...(brief && { brief: { ...brief, minutes } }),
+              ...(lookPicks.length && { lookPicks }),
               ...(typeof body.look === 'string' && body.look.trim() && { look: body.look.slice(0, 4000) }),
               ...((body.target === 'canvas' || body.target === 'blender') && { target: body.target }),
               ...(typeof body.effort === 'string' && { effort: body.effort }),
@@ -142,6 +155,11 @@ export function storyboardApi(): Plugin {
           if (url === '/api/storyboards-new/profiles' && req.method === 'GET') return reply(res, 200, await listProfiles());
           if (url === '/api/storyboards-new/profiles' && req.method === 'POST') return reply(res, 200, await saveProfile(JSON.parse(await readBody(req))));
           if (url === '/api/storyboards-new/briefs' && req.method === 'GET') return reply(res, 200, await listBriefs());
+          if (url === '/api/storyboards-new/suggest' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as BriefSuggestRequest, wrong = suggestErrors(body);
+            if (wrong.length) return reply(res, 400, { error: wrong.join(' ') });
+            return reply(res, 200, await suggestBrief(body));
+          }
 
           // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.
           const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|use|delete|restore))?$/.exec(url);
@@ -166,6 +184,13 @@ export function storyboardApi(): Plugin {
             if (body.staging !== undefined && body.staging !== 'free' && body.staging !== 'keep') return reply(res, 400, { error: 'staging is "free" or "keep".' });
             const lib = body.source?.library;
             if (lib !== undefined && !(lib && typeof lib.look === 'string' && typeof lib.version === 'string')) return reply(res, 400, { error: 'A library look is {look, version}.' });
+            const next = body.next ?? [];
+            if (!Array.isArray(next) || next.length > MAX_LOOK_PICKS || !next.every(l => l && typeof l.look === 'string' && typeof l.version === 'string')) return reply(res, 400, { error: `next is at most ${MAX_LOOK_PICKS} library looks ({look, version}) to try after this one.` });
+            if (next.length && (typeof body.look === 'string' || body.connect || body.produce)) return reply(res, 400, { error: 'Only a new try can have looks queued after it.' });
+            if (body.produce && body.connect) return reply(res, 400, { error: 'Producing connects the cuts itself.' });
+            const notes = body.notes ?? [];
+            if (!Array.isArray(notes) || !notes.every(id => typeof id === 'string' && doc.sequence?.notes?.some(n => n.id === id))) return reply(res, 400, { error: 'notes must be ids of this storyboard\'s timeline notes.' });
+            if (notes.length && (typeof body.look !== 'string' || body.produce || body.connect || next.length)) return reply(res, 400, { error: 'Notes are fixed in a look drawn already, on their own.' });
             const frames = body.frames ?? {};
             if (!frames || typeof frames !== 'object' || Array.isArray(frames) || !Object.entries(frames).every(([id, f]) => doc.scenes.some(s => s.id === id)
               && !!f && Array.isArray(f.at) && f.at.length <= MAX_LOOK2D_FRAMES && f.at.every(t => typeof t === 'number' && t >= 0)
@@ -177,18 +202,22 @@ export function storyboardApi(): Plugin {
               ...(typeof body.effort === 'string' && { effort: body.effort }),
               ...(typeof body.look === 'string' && { look: body.look }),
               ...(lib && { source: { library: { look: lib.look, version: lib.version } } }),
+              ...(next.length && { next: next.map(l => ({ look: l.look, version: l.version })) }),
               ...(body.connect === true && { connect: true }),
+              ...(body.produce === true && { produce: true }),
+              ...(notes.length && { notes }),
               ...(body.staging && { staging: body.staging }),
               ...(typeof body.direction === 'string' && body.direction.trim() && { direction: body.direction }),
             }));
           }
 
           // Reviewing a planned storyboard, and its sketch mock.
-          const sub = /^\/api\/storyboards\/([^/]+)\/(edit|rewrite|revisions|findings|accept|prepare|prepare\/accept|prepare\/discard|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
+          const sub = /^\/api\/storyboards\/([^/]+)\/(edit|rewrite|revisions|activity|findings|accept|prepare|prepare\/accept|prepare\/discard|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
           if (sub) {
             const name = decodeURIComponent(sub[1]), what = sub[2];
             if (what === 'revisions' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, await readRevisions(name)); }
             if (what === 'sketch/status' && req.method === 'GET') return reply(res, 200, mockJobStatus(name));
+            if (what === 'activity' && req.method === 'GET') return reply(res, 200, activityOf(name));
             if (what === 'prepare' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, { proposal: await readPreparationProposal(name) }); }
             if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
             if (what === 'sketch/cancel') return reply(res, 200, { ok: cancelMockJob(name) });
@@ -215,10 +244,10 @@ export function storyboardApi(): Plugin {
             }
             if (what === 'rewrite') {
               if (typeof body.scene !== 'string' || typeof body.note !== 'string' || !body.note.trim() || body.note.length > MAX_NOTE_CHARS) return reply(res, 400, { error: `Say which scene, and what to change in at most ${MAX_NOTE_CHARS} characters.` });
-              return reply(res, 200, await rewriteScene(name, body.scene, body.note));
+              return reply(res, 200, await during(name, 'Rewriting a scene from a note', () => rewriteScene(name, body.scene as string, body.note as string)));
             }
             if (what === 'findings') return reply(res, 200, await changeFindings(name, body as FindingChange));
-            if (what === 'prepare') return reply(res, 200, await prepareForReview(name));
+            if (what === 'prepare') return reply(res, 200, await during(name, 'Preparing the plan for review', () => prepareForReview(name)));
             if (what === 'prepare/discard') {
               if (typeof body.proposal !== 'string') return reply(res, 400, { error: 'Say which preparation you reviewed.' });
               await discardPreparation(name, body.proposal); return reply(res, 200, { ok: true });

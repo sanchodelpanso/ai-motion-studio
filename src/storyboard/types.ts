@@ -1,6 +1,7 @@
 // A storyboard: the plan for a whole video, scene by scene, imported from a storyboard artifact. Each of its
 // scenes can be built as a 3D shot, which is an ordinary CS Motion scene file in scenes/. The storyboard file
 // (storyboards/<id>.json) holds the plan and, per scene, the production state of its shot.
+import type { Direction } from './direction.ts';
 import type { MockScene } from './mock-plan.ts';
 
 /** Why the narration holds: the viewer reads, predicts, compares, watches a change, or moves to a new idea. */
@@ -216,7 +217,13 @@ export interface StoryboardDoc {
   looks2d?: Look2D[];
   /** The one of them the video is produced in (a Look2D id): the 2D in its look, scene by scene. */
   look2d?: string;
+  /** Library looks picked on New storyboard to try first in Look & style, at most MAX_LOOK_PICKS. */
+  lookPicks?: LookPick[];
 }
+
+/** A library look (and the version shown when it was picked) to try this video in. */
+export interface LookPick { look: string; version: string; name: string }
+export const MAX_LOOK_PICKS = 3;
 
 /**
  * A look in 2D motion graphics on this video: a style written in the look (as the look library draws its
@@ -238,6 +245,11 @@ export interface Look2D {
    * keeping the beats and each scene's keep), or in the mock's own layout. Left out: in the mock's layout.
    */
   staging?: Staging;
+  /**
+   * How the video is shown in this look, written by the visual director from the explanation (never the mock):
+   * what each thing is depicted as, and each scene's view, camera, staging and boundaries. Free staging reads it.
+   */
+  direction?: Direction;
   /** JavaScript: P, LOOK, background, overlay and the helpers, in the look. The mock's scenes run on it too. */
   style: string;
   scenes: Record<string, Look2DScene>;
@@ -273,6 +285,7 @@ export interface Audience {
   knows: string[];
   /** What is usually new to them, and so introduced before anything relies on it. */
   newTo: string[];
+  /** About them, one point to a line. */
   notes?: string;
 }
 
@@ -289,7 +302,7 @@ export interface ExplanationBrief {
   audience: Audience;
   /** Earlier storyboards (ids) whose objectives this video can take as known. */
   buildsOn?: string[];
-  /** What the viewer can explain afterwards. Left out, the plan chooses one and says so. */
+  /** What the viewer can explain afterwards, one point to a line. Left out, the plan chooses one and says so. */
   objective?: string;
   /** Mistaken ideas the plan must correct; each needs a review finding before the plan is accepted. */
   misconceptions?: string[];
@@ -739,6 +752,24 @@ export function scenesIn(doc: StoryboardDoc, start: number, end: number): number
 
 export const openNotes = (doc: StoryboardDoc) => (doc.sequence?.notes ?? []).filter(n => !n.done);
 
+/** Seconds of a note inside the scene it starts in, past which that scene is revised too, not only the cut connected. */
+const NOTE_INSIDE = 2;
+
+/**
+ * What fixing a note in a drawing touches: the scenes it lies in, revised over its range in their own seconds, and
+ * the cuts it spans, by the scene after each, which is connected to the one before. Where a note runs across a
+ * cut, the scene before is revised only when more than a moment of the note is in it.
+ */
+export function noteWork(doc: StoryboardDoc, note: Pick<EditNote, 'start' | 'end'>): { revise: { scene: string; from: number; to: number }[]; cuts: string[] } {
+  const idx = scenesIn(doc, note.start, note.end), revise: { scene: string; from: number; to: number }[] = [], cuts: string[] = [];
+  idx.forEach((i, k) => {
+    const s = doc.scenes[i], from = Math.max(0, note.start - s.start), to = Math.min(durationOf(s), note.end - s.start);
+    if (k > 0) cuts.push(s.id);
+    if (k === 0 ? idx.length === 1 || to - from > NOTE_INSIDE : k < idx.length - 1) revise.push({ scene: s.id, from: Math.round(from * 10) / 10, to: Math.round(to * 10) / 10 });
+  });
+  return { revise, cuts };
+}
+
 /**
  * What a run said about each note it was given: its "Note 3: …" lines, as models write them ("- Note 3:",
  * "**Note 3**:", "Note 3 —").
@@ -945,6 +976,9 @@ const isAnimatic = (a: Partial<Animatic>) => !!a && typeof a === 'object' && typ
   && typeof a.engine === 'string' && typeof a.model === 'string' && (a.kind === undefined || a.kind === 'mock' || a.kind === 'look')
   && !!a.scenes && typeof a.scenes === 'object' && !Array.isArray(a.scenes) && Object.values(a.scenes).every(v => typeof v === 'string');
 
+/** A brief field kept as text with one point to a line (an objective, notes about the audience), as its points. */
+export const pointsOf = (text = '') => text.split('\n').map(l => l.trim()).filter(Boolean);
+
 /** How long a brief's fields may be: generous for a form, small enough for a prompt. */
 export const MAX_BRIEF_CHARS = 4000;
 const MAX_BRIEF_ITEMS = 20;
@@ -1036,6 +1070,8 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     errors.push('looks2d must be 2D looks ({id, name, notes, refs, style, scenes: {<scene id>: {code, hash, at}}, at, engine, model}), each id once.');
   }
   if (d.look2d !== undefined && !d.looks2d?.some(l => l.id === d.look2d)) errors.push('look2d must be the id of one of looks2d.');
+  if (d.lookPicks !== undefined && !(Array.isArray(d.lookPicks) && d.lookPicks.length <= MAX_LOOK_PICKS && d.lookPicks.every(p => p && text(p.look) && text(p.version) && text(p.name))
+    && new Set(d.lookPicks.map(p => p.look)).size === d.lookPicks.length)) errors.push(`lookPicks must be at most ${MAX_LOOK_PICKS} library looks ({look, version, name}), each once.`);
   if (d.entities !== undefined && !(Array.isArray(d.entities) && d.entities.every(e => e && typeof e.id === 'string' && SCENE_NAME.test(e.id) && text(e.name) && typeof e.means === 'string' && (e.states === undefined || strings(e.states)))
     && new Set(d.entities.map(e => e.id)).size === d.entities.length)) errors.push('entities must be {id, name, means, states?}, each id once.');
   if (d.target !== undefined && d.target !== 'canvas' && d.target !== 'blender') errors.push('target must be "canvas" or "blender".');
@@ -1150,6 +1186,7 @@ export function carryProduction(next: StoryboardDoc, previous: StoryboardDoc | n
     ...((next.mockPlan ?? previous.mockPlan) && { mockPlan: next.mockPlan ?? previous.mockPlan }),
     ...((next.looks2d ?? previous.looks2d) && { looks2d: next.looks2d ?? previous.looks2d }),
     ...((next.look2d ?? previous.look2d) && { look2d: next.look2d ?? previous.look2d }),
+    ...((next.lookPicks ?? previous.lookPicks) && { lookPicks: next.lookPicks ?? previous.lookPicks }),
     ...((next.entities ?? previous.entities) && { entities: next.entities ?? previous.entities }),
     ...((next.target ?? previous.target) && { target: next.target ?? previous.target }),
     scenes: next.scenes.map(s => s.shot || !shots.get(s.id) ? s : { ...s, shot: shots.get(s.id) }),

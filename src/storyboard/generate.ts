@@ -3,7 +3,7 @@
 // for every plan by the job and added to the instructions here. The plan is the explanation, not the picture:
 // what must be understood, what is said, and what each beat shows, anchored to the words it lands with. Times
 // are worked out here from the narration (an estimate until the voice is measured), never asked of the model.
-import { BOARD_NAME, PAUSE_REASONS, SENTENCE_BREAK, WORDS_PER_SECOND, anchoredTimes, beatsOf, checkStoryboard, isPause, narrationLine, newPartId, partAt, partSeconds, pauseSeconds, type Cue, type CueAnchor, type Entity, type ExplanationBrief, type NarrationItem, type PauseReason, type ProductionTarget, type StoryboardDoc, type StoryScene } from './types.ts';
+import { BOARD_NAME, PAUSE_REASONS, SENTENCE_BREAK, WORDS_PER_SECOND, anchoredTimes, beatsOf, checkStoryboard, isPause, narrationLine, newPartId, partAt, pointsOf, partSeconds, pauseSeconds, type Cue, type CueAnchor, type Entity, type ExplanationBrief, type NarrationItem, type PauseReason, type ProductionTarget, type StoryboardDoc, type StoryScene } from './types.ts';
 
 export { WORDS_PER_SECOND };
 
@@ -124,13 +124,14 @@ const listOf = (items: string[] = []) => items.map(x => `- ${x}`).join('\n');
 /** The request as the model reads it: the brief in plain sections, and the length. */
 export function boardPrompt(r: BoardRequest): string {
   const seconds = Math.round(r.minutes * 60), b = r.brief;
+  const about = pointsOf(b?.audience.notes), objective = pointsOf(b?.objective);
   const hook = !b?.hook || b.hook.mode === 'auto' ? 'Open with a hook only if it poses the question the video answers.'
     : b.hook.mode === 'none' ? 'No hook: start with the idea itself.' : `Open with this: ${b.hook.text?.trim()}`;
   return [
     `Plan this video: ${(b?.topic ?? r.prompt).trim()}`,
-    b && `AUDIENCE: ${b.audience.name}${b.audience.notes?.trim() ? `. ${b.audience.notes.trim()}` : ''}\nThey know:\n${listOf(b.audience.knows) || '- Nothing stated: introduce what you rely on.'}\nNew to them:\n${listOf(b.audience.newTo) || '- Nothing stated.'}`,
-    r.earlier?.length && `EARLIER VIDEOS THEY HAVE SEEN (what these explained counts as known; refer back to them where it helps):\n${r.earlier.map(e => `- ${e.title}${e.objective ? `: ${e.objective}` : ''}`).join('\n')}`,
-    b && (b.objective?.trim() ? `OBJECTIVE (what the viewer can explain afterwards): ${b.objective.trim()}` : 'OBJECTIVE: choose one that fits the topic and this audience, and state it in the lede.'),
+    b && `AUDIENCE: ${b.audience.name}${about.length ? `\nAbout them:\n${listOf(about)}` : ''}\nThey know:\n${listOf(b.audience.knows) || '- Nothing stated: introduce what you rely on.'}\nNew to them:\n${listOf(b.audience.newTo) || '- Nothing stated.'}`,
+    r.earlier?.length && `EARLIER VIDEOS THEY HAVE SEEN (what these explained counts as known; refer back to them where it helps):\n${r.earlier.map(e => `- ${e.title}${e.objective ? `: ${pointsOf(e.objective).join(' ')}` : ''}`).join('\n')}`,
+    b && (objective.length ? `OBJECTIVE (what the viewer can explain afterwards):\n${listOf(objective)}` : 'OBJECTIVE: choose one that fits the topic and this audience, and state it in the lede.'),
     b?.misconceptions?.length && `MISCONCEPTIONS TO CORRECT (each one):\n${listOf(b.misconceptions)}`,
     b?.facts?.length && `FACTS (the plan agrees with every one; "supplied" ones are the creator's own, taken as given):\n${b.facts.map(f => `- ${f.statement}${f.source ? ` (${f.source})` : ''}${f.status === 'supplied' ? ' [supplied]' : ''}`).join('\n')}`,
     b?.leaveOut?.length && `LEAVE OUT (do not cover these):\n${listOf(b.leaveOut)}`,

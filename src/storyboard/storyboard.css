@@ -283,13 +283,7 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .take-list li.on { border-color: color-mix(in oklab, var(--cyan) 55%, transparent); }
 .sb .take-list .mono { font-family: var(--mono); font-size: 12px; }
 
-/* Writing a new storyboard from a prompt. */
-.sb dialog.new-board { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; padding: 22px 24px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 24px 80px rgba(0, 0, 0, .55); }
-.sb dialog.new-board::backdrop { background: rgba(6, 7, 9, .66); backdrop-filter: blur(2px); }
-.sb dialog.new-board form { display: grid; gap: 16px; }
-.sb dialog.new-board .sec-head { margin: 0; }
-.sb dialog.new-board .vfield { display: grid; gap: 6px; }
-.sb dialog.new-board textarea { width: 100%; box-sizing: border-box; resize: vertical; }
+/* A row of fields (the Plan tab's new finding). */
 .sb .new-board-row { display: flex; flex-wrap: wrap; gap: 16px 28px; }
 .sb .btn.writing { color: var(--cyan); border-color: color-mix(in oklab, var(--cyan) 45%, transparent); max-width: 38ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -496,7 +490,57 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .board-actions summary::-webkit-details-marker { display: none; }
 .sb .board-actions-menu { position: absolute; top: calc(100% + 8px); right: 0; width: 210px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px; box-shadow: 0 10px 30px #0006; display: grid; gap: 4px; }
 .sb .board-actions-menu .btn { text-align: left; width: 100%; }
+.sb .board-actions-menu a.btn { display: block; box-sizing: border-box; }
 @media (min-width: 1500px) { .sb .scene-inspector > [role="tabpanel"] { max-height: 460px; } }
+/* What runs for the storyboard: a status in the top bar, its panel, and notes in the corner. */
+.sb .activity { position: relative; min-width: 0; }
+.sb .activity summary { list-style: none; cursor: pointer; }
+.sb .activity summary::-webkit-details-marker { display: none; }
+.sb .activity-pill { display: flex; align-items: center; gap: 8px; max-width: 42ch; color: var(--muted); }
+.sb .activity-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .activity .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
+.sb .activity-pill.busy { color: var(--cyan); border-color: color-mix(in oklab, var(--cyan) 45%, transparent); }
+.sb .activity-pill.busy .dot, .sb .activity-item.running .dot { background: var(--cyan); animation: sb-pulse 1s ease-in-out infinite; }
+.sb .activity-pill.warn { color: var(--amber); border-color: color-mix(in oklab, var(--amber) 45%, transparent); }
+.sb .activity-pill.warn .dot { background: var(--amber); }
+.sb .activity-pill.error { color: var(--err); border-color: color-mix(in oklab, var(--err) 45%, transparent); }
+.sb .activity-pill.error .dot { background: var(--err); }
+.sb .activity-menu { position: absolute; top: calc(100% + 8px); right: 0; width: min(440px, calc(100vw - 32px)); max-height: min(70vh, 640px); overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; box-shadow: 0 10px 30px #0006; display: grid; gap: 10px; outline: none; }
+.sb .activity-menu h3 { margin: 0; font-family: var(--mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.sb .activity-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sb .activity-item { display: grid; gap: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--ground); font-size: 13px; }
+.sb .activity-item.running { border-color: color-mix(in oklab, var(--cyan) 35%, var(--line)); }
+.sb .activity-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sb .activity-head b { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .activity-head .mono { font-size: 11.5px; color: var(--muted); flex: none; }
+.sb .activity-head .mark { font-style: normal; width: 1em; text-align: center; flex: none; }
+.sb .activity-item.ok .mark { color: var(--ok); }
+.sb .activity-item.warn .mark { color: var(--amber); }
+.sb .activity-item.error .mark { color: var(--err); }
+.sb .activity-item .hint { color: var(--muted); }
+.sb .activity-item .error { font-size: 12.5px; }
+.sb .activity-bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.sb .activity-bar i { display: block; height: 100%; background: var(--cyan); transition: width .4s; }
+.sb .activity-scenes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.sb .activity-scenes li { font-family: var(--mono); font-size: 10.5px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); color: var(--faint); }
+.sb .activity-scenes li.ok { color: var(--ok); border-color: color-mix(in oklab, var(--ok) 40%, transparent); }
+.sb .activity-scenes li.running { color: var(--cyan); border-color: color-mix(in oklab, var(--cyan) 50%, transparent); animation: sb-pulse 1.4s ease-in-out infinite; }
+.sb .activity-scenes li.failed { color: var(--err); border-color: color-mix(in oklab, var(--err) 45%, transparent); }
+.sb .activity-failures { margin: 2px 0 0; padding: 0 0 0 14px; display: grid; gap: 3px; font-size: 12px; color: var(--soft); overflow-wrap: anywhere; }
+.sb .activity-failures b { font-weight: 600; color: var(--err); }
+.sb .activity-failures .more { list-style: none; color: var(--muted); }
+.sb .activity-notes { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(380px, calc(100vw - 32px)); display: grid; gap: 8px; }
+.sb .activity-note { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; background: var(--panel2); border: 1px solid var(--line); border-left: 3px solid var(--cyan); border-radius: 8px; box-shadow: 0 10px 30px #0007; font-size: 13px; }
+.sb .activity-note.ok { border-left-color: var(--ok); }
+.sb .activity-note.warn { border-left-color: var(--amber); }
+.sb .activity-note.error { border-left-color: var(--err); }
+.sb .activity-note-body { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.sb .activity-note-body p { margin: 0; color: var(--soft); font-size: 12.5px; overflow-wrap: anywhere; }
+.sb .activity-note .link { all: unset; cursor: pointer; justify-self: start; color: var(--cyan); font-size: 12.5px; }
+.sb .activity-note .link:focus-visible, .sb .activity-note .x:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.sb .activity-note .x { all: unset; cursor: pointer; color: var(--muted); font-size: 18px; line-height: 1; padding: 0 2px; }
+.sb .activity-note .x:hover { color: var(--text); }
+
 @media (max-width: 1200px) {
   .sb .board-workspace { padding-inline: 20px; }
   .sb .workspace-layout { grid-template-columns: 200px minmax(0, 1fr); gap: 20px; }
@@ -528,11 +572,14 @@ body.sb-body #root { height: auto; min-height: 100%; }
   .sb .workspace-content .clips { display: block; overflow-x: auto; }
   .sb .board-actions summary { font-size: 0; }
   .sb .board-actions summary::after { content: '•••'; font-size: 13px; }
+  .sb .activity-pill { max-width: 22ch; }
+  .sb .activity-menu { position: fixed; top: 60px; left: 16px; right: 16px; width: auto; }
 }
 @media (max-width: 430px) {
   .sb .topbar select { max-width: 110px; font-size: 11px; }
   .sb .topbar .gen-nav a { padding-inline: 5px; font-size: 11px; }
   .sb .topbar .brand { display: none; }
+  .sb .activity-label { display: none; }
   .sb .tc { font-size: 11px; margin-left: 0; }
 }
 
@@ -556,20 +603,11 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .library-meta { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
 .sb .library-look button { align-self: flex-start; }
 
-/* Planning: the brief on New storyboard, the sketch, editing a scene and the Plan tab. */
-.sb dialog.new-board input:not([type]), .sb .scene-edit input:not([type]), .sb .scene-edit input[type="number"], .sb .plan input:not([type]) {
+/* Planning: the sketch, editing a scene and the Plan tab. */
+.sb.new-page input:not([type]), .sb .scene-edit input:not([type]), .sb .scene-edit input[type="number"], .sb .plan input:not([type]) {
   height: 34px; padding: 0 10px; font: 14px var(--display); color: var(--text); background: var(--ground); border: 1px solid var(--line); border-radius: 7px; min-width: 0;
 }
-.sb dialog.new-board input:focus, .sb .scene-edit input:focus { border-color: var(--cyan); outline: none; }
-.sb .brief-audience { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px 14px; margin: 0; display: grid; gap: 10px; min-width: 0; }
-.sb .brief-audience legend { padding: 0 6px; margin-bottom: 0; }
-.sb .brief-audience .new-board-row { align-items: center; gap: 8px 10px; }
-.sb .brief-audience .new-board-row input { flex: 1 1 200px; }
-.sb .brief-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (max-width: 640px) { .sb .brief-pair { grid-template-columns: minmax(0, 1fr); } }
-.sb .brief-more { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
-.sb .brief-more > summary { cursor: pointer; font-size: 13px; color: var(--soft); }
-.sb .brief-more fieldset { border: 0; padding: 12px 0 0; margin: 0; display: grid; gap: 12px; min-width: 0; }
+.sb.new-page input:focus, .sb .scene-edit input:focus { border-color: var(--cyan); outline: none; }
 .sb .brief-boards { display: flex; flex-wrap: wrap; gap: 6px 14px; max-height: 120px; overflow: auto; }
 .sb textarea.code { font: 12.5px/1.55 var(--mono); }
 .sb .warn-text { color: var(--amber); }
@@ -622,6 +660,23 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .looks2d-form { display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 1fr); gap: 12px 18px; align-items: start; }
 @media (max-width: 760px) { .sb .looks2d-form { grid-template-columns: minmax(0, 1fr); } }
 .sb .looks2d-form select { width: 100%; }
+.sb .badge.warn { color: var(--amber); border-color: color-mix(in oklab, var(--amber) 50%, transparent); }
+/* Producing the whole video in 2D, and the direction it is drawn from. */
+.sb .produce { display: grid; gap: 10px; }
+.sb .note-fixes { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid color-mix(in oklab, var(--amber) 35%, var(--line)); border-radius: 8px; }
+.sb .note-fixes ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; color: var(--soft); }
+.sb .note-fixes b { color: var(--text); font-weight: 600; }
+.sb .produce select { width: 100%; max-width: 520px; }
+.sb .produce-other > summary, .sb .direction > summary { cursor: pointer; font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.sb .produce-other[open] > .produce { margin-top: 10px; }
+.sb .direction[open] { display: grid; gap: 10px; }
+.sb .direction-things { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; color: var(--soft); }
+.sb .direction-things b { color: var(--text); font-weight: 600; }
+.sb .direction-scenes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sb .direction-scenes li { padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; font-size: 13px; display: grid; gap: 3px; }
+.sb .direction-scenes li > b { font-weight: 600; margin-right: 6px; }
+.sb .direction-scenes p { margin: 0; color: var(--soft); }
+.sb .direction-scenes .badge { justify-self: start; }
 .sb .looks2d textarea { min-height: 0; }
 .sb .looks2d-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
 .sb .look2d { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
@@ -667,3 +722,86 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .cue-rows .cue-t { font-size: 11px; color: var(--faint); }
 .sb .parts li.pause .part-pause select { width: auto; flex: 0 0 auto; }
 .sb .cue-rows select, .sb .cue-rows input { width: auto; }
+
+/* New storyboard: the brief as a page, its lists as points to edit, drag between lists and fill in with AI, and
+   the looks to try. The aside keeps the plan button in reach while the page scrolls. */
+.sb .new-wrap { max-width: 1240px; }
+.sb .new-head { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.sb .new-head h1 { font-size: clamp(30px, 4vw, 44px); margin: 6px 0 10px; }
+.sb .new-head .lede { margin: 0; font-size: 15px; }
+.sb .new-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; margin-top: 24px; }
+@media (max-width: 1000px) { .sb .new-layout { grid-template-columns: minmax(0, 1fr); } }
+.sb .new-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.sb .new-sec { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+@media (max-width: 640px) { .sb .new-sec { padding: 14px; } }
+.sb .new-sec .sec-head { margin: 0; align-items: center; }
+.sb .new-sec .sec-head select { width: min(360px, 100%); }
+.sb .new-sec h2.sec { display: flex; align-items: center; gap: 10px; }
+.sb .new-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--panel2); border: 1px solid var(--line); color: var(--soft); font-size: 11px; letter-spacing: 0; }
+.sb .new-sec .vfield { gap: 6px; }
+.sb .new-sec textarea { box-sizing: border-box; min-height: 0; }
+.sb .new-row { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 28px; }
+.sb .new-audience { align-items: center; gap: 8px 10px; }
+.sb .new-audience input { flex: 1 1 200px; }
+.sb .new-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.sb .new-suggest .hint { flex: 1 1 280px; }
+.sb .new-settle { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.sb .new-aside { position: sticky; top: 72px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 18px 16px; display: grid; gap: 14px; }
+@media (max-width: 1000px) { .sb .new-aside { position: static; } }
+.sb .new-summary { margin: 0; display: grid; gap: 8px; font-size: 13.5px; }
+.sb .new-summary div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; }
+.sb .new-summary dt { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); padding-top: 2px; }
+.sb .new-summary dd { margin: 0; color: var(--soft); overflow-wrap: anywhere; }
+.sb .new-aside .go { width: 100%; }
+.sb .new-over { justify-self: start; }
+
+/* A list of points: chips that wrap, each editable, movable and removable, then a field to add one. */
+.sb .points-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sb .points-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1180px) { .sb .points-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .sb .points-grid, .sb .points-grid.three { grid-template-columns: minmax(0, 1fr); } }
+.sb .points { min-width: 0; border: 1px dashed transparent; border-radius: 8px; padding: 10px; margin: -10px -10px 0; transition: background .12s, border-color .12s; }
+.sb .points .field-label { flex-direction: column; align-items: flex-start; gap: 1px; }
+.sb .points.over { border-color: color-mix(in oklab, var(--cyan) 55%, transparent); background: color-mix(in oklab, var(--cyan) 6%, transparent); }
+.sb .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.sb .chips .chip { position: relative; display: inline-flex; align-items: center; gap: 2px; max-width: 100%; min-width: 0; padding: 2px 2px 2px 4px; font-size: 13px; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 7px; cursor: grab; }
+.sb .chips .chip:hover { border-color: #3A4047; }
+.sb .chips .chip.ai { border-style: dashed; border-color: color-mix(in oklab, var(--amber) 55%, transparent); background: color-mix(in oklab, var(--amber) 7%, var(--panel2)); }
+.sb .chips .chip.dragged { opacity: .4; }
+.sb .chips .chip.target::before, .sb .chips .chip-add.target::before { content: ""; position: absolute; left: -5px; top: 3px; bottom: 3px; width: 2px; border-radius: 1px; background: var(--cyan); }
+.sb .chip-text { font: inherit; color: inherit; text-align: left; padding: 3px 4px; border-radius: 4px; min-width: 0; overflow-wrap: anywhere; cursor: text; }
+.sb .chip-text:hover:not(:disabled) { background: color-mix(in oklab, var(--text) 6%, transparent); }
+.sb .chip-text:focus-visible, .sb .chip-icon:focus-visible, .sb .chip-check:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.sb .chip-source { color: var(--muted); font-size: 12px; }
+.sb .chip-ai { color: var(--amber); font-size: 11px; padding-left: 2px; }
+.sb .chip-icon { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; color: var(--faint); font-size: 13px; line-height: 1; cursor: pointer; list-style: none; }
+.sb .chip-icon::-webkit-details-marker { display: none; }
+.sb .chip-icon:hover { color: var(--text); background: color-mix(in oklab, var(--text) 8%, transparent); }
+.sb .chip-check { flex: none; width: 20px; height: 20px; margin-right: 2px; border-radius: 5px; border: 1px solid var(--line); color: transparent; font-size: 11px; line-height: 1; display: inline-grid; place-items: center; cursor: pointer; }
+.sb .chip-check:hover { color: var(--faint); }
+.sb .chip-check[aria-pressed="true"] { color: var(--ground); background: var(--ok); border-color: var(--ok); }
+.sb .chip-move { position: relative; flex: none; }
+.sb .chip-move[open] > .chip-icon { color: var(--text); background: color-mix(in oklab, var(--text) 8%, transparent); }
+.sb .chip-menu { position: absolute; z-index: 15; top: calc(100% + 6px); right: -26px; min-width: 210px; padding: 5px; display: grid; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px #0008; cursor: default; }
+.sb .chip-menu::before { content: "Move to"; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); padding: 4px 8px 2px; }
+.sb .chip-menu button { font: inherit; font-size: 13px; color: var(--soft); text-align: left; padding: 6px 8px; border-radius: 5px; }
+.sb .chip-menu button:hover:not(:disabled), .sb .chip-menu button:focus-visible { color: var(--text); background: var(--panel2); outline: none; }
+.sb .chips .chip.editing { flex: 1 1 100%; padding: 0; border-color: var(--cyan); cursor: auto; }
+.sb .chips .chip.editing input { width: 100%; height: 30px; border: 0; background: transparent; }
+.sb .chip-add { position: relative; flex: 1 1 100%; min-width: 0; }
+.sb.new-page .chip-add input { width: 100%; box-sizing: border-box; height: 30px; font-size: 13px; background: transparent; border-style: dashed; }
+.sb.new-page .chip-add input:focus { border-style: solid; background: var(--ground); }
+
+/* The look library to pick from: small previews, numbered in the order picked. */
+.sb .look-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 8px; }
+.sb .look-pick { display: grid; gap: 2px; padding: 5px 5px 7px; text-align: left; font: inherit; color: var(--text); background: var(--ground); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; min-width: 0; }
+.sb .look-pick:hover { border-color: #3A4047; }
+.sb .look-pick:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.sb .look-pick.on { border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); background: color-mix(in oklab, var(--cyan) 8%, var(--ground)); }
+.sb .look-pick[aria-disabled="true"]:not(.on) { opacity: .6; cursor: not-allowed; }
+.sb .look-pick-frame { position: relative; display: block; }
+.sb .look-pick .look-loop { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 5px; background: var(--panel); }
+.sb .look-pick .empty-loop { display: grid; place-items: center; color: var(--faint); font-size: 12px; }
+.sb .look-pick-n { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 600 12px var(--mono); color: var(--ground); background: var(--cyan); }
+.sb .look-pick-name { font-size: 12.5px; font-weight: 600; padding: 3px 2px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .look-pick-meta { font-family: var(--mono); font-size: 11px; color: var(--faint); padding: 0 2px; }

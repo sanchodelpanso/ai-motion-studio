@@ -3,6 +3,7 @@
 // transitions) is fixed here; the model writes the video's style on top of it (palette P, background(c, s) and
 // helpers for what recurs), then each scene as draw(c, s, d). The page compiles them with the kit
 // (sketches/index.ts) and the dev server checks them in a sandbox before they are saved (tools/animatic-check.ts).
+import type { Direction } from './direction.ts';
 import { beatsOf, durationOf, narrationLine, pad2, timecode, type Cue, type LookFamily, type LookSpec, type Staging, type StoryboardDoc, type StoryScene } from './types.ts';
 
 export type Transition = 'cut' | 'fade' | 'punch' | 'whip' | 'iris' | 'wipe';
@@ -435,6 +436,8 @@ export interface StylePromptInput {
   reference?: string;
   /** The video's recurring things (what each stands for), when the look stages it anew: depicted once, here. */
   depict?: string[];
+  /** The director's decisions, in place of `depict`: each thing as the look depicts it, and each scene's view by id. */
+  directed?: { vocabulary: string[]; views: Record<string, string> };
 }
 
 /** What the mock looks like: plain enough that it reads as blocking, not as a look. */
@@ -445,7 +448,7 @@ The video's look is chosen later. This animatic is the mock: it shows what is on
 - LOOK: a soft shadow or none, r about 10, no line, the default faces. No overlay, no texture, no grain, no gradients, no vignette.`;
 
 /** The style request: the video's subject, colour language, look and recurring things. */
-export function stylePrompt({ doc, direction, current, pictures, restyle, reference, depict }: StylePromptInput): string {
+export function stylePrompt({ doc, direction, current, pictures, restyle, reference, depict, directed }: StylePromptInput): string {
   const look = doc.look?.notes.trim(), spec = doc.look?.spec, own = !!restyle && ownColours(doc);
   return [
     `# ${doc.title}${doc.kicker ? ` · ${doc.kicker}` : ''}`,
@@ -454,13 +457,19 @@ export function stylePrompt({ doc, direction, current, pictures, restyle, refere
     !restyle ? MOCK_LOOK : `## Art direction\n${look || (spec ? '' : pictures ? 'None written: the look references below are the look.' : 'None written. Choose a look that suits the subject and its audience: flat, bold and warm rather than corporate.')}${spec ? `${look ? '\n\n' : ''}Its parts:\n${lookLines(spec, doc.legend).join('\n')}` : ''}`,
     restyle && pictures ? `## Look references\nThe ${pictures === 1 ? 'picture attached is' : `${pictures} pictures attached are`} the video's look references: take the palette, shapes, line, texture, type and mood from them.${restyle ? ' Match them: someone who knows these pictures should recognise the look in any frame.' : ''}` : '',
     reference ? `## This look as the look library draws it\nIts style for its own showcase, which draws other subjects. Take its palette, LOOK, background, overlay and textures from it, and draw this video's things in the same hand:\n\`\`\`js\n${reference}\n\`\`\`` : '',
-    depict?.length ? `## This video's things, and how this look depicts them
+    directed ? `## This video's things, and how this look depicts them
+The director decided, from the explanation, how this look shows each thing the video talks about:
+${directed.vocabulary.map(t => `- ${t}`).join('\n')}
+Begin the style with one comment line per thing, "// Depicts: <thing> as <depiction>", and write a helper for each, taking its state as an argument where it has states, so every scene draws a thing the same way.` : '',
+    !directed && depict?.length ? `## This video's things, and how this look depicts them
 The scenes will be staged anew in this look, not copied from the mock. These are the things the video shows, by what each stands for:
 ${depict.map(t => `- ${t}`).join('\n')}
 Decide here, once, how this look depicts each: plain shapes, or a picture that fits both what it stands for and the look (lockers, books, tiles, cards…), so a viewer reads it at once. Begin the style with one comment line per thing, "// Depicts: <thing> as <depiction>", and write a helper for each, so every scene draws a thing the same way.` : '',
     doc.legend.length ? `## Colour language (each colour means one thing in every scene)\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}${own ? '\nThese are meanings, not the palette: give each its key of P in the look\'s own colours, as the art direction shows it.' : ''}` : '',
     doc.production?.continuity?.length ? `## Continuity rules\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
-    `## The scenes\n${doc.scenes.map(sceneLine).join('\n')}`,
+    `## The scenes\n${directed
+      ? doc.scenes.map((s, i) => `- ${pad2(i + 1)} ${s.title} (${durationOf(s)} s): ${s.purpose ?? s.visuals.slice(0, 2).join(' · ')}${directed.views[s.id] ? ` · seen as: ${directed.views[s.id]}` : ''}`).join('\n')
+      : doc.scenes.map(sceneLine).join('\n')}`,
     current && restyle ? `## The style it has now\n\`\`\`js\n${current}\n\`\`\`\nRedo its look in the art direction above: the palette, the background, LOOK, overlay and how every helper draws. The scenes call this style as it is and ${restyle === 'style' ? 'are not redrawn' : 'keep running on it until each is revised in it'}: keep every key of P and every helper's name and arguments (add more if the look needs them), and change what they draw.`
       : current ? `## The style it has now\n\`\`\`js\n${current}\n\`\`\`\nRewrite it as asked below. Keep the helpers' names and arguments where you can, so the scenes keep working.` : '',
     direction?.trim() ? `## ${restyle ? 'Also change' : 'What to change'}\n${direction.trim()}` : '',
@@ -469,7 +478,7 @@ Reply with one \`\`\`js block, nothing else, that defines:
 - const P = { … }: the palette as hex strings. bg the backdrop; bg2 a raised surface; ink the main colour of shapes and type; ind the colour of type on an ink or coloured fill; muted and dim for secondary and inactive things; shadow for drop shadows (darker than bg); deep for plates and the frame behind transitions; accent the brightest highlight${restyle ? '' : ' (white or the lightest grey, unless the colour language names a highlight)'}; warn a wrong answer or a cost. Then one key per colour of the colour language, named by what it means (e.g. P.found, P.cost), with ${own ? 'the colour the look gives that meaning' : 'its colour'}.
 - const LOOK = { … }: the kit's shadow, corner radius, line and faces in this look.
 - function background(c, s): paints the whole W × H frame: the world every scene sits in, ${restyle ? 'in the look, with static texture, grain or a vignette; no drift or animation' : 'plain: a flat ground, at most faint static dots or a grid'}.
-${restyle ? '- function overlay(c, s), if the look has a finish over everything (static grain, a screen, paper tooth). It must stay still during holds; use a fixed time for grain and no animation.\n' : ''}- 4 to 10 helpers for the things that recur in the scenes above (the objects, characters and diagrams they name), each drawn in this look${restyle ? '' : ' (schematic, labelled)'}, positioned by its centre and scaled, with a one-line comment giving its arguments, e.g. function boat(c, x, y, sc = 1, o = {}). Scenes will call them.
+${restyle ? '- function overlay(c, s), if the look has a finish over everything (static grain, a screen, paper tooth). It must stay still during holds; use a fixed time for grain and no animation.\n' : ''}${directed ? '- One helper per thing above, then any others the scenes share' : '- 4 to 10 helpers'} for the things that recur in the scenes above (the objects, characters and diagrams they name), each drawn in this look${restyle ? '' : ' (schematic, labelled)'}, positioned by its centre and scaled, with a one-line comment giving its arguments, e.g. function boat(c, x, y, sc = 1, o = {}). Scenes will call them.
 Do not redefine the kit's names. No draw function here.`,
   ].filter(Boolean).join('\n\n');
 }
@@ -498,6 +507,11 @@ export interface ScenePromptInput {
   plan?: string;
   /** With a plan: stage the scene anew in the look ('free'), or keep the mock's layout ('keep', the default). */
   stage?: Staging;
+  /**
+   * The director's scenes: this scene is drawn from its direction and the explanation, with its neighbours only
+   * as their boundaries (the scene before's closes, the scene after's opens). Not with a plan or frames.
+   */
+  shots?: Direction['scenes'];
 }
 
 const cueLines = (cues: Cue[]) => cues.map(([t, what]) => `- ${t.toFixed(1)} s ${what}`).join('\n');
@@ -510,10 +524,44 @@ function sceneLook(doc: StoryboardDoc): string {
   return `## The look (the style draws in it: hold every frame to it)\n${[notes, lines.join('\n')].filter(Boolean).join('\n\n')}`;
 }
 
+/** A scene drawn from its direction: what it explains, how the director stages it, and its neighbours' boundaries. */
+function directedScene({ doc, index, style, direction, refs = 0, shot, shots, current }: Pick<ScenePromptInput, 'doc' | 'index' | 'style' | 'direction' | 'refs' | 'current'> & { shot: Direction['scenes'][string]; shots: Direction['scenes'] }): string {
+  const s = doc.scenes[index], d = durationOf(s), prev = doc.scenes[index - 1], next = doc.scenes[index + 1], beats = beatsOf(s);
+  const name = (id: string) => doc.entities?.find(e => e.id === id)?.name ?? id;
+  return [
+    `# Scene ${pad2(index + 1)} of ${doc.scenes.length}: ${s.title}`,
+    `d = ${d} s. It opens on a ${transitionOf(s)} transition, drawn for you.${s.hero ? ' A hero shot: make it the most striking scene of the video.' : ''}`,
+    `## What it explains
+${[s.purpose && `Purpose: ${s.purpose}`, s.establishes?.length && `Establishes: ${s.establishes.join('; ')}`, `Narration over it (not to put on screen): ${narrationLine(s.narration)}`].filter(Boolean).join('\n')}
+Beats (seconds into the scene), each staged as directed:
+${beats.map(([t, what, a], k) => `- ${t.toFixed(1)} s ${what}${a?.attend ? ` (eye on: ${name(a.attend)})` : ''}${shot.beats[k] ? `\n  staged: ${shot.beats[k]}` : ''}`).join('\n')}
+${s.type?.length ? `Type on screen, in these exact words and letter case:\n${cueLines(s.type)}` : ''}
+${s.sfx?.length ? `Sound cues (only those planned; do not invent a visual event for a sound):\n${cueLines(s.sfx)}` : ''}
+${s.keep?.length ? `Must keep true:\n${s.keep.map(k => `- ${k}`).join('\n')}` : ''}`.replace(/\n{2,}/g, '\n'),
+    `## Its direction
+View: ${shot.view} (${shot.why})
+Composition: ${shot.composition}
+Camera: ${shot.camera}
+Opens on: ${shot.opens}
+Closes on: ${shot.closes}${shot.carries?.length ? `\nCarries over from the scene before, where and as it was: ${shot.carries.map(name).join(', ')}` : ''}`,
+    `## Around it\n${prev ? `Before it: ${pad2(index)} ${prev.title}, closing on: ${shots[prev.id]?.closes ?? prev.visuals.at(-1) ?? ''}${prev.link ? `\nHow the idea carries on: ${prev.link}` : ''}` : 'It opens the video.'}\n${next ? `After it: ${pad2(index + 2)} ${next.title}, opening on: ${shots[next.id]?.opens ?? next.visuals[0] ?? ''}` : 'It ends the video: hold its last beat to the end.'}`,
+    doc.legend.length ? `## Colour language${ownColours(doc) ? ' (each meaning has its key in P: draw it with that key, never a colour of its own)' : ''}\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}` : '',
+    sceneLook(doc),
+    `## The video's style (loaded before your code: use its P, LOOK and helpers)\nIts "// Depicts:" lines say how this look draws each thing: draw every one of them with its helper.\n\`\`\`js\n${style}\n\`\`\``,
+    refs ? `## Look references\nThe ${refs === 1 ? 'picture attached is a look reference' : `${refs} pictures attached are look references`}: draw so that this scene could sit beside ${refs === 1 ? 'it' : 'them'}.` : '',
+    current ? `## The scene as drawn now\n\`\`\`js\n${current}\n\`\`\`\nRevise it for what is asked below: change what that is about, keep everything else as it is drawn.` : '',
+    direction?.trim() ? `## ${current ? 'What to change' : 'Also change'}\n${direction.trim()}` : '',
+    `## Write it
+Stage the scene as directed: its view, composition and camera, each beat at its time with the eye on its target, opening and closing as described. Every label, number and sign has clear space of its own. Where the plan has no beat, nothing moves.
+Reply with one \`\`\`js block, nothing else, that defines function draw(c, s, d) and any helpers only this scene needs.`,
+  ].filter(Boolean).join('\n\n');
+}
+
 /** One scene's request: its storyboard entry, its neighbours, and the style it is drawn in. */
-export function scenePrompt({ doc, index, style, direction, current, keepBlocking, frames, refs = 0, muted, styled, plan, stage = 'keep' }: ScenePromptInput): string {
+export function scenePrompt({ doc, index, style, direction, current, keepBlocking, frames, refs = 0, muted, styled, plan, stage = 'keep', shots }: ScenePromptInput): string {
   const s = doc.scenes[index], d = durationOf(s), prev = doc.scenes[index - 1], next = doc.scenes[index + 1];
-  const beats = beatsOf(s), spoken = narrationLine(s.narration);
+  const beats = beatsOf(s), spoken = narrationLine(s.narration), shot = shots?.[s.id];
+  if (shot) return directedScene({ doc, index, style, direction, refs, shot, shots: shots!, ...(current && { current }) });
   return [
     `# Scene ${pad2(index + 1)} of ${doc.scenes.length}: ${s.title}`,
     `d = ${d} s. It opens on a ${transitionOf(s)} transition, drawn for you.${s.hero ? ' A hero shot: make it the most striking scene of the video.' : ''}`,
@@ -570,17 +618,28 @@ export interface ConnectPromptInput {
   /** Its code, and the code of the scene before it, both in the look. */
   code: string;
   before: string;
+  /** Whether the last frame before and the first frame of this scene are attached (they are drawn in the page). */
+  pictures?: boolean;
+  /** The director's scenes: the boundary the scene before closes on and this one opens on. */
+  shots?: Direction['scenes'];
+  /** What the creator said about this cut, watching the video. */
+  note?: string;
+  /** The scene before was revised in this run, so its picture may be from before that. */
+  revisedBefore?: boolean;
 }
 
 /**
  * Connecting a scene to the one before it, once both are drawn in the look: the pictures attached are the last
  * frame of the scene before and the first frame of this one. Only the opening changes.
  */
-export function connectPrompt({ doc, index, style, code, before }: ConnectPromptInput): string {
-  const s = doc.scenes[index], prev = doc.scenes[index - 1];
+export function connectPrompt({ doc, index, style, code, before, pictures = true, shots, note, revisedBefore }: ConnectPromptInput): string {
+  const s = doc.scenes[index], prev = doc.scenes[index - 1], closes = shots?.[prev.id]?.closes, opens = shots?.[s.id]?.opens;
   return [
     `# Connecting scene ${pad2(index + 1)} (${s.title}) to scene ${pad2(index)} (${prev.title})`,
-    `Each scene was drawn on its own. The two pictures attached are the last frame of scene ${pad2(index)} and the first frame of scene ${pad2(index + 1)} as drawn now. Make the cut between them read as one video.`,
+    `Each scene was drawn on its own. ${pictures ? `The two pictures attached are the last frame of scene ${pad2(index)} and the first frame of scene ${pad2(index + 1)} as drawn now.` : `Read both scenes' code below for where everything is at the end of scene ${pad2(index)} and at the start of scene ${pad2(index + 1)}.`} Make the cut between them read as one video.`,
+    pictures && revisedBefore ? `Scene ${pad2(index)} was just revised: its picture may be from before that, and its code below is current.` : '',
+    note?.trim() ? `## What the creator said about this cut, watching the video\n${note.trim()}\nThis is why it is being connected again: make what the note is about read as one smooth move.` : '',
+    closes || opens ? `## Where the cut lands\n${closes ? `Scene ${pad2(index)} closes on: ${closes}\n` : ''}${opens ? `Scene ${pad2(index + 1)} was directed to open on: ${opens}\n` : ''}${prev.link ? `How the idea carries on: ${prev.link}\n` : ''}Start this scene on the frame scene ${pad2(index)} ends on: the same framing (zoom and pan), the same projection (isometric stays isometric, flat stays flat), everything both show in the same place, size and state. Where its directed opening differs (closer, another projection, another arrangement), get there by moving the camera or the things over the first second or two, as part of this scene, never by jumping at the cut.` : '',
     `## What to change
 - Anything both scenes show (the same object, label or row of cells) starts this scene where the scene before left it: the same place, size, colour and state. Where it moves on, it moves from there.
 - What the scene before shows and this one does not leaves at the cut or within the opening; what is new enters as this scene's beats say.

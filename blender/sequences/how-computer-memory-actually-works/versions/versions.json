@@ -1,0 +1,24 @@
+{
+  "versions": [
+    {
+      "id": "v2",
+      "at": 1791145971947,
+      "label": "Shot 08 of 8: The whole picture: I've tightened shot 08's ending.",
+      "kind": "run",
+      "run": 1791145921845,
+      "bytes": 1824602
+    },
+    {
+      "id": "v1",
+      "at": 1791144844067,
+      "label": "Stopped (Claude CLI: You've hit your session limit · resets 2am (Europe/Warsaw) 8 of 9 sessions had finished (The look and the world, Shot 01 of 8, Shot 02 of 8, Shot 03 of 8, Shot 04 of 8, Shot 05 of",
+      "kind": "run",
+      "run": 1791141834550,
+      "bytes": 1823318
+    }
+  ],
+  "working": {
+    "version": "v2",
+    "mtime": 1791145963680.338
+  }
+}

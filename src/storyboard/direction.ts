@@ -1,0 +1,146 @@
+// The visual director (Session 1, S1-06): one call that reads the accepted explanation and the look, and decides
+// how the video is shown in that look: how each thing is depicted, once, and per scene the view, composition,
+// camera, how each beat is staged and what it opens and closes on. 2D production reads it in place of the
+// sketch mock, which stays for review only: the director never gets the mock's plan, frames or code.
+import type { LookApplication } from '../looks/library.ts';
+import { lookLines } from './animatic.ts';
+import { contentHash } from './mock-plan.ts';
+import { beatsOf, durationOf, narrationLine, pad2, timecode, type LookSpec, type StoryboardDoc } from './types.ts';
+
+export interface DirectedThing {
+  /** An entity's id. */
+  entity: string;
+  /** How the look draws it, in a sentence: what it is pictured as, its shape, colour and scale. */
+  depiction: string;
+  /** How each of its states shows, as a change to that same depiction. */
+  states?: Record<string, string>;
+}
+
+export interface SceneDirection {
+  /** Overview, cutaway, close-up, process, comparison, interface… */
+  view: string;
+  /** Why that view serves the scene's purpose. */
+  why: string;
+  composition: string;
+  /** "Holds wide; pushes in on the check at beat 3." */
+  camera: string;
+  /** How each planned beat is staged, by its index. */
+  beats: string[];
+  /** Entities that continue from the scene before, in the same place and state. */
+  carries?: string[];
+  /** The boundary in and out: what is on screen, where, in what state, how framed. */
+  opens: string;
+  closes: string;
+  /** The scene's contentHash when this was written. */
+  hash: string;
+}
+
+export interface Direction {
+  vocabulary: DirectedThing[];
+  /** What holds across scenes in this look: where recurring things sit, what each colour means. */
+  continuity: string[];
+  scenes: Record<string, SceneDirection>;
+  engine: string;
+  model: string;
+  at: number;
+  cost?: number;
+}
+
+/** The look as the director reads it. */
+export interface DirectedLook { name: string; notes: string; spec?: LookSpec; pictures: number; examples?: LookApplication[] }
+
+const CANVAS = `- HTML Canvas 2D on a 1600 × 900 frame, title safe x 80–1520, y 45–855; a kit of shapes, arrows, kinetic type, textures and grain.
+- camera() pans and zooms a flat plane: push in, pull out, pan. Isometric, cutaway or pseudo-3D only as drawing.
+- No images or photos: everything is drawn. The page's fonts only.`;
+
+export const DIRECTOR_SYSTEM = `You are the visual director of a short explainer video. The explanation is accepted: what each scene teaches, its narration, its beats and their times, the words on screen and what each scene must keep true. The art direction is chosen. You decide how the video is shown in that look, so that it is visually interesting and every frame still explains.
+
+Rules:
+- Depict each entity once, in the look, and reuse that depiction in every scene. A state change shows as a change to the same depiction. Prefer a picture that fits both what the entity means and the look (a desk, a warehouse, lockers, a conveyor, cards…) over a labelled box, when it reads at once.
+- Choose each scene's view from what its purpose needs: an overview to set up; a cutaway to show what is inside; a close-up for a detail that matters; a comparison side by side; a process for a flow; an interface view where the real interface is the evidence. Vary the view where the idea changes; there is no quota of angles.
+- Each beat has one thing to look at: its attention target. Stage the beat so the eye goes there, with restraint. A beat adds no event, label or motion the plan does not have.
+- Every label, number and sign gets clear space of its own.
+- An entity carries across a cut only where the scene's link says the idea continues. Where it does, the scene opens exactly on the frame the scene before closes on: the same framing (zoom and pan), the same projection (isometric stays isometric, flat stays flat), the same things in the same places and states. A change of framing, projection or arrangement happens as camera or object motion inside the scene, never at the cut.
+- Write each scene's opens and closes concretely (what is on screen, where in the frame, in what state, how it is framed), so a neighbour can be drawn from the boundary alone.
+- Stay within what the medium can draw, and keep every line of each scene's "Must keep".
+
+Reply with one JSON object, nothing else.`;
+
+/** The director's request: the explanation, the look and the medium; never the sketch mock. */
+export function directorPrompt(doc: StoryboardDoc, look: DirectedLook): string {
+  const brief = doc.brief;
+  const scene = (i: number) => {
+    const s = doc.scenes[i], beats = beatsOf(s);
+    return [
+      `### ${pad2(i + 1)} "${s.id}": ${s.title} (${durationOf(s)} s${s.hero ? ', hero shot' : ''})`,
+      s.purpose && `Purpose: ${s.purpose}`,
+      s.establishes?.length && `Establishes: ${s.establishes.join('; ')}`,
+      s.link && `Link to the next scene: ${s.link}`,
+      `Narration: ${narrationLine(s.narration)}`,
+      beats.length && `Beats:\n${beats.map(([t, what, a], k) => `  ${k}. ${t.toFixed(1)} s ${what}${a?.attend ? ` (eye on: ${a.attend})` : ''}`).join('\n')}`,
+      s.type?.length && `Words on screen:\n${s.type.map(([t, what]) => `  - ${t.toFixed(1)} s "${what}"`).join('\n')}`,
+      s.keep?.length && `Must keep:\n${s.keep.map(k => `  - ${k}`).join('\n')}`,
+    ].filter(Boolean).join('\n');
+  };
+  return [
+    `# ${doc.title}${doc.kicker ? ` · ${doc.kicker}` : ''}`,
+    doc.lede ?? '',
+    `${timecode(doc.duration)} long, ${doc.scenes.length} scenes.`,
+    brief && `## Who it is for\n${brief.audience.name}: knows ${brief.audience.knows.join('; ') || 'the basics'}; new to ${brief.audience.newTo.join('; ') || 'the topic'}.${brief.objective ? `\nObjective: ${brief.objective}` : ''}`,
+    doc.entities?.length ? `## Entities (depict each once)\n${doc.entities.map(e => `- ${e.id}: ${e.name}, ${e.means}${e.states?.length ? `; states: ${e.states.join(', ')}` : ''}`).join('\n')}` : '',
+    doc.legend.length ? `## Colour language (each colour means one thing in every scene)\n${doc.legend.map(l => `- ${l.label}`).join('\n')}` : '',
+    doc.production?.continuity?.length ? `## Continuity rules from the plan\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
+    `## The medium\n${CANVAS}`,
+    `## The look: ${look.name}\n${[look.notes.trim(), look.spec ? lookLines(look.spec, doc.legend).join('\n') : ''].filter(Boolean).join('\n\n') || 'None written.'}${look.pictures ? `\nThe ${look.pictures === 1 ? 'picture attached is its look reference' : `${look.pictures} pictures attached are its look references`}.` : ''}`,
+    look.examples?.length ? `## How this look has shown other subjects (examples of depiction, not of this video)\n${look.examples.map(a => `- ${a.title} (${a.perspective}): ${a.brief}`).join('\n')}` : '',
+    `## The scenes\n${doc.scenes.map((_, i) => scene(i)).join('\n\n')}`,
+    `## Reply
+{"vocabulary": [{"entity": "<entity id>", "depiction": "how the look draws it", "states": {"<state>": "how it shows"}}],
+ "continuity": ["what holds across scenes in this look"],
+ "scenes": {${doc.scenes.map(s => `"${s.id}": {…}`).join(', ')}}}
+Each scene: {"view", "why", "composition", "camera", "beats": [one line per beat above, in order: how it is staged], "carries": [entity ids continuing from the scene before], "opens", "closes"}. Every entity in the vocabulary once; every scene once.`,
+  ].filter(Boolean).join('\n\n');
+}
+
+const str = (v: unknown) => typeof v === 'string' && v.trim() ? v.trim() : '';
+
+/** A reply as a direction for `doc`, or what is wrong with it. */
+export function readDirection(raw: unknown, doc: StoryboardDoc, meta: Pick<Direction, 'engine' | 'model' | 'at'>): { direction?: Direction; errors: string[] } {
+  const errors: string[] = [];
+  const r = raw && typeof raw === 'object' ? raw as Record<string, unknown> : {};
+  const ids = new Set(doc.entities?.map(e => e.id) ?? []);
+  const vocabulary: DirectedThing[] = (Array.isArray(r.vocabulary) ? r.vocabulary : []).flatMap((v: unknown) => {
+    const o = v && typeof v === 'object' ? v as Record<string, unknown> : {}, entity = str(o.entity), depiction = str(o.depiction);
+    if (!entity || !depiction) return [];
+    const states = o.states && typeof o.states === 'object' ? Object.fromEntries(Object.entries(o.states as Record<string, unknown>).filter(([, x]) => str(x)).map(([k, x]) => [k, str(x)])) : {};
+    return [{ entity, depiction, ...(Object.keys(states).length && { states }) }];
+  });
+  const missing = [...ids].filter(id => !vocabulary.some(v => v.entity === id));
+  if (missing.length) errors.push(`The vocabulary has no depiction of ${missing.map(id => `"${id}"`).join(', ')}.`);
+  const given = r.scenes && typeof r.scenes === 'object' ? r.scenes as Record<string, unknown> : {};
+  const scenes: Record<string, SceneDirection> = {};
+  doc.scenes.forEach(s => {
+    const o = given[s.id] && typeof given[s.id] === 'object' ? given[s.id] as Record<string, unknown> : null;
+    if (!o) return void errors.push(`Scene "${s.id}" is missing.`);
+    const need = ['view', 'why', 'composition', 'camera', 'opens', 'closes'].filter(k => !str(o[k]));
+    if (need.length) return void errors.push(`Scene "${s.id}" lacks ${need.join(', ')}.`);
+    const beats = Array.isArray(o.beats) ? o.beats.map(str) : [];
+    if (beats.length !== beatsOf(s).length) errors.push(`Scene "${s.id}" stages ${beats.length} beats; it has ${beatsOf(s).length}.`);
+    const carries = Array.isArray(o.carries) ? o.carries.map(str).filter(Boolean) : [];
+    scenes[s.id] = { view: str(o.view), why: str(o.why), composition: str(o.composition), camera: str(o.camera), beats, ...(carries.length && { carries }), opens: str(o.opens), closes: str(o.closes), hash: contentHash(s) };
+  });
+  if (errors.length) return { errors };
+  const continuity = Array.isArray(r.continuity) ? r.continuity.map(str).filter(Boolean) : [];
+  return { direction: { vocabulary, continuity, scenes, ...meta }, errors };
+}
+
+export const directionRepairPrompt = (errors: string[]) =>
+  `That direction is incomplete:\n${errors.slice(0, 10).map(e => `- ${e}`).join('\n')}\n\nReply with the whole corrected direction as one JSON object, nothing else.`;
+
+/** The things as the style is asked to depict them: each entity's name and meaning with its depiction. */
+export function vocabularyLines(doc: StoryboardDoc, d: Direction): string[] {
+  return d.vocabulary.map(v => {
+    const e = doc.entities?.find(x => x.id === v.entity);
+    return `${e ? `${e.name} (${e.means})` : v.entity} as ${v.depiction}${v.states ? `; ${Object.entries(v.states).map(([k, x]) => `${k}: ${x}`).join('; ')}` : ''}`;
+  });
+}

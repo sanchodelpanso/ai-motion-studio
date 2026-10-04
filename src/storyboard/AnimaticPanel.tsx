@@ -143,7 +143,7 @@ export default function AnimaticPanel({ doc, index, run, onRefresh, onSeek }: Pr
           {job
             ? <button className="go stop" onClick={cancel}>Stop</button>
             : <button className="go" onClick={() => draw(only && sketched ? { scenes: [scene.id] } : {})}>{!sketched ? 'Sketch the mock' : only ? `Sketch scene ${pad2(index + 1)} again` : 'Sketch every scene again'}</button>}
-          {!job && sketched && !!stale.length && <button className="quiet" onClick={() => draw({ stale: true })}>Sketch the {stale.length} changed scene{stale.length === 1 ? '' : 's'}</button>}
+          {!job && sketched && !!stale.length && <button className="quiet" onClick={() => draw({ stale: true })}>Sketch the {stale.length} {stale.every(s => plans[s.id]) ? 'changed' : stale.some(s => plans[s.id]) ? 'missing or changed' : 'missing'} scene{stale.length === 1 ? '' : 's'}</button>}
           {!job && !!crowded.size && <button className="quiet" onClick={() => draw({ scenes: [...crowded.keys()] })} title="Sketched again with what overlaps sent back to be fixed">Sketch the {crowded.size} scene{crowded.size === 1 ? '' : 's'} with overlaps again</button>}
           {!job && a?.previous && <button className="quiet" onClick={restore} title={`Drawn ${when(a.previous.at)} by ${a.previous.model}`}>Put back the previous one</button>}
           {job && <span className="hint" role="status">{progress} · Claude {job.model} · {took((now - job.started) / 1000)}</span>}

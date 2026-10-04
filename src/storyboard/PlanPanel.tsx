@@ -6,7 +6,7 @@ import { planApi, type FindingRequest } from './api.ts';
 import { acceptBlockers } from './edit.ts';
 import Explanation from './Explanation.tsx';
 import { usd } from './run-state.tsx';
-import { FINDING_KINDS, isPause, pad2, type Cue, type Entity, type FindingKind, type NarrationItem, type RevisionLog, type SceneChange, type StoryboardDoc } from './types.ts';
+import { FINDING_KINDS, isPause, pad2, pointsOf, type Cue, type Entity, type FindingKind, type NarrationItem, type RevisionLog, type SceneChange, type StoryboardDoc } from './types.ts';
 
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const KIND_LABEL: Record<FindingKind, string> = { factual: 'Factual', misconception: 'Misconception', note: 'Note' };
@@ -87,11 +87,12 @@ export default function PlanPanel({ doc, index, onRefresh, onSeek }: Props) {
             <div className="shot-head"><h3>Brief</h3><span className="state">{b.minutes} min · {b.language ?? 'English'}</span></div>
             <p className="plan-topic">{b.topic}</p>
             <dl className="plan-dl">
-              <div><dt>Audience</dt><dd>{b.audience.name}{b.audience.notes ? `. ${b.audience.notes}` : ''}</dd></div>
+              <div><dt>Audience</dt><dd>{b.audience.name}</dd></div>
+              {!!pointsOf(b.audience.notes).length && <div><dt>About them</dt><dd><ul>{pointsOf(b.audience.notes).map(k => <li key={k}>{k}</li>)}</ul></dd></div>}
               {!!b.audience.knows.length && <div><dt>They know</dt><dd><ul>{b.audience.knows.map(k => <li key={k}>{k}</li>)}</ul></dd></div>}
               {!!b.audience.newTo.length && <div><dt>New to them</dt><dd><ul>{b.audience.newTo.map(k => <li key={k}>{k}</li>)}</ul></dd></div>}
               {!!b.buildsOn?.length && <div><dt>Builds on</dt><dd>{b.buildsOn.join(', ')}</dd></div>}
-              <div><dt>Objective</dt><dd>{b.objective ?? 'Left to the plan: see the lede.'}</dd></div>
+              <div><dt>Objective</dt><dd>{pointsOf(b.objective).length > 1 ? <ul>{pointsOf(b.objective).map(k => <li key={k}>{k}</li>)}</ul> : b.objective ?? 'Left to the plan: see the lede.'}</dd></div>
               {!!misconceptions.length && <div><dt>Misconceptions</dt><dd><ol>{misconceptions.map(m => <li key={m}>{m}</li>)}</ol></dd></div>}
               {!!b.facts?.length && <div><dt>Facts</dt><dd><ul>{b.facts.map(f => <li key={f.statement}>{f.statement}{f.source && <span className="hint"> · {f.source}</span>}{f.status === 'supplied' && <span className="badge">supplied</span>}</li>)}</ul></dd></div>}
               {!!b.leaveOut?.length && <div><dt>Leave out</dt><dd>{b.leaveOut.join('; ')}</dd></div>}

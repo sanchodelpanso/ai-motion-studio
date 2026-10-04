@@ -2,8 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { SceneDoc } from '../engine/index.ts';
 import { api, onServerEvent } from './scenes-api.ts';
 import { boardApi, type StoryboardSummary } from './api.ts';
+import { ActivityButton, ActivityNotes, useActivity } from './Activity.tsx';
 import Board from './Board.tsx';
-import NewStoryboard, { jobLine, useBoardJob } from './NewStoryboard.tsx';
+import { useBoardJob } from './NewStoryboard.tsx';
 import { checkStoryboard, shotName, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 import { upgradeStoryboard } from './upgrade.ts';
 
@@ -15,7 +16,6 @@ export default function StoryboardPage() {
   const [doc, setDoc] = useState<StoryboardDoc | null>(null);
   const [shots, setShots] = useState<Record<string, SceneDoc>>({});
   const [error, setError] = useState('');
-  const [writing, setWriting] = useState(false);
   const file = useRef<HTMLInputElement>(null);
 
   const loadList = useCallback(async () => {
@@ -28,11 +28,12 @@ export default function StoryboardPage() {
   }, []);
   useEffect(() => { loadList().catch(e => setError((e as Error).message)); }, [loadList]);
   // A storyboard written from a prompt opens as soon as it is saved.
-  const boardJob = useBoardJob(useCallback(async (made: string) => {
+  useBoardJob(useCallback(async (made: string) => {
     await loadList().catch(() => undefined);
     setName(made);
-    setWriting(false);
   }, [loadList]));
+  // Everything running for it, whichever page or edit started it.
+  const activity = useActivity(name);
   useEffect(() => {
     if (!name) { setDoc(null); history.replaceState(null, '', location.pathname); return; }
     loadDoc(name);
@@ -112,18 +113,19 @@ export default function StoryboardPage() {
             {boards.map(b => <option key={b.name} value={b.name}>{b.title}</option>)}
           </select>
         )}
-        {boardJob.job && !writing && <button className="btn writing" onClick={() => setWriting(true)} title="Show the storyboard being written">{jobLine(boardJob.job)}</button>}
-        <button className="btn" onClick={() => setWriting(true)} title="Write a new storyboard from a description of the video">New storyboard…</button>
+        {name && <ActivityButton state={activity} doc={doc} />}
+        <a className="btn" href="/new-storyboard.html" title="Write a new storyboard from a description of the video">New storyboard</a>
         <details className="board-actions" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }} onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus(); } }}>
           <summary className="btn" aria-label="Board actions">Board actions ▾</summary>
           <div className="board-actions-menu" onClick={e => { e.currentTarget.closest('details')!.open = false; }}>
-            <button className="btn" onClick={() => setWriting(true)}>New storyboard…</button>
+            <a className="btn" href="/new-storyboard.html">New storyboard</a>
             <button className="btn" onClick={() => file.current?.click()}>Import storyboard…</button>
             {doc && <button className="btn danger" onClick={remove}>Delete storyboard…</button>}
           </div>
         </details>
         <input ref={file} type="file" accept="application/json,.json" hidden onChange={e => { const f = e.target.files?.[0]; if (f) importFile(f); e.target.value = ''; }} />
       </header>
+      <ActivityNotes state={activity} doc={doc} />
       {error && <div className="wrap" style={{ paddingBlock: '16px 0' }}><p className="error" role="alert">{error}</p></div>}
       {doc
         ? <Board key={doc.id} doc={doc} shots={shots} onPatch={patch} onRefresh={refresh} />
@@ -132,12 +134,11 @@ export default function StoryboardPage() {
             <h1>No storyboard yet</h1>
             <p>Write one from a description of the video, or import a storyboard JSON file: the plan for a video, scene by scene, with timing, narration, camera, visuals and motion. Each scene can then be built as a 3D shot.</p>
             <div className="actions" style={{ justifyContent: 'center' }}>
-              <button className="go" onClick={() => setWriting(true)}>New storyboard…</button>
+              <a className="go" href="/new-storyboard.html">New storyboard</a>
               <button className="quiet" onClick={() => file.current?.click()}>Import storyboard…</button>
             </div>
           </div></div>
         )}
-      <NewStoryboard open={writing} onClose={() => setWriting(false)} state={boardJob} />
     </div>
   );
 }

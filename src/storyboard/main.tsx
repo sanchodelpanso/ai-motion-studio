@@ -14,5 +14,8 @@ import { loadFonts } from '../render/text.ts';
 import '../app.css';
 import './storyboard.css';
 import StoryboardPage from './Storyboard.tsx';
+import NewStoryboardPage from './NewStoryboard.tsx';
 
-loadFonts().then(() => createRoot(document.getElementById('root')!).render(<StoryboardPage />));
+// new-storyboard.html is the brief for a new storyboard, on the storyboard page's faces and styles.
+const Page = document.body.dataset.page === 'new' ? NewStoryboardPage : StoryboardPage;
+loadFonts().then(() => createRoot(document.getElementById('root')!).render(<Page />));

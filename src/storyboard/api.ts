@@ -89,6 +89,39 @@ export interface ShotDone {
 
 export interface ShotStatus { job: ShotJob | null; last: ShotDone | null }
 
+/** The kinds of work the API process does for a storyboard. */
+export type ActivityKind = 'board' | 'shot' | 'look-test' | 'sequence' | 'variants' | 'animatic' | 'sketch' | 'look2d' | 'render' | 'voice' | 'request';
+
+/** One piece of work going on in the API process, or how it last ended: what the page's status bar lists. */
+export interface Activity {
+  /** The job's id; an ended one keeps it. */
+  id: string;
+  kind: ActivityKind;
+  /** The storyboard it works on; none for a storyboard still being written. */
+  board?: string;
+  /** What it does, in a few words. */
+  title: string;
+  started?: number;
+  /** What it is doing now. */
+  phase?: string;
+  /** The scenes it works on (ids), the ones done, the ones in hand now, and the ones given up on. */
+  scenes?: string[];
+  done?: string[];
+  drawing?: string[];
+  failed?: AnimaticFailure[];
+  /** Steps that are not scenes: frames, clips, characters written. */
+  progress?: { done: number; of?: number; unit: string };
+  /** Once it has ended: when, whether it worked, why not, and what it left. */
+  finished?: number;
+  ok?: boolean;
+  error?: string;
+  summary?: string;
+  seconds?: number;
+  cost?: number;
+}
+
+export interface ActivityStatus { running: Activity[]; finished: Activity[] }
+
 async function json<T>(res: Response): Promise<T> {
   if (!res.ok) throw new Error((await res.json().catch(() => ({})) as { error?: string }).error ?? `${res.status} ${res.statusText}`);
   return res.json() as Promise<T>;
@@ -103,6 +136,8 @@ export const boardApi = {
   patch: (name: string, patch: StoryboardPatch) => fetch(`/api/storyboards/${encodeURIComponent(name)}`, send('PATCH', patch)).then(r => json<StoryboardDoc>(r)),
   /** Delete a storyboard and everything made for it; says which files went. */
   remove: (name: string) => fetch(`/api/storyboards/${encodeURIComponent(name)}`, { method: 'DELETE' }).then(r => json<{ removed: string[] }>(r)),
+  /** Everything running for it, and how each kind of work last ended. */
+  activity: (name: string) => fetch(`/api/storyboards/${encodeURIComponent(name)}/activity`).then(r => json<ActivityStatus>(r)),
 };
 
 export const shotApi = {
@@ -351,10 +386,35 @@ export interface BoardJobRequest {
   target?: ProductionTarget;
   /** What to explain and to whom. */
   brief?: ExplanationBrief;
+  /** Library looks to try it in first (at most MAX_LOOK_PICKS), each at the version shown when picked. */
+  looks?: { look: string; version: string }[];
   engine: ShotEngine;
   model: string;
   effort?: string;
 }
+
+/** The brief's points as the form has them, to fill in around: what the creator already wrote stays theirs. */
+export interface BriefPoints {
+  knows: string[];
+  newTo: string[];
+  about: string[];
+  objective: string[];
+  facts: { statement: string; source?: string }[];
+}
+
+/** Filling in a brief from what the video explains: the points the creator has, and the video around them. */
+export interface BriefSuggestRequest {
+  topic: string;
+  audience?: string;
+  minutes: number;
+  language?: string;
+  /** Earlier storyboards it builds on: what they explained counts as known. */
+  buildsOn?: string[];
+  current: BriefPoints;
+}
+
+/** New points only, none of the creator's own again; facts are taken as supplied until the creator checks them. */
+export interface BriefSuggestion extends BriefPoints { engine: string; model: string; seconds: number; cost?: number }
 
 export interface BoardJob {
   id: string;
@@ -399,6 +459,8 @@ export const newBoardApi = {
   saveProfile: (profile: Omit<AudienceProfile, 'id'>) => fetch('/api/storyboards-new/profiles', send('POST', profile)).then(r => json<AudienceProfile>(r)),
   /** The example briefs the form can start from (library/learning/briefs). */
   briefs: () => fetch('/api/storyboards-new/briefs').then(r => json<{ id: string; brief: ExplanationBrief }[]>(r)),
+  /** Points for the brief from what the video explains, written by a fast model; nothing is saved. */
+  suggest: (request: BriefSuggestRequest) => fetch('/api/storyboards-new/suggest', send('POST', request)).then(r => json<BriefSuggestion>(r)),
 };
 
 /** A finding to add, settle, reopen or remove (tools/plan-review.ts). */
@@ -532,11 +594,24 @@ export interface Look2DRequest {
   scenes: string[];
   connect?: boolean;
   /**
+   * Produce the whole video in one run, in a new look (`source`) or one tried already (`look`): its direction and
+   * style when it has none, every scene not drawn in it yet (or changed since), then the cuts that carry something
+   * over. It becomes the look the video is produced in. `scenes` is not read.
+   */
+  produce?: boolean;
+  /**
+   * Fix these timeline notes (EditNote ids) in a look drawn already, and nothing else: a scene a note lies in is
+   * revised over its range, a cut it spans connected again; each note fixed is marked addressed. `scenes` is not read.
+   */
+  notes?: string[];
+  /**
    * Per scene id, the mock as drawn now at a few seconds into the scene; to connect a scene, the last frame of the
    * scene before it and its own first frame. JPEG or PNG data URLs.
    */
   frames?: Record<string, AnimaticFrames>;
   direction?: string;
+  /** A new try only: library looks to try after it, one after another, on the same scenes. */
+  next?: { look: string; version: string }[];
   engine: ShotEngine;
   model: string;
   effort?: string;
@@ -548,17 +623,19 @@ export interface Look2DJob {
   /** The Look2D it draws, and its name. */
   look: string;
   name: string;
-  kind: 'try' | 'draw' | 'connect';
+  kind: 'try' | 'produce' | 'draw' | 'connect' | 'fix';
   engine: ShotEngine;
   model: string;
   started: number;
-  /** Writing the style in the look, then drawing (or connecting) the scenes. */
-  phase: 'style' | 'scenes';
+  /** Directing the video in the look, writing its style, drawing the scenes, then connecting cuts. */
+  phase: 'direction' | 'style' | 'scenes' | 'connect';
   scenes: string[];
   drawing: string[];
   done: string[];
   failed: AnimaticFailure[];
   repairs: number;
+  /** Library looks to be tried after this one. */
+  queued?: number;
 }
 
 export interface Look2DDone {

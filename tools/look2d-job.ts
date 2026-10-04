@@ -3,12 +3,17 @@
 // blocking), but on this video's own scenes, from its mock. A try draws a few scenes in a look, to compare looks
 // by; the look the video is produced in is drawn scene by scene or whole, and its scenes connected so the cuts
 // read as one video. Every piece is run in the sandbox and sent back with what failed until it runs, and every
-// scene is saved as soon as it is drawn. The mock is left as it is: it stays the blocking for 2D and 3D alike.
+// scene is saved as soon as it is drawn. Producing does all of it in one run: the direction, the style, every scene
+// not drawn yet, then the cuts that carry something over. Staged anew (the default), a look is drawn from its
+// direction (src/storyboard/direction.ts), written from the explanation: the sketch mock is for review only and
+// none of it is sent. Only the mock's layout staging ('keep') sends its plan and frames.
 import type { Look2DDone, Look2DJob, Look2DRequest, ShotEngine } from '../src/storyboard/api.ts';
 import { ANIMATIC_SYSTEM, connectPrompt, extractCode, repairCodePrompt, scenePrompt, stylePrompt, transitionOf } from '../src/storyboard/animatic.ts';
+import { DIRECTOR_SYSTEM, directionRepairPrompt, directorPrompt, readDirection, vocabularyLines, type Direction } from '../src/storyboard/direction.ts';
+import { extractJson } from '../src/storyboard/generate.ts';
 import { contentHash } from '../src/storyboard/mock-plan.ts';
-import { beatsOf, durationOf, type Look2D, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
-import type { MockObject } from '../src/storyboard/mock-plan.ts';
+import { beatsOf, durationOf, noteWork, openNotes, pad2, type Look2D, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
+import type { LookApplication } from '../src/looks/library.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';
 import type { ClaudeEffort } from '../src/agents/claude.ts';
@@ -20,7 +25,7 @@ import { NodeCodexClient } from './codex-cli.ts';
 import { explainFailure } from './limits.ts';
 import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { readRef } from './shot-agent.ts';
-import { updateStoryboard } from './storyboard-store.ts';
+import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 
 /** Replies sent back with what failed before a piece is given up on. */
 const REPAIRS = 2;
@@ -47,20 +52,6 @@ function clientFor(engine: ShotEngine, effort?: string): ChatClient {
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
 }
 
-/**
- * The video's recurring things, by what each stands for in its mock plans (or, in a plan from before things said
- * what they stand for, by what they are), for a look to decide once how it depicts them.
- */
-function thingsOf(doc: StoryboardDoc): string[] {
-  const seen = new Map<string, string>();
-  const name = (o: MockObject) => o.means?.trim() || (o.kind === 'arrow' ? '' : `${o.kind}${o.text ? ` "${o.text}"` : o.items ? ` of ${o.items.length}` : o.icon ? ` (${o.icon})` : ''}`);
-  for (const s of doc.scenes) for (const o of doc.mockPlan?.scenes[s.id]?.plan.objects ?? []) {
-    const n = name(o);
-    if (n && !seen.has(n.toLowerCase())) seen.set(n.toLowerCase(), n);
-  }
-  return [...seen.values()].slice(0, 16);
-}
-
 /** The storyboard as the prompts read it in the look: its words, pictures and parts in place of its own. */
 const inLook = (doc: StoryboardDoc, l: Pick<Look2D, 'notes' | 'refs' | 'spec'>): StoryboardDoc => ({ ...doc, look: { notes: l.notes, refs: l.refs, ...(l.spec && { spec: l.spec }) } });
 
@@ -72,9 +63,9 @@ export interface Look2DJobInput extends Look2DRequest {
 export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> {
   const { doc } = input;
   if (jobs.has(doc.id)) throw fail(409, 'A look is already being drawn for this storyboard. Wait for it or stop it.');
-  const ids = doc.scenes.filter(s => input.scenes.includes(s.id)).map(s => s.id);
-  if (!ids.length) throw fail(400, 'Pick the scenes to draw.');
-  const kind: Look2DJob['kind'] = input.connect ? 'connect' : input.look ? 'draw' : 'try';
+  const kind: Look2DJob['kind'] = input.produce ? 'produce' : input.notes?.length ? 'fix' : input.connect ? 'connect' : input.look ? 'draw' : 'try';
+  let ids = doc.scenes.filter(s => input.scenes.includes(s.id)).map(s => s.id);
+  if (!ids.length && kind !== 'produce' && kind !== 'fix') throw fail(400, 'Pick the scenes to draw.');
 
   // The look it draws in: one drawn already, or a new try in a library look or the storyboard's art direction.
   let look: Look2D, reference: string | undefined;
@@ -91,7 +82,22 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     if (!own?.notes.trim() && !own?.refs.length && !own?.spec) throw fail(400, 'Write an art direction or add look references first, or pick a look from the library.');
     look = { id: newId(), name: 'Art direction', notes: own.notes, refs: [...own.refs], ...(own.spec && { spec: own.spec }), staging: input.staging ?? 'free', style: '', scenes: {}, at: Date.now(), engine: input.engine, model: input.model };
   }
-  if (kind !== 'try' && !look.style) throw fail(409, 'This look has no style yet: try it first.');
+  if ((kind === 'draw' || kind === 'connect' || kind === 'fix') && !look.style) throw fail(409, 'This look has no style yet: try it first.');
+  // Fixing notes touches only what they are about: per scene, the notes to revise it for, and the notes on its cut in.
+  const fixing = kind === 'fix' ? openNotes(doc).filter(n => input.notes!.includes(n.id)).map(n => ({ note: n, ...noteWork(doc, n) })) : [];
+  const reviseFor: Record<string, string[]> = {}, cutFor: Record<string, string[]> = {};
+  for (const { note, revise, cuts } of fixing) {
+    for (const r of revise) (reviseFor[r.scene] ??= []).push(`- Note ${note.n}, ${r.from.toFixed(1)}–${r.to.toFixed(1)} s into this scene: ${note.text}`);
+    for (const c of cuts) (cutFor[c] ??= []).push(`- Note ${note.n}: ${note.text}`);
+  }
+  if (kind === 'fix') {
+    if (!fixing.length) throw fail(400, 'Those notes are addressed already, or gone.');
+    ids = doc.scenes.filter(s => reviseFor[s.id] || cutFor[s.id]).map(s => s.id);
+    const undrawn = doc.scenes.flatMap((s, i) => (reviseFor[s.id] && !look.scenes[s.id]) || (cutFor[s.id] && (!look.scenes[s.id] || !look.scenes[doc.scenes[i - 1]?.id])) ? [`SC ${pad2(i + 1)}`] : []);
+    if (undrawn.length) throw fail(400, `Draw ${undrawn.join(', ')} in this look first (or the scene before a cut): a note fixes a drawing.`);
+  }
+  // Producing draws every scene not drawn in the look yet, or changed since; then it connects the cuts.
+  if (kind === 'produce') ids = doc.scenes.filter(s => !look.scenes[s.id] || look.scenes[s.id].hash !== contentHash(s)).map(s => s.id);
   if (kind === 'connect') {
     const missing = ids.filter(id => { const i = doc.scenes.findIndex(s => s.id === id); return i < 1 || !look.scenes[id] || !look.scenes[doc.scenes[i - 1].id]; });
     if (missing.length) throw fail(400, `To connect a scene, it and the scene before it must be drawn in this look first (${missing.join(', ')}).`);
@@ -99,7 +105,8 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
 
   const current: Live = {
     id: newId(), board: doc.id, look: look.id, name: look.name, kind, engine: input.engine, model: input.model, started: Date.now(),
-    phase: kind === 'try' ? 'style' : 'scenes', scenes: ids, drawing: [], done: [], failed: [], repairs: 0, controller: new AbortController(), cost: 0,
+    phase: kind === 'try' || (kind === 'produce' && !look.style) ? 'style' : 'scenes', scenes: ids, drawing: [], done: [], failed: [], repairs: 0, controller: new AbortController(), cost: 0,
+    ...(kind === 'try' && input.next?.length && { queued: input.next.length }),
   };
   jobs.set(doc.id, current);
   lasts.delete(doc.id);
@@ -110,15 +117,20 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
   const finish = (done: Pick<Look2DDone, 'ok' | 'error'>) => {
     lasts.set(doc.id, { id: current.id, board: doc.id, look: look.id, kind, finished: Date.now(), seconds: (Date.now() - current.started) / 1000, drawn: current.done.length, failed: [...current.failed], ...(current.cost && { cost: current.cost }), ...done });
     jobs.delete(doc.id);
+    // The next look queued is tried on the storyboard as it is now, unless this one was stopped.
+    const [then, ...rest] = kind === 'try' && !current.controller.signal.aborted ? input.next ?? [] : [];
+    if (then) readStoryboard(doc.id).then(fresh => startLook2DJob({ ...input, doc: fresh, source: { library: then }, next: rest }))
+      .catch(e => console.warn(`Trying the next look on "${doc.id}" did not start: ${(e as Error).message}`));
   };
   /** Change this look on the storyboard as it is now; a try is added the first time, and old tries let go. */
   const save = (change: (l: Look2D) => Look2D) => updateStoryboard(doc.id, board => {
     if (!board) throw new Error(`The storyboard "${doc.id}" is gone.`);
     const all = board.looks2d ?? [], was = all.find(l => l.id === look.id);
-    if (!was && kind !== 'try') throw new Error('This look was deleted while it was being drawn.');
+    if (!was && kind !== 'try' && !(kind === 'produce' && !input.look)) throw new Error('This look was deleted while it was being drawn.');
     const next = change(was ?? look), rest = all.filter(l => l.id !== look.id);
     const kept = [next, ...rest].filter((l, k) => k < KEEP || l.id === board.look2d);
-    return { ...board, looks2d: kept };
+    // Producing makes it the look the video is produced in from its first save.
+    return { ...board, looks2d: kept, ...(kind === 'produce' && { look2d: look.id }) };
   });
 
   /** Ask for code until it runs: errors are always sent back, warnings while there are repairs left. */
@@ -150,19 +162,54 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     return { errors: broken.slice(0, 6), warnings: own.warnings };
   };
 
+  /** The library look's showcase, as examples of how it depicts things: their titles, perspectives and briefs. */
+  const examplesOf = async (): Promise<LookApplication[]> => {
+    if (!look.library) return [];
+    try { return versionOf(await readLibraryLook(look.library.look), look.library.version).applications; } catch { return []; }
+  };
+  /** The visual director's one call for the whole video, from the explanation and the look; sent back once if incomplete. */
+  const directVideo = async (refs: string[]): Promise<Direction> => {
+    const spent = current.cost;
+    const prompt = directorPrompt(doc, { name: look.name, notes: look.notes, ...(look.spec && { spec: look.spec }), pictures: refs.length, examples: await examplesOf() });
+    let messages: ChatMessage[] = [{ role: 'system', content: DIRECTOR_SYSTEM }, { role: 'user', content: prompt, ...(refs.length && { images: refs }) }];
+    for (let attempt = 0; ; attempt++) {
+      const reply = await client.chat({ model: input.model, messages, signal: current.controller.signal, temperature: 0.6, numCtx: 32_768, numPredict: 16_000 });
+      current.cost += reply.cost ?? 0;
+      let raw: unknown = null;
+      try { raw = extractJson(reply.content); } catch { /* sent back below */ }
+      const read = raw ? readDirection(raw, doc, { engine: input.engine, model: input.model, at: Date.now() }) : { errors: ['The reply is not one JSON object.'] };
+      if ('direction' in read && read.direction) return { ...read.direction, ...(current.cost > spent && { cost: current.cost - spent }) };
+      if (attempt >= REPAIRS) throw new Error(`The direction could not be written: ${read.errors.slice(0, 2).join(' ')}`);
+      current.repairs++;
+      messages = [...messages, { role: 'assistant', content: reply.content }, { role: 'user', content: directionRepairPrompt(read.errors) }];
+    }
+  };
+
   hold((async () => {
     const system: ChatMessage = { role: 'system', content: ANIMATIC_SYSTEM };
     const refs = (await Promise.all(look.refs.map(readRef))).filter(r => r !== null).map(r => r.bytes.toString('base64'));
+    // Staged anew, a look is drawn from its direction, written first when it has none.
+    if (staging === 'free' && !look.direction && kind !== 'connect') {
+      current.phase = 'direction';
+      const made = await directVideo(refs);
+      look = { ...look, direction: made };
+      await save(l => ({ ...l, direction: made }));
+    }
+    const shots = staging === 'free' ? look.direction?.scenes : undefined;
     let style = look.style;
-    if (kind === 'try') {
-      const depict = staging === 'free' ? thingsOf(doc) : [];
-      const prompt = stylePrompt({ doc: lookDoc, direction: direction || undefined, current: doc.animatic?.style || undefined, pictures: refs.length, restyle: 'scenes', ...(reference && { reference }), ...(depict.length && { depict }) });
+    if (kind === 'try' || (kind === 'produce' && !style)) {
+      current.phase = 'style';
+      // The sketch's own style is sent only to keep the mock's layout: staged anew, nothing of the mock is.
+      const d = look.direction, directed = shots && d ? { vocabulary: vocabularyLines(doc, d), views: Object.fromEntries(Object.entries(d.scenes).map(([id, x]) => [id, x.view])) } : undefined;
+      const prompt = stylePrompt({ doc: lookDoc, direction: direction || undefined, ...(staging === 'keep' && doc.animatic?.style && { current: doc.animatic.style }), pictures: refs.length, restyle: 'scenes', ...(reference && { reference }), ...(directed && { directed }) });
       style = await write([system, { role: 'user', content: prompt, ...(refs.length && { images: refs }) }], checkStyle, 12_000);
       const made = style;
       await save(l => ({ ...l, style: made, at: Date.now(), engine: input.engine, model: input.model, failed: [] }));
     } else await save(l => ({ ...l, failed: [] }));
-    current.phase = 'scenes';
+    current.phase = kind === 'connect' ? 'connect' : 'scenes';
 
+    // Each scene's code as it is now, for connecting: what the look had, and what this run draws.
+    const codes: Record<string, { code: string; connected?: boolean }> = Object.fromEntries(Object.entries(look.scenes).map(([id, x]) => [id, { code: x.code, ...(x.connected && { connected: true }) }]));
     const keep = async (id: string, code: string, connected: boolean) => {
       const scene = doc.scenes.find(s => s.id === id)!;
       await save(l => {
@@ -170,7 +217,8 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
         const next: Look2DScene = { code, hash: contentHash(scene), at: Date.now(), ...(was && { previous: was.code }), ...((connected || (was?.connected && was.hash === contentHash(scene))) && { connected: true }) };
         return { ...l, scenes: { ...l.scenes, [id]: next } };
       });
-      current.done.push(id);
+      codes[id] = { code, ...(connected && { connected: true }) };
+      if (current.scenes.includes(id) && !current.done.includes(id)) current.done.push(id);
     };
     const failed = async (id: string, e: unknown) => {
       if (current.controller.signal.aborted) throw e;
@@ -178,50 +226,77 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
       current.failed.push({ scene: id, error });
       await save(l => ({ ...l, failed: [...(l.failed ?? []).filter(f => f.scene !== id), { scene: id, error }] }));
     };
-
-    if (kind === 'connect') {
-      // In order: each scene carries on from the one before it, which may itself have just been connected.
-      let codes = { ...look.scenes };
-      for (const id of ids) {
+    /** Connect each of these scenes to the one before, in order: one may carry on from a scene just connected. */
+    const revised = new Set<string>();
+    const connectAll = async (which: string[], pictures: boolean) => {
+      for (const id of which) {
         const index = doc.scenes.findIndex(s => s.id === id), prev = doc.scenes[index - 1].id;
         current.drawing = [id];
         try {
-          const prompt = connectPrompt({ doc: lookDoc, index, style, code: codes[id].code, before: codes[prev].code });
-          const images = (input.frames?.[id]?.frames ?? []).slice(0, 2).map(picture);
+          const images = pictures ? (input.frames?.[id]?.frames ?? []).slice(0, 2).map(picture) : [];
+          const prompt = connectPrompt({ doc: lookDoc, index, style, code: codes[id].code, before: codes[prev].code, pictures: images.length > 0, ...(shots && { shots }),
+            ...(cutFor[id] && { note: cutFor[id].join('\n') }), ...(revised.has(prev) && { revisedBefore: true }) });
           const code = await write([system, { role: 'user', content: prompt, ...(images.length && { images }) }], c => checkScene(style, c, index), 10_000);
           await keep(id, code, true);
-          codes = { ...codes, [id]: { ...codes[id], code } };
         } catch (e) { await failed(id, e); }
         current.drawing = [];
       }
-    } else {
-      const queue = [...ids];
+    };
+
+    if (kind === 'connect') await connectAll(ids, true);
+    else {
+      // Fixing notes revises the scenes they lie in, from their code as drawn, then connects the cuts they span.
+      const queue = kind === 'fix' ? ids.filter(id => reviseFor[id]) : [...ids];
       const one = async (id: string) => {
         const index = doc.scenes.findIndex(s => s.id === id);
         current.drawing.push(id);
         try {
-          // A sketched scene keeps the blocking of its mock plan; a mock drawn in code, the blocking of its code.
-          const plan = doc.animatic?.compiled ? doc.mockPlan?.scenes[id]?.plan : undefined;
-          const mock = !plan ? doc.animatic?.scenes[id] : undefined;
-          const shown = input.frames?.[id];
-          const prompt = scenePrompt({
+          // Staged anew: the scene's direction and its neighbours' boundaries. The mock's layout: its plan and frames.
+          const directed = !!shots?.[id];
+          const plan = !directed && staging === 'keep' && doc.animatic?.compiled ? doc.mockPlan?.scenes[id]?.plan : undefined;
+          const mock = !directed && staging === 'keep' && !plan ? doc.animatic?.scenes[id] : undefined;
+          const shown = staging === 'keep' ? input.frames?.[id] : undefined;
+          const fix = kind === 'fix' ? `What the creator said about this scene, watching the video (it wins over the defaults above, never over the beats, the words on screen or Must keep):\n${reviseFor[id].join('\n')}${direction ? `\n\n${direction}` : ''}` : '';
+          const prompt = fix ? scenePrompt({ doc: lookDoc, index, style, direction: fix, styled: true, refs: Math.min(SCENE_REFS, refs.length), current: codes[id].code, ...(directed && { shots }) }) : scenePrompt({
             doc: lookDoc, index, style, direction: direction || undefined, styled: true, refs: Math.min(SCENE_REFS, refs.length),
-            ...(plan && { plan: JSON.stringify(plan), stage: staging }), ...(mock && { current: mock, keepBlocking: true }),
+            ...(directed && { shots }), ...(plan && { plan: JSON.stringify(plan), stage: staging }), ...(mock && { current: mock, keepBlocking: true }),
             ...(shown?.frames.length && { frames: shown.at.slice(0, shown.frames.length) }),
           });
           const images = [...(shown?.frames ?? []).map(picture), ...refs.slice(0, SCENE_REFS)];
           const code = await write([system, { role: 'user', content: prompt, ...(images.length && { images }) }], c => checkScene(style, c, index), 10_000);
           // A scene drawn again is drawn on its own: it is no longer connected, unless it is connected again.
           await keep(id, code, false);
+          revised.add(id);
         } catch (e) { await failed(id, e); }
         finally { current.drawing = current.drawing.filter(x => x !== id); }
       };
       await Promise.all(Array.from({ length: Math.min(AT_ONCE[input.engine], queue.length) }, async () => {
         for (let id = queue.shift(); id; id = queue.shift()) await one(id);
       }));
+      // Producing ends on the cuts the direction carries something across, where either side was just drawn or
+      // they were never connected: from the code and the boundaries, as no frames are drawn in this process.
+      if (kind === 'produce' && shots) {
+        const cuts = doc.scenes.flatMap((s, i) => i > 0 && shots[s.id]?.carries?.length && codes[s.id] && codes[doc.scenes[i - 1].id]
+          && (ids.includes(s.id) || ids.includes(doc.scenes[i - 1].id) || !codes[s.id].connected) ? [s.id] : []);
+        if (cuts.length) { current.phase = 'connect'; await connectAll(cuts, false); }
+      }
+      if (kind === 'fix') {
+        const cuts = ids.filter(id => cutFor[id]);
+        if (cuts.length) { current.phase = 'connect'; await connectAll(cuts, true); }
+        // A note is addressed once everything it touched was redrawn; it says what was done, and can be reopened.
+        const failed = new Set(current.failed.map(f => f.scene)), sc = (id: string) => `SC ${pad2(doc.scenes.findIndex(s => s.id === id) + 1)}`;
+        const fixed = new Map(fixing.filter(w => [...w.revise.map(r => r.scene), ...w.cuts].every(id => !failed.has(id))).map(w => [w.note.id,
+          `In 2D, ${look.name}: ${[...w.revise.map(r => `revised ${sc(r.scene)} at ${r.from.toFixed(1)}–${r.to.toFixed(1)} s`), ...w.cuts.map(c => `connected ${sc(c)} to the scene before`)].join('; ')}.`]));
+        if (fixed.size) await updateStoryboard(doc.id, b => {
+          if (!b?.sequence?.notes) return b!;
+          const at = Date.now();
+          return { ...b, sequence: { ...b.sequence, notes: b.sequence.notes.map(n => fixed.has(n.id) && !n.done ? { ...n, done: { at, reply: fixed.get(n.id)! } } : n) } };
+        });
+      }
     }
     await save(l => ({ ...l, cost: (l.cost ?? 0) + current.cost }));
-    finish(current.done.length ? { ok: true } : { ok: false, error: kind === 'connect' ? 'No scene could be connected.' : 'No scene could be drawn in the look.' });
+    const made = current.done.length || (kind === 'produce' && !ids.length);
+    finish(made ? { ok: true } : { ok: false, error: kind === 'connect' || kind === 'fix' ? 'Nothing could be redrawn for it.' : 'No scene could be drawn in the look.' });
   })().catch(e => finish({ ok: false, error: current.controller.signal.aborted ? 'Stopped.' : explainFailure((e as Error).message) })));
   return publicJob(current);
 }
