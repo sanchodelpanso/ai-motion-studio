@@ -14,7 +14,8 @@ import { LOOK_ID, MAX_LOOK_MOMENTS, MAX_NOTE_CHARS, NOTE_ID, briefErrors, checkS
 import { listBriefs, listProfiles, saveProfile } from './learning.ts';
 import { cancelMockJob, mockJobStatus, saveMockScene, startMockJob } from './mock-job.ts';
 import { cancelLook2DJob, deleteLook2D, look2DJobStatus, restoreLook2DScene, startLook2DJob, useLook2D } from './look2d-job.ts';
-import { acceptPlan, changeFindings, editPlan, importCut, readRevisions, rewriteScene, type FindingChange } from './plan-review.ts';
+import { acceptPlan, acceptPreparation, changeFindings, discardPreparation, editPlan, importCut, prepareForReview, readPreparationProposal, readRevisions, rewriteScene, type FindingChange } from './plan-review.ts';
+import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 import { takeRenderStatus } from './blender-shot-render.ts';
 import { exportKit, lookFile, lookStillsDir, removeLookTest } from './look-test.ts';
@@ -85,6 +86,9 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   GET   /api/storyboards/<name>/revisions  the plan's revision log
  *   POST  /api/storyboards/<name>/findings   {add? | resolve? | reopen? | remove?}: the review's findings
  *   POST  /api/storyboards/<name>/accept     {revision}: accept the plan as reviewed
+ *   GET   /api/storyboards/<name>/prepare    the preparation proposed and not kept yet ({proposal: … | null})
+ *   POST  /api/storyboards/<name>/prepare    a plan from before planning v5 prepared for review: entities, links, anchors
+ *   POST  /api/storyboards/<name>/prepare/accept   {revision}: keep it as one revision · /prepare/discard: drop it
  *   POST  /api/storyboards/<name>/sketch     MockRequest: sketch the mock (all, some or the stale scenes)
  *   GET   /api/storyboards/<name>/sketch/status, POST …/sketch/cancel
  *   POST  /api/storyboards/<name>/sketch/plan  {scene, plan}: a scene's mock plan fixed by hand
@@ -131,6 +135,7 @@ export function storyboardApi(): Plugin {
               prompt: prompt.slice(0, 8000), minutes, engine: body.engine as ShotEngine, model: body.model,
               ...(brief && { brief: { ...brief, minutes } }),
               ...(typeof body.look === 'string' && body.look.trim() && { look: body.look.slice(0, 4000) }),
+              ...((body.target === 'canvas' || body.target === 'blender') && { target: body.target }),
               ...(typeof body.effort === 'string' && { effort: body.effort }),
             }));
           }
@@ -179,11 +184,12 @@ export function storyboardApi(): Plugin {
           }
 
           // Reviewing a planned storyboard, and its sketch mock.
-          const sub = /^\/api\/storyboards\/([^/]+)\/(edit|rewrite|revisions|findings|accept|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
+          const sub = /^\/api\/storyboards\/([^/]+)\/(edit|rewrite|revisions|findings|accept|prepare|prepare\/accept|prepare\/discard|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
           if (sub) {
             const name = decodeURIComponent(sub[1]), what = sub[2];
             if (what === 'revisions' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, await readRevisions(name)); }
             if (what === 'sketch/status' && req.method === 'GET') return reply(res, 200, mockJobStatus(name));
+            if (what === 'prepare' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, { proposal: await readPreparationProposal(name) }); }
             if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
             if (what === 'sketch/cancel') return reply(res, 200, { ok: cancelMockJob(name) });
             const body = JSON.parse(await readBody(req)) as Record<string, unknown>;
@@ -212,6 +218,12 @@ export function storyboardApi(): Plugin {
               return reply(res, 200, await rewriteScene(name, body.scene, body.note));
             }
             if (what === 'findings') return reply(res, 200, await changeFindings(name, body as FindingChange));
+            if (what === 'prepare') return reply(res, 200, await prepareForReview(name));
+            if (what === 'prepare/discard') { await discardPreparation(name); return reply(res, 200, { ok: true }); }
+            if (what === 'prepare/accept') {
+              if (!Number.isInteger(body.revision)) return reply(res, 400, { error: 'Say which revision the preparation was reviewed on.' });
+              return reply(res, 200, await acceptPreparation(name, body.revision as number));
+            }
             if (what === 'accept') {
               if (!Number.isInteger(body.revision)) return reply(res, 400, { error: 'Say which revision you reviewed.' });
               return reply(res, 200, await acceptPlan(name, body.revision as number));
@@ -271,7 +283,7 @@ export function storyboardApi(): Plugin {
               return reply(res, 200, { removed: await removeStoryboard(name) });
             }
             if (req.method === 'PUT') {
-              const { doc, errors } = checkStoryboard(JSON.parse(await readBody(req)));
+              const { doc, errors } = checkStoryboard(upgradeStoryboard(JSON.parse(await readBody(req))));
               if (!doc) return reply(res, 422, { error: errors.join(' ') });
               // A planned board's revision log records what the new cut changed.
               return reply(res, 200, await importCut(name, doc));
@@ -282,6 +294,7 @@ export function storyboardApi(): Plugin {
                 if (!doc) throw Object.assign(new Error(`No storyboard "${name}".`), { status: 404 });
                 const unknown = [...Object.keys(patch.shots ?? {}), ...Object.keys(patch.narration ?? {})].filter(id => !doc.scenes.some(s => s.id === id));
                 if (unknown.length) throw Object.assign(new Error(`No scene ${unknown.map(id => `"${id}"`).join(', ')} in "${name}".`), { status: 400 });
+                if (patch.narration && doc.brief) throw Object.assign(new Error('A planned storyboard\'s narration is changed in Edit scene, where every change is kept in its revision log.'), { status: 409 });
                 if (patch.notes) checkNotes(patch.notes, doc);
                 return mergeStoryboard(doc, { ...(patch.look && { look: patch.look }), ...(patch.voice && { voice: patch.voice }), ...(patch.shots && { shots: patch.shots }), ...(patch.narration && { narration: patch.narration }), ...(patch.notes && { notes: patch.notes }) });
               });

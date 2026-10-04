@@ -1,10 +1,7 @@
 // The voice-over a storyboard speaks: its scenes' own narration, or a script saved with it (doc.voice.script).
 // The page, the voice job and the video's subtitles all read the clips from here, so they always agree.
 import { parseVoiceScript, type VoiceClip, type VoiceScript } from '../voice/script.ts';
-import { durationOf, narrationParts, pad2, type NarrationItem, type StoryboardDoc, type StoryPause, type VoiceSource } from './types.ts';
-
-/** How many words a pause stands in for when it is written without one, about three seconds. */
-export const PAUSE_WEIGHT = 7.5;
+import { SENTENCE_BREAK, durationOf, isPause, narrationParts, newPartId, pad2, partText, type NarrationItem, type StoryboardDoc, type VoiceSource } from './types.ts';
 
 export const voiceSource = (doc: StoryboardDoc): VoiceSource => doc.voice?.source ?? (doc.voice?.script.trim() ? 'script' : 'narration');
 
@@ -47,16 +44,24 @@ export function boardVoiceScript(doc: StoryboardDoc): VoiceScript {
   return parsed.runtime === undefined ? parseVoiceScript(text, doc.duration) : parsed;
 }
 
-const isPause = (n: NarrationItem): n is StoryPause => typeof n !== 'string';
+/** A scene's narration as editable text: one part to a paragraph, a pause as a line in brackets. */
+export const narrationText = (items: NarrationItem[]) => items.map(n => isPause(n) ? `[${n.pause}]` : n.say).join('\n\n');
 
-/** A scene's narration as editable text: paragraphs apart by a blank line, a pause as a line in brackets. */
-export const narrationText = (items: NarrationItem[]) => items.map(n => isPause(n) ? `[${n.pause}]` : n).join('\n\n');
-
-/** Edited text back into narration; a pause keeps its weight when its text is unchanged. */
+/**
+ * Edited text back into narration, for a board that is not planned (a planned one is edited part by part, in
+ * Edit scene). A part whose text is unchanged keeps its id and, for a pause, its reason and length; every other
+ * paragraph is a new part, one to a sentence.
+ */
 export function parseNarrationText(text: string, previous: NarrationItem[] = []): NarrationItem[] {
-  const weights = new Map(previous.filter(isPause).map(p => [p.pause, p.weight]));
-  return text.split(/\n\s*\n/).map(p => p.trim().replace(/\s*\n\s*/g, ' ')).filter(Boolean).map((p): NarrationItem => {
+  const unused = [...previous], taken = new Set(previous.map(n => n.id));
+  const same = (pause: boolean, text: string) => {
+    const k = unused.findIndex(n => isPause(n) === pause && partText(n) === text);
+    return k < 0 ? undefined : unused.splice(k, 1)[0];
+  };
+  const fresh = () => { const id = newPartId(taken); taken.add(id); return id; };
+  return text.split(/\n\s*\n/).map(p => p.trim().replace(/\s*\n\s*/g, ' ')).filter(Boolean).flatMap((p): NarrationItem[] => {
     const pause = /^\[(.*)\]$/.exec(p)?.[1].trim();
-    return pause === undefined ? p : { pause: pause || 'Pause', weight: weights.get(pause || 'Pause') ?? PAUSE_WEIGHT };
+    if (pause !== undefined) return [same(true, pause || 'Pause') ?? { id: fresh(), pause: pause || 'Pause' }];
+    return p.split(SENTENCE_BREAK).map(t => t.trim()).filter(Boolean).map(say => same(false, say) ?? { id: fresh(), say });
   });
 }

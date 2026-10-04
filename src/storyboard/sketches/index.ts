@@ -67,6 +67,7 @@ export function drawGuides(c: Ctx, s: StoryScene) {
   [FRAME_H / 3, 2 * FRAME_H / 3].forEach(y => { c.beginPath(); c.moveTo(0, y); c.lineTo(FRAME_W, y); c.stroke(); });
   c.setLineDash([4, 6]); c.strokeStyle = 'rgba(242,163,60,.55)'; c.strokeRect(80, 45, 1440, 810);
   c.setLineDash([]); c.font = '500 16px "JetBrains Mono", Menlo, monospace'; c.fillStyle = 'rgba(242,163,60,.85)'; c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText('TITLE SAFE', 92, 56);
+  if (!s.focus) { c.restore(); return; }
   const fx = s.focus[0] * FRAME_W, fy = s.focus[1] * FRAME_H;
   c.strokeStyle = '#52D4E4'; c.lineWidth = 2; c.setLineDash([6, 5]); c.beginPath(); c.arc(fx, fy, 34, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
   c.beginPath(); c.moveTo(fx - 50, fy); c.lineTo(fx - 18, fy); c.moveTo(fx + 18, fy); c.lineTo(fx + 50, fy); c.moveTo(fx, fy - 50); c.lineTo(fx, fy - 18); c.moveTo(fx, fy + 18); c.lineTo(fx, fy + 50); c.stroke();

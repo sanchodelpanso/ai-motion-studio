@@ -1,9 +1,11 @@
 // Planning a new storyboard from a brief: the instructions a model plans it from, and turning what it wrote into a
 // storyboard the page can play. The evidence cards and the planning procedure (library/learning) are read fresh
-// for every plan by the job and added to the instructions here. Models get timing arithmetic wrong (gaps,
-// overlaps, a scene too short for its narration), so timing is rebuilt here from each scene's length rather than
-// trusted.
-import { BOARD_NAME, checkStoryboard, type Cue, type ExplanationBrief, type StoryboardDoc, type StoryScene } from './types.ts';
+// for every plan by the job and added to the instructions here. The plan is the explanation, not the picture:
+// what must be understood, what is said, and what each beat shows, anchored to the words it lands with. Times
+// are worked out here from the narration (an estimate until the voice is measured), never asked of the model.
+import { BOARD_NAME, PAUSE_REASONS, SENTENCE_BREAK, WORDS_PER_SECOND, anchoredTimes, beatsOf, checkStoryboard, isPause, narrationLine, newPartId, partAt, partSeconds, pauseSeconds, type Cue, type CueAnchor, type Entity, type ExplanationBrief, type NarrationItem, type PauseReason, type ProductionTarget, type StoryboardDoc, type StoryScene } from './types.ts';
+
+export { WORDS_PER_SECOND };
 
 export interface BoardRequest {
   /** What the video is about, in the creator's words: the brief's topic when there is a brief. */
@@ -12,32 +14,37 @@ export interface BoardRequest {
   minutes: number;
   /** Art direction, kept as the storyboard's look for later; the plan is not written to it. */
   look?: string;
+  /** What it will be produced in, when decided; kept on the board, not sent to the planner. */
+  target?: ProductionTarget;
   /** What to explain and to whom. */
   brief?: ExplanationBrief;
   /** The earlier videos the brief builds on: their titles and what they explained. */
   earlier?: { title: string; objective: string }[];
 }
 
-/** Narration is spoken at about this many words a second (the voice-over runs at about 150 words a minute). */
-export const WORDS_PER_SECOND = 2.4;
 export const BOARD_MINUTES = [1, 2, 3, 5, 8] as const;
 /** Raised whenever the planning instructions change, so a board says which ones planned it. */
-export const PLANNING_VERSION = 4;
+export const PLANNING_VERSION = 5;
+/** Room to look at the start and end of a scene, on top of its narration, until the voice is measured. */
+const SCENE_PAD = 1.5;
 
 /**
- * The planner's instructions before the guidance is added (planningSystem). Domain-neutral: the plan is drawn
- * first as a plain mock, and its look is chosen later, so it says what is shown and why, not how it looks.
+ * The planner's instructions before the guidance is added (planningSystem). Domain-neutral, and about the
+ * explanation only: a visual director decides later how each thing is depicted, for the look and the renderer the
+ * video is produced in.
  */
-export const STORYBOARD_SYSTEM = `You plan visual explanations: short videos that make one idea clear to a stated audience, in any field. You write the whole plan for one video as a single JSON object: the narration, and for every scene what is on screen, what changes and when, where the viewer should look, and the few words that appear on screen, timed to the second.
+export const STORYBOARD_SYSTEM = `You plan visual explanations: short videos that make one idea clear to a stated audience, in any field. You write the whole plan for one video as a single JSON object: what the viewer must come to understand, the narration, and for every scene what the viewer must see, anchored to the words it lands with.
 
-The plan is drawn first as a plain mock for review: labelled boxes, rows of cells, arrows, groups, simple icons and plots in greys, with the colour language as the only colour. It is then produced in a look, in 2D or 3D, which is free to stage it anew: its own depictions (a row of cells may become lockers or books), camera moves, scale and composition, as long as it keeps what the plan says must stay true. So describe what is shown by what it is and what it stands for, never by its style, and for every scene say what must stay true in any picture of it.
+You plan the explanation, not the picture. A visual director later decides how each thing is depicted, where it sits, how the camera moves and how it looks, for the look and the renderer the video is produced in (2D or 3D). So name the things the video talks about and the states they pass through, say what each beat shows and what it proves, and say what any picture of a scene must keep true. Do not say where things sit on screen, how they are drawn or how the camera moves. A colour, a picture or an arrangement belongs in the plan only when the explanation itself depends on it (an analogy the narration names, two things that must be seen side by side to be compared).
 
 HOW TO WRITE IT
 1. Work through the planning procedure below before you write: the objective, the prerequisites, the structure, the evidence for each claim.
-2. Write the narration scene by scene: short spoken sentences in plain words, numbers written as a viewer would read them. Each scene is one step of the explanation.
-3. Time each scene from its narration, about ${WORDS_PER_SECOND} words a second, plus room to look: a hold wherever the viewer needs to read or think.
-4. For every scene, plan what the viewer sees as beats: timed visual events, each landing with the words about it. Use as many beats as the idea needs; a still hold is a beat too.
-5. Give colour a meaning (the legend) only where it helps tell things apart, and keep it the same in every scene.
+2. Name the entities: the things the explanation talks about, each with what it stands for and the states the explanation relies on (unchecked, then checked; empty, then full).
+3. Write the narration scene by scene: short spoken sentences in plain words, one sentence to a string, numbers written as a viewer would read them. Each scene is one step of the explanation.
+4. For every scene, say its purpose, what it assumes the viewer already knows, what it establishes, and its link: how it leads into the next scene. The next scene starts from what this one establishes; if the topic turns, the narration says why.
+5. Plan the beats: each beat is a visual event that lands with one narration item (a sentence or a pause), shows something specific and, where it helps, sends the eye to one entity. Use as many beats as the idea needs.
+6. Hold only with a purpose. A pause is a hold the viewer uses: to read, to predict, to compare, to observe a change, or to move to a new idea. Give it that reason and the seconds it needs.
+7. Give colour a meaning (the legend) only where it helps tell things apart, and keep it the same in every scene.
 
 THE JSON
 {
@@ -47,49 +54,53 @@ THE JSON
   "legend": [{"color": "#5FA8A0", "label": "Teal: a request in flight"}, …],   0 to 5 colours and what each means
   "categories": {"setup": {"label": "Setup", "color": "#8E9AA6"}, …},           the kinds of scene this video has, named for what they do
   "chapters": [{"id": "spread", "name": "Spread", "title": "Spreading the load"}, …],
+  "entities": [{"id": "request", "name": "Request", "means": "one call from a client, waiting for its answer", "states": ["waiting", "served"]}, …],
   "production": {
     "heroShots": [],                    the scenes that matter most, if any: {"title": "…", "text": "beat → beat → beat"}
-    "continuity": ["…"],               what stays the same from scene to scene: where things sit, what each colour means
+    "continuity": ["…"],               what stays the same from scene to scene: what each colour means, which entities recur
     "openQuestions": ["…"]             what the creator should decide
   },
   "scenes": [ { one object per scene, in order, like the example below } ]
 }
 
-A SCENE (an example of the form, not of the content; times inside a scene are seconds from its start):
+A SCENE (an example of the form, not of the content):
 {
   "id": "round-robin",                   lowercase-with-dashes, unique
   "title": "Taking turns",
   "short": "Turns",                      one or two words for the timeline
-  "seconds": 14,                         how long the scene runs
   "category": "mechanism",              a key of "categories"
   "chapter": "spread",                  an id from "chapters"
   "hero": false,
-  "camera": {"shot": "Wide", "angle": "Straight on", "move": "Static", "transition": "Cut"},
+  "purpose": "Show how round robin spreads requests evenly",
+  "assumes": ["what a load balancer does", "requests arrive one after another"],
+  "establishes": ["round robin hands each new request to the next server in line"],
+  "link": "Even turns ignore how busy each server is; the next scene shows what that costs.",
   "narration": [
     "The balancer hands each new request to the next server in line.",
-    {"pause": "the fourth request goes back to the first server", "weight": 4},
+    {"pause": "the fourth request goes back to the first server", "reason": "observe", "seconds": 2},
     "Every server gets the same share, and none sits idle."
   ],
-  "visuals": ["0.0s Balancer on the left, three idle servers on the right", "2.0s Request 1 travels to server 1", "4.5s Requests 2 and 3 go to servers 2 and 3", "8.0s Request 4 goes back to server 1, which is highlighted", "11.0s Hold on the even spread"],
-  "motion": ["Each request slides along its arrow to its server; nothing else moves."],
-  "onScreen": ["Round robin"],
-  "composition": "Balancer at left centre, three servers stacked at right; requests travel left to right.",
-  "keep": ["The balancer and all three servers stay in view", "Requests reach the servers in turn: 1, 2, 3, then 1 again", "Each request is numbered where it lands"],   what any picture of this scene must keep true, in any look
-  "focus": [0.62, 0.5],                 where the eye should land, as fractions across and down
-  "beats": [[0, "Balancer and three idle servers"], [2, "Request 1 travels to server 1"], [4.5, "Requests 2 and 3 go to servers 2 and 3"], [8, "Request 4 goes back to server 1"], [11, "Hold on the even spread"]],
+  "beats": [
+    {"says": 0, "shows": "Requests 1, 2 and 3 go to servers 1, 2 and 3 in turn", "attend": "request"},
+    {"says": 1, "shows": "Request 4 goes back to server 1", "attend": "request"},
+    {"says": 2, "shows": "Every server holds its share: an even spread", "attend": "server", "at": "end"}
+  ],
+  "type": [{"says": 0, "text": "Round robin"}],
   "sfx": [],
-  "type": [[2, "Round robin"]]
+  "keep": ["The balancer and all three servers stay in view", "Requests reach the servers in turn: 1, 2, 3, then 1 again", "Each request is numbered where it lands"]
 }
 
 RULES
 - Reply with the JSON object only: no markdown fence, no commentary.
-- Every scene has every field shown; "sfx", "type", "motion" and "onScreen" may be empty lists. "narration" is a list of sentences and pauses: a pause is {"pause": what happens in it, "weight": the words it stands in for}.
+- Every scene has every field shown; "sfx" and "type" may be empty lists. "narration" is a list of sentences (one to a string) and pauses: {"pause": what happens in it, "reason": one of ${PAUSE_REASONS.join(', ')}, "seconds": how long it holds}.
+- "says" is the index in the scene's "narration" (0 for the first item) of the sentence or pause a beat, a type cue or a sound lands with. A beat lands as those words start, or with "at": "end" as they finish. "attend" is an entity id. "sfx" items are {"says", "text"}, only for sounds the explanation needs.
+- No "seconds", "composition", "camera", "focus", "visuals" or "motion": a scene lasts as long as its narration, and the picture is the director's.
 - Every scene has at least one spoken sentence: a hold sits inside a narrated scene, as a pause.
-- "visuals" are the beats again, each starting with its time ("3.0s …"). Beat, sound and type times lie within the scene.
 - Narration is the script read aloud: no stage directions, no "In this video", no term before it is introduced.
 - Every number, count and fact is correct, agrees with the brief's facts and with every other scene: work out the arithmetic before you write it.
 - On-screen words are in ordinary case, except names and code.
-- "keep" lists, in two to five short lines, what any picture of the scene must keep true for the explanation to work: counts, order, values, the words that must be readable, what must stay in view, and a particular picture only when the explanation relies on it (an analogy the narration names). Everything else is the look's to choose.`;
+- "keep" lists, in two to five short lines, what any picture of the scene must keep true for the explanation to work: counts, order, values, the words that must be readable, what must stay in view, which states must be told apart, and a particular picture only when the explanation relies on it. Refer to entities by name. Everything else is the director's to choose.
+- "link" is a sentence the next scene can start from. Two scenes in a row never change topic without the narration saying how they connect.`;
 
 /** What the planner knows about explaining: the active evidence cards and the planning procedure. */
 export interface PlanningGuidance {
@@ -129,18 +140,37 @@ export function boardPrompt(r: BoardRequest): string {
   ].filter(Boolean).join('\n\n');
 }
 
+/**
+ * A scene as a prompt shows it to be rewritten: its links, its narration parts with their ids, and its beats and
+ * cues by the part they land with. The same form the planner writes, so the reply comes back in it.
+ */
+export function sceneForPrompt(s: StoryScene) {
+  const cue = (c: Cue, key: 'shows' | 'text') => {
+    const part = c[2]?.part ?? partAt(s, c[0])?.id;
+    return { says: part, [key]: c[1], ...(c[2]?.at === 'end' && { at: 'end' }), ...(c[2]?.attend && { attend: c[2].attend }) };
+  };
+  return {
+    id: s.id, title: s.title, short: s.short, category: s.category, chapter: s.chapter, hero: !!s.hero,
+    purpose: s.purpose ?? '', assumes: s.assumes ?? [], establishes: s.establishes ?? [], link: s.link ?? '',
+    narration: s.narration.map(n => isPause(n) ? { id: n.id, pause: n.pause, ...(n.reason && { reason: n.reason }), seconds: Math.round(pauseSeconds(n) * 10) / 10 } : { id: n.id, say: n.say }),
+    beats: beatsOf(s).map(c => cue(c, 'shows')),
+    type: (s.type ?? []).map(c => cue(c, 'text')),
+    sfx: (s.sfx ?? []).map(c => cue(c, 'text')),
+    keep: s.keep ?? [],
+  };
+}
+
 /** A rewrite of one scene: the plan around it, the scene as it is, and the creator's note. */
 export function rewritePrompt(r: BoardRequest, doc: StoryboardDoc, index: number, note: string): string {
-  const s = doc.scenes[index];
-  const outline = doc.scenes.map((x, i) => `${i === index ? '→' : ' '} ${String(i + 1).padStart(2, '0')} "${x.id}" ${x.title} (${Math.round(x.end - x.start)} s): ${x.narration.filter(n => typeof n === 'string').join(' ')}`).join('\n');
-  const { start: _s, end: _e, shot: _shot, thumb: _t, ...scene } = s;
+  const outline = doc.scenes.map((x, i) => `${i === index ? '→' : ' '} ${String(i + 1).padStart(2, '0')} "${x.id}" ${x.title}${x.purpose ? ` (purpose: ${x.purpose})` : ''}: ${narrationLine(x.narration)}${x.link ? `\n     link: ${x.link}` : ''}`).join('\n');
   return [
     boardPrompt(r),
+    doc.entities?.length ? `THE ENTITIES\n${doc.entities.map(e => `- "${e.id}" ${e.name}: ${e.means}${e.states?.length ? ` (states: ${e.states.join(', ')})` : ''}`).join('\n')}` : '',
     `THE PLAN SO FAR\n${outline}`,
-    `THE SCENE TO REWRITE (seconds: ${Math.round((s.end - s.start) * 10) / 10})\n${JSON.stringify(scene, null, 1)}`,
+    `THE SCENE TO REWRITE\n${JSON.stringify(sceneForPrompt(doc.scenes[index]), null, 1)}`,
     `WHAT THE CREATOR WANTS CHANGED\n${note.trim()}`,
-    'Rewrite only this scene, keeping its id, so it still fits between its neighbours. Reply with that one scene as a JSON object in the same form, with "seconds": nothing else.',
-  ].join('\n\n');
+    `Rewrite only this scene, keeping its id, so it still fits between its neighbours: it starts from what the scene before establishes and ends where its link leads. Keep the "id" of every narration part you keep or reword; write a new sentence as a plain string and a new pause without an id; leave out the parts you drop. A beat's or cue's "says" is the id of the part it lands with, or, for a new part, its index in your narration list. Reply with that one scene as a JSON object in the same form, nothing else.`,
+  ].filter(Boolean).join('\n\n');
 }
 
 /** The JSON object in a reply: fenced or not, with or without words around it. */
@@ -158,31 +188,68 @@ const strings = (v: unknown) => Array.isArray(v) ? v.filter((x): x is string => 
 const round = (n: number, step = 0.5) => Math.round(n / step) * step;
 const GREYS = ['#8E9AA6', '#AFA77C', '#C49A86', '#B98A9A', '#9FB48E', '#D9A54E'];
 
-/** [seconds, text] pairs, from the forms models write them in, inside the scene and in order. */
-function cues(v: unknown, duration: number): Cue[] {
-  if (!Array.isArray(v)) return [];
-  return v.flatMap(c => {
-    const pair = Array.isArray(c) ? [c[0], c[1]] : c && typeof c === 'object' ? [(c as { t?: unknown; at?: unknown; time?: unknown }).t ?? (c as { at?: unknown }).at ?? (c as { time?: unknown }).time, (c as { text?: unknown; what?: unknown }).text ?? (c as { what?: unknown }).what] : [];
-    const t = Number(pair[0]), what = text(pair[1]);
-    return Number.isFinite(t) && what ? [[Math.min(Math.max(0, t), Math.max(0, duration - 0.5)), what] as Cue] : [];
-  }).sort((a, b) => a[0] - b[0]);
+const PAUSE_SECONDS = [0.3, 20] as const;
+
+/** The narration a model wrote, as parts with ids: ids it kept from `known` stay, everything else gets a new one. */
+function narrationFrom(v: unknown, known: Set<string>): { narration: NarrationItem[]; first: string[] } {
+  const narration: NarrationItem[] = [], first: string[] = [], used = new Set<string>();
+  const id = (asked: unknown) => {
+    const keep = typeof asked === 'string' && known.has(asked) && !used.has(asked);
+    const next = keep ? asked : newPartId([...known, ...used]);
+    used.add(next);
+    return next;
+  };
+  for (const item of Array.isArray(v) ? v : typeof v === 'string' ? [v] : []) {
+    const o = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
+    if (typeof item === 'string' || typeof o.say === 'string') {
+      const sentences = String(typeof item === 'string' ? item : o.say).split(SENTENCE_BREAK).map(t => t.trim()).filter(Boolean);
+      // A reworded part keeps its id on its first sentence; a sentence added to it is a part of its own.
+      sentences.forEach((say, k) => { const part = { id: id(k ? undefined : o.id), say }; if (!k) first.push(part.id); narration.push(part); });
+      if (!sentences.length) first.push('');
+    } else if (typeof o.pause === 'string') {
+      const reason = PAUSE_REASONS.includes(o.reason as PauseReason) ? o.reason as PauseReason : undefined;
+      const asked = Number(o.seconds ?? (Number(o.weight) / WORDS_PER_SECOND));
+      const seconds = Math.round(Math.min(PAUSE_SECONDS[1], Math.max(PAUSE_SECONDS[0], Number.isFinite(asked) && asked > 0 ? asked : 2)) * 10) / 10;
+      const part = { id: id(o.id), pause: o.pause.trim() || 'Hold', ...(reason && { reason }), seconds };
+      first.push(part.id);
+      narration.push(part);
+    } else first.push('');
+  }
+  return { narration, first };
 }
 
-const spoken = (narration: StoryScene['narration']) =>
-  narration.reduce((n, item) => n + (typeof item === 'string' ? item.split(/\s+/).filter(Boolean).length : item.weight), 0);
+/**
+ * Cues as a model wrote them: each lands with a narration part ("says": its index in the narration as written, or
+ * its id), or, in the form from before anchors, at a time. Anchored ones are timed from the narration once the
+ * scene's length is known.
+ */
+function cuesFrom(v: unknown, key: 'shows' | 'text', what: string, parts: { narration: NarrationItem[]; first: string[] }, entities: Set<string> | null, errors: string[]): Cue[] {
+  if (!Array.isArray(v)) return [];
+  return v.flatMap((c, k): Cue[] => {
+    if (Array.isArray(c)) { const t = Number(c[0]), label = text(c[1]); return Number.isFinite(t) && label ? [[Math.max(0, t), label]] : []; }
+    const o = (c && typeof c === 'object' ? c : {}) as Record<string, unknown>;
+    const label = text(o[key]) || text(o.text) || text(o.what) || text(o.shows);
+    if (!label) return [];
+    if (o.says === undefined && (o.t ?? o.time) !== undefined) { const t = Number(o.t ?? o.time); return Number.isFinite(t) ? [[Math.max(0, t), label]] : []; }
+    const part = typeof o.says === 'number' ? parts.first[o.says] : typeof o.says === 'string' && parts.narration.some(n => n.id === o.says) ? o.says : /^\d+$/.test(String(o.says)) ? parts.first[Number(o.says)] : undefined;
+    if (!part) { errors.push(`${what} ${k + 1} ("${label}") says ${JSON.stringify(o.says)}, which is not an item of the scene's narration.`); return []; }
+    const attend = typeof o.attend === 'string' && (!entities || entities.has(o.attend)) ? o.attend : undefined;
+    const anchor: CueAnchor = { part, ...(o.at === 'end' && { at: 'end' }), ...(attend && { attend }) };
+    return [[0, label, anchor]];
+  });
+}
 
-/** One scene as a model wrote it, at `start`: long enough to speak its narration, its cues inside it. */
-function sceneFrom(s: Record<string, unknown>, i: number, place: { id: string; category: string; chapter: string; start: number }): StoryScene {
-  const narration: StoryScene['narration'] = (Array.isArray(s.narration) ? s.narration : typeof s.narration === 'string' ? [s.narration] : []).flatMap((n): StoryScene['narration'] =>
-    typeof n === 'string' ? (n.trim() ? [n.trim()] : [])
-      : n && typeof n === 'object' && typeof (n as { pause?: unknown }).pause === 'string' ? [{ pause: (n as { pause: string }).pause, weight: Math.max(1, Number((n as { weight?: unknown }).weight) || 3) }] : []);
-  const asked = Number(s.seconds ?? (Number(s.end) - Number(s.start)));
-  const duration = round(Math.min(60, Math.max(4, Number.isFinite(asked) ? asked : 0, spoken(narration) / WORDS_PER_SECOND + 1.5)));
+/** One scene as a model wrote it, at `start`: long enough to speak its narration, its cues timed from it. */
+function sceneFrom(s: Record<string, unknown>, i: number, place: { id: string; category: string; chapter: string; start: number; known?: StoryScene; entities: Set<string> | null }): { scene: StoryScene; errors: string[] } {
+  const errors: string[] = [], where = `Scene "${place.id}"`;
+  const parts = narrationFrom(s.narration, new Set(place.known?.narration.map(n => n.id) ?? []));
+  const { narration } = parts;
+  const asked = Number(s.seconds);
+  const estimate = narration.reduce((n, p) => n + partSeconds(p), 0) + SCENE_PAD;
+  const duration = round(Math.min(60, Math.max(4, Number.isFinite(asked) ? asked : 0, estimate)));
   const camera = (s.camera && typeof s.camera === 'object' ? s.camera : {}) as Record<string, unknown>;
-  const focus = Array.isArray(s.focus) && s.focus.length === 2 && s.focus.every(v => typeof v === 'number') ? (s.focus as number[]).map(v => Math.min(1, Math.max(0, v))) as [number, number] : [0.5, 0.5] as [number, number];
-  const beats = cues(s.beats, duration), type = cues(s.type, duration), sfx = cues(s.sfx, duration);
-  const visuals = strings(s.visuals);
-  return {
+  const focus = Array.isArray(s.focus) && s.focus.length === 2 && s.focus.every(v => typeof v === 'number') ? (s.focus as number[]).map(v => Math.min(1, Math.max(0, v))) as [number, number] : undefined;
+  const draft = {
     id: place.id,
     title: text(s.title) || `Scene ${i + 1}`,
     short: text(s.short) || (text(s.title) || `Scene ${i + 1}`).split(/\s+/).slice(0, 2).join(' '),
@@ -191,40 +258,71 @@ function sceneFrom(s: Record<string, unknown>, i: number, place: { id: string; c
     ...(s.hero === true && { hero: true }),
     camera: { shot: text(camera.shot), angle: text(camera.angle), move: text(camera.move), transition: text(camera.transition, i ? 'Cut' : 'Fade up from black') },
     narration,
-    visuals: visuals.length ? visuals : beats.map(([t, what]) => `${t.toFixed(1)}s ${what}`),
+    visuals: [] as string[],
     motion: strings(s.motion),
-    onScreen: strings(s.onScreen).length ? strings(s.onScreen) : type.map(([, what]) => what),
+    onScreen: [] as string[],
     composition: text(s.composition),
+    ...(text(s.purpose) && { purpose: text(s.purpose) }),
+    ...(strings(s.assumes).length && { assumes: strings(s.assumes) }),
+    ...(strings(s.establishes).length && { establishes: strings(s.establishes) }),
+    ...(text(s.link) && { link: text(s.link) }),
     ...(strings(s.keep).length && { keep: strings(s.keep).slice(0, 8) }),
-    focus,
+    ...(focus && { focus }),
+    thumb: 0.5,
+  } satisfies StoryScene;
+  // Anchored cues land where their part does in the estimate; cues written with a time keep it, inside the scene.
+  const timed = (list: Cue[]) => anchoredTimes(draft, list.map((c): Cue => c[2] ? c : [Math.min(c[0], Math.max(0, duration - 0.5)), c[1]])).sort((a, b) => a[0] - b[0]);
+  const beats = timed(cuesFrom(s.beats, 'shows', 'Beat', parts, place.entities, errors));
+  const type = timed(cuesFrom(s.type, 'text', 'Type cue', parts, place.entities, errors));
+  const sfx = timed(cuesFrom(s.sfx, 'text', 'Sound', parts, place.entities, errors));
+  const visuals = strings(s.visuals);
+  const scene: StoryScene = {
+    ...draft,
+    visuals: beats.length ? beats.map(([t, what]) => `${t.toFixed(1)}s ${what}`) : visuals,
+    onScreen: type.length ? type.map(([, what]) => what) : strings(s.onScreen),
     thumb: beats.length ? Math.min(0.95, (beats[Math.floor(beats.length / 2)][0] + 1) / duration) : 0.5,
     ...(beats.length && { beats }),
     ...(sfx.length && { sfx }),
     ...(type.length && { type }),
   };
+  if (!narration.some(n => !isPause(n))) errors.push(`${where} has no spoken sentence.`);
+  return { scene, errors: errors.map(e => e.startsWith('Scene') ? e : `${where}: ${e}`) };
+}
+
+/** The entities a model named: ids made safe, each once, the name and what it stands for kept. */
+function entitiesFrom(v: unknown): Entity[] {
+  const seen = new Set<string>();
+  return (Array.isArray(v) ? v as Record<string, unknown>[] : []).flatMap(e => {
+    const id = slug(text(e?.id) || text(e?.name), 40), name = text(e?.name) || text(e?.id);
+    if (!id || !name || seen.has(id)) return [];
+    seen.add(id);
+    const states = strings(e?.states);
+    return [{ id, name, means: text(e?.means), ...(states.length && { states }) }];
+  });
 }
 
 /**
  * A rewritten scene as a model wrote it, cleaned up as a planned one is, in the place of scene `index`: its id,
- * and its category and chapter unless it names ones the storyboard has.
+ * the ids of the narration parts it kept, and its category and chapter unless it names ones the storyboard has.
  */
 export function normalizeScene(raw: unknown, doc: StoryboardDoc, index: number): { scene?: StoryScene; errors: string[] } {
   const was = doc.scenes[index];
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { errors: ['The reply is not one scene as a JSON object.'] };
   const s = raw as Record<string, unknown>, category = slug(text(s.category)), chapter = slug(text(s.chapter));
-  const scene = sceneFrom(s, index, {
-    id: was.id, start: was.start,
+  const { scene, errors } = sceneFrom(s, index, {
+    id: was.id, start: was.start, known: was,
     category: doc.categories[category] ? category : was.category,
     chapter: doc.chapters.some(c => c.id === chapter) ? chapter : was.chapter,
+    entities: doc.entities?.length ? new Set(doc.entities.map(e => e.id)) : null,
   });
-  return scene.narration.some(n => typeof n === 'string') ? { scene, errors: [] } : { errors: [`Scene "${was.id}" has no narration.`] };
+  return errors.length ? { errors } : { scene, errors };
 }
 
 /**
- * What a model wrote, as a storyboard: defaults filled in, every reference resolved, and the timing rebuilt so
- * scenes follow one another without gaps and each is long enough to speak its narration.
+ * What a model wrote, as a storyboard: defaults filled in, every reference resolved, narration given part ids,
+ * and the timing worked out so scenes follow one another without gaps, each long enough to speak its narration.
  */
-export function normalizeBoard(raw: unknown, id: string, look?: string): { doc?: StoryboardDoc; errors: string[] } {
+export function normalizeBoard(raw: unknown, id: string, look?: string, target?: ProductionTarget): { doc?: StoryboardDoc; errors: string[] } {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   const rawScenes = Array.isArray(r.scenes) ? r.scenes as Record<string, unknown>[] : [];
   if (!rawScenes.length) return { errors: ['There are no scenes.'] };
@@ -239,8 +337,9 @@ export function normalizeBoard(raw: unknown, id: string, look?: string): { doc?:
   const chapters: StoryboardDoc['chapters'] = (Array.isArray(r.chapters) ? r.chapters as Record<string, unknown>[] : [])
     .map(c => ({ id: slug(text(c?.id) || text(c?.name)), name: text(c?.name) || text(c?.title), title: text(c?.title) || text(c?.name) }))
     .filter(c => c.id && c.name && c.title);
+  const entities = entitiesFrom(r.entities), known = entities.length ? new Set(entities.map(e => e.id)) : null;
 
-  const ids = new Set<string>();
+  const ids = new Set<string>(), problems: string[] = [];
   let start = 0;
   const scenes: StoryScene[] = rawScenes.map((s, i) => {
     let sceneId = slug(text(s.id) || text(s.title)) || `scene-${i + 1}`;
@@ -250,7 +349,8 @@ export function normalizeBoard(raw: unknown, id: string, look?: string): { doc?:
     categories[category] ??= { label: text(s.category) || 'Scene', color: GREYS[Object.keys(categories).length % GREYS.length] };
     let chapter = slug(text(s.chapter));
     if (!chapters.some(c => c.id === chapter)) chapter = chapters.at(-1)?.id ?? 'main';
-    const scene = sceneFrom(s, i, { id: sceneId, category, chapter, start });
+    const { scene, errors } = sceneFrom(s, i, { id: sceneId, category, chapter, start, entities: known });
+    problems.push(...errors);
     start = scene.end;
     return scene;
   });
@@ -282,9 +382,10 @@ export function normalizeBoard(raw: unknown, id: string, look?: string): { doc?:
       ...(strings(production.continuity).length && { continuity: strings(production.continuity) }),
       ...(strings(production.openQuestions).length && { openQuestions: strings(production.openQuestions) }),
     },
+    ...(entities.length && { entities }),
+    ...(target && { target }),
     ...(look?.trim() && { look: { notes: look.trim(), refs: [] } }),
   };
-  const problems = scenes.filter(s => !s.narration.some(n => typeof n === 'string')).map(s => `Scene "${s.id}" has no narration.`);
   const { errors } = checkStoryboard(doc);
   return problems.length || errors.length ? { errors: [...problems, ...errors] } : { doc, errors: [] };
 }

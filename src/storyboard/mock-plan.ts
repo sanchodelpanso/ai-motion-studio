@@ -5,7 +5,7 @@
 //
 // A compiled scene carries its plan and a small interpreter in its own code and calls nothing of the style but
 // P and background: a restyle that rewrites the style still runs it.
-import { beatsOf, durationOf, pad2, type StoryboardDoc, type StoryScene } from './types.ts';
+import { beatsOf, durationOf, isPause, narrationLine, pad2, type Cue, type StoryboardDoc, type StoryScene } from './types.ts';
 
 export const MOCK_KINDS = ['box', 'cells', 'label', 'number', 'arrow', 'group', 'icon', 'plot'] as const;
 export type MockKind = typeof MOCK_KINDS[number];
@@ -461,12 +461,24 @@ ${SKETCH_RUNTIME}
 function draw(c, s, d) { __sketch(c, s, PLAN); }`;
 }
 
-/** What a scene's sketch depends on, as a short hash: when it changes, the sketch is drawn again. */
-export function contentHash(scene: StoryScene): string {
-  const text = JSON.stringify([scene.title, scene.narration, beatsOf(scene), scene.type ?? [], scene.onScreen, durationOf(scene), scene.composition, scene.focus, ...(scene.keep?.length ? [scene.keep] : [])]);
+const fnv = (text: string) => {
   let h = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); }
   return (h >>> 0).toString(16).padStart(8, '0');
+};
+const timed = (cues: Cue[]) => cues.map(([t, what]) => [t, what]);
+
+/**
+ * What a scene's sketch depends on, as a short hash: when it changes, the sketch is drawn again. The words and the
+ * timed cues, not the ids, anchors, links or pause reasons, which change nothing the sketch shows.
+ */
+export function contentHash(scene: StoryScene): string {
+  return fnv(JSON.stringify([scene.title, scene.narration.map(n => isPause(n) ? [n.pause] : n.say), timed(beatsOf(scene)), timed(scene.type ?? []), scene.onScreen, durationOf(scene), scene.composition, scene.focus ?? null, ...(scene.keep?.length ? [scene.keep] : [])]));
+}
+
+/** contentHash as it was before narration parts had ids, for moving saved hashes onto the upgraded scene (upgrade.ts). */
+export function legacyContentHash(scene: StoryScene): string {
+  return fnv(JSON.stringify([scene.title, scene.narration, beatsOf(scene), scene.type ?? [], scene.onScreen, durationOf(scene), scene.composition, scene.focus, ...(scene.keep?.length ? [scene.keep] : [])]));
 }
 
 /** Scenes whose sketch is missing or was drawn for content they no longer have. */
@@ -511,17 +523,17 @@ HOW TO BLOCK A SCENE
 
 /** The request for some scenes' plans: each scene's beats, type and narration, and the scenes around them. */
 export function mockPrompt(doc: StoryboardDoc, ids: string[], direction?: string): string {
-  const cues = (list: [number, string][] | undefined) => (list ?? []).map(([t, what]) => `  - ${t.toFixed(1)} s ${what}`).join('\n');
+  const cues = (list: Cue[] | undefined) => (list ?? []).map(([t, what]) => `  - ${t.toFixed(1)} s ${what}`).join('\n');
   const one = (s: StoryScene) => {
     const i = doc.scenes.indexOf(s), beats = beatsOf(s);
     return [
       `## Scene ${pad2(i + 1)} "${s.id}": ${s.title} (${durationOf(s)} s)`,
-      `Narration: ${s.narration.map(n => typeof n === 'string' ? n : `[${n.pause}]`).join(' ')}`,
+      `Narration: ${narrationLine(s.narration)}`,
       beats.length ? `Beats:\n${cues(beats)}` : `Visuals:\n${s.visuals.map(v => `  - ${v}`).join('\n')}`,
       s.type?.length ? `Type on screen:\n${cues(s.type)}` : s.onScreen.length ? `Type on screen: ${s.onScreen.map(t => `"${t}"`).join(', ')}` : '',
       s.keep?.length ? `Must keep:\n${s.keep.map(k => `  - ${k}`).join('\n')}` : '',
       s.composition ? `Composition: ${s.composition}` : '',
-      `The eye lands at ${Math.round(s.focus[0] * 1600)}, ${Math.round(s.focus[1] * 900)}.`,
+      s.focus ? `The eye lands at ${Math.round(s.focus[0] * 1600)}, ${Math.round(s.focus[1] * 900)}.` : '',
     ].filter(Boolean).join('\n');
   };
   const wanted = doc.scenes.filter(s => ids.includes(s.id));

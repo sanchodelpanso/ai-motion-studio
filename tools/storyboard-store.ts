@@ -4,6 +4,7 @@
 import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { BOARD_NAME, checkStoryboard, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
 import { ROOT } from './scene-store.ts';
 
 export const STORYBOARDS_DIR = path.join(ROOT, 'storyboards');
@@ -28,7 +29,8 @@ export async function listStoryboards(): Promise<StoryboardSummary[]> {
 }
 
 export async function readStoryboard(name: string): Promise<StoryboardDoc> {
-  const raw = JSON.parse(await readFile(storyboardPath(name), 'utf8'));
+  // Boards from before narration parts had ids get them here, the same ones on every read; a write saves them.
+  const raw = upgradeStoryboard(JSON.parse(await readFile(storyboardPath(name), 'utf8')));
   const { doc, errors } = checkStoryboard(raw);
   if (!doc) throw Object.assign(new Error(`storyboards/${name}.json is not a valid storyboard: ${errors.join(' ')}`), { status: 422 });
   return doc;

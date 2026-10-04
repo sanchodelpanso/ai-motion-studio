@@ -182,8 +182,8 @@ test('narration round-trips through its editable text, and through clip blocks',
 });
 
 test('a patch replaces one scene\'s narration and leaves the rest', () => {
-  const next = mergeStoryboard(arrays, { narration: { 'cold-open': ['New words.'] } });
-  assert.deepEqual(next.scenes[0].narration, ['New words.']);
+  const next = mergeStoryboard(arrays, { narration: { 'cold-open': [{ id: 'p000001', say: 'New words.' }] } });
+  assert.deepEqual(next.scenes[0].narration, [{ id: 'p000001', say: 'New words.' }]);
   assert.equal(next.scenes[1], arrays.scenes[1]);
   assert.equal(next.scenes[0].shot, undefined);
 });

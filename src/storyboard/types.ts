@@ -3,8 +3,27 @@
 // (storyboards/<id>.json) holds the plan and, per scene, the production state of its shot.
 import type { MockScene } from './mock-plan.ts';
 
-export interface StoryPause { pause: string; weight: number }
-export type NarrationItem = string | StoryPause;
+/** Why the narration holds: the viewer reads, predicts, compares, watches a change, or moves to a new idea. */
+export type PauseReason = 'read' | 'predict' | 'compare' | 'observe' | 'transition';
+export const PAUSE_REASONS: PauseReason[] = ['read', 'predict', 'compare', 'observe', 'transition'];
+
+/**
+ * One part of a scene's narration: a spoken sentence, or a pause. Its id stays with it through edits (rewording
+ * keeps it), so cues anchored to it and the voice clip spoken from it follow it: `m<n>` for parts from before
+ * ids (given by position, the same on every read until saved), `p<random>` for every part since.
+ */
+export interface SpokenPart { id: string; say: string }
+export interface StoryPause {
+  id: string;
+  /** What happens while nothing is said. */
+  pause: string;
+  reason?: PauseReason;
+  /** How long it holds. */
+  seconds?: number;
+  /** Plans from before pauses had seconds: the words it stood in for. */
+  weight?: number;
+}
+export type NarrationItem = SpokenPart | StoryPause;
 
 export interface StoryCamera { shot: string; angle: string; move: string; transition: string }
 
@@ -108,13 +127,21 @@ export interface StoryScene {
   motion: string[];
   onScreen: string[];
   composition: string;
+  /** What the scene does for the argument. */
+  purpose?: string;
+  /** What the viewer must already know: from the brief, an earlier video or an earlier scene. */
+  assumes?: string[];
+  /** What the viewer knows after it. */
+  establishes?: string[];
+  /** How it leads into the next scene; for the last, how the video closes. */
+  link?: string;
   /**
    * What any picture of the scene must keep true for the explanation to work (counts, order, values, the words that
    * must read, an analogy it relies on). The mock is one plain picture of it; a look is free to stage everything else.
    */
   keep?: string[];
-  /** Where the eye should land, as fractions of the frame. */
-  focus: [number, number];
+  /** Where the eye should land, as fractions of the frame. Plans since planning v5 leave it to the visual direction. */
+  focus?: [number, number];
   /** The moment the scene's card shows, as a fraction of the scene. */
   thumb: number;
   /** What happens when, in seconds into the scene: the beats, the sound cues and the type on screen. */
@@ -124,8 +151,21 @@ export interface StoryScene {
   shot?: Shot;
 }
 
-/** [seconds into the scene, what happens then]. */
-export type Cue = [number, string];
+/** [seconds into the scene, what happens then, and the narration part it lands with]. */
+export type Cue = [number, string, CueAnchor?];
+
+/**
+ * The narration part a beat or type cue lands with: as the part starts or as it ends, and the entity the eye goes
+ * to. Its time follows the part. `inferred`: worked out from the cue's time on a board from before anchors, not
+ * yet confirmed, so it does not move the cue.
+ */
+export interface CueAnchor { part: string; at?: 'start' | 'end'; attend?: string; inferred?: true }
+
+/** A thing the explanation talks about, and the states it relies on (unchecked → checked). */
+export interface Entity { id: string; name: string; means: string; states?: string[] }
+
+/** What the video is produced in: Canvas 2D (isometric and pseudo-3D drawn in 2D included) or Blender 3D. */
+export type ProductionTarget = 'canvas' | 'blender';
 
 export interface StoryChapter { id: string; name: string; title: string }
 
@@ -150,6 +190,10 @@ export interface StoryboardDoc {
   chapters: StoryChapter[];
   scenes: StoryScene[];
   production?: { heroShots?: { title: string; text: string }[]; continuity?: string[]; openQuestions?: string[] };
+  /** The things the explanation talks about: what the visual direction decides how to depict. */
+  entities?: Entity[];
+  /** What it will be produced in, when decided. */
+  target?: ProductionTarget;
   /** The look every shot shares: art direction in words, and style references. */
   look?: StoryLook;
   /** The voice-over: its script and how it is spoken. The audio itself is in renders/voice/<id>/. */
@@ -317,7 +361,7 @@ export interface Revision {
   parent: number | null;
   at: number;
   /** The plan as the model wrote it, an edit by hand, a scene a model rewrote from a note, or a newer cut imported. */
-  author: 'plan' | 'creator' | 'rewrite' | 'import';
+  author: 'plan' | 'creator' | 'rewrite' | 'import' | 'review' | 'timing';
   /** Why: the creator's reason, or the note a rewrite was asked with. */
   note?: string;
   scenes: string[];
@@ -757,32 +801,94 @@ export const takeUrl = (shot: string, take: BlenderTake, file: string) =>
 export const takeFrameUrl = (shot: string, take: BlenderTake, frame: number) => takeUrl(shot, take, `${String(frame).padStart(4, '0')}.${take.ext}`);
 
 export interface NarrationPart {
+  /** The narration item's id. */
+  id: string;
   text: string;
   pause: boolean;
-  /** Which narration paragraph it belongs to. */
+  /** Which paragraph it reads in: sentences run on together, a pause stands on its own. */
   para: number;
   /** Where it starts and ends, as fractions of the scene. */
   a: number;
   b: number;
 }
 
+/** Narration is spoken at about this many words a second, the estimate a plan is timed by until the voice is measured. */
+export const WORDS_PER_SECOND = 2.4;
+/** How many words a pause without seconds stands in for, about three seconds. */
+export const PAUSE_WEIGHT = 7.5;
+/** Where one sentence ends and the next begins. */
+export const SENTENCE_BREAK = /(?<=[.?!]["”]?)\s+(?=["“A-Z0-9])/;
+
+export const isPause = (n: NarrationItem): n is StoryPause => 'pause' in n;
+export const partText = (n: NarrationItem) => isPause(n) ? n.pause : n.say;
+const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
+export const pauseSeconds = (p: StoryPause) => p.seconds ?? (p.weight ?? PAUSE_WEIGHT) / WORDS_PER_SECOND;
+/** How long a part takes, by the estimate: its words at WORDS_PER_SECOND, or the pause's seconds. */
+export const partSeconds = (n: NarrationItem) => isPause(n) ? pauseSeconds(n) : words(n.say) / WORDS_PER_SECOND;
+/** The narration read through, a pause as [what happens in it]. */
+export const narrationLine = (narration: NarrationItem[]) => narration.map(n => isPause(n) ? `[${n.pause}]` : n.say).join(' ');
+export const spokenWords = (narration: NarrationItem[]) => narration.reduce((n, item) => n + (isPause(item) ? 0 : words(item.say)), 0);
+
+/** A new part's id: random, never one a scene has had, so an anchor to a deleted part cannot catch a new one. */
+export function newPartId(taken: Iterable<string>): string {
+  const used = new Set(taken);
+  for (;;) { const id = `p${Math.random().toString(36).slice(2, 8).padEnd(6, '0')}`; if (!used.has(id)) return id; }
+}
+
 /**
- * The narration split into sentences, each given a share of the scene by its word count; a pause is weighted
- * as the words it stands in for. Without a recorded voice-over this is the best timing there is.
+ * The narration as parts, each given a share of the scene by how long it takes: a sentence by its words, a pause
+ * by its seconds. Without a measured voice-over this is the best timing there is.
  */
 export function narrationParts(scene: StoryScene): NarrationPart[] {
-  const parts: { text: string; pause: boolean; para: number; w: number }[] = [];
-  scene.narration.forEach((item, para) => {
-    if (typeof item !== 'string') { parts.push({ text: item.pause, pause: true, para, w: item.weight }); return; }
-    for (const text of item.split(/(?<=[.?!]["”]?)\s+(?=["“A-Z0-9])/)) parts.push({ text, pause: false, para, w: text.split(/\s+/).length });
+  let para = -1;
+  const parts = scene.narration.map((item, k) => {
+    if (isPause(item) || !k || isPause(scene.narration[k - 1])) para++;
+    return { id: item.id, text: partText(item), pause: isPause(item), para, w: partSeconds(item) };
   });
   const total = parts.reduce((sum, p) => sum + p.w, 0) || 1;
   let acc = 0;
   return parts.map(({ w, ...p }) => { const a = acc / total; acc += w; return { ...p, a, b: acc / total }; });
 }
 
-export const wordCount = (doc: StoryboardDoc) =>
-  doc.scenes.reduce((sum, s) => sum + s.narration.reduce((n, item) => n + (typeof item === 'string' ? item.split(/\s+/).length : 0), 0), 0);
+/** When a cue anchored to a part lands, by the estimate: as the part starts, or as it ends, inside the scene. */
+export function anchorTime(scene: StoryScene, anchor: Pick<CueAnchor, 'part' | 'at'>): number | null {
+  const part = narrationParts(scene).find(p => p.id === anchor.part);
+  if (!part) return null;
+  const d = durationOf(scene), t = (anchor.at === 'end' ? part.b : part.a) * d;
+  return Math.round(Math.min(Math.max(0, t), Math.max(0, d - 0.5)) * 10) / 10;
+}
+
+/**
+ * Cues timed from the parts they are anchored to, by the estimate. Cues that land with the same part the same way
+ * are spaced across it in their order, so three beats over one long sentence still come one after another: the
+ * first as it starts (or the last as it ends). Unanchored and inferred cues keep their times.
+ */
+export function anchoredTimes(scene: StoryScene, cues: Cue[]): Cue[] {
+  const parts = new Map(narrationParts(scene).map(p => [p.id, p])), d = durationOf(scene);
+  const groups = new Map<string, number[]>();
+  cues.forEach((c, k) => {
+    if (!c[2] || c[2].inferred || !parts.has(c[2].part)) return;
+    const key = `${c[2].part} ${c[2].at ?? 'start'}`;
+    groups.set(key, [...(groups.get(key) ?? []), k]);
+  });
+  const out = [...cues];
+  for (const [key, ks] of groups) {
+    const [id, at] = key.split(' '), p = parts.get(id)!, n = ks.length;
+    ks.forEach((k, j) => {
+      const f = at === 'end' ? p.a + (p.b - p.a) * (j + 1) / n : p.a + (p.b - p.a) * j / n;
+      out[k] = [Math.round(Math.min(Math.max(0, f * d), Math.max(0, d - 0.5)) * 10) / 10, cues[k][1], cues[k][2]];
+    });
+  }
+  return out;
+}
+
+/** The part whose estimated span holds `t`: what a cue from before anchors is taken to land with. */
+export function partAt(scene: StoryScene, t: number): NarrationPart | null {
+  const parts = narrationParts(scene), d = durationOf(scene) || 1;
+  return parts.find(p => t / d < p.b) ?? parts.at(-1) ?? null;
+}
+
+export const wordCount = (doc: StoryboardDoc) => doc.scenes.reduce((sum, s) => sum + spokenWords(s.narration), 0);
 
 /** Where a chapter starts: its first scene. */
 export const chapterStart = (doc: StoryboardDoc, chapter: string) => doc.scenes.find(s => s.chapter === chapter)?.start ?? 0;
@@ -805,6 +911,18 @@ export function parseGaps(text: string): { summary: string; gaps: string[] } {
 }
 
 const strings = (v: unknown) => Array.isArray(v) && v.every(x => typeof x === 'string');
+export const PART_ID = /^[mp][a-z0-9]{1,12}$/;
+const isPart = (n: unknown) => {
+  const p = n as Partial<SpokenPart & StoryPause>;
+  if (!p || typeof p !== 'object' || typeof p.id !== 'string' || !PART_ID.test(p.id)) return false;
+  if (typeof p.pause === 'string') return (p.reason === undefined || PAUSE_REASONS.includes(p.reason)) && (p.seconds === undefined || (typeof p.seconds === 'number' && p.seconds > 0)) && (p.weight === undefined || (typeof p.weight === 'number' && p.weight > 0));
+  return typeof p.say === 'string' && p.say.trim().length > 0;
+};
+const isAnchor = (a: unknown) => {
+  const x = a as Partial<CueAnchor>;
+  return !!x && typeof x === 'object' && typeof x.part === 'string' && (x.at === undefined || x.at === 'start' || x.at === 'end')
+    && (x.attend === undefined || typeof x.attend === 'string') && (x.inferred === undefined || x.inferred === true);
+};
 export const NOTE_ID = /^[a-z0-9]{4,24}$/;
 export const MAX_NOTE_CHARS = 2000;
 const isNote = (n: Partial<EditNote>) => !!n && typeof n.id === 'string' && NOTE_ID.test(n.id) && Number.isInteger(n.n) && n.n! > 0
@@ -918,6 +1036,9 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     errors.push('looks2d must be 2D looks ({id, name, notes, refs, style, scenes: {<scene id>: {code, hash, at}}, at, engine, model}), each id once.');
   }
   if (d.look2d !== undefined && !d.looks2d?.some(l => l.id === d.look2d)) errors.push('look2d must be the id of one of looks2d.');
+  if (d.entities !== undefined && !(Array.isArray(d.entities) && d.entities.every(e => e && typeof e.id === 'string' && SCENE_NAME.test(e.id) && text(e.name) && typeof e.means === 'string' && (e.states === undefined || strings(e.states)))
+    && new Set(d.entities.map(e => e.id)).size === d.entities.length)) errors.push('entities must be {id, name, means, states?}, each id once.');
+  if (d.target !== undefined && d.target !== 'canvas' && d.target !== 'blender') errors.push('target must be "canvas" or "blender".');
   if (errors.length) return { errors };
   const ids = new Set<string>();
   d.scenes!.forEach((s, i) => {
@@ -931,14 +1052,18 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     if (!d.categories![s.category]) errors.push(`${at}.category "${s.category}" is not one of the categories.`);
     if (!d.chapters!.some(c => c.id === s.chapter)) errors.push(`${at}.chapter "${s.chapter}" is not one of the chapters.`);
     if (!s.camera || ![s.camera.shot, s.camera.angle, s.camera.move, s.camera.transition].every(v => typeof v === 'string')) errors.push(`${at}.camera needs shot, angle, move and transition.`);
-    if (!Array.isArray(s.narration) || !s.narration.every(n => typeof n === 'string' || (n && typeof n.pause === 'string' && typeof n.weight === 'number'))) errors.push(`${at}.narration must be sentences and {pause, weight} items.`);
+    if (!Array.isArray(s.narration) || !s.narration.every(isPart)) errors.push(`${at}.narration must be parts: {id, say} sentences and {id, pause, reason?, seconds?} pauses.`);
+    else if (new Set(s.narration.map(n => n.id)).size !== s.narration.length) errors.push(`${at}.narration has a part id twice.`);
+    if ((s.purpose !== undefined && typeof s.purpose !== 'string') || (s.link !== undefined && typeof s.link !== 'string')
+      || (s.assumes !== undefined && !strings(s.assumes)) || (s.establishes !== undefined && !strings(s.establishes))) errors.push(`${at}: purpose and link are text, assumes and establishes lists of text.`);
     if (!strings(s.visuals) || !strings(s.motion) || !strings(s.onScreen)) errors.push(`${at} needs visuals, motion and onScreen lists.`);
     if (s.keep !== undefined && !strings(s.keep)) errors.push(`${at}.keep must be a list of text.`);
     if (typeof s.composition !== 'string') errors.push(`${at}.composition must be text.`);
-    if (!Array.isArray(s.focus) || s.focus.length !== 2 || !s.focus.every(v => typeof v === 'number')) errors.push(`${at}.focus must be [x, y] fractions.`);
+    if (s.focus !== undefined && (!Array.isArray(s.focus) || s.focus.length !== 2 || !s.focus.every(v => typeof v === 'number'))) errors.push(`${at}.focus must be [x, y] fractions.`);
     if (typeof s.thumb !== 'number') errors.push(`${at}.thumb must be a fraction of the scene.`);
     for (const k of ['beats', 'sfx', 'type'] as const) {
-      if (s[k] !== undefined && (!Array.isArray(s[k]) || !s[k]!.every(c => Array.isArray(c) && typeof c[0] === 'number' && typeof c[1] === 'string'))) errors.push(`${at}.${k} must be a list of [seconds, text].`);
+      if (s[k] !== undefined && (!Array.isArray(s[k]) || !s[k]!.every(c => Array.isArray(c) && typeof c[0] === 'number' && typeof c[1] === 'string' && (c[2] === undefined || isAnchor(c[2]))))) errors.push(`${at}.${k} must be a list of [seconds, text, anchor?].`);
+      else if (s[k]?.some(c => c[2] && Array.isArray(s.narration) && !s.narration.some(n => n?.id === c[2]!.part))) errors.push(`${at}.${k} has a cue anchored to a narration part the scene does not have.`);
     }
     if (s.shot) {
       if (s.shot.scene !== undefined && (typeof s.shot.scene !== 'string' || !SCENE_NAME.test(s.shot.scene))) errors.push(`${at}.shot.scene is not a scene name.`);
@@ -974,7 +1099,9 @@ export function mergeStoryboard(doc: StoryboardDoc, patch: StoryboardPatch): Sto
   const scenes = doc.scenes.map(s => {
     const change = patch.shots?.[s.id], narration = patch.narration?.[s.id];
     if (!change && !narration) return s;
-    return { ...s, ...(narration && { narration }), ...(change && { shot: { ...s.shot, ...change } }) };
+    // A cue anchored to a part the new narration no longer has keeps its time and lets go of the part.
+    const loose = (cues?: Cue[]) => cues?.map((c): Cue => c[2] && narration && !narration.some(n => n.id === c[2]!.part) ? [c[0], c[1]] : c);
+    return { ...s, ...(narration && { narration, ...(s.beats && { beats: loose(s.beats) }), ...(s.type && { type: loose(s.type) }), ...(s.sfx && { sfx: loose(s.sfx) }) }), ...(change && { shot: { ...s.shot, ...change } }) };
   });
   return { ...doc, ...(look && { look }), ...(patch.voice && { voice: patch.voice }), ...(patch.notes && { sequence: mergeNotes(doc.sequence ?? {}, patch.notes) }), scenes };
 }
@@ -1023,6 +1150,8 @@ export function carryProduction(next: StoryboardDoc, previous: StoryboardDoc | n
     ...((next.mockPlan ?? previous.mockPlan) && { mockPlan: next.mockPlan ?? previous.mockPlan }),
     ...((next.looks2d ?? previous.looks2d) && { looks2d: next.looks2d ?? previous.looks2d }),
     ...((next.look2d ?? previous.look2d) && { look2d: next.look2d ?? previous.look2d }),
+    ...((next.entities ?? previous.entities) && { entities: next.entities ?? previous.entities }),
+    ...((next.target ?? previous.target) && { target: next.target ?? previous.target }),
     scenes: next.scenes.map(s => s.shot || !shots.get(s.id) ? s : { ...s, shot: shots.get(s.id) }),
   };
 }

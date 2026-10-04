@@ -1,0 +1,1578 @@
+{
+  "version": 1,
+  "id": "one-step-or-every-step",
+  "title": "One step or every step",
+  "kicker": "Arrays, underneath",
+  "lede": "You will be able to explain why a known index lets the computer compute an element's address in one step, while finding an unknown value in an unsorted array may mean checking every element. For programmers who have used arrays for years but never looked at how they sit in memory.",
+  "source": "Planned from a brief on the storyboard page",
+  "duration": 69.5,
+  "legend": [
+    {
+      "color": "#5FA8A0",
+      "label": "Teal: an address worked out from the index"
+    },
+    {
+      "color": "#E0A43A",
+      "label": "Amber: an element being checked in a search"
+    },
+    {
+      "color": "#8E9AA6",
+      "label": "Grey: the mistaken idea of stepping through"
+    }
+  ],
+  "categories": {
+    "hook": {
+      "label": "Hook",
+      "color": "#C46A8A"
+    },
+    "model": {
+      "label": "Model",
+      "color": "#8E9AA6"
+    },
+    "mechanism": {
+      "label": "Mechanism",
+      "color": "#5FA8A0"
+    },
+    "contrast": {
+      "label": "Contrast",
+      "color": "#E0A43A"
+    }
+  },
+  "chapters": [
+    {
+      "id": "question",
+      "name": "Question",
+      "title": "Two questions, two costs"
+    },
+    {
+      "id": "memory",
+      "name": "Memory",
+      "title": "How an array sits in memory"
+    },
+    {
+      "id": "index",
+      "name": "Index",
+      "title": "Reading by index"
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "title": "Finding a value"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "two-questions",
+      "title": "Two questions",
+      "short": "Hook",
+      "start": 0,
+      "end": 14.5,
+      "category": "hook",
+      "chapter": "question",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Fade up from black"
+      },
+      "narration": [
+        {
+          "id": "pvv4kjv",
+          "say": "Ask an array for the element at index 3, and it answers in one step."
+        },
+        {
+          "id": "p9h31xn",
+          "say": "Ask whether it holds the value 11, and it may check every element."
+        },
+        {
+          "id": "p0f6pq4",
+          "say": "Why the difference?"
+        }
+      ],
+      "visuals": [
+        "0.0s The array of six values; the element at index 3, holding 5, is returned at once",
+        "7.0s The target 11 is set against the array, with no position marked",
+        "13.1s Both questions side by side: one step against up to six checks"
+      ],
+      "motion": [],
+      "onScreen": [
+        "arr[3]",
+        "Is 11 in arr?"
+      ],
+      "composition": "",
+      "purpose": "Pose the question the video answers: why the cost of reading by index and of finding a value differ",
+      "assumes": [
+        "arrays as things you use",
+        "indexing and searching in code"
+      ],
+      "establishes": [
+        "reading index 3 takes one step",
+        "finding the value 11 may mean checking every element"
+      ],
+      "link": "To see why, we look at how the array actually sits in memory.",
+      "keep": [
+        "The array shows 17, 8, 42, 5, 30, 11 at indexes 0 to 5",
+        "Both questions stay visible together for the final line",
+        "No element is marked as found for 11 yet"
+      ],
+      "thumb": 0.5517241379310345,
+      "beats": [
+        [
+          0,
+          "The array of six values; the element at index 3, holding 5, is returned at once",
+          {
+            "part": "pvv4kjv",
+            "attend": "index"
+          }
+        ],
+        [
+          7,
+          "The target 11 is set against the array, with no position marked",
+          {
+            "part": "p9h31xn",
+            "attend": "target"
+          }
+        ],
+        [
+          13.1,
+          "Both questions side by side: one step against up to six checks",
+          {
+            "part": "p0f6pq4",
+            "attend": "array"
+          }
+        ]
+      ],
+      "type": [
+        [
+          0,
+          "arr[3]",
+          {
+            "part": "pvv4kjv"
+          }
+        ],
+        [
+          7,
+          "Is 11 in arr?",
+          {
+            "part": "p9h31xn"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "memory-layout",
+      "title": "Side by side in memory",
+      "short": "Layout",
+      "start": 14.5,
+      "end": 32.5,
+      "category": "model",
+      "chapter": "memory",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p6ml6fr",
+          "say": "Underneath, in this model, the elements sit side by side in memory, each the same size."
+        },
+        {
+          "id": "pc7v6gl",
+          "say": "Here each takes 4 bytes, starting at address 1000."
+        },
+        {
+          "id": "py668hk",
+          "say": "Indexes start at 0, so index 1 sits at 1004."
+        },
+        {
+          "id": "pajrmwj",
+          "pause": "addresses 1000, 1004, 1008, 1012, 1016, 1020 appear under indexes 0 to 5",
+          "reason": "read",
+          "seconds": 2
+        }
+      ],
+      "visuals": [
+        "0.0s The six elements laid out next to each other, equal in size, with no gaps",
+        "7.2s Each element marked 4 bytes; the base address 1000 labelled at index 0",
+        "11.3s Index 1 labelled with address 1004, four bytes after the base",
+        "15.8s All six addresses shown under their indexes"
+      ],
+      "motion": [],
+      "onScreen": [
+        "4 bytes",
+        "base 1000"
+      ],
+      "composition": "",
+      "purpose": "Introduce contiguous layout, element size, base address and zero-based indexes",
+      "assumes": [
+        "indexes count positions in an array"
+      ],
+      "establishes": [
+        "elements are equal-sized and stored next to each other from a base address",
+        "with base 1000 and 4-byte elements, each index sits 4 bytes after the one before"
+      ],
+      "link": "If every element sits a fixed distance from the base, its address can be worked out rather than found.",
+      "keep": [
+        "Elements are equal-sized and contiguous: no gaps",
+        "Indexes 0 to 5 match addresses 1000, 1004, 1008, 1012, 1016, 1020",
+        "Values 17, 8, 42, 5, 30, 11 stay in their elements"
+      ],
+      "thumb": 0.6833333333333333,
+      "beats": [
+        [
+          0,
+          "The six elements laid out next to each other, equal in size, with no gaps",
+          {
+            "part": "p6ml6fr",
+            "attend": "element"
+          }
+        ],
+        [
+          7.2,
+          "Each element marked 4 bytes; the base address 1000 labelled at index 0",
+          {
+            "part": "pc7v6gl",
+            "attend": "address"
+          }
+        ],
+        [
+          11.3,
+          "Index 1 labelled with address 1004, four bytes after the base",
+          {
+            "part": "py668hk",
+            "attend": "index"
+          }
+        ],
+        [
+          15.8,
+          "All six addresses shown under their indexes",
+          {
+            "part": "pajrmwj",
+            "attend": "address"
+          }
+        ]
+      ],
+      "type": [
+        [
+          7.2,
+          "4 bytes",
+          {
+            "part": "pc7v6gl"
+          }
+        ],
+        [
+          9.3,
+          "base 1000",
+          {
+            "part": "pc7v6gl"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "compute-address",
+      "title": "Computing, not stepping",
+      "short": "Index",
+      "start": 32.5,
+      "end": 53.5,
+      "category": "mechanism",
+      "chapter": "index",
+      "hero": true,
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pggoaw1",
+          "say": "You might think reaching index 3 means stepping past 0, 1 and 2."
+        },
+        {
+          "id": "p5gj2hq",
+          "say": "It doesn't."
+        },
+        {
+          "id": "pn69n2d",
+          "say": "The computer works out the address: 1000 plus 3 times 4, which is 1012."
+        },
+        {
+          "id": "pe5hk42",
+          "say": "The same few steps work for any index."
+        },
+        {
+          "id": "pthjdhs",
+          "say": "And reading copies the value; the array still holds it."
+        }
+      ],
+      "visuals": [
+        "0.0s The mistaken path: a marker stepping through indexes 0, 1 and 2 towards 3",
+        "5.8s The stepping path is struck out",
+        "6.7s 1000 + 3 × 4 = 1012 is built up, then lands directly on the element at index 3",
+        "13.0s The same formula with a different index, such as 5 giving 1020, lands just as directly",
+        "16.5s A copy of 5 leaves index 3 while 5 remains in place"
+      ],
+      "motion": [],
+      "onScreen": [
+        "address = base + i × size",
+        "1000 + 3 × 4 = 1012"
+      ],
+      "composition": "",
+      "purpose": "Correct both misconceptions: reading by index does not step through earlier elements, and it does not remove the value",
+      "assumes": [
+        "contiguous layout from base 1000 with 4-byte elements",
+        "multiplication and addition"
+      ],
+      "establishes": [
+        "address = base + i × size, so index 3 is at 1012",
+        "the same few steps work for any index",
+        "reading copies the value and leaves the array unchanged"
+      ],
+      "link": "That works because the index tells us where to look; a value we are searching for tells us nothing of the sort.",
+      "keep": [
+        "The stepping path is shown first and clearly rejected before the formula",
+        "1000 + 3 × 4 = 1012 is readable and lands on the element holding 5",
+        "After the read, index 3 still holds 5 and the array is unchanged",
+        "The stepping idea and the computed address are told apart"
+      ],
+      "thumb": 0.3666666666666667,
+      "beats": [
+        [
+          0,
+          "The mistaken path: a marker stepping through indexes 0, 1 and 2 towards 3",
+          {
+            "part": "pggoaw1",
+            "attend": "index"
+          }
+        ],
+        [
+          5.8,
+          "The stepping path is struck out",
+          {
+            "part": "p5gj2hq",
+            "attend": "index"
+          }
+        ],
+        [
+          6.7,
+          "1000 + 3 × 4 = 1012 is built up, then lands directly on the element at index 3",
+          {
+            "part": "pn69n2d",
+            "attend": "address"
+          }
+        ],
+        [
+          13,
+          "The same formula with a different index, such as 5 giving 1020, lands just as directly",
+          {
+            "part": "pe5hk42",
+            "attend": "address"
+          }
+        ],
+        [
+          16.5,
+          "A copy of 5 leaves index 3 while 5 remains in place",
+          {
+            "part": "pthjdhs",
+            "attend": "copy"
+          }
+        ]
+      ],
+      "type": [
+        [
+          6.7,
+          "address = base + i × size",
+          {
+            "part": "pn69n2d"
+          }
+        ],
+        [
+          9.8,
+          "1000 + 3 × 4 = 1012",
+          {
+            "part": "pn69n2d"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "search-every",
+      "title": "Searching for 11",
+      "short": "Search",
+      "start": 53.5,
+      "end": 69.5,
+      "category": "contrast",
+      "chapter": "search",
+      "hero": true,
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p52kcz3",
+          "say": "A value gives no address to compute."
+        },
+        {
+          "id": "pguk9xk",
+          "say": "In an unsorted array, the computer checks one element after another."
+        },
+        {
+          "id": "pfcujrh",
+          "say": "Here, 11 is the last one: 6 checks."
+        },
+        {
+          "id": "px90hi1",
+          "say": "In the worst case, n elements means n checks."
+        }
+      ],
+      "visuals": [
+        "0.0s The target 11 beside the formula, with nothing to put in place of i",
+        "3.2s Elements 17, 8, 42, 5 and 30 are checked in order and do not match",
+        "11.9s The sixth element matches 11; the check count reads 6",
+        "11.9s The one-step index read beside the six checks of the search"
+      ],
+      "motion": [],
+      "onScreen": [
+        "6 checks",
+        "n elements → n checks"
+      ],
+      "composition": "",
+      "purpose": "Show why finding a value in an unsorted array may require checking elements one by one",
+      "assumes": [
+        "addresses come from indexes",
+        "the array is unsorted"
+      ],
+      "establishes": [
+        "a value gives no address to compute",
+        "finding 11 here takes 6 checks; in the worst case, n elements means n checks"
+      ],
+      "link": "So an index is a location you can compute, while a value is something you have to look for.",
+      "keep": [
+        "Checks run in index order 0 to 5, one at a time",
+        "Checked and unchecked elements are told apart",
+        "The count reaches 6 exactly when 11 is found at index 5",
+        "The final comparison shows the one-step read and the six-check search together"
+      ],
+      "thumb": 0.80625,
+      "beats": [
+        [
+          0,
+          "The target 11 beside the formula, with nothing to put in place of i",
+          {
+            "part": "p52kcz3",
+            "attend": "target"
+          }
+        ],
+        [
+          3.2,
+          "Elements 17, 8, 42, 5 and 30 are checked in order and do not match",
+          {
+            "part": "pguk9xk",
+            "attend": "element"
+          }
+        ],
+        [
+          11.9,
+          "The sixth element matches 11; the check count reads 6",
+          {
+            "part": "pfcujrh",
+            "at": "end",
+            "attend": "target"
+          }
+        ],
+        [
+          11.9,
+          "The one-step index read beside the six checks of the search",
+          {
+            "part": "px90hi1",
+            "attend": "array"
+          }
+        ]
+      ],
+      "type": [
+        [
+          8.2,
+          "6 checks",
+          {
+            "part": "pfcujrh"
+          }
+        ],
+        [
+          11.9,
+          "n elements → n checks",
+          {
+            "part": "px90hi1"
+          }
+        ]
+      ]
+    }
+  ],
+  "production": {
+    "heroShots": [
+      {
+        "title": "The address in one line",
+        "text": "stepping past 0, 1, 2 is shown, then struck out → 1000 + 3 × 4 = 1012 → the computation lands directly on index 3"
+      },
+      {
+        "title": "Every element checked",
+        "text": "checks run 17, 8, 42, 5, 30 → 11 found at the last element → count reads 6"
+      }
+    ],
+    "continuity": [
+      "The same six-element array with values 17, 8, 42, 5, 30, 11 appears in every scene, in that order",
+      "Addresses are 1000, 1004, 1008, 1012, 1016 and 1020 wherever they are shown",
+      "Teal always marks a computed address; amber always marks an element being checked; grey only marks the mistaken stepping idea",
+      "Index 3 holds 5 and the search target is 11 in every scene"
+    ],
+    "openQuestions": [
+      "Narration runs about 135 words, slightly over the 122 target; trim the second line of the layout scene if timing is tight",
+      "Should the worst-case line show a general n beside the concrete 6, or leave n in narration only?"
+    ]
+  },
+  "entities": [
+    {
+      "id": "array",
+      "name": "Array",
+      "means": "six equal-sized elements holding 17, 8, 42, 5, 30, 11 at indexes 0 to 5",
+      "states": [
+        "intact"
+      ]
+    },
+    {
+      "id": "element",
+      "name": "Element",
+      "means": "one slot of the array, 4 bytes, holding one value",
+      "states": [
+        "unchecked",
+        "checked",
+        "read"
+      ]
+    },
+    {
+      "id": "address",
+      "name": "Address",
+      "means": "where an element starts in memory: base 1000, then 1004, 1008, 1012, 1016, 1020",
+      "states": [
+        "unknown",
+        "computed"
+      ]
+    },
+    {
+      "id": "index",
+      "name": "Index",
+      "means": "an element's position, counted from 0",
+      "states": [
+        "given"
+      ]
+    },
+    {
+      "id": "copy",
+      "name": "Copy",
+      "means": "the value handed back by a read, while the original stays in the array",
+      "states": [
+        "made"
+      ]
+    },
+    {
+      "id": "target",
+      "name": "Target value",
+      "means": "the value 11 being searched for, with no position known",
+      "states": [
+        "sought",
+        "found"
+      ]
+    }
+  ],
+  "target": "canvas",
+  "brief": {
+    "topic": "Why reading an array element by its index takes one step, while finding a value in an unsorted array can mean checking every element.",
+    "audience": {
+      "profile": "tech-viewers",
+      "name": "Tech viewers",
+      "knows": [
+        "Programming basics in at least one language: variables, loops, functions, lists and arrays as things you use",
+        "Basic arithmetic and simple algebra",
+        "Everyday computing: files, apps, the web"
+      ],
+      "newTo": [
+        "How an array sits in memory: addresses, element size, contiguous layout"
+      ],
+      "notes": "They have used arrays for years without thinking about how indexing works underneath."
+    },
+    "objective": "Explain why a known index lets the computer compute an element's address directly, while finding an unknown value in an unsorted array may require examining the elements one by one.",
+    "misconceptions": [
+      "Reading the element at a known index means stepping through the elements before it.",
+      "Reading a value takes it out of the array."
+    ],
+    "facts": [
+      {
+        "statement": "In the model used here, the elements are equal-sized and stored next to each other in memory, starting at a base address.",
+        "source": "Illustrative model: some languages store references or use other layouts; do not generalise it to every collection.",
+        "status": "checked"
+      },
+      {
+        "statement": "Indexes start at 0, and the element at index i is i element-sizes after the base: address = base + i × size.",
+        "status": "checked"
+      },
+      {
+        "statement": "With base 1000 and 4-byte elements, index 3 is at 1000 + 3 × 4 = 1012.",
+        "status": "checked"
+      },
+      {
+        "statement": "Reading an element copies its value; the array is unchanged.",
+        "status": "checked"
+      },
+      {
+        "statement": "Finding a value in an unsorted array with nothing else to go on may mean checking every element: n checks in the worst case.",
+        "status": "checked"
+      },
+      {
+        "statement": "Computing the address takes the same few steps whatever the index. That is a count of steps, not a promise that every access takes the same time on real hardware.",
+        "status": "checked"
+      }
+    ],
+    "leaveOut": [
+      "Caches and the memory hierarchy",
+      "Dynamic arrays and resizing",
+      "Inserting and deleting elements",
+      "Language-specific memory layouts",
+      "Big-O notation as a topic of its own"
+    ],
+    "hook": {
+      "mode": "auto"
+    },
+    "minutes": 1,
+    "language": "English",
+    "check": {
+      "question": "An array starts at address 2000 and holds 8-byte numbers. Where is the element at index 5, and why does the computer not look at elements 0 to 4 to get it?",
+      "reasoning": "2000 + 5 × 8 = 2040. The address is computed from the index, so no earlier element is visited."
+    }
+  },
+  "review": {
+    "revision": 0,
+    "findings": []
+  },
+  "guidance": {
+    "prompt": 5,
+    "hash": "251c4813e4b8",
+    "cards": [
+      "p01@1",
+      "p02@1",
+      "p03@1",
+      "p05@1",
+      "p06@1",
+      "p07@1",
+      "p08@1",
+      "p09@1"
+    ],
+    "engine": "claude",
+    "model": "opus",
+    "effort": "medium",
+    "at": 1791122014138,
+    "cost": 0.098657
+  },
+  "animatic": {
+    "style": "const P = { bg: '#1B1D21', bg2: '#2B2F35', ink: '#E6E8EB', ind: '#15171A', muted: '#9AA1AA', dim: '#4E545D', shadow: '#0C0D10', deep: '#0F1013', accent: '#FFFFFF', warn: '#B9BFC7' };\nconst LOOK = { shadow: false, r: 10, line: null };\nfunction background(c, s) { c.fillStyle = P.bg; c.fillRect(0, 0, W, H); }",
+    "kind": "mock",
+    "compiled": true,
+    "look": "",
+    "at": 1791122152696,
+    "engine": "claude",
+    "model": "sonnet",
+    "scenes": {
+      "two-questions": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"arr\",\"k\":\"cells\",\"x\":800,\"y\":300,\"w\":90,\"h\":90,\"items\":[\"17\",\"8\",\"42\",\"5\",\"30\",\"11\"],\"offs\":[[-250,0],[-150,0],[-50,0],[50,0],[150,0],[250,0]],\"cols\":6,\"rows\":1,\"index\":true},{\"id\":\"arr3-text\",\"k\":\"label\",\"x\":800,\"y\":150,\"w\":134.4,\"h\":48,\"t\":\"arr[3]\"},{\"id\":\"result\",\"k\":\"box\",\"x\":800,\"y\":500,\"w\":150,\"h\":104,\"t\":\"5\"},{\"id\":\"result-arrow\",\"k\":\"arrow\",\"x\":0,\"y\":0,\"w\":22.4,\"h\":48,\"from\":\"arr.3\",\"to\":\"result\"},{\"id\":\"target-text\",\"k\":\"label\",\"x\":800,\"y\":150,\"w\":291.2,\"h\":48,\"t\":\"Is 11 in arr?\"},{\"id\":\"target-num\",\"k\":\"number\",\"x\":800,\"y\":500,\"w\":71.7,\"h\":76.8,\"v\":11},{\"id\":\"q1\",\"k\":\"label\",\"x\":500,\"y\":150,\"w\":134.4,\"h\":48,\"t\":\"arr[3]\"},{\"id\":\"q2\",\"k\":\"label\",\"x\":1100,\"y\":150,\"w\":291.2,\"h\":48,\"t\":\"Is 11 in arr?\"},{\"id\":\"steps1\",\"k\":\"label\",\"x\":500,\"y\":650,\"w\":134.4,\"h\":48,\"t\":\"1 step\"},{\"id\":\"steps2\",\"k\":\"label\",\"x\":1100,\"y\":650,\"w\":313.6,\"h\":48,\"t\":\"up to 6 checks\"}],\"s\":[[0,\"show\",\"arr\",{\"stagger\":0.1}],[0.3,\"show\",\"arr3-text\"],[1,\"point\",\"arr.3\"],[1.2,\"highlight\",\"arr.3\",{\"tone\":\"#5FA8A0\"}],[1.5,\"show\",\"result\"],[1.5,\"show\",\"result-arrow\"],[7,\"hide\",\"arr3-text\"],[7,\"hide\",\"result\"],[7,\"hide\",\"result-arrow\"],[7,\"unhighlight\",\"arr.3\"],[7,\"show\",\"target-text\"],[7.3,\"show\",\"target-num\"],[13.1,\"hide\",\"target-text\"],[13.1,\"hide\",\"target-num\"],[13.1,\"show\",\"q1\"],[13.1,\"show\",\"q2\"],[13.4,\"show\",\"steps1\"],[13.4,\"show\",\"steps2\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+      "memory-layout": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"arr\",\"k\":\"cells\",\"x\":800,\"y\":250,\"w\":90,\"h\":90,\"items\":[\"17\",\"8\",\"42\",\"5\",\"30\",\"11\"],\"offs\":[[-250,0],[-150,0],[-50,0],[50,0],[150,0],[250,0]],\"cols\":6,\"rows\":1,\"index\":true},{\"id\":\"bytes-label\",\"k\":\"label\",\"x\":900,\"y\":360,\"w\":156.8,\"h\":48,\"t\":\"4 bytes\"},{\"id\":\"base-label\",\"k\":\"label\",\"x\":550,\"y\":360,\"w\":201.6,\"h\":48,\"t\":\"base 1000\"},{\"id\":\"addr0\",\"k\":\"number\",\"x\":450,\"y\":480,\"w\":143.4,\"h\":76.8,\"v\":1000},{\"id\":\"addr1\",\"k\":\"number\",\"x\":610,\"y\":480,\"w\":143.4,\"h\":76.8,\"v\":1004},{\"id\":\"addr2\",\"k\":\"number\",\"x\":770,\"y\":480,\"w\":143.4,\"h\":76.8,\"v\":1008},{\"id\":\"addr3\",\"k\":\"number\",\"x\":930,\"y\":480,\"w\":143.4,\"h\":76.8,\"v\":1012},{\"id\":\"addr4\",\"k\":\"number\",\"x\":1090,\"y\":480,\"w\":143.4,\"h\":76.8,\"v\":1016},{\"id\":\"addr5\",\"k\":\"number\",\"x\":1250,\"y\":480,\"w\":143.4,\"h\":76.8,\"v\":1020}],\"s\":[[0,\"show\",\"arr\",{\"stagger\":0.1}],[7.2,\"show\",\"bytes-label\"],[9.3,\"show\",\"base-label\"],[11.3,\"show\",\"addr1\"],[15.8,\"show\",\"addr0\"],[15.8,\"show\",\"addr2\"],[15.8,\"show\",\"addr3\"],[15.8,\"show\",\"addr4\"],[15.8,\"show\",\"addr5\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+      "compute-address": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"arr\",\"k\":\"cells\",\"x\":800,\"y\":250,\"w\":90,\"h\":90,\"items\":[\"17\",\"8\",\"42\",\"5\",\"30\",\"11\"],\"offs\":[[-250,0],[-150,0],[-50,0],[50,0],[150,0],[250,0]],\"cols\":6,\"rows\":1,\"index\":true},{\"id\":\"struck-label\",\"k\":\"label\",\"x\":800,\"y\":400,\"w\":313.6,\"h\":48,\"t\":\"✗ not stepping\"},{\"id\":\"formula\",\"k\":\"label\",\"x\":800,\"y\":400,\"w\":560,\"h\":48,\"t\":\"address = base + i × size\"},{\"id\":\"calc\",\"k\":\"label\",\"x\":800,\"y\":500,\"w\":425.6,\"h\":48,\"t\":\"1000 + 3 × 4 = 1012\"},{\"id\":\"copy\",\"k\":\"box\",\"x\":1100,\"y\":650,\"w\":150,\"h\":104,\"t\":\"5\"},{\"id\":\"copy-arrow\",\"k\":\"arrow\",\"x\":0,\"y\":0,\"w\":22.4,\"h\":48,\"from\":\"arr.3\",\"to\":\"copy\"}],\"s\":[[0,\"show\",\"arr\",{\"stagger\":0.1}],[0,\"point\",\"arr.0\"],[0,\"highlight\",\"arr.0\",{\"tone\":\"#8E9AA6\"}],[1.3,\"point\",\"arr.1\"],[1.3,\"highlight\",\"arr.1\",{\"tone\":\"#8E9AA6\"}],[2.6,\"point\",\"arr.2\"],[2.6,\"highlight\",\"arr.2\",{\"tone\":\"#8E9AA6\"}],[3.9,\"point\",\"arr.3\"],[5.8,\"unhighlight\",\"arr.0\"],[5.8,\"unhighlight\",\"arr.1\"],[5.8,\"unhighlight\",\"arr.2\"],[5.8,\"show\",\"struck-label\"],[6.7,\"hide\",\"struck-label\"],[6.7,\"show\",\"formula\"],[9.8,\"show\",\"calc\"],[9.8,\"point\",\"arr.3\"],[9.8,\"highlight\",\"arr.3\",{\"tone\":\"#5FA8A0\"}],[13,\"set\",\"calc\",{\"text\":\"1000 + 5 × 4 = 1020\"}],[13,\"unhighlight\",\"arr.3\"],[13,\"point\",\"arr.5\"],[13,\"highlight\",\"arr.5\",{\"tone\":\"#5FA8A0\"}],[16.5,\"unhighlight\",\"arr.5\"],[16.5,\"point\",\"arr.3\"],[16.5,\"highlight\",\"arr.3\",{\"tone\":\"#5FA8A0\"}],[16.5,\"show\",\"copy\"],[16.5,\"show\",\"copy-arrow\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+      "search-every": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"arr\",\"k\":\"cells\",\"x\":800,\"y\":250,\"w\":90,\"h\":90,\"items\":[\"17\",\"8\",\"42\",\"5\",\"30\",\"11\"],\"offs\":[[-250,0],[-150,0],[-50,0],[50,0],[150,0],[250,0]],\"cols\":6,\"rows\":1,\"index\":true},{\"id\":\"target-num\",\"k\":\"number\",\"x\":1250,\"y\":250,\"w\":71.7,\"h\":76.8,\"v\":11},{\"id\":\"count\",\"k\":\"number\",\"x\":800,\"y\":450,\"w\":35.8,\"h\":76.8,\"v\":0},{\"id\":\"sixchecks-label\",\"k\":\"label\",\"x\":800,\"y\":550,\"w\":179.2,\"h\":48,\"t\":\"6 checks\"},{\"id\":\"formula-n-label\",\"k\":\"label\",\"x\":800,\"y\":650,\"w\":470.4,\"h\":48,\"t\":\"n elements → n checks\"},{\"id\":\"onestep-box\",\"k\":\"box\",\"x\":500,\"y\":780,\"w\":463,\"h\":104,\"t\":\"arr[3] = 5 (1 step)\"},{\"id\":\"sixcheck-box\",\"k\":\"box\",\"x\":1100,\"y\":780,\"w\":463,\"h\":104,\"t\":\"11 found (6 checks)\"}],\"s\":[[0,\"show\",\"arr\",{\"stagger\":0.1}],[0,\"show\",\"target-num\"],[0.3,\"show\",\"count\"],[3.2,\"point\",\"arr.0\"],[3.2,\"highlight\",\"arr.0\",{\"tone\":\"#E0A43A\"}],[3.2,\"count\",\"count\",{\"to\":1}],[4,\"unhighlight\",\"arr.0\"],[4.8,\"point\",\"arr.1\"],[4.8,\"highlight\",\"arr.1\",{\"tone\":\"#E0A43A\"}],[4.8,\"count\",\"count\",{\"to\":2}],[5.6,\"unhighlight\",\"arr.1\"],[6.4,\"point\",\"arr.2\"],[6.4,\"highlight\",\"arr.2\",{\"tone\":\"#E0A43A\"}],[6.4,\"count\",\"count\",{\"to\":3}],[7.2,\"unhighlight\",\"arr.2\"],[8,\"point\",\"arr.3\"],[8,\"highlight\",\"arr.3\",{\"tone\":\"#E0A43A\"}],[8,\"count\",\"count\",{\"to\":4}],[8.2,\"show\",\"sixchecks-label\"],[8.8,\"unhighlight\",\"arr.3\"],[9.6,\"point\",\"arr.4\"],[9.6,\"highlight\",\"arr.4\",{\"tone\":\"#E0A43A\"}],[9.6,\"count\",\"count\",{\"to\":5}],[10.4,\"unhighlight\",\"arr.4\"],[11.9,\"point\",\"arr.5\"],[11.9,\"highlight\",\"arr.5\",{\"tone\":\"#E0A43A\"}],[11.9,\"count\",\"count\",{\"to\":6}],[11.9,\"show\",\"formula-n-label\"],[11.9,\"show\",\"onestep-box\"],[11.9,\"show\",\"sixcheck-box\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }"
+    }
+  },
+  "mockPlan": {
+    "engine": "claude",
+    "model": "sonnet",
+    "effort": "low",
+    "at": 1791122152696,
+    "scenes": {
+      "two-questions": {
+        "plan": {
+          "objects": [
+            {
+              "id": "arr",
+              "kind": "cells",
+              "means": "the array's six values",
+              "at": [
+                800,
+                300
+              ],
+              "items": [
+                "17",
+                "8",
+                "42",
+                "5",
+                "30",
+                "11"
+              ],
+              "index": true,
+              "columns": 6
+            },
+            {
+              "id": "arr3-text",
+              "kind": "label",
+              "means": "the lookup expression arr[3]",
+              "at": [
+                800,
+                150
+              ],
+              "text": "arr[3]"
+            },
+            {
+              "id": "result",
+              "kind": "box",
+              "means": "the value returned for index 3",
+              "at": [
+                800,
+                500
+              ],
+              "text": "5"
+            },
+            {
+              "id": "result-arrow",
+              "kind": "arrow",
+              "from": "arr.3",
+              "to": "result"
+            },
+            {
+              "id": "target-text",
+              "kind": "label",
+              "means": "the membership question for 11",
+              "at": [
+                800,
+                150
+              ],
+              "text": "Is 11 in arr?"
+            },
+            {
+              "id": "target-num",
+              "kind": "number",
+              "means": "the value being searched for",
+              "at": [
+                800,
+                500
+              ],
+              "value": 11
+            },
+            {
+              "id": "q1",
+              "kind": "label",
+              "means": "the lookup expression arr[3]",
+              "at": [
+                500,
+                150
+              ],
+              "text": "arr[3]"
+            },
+            {
+              "id": "q2",
+              "kind": "label",
+              "means": "the membership question for 11",
+              "at": [
+                1100,
+                150
+              ],
+              "text": "Is 11 in arr?"
+            },
+            {
+              "id": "steps1",
+              "kind": "label",
+              "means": "one step needed for index lookup",
+              "at": [
+                500,
+                650
+              ],
+              "text": "1 step"
+            },
+            {
+              "id": "steps2",
+              "kind": "label",
+              "means": "up to six checks needed for search",
+              "at": [
+                1100,
+                650
+              ],
+              "text": "up to 6 checks"
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "arr",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              0.3,
+              "show",
+              "arr3-text"
+            ],
+            [
+              1,
+              "point",
+              "arr.3"
+            ],
+            [
+              1.2,
+              "highlight",
+              "arr.3",
+              {
+                "tone": "an address worked out from the index"
+              }
+            ],
+            [
+              1.5,
+              "show",
+              "result"
+            ],
+            [
+              1.5,
+              "show",
+              "result-arrow"
+            ],
+            [
+              7,
+              "hide",
+              "arr3-text"
+            ],
+            [
+              7,
+              "hide",
+              "result"
+            ],
+            [
+              7,
+              "hide",
+              "result-arrow"
+            ],
+            [
+              7,
+              "unhighlight",
+              "arr.3"
+            ],
+            [
+              7,
+              "show",
+              "target-text"
+            ],
+            [
+              7.3,
+              "show",
+              "target-num"
+            ],
+            [
+              13.1,
+              "hide",
+              "target-text"
+            ],
+            [
+              13.1,
+              "hide",
+              "target-num"
+            ],
+            [
+              13.1,
+              "show",
+              "q1"
+            ],
+            [
+              13.1,
+              "show",
+              "q2"
+            ],
+            [
+              13.4,
+              "show",
+              "steps1"
+            ],
+            [
+              13.4,
+              "show",
+              "steps2"
+            ]
+          ]
+        },
+        "hash": "9d66117f",
+        "at": 1791122152696
+      },
+      "memory-layout": {
+        "plan": {
+          "objects": [
+            {
+              "id": "arr",
+              "kind": "cells",
+              "means": "the array's six values",
+              "at": [
+                800,
+                250
+              ],
+              "items": [
+                "17",
+                "8",
+                "42",
+                "5",
+                "30",
+                "11"
+              ],
+              "index": true,
+              "columns": 6
+            },
+            {
+              "id": "bytes-label",
+              "kind": "label",
+              "means": "the fixed size of each element",
+              "at": [
+                900,
+                360
+              ],
+              "text": "4 bytes"
+            },
+            {
+              "id": "base-label",
+              "kind": "label",
+              "means": "the starting address of the array",
+              "at": [
+                550,
+                360
+              ],
+              "text": "base 1000"
+            },
+            {
+              "id": "addr0",
+              "kind": "number",
+              "means": "the address of index 0",
+              "at": [
+                450,
+                480
+              ],
+              "value": 1000
+            },
+            {
+              "id": "addr1",
+              "kind": "number",
+              "means": "the address of index 1",
+              "at": [
+                610,
+                480
+              ],
+              "value": 1004
+            },
+            {
+              "id": "addr2",
+              "kind": "number",
+              "means": "the address of index 2",
+              "at": [
+                770,
+                480
+              ],
+              "value": 1008
+            },
+            {
+              "id": "addr3",
+              "kind": "number",
+              "means": "the address of index 3",
+              "at": [
+                930,
+                480
+              ],
+              "value": 1012
+            },
+            {
+              "id": "addr4",
+              "kind": "number",
+              "means": "the address of index 4",
+              "at": [
+                1090,
+                480
+              ],
+              "value": 1016
+            },
+            {
+              "id": "addr5",
+              "kind": "number",
+              "means": "the address of index 5",
+              "at": [
+                1250,
+                480
+              ],
+              "value": 1020
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "arr",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              7.2,
+              "show",
+              "bytes-label"
+            ],
+            [
+              9.3,
+              "show",
+              "base-label"
+            ],
+            [
+              11.3,
+              "show",
+              "addr1"
+            ],
+            [
+              15.8,
+              "show",
+              "addr0"
+            ],
+            [
+              15.8,
+              "show",
+              "addr2"
+            ],
+            [
+              15.8,
+              "show",
+              "addr3"
+            ],
+            [
+              15.8,
+              "show",
+              "addr4"
+            ],
+            [
+              15.8,
+              "show",
+              "addr5"
+            ]
+          ]
+        },
+        "hash": "c8eeeac0",
+        "at": 1791122152696
+      },
+      "compute-address": {
+        "plan": {
+          "objects": [
+            {
+              "id": "arr",
+              "kind": "cells",
+              "means": "the array's six values",
+              "at": [
+                800,
+                250
+              ],
+              "items": [
+                "17",
+                "8",
+                "42",
+                "5",
+                "30",
+                "11"
+              ],
+              "index": true,
+              "columns": 6
+            },
+            {
+              "id": "struck-label",
+              "kind": "label",
+              "means": "the stepping idea being rejected",
+              "at": [
+                800,
+                400
+              ],
+              "text": "✗ not stepping"
+            },
+            {
+              "id": "formula",
+              "kind": "label",
+              "means": "the address formula",
+              "at": [
+                800,
+                400
+              ],
+              "text": "address = base + i × size"
+            },
+            {
+              "id": "calc",
+              "kind": "label",
+              "means": "the worked computation for index 3",
+              "at": [
+                800,
+                500
+              ],
+              "text": "1000 + 3 × 4 = 1012"
+            },
+            {
+              "id": "copy",
+              "kind": "box",
+              "means": "the copied value leaving index 3",
+              "at": [
+                1100,
+                650
+              ],
+              "text": "5"
+            },
+            {
+              "id": "copy-arrow",
+              "kind": "arrow",
+              "from": "arr.3",
+              "to": "copy"
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "arr",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              0,
+              "point",
+              "arr.0"
+            ],
+            [
+              0,
+              "highlight",
+              "arr.0",
+              {
+                "tone": "the mistaken idea of stepping through"
+              }
+            ],
+            [
+              1.3,
+              "point",
+              "arr.1"
+            ],
+            [
+              1.3,
+              "highlight",
+              "arr.1",
+              {
+                "tone": "the mistaken idea of stepping through"
+              }
+            ],
+            [
+              2.6,
+              "point",
+              "arr.2"
+            ],
+            [
+              2.6,
+              "highlight",
+              "arr.2",
+              {
+                "tone": "the mistaken idea of stepping through"
+              }
+            ],
+            [
+              3.9,
+              "point",
+              "arr.3"
+            ],
+            [
+              5.8,
+              "unhighlight",
+              "arr.0"
+            ],
+            [
+              5.8,
+              "unhighlight",
+              "arr.1"
+            ],
+            [
+              5.8,
+              "unhighlight",
+              "arr.2"
+            ],
+            [
+              5.8,
+              "show",
+              "struck-label"
+            ],
+            [
+              6.7,
+              "hide",
+              "struck-label"
+            ],
+            [
+              6.7,
+              "show",
+              "formula"
+            ],
+            [
+              9.8,
+              "show",
+              "calc"
+            ],
+            [
+              9.8,
+              "point",
+              "arr.3"
+            ],
+            [
+              9.8,
+              "highlight",
+              "arr.3",
+              {
+                "tone": "an address worked out from the index"
+              }
+            ],
+            [
+              13,
+              "set",
+              "calc",
+              {
+                "text": "1000 + 5 × 4 = 1020"
+              }
+            ],
+            [
+              13,
+              "unhighlight",
+              "arr.3"
+            ],
+            [
+              13,
+              "point",
+              "arr.5"
+            ],
+            [
+              13,
+              "highlight",
+              "arr.5",
+              {
+                "tone": "an address worked out from the index"
+              }
+            ],
+            [
+              16.5,
+              "unhighlight",
+              "arr.5"
+            ],
+            [
+              16.5,
+              "point",
+              "arr.3"
+            ],
+            [
+              16.5,
+              "highlight",
+              "arr.3",
+              {
+                "tone": "an address worked out from the index"
+              }
+            ],
+            [
+              16.5,
+              "show",
+              "copy"
+            ],
+            [
+              16.5,
+              "show",
+              "copy-arrow"
+            ]
+          ]
+        },
+        "hash": "f53a7762",
+        "at": 1791122152696
+      },
+      "search-every": {
+        "plan": {
+          "objects": [
+            {
+              "id": "arr",
+              "kind": "cells",
+              "means": "the array's six values",
+              "at": [
+                800,
+                250
+              ],
+              "items": [
+                "17",
+                "8",
+                "42",
+                "5",
+                "30",
+                "11"
+              ],
+              "index": true,
+              "columns": 6
+            },
+            {
+              "id": "target-num",
+              "kind": "number",
+              "means": "the value being searched for",
+              "at": [
+                1250,
+                250
+              ],
+              "value": 11
+            },
+            {
+              "id": "count",
+              "kind": "number",
+              "means": "the number of checks performed",
+              "at": [
+                800,
+                450
+              ],
+              "value": 0
+            },
+            {
+              "id": "sixchecks-label",
+              "kind": "label",
+              "means": "the total number of checks needed",
+              "at": [
+                800,
+                550
+              ],
+              "text": "6 checks"
+            },
+            {
+              "id": "formula-n-label",
+              "kind": "label",
+              "means": "the general worst-case relation between size and checks",
+              "at": [
+                800,
+                650
+              ],
+              "text": "n elements → n checks"
+            },
+            {
+              "id": "onestep-box",
+              "kind": "box",
+              "means": "the single step needed for an index lookup",
+              "at": [
+                500,
+                780
+              ],
+              "text": "arr[3] = 5 (1 step)"
+            },
+            {
+              "id": "sixcheck-box",
+              "kind": "box",
+              "means": "the six checks needed to find 11 by search",
+              "at": [
+                1100,
+                780
+              ],
+              "text": "11 found (6 checks)"
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "arr",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              0,
+              "show",
+              "target-num"
+            ],
+            [
+              0.3,
+              "show",
+              "count"
+            ],
+            [
+              3.2,
+              "point",
+              "arr.0"
+            ],
+            [
+              3.2,
+              "highlight",
+              "arr.0",
+              {
+                "tone": "an element being checked in a search"
+              }
+            ],
+            [
+              3.2,
+              "count",
+              "count",
+              {
+                "to": 1
+              }
+            ],
+            [
+              4,
+              "unhighlight",
+              "arr.0"
+            ],
+            [
+              4.8,
+              "point",
+              "arr.1"
+            ],
+            [
+              4.8,
+              "highlight",
+              "arr.1",
+              {
+                "tone": "an element being checked in a search"
+              }
+            ],
+            [
+              4.8,
+              "count",
+              "count",
+              {
+                "to": 2
+              }
+            ],
+            [
+              5.6,
+              "unhighlight",
+              "arr.1"
+            ],
+            [
+              6.4,
+              "point",
+              "arr.2"
+            ],
+            [
+              6.4,
+              "highlight",
+              "arr.2",
+              {
+                "tone": "an element being checked in a search"
+              }
+            ],
+            [
+              6.4,
+              "count",
+              "count",
+              {
+                "to": 3
+              }
+            ],
+            [
+              7.2,
+              "unhighlight",
+              "arr.2"
+            ],
+            [
+              8,
+              "point",
+              "arr.3"
+            ],
+            [
+              8,
+              "highlight",
+              "arr.3",
+              {
+                "tone": "an element being checked in a search"
+              }
+            ],
+            [
+              8,
+              "count",
+              "count",
+              {
+                "to": 4
+              }
+            ],
+            [
+              8.2,
+              "show",
+              "sixchecks-label"
+            ],
+            [
+              8.8,
+              "unhighlight",
+              "arr.3"
+            ],
+            [
+              9.6,
+              "point",
+              "arr.4"
+            ],
+            [
+              9.6,
+              "highlight",
+              "arr.4",
+              {
+                "tone": "an element being checked in a search"
+              }
+            ],
+            [
+              9.6,
+              "count",
+              "count",
+              {
+                "to": 5
+              }
+            ],
+            [
+              10.4,
+              "unhighlight",
+              "arr.4"
+            ],
+            [
+              11.9,
+              "point",
+              "arr.5"
+            ],
+            [
+              11.9,
+              "highlight",
+              "arr.5",
+              {
+                "tone": "an element being checked in a search"
+              }
+            ],
+            [
+              11.9,
+              "count",
+              "count",
+              {
+                "to": 6
+              }
+            ],
+            [
+              11.9,
+              "show",
+              "formula-n-label"
+            ],
+            [
+              11.9,
+              "show",
+              "onestep-box"
+            ],
+            [
+              11.9,
+              "show",
+              "sixcheck-box"
+            ]
+          ]
+        },
+        "hash": "23648453",
+        "at": 1791122152696
+      }
+    }
+  }
+}

@@ -638,3 +638,32 @@ body.sb-body #root { height: auto; min-height: 100%; }
 @media (max-width: 640px) { .sb .look-preview { flex-direction: column; } .sb .look-preview canvas.look-loop { width: 100%; max-width: none; } }
 .sb .look-production .shot { margin-top: 0; }
 .sb .look2d-depicts { margin: -4px 0 0; }
+
+/* The explanation outline (Plan tab): entities, then each scene's purpose and its link into the next. */
+.sb .entities { margin-bottom: 12px; }
+.sb .outline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.sb .outline > li { padding: 8px 0 0; border-top: 1px solid var(--line); }
+.sb .outline > li p { margin: 4px 0; font-size: 14px; }
+.sb .outline-head { font-size: 14px; }
+.sb .outline-link { color: var(--cyan); font-size: 13.5px; padding: 4px 0 8px 14px; }
+.sb .outline-link.missing { color: var(--amber); }
+.sb .outline-cues { margin: 4px 0 8px; padding-left: 18px; display: grid; gap: 3px; font-size: 13px; }
+.sb .outline-cues .mono { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin-right: 4px; }
+
+/* Edit scene: narration one part to a row, and beats and type by the part they land with. */
+.sb .parts, .sb .cue-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sb .parts li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 6px; align-items: start; }
+.sb .parts .part-n { font-size: 11px; color: var(--faint); padding-top: 7px; text-align: right; }
+.sb .parts textarea { width: 100%; resize: vertical; }
+.sb .parts li.pause .part-pause { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sb .parts li.pause .part-pause input:first-child { flex: 1 1 200px; font-style: italic; }
+.sb .parts li.pause input[type=number] { width: 64px; }
+.sb .part-tools { display: flex; gap: 2px; }
+.sb .part-tools button, .sb .cue-rows button { padding: 2px 7px; }
+.sb .cue-rows li { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sb .cue-rows select { max-width: 220px; }
+.sb .cue-rows input[type=number] { width: 72px; }
+.sb .cue-rows .cue-text { flex: 1 1 220px; min-width: 0; }
+.sb .cue-rows .cue-t { font-size: 11px; color: var(--faint); }
+.sb .parts li.pause .part-pause select { width: auto; flex: 0 0 auto; }
+.sb .cue-rows select, .sb .cue-rows input { width: auto; }

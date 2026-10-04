@@ -87,7 +87,7 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
         const raw = extractJson(reply.content);
         const taken = new Set((await listStoryboards()).map(b => b.name));
         const id = freeBoardId(String((raw as { title?: unknown }).title ?? input.prompt), taken);
-        const result = normalizeBoard(raw, id, input.look);
+        const result = normalizeBoard(raw, id, input.look, input.target);
         if (result.doc) {
           const doc: StoryboardDoc = {
             ...result.doc,

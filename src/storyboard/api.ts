@@ -3,7 +3,8 @@
 import type { AgentEvent, AgentProgress } from '../agents/agent-events.ts';
 import type { SceneEdit } from './edit.ts';
 import type { RewriteOrigin } from './types.ts';
-import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, RestyleLayer, RevisionLog, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
+import type { Preparation } from './prepare.ts';
+import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, ProductionTarget, RestyleLayer, RevisionLog, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
 
 export type ShotEngine = 'ollama' | 'claude' | 'codex';
 
@@ -346,6 +347,8 @@ export interface BoardJobRequest {
   minutes: number;
   /** The art direction: kept as the storyboard's look for Look & style; the plan is not written to it. */
   look?: string;
+  /** What it will be produced in, when decided: kept on the board, not sent to the planner. */
+  target?: ProductionTarget;
   /** What to explain and to whom. */
   brief?: ExplanationBrief;
   engine: ShotEngine;
@@ -421,6 +424,11 @@ export const planApi = {
   revisions: (name: string) => fetch(board(name, 'revisions')).then(r => json<RevisionLog>(r)),
   findings: (name: string, change: FindingRequest) => fetch(board(name, 'findings'), send('POST', change)).then(r => json<StoryboardDoc>(r)),
   accept: (name: string, revision: number) => fetch(board(name, 'accept'), send('POST', { revision })).then(r => json<StoryboardDoc>(r)),
+  /** A plan from before planning v5 prepared for review: entities, links, anchors, pause reasons. Proposed, not saved. */
+  preparation: (name: string) => fetch(board(name, 'prepare')).then(r => json<{ proposal: Preparation | null }>(r)),
+  prepare: (name: string) => fetch(board(name, 'prepare'), send('POST', {})).then(r => json<Preparation>(r)),
+  keepPreparation: (name: string, revision: number) => fetch(board(name, 'prepare/accept'), send('POST', { revision })).then(r => json<StoryboardDoc>(r)),
+  discardPreparation: (name: string) => fetch(board(name, 'prepare/discard'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
 };
 
 /** The video in a look, in 2D: tries, more scenes, connecting them, and the look it is produced in. */

@@ -133,7 +133,7 @@ function brief(b: ShotBrief, kind: BriefKind): string {
     `### Motion\n${list(s.motion)}`,
     ...(kind.cues ?? []),
     `### On-screen text\n${list(s.onScreen.map(t => `“${t}”`))}`,
-    `### Composition\n${s.composition}\nFocus point: ${Math.round(s.focus[0] * 100)}% across, ${Math.round(s.focus[1] * 100)}% down the frame.`,
+    `### Composition\n${s.composition || 'Free.'}${s.focus ? `\nFocus point: ${Math.round(s.focus[0] * 100)}% across, ${Math.round(s.focus[1] * 100)}% down the frame.` : ''}`,
     lookSection(doc, { kit: kind.kit }),
     doc.production?.continuity?.length ? `### Continuity across shots\n${list(doc.production.continuity)}` : '',
     `### Neighbouring shots\n${[neighbour(index - 1, 'Previous'), neighbour(index + 1, 'Next')].filter(Boolean).join('\n') || 'None.'}`,
@@ -424,7 +424,7 @@ export function sequenceShotDetail(doc: StoryboardDoc, i: number, o: { pictures?
     `#### Motion\n${list(s.motion)}`,
     ...timedCues(s, frame, '####'),
     `#### On-screen text\n${list(s.onScreen.map(t => `“${t}”`))}`,
-    `#### Composition\n${s.composition}\nFocus point: ${Math.round(s.focus[0] * 100)}% across, ${Math.round(s.focus[1] * 100)}% down the frame.`,
+    `#### Composition\n${s.composition || 'Free.'}${s.focus ? `\nFocus point: ${Math.round(s.focus[0] * 100)}% across, ${Math.round(s.focus[1] * 100)}% down the frame.` : ''}`,
     [
       pictures?.blocking.length || pictures?.refs.length
         ? `Pictures: blender_references with shot ${i + 1} shows ${[pictures.blocking.length && `its animatic at ${pictures.blocking.map(f => `${(f * dur).toFixed(1)} s`).join(', ')}`, pictures.refs.length && `${pictures.refs.length} style reference${pictures.refs.length === 1 ? '' : 's'} for it alone`].filter(Boolean).join(' and ')}.`
@@ -774,7 +774,7 @@ export function lookTestBrief(b: LookTestBrief): string {
       said ? `- The narration at this moment: ${said.pause ? `[${said.text}]` : `“${said.text}”`}` : '',
       `- What the shot shows: ${s.visuals.join(' ')}`,
       typed ? `- On screen now, verbatim: “${typed}”` : s.onScreen.length ? `- On-screen text in this shot, verbatim: ${s.onScreen.map(t => `“${t}”`).join(', ')}` : '',
-      `- Composition: ${s.composition} Focus point: ${Math.round(s.focus[0] * 100)}% across, ${Math.round(s.focus[1] * 100)}% down.`,
+      `- Composition: ${s.composition || 'free'}.${s.focus ? ` Focus point: ${Math.round(s.focus[0] * 100)}% across, ${Math.round(s.focus[1] * 100)}% down.` : ''}`,
     ].filter(Boolean).join('\n');
   });
   return [

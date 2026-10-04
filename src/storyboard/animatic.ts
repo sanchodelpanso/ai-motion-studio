@@ -3,7 +3,7 @@
 // transitions) is fixed here; the model writes the video's style on top of it (palette P, background(c, s) and
 // helpers for what recurs), then each scene as draw(c, s, d). The page compiles them with the kit
 // (sketches/index.ts) and the dev server checks them in a sandbox before they are saved (tools/animatic-check.ts).
-import { beatsOf, durationOf, pad2, timecode, type LookFamily, type LookSpec, type Staging, type StoryboardDoc, type StoryScene } from './types.ts';
+import { beatsOf, durationOf, narrationLine, pad2, timecode, type Cue, type LookFamily, type LookSpec, type Staging, type StoryboardDoc, type StoryScene } from './types.ts';
 
 export type Transition = 'cut' | 'fade' | 'punch' | 'whip' | 'iris' | 'wipe';
 
@@ -500,7 +500,7 @@ export interface ScenePromptInput {
   stage?: Staging;
 }
 
-const cueLines = (cues: [number, string][]) => cues.map(([t, what]) => `- ${t.toFixed(1)} s ${what}`).join('\n');
+const cueLines = (cues: Cue[]) => cues.map(([t, what]) => `- ${t.toFixed(1)} s ${what}`).join('\n');
 
 /** The look as a scene needs it beside the style's code: the words, and the traits every frame shows. */
 function sceneLook(doc: StoryboardDoc): string {
@@ -513,7 +513,7 @@ function sceneLook(doc: StoryboardDoc): string {
 /** One scene's request: its storyboard entry, its neighbours, and the style it is drawn in. */
 export function scenePrompt({ doc, index, style, direction, current, keepBlocking, frames, refs = 0, muted, styled, plan, stage = 'keep' }: ScenePromptInput): string {
   const s = doc.scenes[index], d = durationOf(s), prev = doc.scenes[index - 1], next = doc.scenes[index + 1];
-  const beats = beatsOf(s), spoken = s.narration.map(n => typeof n === 'string' ? n : `[${n.pause}]`).join(' ');
+  const beats = beatsOf(s), spoken = narrationLine(s.narration);
   return [
     `# Scene ${pad2(index + 1)} of ${doc.scenes.length}: ${s.title}`,
     `d = ${d} s. It opens on a ${transitionOf(s)} transition, drawn for you.${s.hero ? ' A hero shot: make it the most striking scene of the video.' : ''}`,
@@ -525,7 +525,7 @@ ${s.type?.length ? `Type on screen:\n${cueLines(s.type)}` : s.onScreen.length ? 
 ${s.sfx?.length ? `Sound cues (only those planned; do not invent a visual event for a sound):\n${cueLines(s.sfx)}` : ''}
 Composition: ${s.composition || 'free'}
 ${s.keep?.length ? `Must keep true, in any look:\n${s.keep.map(k => `- ${k}`).join('\n')}` : ''}
-The eye lands at ${Math.round(s.focus[0] * 1600)}, ${Math.round(s.focus[1] * 900)}.
+${s.focus ? `The eye lands at ${Math.round(s.focus[0] * 1600)}, ${Math.round(s.focus[1] * 900)}.` : ''}
 Narration over it (not to put on screen): ${spoken}`.replace(/\n{2,}/g, '\n'),
     doc.legend.length ? `## Colour language${styled && ownColours(doc) ? ' (each meaning has its key in P: draw it with that key, never a colour of its own)' : ''}\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}` : '',
     `## Around it\n${prev ? `Before it: ${pad2(index)} ${prev.title}, ending on: ${prev.visuals.at(-1) ?? prev.composition}` : 'It opens the video.'}\n${next ? `After it: ${pad2(index + 2)} ${next.title} (${next.camera.transition}), opening on: ${next.visuals[0] ?? next.composition}` : 'It ends the video: hold its last beat to the end.'}`,
@@ -586,7 +586,7 @@ export function connectPrompt({ doc, index, style, code, before }: ConnectPrompt
 - What the scene before shows and this one does not leaves at the cut or within the opening; what is new enters as this scene's beats say.
 - Keep the transition into this scene (${transitionOf(s)}, drawn for you) and every beat at its time. Change only the opening, without delaying a cue or animating over a hold. The accepted plan below wins if either drawing contradicts it; do not carry a mistake forward for continuity.`,
     `## Accepted scene constraints
-Narration: ${s.narration.map(n => typeof n === 'string' ? n : `[${n.pause}]`).join(' ')}
+Narration: ${narrationLine(s.narration)}
 Beats: ${JSON.stringify(beatsOf(s))}
 Exact text cues: ${JSON.stringify(s.type ?? [])}
 Must keep: ${JSON.stringify(s.keep ?? [])}

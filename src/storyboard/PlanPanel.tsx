@@ -4,18 +4,22 @@
 import { useEffect, useState } from 'react';
 import { planApi, type FindingRequest } from './api.ts';
 import { acceptBlockers } from './edit.ts';
+import Explanation from './Explanation.tsx';
 import { usd } from './run-state.tsx';
-import { FINDING_KINDS, pad2, type Cue, type FindingKind, type NarrationItem, type RevisionLog, type SceneChange, type StoryboardDoc } from './types.ts';
+import { FINDING_KINDS, isPause, pad2, type Cue, type Entity, type FindingKind, type NarrationItem, type RevisionLog, type SceneChange, type StoryboardDoc } from './types.ts';
 
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const KIND_LABEL: Record<FindingKind, string> = { factual: 'Factual', misconception: 'Misconception', note: 'Note' };
-const AUTHOR_LABEL: Record<string, string> = { plan: 'Planned', creator: 'Edited', rewrite: 'Rewritten', import: 'Imported' };
+const AUTHOR_LABEL: Record<string, string> = { plan: 'Planned', creator: 'Edited', rewrite: 'Rewritten', import: 'Imported', review: 'Reviewed', timing: 'Timed' };
 
 /** A changed field as text: narration as it is read, cues one to a line, anything else as it is. */
 function shown(field: string, value: unknown): string {
   if (value === null || value === undefined) return '—';
-  if (field === 'narration' && Array.isArray(value)) return (value as NarrationItem[]).map(n => typeof n === 'string' ? n : `[${n.pause}]`).join('\n\n');
-  if (['beats', 'type', 'sfx'].includes(field) && Array.isArray(value)) return (value as Cue[]).map(([t, what]) => `${t} ${what}`).join('\n') || '—';
+  // Revisions from before narration parts had ids keep plain strings and pauses with a weight.
+  if (field === 'narration' && Array.isArray(value)) return (value as (NarrationItem | string)[]).map(n => typeof n === 'string' ? n : isPause(n) ? `[${n.pause}${n.reason ? ` · ${n.reason}` : ''}${n.seconds ? ` · ${n.seconds} s` : ''}]` : n.say).join('\n\n');
+  if (['beats', 'type', 'sfx'].includes(field) && Array.isArray(value)) return (value as Cue[]).map(([t, what, a]) => `${t} ${what}${a ? ` → ${a.part}${a.at === 'end' ? ' (end)' : ''}${a.attend ? ` · ${a.attend}` : ''}${a.inferred ? ' · inferred' : ''}` : ''}`).join('\n') || '—';
+  if (field === 'entities' && Array.isArray(value)) return (value as Entity[]).map(e => `${e.name} (${e.id}): ${e.means}${e.states?.length ? ` · ${e.states.join(' → ')}` : ''}`).join('\n') || '—';
+  if (['assumes', 'establishes'].includes(field) && Array.isArray(value)) return (value as string[]).join('\n') || '—';
   if (field === 'motion' && Array.isArray(value)) return (value as string[]).join('\n') || '—';
   return typeof value === 'string' ? value || '—' : JSON.stringify(value, null, 1);
 }
@@ -115,6 +119,8 @@ export default function PlanPanel({ doc, index, onRefresh, onSeek }: Props) {
           </div>
         </div>
       )}
+
+      <Explanation doc={doc} onRefresh={onRefresh} onSeek={onSeek} />
 
       {b && (
         <div className="shot">

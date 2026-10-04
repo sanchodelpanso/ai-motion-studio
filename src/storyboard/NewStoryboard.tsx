@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { boardApi, newBoardApi, type BoardDone, type BoardJob, type StoryboardSummary } from './api.ts';
 import { ENGINE_LABEL, EnginePicker, store, useEngine } from './engine.tsx';
 import { BOARD_MINUTES } from './generate.ts';
-import { pad2, type AudienceProfile, type ExplanationBrief, type HookMode } from './types.ts';
+import { pad2, type AudienceProfile, type ExplanationBrief, type HookMode, type ProductionTarget } from './types.ts';
 
 const DRAFT = 'cs-motion.storyboard.brief';
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -62,13 +62,13 @@ export function jobLine(job: BoardJob) {
 
 /** The form as typed: lists one item to a line, a fact's source after " | ". */
 interface Draft {
-  topic: string; minutes: number; look: string;
+  topic: string; minutes: number; look: string; target: '' | ProductionTarget;
   profile: string; audience: string; knows: string; newTo: string; notes: string;
   buildsOn: string[]; objective: string; misconceptions: string; facts: string; checked: boolean; leaveOut: string;
   hook: HookMode; hookText: string; language: string; question: string; reasoning: string;
 }
 const EMPTY: Draft = {
-  topic: '', minutes: 3, look: '', profile: '', audience: '', knows: '', newTo: '', notes: '',
+  topic: '', minutes: 3, look: '', target: '', profile: '', audience: '', knows: '', newTo: '', notes: '',
   buildsOn: [], objective: '', misconceptions: '', facts: '', checked: true, leaveOut: '', hook: 'auto', hookText: '', language: 'English', question: '', reasoning: '',
 };
 const lines = (text: string) => text.split('\n').map(l => l.trim()).filter(Boolean);
@@ -161,7 +161,7 @@ export default function NewStoryboard({ open, onClose, state }: { open: boolean;
     setError('');
     try {
       await state.start({
-        prompt: draft.topic, minutes: draft.minutes, brief: briefOf(draft), ...(draft.look.trim() && { look: draft.look }),
+        prompt: draft.topic, minutes: draft.minutes, brief: briefOf(draft), ...(draft.look.trim() && { look: draft.look }), ...(draft.target && { target: draft.target }),
         engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }),
       });
     } catch (e) { setError((e as Error).message); }
@@ -260,6 +260,14 @@ export default function NewStoryboard({ open, onClose, state }: { open: boolean;
           </fieldset>
         </details>
 
+        <div className="vfield">
+          <span className="field-label">Produce in<span>Optional · decides what the visual direction can do; the plan itself is the same either way</span></span>
+          <div className="seg-btns" role="radiogroup" aria-label="Produce in">
+            {([['', 'Decide later'], ['canvas', 'Canvas 2D'], ['blender', 'Blender 3D']] as const).map(([v, label]) => (
+              <button key={v} type="button" role="radio" aria-checked={draft.target === v} disabled={!!job} onClick={() => set({ target: v })}>{label}</button>
+            ))}
+          </div>
+        </div>
         <label className="vfield">
           <span className="field-label">Look<span>Optional · the art direction, kept for Look &amp; style: the plan and its mock stay plain</span></span>
           <textarea rows={2} value={draft.look} disabled={!!job} onChange={e => set({ look: e.target.value })}

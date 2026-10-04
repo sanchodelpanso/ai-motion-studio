@@ -1,9 +1,10 @@
 // Changing a planned storyboard's scenes, by hand or from a rewrite: one set of rules for the page's preview, the
 // saved edit and the revision log, so what the creator sees before saving is what is saved. Timed beats and type
 // cues are the source of truth; the lists that repeat them (visuals, onScreen) and the scenes' times on the
-// whole video are worked out from them here, never edited on their own.
-import { WORDS_PER_SECOND } from './generate.ts';
-import { durationOf, type Cue, type NarrationItem, type SceneChange, type StoryboardDoc, type StoryScene } from './types.ts';
+// whole video are worked out from them here, never edited on their own. A cue anchored to a narration part lands
+// with it: when the narration or the length changes, it moves with its part, and the part it lands with cannot be
+// deleted from under it.
+import { PART_ID, PAUSE_REASONS, anchoredTimes, durationOf, isPause, partSeconds, type Cue, type CueAnchor, type NarrationItem, type SceneChange, type StoryboardDoc, type StoryScene } from './types.ts';
 
 /** What an edit may change in a scene. Left out, a field stays as it is. */
 export interface SceneEdit {
@@ -16,11 +17,16 @@ export interface SceneEdit {
   composition?: string;
   /** What any picture of the scene must keep true; empty lines go. */
   keep?: string[];
+  /** What the scene does for the argument, what it assumes and establishes, and how it leads into the next. */
+  purpose?: string;
+  assumes?: string[];
+  establishes?: string[];
+  link?: string;
   /** The scene's length in seconds; the scenes after it move with it. */
   duration?: number;
 }
 
-export const EDIT_FIELDS = ['title', 'narration', 'beats', 'type', 'sfx', 'motion', 'composition', 'keep', 'duration'] as const;
+export const EDIT_FIELDS = ['title', 'narration', 'beats', 'type', 'sfx', 'motion', 'composition', 'keep', 'purpose', 'assumes', 'establishes', 'link', 'duration'] as const;
 
 const MIN_SECONDS = 2, MAX_SECONDS = 120, MAX_CUES = 40, MAX_CUE_CHARS = 300;
 const round = (n: number) => Math.round(n * 10) / 10;
@@ -40,20 +46,44 @@ export function retime(scenes: StoryScene[]): { scenes: StoryScene[]; duration: 
 }
 
 /** How long a scene's narration takes to say, by the same estimate the plan was timed with. */
-export const spokenSeconds = (narration: NarrationItem[]) =>
-  narration.reduce((n, item) => n + (typeof item === 'string' ? item.split(/\s+/).filter(Boolean).length : item.weight), 0) / WORDS_PER_SECOND;
+export const spokenSeconds = (narration: NarrationItem[]) => narration.reduce((n, item) => n + partSeconds(item), 0);
+
+const anchorOf = (a: unknown): CueAnchor | undefined => {
+  const x = a as Partial<CueAnchor> | undefined;
+  if (!x || typeof x !== 'object' || typeof x.part !== 'string') return undefined;
+  return { part: x.part, ...(x.at === 'end' && { at: 'end' as const }), ...(typeof x.attend === 'string' && x.attend && { attend: x.attend }), ...(x.inferred === true && { inferred: true as const }) };
+};
 
 function cleanCues(cues: Cue[], what: string, errors: string[]): Cue[] {
-  if (!Array.isArray(cues) || cues.length > MAX_CUES) { errors.push(`${what}: at most ${MAX_CUES}, each [seconds, text].`); return []; }
+  if (!Array.isArray(cues) || cues.length > MAX_CUES) { errors.push(`${what}: at most ${MAX_CUES}, each [seconds, text, anchor?].`); return []; }
   const out: Cue[] = [];
   for (const c of cues) {
     if (!Array.isArray(c) || typeof c[0] !== 'number' || !Number.isFinite(c[0]) || c[0] < 0 || typeof c[1] !== 'string') { errors.push(`${what}: each is a time in seconds and its text.`); continue; }
     const text = c[1].trim();
     if (!text) continue;
     if (text.length > MAX_CUE_CHARS) { errors.push(`${what} at ${c[0]} s is longer than ${MAX_CUE_CHARS} characters.`); continue; }
-    out.push([round(c[0]), text]);
+    const anchor = anchorOf(c[2]);
+    out.push(anchor ? [round(c[0]), text, anchor] : [round(c[0]), text]);
   }
   return out.sort((a, b) => a[0] - b[0]);
+}
+
+/** Narration from an edit: parts with ids, each id once, sentences with words and pauses with a sane length. */
+function cleanNarration(narration: unknown, errors: string[]): NarrationItem[] {
+  if (!Array.isArray(narration)) { errors.push('Narration is a list of parts.'); return []; }
+  const out: NarrationItem[] = [], ids = new Set<string>();
+  for (const n of narration as Partial<NarrationItem & { pause: string; say: string; reason: string; seconds: number; weight: number }>[]) {
+    if (!n || typeof n !== 'object' || typeof n.id !== 'string' || !PART_ID.test(n.id) || ids.has(n.id)) { errors.push('Every narration part needs an id of its own.'); return []; }
+    ids.add(n.id);
+    if (typeof n.pause === 'string') {
+      const seconds = n.seconds === undefined ? undefined : Number(n.seconds);
+      if (seconds !== undefined && !(seconds >= 0.3 && seconds <= 20)) { errors.push('A pause holds 0.3 to 20 seconds.'); return []; }
+      const reason = PAUSE_REASONS.find(r => r === n.reason);
+      out.push({ id: n.id, pause: n.pause.trim() || 'Hold', ...(reason && { reason }), ...(seconds !== undefined ? { seconds: round(seconds) } : typeof n.weight === 'number' && n.weight > 0 && { weight: n.weight }) });
+    } else if (typeof n.say === 'string' && n.say.trim()) out.push({ id: n.id, say: n.say.trim() });
+    else { errors.push('A sentence needs its words: remove an empty one.'); return []; }
+  }
+  return out;
 }
 
 export interface EditResult { doc?: StoryboardDoc; errors: string[]; warnings: string[] }
@@ -69,21 +99,38 @@ export function applySceneEdit(doc: StoryboardDoc, id: string, edit: SceneEdit):
   const was = doc.scenes[index];
   const title = edit.title === undefined ? was.title : edit.title.trim();
   if (!title || title.length > 200) errors.push('A scene needs a title of at most 200 characters.');
-  const narration = edit.narration ?? was.narration;
-  if (!Array.isArray(narration) || !narration.every(n => typeof n === 'string' ? n.trim().length > 0 : !!n && typeof n.pause === 'string' && typeof n.weight === 'number' && n.weight > 0)) errors.push('Narration is sentences and pauses.');
-  else if (!narration.some(n => typeof n === 'string')) errors.push('A scene needs at least one spoken sentence: put a hold inside a narrated scene.');
+  const narration = edit.narration ? cleanNarration(edit.narration, errors) : was.narration;
+  if (!errors.length && !narration.some(n => !isPause(n))) errors.push('A scene needs at least one spoken sentence: put a hold inside a narrated scene.');
   const duration = edit.duration === undefined ? durationOf(was) : edit.duration;
   if (typeof duration !== 'number' || !Number.isFinite(duration) || duration < MIN_SECONDS || duration > MAX_SECONDS) errors.push(`A scene runs ${MIN_SECONDS} to ${MAX_SECONDS} seconds.`);
-  const beats = edit.beats ? cleanCues(edit.beats, 'Beats', errors) : was.beats ?? [];
-  const type = edit.type ? cleanCues(edit.type, 'Type cues', errors) : was.type ?? [];
-  const sfx = edit.sfx ? cleanCues(edit.sfx, 'Sound cues', errors) : was.sfx ?? [];
+  let beats = edit.beats ? cleanCues(edit.beats, 'Beats', errors) : was.beats ?? [];
+  let type = edit.type ? cleanCues(edit.type, 'Type cues', errors) : was.type ?? [];
+  let sfx = edit.sfx ? cleanCues(edit.sfx, 'Sound cues', errors) : was.sfx ?? [];
   const motion = edit.motion ? edit.motion.map(m => m.trim()).filter(Boolean) : was.motion;
   const composition = edit.composition === undefined ? was.composition : edit.composition.trim();
   const keep = edit.keep ? edit.keep.map(k => k.trim()).filter(Boolean) : was.keep ?? [];
   if (keep.length > 8 || keep.some(k => k.length > 300)) errors.push('Keep at most 8 lines of at most 300 characters.');
+  const purpose = edit.purpose === undefined ? was.purpose ?? '' : edit.purpose.trim();
+  const link = edit.link === undefined ? was.link ?? '' : edit.link.trim();
+  const assumes = edit.assumes ? edit.assumes.map(k => k.trim()).filter(Boolean) : was.assumes ?? [];
+  const establishes = edit.establishes ? edit.establishes.map(k => k.trim()).filter(Boolean) : was.establishes ?? [];
+  if ([purpose, link, ...assumes, ...establishes].some(x => x.length > 600) || assumes.length > 12 || establishes.length > 12) errors.push('Purpose and link are a line each; assumes and establishes at most 12 lines.');
   if (errors.length) return { errors, warnings };
 
+  // Every confirmed anchor needs its part; an inferred one (a guess from before anchors) lets go when its part goes.
+  const parts = new Set(narration.map(n => n.id));
+  const lost = [...beats.map(c => ['Beat', c] as const), ...type.map(c => ['Type cue', c] as const), ...sfx.map(c => ['Sound cue', c] as const)].filter(([, c]) => c[2] && !c[2].inferred && !parts.has(c[2].part));
+  if (lost.length) return { errors: [`These land with a narration part you removed: ${lost.map(([what, c]) => `${what.toLowerCase()} "${c[1]}"`).join('; ')}. Anchor each to another part, or remove it, first.`], warnings };
+
   const d = round(duration);
+  const draft: StoryScene = { ...was, narration, end: was.start + d };
+  // When the words or the length change, an anchored cue moves with its part: the same estimate the plan was timed by.
+  const retimed = !!edit.narration || d !== round(durationOf(was));
+  const follow = (cues: Cue[]) => {
+    const kept = cues.map((c): Cue => c[2] && !parts.has(c[2].part) ? [c[0], c[1]] : c);
+    return (retimed ? anchoredTimes(draft, kept) : kept).sort((a, b) => a[0] - b[0]);
+  };
+  [beats, type, sfx] = [follow(beats), follow(type), follow(sfx)];
   const stranded = [...beats.map(c => ['beat', c] as const), ...type.map(c => ['type cue', c] as const), ...sfx.map(c => ['sound cue', c] as const)].filter(([, c]) => c[0] >= d);
   if (stranded.length) {
     return { errors: [`These fall after the scene's new end at ${d} s: ${stranded.map(([what, c]) => `${what} at ${c[0]} s ("${c[1]}")`).join('; ')}. Move or remove them first.`], warnings };
@@ -91,6 +138,10 @@ export function applySceneEdit(doc: StoryboardDoc, id: string, edit: SceneEdit):
   const scene: StoryScene = {
     ...was, title, narration, motion, composition, end: was.start + d,
     ...(keep.length ? { keep } : { keep: undefined }),
+    ...(purpose ? { purpose } : { purpose: undefined }),
+    ...(link ? { link } : { link: undefined }),
+    ...(assumes.length ? { assumes } : { assumes: undefined }),
+    ...(establishes.length ? { establishes } : { establishes: undefined }),
     // Visuals repeat the beats; a scene planned with visuals only keeps them until it has beats.
     visuals: beats.length ? visualsOf(beats) : edit.beats ? [] : was.visuals,
     onScreen: type.map(([, what]) => what),
@@ -99,7 +150,7 @@ export function applySceneEdit(doc: StoryboardDoc, id: string, edit: SceneEdit):
     ...(sfx.length ? { sfx } : { sfx: undefined }),
   };
   // Fields left undefined go: a JSON file has no undefined.
-  for (const k of ['beats', 'type', 'sfx', 'keep'] as const) if (scene[k] === undefined) delete scene[k];
+  for (const k of ['beats', 'type', 'sfx', 'keep', 'purpose', 'link', 'assumes', 'establishes'] as const) if (scene[k] === undefined) delete scene[k];
   const { scenes, duration: total } = retime(doc.scenes.map((s, i) => i === index ? scene : s));
   const speak = spokenSeconds(narration);
   if (speak > d + 0.5) warnings.push(`The narration takes about ${Math.round(speak)} s to say; the scene runs ${d} s.`);
@@ -113,6 +164,8 @@ export function readSceneEdit(raw: unknown): SceneEdit | null {
   for (const k of Object.keys(r)) if (!(EDIT_FIELDS as readonly string[]).includes(k)) return null;
   if (r.title !== undefined) { if (typeof r.title !== 'string') return null; edit.title = r.title; }
   if (r.composition !== undefined) { if (typeof r.composition !== 'string') return null; edit.composition = r.composition; }
+  for (const k of ['purpose', 'link'] as const) if (r[k] !== undefined) { if (typeof r[k] !== 'string') return null; edit[k] = r[k] as string; }
+  for (const k of ['assumes', 'establishes'] as const) if (r[k] !== undefined) { if (!Array.isArray(r[k]) || !(r[k] as unknown[]).every(m => typeof m === 'string')) return null; edit[k] = r[k] as string[]; }
   if (r.duration !== undefined) { if (typeof r.duration !== 'number') return null; edit.duration = r.duration; }
   if (r.narration !== undefined) { if (!Array.isArray(r.narration)) return null; edit.narration = r.narration as NarrationItem[]; }
   if (r.motion !== undefined) { if (!Array.isArray(r.motion) || !r.motion.every(m => typeof m === 'string')) return null; edit.motion = r.motion as string[]; }
@@ -148,7 +201,7 @@ export function planChanges(before: StoryboardDoc, after: StoryboardDoc): SceneC
   };
   add('scene order', before.scenes.map(s => s.id), after.scenes.map(s => s.id));
   add('timeline', before.scenes.map(s => [s.id, s.start, s.end]), after.scenes.map(s => [s.id, s.start, s.end]));
-  for (const key of ['title', 'kicker', 'lede', 'legend', 'categories', 'chapters', 'production', 'duration'] as const) add(key, before[key], after[key]);
+  for (const key of ['title', 'kicker', 'lede', 'legend', 'categories', 'chapters', 'production', 'entities', 'target', 'duration'] as const) add(key, before[key], after[key]);
   return changes;
 }
 

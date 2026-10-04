@@ -1,0 +1,485 @@
+{
+  "board": "one-step-or-every-step",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1791122014140,
+      "author": "plan",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "two-questions",
+          "title": "Two questions",
+          "short": "Hook",
+          "start": 0,
+          "end": 14.5,
+          "category": "hook",
+          "chapter": "question",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Fade up from black"
+          },
+          "narration": [
+            {
+              "id": "pvv4kjv",
+              "say": "Ask an array for the element at index 3, and it answers in one step."
+            },
+            {
+              "id": "p9h31xn",
+              "say": "Ask whether it holds the value 11, and it may check every element."
+            },
+            {
+              "id": "p0f6pq4",
+              "say": "Why the difference?"
+            }
+          ],
+          "visuals": [
+            "0.0s The array of six values; the element at index 3, holding 5, is returned at once",
+            "7.0s The target 11 is set against the array, with no position marked",
+            "13.1s Both questions side by side: one step against up to six checks"
+          ],
+          "motion": [],
+          "onScreen": [
+            "arr[3]",
+            "Is 11 in arr?"
+          ],
+          "composition": "",
+          "purpose": "Pose the question the video answers: why the cost of reading by index and of finding a value differ",
+          "assumes": [
+            "arrays as things you use",
+            "indexing and searching in code"
+          ],
+          "establishes": [
+            "reading index 3 takes one step",
+            "finding the value 11 may mean checking every element"
+          ],
+          "link": "To see why, we look at how the array actually sits in memory.",
+          "keep": [
+            "The array shows 17, 8, 42, 5, 30, 11 at indexes 0 to 5",
+            "Both questions stay visible together for the final line",
+            "No element is marked as found for 11 yet"
+          ],
+          "thumb": 0.5517241379310345,
+          "beats": [
+            [
+              0,
+              "The array of six values; the element at index 3, holding 5, is returned at once",
+              {
+                "part": "pvv4kjv",
+                "attend": "index"
+              }
+            ],
+            [
+              7,
+              "The target 11 is set against the array, with no position marked",
+              {
+                "part": "p9h31xn",
+                "attend": "target"
+              }
+            ],
+            [
+              13.1,
+              "Both questions side by side: one step against up to six checks",
+              {
+                "part": "p0f6pq4",
+                "attend": "array"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "arr[3]",
+              {
+                "part": "pvv4kjv"
+              }
+            ],
+            [
+              7,
+              "Is 11 in arr?",
+              {
+                "part": "p9h31xn"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "memory-layout",
+          "title": "Side by side in memory",
+          "short": "Layout",
+          "start": 14.5,
+          "end": 32.5,
+          "category": "model",
+          "chapter": "memory",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p6ml6fr",
+              "say": "Underneath, in this model, the elements sit side by side in memory, each the same size."
+            },
+            {
+              "id": "pc7v6gl",
+              "say": "Here each takes 4 bytes, starting at address 1000."
+            },
+            {
+              "id": "py668hk",
+              "say": "Indexes start at 0, so index 1 sits at 1004."
+            },
+            {
+              "id": "pajrmwj",
+              "pause": "addresses 1000, 1004, 1008, 1012, 1016, 1020 appear under indexes 0 to 5",
+              "reason": "read",
+              "seconds": 2
+            }
+          ],
+          "visuals": [
+            "0.0s The six elements laid out next to each other, equal in size, with no gaps",
+            "7.2s Each element marked 4 bytes; the base address 1000 labelled at index 0",
+            "11.3s Index 1 labelled with address 1004, four bytes after the base",
+            "15.8s All six addresses shown under their indexes"
+          ],
+          "motion": [],
+          "onScreen": [
+            "4 bytes",
+            "base 1000"
+          ],
+          "composition": "",
+          "purpose": "Introduce contiguous layout, element size, base address and zero-based indexes",
+          "assumes": [
+            "indexes count positions in an array"
+          ],
+          "establishes": [
+            "elements are equal-sized and stored next to each other from a base address",
+            "with base 1000 and 4-byte elements, each index sits 4 bytes after the one before"
+          ],
+          "link": "If every element sits a fixed distance from the base, its address can be worked out rather than found.",
+          "keep": [
+            "Elements are equal-sized and contiguous: no gaps",
+            "Indexes 0 to 5 match addresses 1000, 1004, 1008, 1012, 1016, 1020",
+            "Values 17, 8, 42, 5, 30, 11 stay in their elements"
+          ],
+          "thumb": 0.6833333333333333,
+          "beats": [
+            [
+              0,
+              "The six elements laid out next to each other, equal in size, with no gaps",
+              {
+                "part": "p6ml6fr",
+                "attend": "element"
+              }
+            ],
+            [
+              7.2,
+              "Each element marked 4 bytes; the base address 1000 labelled at index 0",
+              {
+                "part": "pc7v6gl",
+                "attend": "address"
+              }
+            ],
+            [
+              11.3,
+              "Index 1 labelled with address 1004, four bytes after the base",
+              {
+                "part": "py668hk",
+                "attend": "index"
+              }
+            ],
+            [
+              15.8,
+              "All six addresses shown under their indexes",
+              {
+                "part": "pajrmwj",
+                "attend": "address"
+              }
+            ]
+          ],
+          "type": [
+            [
+              7.2,
+              "4 bytes",
+              {
+                "part": "pc7v6gl"
+              }
+            ],
+            [
+              9.3,
+              "base 1000",
+              {
+                "part": "pc7v6gl"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "compute-address",
+          "title": "Computing, not stepping",
+          "short": "Index",
+          "start": 32.5,
+          "end": 53.5,
+          "category": "mechanism",
+          "chapter": "index",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pggoaw1",
+              "say": "You might think reaching index 3 means stepping past 0, 1 and 2."
+            },
+            {
+              "id": "p5gj2hq",
+              "say": "It doesn't."
+            },
+            {
+              "id": "pn69n2d",
+              "say": "The computer works out the address: 1000 plus 3 times 4, which is 1012."
+            },
+            {
+              "id": "pe5hk42",
+              "say": "The same few steps work for any index."
+            },
+            {
+              "id": "pthjdhs",
+              "say": "And reading copies the value; the array still holds it."
+            }
+          ],
+          "visuals": [
+            "0.0s The mistaken path: a marker stepping through indexes 0, 1 and 2 towards 3",
+            "5.8s The stepping path is struck out",
+            "6.7s 1000 + 3 × 4 = 1012 is built up, then lands directly on the element at index 3",
+            "13.0s The same formula with a different index, such as 5 giving 1020, lands just as directly",
+            "16.5s A copy of 5 leaves index 3 while 5 remains in place"
+          ],
+          "motion": [],
+          "onScreen": [
+            "address = base + i × size",
+            "1000 + 3 × 4 = 1012"
+          ],
+          "composition": "",
+          "purpose": "Correct both misconceptions: reading by index does not step through earlier elements, and it does not remove the value",
+          "assumes": [
+            "contiguous layout from base 1000 with 4-byte elements",
+            "multiplication and addition"
+          ],
+          "establishes": [
+            "address = base + i × size, so index 3 is at 1012",
+            "the same few steps work for any index",
+            "reading copies the value and leaves the array unchanged"
+          ],
+          "link": "That works because the index tells us where to look; a value we are searching for tells us nothing of the sort.",
+          "keep": [
+            "The stepping path is shown first and clearly rejected before the formula",
+            "1000 + 3 × 4 = 1012 is readable and lands on the element holding 5",
+            "After the read, index 3 still holds 5 and the array is unchanged",
+            "The stepping idea and the computed address are told apart"
+          ],
+          "thumb": 0.3666666666666667,
+          "beats": [
+            [
+              0,
+              "The mistaken path: a marker stepping through indexes 0, 1 and 2 towards 3",
+              {
+                "part": "pggoaw1",
+                "attend": "index"
+              }
+            ],
+            [
+              5.8,
+              "The stepping path is struck out",
+              {
+                "part": "p5gj2hq",
+                "attend": "index"
+              }
+            ],
+            [
+              6.7,
+              "1000 + 3 × 4 = 1012 is built up, then lands directly on the element at index 3",
+              {
+                "part": "pn69n2d",
+                "attend": "address"
+              }
+            ],
+            [
+              13,
+              "The same formula with a different index, such as 5 giving 1020, lands just as directly",
+              {
+                "part": "pe5hk42",
+                "attend": "address"
+              }
+            ],
+            [
+              16.5,
+              "A copy of 5 leaves index 3 while 5 remains in place",
+              {
+                "part": "pthjdhs",
+                "attend": "copy"
+              }
+            ]
+          ],
+          "type": [
+            [
+              6.7,
+              "address = base + i × size",
+              {
+                "part": "pn69n2d"
+              }
+            ],
+            [
+              9.8,
+              "1000 + 3 × 4 = 1012",
+              {
+                "part": "pn69n2d"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "search-every",
+          "title": "Searching for 11",
+          "short": "Search",
+          "start": 53.5,
+          "end": 69.5,
+          "category": "contrast",
+          "chapter": "search",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p52kcz3",
+              "say": "A value gives no address to compute."
+            },
+            {
+              "id": "pguk9xk",
+              "say": "In an unsorted array, the computer checks one element after another."
+            },
+            {
+              "id": "pfcujrh",
+              "say": "Here, 11 is the last one: 6 checks."
+            },
+            {
+              "id": "px90hi1",
+              "say": "In the worst case, n elements means n checks."
+            }
+          ],
+          "visuals": [
+            "0.0s The target 11 beside the formula, with nothing to put in place of i",
+            "3.2s Elements 17, 8, 42, 5 and 30 are checked in order and do not match",
+            "11.9s The sixth element matches 11; the check count reads 6",
+            "11.9s The one-step index read beside the six checks of the search"
+          ],
+          "motion": [],
+          "onScreen": [
+            "6 checks",
+            "n elements → n checks"
+          ],
+          "composition": "",
+          "purpose": "Show why finding a value in an unsorted array may require checking elements one by one",
+          "assumes": [
+            "addresses come from indexes",
+            "the array is unsorted"
+          ],
+          "establishes": [
+            "a value gives no address to compute",
+            "finding 11 here takes 6 checks; in the worst case, n elements means n checks"
+          ],
+          "link": "So an index is a location you can compute, while a value is something you have to look for.",
+          "keep": [
+            "Checks run in index order 0 to 5, one at a time",
+            "Checked and unchecked elements are told apart",
+            "The count reaches 6 exactly when 11 is found at index 5",
+            "The final comparison shows the one-step read and the six-check search together"
+          ],
+          "thumb": 0.80625,
+          "beats": [
+            [
+              0,
+              "The target 11 beside the formula, with nothing to put in place of i",
+              {
+                "part": "p52kcz3",
+                "attend": "target"
+              }
+            ],
+            [
+              3.2,
+              "Elements 17, 8, 42, 5 and 30 are checked in order and do not match",
+              {
+                "part": "pguk9xk",
+                "attend": "element"
+              }
+            ],
+            [
+              11.9,
+              "The sixth element matches 11; the check count reads 6",
+              {
+                "part": "pfcujrh",
+                "at": "end",
+                "attend": "target"
+              }
+            ],
+            [
+              11.9,
+              "The one-step index read beside the six checks of the search",
+              {
+                "part": "px90hi1",
+                "attend": "array"
+              }
+            ]
+          ],
+          "type": [
+            [
+              8.2,
+              "6 checks",
+              {
+                "part": "pfcujrh"
+              }
+            ],
+            [
+              11.9,
+              "n elements → n checks",
+              {
+                "part": "px90hi1"
+              }
+            ]
+          ]
+        }
+      ],
+      "guidance": {
+        "prompt": 5,
+        "hash": "251c4813e4b8",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "opus",
+        "effort": "medium",
+        "at": 1791122014138,
+        "cost": 0.098657
+      }
+    }
+  ]
+}

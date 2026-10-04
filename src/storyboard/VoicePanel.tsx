@@ -133,7 +133,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
                   <button className="tc-btn" onClick={() => onSeek(scene.start)} title="Go to this scene">{pad2(i + 1)} · {timecode(scene.start)}</button>
                   <span>{scene.title}</span>
                 </div>
-                <textarea value={drafts[scene.id] ?? narrationText(scene.narration)} disabled={busy} aria-label={`Narration of scene ${pad2(i + 1)}, ${scene.title}`}
+                <textarea value={drafts[scene.id] ?? narrationText(scene.narration)} disabled={busy} readOnly={!!doc.brief} title={doc.brief ? 'A planned storyboard\'s narration is changed in Edit scene, where every change is kept in its revision log.' : undefined} aria-label={`Narration of scene ${pad2(i + 1)}, ${scene.title}`}
                   rows={Math.max(2, Math.ceil((drafts[scene.id] ?? narrationText(scene.narration)).length / 90) + scene.narration.length - 1)}
                   onChange={e => setDrafts(d => ({ ...d, [scene.id]: e.target.value }))} onBlur={() => saveNarration(scene.id)} />
               </li>
