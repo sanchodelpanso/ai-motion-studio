@@ -265,6 +265,9 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .export-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 24px; }
 .sb .export-grid .vfield { gap: 6px; align-content: start; }
 .sb .export-grid .seg-btns { justify-self: start; flex-wrap: wrap; }
+.sb .export-mode { display: grid; gap: 8px; margin-top: 24px; padding: 16px 0 0; border-top: 1px solid var(--line, #d8dde3); }
+.sb .export-mode h3 { margin: 0; font-size: 1.05rem; }
+.sb .export-mode .check { justify-self: start; }
 .sb .video-out { display: grid; gap: 10px; }
 .sb .video-out video { width: 100%; max-width: 860px; border-radius: 8px; background: #000; aspect-ratio: 16 / 9; }
 .sb a.go { text-decoration: none; color: var(--ground); display: inline-block; }
