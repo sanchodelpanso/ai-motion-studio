@@ -1,0 +1,2825 @@
+{
+  "board": "arrays-explained-the-complete-picture",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1791155676619,
+      "author": "plan",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "hook",
+          "title": "Item three or item nine hundred thousand",
+          "short": "Hook",
+          "start": 0,
+          "end": 23.5,
+          "category": "hook",
+          "chapter": "question",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Fade up from black"
+          },
+          "narration": [
+            {
+              "id": "pzplsqh",
+              "say": "Your program reads item three of a list, or item nine hundred thousand, in the same few steps."
+            },
+            {
+              "id": "px2hbso",
+              "say": "How does it find item nine hundred thousand without walking past the others?"
+            },
+            {
+              "id": "pfsbjt6",
+              "pause": "the question stays with the viewer while the long run of items before item 900,000 is in view",
+              "reason": "predict",
+              "seconds": 2
+            },
+            {
+              "id": "p0i7dqa",
+              "say": "The answer lies in how an array sits in memory, and it also explains what arrays cost."
+            }
+          ],
+          "visuals": [
+            "0.0s A long list where item 3 and item 900,000 are each reached",
+            "8.0s The huge run of items between the start and item 900,000, the walk a viewer might imagine",
+            "15.9s The list becomes a row of slots in memory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "item 3",
+            "item 900,000"
+          ],
+          "composition": "",
+          "purpose": "Pose the question the video answers: how can any item be reached in the same few steps?",
+          "assumes": [
+            "lists and arrays as everyday programming tools"
+          ],
+          "establishes": [
+            "the question: how is item 900,000 reached without walking past the others"
+          ],
+          "link": "To answer it, we start with an everyday picture of numbered addresses.",
+          "keep": [
+            "Item 3 and item 900,000 are both labelled",
+            "The question is posed, not answered, in this scene"
+          ],
+          "thumb": 0.3829787234042553,
+          "beats": [
+            [
+              0,
+              "A long list where item 3 and item 900,000 are each reached",
+              {
+                "part": "pzplsqh",
+                "attend": "element"
+              }
+            ],
+            [
+              8,
+              "The huge run of items between the start and item 900,000, the walk a viewer might imagine",
+              {
+                "part": "px2hbso",
+                "attend": "element"
+              }
+            ],
+            [
+              15.9,
+              "The list becomes a row of slots in memory",
+              {
+                "part": "p0i7dqa",
+                "attend": "memory"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "item 3",
+              {
+                "part": "pzplsqh"
+              }
+            ],
+            [
+              4,
+              "item 900,000",
+              {
+                "part": "pzplsqh"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "street",
+          "title": "A street of equal lots",
+          "short": "Street",
+          "start": 23.5,
+          "end": 39.5,
+          "category": "analogy",
+          "chapter": "layout",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pew8lut",
+              "say": "Picture a street where every lot is the same width, numbered from the corner."
+            },
+            {
+              "id": "p48eovb",
+              "say": "Know the width, and you can work out where any house stands without walking there."
+            },
+            {
+              "id": "ptcjobb",
+              "say": "We'll come back to this street."
+            }
+          ],
+          "visuals": [
+            "0.0s A street of equal-width lots, numbered consecutively from the corner, the corner lot numbered 0",
+            "6.4s Lot 3 found as three lot-widths from the corner, without visiting lots 0 to 2"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Give the everyday analogy that maps to numbered addresses and fixed-width positions",
+          "assumes": [
+            "the question from the hook"
+          ],
+          "establishes": [
+            "on a street of equal-width numbered lots, any house's position can be worked out without walking"
+          ],
+          "link": "Memory is laid out like that street, and the next scene makes the match.",
+          "keep": [
+            "All lots are the same width",
+            "Lots are numbered consecutively from the corner, and the corner lot is 0",
+            "Lot 3 sits exactly three lot-widths from the corner"
+          ],
+          "thumb": 0.4625,
+          "beats": [
+            [
+              0,
+              "A street of equal-width lots, numbered consecutively from the corner, the corner lot numbered 0",
+              {
+                "part": "pew8lut",
+                "attend": "street"
+              }
+            ],
+            [
+              6.4,
+              "Lot 3 found as three lot-widths from the corner, without visiting lots 0 to 2",
+              {
+                "part": "p48eovb",
+                "attend": "street"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "memory-addresses",
+          "title": "Memory has addresses",
+          "short": "Memory",
+          "start": 39.5,
+          "end": 53,
+          "category": "model",
+          "chapter": "layout",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pcxnb60",
+              "say": "Memory is a street like that: a long row of bytes, each with a numbered address."
+            },
+            {
+              "id": "pgk4dke",
+              "say": "A program can jump straight to any address."
+            },
+            {
+              "id": "p0nya1m",
+              "pause": "the addresses count up by one per byte along the row",
+              "reason": "observe",
+              "seconds": 2
+            }
+          ],
+          "visuals": [
+            "0.0s A row of bytes labelled with addresses counting up around 1000",
+            "7.5s One address reached directly, with nothing visited on the way"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Introduce memory as bytes with numbered addresses that can be reached directly",
+          "assumes": [
+            "the street analogy"
+          ],
+          "establishes": [
+            "memory is a row of bytes, each with a numbered address",
+            "a program can jump straight to any address"
+          ],
+          "link": "An array claims a stretch of this row, which is the next scene.",
+          "keep": [
+            "Every byte has its own address, one more than the byte before",
+            "Addresses are near 1000 so the next scenes' numbers match"
+          ],
+          "thumb": 0.6296296296296297,
+          "beats": [
+            [
+              0,
+              "A row of bytes labelled with addresses counting up around 1000",
+              {
+                "part": "pcxnb60",
+                "attend": "memory"
+              }
+            ],
+            [
+              7.5,
+              "One address reached directly, with nothing visited on the way",
+              {
+                "part": "pgk4dke",
+                "attend": "memory"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "array-layout",
+          "title": "An array in one unbroken block",
+          "short": "Layout",
+          "start": 53,
+          "end": 68.5,
+          "category": "model",
+          "chapter": "layout",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ptuv7hq",
+              "say": "In the model we'll use, an array claims one unbroken stretch of memory."
+            },
+            {
+              "id": "p9mn6m5",
+              "say": "Its elements are all the same size, side by side, with no gaps."
+            },
+            {
+              "id": "pi0gwhy",
+              "say": "Where it starts is called its base address."
+            }
+          ],
+          "visuals": [
+            "0.0s A block of consecutive bytes claimed by the array",
+            "5.9s The block divided into equal 4-byte slots, with no gaps between them",
+            "11.9s The first byte of the block marked as the base address, 1000"
+          ],
+          "motion": [],
+          "onScreen": [
+            "base address: 1000"
+          ],
+          "composition": "",
+          "purpose": "Introduce contiguous layout, equal element size and the base address",
+          "assumes": [
+            "memory as addressed bytes"
+          ],
+          "establishes": [
+            "an array is one unbroken block of equal-sized elements with no gaps",
+            "the base address is where the array starts"
+          ],
+          "link": "With equal sizes and no gaps, three numbers are enough to find any element.",
+          "keep": [
+            "The array is one unbroken block",
+            "Every slot is the same size, 4 bytes, and there are no gaps",
+            "The base address 1000 is marked at the first byte"
+          ],
+          "thumb": 0.44516129032258067,
+          "beats": [
+            [
+              0,
+              "A block of consecutive bytes claimed by the array",
+              {
+                "part": "ptuv7hq",
+                "attend": "array"
+              }
+            ],
+            [
+              5.9,
+              "The block divided into equal 4-byte slots, with no gaps between them",
+              {
+                "part": "p9mn6m5",
+                "attend": "element"
+              }
+            ],
+            [
+              11.9,
+              "The first byte of the block marked as the base address, 1000",
+              {
+                "part": "pi0gwhy",
+                "attend": "base"
+              }
+            ]
+          ],
+          "type": [
+            [
+              11.9,
+              "base address: 1000",
+              {
+                "part": "pi0gwhy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "formula",
+          "title": "Base plus index times size",
+          "short": "Formula",
+          "start": 68.5,
+          "end": 82,
+          "category": "model",
+          "chapter": "reading",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pgv1av1",
+              "say": "To find an element, you need the base, the index, and the element size."
+            },
+            {
+              "id": "pntcwwd",
+              "say": "Address equals base, plus index times size."
+            },
+            {
+              "id": "ptawcl4",
+              "pause": "the formula stays on screen to be read",
+              "reason": "read",
+              "seconds": 3
+            }
+          ],
+          "visuals": [
+            "0.0s The three inputs, each tied to the array: base, index and element size",
+            "6.7s The formula assembled from the three inputs"
+          ],
+          "motion": [],
+          "onScreen": [
+            "address = base + index × size"
+          ],
+          "composition": "",
+          "purpose": "State the address formula",
+          "assumes": [
+            "base address",
+            "equal element size"
+          ],
+          "establishes": [
+            "address = base + index × size"
+          ],
+          "link": "Now try the formula on real numbers.",
+          "keep": [
+            "The formula is readable",
+            "Base, index and size are each tied to the part of the array they describe"
+          ],
+          "thumb": 0.5703703703703704,
+          "beats": [
+            [
+              0,
+              "The three inputs, each tied to the array: base, index and element size",
+              {
+                "part": "pgv1av1",
+                "attend": "index"
+              }
+            ],
+            [
+              6.7,
+              "The formula assembled from the three inputs",
+              {
+                "part": "pntcwwd",
+                "attend": "index"
+              }
+            ]
+          ],
+          "type": [
+            [
+              6.7,
+              "address = base + index × size",
+              {
+                "part": "pntcwwd"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "worked-address",
+          "title": "Where is index three?",
+          "short": "Example",
+          "start": 82,
+          "end": 97,
+          "category": "mechanism",
+          "chapter": "reading",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p85xpph",
+              "say": "Say the base is one thousand, and each element takes four bytes."
+            },
+            {
+              "id": "phgfqis",
+              "say": "So where is index three?"
+            },
+            {
+              "id": "pk61r1j",
+              "pause": "the viewer works out the address before it appears",
+              "reason": "predict",
+              "seconds": 2
+            },
+            {
+              "id": "pkdok4e",
+              "say": "One thousand, plus three times four: one thousand and twelve."
+            }
+          ],
+          "visuals": [
+            "0.0s The array with base 1000, 4-byte slots and indexes 0 to 3, slot addresses not yet shown",
+            "5.7s Index 3 is singled out",
+            "10.3s The sum resolves to 1012, and the slot addresses 1000, 1004, 1008, 1012 appear"
+          ],
+          "motion": [],
+          "onScreen": [
+            "1000 + 3 × 4 = 1012"
+          ],
+          "composition": "",
+          "purpose": "Work one address through the formula",
+          "assumes": [
+            "the address formula"
+          ],
+          "establishes": [
+            "with base 1000 and 4-byte elements, index 3 is at 1012"
+          ],
+          "link": "That one calculation never looked at the elements before index 3, which corrects a common belief.",
+          "keep": [
+            "Base 1000 and 4-byte elements are shown",
+            "Slot addresses stay hidden until the answer is given",
+            "Indexes 0 to 3 sit at 1000, 1004, 1008, 1012"
+          ],
+          "thumb": 0.44666666666666666,
+          "beats": [
+            [
+              0,
+              "The array with base 1000, 4-byte slots and indexes 0 to 3, slot addresses not yet shown",
+              {
+                "part": "p85xpph",
+                "attend": "base"
+              }
+            ],
+            [
+              5.7,
+              "Index 3 is singled out",
+              {
+                "part": "phgfqis",
+                "attend": "index"
+              }
+            ],
+            [
+              10.3,
+              "The sum resolves to 1012, and the slot addresses 1000, 1004, 1008, 1012 appear",
+              {
+                "part": "pkdok4e",
+                "attend": "element"
+              }
+            ]
+          ],
+          "type": [
+            [
+              10.3,
+              "1000 + 3 × 4 = 1012",
+              {
+                "part": "pkdok4e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "no-walking",
+          "title": "Jump, don't walk",
+          "short": "No walking",
+          "start": 97,
+          "end": 117,
+          "category": "misconception",
+          "chapter": "reading",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p72a24f",
+              "say": "It's easy to assume that reading index three means stepping past zero, one and two first."
+            },
+            {
+              "id": "pnuvsv2",
+              "say": "It doesn't: the computer multiplies, adds and jumps, never touching them."
+            },
+            {
+              "id": "p213oz1",
+              "say": "Index nine hundred thousand takes exactly the same steps, whatever the array's length."
+            },
+            {
+              "id": "pjuesph",
+              "pause": "the read of index 3 and the read of index 900,000 side by side, three steps each",
+              "reason": "compare",
+              "seconds": 2
+            }
+          ],
+          "visuals": [
+            "0.0s The mistaken expectation: indexes 0, 1 and 2 visited in turn before index 3, clearly marked as an expectation",
+            "7.1s What actually happens: multiply, add, then a direct jump to 1012, with indexes 0 to 2 left untouched",
+            "12.1s Index 900,000: the same three steps give 3,601,000",
+            "17.9s Both reads together, each with the same three steps"
+          ],
+          "motion": [],
+          "onScreen": [
+            "multiply → add → jump",
+            "1000 + 900,000 × 4 = 3,601,000"
+          ],
+          "composition": "",
+          "purpose": "Correct the belief that reading an index means stepping through the elements before it",
+          "assumes": [
+            "the address formula",
+            "index 3 at 1012"
+          ],
+          "establishes": [
+            "reading by index is multiply, add, jump, and never touches earlier elements",
+            "the step count is the same for any index and any array length"
+          ],
+          "link": "The formula also explains a convention every programmer meets on day one: counting from zero.",
+          "keep": [
+            "The walk past 0, 1, 2 is marked as the mistaken expectation",
+            "In the real read, indexes 0 to 2 are never highlighted",
+            "Both reads show the same three steps",
+            "Index 900,000 lands at 3,601,000"
+          ],
+          "thumb": 0.655,
+          "beats": [
+            [
+              0,
+              "The mistaken expectation: indexes 0, 1 and 2 visited in turn before index 3, clearly marked as an expectation",
+              {
+                "part": "p72a24f",
+                "attend": "element"
+              }
+            ],
+            [
+              7.1,
+              "What actually happens: multiply, add, then a direct jump to 1012, with indexes 0 to 2 left untouched",
+              {
+                "part": "pnuvsv2",
+                "attend": "element"
+              }
+            ],
+            [
+              12.1,
+              "Index 900,000: the same three steps give 3,601,000",
+              {
+                "part": "p213oz1",
+                "attend": "index"
+              }
+            ],
+            [
+              17.9,
+              "Both reads together, each with the same three steps",
+              {
+                "part": "pjuesph",
+                "attend": "index"
+              }
+            ]
+          ],
+          "type": [
+            [
+              7.1,
+              "multiply → add → jump",
+              {
+                "part": "pnuvsv2"
+              }
+            ],
+            [
+              12.1,
+              "1000 + 900,000 × 4 = 3,601,000",
+              {
+                "part": "p213oz1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "why-zero",
+          "title": "Why indexes start at zero",
+          "short": "Zero",
+          "start": 117,
+          "end": 137,
+          "category": "misconception",
+          "chapter": "reading",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pz4qr7g",
+              "say": "So why do indexes start at zero?"
+            },
+            {
+              "id": "pshgcom",
+              "say": "It looks like an arbitrary habit, but an index is an offset: how many element-sizes from the base."
+            },
+            {
+              "id": "pb15kmo",
+              "say": "The first element is zero sizes along, so its index is zero, like the house right on the corner."
+            }
+          ],
+          "visuals": [
+            "0.0s The index 0 label on the first slot",
+            "3.2s Offsets of 0, 1, 2 and 3 element-sizes measured out from the base",
+            "11.4s Index 0 lands on the base itself, and the street's corner lot is zero lots along"
+          ],
+          "motion": [],
+          "onScreen": [
+            "1000 + 0 × 4 = 1000"
+          ],
+          "composition": "",
+          "purpose": "Correct the belief that index 0 is an arbitrary convention",
+          "assumes": [
+            "the address formula"
+          ],
+          "establishes": [
+            "an index is an offset from the base, so the first element has index 0"
+          ],
+          "link": "Equal steps for every index is a count of steps, though, and real hardware adds a twist.",
+          "keep": [
+            "Offsets are counted from the base",
+            "The first element sits at the base itself, 1000",
+            "The corner lot of the street is shown as zero lots along"
+          ],
+          "thumb": 0.21000000000000002,
+          "beats": [
+            [
+              0,
+              "The index 0 label on the first slot",
+              {
+                "part": "pz4qr7g",
+                "attend": "index"
+              }
+            ],
+            [
+              3.2,
+              "Offsets of 0, 1, 2 and 3 element-sizes measured out from the base",
+              {
+                "part": "pshgcom",
+                "attend": "index"
+              }
+            ],
+            [
+              11.4,
+              "Index 0 lands on the base itself, and the street's corner lot is zero lots along",
+              {
+                "part": "pb15kmo",
+                "attend": "street"
+              }
+            ]
+          ],
+          "type": [
+            [
+              11.4,
+              "1000 + 0 × 4 = 1000",
+              {
+                "part": "pb15kmo"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "cache-lines",
+          "title": "Neighbours come along",
+          "short": "Cache",
+          "start": 137,
+          "end": 157.5,
+          "category": "mechanism",
+          "chapter": "reading",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p4tgb2k",
+              "say": "Same number of steps doesn't mean the same time on real hardware."
+            },
+            {
+              "id": "p3ymi60",
+              "say": "Memory moves into the processor's small, fast cache in fixed blocks called cache lines, commonly sixty-four bytes."
+            },
+            {
+              "id": "p6ti0nz",
+              "say": "So reading one element usually brings its neighbours along, and walking an array in order is fast."
+            }
+          ],
+          "visuals": [
+            "5.3s A 64-byte cache line holding 16 four-byte elements moves into the cache as one block",
+            "12.9s Reading the next element in order finds it already in the cache"
+          ],
+          "motion": [],
+          "onScreen": [
+            "cache line: commonly 64 bytes",
+            "16 four-byte elements"
+          ],
+          "composition": "",
+          "purpose": "Qualify equal step counts with how memory moves in cache lines, and show why in-order walks are fast",
+          "assumes": [
+            "contiguous layout",
+            "reading by index takes the same steps"
+          ],
+          "establishes": [
+            "memory moves into the cache in cache lines, commonly 64 bytes",
+            "reading one element usually brings its neighbours, so in-order walks are fast"
+          ],
+          "link": "The formula has another property: it will compute an address for any index, even one past the end.",
+          "keep": [
+            "One cache line is 64 bytes and holds 16 four-byte elements",
+            "The whole line moves together, not one element alone",
+            "The next element in order is already in the cache when it is read"
+          ],
+          "thumb": 0.6780487804878049,
+          "beats": [
+            [
+              5.3,
+              "A 64-byte cache line holding 16 four-byte elements moves into the cache as one block",
+              {
+                "part": "p3ymi60",
+                "attend": "cache-line"
+              }
+            ],
+            [
+              12.9,
+              "Reading the next element in order finds it already in the cache",
+              {
+                "part": "p6ti0nz",
+                "attend": "element"
+              }
+            ]
+          ],
+          "type": [
+            [
+              5.3,
+              "cache line: commonly 64 bytes",
+              {
+                "part": "p3ymi60"
+              }
+            ],
+            [
+              9.1,
+              "16 four-byte elements",
+              {
+                "part": "p3ymi60"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "past-the-end",
+          "title": "Reading past the end",
+          "short": "Bounds",
+          "start": 157.5,
+          "end": 180.5,
+          "category": "mechanism",
+          "chapter": "reading",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pmmblfe",
+              "say": "The formula doesn't know where the array ends."
+            },
+            {
+              "id": "pl1do35",
+              "say": "Index ten of a ten-element array gives an address just past the end: the next lot, owned by someone else."
+            },
+            {
+              "id": "pv7lkkt",
+              "say": "C and C++ raw arrays don't check, so you may read whatever is there."
+            },
+            {
+              "id": "pzzfnbe",
+              "say": "Java throws an ArrayIndexOutOfBoundsException, and Python raises an IndexError."
+            }
+          ],
+          "visuals": [
+            "3.6s Ten slots, indexes 0 to 9 at 1000 to 1039; index 10 lands at 1040, in memory owned by something else",
+            "12.6s C reads the foreign value as if it belonged to the array",
+            "18.9s Java and Python stop the read before it happens, each with its error"
+          ],
+          "motion": [],
+          "onScreen": [
+            "1000 + 10 × 4 = 1040",
+            "ArrayIndexOutOfBoundsException",
+            "IndexError"
+          ],
+          "composition": "",
+          "purpose": "Show that the formula has no idea of the array's end, and what languages do about it",
+          "assumes": [
+            "the address formula",
+            "the street analogy"
+          ],
+          "establishes": [
+            "an index past the end still gives an address, in memory owned by something else",
+            "C and C++ do not check; Java and Python raise errors"
+          ],
+          "link": "So every slot is a fixed size, which raises a puzzle about lists of strings.",
+          "keep": [
+            "The array has ten slots, indexes 0 to 9",
+            "Address 1040 lies outside the array, in memory owned by something else",
+            "The C, Java and Python behaviours are told apart"
+          ],
+          "thumb": 0.591304347826087,
+          "beats": [
+            [
+              3.6,
+              "Ten slots, indexes 0 to 9 at 1000 to 1039; index 10 lands at 1040, in memory owned by something else",
+              {
+                "part": "pl1do35",
+                "attend": "memory"
+              }
+            ],
+            [
+              12.6,
+              "C reads the foreign value as if it belonged to the array",
+              {
+                "part": "pv7lkkt",
+                "attend": "memory"
+              }
+            ],
+            [
+              18.9,
+              "Java and Python stop the read before it happens, each with its error",
+              {
+                "part": "pzzfnbe",
+                "attend": "index"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3.6,
+              "1000 + 10 × 4 = 1040",
+              {
+                "part": "pl1do35"
+              }
+            ],
+            [
+              18.9,
+              "ArrayIndexOutOfBoundsException",
+              {
+                "part": "pzzfnbe"
+              }
+            ],
+            [
+              21,
+              "IndexError",
+              {
+                "part": "pzzfnbe"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "uneven-strings",
+          "title": "A short word and a whole paragraph",
+          "short": "Puzzle",
+          "start": 180.5,
+          "end": 197.5,
+          "category": "misconception",
+          "chapter": "slots",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p6j1q6p",
+              "say": "But if slots are equal, how does a Python list hold a short word and a whole paragraph?"
+            },
+            {
+              "id": "pva7bey",
+              "say": "It's tempting to picture each string packed into a slot of its own size."
+            },
+            {
+              "id": "pn7gao6",
+              "pause": "the uneven-slot picture holds while the viewer weighs it against equal sizes",
+              "reason": "predict",
+              "seconds": 2
+            }
+          ],
+          "visuals": [
+            "0.0s A list holding a short word and a long paragraph",
+            "8.3s The mistaken picture: slots stretched to fit each string, marked as an expectation"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Raise the belief that lists of strings or objects store each whole object in its slot",
+          "assumes": [
+            "slots are all the same size"
+          ],
+          "establishes": [
+            "the mistaken picture: different-sized slots holding whole strings"
+          ],
+          "link": "The real answer keeps every slot the same size, and the next scene shows how.",
+          "keep": [
+            "The mistaken picture is marked as an expectation",
+            "The uneven slots visibly break the equal-size rule from earlier"
+          ],
+          "thumb": 0.5470588235294118,
+          "beats": [
+            [
+              0,
+              "A list holding a short word and a long paragraph",
+              {
+                "part": "p6j1q6p",
+                "attend": "object"
+              }
+            ],
+            [
+              8.3,
+              "The mistaken picture: slots stretched to fit each string, marked as an expectation",
+              {
+                "part": "pva7bey",
+                "attend": "element"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "references",
+          "title": "Slots hold addresses",
+          "short": "References",
+          "start": 197.5,
+          "end": 218,
+          "category": "mechanism",
+          "chapter": "slots",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pmtidzt",
+              "say": "Instead, each slot holds a reference: the address of an object stored elsewhere."
+            },
+            {
+              "id": "phi75ob",
+              "say": "Addresses are all the same size, so the slots are too, like houses holding only a card with another address."
+            },
+            {
+              "id": "pfzlx4c",
+              "say": "Java does this for objects, but an int array holds the numbers themselves."
+            }
+          ],
+          "visuals": [
+            "0.0s Each equal slot holds an address pointing to its object outside the array",
+            "5.8s Equal slots beside objects of very different sizes; a house holding only an address card",
+            "14.7s A Java int array with the numbers inside its slots"
+          ],
+          "motion": [],
+          "onScreen": [
+            "int[]"
+          ],
+          "composition": "",
+          "purpose": "Show that slots hold references, so they stay equal in size",
+          "assumes": [
+            "addresses",
+            "the mistaken uneven-slot picture"
+          ],
+          "establishes": [
+            "in Python, and in Java for objects, each slot holds a reference to an object stored elsewhere",
+            "Java int arrays hold the values themselves"
+          ],
+          "link": "Equal slots packed tight make reading cheap; next, what that packing costs when the array changes.",
+          "keep": [
+            "The slots stay equal in size while the objects differ in size",
+            "Each reference points to its own object, stored outside the array",
+            "The int array is told apart: values sit inside its slots"
+          ],
+          "thumb": 0.33170731707317075,
+          "beats": [
+            [
+              0,
+              "Each equal slot holds an address pointing to its object outside the array",
+              {
+                "part": "pmtidzt",
+                "attend": "reference"
+              }
+            ],
+            [
+              5.8,
+              "Equal slots beside objects of very different sizes; a house holding only an address card",
+              {
+                "part": "phi75ob",
+                "attend": "reference"
+              }
+            ],
+            [
+              14.7,
+              "A Java int array with the numbers inside its slots",
+              {
+                "part": "pfzlx4c",
+                "attend": "element"
+              }
+            ]
+          ],
+          "type": [
+            [
+              14.7,
+              "int[]",
+              {
+                "part": "pfzlx4c"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "end-is-cheap",
+          "title": "Changes at the end",
+          "short": "End",
+          "start": 218,
+          "end": 233.5,
+          "category": "cost",
+          "chapter": "change",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pecfvkw",
+              "say": "Packing elements tight makes reading cheap."
+            },
+            {
+              "id": "p6z1gze",
+              "say": "But what happens when the array changes?"
+            },
+            {
+              "id": "pc2epe0",
+              "say": "With room to spare, appending fills the next free slot, and nothing else moves."
+            },
+            {
+              "id": "puuni80",
+              "say": "Removing the last element moves nothing either."
+            }
+          ],
+          "visuals": [
+            "5.9s Six elements with room for eight: the new value fills the free slot at index 6",
+            "12.3s The last element is removed and every other element stays put"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show that appending with spare room and removing the last element move nothing else",
+          "assumes": [
+            "contiguous layout"
+          ],
+          "establishes": [
+            "appending into spare room moves no other element",
+            "removing the last element moves no other element"
+          ],
+          "link": "If the end is this cheap, it is natural to expect the middle to be too.",
+          "keep": [
+            "The array holds six elements with room for eight",
+            "No other element moves in either operation"
+          ],
+          "thumb": 0.8580645161290323,
+          "beats": [
+            [
+              5.9,
+              "Six elements with room for eight: the new value fills the free slot at index 6",
+              {
+                "part": "pc2epe0",
+                "attend": "capacity"
+              }
+            ],
+            [
+              12.3,
+              "The last element is removed and every other element stays put",
+              {
+                "part": "puuni80",
+                "attend": "element"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "insert-middle",
+          "title": "Insert in the middle?",
+          "short": "Insert",
+          "start": 233.5,
+          "end": 246.5,
+          "category": "misconception",
+          "chapter": "change",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pv036vs",
+              "say": "So inserting in the middle should be just as cheap?"
+            },
+            {
+              "id": "p2724da",
+              "say": "Insert at index two of this six-element array."
+            },
+            {
+              "id": "pr3eddt",
+              "pause": "the viewer predicts where the new value can go",
+              "reason": "predict",
+              "seconds": 2
+            },
+            {
+              "id": "pcfxvaa",
+              "say": "There's no empty slot there."
+            }
+          ],
+          "visuals": [
+            "0.0s The expectation that a middle insert costs the same as an append, marked as an expectation",
+            "4.7s A new value waiting beside index 2 of the six-element array",
+            "10.7s Index 2 is occupied, with no gap to drop into"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Raise the belief that inserting in the middle is as cheap as appending",
+          "assumes": [
+            "appending into spare room moves nothing"
+          ],
+          "establishes": [
+            "the mistaken expectation that a middle insert is cheap",
+            "there is no empty slot at index 2"
+          ],
+          "link": "To make room, something has to move, which is the next scene.",
+          "keep": [
+            "Six elements, indexes 0 to 5, with room for eight",
+            "Index 2 is occupied",
+            "The expectation is marked as an expectation"
+          ],
+          "thumb": 0.43846153846153846,
+          "beats": [
+            [
+              0,
+              "The expectation that a middle insert costs the same as an append, marked as an expectation",
+              {
+                "part": "pv036vs",
+                "attend": "element"
+              }
+            ],
+            [
+              4.7,
+              "A new value waiting beside index 2 of the six-element array",
+              {
+                "part": "p2724da",
+                "attend": "element"
+              }
+            ],
+            [
+              10.7,
+              "Index 2 is occupied, with no gap to drop into",
+              {
+                "part": "pcfxvaa",
+                "attend": "element"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "shift-right",
+          "title": "Making room",
+          "short": "Shift",
+          "start": 246.5,
+          "end": 260.5,
+          "category": "mechanism",
+          "chapter": "change",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pu7lju1",
+              "say": "The four elements from index two onwards each shift one slot right."
+            },
+            {
+              "id": "p1px37l",
+              "say": "Then the new value fits."
+            },
+            {
+              "id": "pwmmufp",
+              "say": "On our street, every family from that house on moves one lot down."
+            }
+          ],
+          "visuals": [
+            "0.0s The elements at indexes 5, 4, 3 and 2 shift right one slot each, starting with the last",
+            "5.6s The new value lands at index 2; the array now holds seven",
+            "7.9s The families from that house onwards move one lot down the street"
+          ],
+          "motion": [],
+          "onScreen": [
+            "4 moves"
+          ],
+          "composition": "",
+          "purpose": "Show the shifting that a middle insert needs",
+          "assumes": [
+            "index 2 has no empty slot"
+          ],
+          "establishes": [
+            "inserting at index i shifts the n − i elements from i onwards one slot right"
+          ],
+          "link": "The same shifting grows when the insert moves to the front, and runs in reverse for a delete.",
+          "keep": [
+            "Exactly four elements move: those from index 2 onwards",
+            "The shift starts with the last element, so nothing is overwritten",
+            "After the insert, seven elements, with the new value at index 2"
+          ],
+          "thumb": 0.4714285714285714,
+          "beats": [
+            [
+              0,
+              "The elements at indexes 5, 4, 3 and 2 shift right one slot each, starting with the last",
+              {
+                "part": "pu7lju1",
+                "attend": "element"
+              }
+            ],
+            [
+              5.6,
+              "The new value lands at index 2; the array now holds seven",
+              {
+                "part": "p1px37l",
+                "attend": "element"
+              }
+            ],
+            [
+              7.9,
+              "The families from that house onwards move one lot down the street",
+              {
+                "part": "pwmmufp",
+                "attend": "street"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "4 moves",
+              {
+                "part": "pu7lju1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "front-and-delete",
+          "title": "Front inserts and deletes",
+          "short": "Delete",
+          "start": 260.5,
+          "end": 272.5,
+          "category": "mechanism",
+          "chapter": "change",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pa41kff",
+              "say": "Insert at the front, and all six move."
+            },
+            {
+              "id": "ps9hoes",
+              "say": "Deleting index two runs the other way: the three after it shift left to close the gap."
+            }
+          ],
+          "visuals": [
+            "0.0s Starting again from the original six, a front insert shifts all six right",
+            "3.8s From the original six, index 2 is removed and indexes 3, 4 and 5 shift left"
+          ],
+          "motion": [],
+          "onScreen": [
+            "6 moves",
+            "3 moves"
+          ],
+          "composition": "",
+          "purpose": "Show that a front insert moves everything and that a delete shifts left",
+          "assumes": [
+            "shifting right to insert"
+          ],
+          "establishes": [
+            "inserting at the front moves all n elements",
+            "deleting at index i shifts the n − i − 1 elements after it left"
+          ],
+          "link": "Put side by side, these give one rule for changes.",
+          "keep": [
+            "Both operations start from the original six elements",
+            "A front insert moves all six",
+            "Deleting index 2 moves exactly three elements left"
+          ],
+          "thumb": 0.39999999999999997,
+          "beats": [
+            [
+              0,
+              "Starting again from the original six, a front insert shifts all six right",
+              {
+                "part": "pa41kff",
+                "attend": "element"
+              }
+            ],
+            [
+              3.8,
+              "From the original six, index 2 is removed and indexes 3, 4 and 5 shift left",
+              {
+                "part": "ps9hoes",
+                "attend": "element"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "6 moves",
+              {
+                "part": "pa41kff"
+              }
+            ],
+            [
+              3.8,
+              "3 moves",
+              {
+                "part": "ps9hoes"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "change-rule",
+          "title": "End cheap, front costly",
+          "short": "Rule",
+          "start": 272.5,
+          "end": 285.5,
+          "category": "cost",
+          "chapter": "change",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pau7vjm",
+              "say": "So: changes at the end move nothing else."
+            },
+            {
+              "id": "p77a9qw",
+              "say": "Changes near the front grow with the length: insert at the front of a million elements, and a million move."
+            }
+          ],
+          "visuals": [
+            "0.0s An end change with zero moves",
+            "12.5s A front insert into a million elements, with every one of them moving"
+          ],
+          "motion": [],
+          "onScreen": [
+            "0 moves",
+            "1,000,000 moves"
+          ],
+          "composition": "",
+          "purpose": "State the rule for which changes are cheap",
+          "assumes": [
+            "end changes move nothing",
+            "front changes shift elements"
+          ],
+          "establishes": [
+            "changes at the end move nothing else; changes near the front grow with the length"
+          ],
+          "link": "But the cheap append relied on spare room, and that room runs out.",
+          "keep": [
+            "The end change and the front change are shown together for comparison",
+            "The front insert into a million elements shows 1,000,000 moves"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "An end change with zero moves",
+              {
+                "part": "pau7vjm",
+                "attend": "element"
+              }
+            ],
+            [
+              12.5,
+              "A front insert into a million elements, with every one of them moving",
+              {
+                "part": "p77a9qw",
+                "at": "end",
+                "attend": "element"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "0 moves",
+              {
+                "part": "pau7vjm"
+              }
+            ],
+            [
+              3.7,
+              "1,000,000 moves",
+              {
+                "part": "p77a9qw"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "full-array",
+          "title": "No room left",
+          "short": "Full",
+          "start": 285.5,
+          "end": 303.5,
+          "category": "mechanism",
+          "chapter": "growth",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "parkid0",
+              "say": "But appending was only cheap while there was room."
+            },
+            {
+              "id": "psot50z",
+              "say": "A plain array's capacity is fixed when it's created, and the memory just past it may belong to something else."
+            },
+            {
+              "id": "psvp5f1",
+              "say": "Our street's next lot already has a shop on it."
+            }
+          ],
+          "visuals": [
+            "0.0s An array with all eight slots filled",
+            "4.2s The memory just past the last slot, owned by something else",
+            "13.4s The lot past the end of the street with a shop on it"
+          ],
+          "motion": [],
+          "onScreen": [
+            "capacity: 8"
+          ],
+          "composition": "",
+          "purpose": "Show why a full array cannot just extend in place",
+          "assumes": [
+            "capacity as room for elements",
+            "memory owned by something else"
+          ],
+          "establishes": [
+            "a plain array's capacity is fixed when it is created",
+            "the memory just after it may belong to something else"
+          ],
+          "link": "So growing means moving, which is the next scene.",
+          "keep": [
+            "All eight slots are full",
+            "The memory right after the array is owned by something else"
+          ],
+          "thumb": 0.2888888888888889,
+          "beats": [
+            [
+              0,
+              "An array with all eight slots filled",
+              {
+                "part": "parkid0",
+                "attend": "capacity"
+              }
+            ],
+            [
+              4.2,
+              "The memory just past the last slot, owned by something else",
+              {
+                "part": "psot50z",
+                "attend": "memory"
+              }
+            ],
+            [
+              13.4,
+              "The lot past the end of the street with a shop on it",
+              {
+                "part": "psvp5f1",
+                "attend": "street"
+              }
+            ]
+          ],
+          "type": [
+            [
+              4.2,
+              "capacity: 8",
+              {
+                "part": "psot50z"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "grow-by-copy",
+          "title": "Moving to a bigger block",
+          "short": "Copy",
+          "start": 303.5,
+          "end": 316.5,
+          "category": "mechanism",
+          "chapter": "growth",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pnqp4o2",
+              "say": "So to grow, you claim a bigger block, copy all n elements across, and free the old one."
+            },
+            {
+              "id": "pfges4l",
+              "say": "Every family moves to a longer street: n copies."
+            }
+          ],
+          "visuals": [
+            "0.0s A bigger block elsewhere; all eight elements copied across; the old block freed",
+            "8.7s The families moving to a longer street, and the copy count equal to the number of elements"
+          ],
+          "motion": [],
+          "onScreen": [
+            "n copies"
+          ],
+          "composition": "",
+          "purpose": "Show the copy needed to grow a full array",
+          "assumes": [
+            "a full array cannot extend in place"
+          ],
+          "establishes": [
+            "growing means allocating a bigger block, copying all n elements and freeing the old block: n copies"
+          ],
+          "link": "If every grow copies everything, it seems every append must be slow.",
+          "keep": [
+            "Every element is copied: 8 copies for 8 elements",
+            "The old block is freed after the copy"
+          ],
+          "thumb": 0.7461538461538461,
+          "beats": [
+            [
+              0,
+              "A bigger block elsewhere; all eight elements copied across; the old block freed",
+              {
+                "part": "pnqp4o2",
+                "attend": "element"
+              }
+            ],
+            [
+              8.7,
+              "The families moving to a longer street, and the copy count equal to the number of elements",
+              {
+                "part": "pfges4l",
+                "attend": "street"
+              }
+            ]
+          ],
+          "type": [
+            [
+              8.7,
+              "n copies",
+              {
+                "part": "pfges4l"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "every-append-slow",
+          "title": "Is every append slow?",
+          "short": "Slow?",
+          "start": 316.5,
+          "end": 338,
+          "category": "misconception",
+          "chapter": "growth",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p892pn5",
+              "say": "So must every append to a growing list be slow?"
+            },
+            {
+              "id": "p619mhf",
+              "pause": "the viewer predicts the cost of many appends",
+              "reason": "predict",
+              "seconds": 2
+            },
+            {
+              "id": "pco41db",
+              "say": "Dynamic arrays, like Python's list, Java's ArrayList and C++'s vector, avoid that."
+            },
+            {
+              "id": "ptapsfm",
+              "say": "When one fills up, it doesn't add a single slot."
+            },
+            {
+              "id": "pzzlfas",
+              "say": "It grows by a constant factor: in our model, it doubles."
+            }
+          ],
+          "visuals": [
+            "0.0s The expectation that every append triggers a full copy, marked as an expectation",
+            "6.7s The three dynamic arrays named",
+            "12.1s Growing one slot at a time would mean a full copy on every append",
+            "16.6s A full array growing into one with twice the capacity"
+          ],
+          "motion": [],
+          "onScreen": [
+            "list · ArrayList · std::vector",
+            "capacity × 2"
+          ],
+          "composition": "",
+          "purpose": "Raise the belief that every append to a growing list must be slow, and introduce growth by a constant factor",
+          "assumes": [
+            "growing copies all n elements"
+          ],
+          "establishes": [
+            "dynamic arrays such as Python's list, Java's ArrayList and C++'s vector grow by a constant factor",
+            "this video's model doubles"
+          ],
+          "link": "The next scene follows sixteen appends to see how often doubling copies.",
+          "keep": [
+            "The every-append-copies picture is marked as an expectation",
+            "Growing by one slot and growing by doubling are told apart",
+            "After doubling, the capacity is twice the old one"
+          ],
+          "thumb": 0.6093023255813953,
+          "beats": [
+            [
+              0,
+              "The expectation that every append triggers a full copy, marked as an expectation",
+              {
+                "part": "p892pn5",
+                "attend": "capacity"
+              }
+            ],
+            [
+              6.7,
+              "The three dynamic arrays named",
+              {
+                "part": "pco41db",
+                "attend": "array"
+              }
+            ],
+            [
+              12.1,
+              "Growing one slot at a time would mean a full copy on every append",
+              {
+                "part": "ptapsfm",
+                "attend": "capacity"
+              }
+            ],
+            [
+              16.6,
+              "A full array growing into one with twice the capacity",
+              {
+                "part": "pzzlfas",
+                "attend": "capacity"
+              }
+            ]
+          ],
+          "type": [
+            [
+              6.7,
+              "list · ArrayList · std::vector",
+              {
+                "part": "pco41db"
+              }
+            ],
+            [
+              16.6,
+              "capacity × 2",
+              {
+                "part": "pzzlfas"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "doubling",
+          "title": "Sixteen appends",
+          "short": "Doubling",
+          "start": 338,
+          "end": 356,
+          "category": "mechanism",
+          "chapter": "growth",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ppwxmex",
+              "say": "Start with room for one, and append sixteen items."
+            },
+            {
+              "id": "pnotuzq",
+              "say": "The second item copies one and doubles to two."
+            },
+            {
+              "id": "p2d1eay",
+              "say": "The third copies two; the fifth copies four; the ninth copies eight."
+            },
+            {
+              "id": "pzpyls4",
+              "say": "All the other appends just fill a free slot."
+            }
+          ],
+          "visuals": [
+            "0.0s An empty array with capacity 1 and sixteen items waiting",
+            "4.2s Append 2: one copy, capacity 1 to 2",
+            "8.3s Appends 3, 5 and 9: copies of 2, 4 and 8, capacity 2 to 4 to 8 to 16",
+            "13.8s The other twelve appends each fill a free slot with no copying"
+          ],
+          "motion": [],
+          "onScreen": [
+            "capacity 1 → 2 → 4 → 8 → 16"
+          ],
+          "composition": "",
+          "purpose": "Work through doubling to show how rare the copies are",
+          "assumes": [
+            "doubling growth",
+            "growing copies all elements"
+          ],
+          "establishes": [
+            "with doubling from room for one, sixteen appends copy at appends 2, 3, 5 and 9 only"
+          ],
+          "link": "Adding those copies up gives the average cost per append.",
+          "keep": [
+            "Copies happen only at appends 2, 3, 5 and 9",
+            "Copy sizes are 1, 2, 4 and 8",
+            "The other twelve appends copy nothing"
+          ],
+          "thumb": 0.5166666666666667,
+          "beats": [
+            [
+              0,
+              "An empty array with capacity 1 and sixteen items waiting",
+              {
+                "part": "ppwxmex",
+                "attend": "capacity"
+              }
+            ],
+            [
+              4.2,
+              "Append 2: one copy, capacity 1 to 2",
+              {
+                "part": "pnotuzq",
+                "attend": "element"
+              }
+            ],
+            [
+              8.3,
+              "Appends 3, 5 and 9: copies of 2, 4 and 8, capacity 2 to 4 to 8 to 16",
+              {
+                "part": "p2d1eay",
+                "attend": "element"
+              }
+            ],
+            [
+              13.8,
+              "The other twelve appends each fill a free slot with no copying",
+              {
+                "part": "pzpyls4",
+                "attend": "capacity"
+              }
+            ]
+          ],
+          "type": [
+            [
+              8.3,
+              "capacity 1 → 2 → 4 → 8 → 16",
+              {
+                "part": "p2d1eay"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "amortised",
+          "title": "The average stays small",
+          "short": "Average",
+          "start": 356,
+          "end": 383.5,
+          "category": "cost",
+          "chapter": "growth",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ps7bpyk",
+              "say": "That's fifteen copies for sixteen appends."
+            },
+            {
+              "id": "pbi2ty8",
+              "say": "In general, appending n items copies fewer than two n elements in total: under two per append, on average."
+            },
+            {
+              "id": "p1fsdey",
+              "say": "That's called amortised constant time."
+            },
+            {
+              "id": "p7ik05y",
+              "say": "Real growth factors vary: about an eighth extra in CPython, one and a half times in ArrayList, one and a half or two in vector, and the average stays constant either way."
+            }
+          ],
+          "visuals": [
+            "0.0s The four copies summed to 15, set against 16 appends",
+            "2.7s Rare large copies spread across many cheap appends, giving fewer than two copies per append",
+            "13.3s The three real growth factors listed"
+          ],
+          "motion": [],
+          "onScreen": [
+            "1 + 2 + 4 + 8 = 15",
+            "fewer than 2n copies",
+            "amortised constant time",
+            "CPython ≈ 1.125×, ArrayList 1.5×, std::vector 1.5× or 2×"
+          ],
+          "composition": "",
+          "purpose": "Turn the doubling count into amortised constant time",
+          "assumes": [
+            "the sixteen-append walkthrough"
+          ],
+          "establishes": [
+            "appending n items copies fewer than 2n elements, under two per append on average: amortised constant time",
+            "real growth factors differ but keep the average constant"
+          ],
+          "link": "With reading and changing covered, the last operation is finding a value whose index you don't know.",
+          "keep": [
+            "15 copies against 16 appends",
+            "The occasional big copy is seen among many cheap appends",
+            "The growth factors read as shown, with CPython marked as approximate"
+          ],
+          "thumb": 0.13454545454545455,
+          "beats": [
+            [
+              0,
+              "The four copies summed to 15, set against 16 appends",
+              {
+                "part": "ps7bpyk",
+                "attend": "element"
+              }
+            ],
+            [
+              2.7,
+              "Rare large copies spread across many cheap appends, giving fewer than two copies per append",
+              {
+                "part": "pbi2ty8",
+                "attend": "element"
+              }
+            ],
+            [
+              13.3,
+              "The three real growth factors listed",
+              {
+                "part": "p7ik05y",
+                "attend": "capacity"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "1 + 2 + 4 + 8 = 15",
+              {
+                "part": "ps7bpyk"
+              }
+            ],
+            [
+              2.7,
+              "fewer than 2n copies",
+              {
+                "part": "pbi2ty8"
+              }
+            ],
+            [
+              11.1,
+              "amortised constant time",
+              {
+                "part": "p1fsdey"
+              }
+            ],
+            [
+              13.3,
+              "CPython ≈ 1.125×, ArrayList 1.5×, std::vector 1.5× or 2×",
+              {
+                "part": "p7ik05y"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "linear-search",
+          "title": "Checking every door",
+          "short": "Unsorted",
+          "start": 383.5,
+          "end": 399,
+          "category": "cost",
+          "chapter": "search",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "phfnxxg",
+              "say": "Last: finding a value when you don't know its index."
+            },
+            {
+              "id": "pgs08je",
+              "say": "In an unsorted array, you check element after element."
+            },
+            {
+              "id": "popbko9",
+              "say": "If the value is last or missing, that's all n: knocking on every door."
+            }
+          ],
+          "visuals": [
+            "4.7s Elements checked one at a time, in order",
+            "8.9s The worst case: every element checked; the street's doors knocked one by one"
+          ],
+          "motion": [],
+          "onScreen": [
+            "n checks"
+          ],
+          "composition": "",
+          "purpose": "Show that searching an unsorted array may check every element",
+          "assumes": [
+            "reading by index"
+          ],
+          "establishes": [
+            "finding a value in an unsorted array may take n checks"
+          ],
+          "link": "Sorting the array changes what each check can tell you.",
+          "keep": [
+            "Checks go one element at a time, in order",
+            "In the worst case, every element is checked"
+          ],
+          "thumb": 0.6387096774193549,
+          "beats": [
+            [
+              4.7,
+              "Elements checked one at a time, in order",
+              {
+                "part": "pgs08je",
+                "attend": "element"
+              }
+            ],
+            [
+              8.9,
+              "The worst case: every element checked; the street's doors knocked one by one",
+              {
+                "part": "popbko9",
+                "attend": "street"
+              }
+            ]
+          ],
+          "type": [
+            [
+              8.9,
+              "n checks",
+              {
+                "part": "popbko9"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "halving-idea",
+          "title": "Start in the middle",
+          "short": "Halving",
+          "start": 399,
+          "end": 416,
+          "category": "mechanism",
+          "chapter": "search",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pbant4v",
+              "say": "But suppose the array is already sorted, like residents listed alphabetically down the street."
+            },
+            {
+              "id": "pasybvu",
+              "say": "Check the middle first."
+            },
+            {
+              "id": "prcz9y2",
+              "say": "If your value is larger, the whole left half is ruled out."
+            },
+            {
+              "id": "p0c04us",
+              "say": "Each check discards half of what's left."
+            }
+          ],
+          "visuals": [
+            "0.0s A sorted array beside the street with residents in alphabetical order",
+            "6.4s The middle element checked",
+            "8.3s The left half ruled out; only the right half remains in the search range"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Introduce binary search on a sorted array",
+          "assumes": [
+            "the array is already sorted",
+            "reading any index is cheap"
+          ],
+          "establishes": [
+            "checking the middle of a sorted array discards half of the remaining range"
+          ],
+          "link": "The next scene runs a whole search.",
+          "keep": [
+            "The array is in increasing order",
+            "The ruled-out half is told apart from the remaining search range"
+          ],
+          "thumb": 0.43529411764705883,
+          "beats": [
+            [
+              0,
+              "A sorted array beside the street with residents in alphabetical order",
+              {
+                "part": "pbant4v",
+                "attend": "street"
+              }
+            ],
+            [
+              6.4,
+              "The middle element checked",
+              {
+                "part": "pasybvu",
+                "attend": "element"
+              }
+            ],
+            [
+              8.3,
+              "The left half ruled out; only the right half remains in the search range",
+              {
+                "part": "prcz9y2",
+                "attend": "search-range"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "binary-worked",
+          "title": "Finding forty-one",
+          "short": "Search",
+          "start": 416,
+          "end": 430,
+          "category": "mechanism",
+          "chapter": "search",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pgrs3b0",
+              "say": "Find forty-one among these sixteen sorted values."
+            },
+            {
+              "id": "pd7mg2b",
+              "say": "The middle is thirty: forty-one is larger, so go right."
+            },
+            {
+              "id": "p5hucei",
+              "say": "Forty-five: smaller, go left."
+            },
+            {
+              "id": "pln7xdv",
+              "say": "Thirty-eight: larger, go right."
+            },
+            {
+              "id": "pd89qr5",
+              "say": "And there's forty-one: four checks."
+            }
+          ],
+          "visuals": [
+            "0.0s Sixteen sorted values: 3, 7, 11, 15, 19, 22, 26, 30, 34, 38, 41, 45, 50, 54, 58, 63",
+            "3.3s 30 checked; the range narrows to the 8 values from 34 to 63",
+            "7.9s 45 checked; the range narrows to 34, 38, 41",
+            "9.8s 38 checked; the range narrows to 41 alone",
+            "11.7s 41 found after four checks"
+          ],
+          "motion": [],
+          "onScreen": [
+            "4 checks"
+          ],
+          "composition": "",
+          "purpose": "Work a binary search through step by step",
+          "assumes": [
+            "binary search discards half per check"
+          ],
+          "establishes": [
+            "finding 41 among sixteen sorted values takes four checks"
+          ],
+          "link": "Four checks for sixteen values; the next scene scales that up to a million.",
+          "keep": [
+            "All sixteen values stay readable, in order",
+            "Checks are 30, 45, 38, then 41",
+            "The range shrinks 16 → 8 → 3 → 1"
+          ],
+          "thumb": 0.6357142857142858,
+          "beats": [
+            [
+              0,
+              "Sixteen sorted values: 3, 7, 11, 15, 19, 22, 26, 30, 34, 38, 41, 45, 50, 54, 58, 63",
+              {
+                "part": "pgrs3b0",
+                "attend": "search-range"
+              }
+            ],
+            [
+              3.3,
+              "30 checked; the range narrows to the 8 values from 34 to 63",
+              {
+                "part": "pd7mg2b",
+                "attend": "search-range"
+              }
+            ],
+            [
+              7.9,
+              "45 checked; the range narrows to 34, 38, 41",
+              {
+                "part": "p5hucei",
+                "attend": "search-range"
+              }
+            ],
+            [
+              9.8,
+              "38 checked; the range narrows to 41 alone",
+              {
+                "part": "pln7xdv",
+                "attend": "search-range"
+              }
+            ],
+            [
+              11.7,
+              "41 found after four checks",
+              {
+                "part": "pd89qr5",
+                "attend": "element"
+              }
+            ]
+          ],
+          "type": [
+            [
+              11.7,
+              "4 checks",
+              {
+                "part": "pd89qr5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "million-search",
+          "title": "Twenty checks for a million",
+          "short": "Scale",
+          "start": 430,
+          "end": 442,
+          "category": "cost",
+          "chapter": "search",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p0f2ml4",
+              "say": "Halving shrinks the range fast: a million sorted elements need at most twenty checks."
+            },
+            {
+              "id": "p13pyby",
+              "say": "Unsorted, it could take a million."
+            },
+            {
+              "id": "pl9huns",
+              "pause": "the two check counts side by side",
+              "reason": "compare",
+              "seconds": 2
+            }
+          ],
+          "visuals": [
+            "0.0s A million-element range halving down to one in at most twenty steps",
+            "6.8s The unsorted worst case beside it: a million checks"
+          ],
+          "motion": [],
+          "onScreen": [
+            "sorted: at most 20 checks",
+            "unsorted: up to 1,000,000 checks"
+          ],
+          "composition": "",
+          "purpose": "Show how slowly the binary search check count grows",
+          "assumes": [
+            "binary search"
+          ],
+          "establishes": [
+            "a million sorted elements need at most 20 checks, against up to a million unsorted"
+          ],
+          "link": "That completes the operations, so the next scene puts them all together.",
+          "keep": [
+            "The sorted and unsorted counts are shown together",
+            "At most 20 against up to 1,000,000"
+          ],
+          "thumb": 0.65,
+          "beats": [
+            [
+              0,
+              "A million-element range halving down to one in at most twenty steps",
+              {
+                "part": "p0f2ml4",
+                "attend": "search-range"
+              }
+            ],
+            [
+              6.8,
+              "The unsorted worst case beside it: a million checks",
+              {
+                "part": "p13pyby",
+                "attend": "element"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "sorted: at most 20 checks",
+              {
+                "part": "p0f2ml4"
+              }
+            ],
+            [
+              6.8,
+              "unsorted: up to 1,000,000 checks",
+              {
+                "part": "p13pyby"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "recap",
+          "title": "The complete picture",
+          "short": "Recap",
+          "start": 442,
+          "end": 461.5,
+          "category": "recap",
+          "chapter": "recap",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p148kc2",
+              "say": "So, the complete picture."
+            },
+            {
+              "id": "pfo91ky",
+              "say": "Reading by index: a few fixed steps."
+            },
+            {
+              "id": "pcf149x",
+              "say": "Appending and removing the last element: cheap, even counting the occasional grow."
+            },
+            {
+              "id": "pr294oq",
+              "say": "Inserting or deleting near the front, and searching unsorted: work that grows with length."
+            },
+            {
+              "id": "powzgkw",
+              "say": "And sorted arrays search by halving."
+            }
+          ],
+          "visuals": [
+            "1.8s Read by index: base + index × size",
+            "5.0s Append and remove last: no other element moves; the rare grow averages out",
+            "10.4s Front insert, front delete and unsorted search: work that grows with the length",
+            "16.8s Sorted search: the range halving"
+          ],
+          "motion": [],
+          "onScreen": [
+            "read by index",
+            "append, remove last",
+            "insert or delete near front, unsorted search",
+            "sorted search: halving"
+          ],
+          "composition": "",
+          "purpose": "Gather which operations are cheap and which grow with the length",
+          "assumes": [
+            "every operation covered"
+          ],
+          "establishes": [
+            "the cheap and costly operations, side by side"
+          ],
+          "link": "All of these follow from one layout choice, which the closing scene names.",
+          "keep": [
+            "The cheap operations and the growing ones are grouped apart",
+            "Each operation's label is readable"
+          ],
+          "thumb": 0.5846153846153846,
+          "beats": [
+            [
+              1.8,
+              "Read by index: base + index × size",
+              {
+                "part": "pfo91ky",
+                "attend": "index"
+              }
+            ],
+            [
+              5,
+              "Append and remove last: no other element moves; the rare grow averages out",
+              {
+                "part": "pcf149x",
+                "attend": "capacity"
+              }
+            ],
+            [
+              10.4,
+              "Front insert, front delete and unsorted search: work that grows with the length",
+              {
+                "part": "pr294oq",
+                "attend": "element"
+              }
+            ],
+            [
+              16.8,
+              "Sorted search: the range halving",
+              {
+                "part": "powzgkw",
+                "attend": "search-range"
+              }
+            ]
+          ],
+          "type": [
+            [
+              1.8,
+              "read by index",
+              {
+                "part": "pfo91ky"
+              }
+            ],
+            [
+              5,
+              "append, remove last",
+              {
+                "part": "pcf149x"
+              }
+            ],
+            [
+              10.4,
+              "insert or delete near front, unsorted search",
+              {
+                "part": "pr294oq"
+              }
+            ],
+            [
+              16.8,
+              "sorted search: halving",
+              {
+                "part": "powzgkw"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "close",
+          "title": "One choice, every cost",
+          "short": "Close",
+          "start": 461.5,
+          "end": 474,
+          "category": "recap",
+          "chapter": "recap",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "peeiqjy",
+              "say": "It all follows from one choice: equal-sized elements, side by side from a base, like houses on our street."
+            },
+            {
+              "id": "p7ps0t9",
+              "say": "Next, linked lists make the opposite trade."
+            }
+          ],
+          "visuals": [
+            "0.0s The array's equal slots from the base beside the street's equal lots from the corner",
+            "12.0s A brief title card for the next video"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Next: linked lists"
+          ],
+          "composition": "",
+          "purpose": "Tie every result back to contiguous equal-sized layout and the street, and point to what comes next",
+          "assumes": [
+            "the recap"
+          ],
+          "establishes": [
+            "every cost comes from equal-sized elements side by side from a base"
+          ],
+          "link": "The series continues with linked lists.",
+          "keep": [
+            "The array and the street are seen together, slot for lot",
+            "Only a one-line pointer to linked lists, with no explanation of them"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "The array's equal slots from the base beside the street's equal lots from the corner",
+              {
+                "part": "peeiqjy",
+                "attend": "street"
+              }
+            ],
+            [
+              12,
+              "A brief title card for the next video",
+              {
+                "part": "p7ps0t9",
+                "at": "end",
+                "attend": "array"
+              }
+            ]
+          ],
+          "type": [
+            [
+              9.1,
+              "Next: linked lists",
+              {
+                "part": "p7ps0t9"
+              }
+            ]
+          ]
+        }
+      ],
+      "guidance": {
+        "prompt": 5,
+        "hash": "251c4813e4b8",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "at": 1791155676618,
+        "cost": 0.7403280000000001
+      }
+    },
+    {
+      "n": 1,
+      "parent": 0,
+      "at": 1791155807024,
+      "author": "creator",
+      "note": "Voice at 0.85 runs 12.3 s: trim trailing silence",
+      "scenes": [
+        "street"
+      ],
+      "changes": [
+        {
+          "scene": "street",
+          "field": "visuals",
+          "before": [
+            "0.0s A street of equal-width lots, numbered consecutively from the corner, the corner lot numbered 0",
+            "6.4s Lot 3 found as three lot-widths from the corner, without visiting lots 0 to 2"
+          ],
+          "after": [
+            "0.0s A street of equal-width lots, numbered consecutively from the corner, the corner lot numbered 0",
+            "5.8s Lot 3 found as three lot-widths from the corner, without visiting lots 0 to 2"
+          ]
+        },
+        {
+          "scene": "street",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "A street of equal-width lots, numbered consecutively from the corner, the corner lot numbered 0",
+              {
+                "part": "pew8lut",
+                "attend": "street"
+              }
+            ],
+            [
+              6.4,
+              "Lot 3 found as three lot-widths from the corner, without visiting lots 0 to 2",
+              {
+                "part": "p48eovb",
+                "attend": "street"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "A street of equal-width lots, numbered consecutively from the corner, the corner lot numbered 0",
+              {
+                "part": "pew8lut",
+                "attend": "street"
+              }
+            ],
+            [
+              5.8,
+              "Lot 3 found as three lot-widths from the corner, without visiting lots 0 to 2",
+              {
+                "part": "p48eovb",
+                "attend": "street"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "street",
+          "field": "duration",
+          "before": 16,
+          "after": 14.5
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "parent": 1,
+      "at": 1791155807062,
+      "author": "creator",
+      "note": "Voice at 0.85 runs 11.2 s plus a 2 s predict pause: trim trailing silence",
+      "scenes": [
+        "uneven-strings"
+      ],
+      "changes": [
+        {
+          "scene": "uneven-strings",
+          "field": "visuals",
+          "before": [
+            "0.0s A list holding a short word and a long paragraph",
+            "8.3s The mistaken picture: slots stretched to fit each string, marked as an expectation"
+          ],
+          "after": [
+            "0.0s A list holding a short word and a long paragraph",
+            "7.3s The mistaken picture: slots stretched to fit each string, marked as an expectation"
+          ]
+        },
+        {
+          "scene": "uneven-strings",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "A list holding a short word and a long paragraph",
+              {
+                "part": "p6j1q6p",
+                "attend": "object"
+              }
+            ],
+            [
+              8.3,
+              "The mistaken picture: slots stretched to fit each string, marked as an expectation",
+              {
+                "part": "pva7bey",
+                "attend": "element"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "A list holding a short word and a long paragraph",
+              {
+                "part": "p6j1q6p",
+                "attend": "object"
+              }
+            ],
+            [
+              7.3,
+              "The mistaken picture: slots stretched to fit each string, marked as an expectation",
+              {
+                "part": "pva7bey",
+                "attend": "element"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "uneven-strings",
+          "field": "duration",
+          "before": 17,
+          "after": 15
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "parent": 2,
+      "at": 1791155807098,
+      "author": "creator",
+      "note": "Voice at 0.85 runs 14.7 s: trim trailing silence",
+      "scenes": [
+        "full-array"
+      ],
+      "changes": [
+        {
+          "scene": "full-array",
+          "field": "visuals",
+          "before": [
+            "0.0s An array with all eight slots filled",
+            "4.2s The memory just past the last slot, owned by something else",
+            "13.4s The lot past the end of the street with a shop on it"
+          ],
+          "after": [
+            "0.0s An array with all eight slots filled",
+            "3.8s The memory just past the last slot, owned by something else",
+            "12.3s The lot past the end of the street with a shop on it"
+          ]
+        },
+        {
+          "scene": "full-array",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "An array with all eight slots filled",
+              {
+                "part": "parkid0",
+                "attend": "capacity"
+              }
+            ],
+            [
+              4.2,
+              "The memory just past the last slot, owned by something else",
+              {
+                "part": "psot50z",
+                "attend": "memory"
+              }
+            ],
+            [
+              13.4,
+              "The lot past the end of the street with a shop on it",
+              {
+                "part": "psvp5f1",
+                "attend": "street"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "An array with all eight slots filled",
+              {
+                "part": "parkid0",
+                "attend": "capacity"
+              }
+            ],
+            [
+              3.8,
+              "The memory just past the last slot, owned by something else",
+              {
+                "part": "psot50z",
+                "attend": "memory"
+              }
+            ],
+            [
+              12.3,
+              "The lot past the end of the street with a shop on it",
+              {
+                "part": "psvp5f1",
+                "attend": "street"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "full-array",
+          "field": "type",
+          "before": [
+            [
+              4.2,
+              "capacity: 8",
+              {
+                "part": "psot50z"
+              }
+            ]
+          ],
+          "after": [
+            [
+              3.8,
+              "capacity: 8",
+              {
+                "part": "psot50z"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "full-array",
+          "field": "duration",
+          "before": 18,
+          "after": 16.5
+        }
+      ]
+    }
+  ]
+}

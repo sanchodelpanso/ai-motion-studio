@@ -108,13 +108,14 @@ export function useEngine({ tools }: { tools: boolean }): EngineChoice {
 }
 
 /** The engine, model and effort pickers, and why the chosen engine cannot be used when it cannot. */
-export function EnginePicker({ choice, disabled }: { choice: EngineChoice; disabled?: boolean }) {
+/** `engines`: the ones this run can use, when not every engine will do. */
+export function EnginePicker({ choice, disabled, engines = ['claude', 'codex', 'ollama'] }: { choice: EngineChoice; disabled?: boolean; engines?: readonly ShotEngine[] }) {
   const p = choice.picker, { connection } = p;
   return (
     <>
       <div className="engine">
         <div className="seg-btns" role="radiogroup" aria-label="Engine">
-          {(['claude', 'codex', 'ollama'] as const).map(e => <button key={e} type="button" role="radio" aria-checked={p.engine === e} disabled={disabled} onClick={() => p.setEngine(e)}>{ENGINE_LABEL[e]}</button>)}
+          {engines.map(e => <button key={e} type="button" role="radio" aria-checked={p.engine === e} disabled={disabled} onClick={() => p.setEngine(e)}>{ENGINE_LABEL[e]}</button>)}
         </div>
         {p.engine === 'claude' && <>
           <select aria-label="Claude model" value={p.claudeModel} onChange={e => p.setClaudeModel(e.target.value)} disabled={disabled}>

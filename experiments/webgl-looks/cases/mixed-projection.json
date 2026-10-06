@@ -1,0 +1,34 @@
+{
+ "id": "mixed-projection",
+ "title": "Calibrated cylinder and authored-isometric box under one camera",
+ "gate": 2,
+ "kind": "webgl",
+ "webgl": {
+  "look": "white-blue-isomentrics-v1",
+  "scene": "mixed-projection"
+ },
+ "times": [
+  0
+ ],
+ "duration": 1,
+ "canvas": {
+  "fixture": "white-blue-isomentrics--v1--shards-split-apart",
+  "plain": "#F6F7F9",
+  "code": "function draw(c, s, d) {\n  _cylSide(c, 480, 540, 100, 50, 140, P.side);\n  c.beginPath(); c.ellipse(480, 400, 100, 50, 0, 0, Math.PI * 2); c.fillStyle = P.top; c.fill();\n  const Pt = (u, v, z) => isoP(1080, 540, 1, u, v, z), hw = 150, hd = 110, h = 140;\n  _poly(c, [Pt(-hw, hd, 0), Pt(hw, hd, 0), Pt(hw, hd, h), Pt(-hw, hd, h)], P.face);\n  _poly(c, [Pt(hw, hd, 0), Pt(hw, -hd, 0), Pt(hw, -hd, h), Pt(hw, hd, h)], P.side);\n  _poly(c, [Pt(-hw, -hd, h), Pt(hw, -hd, h), Pt(hw, hd, h), Pt(-hw, hd, h)], P.top);\n}"
+ },
+ "regions": {
+  "cylinder": [
+   370,
+   340,
+   220,
+   260
+  ],
+  "box": [
+   830,
+   280,
+   500,
+   300
+  ]
+ },
+ "note": "The 30° camera preserves 2:1 circular tops; the fixed box basis preserves isoP's ±30° axes."
+}

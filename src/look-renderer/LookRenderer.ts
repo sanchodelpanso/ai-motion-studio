@@ -10,6 +10,7 @@
 import * as THREE from 'three';
 import { add, orbitBasis, pixelsPerUnit, project, scale, unprojectToPlane, type OrbitState, type Vec3 } from './camera.ts';
 import { hexToRgb } from './color.ts';
+import { transformGeometry, transformVector } from './geometry-transform.ts';
 import { paintOf, placePaint, surfaceMaterial, type Paint } from './materials.ts';
 import { sample, type FrameState } from './sample.ts';
 import type { Look, Scene, SceneNode } from './schema.ts';
@@ -30,7 +31,7 @@ export interface RenderOptions {
 }
 
 interface Painted { material: THREE.ShaderMaterial; paint: Paint }
-interface Body { node: Extract<SceneNode, { kind: 'box' | 'cylinder' }>; object: THREE.Object3D; parts: Painted[]; halfWorld: number; height: number; order: number }
+interface Body { node: Extract<SceneNode, { kind: 'box' | 'cylinder' }>; object: THREE.Object3D; parts: Painted[]; halfWorld: number; transform?: Look['geometryTransforms'][string]; order: number }
 interface Stroke { node: Extract<SceneNode, { kind: 'circle-stroke' }>; mesh: THREE.Mesh; part: Painted; front: boolean; order: number }
 
 const isOpaque = (p: Paint) => p.kind === 'solid' ? p.rgba[3] >= 1 : p.stops.every(s => s.rgba[3] >= 1);
@@ -85,17 +86,26 @@ export class LookRenderer {
     (this.background.uniforms.uColor.value as THREE.Vector3).set(...hexToRgb(look.palette[scene.background.color]));
     scene.nodes.forEach((node, order) => {
       if (node.kind === 'box') {
-        const geometry = new THREE.BoxGeometry(...node.size);
-        const m = look.materials[node.material];
+        const transform = node.geometryTransform ? look.geometryTransforms[node.geometryTransform] : undefined;
+        const geometry = transformGeometry(new THREE.BoxGeometry(...node.size), transform);
         // BoxGeometry's groups run +x, -x, +y, -y, +z, -z; a face-palette paints each its own colour.
-        const paints: Paint[] = m.model === 'face-palette'
-          ? (['positiveX', 'negativeX', 'positiveY', 'negativeY', 'positiveZ', 'negativeZ'] as const).map(f => paintOf(look, { model: 'solid', color: m.faces[f] ?? Object.values(m.faces)[0]! }))
-          : [paintOf(look, m)];
+        const faces = ['positiveX', 'negativeX', 'positiveY', 'negativeY', 'positiveZ', 'negativeZ'] as const;
+        let paints: Paint[];
+        if (typeof node.material !== 'string') {
+          const faceMaterials = node.material;
+          paints = faces.map(f => paintOf(look, faceMaterials[f]));
+        }
+        else {
+          const m = look.materials[node.material];
+          paints = m.model === 'face-palette'
+            ? faces.map(f => paintOf(look, { model: 'solid', color: m.faces[f] ?? Object.values(m.faces)[0]! }))
+            : [paintOf(look, m)];
+        }
         const parts = paints.map(paint => ({ paint, material: surfaceMaterial(paint, !isOpaque(paint)) }));
         const mesh = new THREE.Mesh(geometry, parts.length === 6 ? parts.map(p => p.material) : parts[0].material);
         // Leave world bodies at the same renderOrder so Three sorts transparency by camera depth.
         this.bodyScene.add(mesh);
-        this.bodies.push({ node, object: mesh, parts, halfWorld: node.size[0] / 2, height: node.size[1], order });
+        this.bodies.push({ node, object: mesh, parts, halfWorld: node.size[0] / 2, transform, order });
       } else if (node.kind === 'cylinder') {
         const refs = typeof node.material === 'string' ? { side: node.material, top: node.material, bottom: node.material } : node.material;
         const segments = node.segments ?? CYLINDER_SEGMENTS;
@@ -111,7 +121,7 @@ export class LookRenderer {
         if (refs.top) addPart(new THREE.CircleGeometry(node.radius, segments).rotateX(-Math.PI / 2).translate(0, node.height / 2, 0), refs.top);
         if (refs.bottom) addPart(new THREE.CircleGeometry(node.radius, segments).rotateX(Math.PI / 2).translate(0, -node.height / 2, 0), refs.bottom);
         this.bodyScene.add(group);
-        this.bodies.push({ node, object: group, parts, halfWorld: node.radius, height: node.height, order });
+        this.bodies.push({ node, object: group, parts, halfWorld: node.radius, order });
       } else if (node.kind === 'circle-stroke') {
         const front = node.arc === 'view-front';
         const paint = paintOf(look, node.material), material = strokeMaterial(paint, node.surface);
@@ -198,10 +208,11 @@ export class LookRenderer {
       const n = b.node, shadow = n.shadow, st = state.nodes.get(n.id)!;
       if (!shadow || st.opacity <= 0) continue;
       const style = look.shadows[shadow.style];
-      const baseY = st.world[1] - b.height / 2;
+      const baseOffset = n.kind === 'cylinder' ? [0, -n.height / 2, 0] as Vec3 : transformVector(b.transform, [0, -n.size[1] / 2, 0]);
+      const baseY = st.world[1] + baseOffset[1];
       const footprint: Vec3[] = n.kind === 'cylinder'
         ? Array.from({ length: shadow.segments ?? 12 }, (_, i) => { const a = i / (shadow.segments ?? 12) * Math.PI * 2; return [st.world[0] + Math.cos(a) * n.radius, baseY, st.world[2] + Math.sin(a) * n.radius] as Vec3; })
-        : [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sz]) => [st.world[0] + sx * n.size[0] / 2, baseY, st.world[2] + sz * n.size[2] / 2] as Vec3);
+        : [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sz]) => add(st.world, transformVector(b.transform, [sx * n.size[0] / 2, -n.size[1] / 2, sz * n.size[2] / 2])));
       const swept = footprint.map(p => add(p, [shadow.sweep[0], 0, shadow.sweep[1]]));
       const hull = convexHull([...footprint, ...swept].map(toDevice));
       const pad = Math.ceil(style.blur * 3) + 2;

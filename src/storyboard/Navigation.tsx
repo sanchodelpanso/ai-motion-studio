@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useUIState } from './ui-state.tsx';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
 
 export const WORKSPACES = [
   { id: 'review', label: 'Review' },
   { id: 'plan', label: 'Plan' },
   { id: 'scenes', label: 'All scenes' },
+  { id: 'sketch', label: 'Sketch' },
   { id: 'animatic', label: '2D animatic' },
   { id: 'sequence', label: '3D sequence' },
   { id: 'voice', label: 'Voice-over' },
@@ -32,11 +34,12 @@ export function Tabs<T extends string>({ id, label, items, value, onChange }: {
   </div>;
 }
 
-export function SceneNavigator({ doc, index, built, onSelect }: {
+export function SceneNavigator({ doc, index, built, onSelect, statuses }: {
+  statuses?: { label: string; detail: string; tone: string }[];
   doc: StoryboardDoc; index: number; built: boolean[]; onSelect(index: number): void;
 }) {
-  const [query, setQuery] = useState('');
-  const [chapter, setChapter] = useState('');
+  const [query, setQuery] = useUIState(doc.id, 'scene-search', '');
+  const [chapter, setChapter] = useUIState(doc.id, 'scene-chapter', '', v => !v || doc.chapters.some(c => c.id === v));
   const list = useRef<HTMLDivElement>(null);
   const needle = query.trim().toLocaleLowerCase();
   const scenes = doc.scenes.map((scene, i) => ({ scene, i })).filter(({ scene, i }) =>
@@ -70,13 +73,13 @@ export function SceneNavigator({ doc, index, built, onSelect }: {
     </div>
     <div className="scene-list" ref={list}>
       {scenes.map(({ scene, i }) => <button key={scene.id} className="scene-item" aria-current={i === index ? 'true' : undefined}
-        aria-label={`Go to scene ${i + 1}: ${scene.title}`} onClick={() => onSelect(i)} style={{ '--cat': doc.categories[scene.category]?.color } as CSSProperties}>
+        title={statuses?.[i]?.detail} aria-label={`Go to scene ${i + 1}: ${scene.title}${statuses?.[i] ? `, ${statuses[i].label}` : ''}`} onClick={() => onSelect(i)} style={{ '--cat': doc.categories[scene.category]?.color } as CSSProperties}>
         <span className="scene-number">{pad2(i + 1)}</span>
-        <span className="scene-copy"><strong>{scene.short || scene.title}</strong><span>{timecode(scene.start)} <span aria-hidden="true">·</span> {durationOf(scene)}s{scene.hero ? ' · Hero' : ''}</span></span>
-        {built[i] && <span className="scene-built" title="Built in 3D">3D</span>}
+        <span className="scene-copy"><strong>{scene.short || scene.title}</strong><span>{timecode(scene.start)} <span aria-hidden="true">·</span> {durationOf(scene)}s{scene.hero ? ' · Hero' : ''}</span>{statuses?.[i] && <span className={`scene-status ${statuses[i].tone}`}>{statuses[i].label}</span>}</span>
+        {!statuses && built[i] && <span className="scene-built" title="Built in 3D">3D</span>}
       </button>)}
       {!scenes.length && <div className="scene-empty"><p>No scenes found.</p><button className="quiet" onClick={() => { setQuery(''); setChapter(''); }}>Clear filters</button></div>}
     </div>
-    <div className="scene-browser-footer">Scene {pad2(index + 1)} of {doc.scenes.length}<span>{built.filter(Boolean).length} ready in 3D</span></div>
+    <div className="scene-browser-footer">Scene {pad2(index + 1)} of {doc.scenes.length}{!statuses && <span>{built.filter(Boolean).length} ready in 3D</span>}</div>
   </aside>;
 }

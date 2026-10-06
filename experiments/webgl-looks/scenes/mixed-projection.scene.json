@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 1,
+ "id": "mixed-projection",
+ "look": "white-blue-isomentrics-v1",
+ "frame": {
+  "width": 1600,
+  "height": 900
+ },
+ "duration": 1,
+ "seed": 1,
+ "background": {
+  "color": "bg",
+  "space": "screen"
+ },
+ "nodes": [
+  {
+   "id": "drum",
+   "kind": "cylinder",
+   "radius": 100,
+   "height": 161.6581,
+   "position": [
+    -320,
+    80.8291,
+    180
+   ],
+   "material": {
+    "side": "flat-side",
+    "top": "flat-top"
+   }
+  },
+  {
+   "id": "box",
+   "kind": "box",
+   "size": [
+    300,
+    140,
+    220
+   ],
+   "position": [
+    280,
+    80.829,
+    180
+   ],
+   "material": {
+    "positiveX": "flat-side",
+    "negativeX": "flat-side",
+    "positiveY": "flat-top",
+    "negativeY": "flat-top",
+    "positiveZ": "flat-face",
+    "negativeZ": "flat-face"
+   },
+   "geometryTransform": "true-isometric"
+  }
+ ],
+ "graphics": [],
+ "camera": {
+  "projection": "orthographic",
+  "rig": "orbit",
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "distance": 3000,
+  "yawDeg": 0,
+  "elevationDeg": 30,
+  "viewHeight": 900,
+  "near": 1,
+  "far": 6000
+ },
+ "tracks": []
+}

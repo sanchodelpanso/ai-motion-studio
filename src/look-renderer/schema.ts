@@ -14,6 +14,14 @@ const positive = finite.positive();
 const unit = finite.min(0).max(1);
 export const id = z.string().regex(/^[a-z0-9][a-z0-9-]*(\/[a-z0-9][a-z0-9-]*)*$/, 'ids are lowercase words joined by "-" or "/"');
 const hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'colours are #RRGGBB');
+const basis = z.tuple([vec3, vec3, vec3]).superRefine((b, ctx) => {
+  const [x, y, z] = b;
+  const det = x[0] * (y[1] * z[2] - y[2] * z[1]) - y[0] * (x[1] * z[2] - x[2] * z[1]) + z[0] * (x[1] * y[2] - x[2] * y[1]);
+  if (Math.abs(det) < 1e-6) ctx.addIssue({ code: 'custom', message: 'basis axes must be independent' });
+  if (Math.abs(x[1]) > 1e-6 || Math.abs(z[1]) > 1e-6 || Math.abs(y[0]) > 1e-6 || Math.abs(y[2]) > 1e-6 || y[1] <= 0) {
+    ctx.addIssue({ code: 'custom', message: 'v1 geometry transforms keep X/Z on the ground and map +Y straight up' });
+  }
+});
 
 /** A gradient stop: where (0–1), which palette colour, and its alpha when it is not opaque. */
 const stop = z.union([z.tuple([unit, id]), z.tuple([unit, id, unit])]);
@@ -43,6 +51,8 @@ export const LookSchema = z.strictObject({
   palette: z.record(id, hex),
   materials: z.record(id, z.record(z.string(), z.unknown())),
   shadows: z.record(id, z.record(z.string(), z.unknown())).default({}),
+  /** Named, calibrated form transforms. Scene authors select one by role instead of writing matrices. */
+  geometryTransforms: z.record(id, z.strictObject({ basis })).default({}),
   textStyles: z.record(id, z.strictObject({
     fontFamily: z.string().min(1), fontWeight: z.number().int().min(1).max(1000), fontSize: positive,
     units: z.literal('logical-px'), color: id, align: z.enum(['left', 'center', 'right']),
@@ -66,12 +76,16 @@ const nodeBase = {
   /** Multiplies into its children's, as Canvas globalAlpha does. */
   opacity: unit.optional(),
 };
+const boxFaces = z.strictObject({
+  positiveX: id, negativeX: id, positiveY: id, negativeY: id, positiveZ: id, negativeZ: id,
+});
 /** Node shapes by kind. The kind is checked against the registry first, so an unknown one is "unsupported". */
 export const NodeSchemas = {
   group: z.strictObject({ ...nodeBase, kind: z.literal('group'), position: vec3 }),
   box: z.strictObject({
     ...nodeBase, kind: z.literal('box'),
-    size: vec3.refine(v => v.every(n => n > 0), 'sizes must be positive'), position: vec3, material: id, shadow: castShadow.optional(),
+    size: vec3.refine(v => v.every(n => n > 0), 'sizes must be positive'), position: vec3,
+    material: z.union([id, boxFaces]), geometryTransform: id.optional(), shadow: castShadow.optional(),
   }),
   /** A cylinder standing on local Y, positioned by its centre. Its caps are drawn only when they have a material. */
   cylinder: z.strictObject({
@@ -135,6 +149,7 @@ export const SceneSchema = z.strictObject({
 
 export type Material = { [K in keyof typeof MaterialSchemas]: z.infer<typeof MaterialSchemas[K]> }[keyof typeof MaterialSchemas];
 export type Shadow = z.infer<typeof ShadowSchemas['swept-hull']>;
+export type GeometryTransform = z.infer<typeof LookSchema>['geometryTransforms'][string];
 export type Look = Omit<z.infer<typeof LookSchema>, 'materials' | 'shadows'> & { materials: Record<string, Material>; shadows: Record<string, Shadow> };
 export type SceneNode = { [K in keyof typeof NodeSchemas]: z.infer<typeof NodeSchemas[K]> }[keyof typeof NodeSchemas];
 export type Graphic = z.infer<typeof GraphicSchemas['text']>;

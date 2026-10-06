@@ -8,6 +8,7 @@ import { BOARD_MINUTES } from '../src/storyboard/generate.ts';
 import { animaticJobStatus, cancelAnimaticJob, restoreAnimatic, startAnimaticJob } from './animatic-job.ts';
 import { boardJobStatus, cancelBoardJob, startBoardJob } from './storyboard-job.ts';
 import { removeStoryboard } from './storyboard-delete.ts';
+import { webglBusyUnder } from './webgl-job.ts';
 import { voiceJobStatus } from './voice.ts';
 import { readSceneEdit } from '../src/storyboard/edit.ts';
 import { LOOK_ID, MAX_LOOK_MOMENTS, MAX_LOOK_PICKS, MAX_NOTE_CHARS, NOTE_ID, briefErrors, checkStoryboard, durationOf, mergeStoryboard, openNotes, sameMoments, scenesIn, type LookRender, type LookVariant, type LookPick, type StoryboardDoc, type StoryboardPatch } from '../src/storyboard/types.ts';
@@ -17,6 +18,8 @@ import { listLibraryLooks } from './look-library-store.ts';
 import { cancelMockJob, mockJobStatus, saveMockScene, startMockJob } from './mock-job.ts';
 import { activityOf, during } from './activity.ts';
 import { cancelLook2DJob, deleteLook2D, look2DJobStatus, restoreLook2DScene, startLook2DJob, useLook2D } from './look2d-job.ts';
+import { discardSpecialistProposal, keepSpecialistProposal, specialistStatus, startSpecialists } from './specialist-review.ts';
+import { SPECIALISTS } from '../src/storyboard/specialists.ts';
 import { acceptPlan, acceptPreparation, changeFindings, discardPreparation, editPlan, importCut, prepareForReview, readPreparationProposal, readRevisions, rewriteScene, type FindingChange } from './plan-review.ts';
 import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
@@ -94,13 +97,17 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   GET   /api/storyboards/<name>/prepare    the preparation proposed and not kept yet ({proposal: … | null})
  *   POST  /api/storyboards/<name>/prepare    a plan from before planning v5 prepared for review: entities, links, anchors
  *   POST  /api/storyboards/<name>/prepare/accept   {revision}: keep it as one revision · /prepare/discard: drop it
+ *   GET   /api/storyboards/<name>/specialists       the opening and connections reviews, newest first, and which are running
+ *   POST  /api/storyboards/<name>/specialists/run   SpecialistRun: start one specialist or both (202; the page polls)
+ *   POST  /api/storyboards/<name>/specialists/keep  {review, proposal}: keep a proposal as one revision · …/discard: drop it
  *   POST  /api/storyboards/<name>/sketch     MockRequest: sketch the mock (all, some or the stale scenes)
  *   GET   /api/storyboards/<name>/sketch/status, POST …/sketch/cancel
  *   POST  /api/storyboards/<name>/sketch/plan  {scene, plan}: a scene's mock plan fixed by hand
  *   POST  /api/storyboards/<name>/look2d     Look2DRequest: try a look in 2D, draw more scenes in one, or connect them
  *   GET   /api/storyboards/<name>/look2d/status, POST …/look2d/cancel
  *   POST  /api/storyboards/<name>/look2d/use      {look}: produce the video in that 2D look ({} for none)
- *   POST  /api/storyboards/<name>/look2d/delete   {look}; …/look2d/restore {look, scene}: put back a scene's previous drawing
+ *   POST  /api/storyboards/<name>/look2d/delete   {look}; …/look2d/restore {look, scene, index?}: put back one of a scene's
+ *                                                 earlier drawings (0: the newest)
  *   POST  /api/animatics/start           AnimaticRequest: draw a storyboard's 2D animatic, some of its scenes again, or redo its look
  *   GET   /api/animatics/<board>/status  the animatic being drawn, and the last result
  *   POST  /api/animatics/cancel          {board}
@@ -174,7 +181,8 @@ export function storyboardApi(): Plugin {
             if (what === 'delete') return reply(res, 200, await deleteLook2D(name, body.look!));
             if (what === 'restore') {
               if (typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which scene.' });
-              return reply(res, 200, await restoreLook2DScene(name, body.look!, body.scene));
+              const index = (body as { index?: unknown }).index;
+              return reply(res, 200, await restoreLook2DScene(name, body.look!, body.scene, Number.isInteger(index) && (index as number) >= 0 ? index as number : 0));
             }
             if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
             if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
@@ -212,13 +220,14 @@ export function storyboardApi(): Plugin {
           }
 
           // Reviewing a planned storyboard, and its sketch mock.
-          const sub = /^\/api\/storyboards\/([^/]+)\/(edit|rewrite|revisions|activity|findings|accept|prepare|prepare\/accept|prepare\/discard|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
+          const sub = /^\/api\/storyboards\/([^/]+)\/(edit|rewrite|revisions|activity|findings|accept|prepare|prepare\/accept|prepare\/discard|specialists|specialists\/run|specialists\/keep|specialists\/discard|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
           if (sub) {
             const name = decodeURIComponent(sub[1]), what = sub[2];
             if (what === 'revisions' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, await readRevisions(name)); }
             if (what === 'sketch/status' && req.method === 'GET') return reply(res, 200, mockJobStatus(name));
             if (what === 'activity' && req.method === 'GET') return reply(res, 200, activityOf(name));
             if (what === 'prepare' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, { proposal: await readPreparationProposal(name) }); }
+            if (what === 'specialists' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, await specialistStatus(name)); }
             if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
             if (what === 'sketch/cancel') return reply(res, 200, { ok: cancelMockJob(name) });
             const body = JSON.parse(await readBody(req)) as Record<string, unknown>;
@@ -248,6 +257,19 @@ export function storyboardApi(): Plugin {
             }
             if (what === 'findings') return reply(res, 200, await changeFindings(name, body as FindingChange));
             if (what === 'prepare') return reply(res, 200, await during(name, 'Preparing the plan for review', () => prepareForReview(name)));
+            if (what === 'specialists/run') {
+              const kind = body.kind === undefined ? undefined : SPECIALISTS.find(k => k === body.kind);
+              const engine = body.engine === undefined ? undefined : (['claude', 'codex'] as const).find(e => e === body.engine);
+              if ((body.kind !== undefined && !kind) || (body.engine !== undefined && !engine)) return reply(res, 400, { error: `Run ${SPECIALISTS.join(' or ')}, on claude or codex.` });
+              if ([body.model, body.effort].some(v => v !== undefined && typeof v !== 'string')) return reply(res, 400, { error: 'model and effort are strings.' });
+              storyboardPath(name);
+              return reply(res, 202, { started: startSpecialists(name, { ...(kind && { kind }), ...(engine && { engine }), ...(typeof body.model === 'string' && { model: body.model }), ...(typeof body.effort === 'string' && { effort: body.effort }) }) });
+            }
+            if (what === 'specialists/keep' || what === 'specialists/discard') {
+              if (typeof body.review !== 'string' || typeof body.proposal !== 'string') return reply(res, 400, { error: 'Say which review and proposal.' });
+              if (what === 'specialists/keep') return reply(res, 200, await keepSpecialistProposal(name, body.review, body.proposal));
+              await discardSpecialistProposal(name, body.review, body.proposal); return reply(res, 200, { ok: true });
+            }
             if (what === 'prepare/discard') {
               if (typeof body.proposal !== 'string') return reply(res, 400, { error: 'Say which preparation you reviewed.' });
               await discardPreparation(name, body.proposal); return reply(res, 200, { ok: true });
@@ -310,6 +332,7 @@ export function storyboardApi(): Plugin {
                 animaticJobStatus(name).job && 'Its 2D animatic is being drawn',
                 mockJobStatus(name).job && 'Its sketch is being drawn',
                 look2DJobStatus(name).job && 'It is being drawn in a look',
+                webglBusyUnder({ board: name }) && 'It is being rerendered with WebGL',
               ].find(Boolean);
               if (busy) return reply(res, 409, { error: `${busy}. Stop that first, then delete it.` });
               return reply(res, 200, { removed: await removeStoryboard(name) });

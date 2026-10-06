@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { compare, comparisonStatus, meetsTargets, type Frame } from '../look-lab/compare.ts';
+import { project, type OrbitState } from './camera.ts';
+import { transformVector } from './geometry-transform.ts';
 import { MAX_GRADIENT_STOPS, MAX_SHADOW_BLUR_RADIUS, MAX_SHADOW_HULL_POINTS, MAX_SHADOW_SEGMENTS } from './registry.ts';
 import { paintOf, paintUniforms } from './materials.ts';
 import { trackValue } from './sample.ts';
@@ -11,7 +13,8 @@ import { validateLook, validateScene } from './validate.ts';
 const look: Look = {
   schemaVersion: 1, id: 'test', palette: { paper: '#FFFFFF', red: '#FF0000' },
   materials: { fill: { model: 'solid', color: 'red' } },
-  shadows: { soft: { model: 'swept-hull', color: 'red', opacity: 0.5, blur: 9, blurUnits: 'output-px' } }, textStyles: {},
+  shadows: { soft: { model: 'swept-hull', color: 'red', opacity: 0.5, blur: 9, blurUnits: 'output-px' } },
+  geometryTransforms: {}, textStyles: {},
 };
 const scene: Scene = {
   schemaVersion: 1, id: 'test', look: 'test', frame: { width: 1600, height: 900 }, duration: 1, seed: 1,
@@ -49,6 +52,33 @@ test('accepted shadow footprints and blur stay within the GPU limits', () => {
   assert(validateLook(recipe).ok);
   recipe.shadows.soft.blur += 1;
   assert(validateLook(recipe).findings.some(f => f.path === '$.shadows.soft.blur'));
+});
+
+test('true-isometric authored axes reproduce isoBox at the 30 degree reference camera', () => {
+  const c: OrbitState = { target: [0, 0, 0], distance: 3000, yawDeg: 0, elevationDeg: 30, viewHeight: 900, near: 1, far: 6000 };
+  const frame = { width: 1600, height: 900 };
+  const transform = { basis: [[Math.cos(Math.PI / 6), 0, 1], [0, 1 / Math.cos(Math.PI / 6), 0], [-Math.cos(Math.PI / 6), 0, 1]] as [[number, number, number], [number, number, number], [number, number, number]] };
+  const origin = project(c, [0, 0, 0], frame);
+  const delta = (axis: [number, number, number]) => {
+    const p = project(c, transformVector(transform, axis), frame);
+    return p.map((v, i) => v - origin[i]);
+  };
+  const close = (actual: number[], expected: number[]) => actual.forEach((v, i) => assert(Math.abs(v - expected[i]) < 1e-9, `${v} != ${expected[i]}`));
+  close(delta([1, 0, 0]), [Math.cos(Math.PI / 6), 0.5]);
+  close(delta([0, 0, 1]), [-Math.cos(Math.PI / 6), 0.5]);
+  close(delta([0, 1, 0]), [0, -1]);
+});
+
+test('geometry transforms must be valid look recipes and named by the scene', () => {
+  const recipe = structuredClone(look) as unknown as Record<string, unknown>;
+  recipe.geometryTransforms = { flat: { basis: [[1, 0, 0], [0, 1, 0], [2, 0, 0]] } };
+  assert(validateLook(recipe).findings.some(f => f.path.startsWith('$.geometryTransforms.flat.basis')));
+
+  const raw = structuredClone(scene);
+  raw.nodes = [{ id: 'body', kind: 'box', size: [10, 10, 10], position: [0, 0, 0], material: 'fill', geometryTransform: 'missing' }];
+  const checked = validateScene(raw, look);
+  assert.equal(checked.ok, false);
+  assert(checked.findings.some(f => f.path === '$.nodes[0].geometryTransform'));
 });
 
 test('track values obey the static property domains and report their JSON paths', () => {

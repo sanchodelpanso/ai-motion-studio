@@ -142,7 +142,11 @@ export function validateScene(raw: unknown, look?: Look): Checked<Scene> {
     };
     nodes.forEach((n, id) => {
       const path = at(id);
-      if (n.kind === 'box') material(n.material, `${path}.material`, ['solid', 'face-palette', 'gradient']);
+      if (n.kind === 'box') {
+        const refs = typeof n.material === 'string' ? { material: n.material } : n.material;
+        for (const [face, ref] of Object.entries(refs)) material(ref, typeof n.material === 'string' ? `${path}.material` : `${path}.material.${face}`, ['solid', 'face-palette', 'gradient']);
+        if (n.geometryTransform && !(n.geometryTransform in look.geometryTransforms)) findings.push({ path: `${path}.geometryTransform`, kind: 'invalid', message: `geometry transform "${n.geometryTransform}" is not in the look` });
+      }
       if (n.kind === 'cylinder') {
         const parts = typeof n.material === 'string' ? { side: n.material, top: n.material, bottom: n.material } : n.material;
         for (const [part, ref] of Object.entries(parts)) if (ref) material(ref, typeof n.material === 'string' ? `${path}.material` : `${path}.material.${part}`, ['solid', 'gradient']);

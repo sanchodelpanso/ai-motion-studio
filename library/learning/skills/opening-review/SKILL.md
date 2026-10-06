@@ -1,0 +1,49 @@
+---
+name: opening-review
+description: How the opening specialist judges and rewrites the first scene of a planned explainer, so the video starts from somewhere the viewer already stands instead of out of nowhere.
+---
+# Opening review
+
+The first scene decides whether the viewer stays and whether they know what they are about to understand. A plan
+written scene by scene tends to start in the middle of the explanation: a term the viewer has not met, a claim
+with no question behind it, or a mechanism before any reason to care. Read the first scene as a viewer who has
+just pressed play and knows only what the brief says they know.
+
+## What a good opening does
+
+1. **Starts where the viewer already stands.** The first sentence is something this audience recognises: a
+   situation they have been in, something they have seen a program do, a concrete observation, a number that
+   surprises them. Never a definition, a new term, or a sentence that only makes sense once the video is done.
+2. **Asks the question the video answers, early.** Within the first two or three sentences the viewer can say in
+   their own words what they are about to find out. A question, a puzzle or a contrast ("item 3 and item 900,000
+   take the same time — how?") beats a promise ("today we will learn about arrays").
+3. **Makes it matter to this audience.** One sentence on why they should care: what it lets them do, what goes
+   wrong without it, where they will meet it. Specific to the audience in the brief, not "this is important".
+4. **Is concrete.** A particular example, value or scene the beats can show. Abstract openings ("Data structures
+   are fundamental to computing") give the picture nothing to draw and the viewer nothing to hold.
+5. **Is honest.** The video pays off every question and promise the opening makes, and nothing in the opening is
+   contradicted later. No invented statistic, no surprise the explanation does not deliver. Facts agree with the
+   brief.
+6. **Hands over to the second scene.** The opening's last sentence leads into the second scene's first sentence
+   as it stands: it names the first step of the answer, or says where the answer starts ("To see why, start with
+   how memory is numbered"). A viewer should hear the turn, not just see the cut.
+7. **Is short and gets out of the way.** About a tenth of the video. No throat-clearing: no "Welcome", no "In this
+   video", no "Have you ever wondered", no table of contents listing everything to come.
+
+## Respect the brief's hook
+
+- A supplied hook is used, in its spirit and close to its words.
+- Hook "none" means no attention-getter: the opening still starts from what the viewer knows and states plainly
+  what they will understand, in a sentence or two.
+- Hook "auto" leaves the choice to you, within the rules above.
+
+## When you rewrite
+
+- Rewrite the first scene only. Keep the part ids of sentences you keep or reword, write new sentences as plain
+  strings, and keep the beats anchored to parts that still exist (or give new beats for new sentences: every
+  beat shows something concrete that is being said).
+- Keep what the first scene establishes, unless the opening was establishing too much: a definition that belongs
+  in a later scene can go if a later scene already introduces it.
+- Two alternatives are better than one when there are two good ways in (a question from the viewer's own
+  experience, or a surprising contrast). Each must stand on its own; the creator keeps one.
+- When the opening already does all of this, say so and propose nothing.

@@ -1,0 +1,28 @@
+{
+ "id": "iso-box",
+ "title": "True-isometric box through a fixed geometry basis",
+ "gate": 2,
+ "kind": "webgl",
+ "webgl": {
+  "look": "white-blue-isomentrics-v1",
+  "scene": "iso-box"
+ },
+ "times": [
+  0
+ ],
+ "duration": 1,
+ "canvas": {
+  "fixture": "white-blue-isomentrics--v1--shards-split-apart",
+  "plain": "#F6F7F9",
+  "code": "function draw(c, s, d) {\n  const Pt = (u, v, z) => isoP(800, 540, 1, u, v, z), hw = 150, hd = 110, h = 140;\n  _poly(c, [Pt(-hw, hd, 0), Pt(hw, hd, 0), Pt(hw, hd, h), Pt(-hw, hd, h)], P.face);\n  _poly(c, [Pt(hw, hd, 0), Pt(hw, -hd, 0), Pt(hw, -hd, h), Pt(hw, hd, h)], P.side);\n  _poly(c, [Pt(-hw, -hd, h), Pt(hw, -hd, h), Pt(hw, hd, h), Pt(-hw, hd, h)], P.top);\n}"
+ },
+ "regions": {
+  "box": [
+   550,
+   280,
+   500,
+   300
+  ]
+ },
+ "note": "This isolates projection and flat face colour. The helper's bevel strokes are intentionally excluded from the Gate 2 geometry primitive."
+}

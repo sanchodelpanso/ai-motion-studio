@@ -1,0 +1,768 @@
+{
+  "board": "9-skills-of-the-future-the-lifecomp-map",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1791288131927,
+      "author": "plan",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "what-is-lifecomp",
+          "title": "A European map of soft skills",
+          "short": "LifeComp",
+          "start": 0,
+          "end": 16,
+          "category": "setup",
+          "chapter": "framework",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Fade up from black"
+          },
+          "narration": [
+            {
+              "id": "ppevubt",
+              "say": "LifeComp is a framework from the European Commission, published in 2020."
+            },
+            {
+              "id": "p7ptjx8",
+              "say": "Think soft skills, not hard skills."
+            },
+            {
+              "id": "p8qs9h6",
+              "say": "It names nine of them, sorted into three areas."
+            },
+            {
+              "id": "pphkzls",
+              "say": "Personal, social, and learning to learn."
+            },
+            {
+              "id": "pk3pigx",
+              "pause": "the three empty areas sit under LifeComp, each with room for three skills",
+              "reason": "transition",
+              "seconds": 1
+            }
+          ],
+          "visuals": [
+            "0.0s LifeComp appears, marked as a European Commission framework from 2020",
+            "5.1s LifeComp is placed on the soft skills side of a soft skills versus hard skills split",
+            "7.9s Nine empty skill slots appear under LifeComp, grouped three by three, with the skill count at 0 of 9",
+            "12.1s Each group of three takes its area name and colour, in order: personal, social, learning to learn",
+            "14.9s The three empty areas hold under LifeComp"
+          ],
+          "motion": [],
+          "onScreen": [
+            "LifeComp · European Commission · 2020",
+            "Soft skills",
+            "Personal · Social · Learning to learn"
+          ],
+          "composition": "",
+          "purpose": "Introduce LifeComp, its EU origin, and its shape: nine skills in three areas",
+          "assumes": [
+            "the difference between soft skills and hard skills"
+          ],
+          "establishes": [
+            "LifeComp is a European Commission framework from 2020",
+            "it names nine soft skills in three areas: personal, social, learning to learn"
+          ],
+          "link": "With the three areas named, the next scene fills the first one, personal, with its three skills.",
+          "keep": [
+            "LifeComp, European Commission and 2020 are readable",
+            "Exactly nine slots in three groups of three",
+            "Area names in order: personal, social, learning to learn, each in its legend colour",
+            "Every slot is visibly empty: no skill named yet"
+          ],
+          "thumb": 0.55625,
+          "beats": [
+            [
+              0,
+              "LifeComp appears, marked as a European Commission framework from 2020",
+              {
+                "part": "ppevubt",
+                "attend": "lifecomp"
+              }
+            ],
+            [
+              5.1,
+              "LifeComp is placed on the soft skills side of a soft skills versus hard skills split",
+              {
+                "part": "p7ptjx8",
+                "attend": "lifecomp"
+              }
+            ],
+            [
+              7.9,
+              "Nine empty skill slots appear under LifeComp, grouped three by three, with the skill count at 0 of 9",
+              {
+                "part": "p8qs9h6",
+                "attend": "skill"
+              }
+            ],
+            [
+              12.1,
+              "Each group of three takes its area name and colour, in order: personal, social, learning to learn",
+              {
+                "part": "pphkzls",
+                "attend": "personal"
+              }
+            ],
+            [
+              14.9,
+              "The three empty areas hold under LifeComp",
+              {
+                "part": "pk3pigx",
+                "attend": "lifecomp"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "LifeComp · European Commission · 2020",
+              {
+                "part": "ppevubt"
+              }
+            ],
+            [
+              5.1,
+              "Soft skills",
+              {
+                "part": "p7ptjx8"
+              }
+            ],
+            [
+              12.1,
+              "Personal · Social · Learning to learn",
+              {
+                "part": "pphkzls"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "personal-area",
+          "title": "Personal: managing yourself",
+          "short": "Personal",
+          "start": 16,
+          "end": 24,
+          "category": "area",
+          "chapter": "areas",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pahjy64",
+              "say": "First, the personal area: how you manage yourself."
+            },
+            {
+              "id": "ps4ythq",
+              "say": "Self-regulation."
+            },
+            {
+              "id": "p6yg283",
+              "say": "Flexibility."
+            },
+            {
+              "id": "p1yzqd5",
+              "say": "And wellbeing."
+            },
+            {
+              "id": "pcxp276",
+              "say": "Three skills down."
+            }
+          ],
+          "visuals": [
+            "0.0s The personal area is singled out from the three; the other two stay visible but empty",
+            "4.3s Self-regulation fills the first personal slot",
+            "4.8s Flexibility fills the second personal slot",
+            "5.3s Wellbeing fills the third personal slot",
+            "6.4s The skill count moves from 0 to 3 of 9"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Personal",
+            "Self-regulation",
+            "Flexibility",
+            "Wellbeing",
+            "3 of 9"
+          ],
+          "composition": "",
+          "purpose": "Fill the personal area with its three skills",
+          "assumes": [
+            "LifeComp has three areas of three skills"
+          ],
+          "establishes": [
+            "the personal area is self-regulation, flexibility and wellbeing"
+          ],
+          "link": "Managing yourself is one part; the next area turns to other people.",
+          "keep": [
+            "Self-regulation, flexibility and wellbeing appear one at a time, in that order, inside the personal area",
+            "All three personal skills are amber",
+            "Social and learning to learn areas stay in view and still empty",
+            "The count reads 3 of 9 at the end"
+          ],
+          "thumb": 0.725,
+          "beats": [
+            [
+              0,
+              "The personal area is singled out from the three; the other two stay visible but empty",
+              {
+                "part": "pahjy64",
+                "attend": "personal"
+              }
+            ],
+            [
+              4.3,
+              "Self-regulation fills the first personal slot",
+              {
+                "part": "ps4ythq",
+                "attend": "skill"
+              }
+            ],
+            [
+              4.8,
+              "Flexibility fills the second personal slot",
+              {
+                "part": "p6yg283",
+                "attend": "skill"
+              }
+            ],
+            [
+              5.3,
+              "Wellbeing fills the third personal slot",
+              {
+                "part": "p1yzqd5",
+                "attend": "skill"
+              }
+            ],
+            [
+              6.4,
+              "The skill count moves from 0 to 3 of 9",
+              {
+                "part": "pcxp276",
+                "attend": "tally"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Personal",
+              {
+                "part": "pahjy64"
+              }
+            ],
+            [
+              4.3,
+              "Self-regulation",
+              {
+                "part": "ps4ythq"
+              }
+            ],
+            [
+              4.8,
+              "Flexibility",
+              {
+                "part": "p6yg283"
+              }
+            ],
+            [
+              5.3,
+              "Wellbeing",
+              {
+                "part": "p1yzqd5"
+              }
+            ],
+            [
+              6.4,
+              "3 of 9",
+              {
+                "part": "pcxp276"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "social-area",
+          "title": "Social: working with others",
+          "short": "Social",
+          "start": 24,
+          "end": 32,
+          "category": "area",
+          "chapter": "areas",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "plht11z",
+              "say": "Next, the social area: how you work with others."
+            },
+            {
+              "id": "pqjp3o4",
+              "say": "Empathy."
+            },
+            {
+              "id": "pqk1v7g",
+              "say": "Communication."
+            },
+            {
+              "id": "pm0lfvq",
+              "say": "And collaboration."
+            },
+            {
+              "id": "ppllu20",
+              "say": "Six down."
+            }
+          ],
+          "visuals": [
+            "0.0s The social area is singled out; the filled personal area stays visible",
+            "4.8s Empathy fills the first social slot",
+            "5.3s Communication fills the second social slot",
+            "5.9s Collaboration fills the third social slot",
+            "6.9s The skill count moves from 3 to 6 of 9"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Social",
+            "Empathy",
+            "Communication",
+            "Collaboration",
+            "6 of 9"
+          ],
+          "composition": "",
+          "purpose": "Fill the social area with its three skills",
+          "assumes": [
+            "the personal area holds three skills"
+          ],
+          "establishes": [
+            "the social area is empathy, communication and collaboration"
+          ],
+          "link": "Two areas are full; the last one is about learning itself.",
+          "keep": [
+            "Empathy, communication and collaboration appear one at a time, in that order, inside the social area",
+            "All three social skills are teal",
+            "The personal area stays filled and in view; the learning to learn area stays empty",
+            "The count reads 6 of 9 at the end"
+          ],
+          "thumb": 0.7875,
+          "beats": [
+            [
+              0,
+              "The social area is singled out; the filled personal area stays visible",
+              {
+                "part": "plht11z",
+                "attend": "social"
+              }
+            ],
+            [
+              4.8,
+              "Empathy fills the first social slot",
+              {
+                "part": "pqjp3o4",
+                "attend": "skill"
+              }
+            ],
+            [
+              5.3,
+              "Communication fills the second social slot",
+              {
+                "part": "pqk1v7g",
+                "attend": "skill"
+              }
+            ],
+            [
+              5.9,
+              "Collaboration fills the third social slot",
+              {
+                "part": "pm0lfvq",
+                "attend": "skill"
+              }
+            ],
+            [
+              6.9,
+              "The skill count moves from 3 to 6 of 9",
+              {
+                "part": "ppllu20",
+                "attend": "tally"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Social",
+              {
+                "part": "plht11z"
+              }
+            ],
+            [
+              4.8,
+              "Empathy",
+              {
+                "part": "pqjp3o4"
+              }
+            ],
+            [
+              5.3,
+              "Communication",
+              {
+                "part": "pqk1v7g"
+              }
+            ],
+            [
+              5.9,
+              "Collaboration",
+              {
+                "part": "pm0lfvq"
+              }
+            ],
+            [
+              6.9,
+              "6 of 9",
+              {
+                "part": "ppllu20"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "learning-area",
+          "title": "Learning to learn: getting better",
+          "short": "Learning",
+          "start": 32,
+          "end": 43,
+          "category": "area",
+          "chapter": "areas",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "phpqxa6",
+              "say": "Last, learning to learn: how you keep getting better."
+            },
+            {
+              "id": "p6jyjac",
+              "say": "Growth mindset."
+            },
+            {
+              "id": "pnph2qs",
+              "say": "Critical thinking."
+            },
+            {
+              "id": "p1s4xgi",
+              "say": "And managing learning."
+            },
+            {
+              "id": "pzahizb",
+              "say": "That makes nine."
+            },
+            {
+              "id": "p023ogq",
+              "pause": "all three areas stand full, nine skills under LifeComp",
+              "reason": "observe",
+              "seconds": 1.5
+            }
+          ],
+          "visuals": [
+            "0.0s The learning to learn area is singled out; the two filled areas stay visible",
+            "4.4s Growth mindset fills the first learning to learn slot",
+            "5.4s Critical thinking fills the second learning to learn slot",
+            "6.3s Managing learning fills the third learning to learn slot",
+            "7.8s The skill count moves from 6 to 9 of 9",
+            "9.2s The complete map holds: LifeComp over three full areas"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Learning to learn",
+            "Growth mindset",
+            "Critical thinking",
+            "Managing learning",
+            "9 of 9"
+          ],
+          "composition": "",
+          "purpose": "Fill the learning to learn area and complete the set of nine",
+          "assumes": [
+            "the personal and social areas hold three skills each"
+          ],
+          "establishes": [
+            "the learning to learn area is growth mindset, critical thinking and managing learning",
+            "all nine skills are now named"
+          ],
+          "link": "With all nine named, the last scene asks the viewer to recall the whole map.",
+          "keep": [
+            "Growth mindset, critical thinking and managing learning appear one at a time, in that order, inside the learning to learn area",
+            "All three learning to learn skills are violet",
+            "All nine skills are readable together at the end, each in its own area",
+            "The count reads 9 of 9"
+          ],
+          "thumb": 0.6636363636363636,
+          "beats": [
+            [
+              0,
+              "The learning to learn area is singled out; the two filled areas stay visible",
+              {
+                "part": "phpqxa6",
+                "attend": "learning"
+              }
+            ],
+            [
+              4.4,
+              "Growth mindset fills the first learning to learn slot",
+              {
+                "part": "p6jyjac",
+                "attend": "skill"
+              }
+            ],
+            [
+              5.4,
+              "Critical thinking fills the second learning to learn slot",
+              {
+                "part": "pnph2qs",
+                "attend": "skill"
+              }
+            ],
+            [
+              6.3,
+              "Managing learning fills the third learning to learn slot",
+              {
+                "part": "p1s4xgi",
+                "attend": "skill"
+              }
+            ],
+            [
+              7.8,
+              "The skill count moves from 6 to 9 of 9",
+              {
+                "part": "pzahizb",
+                "attend": "tally"
+              }
+            ],
+            [
+              9.2,
+              "The complete map holds: LifeComp over three full areas",
+              {
+                "part": "p023ogq",
+                "attend": "lifecomp"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Learning to learn",
+              {
+                "part": "phpqxa6"
+              }
+            ],
+            [
+              4.4,
+              "Growth mindset",
+              {
+                "part": "p6jyjac"
+              }
+            ],
+            [
+              5.4,
+              "Critical thinking",
+              {
+                "part": "pnph2qs"
+              }
+            ],
+            [
+              6.3,
+              "Managing learning",
+              {
+                "part": "p1s4xgi"
+              }
+            ],
+            [
+              7.8,
+              "9 of 9",
+              {
+                "part": "pzahizb"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "recall-the-map",
+          "title": "Nine skills, three areas",
+          "short": "Recap",
+          "start": 43,
+          "end": 61.5,
+          "category": "recap",
+          "chapter": "recall",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pdtp7f6",
+              "say": "Nine skills, three areas."
+            },
+            {
+              "id": "p6yiiuk",
+              "say": "Before they appear, try to name the three in each."
+            },
+            {
+              "id": "pq5hml2",
+              "pause": "only the three area names are shown; the skill slots are empty again",
+              "reason": "predict",
+              "seconds": 2.5
+            },
+            {
+              "id": "po65hyd",
+              "say": "Personal: self-regulation, flexibility, wellbeing."
+            },
+            {
+              "id": "pfwqy2w",
+              "say": "Social: empathy, communication, collaboration."
+            },
+            {
+              "id": "p2nuzof",
+              "say": "Learning to learn: growth mindset, critical thinking, managing learning."
+            },
+            {
+              "id": "p0eo8q2",
+              "say": "That's the LifeComp map."
+            }
+          ],
+          "visuals": [
+            "0.0s LifeComp with its three area names; the skill names clear from every slot",
+            "6.3s Three area names over nine empty slots, held for recall",
+            "9.0s The personal area refills: self-regulation, flexibility, wellbeing",
+            "10.8s The social area refills: empathy, communication, collaboration",
+            "12.6s The learning to learn area refills: growth mindset, critical thinking, managing learning",
+            "18.0s The complete map: LifeComp, three areas, nine skills"
+          ],
+          "motion": [],
+          "onScreen": [
+            "9 skills · 3 areas",
+            "LifeComp · European Commission · 2020"
+          ],
+          "composition": "",
+          "purpose": "Have the viewer retrieve the nine skills by area, then confirm the full map",
+          "assumes": [
+            "all nine skills and their three areas have been named"
+          ],
+          "establishes": [
+            "the viewer can list the nine LifeComp skills under personal, social and learning to learn"
+          ],
+          "link": "This closes the video: the viewer leaves with the whole LifeComp map.",
+          "keep": [
+            "During the recall pause only the three area names are readable; no skill names show",
+            "Areas refill in order: personal, social, learning to learn, each with its own three skills in the legend colour",
+            "The final picture shows all nine skill names readable, grouped under their three areas, under LifeComp"
+          ],
+          "thumb": 0.6378378378378379,
+          "beats": [
+            [
+              0,
+              "LifeComp with its three area names; the skill names clear from every slot",
+              {
+                "part": "pdtp7f6",
+                "attend": "lifecomp"
+              }
+            ],
+            [
+              6.3,
+              "Three area names over nine empty slots, held for recall",
+              {
+                "part": "pq5hml2",
+                "attend": "skill"
+              }
+            ],
+            [
+              9,
+              "The personal area refills: self-regulation, flexibility, wellbeing",
+              {
+                "part": "po65hyd",
+                "attend": "personal"
+              }
+            ],
+            [
+              10.8,
+              "The social area refills: empathy, communication, collaboration",
+              {
+                "part": "pfwqy2w",
+                "attend": "social"
+              }
+            ],
+            [
+              12.6,
+              "The learning to learn area refills: growth mindset, critical thinking, managing learning",
+              {
+                "part": "p2nuzof",
+                "attend": "learning"
+              }
+            ],
+            [
+              18,
+              "The complete map: LifeComp, three areas, nine skills",
+              {
+                "part": "p0eo8q2",
+                "at": "end",
+                "attend": "lifecomp"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "9 skills · 3 areas",
+              {
+                "part": "pdtp7f6"
+              }
+            ],
+            [
+              16.7,
+              "LifeComp · European Commission · 2020",
+              {
+                "part": "p0eo8q2"
+              }
+            ]
+          ]
+        }
+      ],
+      "guidance": {
+        "prompt": 5,
+        "hash": "251c4813e4b8",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "at": 1791288131925,
+        "cost": 0.195196
+      }
+    }
+  ]
+}

@@ -1,0 +1,3065 @@
+{
+ "id": "wmuwos4t9jwg6",
+ "n": 1,
+ "at": 1791291621213,
+ "source": {
+  "kind": "library",
+  "look": "white-blue-isomentrics",
+  "version": "v1"
+ },
+ "engine": "claude",
+ "model": "opus",
+ "effort": "medium",
+ "schemaVersion": 1,
+ "asked": [
+  "shards-split-apart"
+ ],
+ "scenes": {
+  "shards-split-apart": {
+   "scene": {
+    "schemaVersion": 1,
+    "id": "shards-split-apart",
+    "look": "white-blue-isomentrics-v1",
+    "frame": {
+     "width": 1600,
+     "height": 900
+    },
+    "duration": 7,
+    "seed": 1,
+    "background": {
+     "color": "paper",
+     "space": "screen"
+    },
+    "nodes": [
+     {
+      "id": "hub-base",
+      "kind": "cylinder",
+      "radius": 120,
+      "height": 20.6183,
+      "position": [
+       0,
+       10.3092,
+       40
+      ],
+      "material": {
+       "side": "pedestal-base"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        63.36,
+        63.36
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "hub-collar",
+      "kind": "cylinder",
+      "radius": 120,
+      "height": 12.6371,
+      "position": [
+       0,
+       26.9369,
+       40
+      ],
+      "material": {
+       "side": "pedestal-collar",
+       "top": "pedestal-top"
+      }
+     },
+     {
+      "id": "hub-ring",
+      "kind": "circle-stroke",
+      "radius": 96,
+      "position": [
+       0,
+       33.2554,
+       40
+      ],
+      "width": 2,
+      "material": "pedestal-ring",
+      "surface": "plane",
+      "arc": "full"
+     },
+     {
+      "id": "crate",
+      "kind": "group",
+      "position": [
+       0,
+       33.2554,
+       40
+      ],
+      "opacity": 0
+     },
+     {
+      "id": "crate/body",
+      "parent": "crate",
+      "kind": "box",
+      "size": [
+       70,
+       34,
+       70
+      ],
+      "position": [
+       0,
+       19.63,
+       0
+      ],
+      "material": "crate",
+      "geometryTransform": "true-isometric",
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        32.3,
+        34
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "crate/slot",
+      "parent": "crate",
+      "kind": "box",
+      "size": [
+       44.45,
+       10.88,
+       1
+      ],
+      "position": [
+       -36.35,
+       19.63,
+       29.03
+      ],
+      "material": "crate-slot",
+      "geometryTransform": "true-isometric"
+     },
+     {
+      "id": "pipe-0",
+      "kind": "group",
+      "position": [
+       0,
+       0,
+       40
+      ],
+      "opacity": 0
+     },
+     {
+      "id": "pipe-0/bead-0",
+      "parent": "pipe-0",
+      "kind": "cylinder",
+      "radius": 5,
+      "height": 5,
+      "position": [
+       -110.78,
+       2.5,
+       85.6
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "pipe-0/bead-1",
+      "parent": "pipe-0",
+      "kind": "cylinder",
+      "radius": 5,
+      "height": 5,
+      "position": [
+       -174.09,
+       2.5,
+       134.51
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "pipe-0/bead-2",
+      "parent": "pipe-0",
+      "kind": "cylinder",
+      "radius": 5,
+      "height": 5,
+      "position": [
+       -237.39,
+       2.5,
+       183.42
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "pipe-0/bead-3",
+      "parent": "pipe-0",
+      "kind": "cylinder",
+      "radius": 5,
+      "height": 5,
+      "position": [
+       -300.69,
+       2.5,
+       232.33
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "pipe-0/bead-4",
+      "parent": "pipe-0",
+      "kind": "cylinder",
+      "radius": 5,
+      "height": 5,
+      "position": [
+       -356.09,
+       2.5,
+       275.13
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "pipe-1",
+      "kind": "group",
+      "position": [
+       0,
+       0,
+       40
+      ],
+      "opacity": 0
+     },
+     {
+      "id": "pipe-1/bar",
+      "parent": "pipe-1",
+      "kind": "box",
+      "size": [
+       7,
+       4,
+       285
+      ],
+      "position": [
+       0,
+       2,
+       262.5
+      ],
+      "material": "pipe-core"
+     },
+     {
+      "id": "pipe-2",
+      "kind": "group",
+      "position": [
+       0,
+       0,
+       40
+      ],
+      "opacity": 0
+     },
+     {
+      "id": "pipe-2/bead-0",
+      "parent": "pipe-2",
+      "kind": "cylinder",
+      "radius": 5,
+      "height": 5,
+      "position": [
+       110.78,
+       2.5,
+       85.6
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "pipe-2/bead-1",
+      "parent": "pipe-2",
+      "kind": "cylinder",
+      "radius": 5,
+      "height": 5,
+      "position": [
+       174.09,
+       2.5,
+       134.51
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "pipe-2/bead-2",
+      "parent": "pipe-2",
+      "kind": "cylinder",
+      "radius": 5,
+      "height": 5,
+      "position": [
+       237.39,
+       2.5,
+       183.42
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "pipe-2/bead-3",
+      "parent": "pipe-2",
+      "kind": "cylinder",
+      "radius": 5,
+      "height": 5,
+      "position": [
+       300.69,
+       2.5,
+       232.33
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "pipe-2/bead-4",
+      "parent": "pipe-2",
+      "kind": "cylinder",
+      "radius": 5,
+      "height": 5,
+      "position": [
+       356.09,
+       2.5,
+       275.13
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "shard-0",
+      "kind": "group",
+      "position": [
+       -440,
+       0,
+       380
+      ],
+      "opacity": 0
+     },
+     {
+      "id": "shard-0/base",
+      "parent": "shard-0",
+      "kind": "cylinder",
+      "radius": 95,
+      "height": 16.323,
+      "position": [
+       0,
+       8.1615,
+       0
+      ],
+      "material": {
+       "side": "pedestal-base"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        50.16,
+        50.16
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "shard-0/collar",
+      "parent": "shard-0",
+      "kind": "cylinder",
+      "radius": 95,
+      "height": 10.0043,
+      "position": [
+       0,
+       21.3252,
+       0
+      ],
+      "material": {
+       "side": "pedestal-collar",
+       "top": "pedestal-top"
+      }
+     },
+     {
+      "id": "shard-1",
+      "kind": "group",
+      "position": [
+       0,
+       0,
+       540
+      ],
+      "opacity": 0
+     },
+     {
+      "id": "shard-1/base",
+      "parent": "shard-1",
+      "kind": "cylinder",
+      "radius": 95,
+      "height": 16.323,
+      "position": [
+       0,
+       8.1615,
+       0
+      ],
+      "material": {
+       "side": "pedestal-base"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        50.16,
+        50.16
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "shard-1/collar",
+      "parent": "shard-1",
+      "kind": "cylinder",
+      "radius": 95,
+      "height": 10.0043,
+      "position": [
+       0,
+       21.3252,
+       0
+      ],
+      "material": {
+       "side": "pedestal-collar",
+       "top": "pedestal-top"
+      }
+     },
+     {
+      "id": "shard-2",
+      "kind": "group",
+      "position": [
+       440,
+       0,
+       380
+      ],
+      "opacity": 0
+     },
+     {
+      "id": "shard-2/base",
+      "parent": "shard-2",
+      "kind": "cylinder",
+      "radius": 95,
+      "height": 16.323,
+      "position": [
+       0,
+       8.1615,
+       0
+      ],
+      "material": {
+       "side": "pedestal-base"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        50.16,
+        50.16
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "shard-2/collar",
+      "parent": "shard-2",
+      "kind": "cylinder",
+      "radius": 95,
+      "height": 10.0043,
+      "position": [
+       0,
+       21.3252,
+       0
+      ],
+      "material": {
+       "side": "pedestal-collar",
+       "top": "pedestal-top"
+      }
+     },
+     {
+      "id": "band-0",
+      "kind": "group",
+      "position": [
+       0,
+       33.2554,
+       40
+      ]
+     },
+     {
+      "id": "band-0/lift",
+      "parent": "band-0",
+      "kind": "group",
+      "position": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "id": "band-0/body",
+      "parent": "band-0/lift",
+      "kind": "cylinder",
+      "radius": 72,
+      "height": 73.9008,
+      "position": [
+       0,
+       36.9504,
+       0
+      ],
+      "material": {
+       "side": "drum-wall",
+       "top": "drum-cap"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        57.6,
+        57.6
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "band-0/band-0",
+      "parent": "band-0/lift",
+      "kind": "circle-stroke",
+      "radius": 72,
+      "position": [
+       0,
+       4.6188,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "band-0/band-1",
+      "parent": "band-0/lift",
+      "kind": "circle-stroke",
+      "radius": 72,
+      "position": [
+       0,
+       69.282,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "band-0/rim",
+      "parent": "band-0/lift",
+      "kind": "circle-stroke",
+      "radius": 72,
+      "position": [
+       0,
+       73.9008,
+       0
+      ],
+      "width": 4,
+      "material": "drum-rim",
+      "surface": "plane",
+      "arc": "full"
+     },
+     {
+      "id": "band-0/inner-ring",
+      "parent": "band-0/lift",
+      "kind": "circle-stroke",
+      "radius": 44.64,
+      "position": [
+       0,
+       73.9008,
+       0
+      ],
+      "width": 2,
+      "material": "drum-inner-ring",
+      "surface": "plane",
+      "arc": "full"
+     },
+     {
+      "id": "band-1",
+      "kind": "group",
+      "position": [
+       0,
+       107.1562,
+       40
+      ]
+     },
+     {
+      "id": "band-1/lift",
+      "parent": "band-1",
+      "kind": "group",
+      "position": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "id": "band-1/body",
+      "parent": "band-1/lift",
+      "kind": "cylinder",
+      "radius": 72,
+      "height": 73.9008,
+      "position": [
+       0,
+       36.9504,
+       0
+      ],
+      "material": {
+       "side": "drum-wall",
+       "top": "drum-cap"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        57.6,
+        57.6
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "band-1/band-0",
+      "parent": "band-1/lift",
+      "kind": "circle-stroke",
+      "radius": 72,
+      "position": [
+       0,
+       4.6188,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "band-1/band-1",
+      "parent": "band-1/lift",
+      "kind": "circle-stroke",
+      "radius": 72,
+      "position": [
+       0,
+       69.282,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "band-1/rim",
+      "parent": "band-1/lift",
+      "kind": "circle-stroke",
+      "radius": 72,
+      "position": [
+       0,
+       73.9008,
+       0
+      ],
+      "width": 4,
+      "material": "drum-rim",
+      "surface": "plane",
+      "arc": "full"
+     },
+     {
+      "id": "band-1/inner-ring",
+      "parent": "band-1/lift",
+      "kind": "circle-stroke",
+      "radius": 44.64,
+      "position": [
+       0,
+       73.9008,
+       0
+      ],
+      "width": 2,
+      "material": "drum-inner-ring",
+      "surface": "plane",
+      "arc": "full"
+     },
+     {
+      "id": "band-2",
+      "kind": "group",
+      "position": [
+       0,
+       181.057,
+       40
+      ]
+     },
+     {
+      "id": "band-2/lift",
+      "parent": "band-2",
+      "kind": "group",
+      "position": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "id": "band-2/body",
+      "parent": "band-2/lift",
+      "kind": "cylinder",
+      "radius": 72,
+      "height": 73.9008,
+      "position": [
+       0,
+       36.9504,
+       0
+      ],
+      "material": {
+       "side": "drum-wall",
+       "top": "drum-cap"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        57.6,
+        57.6
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "band-2/band-0",
+      "parent": "band-2/lift",
+      "kind": "circle-stroke",
+      "radius": 72,
+      "position": [
+       0,
+       4.6188,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "band-2/band-1",
+      "parent": "band-2/lift",
+      "kind": "circle-stroke",
+      "radius": 72,
+      "position": [
+       0,
+       69.282,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "band-2/rim",
+      "parent": "band-2/lift",
+      "kind": "circle-stroke",
+      "radius": 72,
+      "position": [
+       0,
+       73.9008,
+       0
+      ],
+      "width": 4,
+      "material": "drum-rim",
+      "surface": "plane",
+      "arc": "full"
+     },
+     {
+      "id": "band-2/inner-ring",
+      "parent": "band-2/lift",
+      "kind": "circle-stroke",
+      "radius": 44.64,
+      "position": [
+       0,
+       73.9008,
+       0
+      ],
+      "width": 2,
+      "material": "drum-inner-ring",
+      "surface": "plane",
+      "arc": "full"
+     },
+     {
+      "id": "replica-0-0",
+      "kind": "group",
+      "position": [
+       -565,
+       0,
+       250
+      ],
+      "opacity": 0
+     },
+     {
+      "id": "replica-0-0/base",
+      "parent": "replica-0-0",
+      "kind": "cylinder",
+      "radius": 50,
+      "height": 8.591,
+      "position": [
+       0,
+       4.2955,
+       0
+      ],
+      "material": {
+       "side": "pedestal-base"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        26.4,
+        26.4
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "replica-0-0/collar",
+      "parent": "replica-0-0",
+      "kind": "cylinder",
+      "radius": 50,
+      "height": 5.2654,
+      "position": [
+       0,
+       11.2237,
+       0
+      ],
+      "material": {
+       "side": "pedestal-collar",
+       "top": "pedestal-top"
+      }
+     },
+     {
+      "id": "replica-0-0/body",
+      "parent": "replica-0-0",
+      "kind": "cylinder",
+      "radius": 34,
+      "height": 94.6854,
+      "position": [
+       0,
+       61.1991,
+       0
+      ],
+      "material": {
+       "side": "drum-wall-glass",
+       "top": "drum-cap-glass"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        73.8,
+        73.8
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "replica-0-0/band-0",
+      "parent": "replica-0-0",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       18.4752,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "replica-0-0/band-1",
+      "parent": "replica-0-0",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       103.923,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "replica-0-0/rim",
+      "parent": "replica-0-0",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       108.5418,
+       0
+      ],
+      "width": 4,
+      "material": "drum-rim",
+      "surface": "plane",
+      "arc": "full"
+     },
+     {
+      "id": "replica-0-0/bead-0",
+      "parent": "replica-0-0",
+      "kind": "cylinder",
+      "radius": 4,
+      "height": 5,
+      "position": [
+       41.6,
+       2.5,
+       43.27
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "replica-0-0/bead-1",
+      "parent": "replica-0-0",
+      "kind": "cylinder",
+      "radius": 4,
+      "height": 5,
+      "position": [
+       52,
+       2.5,
+       54.08
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "replica-0-1",
+      "kind": "group",
+      "position": [
+       -315,
+       0,
+       250
+      ],
+      "opacity": 0
+     },
+     {
+      "id": "replica-0-1/base",
+      "parent": "replica-0-1",
+      "kind": "cylinder",
+      "radius": 50,
+      "height": 8.591,
+      "position": [
+       0,
+       4.2955,
+       0
+      ],
+      "material": {
+       "side": "pedestal-base"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        26.4,
+        26.4
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "replica-0-1/collar",
+      "parent": "replica-0-1",
+      "kind": "cylinder",
+      "radius": 50,
+      "height": 5.2654,
+      "position": [
+       0,
+       11.2237,
+       0
+      ],
+      "material": {
+       "side": "pedestal-collar",
+       "top": "pedestal-top"
+      }
+     },
+     {
+      "id": "replica-0-1/body",
+      "parent": "replica-0-1",
+      "kind": "cylinder",
+      "radius": 34,
+      "height": 94.6854,
+      "position": [
+       0,
+       61.1991,
+       0
+      ],
+      "material": {
+       "side": "drum-wall-glass",
+       "top": "drum-cap-glass"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        73.8,
+        73.8
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "replica-0-1/band-0",
+      "parent": "replica-0-1",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       18.4752,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "replica-0-1/band-1",
+      "parent": "replica-0-1",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       103.923,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "replica-0-1/rim",
+      "parent": "replica-0-1",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       108.5418,
+       0
+      ],
+      "width": 4,
+      "material": "drum-rim",
+      "surface": "plane",
+      "arc": "full"
+     },
+     {
+      "id": "replica-0-1/bead-0",
+      "parent": "replica-0-1",
+      "kind": "cylinder",
+      "radius": 4,
+      "height": 5,
+      "position": [
+       -41.6,
+       2.5,
+       43.27
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "replica-0-1/bead-1",
+      "parent": "replica-0-1",
+      "kind": "cylinder",
+      "radius": 4,
+      "height": 5,
+      "position": [
+       -52,
+       2.5,
+       54.08
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "replica-1-0",
+      "kind": "group",
+      "position": [
+       -125,
+       0,
+       410
+      ],
+      "opacity": 0
+     },
+     {
+      "id": "replica-1-0/base",
+      "parent": "replica-1-0",
+      "kind": "cylinder",
+      "radius": 50,
+      "height": 8.591,
+      "position": [
+       0,
+       4.2955,
+       0
+      ],
+      "material": {
+       "side": "pedestal-base"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        26.4,
+        26.4
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "replica-1-0/collar",
+      "parent": "replica-1-0",
+      "kind": "cylinder",
+      "radius": 50,
+      "height": 5.2654,
+      "position": [
+       0,
+       11.2237,
+       0
+      ],
+      "material": {
+       "side": "pedestal-collar",
+       "top": "pedestal-top"
+      }
+     },
+     {
+      "id": "replica-1-0/body",
+      "parent": "replica-1-0",
+      "kind": "cylinder",
+      "radius": 34,
+      "height": 94.6854,
+      "position": [
+       0,
+       61.1991,
+       0
+      ],
+      "material": {
+       "side": "drum-wall-glass",
+       "top": "drum-cap-glass"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        73.8,
+        73.8
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "replica-1-0/band-0",
+      "parent": "replica-1-0",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       18.4752,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "replica-1-0/band-1",
+      "parent": "replica-1-0",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       103.923,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "replica-1-0/rim",
+      "parent": "replica-1-0",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       108.5418,
+       0
+      ],
+      "width": 4,
+      "material": "drum-rim",
+      "surface": "plane",
+      "arc": "full"
+     },
+     {
+      "id": "replica-1-0/bead-0",
+      "parent": "replica-1-0",
+      "kind": "cylinder",
+      "radius": 4,
+      "height": 5,
+      "position": [
+       41.6,
+       2.5,
+       43.27
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "replica-1-0/bead-1",
+      "parent": "replica-1-0",
+      "kind": "cylinder",
+      "radius": 4,
+      "height": 5,
+      "position": [
+       52,
+       2.5,
+       54.08
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "replica-1-1",
+      "kind": "group",
+      "position": [
+       125,
+       0,
+       410
+      ],
+      "opacity": 0
+     },
+     {
+      "id": "replica-1-1/base",
+      "parent": "replica-1-1",
+      "kind": "cylinder",
+      "radius": 50,
+      "height": 8.591,
+      "position": [
+       0,
+       4.2955,
+       0
+      ],
+      "material": {
+       "side": "pedestal-base"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        26.4,
+        26.4
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "replica-1-1/collar",
+      "parent": "replica-1-1",
+      "kind": "cylinder",
+      "radius": 50,
+      "height": 5.2654,
+      "position": [
+       0,
+       11.2237,
+       0
+      ],
+      "material": {
+       "side": "pedestal-collar",
+       "top": "pedestal-top"
+      }
+     },
+     {
+      "id": "replica-1-1/body",
+      "parent": "replica-1-1",
+      "kind": "cylinder",
+      "radius": 34,
+      "height": 94.6854,
+      "position": [
+       0,
+       61.1991,
+       0
+      ],
+      "material": {
+       "side": "drum-wall-glass",
+       "top": "drum-cap-glass"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        73.8,
+        73.8
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "replica-1-1/band-0",
+      "parent": "replica-1-1",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       18.4752,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "replica-1-1/band-1",
+      "parent": "replica-1-1",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       103.923,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "replica-1-1/rim",
+      "parent": "replica-1-1",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       108.5418,
+       0
+      ],
+      "width": 4,
+      "material": "drum-rim",
+      "surface": "plane",
+      "arc": "full"
+     },
+     {
+      "id": "replica-1-1/bead-0",
+      "parent": "replica-1-1",
+      "kind": "cylinder",
+      "radius": 4,
+      "height": 5,
+      "position": [
+       -41.6,
+       2.5,
+       43.27
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "replica-1-1/bead-1",
+      "parent": "replica-1-1",
+      "kind": "cylinder",
+      "radius": 4,
+      "height": 5,
+      "position": [
+       -52,
+       2.5,
+       54.08
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "replica-2-0",
+      "kind": "group",
+      "position": [
+       315,
+       0,
+       250
+      ],
+      "opacity": 0
+     },
+     {
+      "id": "replica-2-0/base",
+      "parent": "replica-2-0",
+      "kind": "cylinder",
+      "radius": 50,
+      "height": 8.591,
+      "position": [
+       0,
+       4.2955,
+       0
+      ],
+      "material": {
+       "side": "pedestal-base"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        26.4,
+        26.4
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "replica-2-0/collar",
+      "parent": "replica-2-0",
+      "kind": "cylinder",
+      "radius": 50,
+      "height": 5.2654,
+      "position": [
+       0,
+       11.2237,
+       0
+      ],
+      "material": {
+       "side": "pedestal-collar",
+       "top": "pedestal-top"
+      }
+     },
+     {
+      "id": "replica-2-0/body",
+      "parent": "replica-2-0",
+      "kind": "cylinder",
+      "radius": 34,
+      "height": 94.6854,
+      "position": [
+       0,
+       61.1991,
+       0
+      ],
+      "material": {
+       "side": "drum-wall-glass",
+       "top": "drum-cap-glass"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        73.8,
+        73.8
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "replica-2-0/band-0",
+      "parent": "replica-2-0",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       18.4752,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "replica-2-0/band-1",
+      "parent": "replica-2-0",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       103.923,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "replica-2-0/rim",
+      "parent": "replica-2-0",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       108.5418,
+       0
+      ],
+      "width": 4,
+      "material": "drum-rim",
+      "surface": "plane",
+      "arc": "full"
+     },
+     {
+      "id": "replica-2-0/bead-0",
+      "parent": "replica-2-0",
+      "kind": "cylinder",
+      "radius": 4,
+      "height": 5,
+      "position": [
+       41.6,
+       2.5,
+       43.27
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "replica-2-0/bead-1",
+      "parent": "replica-2-0",
+      "kind": "cylinder",
+      "radius": 4,
+      "height": 5,
+      "position": [
+       52,
+       2.5,
+       54.08
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "replica-2-1",
+      "kind": "group",
+      "position": [
+       565,
+       0,
+       250
+      ],
+      "opacity": 0
+     },
+     {
+      "id": "replica-2-1/base",
+      "parent": "replica-2-1",
+      "kind": "cylinder",
+      "radius": 50,
+      "height": 8.591,
+      "position": [
+       0,
+       4.2955,
+       0
+      ],
+      "material": {
+       "side": "pedestal-base"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        26.4,
+        26.4
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "replica-2-1/collar",
+      "parent": "replica-2-1",
+      "kind": "cylinder",
+      "radius": 50,
+      "height": 5.2654,
+      "position": [
+       0,
+       11.2237,
+       0
+      ],
+      "material": {
+       "side": "pedestal-collar",
+       "top": "pedestal-top"
+      }
+     },
+     {
+      "id": "replica-2-1/body",
+      "parent": "replica-2-1",
+      "kind": "cylinder",
+      "radius": 34,
+      "height": 94.6854,
+      "position": [
+       0,
+       61.1991,
+       0
+      ],
+      "material": {
+       "side": "drum-wall-glass",
+       "top": "drum-cap-glass"
+      },
+      "shadow": {
+       "style": "soft",
+       "sweep": [
+        73.8,
+        73.8
+       ],
+       "segments": 12
+      }
+     },
+     {
+      "id": "replica-2-1/band-0",
+      "parent": "replica-2-1",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       18.4752,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "replica-2-1/band-1",
+      "parent": "replica-2-1",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       103.923,
+       0
+      ],
+      "width": 7,
+      "material": "drum-band",
+      "surface": "cylinder",
+      "arc": "view-front"
+     },
+     {
+      "id": "replica-2-1/rim",
+      "parent": "replica-2-1",
+      "kind": "circle-stroke",
+      "radius": 34,
+      "position": [
+       0,
+       108.5418,
+       0
+      ],
+      "width": 4,
+      "material": "drum-rim",
+      "surface": "plane",
+      "arc": "full"
+     },
+     {
+      "id": "replica-2-1/bead-0",
+      "parent": "replica-2-1",
+      "kind": "cylinder",
+      "radius": 4,
+      "height": 5,
+      "position": [
+       -41.6,
+       2.5,
+       43.27
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "replica-2-1/bead-1",
+      "parent": "replica-2-1",
+      "kind": "cylinder",
+      "radius": 4,
+      "height": 5,
+      "position": [
+       -52,
+       2.5,
+       54.08
+      ],
+      "material": {
+       "side": "pipe-core",
+       "top": "pipe-core"
+      }
+     },
+     {
+      "id": "packets",
+      "kind": "group",
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "opacity": 0
+     },
+     {
+      "id": "packets/p-0-0",
+      "parent": "packets",
+      "kind": "cylinder",
+      "radius": 7,
+      "height": 4,
+      "position": [
+       -440,
+       4,
+       380
+      ],
+      "material": {
+       "side": "packet-core",
+       "top": "packet-core"
+      }
+     },
+     {
+      "id": "packets/p-0-1",
+      "parent": "packets",
+      "kind": "cylinder",
+      "radius": 7,
+      "height": 4,
+      "position": [
+       -418.75,
+       4,
+       357.9
+      ],
+      "material": {
+       "side": "packet-core",
+       "top": "packet-core"
+      }
+     },
+     {
+      "id": "packets/p-1-0",
+      "parent": "packets",
+      "kind": "cylinder",
+      "radius": 7,
+      "height": 4,
+      "position": [
+       0,
+       4,
+       540
+      ],
+      "material": {
+       "side": "packet-core",
+       "top": "packet-core"
+      }
+     },
+     {
+      "id": "packets/p-1-1",
+      "parent": "packets",
+      "kind": "cylinder",
+      "radius": 7,
+      "height": 4,
+      "position": [
+       21.25,
+       4,
+       517.9
+      ],
+      "material": {
+       "side": "packet-core",
+       "top": "packet-core"
+      }
+     },
+     {
+      "id": "packets/p-2-0",
+      "parent": "packets",
+      "kind": "cylinder",
+      "radius": 7,
+      "height": 4,
+      "position": [
+       440,
+       4,
+       380
+      ],
+      "material": {
+       "side": "packet-core",
+       "top": "packet-core"
+      }
+     },
+     {
+      "id": "packets/p-2-1",
+      "parent": "packets",
+      "kind": "cylinder",
+      "radius": 7,
+      "height": 4,
+      "position": [
+       461.25,
+       4,
+       357.9
+      ],
+      "material": {
+       "side": "packet-core",
+       "top": "packet-core"
+      }
+     }
+    ],
+    "graphics": [
+     {
+      "id": "headline",
+      "kind": "text",
+      "space": "screen",
+      "position": [
+       800,
+       113.5
+      ],
+      "text": "SHARDS",
+      "style": "headline-88"
+     },
+     {
+      "id": "callout-shard-1",
+      "kind": "text",
+      "space": "screen",
+      "position": [
+       272,
+       272.2
+      ],
+      "text": "Shard 1",
+      "style": "callout-23"
+     },
+     {
+      "id": "callout-shard-3",
+      "kind": "text",
+      "space": "screen",
+      "position": [
+       1231.2,
+       272.2
+      ],
+      "text": "Shard 3",
+      "style": "callout-23"
+     },
+     {
+      "id": "callout-shard-2",
+      "kind": "text",
+      "space": "screen",
+      "position": [
+       958.4,
+       668.2
+      ],
+      "text": "Shard 2",
+      "style": "callout-23"
+     }
+    ],
+    "camera": {
+     "projection": "orthographic",
+     "rig": "orbit",
+     "target": [
+      0,
+      0,
+      40
+     ],
+     "distance": 3000,
+     "yawDeg": 0,
+     "elevationDeg": 30,
+     "viewHeight": 857.1429,
+     "near": 1,
+     "far": 6000
+    },
+    "tracks": [
+     {
+      "target": "$camera",
+      "property": "target",
+      "keys": [
+       {
+        "time": 0,
+        "value": [
+         0,
+         0,
+         40
+        ]
+       },
+       {
+        "time": 2,
+        "value": [
+         0,
+         0,
+         40
+        ]
+       },
+       {
+        "time": 3.5,
+        "value": [
+         0,
+         0,
+         180
+        ],
+        "ease": "eio"
+       },
+       {
+        "time": 7,
+        "value": [
+         0,
+         0,
+         196
+        ],
+        "ease": "eio"
+       }
+      ]
+     },
+     {
+      "target": "$camera",
+      "property": "viewHeight",
+      "keys": [
+       {
+        "time": 0,
+        "value": 857.1429
+       },
+       {
+        "time": 2,
+        "value": 857.1429
+       },
+       {
+        "time": 3.5,
+        "value": 1046.5116,
+        "ease": "eio"
+       },
+       {
+        "time": 7,
+        "value": 1022.7273,
+        "ease": "eio"
+       }
+      ]
+     },
+     {
+      "target": "pipe-0",
+      "property": "opacity",
+      "keys": [
+       {
+        "time": 0,
+        "value": 0
+       },
+       {
+        "time": 2,
+        "value": 0
+       },
+       {
+        "time": 2.8,
+        "value": 1,
+        "ease": "eio"
+       }
+      ]
+     },
+     {
+      "target": "pipe-1",
+      "property": "opacity",
+      "keys": [
+       {
+        "time": 0,
+        "value": 0
+       },
+       {
+        "time": 2.1,
+        "value": 0
+       },
+       {
+        "time": 2.9,
+        "value": 1,
+        "ease": "eio"
+       }
+      ]
+     },
+     {
+      "target": "pipe-2",
+      "property": "opacity",
+      "keys": [
+       {
+        "time": 0,
+        "value": 0
+       },
+       {
+        "time": 2.2,
+        "value": 0
+       },
+       {
+        "time": 3,
+        "value": 1,
+        "ease": "eio"
+       }
+      ]
+     },
+     {
+      "target": "shard-0",
+      "property": "opacity",
+      "keys": [
+       {
+        "time": 0,
+        "value": 0
+       },
+       {
+        "time": 2.1,
+        "value": 0
+       },
+       {
+        "time": 2.35,
+        "value": 1,
+        "ease": "eout"
+       }
+      ]
+     },
+     {
+      "target": "shard-1",
+      "property": "opacity",
+      "keys": [
+       {
+        "time": 0,
+        "value": 0
+       },
+       {
+        "time": 2.2,
+        "value": 0
+       },
+       {
+        "time": 2.45,
+        "value": 1,
+        "ease": "eout"
+       }
+      ]
+     },
+     {
+      "target": "shard-2",
+      "property": "opacity",
+      "keys": [
+       {
+        "time": 0,
+        "value": 0
+       },
+       {
+        "time": 2.3,
+        "value": 0
+       },
+       {
+        "time": 2.55,
+        "value": 1,
+        "ease": "eout"
+       }
+      ]
+     },
+     {
+      "target": "band-0",
+      "property": "position",
+      "keys": [
+       {
+        "time": 0,
+        "value": [
+         0,
+         33.2554,
+         40
+        ]
+       },
+       {
+        "time": 2.45,
+        "value": [
+         0,
+         33.2554,
+         40
+        ]
+       },
+       {
+        "time": 3.35,
+        "value": [
+         0,
+         26.327,
+         540
+        ],
+        "ease": "eio"
+       }
+      ]
+     },
+     {
+      "target": "band-0/lift",
+      "property": "position",
+      "keys": [
+       {
+        "time": 0,
+        "value": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "time": 2.45,
+        "value": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "time": 2.9,
+        "value": [
+         0,
+         125.86,
+         0
+        ],
+        "ease": "eio"
+       },
+       {
+        "time": 3.35,
+        "value": [
+         0,
+         0,
+         0
+        ],
+        "ease": "eio"
+       }
+      ]
+     },
+     {
+      "target": "band-1",
+      "property": "position",
+      "keys": [
+       {
+        "time": 0,
+        "value": [
+         0,
+         107.1562,
+         40
+        ]
+       },
+       {
+        "time": 2,
+        "value": [
+         0,
+         107.1562,
+         40
+        ]
+       },
+       {
+        "time": 2.4,
+        "value": [
+         0,
+         132.5596,
+         40
+        ],
+        "ease": "eout"
+       },
+       {
+        "time": 2.57,
+        "value": [
+         0,
+         132.5596,
+         40
+        ]
+       },
+       {
+        "time": 3.47,
+        "value": [
+         -440,
+         26.327,
+         380
+        ],
+        "ease": "eio"
+       }
+      ]
+     },
+     {
+      "target": "band-1/lift",
+      "property": "position",
+      "keys": [
+       {
+        "time": 0,
+        "value": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "time": 2.57,
+        "value": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "time": 3.02,
+        "value": [
+         0,
+         144.92,
+         0
+        ],
+        "ease": "eio"
+       },
+       {
+        "time": 3.47,
+        "value": [
+         0,
+         0,
+         0
+        ],
+        "ease": "eio"
+       }
+      ]
+     },
+     {
+      "target": "band-2",
+      "property": "position",
+      "keys": [
+       {
+        "time": 0,
+        "value": [
+         0,
+         181.057,
+         40
+        ]
+       },
+       {
+        "time": 2,
+        "value": [
+         0,
+         181.057,
+         40
+        ]
+       },
+       {
+        "time": 2.4,
+        "value": [
+         0,
+         231.8638,
+         40
+        ],
+        "ease": "eout"
+       },
+       {
+        "time": 2.69,
+        "value": [
+         0,
+         231.8638,
+         40
+        ]
+       },
+       {
+        "time": 3.59,
+        "value": [
+         440,
+         26.327,
+         380
+        ],
+        "ease": "eio"
+       }
+      ]
+     },
+     {
+      "target": "band-2/lift",
+      "property": "position",
+      "keys": [
+       {
+        "time": 0,
+        "value": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "time": 2.69,
+        "value": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "time": 3.14,
+        "value": [
+         0,
+         187.06,
+         0
+        ],
+        "ease": "eio"
+       },
+       {
+        "time": 3.59,
+        "value": [
+         0,
+         0,
+         0
+        ],
+        "ease": "eio"
+       }
+      ]
+     },
+     {
+      "target": "crate",
+      "property": "opacity",
+      "keys": [
+       {
+        "time": 0,
+        "value": 0
+       },
+       {
+        "time": 3.6,
+        "value": 0
+       },
+       {
+        "time": 3.85,
+        "value": 1,
+        "ease": "eout"
+       }
+      ]
+     },
+     {
+      "target": "replica-0-0",
+      "property": "opacity",
+      "keys": [
+       {
+        "time": 0,
+        "value": 0
+       },
+       {
+        "time": 4.5,
+        "value": 0
+       },
+       {
+        "time": 4.75,
+        "value": 1,
+        "ease": "eout"
+       }
+      ]
+     },
+     {
+      "target": "replica-0-1",
+      "property": "opacity",
+      "keys": [
+       {
+        "time": 0,
+        "value": 0
+       },
+       {
+        "time": 4.58,
+        "value": 0
+       },
+       {
+        "time": 4.83,
+        "value": 1,
+        "ease": "eout"
+       }
+      ]
+     },
+     {
+      "target": "replica-1-0",
+      "property": "opacity",
+      "keys": [
+       {
+        "time": 0,
+        "value": 0
+       },
+       {
+        "time": 4.6,
+        "value": 0
+       },
+       {
+        "time": 4.85,
+        "value": 1,
+        "ease": "eout"
+       }
+      ]
+     },
+     {
+      "target": "replica-1-1",
+      "property": "opacity",
+      "keys": [
+       {
+        "time": 0,
+        "value": 0
+       },
+       {
+        "time": 4.68,
+        "value": 0
+       },
+       {
+        "time": 4.93,
+        "value": 1,
+        "ease": "eout"
+       }
+      ]
+     },
+     {
+      "target": "replica-2-0",
+      "property": "opacity",
+      "keys": [
+       {
+        "time": 0,
+        "value": 0
+       },
+       {
+        "time": 4.7,
+        "value": 0
+       },
+       {
+        "time": 4.95,
+        "value": 1,
+        "ease": "eout"
+       }
+      ]
+     },
+     {
+      "target": "replica-2-1",
+      "property": "opacity",
+      "keys": [
+       {
+        "time": 0,
+        "value": 0
+       },
+       {
+        "time": 4.78,
+        "value": 0
+       },
+       {
+        "time": 5.03,
+        "value": 1,
+        "ease": "eout"
+       }
+      ]
+     },
+     {
+      "target": "packets",
+      "property": "opacity",
+      "keys": [
+       {
+        "time": 0,
+        "value": 0
+       },
+       {
+        "time": 6,
+        "value": 0
+       },
+       {
+        "time": 6.1,
+        "value": 1,
+        "ease": "linear"
+       }
+      ]
+     },
+     {
+      "target": "packets/p-0-0",
+      "property": "position",
+      "keys": [
+       {
+        "time": 0,
+        "value": [
+         -440,
+         4,
+         380
+        ]
+       },
+       {
+        "time": 6,
+        "value": [
+         -440,
+         4,
+         380
+        ]
+       },
+       {
+        "time": 7,
+        "value": [
+         -533.75,
+         4,
+         282.5
+        ],
+        "ease": "linear"
+       }
+      ]
+     },
+     {
+      "target": "packets/p-0-1",
+      "property": "position",
+      "keys": [
+       {
+        "time": 0,
+        "value": [
+         -418.75,
+         4,
+         357.9
+        ]
+       },
+       {
+        "time": 6,
+        "value": [
+         -418.75,
+         4,
+         357.9
+        ]
+       },
+       {
+        "time": 7,
+        "value": [
+         -325,
+         4,
+         260.4
+        ],
+        "ease": "linear"
+       }
+      ]
+     },
+     {
+      "target": "packets/p-1-0",
+      "property": "position",
+      "keys": [
+       {
+        "time": 0,
+        "value": [
+         0,
+         4,
+         540
+        ]
+       },
+       {
+        "time": 6,
+        "value": [
+         0,
+         4,
+         540
+        ]
+       },
+       {
+        "time": 7,
+        "value": [
+         -93.75,
+         4,
+         442.5
+        ],
+        "ease": "linear"
+       }
+      ]
+     },
+     {
+      "target": "packets/p-1-1",
+      "property": "position",
+      "keys": [
+       {
+        "time": 0,
+        "value": [
+         21.25,
+         4,
+         517.9
+        ]
+       },
+       {
+        "time": 6,
+        "value": [
+         21.25,
+         4,
+         517.9
+        ]
+       },
+       {
+        "time": 7,
+        "value": [
+         115,
+         4,
+         420.4
+        ],
+        "ease": "linear"
+       }
+      ]
+     },
+     {
+      "target": "packets/p-2-0",
+      "property": "position",
+      "keys": [
+       {
+        "time": 0,
+        "value": [
+         440,
+         4,
+         380
+        ]
+       },
+       {
+        "time": 6,
+        "value": [
+         440,
+         4,
+         380
+        ]
+       },
+       {
+        "time": 7,
+        "value": [
+         346.25,
+         4,
+         282.5
+        ],
+        "ease": "linear"
+       }
+      ]
+     },
+     {
+      "target": "packets/p-2-1",
+      "property": "position",
+      "keys": [
+       {
+        "time": 0,
+        "value": [
+         461.25,
+         4,
+         357.9
+        ]
+       },
+       {
+        "time": 6,
+        "value": [
+         461.25,
+         4,
+         357.9
+        ]
+       },
+       {
+        "time": 7,
+        "value": [
+         555,
+         4,
+         260.4
+        ],
+        "ease": "linear"
+       }
+      ]
+     }
+    ]
+   },
+   "add": {
+    "textStyles": {
+     "headline-88": {
+      "fontFamily": "'Archivo Variable', 'DM Sans Variable', sans-serif",
+      "fontWeight": 750,
+      "fontSize": 88,
+      "units": "logical-px",
+      "color": "head",
+      "align": "center",
+      "baseline": "middle",
+      "letterSpacing": 0
+     },
+     "callout-23": {
+      "fontFamily": "'Archivo Variable', 'DM Sans Variable', sans-serif",
+      "fontWeight": 800,
+      "fontSize": 22.88,
+      "units": "logical-px",
+      "color": "head",
+      "align": "left",
+      "baseline": "alphabetic",
+      "letterSpacing": 0
+     }
+    }
+   },
+   "gaps": [
+    "Screen text cannot be timed, faded or moved: the 'ONE DATABASE' headline (0.5–2.25 s, with its tint highlight plate on 'ONE') and the 'Database' callout (0.6–2.2 s) are left out. 'SHARDS' and the Shard 1/2/3 callout titles are static graphics shown for the whole scene, placed where they sit at the final camera (zoom 0.88, centre 800,548). The kin per-word pop is lost.",
+    "Callout grey text-line bars, the dotted leader lines and their blue end dots are omitted (paths/lines are not supported).",
+    "Pipes are lines, which the renderer cannot draw. The straight hub-to-middle-shard pipe is a thin pipe-core box along Z. The diagonal hub pipes are rows of 5 short pipe-core cylinders. Each replica pipe is 2 beads on its visible stretch. The dark underside, lit highlight, square iso joint nodes and progressive draw-on are replaced by a group opacity fade over the draw-on time.",
+    "Pop-in scale (bout) of the shard pedestals, replica pedestals and hub crate is replaced by opacity fades (node scale is not animatable).",
+    "The replica glass cylinders' height growth is not animatable; they fade in together with their pedestals.",
+    "The band split shake jitter, the landing squash/stretch ('land'), the replica bob and the hub crate bob are omitted.",
+    "The bands' quadratic flight arc is approximated by a ground move (eio) plus a nested lift group keyed up and down (eio). In-flight dashed motion trails are omitted.",
+    "Packets stream along the replica pipes as one core disc per pipe, moving linearly from 6 s to 7 s, instead of 3 wrapping packets each. The tint halo and white glint of each packet are omitted.",
+    "The pulsing lit rings around the replica tops from 6 s are omitted.",
+    "The hub crate's LED light and pulse are omitted. Its dark slot is a thin box on the front-left face.",
+    "The shard and replica pedestals' inner face rings and the replica cylinders' inner tint rings are omitted to stay within the node budget.",
+    "Background drifting ground panels and the square grid are omitted; only the paper background colour is used.",
+    "The isoBox bevel highlight strokes and the vertical face gradients on the crate are replaced by the look's flat 'crate' face-palette."
+   ],
+   "hash": "a363d75e",
+   "at": 1791291871512,
+   "repairs": 0
+  }
+ },
+ "failed": [],
+ "state": "done",
+ "cost": 0.969341,
+ "look": {
+  "schemaVersion": 1,
+  "id": "white-blue-isomentrics-v1",
+  "palette": {
+   "paper": "#F6F7F9",
+   "paper-2": "#FFFFFF",
+   "white": "#FFFFFF",
+   "ink": "#1F2328",
+   "head": "#1F2328",
+   "on-accent": "#FFFFFF",
+   "muted": "#9AA0A8",
+   "text": "#9AA0A8",
+   "grid": "#E3E6EB",
+   "dim": "#E3E6EB",
+   "tint": "#DCE4F8",
+   "shadow": "#DCE4F8",
+   "shade2": "#C9D3EE",
+   "face": "#EEF2FC",
+   "face-lit": "#BAC9F3",
+   "top": "#FFFFFF",
+   "lit": "#8FA8EC",
+   "side": "#2F5BD6",
+   "accent": "#2F5BD6",
+   "dark": "#1E3FA8",
+   "deep": "#1E3FA8",
+   "warn": "#1E3FA8"
+  },
+  "materials": {
+   "crate": {
+    "model": "face-palette",
+    "faces": {
+     "positiveY": "top",
+     "negativeY": "top",
+     "positiveZ": "face",
+     "negativeZ": "face",
+     "positiveX": "side",
+     "negativeX": "side"
+    }
+   },
+   "crate-top": {
+    "model": "solid",
+    "color": "top"
+   },
+   "crate-lit-face": {
+    "model": "solid",
+    "color": "face"
+   },
+   "crate-lit-face-low": {
+    "model": "solid",
+    "color": "face-lit"
+   },
+   "crate-cobalt-face": {
+    "model": "solid",
+    "color": "side"
+   },
+   "crate-dark-face": {
+    "model": "solid",
+    "color": "dark"
+   },
+   "crate-slot": {
+    "model": "solid",
+    "color": "dark"
+   },
+   "crate-led": {
+    "model": "solid",
+    "color": "side"
+   },
+   "crate-led-lit": {
+    "model": "solid",
+    "color": "lit"
+   },
+   "crate-seam": {
+    "model": "solid",
+    "color": "lit"
+   },
+   "drum-wall": {
+    "model": "gradient",
+    "stops": [
+     [
+      0,
+      "white"
+     ],
+     [
+      0.55,
+      "face"
+     ],
+     [
+      1,
+      "lit"
+     ]
+    ],
+    "axis": "view-x",
+    "follow": "view",
+    "dither": "ordered-8x8"
+   },
+   "drum-wall-glass": {
+    "model": "gradient",
+    "stops": [
+     [
+      0,
+      "tint",
+      0.75
+     ],
+     [
+      1,
+      "lit",
+      0.75
+     ]
+    ],
+    "axis": "view-x",
+    "follow": "view",
+    "dither": "ordered-8x8"
+   },
+   "drum-cap": {
+    "model": "solid",
+    "color": "top"
+   },
+   "drum-cap-glass": {
+    "model": "solid",
+    "color": "tint"
+   },
+   "drum-band": {
+    "model": "gradient",
+    "stops": [
+     [
+      0,
+      "side"
+     ],
+     [
+      0.7,
+      "side"
+     ],
+     [
+      1,
+      "dark"
+     ]
+    ],
+    "axis": "view-x",
+    "follow": "view",
+    "dither": "ordered-8x8"
+   },
+   "drum-rim": {
+    "model": "solid",
+    "color": "side"
+   },
+   "drum-inner-ring": {
+    "model": "solid",
+    "color": "tint"
+   },
+   "pedestal-base": {
+    "model": "gradient",
+    "stops": [
+     [
+      0,
+      "side"
+     ],
+     [
+      0.6,
+      "side"
+     ],
+     [
+      1,
+      "dark"
+     ]
+    ],
+    "axis": "view-x",
+    "follow": "view",
+    "dither": "ordered-8x8"
+   },
+   "pedestal-collar": {
+    "model": "gradient",
+    "stops": [
+     [
+      0,
+      "white"
+     ],
+     [
+      1,
+      "tint"
+     ]
+    ],
+    "axis": "view-x",
+    "follow": "view",
+    "dither": "ordered-8x8"
+   },
+   "pedestal-top": {
+    "model": "solid",
+    "color": "top"
+   },
+   "pedestal-ring": {
+    "model": "solid",
+    "color": "face"
+   },
+   "pipe-core": {
+    "model": "solid",
+    "color": "side"
+   },
+   "pipe-underside": {
+    "model": "solid",
+    "color": "dark"
+   },
+   "pipe-highlight": {
+    "model": "solid",
+    "color": "lit"
+   },
+   "packet-halo": {
+    "model": "solid",
+    "color": "tint"
+   },
+   "packet-core": {
+    "model": "solid",
+    "color": "side"
+   },
+   "packet-glint": {
+    "model": "solid",
+    "color": "white"
+   },
+   "rack-face": {
+    "model": "solid",
+    "color": "white"
+   },
+   "rack-face-low": {
+    "model": "solid",
+    "color": "face"
+   },
+   "rack-divider": {
+    "model": "solid",
+    "color": "tint"
+   },
+   "screen": {
+    "model": "solid",
+    "color": "tint"
+   },
+   "glass": {
+    "model": "solid",
+    "color": "lit"
+   },
+   "tile-fill": {
+    "model": "solid",
+    "color": "tint"
+   },
+   "tile-edge": {
+    "model": "solid",
+    "color": "lit"
+   },
+   "accent-plate": {
+    "model": "solid",
+    "color": "accent"
+   },
+   "leader-dot": {
+    "model": "solid",
+    "color": "side"
+   },
+   "leader-line": {
+    "model": "solid",
+    "color": "text"
+   },
+   "text-bar": {
+    "model": "solid",
+    "color": "text"
+   },
+   "ground-panel": {
+    "model": "solid",
+    "color": "grid"
+   },
+   "grid-line": {
+    "model": "solid",
+    "color": "grid"
+   },
+   "paper": {
+    "model": "solid",
+    "color": "paper"
+   }
+  },
+  "shadows": {
+   "soft": {
+    "model": "swept-hull",
+    "color": "shade2",
+    "opacity": 0.75,
+    "blur": 9,
+    "blurUnits": "output-px"
+   },
+   "tile-drop": {
+    "model": "swept-hull",
+    "color": "shade2",
+    "opacity": 1,
+    "blur": 9,
+    "blurUnits": "output-px"
+   }
+  },
+  "geometryTransforms": {
+   "true-isometric": {
+    "basis": [
+     [
+      0.866,
+      0,
+      1
+     ],
+     [
+      0,
+      1.1547,
+      0
+     ],
+     [
+      -0.866,
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  "textStyles": {
+   "headline-64": {
+    "fontFamily": "'Archivo Variable', 'DM Sans Variable', sans-serif",
+    "fontWeight": 750,
+    "fontSize": 64,
+    "units": "logical-px",
+    "color": "ink",
+    "align": "center",
+    "baseline": "middle",
+    "letterSpacing": 0
+   },
+   "headline-on-accent-64": {
+    "fontFamily": "'Archivo Variable', 'DM Sans Variable', sans-serif",
+    "fontWeight": 750,
+    "fontSize": 64,
+    "units": "logical-px",
+    "color": "on-accent",
+    "align": "center",
+    "baseline": "middle",
+    "letterSpacing": 0
+   },
+   "callout-28": {
+    "fontFamily": "'Archivo Variable', 'DM Sans Variable', sans-serif",
+    "fontWeight": 800,
+    "fontSize": 28,
+    "units": "logical-px",
+    "color": "head",
+    "align": "left",
+    "baseline": "alphabetic",
+    "letterSpacing": 0
+   },
+   "label-muted-28": {
+    "fontFamily": "'Archivo Variable', 'DM Sans Variable', sans-serif",
+    "fontWeight": 750,
+    "fontSize": 28,
+    "units": "logical-px",
+    "color": "muted",
+    "align": "center",
+    "baseline": "middle",
+    "letterSpacing": 0
+   },
+   "tile-label-28": {
+    "fontFamily": "'Archivo Variable', 'DM Sans Variable', sans-serif",
+    "fontWeight": 800,
+    "fontSize": 28,
+    "units": "logical-px",
+    "color": "head",
+    "align": "center",
+    "baseline": "middle",
+    "letterSpacing": 0
+   },
+   "mono-34": {
+    "fontFamily": "'DM Mono', 'JetBrains Mono', monospace",
+    "fontWeight": 600,
+    "fontSize": 34,
+    "units": "logical-px",
+    "color": "ink",
+    "align": "left",
+    "baseline": "middle",
+    "letterSpacing": 0
+   },
+   "pill-mono-30": {
+    "fontFamily": "'DM Mono', 'JetBrains Mono', monospace",
+    "fontWeight": 600,
+    "fontSize": 30,
+    "units": "logical-px",
+    "color": "on-accent",
+    "align": "center",
+    "baseline": "middle",
+    "letterSpacing": 0
+   }
+  }
+ },
+ "seconds": 250.3
+}

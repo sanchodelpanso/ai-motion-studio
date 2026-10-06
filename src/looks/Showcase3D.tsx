@@ -141,8 +141,8 @@ export default function Showcase3D({ look, v, doc, busy2d, onChanged, onVersion,
               </>
               : <button className="go" disabled={!choice.ready || blocked || busy2d || !v.applications.length} onClick={() => start()}>{built ? 'Carry on building in 3D' : 'Build in 3D'}</button>}
           {!mine && built && (
-            <button className="quiet" disabled={!choice.ready || blocked || busy2d} title="Build this version again from nothing, replacing its 3D: for a build that went wrong, or with a better model"
-              onClick={() => confirm(`Rebuild ${v.id} in 3D from scratch with ${choice.model}? Its current 3D (source, stills and loops) is replaced.`) && start({ rebuild: true })}>Rebuild from scratch</button>
+            <button className="quiet" disabled={!choice.ready || blocked || busy2d} title="Build it again from nothing as a new version, keeping this one's 3D: for a build that went wrong, or with a better model"
+              onClick={() => confirm(`Rebuild ${v.id} in 3D from scratch with ${choice.model}, as a new version? ${v.id} keeps its 3D (source, stills and loops).`) && start({ rebuild: true })}>Rebuild from scratch</button>
           )}
           {blocked && <span className="hint">Blender is busy with another run ({run.job!.name}).</span>}
           {!v.sketch && !built && <span className="hint">Drawn in 2D first, each application is built to its drawing; without one, from its plan alone.</span>}

@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { planApi, type FindingRequest } from './api.ts';
 import { acceptBlockers } from './edit.ts';
 import Explanation from './Explanation.tsx';
+import Specialists from './Specialists.tsx';
 import { usd } from './run-state.tsx';
 import { FINDING_KINDS, isPause, pad2, pointsOf, type Cue, type Entity, type FindingKind, type NarrationItem, type RevisionLog, type SceneChange, type StoryboardDoc } from './types.ts';
 
@@ -122,6 +123,7 @@ export default function PlanPanel({ doc, index, onRefresh, onSeek }: Props) {
       )}
 
       <Explanation doc={doc} onRefresh={onRefresh} onSeek={onSeek} />
+      <Specialists doc={doc} onRefresh={onRefresh} onSeek={onSeek} />
 
       {b && (
         <div className="shot">

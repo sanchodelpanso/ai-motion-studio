@@ -12,7 +12,7 @@ import { ANIMATIC_SYSTEM, connectPrompt, extractCode, repairCodePrompt, scenePro
 import { DIRECTOR_SYSTEM, directionRepairPrompt, directorPrompt, readDirection, vocabularyLines, type Direction } from '../src/storyboard/direction.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { contentHash } from '../src/storyboard/mock-plan.ts';
-import { beatsOf, durationOf, noteWork, openNotes, pad2, type Look2D, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { beatsOf, durationOf, earlierDrawings, noteWork, openNotes, pad2, type Look2D, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
 import type { LookApplication } from '../src/looks/library.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';
@@ -26,14 +26,14 @@ import { explainFailure } from './limits.ts';
 import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { readRef } from './shot-agent.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
+import { webglBusy } from './webgl-job.ts';
+import { deleteRenders } from './webgl-store.ts';
 
 /** Replies sent back with what failed before a piece is given up on. */
 const REPAIRS = 2;
 /** Look references a scene sees; the style sees them all. */
 const SCENE_REFS = 2;
 const AT_ONCE: Record<ShotEngine, number> = { claude: 3, codex: 3, ollama: 1 };
-/** Tries a storyboard keeps, besides the one it is produced in. */
-const KEEP = 8;
 
 interface Live extends Look2DJob { controller: AbortController; cost: number }
 
@@ -122,15 +122,14 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     if (then) readStoryboard(doc.id).then(fresh => startLook2DJob({ ...input, doc: fresh, source: { library: then }, next: rest }))
       .catch(e => console.warn(`Trying the next look on "${doc.id}" did not start: ${(e as Error).message}`));
   };
-  /** Change this look on the storyboard as it is now; a try is added the first time, and old tries let go. */
+  /** Change this look on the storyboard as it is now; a try is added the first time, and every try is kept until the creator deletes it. */
   const save = (change: (l: Look2D) => Look2D) => updateStoryboard(doc.id, board => {
     if (!board) throw new Error(`The storyboard "${doc.id}" is gone.`);
     const all = board.looks2d ?? [], was = all.find(l => l.id === look.id);
     if (!was && kind !== 'try' && !(kind === 'produce' && !input.look)) throw new Error('This look was deleted while it was being drawn.');
     const next = change(was ?? look), rest = all.filter(l => l.id !== look.id);
-    const kept = [next, ...rest].filter((l, k) => k < KEEP || l.id === board.look2d);
     // Producing makes it the look the video is produced in from its first save.
-    return { ...board, looks2d: kept, ...(kind === 'produce' && { look2d: look.id }) };
+    return { ...board, looks2d: [next, ...rest], ...(kind === 'produce' && { look2d: look.id }) };
   });
 
   /** Ask for code until it runs: errors are always sent back, warnings while there are repairs left. */
@@ -214,7 +213,11 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
       const scene = doc.scenes.find(s => s.id === id)!;
       await save(l => {
         const was = l.scenes[id];
-        const next: Look2DScene = { code, hash: contentHash(scene), at: Date.now(), ...(was && { previous: was.code }), ...((connected || (was?.connected && was.hash === contentHash(scene))) && { connected: true }) };
+        // The drawing it replaces is kept, with every one before it.
+        const next: Look2DScene = {
+          code, hash: contentHash(scene), at: Date.now(), ...(was && { earlier: [{ code: was.code, at: was.at, hash: was.hash }, ...earlierDrawings(was)] }),
+          ...((connected || (was?.connected && was.hash === contentHash(scene))) && { connected: true }),
+        };
         return { ...l, scenes: { ...l.scenes, [id]: next } };
       });
       codes[id] = { code, ...(connected && { connected: true }) };
@@ -323,26 +326,35 @@ export async function useLook2D(board: string, id: string | null): Promise<Story
   })).doc;
 }
 
+/** The creator deleting a 2D look: its drawings and its WebGL rerenders. */
 export async function deleteLook2D(board: string, id: string): Promise<StoryboardDoc> {
   if (jobs.get(board)?.look === id) throw fail(409, 'That look is being drawn. Stop it first.');
-  return (await updateStoryboard(board, doc => {
+  if (webglBusy({ kind: 'board', board, look: id })) throw fail(409, 'A WebGL rerender is running on that look. Stop it first.');
+  const { doc } = await updateStoryboard(board, doc => {
     if (!doc) throw fail(404, `No storyboard "${board}".`);
     const { look2d, looks2d: _, ...rest } = doc, left = (doc.looks2d ?? []).filter(l => l.id !== id);
     return { ...rest, ...(left.length && { looks2d: left }), ...(look2d && look2d !== id && { look2d }) };
-  })).doc;
+  });
+  await deleteRenders({ kind: 'board', board, look: id });
+  return doc;
 }
 
-/** Swap a scene's drawing in a look with the one before its last run. */
-export async function restoreLook2DScene(board: string, id: string, scene: string): Promise<StoryboardDoc> {
+/** Put back one of a scene's earlier drawings in a look (0: the newest); the drawing it replaces joins the earlier ones. */
+export async function restoreLook2DScene(board: string, id: string, scene: string, index = 0): Promise<StoryboardDoc> {
   if (jobs.get(board)?.look === id) throw fail(409, 'That look is being drawn. Stop it first.');
   return (await updateStoryboard(board, doc => {
     if (!doc) throw fail(404, `No storyboard "${board}".`);
     const looks2d = (doc.looks2d ?? []).map(l => {
       const s = l.scenes[scene];
       if (l.id !== id) return l;
-      if (!s?.previous) throw fail(404, 'There is no earlier drawing of that scene to put back.');
-      const { connected: _, ...was } = s;
-      return { ...l, scenes: { ...l.scenes, [scene]: { ...was, code: s.previous, previous: s.code } } };
+      const earlier = s ? earlierDrawings(s) : [], back = earlier[index];
+      if (!s || !back) throw fail(404, 'There is no such earlier drawing of that scene to put back.');
+      const { connected: _, previous: __, ...was } = s;
+      const next: Look2DScene = {
+        ...was, code: back.code, at: back.at || s.at, hash: back.hash ?? s.hash,
+        earlier: [{ code: s.code, at: s.at, hash: s.hash }, ...earlier.filter((_, k) => k !== index)],
+      };
+      return { ...l, scenes: { ...l.scenes, [scene]: next } };
     });
     return { ...doc, looks2d };
   })).doc;

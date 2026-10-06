@@ -41,7 +41,7 @@ export async function readRevisions(board: string): Promise<RevisionLog> {
 const logs = new Map<string, Promise<unknown>>();
 
 /** Add entries to a board's log, one write at a time per board. */
-function append(board: string, ...entries: Revision[]): Promise<RevisionLog> {
+export function append(board: string, ...entries: Revision[]): Promise<RevisionLog> {
   const run = (logs.get(board) ?? Promise.resolve()).catch(() => undefined).then(async () => {
     const log = await readRevisions(board), file = revisionsPath(board), tmp = `${file}.${process.pid}.tmp`;
     const added: Revision[] = [];
@@ -68,7 +68,7 @@ export const removeRevisions = (board: string) => rm(revisionsPath(board), { for
 
 /** One change to the plan at a time per board, so two edits made on the same revision cannot both land. */
 const edits = new Map<string, Promise<unknown>>();
-function serially<T>(board: string, work: () => Promise<T>): Promise<T> {
+export function serially<T>(board: string, work: () => Promise<T>): Promise<T> {
   const run = (edits.get(board) ?? Promise.resolve()).catch(() => undefined).then(work);
   edits.set(board, run);
   return run;
@@ -148,7 +148,7 @@ export function importCut(board: string, doc: StoryboardDoc) {
   });
 }
 
-function clientFor(engine: ShotEngine, effort?: string): ChatClient {
+export function clientFor(engine: ShotEngine, effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort);
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');

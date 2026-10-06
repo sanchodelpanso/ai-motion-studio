@@ -6,6 +6,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import RefStrip from '../storyboard/RefStrip.tsx';
 import LookPreview from './LookPreview.tsx';
 import Showcase3D from './Showcase3D.tsx';
+import WebglPanel from '../storyboard/WebglPanel.tsx';
+import { codeHash } from '../look-renderer/renders.ts';
 import { TOPICS } from './topics.ts';
 import { DOMAINS, PERSPECTIVES } from './propose.ts';
 import { exportLibrary, type LibraryExportProgress, type LibraryExportResult } from './export-library.ts';
@@ -171,6 +173,27 @@ function ExportLibrary() {
   );
 }
 
+const WEBGL_KEY = 'cs-motion.looks.webgl-open';
+
+/** The experimental WebGL renderer tried on this version's applications: opened on demand, as it takes a GPU context. */
+function WebglSection({ look, v, doc, busy }: { look: LibraryLook; v: LookVersion; doc: StoryboardDoc; busy: boolean }) {
+  const [open, setOpen] = useState(() => store.get(WEBGL_KEY, false));
+  useEffect(() => { store.set(WEBGL_KEY, open); }, [open]);
+  const sketch = v.sketch!;
+  const drawn = v.applications.filter(a => sketch.scenes[a.id]).map(a => a.id);
+  const hashes = useMemo(() => Object.fromEntries(Object.entries(sketch.scenes).map(([id, code]) => [id, codeHash(sketch.style, code)])), [sketch]);
+  return (
+    <details className="looks-webgl" open={open} onToggle={e => setOpen((e.target as HTMLDetailsElement).open)}>
+      <summary>
+        <h2 className="sec">WebGL <span className="badge new">experimental</span></h2>
+        <span className="hint">The applications rerendered in real 3D by the experimental WebGL renderer, beside their Canvas drawings: orbit them to see what holds up.</span>
+      </summary>
+      {open && <WebglPanel key={`${look.id}/${v.id}`} source={{ kind: 'library', look: look.id, version: v.id }} doc={doc} drawn={drawn} hashes={hashes}
+        label="application" blocked={busy ? 'The look is being worked on: wait for that run' : undefined} />}
+    </details>
+  );
+}
+
 function Spec({ v }: { v: LookVersion }) {
   const spec = v.spec;
   if (!spec) return null;
@@ -300,8 +323,8 @@ export default function LooksPage() {
   });
   const propose = () => v && begin(libraryApi.propose(id, { ...run, version: v.id, ask, keep: keep.filter(k => v.applications.some(a => a.id === k)), topics }));
   const sketch = () => v && begin(libraryApi.sketch(id, { ...run, version: v.id }).then(j => { setVersionId(j.version); return j; }));
-  const redraw = () => v && confirm(`Redraw ${v.id} in 2D from scratch with ${choice.model}? Its current drawing is replaced.`)
-    && begin(libraryApi.sketch(id, { ...run, version: v.id, rebuild: true }));
+  const redraw = () => v && confirm(`Redraw ${v.id} in 2D from scratch with ${choice.model}, as a new version? ${v.id} keeps its drawing.`)
+    && begin(libraryApi.sketch(id, { ...run, version: v.id, rebuild: true }).then(j => { setVersionId(j.version); return j; }));
   const iterate = () => v && begin(libraryApi.sketch(id, { ...run, version: v.id, feedback, notes }).then(j => {
     setVersionId(j.version);
     setFeedback('');
@@ -461,7 +484,7 @@ export default function LooksPage() {
                           ? <button className="go" disabled={!choice.ready} onClick={sketch}>Draw it in 2D</button>
                           : <>
                             {missing.length > 0 && <button className="go" disabled={!choice.ready} onClick={sketch} title="Carry on the drawing: only the applications not drawn yet, in the style it has">Continue: draw the {missing.length} missing</button>}
-                            <button className="quiet" disabled={!choice.ready} onClick={redraw} title="Draw this version again from nothing, replacing its drawing: for a drawing that went wrong, or with a better model">Redraw from scratch</button>
+                            <button className="quiet" disabled={!choice.ready} onClick={redraw} title="Draw it again from nothing as a new version, keeping this one: for a drawing that went wrong, or with a better model">Redraw from scratch</button>
                             <button className="go" disabled={!choice.ready || (!feedback.trim() && !noted)} onClick={iterate}>Make {`v${look.versions.reduce((n, x) => Math.max(n, Number(x.id.slice(1))), 0) + 1}`}</button>
                           </>}
                       {job?.kind === 'sketch' && <span className="hint">{job.phase === 'style' ? 'Writing the style' : `Drawing ${job.done.length + job.failed.length} of ${job.todo.length}${job.todo.length < v.applications.length ? ` (the rest kept)` : ''}`} · {job.version} · {took((now - job.started) / 1000)}</span>}
@@ -470,6 +493,8 @@ export default function LooksPage() {
                   </div>
                 </section>
               )}
+
+              {v.sketch && <WebglSection look={look} v={v} doc={doc} busy={busy} />}
 
               {v.applications.length > 0 && <Showcase3D key={look.id} look={look} v={v} doc={doc} busy2d={busy} onChanged={() => { loadLook(); loadList(); }} onVersion={setVersionId} onRun={j => setBuilding3d(j?.board ?? null)} />}
             </>

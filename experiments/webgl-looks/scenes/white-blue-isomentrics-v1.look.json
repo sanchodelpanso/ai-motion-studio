@@ -125,6 +125,10 @@
    "model": "solid",
    "color": "top"
   },
+  "flat-face": {
+   "model": "solid",
+   "color": "face"
+  },
   "drum-side-plain": {
    "model": "gradient",
    "stops": [
@@ -185,6 +189,27 @@
    "opacity": 0.75,
    "blur": 9,
    "blurUnits": "output-px"
+  }
+ },
+ "geometryTransforms": {
+  "true-isometric": {
+   "basis": [
+    [
+     0.866,
+     0,
+     1
+    ],
+    [
+     0,
+     1.1547,
+     0
+    ],
+    [
+     -0.866,
+     0,
+     1
+    ]
+   ]
   }
  },
  "textStyles": {

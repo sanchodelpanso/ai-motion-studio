@@ -21,6 +21,17 @@ after **Check every case**, and opens one as a wipe, Canvas, WebGL, difference o
 orbit, the gradient-follow switch, the statistics table and an orbit sheet. The scripts start their own Vite server with no project config, so they do not touch
 the dev server or the API process.
 
+## Rerendering library looks and storyboard scenes
+
+Outside the calibrated cases, any drawn Canvas drawing can be rerendered by a model: the **WebGL** section of a look
+version on the looks page, and **Test the WebGL renderer** in a storyboard's 2D tab. The model gets `schema.ts`,
+`registry.ts`, the calibrated documents here as worked examples, the drawing's code and four Canvas frames. It writes
+a recipe (or the rerender takes an earlier one's) and a scene per drawing, each validated with up to three repairs,
+and reports what it could not express as gaps. Every rerender is a new file (`library/looks/<look>/<version>/webgl/`,
+`storyboards/webgl/<board>/<look>/`) and is shown beside its Canvas drawing with an inspection orbit. Only the
+creator deletes one. Code: `src/look-renderer/renders.ts`, `tools/webgl-job.ts`, `tools/webgl-prompts.ts`,
+`src/storyboard/WebglPanel.tsx`.
+
 ## Files
 
 | Path | What |

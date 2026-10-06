@@ -5,6 +5,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { PLANNING_VERSION, planningSystem, slug, type PlanningGuidance } from '../src/storyboard/generate.ts';
+import { SPECIALIST_SKILL, SPECIALIST_VERSION, specialistSystem, type SpecialistKind } from '../src/storyboard/specialists.ts';
 import { MAX_BRIEF_CHARS, briefErrors, type AudienceProfile, type ExplanationBrief } from '../src/storyboard/types.ts';
 import { ROOT } from './scene-store.ts';
 import { readStoryboard } from './storyboard-store.ts';
@@ -31,7 +32,8 @@ export interface LoadedGuidance {
   cards: string[];
 }
 
-export async function loadGuidance(): Promise<LoadedGuidance> {
+/** The active evidence cards, in file order. */
+async function activeCards(): Promise<Card[]> {
   const files = (await readdir(PRINCIPLES_DIR)).filter(f => f.endsWith('.json')).sort();
   const cards: Card[] = [];
   for (const f of files) {
@@ -41,11 +43,14 @@ export async function loadGuidance(): Promise<LoadedGuidance> {
     }
     if (c.status === 'active') cards.push(c as Card);
   }
-  const skill = (await readFile(SKILL_FILE, 'utf8')).replace(/^---[\s\S]*?---\s*/, '');
-  if (!cards.length || !skill.trim()) throw new Error('Planning needs active evidence cards and a non-empty planning skill.');
-  const guidance: PlanningGuidance = { cards: cards.map(({ id, version, title, rule, boundary }) => ({ id, version, title, rule, boundary })), skill };
-  const system = planningSystem(guidance);
-  const loaded = { prompt: PLANNING_VERSION, guidance, system, hash: guidanceHash(PLANNING_VERSION, system), cards: cards.map(c => `${c.id}@${c.version}`) };
+  return cards;
+}
+
+const readSkill = async (file: string) => (await readFile(file, 'utf8')).replace(/^---[\s\S]*?---\s*/, '');
+
+/** The instructions made from `guidance`, hashed and kept once under snapshots/<hash>.json. */
+async function snapshot(prompt: number, guidance: PlanningGuidance, system: string): Promise<LoadedGuidance> {
+  const loaded = { prompt, guidance, system, hash: guidanceHash(prompt, system), cards: guidance.cards.map(c => `${c.id}@${c.version}`) };
   const dir = path.join(LEARNING_DIR, 'snapshots');
   await mkdir(dir, { recursive: true });
   const previous = await readGuidanceSnapshot(loaded.hash);
@@ -57,6 +62,24 @@ export async function loadGuidance(): Promise<LoadedGuidance> {
     await rename(tmp, path.join(dir, `${loaded.hash}.json`));
   }
   return loaded;
+}
+
+const cardRules = (cards: Card[]) => cards.map(({ id, version, title, rule, boundary }) => ({ id, version, title, rule, boundary }));
+
+export async function loadGuidance(): Promise<LoadedGuidance> {
+  const cards = await activeCards(), skill = await readSkill(SKILL_FILE);
+  if (!cards.length || !skill.trim()) throw new Error('Planning needs active evidence cards and a non-empty planning skill.');
+  const guidance: PlanningGuidance = { cards: cardRules(cards), skill };
+  return snapshot(PLANNING_VERSION, guidance, planningSystem(guidance));
+}
+
+/** What a specialist reviews a plan with: the same evidence cards, and its own craft (library/learning/skills/<skill>). */
+export async function loadSpecialistGuidance(kind: SpecialistKind): Promise<LoadedGuidance> {
+  const file = path.join(LEARNING_DIR, 'skills', SPECIALIST_SKILL[kind], 'SKILL.md');
+  const skill = await readSkill(file).catch(() => '');
+  if (!skill.trim()) throw new Error(`The ${kind} specialist needs its craft in library/learning/skills/${SPECIALIST_SKILL[kind]}/SKILL.md.`);
+  const guidance: PlanningGuidance = { cards: cardRules(await activeCards()), skill };
+  return snapshot(SPECIALIST_VERSION, guidance, specialistSystem(kind, guidance));
 }
 
 const guidanceHash = (prompt: number, system: string) => createHash('sha256').update(`${prompt}\n${system}`).digest('hex').slice(0, 12);

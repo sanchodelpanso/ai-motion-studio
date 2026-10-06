@@ -272,9 +272,17 @@ export interface Look2DScene {
   at: number;
   /** Its opening was made to carry on from the scene before it. */
   connected?: boolean;
-  /** Its code before the last run on it, to put back. */
+  /** Every drawing it had before this one, newest first: a run on it keeps the one it replaces. */
+  earlier?: Look2DEarlier[];
+  /** Boards from before every drawing was kept: the one before the last run (earlier replaces it on the next run). */
   previous?: string;
 }
+
+/** A scene's drawing in a look from before a later run, kept to put back. */
+export interface Look2DEarlier { code: string; at: number; hash?: string }
+
+/** A scene's earlier drawings in a look, newest first. */
+export const earlierDrawings = (s: Look2DScene): Look2DEarlier[] => s.earlier ?? (s.previous ? [{ code: s.previous, at: 0 }] : []);
 
 /** Who a video is for: a profile from library/learning/audiences, adjusted for the video. */
 export interface Audience {

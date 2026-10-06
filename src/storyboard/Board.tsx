@@ -1,3 +1,4 @@
+import { Disclosure, readUI, writeUI, useUIState } from './ui-state.tsx';
 import { isPlanAccepted } from './edit.ts';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { compile, sample, type Compiled, type SceneDoc } from '../engine/index.ts';
@@ -5,7 +6,7 @@ import { SceneRenderer } from '../render/SceneRenderer.ts';
 import { snapshot } from '../render/exporter.ts';
 import { voiceUrl } from '../voice/api.ts';
 import { SceneNavigator, Tabs, WORKSPACES, type Workspace } from './Navigation.tsx';
-import AnimaticPanel, { useSketch } from './AnimaticPanel.tsx';
+import AnimaticPanel, { sketchSceneStatuses, useSketch } from './AnimaticPanel.tsx';
 import { Look2DTries, LookProduction, useLook2D } from './Look2D.tsx';
 import ExportPanel from './ExportPanel.tsx';
 import LookTestPanel from './LookTestPanel.tsx';
@@ -57,8 +58,10 @@ interface Props {
 }
 
 export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
-  const [workspace, setWorkspace] = useState<Workspace>('review');
-  const [inspector, setInspector] = useState<'notes' | 'edit' | 'shot'>('notes');
+  const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', 'review', v => WORKSPACES.some(w => w.id === v));
+  const [inspector, setInspector] = useUIState<'notes' | 'edit' | 'shot'>(doc.id, 'inspector', 'notes', v => ['notes', 'edit', 'shot'].includes(v));
+  const [briefOpen, setBriefOpen] = useUIState(doc.id, 'section.board-brief', false);
+  const [timelineKeyOpen, setTimelineKeyOpen] = useUIState(doc.id, 'section.timeline-key', false);
   const workspaceTop = useRef<HTMLDivElement>(null);
   const openWorkspace = (next: Workspace) => {
     setWorkspace(next);
@@ -66,16 +69,16 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
     const top = workspaceTop.current?.getBoundingClientRect().top ?? 0;
     if (top < 104) workspaceTop.current?.scrollIntoView({ block: 'start' });
   };
-  const T = useRef(doc.start ?? 0);
+  const T = useRef(readUI(doc.id, 'playhead', doc.start ?? 0, v => Number.isFinite(v) && v >= 0 && v < doc.duration));
   const [index, setIndex] = useState(() => sceneAt(doc, T.current));
   const [part, setPart] = useState(0);
   const [second, setSecond] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [loop, setLoop] = useState(false);
-  const [speed, setSpeed] = useState(1);
-  const [guides, setGuides] = useState(false);
+  const [loop, setLoop] = useUIState(doc.id, 'loop', false);
+  const [speed, setSpeed] = useUIState(doc.id, 'speed', 1, v => [0.5, 1, 2].includes(v));
+  const [guides, setGuides] = useUIState(doc.id, 'guides', false);
   const [view, setView] = useState<View>(() => { try { return (localStorage.getItem(VIEW_KEY) as View) || 'sketch'; } catch { return 'sketch'; } });
-  const [wipe, setWipe] = useState(0.5);
+  const [wipe, setWipe] = useUIState(doc.id, 'wipe', 0.5, v => Number.isFinite(v) && v >= 0.02 && v <= 0.98);
   const [shotThumbs, setShotThumbs] = useState<Record<number, string>>({});
   const [notes, setNotes] = useState(doc.look?.notes ?? '');
   const [notesFocused, setNotesFocused] = useState(false);
@@ -90,6 +93,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const dragFrom = useRef<{ t: number; note: string | null } | null>(null);
   const voice = useVoiceStatus(doc.id);
   const sketch = useSketch(doc.id, doc.review?.revision ?? 0);
+  const sketchStatuses = useMemo(() => sketchSceneStatuses(doc, sketch), [doc, sketch.job, sketch.last]);
   const look2d = useLook2D(doc.id, doc.looks2d);
   // The 2D in the look it is produced in, drawn over the mock: what the Look view plays.
   const produced = doc.looks2d?.find(l => l.id === doc.look2d);
@@ -135,6 +139,13 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   }, [trackUrl, voiceOn, invalidate]);
   useEffect(() => () => player.current?.dispose(), []);
   useEffect(() => { if (!notesFocused) setNotes(doc.look?.notes ?? ''); }, [doc.look?.notes, notesFocused]);
+
+  useEffect(() => {
+    const save = () => writeUI(doc.id, 'playhead', T.current);
+    window.addEventListener('pagehide', save);
+    const timer = window.setInterval(save, 1000);
+    return () => { save(); clearInterval(timer); window.removeEventListener('pagehide', save); };
+  }, [doc.id]);
 
   const seek = useCallback((t: number) => { T.current = clamp(t, 0, live.current.doc.duration - 0.001); invalidate(); }, [invalidate]);
 
@@ -360,7 +371,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
           <div><div className="kicker">Storyboard workspace</div><h1>{doc.title}</h1></div>
           <div className="board-summary"><span>{timecode(doc.duration)} runtime</span><span>{doc.scenes.length} scenes</span><span className="ready">{builtCount}/{doc.scenes.length} ready in 3D</span></div>
         </div>
-        <details className="board-brief"><summary>About this storyboard</summary>
+        <details className="board-brief" open={briefOpen}><summary onClick={e => { e.preventDefault(); setBriefOpen(!briefOpen); }}>About this storyboard</summary>
           {doc.kicker && <p className="kicker">{doc.kicker}</p>}
           {doc.lede && <p className="lede">{doc.lede}</p>}
           <div className="meta"><span>{doc.chapters.length} chapters</span><span>~{Math.round(wordCount(doc) / 10) * 10} words of VO</span><span>16:9 frame</span></div>
@@ -369,7 +380,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       </header>
       <div className="workspace-nav"><Tabs id="workspace" label="Storyboard workspaces" items={WORKSPACES} value={workspace} onChange={openWorkspace} /></div>
       <div className="workspace-layout" ref={workspaceTop}>
-        <SceneNavigator doc={doc} index={index} built={compiled.map((c, i) => !!c || !!takes[i])} onSelect={goTo} />
+        <SceneNavigator statuses={workspace === 'sketch' ? sketchStatuses : undefined} doc={doc} index={index} built={compiled.map((c, i) => !!c || !!takes[i])} onSelect={workspace === 'animatic' || workspace === 'sketch' ? pick : goTo} />
         <main className="workspace-content">
         <div id="workspace-panel-review" role="tabpanel" aria-labelledby="workspace-tab-review" hidden={workspace !== 'review'} className="review-workspace">
           <div className="review-heading"><div><span className="kicker">Scene {pad2(index + 1)} / {pad2(doc.scenes.length)}</span><h2>{s.title}</h2></div><span className="hint">{timecode(s.start)}–{timecode(s.end)} · {dur}s</span></div>
@@ -405,8 +416,8 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
             <div className="playback-tools">
             <button onClick={markIn} title="Start an edit note's range at the playhead (I)" aria-label="Mark in (I)" aria-pressed={!!range}>In</button>
             <button onClick={markOut} title="End the edit note's range at the playhead (O)" aria-label="Mark out (O)">Out</button>
-            <button aria-pressed={loop} onClick={() => setLoop(l => !l)}>Loop scene</button>
-            <button aria-pressed={guides} onClick={() => setGuides(g => !g)}>Guides</button>
+            <button title="Repeat the selected scene instead of advancing to the next one" aria-pressed={loop} onClick={() => setLoop(l => !l)}>Loop scene</button>
+            <button title="Overlay composition guides on the preview" aria-pressed={guides} onClick={() => setGuides(g => !g)}>Guides</button>
             <select aria-label="Playback speed" value={speed} onChange={e => setSpeed(Number(e.target.value))}>
               <option value={0.5}>0.5×</option><option value={1}>1×</option><option value={2}>2×</option>
             </select>
@@ -456,7 +467,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       <section className="review-timeline" aria-labelledby="tl-h">
         <div className="sec-head">
           <h2 className="sec" id="tl-h">Timeline</h2>
-          <details className="timeline-key"><summary>Timeline key</summary><div className="cats">
+          <details className="timeline-key" open={timelineKeyOpen}><summary onClick={e => { e.preventDefault(); setTimelineKeyOpen(!timelineKeyOpen); }}>Timeline key</summary><div className="cats">
             {Object.values(doc.categories).map(k => <span key={k.label} style={{ '--cat': k.color } as CSSProperties}>{k.label}</span>)}
             <span className="hero">Hero shot</span><span className="new">New in this cut</span><span className="built">Built in 3D</span>
           </div></details>
@@ -528,11 +539,32 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       {workspace === 'plan' && <PlanPanel doc={doc} index={index} onRefresh={onRefresh} onSeek={goTo} />}
       </div>
 
+      <div id="workspace-panel-sketch" role="tabpanel" aria-labelledby="workspace-tab-sketch" hidden={workspace !== 'sketch'}>
+        <div className="sec-head"><h2 className="sec">Sketch</h2><p>Review layout and timing in a simple 2D draft. Produce the styled version in 2D animatic.</p></div>
+        <Disclosure board={doc.id} name="sketch-sequence" title="Whole sequence" defaultOpen className="animatic-scope sequence-scope">
+          <div role="region" aria-label="Whole sequence">
+          <AnimaticPanel scope="sequence" doc={doc} index={index} run={sketch} onRefresh={onRefresh} onWatch={() => { setView('sketch'); goTo(index); }} />
+          </div>
+        </Disclosure>
+        <Disclosure board={doc.id} name="sketch-scene" title={`Selected scene · ${pad2(index + 1)} ${s.title}`} defaultOpen className="animatic-scope selected-scope">
+          <div role="region" aria-label="Selected scene">
+          <AnimaticPanel scope="scene" doc={doc} index={index} run={sketch} onRefresh={onRefresh} onWatch={() => { setView('sketch'); goTo(index); }} />
+          </div>
+        </Disclosure>
+      </div>
+
       <div id="workspace-panel-animatic" role="tabpanel" aria-labelledby="workspace-tab-animatic" hidden={workspace !== 'animatic'}>
-      <AnimaticPanel doc={doc} index={index} run={sketch} onRefresh={onRefresh} onSeek={pick} />
-      <section aria-label="The 2D in its look" className="look-production">
-      <LookProduction doc={doc} index={index} run={look2d} onRefresh={onRefresh} onSeek={pick} onWatch={() => { setView('look'); goTo(index); }} onChoose={() => openWorkspace('look')} />
-      </section>
+      <div className="sec-head"><h2 className="sec">2D animatic</h2><p>Set the sequence’s visual language, then refine the selected scene.</p></div>
+      <Disclosure board={doc.id} name="animatic-sequence" title="Whole sequence" description={`${doc.scenes.length} scenes · Shared visual language, style, and production`} defaultOpen className="animatic-scope sequence-scope">
+        <div role="region" aria-label="Whole sequence">
+          <LookProduction scope="sequence" doc={doc} index={index} run={look2d} onRefresh={onRefresh} onSeek={pick} onWatch={() => { setView('look'); goTo(index); }} onChoose={() => openWorkspace('look')} />
+        </div>
+      </Disclosure>
+      <Disclosure board={doc.id} name="animatic-scene" title={`Selected scene · ${pad2(index + 1)} ${s.title}`} description="Preview, visual direction, and changes for this scene only. Select a different scene on the left." defaultOpen className="animatic-scope selected-scope">
+        <div role="region" aria-label="Selected scene">
+          <LookProduction scope="scene" doc={doc} index={index} run={look2d} onRefresh={onRefresh} onSeek={pick} onWatch={() => { setView('look'); goTo(index); }} onChoose={() => openWorkspace('look')} />
+        </div>
+      </Disclosure>
       </div>
 
       <div id="workspace-panel-sequence" role="tabpanel" aria-labelledby="workspace-tab-sequence" hidden={workspace !== 'sequence'}>

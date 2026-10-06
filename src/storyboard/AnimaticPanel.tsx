@@ -1,3 +1,4 @@
+import { Disclosure, Help, useUIState } from './ui-state.tsx';
 // The 2D animatic as a sketch: a plain mock of every scene, planned by a cheap model as objects and timed steps and
 // compiled into canvas code (src/storyboard/mock-plan.ts), to review the explanation by. A new storyboard is
 // sketched as soon as it is saved, and a scene is sketched again whenever an edit changes it; here the sketch is
@@ -45,29 +46,41 @@ export function useSketch(board: string, revision: number) {
 }
 export type SketchRun = ReturnType<typeof useSketch>;
 
+export function sketchSceneStatuses(doc: StoryboardDoc, run: Pick<SketchRun, 'job' | 'last'>) {
+  const failed = new Map((run.job?.failed ?? run.last?.failed ?? []).map(f => [f.scene, f.error]));
+  return doc.scenes.map(scene => {
+    const plan = doc.mockPlan?.scenes[scene.id];
+    const overlaps = doc.animatic?.compiled && plan ? layoutProblems(plan.plan, durationOf(scene)) : [];
+    const drawn = !!doc.animatic?.scenes[scene.id];
+    const stale = !!doc.animatic?.compiled && (plan?.hash !== contentHash(scene) || !drawn);
+    const state = run.job?.drawing.includes(scene.id) ? 'drawing' : failed.has(scene.id) ? 'failed' : stale && plan ? 'stale' : drawn ? 'ready' : 'empty';
+    const label = state === 'drawing' ? 'Sketching' : state === 'failed' ? 'Failed' : state === 'stale' ? 'Needs update' : state === 'ready' ? 'Ready' : doc.sketch ? 'Hand-drawn' : 'Text only';
+    return { label: `${label}${plan?.hand ? ' · Edited' : ''}${overlaps.length ? ' · Overlap' : ''}`, tone: state === 'failed' ? 'error' : stale || overlaps.length ? 'warning' : state === 'ready' ? 'ready' : 'muted', detail: [label, failed.get(scene.id), ...overlaps].filter(Boolean).join(' · ') };
+  });
+}
+
 interface Props {
+  scope: 'sequence' | 'scene';
   doc: StoryboardDoc;
   /** The scene in the player, for "Only this scene" and its mock plan. */
   index: number;
   /** Its sketch being drawn, from useSketch. */
   run: SketchRun;
   onRefresh(): void;
-  /** Select a scene, staying in this workspace. */
-  onSeek(index: number): void;
+  onWatch(): void;
 }
 
-export default function AnimaticPanel({ doc, index, run, onRefresh, onSeek }: Props) {
+export default function AnimaticPanel({ doc, index, run, onRefresh, onWatch, scope }: Props) {
   const { job, last, start, cancel } = run;
-  const [direction, setDirection] = useState('');
-  const [only, setOnly] = useState(false);
+  const [direction, setDirection] = useUIState(doc.id, scope === 'sequence' ? 'sketch-direction' : `sketch-scene-direction.${doc.scenes[index].id}`, '');
   const [error, setError] = useState('');
   const [now, setNow] = useState(Date.now());
   const a = doc.animatic, scene = doc.scenes[index], plans = doc.mockPlan?.scenes ?? {};
   const sketch = !a?.style || !!a.compiled, sketched = !!a?.compiled;
   const plan = plans[scene.id];
-  const [text, setText] = useState('');
+  const [text, setText] = useUIState(doc.id, `plan-draft.${scene.id}.${plan?.at ?? 0}`, plan ? JSON.stringify(plan.plan, null, 1) : '');
   const [planError, setPlanError] = useState('');
-  useEffect(() => { setText(plan ? JSON.stringify(plan.plan, null, 1) : ''); setPlanError(''); }, [scene.id, plan?.at]);
+  useEffect(() => { setPlanError(''); }, [scene.id, plan?.at]);
   useEffect(() => {
     if (!job) return;
     const id = setInterval(() => setNow(Date.now()), 1000);
@@ -100,65 +113,45 @@ export default function AnimaticPanel({ doc, index, run, onRefresh, onSeek }: Pr
   };
 
   const progress = job && `Sketching · ${job.done.length} of ${job.scenes.length} done${job.drawing.length ? ` · now ${job.drawing.map(name).join(', ')}` : ''}${job.failed.length ? ` · ${job.failed.length} failed` : ''}${job.repairs ? ` · ${job.repairs} sent back` : ''}`;
-  const engineLine = sketched ? `Sketched by ${a.engine === 'claude' ? 'Claude' : a.engine} ${a.model} · ${when(a.at)}` : a?.style ? (a.kind === 'look' ? 'Produced in its look' : 'Drawn in code (an older mock)') : 'Not sketched yet';
+  const engineLine = sketched ? `Sketched by ${a.engine === 'claude' ? 'Claude' : a.engine} ${a.model} · ${when(a.at)}` : a?.style ? (a.kind === 'look' ? 'Produced in its look' : 'Drawn in code (an older mock)') : doc.sketch ? 'Hand-drawn animatic' : 'Not sketched yet';
 
   return (
-    <section aria-labelledby="anim-h">
-      <div className="sec-head">
-        <h2 className="sec" id="anim-h">2D animatic</h2>
-        <p>A plain sketch of every scene, to review the explanation by: what is on screen, where, and when it changes. A cheap model plans it as objects and timed steps, and it is compiled into the animatic; an edit to a scene sketches that scene again. Its look is chosen in Look &amp; style; the 3D shots are built from its frames.</p>
-      </div>
-      <div className="shot animatic">
-        <div className="shot-head">
-          <h3>{a?.kind === 'look' ? 'In its look' : 'Sketch'} {a?.style ? <span className={`badge${drawn === doc.scenes.length ? ' solid' : ''}`}>{drawn} of {doc.scenes.length} scenes</span> : <span className="badge">{doc.sketch ? 'Hand-drawn' : 'Not drawn'}</span>}</h3>
-          <span className="state">{engineLine}</span>
-        </div>
-
-        <div className="seq-shots" role="group" aria-label="Scenes of the sketch">
-          {doc.scenes.map((s, i) => {
-            const state = job?.drawing.includes(s.id) ? 'rendering' : failed.has(s.id) ? 'failed' : stale.includes(s) && plans[s.id] ? 'stale' : a?.scenes[s.id] ? 'rendered' : '';
-            const says = state === 'rendering' ? 'being sketched' : failed.has(s.id) ? `could not be sketched: ${failed.get(s.id)}` : stale.includes(s) && plans[s.id] ? 'changed since it was sketched' : a?.scenes[s.id] ? `${plans[s.id]?.hand ? 'sketched, its plan fixed by hand' : 'sketched'}${crowded.has(s.id) ? `; things overlap: ${crowded.get(s.id)![0]}` : ''}` : 'a text card';
-            return (
-              <button key={s.id} type="button" className={`chip ${state}${i === index ? ' here' : ''}`} onClick={() => onSeek(i)} title={`${pad2(i + 1)} ${s.title} · ${says}`}>
-                <span className="n">{pad2(i + 1)}</span>{s.short}{plans[s.id]?.hand ? ' ✎' : ''}{crowded.has(s.id) ? ' ⚠' : ''}
-              </button>
-            );
-          })}
+    <div className="sketch-controls">
+        {scope === 'sequence' ? <>
+        <div className="sketch-summary">
+          <span className="badge">{a?.style || sketched ? `${drawn} of ${doc.scenes.length} generated` : doc.sketch ? 'Hand-drawn' : 'Not drawn'}</span>
+          <span className="hint">{engineLine}</span>
         </div>
         {!sketch && <p className="hint">This animatic was {a?.kind === 'look' ? 'produced in its look' : 'drawn in code before sketches'}. Sketching the whole board replaces it (it stays as the one to put back); single scenes can be sketched once the board is.</p>}
 
-        <div>
-          <div className="field-label">{a?.style ? 'What should change' : 'Direction'}<span>Optional · the storyboard and its colour language are sent for you</span></div>
-          <textarea value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} rows={2}
-            placeholder="e.g. Show memory as one long row of numbered cells; keep the formula on screen from 6 s to the end." />
-        </div>
-        {sketched && (
+        </> : <div className="actions"><button className="quiet" onClick={onWatch}>Watch sketch</button></div>}
+        {scope === 'sequence' || sketched ? <>
+          <div className="field-label"><span>Direction<Help label={scope === 'sequence' ? 'sketch direction' : 'scene sketch direction'}>Describe changes to layout or timing. These instructions apply only to {scope === 'sequence' ? 'the whole sequence' : 'this scene'}; the storyboard is included automatically.</Help></span><span>Optional · saved as a draft</span></div>
+          <textarea aria-label={scope === 'sequence' ? 'Sketch direction' : 'Scene sketch direction'} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} rows={2} placeholder="e.g. Keep the formula on screen from 6 s to the end." />
           <div className="actions">
-            <label className="check"><input type="radio" name="sketch-scope" checked={!only} onChange={() => setOnly(false)} disabled={!!job} /> Every scene</label>
-            <label className="check"><input type="radio" name="sketch-scope" checked={only} onChange={() => setOnly(true)} disabled={!!job} /> Only scene {pad2(index + 1)}, {scene.short}</label>
+            {job ? <button className="go stop" onClick={cancel}>Stop</button> : <button className="go" onClick={() => draw(scope === 'scene' ? { scenes: [scene.id] } : {})}>{scope === 'scene' ? `Sketch scene ${pad2(index + 1)} again` : sketched ? 'Sketch every scene again' : 'Generate sketch'}</button>}
           </div>
-        )}
-
-        <div className="actions">
-          {job
-            ? <button className="go stop" onClick={cancel}>Stop</button>
-            : <button className="go" onClick={() => draw(only && sketched ? { scenes: [scene.id] } : {})}>{!sketched ? 'Sketch the mock' : only ? `Sketch scene ${pad2(index + 1)} again` : 'Sketch every scene again'}</button>}
+        </> : <p className="hint">Generate the sequence sketch first to redraw an individual scene.</p>}
+        {scope === 'sequence' && <div className="actions">
           {!job && sketched && !!stale.length && <button className="quiet" onClick={() => draw({ stale: true })}>Sketch the {stale.length} {stale.every(s => plans[s.id]) ? 'changed' : stale.some(s => plans[s.id]) ? 'missing or changed' : 'missing'} scene{stale.length === 1 ? '' : 's'}</button>}
           {!job && !!crowded.size && <button className="quiet" onClick={() => draw({ scenes: [...crowded.keys()] })} title="Sketched again with what overlaps sent back to be fixed">Sketch the {crowded.size} scene{crowded.size === 1 ? '' : 's'} with overlaps again</button>}
-          {!job && a?.previous && <button className="quiet" onClick={restore} title={`Drawn ${when(a.previous.at)} by ${a.previous.model}`}>Put back the previous one</button>}
-          {job && <span className="hint" role="status">{progress} · Claude {job.model} · {took((now - job.started) / 1000)}</span>}
-          {!job && last?.ok && <span className="hint">Sketched {last.drawn} scene{last.drawn === 1 ? '' : 's'} in {took(last.seconds)}{last.cost ? ` · ≈ ${usd(last.cost)} at API prices` : ''}{last.failed.length ? ` · ${last.failed.length} could not be sketched: ${last.failed.map(f => name(f.scene)).join(', ')}` : ''}.</span>}
+          {!job && a?.previous && <button className="quiet" onClick={restore} title={`Drawn ${when(a.previous.at)} by ${a.previous.model}`}>Restore previous sketch</button>}
+        </div>}
+        <div className="actions">
+          {scope === 'sequence' && job && <span className="hint" role="status">{progress} · Claude {job.model} · {took((now - job.started) / 1000)}</span>}
+          {scope === 'sequence' && !job && last?.ok && <span className="hint">Sketched {last.drawn} scene{last.drawn === 1 ? '' : 's'} in {took(last.seconds)}{last.cost ? ` · ≈ ${usd(last.cost)} at API prices` : ''}{last.failed.length ? ` · ${last.failed.length} could not be sketched: ${last.failed.map(f => name(f.scene)).join(', ')}` : ''}.</span>}
         </div>
         {error && <p className="error">{error}</p>}
-        {!job && last && !last.ok && <p className="error">{last.error}{last.failed.length ? ` ${last.failed.map(f => `${name(f.scene)}: ${f.error}`).join(' ')}` : ''}</p>}
-        {!job && !!last?.failed.length && last.ok && <p className="hint">{last.failed.map(f => `${name(f.scene)}: ${f.error}`).join(' · ')}</p>}
+        {scope === 'sequence' && !job && last && !last.ok && <p className="error">{last.error}{last.failed.length ? ` ${last.failed.map(f => `${name(f.scene)}: ${f.error}`).join(' ')}` : ''}</p>}
+        {scope === 'sequence' && !job && !!last?.failed.length && last.ok && <p className="hint">{last.failed.map(f => `${name(f.scene)}: ${f.error}`).join(' · ')}</p>}
 
+        {scope === 'scene' && <>
+        {failed.has(scene.id) && <p className="error">{failed.get(scene.id)}</p>}
         {sketched && (
-          <details className="mock-plan">
-            <summary>Mock plan of scene {pad2(index + 1)}{plan?.hand ? ' · fixed by hand' : ''}</summary>
+          <Disclosure board={doc.id} name="mock-plan" title="Advanced: layout & timing" description="Edit the objects and timed steps as JSON." className="mock-plan">
             {plan
               ? <>
-                <p className="hint">Objects and timed steps, as the sketch is drawn from them (see MOCK_SYSTEM in src/storyboard/mock-plan.ts). Fix a label, a position or a time here; a fix by hand stays until the scene itself changes, when the scene is sketched again.</p>
+                <p className="hint">This plan defines the objects and timed steps used to draw this scene. Fix a label, a position or a time here; a fix by hand stays until the scene itself changes, when the scene is sketched again.</p>
                 {crowded.has(scene.id) && <ul className="blockers">{crowded.get(scene.id)!.map(p => <li key={p}>{p}</li>)}</ul>}
                 <textarea className="code" rows={14} value={text} onChange={e => setText(e.target.value)} spellCheck={false} aria-label={`Mock plan of scene ${pad2(index + 1)}`} />
                 <div className="actions">
@@ -168,10 +161,9 @@ export default function AnimaticPanel({ doc, index, run, onRefresh, onSeek }: Pr
                 {planError && <p className="error">{planError}</p>}
               </>
               : <p className="hint">This scene has no mock plan yet: sketch it first.</p>}
-          </details>
+          </Disclosure>
         )}
-        <p className="hint">Next, review the plan in the Plan tab, and edit or rewrite a scene in Edit scene beside the player. Then try looks on its keyframes in Look &amp; style.</p>
-      </div>
-    </section>
+        </>}
+    </div>
   );
 }

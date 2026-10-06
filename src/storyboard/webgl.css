@@ -1,0 +1,27 @@
+/* WebGL rerenders beside their Canvas drawings (WebglPanel.tsx), on the looks page and in a storyboard's 2D tab. */
+.sb .webgl-panel { display: grid; gap: 12px; }
+.sb .webgl-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sb .webgl-stage figure { position: relative; margin: 0; display: grid; gap: 4px; }
+.sb .webgl-stage canvas { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 8px; background: #0B0C0E; box-shadow: 0 0 0 1px var(--line); }
+.sb .webgl-stage figcaption { font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); }
+.sb .webgl-says { position: absolute; inset: 0 0 18px; display: grid; place-items: center; padding: 16px; text-align: center; font-size: 13px; color: var(--muted); pointer-events: none; }
+.sb .webgl-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 12.5px; color: var(--soft); }
+.sb .webgl-tools label { display: inline-flex; align-items: center; gap: 6px; }
+.sb .webgl-tools input[type="range"] { width: 120px; accent-color: var(--cyan); }
+.sb .webgl-tools output { font: 12px var(--mono); color: var(--muted); min-width: 4.5em; }
+.sb .webgl-problems { margin: 0; padding: 8px 12px 8px 28px; font: 12px/1.5 var(--mono); color: var(--err); background: var(--ground); border: 1px solid var(--line); border-radius: 7px; }
+.sb .webgl-renders { display: flex; flex-wrap: wrap; gap: 6px; }
+.sb .webgl-render { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 7px; background: var(--ground); padding-right: 4px; }
+.sb .webgl-render.on { border-color: var(--cyan); background: color-mix(in oklab, var(--cyan) 10%, var(--ground)); }
+.sb .webgl-render > button:first-child { all: unset; cursor: pointer; font-size: 12.5px; color: var(--soft); padding: 6px 4px 6px 10px; }
+.sb .webgl-render > button:first-child:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 6px; }
+.sb .webgl-render b { font-family: var(--mono); color: var(--text); }
+.sb .webgl-detail { display: grid; gap: 6px; }
+.sb .webgl-detail p { margin: 0; }
+.sb .webgl-gaps summary { cursor: pointer; font-size: 13px; color: var(--soft); }
+.sb .webgl-gaps ul { margin: 6px 0 0; padding-left: 20px; font-size: 13px; color: var(--soft); display: grid; gap: 3px; }
+.sb .looks-webgl { padding-top: 14px; border-top: 1px solid var(--line); }
+.sb .looks-webgl > summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
+.sb .looks-webgl > summary h2 { display: inline-flex; align-items: center; gap: 8px; }
+.sb .looks-webgl > summary .hint { text-align: right; }
+@media (max-width: 900px) { .sb .webgl-stage { grid-template-columns: minmax(0, 1fr); } }

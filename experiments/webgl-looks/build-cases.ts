@@ -1,4 +1,4 @@
-// Writes the comparison cases of Gates 0 and 1 as DSL documents, each with the Canvas code it is compared against.
+// Writes the comparison cases of Gates 0–2 as DSL documents, each with the Canvas code it is compared against.
 // The numbers are a manual reconstruction of the white/blue style's drawing, worked out here so every one can be
 // traced back to the helper it came from. Run: node --import tsx experiments/webgl-looks/build-cases.ts
 //
@@ -6,7 +6,8 @@
 // circle into exactly that ellipse looks down at 30° (sin 30° = 0.5). At yaw 0 and a view height of 900 (one world
 // unit per logical pixel), a ground point at logical (x, y) is world [x - 800, 0, (y - 450) / sin 30°], a radius
 // is the same number in both, and a drawn height h is h / cos 30° in world units. The style's boxes (isoBox) use
-// true isometric axes (30° on screen), which no camera at 30° elevation gives: they are Gate 2's problem, not this one's.
+// true-isometric screen axes. Gate 2 preserves those with a fixed look-authored geometry basis instead of changing
+// the camera that already reproduces cylinders.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const DIR = 'experiments/webgl-looks';
@@ -14,6 +15,10 @@ const COS = Math.cos(Math.PI / 6), SIN = 0.5;
 const r4 = (n: number) => Math.round(n * 1e4) / 1e4;
 const ground = (x: number, y: number) => [r4(x - 800), 0, r4((y - 450) / SIN)];
 const tall = (h: number) => r4(h / COS);
+const isoBoxCenter = (x: number, y: number, h: number) => {
+  const p = ground(x, y);
+  return [p[0], r4(h / (2 * COS)), p[2]];
+};
 /** Front camera (elevation 0): logical (x, y) is world [x - 800, 450 - y]. */
 const front = (x: number, y: number, z = 0) => [r4(x - 800), r4(450 - y), z];
 
@@ -44,11 +49,16 @@ const look = {
     'flat-side': { model: 'solid', color: 'side' },
     'flat-dark': { model: 'solid', color: 'dark' },
     'flat-top': { model: 'solid', color: 'top' },
+    'flat-face': { model: 'solid', color: 'face' },
     'drum-side-plain': { model: 'gradient', stops: [[0, 'white'], [0.55, 'face'], [1, 'lit']], axis: 'view-x', follow: 'view', dither: 'none' },
     ...Object.fromEntries(['side', 'dark', 'lit', 'tint', 'shade2', 'face', 'head', 'text'].map(c => [`swatch-${c}`, { model: 'solid', color: c }])),
   },
   // castShadow(): the hull filled in shade2 at 0.75, blur(9px).
   shadows: { soft: { model: 'swept-hull', color: 'shade2', opacity: 0.75, blur: 9, blurUnits: 'output-px' } },
+  // isoP's authored axes, calibrated against the 30° reference camera. This remains attached to each box on orbit.
+  geometryTransforms: {
+    'true-isometric': { basis: [[r4(COS), 0, 1], [0, r4(1 / COS), 0], [-r4(COS), 0, 1]] },
+  },
   textStyles: {
     // FD(size, 800) with LOOK.font.
     'headline-80': { fontFamily: "'Archivo Variable', 'DM Sans Variable', sans-serif", fontWeight: 800, fontSize: 80, units: 'logical-px', color: 'head', align: 'left', baseline: 'alphabetic', letterSpacing: 0 },
@@ -118,6 +128,10 @@ const SHADOW_CANVAS = (pre: string) => `function draw(c, s, d) {
 }`;
 
 const SWATCHES = ['side', 'dark', 'lit', 'tint', 'shade2', 'face', 'head', 'text'];
+const ISO_BOX_FACES = {
+  positiveX: 'flat-side', negativeX: 'flat-side', positiveY: 'flat-top', negativeY: 'flat-top',
+  positiveZ: 'flat-face', negativeZ: 'flat-face',
+};
 
 interface Case {
   id: string; title: string; gate: number; kind: 'webgl' | 'baseline';
@@ -153,6 +167,13 @@ const scenes: Record<string, object> = {
   'db-cylinder': scene('db-cylinder', camera({ elevationDeg: 30 }), dbCylinderNodes()),
   // The shards scene's 2D camera at 0 s frames logical (800, 470) at zoom 1.05: target that ground point, 900 / 1.05 high.
   'db-cylinder-zoom': scene('db-cylinder-zoom', camera({ elevationDeg: 30, viewHeight: 900 / 1.05, target: ground(800, 470) }), dbCylinderNodes()),
+  'iso-box': scene('iso-box', camera({ elevationDeg: 30 }), [
+    { id: 'box', kind: 'box', size: [300, 140, 220], position: isoBoxCenter(800, 540, 140), material: ISO_BOX_FACES, geometryTransform: 'true-isometric' },
+  ]),
+  'mixed-projection': scene('mixed-projection', camera({ elevationDeg: 30 }), [
+    { id: 'drum', kind: 'cylinder', radius: 100, height: tall(140), position: [ground(480, 540)[0], r4(tall(140) / 2), ground(480, 540)[2]], material: { side: 'flat-side', top: 'flat-top' } },
+    { id: 'box', kind: 'box', size: [300, 140, 220], position: isoBoxCenter(1080, 540, 140), material: ISO_BOX_FACES, geometryTransform: 'true-isometric' },
+  ]),
 };
 
 const plain = '#F6F7F9';
@@ -201,6 +222,26 @@ const cases: Case[] = [
     regions: { pedestal: [670, 380, 260, 160], drums: [720, 200, 160, 280], 'shadow side': [860, 300, 160, 300] } },
   { id: 'db-cylinder-zoom', title: 'Database stack under the scene\'s 0 s camera (800, 470, ×1.05)', gate: 1, kind: 'webgl', webgl: webgl('db-cylinder-zoom'), times: [0], duration: 1,
     canvas: { fixture: FIXTURE, plain, code: DB_CANVAS.replace('function draw(c, s, d) {', 'function draw(c, s, d) {\n  camera(c, s, [[0, 800, 470, 1.05]]);') } },
+  { id: 'iso-box', title: 'True-isometric box through a fixed geometry basis', gate: 2, kind: 'webgl', webgl: webgl('iso-box'), times: [0], duration: 1,
+    canvas: { fixture: FIXTURE, plain, code: `function draw(c, s, d) {
+  const Pt = (u, v, z) => isoP(800, 540, 1, u, v, z), hw = 150, hd = 110, h = 140;
+  _poly(c, [Pt(-hw, hd, 0), Pt(hw, hd, 0), Pt(hw, hd, h), Pt(-hw, hd, h)], P.face);
+  _poly(c, [Pt(hw, hd, 0), Pt(hw, -hd, 0), Pt(hw, -hd, h), Pt(hw, hd, h)], P.side);
+  _poly(c, [Pt(-hw, -hd, h), Pt(hw, -hd, h), Pt(hw, hd, h), Pt(-hw, hd, h)], P.top);
+}` },
+    regions: { box: [550, 280, 500, 300] },
+    note: 'This isolates projection and flat face colour. The helper\'s bevel strokes are intentionally excluded from the Gate 2 geometry primitive.' },
+  { id: 'mixed-projection', title: 'Calibrated cylinder and authored-isometric box under one camera', gate: 2, kind: 'webgl', webgl: webgl('mixed-projection'), times: [0], duration: 1,
+    canvas: { fixture: FIXTURE, plain, code: `function draw(c, s, d) {
+  _cylSide(c, 480, 540, 100, 50, 140, P.side);
+  c.beginPath(); c.ellipse(480, 400, 100, 50, 0, 0, Math.PI * 2); c.fillStyle = P.top; c.fill();
+  const Pt = (u, v, z) => isoP(1080, 540, 1, u, v, z), hw = 150, hd = 110, h = 140;
+  _poly(c, [Pt(-hw, hd, 0), Pt(hw, hd, 0), Pt(hw, hd, h), Pt(-hw, hd, h)], P.face);
+  _poly(c, [Pt(hw, hd, 0), Pt(hw, -hd, 0), Pt(hw, -hd, h), Pt(hw, hd, h)], P.side);
+  _poly(c, [Pt(-hw, -hd, h), Pt(hw, -hd, h), Pt(hw, hd, h), Pt(-hw, hd, h)], P.top);
+}` },
+    regions: { cylinder: [370, 340, 220, 260], box: [830, 280, 500, 300] },
+    note: 'The 30° camera preserves 2:1 circular tops; the fixed box basis preserves isoP\'s ±30° axes.' },
 ];
 
 mkdirSync(`${DIR}/scenes`, { recursive: true });

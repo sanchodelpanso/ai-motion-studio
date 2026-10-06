@@ -3,7 +3,8 @@
 // (read fresh, and stamped on the board with a hash); it is normalized (src/storyboard/generate.ts), sent back once
 // or twice with what was wrong if it cannot be used, and saved as storyboards/<id>.json under a name of its own,
 // with the brief, an empty review and the first entry of its revision log. Then its mock is sketched (mock-job.ts),
-// cheaply, scene by scene, while the page shows it.
+// cheaply, scene by scene, while the page shows it, and the specialists review its opening and the connections
+// between its scenes (specialist-review.ts), proposing edits the creator keeps or discards in the Plan tab.
 import type { BoardDone, BoardJob, BoardJobRequest, BoardStatus } from '../src/storyboard/api.ts';
 import { PLANNING_VERSION, boardPrompt, extractJson, freeBoardId, normalizeBoard, repairPrompt } from '../src/storyboard/generate.ts';
 import type { LookPick, StoryboardDoc } from '../src/storyboard/types.ts';
@@ -17,6 +18,7 @@ import { earlierVideos, loadGuidance } from './learning.ts';
 import { explainFailure } from './limits.ts';
 import { startMockJob } from './mock-job.ts';
 import { startRevisions } from './plan-review.ts';
+import { startSpecialists } from './specialist-review.ts';
 import { listStoryboards, updateStoryboard } from './storyboard-store.ts';
 import { hold } from './busy.ts';
 
@@ -45,6 +47,8 @@ export interface BoardJobInput extends Omit<BoardJobRequest, 'looks'> {
   onSaved?(name: string): void;
   /** Sketch its mock once it is saved (the default). */
   animate?: boolean;
+  /** Have the specialists review it once it is saved: the default, unless the client is a scripted one. */
+  specialists?: boolean;
 }
 
 export function startBoardJob(input: BoardJobInput): BoardJob {
@@ -106,6 +110,9 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
               startMockJob({ doc, ...(input.onSaved && { onSaved: input.onSaved }) });
               animating = true;
             } catch { /* the board is saved; its sketch can be drawn from the page */ }
+          }
+          if (input.specialists ?? !input.client) {
+            try { startSpecialists(id); } catch { /* the board is saved; the Plan tab can run them */ }
           }
           finish({ ok: true, name: id, title: doc.title, scenes: doc.scenes.length, duration: doc.duration, animating, ...(cost && { cost }) });
           return;

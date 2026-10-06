@@ -1,0 +1,2104 @@
+{
+  "version": 1,
+  "id": "9-skills-of-the-future-the-lifecomp-map",
+  "title": "9 skills of the future: the LifeComp map",
+  "kicker": "Future-proof skills · EU LifeComp framework",
+  "lede": "After one minute you can name all nine LifeComp skills and the three areas they belong to. It is for tech viewers who know soft skills from hard skills and want a quick, memorable map, not theory.",
+  "source": "Planned from a brief on the storyboard page",
+  "duration": 61.5,
+  "legend": [
+    {
+      "color": "#E0A458",
+      "label": "Amber: the personal area and its skills"
+    },
+    {
+      "color": "#5FA8A0",
+      "label": "Teal: the social area and its skills"
+    },
+    {
+      "color": "#8C7AE6",
+      "label": "Violet: the learning to learn area and its skills"
+    }
+  ],
+  "categories": {
+    "setup": {
+      "label": "Setup",
+      "color": "#8E9AA6"
+    },
+    "area": {
+      "label": "Area",
+      "color": "#5FA8A0"
+    },
+    "recap": {
+      "label": "Recap",
+      "color": "#E0A458"
+    }
+  },
+  "chapters": [
+    {
+      "id": "framework",
+      "name": "Framework",
+      "title": "What LifeComp is"
+    },
+    {
+      "id": "areas",
+      "name": "Areas",
+      "title": "Three areas, nine skills"
+    },
+    {
+      "id": "recall",
+      "name": "Recall",
+      "title": "The whole map"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "what-is-lifecomp",
+      "title": "A European map of soft skills",
+      "short": "LifeComp",
+      "start": 0,
+      "end": 16,
+      "category": "setup",
+      "chapter": "framework",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Fade up from black"
+      },
+      "narration": [
+        {
+          "id": "ppevubt",
+          "say": "LifeComp is a framework from the European Commission, published in 2020."
+        },
+        {
+          "id": "p7ptjx8",
+          "say": "Think soft skills, not hard skills."
+        },
+        {
+          "id": "p8qs9h6",
+          "say": "It names nine of them, sorted into three areas."
+        },
+        {
+          "id": "pphkzls",
+          "say": "Personal, social, and learning to learn."
+        },
+        {
+          "id": "pk3pigx",
+          "pause": "the three empty areas sit under LifeComp, each with room for three skills",
+          "reason": "transition",
+          "seconds": 1
+        }
+      ],
+      "visuals": [
+        "0.0s LifeComp appears, marked as a European Commission framework from 2020",
+        "5.1s LifeComp is placed on the soft skills side of a soft skills versus hard skills split",
+        "7.9s Nine empty skill slots appear under LifeComp, grouped three by three, with the skill count at 0 of 9",
+        "12.1s Each group of three takes its area name and colour, in order: personal, social, learning to learn",
+        "14.9s The three empty areas hold under LifeComp"
+      ],
+      "motion": [],
+      "onScreen": [
+        "LifeComp · European Commission · 2020",
+        "Soft skills",
+        "Personal · Social · Learning to learn"
+      ],
+      "composition": "",
+      "purpose": "Introduce LifeComp, its EU origin, and its shape: nine skills in three areas",
+      "assumes": [
+        "the difference between soft skills and hard skills"
+      ],
+      "establishes": [
+        "LifeComp is a European Commission framework from 2020",
+        "it names nine soft skills in three areas: personal, social, learning to learn"
+      ],
+      "link": "With the three areas named, the next scene fills the first one, personal, with its three skills.",
+      "keep": [
+        "LifeComp, European Commission and 2020 are readable",
+        "Exactly nine slots in three groups of three",
+        "Area names in order: personal, social, learning to learn, each in its legend colour",
+        "Every slot is visibly empty: no skill named yet"
+      ],
+      "thumb": 0.55625,
+      "beats": [
+        [
+          0,
+          "LifeComp appears, marked as a European Commission framework from 2020",
+          {
+            "part": "ppevubt",
+            "attend": "lifecomp"
+          }
+        ],
+        [
+          5.1,
+          "LifeComp is placed on the soft skills side of a soft skills versus hard skills split",
+          {
+            "part": "p7ptjx8",
+            "attend": "lifecomp"
+          }
+        ],
+        [
+          7.9,
+          "Nine empty skill slots appear under LifeComp, grouped three by three, with the skill count at 0 of 9",
+          {
+            "part": "p8qs9h6",
+            "attend": "skill"
+          }
+        ],
+        [
+          12.1,
+          "Each group of three takes its area name and colour, in order: personal, social, learning to learn",
+          {
+            "part": "pphkzls",
+            "attend": "personal"
+          }
+        ],
+        [
+          14.9,
+          "The three empty areas hold under LifeComp",
+          {
+            "part": "pk3pigx",
+            "attend": "lifecomp"
+          }
+        ]
+      ],
+      "type": [
+        [
+          0,
+          "LifeComp · European Commission · 2020",
+          {
+            "part": "ppevubt"
+          }
+        ],
+        [
+          5.1,
+          "Soft skills",
+          {
+            "part": "p7ptjx8"
+          }
+        ],
+        [
+          12.1,
+          "Personal · Social · Learning to learn",
+          {
+            "part": "pphkzls"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "personal-area",
+      "title": "Personal: managing yourself",
+      "short": "Personal",
+      "start": 16,
+      "end": 24,
+      "category": "area",
+      "chapter": "areas",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pahjy64",
+          "say": "First, the personal area: how you manage yourself."
+        },
+        {
+          "id": "ps4ythq",
+          "say": "Self-regulation."
+        },
+        {
+          "id": "p6yg283",
+          "say": "Flexibility."
+        },
+        {
+          "id": "p1yzqd5",
+          "say": "And wellbeing."
+        },
+        {
+          "id": "pcxp276",
+          "say": "Three skills down."
+        }
+      ],
+      "visuals": [
+        "0.0s The personal area is singled out from the three; the other two stay visible but empty",
+        "4.3s Self-regulation fills the first personal slot",
+        "4.8s Flexibility fills the second personal slot",
+        "5.3s Wellbeing fills the third personal slot",
+        "6.4s The skill count moves from 0 to 3 of 9"
+      ],
+      "motion": [],
+      "onScreen": [
+        "Personal",
+        "Self-regulation",
+        "Flexibility",
+        "Wellbeing",
+        "3 of 9"
+      ],
+      "composition": "",
+      "purpose": "Fill the personal area with its three skills",
+      "assumes": [
+        "LifeComp has three areas of three skills"
+      ],
+      "establishes": [
+        "the personal area is self-regulation, flexibility and wellbeing"
+      ],
+      "link": "Managing yourself is one part; the next area turns to other people.",
+      "keep": [
+        "Self-regulation, flexibility and wellbeing appear one at a time, in that order, inside the personal area",
+        "All three personal skills are amber",
+        "Social and learning to learn areas stay in view and still empty",
+        "The count reads 3 of 9 at the end"
+      ],
+      "thumb": 0.725,
+      "beats": [
+        [
+          0,
+          "The personal area is singled out from the three; the other two stay visible but empty",
+          {
+            "part": "pahjy64",
+            "attend": "personal"
+          }
+        ],
+        [
+          4.3,
+          "Self-regulation fills the first personal slot",
+          {
+            "part": "ps4ythq",
+            "attend": "skill"
+          }
+        ],
+        [
+          4.8,
+          "Flexibility fills the second personal slot",
+          {
+            "part": "p6yg283",
+            "attend": "skill"
+          }
+        ],
+        [
+          5.3,
+          "Wellbeing fills the third personal slot",
+          {
+            "part": "p1yzqd5",
+            "attend": "skill"
+          }
+        ],
+        [
+          6.4,
+          "The skill count moves from 0 to 3 of 9",
+          {
+            "part": "pcxp276",
+            "attend": "tally"
+          }
+        ]
+      ],
+      "type": [
+        [
+          0,
+          "Personal",
+          {
+            "part": "pahjy64"
+          }
+        ],
+        [
+          4.3,
+          "Self-regulation",
+          {
+            "part": "ps4ythq"
+          }
+        ],
+        [
+          4.8,
+          "Flexibility",
+          {
+            "part": "p6yg283"
+          }
+        ],
+        [
+          5.3,
+          "Wellbeing",
+          {
+            "part": "p1yzqd5"
+          }
+        ],
+        [
+          6.4,
+          "3 of 9",
+          {
+            "part": "pcxp276"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "social-area",
+      "title": "Social: working with others",
+      "short": "Social",
+      "start": 24,
+      "end": 32,
+      "category": "area",
+      "chapter": "areas",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "plht11z",
+          "say": "Next, the social area: how you work with others."
+        },
+        {
+          "id": "pqjp3o4",
+          "say": "Empathy."
+        },
+        {
+          "id": "pqk1v7g",
+          "say": "Communication."
+        },
+        {
+          "id": "pm0lfvq",
+          "say": "And collaboration."
+        },
+        {
+          "id": "ppllu20",
+          "say": "Six down."
+        }
+      ],
+      "visuals": [
+        "0.0s The social area is singled out; the filled personal area stays visible",
+        "4.8s Empathy fills the first social slot",
+        "5.3s Communication fills the second social slot",
+        "5.9s Collaboration fills the third social slot",
+        "6.9s The skill count moves from 3 to 6 of 9"
+      ],
+      "motion": [],
+      "onScreen": [
+        "Social",
+        "Empathy",
+        "Communication",
+        "Collaboration",
+        "6 of 9"
+      ],
+      "composition": "",
+      "purpose": "Fill the social area with its three skills",
+      "assumes": [
+        "the personal area holds three skills"
+      ],
+      "establishes": [
+        "the social area is empathy, communication and collaboration"
+      ],
+      "link": "Two areas are full; the last one is about learning itself.",
+      "keep": [
+        "Empathy, communication and collaboration appear one at a time, in that order, inside the social area",
+        "All three social skills are teal",
+        "The personal area stays filled and in view; the learning to learn area stays empty",
+        "The count reads 6 of 9 at the end"
+      ],
+      "thumb": 0.7875,
+      "beats": [
+        [
+          0,
+          "The social area is singled out; the filled personal area stays visible",
+          {
+            "part": "plht11z",
+            "attend": "social"
+          }
+        ],
+        [
+          4.8,
+          "Empathy fills the first social slot",
+          {
+            "part": "pqjp3o4",
+            "attend": "skill"
+          }
+        ],
+        [
+          5.3,
+          "Communication fills the second social slot",
+          {
+            "part": "pqk1v7g",
+            "attend": "skill"
+          }
+        ],
+        [
+          5.9,
+          "Collaboration fills the third social slot",
+          {
+            "part": "pm0lfvq",
+            "attend": "skill"
+          }
+        ],
+        [
+          6.9,
+          "The skill count moves from 3 to 6 of 9",
+          {
+            "part": "ppllu20",
+            "attend": "tally"
+          }
+        ]
+      ],
+      "type": [
+        [
+          0,
+          "Social",
+          {
+            "part": "plht11z"
+          }
+        ],
+        [
+          4.8,
+          "Empathy",
+          {
+            "part": "pqjp3o4"
+          }
+        ],
+        [
+          5.3,
+          "Communication",
+          {
+            "part": "pqk1v7g"
+          }
+        ],
+        [
+          5.9,
+          "Collaboration",
+          {
+            "part": "pm0lfvq"
+          }
+        ],
+        [
+          6.9,
+          "6 of 9",
+          {
+            "part": "ppllu20"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "learning-area",
+      "title": "Learning to learn: getting better",
+      "short": "Learning",
+      "start": 32,
+      "end": 43,
+      "category": "area",
+      "chapter": "areas",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "phpqxa6",
+          "say": "Last, learning to learn: how you keep getting better."
+        },
+        {
+          "id": "p6jyjac",
+          "say": "Growth mindset."
+        },
+        {
+          "id": "pnph2qs",
+          "say": "Critical thinking."
+        },
+        {
+          "id": "p1s4xgi",
+          "say": "And managing learning."
+        },
+        {
+          "id": "pzahizb",
+          "say": "That makes nine."
+        },
+        {
+          "id": "p023ogq",
+          "pause": "all three areas stand full, nine skills under LifeComp",
+          "reason": "observe",
+          "seconds": 1.5
+        }
+      ],
+      "visuals": [
+        "0.0s The learning to learn area is singled out; the two filled areas stay visible",
+        "4.4s Growth mindset fills the first learning to learn slot",
+        "5.4s Critical thinking fills the second learning to learn slot",
+        "6.3s Managing learning fills the third learning to learn slot",
+        "7.8s The skill count moves from 6 to 9 of 9",
+        "9.2s The complete map holds: LifeComp over three full areas"
+      ],
+      "motion": [],
+      "onScreen": [
+        "Learning to learn",
+        "Growth mindset",
+        "Critical thinking",
+        "Managing learning",
+        "9 of 9"
+      ],
+      "composition": "",
+      "purpose": "Fill the learning to learn area and complete the set of nine",
+      "assumes": [
+        "the personal and social areas hold three skills each"
+      ],
+      "establishes": [
+        "the learning to learn area is growth mindset, critical thinking and managing learning",
+        "all nine skills are now named"
+      ],
+      "link": "With all nine named, the last scene asks the viewer to recall the whole map.",
+      "keep": [
+        "Growth mindset, critical thinking and managing learning appear one at a time, in that order, inside the learning to learn area",
+        "All three learning to learn skills are violet",
+        "All nine skills are readable together at the end, each in its own area",
+        "The count reads 9 of 9"
+      ],
+      "thumb": 0.6636363636363636,
+      "beats": [
+        [
+          0,
+          "The learning to learn area is singled out; the two filled areas stay visible",
+          {
+            "part": "phpqxa6",
+            "attend": "learning"
+          }
+        ],
+        [
+          4.4,
+          "Growth mindset fills the first learning to learn slot",
+          {
+            "part": "p6jyjac",
+            "attend": "skill"
+          }
+        ],
+        [
+          5.4,
+          "Critical thinking fills the second learning to learn slot",
+          {
+            "part": "pnph2qs",
+            "attend": "skill"
+          }
+        ],
+        [
+          6.3,
+          "Managing learning fills the third learning to learn slot",
+          {
+            "part": "p1s4xgi",
+            "attend": "skill"
+          }
+        ],
+        [
+          7.8,
+          "The skill count moves from 6 to 9 of 9",
+          {
+            "part": "pzahizb",
+            "attend": "tally"
+          }
+        ],
+        [
+          9.2,
+          "The complete map holds: LifeComp over three full areas",
+          {
+            "part": "p023ogq",
+            "attend": "lifecomp"
+          }
+        ]
+      ],
+      "type": [
+        [
+          0,
+          "Learning to learn",
+          {
+            "part": "phpqxa6"
+          }
+        ],
+        [
+          4.4,
+          "Growth mindset",
+          {
+            "part": "p6jyjac"
+          }
+        ],
+        [
+          5.4,
+          "Critical thinking",
+          {
+            "part": "pnph2qs"
+          }
+        ],
+        [
+          6.3,
+          "Managing learning",
+          {
+            "part": "p1s4xgi"
+          }
+        ],
+        [
+          7.8,
+          "9 of 9",
+          {
+            "part": "pzahizb"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "recall-the-map",
+      "title": "Nine skills, three areas",
+      "short": "Recap",
+      "start": 43,
+      "end": 61.5,
+      "category": "recap",
+      "chapter": "recall",
+      "hero": true,
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pdtp7f6",
+          "say": "Nine skills, three areas."
+        },
+        {
+          "id": "p6yiiuk",
+          "say": "Before they appear, try to name the three in each."
+        },
+        {
+          "id": "pq5hml2",
+          "pause": "only the three area names are shown; the skill slots are empty again",
+          "reason": "predict",
+          "seconds": 2.5
+        },
+        {
+          "id": "po65hyd",
+          "say": "Personal: self-regulation, flexibility, wellbeing."
+        },
+        {
+          "id": "pfwqy2w",
+          "say": "Social: empathy, communication, collaboration."
+        },
+        {
+          "id": "p2nuzof",
+          "say": "Learning to learn: growth mindset, critical thinking, managing learning."
+        },
+        {
+          "id": "p0eo8q2",
+          "say": "That's the LifeComp map."
+        }
+      ],
+      "visuals": [
+        "0.0s LifeComp with its three area names; the skill names clear from every slot",
+        "6.3s Three area names over nine empty slots, held for recall",
+        "9.0s The personal area refills: self-regulation, flexibility, wellbeing",
+        "10.8s The social area refills: empathy, communication, collaboration",
+        "12.6s The learning to learn area refills: growth mindset, critical thinking, managing learning",
+        "18.0s The complete map: LifeComp, three areas, nine skills"
+      ],
+      "motion": [],
+      "onScreen": [
+        "9 skills · 3 areas",
+        "LifeComp · European Commission · 2020"
+      ],
+      "composition": "",
+      "purpose": "Have the viewer retrieve the nine skills by area, then confirm the full map",
+      "assumes": [
+        "all nine skills and their three areas have been named"
+      ],
+      "establishes": [
+        "the viewer can list the nine LifeComp skills under personal, social and learning to learn"
+      ],
+      "link": "This closes the video: the viewer leaves with the whole LifeComp map.",
+      "keep": [
+        "During the recall pause only the three area names are readable; no skill names show",
+        "Areas refill in order: personal, social, learning to learn, each with its own three skills in the legend colour",
+        "The final picture shows all nine skill names readable, grouped under their three areas, under LifeComp"
+      ],
+      "thumb": 0.6378378378378379,
+      "beats": [
+        [
+          0,
+          "LifeComp with its three area names; the skill names clear from every slot",
+          {
+            "part": "pdtp7f6",
+            "attend": "lifecomp"
+          }
+        ],
+        [
+          6.3,
+          "Three area names over nine empty slots, held for recall",
+          {
+            "part": "pq5hml2",
+            "attend": "skill"
+          }
+        ],
+        [
+          9,
+          "The personal area refills: self-regulation, flexibility, wellbeing",
+          {
+            "part": "po65hyd",
+            "attend": "personal"
+          }
+        ],
+        [
+          10.8,
+          "The social area refills: empathy, communication, collaboration",
+          {
+            "part": "pfwqy2w",
+            "attend": "social"
+          }
+        ],
+        [
+          12.6,
+          "The learning to learn area refills: growth mindset, critical thinking, managing learning",
+          {
+            "part": "p2nuzof",
+            "attend": "learning"
+          }
+        ],
+        [
+          18,
+          "The complete map: LifeComp, three areas, nine skills",
+          {
+            "part": "p0eo8q2",
+            "at": "end",
+            "attend": "lifecomp"
+          }
+        ]
+      ],
+      "type": [
+        [
+          0,
+          "9 skills · 3 areas",
+          {
+            "part": "pdtp7f6"
+          }
+        ],
+        [
+          16.7,
+          "LifeComp · European Commission · 2020",
+          {
+            "part": "p0eo8q2"
+          }
+        ]
+      ]
+    }
+  ],
+  "production": {
+    "heroShots": [
+      {
+        "title": "The full map",
+        "text": "three area names alone → viewer tries to recall → each area fills with its three skills → all nine in view under LifeComp"
+      }
+    ],
+    "continuity": [
+      "Amber always means the personal area, teal the social area, violet the learning to learn area, in every scene",
+      "The three areas keep the same order everywhere: personal, social, learning to learn",
+      "Each skill appears only inside its own area and keeps its area's colour",
+      "The skill count rises 0, 3, 6, 9 and never jumps",
+      "LifeComp stays named as the parent of all three areas throughout"
+    ],
+    "openQuestions": [
+      "Should each skill get a one-line definition on screen, or are names enough for a 1-minute overview?",
+      "Should the source (European Commission Joint Research Centre, 2020) appear as a small citation in the first scene?",
+      "Is the 'skills of the future' title framing acceptable, given the report itself does not rank skills by future demand?"
+    ]
+  },
+  "entities": [
+    {
+      "id": "lifecomp",
+      "name": "LifeComp",
+      "means": "the European Commission framework from 2020 that names nine personal, social and learning to learn competences",
+      "states": [
+        "introduced",
+        "fully mapped"
+      ]
+    },
+    {
+      "id": "personal",
+      "name": "Personal area",
+      "means": "the area about managing yourself: self-regulation, flexibility, wellbeing",
+      "states": [
+        "empty",
+        "filled with its 3 skills"
+      ]
+    },
+    {
+      "id": "social",
+      "name": "Social area",
+      "means": "the area about working with other people: empathy, communication, collaboration",
+      "states": [
+        "empty",
+        "filled with its 3 skills"
+      ]
+    },
+    {
+      "id": "learning",
+      "name": "Learning to learn area",
+      "means": "the area about getting better at learning: growth mindset, critical thinking, managing learning",
+      "states": [
+        "empty",
+        "filled with its 3 skills"
+      ]
+    },
+    {
+      "id": "skill",
+      "name": "Skill",
+      "means": "one of the nine LifeComp competences, always shown inside its own area",
+      "states": [
+        "not yet named",
+        "named"
+      ]
+    },
+    {
+      "id": "tally",
+      "name": "Skill count",
+      "means": "how many of the nine skills have been named so far",
+      "states": [
+        "0 of 9",
+        "3 of 9",
+        "6 of 9",
+        "9 of 9"
+      ]
+    }
+  ],
+  "target": "canvas",
+  "brief": {
+    "topic": "9 skills of the future according to european framework LifeComp",
+    "audience": {
+      "name": "Tech viewers",
+      "knows": [
+        "Understands basic terms like soft skills vs hard skills",
+        "Is comfortable with fast-paced short-form video content"
+      ],
+      "newTo": [
+        "The LifeComp framework itself and its EU origin",
+        "The three main competence areas: personal, social, and learning to learn",
+        "The 9 specific skills grouped under those areas"
+      ],
+      "notes": "Tech viewers curious about future-proofing their careers amid automation and AI\nWant a quick, memorable overview rather than deep theory"
+    },
+    "objective": "List the 9 LifeComp skills and the 3 categories they fall under",
+    "facts": [
+      {
+        "statement": "LifeComp is a European Commission framework published in 2020 for personal, social and learning to learn competences",
+        "source": "European Commission Joint Research Centre, LifeComp report 2020",
+        "status": "supplied"
+      },
+      {
+        "statement": "LifeComp defines 9 competences grouped into 3 areas: Personal, Social, and Learning to Learn",
+        "source": "European Commission Joint Research Centre, LifeComp report 2020",
+        "status": "supplied"
+      },
+      {
+        "statement": "The Personal area includes self-regulation, flexibility, and wellbeing",
+        "source": "European Commission Joint Research Centre, LifeComp report 2020",
+        "status": "supplied"
+      },
+      {
+        "statement": "The Social area includes empathy, communication, and collaboration",
+        "source": "European Commission Joint Research Centre, LifeComp report 2020",
+        "status": "supplied"
+      },
+      {
+        "statement": "The Learning to Learn area includes growth mindset, critical thinking, and managing learning",
+        "source": "European Commission Joint Research Centre, LifeComp report 2020",
+        "status": "supplied"
+      }
+    ],
+    "hook": {
+      "mode": "none"
+    },
+    "minutes": 1,
+    "language": "English"
+  },
+  "review": {
+    "revision": 0,
+    "findings": []
+  },
+  "lookPicks": [
+    {
+      "look": "clay-mascots",
+      "version": "v1",
+      "name": "Clay Mascots"
+    }
+  ],
+  "guidance": {
+    "prompt": 5,
+    "hash": "251c4813e4b8",
+    "cards": [
+      "p01@1",
+      "p02@1",
+      "p03@1",
+      "p05@1",
+      "p06@1",
+      "p07@1",
+      "p08@1",
+      "p09@1"
+    ],
+    "engine": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "at": 1791288131925,
+    "cost": 0.195196
+  },
+  "animatic": {
+    "style": "const P = { bg: '#1B1D21', bg2: '#2B2F35', ink: '#E6E8EB', ind: '#15171A', muted: '#9AA1AA', dim: '#4E545D', shadow: '#0C0D10', deep: '#0F1013', accent: '#FFFFFF', warn: '#B9BFC7' };\nconst LOOK = { shadow: false, r: 10, line: null };\nfunction background(c, s) { c.fillStyle = P.bg; c.fillRect(0, 0, W, H); }",
+    "kind": "mock",
+    "compiled": true,
+    "look": "",
+    "at": 1791288263440,
+    "engine": "claude",
+    "model": "sonnet",
+    "scenes": {
+      "what-is-lifecomp": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"lifecomp-label\",\"k\":\"label\",\"x\":800,\"y\":110,\"w\":663,\"h\":38.4,\"t\":\"LifeComp · European Commission · 2020\",\"f\":32},{\"id\":\"soft-skills-label\",\"k\":\"label\",\"x\":560,\"y\":230,\"w\":246.4,\"h\":48,\"t\":\"Soft skills\"},{\"id\":\"hard-skills-label\",\"k\":\"label\",\"x\":1040,\"y\":230,\"w\":246.4,\"h\":48,\"t\":\"Hard skills\"},{\"id\":\"split-arrow\",\"k\":\"arrow\",\"x\":0,\"y\":0,\"w\":22.4,\"h\":48,\"from\":\"lifecomp-label\",\"to\":\"soft-skills-label\"},{\"id\":\"group-personal\",\"k\":\"group\",\"x\":280,\"y\":560,\"w\":380,\"h\":520,\"t\":\"\"},{\"id\":\"group-social\",\"k\":\"group\",\"x\":800,\"y\":560,\"w\":380,\"h\":520,\"t\":\"\"},{\"id\":\"group-learning\",\"k\":\"group\",\"x\":1320,\"y\":560,\"w\":380,\"h\":520,\"t\":\"\"},{\"id\":\"personal-1\",\"k\":\"box\",\"x\":280,\"y\":440,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"personal-2\",\"k\":\"box\",\"x\":280,\"y\":590,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"personal-3\",\"k\":\"box\",\"x\":280,\"y\":740,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"social-1\",\"k\":\"box\",\"x\":800,\"y\":440,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"social-2\",\"k\":\"box\",\"x\":800,\"y\":590,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"social-3\",\"k\":\"box\",\"x\":800,\"y\":740,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"learning-1\",\"k\":\"box\",\"x\":1320,\"y\":440,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"learning-2\",\"k\":\"box\",\"x\":1320,\"y\":590,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"learning-3\",\"k\":\"box\",\"x\":1320,\"y\":740,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"skill-count\",\"k\":\"label\",\"x\":800,\"y\":845,\"w\":134.4,\"h\":48,\"t\":\"0 of 9\"}],\"s\":[[0,\"show\",\"lifecomp-label\"],[5.1,\"show\",\"soft-skills-label\"],[5.1,\"show\",\"hard-skills-label\"],[5.1,\"show\",\"split-arrow\"],[7.9,\"show\",\"group-personal\"],[7.9,\"show\",\"group-social\"],[7.9,\"show\",\"group-learning\"],[7.9,\"show\",\"personal-1\",{\"stagger\":0.1}],[7.9,\"show\",\"personal-2\",{\"stagger\":0.1}],[7.9,\"show\",\"personal-3\",{\"stagger\":0.1}],[7.9,\"show\",\"social-1\",{\"stagger\":0.1}],[7.9,\"show\",\"social-2\",{\"stagger\":0.1}],[7.9,\"show\",\"social-3\",{\"stagger\":0.1}],[7.9,\"show\",\"learning-1\",{\"stagger\":0.1}],[7.9,\"show\",\"learning-2\",{\"stagger\":0.1}],[7.9,\"show\",\"learning-3\",{\"stagger\":0.1}],[7.9,\"show\",\"skill-count\"],[12.1,\"set\",\"group-personal\",{\"text\":\"Personal\"}],[12.1,\"highlight\",\"group-personal\",{\"tone\":\"#E0A458\"}],[12.1,\"set\",\"group-social\",{\"text\":\"Social\"}],[12.1,\"highlight\",\"group-social\",{\"tone\":\"#5FA8A0\"}],[12.1,\"set\",\"group-learning\",{\"text\":\"Learning to learn\"}],[12.1,\"highlight\",\"group-learning\",{\"tone\":\"#8C7AE6\"}],[14.9,\"hide\",\"split-arrow\"],[14.9,\"hide\",\"soft-skills-label\"],[14.9,\"hide\",\"hard-skills-label\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }",
+      "recall-the-map": "// Sketched from its mock plan (src/storyboard/mock-plan.ts): change the plan, not this code.\nconst PLAN = {\"o\":[{\"id\":\"lifecomp-label\",\"k\":\"label\",\"x\":800,\"y\":110,\"w\":663,\"h\":38.4,\"t\":\"LifeComp · European Commission · 2020\",\"f\":32},{\"id\":\"skills-areas-label\",\"k\":\"label\",\"x\":800,\"y\":170,\"w\":403.2,\"h\":48,\"t\":\"9 skills · 3 areas\"},{\"id\":\"group-personal\",\"k\":\"group\",\"x\":280,\"y\":560,\"w\":380,\"h\":520,\"t\":\"Personal\"},{\"id\":\"group-social\",\"k\":\"group\",\"x\":800,\"y\":560,\"w\":380,\"h\":520,\"t\":\"Social\"},{\"id\":\"group-learning\",\"k\":\"group\",\"x\":1320,\"y\":560,\"w\":380,\"h\":520,\"t\":\"Learning to learn\"},{\"id\":\"personal-1\",\"k\":\"box\",\"x\":280,\"y\":440,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"personal-2\",\"k\":\"box\",\"x\":280,\"y\":590,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"personal-3\",\"k\":\"box\",\"x\":280,\"y\":740,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"social-1\",\"k\":\"box\",\"x\":800,\"y\":440,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"social-2\",\"k\":\"box\",\"x\":800,\"y\":590,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"social-3\",\"k\":\"box\",\"x\":800,\"y\":740,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"learning-1\",\"k\":\"box\",\"x\":1320,\"y\":440,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"learning-2\",\"k\":\"box\",\"x\":1320,\"y\":590,\"w\":300,\"h\":90,\"t\":\"—\"},{\"id\":\"learning-3\",\"k\":\"box\",\"x\":1320,\"y\":740,\"w\":300,\"h\":90,\"t\":\"—\"}],\"s\":[[0,\"show\",\"lifecomp-label\"],[0,\"show\",\"skills-areas-label\"],[0,\"show\",\"group-personal\"],[0,\"show\",\"group-social\"],[0,\"show\",\"group-learning\"],[0,\"show\",\"personal-1\"],[0,\"show\",\"personal-2\"],[0,\"show\",\"personal-3\"],[0,\"show\",\"social-1\"],[0,\"show\",\"social-2\"],[0,\"show\",\"social-3\"],[0,\"show\",\"learning-1\"],[0,\"show\",\"learning-2\"],[0,\"show\",\"learning-3\"],[9,\"set\",\"personal-1\",{\"text\":\"Self-regulation\"}],[9,\"highlight\",\"personal-1\",{\"tone\":\"#E0A458\"}],[9.3,\"set\",\"personal-2\",{\"text\":\"Flexibility\"}],[9.3,\"highlight\",\"personal-2\",{\"tone\":\"#E0A458\"}],[9.6,\"set\",\"personal-3\",{\"text\":\"Wellbeing\"}],[9.6,\"highlight\",\"personal-3\",{\"tone\":\"#E0A458\"}],[10.8,\"set\",\"social-1\",{\"text\":\"Empathy\"}],[10.8,\"highlight\",\"social-1\",{\"tone\":\"#5FA8A0\"}],[11.1,\"set\",\"social-2\",{\"text\":\"Communication\"}],[11.1,\"highlight\",\"social-2\",{\"tone\":\"#5FA8A0\"}],[11.4,\"set\",\"social-3\",{\"text\":\"Collaboration\"}],[11.4,\"highlight\",\"social-3\",{\"tone\":\"#5FA8A0\"}],[12.6,\"set\",\"learning-1\",{\"text\":\"Growth mindset\"}],[12.6,\"highlight\",\"learning-1\",{\"tone\":\"#8C7AE6\"}],[12.9,\"set\",\"learning-2\",{\"text\":\"Critical thinking\"}],[12.9,\"highlight\",\"learning-2\",{\"tone\":\"#8C7AE6\"}],[13.2,\"set\",\"learning-3\",{\"text\":\"Managing learning\"}],[13.2,\"highlight\",\"learning-3\",{\"tone\":\"#8C7AE6\"}],[16.7,\"show\",\"lifecomp-label\"]]};\nfunction __sketch(c, s, PL) {\n  const at = {};\n  for (const o of PL.o) at[o.id] = { o: o, x: o.x, y: o.y, a: 0, seen: false, stag: 0, sw: o.x, sy: o.y, mt: -1, md: .6, hl: null, cells: (o.items || []).slice(), chl: {}, v: o.v, ct: -1, cf: 0, cd: 1 };\n  let ptr = null;\n  const col = k => !k ? null : k.charAt(0) === '#' ? k : P[k];\n  // Where a thing is at time tm: its latest move eased in, a cell offset from its row.\n  const posAt = (ref, tm) => {\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (!S) return null;\n    const m = S.mt >= 0 ? eio(seg(tm, S.mt, S.mt + S.md)) : 1, x = lerp(S.sw, S.x, m), y = lerp(S.sy, S.y, m);\n    if (parts.length > 1) { const off = S.o.offs[Number(parts[1])]; return { x: x + off[0], y: y + off[1], w: S.o.w, h: S.o.h }; }\n    return { x: x, y: y, w: S.o.w, h: S.o.h };\n  };\n  for (const st of PL.s) {\n    const t = st[0], verb = st[1], ref = st[2], A = st[3] || {};\n    if (t > s) break;\n    const parts = ref.split('.'), S = at[parts[0]];\n    if (verb === 'hide' && ref === 'pointer') { if (ptr) ptr.out = t; continue; }\n    if (!S) continue;\n    if (verb === 'show') { S.seen = true; S.st = t; S.ht = -1; S.stag = A.stagger || 0; }\n    else if (verb === 'hide') { S.ht = t; }\n    else if (verb === 'move') { const p = posAt(parts[0], t); S.sw = p.x; S.sy = p.y; S.x = A.to[0]; S.y = A.to[1]; S.mt = t; S.md = A.dur || .6; }\n    else if (verb === 'highlight' || verb === 'unhighlight') {\n      const h = { t: t, on: verb === 'highlight', col: col(A.tone) || P.accent };\n      if (parts.length > 1) S.chl[parts[1]] = h; else S.hl = h;\n    } else if (verb === 'set') {\n      const val = A.text !== undefined ? String(A.text) : String(A.value);\n      if (parts.length > 1) S.cells[Number(parts[1])] = val; else if (S.o.k === 'number' && A.value !== undefined) { S.v = A.value; S.ct = -1; } else S.o = Object.assign({}, S.o, { t: val });\n    } else if (verb === 'count') { S.cf = S.v || 0; S.v = A.to; S.ct = t; S.cd = A.dur || 1; }\n    else if (verb === 'point') { const p = posAt(ref, t); if (p) ptr = { from: ptr && !(ptr.out >= 0) ? ptr.to : null, to: p, t: t, out: -1 }; }\n  }\n  const alpha = S => !S.seen ? 0 : S.ht >= 0 ? 1 - seg(s, S.ht, S.ht + .3) : eout(seg(s, S.st, S.st + .4));\n  const glow = h => !h ? 0 : h.on ? seg(s, h.t, h.t + .25) : 1 - seg(s, h.t, h.t + .25);\n  const ring = (x, y, w, h, k, colr) => { if (k <= 0) return; c.save(); c.globalAlpha *= k; c.strokeStyle = colr; c.lineWidth = 5; rr(c, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 14); c.stroke(); c.restore(); };\n  const fit = (text, w, h, max) => Math.max(14, Math.min(max, h * .46, (w - 24) / Math.max(1, String(text).length * .58)));\n  const words = (text, x, y, size, colr, a, mono) => { if (a <= 0 || text === undefined || text === null || text === '') return; c.save(); c.globalAlpha *= a; c.fillStyle = colr; c.font = (mono ? FM : FD)(size, mono ? 500 : 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(text), x, y); c.restore(); };\n  const icon = (name, x, y, w, h, colr) => {\n    const u = Math.min(w, h) / 100;\n    c.save(); c.translate(x, y); c.scale(u, u); c.strokeStyle = colr; c.fillStyle = colr; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';\n    if (name === 'person') { c.beginPath(); c.arc(0, -22, 16, 0, Math.PI * 2); c.fill(); rr(c, -26, 2, 52, 40, 18); c.fill(); }\n    else if (name === 'server') { for (const k of [-28, 0, 28]) { rr(c, -40, k - 11, 80, 22, 6); c.stroke(); c.beginPath(); c.arc(26, k, 4, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'database') { c.beginPath(); c.ellipse(0, -30, 36, 12, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(-36, -30); c.lineTo(-36, 30); c.ellipse(0, 30, 36, 12, 0, Math.PI, 0, true); c.lineTo(36, -30); c.stroke(); c.beginPath(); c.ellipse(0, 0, 36, 12, 0, 0, Math.PI); c.stroke(); }\n    else if (name === 'file') { c.beginPath(); c.moveTo(-28, -40); c.lineTo(12, -40); c.lineTo(30, -22); c.lineTo(30, 40); c.lineTo(-28, 40); c.closePath(); c.stroke(); for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(-16, k); c.lineTo(18, k); c.stroke(); } }\n    else if (name === 'chip') { rr(c, -28, -28, 56, 56, 6); c.stroke(); for (const k of [-16, 0, 16]) { c.beginPath(); c.moveTo(k, -28); c.lineTo(k, -42); c.moveTo(k, 28); c.lineTo(k, 42); c.moveTo(-28, k); c.lineTo(-42, k); c.moveTo(28, k); c.lineTo(42, k); c.stroke(); } }\n    else if (name === 'memory') { rr(c, -46, -20, 92, 40, 6); c.stroke(); for (const k of [-27, -9, 9, 27]) { c.fillRect(k - 6, -10, 12, 20); } }\n    else if (name === 'cloud') { c.beginPath(); c.arc(-18, 6, 20, Math.PI * .5, Math.PI * 1.5); c.arc(4, -10, 24, Math.PI, Math.PI * 1.9); c.arc(26, 8, 18, Math.PI * 1.5, Math.PI * .5); c.closePath(); c.stroke(); }\n    else if (name === 'gear') { c.beginPath(); for (let k = 0; k < 16; k++) { const an = k / 16 * Math.PI * 2, r = k % 2 ? 30 : 40; c.lineTo(Math.cos(an) * r, Math.sin(an) * r); } c.closePath(); c.stroke(); c.beginPath(); c.arc(0, 0, 11, 0, Math.PI * 2); c.stroke(); }\n    else if (name === 'lock') { c.beginPath(); c.arc(0, -12, 18, Math.PI, 0); c.stroke(); rr(c, -28, -12, 56, 44, 8); c.fill(); }\n    else if (name === 'network') { const n = [[0, -30], [-32, 24], [32, 24]]; c.beginPath(); c.moveTo(n[0][0], n[0][1]); c.lineTo(n[1][0], n[1][1]); c.lineTo(n[2][0], n[2][1]); c.closePath(); c.stroke(); for (const p of n) { c.beginPath(); c.arc(p[0], p[1], 11, 0, Math.PI * 2); c.fill(); } }\n    else if (name === 'clock') { c.beginPath(); c.arc(0, 0, 38, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -24); c.moveTo(0, 0); c.lineTo(17, 8); c.stroke(); }\n    c.restore();\n  };\n  const order = o => o.k === 'group' ? 0 : o.k === 'plot' ? 1 : o.k === 'arrow' ? 3 : 2;\n  const drawn = PL.o.slice().sort((p, q) => order(p) - order(q));\n  for (const o of drawn) {\n    const S = at[o.id], a = alpha(S);\n    if (a <= 0) continue;\n    const p = posAt(o.id, s), x = p.x, y = p.y, w = o.w, h = o.h, ink = col(o.col) || P.ink, k = glow(S.hl), hc = S.hl ? S.hl.col : P.accent;\n    if (o.k === 'group') {\n      c.save(); c.globalAlpha *= a; c.setLineDash([14, 10]); c.strokeStyle = col(o.col) || P.dim; c.lineWidth = 3; rr(c, x - w / 2, y - h / 2, w, h, 14); c.stroke(); c.restore();\n      if (S.o.t) { c.save(); c.globalAlpha *= a; c.fillStyle = P.muted; c.font = FM(22, 500); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(String(S.o.t), x - w / 2 + 4, y - h / 2 - 8); c.restore(); }\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'box') {\n      box(c, x, y, w, h, { fill: col(o.col) || P.bg2, label: null, a: a, shadow: false });\n      words(S.o.t, x, y, fit(S.o.t, w, h, 44), o.col ? P.ind : P.ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'cells') {\n      S.cells.forEach((v, i) => {\n        const off = o.offs[i], cx = x + off[0], cy = y + off[1], ca = S.stag ? a * eout(seg(s, S.st + i * S.stag, S.st + i * S.stag + .3)) : a, hh = S.chl[i], ck = glow(hh);\n        if (ca <= 0) return;\n        box(c, cx, cy, w, h, { fill: col(o.col) || P.bg2, a: ca, shadow: false });\n        if (ck > 0) box(c, cx, cy, w, h, { fill: hh.col, a: ca * ck, shadow: false });\n        words(v, cx, cy, fit(v, w, h, 40), ck > .5 || o.col ? P.ind : P.ink, ca);\n        if (o.index) words(i, cx, cy + h / 2 + 22, 20, P.muted, ca, true);\n      });\n      const gap = o.index ? 44 : 14;\n      ring(x, y, o.cols * w + (o.cols - 1) * 10, o.rows * h + (o.rows - 1) * gap, k * a, hc);\n    } else if (o.k === 'label') {\n      words(S.o.t, x, y, o.f || 40, ink, a);\n      if (k > 0) { c.save(); c.globalAlpha *= a * k; c.fillStyle = hc; c.fillRect(x - w / 2, y + h / 2 - 2, w, 5); c.restore(); }\n    } else if (o.k === 'number') {\n      const v = S.ct >= 0 ? Math.round(lerp(S.cf, S.v, eio(seg(s, S.ct, S.ct + S.cd)))) : S.v;\n      words(v, x, y, o.f || 64, ink, a);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'icon') {\n      c.save(); c.globalAlpha *= a; icon(o.icon, x, y, w, h, ink); c.restore();\n      if (S.o.t) words(S.o.t, x, y + h / 2 + 26, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'plot') {\n      const L = x - w / 2, T = y - h / 2, n = o.pts.length, shown = Math.max(1, Math.ceil(n * eout(seg(s, S.st, S.st + .9))));\n      c.save(); c.globalAlpha *= a; c.strokeStyle = P.dim; c.lineWidth = 4; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + h); c.lineTo(L + w, T + h); c.stroke();\n      const px = q => [L + q[0] * w, T + h - q[1] * h];\n      if (o.line) { c.strokeStyle = ink; c.lineWidth = 5; c.beginPath(); o.pts.slice(0, shown).forEach((q, i) => { const m = px(q); if (i) c.lineTo(m[0], m[1]); else c.moveTo(m[0], m[1]); }); c.stroke(); }\n      for (const q of o.pts.slice(0, shown)) { const m = px(q); dot(c, m[0], m[1], 8, { fill: ink, shadow: false }); }\n      c.restore();\n      if (S.o.t) words(S.o.t, x, T + h + 30, 24, P.muted, a, true);\n      ring(x, y, w, h, k * a, hc);\n    } else if (o.k === 'arrow') {\n      const A = posAt(o.from, s), B = posAt(o.to, s);\n      if (!A || !B) continue;\n      // From the edge of one thing to the edge of the other, not centre to centre.\n      const edge = (P0, Q) => { const dx = Q.x - P0.x, dy = Q.y - P0.y, kx = Math.abs(dx) > 1e-6 ? (P0.w / 2 + 12) / Math.abs(dx) : Infinity, ky = Math.abs(dy) > 1e-6 ? (P0.h / 2 + 12) / Math.abs(dy) : Infinity, f = Math.min(kx, ky, .45); return [P0.x + dx * f, P0.y + dy * f]; };\n      const e0 = edge(A, B), e1 = edge(B, A), drawnOn = eout(seg(s, S.st, S.st + .5));\n      c.save(); c.globalAlpha *= a; arrow(c, e0[0], e0[1], e1[0], e1[1], drawnOn, { col: k > 0 ? hc : (col(o.col) || P.muted), lw: 6 }); c.restore();\n      if (S.o.t && drawnOn >= 1) words(S.o.t, (e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2 - 26, 24, P.muted, a, true);\n    }\n  }\n  if (ptr) {\n    const pa = ptr.out >= 0 ? 1 - seg(s, ptr.out, ptr.out + .3) : eout(seg(s, ptr.t, ptr.t + .3));\n    const pe = eio(seg(s, ptr.t, ptr.t + .4)), from = ptr.from || ptr.to;\n    const px = lerp(from.x, ptr.to.x, pe), py = lerp(from.y - from.h / 2, ptr.to.y - ptr.to.h / 2, pe) - 22;\n    if (pa > 0) { c.save(); c.globalAlpha *= pa; c.fillStyle = P.accent; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py - 26); c.lineTo(px + 16, py - 26); c.closePath(); c.fill(); c.restore(); }\n  }\n}\nfunction draw(c, s, d) { __sketch(c, s, PLAN); }"
+    }
+  },
+  "mockPlan": {
+    "engine": "claude",
+    "model": "sonnet",
+    "effort": "low",
+    "at": 1791288263440,
+    "scenes": {
+      "what-is-lifecomp": {
+        "plan": {
+          "objects": [
+            {
+              "id": "lifecomp-label",
+              "kind": "label",
+              "means": "the LifeComp framework identity",
+              "at": [
+                800,
+                110
+              ],
+              "text": "LifeComp · European Commission · 2020",
+              "font": 32
+            },
+            {
+              "id": "soft-skills-label",
+              "kind": "label",
+              "means": "the soft skills side of the split",
+              "at": [
+                560,
+                230
+              ],
+              "text": "Soft skills"
+            },
+            {
+              "id": "hard-skills-label",
+              "kind": "label",
+              "means": "the hard skills side of the split",
+              "at": [
+                1040,
+                230
+              ],
+              "text": "Hard skills"
+            },
+            {
+              "id": "split-arrow",
+              "kind": "arrow",
+              "from": "lifecomp-label",
+              "to": "soft-skills-label"
+            },
+            {
+              "id": "group-personal",
+              "kind": "group",
+              "means": "the personal area, empty",
+              "at": [
+                280,
+                560
+              ],
+              "size": [
+                380,
+                520
+              ],
+              "text": ""
+            },
+            {
+              "id": "group-social",
+              "kind": "group",
+              "means": "the social area, empty",
+              "at": [
+                800,
+                560
+              ],
+              "size": [
+                380,
+                520
+              ],
+              "text": ""
+            },
+            {
+              "id": "group-learning",
+              "kind": "group",
+              "means": "the learning to learn area, empty",
+              "at": [
+                1320,
+                560
+              ],
+              "size": [
+                380,
+                520
+              ],
+              "text": ""
+            },
+            {
+              "id": "personal-1",
+              "kind": "box",
+              "means": "first personal skill, empty",
+              "at": [
+                280,
+                440
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "personal-2",
+              "kind": "box",
+              "means": "second personal skill, empty",
+              "at": [
+                280,
+                590
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "personal-3",
+              "kind": "box",
+              "means": "third personal skill, empty",
+              "at": [
+                280,
+                740
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "social-1",
+              "kind": "box",
+              "means": "first social skill, empty",
+              "at": [
+                800,
+                440
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "social-2",
+              "kind": "box",
+              "means": "second social skill, empty",
+              "at": [
+                800,
+                590
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "social-3",
+              "kind": "box",
+              "means": "third social skill, empty",
+              "at": [
+                800,
+                740
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "learning-1",
+              "kind": "box",
+              "means": "first learning to learn skill, empty",
+              "at": [
+                1320,
+                440
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "learning-2",
+              "kind": "box",
+              "means": "second learning to learn skill, empty",
+              "at": [
+                1320,
+                590
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "learning-3",
+              "kind": "box",
+              "means": "third learning to learn skill, empty",
+              "at": [
+                1320,
+                740
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "skill-count",
+              "kind": "label",
+              "means": "running count of skills named",
+              "at": [
+                800,
+                845
+              ],
+              "text": "0 of 9"
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "lifecomp-label"
+            ],
+            [
+              5.1,
+              "show",
+              "soft-skills-label"
+            ],
+            [
+              5.1,
+              "show",
+              "hard-skills-label"
+            ],
+            [
+              5.1,
+              "show",
+              "split-arrow"
+            ],
+            [
+              7.9,
+              "show",
+              "group-personal"
+            ],
+            [
+              7.9,
+              "show",
+              "group-social"
+            ],
+            [
+              7.9,
+              "show",
+              "group-learning"
+            ],
+            [
+              7.9,
+              "show",
+              "personal-1",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              7.9,
+              "show",
+              "personal-2",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              7.9,
+              "show",
+              "personal-3",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              7.9,
+              "show",
+              "social-1",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              7.9,
+              "show",
+              "social-2",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              7.9,
+              "show",
+              "social-3",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              7.9,
+              "show",
+              "learning-1",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              7.9,
+              "show",
+              "learning-2",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              7.9,
+              "show",
+              "learning-3",
+              {
+                "stagger": 0.1
+              }
+            ],
+            [
+              7.9,
+              "show",
+              "skill-count"
+            ],
+            [
+              12.1,
+              "set",
+              "group-personal",
+              {
+                "text": "Personal"
+              }
+            ],
+            [
+              12.1,
+              "highlight",
+              "group-personal",
+              {
+                "tone": "Amber"
+              }
+            ],
+            [
+              12.1,
+              "set",
+              "group-social",
+              {
+                "text": "Social"
+              }
+            ],
+            [
+              12.1,
+              "highlight",
+              "group-social",
+              {
+                "tone": "Teal"
+              }
+            ],
+            [
+              12.1,
+              "set",
+              "group-learning",
+              {
+                "text": "Learning to learn"
+              }
+            ],
+            [
+              12.1,
+              "highlight",
+              "group-learning",
+              {
+                "tone": "Violet"
+              }
+            ],
+            [
+              14.9,
+              "hide",
+              "split-arrow"
+            ],
+            [
+              14.9,
+              "hide",
+              "soft-skills-label"
+            ],
+            [
+              14.9,
+              "hide",
+              "hard-skills-label"
+            ]
+          ]
+        },
+        "hash": "450ab088",
+        "at": 1791288263440
+      },
+      "recall-the-map": {
+        "plan": {
+          "objects": [
+            {
+              "id": "lifecomp-label",
+              "kind": "label",
+              "means": "the LifeComp framework identity",
+              "at": [
+                800,
+                110
+              ],
+              "text": "LifeComp · European Commission · 2020",
+              "font": 32
+            },
+            {
+              "id": "skills-areas-label",
+              "kind": "label",
+              "means": "the nine skills three areas framing",
+              "at": [
+                800,
+                170
+              ],
+              "text": "9 skills · 3 areas"
+            },
+            {
+              "id": "group-personal",
+              "kind": "group",
+              "means": "the personal area",
+              "at": [
+                280,
+                560
+              ],
+              "size": [
+                380,
+                520
+              ],
+              "text": "Personal"
+            },
+            {
+              "id": "group-social",
+              "kind": "group",
+              "means": "the social area",
+              "at": [
+                800,
+                560
+              ],
+              "size": [
+                380,
+                520
+              ],
+              "text": "Social"
+            },
+            {
+              "id": "group-learning",
+              "kind": "group",
+              "means": "the learning to learn area",
+              "at": [
+                1320,
+                560
+              ],
+              "size": [
+                380,
+                520
+              ],
+              "text": "Learning to learn"
+            },
+            {
+              "id": "personal-1",
+              "kind": "box",
+              "means": "self-regulation skill",
+              "at": [
+                280,
+                440
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "personal-2",
+              "kind": "box",
+              "means": "flexibility skill",
+              "at": [
+                280,
+                590
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "personal-3",
+              "kind": "box",
+              "means": "wellbeing skill",
+              "at": [
+                280,
+                740
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "social-1",
+              "kind": "box",
+              "means": "empathy skill",
+              "at": [
+                800,
+                440
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "social-2",
+              "kind": "box",
+              "means": "communication skill",
+              "at": [
+                800,
+                590
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "social-3",
+              "kind": "box",
+              "means": "collaboration skill",
+              "at": [
+                800,
+                740
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "learning-1",
+              "kind": "box",
+              "means": "growth mindset skill",
+              "at": [
+                1320,
+                440
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "learning-2",
+              "kind": "box",
+              "means": "critical thinking skill",
+              "at": [
+                1320,
+                590
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            },
+            {
+              "id": "learning-3",
+              "kind": "box",
+              "means": "managing learning skill",
+              "at": [
+                1320,
+                740
+              ],
+              "text": "—",
+              "size": [
+                300,
+                90
+              ]
+            }
+          ],
+          "steps": [
+            [
+              0,
+              "show",
+              "lifecomp-label"
+            ],
+            [
+              0,
+              "show",
+              "skills-areas-label"
+            ],
+            [
+              0,
+              "show",
+              "group-personal"
+            ],
+            [
+              0,
+              "show",
+              "group-social"
+            ],
+            [
+              0,
+              "show",
+              "group-learning"
+            ],
+            [
+              0,
+              "show",
+              "personal-1"
+            ],
+            [
+              0,
+              "show",
+              "personal-2"
+            ],
+            [
+              0,
+              "show",
+              "personal-3"
+            ],
+            [
+              0,
+              "show",
+              "social-1"
+            ],
+            [
+              0,
+              "show",
+              "social-2"
+            ],
+            [
+              0,
+              "show",
+              "social-3"
+            ],
+            [
+              0,
+              "show",
+              "learning-1"
+            ],
+            [
+              0,
+              "show",
+              "learning-2"
+            ],
+            [
+              0,
+              "show",
+              "learning-3"
+            ],
+            [
+              9,
+              "set",
+              "personal-1",
+              {
+                "text": "Self-regulation"
+              }
+            ],
+            [
+              9,
+              "highlight",
+              "personal-1",
+              {
+                "tone": "Amber"
+              }
+            ],
+            [
+              9.3,
+              "set",
+              "personal-2",
+              {
+                "text": "Flexibility"
+              }
+            ],
+            [
+              9.3,
+              "highlight",
+              "personal-2",
+              {
+                "tone": "Amber"
+              }
+            ],
+            [
+              9.6,
+              "set",
+              "personal-3",
+              {
+                "text": "Wellbeing"
+              }
+            ],
+            [
+              9.6,
+              "highlight",
+              "personal-3",
+              {
+                "tone": "Amber"
+              }
+            ],
+            [
+              10.8,
+              "set",
+              "social-1",
+              {
+                "text": "Empathy"
+              }
+            ],
+            [
+              10.8,
+              "highlight",
+              "social-1",
+              {
+                "tone": "Teal"
+              }
+            ],
+            [
+              11.1,
+              "set",
+              "social-2",
+              {
+                "text": "Communication"
+              }
+            ],
+            [
+              11.1,
+              "highlight",
+              "social-2",
+              {
+                "tone": "Teal"
+              }
+            ],
+            [
+              11.4,
+              "set",
+              "social-3",
+              {
+                "text": "Collaboration"
+              }
+            ],
+            [
+              11.4,
+              "highlight",
+              "social-3",
+              {
+                "tone": "Teal"
+              }
+            ],
+            [
+              12.6,
+              "set",
+              "learning-1",
+              {
+                "text": "Growth mindset"
+              }
+            ],
+            [
+              12.6,
+              "highlight",
+              "learning-1",
+              {
+                "tone": "Violet"
+              }
+            ],
+            [
+              12.9,
+              "set",
+              "learning-2",
+              {
+                "text": "Critical thinking"
+              }
+            ],
+            [
+              12.9,
+              "highlight",
+              "learning-2",
+              {
+                "tone": "Violet"
+              }
+            ],
+            [
+              13.2,
+              "set",
+              "learning-3",
+              {
+                "text": "Managing learning"
+              }
+            ],
+            [
+              13.2,
+              "highlight",
+              "learning-3",
+              {
+                "tone": "Violet"
+              }
+            ],
+            [
+              16.7,
+              "show",
+              "lifecomp-label"
+            ]
+          ]
+        },
+        "hash": "4c5c5489",
+        "at": 1791288263440
+      }
+    }
+  },
+  "looks2d": [
+    {
+      "id": "muwn357pfk7s",
+      "name": "Clay Mascots",
+      "library": {
+        "look": "clay-mascots",
+        "version": "v1"
+      },
+      "notes": "Mix: Penil Drawing × Minimalistic flat UI.\n\nPenil Drawing's world — small chunky rounded-box characters with simple dot eyes, an orange box mascot as the hero, putty-grey devices, one horizon, most of the frame empty, monospace labels on near-black chips led by an orange ✦ — built as soft matte clay 3D, the way Minimalistic flat UI renders its tiles: extruded rounded forms with fat bevels, a soft studio key with heavy fill, short tinted contact shadows.\n\nThe pencil goes; the toy proportions, the sparseness and the charm stay. Interface pieces from the UI look — rounded cards, pills, donut rings, inset placeholder lines — become props the mascot handles, in slate, apricot and putty. Mint appears only for the right answer. Made for AI: the agent, the model and the data become characters and objects you can watch think.",
+      "refs": [],
+      "spec": {
+        "family": "realistic",
+        "medium": "Soft matte clay 3D render: chunky rounded-box characters with dot eyes and simple interface props (cards, pills, rings) on a seamless warm off-white floor, lit like toy photography in a studio.",
+        "palette": {
+          "paper": "#ECE8E1",
+          "inks": [
+            {
+              "color": "#E06A3E",
+              "role": "hero orange: the mascot and the active part"
+            },
+            {
+              "color": "#DDD7CB",
+              "role": "warm putty for devices, props and inactive parts"
+            },
+            {
+              "color": "#56656C",
+              "role": "slate blue-grey for cards, screens and dark props"
+            },
+            {
+              "color": "#F2A65E",
+              "role": "apricot for partner items and warm secondary segments"
+            },
+            {
+              "color": "#8FD3BE",
+              "role": "mint, rare: success, the right answer"
+            },
+            {
+              "color": "#1F1D1B",
+              "role": "near-black eyes and label chips"
+            },
+            {
+              "color": "#D3CEC6",
+              "role": "warm light grey placeholder lines and inset fields"
+            }
+          ],
+          "limit": 7
+        },
+        "texture": "Smooth matte clay with the faintest softness on large faces and very faint render noise in the shadow falloff. No grain, halftone or paper texture.",
+        "shading": "Broad soft top-left key with heavy ambient fill; forms read through gentle gradients over fat rounded bevels and a subtle lighter rim on top edges. No specular hotspots: everything stays matte.",
+        "shadows": "Short soft contact shadows down and to the right, tinted a darker warm grey of the floor, fully blurred, never black. A soft occlusion pool under every character.",
+        "line": "None. Shapes are defined by value, bevel and shadow. Eyes are matte near-black ovals; interface rules and placeholder lines are inset grooves in the clay.",
+        "camera": {
+          "projection": "orthographic",
+          "note": "Mostly front-on at character height, subject small and centred, 60 to 80% of the frame empty floor and backdrop on a seamless cyclorama whose horizon is a soft curve. Gentle three-quarter and top-down views are fine; keep it long-lens and low-distortion."
+        },
+        "composition": "Sparse and centred: one small mascot or a tidy row of identical chunky units on the floor, few props. Labels pinned to the corners as near-black chips. Busy ideas become tidy grids of identical rounded boxes.",
+        "type": "Monospace (JetBrains Mono-like) in cream on near-black rounded chips, led by a small orange ✦. Hero titles are chunky rounded geometric sans letters extruded in the same matte clay, standing on the floor.",
+        "signatures": [
+          "Chunky rounded-box characters with simple dot eyes, with an orange box mascot as the hero",
+          "Everything is soft matte clay with fat bevels and short, soft, tinted contact shadows",
+          "A sparse seamless warm off-white floor with the subject small and centred",
+          "Interface props as clay pieces: rounded cards, pills, donut rings and inset placeholder lines in slate, apricot and putty",
+          "Monospace labels on near-black rounded chips led by an orange ✦"
+        ],
+        "avoid": [
+          "Outlines, pencil texture or cel shading",
+          "Glossy plastic, specular highlights, glass or chrome",
+          "Dense, full-frame scenes",
+          "Realistic human proportions",
+          "Neon, saturated primaries or purple",
+          "Hard black shadows",
+          "Thin serif or script type"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "the orange mascot, or a part turned orange clay"
+          },
+          {
+            "label": "inactive",
+            "treatment": "putty grey, slightly sunk into the floor"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a near-black chip with an orange ✦ pinned beside it"
+          },
+          {
+            "label": "error",
+            "treatment": "the mascot's eyes become small × shapes and a slate card tips over"
+          }
+        ]
+      },
+      "staging": "free",
+      "style": "// Depicts: LifeComp as the orange box mascot (96×88, dot eyes, occlusion pool) on a puffy putty cushion that stretches into a long canopy over the three racks, with a chip reading '✦ LifeComp · European Commission · 2020'\n// Depicts: Personal area as the left putty clay shelf rack (x 210–580, y 300–650) with an amber cap band and an amber '✦ Personal' chip, three inset grooves\n// Depicts: Social area as the middle putty clay shelf rack (x 615–985) with a teal cap band and a teal '✦ Social' chip, three inset grooves\n// Depicts: Learning to learn area as the right putty clay shelf rack (x 1020–1390) with a violet cap band and a violet '✦ Learning to learn' chip, three inset grooves\n// Depicts: Skill as one groove row: an empty groove with two placeholder lines, or a small 44×40 clay character in the area colour at the groove's left with a near-black name chip slid out to its right\n// Depicts: Skill count as a nine-segment bevelled clay donut ring at (240,175), r 46, segments taking their area colour, with an 'N of 9' chip to its right\n\n// ───────── palette: soft matte clay, warm studio cyclorama ─────────\nconst P = {\n  bg: '#ECE8E1',       // seamless warm off-white floor and backdrop\n  bg2: '#F6F3EE',      // raised cream surfaces\n  ink: '#1F1D1B',      // main dark for shapes and type\n  ind: '#F6F1E8',      // cream type on near-black chips\n  muted: '#8C969A',    // slate tint: secondary things\n  dim: '#D3CEC6',      // inactive and placeholder\n  shadow: '#B9AFA2',   // contact shadows: darker warm grey of the floor\n  deep: '#1F1D1B',     // plates and the frame behind transitions\n  accent: '#E06A3E',   // hero orange\n  warn: '#A9472A',     // burnt orange: a wrong answer or cost\n  hero: '#E06A3E',     // the mascot and the active part\n  putty: '#DDD7CB',    // devices, props, racks and inactive parts\n  slate: '#56656C',    // cards, screens and dark props\n  partner: '#F2A65E',  // partner items\n  right: '#8FD3BE',    // rare: success\n  chip: '#1F1D1B',     // label chips\n  eye: '#1F1D1B',      // dot eyes\n  inset: '#D3CEC6',    // placeholder lines and inset fields\n  // colour language\n  personal: '#E0A458', // amber: the personal area and its skills\n  social: '#5FA8A0',   // teal: the social area and its skills\n  learning: '#8C7AE6'  // violet: the learning to learn area and its skills\n};\n\nconst LOOK = {\n  shadow: true,\n  r: 18,\n  line: null,\n  font: '\"DM Sans Variable\", sans-serif',\n  weight: 800,\n  mono: '\"JetBrains Mono\", monospace'\n};\n\n// ───────── colour utilities (tints only) ─────────\nfunction clayHex(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }\nfunction clayMix(a, b, t) {\n  const A = clayHex(a), B = clayHex(b);\n  return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')';\n}\n// clayTint(a, b, t): like clayMix but returns a hex string, so it can be mixed again\nfunction clayTint(a, b, t) {\n  const A = clayHex(a), B = clayHex(b);\n  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * clamp(t)).toString(16).padStart(2, '0')).join('');\n}\nfunction clayRGBA(h, a) { const A = clayHex(h); return 'rgba(' + A[0] + ',' + A[1] + ',' + A[2] + ',' + a + ')'; }\n\n// ───────── world (static: no drift, safe for holds) ─────────\nfunction background(c, s) {\n  const g = c.createLinearGradient(0, 0, 0, H);\n  g.addColorStop(0, clayMix(P.bg, P.shadow, .26));\n  g.addColorStop(.5, P.bg);\n  g.addColorStop(.68, clayMix(P.bg, P.bg2, .7));\n  g.addColorStop(1, clayMix(P.bg, P.shadow, .14));\n  c.fillStyle = g; c.fillRect(0, 0, W, H);\n  c.save();\n  c.translate(800, 740); c.scale(1, .26);\n  const f = c.createRadialGradient(0, 0, 0, 0, 0, 1050);\n  f.addColorStop(0, clayRGBA(P.bg2, .75)); f.addColorStop(1, clayRGBA(P.bg2, 0));\n  c.fillStyle = f; c.fillRect(-1100, -1100, 2200, 2200);\n  c.restore();\n  const k = c.createRadialGradient(380, 60, 0, 380, 60, 1100);\n  k.addColorStop(0, clayRGBA(P.bg2, .5)); k.addColorStop(1, clayRGBA(P.bg2, 0));\n  c.fillStyle = k; c.fillRect(0, 0, W, H);\n}\n\nfunction overlay(c, s) {\n  const v = c.createRadialGradient(800, 470, 380, 800, 470, 1000);\n  v.addColorStop(0, clayRGBA(P.shadow, 0)); v.addColorStop(1, clayRGBA(P.shadow, .22));\n  c.fillStyle = v; c.fillRect(0, 0, W, H);\n}\n\n// ───────── clay primitives ─────────\n// contact(c, x, y, w, a): soft tinted contact shadow on the floor at x, y, w wide, down and right\nfunction contact(c, x, y, w, a = 1) {\n  if (w <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x + w * .09, y + 3); c.scale(w * .62, Math.max(5, w * .1));\n  const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);\n  g.addColorStop(0, clayRGBA(P.shadow, .85)); g.addColorStop(.45, clayRGBA(P.shadow, .45)); g.addColorStop(1, clayRGBA(P.shadow, 0));\n  c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, Math.PI * 2); c.fill();\n  c.restore();\n}\n// clayBody(c, cx, cy, w, h, col, r): a bevelled matte block centred at cx, cy (col a hex)\nfunction clayBody(c, cx, cy, w, h, col, r) {\n  if (w <= 0 || h <= 0) return;\n  const R = Math.max(0, Math.min(r, w / 2, h / 2)), x0 = cx - w / 2, y0 = cy - h / 2;\n  const g = c.createLinearGradient(x0, y0, x0 + w * .6, y0 + h);\n  g.addColorStop(0, clayMix(col, '#FFFFFF', .17)); g.addColorStop(.55, col); g.addColorStop(1, clayMix(col, '#2A231E', .17));\n  rr(c, x0, y0, w, h, R); c.fillStyle = g; c.fill();\n  c.save();\n  rr(c, x0, y0, w, h, R); c.clip();\n  const rb = Math.max(6, R * .9);\n  const t = c.createLinearGradient(0, y0, 0, y0 + rb);\n  t.addColorStop(0, 'rgba(255,255,255,.3)'); t.addColorStop(1, 'rgba(255,255,255,0)');\n  c.fillStyle = t; c.fillRect(x0, y0, w, rb);\n  const b = c.createLinearGradient(0, y0 + h - rb, 0, y0 + h);\n  b.addColorStop(0, 'rgba(42,35,30,0)'); b.addColorStop(1, 'rgba(42,35,30,.2)');\n  c.fillStyle = b; c.fillRect(x0, y0 + h - rb, w, rb);\n  const l = c.createLinearGradient(x0, 0, x0 + rb, 0);\n  l.addColorStop(0, 'rgba(255,255,255,.16)'); l.addColorStop(1, 'rgba(255,255,255,0)');\n  c.fillStyle = l; c.fillRect(x0, y0, rb, h);\n  c.restore();\n}\n\n// clay(c, x, y, w, h, col, {r, sq, a, sc, rot, shadow}): a matte clay block centred at x, y standing on the floor\nfunction clay(c, x, y, w, h, col, o = {}) {\n  const { r = Math.min(w, h) * .24, sq = 0, a = 1, shadow = true, rot = 0, sc = 1 } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y + h / 2 * sc);\n  if (shadow) contact(c, 0, 0, w * sc * (1 + sq));\n  c.scale(sc * (1 + sq), sc * (1 - sq)); c.rotate(rot); c.translate(0, -h / 2);\n  clayBody(c, 0, 0, w, h, col, r);\n  c.restore();\n}\n\n// mascot(c, x, y, sc = 1, {col, look, lookY, blink, sq, a, w, h, tilt}): a chunky clay box character, body centred at x, y\nfunction mascot(c, x, y, sc = 1, o = {}) {\n  const { col = P.hero, look = 0, lookY = 0, blink = 0, sq = 0, a = 1, w = 120, h = 108, tilt = 0 } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y + (h / 2 + 10) * sc);\n  contact(c, 0, 0, w * sc * 1.08);\n  c.scale(sc * (1 + sq), sc * (1 - sq)); c.rotate(tilt);\n  const fc = clayTint(col, '#2A231E', .24);\n  clayBody(c, -w * .24, -6, w * .26, 14, fc, 7);\n  clayBody(c, w * .24, -6, w * .26, 14, fc, 7);\n  clayBody(c, 0, -10 - h / 2, w, h, col, w * .26);\n  const ey = -10 - h * .6 + lookY * 7, ex = look * 10, ry = Math.max(.8, 9 * (1 - clamp(blink)));\n  for (const sx of [-1, 1]) {\n    c.beginPath(); c.ellipse(sx * w * .17 + ex, ey, 7, ry, 0, 0, Math.PI * 2);\n    c.fillStyle = P.eye; c.fill();\n  }\n  c.restore();\n}\n// mascotAt(c, x, bottom, sc = 1, o): the same character placed by the floor line its feet stand on\nfunction mascotAt(c, x, bottom, sc = 1, o = {}) {\n  const h = o.h || 108;\n  mascot(c, x, bottom - (h / 2 + 10) * sc, sc, o);\n}\n\n// chipBox(c, text, x, y, w, h = 34, {size, starCol, txtCol, sc, a, star}): near-black rounded chip centred at x, y, w wide (0 = fit), led by a ✦; text shrinks to fit\nfunction chipBox(c, text, x, y, w, h = 34, o = {}) {\n  const { size = Math.round(h * .53), starCol = P.hero, txtCol = P.ind, sc = 1, a = 1, star = true } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  let fs = size;\n  c.font = FM(fs, 500);\n  let sw = star ? c.measureText('✦ ').width : 0, tw = c.measureText(String(text)).width;\n  const pad = h * .5;\n  const cw = w || (sw + tw + pad * 2);\n  while (sw + tw > cw - pad * 1.4 && fs > 10) {\n    fs -= 1; c.font = FM(fs, 500);\n    sw = star ? c.measureText('✦ ').width : 0; tw = c.measureText(String(text)).width;\n  }\n  c.translate(x, y); c.scale(sc, sc);\n  c.shadowColor = clayRGBA(P.shadow, .8); c.shadowBlur = 14; c.shadowOffsetX = 3; c.shadowOffsetY = 5;\n  const g = c.createLinearGradient(0, -h / 2, 0, h / 2);\n  g.addColorStop(0, clayMix(P.chip, '#FFFFFF', .14)); g.addColorStop(1, P.chip);\n  rr(c, -cw / 2, -h / 2, cw, h, h / 2); c.fillStyle = g; c.fill();\n  c.shadowColor = 'rgba(0,0,0,0)'; c.shadowBlur = 0; c.shadowOffsetX = 0; c.shadowOffsetY = 0;\n  c.textBaseline = 'middle'; c.textAlign = 'left';\n  let tx = -(sw + tw) / 2;\n  if (star) { c.fillStyle = starCol; c.fillText('✦', tx, 1); tx += sw; }\n  c.fillStyle = txtCol; c.fillText(String(text), tx, 1);\n  c.restore();\n}\n// chip(c, text, x, y, sc = 1, {size, align, a, star}): an auto-width label chip (align 'left'|'center'|'right' to x)\nfunction chip(c, text, x, y, sc = 1, o = {}) {\n  const { size = 26, align = 'center', a = 1, star = true } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.font = FM(size, 500);\n  const pw = c.measureText(String(text)).width + (star ? c.measureText('✦ ').width : 0) + size * 1.8 * 1.0;\n  c.restore();\n  const cx = align === 'left' ? x + pw / 2 * sc : align === 'right' ? x - pw / 2 * sc : x;\n  chipBox(c, text, cx, y, pw, size * 1.8, { size, sc, a, star });\n}\n\n// card(c, x, y, w, h, {col, lines, lineCol, sc, sq, a, r}): a clay interface card with inset placeholder grooves\nfunction card(c, x, y, w, h, o = {}) {\n  const { col = P.slate, lines = 3, lineCol = P.inset, sc = 1, sq = 0, a = 1, r = 26 } = o;\n  clay(c, x, y, w, h, col, { r, sq, a, sc });\n  if (!lines || sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y + h / 2 * sc); c.scale(sc * (1 + sq), sc * (1 - sq)); c.translate(0, -h / 2);\n  const gap = Math.min(34, h / (lines + 1.5)), t = Math.max(6, gap * .32);\n  c.lineCap = 'round';\n  for (let i = 0; i < lines; i++) {\n    const ly = -((lines - 1) * gap) / 2 + i * gap;\n    const lw = w * .68 * (i === lines - 1 && lines > 1 ? .55 : .78 + hash(i, 7) * .22), lx = -w * .34;\n    c.strokeStyle = lineCol; c.lineWidth = t;\n    c.beginPath(); c.moveTo(lx, ly); c.lineTo(lx + lw, ly); c.stroke();\n    c.strokeStyle = clayRGBA(P.chip, .18); c.lineWidth = 2;\n    c.beginPath(); c.moveTo(lx, ly - t * .32); c.lineTo(lx + lw, ly - t * .32); c.stroke();\n  }\n  c.restore();\n}\n\n// tile(c, text, x, y, sc = 1, {col, txt, size, w, h, r, sq, a}): a raised clay tile or pill with a word on it\nfunction tile(c, text, x, y, sc = 1, o = {}) {\n  const { col = P.bg2, txt = P.chip, size = 40, sq = 0, a = 1 } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.font = FD(size, 700);\n  const tw = c.measureText(String(text)).width;\n  const w = o.w || tw + size, h = o.h || size * 1.65, r = o.r == null ? h * .3 : o.r;\n  clay(c, x, y, w, h, col, { r, sq, a, sc });\n  c.globalAlpha *= a;\n  c.translate(x, y + h / 2 * sc); c.scale(sc * (1 + sq), sc * (1 - sq)); c.translate(0, -h / 2);\n  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = txt;\n  c.fillText(String(text), 0, size * .04);\n  c.restore();\n}\n\n// clayText(c, text, x, y, size, {col, sc, sq, a, depth}): chunky extruded clay letters with their baseline on the floor at x, y\nfunction clayText(c, text, x, y, size, o = {}) {\n  const { col = P.hero, sc = 1, sq = 0, a = 1, depth = size * .09 } = o;\n  if (sc <= 0 || a <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.font = FD(size, 800);\n  const tw = c.measureText(String(text)).width;\n  c.translate(x, y);\n  contact(c, 0, 0, tw * sc * (1 + sq) * 1.02);\n  c.scale(sc * (1 + sq), sc * (1 - sq));\n  c.textAlign = 'center'; c.textBaseline = 'alphabetic';\n  const n = Math.max(1, Math.round(depth));\n  c.translate(0, -depth * .6);\n  c.fillStyle = clayMix(col, '#2A231E', .3);\n  for (let k = n; k >= 1; k--) c.fillText(String(text), k * .35, k * .6);\n  const g = c.createLinearGradient(0, -size * .78, 0, 0);\n  g.addColorStop(0, clayMix(col, '#FFFFFF', .2)); g.addColorStop(1, col);\n  c.fillStyle = g; c.fillText(String(text), 0, 0);\n  c.restore();\n}\n\n// ───────── this video's layout ─────────\nconst RACK = { y0: 300, y1: 650, w: 370, capH: 40, grooves: [360, 450, 540], gh: 60 };\nconst AREAS = [\n  { key: 'personal', name: 'Personal', col: P.personal, x0: 210, skills: ['Self-regulation', 'Flexibility', 'Wellbeing'] },\n  { key: 'social', name: 'Social', col: P.social, x0: 615, skills: ['Empathy', 'Communication', 'Collaboration'] },\n  { key: 'learning', name: 'Learning to learn', col: P.learning, x0: 1020, skills: ['Growth mindset', 'Critical thinking', 'Managing learning'] }\n];\n\n// seat(c, x, y, w, h, {a}): the puffy putty clay cushion / canopy centred at x, y (the soft-skills seat)\nfunction seat(c, x, y, w, h, o = {}) {\n  const { a = 1 } = o;\n  if (a <= 0 || w <= 0) return;\n  clay(c, x, y - h / 2, w, h, P.putty, { r: h / 2, a });\n  c.save();\n  c.globalAlpha *= a;\n  rr(c, x - w / 2, y - h / 2, w, h, h / 2); c.clip();\n  c.save();\n  c.translate(x - w * .12, y - h * .28); c.scale(w * .42, h * .42);\n  const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);\n  g.addColorStop(0, 'rgba(255,255,255,.2)'); g.addColorStop(1, 'rgba(255,255,255,0)');\n  c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, Math.PI * 2); c.fill();\n  c.restore();\n  const nT = Math.max(2, Math.round(w / 150));\n  for (let i = 0; i < nT; i++) {\n    const tx = x - w / 2 + (i + .5) * w / nT;\n    c.fillStyle = 'rgba(42,35,30,.14)';\n    c.beginPath(); c.ellipse(tx, y - 1, 7, 3.5, 0, 0, Math.PI * 2); c.fill();\n    c.fillStyle = 'rgba(255,255,255,.22)';\n    c.beginPath(); c.ellipse(tx + 1, y + 3, 6, 2, 0, 0, Math.PI * 2); c.fill();\n  }\n  c.restore();\n}\n\n// lifeComp(c, p = 1, {look, lookY, blink, sq, a, chipSc, chipA, seatA}): LifeComp; p 0 = introduced (on the cushion on the floor at x 800, bottom 650, chip under it), 1 = mapped (on the canopy x 200–1400 y 250–296, chip upper right)\nfunction lifeComp(c, p = 1, o = {}) {\n  const { look = 0, lookY = 0, blink = 0, sq = 0, a = 1, chipSc = 1, chipA = 1, seatA = 1 } = o;\n  if (a <= 0) return;\n  const e = clamp(p);\n  c.save();\n  c.globalAlpha *= a;\n  const cw = lerp(200, 1200, e), ch = lerp(34, 46, e), ctop = lerp(626, 250, e);\n  seat(c, 800, ctop + ch / 2, cw, ch, { a: seatA });\n  mascotAt(c, 800, lerp(650, 250, e), 1, { w: 96, h: 88, look, lookY, blink, sq });\n  chipBox(c, 'LifeComp · European Commission · 2020', lerp(800, 1125, e), lerp(709, 195, e), 450, 38, { sc: chipSc, a: chipA });\n  c.restore();\n}\n\n// groove(c, x, y, w, h): an inset groove in the clay, top-left corner x, y\nfunction groove(c, x, y, w, h) {\n  rr(c, x, y, w, h, 16); c.fillStyle = clayTint(P.putty, P.shadow, .6); c.fill();\n  c.save();\n  rr(c, x, y, w, h, 16); c.clip();\n  const t = c.createLinearGradient(0, y, 0, y + 16);\n  t.addColorStop(0, 'rgba(42,35,30,.22)'); t.addColorStop(1, 'rgba(42,35,30,0)');\n  c.fillStyle = t; c.fillRect(x, y, w, 16);\n  const l = c.createLinearGradient(x, 0, x + 12, 0);\n  l.addColorStop(0, 'rgba(42,35,30,.12)'); l.addColorStop(1, 'rgba(42,35,30,0)');\n  c.fillStyle = l; c.fillRect(x, y, 12, h);\n  const b = c.createLinearGradient(0, y + h - 8, 0, y + h);\n  b.addColorStop(0, 'rgba(255,255,255,0)'); b.addColorStop(1, 'rgba(255,255,255,.28)');\n  c.fillStyle = b; c.fillRect(x, y + h - 8, w, 8);\n  c.restore();\n}\n\n// skillRow(c, area (0|1|2), k (0..2), p): one skill's groove; p 0 = not yet named (placeholder lines), 0→1 the character drops in and its chip slides out, 1 = named\nfunction skillRow(c, area, k, p = 0) {\n  const A = AREAS[area], x0 = A.x0, gy = RACK.grooves[k], gh = RACK.gh, gx = x0 + 10, gw = 350;\n  groove(c, gx, gy, gw, gh);\n  const q1 = seg(p, 0, .4), q2 = eout(seg(p, .35, 1));\n  if (q2 < 1) {\n    c.save();\n    c.globalAlpha *= 1 - q2;\n    c.lineCap = 'round';\n    for (const [ly, len] of [[gy + 23, 170], [gy + 39, 105]]) {\n      c.strokeStyle = P.inset; c.lineWidth = 8;\n      c.beginPath(); c.moveTo(x0 + 84, ly); c.lineTo(x0 + 84 + len, ly); c.stroke();\n      c.strokeStyle = clayRGBA(P.chip, .16); c.lineWidth = 2;\n      c.beginPath(); c.moveTo(x0 + 84, ly - 3); c.lineTo(x0 + 84 + len, ly - 3); c.stroke();\n    }\n    c.restore();\n  }\n  if (q2 > 0) {\n    c.save();\n    c.beginPath(); c.rect(gx + 58, gy - 6, gw - 58 + 12, gh + 12); c.clip();\n    chipBox(c, A.skills[k], x0 + 215 + lerp(-160, 0, q2), gy + gh / 2, 270, 34, { size: 18, starCol: A.col, a: clamp(q2 * 1.5) });\n    c.restore();\n  }\n  if (p > 0) {\n    const tl = (p - .4) / .6;\n    const sq = p >= 1 || p < .4 ? 0 : .24 * Math.exp(-6 * tl) * Math.cos(14 * tl);\n    mascotAt(c, x0 + 42, gy + gh - 6 - 70 * (1 - ein(q1)), .367, { col: A.col, sq, a: clamp(q1 * 3) });\n  }\n}\n\n// rack(c, area (0 personal|1 social|2 learning), skills = [p, p, p] (each 0 placeholder → 1 named), {sc, a}): an area's putty shelf unit, scaled from its floor centre\nfunction rack(c, area, skills = [0, 0, 0], o = {}) {\n  const { sc = 1, a = 1 } = o;\n  if (sc <= 0 || a <= 0) return;\n  const A = AREAS[area], x0 = A.x0, w = RACK.w, cx = x0 + w / 2, hgt = RACK.y1 - RACK.y0;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(cx, RACK.y1); c.scale(sc, sc); c.translate(-cx, -RACK.y1);\n  contact(c, cx, RACK.y1, w * 1.02);\n  clayBody(c, cx, RACK.y0 + hgt / 2, w, hgt, P.putty, 28);\n  c.save();\n  rr(c, x0, RACK.y0, w, hgt, 28); c.clip();\n  const g = c.createLinearGradient(x0, RACK.y0, x0 + w * .5, RACK.y0 + RACK.capH);\n  g.addColorStop(0, clayMix(A.col, '#FFFFFF', .18)); g.addColorStop(.6, A.col); g.addColorStop(1, clayMix(A.col, '#2A231E', .12));\n  c.fillStyle = g; c.fillRect(x0, RACK.y0, w, RACK.capH);\n  const rim = c.createLinearGradient(0, RACK.y0, 0, RACK.y0 + 14);\n  rim.addColorStop(0, 'rgba(255,255,255,.3)'); rim.addColorStop(1, 'rgba(255,255,255,0)');\n  c.fillStyle = rim; c.fillRect(x0, RACK.y0, w, 14);\n  const sh = c.createLinearGradient(0, RACK.y0 + RACK.capH, 0, RACK.y0 + RACK.capH + 8);\n  sh.addColorStop(0, 'rgba(42,35,30,.18)'); sh.addColorStop(1, 'rgba(42,35,30,0)');\n  c.fillStyle = sh; c.fillRect(x0, RACK.y0 + RACK.capH, w, 8);\n  c.restore();\n  chipBox(c, A.name, cx, RACK.y0 + RACK.capH / 2, 0, 30, { size: 17, starCol: A.col, txtCol: A.col });\n  for (let k = 0; k < 3; k++) skillRow(c, area, k, skills[k] || 0);\n  c.restore();\n}\n\n// skillCount(c, n = 0, {x, y, r, a, sc, label}): the nine-segment clay donut; segment i fills (putty → its area colour) as n passes i; chip reads 'label of 9' (default floor(n))\nfunction skillCount(c, n = 0, o = {}) {\n  const { x = 240, y = 175, r = 46, a = 1, sc = 1 } = o;\n  if (sc <= 0 || a <= 0) return;\n  const label = o.label == null ? Math.floor(n + 1e-6) : o.label;\n  const lw = 22, gap = .05, step = Math.PI * 2 / 9;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y); c.scale(sc, sc);\n  c.lineCap = 'butt';\n  for (let i = 0; i < 9; i++) {\n    const a0 = -Math.PI / 2 + i * step + gap, a1 = a0 + step - gap * 2;\n    const col = clayTint(P.putty, AREAS[Math.floor(i / 3)].col, clamp(n - i));\n    c.save();\n    c.shadowColor = clayRGBA(P.shadow, .9); c.shadowBlur = 10; c.shadowOffsetX = 3; c.shadowOffsetY = 5;\n    c.strokeStyle = clayMix(col, '#2A231E', .2); c.lineWidth = lw;\n    c.beginPath(); c.arc(1, 2, r, a0, a1); c.stroke();\n    c.restore();\n    c.strokeStyle = col; c.lineWidth = lw * .9;\n    c.beginPath(); c.arc(0, 0, r, a0, a1); c.stroke();\n    c.strokeStyle = 'rgba(255,255,255,.24)'; c.lineWidth = lw * .22;\n    c.beginPath(); c.arc(-1, -2, r + lw * .28, a0, a1); c.stroke();\n  }\n  c.restore();\n  chipBox(c, label + ' of 9', x + 130 * sc, y, 140, 34, { size: 18, sc, a });\n}\n\n// lifeMap(c, {skills: [[p,p,p],[p,p,p],[p,p,p]], count, countLabel, countA, countSc, lifeP, look, blink, rackSc: [s,s,s], rackA}): the whole map in its fixed order\nfunction lifeMap(c, o = {}) {\n  const sk = o.skills || [[0, 0, 0], [0, 0, 0], [0, 0, 0]];\n  const rs = o.rackSc || [1, 1, 1];\n  for (let i = 0; i < 3; i++) rack(c, i, sk[i], { sc: rs[i], a: o.rackA == null ? 1 : o.rackA });\n  lifeComp(c, o.lifeP == null ? 1 : o.lifeP, { look: o.look || 0, blink: o.blink || 0 });\n  const ca = o.countA == null ? 1 : o.countA;\n  if (ca > 0) skillCount(c, o.count || 0, { a: ca, sc: o.countSc == null ? 1 : o.countSc, label: o.countLabel });\n}",
+      "scenes": {
+        "social-area": {
+          "code": "// Scene 03: Social: working with others\nfunction draw(c, s, d) {\n  // Camera: opens exactly where scene 02 closed (760,455 ×1.06), eases to centre the social rack\n  c.save();\n  camera(c, s, [[0, 760, 455, 1.06], [1.2, 800, 455, 1.06]]);\n\n  // Beat 0: the personal rack settles back level while the social rack lifts forward (same lift as scene 02)\n  const swap = eio(seg(s, 0, 1.2));\n  const liftP = 1 - swap, liftS = swap;\n\n  // Social skills fill one at a time: Empathy 4.8, Communication 5.3, Collaboration 5.9\n  const social = [seg(s, 4.8, 5.5), seg(s, 5.3, 6.0), seg(s, 5.9, 6.6)];\n  const personal = [1, 1, 1];\n\n  // the personal rack: social chip pulses once as it lifts\n  const pk = seg(s, .3, .9);\n  const pulse = pk > 0 && pk < 1 ? Math.sin(Math.PI * pk) : 0;\n\n  // a rack drawn with scene 02's lift (drop 8 px, deeper contact, scale 1.03 from its floor centre)\n  function lifted(i, sk, L, a = 1, pulseK = 0) {\n    if (a <= 0) return;\n    const A = AREAS[i], cx = A.x0 + RACK.w / 2;\n    c.save();\n    c.globalAlpha *= a;\n    c.translate(0, 8 * L);\n    contact(c, cx, RACK.y1, RACK.w * 1.12, .9 * L);\n    c.translate(cx, RACK.y1); c.scale(1 + .03 * L, 1 + .03 * L); c.translate(-cx, -RACK.y1);\n    rack(c, i, sk);\n    if (pulseK > 0) {\n      chipBox(c, A.name, cx, RACK.y0 + RACK.capH / 2, 0, 30,\n        { size: 17, starCol: A.col, txtCol: A.col, sc: 1 + .14 * pulseK });\n    }\n    c.restore();\n  }\n\n  // Layers as scene 02 left them: level racks beneath the canopy's shadow, the lifted rack above it.\n  // The learning rack stays level and empty.\n  rack(c, 2, [0, 0, 0]);\n  // social starts beneath the canopy (level), personal settles down beneath it\n  lifted(1, social, liftS, 1, pulse);\n  lifted(0, personal, liftP, swap);\n\n  // Mascot eyes: up-left (as scene 02 ended) → down to the social rack (0.2–0.7 s), then up-left to the tally at 6.9 s\n  const down = eio(seg(s, 0.2, 0.7));\n  const back = eio(seg(s, 6.9, 7.1));\n  const toDown = down * (1 - back);\n  const look = lerp(-1, 0, toDown);\n  const lookY = lerp(-1, 1, toDown);\n  lifeComp(c, 1, { look, lookY });\n\n  // the lifted layer: personal as it was at the cut, fading off as the social layer fades on\n  lifted(0, personal, liftP, 1 - swap);\n  lifted(1, social, liftS, swap, pulse);\n\n  // Skill count: segments 4–6 fill teal clockwise, chip rolls 3 of 9 → 6 of 9\n  const n = 3 + 3 * eio(seg(s, 6.9, 7.6));\n  skillCount(c, n, { label: count(s, 6.9, 7.6, 3, 6) });\n\n  c.restore();\n}",
+          "hash": "47532758",
+          "at": 1791289467678,
+          "previous": "// Scene 03: Social: working with others\nfunction draw(c, s, d) {\n  // Camera: eased pan (760,455) → (800,455) over 0–1.2 s at zoom 1.06, then held\n  c.save();\n  camera(c, s, [[0, 760, 455, 1.06], [1.2, 800, 455, 1.06]]);\n\n  // Beat 0: personal rack settles back level, social rack lifts forward\n  const lift = eio(seg(s, 0, 1.2));\n  const LIFT = 1.05;\n  const rs = [lerp(LIFT, 1, lift), lerp(1, LIFT, lift), 1];\n\n  // Social skills drop in one at a time: Empathy 4.8, Communication 5.3, Collaboration 5.9\n  const social = [seg(s, 4.8, 5.3), seg(s, 5.3, 5.8), seg(s, 5.9, 6.4)];\n  const skills = [[1, 1, 1], social, [0, 0, 0]];\n\n  // Racks: the personal rack stays filled, the learning rack stays empty\n  for (let i = 0; i < 3; i++) rack(c, i, skills[i], { sc: rs[i] });\n\n  // '✦ Social' chip pulses once as the social rack lifts\n  const pulse = Math.sin(Math.PI * seg(s, 0.5, 1.1));\n  if (pulse > 0.001) {\n    const A = AREAS[1], cx = A.x0 + RACK.w / 2;\n    const cy = RACK.y1 + (RACK.y0 + RACK.capH / 2 - RACK.y1) * rs[1];\n    chipBox(c, A.name, cx, cy, 0, 30, { size: 17, starCol: A.col, txtCol: A.col, sc: rs[1] * (1 + 0.12 * pulse) });\n  }\n\n  // Mascot eyes: up-left → straight down (0.2–0.7 s), then flick up-left to the tally at 6.9 s\n  const down = eio(seg(s, 0.2, 0.7));\n  const back = eio(seg(s, 6.9, 7.1));\n  const toDown = down * (1 - back);\n  const look = lerp(-1, 0, toDown);\n  const lookY = lerp(-1, 1, toDown);\n  lifeComp(c, 1, { look, lookY });\n\n  // Skill count: segments 4–6 fill teal clockwise, chip rolls 3 of 9 → 6 of 9\n  const n = 3 + 3 * eio(seg(s, 6.9, 7.6));\n  skillCount(c, n);\n\n  c.restore();\n}",
+          "connected": true
+        },
+        "personal-area": {
+          "code": "// Scene 02 · Personal: managing yourself\nfunction draw(c, s, d) {\n  // camera: eased push 0–1.2 s, then held\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [1.2, 760, 455, 1.06]]);\n\n  // the personal rack lifts forward over 0–0.8 s, then stays lifted\n  const lift = eio(seg(s, 0, .8));\n\n  // skills fill one at a time: 4.3, 4.8, 5.3\n  const p0 = seg(s, 4.3, 5.0), p1 = seg(s, 4.8, 5.5), p2 = seg(s, 5.3, 6.0);\n\n  // the other two racks stay level and empty\n  rack(c, 1, [0, 0, 0]);\n  rack(c, 2, [0, 0, 0]);\n\n  // the mascot: eyes down-left to the personal rack, then up-left to the tally at 6.4\n  const eDown = eio(seg(s, 0, .4)), eUp = eio(seg(s, 6.4, 6.6));\n  const look = lerp(0, -1, eDown);\n  const lookY = s < 6.4 ? lerp(0, 1, eDown) : lerp(1, -1, eUp);\n  lifeComp(c, 1, { look, lookY });\n\n  // the personal rack, lifted forward with a deeper shadow\n  c.save();\n  const cx = AREAS[0].x0 + RACK.w / 2;\n  c.translate(0, 8 * lift);\n  contact(c, cx, RACK.y1, RACK.w * 1.12, .9 * lift);\n  c.translate(cx, RACK.y1); c.scale(1 + .03 * lift, 1 + .03 * lift); c.translate(-cx, -RACK.y1);\n  rack(c, 0, [p0, p1, p2]);\n  // its '✦ Personal' chip pulses once\n  const pk = seg(s, .3, .9);\n  if (pk > 0 && pk < 1) {\n    chipBox(c, AREAS[0].name, cx, RACK.y0 + RACK.capH / 2, 0, 30,\n      { size: 17, starCol: AREAS[0].col, txtCol: AREAS[0].col, sc: 1 + .14 * Math.sin(Math.PI * pk) });\n  }\n  c.restore();\n\n  // the skill count: three segments fill clockwise, chip rolls 0 → 3 of 9\n  const n = 3 * eio(seg(s, 6.4, 7.2));\n  skillCount(c, n, { label: count(s, 6.4, 7.2, 0, 3) });\n\n  c.restore();\n}",
+          "hash": "77699fd9",
+          "at": 1791289213727
+        },
+        "learning-area": {
+          "code": "// Scene 04: Learning to learn. Fill the last rack, close the tally, settle on the full map.\n\n// eye direction for the mascot over the scene\nfunction l04Eyes(s) {\n  let lx = -1, ly = -1;                                  // opens up-left (as scene 03 closed)\n  const a = eio(seg(s, 0.3, 0.8));                       // turn down-right to the learning rack\n  lx = lerp(lx, 1, a); ly = lerp(ly, 1, a);\n  const b = eio(seg(s, 7.8, 8.05));                      // flick up-left to the tally\n  lx = lerp(lx, -1, b); ly = lerp(ly, -1, b);\n  const e = eio(seg(s, 9.2, 9.7));                       // back to straight ahead\n  lx = lerp(lx, 0, e); ly = lerp(ly, 0, e);\n  return [lx, ly];\n}\n\nfunction draw(c, s, d) {\n  // Camera: opens exactly where scene 03 closed (800,455 ×1.06), eases to centre the learning rack,\n  // then pulls back to the full map for the final hold\n  c.save();\n  camera(c, s, [\n    [0, 800, 455, 1.06],\n    [1.2, 830, 455, 1.06],\n    [9.2, 830, 455, 1.06],\n    [10.4, 800, 450, 1]\n  ]);\n\n  // Beat 0: the social rack settles back level while the learning rack lifts forward (same lift as scenes 02–03)\n  const swap = eio(seg(s, 0, 1.2));\n  const settle = eio(seg(s, 9.2, 10.2));                 // the complete map: learning settles level too\n  const liftS = 1 - swap;\n  const liftL = swap * (1 - settle);\n\n  // learning skills, one at a time: Growth mindset 4.4, Critical thinking 5.4, Managing learning 6.3\n  const pL = [seg(s, 4.4, 5.2), seg(s, 5.4, 6.2), seg(s, 6.3, 7.1)];\n  const full = [1, 1, 1];\n\n  // the learning rack's chip pulses once as it is singled out\n  const pk = seg(s, 1.0, 1.6);\n  const pulse = pk > 0 && pk < 1 ? Math.sin(Math.PI * pk) : 0;\n\n  // a rack drawn with the shared lift (drop 8 px, deeper contact, scale 1.03 from its floor centre)\n  function lifted(i, sk, L, a = 1, pulseK = 0) {\n    if (a <= 0) return;\n    const A = AREAS[i], cx = A.x0 + RACK.w / 2;\n    c.save();\n    c.globalAlpha *= a;\n    c.translate(0, 8 * L);\n    contact(c, cx, RACK.y1, RACK.w * 1.12, .9 * L);\n    c.translate(cx, RACK.y1); c.scale(1 + .03 * L, 1 + .03 * L); c.translate(-cx, -RACK.y1);\n    rack(c, i, sk);\n    if (pulseK > 0) {\n      chipBox(c, A.name, cx, RACK.y0 + RACK.capH / 2, 0, 30,\n        { size: 17, starCol: A.col, txtCol: A.col, sc: 1 + .14 * pulseK });\n    }\n    c.restore();\n  }\n\n  // Layers as scene 03 left them: level racks beneath the canopy, the lifted rack above it.\n  rack(c, 0, full);\n  // learning starts beneath the canopy (level), social settles down beneath it\n  lifted(2, pL, liftL, 1, pulse);\n  lifted(1, full, liftS, swap);\n\n  const [lx, ly] = l04Eyes(s);\n  lifeComp(c, 1, { look: lx, lookY: ly });\n\n  // the lifted layer: social as it was at the cut, fading off as the learning layer fades on;\n  // the learning layer hands back to the level copy as the map settles\n  lifted(1, full, liftS, 1 - swap);\n  lifted(2, pL, liftL, swap * (1 - settle), pulse);\n\n  // Skill count: segments 7–9 fill violet clockwise, chip rolls 6 of 9 → 9 of 9\n  const n = 6 + 3 * eio(seg(s, 7.8, 8.7));\n  skillCount(c, n, { label: count(s, 7.8, 8.7, 6, 9) });\n\n  c.restore();\n}",
+          "hash": "57bdb2ad",
+          "at": 1791289501138,
+          "previous": "// Scene 04: Learning to learn. Fill the last rack, close the tally, pull out to the full map.\n\nconst L04_LIFT = 1.06;\n\n// eye direction for the mascot over the scene\nfunction l04Eyes(s) {\n  let lx = -1, ly = -1;                                  // opens up-left (as scene 03 closed)\n  const a = eio(seg(s, 0.3, 0.8));                       // turn down-right to the learning rack\n  lx = lerp(lx, 1, a); ly = lerp(ly, 1, a);\n  const b = eio(seg(s, 7.8, 8.05));                      // flick up-left to the tally\n  lx = lerp(lx, -1, b); ly = lerp(ly, -1, b);\n  const e = eio(seg(s, 9.2, 9.7));                       // back to straight ahead\n  lx = lerp(lx, 0, e); ly = lerp(ly, 0, e);\n  return [lx, ly];\n}\n\n// redraw one skill character with a small vertical hop (only the character's part of its groove)\nfunction l04Hop(c, area, k, off, sq) {\n  const A = AREAS[area], x0 = A.x0, gy = RACK.grooves[k], gh = RACK.gh, gx = x0 + 10;\n  c.save();\n  c.beginPath(); c.rect(gx, gy, 58, gh); c.clip();\n  groove(c, gx, gy, 350, gh);\n  mascotAt(c, x0 + 42, gy + gh - 6 - off, .367, { col: A.col, sq });\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  // rack lifts\n  const b0 = eio(seg(s, 0, 1.2));\n  const scSocial = lerp(L04_LIFT, 1, b0);\n  const scLearn = s < 9.2 ? lerp(1, L04_LIFT, b0) : lerp(L04_LIFT, 1, eio(seg(s, 9.2, 10.2)));\n\n  // learning skills, one at a time\n  const pL = [seg(s, 4.4, 5.2), seg(s, 5.4, 6.2), seg(s, 6.3, 7.1)];\n\n  // tally 6 → 9\n  const n = lerp(6, 9, eio(seg(s, 7.8, 8.7)));\n\n  const [lx, ly] = l04Eyes(s);\n\n  c.save();\n  camera(c, s, [\n    [0, 800, 455, 1.06],\n    [1.2, 830, 455, 1.06],\n    [9.2, 830, 455, 1.06],\n    [10.4, 800, 450, 1]\n  ]);\n\n  rack(c, 0, [1, 1, 1], { sc: 1 });\n  rack(c, 1, [1, 1, 1], { sc: scSocial });\n  rack(c, 2, pL, { sc: scLearn });\n\n  // one tiny shared bounce of the nine characters as the complete map holds\n  if (s >= 10.2) {\n    const hb = seg(s, 10.2, 10.5);\n    let off = 0, sq = 0;\n    if (hb < 1) { off = 7 * Math.sin(Math.PI * hb); sq = -.06 * Math.sin(Math.PI * hb); }\n    else {\n      const t = s - 10.5;\n      sq = t < .25 ? .1 * Math.exp(-12 * t) * Math.cos(20 * t) * (1 - t / .25) : 0;\n    }\n    if (off !== 0 || sq !== 0) {\n      for (let i = 0; i < 3; i++) for (let k = 0; k < 3; k++) l04Hop(c, i, k, off, sq);\n    }\n  }\n\n  lifeComp(c, 1, { look: lx, lookY: ly });\n\n  // the learning rack's chip, kept on top while the rack is lifted, with its single pulse\n  {\n    const A = AREAS[2], cx = A.x0 + RACK.w / 2;\n    const cy = RACK.y1 + (RACK.y0 + RACK.capH / 2 - RACK.y1) * scLearn;\n    const pulse = 1 + .14 * Math.sin(Math.PI * seg(s, 1.0, 1.6));\n    chipBox(c, A.name, cx, cy, 0, 30, { size: 17, starCol: A.col, txtCol: A.col, sc: scLearn * pulse });\n  }\n\n  skillCount(c, n);\n  c.restore();\n}",
+          "connected": true
+        },
+        "recall-the-map": {
+          "code": "// Scene 05: Nine skills, three areas: clear the map, hold for recall, refill area by area, close on the full map.\n\nconst S5_REFILL = [9.0, 10.8, 12.6];\n\n// The LifeComp chip, left-anchored at x 900, extending from '✦ LifeComp' (ext 0) to the full credit (ext 1).\nfunction s5LifeChip(c, ext) {\n  const full = 'LifeComp · European Commission · 2020', head = 'LifeComp', tail = ' · European Commission · 2020';\n  const h = 38, W0 = 450, pad = h * .5, left = 1125 - W0 / 2, y = 195;\n  c.save();\n  let fs = Math.round(h * .53);\n  c.font = FM(fs, 500);\n  let sw = c.measureText('✦ ').width, tw = c.measureText(full).width;\n  while (sw + tw > W0 - pad * 1.4 && fs > 10) {\n    fs -= 1; c.font = FM(fs, 500);\n    sw = c.measureText('✦ ').width; tw = c.measureText(full).width;\n  }\n  const padL = (W0 - (sw + tw)) / 2;\n  const hw = c.measureText(head).width;\n  const shortW = sw + hw + pad * 2;\n  const e = clamp(ext);\n  const cw = lerp(shortW, W0, e);\n  c.translate(left, y);\n  c.shadowColor = clayRGBA(P.shadow, .8); c.shadowBlur = 14; c.shadowOffsetX = 3; c.shadowOffsetY = 5;\n  const g = c.createLinearGradient(0, -h / 2, 0, h / 2);\n  g.addColorStop(0, clayMix(P.chip, '#FFFFFF', .14)); g.addColorStop(1, P.chip);\n  rr(c, 0, -h / 2, cw, h, h / 2); c.fillStyle = g; c.fill();\n  c.shadowColor = 'rgba(0,0,0,0)'; c.shadowBlur = 0; c.shadowOffsetX = 0; c.shadowOffsetY = 0;\n  rr(c, 0, -h / 2, cw, h, h / 2); c.clip();\n  c.textBaseline = 'middle'; c.textAlign = 'left';\n  let tx = lerp(pad, padL, e);\n  c.fillStyle = P.hero; c.fillText('✦', tx, 1); tx += sw;\n  c.fillStyle = P.ind; c.fillText(head, tx, 1); tx += hw;\n  if (e > 0) {\n    c.globalAlpha *= clamp(e * 1.3);\n    c.fillText(tail, tx, 1);\n  }\n  c.restore();\n}\n\n// One groove clearing at the scene start: chip slides back in, character ducks into the groove, placeholders return.\nfunction s5ClearRow(c, i, k, s) {\n  const A = AREAS[i], x0 = A.x0, gy = RACK.grooves[k], gh = RACK.gh, gx = x0 + 10, gw = 350;\n  const t0 = .15 + i * .1 + k * .05;\n  const qc = 1 - eio(seg(s, t0, t0 + .5));\n  const qd = ein(seg(s, t0 + .25, t0 + .7));\n  const qp = eout(seg(s, t0 + .5, t0 + .95));\n  if (qp >= 1) return; // the rack already shows the settled empty groove\n  groove(c, gx, gy, gw, gh);\n  if (qp > 0) {\n    c.save();\n    c.globalAlpha *= qp;\n    c.lineCap = 'round';\n    for (const [ly, len] of [[gy + 23, 170], [gy + 39, 105]]) {\n      c.strokeStyle = P.inset; c.lineWidth = 8;\n      c.beginPath(); c.moveTo(x0 + 84, ly); c.lineTo(x0 + 84 + len, ly); c.stroke();\n      c.strokeStyle = clayRGBA(P.chip, .16); c.lineWidth = 2;\n      c.beginPath(); c.moveTo(x0 + 84, ly - 3); c.lineTo(x0 + 84 + len, ly - 3); c.stroke();\n    }\n    c.restore();\n  }\n  if (qc > 0) {\n    c.save();\n    c.beginPath(); c.rect(gx + 58, gy - 6, gw - 58 + 12, gh + 12); c.clip();\n    chipBox(c, A.skills[k], x0 + 215 + lerp(-160, 0, qc), gy + gh / 2, 270, 34, { size: 18, starCol: A.col, a: clamp(qc * 1.5) });\n    c.restore();\n  }\n  if (qd < 1) {\n    c.save();\n    if (qd > 0) { c.beginPath(); c.rect(gx, gy - 60, gw, gh + 60); c.clip(); }\n    mascotAt(c, x0 + 42, gy + gh - 6 + qd * 62, .367, { col: A.col });\n    c.restore();\n  }\n}\n\n// A single pulse on an area's cap band and chip.\nfunction s5CapPulse(c, i, b) {\n  if (b <= 0) return;\n  const A = AREAS[i], x0 = A.x0, w = RACK.w, cx = x0 + w / 2;\n  c.save();\n  rr(c, x0, RACK.y0, w, RACK.y1 - RACK.y0, 28); c.clip();\n  c.fillStyle = clayRGBA(P.bg2, .3 * b);\n  c.fillRect(x0, RACK.y0, w, RACK.capH);\n  c.restore();\n  chipBox(c, A.name, cx, RACK.y0 + RACK.capH / 2, 0, 30, { size: 17, starCol: A.col, txtCol: A.col, sc: 1 + .12 * b });\n}\n\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [\n    [0, 800, 450, 1],\n    [6.3, 800, 450, 1],\n    [9.0, 800, 470, 1.05],\n    [16.7, 800, 470, 1.05],\n    [18.5, 800, 450, 1]\n  ]);\n\n  // the three racks: empty after the clear, refilled area by area from 9.0 s\n  for (let i = 0; i < 3; i++) {\n    const T = S5_REFILL[i];\n    const sk = [0, 1, 2].map(k => seg(s, T + .3 * k, T + .3 * k + .75));\n    rack(c, i, sk);\n    if (s < 1.6) for (let k = 0; k < 3; k++) s5ClearRow(c, i, k, s);\n    s5CapPulse(c, i, Math.sin(Math.PI * seg(s, T, T + .6)));\n  }\n\n  // LifeComp on the canopy: one blink during the recall hold, looking straight out\n  const blink = Math.sin(Math.PI * seg(s, 7.3, 7.55));\n  lifeComp(c, 1, { blink, chipA: 0 });\n  s5LifeChip(c, 1 - eio(seg(s, .2, .9)) + eio(seg(s, 16.7, 17.4)));\n\n  // top-left: the tally sinks into the floor, '✦ 9 skills · 3 areas' presses up in its place\n  const slot = Math.sin(Math.PI * seg(s, 0, 1.2));\n  if (slot > 0) {\n    c.save();\n    c.fillStyle = clayRGBA(P.shadow, .55 * slot);\n    c.beginPath(); c.ellipse(325, 229, 165, 5, 0, 0, Math.PI * 2); c.fill();\n    c.restore();\n  }\n  c.save();\n  c.beginPath(); c.rect(80, 40, 520, 188); c.clip();\n  const sink = ein(seg(s, 0, .55));\n  if (sink < 1) skillCount(c, 9, { y: 175 + sink * 110 });\n  const rise = s >= .55 ? bout(seg(s, .55, 1.1)) : 0;\n  if (rise > 0) chipBox(c, '9 skills · 3 areas', 325, 177 + 75 * (1 - rise), 290, 38);\n  c.restore();\n\n  c.restore();\n}",
+          "hash": "4c5c5489",
+          "at": 1791289326170
+        }
+      },
+      "at": 1791289181271,
+      "engine": "claude",
+      "model": "claude-opus-5-5",
+      "direction": {
+        "vocabulary": [
+          {
+            "entity": "lifecomp",
+            "depiction": "The orange box mascot: a chunky matte clay cube (96×88) with two near-black oval dot eyes and a soft occlusion pool beneath. It sits on a puffy warm-putty clay cushion, which is the soft-skills seat. Beside it is a near-black rounded chip in cream monospace: '✦ LifeComp · European Commission · 2020', with an orange ✦. In the mapped layout the cushion has stretched into a long soft putty canopy, x 200–1400, y 250–296. The canopy rests on the tops of the three area racks, so it is the roof over all three. The mascot sits at its centre (x 752–848, y 162–250), and the chip is pinned at its upper right (x 900–1350, y 176–214).",
+            "states": {
+              "introduced": "Close framing. The mascot stands on the floor at world x 800, bottom y 650, with the full chip centred under it (x 575–1025, y 690–728). There are no racks yet.",
+              "fully mapped": "The mascot sits on the canopy over three filled racks (nine coloured characters and nine name chips), looking straight out. The full chip is at its upper right."
+            }
+          },
+          {
+            "entity": "personal",
+            "depiction": "The left rack, x 210–580 and y 300–650, standing on the floor. It is a warm-putty clay shelf unit with fat bevels and a short tinted contact shadow down-right. Its body has three inset groove rows (y 360–420, 450–510, 540–600). Its top cap band (y 300–340) is in amber #E0A458 and holds a near-black chip reading '✦ Personal', with the ✦ and the text in amber.",
+            "states": {
+              "empty": "Amber cap and chip. The three grooves each hold only two inset light-grey #D3CEC6 placeholder lines.",
+              "filled with its 3 skills": "The three grooves hold, top to bottom: Self-regulation, Flexibility, Wellbeing. Each is an amber skill character with its name chip."
+            }
+          },
+          {
+            "entity": "social",
+            "depiction": "The middle rack, x 615–985 and y 300–650. It is the same putty clay shelf unit with three inset grooves. Its top cap is in teal #5FA8A0 and holds a near-black chip reading '✦ Social' in teal. It stands directly under the mascot.",
+            "states": {
+              "empty": "Teal cap and chip. The three grooves hold only placeholder lines.",
+              "filled with its 3 skills": "Empathy, Communication and Collaboration, top to bottom, as teal skill characters with name chips."
+            }
+          },
+          {
+            "entity": "learning",
+            "depiction": "The right rack, x 1020–1390 and y 300–650. It is the same putty clay shelf unit with three inset grooves. Its top cap is in violet #8C7AE6 and holds a near-black chip reading '✦ Learning to learn' in violet.",
+            "states": {
+              "empty": "Violet cap and chip. The three grooves hold only placeholder lines.",
+              "filled with its 3 skills": "Growth mindset, Critical thinking and Managing learning, top to bottom, as violet skill characters with name chips."
+            }
+          },
+          {
+            "entity": "skill",
+            "depiction": "One groove row inside a rack. A named skill is a small chunky rounded-box clay character (44×40) in its area's colour, with dot eyes, standing at the groove's left end (rack x + 20). To its right a near-black rounded chip carries its name in cream monospace at 18 px, led by a ✦ in the area colour. The chip spans rack x + 80 to rack x + 350 and has clear space inside the groove. A skill never leaves its own rack.",
+            "states": {
+              "not yet named": "An empty inset groove with two short #D3CEC6 placeholder lines and no character.",
+              "named": "The coloured character drops into the groove with a small squash, and its name chip slides out of the groove to the right, replacing the placeholder lines."
+            }
+          },
+          {
+            "entity": "tally",
+            "depiction": "A clay donut ring in the top-left corner, centre (240,175), radius 46. It is made of nine equal bevelled putty segments, clockwise from the top. A near-black chip sits to its right (x 300–440, y 158–192) and reads 'N of 9' in cream monospace. Filled segments take the colour of the area that filled them.",
+            "states": {
+              "0 of 9": "All nine segments putty. The chip reads '0 of 9'.",
+              "3 of 9": "Segments 1–3 amber. The chip reads '3 of 9'.",
+              "6 of 9": "Segments 1–3 amber, 4–6 teal. The chip reads '6 of 9'.",
+              "9 of 9": "Segments 1–3 amber, 4–6 teal, 7–9 violet; the ring is closed. The chip reads '9 of 9'."
+            }
+          }
+        ],
+        "continuity": [
+          "One world layout in every scene, flat front-on orthographic on a seamless #ECE8E1 cyclorama. The floor contact line is at y 650 and the soft horizon curve sits behind at about y 520. The mascot is on the canopy at the top centre. The racks run left to right: personal (amber), social (teal), learning to learn (violet). The tally is at the top left and the LifeComp chip at the top right.",
+          "Amber #E0A458 appears only on the personal rack, its skills and its tally segments. Teal #5FA8A0 appears only on social, and violet #8C7AE6 only on learning to learn. Hero orange #E06A3E is only the mascot and the ✦ on the LifeComp and tally chips. Apricot and mint are not used, so neither can be mistaken for amber or for a right answer.",
+          "Area order is always personal, social, learning to learn, left to right. The racks never swap places.",
+          "Each skill character and its name chip live only in their own rack's groove, in the fixed top-to-bottom order.",
+          "The tally only ever adds segments in steps: 0, then 3, then 6, then 9. It exits rather than counting down in scene 5.",
+          "The mascot and its LifeComp chip stay on screen above all three racks in every scene.",
+          "Every chip sits on its own near-black rounded plate with clear space around it. No chip overlaps a character, a rack edge or another chip.",
+          "Singling out an area always looks the same: its rack lifts forward (scale 1.04, down 8 px, deeper contact shadow), its cap chip gives one soft pulse, and the mascot's eyes turn toward it. The other racks stay unchanged in place.",
+          "Camera framing stays in title safe at all times: zoom 1–1.06 for the map, centre within x 760–840."
+        ],
+        "scenes": {
+          "what-is-lifecomp": {
+            "view": "Overview: starts as a close-up on the mascot and pulls out to the full map",
+            "why": "The scene introduces one thing, then reveals its whole shape. A close start makes LifeComp the subject; the pull-out shows the nine slots in three groups.",
+            "composition": "It starts sparse: one small orange mascot centred on an empty floor with its chip below. It ends on the full layout: canopy and mascot at the top, three racks in a row on the floor, the tally top left and the LifeComp chip top right. The lower floor (y 650–855) stays empty.",
+            "camera": "Zoom 1.5 centred on world (800,560) for beats 0–1. During beat 2 (7.9–10.5 s) an eased pull-out to zoom 1 centred on (800,450), then held.",
+            "beats": [
+              "0.0 s: The orange mascot drops onto the empty floor at x 800 with a soft squash and blinks. The near-black chip '✦ LifeComp · European Commission · 2020' presses up out of the floor just below it. The frame holds nothing else.",
+              "5.1 s: A flat, sharp-cornered slate tile with an inset cog settles on the floor at the left (x 480–660). A puffy putty cushion inflates under the mascot and lifts it. The chip '✦ Soft skills' sits on the cushion's front face, so the mascot is clearly on the soft side.",
+              "7.9 s: The slate tile sinks into the floor and the camera pulls out. Three putty racks extrude up from the floor, each with three empty grooves and plain putty caps. The middle rack lifts the cushion, which stretches into the canopy across all three racks. Its 'Soft skills' chip stays centred on the canopy front (x 730–870, y 258–288). The LifeComp chip glides to the upper right of the mascot. The tally ring presses up at the top left, all putty, with '0 of 9'.",
+              "12.1 s: The caps take colour one after another, 0.6 s apart and left to right. First amber with '✦ Personal', then teal with '✦ Social', then violet with '✦ Learning to learn'. Each cap gives a small bounce as its chip appears.",
+              "14.9 s: Hold. The mascot looks down at the racks and blinks once. All nine grooves show only placeholder lines."
+            ],
+            "opens": "Zoom 1.5 centred on world (800,560). The seamless warm off-white floor and cyclorama are empty except for the orange mascot standing alone at screen centre-low, eyes closed. No chips, racks or tally yet.",
+            "closes": "Zoom 1 centred on (800,450). The mascot sits on the putty canopy (x 200–1400, y 250–296) with the 'Soft skills' chip on the canopy front. The LifeComp chip is at its upper right (x 900–1350, y 176–214). The tally ring is all putty with '0 of 9' at the top left. The three racks stand on the floor: amber 'Personal' at x 210–580, teal 'Social' at 615–985, violet 'Learning to learn' at 1020–1390. All nine grooves are empty with placeholder lines and all racks are level.",
+            "hash": "450ab088"
+          },
+          "personal-area": {
+            "view": "Process: slot filling on the map, slightly pushed toward the left",
+            "why": "The idea is now adding three named skills to one area. The map stays whole so the other two empty areas remain in view.",
+            "composition": "The full layout, with the personal rack lifted forward as the clear subject. Social and learning racks stay level and empty at the right. The tally top left and LifeComp chip top right stay in their corners.",
+            "camera": "During beat 0 (0–1.2 s) an eased push from zoom 1 at (800,450) to zoom 1.06 centred on (760,455), then held.",
+            "beats": [
+              "0.0 s: As the camera eases in, the personal rack lifts forward with a deeper shadow. Its '✦ Personal' chip pulses once and the mascot's eyes turn down-left to it. The other two racks stay level.",
+              "4.3 s: An amber character drops into the top groove of the personal rack with a squash. Its chip 'Self-regulation' slides out to its right.",
+              "4.8 s: A second amber character drops into the middle groove. Its chip 'Flexibility' slides out.",
+              "5.3 s: A third amber character drops into the bottom groove. Its chip 'Wellbeing' slides out.",
+              "6.4 s: The first three tally segments fill amber clockwise, and the chip rolls from '0 of 9' to '3 of 9'. The mascot's eyes flick up-left to the tally."
+            ],
+            "carries": [
+              "lifecomp",
+              "personal",
+              "social",
+              "learning",
+              "skill",
+              "tally"
+            ],
+            "opens": "Exactly the closing frame of what-is-lifecomp: zoom 1 at (800,450). Mascot on the canopy, 'Soft skills' chip on the canopy front, LifeComp chip upper right, all-putty tally with '0 of 9' at the top left. Three level racks (amber, teal, violet) with all nine grooves empty.",
+            "closes": "Zoom 1.06 centred on (760,455). The personal rack is still lifted forward and holds three amber characters with the chips 'Self-regulation', 'Flexibility' and 'Wellbeing', top to bottom. The social (teal) and learning (violet) racks are level, with only placeholder lines. The tally has three amber segments and reads '3 of 9'. The mascot is on the canopy with its eyes up-left, and the LifeComp chip is upper right.",
+            "hash": "77699fd9"
+          },
+          "social-area": {
+            "view": "Process: slot filling on the map, centred",
+            "why": "The same filling action, applied to the next area. A small pan to centre moves the attention from personal to social without changing the picture's logic.",
+            "composition": "The full layout, with the social rack lifted forward under the mascot. The filled personal rack is level at the left and the empty learning rack is level at the right.",
+            "camera": "During beat 0 (0–1.2 s) an eased pan from (760,455) to (800,455), keeping zoom 1.06, then held.",
+            "beats": [
+              "0.0 s: As the camera pans, the personal rack settles back level, keeping its three amber skills. The social rack lifts forward, its '✦ Social' chip pulses once, and the mascot's eyes turn straight down to it.",
+              "4.8 s: A teal character drops into the top groove of the social rack. Its chip 'Empathy' slides out.",
+              "5.3 s: A second teal character drops into the middle groove. Its chip 'Communication' slides out.",
+              "5.9 s: A third teal character drops into the bottom groove. Its chip 'Collaboration' slides out.",
+              "6.9 s: Tally segments 4–6 fill teal clockwise after the amber ones, and the chip rolls from '3 of 9' to '6 of 9'. The mascot's eyes flick up-left to the tally."
+            ],
+            "carries": [
+              "lifecomp",
+              "personal",
+              "social",
+              "learning",
+              "skill",
+              "tally"
+            ],
+            "opens": "Exactly the closing frame of personal-area: zoom 1.06 centred on (760,455). The personal rack is lifted forward with its three amber skills named. The social and learning racks are level and empty. The tally shows three amber segments and '3 of 9'. The mascot is on the canopy with its eyes up-left, and the LifeComp chip is upper right.",
+            "closes": "Zoom 1.06 centred on (800,455). The personal rack is level with Self-regulation, Flexibility and Wellbeing in amber. The social rack is lifted forward with Empathy, Communication and Collaboration in teal. The learning rack is level and violet-capped, with only placeholder lines. The tally shows three amber and three teal segments and reads '6 of 9'. The mascot's eyes are up-left and the LifeComp chip is upper right.",
+            "hash": "47532758"
+          },
+          "learning-area": {
+            "view": "Process filling, then pull-out to an overview of the complete map",
+            "why": "The scene fills the last area with the same action and then has to show the whole set at once. It ends on the overview that the recall scene reuses.",
+            "composition": "The full layout, with the learning rack lifted forward at the right and the two filled racks level at the left and centre. At the end all three racks are level and full under the mascot and canopy, with the closed tally top left and the LifeComp chip top right.",
+            "camera": "During beat 0 (0–1.2 s) an eased pan from (800,455) to (830,455) at zoom 1.06. During beat 5 (9.2–10.4 s) an eased pull-out to zoom 1 centred on (800,450), then held.",
+            "beats": [
+              "0.0 s: As the camera pans right, the social rack settles back level. The learning rack lifts forward, its '✦ Learning to learn' chip pulses once, and the mascot's eyes turn down-right to it.",
+              "4.4 s: A violet character drops into the top groove of the learning rack. Its chip 'Growth mindset' slides out.",
+              "5.4 s: A second violet character drops into the middle groove. Its chip 'Critical thinking' slides out.",
+              "6.3 s: A third violet character drops into the bottom groove. Its chip 'Managing learning' slides out.",
+              "7.8 s: Tally segments 7–9 fill violet and close the ring, and the chip rolls from '6 of 9' to '9 of 9'. The mascot's eyes flick up-left to the tally.",
+              "9.2 s: The learning rack settles back level as the camera pulls out to the full map. The mascot's eyes return straight ahead, and the nine characters give one tiny shared bounce as the complete map holds."
+            ],
+            "carries": [
+              "lifecomp",
+              "personal",
+              "social",
+              "learning",
+              "skill",
+              "tally"
+            ],
+            "opens": "Exactly the closing frame of social-area: zoom 1.06 centred on (800,455). The personal rack is level and the social rack is lifted forward, both filled. The learning rack is level and empty. The tally reads '6 of 9'. The mascot's eyes are up-left and the LifeComp chip is upper right.",
+            "closes": "Zoom 1 centred on (800,450). The mascot sits on the canopy looking straight out, with the 'Soft skills' chip on the canopy front and the LifeComp chip at upper right. The tally ring is closed (3 amber, 3 teal, 3 violet) and reads '9 of 9'. Three level racks hold all nine named skills. Amber: Self-regulation, Flexibility, Wellbeing. Teal: Empathy, Communication, Collaboration. Violet: Growth mindset, Critical thinking, Managing learning.",
+            "hash": "57bdb2ad"
+          },
+          "recall-the-map": {
+            "view": "Overview of the map as a recall test: empty, held, then refilled",
+            "why": "Retrieval needs the structure without the answers. The viewer sees only the three coloured areas over empty slots, then the same map refills so they can check themselves against it.",
+            "composition": "The full layout. The top-left corner holds a '✦ 9 skills · 3 areas' chip where the tally was. During the hold only the three cap chips, the mascot and a short '✦ LifeComp' chip are readable. The final frame is the complete nine-skill map under LifeComp.",
+            "camera": "Hold at zoom 1 at (800,450) for beat 0. From 6.3–9.0 s a slow push to zoom 1.05 centred on (800,470). From 16.7–18.5 s an eased return to zoom 1 at (800,450).",
+            "beats": [
+              "0.0 s: The tally ring and its chip sink into the floor, and '✦ 9 skills · 3 areas' presses up in that top-left corner (x 180–470, y 158–196). All nine characters duck down into their grooves, and their name chips slide back in. Placeholder lines return. The LifeComp chip retracts to '✦ LifeComp'. The caps keep their colours and names.",
+              "6.3 s: Hold for recall as the camera slowly pushes in. Three coloured caps (Personal, Social, Learning to learn) sit over nine empty grooves. The mascot blinks once and nothing else moves.",
+              "9.0 s: The personal rack refills top to bottom, 0.3 s apart, as its cap pulses once. The amber characters pop up with Self-regulation, Flexibility and Wellbeing.",
+              "10.8 s: The social rack refills the same way. The teal characters pop up with Empathy, Communication and Collaboration.",
+              "12.6 s: The learning rack refills the same way. The violet characters pop up with Growth mindset, Critical thinking and Managing learning.",
+              "18.0 s: The complete map holds, with all nine skills readable under their caps. At 16.7 s the LifeComp chip had already extended back to '✦ LifeComp · European Commission · 2020' as the camera began easing out. The mascot looks straight out."
+            ],
+            "carries": [
+              "lifecomp",
+              "personal",
+              "social",
+              "learning",
+              "skill",
+              "tally"
+            ],
+            "opens": "Exactly the closing frame of learning-area: zoom 1 at (800,450). The mascot is on the canopy looking straight out, the full LifeComp chip is upper right, and the closed tally reads '9 of 9' top left. Three level racks hold all nine named skills in amber, teal and violet.",
+            "closes": "Zoom 1 at (800,450). The mascot is on the canopy with the 'Soft skills' chip on its front and the full chip '✦ LifeComp · European Commission · 2020' at upper right. '✦ 9 skills · 3 areas' is top left. The three level racks are refilled. Amber Personal: Self-regulation, Flexibility, Wellbeing. Teal Social: Empathy, Communication, Collaboration. Violet Learning to learn: Growth mindset, Critical thinking, Managing learning. The lower floor is empty.",
+            "hash": "4c5c5489"
+          }
+        },
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "at": 1791288990662,
+        "cost": 0.46842000000000006
+      },
+      "failed": [
+        {
+          "scene": "what-is-lifecomp",
+          "error": "Claude CLI: API Error: 529 Overloaded. This is a server-side issue, usually temporary — try again in a moment. If it persists, check https://status.claude.com."
+        }
+      ]
+    }
+  ],
+  "look2d": "muwn357pfk7s"
+}

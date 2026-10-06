@@ -72,12 +72,6 @@ export async function deleteLibraryLook(id: string) {
   await rm(path.join(LIBRARY_RENDERS_DIR, id), { recursive: true, force: true });
 }
 
-/** A version's 3D showcase gone (its source, .blend and renders), for a rebuild from nothing. */
-export async function clearShowcase(look: string, version: string) {
-  await rm(showcaseDir(look, version), { recursive: true, force: true });
-  await rm(showcaseRenders(look, version), { recursive: true, force: true });
-}
-
 /** A version's 3D showcase: its source and .blend, and where its stills and loops are rendered. */
 export function showcaseDir(look: string, version: string) {
   libraryLookPath(look);

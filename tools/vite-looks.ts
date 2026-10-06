@@ -25,7 +25,8 @@
 //   POST /api/library/export/<id>/clip?name=   an application's frames (H.264, Annex B) → clips/<look>--<app>.webp
 //   POST /api/library/export/<id>/finish       the index.html beside them
 //   GET  /api/library/export/file/<id>/<path>  a file of an export
-// sketch and build3d take rebuild: true to replace the version's 2D or 3D with one made from nothing.
+// sketch and build3d take rebuild: true for a new version made from one, its 2D or 3D made from nothing; the version it
+// was made from keeps its own, as every run leaves what was made before it.
 import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { cp, mkdir } from 'node:fs/promises';
@@ -37,10 +38,12 @@ import { cutSession, sequenceSource, srcHasWorld } from './blender-shot-store.ts
 import { runningShotJob, startShowcaseJob } from './shot-job.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { cancelLookJob, lookBusy, lookJobStatus, startAdd, startPropose, startSketch } from './look-library-job.ts';
-import { branchVersion, clearShowcase, createLibraryLook, deleteLibraryLook, listLibraryLooks, readLibraryLook, showcaseSource, updateLibraryLook, versionOf } from './look-library-store.ts';
+import { branchVersion, createLibraryLook, deleteLibraryLook, listLibraryLooks, readLibraryLook, showcaseSource, updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 import { addClip, exportFile, finishExport, startExport } from './look-library-export.ts';
 import { serveFile } from './serve-file.ts';
+import { webglBusy, webglBusyUnder } from './webgl-job.ts';
+import { deleteRenders } from './webgl-store.ts';
 
 const reply = (res: ServerResponse, status: number, body: unknown) => {
   res.statusCode = status;
@@ -133,7 +136,11 @@ export function looksApi(): Plugin {
           const b = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>;
 
           if (action === 'cancel') return reply(res, 200, { ok: await cancelLookJob(id) });
-          if (action === 'delete') { idle(id); await readLibraryLook(id); await deleteLibraryLook(id); return reply(res, 200, { ok: true }); }
+          if (action === 'delete') {
+            idle(id);
+            if (webglBusyUnder({ look: id })) throw fail(409, 'A WebGL rerender is running on this look. Wait for it or stop it.');
+            await readLibraryLook(id); await deleteLibraryLook(id); return reply(res, 200, { ok: true });
+          }
           if (action === 'rename') {
             const name = text(b.name, 80, 'name').trim();
             if (!name) throw fail(400, 'Give the look a name.');
@@ -162,11 +169,15 @@ export function looksApi(): Plugin {
           }
           if (action === 'version-delete') {
             idle(id);
-            return reply(res, 200, await updateLibraryLook(id, l => {
-              const v = versionOf(l, String(b.version));
+            const version = String(b.version);
+            if (webglBusy({ kind: 'library', look: id, version })) throw fail(409, 'A WebGL rerender is running on this version. Wait for it or stop it.');
+            const look = await updateLibraryLook(id, l => {
+              const v = versionOf(l, version);
               if (l.versions.length === 1) throw fail(409, 'A look keeps at least one version: delete the look instead.');
               return { ...l, versions: l.versions.filter(x => x !== v), ...(l.current === v.id && { current: undefined }) };
-            }));
+            });
+            await deleteRenders({ kind: 'library', look: id, version });
+            return reply(res, 200, look);
           }
           if (action === 'propose') {
             const run = runOf(b), look = await readLibraryLook(id);
@@ -197,11 +208,12 @@ export function looksApi(): Plugin {
             const feedback = typeof b.feedback === 'string' ? b.feedback.slice(0, MAX_FEEDBACK) : '';
             const notes = b.notes && typeof b.notes === 'object' ? Object.fromEntries(Object.entries(b.notes as Record<string, unknown>)
               .filter(([, t]) => typeof t === 'string' && t.trim()).map(([k, t]) => [k, (t as string).slice(0, 600)])) : {};
-            // Rebuilding: the version's drawing replaced by one drawn from nothing, with the engine asked for.
-            if (b.rebuild === true) {
+            // Redrawing from scratch: a new version made from this one, drawn from nothing with the engine asked for.
+            // This one keeps its drawing: nothing is replaced, so the two compare.
+            if (b.rebuild === true && v.sketch) {
               idle(id);
-              look = await updateLibraryLook(id, l => ({ ...l, versions: l.versions.map(x => x.id === v.id ? (({ sketch: _, ...rest }) => rest)(x) : x) }));
-              return reply(res, 202, startSketch({ ...run, look, version, fresh: true }));
+              look = await updateLibraryLook(id, l => branchVersion(l, versionOf(l, version)).look);
+              return reply(res, 202, startSketch({ ...run, look, version: look.versions[0].id, fresh: true }));
             }
             // Iterating on a drawn version, complete or not, with something asked: the next version, made from it.
             const complete = !!v.sketch && v.applications.every(a => v.sketch!.scenes[a.id]);
@@ -237,11 +249,15 @@ export function looksApi(): Plugin {
             const cut = (await withCut(look)).versions.find(x => x.id === v.id)?.cut ?? [];
             if (only.length && only.some(a => v.blender?.stills[a] && !cut.includes(a))) throw fail(400, 'Only an application not built in 3D yet, or cut off part way, can be built on its own.');
             if (renderOnly && !v.blender) throw fail(400, `${v.id} is not built in 3D yet.`);
-            // Rebuilding: the version's 3D (source, file and renders) replaced by one built from nothing.
+            // Rebuilding from scratch: a new version made from this one (its 2D drawing kept), built from nothing.
+            // This one keeps its 3D (source, file and renders): nothing is replaced, so the two compare.
             if (rebuild) {
               if (runningShotJob()) throw fail(409, 'Blender is busy with another run. Wait for it or stop it.');
-              await clearShowcase(id, v.id);
-              look = await updateLibraryLook(id, l => ({ ...l, versions: l.versions.map(x => x.id === v.id ? (({ blender: _, ...rest }) => rest)(x) : x) }));
+              if (only.length || renderOnly) throw fail(400, 'A rebuild from scratch builds every application.');
+              if (v.blender) {
+                look = await updateLibraryLook(id, l => branchVersion(l, versionOf(l, version), { keepSketch: true }).look);
+                version = look.versions[0].id;
+              }
             }
             // A version built in 3D is kept as it is: what is asked of it makes the next version, its 2D drawing
             // kept. A build that failed carries on in its own version.

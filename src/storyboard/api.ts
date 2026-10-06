@@ -4,6 +4,7 @@ import type { AgentEvent, AgentProgress } from '../agents/agent-events.ts';
 import type { SceneEdit } from './edit.ts';
 import type { RewriteOrigin } from './types.ts';
 import type { Preparation } from './prepare.ts';
+import type { SpecialistKind, SpecialistRun, SpecialistStatus } from './specialists.ts';
 import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, ProductionTarget, RestyleLayer, RevisionLog, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
 
 export type ShotEngine = 'ollama' | 'claude' | 'codex';
@@ -491,6 +492,11 @@ export const planApi = {
   prepare: (name: string) => fetch(board(name, 'prepare'), send('POST', {})).then(r => json<Preparation>(r)),
   keepPreparation: (name: string, revision: number, proposal: string) => fetch(board(name, 'prepare/accept'), send('POST', { revision, proposal })).then(r => json<StoryboardDoc>(r)),
   discardPreparation: (name: string, proposal: string) => fetch(board(name, 'prepare/discard'), send('POST', { proposal })).then(r => json<{ ok: boolean }>(r)),
+  /** The opening and connections specialists: their reviews, newest first, and which are running. */
+  specialists: (name: string) => fetch(board(name, 'specialists')).then(r => json<SpecialistStatus>(r)),
+  runSpecialists: (name: string, run: SpecialistRun) => fetch(board(name, 'specialists/run'), send('POST', run)).then(r => json<{ started: SpecialistKind[] }>(r)),
+  keepSpecialist: (name: string, review: string, proposal: string) => fetch(board(name, 'specialists/keep'), send('POST', { review, proposal })).then(r => json<StoryboardDoc>(r)),
+  discardSpecialist: (name: string, review: string, proposal: string) => fetch(board(name, 'specialists/discard'), send('POST', { review, proposal })).then(r => json<{ ok: boolean }>(r)),
 };
 
 /** The video in a look, in 2D: tries, more scenes, connecting them, and the look it is produced in. */
@@ -501,8 +507,8 @@ export const look2dApi = {
   /** Produce the video in this look from now on; null for none. */
   use: (name: string, look: string | null) => fetch(board(name, 'look2d/use'), send('POST', look ? { look } : {})).then(r => json<StoryboardDoc>(r)),
   remove: (name: string, look: string) => fetch(board(name, 'look2d/delete'), send('POST', { look })).then(r => json<StoryboardDoc>(r)),
-  /** Put back a scene's drawing from before the last run on it. */
-  restore: (name: string, look: string, scene: string) => fetch(board(name, 'look2d/restore'), send('POST', { look, scene })).then(r => json<StoryboardDoc>(r)),
+  /** Put back one of a scene's earlier drawings (0: the one before the last run on it). */
+  restore: (name: string, look: string, scene: string, index = 0) => fetch(board(name, 'look2d/restore'), send('POST', { look, scene, index })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** The sketch mock: planned by a cheap model and compiled (src/storyboard/mock-plan.ts). */

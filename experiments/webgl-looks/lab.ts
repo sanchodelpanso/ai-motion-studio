@@ -1,5 +1,5 @@
 // Runs every look-lab case headless and writes the evidence: per case and time, the reference, the WebGL frame, an
-// amplified difference and a heat map, plus exact statistics, and orbit contact sheets for the Gate 1 stack.
+// amplified difference and a heat map, plus exact statistics and orbit contact sheets for Gates 1 and 2.
 // Run: node --import tsx experiments/webgl-looks/lab.ts [case-id …]
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -54,6 +54,17 @@ try {
       sheets[`Wide inspection (outside the approved envelope), gradients follow ${follow}`] = file;
     }
   }
+  if (!only.size || only.has('mixed-projection')) {
+    const mixed = [300, 250, 1000, 430];
+    const envelope: [number, number][] = [[-15, 10], [0, 10], [15, 10], [-15, 0], [0, 0], [15, 0], [-15, -10], [0, -10], [15, -10]];
+    const envelopeFile = 'mixed-projection-orbit-envelope.png';
+    savePng(path.join(out, envelopeFile), await lab.call<string>('orbitSheet', 'mixed-projection', { time: 0, offsets: envelope, follow: 'view', rect: mixed }));
+    sheets['Gate 2 mixed forms, approved envelope (±15° yaw, ±10° elevation)'] = envelopeFile;
+    const wide: [number, number][] = [[-90, 0], [-45, 0], [0, 0], [45, 0], [90, 0], [180, 0]];
+    const wideFile = 'mixed-projection-orbit-wide.png';
+    savePng(path.join(out, wideFile), await lab.call<string>('orbitSheet', 'mixed-projection', { time: 0, offsets: wide, follow: 'view', rect: mixed }));
+    sheets['Gate 2 mixed forms, wide inspection'] = wideFile;
+  }
 
   writeFileSync(path.join(out, 'report.json'), JSON.stringify({ stamp, environment, results, sheets, pageErrors: errors }, null, 1));
   const fmt = (s: Stats) => `${s.differing} | ${s.over2} | ${s.over8} | ${s.over32} | ${s.maxDiff} | ${s.interior.maxDiff} (${s.interior.over1} >1) | ${s.edges.p95.toFixed(2)} / ${s.edges.max.toFixed(2)} / ${s.edges.componentP95.toFixed(2)} | ${s.mae.map(v => v.toFixed(3)).join(' / ')} | ${s.ssim.toFixed(5)}`;
@@ -69,7 +80,7 @@ try {
       ...Object.entries(r.regions).map(([name, s]) => `| ${name} | ${s.pixels} | ${fmt(s)} |`),
       '', `Images: \`${r.case}/t${r.time.toFixed(2).replace('.', '_')}-{reference,candidate,diff,heat}.png\``, '',
     ]),
-    ...(Object.keys(sheets).length ? ['## Orbit contact sheets (db-cylinder, 0 s)', '', ...Object.entries(sheets).map(([label, file]) => `- ${label}: \`${file}\``), ''] : []),
+    ...(Object.keys(sheets).length ? ['## Orbit contact sheets (0 s)', '', ...Object.entries(sheets).map(([label, file]) => `- ${label}: \`${file}\``), ''] : []),
     ...(errors.length ? ['## Page errors', '', ...errors.map(e => `- ${e}`), ''] : []),
   ].join('\n');
   writeFileSync(path.join(out, 'report.md'), md);

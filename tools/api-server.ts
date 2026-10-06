@@ -19,6 +19,7 @@ import { looksApi } from './vite-looks.ts';
 import { storyboardApi } from './vite-storyboard.ts';
 import { videoApi } from './vite-video.ts';
 import { voiceApi } from './vite-voice.ts';
+import { webglApi } from './vite-webgl.ts';
 
 /** After a change to the code, nothing posted for this long: a page in the middle of something (an export's clips) has finished it. */
 const QUIET_MS = 30_000;
@@ -42,7 +43,7 @@ for (const k of ['log', 'info', 'warn', 'error'] as const) {
 }
 process.on('unhandledRejection', e => console.error('Unhandled rejection:', e));
 
-const routes = routesOf([storyboardApi(), looksApi(), blenderShotsApi(), claudeApi(), codexApi(), voiceApi(), videoApi()]);
+const routes = routesOf([storyboardApi(), looksApi(), blenderShotsApi(), claudeApi(), codexApi(), voiceApi(), videoApi(), webglApi()]);
 const started = Date.now();
 let inFlight = 0, lastPost = 0, lastRequest = started, stale: string | undefined;
 
