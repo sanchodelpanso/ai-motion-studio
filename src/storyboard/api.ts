@@ -1,10 +1,16 @@
+import type { VisualReviewRun, VisualReviewStatus } from './animatic-review.ts';
 // The storyboard page's side of /api/storyboards and /api/shots. A shot is built by an agent in the dev
 // server, so it keeps going if the page is closed; the page follows it by polling for new events.
 import type { AgentEvent, AgentProgress } from '../agents/agent-events.ts';
 import type { SceneEdit } from './edit.ts';
 import type { RewriteOrigin } from './types.ts';
 import type { Preparation } from './prepare.ts';
+import type { RegenerationStatus } from './regenerate.ts';
 import type { SpecialistKind, SpecialistRun, SpecialistStatus } from './specialists.ts';
+
+/** The Plan tab's review state: the specialists' reviews and the plans regenerated from accepted notes. */
+export type ReviewStatus = SpecialistStatus & RegenerationStatus;
+export interface RegenerateRequest { engine?: 'claude' | 'codex'; model?: string; effort?: string; extra?: string }
 import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, ProductionTarget, RestyleLayer, RevisionLog, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
 
 export type ShotEngine = 'ollama' | 'claude' | 'codex';
@@ -492,11 +498,18 @@ export const planApi = {
   prepare: (name: string) => fetch(board(name, 'prepare'), send('POST', {})).then(r => json<Preparation>(r)),
   keepPreparation: (name: string, revision: number, proposal: string) => fetch(board(name, 'prepare/accept'), send('POST', { revision, proposal })).then(r => json<StoryboardDoc>(r)),
   discardPreparation: (name: string, proposal: string) => fetch(board(name, 'prepare/discard'), send('POST', { proposal })).then(r => json<{ ok: boolean }>(r)),
-  /** The opening and connections specialists: their reviews, newest first, and which are running. */
-  specialists: (name: string) => fetch(board(name, 'specialists')).then(r => json<SpecialistStatus>(r)),
+  /** The specialists' reviews, newest first, which are running, and the plans regenerated from review notes. */
+  specialists: (name: string) => fetch(board(name, 'specialists')).then(r => json<ReviewStatus>(r)),
   runSpecialists: (name: string, run: SpecialistRun) => fetch(board(name, 'specialists/run'), send('POST', run)).then(r => json<{ started: SpecialistKind[] }>(r)),
   keepSpecialist: (name: string, review: string, proposal: string) => fetch(board(name, 'specialists/keep'), send('POST', { review, proposal })).then(r => json<StoryboardDoc>(r)),
   discardSpecialist: (name: string, review: string, proposal: string) => fetch(board(name, 'specialists/discard'), send('POST', { review, proposal })).then(r => json<{ ok: boolean }>(r)),
+  /** Accept an educator note to be applied when the plan is regenerated, reject it, or take either back. */
+  decideNote: (name: string, review: string, note: string, decision: 'accept' | 'reject' | 'reopen') => fetch(board(name, 'specialists/note'), send('POST', { review, note, decision })).then(r => json<{ ok: boolean }>(r)),
+  /** The educator's word on each misconception of the brief, recorded as review findings. */
+  recordMisconceptions: (name: string, review: string) => fetch(board(name, 'specialists/misconceptions'), send('POST', { review })).then(r => json<StoryboardDoc>(r)),
+  regenerate: (name: string, request: RegenerateRequest) => fetch(board(name, 'regenerate'), send('POST', request)).then(r => json<{ started: boolean }>(r)),
+  keepRegeneration: (name: string, proposal: string, revision: number) => fetch(board(name, 'regenerate/keep'), send('POST', { proposal, revision })).then(r => json<StoryboardDoc>(r)),
+  discardRegeneration: (name: string, proposal: string) => fetch(board(name, 'regenerate/discard'), send('POST', { proposal })).then(r => json<{ ok: boolean }>(r)),
 };
 
 /** The video in a look, in 2D: tries, more scenes, connecting them, and the look it is produced in. */
@@ -708,4 +721,11 @@ export const animaticApi = {
   cancel: (board: string) => fetch('/api/animatics/cancel', send('POST', { board })).then(r => json<{ ok: boolean }>(r)),
   /** Swap in the animatic as it was before the last run; this one becomes the one to go back to. */
   restore: (board: string) => fetch('/api/animatics/restore', send('POST', { board })).then(r => json<StoryboardDoc>(r)),
+};
+
+/** A Codex review of rendered 2D scenes, saved separately from the drawings. */
+export const visualReviewApi = {
+  status: (name: string) => fetch(board(name, 'visual-review')).then(r => json<VisualReviewStatus>(r)),
+  start: (name: string, request: VisualReviewRun) => fetch(board(name, 'visual-review'), send('POST', request)).then(r => json<{ started: boolean }>(r)),
+  cancel: (name: string) => fetch(board(name, 'visual-review/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
 };

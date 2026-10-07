@@ -5,34 +5,14 @@ import { useEffect, useState } from 'react';
 import { planApi, type FindingRequest } from './api.ts';
 import { acceptBlockers } from './edit.ts';
 import Explanation from './Explanation.tsx';
+import { Change } from './ChangeView.tsx';
 import Specialists from './Specialists.tsx';
 import { usd } from './run-state.tsx';
-import { FINDING_KINDS, isPause, pad2, pointsOf, type Cue, type Entity, type FindingKind, type NarrationItem, type RevisionLog, type SceneChange, type StoryboardDoc } from './types.ts';
+import { FINDING_KINDS, pad2, pointsOf, type FindingKind, type RevisionLog, type StoryboardDoc } from './types.ts';
 
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const KIND_LABEL: Record<FindingKind, string> = { factual: 'Factual', misconception: 'Misconception', note: 'Note' };
 const AUTHOR_LABEL: Record<string, string> = { plan: 'Planned', creator: 'Edited', rewrite: 'Rewritten', import: 'Imported', review: 'Reviewed', timing: 'Timed' };
-
-/** A changed field as text: narration as it is read, cues one to a line, anything else as it is. */
-function shown(field: string, value: unknown): string {
-  if (value === null || value === undefined) return '—';
-  // Revisions from before narration parts had ids keep plain strings and pauses with a weight.
-  if (field === 'narration' && Array.isArray(value)) return (value as (NarrationItem | string)[]).map(n => typeof n === 'string' ? n : isPause(n) ? `[${n.pause}${n.reason ? ` · ${n.reason}` : ''}${n.seconds ? ` · ${n.seconds} s` : ''}]` : n.say).join('\n\n');
-  if (['beats', 'type', 'sfx'].includes(field) && Array.isArray(value)) return (value as Cue[]).map(([t, what, a]) => `${t} ${what}${a ? ` → ${a.part}${a.at === 'end' ? ' (end)' : ''}${a.attend ? ` · ${a.attend}` : ''}${a.inferred ? ' · inferred' : ''}` : ''}`).join('\n') || '—';
-  if (field === 'entities' && Array.isArray(value)) return (value as Entity[]).map(e => `${e.name} (${e.id}): ${e.means}${e.states?.length ? ` · ${e.states.join(' → ')}` : ''}`).join('\n') || '—';
-  if (['assumes', 'establishes'].includes(field) && Array.isArray(value)) return (value as string[]).join('\n') || '—';
-  if (field === 'motion' && Array.isArray(value)) return (value as string[]).join('\n') || '—';
-  return typeof value === 'string' ? value || '—' : JSON.stringify(value, null, 1);
-}
-
-function Change({ c, scene }: { c: SceneChange; scene: string }) {
-  return (
-    <div className="proposal-field">
-      <div className="field-label">{scene} · {c.field}</div>
-      <div className="proposal-pair"><pre className="before">{shown(c.field, c.before)}</pre><pre className="after">{shown(c.field, c.after)}</pre></div>
-    </div>
-  );
-}
 
 interface Props {
   doc: StoryboardDoc;
@@ -78,7 +58,7 @@ export default function PlanPanel({ doc, index, onRefresh, onSeek }: Props) {
     <section aria-labelledby="plan-h" className="plan">
       <div className="sec-head">
         <h2 className="sec" id="plan-h">Plan</h2>
-        <p>The brief this storyboard was planned from, what you found reviewing it, and every change since. Edit or rewrite a scene in Edit scene, beside the player.</p>
+        <p>The brief this storyboard was planned from, what you found reviewing it, and every change since. Edit or rewrite a scene in Edit scene, beside the player. For a change across the storyboard, use Regenerate the plan below and describe what to change.</p>
       </div>
       {!b && <p className="hint">This storyboard was not planned from a brief. Its scenes can still be edited by hand, and each edit is kept below.</p>}
 

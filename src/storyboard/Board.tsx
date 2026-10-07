@@ -1,3 +1,4 @@
+import AnimaticReview from './AnimaticReview.tsx';
 import { Disclosure, readUI, writeUI, useUIState } from './ui-state.tsx';
 import { isPlanAccepted } from './edit.ts';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
@@ -75,7 +76,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const [second, setSecond] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [loop, setLoop] = useUIState(doc.id, 'loop', false);
-  const [speed, setSpeed] = useUIState(doc.id, 'speed', 1, v => [0.5, 1, 2].includes(v));
+  const [speed, setSpeed] = useUIState(doc.id, 'speed', 1, v => Number.isFinite(v) && v >= 0.25 && v <= 2);
   const [guides, setGuides] = useUIState(doc.id, 'guides', false);
   const [view, setView] = useState<View>(() => { try { return (localStorage.getItem(VIEW_KEY) as View) || 'sketch'; } catch { return 'sketch'; } });
   const [wipe, setWipe] = useUIState(doc.id, 'wipe', 0.5, v => Number.isFinite(v) && v >= 0.02 && v <= 0.98);
@@ -418,9 +419,14 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
             <button onClick={markOut} title="End the edit note's range at the playhead (O)" aria-label="Mark out (O)">Out</button>
             <button title="Repeat the selected scene instead of advancing to the next one" aria-pressed={loop} onClick={() => setLoop(l => !l)}>Loop scene</button>
             <button title="Overlay composition guides on the preview" aria-pressed={guides} onClick={() => setGuides(g => !g)}>Guides</button>
-            <select aria-label="Playback speed" value={speed} onChange={e => setSpeed(Number(e.target.value))}>
-              <option value={0.5}>0.5×</option><option value={1}>1×</option><option value={2}>2×</option>
-            </select>
+            <label className="playback-speed">
+              <span>Speed</span>
+              <input type="range" min={0.25} max={2} step={0.05} value={speed}
+                aria-label="Playback speed" aria-valuetext={`${speed}×`}
+                onChange={e => setSpeed(Number(e.target.value))} />
+              <output>{Number(speed.toFixed(2))}×</output>
+            </label>
+            <button onClick={() => setSpeed(1)} disabled={speed === 1} title="Reset playback speed to normal">Reset speed</button>
             </div>
           </div>
           <div className="vo"><span className="vo-tag">VO</span><p className={current?.pause ? 'pause' : ''}>{current?.text}</p></div>
@@ -533,6 +539,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       </section>
 
       <p className="keyboard-hint"><kbd>Space</kbd> play / pause <span>·</span> <kbd>←</kbd> <kbd>→</kbd> scenes <span>·</span> <kbd>I</kbd> <kbd>O</kbd> mark an edit range <span>Click the preview to use shortcuts</span></p>
+      <AnimaticReview doc={doc} index={index} onSeek={t => { setView('look'); seekTo(t); }} />
       </div>
 
       <div id="workspace-panel-plan" role="tabpanel" aria-labelledby="workspace-tab-plan" hidden={workspace !== 'plan'}>

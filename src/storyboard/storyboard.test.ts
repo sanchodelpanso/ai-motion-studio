@@ -198,3 +198,18 @@ test('a continued run is told what the stopped one was asked, why it stopped and
   assert.match(brief, /### Direction for this run\nFinish what the stopped run was asked\./);
   assert.match(shotBrief({ doc: arrays, index: 0, direction: '', fresh: false, built: () => true, references: { blocking: [], look: [], shot: [] }, continuing: { ...continuing, steps: [] } }), /Its steps were not recorded\./);
 });
+
+test('a creator can request a whole-plan change without educator notes', async () => {
+  const { regeneratePrompt, readRegeneration } = await import('./regenerate.ts');
+  const { upgradeStoryboard } = await import('./upgrade.ts');
+  const upgraded = upgradeStoryboard(arrays) as StoryboardDoc;
+  const current: StoryboardDoc = { ...upgraded, entities: [{ id: 'array', name: 'Array', means: 'An ordered collection' }], scenes: upgraded.scenes.map(s => ({ ...s, purpose: 'Explain this step.', establishes: ['Arrays keep items in order.'], link: 'Continue to the next step.', beats: [[0, 'Show the array.']] })) };
+  const prompt = regeneratePrompt({ prompt: current.title, minutes: 5 }, current, [], 'Replace the example company with Apple (AAPL).');
+  assert.match(prompt, /INSTRUCTIONS FROM THE CREATOR\nReplace the example company with Apple \(AAPL\)/);
+  assert.match(prompt, /without review notes/);
+  const result = readRegeneration({ title: 'An updated title', scenes: current.scenes.map(s => ({ id: s.id })), applied: [] }, current, 0);
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.applied, []);
+  assert.equal(result.plan?.title, 'An updated title');
+  assert.deepEqual(result.plan?.scenes.map(s => s.narration), current.scenes.map(s => s.narration));
+});

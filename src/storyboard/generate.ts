@@ -323,7 +323,7 @@ export function normalizeScene(raw: unknown, doc: StoryboardDoc, index: number):
  * What a model wrote, as a storyboard: defaults filled in, every reference resolved, narration given part ids,
  * and the timing worked out so scenes follow one another without gaps, each long enough to speak its narration.
  */
-export function normalizeBoard(raw: unknown, id: string, look?: string, target?: ProductionTarget): { doc?: StoryboardDoc; errors: string[] } {
+export function normalizeBoard(raw: unknown, id: string, look?: string, target?: ProductionTarget, known: StoryScene[] = []): { doc?: StoryboardDoc; errors: string[] } {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   const rawScenes = Array.isArray(r.scenes) ? r.scenes as Record<string, unknown>[] : [];
   if (!rawScenes.length) return { errors: ['There are no scenes.'] };
@@ -339,7 +339,9 @@ export function normalizeBoard(raw: unknown, id: string, look?: string, target?:
     .map(c => ({ id: slug(text(c?.id) || text(c?.name)), name: text(c?.name) || text(c?.title), title: text(c?.title) || text(c?.name) }))
     .filter(c => c.id && c.name && c.title);
   const rawEntities = Array.isArray(r.entities) ? r.entities : [];
-  const entities = entitiesFrom(r.entities), known = entities.length ? new Set(entities.map(e => e.id)) : null;
+  const entities = entitiesFrom(r.entities), knownEntities = entities.length ? new Set(entities.map(e => e.id)) : null;
+  // A plan revised from one that exists: a scene it keeps keeps the ids of the narration parts it keeps.
+  const was = new Map(known.map(sc => [sc.id, sc]));
 
   const ids = new Set<string>(), problems: string[] = [];
   if (!rawEntities.length) problems.push('"entities" is missing or empty.');
@@ -353,7 +355,7 @@ export function normalizeBoard(raw: unknown, id: string, look?: string, target?:
     categories[category] ??= { label: text(s.category) || 'Scene', color: GREYS[Object.keys(categories).length % GREYS.length] };
     let chapter = slug(text(s.chapter));
     if (!chapters.some(c => c.id === chapter)) chapter = chapters.at(-1)?.id ?? 'main';
-    const { scene, errors } = sceneFrom(s, i, { id: sceneId, category, chapter, start, entities: known });
+    const { scene, errors } = sceneFrom(s, i, { id: sceneId, category, chapter, start, entities: knownEntities, ...(was.get(sceneId) && { known: was.get(sceneId) }) });
     problems.push(...errors);
     const where = `Scene "${sceneId}"`;
     if (!scene.purpose) problems.push(`${where} needs a purpose.`);

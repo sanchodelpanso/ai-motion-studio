@@ -177,7 +177,7 @@ export function readSceneEdit(raw: unknown): SceneEdit | null {
 /** A scene's fields as an edit compares them: what the creator changes, not what is worked out from it. */
 const fieldsOf = (s: StoryScene): Record<string, unknown> => {
   const { shot: _, start: _start, end: _end, ...content } = s;
-  return { ...content, beats: s.beats ?? [], type: s.type ?? [], sfx: s.sfx ?? [], keep: s.keep ?? [], duration: durationOf(s) };
+  return { ...content, beats: s.beats ?? [], type: s.type ?? [], sfx: s.sfx ?? [], keep: s.keep ?? [], duration: round(durationOf(s)) };
 };
 
 /** What changed between two versions of the scenes, field by field, scenes added or removed included. */

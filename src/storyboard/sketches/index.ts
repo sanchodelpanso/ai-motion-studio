@@ -108,7 +108,7 @@ export function drawnInLook(doc: StoryboardDoc, look: Look2D): StoryboardDoc {
 }
 
 /** Draw scene `index` at t (a fraction of the scene) onto a canvas of any size. */
-export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number) {
+export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number, strict = false) {
   const s = doc.scenes[index], sketch = doc.sketch ? SKETCHES[doc.sketch] : undefined, d = durationOf(s);
   const scale = c.canvas.width / FRAME_W;
   t = clamp(t);
@@ -116,9 +116,11 @@ export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number)
   c.clearRect(0, 0, FRAME_W, FRAME_H);
   c.save();
   const generated = animaticScene(doc, index);
+  if (strict && !generated) { c.restore(); throw new Error(`Scene "${s.id}" could not compile for review.`); }
   let drawn = false;
   if (generated) {
     try { generated.frame(c, t * d, d); drawn = true; } catch (e) {
+      if (strict) { c.restore(); throw e; }
       warnOnce(`scene "${s.id}" failed at ${(t * d).toFixed(2)} s`, e);
       // It may have stopped inside its own save()s: unwind them all, then draw it the other way.
       for (let k = 0; k < 64; k++) c.restore();
@@ -150,12 +152,12 @@ function mute(c: CanvasRenderingContext2D, width: number, height: number) {
  * Muted, they keep only a little of their colour, for a video with a look of its own: a run copies the colours it
  * sees, and the animatic's are meanings there, not the palette.
  */
-export function blockingFrames(doc: StoryboardDoc, index: number, at: number[], width = 960, type: 'image/png' | 'image/jpeg' = 'image/png', muted = false): string[] {
+export function blockingFrames(doc: StoryboardDoc, index: number, at: number[], width = 960, type: 'image/png' | 'image/jpeg' = 'image/png', muted = false, strict = false): string[] {
   const canvas = document.createElement('canvas');
   canvas.width = width; canvas.height = Math.round(width * FRAME_H / FRAME_W);
   const c = canvas.getContext('2d', { willReadFrequently: muted })!;
   return at.map(t => {
-    drawSketch(c, doc, index, t);
+    drawSketch(c, doc, index, t, strict);
     if (muted) mute(c, canvas.width, canvas.height);
     return canvas.toDataURL(type, 0.86);
   });

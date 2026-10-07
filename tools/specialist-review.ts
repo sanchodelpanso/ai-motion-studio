@@ -1,9 +1,10 @@
-// The specialists who review a plan once it is written (src/storyboard/specialists.ts): the opening and the
-// connections between scenes. Both start on their own after a new plan is saved, and either can be run again
-// from the Plan tab, on Claude or Codex. Each reads the plan as it is, with its craft read fresh, and proposes
-// scene edits; nothing on the board changes until the creator keeps one, as one revision of the plan (author
-// "review"). Reviews are kept newest first in renders/review/<board>/specialists.json: a review run again is
-// added beside the last, never in its place.
+// The specialists who review a plan (src/storyboard/specialists.ts): the opening, the connections between scenes
+// and the educator. None runs until the creator asks, in the Plan tab, on Claude or Codex. Each reads the plan as
+// it is, with its craft read fresh. The opening and connections propose scene edits; nothing on the board changes
+// until the creator keeps one, as one revision of the plan (author "review"). The educator writes notes the creator
+// accepts or rejects; accepted ones are applied by regenerating the plan (plan-regenerate.ts). Reviews are kept
+// newest first in renders/review/<board>/specialists.json: a review run again is added beside the last, never in
+// its place.
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -12,16 +13,17 @@ import type { ChatMessage } from '../src/agents/ollama.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { sceneChanges } from '../src/storyboard/edit.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
-import { SPECIALISTS, SPECIALIST_LABEL, applyProposal, baseHolds, readSpecialistReply, specialistPrompt, type SpecialistKind, type SpecialistReview, type SpecialistRun, type SpecialistStatus } from '../src/storyboard/specialists.ts';
+import { SPECIALISTS, SPECIALIST_LABEL, applyProposal, baseHolds, measuredVoice, readSpecialistReply, specialistPrompt, type ReviewNote, type SpecialistKind, type SpecialistReview, type SpecialistRun, type SpecialistStatus, type VoiceTiming } from '../src/storyboard/specialists.ts';
 import { BOARD_NAME, MAX_NOTE_CHARS, type GuidanceStamp, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { during } from './activity.ts';
 import { hold } from './busy.ts';
 import { earlierVideos, loadSpecialistGuidance } from './learning.ts';
 import { explainFailure } from './limits.ts';
 import { sketchStale } from './mock-job.ts';
-import { append, clientFor, readRevisions, serially, startRevisions } from './plan-review.ts';
+import { append, changeFindings, clientFor, readRevisions, serially, startRevisions } from './plan-review.ts';
 import { RENDERS_DIR } from './scene-store.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
+import { boardVoiceDir, readVoiceManifest } from './voice.ts';
 
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
@@ -37,7 +39,7 @@ export async function readSpecialistReviews(board: string): Promise<SpecialistRe
 
 const files = new Map<string, Promise<unknown>>();
 /** Change a board's reviews, one write at a time per board. */
-function changeReviews(board: string, change: (reviews: SpecialistReview[]) => SpecialistReview[]) {
+export function changeReviews(board: string, change: (reviews: SpecialistReview[]) => SpecialistReview[]) {
   const run = (files.get(board) ?? Promise.resolve()).catch(() => undefined).then(async () => {
     const file = reviewsPath(board), tmp = `${file}.${process.pid}.tmp`;
     const next = change(await readSpecialistReviews(board));
@@ -80,14 +82,20 @@ export function runSpecialist(board: string, kind: SpecialistKind, run: Speciali
   running.set(board, mine);
   return hold(during(board, `${SPECIALIST_LABEL[kind]} specialist reviewing the plan`, async () => {
     const doc = await readStoryboard(board);
-    if (doc.scenes.length < 2) throw fail(400, 'A plan needs at least two scenes to review its opening and connections.');
+    if (doc.scenes.length < 2) throw fail(400, 'A plan needs at least two scenes to be reviewed.');
     const { system, hash, cards, prompt } = await loadSpecialistGuidance(kind);
     const { engine, model, effort } = engineFor(doc, run);
     const client = clientFor(engine, effort);
     const request = doc.brief
       ? { prompt: doc.brief.topic, minutes: doc.brief.minutes, brief: doc.brief, earlier: await earlierVideos(doc.brief.buildsOn) }
       : { prompt: doc.title, minutes: Math.max(1, Math.round(doc.duration / 60)) };
-    const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: specialistPrompt(kind, request, doc) }];
+    // The educator judges pacing against the voice as it is read: measured where the voice-over matches the words.
+    let voice: VoiceTiming | undefined;
+    if (kind === 'educator') {
+      const manifest = await readVoiceManifest(boardVoiceDir(board)).catch(() => null);
+      voice = { speed: doc.voice?.speed ?? 1, measured: manifest ? measuredVoice(doc, manifest.clips) : {} };
+    }
+    const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: specialistPrompt(kind, request, doc, voice) }];
     let cost = 0;
     try {
       for (let attempt = 0; ; attempt++) {
@@ -122,7 +130,7 @@ export function runSpecialist(board: string, kind: SpecialistKind, run: Speciali
   }).finally(() => mine.delete(kind));
 }
 
-/** Start specialists on a board without waiting for them: the one asked for, or both side by side. */
+/** Start specialists on a board without waiting for them: the one asked for, or all side by side. */
 export function startSpecialists(board: string, run: SpecialistRun = {}): SpecialistKind[] {
   const kinds = run.kind ? [run.kind] : SPECIALISTS;
   const busy = kinds.filter(k => running.get(board)?.has(k));
@@ -177,4 +185,66 @@ export function discardSpecialistProposal(board: string, reviewId: string, propo
     await waiting(board, reviewId, proposalId);
     await mark(board, reviewId, proposalId, { discarded: Date.now() });
   });
+}
+
+/** Find an educator note, in the review that wrote it. */
+async function noteOf(board: string, reviewId: string, noteId: string) {
+  const review = (await readSpecialistReviews(board)).find(r => r.id === reviewId), note = review?.notes?.find(n => n.id === noteId);
+  if (!review || !note) throw fail(404, 'That note is gone. Reload the page.');
+  return { review, note };
+}
+
+const setNote = (board: string, reviewId: string, noteId: string, change: (n: ReviewNote) => ReviewNote) =>
+  changeReviews(board, reviews => reviews.map(r => r.id !== reviewId ? r : { ...r, notes: r.notes?.map(n => n.id === noteId ? change(n) : n) }));
+
+/** A finding a note opened goes again when the note is no longer accepted, unless it was settled meanwhile. */
+async function dropFinding(board: string, finding?: string) {
+  const doc = await readStoryboard(board), f = finding && doc.review?.findings.find(x => x.id === finding);
+  if (f && !f.resolved) await changeFindings(board, { remove: f.id });
+}
+
+/**
+ * Accept an educator note to be applied when the plan is regenerated, reject it, or take either back. Accepting a
+ * factual note opens a factual finding, so the plan cannot be accepted until the regenerated plan resolves it.
+ * A note already applied stays as it is.
+ */
+export function decideNote(board: string, reviewId: string, noteId: string, decision: 'accept' | 'reject' | 'reopen') {
+  return (async () => {
+    const { note } = await noteOf(board, reviewId, noteId);
+    if (note.applied) throw fail(409, `This note was applied in revision ${note.applied.revision}.`);
+    if (decision === 'accept') {
+      if (note.accepted) return;
+      let finding: string | undefined;
+      if (note.kind === 'factual') {
+        const before = new Set((await readStoryboard(board)).review?.findings.map(f => f.id) ?? []);
+        const doc = await changeFindings(board, { add: { kind: 'factual', text: `Educator: ${note.problem} Fix: ${note.fix}`.slice(0, MAX_NOTE_CHARS), ...(note.scenes.length && { scenes: note.scenes }) } });
+        finding = doc.review?.findings.find(f => !before.has(f.id))?.id;
+      }
+      await setNote(board, reviewId, noteId, n => { const { rejected: _, ...rest } = n; return { ...rest, accepted: { at: Date.now(), ...(finding && { finding }) } }; });
+      return;
+    }
+    await dropFinding(board, note.accepted?.finding);
+    await setNote(board, reviewId, noteId, n => {
+      const { accepted: _, rejected: __, ...rest } = n;
+      return decision === 'reject' ? { ...rest, rejected: Date.now() } : rest;
+    });
+  })();
+}
+
+/**
+ * The educator's word on each of the brief's misconceptions, as review findings: one for each misconception that
+ * has none yet, addressed or not as the educator found it. Accepting the plan needs one per misconception.
+ */
+export async function recordMisconceptions(board: string, reviewId: string): Promise<StoryboardDoc> {
+  const review = (await readSpecialistReviews(board)).find(r => r.id === reviewId);
+  if (!review?.misconceptions?.length) throw fail(404, 'That review has no misconceptions to record. Reload the page.');
+  let doc = await readStoryboard(board);
+  for (const m of review.misconceptions) {
+    if (doc.review?.findings.some(f => f.kind === 'misconception' && f.misconception === m.misconception)) continue;
+    doc = await changeFindings(board, { add: {
+      kind: 'misconception', misconception: m.misconception, addressed: m.addressed,
+      text: `Educator: ${m.note || (m.addressed ? 'addressed' : 'not addressed')}`.slice(0, MAX_NOTE_CHARS), ...(m.scenes.length && { scenes: m.scenes }),
+    } });
+  }
+  return doc;
 }

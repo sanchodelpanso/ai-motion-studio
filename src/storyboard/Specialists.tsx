@@ -1,20 +1,31 @@
-// The specialists' reviews, in the Plan tab: the opening (how the video starts and hands over to its second scene)
-// and the connections (how the narration moves from each scene into the next). Both run on their own once a plan
-// is written, and either can be run again here, on Claude or Codex. Each proposal shows the words as the viewer
-// hears them now and as it would have them; keeping one is one revision of the plan, refused once a scene it edits
-// has changed since.
+// The specialists' reviews, in the Plan tab: the opening (how the video starts and hands over to its second scene),
+// the connections (how the narration moves from each scene into the next) and the educator (the whole plan, as an
+// educational creator checks it before production). None runs until the creator asks, here, on Claude or Codex.
+// The opening and connections propose edits, shown as the viewer hears the words now and as they would be; keeping
+// one is one revision of the plan, refused once a scene it edits has changed since. The educator writes notes: the
+// creator accepts or rejects each, then regenerates the plan from the accepted ones and keeps the result, or not,
+// once they have seen what it changes.
 import { useCallback, useEffect, useState } from 'react';
-import { planApi } from './api.ts';
+import { planApi, type ReviewStatus } from './api.ts';
+import { Change } from './ChangeView.tsx';
 import { sceneChanges } from './edit.ts';
-import { ENGINE_LABEL, EnginePicker, useEngine } from './engine.tsx';
+import { ENGINE_LABEL, EnginePicker, useEngine, type EngineChoice } from './engine.tsx';
+import type { Regeneration } from './regenerate.ts';
 import { usd } from './run-state.tsx';
-import { SPECIALISTS, SPECIALIST_LABEL, applyProposal, baseHolds, type JoinRating, type SpecialistKind, type SpecialistProposal, type SpecialistReview, type SpecialistStatus } from './specialists.ts';
+import { SPECIALISTS, SPECIALIST_LABEL, applyProposal, baseHolds, noteOpen, readyNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
 import { isPause, pad2, type NarrationItem, type StoryboardDoc, type StoryScene } from './types.ts';
 
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const said = (n: NarrationItem) => isPause(n) ? `[${n.pause}]` : n.say;
 const ENGINES = ['claude', 'codex'] as const;
 const RATING_BADGE: Record<string, string> = { strong: 'solid', adequate: '', weak: 'warn', smooth: '', broken: 'err' };
+const VERDICT_BADGE: Record<EducatorVerdict, string> = { ready: 'solid', revise: 'warn', rethink: 'err' };
+const SEVERITY_BADGE: Record<NoteSeverity, string> = { must: 'err', should: 'warn', consider: '' };
+const SEVERITY_ORDER: NoteSeverity[] = ['must', 'should', 'consider'];
+const NOTE_KIND_LABEL: Record<ReviewNoteKind, string> = {
+  factual: 'Factual', misconception: 'Misconception', objective: 'Objective', scope: 'Scope', audience: 'Audience',
+  structure: 'Structure', pacing: 'Pacing', continuity: 'Continuity', visual: 'Visual', voice: 'Voice',
+};
 
 interface Line { text: string; mark?: 'changed' | 'dropped' | 'context' }
 
@@ -101,6 +112,150 @@ function Proposal({ doc, review, p, name, onSeek, busy, onKeep, onDiscard }: {
   );
 }
 
+/** One educator note: what is wrong, the words that show it, the fix, and the creator's decision. */
+function Note({ n, name, onSeek, busy, onDecide }: {
+  n: ReviewNote; name(id: string): string; onSeek(id: string): void; busy: boolean; onDecide(decision: 'accept' | 'reject' | 'reopen'): void;
+}) {
+  const state = n.applied ? `applied in revision ${n.applied.revision}` : n.accepted ? `accepted${n.accepted.finding ? ' · opened a factual finding' : ''}` : n.rejected ? 'rejected' : '';
+  return (
+    <div className={`proposal${n.rejected || n.applied ? ' settled' : ''}`}>
+      <div className="field-label">
+        <span className="proposal-where">
+          <span className={`badge ${SEVERITY_BADGE[n.severity]}`}>{n.severity}</span> {NOTE_KIND_LABEL[n.kind]}
+          {n.scenes.length ? <> · {n.scenes.map((id, k) => <span key={id}>{k ? ', ' : ''}<button className="link" onClick={() => onSeek(id)}>{name(id)}</button></span>)}</> : ' · the whole plan'}
+        </span>
+        {state && <span>{state}</span>}
+      </div>
+      <p><b>{n.problem}</b></p>
+      {!!n.evidence.length && <p className="hint">{n.evidence.map(e => `“${e}”`).join(' · ')}</p>}
+      <p>Fix: {n.fix}</p>
+      {!n.applied && (
+        <div className="actions">
+          {noteOpen(n)
+            ? <>
+              <button className="go" disabled={busy} onClick={() => onDecide('accept')}>Accept</button>
+              <button className="quiet" disabled={busy} onClick={() => onDecide('reject')}>Reject</button>
+            </>
+            : <button className="quiet" disabled={busy} onClick={() => onDecide('reopen')}>Take back</button>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** The educator's review: verdict, the craft checked point by point, each misconception, and its notes. */
+function EducatorReview({ doc, review, name, onSeek, busy, onDecide, onRecord }: {
+  doc: StoryboardDoc; review: SpecialistReview; name(id: string): string; onSeek(id: string): void; busy: boolean;
+  onDecide(n: ReviewNote, decision: 'accept' | 'reject' | 'reopen'): void; onRecord(): void;
+}) {
+  const findings = doc.review?.findings ?? [], misconceptions = doc.brief?.misconceptions ?? [];
+  const unrecorded = (review.misconceptions ?? []).filter(m => !findings.some(f => f.kind === 'misconception' && f.misconception === m.misconception));
+  const notes = [...review.notes ?? []].sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity));
+  return <>
+    <p>{review.summary}</p>
+    {!!review.checks?.length && (
+      <ul className="checks">{review.checks.map(c => <li key={c.check} className={c.ok ? 'ok' : 'no'}>{c.ok ? '✓' : '✗'} {c.check}{c.note && <span className="hint"> · {c.note}</span>}</li>)}</ul>
+    )}
+    {!!review.misconceptions?.length && <>
+      <div className="field-label">Misconceptions<span>{review.misconceptions.filter(m => m.addressed).length} of {review.misconceptions.length} addressed</span></div>
+      <ul className="checks">{review.misconceptions.map(m => (
+        <li key={m.misconception} className={m.addressed ? 'ok' : 'no'}>
+          {m.addressed ? '✓' : '✗'} {misconceptions[m.misconception] ?? `Misconception ${m.misconception + 1}`}
+          {!!m.scenes.length && <> · {m.scenes.map((id, k) => <span key={id}>{k ? ', ' : ''}<button className="link" onClick={() => onSeek(id)}>{name(id)}</button></span>)}</>}
+          {m.note && <span className="hint"> · {m.note}</span>}
+        </li>
+      ))}</ul>
+      <div className="actions">
+        <button className="quiet" disabled={busy || !unrecorded.length} onClick={onRecord}>{unrecorded.length ? `Record ${unrecorded.length === review.misconceptions.length ? 'them' : `the ${unrecorded.length} without one`} as findings` : 'Recorded as findings'}</button>
+        <span className="hint">Accepting the plan needs a finding on each misconception.</span>
+      </div>
+    </>}
+    {notes.map(n => <Note key={n.id} n={n} name={name} onSeek={onSeek} busy={busy} onDecide={d => onDecide(n, d)} />)}
+    {!notes.length && <p className="hint">No notes: the educator would send it to production as it is.</p>}
+  </>;
+}
+
+/** A regenerated plan: what each note became, what changes, and keeping it or not. */
+function RegenerationView({ doc, r, busy, onKeep, onDiscard }: { doc: StoryboardDoc; r: Regeneration; busy: boolean; onKeep(): void; onDiscard(): void }) {
+  const revision = doc.review?.revision ?? 0, stale = !r.kept && !r.discarded && r.revision !== revision;
+  const label = (id: string) => {
+    if (id === '$board') return 'Plan';
+    const now = doc.scenes.findIndex(s => s.id === id), then = r.plan.scenes.findIndex(s => s.id === id);
+    return now >= 0 ? `SC ${pad2(now + 1)}` : then >= 0 ? `new SC ${pad2(then + 1)} “${id}”` : `“${id}”`;
+  };
+  const scenes = [...new Set(r.changes.filter(c => c.scene !== '$board').map(c => c.scene))];
+  const added = scenes.filter(id => !doc.scenes.some(s => s.id === id)), dropped = scenes.filter(id => !r.plan.scenes.some(s => s.id === id));
+  const changed = scenes.filter(id => !added.includes(id) && !dropped.includes(id));
+  const board = r.changes.filter(c => c.scene === '$board' && c.field !== 'timeline').map(c => c.field);
+  // Visuals and on-screen words repeat the beats and type cues; the timeline repeats the lengths.
+  const detail = r.changes.filter(c => !['visuals', 'onScreen', 'timeline'].includes(c.field));
+  const state = r.kept ? `kept as revision ${r.kept.revision}` : r.discarded ? 'discarded' : stale ? `made on revision ${r.revision}; the plan is at ${revision}` : '';
+  return (
+    <div className={`proposal${r.kept || r.discarded ? ' settled' : ''}`}>
+      <div className="field-label">
+        <span className="proposal-where">Regenerated from {r.notes.length} note{r.notes.length === 1 ? '' : 's'} · {when(r.at)} · {r.guidance.engine} {r.guidance.model}{r.cost ? ` · ≈ ${usd(r.cost)} at API prices` : ''}</span>
+        {state && <span>{state}</span>}
+      </div>
+      <ul className="checks">{r.notes.map((n, k) => (
+        <li key={`${n.review}/${n.note}`} className={r.applied[k]?.done ? 'ok' : 'no'}>{r.applied[k]?.done ? '✓' : '✗'} {n.problem}{r.applied[k]?.how && <span className="hint"> · {r.applied[k].how}</span>}</li>
+      ))}</ul>
+      {r.extra && <p className="hint">Your instructions: “{r.extra}”</p>}
+      <p>
+        {changed.length ? `Changes ${changed.map(label).join(', ')}` : 'Changes no scene'}
+        {added.length ? ` · adds ${added.map(label).join(', ')}` : ''}{dropped.length ? ` · drops ${dropped.map(label).join(', ')}` : ''}
+        {board.length ? ` · also ${board.join(', ')}` : ''}
+        {` · ${Math.floor(r.plan.duration / 60)}:${pad2(Math.round(r.plan.duration % 60))} long (now ${Math.floor(doc.duration / 60)}:${pad2(Math.round(doc.duration % 60))})`}
+      </p>
+      <details><summary className="hint">Every change, before and after ({detail.length})</summary>
+        <div className="proposal">{detail.map((c, k) => <Change key={k} c={c} scene={label(c.scene)} />)}</div>
+      </details>
+      {!r.kept && !r.discarded && (
+        <div className="actions">
+          <button className="go" disabled={busy || stale} onClick={onKeep}>Keep it as revision {revision + 1}</button>
+          <button className="quiet" disabled={busy} onClick={onDiscard}>Discard</button>
+          <span className="hint">{stale ? 'The plan changed since: regenerate it again.' : 'Keeping it replaces the plan; scenes it changes are sketched and drawn again; acceptance has to be given again.'}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Regenerating the plan from the accepted notes, and the plans regenerated so far. */
+function Regenerate({ doc, status, choice, busy, onRun, onKeep, onDiscard }: {
+  doc: StoryboardDoc; status: ReviewStatus; choice: EngineChoice; busy: boolean;
+  onRun(extra: string): void; onKeep(r: Regeneration): void; onDiscard(r: Regeneration): void;
+}) {
+  const [extra, setExtra] = useState('');
+  const ready = readyNotes(status.reviews), count = ready?.notes.length ?? 0;
+  const latest = status.regenerations[0], earlier = status.regenerations.slice(latest && !latest.kept && !latest.discarded ? 1 : 0);
+  const fail = status.regenerateFailed;
+  const usable = ENGINES.includes(choice.engine as typeof ENGINES[number]) && choice.ready;
+  return (
+    <div className="specialist">
+      <div className="specialist-head">
+        <b>Regenerate the plan</b>
+        <span className="hint">{count ? `${count} accepted note${count === 1 ? '' : 's'} to apply` : 'Describe a change below; no review required'}</span>
+      </div>
+      <p className="hint">Describe a change across the storyboard, such as replacing an example company. Your instructions and any accepted review notes are applied together; unrelated scenes stay the same. The regenerated plan waits here until you keep it.</p>
+      <textarea rows={2} value={extra} onChange={e => setExtra(e.target.value)} disabled={status.regenerating} aria-label="What to change across the storyboard" maxLength={2000}
+        placeholder="For example: Replace ACME with Apple (AAPL) throughout narration and visuals. Keep prices clearly labeled as illustrative." />
+      <div className="actions">
+        <button className="go" disabled={!usable || (!count && !extra.trim()) || status.regenerating || busy} onClick={() => onRun(extra)}>
+          {status.regenerating ? 'Regenerating…' : 'Preview storyboard changes'}
+        </button>
+        <span className="hint">{usable ? `${ENGINE_LABEL[choice.engine]} ${choice.model}; a few minutes.` : 'It runs on Claude or Codex.'}</span>
+      </div>
+      {fail && !status.regenerating && (!latest || fail.at > latest.at) && <p className="error">The last regeneration failed: {fail.error}</p>}
+      {latest && !latest.kept && !latest.discarded && <RegenerationView doc={doc} r={latest} busy={busy} onKeep={() => onKeep(latest)} onDiscard={() => onDiscard(latest)} />}
+      {!!earlier.length && (
+        <details><summary className="hint">Earlier regenerations ({earlier.length})</summary>
+          {earlier.map(r => <RegenerationView key={r.id} doc={doc} r={r} busy={busy} onKeep={() => onKeep(r)} onDiscard={() => onDiscard(r)} />)}
+        </details>
+      )}
+    </div>
+  );
+}
+
 interface Props {
   doc: StoryboardDoc;
   onRefresh(): void;
@@ -109,20 +264,20 @@ interface Props {
 
 export default function Specialists({ doc, onRefresh, onSeek }: Props) {
   const revision = doc.review?.revision ?? 0;
-  const [status, setStatus] = useState<SpecialistStatus | null>(null);
+  const [status, setStatus] = useState<ReviewStatus | null>(null);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const choice = useEngine({ tools: false });
 
   const load = useCallback(() => planApi.specialists(doc.id).then(setStatus).catch(e => setError((e as Error).message)), [doc.id]);
   useEffect(() => { load(); }, [load, revision]);
-  const running = status?.running ?? [];
-  // A review takes minutes and runs in the API process: look again until it is done.
+  const running = status?.running ?? [], regenerating = !!status?.regenerating;
+  // A review or a regeneration takes minutes and runs in the API process: look again until it is done.
   useEffect(() => {
-    if (!running.length) return;
+    if (!running.length && !regenerating) return;
     const t = setInterval(load, 4000);
     return () => clearInterval(t);
-  }, [running.length, load]);
+  }, [running.length, regenerating, load]);
 
   const name = (id: string) => { const i = doc.scenes.findIndex(s => s.id === id); return i < 0 ? id : `SC ${pad2(i + 1)}`; };
   const seek = (id: string) => { const i = doc.scenes.findIndex(s => s.id === id); if (i >= 0) onSeek(i); };
@@ -143,19 +298,26 @@ export default function Specialists({ doc, onRefresh, onSeek }: Props) {
     } catch (e) { setError((e as Error).message); await load(); } finally { setBusy(''); }
   };
 
+  const act = async (key: string, work: () => Promise<unknown>, refresh = false) => {
+    setBusy(key); setError('');
+    try { await work(); if (refresh) onRefresh(); } catch (e) { setError((e as Error).message); } finally { await load(); setBusy(''); }
+  };
+  const engine = () => ({ engine: choice.engine as typeof ENGINES[number], model: choice.model, ...(choice.effort && { effort: choice.effort }) });
+
   const latest = (kind: SpecialistKind) => status?.reviews.find(r => r.kind === kind);
-  const waiting = SPECIALISTS.flatMap(k => latest(k)?.proposals.filter(p => !p.kept && !p.discarded && baseHolds(doc, p)) ?? []).length;
+  const waiting = SPECIALISTS.flatMap(k => latest(k)?.proposals.filter(p => !p.kept && !p.discarded && baseHolds(doc, p)) ?? []).length
+    + (latest('educator')?.notes?.filter(noteOpen).length ?? 0);
 
   return (
     <div className="shot">
       <div className="shot-head">
         <h3>Specialist review</h3>
-        <span className="state">{running.length ? `${running.map(k => SPECIALIST_LABEL[k]).join(' and ')} reviewing…` : waiting ? `${waiting} proposal${waiting === 1 ? '' : 's'} waiting` : status?.reviews.length ? 'Nothing waiting' : 'Not reviewed yet'}</span>
+        <span className="state">{running.length ? `${running.map(k => SPECIALIST_LABEL[k]).join(' and ')} reviewing…` : waiting ? `${waiting} waiting for you` : status?.reviews.length ? 'Nothing waiting' : 'Not reviewed yet'}</span>
       </div>
-      <p className="hint">Two reviewers read the whole plan once it is written: one judges the opening, the other how the narration moves from each scene into the next, as the viewer hears it. Each proposes the smallest edit; nothing changes until you keep one, as one revision. Their craft is in library/learning/skills (opening-review, connection-review).</p>
+      <p className="hint">Three reviewers, each run only when you ask: the opening, the connections between scenes (both propose the smallest edit, kept only when you keep it, as one revision), and the educator, who checks the whole plan as an educational creator would before production and writes notes with a fix. Accept the notes you agree with, then regenerate the plan from them and keep the result once you have seen it. Their craft is in library/learning/skills (opening-review, connection-review, educator-review).</p>
       <EnginePicker choice={choice} engines={ENGINES} disabled={running.length === SPECIALISTS.length} />
       <div className="actions">
-        <button className="go" disabled={!usable || running.length === SPECIALISTS.length} onClick={() => run()}>{status?.reviews.length ? 'Review both again' : 'Review both'}</button>
+        <button className="go" disabled={!usable || running.length === SPECIALISTS.length} onClick={() => run()}>{status?.reviews.length ? 'Review with all three again' : 'Review with all three'}</button>
         <span className="hint">{usable ? `${ENGINE_LABEL[choice.engine]} ${choice.model}; each reads the whole plan, a few minutes.` : 'Specialists run on Claude or Codex.'}</span>
       </div>
 
@@ -168,14 +330,21 @@ export default function Specialists({ doc, onRefresh, onSeek }: Props) {
             <div className="specialist-head">
               <b>{SPECIALIST_LABEL[kind]}</b>
               {review?.rating && <span className={`badge ${RATING_BADGE[review.rating]}`}>{review.rating}</span>}
+              {review?.verdict && <span className={`badge ${VERDICT_BADGE[review.verdict]}`}>{review.verdict}</span>}
+              {review?.notes && <span className="hint">{review.notes.length} note{review.notes.length === 1 ? '' : 's'}{review.notes.some(n => n.severity === 'must') ? ` · ${review.notes.filter(n => n.severity === 'must').length} must` : ''}{review.notes.some(n => n.accepted) ? ` · ${review.notes.filter(n => n.accepted).length} accepted` : ''}</span>}
               {review?.joins && <span className="hint">{counts.smooth ?? 0} of {review.joins.length} joins smooth{counts.weak ? ` · ${counts.weak} weak` : ''}{counts.broken ? ` · ${counts.broken} broken` : ''}</span>}
               {review && <span className="hint">{when(review.at)} · {review.guidance.engine} {review.guidance.model}{review.cost ? ` · ≈ ${usd(review.cost)} at API prices` : ''}</span>}
-              <button className="quiet" disabled={!usable || running.includes(kind)} onClick={() => run(kind)}>{running.includes(kind) ? 'Reviewing…' : 'Review again'}</button>
+              <button className="quiet" disabled={!usable || running.includes(kind)} onClick={() => run(kind)}>{running.includes(kind) ? 'Reviewing…' : review ? 'Review again' : 'Review'}</button>
             </div>
             {running.includes(kind) && <p className="hint">Reading the whole plan{review ? '; the review below is the last one' : ''}.</p>}
             {fail && !running.includes(kind) && (!review || fail.at > review.at) && <p className="error">The last review failed: {fail.error}</p>}
             {!review && !running.includes(kind) && !fail && <p className="hint">Not reviewed yet.</p>}
-            {review && <>
+            {review && kind === 'educator' && <EducatorReview doc={doc} review={review} name={name} onSeek={seek} busy={!!busy}
+              onDecide={(n, decision) => act(`${review.id}/${n.id}`, () => planApi.decideNote(doc.id, review.id, n.id, decision), n.kind === 'factual')}
+              onRecord={() => act(review.id, () => planApi.recordMisconceptions(doc.id, review.id), true)} />}
+            {review && kind === 'educator' && review.revision !== revision && <p className="hint">It read revision {review.revision}; the plan is at {revision}. Review again to judge the plan as it is now.</p>}
+            {review && kind === 'educator' && !!earlier.length && <p className="hint">Earlier: {earlier.map(r => `${when(r.at)} (${r.verdict ?? '—'}, ${r.notes?.filter(n => n.applied).length ?? 0} of ${r.notes?.length ?? 0} applied)`).join(' · ')}</p>}
+            {review && kind !== 'educator' && <>
               <p>{review.summary}</p>
               {review.revision !== revision && <p className="hint">It read revision {review.revision}; the plan is at {revision}. A proposal whose scenes changed since cannot be kept.</p>}
               {!!review.checks?.length && (
@@ -196,10 +365,16 @@ export default function Specialists({ doc, onRefresh, onSeek }: Props) {
               {!review.proposals.length && <p className="hint">No changes proposed.</p>}
               {!!review.unusable?.length && <details><summary className="hint">{review.unusable.length} thing{review.unusable.length === 1 ? '' : 's'} it proposed could not be used</summary><ul className="hint">{review.unusable.map(u => <li key={u}>{u}</li>)}</ul></details>}
             </>}
-            {!!earlier.length && <p className="hint">Earlier: {earlier.map(r => `${when(r.at)} (${r.proposals.filter(p => p.kept).length} of ${r.proposals.length} kept)`).join(' · ')}</p>}
+            {kind !== 'educator' && !!earlier.length && <p className="hint">Earlier: {earlier.map(r => `${when(r.at)} (${r.proposals.filter(p => p.kept).length} of ${r.proposals.length} kept)`).join(' · ')}</p>}
           </div>
         );
       })}
+      {status && (
+        <Regenerate doc={doc} status={status} choice={choice} busy={!!busy}
+          onRun={extra => act('regenerate', () => planApi.regenerate(doc.id, { ...engine(), ...(extra.trim() && { extra }) }))}
+          onKeep={r => act(r.id, () => planApi.keepRegeneration(doc.id, r.id, revision), true)}
+          onDiscard={r => act(r.id, () => planApi.discardRegeneration(doc.id, r.id))} />
+      )}
       {error && <p className="error" role="alert">{error}</p>}
     </div>
   );

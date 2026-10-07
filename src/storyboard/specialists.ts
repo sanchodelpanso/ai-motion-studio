@@ -1,20 +1,66 @@
-// The specialists who review a plan once it is written, each for one thing a plan written scene by scene tends to
-// get wrong: the opening (a video that starts out of nowhere) and the connections (narration that turns to a new
-// direction without saying why). Each reads the brief and the whole plan with its own craft
-// (library/learning/skills/<opening|connection>-review/SKILL.md, read fresh by the job) and proposes scene edits
-// with the words it found wrong. A proposal remembers each scene it edits as it was: keeping it is refused once
-// one of them has changed, so a proposal never lands on a scene it was not written for.
+// The specialists who review a plan once it is written, each when the creator asks: the opening (a video that
+// starts out of nowhere), the connections (narration that turns to a new direction without saying why) and the
+// educator (the whole plan as an educational creator checks it before production: facts, misconceptions,
+// objectives, scope, pitch, pacing against the voice, continuity of examples, what can be shown, spoken words).
+// Each reads the brief and the whole plan with its own craft (library/learning/skills/<opening|connection|
+// educator>-review/SKILL.md, read fresh by the job). The opening and connections propose scene edits with the words
+// they found wrong; a proposal remembers each scene it edits as it was, and keeping it is refused once one of them
+// has changed. The educator writes notes with a fix instead: the creator accepts or rejects each, and the accepted
+// ones are applied together by regenerating the plan (regenerate.ts), kept only once the creator has seen it.
 import { applySceneEdit, sceneChanges, spokenSeconds, type EditResult, type SceneEdit } from './edit.ts';
 import { boardPrompt, normalizeScene, sceneForPrompt, type BoardRequest, type PlanningGuidance } from './generate.ts';
 import { beatsOf, durationOf, isPause, pad2, pauseSeconds, type Cue, type GuidanceStamp, type StoryboardDoc, type StoryScene } from './types.ts';
 
-export type SpecialistKind = 'opening' | 'connections';
-export const SPECIALISTS: SpecialistKind[] = ['opening', 'connections'];
-export const SPECIALIST_LABEL: Record<SpecialistKind, string> = { opening: 'Opening', connections: 'Connections' };
+export type SpecialistKind = 'opening' | 'connections' | 'educator';
+export const SPECIALISTS: SpecialistKind[] = ['opening', 'connections', 'educator'];
+export const SPECIALIST_LABEL: Record<SpecialistKind, string> = { opening: 'Opening', connections: 'Connections', educator: 'Educator' };
 /** Each specialist's craft: library/learning/skills/<this>/SKILL.md. */
-export const SPECIALIST_SKILL: Record<SpecialistKind, string> = { opening: 'opening-review', connections: 'connection-review' };
+export const SPECIALIST_SKILL: Record<SpecialistKind, string> = { opening: 'opening-review', connections: 'connection-review', educator: 'educator-review' };
 /** Raised whenever the specialists' instructions change, so a review says which ones wrote it. */
-export const SPECIALIST_VERSION = 1;
+export const SPECIALIST_VERSION = 2;
+
+/** Whether the educator would send the plan to production: as it is, after fixes, or after rethinking its structure. */
+export type EducatorVerdict = 'ready' | 'revise' | 'rethink';
+export const NOTE_KINDS = ['factual', 'misconception', 'objective', 'scope', 'audience', 'structure', 'pacing', 'continuity', 'visual', 'voice'] as const;
+export type ReviewNoteKind = typeof NOTE_KINDS[number];
+export const NOTE_SEVERITIES = ['must', 'should', 'consider'] as const;
+export type NoteSeverity = typeof NOTE_SEVERITIES[number];
+
+/** One thing the educator would change, and how; the creator accepts or rejects it. */
+export interface ReviewNote {
+  /** Unique within its review. */
+  id: string;
+  kind: ReviewNoteKind;
+  severity: NoteSeverity;
+  /** The scenes it is about; none for the plan as a whole. */
+  scenes: string[];
+  problem: string;
+  /** The plan's words that show it, quoted. */
+  evidence: string[];
+  fix: string;
+  /** Accepted to be applied; a factual note opens a finding (its id) that the regenerated plan resolves. */
+  accepted?: { at: number; finding?: string };
+  rejected?: number;
+  /** Applied by a regenerated plan kept as this revision. */
+  applied?: { at: number; revision: number };
+}
+
+/** How one of the brief's misconceptions fares in the plan, by its index in the brief. */
+export interface MisconceptionCheck { misconception: number; addressed: boolean; scenes: string[]; note: string }
+
+/** A note still waiting for the creator, or accepted and not applied yet. */
+export const noteOpen = (n: ReviewNote) => !n.accepted && !n.rejected && !n.applied;
+export const noteReady = (n: ReviewNote) => !!n.accepted && !n.applied;
+
+/** The notes a regeneration applies: the accepted ones not applied yet, from the newest educator review with any. */
+export function readyNotes(reviews: SpecialistReview[]): { review: SpecialistReview; notes: ReviewNote[] } | null {
+  for (const review of reviews) {
+    if (review.kind !== 'educator') continue;
+    const notes = (review.notes ?? []).filter(noteReady);
+    if (notes.length) return { review, notes };
+  }
+  return null;
+}
 
 export type OpeningRating = 'strong' | 'adequate' | 'weak';
 export type JoinRating = 'smooth' | 'weak' | 'broken';
@@ -54,6 +100,11 @@ export interface SpecialistReview {
   checks?: { check: string; ok: boolean; note: string }[];
   /** Connections: every join, in order. */
   joins?: Join[];
+  /** Educator: its verdict, how each misconception of the brief fares, and its notes. */
+  verdict?: EducatorVerdict;
+  misconceptions?: MisconceptionCheck[];
+  notes?: ReviewNote[];
+  /** Opening and connections: scene edits to keep or discard. The educator proposes none. */
   proposals: SpecialistProposal[];
   /** What it proposed that could not be used, even after it was sent back once. */
   unusable?: string[];
@@ -68,7 +119,7 @@ export interface SpecialistStatus {
   failed: Partial<Record<SpecialistKind, { at: number; error: string }>>;
 }
 
-/** Run one specialist, or both. Left out, the engine is the one that planned the board (Claude when it was Ollama). */
+/** Run one specialist, or all. Left out, the engine is the one that planned the board (Claude when it was Ollama). */
 export interface SpecialistRun { kind?: SpecialistKind; engine?: 'claude' | 'codex'; model?: string; effort?: string }
 
 const ROLE: Record<SpecialistKind, string> = {
@@ -78,6 +129,9 @@ You read the brief (who the viewer is, what they know, what the video must make 
   connections: `You are the connections specialist on a team that plans short explainer videos. A planner has written the whole plan scene by scene; you review only how the narration moves from each scene into the next, as the viewer hears it, and write the smallest spoken bridge where it does not carry the viewer across.
 
 Rate every join between neighbouring scenes, then propose a fix for each weak or broken join from the second scene on. The first scene and how it leads into the second belong to the opening specialist: rate that join, but never edit the first scene. You change only the words around a join; what the scenes explain, their order and their facts stay as they are.`,
+  educator: `You are the educator on a team that plans short explainer videos: an educational video creator who has shipped many explainers for audiences like this one. A planner has written the whole plan; before it goes to production you review all of it as the creator would at their desk, with the brief beside it, a calculator to hand and the voice-over in mind.
+
+You do not edit the plan. You write notes: what is wrong or weak, where, the words that show it, and the fix you would make, concretely enough to apply without asking. The creator accepts or rejects each note, and the accepted ones are later applied together in one revision. Leave the wording of single joins between scenes to the connections specialist and the first scene's hook to the opening specialist, unless the problem is factual or about the order of the whole video.`,
 };
 
 const WRITING_RULES = `WRITING RULES (the planner's; your words keep to them)
@@ -128,9 +182,76 @@ const EDITS_FORM = `EDITS
 - Beats you do not give stay with the parts they land with. If you drop a part a beat or on-screen words land with, give "beats" (or "type") too.
 - "evidence" quotes the narration as it is now, word for word.`;
 
+/** What a TTS voice at speed 1 says in a second (Kokoro af_heart, measured on real boards); the planner times at 2.4. */
+export const VOICE_WORDS_PER_SECOND = 3;
+
+/** How the voice-over fares in each scene: measured from its clips where they match the scene's words, else estimated. */
+export interface VoiceTiming {
+  speed: number;
+  /** Per scene id: seconds from the scene's start to where the voice stops, for scenes whose clips are current. */
+  measured: Record<string, number>;
+}
+
+const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
+const plain = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+/**
+ * Where the voice stops in each scene, from a voice-over's clips (ids "01", "04a"…, one or more per scene in
+ * order): only for a scene whose clips say exactly its sentences, so a voice-over made for older words is not
+ * taken for this plan's.
+ */
+export function measuredVoice(doc: StoryboardDoc, clips: { id: string; start: number; seconds: number; text: string }[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  doc.scenes.forEach((s, i) => {
+    const mine = clips.filter(c => c.id.startsWith(pad2(i + 1)) && /^\d{2}[a-z]?$/.test(c.id));
+    const said = s.narration.flatMap(n => isPause(n) ? [] : [n.say]).join(' ');
+    if (!mine.length || plain(mine.map(c => c.text).join(' ')) !== plain(said)) return;
+    out[s.id] = round(Math.max(...mine.map(c => c.start + c.seconds)) - s.start);
+  });
+  return out;
+}
+
+/** The educator's timing lines: each scene's length, its words and where the voice stops in it. */
+function timingBlock(doc: StoryboardDoc, voice?: VoiceTiming): string {
+  const speed = voice?.speed ?? 1, rate = VOICE_WORDS_PER_SECOND * speed, measured = voice?.measured ?? {};
+  const lines = doc.scenes.map((s, i) => {
+    const said = s.narration.flatMap(n => isPause(n) ? [] : [n.say]).join(' '), n = words(said);
+    const pauses = s.narration.reduce((t, x) => t + (isPause(x) ? pauseSeconds(x) : 0), 0), d = durationOf(s);
+    const ends = measured[s.id] ?? n / rate + pauses, how = measured[s.id] !== undefined ? 'measured' : 'estimated';
+    return `- ${pad2(i + 1)} "${s.id}": scene ${round(d)} s · ${n} words${pauses ? ` · pauses ${round(pauses)} s` : ''} · voice stops at ${round(ends)} s (${how}) · ${round(d - ends)} s after it`;
+  });
+  return `TIMING (the voice-over is read by a text-to-speech voice at speed ${speed}, about ${round(rate)} words a second; the plan was timed at 2.4. "After it" is the time left in the scene once the voice stops, planned pauses included in the voice)\n${lines.join('\n')}`;
+}
+
 /** The request: the brief as the planner read it, the entities, every scene, and what this specialist replies. */
-export function specialistPrompt(kind: SpecialistKind, request: BoardRequest, doc: StoryboardDoc): string {
-  const first = doc.scenes[0], second = doc.scenes[1];
+export function specialistPrompt(kind: SpecialistKind, request: BoardRequest, doc: StoryboardDoc, voice?: VoiceTiming): string {
+  const first = doc.scenes[0], second = doc.scenes[1], brief = doc.brief;
+  if (kind === 'educator') {
+    return [
+      boardPrompt(request),
+      brief?.misconceptions?.length ? `THE MISCONCEPTIONS BY INDEX (report each one under this index)\n${brief.misconceptions.map((m, k) => `${k}. ${m}`).join('\n')}` : '',
+      brief?.check ? `CHECK QUESTION (never shown to the planner; a viewer of this plan should be able to answer it)\n${brief.check.question}${brief.check.reasoning ? `\nThe reasoning expected: ${brief.check.reasoning}` : ''}` : '',
+      doc.entities?.length ? `THE ENTITIES\n${doc.entities.map(e => `- "${e.id}" ${e.name}: ${e.means}${e.states?.length ? ` (states: ${e.states.join(', ')})` : ''}`).join('\n')}` : '',
+      doc.legend.length ? `THE COLOUR LEGEND\n${doc.legend.map(l => `- ${l.label}`).join('\n')}` : '',
+      doc.production?.continuity?.length ? `CONTINUITY THE PLAN PROMISES\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
+      `THE PLAN: ${doc.title} (${clock(doc.duration)}, ${doc.scenes.length} scenes)${doc.lede ? `\n${doc.lede}` : ''}`,
+      ...doc.scenes.map((s, i) => sceneBlock(doc, s, i)),
+      timingBlock(doc, voice),
+      `REVIEW THE WHOLE PLAN AS ITS EDUCATOR
+Work out every number in the plan yourself before you judge it. Then reply with one JSON object, nothing else:
+{
+  "verdict": "ready" | "revise" | "rethink",
+  "summary": "three or four sentences: what a viewer of this audience would take away, what works, and what most needs fixing",
+  "checks": [{"check": "Facts and numbers", "ok": true, "note": "what you verified, e.g. 1000 + 3 × 4 = 1012 ✓"}, … one per area of the craft, in its order],
+  "misconceptions": [{"misconception": 0, "addressed": true, "scenes": ["<scene id>"], "note": "where it is raised as the viewer's expectation and how it is corrected"}, … one per misconception of the brief, by index],
+  "notes": [{"kind": "${NOTE_KINDS.join('" | "')}", "severity": "must" | "should" | "consider", "scenes": ["<scene id>"], "problem": "one sentence, from the viewer's side", "evidence": ["the plan's words, quoted exactly"], "fix": "what to change, concretely"}]
+}
+- Notes only: you edit nothing. Each note has one fix; split unrelated fixes. No note that only praises or repeats another.
+- The creator reads every note: refer to a sentence by quoting its words, never by its part id ("m3", "p0f2ml4"), and to a scene by its title or id.
+- "scenes" are ids from the plan; leave the list empty only for a note about the whole plan.
+- A fix that adds, drops, splits or moves a scene says so, and what the new scene teaches.`,
+    ].filter(Boolean).join('\n\n');
+  }
   const task = kind === 'opening'
     ? `REVIEW THE OPENING
 The first scene is "${first.id}" (about ${Math.round(durationOf(first))} s of a ${clock(doc.duration)} video)${second ? `; it hands over to "${second.id}"` : ''}. Judge it against each point of the craft as a viewer of this audience meets it, then reply with one JSON object, nothing else:
@@ -219,7 +340,41 @@ export const baseHolds = (doc: StoryboardDoc, p: Pick<SpecialistProposal, 'befor
 /** Whether a proposal can still be kept: not settled, and its scenes as they were. */
 export const proposalOpen = (doc: StoryboardDoc, p: SpecialistProposal) => !p.kept && !p.discarded && baseHolds(doc, p);
 
-type ReviewContent = Pick<SpecialistReview, 'summary' | 'rating' | 'checks' | 'joins' | 'proposals'>;
+type ReviewContent = Pick<SpecialistReview, 'summary' | 'rating' | 'checks' | 'joins' | 'verdict' | 'misconceptions' | 'notes' | 'proposals'>;
+
+/** The educator's reply as a review: its verdict, checks, misconceptions and notes, and what is wrong with it. */
+function readEducatorReply(r: Record<string, unknown>, doc: StoryboardDoc): { review: ReviewContent; errors: string[] } {
+  const errors: string[] = [], known = new Set(doc.scenes.map(s => s.id)), count = doc.brief?.misconceptions?.length ?? 0;
+  const review: ReviewContent = { summary: text(r.summary), proposals: [] };
+  if (!review.summary) errors.push('"summary" is missing.');
+  const verdict = (['ready', 'revise', 'rethink'] as const).find(x => x === r.verdict);
+  if (verdict) review.verdict = verdict; else errors.push('"verdict" is ready, revise or rethink.');
+  review.checks = (Array.isArray(r.checks) ? r.checks as Record<string, unknown>[] : [])
+    .map(c => ({ check: text(c?.check), ok: c?.ok === true, note: text(c?.note) })).filter(c => c.check);
+  if (!review.checks.length) errors.push('"checks" judges each area of the craft: {check, ok, note}.');
+  const seen = new Set<number>();
+  review.misconceptions = (Array.isArray(r.misconceptions) ? r.misconceptions as Record<string, unknown>[] : []).flatMap(m => {
+    const k = Number(m?.misconception);
+    if (!Number.isInteger(k) || k < 0 || k >= count || seen.has(k)) return [];
+    seen.add(k);
+    return [{ misconception: k, addressed: m?.addressed === true, scenes: lines(m?.scenes).filter(id => known.has(id)), note: text(m?.note) }];
+  }).sort((a, b) => a.misconception - b.misconception);
+  if (seen.size < count) errors.push(`"misconceptions" reports each of the brief's ${count} misconceptions by its index (0 to ${count - 1}).`);
+  review.notes = [];
+  (Array.isArray(r.notes) ? r.notes as Record<string, unknown>[] : []).forEach((n, k) => {
+    const where = `Note ${k + 1}`, kind = NOTE_KINDS.find(x => x === n?.kind), problem = text(n?.problem), fix = text(n?.fix);
+    const scenes = lines(n?.scenes), unknown = scenes.filter(id => !known.has(id));
+    if (!kind) { errors.push(`${where}: "kind" is one of ${NOTE_KINDS.join(', ')}.`); return; }
+    if (!problem || !fix) { errors.push(`${where} needs its "problem" and its "fix".`); return; }
+    if (unknown.length) { errors.push(`${where} is about ${unknown.map(id => `"${id}"`).join(', ')}, which ${unknown.length === 1 ? 'is not a scene' : 'are not scenes'} of the plan.`); return; }
+    const order = new Map(doc.scenes.map((s, i) => [s.id, i]));
+    review.notes!.push({
+      id: `n${k + 1}`, kind, severity: NOTE_SEVERITIES.find(x => x === n?.severity) ?? 'should',
+      scenes: [...new Set(scenes)].sort((a, b) => order.get(a)! - order.get(b)!), problem, evidence: lines(n?.evidence), fix,
+    });
+  });
+  return { review, errors };
+}
 
 /**
  * A specialist's reply as a review of `doc`: the proposals that can be used, and what is wrong with the rest, for
@@ -227,6 +382,7 @@ type ReviewContent = Pick<SpecialistReview, 'summary' | 'rating' | 'checks' | 'j
  */
 export function readSpecialistReply(kind: SpecialistKind, raw: unknown, doc: StoryboardDoc): { review: ReviewContent; errors: string[] } {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>, errors: string[] = [];
+  if (kind === 'educator') return readEducatorReply(r, doc);
   const order = new Map(doc.scenes.map((s, i) => [s.id, i]));
   const first = doc.scenes[0].id;
   const review: ReviewContent = { summary: text(r.summary), proposals: [] };

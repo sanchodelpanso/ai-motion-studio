@@ -11,7 +11,7 @@ import { boardApi, newBoardApi, type BoardDone, type BoardJob, type BriefPoints,
 import { ENGINE_LABEL, EnginePicker, store, useEngine } from './engine.tsx';
 import { BOARD_MINUTES } from './generate.ts';
 import { took, usd } from './run-state.tsx';
-import { MAX_LOOK_PICKS, pad2, pointsOf, type AudienceProfile, type ExplanationBrief, type HookMode, type ProductionTarget } from './types.ts';
+import { MAX_LOOK_PICKS, MAX_TOPIC_CHARS, pad2, pointsOf, type AudienceProfile, type ExplanationBrief, type HookMode, type ProductionTarget } from './types.ts';
 
 const DRAFT = 'cs-motion.storyboard.new-brief';
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -466,8 +466,8 @@ export default function NewStoryboardPage() {
               </div>
               <label className="vfield">
                 <span className="field-label">What does the video explain?</span>
-                <textarea rows={4} value={draft.topic} disabled={busy} onChange={e => set({ topic: e.target.value })} autoFocus
-                  placeholder="e.g. How a hash table finds a value in one step, and what a collision costs." />
+                <textarea rows={4} maxLength={MAX_TOPIC_CHARS} value={draft.topic} disabled={busy} onChange={e => set({ topic: e.target.value })} autoFocus
+                  placeholder="e.g. How a hash table finds a value in one step, and what a collision costs. A whole plan or script can be pasted in too." />
               </label>
               <div className="new-row">
                 <div className="vfield">

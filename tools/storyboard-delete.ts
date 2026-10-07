@@ -22,7 +22,7 @@ export async function removeStoryboard(name: string): Promise<string[]> {
   // Only shots named after this storyboard: a shot pointed at another scene file leaves that file alone.
   const shots = doc ? doc.scenes.map((_, i) => shotName(doc, i)).filter(n => n.startsWith(`${name}-`)) : [];
   const targets = [
-    sequenceDir(name), path.join(LOOKS_DIR, name), path.join(LOOK_RENDERS_DIR, name), boardVoiceDir(name), revisionsPath(name), boardWebglDir(name),
+    path.join(RENDERS_DIR, 'review', name), sequenceDir(name), path.join(LOOKS_DIR, name), path.join(LOOK_RENDERS_DIR, name), boardVoiceDir(name), revisionsPath(name), boardWebglDir(name),
     ...shots.flatMap(shot => {
       try { return [scenePath(shot), shotDir(shot), path.join(TAKES_DIR, shot), path.join(RENDERS_DIR, shot)]; } catch { return []; }
     }),

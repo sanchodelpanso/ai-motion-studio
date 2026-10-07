@@ -987,8 +987,10 @@ const isAnimatic = (a: Partial<Animatic>) => !!a && typeof a === 'object' && typ
 /** A brief field kept as text with one point to a line (an objective, notes about the audience), as its points. */
 export const pointsOf = (text = '') => text.split('\n').map(l => l.trim()).filter(Boolean);
 
-/** How long a brief's fields may be: generous for a form, small enough for a prompt. */
+/** How long a brief's short fields may be: generous for a form, small enough for a prompt. */
 export const MAX_BRIEF_CHARS = 4000;
+/** What the video explains can be a whole plan or script pasted in, not just a sentence. */
+export const MAX_TOPIC_CHARS = 20_000;
 const MAX_BRIEF_ITEMS = 20;
 const items = (v: unknown, max = MAX_BRIEF_ITEMS) => v === undefined || (strings(v) && (v as string[]).length <= max && (v as string[]).every(x => x.length <= MAX_BRIEF_CHARS));
 const short = (v: unknown) => v === undefined || (typeof v === 'string' && v.length <= MAX_BRIEF_CHARS);
@@ -998,7 +1000,7 @@ export function briefErrors(raw: unknown): string[] {
   const b = raw as Partial<ExplanationBrief>, a = b?.audience;
   if (!b || typeof b !== 'object' || Array.isArray(b)) return ['A brief is an object.'];
   const errors: string[] = [];
-  if (!text(b.topic) || b.topic!.length > MAX_BRIEF_CHARS) errors.push('Say what the video explains.');
+  if (!text(b.topic) || b.topic!.length > MAX_TOPIC_CHARS) errors.push('Say what the video explains.');
   if (!a || !text(a.name) || !items(a.knows) || !items(a.newTo) || !short(a.notes) || !short(a.profile)) errors.push('Say who the video is for: a name, what they know and what is new to them.');
   if (!(typeof b.minutes === 'number' && b.minutes > 0 && b.minutes <= 20)) errors.push('The length is a number of minutes.');
   if (!short(b.objective) || !short(b.language)) errors.push('The objective and the language are short text.');

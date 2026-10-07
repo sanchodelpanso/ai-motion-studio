@@ -1,3 +1,4 @@
+import { startVisualReview, visualReviewStatus, cancelVisualReview } from './animatic-review.ts';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import type { ServerResponse } from 'node:http';
@@ -18,7 +19,8 @@ import { listLibraryLooks } from './look-library-store.ts';
 import { cancelMockJob, mockJobStatus, saveMockScene, startMockJob } from './mock-job.ts';
 import { activityOf, during } from './activity.ts';
 import { cancelLook2DJob, deleteLook2D, look2DJobStatus, restoreLook2DScene, startLook2DJob, useLook2D } from './look2d-job.ts';
-import { discardSpecialistProposal, keepSpecialistProposal, specialistStatus, startSpecialists } from './specialist-review.ts';
+import { decideNote, discardSpecialistProposal, keepSpecialistProposal, recordMisconceptions, specialistStatus, startSpecialists } from './specialist-review.ts';
+import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, startRegeneration } from './plan-regenerate.ts';
 import { SPECIALISTS } from '../src/storyboard/specialists.ts';
 import { acceptPlan, acceptPreparation, changeFindings, discardPreparation, editPlan, importCut, prepareForReview, readPreparationProposal, readRevisions, rewriteScene, type FindingChange } from './plan-review.ts';
 import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
@@ -97,9 +99,15 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   GET   /api/storyboards/<name>/prepare    the preparation proposed and not kept yet ({proposal: … | null})
  *   POST  /api/storyboards/<name>/prepare    a plan from before planning v5 prepared for review: entities, links, anchors
  *   POST  /api/storyboards/<name>/prepare/accept   {revision}: keep it as one revision · /prepare/discard: drop it
- *   GET   /api/storyboards/<name>/specialists       the opening and connections reviews, newest first, and which are running
- *   POST  /api/storyboards/<name>/specialists/run   SpecialistRun: start one specialist or both (202; the page polls)
+ *   GET   /api/storyboards/<name>/specialists       the specialists' reviews, newest first, which are running, and the plans
+ *                                                   regenerated from review notes, newest first
+ *   POST  /api/storyboards/<name>/specialists/run   SpecialistRun: start one specialist or all (202; the page polls)
  *   POST  /api/storyboards/<name>/specialists/keep  {review, proposal}: keep a proposal as one revision · …/discard: drop it
+ *   POST  /api/storyboards/<name>/specialists/note  {review, note, decision: accept|reject|reopen}: an educator note
+ *   POST  /api/storyboards/<name>/specialists/misconceptions  {review}: the educator's word on each misconception, as findings
+ *   POST  /api/storyboards/<name>/regenerate        {engine?, model?, effort?, extra?}: regenerate the plan from the
+ *                                                   accepted notes (202; saved as a proposal) · …/regenerate/keep
+ *                                                   {proposal, revision}: keep it as one revision · …/regenerate/discard {proposal}
  *   POST  /api/storyboards/<name>/sketch     MockRequest: sketch the mock (all, some or the stale scenes)
  *   GET   /api/storyboards/<name>/sketch/status, POST …/sketch/cancel
  *   POST  /api/storyboards/<name>/sketch/plan  {scene, plan}: a scene's mock plan fixed by hand
@@ -220,17 +228,20 @@ export function storyboardApi(): Plugin {
           }
 
           // Reviewing a planned storyboard, and its sketch mock.
-          const sub = /^\/api\/storyboards\/([^/]+)\/(edit|rewrite|revisions|activity|findings|accept|prepare|prepare\/accept|prepare\/discard|specialists|specialists\/run|specialists\/keep|specialists\/discard|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
+          const sub = /^\/api\/storyboards\/([^/]+)\/(visual-review|visual-review\/cancel|edit|rewrite|revisions|activity|findings|accept|prepare|prepare\/accept|prepare\/discard|specialists|specialists\/run|specialists\/keep|specialists\/discard|specialists\/note|specialists\/misconceptions|regenerate|regenerate\/keep|regenerate\/discard|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
           if (sub) {
             const name = decodeURIComponent(sub[1]), what = sub[2];
+            if (what === 'visual-review' && req.method === 'GET') return reply(res, 200, await visualReviewStatus(name));
             if (what === 'revisions' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, await readRevisions(name)); }
             if (what === 'sketch/status' && req.method === 'GET') return reply(res, 200, mockJobStatus(name));
             if (what === 'activity' && req.method === 'GET') return reply(res, 200, activityOf(name));
             if (what === 'prepare' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, { proposal: await readPreparationProposal(name) }); }
-            if (what === 'specialists' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, await specialistStatus(name)); }
+            if (what === 'specialists' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, { ...await specialistStatus(name), ...await regenerationStatus(name) }); }
             if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+            if (what === 'visual-review/cancel') return reply(res, 200, cancelVisualReview(name));
             if (what === 'sketch/cancel') return reply(res, 200, { ok: cancelMockJob(name) });
             const body = JSON.parse(await readBody(req)) as Record<string, unknown>;
+            if (what === 'visual-review') return reply(res, 202, await startVisualReview(name, body));
             if (what === 'sketch') {
               const doc = await readStoryboard(name), scenes = body.scenes ?? [];
               if (!Array.isArray(scenes) || !scenes.every(id => typeof id === 'string' && doc.scenes.some(s => s.id === id))) return reply(res, 400, { error: 'scenes must be scene ids of this storyboard.' });
@@ -264,6 +275,32 @@ export function storyboardApi(): Plugin {
               if ([body.model, body.effort].some(v => v !== undefined && typeof v !== 'string')) return reply(res, 400, { error: 'model and effort are strings.' });
               storyboardPath(name);
               return reply(res, 202, { started: startSpecialists(name, { ...(kind && { kind }), ...(engine && { engine }), ...(typeof body.model === 'string' && { model: body.model }), ...(typeof body.effort === 'string' && { effort: body.effort }) }) });
+            }
+            if (what === 'specialists/note') {
+              const decision = (['accept', 'reject', 'reopen'] as const).find(d => d === body.decision);
+              if (typeof body.review !== 'string' || typeof body.note !== 'string' || !decision) return reply(res, 400, { error: 'Say which review and note, and accept, reject or reopen.' });
+              await decideNote(name, body.review, body.note, decision); return reply(res, 200, { ok: true });
+            }
+            if (what === 'specialists/misconceptions') {
+              if (typeof body.review !== 'string') return reply(res, 400, { error: 'Say which review.' });
+              return reply(res, 200, await recordMisconceptions(name, body.review));
+            }
+            if (what === 'regenerate') {
+              const engine = body.engine === undefined ? undefined : (['claude', 'codex'] as const).find(e => e === body.engine);
+              if (body.engine !== undefined && !engine) return reply(res, 400, { error: 'Regenerate on claude or codex.' });
+              if ([body.model, body.effort, body.extra].some(v => v !== undefined && typeof v !== 'string')) return reply(res, 400, { error: 'model, effort and extra are strings.' });
+              if (typeof body.extra === 'string' && body.extra.length > MAX_EXTRA_CHARS) return reply(res, 400, { error: `Say what else to change in at most ${MAX_EXTRA_CHARS} characters.` });
+              storyboardPath(name);
+              await startRegeneration(name, { ...(engine && { engine }), ...(typeof body.model === 'string' && { model: body.model }), ...(typeof body.effort === 'string' && { effort: body.effort }), ...(typeof body.extra === 'string' && { extra: body.extra }) });
+              return reply(res, 202, { started: true });
+            }
+            if (what === 'regenerate/keep') {
+              if (typeof body.proposal !== 'string' || !Number.isInteger(body.revision)) return reply(res, 400, { error: 'Say which regenerated plan, and the revision you reviewed it at.' });
+              return reply(res, 200, await keepRegeneration(name, body.proposal, body.revision as number));
+            }
+            if (what === 'regenerate/discard') {
+              if (typeof body.proposal !== 'string') return reply(res, 400, { error: 'Say which regenerated plan.' });
+              await discardRegeneration(name, body.proposal); return reply(res, 200, { ok: true });
             }
             if (what === 'specialists/keep' || what === 'specialists/discard') {
               if (typeof body.review !== 'string' || typeof body.proposal !== 'string') return reply(res, 400, { error: 'Say which review and proposal.' });
@@ -332,6 +369,7 @@ export function storyboardApi(): Plugin {
                 animaticJobStatus(name).job && 'Its 2D animatic is being drawn',
                 mockJobStatus(name).job && 'Its sketch is being drawn',
                 look2DJobStatus(name).job && 'It is being drawn in a look',
+                (await visualReviewStatus(name)).job && 'Its 2D animatics are being reviewed',
                 webglBusyUnder({ board: name }) && 'It is being rerendered with WebGL',
               ].find(Boolean);
               if (busy) return reply(res, 409, { error: `${busy}. Stop that first, then delete it.` });
