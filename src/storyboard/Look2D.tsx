@@ -395,8 +395,6 @@ interface ProductionProps {
   index: number;
   run: Look2DRun;
   onRefresh(): void;
-  /** Select a scene, staying in this workspace. */
-  onSeek(index: number): void;
   /** Play the selected scene in the player, in the look. */
   onWatch(): void;
   /** Open the Look & style tab, where looks are tried and chosen. */
@@ -422,8 +420,24 @@ function WebglTest({ doc, look, shown, scene, busy, scope }: { scope: 'sequence'
   );
 }
 
+/** Each scene in the 2D look the video is produced in: drawing, failed, changed since drawn, ready or still its mock. */
+export function lookSceneStatuses(doc: StoryboardDoc, run: Pick<Look2DRun, 'job'>) {
+  const look = doc.looks2d?.find(l => l.id === doc.look2d);
+  if (!look) return undefined;
+  const job = run.job?.look === look.id ? run.job : null;
+  const failed = new Map((job ? job.failed : look.failed ?? []).map(f => [f.scene, f.error]));
+  return doc.scenes.map(s => {
+    const drawn = look.scenes[s.id], stale = !!drawn && drawn.hash !== contentHash(s);
+    const state = job?.drawing.includes(s.id) ? 'drawing' : failed.has(s.id) ? 'failed' : stale ? 'stale' : drawn ? 'ready' : 'empty';
+    const label = state === 'drawing' ? tr('Drawing') : state === 'failed' ? tr('Failed') : state === 'stale' ? tr('Needs update') : state === 'ready' ? tr('Ready') : tr('Not drawn');
+    const detail = state === 'drawing' ? 'being drawn' : state === 'failed' ? `could not be drawn: ${failed.get(s.id)}` : state === 'stale' ? 'changed since it was drawn in the look'
+      : drawn ? `in the look${drawn.connected ? ', connected to the scene before' : ''}` : 'not in the look yet: plays its mock';
+    return { label: `${label}${drawn?.connected ? tr(' · Connected') : ''}`, detail, tone: state === 'drawing' ? 'rendering' : state === 'failed' ? 'error' : state === 'stale' ? 'warning' : state === 'ready' ? 'ready' : 'muted' };
+  });
+}
+
 /** The 2D animatic tab: the video drawn in the look chosen, scene by scene or whole, and its scenes connected. */
-export function LookProduction({ doc, index, run, onRefresh, onSeek, onWatch, onChoose, scope }: ProductionProps) {
+export function LookProduction({ doc, index, run, onRefresh, onWatch, onChoose, scope }: ProductionProps) {
   const choice = useEngine({ tools: false });
   /** The earlier drawing picked to put back, for the scene it was picked on. */
   const [putBack, setPutBack] = useUIState(doc.id, `look-restore.${doc.look2d}.${doc.scenes[index].id}`, 0, v => Number.isInteger(v) && v >= 0);
@@ -499,19 +513,6 @@ export function LookProduction({ doc, index, run, onRefresh, onSeek, onWatch, on
         <h3>{tr('In its look:')} {look.name}{look.library ? ` ${look.library.version}` : ''} <span className={`badge${drawn.length === doc.scenes.length ? ' solid' : ''}`}>{drawn.length} {tr('of')} {doc.scenes.length} {tr('scenes')}</span></h3>
         <span className="state">{madeBy(look)}</span>
       </div>
-      <Disclosure board={doc.id} name="styled-scenes" title={tr('Scene status')} description={`${drawn.length} of ${doc.scenes.length} ready · ${remaining.length} need drawing`}>
-      <div className="seq-shots" role="group" aria-label={tr('Scenes in the look')}>
-        {doc.scenes.map((s, i) => {
-          const state = job?.look === look.id && job.drawing.includes(s.id) ? 'rendering' : failed.has(s.id) ? 'failed' : stale(s.id) ? 'stale' : look.scenes[s.id] ? 'rendered' : '';
-          const says = state === 'rendering' ? 'being drawn' : state === 'failed' ? `could not be drawn: ${failed.get(s.id)}` : state === 'stale' ? 'changed since it was drawn in the look' : look.scenes[s.id] ? `in the look${look.scenes[s.id].connected ? ', connected to the scene before' : ''}` : 'not in the look yet: plays its mock';
-          return (
-            <button key={s.id} type="button" className={`chip ${state}${i === index ? ' here' : ''}`} onClick={() => onSeek(i)} aria-pressed={i === index} title={`${pad2(i + 1)} ${s.title} · ${says}`}>
-              <span className="n">{pad2(i + 1)}</span>{s.short}<span className="chip-status">{state === 'rendering' ? tr('Drawing') : state === 'failed' ? tr('Failed') : state === 'stale' ? tr('Needs update') : state === 'rendered' ? tr('Ready') : tr('Not drawn')}{look.scenes[s.id]?.connected ? tr(' · Connected') : ''}</span>
-            </button>
-          );
-        })}
-      </div>
-      </Disclosure>
       <SequenceDirection doc={doc} look={look} />
       <Disclosure board={doc.id} name="look-sequence-production" title={tr('Sequence production')} description={tr('Finish or redraw the whole video and connect its cuts.')}>
         <label className="field-label" htmlFor="sequence-production-direction">{tr('Instructions for the whole sequence')}</label>
@@ -542,7 +543,7 @@ export function LookProduction({ doc, index, run, onRefresh, onSeek, onWatch, on
         <SceneLoop doc={shown} index={index} playing onClick={onWatch} />
         <div>
           <strong>{pad2(index + 1)} {scene.title}</strong>
-          <p className="hint">{here ? `In the look${here.connected ? ', connected to the scene before' : ''}${stale(scene.id) ? ', but changed since it was drawn' : ''}.` : tr('Not in the look yet: it plays its mock, in the look\'s colours.')} {tr('Choose a scene in the left-hand navigator to draw it or connect it.')}</p>
+          <p className="hint">{here ? `In the look${here.connected ? ', connected to the scene before' : ''}${stale(scene.id) ? ', but changed since it was drawn' : ''}.` : tr('Not in the look yet: it plays its mock, in the look\'s colours.')} {tr('Choose a scene in the strip above to draw it or connect it.')}</p>
           <button className="quiet" onClick={onWatch}>{tr('Watch it in the player')}</button>
           {failed.has(scene.id) && <p className="error">{failed.get(scene.id)}</p>}
         </div>

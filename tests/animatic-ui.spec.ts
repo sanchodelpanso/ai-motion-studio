@@ -47,7 +47,7 @@ test('scene selection changes only scene direction; scope, filters and drafts su
   await expect(scene.getByText('Composition for scene 1', { exact: true })).toBeVisible();
   await expect(scene.getByText('Every memory cell is a folded paper box.', { exact: false })).toHaveCount(0);
   await scene.getByRole('textbox', { name: 'What to ask of this scene', exact: true }).fill('First scene draft.');
-  await page.locator('.scene-item').nth(2).click();
+  await page.locator('.scene-strip .chip').nth(2).click();
   await expect(scene.getByText('Composition for scene 3', { exact: true })).toBeVisible();
   await expect(scene.getByText('Composition for scene 1', { exact: true })).toHaveCount(0);
   await scene.getByRole('textbox', { name: 'What to ask of this scene', exact: true }).fill('Third scene draft.');
@@ -65,7 +65,7 @@ test('scene selection changes only scene direction; scope, filters and drafts su
   await expect(scene.getByRole('textbox', { name: 'What to ask of this scene', exact: true })).toHaveValue('Third scene draft.');
   await expect(sequence.getByRole('textbox', { name: 'Instructions for the whole sequence' })).toHaveValue('Global instruction.');
   await page.getByRole('searchbox', { name: 'Search scenes' }).fill('');
-  await page.locator('.scene-item').nth(0).click();
+  await page.locator('.scene-strip .chip').nth(0).click();
   await expect(scene.getByRole('textbox', { name: 'What to ask of this scene', exact: true })).toHaveValue('First scene draft.');
   const help = scene.getByRole('button', { name: 'About styled scene direction' });
   await help.focus();
@@ -109,10 +109,10 @@ test('advanced drafts stay with each scene and both scope groups can be collapse
   await expect(page.locator('#workspace-panel-animatic .mock-plan')).toHaveCount(0);
   await expect(panel.getByText('Scene sketch & timing', { exact: true })).toHaveCount(0);
   await expect(panel.getByRole('group', { name: 'Scenes of the sketch' })).toHaveCount(0);
-  await expect(page.locator('.scene-item').first().locator('.scene-status')).toHaveText('Needs update');
+  await expect(page.locator('.scene-strip .chip').first().locator('.chip-status')).toHaveText('Needs update');
   await open(scene, 'Advanced: layout & timing');
   await scene.getByRole('textbox', { name: 'Mock plan of scene 01', exact: true }).fill('{"objects": [], "steps": [], "draft": 1}');
-  await page.locator('.scene-item').nth(1).click();
+  await page.locator('.scene-strip .chip').nth(1).click();
   await expect(page.getByRole('tab', { name: 'Sketch', exact: true })).toHaveAttribute('aria-selected', 'true');
   await expect(scene.getByRole('textbox', { name: 'Mock plan of scene 02', exact: true })).not.toHaveValue(/draft/);
   await scene.getByRole('textbox', { name: 'Mock plan of scene 02', exact: true }).fill('{"objects": [], "steps": [], "draft": 2}');
@@ -125,7 +125,7 @@ test('advanced drafts stay with each scene and both scope groups can be collapse
   await expect(section(panel, 'Selected scene ·')).not.toHaveAttribute('open');
   await open(panel, 'Selected scene ·');
   await expect(scene.getByRole('textbox', { name: 'Mock plan of scene 02', exact: true })).toHaveValue(/"draft": 2/);
-  await page.locator('.scene-item').nth(0).click();
+  await page.locator('.scene-strip .chip').nth(0).click();
   await expect(scene.getByRole('textbox', { name: 'Mock plan of scene 01', exact: true })).toHaveValue(/"draft": 1/);
   await open(panel, 'Whole sequence');
   await expect(sequence.getByRole('textbox', { name: 'Sketch direction', exact: true })).toHaveValue('Sequence sketch draft');

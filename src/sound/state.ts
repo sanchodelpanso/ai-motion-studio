@@ -14,7 +14,8 @@ export function useSoundStatus(board: string) {
   return { status, error, refresh };
 }
 
-interface LoadedTrack { key: string; start: number; volume: number; loop: boolean; buffer: AudioBuffer }
+export type SoundKind = 'music' | 'effects';
+interface LoadedTrack { key: string; kind: SoundKind; start: number; volume: number; loop: boolean; buffer: AudioBuffer }
 interface PlayingTrack { source: AudioBufferSourceNode; startedAt: number; offset: number; rate: number }
 
 /** Plays background music and timed effects from the storyboard clock. */
@@ -40,8 +41,8 @@ export class SoundPlayer {
     if (!manifest || (!music && !effects.length)) return;
     this.ctx ??= new AudioContext();
     const specs = [
-      ...(music ? [{ key: `music:${music.file}`, start: 0, volume: manifest.musicVolume, loop: true, url: soundUrl(doc.id, music.file, music.built) }] : []),
-      ...effects.map(e => ({ key: `effect:${e.id}`, start: e.at, volume: manifest.effectsVolume, loop: false, url: e.url })),
+      ...(music ? [{ key: `music:${music.file}`, kind: 'music' as const, start: 0, volume: manifest.musicVolume, loop: true, url: soundUrl(doc.id, music.file, music.built) }] : []),
+      ...effects.map(e => ({ key: `effect:${e.id}`, kind: 'effects' as const, start: e.at, volume: manifest.effectsVolume, loop: false, url: e.url })),
     ];
     const loaded = await Promise.all(specs.map(async spec => {
       const response = await fetch(spec.url);
@@ -53,10 +54,14 @@ export class SoundPlayer {
   }
 
   get ready() { return this.tracks.length > 0; }
+  /** Whether there is any of this kind of sound to play. */
+  has(kind: SoundKind) { return this.tracks.some(t => t.kind === kind); }
 
-  sync(time: number, on: boolean, rate: number) {
-    if (!on || !this.ctx) { this.stop(); return; }
+  /** Plays the kinds of sound that are on, at the storyboard's time; the rest stop. */
+  sync(time: number, on: ReadonlySet<SoundKind>, rate: number) {
+    if (!on.size || !this.ctx) { this.stop(); return; }
     for (const track of this.tracks) {
+      if (!on.has(track.kind)) { const old = this.playing.get(track.key); if (old) this.stopOne(track.key, old); continue; }
       const local = track.loop ? time % track.buffer.duration : time - track.start;
       const active = track.loop || (local >= 0 && local < track.buffer.duration);
       const old = this.playing.get(track.key);

@@ -1,6 +1,6 @@
 // The plan's review: the brief it was planned from, the guidance it was written with, what the creator found
 // reviewing it, whether it is accepted, and every revision since it was written (storyboards/revisions/<id>.json).
-// Scenes are edited beside the player (SceneEditor); this is where the plan as a whole is judged.
+// This is where the plan as a whole is judged.
 import { tr } from '../i18n/index.ts';
 import { useEffect, useState } from 'react';
 import { planApi, type FindingRequest } from './api.ts';
@@ -59,7 +59,7 @@ export default function PlanPanel({ doc, index, onRefresh, onSeek }: Props) {
     <section aria-labelledby="plan-h" className="plan">
       <div className="sec-head">
         <h2 className="sec" id="plan-h">{tr('Plan')}</h2>
-        <p>{tr('The brief this storyboard was planned from, what you found reviewing it, and every change since. Edit or rewrite a scene in Edit scene, beside the player. For a change across the storyboard, use Regenerate the plan below and describe what to change.')}</p>
+        <p>{tr('The brief this storyboard was planned from, what you found reviewing it, and every change since. For a change across the storyboard, use Regenerate the plan below and describe what to change.')}</p>
       </div>
       {!b && <p className="hint">{tr('This storyboard was not planned from a brief. Its scenes can still be edited by hand, and each edit is kept below.')}</p>}
 

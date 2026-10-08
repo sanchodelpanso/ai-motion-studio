@@ -46,8 +46,8 @@ export function boardVoiceScript(doc: StoryboardDoc): VoiceScript {
 export const narrationText = (items: NarrationItem[]) => items.map(n => isPause(n) ? `[${n.pause}]` : n.say).join('\n\n');
 
 /**
- * Edited text back into narration, for a board that is not planned (a planned one is edited part by part, in
- * Edit scene). A part whose text is unchanged keeps its id and, for a pause, its reason and length; every other
+ * Edited text back into narration, for a board that is not planned (a planned one is edited part by part).
+ * A part whose text is unchanged keeps its id and, for a pause, its reason and length; every other
  * paragraph is a new part, one to a sentence.
  */
 export function parseNarrationText(text: string, previous: NarrationItem[] = []): NarrationItem[] {

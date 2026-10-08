@@ -6,12 +6,11 @@ import { isPlanAccepted } from './edit.ts';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { compile, sample, type Compiled, type SceneDoc } from '../engine/index.ts';
 import { SceneRenderer } from '../render/SceneRenderer.ts';
-import { snapshot } from '../render/exporter.ts';
 import { voiceUrl } from '../voice/api.ts';
-import { SoundPlayer, useSoundStatus } from '../sound/state.ts';
-import { SceneNavigator, Tabs, WORKSPACES, type Workspace } from './Navigation.tsx';
+import { SoundPlayer, useSoundStatus, type SoundKind } from '../sound/state.ts';
+import { SceneStrip, Tabs, WORKSPACES, type Workspace } from './Navigation.tsx';
 import AnimaticPanel, { sketchSceneStatuses, useSketch } from './AnimaticPanel.tsx';
-import { Look2DTries, LookProduction, useLook2D } from './Look2D.tsx';
+import { Look2DTries, LookProduction, lookSceneStatuses, useLook2D } from './Look2D.tsx';
 import ExportPanel from './ExportPanel.tsx';
 import ThumbnailPanel from './ThumbnailPanel.tsx';
 import TagExplorer from './TagExplorer.tsx';
@@ -20,40 +19,50 @@ import LookTestPanel from './LookTestPanel.tsx';
 import LibraryLooks from './LibraryLooks.tsx';
 import PlanPanel from './PlanPanel.tsx';
 import RefStrip from './RefStrip.tsx';
-import SceneEditor from './SceneEditor.tsx';
 import SequencePanel from './SequencePanel.tsx';
 import ShotPanel from './ShotPanel.tsx';
 import VoicePanel from './VoicePanel.tsx';
 import SoundPanel from './SoundPanel.tsx';
 import { VoicePlayer, useVoiceStatus } from './voice-state.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
-import { noteSpan } from './prompt.ts';
 import { contentHash } from './mock-plan.ts';
-import { activeTake, chapterEnd, chapterStart, durationOf, isPause, narrationParts, pad2, pauseSeconds, sceneAt, shotName, takeFrame, takeFrameUrl, takeUrl, timecode, timecodeTenths, wordCount, type EditNote, type NarrationItem, type StoryboardDoc, type StoryboardPatch } from './types.ts';
+import { activeTake, chapterEnd, chapterStart, durationOf, isPause, narrationParts, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, wordCount, type NarrationItem, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 
 /** What the frame shows: the 2D animatic, the 3D shot, or both split by a wipe. */
 type View = 'sketch' | 'look' | '3d' | 'compare';
 const VIEW_KEY = 'cs-motion.storyboard.view';
-const VOICE_KEY = 'cs-motion.storyboard.voice';
-const SOUND_KEY = 'cs-motion.storyboard.sound';
+/** The workspaces that act on one scene, and so show the scene strip above them. */
+const STRIP_WORKSPACES = new Set<Workspace>(['review', 'plan', 'sketch', 'animatic', 'sequence', 'voice', 'sound']);
+const TRACKS_KEY = 'cs-motion.storyboard.tracks';
+/** The audio tracks the preview can play, each on or off. */
+type AudioTrack = 'voice' | SoundKind;
+const AUDIO_TRACKS: { id: AudioTrack; label: string }[] = [{ id: 'voice', label: tr('Voice-over') }, { id: 'music', label: tr('Music') }, { id: 'effects', label: tr('Effects') }];
 const VIEWS: { id: View; label: string; title: string }[] = [
-  { id: 'sketch', label: '2D', title: 'The 2D animatic: the mock' },
-  { id: 'look', label: tr('Look'), title: 'The 2D in the look it is produced in; scenes not drawn in it yet play their mock' },
+  { id: 'sketch', label: tr('Sketch'), title: 'The sketch: the mock every look is drawn from' },
+  { id: 'look', label: '2D', title: 'The 2D in the look it is produced in; scenes not drawn in it yet play their sketch' },
   { id: '3d', label: '3D', title: 'The built 3D shot, where there is one' },
   { id: 'compare', label: tr('Compare'), title: '2D on the left, 3D on the right: drag the divider' },
 ];
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-/** Rows for note bands, so ranges that overlap sit one above the other (at most three; more overlap). */
-function noteRows(notes: EditNote[]): Map<string, number> {
-  const ends: number[] = [], rows = new Map<string, number>();
-  for (const n of [...notes].sort((a, b) => a.start - b.start)) {
-    let row = ends.findIndex(end => end <= n.start);
-    if (row < 0) row = ends.length < 3 ? ends.length : ends.indexOf(Math.min(...ends));
-    ends[row] = n.end;
-    rows.set(n.id, row);
-  }
-  return rows;
+/** Which audio tracks the preview plays: a dropdown of checkboxes, one to a track. */
+function TrackMenu({ tracks, on, onChange }: { tracks: { id: AudioTrack; label: string; has: boolean; why: string }[]; on: AudioTrack[]; onChange(next: AudioTrack[]): void }) {
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const away = (e: PointerEvent) => { if (menu.current?.open && !menu.current.contains(e.target as Node)) menu.current.open = false; };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, []);
+  const playing = tracks.filter(t => t.has && on.includes(t.id));
+  return <details className="track-menu" ref={menu} onKeyDown={e => { if (e.key === 'Escape' && menu.current) menu.current.open = false; }}>
+    <summary title={tr('Audio tracks to play with the preview')}>{tr('Audio')}: {playing.length ? playing.map(t => t.label).join(', ') : tr('off')}</summary>
+    <div className="track-menu-list" role="group" aria-label={tr('Audio tracks to play')}>
+      {tracks.map(t => <label key={t.id} className={t.has ? '' : 'off'} title={t.why}>
+        <input type="checkbox" checked={t.has && on.includes(t.id)} disabled={!t.has} onChange={e => onChange(e.target.checked ? [...on, t.id] : on.filter(x => x !== t.id))} />
+        <span>{t.label}</span>{!t.has && <small>{t.why}</small>}
+      </label>)}
+    </div>
+  </details>;
 }
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const Play = ({ playing }: { playing: boolean }) => <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">{playing ? <path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor" /> : <path d="M4 2.5v11L13.5 8z" fill="currentColor" />}</svg>;
@@ -68,9 +77,7 @@ interface Props {
 
 export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', 'review', v => WORKSPACES.some(w => w.id === v));
-  const [inspector, setInspector] = useUIState<'notes' | 'edit' | 'shot' | 'voice'>(doc.id, 'inspector', 'notes', v => ['notes', 'edit', 'shot', 'voice'].includes(v));
-  const [briefOpen, setBriefOpen] = useUIState(doc.id, 'section.board-brief', false);
-  const [timelineKeyOpen, setTimelineKeyOpen] = useUIState(doc.id, 'section.timeline-key', false);
+  const brief = useRef<HTMLDialogElement>(null);
   const workspaceTop = useRef<HTMLDivElement>(null);
   const openWorkspace = (next: Workspace) => {
     setWorkspace(next);
@@ -83,29 +90,27 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const [part, setPart] = useState(0);
   const [second, setSecond] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [loop, setLoop] = useUIState(doc.id, 'loop', false);
-  const [speed, setSpeed] = useUIState(doc.id, 'speed', 1, v => Number.isFinite(v) && v >= 0.25 && v <= 2);
-  const [guides, setGuides] = useUIState(doc.id, 'guides', false);
+  // Loop, speed and guides go to the editor tab still to come; until then review plays at normal speed, straight on.
+  const loop: boolean = false, speed: number = 1, guides: boolean = false;
   const [view, setView] = useState<View>(() => { try { return (localStorage.getItem(VIEW_KEY) as View) || 'sketch'; } catch { return 'sketch'; } });
   const [wipe, setWipe] = useUIState(doc.id, 'wipe', 0.5, v => Number.isFinite(v) && v >= 0.02 && v <= 0.98);
-  const [shotThumbs, setShotThumbs] = useState<Record<number, string>>({});
   const [notes, setNotes] = useState(doc.look?.notes ?? '');
   const [notesFocused, setNotesFocused] = useState(false);
-  const [voiceOn, setVoiceOn] = useState(() => { try { return localStorage.getItem(VOICE_KEY) !== 'off'; } catch { return true; } });
-  const [soundOn, setSoundOn] = useState(() => { try { return localStorage.getItem(SOUND_KEY) !== 'off'; } catch { return true; } });
+  const [tracksOn, setTracksOn] = useState<AudioTrack[]>(() => {
+    try { const v = JSON.parse(localStorage.getItem(TRACKS_KEY) ?? 'null'); if (Array.isArray(v)) return v.filter(t => AUDIO_TRACKS.some(a => a.id === t)); } catch { /* the default */ }
+    return AUDIO_TRACKS.map(a => a.id);
+  });
+  const voiceOn = tracksOn.includes('voice');
+  const soundOn = useMemo(() => new Set(tracksOn.filter((t): t is SoundKind => t !== 'voice')), [tracksOn]);
+  const setVoiceOn = (on: boolean) => setTracksOn(t => on ? [...new Set([...t, 'voice' as const])] : t.filter(x => x !== 'voice'));
   // An edit note being marked: its in point, then its out point once there is one.
-  const [range, setRange] = useState<{ start: number; end: number | null } | null>(null);
-  const [noteText, setNoteText] = useState('');
   const [selectedNote, setSelectedNote] = useState<string | null>(null);
-  /** The notes whose range the playhead is in, as their ids joined. */
-  const [notesHere, setNotesHere] = useState('');
-  const lane = useRef<HTMLDivElement>(null);
-  const dragFrom = useRef<{ t: number; note: string | null } | null>(null);
   const voice = useVoiceStatus(doc.id);
   const sound = useSoundStatus(doc.id);
   const sketch = useSketch(doc.id, doc.review?.revision ?? 0);
   const sketchStatuses = useMemo(() => sketchSceneStatuses(doc, sketch), [doc, sketch.job, sketch.last]);
   const look2d = useLook2D(doc.id, doc.looks2d);
+  const lookStatuses = useMemo(() => lookSceneStatuses(doc, look2d), [doc, look2d.job]);
   const [selectArea, setSelectArea] = useState(false);
   const [marquee, setMarquee] = useState<{ x0: number, y0: number, x1: number, y1: number } | null>(null);
   const [showAreaDialog, setShowAreaDialog] = useState(false);
@@ -126,7 +131,6 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const guideCanvas = useRef<HTMLCanvasElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const playhead = useRef<HTMLDivElement>(null);
-  const thumbs = useRef<(HTMLCanvasElement | null)[]>([]);
 
   const compiled = useMemo(() => doc.scenes.map((_, i) => {
     const scene = shots[shotName(doc, i)];
@@ -138,7 +142,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const names = useMemo(() => doc.scenes.map((_, i) => shotName(doc, i)), [doc]);
 
   // The loop reads the latest of everything through this, so it never has to restart.
-  const live = useRef({ doc, lookDoc, compiled, takes, names, parts, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea, treeKey: '', dirty: true, notesHere: '' });
+  const live = useRef({ doc, lookDoc, compiled, takes, names, parts, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea, treeKey: '', dirty: true });
   live.current = { ...live.current, doc, lookDoc, compiled, takes, names, parts, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea };
   // Frames are drawn on demand: a change marks the frame dirty and wakes the loop, which keeps running only
   // while the storyboard plays. A paused page costs nothing, 3D shot and finish included.
@@ -146,8 +150,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const invalidate = useCallback(() => { live.current.dirty = true; wake.current(); }, []);
   useEffect(invalidate, [doc, lookDoc, compiled, takes, guides, view, playing, voiceOn, soundOn, invalidate]);
   useEffect(() => { try { localStorage.setItem(VIEW_KEY, view); } catch { /* a convenience */ } }, [view]);
-  useEffect(() => { try { localStorage.setItem(VOICE_KEY, voiceOn ? 'on' : 'off'); } catch { /* a convenience */ } }, [voiceOn]);
-  useEffect(() => { try { localStorage.setItem(SOUND_KEY, soundOn ? 'on' : 'off'); } catch { /* a convenience */ } }, [soundOn]);
+  useEffect(() => { try { localStorage.setItem(TRACKS_KEY, JSON.stringify(tracksOn)); } catch { /* a convenience */ } }, [tracksOn]);
 
   // The voice-over plays along with the storyboard once it has been spoken; a new take replaces it.
   const manifest = voice.status?.manifest;
@@ -156,18 +159,16 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
     if (manifest?.built && voiceBuild.current !== manifest.built) { voiceBuild.current = manifest.built; onRefresh(); }
   }, [manifest?.built, onRefresh]);
   const trackUrl = manifest?.track && voiceTrackMatches(doc, manifest, { settings: false }) ? voiceUrl(doc.id, manifest.track, manifest.built) : null;
-  const [trackReady, setTrackReady] = useState(false);
   useEffect(() => {
-    setTrackReady(false);
-    player.current!.load(voiceOn ? trackUrl : null).then(() => { setTrackReady(player.current!.ready); invalidate(); }, () => setTrackReady(false));
+    player.current!.load(voiceOn ? trackUrl : null).then(invalidate, () => undefined);
   }, [trackUrl, voiceOn, invalidate]);
   useEffect(() => () => player.current?.dispose(), []);
   const soundManifest = sound.status?.manifest;
   const soundBuild = soundManifest?.built;
-  const [soundReady, setSoundReady] = useState(false);
+  const [soundHas, setSoundHas] = useState<SoundKind[]>([]);
   useEffect(() => {
-    setSoundReady(false);
-    soundPlayer.current!.load(doc, soundManifest).then(() => { setSoundReady(soundPlayer.current!.ready); invalidate(); }, () => setSoundReady(false));
+    setSoundHas([]);
+    soundPlayer.current!.load(doc, soundManifest).then(() => { setSoundHas((['music', 'effects'] as const).filter(k => soundPlayer.current!.has(k))); invalidate(); }, () => setSoundHas([]));
   }, [doc, soundBuild, invalidate]);
   useEffect(() => () => soundPlayer.current?.dispose(), []);
   useEffect(() => { if (!notesFocused) setNotes(doc.look?.notes ?? ''); }, [doc.look?.notes, notesFocused]);
@@ -213,7 +214,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
         L.dirty = true;
       }
       player.current!.sync(T.current, L.playing && L.voiceOn, L.speed);
-      soundPlayer.current!.sync(T.current, L.playing && L.soundOn, L.speed);
+      soundPlayer.current!.sync(T.current, L.playing ? L.soundOn : new Set(), L.speed);
       const i = sceneAt(d, T.current), s = d.scenes[i], local = T.current - s.start, f = local / durationOf(s), c = L.compiled[i];
       // The Look view without a look chosen is the mock; 3D and Compare show what is built in 3D.
       const view = L.view === 'look' && !L.lookDoc ? 'sketch' : L.view, wants3d = view === '3d' || view === 'compare';
@@ -255,9 +256,6 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
         playhead.current!.style.left = `${T.current / d.duration * 100}%`;
         const k = L.parts[i].findIndex(p => f < p.b);
         setIndex(i); setPart(k < 0 ? L.parts[i].length - 1 : k); setSecond(Math.floor(T.current));
-        // Only a change of which notes the playhead is in renders the page again, not every frame.
-        const here = (d.sequence?.notes ?? []).filter(n => T.current >= n.start && T.current < n.end).map(n => n.id).join(',');
-        if (here !== L.notesHere) { L.notesHere = here; setNotesHere(here); }
         L.dirty = false;
       }
       if (L.playing) wake.current();
@@ -279,64 +277,55 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
     if (!live.current.playing && T.current >= live.current.doc.duration - 0.01) seek(0);
     setPlaying(p => !p);
   }, [seek]);
-  // I and O mark an edit note's range at the playhead, as in an editing timeline. Out with no in before it
-  // starts the range at its scene's start.
-  const markIn = useCallback(() => { const t = T.current; setRange(r => ({ start: t, end: r?.end != null && r.end > t + 0.05 ? r.end : null })); }, []);
-  const markOut = useCallback(() => {
-    const t = T.current, d = live.current.doc, sceneStart = d.scenes[sceneAt(d, t)].start;
-    setRange(r => {
-      const start = r && r.start < t - 0.05 ? r.start : sceneStart < t - 0.05 ? sceneStart : Math.max(0, t - 1);
-      return { start, end: Math.min(d.duration, Math.max(t, start + 0.1)) };
-    });
-  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (workspace !== 'review' || e.metaKey || e.ctrlKey || e.altKey) return;
-      // Marking works wherever the focus is (just after scrubbing it is on the timeline), except while typing.
-      const typing = e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
-      if (!typing && (e.key === 'i' || e.key === 'I')) return markIn();
-      if (!typing && (e.key === 'o' || e.key === 'O')) return markOut();
-      if (!typing && e.key === 'Escape') return setRange(null);
       if (e.target !== document.body && !(e.target instanceof HTMLElement && e.target.classList.contains('player'))) return;
       if (e.key === ' ') { e.preventDefault(); togglePlay(); }
       else if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'f' || e.key === 'F') toggleFull();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [workspace, step, togglePlay, markIn, markOut]);
+  }, [workspace, step, togglePlay]);
 
-  // Card sketches, drawn once the storyboard's faces have loaded (canvas text does not wait for them).
+  // Fullscreen takes the review: the frame, its controls and the scene timeline, so it can still be played and scrubbed.
+  const stage = useRef<HTMLDivElement>(null);
+  const [full, setFull] = useState(false);
+  const toggleFull = () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => undefined);
+    else stage.current?.requestFullscreen().then(() => stage.current?.querySelector<HTMLElement>('.player')?.focus({ preventScroll: true }), () => undefined);
+  };
   useEffect(() => {
-    const draw = () => doc.scenes.forEach((s, i) => {
-      const canvas = thumbs.current[i];
-      if (!canvas) return;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = Math.round(480 * dpr); canvas.height = Math.round(270 * dpr);
-      drawSketch(canvas.getContext('2d')!, doc, i, s.thumb);
-    });
-    draw();
-    Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).catch(() => undefined).then(() => { draw(); invalidate(); });
+    const change = () => setFull(document.fullscreenElement === stage.current);
+    document.addEventListener('fullscreenchange', change);
+    return () => document.removeEventListener('fullscreenchange', change);
+  }, []);
+
+  // Review fits the page: the frame takes the height the rest of the page leaves, at 16:9, so nothing scrolls.
+  useEffect(() => {
+    if (workspace !== 'review') return;
+    const f = frame.current!, panel = f.closest<HTMLElement>('.review-workspace')!, wrap = f.closest<HTMLElement>('.wrap')!;
+    const fit = () => {
+      if (document.fullscreenElement) return;
+      const r = f.getBoundingClientRect(), top = r.top + scrollY, below = panel.getBoundingClientRect().bottom - r.bottom;
+      const room = innerHeight - top - below - parseFloat(getComputedStyle(wrap).paddingBottom) - 1;
+      const width = Math.round(Math.max(320, Math.min(panel.clientWidth, room * 16 / 9)));
+      if (Math.abs(r.width - width) > 1) f.style.width = `${width}px`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(document.body);
+    addEventListener('resize', fit);
+    document.addEventListener('fullscreenchange', fit);
+    return () => { observer.disconnect(); removeEventListener('resize', fit); document.removeEventListener('fullscreenchange', fit); };
+  }, [workspace]);
+
+  // Canvas text does not wait for the storyboard's faces: draw again once they have loaded.
+  useEffect(() => {
+    Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).catch(() => undefined).then(() => invalidate());
   }, [doc]);
-
-  // Card pictures of the built shots, at the same moment as their sketch, one at a time.
-  useEffect(() => {
-    let alive = true;
-    const urls: string[] = [];
-    (async () => {
-      const next: Record<number, string> = {};
-      for (const [i, c] of compiled.entries()) {
-        if (!c || !alive) continue;
-        try {
-          const url = URL.createObjectURL(await snapshot(c, Math.min(c.duration, doc.scenes[i].thumb * durationOf(doc.scenes[i])), false, 480));
-          urls.push(url);
-          next[i] = url;
-          if (alive) setShotThumbs({ ...next });
-        } catch { /* the sketch stays */ }
-      }
-    })();
-    return () => { alive = false; urls.forEach(URL.revokeObjectURL); };
-  }, [compiled]);
 
   const scrub = (e: ReactPointerEvent) => { const r = track.current!.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * doc.duration); };
   const dragWipe = (e: ReactPointerEvent) => { const r = frame.current!.getBoundingClientRect(); setWipe(clamp((e.clientX - r.left) / r.width, 0.02, 0.98)); };
@@ -350,28 +339,6 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   /** Make a scene the selected one without leaving the workspace: what a workspace acts on, not what the player shows. */
   const pick = (i: number) => seek(doc.scenes[i].start);
 
-  // Marking a range by dragging along the lane under the timeline, from anywhere on it, a note's band included.
-  // A press without a drag picks the note it was on, or moves the playhead there.
-  const laneAt = (e: ReactPointerEvent) => { const r = lane.current!.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width, 0, 1) * doc.duration; };
-  const pickNote = (n: EditNote) => { seek(n.start); setSelectedNote(n.id); };
-  const laneDown = (e: ReactPointerEvent) => {
-    if (e.button !== 0) return;
-    lane.current!.setPointerCapture(e.pointerId);
-    dragFrom.current = { t: laneAt(e), note: (e.target as HTMLElement).closest<HTMLElement>('.edit-band[data-note]')?.dataset.note ?? null };
-  };
-  const laneMove = (e: ReactPointerEvent) => {
-    if (dragFrom.current === null || !lane.current!.hasPointerCapture(e.pointerId)) return;
-    const from = dragFrom.current.t, t = laneAt(e), a = Math.min(from, t), b = Math.max(from, t);
-    if (b - a > doc.duration * 0.003) setRange({ start: a, end: b });
-  };
-  const laneUp = (e: ReactPointerEvent) => {
-    if (dragFrom.current === null) return;
-    const { t: from, note } = dragFrom.current, t = laneAt(e), picked = note ? editNotes.find(n => n.id === note) : undefined;
-    dragFrom.current = null;
-    if (Math.abs(t - from) > doc.duration * 0.003) seek(Math.min(from, t));
-    else if (picked) pickNote(picked);
-    else { setRange(null); seek(from); }
-  };
   // Inspect: the marquee is [x0, y0, x1, y1] as fractions of the frame, drawn either way.
   const marqueeBounds = (m: NonNullable<typeof marquee>): FrameNode['bounds'] => [Math.min(m.x0, m.x1), Math.min(m.y0, m.y1), Math.abs(m.x1 - m.x0), Math.abs(m.y1 - m.y0)];
   const boxStyle = ([x, y, w, h]: FrameNode['bounds']): CSSProperties => ({ left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` });
@@ -388,23 +355,21 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
     await onPatch({ notes: { add: [{ id, start: r2(at), end: r2(Math.min(doc.duration, at + 1)), text, at: Date.now() }] } });
     cancelArea(); setSelectedNote(id);
   };
-  const addNote = async () => {
-    if (!range || range.end === null || !noteText.trim()) return;
-    const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, r2 = (v: number) => Math.round(v * 100) / 100;
-    await onPatch({ notes: { add: [{ id, start: r2(range.start), end: r2(range.end), text: noteText.trim(), at: Date.now() }] } });
-    setRange(null); setNoteText(''); setSelectedNote(id);
-  };
-  const editNotes = doc.sequence?.notes ?? [], rows = noteRows(editNotes), laneRows = Math.max(1, ...[...rows.values()].map(r => r + 1));
-  const here = notesHere ? editNotes.filter(n => notesHere.split(',').includes(n.id)) : [];
-  const pending = range && range.end !== null ? noteSpan(doc, { start: range.start, end: range.end }) : null;
 
   const s = doc.scenes[index], cat = doc.categories[s.category], chapterIndex = doc.chapters.findIndex(c => c.id === s.chapter);
   const shownView: View = view === 'look' && !lookDoc ? 'sketch' : view, wants3d = shownView === '3d' || shownView === 'compare', inLook = !!produced?.scenes[s.id];
   const c = compiled[index], take = takes[index], showTake = wants3d && !!take, show3d = wants3d && (!!c || !!take), dur = durationOf(s);
-  const sceneParts = parts[index], current = sceneParts[Math.min(part, sceneParts.length - 1)];
+  const sceneParts = parts[index];
   const paras: { k: number; text: string; pause: boolean }[][] = [];
   sceneParts.forEach((p, k) => (paras[p.para] ??= []).push({ k, text: p.text, pause: p.pause }));
   const builtCount = compiled.filter((x, i) => x || takes[i]).length;
+  // Progress in what the video is made in: its 2D look once one is chosen, 3D once a shot is built, else the sketch.
+  const readyOf = (list?: { tone: string }[]) => list?.filter(x => x.tone === 'ready').length ?? 0;
+  const progress: { label: string; done: number; open: Workspace }[] = [
+    ...(lookStatuses ? [{ label: tr('2D'), done: readyOf(lookStatuses), open: 'animatic' as const }] : []),
+    ...(builtCount ? [{ label: tr('3D'), done: builtCount, open: 'sequence' as const }] : []),
+  ];
+  if (!progress.length) progress.push({ label: tr('Sketch'), done: readyOf(sketchStatuses), open: 'sketch' });
   const backlog = doc.scenes.flatMap((scene, i) => (scene.shot?.gaps ?? []).map(gap => ({ i, gap })));
   const saveNotes = () => { setNotesFocused(false); if (notes !== (doc.look?.notes ?? '')) onPatch({ look: { notes } }); };
   // A scene the sketch has not reached shows as a text card, and one edited since it was sketched shows its old
@@ -424,22 +389,27 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
     <div className="wrap board-workspace">
       <header className="top board-heading">
         <div className="board-title-row">
-          <div><div className="kicker">{tr('Storyboard workspace')}</div><h1>{doc.title}</h1></div>
-          <div className="board-summary"><span>{timecode(doc.duration)} {tr('runtime')}</span><span>{doc.scenes.length} {tr('scenes')}</span><span className="ready">{builtCount}/{doc.scenes.length} {tr('ready in 3D')}</span></div>
+          <h1>{doc.title}</h1>
+          <div className="board-summary"><span>{timecode(doc.duration)} {tr('runtime')}</span><span>{doc.scenes.length} {tr('scenes')}</span>{progress.map(p => <button key={p.label} type="button" className={`ready${p.done === doc.scenes.length ? ' done' : ''}`} onClick={() => openWorkspace(p.open)}
+            title={`${p.done} of ${doc.scenes.length} scenes ready in ${p.label}`}>{p.label} {p.done}/{doc.scenes.length}</button>)}<button type="button" className="quiet" aria-haspopup="dialog" onClick={() => brief.current!.showModal()}>{tr('About this storyboard')}</button></div>
         </div>
-        <details className="board-brief" open={briefOpen}><summary onClick={e => { e.preventDefault(); setBriefOpen(!briefOpen); }}>{tr('About this storyboard')}</summary>
-          {doc.kicker && <p className="kicker">{doc.kicker}</p>}
-          {doc.lede && <p className="lede">{doc.lede}</p>}
-          <div className="meta"><span>{doc.chapters.length} {tr('chapters')}</span><span>~{Math.round(wordCount(doc) / 10) * 10} {tr('words of VO')}</span><span>{tr('16:9 frame')}</span></div>
-          {!!doc.legend.length && <ul className="legend" aria-label={tr('Color language')}>{doc.legend.map(l => <li key={l.label}><i className={l.ghost ? 'gh' : undefined} style={{ '--sw': l.color } as CSSProperties} />{l.label}</li>)}</ul>}
-        </details>
+        <dialog ref={brief} className="side-panel" aria-labelledby="brief-h" onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+          <div className="side-panel-head"><h2 id="brief-h">{tr('About this storyboard')}</h2><button className="quiet" aria-label={tr('Close')} onClick={() => brief.current!.close()}>✕</button></div>
+          <div className="side-panel-body">
+            <h3>{doc.title}</h3>
+            {doc.kicker && <p className="kicker">{doc.kicker}</p>}
+            {doc.lede && <p className="lede">{doc.lede}</p>}
+            <div className="meta"><span>{timecode(doc.duration)} {tr('runtime')}</span><span>{doc.scenes.length} {tr('scenes')}</span><span>{doc.chapters.length} {tr('chapters')}</span><span>~{Math.round(wordCount(doc) / 10) * 10} {tr('words of VO')}</span><span>{tr('16:9 frame')}</span></div>
+            {!!doc.legend.length && <ul className="legend" aria-label={tr('Color language')}>{doc.legend.map(l => <li key={l.label}><i className={l.ghost ? 'gh' : undefined} style={{ '--sw': l.color } as CSSProperties} />{l.label}</li>)}</ul>}
+          </div>
+        </dialog>
       </header>
       <div className="workspace-nav"><Tabs id="workspace" label={tr('Storyboard workspaces')} items={WORKSPACES} value={workspace} onChange={openWorkspace} /></div>
       <div className="workspace-layout" ref={workspaceTop}>
-        <SceneNavigator statuses={workspace === 'sketch' ? sketchStatuses : undefined} doc={doc} index={index} built={compiled.map((c, i) => !!c || !!takes[i])} onSelect={workspace === 'animatic' || workspace === 'sketch' || workspace === 'voice' || workspace === 'sound' ? pick : goTo} />
         <main className="workspace-content">
-        <div id="workspace-panel-review" role="tabpanel" aria-labelledby="workspace-tab-review" hidden={workspace !== 'review'} className="review-workspace">
-          <div className="review-heading"><div><span className="kicker">{tr('Scene')} {pad2(index + 1)} / {pad2(doc.scenes.length)}</span><h2>{s.title}</h2></div><span className="hint">{timecode(s.start)}–{timecode(s.end)} · {dur}s</span></div>
+        {STRIP_WORKSPACES.has(workspace) && <SceneStrip doc={doc} index={index} onSelect={workspace === 'review' ? goTo : pick}
+          statuses={workspace === 'sketch' ? sketchStatuses : workspace === 'animatic' || workspace === 'review' ? lookStatuses ?? (workspace === 'review' ? sketchStatuses : undefined) : undefined} />}
+        <div id="workspace-panel-review" role="tabpanel" aria-labelledby="workspace-tab-review" hidden={workspace !== 'review'} className="review-workspace" ref={stage}>
       <section className="stage">
         <div className="player" tabIndex={0} role="region" aria-label={tr('Scene preview')} onClick={e => { if (e.target instanceof HTMLCanvasElement) e.currentTarget.focus({ preventScroll: true }); }}>
           <div ref={frame} className={`frame${show3d ? ' show-3d' : ''}${showTake ? ' show-take' : ''}${view === 'compare' ? ' compare' : ''}`} style={{ '--wipe': `${wipe * 100}%` } as CSSProperties} data-inspect={selectArea || undefined}
@@ -476,7 +446,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
               onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); dragWipe(e); }}
               onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) dragWipe(e); }}
               onKeyDown={e => { if (e.key === 'ArrowLeft') setWipe(w => clamp(w - 0.05, 0.02, 0.98)); else if (e.key === 'ArrowRight') setWipe(w => clamp(w + 0.05, 0.02, 0.98)); }} />
-            <div className="frame-tag">{tr('SC')} {pad2(index + 1)} · {s.short.toUpperCase()}{shownView === '3d' && showTake ? ` · BLENDER ${take.quality.toUpperCase()}` : shownView === '3d' && show3d ? ' · 3D' : shownView === 'look' ? (inLook ? tr(' · 2D IN ITS LOOK') : tr(' · 2D MOCK')) : shownView === 'sketch' || !show3d ? ' · 2D' : ''}</div>
+            <div className="frame-tag">{tr('SC')} {pad2(index + 1)} · {s.short.toUpperCase()}{shownView === '3d' && showTake ? ` · BLENDER ${take.quality.toUpperCase()}` : shownView === '3d' && show3d ? ' · 3D' : shownView === 'look' ? (inLook ? ' · 2D' : tr(' · SKETCH')) : shownView === 'sketch' || !show3d ? tr(' · SKETCH') : ''}</div>
             {wants3d && !show3d && <div className="frame-tag right">{tr('No 3D shot yet')}</div>}
             {shownView === 'look' && !inLook && <div className="frame-tag right">{tr('Not drawn in the look yet')}</div>}
             {!show3d && mockTag && <div className={`frame-tag sides${(ml && !ml.ok && !mj) || outdated ? ' warn' : ''}`} role="status">{mockTag}</div>}
@@ -522,45 +492,53 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
             <span className="views" role="radiogroup" aria-label={tr('Frame shows')}>
               {VIEWS.filter(v => v.id !== 'look' || lookDoc).map(v => <button key={v.id} role="radio" aria-checked={shownView === v.id} title={v.title} onClick={() => setView(v.id)}>{v.label}</button>)}
             </span>
-            <button aria-pressed={voiceOn && !!trackUrl} disabled={!trackUrl} onClick={() => { player.current!.unlock(); setVoiceOn(v => !v); }}
-              title={trackUrl ? (trackReady || !voiceOn ? tr('Play the voice-over with the storyboard') : tr('Loading the voice-over…')) : tr('Generate audio in the Voice-over workspace to hear it here')}>{tr('Voice')}</button>
-            <button aria-pressed={soundOn && soundReady} disabled={!soundReady} onClick={() => { soundPlayer.current!.unlock(); setSoundOn(v => !v); }}
-              title={soundReady ? tr('Play music and effects with the storyboard') : tr('Add audio in the Sound workspace to hear it here')}>{tr('Sound')}</button>
-            <div className="playback-tools">
-            <button onClick={markIn} title={tr('Start an edit note\'s range at the playhead (I)')} aria-label={tr('Mark in (I)')} aria-pressed={!!range}>{tr('In')}</button>
-            <button onClick={markOut} title={tr('End the edit note\'s range at the playhead (O)')} aria-label={tr('Mark out (O)')}>{tr('Out')}</button>
-            <button title={tr('Select area to inspect objects or request changes')} aria-pressed={selectArea} onClick={() => { if (selectArea) closeInspect(); else { setSelectArea(true); setPlaying(false); } invalidate(); }}>{tr('Inspect')}</button>
-            <button title={tr('Repeat the selected scene instead of advancing to the next one')} aria-pressed={loop} onClick={() => setLoop(l => !l)}>{tr('Loop scene')}</button>
-            <button title={tr('Overlay composition guides on the preview')} aria-pressed={guides} onClick={() => setGuides(g => !g)}>{tr('Guides')}</button>
-            <label className="playback-speed">
-              <span>{tr('Speed')}</span>
-              <input type="range" min={0.25} max={2} step={0.05} value={speed}
-                aria-label={tr('Playback speed')} aria-valuetext={`${speed}×`}
-                onChange={e => setSpeed(Number(e.target.value))} />
-              <output>{Number(speed.toFixed(2))}×</output>
-            </label>
-            <button onClick={() => setSpeed(1)} disabled={speed === 1} title={tr('Reset playback speed to normal')}>{tr('Reset speed')}</button>
-            </div>
+            <TrackMenu tracks={AUDIO_TRACKS.map(t => {
+              const has = t.id === 'voice' ? !!trackUrl : soundHas.includes(t.id);
+              return { ...t, has, why: has ? '' : t.id === 'voice' ? tr('Generate it in Voice-over') : tr('Add it in Sound') };
+            })} on={tracksOn} onChange={next => { player.current!.unlock(); soundPlayer.current!.unlock(); setTracksOn(next); }} />
+            <button className="icon" aria-pressed={full} title={full ? tr('Exit full screen (F)') : tr('Full screen (F)')} aria-label={full ? tr('Exit full screen') : tr('Full screen')} onClick={toggleFull}>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">{full
+                ? <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" />
+                : <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" />}</svg>
+            </button>
           </div>
-          <div className="vo"><span className="vo-tag">{tr('VO')}</span><p className={current?.pause ? 'pause' : ''}>{current?.text}</p></div>
-          {here.map(n => (
-            <div key={n.id} className={`vo edit-now${n.done ? ' done' : ''}`}>
-              <span className="vo-tag">{tr('NOTE')} {n.n}</span>
-              <p>{n.text}{n.done && <span className="hint"> {tr('· addressed')}{n.done.reply ? `: ${n.done.reply}` : ''}</span>}{!n.done && n.declined && <span className="hint"> {tr('· declined:')} {n.declined.reason}</span>}</p>
-            </div>
-          ))}
 
         </div>
 
-        <div className="scene-inspector">
-          <Tabs<'notes' | 'edit' | 'shot' | 'voice'> id="inspector" label={tr('Selected scene')} items={[{ id: 'notes', label: tr('Scene details') }, { id: 'edit', label: tr('Edit scene') }, { id: 'shot', label: tr('Build & renders') }, { id: 'voice', label: tr('Voice timing') }]} value={inspector} onChange={setInspector} />
-          <div id="inspector-panel-edit" role="tabpanel" aria-labelledby="inspector-tab-edit" hidden={inspector !== 'edit'}>
-          {inspector === 'edit' && <SceneEditor doc={doc} index={index} onRefresh={onRefresh} />}
-          </div>
-          <div id="inspector-panel-shot" role="tabpanel" aria-labelledby="inspector-tab-shot" hidden={inspector !== 'shot'}>
-          <ShotPanel doc={doc} index={index} compiled={c} onPatch={onPatch} onRefresh={onRefresh} onSeek={goTo} />
-          </div>
-          <div id="inspector-panel-notes" role="tabpanel" aria-labelledby="inspector-tab-notes" hidden={inspector !== 'notes'}>
+      </section>
+      <section className="review-timeline" aria-label={tr('Timeline')}>
+        <div className="chapters" aria-label={tr('Chapters')}>
+          {doc.chapters.map((h, k) => {
+            const start = chapterStart(doc, h.id), end = chapterEnd(doc, h.id);
+            return <button key={h.id} type="button" className={k === chapterIndex ? 'on' : ''} style={{ width: `${(end - start) / doc.duration * 100}%` }} title={`${timecode(start)} ${h.title}`} aria-label={`Chapter ${k + 1}: ${h.title}, ${timecode(start)}`} onClick={() => seek(start)}>{h.name}</button>;
+          })}
+        </div>
+        <div className="track" ref={track} role="slider" tabIndex={0} aria-label={tr('Timeline position')} aria-valuemin={0} aria-valuemax={doc.duration} aria-valuenow={second} aria-valuetext={`${timecode(second)}, scene ${index + 1}, ${s.title}`}
+          onPointerDown={e => { track.current!.setPointerCapture(e.pointerId); scrub(e); }}
+          onPointerMove={e => { if (track.current!.hasPointerCapture(e.pointerId)) scrub(e); }}
+          onKeyDown={e => {
+            const by = e.shiftKey ? 1 : 5;
+            if (e.key === 'ArrowRight') seek(T.current + by); else if (e.key === 'ArrowLeft') seek(T.current - by);
+            else if (e.key === 'Home') seek(0); else if (e.key === 'End') seek(doc.duration); else return;
+            e.preventDefault();
+          }}>
+          {doc.scenes.map((x, i) => (
+            <div key={x.id} className={`seg${x.hero ? ' hero' : ''}${x.new ? ' new' : ''}${i === index ? ' on' : ''}`} style={{ width: `${durationOf(x) / doc.duration * 100}%`, '--cat': doc.categories[x.category]?.color } as CSSProperties} title={`${pad2(i + 1)} ${x.title} · ${timecode(x.start)}–${timecode(x.end)}`}>
+              <span className="n">{pad2(i + 1)}</span><span className="st">{x.short}</span>
+              {(compiled[i] || takes[i]) && <span className="b3">3D</span>}
+            </div>
+          ))}
+          <div className="playhead" ref={playhead} />
+        </div>
+        <div className="ticks">
+          {Array.from({ length: Math.floor(doc.duration / 60) + 1 }, (_, k) => <span key={k} style={{ left: `${k * 60 / doc.duration * 100}%` }}>{timecode(k * 60)}</span>)}
+        </div>
+      </section>
+
+      </div>
+
+      <div id="workspace-panel-plan" role="tabpanel" aria-labelledby="workspace-tab-plan" hidden={workspace !== 'plan'}>
+      <Disclosure board={doc.id} name="plan-scene" title={`Selected scene · ${pad2(index + 1)} ${s.title}`} defaultOpen className="selected-scope">
         <aside className="notes" aria-label={tr('Scene notes')} style={{ '--cat': cat?.color } as CSSProperties}>
           <div className="n-head"><span className="n-num">{tr('Scene')} {pad2(index + 1)} · {cat?.label}</span><span>{timecode(s.start)}–{timecode(s.end)} · {dur} s</span></div>
           <h2 className="n-title">{s.title}{s.hero && <span className="badge">{tr('Hero shot')}</span>}{s.new && <span className="badge new">{tr('New')}</span>}</h2>
@@ -580,8 +558,49 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
           <div className="blk"><h3>{tr('Composition')}</h3><p className="comp">{s.composition}</p></div>
           {!!s.keep?.length && <div className="blk"><h3>{tr('Must keep, in any look')}</h3><ul>{s.keep.map(k => <li key={k}>{k}</li>)}</ul></div>}
         </aside>
+      </Disclosure>
+      {workspace === 'plan' && <PlanPanel doc={doc} index={index} onRefresh={onRefresh} onSeek={goTo} />}
+      </div>
+
+      <div id="workspace-panel-sketch" role="tabpanel" aria-labelledby="workspace-tab-sketch" hidden={workspace !== 'sketch'}>
+        <div className="sec-head"><h2 className="sec">{tr('Sketch')}</h2><p>{tr('Review layout and timing in a simple 2D draft. Produce the styled version in 2D animatic.')}</p></div>
+        <Disclosure board={doc.id} name="sketch-sequence" title={tr('Whole sequence')} defaultOpen className="animatic-scope sequence-scope">
+          <div role="region" aria-label={tr('Whole sequence')}>
+          <AnimaticPanel scope="sequence" doc={doc} index={index} run={sketch} onRefresh={onRefresh} onWatch={() => { setView('sketch'); goTo(index); }} />
           </div>
-          <div id="inspector-panel-voice" role="tabpanel" aria-labelledby="inspector-tab-voice" hidden={inspector !== 'voice'}>
+        </Disclosure>
+        <Disclosure board={doc.id} name="sketch-scene" title={`Selected scene · ${pad2(index + 1)} ${s.title}`} defaultOpen className="animatic-scope selected-scope">
+          <div role="region" aria-label={tr('Selected scene')}>
+          <AnimaticPanel scope="scene" doc={doc} index={index} run={sketch} onRefresh={onRefresh} onWatch={() => { setView('sketch'); goTo(index); }} />
+          </div>
+        </Disclosure>
+      </div>
+
+      <div id="workspace-panel-animatic" role="tabpanel" aria-labelledby="workspace-tab-animatic" hidden={workspace !== 'animatic'}>
+      <div className="sec-head"><h2 className="sec">{tr('2D animatic')}</h2><p>{tr('Set the sequence’s visual language, then refine the selected scene.')}</p></div>
+      <Disclosure board={doc.id} name="animatic-sequence" title={tr('Whole sequence')} description={`${doc.scenes.length} scenes · Shared visual language, style, and production`} defaultOpen className="animatic-scope sequence-scope">
+        <div role="region" aria-label={tr('Whole sequence')}>
+          <LookProduction scope="sequence" doc={doc} index={index} run={look2d} onRefresh={onRefresh} onWatch={() => { setView('look'); goTo(index); }} onChoose={() => openWorkspace('look')} />
+        </div>
+      </Disclosure>
+      <Disclosure board={doc.id} name="animatic-scene" title={`Selected scene · ${pad2(index + 1)} ${s.title}`} description={tr('Preview, visual direction, and changes for this scene only. Select a different scene in the strip above.')} defaultOpen className="animatic-scope selected-scope">
+        <div role="region" aria-label={tr('Selected scene')}>
+          <LookProduction scope="scene" doc={doc} index={index} run={look2d} onRefresh={onRefresh} onWatch={() => { setView('look'); goTo(index); }} onChoose={() => openWorkspace('look')} />
+        </div>
+      </Disclosure>
+      <AnimaticReview doc={doc} index={index} onSeek={t => { setView('look'); seekTo(t); }} />
+      </div>
+
+      <div id="workspace-panel-sequence" role="tabpanel" aria-labelledby="workspace-tab-sequence" hidden={workspace !== 'sequence'}>
+      {planWarning}
+      <Disclosure board={doc.id} name="sequence-scene" title={`Selected scene · ${pad2(index + 1)} ${s.title}`} description={tr('Build this scene in 3D and its renders.')} defaultOpen className="selected-scope">
+          <ShotPanel doc={doc} index={index} compiled={c} onPatch={onPatch} onRefresh={onRefresh} onSeek={goTo} />
+      </Disclosure>
+      <SequencePanel doc={doc} index={index} onPatch={onPatch} onRefresh={onRefresh} onSeek={goTo} onSeekTime={seekTo} selectedNote={selectedNote} onSelectNote={setSelectedNote} />
+      </div>
+
+      <div id="workspace-panel-voice" role="tabpanel" aria-labelledby="workspace-tab-voice" hidden={workspace !== 'voice'}>
+      <Disclosure board={doc.id} name="voice-scene" title={`Selected scene · ${pad2(index + 1)} ${s.title}`} description={tr('Speed and pauses, sentence by sentence.')} className="selected-scope">
             <aside className="notes" aria-label={tr('Voice timing')}>
               <div className="n-head"><span className="n-num">{tr('Scene')} {pad2(index + 1)} {tr('Voice Timing')}</span></div>
               <h2 className="n-title">{tr('Per-sentence speed & pauses')}</h2>
@@ -609,162 +628,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
                 })}
               </div>
             </aside>
-          </div>
-        </div>
-      </section>
-      <section className="review-timeline" aria-labelledby="tl-h">
-        <div className="sec-head">
-          <h2 className="sec" id="tl-h">{tr('Timeline')}</h2>
-          <details className="timeline-key" open={timelineKeyOpen}><summary onClick={e => { e.preventDefault(); setTimelineKeyOpen(!timelineKeyOpen); }}>{tr('Timeline key')}</summary><div className="cats">
-            {Object.values(doc.categories).map(k => <span key={k.label} style={{ '--cat': k.color } as CSSProperties}>{k.label}</span>)}
-            <span className="hero">{tr('Hero shot')}</span><span className="new">{tr('New in this cut')}</span><span className="built">{tr('Built in 3D')}</span>
-          </div></details>
-        </div>
-        <div className="chapters" aria-label={tr('Chapters')}>
-          {doc.chapters.map((h, k) => {
-            const start = chapterStart(doc, h.id), end = chapterEnd(doc, h.id);
-            return <button key={h.id} type="button" className={k === chapterIndex ? 'on' : ''} style={{ width: `${(end - start) / doc.duration * 100}%` }} title={`${timecode(start)} ${h.title}`} aria-label={`Chapter ${k + 1}: ${h.title}, ${timecode(start)}`} onClick={() => seek(start)}>{h.name}</button>;
-          })}
-        </div>
-        <div className="track" ref={track} role="slider" tabIndex={0} aria-label={tr('Timeline position')} aria-valuemin={0} aria-valuemax={doc.duration} aria-valuenow={second} aria-valuetext={`${timecode(second)}, scene ${index + 1}, ${s.title}`}
-          onPointerDown={e => { track.current!.setPointerCapture(e.pointerId); scrub(e); }}
-          onPointerMove={e => { if (track.current!.hasPointerCapture(e.pointerId)) scrub(e); }}
-          onKeyDown={e => {
-            const by = e.shiftKey ? 1 : 5;
-            if (e.key === 'ArrowRight') seek(T.current + by); else if (e.key === 'ArrowLeft') seek(T.current - by);
-            else if (e.key === 'Home') seek(0); else if (e.key === 'End') seek(doc.duration); else return;
-            e.preventDefault();
-          }}>
-          {doc.scenes.map((x, i) => (
-            <div key={x.id} className={`seg${x.hero ? ' hero' : ''}${x.new ? ' new' : ''}${i === index ? ' on' : ''}`} style={{ width: `${durationOf(x) / doc.duration * 100}%`, '--cat': doc.categories[x.category]?.color } as CSSProperties} title={`${pad2(i + 1)} ${x.title} · ${timecode(x.start)}–${timecode(x.end)}`}>
-              <span className="n">{pad2(i + 1)}</span><span className="st">{x.short}</span>
-              {(compiled[i] || takes[i]) && <span className="b3">3D</span>}
-            </div>
-          ))}
-          <div className="playhead" ref={playhead} />
-        </div>
-        {!!manifest?.clips.length && <div className="voice-lane" aria-label={tr('Voice track')}>
-          {manifest.clips.map(c => {
-            const slot = c.slot ?? c.seconds, over = slot > 0 && c.seconds > slot + 0.1;
-            return (
-              <button key={c.id} className={`voice-clip${over ? ' warn' : ''}`} style={{ left: `${c.start / doc.duration * 100}%`, width: `${slot / doc.duration * 100}%` }}
-                title={`${c.text}\n${c.seconds.toFixed(1)} s spoken in a ${slot.toFixed(1)} s slot${over ? ` — overruns by ${(c.seconds - slot).toFixed(1)} s` : ''}`}
-                onClick={() => {
-                  const at = doc.scenes.findIndex(sc => sc.narration.some(n => n.id === c.id));
-                  goTo(at >= 0 ? at : Math.max(0, doc.scenes.findIndex(sc => sc.end > c.start)));
-                  setInspector('voice');
-                }}>
-                {c.text}
-              </button>
-            );
-          })}
-        </div>}
-        <div ref={lane} className={`edit-lane${editNotes.length || range ? '' : ' bare'}`} style={{ '--rows': laneRows } as CSSProperties} aria-label={tr('Edit notes on the timeline')}
-          onPointerDown={laneDown} onPointerMove={laneMove} onPointerUp={laneUp} onPointerCancel={() => { dragFrom.current = null; }}>
-          {editNotes.map(n => (
-            <button key={n.id} type="button" data-note={n.id} className={`edit-band${n.done ? ' done' : ''}${selectedNote === n.id ? ' on' : ''}`}
-              style={{ left: `${n.start / doc.duration * 100}%`, width: `${(n.end - n.start) / doc.duration * 100}%`, '--row': rows.get(n.id) ?? 0 } as CSSProperties}
-              title={`Note ${n.n} · ${timecodeTenths(n.start)}–${timecodeTenths(n.end)}${n.done ? ' · addressed' : ''}\n${n.text}`}
-              aria-label={`Edit note ${n.n}, ${timecodeTenths(n.start)} to ${timecodeTenths(n.end)}${n.done ? ', addressed' : ''}: ${n.text}`}
-              // The pointer is the lane's; this is for the keyboard (Enter or Space on a focused band).
-              onClick={e => { if (e.detail === 0) pickNote(n); }}>
-              <span>{n.n}</span>
-            </button>
-          ))}
-          {range && (range.end === null
-            ? <div className="edit-in" style={{ left: `${range.start / doc.duration * 100}%` }} aria-hidden="true" />
-            : <div className="edit-band pending" style={{ left: `${range.start / doc.duration * 100}%`, width: `${(range.end - range.start) / doc.duration * 100}%`, '--row': 0 } as CSSProperties} aria-hidden="true" />)}
-          {!editNotes.length && !range && <span className="edit-hint">{tr('Drag here, or press I and O at the playhead, to mark a range and write an edit note')}</span>}
-        </div>
-        {range && (range.end === null
-          ? <p className="hint edit-wait">{tr('In at')} {timecodeTenths(range.start)}{tr('. Press O (or Out) where the range ends; Esc cancels.')}</p>
-          : (
-            <div className="edit-composer">
-              <div className="field-label">{tr('New edit note')}<span>{timecodeTenths(range.start)}–{timecodeTenths(range.end)} · {pending!.where} {tr('· frames')} {pending!.first}–{pending!.last}</span></div>
-              <textarea autoFocus rows={2} value={noteText} onChange={e => setNoteText(e.target.value)} aria-label={tr('What should change in this range')}
-                onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); addNote(); } else if (e.key === 'Escape') setRange(null); }}
-                placeholder={tr('What should change here? e.g. The push-in is too fast; hold on slot 4 a beat longer before the cut.')} />
-              <div className="actions">
-                <button className="go" onClick={addNote} disabled={!noteText.trim()}>{tr('Add note')}</button>
-                <button className="quiet" onClick={() => setRange(null)}>{tr('Cancel')}</button>
-                <span className="hint">{tr('⌘↩ adds it. The next run on the whole video in Blender addresses it.')}</span>
-              </div>
-            </div>
-          ))}
-        <div className="ticks">
-          {Array.from({ length: Math.floor(doc.duration / 60) + 1 }, (_, k) => <span key={k} style={{ left: `${k * 60 / doc.duration * 100}%` }}>{timecode(k * 60)}</span>)}
-        </div>
-      </section>
-
-      <p className="keyboard-hint"><kbd>{tr('Space')}</kbd> {tr('play / pause')} <span>·</span> <kbd>←</kbd> <kbd>→</kbd> {tr('scenes')} <span>·</span> <kbd>I</kbd> <kbd>O</kbd> {tr('mark an edit range')} <span>{tr('Click the preview to use shortcuts')}</span></p>
-      <AnimaticReview doc={doc} index={index} onSeek={t => { setView('look'); seekTo(t); }} />
-      </div>
-
-      <div id="workspace-panel-plan" role="tabpanel" aria-labelledby="workspace-tab-plan" hidden={workspace !== 'plan'}>
-      {workspace === 'plan' && <PlanPanel doc={doc} index={index} onRefresh={onRefresh} onSeek={goTo} />}
-      </div>
-
-      <div id="workspace-panel-sketch" role="tabpanel" aria-labelledby="workspace-tab-sketch" hidden={workspace !== 'sketch'}>
-        <div className="sec-head"><h2 className="sec">{tr('Sketch')}</h2><p>{tr('Review layout and timing in a simple 2D draft. Produce the styled version in 2D animatic.')}</p></div>
-        <Disclosure board={doc.id} name="sketch-sequence" title={tr('Whole sequence')} defaultOpen className="animatic-scope sequence-scope">
-          <div role="region" aria-label={tr('Whole sequence')}>
-          <AnimaticPanel scope="sequence" doc={doc} index={index} run={sketch} onRefresh={onRefresh} onWatch={() => { setView('sketch'); goTo(index); }} />
-          </div>
-        </Disclosure>
-        <Disclosure board={doc.id} name="sketch-scene" title={`Selected scene · ${pad2(index + 1)} ${s.title}`} defaultOpen className="animatic-scope selected-scope">
-          <div role="region" aria-label={tr('Selected scene')}>
-          <AnimaticPanel scope="scene" doc={doc} index={index} run={sketch} onRefresh={onRefresh} onWatch={() => { setView('sketch'); goTo(index); }} />
-          </div>
-        </Disclosure>
-      </div>
-
-      <div id="workspace-panel-animatic" role="tabpanel" aria-labelledby="workspace-tab-animatic" hidden={workspace !== 'animatic'}>
-      <div className="sec-head"><h2 className="sec">{tr('2D animatic')}</h2><p>{tr('Set the sequence’s visual language, then refine the selected scene.')}</p></div>
-      <Disclosure board={doc.id} name="animatic-sequence" title={tr('Whole sequence')} description={`${doc.scenes.length} scenes · Shared visual language, style, and production`} defaultOpen className="animatic-scope sequence-scope">
-        <div role="region" aria-label={tr('Whole sequence')}>
-          <LookProduction scope="sequence" doc={doc} index={index} run={look2d} onRefresh={onRefresh} onSeek={pick} onWatch={() => { setView('look'); goTo(index); }} onChoose={() => openWorkspace('look')} />
-        </div>
       </Disclosure>
-      <Disclosure board={doc.id} name="animatic-scene" title={`Selected scene · ${pad2(index + 1)} ${s.title}`} description={tr('Preview, visual direction, and changes for this scene only. Select a different scene on the left.')} defaultOpen className="animatic-scope selected-scope">
-        <div role="region" aria-label={tr('Selected scene')}>
-          <LookProduction scope="scene" doc={doc} index={index} run={look2d} onRefresh={onRefresh} onSeek={pick} onWatch={() => { setView('look'); goTo(index); }} onChoose={() => openWorkspace('look')} />
-        </div>
-      </Disclosure>
-      </div>
-
-      <div id="workspace-panel-sequence" role="tabpanel" aria-labelledby="workspace-tab-sequence" hidden={workspace !== 'sequence'}>
-      {planWarning}
-      <SequencePanel doc={doc} index={index} onPatch={onPatch} onRefresh={onRefresh} onSeek={goTo} onSeekTime={seekTo} selectedNote={selectedNote} onSelectNote={setSelectedNote} />
-      </div>
-
-      <div id="workspace-panel-scenes" role="tabpanel" aria-labelledby="workspace-tab-scenes" hidden={workspace !== 'scenes'}>
-      <section aria-labelledby="board-h">
-        <div className="sec-head"><h2 className="sec" id="board-h">{tr('All scenes')}</h2><p>{tr('Select a frame to load it in the player.')}</p></div>
-        <div className="cards">
-          {doc.scenes.map((x, i) => {
-            const k = doc.categories[x.category];
-            return (
-              <button key={x.id} type="button" className={`card${i === index ? ' on' : ''}`} style={{ '--cat': k?.color } as CSSProperties} onClick={() => goTo(i)}
-                aria-label={`Scene ${i + 1}: ${x.title}, ${timecode(x.start)} to ${timecode(x.end)}${x.new ? ', new' : ''}${takes[i] ? ', rendered in Blender' : compiled[i] ? ', built in 3D' : ''}`}>
-                <div className="thumb">
-                  <canvas ref={el => { thumbs.current[i] = el; }} aria-hidden="true" />
-                  {takes[i]
-                    ? <img src={takeFrameUrl(names[i], takes[i]!, takeFrame(takes[i]!, x.thumb * durationOf(x)))} alt="" loading="lazy" />
-                    : shotThumbs[i] && compiled[i] && <img src={shotThumbs[i]} alt="" />}
-                  {takes[i] ? <span className="badge solid">{tr('Blender')}</span> : compiled[i] && <span className="badge solid">3D</span>}
-                </div>
-                <div className="card-meta"><span className="c">{pad2(i + 1)} · {k?.label}</span><span>{timecode(x.start)}–{timecode(x.end)}</span></div>
-                <h3>{x.title}{x.hero && <span className="badge">{tr('Hero')}</span>}{x.new && <span className="badge new">{tr('New')}</span>}</h3>
-                <p>{x.onScreen.join(' · ')}</p>
-                {!!x.shot?.gaps?.length && <p className="gapcount">{x.shot.gaps.length} {tr('renderer gap')}{x.shot.gaps.length === 1 ? '' : 's'}</p>}
-              </button>
-            );
-          })}
-        </div>
-      </section>
-      </div>
-
-      <div id="workspace-panel-voice" role="tabpanel" aria-labelledby="workspace-tab-voice" hidden={workspace !== 'voice'}>
       <VoicePanel selectedIndex={index} active={workspace === 'voice'} onBoardRefresh={onRefresh} doc={doc} status={voice.status} statusError={voice.error} onPatch={onPatch} onRefresh={voice.refresh} onSeek={seekTo} />
       </div>
       <div id="workspace-panel-sound" role="tabpanel" aria-labelledby="workspace-tab-sound" hidden={workspace !== 'sound'}>

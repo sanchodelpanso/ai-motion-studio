@@ -1,12 +1,11 @@
 import { tr } from '../i18n/index.ts';
 import { useUIState } from './ui-state.tsx';
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { type CSSProperties } from 'react';
 import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
 
 export const WORKSPACES = [
   { id: 'review', label: tr('Review') },
   { id: 'plan', label: tr('Plan') },
-  { id: 'scenes', label: tr('All scenes') },
   { id: 'sketch', label: tr('Sketch') },
   { id: 'animatic', label: tr('2D animatic') },
   { id: 'sequence', label: tr('3D sequence') },
@@ -39,52 +38,58 @@ export function Tabs<T extends string>({ id, label, items, value, onChange }: {
   </div>;
 }
 
-export function SceneNavigator({ doc, index, built, onSelect, statuses }: {
-  statuses?: { label: string; detail: string; tone: string }[];
-  doc: StoryboardDoc; index: number; built: boolean[]; onSelect(index: number): void;
-}) {
-  const [query, setQuery] = useUIState(doc.id, 'scene-search', '');
-  const [chapter, setChapter] = useUIState(doc.id, 'scene-chapter', '', v => !v || doc.chapters.some(c => c.id === v));
-  const list = useRef<HTMLDivElement>(null);
-  const needle = query.trim().toLocaleLowerCase();
-  const scenes = doc.scenes.map((scene, i) => ({ scene, i })).filter(({ scene, i }) =>
-    (!chapter || scene.chapter === chapter) && `${pad2(i + 1)} ${scene.title} ${scene.short} ${doc.categories[scene.category]?.label}`.toLocaleLowerCase().includes(needle));
-  useEffect(() => {
-    const root = list.current;
-    if (!root) return;
-    const reveal = () => {
-      const current = root.querySelector<HTMLElement>('[aria-current="true"]');
-      if (!current) return;
-      const a = root.getBoundingClientRect(), b = current.getBoundingClientRect();
-      if (b.left < a.left) root.scrollLeft -= a.left - b.left;
-      else if (b.right > a.right) root.scrollLeft += b.right - a.right;
-      if (b.top < a.top) root.scrollTop -= a.top - b.top;
-      else if (b.bottom > a.bottom) root.scrollTop += b.bottom - a.bottom;
-    };
-    reveal();
-    const observer = new ResizeObserver(reveal);
-    observer.observe(root);
-    return () => observer.disconnect();
-  }, [index, query, chapter]);
+/** A chip in the right half of the strip opens its tooltip leftwards, so it stays on screen. */
+function flipTip(e: { currentTarget: HTMLElement }) {
+  const chip = e.currentTarget, strip = chip.parentElement!.getBoundingClientRect(), r = chip.getBoundingClientRect();
+  chip.dataset.tip = r.left + r.width / 2 > strip.left + strip.width / 2 ? 'left' : 'right';
+}
 
-  return <aside className="scene-browser" aria-label={tr('Scene navigator')}>
-    <div className="scene-browser-heading"><h2>{tr('Scenes')}</h2><span>{doc.scenes.length}</span></div>
-    <div className="scene-search">
-      <input type="search" aria-label={tr('Search scenes')} placeholder={tr('Search scenes…')} value={query} onChange={e => setQuery(e.target.value)} />
-      <select aria-label={tr('Filter scenes by chapter')} value={chapter} onChange={e => setChapter(e.target.value)}>
-        <option value="">{tr('All chapters')}</option>
-        {doc.chapters.map((c, i) => <option key={c.id} value={c.id}>{i + 1}. {c.title}</option>)}
-      </select>
+export type SceneStatus = { label: string; detail: string; tone: string };
+
+/**
+ * The scenes as a strip of chips above the workspace, each with what it says about the scene in this workspace
+ * and a coloured line for its tone. Collapsed, it keeps the scene in hand and steps to its neighbours.
+ */
+export function SceneStrip({ doc, index, onSelect, statuses, summary }: {
+  doc: StoryboardDoc; index: number; onSelect(index: number): void;
+  /** What each scene is in this workspace; left out, a chip says its time and length. */
+  statuses?: SceneStatus[];
+  summary?: string;
+}) {
+  const [open, setOpen] = useUIState(doc.id, 'section.scene-strip', true);
+  const s = doc.scenes[index];
+  const ready = statuses?.filter(x => x.tone === 'ready').length ?? 0;
+  const left = statuses ? statuses.length - ready : 0;
+  const line = summary ?? (statuses ? `${ready} ${tr('of')} ${doc.scenes.length} ${tr('ready')}${left ? ` · ${left} ${tr('to do')}` : ''}` : `${doc.scenes.length} ${tr('scenes')}`);
+  return <nav className={`scene-strip${open ? '' : ' closed'}`} aria-label={tr('Scenes')}>
+    <div className="scene-strip-head">
+      <button type="button" className="scene-strip-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span aria-hidden="true" className="chev">›</span>
+        <strong>{tr('Scenes')}</strong>
+        <span className="hint">{line}</span>
+      </button>
+      <span className="scene-strip-here"><span className="n">{pad2(index + 1)}</span> {s.short || s.title}</span>
+      <span className="scene-strip-step">
+        <button type="button" className="quiet" disabled={index === 0} aria-label={tr('Previous scene')} onClick={() => onSelect(index - 1)}>‹</button>
+        <button type="button" className="quiet" disabled={index === doc.scenes.length - 1} aria-label={tr('Next scene')} onClick={() => onSelect(index + 1)}>›</button>
+      </span>
     </div>
-    <div className="scene-list" ref={list}>
-      {scenes.map(({ scene, i }) => <button key={scene.id} className="scene-item" aria-current={i === index ? 'true' : undefined}
-        title={statuses?.[i]?.detail} aria-label={`Go to scene ${i + 1}: ${scene.title}${statuses?.[i] ? `, ${statuses[i].label}` : ''}`} onClick={() => onSelect(i)} style={{ '--cat': doc.categories[scene.category]?.color } as CSSProperties}>
-        <span className="scene-number">{pad2(i + 1)}</span>
-        <span className="scene-copy"><strong>{scene.short || scene.title}</strong><span>{timecode(scene.start)} <span aria-hidden="true">·</span> {durationOf(scene).toFixed(1)}s{scene.hero ? tr(' · Hero') : ''}</span>{statuses?.[i] && <span className={`scene-status ${statuses[i].tone}`}>{statuses[i].label}</span>}</span>
-        {!statuses && built[i] && <span className="scene-built" title={tr('Built in 3D')}>3D</span>}
-      </button>)}
-      {!scenes.length && <div className="scene-empty"><p>{tr('No scenes found.')}</p><button className="quiet" onClick={() => { setQuery(''); setChapter(''); }}>{tr('Clear filters')}</button></div>}
-    </div>
-    <div className="scene-browser-footer">{tr('Scene')} {pad2(index + 1)} {tr('of')} {doc.scenes.length}{!statuses && <span>{built.filter(Boolean).length} {tr('ready in 3D')}</span>}</div>
-  </aside>;
+    {open && <div className="seq-shots scene-strip-chips" role="group" aria-label={tr('Scenes')}>
+      {doc.scenes.map((scene, i) => {
+        const st = statuses?.[i];
+        const more = st?.detail.split(' · ').filter(x => x && !st.label.split(' · ').includes(x)) ?? [];
+        return <button key={scene.id} type="button" className={`chip${st ? ` ${st.tone}` : ''}`} aria-pressed={i === index}
+          aria-describedby={`scene-tip-${scene.id}`} style={{ '--cat': doc.categories[scene.category]?.color } as CSSProperties}
+          onMouseEnter={flipTip} onFocus={flipTip} onClick={() => onSelect(i)}>
+          <span className="n">{pad2(i + 1)}</span>{scene.short || scene.title}
+          <span className="chip-tip" role="tooltip" id={`scene-tip-${scene.id}`}>
+            <strong>{pad2(i + 1)} {scene.title}</strong>
+            {st && <span className={`chip-status ${st.tone}`}>{st.label}</span>}
+            {more.map(x => <span key={x}>{x}</span>)}
+            <span className="when">{timecode(scene.start)}–{timecode(scene.end)} · {durationOf(scene).toFixed(1)}s{scene.hero ? tr(' · Hero') : ''}</span>
+          </span>
+        </button>;
+      })}
+    </div>}
+  </nav>;
 }
