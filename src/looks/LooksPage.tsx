@@ -174,6 +174,41 @@ function ExportLibrary() {
   );
 }
 
+/** One look's version as a page of its own: the drawn applications in a grid, with no words. */
+function ExportLook({ look, v }: { look: LibraryLook; v: LookVersion }) {
+  const [progress, setProgress] = useState<LibraryExportProgress | null>(null);
+  const [result, setResult] = useState<LibraryExportResult | null>(null);
+  const [error, setError] = useState('');
+  const abort = useRef<AbortController | null>(null);
+  useEffect(() => { setResult(null); setError(''); }, [look.id, v.id]);
+  const start = async () => {
+    setError(''); setResult(null);
+    abort.current = new AbortController();
+    try {
+      // The size and speed set for the library's export.
+      const { width, fps } = store.get(EXPORT_KEY, { width: 640, fps: 15 });
+      setResult(await exportLibrary({ width, fps, look: look.id, version: v.id }, { signal: abort.current.signal, onProgress: setProgress }));
+    } catch (e) {
+      setError((e as Error).name === 'AbortError' ? 'Export cancelled.' : (e as Error).message);
+    } finally {
+      abort.current = null;
+      setProgress(null);
+    }
+  };
+  return (
+    <span className="looks-export-one">
+      {progress
+        ? <>
+          <span className="hint">{progress.clip < progress.clips ? `${progress.clip + 1} of ${progress.clips}` : tr('Writing the page')}</span>
+          <button type="button" className="quiet stop" onClick={() => abort.current?.abort()}>{tr('Stop')}</button>
+        </>
+        : <button type="button" className="quiet" onClick={start} title={tr('This version\'s drawn applications as looping animated WebPs, in a grid on a page with no words')}>{tr('Export page')}</button>}
+      {result && <a className="hint" href={result.url} target="_blank" rel="noreferrer" title={result.dir}>{tr('Open the page')} · {kb(result.bytes)}</a>}
+      {error && <span className="error">{error}</span>}
+    </span>
+  );
+}
+
 const WEBGL_KEY = 'cs-motion.looks.webgl-open';
 
 /** The experimental WebGL renderer tried on this version's applications: opened on demand, as it takes a GPU context. */
@@ -449,7 +484,10 @@ export default function LooksPage() {
                 <section className="looks-showcase" aria-labelledby="looks-2d-h">
                   <div className="looks-showcase-head">
                     <h2 className="sec" id="looks-2d-h">2D</h2>
-                    {v.sketch ? <label className="check"><input type="checkbox" checked={playing} onChange={e => setPlaying(e.target.checked)} /> {tr('Play')}</label>
+                    {v.sketch ? <span className="looks-showcase-tools">
+                      <ExportLook look={look} v={v} />
+                      <label className="check"><input type="checkbox" checked={playing} onChange={e => setPlaying(e.target.checked)} /> {tr('Play')}</label>
+                    </span>
                       : <span className="hint">{tr('Each application drawn as a short loop in the look: quick and cheap, and what the 3D build follows.')}</span>}
                   </div>
                   {v.sketch && (

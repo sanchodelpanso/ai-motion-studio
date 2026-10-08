@@ -1,11 +1,12 @@
 // Exporting the look library's 2D showcases as a page to share: every look's current version, each drawn
 // application rendered frame by frame (as a storyboard video is), encoded to H.264 here with WebCodecs and sent
 // to the dev server, which turns it into a looping animated WebP and, at the end, writes the page beside them.
+// Given one look's version, only its applications, on a page with no words: a grid of the clips.
 import { encoderConfig, yieldTask } from '../storyboard/export-video.ts';
 import { SKETCH_FONTS, drawSketch } from '../storyboard/sketches/index.ts';
-import { currentVersion, libraryApi, showcaseDoc } from './library.ts';
+import { currentVersion, libraryApi, showcaseDoc, type LibraryLook } from './library.ts';
 
-export interface LibraryExportSettings { width: number; fps: number }
+export interface LibraryExportSettings { width: number; fps: number; look?: string; version?: string }
 export interface LibraryExportProgress { clip: number; clips: number; look: string; title: string }
 export interface LibraryExportResult { dir: string; url: string; clips: number; bytes: number }
 
@@ -15,24 +16,25 @@ const json = async <T>(r: Response): Promise<T> => {
   return body as T;
 };
 
-export async function exportLibrary({ width, fps }: LibraryExportSettings, { signal, onProgress }: { signal?: AbortSignal; onProgress?(p: LibraryExportProgress): void } = {}): Promise<LibraryExportResult> {
+export async function exportLibrary({ width, fps, look: only, version }: LibraryExportSettings, { signal, onProgress }: { signal?: AbortSignal; onProgress?(p: LibraryExportProgress): void } = {}): Promise<LibraryExportResult> {
   const height = Math.round(width * 9 / 16 / 2) * 2;
   // Encoded generously: the server compresses it again, and that pass should start from a clean picture.
   const config = await encoderConfig(width, height, fps, Math.round(width * height * fps * 0.4));
   await Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).catch(() => undefined);
 
-  // What there is to export: each look's current version, its applications drawn in 2D.
-  const looks = await Promise.all((await libraryApi.list()).map(l => libraryApi.get(l.id)));
+  // What there is to export: each look's current version (or the one look's version asked for), its applications
+  // drawn in 2D.
+  const looks: LibraryLook[] = only ? [await libraryApi.get(only)] : await Promise.all((await libraryApi.list()).map(l => libraryApi.get(l.id)));
   const todo = looks.flatMap(l => {
-    const v = currentVersion(l);
+    const v = only && version ? l.versions.find(x => x.id === version) : currentVersion(l);
     if (!v?.sketch) return [];
     const doc = showcaseDoc(l, v);
     return v.applications.flatMap((a, index) => v.sketch!.scenes[a.id] ? [{ look: l, doc, index, app: a }] : []);
   });
-  if (!todo.length) throw new Error('No look has a 2D drawing yet.');
+  if (!todo.length) throw new Error(only ? 'This version has no 2D drawing yet.' : 'No look has a 2D drawing yet.');
 
   const { id } = await fetch('/api/library/export/start', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ width, height, fps }),
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ width, height, fps, ...(only && { look: only, version }) }),
   }).then(r => json<{ id: string }>(r));
   const canvas = Object.assign(document.createElement('canvas'), { width, height });
   const c = canvas.getContext('2d')!;

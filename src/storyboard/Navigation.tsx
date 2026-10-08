@@ -14,6 +14,7 @@ export const WORKSPACES = [
   { id: 'sound', label: tr('Sound') },
   { id: 'look', label: tr('Look & style') },
   { id: 'thumbnails', label: tr('Thumbnails') },
+  { id: 'tags', label: 'Tag Explorer' },
   { id: 'final', label: tr('Final review') },
   { id: 'export', label: tr('Export') },
   { id: 'production', label: tr('Production notes') },

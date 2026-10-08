@@ -1,5 +1,6 @@
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
 import type { VisualReviewRun, VisualReviewStatus } from './animatic-review.ts';
+import type { TagGenerateRequest, TagGeneration, TagScore, TagScoreRequest } from './tag-explorer.ts';
 // The storyboard page's side of /api/storyboards and /api/shots. A shot is built by an agent in the dev
 // server, so it keeps going if the page is closed; the page follows it by polling for new events.
 import type { AgentEvent, AgentProgress } from '../agents/agent-events.ts';
@@ -146,6 +147,12 @@ export const boardApi = {
   remove: (name: string) => fetch(`/api/storyboards/${encodeURIComponent(name)}`, { method: 'DELETE' }).then(r => json<{ removed: string[] }>(r)),
   /** Everything running for it, and how each kind of work last ended. */
   activity: (name: string) => fetch(`/api/storyboards/${encodeURIComponent(name)}/activity`).then(r => json<ActivityStatus>(r)),
+};
+
+/** AI tag ideas and TubeBuddy scores. Neither results nor credentials are written to the storyboard. */
+export const tagExplorerApi = {
+  generate: (name: string, request: TagGenerateRequest) => fetch(`/api/storyboards/${encodeURIComponent(name)}/tags/generate`, send('POST', request)).then(r => json<TagGeneration>(r)),
+  score: (name: string, request: TagScoreRequest, signal?: AbortSignal) => fetch(`/api/storyboards/${encodeURIComponent(name)}/tags/score`, { ...send('POST', request), signal }).then(r => json<TagScore>(r)),
 };
 
 export const shotApi = {

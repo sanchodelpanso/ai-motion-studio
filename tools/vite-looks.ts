@@ -21,7 +21,8 @@
 //                                                renderOnly?, only?}: the showcase in 3D (a shot job: its progress is
 //                                                /api/shots/status); on a version built in 3D, the next version
 //   POST /api/library/looks/<id>/apply          {version, board}: make a version a storyboard's look
-//   POST /api/library/export/start             {width, height, fps}: export the 2D library as a page to share
+//   POST /api/library/export/start             {width, height, fps, look?, version?}: export the 2D library as a page
+//                                                to share; with look, that version's clips only, as a grid with no words
 //   POST /api/library/export/<id>/clip?name=   an application's frames (H.264, Annex B) → clips/<look>--<app>.webp
 //   POST /api/library/export/<id>/finish       the index.html beside them
 //   GET  /api/library/export/file/<id>/<path>  a file of an export

@@ -27,6 +27,7 @@ import { SPECIALISTS } from '../src/storyboard/specialists.ts';
 import { acceptPlan, acceptPreparation, changeFindings, discardPreparation, editPlan, importCut, prepareForReview, readPreparationProposal, readRevisions, rewriteScene, type FindingChange } from './plan-review.ts';
 import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
+import { generateVideoTags, scoreVideoTag, tagGenerateErrors, tagScoreErrors } from './tag-explorer.ts';
 import { takeRenderStatus } from './blender-shot-render.ts';
 import { exportKit, lookFile, lookStillsDir, removeLookTest } from './look-test.ts';
 import { serveFile } from './serve-file.ts';
@@ -92,6 +93,8 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   GET   /api/storyboards-new/profiles  the audience profiles; POST {name, knows, newTo, notes?} saves one
  *   GET   /api/storyboards-new/briefs    the example briefs the form can start from
  *   POST  /api/storyboards-new/suggest   BriefSuggestRequest: new points for the brief from what the video explains
+ *   POST  /api/storyboards/<name>/tags/generate   generate 100 relevant YouTube tags with the selected AI model
+ *   POST  /api/storyboards/<name>/tags/score      score one tag through TubeBuddy (server-throttled)
  *   POST  /api/storyboards/<name>/edit   {revision, scene, edit, author?, note?}: change one scene of a planned board
  *   POST  /api/storyboards/<name>/rewrite  {scene, note}: that scene rewritten from the note, not saved
  *   GET   /api/storyboards/<name>/revisions  the plan's revision log
@@ -178,6 +181,25 @@ export function storyboardApi(): Plugin {
             const body = JSON.parse(await readBody(req)) as BriefSuggestRequest, wrong = suggestErrors(body);
             if (wrong.length) return reply(res, 400, { error: wrong.join(' ') });
             return reply(res, 200, await suggestBrief(body));
+          }
+
+          const tags = /^\/api\/storyboards\/([^/]+)\/tags\/(generate|score)$/.exec(url);
+          if (tags) {
+            if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+            const name = decodeURIComponent(tags[1]), action = tags[2], body = JSON.parse(await readBody(req));
+            if (action === 'generate') {
+              const wrong = tagGenerateErrors(body);
+              if (wrong.length) return reply(res, 400, { error: wrong.join(' ') });
+              return reply(res, 200, await generateVideoTags(await readStoryboard(name), body));
+            }
+            const wrong = tagScoreErrors(body);
+            if (wrong.length) return reply(res, 400, { error: wrong.join(' ') });
+            // The board lookup keeps this endpoint scoped to an open storyboard, like the rest of this API.
+            await readStoryboard(name);
+            const abort = new AbortController();
+            req.once('aborted', () => abort.abort());
+            res.once('close', () => { if (!res.writableFinished) abort.abort(); });
+            return reply(res, 200, await scoreVideoTag(body, abort.signal));
           }
 
           // Thumbnails drawn from a prompt in one of the 2D looks.

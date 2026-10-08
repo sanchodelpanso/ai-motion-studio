@@ -5,6 +5,8 @@
 // ends with an index.html beside the clips that filters them by family, palette variation, perspective, domain
 // and look.
 // A folder in renders/looks-export/<stamp>/ that works from any static host. 3D builds are not part of it.
+// An export of one look is one version's applications only, on a page with no words: the clips in a grid on the
+// look's own paper.
 import { spawn } from 'node:child_process';
 import { mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import type { IncomingMessage } from 'node:http';
@@ -38,7 +40,7 @@ const AT_ONCE = Math.max(2, Math.floor(os.availableParallelism() / 2));
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const stamp = () => new Date().toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-');
 
-export interface ExportStart { width: number; height: number; fps: number }
+export interface ExportStart { width: number; height: number; fps: number; look?: string; version?: string }
 interface Session extends ExportStart {
   id: string;
   dir: string;
@@ -53,9 +55,10 @@ export async function startExport(r: ExportStart): Promise<{ id: string; dir: st
   if (!Number.isInteger(r.fps) || r.fps < 8 || r.fps > 30) throw fail(400, 'Frames per second must be 8 to 30.');
   const missing = await ffmpegMissing();
   if (missing) throw fail(503, missing);
+  const one = r.look ? versionOf(await readLibraryLook(r.look).catch(() => { throw fail(404, 'No such look.'); }), r.version) : null;
   const id = stamp(), dir = path.join(EXPORT_DIR, id);
   await mkdir(path.join(dir, 'clips'), { recursive: true });
-  session = { width: r.width, height: r.height, fps: r.fps, id, dir, running: new Set() };
+  session = { width: r.width, height: r.height, fps: r.fps, id, dir, running: new Set(), ...(one && { look: one.look.id, version: one.v.id }) };
   return { id, dir: path.relative(process.cwd(), dir) };
 }
 
@@ -71,6 +74,7 @@ const current = (id: string) => {
 export async function addClip(id: string, name: string, req: IncomingMessage) {
   const s = current(id);
   if (!CLIP.test(name)) throw fail(400, 'A clip is named <look>--<application>.');
+  if (s.look && !name.startsWith(`${s.look}--`)) throw fail(400, 'This export is of another look.');
   const raw = path.join(s.dir, 'clips', `${name}.h264`), out = path.join(s.dir, 'clips', `${name}.webp`);
   const chunks: Buffer[] = [];
   let bytes = 0;
@@ -104,7 +108,7 @@ export async function finishExport(id: string): Promise<{ dir: string; url: stri
   const s = current(id);
   await Promise.all(s.running);
   if (s.failed) throw s.failed;
-  const done = await writeIndex(id);
+  const done = s.look ? await writeGrid(id, s.look, s.version) : await writeIndex(id);
   session = null;
   return done;
 }
@@ -152,6 +156,28 @@ export async function writeIndex(id: string): Promise<{ dir: string; url: string
   return { dir: path.relative(process.cwd(), dir), url: `/api/library/export/file/${id}/index.html`, clips: clips.length, bytes };
 }
 
+/** The version a one-look export is of: the one asked for, else the look's current. */
+function versionOf(look: LibraryLook, version?: string) {
+  const v = version ? look.versions.find(x => x.id === version) : currentVersion(look);
+  if (!v) throw fail(404, `The look has no version ${version}.`);
+  return { look, v };
+}
+
+/** One look's export: its version's clips in a grid, in the order the version lists them, and nothing else. */
+async function writeGrid(id: string, lookId: string, version?: string): Promise<{ dir: string; url: string; clips: number; bytes: number }> {
+  const dir = path.join(EXPORT_DIR, id);
+  const files = new Set(await readdir(path.join(dir, 'clips')));
+  const { look, v } = versionOf(await readLibraryLook(lookId), version);
+  const clips = v.applications.map(a => `clips/${look.id}--${a.id}.webp`).filter(f => files.has(f.slice('clips/'.length)));
+  if (!clips.length) throw fail(400, 'No clips arrived.');
+  const html = grid(`${look.name} ${v.id}`, v.spec?.palette?.paper ?? '#111214', clips);
+  await writeFile(path.join(dir, 'index.html'), html);
+  await writeFile(path.join(dir, 'artifact.html'), forArtifact(html));
+  let bytes = 0;
+  for (const f of files) bytes += (await stat(path.join(dir, 'clips', f))).size;
+  return { dir: path.relative(process.cwd(), dir), url: `/api/library/export/file/${id}/index.html`, clips: clips.length, bytes };
+}
+
 /**
  * The page as a claude.ai artifact takes it: the host wraps it in its own document (charset, viewport, body), so
  * only the title, styles and content go in, and the host's own head lines come out of the page.
@@ -190,6 +216,33 @@ function ffmpeg(args: string[]) {
 }
 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+/** The clips edge to edge on the look's paper: the tab's title names it, the page itself has no words. */
+function grid(title: string, paper: string, clips: string[]): string {
+  const bg = /^#[0-9a-f]{3,8}$/i.test(paper) ? paper : '#111214';
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>${esc(title)}</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: ${bg}; }
+main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 12px; padding: 12px; }
+img { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; object-fit: cover; border-radius: 6px; }
+@media (max-width: 540px) { main { gap: 8px; padding: 8px; } }
+</style>
+</head>
+<body>
+<main>
+${clips.map(f => `<img src="${esc(f)}" alt="" width="16" height="9" decoding="async">`).join('\n')}
+</main>
+</body>
+</html>
+`;
+}
 
 function page(looks: ExportedLook[], clips: ExportedClip[], groups: ExportedPaletteGroup[]): string {
   const data = JSON.stringify({ looks, clips, groups, at: new Date().toISOString().slice(0, 10) }).replace(/</g, '\\u003c');

@@ -48,6 +48,8 @@
 @media (max-width: 860px) { .sb.looks .looks-layout { grid-template-columns: 1fr; } .sb.looks .looks-list { position: static; max-height: none; overflow: visible; } }
 .sb.looks .looks-plan, .sb.looks .looks-showcase, .sb.looks .looks-3d { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
 .sb.looks .looks-showcase-head .hint { text-align: right; }
+.sb.looks .looks-showcase-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.sb.looks .looks-export-one { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .sb.looks video.look-loop, .sb.looks img.look-loop { object-fit: cover; }
 .sb.looks .looks-3d details summary { cursor: pointer; }
 .sb.looks .looks-add { display: flex; flex-direction: column; gap: 8px; }

@@ -14,6 +14,7 @@ import AnimaticPanel, { sketchSceneStatuses, useSketch } from './AnimaticPanel.t
 import { Look2DTries, LookProduction, useLook2D } from './Look2D.tsx';
 import ExportPanel from './ExportPanel.tsx';
 import ThumbnailPanel from './ThumbnailPanel.tsx';
+import TagExplorer from './TagExplorer.tsx';
 import FinalReview from './FinalReview.tsx';
 import LookTestPanel from './LookTestPanel.tsx';
 import LibraryLooks from './LibraryLooks.tsx';
@@ -771,6 +772,10 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       </div>
       <div id="workspace-panel-thumbnails" role="tabpanel" aria-labelledby="workspace-tab-thumbnails" hidden={workspace !== 'thumbnails'}>
       {workspace === 'thumbnails' && <ThumbnailPanel doc={doc} onRefresh={onRefresh} />}
+      </div>
+
+      <div id="workspace-panel-tags" role="tabpanel" aria-labelledby="workspace-tab-tags" hidden={workspace !== 'tags'}>
+      {workspace === 'tags' && <TagExplorer doc={doc} />}
       </div>
 
       <div id="workspace-panel-final" role="tabpanel" aria-labelledby="workspace-tab-final" hidden={workspace !== 'final'}>
