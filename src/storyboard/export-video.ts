@@ -82,7 +82,8 @@ export async function exportVideo(doc: StoryboardDoc, compiled: (Compiled | null
   const { width, height, fps, from, to, quality, shots3d, captions } = settings;
   const config = await encoderConfig(width, height, fps, Math.round(width * height * fps * BPP[quality]));
   await Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).catch(() => undefined);
-  const { id } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label, ...(settings.volume !== undefined && { volume: settings.volume }) });
+  const { id } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label,
+    ...(settings.volume !== undefined && { volume: settings.volume }), music: settings.music, effects: settings.effects });
 
   const sketchCanvas = Object.assign(document.createElement('canvas'), { width, height });
   const sketch = sketchCanvas.getContext('2d')!;

@@ -57,6 +57,10 @@ export interface VideoRequest {
   to: number;
   /** Mix in the voice-over at this volume (0–2); none for a silent video. */
   volume?: number;
+  /** Mix in the background score saved in the Sound workspace. */
+  music?: boolean;
+  /** Mix in current timed sound effects saved in the Sound workspace. */
+  effects?: boolean;
   /** Add the voice-over's text as a subtitle track and an .srt file. */
   subtitles: boolean;
   /** What the file is called, before the date is added. */

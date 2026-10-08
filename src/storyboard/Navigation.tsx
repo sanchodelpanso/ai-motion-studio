@@ -11,6 +11,7 @@ export const WORKSPACES = [
   { id: 'animatic', label: tr('2D animatic') },
   { id: 'sequence', label: tr('3D sequence') },
   { id: 'voice', label: tr('Voice-over') },
+  { id: 'sound', label: tr('Sound') },
   { id: 'look', label: tr('Look & style') },
   { id: 'thumbnails', label: tr('Thumbnails') },
   { id: 'final', label: tr('Final review') },

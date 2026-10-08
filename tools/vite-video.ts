@@ -45,6 +45,7 @@ export function videoApi(): Plugin {
               from: Number(body.from), to: Number(body.to), subtitles: body.subtitles === true,
               label: typeof body.label === 'string' ? body.label.slice(0, 80) : body.board,
               ...(typeof body.volume === 'number' && { volume: body.volume }),
+              music: body.music === true, effects: body.effects === true,
             };
             return reply(res, 200, await startVideo(request));
           }

@@ -20,6 +20,7 @@
     "voice": "node --import tsx scripts/voice.ts",
     "voice:setup": "bash scripts/setup-voice.sh",
     "voice:setup:qwen": "bash scripts/setup-voice.sh qwen",
+    "sound:setup": "bash scripts/setup-sound.sh",
     "model": "node --import tsx scripts/model.ts",
     "profile": "node --import tsx scripts/profile.ts",
     "test:look-renderer": "node --import tsx --test src/look-renderer/look-renderer.test.ts",

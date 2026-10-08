@@ -3,6 +3,7 @@ import { voiceTrackMatches } from './voice-timing.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { Compiled } from '../engine/index.ts';
 import { videoApi, type VideoFile, type VoiceStatus } from '../voice/api.ts';
+import { currentSoundEffects, type SoundStatus } from '../sound/api.ts';
 import { exportVideo, type ExportProgress, type VideoQuality } from './export-video.ts';
 import { drawnInLook } from './sketches/index.ts';
 import { activeTake, pad2, shotName, takeUrl, timecode, type StoryboardDoc } from './types.ts';
@@ -38,9 +39,11 @@ interface Settings {
   captions: boolean;
   voice: boolean;
   subtitles: boolean;
+  music: boolean;
+  effects: boolean;
   range: 'all' | 'scene';
 }
-const DEFAULTS: Settings = { size: '1080p', fps: 30, quality: 'standard', look2d: true, captions: true, voice: true, subtitles: true, range: 'all' };
+const DEFAULTS: Settings = { size: '1080p', fps: 30, quality: 'standard', look2d: true, captions: true, voice: true, subtitles: true, music: true, effects: true, range: 'all' };
 const KEY = 'cs-motion.storyboard.export';
 // The mode is not a setting: each section sends its own. Settings saved before the sections existed may still hold shots3d; it is ignored.
 const load = (): Settings => { try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { return DEFAULTS; } };
@@ -53,9 +56,10 @@ interface Props {
   compiled: (Compiled | null)[];
   index: number;
   voice: VoiceStatus | null;
+  sound: SoundStatus | null;
 }
 
-export default function ExportPanel({ doc, compiled, index, voice }: Props) {
+export default function ExportPanel({ doc, compiled, index, voice, sound }: Props) {
   const [settings, setSettings] = useState<Settings>(load);
   const [running, setRunning] = useState<{ mode: Mode; progress: ExportProgress | null } | null>(null);
   const [errors, setErrors] = useState<Partial<Record<Mode, string>>>({});
@@ -75,11 +79,14 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
   const [from, to] = settings.range === 'scene' ? [scene.start, scene.end] : [0, doc.duration];
   const hasTrack = voiceTrackMatches(doc, voice?.manifest, { settings: false });
   const withVoice = settings.voice && hasTrack;
+  const hasMusic = !!sound?.manifest?.music;
+  const effectCount = currentSoundEffects(doc, sound?.manifest).filter(e => e.at >= from && e.at < to).length;
+  const withMusic = settings.music && hasMusic, withEffects = settings.effects && effectCount > 0;
   const takes = doc.scenes.map(s => activeTake(s.shot));
   const built = compiled.filter((c, i) => c || takes[i]).length;
   // A Blender draft is rendered small: scaled up into a bigger export it goes soft.
   const drafts = takes.filter(t => t && (t.width < size.width || t.height < size.height)).length;
-  const estimate = (size.width * size.height * settings.fps * BPP[settings.quality] + (withVoice ? 192_000 : 0)) / 8 * (to - from);
+  const estimate = (size.width * size.height * settings.fps * BPP[settings.quality] + (withVoice || withMusic || withEffects ? 192_000 : 0)) / 8 * (to - from);
   const busy = !!running;
 
   const run = async (mode: Mode) => {
@@ -96,6 +103,7 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
         shots3d: mode === '3d', captions: settings.captions, subtitles: withVoice && settings.subtitles,
         label: `${settings.range === 'scene' ? `${doc.id}-${pad2(index + 1)}-${scene.id}` : doc.id}-${named}`,
         ...(withVoice && { volume: 1 }),
+        music: withMusic, effects: withEffects,
       }, { signal: abort.signal, onProgress: progress => setRunning(r => r && { ...r, progress }) });
       setShown(s => ({ ...s, [mode]: file }));
       reload();
@@ -153,7 +161,7 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
           {here
             ? <button className="go stop" onClick={() => controller.current?.abort()}>{tr('Cancel')}</button>
             : <button className="go" onClick={() => run(mode)} disabled={busy || disabled} title={busy && !here ? tr('Another export is running') : undefined}>{tr('Export')} {SECTION[mode].button} {tr('MP4 ·')} {size.id}</button>}
-          <span className="hint">{size.width} × {size.height} · {settings.fps} {tr('fps · H.264')}{withVoice ? tr(' + AAC voice-over') : tr(', silent')} · {timecode(from)}–{timecode(to)}</span>
+          <span className="hint">{size.width} × {size.height} · {settings.fps} {tr('fps · H.264')}{withVoice || withMusic || withEffects ? tr(' + AAC sound') : tr(', silent')} · {timecode(from)}–{timecode(to)}</span>
         </div>
         {running?.mode === mode && running.progress && (
           <div className="progress" role="status">
@@ -206,6 +214,8 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
             <span className="field-label">{tr('Sound')}<span>{hasTrack ? tr('the video\'s voice-over, as generated') : voice?.manifest?.track ? tr('Narration changed — regenerate in Voice-over') : tr('no voice-over yet')}</span></span>
             <label className="check"><input type="checkbox" checked={withVoice} disabled={busy || !hasTrack} onChange={e => set({ voice: e.target.checked })} /> {tr('Voice-over')}</label>
             <label className="check"><input type="checkbox" checked={withVoice && settings.subtitles} disabled={busy || !withVoice} onChange={e => set({ subtitles: e.target.checked })} /> {tr('Subtitles from the script (a track in the MP4, and an .srt)')}</label>
+            <label className="check"><input type="checkbox" checked={withMusic} disabled={busy || !hasMusic} onChange={e => set({ music: e.target.checked })} /> {tr('Background music')}{hasMusic ? '' : tr(' · none yet')}</label>
+            <label className="check"><input type="checkbox" checked={withEffects} disabled={busy || !effectCount} onChange={e => set({ effects: e.target.checked })} /> {tr('Sound effects')} · {effectCount} {tr('ready')}</label>
           </div>
         </div>
 

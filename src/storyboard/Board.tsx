@@ -8,6 +8,7 @@ import { compile, sample, type Compiled, type SceneDoc } from '../engine/index.t
 import { SceneRenderer } from '../render/SceneRenderer.ts';
 import { snapshot } from '../render/exporter.ts';
 import { voiceUrl } from '../voice/api.ts';
+import { SoundPlayer, useSoundStatus } from '../sound/state.ts';
 import { SceneNavigator, Tabs, WORKSPACES, type Workspace } from './Navigation.tsx';
 import AnimaticPanel, { sketchSceneStatuses, useSketch } from './AnimaticPanel.tsx';
 import { Look2DTries, LookProduction, useLook2D } from './Look2D.tsx';
@@ -22,6 +23,7 @@ import SceneEditor from './SceneEditor.tsx';
 import SequencePanel from './SequencePanel.tsx';
 import ShotPanel from './ShotPanel.tsx';
 import VoicePanel from './VoicePanel.tsx';
+import SoundPanel from './SoundPanel.tsx';
 import { VoicePlayer, useVoiceStatus } from './voice-state.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
 import { noteSpan } from './prompt.ts';
@@ -32,6 +34,7 @@ import { activeTake, chapterEnd, chapterStart, durationOf, isPause, narrationPar
 type View = 'sketch' | 'look' | '3d' | 'compare';
 const VIEW_KEY = 'cs-motion.storyboard.view';
 const VOICE_KEY = 'cs-motion.storyboard.voice';
+const SOUND_KEY = 'cs-motion.storyboard.sound';
 const VIEWS: { id: View; label: string; title: string }[] = [
   { id: 'sketch', label: '2D', title: 'The 2D animatic: the mock' },
   { id: 'look', label: tr('Look'), title: 'The 2D in the look it is produced in; scenes not drawn in it yet play their mock' },
@@ -88,6 +91,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const [notes, setNotes] = useState(doc.look?.notes ?? '');
   const [notesFocused, setNotesFocused] = useState(false);
   const [voiceOn, setVoiceOn] = useState(() => { try { return localStorage.getItem(VOICE_KEY) !== 'off'; } catch { return true; } });
+  const [soundOn, setSoundOn] = useState(() => { try { return localStorage.getItem(SOUND_KEY) !== 'off'; } catch { return true; } });
   // An edit note being marked: its in point, then its out point once there is one.
   const [range, setRange] = useState<{ start: number; end: number | null } | null>(null);
   const [noteText, setNoteText] = useState('');
@@ -97,6 +101,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const lane = useRef<HTMLDivElement>(null);
   const dragFrom = useRef<{ t: number; note: string | null } | null>(null);
   const voice = useVoiceStatus(doc.id);
+  const sound = useSoundStatus(doc.id);
   const sketch = useSketch(doc.id, doc.review?.revision ?? 0);
   const sketchStatuses = useMemo(() => sketchSceneStatuses(doc, sketch), [doc, sketch.job, sketch.last]);
   const look2d = useLook2D(doc.id, doc.looks2d);
@@ -111,6 +116,8 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const lookDoc = useMemo(() => produced ? drawnInLook(doc, produced) : null, [doc, produced]);
   const player = useRef<VoicePlayer | null>(null);
   player.current ??= new VoicePlayer();
+  const soundPlayer = useRef<SoundPlayer | null>(null);
+  soundPlayer.current ??= new SoundPlayer();
   const frame = useRef<HTMLDivElement>(null);
   const sketchCanvas = useRef<HTMLCanvasElement>(null);
   const glCanvas = useRef<HTMLCanvasElement>(null);
@@ -130,15 +137,16 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const names = useMemo(() => doc.scenes.map((_, i) => shotName(doc, i)), [doc]);
 
   // The loop reads the latest of everything through this, so it never has to restart.
-  const live = useRef({ doc, lookDoc, compiled, takes, names, parts, playing, loop, speed, guides, view, voiceOn, selectArea, treeKey: '', dirty: true, notesHere: '' });
-  live.current = { ...live.current, doc, lookDoc, compiled, takes, names, parts, playing, loop, speed, guides, view, voiceOn, selectArea };
+  const live = useRef({ doc, lookDoc, compiled, takes, names, parts, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea, treeKey: '', dirty: true, notesHere: '' });
+  live.current = { ...live.current, doc, lookDoc, compiled, takes, names, parts, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea };
   // Frames are drawn on demand: a change marks the frame dirty and wakes the loop, which keeps running only
   // while the storyboard plays. A paused page costs nothing, 3D shot and finish included.
   const wake = useRef<() => void>(() => undefined);
   const invalidate = useCallback(() => { live.current.dirty = true; wake.current(); }, []);
-  useEffect(invalidate, [doc, lookDoc, compiled, takes, guides, view, playing, voiceOn, invalidate]);
+  useEffect(invalidate, [doc, lookDoc, compiled, takes, guides, view, playing, voiceOn, soundOn, invalidate]);
   useEffect(() => { try { localStorage.setItem(VIEW_KEY, view); } catch { /* a convenience */ } }, [view]);
   useEffect(() => { try { localStorage.setItem(VOICE_KEY, voiceOn ? 'on' : 'off'); } catch { /* a convenience */ } }, [voiceOn]);
+  useEffect(() => { try { localStorage.setItem(SOUND_KEY, soundOn ? 'on' : 'off'); } catch { /* a convenience */ } }, [soundOn]);
 
   // The voice-over plays along with the storyboard once it has been spoken; a new take replaces it.
   const manifest = voice.status?.manifest;
@@ -153,6 +161,14 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
     player.current!.load(voiceOn ? trackUrl : null).then(() => { setTrackReady(player.current!.ready); invalidate(); }, () => setTrackReady(false));
   }, [trackUrl, voiceOn, invalidate]);
   useEffect(() => () => player.current?.dispose(), []);
+  const soundManifest = sound.status?.manifest;
+  const soundBuild = soundManifest?.built;
+  const [soundReady, setSoundReady] = useState(false);
+  useEffect(() => {
+    setSoundReady(false);
+    soundPlayer.current!.load(doc, soundManifest).then(() => { setSoundReady(soundPlayer.current!.ready); invalidate(); }, () => setSoundReady(false));
+  }, [doc, soundBuild, invalidate]);
+  useEffect(() => () => soundPlayer.current?.dispose(), []);
   useEffect(() => { if (!notesFocused) setNotes(doc.look?.notes ?? ''); }, [doc.look?.notes, notesFocused]);
 
   useEffect(() => {
@@ -196,6 +212,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
         L.dirty = true;
       }
       player.current!.sync(T.current, L.playing && L.voiceOn, L.speed);
+      soundPlayer.current!.sync(T.current, L.playing && L.soundOn, L.speed);
       const i = sceneAt(d, T.current), s = d.scenes[i], local = T.current - s.start, f = local / durationOf(s), c = L.compiled[i];
       // The Look view without a look chosen is the mock; 3D and Compare show what is built in 3D.
       const view = L.view === 'look' && !L.lookDoc ? 'sketch' : L.view, wants3d = view === '3d' || view === 'compare';
@@ -257,6 +274,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   }, [seek]);
   const togglePlay = useCallback(() => {
     player.current!.unlock();
+    soundPlayer.current!.unlock();
     if (!live.current.playing && T.current >= live.current.doc.duration - 0.01) seek(0);
     setPlaying(p => !p);
   }, [seek]);
@@ -417,7 +435,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       </header>
       <div className="workspace-nav"><Tabs id="workspace" label={tr('Storyboard workspaces')} items={WORKSPACES} value={workspace} onChange={openWorkspace} /></div>
       <div className="workspace-layout" ref={workspaceTop}>
-        <SceneNavigator statuses={workspace === 'sketch' ? sketchStatuses : undefined} doc={doc} index={index} built={compiled.map((c, i) => !!c || !!takes[i])} onSelect={workspace === 'animatic' || workspace === 'sketch' || workspace === 'voice' ? pick : goTo} />
+        <SceneNavigator statuses={workspace === 'sketch' ? sketchStatuses : undefined} doc={doc} index={index} built={compiled.map((c, i) => !!c || !!takes[i])} onSelect={workspace === 'animatic' || workspace === 'sketch' || workspace === 'voice' || workspace === 'sound' ? pick : goTo} />
         <main className="workspace-content">
         <div id="workspace-panel-review" role="tabpanel" aria-labelledby="workspace-tab-review" hidden={workspace !== 'review'} className="review-workspace">
           <div className="review-heading"><div><span className="kicker">{tr('Scene')} {pad2(index + 1)} / {pad2(doc.scenes.length)}</span><h2>{s.title}</h2></div><span className="hint">{timecode(s.start)}–{timecode(s.end)} · {dur}s</span></div>
@@ -505,6 +523,8 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
             </span>
             <button aria-pressed={voiceOn && !!trackUrl} disabled={!trackUrl} onClick={() => { player.current!.unlock(); setVoiceOn(v => !v); }}
               title={trackUrl ? (trackReady || !voiceOn ? tr('Play the voice-over with the storyboard') : tr('Loading the voice-over…')) : tr('Generate audio in the Voice-over workspace to hear it here')}>{tr('Voice')}</button>
+            <button aria-pressed={soundOn && soundReady} disabled={!soundReady} onClick={() => { soundPlayer.current!.unlock(); setSoundOn(v => !v); }}
+              title={soundReady ? tr('Play music and effects with the storyboard') : tr('Add audio in the Sound workspace to hear it here')}>{tr('Sound')}</button>
             <div className="playback-tools">
             <button onClick={markIn} title={tr('Start an edit note\'s range at the playhead (I)')} aria-label={tr('Mark in (I)')} aria-pressed={!!range}>{tr('In')}</button>
             <button onClick={markOut} title={tr('End the edit note\'s range at the playhead (O)')} aria-label={tr('Mark out (O)')}>{tr('Out')}</button>
@@ -746,6 +766,9 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       <div id="workspace-panel-voice" role="tabpanel" aria-labelledby="workspace-tab-voice" hidden={workspace !== 'voice'}>
       <VoicePanel selectedIndex={index} active={workspace === 'voice'} onBoardRefresh={onRefresh} doc={doc} status={voice.status} statusError={voice.error} onPatch={onPatch} onRefresh={voice.refresh} onSeek={seekTo} />
       </div>
+      <div id="workspace-panel-sound" role="tabpanel" aria-labelledby="workspace-tab-sound" hidden={workspace !== 'sound'}>
+      <SoundPanel doc={doc} index={index} status={sound.status} statusError={sound.error} onRefresh={sound.refresh} onSeek={seekTo} />
+      </div>
       <div id="workspace-panel-thumbnails" role="tabpanel" aria-labelledby="workspace-tab-thumbnails" hidden={workspace !== 'thumbnails'}>
       {workspace === 'thumbnails' && <ThumbnailPanel doc={doc} onRefresh={onRefresh} />}
       </div>
@@ -756,7 +779,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       </div>
 
       <div id="workspace-panel-export" role="tabpanel" aria-labelledby="workspace-tab-export" hidden={workspace !== 'export'}>
-      <ExportPanel doc={doc} compiled={compiled} index={index} voice={voice.status} />
+      <ExportPanel doc={doc} compiled={compiled} index={index} voice={voice.status} sound={sound.status} />
       </div>
 
       <div id="workspace-panel-look" role="tabpanel" aria-labelledby="workspace-tab-look" hidden={workspace !== 'look'}>
