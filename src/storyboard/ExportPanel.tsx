@@ -1,3 +1,4 @@
+import { tr } from '../i18n/index.ts';
 import { voiceTrackMatches } from './voice-timing.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { Compiled } from '../engine/index.ts';
@@ -13,7 +14,7 @@ const SIZES = [
   { id: '4K', width: 3840, height: 2160 },
 ] as const;
 const RATES = [24, 30, 60] as const;
-const QUALITIES: { id: VideoQuality; label: string }[] = [{ id: 'draft', label: 'Draft' }, { id: 'standard', label: 'Standard' }, { id: 'high', label: 'High' }];
+const QUALITIES: { id: VideoQuality; label: string }[] = [{ id: 'draft', label: tr('Draft') }, { id: 'standard', label: tr('Standard') }, { id: 'high', label: tr('High') }];
 const BPP: Record<VideoQuality, number> = { draft: 0.05, standard: 0.1, high: 0.18 };
 
 /** Each section makes its own kind of video. A 3D export with some scenes not built yet is named 'mixed'. */
@@ -119,9 +120,9 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
     <div className="video-out">
       <video key={shown[mode]!.url} controls preload="metadata" src={shown[mode]!.url} />
       <div className="actions">
-        <a className="go" href={shown[mode]!.url} download={shown[mode]!.name}>Download MP4</a>
-        {shown[mode]!.subtitles && <a href={shown[mode]!.subtitles} download>Subtitles (.srt)</a>}
-        <span className="hint mono">renders/video/{shown[mode]!.name} · {mb(shown[mode]!.bytes)} · {new Date(shown[mode]!.created).toLocaleString()}</span>
+        <a className="go" href={shown[mode]!.url} download={shown[mode]!.name}>{tr('Download MP4')}</a>
+        {shown[mode]!.subtitles && <a href={shown[mode]!.subtitles} download>{tr('Subtitles (.srt)')}</a>}
+        <span className="hint mono">{tr('renders/video/')}{shown[mode]!.name} · {mb(shown[mode]!.bytes)} · {new Date(shown[mode]!.created).toLocaleString()}</span>
       </div>
     </div>
   );
@@ -131,13 +132,13 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
     if (!list.length) return null;
     return (
       <details className="runs">
-        <summary>{SECTION[mode].button} exports ({list.length})</summary>
+        <summary>{SECTION[mode].button} {tr('exports (')}{list.length})</summary>
         <ol className="video-list">{list.map(f => (
           <li key={f.name} className={shown[mode]?.name === f.name ? 'on' : undefined}>
-            <button type="button" className="quiet" onClick={() => setShown(s => ({ ...s, [mode]: f }))} aria-pressed={shown[mode]?.name === f.name}>{shown[mode]?.name === f.name ? 'Playing' : 'Play'}</button>
+            <button type="button" className="quiet" onClick={() => setShown(s => ({ ...s, [mode]: f }))} aria-pressed={shown[mode]?.name === f.name}>{shown[mode]?.name === f.name ? tr('Playing') : tr('Play')}</button>
             <span className={`badge ${modeTag(f.name)}`}>{BADGE[modeTag(f.name)!]}</span> <span className="mono">{f.name}</span> <span className="when">{mb(f.bytes)} · {new Date(f.created).toLocaleString()}</span>
-            {f.subtitles && <> · <a href={f.subtitles} download>.srt</a></>}
-            <span className="row-actions"><a href={f.url} download={f.name}>Download</a><button type="button" className="quiet" onClick={() => remove(f)} disabled={busy}>Delete</button></span>
+            {f.subtitles && <> · <a href={f.subtitles} download>{tr('.srt')}</a></>}
+            <span className="row-actions"><a href={f.url} download={f.name}>{tr('Download')}</a><button type="button" className="quiet" onClick={() => remove(f)} disabled={busy}>{tr('Delete')}</button></span>
           </li>
         ))}</ol>
       </details>
@@ -150,14 +151,14 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
       <>
         <div className="actions">
           {here
-            ? <button className="go stop" onClick={() => controller.current?.abort()}>Cancel</button>
-            : <button className="go" onClick={() => run(mode)} disabled={busy || disabled} title={busy && !here ? 'Another export is running' : undefined}>Export {SECTION[mode].button} MP4 · {size.id}</button>}
-          <span className="hint">{size.width} × {size.height} · {settings.fps} fps · H.264{withVoice ? ' + AAC voice-over' : ', silent'} · {timecode(from)}–{timecode(to)}</span>
+            ? <button className="go stop" onClick={() => controller.current?.abort()}>{tr('Cancel')}</button>
+            : <button className="go" onClick={() => run(mode)} disabled={busy || disabled} title={busy && !here ? tr('Another export is running') : undefined}>{tr('Export')} {SECTION[mode].button} {tr('MP4 ·')} {size.id}</button>}
+          <span className="hint">{size.width} × {size.height} · {settings.fps} {tr('fps · H.264')}{withVoice ? tr(' + AAC voice-over') : tr(', silent')} · {timecode(from)}–{timecode(to)}</span>
         </div>
         {running?.mode === mode && running.progress && (
           <div className="progress" role="status">
             <div className="bar"><i style={{ width: `${running.progress.frame / running.progress.frames * 100}%` }} /></div>
-            <span className="hint">{running.progress.phase === 'muxing' ? 'Adding the voice-over and writing the MP4…' : `Frame ${running.progress.frame} of ${running.progress.frames}${running.progress.fps ? ` · ${running.progress.fps.toFixed(0)} frames/s` : ''}${running.progress.fps > 0 ? ` · about ${clock((running.progress.frames - running.progress.frame) / running.progress.fps)} left` : ''}`}</span>
+            <span className="hint">{running.progress.phase === 'muxing' ? tr('Adding the voice-over and writing the MP4…') : `Frame ${running.progress.frame} of ${running.progress.frames}${running.progress.fps ? ` · ${running.progress.fps.toFixed(0)} frames/s` : ''}${running.progress.fps > 0 ? ` · about ${clock((running.progress.frames - running.progress.frame) / running.progress.fps)} left` : ''}`}</span>
           </div>
         )}
         {errors[mode] && <p className="error">{errors[mode]}</p>}
@@ -168,43 +169,43 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
   };
 
   const lookCheck = produced && (
-    <label className="check"><input type="checkbox" checked={settings.look2d} disabled={busy} onChange={e => set({ look2d: e.target.checked })} /> The 2D in its look, {produced.name} ({Object.keys(produced.scenes).filter(id => doc.scenes.some(x => x.id === id)).length} of {doc.scenes.length} scenes drawn in it; the mock elsewhere)</label>
+    <label className="check"><input type="checkbox" checked={settings.look2d} disabled={busy} onChange={e => set({ look2d: e.target.checked })} /> {tr('The 2D in its look,')} {produced.name} ({Object.keys(produced.scenes).filter(id => doc.scenes.some(x => x.id === id)).length} {tr('of')} {doc.scenes.length} {tr('scenes drawn in it; the mock elsewhere)')}</label>
   );
 
   return (
     <section aria-labelledby="ex-h">
-      <div className="sec-head"><h2 className="sec" id="ex-h">Export video</h2><p>Rendered frame by frame on this computer's GPU, then saved as an MP4. Pick 2D or 3D below: each has its own export, progress and history.</p></div>
+      <div className="sec-head"><h2 className="sec" id="ex-h">{tr('Export video')}</h2><p>{tr('Rendered frame by frame on this computer\'s GPU, then saved as an MP4. Pick 2D or 3D below: each has its own export, progress and history.')}</p></div>
       <div className="export">
         <div className="export-grid">
           <div className="vfield">
-            <span className="field-label">Size</span>
-            <div className="seg-btns" role="radiogroup" aria-label="Size">
+            <span className="field-label">{tr('Size')}</span>
+            <div className="seg-btns" role="radiogroup" aria-label={tr('Size')}>
               {SIZES.map(s => <button key={s.id} role="radio" aria-checked={settings.size === s.id} disabled={busy} onClick={() => set({ size: s.id })} title={`${s.width} × ${s.height}`}>{s.id}</button>)}
             </div>
           </div>
           <div className="vfield">
-            <span className="field-label">Frame rate</span>
-            <div className="seg-btns" role="radiogroup" aria-label="Frame rate">
-              {RATES.map(r => <button key={r} role="radio" aria-checked={settings.fps === r} disabled={busy} onClick={() => set({ fps: r })}>{r} fps</button>)}
+            <span className="field-label">{tr('Frame rate')}</span>
+            <div className="seg-btns" role="radiogroup" aria-label={tr('Frame rate')}>
+              {RATES.map(r => <button key={r} role="radio" aria-checked={settings.fps === r} disabled={busy} onClick={() => set({ fps: r })}>{r} {tr('fps')}</button>)}
             </div>
           </div>
           <div className="vfield">
-            <span className="field-label">Quality<span>up to {mb(estimate)}</span></span>
-            <div className="seg-btns" role="radiogroup" aria-label="Quality">
+            <span className="field-label">{tr('Quality')}<span>{tr('up to')} {mb(estimate)}</span></span>
+            <div className="seg-btns" role="radiogroup" aria-label={tr('Quality')}>
               {QUALITIES.map(q => <button key={q.id} role="radio" aria-checked={settings.quality === q.id} disabled={busy} onClick={() => set({ quality: q.id })}>{q.label}</button>)}
             </div>
           </div>
           <div className="vfield">
-            <span className="field-label">Range</span>
-            <div className="seg-btns" role="radiogroup" aria-label="Range">
-              <button role="radio" aria-checked={settings.range === 'all'} disabled={busy} onClick={() => set({ range: 'all' })}>Whole video · {timecode(doc.duration)}</button>
-              <button role="radio" aria-checked={settings.range === 'scene'} disabled={busy} onClick={() => set({ range: 'scene' })}>Scene {pad2(index + 1)} · {scene.end - scene.start} s</button>
+            <span className="field-label">{tr('Range')}</span>
+            <div className="seg-btns" role="radiogroup" aria-label={tr('Range')}>
+              <button role="radio" aria-checked={settings.range === 'all'} disabled={busy} onClick={() => set({ range: 'all' })}>{tr('Whole video ·')} {timecode(doc.duration)}</button>
+              <button role="radio" aria-checked={settings.range === 'scene'} disabled={busy} onClick={() => set({ range: 'scene' })}>{tr('Scene')} {pad2(index + 1)} · {scene.end - scene.start} s</button>
             </div>
           </div>
           <div className="vfield">
-            <span className="field-label">Sound<span>{hasTrack ? "the video's voice-over, as generated" : voice?.manifest?.track ? 'Narration changed — regenerate in Voice-over' : 'no voice-over yet'}</span></span>
-            <label className="check"><input type="checkbox" checked={withVoice} disabled={busy || !hasTrack} onChange={e => set({ voice: e.target.checked })} /> Voice-over</label>
-            <label className="check"><input type="checkbox" checked={withVoice && settings.subtitles} disabled={busy || !withVoice} onChange={e => set({ subtitles: e.target.checked })} /> Subtitles from the script (a track in the MP4, and an .srt)</label>
+            <span className="field-label">{tr('Sound')}<span>{hasTrack ? tr('the video\'s voice-over, as generated') : voice?.manifest?.track ? tr('Narration changed — regenerate in Voice-over') : tr('no voice-over yet')}</span></span>
+            <label className="check"><input type="checkbox" checked={withVoice} disabled={busy || !hasTrack} onChange={e => set({ voice: e.target.checked })} /> {tr('Voice-over')}</label>
+            <label className="check"><input type="checkbox" checked={withVoice && settings.subtitles} disabled={busy || !withVoice} onChange={e => set({ subtitles: e.target.checked })} /> {tr('Subtitles from the script (a track in the MP4, and an .srt)')}</label>
           </div>
         </div>
 
@@ -218,32 +219,32 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
         <div className="export-mode" id="export-3d">
           <h3>{SECTION['3d'].title}</h3>
           <p className="hint">{SECTION['3d'].about}</p>
-          <p className="hint"><strong>{built} of {doc.scenes.length} scenes built in 3D.</strong>{' '}
-            {built === doc.scenes.length ? 'The whole video is 3D.' : built === 0 ? 'Nothing is built in 3D yet, so this would be a 2D video: build a scene or render the sequence first.' : `${doc.scenes.length - built} scene${doc.scenes.length - built === 1 ? ' is' : 's are'} still 2D.`}</p>
+          <p className="hint"><strong>{built} {tr('of')} {doc.scenes.length} {tr('scenes built in 3D.')}</strong>{' '}
+            {built === doc.scenes.length ? tr('The whole video is 3D.') : built === 0 ? tr('Nothing is built in 3D yet, so this would be a 2D video: build a scene or render the sequence first.') : `${doc.scenes.length - built} scene${doc.scenes.length - built === 1 ? ' is' : 's are'} still 2D.`}</p>
           {built < doc.scenes.length && lookCheck}
-          <label className="check"><input type="checkbox" checked={settings.captions} disabled={busy} onChange={e => set({ captions: e.target.checked })} /> The shots' own captions</label>
-          {drafts > 0 && <p className="hint">{drafts} Blender render{drafts === 1 ? ' is' : 's are'} smaller than {size.id}, and will be scaled up: render {drafts === 1 ? 'it' : 'them'} final for a sharp export.</p>}
+          <label className="check"><input type="checkbox" checked={settings.captions} disabled={busy} onChange={e => set({ captions: e.target.checked })} /> {tr('The shots\' own captions')}</label>
+          {drafts > 0 && <p className="hint">{drafts} {tr('Blender render')}{drafts === 1 ? tr(' is') : tr('s are')} {tr('smaller than')} {size.id}{tr(', and will be scaled up: render')} {drafts === 1 ? tr('it') : tr('them')} {tr('final for a sharp export.')}</p>}
           {exportButton('3d', built === 0)}
           <div className="blender-renders">
-            <span className="field-label">Blender renders in this video<span>Each scene's draft or final MP4</span></span>
+            <span className="field-label">{tr('Blender renders in this video')}<span>{tr('Each scene\'s draft or final MP4')}</span></span>
             {takes.some(Boolean) ? (
               <ul className="take-list">{doc.scenes.map((s, i) => takes[i] && (
                 <li key={s.id}>
                   <span className="mono">{pad2(i + 1)} {s.short}</span> <span className="when">{takes[i]!.quality} · {takes[i]!.width}×{takes[i]!.height}</span>
-                  <a href={takeUrl(shotName(doc, i), takes[i]!, 'preview.mp4')} target="_blank" rel="noreferrer">MP4 ↗</a>
+                  <a href={takeUrl(shotName(doc, i), takes[i]!, 'preview.mp4')} target="_blank" rel="noreferrer">{tr('MP4 ↗')}</a>
                 </li>
               ))}</ul>
-            ) : <p className="hint">No scene has a Blender render yet. Render a scene in its Build tab, or the whole sequence in 3D sequence.</p>}
+            ) : <p className="hint">{tr('No scene has a Blender render yet. Render a scene in its Build tab, or the whole sequence in 3D sequence.')}</p>}
           </div>
         </div>
 
         {!!files.filter(f => !modeTag(f.name)).length && (
           <details className="runs">
-            <summary>Earlier exports, mode not recorded ({files.filter(f => !modeTag(f.name)).length})</summary>
+            <summary>{tr('Earlier exports, mode not recorded (')}{files.filter(f => !modeTag(f.name)).length})</summary>
             <ol className="video-list">{files.filter(f => !modeTag(f.name)).map(f => (
               <li key={f.name}>
                 <span className="mono">{f.name}</span> <span className="when">{mb(f.bytes)} · {new Date(f.created).toLocaleString()}</span>
-                <span className="row-actions"><a href={f.url} download={f.name}>Download</a><button type="button" className="quiet" onClick={() => remove(f)} disabled={busy}>Delete</button></span>
+                <span className="row-actions"><a href={f.url} download={f.name}>{tr('Download')}</a><button type="button" className="quiet" onClick={() => remove(f)} disabled={busy}>{tr('Delete')}</button></span>
               </li>
             ))}</ol>
           </details>

@@ -1,3 +1,4 @@
+import { tr } from '../i18n/index.ts';
 import { useEffect, useState } from 'react';
 import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, CodexCliClient, codexModelsOf, type CodexEffort, type CodexModel } from '../agents/codex.ts';
 import { visualReviewApi } from './api.ts';
@@ -60,35 +61,35 @@ export default function AnimaticReview({ doc, index, onSeek }: { doc: Storyboard
   const reviews = (status?.reviews ?? []).filter(r => r.look === look.id);
   const latest = drawn.flatMap(s => { const r = reviews.find(r => r.scene === s.id); return r ? [{ scene: s, review: r }] : []; });
   const last = status?.last?.look === look.id ? status.last : null;
-  return <section className="shot visual-review" aria-label="Codex animatic review">
-    <div className="shot-head"><h3>Review 2D animatics with Codex</h3><span className="state">{latest.length} / {drawn.length} scenes reviewed</span></div>
-    <p className="hint">Review the drawings in {look.name} against their narration and storyboard. Codex checks eight sampled frames and the drawing code per scene; it does not watch continuous motion or listen to audio. Reviews suggest fixes without changing your drawings.</p>
+  return <section className="shot visual-review" aria-label={tr('Codex animatic review')}>
+    <div className="shot-head"><h3>{tr('Review 2D animatics with Codex')}</h3><span className="state">{latest.length} / {drawn.length} {tr('scenes reviewed')}</span></div>
+    <p className="hint">{tr('Review the drawings in')} {look.name} {tr('against their narration and storyboard. Codex checks eight sampled frames and the drawing code per scene; it does not watch continuous motion or listen to audio. Reviews suggest fixes without changing your drawings.')}</p>
     <div className="actions">
-      <label>Reviewer model <select aria-label="Visual reviewer model" value={model} disabled={busy || !!job} onChange={e => setModel(e.target.value)}>
+      <label>{tr('Reviewer model')} <select aria-label={tr('Visual reviewer model')} value={model} disabled={busy || !!job} onChange={e => setModel(e.target.value)}>
         {!models.some(m => m.id === model) && <option value={model}>{model}</option>}
         {models.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
       </select></label>
-      <label>Effort <select aria-label="Visual reviewer effort" value={effort} disabled={busy || !!job} onChange={e => setEffort(e.target.value as CodexEffort)}>
+      <label>{tr('Effort')} <select aria-label={tr('Visual reviewer effort')} value={effort} disabled={busy || !!job} onChange={e => setEffort(e.target.value as CodexEffort)}>
         {CODEX_EFFORTS.map(e => <option key={e}>{e}</option>)}
       </select></label>
-      <button className="go" disabled={busy || !!job || !status || !look.scenes[scene.id]?.code} onClick={() => run([scene.id])}>Review selected scene</button>
-      <button disabled={busy || !!job || !status || !drawn.length} onClick={() => run(drawn.map(s => s.id))}>Review all {drawn.length} rendered scenes</button>
-      {job && <button disabled={busy} onClick={stop}>Stop review</button>}
+      <button className="go" disabled={busy || !!job || !status || !look.scenes[scene.id]?.code} onClick={() => run([scene.id])}>{tr('Review selected scene')}</button>
+      <button disabled={busy || !!job || !status || !drawn.length} onClick={() => run(drawn.map(s => s.id))}>{tr('Review all')} {drawn.length} {tr('rendered scenes')}</button>
+      {job && <button disabled={busy} onClick={stop}>{tr('Stop review')}</button>}
     </div>
-    {busy && !job && <p role="status">Preparing rendered frames…</p>}
-    {job && <p role="status">{job.done} / {job.total} reviewed · {doc.scenes.find(s => s.id === job.scene)?.title ?? 'Starting'} · {job.phase} · {Math.max(0, Math.floor((now - job.started) / 1000))} s elapsed · last update {Math.max(0, Math.floor((now - job.updated) / 1000))} s ago</p>}
-    {!job && last && <p className="hint">{last.phase}: {last.done} of {last.total} scenes reviewed.</p>}
+    {busy && !job && <p role="status">{tr('Preparing rendered frames…')}</p>}
+    {job && <p role="status">{job.done} / {job.total} {tr('reviewed ·')} {doc.scenes.find(s => s.id === job.scene)?.title ?? tr('Starting')} · {job.phase} · {Math.max(0, Math.floor((now - job.started) / 1000))} {tr('s elapsed · last update')} {Math.max(0, Math.floor((now - job.updated) / 1000))} {tr('s ago')}</p>}
+    {!job && last && <p className="hint">{last.phase}: {last.done} {tr('of')} {last.total} {tr('scenes reviewed.')}</p>}
     {(job ?? last)?.failed.map((f, i) => <p className="error" key={i}>{doc.scenes.find(s => s.id === f.scene)?.title}: {f.error}</p>)}
     {error && <p className="error" role="alert">{error}</p>}
     {latest.map(({ scene: s, review: r }) => {
       const stale = r.hash !== visualSource(doc, look.id, s.id).hash;
       return <details key={r.id} open={s.id === scene.id}>
-        <summary>{s.title} · {r.issues.length ? `${r.issues.length} issue${r.issues.length === 1 ? '' : 's'}` : 'No issues found in sampled frames'}{stale ? ' · Out of date' : ''}</summary>
-        <p className="hint">Codex · {r.model} · {new Date(r.at).toLocaleString()}{stale && ' · The drawing or plan changed; review this scene again.'}</p>
+        <summary>{s.title} · {r.issues.length ? `${r.issues.length} issue${r.issues.length === 1 ? '' : 's'}` : tr('No issues found in sampled frames')}{stale ? tr(' · Out of date') : ''}</summary>
+        <p className="hint">{tr('Codex ·')} {r.model} · {new Date(r.at).toLocaleString()}{stale && tr(' · The drawing or plan changed; review this scene again.')}</p>
         <p>{r.summary}</p>
         <ul>{r.issues.map((issue, i) => <li key={i}>
           <button className="link" onClick={() => onSeek(s.start + Math.min(issue.at, durationOf(s) - .01))}>{issue.at.toFixed(1)} s</button>{' '}<span className="badge">{issue.severity}</span>{' '}{issue.problem}
-          <p><b>Suggested fix:</b> {issue.fix}</p>
+          <p><b>{tr('Suggested fix:')}</b> {issue.fix}</p>
         </li>)}</ul>
       </details>;
     })}

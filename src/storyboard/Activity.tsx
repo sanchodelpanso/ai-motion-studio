@@ -1,6 +1,7 @@
 // What the API process is doing for this storyboard, in one place: a status in the top bar that opens on the work
 // running now and how each kind of work last ended, notes when work starts or ends (work no button on this page
 // started too, such as the mock sketched again after an edit), and a dot in the tab's title while anything runs.
+import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { boardApi, type Activity, type ActivityStatus } from './api.ts';
 import { took, usd } from './run-state.tsx';
@@ -131,7 +132,7 @@ function Failures({ a, doc, max = 8 }: { a: Activity; doc: StoryboardDoc | null;
   if (!a.failed?.length) return null;
   return <ul className="activity-failures">
     {a.failed.slice(0, max).map(f => <li key={f.scene}><b>{sceneLabel(doc, f.scene)}</b> {f.error}</li>)}
-    {a.failed.length > max && <li className="more">+{a.failed.length - max} more</li>}
+    {a.failed.length > max && <li className="more">+{a.failed.length - max} {tr('more')}</li>}
   </ul>;
 }
 
@@ -142,14 +143,14 @@ function Running({ a, doc, now }: { a: Activity; doc: StoryboardDoc | null; now:
     <div className="activity-head"><i className="dot" aria-hidden="true" /><b>{a.title}</b><span className="mono">{a.started ? took((now - a.started) / 1000) : ''}</span></div>
     {(a.phase || line) && <p className="hint">{[a.phase, line].filter(Boolean).join(' · ')}</p>}
     {part !== null && <div className="activity-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(part * 100)}><i style={{ width: `${Math.min(100, part * 100)}%` }} /></div>}
-    {a.scenes && a.scenes.length > 1 && <ol className="activity-scenes" aria-label="Its scenes">
+    {a.scenes && a.scenes.length > 1 && <ol className="activity-scenes" aria-label={tr('Its scenes')}>
       {a.scenes.map(id => {
         const state = failed.has(id) ? 'failed' : done.has(id) ? 'ok' : drawing.has(id) ? 'running' : 'waiting';
         return <li key={id} className={state} title={`${sceneLabel(doc, id)}: ${state === 'ok' ? 'done' : state === 'running' ? 'in hand now' : state}`}>{sceneLabel(doc, id).slice(0, 5)}</li>;
       })}
     </ol>}
     <Failures a={a} doc={doc} max={4} />
-    {a.kind === 'board' && <a className="hint" href="/new-storyboard.html">Follow it on the new storyboard page</a>}
+    {a.kind === 'board' && <a className="hint" href="/new-storyboard.html">{tr('Follow it on the new storyboard page')}</a>}
   </li>;
 }
 
@@ -171,23 +172,23 @@ export function ActivityButton({ state, doc }: { state: ActivityState; doc: Stor
   const part = first && share(first);
   const label = first
     ? `${first.title}${typeof part === 'number' ? ` · ${Math.round(part * 100)}%` : first.started ? ` · ${took((now - first.started) / 1000)}` : ''}${running.length > 1 ? ` +${running.length - 1}` : ''}`
-    : flag ? `${latest.title}: ${flag === 'error' ? 'failed' : `${latest.failed!.length} failed`}` : status ? 'Nothing running' : 'Status';
+    : flag ? `${latest.title}: ${flag === 'error' ? tr('failed') : `${latest.failed!.length} ${tr('failed')}`}` : status ? tr('Nothing running') : tr('Status');
   return <details className="activity" open={open} onToggle={e => setOpen(e.currentTarget.open)}
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
     onKeyDown={e => { if (e.key === 'Escape') { setOpen(false); e.currentTarget.querySelector('summary')?.focus(); } }}>
-    <summary className={`btn activity-pill${first ? ' busy' : ''}${flag ? ` ${flag}` : ''}`} title="What is running for this storyboard, and how the last runs ended">
+    <summary className={`btn activity-pill${first ? ' busy' : ''}${flag ? ` ${flag}` : ''}`} title={tr('What is running for this storyboard, and how the last runs ended')}>
       <i className="dot" aria-hidden="true" /><span className="activity-label">{label}</span>
     </summary>
     <div className="activity-menu" tabIndex={-1}>
-      <h3>Running now</h3>
+      <h3>{tr('Running now')}</h3>
       {running.length
         ? <ul className="activity-list">{running.map(a => <Running key={a.id} a={a} doc={doc} now={now} />)}</ul>
-        : <p className="hint">Nothing is running for this storyboard.</p>}
+        : <p className="hint">{tr('Nothing is running for this storyboard.')}</p>}
       {!!finished.length && <>
-        <h3>Last finished</h3>
+        <h3>{tr('Last finished')}</h3>
         <ul className="activity-list">{finished.map(a => <Finished key={a.id} a={a} doc={doc} now={now} />)}</ul>
       </>}
-      <p className="hint">Runs carry on in the API process when this page closes or reloads.</p>
+      <p className="hint">{tr('Runs carry on in the API process when this page closes or reloads.')}</p>
     </div>
   </details>;
 }
@@ -210,9 +211,9 @@ export function ActivityNotes({ state, doc }: { state: ActivityState; doc: Story
             state.setOpen(true); state.dismiss(n.key);
             // Focus in it, so a click elsewhere closes it again.
             setTimeout(() => document.querySelector<HTMLElement>('.sb .activity-menu')?.focus(), 0);
-          }}>Show why</button>}
+          }}>{tr('Show why')}</button>}
         </div>
-        <button className="x" aria-label="Close" onClick={() => state.dismiss(n.key)}>×</button>
+        <button className="x" aria-label={tr('Close')} onClick={() => state.dismiss(n.key)}>×</button>
       </div>;
     })}
   </div>;

@@ -81,7 +81,7 @@ export function connectBlenderTools(which: BuildTransport = 'headless', env: Rec
   const server: McpServerSpec = Object.keys(env).length ? { ...spec, env: { ...spec.env, ...env } } : spec;
   const transport = new StdioClientTransport({
     command: process.execPath, args: ['--import', 'tsx', 'mcp/blender-server.ts'], cwd: ROOT, stderr: 'ignore',
-    ...(server.env && { env: { ...process.env, ...server.env } as Record<string, string> }),
+    env: { ...process.env, ...server.env } as Record<string, string>,
   });
   return { client, connected: client.connect(transport) };
 }

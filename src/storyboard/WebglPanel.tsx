@@ -2,6 +2,7 @@
 // applications, or a storyboard 2D look's scenes. A model rerenders them in the look-renderer DSL, and each is shown
 // beside its Canvas drawing at the same moment, with the camera free to orbit. Rerendering adds a record every time:
 // the Canvas drawing and the rerenders before stay as they are, and only the creator deletes one.
+import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LookRenderer } from '../look-renderer/LookRenderer.ts';
 import { MAX_WEBGL_FRAMES, sourceKey, webglApi, withAdditions, type WebglRender, type WebglSource, type WebglStatus } from '../look-renderer/renders.ts';
@@ -120,21 +121,21 @@ function Stage({ doc, index, prepared, empty }: { doc: StoryboardDoc; index: num
   return (
     <div className="webgl-stage-wrap">
       <div className="webgl-stage">
-        <figure><canvas ref={left} width={W} height={H} /><figcaption>Canvas</figcaption></figure>
+        <figure><canvas ref={left} width={W} height={H} /><figcaption>{tr('Canvas')}</figcaption></figure>
         <figure>
           <canvas ref={right} width={W} height={H} />
           {says && <div className="webgl-says">{says}</div>}
-          <figcaption>WebGL{yaw || elevation ? ` · orbit ${yaw > 0 ? '+' : ''}${yaw}° / ${elevation > 0 ? '+' : ''}${elevation}°` : ''}</figcaption>
+          <figcaption>{tr('WebGL')}{yaw || elevation ? ` · orbit ${yaw > 0 ? '+' : ''}${yaw}° / ${elevation > 0 ? '+' : ''}${elevation}°` : ''}</figcaption>
         </figure>
       </div>
       {prepared && !prepared.ok && <ul className="webgl-problems">{prepared.problems.slice(0, 8).map(p => <li key={p}>{p}</li>)}</ul>}
       <div className="webgl-tools">
-        <button type="button" className="quiet" onClick={() => setPlaying(p => !p)}>{playing ? 'Pause' : 'Play'}</button>
-        <label>time <input type="range" min={0} max={d} step={0.01} value={t} onChange={e => seek(Number(e.target.value))} /><output>{t.toFixed(2)} s</output></label>
-        <label title="Turn the camera around its target, on top of the scene's own camera">yaw <input type="range" min={-180} max={180} step={1} value={yaw} onChange={e => setYaw(Number(e.target.value))} /><output>{yaw}°</output></label>
-        <label title="Raise or lower the camera, on top of the scene's own camera">elevation <input type="range" min={-60} max={60} step={1} value={elevation} onChange={e => setElevation(Number(e.target.value))} /><output>{elevation}°</output></label>
-        <label className="check" title="Play the scene's camera tracks; off holds its reference camera"><input type="checkbox" checked={moves} onChange={e => setMoves(e.target.checked)} /> Camera moves</label>
-        {(yaw !== 0 || elevation !== 0) && <button type="button" className="quiet" onClick={() => { setYaw(0); setElevation(0); }}>Reset view</button>}
+        <button type="button" className="quiet" onClick={() => setPlaying(p => !p)}>{playing ? tr('Pause') : tr('Play')}</button>
+        <label>{tr('time')} <input type="range" min={0} max={d} step={0.01} value={t} onChange={e => seek(Number(e.target.value))} /><output>{t.toFixed(2)} s</output></label>
+        <label title={tr('Turn the camera around its target, on top of the scene\'s own camera')}>{tr('yaw')} <input type="range" min={-180} max={180} step={1} value={yaw} onChange={e => setYaw(Number(e.target.value))} /><output>{yaw}°</output></label>
+        <label title={tr('Raise or lower the camera, on top of the scene\'s own camera')}>{tr('elevation')} <input type="range" min={-60} max={60} step={1} value={elevation} onChange={e => setElevation(Number(e.target.value))} /><output>{elevation}°</output></label>
+        <label className="check" title={tr('Play the scene\'s camera tracks; off holds its reference camera')}><input type="checkbox" checked={moves} onChange={e => setMoves(e.target.checked)} /> {tr('Camera moves')}</label>
+        {(yaw !== 0 || elevation !== 0) && <button type="button" className="quiet" onClick={() => { setYaw(0); setElevation(0); }}>{tr('Reset view')}</button>}
       </div>
     </div>
   );
@@ -212,29 +213,29 @@ export default function WebglPanel({ source, doc, drawn, hashes, current, label,
   const stop = () => webglApi.cancel(source).then(load).catch(e => setError((e as Error).message));
   const progress = job && `${job.phase === 'recipe' ? 'Writing the recipe' : `Porting ${job.done.length + job.failed.length} of ${job.todo.length}${job.drawing.length ? ` · now ${job.drawing.map(title).join(', ')}` : ''}${job.failed.length ? ` · ${job.failed.length} failed` : ''}`} · ${took((now - job.started) / 1000)}`;
 
-  if (!drawn.length) return <p className="hint">Draw it in 2D first: the WebGL renderer is tested on Canvas drawings.</p>;
+  if (!drawn.length) return <p className="hint">{tr('Draw it in 2D first: the WebGL renderer is tested on Canvas drawings.')}</p>;
   return (
     <div className="webgl-panel">
       {scope !== 'sequence' && current === undefined && (
         <div className="seq-shots" role="group" aria-label={`${label}s to compare`}>
           {drawn.map(x => {
             const has = renders.some(r => r.scenes[x]);
-            return <button key={x} type="button" className="chip" aria-pressed={x === id} onClick={() => setPicked(x)} title={has ? 'Rerendered in WebGL' : 'Not rerendered in WebGL yet'}>{title(x)}{has ? ' ◆' : ''}</button>;
+            return <button key={x} type="button" className="chip" aria-pressed={x === id} onClick={() => setPicked(x)} title={has ? tr('Rerendered in WebGL') : tr('Not rerendered in WebGL yet')}>{title(x)}{has ? ' ◆' : ''}</button>;
           })}
         </div>
       )}
       {scope !== 'sequence' && index >= 0 && <Stage doc={doc} index={index} prepared={prepared}
-        empty={!shown ? `Not rerendered with WebGL yet` : shown.state === 'running' && !failure ? 'Porting it…' : failure ? `#${shown.n} could not port it` : `#${shown.n} has no rerender of it`} />}
+        empty={!shown ? `Not rerendered with WebGL yet` : shown.state === 'running' && !failure ? tr('Porting it…') : failure ? `#${shown.n} could not port it` : `#${shown.n} has no rerender of it`} />}
 
       {listed.length > 0 && (
-        <div className="webgl-renders" role="group" aria-label={scope === 'sequence' ? 'Sequence rerenders' : `Rerenders of this ${label}`}>
+        <div className="webgl-renders" role="group" aria-label={scope === 'sequence' ? tr('Sequence rerenders') : `Rerenders of this ${label}`}>
           {listed.map(r => {
             const s = r.scenes[id], failed = r.failed.find(f => f.scene === id);
             const state = scope === 'sequence' ? `${Object.keys(r.scenes).length} scenes · ${r.state}` : s ? `${s.gaps.length} gap${s.gaps.length === 1 ? '' : 's'}` : failed ? 'failed' : r.state === 'running' ? 'porting…' : r.state;
             return (
               <span key={r.id} className={`webgl-render${r.id === shown?.id ? ' on' : ''}`}>
                 <button type="button" onClick={() => setRenderId(r.id)} aria-pressed={r.id === shown?.id} disabled={scope === 'sequence'}>
-                  <b>#{r.n}</b> {when(r.at)} · {r.model} · {state}{s && hashes[id] && s.hash !== hashes[id] ? ' · drawing changed since' : ''}
+                  <b>#{r.n}</b> {when(r.at)} · {r.model} · {state}{s && hashes[id] && s.hash !== hashes[id] ? tr(' · drawing changed since') : ''}
                 </button>
                 {scope !== 'scene' && <button type="button" className="icon-btn" aria-label={`Delete rerender #${r.n}`} title={`Delete rerender #${r.n}`} disabled={r.state === 'running' && job?.render === r.id} onClick={() => remove(r)}>×</button>}
               </span>
@@ -245,37 +246,37 @@ export default function WebglPanel({ source, doc, drawn, hashes, current, label,
       {scope !== 'sequence' && shown && (
         <div className="webgl-detail">
           <p className="hint">
-            #{shown.n}: {shown.engine} {shown.model}{shown.effort ? ` (${shown.effort})` : ''} · {shown.recipeFrom ? `recipe from #${renders.find(r => r.id === shown.recipeFrom)?.n ?? '(deleted)'}` : 'its own recipe'}
+            #{shown.n}: {shown.engine} {shown.model}{shown.effort ? ` (${shown.effort})` : ''} · {shown.recipeFrom ? `recipe from #${renders.find(r => r.id === shown.recipeFrom)?.n ?? '(deleted)'}` : tr('its own recipe')}
             {scene ? ` · ${scene.repairs ? `validated after ${scene.repairs} repair${scene.repairs === 1 ? '' : 's'}` : 'validated first time'}` : ''}
             {shown.cost ? ` · ≈ ${usd(shown.cost)} at API prices` : ''}{shown.seconds ? ` · ${took(shown.seconds)}` : ''}
             {shown.ask ? ` · asked: “${shown.ask}”` : ''}
           </p>
-          {failure && <p className="error">Could not port it: {failure.error}</p>}
+          {failure && <p className="error">{tr('Could not port it:')} {failure.error}</p>}
           {!scene && !failure && shown.state !== 'running' && shown.error && <p className="error">{shown.error}</p>}
           {scene && (scene.gaps.length
-            ? <details className="webgl-gaps" open><summary>What the renderer cannot draw yet ({scene.gaps.length})</summary><ul>{scene.gaps.map(g => <li key={g}>{g}</li>)}</ul></details>
-            : <p className="hint">No gaps reported.</p>)}
+            ? <details className="webgl-gaps" open><summary>{tr('What the renderer cannot draw yet (')}{scene.gaps.length})</summary><ul>{scene.gaps.map(g => <li key={g}>{g}</li>)}</ul></details>
+            : <p className="hint">{tr('No gaps reported.')}</p>)}
         </div>
       )}
 
-      <textarea rows={2} value={ask} onChange={e => setAsk(e.target.value)} disabled={!!job} aria-label="What to ask of the rerender"
-        placeholder="Optional. e.g. Give the boxes real depth; keep labels on the front faces." />
+      <textarea rows={2} value={ask} onChange={e => setAsk(e.target.value)} disabled={!!job} aria-label={tr('What to ask of the rerender')}
+        placeholder={tr('Optional. e.g. Give the boxes real depth; keep labels on the front faces.')} />
       <div className="actions">
-        <label>Recipe <select value={withRecipe.some(r => r.id === recipe) ? recipe : ''} onChange={e => setRecipe(e.target.value)} disabled={!!job}>
-          <option value="">Write a new one</option>
-          {withRecipe.map(r => <option key={r.id} value={r.id}>Take #{r.n}'s ({when(r.at)})</option>)}
+        <label>{tr('Recipe')} <select value={withRecipe.some(r => r.id === recipe) ? recipe : ''} onChange={e => setRecipe(e.target.value)} disabled={!!job}>
+          <option value="">{tr('Write a new one')}</option>
+          {withRecipe.map(r => <option key={r.id} value={r.id}>{tr('Take #')}{r.n}'s ({when(r.at)})</option>)}
         </select></label>
       </div>
       <EngineNote choice={choice} />
       <div className="actions">
         {job
-          ? <button className="go stop" onClick={stop}>Stop</button>
+          ? <button className="go stop" onClick={stop}>{tr('Stop')}</button>
           : <>
             {scope !== 'sequence' && <button className="go" disabled={!choice.ready || !!blocked || !drawn.includes(id)} onClick={() => start([id])}
-              title={blocked ?? (drawn.includes(id) ? undefined : `This ${label} is not drawn in Canvas yet`)}>Rerender this {label} with WebGL</button>}
-            {scope !== 'scene' && (scope === 'sequence' || drawn.length > 1) && <button className="quiet" disabled={!choice.ready || !!blocked} onClick={() => start(drawn)} title={blocked}>Rerender all {drawn.length} with WebGL</button>}
+              title={blocked ?? (drawn.includes(id) ? undefined : `This ${label} is not drawn in Canvas yet`)}>{tr('Rerender this')} {label} {tr('with WebGL')}</button>}
+            {scope !== 'scene' && (scope === 'sequence' || drawn.length > 1) && <button className="quiet" disabled={!choice.ready || !!blocked} onClick={() => start(drawn)} title={blocked}>{tr('Rerender all')} {drawn.length} {tr('with WebGL')}</button>}
           </>}
-        {job ? <span className="hint" role="status">{progress}</span> : <span className="hint">A rerender is kept beside the Canvas drawing and every rerender before it; only you delete one.</span>}
+        {job ? <span className="hint" role="status">{progress}</span> : <span className="hint">{tr('A rerender is kept beside the Canvas drawing and every rerender before it; only you delete one.')}</span>}
       </div>
       {error && <p className="error">{error}</p>}
     </div>

@@ -1,3 +1,5 @@
+import { Brand, SettingsMenu } from './AppChrome.tsx';
+import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { SceneDoc } from '../engine/index.ts';
 import { api, onServerEvent } from './scenes-api.ts';
@@ -9,7 +11,6 @@ import { useBoardJob } from './NewStoryboard.tsx';
 import { checkStoryboard, shotName, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 import { upgradeStoryboard } from './upgrade.ts';
 
-const Brand = () => <div className="brand"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>CS Motion</div>;
 
 export default function StoryboardPage() {
   const [boards, setBoards] = useState<StoryboardSummary[] | null>(null);
@@ -104,26 +105,27 @@ export default function StoryboardPage() {
     <div className="sb">
       <header className="topbar">
         <Brand />
-        <nav className="gen-nav" aria-label="Sections">
-          <a href="/storyboard.html" aria-current="page">Storyboard</a>
-          <a href="/looks.html">Looks</a>
-          <a href="/look-lab.html">Look lab</a>
+        <nav className="gen-nav" aria-label={tr('Sections')}>
+          <a href="/storyboard.html" aria-current="page">{tr('Storyboard')}</a>
+          <a href="/looks.html">{tr('Looks')}</a>
+          <a href="/look-lab.html">{tr('Look lab')}</a>
         </nav>
         <div className="spacer" />
         <EngineMenu />
+        <SettingsMenu />
         {boards && boards.length > 1 && (
-          <select aria-label="Storyboard" value={name ?? ''} onChange={e => setName(e.target.value)}>
+          <select aria-label={tr('Storyboard')} value={name ?? ''} onChange={e => setName(e.target.value)}>
             {boards.map(b => <option key={b.name} value={b.name}>{b.title}</option>)}
           </select>
         )}
         {name && <ActivityButton state={activity} doc={doc} />}
-        <a className="btn" href="/new-storyboard.html" title="Write a new storyboard from a description of the video">New storyboard</a>
+        <a className="btn" href="/new-storyboard.html" title={tr('Write a new storyboard from a description of the video')}>{tr('New storyboard')}</a>
         <details className="board-actions" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }} onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus(); } }}>
-          <summary className="btn" aria-label="Board actions">Board actions ▾</summary>
+          <summary className="btn" aria-label={tr('Board actions')}>{tr('Board actions ▾')}</summary>
           <div className="board-actions-menu" onClick={e => { e.currentTarget.closest('details')!.open = false; }}>
-            <a className="btn" href="/new-storyboard.html">New storyboard</a>
-            <button className="btn" onClick={() => file.current?.click()}>Import storyboard…</button>
-            {doc && <button className="btn danger" onClick={remove}>Delete storyboard…</button>}
+            <a className="btn" href="/new-storyboard.html">{tr('New storyboard')}</a>
+            <button className="btn" onClick={() => file.current?.click()}>{tr('Import storyboard…')}</button>
+            {doc && <button className="btn danger" onClick={remove}>{tr('Delete storyboard…')}</button>}
           </div>
         </details>
         <input ref={file} type="file" accept="application/json,.json" hidden onChange={e => { const f = e.target.files?.[0]; if (f) importFile(f); e.target.value = ''; }} />
@@ -134,11 +136,11 @@ export default function StoryboardPage() {
         ? <Board key={doc.id} doc={doc} shots={shots} onPatch={patch} onRefresh={refresh} />
         : boards && !boards.length && (
           <div className="wrap"><div className="empty">
-            <h1>No storyboard yet</h1>
-            <p>Write one from a description of the video, or import a storyboard JSON file: the plan for a video, scene by scene, with timing, narration, camera, visuals and motion. Each scene can then be built as a 3D shot.</p>
+            <h1>{tr('No storyboard yet')}</h1>
+            <p>{tr('Write one from a description of the video, or import a storyboard JSON file: the plan for a video, scene by scene, with timing, narration, camera, visuals and motion. Each scene can then be built as a 3D shot.')}</p>
             <div className="actions" style={{ justifyContent: 'center' }}>
-              <a className="go" href="/new-storyboard.html">New storyboard</a>
-              <button className="quiet" onClick={() => file.current?.click()}>Import storyboard…</button>
+              <a className="go" href="/new-storyboard.html">{tr('New storyboard')}</a>
+              <button className="quiet" onClick={() => file.current?.click()}>{tr('Import storyboard…')}</button>
             </div>
           </div></div>
         )}

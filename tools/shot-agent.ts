@@ -11,7 +11,7 @@ import type { ChatClient } from '../src/agents/ollama.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { SHOT_SYSTEM, referenceCaptions, shotBrief, type ShotReferences } from '../src/storyboard/prompt.ts';
 import { parseGaps, shotName, type StoryboardDoc } from '../src/storyboard/types.ts';
-import { TSX_BIN, runClaudeAgent, runCodexAgent, type McpServerSpec } from './cli-agent.ts';
+import { tsServer, runClaudeAgent, runCodexAgent, type McpServerSpec } from './cli-agent.ts';
 import { imageType } from './mesh-store.ts';
 import { connectSceneTools, runToolAgent } from './mcp-agent.ts';
 import { ROOT, SCENES_DIR, listScenes, scenePath } from './scene-store.ts';
@@ -19,7 +19,7 @@ import { ROOT, SCENES_DIR, listScenes, scenePath } from './scene-store.ts';
 /** What a shot run may call. Opening the studio is the page's job, not the agent's. */
 export const SHOT_TOOLS = ['scene_reference', 'scene_references', 'list_scenes', 'list_meshes', 'list_images', 'read_scene', 'validate_scene', 'write_scene', 'patch_scene', 'render_scene'];
 
-export const SCENE_MCP: McpServerSpec = { name: 'cs-motion', command: TSX_BIN, args: [path.join(ROOT, 'mcp', 'server.ts')], tools: SHOT_TOOLS };
+export const SCENE_MCP: McpServerSpec = { name: 'cs-motion', ...tsServer(path.join(ROOT, 'mcp', 'server.ts')), tools: SHOT_TOOLS };
 
 export interface ShotOptions {
   doc: StoryboardDoc;

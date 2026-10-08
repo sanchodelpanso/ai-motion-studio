@@ -1,0 +1,9 @@
+{
+  "name": "explanation-motion-studio",
+  "productName": "Explanation Motion Studio",
+  "version": "0.2.0",
+  "description": "Explanation Motion Studio: storyboards, looks and video for explainer videos.",
+  "author": "Alex",
+  "private": true,
+  "main": "main.cjs"
+}

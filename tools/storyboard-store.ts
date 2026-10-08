@@ -5,9 +5,9 @@ import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { BOARD_NAME, checkStoryboard, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
-import { ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './scene-store.ts';
 
-export const STORYBOARDS_DIR = path.join(ROOT, 'storyboards');
+export const STORYBOARDS_DIR = path.join(DATA_ROOT, 'storyboards');
 
 export interface StoryboardSummary { name: string; title: string; scenes: number; shots: number; error?: string }
 

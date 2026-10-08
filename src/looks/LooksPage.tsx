@@ -2,6 +2,8 @@
 // applications of it planned (each from another subject, seen another way), see them drawn as 2D loops in the
 // look, and iterate: every round is a version, kept to compare and to go back to. A storyboard takes a version
 // as its guide.
+import { Brand, SettingsMenu } from '../storyboard/AppChrome.tsx';
+import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import RefStrip from '../storyboard/RefStrip.tsx';
 import LookPreview from './LookPreview.tsx';
@@ -20,7 +22,6 @@ import {
   type LibraryLook, type LibraryLookSummary, type LookApplication, type LookJobDone, type LookJobStatus, type LookVersion,
 } from './library.ts';
 
-const Brand = () => <div className="brand"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>CS Motion</div>;
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const PLAY_KEY = 'cs-motion.looks.play';
@@ -64,7 +65,7 @@ function AppCard({ app, draft, kept, onKeep, onChange, onRemove }: {
       <div className="look-app-tags">{field('perspective', 'Perspective')}<span aria-hidden="true">·</span>{field('domain', 'Subject')}</div>
       {field('brief', 'What it shows', 3)}
       <div className="hint">{app.d} s · {app.beats.map(([t, w]) => `${t}s ${w}`).join(' · ')}</div>
-      {draft && onKeep && <label className="check"><input type="checkbox" checked={!!kept} onChange={e => onKeep(e.target.checked)} /> Keep when proposing again</label>}
+      {draft && onKeep && <label className="check"><input type="checkbox" checked={!!kept} onChange={e => onKeep(e.target.checked)} /> {tr('Keep when proposing again')}</label>}
     </div>
   );
 }
@@ -96,32 +97,32 @@ function AddApp({ v, draft, busy, ready, job, last, now, onAdd }: {
   const add = () => onAdd(suggestion ? { ...asked, domain: suggestion.domain, app: suggestion } : asked).then(() => { setAsk(''); setSuggestion(null); });
   return (
     <div className="looks-add">
-      <div className="field-label">Add an application<span>{draft ? 'Planned around the ones above, added to this version.' : `Planned around the ones above, added to a new version made from ${v.id}, and drawn.`}</span></div>
+      <div className="field-label">{tr('Add an application')}<span>{draft ? tr('Planned around the ones above, added to this version.') : `Planned around the ones above, added to a new version made from ${v.id}, and drawn.`}</span></div>
       <div className="looks-add-row">
-        <select aria-label="Domain" value={pick} disabled={busy} onChange={e => setPick(e.target.value)}>
-          <optgroup label="Subjects">{DOMAINS.map(d => <option key={d} value={d}>{d}</option>)}</optgroup>
-          <optgroup label="This quarter's videos">{TOPICS.map(t => <option key={t} value={t}>{t}</option>)}</optgroup>
-          <option value={OWN}>Other…</option>
+        <select aria-label={tr('Domain')} value={pick} disabled={busy} onChange={e => setPick(e.target.value)}>
+          <optgroup label={tr('Subjects')}>{DOMAINS.map(d => <option key={d} value={d}>{d}</option>)}</optgroup>
+          <optgroup label={tr('This quarter\'s videos')}>{TOPICS.map(t => <option key={t} value={t}>{t}</option>)}</optgroup>
+          <option value={OWN}>{tr('Other…')}</option>
         </select>
-        {pick === OWN && <input value={own} onChange={e => setOwn(e.target.value)} disabled={busy} placeholder="The domain, e.g. astronomy" aria-label="Your own domain" />}
-        <select aria-label="Perspective" value={perspective} disabled={busy} onChange={e => setPerspective(e.target.value)}>
-          <option value="">Any unused perspective</option>
+        {pick === OWN && <input value={own} onChange={e => setOwn(e.target.value)} disabled={busy} placeholder={tr('The domain, e.g. astronomy')} aria-label={tr('Your own domain')} />}
+        <select aria-label={tr('Perspective')} value={perspective} disabled={busy} onChange={e => setPerspective(e.target.value)}>
+          <option value="">{tr('Any unused perspective')}</option>
           {PERSPECTIVES.map(p => <option key={p} value={p}>{p}</option>)}
         </select>
       </div>
       <div className="looks-add-row">
-        <input value={ask} onChange={e => setAsk(e.target.value)} disabled={busy} placeholder="Optional: what it should show, e.g. a packet crossing routers." aria-label="What the application should show" />
+        <input value={ask} onChange={e => setAsk(e.target.value)} disabled={busy} placeholder={tr('Optional: what it should show, e.g. a packet crossing routers.')} aria-label={tr('What the application should show')} />
         <button className="quiet" disabled={busy || !ready || !domain} onClick={() => onAdd({ ...asked, suggest: true })}
-          title="Plan one from this domain and show it here to edit, without adding it">{suggestion ? 'Suggest another' : 'Suggest'}</button>
+          title={tr('Plan one from this domain and show it here to edit, without adding it')}>{suggestion ? tr('Suggest another') : tr('Suggest')}</button>
         <button className={suggestion ? 'go' : 'quiet'} disabled={busy || !ready || (!suggestion && !domain)} onClick={add}
-          title={suggestion ? 'Add the suggestion as it is shown' : 'Plan one from this domain and add it'}>{suggestion ? 'Add this one' : 'Add'}</button>
+          title={suggestion ? tr('Add the suggestion as it is shown') : tr('Plan one from this domain and add it')}>{suggestion ? tr('Add this one') : tr('Add')}</button>
       </div>
       {suggestion && (
         <div className="looks-grid">
           <AppCard key={last?.id} app={suggestion} draft={!busy} onChange={setSuggestion} onRemove={() => setSuggestion(null)} />
         </div>
       )}
-      {job?.kind === 'add' && <span className="hint">Planning one from {domain || 'the domain'} ({job.phase}) · {took((now - job.started) / 1000)}</span>}
+      {job?.kind === 'add' && <span className="hint">{tr('Planning one from')} {domain || tr('the domain')} ({job.phase}) · {took((now - job.started) / 1000)}</span>}
       {!job && last?.kind === 'add' && !last.ok && <span className="error">{last.error}</span>}
     </div>
   );
@@ -153,21 +154,21 @@ function ExportLibrary() {
   const running = !!progress;
   return (
     <details className="looks-export">
-      <summary>Export 2D library</summary>
-      <p className="hint">Every look's current version, each application a looping animated WebP, on one page with filters. 3D is left out.</p>
+      <summary>{tr('Export 2D library')}</summary>
+      <p className="hint">{tr('Every look\'s current version, each application a looping animated WebP, on one page with filters. 3D is left out.')}</p>
       <div className="looks-add-row">
-        <select aria-label="Size" value={settings.width} disabled={running} onChange={e => setSettings(s => ({ ...s, width: Number(e.target.value) }))}>
-          <option value={480}>480 × 270 (smallest)</option><option value={640}>640 × 360</option><option value={854}>854 × 480 (about 4× the size)</option>
+        <select aria-label={tr('Size')} value={settings.width} disabled={running} onChange={e => setSettings(s => ({ ...s, width: Number(e.target.value) }))}>
+          <option value={480}>{tr('480 × 270 (smallest)')}</option><option value={640}>640 × 360</option><option value={854}>{tr('854 × 480 (about 4× the size)')}</option>
         </select>
-        <select aria-label="Frames per second" value={settings.fps} disabled={running} onChange={e => setSettings(s => ({ ...s, fps: Number(e.target.value) }))}>
-          <option value={12}>12 fps</option><option value={15}>15 fps</option><option value={24}>24 fps (heavier)</option>
+        <select aria-label={tr('Frames per second')} value={settings.fps} disabled={running} onChange={e => setSettings(s => ({ ...s, fps: Number(e.target.value) }))}>
+          <option value={12}>{tr('12 fps')}</option><option value={15}>{tr('15 fps')}</option><option value={24}>{tr('24 fps (heavier)')}</option>
         </select>
         {running
-          ? <button className="go stop" onClick={() => abort.current?.abort()}>Stop</button>
-          : <button className="go" onClick={start}>Export</button>}
+          ? <button className="go stop" onClick={() => abort.current?.abort()}>{tr('Stop')}</button>
+          : <button className="go" onClick={start}>{tr('Export')}</button>}
       </div>
-      {progress && <span className="hint">{progress.clip < progress.clips ? `${progress.clip + 1} of ${progress.clips} · ${progress.look}: ${progress.title}` : 'Writing the page'}</span>}
-      {result && <span className="hint"><a href={result.url} target="_blank" rel="noreferrer">Open the page</a> · {result.clips} clips · {kb(result.bytes)} · {result.dir}</span>}
+      {progress && <span className="hint">{progress.clip < progress.clips ? `${progress.clip + 1} of ${progress.clips} · ${progress.look}: ${progress.title}` : tr('Writing the page')}</span>}
+      {result && <span className="hint"><a href={result.url} target="_blank" rel="noreferrer">{tr('Open the page')}</a> · {result.clips} {tr('clips ·')} {kb(result.bytes)} · {result.dir}</span>}
       {error && <span className="error">{error}</span>}
     </details>
   );
@@ -185,11 +186,11 @@ function WebglSection({ look, v, doc, busy }: { look: LibraryLook; v: LookVersio
   return (
     <details className="looks-webgl" open={open} onToggle={e => setOpen((e.target as HTMLDetailsElement).open)}>
       <summary>
-        <h2 className="sec">WebGL <span className="badge new">experimental</span></h2>
-        <span className="hint">The applications rerendered in real 3D by the experimental WebGL renderer, beside their Canvas drawings: orbit them to see what holds up.</span>
+        <h2 className="sec">{tr('WebGL')} <span className="badge new">{tr('experimental')}</span></h2>
+        <span className="hint">{tr('The applications rerendered in real 3D by the experimental WebGL renderer, beside their Canvas drawings: orbit them to see what holds up.')}</span>
       </summary>
       {open && <WebglPanel key={`${look.id}/${v.id}`} source={{ kind: 'library', look: look.id, version: v.id }} doc={doc} drawn={drawn} hashes={hashes}
-        label="application" blocked={busy ? 'The look is being worked on: wait for that run' : undefined} />}
+        label={tr('application')} blocked={busy ? 'The look is being worked on: wait for that run' : undefined} />}
     </details>
   );
 }
@@ -204,8 +205,8 @@ function Spec({ v }: { v: LookVersion }) {
         {spec.palette && <span className="swatches">{[spec.palette.paper, ...spec.palette.inks.map(i => i.color)].map(c => <i key={c} style={{ background: c }} title={c} />)}</span>}
         {spec.medium && <span className="hint">{spec.medium}</span>}
       </summary>
-      {spec.signatures.length > 0 && <><div className="field-label">What makes it this look</div><ul>{spec.signatures.map(s => <li key={s}>{s}</li>)}</ul></>}
-      {spec.avoid.length > 0 && <><div className="field-label">Avoid</div><ul>{spec.avoid.map(s => <li key={s}>{s}</li>)}</ul></>}
+      {spec.signatures.length > 0 && <><div className="field-label">{tr('What makes it this look')}</div><ul>{spec.signatures.map(s => <li key={s}>{s}</li>)}</ul></>}
+      {spec.avoid.length > 0 && <><div className="field-label">{tr('Avoid')}</div><ul>{spec.avoid.map(s => <li key={s}>{s}</li>)}</ul></>}
     </details>
   );
 }
@@ -347,76 +348,77 @@ export default function LooksPage() {
     <div className="sb looks">
       <header className="topbar">
         <Brand />
-        <nav className="gen-nav" aria-label="Sections">
-          <a href="/storyboard.html">Storyboard</a>
-          <a href="/looks.html" aria-current="page">Looks</a>
-          <a href="/look-lab.html">Look lab</a>
+        <nav className="gen-nav" aria-label={tr('Sections')}>
+          <a href="/storyboard.html">{tr('Storyboard')}</a>
+          <a href="/looks.html" aria-current="page">{tr('Looks')}</a>
+          <a href="/look-lab.html">{tr('Look lab')}</a>
         </nav>
         <div className="spacer" />
         <EngineMenu />
+        <SettingsMenu />
       </header>
 
       <div className="looks-layout">
-        <aside className="looks-list" aria-label="Looks">
+        <aside className="looks-list" aria-label={tr('Looks')}>
           <form className="looks-new" onSubmit={e => { e.preventDefault(); if (newName.trim()) create(); }}>
-            <input value={newName} onChange={e => setNewName(e.target.value)} placeholder="New look's name" aria-label="New look's name" />
-            <button className="go" disabled={!newName.trim()}>New look</button>
+            <input value={newName} onChange={e => setNewName(e.target.value)} placeholder={tr('New look\'s name')} aria-label={tr('New look\'s name')} />
+            <button className="go" disabled={!newName.trim()}>{tr('New look')}</button>
           </form>
           <ExportLibrary />
           {looks?.map(l => (
             <button key={l.id} type="button" className={`looks-item${l.id === id ? ' on' : ''}`} onClick={() => setId(l.id)}>
               <LookPreview look={l} playing={playing} />
               <span className="looks-name">{l.name}</span>
-              <span className="hint">{l.versions} version{l.versions === 1 ? '' : 's'}{l.current ? ` · ${l.current} current` : ''}{building3d === showcaseBoard(l.id) && <span className="busy3d"> · building in 3D</span>}</span>
+              <span className="hint">{l.versions} {tr('version')}{l.versions === 1 ? '' : 's'}{l.current ? ` · ${l.current} current` : ''}{building3d === showcaseBoard(l.id) && <span className="busy3d"> {tr('· building in 3D')}</span>}</span>
             </button>
           ))}
-          {looks && !looks.length && <p className="hint">No looks yet. Name one above to start: describe it in words and pictures, and its showcase is planned and drawn from them.</p>}
+          {looks && !looks.length && <p className="hint">{tr('No looks yet. Name one above to start: describe it in words and pictures, and its showcase is planned and drawn from them.')}</p>}
         </aside>
 
         <main className="looks-main">
           {error && <p className="error" role="alert">{error}</p>}
-          {!look && <div className="empty"><h1>Look library</h1><p>Art directions kept across storyboards. Each is tried on ten applications, from different subjects and seen in different ways, drawn as short 2D loops; every round of changes is a version, and a storyboard takes one as its guide.</p></div>}
+          {!look && <div className="empty"><h1>{tr('Look library')}</h1><p>{tr('Art directions kept across storyboards. Each is tried on ten applications, from different subjects and seen in different ways, drawn as short 2D loops; every round of changes is a version, and a storyboard takes one as its guide.')}</p></div>}
           {look && look.id === id && v && doc && (
             <>
               <div className="looks-head">
-                <input className="looks-title" defaultValue={look.name} key={look.id} aria-label="Look name"
+                <input className="looks-title" defaultValue={look.name} key={look.id} aria-label={tr('Look name')}
                   onBlur={e => { const name = e.target.value.trim(); if (name && name !== look.name) act(async () => { setLook(await libraryApi.rename(look.id, name)); loadList(); }); }} />
-                <button type="button" className="quiet" onClick={removeLook} disabled={busy}>Delete look</button>
+                <button type="button" className="quiet" onClick={removeLook} disabled={busy}>{tr('Delete look')}</button>
               </div>
 
-              <div className="looks-versions" role="tablist" aria-label="Versions">
+              <div className="looks-versions" role="tablist" aria-label={tr('Versions')}>
                 {look.versions.map(x => (
                   <button key={x.id} role="tab" aria-selected={x.id === v.id} onClick={() => setVersionId(x.id)} className="looks-version">
-                    <strong>{x.id}</strong>{look.current === x.id && <span className="badge solid">current</span>}
-                    {isDraft(x) && <span className="badge new">draft</span>}
+                    <strong>{x.id}</strong>{look.current === x.id && <span className="badge solid">{tr('current')}</span>}
+                    {isDraft(x) && <span className="badge new">{tr('draft')}</span>}
                     <span className="hint">{when(x.at)}{x.from ? ` · from ${x.from}` : ''}</span>
                   </button>
                 ))}
               </div>
               <div className="actions">
-                {look.current !== v.id && !draft && <button className="quiet" onClick={() => act(async () => setLook(await libraryApi.setCurrent(look.id, v.id)))}>Make {v.id} current</button>}
-                {look.versions.length > 1 && <button className="quiet" disabled={busy} onClick={() => confirm(`Delete ${v.id}?`) && act(async () => { const l = await libraryApi.removeVersion(look.id, v.id); setLook(l); setVersionId(currentVersion(l)?.id ?? ''); })}>Delete {v.id}</button>}
-                {v.ask && <span className="hint">Asked of it: “{v.ask}”</span>}
+                {look.current !== v.id && !draft && <button className="quiet" onClick={() => act(async () => setLook(await libraryApi.setCurrent(look.id, v.id)))}>{tr('Make')} {v.id} {tr('current')}</button>}
+                {look.versions.length > 1 && <button className="quiet" disabled={busy} onClick={() => confirm(`Delete ${v.id}?`) && act(async () => { const l = await libraryApi.removeVersion(look.id, v.id); setLook(l); setVersionId(currentVersion(l)?.id ?? ''); })}>{tr('Delete')} {v.id}</button>}
+                {v.ask && <span className="hint">{tr('Asked of it: “')}{v.ask}”</span>}
               </div>
 
               <section className="looks-direction">
-                <div className="field-label">Art direction<span>{draft ? 'Words and pictures: what every frame in this look is.' : `${v.id} is ${v.sketch ? 'drawn' : 'built'} and kept as it is.`}</span></div>
+                <div className="field-label">{tr('Art direction')}<span>{draft ? tr('Words and pictures: what every frame in this look is.') : `${v.id} is ${v.sketch ? 'drawn' : 'built'} and kept as it is.`}</span></div>
                 {draft
                   ? <textarea key={v.id} defaultValue={v.notes} rows={6} disabled={busy} onBlur={e => e.target.value !== v.notes && edit({ notes: e.target.value })}
-                    placeholder="e.g. Two-ink risograph print of isometric 3D dioramas: warm off-white paper, ink blue #2B4C9B and fluorescent pink #FF4F9A, shading as coarse grain, no gradients; thick even outlines; condensed grotesque type set small." />
-                  : <p className="looks-notes">{v.notes || <span className="hint">No words: the pictures are the look.</span>}</p>}
+                    placeholder={tr('e.g. Two-ink risograph print of isometric 3D dioramas: warm off-white paper, ink blue #2B4C9B and fluorescent pink #FF4F9A, shading as coarse grain, no gradients; thick even outlines; condensed grotesque type set small.')} />
+                  : <p className="looks-notes">{v.notes || <span className="hint">{tr('No words: the pictures are the look.')}</span>}</p>}
                 {draft
-                  ? <RefStrip refs={v.refs} onChange={refs => edit({ refs })} label="Look pictures" max={8} />
+                  ? <RefStrip refs={v.refs} onChange={refs => edit({ refs })} label={tr('Look pictures')} max={8} />
                   : <div className="refs">{v.refs.map(r => <a key={r} className="ref" href={`/scenes/${r}`} target="_blank" rel="noreferrer"><img src={`/scenes/${r}`} alt="" /></a>)}</div>}
-                {!draft && <div className="actions"><button className="quiet" onClick={branch} disabled={busy}>Change the words or pictures (new version)</button></div>}
+                {!draft && <div className="actions"><button className="quiet" onClick={branch} disabled={busy}>{tr('Change the words or pictures (new version)')}</button></div>}
                 <Spec v={v} />
               </section>
 
               {draft && (
                 <section className="looks-plan" aria-labelledby="looks-plan-h">
                   <div className="looks-showcase-head">
-                    <h2 className="sec" id="looks-plan-h">Showcase plan</h2>
-                    <span className="hint">{v.applications.length ? `${v.applications.length} applications: edit them, or keep some and propose again` : 'Not planned yet'}</span>
+                    <h2 className="sec" id="looks-plan-h">{tr('Showcase plan')}</h2>
+                    <span className="hint">{v.applications.length ? `${v.applications.length} applications: edit them, or keep some and propose again` : tr('Not planned yet')}</span>
                   </div>
                   {v.applications.length ? (
                     <div className="looks-grid">
@@ -427,17 +429,17 @@ export default function LooksPage() {
                           onRemove={() => edit({ applications: v.applications.filter((_, k) => k !== i) })} />
                       ))}
                     </div>
-                  ) : <p className="hint">Propose the showcase: ten applications of the look, each from a different {topics ? "one of this quarter's videos" : 'subject'} and seen a different way (isometric, flat front-on, top-down, close-up, wide, cutaway…).</p>}
+                  ) : <p className="hint">{tr('Propose the showcase: ten applications of the look, each from a different')} {topics ? tr('one of this quarter\'s videos') : tr('subject')} {tr('and seen a different way (isometric, flat front-on, top-down, close-up, wide, cutaway…).')}</p>}
                   {v.applications.length > 0 && <AddApp v={v} draft busy={busy} ready={choice.ready} job={job} last={lastHere} now={now} onAdd={addApp} />}
                   <div className="looks-run">
-                    <input value={ask} onChange={e => setAsk(e.target.value)} disabled={busy} placeholder="Optional: what the applications should explore, e.g. more data graphics; one dark scene; a character." aria-label="What the applications should explore" />
+                    <input value={ask} onChange={e => setAsk(e.target.value)} disabled={busy} placeholder={tr('Optional: what the applications should explore, e.g. more data graphics; one dark scene; a character.')} aria-label={tr('What the applications should explore')} />
                     <div className="actions">
                       <label className="check" title={`Take every application from the ${TOPICS.length} videos planned this quarter (CS, dev, AI: src/looks/topics.ts), never from maths, biology and the other general subjects.`}>
-                        <input type="checkbox" checked={topics} disabled={busy} onChange={e => setTopics(e.target.checked)} /> Quarter's topics only
+                        <input type="checkbox" checked={topics} disabled={busy} onChange={e => setTopics(e.target.checked)} /> {tr('Quarter\'s topics only')}
                       </label>
                       <button className={v.applications.length ? 'quiet' : 'go'} disabled={busy || !choice.ready || (!v.notes.trim() && !v.refs.length)} onClick={propose}
-                        title={!v.notes.trim() && !v.refs.length ? 'Describe the look in words or pictures first' : undefined}>{v.applications.length ? `Propose again${keep.length ? ` (keeping ${keep.length})` : ''}` : 'Propose the showcase'}</button>
-                      {job?.kind === 'propose' && <span className="hint">Planning ({job.phase}) · {took((now - job.started) / 1000)}</span>}
+                        title={!v.notes.trim() && !v.refs.length ? tr('Describe the look in words or pictures first') : undefined}>{v.applications.length ? `Propose again${keep.length ? ` (keeping ${keep.length})` : ''}` : tr('Propose the showcase')}</button>
+                      {job?.kind === 'propose' && <span className="hint">{tr('Planning (')}{job.phase}) · {took((now - job.started) / 1000)}</span>}
                     </div>
                   </div>
                 </section>
@@ -447,8 +449,8 @@ export default function LooksPage() {
                 <section className="looks-showcase" aria-labelledby="looks-2d-h">
                   <div className="looks-showcase-head">
                     <h2 className="sec" id="looks-2d-h">2D</h2>
-                    {v.sketch ? <label className="check"><input type="checkbox" checked={playing} onChange={e => setPlaying(e.target.checked)} /> Play</label>
-                      : <span className="hint">Each application drawn as a short loop in the look: quick and cheap, and what the 3D build follows.</span>}
+                    {v.sketch ? <label className="check"><input type="checkbox" checked={playing} onChange={e => setPlaying(e.target.checked)} /> {tr('Play')}</label>
+                      : <span className="hint">{tr('Each application drawn as a short loop in the look: quick and cheap, and what the 3D build follows.')}</span>}
                   </div>
                   {v.sketch && (
                     <div className="looks-grid">
@@ -456,12 +458,12 @@ export default function LooksPage() {
                         <figure key={a.id} className="look-app">
                           {v.sketch!.scenes[a.id]
                             ? <Loop doc={doc} index={i} playing={playing} />
-                            : <div className="look-loop empty-loop">{job?.drawing.includes(a.id) ? 'Drawing…' : v.sketch!.failed?.find(f => f.scene === a.id)?.error ?? 'Not drawn yet'}</div>}
+                            : <div className="look-loop empty-loop">{job?.drawing.includes(a.id) ? tr('Drawing…') : v.sketch!.failed?.find(f => f.scene === a.id)?.error ?? tr('Not drawn yet')}</div>}
                           <figcaption>
                             <strong>{a.title}</strong>
                             <span className="hint">{a.perspective} · {a.domain}</span>
-                            {a.note && <span className="hint">Asked: “{a.note}”</span>}
-                            <input aria-label={`Note on ${a.title} for the next version`} placeholder="Note for the next version" value={notes[a.id] ?? ''} disabled={busy}
+                            {a.note && <span className="hint">{tr('Asked: “')}{a.note}”</span>}
+                            <input aria-label={`Note on ${a.title} for the next version`} placeholder={tr('Note for the next version')} value={notes[a.id] ?? ''} disabled={busy}
                               onChange={e => setNotes(n => ({ ...n, [a.id]: e.target.value }))} />
                           </figcaption>
                         </figure>
@@ -472,23 +474,23 @@ export default function LooksPage() {
                   <div className="looks-run">
                     {v.sketch && (
                       <>
-                        <div className="field-label">Next version<span>{noted ? `${noted} application note${noted === 1 ? '' : 's'}` : 'What to change, for the whole look'}</span></div>
+                        <div className="field-label">{tr('Next version')}<span>{noted ? `${noted} application note${noted === 1 ? '' : 's'}` : tr('What to change, for the whole look')}</span></div>
                         <textarea value={feedback} onChange={e => setFeedback(e.target.value)} rows={3} disabled={busy}
-                          placeholder="e.g. Less pink, more paper; outlines thinner; type smaller and set in caps; the grain coarser in shadows." />
+                          placeholder={tr('e.g. Less pink, more paper; outlines thinner; type smaller and set in caps; the grain coarser in shadows.')} />
                       </>
                     )}
                     <EngineNote choice={choice} />
                     <div className="actions">
                       {busy
-                        ? <button className="go stop" onClick={() => act(() => libraryApi.cancel(id))}>Stop</button>
+                        ? <button className="go stop" onClick={() => act(() => libraryApi.cancel(id))}>{tr('Stop')}</button>
                         : !v.sketch
-                          ? <button className="go" disabled={!choice.ready} onClick={sketch}>Draw it in 2D</button>
+                          ? <button className="go" disabled={!choice.ready} onClick={sketch}>{tr('Draw it in 2D')}</button>
                           : <>
-                            {missing.length > 0 && <button className="go" disabled={!choice.ready} onClick={sketch} title="Carry on the drawing: only the applications not drawn yet, in the style it has">Continue: draw the {missing.length} missing</button>}
-                            <button className="quiet" disabled={!choice.ready} onClick={redraw} title="Draw it again from nothing as a new version, keeping this one: for a drawing that went wrong, or with a better model">Redraw from scratch</button>
-                            <button className="go" disabled={!choice.ready || (!feedback.trim() && !noted)} onClick={iterate}>Make {`v${look.versions.reduce((n, x) => Math.max(n, Number(x.id.slice(1))), 0) + 1}`}</button>
+                            {missing.length > 0 && <button className="go" disabled={!choice.ready} onClick={sketch} title={tr('Carry on the drawing: only the applications not drawn yet, in the style it has')}>{tr('Continue: draw the')} {missing.length} {tr('missing')}</button>}
+                            <button className="quiet" disabled={!choice.ready} onClick={redraw} title={tr('Draw it again from nothing as a new version, keeping this one: for a drawing that went wrong, or with a better model')}>{tr('Redraw from scratch')}</button>
+                            <button className="go" disabled={!choice.ready || (!feedback.trim() && !noted)} onClick={iterate}>{tr('Make')} {`v${look.versions.reduce((n, x) => Math.max(n, Number(x.id.slice(1))), 0) + 1}`}</button>
                           </>}
-                      {job?.kind === 'sketch' && <span className="hint">{job.phase === 'style' ? 'Writing the style' : `Drawing ${job.done.length + job.failed.length} of ${job.todo.length}${job.todo.length < v.applications.length ? ` (the rest kept)` : ''}`} · {job.version} · {took((now - job.started) / 1000)}</span>}
+                      {job?.kind === 'sketch' && <span className="hint">{job.phase === 'style' ? tr('Writing the style') : `Drawing ${job.done.length + job.failed.length} of ${job.todo.length}${job.todo.length < v.applications.length ? ` (the rest kept)` : ''}`} · {job.version} · {took((now - job.started) / 1000)}</span>}
                       {!job && lastHere && <span className={lastHere.ok ? 'hint' : 'error'}>{lastHere.ok ? `Done in ${took(lastHere.seconds)}` : lastHere.error}{lastHere.cost ? ` · ${usd(lastHere.cost)}` : ''}</span>}
                     </div>
                   </div>

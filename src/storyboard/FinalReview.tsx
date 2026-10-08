@@ -1,5 +1,6 @@
 // The last pass before export: what the finished cut gets wrong, what that means for the viewer, and the one action
 // that fixes each. Timecodes and scene chips jump to the moment in the player.
+import { tr } from '../i18n/index.ts';
 import { useMemo, useState } from 'react';
 import { voiceApi, type VoiceManifest } from '../voice/api.ts';
 import { EngineNote, useEngine } from './engine.tsx';
@@ -62,15 +63,15 @@ export default function FinalReview({ doc, manifest, look2d, voiceBusy, onPatch,
   };
 
   return <section aria-labelledby="final-h" className="final-review">
-    <div className="sec-head"><h2 className="sec" id="final-h">Final review</h2>
-      <p>The whole cut as it would export: the produced look, the opening, the ending, the voice against the picture and the pauses. {open ? `${open} thing${open === 1 ? '' : 's'} to look at` : 'Nothing flagged'}: each says what it means and has a button that fixes it. Watch a moment first with its timecode.</p></div>
+    <div className="sec-head"><h2 className="sec" id="final-h">{tr('Final review')}</h2>
+      <p>{tr('The whole cut as it would export: the produced look, the opening, the ending, the voice against the picture and the pauses.')} {open ? `${open} thing${open === 1 ? '' : 's'} to look at` : tr('Nothing flagged')}{tr(': each says what it means and has a button that fixes it. Watch a moment first with its timecode.')}</p></div>
     <div className="actions">
-      <button className="go" onClick={() => onWatch(0)}>Watch the opening</button>
-      <button onClick={() => onWatch(Math.max(0, doc.duration - 20))}>Watch the last 20 s</button>
+      <button className="go" onClick={() => onWatch(0)}>{tr('Watch the opening')}</button>
+      <button onClick={() => onWatch(Math.max(0, doc.duration - 20))}>{tr('Watch the last 20 s')}</button>
     </div>
     {needsModel && <EngineNote choice={choice} />}
-    {drawing && <p role="status" className="hint">Drawing in {look?.name}: {look2d.job!.done.length} of {look2d.job!.scenes.length} done.</p>}
-    {voiceBusy && <p role="status" className="hint">The voice-over is being laid out…</p>}
+    {drawing && <p role="status" className="hint">{tr('Drawing in')} {look?.name}: {look2d.job!.done.length} {tr('of')} {look2d.job!.scenes.length} {tr('done.')}</p>}
+    {voiceBusy && <p role="status" className="hint">{tr('The voice-over is being laid out…')}</p>}
     {done && <p role="status" className="hint">{done}</p>}
     {error && <p className="error" role="alert">{error}</p>}
     {reports.map(r => {
@@ -85,9 +86,9 @@ export default function FinalReview({ doc, manifest, look2d, voiceBusy, onPatch,
           {f.why && <p className="hint">{f.why}</p>}
           {!!f.scenes?.length && <div className="final-scenes">{f.scenes.map(i => <button key={i} className="chip" title={`Watch ${doc.scenes[i].title}`} onClick={() => onWatch(doc.scenes[i].start)}>{pad2(i + 1)} {doc.scenes[i].short || doc.scenes[i].title}</button>)}</div>}
           {f.fix && <div className="final-fix">
-            <button className={f.tone === 'fail' ? 'go' : undefined} title={waits(f) ? 'Fix Voice sync first' : undefined} disabled={!!busy || waits(f) || (f.fix.kind !== 'open' && (drawing || voiceBusy)) || ((f.fix.kind === 'redraw' || f.fix.kind === 'connect') && !choice.ready)} onClick={() => run(f)}>
-              {busy === f.text ? 'Working…' : f.fix.label}</button>
-            {waits(f) ? <span className="hint">Fix Voice sync above first.</span> : f.fix.cost && <span className="hint">{f.fix.cost}</span>}
+            <button className={f.tone === 'fail' ? 'go' : undefined} title={waits(f) ? tr('Fix Voice sync first') : undefined} disabled={!!busy || waits(f) || (f.fix.kind !== 'open' && (drawing || voiceBusy)) || ((f.fix.kind === 'redraw' || f.fix.kind === 'connect') && !choice.ready)} onClick={() => run(f)}>
+              {busy === f.text ? tr('Working…') : f.fix.label}</button>
+            {waits(f) ? <span className="hint">{tr('Fix Voice sync above first.')}</span> : f.fix.cost && <span className="hint">{f.fix.cost}</span>}
           </div>}
         </li>)}</ul>
       </div>;

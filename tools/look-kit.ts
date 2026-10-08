@@ -7,9 +7,9 @@ import path from 'node:path';
 import { BOARD_NAME, LOOK_ID, type LookKitInfo, type StoryboardDoc } from '../src/storyboard/types.ts';
 import type { ShotSetup } from './blender-shot-store.ts';
 import { BlenderSession } from './blender.ts';
-import { ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './scene-store.ts';
 
-export const LOOKS_DIR = path.join(ROOT, 'blender', 'looks');
+export const LOOKS_DIR = path.join(DATA_ROOT, 'blender', 'looks');
 
 const checked = (board: string, id: string) => {
   if (!BOARD_NAME.test(board) || !LOOK_ID.test(id)) throw Object.assign(new Error(`Invalid look test "${board}/${id}".`), { status: 400 });

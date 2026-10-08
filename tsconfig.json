@@ -6,5 +6,5 @@
     "allowImportingTsExtensions": true, "resolveJsonModule": true,
     "noEmit": true, "types": ["vite/client", "node"]
   },
-  "include": ["src", "tools", "mcp", "scripts", "tests", "vite.config.ts"]
+  "include": ["src", "tools", "mcp", "scripts", "tests", "electron", "vite.config.ts"]
 }

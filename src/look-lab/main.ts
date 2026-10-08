@@ -245,7 +245,7 @@ function mountUi() {
   root.innerHTML = `
     <div class="sb lab">
       <header class="topbar">
-        <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>CS Motion</div>
+        <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Explanation Motion Studio</div>
         <nav class="gen-nav" aria-label="Sections">
           <a href="/storyboard.html">Storyboard</a>
           <a href="/looks.html">Looks</a>

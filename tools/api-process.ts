@@ -1,13 +1,13 @@
 // Where the API process (tools/api-server.ts) listens and which routes it answers: shared by it and by the dev
 // servers that start it (tools/vite-api.ts), which import nothing else of it.
 import path from 'node:path';
-import { ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './scene-store.ts';
 
 export const API_PORT = Number(process.env.CS_MOTION_API_PORT) || 5189;
 /** What the process says about itself. */
 export const API_HEALTH = '/__api';
 /** Its output, printed by the dev servers that use it. */
-export const API_LOG = path.join(ROOT, 'renders', 'api-server.log');
+export const API_LOG = path.join(DATA_ROOT, 'renders', 'api-server.log');
 
 export interface ApiHealth {
   pid: number;

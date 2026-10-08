@@ -1,3 +1,4 @@
+import { tr } from '../i18n/index.ts';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { libraryApi, showcaseDoc, type LookVersion } from '../looks/library.ts';
 import { drawSketch, drawnInLook, SKETCH_FONTS } from './sketches/index.ts';
@@ -22,19 +23,19 @@ function Frame({ doc, index }: { doc: StoryboardDoc; index: number }) {
     Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).catch(() => undefined).then(draw);
     return () => { alive = false; };
   }, [doc, index]);
-  return <canvas ref={canvas} width={480} height={270} aria-label="Style preview" role="img" />;
+  return <canvas ref={canvas} width={480} height={270} aria-label={tr('Style preview')} role="img" />;
 }
 
 function Picture({ src, fallback }: { src: string; fallback: ReactNode }) {
   const [failed, setFailed] = useState(false);
-  return failed ? fallback : <img src={src} alt="Style preview" loading="lazy" onError={() => setFailed(true)} />;
+  return failed ? fallback : <img src={src} alt={tr('Style preview')} loading="lazy" onError={() => setFailed(true)} />;
 }
 
 function EmptyPreview({ spec, message = 'No preview available' }: { spec?: LookSpec; message?: string }) {
   const colors = spec?.palette ? [spec.palette.paper, ...spec.palette.inks.map(i => i.color)] : [];
   return <span className="style-preview-empty">
     {!!colors.length && <span className="style-swatches">{colors.map((color, i) => <i key={i} style={{ background: color }} />)}</span>}
-    <span>{colors.length ? 'Palette only · no rendered preview' : message}</span>
+    <span>{colors.length ? tr('Palette only · no rendered preview') : message}</span>
   </span>;
 }
 
@@ -73,11 +74,11 @@ export default function StyleTiles({ doc, options, value, onChange, disabled }: 
   doc: StoryboardDoc; options: StyleOption[]; value: string; onChange(value: string): void; disabled: boolean;
 }) {
   const name = useId();
-  return <div className="style-tiles" role="group" aria-label="Visual styles">
+  return <div className="style-tiles" role="group" aria-label={tr('Visual styles')}>
     {options.map(option => <label key={option.value} className={`style-tile${value === option.value ? ' selected' : ''}${disabled ? ' disabled' : ''}`}>
       <input type="radio" name={name} value={option.value} checked={value === option.value} disabled={disabled} onChange={() => onChange(option.value)} aria-label={option.label} />
       <span className="style-tile-preview"><Preview option={option} doc={doc} /></span>
-      <span className="style-tile-copy"><strong>{option.label}</strong><small>{option.detail}</small><span className="style-tile-selected">{value === option.value ? '✓ Selected' : 'Select style'}</span></span>
+      <span className="style-tile-copy"><strong>{option.label}</strong><small>{option.detail}</small><span className="style-tile-selected">{value === option.value ? tr('✓ Selected') : tr('Select style')}</span></span>
     </label>)}
   </div>;
 }

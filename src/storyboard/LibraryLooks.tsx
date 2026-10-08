@@ -1,6 +1,7 @@
 // The look library from a storyboard: every look with a preview (its 3D stills, else its 2D drawings, else its
 // pictures), and the one this storyboard took. Using a look copies a version's words, pictures and parts into
 // the storyboard, and its 3D layers into a sequence not built yet.
+import { tr } from '../i18n/index.ts';
 import { useEffect, useRef, useState } from 'react';
 import { currentVersion, libraryApi, showcaseDoc, type LibraryLook, type LibraryLookSummary } from '../looks/library.ts';
 import { drawSketch, FRAME_H, FRAME_W } from './sketches/index.ts';
@@ -47,10 +48,10 @@ export default function LibraryLooks({ doc, onRefresh, onUsed }: { doc: Storyboa
     finally { setBusy(''); }
   };
 
-  if (looks && !looks.length) return <p className="hint">No looks in the library yet. <a href="/looks.html">Make one</a>: describe it, see it on ten applications in 2D and 3D, and use it here.</p>;
+  if (looks && !looks.length) return <p className="hint">{tr('No looks in the library yet.')} <a href="/looks.html">{tr('Make one')}</a>{tr(': describe it, see it on ten applications in 2D and 3D, and use it here.')}</p>;
   return (
     <div className="library-looks">
-      <div className="field-label">From the look library<span><a href="/looks.html">Open the library</a></span></div>
+      <div className="field-label">{tr('From the look library')}<span><a href="/looks.html">{tr('Open the library')}</a></span></div>
       <div className="library-strip">
         {looks?.map(l => (
           <div key={l.id} className={`library-look${using?.look === l.id ? ' on' : ''}`}>
@@ -64,7 +65,7 @@ export default function LibraryLooks({ doc, onRefresh, onUsed }: { doc: Storyboa
               <span className="hint">{l.version}{l.stills.length ? ' · 3D' : l.drawn ? ' · 2D' : ''}{using?.look === l.id ? ` · in use (${using.version})` : ''}</span>
             </div>
             <button type="button" className={using?.look === l.id && using.version === l.version ? 'quiet' : 'go'} disabled={!!busy} onClick={() => use(l)}>
-              {busy === l.id ? 'Using…' : using?.look === l.id && using.version === l.version ? 'Use again' : 'Use this look'}
+              {busy === l.id ? tr('Using…') : using?.look === l.id && using.version === l.version ? tr('Use again') : tr('Use this look')}
             </button>
           </div>
         ))}

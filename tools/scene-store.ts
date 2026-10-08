@@ -2,9 +2,21 @@ import { copyFile, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+/** The code: this checkout, or the copy inside the desktop app, which is read-only. */
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const SCENES_DIR = path.join(ROOT, 'scenes');
-export const RENDERS_DIR = path.join(ROOT, 'renders');
+/**
+ * The work: storyboards, scenes, the look library, renders and Blender shots. The checkout itself, unless
+ * CS_MOTION_DATA names a folder of its own (the desktop app's, in Documents), laid out the same way.
+ */
+export const DATA_ROOT = process.env.CS_MOTION_DATA ? path.resolve(process.env.CS_MOTION_DATA) : ROOT;
+export const SCENES_DIR = path.join(DATA_ROOT, 'scenes');
+export const RENDERS_DIR = path.join(DATA_ROOT, 'renders');
+
+/** What a process this one starts (an MCP server, the API process) needs to find the same data, ports and Node. */
+export function runtimeEnv(): Record<string, string> {
+  const keys = ['CS_MOTION_DATA', 'CS_MOTION_API_PORT', 'CS_MOTION_CACHE_DIR', 'CS_MOTION_URL', 'ELECTRON_RUN_AS_NODE', 'VOICE_TTS_DIR'];
+  return Object.fromEntries(keys.flatMap(k => process.env[k] ? [[k, process.env[k]!]] : []));
+}
 export const HISTORY_DIR = path.join(SCENES_DIR, '.history');
 const KEEP_VERSIONS = 20;
 export const NAME_PATTERN = /^[a-z0-9][a-z0-9_-]{0,63}$/;

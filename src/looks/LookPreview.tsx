@@ -1,5 +1,6 @@
 // A look in the library list, previewed by what it renders rather than by the pictures it was made from: its 3D
 // loop, else its 2D applications playing one after another, else a 3D still.
+import { tr } from '../i18n/index.ts';
 import { useEffect, useRef, useState } from 'react';
 import { drawSketch, FRAME_H, FRAME_W } from '../storyboard/sketches/index.ts';
 import type { StoryboardDoc } from '../storyboard/types.ts';
@@ -72,5 +73,5 @@ export default function LookPreview({ look, playing }: { look: LibraryLookSummar
   if (look.loops.length && moving) return <video className="look-loop" src={`/${look.loops[0]}`} autoPlay loop muted playsInline />;
   if (look.drawn && (moving || !look.stills.length)) return <Drawn2D look={look} playing={playing} />;
   if (look.stills.length) return <img className="look-loop" src={`/${look.stills[0]}`} alt="" />;
-  return <span className="look-loop empty-loop">Not drawn yet</span>;
+  return <span className="look-loop empty-loop">{tr('Not drawn yet')}</span>;
 }

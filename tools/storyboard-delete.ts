@@ -7,7 +7,7 @@ import path from 'node:path';
 import { shotName } from '../src/storyboard/types.ts';
 import { TAKES_DIR, sequenceDir, shotDir } from './blender-shot-store.ts';
 import { LOOKS_DIR, LOOK_RENDERS_DIR } from './look-test.ts';
-import { RENDERS_DIR, ROOT, scenePath } from './scene-store.ts';
+import { RENDERS_DIR, DATA_ROOT, scenePath } from './scene-store.ts';
 import { readStoryboard, storyboardPath } from './storyboard-store.ts';
 import { revisionsPath } from './plan-review.ts';
 import { boardVoiceDir } from './voice.ts';
@@ -31,9 +31,9 @@ export async function removeStoryboard(name: string): Promise<string[]> {
   for (const target of targets) {
     if (!existsSync(target)) continue;
     await rm(target, { recursive: true, force: true });
-    removed.push(path.relative(ROOT, target));
+    removed.push(path.relative(DATA_ROOT, target));
   }
   // The storyboard last, so a delete that fails partway can be run again.
   await rm(file);
-  return [...removed, path.relative(ROOT, file)];
+  return [...removed, path.relative(DATA_ROOT, file)];
 }

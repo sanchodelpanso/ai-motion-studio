@@ -3,6 +3,7 @@
 // what is shown before saving is what is saved; every save is a revision of the plan, and sketches the scene again.
 // Narration is edited part by part: rewording a part keeps its id, so the beats that land with it stay with it,
 // and deleting a part something lands with is refused until that is anchored elsewhere.
+import { tr } from '../i18n/index.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { RewriteOrigin } from './types.ts';
 import { planApi, type SceneRewrite } from './api.ts';
@@ -91,9 +92,9 @@ function NarrationRows({ parts, taken, disabled, onChange }: { parts: NarrationI
           <span className="mono part-n">{k + 1}</span>
           {isPause(n)
             ? <div className="part-pause">
-              <input value={n.pause} disabled={disabled} placeholder="What happens while nothing is said" aria-label={`Pause ${k + 1}: what happens`} onChange={e => set(k, { ...n, pause: e.target.value })} />
+              <input value={n.pause} disabled={disabled} placeholder={tr('What happens while nothing is said')} aria-label={`Pause ${k + 1}: what happens`} onChange={e => set(k, { ...n, pause: e.target.value })} />
               <select value={n.reason ?? ''} disabled={disabled} aria-label={`Pause ${k + 1}: why`} onChange={e => { const { reason: _, ...rest } = n; set(k, e.target.value ? { ...rest, reason: e.target.value as PauseReason } : rest); }}>
-                <option value="">Why?</option>
+                <option value="">{tr('Why?')}</option>
                 {PAUSE_REASONS.map(r => <option key={r} value={r}>{r}</option>)}
               </select>
               <input type="number" min={0.3} max={20} step={0.5} disabled={disabled} aria-label={`Pause ${k + 1}: seconds`} value={Math.round(pauseSeconds(n) * 10) / 10}
@@ -110,8 +111,8 @@ function NarrationRows({ parts, taken, disabled, onChange }: { parts: NarrationI
       ))}
     </ol>
     <div className="actions">
-      <button className="quiet" disabled={disabled} onClick={() => add(false)}>+ Sentence</button>
-      <button className="quiet" disabled={disabled} onClick={() => add(true)}>+ Pause</button>
+      <button className="quiet" disabled={disabled} onClick={() => add(false)}>{tr('+ Sentence')}</button>
+      <button className="quiet" disabled={disabled} onClick={() => add(true)}>{tr('+ Pause')}</button>
     </div>
   </>;
 }
@@ -132,25 +133,25 @@ function CueRows({ rows, what, parts, entities, timeOf, disabled, onChange }: {
         <li key={k}>
           <select value={r.anchor?.part ?? ''} disabled={disabled} aria-label={`${what} ${k + 1}: lands with`}
             onChange={e => { const { inferred: _, ...was } = r.anchor ?? { part: '' }; anchor(k, e.target.value ? { ...was, part: e.target.value } : undefined); }}>
-            <option value="">At a time</option>
+            <option value="">{tr('At a time')}</option>
             {parts.map((n, j) => <option key={n.id} value={n.id}>{j + 1} · {clip(partText(n) || '(empty)')}</option>)}
           </select>
           {r.anchor
             ? <select value={r.anchor.at ?? 'start'} disabled={disabled} aria-label={`${what} ${k + 1}: as the part starts or ends`}
               onChange={e => { const { inferred: _, at: __, ...was } = r.anchor!; anchor(k, e.target.value === 'end' ? { ...was, at: 'end' } : was); }}>
-              <option value="start">as it starts</option><option value="end">as it ends</option>
+              <option value="start">{tr('as it starts')}</option><option value="end">{tr('as it ends')}</option>
             </select>
             : <input type="number" min={0} step={0.1} value={r.t} disabled={disabled} aria-label={`${what} ${k + 1}: seconds`} onChange={e => set(k, { ...r, t: Number(e.target.value) })} />}
           <input className="cue-text" value={r.text} disabled={disabled} aria-label={`${what} ${k + 1}`} onChange={e => set(k, { ...r, text: e.target.value })} />
           {r.anchor && !!entities?.length && (
             <select value={r.anchor.attend ?? ''} disabled={disabled} aria-label={`${what} ${k + 1}: where the eye goes`}
               onChange={e => { const { inferred: _, attend: __, ...was } = r.anchor!; anchor(k, e.target.value ? { ...was, attend: e.target.value } : was); }}>
-              <option value="">Eye: —</option>
-              {entities.map(x => <option key={x.id} value={x.id}>Eye: {x.name}</option>)}
+              <option value="">{tr('Eye: —')}</option>
+              {entities.map(x => <option key={x.id} value={x.id}>{tr('Eye:')} {x.name}</option>)}
             </select>
           )}
           <span className="mono cue-t">{r.t.toFixed(1)} s</span>
-          {r.anchor?.inferred && <button className="quiet badge" disabled={disabled} title="Worked out from its time on a plan from before anchors. Keep this part, or pick another." onClick={() => { const { inferred: _, ...was } = r.anchor!; set(k, { ...r, anchor: was }); }}>inferred ✓</button>}
+          {r.anchor?.inferred && <button className="quiet badge" disabled={disabled} title={tr('Worked out from its time on a plan from before anchors. Keep this part, or pick another.')} onClick={() => { const { inferred: _, ...was } = r.anchor!; set(k, { ...r, anchor: was }); }}>{tr('inferred ✓')}</button>}
           <button className="quiet" disabled={disabled} onClick={() => onChange(rows.filter((_, j) => j !== k))} aria-label={`Remove ${what.toLowerCase()} ${k + 1}`}>✕</button>
         </li>
       ))}
@@ -232,36 +233,36 @@ export default function SceneEditor({ doc, index, onRefresh }: Props) {
 
   return (
     <aside className="notes scene-edit" aria-label={`Edit scene ${index + 1}`}>
-      <div className="n-head"><span className="n-num">Scene {pad2(index + 1)} · edit</span><span>Revision {revision}{doc.review?.accepted ? (isPlanAccepted(doc) ? ' · accepted' : ' · needs review') : ''}</span></div>
+      <div className="n-head"><span className="n-num">{tr('Scene')} {pad2(index + 1)} {tr('· edit')}</span><span>{tr('Revision')} {revision}{doc.review?.accepted ? (isPlanAccepted(doc) ? tr(' · accepted') : tr(' · needs review')) : ''}</span></div>
 
-      <label className="vfield"><span className="field-label">Title</span>
+      <label className="vfield"><span className="field-label">{tr('Title')}</span>
         <input value={form.fields.title} onChange={set('title')} disabled={disabled} /></label>
-      <label className="vfield"><span className="field-label">Length<span>Seconds; the scenes after it move with it</span></span>
+      <label className="vfield"><span className="field-label">{tr('Length')}<span>{tr('Seconds; the scenes after it move with it')}</span></span>
         <input type="number" min={2} max={120} step={0.5} value={form.fields.duration} onChange={set('duration')} disabled={disabled} /></label>
-      <label className="vfield"><span className="field-label">Purpose<span>What this scene does for the argument</span></span>
+      <label className="vfield"><span className="field-label">{tr('Purpose')}<span>{tr('What this scene does for the argument')}</span></span>
         <input value={form.fields.purpose} onChange={set('purpose')} disabled={disabled} /></label>
-      <div className="vfield"><span className="field-label">Narration<span>One sentence or pause to a row; rewording keeps what lands with it · ≈ {Math.round(speak)} s to say</span></span>
+      <div className="vfield"><span className="field-label">{tr('Narration')}<span>{tr('One sentence or pause to a row; rewording keeps what lands with it · ≈')} {Math.round(speak)} {tr('s to say')}</span></span>
         <NarrationRows parts={form.narration} taken={taken} disabled={disabled} onChange={narration => setForm(f => ({ ...f, narration }))} /></div>
-      <div className="vfield"><span className="field-label">Beats<span>What the viewer sees, and the part it lands with: its time follows that part</span></span>
+      <div className="vfield"><span className="field-label">{tr('Beats')}<span>{tr('What the viewer sees, and the part it lands with: its time follows that part')}</span></span>
         <CueRows rows={form.beats} what="Beat" parts={form.narration} entities={doc.entities} timeOf={timeIn} disabled={disabled} onChange={beats => setForm(f => ({ ...f, beats }))} /></div>
-      <div className="vfield"><span className="field-label">On-screen type<span>The words in their exact case, and the part they land with</span></span>
+      <div className="vfield"><span className="field-label">{tr('On-screen type')}<span>{tr('The words in their exact case, and the part they land with')}</span></span>
         <CueRows rows={form.type} what="Type cue" parts={form.narration} timeOf={timeIn} disabled={disabled} onChange={type => setForm(f => ({ ...f, type }))} /></div>
-      <label className="vfield"><span className="field-label">Link to the next scene<span>How this one leads into it; for the last, how the video closes</span></span>
+      <label className="vfield"><span className="field-label">{tr('Link to the next scene')}<span>{tr('How this one leads into it; for the last, how the video closes')}</span></span>
         <textarea rows={2} value={form.fields.link} onChange={set('link')} disabled={disabled} /></label>
-      <label className="vfield"><span className="field-label">Must keep<span>What any picture of it keeps true, in any look; one to a line</span></span>
+      <label className="vfield"><span className="field-label">{tr('Must keep')}<span>{tr('What any picture of it keeps true, in any look; one to a line')}</span></span>
         <textarea rows={3} value={form.fields.keep} onChange={set('keep')} disabled={disabled}
-          placeholder="e.g. Six equal cells in one row, indexes 0 to 5 under them" /></label>
+          placeholder={tr('e.g. Six equal cells in one row, indexes 0 to 5 under them')} /></label>
       <details className="edit-more">
-        <summary>Assumes and establishes, sound cues, motion and composition</summary>
-        <label className="vfield"><span className="field-label">Assumes<span>What the viewer must already know; one to a line</span></span>
+        <summary>{tr('Assumes and establishes, sound cues, motion and composition')}</summary>
+        <label className="vfield"><span className="field-label">{tr('Assumes')}<span>{tr('What the viewer must already know; one to a line')}</span></span>
           <textarea rows={2} value={form.fields.assumes} onChange={set('assumes')} disabled={disabled} /></label>
-        <label className="vfield"><span className="field-label">Establishes<span>What the viewer knows after it; one to a line</span></span>
+        <label className="vfield"><span className="field-label">{tr('Establishes')}<span>{tr('What the viewer knows after it; one to a line')}</span></span>
           <textarea rows={2} value={form.fields.establishes} onChange={set('establishes')} disabled={disabled} /></label>
-        <label className="vfield"><span className="field-label">Sound cues<span>“seconds sound”</span></span>
+        <label className="vfield"><span className="field-label">{tr('Sound cues')}<span>{tr('“seconds sound”')}</span></span>
           <textarea className="code" rows={3} value={form.fields.sfx} onChange={set('sfx')} disabled={disabled} spellCheck={false} /></label>
-        <label className="vfield"><span className="field-label">Motion<span>One note to a line; plans since v5 leave it to the visual direction</span></span>
+        <label className="vfield"><span className="field-label">{tr('Motion')}<span>{tr('One note to a line; plans since v5 leave it to the visual direction')}</span></span>
           <textarea rows={3} value={form.fields.motion} onChange={set('motion')} disabled={disabled} /></label>
-        <label className="vfield"><span className="field-label">Composition<span>Plans since v5 leave it to the visual direction</span></span>
+        <label className="vfield"><span className="field-label">{tr('Composition')}<span>{tr('Plans since v5 leave it to the visual direction')}</span></span>
           <textarea rows={2} value={form.fields.composition} onChange={set('composition')} disabled={disabled} /></label>
       </details>
 
@@ -269,41 +270,41 @@ export default function SceneEditor({ doc, index, onRefresh }: Props) {
         {bad.map(b => <p key={b} className="error">{b}</p>)}
         {preview?.errors.map(e => <p key={e} className="error">{e}</p>)}
         {preview?.warnings.map(w => <p key={w} className="hint warn-text">{w}</p>)}
-        {after && <p className="hint">The video runs {timecode(after.duration)}{shift ? `; every later scene moves ${shift > 0 ? 'later' : 'earlier'} by ${Math.abs(Math.round(shift * 10) / 10)} s` : ''}.{edit.narration || edit.duration !== undefined ? ' Anchored beats and type move with their parts.' : ''}</p>}
-        {handFixed && <p className="hint warn-text">This scene's mock plan was fixed by hand: saving sketches the scene again and replaces that fix.</p>}
-        <label className="vfield"><span className="field-label">Why<span>Optional · kept in the revision log</span></span>
-          <input value={why} onChange={e => setWhy(e.target.value)} disabled={disabled} placeholder={fromRewrite ? `Rewritten: ${fromRewrite.note}` : 'e.g. Too basic for this audience; hold on the formula'} /></label>
+        {after && <p className="hint">{tr('The video runs')} {timecode(after.duration)}{shift ? `; every later scene moves ${shift > 0 ? 'later' : 'earlier'} by ${Math.abs(Math.round(shift * 10) / 10)} s` : ''}.{edit.narration || edit.duration !== undefined ? tr(' Anchored beats and type move with their parts.') : ''}</p>}
+        {handFixed && <p className="hint warn-text">{tr('This scene\'s mock plan was fixed by hand: saving sketches the scene again and replaces that fix.')}</p>}
+        <label className="vfield"><span className="field-label">{tr('Why')}<span>{tr('Optional · kept in the revision log')}</span></span>
+          <input value={why} onChange={e => setWhy(e.target.value)} disabled={disabled} placeholder={fromRewrite ? `Rewritten: ${fromRewrite.note}` : tr('e.g. Too basic for this audience; hold on the formula')} /></label>
         <div className="actions">
-          <button className="go" disabled={disabled || !!bad.length || !preview?.doc} onClick={() => save(edit, fromRewrite ? 'rewrite' : 'creator', why || fromRewrite?.note || '', fromRewrite ?? undefined)}>{busy === 'saving' ? 'Saving…' : 'Save the scene'}</button>
-          <button className="quiet" disabled={disabled} onClick={() => { setForm(formOf(scene)); setFromRewrite(null); }}>Undo changes</button>
+          <button className="go" disabled={disabled || !!bad.length || !preview?.doc} onClick={() => save(edit, fromRewrite ? 'rewrite' : 'creator', why || fromRewrite?.note || '', fromRewrite ?? undefined)}>{busy === 'saving' ? tr('Saving…') : tr('Save the scene')}</button>
+          <button className="quiet" disabled={disabled} onClick={() => { setForm(formOf(scene)); setFromRewrite(null); }}>{tr('Undo changes')}</button>
         </div>
       </>}
       {error && <p className="error" role="alert">{error}</p>}
       {said && !changed && <p className="hint" role="status">{said}</p>}
 
       <div className="blk rewrite">
-        <h3>Rewrite from a note</h3>
+        <h3>{tr('Rewrite from a note')}</h3>
         {doc.brief
           ? <>
             <textarea rows={2} value={note} onChange={e => setNote(e.target.value)} disabled={disabled}
-              placeholder="What should change, e.g. Too basic: they know what an index is. Spend the time on why no search is needed." />
+              placeholder={tr('What should change, e.g. Too basic: they know what an index is. Spend the time on why no search is needed.')} />
             <div className="actions">
-              <button className="quiet" disabled={disabled || !note.trim()} onClick={rewrite}>{busy === 'rewriting' ? 'Rewriting…' : 'Rewrite this scene'}</button>
-              <span className="hint">{busy === 'rewriting' ? 'The engine that planned it is rewriting it with the current planning guidance; a minute or two.' : 'Nothing is saved until you keep it.'}</span>
+              <button className="quiet" disabled={disabled || !note.trim()} onClick={rewrite}>{busy === 'rewriting' ? tr('Rewriting…') : tr('Rewrite this scene')}</button>
+              <span className="hint">{busy === 'rewriting' ? tr('The engine that planned it is rewriting it with the current planning guidance; a minute or two.') : tr('Nothing is saved until you keep it.')}</span>
             </div>
           </>
-          : <p className="hint">This storyboard was not planned from a brief, so it can be edited by hand only.</p>}
+          : <p className="hint">{tr('This storyboard was not planned from a brief, so it can be edited by hand only.')}</p>}
         {proposal && (
           <div className="proposal">
-            <p className="hint">Requested at revision {proposal.revision} · guidance {proposal.guidance.hash}{proposal.guidance.hash !== doc.guidance?.hash ? ' (different from the original plan)' : ''}</p>
+            <p className="hint">{tr('Requested at revision')} {proposal.revision} {tr('· guidance')} {proposal.guidance.hash}{proposal.guidance.hash !== doc.guidance?.hash ? tr(' (different from the original plan)') : ''}</p>
             {proposalLines.length
               ? proposalLines.map(l => <div key={l.field} className="proposal-field"><div className="field-label">{l.field}</div><div className="proposal-pair"><pre className="before">{l.before || '—'}</pre><pre className="after">{l.after || '—'}</pre></div></div>)
-              : <p className="hint">The rewrite came back the same as the scene.</p>}
+              : <p className="hint">{tr('The rewrite came back the same as the scene.')}</p>}
             <div className="actions">
-              <button className="go" disabled={disabled || !proposalLines.length} onClick={() => save(proposal.edit, 'rewrite', proposal.note, proposal)}>Keep the rewrite</button>
-              <button className="quiet" disabled={disabled || !proposalLines.length} onClick={() => { setForm(formOf(proposal.edit)); setFromRewrite(proposal); setProposal(null); }}>Edit it first</button>
-              <button className="quiet" disabled={disabled} onClick={() => setProposal(null)}>Discard</button>
-              {proposal.cost ? <span className="hint">≈ {usd(proposal.cost)} at API prices</span> : null}
+              <button className="go" disabled={disabled || !proposalLines.length} onClick={() => save(proposal.edit, 'rewrite', proposal.note, proposal)}>{tr('Keep the rewrite')}</button>
+              <button className="quiet" disabled={disabled || !proposalLines.length} onClick={() => { setForm(formOf(proposal.edit)); setFromRewrite(proposal); setProposal(null); }}>{tr('Edit it first')}</button>
+              <button className="quiet" disabled={disabled} onClick={() => setProposal(null)}>{tr('Discard')}</button>
+              {proposal.cost ? <span className="hint">≈ {usd(proposal.cost)} {tr('at API prices')}</span> : null}
             </div>
           </div>
         )}

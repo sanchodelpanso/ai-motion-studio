@@ -1,11 +1,12 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin, ViteDevServer } from 'vite';
+import { serveFile } from './serve-file.ts';
 import { sceneReference, validateScene } from '../src/engine/index.ts';
-import { NAME_PATTERN, ROOT, SCENES_DIR, backupScene, formatScene, listSceneHistory, listScenes, readSceneHistory, readSceneText, withSchema, writeSceneText } from './scene-store.ts';
+import { DATA_ROOT, NAME_PATTERN, ROOT, SCENES_DIR, backupScene, formatScene, listSceneHistory, listScenes, readSceneHistory, readSceneText, withSchema, writeSceneText } from './scene-store.ts';
 
 export const APP_ID = 'cs-motion-studio';
 
@@ -68,7 +69,7 @@ export function scenesApi(): Plugin {
         const url = new URL(req.url ?? '/', 'http://localhost');
         if (!url.pathname.startsWith('/api/')) return next();
         try {
-          if (url.pathname === '/api/health') return send(res, 200, { app: APP_ID, root: ROOT });
+          if (url.pathname === '/api/health') return send(res, 200, { app: APP_ID, root: ROOT, data: DATA_ROOT });
           if (url.pathname === '/api/reference') return send(res, 200, sceneReference(), 'text/markdown; charset=utf-8');
           if (url.pathname === '/api/assets/reference' && req.method === 'POST') {
             const original = String(req.headers['x-file-name'] ?? 'reference.png');
@@ -126,6 +127,36 @@ export function scenesApi(): Plugin {
           const err = e as NodeJS.ErrnoException;
           send(res, err.code === 'ENOENT' ? 404 : 500, { error: err.message });
         }
+      });
+    },
+  };
+}
+
+/** The folders of the work that pages load as files: /renders/library/…, /scenes/refs/… */
+const DATA_PREFIXES = ['/scenes/', '/renders/', '/library/', '/blender/', '/storyboards/'];
+const TYPES: Record<string, string> = {
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml',
+  '.mp4': 'video/mp4', '.webm': 'video/webm', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.json': 'application/json', '.glb': 'model/gltf-binary',
+  '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.srt': 'application/x-subrip',
+};
+
+/**
+ * With the work in a folder of its own (CS_MOTION_DATA, the desktop app), its files are served from there, as
+ * the checkout's are by Vite itself when the two are one.
+ */
+export function dataFiles(): Plugin {
+  return {
+    name: 'cs-motion-data-files',
+    configureServer(server: ViteDevServer) {
+      if (DATA_ROOT === ROOT) return;
+      server.middlewares.use((req, res, next) => {
+        if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+        let pathname: string;
+        try { pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname); } catch { return next(); }
+        if (!DATA_PREFIXES.some(p => pathname.startsWith(p))) return next();
+        const file = path.resolve(DATA_ROOT, `.${pathname}`);
+        if (!file.startsWith(DATA_ROOT + path.sep) || !existsSync(file) || !statSync(file).isFile()) return next();
+        serveFile(req, res, file, TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream').catch(next);
       });
     },
   };

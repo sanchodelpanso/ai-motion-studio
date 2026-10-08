@@ -1,6 +1,7 @@
 // Choosing who does the writing or building on the storyboard page: Claude Code, Codex or a local Ollama model,
 // with its model and effort. The choice is remembered, and each engine is checked once so the picker can say
 // which are usable before a run fails on one.
+import { tr } from '../i18n/index.ts';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { CLAUDE_EFFORTS, CLAUDE_MODELS, ClaudeCliClient, cliAtLeast } from '../agents/claude.ts';
 import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, CODEX_MODELS, CodexCliClient, codexModelsOf, type CodexModel } from '../agents/codex.ts';
@@ -131,30 +132,30 @@ export function EnginePicker({ choice, disabled, engines = ['claude', 'codex', '
   return (
     <>
       <div className="engine">
-        <div className="seg-btns" role="radiogroup" aria-label="Engine">
+        <div className="seg-btns" role="radiogroup" aria-label={tr('Engine')}>
           {engines.map(e => <button key={e} type="button" role="radio" aria-checked={p.engine === e} disabled={disabled} onClick={() => p.setEngine(e)}>{ENGINE_LABEL[e]}</button>)}
         </div>
         {p.engine === 'claude' && <>
-          <select aria-label="Claude model" value={p.claudeModel} onChange={e => p.setClaudeModel(e.target.value)} disabled={disabled}>
+          <select aria-label={tr('Claude model')} value={p.claudeModel} onChange={e => p.setClaudeModel(e.target.value)} disabled={disabled}>
             {CLAUDE_MODELS.map(m => <option key={m.id} value={m.id} disabled={connection.state === 'ok' && !cliAtLeast(connection.version, m.minVersion)}>{m.label} · {m.note}</option>)}
           </select>
-          <select aria-label="Effort" value={p.claudeEffort} onChange={e => p.setClaudeEffort(e.target.value)} disabled={disabled}>{CLAUDE_EFFORTS.map(v => <option key={v} value={v}>{v} effort</option>)}</select>
+          <select aria-label={tr('Effort')} value={p.claudeEffort} onChange={e => p.setClaudeEffort(e.target.value)} disabled={disabled}>{CLAUDE_EFFORTS.map(v => <option key={v} value={v}>{v} {tr('effort')}</option>)}</select>
         </>}
         {p.engine === 'codex' && <>
-          <select aria-label="Codex model" value={p.codexModel} onChange={e => p.setCodexModel(e.target.value)} disabled={disabled}>{p.codexModels.map(m => <option key={m.id} value={m.id} title={m.note}>{m.label}</option>)}</select>
-          <select aria-label="Effort" value={p.codexEffort} onChange={e => p.setCodexEffort(e.target.value)} disabled={disabled}>{CODEX_EFFORTS.map(v => <option key={v} value={v}>{v} effort</option>)}</select>
+          <select aria-label={tr('Codex model')} value={p.codexModel} onChange={e => p.setCodexModel(e.target.value)} disabled={disabled}>{p.codexModels.map(m => <option key={m.id} value={m.id} title={m.note}>{m.label}</option>)}</select>
+          <select aria-label={tr('Effort')} value={p.codexEffort} onChange={e => p.setCodexEffort(e.target.value)} disabled={disabled}>{CODEX_EFFORTS.map(v => <option key={v} value={v}>{v} {tr('effort')}</option>)}</select>
         </>}
         {p.engine === 'ollama' && (
-          <select aria-label="Ollama model" value={p.ollamaModel} onChange={e => p.setOllamaModel(e.target.value)} disabled={disabled || !p.ollamaModels.length}>
-            {!p.ollamaModels.length && <option value="">{p.tools ? 'No tool-calling models' : 'No models'}</option>}
-            {p.ollamaModels.map(m => <option key={m.name} value={m.name}>{m.name}{m.capabilities.includes('vision') ? ' · sees' : ''}</option>)}
+          <select aria-label={tr('Ollama model')} value={p.ollamaModel} onChange={e => p.setOllamaModel(e.target.value)} disabled={disabled || !p.ollamaModels.length}>
+            {!p.ollamaModels.length && <option value="">{p.tools ? tr('No tool-calling models') : tr('No models')}</option>}
+            {p.ollamaModels.map(m => <option key={m.name} value={m.name}>{m.name}{m.capabilities.includes('vision') ? tr(' · sees') : ''}</option>)}
           </select>
         )}
         <span className={`conn ${connection.state}`} title={connection.error}>
-          {connection.state === 'ok' ? `${ENGINE_LABEL[p.engine]} ${connection.version ?? ''}` : connection.state === 'checking' ? 'Checking…' : `${ENGINE_LABEL[p.engine]} unavailable`}
+          {connection.state === 'ok' ? `${ENGINE_LABEL[p.engine]} ${connection.version ?? ''}` : connection.state === 'checking' ? tr('Checking…') : `${ENGINE_LABEL[p.engine]} unavailable`}
         </span>
       </div>
-      {p.claudeTooOld && <p className="error">This Claude Code is too old for {p.claudeModel}. Update it, or pick another model.</p>}
+      {p.claudeTooOld && <p className="error">{tr('This Claude Code is too old for')} {p.claudeModel}{tr('. Update it, or pick another model.')}</p>}
       {connection.state === 'down' && connection.error && <p className="hint">{connection.error}</p>}
     </>
   );
@@ -167,7 +168,7 @@ export function EngineMenu() {
   const choice = useEngine({ tools: false });
   return (
     <details className="engine-menu">
-      <summary title="The engine every run uses">{describe(choice)}</summary>
+      <summary title={tr('The engine every run uses')}>{describe(choice)}</summary>
       <div className="engine-menu-panel"><EnginePicker choice={choice} /></div>
     </details>
   );
@@ -178,10 +179,10 @@ export function EngineNote({ choice, engines }: { choice: EngineChoice; engines?
   const { connection } = choice.picker, allowed = !engines || engines.includes(choice.engine);
   return (
     <>
-      <p className="hint engine-note">Runs on {describe(choice)} · change it in the top bar</p>
-      {!allowed && <p className="error">This run can't use {ENGINE_LABEL[choice.engine]}. Pick {engines!.map(e => ENGINE_LABEL[e]).join(' or ')} in the top bar.</p>}
-      {choice.picker.claudeTooOld && <p className="error">This Claude Code is too old for {choice.model}. Update it, or pick another model in the top bar.</p>}
-      {connection.state === 'down' && <p className="error">{ENGINE_LABEL[choice.engine]} is unavailable{connection.error ? `: ${connection.error}` : ''}.</p>}
+      <p className="hint engine-note">{tr('Runs on')} {describe(choice)} {tr('· change it in the top bar')}</p>
+      {!allowed && <p className="error">{tr('This run can\'t use')} {ENGINE_LABEL[choice.engine]}{tr('. Pick')} {engines!.map(e => ENGINE_LABEL[e]).join(' or ')} {tr('in the top bar.')}</p>}
+      {choice.picker.claudeTooOld && <p className="error">{tr('This Claude Code is too old for')} {choice.model}{tr('. Update it, or pick another model in the top bar.')}</p>}
+      {connection.state === 'down' && <p className="error">{ENGINE_LABEL[choice.engine]} {tr('is unavailable')}{connection.error ? `: ${connection.error}` : ''}.</p>}
     </>
   );
 }

@@ -2,6 +2,7 @@
 // the argument, what it assumes and establishes, and how it leads into the next. A plan from before planning v5
 // has none of it and is prepared here first: a proposal from the engine that planned it, made against one
 // revision, shown as the plan would read with it, and kept as one revision or dropped.
+import { tr } from '../i18n/index.ts';
 import { useEffect, useState } from 'react';
 import { planApi } from './api.ts';
 import { applyPreparation, needsPreparation, type Preparation } from './prepare.ts';
@@ -23,25 +24,25 @@ function Outline({ doc, details, onSeek }: { doc: StoryboardDoc; details: boolea
   return <>
     {!!doc.entities?.length && (
       <dl className="plan-dl entities">
-        <div><dt>Entities</dt><dd><ul>{doc.entities.map(e => <li key={e.id}><b>{e.name}</b>{e.means ? `: ${e.means}` : ''}{e.states?.length ? <span className="hint"> · {e.states.join(' → ')}</span> : null}</li>)}</ul></dd></div>
+        <div><dt>{tr('Entities')}</dt><dd><ul>{doc.entities.map(e => <li key={e.id}><b>{e.name}</b>{e.means ? `: ${e.means}` : ''}{e.states?.length ? <span className="hint"> · {e.states.join(' → ')}</span> : null}</li>)}</ul></dd></div>
       </dl>
     )}
     <ol className="outline">
       {doc.scenes.map((s, i) => (
         <li key={s.id}>
-          <div className="outline-head"><button className="link" onClick={() => onSeek(i)}>SC {pad2(i + 1)}</button> <b>{s.title}</b></div>
-          {s.purpose ? <p>{s.purpose}</p> : <p className="hint">No purpose yet.</p>}
+          <div className="outline-head"><button className="link" onClick={() => onSeek(i)}>{tr('SC')} {pad2(i + 1)}</button> <b>{s.title}</b></div>
+          {s.purpose ? <p>{s.purpose}</p> : <p className="hint">{tr('No purpose yet.')}</p>}
           {(!!s.assumes?.length || !!s.establishes?.length) && <p className="hint">
-            {!!s.assumes?.length && <>Assumes: {s.assumes.join('; ')}. </>}
-            {!!s.establishes?.length && <>Establishes: {s.establishes.join('; ')}.</>}
+            {!!s.assumes?.length && <>{tr('Assumes:')} {s.assumes.join('; ')}. </>}
+            {!!s.establishes?.length && <>{tr('Establishes:')} {s.establishes.join('; ')}.</>}
           </p>}
           {details && (
             <details>
-              <summary className="hint">What its beats land with{s.narration.some(isPause) ? ', and its pauses' : ''}</summary>
+              <summary className="hint">{tr('What its beats land with')}{s.narration.some(isPause) ? tr(', and its pauses') : ''}</summary>
               <ul className="outline-cues">
-                {beatsOf(s).map((c, k) => <li key={`b${k}`}><span className="mono">beat</span> {c[1]} <span className="hint">· {landing(s, doc, c)}</span></li>)}
-                {(s.type ?? []).map((c, k) => <li key={`t${k}`}><span className="mono">type</span> “{c[1]}” <span className="hint">· {landing(s, doc, c)}</span></li>)}
-                {s.narration.filter(isPause).map(p => <li key={p.id}><span className="mono">pause</span> [{p.pause}] <span className="hint">· {p.reason ?? 'no reason given'}, {Math.round(pauseSeconds(p) * 10) / 10} s</span></li>)}
+                {beatsOf(s).map((c, k) => <li key={`b${k}`}><span className="mono">{tr('beat')}</span> {c[1]} <span className="hint">· {landing(s, doc, c)}</span></li>)}
+                {(s.type ?? []).map((c, k) => <li key={`t${k}`}><span className="mono">{tr('type')}</span> “{c[1]}” <span className="hint">· {landing(s, doc, c)}</span></li>)}
+                {s.narration.filter(isPause).map(p => <li key={p.id}><span className="mono">{tr('pause')}</span> [{p.pause}] <span className="hint">· {p.reason ?? tr('no reason given')}, {Math.round(pauseSeconds(p) * 10) / 10} s</span></li>)}
               </ul>
             </details>
           )}
@@ -78,21 +79,21 @@ export default function Explanation({ doc, onRefresh, onSeek }: Props) {
 
   return (
     <div className="shot">
-      <div className="shot-head"><h3>Explanation</h3><span className="state">{doc.entities?.length ?? 0} entities · {linked} of {doc.scenes.length} scenes linked</span></div>
+      <div className="shot-head"><h3>{tr('Explanation')}</h3><span className="state">{doc.entities?.length ?? 0} {tr('entities ·')} {linked} {tr('of')} {doc.scenes.length} {tr('scenes linked')}</span></div>
       {proposal ? <>
-        <p className="hint">Proposed {when(proposal.at)} on revision {proposal.revision} · {proposal.guidance.engine} {proposal.guidance.model}{proposal.cost ? ` · ≈ ${usd(proposal.cost)} at API prices` : ''}. The plan as it would read with it; no word, beat or time changes.</p>
-        {stale && <p className="hint warn-text">The plan has changed since (it is at revision {revision}): prepare it again to keep one.</p>}
+        <p className="hint">{tr('Proposed')} {when(proposal.at)} {tr('on revision')} {proposal.revision} · {proposal.guidance.engine} {proposal.guidance.model}{proposal.cost ? ` · ≈ ${usd(proposal.cost)} at API prices` : ''}{tr('. The plan as it would read with it; no word, beat or time changes.')}</p>
+        {stale && <p className="hint warn-text">{tr('The plan has changed since (it is at revision')} {revision}{tr('): prepare it again to keep one.')}</p>}
         <div className="actions">
-          <button className="go" disabled={!!busy || stale} onClick={keep}>{busy === 'keeping' ? 'Keeping…' : 'Keep it'}</button>
-          <button className="quiet" disabled={!!busy} onClick={stale ? prepare : discard}>{stale ? 'Prepare again' : 'Discard'}</button>
+          <button className="go" disabled={!!busy || stale} onClick={keep}>{busy === 'keeping' ? tr('Keeping…') : tr('Keep it')}</button>
+          <button className="quiet" disabled={!!busy} onClick={stale ? prepare : discard}>{stale ? tr('Prepare again') : tr('Discard')}</button>
         </div>
         <Outline doc={applyPreparation(doc, proposal)} details onSeek={onSeek} />
       </> : <>
         {needs && <>
-          <p className="hint">This plan was written before plans named their entities, said what each scene is for and how it leads into the next, and anchored their beats to the narration. Review and visual direction read those. One call proposes them; nothing changes until you keep it.</p>
+          <p className="hint">{tr('This plan was written before plans named their entities, said what each scene is for and how it leads into the next, and anchored their beats to the narration. Review and visual direction read those. One call proposes them; nothing changes until you keep it.')}</p>
           <div className="actions">
-            <button className="go" disabled={!!busy} onClick={prepare}>{busy === 'preparing' ? 'Preparing…' : 'Prepare for review'}</button>
-            <span className="hint">{busy === 'preparing' ? 'The engine that planned it is reading the whole plan; a few minutes.' : 'Uses the engine that planned it, with today\'s guidance.'}</span>
+            <button className="go" disabled={!!busy} onClick={prepare}>{busy === 'preparing' ? tr('Preparing…') : tr('Prepare for review')}</button>
+            <span className="hint">{busy === 'preparing' ? tr('The engine that planned it is reading the whole plan; a few minutes.') : tr('Uses the engine that planned it, with today\'s guidance.')}</span>
           </div>
         </>}
         {(!needs || linked > 0) && <Outline doc={doc} details={false} onSeek={onSeek} />}

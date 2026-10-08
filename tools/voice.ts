@@ -9,13 +9,15 @@ import os from 'node:os';
 import path from 'node:path';
 import type { SpokenClip, VoiceDone, VoiceJob, VoiceManifest, VoicePreview } from '../src/voice/api.ts';
 import { speakable, type VoiceClip, type VoiceScript } from '../src/voice/script.ts';
-import { RENDERS_DIR, ROOT } from './scene-store.ts';
+import { DATA_ROOT, RENDERS_DIR, ROOT } from './scene-store.ts';
 import { hold } from './busy.ts';
 
 export type { SpokenClip, VoiceManifest };
 
-export const voiceDir = () => path.resolve(process.env.VOICE_TTS_DIR || path.join(ROOT, '..', 'voice-tts'));
-export const voicePython = () => process.env.VOICE_TTS_PYTHON || path.join(voiceDir(), '.venv', 'bin', 'python');
+/** Beside the checkout (where scripts/setup-voice.sh puts it), or in the desktop app's data folder. */
+export const voiceDir = () => path.resolve(process.env.VOICE_TTS_DIR || (DATA_ROOT === ROOT ? path.join(ROOT, '..', 'voice-tts') : path.join(DATA_ROOT, 'voice-tts')));
+export const voicePython = () => process.env.VOICE_TTS_PYTHON
+  || (process.platform === 'win32' ? path.join(voiceDir(), '.venv', 'Scripts', 'python.exe') : path.join(voiceDir(), '.venv', 'bin', 'python'));
 export const VOICE_MODEL = VOICE_MODELS.kokoro;
 export const DEFAULT_VOICE = 'af_heart';
 const RUNNER = path.join(ROOT, 'tools', 'voice', 'kokoro.py');

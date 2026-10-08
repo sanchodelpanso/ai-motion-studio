@@ -1,6 +1,7 @@
 // A Blender shot's history: every version of its .blend (what each run left, edits caught before something
 // changed the file, versions saved by hand), the renders made from each, which render the storyboard plays, and
 // going back to any version.
+import { tr } from '../i18n/index.ts';
 import { useState } from 'react';
 import { TAKE_PRESETS, blenderShotApi, type BlenderShotStatus, type ShotVersion } from './api.ts';
 import { ENGINE_LABEL } from './engine.tsx';
@@ -70,15 +71,15 @@ export default function ShotVersions({ board, scene, name, shot, status, busy, o
     const key = takeKey(t), on = playing && takeKey(playing) === key;
     return (
       <li key={key} className={`take${on ? ' on' : ''}`}>
-        <label className="check" title="The storyboard and the video export use this render">
+        <label className="check" title={tr('The storyboard and the video export use this render')}>
           <input type="radio" name={`take-${board}-${scene}`} checked={!!on} disabled={!!working} onChange={() => pick(t)} />
           <span className="badge">{TAKE_PRESETS[t.quality].label}</span>
         </label>
-        <span className="mono">{t.width} × {t.height} · {t.frames} fr · {t.engine === 'CYCLES' ? 'Cycles' : 'EEVEE'} · {clock(t.seconds)}</span>
-        <span className="hint">{when(t.at)}{t.from === 'sequence' && t.version ? ` · sequence ${t.version}` : ''}{on ? ' · plays' : ''}</span>
+        <span className="mono">{t.width} × {t.height} · {t.frames} {tr('fr ·')} {t.engine === 'CYCLES' ? tr('Cycles') : tr('EEVEE')} · {clock(t.seconds)}</span>
+        <span className="hint">{when(t.at)}{t.from === 'sequence' && t.version ? ` · sequence ${t.version}` : ''}{on ? tr(' · plays') : ''}</span>
         <span className="row-actions">
-          <a href={takeUrl(name, t, 'preview.mp4')} target="_blank" rel="noreferrer">MP4 ↗</a>
-          <button type="button" className="quiet" onClick={() => drop(t)} disabled={!!working || busy}>Delete</button>
+          <a href={takeUrl(name, t, 'preview.mp4')} target="_blank" rel="noreferrer">{tr('MP4 ↗')}</a>
+          <button type="button" className="quiet" onClick={() => drop(t)} disabled={!!working || busy}>{tr('Delete')}</button>
         </span>
       </li>
     );
@@ -88,16 +89,16 @@ export default function ShotVersions({ board, scene, name, shot, status, busy, o
   const current = versions.find(v => v.id === status?.working);
   return (
     <div className="versions">
-      <div className="field-label">Versions and renders<span>Every run leaves a version; go back to any of them</span></div>
+      <div className="field-label">{tr('Versions and renders')}<span>{tr('Every run leaves a version; go back to any of them')}</span></div>
       {status?.exists && <div className="actions working">
         <span className="hint">
           {current
-            ? <>The working file is <b>{current.id}</b>{status?.live === 'open' ? ', open in your Blender' : ''}.</>
+            ? <>{tr('The working file is')} <b>{current.id}</b>{status?.live === 'open' ? tr(', open in your Blender') : ''}.</>
             : versions.length
-              ? <>The working file has changed since {versions[0].id} (edits in Blender, or a run that is still going). It is kept as a version before the next run, render or restore.</>
-              : <>No versions yet. The working file becomes v1 before the next run, render or restore.</>}
+              ? <>{tr('The working file has changed since')} {versions[0].id} {tr('(edits in Blender, or a run that is still going). It is kept as a version before the next run, render or restore.')}</>
+              : <>{tr('No versions yet. The working file becomes v1 before the next run, render or restore.')}</>}
         </span>
-        <button type="button" className="quiet" onClick={save} disabled={!!working || busy || !status?.exists} title="Keep the working file as a version now (your open Blender saves first)">Save version</button>
+        <button type="button" className="quiet" onClick={save} disabled={!!working || busy || !status?.exists} title={tr('Keep the working file as a version now (your open Blender saves first)')}>{tr('Save version')}</button>
       </div>}
 
       {!!shown.length && (
@@ -110,10 +111,10 @@ export default function ShotVersions({ board, scene, name, shot, status, busy, o
                   <b className="mono">{v.id}</b>
                   <span className="badge">{KIND[v.kind]}</span>
                   <span className="version-label" title={v.label}>{v.label}</span>
-                  <span className="hint">{when(v.at)}{run ? ` · ${ENGINE_LABEL[run.engine as keyof typeof ENGINE_LABEL] ?? run.engine} ${run.model}` : ''} · {mb(v.bytes)}{isWorking ? ' · working file' : ''}</span>
+                  <span className="hint">{when(v.at)}{run ? ` · ${ENGINE_LABEL[run.engine as keyof typeof ENGINE_LABEL] ?? run.engine} ${run.model}` : ''} · {mb(v.bytes)}{isWorking ? tr(' · working file') : ''}</span>
                   <span className="row-actions">
-                    {!isWorking && <button type="button" className="quiet" onClick={() => restore(v)} disabled={!!working || busy}>{working === `restore:${v.id}` ? 'Restoring…' : 'Restore'}</button>}
-                    <button type="button" className="quiet" onClick={() => forget(v)} disabled={!!working || busy || isWorking} title={isWorking ? 'The working file is this version' : undefined}>Delete</button>
+                    {!isWorking && <button type="button" className="quiet" onClick={() => restore(v)} disabled={!!working || busy}>{working === `restore:${v.id}` ? tr('Restoring…') : tr('Restore')}</button>}
+                    <button type="button" className="quiet" onClick={() => forget(v)} disabled={!!working || busy || isWorking} title={isWorking ? tr('The working file is this version') : undefined}>{tr('Delete')}</button>
                   </span>
                 </div>
                 {!!renders.length && <ul className="take-list">{renders.map(takeRow)}</ul>}
@@ -122,18 +123,18 @@ export default function ShotVersions({ board, scene, name, shot, status, busy, o
           })}
         </ol>
       )}
-      {versions.length > FIRST && <button type="button" className="quiet" onClick={() => setAll(a => !a)}>{all ? 'Show fewer' : `Show all ${versions.length} versions`}</button>}
+      {versions.length > FIRST && <button type="button" className="quiet" onClick={() => setAll(a => !a)}>{all ? tr('Show fewer') : `Show all ${versions.length} versions`}</button>}
 
       {!!loose.length && (
         <div>
-          <div className="field-label">{versions.length ? 'Renders from before versions were kept' : 'Renders'}</div>
+          <div className="field-label">{versions.length ? tr('Renders from before versions were kept') : tr('Renders')}</div>
           <ul className="take-list">{loose.map(takeRow)}</ul>
         </div>
       )}
 
       {!!fromSequence.length && (
         <div>
-          <div className="field-label">Renders from the whole-video sequence<span>This scene's frames of it</span></div>
+          <div className="field-label">{tr('Renders from the whole-video sequence')}<span>{tr('This scene\'s frames of it')}</span></div>
           <ul className="take-list">{fromSequence.map(takeRow)}</ul>
         </div>
       )}

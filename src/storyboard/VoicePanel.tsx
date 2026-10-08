@@ -1,3 +1,4 @@
+import { tr } from '../i18n/index.ts';
 import { DEFAULT_VOICES, MAX_DELIVERY_CHARS, PREVIEW_TEXT, QWEN_VOICES, engineOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
 import VoiceSection from './VoiceSection.tsx';
 import { clipMatches, voiceTrackMatches } from './voice-timing.ts';
@@ -178,7 +179,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
   }, [active]);
   const voices = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engineStatus?.voices.length ? engineStatus.voices : [saved.voice];
   const groups = engine === 'qwen'
-    ? [{ label: 'Native English voices', voices: QWEN_VOICES.filter(v => v.language === 'English').map(v => v.id) }, { label: 'More voices · also speak English', voices: QWEN_VOICES.filter(v => v.language !== 'English').map(v => v.id) }]
+    ? [{ label: tr('Native English voices'), voices: QWEN_VOICES.filter(v => v.language === 'English').map(v => v.id) }, { label: tr('More voices · also speak English'), voices: QWEN_VOICES.filter(v => v.language !== 'English').map(v => v.id) }]
     : Object.entries(ACCENT).map(([prefix, label]) => ({ label, voices: voices.filter(v => v.startsWith(`${prefix}_`)) })).filter(g => g.voices.length);
   const voiceName = (v: string) => engine === 'qwen' ? v.replace('_', ' ') : voiceLabel(v);
   const selectedVoice = QWEN_VOICES.find(v => v.id === saved.voice);
@@ -187,15 +188,15 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
 
   return (
     <section aria-labelledby="vo-h">
-      <div className="sec-head"><h2 className="sec" id="vo-h">Voice-over</h2><p>Generate narration locally with Kokoro or Qwen3-TTS. Preview a voice before recording your sections.</p></div>
+      <div className="sec-head"><h2 className="sec" id="vo-h">{tr('Voice-over')}</h2><p>{tr('Generate narration locally with Kokoro or Qwen3-TTS. Preview a voice before recording your sections.')}</p></div>
       <div className="voice">
         <div>
-          <div className="seg-btns source" role="radiogroup" aria-label="What is spoken">
-            <button role="radio" aria-checked={source === 'narration'} disabled={busy} onClick={() => setSource('narration')}>The storyboard's narration</button>
-            <button role="radio" aria-checked={source === 'script'} disabled={busy} onClick={() => setSource('script')}>A script</button>
+          <div className="seg-btns source" role="radiogroup" aria-label={tr('What is spoken')}>
+            <button role="radio" aria-checked={source === 'narration'} disabled={busy} onClick={() => setSource('narration')}>{tr('The storyboard\'s narration')}</button>
+            <button role="radio" aria-checked={source === 'script'} disabled={busy} onClick={() => setSource('script')}>{tr('A script')}</button>
           </div>
           {source === 'narration' ? <>
-          <div className="field-label">Narration<span>{s ? `${s.clips.length} clips · ${FORMAT[s.format]} · ${formatTimecode(doc.duration)}` : 'No scene has narration yet'}</span></div>
+          <div className="field-label">{tr('Narration')}<span>{s ? `${s.clips.length} clips · ${FORMAT[s.format]} · ${formatTimecode(doc.duration)}` : tr('No scene has narration yet')}</span></div>
           <ol ref={sections} className="narr-edit">
             {doc.scenes.map((scene, i) => {
               const playable = !!manifest?.track && scene.voiceTiming?.signature === JSON.stringify(scene.narration) && scene.narration.every(n => {
@@ -211,103 +212,103 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
             })}
           </ol>
           <div className="actions" style={{ marginTop: 8 }}>
-            <button className="quiet" onClick={fillFromNarration} disabled={busy || !s}>Copy into a script…</button>
-            <span className="hint">One recording per spoken part. Scene lengths follow measured audio, with short breaths and the visual pauses you set.</span>
+            <button className="quiet" onClick={fillFromNarration} disabled={busy || !s}>{tr('Copy into a script…')}</button>
+            <span className="hint">{tr('One recording per spoken part. Scene lengths follow measured audio, with short breaths and the visual pauses you set.')}</span>
           </div>
           </> : <>
-          <div className="field-label">Script<span>{s ? `${s.clips.length} clips · ${FORMAT[s.format]}${s.runtime !== undefined ? ` · ${formatTimecode(s.runtime)}` : ''}` : 'Clip blocks or a timestamped narration script'}</span></div>
-          <textarea className="script" value={script} spellCheck={false} aria-label="Voice-over script" disabled={busy}
+          <div className="field-label">{tr('Script')}<span>{s ? `${s.clips.length} clips · ${FORMAT[s.format]}${s.runtime !== undefined ? ` · ${formatTimecode(s.runtime)}` : ''}` : tr('Clip blocks or a timestamped narration script')}</span></div>
+          <textarea className="script" value={script} spellCheck={false} aria-label={tr('Voice-over script')} disabled={busy}
             onChange={e => setScript(e.target.value)} onFocus={() => setEditing(true)} onBlur={saveScript}
-            placeholder={'--- CLIP 01 · Cold open · starts at 00:00.0 ---\nEvery photo on your phone is made of tiny dots of color. …\n\nor a timestamped script:\n\nSCENE 01 · COLD OPEN   00:00.0 – 00:16.0\n  00:00.0  Every photo on your phone is made of tiny dots of color.\n  00:04.8  Zoom in far enough, and each dot is just a number.'} />
+            placeholder={tr('--- CLIP 01 · Cold open · starts at 00:00.0 ---\nEvery photo on your phone is made of tiny dots of color. …\n\nor a timestamped script:\n\nSCENE 01 · COLD OPEN   00:00.0 – 00:16.0\n  00:00.0  Every photo on your phone is made of tiny dots of color.\n  00:04.8  Zoom in far enough, and each dot is just a number.')} />
           <div className="actions" style={{ marginTop: 8 }}>
-            <button className="quiet" onClick={() => file.current?.click()} disabled={busy}>Load script file…</button>
-            <button className="quiet" onClick={fillFromNarration} disabled={busy || !narrationScript(doc).clips.length}>Fill from the narration</button>
+            <button className="quiet" onClick={() => file.current?.click()} disabled={busy}>{tr('Load script file…')}</button>
+            <button className="quiet" onClick={fillFromNarration} disabled={busy || !narrationScript(doc).clips.length}>{tr('Fill from the narration')}</button>
             <input ref={file} type="file" accept=".txt,text/plain" hidden onChange={e => { const f = e.target.files?.[0]; if (f) loadFile(f); e.target.value = ''; }} />
-            {parsed.error ? <p className="error">{parsed.error}</p> : <span className="hint">Each clip starts at its time in the edit; its slot runs until the next one.</span>}
+            {parsed.error ? <p className="error">{parsed.error}</p> : <span className="hint">{tr('Each clip starts at its time in the edit; its slot runs until the next one.')}</span>}
           </div>
           </>}
         </div>
 
         <div className="voice-side">
           <label className="vfield">
-            <span className="field-label">Voice engine</span>
-            <select aria-label="Voice engine" value={engine} disabled={busy} onChange={e => {
+            <span className="field-label">{tr('Voice engine')}</span>
+            <select aria-label={tr('Voice engine')} value={engine} disabled={busy} onChange={e => {
               const next = e.target.value as VoiceEngine;
               save({ engine: next, voice: DEFAULT_VOICES[next], speed: 1, fit: undefined });
             }}>
-              <option value="kokoro">Kokoro · fast narration</option>
-              <option value="qwen">Qwen3-TTS · expressive delivery</option>
+              <option value="kokoro">{tr('Kokoro · fast narration')}</option>
+              <option value="qwen">{tr('Qwen3-TTS · expressive delivery')}</option>
             </select>
           </label>
           <label className="vfield">
-            <span className="field-label">Voice</span>
-            <select aria-label="Narrator voice" value={saved.voice} onChange={e => save({ voice: e.target.value })} disabled={busy}>
+            <span className="field-label">{tr('Voice')}</span>
+            <select aria-label={tr('Narrator voice')} value={saved.voice} onChange={e => save({ voice: e.target.value })} disabled={busy}>
               {groups.map(g => <optgroup key={g.label} label={g.label}>{g.voices.map(v => <option key={v} value={v}>{voiceName(v)}</option>)}</optgroup>)}
             </select>
           </label>
-          {engine === 'qwen' && <p className="hint">{selectedVoice?.description}. Native language: {selectedVoice?.language}. All previews are in English.</p>}
+          {engine === 'qwen' && <p className="hint">{selectedVoice?.description}{tr('. Native language:')} {selectedVoice?.language}{tr('. All previews are in English.')}</p>}
           <div className="voice-audition">
             <button className="quiet" disabled={!previewPending && (busy || !engineStatus?.ready)} onClick={preview}>
-              {previewPending ? 'Cancel voice preview' : playing === 'preview' ? 'Stop voice preview' : `Preview ${voiceName(saved.voice)}`}
+              {previewPending ? tr('Cancel voice preview') : playing === 'preview' ? tr('Stop voice preview') : `Preview ${voiceName(saved.voice)}`}
             </button>
-            <p className="hint" role={previewPending ? 'status' : undefined}>{previewPending ? 'Preparing a short voice sample… The first preview may take a little longer.' : PREVIEW_TEXT}</p>
+            <p className="hint" role={previewPending ? 'status' : undefined}>{previewPending ? tr('Preparing a short voice sample… The first preview may take a little longer.') : PREVIEW_TEXT}</p>
           </div>
           {engine === 'qwen' && <label className="vfield">
-            <span className="field-label">Delivery instructions</span>
-            <textarea aria-label="Delivery instructions" rows={3} maxLength={MAX_DELIVERY_CHARS} disabled={busy} value={delivery}
+            <span className="field-label">{tr('Delivery instructions')}</span>
+            <textarea aria-label={tr('Delivery instructions')} rows={3} maxLength={MAX_DELIVERY_CHARS} disabled={busy} value={delivery}
               onChange={e => setDelivery(e.target.value)} onBlur={() => delivery !== (saved.instructions ?? '') && save({ instructions: delivery.trim() })}
-              placeholder="Warm, conversational explainer. Build curiosity and sound quietly surprised at reveals." />
-            <span className="hint">Directions for how to speak, not words to read aloud. Applied to previews and newly generated narration.</span>
+              placeholder={tr('Warm, conversational explainer. Build curiosity and sound quietly surprised at reveals.')} />
+            <span className="hint">{tr('Directions for how to speak, not words to read aloud. Applied to previews and newly generated narration.')}</span>
           </label>}
           <label className="vfield">
-            <span className="field-label">{engine === 'qwen' ? 'Playback pace' : 'Speed'}<span>{speed.toFixed(2)}× · {engine === 'qwen' ? 'pitch preserved' : `about ${Math.round(180 * speed)} words a minute`}</span></span>
-            <input type="range" min={0.7} max={1.3} step={0.05} value={speed} disabled={busy} aria-label="Speaking speed"
+            <span className="field-label">{engine === 'qwen' ? tr('Playback pace') : tr('Speed')}<span>{speed.toFixed(2)}× · {engine === 'qwen' ? tr('pitch preserved') : `about ${Math.round(180 * speed)} words a minute`}</span></span>
+            <input type="range" min={0.7} max={1.3} step={0.05} value={speed} disabled={busy} aria-label={tr('Speaking speed')}
               onChange={e => setSpeed(Number(e.target.value))} onPointerUp={() => speed !== saved.speed && save({ speed })} onKeyUp={() => speed !== saved.speed && save({ speed })} />
           </label>
           {source === 'script' && engine === 'kokoro' && <label className="check">
             <input type="checkbox" checked={saved.fit !== undefined} disabled={busy} onChange={e => save({ fit: e.target.checked ? Math.max(saved.speed, Math.min(2, +(saved.speed + 0.15).toFixed(2))) : undefined })} />
-            Speed up a clip that overruns its slot, to at most
+            {tr('Speed up a clip that overruns its slot, to at most')}
             <input type="number" className="num" min={saved.speed} max={2} step={0.05} value={saved.fit ?? +(saved.speed + 0.15).toFixed(2)} disabled={busy || saved.fit === undefined}
-              onChange={e => { const v = Number(e.target.value); if (v >= saved.speed && v <= 2) save({ fit: v }); }} aria-label="Fastest retake speed" />×
+              onChange={e => { const v = Number(e.target.value); if (v >= saved.speed && v <= 2) save({ fit: v }); }} aria-label={tr('Fastest retake speed')} />×
           </label>}
           <label className="check">
             <input type="checkbox" checked={saved.numbers ?? true} disabled={busy} onChange={e => save({ numbers: e.target.checked })} />
-            Read 1016 as “one thousand sixteen”, not as a year
+            {tr('Read 1016 as “one thousand sixteen”, not as a year')}
           </label>
 
           <div className="actions">
             {job
-              ? <button className="go stop" onClick={stop}>Stop</button>
-              : <button className="go" onClick={() => generate()} disabled={busy || !engineStatus?.ready || !s}>{manifest?.clips.length ? 'Generate all again' : 'Generate voice-over'}</button>}
+              ? <button className="go stop" onClick={stop}>{tr('Stop')}</button>
+              : <button className="go" onClick={() => generate()} disabled={busy || !engineStatus?.ready || !s}>{manifest?.clips.length ? tr('Generate all again') : tr('Generate voice-over')}</button>}
             {!job && !!manifest?.clips.length && staleIds.length > 0 && staleIds.length < rows.length && (
-              <button className="quiet" onClick={() => generate(staleIds)} disabled={busy || !engineStatus?.ready}>Speak {staleIds.length} changed clip{staleIds.length === 1 ? '' : 's'}</button>
+              <button className="quiet" onClick={() => generate(staleIds)} disabled={busy || !engineStatus?.ready}>{tr('Speak')} {staleIds.length} {tr('changed clip')}{staleIds.length === 1 ? '' : 's'}</button>
             )}
           </div>
           {job && (
             <div className="progress" role="status">
               <div className="bar"><i style={{ width: `${job.done.length / job.total * 100}%` }} /></div>
-              <span className="hint">Speaking clip {Math.min(job.total, job.done.length + 1)} of {job.total}{job.done.length === job.total ? ' · building the track' : ''}</span>
+              <span className="hint">{tr('Speaking clip')} {Math.min(job.total, job.done.length + 1)} {tr('of')} {job.total}{job.done.length === job.total ? tr(' · building the track') : ''}</span>
             </div>
           )}
-          {status?.job && !job && <p className="hint">{status.job.kind === 'preview' ? 'A voice preview is being generated.' : `The voice-over for “${status.job.board}” is being spoken.`}</p>}
-          {engineStatus && !engineStatus.ready && engineStatus.problems.map(p => <p key={p.message} className="error">{p.message}{p.fix && <> Run <code>{p.fix}</code>.</>}</p>)}
+          {status?.job && !job && <p className="hint">{status.job.kind === 'preview' ? tr('A voice preview is being generated.') : `The voice-over for “${status.job.board}” is being spoken.`}</p>}
+          {engineStatus && !engineStatus.ready && engineStatus.problems.map(p => <p key={p.message} className="error">{p.message}{p.fix && <> {tr('Run')} <code>{p.fix}</code>.</>}</p>)}
           {statusError && <p className="error">{statusError}</p>}
           {error && <p className="error">{error}</p>}
           {last?.error && !job && <p className="error">{last.error}</p>}
           {manifest?.track && !job && (
             <div className="track-out">
-              <audio controls preload="none" onPlay={e => { if (audio.current !== e.currentTarget) audio.current?.pause(); audio.current = e.currentTarget; setPlaying('track'); }} src={voiceUrl(doc.id, manifest.track, manifest.built)} aria-label="The whole voice-over" />
-              <a href={voiceUrl(doc.id, manifest.track, manifest.built)} download={`${doc.id}-voice-over.wav`}>Download WAV</a>
+              <audio controls preload="none" onPlay={e => { if (audio.current !== e.currentTarget) audio.current?.pause(); audio.current = e.currentTarget; setPlaying('track'); }} src={voiceUrl(doc.id, manifest.track, manifest.built)} aria-label={tr('The whole voice-over')} />
+              <a href={voiceUrl(doc.id, manifest.track, manifest.built)} download={`${doc.id}-voice-over.wav`}>{tr('Download WAV')}</a>
             </div>
           )}
-          {manifest?.track && !job && !voiceTrackMatches(doc, manifest) && <p className="hint">The full track is out of date or incomplete. Generate the changed sections before previewing or exporting with narration.</p>}
-          {!!overCount && <p className="warn-text">{overCount} clip{overCount === 1 ? ' runs' : 's run'} into the next one. Regenerate the narration to update its timing, or adjust the script slots.</p>}
+          {manifest?.track && !job && !voiceTrackMatches(doc, manifest) && <p className="hint">{tr('The full track is out of date or incomplete. Generate the changed sections before previewing or exporting with narration.')}</p>}
+          {!!overCount && <p className="warn-text">{overCount} {tr('clip')}{overCount === 1 ? tr(' runs') : tr('s run')} {tr('into the next one. Regenerate the narration to update its timing, or adjust the script slots.')}</p>}
         </div>
       </div>
 
       {!!rows.length && (
         <table className="clips">
-          <thead><tr><th></th><th>Clip</th><th>Starts</th><th>Scene</th><th className="fitcol">Spoken / slot</th><th>Pace</th><th></th></tr></thead>
+          <thead><tr><th></th><th>{tr('Clip')}</th><th>{tr('Starts')}</th><th>{tr('Scene')}</th><th className="fitcol">{tr('Spoken / slot')}</th><th>{tr('Pace')}</th><th></th></tr></thead>
           <tbody>
             {rows.map(({ clip, spoken, stale, over }) => {
               const slot = clip.slot ?? spoken?.seconds ?? 1;
@@ -315,15 +316,15 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
                 <tr key={clip.id} className={`${over ? 'over' : ''}${stale ? ' stale' : ''}`}>
                   <td>{spoken && <button className="icon-btn" aria-label={playing === clip.id ? `Stop clip ${clip.id}` : `Play clip ${clip.id}`} onClick={() => play(spoken)}>{playing === clip.id ? '■' : '▶'}</button>}</td>
                   <td className="mono">{clip.id}</td>
-                  <td><button className="tc-btn" onClick={() => onSeek(clip.start)} title="Go to this moment">{formatTimecode(clip.start)}</button></td>
+                  <td><button className="tc-btn" onClick={() => onSeek(clip.start)} title={tr('Go to this moment')}>{formatTimecode(clip.start)}</button></td>
                   <td className="title" title={clip.text}>{clip.title}</td>
                   <td className="fitcol">
                     <div className="fit" aria-hidden="true"><i style={{ width: `${Math.min(100, (spoken?.seconds ?? 0) / slot * 100)}%` }} /></div>
                     <span className="mono">{spoken ? `${spoken.seconds.toFixed(1)}` : '—'} / {clip.slot?.toFixed(1) ?? '?'} s</span>
                   </td>
                   <td className="mono">{spoken ? `${wordsPerMinute(clip.text, spoken.seconds)} wpm${spoken.speed !== saved.speed ? ` · ${spoken.speed}×` : ''}` : ''}</td>
-                  <td className="state">{stale ? (spoken ? 'changed' : 'not spoken') : over ? `+${(spoken!.seconds - clip.slot!).toFixed(1)} s` : ''}
-                    {!job && spoken && <button className="icon-btn" aria-label={`Speak clip ${clip.id} again`} title="Speak again" disabled={busy || !engineStatus?.ready} onClick={() => generate([clip.id])}>↻</button>}
+                  <td className="state">{stale ? (spoken ? tr('changed') : tr('not spoken')) : over ? `+${(spoken!.seconds - clip.slot!).toFixed(1)} s` : ''}
+                    {!job && spoken && <button className="icon-btn" aria-label={`Speak clip ${clip.id} again`} title={tr('Speak again')} disabled={busy || !engineStatus?.ready} onClick={() => generate([clip.id])}>↻</button>}
                   </td>
                 </tr>
               );

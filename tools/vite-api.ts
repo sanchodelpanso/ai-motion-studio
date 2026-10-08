@@ -7,7 +7,7 @@ import http, { type IncomingMessage, type OutgoingHttpHeaders, type ServerRespon
 import path from 'node:path';
 import type { Logger, Plugin } from 'vite';
 import { API_HEALTH, API_LOG, API_PORT, apiRoute, type ApiHealth } from './api-process.ts';
-import { ROOT } from './scene-store.ts';
+import { DATA_ROOT, ROOT } from './scene-store.ts';
 import { STORYBOARDS_DIR } from './storyboard-store.ts';
 
 /** Its log starts afresh past this size, the last one kept beside it. */
@@ -34,7 +34,7 @@ function spawnApi(): ChildProcess {
   mkdirSync(path.dirname(API_LOG), { recursive: true });
   try { if (statSync(API_LOG).size > MAX_LOG) renameSync(API_LOG, `${API_LOG}.old`); } catch { /* no log yet */ }
   const out = openSync(API_LOG, 'a');
-  const child = spawn(process.execPath, ['--import', 'tsx', path.join('tools', 'api-server.ts')], { cwd: ROOT, detached: true, stdio: ['ignore', out, out], env: process.env });
+  const child = spawn(process.execPath, ['--import', 'tsx', path.join('tools', 'api-server.ts')], { cwd: ROOT, detached: true, windowsHide: true, stdio: ['ignore', out, out], env: process.env });
   closeSync(out);
   child.unref();
   return child;
@@ -55,7 +55,7 @@ function ensureApi(): Promise<ApiHealth> {
         if (now) return now;
         if (child.exitCode !== null && tries < 3) { child = spawnApi(); tries++; }
       }
-      throw new Error(`The API process did not start: see ${path.relative(ROOT, API_LOG)}.`);
+      throw new Error(`The API process did not start: see ${path.relative(DATA_ROOT, API_LOG)}.`);
     } finally {
       starting = null;
     }

@@ -15,13 +15,21 @@ import { codexBin } from './codex-cli.ts';
 import type { AgentProgress } from '../src/agents/agent-events.ts';
 import type { AgentEvent } from './mcp-agent.ts';
 import { SessionTrace, type TraceTarget } from './agent-trace.ts';
-import { ROOT } from './scene-store.ts';
+import { ROOT, runtimeEnv } from './scene-store.ts';
 
 const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
 /** Per-run spending cap handed to the Claude CLI. A build is many turns, so it is higher than a generation. */
 const MAX_BUDGET_USD = '5';
 
-export const TSX_BIN = path.join(ROOT, 'node_modules', '.bin', 'tsx');
+/**
+ * One of this project's TypeScript MCP servers, as a CLI is told to start it: this Node (or the desktop app's
+ * Electron, run as Node) running tsx, rather than node_modules/.bin/tsx, which needs a node on PATH and is a .cmd on
+ * Windows. The CLI starts it with an environment of its own, so what finds the data and the Node goes with it.
+ */
+export const tsServer = (file: string, env: Record<string, string> = {}): Pick<McpServerSpec, 'command' | 'args' | 'env'> => {
+  const vars = { ...runtimeEnv(), ...env };
+  return { command: process.execPath, args: [path.join(ROOT, 'node_modules', 'tsx', 'dist', 'cli.mjs'), file], ...(Object.keys(vars).length && { env: vars }) };
+};
 
 /** An MCP server to hand the CLI, addressed absolutely so it can run from an empty directory. */
 export interface McpServerSpec { name: string; command: string; args: string[]; tools: string[]; env?: Record<string, string> }
@@ -29,8 +37,7 @@ export interface McpServerSpec { name: string; command: string; args: string[]; 
 /** This project's own server: a headless Blender it starts and owns. */
 export const BLENDER_MCP: McpServerSpec = {
   name: 'blender',
-  command: TSX_BIN,
-  args: [path.join(ROOT, 'mcp', 'blender-server.ts')],
+  ...tsServer(path.join(ROOT, 'mcp', 'blender-server.ts')),
   tools: ['blender_reference', 'blender_references', 'blender_reset', 'blender_open', 'blender_script', 'blender_help', 'blender_scene', 'blender_render', 'blender_export', 'skill_read'],
 };
 
@@ -41,7 +48,7 @@ export const BLENDER_MCP: McpServerSpec = {
  */
 export const LIVE_BLENDER_MCP: McpServerSpec = {
   ...BLENDER_MCP,
-  env: { CS_MOTION_BLENDER_TRANSPORT: 'live' },
+  env: { ...BLENDER_MCP.env, CS_MOTION_BLENDER_TRANSPORT: 'live' },
 };
 
 /**
@@ -55,7 +62,7 @@ export async function discoverTools(server: McpServerSpec, timeout = 30_000): Pr
   const client = new Client({ name: 'cs-motion-preflight', version: '0.1.0' });
   const transport = new StdioClientTransport({
     command: server.command, args: server.args, cwd: ROOT, stderr: 'ignore',
-    ...(server.env && { env: { ...process.env, ...server.env } as Record<string, string> }),
+    env: { ...process.env, ...server.env } as Record<string, string>,
   });
   const expire = new Promise<never>((_, reject) => setTimeout(
     () => reject(new Error(`"${[server.command, ...server.args].join(' ')}" did not answer within ${Math.round(timeout / 1000)} s.`)), timeout).unref?.());

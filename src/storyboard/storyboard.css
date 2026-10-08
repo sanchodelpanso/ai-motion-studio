@@ -493,6 +493,9 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .board-actions-menu { position: absolute; top: calc(100% + 8px); right: 0; width: 210px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px; box-shadow: 0 10px 30px #0006; display: grid; gap: 4px; }
 .sb .board-actions-menu .btn { text-align: left; width: 100%; }
 .sb .board-actions-menu a.btn { display: block; box-sizing: border-box; }
+.sb .settings-menu .board-actions-menu { width: 240px; padding: 10px; }
+.sb .settings-field { display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
+.sb .settings-menu summary { font-size: 15px; line-height: 1; }
 @media (min-width: 1500px) { .sb .scene-inspector > [role="tabpanel"] { max-height: 460px; } }
 /* What runs for the storyboard: a status in the top bar, its panel, and notes in the corner. */
 .sb .activity { position: relative; min-width: 0; }
@@ -574,6 +577,8 @@ body.sb-body #root { height: auto; min-height: 100%; }
   .sb .workspace-content .clips { display: block; overflow-x: auto; }
   .sb .board-actions summary { font-size: 0; }
   .sb .board-actions summary::after { content: '•••'; font-size: 13px; }
+  .sb .settings-menu summary { font-size: 15px; }
+  .sb .settings-menu summary::after { content: none; }
   .sb .activity-pill { max-width: 22ch; }
   .sb .activity-menu { position: fixed; top: 60px; left: 16px; right: 16px; width: auto; }
 }

@@ -4,6 +4,8 @@
 // the facts in from the description: its points come in marked as suggestions beside the creator's own, never in
 // their place. The planning runs in the API process, so it carries on if the page is closed or reloaded; the page
 // follows it and opens the storyboard when it is saved. Its mock is sketched as soon as it is saved.
+import { Brand, SettingsMenu } from './AppChrome.tsx';
+import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent } from 'react';
 import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
 import LookPreview from '../looks/LookPreview.tsx';
@@ -69,13 +71,13 @@ interface Point { id: string; text: string; source?: string; checked?: boolean; 
 type Points = Record<Section, Point[]>;
 
 const SECTIONS: Record<Section, { label: string; hint: string; placeholder: string }> = {
-  knows: { label: 'They know', hint: 'Taken as known', placeholder: 'What they can be assumed to know' },
-  newTo: { label: 'New to them', hint: 'Introduced before it is relied on', placeholder: 'An idea or term the video introduces' },
-  about: { label: 'About them', hint: 'Who they are, why they watch', placeholder: 'Their context or what they want' },
-  objective: { label: 'Objective', hint: 'Empty: the plan chooses one', placeholder: 'What the viewer can explain afterwards' },
-  misconceptions: { label: 'Misconceptions to correct', hint: 'Each gets a review finding', placeholder: 'A mistaken idea the plan corrects' },
-  facts: { label: 'Facts the plan must agree with', hint: 'A source after “ | ” · ✓ checked', placeholder: 'A fact | where to check it' },
-  leaveOut: { label: 'Leave out', hint: 'Not covered', placeholder: 'A topic the plan must not cover' },
+  knows: { label: tr('They know'), hint: tr('Taken as known'), placeholder: tr('What they can be assumed to know') },
+  newTo: { label: tr('New to them'), hint: tr('Introduced before it is relied on'), placeholder: tr('An idea or term the video introduces') },
+  about: { label: tr('About them'), hint: tr('Who they are, why they watch'), placeholder: tr('Their context or what they want') },
+  objective: { label: tr('Objective'), hint: tr('Empty: the plan chooses one'), placeholder: tr('What the viewer can explain afterwards') },
+  misconceptions: { label: tr('Misconceptions to correct'), hint: tr('Each gets a review finding'), placeholder: tr('A mistaken idea the plan corrects') },
+  facts: { label: tr('Facts the plan must agree with'), hint: tr('A source after “ | ” · ✓ checked'), placeholder: tr('A fact | where to check it') },
+  leaveOut: { label: tr('Leave out'), hint: tr('Not covered'), placeholder: tr('A topic the plan must not cover') },
 };
 const WHO: Section[] = ['knows', 'newTo', 'about'];
 const RIGHT: Section[] = ['objective', 'misconceptions', 'facts', 'leaveOut'];
@@ -165,7 +167,7 @@ function briefOf(d: Draft): ExplanationBrief {
   };
 }
 
-const HOOKS: { id: HookMode; label: string }[] = [{ id: 'auto', label: 'If it helps' }, { id: 'supplied', label: 'This one' }, { id: 'none', label: 'None' }];
+const HOOKS: { id: HookMode; label: string }[] = [{ id: 'auto', label: tr('If it helps') }, { id: 'supplied', label: tr('This one') }, { id: 'none', label: tr('None') }];
 
 interface ChipProps {
   p: Point;
@@ -207,27 +209,27 @@ function Chip({ p, section, disabled, target, dragged, onDrag, onOver, onChange,
   }
   return (
     <li className={`chip${p.ai ? ' ai' : ''}${dragged ? ' dragged' : ''}${target ? ' target' : ''}`} draggable={!disabled}
-      title={p.ai ? 'Suggested by AI: keep it, edit it, move it or remove it' : undefined}
+      title={p.ai ? tr('Suggested by AI: keep it, edit it, move it or remove it') : undefined}
       // Marked as dragged a frame later, once the browser has taken its picture of the point to drag.
       onDragStart={e => { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', p.text); requestAnimationFrame(() => onDrag(p.id)); }}
       onDragEnd={() => onDrag(null)}
       onDragOver={() => onOver(p.id)}>
       {section === 'facts' && (
         <button type="button" className="chip-check" aria-pressed={!!p.checked} disabled={disabled} onClick={() => onChange({ checked: !p.checked })}
-          title={p.checked ? 'You checked this fact. Click if you have not.' : 'Taken as supplied. Click once you have checked it.'}>✓</button>
+          title={p.checked ? tr('You checked this fact. Click if you have not.') : tr('Taken as supplied. Click once you have checked it.')}>✓</button>
       )}
-      {p.ai && <span className="chip-ai" aria-label="Suggested">✦</span>}
-      <button type="button" className="chip-text" disabled={disabled} onClick={edit} title="Edit">
+      {p.ai && <span className="chip-ai" aria-label={tr('Suggested')}>✦</span>}
+      <button type="button" className="chip-text" disabled={disabled} onClick={edit} title={tr('Edit')}>
         {p.text}{section === 'facts' && p.source && <span className="chip-source"> · {p.source}</span>}
       </button>
       <details className="chip-move" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }}
         onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus(); } }}>
-        <summary className="chip-icon" aria-label="Move to another section" title="Move to another section">⇄</summary>
+        <summary className="chip-icon" aria-label={tr('Move to another section')} title={tr('Move to another section')}>⇄</summary>
         <div className="chip-menu">
           {ALL.filter(s => s !== section).map(s => <button key={s} type="button" disabled={disabled} onClick={() => onMove(s)}>{SECTIONS[s].label}</button>)}
         </div>
       </details>
-      <button type="button" className="chip-icon" disabled={disabled} onClick={onRemove} aria-label="Remove" title="Remove">×</button>
+      <button type="button" className="chip-icon" disabled={disabled} onClick={onRemove} aria-label={tr('Remove')} title={tr('Remove')}>×</button>
     </li>
   );
 }
@@ -306,11 +308,11 @@ function LookPicks({ picked, disabled, onChange }: { picked: Draft['looks']; dis
       onChange(all => all.every(p => list.some(l => l.id === p.look)) ? all : all.filter(p => list.some(l => l.id === p.look)));
     }).catch(() => setLooks([]));
   }, []);
-  if (!looks) return <p className="hint">Loading the look library…</p>;
-  if (!looks.length) return <p className="hint">No looks in the library yet. <a href="/looks.html">Make one</a>, or choose a look on the board later.</p>;
+  if (!looks) return <p className="hint">{tr('Loading the look library…')}</p>;
+  if (!looks.length) return <p className="hint">{tr('No looks in the library yet.')} <a href="/looks.html">{tr('Make one')}</a>{tr(', or choose a look on the board later.')}</p>;
   const full = picked.length >= MAX_LOOK_PICKS;
   return (
-    <div className="look-picks" role="group" aria-label="Looks to try">
+    <div className="look-picks" role="group" aria-label={tr('Looks to try')}>
       {looks.map(l => {
         const n = picked.findIndex(p => p.look === l.id), on = n >= 0, off = disabled || (!on && full);
         return (
@@ -331,7 +333,6 @@ function LookPicks({ picked, disabled, onChange }: { picked: Draft['looks']; dis
   );
 }
 
-const Brand = () => <div className="brand"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>CS Motion</div>;
 
 export default function NewStoryboardPage() {
   const [draft, setDraft] = useState<Draft>(savedDraft);
@@ -437,99 +438,100 @@ export default function NewStoryboardPage() {
     <div className="sb new-page">
       <header className="topbar">
         <Brand />
-        <nav className="gen-nav" aria-label="Sections">
-          <a href="/storyboard.html">Storyboard</a>
-          <a href="/looks.html">Looks</a>
-          <a href="/look-lab.html">Look lab</a>
+        <nav className="gen-nav" aria-label={tr('Sections')}>
+          <a href="/storyboard.html">{tr('Storyboard')}</a>
+          <a href="/looks.html">{tr('Looks')}</a>
+          <a href="/look-lab.html">{tr('Look lab')}</a>
         </nav>
         <div className="spacer" />
         <EngineMenu />
-        <a className="btn" href="/storyboard.html">Back to the storyboards</a>
+        <SettingsMenu />
+        <a className="btn" href="/storyboard.html">{tr('Back to the storyboards')}</a>
       </header>
 
       <div className="wrap new-wrap">
         <header className="new-head">
-          <div className="kicker">Storyboard</div>
-          <h1>New storyboard</h1>
-          <p className="lede">Say what the video explains and to whom. One plan is written from it, with the evidence-based rules in library/learning: narration, scenes timed to it, beats, on-screen words. Then every scene is sketched as a plain mock to review the explanation by, before it is produced in a look.</p>
+          <div className="kicker">{tr('Storyboard')}</div>
+          <h1>{tr('New storyboard')}</h1>
+          <p className="lede">{tr('Say what the video explains and to whom. One plan is written from it, with the evidence-based rules in library/learning: narration, scenes timed to it, beats, on-screen words. Then every scene is sketched as a plain mock to review the explanation by, before it is produced in a look.')}</p>
         </header>
 
         <div className="new-layout">
           <div className="new-main">
             <section className="new-sec" aria-labelledby="new-video">
-              <div className="sec-head"><h2 className="sec" id="new-video"><span className="new-n">1</span>The video</h2>
+              <div className="sec-head"><h2 className="sec" id="new-video"><span className="new-n">1</span>{tr('The video')}</h2>
                 {!!examples.length && (
-                  <select aria-label="Start from an example" value="" disabled={busy} onChange={e => { const b = examples.find(x => x.id === e.target.value); if (b) { setDraft(d => draftOf(b.brief, d)); setSuggested(null); } }}>
-                    <option value="">Start from an example…</option>
+                  <select aria-label={tr('Start from an example')} value="" disabled={busy} onChange={e => { const b = examples.find(x => x.id === e.target.value); if (b) { setDraft(d => draftOf(b.brief, d)); setSuggested(null); } }}>
+                    <option value="">{tr('Start from an example…')}</option>
                     {examples.map(x => <option key={x.id} value={x.id}>{x.brief.topic.slice(0, 70)}{x.brief.topic.length > 70 ? '…' : ''}</option>)}
                   </select>
                 )}
               </div>
               <label className="vfield">
-                <span className="field-label">What does the video explain?</span>
+                <span className="field-label">{tr('What does the video explain?')}</span>
                 <textarea rows={4} maxLength={MAX_TOPIC_CHARS} value={draft.topic} disabled={busy} onChange={e => set({ topic: e.target.value })} autoFocus
-                  placeholder="e.g. How a hash table finds a value in one step, and what a collision costs. A whole plan or script can be pasted in too." />
+                  placeholder={tr('e.g. How a hash table finds a value in one step, and what a collision costs. A whole plan or script can be pasted in too.')} />
               </label>
               <div className="new-row">
                 <div className="vfield">
-                  <span className="field-label">Length</span>
-                  <div className="seg-btns" role="radiogroup" aria-label="Length">
-                    {BOARD_MINUTES.map(m => <button key={m} type="button" role="radio" aria-checked={draft.minutes === m} disabled={busy} onClick={() => set({ minutes: m })}>{m} min</button>)}
+                  <span className="field-label">{tr('Length')}</span>
+                  <div className="seg-btns" role="radiogroup" aria-label={tr('Length')}>
+                    {BOARD_MINUTES.map(m => <button key={m} type="button" role="radio" aria-checked={draft.minutes === m} disabled={busy} onClick={() => set({ minutes: m })}>{m} {tr('min')}</button>)}
                   </div>
                 </div>
-                <label className="vfield"><span className="field-label">Language</span>
+                <label className="vfield"><span className="field-label">{tr('Language')}</span>
                   <input value={draft.language} disabled={busy} onChange={e => set({ language: e.target.value })} /></label>
               </div>
               <div className="new-suggest">
                 <button type="button" className="go" disabled={!topicReady || busy || suggesting !== null} onClick={suggest}>
-                  {suggesting !== null ? `Filling in… ${clock((now - suggesting) / 1000)}` : '✦ Fill in with AI'}
+                  {suggesting !== null ? `Filling in… ${clock((now - suggesting) / 1000)}` : tr('✦ Fill in with AI')}
                 </button>
                 <p className="hint">
-                  {suggesting !== null ? 'Claude Sonnet is writing what they know, what is new to them, about them, the objective and the facts.'
-                    : !topicReady ? 'Describe the video first, then let AI suggest the points below.'
-                      : 'Claude Sonnet suggests what they know, what is new to them, about them, the objective and facts from the description. Your own points stay; its points are marked ✦.'}
+                  {suggesting !== null ? tr('Claude Sonnet is writing what they know, what is new to them, about them, the objective and the facts.')
+                    : !topicReady ? tr('Describe the video first, then let AI suggest the points below.')
+                      : tr('Claude Sonnet suggests what they know, what is new to them, about them, the objective and facts from the description. Your own points stay; its points are marked ✦.')}
                 </p>
               </div>
               {suggested && suggesting === null && (
                 <p className="hint" role="status">
-                  {added ? `Added ${added} suggestion${added === 1 ? '' : 's'}` : 'Nothing to add: the brief already has what it needs'} in {took(suggested.seconds)}{suggested.cost ? ` · ≈ ${usd(suggested.cost)} at API prices` : ''}. Suggested facts are taken as supplied until you tick ✓.
+                  {added ? `Added ${added} suggestion${added === 1 ? '' : 's'}` : tr('Nothing to add: the brief already has what it needs')} {tr('in')} {took(suggested.seconds)}{suggested.cost ? ` · ≈ ${usd(suggested.cost)} at API prices` : ''}{tr('. Suggested facts are taken as supplied until you tick ✓.')}
                 </p>
               )}
               {!!suggestions && (
                 <div className="new-settle">
-                  <span className="hint">{suggestions} suggested point{suggestions === 1 ? '' : 's'} marked ✦</span>
-                  <button type="button" className="quiet" disabled={busy} onClick={() => settle(true)}>Keep them all</button>
-                  <button type="button" className="quiet" disabled={busy} onClick={() => settle(false)}>Remove them</button>
+                  <span className="hint">{suggestions} {tr('suggested point')}{suggestions === 1 ? '' : 's'} {tr('marked ✦')}</span>
+                  <button type="button" className="quiet" disabled={busy} onClick={() => settle(true)}>{tr('Keep them all')}</button>
+                  <button type="button" className="quiet" disabled={busy} onClick={() => settle(false)}>{tr('Remove them')}</button>
                 </div>
               )}
             </section>
 
             <section className="new-sec" aria-labelledby="new-who">
-              <div className="sec-head"><h2 className="sec" id="new-who"><span className="new-n">2</span>Who it is for</h2><p>One audience per video</p></div>
+              <div className="sec-head"><h2 className="sec" id="new-who"><span className="new-n">2</span>{tr('Who it is for')}</h2><p>{tr('One audience per video')}</p></div>
               <div className="new-row new-audience">
-                <select aria-label="Audience profile" value={draft.profile} disabled={busy} onChange={e => pickProfile(e.target.value)}>
-                  <option value="">No profile</option>
+                <select aria-label={tr('Audience profile')} value={draft.profile} disabled={busy} onChange={e => pickProfile(e.target.value)}>
+                  <option value="">{tr('No profile')}</option>
                   {profiles.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
                 </select>
-                <input aria-label="Audience name" value={draft.audience} disabled={busy} onChange={e => set({ audience: e.target.value, profile: '' })} placeholder="e.g. Backend engineers" />
-                <button type="button" className="quiet" onClick={saveProfile} disabled={busy || !draft.audience.trim()}>Save as profile</button>
+                <input aria-label={tr('Audience name')} value={draft.audience} disabled={busy} onChange={e => set({ audience: e.target.value, profile: '' })} placeholder={tr('e.g. Backend engineers')} />
+                <button type="button" className="quiet" onClick={saveProfile} disabled={busy || !draft.audience.trim()}>{tr('Save as profile')}</button>
               </div>
               {said && <p className="hint" role="status">{said}</p>}
               <div className="points-grid three">{WHO.map(section)}</div>
             </section>
 
             <section className="new-sec" aria-labelledby="new-right">
-              <div className="sec-head"><h2 className="sec" id="new-right"><span className="new-n">3</span>What the plan must get right</h2><p>Drag a point between any lists, or move it with ⇄</p></div>
+              <div className="sec-head"><h2 className="sec" id="new-right"><span className="new-n">3</span>{tr('What the plan must get right')}</h2><p>{tr('Drag a point between any lists, or move it with ⇄')}</p></div>
               <div className="points-grid">{RIGHT.map(section)}</div>
             </section>
 
             <section className="new-sec" aria-labelledby="new-looks">
-              <div className="sec-head"><h2 className="sec" id="new-looks"><span className="new-n">4</span>Looks to try</h2><p>Up to {MAX_LOOK_PICKS} · {draft.looks.length} picked · hover to play</p></div>
-              <p className="hint">The plan and its mock stay plain. The looks you pick come first in Look &amp; style, to try in 2D on this video's own scenes.</p>
+              <div className="sec-head"><h2 className="sec" id="new-looks"><span className="new-n">4</span>{tr('Looks to try')}</h2><p>{tr('Up to')} {MAX_LOOK_PICKS} · {draft.looks.length} {tr('picked · hover to play')}</p></div>
+              <p className="hint">{tr('The plan and its mock stay plain. The looks you pick come first in Look & style, to try in 2D on this video\'s own scenes.')}</p>
               <LookPicks picked={draft.looks} disabled={busy} onChange={setLooks} />
               <div className="vfield">
-                <span className="field-label">Produce in<span>Optional · decides what the visual direction can do; the plan is the same either way</span></span>
-                <div className="seg-btns" role="radiogroup" aria-label="Produce in">
+                <span className="field-label">{tr('Produce in')}<span>{tr('Optional · decides what the visual direction can do; the plan is the same either way')}</span></span>
+                <div className="seg-btns" role="radiogroup" aria-label={tr('Produce in')}>
                   {([['', 'Decide later'], ['canvas', 'Canvas 2D'], ['blender', 'Blender 3D']] as const).map(([v, label]) => (
                     <button key={v} type="button" role="radio" aria-checked={draft.target === v} disabled={busy} onClick={() => set({ target: v })}>{label}</button>
                   ))}
@@ -538,50 +540,50 @@ export default function NewStoryboardPage() {
             </section>
 
             <section className="new-sec" aria-labelledby="new-more">
-              <div className="sec-head"><h2 className="sec" id="new-more"><span className="new-n">5</span>The rest</h2><p>Optional</p></div>
+              <div className="sec-head"><h2 className="sec" id="new-more"><span className="new-n">5</span>{tr('The rest')}</h2><p>{tr('Optional')}</p></div>
               <div className="vfield">
-                <span className="field-label">Hook</span>
-                <div className="seg-btns" role="radiogroup" aria-label="Hook">
+                <span className="field-label">{tr('Hook')}</span>
+                <div className="seg-btns" role="radiogroup" aria-label={tr('Hook')}>
                   {HOOKS.map(h => <button key={h.id} type="button" role="radio" aria-checked={draft.hook === h.id} disabled={busy} onClick={() => set({ hook: h.id })}>{h.label}</button>)}
                 </div>
-                {draft.hook === 'supplied' && <textarea rows={2} aria-label="The hook" value={draft.hookText} disabled={busy} onChange={e => set({ hookText: e.target.value })} placeholder="The question or moment to open on" />}
+                {draft.hook === 'supplied' && <textarea rows={2} aria-label={tr('The hook')} value={draft.hookText} disabled={busy} onChange={e => set({ hookText: e.target.value })} placeholder={tr('The question or moment to open on')} />}
               </div>
               {!!boards.length && (
                 <div className="vfield">
-                  <span className="field-label">Builds on<span>Earlier videos whose objectives the viewer already has</span></span>
+                  <span className="field-label">{tr('Builds on')}<span>{tr('Earlier videos whose objectives the viewer already has')}</span></span>
                   <div className="brief-boards">
                     {boards.map(b => <label key={b.name} className="check"><input type="checkbox" disabled={busy} checked={draft.buildsOn.includes(b.name)}
                       onChange={e => set({ buildsOn: e.target.checked ? [...draft.buildsOn, b.name] : draft.buildsOn.filter(x => x !== b.name) })} /> {b.title}</label>)}
                   </div>
                 </div>
               )}
-              <label className="vfield"><span className="field-label">Check question<span>Never shown to the planner; asked of the plan at review</span></span>
-                <textarea rows={2} value={draft.question} disabled={busy} onChange={e => set({ question: e.target.value })} placeholder="A question the viewer should be able to answer afterwards" /></label>
-              {draft.question.trim() && <label className="vfield"><span className="field-label">Its expected reasoning</span>
+              <label className="vfield"><span className="field-label">{tr('Check question')}<span>{tr('Never shown to the planner; asked of the plan at review')}</span></span>
+                <textarea rows={2} value={draft.question} disabled={busy} onChange={e => set({ question: e.target.value })} placeholder={tr('A question the viewer should be able to answer afterwards')} /></label>
+              {draft.question.trim() && <label className="vfield"><span className="field-label">{tr('Its expected reasoning')}</span>
                 <textarea rows={2} value={draft.reasoning} disabled={busy} onChange={e => set({ reasoning: e.target.value })} /></label>}
             </section>
           </div>
 
-          <aside className="new-aside" aria-label="Plan it">
-            <h2 className="sec">Plan it</h2>
+          <aside className="new-aside" aria-label={tr('Plan it')}>
+            <h2 className="sec">{tr('Plan it')}</h2>
             <dl className="new-summary">
-              <div><dt>Video</dt><dd>{topicReady ? `${draft.minutes} min · ${draft.language || 'English'}` : 'Not described yet'}</dd></div>
-              <div><dt>Audience</dt><dd>{draft.audience.trim() || 'Not named yet'}</dd></div>
-              <div><dt>Points</dt><dd>{count}{suggestions ? ` · ${suggestions} suggested` : ''}</dd></div>
-              <div><dt>Looks</dt><dd>{draft.looks.length ? `${draft.looks.length} of ${MAX_LOOK_PICKS}` : 'Choose later'}</dd></div>
+              <div><dt>{tr('Video')}</dt><dd>{topicReady ? `${draft.minutes} min · ${draft.language || 'English'}` : tr('Not described yet')}</dd></div>
+              <div><dt>{tr('Audience')}</dt><dd>{draft.audience.trim() || tr('Not named yet')}</dd></div>
+              <div><dt>{tr('Points')}</dt><dd>{count}{suggestions ? ` · ${suggestions} suggested` : ''}</dd></div>
+              <div><dt>{tr('Looks')}</dt><dd>{draft.looks.length ? `${draft.looks.length} of ${MAX_LOOK_PICKS}` : tr('Choose later')}</dd></div>
             </dl>
             <EngineNote choice={choice} />
             <div className="actions">
               {job
-                ? <button type="button" className="go stop" onClick={state.cancel}>Stop</button>
-                : <button type="button" className="go" disabled={!ready} onClick={write}>Plan the storyboard</button>}
+                ? <button type="button" className="go stop" onClick={state.cancel}>{tr('Stop')}</button>
+                : <button type="button" className="go" disabled={!ready} onClick={write}>{tr('Plan the storyboard')}</button>}
             </div>
             {job && <p className="hint" role="status">{jobLine(job)} · {ENGINE_LABEL[job.engine]} {job.model} · {clock((now - job.started) / 1000)}</p>}
-            {!job && !!missing.length && <p className="hint">To plan it, {missing.join(' and ')}.</p>}
-            {!job && !missing.length && <p className="hint">A few minutes for a long video, then the board opens and its scenes are sketched one by one. It keeps going if you leave this page.</p>}
+            {!job && !!missing.length && <p className="hint">{tr('To plan it,')} {missing.join(' and ')}.</p>}
+            {!job && !missing.length && <p className="hint">{tr('A few minutes for a long video, then the board opens and its scenes are sketched one by one. It keeps going if you leave this page.')}</p>}
             {error && <p className="error" role="alert">{error}</p>}
             {!job && last && !last.ok && <p className="error">{last.error}</p>}
-            <button type="button" className="quiet new-over" disabled={busy} onClick={startOver}>Start over</button>
+            <button type="button" className="quiet new-over" disabled={busy} onClick={startOver}>{tr('Start over')}</button>
           </aside>
         </div>
       </div>

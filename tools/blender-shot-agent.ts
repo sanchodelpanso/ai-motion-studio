@@ -22,7 +22,7 @@ import { seedSource } from './source-templates.ts';
 import { listSkills } from './skills.ts';
 import { imageType } from './mesh-store.ts';
 import { runToolAgent } from './mcp-agent.ts';
-import { ROOT, SCENES_DIR } from './scene-store.ts';
+import { DATA_ROOT, SCENES_DIR } from './scene-store.ts';
 import { EXT, readRef, writeShotReferences, type ShotOptions, type ShotResult } from './shot-agent.ts';
 import { RESTYLE_LAYERS, animaticCaption, blenderSequenceBrief, blenderSequenceSystem, blenderShotBrief, blenderShotSystem, blenderSourceSystem, noteSpan, sequenceCaption, sourceRestyleBrief, sourceSetupBrief, sourceShotBrief, type SourceKind } from '../src/storyboard/prompt.ts';
 import { sourceReference } from '../mcp/blender-guides.ts';
@@ -296,7 +296,7 @@ export async function runSourceSessions(o: SessionOptions, target: SourceTarget,
     return { text: r.text, calls: r.calls, cost: r.cost, usage: r.usage };
   };
 
-  if (run) o.onEvent?.({ type: 'text', text: `Tracing to ${path.relative(ROOT, run)}: npm run profile shows where it went.` });
+  if (run) o.onEvent?.({ type: 'text', text: `Tracing to ${path.relative(DATA_ROOT, run)}: npm run profile shows where it went.` });
   // A setup starts from templates of the layer files it is missing, filled in from the look: it revises them.
   if (plan[0]?.kind === 'setup') {
     const seeded = await seedSource(src, doc, { showcase: !!target.about });

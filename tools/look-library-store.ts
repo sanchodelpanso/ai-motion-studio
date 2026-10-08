@@ -3,10 +3,10 @@
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { LIBRARY_LOOK_ID, LOOK_VERSION_ID, type LibraryLook, type LibraryLookSummary, type LookVersion } from '../src/looks/library.ts';
-import { ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './scene-store.ts';
 
-export const LIBRARY_DIR = path.join(ROOT, 'library', 'looks');
-export const LIBRARY_RENDERS_DIR = path.join(ROOT, 'renders', 'library');
+export const LIBRARY_DIR = path.join(DATA_ROOT, 'library', 'looks');
+export const LIBRARY_RENDERS_DIR = path.join(DATA_ROOT, 'renders', 'library');
 
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 

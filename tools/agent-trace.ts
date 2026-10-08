@@ -4,9 +4,9 @@
 import { createWriteStream, type WriteStream } from 'node:fs';
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './scene-store.ts';
 
-export const TRACE_DIR = path.join(ROOT, 'renders', 'agent-runs');
+export const TRACE_DIR = path.join(DATA_ROOT, 'renders', 'agent-runs');
 /** Runs kept: older ones go when a new one starts. */
 const KEEP = 40;
 

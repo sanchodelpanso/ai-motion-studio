@@ -1,0 +1,274 @@
+// Explanation Motion Studio: the studio as a desktop app. It is a window around the same dev server `npm run dev`
+// starts, so the pages, the scenes API, the API process and its runs, and the agents, Blender and ffmpeg they start all
+// work as they do in a browser.
+//
+// Packaged, the code (and its node_modules) is inside the app, read-only, and runs on Electron's own Node. The work
+// (storyboards, scenes, renders, Blender shots and the look library) is in a data folder of its own, by default
+// Documents/Explanation Motion Studio, which the shipped look library is copied into on first launch. Run from the
+// checkout (npm run app), the checkout is both, as with npm run dev, and a dev server already running for it is used.
+//
+// Built to electron/app/main.cjs (npm run app:main); packaged with electron-builder (npm run dist:mac, dist:win).
+import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
+import { cpSync, createWriteStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import net from 'node:net';
+import path from 'node:path';
+import { app, BrowserWindow, dialog, Menu, shell, type MenuItemConstructorOptions } from 'electron';
+
+/** What the scenes API says it is (tools/vite-scenes.ts). */
+const APP_ID = 'cs-motion-studio';
+/**
+ * The port tools look for a studio on first (5173, npm run dev's); with a data folder of its own the app keeps off
+ * it, and off the checkout's API process. Another is taken when it is busy. CS_MOTION_APP_PORT changes it.
+ */
+const CHECKOUT_PORTS = { studio: 5173 }, DATA_PORTS = { studio: 5273, api: 5289 };
+const FIRST_PAGE = '/storyboard.html';
+const DATA_FOLDER_NAME = 'Explanation Motion Studio';
+const SETTINGS = () => path.join(app.getPath('userData'), 'settings.json');
+
+interface Settings {
+  /** The data folder chosen in the app, when not the default. */
+  data?: string;
+  /** The app version whose look library was last copied into the data folder. */
+  seeded?: string;
+}
+
+/** Where the code runs from, and where the work is kept when that is not the code's own folder. */
+interface Paths { code: string; data?: string }
+
+let server: ChildProcess | undefined;
+let studioUrl: string | undefined;
+let paths: Paths | undefined;
+let quitting = false;
+
+const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+function readSettings(): Settings {
+  try { return JSON.parse(readFileSync(SETTINGS(), 'utf8')) as Settings; } catch { return {}; }
+}
+
+function writeSettings(s: Settings) {
+  mkdirSync(path.dirname(SETTINGS()), { recursive: true });
+  writeFileSync(SETTINGS(), JSON.stringify(s, null, 2));
+}
+
+const defaultDataFolder = () => path.join(app.getPath('documents'), DATA_FOLDER_NAME);
+
+function studioPaths(): Paths {
+  if (app.isPackaged) return { code: path.join(process.resourcesPath, 'studio'), data: readSettings().data || defaultDataFolder() };
+  // CS_MOTION_DATA tries the packaged layout from the checkout.
+  return { code: path.resolve(__dirname, '..', '..'), ...(process.env.CS_MOTION_DATA && { data: path.resolve(process.env.CS_MOTION_DATA) }) };
+}
+
+/**
+ * The shipped look library, copied into the data folder once per app version. Files already there are kept, so
+ * looks changed or made in the app are never overwritten, and a newer app only adds what it brings.
+ */
+function seedData(data: string) {
+  const seed = app.isPackaged ? path.join(process.resourcesPath, 'seed') : process.env.CS_MOTION_SEED;
+  mkdirSync(path.join(data, 'storyboards'), { recursive: true });
+  const settings = readSettings(), stamp = `${app.getVersion()}:${data}`;
+  if (!seed || !existsSync(seed) || settings.seeded === stamp) return;
+  cpSync(seed, data, { recursive: true, force: false, errorOnExist: false });
+  writeSettings({ ...readSettings(), seeded: stamp });
+}
+
+/**
+ * An app opened from the Finder gets launchd's PATH (/usr/bin:/bin:…), without Homebrew, nvm or ~/.local/bin: node,
+ * claude, codex, ffmpeg and blender would all be missing. The login shell's PATH is the one the terminal has.
+ */
+function takeShellPath() {
+  if (process.platform === 'win32') return;
+  const shellBin = process.env.SHELL || (process.platform === 'darwin' ? '/bin/zsh' : '/bin/sh');
+  const out = spawnSync(shellBin, ['-ilc', 'printf "__PATH__%s__PATH__" "$PATH"'], { encoding: 'utf8', timeout: 8000 });
+  const found = /__PATH__(.*)__PATH__/.exec(out.stdout ?? '')?.[1];
+  if (found) process.env.PATH = found;
+}
+
+/**
+ * The Node to run the dev server with. Packaged, Electron's own, so nothing needs installing; from the checkout, the
+ * one on PATH (what npm run dev uses), else Electron's. Everything the dev server starts with process.execPath (the
+ * API process, the MCP servers) inherits ELECTRON_RUN_AS_NODE and so runs as Node too.
+ */
+function nodeRuntime(): { bin: string; env: NodeJS.ProcessEnv } {
+  const electron = { bin: process.execPath, env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' } };
+  if (app.isPackaged) return electron;
+  const probe = spawnSync('node', ['--version'], { encoding: 'utf8', timeout: 5000, windowsHide: true });
+  return probe.status === 0 ? { bin: 'node', env: process.env } : electron;
+}
+
+interface Health { app?: string; root?: string; data?: string }
+
+async function health(url: string): Promise<Health | null> {
+  try {
+    const res = await fetch(`${url}/api/health`, { signal: AbortSignal.timeout(800) });
+    return res.ok ? await res.json() as Health : null;
+  } catch { return null; }
+}
+
+const sameDir = (a: string, b: string) => {
+  const norm = (p: string) => path.resolve(p).replace(/[\\/]+$/, '');
+  return process.platform === 'linux' ? norm(a) === norm(b) : norm(a).toLowerCase() === norm(b).toLowerCase();
+};
+
+function portFree(port: number): Promise<boolean> {
+  return new Promise(resolve => {
+    const probe = net.createServer().once('error', () => resolve(false)).once('listening', () => probe.close(() => resolve(true)));
+    probe.listen(port, '127.0.0.1');
+  });
+}
+
+function anyPort(): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const probe = net.createServer().once('error', reject).listen(0, '127.0.0.1', () => {
+      const { port } = probe.address() as net.AddressInfo;
+      probe.close(() => resolve(port));
+    });
+  });
+}
+
+/** A studio for these folders: a dev server already running for them, or one started here. */
+async function startStudio(p: Paths): Promise<string> {
+  const work = p.data ?? p.code;
+  const preferred = Number(process.env.CS_MOTION_APP_PORT) || (p.data ? DATA_PORTS : CHECKOUT_PORTS).studio;
+  const running = `http://127.0.0.1:${preferred}`, info = await health(running);
+  if (info?.app === APP_ID && info.root && sameDir(info.root, p.code) && sameDir(info.data ?? info.root, work)) return running;
+
+  const port = await portFree(preferred) ? preferred : await anyPort();
+  const url = `http://127.0.0.1:${port}`;
+  const { bin, env } = nodeRuntime();
+  const logFile = path.join(work, 'renders', 'electron-dev-server.log');
+  mkdirSync(path.dirname(logFile), { recursive: true });
+  const log = createWriteStream(logFile, { flags: 'w' });
+  const args = [path.join(p.code, 'node_modules', 'vite', 'bin', 'vite.js'), '--host', '127.0.0.1', '--port', String(port), '--strictPort',
+    // The bundled config is written beside vite.config.ts by default: the packaged code is read-only.
+    ...(app.isPackaged ? ['--configLoader', 'runner'] : [])];
+  const child = spawn(bin, args, {
+    cwd: p.code, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true,
+    env: {
+      ...env, FORCE_COLOR: '0',
+      // Where the MCP renderer finds this studio.
+      CS_MOTION_URL: url,
+      ...(p.data && { CS_MOTION_DATA: p.data, CS_MOTION_CACHE_DIR: path.join(app.getPath('userData'), 'cache'), CS_MOTION_API_PORT: String(DATA_PORTS.api) }),
+    },
+  });
+  server = child;
+  let tail = '';
+  const keep = (chunk: Buffer) => { log.write(chunk); tail = (tail + chunk.toString()).slice(-4000); if (!app.isPackaged) process.stdout.write(chunk); };
+  child.stdout?.on('data', keep);
+  child.stderr?.on('data', keep);
+  child.on('exit', code => {
+    log.end();
+    if (server === child) server = undefined;
+    if (!quitting && studioUrl) dialog.showErrorBox('The studio stopped', `The dev server exited (code ${code}). See ${logFile}.\n\n${tail.slice(-1500)}`);
+  });
+
+  for (const until = Date.now() + 120_000; Date.now() < until;) {
+    if (child.exitCode !== null || child.signalCode) throw new Error(`The dev server did not start (exit ${child.exitCode ?? child.signalCode}).\n\n${tail.slice(-1500)}`);
+    const up = await health(url);
+    if (up?.app === APP_ID) return url;
+    await sleep(250);
+  }
+  throw new Error(`The dev server did not answer within two minutes. See ${logFile}.`);
+}
+
+function stopStudio() {
+  const child = server;
+  server = undefined;
+  if (!child || child.exitCode !== null) return;
+  if (process.platform === 'win32' && child.pid) spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true });
+  else child.kill('SIGTERM');
+}
+
+const LOADING = `data:text/html;charset=utf-8,${encodeURIComponent(`<!doctype html><html><head><meta charset="utf-8"><title>Explanation Motion Studio</title>
+<style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#252b29;color:#f3a86f;font:15px system-ui,sans-serif}
+@media (prefers-color-scheme: light){body{background:#f6f3ee;color:#4d3a2a}}</style></head><body>Starting the studio…</body></html>`)}`;
+
+function openWindow() {
+  const win = new BrowserWindow({
+    width: 1600, height: 1000, minWidth: 900, minHeight: 600, title: 'Explanation Motion Studio', backgroundColor: '#252b29', show: false,
+    webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false },
+  });
+  win.once('ready-to-show', () => win.show());
+  // Pages of the studio open in windows of their own; anything else goes to the browser.
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (studioUrl && url.startsWith(studioUrl)) return { action: 'allow' };
+    if (/^https?:|^mailto:/.test(url)) void shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  win.webContents.on('will-navigate', (event, url) => {
+    if (studioUrl && !url.startsWith(studioUrl) && /^https?:/.test(url)) { event.preventDefault(); void shell.openExternal(url); }
+  });
+  void win.loadURL(studioUrl ? `${studioUrl}${FIRST_PAGE}` : LOADING);
+  return win;
+}
+
+/** Packaged: move to another data folder (an existing one, or an empty one the look library is copied into). */
+async function chooseDataFolder() {
+  const picked = await dialog.showOpenDialog({
+    title: 'Choose the data folder',
+    message: 'Storyboards, renders, Blender shots and the look library are kept in this folder.',
+    properties: ['openDirectory', 'createDirectory'],
+    defaultPath: paths?.data ?? defaultDataFolder(),
+  });
+  if (picked.canceled || !picked.filePaths[0]) return;
+  writeSettings({ ...readSettings(), data: picked.filePaths[0] });
+  quitting = true;
+  stopStudio();
+  app.relaunch();
+  app.exit(0);
+}
+
+function buildMenu() {
+  const mac = process.platform === 'darwin';
+  const template: MenuItemConstructorOptions[] = [
+    ...(mac ? [{ role: 'appMenu' as const }] : []),
+    {
+      label: 'File',
+      submenu: [
+        { label: 'New Window', accelerator: 'CmdOrCtrl+N', click: () => openWindow() },
+        { label: 'Open in Browser', click: () => { if (studioUrl) void shell.openExternal(`${studioUrl}${FIRST_PAGE}`); } },
+        { type: 'separator' },
+        { label: 'Show Data Folder', click: () => { if (paths) void shell.openPath(paths.data ?? paths.code); } },
+        ...(app.isPackaged ? [{ label: 'Choose Data Folder…', click: () => void chooseDataFolder() }] : []),
+        { type: 'separator' },
+        mac ? { role: 'close' } : { role: 'quit' },
+      ],
+    },
+    { role: 'editMenu' },
+    { role: 'viewMenu' },
+    { role: 'windowMenu' },
+  ];
+  Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+}
+
+async function start() {
+  takeShellPath();
+  buildMenu();
+  // Packaged, the icon is the bundle's; run from the checkout, Electron's own would show.
+  if (!app.isPackaged) app.dock?.setIcon(path.resolve(__dirname, '..', 'build', 'icon.png'));
+  paths = studioPaths();
+  const win = openWindow();
+  try {
+    if (paths.data) seedData(paths.data);
+    studioUrl = await startStudio(paths);
+    await win.loadURL(`${studioUrl}${FIRST_PAGE}`);
+  } catch (e) {
+    dialog.showErrorBox('The studio did not start', (e as Error).message);
+    quitting = true;
+    stopStudio();
+    app.quit();
+  }
+}
+
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', () => {
+    const win = BrowserWindow.getAllWindows()[0];
+    if (win) { if (win.isMinimized()) win.restore(); win.focus(); } else openWindow();
+  });
+  app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
+  app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) openWindow(); });
+  app.on('before-quit', () => { quitting = true; stopStudio(); });
+  void app.whenReady().then(start);
+}

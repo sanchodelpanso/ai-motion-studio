@@ -100,7 +100,8 @@ export function connectSceneTools(env: Record<string, string> = {}) {
   const client = new Client({ name: 'cs-motion-agent', version: '0.1.0' });
   const transport = new StdioClientTransport({
     command: process.execPath, args: ['--import', 'tsx', 'mcp/server.ts'], cwd: ROOT, stderr: 'ignore',
-    ...(Object.keys(env).length && { env: { ...process.env, ...env } as Record<string, string> }),
+    // The whole environment: the SDK's default passes on only a few variables, and so would lose the data folder.
+    env: { ...process.env, ...env } as Record<string, string>,
   });
   return { client, connected: client.connect(transport) };
 }

@@ -1,6 +1,7 @@
 // Following an agent run in the API process: one run at a time, on a shot or on the whole video, which keeps
 // going when the page closes or the dev server restarts. The page polls for its new events, folds them into a
 // log of tool calls, and picks a run back up after a reload.
+import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { scriptHeadline, viewedAt, type AgentEvent } from '../agents/agent-events.ts';
 import { shotApi, type ShotDone, type ShotJob } from './api.ts';
@@ -141,10 +142,10 @@ export function RunLog({ run }: { run: ShotRunState }) {
   const { job, lines, activity, elapsed, quietSince, said } = run;
   if (!job) return null;
   return <>
-    {!!lines.length && <ol className="log" aria-label="What the agent is doing">{lines.map(l => <li key={l.id} className={l.state}><span className="mono">{l.name}</span>{l.detail && <span className="detail">{l.detail}</span>}</li>)}</ol>}
+    {!!lines.length && <ol className="log" aria-label={tr('What the agent is doing')}>{lines.map(l => <li key={l.id} className={l.state}><span className="mono">{l.name}</span>{l.detail && <span className="detail">{l.detail}</span>}</li>)}</ol>}
     <p className="hint" role="status">{activity
-      ? <>{activity.phase === 'thinking' ? 'Thinking' : activity.phase === 'writing' ? `Writing ${activity.tool ?? 'a tool call'}` : 'Writing its answer'}{activity.chars ? ` · ${kilo(activity.chars)} chars` : ''} ·{took(Math.max(0, elapsed - (activity.since - job.started) / 1000))}</>
-      : <>{lines.at(-1)?.state === 'running' ? `Waiting on ${lines.at(-1)!.name}` : lines.length ? 'Working on its next step' : 'Reading the brief'} · {took(Math.max(0, elapsed - (quietSince - job.started) / 1000))}</>}</p>
+      ? <>{activity.phase === 'thinking' ? tr('Thinking') : activity.phase === 'writing' ? `Writing ${activity.tool ?? 'a tool call'}` : tr('Writing its answer')}{activity.chars ? ` · ${kilo(activity.chars)} chars` : ''} ·{took(Math.max(0, elapsed - (activity.since - job.started) / 1000))}</>
+      : <>{lines.at(-1)?.state === 'running' ? `Waiting on ${lines.at(-1)!.name}` : lines.length ? tr('Working on its next step') : tr('Reading the brief')} · {took(Math.max(0, elapsed - (quietSince - job.started) / 1000))}</>}</p>
     {said && <p className="said">{said.length > 400 ? `${said.slice(0, 400)}…` : said}</p>}
   </>;
 }

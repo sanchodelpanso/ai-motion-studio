@@ -1,5 +1,6 @@
 // Thumbnails: describe the picture, pick one of the video's 2D looks, and a model draws it as a still frame in that
 // look. Every run adds versions beside the old ones; each can be downloaded as a PNG or deleted.
+import { tr } from '../i18n/index.ts';
 import { useEffect, useRef, useState } from 'react';
 import { thumbnailApi } from './api.ts';
 import { EngineNote, store, useEngine } from './engine.tsx';
@@ -31,14 +32,14 @@ function ThumbnailCard({ doc, thumb, onPrompt, onDeleted }: { doc: StoryboardDoc
   };
   return <figure className="thumbnail-card">
     <canvas ref={canvas} width={1600} height={900} aria-label={`Thumbnail: ${thumb.prompt}`} />
-    {broken && <p className="error">This thumbnail does not draw.</p>}
+    {broken && <p className="error">{tr('This thumbnail does not draw.')}</p>}
     <figcaption>
       <p className="thumbnail-prompt">{thumb.prompt}</p>
       <p className="hint">{thumb.lookName} · {thumb.engine} {thumb.model} · {when(thumb.at)}{thumb.cost ? ` · ≈ $${thumb.cost.toFixed(2)} at API prices` : ''}</p>
       <div className="thumbnail-actions">
-        <button disabled={broken} onClick={download}>Download PNG</button>
-        <button className="quiet" onClick={() => onPrompt(thumb.prompt)}>Reuse prompt</button>
-        <button className="quiet" onClick={remove}>Delete</button>
+        <button disabled={broken} onClick={download}>{tr('Download PNG')}</button>
+        <button className="quiet" onClick={() => onPrompt(thumb.prompt)}>{tr('Reuse prompt')}</button>
+        <button className="quiet" onClick={remove}>{tr('Delete')}</button>
       </div>
     </figcaption>
   </figure>;
@@ -86,18 +87,18 @@ export default function ThumbnailPanel({ doc, onRefresh }: { doc: StoryboardDoc;
   const thumbs = doc.thumbnails ?? [];
 
   return <section aria-labelledby="thumbnails-h">
-    <div className="sec-head"><h2 className="sec" id="thumbnails-h">Thumbnails</h2><p>Describe the thumbnail and pick an art direction: a model draws it as a still 1600 × 900 frame in that look's style. Each run adds versions; nothing is replaced.</p></div>
-    {!looks.length ? <p className="hint">No 2D look has a style yet. Try a look in <strong>Look &amp; style</strong> first, then draw thumbnails in it.</p> : <div className="thumbnail-form">
-      <label className="field"><span className="field-label">Art direction</span>
+    <div className="sec-head"><h2 className="sec" id="thumbnails-h">{tr('Thumbnails')}</h2><p>{tr('Describe the thumbnail and pick an art direction: a model draws it as a still 1600 × 900 frame in that look\'s style. Each run adds versions; nothing is replaced.')}</p></div>
+    {!looks.length ? <p className="hint">{tr('No 2D look has a style yet. Try a look in')} <strong>{tr('Look & style')}</strong> {tr('first, then draw thumbnails in it.')}</p> : <div className="thumbnail-form">
+      <label className="field"><span className="field-label">{tr('Art direction')}</span>
         <select value={chosen?.id ?? ''} onChange={e => setLook(e.target.value)} disabled={!!job}>
-          {looks.map(l => <option key={l.id} value={l.id}>{l.name}{l.id === doc.look2d ? ' (produced in)' : ''}</option>)}
+          {looks.map(l => <option key={l.id} value={l.id}>{l.name}{l.id === doc.look2d ? tr(' (produced in)') : ''}</option>)}
         </select>
       </label>
-      <label className="field"><span className="field-label">Prompt<span>{prompt.length}/{MAX_THUMBNAIL_PROMPT}</span></span>
+      <label className="field"><span className="field-label">{tr('Prompt')}<span>{prompt.length}/{MAX_THUMBNAIL_PROMPT}</span></span>
         <textarea rows={4} maxLength={MAX_THUMBNAIL_PROMPT} value={prompt} disabled={!!job} onChange={e => setPrompt(e.target.value)}
           placeholder={`e.g. A giant magnifying glass over a row of array boxes, one glowing; big words "O(1) vs O(n)"`} />
       </label>
-      <label className="field"><span className="field-label">Versions<span>each costs a model call</span></span>
+      <label className="field"><span className="field-label">{tr('Versions')}<span>{tr('each costs a model call')}</span></span>
         <select value={count} disabled={!!job} onChange={e => setCount(Number(e.target.value))}>
           {Array.from({ length: MAX_THUMBNAIL_COUNT }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
         </select>
@@ -105,12 +106,12 @@ export default function ThumbnailPanel({ doc, onRefresh }: { doc: StoryboardDoc;
       <EngineNote choice={choice} />
       <div className="thumbnail-actions">
         {job ? <>
-          <span role="status">Drawing {job.done}/{job.count}…</span>
-          <button className="quiet" onClick={() => thumbnailApi.cancel(doc.id)}>Stop</button>
-        </> : <button className="go" disabled={!prompt.trim() || !choice.ready} onClick={generate}>Generate thumbnail{count > 1 ? 's' : ''}</button>}
+          <span role="status">{tr('Drawing')} {job.done}/{job.count}…</span>
+          <button className="quiet" onClick={() => thumbnailApi.cancel(doc.id)}>{tr('Stop')}</button>
+        </> : <button className="go" disabled={!prompt.trim() || !choice.ready} onClick={generate}>{tr('Generate thumbnail')}{count > 1 ? 's' : ''}</button>}
       </div>
       {error && <p className="error" role="alert">{error}</p>}
-      {!job && last && !last.ok && <p className="error">The last run failed: {last.error}</p>}
+      {!job && last && !last.ok && <p className="error">{tr('The last run failed:')} {last.error}</p>}
     </div>}
     {!!thumbs.length && <div className="thumbnail-grid">
       {thumbs.map(t => <ThumbnailCard key={t.id} doc={doc} thumb={t} onPrompt={setPrompt} onDeleted={onRefresh} />)}

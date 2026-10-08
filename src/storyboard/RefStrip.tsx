@@ -1,3 +1,4 @@
+import { tr } from '../i18n/index.ts';
 import { useRef, useState, type ClipboardEvent, type DragEvent } from 'react';
 import { api } from './scenes-api.ts';
 
@@ -38,7 +39,7 @@ export default function RefStrip({ refs, onChange, label, max = 6 }: { refs: str
           </figure>
         ))}
         {refs.length < max && (
-          <button type="button" className="ref-add" disabled={busy} onClick={() => input.current?.click()}>{busy ? 'Adding…' : '+ Add pictures'}</button>
+          <button type="button" className="ref-add" disabled={busy} onClick={() => input.current?.click()}>{busy ? tr('Adding…') : tr('+ Add pictures')}</button>
         )}
         <input ref={input} type="file" accept="image/png,image/jpeg,image/webp" multiple hidden onChange={e => { add([...e.target.files ?? []]); e.target.value = ''; }} />
       </div>

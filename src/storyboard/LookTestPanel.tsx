@@ -6,6 +6,7 @@
 // A model can also write other art directions to try, from words and pictures the director gives: each is tested
 // the same way (several on one set of stills, built once), and the one the director likes is applied to the Art
 // direction field.
+import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from './scenes-api.ts';
 import { LOOK_PRESETS, lookApi, lookBudget, shotApi, variantsApi, type ShotEngine, type VariantsDone, type VariantsJob } from './api.ts';
@@ -51,10 +52,10 @@ export function Palette({ spec }: { spec: LookSpec }) {
   const p = spec.palette;
   if (!p) return null;
   return (
-    <span className="swatches" aria-label="Palette">
+    <span className="swatches" aria-label={tr('Palette')}>
       <span className="swatch paper" style={{ background: p.paper }} title={`${p.paper} background`} />
       {p.inks.map(i => <span key={i.color + i.role} className="swatch" style={{ background: i.color }} title={`${i.color}${i.role ? ` ${i.role}` : ''}`} />)}
-      {p.limit ? <span className="hint">at most {p.limit}</span> : null}
+      {p.limit ? <span className="hint">{tr('at most')} {p.limit}</span> : null}
     </span>
   );
 }
@@ -64,10 +65,10 @@ function SpecView({ spec, open = false }: { spec: LookSpec; open?: boolean }) {
   return (
     <details className="look-spec-parts" open={open}>
       <summary><span className="badge">{FAMILY_LABEL[spec.family]}</span> <Palette spec={spec} /> {spec.medium && <span className="hint">{spec.medium}</span>}</summary>
-      {!!spec.signatures.length && <><div className="field-label">What makes it this look<span>Each test is reviewed for these</span></div><ul>{spec.signatures.map(x => <li key={x}>{x}</li>)}</ul></>}
-      {!!spec.avoid.length && <p className="hint">Avoid: {spec.avoid.join(' · ')}</p>}
-      {!!spec.meanings?.length && <><div className="field-label">The colour language in this look</div><ul>{spec.meanings.map(m => <li key={m.label}><b>{m.label}</b>: {m.treatment}</li>)}</ul></>}
-      {spec.camera && <p className="hint">Camera: {spec.camera.projection}{spec.camera.lens ? `, ${spec.camera.lens} mm` : ''}{spec.camera.note ? `, ${spec.camera.note}` : ''}</p>}
+      {!!spec.signatures.length && <><div className="field-label">{tr('What makes it this look')}<span>{tr('Each test is reviewed for these')}</span></div><ul>{spec.signatures.map(x => <li key={x}>{x}</li>)}</ul></>}
+      {!!spec.avoid.length && <p className="hint">{tr('Avoid:')} {spec.avoid.join(' · ')}</p>}
+      {!!spec.meanings?.length && <><div className="field-label">{tr('The colour language in this look')}</div><ul>{spec.meanings.map(m => <li key={m.label}><b>{m.label}</b>: {m.treatment}</li>)}</ul></>}
+      {spec.camera && <p className="hint">{tr('Camera:')} {spec.camera.projection}{spec.camera.lens ? `, ${spec.camera.lens} mm` : ''}{spec.camera.note ? `, ${spec.camera.note}` : ''}</p>}
     </details>
   );
 }
@@ -78,19 +79,19 @@ function ReviewView({ review: r }: { review: LookReview }) {
   return (
     <div className={`look-review ${r.verdict}`}>
       <div className="version-head">
-        <b>Review {r.score}/10</b>
-        <span className={`badge${r.verdict === 'match' ? ' solid' : ''}`}>{r.verdict === 'match' ? 'Matches the references' : r.verdict === 'close' ? 'Close' : 'Another look'}</span>
-        {r.passes > 0 && <span className="hint">after {r.passes} fix pass{r.passes === 1 ? '' : 'es'}{r.first !== undefined ? `, from ${r.first}/10` : ''}</span>}
+        <b>{tr('Review')} {r.score}/10</b>
+        <span className={`badge${r.verdict === 'match' ? ' solid' : ''}`}>{r.verdict === 'match' ? tr('Matches the references') : r.verdict === 'close' ? tr('Close') : tr('Another look')}</span>
+        {r.passes > 0 && <span className="hint">{tr('after')} {r.passes} {tr('fix pass')}{r.passes === 1 ? '' : tr('es')}{r.first !== undefined ? `, from ${r.first}/10` : ''}</span>}
       </div>
-      {!!r.traits.length && <ul className="traits">{r.traits.map(t => <li key={t.trait} className={t.pass ? 'pass' : 'fail'}><span aria-label={t.pass ? 'has it' : 'missing'}>{t.pass ? '✓' : '✗'}</span> {t.trait}{t.seen && <span className="hint"> — {t.seen}</span>}</li>)}</ul>}
+      {!!r.traits.length && <ul className="traits">{r.traits.map(t => <li key={t.trait} className={t.pass ? 'pass' : 'fail'}><span aria-label={t.pass ? tr('has it') : tr('missing')}>{t.pass ? '✓' : '✗'}</span> {t.trait}{t.seen && <span className="hint"> — {t.seen}</span>}</li>)}</ul>}
       {m && (
         <p className="hint metrics">
-          Background <span className="swatch" style={{ background: m.paper.still }} title={m.paper.still} /> against <span className="swatch" style={{ background: m.paper.ref }} title={m.paper.ref} /> ΔE {m.paper.delta}
-          {' · '}texture {m.grain.still} against {m.grain.ref}
-          {!!m.foreign.length && <> · not in the references {m.foreign.map(c => <span key={c} className="swatch" style={{ background: c }} title={c} />)}</>}
+          {tr('Background')} <span className="swatch" style={{ background: m.paper.still }} title={m.paper.still} /> {tr('against')} <span className="swatch" style={{ background: m.paper.ref }} title={m.paper.ref} /> ΔE {m.paper.delta}
+          {' · '}{tr('texture')} {m.grain.still} {tr('against')} {m.grain.ref}
+          {!!m.foreign.length && <> {tr('· not in the references')} {m.foreign.map(c => <span key={c} className="swatch" style={{ background: c }} title={c} />)}</>}
         </p>
       )}
-      {!!r.fixes.length && <details><summary>{r.verdict === 'match' ? 'Notes' : 'What it would still change'}</summary><ul>{r.fixes.map(f => <li key={f}>{f}</li>)}</ul></details>}
+      {!!r.fixes.length && <details><summary>{r.verdict === 'match' ? tr('Notes') : tr('What it would still change')}</summary><ul>{r.fixes.map(f => <li key={f}>{f}</li>)}</ul></details>}
     </div>
   );
 }
@@ -242,72 +243,72 @@ export default function LookTestPanel({ doc, artDirection, playhead, onPatch, on
         {spec && (spec.signatures.length || spec.palette) ? <SpecView spec={spec} /> : null}
         <div className="actions">
           {writing?.read
-            ? <button type="button" className="go stop" onClick={() => variantsApi.cancel().catch(e => setError((e as Error).message))}>Stop reading</button>
-            : <button type="button" className="quiet" onClick={() => writeVariants(true)} disabled={!ready || !!writing || !lookRefCount} title={lookRefCount ? 'One art direction that reproduces the look references, with its parts' : 'Add a look reference first'}>Read the look from the references</button>}
-          <span className="hint">{writing?.read ? `Reading ${lookRefCount} picture${lookRefCount === 1 ? '' : 's'} · ${ENGINE_LABEL[writing.engine]} ${writing.model}` : 'One call with the model below: an art direction written from the pictures, with its family, palette and the traits each test is checked for. Apply it from the list below.'}</span>
+            ? <button type="button" className="go stop" onClick={() => variantsApi.cancel().catch(e => setError((e as Error).message))}>{tr('Stop reading')}</button>
+            : <button type="button" className="quiet" onClick={() => writeVariants(true)} disabled={!ready || !!writing || !lookRefCount} title={lookRefCount ? tr('One art direction that reproduces the look references, with its parts') : tr('Add a look reference first')}>{tr('Read the look from the references')}</button>}
+          <span className="hint">{writing?.read ? `Reading ${lookRefCount} picture${lookRefCount === 1 ? '' : 's'} · ${ENGINE_LABEL[writing.engine]} ${writing.model}` : tr('One call with the model below: an art direction written from the pictures, with its family, palette and the traits each test is checked for. Apply it from the list below.')}</span>
         </div>
-        {kit && <p className="hint">Every shot and the whole video are built with the kit of the test from {when(kit.at)}: its world, materials, node groups and render settings, loaded into each file.</p>}
+        {kit && <p className="hint">{tr('Every shot and the whole video are built with the kit of the test from')} {when(kit.at)}{tr(': its world, materials, node groups and render settings, loaded into each file.')}</p>}
       </div>
 
-      <div className="field-label">Test the look<span>A few moments as still frames in Blender, in the look above. Nothing is animated, so a test costs a fraction of a shot.</span></div>
+      <div className="field-label">{tr('Test the look')}<span>{tr('A few moments as still frames in Blender, in the look above. Nothing is animated, so a test costs a fraction of a shot.')}</span></div>
 
-      <div className="look-moments" aria-label="Frames to test">
+      <div className="look-moments" aria-label={tr('Frames to test')}>
         {moments.map((m, k) => {
           const i = sceneOf(m);
           return (
             <div className="look-moment" key={`${m.scene}:${m.t}`}>
-              <button type="button" className="thumb" onClick={() => onSeekTime(at(m))} title="Show this moment in the player"><Sketch doc={doc} moment={m} /></button>
+              <button type="button" className="thumb" onClick={() => onSeekTime(at(m))} title={tr('Show this moment in the player')}><Sketch doc={doc} moment={m} /></button>
               <span className="mono">{pad2(i + 1)} {doc.scenes[i].short} · {m.t.toFixed(1)} s</span>
               <button type="button" className="remove" aria-label={`Remove frame ${k + 1}`} onClick={() => setMoments(moments.filter((_, j) => j !== k))} disabled={busy}>×</button>
             </div>
           );
         })}
-        {moments.length < MAX_LOOK_MOMENTS && <button type="button" className="ref-add" onClick={addPlayhead} disabled={busy}>+ The frame at the playhead</button>}
+        {moments.length < MAX_LOOK_MOMENTS && <button type="button" className="ref-add" onClick={addPlayhead} disabled={busy}>{tr('+ The frame at the playhead')}</button>}
       </div>
       <div className="actions">
-        <button type="button" className="quiet" onClick={() => setMoments(defaultMoments(doc))} disabled={busy}>Suggest frames</button>
-        <span className="hint">The hero shots and scenes spread across the video, each at the moment its card shows. Move the playhead to add any other.</span>
+        <button type="button" className="quiet" onClick={() => setMoments(defaultMoments(doc))} disabled={busy}>{tr('Suggest frames')}</button>
+        <span className="hint">{tr('The hero shots and scenes spread across the video, each at the moment its card shows. Move the playhead to add any other.')}</span>
       </div>
 
       <div className="engine">
-        <span className="field-label" style={{ margin: 0 }}>Render stills with</span>
-        <div className="seg-btns" role="radiogroup" aria-label="Render stills with">
+        <span className="field-label" style={{ margin: 0 }}>{tr('Render stills with')}</span>
+        <div className="seg-btns" role="radiogroup" aria-label={tr('Render stills with')}>
           {(Object.keys(LOOK_PRESETS) as LookRender[]).map(r => <button key={r} role="radio" aria-checked={render === r} onClick={() => setRender(r)} title={LOOK_PRESETS[r].note}>{LOOK_PRESETS[r].label}</button>)}
         </div>
-        <span className="hint">{LOOK_PRESETS[render].note}. Rendering costs no tokens.</span>
+        <span className="hint">{LOOK_PRESETS[render].note}{tr('. Rendering costs no tokens.')}</span>
       </div>
       <EngineNote choice={choice} />
       {base && !busy && (
-        <label className="check"><input type="checkbox" checked={restyle} onChange={e => setRestyle(e.target.checked)} disabled={!!job} /> Restyle the stills of the test from {when(base.at)} instead of building them again (cheaper; the same frames)</label>
+        <label className="check"><input type="checkbox" checked={restyle} onChange={e => setRestyle(e.target.checked)} disabled={!!job} /> {tr('Restyle the stills of the test from')} {when(base.at)} {tr('instead of building them again (cheaper; the same frames)')}</label>
       )}
-      <label className="check"><input type="checkbox" checked={review} onChange={e => setReview(e.target.checked)} disabled={!!job} /> Review the stills against the look references, and fix them once when they miss the look (one more run, only when needed)</label>
+      <label className="check"><input type="checkbox" checked={review} onChange={e => setReview(e.target.checked)} disabled={!!job} /> {tr('Review the stills against the look references, and fix them once when they miss the look (one more run, only when needed)')}</label>
 
       <div className="actions">
         {busy
-          ? <button className="go stop" onClick={stop}>Stop</button>
-          : <button className="go" onClick={() => test()} disabled={!!job || !ready || !moments.length}>Test the art direction above · {moments.length} still{moments.length === 1 ? '' : 's'}</button>}
+          ? <button className="go stop" onClick={stop}>{tr('Stop')}</button>
+          : <button className="go" onClick={() => test()} disabled={!!job || !ready || !moments.length}>{tr('Test the art direction above ·')} {moments.length} {tr('still')}{moments.length === 1 ? '' : 's'}</button>}
         {busy && <span className="hint">{testing ? `“${testing.name}”${job.batch ? ` (${job.batch.index} of ${job.batch.of})` : ''} · ` : ''}{ENGINE_LABEL[job.engine]} {job.model} · {took(elapsed)}</span>}
-        {!job && engine === 'claude' && <span className="hint">Claude stops at {usd(lookBudget(moments.length))} at most.</span>}
-        {job && !busy && <span className="hint">A shot or the whole video is being built: a test starts when it is done.</span>}
+        {!job && engine === 'claude' && <span className="hint">{tr('Claude stops at')} {usd(lookBudget(moments.length))} {tr('at most.')}</span>}
+        {job && !busy && <span className="hint">{tr('A shot or the whole video is being built: a test starts when it is done.')}</span>}
       </div>
       {error && <p className="error">{error}</p>}
       {busy && <RunLog run={run} />}
       {!busy && lastHere && !lastHere.ok && <p className="error">{lastHere.error}</p>}
 
       <div className="variants">
-        <div className="field-label">Other art directions to try<span>Written for this video from its storyboard, colour language and look references, and any pictures you add here; test them as stills, apply the one you like</span></div>
+        <div className="field-label">{tr('Other art directions to try')}<span>{tr('Written for this video from its storyboard, colour language and look references, and any pictures you add here; test them as stills, apply the one you like')}</span></div>
         <div className="variant-ask">
-          <input type="text" value={ask} onChange={e => setAsk(e.target.value)} maxLength={1000} disabled={!!writing} aria-label="What the art directions should explore"
-            placeholder="Optional: what to explore, e.g. warmer and more tactile; one editorial print look; brighter for a young audience" />
-          <select value={count} onChange={e => setCount(Number(e.target.value))} disabled={!!writing} aria-label="How many">
-            {VARIANT_COUNTS.map(n => <option key={n} value={n}>{n} looks</option>)}
+          <input type="text" value={ask} onChange={e => setAsk(e.target.value)} maxLength={1000} disabled={!!writing} aria-label={tr('What the art directions should explore')}
+            placeholder={tr('Optional: what to explore, e.g. warmer and more tactile; one editorial print look; brighter for a young audience')} />
+          <select value={count} onChange={e => setCount(Number(e.target.value))} disabled={!!writing} aria-label={tr('How many')}>
+            {VARIANT_COUNTS.map(n => <option key={n} value={n}>{n} {tr('looks')}</option>)}
           </select>
           {writing && !writing.read
-            ? <button type="button" className="go stop" onClick={() => variantsApi.cancel().catch(e => setError((e as Error).message))}>Stop</button>
-            : <button type="button" className="quiet" onClick={() => writeVariants()} disabled={!ready || !!writing}>Write {count} art directions</button>}
+            ? <button type="button" className="go stop" onClick={() => variantsApi.cancel().catch(e => setError((e as Error).message))}>{tr('Stop')}</button>
+            : <button type="button" className="quiet" onClick={() => writeVariants()} disabled={!ready || !!writing}>{tr('Write')} {count} {tr('art directions')}</button>}
         </div>
         <div className="variant-pics">
-          <RefStrip label="Pictures to write them from" refs={pics} onChange={async refs => setPics(refs)} max={MAX_VARIANT_REFS} />
+          <RefStrip label={tr('Pictures to write them from')} refs={pics} onChange={async refs => setPics(refs)} max={MAX_VARIANT_REFS} />
         </div>
         <p className="hint" role="status">{writing && !writing.read
           ? `${writing.phase === 'writing' ? `Writing · ${writing.chars} chars` : 'Thinking'}${pics.length ? ` · from ${pics.length} picture${pics.length === 1 ? '' : 's'}` : ''} · ${ENGINE_LABEL[writing.engine]} ${writing.model}`
@@ -321,16 +322,16 @@ export default function LookTestPanel({ doc, artDirection, playhead, onPatch, on
                 <li key={v.id} className={applied ? 'on' : undefined}>
                   <div className="version-head">
                     <b>{v.name}</b>
-                    {v.read && <span className="badge">From the references</span>}
+                    {v.read && <span className="badge">{tr('From the references')}</span>}
                     {v.spec && !v.spec.signatures.length && <span className="badge">{FAMILY_LABEL[v.spec.family]}</span>}
                     {v.spec && !v.spec.signatures.length && <Palette spec={v.spec} />}
-                    {applied && <span className="badge solid">Applied</span>}
-                    {testing?.id === v.id && <span className="badge">Testing</span>}
+                    {applied && <span className="badge solid">{tr('Applied')}</span>}
+                    {testing?.id === v.id && <span className="badge">{tr('Testing')}</span>}
                     <span className="hint">{when(v.at)} · {ENGINE_LABEL[v.engine as ShotEngine] ?? v.engine} {v.model}{v.ask ? ` · “${v.ask.length > 60 ? `${v.ask.slice(0, 60)}…` : v.ask}”` : ''}</span>
                     <span className="row-actions">
-                      <button type="button" className="quiet" onClick={() => test([v])} disabled={!!job || !ready || !moments.length} title="Build the frames above in this look">{done ? 'Test again' : 'Test'}</button>
-                      <button type="button" className="quiet" onClick={() => onUseLook({ notes: v.notes, spec: v.spec ?? null, kit: null }).catch(e => setError((e as Error).message))} disabled={applied} title="Make this the art direction every run reads (its parts too). Shots stop using an earlier test's kit until a test of it is applied">Apply</button>
-                      <button type="button" className="quiet" onClick={() => removeVariant(v)}>Delete</button>
+                      <button type="button" className="quiet" onClick={() => test([v])} disabled={!!job || !ready || !moments.length} title={tr('Build the frames above in this look')}>{done ? tr('Test again') : tr('Test')}</button>
+                      <button type="button" className="quiet" onClick={() => onUseLook({ notes: v.notes, spec: v.spec ?? null, kit: null }).catch(e => setError((e as Error).message))} disabled={applied} title={tr('Make this the art direction every run reads (its parts too). Shots stop using an earlier test\'s kit until a test of it is applied')}>{tr('Apply')}</button>
+                      <button type="button" className="quiet" onClick={() => removeVariant(v)}>{tr('Delete')}</button>
                     </span>
                   </div>
                   {!!v.refs?.length && (
@@ -351,12 +352,12 @@ export default function LookTestPanel({ doc, artDirection, playhead, onPatch, on
           </ol>
         )}
         <div className="actions">
-          {variants.length > FIRST_VARIANTS && <button type="button" className="quiet" onClick={() => setAllVariants(a => !a)}>{allVariants ? 'Show fewer' : `Show all ${variants.length}`}</button>}
+          {variants.length > FIRST_VARIANTS && <button type="button" className="quiet" onClick={() => setAllVariants(a => !a)}>{allVariants ? tr('Show fewer') : `Show all ${variants.length}`}</button>}
           {untested.length > 1 && !busy && (
             <button type="button" className="quiet" onClick={() => test(untested)} disabled={!!job || !ready || !moments.length}
-              title="The first builds the stills, every next one restyles them: the sets are built once">Test the {untested.length} untested on these frames</button>
+              title={tr('The first builds the stills, every next one restyles them: the sets are built once')}>{tr('Test the')} {untested.length} {tr('untested on these frames')}</button>
           )}
-          {untested.length > 1 && !busy && engine === 'claude' && <span className="hint">Each stops at {usd(lookBudget(moments.length))} at most; all but the first only restyle.</span>}
+          {untested.length > 1 && !busy && engine === 'claude' && <span className="hint">{tr('Each stops at')} {usd(lookBudget(moments.length))} {tr('at most; all but the first only restyle.')}</span>}
         </div>
       </div>
 
@@ -368,16 +369,16 @@ export default function LookTestPanel({ doc, artDirection, playhead, onPatch, on
                 <b>{when(t.at)}</b>
                 {variantOf(t.variant) && <span className="badge">{variantOf(t.variant)!.name}</span>}
                 {t.spec && <span className="badge">{FAMILY_LABEL[t.spec.family]}</span>}
-                {kit?.test === t.id && <span className="badge solid">Shots use its kit</span>}
-                <span className="hint">{ENGINE_LABEL[t.engine as ShotEngine] ?? t.engine} {t.model} · {LOOK_PRESETS[t.render]?.label ?? t.render} · {took(t.seconds)}{t.cost !== undefined ? ` · ${usd(t.cost)}` : ''}{t.from ? ' · restyled' : ''}</span>
+                {kit?.test === t.id && <span className="badge solid">{tr('Shots use its kit')}</span>}
+                <span className="hint">{ENGINE_LABEL[t.engine as ShotEngine] ?? t.engine} {t.model} · {LOOK_PRESETS[t.render]?.label ?? t.render} · {took(t.seconds)}{t.cost !== undefined ? ` · ${usd(t.cost)}` : ''}{t.from ? tr(' · restyled') : ''}</span>
                 <span className="row-actions">
                   <button type="button" className="quiet" onClick={() => applyTest(t)} disabled={!t.stills || kit?.test === t.id || applying === t.id || (busy && job?.name === t.id)}
-                    title="Make this look the one every run reads: its art direction and parts, and its Blender kit (world, materials, settings) for every shot">{applying === t.id ? 'Applying…' : kit?.test === t.id ? 'Applied' : 'Apply this look'}</button>
-                  <button type="button" className="quiet" onClick={() => remove(t)} disabled={busy && job?.name === t.id}>Delete</button>
+                    title={tr('Make this look the one every run reads: its art direction and parts, and its Blender kit (world, materials, settings) for every shot')}>{applying === t.id ? tr('Applying…') : kit?.test === t.id ? tr('Applied') : tr('Apply this look')}</button>
+                  <button type="button" className="quiet" onClick={() => remove(t)} disabled={busy && job?.name === t.id}>{tr('Delete')}</button>
                 </span>
               </div>
               <details className="look-words">
-                <summary>{t.notes.trim() ? `“${t.notes.trim().length > 160 ? `${t.notes.trim().slice(0, 160)}…` : t.notes.trim()}”` : 'No art direction written: the look references only'}{t.refs.length ? ` · ${t.refs.length} reference${t.refs.length === 1 ? '' : 's'}` : ''}</summary>
+                <summary>{t.notes.trim() ? `“${t.notes.trim().length > 160 ? `${t.notes.trim().slice(0, 160)}…` : t.notes.trim()}”` : tr('No art direction written: the look references only')}{t.refs.length ? ` · ${t.refs.length} reference${t.refs.length === 1 ? '' : 's'}` : ''}</summary>
                 {t.notes.trim() && <p>{t.notes}</p>}
                 {!!t.refs.length && <div className="refs">{t.refs.map(r => <figure className="ref" key={r} style={{ margin: 0 }}><img src={`/scenes/${r}`} alt="" /></figure>)}</div>}
               </details>
@@ -387,12 +388,12 @@ export default function LookTestPanel({ doc, artDirection, playhead, onPatch, on
                   return (
                     <figure key={k}>
                       <div className="frame-box">
-                        {k < t.stills ? <a href={url} target="_blank" rel="noreferrer"><img src={url} alt={`Still ${k + 1}`} loading="lazy" /></a> : <div className="missing">Not rendered</div>}
+                        {k < t.stills ? <a href={url} target="_blank" rel="noreferrer"><img src={url} alt={`Still ${k + 1}`} loading="lazy" /></a> : <div className="missing">{tr('Not rendered')}</div>}
                         {i >= 0 && <Sketch doc={doc} moment={m} className="inset" />}
                       </div>
                       <figcaption>
                         <button type="button" className="link" onClick={() => i >= 0 && onSeekTime(at(m))}>{i >= 0 ? `${pad2(i + 1)} ${doc.scenes[i].short}` : m.scene} · {timecodeTenths(i >= 0 ? at(m) : m.t)}</button>
-                        {k < t.stills && <button type="button" className="quiet" onClick={() => addRef(t, k + 1)} disabled={refsFull || adding === `${t.id}:${k + 1}`} title={refsFull ? `${MAX_REFS} look references already` : 'Every run sees it with the other look references'}>{adding === `${t.id}:${k + 1}` ? 'Adding…' : '+ Look reference'}</button>}
+                        {k < t.stills && <button type="button" className="quiet" onClick={() => addRef(t, k + 1)} disabled={refsFull || adding === `${t.id}:${k + 1}`} title={refsFull ? `${MAX_REFS} look references already` : tr('Every run sees it with the other look references')}>{adding === `${t.id}:${k + 1}` ? tr('Adding…') : tr('+ Look reference')}</button>}
                       </figcaption>
                     </figure>
                   );
@@ -402,14 +403,14 @@ export default function LookTestPanel({ doc, artDirection, playhead, onPatch, on
               {t.summary && <p className="said">{t.summary}</p>}
               {!!t.decided?.length && (
                 <div className="gaps">
-                  <div className="field-label">The art direction left these open<span>The run chose them itself: write the ones you care about into it</span></div>
+                  <div className="field-label">{tr('The art direction left these open')}<span>{tr('The run chose them itself: write the ones you care about into it')}</span></div>
                   <ul>{t.decided.map(d => <li key={d}>{d}</li>)}</ul>
                 </div>
               )}
               {t.error && <p className="error">{t.error}</p>}
             </article>
           ))}
-          {tests.length > FIRST && <button type="button" className="quiet" onClick={() => setAll(a => !a)}>{all ? 'Show fewer' : `Show all ${tests.length} tests`}</button>}
+          {tests.length > FIRST && <button type="button" className="quiet" onClick={() => setAll(a => !a)}>{all ? tr('Show fewer') : `Show all ${tests.length} tests`}</button>}
         </div>
       )}
     </div>

@@ -12,3 +12,8 @@ blender/shots/*/cache*/
 
 # Scratch output of the WebGL look experiment
 experiments/webgl-looks/.work/
+
+# Electron: the built main process and packaged apps
+electron/app/main.cjs
+electron/stage/
+release/

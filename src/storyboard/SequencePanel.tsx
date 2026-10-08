@@ -1,6 +1,7 @@
 // The whole video in Blender: every scene a shot of one .blend, on one timeline, so a set, a material or a
 // camera move carries from one shot into the next. One run builds or revises all of it (or the shots picked),
 // and a render cuts it into each scene's take, which the storyboard, the cards and the video export play.
+import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MAX_SEQUENCE_FRAMES, TAKE_PRESETS, blenderShotApi, sequenceApi, sequenceBudget, shotApi, type SequenceStatus, type ShotEngine, type ShotVersion, type TakeDone, type TakeJob } from './api.ts';
 import { ENGINE_LABEL, EngineNote, store, useEngine } from './engine.tsx';
@@ -201,30 +202,30 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
   return (
     <section aria-labelledby="seq-h">
       <div className="sec-head">
-        <h2 className="sec" id="seq-h">Whole video in Blender</h2>
-        <p>Every scene a shot of one .blend, on one timeline: one world, shared materials, cameras that cut or travel from shot to shot.</p>
+        <h2 className="sec" id="seq-h">{tr('Whole video in Blender')}</h2>
+        <p>{tr('Every scene a shot of one .blend, on one timeline: one world, shared materials, cameras that cut or travel from shot to shot.')}</p>
       </div>
       <div className="shot sequence">
         <div className="shot-head">
-          <h3>Sequence {built ? <span className="badge solid">Built</span> : <span className="badge">{begun ? 'Started' : 'Not built'}</span>}</h3>
-          <span className="state">{doc.scenes.length} shots · {sequenceFrames(doc)} frames at {BLENDER_FPS} fps · {timecode(doc.duration)}{fromSequence ? ` · ${fromSequence} play${fromSequence === 1 ? 's' : ''} its render` : ''}</span>
+          <h3>{tr('Sequence')} {built ? <span className="badge solid">{tr('Built')}</span> : <span className="badge">{begun ? tr('Started') : tr('Not built')}</span>}</h3>
+          <span className="state">{doc.scenes.length} {tr('shots ·')} {sequenceFrames(doc)} {tr('frames at')} {BLENDER_FPS} {tr('fps ·')} {timecode(doc.duration)}{fromSequence ? ` · ${fromSequence} play${fromSequence === 1 ? 's' : ''} its render` : ''}</span>
         </div>
         <div className="shot-file">
-          <span>blender/sequences/{doc.id}/sequence.blend{status?.exists && status.bytes !== undefined ? ` · ${mb(status.bytes)} · saved ${new Date(status.modified!).toLocaleString()}` : ''}</span>
+          <span>{tr('blender/sequences/')}{doc.id}{tr('/sequence.blend')}{status?.exists && status.bytes !== undefined ? ` · ${mb(status.bytes)} · saved ${new Date(status.modified!).toLocaleString()}` : ''}</span>
           <button className="quiet" onClick={open} disabled={opening || !blender?.ready || status?.live === 'open'}>
-            {status?.live === 'open' ? 'Open in your Blender' : opening ? 'Opening Blender…' : status?.exists ? 'Open in Blender ↗' : 'Create and open in Blender ↗'}
+            {status?.live === 'open' ? tr('Open in your Blender') : opening ? tr('Opening Blender…') : status?.exists ? tr('Open in Blender ↗') : tr('Create and open in Blender ↗')}
           </button>
         </div>
         {blender && !blender.ready && <p className="error">{blender.problems.map(p => `${p.message}${p.fix ? ` Fix: ${p.fix}` : ''}`).join(' ')}</p>}
         <p className="hint">{status?.live === 'open'
-          ? 'Your open Blender has the sequence: runs build in it, so you can watch, and renders save it first.'
-          : 'Each scene is a frame range with a marker on its first frame; a camera bound to a marker cuts to it there. Runs open the file in a background Blender and save after every change. Open it in Blender to watch or edit by hand; save there before the next run.'}</p>
+          ? tr('Your open Blender has the sequence: runs build in it, so you can watch, and renders save it first.')
+          : tr('Each scene is a frame range with a marker on its first frame; a camera bound to a marker cuts to it there. Runs open the file in a background Blender and save after every change. Open it in Blender to watch or edit by hand; save there before the next run.')}</p>
 
         <div>
-          <div className="field-label">Shots<span>{picked.length
+          <div className="field-label">{tr('Shots')}<span>{picked.length
             ? `${picked.length} of ${doc.scenes.length} picked: runs work on these${noted.size ? ' and the noted ones' : ''}, renders render these`
             : noted.size ? `None picked: runs work on the ${noted.size} with notes, renders render all ${doc.scenes.length}` : `None picked: runs work on all ${doc.scenes.length} and render all`}</span></div>
-          <div className="seq-shots" role="group" aria-label="Shots to work on and render">
+          <div className="seq-shots" role="group" aria-label={tr('Shots to work on and render')}>
             {shots.map((s, i) => {
               const scene = doc.scenes[i], plays = activeTake(scene.shot)?.from === 'sequence', rendering = renderHere?.scene === s.id;
               return (
@@ -237,14 +238,14 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
             })}
           </div>
           <div className="actions" style={{ marginTop: 8 }}>
-            <button className="quiet" onClick={() => setPicked([])} disabled={!picked.length}>All shots</button>
-            <button className="quiet" onClick={() => setPicked([doc.scenes[index].id])}>Only scene {pad2(index + 1)}</button>
-            <span className="hint">A mark under a shot: the storyboard plays its render from the sequence.</span>
+            <button className="quiet" onClick={() => setPicked([])} disabled={!picked.length}>{tr('All shots')}</button>
+            <button className="quiet" onClick={() => setPicked([doc.scenes[index].id])}>{tr('Only scene')} {pad2(index + 1)}</button>
+            <span className="hint">{tr('A mark under a shot: the storyboard plays its render from the sequence.')}</span>
           </div>
         </div>
 
         <div className="edit-notes">
-          <div className="field-label">Edit notes<span>{notes.length ? `${unresolved.length} open of ${notes.length}` : 'Mark a range on the timeline above (drag under it, or I and O at the playhead) and say what to change there'}</span></div>
+          <div className="field-label">{tr('Edit notes')}<span>{notes.length ? `${unresolved.length} open of ${notes.length}` : tr('Mark a range on the timeline above (drag under it, or I and O at the playhead) and say what to change there')}</span></div>
           {!!notes.length && (
             <ol className="note-list">
               {[...notes].sort((a, b) => a.start - b.start || a.n - b.n).map(n => {
@@ -253,116 +254,116 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
                   <li key={n.id} className={`${n.done ? 'done' : ''}${selectedNote === n.id ? ' on' : ''}`.trim() || undefined}>
                     <div className="note-head">
                       <b className="mono">{n.n}</b>
-                      <button type="button" className="quiet" onClick={() => { onSelectNote(n.id); onSeekTime(n.start); }} title="Play from here">{timecodeTenths(n.start)}–{timecodeTenths(n.end)}</button>
-                      <span className="hint">{span.where} · frames {span.first}–{span.last}</span>
-                      <span className={`badge${n.done ? '' : ' new'}`}>{n.done ? n.done.run !== undefined ? 'Addressed' : 'Done' : n.declined ? 'Declined' : 'Open'}</span>
+                      <button type="button" className="quiet" onClick={() => { onSelectNote(n.id); onSeekTime(n.start); }} title={tr('Play from here')}>{timecodeTenths(n.start)}–{timecodeTenths(n.end)}</button>
+                      <span className="hint">{span.where} {tr('· frames')} {span.first}–{span.last}</span>
+                      <span className={`badge${n.done ? '' : ' new'}`}>{n.done ? n.done.run !== undefined ? tr('Addressed') : tr('Done') : n.declined ? tr('Declined') : tr('Open')}</span>
                       <span className="row-actions">
-                        {editing?.id !== n.id && <button type="button" className="quiet" onClick={() => setEditing({ id: n.id, text: n.text })}>Edit</button>}
+                        {editing?.id !== n.id && <button type="button" className="quiet" onClick={() => setEditing({ id: n.id, text: n.text })}>{tr('Edit')}</button>}
                         {n.done
-                          ? <button type="button" className="quiet" onClick={() => changeNote(n.id, { done: null })} title="Not fixed yet: the next run addresses it again">Reopen</button>
-                          : <button type="button" className="quiet" onClick={() => changeNote(n.id, { done: { at: Date.now() } })} title="Settled without a run">Done</button>}
-                        <button type="button" className="quiet" onClick={() => removeNote(n)}>Delete</button>
+                          ? <button type="button" className="quiet" onClick={() => changeNote(n.id, { done: null })} title={tr('Not fixed yet: the next run addresses it again')}>{tr('Reopen')}</button>
+                          : <button type="button" className="quiet" onClick={() => changeNote(n.id, { done: { at: Date.now() } })} title={tr('Settled without a run')}>{tr('Done')}</button>}
+                        <button type="button" className="quiet" onClick={() => removeNote(n)}>{tr('Delete')}</button>
                       </span>
                     </div>
                     {editing?.id === n.id
                       ? <div className="note-edit">
                         <textarea autoFocus rows={2} maxLength={MAX_NOTE_CHARS} value={editing.text} onChange={e => setEditing({ id: n.id, text: e.target.value })} aria-label={`Note ${n.n}`}
                           onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveEdit(); } else if (e.key === 'Escape') setEditing(null); }} />
-                        <div className="actions"><button type="button" className="go" onClick={saveEdit} disabled={!editing.text.trim()}>Save</button><button type="button" className="quiet" onClick={() => setEditing(null)}>Cancel</button></div>
+                        <div className="actions"><button type="button" className="go" onClick={saveEdit} disabled={!editing.text.trim()}>{tr('Save')}</button><button type="button" className="quiet" onClick={() => setEditing(null)}>{tr('Cancel')}</button></div>
                       </div>
                       : <p className="note-text">{n.text}</p>}
-                    {!n.done && n.declined && <p className="note-reply"><span className="hint">Declined · {when(n.declined.at)}: </span>{n.declined.reason}</p>}
-                    {n.done?.reply && <p className="note-reply"><span className="hint">{run ? `${ENGINE_LABEL[run.engine as ShotEngine] ?? run.engine} · ${when(run.at)}: ` : 'The run: '}</span>{n.done.reply}</p>}
+                    {!n.done && n.declined && <p className="note-reply"><span className="hint">{tr('Declined ·')} {when(n.declined.at)}: </span>{n.declined.reason}</p>}
+                    {n.done?.reply && <p className="note-reply"><span className="hint">{run ? `${ENGINE_LABEL[run.engine as ShotEngine] ?? run.engine} · ${when(run.at)}: ` : tr('The run: ')}</span>{n.done.reply}</p>}
                   </li>
                 );
               })}
             </ol>
           )}
-          {!!unresolved.length && <label className="check" style={{ marginTop: 8 }}><input type="checkbox" checked={withNotes} onChange={e => setWithNotes(e.target.checked)} disabled={busy} /> The next run addresses the {unresolved.length} open note{unresolved.length === 1 ? '' : 's'}{picked.length ? '' : ', on the shots they are on'}</label>}
+          {!!unresolved.length && <label className="check" style={{ marginTop: 8 }}><input type="checkbox" checked={withNotes} onChange={e => setWithNotes(e.target.checked)} disabled={busy} /> {tr('The next run addresses the')} {unresolved.length} {tr('open note')}{unresolved.length === 1 ? '' : 's'}{picked.length ? '' : tr(', on the shots they are on')}</label>}
         </div>
 
         <div>
-          <div className="field-label">{built ? 'What should change' : 'Direction'}<span>Every shot's beats, timed narration, cues, look and animatic are sent for you{sending.length ? ', and the open notes' : ''}.</span></div>
+          <div className="field-label">{built ? tr('What should change') : tr('Direction')}<span>{tr('Every shot\'s beats, timed narration, cues, look and animatic are sent for you')}{sending.length ? tr(', and the open notes') : ''}.</span></div>
           <textarea value={direction} onChange={e => setDirection(e.target.value)} disabled={busy}
             placeholder={built
-              ? 'e.g. Unify the lighting across chapters 2 and 3; make every memory cell the same glass material; let the camera travel from the lockers to the shelf instead of cutting.'
-              : 'Optional. e.g. One dark studio world with a station per idea; matte clay cells and cyan light as the only glow; cameras travel between stations at chapter changes and cut within them.'} />
+              ? tr('e.g. Unify the lighting across chapters 2 and 3; make every memory cell the same glass material; let the camera travel from the lockers to the shelf instead of cutting.')
+              : tr('Optional. e.g. One dark studio world with a station per idea; matte clay cells and cyan light as the only glow; cameras travel between stations at chapter changes and cut within them.')} />
         </div>
 
         {canRestyle && (
           <div className="engine">
-            <span className="field-label" style={{ margin: 0 }}>Restyle</span>
-            <div className="seg-btns" role="radiogroup" aria-label="Restyle one layer of the look across the video">
-              <button role="radio" aria-checked={!restyle} onClick={() => setRestyle(null)} disabled={busy}>No: build shots</button>
+            <span className="field-label" style={{ margin: 0 }}>{tr('Restyle')}</span>
+            <div className="seg-btns" role="radiogroup" aria-label={tr('Restyle one layer of the look across the video')}>
+              <button role="radio" aria-checked={!restyle} onClick={() => setRestyle(null)} disabled={busy}>{tr('No: build shots')}</button>
               {(Object.keys(RESTYLE_LABEL) as RestyleLayer[]).map(l => <button key={l} role="radio" aria-checked={restyle === l} onClick={() => setRestyle(l)} disabled={busy}>{RESTYLE_LABEL[l]}</button>)}
             </div>
-            <span className="hint">{restyle ? 'Changes only this layer of the look, in every shot, with what you write above. The shots keep their content and timing.' : 'Pick a layer to change the look of the whole video without rebuilding its shots.'}</span>
+            <span className="hint">{restyle ? tr('Changes only this layer of the look, in every shot, with what you write above. The shots keep their content and timing.') : tr('Pick a layer to change the look of the whole video without rebuilding its shots.')}</span>
           </div>
         )}
-        {built && status?.exists && status.source === false && <p className="hint">This video was built before sources. Tick Start over to build it again from source: then a revision reads one shot instead of all of them, and the look can be restyled layer by layer.</p>}
+        {built && status?.exists && status.source === false && <p className="hint">{tr('This video was built before sources. Tick Start over to build it again from source: then a revision reads one shot instead of all of them, and the look can be restyled layer by layer.')}</p>}
 
         <EngineNote choice={choice} />
 
         <div className="actions">
           {busy
-            ? <button className="go stop" onClick={stop}>Stop</button>
-            : <button className="go" onClick={() => build()} disabled={!!job || !ready || !blender?.ready || !!renderHere} title={renderHere ? 'The whole video is rendering: wait for it or cancel it first' : undefined}>{canRestyle && restyle ? `Restyle the whole video: ${RESTYLE_LABEL[restyle].toLowerCase()}` : `${built && !fresh ? 'Revise' : 'Build'} ${works.length ? scope(works) : 'the whole video'} in Blender${sending.length ? ` · ${sending.length} note${sending.length === 1 ? '' : 's'}` : ''}`}</button>}
-          {(built || begun) && !busy && !(canRestyle && restyle) && <label className="check"><input type="checkbox" checked={fresh} onChange={e => setFresh(e.target.checked)} disabled={!!job} /> Start over</label>}
+            ? <button className="go stop" onClick={stop}>{tr('Stop')}</button>
+            : <button className="go" onClick={() => build()} disabled={!!job || !ready || !blender?.ready || !!renderHere} title={renderHere ? tr('The whole video is rendering: wait for it or cancel it first') : undefined}>{canRestyle && restyle ? `Restyle the whole video: ${RESTYLE_LABEL[restyle].toLowerCase()}` : `${built && !fresh ? 'Revise' : 'Build'} ${works.length ? scope(works) : 'the whole video'} in Blender${sending.length ? ` · ${sending.length} note${sending.length === 1 ? '' : 's'}` : ''}`}</button>}
+          {(built || begun) && !busy && !(canRestyle && restyle) && <label className="check"><input type="checkbox" checked={fresh} onChange={e => setFresh(e.target.checked)} disabled={!!job} /> {tr('Start over')}</label>}
           {busy && <span className="hint">{ENGINE_LABEL[job.engine]} {job.model} · {scope(job.shots)} · {took(elapsed)}</span>}
-          {!busy && !job && engine === 'claude' && <span className="hint">Claude stops at {usd(sequenceBudget(count))} at most for this run.</span>}
-          {otherIndex >= 0 && <span className="hint">Building shot {pad2(otherIndex + 1)} · <button className="quiet" onClick={() => onSeek(otherIndex)}>Go to it</button></span>}
-          {job?.look && <span className="hint">Testing the look (Look, below)</span>}
+          {!busy && !job && engine === 'claude' && <span className="hint">{tr('Claude stops at')} {usd(sequenceBudget(count))} {tr('at most for this run.')}</span>}
+          {otherIndex >= 0 && <span className="hint">{tr('Building shot')} {pad2(otherIndex + 1)} · <button className="quiet" onClick={() => onSeek(otherIndex)}>{tr('Go to it')}</button></span>}
+          {job?.look && <span className="hint">{tr('Testing the look (Look, below)')}</span>}
         </div>
         {error && <p className="error">{error}</p>}
         {stopped && (
           <div className="gaps">
-            <div className="field-label">The last run stopped before it finished<span>{new Date(stopped.at).toLocaleString()}</span></div>
-            <p className="hint">{stopped.error} Its saved changes are in the sequence, which may be half-done. Continue it to finish {scope(stopped.shots)}: “{stopped.direction.length > 120 ? `${stopped.direction.slice(0, 120)}…` : stopped.direction || 'the storyboard'}”; anything you write above is added to it.</p>
-            <div className="actions" style={{ marginTop: 8 }}><button className="quiet" onClick={() => build(stopped.at)} disabled={!!job || !ready || !!renderHere}>Continue it</button></div>
+            <div className="field-label">{tr('The last run stopped before it finished')}<span>{new Date(stopped.at).toLocaleString()}</span></div>
+            <p className="hint">{stopped.error} {tr('Its saved changes are in the sequence, which may be half-done. Continue it to finish')} {scope(stopped.shots)}: “{stopped.direction.length > 120 ? `${stopped.direction.slice(0, 120)}…` : stopped.direction || tr('the storyboard')}{tr('”; anything you write above is added to it.')}</p>
+            <div className="actions" style={{ marginTop: 8 }}><button className="quiet" onClick={() => build(stopped.at)} disabled={!!job || !ready || !!renderHere}>{tr('Continue it')}</button></div>
           </div>
         )}
 
         {busy && <RunLog run={run} />}
         {!busy && lastHere && (lastHere.ok
-          ? <p className="said">{lastHere.summary || 'Finished.'} <span className="hint">{took(lastHere.seconds)}{lastHere.cost !== undefined ? ` · ${usd(lastHere.cost)}` : ''}{lastHere.written ? '' : ' · the sequence was not changed'}{lastHere.rendering ? ' · rendering a draft, shot by shot' : ''}</span></p>
+          ? <p className="said">{lastHere.summary || tr('Finished.')} <span className="hint">{took(lastHere.seconds)}{lastHere.cost !== undefined ? ` · ${usd(lastHere.cost)}` : ''}{lastHere.written ? '' : tr(' · the sequence was not changed')}{lastHere.rendering ? tr(' · rendering a draft, shot by shot') : ''}</span></p>
           : <p className="error">{lastHere.error}</p>)}
 
         <div className="takes">
-          <div className="field-label">Render<span>Each shot's frames become its scene's take, played as soon as that shot is done</span></div>
+          <div className="field-label">{tr('Render')}<span>{tr('Each shot\'s frames become its scene\'s take, played as soon as that shot is done')}</span></div>
           <div className="actions">
             {renderHere
-              ? <button className="go stop" onClick={cancelRender}>Cancel render</button>
+              ? <button className="go stop" onClick={cancelRender}>{tr('Cancel render')}</button>
               : (['draft', 'final'] as const).map(q => (
                 <button key={q} className="quiet" onClick={() => startRender(q)} disabled={!status?.exists || !!render || busy} title={TAKE_PRESETS[q].note}>
-                  Render {TAKE_PRESETS[q].label.toLowerCase()} · {picked.length ? scope(picked) : 'every shot'}
+                  {tr('Render')} {TAKE_PRESETS[q].label.toLowerCase()} · {picked.length ? scope(picked) : tr('every shot')}
                 </button>
               ))}
-            {!renderHere && !render && <span className="hint">{renderFrames} frames. Draft: {TAKE_PRESETS.draft.note}. Final: {TAKE_PRESETS.final.note}.</span>}
-            {renderOther >= 0 && <span className="hint">Rendering shot {pad2(renderOther + 1)} · <button className="quiet" onClick={() => onSeek(renderOther)}>Go to it</button></span>}
+            {!renderHere && !render && <span className="hint">{renderFrames} {tr('frames. Draft:')} {TAKE_PRESETS.draft.note}{tr('. Final:')} {TAKE_PRESETS.final.note}.</span>}
+            {renderOther >= 0 && <span className="hint">{tr('Rendering shot')} {pad2(renderOther + 1)} · <button className="quiet" onClick={() => onSeek(renderOther)}>{tr('Go to it')}</button></span>}
           </div>
           {renderHere && progress && (
             <div className="progress" role="status">
               <div className="bar"><i style={{ width: `${progress.frame / progress.frames * 100}%` }} /></div>
-              <span className="hint">{TAKE_PRESETS[renderHere.quality].label} · shot {pad2(doc.scenes.findIndex(s => s.id === renderHere.scene) + 1)} ({progress.done + 1} of {progress.shots.length}){renderHere.phase === 'encoding' ? ' · encoding its preview' : ` · frame ${renderHere.frame} of ${renderHere.frames}`} · {progress.frame} of {progress.frames} frames over all · {clock(renderElapsed)}{eta !== null ? ` · about ${clock(eta)} left` : ''}</span>
+              <span className="hint">{TAKE_PRESETS[renderHere.quality].label} {tr('· shot')} {pad2(doc.scenes.findIndex(s => s.id === renderHere.scene) + 1)} ({progress.done + 1} {tr('of')} {progress.shots.length}){renderHere.phase === 'encoding' ? tr(' · encoding its preview') : ` · frame ${renderHere.frame} of ${renderHere.frames}`} · {progress.frame} {tr('of')} {progress.frames} {tr('frames over all ·')} {clock(renderElapsed)}{eta !== null ? ` · about ${clock(eta)} left` : ''}</span>
             </div>
           )}
           {lastRender && (lastRender.ok
-            ? <p className="hint">Rendered {lastRender.takes} shot{lastRender.takes === 1 ? '' : 's'} in {clock(lastRender.seconds)}.</p>
+            ? <p className="hint">{tr('Rendered')} {lastRender.takes} {tr('shot')}{lastRender.takes === 1 ? '' : 's'} {tr('in')} {clock(lastRender.seconds)}.</p>
             : <p className="error">{lastRender.error}</p>)}
         </div>
 
         {(status?.exists || !!versions.length) && (
           <div className="versions">
-            <div className="field-label">Versions<span>Every run leaves one; go back to any of them</span></div>
+            <div className="field-label">{tr('Versions')}<span>{tr('Every run leaves one; go back to any of them')}</span></div>
             <div className="actions working">
               <span className="hint">
                 {current
-                  ? <>The working file is <b>{current.id}</b>{status?.live === 'open' ? ', open in your Blender' : ''}.</>
+                  ? <>{tr('The working file is')} <b>{current.id}</b>{status?.live === 'open' ? tr(', open in your Blender') : ''}.</>
                   : versions.length
-                    ? <>The working file has changed since {versions[0].id} (edits in Blender, or a run that is still going). It is kept as a version before the next run, render or restore.</>
-                    : <>No versions yet. The working file becomes v1 before the next run, render or restore.</>}
+                    ? <>{tr('The working file has changed since')} {versions[0].id} {tr('(edits in Blender, or a run that is still going). It is kept as a version before the next run, render or restore.')}</>
+                    : <>{tr('No versions yet. The working file becomes v1 before the next run, render or restore.')}</>}
               </span>
-              <button type="button" className="quiet" onClick={() => act('save', () => sequenceApi.saveVersion(doc.id))} disabled={!!working || busy || !!renderHere || !status?.exists} title="Keep the working file as a version now (your open Blender saves first)">Save version</button>
+              <button type="button" className="quiet" onClick={() => act('save', () => sequenceApi.saveVersion(doc.id))} disabled={!!working || busy || !!renderHere || !status?.exists} title={tr('Keep the working file as a version now (your open Blender saves first)')}>{tr('Save version')}</button>
             </div>
             {!!shownVersions.length && (
               <ol className="version-list">
@@ -374,10 +375,10 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
                         <b className="mono">{v.id}</b>
                         <span className="badge">{KIND[v.kind]}</span>
                         <span className="version-label" title={v.label}>{v.label}</span>
-                        <span className="hint">{when(v.at)}{r ? ` · ${ENGINE_LABEL[r.engine as ShotEngine] ?? r.engine} ${r.model}` : ''} · {mb(v.bytes)}{renders ? ` · ${renders} shot render${renders === 1 ? '' : 's'}` : ''}{isWorking ? ' · working file' : ''}</span>
+                        <span className="hint">{when(v.at)}{r ? ` · ${ENGINE_LABEL[r.engine as ShotEngine] ?? r.engine} ${r.model}` : ''} · {mb(v.bytes)}{renders ? ` · ${renders} shot render${renders === 1 ? '' : 's'}` : ''}{isWorking ? tr(' · working file') : ''}</span>
                         <span className="row-actions">
-                          {!isWorking && <button type="button" className="quiet" onClick={() => restore(v)} disabled={!!working || busy || !!renderHere}>{working === `restore:${v.id}` ? 'Restoring…' : 'Restore'}</button>}
-                          <button type="button" className="quiet" onClick={() => forget(v)} disabled={!!working || busy || isWorking} title={isWorking ? 'The working file is this version' : undefined}>Delete</button>
+                          {!isWorking && <button type="button" className="quiet" onClick={() => restore(v)} disabled={!!working || busy || !!renderHere}>{working === `restore:${v.id}` ? tr('Restoring…') : tr('Restore')}</button>}
+                          <button type="button" className="quiet" onClick={() => forget(v)} disabled={!!working || busy || isWorking} title={isWorking ? tr('The working file is this version') : undefined}>{tr('Delete')}</button>
                         </span>
                       </div>
                     </li>
@@ -385,16 +386,16 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
                 })}
               </ol>
             )}
-            {versions.length > FIRST && <button type="button" className="quiet" onClick={() => setAllVersions(a => !a)}>{allVersions ? 'Show fewer' : `Show all ${versions.length} versions`}</button>}
+            {versions.length > FIRST && <button type="button" className="quiet" onClick={() => setAllVersions(a => !a)}>{allVersions ? tr('Show fewer') : `Show all ${versions.length} versions`}</button>}
           </div>
         )}
 
         {!!runs.length && (
           <details className="runs">
-            <summary>Runs ({runs.length})</summary>
+            <summary>{tr('Runs (')}{runs.length})</summary>
             <ol>{runs.map(r => (
               <li key={r.at}>
-                <div className="when">{new Date(r.at).toLocaleString()} · {ENGINE_LABEL[r.engine as ShotEngine] ?? r.engine} {r.model} · {scope(r.shots)}{r.notes?.length ? ` · notes ${r.notes.map(id => notes.find(n => n.id === id)?.n ?? '?').join(', ')}` : ''} · {took(r.seconds)}{r.cost !== undefined ? ` · ${usd(r.cost)}` : ''}{r.fresh ? ' · from scratch' : ''}</div>
+                <div className="when">{new Date(r.at).toLocaleString()} · {ENGINE_LABEL[r.engine as ShotEngine] ?? r.engine} {r.model} · {scope(r.shots)}{r.notes?.length ? ` · notes ${r.notes.map(id => notes.find(n => n.id === id)?.n ?? '?').join(', ')}` : ''} · {took(r.seconds)}{r.cost !== undefined ? ` · ${usd(r.cost)}` : ''}{r.fresh ? tr(' · from scratch') : ''}</div>
                 {r.direction && <div>“{r.direction}”</div>}
                 {r.ok ? <div>{r.summary}</div> : <div className="run-error">{r.error}</div>}
               </li>

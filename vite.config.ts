@@ -3,7 +3,7 @@ import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { apiProcess, storyboardChanges } from './tools/vite-api.ts';
-import { scenesApi } from './tools/vite-scenes.ts';
+import { dataFiles, scenesApi } from './tools/vite-scenes.ts';
 
 /** Ollama's own OLLAMA_HOST convention allows "host:port" without a scheme, and 0.0.0.0 for "all interfaces". */
 function ollamaTarget(host = process.env.OLLAMA_HOST ?? '127.0.0.1:11434') {
@@ -22,7 +22,8 @@ const running = (pid: number) => {
  * removed when it exits; caches left by servers that were killed are pruned on the next start.
  */
 function serverCacheDir() {
-  const base = path.resolve('node_modules/.vite/servers');
+  // The desktop app's code is read-only: it says where to keep the caches instead.
+  const base = process.env.CS_MOTION_CACHE_DIR ? path.join(process.env.CS_MOTION_CACHE_DIR, 'servers') : path.resolve('node_modules/.vite/servers');
   try {
     for (const entry of readdirSync(base)) if (/^\d+$/.test(entry) && !running(Number(entry))) rmSync(path.join(base, entry), { recursive: true, force: true });
   } catch { /* no caches yet */ }
@@ -35,7 +36,7 @@ export default defineConfig(({ command }) => ({
   ...(command === 'serve' && { cacheDir: serverCacheDir() }),
   // The API that runs agents and Blender lives in a process of its own (tools/api-server.ts), so its runs outlive
   // this server; it goes first, and the scenes API answers every other /api/ path itself.
-  plugins: [react(), apiProcess(), storyboardChanges(), scenesApi()],
+  plugins: [react(), apiProcess(), storyboardChanges(), dataFiles(), scenesApi()],
   server: {
     // Blender shots save their .blend and simulation caches as they are built: nothing the page imports.
     watch: { ignored: ['**/renders/**', '**/blender/shots/**'] },

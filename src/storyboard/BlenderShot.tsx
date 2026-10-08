@@ -1,5 +1,6 @@
 // The Blender side of a shot: its project file (and whether the user's Blender has it open), rendering it to
 // frames, and which build the storyboard plays. The agent runs themselves are the shot panel's.
+import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { TAKE_PRESETS, blenderShotApi, type BlenderShotStatus, type TakeDone, type TakeJob } from './api.ts';
 import ShotVersions from './ShotVersions.tsx';
@@ -91,38 +92,38 @@ export default function BlenderShot({ doc, index, hasScene, refreshKey, busy, on
   return (
     <div className="blender-shot">
       <div className="shot-file">
-        <span>blender/shots/{name}/shot.blend{status?.exists && status.bytes !== undefined ? ` · ${mb(status.bytes)} · saved ${new Date(status.modified!).toLocaleString()}` : ''}</span>
+        <span>{tr('blender/shots/')}{name}{tr('/shot.blend')}{status?.exists && status.bytes !== undefined ? ` · ${mb(status.bytes)} · saved ${new Date(status.modified!).toLocaleString()}` : ''}</span>
         <button className="quiet" onClick={open} disabled={opening || !blender?.ready || status?.live === 'open'}>
-          {status?.live === 'open' ? 'Open in your Blender' : opening ? 'Opening Blender…' : status?.exists ? 'Open in Blender ↗' : 'Create and open in Blender ↗'}
+          {status?.live === 'open' ? tr('Open in your Blender') : opening ? tr('Opening Blender…') : status?.exists ? tr('Open in Blender ↗') : tr('Create and open in Blender ↗')}
         </button>
       </div>
-      {activeTake(shot)?.from === 'sequence' && <p className="hint">The storyboard plays this scene's frames of the whole-video sequence (Whole video in Blender, below). Building here makes a separate .blend for this shot alone.</p>}
+      {activeTake(shot)?.from === 'sequence' && <p className="hint">{tr('The storyboard plays this scene\'s frames of the whole-video sequence (Whole video in Blender, below). Building here makes a separate .blend for this shot alone.')}</p>}
       {blender && !blender.ready && <p className="error">{blender.problems.map(p => `${p.message}${p.fix ? ` Fix: ${p.fix}` : ''}`).join(' ')}</p>}
       <p className="hint">{status?.live === 'open'
-        ? 'Your open Blender has this shot: runs build in it, so you can watch, and renders save it first.'
+        ? tr('Your open Blender has this shot: runs build in it, so you can watch, and renders save it first.')
         : status?.live === 'other'
-          ? 'Your open Blender has another file, so runs use a background Blender. Open this shot in it to build live.'
-          : 'Runs open this file in a background Blender and save it after every change. Open it in Blender to watch or edit by hand; save there before the next run.'}</p>
+          ? tr('Your open Blender has another file, so runs use a background Blender. Open this shot in it to build live.')
+          : tr('Runs open this file in a background Blender and save it after every change. Open it in Blender to watch or edit by hand; save there before the next run.')}</p>
 
       <div className="takes">
-        <div className="field-label">Render<span>Frames for the storyboard and the video export</span></div>
+        <div className="field-label">{tr('Render')}<span>{tr('Frames for the storyboard and the video export')}</span></div>
         <div className="actions">
           {renderHere
-            ? <button className="go stop" onClick={cancel}>Cancel render</button>
+            ? <button className="go stop" onClick={cancel}>{tr('Cancel render')}</button>
             : (['draft', 'final'] as const).map(q => (
               <button key={q} className="quiet" onClick={() => start(q)} disabled={!status?.exists || !!render} title={TAKE_PRESETS[q].note}>
-                Render {TAKE_PRESETS[q].label.toLowerCase()}
+                {tr('Render')} {TAKE_PRESETS[q].label.toLowerCase()}
               </button>
             ))}
           {!renderHere && !render && <span className="hint">{builtByRun || takes.length
-            ? <>Draft: {TAKE_PRESETS.draft.note}. Final: {TAKE_PRESETS.final.note}.</>
-            : <>Renders show what is in the shot's file. Build it first (above); a draft renders when the build finishes.</>}</span>}
-          {renderOther >= 0 && <span className="hint">Rendering shot {pad2(renderOther + 1)} · <button className="quiet" onClick={() => onSeek(renderOther)}>Go to it</button></span>}
+            ? <>{tr('Draft:')} {TAKE_PRESETS.draft.note}{tr('. Final:')} {TAKE_PRESETS.final.note}.</>
+            : <>{tr('Renders show what is in the shot\'s file. Build it first (above); a draft renders when the build finishes.')}</>}</span>}
+          {renderOther >= 0 && <span className="hint">{tr('Rendering shot')} {pad2(renderOther + 1)} · <button className="quiet" onClick={() => onSeek(renderOther)}>{tr('Go to it')}</button></span>}
         </div>
         {renderHere && (
           <div className="progress" role="status">
             <div className="bar"><i style={{ width: `${renderHere.frame / renderHere.frames * 100}%` }} /></div>
-            <span className="hint">{renderHere.phase === 'encoding' ? 'Encoding the preview…' : `${TAKE_PRESETS[renderHere.quality].label} · frame ${renderHere.frame} of ${renderHere.frames} · ${clock(elapsed)}${eta !== null ? ` · about ${clock(eta)} left` : ''}`}</span>
+            <span className="hint">{renderHere.phase === 'encoding' ? tr('Encoding the preview…') : `${TAKE_PRESETS[renderHere.quality].label} · frame ${renderHere.frame} of ${renderHere.frames} · ${clock(elapsed)}${eta !== null ? ` · about ${clock(eta)} left` : ''}`}</span>
           </div>
         )}
         {lastHere && !lastHere.ok && <p className="error">{lastHere.error}</p>}
@@ -132,10 +133,10 @@ export default function BlenderShot({ doc, index, hasScene, refreshKey, busy, on
 
       {hasScene && !!takes.length && (
         <div className="engine">
-          <span className="field-label" style={{ margin: 0 }}>Storyboard plays</span>
-          <div className="seg-btns" role="radiogroup" aria-label="Storyboard plays">
-            <button role="radio" aria-checked={shot.use !== 'scene'} onClick={() => onPatch({ shots: { [scene.id]: { use: 'blender' } } })}>Blender render</button>
-            <button role="radio" aria-checked={shot.use === 'scene'} onClick={() => onPatch({ shots: { [scene.id]: { use: 'scene' } } })}>CS Motion scene</button>
+          <span className="field-label" style={{ margin: 0 }}>{tr('Storyboard plays')}</span>
+          <div className="seg-btns" role="radiogroup" aria-label={tr('Storyboard plays')}>
+            <button role="radio" aria-checked={shot.use !== 'scene'} onClick={() => onPatch({ shots: { [scene.id]: { use: 'blender' } } })}>{tr('Blender render')}</button>
+            <button role="radio" aria-checked={shot.use === 'scene'} onClick={() => onPatch({ shots: { [scene.id]: { use: 'scene' } } })}>{tr('CS Motion scene')}</button>
           </div>
         </div>
       )}

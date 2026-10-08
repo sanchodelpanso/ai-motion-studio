@@ -16,7 +16,7 @@ import { encodePreview, renderBlend, renderSetup } from './blender-shot-render.t
 import { cutSession, srcHasWorld, srcShots, type ShotSetup } from './blender-shot-store.ts';
 import { BlenderSession } from './blender.ts';
 import { showcaseFile, showcaseRenders, showcaseSource, versionOf } from './look-library-store.ts';
-import { ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './scene-store.ts';
 import type { ShotResult } from './shot-agent.ts';
 
 /** Told to a session that takes over applications a session cut off part way had started. */
@@ -52,7 +52,7 @@ export interface ShowcaseOptions extends Omit<SessionOptions, 'doc' | 'direction
 export interface ShowcaseResult extends ShotResult { stills: Record<string, string>; loops: Record<string, string>; unbuilt: string[] }
 
 const exists = (p: string) => stat(p).then(() => true, () => false);
-const rel = (p: string) => path.relative(ROOT, p).split(path.sep).join('/');
+const rel = (p: string) => path.relative(DATA_ROOT, p).split(path.sep).join('/');
 
 export async function runShowcaseBuild(o: ShowcaseOptions): Promise<ShowcaseResult> {
   const started = performance.now(), { look } = o, v = versionOf(look, o.version), doc = showcaseDoc(look, v);
