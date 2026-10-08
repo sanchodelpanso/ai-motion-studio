@@ -103,13 +103,23 @@
         "transition": "Cut from black"
       },
       "narration": [
-        "How does a flat shape turn into rippling water, polished metal, or glowing lava?",
-        "The outline can stay exactly the same.",
         {
+          "id": "m8mcuw0",
+          "say": "How does a flat shape turn into rippling water, polished metal, or glowing lava?"
+        },
+        {
+          "id": "m0b8kly",
+          "say": "The outline can stay exactly the same."
+        },
+        {
+          "id": "m83ewkn",
           "pause": "the fixed outline remains while its interior transforms",
           "weight": 3
         },
-        "The secret is a little program deciding how that surface looks."
+        {
+          "id": "mrwqvnx",
+          "say": "The secret is a little program deciding how that surface looks."
+        }
       ],
       "visuals": [
         "0.0s A square water tile pops into a sage output frame; type: SAME SHAPE.",
@@ -203,13 +213,23 @@
         "transition": "Punch-in on the opening pixel patch"
       },
       "narration": [
-        "Look closely at a screen.",
-        "The picture is a grid of colored pixels, refreshed repeatedly.",
         {
+          "id": "mcagthy",
+          "say": "Look closely at a screen."
+        },
+        {
+          "id": "m1twc8w",
+          "say": "The picture is a grid of colored pixels, refreshed repeatedly."
+        },
+        {
+          "id": "mthqjvq",
           "pause": "successive pictures settle into a small stack",
           "weight": 3
         },
-        "To animate our water, the computer needs new colors for each frame, fast enough to look continuous."
+        {
+          "id": "mk09l3j",
+          "say": "To animate our water, the computer needs new colors for each frame, fast enough to look continuous."
+        }
       ],
       "visuals": [
         "0.0s One colored square fills the center; type: PIXEL.",
@@ -303,13 +323,23 @@
         "transition": "Wipe using the screen grid"
       },
       "narration": [
-        "Imagine a mosaic workshop.",
-        "Each worker gets a tile address and the same recipe, then mixes that tile's color.",
         {
+          "id": "mbwxm6y",
+          "say": "Imagine a mosaic workshop."
+        },
+        {
+          "id": "mym4mxq",
+          "say": "Each worker gets a tile address and the same recipe, then mixes that tile's color."
+        },
+        {
+          "id": "mp7vma9",
           "pause": "three different tile colors land together",
           "weight": 3
         },
-        "Different addresses produce different results, even though everyone follows the same instructions."
+        {
+          "id": "mloqezt",
+          "say": "Different addresses produce different results, even though everyone follows the same instructions."
+        }
       ],
       "visuals": [
         "0.0s A mosaic board and three simple worker icons appear; type: MOSAIC WORKSHOP.",
@@ -408,13 +438,23 @@
         "transition": "Match cut on the gold recipe card"
       },
       "narration": [
-        "A shader is that recipe: a program running on the graphics processor, or GPU.",
-        "The GPU processes many pieces together.",
         {
+          "id": "m87xkdy",
+          "say": "A shader is that recipe: a program running on the graphics processor, or GPU."
+        },
+        {
+          "id": "m4uek4s",
+          "say": "The GPU processes many pieces together."
+        },
+        {
+          "id": "ml6vppi",
           "pause": "the workshop resolves into a processor diagram",
           "weight": 3
         },
-        "For drawing our scene, we'll follow two jobs: placing points and calculating colors."
+        {
+          "id": "mr74vbl",
+          "say": "For drawing our scene, we'll follow two jobs: placing points and calculating colors."
+        }
       ],
       "visuals": [
         "0.0s The recipe card gains a gold program bracket; type: SHADER.",
@@ -518,14 +558,27 @@
         "transition": "Punch-in through the terracotta output"
       },
       "narration": [
-        "First, the shape.",
-        "Our water starts as a rectangle made from two triangles.",
-        "Their corners are called vertices.",
         {
+          "id": "mqnyg6g",
+          "say": "First, the shape."
+        },
+        {
+          "id": "mlrexbh",
+          "say": "Our water starts as a rectangle made from two triangles."
+        },
+        {
+          "id": "myxgpg1",
+          "say": "Their corners are called vertices."
+        },
+        {
+          "id": "mzr1d80",
           "pause": "the corner markers settle",
           "weight": 3
         },
-        "Each vertex carries information, including its position, before anything has become a screen pixel."
+        {
+          "id": "mqcbvjq",
+          "say": "Each vertex carries information, including its position, before anything has become a screen pixel."
+        }
       ],
       "visuals": [
         "0.0s The water image clears, leaving its terracotta square outline.",
@@ -624,14 +677,27 @@
         "transition": "Cut on the selected vertex"
       },
       "narration": [
-        "The vertex shader processes those points.",
-        "Give each corner an upward offset, and the rectangle moves up.",
-        "Give different corners different offsets, and it bends.",
         {
+          "id": "mqchh0y",
+          "say": "The vertex shader processes those points."
+        },
+        {
+          "id": "mngqv4b",
+          "say": "Give each corner an upward offset, and the rectangle moves up."
+        },
+        {
+          "id": "mlawjww",
+          "say": "Give different corners different offsets, and it bends."
+        },
+        {
+          "id": "mam1exm",
           "pause": "the coarse mesh holds beside a detailed wave outline",
           "weight": 3
         },
-        "But this mesh cannot form a detailed wave."
+        {
+          "id": "mkbvso9",
+          "say": "But this mesh cannot form a detailed wave."
+        }
       ],
       "visuals": [
         "0.0s A gold instruction panel connects to the four corners; type: VERTEX SHADER.",
@@ -725,13 +791,23 @@
         "transition": "Whip pan following the vertex arrows"
       },
       "narration": [
-        "For a three dimensional scene, these positions pass through a camera transformation.",
-        "Nearby things can appear larger, distant things smaller.",
         {
+          "id": "m7tt2pl",
+          "say": "For a three dimensional scene, these positions pass through a camera transformation."
+        },
+        {
+          "id": "mrgt0n7",
+          "say": "Nearby things can appear larger, distant things smaller."
+        },
+        {
+          "id": "m9m8bmt",
           "pause": "the two projected sizes settle",
           "weight": 3
         },
-        "The vertex shader prepares coordinates that the pipeline turns into positions on screen."
+        {
+          "id": "m7u2pgd",
+          "say": "The vertex shader prepares coordinates that the pipeline turns into positions on screen."
+        }
       ],
       "visuals": [
         "0.0s A camera icon faces two equal-size upright shape markers in a side-view schematic.",
@@ -821,14 +897,27 @@
         "transition": "Match cut on the screen inset"
       },
       "narration": [
-        "Now lay the triangles over a pixel grid.",
-        "The computer finds which sample locations they cover.",
-        "This step is called rasterization.",
         {
+          "id": "mjtgsw6",
+          "say": "Now lay the triangles over a pixel grid."
+        },
+        {
+          "id": "mq5opag",
+          "say": "The computer finds which sample locations they cover."
+        },
+        {
+          "id": "mxxva72",
+          "say": "This step is called rasterization."
+        },
+        {
+          "id": "mglqldn",
           "pause": "covered sample locations lift into packets",
           "weight": 3
         },
-        "It generates fragments: packets of information for pieces of the picture."
+        {
+          "id": "mugs5o7",
+          "say": "It generates fragments: packets of information for pieces of the picture."
+        }
       ],
       "visuals": [
         "0.0s One terracotta triangle overlays a grid with one sample dot per pixel for this example.",
@@ -922,13 +1011,23 @@
         "transition": "Cut on the enlarged fragment packet"
       },
       "narration": [
-        "A fragment shader calculates a color for each processed fragment.",
-        "That color is still a candidate.",
         {
+          "id": "mo2grca",
+          "say": "A fragment shader calculates a color for each processed fragment."
+        },
+        {
+          "id": "m3v3dss",
+          "say": "That color is still a candidate."
+        },
+        {
+          "id": "mpx3b4s",
           "pause": "the candidate swatch waits before the image",
           "weight": 3
         },
-        "Depth testing can reject hidden surfaces, and blending can combine colors before they become the image."
+        {
+          "id": "mr3nutx",
+          "say": "Depth testing can reject hidden surfaces, and blending can combine colors before they become the image."
+        }
       ],
       "visuals": [
         "0.0s A blue fragment enters a gold calculation card; type: FRAGMENT SHADER.",
@@ -1032,13 +1131,23 @@
         "transition": "Wipe along a triangle edge"
       },
       "narration": [
-        "How does a fragment know where it is on the triangle?",
-        "Values attached to the corners can be blended across it.",
         {
+          "id": "mj4zkp9",
+          "say": "How does a fragment know where it is on the triangle?"
+        },
+        {
+          "id": "myzosgk",
+          "say": "Values attached to the corners can be blended across it."
+        },
+        {
+          "id": "m3tiaom",
           "pause": "the probe moves through intermediate shades",
           "weight": 3
         },
-        "That blending is interpolation, creating intermediate values without us supplying every one."
+        {
+          "id": "mai1giw",
+          "say": "That blending is interpolation, creating intermediate values without us supplying every one."
+        }
       ],
       "visuals": [
         "0.0s A probe appears inside a terracotta triangle, connected to its three corners.",
@@ -1127,14 +1236,27 @@
         "transition": "Match cut from the interpolated field"
       },
       "narration": [
-        "Let's give our surface an address system.",
-        "Across is U; up is V.",
-        "For this rectangle, each runs from zero to one.",
         {
+          "id": "moh42y4",
+          "say": "Let's give our surface an address system."
+        },
+        {
+          "id": "m97e0bw",
+          "say": "Across is U; up is V."
+        },
+        {
+          "id": "mjw3cly",
+          "say": "For this rectangle, each runs from zero to one."
+        },
+        {
+          "id": "mvtbpl9",
           "pause": "the address probe lands at the center",
           "weight": 3
         },
-        "These coordinates let the shader locate any point on the surface."
+        {
+          "id": "m8rjlwj",
+          "say": "These coordinates let the shader locate any point on the surface."
+        }
       ],
       "visuals": [
         "0.0s The square surface becomes a blue address grid; type: SURFACE ADDRESS.",
@@ -1243,13 +1365,23 @@
         "transition": "Wipe following the address probe"
       },
       "narration": [
-        "An image can become a lookup table, called a texture.",
-        "The shader uses the address to request a color from it.",
         {
+          "id": "msz99kn",
+          "say": "An image can become a lookup table, called a texture."
+        },
+        {
+          "id": "mnls2ey",
+          "say": "The shader uses the address to request a color from it."
+        },
+        {
+          "id": "mrm34tj",
           "pause": "a sample color lands in the output swatch",
           "weight": 3
         },
-        "Move the address, and you read a different part of it."
+        {
+          "id": "mg8xs8e",
+          "say": "Move the address, and you read a different part of it."
+        }
       ],
       "visuals": [
         "0.0s A blue-framed image of repeating water bands opens beside the address map; type: TEXTURE.",
@@ -1343,15 +1475,31 @@
         "transition": "Punch-in on the sample location"
       },
       "narration": [
-        "What happens when an address falls between texture pixels?",
-        "Nearest filtering picks one.",
-        "Linear filtering blends nearby values.",
         {
+          "id": "m6iqwgf",
+          "say": "What happens when an address falls between texture pixels?"
+        },
+        {
+          "id": "mxxfaix",
+          "say": "Nearest filtering picks one."
+        },
+        {
+          "id": "mvxy4yi",
+          "say": "Linear filtering blends nearby values."
+        },
+        {
+          "id": "m4ck092",
           "pause": "the two sampling results sit side by side",
           "weight": 3
         },
-        "One looks blocky; the other looks smoother.",
-        "Filtering changes how we sample the stored picture."
+        {
+          "id": "m53simg",
+          "say": "One looks blocky; the other looks smoother."
+        },
+        {
+          "id": "m1wuoop",
+          "say": "Filtering changes how we sample the stored picture."
+        }
       ],
       "visuals": [
         "0.0s A magnified patch reveals four stored texture pixels and a probe between their centers.",
@@ -1450,14 +1598,27 @@
         "transition": "Cut on the matching texture panels"
       },
       "narration": [
-        "Some inputs are shared across a draw.",
-        "A brightness setting, for example, can affect the whole surface.",
-        "These shared settings are called uniforms.",
         {
+          "id": "mebir0e",
+          "say": "Some inputs are shared across a draw."
+        },
+        {
+          "id": "mac0s7y",
+          "say": "A brightness setting, for example, can affect the whole surface."
+        },
+        {
+          "id": "mq8702m",
+          "say": "These shared settings are called uniforms."
+        },
+        {
+          "id": "m1vdfvp",
           "pause": "one dial updates every representative work cell",
           "weight": 3
         },
-        "Our application supplies them, and can change them between frames."
+        {
+          "id": "m71ixhn",
+          "say": "Our application supplies them, and can change them between frames."
+        }
       ],
       "visuals": [
         "0.0s A blue brightness dial appears in a simple application panel; type: BRIGHTNESS.",
@@ -1556,14 +1717,27 @@
         "transition": "Match cut from the brightness dial to a clock dial"
       },
       "narration": [
-        "Time can be one of those settings.",
-        "Add an offset to the texture address, and the pattern slides across it.",
-        "The geometry stays still.",
         {
+          "id": "mlsuhrf",
+          "say": "Time can be one of those settings."
+        },
+        {
+          "id": "mmvpjg5",
+          "say": "Add an offset to the texture address, and the pattern slides across it."
+        },
+        {
+          "id": "miacmh5",
+          "say": "The geometry stays still."
+        },
+        {
+          "id": "mv3i50b",
           "pause": "the pattern crosses the fixed corner markers",
           "weight": 3
         },
-        "Repeating the texture makes the moving pattern wrap around."
+        {
+          "id": "mg5mi0h",
+          "say": "Repeating the texture makes the moving pattern wrap around."
+        }
       ],
       "visuals": [
         "0.0s A blue clock dial connects to the address calculation; type: TIME.",
@@ -1662,14 +1836,27 @@
         "transition": "Wipe clearing the texture imagery"
       },
       "narration": [
-        "But we don't always need an image.",
-        "Compare the horizontal address with one half.",
-        "Choose dark on one side, light on the other.",
         {
+          "id": "m8gvk5u",
+          "say": "But we don't always need an image."
+        },
+        {
+          "id": "m1qthh5",
+          "say": "Compare the horizontal address with one half."
+        },
+        {
+          "id": "m82r57k",
+          "say": "Choose dark on one side, light on the other."
+        },
+        {
+          "id": "mub8wom",
           "pause": "the two halves lock into place",
           "weight": 3
         },
-        "That tiny rule draws a boundary across our rectangle."
+        {
+          "id": "mmz5qqr",
+          "say": "That tiny rule draws a boundary across our rectangle."
+        }
       ],
       "visuals": [
         "0.0s The texture card slides away, leaving the blue surface address field.",
@@ -1763,13 +1950,23 @@
         "transition": "Iris centered on the address field"
       },
       "narration": [
-        "Try a different question: how far is this address from the center?",
-        "If that distance is smaller than a radius, color it in.",
         {
+          "id": "ml6bths",
+          "say": "Try a different question: how far is this address from the center?"
+        },
+        {
+          "id": "msiet4t",
+          "say": "If that distance is smaller than a radius, color it in."
+        },
+        {
+          "id": "msdl1zv",
           "pause": "the circular region appears",
           "weight": 3
         },
-        "A circle appears, made from calculation instead of a photograph."
+        {
+          "id": "mvcmd3z",
+          "say": "A circle appears, made from calculation instead of a photograph."
+        }
       ],
       "visuals": [
         "0.0s A center dot appears in the square address field.",
@@ -1868,13 +2065,23 @@
         "transition": "Punch-in on the circle boundary"
       },
       "narration": [
-        "A hard boundary can look jagged on a pixel grid.",
-        "Blend across a band around the circle's edge.",
         {
+          "id": "m8huen9",
+          "say": "A hard boundary can look jagged on a pixel grid."
+        },
+        {
+          "id": "m210j1x",
+          "say": "Blend across a band around the circle's edge."
+        },
+        {
+          "id": "m5ygb3a",
           "pause": "intermediate edge values appear",
           "weight": 3
         },
-        "With that band sized for the screen, the edge looks smoother as it moves."
+        {
+          "id": "molli0e",
+          "say": "With that band sized for the screen, the edge looks smoother as it moves."
+        }
       ],
       "visuals": [
         "0.0s A magnified hard circle edge crosses a visible pixel grid; type: HARD EDGE.",
@@ -1974,13 +2181,23 @@
         "transition": "Iris through the softened circle"
       },
       "narration": [
-        "That circle can become a mask: a value controlling where an effect appears.",
-        "Use it to mix our surface with the moving texture.",
         {
+          "id": "mk8k2d0",
+          "say": "That circle can become a mask: a value controlling where an effect appears."
+        },
+        {
+          "id": "mvi4dbt",
+          "say": "Use it to mix our surface with the moving texture."
+        },
+        {
+          "id": "mn4jnij",
           "pause": "the texture appears through the circle",
           "weight": 3
         },
-        "Now the pattern lives inside a circle, with soft edges."
+        {
+          "id": "mjwglmn",
+          "say": "Now the pattern lives inside a circle, with soft edges."
+        }
       ],
       "visuals": [
         "0.0s The circle becomes a monochrome blue-framed data card; type: MASK.",
@@ -2079,14 +2296,27 @@
         "transition": "Wipe following the expanding circle"
       },
       "narration": [
-        "To suggest lighting, we need to know which way the surface faces.",
-        "Attach an arrow pointing outward.",
-        "That's a normal.",
         {
+          "id": "mhbrl1h",
+          "say": "To suggest lighting, we need to know which way the surface faces."
+        },
+        {
+          "id": "mu5fkms",
+          "say": "Attach an arrow pointing outward."
+        },
+        {
+          "id": "mnxkt75",
+          "say": "That's a normal."
+        },
+        {
+          "id": "me7a3rt",
           "pause": "outward arrows settle along the surface",
           "weight": 3
         },
-        "Normals can vary across a surface, making a shape appear rounded when shaded."
+        {
+          "id": "m4fyz75",
+          "say": "Normals can vary across a surface, making a shape appear rounded when shaded."
+        }
       ],
       "visuals": [
         "0.0s A flat surface strip appears with one highlighted sample point.",
@@ -2180,14 +2410,27 @@
         "transition": "Cut on the normal arrow"
       },
       "narration": [
-        "Compare the normal with the direction toward the light.",
-        "Facing the light gives brightness; facing sideways gives less.",
         {
+          "id": "m1ru67h",
+          "say": "Compare the normal with the direction toward the light."
+        },
+        {
+          "id": "mggoxu2",
+          "say": "Facing the light gives brightness; facing sideways gives less."
+        },
+        {
+          "id": "mxa4tgn",
           "pause": "the brightness gauge follows the angle",
           "weight": 3
         },
-        "A dot product measures that alignment.",
-        "Normalize the arrows, then clamp negative results to zero."
+        {
+          "id": "m1tv2e1",
+          "say": "A dot product measures that alignment."
+        },
+        {
+          "id": "m7ilpbb",
+          "say": "Normalize the arrows, then clamp negative results to zero."
+        }
       ],
       "visuals": [
         "0.0s A blue normal arrow and a direction-to-light arrow share one surface origin.",
@@ -2281,13 +2524,23 @@
         "transition": "Match cut on the shaded surface"
       },
       "narration": [
-        "A shiny highlight needs another ingredient: where we're looking from.",
-        "As our viewpoint moves, the highlight can move too.",
         {
+          "id": "mghvhqs",
+          "say": "A shiny highlight needs another ingredient: where we're looking from."
+        },
+        {
+          "id": "me5g9wq",
+          "say": "As our viewpoint moves, the highlight can move too."
+        },
+        {
+          "id": "mrfwy10",
           "pause": "the highlight travels while the light stays fixed",
           "weight": 3
         },
-        "Different reflection rules suggest different materials, from a broad sheen to a tight glint."
+        {
+          "id": "mq42bqq",
+          "say": "Different reflection rules suggest different materials, from a broad sheen to a tight glint."
+        }
       ],
       "visuals": [
         "0.0s A fixed light icon and a separate eye icon flank the shaded disk.",
@@ -2381,14 +2634,27 @@
         "transition": "Wipe from the fixed light icon"
       },
       "narration": [
-        "Facing the light doesn't guarantee receiving it.",
-        "Something else might intervene.",
         {
+          "id": "mylkksp",
+          "say": "Facing the light doesn't guarantee receiving it."
+        },
+        {
+          "id": "mad9vfh",
+          "say": "Something else might intervene."
+        },
+        {
+          "id": "mogbdsp",
           "pause": "a blocker cuts off the light ray",
           "weight": 3
         },
-        "One technique records depth from the light's viewpoint.",
-        "Comparing against that shadow map helps determine whether a surface is shadowed."
+        {
+          "id": "mye1a32",
+          "say": "One technique records depth from the light's viewpoint."
+        },
+        {
+          "id": "mc9875z",
+          "say": "Comparing against that shadow map helps determine whether a surface is shadowed."
+        }
       ],
       "visuals": [
         "0.0s A light ray reaches a surface whose normal faces the light.",
@@ -2482,13 +2748,23 @@
         "transition": "Punch-out from the lit scene"
       },
       "narration": [
-        "Shaders can also work on a picture we've rendered.",
-        "Cover the screen with a triangle and sample that picture as a texture.",
         {
+          "id": "muxad0n",
+          "say": "Shaders can also work on a picture we've rendered."
+        },
+        {
+          "id": "mqsl8eo",
+          "say": "Cover the screen with a triangle and sample that picture as a texture."
+        },
+        {
+          "id": "me2l2ah",
           "pause": "the finished picture docks as a new input",
           "weight": 3
         },
-        "Now the same machinery can tint, distort, or soften the image."
+        {
+          "id": "mhd2v0t",
+          "say": "Now the same machinery can tint, distort, or soften the image."
+        }
       ],
       "visuals": [
         "0.0s The shaded scene freezes into a sage-framed image card.",
@@ -2582,14 +2858,27 @@
         "transition": "Cut on the processed image"
       },
       "narration": [
-        "For a simple blur, read nearby texture samples and average them.",
-        "Repeat this across the picture.",
         {
+          "id": "mhl4qxz",
+          "say": "For a simple blur, read nearby texture samples and average them."
+        },
+        {
+          "id": "mkacwpb",
+          "say": "Repeat this across the picture."
+        },
+        {
+          "id": "mdts1bu",
           "pause": "the blurred result resolves",
           "weight": 3
         },
-        "Another pass can use that result.",
-        "Effects grow by feeding one rendered image into the next step."
+        {
+          "id": "mmrpvo6",
+          "say": "Another pass can use that result."
+        },
+        {
+          "id": "msj2k3t",
+          "say": "Effects grow by feeding one rendered image into the next step."
+        }
       ],
       "visuals": [
         "0.0s A magnifier reveals a three-by-three sample neighborhood in the source image.",
@@ -2688,13 +2977,23 @@
         "transition": "Whip pan along the pass-chain arrow"
       },
       "narration": [
-        "Here's the catch: that work repeats.",
-        "A full HD picture contains just over two million pixels.",
         {
+          "id": "m0361pq",
+          "say": "Here's the catch: that work repeats."
+        },
+        {
+          "id": "mdo6zsd",
+          "say": "A full HD picture contains just over two million pixels."
+        },
+        {
+          "id": "me0bakk",
           "pause": "the pixel total lands",
           "weight": 3
         },
-        "At sixty frames a second, that's over a hundred twenty million pixel positions a second, before extra passes."
+        {
+          "id": "mokib8u",
+          "say": "At sixty frames a second, that's over a hundred twenty million pixel positions a second, before extra passes."
+        }
       ],
       "visuals": [
         "0.0s A lavender workload bracket appears around the output screen.",
@@ -2798,14 +3097,27 @@
         "transition": "Cut from the final workload counter"
       },
       "narration": [
-        "More samples and more calculations can take more time.",
-        "Overlapping surfaces can add work too.",
-        "The GPU has limits, so measure the cost.",
         {
+          "id": "mog86bu",
+          "say": "More samples and more calculations can take more time."
+        },
+        {
+          "id": "m4wegoe",
+          "say": "Overlapping surfaces can add work too."
+        },
+        {
+          "id": "ms8pzts",
+          "say": "The GPU has limits, so measure the cost."
+        },
+        {
+          "id": "mz5onhz",
           "pause": "the measurement marker settles",
           "weight": 3
         },
-        "A smaller intermediate image can make effects cheaper, with less detail."
+        {
+          "id": "msp4jy6",
+          "say": "A smaller intermediate image can make effects cheaper, with less detail."
+        }
       ],
       "visuals": [
         "0.0s Extra texture-sample arrows and calculation cards collect inside a lavender workload bracket.",
@@ -2904,14 +3216,27 @@
         "transition": "Wipe through the comparison divider"
       },
       "narration": [
-        "When a shader looks wrong, make it simpler.",
-        "Show the addresses as a gradient, or display the mask alone.",
-        "Check one input at a time.",
         {
+          "id": "mwevomh",
+          "say": "When a shader looks wrong, make it simpler."
+        },
+        {
+          "id": "mqdudxe",
+          "say": "Show the addresses as a gradient, or display the mask alone."
+        },
+        {
+          "id": "moujx6g",
+          "say": "Check one input at a time."
+        },
+        {
+          "id": "mreb3vf",
           "pause": "one faulty input becomes visible",
           "weight": 3
         },
-        "Those strange colors can reveal where things broke."
+        {
+          "id": "mlfxcq9",
+          "say": "Those strange colors can reveal where things broke."
+        }
       ],
       "visuals": [
         "0.0s The water tile shows an abrupt frozen strip; a lavender inspection border appears.",
@@ -3010,14 +3335,27 @@
         "transition": "Match cut on the corrected water tile"
       },
       "narration": [
-        "Now rebuild our water.",
-        "Start with the surface addresses, slide a texture using time, then shape its brightness.",
-        "Each layer has a job.",
         {
+          "id": "mfsg1cg",
+          "say": "Now rebuild our water."
+        },
+        {
+          "id": "mtd8p8t",
+          "say": "Start with the surface addresses, slide a texture using time, then shape its brightness."
+        },
+        {
+          "id": "mu4outd",
+          "say": "Each layer has a job."
+        },
+        {
+          "id": "mew0fsh",
           "pause": "the three ingredients settle into one recipe",
           "weight": 3
         },
-        "Change one setting, and watch the appearance respond."
+        {
+          "id": "mownna3",
+          "say": "Change one setting, and watch the appearance respond."
+        }
       ],
       "visuals": [
         "0.0s The water tile clears to its address field; type: ADDRESSES.",
@@ -3122,13 +3460,23 @@
         "transition": "Match cut on the completed water surface"
       },
       "narration": [
-        "So how did one flat shape become moving water?",
-        "We placed its points, found its fragments, and calculated colors using shared rules and changing inputs.",
         {
+          "id": "m2gux8t",
+          "say": "So how did one flat shape become moving water?"
+        },
+        {
+          "id": "mwm6r76",
+          "say": "We placed its points, found its fragments, and calculated colors using shared rules and changing inputs."
+        },
+        {
+          "id": "mznfcfh",
           "pause": "the full pipeline resolves into the opening tile",
           "weight": 3
         },
-        "The movement came from the recipe, running every frame."
+        {
+          "id": "m8u0god",
+          "say": "The movement came from the recipe, running every frame."
+        }
       ],
       "visuals": [
         "0.0s The opening water tile returns with the same fixed silhouette.",

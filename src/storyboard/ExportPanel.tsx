@@ -1,3 +1,4 @@
+import { voiceTrackMatches } from './voice-timing.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { Compiled } from '../engine/index.ts';
 import { videoApi, type VideoFile, type VoiceStatus } from '../voice/api.ts';
@@ -35,11 +36,10 @@ interface Settings {
   look2d: boolean;
   captions: boolean;
   voice: boolean;
-  volume: number;
   subtitles: boolean;
   range: 'all' | 'scene';
 }
-const DEFAULTS: Settings = { size: '1080p', fps: 30, quality: 'standard', look2d: true, captions: true, voice: true, volume: 1, subtitles: true, range: 'all' };
+const DEFAULTS: Settings = { size: '1080p', fps: 30, quality: 'standard', look2d: true, captions: true, voice: true, subtitles: true, range: 'all' };
 const KEY = 'cs-motion.storyboard.export';
 // The mode is not a setting: each section sends its own. Settings saved before the sections existed may still hold shots3d; it is ignored.
 const load = (): Settings => { try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { return DEFAULTS; } };
@@ -72,7 +72,7 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
   const size = SIZES.find(s => s.id === settings.size) ?? SIZES[1];
   const scene = doc.scenes[index], produced = doc.looks2d?.find(l => l.id === doc.look2d);
   const [from, to] = settings.range === 'scene' ? [scene.start, scene.end] : [0, doc.duration];
-  const hasTrack = !!voice?.manifest?.track;
+  const hasTrack = voiceTrackMatches(doc, voice?.manifest, { settings: false });
   const withVoice = settings.voice && hasTrack;
   const takes = doc.scenes.map(s => activeTake(s.shot));
   const built = compiled.filter((c, i) => c || takes[i]).length;
@@ -94,7 +94,7 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
         width: size.width, height: size.height, fps: settings.fps, from, to, quality: settings.quality,
         shots3d: mode === '3d', captions: settings.captions, subtitles: withVoice && settings.subtitles,
         label: `${settings.range === 'scene' ? `${doc.id}-${pad2(index + 1)}-${scene.id}` : doc.id}-${named}`,
-        ...(withVoice && { volume: settings.volume }),
+        ...(withVoice && { volume: 1 }),
       }, { signal: abort.signal, onProgress: progress => setRunning(r => r && { ...r, progress }) });
       setShown(s => ({ ...s, [mode]: file }));
       reload();
@@ -202,10 +202,8 @@ export default function ExportPanel({ doc, compiled, index, voice }: Props) {
             </div>
           </div>
           <div className="vfield">
-            <span className="field-label">Sound<span>{hasTrack ? 'the voice-over above' : 'no voice-over yet'}</span></span>
-            <label className="check"><input type="checkbox" checked={withVoice} disabled={busy || !hasTrack} onChange={e => set({ voice: e.target.checked })} /> Voice-over at
-              <input type="range" className="vol" min={0} max={1.5} step={0.05} value={settings.volume} disabled={busy || !withVoice} onChange={e => set({ volume: Number(e.target.value) })} aria-label="Voice-over volume" />
-              <span className="mono">{Math.round(settings.volume * 100)}%</span></label>
+            <span className="field-label">Sound<span>{hasTrack ? "the video's voice-over, as generated" : voice?.manifest?.track ? 'Narration changed — regenerate in Voice-over' : 'no voice-over yet'}</span></span>
+            <label className="check"><input type="checkbox" checked={withVoice} disabled={busy || !hasTrack} onChange={e => set({ voice: e.target.checked })} /> Voice-over</label>
             <label className="check"><input type="checkbox" checked={withVoice && settings.subtitles} disabled={busy || !withVoice} onChange={e => set({ subtitles: e.target.checked })} /> Subtitles from the script (a track in the MP4, and an .srt)</label>
           </div>
         </div>

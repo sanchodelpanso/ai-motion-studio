@@ -1,7 +1,12 @@
+import type { VoiceEngine, VoiceIdentity } from './engines.ts';
+import type { NarrationItem } from '../storyboard/types.ts';
 // The storyboard page's side of /api/voice (speaking the voice-over with Kokoro in the dev server) and
 // /api/video (muxing the frames the page encodes with that voice-over into an MP4).
 
 export interface SpokenClip {
+  engine?: VoiceEngine;
+  model?: string;
+  instructions?: string;
   id: string;
   title: string;
   start: number;
@@ -25,10 +30,13 @@ export interface VoiceManifest {
   clips: SpokenClip[];
 }
 
-export interface VoiceJob { id: string; board: string; started: number; total: number; done: SpokenClip[] }
+export interface VoiceJob { kind?: 'narration' | 'preview'; id: string; board: string; started: number; total: number; done: SpokenClip[] }
 export interface VoiceDone { id: string; board: string; finished: number; error?: string }
 
+export interface VoiceEngineStatus { ready: boolean; problems: { message: string; fix?: string }[]; voices: string[] }
+export interface VoicePreview { url: string; key: string; seconds: number }
 export interface VoiceStatus {
+  engines?: Record<VoiceEngine, VoiceEngineStatus>;
   ready: boolean;
   problems: { message: string; fix?: string }[];
   /** English voices in the downloaded pack. */
@@ -67,9 +75,13 @@ const send = (body: unknown) => ({ method: 'POST', headers: { 'Content-Type': 'a
 export const voiceUrl = (board: string, file: string, built?: number) => `/api/voice/${encodeURIComponent(board)}/${encodeURIComponent(file)}${built ? `?v=${built}` : ''}`;
 
 export const voiceApi = {
+  preview: (settings: VoiceIdentity & { speed: number }, signal?: AbortSignal) => fetch('/api/voice/preview', { ...send(settings), signal }).then(r => json<VoicePreview>(r)),
+  cancelPreview: () => fetch('/api/voice/preview/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  rewrite: (board: string, scene: string, prompt: string) => fetch('/api/voice/rewrite', send({ board, scene, prompt })).then(r => json<{ narration: NarrationItem[]; revision: number }>(r)),
   status: (board: string) => fetch(`/api/voice/status?board=${encodeURIComponent(board)}`).then(r => json<VoiceStatus>(r)),
   /** Speak the board's saved script: every clip, or only these. */
   generate: (board: string, only?: string[]) => fetch('/api/voice/generate', send({ board, ...(only && { only }) })).then(r => json<VoiceJob>(r)),
+  generateSection: (board: string, scene: string) => fetch('/api/voice/generate', send({ board, scene })).then(r => json<VoiceJob>(r)),
   cancel: () => fetch('/api/voice/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
 };
 

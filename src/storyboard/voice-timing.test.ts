@@ -1,0 +1,99 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { applyMeasuredVoice, clipMatches, visualTime, voiceTrackMatches } from './voice-timing.ts';
+import { narrationClipId, narrationScript } from './narration.ts';
+import { narrationParts, type StoryboardDoc } from './types.ts';
+import { subtitleCues } from '../voice/subtitles.ts';
+import { speakable } from '../voice/script.ts';
+import type { SpokenClip } from '../voice/api.ts';
+import { readNarrationRewrite } from '../../tools/narration-rewrite.ts';
+
+const base = JSON.parse(await readFile(new URL('../../storyboards/what-actually-happens-when-you-buy-a-sto.json', import.meta.url), 'utf8')) as StoryboardDoc;
+function fixture(): StoryboardDoc {
+  const scene = { ...base.scenes[0], voiceTiming: undefined, visualClocks: undefined, id: 'first', start: 0, end: 12, narration: [
+    { id: 'm1', say: 'The order arrives.' }, { id: 'm2', pause: 'Watch it move', seconds: 1.2 },
+    { id: 'm3', say: 'The shares move.' }, { id: 'm4', say: 'Done.' },
+  ], beats: [[0, 'Arrive', { part: 'm1' }], [8, 'Move', { part: 'm3' }]] } as StoryboardDoc['scenes'][number];
+  return { ...base, id: 'voice-test', voice: { script: '', source: 'narration', voice: 'af_heart', speed: 1 }, scenes: [scene, { ...scene, id: 'second', start: 12, end: 24 }], duration: 24, animatic: { ...base.animatic!, scenes: { first: 'original-code', second: 'other-code' } }, looks2d: [] };
+}
+const recordings = (doc: StoryboardDoc): SpokenClip[] => narrationScript(doc).clips.map(c => ({ ...c, seconds: c.id.endsWith('m1') ? 2.123 : c.id.endsWith('m3') ? 3.456 : 1, speed: 1, voice: 'af_heart', text: speakable(c.text), file: `${c.id}.wav` }));
+
+test('measured audio lays out sentences, explicit pauses and breaths without overlap', () => {
+  const doc = fixture(), audio = recordings(doc), next = applyMeasuredVoice(doc, audio);
+  assert.equal(new Set(audio.map(c => c.id)).size, 6);
+  assert.equal(next.scenes[0].end, 8.309);
+  assert.equal(next.scenes[1].start, 8.309);
+  assert.equal(next.duration, 16.618);
+  const clips = narrationScript(next).clips;
+  assert.deepEqual(clips.slice(0, 3).map(c => c.start), [0, 3.323, 6.959]);
+  assert.equal(next.scenes[0].beats![1][0], 3.323);
+  const parts = narrationParts(next.scenes[0]);
+  assert.ok(Math.abs(parts[0].b * 8.309 - 2.123) < 1e-9);
+  const mapped = visualTime(next.scenes[0], 'original-code', 3.323);
+  assert.ok(Math.abs(mapped.seconds - 8) < 0.001);
+  const measured = clips.map(c => ({ ...audio.find(a => a.id === c.id)!, start: c.start, slot: c.slot }));
+  assert.ok(measured.every((c, i) => !i || measured[i - 1].start + measured[i - 1].seconds <= c.start));
+  const cues = subtitleCues(measured);
+  assert.equal(cues[0].end, 2.123);
+  assert.equal(cues[1].start, 3.323);
+  assert.ok(voiceTrackMatches(next, { script: '', model: '', track: 'full.wav', clips: measured }));
+});
+
+test('retiming twice does not accumulate clock drift, and a new drawing uses the new clock', () => {
+  const doc = fixture(), audio = recordings(doc), once = applyMeasuredVoice(doc, audio), twice = applyMeasuredVoice(once, audio);
+  assert.deepEqual(twice, once);
+  assert.equal(visualTime(once.scenes[0], 'new-code', 3).seconds, 3);
+  assert.equal(visualTime(once.scenes[0], 'new-code', 3).duration, 8.309);
+});
+
+test('partial generation retimes only complete scenes; changed words or speed reject old audio', () => {
+  const doc = fixture(), audio = recordings(doc);
+  const next = applyMeasuredVoice(doc, audio.slice(0, 3));
+  assert.ok(Math.abs(next.scenes[1].end - next.scenes[1].start - 12) < 1e-9);
+  assert.equal(next.scenes[1].start, 8.309);
+  assert.equal(next.scenes[1].voiceTiming, undefined);
+  assert.ok(!voiceTrackMatches(next, { script: '', model: '', track: 'full.wav', clips: audio.slice(0, 3) }));
+  const changed = structuredClone(doc);
+  (changed.scenes[0].narration[0] as { say: string }).say = 'Different wording.';
+  assert.equal(applyMeasuredVoice(changed, audio).scenes[0].end, 12);
+  assert.ok(!clipMatches({ ...doc, voice: { ...doc.voice!, speed: 0.9 } }, doc.scenes[0], 'm1', audio[0]));
+});
+
+test('a later sentence retake moves following sentences, scenes and existing visuals', () => {
+  const doc = fixture(), audio = recordings(doc), once = applyMeasuredVoice(doc, audio);
+  const changed = audio.map(c => c.id === narrationClipId('first', 'm1') ? { ...c, seconds: 4.123 } : c);
+  const next = applyMeasuredVoice(once, changed);
+  assert.equal(next.scenes[1].start, 10.309);
+  assert.equal(narrationScript(next).clips[1].start, 5.323);
+  assert.ok(Math.abs(visualTime(next.scenes[0], 'original-code', 5.323).seconds - 8) < 0.001);
+});
+
+test('prompt rewrite preserves IDs, pauses and speed, and rejects missing or reordered parts', () => {
+  const original = fixture().scenes[0].narration;
+  const rewrite = readNarrationRewrite({ sentences: [{ id: 'm1', say: 'An order arrives.' }, { id: 'm3', say: 'Shares travel.' }, { id: 'm4', say: 'Finished.' }] }, original);
+  assert.deepEqual(rewrite[1], original[1]);
+  assert.deepEqual(rewrite.map(n => n.id), original.map(n => n.id));
+  assert.throws(() => readNarrationRewrite({ sentences: [{ id: 'other', say: 'Oops.' }] }, original));
+});
+
+test('a changed final pause invalidates the full track even when every sentence start is unchanged', () => {
+  const doc = fixture();
+  doc.scenes[1].narration.push({ id: 'm5', pause: 'Read the result', seconds: 1 });
+  const audio = recordings(doc), timed = applyMeasuredVoice(doc, audio);
+  const manifest = { script: '', model: '', track: 'full.wav', clips: narrationScript(timed).clips.map(c => ({ ...audio.find(a => a.id === c.id)!, start: c.start, slot: c.slot })) };
+  assert.ok(voiceTrackMatches(timed, manifest));
+  const changed = structuredClone(timed);
+  (changed.scenes[1].narration.at(-1)! as { seconds: number }).seconds = 2;
+  assert.ok(!voiceTrackMatches(changed, manifest));
+});
+
+test('longer speech keeps legacy gestures at normal speed and adds a hold before the next beat', () => {
+  const doc = fixture(), audio = recordings(doc);
+  audio[0].seconds = 12;
+  const timed = applyMeasuredVoice(doc, audio), scene = timed.scenes[0];
+  assert.equal(visualTime(scene, 'original-code', 1).seconds, 1);
+  const reveal = scene.beats![1][0];
+  assert.ok(visualTime(scene, 'original-code', reveal - 0.5).seconds < 8);
+  assert.ok(Math.abs(visualTime(scene, 'original-code', reveal).seconds - 8) < 0.001);
+});

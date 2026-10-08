@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs';
 import { SHOT_SYSTEM, referenceCaptions, shotBrief } from './prompt.ts';
 import { draw } from './sketches/arrays.ts';
 import { draw as drawMotion } from './sketches/arrays-motion.ts';
-import { boardVoiceScript, narrationScript, narrationText, parseNarrationText, voiceSource } from './narration.ts';
+import { boardVoiceScript, narrationClipId, narrationScript, narrationText, parseNarrationText, voiceSource } from './narration.ts';
 import { formatClips, parseVoiceScript } from '../voice/script.ts';
-import { carryProduction, checkStoryboard, mergeStoryboard, narrationParts, parseGaps, sceneAt, shotName, wordCount, type StoryboardDoc } from './types.ts';
+import { carryProduction, checkStoryboard, mergeStoryboard, isPause, narrationParts, parseGaps, sceneAt, shotName, wordCount, type StoryboardDoc } from './types.ts';
 
 // The plan alone: the file also records the shots built from it, which these tests must not depend on.
 const stored = JSON.parse(readFileSync(new URL('../../storyboards/arrays.json', import.meta.url), 'utf8')) as StoryboardDoc;
@@ -35,7 +35,7 @@ test('storyboard problems are named, not thrown', () => {
   assert.match(checkStoryboard(escape).errors.join(' '), /look must be/);
 });
 
-test('narration is split into sentences that share the scene by word count, pauses included', () => {
+test('saved narration parts share the unmeasured scene by word count, pauses included', () => {
   const zoom = arrays.scenes.find(s => s.id === 'zoom-out')!;
   const parts = narrationParts(zoom);
   assert.equal(parts[0].a, 0);
@@ -45,8 +45,8 @@ test('narration is split into sentences that share the scene by word count, paus
   assert.match(pause.text, /Pause 3 seconds/);
   assert.equal(pause.para, 1);
   const direct = narrationParts(arrays.scenes.find(s => s.id === 'direct-access')!);
-  assert.equal(direct[0].text, 'Say you want the item in slot 4.');
-  assert.deepEqual([...new Set(direct.map(p => p.para))], [0, 1]);
+  assert.match(direct[0].text, /^Say you want the item in slot 4\./);
+  assert.deepEqual([...new Set(direct.map(p => p.para))], [0]);
 });
 
 test('a shot is its recorded scene file, or one named after the storyboard and scene', () => {
@@ -86,7 +86,7 @@ test('the brief carries the beat, its timing, its neighbours and the direction',
   assert.match(brief, /Shot 03 of 20: Direct access/);
   assert.match(brief, /Scene to write: "arrays-03-direct-access"\. Duration: 22 seconds\./);
   assert.match(brief, /has not been built yet/);
-  assert.match(brief, /- 0\.0–\d+\.\d s “Say you want the item in slot 4\.”/);
+  assert.match(brief, /- 0\.0–\d+\.\d s “Say you want the item in slot 4\./);
   assert.match(brief, /“go straight to it”/);
   assert.match(brief, /Focus point: 64% across, 42% down/);
   assert.match(brief, /Matte clay on near black\./);
@@ -141,20 +141,20 @@ test('the arrays motion board is valid, and its animatic draws every scene at ev
   assert.equal(drawMotion(fakeContext(), 'no-such-scene', 0.5, 1), false);
 });
 
-test('the scenes\' narration is one clip per scene, split around a pause', () => {
+test('the scenes narration uses unique clips for each spoken part, preserving pauses', () => {
   const script = narrationScript(arrays);
   assert.equal(script.format, 'narration');
-  assert.equal(script.clips.length, 21);
-  assert.deepEqual(script.clips.slice(0, 2).map(c => [c.id, c.start, c.slot]), [['01', 0, 16], ['02', 16, 18]]);
-  // Zoom out ends on its pause: one clip, whose slot holds the pause too.
-  assert.deepEqual(script.clips.filter(c => c.id.startsWith('07')).map(c => [c.id, c.slot]), [['07', 16]]);
-  const [a, b] = script.clips.filter(c => c.id.startsWith('12'));
-  assert.deepEqual([a.id, a.start, b.id], ['12a', 234, '12b']);
-  assert.ok(b.start > 240 && b.start < 254, `12b starts after the pause, at ${b.start}`);
-  assert.match(b.text, /^Reading any item\?/);
-  // Two paragraphs with no pause between them stay one clip.
-  assert.equal(script.clips.find(c => c.id === '03')!.text, arrays.scenes[2].narration.join(' '));
-  assert.equal(script.clips.at(-1)!.slot, 480 - script.clips.at(-1)!.start);
+  const spoken = arrays.scenes.flatMap(s => s.narration.filter(n => !isPause(n)).map(n => ({ scene: s, part: n })));
+  assert.equal(script.clips.length, spoken.length);
+  assert.equal(new Set(script.clips.map(c => c.id)).size, spoken.length);
+  assert.deepEqual(script.clips.map(c => c.id), spoken.map(({ scene, part }) => narrationClipId(scene.id, part.id)));
+  script.clips.forEach((c, i) => {
+    const part = spoken[i].part;
+    assert.equal(c.text, isPause(part) ? '' : part.say);
+    assert.ok(c.start >= spoken[i].scene.start && c.start < spoken[i].scene.end);
+    assert.ok(c.slot! > 0);
+  });
+  assert.ok(Math.abs(script.clips.at(-1)!.slot! - (480 - script.clips.at(-1)!.start)) < 0.001);
 });
 
 test('a board speaks its narration unless it has a script, and says which', () => {
@@ -175,7 +175,7 @@ test('narration round-trips through its editable text, and through clip blocks',
   const text = narrationText(zoom.narration);
   assert.match(text, /\n\n\[Pause 3 seconds for the hero shot\.\]\n\n/);
   assert.deepEqual(parseNarrationText(text, zoom.narration), zoom.narration);
-  assert.deepEqual(parseNarrationText('One line\nwrapped.\n\n[Hold]\n\n\nTwo.'), ['One line wrapped.', { pause: 'Hold', weight: 7.5 }, 'Two.']);
+  assert.deepEqual(parseNarrationText('One line\nwrapped.\n\n[Hold]\n\n\nTwo.').map(n => isPause(n) ? { pause: n.pause } : n.say), ['One line wrapped.', { pause: 'Hold' }, 'Two.']);
   const script = narrationScript(arrays), back = parseVoiceScript(formatClips(script));
   assert.deepEqual(back.clips.map(c => [c.id, c.title, c.start, c.text, c.slot]), script.clips.map(c => [c.id, c.title, c.start, c.text, c.slot]));
   assert.equal(back.runtime, 480);

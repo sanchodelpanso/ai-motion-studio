@@ -3,7 +3,7 @@
 // look restyled, notes on applications) makes the next version, its 2D drawing kept, so versions compare.
 import { useEffect, useMemo, useState } from 'react';
 import { MAX_SEQUENCE_FRAMES, shotApi, type ShotJob } from '../storyboard/api.ts';
-import { EnginePicker, useEngine } from '../storyboard/engine.tsx';
+import { EngineNote, useEngine } from '../storyboard/engine.tsx';
 import { RunLog, took, usd, useShotRun } from '../storyboard/run-state.tsx';
 import { blockingFrames } from '../storyboard/sketches/index.ts';
 import { RESTYLE_LABEL, type RestyleLayer, type StoryboardDoc } from '../storyboard/types.ts';
@@ -128,7 +128,7 @@ export default function Showcase3D({ look, v, doc, busy2d, onChanged, onVersion,
                     : 'e.g. Everything reads too small in frame: push in on the subject of every application.'} />
           </>
         )}
-        <EnginePicker choice={choice} disabled={mine} />
+        <EngineNote choice={choice} />
         <div className="actions">
           {mine
             ? <button className="go stop" onClick={() => shotApi.cancel().catch(e => run.setError((e as Error).message))}>Stop</button>

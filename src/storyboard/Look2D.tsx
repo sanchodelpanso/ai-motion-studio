@@ -8,7 +8,7 @@ import { Disclosure, Help, useUIState } from './ui-state.tsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { currentVersion, libraryApi, type LibraryLookSummary } from '../looks/library.ts';
 import { look2dApi, MAX_LOOK2D_FRAMES, type Look2DRequest, type Look2DStatus } from './api.ts';
-import { EnginePicker, store, useEngine } from './engine.tsx';
+import { EngineNote, store, useEngine } from './engine.tsx';
 import { contentHash } from './mock-plan.ts';
 import { took, usd } from './run-state.tsx';
 import WebglPanel from './WebglPanel.tsx';
@@ -37,7 +37,16 @@ function runLine(doc: StoryboardDoc, job: NonNullable<Look2DStatus['job']>, name
 }
 
 /** The mock's frames are sent only to keep the mock's layout; a look staged anew is drawn from its direction. */
-const framesFor = (doc: StoryboardDoc, staging: Staging | undefined, ids: string[]) => staging === 'keep' ? { frames: mockFrames(doc, ids) } : {};
+export const framesFor = (doc: StoryboardDoc, staging: Staging | undefined, ids: string[]) => staging === 'keep' ? { frames: mockFrames(doc, ids) } : {};
+
+/** Each scene to connect, seen at the cut: the last frame of the scene before, and its own first moment. */
+export function cutFrames(doc: StoryboardDoc, look: Look2D, ids: string[]): NonNullable<Look2DRequest['frames']> {
+  const shown = drawnInLook(doc, look);
+  return Object.fromEntries(ids.map(id => {
+    const i = doc.scenes.findIndex(s => s.id === id), d = durationOf(doc.scenes[i]), into = Math.min(0.6, d / 2) / d;
+    return [id, { at: [0, Math.round(into * d * 100) / 100], frames: [...blockingFrames(shown, i - 1, [0.995], 640, 'image/jpeg'), ...blockingFrames(shown, i, [into], 640, 'image/jpeg')] }];
+  }));
+}
 
 /** Vocabulary and continuity belong to the entire sequence. */
 function SequenceDirection({ doc, look }: { doc: StoryboardDoc; look: Look2D }) {
@@ -113,7 +122,7 @@ function ProduceVideo({ doc, run, compact }: { doc: StoryboardDoc; run: Look2DRu
     {!loadingLibrary && !libraryError && !options.length && <p className="hint">No styles available yet. <a href="/looks.html">Add a style to the library</a> or write an art direction in Look &amp; style.</p>}
     <textarea rows={2} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} aria-label="What to ask of the whole video"
       placeholder="Optional. e.g. Make RAM a real desk seen from above; keep the warehouse far in the background." />
-    <Disclosure board={doc.id} name="produce-engine" title="Generation settings" description={`${choice.engine} · ${choice.model}`}><EnginePicker choice={choice} disabled={!!job} /></Disclosure>
+    <EngineNote choice={choice} />
     <div className="actions">
       <button className="go" disabled={!!job || !choice.ready || !chosen} onClick={go}>Produce the whole video in 2D</button>
       {job && <span className="hint" role="status">{runLine(doc, job)}</span>}
@@ -328,7 +337,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
       </div>
       <textarea rows={2} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} aria-label="What to ask of the look"
         placeholder="Optional. e.g. Keep the cells as paper tiles; the pointer is a hand-drawn arrow." />
-      <EnginePicker choice={choice} disabled={!!job} />
+      <EngineNote choice={choice} />
       <div className="actions">
         {job
           ? <button className="go stop" onClick={cancel}>Stop</button>
@@ -459,14 +468,9 @@ export function LookProduction({ doc, index, run, onRefresh, onSeek, onWatch, on
     const ids = doc.scenes.map(s => s.id);
     try { await start({ look: look.id, produce: true, scenes: ids, ...framesFor(doc, look.staging, ids), ...engine, ...(direction.trim() && { direction }) }); } catch (e) { setError((e as Error).message); }
   };
-  /** Each scene to connect, seen at the cut: the last frame of the scene before, and its own first moment. */
-  const cutFrames = (ids: string[]) => Object.fromEntries(ids.map(id => {
-    const i = doc.scenes.findIndex(s => s.id === id), d = durationOf(doc.scenes[i]), into = Math.min(0.6, d / 2) / d;
-    return [id, { at: [0, Math.round(into * d * 100) / 100], frames: [...blockingFrames(shown, i - 1, [0.995], 640, 'image/jpeg'), ...blockingFrames(shown, i, [into], 640, 'image/jpeg')] }];
-  }));
   const connect = async (ids: string[]) => {
     setError('');
-    try { await start({ look: look.id, scenes: ids, connect: true, frames: cutFrames(ids), ...engine }); } catch (e) { setError((e as Error).message); }
+    try { await start({ look: look.id, scenes: ids, connect: true, frames: cutFrames(doc, look, ids), ...engine }); } catch (e) { setError((e as Error).message); }
   };
   // The timeline's open notes, and what fixing each redraws: the scenes they lie in, the cuts they span.
   const sc = (id: string) => `SC ${pad2(doc.scenes.findIndex(s => s.id === id) + 1)}`;
@@ -475,7 +479,7 @@ export function LookProduction({ doc, index, run, onRefresh, onSeek, onWatch, on
   const fixNotes = async () => {
     setError('');
     try {
-      await start({ look: look.id, notes: notes.map(w => w.n.id), scenes: [...new Set([...touched.revise, ...touched.cuts])], frames: cutFrames(touched.cuts), ...engine, ...(direction.trim() && { direction }) });
+      await start({ look: look.id, notes: notes.map(w => w.n.id), scenes: [...new Set([...touched.revise, ...touched.cuts])], frames: cutFrames(doc, look, touched.cuts), ...engine, ...(direction.trim() && { direction }) });
     } catch (e) { setError((e as Error).message); }
   };
   const progress = job && runLine(doc, job, false);
@@ -511,7 +515,7 @@ export function LookProduction({ doc, index, run, onRefresh, onSeek, onWatch, on
       <Disclosure board={doc.id} name="look-sequence-production" title="Sequence production" description="Finish or redraw the whole video and connect its cuts.">
         <label className="field-label" htmlFor="sequence-production-direction">Instructions for the whole sequence</label>
         <textarea id="sequence-production-direction" rows={2} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} placeholder="Optional. e.g. Keep the same paper texture and slower entrances throughout." />
-        <EnginePicker choice={choice} disabled={!!job} />
+        <EngineNote choice={choice} />
         <div className="actions">
           {!!remaining.length && <button className="go" disabled={!!job || !choice.ready} onClick={produceRest}>Produce the {remaining.length} scene{remaining.length === 1 ? '' : 's'} left, then the cuts</button>}
           <button className="quiet" disabled={!!job || !choice.ready} onClick={() => { if (confirm(`Draw all ${doc.scenes.length} scenes in the look again? Each costs a model call; the drawings now can be put back scene by scene.`)) draw(doc.scenes.map(s => s.id)); }}>Draw every scene again</button>
@@ -546,7 +550,7 @@ export function LookProduction({ doc, index, run, onRefresh, onSeek, onWatch, on
       <Disclosure board={doc.id} name="look-redraw" title="Draw this scene" description={`Only scene ${pad2(index + 1)} is changed.`} defaultOpen>
         <label className="field-label" htmlFor="look-production-direction">What should change <Help label="styled scene direction">Instructions for this scene only. Each scene keeps its own draft.</Help></label>
         <textarea id="look-production-direction" rows={2} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} aria-label="What to ask of this scene" placeholder="Optional. e.g. Hold the formula on its paper card for longer." />
-        <Disclosure board={doc.id} name="look-engine" title="Generation settings" description={`${choice.engine} · ${choice.model}`}><EnginePicker choice={choice} disabled={!!job} /></Disclosure>
+        <EngineNote choice={choice} />
         <button className="go" disabled={!!job || !choice.ready} onClick={() => draw([scene.id])}>{here ? `Draw scene ${pad2(index + 1)} again` : `Draw scene ${pad2(index + 1)} in the look`}</button>
       </Disclosure>
       <Disclosure board={doc.id} name="look-transitions" title="Transitions & recovery" description="Connect this scene to its predecessor or restore an earlier drawing.">

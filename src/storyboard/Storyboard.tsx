@@ -4,6 +4,7 @@ import { api, onServerEvent } from './scenes-api.ts';
 import { boardApi, type StoryboardSummary } from './api.ts';
 import { ActivityButton, ActivityNotes, useActivity } from './Activity.tsx';
 import Board from './Board.tsx';
+import { EngineMenu } from './engine.tsx';
 import { useBoardJob } from './NewStoryboard.tsx';
 import { checkStoryboard, shotName, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 import { upgradeStoryboard } from './upgrade.ts';
@@ -56,7 +57,7 @@ export default function StoryboardPage() {
 
   const patch = useCallback(async (change: StoryboardPatch) => {
     if (!doc) return;
-    try { setDoc(await boardApi.patch(doc.id, change)); } catch (e) { setError((e as Error).message); }
+    try { setDoc(await boardApi.patch(doc.id, change)); } catch (e) { setError((e as Error).message); throw e; }
   }, [doc?.id]);
   const refresh = useCallback(() => { if (name) loadDoc(name); loadShots().catch(() => undefined); }, [name, loadDoc, loadShots]);
 
@@ -109,6 +110,7 @@ export default function StoryboardPage() {
           <a href="/look-lab.html">Look lab</a>
         </nav>
         <div className="spacer" />
+        <EngineMenu />
         {boards && boards.length > 1 && (
           <select aria-label="Storyboard" value={name ?? ''} onChange={e => setName(e.target.value)}>
             {boards.map(b => <option key={b.name} value={b.name}>{b.title}</option>)}

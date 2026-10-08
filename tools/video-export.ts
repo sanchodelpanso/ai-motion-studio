@@ -1,3 +1,4 @@
+import { voiceTrackMatches } from '../src/storyboard/voice-timing.ts';
 // A storyboard video: the page renders and encodes the frames (H.264, Annex B) and streams them here in order;
 // ffmpeg then copies that stream into an MP4 with the voice-over and its subtitles. Files go to renders/video/.
 import { spawn } from 'node:child_process';
@@ -28,6 +29,8 @@ interface Session {
   stream: WriteStream;
   bytes: number;
   touched: number;
+  boardVersion: string;
+  voiceBuilt?: number;
 }
 
 const sessions = new Map<string, Session>();
@@ -55,17 +58,19 @@ export async function startVideo(request: VideoRequest): Promise<{ id: string }>
   if (!Number.isInteger(fps) || fps < 12 || fps > 60) throw fail(400, 'Frames per second must be 12 to 60.');
   const doc = await readStoryboard(request.board);
   if (!(from >= 0 && to > from && to <= doc.duration + 0.001)) throw fail(400, `The range must lie within the storyboard's ${doc.duration} s.`);
-  if (request.volume !== undefined) {
-    if (!(request.volume >= 0 && request.volume <= 2)) throw fail(400, 'The voice-over volume must be 0 to 2.');
+  let voiceBuilt: number | undefined;
+  if (request.volume !== undefined || request.subtitles) {
+    if (request.volume !== undefined && !(request.volume >= 0 && request.volume <= 2)) throw fail(400, 'The voice-over volume must be 0 to 2.');
     const manifest = await readVoiceManifest(boardVoiceDir(request.board));
-    if (!manifest?.track) throw fail(400, 'There is no voice-over yet. Generate it, or export without it.');
+    if (!voiceTrackMatches(doc, manifest, { settings: false })) throw fail(400, 'Generate the current narration before exporting with voice-over.');
+    voiceBuilt = manifest?.built;
   }
   const missing = await ffmpegMissing();
   if (missing) throw fail(503, missing);
   const dir = await mkdtemp(path.join(os.tmpdir(), 'cs-motion-video-'));
   const video = path.join(dir, 'video.h264');
   const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-  sessions.set(id, { id, request, dir, video, stream: createWriteStream(video), bytes: 0, touched: Date.now() });
+  sessions.set(id, { id, request, dir, video, stream: createWriteStream(video), bytes: 0, touched: Date.now(), boardVersion: JSON.stringify(doc), voiceBuilt });
   return { id };
 }
 
@@ -113,6 +118,8 @@ export async function finishVideo(id: string): Promise<VideoFile> {
     const codecs = ['-c:v', 'copy'];
     const voiceDir = boardVoiceDir(r.board);
     const manifest = await readVoiceManifest(voiceDir);
+    const currentDoc = await readStoryboard(r.board);
+    if ((r.volume !== undefined || r.subtitles) && (!voiceTrackMatches(currentDoc, manifest, { settings: false }) || manifest?.built !== s.voiceBuilt || JSON.stringify(currentDoc) !== s.boardVersion)) throw fail(409, 'The voice-over no longer matches this edit. Regenerate it before exporting.');
     if (r.volume !== undefined && manifest?.track) {
       inputs.push('-ss', r.from.toFixed(3), '-t', duration.toFixed(3), '-i', path.join(voiceDir, manifest.track));
       maps.push('-map', '1:a:0');

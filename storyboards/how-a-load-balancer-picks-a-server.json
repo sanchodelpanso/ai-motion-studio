@@ -75,9 +75,16 @@
         "transition": "Fade in"
       },
       "narration": [
-        "One server can't handle every request, so sites run several behind a load balancer, which sends each request to one of them.",
-        "But which one?",
         {
+          "id": "mymr3zl",
+          "say": "One server can't handle every request, so sites run several behind a load balancer, which sends each request to one of them."
+        },
+        {
+          "id": "msey2fa",
+          "say": "But which one?"
+        },
+        {
+          "id": "mdrqcaq",
           "pause": "the balancer holds a request, three possible paths lit",
           "weight": 3
         }
@@ -164,9 +171,16 @@
         "transition": "Cut"
       },
       "narration": [
-        "The simplest rule is round robin: take turns.",
-        "Request one goes to A, two to B, three to C, then back to A.",
         {
+          "id": "m73oy9u",
+          "say": "The simplest rule is round robin: take turns."
+        },
+        {
+          "id": "mcxe430",
+          "say": "Request one goes to A, two to B, three to C, then back to A."
+        },
+        {
+          "id": "madnest",
           "pause": "hold on the rotation A, B, C, A",
           "weight": 3
         }
@@ -253,10 +267,20 @@
         "transition": "Cut"
       },
       "narration": [
-        "Now say B is slow.",
-        "Round robin never checks, so B still gets every third request.",
-        "Its line grows while A and C keep up easily.",
         {
+          "id": "md2nofo",
+          "say": "Now say B is slow."
+        },
+        {
+          "id": "mvt26cz",
+          "say": "Round robin never checks, so B still gets every third request."
+        },
+        {
+          "id": "mcnpboy",
+          "say": "Its line grows while A and C keep up easily."
+        },
+        {
+          "id": "m2j2k1x",
           "pause": "hold on B's line of three against A's one and C's none",
           "weight": 3
         }
@@ -337,11 +361,24 @@
         "transition": "Cut"
       },
       "narration": [
-        "Least connections instead counts each server's requests in progress: A has one, B three, C none.",
-        "The new request goes to C.",
-        "Then A finishes, and the next one goes to A.",
-        "B gets nothing until it catches up.",
         {
+          "id": "ms1f5lx",
+          "say": "Least connections instead counts each server's requests in progress: A has one, B three, C none."
+        },
+        {
+          "id": "mw93xv7",
+          "say": "The new request goes to C."
+        },
+        {
+          "id": "mep6ks2",
+          "say": "Then A finishes, and the next one goes to A."
+        },
+        {
+          "id": "m04i0hl",
+          "say": "B gets nothing until it catches up."
+        },
+        {
+          "id": "msczuce",
           "pause": "hold on B's untouched backlog while A and C share the new work",
           "weight": 2
         }
@@ -434,10 +471,20 @@
         "transition": "Cut"
       },
       "narration": [
-        "Does balancing make servers faster?",
-        "No: B is as slow as ever.",
-        "The balancer only chooses where requests go, and keeps work off the slow server.",
         {
+          "id": "mhfydfv",
+          "say": "Does balancing make servers faster?"
+        },
+        {
+          "id": "mein7j1",
+          "say": "No: B is as slow as ever."
+        },
+        {
+          "id": "mt66xnu",
+          "say": "The balancer only chooses where requests go, and keeps work off the slow server."
+        },
+        {
+          "id": "mu387vt",
           "pause": "hold on new requests flowing to A and C",
           "weight": 2
         }

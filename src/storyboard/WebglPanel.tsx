@@ -7,7 +7,7 @@ import { LookRenderer } from '../look-renderer/LookRenderer.ts';
 import { MAX_WEBGL_FRAMES, sourceKey, webglApi, withAdditions, type WebglRender, type WebglSource, type WebglStatus } from '../look-renderer/renders.ts';
 import type { Look, Scene } from '../look-renderer/schema.ts';
 import { validateLook, validateScene } from '../look-renderer/validate.ts';
-import { EnginePicker, useEngine } from './engine.tsx';
+import { EngineNote, useEngine } from './engine.tsx';
 import { took, usd } from './run-state.tsx';
 import { blockingFrames, drawSketch } from './sketches/index.ts';
 import { beatsOf, durationOf, type StoryboardDoc } from './types.ts';
@@ -266,7 +266,7 @@ export default function WebglPanel({ source, doc, drawn, hashes, current, label,
           {withRecipe.map(r => <option key={r.id} value={r.id}>Take #{r.n}'s ({when(r.at)})</option>)}
         </select></label>
       </div>
-      <EnginePicker choice={choice} disabled={!!job} />
+      <EngineNote choice={choice} />
       <div className="actions">
         {job
           ? <button className="go stop" onClick={stop}>Stop</button>

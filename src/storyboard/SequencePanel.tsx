@@ -3,7 +3,7 @@
 // and a render cuts it into each scene's take, which the storyboard, the cards and the video export play.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MAX_SEQUENCE_FRAMES, TAKE_PRESETS, blenderShotApi, sequenceApi, sequenceBudget, shotApi, type SequenceStatus, type ShotEngine, type ShotVersion, type TakeDone, type TakeJob } from './api.ts';
-import { ENGINE_LABEL, EnginePicker, store, useEngine } from './engine.tsx';
+import { ENGINE_LABEL, EngineNote, store, useEngine } from './engine.tsx';
 import { RunLog, took, usd, useShotRun } from './run-state.tsx';
 import { noteSpan } from './prompt.ts';
 import { blockingFrames } from './sketches/index.ts';
@@ -255,7 +255,7 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
                       <b className="mono">{n.n}</b>
                       <button type="button" className="quiet" onClick={() => { onSelectNote(n.id); onSeekTime(n.start); }} title="Play from here">{timecodeTenths(n.start)}–{timecodeTenths(n.end)}</button>
                       <span className="hint">{span.where} · frames {span.first}–{span.last}</span>
-                      <span className={`badge${n.done ? '' : ' new'}`}>{n.done ? n.done.run !== undefined ? 'Addressed' : 'Done' : 'Open'}</span>
+                      <span className={`badge${n.done ? '' : ' new'}`}>{n.done ? n.done.run !== undefined ? 'Addressed' : 'Done' : n.declined ? 'Declined' : 'Open'}</span>
                       <span className="row-actions">
                         {editing?.id !== n.id && <button type="button" className="quiet" onClick={() => setEditing({ id: n.id, text: n.text })}>Edit</button>}
                         {n.done
@@ -271,6 +271,7 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
                         <div className="actions"><button type="button" className="go" onClick={saveEdit} disabled={!editing.text.trim()}>Save</button><button type="button" className="quiet" onClick={() => setEditing(null)}>Cancel</button></div>
                       </div>
                       : <p className="note-text">{n.text}</p>}
+                    {!n.done && n.declined && <p className="note-reply"><span className="hint">Declined · {when(n.declined.at)}: </span>{n.declined.reason}</p>}
                     {n.done?.reply && <p className="note-reply"><span className="hint">{run ? `${ENGINE_LABEL[run.engine as ShotEngine] ?? run.engine} · ${when(run.at)}: ` : 'The run: '}</span>{n.done.reply}</p>}
                   </li>
                 );
@@ -300,7 +301,7 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
         )}
         {built && status?.exists && status.source === false && <p className="hint">This video was built before sources. Tick Start over to build it again from source: then a revision reads one shot instead of all of them, and the look can be restyled layer by layer.</p>}
 
-        <EnginePicker choice={choice} disabled={!!job} />
+        <EngineNote choice={choice} />
 
         <div className="actions">
           {busy

@@ -43,6 +43,15 @@ const land = (s, t, k = .2) => s < t ? 0 : k * Math.exp(-(s - t) * 9) * Math.cos
 const shake = (s, t, amp = 14, d = .3) => s < t || s > t + d ? 0 : amp * (1 - (s - t) / d) * Math.sin((s - t) * 70);
 const count = (s, t0, t1, from, to) => Math.round(lerp(from, to, eio(seg(s, t0, t1))));
 function hash(a, b = 0) { let n = Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263); n = Math.imul(n ^ (n >>> 13), 1274126177); n ^= n >>> 16; return (n >>> 0) / 4294967296; }
+// Inspect: a drawn part and where it lands, as fractions of the canvas, through every transform in effect.
+function __node(c, type, x, y, w, h, label) {
+  const tree = globalThis.__TREE;
+  if (!tree || !(c.globalAlpha > 0)) return;
+  const m = c.getTransform(), xs = [], ys = [];
+  for (const [px, py] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) { xs.push(m.a * px + m.c * py + m.e); ys.push(m.b * px + m.d * py + m.f); }
+  const cw = c.canvas.width, ch = c.canvas.height, x0 = Math.min(...xs), y0 = Math.min(...ys);
+  tree.push({ type, label: label == null ? '' : String(label), bounds: [x0 / cw, y0 / ch, (Math.max(...xs) - x0) / cw, (Math.max(...ys) - y0) / ch] });
+}
 const __L0 = {};
 function __look() { try { return typeof LOOK === 'undefined' || !LOOK ? __L0 : LOOK; } catch (e) { return __L0; } }
 function __shadow(dy) { const o = __look().shadow; return o === false || o === 0 ? null : Array.isArray(o) ? o : [0, dy]; }
@@ -59,6 +68,7 @@ function box(c, x, y, w, h, o = {}) {
   const { fill = P.ink, label = null, txt = P.ind, fs = null, font = FD, sc = 1, sx = 1, sq = 0, rot = 0, a = 1, r = __look().r ?? 16, shadow = true, outline = null, lw = 5, dash = false } = o;
   if (a <= 0 || sc <= 0) return;
   c.save(); c.globalAlpha *= Math.min(1, a); c.translate(x, y); c.rotate(rot); c.scale(sc * sx * (1 + sq), sc * (1 - sq));
+  __node(c, 'box', -w / 2, -h / 2, w, h, label);
   const R = Math.max(0, Math.min(r, w / 2, h / 2));
   if (dash) { c.setLineDash([12, 10]); c.strokeStyle = P.muted; c.lineWidth = 4; rr(c, -w / 2, -h / 2, w, h, R); c.stroke(); c.restore(); return; }
   const so = shadow && __shadow(Math.min(8, h * .07));
@@ -72,6 +82,7 @@ function dot(c, x, y, r, o = {}) {
   const { fill = P.ink, a = 1, shadow = true, outline = null, lw = 4 } = o;
   if (a <= 0 || !(r > 0)) return;
   c.save(); c.globalAlpha *= Math.min(1, a);
+  __node(c, 'dot', x - r, y - r, r * 2, r * 2);
   const so = shadow && __shadow(Math.min(8, r * .12));
   if (so) { c.fillStyle = P.shadow; c.beginPath(); c.arc(x + so[0], y + so[1], r, 0, Math.PI * 2); c.fill(); }
   c.fillStyle = fill; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); __ink(c);
@@ -85,6 +96,7 @@ function kin(c, text, x, y, s, t0, o = {}) {
   c.save(); c.font = FD(size); c.textBaseline = 'middle'; c.textAlign = 'center';
   const ga = c.globalAlpha, sp = size * .3, ws = words.map(w => c.measureText(w).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
   let xx = align === 'center' ? x - tot / 2 : align === 'right' ? x - tot : x;
+  __node(c, 'text', xx, y - size * .78, tot, size * 1.56, text);
   const oa = 1 - seg(s, out, out + .25);
   if (plate) { c.globalAlpha = ga * seg(s, t0, t0 + .2) * oa * .9; c.fillStyle = P.deep; rr(c, xx - 28, y - size * .78, tot + 56, size * 1.56, Math.min(18, __look().r ?? 18)); c.fill(); }
   words.forEach((w, k) => {
@@ -105,6 +117,8 @@ function typeOn(c, text, x, y, s, t0, o = {}) {
   text = String(text);
   const n = Math.min(text.length, Math.floor((s - t0) * cps)), shown = text.slice(0, n);
   c.save(); c.font = (mono ? FM : FD)(size, weight); c.fillStyle = col; c.textAlign = align; c.textBaseline = 'middle';
+  const tw = c.measureText(text).width;
+  __node(c, 'text', align === 'center' ? x - tw / 2 : align === 'right' ? x - tw : x, y - size * .6, tw, size * 1.2, text);
   c.fillText(shown, x, y);
   if (caret && (n < text.length || Math.floor(s * 2) % 2 === 0)) {
     const w = c.measureText(shown).width, at = align === 'left' ? x + w + 4 : align === 'right' ? x + 4 : x + w / 2 + 4;
@@ -119,6 +133,7 @@ function pill(c, text, x, y, sc, o = {}) {
   c.save(); c.globalAlpha *= Math.min(1, a); c.font = font(size);
   const w = c.measureText(text).width + size * 1.3, h = size * 1.8, x0 = align === 'right' ? -w : align === 'left' ? 0 : -w / 2, R = Math.min(h / 2, __look().r ?? h), so = __shadow(6);
   c.translate(x, y); c.rotate(rot); c.scale(sc, sc);
+  __node(c, 'pill', x0, -h / 2, w, h, text);
   if (so) { c.fillStyle = P.shadow; rr(c, x0 + so[0], -h / 2 + so[1], w, h, R); c.fill(); }
   c.fillStyle = fill; rr(c, x0, -h / 2, w, h, R); c.fill(); __ink(c);
   c.fillStyle = txt; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, x0 + w / 2, 2);
@@ -130,6 +145,7 @@ function arrow(c, x0, y0, x1, y1, p, o = {}) {
   p = Math.min(1, p);
   const mx = (x0 + x1) / 2 - (y1 - y0) * bend, my = (y0 + y1) / 2 + (x1 - x0) * bend;
   const at = t => [(1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * x1, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y1];
+  { const e = at(p), ax = Math.min(x0, e[0]), ay = Math.min(y0, e[1]); __node(c, 'arrow', ax - lw, ay - lw, Math.abs(e[0] - x0) + 2 * lw, Math.abs(e[1] - y0) + 2 * lw); }
   c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.lineJoin = 'round';
   if (dash) c.setLineDash(dash);
   c.beginPath(); c.moveTo(x0, y0);

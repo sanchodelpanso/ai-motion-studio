@@ -231,6 +231,8 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     };
     /** Connect each of these scenes to the one before, in order: one may carry on from a scene just connected. */
     const revised = new Set<string>();
+    /** Notes a revision declined, by number: why. They stay open, with the reason shown. */
+    const declined = new Map<number, string>();
     const connectAll = async (which: string[], pictures: boolean) => {
       for (const id of which) {
         const index = doc.scenes.findIndex(s => s.id === id), prev = doc.scenes[index - 1].id;
@@ -259,7 +261,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
           const plan = !directed && staging === 'keep' && doc.animatic?.compiled ? doc.mockPlan?.scenes[id]?.plan : undefined;
           const mock = !directed && staging === 'keep' && !plan ? doc.animatic?.scenes[id] : undefined;
           const shown = staging === 'keep' ? input.frames?.[id] : undefined;
-          const fix = kind === 'fix' ? `What the creator said about this scene, watching the video (it wins over the defaults above, never over the beats, the words on screen or Must keep):\n${reviseFor[id].join('\n')}${direction ? `\n\n${direction}` : ''}` : '';
+          const fix = kind === 'fix' ? `What the creator said about this scene, watching the video. It wins over the defaults above, the colour language and this scene's Must keep: where a note contradicts a Must keep line, follow the note and change only what it asks. It never changes the beats, their times or the words on screen. If you still cannot make a note's change, keep the code otherwise as it is and put a first line \`// Declined note <n>: <one plain sentence why>\`, one such line per note you declined:\n${reviseFor[id].join('\n')}${direction ? `\n\n${direction}` : ''}` : '';
           const prompt = fix ? scenePrompt({ doc: lookDoc, index, style, direction: fix, styled: true, refs: Math.min(SCENE_REFS, refs.length), current: codes[id].code, ...(directed && { shots }) }) : scenePrompt({
             doc: lookDoc, index, style, direction: direction || undefined, styled: true, refs: Math.min(SCENE_REFS, refs.length),
             ...(directed && { shots }), ...(plan && { plan: JSON.stringify(plan), stage: staging }), ...(mock && { current: mock, keepBlocking: true }),
@@ -270,6 +272,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
           // A scene drawn again is drawn on its own: it is no longer connected, unless it is connected again.
           await keep(id, code, false);
           revised.add(id);
+          for (const m of code.matchAll(/^\s*\/\/\s*Declined note (\d+):\s*(.+)$/gm)) declined.set(Number(m[1]), m[2].trim());
         } catch (e) { await failed(id, e); }
         finally { current.drawing = current.drawing.filter(x => x !== id); }
       };
@@ -288,12 +291,16 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
         if (cuts.length) { current.phase = 'connect'; await connectAll(cuts, true); }
         // A note is addressed once everything it touched was redrawn; it says what was done, and can be reopened.
         const failed = new Set(current.failed.map(f => f.scene)), sc = (id: string) => `SC ${pad2(doc.scenes.findIndex(s => s.id === id) + 1)}`;
-        const fixed = new Map(fixing.filter(w => [...w.revise.map(r => r.scene), ...w.cuts].every(id => !failed.has(id))).map(w => [w.note.id,
+        const fixed = new Map(fixing.filter(w => !declined.has(w.note.n) && [...w.revise.map(r => r.scene), ...w.cuts].every(id => !failed.has(id))).map(w => [w.note.id,
           `In 2D, ${look.name}: ${[...w.revise.map(r => `revised ${sc(r.scene)} at ${r.from.toFixed(1)}–${r.to.toFixed(1)} s`), ...w.cuts.map(c => `connected ${sc(c)} to the scene before`)].join('; ')}.`]));
-        if (fixed.size) await updateStoryboard(doc.id, b => {
+        if (fixed.size || declined.size) await updateStoryboard(doc.id, b => {
           if (!b?.sequence?.notes) return b!;
           const at = Date.now();
-          return { ...b, sequence: { ...b.sequence, notes: b.sequence.notes.map(n => fixed.has(n.id) && !n.done ? { ...n, done: { at, reply: fixed.get(n.id)! } } : n) } };
+          return { ...b, sequence: { ...b.sequence, notes: b.sequence.notes.map(n => {
+            if (n.done) return n;
+            if (fixed.has(n.id)) { const { declined: _, ...rest } = n; return { ...rest, done: { at, reply: fixed.get(n.id)! } }; }
+            return declined.has(n.n) && fixing.some(w => w.note.id === n.id) ? { ...n, declined: { at, reason: `In 2D, ${look.name}: ${declined.get(n.n)!}` } } : n;
+          }) } };
         });
       }
     }

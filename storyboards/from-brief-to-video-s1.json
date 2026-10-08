@@ -108,13 +108,23 @@
         "transition": "Fade in"
       },
       "narration": [
-        "Type a teaching brief, and an eight-minute explainer video comes out.",
-        "It is easy to picture one big prompt, and one model making the whole thing in a single pass.",
         {
+          "id": "mid8bi8",
+          "say": "Type a teaching brief, and an eight-minute explainer video comes out."
+        },
+        {
+          "id": "mhwnc3q",
+          "say": "It is easy to picture one big prompt, and one model making the whole thing in a single pass."
+        },
+        {
+          "id": "mmlus3v",
           "pause": "one prompt flows into one model box and a finished film appears",
           "weight": 4
         },
-        "So what really happens between the brief and the video?"
+        {
+          "id": "m7wrnmu",
+          "say": "So what really happens between the brief and the video?"
+        }
       ],
       "visuals": [
         "0.0s A brief document on the left, an empty video frame on the right",
@@ -183,13 +193,23 @@
         "transition": "Cut"
       },
       "narration": [
-        "In CS Motion, the brief passes through five layers.",
-        "A plan. A cheap sketch. Human review. A look. And production.",
         {
+          "id": "mzba9cn",
+          "say": "In CS Motion, the brief passes through five layers."
+        },
+        {
+          "id": "mgzd06v",
+          "say": "A plan. A cheap sketch. Human review. A look. And production."
+        },
+        {
+          "id": "mnn9myf",
           "pause": "the five layers hold in order, brief at one end and video at the other",
           "weight": 3
         },
-        "There are many narrow model calls, not one big one, and each result is checked before the next layer uses it."
+        {
+          "id": "mp28bak",
+          "say": "There are many narrow model calls, not one big one, and each result is checked before the next layer uses it."
+        }
       ],
       "visuals": [
         "0.0s The one-prompt picture shrinks into the top-left corner; the brief sits at the left edge",
@@ -281,14 +301,27 @@
         "transition": "Cut"
       },
       "narration": [
-        "You might expect the model's answer to go straight into the video.",
         {
+          "id": "m2drm6d",
+          "say": "You might expect the model's answer to go straight into the video."
+        },
+        {
+          "id": "ml7g7sq",
           "pause": "the amber draft slides along the direct path, which is then crossed out",
           "weight": 3
         },
-        "Instead, the answer is treated as a draft.",
-        "It is checked, rebuilt or compiled, and only then used.",
-        "Think of it like input typed by a stranger into a web form."
+        {
+          "id": "mipn1a4",
+          "say": "Instead, the answer is treated as a draft."
+        },
+        {
+          "id": "me59a38",
+          "say": "It is checked, rebuilt or compiled, and only then used."
+        },
+        {
+          "id": "mrf1j0k",
+          "say": "Think of it like input typed by a stranger into a web form."
+        }
       ],
       "visuals": [
         "0.0s A model box emits an amber draft; a dashed direct path labelled 'used as is' leads to the video",
@@ -377,9 +410,18 @@
         "transition": "Cut"
       },
       "narration": [
-        "Everything about one video lives in one file: a storyboard, written in JSON.",
-        "It holds the plan, and the production state of every scene.",
-        "Edits from review are kept in a second file with the same id, in a revisions folder."
+        {
+          "id": "md2an1f",
+          "say": "Everything about one video lives in one file: a storyboard, written in JSON."
+        },
+        {
+          "id": "m5zkn91",
+          "say": "It holds the plan, and the production state of every scene."
+        },
+        {
+          "id": "m4kua7y",
+          "say": "Edits from review are kept in a second file with the same id, in a revisions folder."
+        }
       ],
       "visuals": [
         "0.0s The layer stack appears briefly with Plan lit, then gives way to one file icon labelled storyboards/<id>.json",
@@ -451,11 +493,26 @@
         "transition": "Cut"
       },
       "narration": [
-        "Planning sends three things to a model.",
-        "The brief.",
-        "Eight evidence cards: short rules, from research, on how people learn from words and pictures.",
-        "And a planning procedure to work through.",
-        "You pick the model: Claude Code, Codex, or a local Ollama model."
+        {
+          "id": "my40zu4",
+          "say": "Planning sends three things to a model."
+        },
+        {
+          "id": "mcrp2np",
+          "say": "The brief."
+        },
+        {
+          "id": "mojv7zh",
+          "say": "Eight evidence cards: short rules, from research, on how people learn from words and pictures."
+        },
+        {
+          "id": "mumxmum",
+          "say": "And a planning procedure to work through."
+        },
+        {
+          "id": "mxpd3xf",
+          "say": "You pick the model: Claude Code, Codex, or a local Ollama model."
+        }
       ],
       "visuals": [
         "0.0s A model box in the centre with an empty input tray",
@@ -540,14 +597,27 @@
         "transition": "Cut"
       },
       "narration": [
-        "A hash is a short fingerprint of some text: change one letter, and the fingerprint changes.",
-        "The plan is stamped with a hash of exactly the instructions it was given.",
-        "Those instructions are saved under that hash.",
         {
+          "id": "mg07gbb",
+          "say": "A hash is a short fingerprint of some text: change one letter, and the fingerprint changes."
+        },
+        {
+          "id": "m24dw63",
+          "say": "The plan is stamped with a hash of exactly the instructions it was given."
+        },
+        {
+          "id": "mqik4gh",
+          "say": "Those instructions are saved under that hash."
+        },
+        {
+          "id": "mfyqro5",
           "pause": "a line joins the plan's stamp to the saved instructions",
           "weight": 3
         },
-        "So any plan can be traced back to what produced it."
+        {
+          "id": "mhbl69b",
+          "say": "So any plan can be traced back to what produced it."
+        }
       ],
       "visuals": [
         "0.0s A line of text with its short fingerprint beside it: a3f9c2",
@@ -632,14 +702,27 @@
         "transition": "Cut"
       },
       "narration": [
-        "The model also suggests how long each scene runs.",
-        "That guess is not trusted.",
-        "Timing is rebuilt from the narration, at about 2.4 words a second.",
         {
+          "id": "mi74jq4",
+          "say": "The model also suggests how long each scene runs."
+        },
+        {
+          "id": "m4gsfer",
+          "say": "That guess is not trusted."
+        },
+        {
+          "id": "m56vybo",
+          "say": "Timing is rebuilt from the narration, at about 2.4 words a second."
+        },
+        {
+          "id": "mwzcwcx",
           "pause": "36 words divided by 2.4 gives 15 seconds, replacing the model's 9",
           "weight": 3
         },
-        "Thirty-six words become fifteen seconds, whatever the model wrote."
+        {
+          "id": "mrxd8zc",
+          "say": "Thirty-six words become fifteen seconds, whatever the model wrote."
+        }
       ],
       "visuals": [
         "0.0s A scene card shows a duration field: 'model: 9 s'",
@@ -712,10 +795,22 @@
         "transition": "Cut"
       },
       "narration": [
-        "Planning a whole video can take minutes.",
-        "The browser talks to the Vite dev server, which serves the app while you work.",
-        "Long jobs run in a separate API process, written in Node, on port 5189.",
-        "The dev server starts it, and passes requests through to it."
+        {
+          "id": "mcty7c6",
+          "say": "Planning a whole video can take minutes."
+        },
+        {
+          "id": "mz6lsii",
+          "say": "The browser talks to the Vite dev server, which serves the app while you work."
+        },
+        {
+          "id": "m3c8eho",
+          "say": "Long jobs run in a separate API process, written in Node, on port 5189."
+        },
+        {
+          "id": "mzs6msh",
+          "say": "The dev server starts it, and passes requests through to it."
+        }
       ],
       "visuals": [
         "0.0s A browser page on the left with a long progress bar labelled 'planning: minutes'",
@@ -794,13 +889,23 @@
         "transition": "Cut"
       },
       "narration": [
-        "That split pays off while you work.",
-        "If the dev server restarts, the API process keeps running, and so does the job.",
         {
+          "id": "m28vqt1",
+          "say": "That split pays off while you work."
+        },
+        {
+          "id": "mbgy454",
+          "say": "If the dev server restarts, the API process keeps running, and so does the job."
+        },
+        {
+          "id": "mhstrc9",
           "pause": "the dev server blinks off and back on while the job's bar keeps filling",
           "weight": 3
         },
-        "When its own code changes, it restarts only once no job is running."
+        {
+          "id": "m0glf3b",
+          "say": "When its own code changes, it restarts only once no job is running."
+        }
       ],
       "visuals": [
         "0.0s The three boxes from before; a job's progress bar fills inside the API process",
@@ -873,9 +978,18 @@
         "transition": "Cut"
       },
       "narration": [
-        "Next, the plan becomes a sketch you can watch: the mock.",
-        "It must be cheap: you will watch it, change your mind, and watch again.",
-        "So a cheaper model plans it."
+        {
+          "id": "m9kyvhu",
+          "say": "Next, the plan becomes a sketch you can watch: the mock."
+        },
+        {
+          "id": "mdf3grv",
+          "say": "It must be cheap: you will watch it, change your mind, and watch again."
+        },
+        {
+          "id": "mt330io",
+          "say": "So a cheaper model plans it."
+        }
       ],
       "visuals": [
         "0.0s The layer stack appears with Sketch lit; the plan file sits at left and a grey sketch frame appears beside it",
@@ -943,14 +1057,27 @@
         "transition": "Cut"
       },
       "narration": [
-        "That model does not write drawing code.",
-        "It writes small JSON plans: the things on the frame, and timed steps that change them.",
-        "It plans six scenes in each call.",
         {
+          "id": "meo8ej1",
+          "say": "That model does not write drawing code."
+        },
+        {
+          "id": "mcolofb",
+          "say": "It writes small JSON plans: the things on the frame, and timed steps that change them."
+        },
+        {
+          "id": "mxoc6ok",
+          "say": "It plans six scenes in each call."
+        },
+        {
+          "id": "mvsld5i",
           "pause": "thirty scene cards group into five blocks of six, one call each",
           "weight": 3
         },
-        "A thirty-scene video takes five calls."
+        {
+          "id": "mtxkt3h",
+          "say": "A thirty-scene video takes five calls."
+        }
       ],
       "visuals": [
         "0.0s The cheaper model beside a block of drawing code, which is crossed out in grey",
@@ -1027,17 +1154,39 @@
         "transition": "Cut"
       },
       "narration": [
-        "Each small plan is checked before anything is drawn.",
-        "Is every thing inside the frame?",
-        "Does every step refer to a thing that exists?",
-        "Do any labels overlap?",
         {
+          "id": "matkrr1",
+          "say": "Each small plan is checked before anything is drawn."
+        },
+        {
+          "id": "mg6vg6p",
+          "say": "Is every thing inside the frame?"
+        },
+        {
+          "id": "mvixhxn",
+          "say": "Does every step refer to a thing that exists?"
+        },
+        {
+          "id": "mqxir7l",
+          "say": "Do any labels overlap?"
+        },
+        {
+          "id": "mm88mon",
           "pause": "the overlap check fails and the plan is held at the checker",
           "weight": 2
         },
-        "A failed plan goes back to the model once, with what was wrong.",
-        "It comes back fixed.",
-        "An overlap that remains is kept as an issue you can see and fix."
+        {
+          "id": "m3rvtve",
+          "say": "A failed plan goes back to the model once, with what was wrong."
+        },
+        {
+          "id": "m3iwqfh",
+          "say": "It comes back fixed."
+        },
+        {
+          "id": "m71al33",
+          "say": "An overlap that remains is kept as an issue you can see and fix."
+        }
       ],
       "visuals": [
         "0.0s Plan enters the checker",
@@ -1156,10 +1305,20 @@
         "transition": "Cut"
       },
       "narration": [
-        "Plans that pass go to a fixed compiler, which turns them into code that draws on a browser canvas.",
-        "The compiler is ordinary code, not a model.",
-        "So the same plan always gives the same drawing code.",
         {
+          "id": "mpmm0qa",
+          "say": "Plans that pass go to a fixed compiler, which turns them into code that draws on a browser canvas."
+        },
+        {
+          "id": "mutl9zt",
+          "say": "The compiler is ordinary code, not a model."
+        },
+        {
+          "id": "mimjh4p",
+          "say": "So the same plan always gives the same drawing code."
+        },
+        {
+          "id": "mgnlvam",
           "pause": "the same plan compiled twice gives two identical code blocks",
           "weight": 3
         }
@@ -1229,14 +1388,27 @@
         "transition": "Cut"
       },
       "narration": [
-        "Where a model does write code, it runs in a sandbox before it is saved.",
-        "The sandbox is Node's vm module, with a fake canvas and a time limit.",
-        "If the code throws or runs too long, the errors go back to the model to fix.",
         {
+          "id": "m980018",
+          "say": "Where a model does write code, it runs in a sandbox before it is saved."
+        },
+        {
+          "id": "mnxvccd",
+          "say": "The sandbox is Node's vm module, with a fake canvas and a time limit."
+        },
+        {
+          "id": "mi2svkv",
+          "say": "If the code throws or runs too long, the errors go back to the model to fix."
+        },
+        {
+          "id": "mk6ltfg",
           "pause": "the fixed code runs cleanly and turns teal",
           "weight": 3
         },
-        "Only code that runs is saved."
+        {
+          "id": "m4h0z6v",
+          "say": "Only code that runs is saved."
+        }
       ],
       "visuals": [
         "0.0s A model writes an amber code block; a sandbox box stands between it and a save folder",
@@ -1322,14 +1494,27 @@
         "transition": "Cut"
       },
       "narration": [
-        "This sketch is grey boxes, arrows and labels.",
-        "It is easy to think the final video is this, polished.",
         {
+          "id": "m6zoyu1",
+          "say": "This sketch is grey boxes, arrows and labels."
+        },
+        {
+          "id": "mjqsiif",
+          "say": "It is easy to think the final video is this, polished."
+        },
+        {
+          "id": "my2b0dz",
           "pause": "the arrow from the mock to a polished copy of its own layout is crossed out",
           "weight": 3
         },
-        "It is not. The mock fixes what each scene shows, and when: the beats, the words, and what must stay true.",
-        "A look can restage all of it, as long as it keeps those."
+        {
+          "id": "my101qb",
+          "say": "It is not. The mock fixes what each scene shows, and when: the beats, the words, and what must stay true."
+        },
+        {
+          "id": "mmv9gig",
+          "say": "A look can restage all of it, as long as it keeps those."
+        }
       ],
       "visuals": [
         "0.0s Grey mock",
@@ -1450,9 +1635,18 @@
         "transition": "Cut"
       },
       "narration": [
-        "Now a person watches the sketch and edits it.",
-        "Rewrite a sentence, move a beat, cut a scene.",
-        "Every edit to a planned scene is saved as a revision."
+        {
+          "id": "mq5ltyf",
+          "say": "Now a person watches the sketch and edits it."
+        },
+        {
+          "id": "mr3qzga",
+          "say": "Rewrite a sentence, move a beat, cut a scene."
+        },
+        {
+          "id": "mkokdxq",
+          "say": "Every edit to a planned scene is saved as a revision."
+        }
       ],
       "visuals": [
         "0.0s The layer stack with Review lit; a person icon watches the mock",
@@ -1521,13 +1715,23 @@
         "transition": "Cut"
       },
       "narration": [
-        "Say two tabs are open on the same scene, both at revision three.",
-        "One tab saves, and the scene becomes revision four.",
         {
+          "id": "m800lvw",
+          "say": "Say two tabs are open on the same scene, both at revision three."
+        },
+        {
+          "id": "mm64qoz",
+          "say": "One tab saves, and the scene becomes revision four."
+        },
+        {
+          "id": "m9yqlct",
           "pause": "tab B still shows revision three",
           "weight": 3
         },
-        "The other tab is still on revision three, so its edit is refused instead of overwriting the newer one."
+        {
+          "id": "m01cexq",
+          "say": "The other tab is still on revision three, so its edit is refused instead of overwriting the newer one."
+        }
       ],
       "visuals": [
         "0.0s Two browser tabs, A and B, both show the same scene at r3; the saved scene sits between them",
@@ -1607,9 +1811,18 @@
         "transition": "Cut"
       },
       "narration": [
-        "Next comes the look: how the video is drawn, like chalk on a board, or paper cut-outs.",
-        "To try a look in 2D, a model writes a style in that look.",
-        "Then it redraws scenes you choose, from the mock."
+        {
+          "id": "m9ohee1",
+          "say": "Next comes the look: how the video is drawn, like chalk on a board, or paper cut-outs."
+        },
+        {
+          "id": "mjqjzzu",
+          "say": "To try a look in 2D, a model writes a style in that look."
+        },
+        {
+          "id": "mce561x",
+          "say": "Then it redraws scenes you choose, from the mock."
+        }
       ],
       "visuals": [
         "0.0s The layer stack with Look lit; the row of mock scenes along the bottom",
@@ -1682,13 +1895,23 @@
         "transition": "Cut"
       },
       "narration": [
-        "The mock itself is never changed.",
         {
+          "id": "m3zjhrw",
+          "say": "The mock itself is never changed."
+        },
+        {
+          "id": "mytva5m",
           "pause": "a chalk look and a paper look branch out of the locked mock, each staged its own way",
           "weight": 3
         },
-        "Every look, in 2D or 3D, is made from that one mock, and keeps what it pins down.",
-        "Swap the look, and the explanation stays."
+        {
+          "id": "mdikwcv",
+          "say": "Every look, in 2D or 3D, is made from that one mock, and keeps what it pins down."
+        },
+        {
+          "id": "m4rvoa8",
+          "say": "Swap the look, and the explanation stays."
+        }
       ],
       "visuals": [
         "0.0s Mock locked, three pins",
@@ -1775,8 +1998,14 @@
         "transition": "Cut"
       },
       "narration": [
-        "For 3D, the tool uses Blender: a free app for building, animating and rendering 3D scenes.",
-        "3D shots are built in Blender, but not by hand."
+        {
+          "id": "maox5sf",
+          "say": "For 3D, the tool uses Blender: a free app for building, animating and rendering 3D scenes."
+        },
+        {
+          "id": "mhqlcv5",
+          "say": "3D shots are built in Blender, but not by hand."
+        }
       ],
       "visuals": [
         "0.0s A Blender window: a 3D viewport with a cube, a camera and a light",
@@ -1841,9 +2070,18 @@
         "transition": "Cut"
       },
       "narration": [
-        "An agent is a model that works in steps, calling tools as it goes.",
-        "An MCP server is where those tools come from: a program that lists what it can do, and carries out each call.",
-        "Here, the MCP server acts inside Blender, so agents build each shot."
+        {
+          "id": "m9gj41v",
+          "say": "An agent is a model that works in steps, calling tools as it goes."
+        },
+        {
+          "id": "mlf1ysu",
+          "say": "An MCP server is where those tools come from: a program that lists what it can do, and carries out each call."
+        },
+        {
+          "id": "msj6k2p",
+          "say": "Here, the MCP server acts inside Blender, so agents build each shot."
+        }
       ],
       "visuals": [
         "0.0s An agent box with a loop: think, call a tool, read the result",
@@ -1920,13 +2158,23 @@
         "transition": "Cut"
       },
       "narration": [
-        "Each shot can be its own file.",
-        "Or the whole video can be one Blender file, with a range of frames for each scene.",
         {
+          "id": "m4d35oh",
+          "say": "Each shot can be its own file."
+        },
+        {
+          "id": "mtzq0v1",
+          "say": "Or the whole video can be one Blender file, with a range of frames for each scene."
+        },
+        {
+          "id": "mmspsqv",
           "pause": "a playhead crosses the timeline, lighting each scene's range",
           "weight": 3
         },
-        "Scene one owns the first range, scene two the next, and so on down the timeline."
+        {
+          "id": "mhtr0ve",
+          "say": "Scene one owns the first range, scene two the next, and so on down the timeline."
+        }
       ],
       "visuals": [
         "0.0s Three separate Blender file icons, one per shot",
@@ -1998,9 +2246,18 @@
         "transition": "Cut"
       },
       "narration": [
-        "There is also a second route, made for computer science animations.",
-        "A separate scene format, written in JSON, is rendered in the browser with Three.js, a 3D library for the web.",
-        "Agents author these animations through their own MCP tools."
+        {
+          "id": "m5pq3ay",
+          "say": "There is also a second route, made for computer science animations."
+        },
+        {
+          "id": "m341005",
+          "say": "A separate scene format, written in JSON, is rendered in the browser with Three.js, a 3D library for the web."
+        },
+        {
+          "id": "m2qdsuf",
+          "say": "Agents author these animations through their own MCP tools."
+        }
       ],
       "visuals": [
         "0.0s Two routes branch from 3D: Blender, and a second route",
@@ -2068,8 +2325,14 @@
         "transition": "Cut"
       },
       "narration": [
-        "Last comes production, starting with the voice.",
-        "The narration is spoken locally with Kokoro, a text-to-speech model that runs on your own machine."
+        {
+          "id": "ml9wenh",
+          "say": "Last comes production, starting with the voice."
+        },
+        {
+          "id": "mx7bxqc",
+          "say": "The narration is spoken locally with Kokoro, a text-to-speech model that runs on your own machine."
+        }
       ],
       "visuals": [
         "0.0s The layer stack with Production lit; narration text beside it",
@@ -2129,12 +2392,28 @@
         "transition": "Cut"
       },
       "narration": [
-        "Export takes three steps, in two places.",
-        "In the browser, every frame is drawn, one after another.",
-        "Then the frames are encoded into H.264 video by WebCodecs, the browser's built-in encoder.",
-        "The encoded frames stream to the dev server.",
-        "There, ffmpeg muxes them with the voice-over and subtitles: it weaves all three into one MP4 file.",
         {
+          "id": "m0jbj4v",
+          "say": "Export takes three steps, in two places."
+        },
+        {
+          "id": "mo0d8q3",
+          "say": "In the browser, every frame is drawn, one after another."
+        },
+        {
+          "id": "mj8wro8",
+          "say": "Then the frames are encoded into H.264 video by WebCodecs, the browser's built-in encoder."
+        },
+        {
+          "id": "m6apxtc",
+          "say": "The encoded frames stream to the dev server."
+        },
+        {
+          "id": "mdv3dp0",
+          "say": "There, ffmpeg muxes them with the voice-over and subtitles: it weaves all three into one MP4 file."
+        },
+        {
+          "id": "mzp1sj8",
           "pause": "hold on both places, the stream between them, and the finished MP4 file",
           "weight": 3
         }
@@ -2244,13 +2523,23 @@
         "transition": "Cut"
       },
       "narration": [
-        "So, back to that single prompt.",
         {
+          "id": "mtv9gsu",
+          "say": "So, back to that single prompt."
+        },
+        {
+          "id": "moh3dfb",
           "pause": "the opening one-prompt picture beside the five-layer stack",
           "weight": 3
         },
-        "There is no one prompt.",
-        "There are many narrow calls, and around each, something firmer: a hash, a timing rule, a checker, a compiler, a sandbox, a revision."
+        {
+          "id": "mj4xiti",
+          "say": "There is no one prompt."
+        },
+        {
+          "id": "mhxy49q",
+          "say": "There are many narrow calls, and around each, something firmer: a hash, a timing rule, a checker, a compiler, a sandbox, a revision."
+        }
       ],
       "visuals": [
         "0.0s The one-prompt picture from the opening returns at the left",
@@ -2325,13 +2614,32 @@
         "transition": "Fade out at end"
       },
       "narration": [
-        "A plan, written with evidence.",
-        "A cheap sketch, checked and compiled.",
-        "Review by a person, with revisions.",
-        "A look, in 2D or 3D, over a mock that never changes.",
-        "Then voice and export.",
-        "Each layer exists to hold the model's output in check before the next layer relies on it.",
         {
+          "id": "mx15bmt",
+          "say": "A plan, written with evidence."
+        },
+        {
+          "id": "mos1wrn",
+          "say": "A cheap sketch, checked and compiled."
+        },
+        {
+          "id": "m5vpkyb",
+          "say": "Review by a person, with revisions."
+        },
+        {
+          "id": "ms13jp9",
+          "say": "A look, in 2D or 3D, over a mock that never changes."
+        },
+        {
+          "id": "mhu809m",
+          "say": "Then voice and export."
+        },
+        {
+          "id": "mtsu6vq",
+          "say": "Each layer exists to hold the model's output in check before the next layer relies on it."
+        },
+        {
+          "id": "mz5ybci",
           "pause": "teal gates hold between every pair of layers, brief to video",
           "weight": 3
         }

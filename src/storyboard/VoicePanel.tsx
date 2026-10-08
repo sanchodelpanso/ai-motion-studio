@@ -1,7 +1,10 @@
+import { DEFAULT_VOICES, MAX_DELIVERY_CHARS, PREVIEW_TEXT, QWEN_VOICES, engineOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
+import VoiceSection from './VoiceSection.tsx';
+import { clipMatches, voiceTrackMatches } from './voice-timing.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { voiceApi, voiceUrl, type SpokenClip, type VoiceStatus } from '../voice/api.ts';
 import { formatClips, formatTimecode, parseVoiceScript, speakable, wordsPerMinute, type VoiceClip, type VoiceScript } from '../voice/script.ts';
-import { narrationScript, narrationText, parseNarrationText, voiceSource } from './narration.ts';
+import { narrationClipId, narrationScript, voiceSource } from './narration.ts';
 import { pad2, timecode, type StoryboardDoc, type StoryboardPatch, type VoiceSettings, type VoiceSource } from './types.ts';
 
 const DEFAULTS: VoiceSettings = { script: '', voice: 'af_heart', speed: 1, numbers: true };
@@ -16,26 +19,39 @@ interface Props {
   onPatch(patch: StoryboardPatch): Promise<void>;
   onRefresh(): Promise<unknown>;
   onSeek(time: number): void;
+  onBoardRefresh(): void;
+  active: boolean;
+  selectedIndex: number;
 }
 
 type Row = { clip: VoiceClip; spoken?: SpokenClip; stale: boolean; over: boolean };
 
-export default function VoicePanel({ doc, status, statusError, onPatch, onRefresh, onSeek }: Props) {
+export default function VoicePanel({ doc, status, statusError, onPatch, onRefresh, onSeek, onBoardRefresh, active, selectedIndex }: Props) {
   const saved = doc.voice ?? DEFAULTS;
+  const engine = engineOf(saved);
+  const engineStatus = status?.engines?.[engine] ?? status;
+  const [delivery, setDelivery] = useState(saved.instructions ?? '');
+  const [previewPending, setPreviewPending] = useState(false);
+  const previewRequest = useRef<AbortController | null>(null);
+  const saving = useRef<Promise<unknown>>(Promise.resolve());
   const [script, setScript] = useState(saved.script);
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState('');
   const [playing, setPlaying] = useState<string | null>(null);
   const [speed, setSpeed] = useState(saved.speed);
-  // Narration being edited, by scene id, until it is saved on blur.
-  const [drafts, setDrafts] = useState<Record<string, string>>({});
-  const saving = useRef<Promise<void>>(Promise.resolve());
+
+  const sections = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    if (active) sections.current?.children[selectedIndex]?.scrollIntoView({ block: 'nearest' });
+  }, [selectedIndex, active]);
   const file = useRef<HTMLInputElement>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
   const source = voiceSource(doc);
 
   useEffect(() => { if (!editing) setScript(saved.script); }, [saved.script, editing]);
   useEffect(() => setSpeed(saved.speed), [saved.speed]);
+  useEffect(() => setDelivery(saved.instructions ?? ''), [saved.instructions, engine]);
+  useEffect(() => { if (!previewPending) return; const timer = setInterval(onRefresh, 700); return () => clearInterval(timer); }, [previewPending, onRefresh]);
   useEffect(() => () => { audio.current?.pause(); }, []);
 
   // The storyboard's runtime ends the last clip's slot when the script does not give one.
@@ -53,25 +69,22 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
   const last = status?.last?.board === doc.id ? status.last : null;
   const rows: Row[] = useMemo(() => (parsed.script?.clips ?? []).map(clip => {
     const spoken = job?.done.find(c => c.id === clip.id) ?? manifest?.clips.find(c => c.id === clip.id);
-    const stale = !spoken || spoken.text !== speakable(clip.text, { numbers: saved.numbers ?? true }) || spoken.voice !== saved.voice;
+    const stale = !spoken || spoken.text !== speakable(clip.text, { numbers: saved.numbers ?? true }) || !sameVoice(spoken, saved) || ((source === 'narration' || saved.fit === undefined) && Math.abs(spoken.speed - saved.speed * (clip.speed ?? 1)) > 0.001);
     return { clip, spoken, stale, over: !!spoken && clip.slot !== undefined && spoken.seconds > clip.slot + 0.05 };
-  }), [parsed.script, manifest, job, saved.numbers, saved.voice]);
+  }), [parsed.script, manifest, job, saved.numbers, saved.voice, saved.speed, saved.fit, saved.engine, saved.instructions, source]);
   const staleIds = rows.filter(r => r.stale).map(r => r.clip.id);
   const overCount = rows.filter(r => r.over && !r.stale).length;
 
   const save = (change: Partial<VoiceSettings>) => {
-    const next = { ...saved, script, ...change };
+    const next = { ...saved, script, ...(engine === 'qwen' && { instructions: delivery.trim() }), ...change };
     if (next.fit !== undefined && next.fit < next.speed) next.fit = next.speed;
-    return onPatch({ voice: next });
+    const request = saving.current.catch(() => undefined).then(() => onPatch({ voice: next })).then(onRefresh);
+    saving.current = request;
+    request.catch(e => setError((e as Error).message));
+    return request;
   };
   const saveScript = () => { setEditing(false); if (script !== saved.script) save({ script }); };
 
-  const saveNarration = (id: string) => {
-    const draft = drafts[id], scene = doc.scenes.find(s => s.id === id);
-    setDrafts(({ [id]: _, ...rest }) => rest);
-    if (draft === undefined || !scene || draft === narrationText(scene.narration)) return;
-    saving.current = onPatch({ narration: { [id]: parseNarrationText(draft, scene.narration) } });
-  };
   const setSource = (next: VoiceSource) => { if (next !== source) save({ source: next }); };
   // The scenes' narration as clip blocks, to time or word by hand from there.
   const fillFromNarration = () => {
@@ -85,6 +98,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
     setError('');
     try {
       await saving.current;
+      if (engine === 'qwen' && delivery.trim() !== (saved.instructions ?? '').trim()) await save({ instructions: delivery.trim() });
       if (source === 'script' && script !== saved.script) await save({ script });
       await voiceApi.generate(doc.id, only);
       await onRefresh();
@@ -101,23 +115,79 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
   };
 
   const play = (spoken: SpokenClip) => {
-    audio.current?.pause();
+    audio.current?.pause(); audio.current = null;
     if (playing === spoken.id) { setPlaying(null); return; }
     const a = new Audio(voiceUrl(doc.id, spoken.file, manifest?.built));
-    a.onended = () => setPlaying(p => p === spoken.id ? null : p);
+    a.onended = () => { if (audio.current === a) setPlaying(null); };
     a.play().catch(e => setError((e as Error).message));
     audio.current = a;
     setPlaying(spoken.id);
   };
 
-  const voices = status?.voices.length ? status.voices : [saved.voice];
-  const groups = Object.entries(ACCENT).map(([prefix, label]) => ({ label, voices: voices.filter(v => v.startsWith(`${prefix}_`)) })).filter(g => g.voices.length);
-  const busy = !!status?.job;
+  const playSection = (id: string, start: number, end: number) => {
+    audio.current?.pause(); audio.current = null;
+    const key = `section:${id}`;
+    if (playing === key) { setPlaying(null); return; }
+    if (!manifest?.track) return;
+    const a = new Audio(voiceUrl(doc.id, manifest.track, manifest.built));
+    const done = () => { a.pause(); if (audio.current === a) setPlaying(null); };
+    a.onloadedmetadata = () => { if (audio.current !== a) return; a.currentTime = start; a.play().catch(e => { done(); setError((e as Error).message); }); };
+    a.onplay = () => {
+      const check = () => { if (a.paused) return; if (a.currentTime >= end) done(); else requestAnimationFrame(check); };
+      requestAnimationFrame(check);
+    };
+    a.onended = done;
+    a.onerror = () => { done(); setError('Could not load section audio. Generate it again.'); };
+    audio.current = a; setPlaying(key);
+  };
+  useEffect(() => {
+    audio.current?.pause(); audio.current = null; setPlaying(null);
+  }, [active, manifest?.built, doc.review?.revision, saved.voice, saved.speed, saved.fit, saved.engine, saved.instructions, source]);
+
+  const preview = async () => {
+    if (previewPending) {
+      previewRequest.current?.abort(); previewRequest.current = null; setPreviewPending(false);
+      await voiceApi.cancelPreview().catch(e => setError((e as Error).message)); await onRefresh(); return;
+    }
+    audio.current?.pause(); audio.current = null;
+    if (playing === 'preview') { setPlaying(null); return; }
+    setPlaying(null); setError(''); setPreviewPending(true);
+    const controller = new AbortController(); previewRequest.current = controller;
+    try {
+      await saving.current;
+      const result = await voiceApi.preview({ engine, voice: saved.voice, speed, instructions: delivery }, controller.signal);
+      if (controller.signal.aborted) return;
+      const a = new Audio(result.url); audio.current = a;
+      a.onended = () => { if (audio.current === a) setPlaying(null); };
+      a.onerror = () => { if (audio.current === a) { setPlaying(null); setError('Could not play this voice preview. Try again.'); } };
+      await a.play();
+      if (!controller.signal.aborted) setPlaying('preview'); else a.pause();
+    } catch (e) {
+      if (!controller.signal.aborted) setError((e as Error).message);
+    } finally {
+      if (previewRequest.current === controller) { previewRequest.current = null; setPreviewPending(false); }
+      await onRefresh();
+    }
+  };
+  useEffect(() => {
+    if (!active && previewRequest.current) {
+      previewRequest.current.abort(); previewRequest.current = null; setPreviewPending(false);
+      voiceApi.cancelPreview().then(onRefresh).catch(() => undefined);
+    }
+    return () => { if (previewRequest.current) { previewRequest.current.abort(); previewRequest.current = null; voiceApi.cancelPreview().catch(() => undefined); } };
+  }, [active]);
+  const voices = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engineStatus?.voices.length ? engineStatus.voices : [saved.voice];
+  const groups = engine === 'qwen'
+    ? [{ label: 'Native English voices', voices: QWEN_VOICES.filter(v => v.language === 'English').map(v => v.id) }, { label: 'More voices · also speak English', voices: QWEN_VOICES.filter(v => v.language !== 'English').map(v => v.id) }]
+    : Object.entries(ACCENT).map(([prefix, label]) => ({ label, voices: voices.filter(v => v.startsWith(`${prefix}_`)) })).filter(g => g.voices.length);
+  const voiceName = (v: string) => engine === 'qwen' ? v.replace('_', ' ') : voiceLabel(v);
+  const selectedVoice = QWEN_VOICES.find(v => v.id === saved.voice);
+  const busy = !!status?.job || previewPending;
   const s = parsed.script;
 
   return (
     <section aria-labelledby="vo-h">
-      <div className="sec-head"><h2 className="sec" id="vo-h">Voice-over</h2><p>Spoken on this Mac by Kokoro-82M, an open-weights text-to-speech model.</p></div>
+      <div className="sec-head"><h2 className="sec" id="vo-h">Voice-over</h2><p>Generate narration locally with Kokoro or Qwen3-TTS. Preview a voice before recording your sections.</p></div>
       <div className="voice">
         <div>
           <div className="seg-btns source" role="radiogroup" aria-label="What is spoken">
@@ -126,22 +196,23 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
           </div>
           {source === 'narration' ? <>
           <div className="field-label">Narration<span>{s ? `${s.clips.length} clips · ${FORMAT[s.format]} · ${formatTimecode(doc.duration)}` : 'No scene has narration yet'}</span></div>
-          <ol className="narr-edit">
-            {doc.scenes.map((scene, i) => (
-              <li key={scene.id}>
-                <div className="narr-head">
-                  <button className="tc-btn" onClick={() => onSeek(scene.start)} title="Go to this scene">{pad2(i + 1)} · {timecode(scene.start)}</button>
-                  <span>{scene.title}</span>
-                </div>
-                <textarea value={drafts[scene.id] ?? narrationText(scene.narration)} disabled={busy} readOnly={!!doc.brief} title={doc.brief ? 'A planned storyboard\'s narration is changed in Edit scene, where every change is kept in its revision log.' : undefined} aria-label={`Narration of scene ${pad2(i + 1)}, ${scene.title}`}
-                  rows={Math.max(2, Math.ceil((drafts[scene.id] ?? narrationText(scene.narration)).length / 90) + scene.narration.length - 1)}
-                  onChange={e => setDrafts(d => ({ ...d, [scene.id]: e.target.value }))} onBlur={() => saveNarration(scene.id)} />
-              </li>
-            ))}
+          <ol ref={sections} className="narr-edit">
+            {doc.scenes.map((scene, i) => {
+              const playable = !!manifest?.track && scene.voiceTiming?.signature === JSON.stringify(scene.narration) && scene.narration.every(n => {
+                if ('pause' in n) return true;
+                const clip = manifest.clips.find(c => c.id === narrationClipId(scene.id, n.id));
+                const planned = rows.find(r => r.clip.id === clip?.id)?.clip;
+                return clipMatches(doc, scene, n.id, clip) && planned && Math.abs(planned.start - clip!.start) < 0.002;
+              });
+              return <VoiceSection key={scene.id} doc={doc} scene={scene} index={i} busy={busy} ready={!!engineStatus?.ready}
+                playable={playable} playing={playing === `section:${scene.id}`} onPlay={() => playSection(scene.id, scene.start, scene.end)}
+                onGenerate={async () => { await saving.current; await voiceApi.generateSection(doc.id, scene.id); await onRefresh(); }}
+                onRefresh={onBoardRefresh} onSeek={() => onSeek(scene.start)} />;
+            })}
           </ol>
           <div className="actions" style={{ marginTop: 8 }}>
             <button className="quiet" onClick={fillFromNarration} disabled={busy || !s}>Copy into a script…</button>
-            <span className="hint">One clip per scene, starting with it. A blank line starts a paragraph; a line in [brackets] is a pause, which splits the clip.</span>
+            <span className="hint">One recording per spoken part. Scene lengths follow measured audio, with short breaths and the visual pauses you set.</span>
           </div>
           </> : <>
           <div className="field-label">Script<span>{s ? `${s.clips.length} clips · ${FORMAT[s.format]}${s.runtime !== undefined ? ` · ${formatTimecode(s.runtime)}` : ''}` : 'Clip blocks or a timestamped narration script'}</span></div>
@@ -159,22 +230,46 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
 
         <div className="voice-side">
           <label className="vfield">
-            <span className="field-label">Voice</span>
-            <select value={saved.voice} onChange={e => save({ voice: e.target.value })} disabled={busy}>
-              {groups.map(g => <optgroup key={g.label} label={g.label}>{g.voices.map(v => <option key={v} value={v}>{voiceLabel(v)}{v === 'af_heart' ? ' · best' : ''}</option>)}</optgroup>)}
+            <span className="field-label">Voice engine</span>
+            <select aria-label="Voice engine" value={engine} disabled={busy} onChange={e => {
+              const next = e.target.value as VoiceEngine;
+              save({ engine: next, voice: DEFAULT_VOICES[next], speed: 1, fit: undefined });
+            }}>
+              <option value="kokoro">Kokoro · fast narration</option>
+              <option value="qwen">Qwen3-TTS · expressive delivery</option>
             </select>
           </label>
           <label className="vfield">
-            <span className="field-label">Speed<span>{speed.toFixed(2)}× · Kokoro reads about {Math.round(180 * speed)} words a minute</span></span>
+            <span className="field-label">Voice</span>
+            <select aria-label="Narrator voice" value={saved.voice} onChange={e => save({ voice: e.target.value })} disabled={busy}>
+              {groups.map(g => <optgroup key={g.label} label={g.label}>{g.voices.map(v => <option key={v} value={v}>{voiceName(v)}</option>)}</optgroup>)}
+            </select>
+          </label>
+          {engine === 'qwen' && <p className="hint">{selectedVoice?.description}. Native language: {selectedVoice?.language}. All previews are in English.</p>}
+          <div className="voice-audition">
+            <button className="quiet" disabled={!previewPending && (busy || !engineStatus?.ready)} onClick={preview}>
+              {previewPending ? 'Cancel voice preview' : playing === 'preview' ? 'Stop voice preview' : `Preview ${voiceName(saved.voice)}`}
+            </button>
+            <p className="hint" role={previewPending ? 'status' : undefined}>{previewPending ? 'Preparing a short voice sample… The first preview may take a little longer.' : PREVIEW_TEXT}</p>
+          </div>
+          {engine === 'qwen' && <label className="vfield">
+            <span className="field-label">Delivery instructions</span>
+            <textarea aria-label="Delivery instructions" rows={3} maxLength={MAX_DELIVERY_CHARS} disabled={busy} value={delivery}
+              onChange={e => setDelivery(e.target.value)} onBlur={() => delivery !== (saved.instructions ?? '') && save({ instructions: delivery.trim() })}
+              placeholder="Warm, conversational explainer. Build curiosity and sound quietly surprised at reveals." />
+            <span className="hint">Directions for how to speak, not words to read aloud. Applied to previews and newly generated narration.</span>
+          </label>}
+          <label className="vfield">
+            <span className="field-label">{engine === 'qwen' ? 'Playback pace' : 'Speed'}<span>{speed.toFixed(2)}× · {engine === 'qwen' ? 'pitch preserved' : `about ${Math.round(180 * speed)} words a minute`}</span></span>
             <input type="range" min={0.7} max={1.3} step={0.05} value={speed} disabled={busy} aria-label="Speaking speed"
               onChange={e => setSpeed(Number(e.target.value))} onPointerUp={() => speed !== saved.speed && save({ speed })} onKeyUp={() => speed !== saved.speed && save({ speed })} />
           </label>
-          <label className="check">
+          {source === 'script' && engine === 'kokoro' && <label className="check">
             <input type="checkbox" checked={saved.fit !== undefined} disabled={busy} onChange={e => save({ fit: e.target.checked ? Math.max(saved.speed, Math.min(2, +(saved.speed + 0.15).toFixed(2))) : undefined })} />
             Speed up a clip that overruns its slot, to at most
             <input type="number" className="num" min={saved.speed} max={2} step={0.05} value={saved.fit ?? +(saved.speed + 0.15).toFixed(2)} disabled={busy || saved.fit === undefined}
               onChange={e => { const v = Number(e.target.value); if (v >= saved.speed && v <= 2) save({ fit: v }); }} aria-label="Fastest retake speed" />×
-          </label>
+          </label>}
           <label className="check">
             <input type="checkbox" checked={saved.numbers ?? true} disabled={busy} onChange={e => save({ numbers: e.target.checked })} />
             Read 1016 as “one thousand sixteen”, not as a year
@@ -183,9 +278,9 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
           <div className="actions">
             {job
               ? <button className="go stop" onClick={stop}>Stop</button>
-              : <button className="go" onClick={() => generate()} disabled={busy || !status?.ready || !s}>{manifest?.clips.length ? 'Generate all again' : 'Generate voice-over'}</button>}
+              : <button className="go" onClick={() => generate()} disabled={busy || !engineStatus?.ready || !s}>{manifest?.clips.length ? 'Generate all again' : 'Generate voice-over'}</button>}
             {!job && !!manifest?.clips.length && staleIds.length > 0 && staleIds.length < rows.length && (
-              <button className="quiet" onClick={() => generate(staleIds)} disabled={busy || !status?.ready}>Speak {staleIds.length} changed clip{staleIds.length === 1 ? '' : 's'}</button>
+              <button className="quiet" onClick={() => generate(staleIds)} disabled={busy || !engineStatus?.ready}>Speak {staleIds.length} changed clip{staleIds.length === 1 ? '' : 's'}</button>
             )}
           </div>
           {job && (
@@ -194,18 +289,19 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
               <span className="hint">Speaking clip {Math.min(job.total, job.done.length + 1)} of {job.total}{job.done.length === job.total ? ' · building the track' : ''}</span>
             </div>
           )}
-          {status?.job && !job && <p className="hint">The voice-over for “{status.job.board}” is being spoken.</p>}
-          {status && !status.ready && status.problems.map(p => <p key={p.message} className="error">{p.message}{p.fix && <> Run <code>{p.fix}</code>.</>}</p>)}
+          {status?.job && !job && <p className="hint">{status.job.kind === 'preview' ? 'A voice preview is being generated.' : `The voice-over for “${status.job.board}” is being spoken.`}</p>}
+          {engineStatus && !engineStatus.ready && engineStatus.problems.map(p => <p key={p.message} className="error">{p.message}{p.fix && <> Run <code>{p.fix}</code>.</>}</p>)}
           {statusError && <p className="error">{statusError}</p>}
           {error && <p className="error">{error}</p>}
           {last?.error && !job && <p className="error">{last.error}</p>}
           {manifest?.track && !job && (
             <div className="track-out">
-              <audio controls preload="none" src={voiceUrl(doc.id, manifest.track, manifest.built)} aria-label="The whole voice-over" />
+              <audio controls preload="none" onPlay={e => { if (audio.current !== e.currentTarget) audio.current?.pause(); audio.current = e.currentTarget; setPlaying('track'); }} src={voiceUrl(doc.id, manifest.track, manifest.built)} aria-label="The whole voice-over" />
               <a href={voiceUrl(doc.id, manifest.track, manifest.built)} download={`${doc.id}-voice-over.wav`}>Download WAV</a>
             </div>
           )}
-          {!!overCount && <p className="warn-text">{overCount} clip{overCount === 1 ? ' runs' : 's run'} into the next one. Turn on speeding up, lower the speed, or trim the text.</p>}
+          {manifest?.track && !job && !voiceTrackMatches(doc, manifest) && <p className="hint">The full track is out of date or incomplete. Generate the changed sections before previewing or exporting with narration.</p>}
+          {!!overCount && <p className="warn-text">{overCount} clip{overCount === 1 ? ' runs' : 's run'} into the next one. Regenerate the narration to update its timing, or adjust the script slots.</p>}
         </div>
       </div>
 
@@ -227,7 +323,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
                   </td>
                   <td className="mono">{spoken ? `${wordsPerMinute(clip.text, spoken.seconds)} wpm${spoken.speed !== saved.speed ? ` · ${spoken.speed}×` : ''}` : ''}</td>
                   <td className="state">{stale ? (spoken ? 'changed' : 'not spoken') : over ? `+${(spoken!.seconds - clip.slot!).toFixed(1)} s` : ''}
-                    {!job && spoken && <button className="icon-btn" aria-label={`Speak clip ${clip.id} again`} title="Speak again" disabled={busy || !status?.ready} onClick={() => generate([clip.id])}>↻</button>}
+                    {!job && spoken && <button className="icon-btn" aria-label={`Speak clip ${clip.id} again`} title="Speak again" disabled={busy || !engineStatus?.ready} onClick={() => generate([clip.id])}>↻</button>}
                   </td>
                 </tr>
               );

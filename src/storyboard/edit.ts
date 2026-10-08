@@ -38,11 +38,12 @@ export const visualsOf = (beats: Cue[]) => beats.map(([t, what]) => `${t.toFixed
 export function retime(scenes: StoryScene[]): { scenes: StoryScene[]; duration: number } {
   let start = 0;
   const laid = scenes.map(s => {
-    const d = round(durationOf(s)), next = { ...s, start: round(start), end: round(start + d) };
+    const ms = (n: number) => Math.round(n * 1000) / 1000;
+    const d = ms(durationOf(s)), next = { ...s, start: ms(start), end: ms(start + d) };
     start += d;
     return next;
   });
-  return { scenes: laid, duration: round(start) };
+  return { scenes: laid, duration: Math.round(start * 1000) / 1000 };
 }
 
 /** How long a scene's narration takes to say, by the same estimate the plan was timed with. */
@@ -80,7 +81,7 @@ function cleanNarration(narration: unknown, errors: string[]): NarrationItem[] {
       if (seconds !== undefined && !(seconds >= 0.3 && seconds <= 20)) { errors.push('A pause holds 0.3 to 20 seconds.'); return []; }
       const reason = PAUSE_REASONS.find(r => r === n.reason);
       out.push({ id: n.id, pause: n.pause.trim() || 'Hold', ...(reason && { reason }), ...(seconds !== undefined ? { seconds: round(seconds) } : typeof n.weight === 'number' && n.weight > 0 && { weight: n.weight }) });
-    } else if (typeof n.say === 'string' && n.say.trim()) out.push({ id: n.id, say: n.say.trim() });
+    } else if (typeof n.say === 'string' && n.say.trim()) out.push({ id: n.id, say: n.say.trim(), ...('speed' in n && typeof n.speed === 'number' && n.speed >= 0.5 && n.speed <= 2 && { speed: n.speed }) });
     else { errors.push('A sentence needs its words: remove an empty one.'); return []; }
   }
   return out;
@@ -122,10 +123,10 @@ export function applySceneEdit(doc: StoryboardDoc, id: string, edit: SceneEdit):
   const lost = [...beats.map(c => ['Beat', c] as const), ...type.map(c => ['Type cue', c] as const), ...sfx.map(c => ['Sound cue', c] as const)].filter(([, c]) => c[2] && !c[2].inferred && !parts.has(c[2].part));
   if (lost.length) return { errors: [`These land with a narration part you removed: ${lost.map(([what, c]) => `${what.toLowerCase()} "${c[1]}"`).join('; ')}. Anchor each to another part, or remove it, first.`], warnings };
 
-  const d = round(duration);
+  const d = edit.duration === undefined ? durationOf(was) : round(duration);
   const draft: StoryScene = { ...was, narration, end: was.start + d };
   // When the words or the length change, an anchored cue moves with its part: the same estimate the plan was timed by.
-  const retimed = !!edit.narration || d !== round(durationOf(was));
+  const retimed = (!was.voiceTiming && !!edit.narration) || Math.abs(d - durationOf(was)) > 0.001;
   const follow = (cues: Cue[]) => {
     const kept = cues.map((c): Cue => c[2] && !parts.has(c[2].part) ? [c[0], c[1]] : c);
     return (retimed ? anchoredTimes(draft, kept) : kept).sort((a, b) => a[0] - b[0]);

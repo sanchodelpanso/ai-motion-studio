@@ -76,9 +76,18 @@
         "transition": "Cut"
       },
       "narration": [
-        "Reading the element at index 3 takes one jump.",
-        "Finding where the value 42 sits can mean checking every element.",
-        "Why the difference?"
+        {
+          "id": "mqz4m7f",
+          "say": "Reading the element at index 3 takes one jump."
+        },
+        {
+          "id": "mo34g8d",
+          "say": "Finding where the value 42 sits can mean checking every element."
+        },
+        {
+          "id": "m21h5tn",
+          "say": "Why the difference?"
+        }
       ],
       "visuals": [
         "0.0s Six-cell array with indexes",
@@ -143,10 +152,22 @@
         "transition": "Cut"
       },
       "narration": [
-        "Memory is a row of bytes, each with a numbered address.",
-        "The array is one unbroken block: 4 bytes per element, from address 1000.",
-        "Index i sits at base plus i times size.",
-        "Index 3: 1000 plus 3 times 4, 1012."
+        {
+          "id": "m6z5hfk",
+          "say": "Memory is a row of bytes, each with a numbered address."
+        },
+        {
+          "id": "mu26v93",
+          "say": "The array is one unbroken block: 4 bytes per element, from address 1000."
+        },
+        {
+          "id": "m70j8wj",
+          "say": "Index i sits at base plus i times size."
+        },
+        {
+          "id": "mqwhocb",
+          "say": "Index 3: 1000 plus 3 times 4, 1012."
+        }
       ],
       "visuals": [
         "0.0s A long strip of small byte cells, each numbered: 996, 997, 998 and on",
@@ -232,14 +253,27 @@
         "transition": "Cut"
       },
       "narration": [
-        "You might picture it stepping past elements 0, 1 and 2.",
         {
+          "id": "m3x5p92",
+          "say": "You might picture it stepping past elements 0, 1 and 2."
+        },
+        {
+          "id": "m9x1svx",
           "pause": "the red pointer finishes its walk and is crossed out",
           "weight": 2
         },
-        "Instead: one multiply, one add, straight to 1012.",
-        "Any index, the same few steps.",
-        "And reading copies the 5; it doesn't remove it."
+        {
+          "id": "m8r8ego",
+          "say": "Instead: one multiply, one add, straight to 1012."
+        },
+        {
+          "id": "m2550nf",
+          "say": "Any index, the same few steps."
+        },
+        {
+          "id": "mce3er2",
+          "say": "And reading copies the 5; it doesn't remove it."
+        }
       ],
       "visuals": [
         "0.0s Red dashed pointer hops along cells 0, 1, 2, then 3",
@@ -319,9 +353,16 @@
         "transition": "Cut"
       },
       "narration": [
-        "But 42 has no formula: a value doesn't tell you its address.",
-        "So the search checks elements in turn, here all 6: n in the worst case.",
         {
+          "id": "m1ypjff",
+          "say": "But 42 has no formula: a value doesn't tell you its address."
+        },
+        {
+          "id": "mnuf8s1",
+          "say": "So the search checks elements in turn, here all 6: n in the worst case."
+        },
+        {
+          "id": "m2agh2k",
           "pause": "still hold on the two summary lines, index read against value search",
           "weight": 8
         }

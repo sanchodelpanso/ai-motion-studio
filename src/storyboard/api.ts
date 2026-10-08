@@ -1,3 +1,4 @@
+import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
 import type { VisualReviewRun, VisualReviewStatus } from './animatic-review.ts';
 // The storyboard page's side of /api/storyboards and /api/shots. A shot is built by an agent in the dev
 // server, so it keeps going if the page is closed; the page follows it by polling for new events.
@@ -522,6 +523,14 @@ export const look2dApi = {
   remove: (name: string, look: string) => fetch(board(name, 'look2d/delete'), send('POST', { look })).then(r => json<StoryboardDoc>(r)),
   /** Put back one of a scene's earlier drawings (0: the one before the last run on it). */
   restore: (name: string, look: string, scene: string, index = 0) => fetch(board(name, 'look2d/restore'), send('POST', { look, scene, index })).then(r => json<StoryboardDoc>(r)),
+};
+
+/** Thumbnails drawn from a prompt in one of the video's 2D looks. */
+export const thumbnailApi = {
+  start: (name: string, request: ThumbnailRequest) => fetch(board(name, 'thumbnails'), send('POST', request)).then(r => json<ThumbnailJob>(r)),
+  status: (name: string) => fetch(board(name, 'thumbnails/status')).then(r => json<ThumbnailStatus>(r)),
+  cancel: (name: string) => fetch(board(name, 'thumbnails/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  remove: (name: string, id: string) => fetch(board(name, 'thumbnails/delete'), send('POST', { id })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** The sketch mock: planned by a cheap model and compiled (src/storyboard/mock-plan.ts). */

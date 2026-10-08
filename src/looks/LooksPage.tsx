@@ -11,7 +11,7 @@ import { codeHash } from '../look-renderer/renders.ts';
 import { TOPICS } from './topics.ts';
 import { DOMAINS, PERSPECTIVES } from './propose.ts';
 import { exportLibrary, type LibraryExportProgress, type LibraryExportResult } from './export-library.ts';
-import { EnginePicker, store, useEngine } from '../storyboard/engine.tsx';
+import { EngineMenu, EngineNote, store, useEngine } from '../storyboard/engine.tsx';
 import { took, usd } from '../storyboard/run-state.tsx';
 import { FRAME_H, FRAME_W, drawSketch } from '../storyboard/sketches/index.ts';
 import { FAMILY_LABEL, type StoryboardDoc } from '../storyboard/types.ts';
@@ -353,6 +353,7 @@ export default function LooksPage() {
           <a href="/look-lab.html">Look lab</a>
         </nav>
         <div className="spacer" />
+        <EngineMenu />
       </header>
 
       <div className="looks-layout">
@@ -476,7 +477,7 @@ export default function LooksPage() {
                           placeholder="e.g. Less pink, more paper; outlines thinner; type smaller and set in caps; the grain coarser in shadows." />
                       </>
                     )}
-                    <EnginePicker choice={choice} disabled={busy} />
+                    <EngineNote choice={choice} />
                     <div className="actions">
                       {busy
                         ? <button className="go stop" onClick={() => act(() => libraryApi.cancel(id))}>Stop</button>

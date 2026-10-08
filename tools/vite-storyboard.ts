@@ -18,6 +18,8 @@ import { suggestBrief, suggestErrors } from './brief-suggest.ts';
 import { listLibraryLooks } from './look-library-store.ts';
 import { cancelMockJob, mockJobStatus, saveMockScene, startMockJob } from './mock-job.ts';
 import { activityOf, during } from './activity.ts';
+import { cancelThumbnailJob, deleteThumbnail, startThumbnailJob, thumbnailJobStatus } from './thumbnail-job.ts';
+import { MAX_THUMBNAIL_COUNT, MAX_THUMBNAIL_PROMPT } from '../src/storyboard/thumbnail.ts';
 import { cancelLook2DJob, deleteLook2D, look2DJobStatus, restoreLook2DScene, startLook2DJob, useLook2D } from './look2d-job.ts';
 import { decideNote, discardSpecialistProposal, keepSpecialistProposal, recordMisconceptions, specialistStatus, startSpecialists } from './specialist-review.ts';
 import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, startRegeneration } from './plan-regenerate.ts';
@@ -113,6 +115,8 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   POST  /api/storyboards/<name>/sketch/plan  {scene, plan}: a scene's mock plan fixed by hand
  *   POST  /api/storyboards/<name>/look2d     Look2DRequest: try a look in 2D, draw more scenes in one, or connect them
  *   GET   /api/storyboards/<name>/look2d/status, POST …/look2d/cancel
+ *   POST  /api/storyboards/<name>/thumbnails      {look, prompt, count, engine, model, effort?}: draw thumbnails in a 2D look
+ *   GET   …/thumbnails/status, POST …/thumbnails/cancel, POST …/thumbnails/delete {id}
  *   POST  /api/storyboards/<name>/look2d/use      {look}: produce the video in that 2D look ({} for none)
  *   POST  /api/storyboards/<name>/look2d/delete   {look}; …/look2d/restore {look, scene, index?}: put back one of a scene's
  *                                                 earlier drawings (0: the newest)
@@ -174,6 +178,30 @@ export function storyboardApi(): Plugin {
             const body = JSON.parse(await readBody(req)) as BriefSuggestRequest, wrong = suggestErrors(body);
             if (wrong.length) return reply(res, 400, { error: wrong.join(' ') });
             return reply(res, 200, await suggestBrief(body));
+          }
+
+          // Thumbnails drawn from a prompt in one of the 2D looks.
+          const thumbs = /^\/api\/storyboards\/([^/]+)\/thumbnails(?:\/(status|cancel|delete))?$/.exec(url);
+          if (thumbs) {
+            const name = decodeURIComponent(thumbs[1]), what = thumbs[2];
+            if (what === 'status' && req.method === 'GET') return reply(res, 200, thumbnailJobStatus(name));
+            if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+            if (what === 'cancel') return reply(res, 200, { ok: cancelThumbnailJob(name) });
+            const body = JSON.parse(await readBody(req)) as Record<string, unknown>;
+            if (what === 'delete') {
+              if (typeof body.id !== 'string') return reply(res, 400, { error: 'Say which thumbnail.' });
+              return reply(res, 200, await deleteThumbnail(name, body.id));
+            }
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
+            if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
+            if (typeof body.look !== 'string') return reply(res, 400, { error: 'Say which look.' });
+            if (typeof body.prompt !== 'string' || !body.prompt.trim() || body.prompt.length > MAX_THUMBNAIL_PROMPT) return reply(res, 400, { error: `Describe the thumbnail in at most ${MAX_THUMBNAIL_PROMPT} characters.` });
+            const count = body.count ?? 1;
+            if (!Number.isInteger(count) || (count as number) < 1 || (count as number) > MAX_THUMBNAIL_COUNT) return reply(res, 400, { error: `count is 1 to ${MAX_THUMBNAIL_COUNT}.` });
+            return reply(res, 202, await startThumbnailJob(await readStoryboard(name), {
+              look: body.look, prompt: body.prompt, count: count as number, engine: body.engine as ShotEngine, model: body.model,
+              ...(typeof body.effort === 'string' && { effort: body.effort }),
+            }));
           }
 
           // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.

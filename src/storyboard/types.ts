@@ -1,6 +1,8 @@
+import { MAX_DELIVERY_CHARS, validVoice, type VoiceEngine } from '../voice/engines.ts';
 // A storyboard: the plan for a whole video, scene by scene, imported from a storyboard artifact. Each of its
 // scenes can be built as a 3D shot, which is an ordinary CS Motion scene file in scenes/. The storyboard file
 // (storyboards/<id>.json) holds the plan and, per scene, the production state of its shot.
+import type { MeasuredTiming, VisualClock } from './voice-timing.ts';
 import type { Direction } from './direction.ts';
 import type { MockScene } from './mock-plan.ts';
 
@@ -13,7 +15,7 @@ export const PAUSE_REASONS: PauseReason[] = ['read', 'predict', 'compare', 'obse
  * keeps it), so cues anchored to it and the voice clip spoken from it follow it: `m<n>` for parts from before
  * ids (given by position, the same on every read until saved), `p<random>` for every part since.
  */
-export interface SpokenPart { id: string; say: string }
+export interface SpokenPart { id: string; say: string; speed?: number; }
 export interface StoryPause {
   id: string;
   /** What happens while nothing is said. */
@@ -112,6 +114,8 @@ export interface Shot {
 }
 
 export interface StoryScene {
+  voiceTiming?: MeasuredTiming;
+  visualClocks?: VisualClock[];
   id: string;
   title: string;
   short: string;
@@ -219,6 +223,23 @@ export interface StoryboardDoc {
   look2d?: string;
   /** Library looks picked on New storyboard to try first in Look & style, at most MAX_LOOK_PICKS. */
   lookPicks?: LookPick[];
+  /** Thumbnails drawn from a prompt in one of the 2D looks, newest first; only the creator deletes one. */
+  thumbnails?: Thumbnail[];
+}
+
+/** A still 1600 × 900 frame drawn in a 2D look: the look's style as it was, and the frame's draw code on it. */
+export interface Thumbnail {
+  id: string;
+  prompt: string;
+  /** The Look2D it was drawn in, and its name then (the look may change or be deleted since). */
+  look: string;
+  lookName: string;
+  style: string;
+  code: string;
+  at: number;
+  engine: string;
+  model: string;
+  cost?: number;
 }
 
 /** A library look (and the version shown when it was picked) to try this video in. */
@@ -636,9 +657,15 @@ export interface EditNote {
   at: number;
   /** Addressed: by a run (its `at`) and what that run said it changed, or marked done by hand. */
   done?: { at: number; run?: number; reply?: string };
+  /** The last run left it open on purpose: why it did not make the change. Cleared when a run addresses it. */
+  declined?: { at: number; reason: string };
 }
 
 export interface VoiceSettings {
+  /** Missing on older boards means Kokoro. */
+  engine?: VoiceEngine;
+  /** Delivery direction sent to Qwen, separate from the spoken text. */
+  instructions?: string;
   /**
    * What is spoken: the scenes' own narration (one clip per scene, split around a pause), or `script`. Left out,
    * it is the script when there is one.
@@ -863,7 +890,7 @@ export const partText = (n: NarrationItem) => isPause(n) ? n.pause : n.say;
 const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
 export const pauseSeconds = (p: StoryPause) => p.seconds ?? (p.weight ?? PAUSE_WEIGHT) / WORDS_PER_SECOND;
 /** How long a part takes, by the estimate: its words at WORDS_PER_SECOND, or the pause's seconds. */
-export const partSeconds = (n: NarrationItem) => isPause(n) ? pauseSeconds(n) : words(n.say) / WORDS_PER_SECOND;
+export const partSeconds = (n: NarrationItem) => isPause(n) ? pauseSeconds(n) : words(n.say) / ((n as SpokenPart).speed || 1) / WORDS_PER_SECOND;
 /** The narration read through, a pause as [what happens in it]. */
 export const narrationLine = (narration: NarrationItem[]) => narration.map(n => isPause(n) ? `[${n.pause}]` : n.say).join(' ');
 export const spokenWords = (narration: NarrationItem[]) => narration.reduce((n, item) => n + (isPause(item) ? 0 : words(item.say)), 0);
@@ -884,6 +911,11 @@ export function narrationParts(scene: StoryScene): NarrationPart[] {
     if (isPause(item) || !k || isPause(scene.narration[k - 1])) para++;
     return { id: item.id, text: partText(item), pause: isPause(item), para, w: partSeconds(item) };
   });
+  const measured = scene.voiceTiming;
+  if (measured && measured.signature === JSON.stringify(scene.narration) && Math.abs(measured.duration - durationOf(scene)) < 0.002
+    && parts.every(p => measured.parts.some(m => m.id === p.id))) {
+    return parts.map(({ w: _, ...p }) => { const m = measured.parts.find(m => m.id === p.id)!; return { ...p, a: m.start / measured.duration, b: m.end / measured.duration }; });
+  }
   const total = parts.reduce((sum, p) => sum + p.w, 0) || 1;
   let acc = 0;
   return parts.map(({ w, ...p }) => { const a = acc / total; acc += w; return { ...p, a, b: acc / total }; });
@@ -915,7 +947,9 @@ export function anchoredTimes(scene: StoryScene, cues: Cue[]): Cue[] {
     const [id, at] = key.split(' '), p = parts.get(id)!, n = ks.length;
     ks.forEach((k, j) => {
       const f = at === 'end' ? p.a + (p.b - p.a) * (j + 1) / n : p.a + (p.b - p.a) * j / n;
-      out[k] = [Math.round(Math.min(Math.max(0, f * d), Math.max(0, d - 0.5)) * 10) / 10, cues[k][1], cues[k][2]];
+      const measured = scene.voiceTiming?.signature === JSON.stringify(scene.narration);
+      const precision = measured ? 1000 : 10;
+      out[k] = [Math.round(Math.min(Math.max(0, f * d), Math.max(0, d - (measured ? 0 : 0.5))) * precision) / precision, cues[k][1], cues[k][2]];
     });
   }
   return out;
@@ -1045,12 +1079,14 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
   if (!d.categories || typeof d.categories !== 'object') errors.push('categories must be an object.');
   if (!Array.isArray(d.chapters) || !d.chapters.every(c => c && text(c.id) && text(c.name) && text(c.title))) errors.push('chapters must be a list of {id, name, title}.');
   if (!Array.isArray(d.scenes) || !d.scenes.length) errors.push('scenes must be a non-empty list.');
-  if (d.voice && (typeof d.voice.script !== 'string' || d.voice.script.length > MAX_SCRIPT_CHARS || typeof d.voice.voice !== 'string' || !VOICE_NAME.test(d.voice.voice)
+  if (d.voice && (typeof d.voice.script !== 'string' || d.voice.script.length > MAX_SCRIPT_CHARS || typeof d.voice.voice !== 'string' || !validVoice(d.voice.engine ?? 'kokoro', d.voice.voice)
+    || (d.voice.engine !== undefined && d.voice.engine !== 'kokoro' && d.voice.engine !== 'qwen')
+    || (d.voice.instructions !== undefined && (typeof d.voice.instructions !== 'string' || d.voice.instructions.length > MAX_DELIVERY_CHARS))
     || typeof d.voice.speed !== 'number' || !(d.voice.speed >= 0.5 && d.voice.speed <= 2)
     || (d.voice.fit !== undefined && (typeof d.voice.fit !== 'number' || !(d.voice.fit >= d.voice.speed && d.voice.fit <= 2)))
     || (d.voice.numbers !== undefined && typeof d.voice.numbers !== 'boolean')
     || (d.voice.source !== undefined && d.voice.source !== 'narration' && d.voice.source !== 'script'))) {
-    errors.push('voice must be {script, voice (e.g. "af_heart"), speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
+    errors.push('voice must be {script, engine? "kokoro" or "qwen", voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
   }
   if (d.look && (typeof d.look.notes !== 'string' || !strings(d.look.refs) || !d.look.refs.every(r => REF_PATH.test(r)))) errors.push('look must be {notes, refs} with refs like "refs/<file>.png".');
   else if (d.look?.spec !== undefined && !isSpec(d.look.spec)) errors.push(`look.spec must be {family: ${LOOK_FAMILIES.join(' | ')}, signatures: [...], avoid: [...], …}.`);
@@ -1078,6 +1114,10 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
   if (d.mockPlan !== undefined && !isMockPlan(d.mockPlan)) errors.push('mockPlan must be {engine, model, at, scenes: {<scene id>: {plan, hash, at}}}.');
   if (d.looks2d !== undefined && !(Array.isArray(d.looks2d) && d.looks2d.every(isLook2D) && new Set(d.looks2d.map(l => l.id)).size === d.looks2d.length)) {
     errors.push('looks2d must be 2D looks ({id, name, notes, refs, style, scenes: {<scene id>: {code, hash, at}}, at, engine, model}), each id once.');
+  }
+  if (d.thumbnails !== undefined && !(Array.isArray(d.thumbnails) && d.thumbnails.every(t => !!t && text(t.id) && typeof t.prompt === 'string' && typeof t.look === 'string'
+    && typeof t.lookName === 'string' && typeof t.style === 'string' && typeof t.code === 'string' && typeof t.at === 'number' && typeof t.engine === 'string' && typeof t.model === 'string'))) {
+    errors.push('thumbnails must be {id, prompt, look, lookName, style, code, at, engine, model}.');
   }
   if (d.look2d !== undefined && !d.looks2d?.some(l => l.id === d.look2d)) errors.push('look2d must be the id of one of looks2d.');
   if (d.lookPicks !== undefined && !(Array.isArray(d.lookPicks) && d.lookPicks.length <= MAX_LOOK_PICKS && d.lookPicks.every(p => p && text(p.look) && text(p.version) && text(p.name))
@@ -1197,6 +1237,7 @@ export function carryProduction(next: StoryboardDoc, previous: StoryboardDoc | n
     ...((next.looks2d ?? previous.looks2d) && { looks2d: next.looks2d ?? previous.looks2d }),
     ...((next.look2d ?? previous.look2d) && { look2d: next.look2d ?? previous.look2d }),
     ...((next.lookPicks ?? previous.lookPicks) && { lookPicks: next.lookPicks ?? previous.lookPicks }),
+    ...((next.thumbnails ?? previous.thumbnails) && { thumbnails: next.thumbnails ?? previous.thumbnails }),
     ...((next.entities ?? previous.entities) && { entities: next.entities ?? previous.entities }),
     ...((next.target ?? previous.target) && { target: next.target ?? previous.target }),
     scenes: next.scenes.map(s => s.shot || !shots.get(s.id) ? s : { ...s, shot: shots.get(s.id) }),

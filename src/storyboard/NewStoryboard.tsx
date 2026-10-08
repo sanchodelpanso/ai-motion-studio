@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type Dra
 import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
 import LookPreview from '../looks/LookPreview.tsx';
 import { boardApi, newBoardApi, type BoardDone, type BoardJob, type BriefPoints, type BriefSuggestion, type StoryboardSummary } from './api.ts';
-import { ENGINE_LABEL, EnginePicker, store, useEngine } from './engine.tsx';
+import { ENGINE_LABEL, EngineMenu, EngineNote, store, useEngine } from './engine.tsx';
 import { BOARD_MINUTES } from './generate.ts';
 import { took, usd } from './run-state.tsx';
 import { MAX_LOOK_PICKS, MAX_TOPIC_CHARS, pad2, pointsOf, type AudienceProfile, type ExplanationBrief, type HookMode, type ProductionTarget } from './types.ts';
@@ -443,6 +443,7 @@ export default function NewStoryboardPage() {
           <a href="/look-lab.html">Look lab</a>
         </nav>
         <div className="spacer" />
+        <EngineMenu />
         <a className="btn" href="/storyboard.html">Back to the storyboards</a>
       </header>
 
@@ -569,7 +570,7 @@ export default function NewStoryboardPage() {
               <div><dt>Points</dt><dd>{count}{suggestions ? ` · ${suggestions} suggested` : ''}</dd></div>
               <div><dt>Looks</dt><dd>{draft.looks.length ? `${draft.looks.length} of ${MAX_LOOK_PICKS}` : 'Choose later'}</dd></div>
             </dl>
-            <EnginePicker choice={choice} disabled={busy} />
+            <EngineNote choice={choice} />
             <div className="actions">
               {job
                 ? <button type="button" className="go stop" onClick={state.cancel}>Stop</button>

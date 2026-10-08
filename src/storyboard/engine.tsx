@@ -1,7 +1,7 @@
 // Choosing who does the writing or building on the storyboard page: Claude Code, Codex or a local Ollama model,
 // with its model and effort. The choice is remembered, and each engine is checked once so the picker can say
 // which are usable before a run fails on one.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { CLAUDE_EFFORTS, CLAUDE_MODELS, ClaudeCliClient, cliAtLeast } from '../agents/claude.ts';
 import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, CODEX_MODELS, CodexCliClient, codexModelsOf, type CodexModel } from '../agents/codex.ts';
 import { OllamaClient, pickDefaultModel, type OllamaModel } from '../agents/ollama.ts';
@@ -23,6 +23,31 @@ export const store = {
   get<T>(key: string, fallback: T): T { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) as T : fallback; } catch { return fallback; } },
   set(key: string, value: unknown) { try { if (value === '') localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(value)); } catch { /* a convenience */ } },
 };
+
+// One choice for the whole app: every run reads it, and the top bar's picker sets it.
+interface Shared { engine: ShotEngine; claudeModel: string; claudeEffort: string; codexModel: string; codexEffort: string }
+const read = (): Shared => ({
+  engine: store.get(KEYS.engine, 'claude'), claudeModel: store.get(KEYS.claudeModel, 'opus'), claudeEffort: store.get(KEYS.claudeEffort, 'medium'),
+  codexModel: store.get(KEYS.codexModel, CODEX_DEFAULT_MODEL), codexEffort: store.get(KEYS.codexEffort, 'medium'),
+});
+const shared = (() => {
+  let state = read();
+  const listeners = new Set<() => void>();
+  const put = <K extends keyof Shared>(k: K) => (v: Shared[K] | ((cur: Shared[K]) => Shared[K])) => {
+    const next = typeof v === 'function' ? (v as (cur: Shared[K]) => Shared[K])(state[k]) : v;
+    if (next === state[k]) return;
+    state = { ...state, [k]: next };
+    store.set(KEYS[k], next);
+    listeners.forEach(l => l());
+  };
+  // Another tab changed it.
+  if (typeof window !== 'undefined') window.addEventListener('storage', e => { if (e.key?.startsWith('cs-motion.storyboard.')) { state = read(); listeners.forEach(l => l()); } });
+  return {
+    get: () => state,
+    subscribe(l: () => void) { listeners.add(l); return () => { listeners.delete(l); }; },
+    setEngine: put('engine'), setClaudeModel: put('claudeModel'), setClaudeEffort: put('claudeEffort'), setCodexModel: put('codexModel'), setCodexEffort: put('codexEffort'),
+  };
+})();
 
 export interface EngineChoice {
   engine: ShotEngine;
@@ -53,22 +78,14 @@ interface PickerState {
 
 /** `tools`: the run calls tools (a shot build), so only Ollama models that make tool calls will do. */
 export function useEngine({ tools }: { tools: boolean }): EngineChoice {
-  const [engine, setEngine] = useState<ShotEngine>(() => store.get(KEYS.engine, 'claude'));
-  const [claudeModel, setClaudeModel] = useState(() => store.get(KEYS.claudeModel, 'opus'));
-  const [claudeEffort, setClaudeEffort] = useState(() => store.get(KEYS.claudeEffort, 'medium'));
-  const [codexModel, setCodexModel] = useState(() => store.get(KEYS.codexModel, CODEX_DEFAULT_MODEL));
-  const [codexEffort, setCodexEffort] = useState(() => store.get(KEYS.codexEffort, 'medium'));
+  const { engine, claudeModel, claudeEffort, codexModel, codexEffort } = useSyncExternalStore(shared.subscribe, shared.get);
+  const { setEngine, setClaudeModel, setClaudeEffort, setCodexModel, setCodexEffort } = shared;
   // What this Codex sign-in can use, as its CLI lists them; a model it lacks fails the run.
   const [codexModels, setCodexModels] = useState<readonly CodexModel[]>(CODEX_MODELS);
   const [ollamaModel, setOllamaModel] = useState(() => store.get(KEYS.ollamaModel, ''));
   const [ollamaModels, setOllamaModels] = useState<OllamaModel[]>([]);
   const [conn, setConn] = useState<Record<ShotEngine, Connection>>({ claude: { state: 'checking' }, codex: { state: 'checking' }, ollama: { state: 'checking' } });
 
-  useEffect(() => { store.set(KEYS.engine, engine); }, [engine]);
-  useEffect(() => { store.set(KEYS.claudeModel, claudeModel); }, [claudeModel]);
-  useEffect(() => { store.set(KEYS.claudeEffort, claudeEffort); }, [claudeEffort]);
-  useEffect(() => { store.set(KEYS.codexModel, codexModel); }, [codexModel]);
-  useEffect(() => { store.set(KEYS.codexEffort, codexEffort); }, [codexEffort]);
   useEffect(() => { if (ollamaModel) store.set(KEYS.ollamaModel, ollamaModel); }, [ollamaModel]);
 
   useEffect(() => {
@@ -139,6 +156,32 @@ export function EnginePicker({ choice, disabled, engines = ['claude', 'codex', '
       </div>
       {p.claudeTooOld && <p className="error">This Claude Code is too old for {p.claudeModel}. Update it, or pick another model.</p>}
       {connection.state === 'down' && connection.error && <p className="hint">{connection.error}</p>}
+    </>
+  );
+}
+
+const describe = (c: EngineChoice) => `${ENGINE_LABEL[c.engine]} · ${c.model || 'no model'}${c.effort ? ` · ${c.effort}` : ''}`;
+
+/** The top bar's one picker: the engine, model and effort every run on every page uses. */
+export function EngineMenu() {
+  const choice = useEngine({ tools: false });
+  return (
+    <details className="engine-menu">
+      <summary title="The engine every run uses">{describe(choice)}</summary>
+      <div className="engine-menu-panel"><EnginePicker choice={choice} /></div>
+    </details>
+  );
+}
+
+/** What a run will use, in place of a picker beside each action; it is changed in the top bar. */
+export function EngineNote({ choice, engines }: { choice: EngineChoice; engines?: readonly ShotEngine[] }) {
+  const { connection } = choice.picker, allowed = !engines || engines.includes(choice.engine);
+  return (
+    <>
+      <p className="hint engine-note">Runs on {describe(choice)} · change it in the top bar</p>
+      {!allowed && <p className="error">This run can't use {ENGINE_LABEL[choice.engine]}. Pick {engines!.map(e => ENGINE_LABEL[e]).join(' or ')} in the top bar.</p>}
+      {choice.picker.claudeTooOld && <p className="error">This Claude Code is too old for {choice.model}. Update it, or pick another model in the top bar.</p>}
+      {connection.state === 'down' && <p className="error">{ENGINE_LABEL[choice.engine]} is unavailable{connection.error ? `: ${connection.error}` : ''}.</p>}
     </>
   );
 }

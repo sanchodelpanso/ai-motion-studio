@@ -111,7 +111,10 @@
         "transition": "Fade up from black"
       },
       "narration": [
-        "Every photo on your phone is made of tiny dots of color. Zoom in far enough, and each dot is just a number. Millions of numbers, in perfect order. So how does a computer keep all of them in line?"
+        {
+          "id": "m8iu845",
+          "say": "Every photo on your phone is made of tiny dots of color. Zoom in far enough, and each dot is just a number. Millions of numbers, in perfect order. So how does a computer keep all of them in line?"
+        }
       ],
       "visuals": [
         "0.0s Phone pops in, photo on screen",
@@ -575,7 +578,10 @@
         "transition": "Hard cut"
       },
       "narration": [
-        "Picture a bookshelf with identical slots, each exactly the same width. Every slot has a number underneath: 0, 1, 2, 3, and so on. We put one item in each slot. Now we’re not just storing items. We’re storing their order."
+        {
+          "id": "mw6y4pf",
+          "say": "Picture a bookshelf with identical slots, each exactly the same width. Every slot has a number underneath: 0, 1, 2, 3, and so on. We put one item in each slot. Now we’re not just storing items. We’re storing their order."
+        }
       ],
       "visuals": [
         "0.0s Shelf slides up under the row",
@@ -776,8 +782,14 @@
         "transition": "Hard cut"
       },
       "narration": [
-        "Say you want the item in slot 4. You don’t check the first four items to get there. Because every slot is the same width, you know exactly how far along the shelf it sits: four slot-widths from the start. You reach straight for it.",
-        "That’s an array: items stored in order, in numbered positions, that you can reach directly."
+        {
+          "id": "m3jmcap",
+          "say": "Say you want the item in slot 4. You don’t check the first four items to get there. Because every slot is the same width, you know exactly how far along the shelf it sits: four slot-widths from the start. You reach straight for it."
+        },
+        {
+          "id": "m4r2hff",
+          "say": "That’s an array: items stored in order, in numbered positions, that you can reach directly."
+        }
       ],
       "visuals": [
         "0.0s Chip pops: slot 4?",
@@ -902,8 +914,14 @@
         "transition": "Punch-in"
       },
       "narration": [
-        "Inside a computer, an array works just like that shelf. Its items sit side by side in memory, in one continuous block, and every slot takes up the same amount of space.",
-        "If the array starts at address 1000, and each slot is 4 units wide, then slot 4 lives at 1000, plus 4 times 4. Address 1016. One tiny calculation, and the computer is there, whether it’s the fifth item or the five-millionth."
+        {
+          "id": "mgyrm0x",
+          "say": "Inside a computer, an array works just like that shelf. Its items sit side by side in memory, in one continuous block, and every slot takes up the same amount of space."
+        },
+        {
+          "id": "msd0hyh",
+          "say": "If the array starts at address 1000, and each slot is 4 units wide, then slot 4 lives at 1000, plus 4 times 4. Address 1016. One tiny calculation, and the computer is there, whether it’s the fifth item or the five-millionth."
+        }
       ],
       "visuals": [
         "0.0s Shelf drops away; books flatten into memory cells",
@@ -1043,7 +1061,10 @@
         "transition": "Punch-in"
       },
       "narration": [
-        "And this is why counting starts at zero. The slot number really means “how many slots from the start.” The first item is zero slots away."
+        {
+          "id": "mn149k6",
+          "say": "And this is why counting starts at zero. The slot number really means “how many slots from the start.” The first item is zero slots away."
+        }
       ],
       "visuals": [
         "0.0s Punch-in on the first cells",
@@ -1151,7 +1172,10 @@
         "transition": "Whip pan"
       },
       "narration": [
-        "There’s a second reason arrays are fast, and it’s easy to miss. When the computer fetches an item from memory, it doesn’t bring back just that one. It grabs a whole armful of neighbors at once, like pulling several books off a shelf together. Because array items sit right next to each other, the next few are already in hand. So reading them in order is quick and smooth."
+        {
+          "id": "m8vl8tj",
+          "say": "There’s a second reason arrays are fast, and it’s easy to miss. When the computer fetches an item from memory, it doesn’t bring back just that one. It grabs a whole armful of neighbors at once, like pulling several books off a shelf together. Because array items sit right next to each other, the next few are already in hand. So reading them in order is quick and smooth."
+        }
       ],
       "visuals": [
         "0.0s Memory shelf up top, “close at hand” tray below",
@@ -1304,8 +1328,12 @@
         "transition": "Hard cut"
       },
       "narration": [
-        "That neat little block is just one strip in an enormous landscape of memory, packed with everything else your computer is doing.",
         {
+          "id": "mb40lvq",
+          "say": "That neat little block is just one strip in an enormous landscape of memory, packed with everything else your computer is doing."
+        },
+        {
+          "id": "mqqw6nf",
           "pause": "Pause 3 seconds for the hero shot.",
           "weight": 7.5
         }
@@ -1403,7 +1431,10 @@
         "transition": "Punch-in"
       },
       "narration": [
-        "And that’s where the trouble starts. Our shelf holds six items. A seventh arrives. Can we just add a slot at the end? No. The space right next to our shelf is already taken. Something else lives there, and the shelf can’t stretch into its neighbor."
+        {
+          "id": "mv9j094",
+          "say": "And that’s where the trouble starts. Our shelf holds six items. A seventh arrives. Can we just add a slot at the end? No. The space right next to our shelf is already taken. Something else lives there, and the shelf can’t stretch into its neighbor."
+        }
       ],
       "visuals": [
         "0.0s Full shelf between two neighbors",
@@ -1512,7 +1543,10 @@
         "transition": "Hard cut"
       },
       "narration": [
-        "Here’s something the shelf can’t protect you from. Our array has six slots, numbered 0 to 5. Ask for slot 6, and the formula still works out an address: 1000 plus 6 times 4, 1024. That’s past the end of the shelf, in the neighbor’s space. Some languages stop you with an error. Others quietly hand you whatever is there."
+        {
+          "id": "mf58bse",
+          "say": "Here’s something the shelf can’t protect you from. Our array has six slots, numbered 0 to 5. Ask for slot 6, and the formula still works out an address: 1000 plus 6 times 4, 1024. That’s past the end of the shelf, in the neighbor’s space. Some languages stop you with an error. Others quietly hand you whatever is there."
+        }
       ],
       "visuals": [
         "0.0s Chip: slot 6?",
@@ -1633,7 +1667,10 @@
         "transition": "Iris"
       },
       "narration": [
-        "So when the shelf is full, the computer does what you would do. It finds a longer shelf somewhere with room to spare, moves every item over, one by one, and carries on from there."
+        {
+          "id": "mcumjmb",
+          "say": "So when the shelf is full, the computer does what you would do. It finds a longer shelf somewhere with room to spare, moves every item over, one by one, and carries on from there."
+        }
       ],
       "visuals": [
         "0.0s Iris opens on the full shelf",
@@ -1736,8 +1773,14 @@
         "transition": "Whip pan"
       },
       "narration": [
-        "Our new shelf holds 12, 5, 9, 3, 7, 1, with space to spare at the end. Now we want to put 25 right after 5. There’s no gap there.",
-        "So, just like squeezing a book onto a packed shelf, we slide everything after 5 one slot to the right. 1 moves, then 7, then 3, then 9. Only then does 25 fit."
+        {
+          "id": "mqhiuav",
+          "say": "Our new shelf holds 12, 5, 9, 3, 7, 1, with space to spare at the end. Now we want to put 25 right after 5. There’s no gap there."
+        },
+        {
+          "id": "mq306ue",
+          "say": "So, just like squeezing a book onto a packed shelf, we slide everything after 5 one slot to the right. 1 moves, then 7, then 3, then 9. Only then does 25 fit."
+        }
       ],
       "visuals": [
         "0.0s 25 drops in and hovers",
@@ -1869,12 +1912,19 @@
         "transition": "Punch-in"
       },
       "narration": [
-        "With six items, that’s four moves. No big deal. But imagine a million items, and we insert at the very front. Every single one has to move.",
         {
+          "id": "m1kq54n",
+          "say": "With six items, that’s four moves. No big deal. But imagine a million items, and we insert at the very front. Every single one has to move."
+        },
+        {
+          "id": "mt26zjr",
           "pause": "Pause 3 seconds for the hero shot.",
           "weight": 7.5
         },
-        "Reading any item? Still one instant jump. Reshaping the array? That’s where the cost lives."
+        {
+          "id": "mdna18t",
+          "say": "Reading any item? Still one instant jump. Reshaping the array? That’s where the cost lives."
+        }
       ],
       "visuals": [
         "0.0s The shelf stretches into a million books",
@@ -1978,8 +2028,14 @@
         "transition": "Whip pan"
       },
       "narration": [
-        "So if moving is this expensive, how do lists in languages like Python grow all the time? They plan ahead. When the shelf fills up, they don’t grab a shelf just one slot bigger. They grab one twice as big.",
-        "So an array tracks two numbers: how many items it holds, and how much room it has. Most of the time, adding an item just fills a spare slot. The big move happens only now and then, and each time, the next one is further away."
+        {
+          "id": "mp9dd2q",
+          "say": "So if moving is this expensive, how do lists in languages like Python grow all the time? They plan ahead. When the shelf fills up, they don’t grab a shelf just one slot bigger. They grab one twice as big."
+        },
+        {
+          "id": "mmvrlt6",
+          "say": "So an array tracks two numbers: how many items it holds, and how much room it has. Most of the time, adding an item just fills a spare slot. The big move happens only now and then, and each time, the next one is further away."
+        }
       ],
       "visuals": [
         "0.0s Type: how do lists grow?",
@@ -2113,7 +2169,10 @@
         "transition": "Wipe"
       },
       "narration": [
-        "Removing has the same problem. Take out the first item, and you have a choice. Slide everything left to close the gap, which means a lot of moving. Or leave the slot empty and remember it’s unused. No moving, but now your shelf has holes you have to keep track of."
+        {
+          "id": "mevuxdh",
+          "say": "Removing has the same problem. Take out the first item, and you have a choice. Slide everything left to close the gap, which means a lot of moving. Or leave the slot empty and remember it’s unused. No moving, but now your shelf has holes you have to keep track of."
+        }
       ],
       "visuals": [
         "0.0s Divider wipes down; two shelves",
@@ -2217,8 +2276,14 @@
         "transition": "Iris"
       },
       "narration": [
-        "Arrays have one more blind spot. Reaching a position is instant. But what if you don’t know the position? Where is the number 9? The shelf has no idea. The only way to find out is to check the slots one by one, from the start. In a short list, that’s fine. In a million items, you might check every single one.",
-        "Arrays are brilliant when you know where something is, and slow when you only know what it is. That’s exactly the problem hash tables will solve."
+        {
+          "id": "m089ruk",
+          "say": "Arrays have one more blind spot. Reaching a position is instant. But what if you don’t know the position? Where is the number 9? The shelf has no idea. The only way to find out is to check the slots one by one, from the start. In a short list, that’s fine. In a million items, you might check every single one."
+        },
+        {
+          "id": "my6551z",
+          "say": "Arrays are brilliant when you know where something is, and slow when you only know what it is. That’s exactly the problem hash tables will solve."
+        }
       ],
       "visuals": [
         "0.0s Chip wobbles: where is 9?",
@@ -2367,8 +2432,14 @@
         "transition": "Whip pan"
       },
       "narration": [
-        "So far, our shelf has held small numbers. But what about names? “Leo” is short. “Maximilian” is long. And remember, the shortcut only works if every slot is the same size.",
-        "So instead of squeezing whole names onto the shelf, each slot holds a small, identical ticket that says where the name is really kept. It’s like a valet ticket: you carry a tiny card, and the car is parked somewhere else. The shelf stays neat and fast, no matter how big the real data gets."
+        {
+          "id": "mwejzei",
+          "say": "So far, our shelf has held small numbers. But what about names? “Leo” is short. “Maximilian” is long. And remember, the shortcut only works if every slot is the same size."
+        },
+        {
+          "id": "m43s887",
+          "say": "So instead of squeezing whole names onto the shelf, each slot holds a small, identical ticket that says where the name is really kept. It’s like a valet ticket: you carry a tiny card, and the car is parked somewhere else. The shelf stays neat and fast, no matter how big the real data gets."
+        }
       ],
       "visuals": [
         "0.0s “Leo” slides in and fits",
@@ -2491,8 +2562,14 @@
         "transition": "Iris"
       },
       "narration": [
-        "Remember that photo from the start? It’s a grid: rows and columns. But memory is just one long line. So the computer lays the rows end to end, one after another, in a single array.",
-        "To find the pixel in row 2, column 3, it skips two full rows of six, then three more slots. Row times width, plus column. The same shortcut, one step bigger."
+        {
+          "id": "m3tdmzh",
+          "say": "Remember that photo from the start? It’s a grid: rows and columns. But memory is just one long line. So the computer lays the rows end to end, one after another, in a single array."
+        },
+        {
+          "id": "m6y8179",
+          "say": "To find the pixel in row 2, column 3, it skips two full rows of six, then three more slots. Row times width, plus column. The same shortcut, one step bigger."
+        }
       ],
       "visuals": [
         "0.0s Iris back to the phone photo",
@@ -2642,7 +2719,10 @@
         "transition": "Punch-in"
       },
       "narration": [
-        "So here’s the deal with arrays. They’re ordered, predictable, and incredibly fast to read. But growing them, inserting in the middle, removing from the front, or searching by value all take extra work."
+        {
+          "id": "mk08dpn",
+          "say": "So here’s the deal with arrays. They’re ordered, predictable, and incredibly fast to read. But growing them, inserting in the middle, removing from the front, or searching by value all take extra work."
+        }
       ],
       "visuals": [
         "0.0s Card 1 flips in: jump",
@@ -2759,7 +2839,10 @@
         "transition": "Whip pan"
       },
       "narration": [
-        "And arrays are everywhere. A video is a sequence of frames. Step counts, temperature readings, a price history: all numbers in order. Whenever data naturally falls into line, an array is usually the first tool we reach for."
+        {
+          "id": "mwpb5rx",
+          "say": "And arrays are everywhere. A video is a sequence of frames. Step counts, temperature readings, a price history: all numbers in order. Whenever data naturally falls into line, an array is usually the first tool we reach for."
+        }
       ],
       "visuals": [
         "0.0s Type: arrays are in your… videos",
@@ -2877,7 +2960,10 @@
         "transition": "Hard cut"
       },
       "narration": [
-        "But what if things need to be added and removed all the time? Then we need a structure that lets data live in separate places and still stay connected. That’s next: linked lists."
+        {
+          "id": "mb3j6ft",
+          "say": "But what if things need to be added and removed all the time? Then we need a structure that lets data live in separate places and still stay connected. That’s next: linked lists."
+        }
       ],
       "visuals": [
         "0.0s Books pop off the shelf",

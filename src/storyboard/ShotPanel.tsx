@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Compiled } from '../engine/index.ts';
 import { BLOCKING_AT, shotApi, type BlenderShotStatus, type ShotEngine } from './api.ts';
 import BlenderShot from './BlenderShot.tsx';
-import { ENGINE_LABEL, EnginePicker, store, useEngine } from './engine.tsx';
+import { ENGINE_LABEL, EngineNote, store, useEngine } from './engine.tsx';
 import RefStrip from './RefStrip.tsx';
 import { RunLog, took, usd, useShotRun } from './run-state.tsx';
 import { blockingFrames } from './sketches/index.ts';
@@ -106,7 +106,7 @@ export default function ShotPanel({ doc, index, compiled, onPatch, onRefresh, on
         <RefStrip label="Style references for this shot" refs={shot.refs ?? []} onChange={refs => onPatch({ shots: { [scene.id]: { refs } } })} />
       </div>
 
-      <EnginePicker choice={choice} disabled={!!job} />
+      <EngineNote choice={choice} />
 
       <div className="actions">
         {busyHere

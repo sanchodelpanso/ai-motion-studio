@@ -1,11 +1,13 @@
+import { createHash } from 'node:crypto';
+import { DEFAULT_VOICES, PREVIEW_TEXT, QWEN_VOICES, VOICE_MODELS, deliveryOf, engineOf, sameVoice, type VoiceEngine, type VoiceIdentity } from '../src/voice/engines.ts';
 // Speaks a voice-over script with Kokoro-82M (Apache-2.0) on Apple Silicon through mlx-audio: one WAV per clip,
 // plus the whole track with every clip placed at its start time. `npm run voice:setup` installs it next to this project.
 import { spawn } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import type { SpokenClip, VoiceDone, VoiceJob, VoiceManifest } from '../src/voice/api.ts';
+import type { SpokenClip, VoiceDone, VoiceJob, VoiceManifest, VoicePreview } from '../src/voice/api.ts';
 import { speakable, type VoiceClip, type VoiceScript } from '../src/voice/script.ts';
 import { RENDERS_DIR, ROOT } from './scene-store.ts';
 import { hold } from './busy.ts';
@@ -14,7 +16,7 @@ export type { SpokenClip, VoiceManifest };
 
 export const voiceDir = () => path.resolve(process.env.VOICE_TTS_DIR || path.join(ROOT, '..', 'voice-tts'));
 export const voicePython = () => process.env.VOICE_TTS_PYTHON || path.join(voiceDir(), '.venv', 'bin', 'python');
-export const VOICE_MODEL = 'mlx-community/Kokoro-82M-bf16';
+export const VOICE_MODEL = VOICE_MODELS.kokoro;
 export const DEFAULT_VOICE = 'af_heart';
 const RUNNER = path.join(ROOT, 'tools', 'voice', 'kokoro.py');
 const HUB = path.join(process.env.HF_HOME ? path.join(process.env.HF_HOME, 'hub') : path.join(os.homedir(), '.cache', 'huggingface', 'hub'));
@@ -22,8 +24,8 @@ const HUB = path.join(process.env.HF_HOME ? path.join(process.env.HF_HOME, 'hub'
 /** A storyboard's voice-over: renders/voice/<board>/, with the track named after the board. */
 export const boardVoiceDir = (board: string) => path.join(RENDERS_DIR, 'voice', board);
 
-const snapshots = () => {
-  const dir = path.join(HUB, `models--${VOICE_MODEL.replace('/', '--')}`, 'snapshots');
+const snapshots = (model = VOICE_MODEL) => {
+  const dir = path.join(HUB, `models--${model.replace('/', '--')}`, 'snapshots');
   try { return readdirSync(dir).filter(s => !s.startsWith('.')).map(s => path.join(dir, s)); } catch { return []; }
 };
 
@@ -39,15 +41,21 @@ export function listVoices(): string[] {
 /** The voices that speak English; the others need phonemizers the setup does not install. */
 export const englishVoices = () => listVoices().filter(v => /^[ab][fm]_/.test(v));
 
-export function voiceProblems(): { message: string; fix?: string }[] {
-  const setup = 'npm run voice:setup';
-  if (process.platform !== 'darwin' || process.arch !== 'arm64') return [{ message: 'Kokoro on MLX needs a Mac with Apple Silicon.' }];
-  if (!existsSync(voicePython())) return [{ message: `The Kokoro environment is not installed at ${voiceDir()}. Set VOICE_TTS_DIR if it is somewhere else.`, fix: setup }];
+export function voiceProblems(engine: VoiceEngine = 'kokoro'): { message: string; fix?: string }[] {
+  const setup = engine === 'qwen' ? 'npm run voice:setup:qwen' : 'npm run voice:setup';
+  if (process.platform !== 'darwin' || process.arch !== 'arm64') return [{ message: 'Local voice generation needs a Mac with Apple Silicon.' }];
+  if (!existsSync(voicePython())) return [{ message: `The voice environment is not installed at ${voiceDir()}. Set VOICE_TTS_DIR if it is somewhere else.`, fix: setup }];
+  if (engine === 'qwen') {
+    const complete = snapshots(VOICE_MODELS.qwen).some(s => existsSync(path.join(s, 'config.json')) && existsSync(path.join(s, 'speech_tokenizer', 'config.json')) && readdirSync(s).some(f => f.endsWith('.safetensors') && existsSync(path.join(s, f))));
+    return complete ? [] : [{ message: 'Qwen3-TTS has not been downloaded yet.', fix: setup }];
+  }
   if (!listVoices().length) return [{ message: 'The Kokoro weights and voices are not downloaded.', fix: setup }];
   return [];
 }
 
 export interface VoiceRun {
+  engine?: VoiceEngine;
+  instructions?: string;
   script: VoiceScript;
   /** The clips to speak; all of them by default. */
   clips?: VoiceClip[];
@@ -61,6 +69,8 @@ export interface VoiceRun {
   fit?: number;
   /** Write out numbers of four digits or more before speaking (see speakable). */
   numbers?: boolean;
+  /** Measure first, then lay out the storyboard and return its final clip starts. */
+  timing?: (clips: SpokenClip[]) => Promise<{ script: VoiceScript; commit(): Promise<void> }>;
   signal?: AbortSignal;
   onClip?(clip: SpokenClip): void;
 }
@@ -76,44 +86,56 @@ export async function readVoiceManifest(out: string): Promise<VoiceManifest | nu
 
 /** Speak the clips, then rebuild the full track from every clip WAV in `out`, including ones from earlier runs. */
 export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
-  const voice = run.voice ?? DEFAULT_VOICE, speed = run.speed ?? 1;
-  const voices = listVoices();
+  const engine = engineOf(run), model = VOICE_MODELS[engine], instructions = deliveryOf(run);
+  const voice = run.voice ?? DEFAULT_VOICES[engine], speed = run.speed ?? 1;
+  if (new Set(run.script.clips.map(c => c.id)).size !== run.script.clips.length || run.script.clips.some(c => !/^[a-z0-9][a-z0-9_-]{0,150}$/i.test(c.id))) throw new Error('Voice clip IDs must be unique and use letters, numbers, underscores or hyphens.');
+  const voices: readonly string[] = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : listVoices();
   if (voices.length && !voices.includes(voice)) throw new Error(`No voice "${voice}". Choose one of: ${voices.join(', ')}.`);
   await mkdir(run.out, { recursive: true });
   const previous = await readVoiceManifest(run.out);
-  const clips = run.clips ?? run.script.clips;
-  const known = new Map((previous?.clips ?? []).map(c => [c.id, c]));
-
-  // Every clip of the script that will have audio once this run is done, in script order, placed at today's start times.
-  const spoken = new Set([...clips.map(c => c.id), ...known.keys()]);
-  const parts = run.script.clips.filter(c => spoken.has(c.id));
-  // Without a runtime the track ends where the last clip does; kokoro.py lengthens it to fit.
-  const seconds = run.script.runtime ?? Math.max(...parts.map(c => c.start + (c.slot ?? 0)));
-  const track = `${run.name}.wav`;
   const say = (c: VoiceClip) => speakable(c.text, { numbers: run.numbers ?? true });
-
-  const job = {
-    model: VOICE_MODEL, voice, speed, lang: voice[0], fit: run.fit,
-    clips: clips.map(c => ({ id: c.id, text: say(c), slot: c.slot, out: path.join(run.out, clipFile(c.id)) })),
-    mix: { out: path.join(run.out, track), seconds, parts: parts.map(c => ({ path: path.join(run.out, clipFile(c.id)), start: c.start })) },
-  };
-
-  const byId = new Map(run.script.clips.map(c => [c.id, c]));
-  await speak(job, run.signal, event => {
-    if (event.event !== 'clip') return;
-    const c = byId.get(event.id)!;
-    const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: event.seconds, speed: event.speed, voice, text: say(c), file: clipFile(c.id) };
-    known.set(c.id, done);
-    run.onClip?.(done);
-  });
-
-  const manifest: VoiceManifest = {
-    script: run.script.title, model: VOICE_MODEL, track, built: Date.now(),
-    // Timing comes from the script as it is now, so an edited start time shows up without speaking the clip again.
-    clips: parts.map(c => ({ ...known.get(c.id)!, title: c.title, start: c.start, slot: c.slot })),
-  };
-  await writeFile(path.join(run.out, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
-  return manifest;
+  const reusable = (c: VoiceClip, old?: SpokenClip) => old && old.text === say(c) && sameVoice(old, { engine, voice, instructions })
+    && (Math.abs(old.speed - speed * (c.speed ?? 1)) < 0.001 || (!run.timing && run.fit !== undefined && old.speed >= speed * (c.speed ?? 1) && old.speed <= run.fit));
+  const known = new Map((previous?.clips ?? []).filter(c => {
+    const current = run.script.clips.find(x => x.id === c.id);
+    return current && reusable(current, c);
+  }).map(c => [c.id, c]));
+  const clips = run.clips ?? run.script.clips;
+  const staging = await mkdtemp(path.join(run.out, '.voice-'));
+  try {
+    const job = {
+      model, engine, instructions, voice, speed, lang: engine === 'qwen' ? 'English' : voice[0], fit: run.timing || engine === 'qwen' ? undefined : run.fit,
+      clips: clips.map(c => ({ id: c.id, text: say(c), slot: c.slot, speed: c.speed, out: path.join(staging, clipFile(c.id)) })),
+    };
+    const byId = new Map(run.script.clips.map(c => [c.id, c]));
+    await speak(job, run.signal, event => {
+      if (event.event !== 'clip') return;
+      const c = byId.get(event.id)!;
+      const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: event.seconds, speed: event.speed, voice, engine, model, instructions, text: say(c), file: clipFile(c.id) };
+      known.set(c.id, done);
+      run.onClip?.(done);
+    });
+    const timed = await run.timing?.([...known.values()]);
+    const script = timed?.script ?? run.script;
+    const parts = script.clips.filter(c => known.has(c.id));
+    const generated = new Set(clips.map(c => c.id));
+    const track = `${run.name}.wav`;
+    await speak({ clips: [], mix: {
+      out: path.join(staging, track), seconds: script.runtime ?? Math.max(0, ...parts.map(c => c.start + known.get(c.id)!.seconds)),
+      parts: parts.map(c => ({ path: path.join(generated.has(c.id) ? staging : run.out, clipFile(c.id)), start: c.start })),
+    } }, run.signal, () => undefined);
+    if (run.signal?.aborted) throw new Error('Stopped.');
+    await timed?.commit();
+    for (const c of clips) await rename(path.join(staging, clipFile(c.id)), path.join(run.out, clipFile(c.id)));
+    await rename(path.join(staging, track), path.join(run.out, track));
+    const manifest: VoiceManifest = {
+      script: script.title, model, track, built: Date.now(),
+      clips: parts.map(c => ({ ...known.get(c.id)!, title: c.title, start: c.start, slot: c.slot })),
+    };
+    await writeFile(path.join(staging, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
+    await rename(path.join(staging, 'manifest.json'), path.join(run.out, 'manifest.json'));
+    return manifest;
+  } finally { await rm(staging, { recursive: true, force: true }); }
 }
 
 type VoiceEvent = { event: 'ready' } | { event: 'clip'; id: string; seconds: number; speed: number } | { event: 'mix'; seconds: number };
@@ -146,7 +168,7 @@ function speak(job: object, signal: AbortSignal | undefined, onEvent: (e: VoiceE
     child.stdin.on('error', () => undefined);
     child.on('error', err => finish(() => reject((err as NodeJS.ErrnoException).code === 'ENOENT'
       ? new Error(`Python was not found at ${voicePython()}. Run npm run voice:setup.`) : err)));
-    child.on('close', code => finish(() => code === 0 ? resolve() : reject(new Error(`Kokoro stopped (exit ${code}): ${explain(tail)}`))));
+    child.on('close', code => finish(() => code === 0 ? resolve() : reject(new Error(`Voice engine stopped (exit ${code}): ${explain(tail)}`))));
     child.stdin.end(JSON.stringify(job));
   });
 }
@@ -164,21 +186,46 @@ let job: (VoiceJob & { controller: AbortController }) | null = null;
 let last: VoiceDone | null = null;
 const publicJob = ({ controller: _, ...rest }: VoiceJob & { controller: AbortController }): VoiceJob => ({ ...rest, done: [...rest.done] });
 
-export function startVoiceJob(board: string, run: Omit<VoiceRun, 'out' | 'name' | 'signal' | 'onClip'>, onDone?: () => void): VoiceJob {
+export function startVoiceJob(board: string, run: Omit<VoiceRun, 'out' | 'name' | 'signal' | 'onClip'>, onDone?: () => void, preview?: { out: string; name: string }): VoiceJob {
   if (job) throw Object.assign(new Error(`The voice-over for "${job.board}" is being spoken. Wait for it or stop it.`), { status: 409 });
-  const current = { id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, board, started: Date.now(), total: (run.clips ?? run.script.clips).length, done: [] as SpokenClip[], controller: new AbortController() };
+  const current = { kind: preview ? 'preview' as const : 'narration' as const, id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, board, started: Date.now(), total: (run.clips ?? run.script.clips).length, done: [] as SpokenClip[], controller: new AbortController() };
   job = current;
-  hold(runVoice({ ...run, out: boardVoiceDir(board), name: board, signal: current.controller.signal, onClip: c => current.done.push(c) })
+  hold(runVoice({ ...run, out: preview?.out ?? boardVoiceDir(board), name: preview?.name ?? board, signal: current.controller.signal, onClip: c => current.done.push(c) })
     .then(() => { last = { id: current.id, board, finished: Date.now() }; },
       e => { last = { id: current.id, board, finished: Date.now(), error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message }; })
     .finally(() => { if (job === current) job = null; onDone?.(); }));
   return publicJob(current);
 }
 
-export function cancelVoiceJob() {
-  if (!job) return false;
+export function cancelVoiceJob(onlyPreview = false) {
+  if (!job || (onlyPreview && job.kind !== 'preview')) return false;
   job.controller.abort();
   return true;
 }
 
 export const voiceJobStatus = () => ({ job: job && publicJob(job), last });
+
+
+export const voicePreviewDir = (key: string) => path.join(RENDERS_DIR, 'voice-previews', key);
+export function voicePreviewKey(settings: VoiceIdentity & { speed: number }): string {
+  const engine = engineOf(settings);
+  return createHash('sha256').update(JSON.stringify([2, VOICE_MODELS[engine], engine, settings.voice, settings.speed, deliveryOf(settings), PREVIEW_TEXT])).digest('hex').slice(0, 32);
+}
+
+/** A preview has its own cache and uses the same GPU lock as narration; it never touches a storyboard. */
+export async function previewVoice(settings: VoiceIdentity & { speed: number }): Promise<VoicePreview> {
+  const key = voicePreviewKey(settings), out = voicePreviewDir(key);
+  const result = (manifest: VoiceManifest): VoicePreview => ({ key, url: `/api/voice/preview/${key}.wav`, seconds: manifest.clips[0].seconds });
+  const cached = await readVoiceManifest(out);
+  if (cached?.track && cached.clips.length) return result(cached);
+  return new Promise((resolve, reject) => {
+    startVoiceJob('voice-preview', {
+      ...settings,
+      script: { title: 'Voice preview', format: 'narration', clips: [{ id: 'sample', title: 'Voice preview', start: 0, text: PREVIEW_TEXT }] },
+    }, () => {
+      const error = last?.error;
+      if (error) { reject(new Error(error)); return; }
+      readVoiceManifest(out).then(m => m?.track && m.clips.length ? resolve(result(m)) : reject(new Error('The preview did not produce audio.')), reject);
+    }, { out, name: 'preview' });
+  });
+}

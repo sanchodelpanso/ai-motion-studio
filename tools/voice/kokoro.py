@@ -1,4 +1,4 @@
-"""Speaks narration clips with Kokoro-82M on MLX (mlx-audio). Run by tools/voice.ts, which writes one JSON job
+"""Speaks narration clips with Kokoro or Qwen3-TTS on MLX (mlx-audio). Run by tools/voice.ts, which writes one JSON job
 to stdin and reads one JSON object per line from stdout.
 
   job:    {"model", "voice", "speed", "lang", "fit"?: max speed,
@@ -10,6 +10,9 @@ With "fit", a clip longer than its slot is spoken once more, faster, up to that 
 """
 import json
 import sys
+import os
+import shutil
+import subprocess
 import wave
 
 import numpy as np
@@ -36,21 +39,51 @@ def read_wav(path, rate):
         return np.frombuffer(f.readframes(f.getnframes()), dtype="<i2").astype(np.float32) / 32767
 
 
-def speak(model, text, voice, speed, lang):
-    parts = [np.array(r.audio, dtype=np.float32).reshape(-1)
-             for r in model.generate(text=text, voice=voice, speed=speed, lang_code=lang)]
-    return np.concatenate(parts) if parts else np.zeros(0, dtype=np.float32)
+def speak(model, text, voice, speed, lang, engine="kokoro", instructions=""):
+    if engine == "qwen":
+        generated = model.generate_custom_voice(text=text, speaker=voice, language="English",
+                                                instruct=instructions or None, max_tokens=2048,
+                                                temperature=0.7, verbose=False)
+    else:
+        generated = model.generate(text=text, voice=voice, speed=speed, lang_code=lang)
+    parts = [np.array(r.audio, dtype=np.float32).reshape(-1) for r in generated]
+    audio = np.concatenate(parts) if parts else np.zeros(0, dtype=np.float32)
+    # Remove only near-silent outer padding; retain short edges so consonants and breaths are not cut.
+    audible = np.flatnonzero(np.abs(audio) > 0.001)
+    if not len(audible):
+        raise ValueError("The voice returned silent audio; try speaking this sentence again.")
+    rate = model.sample_rate
+    audio = audio[max(0, audible[0] - int(rate * 0.04)):min(len(audio), audible[-1] + int(rate * 0.08) + 1)]
+    if engine == "qwen" and abs(speed - 1.0) > 0.001:
+        # CustomVoice has no numeric speed parameter. Time-stretch without shifting the voice's pitch.
+        ffmpeg = os.environ.get("FFMPEG_PATH") or shutil.which("ffmpeg")
+        if not ffmpeg:
+            raise ValueError("Changing Qwen playback pace needs ffmpeg. Install it with brew install ffmpeg, or use pace 1.0.")
+        adjusted = subprocess.run([ffmpeg, "-hide_banner", "-loglevel", "error", "-f", "f32le", "-ar", str(rate),
+                                   "-ac", "1", "-i", "pipe:0", "-af", f"atempo={speed}", "-f", "f32le", "pipe:1"],
+                                  input=audio.astype("<f4").tobytes(), capture_output=True, check=True)
+        audio = np.frombuffer(adjusted.stdout, dtype="<f4")
+    if not len(audio) or not np.all(np.isfinite(audio)):
+        raise ValueError("The voice returned invalid audio; try this sentence again.")
+    return audio
 
 
 def main():
     job = json.load(sys.stdin)
-    model = load_model(model_path=job["model"])
-    rate = model.sample_rate
+    model = load_model(model_path=job["model"]) if job["clips"] else None
+    if model is not None:
+        rate = model.sample_rate
+    elif job.get("mix", {}).get("parts"):
+        with wave.open(job["mix"]["parts"][0]["path"], "rb") as f:
+            rate = f.getframerate()
+    else:
+        rate = 24000
     emit(event="ready", rate=rate)
 
     for clip in job["clips"]:
-        speed = job["speed"]
-        audio = speak(model, clip["text"], job["voice"], speed, job["lang"])
+        # A sentence's own speed is relative to the run's.
+        speed = job["speed"] * (clip.get("speed") or 1)
+        audio = speak(model, clip["text"], job["voice"], speed, job["lang"], job.get("engine", "kokoro"), job.get("instructions", ""))
         slot = clip.get("slot")
         # Duration scales roughly with 1/speed, less so for short clips where the edges are fixed silence, so
         # take up to three retakes, each aimed 2% inside the slot.
@@ -58,7 +91,7 @@ def main():
             if not (job.get("fit") and slot and len(audio) / rate > slot and speed < job["fit"]):
                 break
             speed = round(min(job["fit"], speed * len(audio) / rate / (slot * 0.98)), 3)
-            audio = speak(model, clip["text"], job["voice"], speed, job["lang"])
+            audio = speak(model, clip["text"], job["voice"], speed, job["lang"], job.get("engine", "kokoro"), job.get("instructions", ""))
         write_wav(clip["out"], audio, rate)
         emit(event="clip", id=clip["id"], seconds=round(len(audio) / rate, 3), speed=speed)
 

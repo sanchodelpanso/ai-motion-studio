@@ -11,6 +11,8 @@ export const WORKSPACES = [
   { id: 'sequence', label: '3D sequence' },
   { id: 'voice', label: 'Voice-over' },
   { id: 'look', label: 'Look & style' },
+  { id: 'thumbnails', label: 'Thumbnails' },
+  { id: 'final', label: 'Final review' },
   { id: 'export', label: 'Export' },
   { id: 'production', label: 'Production notes' },
 ] as const;
@@ -75,7 +77,7 @@ export function SceneNavigator({ doc, index, built, onSelect, statuses }: {
       {scenes.map(({ scene, i }) => <button key={scene.id} className="scene-item" aria-current={i === index ? 'true' : undefined}
         title={statuses?.[i]?.detail} aria-label={`Go to scene ${i + 1}: ${scene.title}${statuses?.[i] ? `, ${statuses[i].label}` : ''}`} onClick={() => onSelect(i)} style={{ '--cat': doc.categories[scene.category]?.color } as CSSProperties}>
         <span className="scene-number">{pad2(i + 1)}</span>
-        <span className="scene-copy"><strong>{scene.short || scene.title}</strong><span>{timecode(scene.start)} <span aria-hidden="true">·</span> {durationOf(scene)}s{scene.hero ? ' · Hero' : ''}</span>{statuses?.[i] && <span className={`scene-status ${statuses[i].tone}`}>{statuses[i].label}</span>}</span>
+        <span className="scene-copy"><strong>{scene.short || scene.title}</strong><span>{timecode(scene.start)} <span aria-hidden="true">·</span> {durationOf(scene).toFixed(1)}s{scene.hero ? ' · Hero' : ''}</span>{statuses?.[i] && <span className={`scene-status ${statuses[i].tone}`}>{statuses[i].label}</span>}</span>
         {!statuses && built[i] && <span className="scene-built" title="Built in 3D">3D</span>}
       </button>)}
       {!scenes.length && <div className="scene-empty"><p>No scenes found.</p><button className="quiet" onClick={() => { setQuery(''); setChapter(''); }}>Clear filters</button></div>}

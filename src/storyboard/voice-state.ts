@@ -13,10 +13,10 @@ export function useVoiceStatus(board: string) {
   useEffect(() => { alive.current = true; refresh(); return () => { alive.current = false; }; }, [refresh]);
   const running = status?.job?.board === board;
   useEffect(() => {
-    if (!running) return;
+    if (!status?.job) return;
     const id = setInterval(refresh, 700);
     return () => clearInterval(id);
-  }, [running, refresh]);
+  }, [status?.job?.id, refresh]);
   return { status, error, refresh, running };
 }
 

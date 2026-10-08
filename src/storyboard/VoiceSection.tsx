@@ -1,0 +1,89 @@
+import { useState } from 'react';
+import { voiceApi } from '../voice/api.ts';
+import { planApi } from './api.ts';
+import { isPause, newPartId, pad2, pauseSeconds, timecode, type NarrationItem, type StoryboardDoc, type StoryScene } from './types.ts';
+
+interface Props {
+  doc: StoryboardDoc;
+  scene: StoryScene;
+  index: number;
+  busy: boolean;
+  ready: boolean;
+  playable: boolean;
+  playing: boolean;
+  onPlay(): void;
+  onGenerate(): Promise<void>;
+  onRefresh(): void;
+  onSeek(): void;
+}
+
+export default function VoiceSection({ doc, scene, index, busy, ready, playable, playing, onPlay, onGenerate, onRefresh, onSeek }: Props) {
+  const [draft, setDraft] = useState<NarrationItem[] | null>(null);
+  const [revision, setRevision] = useState(0);
+  const [prompt, setPrompt] = useState('');
+  const [working, setWorking] = useState(false);
+  const [error, setError] = useState('');
+  const [proposal, setProposal] = useState(false);
+  const items = draft ?? scene.narration;
+  const locked = busy || working;
+  const edit = (items: NarrationItem[]) => {
+    if (!draft) setRevision(doc.review?.revision ?? 0);
+    setDraft(items);
+  };
+  const update = (i: number, n: NarrationItem) => edit(items.map((old, k) => k === i ? n : old));
+  const save = async (speak: boolean) => {
+    setError(''); setWorking(true);
+    try {
+      if (draft) {
+        await planApi.edit(doc.id, { scene: scene.id, revision, edit: { narration: draft }, note: proposal ? `Narration prompt: ${prompt}`.slice(0, 2000) : 'Edited narration in Voice-over.' });
+        setDraft(null); setProposal(false); onRefresh();
+      }
+      if (speak) await onGenerate();
+    } catch (e) { setError((e as Error).message); }
+    finally { setWorking(false); }
+  };
+  const rewrite = async () => {
+    setError(''); setWorking(true);
+    try {
+      const result = await voiceApi.rewrite(doc.id, scene.id, prompt);
+      setDraft(result.narration); setRevision(result.revision); setProposal(true);
+    } catch (e) { setError((e as Error).message); }
+    finally { setWorking(false); }
+  };
+  return <li className="voice-section">
+    <div className="narr-head">
+      <button className="tc-btn" onClick={onSeek}>{pad2(index + 1)} · {timecode(scene.start)}</button>
+      <span>{scene.title}</span>
+      <button className="quiet" disabled={!playable || locked || !!draft} onClick={onPlay} aria-label={`${playing ? 'Stop' : 'Play'} section ${index + 1}`}>{playing ? 'Stop' : 'Play section'}</button>
+    </div>
+    <p className="hint">{(scene.end - scene.start).toFixed(2)} s · {playable ? 'Audio ready' : 'Generate audio after editing to hear this section'}{proposal ? ' · Suggested wording — review and save below' : ''}</p>
+    <div className="section-parts">
+      {items.map((n, i) => <div className={`section-part${isPause(n) ? ' pause' : ''}`} key={n.id}>
+        <label><span className="field-label">{isPause(n) ? 'Visual pause' : `Spoken part ${i + 1}`}</span>
+          <textarea aria-label={`${isPause(n) ? 'Pause' : 'Narration'} ${n.id} in section ${index + 1}`} rows={isPause(n) ? 1 : 2} disabled={locked}
+            value={isPause(n) ? n.pause : n.say} onChange={e => update(i, isPause(n) ? { ...n, pause: e.target.value } : { ...n, say: e.target.value })} />
+        </label>
+        {isPause(n) && <label className="pause-seconds">Seconds <input type="number" min="0.3" max="20" step="0.1" disabled={locked} value={pauseSeconds(n)} onChange={e => update(i, { ...n, seconds: Number(e.target.value) })} /></label>}
+        <div className="actions">
+          {!isPause(n) && <button className="quiet" disabled={locked} onClick={() => {
+            const next = [...items]; next.splice(i + 1, 0, { id: newPartId(items.map(n => n.id)), pause: 'Let the visual land', seconds: 0.8, reason: 'observe' }); edit(next);
+          }}>Add pause after</button>}
+          <button className="quiet" disabled={locked} onClick={() => edit(items.filter((_, k) => k !== i))} aria-label={`Remove ${n.id} from section ${index + 1}`}>Remove</button>
+        </div>
+      </div>)}
+    </div>
+    <div className="actions">
+      <button className="quiet" disabled={locked} onClick={() => edit([...items, { id: newPartId(items.map(n => n.id)), say: '' }])}>Add spoken part</button>
+      {draft && <><button disabled={locked} onClick={() => save(false)}>Save narration</button><button className="quiet" disabled={locked} onClick={() => { setDraft(null); setProposal(false); setError(''); }}>Discard edits</button></>}
+      <button disabled={locked || !ready} onClick={() => save(true)}>{draft ? 'Save & generate section audio' : 'Generate section audio'}</button>
+    </div>
+    <details className="section-rewrite">
+      <summary>Rewrite narration with a prompt</summary>
+      <label><span className="field-label">What should change?</span><textarea rows={2} maxLength={2000} value={prompt} disabled={locked} onChange={e => setPrompt(e.target.value)} placeholder="Make this section simpler and more conversational. Keep the price example." aria-label={`Rewrite prompt for section ${index + 1}`} /></label>
+      <button disabled={locked || !!draft || !prompt.trim()} onClick={rewrite}>{working ? 'Working…' : 'Suggest new narration'}</button>
+      <p className="hint">{draft ? 'Save or discard your edits before requesting another suggestion.' : 'Returns suggested wording for this section. Review it, then save and generate its audio.'}</p>
+    </details>
+    {working && <p role="status" className="hint">Working on this section…</p>}
+    {error && <p role="alert" className="error">{error}</p>}
+  </li>;
+}

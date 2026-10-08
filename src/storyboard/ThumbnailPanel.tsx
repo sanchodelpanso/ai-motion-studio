@@ -1,0 +1,119 @@
+// Thumbnails: describe the picture, pick one of the video's 2D looks, and a model draws it as a still frame in that
+// look. Every run adds versions beside the old ones; each can be downloaded as a PNG or deleted.
+import { useEffect, useRef, useState } from 'react';
+import { thumbnailApi } from './api.ts';
+import { EngineNote, store, useEngine } from './engine.tsx';
+import { MAX_THUMBNAIL_COUNT, MAX_THUMBNAIL_PROMPT, drawThumbnail, thumbnailLooks, type ThumbnailStatus } from './thumbnail.ts';
+import type { StoryboardDoc, Thumbnail } from './types.ts';
+
+const LOOK_KEY = (board: string) => `cs-motion.storyboard.thumbnail-look.${board}`;
+const when = (at: number) => new Date(at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+
+function ThumbnailCard({ doc, thumb, onPrompt, onDeleted }: { doc: StoryboardDoc; thumb: Thumbnail; onPrompt(p: string): void; onDeleted(): void }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [broken, setBroken] = useState(false);
+  useEffect(() => {
+    // The look's faces may still be loading on first paint: draw again once they are.
+    const draw = () => { if (canvas.current) setBroken(!drawThumbnail(canvas.current, thumb.style, thumb.code)); };
+    draw();
+    document.fonts?.ready.then(draw);
+  }, [thumb.style, thumb.code]);
+  const download = () => {
+    const a = document.createElement('a');
+    a.href = canvas.current!.toDataURL('image/png');
+    a.download = `${doc.id}-thumbnail-${thumb.id}.png`;
+    a.click();
+  };
+  const remove = async () => {
+    if (!confirm('Delete this thumbnail? It cannot be put back.')) return;
+    await thumbnailApi.remove(doc.id, thumb.id);
+    onDeleted();
+  };
+  return <figure className="thumbnail-card">
+    <canvas ref={canvas} width={1600} height={900} aria-label={`Thumbnail: ${thumb.prompt}`} />
+    {broken && <p className="error">This thumbnail does not draw.</p>}
+    <figcaption>
+      <p className="thumbnail-prompt">{thumb.prompt}</p>
+      <p className="hint">{thumb.lookName} · {thumb.engine} {thumb.model} · {when(thumb.at)}{thumb.cost ? ` · ≈ $${thumb.cost.toFixed(2)} at API prices` : ''}</p>
+      <div className="thumbnail-actions">
+        <button disabled={broken} onClick={download}>Download PNG</button>
+        <button className="quiet" onClick={() => onPrompt(thumb.prompt)}>Reuse prompt</button>
+        <button className="quiet" onClick={remove}>Delete</button>
+      </div>
+    </figcaption>
+  </figure>;
+}
+
+export default function ThumbnailPanel({ doc, onRefresh }: { doc: StoryboardDoc; onRefresh(): void }) {
+  const choice = useEngine({ tools: false });
+  const looks = thumbnailLooks(doc);
+  const [look, setLook] = useState(() => store.get(LOOK_KEY(doc.id), doc.look2d ?? ''));
+  const chosen = looks.find(l => l.id === look) ?? looks.find(l => l.id === doc.look2d) ?? looks[0];
+  useEffect(() => { if (chosen) store.set(LOOK_KEY(doc.id), chosen.id); }, [chosen?.id]);
+  const [prompt, setPrompt] = useState('');
+  const [count, setCount] = useState(2);
+  const [status, setStatus] = useState<ThumbnailStatus>({ job: null, last: null });
+  const [error, setError] = useState('');
+  const seen = useRef(-1);
+
+  // Follow a run: refresh the storyboard as each thumbnail is saved, and once it ends.
+  useEffect(() => {
+    let alive = true, timer = 0;
+    const poll = async () => {
+      try {
+        const next = await thumbnailApi.status(doc.id);
+        if (!alive) return;
+        const mark = (next.job?.done ?? 0) + (next.last?.finished ?? 0);
+        if (seen.current >= 0 && mark !== seen.current) onRefresh();
+        seen.current = mark;
+        setStatus(next);
+        timer = window.setTimeout(poll, next.job ? 2000 : 10000);
+      } catch { if (alive) timer = window.setTimeout(poll, 5000); }
+    };
+    poll();
+    return () => { alive = false; clearTimeout(timer); };
+  }, [doc.id, status.job?.id]);
+
+  const job = status.job, last = status.last;
+  const generate = async () => {
+    if (!chosen) return;
+    setError('');
+    try {
+      const started = await thumbnailApi.start(doc.id, { look: chosen.id, prompt, count, engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) });
+      setStatus(s => ({ ...s, job: started }));
+    } catch (e) { setError((e as Error).message); }
+  };
+  const thumbs = doc.thumbnails ?? [];
+
+  return <section aria-labelledby="thumbnails-h">
+    <div className="sec-head"><h2 className="sec" id="thumbnails-h">Thumbnails</h2><p>Describe the thumbnail and pick an art direction: a model draws it as a still 1600 × 900 frame in that look's style. Each run adds versions; nothing is replaced.</p></div>
+    {!looks.length ? <p className="hint">No 2D look has a style yet. Try a look in <strong>Look &amp; style</strong> first, then draw thumbnails in it.</p> : <div className="thumbnail-form">
+      <label className="field"><span className="field-label">Art direction</span>
+        <select value={chosen?.id ?? ''} onChange={e => setLook(e.target.value)} disabled={!!job}>
+          {looks.map(l => <option key={l.id} value={l.id}>{l.name}{l.id === doc.look2d ? ' (produced in)' : ''}</option>)}
+        </select>
+      </label>
+      <label className="field"><span className="field-label">Prompt<span>{prompt.length}/{MAX_THUMBNAIL_PROMPT}</span></span>
+        <textarea rows={4} maxLength={MAX_THUMBNAIL_PROMPT} value={prompt} disabled={!!job} onChange={e => setPrompt(e.target.value)}
+          placeholder={`e.g. A giant magnifying glass over a row of array boxes, one glowing; big words "O(1) vs O(n)"`} />
+      </label>
+      <label className="field"><span className="field-label">Versions<span>each costs a model call</span></span>
+        <select value={count} disabled={!!job} onChange={e => setCount(Number(e.target.value))}>
+          {Array.from({ length: MAX_THUMBNAIL_COUNT }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
+        </select>
+      </label>
+      <EngineNote choice={choice} />
+      <div className="thumbnail-actions">
+        {job ? <>
+          <span role="status">Drawing {job.done}/{job.count}…</span>
+          <button className="quiet" onClick={() => thumbnailApi.cancel(doc.id)}>Stop</button>
+        </> : <button className="go" disabled={!prompt.trim() || !choice.ready} onClick={generate}>Generate thumbnail{count > 1 ? 's' : ''}</button>}
+      </div>
+      {error && <p className="error" role="alert">{error}</p>}
+      {!job && last && !last.ok && <p className="error">The last run failed: {last.error}</p>}
+    </div>}
+    {!!thumbs.length && <div className="thumbnail-grid">
+      {thumbs.map(t => <ThumbnailCard key={t.id} doc={doc} thumb={t} onPrompt={setPrompt} onDeleted={onRefresh} />)}
+    </div>}
+  </section>;
+}

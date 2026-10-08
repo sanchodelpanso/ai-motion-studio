@@ -7248,6 +7248,138 @@
         "effort": "high",
         "at": 1791405814001
       }
+    },
+    {
+      "n": 6,
+      "parent": 5,
+      "at": 1791431693211,
+      "author": "creator",
+      "note": "Narration prompt: Lets change narration for intro it sounds unnatural, and we dont need to mention \"We’ll use an illustrative price of one hundred dollars.\"",
+      "scenes": [
+        "one-tap"
+      ],
+      "changes": [
+        {
+          "scene": "one-tap",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p9n6s5x",
+              "say": "You tap buy for ten shares of Apple."
+            },
+            {
+              "id": "pc15mmd",
+              "say": "We’ll use an illustrative price of one hundred dollars."
+            },
+            {
+              "id": "pov8gvc",
+              "say": "What happens next determines the price you pay and when the purchase is complete."
+            },
+            {
+              "id": "p212d6s",
+              "say": "Moments later, the app says filled."
+            },
+            {
+              "id": "p701wgn",
+              "say": "It started with an instruction from your app."
+            }
+          ],
+          "after": [
+            {
+              "id": "p9n6s5x",
+              "say": "You open your app and tap buy on ten shares of Apple."
+            },
+            {
+              "id": "pc15mmd",
+              "say": "One tap, and it feels like you're done."
+            },
+            {
+              "id": "pov8gvc",
+              "say": "But what happens next decides the price you actually pay, and when the shares are really yours."
+            },
+            {
+              "id": "p212d6s",
+              "say": "A moment later, the app says: filled."
+            },
+            {
+              "id": "p701wgn",
+              "say": "And it all started with an instruction sent from your app."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "parent": 6,
+      "at": 1791453326963,
+      "author": "creator",
+      "note": "Narration prompt: Lets cahnge a bit last sentence so it suits better end of the video\n\nmaybe lets add thatnks for watching",
+      "scenes": [
+        "one-tap-again"
+      ],
+      "changes": [
+        {
+          "scene": "one-tap-again",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pya6wvb",
+              "say": "So here's the journey from that tap."
+            },
+            {
+              "id": "pcty24e",
+              "say": "Your broker accepts the order and routes it to a venue."
+            },
+            {
+              "id": "psuezk8",
+              "say": "It meets a seller in the order book, at the best price available."
+            },
+            {
+              "id": "pgs63ph",
+              "say": "A business day later, money and ownership officially change hands."
+            },
+            {
+              "id": "pn2wmze",
+              "pause": "the whole journey returns to the original app",
+              "reason": "transition",
+              "seconds": 1
+            },
+            {
+              "id": "pc11zpq",
+              "say": "All from one tap."
+            }
+          ],
+          "after": [
+            {
+              "id": "pya6wvb",
+              "say": "So here's the journey from that tap."
+            },
+            {
+              "id": "pcty24e",
+              "say": "Your broker accepts the order and routes it to a venue."
+            },
+            {
+              "id": "psuezk8",
+              "say": "It meets a seller in the order book, at the best price available."
+            },
+            {
+              "id": "pgs63ph",
+              "say": "A business day later, money and ownership officially change hands."
+            },
+            {
+              "id": "pn2wmze",
+              "pause": "the whole journey returns to the original app",
+              "reason": "transition",
+              "seconds": 1
+            },
+            {
+              "id": "pc11zpq",
+              "say": "And it all started with one tap. Thanks for watching!"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { visualTime } from '../voice-timing.ts';
 // 2D animatics: flat blocking drawn per scene, which the 3D shots are built from. A storyboard's scenes draw
 // from the animatic a model wrote for it (`animatic`, compiled here with the motion kit), else from the
 // hand-made one it names in `sketch`, else as text cards.
@@ -107,8 +108,11 @@ export function drawnInLook(doc: StoryboardDoc, look: Look2D): StoryboardDoc {
   return { ...doc, animatic: { style: look.style, scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model } };
 }
 
-/** Draw scene `index` at t (a fraction of the scene) onto a canvas of any size. */
-export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number, strict = false) {
+/** A part a generated scene drew, for Inspect: bounds are [x, y, w, h] as fractions of the frame. */
+export interface FrameNode { type: string; label: string; bounds: [number, number, number, number] }
+
+/** Draw scene `index` at t (a fraction of the scene) onto a canvas of any size; `outTree` collects what it drew. */
+export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number, strict = false, outTree?: FrameNode[]) {
   const s = doc.scenes[index], sketch = doc.sketch ? SKETCHES[doc.sketch] : undefined, d = durationOf(s);
   const scale = c.canvas.width / FRAME_W;
   t = clamp(t);
@@ -119,8 +123,9 @@ export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number,
   if (strict && !generated) { c.restore(); throw new Error(`Scene "${s.id}" could not compile for review.`); }
   let drawn = false;
   if (generated) {
-    try { generated.frame(c, t * d, d); drawn = true; } catch (e) {
-      if (strict) { c.restore(); throw e; }
+    if (outTree) (globalThis as any).__TREE = outTree;
+    try { const clock = visualTime(s, doc.animatic!.scenes[s.id], t * d); generated.frame(c, clock.seconds, clock.duration); drawn = true; } catch (e) {
+      if (strict) { c.restore(); delete (globalThis as any).__TREE; throw e; }
       warnOnce(`scene "${s.id}" failed at ${(t * d).toFixed(2)} s`, e);
       // It may have stopped inside its own save()s: unwind them all, then draw it the other way.
       for (let k = 0; k < 64; k++) c.restore();
@@ -128,6 +133,7 @@ export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number,
       c.clearRect(0, 0, FRAME_W, FRAME_H);
       c.save();
     }
+    if (outTree) delete (globalThis as any).__TREE;
   }
   if (!drawn && sketch) sketch.background(c);
   if (!drawn && !sketch?.draw(c, s.id, t, t * d)) textCard(c, s, t);

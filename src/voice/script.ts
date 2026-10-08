@@ -19,6 +19,7 @@ export interface VoiceClip {
   text: string;
   /** Seconds until the next clip starts, or until the runtime for the last one. */
   slot?: number;
+  speed?: number;
 }
 
 /** How the clips were written: TTS clip blocks, a timestamped script, or a storyboard's own scene narration. */
@@ -128,8 +129,9 @@ function readScenes(lines: string[]): { clips: VoiceClip[]; end?: number } {
 
 /** Clips written out as TTS clip blocks, which parseVoiceScript reads back as they are. */
 export function formatClips(script: Pick<VoiceScript, 'title' | 'clips' | 'runtime'>): string {
-  const head = [script.title || 'Voice-over', ...(script.runtime !== undefined ? [`Runtime ${formatTimecode(script.runtime)}`] : [])].join('\n');
-  return `${head}\n\n${script.clips.map(c => `--- CLIP ${c.id} · ${c.title} · starts at ${formatTimecode(c.start)} ---\n${c.text}\n`).join('\n')}`;
+  const preciseTime = (s: number) => { const ms = Math.round(s * 1000); return `${String(Math.floor(ms / 60000)).padStart(2, '0')}:${((ms % 60000) / 1000).toFixed(3).padStart(6, '0')}`; };
+  const head = [script.title || 'Voice-over', ...(script.runtime !== undefined ? [`Runtime ${preciseTime(script.runtime)}`] : [])].join('\n');
+  return `${head}\n\n${script.clips.map(c => `--- CLIP ${c.id} · ${c.title} · starts at ${preciseTime(c.start)} ---\n${c.text}\n`).join('\n')}`;
 }
 
 /** The clips named by id ("03", "12b"); a bare number also matches its zero-padded form. */

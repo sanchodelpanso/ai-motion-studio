@@ -28,7 +28,7 @@ const reply = {
       id: 'cold-open', title: 'A thousand coats', short: 'Coats', seconds: 6, category: 'hook', chapter: 'the-problem', hero: true,
       camera: { shot: 'Wide, 35 mm', angle: 'Eye level', move: 'Slow push in', transition: 'Fade up' },
       // 30 words: too much to speak in the 6 s asked for.
-      narration: ['A coat check holds a thousand coats. You hand over yours and get a ticket. Later you hand back the ticket, and your coat comes back in seconds. How?'],
+      narration: [{ id: 'm12345', say: 'A coat check holds a thousand coats. You hand over yours and get a ticket. Later you hand back the ticket, and your coat comes back in seconds. How?' }],
       visuals: ['0.0s Rows of coats', '3.0s A ticket flips'],
       motion: ['Coats sway on their hooks.'],
       onScreen: ['HOW?'],
@@ -41,7 +41,7 @@ const reply = {
     {
       // A repeated id, a category and chapter that were never declared, and no camera.
       id: 'cold-open', title: 'The ticket is a number', category: 'mechanism', chapter: 'unknown',
-      narration: ['The ticket is just a number.', { pause: 'the hook lights up', weight: 3 }, 'It says which hook.'],
+      narration: [{ id: 'm12346', say: 'The ticket is just a number.' }, { id: 'p12345', pause: 'the hook lights up', weight: 3 }, { id: 'm12347', say: 'It says which hook.' }],
       visuals: [], motion: [], onScreen: [], composition: '', focus: [0.5, 0.5],
       beats: [[0, 'Ticket number glows'], [4, 'Hook 42 lights up']],
     },

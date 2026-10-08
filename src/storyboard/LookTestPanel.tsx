@@ -11,7 +11,7 @@ import { api } from './scenes-api.ts';
 import { LOOK_PRESETS, lookApi, lookBudget, shotApi, variantsApi, type ShotEngine, type VariantsDone, type VariantsJob } from './api.ts';
 import { MAX_VARIANT_REFS, VARIANT_COUNTS } from './look-variants.ts';
 import RefStrip from './RefStrip.tsx';
-import { ENGINE_LABEL, EnginePicker, store, useEngine } from './engine.tsx';
+import { ENGINE_LABEL, EngineNote, store, useEngine } from './engine.tsx';
 import { RunLog, took, usd, useShotRun } from './run-state.tsx';
 import { SKETCH_FONTS, blockingFrames, drawSketch } from './sketches/index.ts';
 import { FAMILY_LABEL, MAX_LOOK_MOMENTS, defaultMoments, durationOf, lookStillUrl, pad2, sameMoments, sceneAt, timecodeTenths, type LookMoment, type LookRender, type LookReview, type LookSpec, type LookTest, type LookVariant, type StoryboardDoc, type StoryboardPatch } from './types.ts';
@@ -276,7 +276,7 @@ export default function LookTestPanel({ doc, artDirection, playhead, onPatch, on
         </div>
         <span className="hint">{LOOK_PRESETS[render].note}. Rendering costs no tokens.</span>
       </div>
-      <EnginePicker choice={choice} disabled={!!job} />
+      <EngineNote choice={choice} />
       {base && !busy && (
         <label className="check"><input type="checkbox" checked={restyle} onChange={e => setRestyle(e.target.checked)} disabled={!!job} /> Restyle the stills of the test from {when(base.at)} instead of building them again (cheaper; the same frames)</label>
       )}

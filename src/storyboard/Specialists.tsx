@@ -9,7 +9,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { planApi, type ReviewStatus } from './api.ts';
 import { Change } from './ChangeView.tsx';
 import { sceneChanges } from './edit.ts';
-import { ENGINE_LABEL, EnginePicker, useEngine, type EngineChoice } from './engine.tsx';
+import { ENGINE_LABEL, EngineNote, useEngine, type EngineChoice } from './engine.tsx';
 import type { Regeneration } from './regenerate.ts';
 import { usd } from './run-state.tsx';
 import { SPECIALISTS, SPECIALIST_LABEL, applyProposal, baseHolds, noteOpen, readyNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
@@ -315,7 +315,7 @@ export default function Specialists({ doc, onRefresh, onSeek }: Props) {
         <span className="state">{running.length ? `${running.map(k => SPECIALIST_LABEL[k]).join(' and ')} reviewing…` : waiting ? `${waiting} waiting for you` : status?.reviews.length ? 'Nothing waiting' : 'Not reviewed yet'}</span>
       </div>
       <p className="hint">Three reviewers, each run only when you ask: the opening, the connections between scenes (both propose the smallest edit, kept only when you keep it, as one revision), and the educator, who checks the whole plan as an educational creator would before production and writes notes with a fix. Accept the notes you agree with, then regenerate the plan from them and keep the result once you have seen it. Their craft is in library/learning/skills (opening-review, connection-review, educator-review).</p>
-      <EnginePicker choice={choice} engines={ENGINES} disabled={running.length === SPECIALISTS.length} />
+      <EngineNote choice={choice} engines={ENGINES} />
       <div className="actions">
         <button className="go" disabled={!usable || running.length === SPECIALISTS.length} onClick={() => run()}>{status?.reviews.length ? 'Review with all three again' : 'Review with all three'}</button>
         <span className="hint">{usable ? `${ENGINE_LABEL[choice.engine]} ${choice.model}; each reads the whole plan, a few minutes.` : 'Specialists run on Claude or Codex.'}</span>
