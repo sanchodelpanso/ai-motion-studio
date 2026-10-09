@@ -1,0 +1,9 @@
+{
+  "id": "packet", "version": 1,
+  "role": "A unit travelling between things: a request, a message, a row.",
+  "params": {},
+  "states": ["idle"],
+  "parts": {},
+  "anchors": ["center"],
+  "size": [34, 34]
+}

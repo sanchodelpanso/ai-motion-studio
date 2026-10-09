@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Scene 2D slice: one scene as data, drawn in two looks, seekable to any time." />
+    <title>Scene 2D · Explanation Motion Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: dark; --ground: #111316; --ink: #e8e6e1; --muted: #9a9890; --line: #2a2d33; }
+      body { margin: 0; background: var(--ground); color: var(--ink); font: 14px/1.45 "DM Sans Variable", system-ui, sans-serif; }
+      main { max-width: 1680px; margin: 0 auto; padding: 16px; }
+      h1 { font-size: 18px; margin: 0 0 4px; }
+      .hint { color: var(--muted); }
+      .looks { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin: 12px 0; }
+      figure { margin: 0; }
+      figcaption { color: var(--muted); margin-bottom: 4px; }
+      canvas { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--line); }
+      .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .bar input[type=range] { flex: 1; min-width: 200px; }
+      button { background: #1f2227; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      button:hover { border-color: #555; }
+      .panel { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+      .box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+      .box h2 { font-size: 13px; margin: 0 0 6px; }
+      pre { margin: 0; white-space: pre-wrap; font: 12px/1.5 "JetBrains Mono", monospace; color: #c9c6be; max-height: 260px; overflow: auto; }
+      .ok { color: #8fd18f; } .bad { color: #ff8f8f; }
+    </style>
+  </head>
+  <body><main id="app"></main><script type="module" src="/src/scene2d/demo.ts"></script></body>
+</html>

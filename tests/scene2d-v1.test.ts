@@ -1,0 +1,218 @@
+// The scene 2D v1 contract: the validator, occupancy replay and draft compiler that stand between model output and the
+// renderer. Kept as tests (an exception to the project's no-tests rule) because a regression here lets bad documents
+// through silently.
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { test } from 'node:test';
+import { compileV1 } from '../src/scene2d/compile-v1.ts';
+import { draftStaging } from '../src/scene2d/draft.ts';
+import { bubbleSortPassOne as fixture } from '../src/scene2d/fixtures/bubble-sort-pass-one.ts';
+import { replayOccupancy } from '../src/scene2d/occupancy.ts';
+import { planHash } from '../src/scene2d/plan-hash.ts';
+import type { Change, ObjectDefV1, PlanSnapshot, SceneDocV1, Semantic, StagedCommand } from '../src/scene2d/schema-v1.ts';
+import { validateSceneV1 } from '../src/scene2d/validate-v1.ts';
+
+const LIB = path.join(import.meta.dirname, '..', 'library', 'objects-v1');
+const defs = readdirSync(LIB).map(f => JSON.parse(readFileSync(path.join(LIB, f), 'utf8')) as ObjectDefV1);
+const profile = { id: 'test/flat-balanced', projection: 'flat', density: 'balanced', typeScale: 1, motion: 'draw' } as const;
+
+/** A whole document from a semantic layer, staged by the draft compiler. */
+function drafted(semantic: Semantic, duration: number) {
+  const snapshot: PlanSnapshot = { title: 't', brief: 't', duration, beats: semantic.beats.map(b => [b.at, b.says]), words: [] };
+  const { staging, notes } = draftStaging(semantic, profile, defs, duration);
+  const doc: SceneDocV1 = { version: 1, id: 't', title: 't', duration, plan: { source: 'corpus', ref: 't', hash: planHash(snapshot), snapshot }, semantic, staging };
+  return { doc, notes, problems: validateSceneV1(doc, defs) };
+}
+const items = (...ids: string[]) => ids.map((id, i) => ({ id, value: i + 1 }));
+const realizing = (doc: SceneDocV1, ref: string) => doc.staging.timeline.filter(c => (c.realizes as string[] | undefined)?.includes(ref));
+
+test('the fixture validates and its occupancy ends in pass order', () => {
+  assert.deepEqual(validateSceneV1(fixture, defs), []);
+  assert.deepEqual(replayOccupancy(fixture).final.list, ['v2', 'v5', 'v3', 'v7', 'v1', 'v6', 'v4', 'v8']);
+});
+
+test('Bubble Sort drafts to a valid document that realizes every change', () => {
+  const { doc, problems } = drafted(fixture.semantic, 7);
+  assert.deepEqual(problems, []);
+  for (const b of fixture.semantic.beats) b.changes.forEach((_, i) => assert.ok(realizing(doc, `${b.id}.${i}`).length > 0, `${b.id}.${i}`));
+});
+
+test('stack versus queue drafts valid: containment, compares claimed by its holder, remove then shift', () => {
+  const semantic: Semantic = {
+    entities: [
+      { id: 'stack', is: 'sequence@1', params: { items: items('a', 'b', 'c') } },
+      { id: 'queue', is: 'sequence@1', params: { items: items('x', 'y', 'z') } },
+      { id: 'board', is: 'container@1' },
+    ],
+    relations: [
+      { id: 'r1', kind: 'contains', from: 'board', to: 'stack' }, { id: 'r2', kind: 'contains', from: 'board', to: 'queue' },
+      { id: 'r3', kind: 'compares', from: 'stack', to: 'queue' },
+    ],
+    beats: [
+      { id: 'b0', at: 0, says: '', changes: [{ op: 'introduce', what: ['board', 'stack', 'queue'], order: 'by-structure' }] },
+      { id: 'b1', at: 2, says: '', changes: [{ op: 'remove', what: ['queue.item[x]'] }, { op: 'shift', what: ['queue.slot[1]', 'queue.slot[2]'], by: -1 }] },
+      { id: 'b2', at: 4, says: '', changes: [{ op: 'quiet', except: ['queue'] }] },
+    ],
+  };
+  const { doc, notes, problems } = drafted(semantic, 6);
+  assert.deepEqual(problems, []);
+  assert.deepEqual(notes, []);
+  assert.ok(doc.staging.nodes.some(function holds(n): boolean { return (n.kind !== 'link' && (n.shows ?? []).includes('r3')) || (n.children ?? []).some(holds); }));
+});
+
+test('malformed JSON returns problems and never throws', () => {
+  assert.deepEqual(validateSceneV1(null, defs), ['The document is not a JSON object.']);
+  const broken = structuredClone(fixture) as unknown as { staging: { timeline: Record<string, unknown>[] } };
+  const swap = broken.staging.timeline.find(c => c.verb === 'swap')!;
+  delete swap.with;
+  broken.staging.timeline.push({ at: 1, verb: 'teleport', target: 'bars', realizes: ['b0.0'] });
+  broken.staging.timeline.push({ at: 1, verb: 'highlight', target: 'bars', realizes: [] });
+  const problems = validateSceneV1(broken, defs);
+  assert.ok(problems.some(x => x.includes('with must be a string')), problems.join('\n'));
+  assert.ok(problems.some(x => x.includes('unknown verb "teleport"')));
+  assert.ok(problems.some(x => x.includes('realizes must be a non-empty array')));
+});
+
+test('invalid indexed targets are problems on every verb', () => {
+  const doc = structuredClone(fixture) as SceneDocV1;
+  const push = (c: StagedCommand) => doc.staging.timeline.push(c);
+  push({ at: 1, verb: 'highlight', target: 'bars.slot[999]', realizes: ['b1.0'] });
+  push({ at: 1, verb: 'focus', target: 'bars.item[zz]', realizes: ['b1.0'] });
+  push({ at: 1, verb: 'appear', target: 'title.slot[0]', realizes: ['b1.0'] });
+  push({ at: 1, verb: 'move', target: 'bars', to: 'panel.nowhere', realizes: ['b1.0'] });
+  const problems = validateSceneV1(doc, defs);
+  assert.ok(problems.some(x => x.includes('"999" is not one')), problems.join('\n'));
+  assert.ok(problems.some(x => x.includes('no item "zz"')));
+  assert.ok(problems.some(x => x.includes('it has no parts')));
+  assert.ok(problems.some(x => x.includes('no anchor "nowhere"')));
+});
+
+test('a transform result starts hidden and comes on after its source goes', () => {
+  const semantic: Semantic = {
+    entities: [{ id: 'raw', is: 'container@1' }, { id: 'cooked', is: 'container@1' }],
+    relations: [{ id: 'r1', kind: 'becomes', from: 'raw', to: 'cooked' }],
+    beats: [{ id: 'b0', at: 1, says: '', changes: [{ op: 'transform', from: 'raw', to: 'cooked' }] }],
+  };
+  const { doc, problems } = drafted(semantic, 3);
+  assert.deepEqual(problems, []);
+  const cooked = doc.staging.nodes.flatMap(function all(n): typeof doc.staging.nodes { return [n, ...(n.children ?? []).flatMap(all)]; }).find(n => n.id === 'cooked')!;
+  assert.equal(cooked.shown, false);
+  const [vanish, appear] = realizing(doc, 'b0.0');
+  assert.equal(vanish.verb, 'vanish'); assert.equal(appear.verb, 'appear'); assert.ok(appear.at >= vanish.at);
+});
+
+test('a link comes on once, when its later end does', () => {
+  const semantic: Semantic = {
+    entities: [{ id: 'a', is: 'container@1' }, { id: 'b', is: 'container@1' }],
+    relations: [{ id: 'r1', kind: 'connects', from: 'a', to: 'b' }],
+    beats: [
+      { id: 'b0', at: 0, says: '', changes: [{ op: 'introduce', what: ['a'] }] },
+      { id: 'b1', at: 2, says: '', changes: [{ op: 'introduce', what: ['b'] }] },
+    ],
+  };
+  const { doc, problems } = drafted(semantic, 4);
+  assert.deepEqual(problems, []);
+  const linkOn = doc.staging.timeline.filter(c => c.target === 'link-r1');
+  assert.equal(linkOn.length, 1);
+  assert.ok(linkOn[0].at >= 2, `link appears at ${linkOn[0].at}`);
+});
+
+test('a crowded beat stays inside its window and says so', () => {
+  const many: Change[] = Array.from({ length: 6 }, (_, i) => ({ op: 'state', what: `s.slot[${i % 3}]`, to: i % 2 ? 'compared' : 'idle' }));
+  const semantic: Semantic = {
+    entities: [{ id: 's', is: 'sequence@1', params: { items: items('a', 'b', 'c') } }],
+    relations: [],
+    beats: [{ id: 'b0', at: 0, says: '', changes: many }, { id: 'b1', at: 0.3, says: '', changes: [{ op: 'state', what: 's.slot[0]', to: 'compared' }] }],
+  };
+  const { doc, notes, problems } = drafted(semantic, 2);
+  assert.deepEqual(problems, []);
+  for (const c of doc.staging.timeline) if ((c.realizes as string[]).some(r => r.startsWith('b0.'))) assert.ok(c.at < 0.3, `b0 command at ${c.at}`);
+  assert.ok(notes.some(n => n.includes('crowded')));
+});
+
+test('occupancy: shifts, bounds, sequences, ties, unknown items', () => {
+  const doc = (list: { id: string; value: number }[], changes: Change[], capacity?: number) => ({
+    ...fixture, semantic: { entities: [{ id: 'list', is: 'barlist@1', params: { items: list, ...(capacity && { capacity }) } }, { id: 'other', is: 'barlist@1', params: { items: [{ id: 'q', value: 9 }] } }], relations: [], beats: [{ id: 'b', at: 0, says: '', changes }] },
+  }) as SceneDocV1;
+  const abc = [{ id: 'a', value: 1 }, { id: 'b', value: 2 }, { id: 'c', value: 3 }];
+  const run = (d: SceneDocV1) => replayOccupancy(d);
+  assert.match(run(doc(abc, [{ op: 'shift', what: ['list.slot[0]', 'list.slot[1]'], by: 1 }])).problems[0], /held by c/);
+  assert.deepEqual(run(doc(abc, [{ op: 'shift', what: ['list.slot[1]', 'list.slot[2]'], by: 1 }], 4)).final.list, ['a', null, 'b', 'c']);
+  assert.match(run(doc(abc, [{ op: 'shift', what: ['list.slot[2]'], by: 1 }])).problems[0], /leaves/);
+  assert.match(run(doc(abc, [{ op: 'shift', what: ['list.slot[0]', 'list.slot[2]'], by: 1 }], 5)).problems[0], /contiguous/);
+  assert.match(run(doc(abc, [{ op: 'swap', a: 'list.slot[0]', b: 'list.slot[7]' }])).problems[0], /outside/);
+  assert.match(run(doc(abc, [{ op: 'swap', a: 'list.slot[0]', b: 'other.slot[0]' }])).problems[0], /across sequences/);
+  assert.deepEqual(run(doc(abc, [{ op: 'compare', a: 'list.slot[0]', b: 'other.slot[0]', result: 'less' }])).problems, []);
+  assert.deepEqual(run(doc([{ id: 'p', value: 2 }, { id: 'q', value: 2 }, { id: 'r', value: 1 }], [{ op: 'swap', a: 'list.slot[0]', b: 'list.slot[2]' }, { op: 'state', what: 'list.item[q]', to: 'sorted' }])).problems, []);
+  assert.match(run(doc(abc, [{ op: 'state', what: 'list.item[zz]', to: 'sorted' }])).problems[0], /no item "zz"/);
+  assert.deepEqual(run(doc(abc, [{ op: 'remove', what: ['list.item[a]'] }, { op: 'shift', what: ['list.slot[1]', 'list.slot[2]'], by: -1 }])).final.list, ['b', 'c', null]);
+});
+
+test('a command must actually show the change it claims to realize', () => {
+  const doc = structuredClone(fixture) as SceneDocV1;
+  const i = doc.staging.timeline.findIndex(c => c.verb === 'swap' && (c.realizes as string[]).includes('b1.1'));
+  doc.staging.timeline[i] = { at: 1.4, verb: 'camera', target: 'camera', zoom: 1.4, realizes: ['b1.1'] };
+  const problems = validateSceneV1(doc, defs);
+  assert.ok(problems.some(x => x.includes('a camera cannot show a swap')), problems.join('\n'));
+  assert.ok(problems.some(x => x.includes('b1.1 (swap) is realized by no command')));
+  const wrongPair = structuredClone(fixture) as SceneDocV1;
+  const swap = wrongPair.staging.timeline.find(c => c.verb === 'swap' && (c.realizes as string[]).includes('b1.1'))! as Extract<StagedCommand, { verb: 'swap' }>;
+  swap.with = 'bars.slot[5]';
+  assert.ok(validateSceneV1(wrongPair, defs).some(x => x.includes('not list.slot[0] ↔ list.slot[1]')));
+});
+
+test('the parser checks every union: ops, profile, node kinds, and never throws', () => {
+  const bad = structuredClone(fixture) as unknown as { semantic: { beats: { changes: Record<string, unknown>[] }[] }; staging: { profile: unknown; nodes: Record<string, unknown>[] } };
+  bad.semantic.beats[0].changes.push({ op: 'teleport', what: 'list' });
+  bad.semantic.beats[0].changes.push({ op: 'remove' });
+  bad.semantic.beats[0].changes.push({ op: 'move', what: 'list', into: 'panel', to: 'panel' });
+  bad.staging.profile = {};
+  bad.staging.nodes.push({ kind: 'sprite', id: 'x' });
+  const problems = validateSceneV1(bad, defs);
+  for (const want of ['unknown op "teleport"', '(remove): what must be', 'exactly one of into, onto, to', 'staging.profile.id must be', 'staging.profile.projection must be', '.kind must be one of'])
+    assert.ok(problems.some(x => x.includes(want)), `${want}\n${problems.join('\n')}`);
+});
+
+test('compiling: the fixture gives two position tracks per swap, each item starting in its own slot', () => {
+  const { scene, notes } = compileV1(fixture, defs);
+  assert.deepEqual(notes, []);
+  const tracks = scene.timeline.filter(([, verb]) => verb === 'param');
+  assert.equal(tracks.length, 12);
+  const bars = scene.nodes.flatMap(function all(n): typeof scene.nodes { return [n, ...(n.children ?? []).flatMap(all)]; }).find(n => n.id === 'bars')!;
+  assert.equal((bars as { params?: Record<string, unknown> }).params?.['slotOf:v8'], 2);
+});
+
+test('compiling: a removed item is never moved by a later swap', () => {
+  const semantic: Semantic = {
+    entities: [{ id: 'list', is: 'sequence@1', params: { items: items('a', 'b', 'c') } }],
+    relations: [],
+    beats: [
+      { id: 'b0', at: 0, says: '', changes: [{ op: 'remove', what: ['list.item[a]'] }] },
+      { id: 'b1', at: 1, says: '', changes: [{ op: 'swap', a: 'list.slot[0]', b: 'list.slot[1]' }] },
+    ],
+  };
+  const { doc, problems } = drafted(semantic, 2);
+  assert.deepEqual(problems, []);
+  const { scene } = compileV1(doc, defs);
+  const moved = scene.timeline.filter(([, verb, , a]) => verb === 'param').map(([, , , a]) => (a as { param: string }).param);
+  assert.ok(!moved.includes('slotOf:a'), moved.join(', '));
+  assert.ok(moved.includes('slotOf:b'));
+});
+
+test('one version of each object per scene', () => {
+  const v2 = { ...defs.find(d => d.id === 'container')!, version: 2 };
+  const semantic: Semantic = {
+    entities: [{ id: 'one', is: 'container@1' }, { id: 'two', is: 'container@2' }],
+    relations: [],
+    beats: [{ id: 'b0', at: 0, says: '', changes: [{ op: 'introduce', what: ['one', 'two'] }] }],
+  };
+  const both = [...defs, v2];
+  const snapshot: PlanSnapshot = { title: 't', brief: 't', duration: 2, beats: [[0, '']], words: [] };
+  const { staging } = draftStaging(semantic, profile, both, 2);
+  const doc: SceneDocV1 = { version: 1, id: 't', title: 't', duration: 2, plan: { source: 'corpus', ref: 't', hash: planHash(snapshot), snapshot }, semantic, staging };
+  assert.ok(validateSceneV1(doc, both).some(x => x.includes('container is used at versions 1 and 2')));
+  const compiled = compileV1(doc, both);
+  assert.equal(compiled.scene.nodes.length, 0);
+  assert.ok(compiled.notes[0].includes('not compiled'));
+});

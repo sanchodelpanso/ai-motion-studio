@@ -1,0 +1,9 @@
+{
+  "id": "server", "version": 1,
+  "role": "A machine that answers requests: a server, a balancer, a worker.",
+  "params": { "label": { "type": "text", "default": "", "max": 24 }, "units": { "type": "int", "default": 3, "min": 1, "max": 6 } },
+  "states": ["idle", "busy", "failed"],
+  "parts": { "light": { "role": "shows its state at a glance", "fallback": "object" } },
+  "anchors": ["center", "top", "bottom", "left", "right"],
+  "size": [170, 220]
+}

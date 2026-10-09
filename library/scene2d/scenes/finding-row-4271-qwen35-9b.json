@@ -1,0 +1,318 @@
+{
+ "reference": {
+  "look": "penil-drawing",
+  "version": "v1",
+  "app": "finding-row-4271"
+ },
+ "cast": [],
+ "generated": {
+  "model": "mlx-community/Qwen3.5-9B-MLX-8bit",
+  "think": false,
+  "valid": true,
+  "seconds": 36,
+  "history": [
+   {
+    "attempt": 0,
+    "seconds": 19.011779957999998,
+    "tokens": 768,
+    "errors": [
+     "timeline[1]: no node \"query\" to appear.",
+     "timeline[8]: no node \"path\" to highlight."
+    ],
+    "reply": "{\"duration\": 6, \"nodes\": [{\"kind\": \"text\", \"id\": \"title\", \"text\": \"Finding Row 4271\", \"role\": \"title\", \"at\": [800, 80], \"shown\": false}, {\"kind\": \"object\", \"id\": \"root\", \"object\": \"keypage\", \"params\":"
+   },
+   {
+    "attempt": 1,
+    "seconds": 8.634605874999998,
+    "tokens": 183,
+    "errors": [
+     "The scene uses only 39% of the frame (x 143–1228, y 102–618): spread it to fill the frame, the main subject large.",
+     "root is on the path the scene follows, but it ends faded by timeline[7] [5,\"set\",\"root\",{\"to\":\"dim\"}]: remove that command; to fade the rest, one dim on the top node with except the end of the path.",
+     "mid is on the path the scene follows, but it ends faded by timeline[8] [5,\"set\",\"mid\",{\"to\":\"dim\"}]: remove that command; to fade the rest, one dim on the top node with except the end of the path.",
+     "right is on the path the scene follows, but it ends faded by timeline[10] [5,\"set\",\"right\",{\"to\":\"dim\"}]: remove that command; to fade the rest, one dim on the top node with except the end of the path.",
+     "leaf is on the path the scene follows, but it ends faded by timeline[11] [5,\"set\",\"leaf\",{\"to\":\"dim\"}]: remove that command; to fade the rest, one dim on the top node with except the end of the path.",
+     "The words \"3 HOPS\" (at 5 s) are not on screen: add them as a text node (or a chip), shown at 5 s."
+    ],
+    "reply": "{\"add\": {\"nodes\": [{\"kind\": \"text\", \"id\": \"query\", \"text\": \"id = 4271\", \"role\": \"label\", \"at\": [200, 120], \"shown\": false}, {\"kind\": \"link\", \"id\": \"path\", \"from\": \"root.bottom\", \"to\": \"mid.top\", \"shown\": false}, {\"kind\": \"link\", \"id\": \"path2\", \"from\": \"mid.top\", \"to\": \"right.top\", \"shown\": false}, {\"kind\": \"link\", \"id\": \"path3\", \"from\": \"right.top\", \"to\": \"leaf.top\", \"shown\": false}], \"timeline[[1]]\": [1.5, \"appear\", \"query\"], \"timeline[[8]]\": [5, \"highlight\", \"path\"]}}"
+   },
+   {
+    "attempt": 2,
+    "seconds": 8.808049167000005,
+    "tokens": 150,
+    "errors": [],
+    "reply": "{\"add\": {\"nodes\": [{\"kind\": \"text\", \"id\": \"hops\", \"text\": \"3 HOPS\", \"role\": \"note\", \"at\": [800, 750], \"shown\": false}], \"timeline[[2]]\": [5, \"appear\", \"hops\"]}, \"remove\": [\"timeline[7]\", \"timeline[8]\", \"timeline[10]\", \"timeline[11]\"], \"replace_node\": {\"id\": \"root\", \"state\": \"idle\", \"timeline[[2]]\": [5, \"dim\", \"root\", {\"except\": [\"leaf\", \"record-4271\"], \"to\": 0.25}]}}"
+   }
+  ]
+ },
+ "scene": {
+  "id": "finding-row-4271-qwen35-9b",
+  "title": "Finding Row 4271 (qwen35-9b)",
+  "duration": 6,
+  "nodes": [
+   {
+    "kind": "text",
+    "id": "title",
+    "text": "Finding Row 4271",
+    "role": "title",
+    "at": [
+     800,
+     80
+    ],
+    "shown": false
+   },
+   {
+    "kind": "object",
+    "id": "root",
+    "object": "keypage",
+    "params": {
+     "keys": [
+      "1000-2000"
+     ],
+     "hit": -1
+    },
+    "at": [
+     800,
+     200
+    ],
+    "shown": false,
+    "layout": {
+     "type": "tree",
+     "gap": 120,
+     "level": 180
+    },
+    "children": [
+     {
+      "kind": "object",
+      "id": "mid",
+      "object": "keypage",
+      "params": {
+       "keys": [
+        "1500-2500"
+       ],
+       "hit": -1
+      },
+      "at": [
+       0,
+       0
+      ],
+      "shown": false,
+      "layout": {
+       "type": "tree",
+       "gap": 120,
+       "level": 180
+      },
+      "children": [
+       {
+        "kind": "object",
+        "id": "left",
+        "object": "keypage",
+        "params": {
+         "keys": [
+          "1500-2000"
+         ],
+         "hit": -1
+        },
+        "at": [
+         0,
+         0
+        ],
+        "shown": false
+       },
+       {
+        "kind": "object",
+        "id": "right",
+        "object": "keypage",
+        "params": {
+         "keys": [
+          "2000-2500"
+         ],
+         "hit": -1
+        },
+        "at": [
+         0,
+         0
+        ],
+        "shown": false
+       }
+      ]
+     },
+     {
+      "kind": "object",
+      "id": "leaf",
+      "object": "keypage",
+      "params": {
+       "keys": [
+        "4200-4300"
+       ],
+       "hit": -1
+      },
+      "at": [
+       0,
+       0
+      ],
+      "shown": false,
+      "layout": {
+       "type": "tree",
+       "gap": 120,
+       "level": 180
+      },
+      "children": [
+       {
+        "kind": "object",
+        "id": "record-4271",
+        "object": "record",
+        "params": {
+         "fields": [
+          "id",
+          "name"
+         ],
+         "values": [
+          "4271",
+          "Target"
+         ]
+        },
+        "at": [
+         0,
+         0
+        ],
+        "shown": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "query",
+    "kind": "text",
+    "text": "id = 4271",
+    "role": "label",
+    "at": [
+     200,
+     120
+    ],
+    "shown": false
+   },
+   {
+    "id": "path",
+    "kind": "link",
+    "from": "root.bottom",
+    "to": "mid.top",
+    "shown": false
+   },
+   {
+    "id": "path2",
+    "kind": "link",
+    "from": "mid.top",
+    "to": "right.top",
+    "shown": false
+   },
+   {
+    "id": "path3",
+    "kind": "link",
+    "from": "right.top",
+    "to": "leaf.top",
+    "shown": false
+   },
+   {
+    "id": "hops",
+    "kind": "text",
+    "text": "3 HOPS",
+    "role": "note",
+    "at": [
+     800,
+     750
+    ],
+    "shown": false
+   }
+  ],
+  "timeline": [
+   [
+    0,
+    "appear",
+    "root",
+    {
+     "stagger": 0.1,
+     "dur": 0.8
+    }
+   ],
+   [
+    2.5,
+    "trace",
+    "path",
+    {
+     "through": [
+      "root.bottom",
+      "mid.top",
+      "right.top",
+      "leaf.top"
+     ],
+     "dur": 1.5,
+     "hop": true
+    }
+   ],
+   [
+    2.5,
+    "set",
+    "root",
+    {
+     "to": "visited"
+    }
+   ],
+   [
+    2.7,
+    "set",
+    "mid",
+    {
+     "to": "visited"
+    }
+   ],
+   [
+    2.9,
+    "set",
+    "right",
+    {
+     "to": "visited"
+    }
+   ],
+   [
+    3.1,
+    "set",
+    "leaf",
+    {
+     "to": "open"
+    }
+   ],
+   [
+    3.3,
+    "set",
+    "record-4271",
+    {
+     "to": "idle"
+    }
+   ],
+   [
+    5,
+    "set",
+    "left",
+    {
+     "to": "dim"
+    }
+   ],
+   [
+    1.5,
+    "appear",
+    "query"
+   ],
+   [
+    5,
+    "highlight",
+    "path"
+   ],
+   [
+    5,
+    "appear",
+    "hops"
+   ]
+  ]
+ }
+}

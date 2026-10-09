@@ -1,0 +1,9 @@
+{
+  "id": "database", "version": 1,
+  "role": "Where data is kept: a database, a store, a table.",
+  "params": { "label": { "type": "text", "default": "", "max": 24 }, "bands": { "type": "int", "default": 3, "min": 1, "max": 6 } },
+  "states": ["idle", "busy", "failed"],
+  "parts": { "top": { "role": "the newest data, lit when written", "fallback": "object" } },
+  "anchors": ["center", "top", "bottom", "left", "right"],
+  "size": [170, 210]
+}

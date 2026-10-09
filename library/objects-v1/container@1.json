@@ -1,0 +1,10 @@
+{
+  "id": "container", "version": 1,
+  "role": "Holds other things: a box, a tray, a room, a process, a panel.",
+  "params": { "title": { "type": "text", "default": "", "max": 40 } },
+  "states": ["idle", "open", "full"],
+  "parts": { "lid": { "role": "what opens it", "fallback": "object" } },
+  "anchors": ["center", "top", "bottom", "left", "right", "inside"],
+  "size": [1200, 600],
+  "behaviours": ["open", "fill"]
+}

@@ -1,0 +1,329 @@
+{
+ "frozen": "2026-10-09",
+ "seed": 20261010,
+ "rule": "Held out: never designed against. Drawn once: one application per perspective, filled at random to 17, plus 3 storyboard scenes from distinct boards; non-CS subjects and the development set excluded. Amended before any use: storyboard scenes come only from boards on 52-week subjects (arrays, computer memory, load balancers; not the tool's own or finance/careers boards), redrawn with the same seed.",
+ "development": [
+  {
+   "source": "library",
+   "look_or_board": "penil-drawing",
+   "version_or_look": "v1",
+   "id": "finding-row-4271",
+   "composition": "tree + search path",
+   "week": 15
+  },
+  {
+   "source": "library",
+   "look_or_board": "penil-drawing-cherry-sky",
+   "version_or_look": "v1",
+   "id": "inside-the-cpu-city",
+   "composition": "block diagram of a device",
+   "week": 4
+  },
+  {
+   "source": "library",
+   "look_or_board": "cobalt-cel",
+   "version_or_look": "v1",
+   "id": "the-memory-pyramid",
+   "composition": "hierarchy of tiers + callouts",
+   "week": 14
+  },
+  {
+   "source": "library",
+   "look_or_board": "navy-pencil-chalkboard",
+   "version_or_look": "v1",
+   "id": "stack-versus-queue",
+   "composition": "side-by-side comparison",
+   "week": 1
+  },
+  {
+   "source": "library",
+   "look_or_board": "blueprint-v2",
+   "version_or_look": "v1",
+   "id": "one-packet-across-town",
+   "composition": "network path",
+   "week": 6
+  },
+  {
+   "source": "library",
+   "look_or_board": "white-blue-isomentrics",
+   "version_or_look": "v1",
+   "id": "cache-latency-ladder",
+   "composition": "bar chart",
+   "week": 14
+  },
+  {
+   "source": "library",
+   "look_or_board": "navy-pencil-chalkboard",
+   "version_or_look": "v1",
+   "id": "bubble-sort-pass-one",
+   "composition": "array of bars, swap",
+   "week": 25
+  },
+  {
+   "source": "library",
+   "look_or_board": "clay-mascots-lavender-pistachio",
+   "version_or_look": "v1",
+   "id": "the-agent-picks-a-tool",
+   "composition": "character moment",
+   "week": 24
+  },
+  {
+   "source": "library",
+   "look_or_board": "marker-wireframe",
+   "version_or_look": "v1",
+   "id": "main-and-a-feature-branch",
+   "composition": "graph growing over time",
+   "week": 10
+  },
+  {
+   "source": "library",
+   "look_or_board": "exploded-ink-axonometric",
+   "version_or_look": "v2",
+   "id": "the-os-in-five-floors",
+   "composition": "exploded layers",
+   "week": 9
+  },
+  {
+   "source": "library",
+   "look_or_board": "penil-drawing-cherry-sky",
+   "version_or_look": "v1",
+   "id": "trapped-electrons",
+   "composition": "cutaway + zoom",
+   "week": 12
+  },
+  {
+   "source": "library",
+   "look_or_board": "retro-device-studio-olive-signal",
+   "version_or_look": "v1",
+   "id": "thousands-of-little-cores",
+   "composition": "many identical vs one",
+   "week": 8
+  },
+  {
+   "source": "library",
+   "look_or_board": "white-blue-isomentrics",
+   "version_or_look": "v1",
+   "id": "two-distant-cities",
+   "composition": "vast space + travel",
+   "week": 6
+  },
+  {
+   "source": "library",
+   "look_or_board": "penil-drawing-cherry-sky",
+   "version_or_look": "v1",
+   "id": "where-is-example-com",
+   "composition": "typography-led title",
+   "week": 23
+  },
+  {
+   "source": "library",
+   "look_or_board": "navy-pencil-chalkboard",
+   "version_or_look": "v1",
+   "id": "into-the-right-bucket",
+   "composition": "machine transforms input",
+   "week": 29
+  },
+  {
+   "source": "library",
+   "look_or_board": "sketch-blueprint-orange",
+   "version_or_look": "v1",
+   "id": "the-padlock-handshake",
+   "composition": "interface (browser)",
+   "week": 18
+  },
+  {
+   "source": "library",
+   "look_or_board": "clay-mascots-lavender-pistachio",
+   "version_or_look": "v1",
+   "id": "close-words-sit-together",
+   "composition": "scatter / embedding map",
+   "week": 35
+  },
+  {
+   "source": "library",
+   "look_or_board": "minimalistic-tech",
+   "version_or_look": "v1",
+   "id": "containers-on-a-tray",
+   "composition": "nested containment",
+   "week": 30
+  },
+  {
+   "source": "storyboard",
+   "look_or_board": "arrays-explained-the-complete-picture",
+   "version_or_look": "penil",
+   "id": "shift-right",
+   "composition": "array insert, shift",
+   "week": 1
+  },
+  {
+   "source": "storyboard",
+   "look_or_board": "how-computer-memory-actually-works",
+   "version_or_look": "white-blue",
+   "id": "desk-analogy",
+   "composition": "everyday analogy",
+   "week": 2
+  }
+ ],
+ "heldOut": [
+  {
+   "source": "library",
+   "look_or_board": "retro-device-studio-olive-signal",
+   "version_or_look": "v1",
+   "id": "power-button-to-desktop",
+   "perspective": "3D perspective at eye level",
+   "title": "Power Button to Desktop"
+  },
+  {
+   "source": "library",
+   "look_or_board": "minimal-low-poly-geometry",
+   "version_or_look": "v1",
+   "id": "umbrella-firewall",
+   "perspective": "character moment",
+   "title": "Umbrella Firewall"
+  },
+  {
+   "source": "library",
+   "look_or_board": "architectural-decomposition",
+   "version_or_look": "v1",
+   "id": "scan-versus-index",
+   "perspective": "chart or data graphic",
+   "title": "Scan Versus Index"
+  },
+  {
+   "source": "library",
+   "look_or_board": "futuristic-v1",
+   "version_or_look": "v1",
+   "id": "electrons-in-the-cell",
+   "perspective": "cutaway or cross-section",
+   "title": "Electrons in the Cell"
+  },
+  {
+   "source": "library",
+   "look_or_board": "blueprint-v2",
+   "version_or_look": "v1",
+   "id": "branches-narrow-the-search",
+   "perspective": "flat front-on 2D",
+   "title": "Branches Narrow the Search"
+  },
+  {
+   "source": "library",
+   "look_or_board": "futuristic-v2",
+   "version_or_look": "v2",
+   "id": "server-hall-at-night",
+   "perspective": "isometric diorama",
+   "title": "Server Hall at Night"
+  },
+  {
+   "source": "library",
+   "look_or_board": "minimal-low-poly-geometry",
+   "version_or_look": "v1",
+   "id": "gpu-in-the-dark",
+   "perspective": "low-angle hero close-up",
+   "title": "GPU in the Dark"
+  },
+  {
+   "source": "library",
+   "look_or_board": "minimalistic-flat-ui-lemon-charcoal",
+   "version_or_look": "v2",
+   "id": "one-bit-flips",
+   "perspective": "macro detail",
+   "title": "One Bit Flips"
+  },
+  {
+   "source": "library",
+   "look_or_board": "clay-mascots-lavender-pistachio",
+   "version_or_look": "v1",
+   "id": "guessing-the-next-word",
+   "perspective": "screen or interface",
+   "title": "Guessing the Next Word"
+  },
+  {
+   "source": "library",
+   "look_or_board": "two-ink-riso-teal-fluoro-pink",
+   "version_or_look": "v2",
+   "id": "primary-and-two-replicas",
+   "perspective": "top-down plan",
+   "title": "Primary and Two Replicas"
+  },
+  {
+   "source": "library",
+   "look_or_board": "clay-mascots-lavender-pistachio",
+   "version_or_look": "v1",
+   "id": "models-come-in-shapes",
+   "perspective": "typography-led title card",
+   "title": "Models Come in Shapes"
+  },
+  {
+   "source": "library",
+   "look_or_board": "black-white-schematics",
+   "version_or_look": "v3",
+   "id": "one-cable-across-ocean",
+   "perspective": "wide establishing shot",
+   "title": "One Cable Across Ocean"
+  },
+  {
+   "source": "library",
+   "look_or_board": "retro-device-studio-olive-signal",
+   "version_or_look": "v1",
+   "id": "the-core-wakes-up",
+   "perspective": "low-angle hero close-up",
+   "title": "The Core Wakes Up"
+  },
+  {
+   "source": "library",
+   "look_or_board": "white-blue-isomentrics",
+   "version_or_look": "v1",
+   "id": "down-the-server-aisle",
+   "perspective": "3D perspective at eye level",
+   "title": "Down The Server Aisle"
+  },
+  {
+   "source": "library",
+   "look_or_board": "redline-schematics-ultramarine-lime",
+   "version_or_look": "v1",
+   "id": "signal-through-the-walls",
+   "perspective": "top-down plan",
+   "title": "Signal Through the Walls"
+  },
+  {
+   "source": "library",
+   "look_or_board": "marker-wireframe",
+   "version_or_look": "v1",
+   "id": "request-response",
+   "perspective": "flat front-on 2D",
+   "title": "Request, Response"
+  },
+  {
+   "source": "library",
+   "look_or_board": "futuristic-v1",
+   "version_or_look": "v1",
+   "id": "key-meets-lock",
+   "perspective": "macro detail",
+   "title": "Key Meets Lock"
+  },
+  {
+   "source": "storyboard",
+   "look_or_board": "arrays-explained-the-complete-picture",
+   "version_or_look": "Penil Drawing",
+   "id": "grow-by-copy",
+   "perspective": "storyboard scene",
+   "title": "Moving to a bigger block"
+  },
+  {
+   "source": "storyboard",
+   "look_or_board": "how-computer-memory-actually-works",
+   "version_or_look": "White/Blue Isomentrics",
+   "id": "tiers-mapping",
+   "perspective": "storyboard scene",
+   "title": "The three tiers"
+  },
+  {
+   "source": "storyboard",
+   "look_or_board": "why-arr-3-is-instant-but-finding-42-is-n",
+   "version_or_look": "Two-Ink Riso",
+   "id": "memory-layout",
+   "perspective": "storyboard scene",
+   "title": "An array in memory"
+  }
+ ]
+}

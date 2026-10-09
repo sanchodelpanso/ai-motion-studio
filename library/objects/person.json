@@ -1,0 +1,9 @@
+{
+  "id": "person", "version": 1,
+  "role": "A person in the explanation: a user, a client, a customer.",
+  "params": { "label": { "type": "text", "default": "", "max": 24 } },
+  "states": ["idle", "waiting", "happy", "upset"],
+  "parts": { "face": { "role": "shows how they feel", "fallback": "object" } },
+  "anchors": ["center", "top", "bottom", "left", "right"],
+  "size": [120, 220]
+}

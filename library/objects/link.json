@@ -1,0 +1,9 @@
+{
+  "id": "link", "version": 1,
+  "role": "A connection between two things that something can travel along.",
+  "params": { "dashed": { "type": "bool", "default": false } },
+  "states": ["idle"],
+  "parts": {},
+  "anchors": ["center"],
+  "size": [0, 0]
+}

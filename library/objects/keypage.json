@@ -1,0 +1,12 @@
+{
+  "id": "keypage", "version": 1,
+  "role": "A page of an index (a B-tree node): a row of sorted keys, pointing down to the pages under it.",
+  "params": {
+    "keys": { "type": "list", "default": [], "max": 6 },
+    "hit": { "type": "int", "default": -1, "min": -1, "max": 5 }
+  },
+  "states": ["idle", "visited", "dim", "open"],
+  "parts": {},
+  "anchors": ["center", "top", "bottom", "left", "right"],
+  "size": [180, 64]
+}

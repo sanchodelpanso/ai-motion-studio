@@ -1,0 +1,9 @@
+{
+  "id": "record", "version": 1,
+  "role": "One row of data: named fields and their values.",
+  "params": { "fields": { "type": "list", "default": [] }, "values": { "type": "list", "default": [] } },
+  "states": ["idle"],
+  "parts": {},
+  "anchors": ["center", "top", "bottom", "left", "right"],
+  "size": [420, 90]
+}

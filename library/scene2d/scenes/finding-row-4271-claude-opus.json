@@ -1,0 +1,705 @@
+{
+ "reference": {
+  "look": "penil-drawing",
+  "version": "v1",
+  "app": "finding-row-4271"
+ },
+ "cast": [],
+ "generated": {
+  "model": "claude:claude-opus-5-5",
+  "think": false,
+  "valid": true,
+  "seconds": 97,
+  "history": [
+   {
+    "attempt": 0,
+    "seconds": 32.541134625,
+    "tokens": 3693,
+    "cost": 0.105772,
+    "errors": [
+     "b1 reaches outside the frame's safe area (x 60–1540, y 30–870) at 0.6 s: move it 150 px right: \"at\": [150, 0].",
+     "l1 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 354 px right: \"at\": [354, 0].",
+     "l2 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 38 px right: \"at\": [38, 0].",
+     "b3 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 160 px left: \"at\": [-160, 0].",
+     "l6 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 48 px left: \"at\": [-48, 0].",
+     "l7 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 364 px left: \"at\": [-364, 0].",
+     "The plan's words \"3 HOPS\" (hops) are set at 22 px with role \"label\": they are what the viewer reads; use role \"title\" (or a chip), at least 24 px."
+    ],
+    "reply": "{\"duration\":6,\"nodes\":[{\"kind\":\"object\",\"id\":\"root\",\"object\":\"keypage\",\"params\":{\"keys\":[3000,6000]},\"state\":\"idle\",\"at\":[800,210],\"shown\":false,\"layout\":{\"type\":\"tree\",\"gap\":24,\"level\":210},\"children"
+   },
+   {
+    "attempt": 1,
+    "seconds": 13.914719500000002,
+    "tokens": 1447,
+    "cost": 0.08274000000000001,
+    "errors": [
+     "b1 reaches outside the frame's safe area (x 60–1540, y 30–870) at 0.6 s: move it 650 px right: \"at\": [150, 210].",
+     "l1 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 954 px right and 227 px up: \"at\": [854, -17].",
+     "l2 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 438 px right and 227 px up: \"at\": [538, -17].",
+     "l3 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 227 px up: \"at\": [-200, -17].",
+     "l4 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 227 px up: \"at\": [0, -17].",
+     "l5 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 227 px up: \"at\": [200, -17].",
+     "b3 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 660 px left: \"at\": [-160, 210].",
+     "l6 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 448 px left and 227 px up: \"at\": [-548, -17].",
+     "l7 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 964 px left and 227 px up: \"at\": [-864, -17]."
+    ],
+    "reply": "{\"replace\":{\"node:root\":{\"kind\":\"object\",\"id\":\"root\",\"object\":\"keypage\",\"params\":{\"keys\":[3000,6000]},\"state\":\"idle\",\"at\":[800,210],\"shown\":false,\"children\":[{\"kind\":\"object\",\"id\":\"b1\",\"object\":\"keypage\",\"params\":{\"keys\":[1000,2000]},\"at\":[-500,210],\"shown\":false,\"children\":[{\"kind\":\"object\",\"id\":\"l1\",\"object\":\"keypage\",\"params\":{\"keys\":[12,480,950]},\"at\":[-100,210],\"shown\":false},{\"kind\":\"object\",\"id\":\"l2\",\"object\":\"keypage\",\"params\":{\"keys\":[1020,1600,2400]},\"at\":[100,210],\"shown\":false}]},{\"kind\":\"object\",\"id\":\"b2\",\"object\":\"keypage\",\"params\":{\"keys\":[4000,5000]},\"at\":[0,210],\"shown\":false,\"children\":[{\"kind\":\"object\",\"id\":\"l3\",\"object\":\"keypage\",\"params\":{\"keys\":[3010,3500,3900]},\"at\":[-200,210],\"shown\":false},{\"kind\":\"object\",\"id\":\"l4\",\"object\":\"keypage\",\"params\":{\"keys\":[4010,4271,4800],\"hit\":1},\"at\":[0,210],\"shown\":false},{\"kind\":\"object\",\"id\":\"l5\",\"object\":\"keypage\",\"params\":{\"keys\":[5020,5500,5900]},\"at\":[200,210],\"shown\":false}]},{\"kind\":\"object\",\"id\":\"b3\",\"object\":\"keypage\",\"params\":{\"keys\":[7000,8000]},\"at\":[500,210],\"shown\":false,\"children\":[{\"kind\":\"object\",\"id\":\"l6\",\"object\":\"keypage\",\"params\":{\"keys\":[6100,6800,7400]},\"at\":[-100,210],\"shown\":false},{\"kind\":\"object\",\"id\":\"l7\",\"object\":\"keypage\",\"params\":{\"keys\":[7600,8200,9100]},\"at\":[100,210],\"shown\":false}]}]},\"node:hops\":{\"kind\":\"text\",\"id\":\"hops\",\"text\":\"3 HOPS\",\"role\":\"title\",\"at\":[1340,100],\"shown\":false}}}"
+   },
+   {
+    "attempt": 2,
+    "seconds": 16.199133624999995,
+    "tokens": 1558,
+    "cost": 0.095896,
+    "errors": [
+     "l1 and l2 overlap at 2.1 s (28% of the smaller): give each its own space.",
+     "l2 and l3 overlap at 2.1 s (28% of the smaller): give each its own space.",
+     "l3 and l4 overlap at 2.1 s (28% of the smaller): give each its own space.",
+     "l4 and l5 overlap at 2.1 s (28% of the smaller): give each its own space.",
+     "l5 and l6 overlap at 2.1 s (28% of the smaller): give each its own space.",
+     "l6 and l7 overlap at 2.1 s (28% of the smaller): give each its own space.",
+     "l1 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 36 px right: \"at\": [206, 630].",
+     "l7 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 46 px left: \"at\": [1384, 630].",
+     "root is on the path the scene follows, but it ends faded by timeline[29] [5,\"dim\",\"tree\",{\"except\":[\"l4\"],\"to\":0.25}]: remove that command; to fade the rest, one dim on the top node with except the end of the path.",
+     "b2 is on the path the scene follows, but it ends faded by timeline[29] [5,\"dim\",\"tree\",{\"except\":[\"l4\"],\"to\":0.25}]: remove that command; to fade the rest, one dim on the top node with except the end of the path."
+    ],
+    "reply": "{\"remove\":[\"node:root\"],\"add\":{\"nodes\":[{\"kind\":\"group\",\"id\":\"tree\",\"at\":[0,0],\"children\":[{\"kind\":\"object\",\"id\":\"root\",\"object\":\"keypage\",\"params\":{\"keys\":[3000,6000]},\"state\":\"idle\",\"at\":[800,210],\"shown\":false},{\"kind\":\"object\",\"id\":\"b1\",\"object\":\"keypage\",\"params\":{\"keys\":[1000,2000]},\"at\":[275,420],\"shown\":false},{\"kind\":\"object\",\"id\":\"b2\",\"object\":\"keypage\",\"params\":{\"keys\":[4000,5000]},\"at\":[800,420],\"shown\":false},{\"kind\":\"object\",\"id\":\"b3\",\"object\":\"keypage\",\"params\":{\"keys\":[7000,8000]},\"at\":[1325,420],\"shown\":false},{\"kind\":\"object\",\"id\":\"l1\",\"object\":\"keypage\",\"params\":{\"keys\":[12,480,950]},\"at\":[170,630],\"shown\":false},{\"kind\":\"object\",\"id\":\"l2\",\"object\":\"keypage\",\"params\":{\"keys\":[1020,1600,2400]},\"at\":[380,630],\"shown\":false},{\"kind\":\"object\",\"id\":\"l3\",\"object\":\"keypage\",\"params\":{\"keys\":[3010,3500,3900]},\"at\":[590,630],\"shown\":false},{\"kind\":\"object\",\"id\":\"l4\",\"object\":\"keypage\",\"params\":{\"keys\":[4010,4271,4800],\"hit\":1},\"at\":[800,630],\"shown\":false},{\"kind\":\"object\",\"id\":\"l5\",\"object\":\"keypage\",\"params\":{\"keys\":[5020,5500,5900]},\"at\":[1010,630],\"shown\":false},{\"kind\":\"object\",\"id\":\"l6\",\"object\":\"keypage\",\"params\":{\"keys\":[6100,6800,7400]},\"at\":[1220,630],\"shown\":false},{\"kind\":\"object\",\"id\":\"l7\",\"object\":\"keypage\",\"params\":{\"keys\":[7600,8200,9100]},\"at\":[1430,630],\"shown\":false}]}]},\"replace\":{\"timeline[29]\":[5,\"dim\",\"tree\",{\"except\":[\"l4\"],\"to\":0.25}]}}"
+   },
+   {
+    "attempt": 3,
+    "seconds": 13.712338792000002,
+    "tokens": 1375,
+    "cost": 0.10281199999999999,
+    "errors": [
+     "l1 and l2 overlap at 2.1 s (28% of the smaller): give each its own space.",
+     "l2 and l3 overlap at 2.1 s (28% of the smaller): give each its own space.",
+     "l3 and l4 overlap at 2.1 s (28% of the smaller): give each its own space.",
+     "l4 and l5 overlap at 2.1 s (28% of the smaller): give each its own space.",
+     "l5 and l6 overlap at 2.1 s (28% of the smaller): give each its own space.",
+     "l6 and l7 overlap at 2.1 s (28% of the smaller): give each its own space.",
+     "l1 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 36 px right: \"at\": [206, 630].",
+     "l7 reaches outside the frame's safe area (x 60–1540, y 30–870) at 2.1 s: move it 46 px left: \"at\": [1384, 630]."
+    ],
+    "reply": "{\"replace\":{\"node:tree\":{\"kind\":\"group\",\"id\":\"tree\",\"at\":[0,0],\"children\":[{\"kind\":\"object\",\"id\":\"root\",\"object\":\"keypage\",\"params\":{\"keys\":[3000,6000]},\"state\":\"idle\",\"at\":[800,210],\"shown\":false},{\"kind\":\"object\",\"id\":\"b1\",\"object\":\"keypage\",\"params\":{\"keys\":[1000,2000]},\"at\":[380,420],\"scale\":0.8,\"shown\":false},{\"kind\":\"object\",\"id\":\"b2\",\"object\":\"keypage\",\"params\":{\"keys\":[4000,5000]},\"at\":[800,420],\"scale\":0.8,\"shown\":false},{\"kind\":\"object\",\"id\":\"b3\",\"object\":\"keypage\",\"params\":{\"keys\":[7000,8000]},\"at\":[1220,420],\"scale\":0.8,\"shown\":false},{\"kind\":\"object\",\"id\":\"l1\",\"object\":\"keypage\",\"params\":{\"keys\":[12,480,950]},\"at\":[170,630],\"scale\":0.65,\"shown\":false},{\"kind\":\"object\",\"id\":\"l2\",\"object\":\"keypage\",\"params\":{\"keys\":[1020,1600,2400]},\"at\":[380,630],\"scale\":0.65,\"shown\":false},{\"kind\":\"object\",\"id\":\"l3\",\"object\":\"keypage\",\"params\":{\"keys\":[3010,3500,3900]},\"at\":[590,630],\"scale\":0.65,\"shown\":false},{\"kind\":\"object\",\"id\":\"l4\",\"object\":\"keypage\",\"params\":{\"keys\":[4010,4271,4800],\"hit\":1},\"at\":[800,630],\"scale\":0.65,\"shown\":false},{\"kind\":\"object\",\"id\":\"l5\",\"object\":\"keypage\",\"params\":{\"keys\":[5020,5500,5900]},\"at\":[1010,630],\"scale\":0.65,\"shown\":false},{\"kind\":\"object\",\"id\":\"l6\",\"object\":\"keypage\",\"params\":{\"keys\":[6100,6800,7400]},\"at\":[1220,630],\"scale\":0.65,\"shown\":false},{\"kind\":\"object\",\"id\":\"l7\",\"object\":\"keypage\",\"params\":{\"keys\":[7600,8200,9100]},\"at\":[1430,630],\"scale\":0.65,\"shown\":false}]},\"timeline[29]\":[5,\"dim\",\"tree\",{\"except\":[\"root\",\"b2\",\"l4\"],\"to\":0.25}]}}"
+   },
+   {
+    "attempt": 4,
+    "seconds": 20.697145040999995,
+    "tokens": 2085,
+    "cost": 0.126828,
+    "errors": [],
+    "reply": "{\"replace\":{\"node:tree\":{\"kind\":\"group\",\"id\":\"tree\",\"at\":[0,0],\"children\":[{\"kind\":\"object\",\"id\":\"root\",\"object\":\"keypage\",\"params\":{\"keys\":[3000,6000]},\"state\":\"idle\",\"at\":[800,210],\"shown\":false},{\"kind\":\"object\",\"id\":\"b1\",\"object\":\"keypage\",\"params\":{\"keys\":[1500]},\"at\":[320,420],\"shown\":false},{\"kind\":\"object\",\"id\":\"b2\",\"object\":\"keypage\",\"params\":{\"keys\":[4200]},\"at\":[800,420],\"shown\":false},{\"kind\":\"object\",\"id\":\"b3\",\"object\":\"keypage\",\"params\":{\"keys\":[7500]},\"at\":[1280,420],\"shown\":false},{\"kind\":\"object\",\"id\":\"l1\",\"object\":\"keypage\",\"params\":{\"keys\":[12,950]},\"at\":[200,630],\"shown\":false},{\"kind\":\"object\",\"id\":\"l2\",\"object\":\"keypage\",\"params\":{\"keys\":[1600,2400]},\"at\":[440,630],\"shown\":false},{\"kind\":\"object\",\"id\":\"l3\",\"object\":\"keypage\",\"params\":{\"keys\":[3010,3900]},\"at\":[680,630],\"shown\":false},{\"kind\":\"object\",\"id\":\"l4\",\"object\":\"keypage\",\"params\":{\"keys\":[4271,4800],\"hit\":0},\"at\":[920,630],\"shown\":false},{\"kind\":\"object\",\"id\":\"l5\",\"object\":\"keypage\",\"params\":{\"keys\":[6100,7400]},\"at\":[1160,630],\"shown\":false},{\"kind\":\"object\",\"id\":\"l6\",\"object\":\"keypage\",\"params\":{\"keys\":[7600,9100]},\"at\":[1400,630],\"shown\":false}]},\"node:e-l5\":{\"kind\":\"link\",\"id\":\"e-l5\",\"from\":\"b3.bottom\",\"to\":\"l5.top\",\"shown\":false},\"node:e-l6\":{\"kind\":\"link\",\"id\":\"e-l6\",\"from\":\"b3.bottom\",\"to\":\"l6.top\",\"shown\":false},\"node:row\":{\"kind\":\"object\",\"id\":\"row\",\"object\":\"record\",\"params\":{\"fields\":[\"id\",\"name\",\"city\"],\"values\":[\"4271\",\"Ada Park\",\"Lisbon\"]},\"at\":[920,790],\"shown\":false}},\"remove\":[\"timeline[13]\",\"timeline[20]\",\"timeline[37]\",\"node:e-l7\"]}"
+   }
+  ]
+ },
+ "scene": {
+  "id": "finding-row-4271-claude-opus",
+  "title": "Finding Row 4271 (claude-opus)",
+  "duration": 6,
+  "nodes": [
+   {
+    "kind": "link",
+    "id": "e-b1",
+    "from": "root.bottom",
+    "to": "b1.top",
+    "shown": false
+   },
+   {
+    "kind": "link",
+    "id": "e-b2",
+    "from": "root.bottom",
+    "to": "b2.top",
+    "shown": false
+   },
+   {
+    "kind": "link",
+    "id": "e-b3",
+    "from": "root.bottom",
+    "to": "b3.top",
+    "shown": false
+   },
+   {
+    "kind": "link",
+    "id": "e-l1",
+    "from": "b1.bottom",
+    "to": "l1.top",
+    "shown": false
+   },
+   {
+    "kind": "link",
+    "id": "e-l2",
+    "from": "b1.bottom",
+    "to": "l2.top",
+    "shown": false
+   },
+   {
+    "kind": "link",
+    "id": "e-l3",
+    "from": "b2.bottom",
+    "to": "l3.top",
+    "shown": false
+   },
+   {
+    "kind": "link",
+    "id": "e-l4",
+    "from": "b2.bottom",
+    "to": "l4.top",
+    "shown": false
+   },
+   {
+    "kind": "link",
+    "id": "e-l5",
+    "from": "b3.bottom",
+    "to": "l5.top",
+    "shown": false
+   },
+   {
+    "kind": "link",
+    "id": "e-l6",
+    "from": "b3.bottom",
+    "to": "l6.top",
+    "shown": false
+   },
+   {
+    "kind": "object",
+    "id": "query",
+    "object": "chip",
+    "params": {
+     "text": "id = 4271"
+    },
+    "state": "idle",
+    "at": [
+     230,
+     100
+    ],
+    "shown": false
+   },
+   {
+    "kind": "object",
+    "id": "row",
+    "object": "record",
+    "params": {
+     "fields": [
+      "id",
+      "name",
+      "city"
+     ],
+     "values": [
+      "4271",
+      "Ada Park",
+      "Lisbon"
+     ]
+    },
+    "at": [
+     920,
+     790
+    ],
+    "shown": false
+   },
+   {
+    "kind": "link",
+    "id": "e-row",
+    "from": "l4.bottom",
+    "to": "row.top",
+    "params": {
+     "dashed": true
+    },
+    "shown": false
+   },
+   {
+    "kind": "text",
+    "id": "hops",
+    "text": "3 HOPS",
+    "role": "title",
+    "at": [
+     1340,
+     100
+    ],
+    "shown": false
+   },
+   {
+    "id": "tree",
+    "kind": "group",
+    "at": [
+     0,
+     0
+    ],
+    "children": [
+     {
+      "kind": "object",
+      "id": "root",
+      "object": "keypage",
+      "params": {
+       "keys": [
+        3000,
+        6000
+       ]
+      },
+      "state": "idle",
+      "at": [
+       800,
+       210
+      ],
+      "shown": false
+     },
+     {
+      "kind": "object",
+      "id": "b1",
+      "object": "keypage",
+      "params": {
+       "keys": [
+        1500
+       ]
+      },
+      "at": [
+       320,
+       420
+      ],
+      "shown": false
+     },
+     {
+      "kind": "object",
+      "id": "b2",
+      "object": "keypage",
+      "params": {
+       "keys": [
+        4200
+       ]
+      },
+      "at": [
+       800,
+       420
+      ],
+      "shown": false
+     },
+     {
+      "kind": "object",
+      "id": "b3",
+      "object": "keypage",
+      "params": {
+       "keys": [
+        7500
+       ]
+      },
+      "at": [
+       1280,
+       420
+      ],
+      "shown": false
+     },
+     {
+      "kind": "object",
+      "id": "l1",
+      "object": "keypage",
+      "params": {
+       "keys": [
+        12,
+        950
+       ]
+      },
+      "at": [
+       200,
+       630
+      ],
+      "shown": false
+     },
+     {
+      "kind": "object",
+      "id": "l2",
+      "object": "keypage",
+      "params": {
+       "keys": [
+        1600,
+        2400
+       ]
+      },
+      "at": [
+       440,
+       630
+      ],
+      "shown": false
+     },
+     {
+      "kind": "object",
+      "id": "l3",
+      "object": "keypage",
+      "params": {
+       "keys": [
+        3010,
+        3900
+       ]
+      },
+      "at": [
+       680,
+       630
+      ],
+      "shown": false
+     },
+     {
+      "kind": "object",
+      "id": "l4",
+      "object": "keypage",
+      "params": {
+       "keys": [
+        4271,
+        4800
+       ],
+       "hit": 0
+      },
+      "at": [
+       920,
+       630
+      ],
+      "shown": false
+     },
+     {
+      "kind": "object",
+      "id": "l5",
+      "object": "keypage",
+      "params": {
+       "keys": [
+        6100,
+        7400
+       ]
+      },
+      "at": [
+       1160,
+       630
+      ],
+      "shown": false
+     },
+     {
+      "kind": "object",
+      "id": "l6",
+      "object": "keypage",
+      "params": {
+       "keys": [
+        7600,
+        9100
+       ]
+      },
+      "at": [
+       1400,
+       630
+      ],
+      "shown": false
+     }
+    ]
+   }
+  ],
+  "timeline": [
+   [
+    0,
+    "appear",
+    "root",
+    {
+     "dur": 0.4
+    }
+   ],
+   [
+    0.35,
+    "appear",
+    "e-b1",
+    {
+     "dur": 0.3
+    }
+   ],
+   [
+    0.35,
+    "appear",
+    "e-b2",
+    {
+     "dur": 0.3
+    }
+   ],
+   [
+    0.35,
+    "appear",
+    "e-b3",
+    {
+     "dur": 0.3
+    }
+   ],
+   [
+    0.45,
+    "appear",
+    "b1",
+    {
+     "dur": 0.4
+    }
+   ],
+   [
+    0.55,
+    "appear",
+    "b2",
+    {
+     "dur": 0.4
+    }
+   ],
+   [
+    0.65,
+    "appear",
+    "b3",
+    {
+     "dur": 0.4
+    }
+   ],
+   [
+    0.85,
+    "appear",
+    "e-l1",
+    {
+     "dur": 0.3
+    }
+   ],
+   [
+    0.85,
+    "appear",
+    "e-l2",
+    {
+     "dur": 0.3
+    }
+   ],
+   [
+    0.85,
+    "appear",
+    "e-l3",
+    {
+     "dur": 0.3
+    }
+   ],
+   [
+    0.85,
+    "appear",
+    "e-l4",
+    {
+     "dur": 0.3
+    }
+   ],
+   [
+    0.85,
+    "appear",
+    "e-l5",
+    {
+     "dur": 0.3
+    }
+   ],
+   [
+    0.85,
+    "appear",
+    "e-l6",
+    {
+     "dur": 0.3
+    }
+   ],
+   [
+    0.95,
+    "appear",
+    "l1",
+    {
+     "dur": 0.4
+    }
+   ],
+   [
+    1.02,
+    "appear",
+    "l2",
+    {
+     "dur": 0.4
+    }
+   ],
+   [
+    1.09,
+    "appear",
+    "l3",
+    {
+     "dur": 0.4
+    }
+   ],
+   [
+    1.16,
+    "appear",
+    "l4",
+    {
+     "dur": 0.4
+    }
+   ],
+   [
+    1.23,
+    "appear",
+    "l5",
+    {
+     "dur": 0.4
+    }
+   ],
+   [
+    1.3,
+    "appear",
+    "l6",
+    {
+     "dur": 0.4
+    }
+   ],
+   [
+    1.5,
+    "appear",
+    "query",
+    {
+     "dur": 0.4
+    }
+   ],
+   [
+    1.9,
+    "set",
+    "query",
+    {
+     "to": "active"
+    }
+   ],
+   [
+    2.5,
+    "set",
+    "root",
+    {
+     "to": "visited"
+    }
+   ],
+   [
+    2.5,
+    "trace",
+    "path",
+    {
+     "through": [
+      "root.bottom",
+      "b2.top",
+      "b2.bottom",
+      "l4.top"
+     ],
+     "dur": 1.6,
+     "hop": true
+    }
+   ],
+   [
+    3.3,
+    "set",
+    "b2",
+    {
+     "to": "visited"
+    }
+   ],
+   [
+    4.1,
+    "set",
+    "l4",
+    {
+     "to": "visited"
+    }
+   ],
+   [
+    4.1,
+    "highlight",
+    "l4"
+   ],
+   [
+    5,
+    "set",
+    "l4",
+    {
+     "to": "open"
+    }
+   ],
+   [
+    5,
+    "dim",
+    "tree",
+    {
+     "except": [
+      "root",
+      "b2",
+      "l4"
+     ],
+     "to": 0.25
+    }
+   ],
+   [
+    5,
+    "fade",
+    "e-b1",
+    {
+     "to": 0.25
+    }
+   ],
+   [
+    5,
+    "fade",
+    "e-b3",
+    {
+     "to": 0.25
+    }
+   ],
+   [
+    5,
+    "fade",
+    "e-l1",
+    {
+     "to": 0.25
+    }
+   ],
+   [
+    5,
+    "fade",
+    "e-l2",
+    {
+     "to": 0.25
+    }
+   ],
+   [
+    5,
+    "fade",
+    "e-l3",
+    {
+     "to": 0.25
+    }
+   ],
+   [
+    5,
+    "fade",
+    "e-l5",
+    {
+     "to": 0.25
+    }
+   ],
+   [
+    5,
+    "fade",
+    "e-l6",
+    {
+     "to": 0.25
+    }
+   ],
+   [
+    5,
+    "appear",
+    "hops",
+    {
+     "dur": 0.3
+    }
+   ],
+   [
+    5.1,
+    "appear",
+    "e-row",
+    {
+     "dur": 0.3
+    }
+   ],
+   [
+    5.2,
+    "appear",
+    "row",
+    {
+     "dur": 0.5
+    }
+   ]
+  ]
+ }
+}

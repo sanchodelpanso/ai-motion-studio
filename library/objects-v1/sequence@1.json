@@ -1,0 +1,16 @@
+{
+  "id": "sequence", "version": 1,
+  "role": "Ordered items in slots: an array, a stack, a queue, a list, a row of buckets.",
+  "params": {
+    "items": { "type": "items", "default": [] },
+    "capacity": { "type": "int", "default": 0, "min": 0, "max": 64 }
+  },
+  "states": ["idle"],
+  "parts": {
+    "slot": { "role": "a position", "fallback": "object", "indexed": { "kind": "slot", "count": "items" }, "states": ["idle", "compared"] },
+    "item": { "role": "a thing occupying a slot", "fallback": "object", "indexed": { "kind": "item", "from": "items" }, "states": ["idle"] }
+  },
+  "anchors": ["center", "top", "bottom", "left", "right", "start", "end"],
+  "size": [1000, 160],
+  "behaviours": ["swap", "shift"]
+}
