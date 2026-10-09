@@ -83,3 +83,8 @@
 .sb .look-detail-controls { display: flex; align-items: center; gap: 10px; }
 .sb .look-detail-controls input[type=range] { flex: 1; }
 .sb .look-detail-brief { margin: 0; }
+
+/* A style's recipe and helpers: what models drawing in the look are shown. */
+.sb .look-skill { margin: 4px 0 14px; padding: 10px 12px; border: 1px solid var(--line, #8884); border-radius: 8px; }
+.sb .look-skill summary { cursor: pointer; font-weight: 600; }
+.sb .look-skill pre { margin: 8px 0 0; white-space: pre-wrap; font-size: 12px; line-height: 1.5; max-height: 420px; overflow: auto; }

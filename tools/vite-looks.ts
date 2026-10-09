@@ -38,7 +38,7 @@ import type { RestyleLayer } from '../src/storyboard/types.ts';
 import { cutSession, sequenceSource, srcHasWorld } from './blender-shot-store.ts';
 import { runningShotJob, startShowcaseJob } from './shot-job.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
-import { cancelLookJob, lookActivity, lookBusy, lookJobStatus, startAdd, startMix, startPropose, startSketch } from './look-library-job.ts';
+import { cancelLookJob, lookActivity, lookBusy, lookJobStatus, startAdd, startMix, startPropose, startSketch, startTeach } from './look-library-job.ts';
 import { branchVersion, createLibraryLook, deleteLibraryLook, listLibraryLooks, readLibraryLook, showcaseSource, updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 import { addClip, exportFile, finishExport, startExport } from './look-library-export.ts';
@@ -235,6 +235,17 @@ export function looksApi(): Plugin {
               look = await updateLibraryLook(id, l => branchVersion(l, versionOf(l, version)).look);
               return reply(res, 202, startSketch({ ...run, look, version: look.versions[0].id, fresh: true }));
             }
+            // Redrawing on its style: a new version with this one's style kept as it is (a taught recipe too), every
+            // application drawn anew with the engine asked for. This one keeps its drawing, so the two compare.
+            if (b.redraw === true && v.sketch) {
+              idle(id);
+              look = await updateLibraryLook(id, l => {
+                const made = branchVersion(l, versionOf(l, version), { keepSketch: true });
+                return { ...made.look, versions: made.look.versions.map(x => x.id !== made.version.id || !x.sketch ? x : {
+                  ...x, sketch: { ...x.sketch, scenes: {}, failed: [], at: Date.now(), engine: run.engine, model: run.model, cost: 0 } }) };
+              });
+              return reply(res, 202, startSketch({ ...run, look, version: look.versions[0].id, redraw: true }));
+            }
             // Iterating on a drawn version, complete or not, with something asked: the next version, made from it.
             const complete = !!v.sketch && v.applications.every(a => v.sketch!.scenes[a.id]);
             if (v.sketch && (complete || feedback.trim() || Object.keys(notes).length)) {
@@ -245,6 +256,14 @@ export function looksApi(): Plugin {
               version = made.versions[0].id;
             }
             return reply(res, 202, startSketch({ ...run, look, version }));
+          }
+          if (action === 'teach') {
+            // The next version, made from a drawn one with its drawing: its style extended, its scenes kept.
+            const run = runOf(b), v = versionOf(await readLibraryLook(id), String(b.version));
+            if (!v.sketch || !v.applications.every(a => v.sketch!.scenes[a.id])) throw fail(400, 'Draw every application first: a style is taught from them.');
+            idle(id);
+            const look = await updateLibraryLook(id, l => branchVersion(l, versionOf(l, v.id), { keepSketch: true }).look);
+            return reply(res, 202, startTeach({ ...run, look, version: look.versions[0].id }));
           }
           if (action === 'build3d') {
             const run = runOf(b);

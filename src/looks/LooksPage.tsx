@@ -18,6 +18,7 @@ import { took, usd } from '../storyboard/run-state.tsx';
 import { ActivityButton, ActivityNotes, useActivity } from '../storyboard/Activity.tsx';
 import { FRAME_H, FRAME_W, drawSketch } from '../storyboard/sketches/index.ts';
 import { FAMILY_LABEL, type StoryboardDoc } from '../storyboard/types.ts';
+import { missingSkills, styleCard } from '../storyboard/animatic.ts';
 import {
   MIX_LOOKS, SHOWCASE_SIZE, currentVersion, isDraft, libraryApi, showcaseBoard, showcaseDoc,
   type LibraryLook, type LibraryLookSummary, type LookApplication, type LookJobDone, type LookJobStatus, type LookVersion,
@@ -455,6 +456,10 @@ export default function LooksPage() {
   const sketch = () => v && begin(libraryApi.sketch(id, { ...run, version: v.id }).then(j => { setVersionId(j.version); return j; }));
   const redraw = () => v && confirm(`Redraw ${v.id} in 2D from scratch with ${choice.model}, as a new version? ${v.id} keeps its drawing.`)
     && begin(libraryApi.sketch(id, { ...run, version: v.id, rebuild: true }).then(j => { setVersionId(j.version); return j; }));
+  const redrawOnStyle = () => v && confirm(`Redraw every application of ${v.id} with ${choice.model}, on the style ${v.id} has (its recipe and helpers kept as they are), as a new version? No application is added and the style is not rewritten; ${v.id} keeps its drawing.`)
+    && begin(libraryApi.sketch(id, { ...run, version: v.id, redraw: true }).then(j => { setVersionId(j.version); return j; }));
+  const teach = () => v && confirm(`Teach ${v.id}'s style with ${choice.model}: a new version whose style adds this look's way of composing and moving (helpers and a recipe), learnt from its drawn applications, so other models draw in it more like it. Its applications are kept as they are.`)
+    && begin(libraryApi.teach(id, { ...run, version: v.id }).then(j => { setVersionId(j.version); return j; }));
   const iterate = () => v && begin(libraryApi.sketch(id, { ...run, version: v.id, feedback, notes }).then(j => {
     setVersionId(j.version);
     setFeedback('');
@@ -536,6 +541,7 @@ export default function LooksPage() {
                   <button key={x.id} role="tab" aria-selected={x.id === v.id} onClick={() => setVersionId(x.id)} className="looks-version">
                     <strong>{x.id}</strong>{look.current === x.id && <span className="badge solid">{tr('current')}</span>}
                     {isDraft(x) && <span className="badge new">{tr('draft')}</span>}
+                    {x.sketch?.taught && <span className="badge" title={`${tr('Style taught by')} ${x.sketch.taught.model}`}>{tr('taught')}</span>}
                     <span className="hint">{when(x.at)}{x.from ? ` · from ${x.from}` : ''}</span>
                   </button>
                 ))}
@@ -603,6 +609,13 @@ export default function LooksPage() {
                     </span>
                       : <span className="hint">{tr('Each application drawn as a short loop in the look: quick and cheap, and what the 3D build follows.')}</span>}
                   </div>
+                  {v.sketch && !missingSkills(v.sketch.style).length && (
+                    <details className="look-skill">
+                      <summary>{tr('How this look draws')}{v.sketch.taught && <span className="hint"> · {tr('taught by')} {v.sketch.taught.model} {tr('from')} {v.from}{tr('\'s applications, which are kept unchanged')}</span>}</summary>
+                      <p className="hint">{tr('Its style\'s recipe and helpers: what every model drawing in this look is shown and asked to compose, local ones especially.')}</p>
+                      <pre>{styleCard(v.sketch.style)}</pre>
+                    </details>
+                  )}
                   {v.sketch && (
                     <div className="looks-grid">
                       {v.applications.map((a, i) => (
@@ -645,8 +658,13 @@ export default function LooksPage() {
                           : <>
                             {missing.length > 0 && <button className="go" disabled={!choice.ready} onClick={sketch} title={tr('Carry on the drawing: only the applications not drawn yet, in the style it has')}>{tr('Continue: draw the')} {missing.length} {tr('missing')}</button>}
                             <button className="quiet" disabled={!choice.ready} onClick={redraw} title={tr('Draw it again from nothing as a new version, keeping this one: for a drawing that went wrong, or with a better model')}>{tr('Redraw from scratch')}</button>
+                            <button className="quiet" disabled={!choice.ready} onClick={redrawOnStyle}
+                              title={tr('Draw every application again on this style, as a new version: to compare models on the same style and recipe')}>{tr('Redraw on this style')}</button>
+                            {!missing.length && missingSkills(v.sketch.style).length > 0 && <button className="quiet" disabled={!choice.ready} onClick={teach}
+                              title={tr('A new version whose style adds this look\'s way of composing and moving, learnt from its applications: what lets other models, local ones especially, draw in it well')}>{tr('Teach its style')}</button>}
                             <button className="go" disabled={!choice.ready || (!feedback.trim() && !noted)} onClick={iterate}>{tr('Make')} {`v${look.versions.reduce((n, x) => Math.max(n, Number(x.id.slice(1))), 0) + 1}`}</button>
                           </>}
+                      {job?.kind === 'teach' && <span className="hint">{tr('Teaching the style')} ({job.phase}) · {job.version} · {took((now - job.started) / 1000)}</span>}
                       {job?.kind === 'sketch' && <span className="hint">{job.phase === 'style' ? tr('Writing the style') : `Drawing ${job.done.length + job.failed.length} of ${job.todo.length}${job.todo.length < v.applications.length ? ` (the rest kept)` : ''}`} · {job.version} · {took((now - job.started) / 1000)}</span>}
                       {!job && lastHere && <span className={lastHere.ok ? 'hint' : 'error'}>{lastHere.ok ? `Done in ${took(lastHere.seconds)}` : lastHere.error}{lastHere.cost ? ` · ${usd(lastHere.cost)}` : ''}</span>}
                     </div>

@@ -7,7 +7,7 @@
 // A drawn version is kept as it is. Iterating on it makes the next version: the style is redone with what the
 // director asked and every application revised from its own code, keeping its blocking, so versions compare
 // like for like; an application with a note of its own is revised with that note too.
-import { ANIMATIC_SYSTEM, extractCode, repairCodePrompt, scenePrompt, stylePrompt, transitionOf, type SceneExample } from '../src/storyboard/animatic.ts';
+import { ANIMATIC_SYSTEM, extractCode, missingSkills, repairCodePrompt, scenePrompt, styleUseWarnings, stylePrompt, teachStylePrompt, transitionOf, type SceneExample } from '../src/storyboard/animatic.ts';
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { extractJson } from '../src/storyboard/generate.ts';
@@ -24,6 +24,7 @@ import { NodeCodexClient } from './codex-cli.ts';
 import { updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readRef } from './shot-agent.ts';
 import { hold } from './busy.ts';
+import { isMlxModel } from '../src/agents/mlx.ts';
 import type { Activity, ActivityStatus } from '../src/storyboard/api.ts';
 import { RENDERS_DIR } from './scene-store.ts';
 
@@ -32,6 +33,8 @@ const REPAIRS = 2;
 /** Look references an application being drawn sees; the style sees them all. */
 const APP_REFS = 2;
 const AT_ONCE: Record<string, number> = { claude: 3, codex: 3, ollama: 1 };
+/** An MLX model draws two at once: generating is bound by memory bandwidth, so the second costs little per step. */
+const MLX_AT_ONCE = 2;
 /** Worked examples a local model is shown per application, and the longest scene code shown as one. */
 const EXAMPLES = 2;
 const EXAMPLE_MAX = 9000;
@@ -76,7 +79,7 @@ function begin(look: LibraryLook, version: string, kind: LookJob['kind'], r: Loo
   if (jobs.has(look.id)) throw fail(409, `"${look.name}" is already being worked on. Wait for it or stop it.`);
   const current: Live = {
     id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, look: look.id, version, kind, engine: r.engine, model: r.model,
-    started: Date.now(), phase: kind === 'sketch' ? 'style' : 'thinking', todo: [], drawing: [], done: [], failed: [], controller: new AbortController(), cost: 0,
+    started: Date.now(), phase: kind === 'sketch' || kind === 'teach' ? 'style' : 'thinking', todo: [], drawing: [], done: [], failed: [], controller: new AbortController(), cost: 0,
   };
   jobs.set(look.id, current);
   clearLast(look.id);
@@ -268,6 +271,11 @@ export interface SketchInput extends LookRunRequest {
   version: string;
   /** Draw it afresh: not revised from the drawing of the version it came from. */
   fresh?: boolean;
+  /**
+   * Draw every application anew on the style the version has (a redraw on a kept style): none is revised from the
+   * code of the version it came from, which is shown only as examples of other applications.
+   */
+  redraw?: boolean;
   client?: ChatClient;
 }
 
@@ -303,7 +311,8 @@ export function startSketch(input: SketchInput): LookJob {
   // run draws on: the version's own when carrying on, the earlier version's when the style is kept, and the ones
   // this run has drawn. Those drawn in an earlier run come first (often by a stronger model).
   const examples = input.engine === 'ollama';
-  const drawnEarlier: Record<string, string> = resume ? { ...v.sketch!.scenes } : !restyle && before ? { ...before.scenes } : {};
+  const sameStyle = !!before && !!v.sketch && before.style === v.sketch.style;
+  const drawnEarlier: Record<string, string> = resume ? { ...(sameStyle ? before!.scenes : {}), ...v.sketch!.scenes } : !restyle && before ? { ...before.scenes } : {};
   const drawnNow: Record<string, string> = {};
   const examplesFor = (app: LookApplication): SceneExample[] => {
     const pool = [...Object.entries(drawnEarlier).map(([id, code]) => ({ id, code, earlier: true })), ...Object.entries(drawnNow).map(([id, code]) => ({ id, code, earlier: false }))]
@@ -330,9 +339,10 @@ export function startSketch(input: SketchInput): LookJob {
   const save = (change: (s: LookSketch) => LookSketch) => updateLibraryLook(look.id, l => ({
     ...l, versions: l.versions.map(x => x.id !== v.id ? x : { ...x, sketch: change(x.sketch ?? { style: '', scenes: {}, ...meta }) }),
   }));
-  const checkApp = (style: string, code: string, index: number) => {
+  const checkApp = (style: string, code: string, index: number): CodeCheck => {
     const scene = doc.scenes[index], d = durationOf(scene);
-    return checkAnimaticCode(style, code, transitionOf(scene), d, probeTimes(d, beatsOf(scene).map(([t]) => t)));
+    const run = checkAnimaticCode(style, code, transitionOf(scene), d, probeTimes(d, beatsOf(scene).map(([t]) => t)));
+    return { errors: run.errors, warnings: [...run.warnings, ...styleUseWarnings(style, code)] };
   };
   /** The style on its own, and with every application it keeps as it was drawn: they run on it unrevised. */
   const checkStyle = (code: string): CodeCheck => {
@@ -366,7 +376,7 @@ export function startSketch(input: SketchInput): LookJob {
       current.drawing.push(id);
       try {
         // Revised from its own code, keeping its blocking, unless its plan changed: then drawn afresh.
-        const was = before?.scenes[id] && same(app) ? before.scenes[id] : undefined;
+        const was = !input.redraw && before?.scenes[id] && same(app) ? before.scenes[id] : undefined;
         const direction = [ask, app.note ? `For this application: ${app.note}` : ''].filter(Boolean).join('\n\n');
         const looks = images(APP_REFS);
         const shown = examples ? examplesFor(app) : [];
@@ -383,12 +393,63 @@ export function startSketch(input: SketchInput): LookJob {
         current.drawing = current.drawing.filter(x => x !== id);
       }
     };
-    await Promise.all(Array.from({ length: Math.min(AT_ONCE[input.engine] ?? 1, queue.length) }, async () => {
+    await Promise.all(Array.from({ length: Math.min(isMlxModel(input.model) ? MLX_AT_ONCE : AT_ONCE[input.engine] ?? 1, queue.length) }, async () => {
       for (let id = queue.shift(); id; id = queue.shift()) await one(id);
     }));
     await save(s => ({ ...s, ...(current.cost && { cost: current.cost }) }));
     end(current, current.done.length || !todo.length ? { ok: true } : { ok: false, error: 'No application could be drawn.' });
   })().catch(e => end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message })));
+  return publicJob(current);
+}
+
+export interface TeachInput extends LookRunRequest { look: LibraryLook; version: string; client?: ChatClient }
+
+/** Scenes a style is taught from: the version's longest drawn applications, its fullest use of the look. */
+const TEACH_EXAMPLES = 3;
+
+/**
+ * Extend a version's style with the look's manner (helpers every scene can compose, and a recipe), learnt from its
+ * drawn applications. Run on a version just branched from a drawn one with its drawing: its scenes are kept, and
+ * must still run on the extended style. It is removed again if the style cannot be taught.
+ */
+export function startTeach(input: TeachInput): LookJob {
+  const { look } = input, v = versionOf(look, input.version), sketch = v.sketch;
+  if (!sketch) throw fail(400, 'Draw it in 2D first: a style is taught from its drawn applications.');
+  const current = begin(look, v.id, 'teach', input);
+  const client = input.client ?? clientFor(input, false);
+  const doc = showcaseDoc(look, v);
+  const examples: SceneExample[] = v.applications.filter(a => sketch.scenes[a.id]).sort((a, b) => sketch.scenes[b.id].length - sketch.scenes[a.id].length)
+    .slice(0, TEACH_EXAMPLES).map(a => ({ title: a.title, note: `${a.perspective} · ${a.domain}`, code: sketch.scenes[a.id] }));
+  const check = (code: string): CodeCheck => {
+    const own = checkAnimaticCode(code, null, 'cut', 6, [0, 1.7, 5]);
+    const lacking = missingSkills(code);
+    const broken = doc.scenes.flatMap((sc, i) => {
+      const was = sketch.scenes[sc.id], d = durationOf(sc);
+      const { errors } = was ? checkAnimaticCode(code, was, transitionOf(sc), d, probeTimes(d, beatsOf(sc).map(([t]) => t))) : { errors: [] };
+      return errors.length ? [`Application ${sc.id}, which runs on this style unchanged, fails with it: ${errors[0]}`] : [];
+    });
+    return { errors: [...own.errors, ...(lacking.length ? [`The style does not define ${lacking.join(', ')}.`] : []), ...broken.slice(0, 6)], warnings: own.warnings };
+  };
+  hold((async () => {
+    let messages: ChatMessage[] = [{ role: 'system', content: ANIMATIC_SYSTEM }, { role: 'user', content: teachStylePrompt({ name: look.name, notes: v.notes, style: sketch.style, examples }) }];
+    let style = '';
+    for (let attempt = 0; ; attempt++) {
+      const reply = await client.chat({ model: input.model, messages, signal: current.controller.signal, temperature: 0.4, numCtx: 32_768, numPredict: 16_000,
+        onStatus: st => { current.phase = st === 'writing' ? 'writing' : 'thinking'; } });
+      current.cost += reply.cost ?? 0;
+      const code = extractCode(reply.content);
+      const { errors, warnings } = code ? check(code) : { errors: ['The reply has no code in it.'], warnings: [] };
+      if (!errors.length && (!warnings.length || attempt >= REPAIRS)) { style = code; break; }
+      if (attempt >= REPAIRS) throw new Error(errors.slice(0, 2).join(' '));
+      messages = [...messages, { role: 'assistant', content: reply.content }, { role: 'user', content: repairCodePrompt([...errors, ...warnings]) }];
+    }
+    await updateLibraryLook(look.id, l => ({ ...l, versions: l.versions.map(x => x.id !== v.id || !x.sketch ? x : {
+      ...x, sketch: { ...x.sketch, style, taught: { engine: input.engine, model: input.model, at: Date.now() }, ...(current.cost && { cost: (x.sketch.cost ?? 0) + current.cost }) } }) }));
+    end(current, { ok: true });
+  })().catch(async e => {
+    await updateLibraryLook(look.id, l => ({ ...l, versions: l.versions.filter(x => x.id !== v.id) })).catch(() => undefined);
+    end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message });
+  }));
   return publicJob(current);
 }
 
@@ -406,7 +467,7 @@ export function lookJobStatus(look: string): LookJobStatus {
   return { job: job ? publicJob(job) : null, last };
 }
 
-const KIND_TITLE: Record<LookJob['kind'], string> = { mix: 'Mixing a look', propose: 'Planning the showcase', add: 'Adding an application', sketch: 'Drawing the showcase in 2D' };
+const KIND_TITLE: Record<LookJob['kind'], string> = { mix: 'Mixing a look', propose: 'Planning the showcase', add: 'Adding an application', sketch: 'Drawing the showcase in 2D', teach: 'Teaching the style' };
 
 /** Every run going now across looks, and how each look's last one ended, in the storyboard page's activity shape. */
 export function lookActivity(names: Map<string, string>): ActivityStatus {

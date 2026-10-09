@@ -47,6 +47,8 @@ export interface LookSketch {
   /** Applications that could not be drawn, and why. */
   failed?: { scene: string; error: string }[];
   cost?: number;
+  /** The style was extended with the look's manner (helpers and a recipe) by this engine, keeping the scenes. */
+  taught?: { engine: string; model: string; at: number };
 }
 
 /**
@@ -187,7 +189,7 @@ export interface LookJob {
   id: string;
   look: string;
   version: string;
-  kind: 'mix' | 'propose' | 'add' | 'sketch';
+  kind: 'mix' | 'propose' | 'add' | 'sketch' | 'teach';
   engine: string;
   model: string;
   started: number;
@@ -247,9 +249,11 @@ export const libraryApi = {
    */
   add: (id: string, b: LookRunRequest & { version: string; domain: string; perspective?: string; ask?: string; app?: LookApplication; suggest?: boolean }) => fetch(`${base(id)}/add`, post(b)).then(r => json<LookJob>(r)),
   /** Draw a draft; on a drawn version, make the next version from it with this feedback and these notes. */
-  sketch: (id: string, b: LookRunRequest & { version: string; feedback?: string; notes?: Record<string, string>; rebuild?: boolean }) => fetch(`${base(id)}/sketch`, post(b)).then(r => json<LookJob>(r)),
+  sketch: (id: string, b: LookRunRequest & { version: string; feedback?: string; notes?: Record<string, string>; rebuild?: boolean; redraw?: boolean }) => fetch(`${base(id)}/sketch`, post(b)).then(r => json<LookJob>(r)),
   /** Every run going now across looks, and how each look's last one ended. */
   activity: () => fetch('/api/library/jobs').then(r => json<ActivityStatus>(r)),
+  /** Extend a drawn version's style with the look's manner, as the next version: its scenes kept as they are. */
+  teach: (id: string, b: LookRunRequest & { version: string }) => fetch(`${base(id)}/teach`, post(b)).then(r => json<LookJob>(r)),
   status: (id: string) => fetch(`${base(id)}/status`).then(r => json<LookJobStatus>(r)),
   /**
    * Build a version's showcase in 3D (the shot-job runs it: one Blender at a time). On a version built already:

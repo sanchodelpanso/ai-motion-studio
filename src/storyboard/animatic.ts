@@ -463,6 +463,54 @@ The video's look is chosen later. This animatic is the mock: it shows what is on
 - Things as simple labelled shapes: a box with its name, a few rounded shapes for a character or an object, plain arrows and leader lines. Recognisable at a glance, never illustrated.
 - LOOK: a soft shadow or none, r about 10, no line, the default faces. No overlay, no texture, no grain, no gradients, no vignette.`;
 
+
+/** The names of the helpers every styled style defines: the look's manner of composing and moving, reusable. */
+export const STYLE_CONTRACT = ['appear', 'vanish', 'focus', 'tag', 'flow'] as const;
+
+/** Asks a style for the look's manner as helpers and a recipe, so scenes compose it rather than work it out again. */
+export const STYLE_SKILLS = `- The look's own way of composing and moving, as helpers every scene calls instead of working it out again (these names exactly):
+  - appear(s, t, d) → {a, sc, p}: how a thing comes on in this look from t over d seconds (d defaults to the look's own pace): its opacity a, scale sc and draw-on progress p, each 0→1, eased the way this look moves (a line look draws on, a toon pops, a print fades in). Scenes pass them to the helpers.
+  - vanish(s, t, d) → {a, sc, p}: how it goes, the same shape, falling 1→0 from t.
+  - focus(c, x, y, w, h, p): how this look points the eye at a thing centred on x, y, w × h, drawing on as p goes 0→1 (a ring, brackets, a spotlight, an underline: whatever this look does).
+  - tag(c, text, x, y, o = {}): a label as this look writes it, centred on x, y, with clear space round it; o.to = [x, y] draws its leader to a thing; o.sc and o.a take appear's.
+  - flow(c, x0, y0, x1, y1, p, o = {}): something travelling or linking from one thing to another in this look (a cable with a packet, a dashed path, an arrow), drawing on or travelling as p goes 0→1.
+- Begin the style with a comment block, /* RECIPE … */, of 6 to 10 short lines telling another artist how a scene is composed in this look: where the main subject sits and how big, how many things share the frame, how a beat unfolds (appear → act → focus → hold) and over how long, how this look shows a change of state, a comparison and a quantity, and what it never does.`;
+
+/**
+ * The style as a card for whoever draws a scene in it: its recipe and its helpers with their one-line comments,
+ * so a scene finds what to call without reading the whole style.
+ */
+export function styleCard(style: string): string {
+  const recipe = /\/\*\s*RECIPE\b([\s\S]*?)\*\//.exec(style)?.[1].trim();
+  const lines = style.split('\n'), helpers: string[] = [];
+  lines.forEach((line, i) => {
+    const m = /^(?:function\s+([A-Za-z]\w*)\s*\(([^)]*)\)|const\s+([A-Za-z]\w*)\s*=\s*(?:function\s*)?\(([^)]*)\)\s*=>)/.exec(line);
+    const name = m?.[1] ?? m?.[3];
+    if (!name || name === 'background' || name === 'overlay') return;
+    const note = /^\s*\/\/\s*(.+)$/.exec(lines[i - 1] ?? '')?.[1];
+    // A comment that gives the call itself replaces the bare signature.
+    helpers.push(note?.startsWith(`${name}(`) ? `- ${note}` : `- ${name}(${(m![2] ?? m![4]).trim()})${note ? `: ${note}` : ''}`);
+  });
+  return [recipe ? `How a scene is composed in this look:\n${recipe.split('\n').map(l => l.replace(/^\s*\*?\s?/, '')).filter(Boolean).join('\n')}` : '',
+    helpers.length ? `Its helpers:\n${helpers.join('\n')}` : ''].filter(Boolean).join('\n\n');
+}
+
+const hasContract = (style: string) => STYLE_CONTRACT.every(n => new RegExp(`\\bfunction\\s+${n}\\s*\\(|\\bconst\\s+${n}\\s*=`).test(style));
+
+/** Warnings for a scene that ignores the style it runs on: it should compose the style's helpers, not redraw the look. */
+export function styleUseWarnings(style: string, code: string): string[] {
+  const out: string[] = [];
+  for (const name of ['background', 'overlay']) if (new RegExp(`\\b${name}\\s*\\(\\s*c\\b`).test(code)) out.push(`It calls ${name}(): that is drawn for you, before the scene (and over it). Remove the call.`);
+  const helpers = [...style.matchAll(/^(?:function\s+([A-Za-z]\w*)|const\s+([A-Za-z]\w*)\s*=\s*(?:function\s*)?\()/gm)].map(m => m[1] ?? m[2]).filter(n => n !== 'background' && n !== 'overlay');
+  const redefined = helpers.filter(n => new RegExp(`\\bfunction\\s+${n}\\s*\\(|\\b(?:const|let)\\s+${n}\\s*=`).test(code));
+  if (redefined.length) out.push(`It redefines the style's ${redefined.join(', ')}: call ${redefined.length === 1 ? 'it' : 'them'} as the style defines ${redefined.length === 1 ? 'it' : 'them'} instead.`);
+  const used = helpers.filter(n => new RegExp(`\\b${n}\\s*\\(`).test(code));
+  if (hasContract(style)) {
+    if (!used.includes('appear')) out.push('Nothing comes on with the style\'s appear(): bring every thing on with it (and off with vanish()), so it moves the way this look moves.');
+    if (used.filter(n => !(STYLE_CONTRACT as readonly string[]).includes(n)).length < 2) out.push(`It draws the look's things itself: draw them with the style's helpers (${helpers.filter(n => !(STYLE_CONTRACT as readonly string[]).includes(n)).slice(0, 8).join(', ')}) wherever one fits.`);
+  } else if (helpers.length >= 3 && used.length < 2) out.push(`It hardly uses the style: draw the look's things with its helpers (${helpers.slice(0, 8).join(', ')}) wherever one fits.`);
+  return out;
+}
 /** The style request: the video's subject, colour language, look and recurring things. */
 export function stylePrompt({ doc, direction, current, pictures, restyle, reference, depict, directed }: StylePromptInput): string {
   const look = doc.look?.notes.trim(), spec = doc.look?.spec, own = !!restyle && ownColours(doc);
@@ -495,7 +543,7 @@ Reply with one \`\`\`js block, nothing else, that defines:
 - const LOOK = { … }: the kit's shadow, corner radius, line and faces in this look.
 - function background(c, s): paints the whole W × H frame: the world every scene sits in, ${restyle ? 'in the look, with static texture, grain or a vignette; no drift or animation' : 'plain: a flat ground, at most faint static dots or a grid'}.
 ${restyle ? '- function overlay(c, s), if the look has a finish over everything (static grain, a screen, paper tooth). It must stay still during holds; use a fixed time for grain and no animation.\n' : ''}${directed ? '- One helper per thing above, then any others the scenes share' : '- 4 to 10 helpers'} for the things that recur in the scenes above (the objects, characters and diagrams they name), each drawn in this look${restyle ? '' : ' (schematic, labelled)'}, positioned by its centre and scaled, with a one-line comment giving its arguments, e.g. function boat(c, x, y, sc = 1, o = {}). Scenes will call them.
-Do not redefine the kit's names. No draw function here.`,
+${restyle ? `${STYLE_SKILLS}\n` : ''}Do not redefine the kit's names. No draw function here.`,
   ].filter(Boolean).join('\n\n');
 }
 
@@ -612,6 +660,7 @@ Narration over it (not to put on screen): ${spoken}`.replace(/\n{2,}/g, '\n'),
     doc.legend.length ? `## Colour language${styled && ownColours(doc) ? ' (each meaning has its key in P: draw it with that key, never a colour of its own)' : ''}\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}` : '',
     `## Around it\n${prev ? `Before it: ${pad2(index)} ${prev.title}, ending on: ${prev.visuals.at(-1) ?? prev.composition}` : 'It opens the video.'}\n${next ? `After it: ${pad2(index + 2)} ${next.title} (${next.camera.transition}), opening on: ${next.visuals[0] ?? next.composition}` : 'It ends the video: hold its last beat to the end.'}`,
     styled ? sceneLook(doc) : '## The mock\nDraw it as the style draws: plain and schematic, labelled shapes, colour only where the colour language puts it. What matters is what is on screen, where, and how it moves, every beat on time.',
+    styled && styleCard(style) ? `## The style's helpers (call these; do not redraw what they draw)\n${styleCard(style)}${hasContract(style) ? '\n\nCompose the scene from them: appear() and vanish() for every entrance and exit, focus() where the eye must go, tag() for every label, flow() for whatever travels or links, and the look\'s own helpers for its things. Write your own drawing only for what no helper draws. Never call background() or overlay(): they are drawn for you.' : ''}` : '',
     `## The video's style (loaded before your code: use its P, LOOK and helpers)\n\`\`\`js\n${style}\n\`\`\``,
     frames?.length && !(plan && stage === 'free') ? `## The scene as it is drawn now\n${frames.length === 1 ? 'The first picture attached is' : `The first ${frames.length} pictures attached are`} this scene as it is drawn now, at s = ${frames.map(t => t.toFixed(1)).join(', ')}${muted ? ', with most of their colour taken out: the colours are the look\'s, not theirs' : ''}. Redraw it in the style and look above and keep its blocking: what is where in the frame, what appears, moves and leaves when, the framing and the type on screen. Change how things are drawn, not where or when.` : '',
     plan && stage === 'free' ? `## What the scene must show
@@ -639,6 +688,31 @@ Redraw it in the style and look above and keep this blocking: every thing where 
     direction?.trim() ? `## ${keepBlocking ? 'Also change' : 'What to change'}\n${direction.trim()}` : '',
     `## Write it\nReply with one \`\`\`js block, nothing else, that defines function draw(c, s, d) and any helpers only this scene needs.`,
   ].filter(Boolean).join('\n\n');
+}
+
+/**
+ * Extend a finished style with the look's manner (STYLE_SKILLS), learnt from the scenes drawn in it: every scene
+ * keeps drawing as it does, and new ones, by any model, compose the look instead of working it out again.
+ */
+export function teachStylePrompt({ name, notes, style, examples }: { name: string; notes: string; style: string; examples: SceneExample[] }): string {
+  return [
+    `# Teach the style of "${name}"`,
+    notes.trim() ? `## Its art direction\n${notes.trim()}` : '',
+    `## The style\n\`\`\`js\n${style}\n\`\`\``,
+    `## Scenes drawn in it\nFinished and approved. They show this look's manner: how it brings things on, points the eye, labels and links things, and lays out a frame.\n\n${examples.map(e => `### ${e.title}${e.note ? ` (${e.note})` : ''}\n\`\`\`js\n${e.code}\n\`\`\``).join('\n\n')}`,
+    `## Extend it
+Other artists, some far less experienced, will now draw new scenes in this look from the style alone. Keep every line of it working: every key of P, LOOK, background, overlay and every helper, with its name, arguments and drawing unchanged. The scenes above call them and must draw exactly as they do now. Add:
+${STYLE_SKILLS}
+Make the new helpers what the scenes above do again and again, made reusable: their eases and timings, their way of pointing and labelling, and their sizes and margins in the recipe.`,
+    `## Write it\nReply with one \`\`\`js block, nothing else: the whole style, extended.`,
+  ].filter(Boolean).join('\n\n');
+}
+
+/** What a taught style lacks of the contract and its recipe. */
+export function missingSkills(style: string): string[] {
+  const missing: string[] = STYLE_CONTRACT.filter(n => !new RegExp(`\\bfunction\\s+${n}\\s*\\(|\\bconst\\s+${n}\\s*=`).test(style)).map(n => `${n}()`);
+  if (!/\/\*\s*RECIPE\b/.test(style)) missing.push('the /* RECIPE */ comment');
+  return missing;
 }
 
 /** The repair turn after code that failed its check. */
