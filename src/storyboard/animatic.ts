@@ -528,7 +528,25 @@ export interface ScenePromptInput {
    * as their boundaries (the scene before's closes, the scene after's opens). Not with a plan or frames.
    */
   shots?: Direction['scenes'];
+  /**
+   * Finished scenes in the same style and look, shown as worked examples of the craft expected: given to models
+   * that draw better from an example than from instructions alone (local ones).
+   */
+  examples?: SceneExample[];
 }
+
+export interface SceneExample { title: string; note?: string; code: string }
+
+/** Finished scenes shown before the brief is written: how much to draw, and how, in this style. */
+const examplesSection = (examples: SceneExample[]) => `## Scenes already drawn in this look
+${examples.length === 1 ? 'This is a finished scene' : `These ${examples.length} are finished scenes`} in this style, drawn for other subjects and approved. Match their craft, not their content:
+- how much they draw: a full designed frame, never a few bare shapes;
+- how they use the style: P for every colour, LOOK, and the style's helpers wherever one fits;
+- how motion is timed to the beats and eased, and how every element enters, holds and leaves;
+- how the frame and the type are laid out: margins, scale, clear space around every label.
+Your scene shows its own subject. Do not reuse their objects, words or layout.
+
+${examples.map(e => `### ${e.title}${e.note ? ` (${e.note})` : ''}\n\`\`\`js\n${e.code}\n\`\`\``).join('\n\n')}`;
 
 const cueLines = (cues: Cue[]) => cues.map(([t, what]) => `- ${t.toFixed(1)} s ${what}`).join('\n');
 
@@ -574,7 +592,7 @@ Reply with one \`\`\`js block, nothing else, that defines function draw(c, s, d)
 }
 
 /** One scene's request: its storyboard entry, its neighbours, and the style it is drawn in. */
-export function scenePrompt({ doc, index, style, direction, current, keepBlocking, frames, refs = 0, muted, styled, plan, stage = 'keep', shots }: ScenePromptInput): string {
+export function scenePrompt({ doc, index, style, direction, current, keepBlocking, frames, refs = 0, muted, styled, plan, stage = 'keep', shots, examples }: ScenePromptInput): string {
   const s = doc.scenes[index], d = durationOf(s), prev = doc.scenes[index - 1], next = doc.scenes[index + 1];
   const beats = beatsOf(s), spoken = narrationLine(s.narration), shot = shots?.[s.id];
   if (shot) return directedScene({ doc, index, style, direction, refs, shot, shots: shots!, ...(current && { current }) });
@@ -617,6 +635,7 @@ Redraw it in the style and look above and keep this blocking: every thing where 
     refs ? `## Look references\nThe ${refs === 1 ? 'last picture attached is a look reference' : `last ${refs} pictures attached are look references`}: draw so that this scene could sit beside ${refs === 1 ? 'it' : 'them'}.` : '',
     current && keepBlocking ? `## The scene as it is now\n\`\`\`js\n${current}\n\`\`\`\nRedraw it in the style and look above and keep its blocking: what is where, what appears, moves and leaves when (every beat at its time), the camera keys and the type. Change only how things are drawn: colours from P (none written into the scene), the style's helpers in place of the scene's own drawing wherever one fits, and the line, texture, shading and type the look asks for.`
       : current ? `## The scene as it is now\n\`\`\`js\n${current}\n\`\`\`\nRevise it as asked below; keep what works.` : '',
+    examples?.length ? examplesSection(examples) : '',
     direction?.trim() ? `## ${keepBlocking ? 'Also change' : 'What to change'}\n${direction.trim()}` : '',
     `## Write it\nReply with one \`\`\`js block, nothing else, that defines function draw(c, s, d) and any helpers only this scene needs.`,
   ].filter(Boolean).join('\n\n');

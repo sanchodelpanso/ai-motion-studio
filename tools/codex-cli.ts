@@ -1,3 +1,4 @@
+import { observedChat } from '../src/agents/telemetry.ts';
 // Runs the local Codex CLI as a structured text generator. Every request gets an empty temporary
 // directory, a read-only sandbox and no user/project config, rules, skills, MCP servers or session.
 import { execFile, spawn } from 'node:child_process';
@@ -85,7 +86,7 @@ type Done = Extract<CodexStreamEvent, { type: 'done' }>;
 
 /** Run one isolated Codex turn and convert Codex JSONL events to the generator's event protocol. */
 export async function runCodex(turn: CodexTurn, opts: {
-  model: string; effort: CodexEffort; format?: object; signal?: AbortSignal; onEvent?(e: CodexStreamEvent): void;
+  model: string; effort: CodexEffort; format?: object; signal?: AbortSignal; onEvent?(e: CodexStreamEvent): void; onThinking?(delta: string): void;
 }): Promise<Done> {
   const workdir = await mkdtemp(path.join(os.tmpdir(), 'cs-motion-codex-'));
   const schemaPath = opts.format ? path.join(workdir, 'output.schema.json') : undefined;
@@ -114,6 +115,7 @@ export async function runCodex(turn: CodexTurn, opts: {
       const handle = (line: string) => {
         let e: { type?: string; message?: string; error?: { message?: string }; item?: { type?: string; text?: string }; usage?: { output_tokens?: number } };
         try { e = JSON.parse(line); } catch { return; }
+        if (e.type === 'item.completed' && e.item?.type === 'reasoning' && e.item.text) opts.onThinking?.(`${e.item.text}\n`);
         if (e.type === 'turn.started' || (e.type === 'item.completed' && e.item?.type === 'reasoning')) emitThinking();
         if (e.type === 'item.completed' && ['agent_message', 'assistant_message'].includes(e.item?.type ?? '') && e.item?.text) {
           content = e.item.text;
@@ -158,10 +160,15 @@ export class NodeCodexClient implements ChatClient {
   /** `json` false: the replies asked for are code or prose, so Codex is not told to answer in JSON. */
   constructor(private effort: CodexEffort = 'medium', private json = true) {}
 
-  async chat(req: ChatRequest): Promise<ChatResult> {
-    let text = '';
+  chat(req: ChatRequest): Promise<ChatResult> {
+    return observedChat('codex', req, request => this.chatUnobserved(request));
+  }
+
+  private async chatUnobserved(req: ChatRequest): Promise<ChatResult> {
+    let text = '', thinking = '';
     const done = await runCodex(toCodexTurn(req.messages, this.json), {
       model: req.model, effort: this.effort, format: req.format, signal: req.signal,
+      onThinking: delta => { thinking += delta; req.onThinking?.(delta, thinking); },
       onEvent: e => {
         if (e.type === 'thinking') req.onStatus?.('thinking');
         if (e.type === 'text') { if (!text) req.onStatus?.('writing'); text += e.text; req.onToken?.(e.text, text); }

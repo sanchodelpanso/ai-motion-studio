@@ -448,6 +448,7 @@ export default function NewStoryboardPage() {
           <a href="/storyboard.html">{tr('Storyboard')}</a>
           <a href="/looks.html">{tr('Looks')}</a>
           <a href="/look-lab.html">{tr('Look lab')}</a>
+          <a href="/dev.html">Dev</a>
         </nav>
         <div className="spacer" />
         <EngineMenu />

@@ -36,7 +36,8 @@ test('a repair conversation becomes one CLI turn, with images as content blocks'
 
 test('runs the CLI isolated: no tools, no MCP, no skills, no saved session, no inherited session', async () => {
   const events: string[] = [];
-  const done = await runClaude(turn, { model: 'sonnet', effort: 'low', onEvent: e => events.push(e.type) });
+  let thinking = '';
+  const done = await runClaude(turn, { model: 'sonnet', effort: 'low', onEvent: e => events.push(e.type), onThinking: delta => { thinking += delta; } });
   const [call] = await calls();
   const flag = (name: string) => call.argv[call.argv.indexOf(name) + 1];
   assert.equal(flag('--tools'), '');
@@ -49,6 +50,7 @@ test('runs the CLI isolated: no tools, no MCP, no skills, no saved session, no i
   assert.ok(!call.cwd.startsWith(process.cwd()), 'runs outside the project so its CLAUDE.md, skills and .mcp.json are not loaded');
   assert.deepEqual(call.input, { type: 'user', message: { role: 'user', content: turn.content } });
   assert.equal(events[0], 'thinking');
+  assert.equal(thinking, 'Planning parts…');
   assert.ok(events.filter(e => e === 'text').length > 1, 'text streams in pieces');
   assert.equal(done.cost, 0.0123);
   assert.equal(done.outputTokens, 321);

@@ -1,3 +1,4 @@
+import { observedChat } from '../src/agents/telemetry.ts';
 // Runs the local Claude Code CLI (`claude -p`) as a plain text generator: no tools, no MCP servers,
 // no skills, no saved session, in an empty working directory so no project instructions are loaded.
 import { execFile, spawn } from 'node:child_process';
@@ -51,7 +52,7 @@ export function claudeArgs(turn: ClaudeTurn, model: string, effort: ClaudeEffort
 type Done = Extract<ClaudeStreamEvent, { type: 'done' }>;
 
 /** Run one turn and report simplified events: text as it streams, a thinking marker, then the result. */
-export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort: ClaudeEffort; signal?: AbortSignal; onEvent?(e: ClaudeStreamEvent): void }): Promise<Done> {
+export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort: ClaudeEffort; signal?: AbortSignal; onEvent?(e: ClaudeStreamEvent): void; onThinking?(delta: string): void }): Promise<Done> {
   const args = claudeArgs(turn, opts.model, opts.effort);
   await mkdir(WORKDIR, { recursive: true });
   const started = performance.now();
@@ -64,12 +65,15 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
     opts.signal?.addEventListener('abort', onAbort, { once: true });
 
     const handle = (line: string) => {
-      let e: { type?: string; subtype?: string; event?: { type?: string; delta?: { type?: string; text?: string } }; is_error?: boolean; result?: string; usage?: { output_tokens?: number }; duration_api_ms?: number; total_cost_usd?: number };
+      let e: { type?: string; subtype?: string; event?: { type?: string; delta?: { type?: string; text?: string; thinking?: string } }; is_error?: boolean; result?: string; usage?: { output_tokens?: number }; duration_api_ms?: number; total_cost_usd?: number };
       try { e = JSON.parse(line); } catch { return; }
       if (e.type === 'stream_event' && e.event?.type === 'content_block_delta') {
         const delta = e.event.delta;
         if (delta?.type === 'text_delta' && delta.text) opts.onEvent?.({ type: 'text', text: delta.text });
-        if (delta?.type === 'thinking_delta' && !thinking) { thinking = true; opts.onEvent?.({ type: 'thinking' }); }
+        if (delta?.type === 'thinking_delta') {
+          if (!thinking) { thinking = true; opts.onEvent?.({ type: 'thinking' }); }
+          if (delta.thinking) opts.onThinking?.(delta.thinking);
+        }
       }
       if (e.type === 'result') {
         if (e.is_error || e.subtype !== 'success') {
@@ -108,10 +112,15 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
 export class NodeClaudeClient implements ChatClient {
   constructor(private effort: ClaudeEffort = 'medium') {}
 
-  async chat(req: ChatRequest): Promise<ChatResult> {
-    let text = '';
+  chat(req: ChatRequest): Promise<ChatResult> {
+    return observedChat('claude', req, request => this.chatUnobserved(request));
+  }
+
+  private async chatUnobserved(req: ChatRequest): Promise<ChatResult> {
+    let text = '', thinking = '';
     const done = await runClaude(toClaudeTurn(req.messages), {
       model: req.model, effort: this.effort, signal: req.signal,
+      onThinking: delta => { thinking += delta; req.onThinking?.(delta, thinking); },
       onEvent: e => {
         if (e.type === 'thinking') req.onStatus?.('thinking');
         if (e.type === 'text') { if (!text) req.onStatus?.('writing'); text += e.text; req.onToken?.(e.text, text); }

@@ -22,7 +22,7 @@ const studio = path.join(out, 'studio'), seed = path.join(out, 'seed');
 
 /** The code and pages. Tests come along with their folders; nothing reads them. */
 const CODE = ['tools', 'src', 'mcp', 'public', 'library/skills', 'vite.config.ts', 'tsconfig.json', 'package-lock.json',
-  'index.html', 'storyboard.html', 'new-storyboard.html', 'looks.html', 'look-lab.html', 'render.html', 'array-2d.html'];
+  'dev.html', 'index.html', 'storyboard.html', 'new-storyboard.html', 'looks.html', 'look-lab.html', 'render.html', 'array-2d.html'];
 /** The look library and what it shows, plus the scenes and meshes the 3D tools start from. */
 const SEED = ['library/looks', 'library/learning', 'renders/library', 'blender/looks', 'scenes'];
 /** Needed to run, though only developing lists them as devDependencies. */

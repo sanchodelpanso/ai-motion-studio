@@ -18,6 +18,12 @@ export const DOMAINS = [
   'mathematics', 'medicine', 'psychology', 'engineering', 'music and the arts', 'everyday life',
 ];
 
+/** Optional machine-facing reasoning style: preserve the checks, remove conversational narration. */
+export const compactReasoning = `
+
+PRIVATE REASONING STYLE
+Reason fully, but keep the private reasoning as terse working notes rather than prose for a reader. Do not address anyone, narrate the process, restate the request, or explain obvious checks. Record only constraints, decisions, comparisons that could change the decision, and concrete problems and corrections. Do not skip validation or reduce care. Then return the requested JSON.`;
+
 /** Where the applications come from: any subject, or only the videos planned this quarter. */
 const spread = (topics: boolean) => topics
   ? `- Every application is a moment from a different one of the studio's videos this quarter, listed below: computing, software, networks and AI only, never general maths, biology, physics, chemistry, finance or history. Spread over the list (hardware, memory and storage, networks and the web, data and databases, systems and scale, security, code and tools, AI) rather than taking several from one corner, and favour the ideas a moving 3D explainer shows best: machines with insides, data flowing between parts, structures that build up or change.
@@ -77,6 +83,9 @@ An application is a 3 to 8 second moment with a clear subject and a little motio
 - It comes from the subject the director names, and shows an idea from it that a moving explainer shows well.
 - It is seen the way the director names; if none is named, a way the showcase does not use yet, from: ${PERSPECTIVES.join('; ')}.
 - It tests something about the look the others do not: a material, small type, a crowd of similar parts, a dark scene, a big empty space.
+
+Choose one suitable concept and develop it. Check it once against the subject, art direction, unused perspective, and output format; revise only concrete problems found in that check.
+Return exactly one application. In beats and type, each number is an absolute timestamp in seconds from the start, not a duration. Start beats at 0 and keep timestamps increasing and below d. Use 3 or 4 beats and at most 2 text cues; each text cue contains at most four words. These small timing choices do not require comparing multiple alternatives.
 
 Reply with JSON only:
 {"applications": [{"title": "two to five words", "perspective": "the way it is seen", "domain": "the subject", "brief": "what is on screen, how it is laid out and how it moves, in one or two sentences", "d": <seconds, 3 to 8>, "beats": [[<seconds>, "what happens then"], …3 or 4], "type": [[<seconds>, "AT MOST FOUR WORDS"]]}]}`;

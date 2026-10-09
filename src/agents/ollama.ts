@@ -1,3 +1,4 @@
+import { observedChat } from './telemetry.ts';
 // Minimal Ollama client. In the browser it goes through the dev server's /ollama proxy;
 // Node scripts pass the Ollama URL directly. MLX models (src/agents/mlx.ts) are listed and chatted through it too.
 import { MLX_MODELS, isMlxModel, mlxBase, mlxChat, mlxModels } from './mlx.ts';
@@ -43,6 +44,8 @@ export interface ChatRequest {
   numCtx?: number;
   numPredict?: number;
   think?: boolean;
+  /** Soft reasoning depth for MLX Qwen3.8; does not shorten the final-answer token allowance. */
+  reasoningEffort?: 'low' | 'medium' | 'xhigh';
   signal?: AbortSignal;
   onToken?(delta: string, text: string): void;
   /** Reasoning as it streams, for models that think before answering. */
@@ -119,7 +122,11 @@ export class OllamaClient implements ChatClient {
     return [...mlx, ...out.filter(m => !m.capabilities.includes('embedding') && m.capabilities.includes('completion'))];
   }
 
-  async chat(req: ChatRequest): Promise<ChatResult> {
+  chat(req: ChatRequest): Promise<ChatResult> {
+    return observedChat(isMlxModel(req.model) ? 'mlx' : 'ollama', req, request => this.chatUnobserved(request));
+  }
+
+  private async chatUnobserved(req: ChatRequest): Promise<ChatResult> {
     if (isMlxModel(req.model)) return mlxChat(mlxBase(this.base), req);
     const started = performance.now();
     const tryFetch = async (messages: ChatMessage[]) => fetch(`${this.base}/api/chat`, {

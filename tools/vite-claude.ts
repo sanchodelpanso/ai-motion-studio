@@ -1,3 +1,4 @@
+import { modelContext } from './model-context.ts';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { CLAUDE_EFFORTS, type ClaudeEffort, type ContentBlock } from '../src/agents/claude.ts';
@@ -6,11 +7,18 @@ import { claudeStatus, runClaude } from './claude-cli.ts';
 const MAX_BODY = 25_000_000;
 
 export function readBody(req: IncomingMessage): Promise<string> {
+  const context = modelContext.getStore();
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks: Buffer[] = [];
     req.on('data', (chunk: Buffer) => { size += chunk.length; if (size > MAX_BODY) { reject(new Error('Request too large')); req.destroy(); } else chunks.push(chunk); });
-    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('end', () => {
+      const text = Buffer.concat(chunks).toString('utf8');
+      if (context && !context.board) {
+        try { const body = JSON.parse(text); if (typeof body?.board === 'string') context.board = body.board; } catch { /* caller validates JSON */ }
+      }
+      resolve(text);
+    });
     req.on('error', reject);
   });
 }

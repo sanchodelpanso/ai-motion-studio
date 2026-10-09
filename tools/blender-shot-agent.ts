@@ -277,7 +277,7 @@ export async function runSourceSessions(o: SessionOptions, target: SourceTarget,
   const skills = await listSkills();
   const reference = sourceReference(family), cap = sequenceBudget(plan.reduce((n, s) => n + Math.max(1, s.indices?.length ?? 1), 0));
   // One trace folder for the run: each session's prompt and stream, and the pictures it was sent.
-  const run = await newTraceRun(setup.name, { engine: o.engine, model: o.model, effort: o.effort, plan: plan.map(s => s.title) }).catch(() => null);
+  const run = await newTraceRun(setup.name, { board: doc.id, engine: o.engine, model: o.model, effort: o.effort, plan: plan.map(s => s.title) }).catch(() => null);
   if (run) await keepReferences(run, dir, o.blocking);
 
   const session = async (system: string, brief: string, env: Record<string, string>, budget: number, trace?: TraceTarget) => {

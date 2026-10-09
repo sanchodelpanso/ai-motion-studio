@@ -206,7 +206,13 @@ export interface LookJobDone {
 }
 export interface LookJobStatus { job: LookJob | null; last: LookJobDone | null }
 
-export interface LookRunRequest { engine: string; model: string; effort?: string }
+export interface LookRunRequest {
+  engine: string;
+  model: string;
+  effort?: string;
+  /** Ask the model to keep its private work terse without reducing its reasoning or answer budget. */
+  reasoning?: 'compact';
+}
 
 /** How many looks one mix takes. */
 export const MIX_LOOKS = { min: 2, max: 3 };

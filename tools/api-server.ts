@@ -1,3 +1,8 @@
+import { modelContext, requestModelContext } from './model-context.ts';
+import { activityOf } from './activity.ts';
+import { STORYBOARDS_DIR } from './storyboard-store.ts';
+import { readdir } from 'node:fs/promises';
+import { lookActivity } from './look-library-job.ts';
 // The API in a process of its own, so a run outlives the dev server: restarting `npm run dev`, or Vite restarting
 // itself for a changed config, leaves the agents, Blender and the jobs following them going, and a reloaded page
 // picks its run back up from here. A dev server starts it on its first API request and passes those requests on
@@ -10,11 +15,13 @@ import http, { type IncomingMessage, type ServerResponse } from 'node:http';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { API_HEALTH, API_PORT, apiRoute, type ApiHealth } from './api-process.ts';
+import { enableModelMonitor, streamModels } from './dev-monitor.ts';
+import { readModelHistory } from './model-history.ts';
 import { busy } from './busy.ts';
 import { ensureMlxServer } from './mlx-server.ts';
 import { ROOT } from './scene-store.ts';
 import { blenderShotsApi } from './vite-blender-shots.ts';
-import { claudeApi } from './vite-claude.ts';
+import { claudeApi, sameOrigin } from './vite-claude.ts';
 import { codexApi } from './vite-codex.ts';
 import { looksApi } from './vite-looks.ts';
 import { storyboardApi } from './vite-storyboard.ts';
@@ -46,6 +53,7 @@ for (const k of ['log', 'info', 'warn', 'error'] as const) {
 process.on('unhandledRejection', e => console.error('Unhandled rejection:', e));
 
 const routes = routesOf([storyboardApi(), looksApi(), blenderShotsApi(), claudeApi(), codexApi(), voiceApi(), soundApi(), videoApi(), webglApi()]);
+enableModelMonitor();
 const started = Date.now();
 let inFlight = 0, lastPost = 0, lastRequest = started, stale: string | undefined;
 
@@ -60,6 +68,20 @@ const reply = (res: ServerResponse, status: number, body: unknown) => {
 const server = http.createServer((req, res) => {
   const url = req.url ?? '/';
   if (url === API_HEALTH) return reply(res, 200, { pid: process.pid, started, busy: busy() || inFlight > 0, ...(stale && { stale }) } satisfies ApiHealth);
+  const history = /^\/api\/dev\/history\/(.+)$/.exec(url.split('?')[0]);
+  if (history && req.method === 'GET') {
+    if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });
+    let id: string;
+    try { id = decodeURIComponent(history[1]); } catch { return reply(res, 400, { error: 'Invalid history id.' }); }
+    return void readModelHistory(id).then(run => reply(res, run ? 200 : 404, run ?? { error: 'Historical run not found.' }), e => reply(res, 500, { error: (e as Error).message }));
+  }
+  // Observing work must not keep a stale API process alive after the work finishes.
+  if (url.split('?')[0] === '/api/dev/events' && req.method === 'GET') return streamModels(req, res, async () => {
+    const board = new URL(url, 'http://localhost').searchParams.get('board');
+    const boards = board ? [board] : (await readdir(STORYBOARDS_DIR)).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5));
+    const jobs = [...activityOf('').running, ...boards.flatMap(name => activityOf(name).running), ...lookActivity(new Map()).running];
+    return [...new Map(jobs.map(j => [j.id, j])).values()];
+  });
   inFlight++;
   lastRequest = Date.now();
   if (req.method !== 'GET' && req.method !== 'HEAD') lastPost = lastRequest;
@@ -72,7 +94,7 @@ const server = http.createServer((req, res) => {
     if (!route) return reply(res, 404, { error: 'No such API route.' });
     try { Promise.resolve(route(req, res, next)).catch(next); } catch (e) { next(e); }
   };
-  next();
+  modelContext.run(requestModelContext(req.method ?? 'GET', url), next);
 });
 
 server.on('error', e => {

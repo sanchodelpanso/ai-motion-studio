@@ -135,7 +135,8 @@ function AppCard({ app, draft, kept, onKeep, onChange, onRemove }: {
 
 const OWN = '__own';
 
-type AddAsk = { domain: string; perspective?: string; ask?: string; app?: LookApplication; suggest?: boolean };
+type AddAsk = { domain: string; perspective?: string; ask?: string; app?: LookApplication; suggest?: boolean; reasoning?: 'compact' };
+const ADD_REASONING_KEY = 'cs-motion.looks.add-reasoning';
 
 /**
  * One more application, from a domain the director picks. Suggest plans one around the ones the version has and
@@ -149,15 +150,17 @@ function AddApp({ v, draft, busy, ready, job, last, now, onAdd }: {
   const [own, setOwn] = useState('');
   const [perspective, setPerspective] = useState('');
   const [ask, setAsk] = useState('');
+  const [reasoning, setReasoning] = useState<'standard' | 'compact'>(() => store.get(ADD_REASONING_KEY, 'standard'));
   const [suggestion, setSuggestion] = useState<LookApplication | null>(null);
+  useEffect(() => { store.set(ADD_REASONING_KEY, reasoning); }, [reasoning]);
   // A suggest run that ends here shows what it planned; one for another version is not this one's.
   useEffect(() => {
-    if (last?.kind === 'add' && last.suggestion && last.version === v.id) setSuggestion(last.suggestion);
-  }, [last?.id]);
-  useEffect(() => { setSuggestion(null); }, [v.id]);
+    setSuggestion(last?.kind === 'add' && last.suggestion && last.version === v.id ? last.suggestion : null);
+  }, [last?.id, v.id]);
   const domain = pick === OWN ? own.trim() : pick;
   const asked = { domain, ...(perspective && { perspective }), ...(ask.trim() && { ask: ask.trim() }) };
-  const add = () => onAdd(suggestion ? { ...asked, domain: suggestion.domain, app: suggestion } : asked).then(() => { setAsk(''); setSuggestion(null); });
+  const reasoningAsk = reasoning === 'compact' ? { reasoning: 'compact' as const } : {};
+  const add = () => onAdd(suggestion ? { ...asked, domain: suggestion.domain, app: suggestion } : { ...asked, ...reasoningAsk }).then(() => { setAsk(''); setSuggestion(null); });
   return (
     <div className="looks-add">
       <div className="field-label">{tr('Add an application')}<span>{draft ? tr('Planned around the ones above, added to this version.') : `Planned around the ones above, added to a new version made from ${v.id}, and drawn.`}</span></div>
@@ -175,7 +178,14 @@ function AddApp({ v, draft, busy, ready, job, last, now, onAdd }: {
       </div>
       <div className="looks-add-row">
         <input value={ask} onChange={e => setAsk(e.target.value)} disabled={busy} placeholder={tr('Optional: what it should show, e.g. a packet crossing routers.')} aria-label={tr('What the application should show')} />
-        <button className="quiet" disabled={busy || !ready || !domain} onClick={() => onAdd({ ...asked, suggest: true })}
+        <label className="looks-reasoning" title={tr('Compact notes keep the model’s private reasoning terse without reducing its reasoning or final-answer allowance.')}>
+          <span>{tr('Reasoning')}</span>
+          <select aria-label={tr('Reasoning style')} value={reasoning} disabled={busy} onChange={e => setReasoning(e.target.value as 'standard' | 'compact')}>
+            <option value="standard">{tr('Standard')}</option>
+            <option value="compact">{tr('Compact notes')}</option>
+          </select>
+        </label>
+        <button className="quiet" disabled={busy || !ready || !domain} onClick={() => onAdd({ ...asked, ...reasoningAsk, suggest: true })}
           title={tr('Plan one from this domain and show it here to edit, without adding it')}>{suggestion ? tr('Suggest another') : tr('Suggest')}</button>
         <button className={suggestion ? 'go' : 'quiet'} disabled={busy || !ready || (!suggestion && !domain)} onClick={add}
           title={suggestion ? tr('Add the suggestion as it is shown') : tr('Plan one from this domain and add it')}>{suggestion ? tr('Add this one') : tr('Add')}</button>
@@ -471,6 +481,7 @@ export default function LooksPage() {
           <a href="/storyboard.html">{tr('Storyboard')}</a>
           <a href="/looks.html" aria-current="page">{tr('Looks')}</a>
           <a href="/look-lab.html">{tr('Look lab')}</a>
+          <a href="/dev.html">Dev</a>
         </nav>
         <ActivityButton state={activity} doc={null} scope={tr('the look library')} />
         <div className="spacer" />

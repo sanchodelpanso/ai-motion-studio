@@ -52,9 +52,11 @@ test('reports installation and login status, and the models the sign-in can use'
 
 test('runs Codex with structured output in an isolated read-only ephemeral session', async () => {
   const events: string[] = [];
+  let thinking = '';
   const done = await runCodex(turn, {
     model: CODEX_DEFAULT_MODEL, effort: 'high', format: { type: 'object', properties: { ok: { type: 'boolean' } } },
     onEvent: event => events.push(event.type),
+    onThinking: delta => { thinking += delta; },
   });
   const [call] = await calls();
   const value = (name: string) => call.argv[call.argv.indexOf(name) + 1];
@@ -72,6 +74,7 @@ test('runs Codex with structured output in an isolated read-only ephemeral sessi
   assert.equal(call.schema.properties.ok.anyOf[1].type, 'null');
   await assert.rejects(access(call.cwd), /ENOENT/, 'per-request directory is removed');
   assert.deepEqual(events, ['thinking', 'text', 'done']);
+  assert.equal(thinking, 'Planning geometry\n');
   assert.equal(done.content, '{"ok":true}');
   assert.equal(done.outputTokens, 432);
 });

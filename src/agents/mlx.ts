@@ -29,6 +29,9 @@ export async function mlxModels(base: string): Promise<OllamaModel[]> {
   }));
 }
 
+/** Most a reply reasons for before it answers, in tokens: at ~16 tok/s on a dense 27B, about six minutes. */
+const THINKING_BUDGET = 6000;
+
 type OpenAIContent = string | ({ type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } })[];
 
 export async function mlxChat(base: string, req: ChatRequest): Promise<ChatResult> {
@@ -42,6 +45,13 @@ export async function mlxChat(base: string, req: ChatRequest): Promise<ChatResul
     return { role: m.role, content };
   });
   const stream = !req.tools?.length;
+  // Think before answering, as Claude does at its default effort: a free-form reply only, since a JSON schema
+  // constrains decoding from the first token and a tool turn is one of many. Instruct-only models ignore it.
+  const thinking = req.think ?? (!req.format && !req.tools?.length);
+  // Qwen3.8's template otherwise silently selects xhigh, even for a tiny creative request.
+  // Native effort changes its reasoning instructions, without forcing an early end to thinking.
+  const reasoningEffort = thinking && /(?:^|\/)Qwen3\.8-/i.test(req.model.slice(MLX_PREFIX.length))
+    ? req.reasoningEffort ?? 'medium' : undefined;
   let res: Response;
   try {
     res = await fetch(`${base}/v1/chat/completions`, {
@@ -56,7 +66,11 @@ export async function mlxChat(base: string, req: ChatRequest): Promise<ChatResul
         ...(req.format && { response_format: { type: 'json_schema', json_schema: { name: 'reply', schema: req.format, strict: true } } }),
         ...(req.tools?.length && { tools: req.tools }),
         temperature: req.temperature ?? 0.4,
-        max_tokens: req.numPredict ?? 8000,
+        enable_thinking: thinking,
+        ...(reasoningEffort && { reasoning_effort: reasoningEffort }),
+        ...(thinking && { thinking_budget: THINKING_BUDGET }),
+        // The reasoning is generated too: the answer keeps its own budget on top of it.
+        max_tokens: (req.numPredict ?? 8000) + (thinking ? THINKING_BUDGET : 0),
       }),
     });
   } catch (e) {
@@ -65,7 +79,7 @@ export async function mlxChat(base: string, req: ChatRequest): Promise<ChatResul
   }
   if (!res.ok || !res.body) throw new Error(`MLX chat failed: ${res.status} ${await res.text().catch(() => '')}`.trim());
 
-  let content = '', toolCalls: ToolCall[] | undefined, outputTokens = 0, firstToken = 0;
+  let content = '', reasoning = '', toolCalls: ToolCall[] | undefined, outputTokens = 0, firstToken = 0;
   const callsOf = (calls?: { function?: { name?: string; arguments?: unknown } }[]) => {
     for (const c of calls ?? []) {
       if (!c.function?.name) continue;
@@ -77,6 +91,7 @@ export async function mlxChat(base: string, req: ChatRequest): Promise<ChatResul
     const reply = await res.json();
     const message = reply.choices?.[0]?.message ?? {};
     content = message.content ?? '';
+    reasoning = message.reasoning_content ?? message.reasoning ?? '';
     callsOf(message.tool_calls);
     outputTokens = reply.usage?.completion_tokens ?? 0;
   } else {
@@ -95,7 +110,14 @@ export async function mlxChat(base: string, req: ChatRequest): Promise<ChatResul
         if (data === '[DONE]') continue;
         const chunk = JSON.parse(data);
         if (chunk.error) throw new Error(`MLX: ${chunk.error.message ?? chunk.error}`);
-        const delta: string = chunk.choices?.[0]?.delta?.content ?? '';
+        const step = chunk.choices?.[0]?.delta ?? {};
+        const thought: string = step.reasoning_content ?? step.reasoning ?? '';
+        if (thought) {
+          if (!reasoning) req.onStatus?.('thinking');
+          reasoning += thought;
+          req.onThinking?.(thought, reasoning);
+        }
+        const delta: string = step.content ?? '';
         if (delta) {
           if (!content) { req.onStatus?.('writing'); firstToken = performance.now(); }
           content += delta;
@@ -108,6 +130,7 @@ export async function mlxChat(base: string, req: ChatRequest): Promise<ChatResul
   const total = (performance.now() - started) / 1000;
   return {
     content,
+    ...(reasoning && { thinking: reasoning }),
     ...(toolCalls && { toolCalls }),
     evalCount: outputTokens,
     evalSeconds: firstToken ? (performance.now() - firstToken) / 1000 : total,

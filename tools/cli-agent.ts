@@ -4,6 +4,8 @@
 //
 // Isolation is kept where it still can be: no user or project config, no skills, no saved session, no
 // built-in file or shell tools, and --strict-mcp-config so the only server reachable is the one below.
+import { observeModel } from '../src/agents/telemetry.ts';
+import { monitorText } from './dev-monitor.ts';
 import { spawn } from 'node:child_process';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -126,6 +128,8 @@ interface Spawned {
 
 /** Shared child-process plumbing: line-split stdout, forward aborts, fail with the CLI's last words; every line traced. */
 async function drive(bin: string, cwd: string, o: CliAgentOptions, started: number, build: (finish: (fn: () => void) => void, resolve: (r: CliAgentResult) => void, reject: (e: Error) => void) => Spawned) {
+  const live = observeModel(path.basename(bin).startsWith('codex') ? 'codex' : 'claude', o.model, { system: o.system, prompt: o.prompt, session: o.trace?.name });
+  let streamedOutput = false;
   let stderr = '', trace: SessionTrace | null = null, opened: Promise<void> = Promise.resolve();
   const run = new Promise<CliAgentResult>((resolve, reject) => {
     let settled = false;
@@ -140,6 +144,22 @@ async function drive(bin: string, cwd: string, o: CliAgentOptions, started: numb
     // Partial-message deltas (a few per token) are progress, not the run: the trace keeps the rest.
     const take = (line: string) => {
       if (!(line.startsWith('{"type":"stream_event"') && line.includes('"content_block_delta"'))) void opened.then(() => trace?.line(line));
+      if (live) {
+        try {
+          const event = JSON.parse(line);
+          const delta = event.event?.delta;
+          const block = event.event?.content_block;
+          if (block?.type === 'thinking' || event.type === 'turn.started') live.phase('thinking');
+          if (block?.type === 'tool_use') live.phase(`tool: ${block.name ?? 'call'}`);
+          if (event.item?.type === 'mcp_tool_call') live.phase(`tool: ${event.item.tool ?? 'call'}`);
+          if (delta?.thinking) { live.phase('thinking'); live.append('thinking', delta.thinking); }
+          if (delta?.text) { streamedOutput = true; live.phase('answering'); live.append('output', delta.text); }
+          if (delta?.partial_json) live.append('logs', delta.partial_json);
+          if (event.item?.type === 'reasoning' && event.item.text) { live.phase('thinking'); live.append('thinking', `${event.item.text}\n`); }
+          if (event.item && ['agent_message', 'assistant_message'].includes(event.item.type) && event.type === 'item.completed') { streamedOutput = true; live.phase('answering'); live.append('output', `${event.item.text ?? ''}\n`); }
+          if (!delta) live.append('logs', `\n[${new Date().toISOString()}]\n${monitorText(event)}\n`);
+        } catch { live.append('logs', `${line.slice(0, 2000)}\n`); }
+      }
       plan.handle(line);
     };
     const onAbort = () => { child.kill('SIGTERM'); finish(() => reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' }))); };
@@ -152,7 +172,7 @@ async function drive(bin: string, cwd: string, o: CliAgentOptions, started: numb
       while ((nl = buffer.indexOf('\n')) >= 0) { const line = buffer.slice(0, nl).trim(); buffer = buffer.slice(nl + 1); if (line) take(line); }
     });
     child.stderr.setEncoding('utf8');
-    child.stderr.on('data', (chunk: string) => { stderr = (stderr + chunk).slice(-4000); });
+    child.stderr.on('data', (chunk: string) => { stderr = (stderr + chunk).slice(-4000); live?.append('logs', chunk); });
     child.on('error', err => finish(() => reject((err as NodeJS.ErrnoException).code === 'ENOENT'
       ? new Error(`"${bin}" was not found.`) : err)));
     child.on('close', code => {
@@ -164,8 +184,8 @@ async function drive(bin: string, cwd: string, o: CliAgentOptions, started: numb
     child.stdin.end(plan.stdin);
   });
   return run.then(
-    async r => { await opened; await trace?.close({ ok: true, ...(r.cost !== undefined && { cost: r.cost }), ...(r.usage && { usage: r.usage }), calls: r.calls.length }); return r; },
-    async (e: Error) => { await opened; await trace?.close({ ok: false, error: e.message, stderr: stderr.slice(-1500) }); throw e; },
+    async r => { if (!streamedOutput) live?.append('output', r.text); live?.finish(r); await opened; await trace?.close({ ok: true, ...(r.cost !== undefined && { cost: r.cost }), ...(r.usage && { usage: r.usage }), calls: r.calls.length }); return r; },
+    async (e: Error) => { live?.finish(undefined, e); await opened; await trace?.close({ ok: false, error: e.message, stderr: stderr.slice(-1500) }); throw e; },
   );
 }
 
@@ -212,7 +232,7 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
         // No user, project or local settings: the user's CLAUDE.md, hooks and plugins stay out of the run.
         '--setting-sources', 'local',
         '--disable-slash-commands', '--no-session-persistence', '--max-budget-usd', String(o.budget ?? MAX_BUDGET_USD),
-        ...(o.onProgress ? ['--include-partial-messages'] : []),
+        '--include-partial-messages',
       ],
       stdin: o.prompt,
       handle(line) {

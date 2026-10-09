@@ -72,7 +72,11 @@ const refsOf = (v: unknown) => {
 const runOf = (b: Record<string, unknown>): LookRunRequest => {
   if (!ENGINES.includes(b.engine as string)) throw fail(400, 'Choose an engine: claude, codex or ollama.');
   if (typeof b.model !== 'string' || !b.model) throw fail(400, 'Choose a model.');
-  return { engine: b.engine as string, model: b.model, ...(typeof b.effort === 'string' && { effort: b.effort }) };
+  if (b.reasoning !== undefined && b.reasoning !== 'compact') throw fail(400, 'Reasoning must be compact when provided.');
+  return {
+    engine: b.engine as string, model: b.model, ...(typeof b.effort === 'string' && { effort: b.effort }),
+    ...(b.reasoning === 'compact' && { reasoning: 'compact' as const }),
+  };
 };
 /** The look as served: each version with the applications a 3D session was cut off part way through. */
 async function withCut(look: LibraryLook): Promise<LibraryLook> {

@@ -65,6 +65,8 @@
 .sb.looks .looks-add-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .sb.looks .looks-add-row > input { flex: 1; min-width: 200px; }
 .sb.looks .looks-add-row > select { max-width: 100%; }
+.sb.looks .looks-reasoning { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.sb.looks .looks-reasoning select { max-width: 150px; }
 .sb.looks .looks-export { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 13px; }
 .sb.looks .looks-export summary { cursor: pointer; font-weight: 600; }
 .sb.looks .looks-export[open] > * + * { margin-top: 8px; }

@@ -250,6 +250,7 @@ function mountUi() {
           <a href="/storyboard.html">Storyboard</a>
           <a href="/looks.html">Looks</a>
           <a href="/look-lab.html" aria-current="page">Look lab</a>
+          <a href="/dev.html">Dev</a>
         </nav>
         <div class="spacer"></div>
         <span class="lab-env" title="${esc(env.webgl)}">${esc(env.webgl)} · three r${esc(String(env.three))} · ${env.samples}× MSAA</span>

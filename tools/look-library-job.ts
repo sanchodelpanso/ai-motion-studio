@@ -7,7 +7,9 @@
 // A drawn version is kept as it is. Iterating on it makes the next version: the style is redone with what the
 // director asked and every application revised from its own code, keeping its blocking, so versions compare
 // like for like; an application with a note of its own is revised with that note too.
-import { ANIMATIC_SYSTEM, extractCode, repairCodePrompt, scenePrompt, stylePrompt, transitionOf } from '../src/storyboard/animatic.ts';
+import { ANIMATIC_SYSTEM, extractCode, repairCodePrompt, scenePrompt, stylePrompt, transitionOf, type SceneExample } from '../src/storyboard/animatic.ts';
+import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { beatsOf, durationOf } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
@@ -15,7 +17,7 @@ import { OllamaClient } from '../src/agents/ollama.ts';
 import type { ClaudeEffort } from '../src/agents/claude.ts';
 import type { CodexEffort } from '../src/agents/codex.ts';
 import { SHOWCASE_SIZE, normalizeApplications, showcaseDoc, specOf, type LibraryLook, type LookApplication, type LookJob, type LookJobDone, type LookJobStatus, type LookRunRequest, type LookSketch, type LookVersion } from '../src/looks/library.ts';
-import { addPrompt, addSystem, mixPrompt, mixSystem, proposePrompt, proposeSystem } from '../src/looks/propose.ts';
+import { addPrompt, addSystem, compactReasoning, mixPrompt, mixSystem, proposePrompt, proposeSystem } from '../src/looks/propose.ts';
 import { checkAnimaticCode, probeTimes, type CodeCheck } from './animatic-check.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
@@ -23,17 +25,42 @@ import { updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readRef } from './shot-agent.ts';
 import { hold } from './busy.ts';
 import type { Activity, ActivityStatus } from '../src/storyboard/api.ts';
+import { RENDERS_DIR } from './scene-store.ts';
 
 /** Replies sent back with what failed before an application is given up on. */
 const REPAIRS = 2;
 /** Look references an application being drawn sees; the style sees them all. */
 const APP_REFS = 2;
 const AT_ONCE: Record<string, number> = { claude: 3, codex: 3, ollama: 1 };
+/** Worked examples a local model is shown per application, and the longest scene code shown as one. */
+const EXAMPLES = 2;
+const EXAMPLE_MAX = 9000;
 
 interface Live extends LookJob { controller: AbortController; cost: number }
 
 const jobs = new Map<string, Live>();
 const lasts = new Map<string, LookJobDone>();
+const LAST_DIR = path.join(RENDERS_DIR, 'look-jobs');
+
+const lastPath = (look: string) => path.join(LAST_DIR, `${encodeURIComponent(look)}.json`);
+const readLast = (look: string): LookJobDone | null => {
+  try {
+    const done = JSON.parse(readFileSync(lastPath(look), 'utf8')) as LookJobDone;
+    return done.look === look && typeof done.id === 'string' && typeof done.finished === 'number' ? done : null;
+  } catch { return null; }
+};
+const persistLast = (done: LookJobDone) => {
+  try {
+    mkdirSync(LAST_DIR, { recursive: true });
+    const target = lastPath(done.look), temp = `${target}.${process.pid}.tmp`;
+    writeFileSync(temp, JSON.stringify(done));
+    renameSync(temp, target);
+  } catch { /* Losing monitoring state must never make a completed look job fail. */ }
+};
+const clearLast = (look: string) => {
+  lasts.delete(look);
+  try { rmSync(lastPath(look), { force: true }); } catch { /* The next run can still begin. */ }
+};
 
 const publicJob = ({ controller: _, cost: __, ...j }: Live): LookJob => ({ ...j, todo: [...j.todo], drawing: [...j.drawing], done: [...j.done], failed: [...j.failed] });
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
@@ -52,15 +79,17 @@ function begin(look: LibraryLook, version: string, kind: LookJob['kind'], r: Loo
     started: Date.now(), phase: kind === 'sketch' ? 'style' : 'thinking', todo: [], drawing: [], done: [], failed: [], controller: new AbortController(), cost: 0,
   };
   jobs.set(look.id, current);
-  lasts.delete(look.id);
+  clearLast(look.id);
   return current;
 }
 
 function end(current: Live, done: { ok: boolean; error?: string; suggestion?: LookApplication }) {
-  lasts.set(current.look, {
+  const result: LookJobDone = {
     id: current.id, look: current.look, version: current.version, kind: current.kind, finished: Date.now(), seconds: (Date.now() - current.started) / 1000,
     ...(current.cost && { cost: current.cost }), ...done,
-  });
+  };
+  lasts.set(current.look, result);
+  persistLast(result);
   jobs.delete(current.look);
 }
 
@@ -194,13 +223,14 @@ export function startAdd(input: AddInput): LookJob {
     const client = input.client ?? clientFor(input, true);
     const refs = await pictures(v.refs);
     const messages: ChatMessage[] = [
-      { role: 'system', content: addSystem },
+      { role: 'system', content: addSystem + (input.reasoning === 'compact' ? compactReasoning : '') },
       { role: 'user', content: addPrompt({ name: look.name, notes: v.notes, pictures: refs.length, have: v.applications, domain: input.domain, perspective: input.perspective, ask: input.ask }), ...(refs.length && { images: refs.map(r => r.bytes.toString('base64')) }) },
     ];
     for (let attempt = 1; ; attempt++) {
       current.phase = 'thinking';
       const reply = await client.chat({
         model: input.model, messages, signal: current.controller.signal, temperature: 0.9, numCtx: 16_384, numPredict: 2_000,
+        reasoningEffort: 'low',
         onStatus: s => { current.phase = s === 'writing' ? 'writing' : 'thinking'; },
         onToken: () => { current.phase = 'writing'; },
       });
@@ -269,6 +299,21 @@ export function startSketch(input: SketchInput): LookJob {
   current.todo = todo.map(a => a.id);
   const client = input.client ?? clientFor(input, false);
   const meta = { at: Date.now(), engine: input.engine, model: input.model };
+  // Local models are shown finished scenes of this look as worked examples. Only scenes that run on the style this
+  // run draws on: the version's own when carrying on, the earlier version's when the style is kept, and the ones
+  // this run has drawn. Those drawn in an earlier run come first (often by a stronger model).
+  const examples = input.engine === 'ollama';
+  const drawnEarlier: Record<string, string> = resume ? { ...v.sketch!.scenes } : !restyle && before ? { ...before.scenes } : {};
+  const drawnNow: Record<string, string> = {};
+  const examplesFor = (app: LookApplication): SceneExample[] => {
+    const pool = [...Object.entries(drawnEarlier).map(([id, code]) => ({ id, code, earlier: true })), ...Object.entries(drawnNow).map(([id, code]) => ({ id, code, earlier: false }))]
+      .filter(e => e.id !== app.id && e.code.length <= EXAMPLE_MAX)
+      .map(e => ({ ...e, app: v.applications.find(a => a.id === e.id) ?? prev?.applications.find(a => a.id === e.id) }))
+      .filter(e => e.app);
+    const score = (e: typeof pool[number]) => (e.app!.perspective === app.perspective ? 2 : 0) + (e.earlier ? 1 : 0) + Math.min(1, e.code.length / EXAMPLE_MAX);
+    return pool.sort((a, b) => score(b) - score(a)).slice(0, EXAMPLES)
+      .map(e => ({ title: e.app!.title, note: `${e.app!.perspective} · ${e.app!.domain}`, code: e.code }));
+  };
 
   /** Ask for code until it runs: errors are always sent back, warnings while there are repairs left. */
   const write = async (messages: ChatMessage[], check: (code: string) => CodeCheck, numPredict: number) => {
@@ -324,9 +369,11 @@ export function startSketch(input: SketchInput): LookJob {
         const was = before?.scenes[id] && same(app) ? before.scenes[id] : undefined;
         const direction = [ask, app.note ? `For this application: ${app.note}` : ''].filter(Boolean).join('\n\n');
         const looks = images(APP_REFS);
-        const prompt = scenePrompt({ doc, index, style, direction: direction || undefined, current: was, keepBlocking: !!was && !app.note, refs: looks.length, styled: true });
+        const shown = examples ? examplesFor(app) : [];
+        const prompt = scenePrompt({ doc, index, style, direction: direction || undefined, current: was, keepBlocking: !!was && !app.note, refs: looks.length, styled: true, ...(shown.length && { examples: shown }) });
         const code = await write([system, { role: 'user', content: prompt, ...(looks.length && { images: looks }) }], c => checkApp(style, c, index), 10_000);
         await save(s => ({ ...s, scenes: { ...s.scenes, [id]: code } }));
+        drawnNow[id] = code;
         current.done.push(id);
       } catch (e) {
         if (current.controller.signal.aborted) throw e;
@@ -354,13 +401,20 @@ export async function cancelLookJob(look: string) {
 
 export function lookJobStatus(look: string): LookJobStatus {
   const job = jobs.get(look);
-  return { job: job ? publicJob(job) : null, last: lasts.get(look) ?? null };
+  const last = lasts.get(look) ?? readLast(look);
+  if (last) lasts.set(look, last);
+  return { job: job ? publicJob(job) : null, last };
 }
 
 const KIND_TITLE: Record<LookJob['kind'], string> = { mix: 'Mixing a look', propose: 'Planning the showcase', add: 'Adding an application', sketch: 'Drawing the showcase in 2D' };
 
 /** Every run going now across looks, and how each look's last one ended, in the storyboard page's activity shape. */
 export function lookActivity(names: Map<string, string>): ActivityStatus {
+  // Completed look work remains visible after the API worker reloads.
+  for (const look of names.keys()) if (!lasts.has(look)) {
+    const last = readLast(look);
+    if (last) lasts.set(look, last);
+  }
   const title = (kind: LookJob['kind'], look: string, version: string) => `${KIND_TITLE[kind]} · ${names.get(look) ?? look} ${version}`;
   const running: Activity[] = [...jobs.values()].map(j => ({
     id: j.id, kind: 'look2d', title: title(j.kind, j.look, j.version), started: j.started,
@@ -376,4 +430,3 @@ export function lookActivity(names: Map<string, string>): ActivityStatus {
 }
 
 export const lookBusy = (look: string) => jobs.has(look);
-

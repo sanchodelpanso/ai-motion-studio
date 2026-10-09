@@ -1,3 +1,4 @@
+import { DevMonitor } from './DevMonitor.tsx';
 import { tr } from '../i18n/index.ts';
 import { voiceTrackMatches } from './voice-timing.ts';
 import AnimaticReview, { type ReviewSummary } from './AnimaticReview.tsx';
@@ -764,23 +765,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       <section aria-labelledby="technical-h" className="technical-details">
         <div className="sec-head"><h2 className="sec" id="technical-h">{tr('Technical details')}</h2></div>
         {!!doc.look2d && <div className="new-main sections"><AnimaticTechnical n={1} doc={doc} /></div>}
-        <div className="technical-plan">
-          <div className="technical-plan-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M7 4h10v4H7zM4 16h6v4H4zM14 16h6v4h-6zM12 8v4M7 16v-4h10v4" /></svg>
-          </div>
-          <div>
-            <h3>{tr('A home for how the storyboard is made')} <span className="badge">{tr('Planned')}</span></h3>
-            <p>{tr('This workspace will collect technical and operational information that does not belong in creative review.')}</p>
-            <ul>
-              <li>{tr('The engine and model used by each generation step')}</li>
-              <li>{tr('Which services, renderers, and diagram models are installed and ready')}</li>
-              <li>{tr('Active jobs with their current stage and progress')}</li>
-              <li>{tr('Run history, timing, cost, warnings, logs, and generated artifacts')}</li>
-              <li>{tr('Prompt and guidance versions needed to reproduce a run')}</li>
-            </ul>
-            <p className="hint">{tr('This is a planning placeholder. The operational controls and history will be added here later.')}</p>
-          </div>
-        </div>
+        {workspace === 'technical' && <DevMonitor board={doc.id} />}
       </section>
       </div>
         </main>
