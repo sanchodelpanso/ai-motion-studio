@@ -1,12 +1,63 @@
 {
-  "id": "blueprint", "name": "Blueprint",
-  "P": { "bg": "#0F2A4A", "bg2": "#13355C", "ink": "#DCEBFA", "ind": "#0F2A4A", "muted": "#7FA6CC", "dim": "#2A4E78", "shadow": "#0A1E36", "deep": "#0A1E36", "accent": "#7FE3FF", "warn": "#FFB86B" },
-  "LOOK": { "shadow": false, "r": 0, "line": { "col": "#DCEBFA", "lw": 2 }, "font": "\"JetBrains Mono\", \"DM Mono\", monospace", "weight": 500, "mono": "\"JetBrains Mono\", \"DM Mono\", monospace" },
+  "id": "blueprint",
+  "name": "Blueprint",
+  "P": {
+    "bg": "#0F2A4A",
+    "bg2": "#13355C",
+    "ink": "#DCEBFA",
+    "ind": "#0F2A4A",
+    "muted": "#7FA6CC",
+    "dim": "#2A4E78",
+    "shadow": "#0A1E36",
+    "deep": "#0A1E36",
+    "accent": "#7FE3FF",
+    "warn": "#FFB86B"
+  },
+  "LOOK": {
+    "shadow": false,
+    "r": 0,
+    "line": {
+      "col": "#DCEBFA",
+      "lw": 2
+    },
+    "font": "\"JetBrains Mono\", \"DM Mono\", monospace",
+    "weight": 500,
+    "mono": "\"JetBrains Mono\", \"DM Mono\", monospace"
+  },
   "background": "c.fillStyle = P.bg; c.fillRect(0, 0, W, H); c.strokeStyle = P.dim; c.globalAlpha = 0.55; c.lineWidth = 1; c.beginPath(); for (let x = 0; x <= W; x += 40) { c.moveTo(x + 0.5, 0); c.lineTo(x + 0.5, H); } for (let y = 0; y <= H; y += 40) { c.moveTo(0, y + 0.5); c.lineTo(W, y + 0.5); } c.stroke(); c.globalAlpha = 1; c.lineWidth = 2; c.strokeRect(40, 40, W - 80, H - 80);",
   "text": {
-    "title": { "size": 40, "weight": 500, "mono": true, "colour": "ink" },
-    "label": { "size": 18, "weight": 400, "mono": true, "colour": "accent" },
-    "note": { "size": 15, "weight": 400, "mono": true, "colour": "muted" }
+    "title": {
+      "size": 40,
+      "weight": 500,
+      "mono": true,
+      "colour": "ink"
+    },
+    "label": {
+      "size": 18,
+      "weight": 400,
+      "mono": true,
+      "colour": "accent"
+    },
+    "note": {
+      "size": 15,
+      "weight": 400,
+      "mono": true,
+      "colour": "muted"
+    }
   },
-  "motion": { "appear": "draw", "dur": 0.9 }
+  "motion": {
+    "appear": "draw",
+    "dur": 0.9
+  },
+  "tokens": {
+    "surface": "line",
+    "shadow": "none",
+    "texture": "none",
+    "stroke": 2,
+    "radius": 0,
+    "labels": {
+      "upper": true,
+      "brackets": true
+    }
+  }
 }

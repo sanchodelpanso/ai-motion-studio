@@ -57,6 +57,8 @@ export interface ObjectDef {
   anchors: string[];
   /** Its nominal layout size at scale 1. A skin may differ, and says so in its measure. */
   size: Vec;
+  /** What it extends, nearest first, ending at its archetype (`['barlist', 'sequence']`): where a skin is looked up. */
+  chain?: string[];
 }
 
 // ── Skins ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -232,6 +234,15 @@ export interface Scene2D {
   timeline: Command[];
 }
 
+export interface LookTokens {
+  surface: 'paper' | 'line' | 'solid';
+  shadow: 'offset' | 'soft' | 'none';
+  texture: 'halftone' | 'hatch' | 'grain' | 'none';
+  stroke: number;
+  radius: number;
+  labels: { upper: boolean; brackets: boolean };
+}
+
 /** A look as the runtime needs it: its palette and kit settings (the style's P and LOOK), its backdrop, its skins. */
 export interface Look2D {
   id: string;
@@ -246,4 +257,11 @@ export interface Look2D {
   motion: { appear: 'draw' | 'pop' | 'fade'; dur: number };
   /** Source of each skin, by object id: an object literal { measure(i) {…}, draw(c, i) {…} }, the kit in scope. */
   skins: Record<string, string>;
+  /**
+   * Design decisions token skins read to draw any object in this look's manner. Derived from LOOK when absent.
+   * surface: paper (a raised fill), line (outline over a faint fill), solid (a flat ink fill);
+   * shadow: offset (printed out of register), soft, none; texture: the look's shading (halftone, hatch, grain, none);
+   * stroke: line weight; radius: corner radius; labels: their case, and whether they sit in [ brackets ].
+   */
+  tokens?: LookTokens;
 }

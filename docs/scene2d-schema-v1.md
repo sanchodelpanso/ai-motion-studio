@@ -120,7 +120,15 @@ Found while building it, and changed: the staging verbs had no `shift` to realiz
   Navy Pencil original: the pass, the hops, the comparison window, the 8 followed and sorted; no warnings, 50/50 frames
   identical. `planHash` is now a pure SHA-256 (matching Node's), so the validator runs in the browser too.
 
+- Archetypes and token skins: the 12 archetypes as versioned definitions (library/objects-v1/), one token skin each plus
+  a default (library/scene2d/token-skins/), drawn from each look's **tokens** (surface, shadow, texture, stroke, radius,
+  label case and brackets; derived from LOOK when a look declares none) with a shared token kit. Skins fall back: the
+  look's own skin for the object, then for an ancestor, then the token skin for the object or an ancestor, then the
+  default (which warns). The archetype zoo fixture (`/scene2d.html?scene=archetype-zoo`) shows all twelve in Riso and
+  Blueprint from the same code. Found on the way: a pop animated scale to 1, overriding a node's own scale.
+
 ## Next, in order
 
-1. All 12 archetypes and their token skins, and runtime support for write, explode, follow and the new layouts.
+1. Runtime support for write, explode, follow and the grid / radial / stack / path / exploded layouts.
 2. The second-profile re-staging gate.
+3. Token skins in four sharply different existing looks (the plan's step 4 gate), then the first 50 corpus examples.

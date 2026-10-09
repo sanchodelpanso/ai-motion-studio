@@ -3,12 +3,20 @@
 // `inspect` gives what is where at a time (frame boxes and anchors), which checks and editors read.
 import { ANIMATIC_KIT } from '../storyboard/animatic.ts';
 import { expand, type Expanded, type Overlay } from './expand.ts';
-import type { Box, Ease, Layout, Look2D, Measure, Node, ObjectDef, PartValue, Prop, Scene2D, Segment, Skin, SkinInput, StateValue, Track, Vec } from './types.ts';
+import type { Box, Ease, Layout, Look2D, LookTokens, Measure, Node, ObjectDef, PartValue, Prop, Scene2D, Segment, Skin, SkinInput, StateValue, Track, Vec } from './types.ts';
 
 type Kit = Record<string, unknown> & { P: Record<string, string>; FD(size: number, weight?: number): string; FM(size: number, weight?: number): string };
 type CustomDraw = (c: CanvasRenderingContext2D, input: SkinInput) => void;
+/** Which skin drew a node: the look's own (for the object or an ancestor), a token skin, or the default. */
+export type SkinTier = 'look' | 'look-ancestor' | 'token' | 'default';
+
+/** Skins shared by every look: the token kit and one skin per archetype, drawn from each look's tokens. */
+export interface SharedSkins { kit: string; skins: Record<string, string> }
+
 interface CompiledLook {
   look: Look2D; kit: Kit; skins: Map<string, Skin>; background: (c: CanvasRenderingContext2D, k: Kit) => void;
+  /** The token skins, compiled with this look's tokens; `default` among them. */
+  tokenSkins: Map<string, Skin>;
   /** A custom node's code as a function (c, input) with the kit in scope, as a skin's draw is. */
   custom(code: string): CustomDraw;
 }
@@ -16,7 +24,14 @@ interface CompiledLook {
 const KIT_NAMES = 'W H clamp seg lerp ein eout eio expo bout elastic pop fade land shake count hash FD FM rr qpt flash box dot kin typeOn pill arrow trace ring tick cross burst streaks camera dots vignette texture grain'.split(' ');
 
 /** A look with the kit in scope of its skins and backdrop. A skin that does not compile is reported, not thrown. */
-export function compileLook(look: Look2D): { compiled: CompiledLook; errors: string[] } {
+/** A look's tokens, or ones read off its LOOK settings when it declares none. */
+export function tokensOf(look: Look2D): LookTokens {
+  if (look.tokens) return look.tokens;
+  const L = look.LOOK as { shadow?: unknown; r?: number; line?: { lw?: number } | null };
+  return { surface: 'paper', shadow: Array.isArray(L.shadow) ? 'offset' : L.shadow === false ? 'none' : 'soft', texture: 'none', stroke: L.line?.lw ?? 3, radius: L.r ?? 8, labels: { upper: false, brackets: false } };
+}
+
+export function compileLook(look: Look2D, shared?: SharedSkins): { compiled: CompiledLook; errors: string[] } {
   const kit = new Function('P', 'LOOK', `"use strict";\n${ANIMATIC_KIT}\nreturn { ${KIT_NAMES.join(', ')}, P, LOOK };`)(look.P, look.LOOK) as Kit;
   // Skins measure type without a canvas of their own: a shared off-screen context answers textWidth(font, text).
   // Without a canvas (generation and checks in Node) widths are estimated from the font size: close enough for layout.
@@ -35,6 +50,14 @@ export function compileLook(look: Look2D): { compiled: CompiledLook; errors: str
     } catch (e) { errors.push(`${look.id}/${object}: ${(e as Error).message}`); }
   }
   const background = new Function('c', 'k', `"use strict";\n${scope}\n${look.background}`) as CompiledLook['background'];
+  // Token skins: the same source for every look, drawn from this look's tokens (T) with the token kit in scope.
+  const tokenSkins = new Map<string, Skin>(), T = tokensOf(look);
+  for (const [object, src] of Object.entries(shared?.skins ?? {})) {
+    try {
+      const made = new Function('k', 'T', `"use strict";\n${scope}\n${shared!.kit}\nreturn (${src});`)(kit, T) as Omit<Skin, 'object' | 'look' | 'version'> & { version?: number };
+      tokenSkins.set(object, { object, look: `${look.id}/token`, version: made.version ?? 1, measure: made.measure, draw: made.draw });
+    } catch (e) { errors.push(`token/${object}: ${(e as Error).message}`); }
+  }
   const customs = new Map<string, CustomDraw>();
   const custom = (code: string) => {
     let fn = customs.get(code);
@@ -44,7 +67,7 @@ export function compileLook(look: Look2D): { compiled: CompiledLook; errors: str
     }
     return fn;
   };
-  return { compiled: { look, kit, skins, background, custom }, errors };
+  return { compiled: { look, kit, skins, background, custom, tokenSkins }, errors };
 }
 
 /**
@@ -116,6 +139,8 @@ const boxIn = (m: Mat, [x, y, w, h]: Box): Box => {
 export interface Placed {
   id: string;
   kind: Node['kind'] | Overlay['kind'];
+  /** Which tier of skin drew it. */
+  tier?: SkinTier;
   /** The smallest type it set, in frame pixels (after every transform), when it set any: checked against MIN_TEXT. */
   minText?: number;
   node?: Node;
@@ -161,6 +186,17 @@ export function prepare(scene: Scene2D, look: CompiledLook, defs: ObjectDef[], c
   return p;
 }
 
+/** The skin that draws an object, by the fallback chain, and which tier it came from. */
+export function skinFor(p: Prepared, objectId: string): { skin: Skin; tier: SkinTier } | null {
+  const chain = p.defs.get(objectId)?.chain ?? [objectId];
+  const own = p.look.skins.get(objectId);
+  if (own) return { skin: own, tier: 'look' };
+  for (const id of chain.slice(1)) { const s = p.look.skins.get(id); if (s) return { skin: s, tier: 'look-ancestor' }; }
+  for (const id of chain) { const s = p.look.tokenSkins.get(id); if (s) return { skin: s, tier: 'token' }; }
+  const fallback = p.look.tokenSkins.get('default');
+  return fallback ? { skin: fallback, tier: 'default' } : null;
+}
+
 function track(p: Prepared, target: string, prop: Prop, base: Value, t: number): Value {
   const tr = p.tracks.get(`${target}\n${prop}`);
   return tr ? valueAt(base, tr.segments, t) : base;
@@ -190,6 +226,7 @@ export function placeAt(p: Prepared, t: number, c?: CanvasRenderingContext2D): {
       parts[name] = { opacity: n(track(p, targetName, 'opacity', 1, t)), highlight: n(track(p, targetName, 'highlight', 0, t)), progress: n(track(p, targetName, 'progress', 1, t)),
         ...(st && typeof st !== 'number' && { state: st }) };
     }
+    params.__size = def.size; params.__object = def.id;
     return {
       params, parts,
       state: typeof state === 'number' ? { from: def.states[0], to: def.states[0], mix: 1 } : state,
@@ -208,10 +245,12 @@ export function placeAt(p: Prepared, t: number, c?: CanvasRenderingContext2D): {
     const item: Placed = { id: node.id, kind: node.kind, node, matrix, opacity, z: node.z ?? 0, depth, ...(parentId && { parent: parentId }) };
     if (node.kind === 'object') {
       const objectId = node.cast ? p.cast.get(node.cast)?.object : node.object;
-      const def = objectId ? p.defs.get(objectId) : undefined, skin = objectId ? p.look.skins.get(objectId) : undefined;
+      const def = objectId ? p.defs.get(objectId) : undefined, found = objectId ? skinFor(p, objectId) : null, skin = found?.skin;
       if (!def || !skin) warnings.push(`${node.id}: ${!def ? `no library object "${objectId}"` : `the look "${p.look.look.id}" has no skin for "${objectId}"`}.`);
       else {
-        if (skin.version !== def.version) warnings.push(`${node.id}: the ${p.look.look.id} skin draws ${objectId} v${skin.version}, the library has v${def.version}.`);
+        item.tier = found!.tier;
+        if (found!.tier === 'default') warnings.push(`${node.id}: ${objectId} is drawn by the default skin in ${p.look.look.id}.`);
+        if (found!.tier !== 'default' && skin.object === objectId && skin.version !== def.version) warnings.push(`${node.id}: the ${p.look.look.id} skin draws ${objectId} v${skin.version}, the library has v${def.version}.`);
         const input = objectInput(node, def), measure = skin.measure(input);
         // A part the skin does not draw apart: its animation goes to the whole object, or is dropped, by its definition.
         for (const [part, v] of Object.entries(input.parts)) {
@@ -274,7 +313,7 @@ export function placeAt(p: Prepared, t: number, c?: CanvasRenderingContext2D): {
   let seq = p.scene.nodes.length;
   const visitLinks = (node: Node) => {
     if (node.kind === 'link') {
-      const a = anchor(node.from), b = anchor(node.to), skin = p.look.skins.get('link');
+      const a = anchor(node.from), b = anchor(node.to), skin = p.look.skins.get('link') ?? p.look.tokenSkins.get('connector');
       if (!a || !b) { warnings.push(`${node.id}: cannot find ${!a ? node.from : node.to}.`); return; }
       links.set(node.id, [a, b]);
       const input: SkinInput = { params: { points: [a, b], ...(node.params ?? {}) }, state: { from: 'idle', to: 'idle', mix: 1 }, progress: n(track(p, node.id, 'progress', node.shown === false ? 0 : 1, t)), highlight: n(track(p, node.id, 'highlight', 0, t)), parts: {} };
@@ -331,9 +370,9 @@ function treeWidth(p: Prepared, node: Node, layout: Extract<Layout, { type: 'tre
 function sizeOf(p: Prepared, node: Node, axis: 0 | 1): number {
   if (node.kind === 'object') {
     const objectId = node.cast ? p.cast.get(node.cast)?.object : node.object;
-    const def = objectId ? p.defs.get(objectId) : undefined, skin = objectId ? p.look.skins.get(objectId) : undefined;
+    const def = objectId ? p.defs.get(objectId) : undefined, skin = objectId ? skinFor(p, objectId)?.skin : undefined;
     if (def && skin) {
-      const params = { ...Object.fromEntries(Object.entries(def.params).map(([k, d]) => [k, d.default])), ...(node.cast ? p.cast.get(node.cast)?.params : {}), ...(node.params ?? {}) };
+      const params = { ...Object.fromEntries(Object.entries(def.params).map(([k, d]) => [k, d.default])), ...(node.cast ? p.cast.get(node.cast)?.params : {}), ...(node.params ?? {}), __size: def.size, __object: def.id };
       return skin.measure({ params, state: { from: def.states[0], to: def.states[0], mix: 1 }, progress: 1, highlight: 0, parts: {} }).layout[2 + axis] * (node.scale ?? 1);
     }
     return def ? def.size[axis] : 0;

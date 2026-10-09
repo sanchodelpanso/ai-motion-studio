@@ -1,0 +1,59 @@
+{
+  "id": "device",
+  "version": 1,
+  "role": "A machine with zones and parts: a CPU, an SSD, a server, a hash machine.",
+  "params": {
+    "label": {
+      "type": "text",
+      "default": "",
+      "max": 32
+    },
+    "zones": {
+      "type": "list",
+      "default": [],
+      "max": 8
+    }
+  },
+  "states": [
+    "idle",
+    "busy",
+    "failed",
+    "off"
+  ],
+  "parts": {
+    "zone": {
+      "role": "one named zone (fetch, ALU, cache\u2026)",
+      "fallback": "object",
+      "indexed": {
+        "kind": "slot",
+        "count": "zones"
+      },
+      "states": [
+        "idle",
+        "active",
+        "dim"
+      ]
+    },
+    "light": {
+      "role": "its state at a glance",
+      "fallback": "object"
+    }
+  },
+  "anchors": [
+    "center",
+    "top",
+    "bottom",
+    "left",
+    "right",
+    "input",
+    "output"
+  ],
+  "size": [
+    380,
+    250
+  ],
+  "behaviours": [
+    "open",
+    "transform"
+  ]
+}

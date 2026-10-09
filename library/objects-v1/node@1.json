@@ -1,0 +1,49 @@
+{
+  "id": "node",
+  "version": 1,
+  "role": "A point in a structure: a tree page, a graph vertex, a router, a host.",
+  "params": {
+    "label": {
+      "type": "text",
+      "default": "",
+      "max": 32
+    },
+    "value": {
+      "type": "text",
+      "default": "",
+      "max": 24
+    },
+    "shape": {
+      "type": "enum",
+      "default": "box",
+      "values": [
+        "box",
+        "circle",
+        "pill"
+      ]
+    }
+  },
+  "states": [
+    "idle",
+    "visited",
+    "active",
+    "dim"
+  ],
+  "parts": {
+    "badge": {
+      "role": "a mark on it: a count, a flag",
+      "fallback": "object"
+    }
+  },
+  "anchors": [
+    "center",
+    "top",
+    "bottom",
+    "left",
+    "right"
+  ],
+  "size": [
+    170,
+    90
+  ]
+}

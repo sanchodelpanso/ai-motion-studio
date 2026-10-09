@@ -13,6 +13,7 @@ import { animaticSource, transitionOf } from '../storyboard/animatic.ts';
 import { compileV1 } from './compile-v1.ts';
 import { validateSceneV1 } from './validate-v1.ts';
 import { bubbleSortPassOne } from './fixtures/bubble-sort-pass-one.ts';
+import { archetypeZoo } from './fixtures/archetype-zoo.ts';
 import type { ObjectDefV1, SceneDocV1 } from './schema-v1.ts';
 import { showcaseDoc, type LibraryLook } from '../looks/library.ts';
 
@@ -23,7 +24,7 @@ type Example = { cast: CastMember[]; scene: Scene2D; reference?: { look: string;
 const examples = Object.values(import.meta.glob('/library/scene2d/scenes/*.json', { eager: true, import: 'default' })) as Example[];
 // Schema v1 documents, compiled to the runtime's scenes: the checked fixture, with its library.
 const v1Library = Object.values(import.meta.glob('/library/objects-v1/*.json', { eager: true, import: 'default' })) as ObjectDefV1[];
-for (const doc of [bubbleSortPassOne as SceneDocV1]) {
+for (const doc of [bubbleSortPassOne as SceneDocV1, archetypeZoo as SceneDocV1]) {
   const problems = validateSceneV1(doc, v1Library), { scene, defs: v1Defs, notes } = compileV1(doc, v1Library);
   const [look, version, app] = doc.plan.ref.split('/');
   examples.push({ cast: [], scene: { ...scene, title: `${doc.title} (schema v1)` }, defs: v1Defs, notes: [...problems.map(x => `invalid: ${x}`), ...notes], ...(doc.plan.source === 'library' && { reference: { look, version, app } }) });
@@ -35,7 +36,13 @@ const looks: Look2D[] = Object.entries(lookFiles).map(([file, look]) => {
   const skins = Object.fromEntries(Object.entries(skinFiles).filter(([f]) => f.startsWith(dir)).map(([f, src]) => [f.slice(dir.length, -3), src]));
   return { ...look, skins };
 });
-const compiled = looks.map(l => compileLook(l));
+// Token skins: the kit and one skin per archetype, shared by every look.
+const tokenFiles = import.meta.glob('/library/scene2d/token-skins/*.js', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>;
+const shared = {
+  kit: Object.entries(tokenFiles).find(([f]) => f.endsWith('/_kit.js'))?.[1] ?? '',
+  skins: Object.fromEntries(Object.entries(tokenFiles).filter(([f]) => !f.endsWith('/_kit.js')).map(([f, src]) => [f.split('/').pop()!.slice(0, -3), src])),
+};
+const compiled = looks.map(l => compileLook(l, shared));
 
 let scene: Scene2D = structuredClone(example.scene);
 
@@ -96,7 +103,7 @@ function draw(t: number) {
   timeLabel.textContent = `${t.toFixed(2)} s`;
   document.getElementById('warnings')!.textContent = warnings.size ? [...warnings].join('\n') : 'None.';
   const { placed } = placeAt(prepared[0], t, canvases[0]);
-  document.getElementById('tree')!.textContent = placed.filter(x => x.kind !== 'link').map(x => `${'  '.repeat(x.depth)}${x.id} (${x.kind}) opacity ${x.opacity.toFixed(2)}${x.input ? ` · state ${x.input.state.mix < 1 ? `${x.input.state.from}→${x.input.state.to}` : x.input.state.to}` : ''}${x.screen?.layout ? ` · [${x.screen.layout.map(v => Math.round(v)).join(', ')}]` : ''}`).join('\n');
+  document.getElementById('tree')!.textContent = placed.filter(x => x.kind !== 'link').map(x => `${'  '.repeat(x.depth)}${x.id} (${x.kind}) opacity ${x.opacity.toFixed(2)}${x.input ? ` · state ${x.input.state.mix < 1 ? `${x.input.state.from}→${x.input.state.to}` : x.input.state.to}` : ''}${x.tier ? ` · ${x.tier} skin` : ''}${x.screen?.layout ? ` · [${x.screen.layout.map(v => Math.round(v)).join(', ')}]` : ''}`).join('\n');
 }
 
 let playing = false, last = 0;
@@ -166,6 +173,6 @@ for (const e of edits) {
 }
 
 (document.getElementById('pick') as HTMLSelectElement).onchange = e => { location.search = `?scene=${(e.target as HTMLSelectElement).value}`; };
-const start = example.scene.id === 'failover' ? 7.4 : example.scene.id === 'bubble-sort-pass-one' ? 1.7 : example.reference ? 5.6 : 4.6;
+const start = example.scene.id === 'failover' ? 7.4 : example.scene.id === 'bubble-sort-pass-one' ? 1.7 : example.scene.id === 'archetype-zoo' ? 4.5 : example.reference ? 5.6 : 4.6;
 slider.value = String(start);
 draw(start);

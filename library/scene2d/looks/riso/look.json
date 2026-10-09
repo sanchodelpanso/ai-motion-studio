@@ -1,12 +1,65 @@
 {
-  "id": "riso", "name": "Riso print",
-  "P": { "bg": "#F3EFE6", "bg2": "#E9E3D5", "ink": "#1E6E76", "ind": "#F3EFE6", "muted": "#7EA8AC", "dim": "#CFDBD7", "shadow": "#1E6E76", "deep": "#164F55", "accent": "#FF4F9A", "warn": "#FF4F9A" },
-  "LOOK": { "shadow": [8, 8], "r": 6, "line": { "col": "#1E6E76", "lw": 3 }, "font": "\"Archivo Variable\", \"Helvetica Neue\", sans-serif", "weight": 800, "mono": "\"DM Mono\", \"JetBrains Mono\", monospace" },
+  "id": "riso",
+  "name": "Riso print",
+  "P": {
+    "bg": "#F3EFE6",
+    "bg2": "#E9E3D5",
+    "ink": "#1E6E76",
+    "ind": "#F3EFE6",
+    "muted": "#7EA8AC",
+    "dim": "#CFDBD7",
+    "shadow": "#1E6E76",
+    "deep": "#164F55",
+    "accent": "#FF4F9A",
+    "warn": "#FF4F9A"
+  },
+  "LOOK": {
+    "shadow": [
+      8,
+      8
+    ],
+    "r": 6,
+    "line": {
+      "col": "#1E6E76",
+      "lw": 3
+    },
+    "font": "\"Archivo Variable\", \"Helvetica Neue\", sans-serif",
+    "weight": 800,
+    "mono": "\"DM Mono\", \"JetBrains Mono\", monospace"
+  },
   "background": "c.fillStyle = P.bg; c.fillRect(0, 0, W, H); c.fillStyle = texture('grain', { col: P.ink, size: 2, density: 0.06 }); c.fillRect(0, 0, W, H);",
   "text": {
-    "title": { "size": 60, "weight": 800, "colour": "ink" },
-    "label": { "size": 22, "weight": 500, "mono": true, "colour": "ink" },
-    "note": { "size": 18, "weight": 400, "mono": true, "colour": "muted" }
+    "title": {
+      "size": 60,
+      "weight": 800,
+      "colour": "ink"
+    },
+    "label": {
+      "size": 22,
+      "weight": 500,
+      "mono": true,
+      "colour": "ink"
+    },
+    "note": {
+      "size": 18,
+      "weight": 400,
+      "mono": true,
+      "colour": "muted"
+    }
   },
-  "motion": { "appear": "pop", "dur": 0.45 }
+  "motion": {
+    "appear": "pop",
+    "dur": 0.45
+  },
+  "tokens": {
+    "surface": "paper",
+    "shadow": "offset",
+    "texture": "halftone",
+    "stroke": 3,
+    "radius": 6,
+    "labels": {
+      "upper": true,
+      "brackets": false
+    }
+  }
 }

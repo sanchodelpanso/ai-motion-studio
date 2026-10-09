@@ -47,7 +47,9 @@ export function expand(scene: Scene2D, look: Look2D): Expanded {
     const manner = look.motion.appear, t1 = t + dur;
     add(target, 'opacity', { t0: t, t1: manner === 'draw' ? t + dur * 0.4 : t1, from: 0, to: 1, ease: 'out' });
     add(target, 'progress', { t0: t, t1, from: manner === 'draw' ? 0 : 1, to: 1, ease: ease(args.ease, 'inOut') });
-    if (manner === 'pop' && nodes.get(target)?.node.kind !== 'link') add(target, 'scale', { t0: t, t1, from: 0.82 * num(args.scale, 1), to: num(args.scale, 1), ease: 'back' });
+    // A pop grows to the node's own scale, never to 1: a node staged at 0.5 pops to 0.5.
+    const own = nodes.get(target)?.node, base = num(args.scale, own && own.kind !== 'link' ? own.scale ?? 1 : 1);
+    if (manner === 'pop' && own?.kind !== 'link') add(target, 'scale', { t0: t, t1, from: 0.82 * base, to: base, ease: 'back' });
   };
 
   scene.timeline.forEach(([t, verb, target, args = {}]: Command, i) => {

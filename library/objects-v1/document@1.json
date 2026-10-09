@@ -1,0 +1,60 @@
+{
+  "id": "document",
+  "version": 1,
+  "role": "Lines or fields of content: a page, a screen, a form, code, a log.",
+  "params": {
+    "title": {
+      "type": "text",
+      "default": "",
+      "max": 40
+    },
+    "lines": {
+      "type": "list",
+      "default": [],
+      "max": 12
+    },
+    "kind": {
+      "type": "enum",
+      "default": "page",
+      "values": [
+        "page",
+        "screen",
+        "code",
+        "form"
+      ]
+    }
+  },
+  "states": [
+    "idle",
+    "active"
+  ],
+  "parts": {
+    "line": {
+      "role": "one line or field",
+      "fallback": "object",
+      "indexed": {
+        "kind": "slot",
+        "count": "lines"
+      },
+      "states": [
+        "idle",
+        "highlighted",
+        "typed"
+      ]
+    }
+  },
+  "anchors": [
+    "center",
+    "top",
+    "bottom",
+    "left",
+    "right"
+  ],
+  "size": [
+    440,
+    300
+  ],
+  "behaviours": [
+    "write"
+  ]
+}

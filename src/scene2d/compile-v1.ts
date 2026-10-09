@@ -25,9 +25,10 @@ export function compileV1(doc: SceneDocV1, library: ObjectDefV1[]): Compiled {
   const mixed = [...versions].filter(([, v]) => v.size > 1);
   if (mixed.length) return { scene: { id: doc.id, title: doc.title, duration: doc.duration, nodes: [], timeline: [] }, defs: [], notes: mixed.map(([id, v]) => `${id} is used at versions ${[...v].join(' and ')}: a scene uses one version of each object; not compiled.`) };
   const objectFor = (is: string): string | null => {
-    const resolved = resolveDef(is, lib, notes)?.def;
+    const r = resolveDef(is, lib, notes), resolved = r?.def;
     if (!resolved) return null;
-    if (!defs.has(resolved.id)) defs.set(resolved.id, { id: resolved.id, version: resolved.version, role: resolved.role, params: resolved.params as ObjectDef['params'], states: resolved.states, parts: resolved.parts, anchors: resolved.anchors, size: resolved.size });
+    // Its chain, nearest first (barlist, sequence): where the runtime looks for a skin.
+    if (!defs.has(resolved.id)) defs.set(resolved.id, { id: resolved.id, version: resolved.version, role: resolved.role, params: resolved.params as ObjectDef['params'], states: resolved.states, parts: resolved.parts, anchors: resolved.anchors, size: resolved.size, chain: r!.chain.map(ref => ref.split('@')[0]) });
     return resolved.id;
   };
 

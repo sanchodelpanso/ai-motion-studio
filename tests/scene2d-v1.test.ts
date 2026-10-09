@@ -216,3 +216,44 @@ test('one version of each object per scene', () => {
   assert.equal(compiled.scene.nodes.length, 0);
   assert.ok(compiled.notes[0].includes('not compiled'));
 });
+
+// ── Archetypes and token skins ──────────────────────────────────────────────────────────────────────────────
+
+import { archetypeZoo } from '../src/scene2d/fixtures/archetype-zoo.ts';
+import { compileLook, prepare, skinFor } from '../src/scene2d/runtime.ts';
+import { expand } from '../src/scene2d/expand.ts';
+import { resolveDef } from '../src/scene2d/validate-v1.ts';
+import { ARCHETYPES } from '../src/scene2d/schema-v1.ts';
+import type { Look2D } from '../src/scene2d/types.ts';
+
+const LOOKS = path.join(import.meta.dirname, '..', 'library', 'scene2d');
+const raw = (dir: string) => Object.fromEntries(readdirSync(dir).filter(f => f.endsWith('.js')).map(f => [f.slice(0, -3), readFileSync(path.join(dir, f), 'utf8')]));
+const lookNamed = (id: string): Look2D => ({ ...JSON.parse(readFileSync(path.join(LOOKS, 'looks', id, 'look.json'), 'utf8')), skins: raw(path.join(LOOKS, 'looks', id)) });
+const tokens = raw(path.join(LOOKS, 'token-skins'));
+const shared = { kit: tokens._kit, skins: Object.fromEntries(Object.entries(tokens).filter(([k]) => k !== '_kit')) };
+
+test('every archetype is defined, resolves, and has a token skin; the zoo validates', () => {
+  const lib = new Map(defs.map(d => [`${d.id}@${d.version}`, d]));
+  for (const a of ARCHETYPES) {
+    const problems: string[] = [];
+    assert.ok(resolveDef(`${a}@1`, lib as never, problems), `${a}: ${problems.join(' ')}`);
+    assert.ok(shared.skins[a], `no token skin for ${a}`);
+  }
+  assert.deepEqual(validateSceneV1(archetypeZoo, defs), []);
+});
+
+test('skins fall back: the look\'s own, then token skins, then the default', () => {
+  const { compiled } = compileLook(lookNamed('riso'), shared);
+  const { scene, defs: compiledDefs } = compileV1(archetypeZoo, defs);
+  const gizmo = { id: 'gizmo', version: 1, role: 'nothing draws it', params: {}, states: ['idle'], parts: {}, anchors: ['center'], size: [100, 60] as [number, number] };
+  const p = prepare(scene, compiled, [...compiledDefs, { ...compiledDefs.find(d => d.id === 'sequence')!, id: 'barlist', chain: ['barlist', 'sequence'] }, gizmo]);
+  assert.equal(skinFor(p, 'barlist')?.tier, 'look');
+  assert.equal(skinFor(p, 'node')?.tier, 'token');
+  assert.equal(skinFor(p, 'gizmo')?.tier, 'default');
+});
+
+test('a pop grows a node to its own scale', () => {
+  const { scene } = compileV1(archetypeZoo, defs);
+  const panel = expand(scene, lookNamed('riso')).tracks.find(t => t.target === 'panel' && t.prop === 'scale')!;
+  assert.equal(panel.segments[0].to, 0.28);
+});

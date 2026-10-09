@@ -1,0 +1,38 @@
+{
+  "id": "layer",
+  "version": 1,
+  "role": "One slab of a stack: an OS floor, a NAND layer, an image layer.",
+  "params": {
+    "label": {
+      "type": "text",
+      "default": "",
+      "max": 32
+    },
+    "depth": {
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 10
+    }
+  },
+  "states": [
+    "idle",
+    "active",
+    "dim"
+  ],
+  "parts": {},
+  "anchors": [
+    "center",
+    "top",
+    "bottom",
+    "left",
+    "right"
+  ],
+  "size": [
+    620,
+    84
+  ],
+  "behaviours": [
+    "explode"
+  ]
+}

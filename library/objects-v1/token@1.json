@@ -1,0 +1,35 @@
+{
+  "id": "token",
+  "version": 1,
+  "role": "A small thing that moves: a packet, a key, a bit, a request.",
+  "params": {
+    "label": {
+      "type": "text",
+      "default": "",
+      "max": 12
+    },
+    "kind": {
+      "type": "enum",
+      "default": "packet",
+      "values": [
+        "packet",
+        "key",
+        "bit",
+        "coin",
+        "request"
+      ]
+    }
+  },
+  "states": [
+    "idle",
+    "active"
+  ],
+  "parts": {},
+  "anchors": [
+    "center"
+  ],
+  "size": [
+    48,
+    48
+  ]
+}
