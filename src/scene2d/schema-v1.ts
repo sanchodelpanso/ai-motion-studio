@@ -228,8 +228,12 @@ export interface StagedObject extends StagedBase { kind: 'object'; of: Ref }
 /** Shows a `say` change: its words come from the change; staging picks only placement, alignment and visual role. */
 export interface StagedText extends StagedBase { kind: 'text'; of: ChangeRef; role: 'title' | 'label' | 'note'; align?: 'left' | 'center' | 'right' }
 export interface StagedGroup extends StagedBase { kind: 'group' }
-/** Shows a relation (by id) between two staged anchors (`node.anchor`). */
-export interface StagedLink extends Omit<StagedBase, 'at' | 'shows'> { kind: 'link'; of: string; from: string; to: string }
+/**
+ * Shows a relation (by id) between two staged anchors (`node.anchor`). `as` names the connector entity it is drawn as
+ * (a dashed pipe, an active cable): its object, parameters and state. A connector entity is shown only this way, never
+ * as a staged object: a connector has no place of its own, only its two ends.
+ */
+export interface StagedLink extends Omit<StagedBase, 'at' | 'shows'> { kind: 'link'; of: string; from: string; to: string; as?: Ref }
 /** The escape hatch: tied to the missing request it answers, and declaring what it occupies. */
 export interface StagedCustom extends StagedBase { kind: 'custom'; code: string; bounds: Box; missing: string }
 

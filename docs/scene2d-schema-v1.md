@@ -40,7 +40,12 @@ specialization's skin to the archetype's token skin to the default skin, so a ne
 Inheritance, from what a specialization extends: params inherited (it may add, or narrow default, min, max and enum
 values, never change a type); states start with every inherited state, in order; parts and anchors inherited and never
 removed (it may add, and add states to inherited parts); behaviours united; size its own. References are versioned
-(`barlist@1`) in accepted corpus documents.
+(`barlist@1`) in accepted corpus documents, and the chain stays versioned through compiling: a skin draws only the
+version it was written for, so a specialization of `sequence@2` is never drawn by a `sequence@1` skin.
+
+A connector is never staged as an object: it is drawn by a link (`{"kind": "link", "of": "r-a-b", "as": "wire"}`), which
+takes the connector entity's parameters, state and skin (the look's link skin, else the token connector), and is the
+target for its states (`set link active`).
 
 New in the object contract:
 - **two index namespaces**: `list.slot[3]` is a position, `list.item[v8]` a stable item (from an `items` parameter:
@@ -124,8 +129,13 @@ Found while building it, and changed: the staging verbs had no `shift` to realiz
   a default (library/scene2d/token-skins/), drawn from each look's **tokens** (surface, shadow, texture, stroke, radius,
   label case and brackets; derived from LOOK when a look declares none) with a shared token kit. Skins fall back: the
   look's own skin for the object, then for an ancestor, then the token skin for the object or an ancestor, then the
-  default (which warns). The archetype zoo fixture (`/scene2d.html?scene=archetype-zoo`) shows all twelve in Riso and
-  Blueprint from the same code. Found on the way: a pop animated scale to 1, overriding a node's own scale.
+  default (which warns). The archetype zoo is four pages (`/scene2d.html?scene=archetype-zoo-a` … `-d`), each object
+  at a size that reads and each declared state shown; `&tokens=only` leaves out the look's own skins, so every object
+  and the connector are drawn by token skins. Found on the way: a pop animated scale to 1, overriding a node's own scale.
+- Step 5 review: every declared state, of an object and of its parts, has a visible cue in its token skin (and in the
+  looks' own container skins); tests draw on a recording canvas (tests/recording-canvas.ts) and check that each
+  archetype is drawn by its own token skin, that every state draws differently, that all zoo pages have zero frame
+  and plan-check warnings in both looks, and that a specialization of a v2 ancestor takes a v2 skin, never the v1.
 
 ## Next, in order
 

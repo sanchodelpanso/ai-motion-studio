@@ -107,7 +107,7 @@ export function parseSceneV1(input: unknown): { doc?: SceneDocV1; problems: stri
       if (n.kind === 'text') { need(n, 'role', 'string', w); oneOf(n.role, 'textRole', `${w}.role`); }
       if (n.layout !== undefined) { if (!obj(n.layout)) p.push(`${w}.layout must be an object.`); else oneOf(n.layout.type, 'layout', `${w}.layout.type`); }
       if (['object', 'text', 'link'].includes(String(n.kind))) need(n, 'of', 'string', w);
-      if (n.kind === 'link') { need(n, 'from', 'string', w); need(n, 'to', 'string', w); }
+      if (n.kind === 'link') { need(n, 'from', 'string', w); need(n, 'to', 'string', w); if (n.as !== undefined && typeof n.as !== 'string') p.push(`${w}.as must be a connector entity id.`); }
       if (n.kind === 'custom') { need(n, 'code', 'string', w); need(n, 'missing', 'string', w); }
       if (n.at !== undefined && !is(n.at, 'vec')) p.push(`${w}.at must be [x, y].`);
       if (n.shows !== undefined && !is(n.shows, 'stringArray')) p.push(`${w}.shows must be an array of relation ids.`);

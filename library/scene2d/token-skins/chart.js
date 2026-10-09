@@ -14,7 +14,7 @@
       if (i.params.kind === 'bar' || !i.params.kind) surface(c, cc => shape(cc, cx - step * 0.32, base - bh, step * 0.64, bh, Math.min(T.radius, 6)), { tone: toneOf(st) });
       else { c.fillStyle = toneOf(st) || P.ink; c.beginPath(); c.arc(cx, base - bh, 9, 0, Math.PI * 2); c.fill(); }
       pts.push([cx, base - bh]);
-      caption(c, it.label || it.id, cx, base + 20, { size: 15, max: step - 6, raw: true, col: P.muted });
+      caption(c, it.label || it.id, cx, base + 20, { size: 16, max: step - 6, raw: true, col: P.muted });
       caption(c, `${Number(it.value) * g >= 10 ? Math.round(Number(it.value) * g) : (Number(it.value) * g).toFixed(1)}${i.params.unit || ''}`, cx, base - bh - 16, { size: 16, raw: true });
       if (st === 'dim') c.restore();
     });

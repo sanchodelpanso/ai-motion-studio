@@ -31,7 +31,11 @@ export function tokensOf(look: Look2D): LookTokens {
   return { surface: 'paper', shadow: Array.isArray(L.shadow) ? 'offset' : L.shadow === false ? 'none' : 'soft', texture: 'none', stroke: L.line?.lw ?? 3, radius: L.r ?? 8, labels: { upper: false, brackets: false } };
 }
 
-export function compileLook(look: Look2D, shared?: SharedSkins): { compiled: CompiledLook; errors: string[] } {
+/**
+ * `tokenOnly` reviews the token skins in this look's manner: the look's own skins for archetypes (and its link skin)
+ * are left out, so every object falls to its token skin; overlay skins (focus, trace) stay.
+ */
+export function compileLook(look: Look2D, shared?: SharedSkins, o: { tokenOnly?: boolean } = {}): { compiled: CompiledLook; errors: string[] } {
   const kit = new Function('P', 'LOOK', `"use strict";\n${ANIMATIC_KIT}\nreturn { ${KIT_NAMES.join(', ')}, P, LOOK };`)(look.P, look.LOOK) as Kit;
   // Skins measure type without a canvas of their own: a shared off-screen context answers textWidth(font, text).
   // Without a canvas (generation and checks in Node) widths are estimated from the font size: close enough for layout.
@@ -44,6 +48,7 @@ export function compileLook(look: Look2D, shared?: SharedSkins): { compiled: Com
   const scope = `const { ${[...KIT_NAMES, 'textWidth', 'P', 'LOOK'].join(', ')} } = k;`;
   const skins = new Map<string, Skin>(), errors: string[] = [];
   for (const [object, src] of Object.entries(look.skins)) {
+    if (o.tokenOnly && (object === 'link' || (shared?.skins && object in shared.skins))) continue;
     try {
       const made = new Function('k', `"use strict";\n${scope}\nreturn (${src});`)(kit) as Omit<Skin, 'object' | 'look' | 'version'> & { version?: number };
       skins.set(object, { object, look: look.id, version: made.version ?? 1, measure: made.measure, draw: made.draw });
@@ -186,13 +191,20 @@ export function prepare(scene: Scene2D, look: CompiledLook, defs: ObjectDef[], c
   return p;
 }
 
-/** The skin that draws an object, by the fallback chain, and which tier it came from. */
+/**
+ * The skin that draws an object, by the fallback chain, and which tier it came from. The chain is versioned
+ * (`barlist@1`, `sequence@2`): a skin is used only for the version it draws, so a skin for sequence@1 never draws a
+ * specialization of sequence@2. A look's `link` skin is its skin for connectors.
+ */
 export function skinFor(p: Prepared, objectId: string): { skin: Skin; tier: SkinTier } | null {
-  const chain = p.defs.get(objectId)?.chain ?? [objectId];
-  const own = p.look.skins.get(objectId);
+  const def = p.defs.get(objectId);
+  const chain = (def?.chain ?? [`${objectId}@${def?.version ?? 1}`]).map(ref => { const [id, v] = ref.split('@'); return { id, version: Number(v) || 1 }; });
+  const fits = (s: Skin | undefined, version: number) => (s && s.version === version ? s : undefined);
+  const lookSkin = (id: string, version: number) => fits(p.look.skins.get(id), version) ?? (id === 'connector' ? fits(p.look.skins.get('link'), version) : undefined);
+  const own = lookSkin(chain[0].id, chain[0].version);
   if (own) return { skin: own, tier: 'look' };
-  for (const id of chain.slice(1)) { const s = p.look.skins.get(id); if (s) return { skin: s, tier: 'look-ancestor' }; }
-  for (const id of chain) { const s = p.look.tokenSkins.get(id); if (s) return { skin: s, tier: 'token' }; }
+  for (const c of chain.slice(1)) { const s = lookSkin(c.id, c.version); if (s) return { skin: s, tier: 'look-ancestor' }; }
+  for (const c of chain) { const s = fits(p.look.tokenSkins.get(c.id), c.version); if (s) return { skin: s, tier: 'token' }; }
   const fallback = p.look.tokenSkins.get('default');
   return fallback ? { skin: fallback, tier: 'default' } : null;
 }
@@ -250,7 +262,6 @@ export function placeAt(p: Prepared, t: number, c?: CanvasRenderingContext2D): {
       else {
         item.tier = found!.tier;
         if (found!.tier === 'default') warnings.push(`${node.id}: ${objectId} is drawn by the default skin in ${p.look.look.id}.`);
-        if (found!.tier !== 'default' && skin.object === objectId && skin.version !== def.version) warnings.push(`${node.id}: the ${p.look.look.id} skin draws ${objectId} v${skin.version}, the library has v${def.version}.`);
         const input = objectInput(node, def), measure = skin.measure(input);
         // A part the skin does not draw apart: its animation goes to the whole object, or is dropped, by its definition.
         for (const [part, v] of Object.entries(input.parts)) {
@@ -313,12 +324,17 @@ export function placeAt(p: Prepared, t: number, c?: CanvasRenderingContext2D): {
   let seq = p.scene.nodes.length;
   const visitLinks = (node: Node) => {
     if (node.kind === 'link') {
-      const a = anchor(node.from), b = anchor(node.to), skin = p.look.skins.get('link') ?? p.look.tokenSkins.get('connector');
+      // A link drawn as a connector object takes its skin by the chain; a plain link, the look's link skin (or the token one).
+      const a = anchor(node.from), b = anchor(node.to), found = node.object ? skinFor(p, node.object) : null;
+      const skin = found?.skin ?? p.look.skins.get('link') ?? p.look.tokenSkins.get('connector');
+      const linkDef = node.object ? p.defs.get(node.object) : undefined;
       if (!a || !b) { warnings.push(`${node.id}: cannot find ${!a ? node.from : node.to}.`); return; }
       links.set(node.id, [a, b]);
-      const input: SkinInput = { params: { points: [a, b], ...(node.params ?? {}) }, state: { from: 'idle', to: 'idle', mix: 1 }, progress: n(track(p, node.id, 'progress', node.shown === false ? 0 : 1, t)), highlight: n(track(p, node.id, 'highlight', 0, t)), parts: {} };
+      const first = node.state ?? linkDef?.states[0] ?? 'idle', st = track(p, node.id, 'state', { from: first, to: first, mix: 1 }, t);
+      const defaults = linkDef ? Object.fromEntries(Object.entries(linkDef.params).map(([k, d]) => [k, d.default])) : {};
+      const input: SkinInput = { params: { ...defaults, ...(node.params ?? {}), points: [a, b] }, state: typeof st === 'number' ? { from: first, to: first, mix: 1 } : st, progress: n(track(p, node.id, 'progress', node.shown === false ? 0 : 1, t)), highlight: n(track(p, node.id, 'highlight', 0, t)), parts: {} };
       const z = node.z ?? -1;
-      blocks.push({ z, seq: seq++, items: [{ id: node.id, kind: 'link', node, matrix: IDENTITY, opacity: n(track(p, node.id, 'opacity', node.shown === false ? 0 : 1, t)), z, depth: 0, input, ...(skin && { skin }) }] });
+      blocks.push({ z, seq: seq++, items: [{ id: node.id, kind: 'link', node, matrix: IDENTITY, opacity: n(track(p, node.id, 'opacity', node.shown === false ? 0 : 1, t)), z, depth: 0, input, ...(skin && { skin }), ...(found && { tier: found.tier }) }] });
     }
     for (const k of node.children ?? []) visitLinks(k);
   };

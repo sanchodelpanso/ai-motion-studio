@@ -57,7 +57,10 @@ export interface ObjectDef {
   anchors: string[];
   /** Its nominal layout size at scale 1. A skin may differ, and says so in its measure. */
   size: Vec;
-  /** What it extends, nearest first, ending at its archetype (`['barlist', 'sequence']`): where a skin is looked up. */
+  /**
+   * Itself and what it extends, nearest first, ending at its archetype, versioned (`['barlist@1', 'sequence@1']`): where
+   * a skin is looked up. A skin draws one version of its object; a skin of another version is passed over.
+   */
   chain?: string[];
 }
 
@@ -170,6 +173,9 @@ export interface LinkNode extends Omit<NodeBase, 'at'> {
   from: string;
   to: string;
   params?: Record<string, unknown>;
+  /** The connector object it is drawn as (its skin by the fallback chain), and that object's starting state. */
+  object?: string;
+  state?: string;
 }
 
 /** Drawing no library object covers yet. It declares what it occupies, and is a candidate for the library. */

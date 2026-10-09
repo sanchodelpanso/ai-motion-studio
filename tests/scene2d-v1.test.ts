@@ -232,28 +232,145 @@ const lookNamed = (id: string): Look2D => ({ ...JSON.parse(readFileSync(path.joi
 const tokens = raw(path.join(LOOKS, 'token-skins'));
 const shared = { kit: tokens._kit, skins: Object.fromEntries(Object.entries(tokens).filter(([k]) => k !== '_kit')) };
 
-test('every archetype is defined, resolves, and has a token skin; the zoo validates', () => {
+test('every archetype is defined, resolves, and has a token skin; every zoo page validates', () => {
   const lib = new Map(defs.map(d => [`${d.id}@${d.version}`, d]));
   for (const a of ARCHETYPES) {
     const problems: string[] = [];
     assert.ok(resolveDef(`${a}@1`, lib as never, problems), `${a}: ${problems.join(' ')}`);
     assert.ok(shared.skins[a], `no token skin for ${a}`);
   }
-  assert.deepEqual(validateSceneV1(archetypeZoo, defs), []);
+  for (const page of archetypeZoo) assert.deepEqual(validateSceneV1(page, defs), [], page.id);
 });
 
 test('skins fall back: the look\'s own, then token skins, then the default', () => {
   const { compiled } = compileLook(lookNamed('riso'), shared);
-  const { scene, defs: compiledDefs } = compileV1(archetypeZoo, defs);
+  const { scene, defs: compiledDefs } = compileV1(archetypeZoo[1], defs);
   const gizmo = { id: 'gizmo', version: 1, role: 'nothing draws it', params: {}, states: ['idle'], parts: {}, anchors: ['center'], size: [100, 60] as [number, number] };
-  const p = prepare(scene, compiled, [...compiledDefs, { ...compiledDefs.find(d => d.id === 'sequence')!, id: 'barlist', chain: ['barlist', 'sequence'] }, gizmo]);
+  const p = prepare(scene, compiled, [...compiledDefs, { ...compiledDefs.find(d => d.id === 'node')!, id: 'barlist', chain: ['barlist@1', 'sequence@1'] }, gizmo]);
   assert.equal(skinFor(p, 'barlist')?.tier, 'look');
   assert.equal(skinFor(p, 'node')?.tier, 'token');
   assert.equal(skinFor(p, 'gizmo')?.tier, 'default');
 });
 
 test('a pop grows a node to its own scale', () => {
-  const { scene } = compileV1(archetypeZoo, defs);
+  const { scene } = compileV1(archetypeZoo[0], defs);
   const panel = expand(scene, lookNamed('riso')).tracks.find(t => t.target === 'panel' && t.prop === 'scale')!;
-  assert.equal(panel.segments[0].to, 0.28);
+  assert.equal(panel.segments[0].to, 0.7);
+});
+
+// ── Token skins, drawn ──────────────────────────────────────────────────────────────────────────────────────
+
+import { recordingCanvas } from './recording-canvas.ts';
+import { frameAt, placeAt } from '../src/scene2d/runtime.ts';
+import { checkScene } from '../src/scene2d/checks.ts';
+import type { SkinInput } from '../src/scene2d/types.ts';
+
+const LOOK_IDS = ['riso', 'blueprint'];
+
+test('the zoo draws every archetype by its own token skin, in every look, with zero frame warnings', () => {
+  const rec = recordingCanvas();
+  for (const id of LOOK_IDS) {
+    // Token-only: the look's own skins for archetypes left out, so each object (and the connector) falls to its token skin.
+    const { compiled, errors } = compileLook(lookNamed(id), shared, { tokenOnly: true });
+    assert.deepEqual(errors, []);
+    const drawn = new Set<string>();
+    for (const page of archetypeZoo) {
+      const { scene, defs: compiledDefs, notes } = compileV1(page, defs);
+      assert.deepEqual(notes, [], page.id);
+      const p = prepare(scene, compiled, compiledDefs);
+      for (const x of placeAt(p, page.duration - 0.1).placed.filter(x => x.tier)) {
+        const def = compiledDefs.find(d => d.id === (x.node && 'object' in x.node ? x.node.object : ''));
+        assert.equal(x.tier, 'token', `${id} ${page.id} ${x.id} is drawn by its ${x.tier} skin`);
+        assert.equal(x.skin?.object, def?.id, `${id} ${page.id} ${x.id}: drawn by the ${x.skin?.object} token skin, not its own`);
+        drawn.add(x.skin!.object);
+      }
+      // Every quarter second: each skin draws (something is painted) and nothing warns, in the frame or the plan checks.
+      for (let t = 0; t <= page.duration; t += 0.25) {
+        rec.reset();
+        assert.deepEqual(frameAt(p, rec.ctx, t), [], `${id} ${page.id} at ${t} s`);
+        assert.ok(rec.ops.length > 0);
+      }
+      assert.deepEqual(checkScene(p, { beats: page.plan.snapshot.beats, type: page.plan.snapshot.words, duration: page.duration }), [], `${id} ${page.id}`);
+    }
+    assert.deepEqual([...drawn].sort(), [...ARCHETYPES].sort(), `${id}: archetypes the zoo never draws by token skin`);
+  }
+});
+
+/** Parameters to draw each archetype with: enough that its indexed parts exist. */
+const SAMPLE: Record<string, Record<string, unknown>> = {
+  container: { title: 'Box' },
+  sequence: { items: [{ id: 'a', value: 1 }, { id: 'b', value: 2 }, { id: 'c', value: 3 }] },
+  node: { label: 'Node', value: 'root' },
+  connector: { label: 'link', points: [[0, 0], [320, 0]] },
+  device: { label: 'CPU', zones: ['fetch', 'decode', 'ALU'] },
+  document: { title: 'doc', lines: ['one', 'two', 'three'], kind: 'screen' },
+  chart: { kind: 'bar', items: [{ id: 'l1', value: 1, label: 'L1' }, { id: 'ram', value: 9, label: 'RAM' }], grow: 1 },
+  character: { label: 'Ana' },
+  label: { text: 'Label' },
+  layer: { label: 'Layer' },
+  token: { label: 'pkt', kind: 'packet' },
+  world: { label: 'World', kind: 'city' },
+};
+
+test('every declared state, of every archetype and of every part, draws differently in every look', () => {
+  const lib = new Map(defs.map(d => [`${d.id}@${d.version}`, d]));
+  const rec = recordingCanvas();
+  for (const id of LOOK_IDS) {
+    const { compiled } = compileLook(lookNamed(id), shared, { tokenOnly: true });
+    for (const a of ARCHETYPES) {
+      const def = resolveDef(`${a}@1`, lib as never, [])!.def, skin = compiled.tokenSkins.get(a)!;
+      const params = { ...Object.fromEntries(Object.entries(def.params).map(([k, d]) => [k, (d as { default?: unknown }).default])), ...SAMPLE[a] };
+      const still = (s = def.states[0], parts: SkinInput['parts'] = {}) => {
+        rec.reset();
+        rec.ctx.save(); skin.draw(rec.ctx, { params, state: { from: s, to: s, mix: 1 }, progress: 1, highlight: 0, parts }); rec.ctx.restore();
+        return rec.ops.join('\n');
+      };
+      const seen = new Map<string, string>();
+      const distinct = (what: string, picture: string) => {
+        assert.ok(picture.length > 0, `${id} ${what} draws nothing`);
+        assert.ok(!seen.has(picture), `${id} ${what} looks the same as ${seen.get(picture)}`);
+        seen.set(picture, what);
+      };
+      for (const s of def.states) distinct(`${a} ${s}`, still(s));
+      // A part's states, on its first index: an item part by its first item's id, a slot part by 0.
+      for (const [name, part] of Object.entries(def.parts)) {
+        if (!part.states || part.states.length < 2) continue;
+        const ix = part.indexed, first = ix?.kind === 'item' ? (params[ix.from] as { id: string }[])[0].id : ix ? 0 : undefined;
+        const key = first === undefined ? name : `${name}[${first}]`;
+        const partSeen = new Map<string, string>();
+        for (const s of part.states) {
+          const picture = still(def.states[0], { [key]: { opacity: 1, highlight: 0, progress: 1, state: { from: s, to: s, mix: 1 } } });
+          assert.ok(!partSeen.has(picture), `${id} ${a}.${key} ${s} looks the same as ${partSeen.get(picture)}`);
+          partSeen.set(picture, s);
+        }
+      }
+    }
+  }
+});
+
+test('a specialization of a v2 ancestor is drawn by a v2 skin, never by the v1 one', () => {
+  const seq2 = { ...defs.find(d => d.id === 'sequence')!, version: 2 };
+  const ribbon = { id: 'ribbon', version: 1, extends: 'sequence@2', role: 'a sequence drawn as a ribbon', params: {}, states: seq2.states, parts: {}, anchors: seq2.anchors } as unknown as ObjectDefV1;
+  const lib = [...defs, seq2, ribbon];
+  assert.deepEqual(resolveDef('ribbon@1', new Map(lib.map(d => [`${d.id}@${d.version}`, d])) as never, [])?.chain, ['ribbon@1', 'sequence@2']);
+  const semantic: Semantic = {
+    entities: [{ id: 'r', is: 'ribbon@1', params: { items: [{ id: 'x', value: 1 }, { id: 'y', value: 2 }] } }],
+    relations: [],
+    beats: [{ id: 'b0', at: 0, says: '', changes: [{ op: 'introduce', what: ['r'] }] }],
+  };
+  const snapshot: PlanSnapshot = { title: 't', brief: 't', duration: 2, beats: [[0, '']], words: [] };
+  const { staging } = draftStaging(semantic, profile, lib, 2);
+  const doc: SceneDocV1 = { version: 1, id: 't', title: 't', duration: 2, plan: { source: 'corpus', ref: 't', hash: planHash(snapshot), snapshot }, semantic, staging };
+  assert.deepEqual(validateSceneV1(doc, lib), []);
+  const { scene, defs: compiledDefs } = compileV1(doc, lib);
+  assert.deepEqual(compiledDefs.find(d => d.id === 'ribbon')?.chain, ['ribbon@1', 'sequence@2']);
+  // The token sequence skin keeps sequence@1: the ribbon falls past it to the default.
+  const { compiled } = compileLook(lookNamed('riso'), shared);
+  assert.equal(skinFor(prepare(scene, compiled, compiledDefs), 'ribbon')?.tier, 'default');
+  // A look skin for sequence@2 draws it, as its ancestor's.
+  const v2 = `{ version: 2, measure() { return { layout: [-50, -20, 100, 40], ink: [-50, -20, 100, 40], anchors: { center: [0, 0] }, parts: {} }; }, draw(c) { c.fillRect(-50, -20, 100, 40); } }`;
+  const withV2 = compileLook({ ...lookNamed('riso'), skins: { ...lookNamed('riso').skins, sequence: v2 } }, shared).compiled;
+  const found = skinFor(prepare(scene, withV2, compiledDefs), 'ribbon');
+  assert.equal(found?.tier, 'look-ancestor');
+  assert.equal(found?.skin.version, 2);
 });

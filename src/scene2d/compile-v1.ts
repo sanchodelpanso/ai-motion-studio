@@ -28,7 +28,7 @@ export function compileV1(doc: SceneDocV1, library: ObjectDefV1[]): Compiled {
     const r = resolveDef(is, lib, notes), resolved = r?.def;
     if (!resolved) return null;
     // Its chain, nearest first (barlist, sequence): where the runtime looks for a skin.
-    if (!defs.has(resolved.id)) defs.set(resolved.id, { id: resolved.id, version: resolved.version, role: resolved.role, params: resolved.params as ObjectDef['params'], states: resolved.states, parts: resolved.parts, anchors: resolved.anchors, size: resolved.size, chain: r!.chain.map(ref => ref.split('@')[0]) });
+    if (!defs.has(resolved.id)) defs.set(resolved.id, { id: resolved.id, version: resolved.version, role: resolved.role, params: resolved.params as ObjectDef['params'], states: resolved.states, parts: resolved.parts, anchors: resolved.anchors, size: resolved.size, chain: r!.chain });
     return resolved.id;
   };
 
@@ -70,8 +70,9 @@ export function compileV1(doc: SceneDocV1, library: ObjectDefV1[]): Compiled {
       }
       case 'group': return { ...common, kind: 'group', at: n.at ?? [0, 0], ...tree };
       case 'link': {
-        const r = relations.get(n.of);
-        return { ...common, kind: 'link', from: n.from, to: n.to, ...(r?.label && { params: { label: r.label } }) };
+        const r = relations.get(n.of), as = n.as ? entities.get(n.as) : undefined, object = as ? objectFor(as.is) : null;
+        const params = { ...(as?.params ?? {}), ...(r?.label && !as?.params?.label && { label: r.label }) };
+        return { ...common, kind: 'link', from: n.from, to: n.to, ...(Object.keys(params).length && { params }), ...(object && { object }), ...(as?.state && { state: as.state }) };
       }
       case 'custom': return { ...common, kind: 'custom', at: n.at ?? [0, 0], code: n.code, bounds: n.bounds, ...tree };
     }

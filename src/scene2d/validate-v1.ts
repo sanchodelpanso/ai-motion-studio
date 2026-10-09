@@ -56,13 +56,14 @@ function checkMeaning(doc: SceneDocV1, defs: ObjectDefV1[]): string[] {
   for (const [id, v] of versions) if (v.size > 1) p.push(`${id} is used at versions ${[...v].join(' and ')}: a scene uses one version of each object.`);
 
   // Entities and what they are.
-  const entities = new Map<string, { def: ObjectDefV1 | null; params: Record<string, unknown> }>();
+  const entities = new Map<string, { def: ObjectDefV1 | null; params: Record<string, unknown>; chain: string[] }>();
+  const isConnector = (id: string) => (entities.get(id)?.chain ?? []).some(ref => ref.startsWith('connector@'));
   const missingIds = new Set((doc.missing ?? []).map(m => m.id));
   for (const e of doc.semantic.entities) {
     if (entities.has(e.id)) p.push(`entity ${e.id}: the id is used twice.`);
     const r = resolveDef(e.is, library, p);
     const params = { ...Object.fromEntries(Object.entries(r?.def.params ?? {}).map(([k, d]) => [k, d.default])), ...(e.params ?? {}) };
-    entities.set(e.id, { def: r?.def ?? null, params });
+    entities.set(e.id, { def: r?.def ?? null, params, chain: r?.chain ?? [] });
     if (!r) continue;
     for (const [k, v] of Object.entries(e.params ?? {})) {
       const d = r.def.params[k];
@@ -135,9 +136,16 @@ function checkMeaning(doc: SceneDocV1, defs: ObjectDefV1[]): string[] {
       if (staged.has(n.id)) p.push(`staged ${n.id}: the id is used twice.`);
       staged.set(n.id, n);
       const where = `staged ${n.id}`;
-      if (n.kind === 'object') { const r = resolve(n.of, where); if (r) shownEntities.add(r.entity); }
+      if (n.kind === 'object') {
+        const r = resolve(n.of, where);
+        if (r && isConnector(r.entity)) p.push(`${where}: ${r.entity} is a connector: it is shown by a link drawn as it ("as": "${r.entity}"), not as an object.`);
+        else if (r) shownEntities.add(r.entity);
+      }
       if (n.kind === 'text') { const c = changes.get(n.of); if (!c || c.op !== 'say') p.push(`${where}: of "${n.of}" is not a say change.`); else shownSays.add(n.of); }
-      if (n.kind === 'link') { if (!relations.has(n.of)) p.push(`${where}: of "${n.of}" names no relation.`); else shownRelations.add(n.of); }
+      if (n.kind === 'link') {
+        if (!relations.has(n.of)) p.push(`${where}: of "${n.of}" names no relation.`); else shownRelations.add(n.of);
+        if (n.as !== undefined) { if (!entities.has(n.as)) p.push(`${where}: as "${n.as}" names no entity.`); else if (!isConnector(n.as)) p.push(`${where}: as "${n.as}" is not a connector.`); else shownEntities.add(n.as); }
+      }
       if (n.kind === 'custom' && !missingIds.has(n.missing)) p.push(`${where}: missing "${n.missing}" names no missing request.`);
       if (n.kind !== 'link') for (const r of n.shows ?? []) { if (!relations.has(r)) p.push(`${where}: shows "${r}", which is no relation.`); else shownRelations.add(r); }
       if (n.children) walk(n.children);
@@ -184,7 +192,7 @@ function checkMeaning(doc: SceneDocV1, defs: ObjectDefV1[]): string[] {
     const [id, ...rest] = t.split('.');
     const n = staged.get(id);
     if (!n) { p.push(`${where}: "${id}" is no staged node.`); return null; }
-    if (!rest.length) return { node: n, semantic: n.kind === 'object' ? n.of : undefined };
+    if (!rest.length) return { node: n, semantic: n.kind === 'object' ? n.of : n.kind === 'link' ? n.as : undefined };
     if (n.kind !== 'object') { if (!anchor) p.push(`${where}: "${t}": ${id} is a ${n.kind}, it has no parts.`); return { node: n, semantic: undefined }; }
     const suffix = rest.join('.');
     if (anchor) {
@@ -195,13 +203,13 @@ function checkMeaning(doc: SceneDocV1, defs: ObjectDefV1[]): string[] {
     const semantic = `${n.of}.${suffix}`;
     return resolve(semantic, where) ? { node: n, semantic } : { node: n, semantic: undefined };
   };
-  /** What a staged target means in the semantic layer: an entity ref for objects, the change for text, the relation for links. */
+  /** What a staged target means in the semantic layer: an entity ref for objects, the change for text, the relation for links (the connector entity, for a link drawn as one). */
   const meaning = (t: string) => {
     const [id, ...rest] = t.split('.');
     const n = staged.get(id);
     if (!n) return undefined;
     if (n.kind === 'object') return rest.length ? `${n.of}.${rest.join('.')}` : n.of;
-    return n.kind === 'text' || n.kind === 'link' ? n.of : undefined;
+    return n.kind === 'link' ? n.as ?? n.of : n.kind === 'text' ? n.of : undefined;
   };
   /** Whether a target is, or holds, a semantic ref (a staged node holding the entity counts: its stagger brings it on). */
   const covers = (t: string, ref: string) => {
