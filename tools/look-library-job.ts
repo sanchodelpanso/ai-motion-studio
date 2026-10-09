@@ -1,5 +1,6 @@
-// Runs on the look library, in the dev server so they carry on when the page closes: proposing a version's
-// showcase (its parts and ten applications, one text call), and drawing it in 2D (the style once, then each
+// Runs on the look library, in the dev server so they carry on when the page closes: mixing looks into a new one (its
+// words and parts, one text call), proposing a version's showcase (its parts and ten applications, one text call),
+// and drawing it in 2D (the style once, then each
 // application, a few at a time, each checked in the sandbox and sent back until it runs, and saved as soon as it
 // does). One run per look at a time.
 //
@@ -14,13 +15,14 @@ import { OllamaClient } from '../src/agents/ollama.ts';
 import type { ClaudeEffort } from '../src/agents/claude.ts';
 import type { CodexEffort } from '../src/agents/codex.ts';
 import { SHOWCASE_SIZE, normalizeApplications, showcaseDoc, specOf, type LibraryLook, type LookApplication, type LookJob, type LookJobDone, type LookJobStatus, type LookRunRequest, type LookSketch, type LookVersion } from '../src/looks/library.ts';
-import { addPrompt, addSystem, proposePrompt, proposeSystem } from '../src/looks/propose.ts';
+import { addPrompt, addSystem, mixPrompt, mixSystem, proposePrompt, proposeSystem } from '../src/looks/propose.ts';
 import { checkAnimaticCode, probeTimes, type CodeCheck } from './animatic-check.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readRef } from './shot-agent.ts';
 import { hold } from './busy.ts';
+import type { Activity, ActivityStatus } from '../src/storyboard/api.ts';
 
 /** Replies sent back with what failed before an application is given up on. */
 const REPAIRS = 2;
@@ -56,7 +58,7 @@ function begin(look: LibraryLook, version: string, kind: LookJob['kind'], r: Loo
 
 function end(current: Live, done: { ok: boolean; error?: string; suggestion?: LookApplication }) {
   lasts.set(current.look, {
-    id: current.id, look: current.look, version: current.version, kind: current.kind, seconds: (Date.now() - current.started) / 1000,
+    id: current.id, look: current.look, version: current.version, kind: current.kind, finished: Date.now(), seconds: (Date.now() - current.started) / 1000,
     ...(current.cost && { cost: current.cost }), ...done,
   });
   jobs.delete(current.look);
@@ -103,6 +105,61 @@ export function startPropose(input: ProposeInput): LookJob {
         problem = (e as Error).message;
       }
       if (attempt === 2) throw new Error(`The applications could not be used: ${problem}`);
+      messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: `That reply could not be used: ${problem} Reply again with JSON only, as asked.` });
+    }
+  })().catch(e => end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message })));
+  return publicJob(current);
+}
+
+export interface MixInput extends LookRunRequest {
+  /** The new look, made for this run with the parents' names, to write. */
+  look: LibraryLook;
+  parents: { look: LibraryLook; version: LookVersion }[];
+  ask?: string;
+  client?: ChatClient;
+}
+
+/**
+ * Write a new look mixed from two or three of the library's: its name, its art direction in words (starting "Mix:
+ * A × B.") and its parts, with no pictures of its own. The parents' pictures are shown so the words can carry them.
+ */
+export function startMix(input: MixInput): LookJob {
+  const { look } = input, v = look.versions[0], names = input.parents.map(p => p.look.name);
+  const current = begin(look, v.id, 'mix', input);
+  const client = input.client ?? clientFor(input, true);
+
+  hold((async () => {
+    const refs = await Promise.all(input.parents.map(p => pictures(p.version.refs.slice(0, APP_REFS))));
+    const images = refs.flat();
+    const messages: ChatMessage[] = [
+      { role: 'system', content: mixSystem },
+      { role: 'user', content: mixPrompt(input.parents.map((p, i) => ({ name: p.look.name, notes: p.version.notes, spec: p.version.spec, pictures: refs[i].length })), input.ask), ...(images.length && { images: images.map(r => r.bytes.toString('base64')) }) },
+    ];
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      Object.assign(current, { phase: 'thinking' });
+      const reply = await client.chat({
+        model: input.model, messages, signal: current.controller.signal, temperature: 0.8, numCtx: 16_384, numPredict: 4_000,
+        onStatus: s => { current.phase = s === 'writing' ? 'writing' : 'thinking'; },
+        onToken: () => { current.phase = 'writing'; },
+      });
+      current.cost += reply.cost ?? 0;
+      let problem: string;
+      try {
+        const raw = extractJson(reply.content) as { name?: unknown; notes?: unknown };
+        const notes = typeof raw.notes === 'string' ? raw.notes.trim() : '', spec = specOf(raw);
+        const name = typeof raw.name === 'string' ? raw.name.trim().slice(0, 80) : '';
+        if (notes && spec) {
+          await updateLibraryLook(look.id, l => ({
+            ...l, ...(name && { name }),
+            versions: l.versions.map(x => x.id !== v.id ? x : { ...x, notes: `Mix: ${names.join(' × ')}.\n\n${notes}`, spec }),
+          }));
+          return end(current, { ok: true });
+        }
+        problem = notes ? 'Its spec has no usable family.' : 'It has no notes.';
+      } catch (e) {
+        problem = (e as Error).message;
+      }
+      if (attempt === 2) throw new Error(`The mix could not be used: ${problem}`);
       messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: `That reply could not be used: ${problem} Reply again with JSON only, as asked.` });
     }
   })().catch(e => end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message })));
@@ -298,6 +355,24 @@ export async function cancelLookJob(look: string) {
 export function lookJobStatus(look: string): LookJobStatus {
   const job = jobs.get(look);
   return { job: job ? publicJob(job) : null, last: lasts.get(look) ?? null };
+}
+
+const KIND_TITLE: Record<LookJob['kind'], string> = { mix: 'Mixing a look', propose: 'Planning the showcase', add: 'Adding an application', sketch: 'Drawing the showcase in 2D' };
+
+/** Every run going now across looks, and how each look's last one ended, in the storyboard page's activity shape. */
+export function lookActivity(names: Map<string, string>): ActivityStatus {
+  const title = (kind: LookJob['kind'], look: string, version: string) => `${KIND_TITLE[kind]} · ${names.get(look) ?? look} ${version}`;
+  const running: Activity[] = [...jobs.values()].map(j => ({
+    id: j.id, kind: 'look2d', title: title(j.kind, j.look, j.version), started: j.started,
+    phase: j.kind === 'sketch' ? (j.phase === 'style' ? 'writing the style' : 'drawing') : j.phase,
+    ...(j.kind === 'sketch' && j.phase !== 'style' && { progress: { done: j.done.length + j.failed.length, of: j.todo.length, unit: 'applications' } }),
+    ...(j.failed.length && { failed: [...j.failed] }),
+  }));
+  const finished: Activity[] = [...lasts.values()].sort((a, b) => b.finished - a.finished).map(l => ({
+    id: l.id, kind: 'look2d', title: title(l.kind, l.look, l.version), finished: l.finished, ok: l.ok, seconds: l.seconds,
+    ...(l.error && { error: l.error }), ...(l.cost && { cost: l.cost }),
+  }));
+  return { running, finished };
 }
 
 export const lookBusy = (look: string) => jobs.has(look);

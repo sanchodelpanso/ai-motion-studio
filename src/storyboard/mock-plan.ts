@@ -486,6 +486,17 @@ export function contentHash(scene: StoryScene): string {
   return fnv(JSON.stringify([scene.title, scene.narration.map(n => isPause(n) ? [n.pause] : n.say), timed(beatsOf(scene)), timed(scene.type ?? []), scene.onScreen, durationOf(scene), scene.composition, scene.focus ?? null, ...(scene.keep?.length ? [scene.keep] : [])]));
 }
 
+/**
+ * The same parts by name, kept with a drawing so what changed in the scene since can be shown field by field (the
+ * hash only says that something did). Narration as its words, a pause as "[pause]".
+ */
+export function contentParts(scene: StoryScene): Record<string, unknown> {
+  return {
+    title: scene.title, narration: scene.narration.map(n => isPause(n) ? `[${n.pause}]` : n.say), beats: timed(beatsOf(scene)), type: timed(scene.type ?? []),
+    onScreen: scene.onScreen, duration: durationOf(scene), composition: scene.composition, focus: scene.focus ?? null, keep: scene.keep ?? [],
+  };
+}
+
 /** contentHash as it was before narration parts had ids, for moving saved hashes onto the upgraded scene (upgrade.ts). */
 export function legacyContentHash(scene: StoryScene): string {
   return fnv(JSON.stringify([scene.title, scene.narration, beatsOf(scene), scene.type ?? [], scene.onScreen, durationOf(scene), scene.composition, scene.focus, ...(scene.keep?.length ? [scene.keep] : [])]));

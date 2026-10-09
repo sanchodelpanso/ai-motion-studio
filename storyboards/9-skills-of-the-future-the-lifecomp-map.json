@@ -5,7 +5,7 @@
   "kicker": "Future-proof skills · EU LifeComp framework",
   "lede": "After one minute you can name all nine LifeComp skills and the three areas they belong to. It is for tech viewers who know soft skills from hard skills and want a quick, memorable map, not theory.",
   "source": "Planned from a brief on the storyboard page",
-  "duration": 61.5,
+  "duration": 59.06,
   "legend": [
     {
       "color": "#E0A458",
@@ -57,7 +57,7 @@
       "title": "A European map of soft skills",
       "short": "LifeComp",
       "start": 0,
-      "end": 16,
+      "end": 13.56,
       "category": "setup",
       "chapter": "framework",
       "camera": {
@@ -93,9 +93,9 @@
       "visuals": [
         "0.0s LifeComp appears, marked as a European Commission framework from 2020",
         "5.1s LifeComp is placed on the soft skills side of a soft skills versus hard skills split",
-        "7.9s Nine empty skill slots appear under LifeComp, grouped three by three, with the skill count at 0 of 9",
-        "12.1s Each group of three takes its area name and colour, in order: personal, social, learning to learn",
-        "14.9s The three empty areas hold under LifeComp"
+        "7.3s Nine empty skill slots appear under LifeComp, grouped three by three, with the skill count at 0 of 9",
+        "10.3s Each group of three takes its area name and colour, in order: personal, social, learning to learn",
+        "12.6s The three empty areas hold under LifeComp"
       ],
       "motion": [],
       "onScreen": [
@@ -130,7 +130,7 @@
           }
         ],
         [
-          5.1,
+          5.088,
           "LifeComp is placed on the soft skills side of a soft skills versus hard skills split",
           {
             "part": "p7ptjx8",
@@ -138,7 +138,7 @@
           }
         ],
         [
-          7.9,
+          7.294,
           "Nine empty skill slots appear under LifeComp, grouped three by three, with the skill count at 0 of 9",
           {
             "part": "p8qs9h6",
@@ -146,7 +146,7 @@
           }
         ],
         [
-          12.1,
+          10.315,
           "Each group of three takes its area name and colour, in order: personal, social, learning to learn",
           {
             "part": "pphkzls",
@@ -154,7 +154,7 @@
           }
         ],
         [
-          14.9,
+          12.56,
           "The three empty areas hold under LifeComp",
           {
             "part": "pk3pigx",
@@ -171,27 +171,90 @@
           }
         ],
         [
-          5.1,
+          5.088,
           "Soft skills",
           {
             "part": "p7ptjx8"
           }
         ],
         [
-          12.1,
+          10.315,
           "Personal · Social · Learning to learn",
           {
             "part": "pphkzls"
           }
         ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"ppevubt\",\"say\":\"LifeComp is a framework from the European Commission, published in 2020.\"},{\"id\":\"p7ptjx8\",\"say\":\"Think soft skills, not hard skills.\"},{\"id\":\"p8qs9h6\",\"say\":\"It names nine of them, sorted into three areas.\"},{\"id\":\"pphkzls\",\"say\":\"Personal, social, and learning to learn.\"},{\"id\":\"pk3pigx\",\"pause\":\"the three empty areas sit under LifeComp, each with room for three skills\",\"reason\":\"transition\",\"seconds\":1}]",
+        "duration": 13.56,
+        "parts": [
+          {
+            "id": "ppevubt",
+            "start": 0,
+            "end": 4.908
+          },
+          {
+            "id": "p7ptjx8",
+            "start": 5.088,
+            "end": 7.114
+          },
+          {
+            "id": "p8qs9h6",
+            "start": 7.294,
+            "end": 10.135
+          },
+          {
+            "id": "pphkzls",
+            "start": 10.315,
+            "end": 12.56
+          },
+          {
+            "id": "pk3pigx",
+            "start": 12.56,
+            "end": 13.56
+          }
+        ]
+      },
+      "visualClocks": [
+        {
+          "code": "d3femu",
+          "duration": 16,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              5.1,
+              5.088
+            ],
+            [
+              7.9,
+              7.294
+            ],
+            [
+              12.1,
+              10.315
+            ],
+            [
+              14.9,
+              12.56
+            ],
+            [
+              16,
+              13.56
+            ]
+          ]
+        }
       ]
     },
     {
       "id": "personal-area",
       "title": "Personal: managing yourself",
       "short": "Personal",
-      "start": 16,
-      "end": 24,
+      "start": 13.56,
+      "end": 21.56,
       "category": "area",
       "chapter": "areas",
       "camera": {
@@ -337,8 +400,8 @@
       "id": "social-area",
       "title": "Social: working with others",
       "short": "Social",
-      "start": 24,
-      "end": 32,
+      "start": 21.56,
+      "end": 29.56,
       "category": "area",
       "chapter": "areas",
       "camera": {
@@ -484,8 +547,8 @@
       "id": "learning-area",
       "title": "Learning to learn: getting better",
       "short": "Learning",
-      "start": 32,
-      "end": 43,
+      "start": 29.56,
+      "end": 40.56,
       "category": "area",
       "chapter": "areas",
       "camera": {
@@ -647,8 +710,8 @@
       "id": "recall-the-map",
       "title": "Nine skills, three areas",
       "short": "Recap",
-      "start": 43,
-      "end": 61.5,
+      "start": 40.56,
+      "end": 59.06,
       "category": "recap",
       "chapter": "recall",
       "hero": true,

@@ -6,6 +6,15 @@
 .sb.looks .looks-new input { flex: 1; min-width: 0; }
 .sb.looks .looks-item { display: grid; gap: 4px; text-align: left; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); font: inherit; }
 .sb.looks .looks-item.on { border-color: var(--cyan); box-shadow: inset 3px 0 var(--cyan); }
+.sb.looks .looks-item { position: relative; }
+.sb.looks .looks-item.picked { border-color: var(--amber); box-shadow: inset 3px 0 var(--amber); }
+.sb.looks .looks-mix-mark { position: absolute; z-index: 1; top: 16px; right: 16px; width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--ground); font: 700 11px var(--mono); color: var(--ground); }
+.sb.looks .looks-item.picked .looks-mix-mark { border-color: var(--amber); background: var(--amber); }
+.sb.looks .looks-mix-start { width: 100%; margin-bottom: 8px; }
+.sb.looks .looks-mix { display: grid; gap: 8px; margin-bottom: 10px; padding: 12px; border: 1px solid color-mix(in oklab, var(--amber) 45%, var(--line)); border-radius: 9px; background: var(--panel); }
+.sb.looks .looks-mix .field-label { flex-direction: column; align-items: flex-start; gap: 2px; margin: 0; }
+.sb.looks .looks-mix-picked { margin: 0; font-size: 14px; font-weight: 600; color: var(--text); }
+.sb.looks .looks-mix textarea { min-height: 0; font-size: 13px; }
 .sb.looks .looks-name { font-weight: 600; }
 .sb.looks .looks-main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .sb.looks .looks-head { display: flex; gap: 12px; align-items: center; }
@@ -60,3 +69,15 @@
 .sb.looks .looks-export summary { cursor: pointer; font-weight: 600; }
 .sb.looks .looks-export[open] > * + * { margin-top: 8px; }
 .sb.looks .looks-export .hint { display: block; }
+
+/* A drawn application opened at full size. */
+.sb .look-loop-open { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%; }
+.sb .look-loop-open .look-loop { display: block; }
+.sb .look-detail-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .6); }
+.sb .look-detail { width: min(1280px, 100%); max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 10px; background: var(--ground); box-shadow: 0 20px 60px rgb(0 0 0 / .4); }
+.sb .look-detail-head { display: flex; align-items: center; gap: 10px; }
+.sb .look-detail-head .spacer { flex: 1; }
+.sb .look-detail-canvas { width: 100%; height: auto; border-radius: 6px; cursor: pointer; }
+.sb .look-detail-controls { display: flex; align-items: center; gap: 10px; }
+.sb .look-detail-controls input[type=range] { flex: 1; }
+.sb .look-detail-brief { margin: 0; }

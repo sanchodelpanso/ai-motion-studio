@@ -221,7 +221,7 @@ export interface StoryboardDoc {
   looks2d?: Look2D[];
   /** The one of them the video is produced in (a Look2D id): the 2D in its look, scene by scene. */
   look2d?: string;
-  /** Library looks picked on New storyboard to try first in Look & style, at most MAX_LOOK_PICKS. */
+  /** The library look picked on New storyboard (MAX_LOOK_PICKS); storyboards from before kept up to STORED_LOOK_PICKS. */
   lookPicks?: LookPick[];
   /** Thumbnails drawn from a prompt in one of the 2D looks, newest first; only the creator deletes one. */
   thumbnails?: Thumbnail[];
@@ -244,7 +244,10 @@ export interface Thumbnail {
 
 /** A library look (and the version shown when it was picked) to try this video in. */
 export interface LookPick { look: string; version: string; name: string }
-export const MAX_LOOK_PICKS = 3;
+/** One look per video: to use more than one, they are mixed into a new look in the library first. */
+export const MAX_LOOK_PICKS = 1;
+/** What a storyboard may keep: picked before one look per video, up to three. */
+const STORED_LOOK_PICKS = 3;
 
 /**
  * A look in 2D motion graphics on this video: a style written in the look (as the look library draws its
@@ -293,6 +296,8 @@ export interface Look2DScene {
   at: number;
   /** Its opening was made to carry on from the scene before it. */
   connected?: boolean;
+  /** The scene as it was drawn for (contentParts), to show what changed since, field by field. Drawings before it have only the hash. */
+  drawnFor?: Record<string, unknown>;
   /** Every drawing it had before this one, newest first: a run on it keeps the one it replaces. */
   earlier?: Look2DEarlier[];
   /** Boards from before every drawing was kept: the one before the last run (earlier replaces it on the next run). */
@@ -373,6 +378,16 @@ export interface RewriteOrigin {
 export type FindingKind = 'factual' | 'misconception' | 'note';
 export const FINDING_KINDS: FindingKind[] = ['factual', 'misconception', 'note'];
 
+export type CommentSection = 'scene' | 'role' | 'narration' | 'visuals' | 'onScreen' | 'keep';
+export interface FindingAnchor {
+  section: CommentSection;
+  /** The item in a list section. Narration without an item anchors to the whole passage. */
+  item?: number;
+  /** The text the creator selected or commented on, kept even when the scene later changes. */
+  quote?: string;
+}
+export interface FindingReply { id: string; text: string; at: number }
+
 /** Something the creator noticed reviewing the plan. An open factual finding blocks acceptance. */
 export interface Finding {
   id: string;
@@ -383,6 +398,9 @@ export interface Finding {
   addressed?: boolean;
   /** The scenes it is about (ids). */
   scenes?: string[];
+  /** A document-style comment anchored to part of a scene. */
+  anchor?: FindingAnchor;
+  replies?: FindingReply[];
   at: number;
   /** Settled: by the revision that fixed it, or with why no change was needed. */
   resolved?: { at: number; revision?: number; why?: string };
@@ -1120,8 +1138,8 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     errors.push('thumbnails must be {id, prompt, look, lookName, style, code, at, engine, model}.');
   }
   if (d.look2d !== undefined && !d.looks2d?.some(l => l.id === d.look2d)) errors.push('look2d must be the id of one of looks2d.');
-  if (d.lookPicks !== undefined && !(Array.isArray(d.lookPicks) && d.lookPicks.length <= MAX_LOOK_PICKS && d.lookPicks.every(p => p && text(p.look) && text(p.version) && text(p.name))
-    && new Set(d.lookPicks.map(p => p.look)).size === d.lookPicks.length)) errors.push(`lookPicks must be at most ${MAX_LOOK_PICKS} library looks ({look, version, name}), each once.`);
+  if (d.lookPicks !== undefined && !(Array.isArray(d.lookPicks) && d.lookPicks.length <= STORED_LOOK_PICKS && d.lookPicks.every(p => p && text(p.look) && text(p.version) && text(p.name))
+    && new Set(d.lookPicks.map(p => p.look)).size === d.lookPicks.length)) errors.push(`lookPicks must be at most ${STORED_LOOK_PICKS} library looks ({look, version, name}), each once.`);
   if (d.entities !== undefined && !(Array.isArray(d.entities) && d.entities.every(e => e && typeof e.id === 'string' && SCENE_NAME.test(e.id) && text(e.name) && typeof e.means === 'string' && (e.states === undefined || strings(e.states)))
     && new Set(d.entities.map(e => e.id)).size === d.entities.length)) errors.push('entities must be {id, name, means, states?}, each id once.');
   if (d.target !== undefined && d.target !== 'canvas' && d.target !== 'blender') errors.push('target must be "canvas" or "blender".');

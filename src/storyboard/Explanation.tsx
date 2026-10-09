@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { planApi } from './api.ts';
 import { applyPreparation, needsPreparation, type Preparation } from './prepare.ts';
 import { usd } from './run-state.tsx';
+import { Section } from './Sections.tsx';
 import { beatsOf, isPause, pad2, partText, pauseSeconds, type Cue, type StoryboardDoc, type StoryScene } from './types.ts';
 
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -20,13 +21,31 @@ function landing(scene: StoryScene, doc: StoryboardDoc, c: Cue): string {
   return `${a.at === 'end' ? 'as it ends' : 'with'} “${clip(part ? partText(part) : a.part, 48)}”${eye ? ` · eye on ${eye}` : ''}${a.inferred ? ' · inferred' : ''}`;
 }
 
+/** The things the explanation talks about, one cell each in a divided grid: what it stands for, the states it goes
+ * through and the scenes whose beats put the eye on it. */
+function Entities({ doc, onSeek }: { doc: StoryboardDoc; onSeek(index: number): void }) {
+  if (!doc.entities?.length) return null;
+  const seenIn = (id: string) => doc.scenes.flatMap((s, i) => [...beatsOf(s), ...(s.type ?? [])].some(c => c[2]?.attend === id) ? [i] : []);
+  return <ul className="entity-grid" aria-label={tr('Entities')}>
+    {doc.entities.map(e => {
+      const scenes = seenIn(e.id);
+      return <li key={e.id} className="entity-cell">
+        <div className="field-label">{e.name}</div>
+        {e.means ? <ul className="chips"><li className="chip"><span className="chip-text">{e.means}</span></li></ul> : <p className="brief-empty">{tr('Not specified')}</p>}
+        {!!e.states?.length && <ol className="entity-states" aria-label={tr('States')}>
+          {e.states.map((state, k) => <li key={k}>{state}</li>)}
+        </ol>}
+        {!!scenes.length && <div className="entity-scenes"><span>{tr('In focus in')}</span>
+          {scenes.map(i => <button key={i} type="button" className="link" title={doc.scenes[i].title} onClick={() => onSeek(i)}>{tr('SC')} {pad2(i + 1)}</button>)}
+        </div>}
+      </li>;
+    })}
+  </ul>;
+}
+
 function Outline({ doc, details, onSeek }: { doc: StoryboardDoc; details: boolean; onSeek(index: number): void }) {
   return <>
-    {!!doc.entities?.length && (
-      <dl className="plan-dl entities">
-        <div><dt>{tr('Entities')}</dt><dd><ul>{doc.entities.map(e => <li key={e.id}><b>{e.name}</b>{e.means ? `: ${e.means}` : ''}{e.states?.length ? <span className="hint"> · {e.states.join(' → ')}</span> : null}</li>)}</ul></dd></div>
-      </dl>
-    )}
+    <Entities doc={doc} onSeek={onSeek} />
     <ol className="outline">
       {doc.scenes.map((s, i) => (
         <li key={s.id}>
@@ -54,12 +73,14 @@ function Outline({ doc, details, onSeek }: { doc: StoryboardDoc; details: boolea
 }
 
 interface Props {
+  /** Its number among the overview's sections, when it is one of them. */
+  n?: number;
   doc: StoryboardDoc;
   onRefresh(): void;
   onSeek(index: number): void;
 }
 
-export default function Explanation({ doc, onRefresh, onSeek }: Props) {
+export default function Explanation({ n, doc, onRefresh, onSeek }: Props) {
   const revision = doc.review?.revision ?? 0;
   const [proposal, setProposal] = useState<Preparation | null>(null);
   const [busy, setBusy] = useState<'' | 'preparing' | 'keeping'>('');
@@ -78,8 +99,8 @@ export default function Explanation({ doc, onRefresh, onSeek }: Props) {
   const stale = !!proposal && proposal.revision !== revision;
 
   return (
-    <div className="shot">
-      <div className="shot-head"><h3>{tr('Explanation')}</h3><span className="state">{doc.entities?.length ?? 0} {tr('entities ·')} {linked} {tr('of')} {doc.scenes.length} {tr('scenes linked')}</span></div>
+    <Section n={n} title="Explanation" className="explanation-sec" tip="The things the explanation talks about, named once and shown the same way in every scene. What each scene is for is under Selected scene."
+      aside={<p className="sec-meta">{doc.entities?.length ?? 0} {tr('entities ·')} {linked} {tr('of')} {doc.scenes.length} {tr('scenes linked')}</p>}>
       {proposal ? <>
         <p className="hint">{tr('Proposed')} {when(proposal.at)} {tr('on revision')} {proposal.revision} · {proposal.guidance.engine} {proposal.guidance.model}{proposal.cost ? ` · ≈ ${usd(proposal.cost)} at API prices` : ''}{tr('. The plan as it would read with it; no word, beat or time changes.')}</p>
         {stale && <p className="hint warn-text">{tr('The plan has changed since (it is at revision')} {revision}{tr('): prepare it again to keep one.')}</p>}
@@ -96,9 +117,9 @@ export default function Explanation({ doc, onRefresh, onSeek }: Props) {
             <span className="hint">{busy === 'preparing' ? tr('The engine that planned it is reading the whole plan; a few minutes.') : tr('Uses the engine that planned it, with today\'s guidance.')}</span>
           </div>
         </>}
-        {(!needs || linked > 0) && <Outline doc={doc} details={false} onSeek={onSeek} />}
+        {(!needs || linked > 0) && <Entities doc={doc} onSeek={onSeek} />}
       </>}
       {error && <p className="error" role="alert">{error}</p>}
-    </div>
+    </Section>
   );
 }

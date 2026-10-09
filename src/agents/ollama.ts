@@ -1,5 +1,6 @@
 // Minimal Ollama client. In the browser it goes through the dev server's /ollama proxy;
-// Node scripts pass the Ollama URL directly.
+// Node scripts pass the Ollama URL directly. MLX models (src/agents/mlx.ts) are listed and chatted through it too.
+import { MLX_MODELS, isMlxModel, mlxBase, mlxChat, mlxModels } from './mlx.ts';
 
 export interface OllamaModel {
   name: string;
@@ -83,23 +84,51 @@ export class OllamaClient implements ChatClient {
 
   /** Installed models with their capabilities (vision, thinking…). Embedding models are left out. */
   async models(): Promise<OllamaModel[]> {
-    const { models } = await this.json<{ models: { name: string; size: number; details?: { parameter_size?: string; family?: string } }[] }>('/api/tags');
+    const mlx = await mlxModels(mlxBase(this.base)).catch(() => []);
+    // MLX models are offered with Ollama not running.
+    const tags = await this.json<{ models: { name: string; size: number; details?: { parameter_size?: string; family?: string } }[] }>('/api/tags').catch(e => { if (mlx.length) return null; throw e; });
+    if (!tags) return mlx;
+    const { models } = tags;
+    
+    // Inject requested cloud models
+    const cloudModels = [
+      { name: 'gemma4:31b-cloud', size: 31e9 },
+      { name: 'gpt-oss:120b-cloud', size: 120e9 },
+      { name: 'gpt-oss:20b-cloud', size: 20e9 },
+      { name: 'nemotron-3-nano:30b-cloud', size: 30e9 },
+      { name: 'nemotron-3-super:cloud', size: 70e9 },
+      { name: 'nemotron-3-ultra:cloud', size: 140e9 }
+    ];
+    for (const cm of cloudModels) {
+      if (!models.some(m => m.name === cm.name)) {
+        models.push({ name: cm.name, size: cm.size });
+      }
+    }
+
     const out = await Promise.all(models.map(async m => {
       const info = await this.json<{ capabilities?: string[] }>('/api/show', { method: 'POST', body: JSON.stringify({ model: m.name }) }).catch(() => ({ capabilities: [] as string[] }));
-      return { name: m.name, size: m.size, parameterSize: m.details?.parameter_size, family: m.details?.family, capabilities: info.capabilities ?? [] };
+      const capabilities = info.capabilities ?? [];
+      const visionCloudModels = ['gemma4:31b', 'gpt-oss:120b', 'gpt-oss:20b', 'nemotron-3-nano:30b', 'nemotron-3-super', 'nemotron-3-ultra'];
+      if (visionCloudModels.some(v => m.name.includes(v))) {
+        if (!capabilities.includes('vision')) capabilities.push('vision');
+        if (!capabilities.includes('tools')) capabilities.push('tools');
+        if (!capabilities.includes('completion')) capabilities.push('completion');
+      }
+      return { name: m.name, size: m.size, parameterSize: m.details?.parameter_size, family: m.details?.family, capabilities };
     }));
-    return out.filter(m => !m.capabilities.includes('embedding') && m.capabilities.includes('completion'));
+    return [...mlx, ...out.filter(m => !m.capabilities.includes('embedding') && m.capabilities.includes('completion'))];
   }
 
   async chat(req: ChatRequest): Promise<ChatResult> {
+    if (isMlxModel(req.model)) return mlxChat(mlxBase(this.base), req);
     const started = performance.now();
-    const res = await fetch(`${this.base}/api/chat`, {
+    const tryFetch = async (messages: ChatMessage[]) => fetch(`${this.base}/api/chat`, {
       method: 'POST',
       signal: req.signal,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: req.model,
-        messages: req.messages,
+        messages,
         // Tool calls arrive in fragments when streaming; a tool turn is short, so take it in one piece.
         stream: !req.tools?.length,
         ...(req.format && { format: req.format }),
@@ -108,7 +137,29 @@ export class OllamaClient implements ChatClient {
         options: { temperature: req.temperature ?? 0.4, num_ctx: req.numCtx ?? 32768, num_predict: req.numPredict ?? 8000 },
       }),
     });
-    if (!res.ok || !res.body) throw new Error(`Ollama chat failed: ${res.status} ${await res.text().catch(() => '')}`.trim());
+
+    let res = await tryFetch(req.messages);
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      if (res.status === 400 && errText.includes('multimodal')) {
+        // The provider model doesn't support vision, fallback to text-only mode
+        const stripped = req.messages.map(m => {
+          if (!m.images) return m;
+          const { images, ...rest } = m;
+          return rest;
+        });
+        res = await tryFetch(stripped);
+      } else if (res.status === 404 && errText.includes('not found')) {
+        throw new Error(`Ollama model not found: ${req.model}. If this is a cloud model, ensure OLLAMA_HOST / OLLAMA_URL is set to your provider's endpoint, or run 'ollama pull ${req.model}' locally.`);
+      } else {
+        throw new Error(`Ollama chat failed: ${res.status} ${errText}`.trim());
+      }
+    }
+    
+    if (!res.ok || !res.body) {
+      const errText = await res.text().catch(() => '');
+      throw new Error(`Ollama chat failed: ${res.status} ${errText}`.trim());
+    }
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
     let buffer = '', content = '', thinking = '';
@@ -170,8 +221,9 @@ export class OllamaClient implements ChatClient {
   }
 }
 
-/** Prefer a coder or instruct model; they follow the JSON schema best. */
+/** Prefer an MLX model (faster, and it sees pictures), then a coder or instruct model; they follow the JSON schema best. */
 export function pickDefaultModel(models: OllamaModel[]) {
-  const score = (m: OllamaModel) => (/coder/i.test(m.name) ? 4 : 0) + (/instruct/i.test(m.name) ? 2 : 0) + (m.capabilities.includes('thinking') ? -1 : 0) + Math.min(3, m.size / 6e9);
+  const listed = (name: string) => MLX_MODELS.indexOf(name.slice('mlx:'.length));
+  const score = (m: OllamaModel) => (isMlxModel(m.name) ? 10 + (listed(m.name) < 0 ? 0 : 5 - listed(m.name)) : 0) + (/coder/i.test(m.name) ? 4 : 0) + (/instruct/i.test(m.name) ? 2 : 0) + (m.capabilities.includes('thinking') ? -1 : 0) + Math.min(3, m.size / 6e9);
   return [...models].sort((a, b) => score(b) - score(a))[0]?.name ?? '';
 }

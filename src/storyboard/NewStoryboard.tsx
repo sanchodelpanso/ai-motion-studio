@@ -3,7 +3,7 @@
 // another (or moved with their ⇄ menu) and added anywhere. A fast model can fill the audience, the objective and
 // the facts in from the description: its points come in marked as suggestions beside the creator's own, never in
 // their place. The planning runs in the API process, so it carries on if the page is closed or reloaded; the page
-// follows it and opens the storyboard when it is saved. Its mock is sketched as soon as it is saved.
+// follows it and opens the storyboard when it is saved. Its mock is sketched only when the creator asks, in the Sketch tab.
 import { Brand, SettingsMenu } from './AppChrome.tsx';
 import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent } from 'react';
@@ -32,7 +32,7 @@ export function useBoardJob(onSaved: (name: string) => void) {
     if (following.current) return;
     following.current = true;
     try {
-      for (;;) {
+      for (; ;) {
         const s = await newBoardApi.status();
         setJob(s.job);
         if (!s.job) {
@@ -297,32 +297,38 @@ function PointSection({ section, points, disabled, dragging, onDrag, setPoints }
   );
 }
 
-/** The look library as a grid of previews; up to MAX_LOOK_PICKS are picked to try the video in first. */
+/**
+ * The look library as a grid of previews; one look is picked to try the video in first. The list is read again when
+ * the page is back in view, so a look mixed in the library meanwhile is there to pick.
+ */
 function LookPicks({ picked, disabled, onChange }: { picked: Draft['looks']; disabled: boolean; onChange(change: (picked: Draft['looks']) => Draft['looks']): void }) {
   const [looks, setLooks] = useState<LibraryLookSummary[] | null>(null);
   const [hovered, setHovered] = useState('');
   useEffect(() => {
-    libraryApi.list().then(list => {
+    const load = () => libraryApi.list().then(list => {
       setLooks(list);
-      // A look gone from the library since it was picked is let go.
-      onChange(all => all.every(p => list.some(l => l.id === p.look)) ? all : all.filter(p => list.some(l => l.id === p.look)));
-    }).catch(() => setLooks([]));
+      // A look gone from the library since it was picked is let go; a draft from when several could be picked keeps its first.
+      onChange(all => all.length <= MAX_LOOK_PICKS && all.every(p => list.some(l => l.id === p.look)) ? all : all.filter(p => list.some(l => l.id === p.look)).slice(0, MAX_LOOK_PICKS));
+    }).catch(() => setLooks(l => l ?? []));
+    load();
+    const back = () => { if (document.visibilityState === 'visible') load(); };
+    document.addEventListener('visibilitychange', back);
+    return () => document.removeEventListener('visibilitychange', back);
   }, []);
   if (!looks) return <p className="hint">{tr('Loading the look library…')}</p>;
   if (!looks.length) return <p className="hint">{tr('No looks in the library yet.')} <a href="/looks.html">{tr('Make one')}</a>{tr(', or choose a look on the board later.')}</p>;
-  const full = picked.length >= MAX_LOOK_PICKS;
   return (
-    <div className="look-picks" role="group" aria-label={tr('Looks to try')}>
+    <div className="look-picks" role="radiogroup" aria-label={tr('Look')}>
       {looks.map(l => {
-        const n = picked.findIndex(p => p.look === l.id), on = n >= 0, off = disabled || (!on && full);
+        const on = picked.some(p => p.look === l.id);
         return (
-          <button key={l.id} type="button" className={`look-pick${on ? ' on' : ''}`} aria-pressed={on} aria-disabled={off}
-            title={!on && full ? `Up to ${MAX_LOOK_PICKS} looks: unpick one to pick this one` : `${on ? 'Unpick' : 'Pick'} "${l.name}"`}
-            onClick={() => { if (!off) onChange(all => on ? all.filter(p => p.look !== l.id) : [...all, { look: l.id, version: l.version }]); }}
+          <button key={l.id} type="button" role="radio" className={`look-pick${on ? ' on' : ''}`} aria-checked={on} aria-disabled={disabled}
+            title={`${on ? 'Unpick' : 'Pick'} "${l.name}"`}
+            onClick={() => { if (!disabled) onChange(() => on ? [] : [{ look: l.id, version: l.version }]); }}
             onMouseEnter={() => setHovered(l.id)} onMouseLeave={() => setHovered('')} onFocus={() => setHovered(l.id)} onBlur={() => setHovered('')}>
             <span className="look-pick-frame">
               <LookPreview look={l} playing={hovered === l.id} />
-              {on && <span className="look-pick-n">{n + 1}</span>}
+              {on && <span className="look-pick-n">✓</span>}
             </span>
             <span className="look-pick-name">{l.name}</span>
             <span className="look-pick-meta">{l.version}{l.drawn ? ' · 2D' : ''}{l.stills.length ? ' · 3D' : ''}</span>
@@ -396,7 +402,7 @@ export default function NewStoryboardPage() {
       facts: draft.points.facts.filter(p => p.text.trim()).map(p => ({ statement: p.text.trim(), ...(p.source && { source: p.source }) })),
     };
     try {
-      const s = await newBoardApi.suggest({ topic: draft.topic, ...(draft.audience.trim() && { audience: draft.audience.trim() }), minutes: draft.minutes, language: draft.language, ...(draft.buildsOn.length && { buildsOn: draft.buildsOn }), current });
+      const s = await newBoardApi.suggest({ topic: draft.topic, ...(draft.audience.trim() && { audience: draft.audience.trim() }), minutes: draft.minutes, language: draft.language, ...(draft.buildsOn.length && { buildsOn: draft.buildsOn }), current, engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) });
       const ai = (texts: string[]) => texts.map(t => point(t, { ai: true }));
       // Suggested facts are the model's, not checked: they go to the planner as supplied until you tick them.
       setPoints(all => ({
@@ -483,13 +489,13 @@ export default function NewStoryboardPage() {
                   <input value={draft.language} disabled={busy} onChange={e => set({ language: e.target.value })} /></label>
               </div>
               <div className="new-suggest">
-                <button type="button" className="go" disabled={!topicReady || busy || suggesting !== null} onClick={suggest}>
+                <button type="button" className="go" disabled={!topicReady || busy || suggesting !== null || !choice.ready} onClick={suggest}>
                   {suggesting !== null ? `Filling in… ${clock((now - suggesting) / 1000)}` : tr('✦ Fill in with AI')}
                 </button>
                 <p className="hint">
-                  {suggesting !== null ? tr('Claude Sonnet is writing what they know, what is new to them, about them, the objective and the facts.')
+                  {suggesting !== null ? `${ENGINE_LABEL[choice.engine]} ${choice.model} ` + tr('is writing what they know, what is new to them, about them, the objective and the facts.')
                     : !topicReady ? tr('Describe the video first, then let AI suggest the points below.')
-                      : tr('Claude Sonnet suggests what they know, what is new to them, about them, the objective and facts from the description. Your own points stay; its points are marked ✦.')}
+                      : `${ENGINE_LABEL[choice.engine]} ${choice.model} ` + tr('suggests what they know, what is new to them, about them, the objective and facts from the description. Your own points stay; its points are marked ✦.')}
                 </p>
               </div>
               {suggested && suggesting === null && (
@@ -526,8 +532,10 @@ export default function NewStoryboardPage() {
             </section>
 
             <section className="new-sec" aria-labelledby="new-looks">
-              <div className="sec-head"><h2 className="sec" id="new-looks"><span className="new-n">4</span>{tr('Looks to try')}</h2><p>{tr('Up to')} {MAX_LOOK_PICKS} · {draft.looks.length} {tr('picked · hover to play')}</p></div>
-              <p className="hint">{tr('The plan and its mock stay plain. The looks you pick come first in Look & style, to try in 2D on this video\'s own scenes.')}</p>
+              <div className="sec-head"><h2 className="sec" id="new-looks"><span className="new-n">4</span>{tr('Look')}</h2><p>{tr('One per video · hover to play')}</p></div>
+              <p className="hint">{tr('The plan and its mock stay plain. The look you pick comes first in Look & style and in the 2D animatic.')}</p>
+              <p className="new-look-mix">{tr('One look per video. To use two or three looks together, mix them into a new look in the Looks library, then pick the mix here.')}{' '}
+                <a href={`/looks.html?mix=${draft.looks[0]?.look ?? ''}`} target="_blank" rel="noreferrer">{tr('Mix looks in the library')}</a></p>
               <LookPicks picked={draft.looks} disabled={busy} onChange={setLooks} />
               <div className="vfield">
                 <span className="field-label">{tr('Produce in')}<span>{tr('Optional · decides what the visual direction can do; the plan is the same either way')}</span></span>
@@ -570,7 +578,7 @@ export default function NewStoryboardPage() {
               <div><dt>{tr('Video')}</dt><dd>{topicReady ? `${draft.minutes} min · ${draft.language || 'English'}` : tr('Not described yet')}</dd></div>
               <div><dt>{tr('Audience')}</dt><dd>{draft.audience.trim() || tr('Not named yet')}</dd></div>
               <div><dt>{tr('Points')}</dt><dd>{count}{suggestions ? ` · ${suggestions} suggested` : ''}</dd></div>
-              <div><dt>{tr('Looks')}</dt><dd>{draft.looks.length ? `${draft.looks.length} of ${MAX_LOOK_PICKS}` : tr('Choose later')}</dd></div>
+              <div><dt>{tr('Look')}</dt><dd>{draft.looks.length ? tr('Picked') : tr('Choose later')}</dd></div>
             </dl>
             <EngineNote choice={choice} />
             <div className="actions">

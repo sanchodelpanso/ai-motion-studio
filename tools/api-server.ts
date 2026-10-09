@@ -11,6 +11,7 @@ import path from 'node:path';
 import type { Plugin } from 'vite';
 import { API_HEALTH, API_PORT, apiRoute, type ApiHealth } from './api-process.ts';
 import { busy } from './busy.ts';
+import { ensureMlxServer } from './mlx-server.ts';
 import { ROOT } from './scene-store.ts';
 import { blenderShotsApi } from './vite-blender-shots.ts';
 import { claudeApi } from './vite-claude.ts';
@@ -82,7 +83,10 @@ server.on('error', e => {
   }
   throw e;
 });
-server.listen(API_PORT, '127.0.0.1', () => console.log(`API process ${process.pid} listening on 127.0.0.1:${API_PORT}.`));
+server.listen(API_PORT, '127.0.0.1', () => {
+  console.log(`API process ${process.pid} listening on 127.0.0.1:${API_PORT}.`);
+  ensureMlxServer().then(console.log, e => console.warn(`MLX server did not start: ${(e as Error).message}`));
+});
 
 // Changed code waits for whatever is going on to end.
 for (const dir of ['tools', 'src']) {

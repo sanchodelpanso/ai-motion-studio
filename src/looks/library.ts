@@ -6,7 +6,7 @@
 // A version's showcase is drawn as a small storyboard of its own (showcaseDoc): the applications are its
 // scenes, so the 2D kit, its prompts, its sandbox check and its player draw a look exactly as they draw a video.
 import { normalizeSpec } from '../storyboard/look-spec.ts';
-import type { ShotJob } from '../storyboard/api.ts';
+import type { ActivityStatus, ShotJob } from '../storyboard/api.ts';
 import type { Cue, LookSpec, RestyleLayer, StoryboardDoc, StoryScene } from '../storyboard/types.ts';
 
 export const LIBRARY_LOOK_ID = /^[a-z0-9][a-z0-9-]{1,47}$/;
@@ -182,12 +182,12 @@ export const specOf = (raw: unknown) => normalizeSpec((raw as { spec?: unknown }
 
 // ---- what the page asks the dev server ----
 
-/** A run on a look: proposing its applications, adding one, or drawing its showcase. */
+/** A run on a look: mixing it from others, proposing its applications, adding one, or drawing its showcase. */
 export interface LookJob {
   id: string;
   look: string;
   version: string;
-  kind: 'propose' | 'add' | 'sketch';
+  kind: 'mix' | 'propose' | 'add' | 'sketch';
   engine: string;
   model: string;
   started: number;
@@ -200,13 +200,16 @@ export interface LookJob {
   failed: { scene: string; error: string }[];
 }
 export interface LookJobDone {
-  id: string; look: string; version: string; kind: LookJob['kind']; ok: boolean; error?: string; seconds: number; cost?: number;
+  id: string; look: string; version: string; kind: LookJob['kind']; finished: number; ok: boolean; error?: string; seconds: number; cost?: number;
   /** What a suggest run planned: not saved until the director adds it. */
   suggestion?: LookApplication;
 }
 export interface LookJobStatus { job: LookJob | null; last: LookJobDone | null }
 
 export interface LookRunRequest { engine: string; model: string; effort?: string }
+
+/** How many looks one mix takes. */
+export const MIX_LOOKS = { min: 2, max: 3 };
 
 const json = async <T>(r: Response): Promise<T> => {
   const body = await r.json().catch(() => ({}));
@@ -220,6 +223,8 @@ export const libraryApi = {
   list: () => fetch('/api/library/looks').then(r => json<LibraryLookSummary[]>(r)),
   get: (id: string) => fetch(base(id)).then(r => json<LibraryLook>(r)),
   create: (b: { name: string; notes: string; refs: string[] }) => fetch('/api/library/looks', post(b)).then(r => json<LibraryLook>(r)),
+  /** A new look mixed from two or three others (each at the version given): made at once, its words and parts written by a run. */
+  mix: (b: LookRunRequest & { looks: { look: string; version: string }[]; ask?: string }) => fetch('/api/library/looks', post({ ...b, mix: b.looks })).then(r => json<{ look: LibraryLook; job: LookJob }>(r)),
   rename: (id: string, name: string) => fetch(`${base(id)}/rename`, post({ name })).then(r => json<LibraryLook>(r)),
   remove: (id: string) => fetch(`${base(id)}/delete`, post({})).then(r => json<{ ok: boolean }>(r)),
   /** Change a draft version in place. */
@@ -237,6 +242,8 @@ export const libraryApi = {
   add: (id: string, b: LookRunRequest & { version: string; domain: string; perspective?: string; ask?: string; app?: LookApplication; suggest?: boolean }) => fetch(`${base(id)}/add`, post(b)).then(r => json<LookJob>(r)),
   /** Draw a draft; on a drawn version, make the next version from it with this feedback and these notes. */
   sketch: (id: string, b: LookRunRequest & { version: string; feedback?: string; notes?: Record<string, string>; rebuild?: boolean }) => fetch(`${base(id)}/sketch`, post(b)).then(r => json<LookJob>(r)),
+  /** Every run going now across looks, and how each look's last one ended. */
+  activity: () => fetch('/api/library/jobs').then(r => json<ActivityStatus>(r)),
   status: (id: string) => fetch(`${base(id)}/status`).then(r => json<LookJobStatus>(r)),
   /**
    * Build a version's showcase in 3D (the shot-job runs it: one Blender at a time). On a version built already:

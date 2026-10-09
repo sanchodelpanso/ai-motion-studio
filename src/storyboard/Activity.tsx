@@ -1,6 +1,6 @@
 // What the API process is doing for this storyboard, in one place: a status in the top bar that opens on the work
 // running now and how each kind of work last ended, notes when work starts or ends (work no button on this page
-// started too, such as the mock sketched again after an edit), and a dot in the tab's title while anything runs.
+// started too), and a dot in the tab's title while anything runs.
 import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { boardApi, type Activity, type ActivityStatus } from './api.ts';
@@ -30,7 +30,8 @@ export interface ActivityState {
 }
 
 /** Follow what runs for `board`: often while something does, now and then while nothing does, not at all when hidden and idle. */
-export function useActivity(board: string | null): ActivityState {
+/** board: the storyboard whose work it follows, or a key for another source given by load (the Looks page's runs). */
+export function useActivity(board: string | null, load: (board: string) => Promise<ActivityStatus> = boardApi.activity): ActivityState {
   const [status, setStatus] = useState<ActivityStatus | null>(null);
   const [notes, setNotes] = useState<Note[]>([]);
   const [open, setOpen] = useState(false);
@@ -61,7 +62,7 @@ export function useActivity(board: string | null): ActivityState {
       if (asking) { again = true; return; }
       asking = true;
       try {
-        const next = await boardApi.activity(board);
+        const next = await load(board);
         if (!alive) return;
         busy = next.running.length > 0;
         announce(next);
@@ -165,7 +166,7 @@ function Finished({ a, doc, now }: { a: Activity; doc: StoryboardDoc | null; now
 }
 
 /** The status in the top bar, opening on everything running and how each kind of work last ended. */
-export function ActivityButton({ state, doc }: { state: ActivityState; doc: StoryboardDoc | null }) {
+export function ActivityButton({ state, doc, scope = 'this storyboard' }: { state: ActivityState; doc: StoryboardDoc | null; scope?: string }) {
   const { status, now, open, setOpen } = state;
   const running = status?.running ?? [], finished = status?.finished ?? [], first = running[0], latest = finished[0];
   const flag = !first && latest && toneOf(latest) !== 'ok' && now - latest.finished! < FLAG_MS ? toneOf(latest) : '';
@@ -176,14 +177,14 @@ export function ActivityButton({ state, doc }: { state: ActivityState; doc: Stor
   return <details className="activity" open={open} onToggle={e => setOpen(e.currentTarget.open)}
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
     onKeyDown={e => { if (e.key === 'Escape') { setOpen(false); e.currentTarget.querySelector('summary')?.focus(); } }}>
-    <summary className={`btn activity-pill${first ? ' busy' : ''}${flag ? ` ${flag}` : ''}`} title={tr('What is running for this storyboard, and how the last runs ended')}>
+    <summary className={`btn activity-pill${first ? ' busy' : ''}${flag ? ` ${flag}` : ''}`} title={`${tr('What is running for')} ${scope}${tr(', and how the last runs ended')}`}>
       <i className="dot" aria-hidden="true" /><span className="activity-label">{label}</span>
     </summary>
     <div className="activity-menu" tabIndex={-1}>
       <h3>{tr('Running now')}</h3>
       {running.length
         ? <ul className="activity-list">{running.map(a => <Running key={a.id} a={a} doc={doc} now={now} />)}</ul>
-        : <p className="hint">{tr('Nothing is running for this storyboard.')}</p>}
+        : <p className="hint">{tr('Nothing is running for')} {scope}.</p>}
       {!!finished.length && <>
         <h3>{tr('Last finished')}</h3>
         <ul className="activity-list">{finished.map(a => <Finished key={a.id} a={a} doc={doc} now={now} />)}</ul>

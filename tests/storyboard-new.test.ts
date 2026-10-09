@@ -102,7 +102,7 @@ test('the job sends an unusable reply back once with what was wrong, then saves 
     },
   };
   let saved = '';
-  const job = startBoardJob({ prompt: 'How hash tables work, with a coat check', minutes: 2, engine: 'claude', model: 'sonnet', client, animate: false, onSaved: n => { saved = n; } });
+  const job = startBoardJob({ prompt: 'How hash tables work, with a coat check', minutes: 2, engine: 'claude', model: 'sonnet', client, onSaved: n => { saved = n; } });
   assert.equal(job.attempt, 1);
   for (let i = 0; i < 100 && boardJobStatus().job; i++) await new Promise(r => setTimeout(r, 20));
   const done = boardJobStatus().last!;

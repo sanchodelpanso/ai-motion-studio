@@ -24,7 +24,7 @@ import { cancelLook2DJob, deleteLook2D, look2DJobStatus, restoreLook2DScene, sta
 import { decideNote, discardSpecialistProposal, keepSpecialistProposal, recordMisconceptions, specialistStatus, startSpecialists } from './specialist-review.ts';
 import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, startRegeneration } from './plan-regenerate.ts';
 import { SPECIALISTS } from '../src/storyboard/specialists.ts';
-import { acceptPlan, acceptPreparation, changeFindings, discardPreparation, editPlan, importCut, prepareForReview, readPreparationProposal, readRevisions, rewriteScene, type FindingChange } from './plan-review.ts';
+import { acceptPreparation, changeFindings, discardPreparation, editPlan, importCut, prepareForReview, readPreparationProposal, readRevisions, rewriteScene, type FindingChange } from './plan-review.ts';
 import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 import { generateVideoTags, scoreVideoTag, tagGenerateErrors, tagScoreErrors } from './tag-explorer.ts';
@@ -100,7 +100,6 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   GET   /api/storyboards/<name>/revisions  the plan's revision log
  *   GET   /api/storyboards/<name>/activity   everything running for it, and how each kind of work last ended
  *   POST  /api/storyboards/<name>/findings   {add? | resolve? | reopen? | remove?}: the review's findings
- *   POST  /api/storyboards/<name>/accept     {revision}: accept the plan as reviewed
  *   GET   /api/storyboards/<name>/prepare    the preparation proposed and not kept yet ({proposal: … | null})
  *   POST  /api/storyboards/<name>/prepare    a plan from before planning v5 prepared for review: entities, links, anchors
  *   POST  /api/storyboards/<name>/prepare/accept   {revision}: keep it as one revision · /prepare/discard: drop it
@@ -158,13 +157,13 @@ export function storyboardApi(): Plugin {
               const boards = new Set((await listStoryboards()).map(b => b.name));
               if (!brief.buildsOn.every(id => boards.has(id))) return reply(res, 400, { error: 'Some of the earlier videos it builds on are gone. Pick them again.' });
             }
-            // Looks to try it in first: library looks that still exist, each once, kept with their names.
+            // The look to try it in first: one library look that still exists, kept with its name.
             const asked = body.looks ?? [];
             if (!Array.isArray(asked) || asked.length > MAX_LOOK_PICKS || !asked.every(l => l && typeof l.look === 'string' && typeof l.version === 'string')
-              || new Set(asked.map(l => l.look)).size !== asked.length) return reply(res, 400, { error: `Pick at most ${MAX_LOOK_PICKS} looks from the library, each once.` });
+              || new Set(asked.map(l => l.look)).size !== asked.length) return reply(res, 400, { error: 'Pick one look from the library. To use more than one, mix them into a new look in the Looks library.' });
             const library = asked.length ? await listLibraryLooks() : [];
             const lookPicks: LookPick[] = asked.flatMap(l => { const found = library.find(x => x.id === l.look); return found ? [{ look: found.id, version: l.version, name: found.name }] : []; });
-            if (lookPicks.length < asked.length) return reply(res, 400, { error: 'Some of the looks picked are no longer in the library. Pick them again.' });
+            if (lookPicks.length < asked.length) return reply(res, 400, { error: 'The look picked is no longer in the library. Pick it again.' });
             return reply(res, 202, startBoardJob({
               prompt: prompt.slice(0, 8000), minutes, engine: body.engine as ShotEngine, model: body.model,
               ...(brief && { brief: { ...brief, minutes } }),
@@ -364,10 +363,6 @@ export function storyboardApi(): Plugin {
             if (what === 'prepare/accept') {
               if (!Number.isInteger(body.revision) || typeof body.proposal !== 'string') return reply(res, 400, { error: 'Say which revision and preparation you reviewed.' });
               return reply(res, 200, await acceptPreparation(name, body.revision as number, body.proposal));
-            }
-            if (what === 'accept') {
-              if (!Number.isInteger(body.revision)) return reply(res, 400, { error: 'Say which revision you reviewed.' });
-              return reply(res, 200, await acceptPlan(name, body.revision as number));
             }
           }
           const animaticStatus = /^\/api\/animatics\/([^/]+)\/status$/.exec(url);

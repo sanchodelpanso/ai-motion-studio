@@ -19,7 +19,6 @@ import { during } from './activity.ts';
 import { hold } from './busy.ts';
 import { earlierVideos, loadSpecialistGuidance } from './learning.ts';
 import { explainFailure } from './limits.ts';
-import { sketchStale } from './mock-job.ts';
 import { append, changeFindings, clientFor, readRevisions, serially, startRevisions } from './plan-review.ts';
 import { RENDERS_DIR } from './scene-store.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
@@ -175,7 +174,6 @@ export function keepSpecialistProposal(board: string, reviewId: string, proposal
       scenes: p.scenes, changes: sceneChanges(was.scenes, saved.doc.scenes), guidance: review.guidance,
     });
     await mark(board, reviewId, proposalId, { kept: { at: Date.now(), revision: n } });
-    sketchStale(board);
     return saved.doc;
   });
 }

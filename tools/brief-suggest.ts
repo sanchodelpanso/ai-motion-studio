@@ -7,6 +7,8 @@ import { extractJson } from '../src/storyboard/generate.ts';
 import { MAX_BRIEF_CHARS, MAX_TOPIC_CHARS } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
+import { NodeCodexClient } from './codex-cli.ts';
+import { OllamaClient } from '../src/agents/ollama.ts';
 import { earlierVideos } from './learning.ts';
 import { explainFailure } from './limits.ts';
 import { hold } from './busy.ts';
@@ -105,18 +107,23 @@ export function suggestErrors(raw: unknown): string[] {
 }
 
 /** New points for the brief: the reply is sent back once when it is not the JSON asked for. */
-export function suggestBrief(request: BriefSuggestRequest, client: ChatClient = new NodeClaudeClient(SUGGEST_ENGINE.effort)): Promise<BriefSuggestion> {
+export function suggestBrief(request: BriefSuggestRequest): Promise<BriefSuggestion> {
   return hold((async () => {
+    let client: ChatClient;
+    if (request.engine === 'ollama') client = new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
+    else if (request.engine === 'codex') client = new NodeCodexClient((request.effort ?? 'medium') as any);
+    else client = new NodeClaudeClient((request.effort ?? 'medium') as any);
+
     const started = Date.now();
     const messages: ChatMessage[] = [{ role: 'system', content: SYSTEM }, { role: 'user', content: userPrompt(request, await earlierVideos(request.buildsOn)) }];
     let cost = 0;
     try {
       for (let attempt = 0; ; attempt++) {
-        const reply = await client.chat({ model: SUGGEST_ENGINE.model, messages, temperature: 0.4, numCtx: 8_192, numPredict: 4_000 });
+        const reply = await client.chat({ model: request.model, messages, temperature: 0.4, numCtx: 8_192, numPredict: 4_000 });
         cost += reply.cost ?? 0;
         try {
           const points = suggestedPoints(extractJson(reply.content), request.current);
-          return { ...points, engine: SUGGEST_ENGINE.engine, model: SUGGEST_ENGINE.model, seconds: (Date.now() - started) / 1000, ...(cost && { cost }) };
+          return { ...points, engine: request.engine, model: request.model, seconds: (Date.now() - started) / 1000, ...(cost && { cost }) };
         } catch (e) {
           if (attempt >= 1) throw fail(422, `The suggestions could not be read: ${(e as Error).message}`);
           messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: 'Reply with only the JSON object asked for: {"knows": [...], "newTo": [...], "about": [...], "objective": [...], "facts": [{"statement": ..., "source": ...}]}.' });

@@ -426,6 +426,9 @@ export interface BriefSuggestRequest {
   /** Earlier storyboards it builds on: what they explained counts as known. */
   buildsOn?: string[];
   current: BriefPoints;
+  engine: ShotEngine;
+  model: string;
+  effort?: string;
 }
 
 /** New points only, none of the creator's own again; facts are taken as supplied until the creator checks them. */
@@ -456,8 +459,6 @@ export interface BoardDone {
   title?: string;
   scenes?: number;
   duration?: number;
-  /** Its 2D animatic is being drawn now (followed through animaticApi). */
-  animating?: boolean;
   cost?: number;
   error?: string;
 }
@@ -480,7 +481,8 @@ export const newBoardApi = {
 
 /** A finding to add, settle, reopen or remove (tools/plan-review.ts). */
 export interface FindingRequest {
-  add?: { kind: 'factual' | 'misconception' | 'note'; text: string; misconception?: number; addressed?: boolean; scenes?: string[] };
+  add?: { kind: 'factual' | 'misconception' | 'note'; text: string; misconception?: number; addressed?: boolean; scenes?: string[]; anchor?: import('./types.ts').FindingAnchor };
+  reply?: { id: string; text: string };
   resolve?: { id: string; why?: string };
   reopen?: string;
   remove?: string;
@@ -491,7 +493,7 @@ export interface SceneRewrite extends RewriteOrigin { edit: Required<SceneEdit>;
 
 const board = (name: string, what: string) => `/api/storyboards/${encodeURIComponent(name)}/${what}`;
 
-/** Reviewing a planned storyboard: its edits, rewrites, findings, acceptance and revision log. */
+/** Reviewing a planned storyboard: its edits, rewrites, findings and revision log. */
 export const planApi = {
   /** Change one scene, made on revision `revision`; refused (409) when the plan has moved on since. */
   edit: (name: string, request: { revision: number; scene: string; edit: SceneEdit; author?: 'creator' | 'rewrite'; note?: string; rewrite?: RewriteOrigin }) =>
@@ -500,7 +502,6 @@ export const planApi = {
   rewrite: (name: string, scene: string, note: string) => fetch(board(name, 'rewrite'), send('POST', { scene, note })).then(r => json<SceneRewrite>(r)),
   revisions: (name: string) => fetch(board(name, 'revisions')).then(r => json<RevisionLog>(r)),
   findings: (name: string, change: FindingRequest) => fetch(board(name, 'findings'), send('POST', change)).then(r => json<StoryboardDoc>(r)),
-  accept: (name: string, revision: number) => fetch(board(name, 'accept'), send('POST', { revision })).then(r => json<StoryboardDoc>(r)),
   /** A plan from before planning v5 prepared for review: entities, links, anchors, pause reasons. Proposed, not saved. */
   preparation: (name: string) => fetch(board(name, 'prepare')).then(r => json<{ proposal: Preparation | null }>(r)),
   prepare: (name: string) => fetch(board(name, 'prepare'), send('POST', {})).then(r => json<Preparation>(r)),

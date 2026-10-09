@@ -10,7 +10,7 @@ import type { ShotEngine } from './api.ts';
 
 interface Connection { state: 'checking' | 'ok' | 'down'; version?: string; error?: string }
 
-export const ENGINE_LABEL: Record<ShotEngine, string> = { claude: 'Claude', codex: 'Codex', ollama: 'Ollama' };
+export const ENGINE_LABEL: Record<ShotEngine, string> = { claude: 'Claude', codex: 'Codex', ollama: 'Local' };
 
 const KEYS = {
   engine: 'cs-motion.storyboard.engine',
@@ -26,10 +26,11 @@ export const store = {
 };
 
 // One choice for the whole app: every run reads it, and the top bar's picker sets it.
-interface Shared { engine: ShotEngine; claudeModel: string; claudeEffort: string; codexModel: string; codexEffort: string }
+interface Shared { engine: ShotEngine; claudeModel: string; claudeEffort: string; codexModel: string; codexEffort: string; ollamaModel: string; }
 const read = (): Shared => ({
   engine: store.get(KEYS.engine, 'claude'), claudeModel: store.get(KEYS.claudeModel, 'opus'), claudeEffort: store.get(KEYS.claudeEffort, 'medium'),
   codexModel: store.get(KEYS.codexModel, CODEX_DEFAULT_MODEL), codexEffort: store.get(KEYS.codexEffort, 'medium'),
+  ollamaModel: store.get(KEYS.ollamaModel, ''),
 });
 const shared = (() => {
   let state = read();
@@ -46,7 +47,7 @@ const shared = (() => {
   return {
     get: () => state,
     subscribe(l: () => void) { listeners.add(l); return () => { listeners.delete(l); }; },
-    setEngine: put('engine'), setClaudeModel: put('claudeModel'), setClaudeEffort: put('claudeEffort'), setCodexModel: put('codexModel'), setCodexEffort: put('codexEffort'),
+    setEngine: put('engine'), setClaudeModel: put('claudeModel'), setClaudeEffort: put('claudeEffort'), setCodexModel: put('codexModel'), setCodexEffort: put('codexEffort'), setOllamaModel: put('ollamaModel'),
   };
 })();
 
@@ -79,15 +80,12 @@ interface PickerState {
 
 /** `tools`: the run calls tools (a shot build), so only Ollama models that make tool calls will do. */
 export function useEngine({ tools }: { tools: boolean }): EngineChoice {
-  const { engine, claudeModel, claudeEffort, codexModel, codexEffort } = useSyncExternalStore(shared.subscribe, shared.get);
-  const { setEngine, setClaudeModel, setClaudeEffort, setCodexModel, setCodexEffort } = shared;
+  const { engine, claudeModel, claudeEffort, codexModel, codexEffort, ollamaModel } = useSyncExternalStore(shared.subscribe, shared.get);
+  const { setEngine, setClaudeModel, setClaudeEffort, setCodexModel, setCodexEffort, setOllamaModel } = shared;
   // What this Codex sign-in can use, as its CLI lists them; a model it lacks fails the run.
   const [codexModels, setCodexModels] = useState<readonly CodexModel[]>(CODEX_MODELS);
-  const [ollamaModel, setOllamaModel] = useState(() => store.get(KEYS.ollamaModel, ''));
   const [ollamaModels, setOllamaModels] = useState<OllamaModel[]>([]);
   const [conn, setConn] = useState<Record<ShotEngine, Connection>>({ claude: { state: 'checking' }, codex: { state: 'checking' }, ollama: { state: 'checking' } });
-
-  useEffect(() => { if (ollamaModel) store.set(KEYS.ollamaModel, ollamaModel); }, [ollamaModel]);
 
   useEffect(() => {
     const check = async (which: ShotEngine, probe: () => Promise<Connection>) => {
@@ -102,10 +100,11 @@ export function useEngine({ tools }: { tools: boolean }): EngineChoice {
       return s.available ? { state: 'ok', version: s.version } : { state: 'down', error: s.error };
     });
     check('ollama', async () => {
-      const client = new OllamaClient(), version = await client.version();
-      const models = (await client.models()).filter(m => !tools || m.capabilities.includes('tools'));
+      const client = new OllamaClient(), models = (await client.models()).filter(m => !tools || m.capabilities.includes('tools'));
       setOllamaModels(models);
       setOllamaModel(current => models.some(m => m.name === current) ? current : pickDefaultModel(models));
+      // MLX models run without Ollama; its version is only shown when it is up.
+      const version = await client.version().catch(() => 'MLX only');
       return { state: 'ok', version };
     });
   }, [tools]);
@@ -148,7 +147,7 @@ export function EnginePicker({ choice, disabled, engines = ['claude', 'codex', '
         {p.engine === 'ollama' && (
           <select aria-label={tr('Ollama model')} value={p.ollamaModel} onChange={e => p.setOllamaModel(e.target.value)} disabled={disabled || !p.ollamaModels.length}>
             {!p.ollamaModels.length && <option value="">{p.tools ? tr('No tool-calling models') : tr('No models')}</option>}
-            {p.ollamaModels.map(m => <option key={m.name} value={m.name}>{m.name}{m.capabilities.includes('vision') ? tr(' · sees') : ''}</option>)}
+            {p.ollamaModels.map(m => <option key={m.name} value={m.name}>{m.name.startsWith('mlx:') ? `${m.name.slice(m.name.lastIndexOf('/') + 1)} · MLX` : m.name}{m.capabilities.includes('vision') ? tr(' · sees') : ''}</option>)}
           </select>
         )}
         <span className={`conn ${connection.state}`} title={connection.error}>

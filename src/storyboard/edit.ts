@@ -217,17 +217,14 @@ export function parseCueLines(text: string): { cues: Cue[]; bad: string[] } {
   return { cues, bad };
 }
 
-/** Whether a plan can be accepted: what stands in the way, in words. */
-export function acceptBlockers(doc: StoryboardDoc): string[] {
+/** What is still open in a planned storyboard, in words: empty means the plan is ready to produce. */
+export function planProblems(doc: StoryboardDoc): string[] {
   const findings = doc.review?.findings ?? [], blockers: string[] = [];
   const open = findings.filter(f => f.kind === 'factual' && !f.resolved);
-  if (open.length) blockers.push(`${open.length} factual finding${open.length === 1 ? ' is' : 's are'} still open.`);
+  if (open.length) blockers.push(`${open.length} factual problem${open.length === 1 ? ' is' : 's are'} still open: regenerate the plan to fix ${open.length === 1 ? 'it' : 'them'}, or settle ${open.length === 1 ? 'it' : 'them'} in the Plan tab.`);
   (doc.brief?.misconceptions ?? []).forEach((m, i) => {
-    if (!findings.some(f => f.kind === 'misconception' && f.misconception === i)) blockers.push(`No finding yet on the misconception "${m}".`);
+    if (!findings.some(f => f.kind === 'misconception' && f.misconception === i)) blockers.push(`No educator verdict yet on the misconception "${m}": run the educator review and record its misconceptions.`);
   });
   return blockers;
 }
 
-/** Old saved stamps cannot override a current blocker. */
-export const isPlanAccepted = (doc: StoryboardDoc) => !!doc.review?.accepted
-  && doc.review.accepted.revision === doc.review.revision && acceptBlockers(doc).length === 0;

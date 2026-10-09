@@ -32,13 +32,13 @@ import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { cp, mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { MAX_FEEDBACK, MAX_LOOK_NOTES, MAX_LOOK_REFS, MAX_LOOPS, isDraft, normalizeApplications, type LibraryLook, type LookRunRequest } from '../src/looks/library.ts';
+import { MAX_FEEDBACK, MAX_LOOK_NOTES, MAX_LOOK_REFS, MAX_LOOPS, MIX_LOOKS, isDraft, normalizeApplications, type LibraryLook, type LookRunRequest } from '../src/looks/library.ts';
 import { MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type ShotEngine } from '../src/storyboard/api.ts';
 import type { RestyleLayer } from '../src/storyboard/types.ts';
 import { cutSession, sequenceSource, srcHasWorld } from './blender-shot-store.ts';
 import { runningShotJob, startShowcaseJob } from './shot-job.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
-import { cancelLookJob, lookBusy, lookJobStatus, startAdd, startPropose, startSketch } from './look-library-job.ts';
+import { cancelLookJob, lookActivity, lookBusy, lookJobStatus, startAdd, startMix, startPropose, startSketch } from './look-library-job.ts';
 import { branchVersion, createLibraryLook, deleteLibraryLook, listLibraryLooks, readLibraryLook, showcaseSource, updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 import { addClip, exportFile, finishExport, startExport } from './look-library-export.ts';
@@ -113,6 +113,7 @@ export function looksApi(): Plugin {
             return reply(res, err.status ?? (err instanceof SyntaxError ? 400 : 500), { error: err.message });
           }
         }
+        if (url === '/api/library/jobs' && req.method === 'GET') return reply(res, 200, lookActivity(new Map((await listLibraryLooks()).map(l => [l.id, l.name]))));
         if (!url.startsWith('/api/library/looks')) return next();
         if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });
         try {
@@ -120,6 +121,20 @@ export function looksApi(): Plugin {
             if (req.method === 'GET') return reply(res, 200, await listLibraryLooks());
             if (req.method === 'POST') {
               const b = JSON.parse(await readBody(req)) as Record<string, unknown>;
+              // A mix: made now with the parents' names, its words and parts written by a run on it.
+              if (Array.isArray(b.mix)) {
+                const run = runOf(b);
+                if (b.mix.length < MIX_LOOKS.min || b.mix.length > MIX_LOOKS.max) throw fail(400, `Pick ${MIX_LOOKS.min} or ${MIX_LOOKS.max} looks to mix.`);
+                const parents = await Promise.all(b.mix.map(async (m: { look?: unknown; version?: unknown }) => {
+                  const look = await readLibraryLook(String(m?.look));
+                  return { look, version: versionOf(look, String(m?.version)) };
+                }));
+                if (new Set(parents.map(p => p.look.id)).size < parents.length) throw fail(400, 'Pick each look once.');
+                const names = parents.map(p => p.look.name).join(' × ');
+                const look = await createLibraryLook(names.slice(0, 80), `Mix: ${names}.`, []);
+                const ask = typeof b.ask === 'string' ? b.ask.slice(0, MAX_FEEDBACK).trim() : '';
+                return reply(res, 202, { look, job: startMix({ ...run, look, parents, ...(ask && { ask }) }) });
+              }
               const name = text(b.name, 80, 'name').trim();
               if (!name) throw fail(400, 'Give the look a name.');
               return reply(res, 200, await createLibraryLook(name, text(b.notes ?? '', MAX_LOOK_NOTES, 'notes'), refsOf(b.refs ?? [])));

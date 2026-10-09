@@ -15,10 +15,11 @@ import { DOMAINS, PERSPECTIVES } from './propose.ts';
 import { exportLibrary, type LibraryExportProgress, type LibraryExportResult } from './export-library.ts';
 import { EngineMenu, EngineNote, store, useEngine } from '../storyboard/engine.tsx';
 import { took, usd } from '../storyboard/run-state.tsx';
+import { ActivityButton, ActivityNotes, useActivity } from '../storyboard/Activity.tsx';
 import { FRAME_H, FRAME_W, drawSketch } from '../storyboard/sketches/index.ts';
 import { FAMILY_LABEL, type StoryboardDoc } from '../storyboard/types.ts';
 import {
-  SHOWCASE_SIZE, currentVersion, isDraft, libraryApi, showcaseBoard, showcaseDoc,
+  MIX_LOOKS, SHOWCASE_SIZE, currentVersion, isDraft, libraryApi, showcaseBoard, showcaseDoc,
   type LibraryLook, type LibraryLookSummary, type LookApplication, type LookJobDone, type LookJobStatus, type LookVersion,
 } from './library.ts';
 
@@ -45,6 +46,68 @@ function Loop({ doc, index, playing }: { doc: StoryboardDoc; index: number; play
     return () => cancelAnimationFrame(frame);
   }, [doc, index, playing]);
   return <canvas ref={canvas} width={FRAME_W / 3} height={FRAME_H / 3} className="look-loop" />;
+}
+
+/** One drawn application at full size: play, pause, scrub, step through the others. */
+function AppDetail({ doc, apps, index, onIndex, onClose }: { doc: StoryboardDoc; apps: LookApplication[]; index: number; onIndex(i: number): void; onClose(): void }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const s = doc.scenes[index], d = s.end - s.start, a = apps[index];
+  const [playing, setPlaying] = useState(true);
+  const [t, setT] = useState(0);
+  const time = useRef(0);
+  useEffect(() => { time.current = 0; setT(0); }, [index]);
+  useEffect(() => {
+    const c = canvas.current?.getContext('2d');
+    if (!c) return;
+    if (!playing) { drawSketch(c, doc, index, time.current / d); return; }
+    let frame = 0, last = performance.now();
+    const tick = (now: number) => {
+      time.current = (time.current + (now - last) / 1000) % d;
+      last = now;
+      drawSketch(c, doc, index, time.current / d);
+      setT(time.current);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [doc, index, playing, d]);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      else if (e.key === ' ') { e.preventDefault(); setPlaying(p => !p); }
+      else if (e.key === 'ArrowRight') onIndex((index + 1) % apps.length);
+      else if (e.key === 'ArrowLeft') onIndex((index - 1 + apps.length) % apps.length);
+    };
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  }, [index, apps.length, onIndex, onClose]);
+  const seek = (v: number) => {
+    time.current = v; setT(v); setPlaying(false);
+    const c = canvas.current?.getContext('2d');
+    if (c) drawSketch(c, doc, index, v / d);
+  };
+  return (
+    <div className="look-detail-backdrop" onClick={e => e.target === e.currentTarget && onClose()}>
+      <div className="look-detail" role="dialog" aria-modal="true" aria-label={a.title}>
+        <div className="look-detail-head">
+          <strong>{a.title}</strong>
+          <span className="hint">{a.perspective} · {a.domain} · {index + 1} / {apps.length}</span>
+          <div className="spacer" />
+          <button type="button" className="icon-btn" aria-label={tr('Previous')} onClick={() => onIndex((index - 1 + apps.length) % apps.length)}>‹</button>
+          <button type="button" className="icon-btn" aria-label={tr('Next')} onClick={() => onIndex((index + 1) % apps.length)}>›</button>
+          <button type="button" className="icon-btn" aria-label={tr('Close')} onClick={onClose}>×</button>
+        </div>
+        <canvas ref={canvas} width={FRAME_W} height={FRAME_H} className="look-detail-canvas" onClick={() => setPlaying(p => !p)} />
+        <div className="look-detail-controls">
+          <button type="button" className="quiet" onClick={() => setPlaying(p => !p)}>{playing ? tr('Pause') : tr('Play')}</button>
+          <input type="range" min={0} max={d} step={0.01} value={t} onChange={e => seek(Number(e.target.value))} aria-label={tr('Time')} />
+          <span className="hint">{t.toFixed(1)} / {d.toFixed(1)} s</span>
+        </div>
+        <p className="look-detail-brief">{a.brief}</p>
+        {a.note && <p className="hint">{tr('Asked: “')}{a.note}”</p>}
+      </div>
+    </div>
+  );
 }
 
 /** An application as planned: editable while its version is a draft. */
@@ -249,14 +312,20 @@ function Spec({ v }: { v: LookVersion }) {
 export default function LooksPage() {
   const choice = useEngine({ tools: false });
   const [looks, setLooks] = useState<LibraryLookSummary[] | null>(null);
+  const [detail, setDetail] = useState<number | null>(null);
+  const activity = useActivity('looks', libraryApi.activity);
   const [id, setId] = useState(() => new URLSearchParams(location.search).get('look') ?? '');
   const [look, setLook] = useState<LibraryLook | null>(null);
   const [versionId, setVersionId] = useState('');
+  useEffect(() => setDetail(null), [id, versionId]);
   const [status, setStatus] = useState<LookJobStatus>({ job: null, last: null });
   /** The storyboard (a look's showcase is one) Blender is building in 3D, if any. */
   const [building3d, setBuilding3d] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [newName, setNewName] = useState('');
+  /** Looks picked to mix into a new one, while mixing (?mix= opens it, with the looks listed in it picked). */
+  const [mixing, setMixing] = useState<string[] | null>(() => { const m = new URLSearchParams(location.search).get('mix'); return m === null ? null : m.split(',').filter(Boolean).slice(0, MIX_LOOKS.max); });
+  const [mixAsk, setMixAsk] = useState('');
   const [ask, setAsk] = useState('');
   const [feedback, setFeedback] = useState('');
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -347,6 +416,21 @@ export default function LooksPage() {
     await loadList();
     setId(made.id);
   });
+  const stopMixing = () => {
+    setMixing(null);
+    const url = new URL(location.href);
+    url.searchParams.delete('mix');
+    history.replaceState(null, '', url);
+  };
+  const pickToMix = (look: string) => setMixing(all => !all ? all : all.includes(look) ? all.filter(x => x !== look) : all.length < MIX_LOOKS.max ? [...all, look] : all);
+  const mixed = (mixing ?? []).flatMap(m => looks?.find(l => l.id === m) ?? []);
+  const mix = () => act(async () => {
+    const { look: made } = await libraryApi.mix({ ...run, looks: mixed.map(l => ({ look: l.id, version: l.version })), ...(mixAsk.trim() && { ask: mixAsk.trim() }) });
+    stopMixing();
+    setMixAsk('');
+    await loadList();
+    setId(made.id);
+  });
   const edit = (change: { notes?: string; refs?: string[]; applications?: LookApplication[] }) => act(async () => {
     if (!look || !v) return;
     setLook(await libraryApi.edit(look.id, { version: v.id, ...change }));
@@ -388,6 +472,7 @@ export default function LooksPage() {
           <a href="/looks.html" aria-current="page">{tr('Looks')}</a>
           <a href="/look-lab.html">{tr('Look lab')}</a>
         </nav>
+        <ActivityButton state={activity} doc={null} scope={tr('the look library')} />
         <div className="spacer" />
         <EngineMenu />
         <SettingsMenu />
@@ -399,9 +484,23 @@ export default function LooksPage() {
             <input value={newName} onChange={e => setNewName(e.target.value)} placeholder={tr('New look\'s name')} aria-label={tr('New look\'s name')} />
             <button className="go" disabled={!newName.trim()}>{tr('New look')}</button>
           </form>
+          {mixing ? <div className="looks-mix" role="group" aria-label={tr('Mix looks')}>
+            <div className="field-label">{tr('Mix looks')}<span>{tr('Pick')} {MIX_LOOKS.min} {tr('or')} {MIX_LOOKS.max} {tr('in the list below')}</span></div>
+            <p className="looks-mix-picked">{mixed.length ? mixed.map(l => l.name).join(' × ') : tr('None picked yet')}</p>
+            <textarea rows={3} value={mixAsk} onChange={e => setMixAsk(e.target.value)} aria-label={tr('What to take from each')}
+              placeholder={tr('Optional. e.g. The cel shading and outlines from one, the palette and white grid from the other.')} />
+            <EngineNote choice={choice} />
+            <p className="hint">{tr('The mix is a new look with its own words and parts and no pictures; then propose its showcase and draw it like any look.')}</p>
+            <div className="actions">
+              <button className="go" disabled={mixed.length < MIX_LOOKS.min || !choice.ready} onClick={mix}>{tr('Mix into a new look')}</button>
+              <button className="quiet" onClick={stopMixing}>{tr('Cancel')}</button>
+            </div>
+          </div> : <button type="button" className="quiet looks-mix-start" onClick={() => setMixing(id ? [id] : [])}>{tr('Mix looks into a new one…')}</button>}
           <ExportLibrary />
           {looks?.map(l => (
-            <button key={l.id} type="button" className={`looks-item${l.id === id ? ' on' : ''}`} onClick={() => setId(l.id)}>
+            <button key={l.id} type="button" className={`looks-item${mixing ? (mixing.includes(l.id) ? ' picked' : '') : l.id === id ? ' on' : ''}`}
+              aria-pressed={mixing ? mixing.includes(l.id) : undefined} onClick={() => mixing ? pickToMix(l.id) : setId(l.id)}>
+              {mixing && <span className="looks-mix-mark" aria-hidden="true">{mixing.includes(l.id) ? mixing.indexOf(l.id) + 1 : ''}</span>}
               <LookPreview look={l} playing={playing} />
               <span className="looks-name">{l.name}</span>
               <span className="hint">{l.versions} {tr('version')}{l.versions === 1 ? '' : 's'}{l.current ? ` · ${l.current} current` : ''}{building3d === showcaseBoard(l.id) && <span className="busy3d"> {tr('· building in 3D')}</span>}</span>
@@ -439,13 +538,16 @@ export default function LooksPage() {
               <section className="looks-direction">
                 <div className="field-label">{tr('Art direction')}<span>{draft ? tr('Words and pictures: what every frame in this look is.') : `${v.id} is ${v.sketch ? 'drawn' : 'built'} and kept as it is.`}</span></div>
                 {draft
-                  ? <textarea key={v.id} defaultValue={v.notes} rows={6} disabled={busy} onBlur={e => e.target.value !== v.notes && edit({ notes: e.target.value })}
+                  ? <textarea key={`${v.id}:${v.notes.length}:${v.notes.slice(-24)}`} defaultValue={v.notes} rows={6} disabled={busy} onBlur={e => e.target.value !== v.notes && edit({ notes: e.target.value })}
                     placeholder={tr('e.g. Two-ink risograph print of isometric 3D dioramas: warm off-white paper, ink blue #2B4C9B and fluorescent pink #FF4F9A, shading as coarse grain, no gradients; thick even outlines; condensed grotesque type set small.')} />
                   : <p className="looks-notes">{v.notes || <span className="hint">{tr('No words: the pictures are the look.')}</span>}</p>}
                 {draft
                   ? <RefStrip refs={v.refs} onChange={refs => edit({ refs })} label={tr('Look pictures')} max={8} />
                   : <div className="refs">{v.refs.map(r => <a key={r} className="ref" href={`/scenes/${r}`} target="_blank" rel="noreferrer"><img src={`/scenes/${r}`} alt="" /></a>)}</div>}
                 {!draft && <div className="actions"><button className="quiet" onClick={branch} disabled={busy}>{tr('Change the words or pictures (new version)')}</button></div>}
+                {job?.kind === 'mix' && <div className="actions"><span className="hint" role="status">{tr('Mixing: writing its words and parts')} ({job.phase}) · {took((now - job.started) / 1000)}</span>
+                  <button className="quiet" onClick={() => act(() => libraryApi.cancel(id))}>{tr('Stop')}</button></div>}
+                {!job && lastHere?.kind === 'mix' && <p className={lastHere.ok ? 'hint' : 'error'}>{lastHere.ok ? `${tr('Mixed in')} ${took(lastHere.seconds)}${lastHere.cost ? ` · ≈ ${usd(lastHere.cost)} at API prices` : ''}. ${tr('Next: propose its showcase.')}` : lastHere.error}</p>}
                 <Spec v={v} />
               </section>
 
@@ -495,7 +597,7 @@ export default function LooksPage() {
                       {v.applications.map((a, i) => (
                         <figure key={a.id} className="look-app">
                           {v.sketch!.scenes[a.id]
-                            ? <Loop doc={doc} index={i} playing={playing} />
+                            ? <button type="button" className="look-loop-open" onClick={() => setDetail(i)} aria-label={`Open ${a.title}`}><Loop doc={doc} index={i} playing={playing} /></button>
                             : <div className="look-loop empty-loop">{job?.drawing.includes(a.id) ? tr('Drawing…') : v.sketch!.failed?.find(f => f.scene === a.id)?.error ?? tr('Not drawn yet')}</div>}
                           <figcaption>
                             <strong>{a.title}</strong>
@@ -507,6 +609,12 @@ export default function LooksPage() {
                         </figure>
                       ))}
                     </div>
+                  )}
+                  {v.sketch && detail !== null && v.applications[detail] && v.sketch.scenes[v.applications[detail].id] && (
+                    <AppDetail doc={doc} apps={v.applications} index={detail} onClose={() => setDetail(null)}
+                      onIndex={i => { const drawn = v.applications.map((x, k) => [x, k] as const).filter(([x]) => v.sketch!.scenes[x.id]).map(([, k]) => k);
+                        const step = (i - detail + v.applications.length) % v.applications.length === 1 ? 1 : -1;
+                        let k = detail; do { k = (k + step + v.applications.length) % v.applications.length; } while (!drawn.includes(k) && k !== detail); setDetail(k); }} />
                   )}
                   {!draft && <AddApp v={v} draft={false} busy={busy} ready={choice.ready} job={job} last={lastHere} now={now} onAdd={addApp} />}
                   <div className="looks-run">
@@ -542,6 +650,7 @@ export default function LooksPage() {
           )}
         </main>
       </div>
+      <ActivityNotes state={activity} doc={null} />
     </div>
   );
 }

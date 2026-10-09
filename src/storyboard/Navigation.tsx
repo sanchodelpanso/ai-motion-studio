@@ -1,6 +1,6 @@
 import { tr } from '../i18n/index.ts';
 import { useUIState } from './ui-state.tsx';
-import { type CSSProperties } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
 
 export const WORKSPACES = [
@@ -17,8 +17,74 @@ export const WORKSPACES = [
   { id: 'final', label: tr('Final review') },
   { id: 'export', label: tr('Export') },
   { id: 'production', label: tr('Production notes') },
+  { id: 'history', label: tr('History') },
+  { id: 'technical', label: tr('Technical details') },
 ] as const;
 export type Workspace = typeof WORKSPACES[number]['id'];
+
+const WORKSPACE_ICONS: Record<Workspace, ReactNode> = {
+  review: <><rect x="3" y="4" width="18" height="14" rx="2" /><path d="m10 8 5 3-5 3ZM8 21h8" /></>,
+  plan: <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V2h6v2M9 9h6M9 13h6M9 17h4" /></>,
+  sketch: <><path d="m4 16-1 5 5-1L20 8l-4-4ZM13 7l4 4M3 21h18" /></>,
+  animatic: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4m-7-7-4 3 4 3Z" /></>,
+  sequence: <path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5M12 12v10" />,
+  voice: <><rect x="9" y="2" width="6" height="13" rx="3" /><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" /></>,
+  sound: <path d="M3 10v4M7 6v12M12 3v18M17 6v12M21 10v4" />,
+  look: <><path d="M21 12a9 9 0 1 0-9 9h1a2 2 0 0 0 1-3.7 1.8 1.8 0 0 1 1-3.3h4a2 2 0 0 0 2-2Z" /><circle cx="7" cy="10" r=".8" /><circle cx="10" cy="6.5" r=".8" /><circle cx="15" cy="7" r=".8" /></>,
+  thumbnails: <><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8" cy="9" r="1.5" /><path d="m3 17 5-5 4 4 4-5 5 6" /></>,
+  tags: <><path d="M3 3h8l10 10-8 8L3 11Z" /><circle cx="7.5" cy="7.5" r="1" /></>,
+  final: <><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6Zm-4 10 3 3 5-6" /></>,
+  export: <path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5" />,
+  production: <><path d="M5 3h14v13l-5 5H5Zm9 18v-5h5M8 7h8M8 11h8" /></>,
+  history: <><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3" /></>,
+  technical: <><path d="m8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18" /></>,
+};
+
+/** Compact workspace tabs; the separate tooltip stays outside the scrolling rail. */
+export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen }: { value: Workspace; onChange(value: Workspace): void; boardTitle: string; detailsOpen: boolean }) {
+  const [tip, setTip] = useState<{ id: string; label: string; top: number; left: number } | null>(null);
+  const showTip = (button: HTMLButtonElement, item: { id: string; label: string }) => {
+    const rect = button.getBoundingClientRect();
+    setTip({ ...item, top: Math.min(window.innerHeight - 24, Math.max(76, rect.top + rect.height / 2)), left: rect.right + 12 });
+  };
+  return <div className="workspace-rail">
+    <div className="workspace-rail-board">
+      <button type="button" className="storyboard-details-toggle" aria-label={tr('About this storyboard')} aria-haspopup="dialog" aria-expanded={detailsOpen}
+        aria-controls="storyboard-details" popoverTarget="storyboard-details"
+        onMouseEnter={e => showTip(e.currentTarget, { id: 'board', label: boardTitle })} onMouseLeave={() => setTip(null)}
+        onFocus={e => showTip(e.currentTarget, { id: 'board', label: boardTitle })} onBlur={() => setTip(null)}
+        onClick={() => setTip(null)} onKeyDown={e => { if (e.key === 'Escape') setTip(null); }}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M3 9h18M9 9v12M13 13h4M13 17h4" /></svg>
+      </button>
+    </div>
+    <div className="workspace-rail-tabs" role="tablist" aria-label={tr('Storyboard workspaces')} aria-orientation="vertical" onScroll={e => {
+      const focused = document.activeElement;
+      const item = WORKSPACES.find(w => focused?.id === `workspace-tab-${w.id}`);
+      if (item && focused instanceof HTMLButtonElement && e.currentTarget.contains(focused)) showTip(focused, item);
+      else setTip(null);
+    }}>
+      {WORKSPACES.map((item, index) => <button key={item.id} type="button" role="tab" id={`workspace-tab-${item.id}`}
+        aria-label={item.label} aria-selected={value === item.id} aria-controls={`workspace-panel-${item.id}`}
+        aria-describedby={tip?.id === item.id ? 'workspace-rail-tooltip' : undefined} tabIndex={value === item.id ? 0 : -1}
+        onMouseEnter={e => showTip(e.currentTarget, item)} onMouseLeave={() => setTip(null)}
+        onFocus={e => showTip(e.currentTarget, item)} onBlur={() => setTip(null)}
+        onClick={() => onChange(item.id)} onKeyDown={e => {
+          if (e.key === 'Escape') { setTip(null); return; }
+          const next = e.key === 'ArrowDown' ? (index + 1) % WORKSPACES.length
+            : e.key === 'ArrowUp' ? (index + WORKSPACES.length - 1) % WORKSPACES.length
+              : e.key === 'Home' ? 0 : e.key === 'End' ? WORKSPACES.length - 1 : -1;
+          if (next < 0) return;
+          e.preventDefault();
+          onChange(WORKSPACES[next].id);
+          document.getElementById(`workspace-tab-${WORKSPACES[next].id}`)?.focus({ preventScroll: true });
+          document.getElementById(`workspace-tab-${WORKSPACES[next].id}`)?.scrollIntoView({ block: 'nearest' });
+        }}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">{WORKSPACE_ICONS[item.id]}</svg>
+      </button>)}
+    </div>
+    {tip && !detailsOpen && <span id="workspace-rail-tooltip" role="tooltip" className="workspace-rail-tooltip" style={{ top: tip.top, left: tip.left }}>{tip.label}</span>}
+  </div>;
+}
 
 /** Roving focus keeps a tab set to one stop in the keyboard's Tab order. */
 export function Tabs<T extends string>({ id, label, items, value, onChange }: {
@@ -36,6 +102,48 @@ export function Tabs<T extends string>({ id, label, items, value, onChange }: {
         document.getElementById(`${id}-tab-${items[next].id}`)?.focus();
       }}>{item.label}</button>)}
   </div>;
+}
+
+/** A workspace's views as tabs (when it has several), the buttons that open its side panels, and what it holds as a tooltip on ⓘ. */
+export function ViewToolbar<T extends string>({ tabs, help, helpLabel, children }: {
+  tabs?: { id: string; label: string; items: readonly { id: T; label: string }[]; value: T; onChange(value: T): void };
+  help: string; helpLabel: string; children?: ReactNode;
+}) {
+  return <div className="view-toolbar">
+    {tabs ? <Tabs<T> {...tabs} /> : <span />}
+    <div className="view-toolbar-actions">
+      {children}
+      <button type="button" className="view-help" aria-label={helpLabel} data-tooltip={help}>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" /><path d="M10 9.25v4M10 6.5h.01" /></svg>
+      </button>
+    </div>
+  </div>;
+}
+
+/** Opens a side panel: its icon and name, then a pulse while it works or a count waiting in it. */
+export function PanelToggle({ panel, open, onToggle, icon, label, busy, busyTitle, count, countTitle }: {
+  panel: string; open: boolean; onToggle(): void; icon: ReactNode; label: string;
+  busy?: boolean; busyTitle?: string; count?: number; countTitle?: string;
+}) {
+  return <button type="button" className="panel-toggle" aria-expanded={open} aria-controls={panel} onClick={onToggle}>
+    <svg viewBox="0 0 20 20" aria-hidden="true">{icon}</svg>
+    {label}
+    {busy ? <span className="panel-toggle-busy" title={busyTitle} /> : count ? <span className="panel-toggle-count" title={countTitle}>{count}</span> : null}
+  </button>;
+}
+
+/**
+ * A panel on the right, over the workspace: what it belongs to, its name and a close button, then its content.
+ * Hidden rather than unmounted when closed, so work it follows keeps being followed.
+ */
+export function SidePanel({ id, kicker, title, open, onClose, closeLabel, children }: {
+  id: string; kicker: string; title: string; open: boolean; onClose(): void; closeLabel: string; children: ReactNode;
+}) {
+  return <aside id={id} className="scene-comments tool-panel" aria-labelledby={`${id}-h`} hidden={!open}>
+    <div className="comments-head"><div><p className="scene-block-label">{kicker}</p><h3 id={`${id}-h`}>{title}</h3></div>
+      <button className="comments-close" aria-label={closeLabel} title={closeLabel} onClick={onClose}>×</button></div>
+    {children}
+  </aside>;
 }
 
 /** A chip in the right half of the strip opens its tooltip leftwards, so it stays on screen. */

@@ -17,7 +17,6 @@ import { during } from './activity.ts';
 import { hold } from './busy.ts';
 import { earlierVideos, loadGuidance } from './learning.ts';
 import { explainFailure } from './limits.ts';
-import { sketchStale } from './mock-job.ts';
 import { append, clientFor, readRevisions, serially, startRevisions } from './plan-review.ts';
 import { RENDERS_DIR } from './scene-store.ts';
 import { changeReviews, readSpecialistReviews } from './specialist-review.ts';
@@ -176,7 +175,6 @@ export function keepRegeneration(board: string, id: string, revision: number) {
     const at = Date.now();
     await changeRegenerations(board, all => all.map(x => x.id === id ? { ...x, kept: { at, revision: n } } : x));
     await changeReviews(board, all => all.map(v => !v.notes ? v : { ...v, notes: v.notes.map(note => applied.has(`${v.id}/${note.id}`) ? { ...note, applied: { at, revision: n } } : note) }));
-    sketchStale(board);
     return saved.doc;
   });
 }

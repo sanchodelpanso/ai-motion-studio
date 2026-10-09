@@ -1,7 +1,7 @@
 // Sketching a storyboard's mock in the API process, so it carries on when the page closes. A cheap model writes a
 // few scenes' mock plans to a call (src/storyboard/mock-plan.ts); each plan is checked, sent back once with what
 // was wrong, compiled, run in the sandbox and saved into the storyboard as soon as it lands, so the board fills in
-// while the rest are planned. One run per storyboard; scenes edited while it runs are sketched again after it.
+// while the rest are planned. One run per storyboard, started only by the creator; edits never start one.
 import type { MockDone, MockJob, MockRequest, ShotEngine } from '../src/storyboard/api.ts';
 import { transitionOf } from '../src/storyboard/animatic.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
@@ -18,7 +18,7 @@ import { NodeCodexClient } from './codex-cli.ts';
 import { explainFailure } from './limits.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 
-/** What sketches by default: fast and cheap, since a scene is sketched again whenever it changes. */
+/** What sketches by default: fast and cheap, since a scene is sketched again whenever the creator asks. */
 export const MOCK_ENGINE = { engine: 'claude' as ShotEngine, model: 'sonnet', effort: 'low' };
 /** Replies sent back with what was wrong before a scene is given up on. */
 const REPAIRS = 1;
@@ -32,8 +32,6 @@ interface Sketched { plan: MockScene; code: string; issues: string[] }
 
 const jobs = new Map<string, Live>();
 const lasts = new Map<string, MockDone>();
-/** Boards with scenes edited while their run was going: their stale scenes are sketched when it ends. */
-const pending = new Set<string>();
 
 const publicJob = ({ controller: _, cost: __, ...j }: Live): MockJob => ({ ...j, drawing: [...j.drawing], done: [...j.done], failed: [...j.failed] });
 const strip = ({ previous: _, ...a }: Animatic): Omit<Animatic, 'previous'> => a;
@@ -76,7 +74,6 @@ export function startMockJob(input: MockJobInput): MockJob {
   const finish = (done: Pick<MockDone, 'ok' | 'error'>) => {
     lasts.set(doc.id, { id: current.id, board: doc.id, finished: Date.now(), seconds: (Date.now() - current.started) / 1000, drawn: current.done.length, failed: [...current.failed], ...(current.cost && { cost: current.cost }), ...done });
     jobs.delete(doc.id);
-    if (pending.delete(doc.id)) sketchStale(doc.id, input.onSaved);
   };
 
   // The run's first save keeps the animatic as it was, to go back to; saves run one after another.
@@ -156,17 +153,6 @@ export function startMockJob(input: MockJobInput): MockJob {
   return publicJob(current);
 }
 
-/**
- * Sketch the scenes of `board` whose sketch is missing or out of date, after an edit: now, or when the run going
- * on it ends. A board whose animatic was drawn in code or produced in its look keeps it; its scenes say they changed.
- */
-export function sketchStale(board: string, onSaved?: (board: string) => void) {
-  if (jobs.has(board)) { pending.add(board); return; }
-  readStoryboard(board).then(doc => {
-    if (sketchable(doc) && staleScenes(doc).length) startMockJob({ doc, stale: true, ...(onSaved && { onSaved }) });
-  }).catch(e => console.warn(`Sketching the changed scenes of "${board}" did not start: ${(e as Error).message}`));
-}
-
 /** A scene's mock plan fixed by hand: checked, compiled and saved, and kept until the scene itself changes. */
 export async function saveMockScene(board: string, sceneId: string, raw: unknown, expected: { revision: number; at: number; hash: string }): Promise<StoryboardDoc> {
   if (jobs.has(board)) throw fail(409, 'Its sketch is being drawn. Wait for it or stop it first.');
@@ -188,11 +174,8 @@ export async function saveMockScene(board: string, sceneId: string, raw: unknown
     const at = Math.max(Date.now(), before.at + 1), a = now.animatic!;
     // A hand fix is kept even when things in it still overlap: they show as its issues.
     const entry: MockPlanEntry = { plan, hash: expected.hash, at, hand: true, ...(issues.length && { issues }) };
-    const review = now.review ? { ...now.review } : undefined;
-    if (review) delete review.accepted;
     return {
       ...now, animatic: { ...a, scenes: { ...a.scenes, [sceneId]: code } },
-      ...(review && { review }),
       mockPlan: { ...now.mockPlan!, at, scenes: { ...now.mockPlan!.scenes, [sceneId]: entry },
         corrections: [...(now.mockPlan?.corrections ?? []), { scene: sceneId, revision: expected.revision, at, before: before.plan, after: plan }] },
     };
@@ -203,7 +186,6 @@ export async function saveMockScene(board: string, sceneId: string, raw: unknown
 export function cancelMockJob(board: string) {
   const job = jobs.get(board);
   if (!job) return false;
-  pending.delete(board);
   job.controller.abort();
   return true;
 }

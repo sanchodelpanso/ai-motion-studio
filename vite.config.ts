@@ -41,7 +41,9 @@ export default defineConfig(({ command }) => ({
     // Blender shots save their .blend and simulation caches as they are built: nothing the page imports.
     watch: { ignored: ['**/renders/**', '**/blender/shots/**'] },
     // Agents talk to a local Ollama through the dev server, so the browser needs no CORS setup.
-    proxy: { '/ollama': { target: ollamaTarget(), changeOrigin: true, rewrite: path => path.replace(/^\/ollama/, '') } },
+    proxy: { '/ollama': { target: ollamaTarget(), changeOrigin: true, rewrite: path => path.replace(/^\/ollama/, '') },
+      // Local models run directly with MLX (tools/mlx-server.ts).
+      '/mlx': { target: process.env.MLX_URL ?? 'http://127.0.0.1:8090', changeOrigin: true, rewrite: path => path.replace(/^\/mlx/, '') } },
   },
   build: {
     // three.js alone is ~620 kB minified; the studio is a desktop authoring tool.

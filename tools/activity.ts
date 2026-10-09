@@ -37,7 +37,7 @@ export function activityOf(board: string): ActivityStatus {
     phase: `${nb.job.phase}${nb.job.attempt > 1 ? ` (try ${nb.job.attempt})` : ''}`, progress: { done: nb.job.scenes, unit: 'scenes written' } });
   if (nb.last) add({ id: nb.last.id, kind: 'board', ...(nb.last.name && { board: nb.last.name }), title: 'Writing a new storyboard', finished: nb.last.finished,
     ok: nb.last.ok, seconds: nb.last.seconds, ...(nb.last.cost && { cost: nb.last.cost }), ...(nb.last.error && { error: nb.last.error }),
-    ...(nb.last.ok && { summary: `“${nb.last.title}”, ${nb.last.scenes} scenes${nb.last.animating ? '; its animatic is being drawn' : ''}.` }) });
+    ...(nb.last.ok && { summary: `“${nb.last.title}”, ${nb.last.scenes} scenes.` }) });
 
   // One agent run at a time: a shot, the whole-video sequence or a look test. Its job stays set once it has ended.
   const shot = shotJobStatus(Number.MAX_SAFE_INTEGER);

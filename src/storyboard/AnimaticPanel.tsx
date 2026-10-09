@@ -1,9 +1,9 @@
 import { tr } from '../i18n/index.ts';
 import { Disclosure, Help, useUIState } from './ui-state.tsx';
 // The 2D animatic as a sketch: a plain mock of every scene, planned by a cheap model as objects and timed steps and
-// compiled into canvas code (src/storyboard/mock-plan.ts), to review the explanation by. A new storyboard is
-// sketched as soon as it is saved, and a scene is sketched again whenever an edit changes it; here the sketch is
-// drawn again with a direction, whole or one scene, a scene's mock plan fixed by hand, or the previous one put
+// compiled into canvas code (src/storyboard/mock-plan.ts), to review the explanation by. Nothing is
+// sketched on its own: the creator generates it here, and a scene an edit changed says so until it is sketched
+// again. Here the sketch is drawn with a direction, whole or one scene, a scene's mock plan fixed by hand, or the previous one put
 // back. Its look is chosen in Look & style; the 3D shots and the whole video in Blender are built from its frames.
 import { useEffect, useState } from 'react';
 import { animaticApi, mockApi, type MockStatus } from './api.ts';
@@ -16,7 +16,7 @@ const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'sh
 
 /**
  * The sketch being drawn for `board`, followed until it ends; the storyboard reloads itself as scenes are saved.
- * It is checked again when the board changes, since an edit starts a sketch of its own.
+ * It is checked again when the board changes.
  */
 export function useSketch(board: string, revision: number) {
   const [status, setStatus] = useState<MockStatus>({ job: null, last: null });

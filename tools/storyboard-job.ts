@@ -2,8 +2,8 @@
 // chosen engine writes it as one JSON object from the planning instructions and the guidance in library/learning
 // (read fresh, and stamped on the board with a hash); it is normalized (src/storyboard/generate.ts), sent back once
 // or twice with what was wrong if it cannot be used, and saved as storyboards/<id>.json under a name of its own,
-// with the brief, an empty review and the first entry of its revision log. Then its mock is sketched (mock-job.ts),
-// cheaply, scene by scene, while the page shows it. The specialists (specialist-review.ts) review it only when the
+// with the brief, an empty review and the first entry of its revision log. Its mock is sketched (mock-job.ts) only
+// when the creator asks, in the Sketch tab. The specialists (specialist-review.ts) review it only when the
 // creator asks, in the Plan tab.
 import type { BoardDone, BoardJob, BoardJobRequest, BoardStatus } from '../src/storyboard/api.ts';
 import { PLANNING_VERSION, boardPrompt, extractJson, freeBoardId, normalizeBoard, repairPrompt } from '../src/storyboard/generate.ts';
@@ -16,7 +16,6 @@ import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { earlierVideos, loadGuidance } from './learning.ts';
 import { explainFailure } from './limits.ts';
-import { startMockJob } from './mock-job.ts';
 import { startRevisions } from './plan-review.ts';
 import { listStoryboards, updateStoryboard } from './storyboard-store.ts';
 import { hold } from './busy.ts';
@@ -42,10 +41,8 @@ export interface BoardJobInput extends Omit<BoardJobRequest, 'looks'> {
   lookPicks?: LookPick[];
   /** The engine's client, replaceable by a scripted one in tests. */
   client?: ChatClient;
-  /** Told when the new storyboard is saved, and as its sketch is. */
+  /** Told when the new storyboard is saved. */
   onSaved?(name: string): void;
-  /** Sketch its mock once it is saved (the default). */
-  animate?: boolean;
 }
 
 export function startBoardJob(input: BoardJobInput): BoardJob {
@@ -101,14 +98,7 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
           await updateStoryboard(id, () => doc);
           await startRevisions(id, doc.scenes, 'plan', doc.guidance);
           input.onSaved?.(id);
-          let animating = false;
-          if (input.animate !== false) {
-            try {
-              startMockJob({ doc, ...(input.onSaved && { onSaved: input.onSaved }) });
-              animating = true;
-            } catch { /* the board is saved; its sketch can be drawn from the page */ }
-          }
-          finish({ ok: true, name: id, title: doc.title, scenes: doc.scenes.length, duration: doc.duration, animating, ...(cost && { cost }) });
+          finish({ ok: true, name: id, title: doc.title, scenes: doc.scenes.length, duration: doc.duration, ...(cost && { cost }) });
           return;
         }
         errors = result.errors;

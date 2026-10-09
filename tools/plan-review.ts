@@ -8,9 +8,9 @@ import { applyPreparation, preparePrompt, readPreparation, type Preparation } fr
 import { RENDERS_DIR } from './scene-store.ts';
 import path from 'node:path';
 import type { ShotEngine } from '../src/storyboard/api.ts';
-import { acceptBlockers, applySceneEdit, planChanges, sceneChanges, type SceneEdit } from '../src/storyboard/edit.ts';
+import { applySceneEdit, planChanges, sceneChanges, type SceneEdit } from '../src/storyboard/edit.ts';
 import { extractJson, normalizeScene, repairPrompt, rewritePrompt } from '../src/storyboard/generate.ts';
-import { BOARD_NAME, FINDING_KINDS, MAX_NOTE_CHARS, carryProduction, durationOf, type Finding, type FindingKind, type Revision, type RevisionLog, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
+import { BOARD_NAME, FINDING_KINDS, MAX_NOTE_CHARS, carryProduction, durationOf, type CommentSection, type Finding, type FindingAnchor, type FindingKind, type Revision, type RevisionLog, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';
 import type { ClaudeEffort } from '../src/agents/claude.ts';
@@ -21,7 +21,6 @@ import { NodeCodexClient } from './codex-cli.ts';
 import { earlierVideos, loadGuidance, readGuidanceSnapshot } from './learning.ts';
 import type { GuidanceStamp, RewriteOrigin } from '../src/storyboard/types.ts';
 import { explainFailure } from './limits.ts';
-import { sketchStale } from './mock-job.ts';
 import { STORYBOARDS_DIR, readStoryboard, updateStoryboard } from './storyboard-store.ts';
 
 export const REVISIONS_DIR = path.join(STORYBOARDS_DIR, 'revisions');
@@ -79,7 +78,7 @@ export function serially<T>(board: string, work: () => Promise<T>): Promise<T> {
  * as the next revision with what it changed, and the scene sketched again. A board planned before reviews had a
  * log starts one here, with the plan as it was.
  */
-export function editPlan(board: string, o: { parent: number; scene: string; edit: SceneEdit; author: 'creator' | 'rewrite'; note?: string; rewrite?: unknown; onSaved?(board: string): void }) {
+export function editPlan(board: string, o: { parent: number; scene: string; edit: SceneEdit; author: 'creator' | 'rewrite'; note?: string; rewrite?: unknown }) {
   return serially(board, async () => {
     let rewrite: RewriteOrigin | undefined;
     if (o.author === 'rewrite') {
@@ -112,7 +111,6 @@ export function editPlan(board: string, o: { parent: number; scene: string; edit
       scenes: [o.scene], changes: sceneChanges(was.scenes, saved.doc.scenes),
       ...(rewrite && { rewrite, guidance: rewrite.guidance }),
     });
-    sketchStale(board, o.onSaved);
     return { doc: saved.doc, warnings };
   });
 }
@@ -142,8 +140,6 @@ export function importCut(board: string, doc: StoryboardDoc) {
       const changes = planChanges(was, saved.doc);
       await append(board, { n: saved.doc.review.revision, parent: was.review.revision, at: Date.now(), author: 'import', note: 'A newer cut was imported.', scenes: [...new Set(changes.map(c => c.scene))], changes });
     }
-    // Scenes the cut changed no longer match their sketch.
-    sketchStale(board);
     return saved.doc;
   });
 }
@@ -263,7 +259,7 @@ export function prepareForReview(board: string): Promise<Preparation> {
 }
 
 /** Keep the proposed preparation as one revision (author "review"), if the plan is still at the revision it was made on. */
-export function acceptPreparation(board: string, revision: number, proposalId: string, onSaved?: (board: string) => void) {
+export function acceptPreparation(board: string, revision: number, proposalId: string) {
   return serially(board, async () => {
     if (preparing.has(board)) throw fail(409, 'A new preparation is still being written. Wait for it, then review that proposal.');
     const proposal = await readPreparationProposal(board);
@@ -286,8 +282,6 @@ export function acceptPreparation(board: string, revision: number, proposalId: s
       scenes: [...new Set(changes.map(c => c.scene))], changes, guidance: proposal.guidance,
     });
     await rm(preparationPath(board), { force: true });
-    // Pause lengths are part of the words the sketch is drawn from only through the scene's timing, which is unchanged.
-    sketchStale(board, onSaved);
     return saved.doc;
   });
 }
@@ -304,7 +298,8 @@ export function discardPreparation(board: string, proposalId: string) {
 
 /** A change to a board's findings: one added, one settled or reopened, one removed. */
 export interface FindingChange {
-  add?: { kind: FindingKind; text: string; misconception?: number; addressed?: boolean; scenes?: string[] };
+  add?: { kind: FindingKind; text: string; misconception?: number; addressed?: boolean; scenes?: string[]; anchor?: FindingAnchor };
+  reply?: { id: string; text: string };
   resolve?: { id: string; why?: string };
   reopen?: string;
   remove?: string;
@@ -321,13 +316,23 @@ export function changeFindings(board: string, change: FindingChange): Promise<St
       const misconceptions = doc.brief?.misconceptions ?? [];
       if (a.kind === 'misconception' && !(Number.isInteger(a.misconception) && a.misconception! >= 0 && a.misconception! < misconceptions.length)) throw fail(400, 'Say which of the brief\'s misconceptions it is about.');
       if (a.scenes !== undefined && !(Array.isArray(a.scenes) && a.scenes.every(id => doc.scenes.some(s => s.id === id)))) throw fail(400, 'The scenes must be scenes of this storyboard.');
+      const sections: CommentSection[] = ['scene', 'role', 'narration', 'visuals', 'onScreen', 'keep'];
+      if (a.anchor !== undefined && (!a.scenes?.length || !sections.includes(a.anchor.section)
+        || (a.anchor.item !== undefined && !(Number.isInteger(a.anchor.item) && a.anchor.item >= 0))
+        || (a.anchor.quote !== undefined && (typeof a.anchor.quote !== 'string' || a.anchor.quote.length > MAX_NOTE_CHARS)))) throw fail(400, 'A comment anchor needs a scene, a known section, and an optional item and quote.');
       findings = [...findings, {
         id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, kind: a.kind, text: a.text.trim(), at: Date.now(),
         ...(a.kind === 'misconception' && { misconception: a.misconception, addressed: a.addressed !== false }),
         ...(a.scenes?.length && { scenes: a.scenes }),
+        ...(a.anchor && { anchor: { ...a.anchor, ...(a.anchor.quote?.trim() && { quote: a.anchor.quote.trim() }) } }),
       }];
     }
     const find = (id: unknown) => { if (!findings.some(f => f.id === id)) throw fail(404, 'That finding is gone. Reload the page.'); return id as string; };
+    if (change.reply) {
+      const id = find(change.reply.id), text = typeof change.reply.text === 'string' ? change.reply.text.trim() : '';
+      if (!text || text.length > MAX_NOTE_CHARS) throw fail(400, `A reply needs text in at most ${MAX_NOTE_CHARS} characters.`);
+      findings = findings.map(f => f.id === id ? { ...f, replies: [...(f.replies ?? []), { id: randomUUID(), text, at: Date.now() }] } : f);
+    }
     if (change.resolve) {
       const id = find(change.resolve.id), why = typeof change.resolve.why === 'string' ? change.resolve.why.trim().slice(0, MAX_NOTE_CHARS) : '';
       // Settled by the revision the plan is at now, unless it needed no change.
@@ -335,20 +340,6 @@ export function changeFindings(board: string, change: FindingChange): Promise<St
     }
     if (change.reopen) { const id = find(change.reopen); findings = findings.map(f => { if (f.id !== id) return f; const { resolved: _, ...open } = f; return open; }); }
     if (change.remove) { const id = find(change.remove); findings = findings.filter(f => f.id !== id); }
-    const next = { ...doc, review: { ...review, findings } };
-    if (acceptBlockers(next).length) delete next.review.accepted;
-    return next;
-  })).doc);
-}
-
-/** Accept the plan at `revision`, the one the creator reviewed; refused while something stands in the way. */
-export function acceptPlan(board: string, revision: number): Promise<StoryboardDoc> {
-  return serially(board, async () => (await updateStoryboard(board, doc => {
-    if (!doc) throw fail(404, `No storyboard "${board}".`);
-    const now = doc.review?.revision ?? 0;
-    if (revision !== now) throw fail(409, `The plan has changed since you reviewed it (it is at revision ${now}). Look at it again first.`);
-    const blockers = acceptBlockers(doc);
-    if (blockers.length) throw fail(409, blockers.join(' '));
-    return { ...doc, review: { findings: [], ...doc.review, revision: now, accepted: { at: Date.now(), revision: now } } };
+    return { ...doc, review: { ...review, findings } };
   })).doc);
 }

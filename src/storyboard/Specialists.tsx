@@ -261,9 +261,11 @@ interface Props {
   doc: StoryboardDoc;
   onRefresh(): void;
   onSeek(index: number): void;
+  /** What the panel's toggle shows while it is closed: reviewers at work and items waiting for the creator. */
+  onStatus?(status: { running: number; waiting: number }): void;
 }
 
-export default function Specialists({ doc, onRefresh, onSeek }: Props) {
+export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props) {
   const revision = doc.review?.revision ?? 0;
   const [status, setStatus] = useState<ReviewStatus | null>(null);
   const [busy, setBusy] = useState('');
@@ -309,10 +311,11 @@ export default function Specialists({ doc, onRefresh, onSeek }: Props) {
   const waiting = SPECIALISTS.flatMap(k => latest(k)?.proposals.filter(p => !p.kept && !p.discarded && baseHolds(doc, p)) ?? []).length
     + (latest('educator')?.notes?.filter(noteOpen).length ?? 0);
 
+  useEffect(() => { onStatus?.({ running: running.length + (regenerating ? 1 : 0), waiting }); }, [running.length, regenerating, waiting]);
+
   return (
-    <div className="shot">
-      <div className="shot-head">
-        <h3>{tr('Specialist review')}</h3>
+    <div className="specialists">
+      <div className="specialists-state">
         <span className="state">{running.length ? `${running.map(k => SPECIALIST_LABEL[k]).join(' and ')} reviewing…` : waiting ? `${waiting} waiting for you` : status?.reviews.length ? tr('Nothing waiting') : tr('Not reviewed yet')}</span>
       </div>
       <p className="hint">{tr('Three reviewers, each run only when you ask: the opening, the connections between scenes (both propose the smallest edit, kept only when you keep it, as one revision), and the educator, who checks the whole plan as an educational creator would before production and writes notes with a fix. Accept the notes you agree with, then regenerate the plan from them and keep the result once you have seen it. Their craft is in library/learning/skills (opening-review, connection-review, educator-review).')}</p>

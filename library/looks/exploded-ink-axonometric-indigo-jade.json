@@ -4,6 +4,321 @@
   "at": 1791048162952,
   "versions": [
     {
+      "id": "v2",
+      "at": 1791536050832,
+      "from": "v1",
+      "notes": "The same sheet as Exploded Ink Axonometric — one subject exploded into floating layers on a vertical axis, hand-inked with hatching, construction lines through the stack, dimension lines between layers, handwritten callouts, one marker-coloured layer at a time — drawn in indigo ink on pale rice paper instead of black on parchment. The active layer is filled in streaky jade marker with a deep plum accent stripe; recesses get a cool grey wash. Calm and clean, closer to a Japanese technical print than an old engineer's sheet.",
+      "refs": [],
+      "spec": {
+        "family": "print",
+        "medium": "Hand-inked exploded axonometric on pale rice paper: one subject separated into floating horizontal layers on a vertical axis, in indigo ink with grey-indigo pencil hatching, with only the active layer filled in flat alcohol marker.",
+        "palette": {
+          "paper": "#F2EEE4",
+          "inks": [
+            {
+              "color": "#1E2654",
+              "role": "indigo ink: line, hatching, lettering and dimension lines"
+            },
+            {
+              "color": "#3E9E84",
+              "role": "jade marker: the one active layer's main fill"
+            },
+            {
+              "color": "#276B5A",
+              "role": "darker jade pass on the active layer's shaded faces"
+            },
+            {
+              "color": "#8A2D5E",
+              "role": "deep plum accent stripe: the single thing that matters most"
+            },
+            {
+              "color": "#6D6A78",
+              "role": "cool grey wash for gaps, recesses and the axis rods"
+            },
+            {
+              "color": "#D8D0BF",
+              "role": "faint tea stains and the soft edge tone of the paper"
+            }
+          ],
+          "limit": 6
+        },
+        "texture": "Pale rice paper with long faint fibres and a few soft tea stains at sheet scale; fine paper tooth through the marker; jade marker streaks and overlap bands about 2 to 4% of frame width. No halftone.",
+        "shading": "Bare layers are shaded only by ink hatching and cross-hatching on undersides and inner walls. The active layer gets two flat streaky marker values plus bare-paper highlights. Implied soft key from the top left; no gradients, no glow.",
+        "shadows": "Each floating layer drops a band of loose grey-indigo pencil hatching onto the layer below, offset down and right; the base casts a flat cool grey wash band (#A9A7B3) on the rice paper. Never black fills.",
+        "line": "Confident indigo ink contours of uneven weight, heavier on layer silhouettes and hair-thin on inner parts. Thin vertical construction lines run through every layer along the shared axis and overshoot past the top and bottom. Dimension lines with tick ends and handwritten numbers mark the gaps.",
+        "camera": {
+          "projection": "isometric",
+          "note": "High three-quarter axonometric looking down about 30°, with no perspective convergence; the stack centred and tall. In motion the camera stays square to the sheet and pans up or down the stack as if reading the page."
+        },
+        "composition": "One subject exploded into 3 to 5 horizontal layers on a vertical axis with even gaps, the base densest and the upper layers sparser. Callouts fan out left and right on leaders. A ruled border, a small title block in a corner and generous rice paper margins.",
+        "type": "Hand-lettered narrow technical capitals in ink, small and slightly uneven, in short left-aligned blocks at the ends of leader lines; upright handwritten dimension numbers; titles only inside the ruled title block, in heavier condensed caps.",
+        "signatures": [
+          "The subject exploded into horizontal layers floating apart on one vertical axis with equal gaps",
+          "Indigo ink and hatching on pale rice paper with long faint fibres",
+          "Exactly one layer coloured in streaky jade marker with a deep plum accent stripe; every other layer is bare indigo ink",
+          "Construction lines running through the whole stack along its axis, and dimension lines between the layers",
+          "Handwritten capital callouts on leader lines fanning out from each layer"
+        ],
+        "avoid": [
+          "Black ink, parchment, foxing or burnt edges",
+          "Mustard, orange or red",
+          "Colour on more than one layer at a time",
+          "Smooth gradients, glow or bloom",
+          "Typeset fonts or sans-serif interface type",
+          "Perspective convergence or wide-angle drama",
+          "Clean, uniform vector line"
+        ],
+        "meanings": [
+          {
+            "label": "active",
+            "treatment": "the one jade-marker layer with a plum stripe"
+          },
+          {
+            "label": "inactive",
+            "treatment": "bare indigo outline with sparse hatching"
+          },
+          {
+            "label": "highlight",
+            "treatment": "a handwritten callout on an arrowhead leader with a plum tick"
+          },
+          {
+            "label": "error",
+            "treatment": "a plum marker cross scribbled over the part with a handwritten note"
+          }
+        ]
+      },
+      "applications": [
+        {
+          "id": "the-os-in-five-floors",
+          "title": "The OS in Five Floors",
+          "perspective": "isometric diorama",
+          "domain": "Every Operating System Concept Explained",
+          "brief": "A computer exploded into five floating layers: hardware board at the base, then kernel, drivers, the system-call gateway and apps on top. A request from an app drops down through the gateway, the kernel layer fills with jade marker, and the answer rises back.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Five bare-ink layers float on the axis, the base densest."
+            ],
+            [
+              2,
+              "A small app on the top layer sends a request down the axis."
+            ],
+            [
+              4,
+              "The kernel layer fills with streaky jade marker and a plum stripe."
+            ],
+            [
+              6,
+              "The answer rises back to the app; the kernel's colour holds."
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "OPERATING SYSTEM"
+            ],
+            [
+              4,
+              "KERNEL"
+            ]
+          ]
+        },
+        {
+          "id": "booting-builds-the-stack",
+          "title": "Booting Builds the Stack",
+          "perspective": "wide establishing shot",
+          "domain": "How a Computer Starts: From Power Button to Desktop",
+          "brief": "Wide on the whole rice paper sheet: an empty axis on a base plate. As the camera pans upward the layers ink themselves in from the bottom (firmware, bootloader, kernel, init, desktop), each coloured only while it runs, then left bare as the next takes over.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Wide on the sheet: the base plate and the empty axis with its construction lines."
+            ],
+            [
+              1.5,
+              "The firmware layer inks in and fills jade."
+            ],
+            [
+              3.5,
+              "Bootloader and kernel ink in above as the camera pans up; the colour passes upward."
+            ],
+            [
+              6.5,
+              "The desktop layer arrives on top, coloured; the layers below are bare."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "FIRMWARE"
+            ],
+            [
+              6.5,
+              "DESKTOP"
+            ]
+          ]
+        },
+        {
+          "id": "one-process-three-threads",
+          "title": "One Process, Three Threads",
+          "perspective": "cutaway or cross-section",
+          "domain": "Processes vs Threads vs Async Explained",
+          "brief": "A process drawn as a box-shaped floor cut open: shared memory as a hatched slab along the bottom and three thin thread layers floating above, each with its own small stack. The threads take turns reading the slab, the running one filling with marker, until two reach the same cell.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The process floor is cut open: its hatched memory slab and three thread layers above."
+            ],
+            [
+              1.5,
+              "Thread 1 fills jade and drops a leader to the memory."
+            ],
+            [
+              3.5,
+              "The colour passes to thread 2, then thread 3."
+            ],
+            [
+              5.5,
+              "Two threads reach the same cell; a plum mark is scribbled over it."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "THREAD 1"
+            ],
+            [
+              5.5,
+              "RACE!"
+            ]
+          ]
+        },
+        {
+          "id": "where-the-page-lives",
+          "title": "Where the Page Lives",
+          "perspective": "top-down plan",
+          "domain": "How an Operating System Manages Memory",
+          "brief": "Straight down on two hatched ink grids, the program's pages on the left and physical RAM frames on the right, with a page table between. One page fills jade and an inked arrow traces through the table to its frame; a missing page is crossed plum and fetched from a disk sketch.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Two ink grids and a page table between them, seen from above."
+            ],
+            [
+              1.5,
+              "Page 3 fills jade; an arrow traces through the table to frame 7."
+            ],
+            [
+              3.5,
+              "Page 5 has no frame: a plum cross is scribbled in the table."
+            ],
+            [
+              5.5,
+              "An arrow fetches it from a small disk sketch into a free frame."
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "PAGE 3 → 7"
+            ],
+            [
+              3.5,
+              "PAGE FAULT"
+            ]
+          ]
+        },
+        {
+          "id": "image-layers-stack-up",
+          "title": "Image Layers Stack Up",
+          "perspective": "low-angle hero close-up",
+          "domain": "How Docker & Containers Actually Work",
+          "brief": "Drawn from low, looking up a tall exploded stack of container image layers (base OS, runtime, libraries, app) that ends in a shipping-container-shaped top layer. Each gap carries a handwritten size in MB; the top layer fills jade with a plum stripe.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "Low under the stack; the hatched base layer looms."
+            ],
+            [
+              1.5,
+              "The view tilts up past runtime and library layers, each with an MB dimension."
+            ],
+            [
+              3.5,
+              "The top container layer fills jade with a plum stripe."
+            ]
+          ],
+          "type": [
+            [
+              3.5,
+              "YOUR APP"
+            ]
+          ]
+        },
+        {
+          "id": "money-flows-up",
+          "title": "Money Flows Up",
+          "perspective": "isometric diorama",
+          "domain": "finance",
+          "brief": "An isometric exploded view of a financial transaction: a customer's wallet, a bank's ledger, and a merchant's account stacked vertically on a rice paper sheet. The wallet layer fills with jade marker as a coin drops, the bank layer fills in sequence, and a plum stripe traces the transaction path through the ledger. The layers remain separated, with construction lines and handwritten notes showing",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Wallet, ledger, and merchant layers appear in a vertical stack"
+            ],
+            [
+              2,
+              "A coin drops from wallet to ledger"
+            ],
+            [
+              3,
+              "Wallet fills with jade marker"
+            ],
+            [
+              4,
+              "Ledger fills layer by layer, plum stripe moves through"
+            ],
+            [
+              5,
+              "Merchant layer fills as transaction completes"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Exploded finance system"
+            ],
+            [
+              3,
+              "Transaction in motion"
+            ]
+          ]
+        }
+      ],
+      "sketch": {
+        "style": "const P = {\n  bg: '#F2EEE4',\n  bg2: '#E9E3D6',\n  ink: '#1E2654',\n  ind: '#F2EEE4',\n  muted: '#6D6A78',\n  dim: '#A9A7B3',\n  shadow: '#A9A7B3',\n  deep: '#1E2654',\n  accent: '#3E9E84',\n  warn: '#8A2D5E',\n  line: '#1E2654',\n  active: '#3E9E84',\n  activeDark: '#276B5A',\n  key: '#8A2D5E',\n  gap: '#6D6A78',\n  stain: '#D8D0BF'\n};\n\nconst LOOK = {\n  shadow: [5, 5],\n  r: 2,\n  line: { col: '#1E2654', lw: 2.5 },\n  font: '\"Roboto Condensed\", \"Archivo Variable\", sans-serif',\n  weight: 700,\n  mono: '\"DM Mono\", \"JetBrains Mono\", monospace'\n};\n\nfunction background(c, s) {\n  c.save();\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n\n  // Soft tea stains at sheet scale: layered translucent blots with a faint tide-mark ring.\n  for (let i = 0; i < 4; i++) {\n    const x = hash(i, 1) * W, y = hash(i, 2) * H, r = 120 + hash(i, 3) * 220, an = hash(i, 4) * 3;\n    c.fillStyle = P.stain;\n    for (let k = 0; k < 5; k++) {\n      c.globalAlpha = 0.07;\n      c.beginPath();\n      c.ellipse(x + (hash(i, k + 10) - 0.5) * 60, y + (hash(i, k + 20) - 0.5) * 40,\n        Math.max(1, r * (1 - k * 0.15)), Math.max(1, r * 0.7 * (1 - k * 0.15)), an, 0, Math.PI * 2);\n      c.fill();\n    }\n    c.globalAlpha = 0.14;\n    c.strokeStyle = P.stain;\n    c.lineWidth = 3;\n    c.beginPath();\n    c.ellipse(x, y, r, r * 0.7, an, 0, Math.PI * 2);\n    c.stroke();\n  }\n\n  // Long faint rice-paper fibres.\n  c.lineCap = 'round';\n  for (let i = 0; i < 70; i++) {\n    const x = hash(i, 30) * W, y = hash(i, 31) * H, L = 60 + hash(i, 32) * 220, an = (hash(i, 33) - 0.5) * 0.9;\n    c.globalAlpha = 0.1 + hash(i, 34) * 0.12;\n    c.strokeStyle = i % 3 ? P.stain : P.dim;\n    c.lineWidth = 0.7 + hash(i, 35);\n    c.beginPath();\n    c.moveTo(x, y);\n    c.quadraticCurveTo(\n      x + Math.cos(an) * L * 0.5 + (hash(i, 36) - 0.5) * 20,\n      y + Math.sin(an) * L * 0.5 + (hash(i, 37) - 0.5) * 20,\n      x + Math.cos(an) * L, y + Math.sin(an) * L);\n    c.stroke();\n  }\n\n  // Soft edge tone of the sheet.\n  c.globalAlpha = 0.35;\n  c.fillStyle = P.stain;\n  c.fillRect(0, 0, W, 14);\n  c.fillRect(0, H - 14, W, 14);\n  c.fillRect(0, 0, 14, H);\n  c.fillRect(W - 14, 0, 14, H);\n\n  // Ruled border: a heavy rule and a hairline inside it.\n  c.globalAlpha = 0.75;\n  c.strokeStyle = P.ink;\n  c.lineWidth = 2.2;\n  c.strokeRect(34, 30, W - 68, H - 60);\n  c.lineWidth = 0.8;\n  c.strokeRect(42, 38, W - 84, H - 76);\n  c.restore();\n}\n\nfunction overlay(c, s) {\n  grain(c, s, { amount: 0.08, col: P.ink, size: 1.5, density: 0.3, boil: 8 });\n}\n\n// isoP(x, y, z, sc = 1): screen offset [dx, dy] of an isometric point (x right-back, y left-back, z up)\nfunction isoP(x, y, z, sc = 1) {\n  return [(x - y) * 0.866 * sc, ((x + y) * 0.5 - z) * sc];\n}\n\nfunction polyPath(c, pts) {\n  c.beginPath();\n  pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])));\n  c.closePath();\n}\n\n// hand(c, text, x, y, size = 26, o = {align, col, a, weight, seed, n}): hand-lettered narrow caps, slightly uneven; n = characters shown; returns width\nfunction hand(c, text, x, y, size = 26, o = {}) {\n  const t = String(text).toUpperCase(), al = o.align || 'left';\n  c.save();\n  c.font = FD(size, o.weight || 700);\n  c.fillStyle = o.col || P.ink;\n  c.globalAlpha *= (o.a ?? 1);\n  c.textBaseline = 'middle';\n  c.textAlign = 'left';\n  const sp = size * 0.04, ws = [];\n  let tw = 0;\n  for (const ch of t) {\n    const w = c.measureText(ch).width * 0.86 + sp;\n    ws.push(w);\n    tw += w;\n  }\n  let px = al === 'center' ? x - tw / 2 : al === 'right' ? x - tw : x;\n  const n = o.n ?? t.length;\n  let i = 0;\n  for (const ch of t) {\n    if (i >= n) break;\n    const h1 = hash(i, t.length * 7 + (o.seed || 0)), h2 = hash(i + 50, t.length);\n    c.save();\n    c.translate(px, y + (h1 - 0.5) * size * 0.08);\n    c.rotate((h2 - 0.5) * 0.07);\n    c.scale(0.86, 1 + (h1 - 0.5) * 0.06);\n    c.fillText(ch, 0, 0);\n    c.restore();\n    px += ws[i];\n    i++;\n  }\n  c.restore();\n  return tw;\n}\n\n// inkLine(c, x0, y0, x1, y1, o = {lw, col, a, seed, p}): an uneven hand-inked stroke drawing on as p goes 0→1\nfunction inkLine(c, x0, y0, x1, y1, o = {}) {\n  const p = o.p ?? 1;\n  if (p <= 0) return;\n  const lw = o.lw ?? 2.5, sd = o.seed ?? 0, dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1;\n  const nx = -dy / L, ny = dx / L, ex = x0 + dx * p, ey = y0 + dy * p, wob = Math.min(3, L * 0.012);\n  c.save();\n  c.strokeStyle = o.col || P.ink;\n  c.globalAlpha *= (o.a ?? 1);\n  c.lineCap = 'round';\n  const m = (hash(sd, 1) - 0.5) * 2 * wob;\n  c.lineWidth = lw;\n  c.beginPath();\n  c.moveTo(x0, y0);\n  c.quadraticCurveTo(x0 + dx * p * 0.5 + nx * m, y0 + dy * p * 0.5 + ny * m, ex, ey);\n  c.stroke();\n  // A thinner second pass, slightly off, for uneven ink weight.\n  const m2 = (hash(sd, 2) - 0.5) * 2 * wob;\n  c.lineWidth = lw * 0.45;\n  c.globalAlpha *= 0.6;\n  c.beginPath();\n  c.moveTo(x0 + nx * 0.8, y0 + ny * 0.8);\n  c.quadraticCurveTo(x0 + dx * p * 0.45 + nx * m2, y0 + dy * p * 0.45 + ny * m2, ex + nx * 0.6, ey + ny * 0.6);\n  c.stroke();\n  c.restore();\n}\n\n// hatchFill(c, pts, o = {gap, lw, col, angle, cross, a}): pencil hatching inside a polygon [[x, y], …]\nfunction hatchFill(c, pts, o = {}) {\n  const g = o.gap || 9, lw = o.lw || 1.2, col = o.col || P.ink, an = o.angle ?? 0;\n  c.save();\n  polyPath(c, pts);\n  c.globalAlpha *= (o.a ?? 0.55);\n  c.fillStyle = texture('hatch', { col, gap: g, lw, angle: an });\n  c.fill();\n  if (o.cross) {\n    c.fillStyle = texture('hatch', { col, gap: g * 1.3, lw: lw * 0.8, angle: an + Math.PI / 2 });\n    c.fill();\n  }\n  c.restore();\n}\n\n// markerFill(c, pts, col, o = {seed, band, a}): streaky flat alcohol-marker fill with overlap bands and paper tooth inside a polygon\nfunction markerFill(c, pts, col, o = {}) {\n  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;\n  for (const q of pts) {\n    x0 = Math.min(x0, q[0]);\n    y0 = Math.min(y0, q[1]);\n    x1 = Math.max(x1, q[0]);\n    y1 = Math.max(y1, q[1]);\n  }\n  const ga = c.globalAlpha * (o.a ?? 1), band = o.band || 44, sd = o.seed || 0, hh = y1 - y0;\n  c.save();\n  polyPath(c, pts);\n  c.clip();\n  c.fillStyle = col;\n  c.globalAlpha = ga * 0.8;\n  c.fillRect(x0 - 2, y0 - 2, x1 - x0 + 4, hh + 4);\n  // Diagonal marker strokes; where they overlap the base, the ink reads darker.\n  c.globalAlpha = ga * 0.3;\n  let k = 0;\n  for (let xx = x0 - hh * 0.6 - band; xx < x1 + band; k++) {\n    const w = band * (0.35 + hash(sd, k) * 0.3);\n    c.beginPath();\n    c.moveTo(xx, y1 + 2);\n    c.lineTo(xx + w, y1 + 2);\n    c.lineTo(xx + w + hh * 0.6, y0 - 2);\n    c.lineTo(xx + hh * 0.6, y0 - 2);\n    c.closePath();\n    c.fill();\n    xx += band * (0.75 + hash(k, sd + 9) * 0.5);\n  }\n  c.globalAlpha = ga * 0.45;\n  c.fillStyle = texture('grain', { col: P.bg, size: 1.5, density: 0.14 });\n  c.fillRect(x0, y0, x1 - x0, hh);\n  c.restore();\n}\n\n// slab(c, x, y, w, dp, h, o = {active, stripe, p, a, sc, seed, cast, grid: [nx, ny], ribs, inner(c, q)}): one exploded layer as an isometric slab, top face centred on x, y; returns q(u, v, z) → screen point\nfunction slab(c, x, y, w, dp, h, o = {}) {\n  const sc = o.sc ?? 1, p = o.p ?? 1, sd = o.seed ?? 0;\n  if (p <= 0 || sc <= 0) return null;\n  const q = (u, v, z) => {\n    const r = isoP(u, v, z, sc);\n    return [x + r[0], y + r[1]];\n  };\n  const hw = w / 2, hd = dp / 2;\n  const A = q(-hw, -hd, 0), B = q(hw, -hd, 0), C = q(hw, hd, 0), D = q(-hw, hd, 0);\n  const Bb = q(hw, -hd, -h), Cb = q(hw, hd, -h), Db = q(-hw, hd, -h);\n  const top = [A, B, C, D], left = [D, C, Cb, Db], right = [C, B, Bb, Cb];\n  const fa = eout(seg(p, 0.35, 1));\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n\n  // Hatched pencil shadow dropped onto the layer below, offset down and right.\n  if (o.cast) {\n    const off = o.cast * sc, sh = top.map(t => [t[0] + off * 0.3, t[1] + off]);\n    c.save();\n    c.globalAlpha *= fa;\n    hatchFill(c, sh, { gap: 7, lw: 1, angle: -0.6, a: 0.3 });\n    c.restore();\n  }\n\n  c.save();\n  c.globalAlpha *= fa;\n  if (o.active) {\n    markerFill(c, top, P.active, { seed: sd });\n    markerFill(c, left, P.activeDark, { seed: sd + 1, a: 0.85 });\n    markerFill(c, right, P.activeDark, { seed: sd + 2 });\n    // A bare-paper highlight from the top-left key.\n    c.save();\n    polyPath(c, top);\n    c.clip();\n    c.globalAlpha *= 0.5;\n    c.strokeStyle = P.bg;\n    c.lineWidth = 10 * sc;\n    c.lineCap = 'round';\n    const h1 = q(-hw * 0.8, -hd * 0.3, 0), h2 = q(-hw * 0.3, -hd * 0.8, 0);\n    c.beginPath();\n    c.moveTo(h1[0], h1[1]);\n    c.lineTo(h2[0], h2[1]);\n    c.stroke();\n    c.restore();\n  } else {\n    c.fillStyle = P.bg;\n    polyPath(c, top);\n    c.fill();\n    polyPath(c, left);\n    c.fill();\n    polyPath(c, right);\n    c.fill();\n    hatchFill(c, left, { gap: 10, lw: 1, angle: 0.9, a: 0.35 });\n    hatchFill(c, right, { gap: 6, lw: 1.1, angle: 0.9, a: 0.5, cross: true });\n  }\n  if (o.stripe) {\n    markerFill(c, [q(-hw, hd * 0.55, 0), q(hw, hd * 0.55, 0), q(hw, hd * 0.8, 0), q(-hw, hd * 0.8, 0)],\n      P.key, { seed: sd + 5, band: 30 });\n  }\n  if (o.grid) {\n    const [gx, gy] = o.grid;\n    for (let i = 1; i < gx; i++) {\n      const u = -hw + w * i / gx, a1 = q(u, -hd, 0), a2 = q(u, hd, 0);\n      inkLine(c, a1[0], a1[1], a2[0], a2[1], { lw: 0.9, a: 0.7, seed: sd + i });\n    }\n    for (let j = 1; j < gy; j++) {\n      const v = -hd + dp * j / gy, a1 = q(-hw, v, 0), a2 = q(hw, v, 0);\n      inkLine(c, a1[0], a1[1], a2[0], a2[1], { lw: 0.9, a: 0.7, seed: sd + 40 + j });\n    }\n  }\n  if (o.ribs) {\n    for (let i = 1; i < o.ribs; i++) {\n      const u = -hw + w * i / o.ribs, a1 = q(u, hd, 0), a2 = q(u, hd, -h);\n      inkLine(c, a1[0], a1[1], a2[0], a2[1], { lw: 1, a: 0.8, seed: sd + 60 + i });\n      const v = -hd + dp * i / o.ribs, b1 = q(hw, v, 0), b2 = q(hw, v, -h);\n      inkLine(c, b1[0], b1[1], b2[0], b2[1], { lw: 1, a: 0.8, seed: sd + 80 + i });\n    }\n  }\n  c.restore();\n\n  // Silhouette edges inked heavier than the top-face edges; they draw on in sequence with p.\n  const lw = 2.8 * clamp(sc, 0.6, 1.4);\n  const edges = [[A, B], [B, C], [C, D], [D, A], [D, Db], [C, Cb], [B, Bb], [Db, Cb], [Cb, Bb]];\n  edges.forEach((e, i) => inkLine(c, e[0][0], e[0][1], e[1][0], e[1][1],\n    { lw: i < 4 ? lw * 0.8 : lw, p: clamp(p * 1.6 - i * 0.07), seed: sd * 13 + i }));\n  if (o.inner) {\n    c.save();\n    c.globalAlpha *= fa;\n    o.inner(c, q);\n    c.restore();\n  }\n  c.restore();\n  return q;\n}\n\n// axis(c, x, yTop, yBot, p = 1, o = {spread, rods, lines}): grey axis rod plus hairline construction lines overshooting the stack, drawing up with p\nfunction axis(c, x, yTop, yBot, p = 1, o = {}) {\n  if (p <= 0) return;\n  const sp = o.spread ?? 60, ov = 50, y0 = yBot + ov, y1 = yTop - ov, ye = lerp(y0, y1, eio(clamp(p)));\n  if (o.rods !== false) {\n    inkLine(c, x, yBot, x, lerp(yBot, yTop, eio(clamp(p))), { lw: 7, col: P.gap, a: 0.45, seed: 3 });\n  }\n  if (o.lines !== false) {\n    [-sp, 0, sp].forEach((dx, i) =>\n      inkLine(c, x + dx, y0, x + dx, ye, { lw: i === 1 ? 1.1 : 0.8, a: i === 1 ? 0.7 : 0.45, seed: 20 + i }));\n  }\n}\n\n// dimLine(c, x, y0, y1, text, p = 1, o = {side: 1, size}): vertical dimension line with slashed tick ends and a handwritten number beside it\nfunction dimLine(c, x, y0, y1, text, p = 1, o = {}) {\n  if (p <= 0) return;\n  const side = o.side ?? 1, ym = (y0 + y1) / 2, h = (y1 - y0) / 2 * eout(clamp(p * 1.3));\n  inkLine(c, x, ym - h, x, ym + h, { lw: 1.4, seed: 7 });\n  [ym - h, ym + h].forEach((yy, i) => {\n    inkLine(c, x - 16, yy, x + 16, yy, { lw: 0.8, a: 0.6, seed: 11 + i });\n    inkLine(c, x - 8, yy + 7, x + 8, yy - 7, { lw: 1.8, seed: 8 + i });\n  });\n  const ta = seg(p, 0.6, 1);\n  if (ta > 0) {\n    hand(c, text, x + side * 16, ym, o.size || 24, { align: side > 0 ? 'left' : 'right', a: ta, weight: 500 });\n  }\n}\n\n// callout(c, x, y, tx, ty, text, p = 1, o = {size, col}): leader from a point on a layer (x, y) to an elbow at (tx, ty) and a short hand-lettered block ('\\n' for lines)\nfunction callout(c, x, y, tx, ty, text, p = 1, o = {}) {\n  if (p <= 0) return;\n  const dir = tx >= x ? 1 : -1, ex = tx + dir * 36, size = o.size || 24;\n  c.save();\n  c.fillStyle = P.ink;\n  c.beginPath();\n  c.arc(x, y, 3.5, 0, Math.PI * 2);\n  c.fill();\n  c.restore();\n  inkLine(c, x, y, tx, ty, { lw: 1.3, p: clamp(p * 2), seed: 31 });\n  inkLine(c, tx, ty, ex, ty, { lw: 1.3, p: clamp(p * 2 - 1), seed: 32 });\n  const tp = seg(p, 0.55, 1);\n  if (tp > 0) {\n    const lines = String(text).split('\\n');\n    lines.forEach((ln, i) => hand(c, ln, ex + dir * 8, ty + (i - (lines.length - 1) / 2) * size * 1.1, size,\n      { align: dir > 0 ? 'left' : 'right', n: Math.ceil(ln.length * tp), col: o.col, seed: i }));\n  }\n}\n\n// stack(c, x, yBase, layers, gap = 130, o = {dims, axis, spread, dimX}): exploded stack drawn bottom-up; layers [{w, dp, h, active, stripe, p, grid, ribs, inner}]; returns each top-face centre y\nfunction stack(c, x, yBase, layers, gap = 130, o = {}) {\n  const ys = layers.map((L, i) => yBase - i * gap), n = layers.length;\n  const ap = o.axis ?? 1, sp = o.spread ?? 60;\n  axis(c, x, ys[n - 1], yBase + 60, ap, { spread: sp, lines: false });\n\n  // Flat cool grey wash band cast by the base onto the paper.\n  const L0 = layers[0], hw = L0.w / 2, hd = L0.dp / 2, off = (L0.h || 30) + 26;\n  const band = [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]].map(([u, v]) => {\n    const r = isoP(u, v, 0);\n    return [x + r[0] + 28, yBase + r[1] + off];\n  });\n  c.save();\n  c.globalAlpha *= 0.45 * eout(clamp(L0.p ?? 1));\n  c.fillStyle = P.dim;\n  polyPath(c, band);\n  c.fill();\n  c.restore();\n\n  layers.forEach((L, i) => slab(c, x, ys[i], L.w, L.dp, L.h || 30,\n    Object.assign({ seed: i * 5 + 1, cast: i > 0 ? gap * 0.9 : 0 }, L)));\n  axis(c, x, ys[n - 1], yBase + 60, ap, { spread: sp, rods: false });\n\n  if (o.dims) {\n    for (let i = 0; i < n - 1 && i < o.dims.length; i++) {\n      const A = layers[i], Bl = layers[i + 1];\n      const dx = o.dimX ?? Math.max((A.w + A.dp) / 2, (Bl.w + Bl.dp) / 2) * 0.866 + 40;\n      const yTopLow = ys[i] + (A.w - A.dp) / 4;\n      const yBotUp = ys[i + 1] + (Bl.w - Bl.dp) / 4 + (Bl.h || 30);\n      dimLine(c, x + dx, yBotUp, yTopLow, o.dims[i], Array.isArray(o.dimP) ? o.dimP[i] : (o.dimP ?? 1));\n    }\n  }\n  return ys;\n}\n\n// titleBlock(c, x, y, title, sub = '', sc = 1, no = 'A-01'): ruled title block with heavier condensed caps, centred on x, y (keep it in a corner)\nfunction titleBlock(c, x, y, title, sub = '', sc = 1, no = 'A-01') {\n  if (sc <= 0) return;\n  const w = 360, h = 110;\n  c.save();\n  c.translate(x, y);\n  c.scale(sc, sc);\n  c.fillStyle = P.bg;\n  c.fillRect(-w / 2, -h / 2, w, h);\n  const L = -w / 2, R = w / 2, T = -h / 2, Bt = h / 2, dv = Bt - 34;\n  [[L, T, R, T], [R, T, R, Bt], [R, Bt, L, Bt], [L, Bt, L, T]].forEach((e, i) =>\n    inkLine(c, e[0], e[1], e[2], e[3], { lw: 2.4, seed: 90 + i }));\n  inkLine(c, L, dv, R, dv, { lw: 1.2, seed: 95 });\n  inkLine(c, R - 100, dv, R - 100, Bt, { lw: 1.2, seed: 96 });\n  hand(c, title, L + 16, T + 38, 36, { weight: 700 });\n  hand(c, sub, L + 16, Bt - 17, 18, { weight: 500 });\n  hand(c, no, R - 50, Bt - 17, 18, { align: 'center', weight: 500 });\n  c.restore();\n}\n\n// disk(c, x, y, sc = 1, o = {p, a}): ink sketch of a disk drive as a squat hatched cylinder with platter lines, centred on x, y\nfunction disk(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const p = o.p ?? 1, rx = 90, ry = 34, h = 70;\n  c.save();\n  c.translate(x, y - h / 2 * sc);\n  c.scale(sc, sc);\n  c.globalAlpha *= (o.a ?? 1) * eout(clamp(p));\n  // The body: front of the bottom ellipse, then back of the top ellipse.\n  c.beginPath();\n  c.moveTo(-rx, 0);\n  c.lineTo(-rx, h);\n  c.ellipse(0, h, rx, ry, 0, Math.PI, 0, true);\n  c.lineTo(rx, 0);\n  c.ellipse(0, 0, rx, ry, 0, 0, Math.PI, true);\n  c.closePath();\n  c.fillStyle = P.bg;\n  c.fill();\n  c.save();\n  c.clip();\n  c.globalAlpha *= 0.4;\n  c.fillStyle = texture('hatch', { col: P.ink, gap: 7, lw: 1, angle: 0.9 });\n  c.fillRect(0, -ry, rx + 4, h + ry * 2 + 4);\n  c.restore();\n  c.strokeStyle = P.ink;\n  c.lineWidth = 2.6;\n  c.stroke();\n  c.beginPath();\n  c.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);\n  c.stroke();\n  c.lineWidth = 1;\n  [h * 0.35, h * 0.68].forEach(yy => {\n    c.beginPath();\n    c.ellipse(0, yy, rx, ry, 0, 0, Math.PI);\n    c.stroke();\n  });\n  c.beginPath();\n  c.ellipse(0, 0, rx * 0.3, ry * 0.3, 0, 0, Math.PI * 2);\n  c.stroke();\n  c.fillStyle = P.gap;\n  c.beginPath();\n  c.ellipse(0, 0, 7, 3, 0, 0, Math.PI * 2);\n  c.fill();\n  c.restore();\n}\n\n// planGrid(c, x, y, cols, rows, cell = 70, o = {p, active, missing, label, labels}): straight-down hatched ink grid centred on x, y; active/missing are cell indexes; returns i → [cx, cy]\nfunction planGrid(c, x, y, cols, rows, cell = 70, o = {}) {\n  const p = o.p ?? 1, gw = cols * cell, gh = rows * cell, x0 = x - gw / 2, y0 = y - gh / 2;\n  const at = i => [x0 + (i % cols + 0.5) * cell, y0 + (Math.floor(i / cols) + 0.5) * cell];\n  if (p <= 0) return at;\n  const act = [].concat(o.active ?? []), mis = [].concat(o.missing ?? []), n = cols * rows, fa = eout(seg(p, 0.2, 1));\n  c.save();\n  hatchFill(c, [[x0 + 14, y0 + 14], [x0 + gw + 14, y0 + 14], [x0 + gw + 14, y0 + gh + 14], [x0 + 14, y0 + gh + 14]],\n    { gap: 7, lw: 1, angle: -0.6, a: 0.3 * fa });\n  c.globalAlpha *= fa;\n  c.fillStyle = P.bg;\n  c.fillRect(x0, y0, gw, gh);\n  for (let i = 0; i < n; i++) {\n    const [cx, cy] = at(i), q = [[cx - cell / 2, cy - cell / 2], [cx + cell / 2, cy - cell / 2],\n      [cx + cell / 2, cy + cell / 2], [cx - cell / 2, cy + cell / 2]];\n    if (act.includes(i)) markerFill(c, q, P.active, { seed: i, band: 34 });\n    else if ((i + Math.floor(i / cols)) % 2) hatchFill(c, q, { gap: 9, lw: 0.9, angle: 0.9, a: 0.22 });\n    if (o.labels && o.labels[i] != null) hand(c, o.labels[i], cx, cy, cell * 0.32, { align: 'center', weight: 500 });\n  }\n  c.restore();\n  for (let r = 0; r <= rows; r++) {\n    inkLine(c, x0, y0 + r * cell, x0 + gw, y0 + r * cell,\n      { lw: r % rows ? 1 : 2.6, p: clamp(p * 1.5 - r * 0.05), seed: 200 + r });\n  }\n  for (let k = 0; k <= cols; k++) {\n    inkLine(c, x0 + k * cell, y0, x0 + k * cell, y0 + gh,\n      { lw: k % cols ? 1 : 2.6, p: clamp(p * 1.5 - k * 0.05), seed: 260 + k });\n  }\n  mis.forEach((i, k) => {\n    const [cx, cy] = at(i), r = cell * 0.32;\n    inkLine(c, cx - r, cy - r, cx + r, cy + r, { lw: 5, col: P.key, seed: 300 + k, p: clamp(p * 2 - 1) });\n    inkLine(c, cx + r, cy - r, cx - r, cy + r, { lw: 5, col: P.key, seed: 320 + k, p: clamp(p * 2 - 1.2) });\n  });\n  if (o.label) hand(c, o.label, x0, y0 - 30, 26, { n: Math.ceil(o.label.length * clamp(p * 1.5)) });\n  return at;\n}",
+        "scenes": {
+          "booting-builds-the-stack": "function draw(c, s, d) {\n  const X = 800, YB = 700, G = 120;\n\n  // Which single layer carries the marker at this moment: colour passes upward.\n  const act = s < 2.0 ? -1 : s < 4.2 ? 1 : s < 5.3 ? 2 : s < 6.6 ? 3 : 4;\n\n  const pFirm = eout(seg(s, 1.5, 2.6));\n  const pBoot = eout(seg(s, 3.5, 4.4));\n  const pKern = eout(seg(s, 4.2, 5.1));\n  const pDesk = eout(seg(s, 6.5, 7.1));\n\n  c.save();\n  camera(c, s, [\n    [0, X, 590, 0.94],\n    [3.4, X, 585, 0.95],\n    [6.2, X, 440, 0.9],\n    [8, X, 430, 0.91]\n  ]);\n\n  const layers = [\n    { w: 300, dp: 240, h: 34, p: eout(seg(s, 0, 0.8)), grid: [4, 3] },\n    { w: 280, dp: 220, h: 26, p: pFirm, ribs: 4 },\n    { w: 280, dp: 220, h: 24, p: pBoot },\n    { w: 280, dp: 220, h: 30, p: pKern, grid: [3, 2] },\n    { w: 280, dp: 220, h: 26, p: pDesk, sc: s < 6.5 ? 0 : pop(s, 6.5, 0.45), grid: [2, 2] }\n  ];\n  layers.forEach((L, i) => {\n    if (i === act) { L.active = true; L.stripe = true; }\n  });\n\n  const ys = stack(c, X, YB, layers, G, {\n    dims: ['120', '120', '120', '120'],\n    dimP: [seg(s, 0.6, 1.4), seg(s, 2.4, 3.2), seg(s, 4.0, 4.8), seg(s, 6.8, 7.6)]\n  });\n\n  // Callouts fanning out from each layer's left and right corners.\n  const lx = X - 200, rx = X + 200;\n  callout(c, lx + 10, YB + 20, X - 360, YB + 70, 'BOARD', seg(s, 0.5, 1.3), { size: 24 });\n  callout(c, lx, ys[1], X - 380, ys[1] - 40, 'FIRMWARE', seg(s, 1.5, 2.3), { size: 44 });\n  callout(c, rx, ys[2], X + 380, ys[2] - 30, 'BOOTLOADER', seg(s, 3.7, 4.5), { size: 26 });\n  callout(c, lx, ys[3], X - 370, ys[3] - 30, 'KERNEL', seg(s, 4.4, 5.2), { size: 26 });\n  callout(c, rx, ys[4], X + 370, ys[4] - 50, 'DESKTOP', seg(s, 6.5, 7.3), { size: 44 });\n\n  // A small hand-drawn arrow on the axis showing the boot order rising.\n  const ap = seg(s, 3.5, 6.5);\n  if (ap > 0) {\n    const yA = lerp(ys[1] + 40, ys[4] + 40, eio(ap));\n    inkLine(c, X + 260, ys[1] + 60, X + 260, yA, { lw: 1.6, a: 0.8, seed: 140 });\n    inkLine(c, X + 260, yA, X + 250, yA + 14, { lw: 1.6, seed: 141 });\n    inkLine(c, X + 260, yA, X + 270, yA + 14, { lw: 1.6, seed: 142 });\n  }\n  c.restore();\n\n  // Title block stays put in the corner.\n  titleBlock(c, 1310, 785, 'BOOTING', 'BUILDS THE STACK', pop(s, 0.3, 0.4), 'A-02');\n}",
+          "one-process-three-threads": "const X0 = 800, YB = 600;\nconst MW = 440, MD = 280, GX = 6, GY = 4;\n\nfunction cellUV(i, j) {\n  return [-MW / 2 + MW * (i + 0.5) / GX, -MD / 2 + MD * (j + 0.5) / GY];\n}\nfunction cellPt(i, j) {\n  const [u, v] = cellUV(i, j), r = isoP(u, v, 0);\n  return [X0 + r[0], YB + r[1]];\n}\nfunction cellRing(c, i, j, p, col, lw) {\n  if (p <= 0) return;\n  const [u, v] = cellUV(i, j), hu = MW / GX / 2, hv = MD / GY / 2;\n  const pts = [[u - hu, v - hv], [u + hu, v - hv], [u + hu, v + hv], [u - hu, v + hv]].map(([a, b]) => {\n    const r = isoP(a, b, 0);\n    return [X0 + r[0], YB + r[1]];\n  });\n  for (let k = 0; k < 4; k++) {\n    const A = pts[k], B = pts[(k + 1) % 4];\n    inkLine(c, A[0], A[1], B[0], B[1], { lw, col, p: clamp(p * 4 - k), seed: 400 + k + i * 7 });\n  }\n}\nfunction scribble(c, i, j, p) {\n  if (p <= 0) return;\n  const [u, v] = cellUV(i, j), hu = MW / GX / 2 + 8, hv = MD / GY / 2 + 6, n = 11;\n  const pts = [];\n  for (let k = 0; k <= n; k++) {\n    const uu = lerp(u - hu, u + hu, k / n) + (hash(k, 5) - 0.5) * 8;\n    const vv = (k % 2 ? v + hv : v - hv) + (hash(k, 6) - 0.5) * 10;\n    const r = isoP(uu, vv, 0);\n    pts.push([X0 + r[0], YB + r[1]]);\n  }\n  const m = p * n;\n  c.save();\n  c.strokeStyle = P.key;\n  c.lineWidth = 4.5;\n  c.lineCap = 'round';\n  c.lineJoin = 'round';\n  c.beginPath();\n  c.moveTo(pts[0][0], pts[0][1]);\n  for (let k = 1; k <= n; k++) {\n    if (k - 1 > m) break;\n    const f = clamp(m - (k - 1));\n    c.lineTo(lerp(pts[k - 1][0], pts[k][0], f), lerp(pts[k - 1][1], pts[k][1], f));\n  }\n  c.stroke();\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const g = lerp(55, 115, eout(seg(s, 0, 1.3)));\n  const act = s < 1.5 ? 0 : s < 3.5 ? 1 : s < 4.5 ? 2 : 3;\n  const tAct = [0, 1.5, 3.5, 4.5][act];\n  const race = s >= 5.5;\n  const hit = shake(s, 5.5, 6, 0.3);\n\n  c.save();\n  camera(c, s, [[0, 800, 470, 1], [5.3, 800, 470, 1], [6.3, 800, 520, 1.1]]);\n  c.translate(hit, Math.sin(s * 1.3) * 3);\n\n  const layers = [{ w: MW, dp: MD, h: 36, grid: [GX, GY], ribs: 4, p: seg(s, 0, 0.9) }];\n  for (let k = 1; k <= 3; k++) {\n    const on = act === k;\n    layers.push({\n      w: 320, dp: 200, h: 24, ribs: 3,\n      p: seg(s, 0.2 + k * 0.18, 1.1 + k * 0.18),\n      active: on, stripe: on && !race,\n      sc: on ? lerp(0.95, 1, pop(s, tAct, 0.4)) : 1\n    });\n  }\n  stack(c, X0, YB, layers, g, { dims: ['115', '115', '115'], dimP: seg(s, 0.9, 1.7) });\n\n  // Leaders from each thread's underside down to memory cells.\n  const leader = (k, uo, ci, cj, t0, t1) => {\n    const p = eio(seg(s, t0, t1));\n    if (p <= 0) return;\n    const r = isoP(uo, 100, -24), y = YB - k * g;\n    const a = [X0 + r[0], y + r[1]], b = cellPt(ci, cj);\n    inkLine(c, a[0], a[1], b[0], b[1], { lw: 2, p, seed: 500 + k, a: act === k ? 1 : 0.6 });\n    c.save();\n    c.fillStyle = P.ink;\n    c.beginPath();\n    c.arc(a[0], a[1], 4, 0, Math.PI * 2);\n    c.fill();\n    if (p >= 1) {\n      c.beginPath();\n      c.arc(b[0], b[1], 5 * pop(s, t1, 0.3), 0, Math.PI * 2);\n      c.fill();\n    }\n    c.restore();\n  };\n  leader(1, -120, 1, 3, 1.6, 2.4);\n  cellRing(c, 1, 3, seg(s, 2.4, 2.8), P.ink, 3);\n  leader(2, 0, 4, 3, 3.6, 4.4);\n  cellRing(c, 4, 3, seg(s, 4.4, 4.8), P.ink, 3);\n  leader(3, 90, 4, 3, 4.6, 5.5);\n\n  // The race: the shared cell gets scribbled plum.\n  const rc = cellPt(4, 3);\n  scribble(c, 4, 3, eout(seg(s, 5.5, 6.1)));\n  burst(c, rc[0], rc[1], s, 5.5, { col: P.ink, n: 9, r: 80 });\n\n  // Callouts.\n  const D1 = isoP(-160, 100, 0);\n  callout(c, X0 + D1[0], YB - g + D1[1], 430, YB - g - 60, 'THREAD 1', seg(s, 1.5, 2.2), { size: 44 });\n  const M = isoP(-MW / 2, MD / 2, 0);\n  callout(c, X0 + M[0] + 20, YB + M[1] + 10, 330, YB + 170, 'SHARED\\nMEMORY', seg(s, 0.6, 1.4), { size: 24 });\n  callout(c, rc[0] + 6, rc[1] + 4, 1040, 790, 'RACE!', eout(seg(s, 5.5, 6.1)), { size: 60, col: P.ink });\n  c.restore();\n}",
+          "the-os-in-five-floors": "const S1 = { x: 800, yb: 670, gap: 104 };\nconst S1W = [280, 260, 240, 220, 200];\nconst S1H = [40, 30, 30, 30, 30];\n\nfunction s1Packet(c, x, y, sc, filled) {\n  if (sc <= 0) return;\n  const r = 16 * sc;\n  const pts = [[x, y - r * 0.6], [x + r, y], [x, y + r * 0.6], [x - r, y]];\n  c.save();\n  polyPath(c, pts);\n  c.fillStyle = filled ? P.ink : P.bg;\n  c.fill();\n  c.strokeStyle = P.ink;\n  c.lineWidth = 2.4;\n  c.stroke();\n  c.restore();\n}\n\nfunction s1Head(c, x, y, dir) {\n  inkLine(c, x, y, x - 9, y - dir * 14, { lw: 2.2, seed: 70 });\n  inkLine(c, x, y, x + 9, y - dir * 14, { lw: 2.2, seed: 71 });\n}\n\nfunction s1KernelFill(c, q, w, dp, h, f, fs) {\n  if (f <= 0) return;\n  const hw = w / 2, hd = dp / 2;\n  const A = q(-hw, -hd, 0), B = q(hw, -hd, 0), C = q(hw, hd, 0), D = q(-hw, hd, 0);\n  const Bb = q(hw, -hd, -h), Cb = q(hw, hd, -h), Db = q(-hw, hd, -h);\n  const top = [A, B, C, D], left = [D, C, Cb, Db], right = [C, B, Bb, Cb];\n  const x0 = D[0] - 80, x1 = B[0] + 80, xe = lerp(x0, x1 + 120, f);\n  c.save();\n  c.beginPath();\n  c.moveTo(x0 - 200, A[1] - 400);\n  c.lineTo(xe + 60, A[1] - 400);\n  c.lineTo(xe - 60, Cb[1] + 400);\n  c.lineTo(x0 - 200, Cb[1] + 400);\n  c.closePath();\n  c.clip();\n  markerFill(c, top, P.active, { seed: 6 });\n  markerFill(c, left, P.activeDark, { seed: 7, a: 0.85 });\n  markerFill(c, right, P.activeDark, { seed: 8 });\n  c.save();\n  polyPath(c, top);\n  c.clip();\n  c.globalAlpha *= 0.5;\n  c.strokeStyle = P.bg;\n  c.lineWidth = 10;\n  c.lineCap = 'round';\n  const h1 = q(-hw * 0.8, -hd * 0.3, 0), h2 = q(-hw * 0.3, -hd * 0.8, 0);\n  c.beginPath();\n  c.moveTo(h1[0], h1[1]);\n  c.lineTo(h2[0], h2[1]);\n  c.stroke();\n  c.restore();\n  c.restore();\n  // The plum stripe, laid in a second pass.\n  if (fs > 0) {\n    c.save();\n    const sx0 = D[0] - 40, sxe = lerp(sx0, B[0] + 60, fs);\n    c.beginPath();\n    c.rect(sx0 - 100, A[1] - 300, sxe - sx0 + 100, 700);\n    c.clip();\n    markerFill(c, [q(-hw, hd * 0.55, 0), q(hw, hd * 0.55, 0), q(hw, hd * 0.8, 0), q(-hw, hd * 0.8, 0)],\n      P.key, { seed: 11, band: 30 });\n    c.restore();\n  }\n  // Re-ink the edges over the marker.\n  const edges = [[A, B], [B, C], [C, D], [D, A], [D, Db], [C, Cb], [B, Bb], [Db, Cb], [Cb, Bb]];\n  edges.forEach((e, i) => inkLine(c, e[0][0], e[0][1], e[1][0], e[1][1],\n    { lw: i < 4 ? 2.24 : 2.8, seed: 78 + i }));\n}\n\nfunction draw(c, s, d) {\n  const { x, yb, gap } = S1;\n  const ys = S1W.map((w, i) => yb - i * gap);\n  const kf = eio(seg(s, 4, 4.8)), ks = eout(seg(s, 4.6, 5.2));\n\n  c.save();\n  camera(c, s, [[0, 800, 465, 1], [3.6, 800, 455, 1.02], [4.6, 790, 500, 1.07], [6, 800, 470, 1.04], [8, 800, 462, 1.05]]);\n  c.translate(0, Math.sin(s * 1.3) * 3);\n\n  const layers = S1W.map((w, i) => {\n    const L = { w, dp: w, h: S1H[i], p: seg(s, 0.1 + i * 0.18, 0.9 + i * 0.18) };\n    if (i === 0) { L.grid = [6, 6]; L.ribs = 6; }\n    if (i === 2) L.grid = [3, 3];\n    if (i === 3) L.grid = [2, 4];\n    if (i === 1) {\n      L.ribs = 3;\n      L.inner = (cc, q) => s1KernelFill(cc, q, w, w, S1H[i], kf, ks);\n    }\n    if (i === 4) {\n      L.inner = (cc, q) => {\n        const sc = pop(s, 1.3, 0.4);\n        if (sc <= 0) return;\n        const t = q(0, 0, 36 * sc);\n        const bob = s > 7.4 ? land(s, 7.4, 0.25) : 0;\n        slab(cc, t[0], t[1] - bob * 6, 46, 46, 36, { sc, seed: 41, grid: [2, 2] });\n      };\n    }\n    return L;\n  });\n\n  stack(c, x, yb, layers, gap, {\n    dims: ['12', '12', '12', '12'],\n    dimP: [0, 1, 2, 3].map(i => seg(s, 1.3 + i * 0.12, 2.1 + i * 0.12))\n  });\n\n  // Callouts fanning out to the left: numbered floors, the kernel named.\n  for (let i = 0; i < 5; i++) {\n    const hw = S1W[i] / 2, px = x - hw * 0.866 * 1.4, py = ys[i] + hw * 0.25;\n    const tx = 470 - i * 12, ty = ys[i] - 6;\n    const txt = i === 1 && s >= 4 ? 'KERNEL' : '0' + (i + 1);\n    const pp = i === 1 && s >= 4 ? seg(s, 4, 4.7) : seg(s, 1.0 + i * 0.12, 1.8 + i * 0.12);\n    callout(c, px, py, tx, ty, txt, pp, { size: i === 1 && s >= 4 ? 46 : 24 });\n  }\n\n  // The request: down the left construction line from the app to the kernel.\n  const yTop = ys[4] - 10, yK = ys[1];\n  const rq = eio(seg(s, 2.2, 3.6)), lx = x - 34;\n  if (s >= 2) {\n    const tr = eout(seg(s, 2, 3.4));\n    inkLine(c, lx, yTop, lx, lerp(yTop, yK, tr), { lw: 2, seed: 61, a: 0.85 * fade(s, 7.6, 0.4) });\n    if (tr >= 1) s1Head(c, lx, yK, 1);\n    const sc = pop(s, 2, 0.3) * (s < 3.6 ? 1 : fade(s, 3.7, 0.25));\n    s1Packet(c, lx, lerp(yTop, yK - 8, rq), sc, true);\n    burst(c, lx, yK, s, 3.6, { col: P.ink, n: 8, r: 50 });\n  }\n\n  // The answer: back up the right line to the app.\n  const rx = x + 34, an = eio(seg(s, 6.2, 7.4));\n  if (s >= 6) {\n    const tr = eout(seg(s, 6, 7.2));\n    inkLine(c, rx, yK, rx, lerp(yK, yTop, tr), { lw: 2, seed: 62, a: 0.85 });\n    if (tr >= 1) s1Head(c, rx, yTop, -1);\n    const sc = pop(s, 6, 0.3) * (s < 7.4 ? 1 : fade(s, 7.5, 0.25));\n    s1Packet(c, rx, lerp(yK - 8, yTop, an), sc, false);\n    burst(c, rx, yTop, s, 7.4, { col: P.ink, n: 8, r: 46 });\n  }\n  c.restore();\n\n  titleBlock(c, 1290, 790, 'OPERATING SYSTEM', 'FIVE FLOORS · EXPLODED', pop(s, 0.5, 0.4), 'A-01');\n}",
+          "where-the-page-lives": "function draw(c, s, d) {\n  const fetched = s >= 6.1;\n  const act3 = s >= 1.5 && s < 5.5;\n\n  c.save();\n  camera(c, s, [[0, 800, 470, 1], [7, 800, 480, 1.05]]);\n\n  // Virtual pages (left), page table (centre), physical frames (right)\n  const vLabels = ['P0', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'];\n  const atV = planGrid(c, 330, 470, 2, 4, 90, {\n    p: seg(s, 0, 1.1), labels: vLabels, label: 'VIRTUAL PAGES',\n    active: act3 ? [3] : (fetched ? [5] : [])\n  });\n\n  const rowF = ['2', '5', '8', '7', '1', fetched ? '6' : '', '4', '0'];\n  const tLabels = [];\n  for (let i = 0; i < 8; i++) { tLabels.push(i); tLabels.push(rowF[i]); }\n  planGrid(c, 800, 470, 2, 8, 54, { p: seg(s, 0.15, 1.25), labels: tLabels, label: 'PAGE TABLE' });\n\n  const fLabels = ['F0', 'F1', 'F2', 'F3', 'F4', 'F5', s < 6.1 ? 'FREE' : 'F6', 'F7', 'F8'];\n  const atF = planGrid(c, 1240, 430, 3, 3, 90, {\n    p: seg(s, 0.3, 1.4), labels: fLabels, label: 'PHYSICAL FRAMES',\n    active: act3 ? [7] : (fetched ? [6] : [])\n  });\n\n  const rowY = r => 254 + (r + 0.5) * 54;\n\n  // 1.5: page 3 traced through the table to frame 7\n  const [p3x, p3y] = atV(3);\n  arrow(c, p3x + 40, p3y, 744, rowY(3), eio(seg(s, 1.6, 2.2)), { col: P.ink, lw: 3.5, head: false, bend: 0.12 });\n  inkLine(c, 750, rowY(3) + 18, 850, rowY(3) + 18, { lw: 2, p: eout(seg(s, 2.1, 2.4)), seed: 77 });\n  const [f7x, f7y] = atF(7);\n  arrow(c, 856, rowY(3), f7x - 30, f7y - 20, eio(seg(s, 2.3, 3.0)), { col: P.ink, lw: 3.5, bend: -0.15 });\n  if (s > 3.0 && s < 5.5) burst(c, f7x, f7y, s, 3.0, { col: P.ink, n: 9, r: 60 });\n\n  // 3.5: page 5 has no frame — a plum cross scribbled in the table\n  const cx = 827, cy = rowY(5), r = 17;\n  const xa = 1 - eio(seg(s, 6.0, 6.4));\n  if (xa > 0) {\n    inkLine(c, cx - r, cy - r, cx + r, cy + r, { lw: 5, col: P.key, seed: 301, p: eout(seg(s, 3.5, 3.75)), a: xa });\n    inkLine(c, cx + r, cy - r, cx - r, cy + r, { lw: 5, col: P.key, seed: 302, p: eout(seg(s, 3.75, 4.0)), a: xa });\n  }\n  const [p5x, p5y] = atV(5);\n  if (s > 3.6 && s < 5.5) {\n    const pp = eio(seg(s, 3.9, 4.5));\n    arrow(c, p5x + 40, p5y, 744, cy, pp, { col: P.ink, lw: 2.5, head: false, dash: [8, 8], bend: 0.1 });\n  }\n\n  // 5.5: fetched from the disk into the free frame\n  const dsc = 0.75 * pop(s, 4.7, 0.45);\n  disk(c, 1250, 760, dsc, { p: seg(s, 4.7, 5.2) });\n  if (s > 5.0) hand(c, 'DISK', 1340, 735, 24, { weight: 500, n: Math.ceil(4 * seg(s, 5.0, 5.4)) });\n  const [f6x, f6y] = atF(6);\n  arrow(c, 1215, 720, f6x, f6y + 30, eio(seg(s, 5.5, 6.1)), { col: P.ink, lw: 4, bend: -0.25 });\n  if (s > 6.1) burst(c, f6x, f6y, s, 6.1, { col: P.ink, n: 9, r: 60 });\n  if (fetched) {\n    const ta = seg(s, 6.2, 6.6);\n    arrow(c, 856, cy, f6x - 20, f6y + 25, eio(ta), { col: P.ink, lw: 2.5, bend: 0.12 });\n  }\n  c.restore();\n\n  // On-screen type\n  const a1 = 1 - seg(s, 3.3, 3.5);\n  if (s >= 1.5 && a1 > 0) {\n    hand(c, 'PAGE 3 → 7', 800, 140, 72, { align: 'center', a: a1, n: Math.ceil(10 * seg(s, 1.5, 2.0)) });\n  }\n  if (s >= 3.5) {\n    const tp = seg(s, 3.5, 4.0);\n    hand(c, 'PAGE FAULT', 800, 140 + Math.sin(s * 3) * 2, 72, { align: 'center', n: Math.ceil(10 * tp) });\n    inkLine(c, 630, 182, 970, 178, { lw: 6, col: P.key, seed: 333, p: eout(seg(s, 3.9, 4.3)) });\n  }\n}",
+          "image-layers-stack-up": "function draw(c, s, d) {\n  const X = 800;\n  const bob = Math.sin(s * 1.3) * 3;\n\n  // Low under the stack, then tilt up the stack and settle on the top layer.\n  c.save();\n  camera(c, s, [\n    [0, 800, 1060, 1.25],\n    [1.5, 800, 1040, 1.25],\n    [3.3, 800, 640, 1.16],\n    [5, 800, 625, 1.19]\n  ]);\n  c.translate(0, bob);\n\n  const pR = eout(seg(s, 1.3, 2.1));\n  const pL = eout(seg(s, 1.9, 2.7));\n  const pA = eout(seg(s, 2.6, 3.4));\n\n  const layers = [\n    { w: 400, dp: 400, h: 54, p: 1, grid: [4, 4] },\n    { w: 360, dp: 360, h: 40, p: pR, ribs: 3 },\n    { w: 330, dp: 330, h: 36, p: pL, grid: [3, 3] },\n    { w: 300, dp: 300, h: 40, p: pA }\n  ];\n  const ys = stack(c, X, 1100, layers, 170, {\n    axis: 1,\n    spread: 70,\n    dims: ['72 MB', '48 MB', '21 MB'],\n    dimP: [seg(s, 1.6, 2.4), seg(s, 2.2, 3), seg(s, 2.9, 3.6)]\n  });\n\n  // The top container layer fills jade and takes the plum stripe at 3.5.\n  const af = eout(seg(s, 3.5, 4.0));\n  if (af > 0) {\n    const drop = (1 - bout(seg(s, 3.5, 3.95))) * -22;\n    slab(c, X, ys[3] + drop, 300, 300, 40, { active: true, stripe: true, a: af, seed: 16 });\n  }\n\n  // Leader callouts on the left side of each layer.\n  const lc = (i, w, text, t0, col) => {\n    const lx = X - 0.866 * w + 24, ly = ys[i] + 8;\n    callout(c, lx, ly, lx - 70, ly - 56, text, seg(s, t0, t0 + 0.9), { size: 26, col });\n  };\n  lc(0, 400, 'BASE OS\\n72 MB', 0.3);\n  lc(1, 360, 'RUNTIME\\n48 MB', 1.8);\n  lc(2, 330, 'LIBRARIES\\n21 MB', 2.4);\n  lc(3, 300, 'YOUR APP\\n6 MB', 3.6, P.key);\n\n  c.restore();\n\n  // Type at 3.5: the payoff, in the ruled title block.\n  titleBlock(c, 1300, 125, 'YOUR APP', 'ONE THIN LAYER ON TOP', pop(s, 3.5, 0.45), 'A-05');\n}",
+          "money-flows-up": "function draw(c, s, d) {\n  const center = [800, 450];\n  const w = 240, dp = 120, h = 30;\n  const layers = [\n    { w, dp, h, active: s >= 0.0, stripe: s >= 0.0, p: 1, grid: [4, 2], ribs: 3 },\n    { w, dp, h, active: s >= 2.0, stripe: s >= 2.0, p: 1, grid: [4, 2], ribs: 3 },\n    { w, dp, h, active: s >= 5.0, stripe: s >= 5.0, p: 1, grid: [4, 2], ribs: 3 }\n  ];\n  const gap = 130;\n  const yBase = 450;\n\n  // Draw the stack\n  stack(c, center[0], yBase, layers, gap, { dims: ['120 MB', '110 MB', '90 MB'], dimP: [1, 1, 1], axis: 1 });\n\n  // Title block\n  titleBlock(c, 800, 100, 'Exploded finance system', '', 1, 'A-01');\n\n  // Callouts\n  callout(c, 750, 450, 820, 450, 'Wallet', s, { size: 24 });\n  callout(c, 750, 320, 820, 320, 'Ledger', s, { size: 24 });\n  callout(c, 750, 190, 820, 190, 'Merchant', s, { size: 24 });\n\n  // Coin drop animation\n  if (s >= 2.0 && s <= 3.0) {\n    const progress = seg(s, 2.0, 3.0);\n    const y = lerp(450, 320, progress);\n    c.save();\n    c.translate(800, y);\n    c.scale(0.7, 0.7);\n    c.fillStyle = P.active;\n    c.beginPath();\n    c.arc(0, 0, 12, 0, Math.PI * 2);\n    c.fill();\n    c.strokeStyle = P.ink;\n    c.lineWidth = 1.5;\n    c.stroke();\n    c.restore();\n  }\n\n  // Jade fill animation for wallet\n  if (s >= 3.0) {\n    const progress = eout(seg(s, 3.0, 4.0));\n    const active = progress > 0;\n    const p = progress * 0.5;\n    layers[0].active = active;\n    layers[0].p = p;\n    layers[0].stripe = active;\n  }\n\n  // Ledger fill animation\n  if (s >= 4.0) {\n    const progress = eout(seg(s, 4.0, 5.0));\n    const active = progress > 0;\n    const p = progress * 0.5;\n    layers[1].active = active;\n    layers[1].p = p;\n    layers[1].stripe = active;\n  }\n\n  // Merchant fill animation\n  if (s >= 5.0) {\n    const progress = eout(seg(s, 5.0, 6.0));\n    const active = progress > 0;\n    const p = progress * 0.5;\n    layers[2].active = active;\n    layers[2].p = p;\n    layers[2].stripe = active;\n  }\n\n  // Plum stripe animation\n  if (s >= 4.0 && s <= 5.0) {\n    const progress = seg(s, 4.0, 5.0);\n    const y = lerp(320, 190, progress);\n    c.save();\n    c.translate(800, y);\n    c.scale(0.7, 0.7);\n    c.fillStyle = P.key;\n    c.beginPath();\n    c.arc(0, 0, 12, 0, Math.PI * 2);\n    c.fill();\n    c.restore();\n  }\n\n  // Transaction in motion text\n  if (s >= 3.0) {\n    kin(c, 'Transaction in motion', 800, 100, s, 3.0, { size: 36, col: P.ink, align: 'center', hl: [0], hlCol: P.active, out: 5.0 });\n  }\n}"
+        },
+        "at": 1791048403464,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.5288476
+      }
+    },
+    {
       "id": "v1",
       "at": 1791048162952,
       "notes": "The same sheet as Exploded Ink Axonometric — one subject exploded into floating layers on a vertical axis, hand-inked with hatching, construction lines through the stack, dimension lines between layers, handwritten callouts, one marker-coloured layer at a time — drawn in indigo ink on pale rice paper instead of black on parchment. The active layer is filled in streaky jade marker with a deep plum accent stripe; recesses get a cool grey wash. Calm and clean, closer to a Japanese technical print than an old engineer's sheet.",

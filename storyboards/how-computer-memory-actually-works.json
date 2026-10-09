@@ -5,7 +5,7 @@
   "kicker": "Under the hood: hardware for coders",
   "lede": "After two minutes you will be able to explain why a computer keeps data in a hierarchy of cache, RAM and storage instead of one big store, and predict which operations are fast and which are slow. It is for people who write code but have never looked at how the hardware stores and moves their data.",
   "source": "Planned from a brief on the storyboard page",
-  "duration": 123.5,
+  "duration": 118.182,
   "legend": [
     {
       "color": "#E0A84F",
@@ -78,7 +78,7 @@
       "title": "A desk and a warehouse",
       "short": "Desk",
       "start": 0,
-      "end": 19,
+      "end": 13.682,
       "category": "analogy",
       "chapter": "desk",
       "camera": {
@@ -113,10 +113,10 @@
       ],
       "visuals": [
         "0.0s A person at a desk, with papers in their hands and papers on the desk",
-        "2.7s A paper in the hands is used at once",
-        "5.9s Reaching for a paper on the desk takes a short moment",
-        "10.0s A vast warehouse far away, full of papers; fetching one is a long trip",
-        "16.8s All three places together: few papers close at hand, many on the desk, everything in the warehouse"
+        "2.0s A paper in the hands is used at once",
+        "4.4s Reaching for a paper on the desk takes a short moment",
+        "6.8s A vast warehouse far away, full of papers; fetching one is a long trip",
+        "11.7s All three places together: few papers close at hand, many on the desk, everything in the warehouse"
       ],
       "motion": [],
       "onScreen": [
@@ -146,7 +146,7 @@
           }
         ],
         [
-          2.7,
+          1.999,
           "A paper in the hands is used at once",
           {
             "part": "pt9q60m",
@@ -154,7 +154,7 @@
           }
         ],
         [
-          5.9,
+          4.413,
           "Reaching for a paper on the desk takes a short moment",
           {
             "part": "p9sn9oj",
@@ -162,7 +162,7 @@
           }
         ],
         [
-          10,
+          6.755,
           "A vast warehouse far away, full of papers; fetching one is a long trip",
           {
             "part": "pe5uznz",
@@ -170,7 +170,7 @@
           }
         ],
         [
-          16.8,
+          11.682,
           "All three places together: few papers close at hand, many on the desk, everything in the warehouse",
           {
             "part": "p74pt9k",
@@ -180,7 +180,7 @@
       ],
       "type": [
         [
-          10,
+          6.755,
           "Warehouse",
           {
             "part": "pe5uznz"
@@ -223,14 +223,77 @@
           ],
           "take": "draft-muuawjie"
         }
-      }
+      },
+      "voiceTiming": {
+        "signature": "[{\"id\":\"pmdq2ap\",\"say\":\"Picture yourself working at a desk.\"},{\"id\":\"pt9q60m\",\"say\":\"Papers in your hands, you use instantly.\"},{\"id\":\"p9sn9oj\",\"say\":\"Papers on the desk take a moment to reach.\"},{\"id\":\"pe5uznz\",\"say\":\"Everything else sits in a warehouse across town: room for everything, but a long trip.\"},{\"id\":\"p74pt9k\",\"pause\":\"hands, desk and warehouse all in view, with their reach getting longer and their room getting bigger\",\"reason\":\"compare\",\"seconds\":2}]",
+        "duration": 13.682,
+        "parts": [
+          {
+            "id": "pmdq2ap",
+            "start": 0,
+            "end": 1.819
+          },
+          {
+            "id": "pt9q60m",
+            "start": 1.999,
+            "end": 4.233
+          },
+          {
+            "id": "p9sn9oj",
+            "start": 4.413,
+            "end": 6.575
+          },
+          {
+            "id": "pe5uznz",
+            "start": 6.755,
+            "end": 11.682
+          },
+          {
+            "id": "p74pt9k",
+            "start": 11.682,
+            "end": 13.682
+          }
+        ]
+      },
+      "visualClocks": [
+        {
+          "code": "1jk5klg",
+          "duration": 19,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              2.7,
+              1.999
+            ],
+            [
+              5.9,
+              4.413
+            ],
+            [
+              10,
+              6.755
+            ],
+            [
+              16.8,
+              11.682
+            ],
+            [
+              19,
+              13.682
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "tiers-mapping",
       "title": "The three tiers",
       "short": "Tiers",
-      "start": 19,
-      "end": 35,
+      "start": 13.682,
+      "end": 29.682,
       "category": "mapping",
       "chapter": "tiers",
       "camera": {
@@ -387,8 +450,8 @@
       "id": "addresses",
       "title": "Numbered slots",
       "short": "Addresses",
-      "start": 35,
-      "end": 50,
+      "start": 29.682,
+      "end": 44.682,
       "category": "mechanism",
       "chapter": "tiers",
       "camera": {
@@ -532,8 +595,8 @@
       "id": "speed-gap",
       "title": "The speed gap",
       "short": "Speed",
-      "start": 50,
-      "end": 66,
+      "start": 44.682,
+      "end": 60.682,
       "category": "comparison",
       "chapter": "tradeoff",
       "hero": true,
@@ -692,8 +755,8 @@
       "id": "why-hierarchy",
       "title": "Why not one big store?",
       "short": "Why tiers",
-      "start": 66,
-      "end": 81.5,
+      "start": 60.682,
+      "end": 76.182,
       "category": "mechanism",
       "chapter": "tradeoff",
       "camera": {
@@ -819,8 +882,8 @@
       "id": "volatility",
       "title": "RAM forgets",
       "short": "Volatile",
-      "start": 81.5,
-      "end": 97.5,
+      "start": 76.182,
+      "end": 92.182,
       "category": "consequence",
       "chapter": "use",
       "camera": {
@@ -956,8 +1019,8 @@
       "id": "predict",
       "title": "Fast or slow?",
       "short": "Predict",
-      "start": 97.5,
-      "end": 113.5,
+      "start": 92.182,
+      "end": 108.182,
       "category": "check",
       "chapter": "use",
       "hero": true,
@@ -1115,8 +1178,8 @@
       "id": "recap",
       "title": "The whole picture",
       "short": "Recap",
-      "start": 113.5,
-      "end": 123.5,
+      "start": 108.182,
+      "end": 118.182,
       "category": "recap",
       "chapter": "use",
       "camera": {

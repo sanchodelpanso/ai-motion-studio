@@ -14,7 +14,7 @@ export const PERSPECTIVES = [
 
 /** Subjects a showcase spreads over, beyond the one the look was made for. */
 export const DOMAINS = [
-  'computer science', 'biology', 'physics', 'chemistry', 'economics and finance', 'history', 'geography and earth science',
+  'computer science', 'biology', 'physics', 'chemistry', 'economics', 'finance', 'history', 'geography and earth science',
   'mathematics', 'medicine', 'psychology', 'engineering', 'music and the arts', 'everyday life',
 ];
 
@@ -102,4 +102,36 @@ export function addPrompt(r: AddRequest): string {
     r.have.length ? `## The showcase so far\n${r.have.map(a => `- ${a.title} (${a.perspective}, ${a.domain}): ${a.brief}`).join('\n')}` : '',
     `## Asked for\nOne application from ${video ? `the studio's video "${r.domain}": a moment of that video` : `the subject: ${r.domain}`}, seen ${r.perspective ? `as: ${r.perspective}` : 'a way the showcase does not use yet'}, not repeating any above.${r.ask?.trim() ? ` The director wants it to show: ${r.ask.trim()}` : ''}`,
   ].filter(Boolean).join('\n\n');
+}
+
+/** Mixing two or three of the library's looks into a new one: its art direction in words and its parts, no pictures. */
+export const mixSystem = `You are the art director of a studio that makes short educational explainer videos. You make a new look for the studio's library by mixing two or three of its looks into one.
+
+A look is an art direction: words, sometimes pictures, and its parts written as a spec. The mix has no pictures of its own, on purpose: a parent's pictures would pull it back toward that parent. Its words and spec are all it is, so where a parent's pictures are attached, put what they show into words.
+
+- Decide what the mix takes from each parent: one's craft and rendering, another's palette and ground, a third's type or line. The result is one coherent look a single illustrator could draw, never two styles side by side in one frame.
+- Where the director says what to take from each, follow it.
+- Name it for what it is, in two or three words, not the parents' names joined.
+- The notes say, by name, what comes from each parent, then describe the look as one art direction: medium, palette with hex colours, texture, light and shadow, line, composition and type.
+
+Reply with JSON only:
+{
+  "name": "two or three words",
+  "notes": "the art direction, 80 to 160 words",
+  ${SPEC_SHAPE.replace(/\n/g, '\n  ')}
+}`;
+
+export interface MixParent { name: string; notes: string; spec?: unknown; pictures: number }
+
+export function mixPrompt(parents: MixParent[], ask?: string): string {
+  return [
+    `# Mix ${parents.map(p => p.name).join(' × ')}`,
+    ...parents.map((p, i) => [
+      `## Parent ${i + 1}: ${p.name}`,
+      p.notes.trim() ? `### Its art direction\n${p.notes.trim()}` : '### Its art direction\nNone written: its pictures and parts are the look.',
+      p.spec ? `### Its parts\n${JSON.stringify(p.spec, null, 2)}` : '',
+      p.pictures ? `### Its pictures\nThe ${p.pictures === 1 ? 'next picture attached is' : `next ${p.pictures} pictures attached are`} ${p.name}, in the order the parents are listed.` : '',
+    ].filter(Boolean).join('\n\n')),
+    `## Asked for\nThe mix's name, notes and spec.${ask?.trim() ? ` The director wants: ${ask.trim()}` : ''}`,
+  ].join('\n\n');
 }

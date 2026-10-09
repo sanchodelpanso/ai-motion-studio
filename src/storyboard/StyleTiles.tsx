@@ -60,7 +60,8 @@ function LibraryPreview({ id, version }: { id: string; version: string }) {
   return v.refs[0] ? <Picture key={v.refs[0]} src={`/scenes/${v.refs[0]}`} fallback={fallback} /> : fallback;
 }
 
-function Preview({ option, doc }: { option: StyleOption; doc: StoryboardDoc }) {
+/** A style's picture: a tried look drawn on this video, else the library version's reference, else its own pictures or palette. */
+export function StylePreview({ option, doc }: { option: StyleOption; doc: StoryboardDoc }) {
   const tried = option.tried;
   const index = tried ? doc.scenes.findIndex(s => tried.scenes[s.id]) : -1;
   if (tried && index >= 0) return <Frame doc={drawnInLook(doc, tried)} index={index} />;
@@ -77,7 +78,7 @@ export default function StyleTiles({ doc, options, value, onChange, disabled }: 
   return <div className="style-tiles" role="group" aria-label={tr('Visual styles')}>
     {options.map(option => <label key={option.value} className={`style-tile${value === option.value ? ' selected' : ''}${disabled ? ' disabled' : ''}`}>
       <input type="radio" name={name} value={option.value} checked={value === option.value} disabled={disabled} onChange={() => onChange(option.value)} aria-label={option.label} />
-      <span className="style-tile-preview"><Preview option={option} doc={doc} /></span>
+      <span className="style-tile-preview"><StylePreview option={option} doc={doc} /></span>
       <span className="style-tile-copy"><strong>{option.label}</strong><small>{option.detail}</small><span className="style-tile-selected">{value === option.value ? tr('✓ Selected') : tr('Select style')}</span></span>
     </label>)}
   </div>;

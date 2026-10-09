@@ -11,7 +11,7 @@ import type { Look2DDone, Look2DJob, Look2DRequest, ShotEngine } from '../src/st
 import { ANIMATIC_SYSTEM, connectPrompt, extractCode, repairCodePrompt, scenePrompt, stylePrompt, transitionOf } from '../src/storyboard/animatic.ts';
 import { DIRECTOR_SYSTEM, directionRepairPrompt, directorPrompt, readDirection, vocabularyLines, type Direction } from '../src/storyboard/direction.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
-import { contentHash } from '../src/storyboard/mock-plan.ts';
+import { contentHash, contentParts } from '../src/storyboard/mock-plan.ts';
 import { beatsOf, durationOf, earlierDrawings, noteWork, openNotes, pad2, type Look2D, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
 import type { LookApplication } from '../src/looks/library.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
@@ -215,7 +215,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
         const was = l.scenes[id];
         // The drawing it replaces is kept, with every one before it.
         const next: Look2DScene = {
-          code, hash: contentHash(scene), at: Date.now(), ...(was && { earlier: [{ code: was.code, at: was.at, hash: was.hash }, ...earlierDrawings(was)] }),
+          code, hash: contentHash(scene), drawnFor: contentParts(scene), at: Date.now(), ...(was && { earlier: [{ code: was.code, at: was.at, hash: was.hash }, ...earlierDrawings(was)] }),
           ...((connected || (was?.connected && was.hash === contentHash(scene))) && { connected: true }),
         };
         return { ...l, scenes: { ...l.scenes, [id]: next } };

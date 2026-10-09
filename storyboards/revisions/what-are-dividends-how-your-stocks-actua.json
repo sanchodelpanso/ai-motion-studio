@@ -1,0 +1,1301 @@
+{
+  "board": "what-are-dividends-how-your-stocks-actua",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1791506585101,
+      "author": "plan",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "introduction",
+          "title": "Introduction to Dividends",
+          "short": "What are dividends?",
+          "start": 0,
+          "end": 12.5,
+          "category": "setup",
+          "chapter": "definition",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Fade up from black"
+          },
+          "narration": [
+            {
+              "id": "p61aqsc",
+              "say": "When you own shares in a company, you're entitled to a portion of that company's profits."
+            },
+            {
+              "id": "pilcmyz",
+              "say": "These profits can be distributed back to shareholders as dividends."
+            }
+          ],
+          "visuals": [
+            "0.0s A stock portfolio showing several companies",
+            "7.7s Company shares with a label 'dividends' and arrows pointing to shareholder"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Introduce the concept of dividends as company payments to shareholders",
+          "assumes": [
+            "Stocks represent ownership in companies",
+            "Investors buy stocks for returns"
+          ],
+          "establishes": [
+            "Dividends are payments made by companies to their shareholders from profits"
+          ],
+          "link": "Companies make these payments when they have enough profit available.",
+          "keep": [
+            "Stock ownership is shown as share certificates or digital holdings",
+            "Shareholders are represented by people or icons",
+            "Dividends are labeled clearly on screen"
+          ],
+          "thumb": 0.696,
+          "beats": [
+            [
+              0,
+              "A stock portfolio showing several companies",
+              {
+                "part": "p61aqsc",
+                "attend": "company"
+              }
+            ],
+            [
+              7.7,
+              "Company shares with a label 'dividends' and arrows pointing to shareholder",
+              {
+                "part": "pilcmyz",
+                "attend": "dividend"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "profit-necessity",
+          "title": "Profit Requirement",
+          "short": "Must have profit",
+          "start": 12.5,
+          "end": 30,
+          "category": "mechanism",
+          "chapter": "definition",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pmibsw2",
+              "say": "Companies must have enough profits before they can pay dividends."
+            },
+            {
+              "id": "pu4rb0f",
+              "say": "This profit is called retained earnings, which represents money the company has kept after expenses."
+            },
+            {
+              "id": "p3gqr0z",
+              "pause": "If a company doesn't make a profit, it cannot pay dividends",
+              "reason": "observe",
+              "seconds": 2
+            },
+            {
+              "id": "ponreqq",
+              "say": "Only profitable companies can distribute payments to shareholders."
+            }
+          ],
+          "visuals": [
+            "0.0s Company financial statement showing profits and losses",
+            "4.6s Retained earnings section in company balance sheet",
+            "11.6s Company with red 'no profit' label and shareholder looking disappointed",
+            "13.8s Profitable company with green 'profit' label and happy shareholder"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show that dividends require sufficient company profits",
+          "assumes": [
+            "Companies must be profitable to pay dividends"
+          ],
+          "establishes": [
+            "Companies can only pay dividends when they have sufficient retained earnings available"
+          ],
+          "link": "Not all companies can afford to pay dividends, but those that can must meet certain financial conditions.",
+          "keep": [
+            "Company shows financial status clearly",
+            "Retained earnings must be distinguishable from other financial terms",
+            "Visual shows profit status of company"
+          ],
+          "thumb": 0.72,
+          "beats": [
+            [
+              0,
+              "Company financial statement showing profits and losses",
+              {
+                "part": "pmibsw2",
+                "attend": "company"
+              }
+            ],
+            [
+              4.6,
+              "Retained earnings section in company balance sheet",
+              {
+                "part": "pu4rb0f"
+              }
+            ],
+            [
+              11.6,
+              "Company with red 'no profit' label and shareholder looking disappointed",
+              {
+                "part": "p3gqr0z",
+                "attend": "company"
+              }
+            ],
+            [
+              13.8,
+              "Profitable company with green 'profit' label and happy shareholder",
+              {
+                "part": "ponreqq",
+                "attend": "company"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "dividend-amount",
+          "title": "Dividend Amount",
+          "short": "Amount per share",
+          "start": 30,
+          "end": 51,
+          "category": "mechanism",
+          "chapter": "definition",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pyf8ioh",
+              "say": "When companies pay dividends, they typically express the payment as a dollar amount per share."
+            },
+            {
+              "id": "ppq5fke",
+              "say": "For example, if a company pays $0.50 per share and you own 100 shares, you receive $50."
+            },
+            {
+              "id": "pcxmsul",
+              "pause": "This amount is set by the company's board of directors",
+              "reason": "observe",
+              "seconds": 2
+            },
+            {
+              "id": "pmm3mgd",
+              "say": "The exact amount depends on company profits and management decisions."
+            }
+          ],
+          "visuals": [
+            "0.0s Company with dollar amount label '$0.50 per share'",
+            "6.7s Shareholder holding 100 shares receiving $50 dividend",
+            "14.4s Board of directors meeting with documents showing dividend policy",
+            "16.5s Comparison of different company dividend amounts per share"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Explain how dividend amounts are typically expressed",
+          "assumes": [
+            "Dividends are payments from companies"
+          ],
+          "establishes": [
+            "Dividends are usually expressed as a dollar amount per share owned by shareholders"
+          ],
+          "link": "The amount paid depends on how many shares someone owns and the company's dividend policy.",
+          "keep": [
+            "Dollar amounts are clearly visible on screen",
+            "Shareholder ownership is shown with numbers",
+            "Dividend policy documents are recognizable"
+          ],
+          "thumb": 0.7333333333333334,
+          "beats": [
+            [
+              0,
+              "Company with dollar amount label '$0.50 per share'",
+              {
+                "part": "pyf8ioh",
+                "attend": "dividend"
+              }
+            ],
+            [
+              6.7,
+              "Shareholder holding 100 shares receiving $50 dividend",
+              {
+                "part": "ppq5fke",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              14.4,
+              "Board of directors meeting with documents showing dividend policy",
+              {
+                "part": "pcxmsul",
+                "attend": "company"
+              }
+            ],
+            [
+              16.5,
+              "Comparison of different company dividend amounts per share",
+              {
+                "part": "pmm3mgd",
+                "attend": "dividend"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "quarterly-schedule",
+          "title": "Quarterly Payments",
+          "short": "Payment timing",
+          "start": 51,
+          "end": 68.5,
+          "category": "process",
+          "chapter": "payment",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p7bnyrp",
+              "say": "Most publicly traded companies pay dividends on a quarterly schedule."
+            },
+            {
+              "id": "pgl6nwc",
+              "say": "That means four times each year, usually in March, June, September, and December."
+            },
+            {
+              "id": "pas9aql",
+              "pause": "This regular pattern gives shareholders predictable income",
+              "reason": "observe",
+              "seconds": 2
+            },
+            {
+              "id": "p0644zd",
+              "say": "Quarterly payments help both the company and investors plan their finances."
+            }
+          ],
+          "visuals": [
+            "0.0s Calendar showing quarterly dividend dates",
+            "4.5s Company board meeting discussing dividend schedule",
+            "10.4s Shareholder checking their portfolio for quarterly dividends",
+            "12.5s Timeline of quarterly dividend payments over one year"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show how dividends are typically paid on a quarterly schedule",
+          "assumes": [
+            "Companies must pay dividends when they can"
+          ],
+          "establishes": [
+            "Most companies pay dividends on a quarterly basis, four times per year"
+          ],
+          "link": "This timing helps companies manage their cash flow and shareholders receive regular income.",
+          "keep": [
+            "Calendar dates are clearly visible",
+            "Quarterly pattern is emphasized with clear timing markers",
+            "Board meeting shows decision-making process"
+          ],
+          "thumb": 0.6514285714285715,
+          "beats": [
+            [
+              0,
+              "Calendar showing quarterly dividend dates",
+              {
+                "part": "p7bnyrp",
+                "attend": "company"
+              }
+            ],
+            [
+              4.5,
+              "Company board meeting discussing dividend schedule",
+              {
+                "part": "pgl6nwc",
+                "attend": "company"
+              }
+            ],
+            [
+              10.4,
+              "Shareholder checking their portfolio for quarterly dividends",
+              {
+                "part": "pas9aql",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              12.5,
+              "Timeline of quarterly dividend payments over one year",
+              {
+                "part": "p0644zd",
+                "attend": "dividend"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "payment-process",
+          "title": "Payment Process",
+          "short": "How dividends reach shareholders",
+          "start": 68.5,
+          "end": 91.5,
+          "category": "process",
+          "chapter": "payment",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p969hd5",
+              "say": "When a company declares dividends, it goes through several key steps."
+            },
+            {
+              "id": "pnzqujm",
+              "say": "First, the board announces the dividend amount and payment date."
+            },
+            {
+              "id": "pb2l1ju",
+              "say": "Then they set a record date to determine which shareholders will receive the payment."
+            },
+            {
+              "id": "pdps5h9",
+              "pause": "Finally, the actual payment is made to qualifying shareholders",
+              "reason": "observe",
+              "seconds": 2
+            },
+            {
+              "id": "pwzwhy1",
+              "say": "This process takes about 30 days on average from declaration to payment."
+            }
+          ],
+          "visuals": [
+            "0.0s Company board declaring dividend with announcement",
+            "4.9s Company with record date marker and shareholder list",
+            "9.3s Shareholder receiving dividend in their account",
+            "15.5s Timeline showing declaration → record date → payment date"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Illustrate the steps involved in dividend distribution to shareholders",
+          "assumes": [
+            "Companies can pay dividends",
+            "Shareholders own shares"
+          ],
+          "establishes": [
+            "Dividends are distributed through a process involving declaration, record date, and payment date"
+          ],
+          "link": "Each step in this process is important for ensuring shareholders receive their payments.",
+          "keep": [
+            "Process steps are clearly labeled and sequential",
+            "Record date is shown as a critical milestone",
+            "Payment timeline is visualized"
+          ],
+          "thumb": 0.44782608695652176,
+          "beats": [
+            [
+              0,
+              "Company board declaring dividend with announcement",
+              {
+                "part": "p969hd5",
+                "attend": "company"
+              }
+            ],
+            [
+              4.9,
+              "Company with record date marker and shareholder list",
+              {
+                "part": "pnzqujm",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              9.3,
+              "Shareholder receiving dividend in their account",
+              {
+                "part": "pb2l1ju",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              15.5,
+              "Timeline showing declaration → record date → payment date",
+              {
+                "part": "pdps5h9",
+                "attend": "dividend"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "cash-vs-stock",
+          "title": "Cash vs Stock Dividends",
+          "short": "Types of dividends",
+          "start": 91.5,
+          "end": 113,
+          "category": "comparison",
+          "chapter": "types",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pl7okx4",
+              "say": "There are two main types of dividends: cash and stock."
+            },
+            {
+              "id": "p25f11x",
+              "say": "Cash dividends are the most common type, where shareholders receive actual money."
+            },
+            {
+              "id": "p6nh36t",
+              "say": "Stock dividends involve receiving additional shares instead of cash."
+            },
+            {
+              "id": "p8b5k3q",
+              "pause": "Both provide value to shareholders but affect their holdings differently",
+              "reason": "compare",
+              "seconds": 3
+            },
+            {
+              "id": "p0psr4g",
+              "say": "Companies choose based on their cash flow and strategic goals."
+            }
+          ],
+          "visuals": [
+            "0.0s Company with two options: cash dividend (teal) and stock dividend (red)",
+            "4.5s Shareholder receiving $100 cash dividend",
+            "9.8s Shareholder receiving additional shares from stock dividend",
+            "13.8s Comparison chart showing benefits of each dividend type"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Distinguish between cash dividends and stock dividends",
+          "assumes": [
+            "Dividends are payments from companies"
+          ],
+          "establishes": [
+            "Companies can pay dividends in cash or additional shares of stock"
+          ],
+          "link": "Both types represent a distribution of company value to shareholders, but they work differently.",
+          "keep": [
+            "Cash dividends are teal and stock dividends are red in legend",
+            "Both dividend types are clearly distinguishable",
+            "Shareholder impact is shown for both types"
+          ],
+          "thumb": 0.5023255813953489,
+          "beats": [
+            [
+              0,
+              "Company with two options: cash dividend (teal) and stock dividend (red)",
+              {
+                "part": "pl7okx4",
+                "attend": "dividend"
+              }
+            ],
+            [
+              4.5,
+              "Shareholder receiving $100 cash dividend",
+              {
+                "part": "p25f11x",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              9.8,
+              "Shareholder receiving additional shares from stock dividend",
+              {
+                "part": "p6nh36t",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              13.8,
+              "Comparison chart showing benefits of each dividend type",
+              {
+                "part": "p8b5k3q",
+                "attend": "dividend"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "not-all-companies",
+          "title": "Not All Companies Pay Dividends",
+          "short": "Dividend policy choices",
+          "start": 113,
+          "end": 129,
+          "category": "comparison",
+          "chapter": "types",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pxpmy67",
+              "say": "Not every company pays dividends to shareholders."
+            },
+            {
+              "id": "pk5lyq3",
+              "say": "Some companies choose to keep all their profits for reinvestment in the business."
+            },
+            {
+              "id": "pf2mxea",
+              "pause": "This approach helps them grow faster but offers no direct income to investors",
+              "reason": "observe",
+              "seconds": 2
+            },
+            {
+              "id": "pnhhqbz",
+              "say": "Investors must decide between income from dividends and growth potential."
+            }
+          ],
+          "visuals": [
+            "0.0s Two companies: one paying dividends (green) and one not paying (red)",
+            "3.2s Company investing profits in research and development",
+            "9.2s Shareholder looking at dividend-paying company versus growth company",
+            "11.4s Comparison of dividend-paying vs. growth stock strategies"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show that some companies reinvest profits instead of paying dividends",
+          "assumes": [
+            "Companies can choose to pay or not pay dividends"
+          ],
+          "establishes": [
+            "Not all companies pay dividends; many prefer to reinvest profits back into the business"
+          ],
+          "link": "This strategy is common among growth companies that want to expand quickly.",
+          "keep": [
+            "Dividend-paying companies are shown with green indicators",
+            "Non-dividend paying companies are shown with red indicators",
+            "Investment choices are clearly contrasted"
+          ],
+          "thumb": 0.6375,
+          "beats": [
+            [
+              0,
+              "Two companies: one paying dividends (green) and one not paying (red)",
+              {
+                "part": "pxpmy67",
+                "attend": "company"
+              }
+            ],
+            [
+              3.2,
+              "Company investing profits in research and development",
+              {
+                "part": "pk5lyq3",
+                "attend": "company"
+              }
+            ],
+            [
+              9.2,
+              "Shareholder looking at dividend-paying company versus growth company",
+              {
+                "part": "pf2mxea",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              11.4,
+              "Comparison of dividend-paying vs. growth stock strategies",
+              {
+                "part": "pnhhqbz",
+                "attend": "dividend"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "dividend-payout-ratio",
+          "title": "Dividend Payout Ratio",
+          "short": "How much is paid out",
+          "start": 129,
+          "end": 148.5,
+          "category": "mechanism",
+          "chapter": "payment",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pincmsf",
+              "say": "Companies often use dividend payout ratios to determine how much they pay out."
+            },
+            {
+              "id": "p4kwn91",
+              "say": "This ratio shows what portion of their profits goes to shareholders versus retained for business growth."
+            },
+            {
+              "id": "pwbj40m",
+              "pause": "A 30% payout ratio means 30% of earnings are paid as dividends",
+              "reason": "observe",
+              "seconds": 2
+            },
+            {
+              "id": "puabd5q",
+              "say": "Higher ratios provide more income but less growth potential."
+            }
+          ],
+          "visuals": [
+            "0.0s Company with dividend payout ratio calculator showing percentage",
+            "5.9s Financial chart showing different payout ratios for companies",
+            "13.2s Shareholder comparing high vs. low payout ratio stocks",
+            "15.4s Formula showing payout ratio calculation"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Explain how companies determine dividend amounts relative to profits",
+          "assumes": [
+            "Companies have profits and make decisions about payments"
+          ],
+          "establishes": [
+            "Dividend payout ratio shows what percentage of earnings are paid out as dividends"
+          ],
+          "link": "This ratio helps investors understand how much of a company's profits are returned to shareholders.",
+          "keep": [
+            "Payout ratio is clearly calculated and shown numerically",
+            "Different ratios are visually distinguishable",
+            "Calculation formula is visible"
+          ],
+          "thumb": 0.7282051282051282,
+          "beats": [
+            [
+              0,
+              "Company with dividend payout ratio calculator showing percentage",
+              {
+                "part": "pincmsf",
+                "attend": "company"
+              }
+            ],
+            [
+              5.9,
+              "Financial chart showing different payout ratios for companies",
+              {
+                "part": "p4kwn91",
+                "attend": "company"
+              }
+            ],
+            [
+              13.2,
+              "Shareholder comparing high vs. low payout ratio stocks",
+              {
+                "part": "pwbj40m",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              15.4,
+              "Formula showing payout ratio calculation",
+              {
+                "part": "puabd5q",
+                "attend": "dividend"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "dividend-yield",
+          "title": "Dividend Yield",
+          "short": "Income return measure",
+          "start": 148.5,
+          "end": 166,
+          "category": "mechanism",
+          "chapter": "payment",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "plom6dp",
+              "say": "Investors often use dividend yield to measure income from stocks."
+            },
+            {
+              "id": "pia36b0",
+              "say": "It's calculated by dividing annual dividends per share by current stock price."
+            },
+            {
+              "id": "p4a0jj6",
+              "pause": "For example, if a stock pays $2 in dividends and costs $40, the yield is 5%",
+              "reason": "observe",
+              "seconds": 2
+            },
+            {
+              "id": "p39csuk",
+              "say": "Higher yields may seem better, but they can also signal risk."
+            }
+          ],
+          "visuals": [
+            "0.0s Stock price chart with dividend yield calculation shown",
+            "4.6s Formula showing yield = annual dividends / stock price",
+            "10.2s Two stocks with different yields being compared by investor",
+            "12.4s Example calculation showing how to determine dividend yield"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show how investors measure the income from dividend-paying stocks",
+          "assumes": [
+            "Companies pay dividends and investors care about returns"
+          ],
+          "establishes": [
+            "Dividend yield measures the income received as a percentage of stock price"
+          ],
+          "link": "This metric helps investors compare income generation between different dividend-paying stocks.",
+          "keep": [
+            "Dividend yield formula is clearly displayed",
+            "Stock prices and dividends are shown with numbers",
+            "Comparison example shows calculation"
+          ],
+          "thumb": 0.64,
+          "beats": [
+            [
+              0,
+              "Stock price chart with dividend yield calculation shown",
+              {
+                "part": "plom6dp",
+                "attend": "company"
+              }
+            ],
+            [
+              4.6,
+              "Formula showing yield = annual dividends / stock price",
+              {
+                "part": "pia36b0",
+                "attend": "dividend"
+              }
+            ],
+            [
+              10.2,
+              "Two stocks with different yields being compared by investor",
+              {
+                "part": "p4a0jj6",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              12.4,
+              "Example calculation showing how to determine dividend yield",
+              {
+                "part": "p39csuk",
+                "attend": "dividend"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "dividend-growth",
+          "title": "Dividend Growth",
+          "short": "Increasing payments",
+          "start": 166,
+          "end": 180.5,
+          "category": "process",
+          "chapter": "payment",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pywhs1h",
+              "say": "Many successful companies increase their dividend payments each year."
+            },
+            {
+              "id": "pom4gbl",
+              "say": "This growth reflects strong business performance and confidence in future earnings."
+            },
+            {
+              "id": "psn0bz7",
+              "pause": "Companies that consistently raise dividends are called 'dividend aristocrats'",
+              "reason": "observe",
+              "seconds": 2
+            },
+            {
+              "id": "plti16s",
+              "say": "Such companies often attract income-focused investors."
+            }
+          ],
+          "visuals": [
+            "0.0s Company chart showing increasing dividend payments over years",
+            "4.2s Timeline of dividend increases with company financial growth",
+            "9.4s Investor looking at dividend growth history",
+            "11.7s List of companies known for dividend growth"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show how some companies increase dividend payments over time",
+          "assumes": [
+            "Companies can pay dividends and may want to grow them"
+          ],
+          "establishes": [
+            "Some companies increase their dividend payments annually as profits grow"
+          ],
+          "link": "Dividend growth is a sign of company strength and confidence in future earnings.",
+          "keep": [
+            "Dividend timeline shows consistent increases",
+            "Company financial growth is visible",
+            "Investor interest in growth patterns is emphasized"
+          ],
+          "thumb": 0.7172413793103448,
+          "beats": [
+            [
+              0,
+              "Company chart showing increasing dividend payments over years",
+              {
+                "part": "pywhs1h",
+                "attend": "company"
+              }
+            ],
+            [
+              4.2,
+              "Timeline of dividend increases with company financial growth",
+              {
+                "part": "pom4gbl",
+                "attend": "company"
+              }
+            ],
+            [
+              9.4,
+              "Investor looking at dividend growth history",
+              {
+                "part": "psn0bz7",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              11.7,
+              "List of companies known for dividend growth",
+              {
+                "part": "plti16s",
+                "attend": "company"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "dividend-taxes",
+          "title": "Tax Implications",
+          "short": "Tax considerations",
+          "start": 180.5,
+          "end": 196.5,
+          "category": "process",
+          "chapter": "payment",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p1kjjx7",
+              "say": "Dividend income is taxable, but not all dividends are taxed the same way."
+            },
+            {
+              "id": "p2thn1x",
+              "say": "Qualified dividends receive preferential tax rates similar to capital gains."
+            },
+            {
+              "id": "p6lwkzp",
+              "pause": "Ordinary dividends are taxed at regular income tax rates",
+              "reason": "observe",
+              "seconds": 2
+            },
+            {
+              "id": "ptch6gr",
+              "say": "Tax treatment affects overall returns for investors."
+            }
+          ],
+          "visuals": [
+            "0.0s Tax document showing dividend income section",
+            "6.0s Two tax brackets: qualified dividends (lower rate) and ordinary dividends (higher rate)",
+            "10.6s Investor reviewing tax statement for dividend payments",
+            "12.8s Comparison of tax rates for different dividend types"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Explain how dividends are taxed for investors",
+          "assumes": [
+            "Investors receive dividend payments"
+          ],
+          "establishes": [
+            "Dividends are subject to taxation, with different rates for qualified vs. ordinary dividends"
+          ],
+          "link": "Understanding tax treatment helps investors make informed decisions about their dividend investments.",
+          "keep": [
+            "Tax treatment is clearly differentiated between types",
+            "Investor tax documents are recognizable",
+            "Rate differences are emphasized visually"
+          ],
+          "thumb": 0.725,
+          "beats": [
+            [
+              0,
+              "Tax document showing dividend income section",
+              {
+                "part": "p1kjjx7",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              6,
+              "Two tax brackets: qualified dividends (lower rate) and ordinary dividends (higher rate)",
+              {
+                "part": "p2thn1x",
+                "attend": "dividend"
+              }
+            ],
+            [
+              10.6,
+              "Investor reviewing tax statement for dividend payments",
+              {
+                "part": "p6lwkzp",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              12.8,
+              "Comparison of tax rates for different dividend types",
+              {
+                "part": "ptch6gr",
+                "attend": "dividend"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "dividend-challenges",
+          "title": "Dividend Challenges",
+          "short": "Potential problems",
+          "start": 196.5,
+          "end": 213,
+          "category": "comparison",
+          "chapter": "payment",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pazn0gd",
+              "say": "Dividend payments can be reduced or suspended when companies face financial challenges."
+            },
+            {
+              "id": "pbj698b",
+              "say": "This often happens during economic downturns or when companies need to conserve cash."
+            },
+            {
+              "id": "p4joubf",
+              "pause": "Suspended dividends are not typically reinstated later",
+              "reason": "observe",
+              "seconds": 2
+            },
+            {
+              "id": "p9smv3m",
+              "say": "Investors should monitor company financial health."
+            }
+          ],
+          "visuals": [
+            "0.0s Company in financial trouble with dividend warning label",
+            "5.5s Timeline showing dividend reduction during recession",
+            "11.5s Investor checking company's financial statements for dividend safety",
+            "13.7s Chart showing how dividends can be cut during economic stress"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Identify situations where dividend payments may be reduced or stopped",
+          "assumes": [
+            "Companies pay dividends and can face financial difficulties"
+          ],
+          "establishes": [
+            "Companies may reduce or suspend dividends during difficult financial periods"
+          ],
+          "link": "Understanding these risks helps investors evaluate the reliability of dividend income.",
+          "keep": [
+            "Financial difficulties are clearly shown",
+            "Dividend reduction timeline is visualized",
+            "Investor monitoring behavior is emphasized"
+          ],
+          "thumb": 0.7575757575757576,
+          "beats": [
+            [
+              0,
+              "Company in financial trouble with dividend warning label",
+              {
+                "part": "pazn0gd",
+                "attend": "company"
+              }
+            ],
+            [
+              5.5,
+              "Timeline showing dividend reduction during recession",
+              {
+                "part": "pbj698b",
+                "attend": "dividend"
+              }
+            ],
+            [
+              11.5,
+              "Investor checking company's financial statements for dividend safety",
+              {
+                "part": "p4joubf",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              13.7,
+              "Chart showing how dividends can be cut during economic stress",
+              {
+                "part": "p9smv3m",
+                "attend": "company"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "dividend-vs-growth",
+          "title": "Dividend vs Growth",
+          "short": "Investment strategy choice",
+          "start": 213,
+          "end": 229,
+          "category": "comparison",
+          "chapter": "types",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pbcngku",
+              "say": "Investors must decide between dividend-paying stocks and growth stocks."
+            },
+            {
+              "id": "pvr2f1m",
+              "say": "Dividend stocks provide steady income but may have slower price appreciation."
+            },
+            {
+              "id": "pkegm7i",
+              "pause": "Growth stocks offer potential for larger capital gains but no immediate income",
+              "reason": "compare",
+              "seconds": 3
+            },
+            {
+              "id": "pmxbmk6",
+              "say": "The choice depends on individual investment objectives."
+            }
+          ],
+          "visuals": [
+            "0.0s Two stock portfolios: dividend-paying (green) and growth (blue)",
+            "4.2s Shareholder choosing between income and growth options",
+            "9.4s Financial goals chart showing income vs. growth preferences",
+            "12.7s Comparison of dividend vs. growth stock returns over time"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Compare dividend-paying stocks with growth-oriented stocks",
+          "assumes": [
+            "Companies can pay dividends or reinvest profits"
+          ],
+          "establishes": [
+            "Investors choose between income from dividends and potential capital gains from growth stocks"
+          ],
+          "link": "Both approaches offer different benefits, and investors should consider their financial goals.",
+          "keep": [
+            "Dividend and growth stocks are visually distinguished",
+            "Investor decision-making process is shown",
+            "Financial goals chart is clear"
+          ],
+          "thumb": 0.65,
+          "beats": [
+            [
+              0,
+              "Two stock portfolios: dividend-paying (green) and growth (blue)",
+              {
+                "part": "pbcngku",
+                "attend": "company"
+              }
+            ],
+            [
+              4.2,
+              "Shareholder choosing between income and growth options",
+              {
+                "part": "pvr2f1m",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              9.4,
+              "Financial goals chart showing income vs. growth preferences",
+              {
+                "part": "pkegm7i",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              12.7,
+              "Comparison of dividend vs. growth stock returns over time",
+              {
+                "part": "pmxbmk6",
+                "attend": "dividend"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "summary",
+          "title": "Summary",
+          "short": "Key points",
+          "start": 229,
+          "end": 244,
+          "category": "setup",
+          "chapter": "definition",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pgqwezz",
+              "say": "Dividends represent company profits shared with shareholders."
+            },
+            {
+              "id": "pdm7nhy",
+              "say": "They're usually paid quarterly and expressed as dollars per share."
+            },
+            {
+              "id": "pvh1654",
+              "pause": "Not all companies pay dividends; some reinvest everything",
+              "reason": "observe",
+              "seconds": 2
+            },
+            {
+              "id": "pqumejg",
+              "say": "Understanding dividends helps investors make informed choices about their portfolios."
+            }
+          ],
+          "visuals": [
+            "0.0s Company with dividend payment showing on screen",
+            "3.3s Shareholder receiving quarterly dividend payment",
+            "8.0s Comparison of companies that pay vs. don't pay dividends",
+            "10.3s Summary checklist of key dividend concepts"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Recap the main points about dividends",
+          "assumes": [
+            "Viewers understand dividend basics"
+          ],
+          "establishes": [
+            "Dividends are company profits distributed to shareholders, typically paid quarterly in cash or stock"
+          ],
+          "link": "These payments provide a way for investors to earn income from their stock holdings.",
+          "keep": [
+            "All key concepts are visually reinforced",
+            "Dividend payment timing is emphasized",
+            "Company decision to pay dividends is clearly shown"
+          ],
+          "thumb": 0.6,
+          "beats": [
+            [
+              0,
+              "Company with dividend payment showing on screen",
+              {
+                "part": "pgqwezz",
+                "attend": "company"
+              }
+            ],
+            [
+              3.3,
+              "Shareholder receiving quarterly dividend payment",
+              {
+                "part": "pdm7nhy",
+                "attend": "shareholder"
+              }
+            ],
+            [
+              8,
+              "Comparison of companies that pay vs. don't pay dividends",
+              {
+                "part": "pvh1654",
+                "attend": "company"
+              }
+            ],
+            [
+              10.3,
+              "Summary checklist of key dividend concepts",
+              {
+                "part": "pqumejg",
+                "attend": "dividend"
+              }
+            ]
+          ]
+        }
+      ],
+      "guidance": {
+        "prompt": 5,
+        "hash": "251c4813e4b8",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "ollama",
+        "model": "qwen3-coder:30b-a3b-q8_0",
+        "at": 1791506585090
+      }
+    }
+  ]
+}
