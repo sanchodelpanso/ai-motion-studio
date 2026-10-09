@@ -243,7 +243,8 @@ function checkMeaning(doc: SceneDocV1, defs: ObjectDefV1[]): string[] {
       case 'travel': return allow(['move', 'flow', 'trace']) ?? (v === 'move' && meaning(c.target) !== ch.what ? `it moves ${c.target}, not ${ch.what}` : null);
       case 'emphasize': return allow(['highlight', 'focus']) ?? (meaning(c.target) === ch.what ? null : `it is on ${c.target}, not ${ch.what}`);
       case 'quiet': return allow(['dim', 'fade']);
-      case 'reveal': return allow(['focus', 'camera', 'explode']) ?? (v === 'camera' || meaning(c.target) === ch.what ? null : `it is on ${c.target}, not ${ch.what}`);
+      // An explode reveals what the node it pulls apart holds.
+      case 'reveal': return allow(['focus', 'camera', 'explode']) ?? (v === 'camera' || meaning(c.target) === ch.what || (v === 'explode' && on(ch.what)) ? null : `it is on ${c.target}, not ${ch.what}`);
       case 'transform': return allow(['vanish', 'appear']) ?? ((v === 'vanish' ? on(ch.from) : on(ch.to)) ? null : `a ${v} for a transform must be on ${v === 'vanish' ? ch.from : ch.to}`);
       case 'say': {
         const n = staged.get(c.target);
@@ -272,8 +273,15 @@ function checkMeaning(doc: SceneDocV1, defs: ObjectDefV1[]): string[] {
     if (c.verb === 'dim') for (const e of c.except) target(e, where);
     if (c.verb === 'shift') for (const sl of c.slots) { const x = target(sl, where); if (x && t && x.node.id !== t.node.id) p.push(`${where}: shift moves slots of the sequence it targets.`); }
     if (c.verb === 'move' && typeof c.to === 'string') target(c.to, where, true);
+    if (c.verb === 'explode' && t && (t.node.kind === 'link' || t.node.layout?.type !== 'exploded')) p.push(`${where}: explode pulls apart an exploded layout; ${t.node.id} has ${t.node.kind !== 'link' && t.node.layout ? `a ${t.node.layout.type} layout` : 'none'}.`);
+    if (c.verb === 'follow' && c.until !== undefined && !(c.until > c.at && c.until <= doc.duration)) p.push(`${where}: follow until ${c.until} s must be after ${c.at} s and within the scene.`);
     if (c.verb === 'flow' && t && t.node.kind !== 'link') p.push(`${where}: flow runs along a staged link; ${t.node.id} is a ${t.node.kind}.`);
   });
+  // A path layout runs through anchors of other staged nodes.
+  for (const n of staged.values()) if (n.kind !== 'link' && n.layout?.type === 'path') for (const a of n.layout.through) {
+    if (a.split('.')[0] === n.id || under(a.split('.')[0], n.id)) p.push(`staged ${n.id}: its path runs through ${a}, which it lays out itself.`);
+    else target(a, `staged ${n.id} path`, true);
+  }
   for (const ref of changes.keys()) if (!realized.has(ref) && changes.get(ref)!.op !== 'say') p.push(`${ref} (${changes.get(ref)!.op}) is realized by no command.`);
   for (const ref of changes.keys()) if (changes.get(ref)!.op === 'say' && !realized.has(ref)) p.push(`${ref}: the words are shown, but no command brings them on (appear realizing ${ref}).`);
 

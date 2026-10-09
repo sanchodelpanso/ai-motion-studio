@@ -1,6 +1,7 @@
 // Is a scene usable: every node, reference and command checked against the library, with errors a model (or a person)
 // can act on. Used by generation (sent back to fix) and, later, by the MCP tools before a scene is saved.
 import { expand } from './expand.ts';
+import { layoutProblems } from './layouts.ts';
 import { VERBS, type CastMember, type Look2D, type Node, type ObjectDef, type Scene2D } from './types.ts';
 
 const ID = /^[a-z][a-z0-9_-]{0,39}$/;
@@ -43,7 +44,7 @@ export function validateScene(scene: Scene2D, defs: ObjectDef[], cast: CastMembe
       }
       if (n.kind === 'text' && (typeof n.text !== 'string' || !['title', 'label', 'note'].includes(n.role))) errors.push(`${where}: a text node needs text and a role (title, label or note).`);
       if (n.kind === 'custom' && (typeof n.code !== 'string' || !Array.isArray(n.bounds) || n.bounds.length !== 4)) errors.push(`${where}: a custom node needs code and bounds [x, y, w, h].`);
-      if (n.layout && !['free', 'row', 'column', 'tree'].includes(n.layout.type)) errors.push(`${where}: layout type must be free, row, column or tree.`);
+      if (n.layout !== undefined) errors.push(...layoutProblems(n.layout, where));
       if (n.children !== undefined) walk(n.children, where);
     }
   };
@@ -59,6 +60,7 @@ export function validateScene(scene: Scene2D, defs: ObjectDef[], cast: CastMembe
     if (n.kind === 'object' && !anchors.includes(anchor)) errors.push(`${where}: ${id} has no anchor "${anchor}" (it has: ${anchors.join(', ')}).`);
   };
   for (const n of nodes.values()) if (n.kind === 'link') { ref(n.from, `link ${n.id} from`); ref(n.to, `link ${n.id} to`); }
+  for (const n of nodes.values()) if (n.kind !== 'link' && n.layout?.type === 'path' && Array.isArray(n.layout.through)) n.layout.through.forEach(r => ref(r, `node ${n.id} path through`));
 
   scene.timeline.forEach((cmd, i) => {
     const where = `timeline[${i}]`;
@@ -66,6 +68,7 @@ export function validateScene(scene: Scene2D, defs: ObjectDef[], cast: CastMembe
     const [t, verb, target, args = {}] = cmd as [number, string, string, Record<string, unknown>];
     if (t < 0 || t > scene.duration) errors.push(`${where}: ${t} s is outside the scene (0–${scene.duration}).`);
     if (!(VERBS as readonly string[]).includes(verb)) { errors.push(`${where}: unknown verb "${verb}" (verbs: ${VERBS.join(', ')}).`); return; }
+    if (verb === 'follow' && args.until !== undefined && !(typeof args.until === 'number' && args.until > t)) errors.push(`${where}: follow until must be a time after ${t} s.`);
     if (verb === 'camera' || verb === 'trace') {
       if (verb === 'trace') { const through = args.through; if (!Array.isArray(through) || through.length < 2) errors.push(`${where}: trace needs through: two or more "node.anchor".`); else through.forEach(r => ref(r, `${where} through`)); }
       return;
@@ -80,6 +83,8 @@ export function validateScene(scene: Scene2D, defs: ObjectDef[], cast: CastMembe
       else if (!def.states.includes(String(args.to))) errors.push(`${where}: set to must be one of ${def.states.join(', ')}.`);
     }
     if (verb === 'move' && !isVec(args.to)) ref(args.to, `${where} move to`);
+    if (verb === 'explode' && (n.kind === 'link' || n.layout?.type !== 'exploded')) errors.push(`${where}: explode pulls apart an exploded layout; ${id} has ${n.kind !== 'link' && n.layout ? `a ${n.layout.type} layout` : 'none'}.`);
+    if (verb === 'explode' && typeof args.spread !== 'number') errors.push(`${where}: explode needs spread: the distance apart.`);
     if (verb === 'flow' && n.kind !== 'link') errors.push(`${where}: flow runs along a link; ${id} is ${n.kind === 'object' ? 'an object' : `a ${n.kind}`}.`);
     if (verb === 'dim' && Array.isArray(args.except)) for (const e of args.except) if (!nodes.has(String(e))) errors.push(`${where}: dim except "${e}" is not a node.`);
   });

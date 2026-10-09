@@ -199,13 +199,9 @@ export interface PresentationProfile {
   motion: 'draw' | 'pop' | 'fade';
 }
 
-/** v0 layouts plus grid, radial, stack (depth), along a path, exploded (a stack pulled apart along an axis). */
-export type Layout = LayoutV0
-  | { type: 'grid'; columns: number; gap: number }
-  | { type: 'radial'; radius: number; start?: number }
-  | { type: 'stack'; offset: Vec }
-  | { type: 'path'; through: string[] }
-  | { type: 'exploded'; axis: Vec; spread: number };
+/** The runtime's layouts: free, row, column, tree, grid, radial, stack (depth), along a path, exploded (a stack
+ *  pulled apart along an axis). */
+export type Layout = LayoutV0;
 
 interface StagedBase {
   id: string;

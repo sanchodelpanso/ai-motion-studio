@@ -23,13 +23,16 @@ export type Overlay =
 /** A move to another node's anchor: resolved once the scene is laid out (runtime.ts prepare), then a segment. */
 export interface PendingMove { target: string; ref: string; t0: number; t1: number; ease: Ease; order: number }
 
-export interface Expanded { tracks: Track[]; overlays: Overlay[]; pending: PendingMove[]; warnings: string[] }
+/** The camera keeping a node centred over t0–t1 (t1 the scene's end when open), easing on and off over `ease`. */
+export interface Follow { target: string; t0: number; t1: number; ease: number }
+
+export interface Expanded { tracks: Track[]; overlays: Overlay[]; pending: PendingMove[]; follows: Follow[]; warnings: string[] }
 
 const num = (v: unknown, d: number) => typeof v === 'number' && Number.isFinite(v) ? v : d;
 const ease = (v: unknown, d: Ease): Ease => typeof v === 'string' && ['linear', 'in', 'out', 'inOut', 'back', 'snap'].includes(v) ? v as Ease : d;
 
 export function expand(scene: Scene2D, look: Look2D): Expanded {
-  const tracks = new Map<string, Track>(), overlays: Overlay[] = [], pending: PendingMove[] = [], warnings: string[] = [];
+  const tracks = new Map<string, Track>(), overlays: Overlay[] = [], pending: PendingMove[] = [], follows: Follow[] = [], warnings: string[] = [];
   let order = 0;
   const add = (target: string, prop: Prop, seg: Omit<Segment, 'order'>) => {
     const key = `${target}\n${prop}`;
@@ -53,7 +56,10 @@ export function expand(scene: Scene2D, look: Look2D): Expanded {
   };
 
   scene.timeline.forEach(([t, verb, target, args = {}]: Command, i) => {
-    const dur = num(args.dur, verb === 'set' ? 0.3 : appearDur);
+    const own = nodes.get(target)?.node;
+    // Writing takes as long as the words: 0.05 s a letter, between 0.4 and 2.5 s.
+    const writeDur = own?.kind === 'text' ? Math.min(2.5, Math.max(0.4, own.text.length * 0.05)) : appearDur;
+    const dur = num(args.dur, verb === 'set' ? 0.3 : verb === 'write' ? writeDur : verb === 'follow' ? 0.5 : appearDur);
     const t1 = t + dur;
     switch (verb) {
       case 'appear': {
@@ -69,6 +75,22 @@ export function expand(scene: Scene2D, look: Look2D): Expanded {
           appearOne(x.id, t + k * args.stagger, dur, args);
           k++;
         }
+        break;
+      }
+      case 'write':
+        add(target, 'opacity', { t0: t, t1: t + 0.01, from: 0, to: 1, ease: 'snap' });
+        if (own?.kind === 'text') add(target, 'param:write', { t0: t, t1, from: 0, to: 1, ease: ease(args.ease, 'linear') });
+        else add(target, 'progress', { t0: t, t1, from: 0, to: 1, ease: ease(args.ease, 'inOut') });
+        break;
+      case 'explode':
+        if (typeof args.spread !== 'number') { warnings.push(`Command ${i} (explode ${target}) needs spread: the distance apart.`); break; }
+        if (own && own.kind !== 'link' && own.layout?.type !== 'exploded') { warnings.push(`Command ${i} (explode ${target}): ${target} has no exploded layout to pull apart.`); break; }
+        add(target, 'param:spread', { t0: t, t1, to: args.spread, ease: ease(args.ease, 'inOut') });
+        break;
+      case 'follow': {
+        const until = typeof args.until === 'number' ? args.until : scene.duration;
+        if (until <= t) { warnings.push(`Command ${i} (follow ${target}): until ${until} s is not after ${t} s.`); break; }
+        follows.push({ target, t0: t, t1: until, ease: dur });
         break;
       }
       case 'vanish': add(target, 'opacity', { t0: t, t1, to: 0, ease: 'in' }); break;
@@ -157,5 +179,5 @@ export function expand(scene: Scene2D, look: Look2D): Expanded {
     }
   });
   for (const tr of tracks.values()) tr.segments.sort((a, b) => a.t0 - b.t0 || a.order - b.order);
-  return { tracks: [...tracks.values()], overlays, pending, warnings };
+  return { tracks: [...tracks.values()], overlays, pending, follows, warnings };
 }

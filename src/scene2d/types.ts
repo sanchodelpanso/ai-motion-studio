@@ -135,11 +135,24 @@ interface NodeBase {
   children?: Node[];
   /** How its children are placed: each by its own `at` (free), in a row or column by their measured sizes, or as a
    *  tree, each child centred under its parent over the width of its own subtree, `level` below it. A tree layout
-   *  reaches every descendant that sets none of its own; children's `at` adds to where the layout puts them. */
+   *  reaches every descendant that sets none of its own; children's `at` adds to where the layout puts them.
+   *  Grid, radial, stack, path and exploded: see layoutOffsets (layouts.ts). */
   layout?: Layout;
 }
 
-export type Layout = { type: 'free' } | { type: 'row' | 'column'; gap: number } | { type: 'tree'; gap: number; level: number };
+export type Layout =
+  | { type: 'free' }
+  | { type: 'row' | 'column'; gap: number }
+  | { type: 'tree'; gap: number; level: number }
+  | { type: 'grid'; columns: number; gap: number }
+  /** `start` in degrees, default -90 (the top). */
+  | { type: 'radial'; radius: number; start?: number }
+  /** Each child `offset` on from the one before: cards, layers, a pile seen in depth. */
+  | { type: 'stack'; offset: Vec }
+  /** Along the anchors `through` (`node.anchor`, where they are when the scene opens). */
+  | { type: 'path'; through: string[] }
+  /** A stack pulled apart along `axis`, `spread` between neighbours; the explode verb animates the spread. */
+  | { type: 'exploded'; axis: Vec; spread: number };
 
 /** A library object: a cast member, or an object used in this scene only. */
 export interface ObjectNode extends NodeBase {
@@ -202,7 +215,7 @@ export interface Segment { t0: number; t1: number; to: number | string; from?: n
 /** The animated property of a node, or of a part (`node.part`). */
 export interface Track { target: string; prop: Prop; segments: Segment[] }
 
-export const VERBS = ['appear', 'vanish', 'fade', 'dim', 'move', 'scale', 'set', 'highlight', 'unhighlight', 'focus', 'flow', 'trace', 'camera', 'param'] as const;
+export const VERBS = ['appear', 'write', 'vanish', 'fade', 'dim', 'move', 'scale', 'set', 'highlight', 'unhighlight', 'focus', 'flow', 'trace', 'explode', 'follow', 'camera', 'param'] as const;
 export type Verb = typeof VERBS[number];
 
 /**
@@ -210,6 +223,9 @@ export type Verb = typeof VERBS[number];
  * appear  → opacity and progress 0 → 1 (and scale when the look pops); args: dur, ease. With `stagger`, its whole
  *           subtree instead, one after another `stagger` seconds apart, by depth (the node first, then its children,
  *           then theirs), each link just before the node it leads to.
+ * write   → written on, whatever the look's manner: text types on letter by letter (`param:write` 0 → 1, by default
+ *           0.05 s a letter, 0.4–2.5 s); an object draws on (progress 0 → 1); both visible from the first moment;
+ *           args: dur, ease
  * vanish  → opacity 1 → 0; args: dur
  * fade    → opacity to `to` (0–1); links too; args: to, dur
  * dim     → `fade` to `to` (default 0.25) over a subtree, except `except` (node ids) and what holds them: each faded
@@ -227,6 +243,9 @@ export type Verb = typeof VERBS[number];
  *           each step as a hop rather than a straight line)
  * param   → a numeric parameter of an object to `to` over dur (a bar's value; an item's slot during a swap); args:
  *           param, to, dur, ease
+ * explode → an exploded layout's spread (its children's distance apart) to `spread`; args: spread, dur, ease
+ * follow  → the camera keeps the target centred from t until `until` (or the end), easing onto it and back off over
+ *           `dur` (default 0.5 s); its zoom stays the camera's own; args: until, dur
  * camera  → the camera's x, y and zoom; target 'camera'; args: to [x, y], zoom, dur, ease
  */
 export type Command = [number, Verb, string, Record<string, unknown>?];

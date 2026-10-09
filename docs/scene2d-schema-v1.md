@@ -119,9 +119,8 @@ Found while building it, and changed: the staging verbs had no `shift` to realiz
   (inheritance resolved) with their entity's parameters; text takes its words from its `say`; links come from their
   relations. `swap` and `shift` are replayed against occupancy and become per-item position tracks (`slotOf:<item>`,
   each starting at the item's own slot), which skins draw as a hop; `value` becomes a parameter track. The runtime
-  gained what this needs: part states, indexed parts with their own state, and a `param` verb. `write`, `explode`,
-  `follow` and the grid / radial / stack / path / exploded layouts have no runtime yet and are reported, not dropped
-  silently. The fixture renders in Riso and Blueprint (`/scene2d.html?scene=bubble-sort-pass-one`) beside Claude's
+  gained what this needs: part states, indexed parts with their own state, and a `param` verb. (`write`, `explode`,
+  `follow` and the newer layouts followed; see below.) The fixture renders in Riso and Blueprint (`/scene2d.html?scene=bubble-sort-pass-one`) beside Claude's
   Navy Pencil original: the pass, the hops, the comparison window, the 8 followed and sorted; no warnings, 50/50 frames
   identical. `planHash` is now a pure SHA-256 (matching Node's), so the validator runs in the browser too.
 
@@ -136,9 +135,19 @@ Found while building it, and changed: the staging verbs had no `shift` to realiz
   looks' own container skins); tests draw on a recording canvas (tests/recording-canvas.ts) and check that each
   archetype is drawn by its own token skin, that every state draws differently, that all zoo pages have zero frame
   and plan-check warnings in both looks, and that a specialization of a v2 ancestor takes a v2 skin, never the v1.
+- Every verb and layout the schema allows now runs; nothing compiles to a note any more. Layouts (src/scene2d/layouts.ts,
+  whose `layoutProblems` the v0 validator and the v1 parser share): `grid` (columns, cells the largest child's size,
+  a short last row from the left), `radial` (first at `start`, default the top), `stack` (each `offset` on), `exploded`
+  (along `axis`, `spread` apart: the `explode` verb animates the spread) and `path` (evenly along anchors, half a step in
+  from each end, anchors where they are when the scene opens; never through what the path lays out itself). `write`
+  types text on from where the whole line starts (0.05 s a letter) or draws an object on, in any look's manner.
+  `follow` eases the camera onto a node's centre and off again after `until`, keeping its zoom. An `explode` realizes
+  a `reveal` of what the node it pulls apart holds; siblings a stack or exploded layout lays on one another are not
+  reported as overlapping. Fixture: `/scene2d.html?scene=layouts-a` and `layouts-b`, zero frame and plan-check
+  warnings in both looks. Not yet in a page: `follow`, since the plan checks read off-frame things in a deliberate
+  camera move as problems (a camera-aware check is open).
 
 ## Next, in order
 
-1. Runtime support for write, explode, follow and the grid / radial / stack / path / exploded layouts.
-2. The second-profile re-staging gate.
-3. Token skins in four sharply different existing looks (the plan's step 4 gate), then the first 50 corpus examples.
+1. The second-profile re-staging gate.
+2. Token skins in four sharply different existing looks (the plan's step 4 gate), then the first 50 corpus examples.

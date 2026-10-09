@@ -26,6 +26,9 @@ export function checkScene(p: Prepared, plan: Plan): string[] {
     for (let i = 0; i < visible.length; i++) for (let j = i + 1; j < visible.length; j++) {
       const a = visible[i], b = visible[j];
       if (ancestorOf(a, b) || ancestorOf(b, a)) continue;
+      // Siblings a stack or an exploded layout lays on one another overlap by design.
+      const layer = a.parent && a.parent === b.parent ? placed.find(x => x.id === a.parent)?.node : undefined;
+      if (layer && layer.kind !== 'link' && (layer.layout?.type === 'stack' || layer.layout?.type === 'exploded')) continue;
       const shared = overlap(a.screen!.layout!, b.screen!.layout!), smaller = Math.min(area(a.screen!.layout!), area(b.screen!.layout!));
       if (smaller > 0 && shared / smaller > 0.08) say(`overlap ${a.id} ${b.id}`, `${a.id} and ${b.id} overlap at ${t.toFixed(1)} s (${Math.round((100 * shared) / smaller)}% of the smaller): give each its own space.`);
     }

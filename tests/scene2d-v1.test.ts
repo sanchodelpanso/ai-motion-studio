@@ -374,3 +374,87 @@ test('a specialization of a v2 ancestor is drawn by a v2 skin, never by the v1 o
   assert.equal(found?.tier, 'look-ancestor');
   assert.equal(found?.skin.version, 2);
 });
+
+// ── Layouts and the write, explode and follow verbs ─────────────────────────────────────────────────────────
+
+import { layoutOffsets } from '../src/scene2d/layouts.ts';
+import { layoutPages } from '../src/scene2d/fixtures/layouts.ts';
+import { parseSceneV1 } from '../src/scene2d/parse-v1.ts';
+import type { Scene2D } from '../src/scene2d/types.ts';
+
+test('layouts put children where they say', () => {
+  const sizes = (n: number, w = 100, h = 50) => Array.from({ length: n }, () => [w, h] as [number, number]);
+  // Grid: three columns, a short last row starting at the left column, cells the largest child's size.
+  assert.deepEqual(layoutOffsets({ type: 'grid', columns: 3, gap: 20 }, sizes(4)), [[-120, -35], [0, -35], [120, -35], [-120, 35]]);
+  // Radial: the first at the top, evenly round.
+  const ring = layoutOffsets({ type: 'radial', radius: 100 }, sizes(4)).map(([x, y]) => [Math.round(x) + 0, Math.round(y) + 0]); // -0 from rounding a tiny negative
+  assert.deepEqual(ring, [[0, -100], [100, 0], [0, 100], [-100, 0]]);
+  // Stack and exploded: centred runs.
+  assert.deepEqual(layoutOffsets({ type: 'stack', offset: [10, 20] }, sizes(3)), [[-10, -20], [0, 0], [10, 20]]);
+  assert.deepEqual(layoutOffsets({ type: 'exploded', axis: [0, 2], spread: 30 }, sizes(3), { spread: 100 }), [[0, -100], [0, 0], [0, 100]]);
+  // Path: half a step in from each end, evenly by length round a corner.
+  assert.deepEqual(layoutOffsets({ type: 'path', through: ['a.c', 'b.c', 'c.c'] }, sizes(4), { points: [[0, 0], [400, 0], [400, 400]] }), [[100, 0], [300, 0], [400, 100], [400, 300]]);
+});
+
+test('the layout pages validate, compile whole and draw with zero warnings in every look', () => {
+  const rec = recordingCanvas();
+  for (const page of layoutPages) {
+    assert.deepEqual(validateSceneV1(page, defs), [], page.id);
+    const { scene, defs: compiledDefs, notes } = compileV1(page, defs);
+    assert.deepEqual(notes, [], page.id);
+    for (const id of LOOK_IDS) {
+      const p = prepare(scene, compileLook(lookNamed(id), shared).compiled, compiledDefs);
+      for (let t = 0; t <= page.duration; t += 0.25) { rec.reset(); assert.deepEqual(frameAt(p, rec.ctx, t), [], `${id} ${page.id} at ${t} s`); }
+      assert.deepEqual(checkScene(p, { beats: page.plan.snapshot.beats, type: page.plan.snapshot.words, duration: page.duration }), [], `${id} ${page.id}`);
+    }
+  }
+});
+
+test('the path runs between its anchors and explode pulls the stack apart over time', () => {
+  const { scene, defs: compiledDefs } = compileV1(layoutPages[1], defs);
+  const p = prepare(scene, compileLook(lookNamed('riso'), shared).compiled, compiledDefs);
+  const at = (t: number, id: string) => { const b = placeAt(p, t).placed.find(x => x.id === id)!.layout!; return [Math.round(b[0] + b[2] / 2), Math.round(b[1] + b[3] / 2)]; };
+  const right = placeAt(p, 0).placed.find(x => x.id === 'client')!.anchors!.right, left = placeAt(p, 0).placed.find(x => x.id === 'server')!.anchors!.left;
+  const step = (left[0] - right[0]) / 4;
+  assert.deepEqual(at(6, 'pkt1'), [Math.round(right[0] + step / 2), Math.round(right[1])]);
+  assert.deepEqual(at(6, 'pkt4'), [Math.round(left[0] - step / 2), Math.round(left[1])]);
+  // Before the explode the layers lie 30 apart (scaled 0.85); after it, 120.
+  assert.equal(at(2.9, 'metal')[1] - at(2.9, 'kernel')[1], Math.round(30 * 0.85));
+  assert.equal(at(6, 'metal')[1] - at(6, 'kernel')[1], Math.round(120 * 0.85));
+  assert.ok(at(3.6, 'metal')[1] - at(3.6, 'kernel')[1] > 30 && at(3.6, 'metal')[1] - at(3.6, 'kernel')[1] < 102);
+});
+
+test('write types text on from where the line starts; follow keeps the camera on its target, then lets go', () => {
+  const scene: Scene2D = {
+    id: 't', title: 't', duration: 6,
+    nodes: [{ kind: 'text', id: 'words', at: [800, 200], text: 'abcdefghij', role: 'title', shown: false }, { kind: 'object', id: 'dot', object: 'token', at: [200, 600] }],
+    timeline: [[0, 'write', 'words', { dur: 1 }], [0, 'move', 'dot', { to: [1400, 600], dur: 4, ease: 'linear' }], [1, 'follow', 'dot', { until: 3, dur: 0.5 }]],
+  };
+  const { defs: compiledDefs } = compileV1(layoutPages[1], defs);
+  const p = prepare(scene, compileLook(lookNamed('riso'), shared).compiled, compiledDefs);
+  const rec = recordingCanvas();
+  frameAt(p, rec.ctx, 0.5);
+  const typed = rec.ops.find(o => o.startsWith('fillText') && o.includes('"abcde"'));
+  assert.ok(typed, 'half the words written at half the time');
+  assert.equal(placeAt(p, 2).placed.find(x => x.id === 'words')!.written, undefined);
+  const centre = (t: number) => { const { camera } = placeAt(p, t); return [Math.round(camera[4]), Math.round(camera[5])]; };
+  // Following: the dot (x = 200 + 300 t, y = 600) is at the frame's centre, so the camera shifts the scene by
+  // (800 − x, 450 − y); before the follow and after it lets go, the camera is its own.
+  assert.deepEqual(centre(2.5), [800 - 950, 450 - 600]);
+  assert.deepEqual(centre(0.5), [0, 0]);
+  assert.deepEqual(centre(4), [0, 0]);
+});
+
+test('explode needs an exploded layout, a path never runs through what it lays out, and layout fields are checked', () => {
+  const doc = structuredClone(layoutPages[1]);
+  (doc.staging.timeline.find(c => c.verb === 'explode')! as { target: string }).target = 'stream';
+  assert.ok(validateSceneV1(doc, defs).some(x => x.includes('explode pulls apart an exploded layout; stream has a path layout')));
+  const own = structuredClone(layoutPages[1]);
+  const stream = own.staging.nodes.find(n => n.id === 'stream')! as { layout: { type: 'path'; through: string[] } };
+  stream.layout.through = ['client.right', 'pkt2.center'];
+  assert.ok(validateSceneV1(own, defs).some(x => x.includes('its path runs through pkt2.center, which it lays out itself')));
+  const bad = structuredClone(layoutPages[0]) as unknown as { staging: { nodes: { id: string; layout?: unknown }[] } };
+  bad.staging.nodes.find(n => n.id === 'grid')!.layout = { type: 'grid', columns: 0, gap: 'wide' };
+  const problems = parseSceneV1(bad).problems;
+  assert.ok(problems.some(x => x.includes('a grid layout needs columns')) && problems.some(x => x.includes('a grid layout needs gap')), problems.join('\n'));
+});

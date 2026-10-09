@@ -9,8 +9,6 @@ import type { Command, Layout, Node, ObjectDef, Scene2D } from './types.ts';
 
 export interface Compiled { scene: Scene2D; defs: ObjectDef[]; notes: string[] }
 
-const V0_LAYOUTS = new Set(['free', 'row', 'column', 'tree']);
-
 export function compileV1(doc: SceneDocV1, library: ObjectDefV1[]): Compiled {
   const notes: string[] = [], lib = new Map(library.map(d => [`${d.id}@${d.version}` as ObjectRef, d]));
   const defs = new Map<string, ObjectDef>();
@@ -35,16 +33,10 @@ export function compileV1(doc: SceneDocV1, library: ObjectDefV1[]): Compiled {
   // Occupancy per staged sequence node: which item is in which slot, replayed as the staged swaps and shifts happen.
   const occupancy = new Map<string, (string | null)[]>();
   const stagedOf = new Map<string, string>();
-  const layoutOf = (l: StagedNode['layout'], where: string): Layout | undefined => {
-    if (!l) return undefined;
-    if (V0_LAYOUTS.has(l.type)) return l as Layout;
-    notes.push(`${where}: layout ${l.type} has no runtime yet; laid out as a row.`);
-    return { type: 'row', gap: 'gap' in l ? l.gap : 40 };
-  };
   const node = (n: StagedNode): Node | null => {
     const common = { id: n.id, ...(n.scale !== undefined && { scale: n.scale }), ...(n.rotate !== undefined && { rotate: n.rotate }), ...(n.z !== undefined && { z: n.z }), ...(n.shown !== undefined && { shown: n.shown }) };
     const kids = (n.children ?? []).map(node).filter((x): x is Node => !!x);
-    const layout = n.kind === 'link' ? undefined : layoutOf(n.layout, `staged ${n.id}`);
+    const layout: Layout | undefined = n.kind === 'link' ? undefined : n.layout;
     const tree = { ...(kids.length && { children: kids }), ...(layout && { layout }) };
     switch (n.kind) {
       case 'object': {
@@ -111,7 +103,6 @@ export function compileV1(doc: SceneDocV1, library: ObjectDefV1[]): Compiled {
         timeline.push([c.at, 'vanish', c.target, { ...timing }]);
         break;
       }
-      case 'write': case 'explode': case 'follow': notes.push(`${c.verb} on ${c.target} has no runtime yet: skipped.`); break;
       default: {
         const { at, verb, target, realizes: _r, presentation: _p, dur: _d, ease: _e, ...args } = c as StagedCommand & Record<string, unknown>;
         timeline.push([at, verb as Command[1], target, { ...args, ...timing }]);

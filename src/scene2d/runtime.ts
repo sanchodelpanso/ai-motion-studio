@@ -3,6 +3,7 @@
 // `inspect` gives what is where at a time (frame boxes and anchors), which checks and editors read.
 import { ANIMATIC_KIT } from '../storyboard/animatic.ts';
 import { expand, type Expanded, type Overlay } from './expand.ts';
+import { layoutOffsets } from './layouts.ts';
 import type { Box, Ease, Layout, Look2D, LookTokens, Measure, Node, ObjectDef, PartValue, Prop, Scene2D, Segment, Skin, SkinInput, StateValue, Track, Vec } from './types.ts';
 
 type Kit = Record<string, unknown> & { P: Record<string, string>; FD(size: number, weight?: number): string; FM(size: number, weight?: number): string };
@@ -164,13 +165,32 @@ export interface Placed {
   screen?: { layout?: Box; ink?: Box; anchors?: Record<string, Vec> };
   /** The node it hangs from. */
   parent?: string;
+  /** Text: how much of it is written on, 0–1 (the write verb); the whole of it measures either way. */
+  written?: number;
 }
 
-export interface Prepared { scene: Scene2D; look: CompiledLook; defs: Map<string, ObjectDef>; cast: Map<string, { object: string; params: Record<string, unknown> }>; timeline: Expanded; tracks: Map<string, Track> }
+export interface Prepared {
+  scene: Scene2D; look: CompiledLook; defs: Map<string, ObjectDef>; cast: Map<string, { object: string; params: Record<string, unknown> }>; timeline: Expanded; tracks: Map<string, Track>;
+  /** Each path layout's anchors, in scene space, where they are when the scene opens. */
+  paths: Map<string, Vec[]>;
+}
 
 export function prepare(scene: Scene2D, look: CompiledLook, defs: ObjectDef[], cast: { id: string; object: string; params: Record<string, unknown> }[] = []): Prepared {
   const timeline = expand(scene, look.look);
-  const p: Prepared = { scene, look, defs: new Map(defs.map(d => [d.id, d])), cast: new Map(cast.map(m => [m.id, m])), timeline, tracks: new Map(timeline.tracks.map(tr => [`${tr.target}\n${tr.prop}`, tr])) };
+  const p: Prepared = { scene, look, defs: new Map(defs.map(d => [d.id, d])), cast: new Map(cast.map(m => [m.id, m])), timeline, tracks: new Map(timeline.tracks.map(tr => [`${tr.target}\n${tr.prop}`, tr])), paths: new Map() };
+  // A path layout runs through anchors where they are when the scene opens (its own children not yet along it).
+  const pathNodes: Node[] = [];
+  const findPaths = (list: Node[]) => { for (const x of list) { if (x.kind !== 'link' && x.layout?.type === 'path') pathNodes.push(x); findPaths(x.children ?? []); } };
+  findPaths(scene.nodes);
+  if (pathNodes.length) {
+    const { placed } = placeAt(p, 0);
+    for (const x of pathNodes) {
+      const through = (x.layout as Extract<Layout, { type: 'path' }>).through, points = through.map(ref => { const [id, name = 'center'] = ref.split('.'); return placed.find(q => q.id === id)?.anchors?.[name]; });
+      const missing = through.filter((_, i) => !points[i]);
+      if (missing.length) timeline.warnings.push(`${x.id}: its path runs through ${missing.join(', ')}, which ${missing.length > 1 ? 'are' : 'is'} no anchor.`);
+      else p.paths.set(x.id, points as Vec[]);
+    }
+  }
   // A move to `node.anchor` goes where that anchor is when the scene opens, in the moving node's parent space.
   if (timeline.pending.length) {
     const { placed } = placeAt(p, 0);
@@ -218,8 +238,6 @@ const n = (v: Value) => typeof v === 'number' ? v : 0;
 /** Everything in the scene at time t, parents before children, in drawing order. Pure: no state between calls. */
 export function placeAt(p: Prepared, t: number, c?: CanvasRenderingContext2D): { placed: Placed[]; camera: Mat; warnings: string[] } {
   const warnings = [...p.timeline.warnings], { kit } = p.look;
-  const cam = { x: n(track(p, 'camera', 'x', 800, t)), y: n(track(p, 'camera', 'y', 450, t)), zoom: n(track(p, 'camera', 'scale', 1, t)) };
-  const camera = mul(mul([1, 0, 0, 1, 800, 450], [cam.zoom, 0, 0, cam.zoom, 0, 0]), [1, 0, 0, 1, -cam.x, -cam.y]);
 
   const objectInput = (node: Extract<Node, { kind: 'object' }>, def: ObjectDef): SkinInput => {
     const member = node.cast ? p.cast.get(node.cast) : undefined;
@@ -281,6 +299,8 @@ export function placeAt(p: Prepared, t: number, c?: CanvasRenderingContext2D): {
       const role = p.look.look.text[node.role], font = (role.mono ? kit.FM : kit.FD)(role.size, role.weight);
       const w = (kit.textWidth as (f: string, t: string) => number)(font, node.text), x0 = node.align === 'left' ? 0 : node.align === 'right' ? -w : -w / 2;
       item.measure = { layout: [x0, -role.size * 0.8, w, role.size], ink: [x0, -role.size * 0.8, w, role.size * 1.05], anchors: { center: [x0 + w / 2, -role.size * 0.3] }, parts: {} };
+      const written = n(track(p, node.id, 'param:write', 1, t));
+      if (written < 1) item.written = Math.max(0, written);
     } else if (node.kind === 'custom') {
       item.measure = { layout: node.bounds, ink: node.bounds, anchors: { center: [node.bounds[0] + node.bounds[2] / 2, node.bounds[1] + node.bounds[3] / 2] }, parts: {} };
       item.input = { params: node.params ?? {}, state: { from: 'idle', to: 'idle', mix: 1 }, progress: n(track(p, node.id, 'progress', node.shown === false ? 0 : 1, t)), highlight: n(track(p, node.id, 'highlight', 0, t)), parts: {} };
@@ -304,6 +324,12 @@ export function placeAt(p: Prepared, t: number, c?: CanvasRenderingContext2D): {
       const total = widths.reduce((a, b) => a + b, 0) + layout.gap * Math.max(0, kids.length - 1);
       let cursor = -total / 2;
       kids.forEach((_, i) => { offsets[i] = [cursor + widths[i] / 2, layout.level]; cursor += widths[i] + layout.gap; });
+    } else if (layout && layout.type !== 'free') {
+      const sizes = kids.map((k): Vec => [sizeOf(p, k, 0), sizeOf(p, k, 1)]);
+      // A path's anchors into this node's space, as it is now; an exploded layout's spread as the explode verb has it.
+      const local = layout.type === 'path' ? p.paths.get(node.id)?.map(q => apply(invert(matrix), q)) : undefined;
+      const spread = layout.type === 'exploded' ? n(track(p, node.id, 'param:spread', layout.spread, t)) : undefined;
+      layoutOffsets(layout as Parameters<typeof layoutOffsets>[0], sizes, { ...(local && { points: local }), ...(spread !== undefined && { spread }) }).forEach((v, i) => { offsets[i] = v; });
     }
     const passDown = layout?.type === 'tree' ? layout : undefined;
     const order = kids.map((k, i) => ({ k, i })).sort((a, b) => ((a.k.z ?? 0) - (b.k.z ?? 0)) || a.i - b.i);
@@ -363,6 +389,17 @@ export function placeAt(p: Prepared, t: number, c?: CanvasRenderingContext2D): {
     }
   }
   const ordered = blocks.sort((a, b) => a.z - b.z || a.seq - b.seq).flatMap(b => b.items);
+  // The camera: its own tracks, then any follow pulling its centre onto the followed node (eased on and off).
+  const cam = { x: n(track(p, 'camera', 'x', 800, t)), y: n(track(p, 'camera', 'y', 450, t)), zoom: n(track(p, 'camera', 'scale', 1, t)) };
+  for (const f of p.timeline.follows) {
+    if (t < f.t0 || t > f.t1 + f.ease) continue;
+    const box = placed.find(x => x.id === f.target.split('.')[0])?.layout;
+    if (!box) { warnings.push(`follow ${f.target}: nothing measured to follow.`); continue; }
+    const on = f.ease > 0 ? Math.min(1, (t - f.t0) / f.ease) : 1, off = t > f.t1 ? 1 - (t - f.t1) / f.ease : 1;
+    const w = EASE.inOut(Math.max(0, Math.min(on, off)));
+    cam.x += (box[0] + box[2] / 2 - cam.x) * w; cam.y += (box[1] + box[3] / 2 - cam.y) * w;
+  }
+  const camera = mul(mul([1, 0, 0, 1, 800, 450], [cam.zoom, 0, 0, cam.zoom, 0, 0]), [1, 0, 0, 1, -cam.x, -cam.y]);
   for (const item of ordered) {
     if (!item.layout && !item.anchors) continue;
     item.screen = {
@@ -428,7 +465,13 @@ export function frameAt(p: Prepared, c: CanvasRenderingContext2D, s: number): st
           const role = look.text[item.node.role];
           c.font = (role.mono ? kit.FM : kit.FD)(role.size, role.weight);
           c.fillStyle = kit.P[role.colour] ?? kit.P.ink; c.textAlign = item.node.align ?? 'center'; c.textBaseline = 'alphabetic';
-          c.fillText(item.node.text, 0, 0);
+          if (item.written === undefined) c.fillText(item.node.text, 0, 0);
+          else {
+            // Typed on from where the whole line starts, so the letters already written never shift.
+            const full = item.node.text, w = (kit.textWidth as (f: string, s: string) => number)(c.font, full);
+            c.textAlign = 'left';
+            c.fillText(full.slice(0, Math.round(full.length * item.written)), item.node.align === 'left' ? 0 : item.node.align === 'right' ? -w : -w / 2, 0);
+          }
         } else if (item.node?.kind === 'custom' && item.input) p.look.custom(item.node.code)(c, item.input);
       } catch (e) { warnings.push(`${item.id}: ${(e as Error).message}`); }
       c.restore();

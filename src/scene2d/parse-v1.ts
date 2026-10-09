@@ -1,6 +1,7 @@
 // The shape of a v1 document, checked at runtime before anything reads it: model output is unknown JSON, and the
 // semantic checks (validate-v1.ts) assume the shapes the types promise. Never throws; returns the document only when
 // every field it relies on has the right shape.
+import { layoutProblems } from './layouts.ts';
 import type { SceneDocV1 } from './schema-v1.ts';
 
 type Shape = 'string' | 'number' | 'boolean' | 'stringArray' | 'vec' | 'vecOrString' | 'object' | 'array';
@@ -105,7 +106,7 @@ export function parseSceneV1(input: unknown): { doc?: SceneDocV1; problems: stri
       need(n, 'id', 'string', w); need(n, 'kind', 'string', w);
       oneOf(n.kind, 'kind', `${w}.kind`);
       if (n.kind === 'text') { need(n, 'role', 'string', w); oneOf(n.role, 'textRole', `${w}.role`); }
-      if (n.layout !== undefined) { if (!obj(n.layout)) p.push(`${w}.layout must be an object.`); else oneOf(n.layout.type, 'layout', `${w}.layout.type`); }
+      if (n.layout !== undefined) p.push(...layoutProblems(n.layout, `${w}.layout`));
       if (['object', 'text', 'link'].includes(String(n.kind))) need(n, 'of', 'string', w);
       if (n.kind === 'link') { need(n, 'from', 'string', w); need(n, 'to', 'string', w); if (n.as !== undefined && typeof n.as !== 'string') p.push(`${w}.as must be a connector entity id.`); }
       if (n.kind === 'custom') { need(n, 'code', 'string', w); need(n, 'missing', 'string', w); }
