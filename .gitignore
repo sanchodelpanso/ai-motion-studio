@@ -6,9 +6,10 @@ test-results/
 playwright-report/
 renders/
 scenes/.history/
-# Blender shots: the .blend is the project; its backups and simulation caches are rebuilt from it.
+# Blender shots: the .blend is the project; its backups, caches and rendered output are rebuilt from it.
 *.blend1
 blender/shots/*/cache*/
+blender/shots/*/render/
 
 # Scratch output of the WebGL look experiment
 experiments/webgl-looks/.work/
