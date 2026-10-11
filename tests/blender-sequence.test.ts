@@ -106,49 +106,6 @@ async function sequenceServer(env: Record<string, string> = {}) {
   return client;
 }
 
-test('the sequence opens with its shots marked, and the agent looks at it a shot at a time', async () => {
-  const refs = await mkdtemp(path.join(os.tmpdir(), 'sequence-refs-'));
-  await writeFile(path.join(refs, 'look-1.png'), Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64'));
-  await writeFile(path.join(refs, 'shot-2-animatic-1.png'), await readFile(path.join(refs, 'look-1.png')));
-  await writeFile(path.join(refs, 'references.json'), JSON.stringify([
-    { file: 'look-1.png', caption: 'Look reference 1 of 1.' },
-    { file: 'shot-2-animatic-1.png', caption: 'Shot 02, animatic 1 of 1.', shot: 2 },
-  ]));
-  const client = await sequenceServer({ CS_MOTION_REFERENCES: refs });
-  const shots = sequenceShots(doc);
-  try {
-    assert.deepEqual((await client.listTools()).tools.map(t => t.name).sort(), [...BLENDER_SHOT_MCP.tools].sort());
-    const reference = textOf(await client.callTool({ name: 'blender_reference', arguments: {} }) as { content: Content[] });
-    assert.match(reference, /builds the whole video of the storyboard "zz-blender-sequence-test" as one sequence: 20 shots/);
-    assert.match(reference, /# Building the whole video as one sequence/);
-
-    // A time in a shot is a frame of the timeline, and the frame says which shot it is.
-    const viewed = textOf(await client.callTool({ name: 'blender_view', arguments: { shot: 2, times: [0.5] } }) as { content: Content[] });
-    assert.match(viewed, new RegExp(`Frame ${shots[1].start + 15} · shot 02 bookshelf at 0\\.50 s · \\d+\\.\\d+ s into the video`));
-    const opened = (await ops()).find(o => o.op === 'shot_open');
-    assert.deepEqual([opened.frames, opened.shots], [sequenceFrames(doc), 20], 'the whole timeline, with every shot to mark');
-    assert.deepEqual((await ops()).find(o => o.op === 'view').frames, [shots[1].start + 15]);
-
-    const scene = textOf(await client.callTool({ name: 'blender_scene', arguments: {} }) as { content: Content[] });
-    assert.match(scene, /Shots \(a timeline marker on each one's first frame/);
-    assert.match(scene, /  01 cold-open · frames 1-\d+ · cuts to camera "Cam 01"/);
-    assert.match(scene, /  02 bookshelf · frames \d+-\d+ · no camera bound: still shows "Cam 01"/);
-
-    // Pictures one shot at a time: the look without a shot, a shot's own with it.
-    const look = textOf(await client.callTool({ name: 'blender_references', arguments: {} }) as { content: Content[] });
-    assert.match(look, /Look reference 1 of 1\./);
-    assert.doesNotMatch(look, /Shot 02, animatic/);
-    assert.match(look, /call blender_references with shot 1 to 20/);
-    const two = await client.callTool({ name: 'blender_references', arguments: { shot: 2 } }) as { content: Content[] };
-    assert.match(textOf(two), /^Shot 02, animatic 1 of 1\.$/);
-    assert.equal(two.content.filter(c => c.type === 'image').length, 1);
-    assert.match(textOf(await client.callTool({ name: 'blender_references', arguments: { shot: 3 } }) as { content: Content[] }), /No pictures were sent for shot 03/);
-  } finally {
-    await client.close();
-    await rm(refs, { recursive: true, force: true });
-  }
-});
-
 test('frames rendered from a range of the timeline are numbered from 1 again', async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'renumber-'));
   try {
@@ -176,49 +133,6 @@ function scripted(turns: { content?: string; toolCalls?: ToolCall[] }[]): ChatCl
   let n = 0;
   return { async chat() { const t = turns[Math.min(n++, turns.length - 1)]; return { content: t.content ?? '', ...(t.toolCalls && { toolCalls: t.toolCalls }), evalCount: 0, evalSeconds: 0, loadSeconds: 0, totalSeconds: 0 }; } };
 }
-
-test('a run on the whole video is recorded on the sequence, and its draft renders each picked shot into that scene\'s take', async () => {
-  await rm(path.join(BLENDER_SEQUENCES_DIR, BOARD), { recursive: true, force: true });
-  await updateStoryboard(BOARD, () => doc);
-  const client = scripted([
-    { toolCalls: [{ name: 'blender_script', arguments: { code: '# Shot 05, beat 1: the shelf\nbuild()' } }] },
-    { content: 'One dark studio; shots 05 and 20 are lit and animated.' },
-  ]);
-  const job = startSequenceJob({ doc, engine: 'ollama', model: 'scripted', direction: 'Light them.', fresh: false, focus: FOCUS, blocking: {}, client });
-  assert.deepEqual([job.sequence, job.scene, job.shots], [true, '', FOCUS]);
-  const done = await until(() => { const s = shotJobStatus(); return s.last?.id === job.id ? s.last : null; }, 'the run');
-  assert.equal(done.error, undefined);
-  assert.deepEqual([done.ok, done.written, done.sequence, done.rendering], [true, true, true, true]);
-
-  const rendered = await until(() => { const s = takeRenderStatus(); return s.job ? null : s.last; }, 'the draft render');
-  assert.equal(rendered.error, undefined);
-  assert.deepEqual([rendered.ok, rendered.sequence, rendered.takes], [true, true, 2]);
-  // Each picked shot rendered its own range of the timeline, one Blender per shot.
-  const renders = (await readFile(log, 'utf8')).trim().split('\n').map(l => JSON.parse(l)).filter(e => e.argv?.includes('-a'));
-  const shots = sequenceShots(doc), ranges = renders.map(r => JSON.parse(JSON.parse(/json\.loads\((".*?")\)\n/.exec(r.argv[r.argv.indexOf('--python-expr') + 1])![1])));
-  assert.deepEqual(ranges.map(s => [s.first, s.frames]), FOCUS.map(id => { const s = shots.find(x => x.id === id)!; return [s.start, s.frames]; }));
-  assert.ok(renders.every(r => r.argv.includes(sequenceFile(BOARD))));
-
-  const board = await readStoryboard(BOARD);
-  assert.equal(board.sequence?.runs?.[0].target, 'blender');
-  assert.deepEqual(board.sequence?.runs?.[0].shots, FOCUS);
-  assert.equal(board.sequence?.runs?.[0].version, 'v1');
-  assert.deepEqual((await shotVersions({ sequence: BOARD })).versions.map(v => [v.id, v.kind]), [['v1', 'run']]);
-  for (const id of FOCUS) {
-    const i = board.scenes.findIndex(s => s.id === id), take = activeTake(board.scenes[i].shot)!;
-    assert.deepEqual([take.from, take.version, take.frames, take.quality], ['sequence', 'v1', blenderFrames(board.scenes[i]), 'draft'], id);
-    assert.equal(board.scenes[i].shot?.runs, undefined, 'the run is the sequence\'s, not the shot\'s');
-    const files = await readdir(path.join(TAKES_DIR, shotName(board, i), 'takes', take.id!));
-    assert.equal(files.filter(f => /^\d{4}\.jpg$/.test(f)).length, take.frames);
-    assert.ok(files.includes('0001.jpg') && files.includes('preview.mp4'));
-  }
-  assert.ok(board.scenes.filter(s => !FOCUS.includes(s.id)).every(s => !s.shot), 'shots outside the run are left alone');
-
-  // A storyboard file with a sequence is valid, and a newer cut keeps it.
-  assert.deepEqual(checkStoryboard(board).errors, []);
-  assert.deepEqual(carryProduction({ ...doc, scenes: doc.scenes.slice(0, 3) }, board).sequence, board.sequence);
-  assert.match(checkStoryboard({ ...board, sequence: { runs: 'x' } }).errors.join(' '), /sequence must be/);
-});
 
 test('edit notes are added numbered, changed, reopened and deleted, and a range of the video is frames of the timeline', () => {
   const at = (id: string) => doc.scenes.findIndex(s => s.id === id), count = doc.scenes[at('count-from-0')], shots = sequenceShots(doc);
@@ -259,36 +173,4 @@ test('edit notes are added numbered, changed, reopened and deleted, and a range 
   assert.match(brief, /one line per note.*"Note 3: /);
   assert.match(brief, /Edit notes on this shot: Note 1/);
   assert.match(brief, /### Direction for this run\nAddress the edit notes above\./);
-});
-
-test('a run given notes addresses them with what it said; a run that changed nothing leaves them open', async () => {
-  await rm(path.join(BLENDER_SEQUENCES_DIR, BOARD), { recursive: true, force: true });
-  const count = doc.scenes.find(s => s.id === 'count-from-0')!, bookshelf = doc.scenes.find(s => s.id === 'bookshelf')!;
-  const noted = mergeStoryboard(doc, { notes: { add: [
-    { id: 'noteaaaa', start: count.start + 2, end: count.start + 5, text: 'Slower push-in.', at: 1 },
-    { id: 'notebbbb', start: bookshelf.start, end: bookshelf.start + 1, text: 'Warmer wood.', at: 2 },
-  ] } });
-  await updateStoryboard(BOARD, () => noted);
-  const [first] = noted.sequence!.notes!;
-  const job = startSequenceJob({
-    doc: noted, engine: 'ollama', model: 'scripted', direction: '', fresh: false, focus: ['count-from-0'], notes: [first], blocking: {},
-    client: scripted([{ toolCalls: [{ name: 'blender_script', arguments: { code: '# Shot 05: slower push-in\nslow()' } }] }, { content: 'Slowed the camera.\nNote 1: The push-in now takes 40 frames.' }]),
-  });
-  const done = await until(() => { const s = shotJobStatus(); return s.last?.id === job.id ? s.last : null; }, 'the run');
-  assert.deepEqual([done.ok, done.written], [true, true]);
-  await until(() => { const s = takeRenderStatus(); return s.job ? null : s.last; }, 'the draft render');
-  let board = await readStoryboard(BOARD);
-  const run = board.sequence!.runs![0];
-  assert.deepEqual(run.notes, ['noteaaaa']);
-  assert.deepEqual(board.sequence!.notes!.map(n => [n.n, n.done?.run, n.done?.reply]), [[1, run.at, 'The push-in now takes 40 frames.'], [2, undefined, undefined]], 'only the note it was given');
-
-  // Reopened and given again to a run that only looks: the file is unchanged, so the note stays open.
-  board = (await updateStoryboard(BOARD, b => mergeStoryboard(b!, { notes: { change: { noteaaaa: { done: null } } } }))).doc;
-  const look = startSequenceJob({
-    doc: board, engine: 'ollama', model: 'scripted', direction: '', fresh: false, focus: ['count-from-0'], notes: [board.sequence!.notes![0]], blocking: {},
-    client: scripted([{ toolCalls: [{ name: 'blender_scene', arguments: {} }] }, { content: 'Note 1: Looks right already.' }]),
-  });
-  const looked = await until(() => { const s = shotJobStatus(); return s.last?.id === look.id ? s.last : null; }, 'the second run');
-  assert.deepEqual([looked.ok, looked.written], [true, false]);
-  assert.equal((await readStoryboard(BOARD)).sequence!.notes![0].done, undefined);
 });

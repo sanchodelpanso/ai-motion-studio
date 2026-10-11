@@ -18,9 +18,10 @@ import { suggestBrief, suggestErrors } from './brief-suggest.ts';
 import { listLibraryLooks } from './look-library-store.ts';
 import { cancelMockJob, mockJobStatus, saveMockScene, startMockJob } from './mock-job.ts';
 import { activityOf, during } from './activity.ts';
+import { sgActivity, sgEnded } from './vite-sg.ts';
 import { cancelThumbnailJob, deleteThumbnail, startThumbnailJob, thumbnailJobStatus } from './thumbnail-job.ts';
 import { MAX_THUMBNAIL_COUNT, MAX_THUMBNAIL_PROMPT } from '../src/storyboard/thumbnail.ts';
-import { cancelLook2DJob, deleteLook2D, look2DJobStatus, restoreLook2DScene, startLook2DJob, useLook2D } from './look2d-job.ts';
+import { cancelLook2DJob, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, restoreLook2DScene, resumeLook2DJob, startLook2DJob, useLook2D } from './look2d-job.ts';
 import { decideNote, discardSpecialistProposal, keepSpecialistProposal, recordMisconceptions, specialistStatus, startSpecialists } from './specialist-review.ts';
 import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, startRegeneration } from './plan-regenerate.ts';
 import { SPECIALISTS } from '../src/storyboard/specialists.ts';
@@ -119,6 +120,9 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   POST  /api/storyboards/<name>/sketch/plan  {scene, plan}: a scene's mock plan fixed by hand
  *   POST  /api/storyboards/<name>/look2d     Look2DRequest: try a look in 2D, draw more scenes in one, or connect them
  *   GET   /api/storyboards/<name>/look2d/status, POST …/look2d/cancel
+ *   POST  /api/storyboards/<name>/look2d/pause    the calls in hand finish, nothing new starts; …/look2d/resume
+ *                                            {engine?, model?, effort?} carries on the run that ended with work left
+ *                                            (paused, stopped, out of allowance, cut off); …/look2d/discard forgets it
  *   POST  /api/storyboards/<name>/thumbnails      {look, prompt, count, engine, model, effort?}: draw thumbnails in a 2D look
  *   GET   …/thumbnails/status, POST …/thumbnails/cancel, POST …/thumbnails/delete {id}
  *   POST  /api/storyboards/<name>/look2d/use      {look}: produce the video in that 2D look ({} for none)
@@ -260,12 +264,21 @@ export function storyboardApi(): Plugin {
           }
 
           // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.
-          const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|use|delete|restore))?$/.exec(url);
+          const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|delete|restore))?$/.exec(url);
           if (in2d) {
             const name = decodeURIComponent(in2d[1]), what = in2d[2];
             if (what === 'status' && req.method === 'GET') return reply(res, 200, look2DJobStatus(name));
             if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
             if (what === 'cancel') return reply(res, 200, { ok: cancelLook2DJob(name) });
+            if (what === 'pause') return reply(res, 200, { ok: pauseLook2DJob(name) });
+            if (what === 'discard') return reply(res, 200, { ok: await discardLook2DRun(name) });
+            if (what === 'resume') {
+              // Carried on with the engine it had, or the one chosen on the page now (another, when its limit is why it paused).
+              const with_ = JSON.parse((await readBody(req)) || '{}') as { engine?: unknown; model?: unknown; effort?: unknown };
+              const chosen = ENGINES.includes(with_.engine as ShotEngine) && typeof with_.model === 'string' && with_.model
+                ? { engine: with_.engine as ShotEngine, model: with_.model, ...(typeof with_.effort === 'string' && { effort: with_.effort }) } : undefined;
+              return reply(res, 202, await resumeLook2DJob(name, chosen));
+            }
             const body = JSON.parse(await readBody(req)) as Partial<Look2DRequest> & { scene?: unknown };
             if (what === 'use') return reply(res, 200, await useLook2D(name, typeof body.look === 'string' ? body.look : null));
             if (typeof body.look !== 'string' && what) return reply(res, 400, { error: 'Say which look.' });
@@ -318,7 +331,11 @@ export function storyboardApi(): Plugin {
             if (what === 'visual-review' && req.method === 'GET') return reply(res, 200, await visualReviewStatus(name));
             if (what === 'revisions' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, await readRevisions(name)); }
             if (what === 'sketch/status' && req.method === 'GET') return reply(res, 200, mockJobStatus(name));
-            if (what === 'activity' && req.method === 'GET') return reply(res, 200, activityOf(name));
+            if (what === 'activity' && req.method === 'GET') {
+              // A look being rewritten as a scene graph belongs to no storyboard: every storyboard's status shows it.
+              const own = activityOf(name), [rewriting, rewritten] = await Promise.all([sgActivity(), sgEnded()]);
+              return reply(res, 200, { running: [...own.running, ...rewriting], finished: [...own.finished, ...rewritten].sort((x, y) => y.finished! - x.finished!) });
+            }
             if (what === 'prepare' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, { proposal: await readPreparationProposal(name) }); }
             if (what === 'specialists' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, { ...await specialistStatus(name), ...await regenerationStatus(name) }); }
             if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });

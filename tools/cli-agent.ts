@@ -12,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { CLAUDE_EFFORTS, type ClaudeEffort } from '../src/agents/claude.ts';
 import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, type CodexEffort } from '../src/agents/codex.ts';
-import { claudeCommand, usageAccount } from './claude-cli.ts';
+import { claudeCommand, THINKING_SHOWN, usageAccount } from './claude-cli.ts';
 import { tracked } from './provider-health.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
 import { codexBin } from './codex-cli.ts';
@@ -245,7 +245,7 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
         '--setting-sources', 'local',
         '--disable-slash-commands', '--no-session-persistence',
         ...(budget ? ['--max-budget-usd', budget] : []),
-        '--include-partial-messages',
+        '--include-partial-messages', ...THINKING_SHOWN,
       ],
       stdin: o.prompt,
       handle(line) {

@@ -17,7 +17,8 @@ const MAX_NOTES = 4;
 /** An ended run that went wrong colours the idle status for this long. */
 const FLAG_MS = 30 * 60_000;
 
-const toneOf = (a: Activity): Tone => !a.finished ? 'info' : !a.ok ? 'error' : a.failed?.length ? 'warn' : 'ok';
+// A run waiting to be continued is said until it is closed, like one that ended with problems.
+const toneOf = (a: Activity): Tone => !a.finished ? 'info' : !a.ok ? 'error' : a.paused || a.failed?.length ? 'warn' : 'ok';
 
 export interface ActivityState {
   status: ActivityStatus | null;
@@ -158,7 +159,7 @@ function Running({ a, doc, now }: { a: Activity; doc: StoryboardDoc | null; now:
 function Finished({ a, doc, now }: { a: Activity; doc: StoryboardDoc | null; now: number }) {
   const tone = toneOf(a), line = [a.summary?.replace(/\.$/, ''), a.ok && progressLine(a, doc), a.seconds !== undefined && `took ${took(a.seconds)}`, a.cost && `≈ ${usd(a.cost)}`].filter(Boolean).join(' · ');
   return <li className={`activity-item ${tone}`}>
-    <div className="activity-head"><i className="mark" aria-hidden="true">{tone === 'ok' ? '✓' : tone === 'warn' ? '!' : '✗'}</i><b>{a.title}</b><span className="mono">{a.finished ? ago(now - a.finished) : ''}</span></div>
+    <div className="activity-head"><i className="mark" aria-hidden="true">{a.paused ? 'Ⅱ' : tone === 'ok' ? '✓' : tone === 'warn' ? '!' : '✗'}</i><b>{a.title}</b><span className="mono">{a.finished ? ago(now - a.finished) : ''}</span></div>
     {line && <p className="hint">{line}</p>}
     {a.error && <p className="error">{a.error}</p>}
     <Failures a={a} doc={doc} />
@@ -173,7 +174,7 @@ export function ActivityButton({ state, doc, scope = 'this storyboard' }: { stat
   const part = first && share(first);
   const label = first
     ? `${first.title}${typeof part === 'number' ? ` · ${Math.round(part * 100)}%` : first.started ? ` · ${took((now - first.started) / 1000)}` : ''}${running.length > 1 ? ` +${running.length - 1}` : ''}`
-    : flag ? `${latest.title}: ${flag === 'error' ? tr('failed') : `${latest.failed!.length} ${tr('failed')}`}` : status ? tr('Nothing running') : tr('Status');
+    : flag ? `${latest.title}: ${flag === 'error' ? tr('failed') : latest.paused ? tr('paused') : `${latest.failed!.length} ${tr('failed')}`}` : status ? tr('Nothing running') : tr('Status');
   return <details className="activity" open={open} onToggle={e => setOpen(e.currentTarget.open)}
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
     onKeyDown={e => { if (e.key === 'Escape') { setOpen(false); e.currentTarget.querySelector('summary')?.focus(); } }}>
@@ -200,15 +201,15 @@ export function ActivityNotes({ state, doc }: { state: ActivityState; doc: Story
   return <div className="activity-notes" role="status" aria-live="polite">
     {state.notes.map(n => {
       const a = n.activity, start = n.key.startsWith('start-');
-      const head = start ? 'Started' : n.tone === 'ok' ? 'Done' : n.tone === 'warn' ? 'Done, with problems' : 'Failed';
+      const head = start ? 'Started' : a.paused ? 'Waiting to be continued' : n.tone === 'ok' ? 'Done' : n.tone === 'warn' ? 'Done, with problems' : 'Failed';
       const text = start
         ? [a.scenes && (a.scenes.length > 1 ? `${a.scenes.length} scenes` : sceneLabel(doc, a.scenes[0])), a.phase].filter(Boolean).join(' · ')
-        : [a.summary, a.error, a.failed?.length && `${a.failed.length} could not be done: ${a.failed.slice(0, 3).map(f => sceneLabel(doc, f.scene)).join(', ')}${a.failed.length > 3 ? '…' : ''}`].filter(Boolean).join(' ');
+        : [a.summary, a.error, !a.paused && a.failed?.length && `${a.failed.length} could not be done: ${a.failed.slice(0, 3).map(f => sceneLabel(doc, f.scene)).join(', ')}${a.failed.length > 3 ? '…' : ''}`].filter(Boolean).join(' ');
       return <div key={n.key} className={`activity-note ${n.tone}`}>
         <div className="activity-note-body">
           <b>{head} · {a.title}</b>
           {text && <p>{text}</p>}
-          {!start && n.tone !== 'ok' && <button className="link" onClick={() => {
+          {!start && n.tone !== 'ok' && !a.paused && <button className="link" onClick={() => {
             state.setOpen(true); state.dismiss(n.key);
             // Focus in it, so a click elsewhere closes it again.
             setTimeout(() => document.querySelector<HTMLElement>('.sb .activity-menu')?.focus(), 0);

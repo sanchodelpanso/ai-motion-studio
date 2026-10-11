@@ -5,14 +5,25 @@ import { Brand, SettingsMenu } from './AppChrome.tsx';
 import { DistillPanel, EvalComparePanel } from './DistillPanel.tsx';
 import './dev-monitor.css';
 
-type Feed = { runs: ModelRun[]; jobs: Activity[]; history: ModelRunSummary[] };
+type Feed = { runs: ModelRun[]; jobs: Activity[]; history: ModelRunSummary[]; past: Activity[] };
+const NO_FEED: Feed = { runs: [], jobs: [], history: [], past: [] };
+const took = (s: number) => s >= 90 ? `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, '0')}s` : `${Math.round(s)}s`;
+const usd = (n: number) => n < 0.01 ? `$${n.toFixed(4)}` : `$${n.toFixed(2)}`;
+/** How an ended job ended: waiting to be continued, failed, done with scenes that failed, or done. */
+const endOf = (a: Activity) => a.paused ? 'paused' : !a.ok ? 'failed' : a.failed?.length ? 'partial' : 'done';
+const END_LABEL = { paused: 'Paused', failed: 'Failed', partial: 'Done, with problems', done: 'Done' };
+/** A running job's share done, when it can be told. */
+const shareOf = (a: Activity) => a.scenes && a.scenes.length > 1 && a.done ? (a.done.length + (a.failed?.length ?? 0)) / a.scenes.length : a.progress?.of ? a.progress.done / a.progress.of : null;
 const seconds = (start: number, end: number) => `${Math.max(0, Math.floor((end - start) / 1000))}s`;
 const CHANNELS = ['input', 'thinking', 'output', 'logs'] as const;
 type Channel = typeof CHANNELS[number];
 const LABELS = { input: 'Input', thinking: 'Thinking', output: 'Output', logs: 'Events & tools' };
 
 export function DevMonitor({ board }: { board?: string }) {
-  const [feed, setFeed] = useState<Feed>({ runs: [], jobs: [], history: [] });
+  const [feed, setFeed] = useState<Feed>(NO_FEED);
+  const [problems, setProblems] = useState(false);
+  const [openJob, setOpenJob] = useState('');
+  const consoleRef = useRef<HTMLDivElement>(null);
   const [connection, setConnection] = useState('Connecting…');
   const [selected, setSelected] = useState('');
   const [historyRuns, setHistoryRuns] = useState<Record<string, ModelRun>>({});
@@ -22,7 +33,7 @@ export function DevMonitor({ board }: { board?: string }) {
   const [now, setNow] = useState(Date.now());
   const log = useRef<HTMLPreElement>(null);
   useEffect(() => {
-    setFeed({ runs: [], jobs: [], history: [] }); setSelected(''); setHistoryRuns({}); setConnection('Connecting…');
+    setFeed(NO_FEED); setSelected(''); setHistoryRuns({}); setConnection('Connecting…');
     const source = new EventSource(`/api/dev/events${board ? `?board=${encodeURIComponent(board)}` : ''}`);
     source.onopen = () => setConnection('Live');
     source.onmessage = event => {
@@ -30,7 +41,7 @@ export function DevMonitor({ board }: { board?: string }) {
         const next = JSON.parse(event.data) as Feed & { ids: string[] };
         setFeed(previous => {
           const byId = new Map([...previous.runs, ...next.runs].map(r => [r.id, r]));
-          return { jobs: next.jobs, history: next.history ?? previous.history, runs: next.ids.flatMap(id => byId.has(id) ? [byId.get(id)!] : []) };
+          return { jobs: next.jobs, history: next.history ?? previous.history, past: next.past ?? previous.past, runs: next.ids.flatMap(id => byId.has(id) ? [byId.get(id)!] : []) };
         });
         setConnection('Live');
       }
@@ -64,14 +75,48 @@ export function DevMonitor({ board }: { board?: string }) {
     <div className="sec-head"><h2 className="sec">{board ? 'Storyboard jobs' : 'All studio jobs'}</h2><span role="status" className={`dev-connection ${connection === 'Live' ? 'live' : ''}`}>● {connection}</span></div>
     <p className="hint">{board ? 'Jobs and model calls for this storyboard.' : 'Jobs and model calls across every storyboard and the look library.'} Completed calls are saved locally and remain available after restarts.</p>
     <div className="dev-jobs">
-      {feed.jobs.length ? feed.jobs.map(job => <article key={job.id} className="dev-job">
-        <b>{job.title}</b><span className="badge">Running</span>
-        <p>{[job.board, job.phase, job.started && seconds(job.started, now)].filter(Boolean).join(' · ')}</p>
+      {feed.jobs.length ? feed.jobs.map(job => {
+        // A job's model calls: the ones on its storyboard, or (run outside the API process) the ones that name it.
+        const mine = (r: { source: string; board?: string }) => job.calls ? r.source.includes(job.calls) : !!job.board && r.board === job.board;
+        const going = runs.filter(r => r.state === 'running' && mine(r)), ended = [...runs.filter(r => r.state !== 'running' && mine(r)).map(r => ({ key: `live:${r.id}`, r })),
+          ...history.filter(mine).filter(r => !job.started || r.started >= job.started - 1000).map(r => ({ key: `history:${r.historyId}`, r }))].slice(0, 12);
+        const open = openJob === job.id || feed.jobs.length === 1;
+        const show = (key: string) => { setSelected(key); consoleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+        return <article key={job.id} className={`dev-job${open ? ' open' : ''}`}>
+        <button type="button" className="dev-job-head" aria-expanded={open} onClick={() => setOpenJob(open ? '' : job.id)}>
+          <b>{job.title}</b><span className="badge">Running</span>{!!going.length && <span className="dev-state running">{going.length} model call{going.length === 1 ? '' : 's'} going</span>}
+          <span className="dev-job-more">{feed.jobs.length === 1 ? '' : open ? 'Hide details' : 'Details'}</span>
+        </button>
+        <p>{[job.board, job.phase, job.started && seconds(job.started, now), job.cost && `≈ ${usd(job.cost)}`].filter(Boolean).join(' · ')}</p>
         {job.progress && <p>{job.progress.done}{job.progress.of ? ` / ${job.progress.of}` : ''} {job.progress.unit}</p>}
-        {!!job.scenes?.length && <p>{job.done?.length ?? 0} / {job.scenes.length} scenes · {job.failed?.length ?? 0} failed</p>}
-      </article>) : <p className="hint">No active jobs{board ? ' for this storyboard' : ''}.</p>}
+        {!!job.scenes?.length && <p>{job.done?.length ?? 0} / {job.scenes.length} scenes{job.drawing?.length ? ` · ${job.drawing.length} in hand` : ''} · {job.failed?.length ?? 0} failed</p>}
+        {shareOf(job) !== null && <div className="dev-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(shareOf(job)! * 100)}><i style={{ width: `${Math.min(100, shareOf(job)! * 100)}%` }} /></div>}
+        {open && <div className="dev-job-detail">
+          <h4>What it is doing</h4>
+          {job.log?.length ? <ol className="dev-job-log">{job.log.map((line, i) => <li key={i}>{line}</li>)}</ol> : <p>It has not reported a step yet.</p>}
+          <h4>Its model calls</h4>
+          {going.length || ended.length ? <div className="dev-job-calls">
+            {going.map(r => <button key={r.id} type="button" className={selectedKey === `live:${r.id}` ? 'selected' : ''} onClick={() => show(`live:${r.id}`)}><span className="dev-state running">{r.phase}</span> {r.model} · {seconds(r.started, now)} · {r.thinking.length.toLocaleString()} chars thought, {r.output.length.toLocaleString()} written</button>)}
+            {ended.map(({ key, r }) => <button key={key} type="button" className={selectedKey === key ? 'selected' : ''} onClick={() => show(key)}><span className={`dev-state ${r.state}`}>{r.state}</span> {r.model} · {seconds(r.started, r.finished ?? r.updated)} · {new Date(r.started).toLocaleTimeString()}</button>)}
+          </div> : <p>{job.calls ? 'None seen yet. A call shows here while it runs, with its input, thinking and output below. (A rewrite started before this was added reports only the lines above.)' : 'None going right now.'}</p>}
+        </div>}
+      </article>; }) : <p className="hint">No active jobs{board ? ' for this storyboard' : ''}.</p>}
     </div>
-    <div className="dev-console">
+    <div className="dev-past">
+      <div className="dev-past-head"><h3>Finished jobs <span className="badge">{feed.past.length}</span></h3>
+        <label><input type="checkbox" checked={problems} onChange={e => setProblems(e.target.checked)} /> Only paused or with problems</label></div>
+      {feed.past.length ? <ol aria-label="Finished jobs, newest first">
+        {feed.past.filter(a => !problems || endOf(a) !== 'done').map(a => <li key={`${a.kind}:${a.id}:${a.finished}`} className={endOf(a)}>
+          <span className={`dev-state ${endOf(a)}`}>{END_LABEL[endOf(a)]}</span>
+          <b>{a.title}</b>
+          <small>{[a.board, a.finished && new Date(a.finished).toLocaleString(), a.seconds !== undefined && `took ${took(a.seconds)}`, a.cost && `≈ ${usd(a.cost)}`,
+            a.scenes && a.scenes.length > 1 && a.done && `${a.done.length} / ${a.scenes.length} scenes`].filter(Boolean).join(' · ')}</small>
+          {(a.error || a.summary) && <p className={a.error ? 'error' : ''}>{a.error ?? a.summary}</p>}
+          {!!a.failed?.length && <p>{a.failed.slice(0, 4).map(f => `${f.scene}: ${f.error}`).join(' · ')}{a.failed.length > 4 ? ` · +${a.failed.length - 4} more` : ''}</p>}
+        </li>)}
+      </ol> : <p className="hint">No job has finished{board ? ' for this storyboard' : ''} since this history was added. From now on every job that ends is kept here, across restarts.</p>}
+    </div>
+    <div className="dev-console" ref={consoleRef}>
       <aside className="dev-runs" aria-label="Model calls">
         <h3>Model calls <span className="badge">{runs.filter(r => r.state === 'running').length} running</span></h3>
         {runs.length ? runs.map(item => <button key={item.id} className={`dev-run ${selectedKey === `live:${item.id}` ? 'selected' : ''}`} aria-pressed={selectedKey === `live:${item.id}`} onClick={() => setSelected(`live:${item.id}`)}>
@@ -95,12 +140,14 @@ export function DevMonitor({ board }: { board?: string }) {
             <label><input type="checkbox" checked={follow} onChange={e => setFollow(e.target.checked)} /> Follow</label>
           </div>
           {run.error && <p className="error" role="alert">{run.error}</p>}
-          {channel === 'thinking' && <p className="hint dev-note">Thinking text is shown when the provider exposes it; some providers report only a thinking status.</p>}
+          {channel === 'thinking' && <p className="hint dev-note">{run.engine === 'claude'
+            ? 'Claude\'s thinking is shown as the summary the CLI gives of it. A call with none either did not think (the effort decides) or ran before the studio asked for it.'
+            : 'Thinking text is shown when the provider exposes it; some providers report only a thinking status.'}</p>}
           <pre id="dev-log" role="tabpanel" aria-labelledby={`dev-tab-${channel}`} tabIndex={0} ref={log}>{text || (run.state === 'running' ? `Waiting for ${LABELS[channel].toLowerCase()}…` : `No ${LABELS[channel].toLowerCase()} was exposed for this call.`)}</pre>
         </> : <div className="dev-empty"><b>{historyError || (selectedHistory ? 'Loading historical run…' : 'Model activity')}</b><p>{historyError ? 'Select it again to retry.' : 'Select a model call to inspect its input, thinking, output, and tool events.'}</p></div>}
       </div>
     </div>
-    <p className="hint">Logs are bounded to the latest 64,000 characters per channel. Images appear as metadata. Up to 100 completed calls are kept on disk; existing CLI agent traces also appear in History.</p>
+    <p className="hint">Logs are bounded to the latest 64,000 characters per channel. Images appear as metadata. Up to 100 completed calls and 300 finished jobs are kept on disk; existing CLI agent traces also appear in History.</p>
   </section>;
 }
 

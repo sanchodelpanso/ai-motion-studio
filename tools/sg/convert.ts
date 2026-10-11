@@ -21,6 +21,7 @@ import type { Kit, SceneDoc, Theme } from '../../src/sg/types.ts';
 import { animaticSource, transitionOf } from '../../src/storyboard/animatic.ts';
 import { API_LOG } from '../api-process.ts';
 import { NodeClaudeClient, probeLimits } from '../claude-cli.ts';
+import { enableDetachedMonitor } from '../dev-monitor.ts';
 import { ROOT } from '../scene-store.ts';
 import { closeFrames, diff, renderOriginal, renderRewrite, sheet } from './frames.ts';
 import { card, compact, formatGuide, lean, patched, take, withAdditions } from './format.ts';
@@ -33,6 +34,8 @@ const VISUAL = !args.includes('--no-visual'), NOTE = opt('note')?.trim(), ROUNDS
 if (args.includes('--note') && !NOTE) throw new Error('--note needs the note.');
 const LIB = path.join(ROOT, 'library'), themeId = `${lookId}-${version}`, DIR = path.join(LIB, 'sg', 'looks', themeId), OUT = path.join(ROOT, 'renders', 'sg', themeId);
 const log = (text: string) => { console.log(text); return appendFile(API_LOG, `${new Date().toLocaleTimeString()} [sg] ${text}\n`).catch(() => undefined); };
+// It runs outside the API process: its model calls are mirrored for the Dev page, which finds them by the look's id.
+enableDetachedMonitor({ source: `Scene graph rewrite · ${themeId} · scenes` });
 
 const look = JSON.parse(await readFile(path.join(LIB, 'looks', `${lookId}.json`), 'utf8')) as LibraryLook;
 const lv = look.versions.find(v => v.id === version);

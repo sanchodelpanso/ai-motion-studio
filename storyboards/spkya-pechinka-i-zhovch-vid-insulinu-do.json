@@ -2030,83 +2030,81 @@
     "engine": "silero"
   },
   "look": {
-    "notes": "Mix: White/Blue Isometrics × Minimal Low Poly Geometry.\n\nWhite/Blue Isometrics' architecture-diagram world — primitive objects on round pedestals, joined by straight pipes with square nodes, annotated with bold headings over tiny body lines on dotted leaders — printed as a two-ink risograph on warm cream stock, the way Minimal Low Poly Geometry is printed.\n\nOnly two inks exist: riso blue for everything, and vermilion for the one live thing (the query, the write, the row found). Every tone is built from them: bare paper, a coarse blue halftone, solid blue, and a purple-brown where the two overprint. No gradients, ever; where a gradient would be, the halftone dot steps. Slight misregistration between the passes and grain in the solids. Made for data: tables, trees and stores as tidy printed diagrams.",
-    "refs": [],
+    "notes": "",
+    "refs": [
+      "refs/053051c472d6730986b39fe1c1cc5270-1790980637907.jpg",
+      "refs/4d4bc666f3012fae2ebf414260ee5aec-1790980637913.jpg",
+      "refs/4dc23960a6a12644c34be23bbe428da8-1790980637917.jpg"
+    ],
+    "library": {
+      "look": "futuristic-v2",
+      "version": "v2",
+      "name": "Futuristic V2",
+      "at": 1791741459066
+    },
     "spec": {
       "family": "print",
-      "medium": "Two-colour risograph print on warm cream stock: an isometric architecture diagram of pedestals, pipes and primitive objects, every tone built from blue solids, blue halftone screens and one vermilion pass.",
+      "medium": "Technical concept-art sheet: fine black ink line and graphite hatching on aged parchment or off-white drafting paper. Only the hero object carries flat alcohol-marker colour; every secondary view stays uncoloured line. The sheet is surrounded by handwritten callouts, leader arrows and dimension lines, like a blueprint drawn by hand.",
       "palette": {
-        "paper": "#F3EBDC",
+        "paper": "#ECDFC2",
         "inks": [
           {
-            "color": "#2F4FB3",
-            "role": "riso blue: outlines, dark side faces, pipes and type"
+            "color": "#2A251F",
+            "role": "all line work, hatching, callout lettering, dimension lines"
           },
           {
-            "color": "#8EA0D8",
-            "role": "the blue as a coarse halftone screen: lit side faces, ground panels, shadows"
+            "color": "#D8A72E",
+            "role": "hero marker fill: the one coloured object on the sheet, its main body panels"
           },
           {
-            "color": "#E1542D",
-            "role": "riso vermilion: the one live object, the query, the active path"
+            "color": "#9C6F1E",
+            "role": "darker marker pass on the hero: panel undersides and the shaded side"
           },
           {
-            "color": "#6A3A6E",
-            "role": "blue over vermilion overprint: the live thing in shadow or overlapping blue"
+            "color": "#B5352B",
+            "role": "accent stripes, warning marks, the single thing that matters most"
+          },
+          {
+            "color": "#5F5B54",
+            "role": "grey marker for mechanical parts, engines, gaps and recesses"
+          },
+          {
+            "color": "#E8901F",
+            "role": "alternate hero accent on the white-sheet variant: bold orange marker bands and sparse dots"
+          },
+          {
+            "color": "#C9B48C",
+            "role": "foxing stains, edge burn and vignette on the parchment"
           }
         ],
-        "limit": 4
+        "limit": 5
       },
-      "texture": "Riso grain throughout: speckled, slightly uneven ink density in solids, a coarse round halftone dot of about 3 to 4 px at 1080p for every tint, and a 1 to 2 px misregistration between the blue and vermilion passes. Faint cream paper fibres.",
-      "shading": "Three values from one ink: top faces bare cream, lit sides a blue halftone, dark sides solid blue. No gradients: where one would be, the halftone dot size steps.",
-      "shadows": "Long flat cast shadows to the lower right in a light blue halftone with crisp edges; never black, never blurred.",
-      "line": "Thin solid blue outline around every form, slightly thickened by ink spread. Pipes are straight blue bands with small square nodes. Dotted blue leader lines end in a small solid vermilion dot.",
+      "texture": "Aged parchment with soft mottled foxing and darker burnt edges at sheet scale. A fine paper tooth shows through the marker fills, and marker strokes leave visible streaks and overlaps about 2–4% of frame width. There is no halftone.",
+      "shading": "Two or three flat marker values per colour: base, a darker streaked pass on the side turned away from the light, and bare paper for highlights. Form is reinforced with ink hatching and cross-hatching in recesses. Light is an implied soft key from the top left; there are no glows and no smooth gradients.",
+      "shadows": "Cast shadows are a single flat cool-grey marker band (#9A9894) with a straight, slightly ragged edge, offset under the object onto blank paper. Shadows on forms are dense ink cross-hatching, never black fills.",
+      "line": "Confident black ink contour of uneven weight: heavier on silhouettes, hair-thin on panel seams and rivets. Lines overshoot at corners, and faint construction lines run past the object to the sheet edges. Leader lines end in small arrowheads or dots. Dimension lines carry tick ends and handwritten numbers.",
       "camera": {
-        "projection": "isometric",
-        "note": "High true isometric diorama with the whole system in frame and generous margins. Flat and plan views are welcome: the identity is the two inks, the halftone and the misregistration, not the projection."
+        "projection": "orthographic",
+        "note": "The sheet is laid out as a multi-view drawing: front, side, top and rear in true orthographic around one dramatic three-quarter hero view in mild perspective. In motion, the camera stays square to the sheet and pushes or pans across it as if reading the page. The hero view sits slightly below the object's midline, looking up a little."
       },
-      "composition": "Medium density on lots of cream: objects on round pedestals spaced across a faint halftone square grid, linked by pipes. Exactly one element is vermilion. Callouts sit in the margins; a third of the frame stays empty.",
-      "type": "Bold compact grotesque headings in solid blue (Inter Bold style), with three or four tiny blue body lines beneath, tied to objects by dotted leaders. Numbers on small vermilion flag-tags with cream numerals. Type is flat on the page and slightly ink-spread.",
+      "composition": "Dense and busy, but organised into views on a loose grid. One large coloured hero view anchors the sheet, with smaller uncoloured views stacked below or around it. Callout text clusters fill the gaps, connected by leaders. A thin ruled border, a title block in a corner, and generous parchment margins frame the sheet.",
+      "type": "Hand-lettered technical capitals in a narrow drafting style, small and slightly uneven, set in short left-aligned blocks beside leader lines. Dimension numbers are upright handwritten digits. Titles appear only in a ruled title block or table, in heavier condensed capitals.",
       "signatures": [
-        "Only two inks, riso blue and vermilion, on warm cream stock; every other tone is a halftone or overprint of them",
-        "Visible coarse halftone dots for tints and shadows, and a slight misregistration between blue and vermilion",
-        "Primitive objects on round pedestals joined by straight pipes with square nodes, on a halftone grid",
-        "Exactly one vermilion element per frame: the live object or path",
-        "Bold blue headings over tiny body lines, tied to objects by dotted leaders"
+        "Exactly one object is coloured with streaky flat marker (mustard yellow or orange plus a red stripe accent), while all other views on the sheet are bare ink line",
+        "Handwritten capital callouts connected to the object by thin leader lines with arrowheads",
+        "Dimension lines with tick ends and handwritten numbers bracketing the object, plus construction lines overshooting past it",
+        "Aged parchment ground with foxing stains and a darkened vignette edge, or clean white paper with a flat grey marker cast shadow",
+        "The same object repeated in orthographic front, side, top or rear views arranged on one sheet"
       ],
       "avoid": [
-        "Smooth digital gradients, glows or soft blurred shadows",
-        "Any third hue, black, or full colour",
-        "Clean, perfectly registered vector fills with no grain",
-        "Pure white paper",
-        "Photoreal materials or reflections",
-        "Hand-drawn wobble or pencil texture",
-        "Dark backgrounds"
-      ],
-      "meanings": [
-        {
-          "label": "active",
-          "treatment": "solid vermilion fill"
-        },
-        {
-          "label": "inactive",
-          "treatment": "a pale blue halftone with a thin blue outline"
-        },
-        {
-          "label": "highlight",
-          "treatment": "a vermilion flag-tag and a dotted leader ending in a vermilion dot"
-        },
-        {
-          "label": "error",
-          "treatment": "vermilion diagonal hatching over the object with an overprint-purple edge"
-        }
+        "Smooth digital gradients, glows, bloom or lens effects",
+        "Photoreal rendering, PBR reflections or 3D-looking specular highlights",
+        "Colour on every element, or a palette beyond yellow/orange, red and grey",
+        "Clean typeset fonts or sans-serif UI type",
+        "Black backgrounds or blue blueprint cyanotype",
+        "Outline-free flat vector shapes",
+        "Heavy cel-shaded cartoon outlines of uniform weight"
       ]
-    },
-    "library": {
-      "look": "two-ink-riso",
-      "version": "v1",
-      "name": "Two-Ink Riso",
-      "at": 1791734042477
     }
   },
   "looks2d": [

@@ -1,0 +1,103 @@
+// A 2D look run keeps a record of itself: paused, it lets the scene in hand finish and waits; carried on, it draws
+// only what is left; and a run whose engine is out of allowance pauses instead of failing every scene.
+import assert from 'node:assert/strict';
+import { after, before, test } from 'node:test';
+import { cp, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import type { ChatClient, ChatRequest, ChatResult } from '../src/agents/ollama.ts';
+import type { StoryboardDoc } from '../src/storyboard/types.ts';
+
+const BOARD = 'why-arr-3-is-instant-but-finding-42-is-n';
+let data: string, job: typeof import('../tools/look2d-job.ts'), store: typeof import('../tools/storyboard-store.ts');
+let doc: StoryboardDoc, lookId: string, left: string[], code: string;
+
+before(async () => {
+  data = await mkdtemp(path.join(os.tmpdir(), 'look2d-run-'));
+  await mkdir(path.join(data, 'storyboards'), { recursive: true });
+  await cp(path.join(import.meta.dirname, '..', 'storyboards', `${BOARD}.json`), path.join(data, 'storyboards', `${BOARD}.json`));
+  process.env.CS_MOTION_DATA = data;
+  job = await import('../tools/look2d-job.ts');
+  store = await import('../tools/storyboard-store.ts');
+  doc = await store.readStoryboard(BOARD);
+  const look = doc.looks2d![0];
+  lookId = look.id;
+  left = doc.scenes.filter(s => !look.scenes[s.id]).map(s => s.id);
+  code = Object.values(look.scenes)[0].code;
+  assert.ok(left.length >= 2, 'the fixture has two scenes not drawn in its look');
+});
+after(() => rm(data, { recursive: true, force: true }));
+
+const reply = (content: string): ChatResult => ({ content, evalCount: 1, evalSeconds: 0, loadSeconds: 0, totalSeconds: 0, cost: 0.01 });
+const until = async (what: () => unknown) => { for (let k = 0; k < 3000 && !what(); k++) await new Promise(r => setTimeout(r, 10)); assert.ok(what(), 'waited too long'); };
+const ended = () => until(() => !job.look2DJobStatus(BOARD).job);
+
+test('a pause lets the scene in hand finish, the record survives, and carrying on draws only what is left', async () => {
+  let calls = 0, release: () => void = () => undefined;
+  const slow: ChatClient = { chat: async (req: ChatRequest) => {
+    calls++;
+    req.onStatus?.('thinking'); req.onThinking?.('hm', 'hm'); req.onToken?.('abc', 'abc');
+    if (calls === 1) await new Promise<void>(r => { release = r; });
+    return reply(`\`\`\`js\n${code}\n\`\`\``);
+  } };
+  const started = await job.startLook2DJob({ doc, look: lookId, scenes: left, engine: 'ollama', model: 'fake', client: slow });
+  assert.equal(started.kind, 'draw');
+  assert.deepEqual(started.plan, ['scenes']);
+  assert.ok(started.resumable);
+  await until(() => job.look2DJobStatus(BOARD).job?.live[left[0]]?.state === 'writing');
+  const going = job.look2DJobStatus(BOARD).job!;
+  assert.deepEqual(going.drawing, [left[0]]);
+  assert.equal(going.live[left[0]].chars, 3);
+  assert.equal(job.look2DJobStatus(BOARD).paused, null, 'nothing waits to be continued while it runs');
+  assert.ok(job.pauseLook2DJob(BOARD));
+  assert.ok(job.look2DJobStatus(BOARD).job!.pausing);
+  release();
+  await ended();
+  const status = job.look2DJobStatus(BOARD);
+  assert.equal(status.last, null, 'a pause is not an ending to report');
+  assert.equal(status.paused?.why, 'paused');
+  assert.deepEqual(status.paused?.done, [left[0]]);
+  assert.deepEqual(status.paused?.scenes, left);
+  assert.ok(status.paused!.log.some(l => /Paused: 1 of/.test(l.text)));
+  const drawn = (await store.readStoryboard(BOARD)).looks2d!.find(l => l.id === lookId)!;
+  assert.ok(drawn.scenes[left[0]], 'the scene in hand was saved');
+  assert.ok(!drawn.scenes[left[1]], 'nothing new was started');
+  const onDisk = JSON.parse(await readFile(path.join(data, 'renders', 'look2d-runs', `${BOARD}.state.json`), 'utf8'));
+  assert.equal(onDisk.status, 'ended');
+
+  const before = calls;
+  const carried = await job.resumeLook2DJob(BOARD, undefined, slow);
+  assert.equal(carried.kind, 'draw');
+  assert.deepEqual(carried.done, [left[0]], 'what was drawn before shows as done');
+  assert.deepEqual(carried.scenes, left);
+  await ended();
+  assert.ok(calls > before);
+  const end = job.look2DJobStatus(BOARD);
+  assert.equal(end.paused, null, 'finished, nothing waits');
+  assert.equal(end.last?.ok, true);
+  assert.ok((await store.readStoryboard(BOARD)).looks2d!.find(l => l.id === lookId)!.scenes[left[1]]);
+  await assert.rejects(job.resumeLook2DJob(BOARD), /no paused run/);
+});
+
+test('an engine out of allowance pauses the run instead of failing its scenes, and stopping keeps it to carry on', async () => {
+  const fresh = await store.readStoryboard(BOARD), look = fresh.looks2d!.find(l => l.id === lookId)!;
+  const again = Object.keys(look.scenes).slice(0, 2);
+  const limited: ChatClient = { chat: async () => { throw new Error('Claude CLI: You\'ve hit your session limit · resets 10:10pm (Europe/Warsaw)'); } };
+  await job.startLook2DJob({ doc: fresh, look: lookId, scenes: again, engine: 'ollama', model: 'fake', client: limited });
+  await ended();
+  const status = job.look2DJobStatus(BOARD);
+  assert.equal(status.paused?.why, 'limit');
+  assert.deepEqual(status.paused?.failed, [], 'no scene is marked failed');
+  assert.match(status.paused!.log.map(l => l.text).join('\n'), /usage limit was reached \(it resets 10:10pm\)/);
+
+  const hung: ChatClient = { chat: req => new Promise((_, reject) => {
+    const stop = () => reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' }));
+    if (req.signal?.aborted) stop(); else req.signal?.addEventListener('abort', stop);
+  }) };
+  await job.startLook2DJob({ doc: fresh, look: lookId, scenes: again, engine: 'ollama', model: 'fake', client: hung });
+  assert.ok(job.cancelLook2DJob(BOARD));
+  await ended();
+  assert.equal(job.look2DJobStatus(BOARD).paused?.why, 'stopped');
+  assert.ok(await job.discardLook2DRun(BOARD));
+  assert.equal(job.look2DJobStatus(BOARD).paused, null);
+});

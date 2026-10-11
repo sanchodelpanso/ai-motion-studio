@@ -7,10 +7,12 @@
 //   GET  /api/dev/sg/looks         the library looks that have a graph version, and the jobs rewriting looks
 //   POST /api/dev/sg/rewrite-look  {look, version}: a job rewriting a library look as a graph (its theme, then one
 //                                  of its showcase scenes as the look's worked example); saved globally
+//   POST /api/dev/sg/stop          {theme, app?}: stop the job rewriting or revising it; what it wrote is kept, and
+//                                  rewriting the look again carries on from there (a theme written is not written again)
 //   POST /api/dev/sg/promote       {board, look, name}: a board's object (a prefab made for its video) moved to the
 //                                  global graph look it was drawn in, with the board objects and materials it uses
 import { spawn } from 'node:child_process';
-import { existsSync, openSync } from 'node:fs';
+import { existsSync, openSync, readdirSync } from 'node:fs';
 import { mkdir, readFile, readdir, stat, unlink, writeFile } from 'node:fs/promises';
 import type { ServerResponse } from 'node:http';
 import path from 'node:path';
@@ -36,7 +38,11 @@ export interface SgReview { status: 'accepted' | 'pending' | 'changes'; decided?
 /** A turn of a conversion: what it cost, and the tokens it read (those of them from the cache) and wrote. */
 export interface SgTurn { kind: string; cost: number; seconds: number; read?: number; cached?: number; wrote?: number; problems: number }
 export interface SgRecord { cost: number; rounds: number; problems: number; note: string; reviewerNote?: string; usage?: { session: number; week: number }; effort?: string; turns: SgTurn[]; scene?: { tokens: number; canvas: number } }
-export interface SgJob { kind?: 'revise' | 'look'; pid: number; theme: string; app: string; note: string; started: string; alive: boolean; tail: string[] }
+export interface SgJob {
+  kind?: 'revise' | 'look'; pid: number; theme: string; app: string; note: string; started: string; alive: boolean; tail: string[];
+  /** A look being rewritten: its theme first, then one scene as its worked example. Which it is on, and whether it was stopped. */
+  stage?: 'theme' | 'scene'; stopped?: boolean;
+}
 
 async function records(): Promise<Record<string, SgRecord>> {
   const out: Record<string, SgRecord> = {};
@@ -61,7 +67,7 @@ async function jobs(): Promise<SgJob[]> {
     if (!job) continue;
     const going = alive(job.pid);
     if (!going && Date.now() - (await stat(file)).mtimeMs > 86_400_000) { await unlink(file).catch(() => undefined); await unlink(logFile).catch(() => undefined); continue; }
-    out.push({ ...job, alive: going, tail: (await readFile(logFile, 'utf8').catch(() => '')).split('\n').map(l => l.trimEnd()).filter(Boolean).slice(-6) });
+    out.push({ ...job, alive: going, ...(job.kind === 'look' && { stage: existsSync(path.join(SG, job.theme, 'theme.json')) ? 'scene' as const : 'theme' as const }), tail: (await readFile(logFile, 'utf8').catch(() => '')).split('\n').map(l => l.trimEnd()).filter(Boolean).slice(-6) });
   }
   return out.sort((a, b) => b.started.localeCompare(a.started));
 }
@@ -81,6 +87,18 @@ export function sgApi(): Plugin {
         if (req.method !== 'POST') return next();
         const body = JSON.parse((await readBody(req)) || '{}') as { theme?: string; scene?: string; app?: string; decision?: string; note?: string; look?: string; version?: string; board?: string; name?: string };
         if (url === '/api/dev/sg/rewrite-look') return rewriteLook(res, String(body.look ?? ''), String(body.version ?? ''));
+        if (url === '/api/dev/sg/stop') {
+          // The job is its own process group (it was started detached): the shell and the step it is on both go.
+          const file = (await readdir(JOBS).catch(() => [] as string[])).filter(f => f.endsWith('.json')).map(f => path.join(JOBS, f));
+          for (const f of file) {
+            const job = await json<Omit<SgJob, 'alive' | 'tail'> | null>(f, null);
+            if (!job || job.theme !== body.theme || (body.app && job.app !== body.app) || !alive(job.pid)) continue;
+            try { process.kill(-job.pid, 'SIGTERM'); } catch { try { process.kill(job.pid, 'SIGTERM'); } catch { /* it ended meanwhile */ } }
+            await writeFile(f, JSON.stringify({ ...job, stopped: true }));
+            return reply(res, 200, { ok: true });
+          }
+          return reply(res, 404, { error: 'No rewrite of that look is running.' });
+        }
         if (url === '/api/dev/sg/promote') return promote(res, String(body.board ?? ''), String(body.look ?? ''), String(body.name ?? ''));
         const theme = String(body.theme ?? ''), dir = path.join(SG, theme);
         if (!/^[\w-]+$/.test(theme) || !existsSync(path.join(dir, 'theme.json'))) return reply(res, 404, { error: `No rewritten look "${theme}".` });
@@ -115,6 +133,9 @@ export function sgApi(): Plugin {
     },
   };
 }
+
+/** Whether a library look's graph version is whole: its theme, and a scene drawn in it as the worked example. */
+const hasGraph = (theme: string) => existsSync(path.join(SG, theme, 'theme.json')) && existsSync(path.join(SG, theme, 'scenes')) && readdirSync(path.join(SG, theme, 'scenes')).some(f => f.endsWith('.json'));
 
 /** A detached job, recorded so the pages can show it and refuse a second one on the same thing. */
 async function spawnJob(job: Omit<SgJob, 'pid' | 'started' | 'alive' | 'tail'>, command: string, args: string[]): Promise<SgJob> {
@@ -167,6 +188,19 @@ async function promote(res: ServerResponse, board: string, lookId: string, name:
   } catch (e) { return reply(res, (e as { status?: number }).status ?? 500, { error: (e as Error).message }); }
 }
 
+/** The rewrite jobs that have ended (kept a day), for the Dev page's history: how each ended is read from its log. */
+export async function sgEnded(): Promise<Activity[]> {
+  const out: Activity[] = [];
+  for (const j of (await jobs()).filter(j => !j.alive)) {
+    const last = j.tail.at(-1) ?? '', log = path.join(JOBS, `${j.started.replace(/[:.]/g, '-')}.log`);
+    const finished = (await stat(log).catch(() => null))?.mtimeMs ?? Date.parse(j.started);
+    const made = j.kind === 'look' ? hasGraph(j.theme) : !/error|failed|limit|not written|could not/i.test(last);
+    out.push({ id: `sg-${j.kind ?? 'revise'}-${j.pid}-${j.started}`, kind: 'rewrite', title: j.kind === 'look' ? `Rewriting ${j.theme} as a scene graph` : `Revising ${j.theme} / ${j.app}`,
+      finished, ok: made, seconds: (finished - Date.parse(j.started)) / 1000, ...(made ? { summary: last.slice(0, 200) } : { error: last.slice(0, 300) || 'It stopped before it was done.' }) });
+  }
+  return out;
+}
+
 /** The rewrite's work as the Dev page's live jobs: the batch run (while its process lives) and each revision running. */
 export async function sgActivity(): Promise<Activity[]> {
   const out: Activity[] = [], b = await json<BatchState | null>(path.join(RENDERS, 'batch.json'), null);
@@ -178,6 +212,8 @@ export async function sgActivity(): Promise<Activity[]> {
       progress: { done, of, unit: 'scenes' }, cost: b.spent,
     });
   }
-  for (const j of (await jobs()).filter(j => j.alive)) out.push({ id: `sg-revise-${j.pid}`, kind: 'rewrite', title: j.kind === 'look' ? `Rewriting ${j.theme} as a scene graph` : `Revising ${j.theme} / ${j.app}`, started: Date.parse(j.started), phase: j.note.slice(0, 80) });
+  for (const j of (await jobs()).filter(j => j.alive)) out.push({ id: `sg-revise-${j.pid}`, kind: 'rewrite', title: j.kind === 'look' ? `Rewriting ${j.theme} as a scene graph` : `Revising ${j.theme} / ${j.app}`, started: Date.parse(j.started),
+    phase: j.kind === 'look' ? (j.stage === 'scene' ? 'step 2 of 2: one showcase scene redrawn as the look\'s worked example' : 'step 1 of 2: the style rewritten as a theme') : j.note.slice(0, 80),
+    ...(j.kind === 'look' && { progress: { done: j.stage === 'scene' ? 1 : 0, of: 2, unit: 'steps' } }), log: j.tail, calls: j.theme });
   return out;
 }

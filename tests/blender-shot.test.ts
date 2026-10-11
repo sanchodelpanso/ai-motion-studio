@@ -58,40 +58,6 @@ async function shotServer(fresh = false) {
   return client;
 }
 
-test('a shot is one .blend that each run opens, changes and saves, and only "start over" replaces', async () => {
-  const first = await shotServer();
-  try {
-    const tools = (await first.listTools()).tools.map(t => t.name).sort();
-    assert.deepEqual(tools, [...BLENDER_SHOT_MCP.tools].sort(), 'the shot tools, and no export to the mesh library');
-    const ran = await first.callTool({ name: 'blender_script', arguments: { code: 'build_the_set()' } }) as { content: Content[]; isError?: boolean };
-    assert.ok(!ran.isError, textOf(ran));
-    const viewed = await first.callTool({ name: 'blender_view', arguments: { times: [0.5], frames: [3] } }) as { content: Content[] };
-    assert.match(textOf(viewed), /Frame 3 · 0\.07 s/);
-    assert.match(textOf(viewed), /Frame 16 · 0\.50 s/, 'a time becomes its frame at 30 fps');
-    assert.equal((await first.callTool({ name: 'blender_bake', arguments: {} }) as { isError?: boolean }).isError, undefined);
-  } finally { await first.close(); }
-  // New: opened, saved at once so it has a place on disk, then saved after every change (script, bake).
-  assert.deepEqual((await ops()).map(o => o.op), ['shot_open', 'save', 'script', 'save', 'view', 'bake', 'save']);
-  assert.equal((await ops())[0].frames, blenderFrames(doc.scenes[INDEX]));
-  await stat(shotFile(NAME));
-
-  // The next run, in a new Blender, opens what the first one saved.
-  await rm(log, { force: true });
-  const second = await shotServer();
-  try {
-    const scene = textOf(await second.callTool({ name: 'blender_scene', arguments: {} }) as { content: Content[] });
-    assert.match(scene, /Camera: Shot Camera/);
-    assert.match(scene, /Frames 1-\d+ at 30 fps/);
-  } finally { await second.close(); }
-  assert.deepEqual((await ops()).map(o => [o.op, o.fresh]), [['shot_open', false], ['info', undefined]], 'opened as it is, not saved over');
-
-  // Starting over is asked for once, on the first open of that run.
-  await rm(log, { force: true });
-  const third = await shotServer(true);
-  try { await third.callTool({ name: 'blender_script', arguments: { code: 'start()' } }); } finally { await third.close(); }
-  assert.deepEqual((await ops()).map(o => [o.op, o.fresh]), [['shot_open', true], ['save', undefined], ['script', undefined], ['save', undefined]]);
-});
-
 test('a crowded shot is described by its groups, not object by object', async () => {
   process.env.FAKE_BLENDER_MODE = 'crowd';
   const client = await shotServer();

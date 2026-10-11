@@ -14,6 +14,7 @@ import type { Entity, Kit, SceneDoc, Theme } from '../../src/sg/types.ts';
 import { animaticSource } from '../../src/storyboard/animatic.ts';
 import { API_LOG } from '../api-process.ts';
 import { NodeClaudeClient, probeLimits } from '../claude-cli.ts';
+import { enableDetachedMonitor } from '../dev-monitor.ts';
 import { ROOT } from '../scene-store.ts';
 import { changed, closeFrames, renderOriginal, renderRewrite, sheet } from './frames.ts';
 
@@ -23,6 +24,8 @@ if (!lookId || !version) { console.log('Usage: theme.ts <library-look> <version>
 const ROUNDS = Number(opt('rounds') ?? 3), MODEL = opt('model') ?? 'claude-opus-5-5', EFFORT = (opt('effort') ?? 'medium') as 'low' | 'medium' | 'high';
 const LIB = path.join(ROOT, 'library'), themeId = `${lookId}-${version}`, DIR = path.join(LIB, 'sg', 'looks', themeId), OUT = path.join(ROOT, 'renders', 'sg', themeId);
 const log = (text: string) => { console.log(text); return appendFile(API_LOG, `${new Date().toLocaleTimeString()} [sg] ${text}\n`).catch(() => undefined); };
+// It runs outside the API process: its model calls are mirrored for the Dev page, which finds them by the look's id.
+enableDetachedMonitor({ source: `Scene graph rewrite · ${themeId} · theme` });
 if (existsSync(path.join(DIR, 'theme.json'))) { console.log(`${themeId} has a theme already; a rerun never overwrites it.`); process.exit(0); }
 
 const look = JSON.parse(await readFile(path.join(LIB, 'looks', `${lookId}.json`), 'utf8')) as LibraryLook, lv = look.versions.find(v => v.id === version);

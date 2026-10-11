@@ -10,6 +10,7 @@ import { currentVersion, libraryApi, type LibraryLookSummary } from '../looks/li
 import { graphId, sgLooksApi, type GraphLooks } from '../sg/api.ts';
 import { look2dApi, MAX_LOOK2D_FRAMES, type Look2DRequest, type Look2DStatus } from './api.ts';
 import { EngineNote, store, useEngine } from './engine.tsx';
+import { LookRunPanel } from './LookRun.tsx';
 import { contentHash } from './mock-plan.ts';
 import { took, usd } from './run-state.tsx';
 import { FRAME_H, FRAME_W, SKETCH_FONTS, blockingFrames, drawSketch, drawnInLook } from './sketches/index.ts';
@@ -86,7 +87,7 @@ function DirectionView({ doc, look, index }: { doc: StoryboardDoc; look: Look2D;
 
 /** The look run on `board` (one at a time), followed until it ends; checked again whenever the board changes. */
 export function useLook2D(board: string, changed: unknown) {
-  const [status, setStatus] = useState<Look2DStatus>({ job: null, last: null });
+  const [status, setStatus] = useState<Look2DStatus>({ job: null, last: null, paused: null });
   const [following, setFollowing] = useState(0);
   useEffect(() => {
     let alive = true;
@@ -99,7 +100,7 @@ export function useLook2D(board: string, changed: unknown) {
           setStatus(s);
           if (s.job) after = s.job.queued ? 10 : 0;
           else if (after-- <= 0) return;
-          await sleep(1500);
+          await sleep(1000);
         }
       } catch { /* the dev server went away; the next look picks it up */ }
     })();
@@ -107,11 +108,20 @@ export function useLook2D(board: string, changed: unknown) {
   }, [board, changed, following]);
   const start = async (request: Look2DRequest) => {
     const job = await look2dApi.start(board, request);
-    setStatus({ job, last: null });
+    setStatus({ job, last: null, paused: null });
     setFollowing(n => n + 1);
   };
   const cancel = () => look2dApi.cancel(board).catch(() => undefined);
-  return { ...status, start, cancel };
+  /** The calls in hand finish and are saved, nothing new starts; the run waits to be continued. */
+  const pause = async () => { await look2dApi.pause(board); setStatus(s => s.job ? { ...s, job: { ...s.job, pausing: true } } : s); };
+  /** Carry on the run that stopped with work left, with the engine it had or another. */
+  const resume = async (engine?: Pick<Look2DRequest, 'engine' | 'model' | 'effort'>) => {
+    const job = await look2dApi.resume(board, engine);
+    setStatus({ job, last: null, paused: null });
+    setFollowing(n => n + 1);
+  };
+  const discard = async () => { await look2dApi.discard(board); setStatus(s => ({ ...s, paused: null })); };
+  return { ...status, paused: status.paused ?? null, start, cancel, pause, resume, discard };
 }
 export type Look2DRun = ReturnType<typeof useLook2D>;
 
@@ -177,7 +187,10 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
   const { job, last, start, cancel } = run;
   const [library, setLibrary] = useState<LibraryLookSummary[]>([]);
   const own = !!(doc.look?.notes.trim() || doc.look?.refs.length || doc.look?.spec);
-  const [source, setSource] = useState(own ? 'own' : '');
+  // An art direction taken from the look library is that library look: tried as itself, it can be drawn as a scene graph.
+  const applied = doc.look?.library;
+  const [source, setSource] = useState(applied ? `lib:${applied.look}` : own ? 'own' : '');
+  useEffect(() => { if (applied) setSource(`lib:${applied.look}`); }, [applied?.look, applied?.version]);
   const valid = (ids: string[]) => ids.filter(id => doc.scenes.some(s => s.id === id));
   const [scenes, setScenes] = useState<string[]>(() => {
     const kept = valid(store.get<string[]>(scenesKey(doc.id), []));
@@ -218,7 +231,9 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
   }, [job?.id]);
 
   const tries = doc.looks2d ?? [], scene = doc.scenes[index];
-  const pick = library.find(l => `lib:${l.id}` === source);
+  const found = library.find(l => `lib:${l.id}` === source);
+  // The art direction's look is tried at the version the storyboard took, not the library's newest.
+  const pick = found && applied?.look === found.id ? { ...found, version: applied.version } : found;
   const engine = { engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) };
   const go = async (request: Omit<Look2DRequest, 'engine' | 'model' | 'effort'>) => {
     setError('');
@@ -233,6 +248,17 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
     setError('');
     try { await sgLooksApi.rewrite(pick.id, pick.version); await graphs.reload(); } catch (e) { setError((e as Error).message); }
   };
+  const stopRewrite = async () => {
+    setError('');
+    try { await sgLooksApi.stop(pickGraph); await graphs.reload(); } catch (e) { setError((e as Error).message); }
+  };
+  // Where this look is on the way to being the video's: what is done, what is next.
+  const pickTry = pick && tries.find(t => t.library?.look === pick.id && (!inGraph || t.graph)), pickDrawn = pickTry ? doc.scenes.filter(s => pickTry.scenes[s.id]).length : 0;
+  const flow = pick ? [
+    ...(inGraph ? [{ name: tr('Scene graph version'), state: hasGraph ? 'done' : rewriting ? 'now' : 'next', note: hasGraph ? tr('in the look library') : rewriting ? tr('being written') : tr('not written yet') }] : []),
+    { name: tr('Tried on this video'), state: pickTry && pickDrawn ? 'done' : job?.kind === 'try' && job.name === pick.name ? 'now' : inGraph && !hasGraph ? 'waiting' : 'next', note: pickTry ? `${pickDrawn} ${tr('of')} ${doc.scenes.length} ${tr('scenes drawn')}` : `${scenes.length} ${tr('scenes picked')}` },
+    { name: tr('Whole video produced'), state: pickTry && doc.look2d === pickTry.id && pickDrawn === doc.scenes.length ? 'done' : job?.kind === 'produce' && job.look === pickTry?.id ? 'now' : pickTry && pickDrawn ? 'next' : 'waiting', note: pickTry && doc.look2d === pickTry.id ? tr('the 2D is produced in it') : tr('after you like the try') },
+  ] : [];
   const tryIt = () => go({ scenes, staging, ...framesFor(doc, staging, scenes), ...(pick && { source: { library: { look: pick.id, version: pick.version } } }), ...(inGraph && hasGraph && { graph: true }), ...(direction.trim() && { direction }) });
   /** Every look picked for this video and not tried yet, one after another on the same scenes. */
   const tryPicks = () => {
@@ -261,7 +287,6 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
     setError('');
     try { await look2dApi.remove(doc.id, l.id); onRefresh(); } catch (e) { setError((e as Error).message); }
   };
-  const progress = job && runLine(doc, job);
 
   return (
     <div className="looks2d">
@@ -278,11 +303,12 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
           })}
         </div>
       </div>}
+      {applied && source !== `lib:${applied.look}` && <p className="hint" role="status">{tr('This storyboard\'s art direction is')} “{applied.name}” {applied.version}, {tr('but another look is selected below.')} <button type="button" className="link" disabled={!!job} onClick={() => setSource(`lib:${applied.look}`)}>{tr('Select it')}</button></p>}
       <div className="looks2d-form">
         <label className="vfield"><span className="field-label">{tr('Look')}</span>
           <select value={source} onChange={e => setSource(e.target.value)} disabled={!!job}>
-            {own && <option value="own">{tr('This storyboard\'s art direction')}</option>}
-            {library.map(l => <option key={l.id} value={`lib:${l.id}`}>{l.name} {l.version}{picks.some(p => p.look === l.id) ? tr(' · picked for this video') : ''}{l.drawn ? tr(' · drawn in 2D') : ''}</option>)}
+            {own && <option value="own">{applied ? tr('This storyboard\'s art direction, as edited here (canvas code only)') : tr('This storyboard\'s art direction')}</option>}
+            {library.map(l => <option key={l.id} value={`lib:${l.id}`}>{l.name} {applied?.look === l.id ? applied.version : l.version}{applied?.look === l.id ? tr(' · this storyboard\'s art direction') : ''}{picks.some(p => p.look === l.id) ? tr(' · picked for this video') : ''}{l.drawn ? tr(' · drawn in 2D') : ''}</option>)}
             {!own && !library.length && <option value="">{tr('No look yet: write an art direction or add one to the library')}</option>}
           </select>
         </label>
@@ -294,6 +320,11 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
           </div>
         </div>
       </div>
+      {!!flow.length && <ol className="flow-steps" aria-label={tr('Where this look is for this video')}>
+        {flow.map((f, i) => <li key={f.name} className={f.state} aria-current={f.state === 'now' ? 'step' : undefined}>
+          <i aria-hidden="true">{f.state === 'done' ? '✓' : i + 1}</i><span><b>{f.name}</b><small>{f.note}</small></span>
+        </li>)}
+      </ol>}
       {pick && <div className="vfield">
         <span className="field-label">{tr('Drawn as')}<span>{inGraph ? tr('Scenes are data in the look\'s scene graph: its objects, placed and animated') : tr('Each scene is canvas code written in the look\'s style')}</span></span>
         <div className="seg-btns" role="radiogroup" aria-label={tr('Drawn as')}>
@@ -301,11 +332,23 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
           <button type="button" role="radio" aria-checked={!asGraph} disabled={!!job} onClick={() => setAsGraph(false)}>{tr('Canvas code')}</button>
         </div>
         {asGraph && !hasGraph && <div className="actions">
-          {rewriting
-            ? <span className="hint" role="status">{tr('Rewriting this look as a scene graph: the theme, then one example scene…')} {rewriting.tail.at(-1) ?? ''}</span>
-            : <><span className="hint">{tr('This look has no scene graph version yet.')}</span><button type="button" className="go" disabled={!!job} onClick={rewriteLook}>{tr('Rewrite this look as a scene graph')}</button></>}
-          {!rewriting && rewriteEnded && <span className="error">{tr('The last rewrite of this look stopped')}: {rewriteEnded.tail.at(-1) ?? ''}</span>}
+          {!rewriting && <><span className="hint">{rewriteEnded?.stage === 'scene' ? tr('Its theme is written; the example scene is not yet.') : tr('This look has no scene graph version yet.')}</span>
+            <button type="button" className="go" disabled={!!job} onClick={rewriteLook}>{rewriteEnded?.stage === 'scene' ? tr('Continue the rewrite') : tr('Rewrite this look as a scene graph')}</button></>}
+          {!rewriting && rewriteEnded && <span className={rewriteEnded.stopped ? 'hint' : 'error'}>{rewriteEnded.stopped ? tr('The rewrite was stopped; what it wrote is kept.') : `${tr('The last rewrite of this look stopped')}: ${rewriteEnded.tail.at(-1) ?? ''}`}</span>}
         </div>}
+        {asGraph && !hasGraph && rewriting && <section className="run-panel" aria-label={tr('The look being rewritten as a scene graph')}>
+          <div className="run-head">
+            <i className="dot" aria-hidden="true" /><b>{tr('Rewriting')} “{pick.name}” {pick.version} {tr('as a scene graph')}</b><span className="badge">{tr('Running')}</span>
+            <span className="mono run-meta" role="status">{took((Date.now() - Date.parse(rewriting.started)) / 1000)}</span>
+            <span className="run-buttons"><button className="go stop" onClick={stopRewrite} title={tr('Stops it now. A theme already written is kept, and the rewrite continues from it next time.')}>{tr('Stop')}</button></span>
+          </div>
+          <ol className="run-steps">
+            <li className={rewriting.stage === 'scene' ? 'done' : 'now'}><i aria-hidden="true">{rewriting.stage === 'scene' ? '✓' : 1}</i><span>{tr('Theme')}</span></li>
+            <li className={rewriting.stage === 'scene' ? 'now' : 'waiting'}><i aria-hidden="true">2</i><span>{tr('Example scene')}</span></li>
+          </ol>
+          <p className="hint">{rewriting.stage === 'scene' ? tr('The look\'s theme is written. One of its showcase scenes is now redrawn as a scene graph, checked and repaired: the worked example every scene of a video follows.') : tr('The look\'s style is being rewritten as a theme: its palette, materials and objects as data.')} {tr('A few model calls, a few minutes. It is saved in the look library for every video.')}</p>
+          {!!rewriting.tail.length && <ol className="run-tail" aria-label={tr('Its latest output')}>{rewriting.tail.map((line, i) => <li key={i} className="mono">{line}</li>)}</ol>}
+        </section>}
         {asGraph && hasGraph && <p className="hint">{tr('The scene graph version is in the look library. Trying it copies it to this storyboard: everything drawn for this video stays here, and objects made for it are in the Objects tab.')}</p>}
       </div>}
       <div className="vfield">
@@ -319,17 +362,15 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
         placeholder={tr('Optional. e.g. Keep the cells as paper tiles; the pointer is a hand-drawn arrow.')} />
       <EngineNote choice={choice} />
       <div className="actions">
-        {job
-          ? <button className="go stop" onClick={cancel}>{tr('Stop')}</button>
-          : <>
+        {!job && <>
             <button className="go" disabled={!choice.ready || !scenes.length || !source || (inGraph && !hasGraph)} onClick={tryIt}>{tr('Try it in 2D')}</button>
             {untried.length > 1 && <button className="quiet" disabled={!choice.ready || !scenes.length} onClick={tryPicks}
               title={`${untried.map(p => p.name).join(', then ')}: one after another, on the scenes picked`}>{tr('Try the')} {untried.length} {tr('picked looks')}</button>}
           </>}
-        {job && <span className="hint" role="status">{progress} · {took((now - job.started) / 1000)}</span>}
         {!job && last && <span className={last.ok ? 'hint' : 'error'}>{last.ok ? `${last.kind === 'connect' ? 'Connected' : 'Drew'} ${last.drawn} scene${last.drawn === 1 ? '' : 's'} in ${doc.looks2d?.find(l => l.id === last.look)?.name ?? 'a look'} in ${took(last.seconds)}${last.cost ? ` · ≈ ${usd(last.cost)} at API prices` : ''}.` : last.error}</span>}
       </div>
       {error && <p className="error">{error}</p>}
+      <LookRunPanel doc={doc} run={run} engine={{ ...engine, ready: choice.ready }} />
 
       {!!tries.length && (
         <div className="looks2d-grid">

@@ -53,12 +53,17 @@ export function claudeStatus(): Promise<ClaudeStatus> {
   });
 }
 
+/** Ask for the thinking as text (a summary of it): left out, `claude -p` streams thinking blocks with nothing in them. */
+export const THINKING_SHOWN = ['--thinking-display', 'summarized'];
+
 export function claudeArgs(turn: ClaudeTurn, model: string, effort: ClaudeEffort) {
   if (!MODEL.test(model)) throw new Error(`Invalid Claude model "${model}".`);
   if (!CLAUDE_EFFORTS.includes(effort)) throw new Error(`Invalid effort "${effort}".`);
   const budget = maxBudget();
   return [
     '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
+    // Without it a non-interactive run gets its thinking blocks empty: the Dev page shows what was thought.
+    ...THINKING_SHOWN,
     '--model', model, '--effort', effort, '--system-prompt', turn.system,
     '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence',
     ...(budget ? ['--max-budget-usd', budget] : []),

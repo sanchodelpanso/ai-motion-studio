@@ -7,7 +7,10 @@
 // not drawn yet, then the cuts that carry something over. Staged anew (the default), a look is drawn from its
 // direction (src/storyboard/direction.ts), written from the explanation: the sketch mock is for review only and
 // none of it is sent. Only the mock's layout staging ('keep') sends its plan and frames.
-import type { Look2DDone, Look2DJob, Look2DRequest, ShotEngine } from '../src/storyboard/api.ts';
+import { readFileSync } from 'node:fs';
+import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import type { Look2DDone, Look2DJob, Look2DPaused, Look2DRequest, ShotEngine } from '../src/storyboard/api.ts';
 import { ANIMATIC_SYSTEM, connectPrompt, extractCode, repairCodePrompt, scenePrompt, stylePrompt, transitionOf } from '../src/storyboard/animatic.ts';
 import { DIRECTOR_SYSTEM, directionRepairPrompt, directorPrompt, readDirection, vocabularyLines, type Direction } from '../src/storyboard/direction.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
@@ -23,9 +26,10 @@ import { hold } from './busy.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { NodeGeminiClient } from './gemini-cli.ts';
-import { explainFailure } from './limits.ts';
+import { explainFailure, isLimit, limitResets } from './limits.ts';
 import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { readRef } from './shot-agent.ts';
+import { DATA_ROOT } from './scene-store.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { webglBusy } from './webgl-job.ts';
 import { renamed } from './sg/format.ts';
@@ -43,12 +47,58 @@ const REPAIRS = 2;
 const SCENE_REFS = 2;
 const AT_ONCE: Record<ShotEngine, number> = { claude: 3, codex: 3, gemini: 3, ollama: 1 };
 
-interface Live extends Look2DJob { controller: AbortController; cost: number }
+/** Lines of a run's log kept. */
+const LOG_LINES = 60;
+/** Thrown at a checkpoint (between phases, between scenes) once a pause was asked for: the run ends there, kept to carry on. */
+const PAUSE = Symbol('paused');
+
+/** `cost` is this run's own; `before` what the runs it carries on from spent. */
+interface Live extends Look2DJob { controller: AbortController; cost: number; before: number; limit?: string }
 
 const jobs = new Map<string, Live>();
 const lasts = new Map<string, Look2DDone>();
 
-const publicJob = ({ controller: _, cost: __, ...j }: Live): Look2DJob => ({ ...j, drawing: [...j.drawing], done: [...j.done], failed: [...j.failed] });
+const publicJob = ({ controller: _, before, limit: __, ...j }: Live): Look2DJob => ({
+  ...j, drawing: [...j.drawing], done: [...j.done], failed: [...j.failed], plan: [...j.plan], log: [...j.log],
+  live: Object.fromEntries(Object.entries(j.live).map(([k, v]) => [k, { ...v }])), ...(before + j.cost > 0 ? { cost: before + j.cost } : { cost: undefined }),
+});
+
+// A run's record, on disk while it goes and after it ends with work left: what it was asked (its request, in a file
+// of its own: the mock's frames can be megabytes) and how far it got. A paused or stopped run is carried on from it,
+// and so is one cut off when the API process was killed: its record still says it is running, and nothing runs it.
+const RUNS_DIR = path.join(DATA_ROOT, 'renders', 'look2d-runs');
+type RunRequest = Omit<Look2DJobInput, 'doc' | 'client' | 'resume'>;
+interface RunRecord extends Look2DPaused { status: 'running' | 'ended'; pid: number }
+const records = new Map<string, RunRecord | null>(), writes = new Map<string, Promise<unknown>>();
+const runFile = (board: string, part: 'state' | 'request') => path.join(RUNS_DIR, `${encodeURIComponent(board)}.${part}.json`);
+const readJson = <T,>(file: string): T | null => { try { return JSON.parse(readFileSync(file, 'utf8')) as T; } catch { return null; } };
+const recordOf = (board: string) => {
+  if (!records.has(board)) records.set(board, readJson<RunRecord>(runFile(board, 'state')));
+  return records.get(board) ?? null;
+};
+/** One write at a time for a board, in order, and none of them fails the run. */
+const queued = (board: string, work: () => Promise<unknown>) => {
+  const next = (writes.get(board) ?? Promise.resolve()).then(work).catch(e => console.warn(`The 2D look run on "${board}" could not be saved: ${(e as Error).message}`));
+  writes.set(board, next);
+  return next;
+};
+const writeWhole = async (file: string, value: unknown) => {
+  await mkdir(RUNS_DIR, { recursive: true });
+  await writeFile(`${file}.${process.pid}.tmp`, JSON.stringify(value));
+  await rename(`${file}.${process.pid}.tmp`, file);
+};
+const keepRecord = (r: RunRecord) => { records.set(r.board, r); return queued(r.board, () => writeWhole(runFile(r.board, 'state'), r)); };
+const dropRecord = (board: string) => {
+  records.set(board, null);
+  return queued(board, () => Promise.all((['state', 'request'] as const).map(part => rm(runFile(board, part), { force: true }))));
+};
+/** The run on `board` that ended with work left, as the page shows it; none while one is going. */
+function pausedOf(board: string): Look2DPaused | null {
+  const r = recordOf(board);
+  if (!r || jobs.has(board)) return null;
+  const { status, pid: _, ...rest } = r;
+  return status === 'running' ? { ...rest, why: 'interrupted', reason: 'The API process stopped while it ran (it was killed or crashed). What it had saved is kept.' } : rest;
+}
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 const picture = (dataUrl: string) => dataUrl.replace(/^data:image\/\w+;base64,/, '');
@@ -67,6 +117,8 @@ const inLook = (doc: StoryboardDoc, l: Pick<Look2D, 'notes' | 'refs' | 'spec'>):
 export interface Look2DJobInput extends Look2DRequest {
   doc: StoryboardDoc;
   client?: ChatClient;
+  /** Carrying on a run that ended with work left: what it was, and how far it got. */
+  resume?: Pick<Look2DPaused, 'kind' | 'done' | 'log' | 'cost'>;
 }
 
 /** A scene's brief from its canvas prompt: what it shows and how it is directed, without the canvas parts. */
@@ -78,9 +130,10 @@ function graphBrief(prompt: string): string {
 export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> {
   const { doc } = input;
   if (jobs.has(doc.id)) throw fail(409, 'A look is already being drawn for this storyboard. Wait for it or stop it.');
-  const kind: Look2DJob['kind'] = input.produce ? 'produce' : input.notes?.length ? 'fix' : input.connect ? 'connect' : input.look ? 'draw' : 'try';
+  // A try carried on is still a try, though its look is on the storyboard by now.
+  const kind: Look2DJob['kind'] = input.resume?.kind ?? (input.produce ? 'produce' : input.notes?.length ? 'fix' : input.connect ? 'connect' : input.look ? 'draw' : 'try');
   let ids = doc.scenes.filter(s => input.scenes.includes(s.id)).map(s => s.id);
-  if (!ids.length && kind !== 'produce' && kind !== 'fix') throw fail(400, 'Pick the scenes to draw.');
+  if (!ids.length && kind !== 'produce' && kind !== 'fix' && !input.resume) throw fail(400, 'Pick the scenes to draw.');
 
   // The look it draws in: one drawn already, or a new try in a library look or the storyboard's art direction.
   let look: Look2D, reference: string | undefined;
@@ -121,23 +174,85 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     if (missing.length) throw fail(400, `To connect a scene, it and the scene before it must be drawn in this look first (${missing.join(', ')}).`);
   }
 
+  const staging = look.staging ?? 'keep';
+  // What this run has to do, in order: the page shows it as steps. A try carried on keeps the style it wrote.
+  const needsDirection = staging === 'free' && !look.direction && kind !== 'connect';
+  const needsStyle = !look.graph && ((kind === 'try' && !(input.resume && look.style)) || (kind === 'produce' && !look.style));
+  const needsObjects = !!look.graph && (kind === 'try' || kind === 'produce') && !Object.keys(look.graph.objects).length && (needsDirection || !!look.direction);
+  const plan: Look2DJob['phase'][] = [
+    ...(needsDirection ? ['direction' as const] : []), ...(needsStyle ? ['style' as const] : []), ...(needsObjects ? ['objects' as const] : []),
+    ...(kind !== 'connect' ? ['scenes' as const] : []),
+    ...(kind === 'connect' || (kind === 'fix' && !look.graph && Object.keys(cutFor).length) || (kind === 'produce' && !look.graph && staging === 'free') ? ['connect' as const] : []),
+  ];
+  // Carried on, it shows the scenes drawn before it stopped as done, and draws the rest.
+  const before = input.resume ? doc.scenes.filter(s => input.resume!.done.includes(s.id) && !ids.includes(s.id) && look.scenes[s.id]).map(s => s.id) : [];
   const current: Live = {
     id: newId(), board: doc.id, look: look.id, name: look.name, kind, engine: input.engine, model: input.model, started: Date.now(),
-    phase: !look.graph && (kind === 'try' || (kind === 'produce' && !look.style)) ? 'style' : 'scenes', scenes: ids, drawing: [], done: [], failed: [], repairs: 0, controller: new AbortController(), cost: 0,
+    phase: plan[0], scenes: doc.scenes.filter(s => before.includes(s.id) || ids.includes(s.id)).map(s => s.id), drawing: [], done: before, failed: [], repairs: 0,
+    plan, live: {}, log: [...(input.resume?.log ?? [])], resumable: kind === 'try' || kind === 'produce' || kind === 'draw',
+    controller: new AbortController(), cost: 0, before: input.resume?.cost ?? 0,
     ...(kind === 'try' && input.next?.length && { queued: input.next.length }),
   };
   jobs.set(doc.id, current);
   lasts.delete(doc.id);
   const client = input.client ?? clientFor(input.engine, input.effort);
   const direction = input.direction?.trim() ?? '';
-  const lookDoc = inLook(doc, look), staging = look.staging ?? 'keep';
+  const lookDoc = inLook(doc, look);
+  const scn = (id: string) => `SC ${pad2(doc.scenes.findIndex(s => s.id === id) + 1)}`;
 
-  const finish = (done: Pick<Look2DDone, 'ok' | 'error'>) => {
-    lasts.set(doc.id, { id: current.id, board: doc.id, look: look.id, kind, finished: Date.now(), seconds: (Date.now() - current.started) / 1000, drawn: current.done.length, failed: [...current.failed], ...(current.cost && { cost: current.cost }), ...done });
+  /** The run's record as it is now; while it goes it says so, which is how a run cut off is told from one that ended. */
+  const record = (status: RunRecord['status'], why: Look2DPaused['why'] = 'interrupted', reason?: string): RunRecord => ({
+    id: current.id, board: doc.id, look: look.id, name: look.name, kind, engine: input.engine, model: input.model, started: current.started, at: Date.now(), why,
+    ...(reason && { reason }), phase: current.phase, plan, scenes: [...current.scenes], done: [...current.done], failed: [...current.failed], log: [...current.log],
+    ...(current.before + current.cost > 0 && { cost: current.before + current.cost }), status, pid: process.pid,
+  });
+  const persist = () => { if (current.resumable && jobs.get(doc.id) === current) void keepRecord(record('running')); };
+  /** A line in the run's log: what the page shows under its progress. */
+  const say = (text: string, tone?: 'ok' | 'warn' | 'error') => {
+    current.log.push({ at: Date.now(), text, ...(tone && { tone }) });
+    if (current.log.length > LOG_LINES) current.log.splice(0, current.log.length - LOG_LINES);
+    persist();
+  };
+  const enter = (phase: Look2DJob['phase']) => { current.phase = phase; persist(); };
+  /** Between two pieces of work: a pause asked for takes effect here, with everything before it saved. */
+  const checkpoint = () => { if (current.pausing) throw PAUSE; };
+  /** The client for one piece (a scene, or a phase's one call), so the page sees what its call is doing. */
+  const watched = (key: string): ChatClient => ({
+    chat: req => {
+      const attempt = (current.live[key]?.attempt ?? 0) + 1;
+      const set = (state: 'thinking' | 'writing', chars: number) => {
+        const was = current.live[key];
+        current.live[key] = was?.state === state ? { ...was, chars: was.chars + chars } : { state, chars, attempt, since: Date.now() };
+      };
+      current.live[key] = { state: 'waiting', chars: 0, attempt, since: Date.now() };
+      return client.chat({ ...req,
+        onStatus: status => { set(status, 0); req.onStatus?.(status); },
+        onThinking: (delta, text) => { set('thinking', delta.length); req.onThinking?.(delta, text); },
+        onToken: (delta, text) => { set('writing', delta.length); req.onToken?.(delta, text); },
+      });
+    },
+  });
+  if (current.resumable) {
+    const { doc: _, client: __, resume: ___, ...request } = input;
+    void queued(doc.id, () => writeWhole(runFile(doc.id, 'request'), request satisfies RunRequest));
+  } else void dropRecord(doc.id);
+  say(input.resume ? `Carried on with ${input.engine === 'claude' ? 'Claude' : input.engine} ${input.model}: ${ids.length || 'no'} scene${ids.length === 1 ? '' : 's'} left to draw.`
+    : `Started with ${input.engine === 'claude' ? 'Claude' : input.engine} ${input.model}: ${plan.map(p => PHASE_NAME[p]).join(', then ')}.`);
+
+  /**
+   * The run's end. With work left (`kept`: why it stopped) its record stays, to carry it on; a pause is not an
+   * ending to report, so it leaves no last run.
+   */
+  const finish = (done: Pick<Look2DDone, 'ok' | 'error'>, kept?: { why: Look2DPaused['why']; reason?: string }) => {
+    const held = kept && current.resumable ? kept : undefined;
+    if (held?.why === 'paused' || held?.why === 'limit' || held?.why === 'stopped') lasts.delete(doc.id);
+    else lasts.set(doc.id, { id: current.id, board: doc.id, look: look.id, kind, finished: Date.now(), seconds: (Date.now() - current.started) / 1000, drawn: current.done.length, failed: [...current.failed], ...(current.cost && { cost: current.cost }), ...done });
+    current.live = {};
+    if (held) void keepRecord(record('ended', held.why, held.reason)); else void dropRecord(doc.id);
     jobs.delete(doc.id);
-    // The next look queued is tried on the storyboard as it is now, unless this one was stopped.
-    const [then, ...rest] = kind === 'try' && !current.controller.signal.aborted ? input.next ?? [] : [];
-    if (then) readStoryboard(doc.id).then(fresh => startLook2DJob({ ...input, doc: fresh, source: { library: then }, next: rest }))
+    // The next look queued is tried on the storyboard as it is now, unless this one was stopped or paused.
+    const [then, ...rest] = kind === 'try' && !current.controller.signal.aborted && !held ? input.next ?? [] : [];
+    if (then) readStoryboard(doc.id).then(fresh => { const { resume: _, look: __, ...first } = input; return startLook2DJob({ ...first, doc: fresh, source: { library: then }, next: rest }); })
       .catch(e => console.warn(`Trying the next look on "${doc.id}" did not start: ${(e as Error).message}`));
   };
   /** Change this look on the storyboard as it is now; a try is added the first time, and every try is kept until the creator deletes it. */
@@ -151,15 +266,16 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
   });
 
   /** Ask for code until it runs: errors are always sent back, warnings while there are repairs left. */
-  const write = async (messages: ChatMessage[], check: (code: string) => CodeCheck, numPredict: number) => {
+  const write = async (messages: ChatMessage[], check: (code: string) => CodeCheck, numPredict: number, key: string, label: string) => {
     for (let attempt = 0; ; attempt++) {
-      const reply = await client.chat({ model: input.model, messages, signal: current.controller.signal, temperature: 0.6, numCtx: 32_768, numPredict });
+      const reply = await watched(key).chat({ model: input.model, messages, signal: current.controller.signal, temperature: 0.6, numCtx: 32_768, numPredict });
       current.cost += reply.cost ?? 0;
       const code = extractCode(reply.content);
       const { errors, warnings } = code ? check(code) : { errors: ['The reply has no code in it.'], warnings: [] };
       if (!errors.length && (!warnings.length || attempt >= REPAIRS)) return code;
       if (attempt >= REPAIRS) throw new Error(errors.slice(0, 2).join(' '));
       current.repairs++;
+      say(`${label}: sent back to fix (${attempt + 1} of ${REPAIRS}) · ${[...errors, ...warnings][0].slice(0, 160)}`, 'warn');
       messages = [...messages, { role: 'assistant', content: reply.content }, { role: 'user', content: repairCodePrompt([...errors, ...warnings]) }];
     }
   };
@@ -201,7 +317,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     const images = [...refs, ...subject.images];
     let messages: ChatMessage[] = [{ role: 'system', content: DIRECTOR_SYSTEM }, { role: 'user', content: prompt, ...(images.length && { images }) }];
     for (let attempt = 0; ; attempt++) {
-      const reply = await client.chat({ model: input.model, messages, signal: current.controller.signal, temperature: 0.6, numCtx: 32_768, numPredict: 16_000 });
+      const reply = await watched('direction').chat({ model: input.model, messages, signal: current.controller.signal, temperature: 0.6, numCtx: 32_768, numPredict: 16_000 });
       current.cost += reply.cost ?? 0;
       let raw: unknown = null;
       try { raw = extractJson(reply.content); } catch { /* sent back below */ }
@@ -209,46 +325,57 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
       if ('direction' in read && read.direction) return { ...read.direction, ...(current.cost > spent && { cost: current.cost - spent }) };
       if (attempt >= REPAIRS) throw new Error(`The direction could not be written: ${read.errors.slice(0, 2).join(' ')}`);
       current.repairs++;
+      say(`The direction: sent back to fix (${attempt + 1} of ${REPAIRS}) · ${read.errors[0].slice(0, 160)}`, 'warn');
       messages = [...messages, { role: 'assistant', content: reply.content }, { role: 'user', content: directionRepairPrompt(read.errors) }];
     }
   };
 
-  hold((async () => {
+  const run = async () => {
     const system: ChatMessage = { role: 'system', content: ANIMATIC_SYSTEM };
     const refs = (await Promise.all(look.refs.map(readRef))).filter(r => r !== null).map(r => r.bytes.toString('base64'));
     // Staged anew, a look is drawn from its direction, written first when it has none.
     if (staging === 'free' && !look.direction && kind !== 'connect') {
-      current.phase = 'direction';
+      enter('direction');
       const made = await directVideo(refs);
       look = { ...look, direction: made };
       await save(l => ({ ...l, direction: made }));
+      delete current.live.direction;
+      say(`The direction is written: how the look shows ${made.vocabulary.length} thing${made.vocabulary.length === 1 ? '' : 's'}, and ${Object.keys(made.scenes).length} scenes.`, 'ok');
+      checkpoint();
     }
     const shots = staging === 'free' ? look.direction?.scenes : undefined;
     let style = look.style;
     // A scene graph look has no style to write: its theme is the board's copy of the look's.
     const graphSystemPrompt = look.graph ? await graphSystem(look.graph) : '';
     let graphNow = look.graph;
-    if (!look.graph && (kind === 'try' || (kind === 'produce' && !style))) {
-      current.phase = 'style';
+    if (needsStyle) {
+      enter('style');
       // The sketch's own style is sent only to keep the mock's layout: staged anew, nothing of the mock is.
       const d = look.direction, directed = shots && d ? { vocabulary: vocabularyLines(doc, d), views: Object.fromEntries(Object.entries(d.scenes).map(([id, x]) => [id, x.view])) } : undefined;
       // Staged anew, the style draws the video's things: it sees the subject's own pictures, as the director did.
       const subject = directed ? await subjectPictures(refs.length) : { images: [], about: undefined };
       const prompt = stylePrompt({ doc: lookDoc, direction: direction || undefined, ...(staging === 'keep' && doc.animatic?.style && { current: doc.animatic.style }), pictures: refs.length, restyle: 'scenes', ...(reference && { reference }), ...(directed && { directed }), ...(subject.about && { subjects: subject.about }) });
       const images = [...refs, ...subject.images];
-      style = await write([system, { role: 'user', content: prompt, ...(images.length && { images }) }], checkStyle, 12_000);
+      style = await write([system, { role: 'user', content: prompt, ...(images.length && { images }) }], checkStyle, 12_000, 'style', 'The style');
       const made = style;
       await save(l => ({ ...l, style: made, at: Date.now(), engine: input.engine, model: input.model, failed: [] }));
+      delete current.live.style;
+      say('The style is written.', 'ok');
+      checkpoint();
     } else await save(l => ({ ...l, failed: [] }));
     // A scene graph look makes the video's objects first, from the direction, so every scene places the same ones.
     if (look.graph && graphNow && look.direction && (kind === 'try' || kind === 'produce') && !Object.keys(graphNow.objects).length) {
-      current.phase = 'objects';
+      enter('objects');
       const subject = await subjectPictures(0);
-      const made = await drawGraphObjects({ client, model: input.model, signal: current.controller.signal, system: graphSystemPrompt, g: graphNow, vocabulary: vocabularyLines(doc, look.direction), ...(subject.about && { subject: { images: subject.images, ...subject.about } }) });
+      const made = await drawGraphObjects({ client: watched('objects'), model: input.model, signal: current.controller.signal, system: graphSystemPrompt, g: graphNow, vocabulary: vocabularyLines(doc, look.direction), ...(subject.about && { subject: { images: subject.images, ...subject.about } }) });
       current.cost += made.cost;
       await save(l => { graphNow = { ...l.graph!, objects: { ...made.prefabs, ...l.graph!.objects }, materials: { ...made.materials, ...l.graph!.materials } }; return { ...l, graph: graphNow }; });
+      delete current.live.objects;
+      const names = Object.keys(made.prefabs);
+      say(names.length ? `Made ${names.length} object${names.length === 1 ? '' : 's'} for the video: ${names.slice(0, 8).join(', ')}${names.length > 8 ? '…' : ''}.` : 'The look draws everything already: no object was made.', 'ok');
+      checkpoint();
     }
-    current.phase = kind === 'connect' ? 'connect' : 'scenes';
+    enter(kind === 'connect' ? 'connect' : 'scenes');
 
     // Each scene's code as it is now, for connecting: what the look had, and what this run draws.
     const codes: Record<string, { code: string; connected?: boolean }> = Object.fromEntries(Object.entries(look.scenes).map(([id, x]) => [id, { code: x.code, ...(x.connected && { connected: true }) }]));
@@ -265,10 +392,21 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
       });
       codes[id] = { code, ...(connected && { connected: true }) };
       if (current.scenes.includes(id) && !current.done.includes(id)) current.done.push(id);
+      const live = current.live[id];
+      say(`${scn(id)} ${connected ? 'connected to the scene before' : 'drawn'}${live && live.attempt > 1 ? ` on try ${live.attempt}` : ''} · ${current.done.length} of ${current.scenes.length}.`, 'ok');
     };
     const failed = async (id: string, e: unknown) => {
       if (current.controller.signal.aborted) throw e;
+      // The engine's allowance running out is not this scene failing: the run pauses, to be carried on when it resets.
+      if (current.resumable && isLimit((e as Error).message)) {
+        if (!current.limit) {
+          current.limit = (e as Error).message; current.pausing = true;
+          say(`The engine's usage limit was reached${limitResets(current.limit) ? ` (it resets ${limitResets(current.limit)})` : ''}: pausing here. Nothing drawn is lost.`, 'warn');
+        }
+        return;
+      }
       const error = explainFailure((e as Error).message);
+      say(`${scn(id)} could not be drawn: ${error.slice(0, 200)}`, 'error');
       current.failed.push({ scene: id, error });
       await save(l => ({ ...l, failed: [...(l.failed ?? []).filter(f => f.scene !== id), { scene: id, error }] }));
     };
@@ -278,15 +416,17 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     const declined = new Map<number, string>();
     const connectAll = async (which: string[], pictures: boolean) => {
       for (const id of which) {
+        checkpoint();
         const index = doc.scenes.findIndex(s => s.id === id), prev = doc.scenes[index - 1].id;
         current.drawing = [id];
         try {
           const images = pictures ? (input.frames?.[id]?.frames ?? []).slice(0, 2).map(picture) : [];
           const prompt = connectPrompt({ doc: lookDoc, index, style, code: codes[id].code, before: codes[prev].code, pictures: images.length > 0, ...(shots && { shots }),
             ...(cutFor[id] && { note: cutFor[id].join('\n') }), ...(revised.has(prev) && { revisedBefore: true }) });
-          const code = await write([system, { role: 'user', content: prompt, ...(images.length && { images }) }], c => checkScene(style, c, index), 10_000);
+          const code = await write([system, { role: 'user', content: prompt, ...(images.length && { images }) }], c => checkScene(style, c, index), 10_000, id, `${scn(id)}'s cut`);
           await keep(id, code, true);
         } catch (e) { await failed(id, e); }
+        delete current.live[id];
         current.drawing = [];
       }
     };
@@ -300,11 +440,12 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
         const scene = doc.scenes[index], d = durationOf(scene), was = look.scenes[id];
         const brief = graphBrief(scenePrompt({ doc: lookDoc, index, style: '', direction: direction || undefined, styled: true, ...(shots?.[id] && { shots }) }));
         const drawn = await drawGraphScene({
-          client, model: input.model, signal: current.controller.signal, system: graphSystemPrompt, brief, g: graphNow!,
+          client: watched(id), model: input.model, signal: current.controller.signal, system: graphSystemPrompt, brief, g: graphNow!,
           id, title: scene.title, duration: d, transition: transitionOf(scene), times: probeTimes(d, beatsOf(scene).map(([t]) => t)),
           ...(kind === 'fix' && was && { current: JSON.parse(was.code) as SceneDoc, change: `What the creator said about this scene, watching the video:\n${reviseFor[id]!.join('\n')}` }),
         });
         current.cost += drawn.cost; current.repairs += drawn.repairs;
+        if (drawn.problems.length) say(`${scn(id)}: kept with ${drawn.problems.length} problem${drawn.problems.length === 1 ? '' : 's'} left after ${drawn.repairs} repair${drawn.repairs === 1 ? '' : 's'} · ${drawn.problems[0].slice(0, 140)}`, 'warn');
         // New objects join the board's look; a name another scene took meanwhile is given a new one.
         let names: Record<string, string> = {};
         await save(l => {
@@ -329,7 +470,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
         current.drawing.push(id);
         if (look.graph) {
           try { await oneGraph(id, index); } catch (e) { await failed(id, e); }
-          finally { current.drawing = current.drawing.filter(x => x !== id); }
+          finally { current.drawing = current.drawing.filter(x => x !== id); delete current.live[id]; }
           return;
         }
         try {
@@ -345,27 +486,29 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
             ...(shown?.frames.length && { frames: shown.at.slice(0, shown.frames.length) }),
           });
           const images = [...(shown?.frames ?? []).map(picture), ...refs.slice(0, SCENE_REFS)];
-          const code = await write([system, { role: 'user', content: prompt, ...(images.length && { images }) }], c => checkScene(style, c, index), 10_000);
+          const code = await write([system, { role: 'user', content: prompt, ...(images.length && { images }) }], c => checkScene(style, c, index), 10_000, id, scn(id));
           // A scene drawn again is drawn on its own: it is no longer connected, unless it is connected again.
           await keep(id, code, false);
           revised.add(id);
           for (const m of code.matchAll(/^\s*\/\/\s*Declined note (\d+):\s*(.+)$/gm)) declined.set(Number(m[1]), m[2].trim());
         } catch (e) { await failed(id, e); }
-        finally { current.drawing = current.drawing.filter(x => x !== id); }
+        finally { current.drawing = current.drawing.filter(x => x !== id); delete current.live[id]; }
       };
+      // A pause asked for lets the scenes in hand finish, and starts no other.
       await Promise.all(Array.from({ length: Math.min(AT_ONCE[input.engine], queue.length) }, async () => {
-        for (let id = queue.shift(); id; id = queue.shift()) await one(id);
+        while (!current.pausing) { const id = queue.shift(); if (!id) break; await one(id); }
       }));
+      checkpoint();
       // Producing ends on the cuts the direction carries something across, where either side was just drawn or
       // they were never connected: from the code and the boundaries, as no frames are drawn in this process.
       if (kind === 'produce' && shots && !look.graph) {
         const cuts = doc.scenes.flatMap((s, i) => i > 0 && shots[s.id]?.carries?.length && codes[s.id] && codes[doc.scenes[i - 1].id]
           && (ids.includes(s.id) || ids.includes(doc.scenes[i - 1].id) || !codes[s.id].connected) ? [s.id] : []);
-        if (cuts.length) { current.phase = 'connect'; await connectAll(cuts, false); }
+        if (cuts.length) { enter('connect'); await connectAll(cuts, false); }
       }
       if (kind === 'fix') {
         const cuts = look.graph ? [] : ids.filter(id => cutFor[id]);
-        if (cuts.length) { current.phase = 'connect'; await connectAll(cuts, true); }
+        if (cuts.length) { enter('connect'); await connectAll(cuts, true); }
         // A note is addressed once everything it touched was redrawn; it says what was done, and can be reopened.
         const failed = new Set(current.failed.map(f => f.scene)), sc = (id: string) => `SC ${pad2(doc.scenes.findIndex(s => s.id === id) + 1)}`;
         const fixed = new Map(fixing.filter(w => !declined.has(w.note.n) && [...w.revise.map(r => r.scene), ...w.cuts].every(id => !failed.has(id))).map(w => [w.note.id,
@@ -381,12 +524,34 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
         });
       }
     }
-    await save(l => ({ ...l, cost: (l.cost ?? 0) + current.cost }));
+  };
+
+  hold((async () => {
+    let paused = false, thrown: Error | undefined;
+    try { await run(); } catch (e) { if (e === PAUSE) paused = true; else thrown = e as Error; }
+    const stopped = current.controller.signal.aborted;
+    // What it spent is the look's, however it ended.
+    if (current.cost) await save(l => ({ ...l, cost: (l.cost ?? 0) + current.cost })).catch(() => undefined);
+    const left = current.scenes.filter(id => !current.done.includes(id)).length, at = `${current.done.length} of ${current.scenes.length} scenes drawn`;
+    if (thrown) {
+      const message = thrown.message, limited = !stopped && isLimit(message);
+      say(stopped ? `Stopped: ${at}.` : limited ? `The engine's usage limit was reached${limitResets(message) ? ` (it resets ${limitResets(message)})` : ''}: ${at}.` : `It stopped: ${explainFailure(message).slice(0, 240)}`, stopped ? 'warn' : limited ? 'warn' : 'error');
+      return finish({ ok: false, error: stopped ? 'Stopped.' : explainFailure(message) }, { why: stopped ? 'stopped' : limited ? 'limit' : 'failed', ...(!stopped && { reason: message }) });
+    }
+    // Paused with nothing left to draw or connect, it has simply finished.
+    if (paused && (left || kind === 'produce')) {
+      say(current.limit ? `Paused at the usage limit: ${at}.` : `Paused: ${at}.`, 'warn');
+      return finish({ ok: true }, { why: current.limit ? 'limit' : 'paused', ...(current.limit && { reason: current.limit }) });
+    }
     const made = current.done.length || (kind === 'produce' && !ids.length);
-    finish(made ? { ok: true } : { ok: false, error: kind === 'connect' || kind === 'fix' ? 'Nothing could be redrawn for it.' : 'No scene could be drawn in the look.' });
-  })().catch(e => finish({ ok: false, error: current.controller.signal.aborted ? 'Stopped.' : explainFailure((e as Error).message) })));
+    say(made ? `Finished: ${at}${current.failed.length ? `, ${current.failed.length} could not be drawn` : ''}.` : 'Nothing could be drawn.', made && !current.failed.length ? 'ok' : 'warn');
+    finish(made ? { ok: true } : { ok: false, error: kind === 'connect' || kind === 'fix' ? 'Nothing could be redrawn for it.' : 'No scene could be drawn in the look.' },
+      current.failed.length ? { why: 'failed', reason: `${current.failed.length} scene${current.failed.length === 1 ? '' : 's'} could not be drawn.` } : undefined);
+  })());
   return publicJob(current);
 }
+
+const PHASE_NAME: Record<Look2DJob['phase'], string> = { direction: 'the direction', style: 'the style', objects: 'the video\'s objects', scenes: 'the scenes', connect: 'the cuts' };
 
 export function cancelLook2DJob(board: string) {
   const job = jobs.get(board);
@@ -395,9 +560,44 @@ export function cancelLook2DJob(board: string) {
   return true;
 }
 
+/** Pause the run: the calls in hand finish and are saved, nothing new starts, and it can be carried on. */
+export function pauseLook2DJob(board: string) {
+  const job = jobs.get(board);
+  if (!job) return false;
+  if (!job.resumable) throw fail(400, 'This run is short and cannot be paused: stop it, and run it again.');
+  if (!job.pausing) {
+    job.pausing = true;
+    job.log.push({ at: Date.now(), text: job.drawing.length ? `Pause asked for: finishing the ${job.drawing.length} scene${job.drawing.length === 1 ? '' : 's'} in hand, then stopping.` : 'Pause asked for: stopping when the call in hand ends.', tone: 'warn' });
+  }
+  return true;
+}
+
+/** Carry on the run on `board` that ended with work left, from what it saved; with another engine when one is given. */
+export async function resumeLook2DJob(board: string, engine?: { engine: ShotEngine; model: string; effort?: string }, client?: ChatClient): Promise<Look2DJob> {
+  if (jobs.has(board)) throw fail(409, 'A look is being drawn for this storyboard already.');
+  const was = recordOf(board), asked = readJson<RunRequest>(runFile(board, 'request'));
+  if (!was || !asked) throw fail(404, 'There is no paused run to carry on for this storyboard.');
+  const doc = await readStoryboard(board);
+  // Its look is on the storyboard once anything of it was saved; before that, it starts again as it was asked.
+  const there = doc.looks2d?.some(l => l.id === was.look);
+  const left = was.scenes.filter(id => !was.done.includes(id) && doc.scenes.some(s => s.id === id));
+  return startLook2DJob({
+    ...asked, ...(engine ?? {}), doc, ...(client && { client }),
+    ...(there ? { look: was.look, source: undefined, scenes: was.kind === 'produce' ? asked.scenes : left } : {}),
+    resume: { kind: was.kind, done: was.done, log: was.log, ...(was.cost && { cost: was.cost }) },
+  });
+}
+
+/** Forget the run that ended with work left: what it drew stays on the storyboard. */
+export async function discardLook2DRun(board: string) {
+  if (jobs.has(board)) throw fail(409, 'That run is going: pause or stop it first.');
+  await dropRecord(board);
+  return true;
+}
+
 export const look2DJobStatus = (board: string) => {
   const job = jobs.get(board);
-  return { job: job ? publicJob(job) : null, last: lasts.get(board) ?? null };
+  return { job: job ? publicJob(job) : null, last: lasts.get(board) ?? null, paused: pausedOf(board) };
 };
 
 /** Produce the video in this look from now on, or (null) in none. */
@@ -414,6 +614,7 @@ export async function useLook2D(board: string, id: string | null): Promise<Story
 export async function deleteLook2D(board: string, id: string): Promise<StoryboardDoc> {
   if (jobs.get(board)?.look === id) throw fail(409, 'That look is being drawn. Stop it first.');
   if (webglBusy({ kind: 'board', board, look: id })) throw fail(409, 'A WebGL rerender is running on that look. Stop it first.');
+  if (recordOf(board)?.look === id) await dropRecord(board);
   const { doc } = await updateStoryboard(board, doc => {
     if (!doc) throw fail(404, `No storyboard "${board}".`);
     const { look2d, looks2d: _, ...rest } = doc, left = (doc.looks2d ?? []).filter(l => l.id !== id);

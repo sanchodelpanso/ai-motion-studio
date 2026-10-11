@@ -3,7 +3,10 @@ import type { Activity } from '../src/storyboard/api.ts';
 import { randomUUID } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { setModelObserver, type ModelObserver, type ModelRun, type ModelRunSummary } from '../src/agents/telemetry.ts';
-import { listModelHistory, persistModelRun } from './model-history.ts';
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { readdir, readFile, rm } from 'node:fs/promises';
+import path from 'node:path';
+import { listModelHistory, MODEL_HISTORY_DIR, persistModelRun } from './model-history.ts';
 import { sameOrigin } from './vite-claude.ts';
 
 const LIMIT = 64_000, KEEP = 30;
@@ -52,28 +55,75 @@ export class ModelMonitor {
   }
 }
 export const modelMonitor = new ModelMonitor();
+
+// Model calls made outside the API process (a look rewritten as a scene graph runs detached, to outlive it) are
+// mirrored to files while they go, so the Dev page shows them live like any other; ended, they join the history.
+const LIVE_DIR = path.join(MODEL_HISTORY_DIR, 'live');
+const liveFile = (id: string) => path.join(LIVE_DIR, `${id}.json`);
+const pidAlive = (pid: number) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+
+/** In a process of its own: watch its model calls, mirror the ones going to disk, and keep the ended ones. */
+export function enableDetachedMonitor(context: { source: string; board?: string }) {
+  const monitor = new ModelMonitor();
+  monitor.enablePersistence();
+  const written = new Map<string, number>();
+  const mirror = () => {
+    try {
+      const runs = monitor.snapshot();
+      for (const run of runs) {
+        if (run.state === 'running' && written.get(run.id) !== run.revision) {
+          mkdirSync(LIVE_DIR, { recursive: true });
+          writeFileSync(liveFile(run.id), JSON.stringify({ ...run, pid: process.pid }));
+          written.set(run.id, run.revision);
+        } else if (run.state !== 'running' && written.has(run.id)) { rmSync(liveFile(run.id), { force: true }); written.delete(run.id); }
+      }
+    } catch { /* Monitoring must never make the model call fail. */ }
+  };
+  setInterval(mirror, 400).unref();
+  process.on('exit', () => { for (const id of written.keys()) try { rmSync(liveFile(id), { force: true }); } catch { /* left for the reader to clear */ } });
+  setModelObserver((engine, model, input) => {
+    const observer = monitor.start(engine, model, input, context);
+    mirror();
+    return { ...observer, finish: (result, error) => { observer.finish(result, error); mirror(); } };
+  });
+}
+
+/** The calls going in other processes, as they last wrote them; one whose process is gone is cleared away. */
+async function detachedRuns(): Promise<ModelRun[]> {
+  if (!existsSync(LIVE_DIR)) return [];
+  const out: ModelRun[] = [];
+  for (const file of (await readdir(LIVE_DIR).catch(() => [] as string[])).filter(f => f.endsWith('.json'))) {
+    try {
+      const { pid, ...run } = JSON.parse(await readFile(path.join(LIVE_DIR, file), 'utf8')) as ModelRun & { pid: number };
+      if (pid === process.pid) continue;
+      if (pidAlive(pid)) out.push(run); else await rm(path.join(LIVE_DIR, file), { force: true });
+    } catch { /* being written: read on the next look */ }
+  }
+  return out;
+}
 export const enableModelMonitor = () => {
   modelMonitor.enablePersistence();
   setModelObserver((engine, model, input) => modelMonitor.start(engine, model, input));
 };
 
 /** A reconnect sends a fresh bounded snapshot, including work started before the tab opened. */
-export function streamModels(req: IncomingMessage, res: ServerResponse, getJobs: () => Promise<Activity[]>) {
+export function streamModels(req: IncomingMessage, res: ServerResponse, getJobs: () => Promise<Activity[]>, getPast: () => Promise<Activity[]> = async () => []) {
   if (!sameOrigin(req)) { res.writeHead(403); res.end(); return; }
   res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' });
   res.flushHeaders();
   const board = new URL(req.url!, 'http://localhost').searchParams.get('board');
-  let jobs: Activity[] = [], history: ModelRunSummary[] = [], historyAt = 0, loading = false;
-  let previous = '', blocked = false;
+  let jobs: Activity[] = [], past: Activity[] = [], history: ModelRunSummary[] = [], historyAt = 0, loading = false;
+  let previous = '', blocked = false, detached: ModelRun[] = [], reading = false;
   let versions = new Map<string, number>();
   const send = () => {
     if (blocked || res.destroyed) return;
-    const runs = modelMonitor.snapshot().filter(r => !board || r.board === board);
-    const scopedJobs = jobs.filter(j => !board || j.board === board);
-    const signature = JSON.stringify([runs.map(r => [r.id, r.revision]), scopedJobs, history.map(r => [r.historyId, r.updated])]);
+    // A storyboard's view also shows the work that belongs to no storyboard (a look rewritten for the library) and its calls.
+    const scopedJobs = jobs.filter(j => !board || !j.board || j.board === board);
+    const runs = [...modelMonitor.snapshot(), ...detached].filter(r => !board || r.board === board || (!r.board && scopedJobs.some(j => j.calls && r.source.includes(j.calls))));
+    const signature = JSON.stringify([runs.map(r => [r.id, r.revision]), scopedJobs, history.map(r => [r.historyId, r.updated]), past.map(j => [j.id, j.finished])]);
     if (signature === previous) return;
     previous = signature;
-    const payload = JSON.stringify({ runs: runs.filter(r => versions.get(r.id) !== r.revision), ids: runs.map(r => r.id), jobs: scopedJobs, history });
+    const payload = JSON.stringify({ runs: runs.filter(r => versions.get(r.id) !== r.revision), ids: runs.map(r => r.id), jobs: scopedJobs, history, past });
     versions = new Map(runs.map(r => [r.id, r.revision]));
     blocked = !res.write(`data: ${payload}\n\n`);
   };
@@ -83,7 +133,7 @@ export function streamModels(req: IncomingMessage, res: ServerResponse, getJobs:
     loading = true;
     try {
       jobs = await getJobs();
-      if (!historyAt || Date.now() - historyAt > 5000) { history = await listModelHistory(board); historyAt = Date.now(); }
+      if (!historyAt || Date.now() - historyAt > 5000) { [history, past] = await Promise.all([listModelHistory(board), getPast()]); historyAt = Date.now(); }
       send();
     } catch { /* retry on the next tick */ }
     finally { loading = false; }
@@ -91,7 +141,12 @@ export function streamModels(req: IncomingMessage, res: ServerResponse, getJobs:
   void refreshJobs();
   send();
   const jobUpdates = setInterval(() => void refreshJobs(), 1500);
-  const updates = setInterval(send, 250);
+  const updates = setInterval(() => {
+    send();
+    if (reading) return;
+    reading = true;
+    detachedRuns().then(runs => { detached = runs; }, () => undefined).finally(() => { reading = false; });
+  }, 250);
   const heartbeat = setInterval(() => { if (!blocked && !res.destroyed) blocked = !res.write(': heartbeat\n\n'); }, 15_000);
   res.once('close', () => { clearInterval(updates); clearInterval(jobUpdates); clearInterval(heartbeat); });
 }

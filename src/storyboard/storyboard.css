@@ -2204,3 +2204,49 @@ body.sb-body #root { height: auto; min-height: 100%; }
 }
 
 
+
+/* A look run as it goes, or stopped with work left (LookRun.tsx): its steps, what is in hand, its scenes and its log. */
+.sb .run-panel { display: grid; gap: 10px; padding: 14px 16px; background: var(--panel); border: 1px solid color-mix(in oklab, var(--cyan) 45%, var(--line)); border-radius: 10px; min-width: 0; }
+.sb .run-panel.pausing, .sb .run-panel.held { border-color: color-mix(in oklab, var(--amber) 50%, var(--line)); }
+.sb .run-panel.held.failed { border-color: color-mix(in oklab, var(--err) 45%, var(--line)); }
+.sb .run-panel > p { margin: 0; }
+.sb .run-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.sb .run-head b { font-size: 14px; }
+.sb .run-head .dot, .sb .run-hand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); flex: none; animation: sb-pulse 1s ease-in-out infinite; }
+.sb .run-panel.pausing .run-head .dot { background: var(--amber); }
+.sb .run-head .mark { font-style: normal; color: var(--amber); font-size: 13px; }
+.sb .run-meta { font-size: 12px; color: var(--muted); }
+.sb .run-buttons { margin-left: auto; display: flex; gap: 8px; }
+.sb .run-steps, .sb .flow-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; }
+.sb .run-steps li, .sb .flow-steps li { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--faint); }
+.sb .run-steps li + li::before, .sb .flow-steps li + li::before { content: ""; width: 18px; height: 1px; background: var(--line); margin-right: 4px; }
+.sb .run-steps li i, .sb .flow-steps li i { font: 600 11px var(--mono); font-style: normal; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); flex: none; }
+.sb .run-steps li.done, .sb .flow-steps li.done { color: var(--soft); }
+.sb .run-steps li.done i, .sb .flow-steps li.done i { color: var(--ok); border-color: color-mix(in oklab, var(--ok) 50%, transparent); }
+.sb .run-steps li.now, .sb .flow-steps li.now { color: var(--text); font-weight: 600; }
+.sb .run-steps li.now i, .sb .flow-steps li.now i { color: var(--ground); background: var(--cyan); border-color: var(--cyan); animation: sb-pulse 1.4s ease-in-out infinite; }
+.sb .run-steps li.held { color: var(--text); font-weight: 600; }
+.sb .run-steps li.held i { color: var(--ground); background: var(--amber); border-color: var(--amber); }
+.sb .flow-steps li.next { color: var(--text); }
+.sb .flow-steps li.next i { color: var(--cyan); border-color: var(--cyan); }
+.sb .flow-steps li span { display: grid; line-height: 1.25; }
+.sb .flow-steps li b { font-weight: 600; font-size: 12.5px; }
+.sb .flow-steps li small { font-size: 11px; color: var(--muted); font-weight: 400; }
+.sb .run-hand { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.sb .run-hand li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 12.5px; min-width: 0; }
+.sb .run-hand li b { font-weight: 600; overflow-wrap: anywhere; }
+.sb .run-hand li .mono { font-size: 11.5px; color: var(--cyan); }
+.sb .run-hand .dot { align-self: center; }
+.sb .run-log summary { display: flex; gap: 10px; align-items: baseline; cursor: pointer; font-size: 12.5px; min-width: 0; }
+.sb .run-log summary .hint { flex: none; margin: 0; }
+.sb .run-log-latest { color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.sb .run-log[open] .run-log-latest { display: none; }
+.sb .run-log ol, .sb .run-tail { list-style: none; margin: 8px 0 0; padding: 10px 12px; display: grid; gap: 4px; background: var(--ground); border: 1px solid var(--line); border-radius: 8px; max-height: 240px; overflow: auto; font-size: 12px; }
+.sb .run-log li { display: flex; gap: 10px; align-items: baseline; color: var(--soft); overflow-wrap: anywhere; }
+.sb .run-log li time { flex: none; font-size: 11px; color: var(--faint); }
+.sb .run-log .ok { color: var(--ok); }
+.sb .run-log .warn { color: var(--amber); }
+.sb .run-log .error { color: var(--err); }
+.sb .run-tail { margin: 0; }
+.sb .run-tail li { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 760px) { .sb .run-buttons { margin-left: 0; } }

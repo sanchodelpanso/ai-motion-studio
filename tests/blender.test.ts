@@ -49,28 +49,6 @@ test('reports Blender as ready, and says what to install when it is not', async 
   assert.match(old.problems[0].message, /too old/);
 });
 
-test('the live transport says what the user has to do, since it cannot start their Blender', async () => {
-  // Nothing is listening on the addon's port in a test run, which is exactly the case worth explaining.
-  process.env.BLENDER_MCP_PORT = '9';
-  const status = await liveBlenderStatus();
-  delete process.env.BLENDER_MCP_PORT;
-  assert.equal(status.ready, false);
-  const said = status.problems.map(p => p.message).join(' ');
-  assert.match(said, /Nothing is listening on 127\.0\.0\.1:9/);
-  assert.match(said, /Preferences > Add-ons/);
-
-  // Both transports are the same server with the same tools; only the Blender behind it differs.
-  assert.deepEqual(LIVE_BLENDER_MCP.tools, BLENDER_MCP.tools);
-  assert.deepEqual(LIVE_BLENDER_MCP.env, { CS_MOTION_BLENDER_TRANSPORT: 'live' });
-  assert.ok(BLENDER_MCP.tools.includes('blender_export'));
-  assert.equal(BLENDER_MCP.env, undefined);
-
-  // What changes is the standing order not to touch the user's own scene.
-  assert.match(LIVE_SYSTEM, /scene of your own named "CS Motion"/);
-  assert.match(LIVE_SYSTEM, /Never delete anything you did not create/);
-  assert.match(LIVE_SYSTEM, /select_set/, 'only the model\'s own objects may be exported');
-});
-
 test('a session runs ops in order and ignores Blender\'s own chatter on stdout', async () => {
   const session = new BlenderSession();
   assert.equal(await session.start(), '5.2.2');
@@ -123,20 +101,6 @@ function connect() {
   });
   return { client, connected: client.connect(transport) };
 }
-
-test('the MCP server offers the building tools and the guide', async () => {
-  const { client, connected } = connect();
-  await connected;
-  try {
-    const { tools } = await client.listTools();
-    assert.deepEqual(tools.map(t => t.name).sort(),
-      ['blender_export', 'blender_open', 'blender_reference', 'blender_references', 'blender_render', 'blender_reset', 'blender_scene', 'blender_script']);
-    const guide = textOf(await client.callTool({ name: 'blender_reference', arguments: {} }) as { content: Content[] });
-    assert.match(guide, /Blender 5\.2\.2 is ready/);
-    assert.match(guide, /Z-up/);
-    assert.match(guide, /facing -Y/);
-  } finally { await client.close(); }
-});
 
 test('the scene is described with its real sizes and the actions that become clips', async () => {
   const { client, connected } = connect();

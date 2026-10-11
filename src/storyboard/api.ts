@@ -128,6 +128,12 @@ export interface Activity {
   summary?: string;
   seconds?: number;
   cost?: number;
+  /** Its latest lines: what it has been doing, oldest first. */
+  log?: string[];
+  /** Its model calls made outside the API process are the ones whose source names this (a look's graph id). */
+  calls?: string;
+  /** It ended with work left that can be carried on: paused, stopped, out of the engine's allowance, or cut off. */
+  paused?: boolean;
 }
 
 export interface ActivityStatus { running: Activity[]; finished: Activity[] }
@@ -545,6 +551,12 @@ export const look2dApi = {
   start: (name: string, request: Look2DRequest) => fetch(board(name, 'look2d'), send('POST', request)).then(r => json<Look2DJob>(r)),
   status: (name: string) => fetch(board(name, 'look2d/status')).then(r => json<Look2DStatus>(r)),
   cancel: (name: string) => fetch(board(name, 'look2d/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  /** Pause the run: the calls in hand finish and are saved, nothing new starts. It can be continued. */
+  pause: (name: string) => fetch(board(name, 'look2d/pause'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  /** Carry on the run that was paused, stopped or cut off, from what it saved; with another engine if one is given. */
+  resume: (name: string, engine?: { engine: ShotEngine; model: string; effort?: string }) => fetch(board(name, 'look2d/resume'), send('POST', engine ?? {})).then(r => json<Look2DJob>(r)),
+  /** Forget the run that was paused: what it drew is kept. */
+  discard: (name: string) => fetch(board(name, 'look2d/discard'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   /** Produce the video in this look from now on; null for none. */
   use: (name: string, look: string | null) => fetch(board(name, 'look2d/use'), send('POST', look ? { look } : {})).then(r => json<StoryboardDoc>(r)),
   remove: (name: string, look: string) => fetch(board(name, 'look2d/delete'), send('POST', { look })).then(r => json<StoryboardDoc>(r)),
@@ -693,6 +705,49 @@ export interface Look2DJob {
   repairs: number;
   /** Library looks to be tried after this one. */
   queued?: number;
+  /** The phases this run goes through, in order; `phase` is the one it is in. */
+  plan: Look2DJob['phase'][];
+  /** What each model call in hand is doing: by scene id, or by phase for the direction, the style and the objects. */
+  live: Record<string, Look2DLive>;
+  /** What has happened in it, oldest first (the latest few dozen). */
+  log: Look2DLogLine[];
+  /** A pause was asked for: the calls in hand finish and are saved, nothing new starts. */
+  pausing?: boolean;
+  /** Whether it can be paused and continued (a try, more scenes, the whole video; not a note fix or connecting cuts). */
+  resumable: boolean;
+  /** Spent so far, at API prices. */
+  cost?: number;
+}
+
+/** A model call in hand: what it is doing, how much it has thought or written in this turn, and which try it is. */
+export interface Look2DLive { state: 'waiting' | 'thinking' | 'writing'; chars: number; attempt: number; since: number }
+export interface Look2DLogLine { at: number; text: string; tone?: 'ok' | 'warn' | 'error' }
+
+/**
+ * A run that ended with work left, kept (on disk, with what it was asked) so it can be carried on: paused, stopped,
+ * out of the engine's allowance, ended with scenes that failed, or cut off when the API process was killed.
+ */
+export interface Look2DPaused {
+  id: string;
+  board: string;
+  look: string;
+  name: string;
+  kind: Look2DJob['kind'];
+  engine: ShotEngine;
+  model: string;
+  started: number;
+  /** When it stopped, and why. */
+  at: number;
+  why: 'paused' | 'stopped' | 'limit' | 'failed' | 'interrupted';
+  /** The error or the limit's message, when there is one. */
+  reason?: string;
+  phase: Look2DJob['phase'];
+  plan: Look2DJob['phase'][];
+  scenes: string[];
+  done: string[];
+  failed: AnimaticFailure[];
+  log: Look2DLogLine[];
+  cost?: number;
 }
 
 export interface Look2DDone {
@@ -709,7 +764,7 @@ export interface Look2DDone {
   error?: string;
 }
 
-export interface Look2DStatus { job: Look2DJob | null; last: Look2DDone | null }
+export interface Look2DStatus { job: Look2DJob | null; last: Look2DDone | null; paused?: Look2DPaused | null }
 
 /** At most this many mock frames a scene is drawn from. */
 export const MAX_LOOK2D_FRAMES = 3;

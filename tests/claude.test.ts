@@ -44,7 +44,7 @@ test('runs the CLI isolated: no tools, no MCP, no skills, no saved session, no i
   assert.equal(flag('--model'), 'sonnet');
   assert.equal(flag('--effort'), 'low');
   assert.equal(flag('--system-prompt'), 'SYSTEM');
-  for (const f of ['-p', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--include-partial-messages']) assert.ok(call.argv.includes(f), f);
+  for (const f of ['-p', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--include-partial-messages', '--thinking-display']) assert.ok(call.argv.includes(f), f);
   assert.equal(call.argv.includes('--max-budget-usd'), false, 'no budget limit by default');
   assert.equal(call.claudecode, null, 'enclosing session variables are removed');
   assert.equal(call.apiKey, 'kept', 'auth variables are kept');

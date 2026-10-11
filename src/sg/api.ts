@@ -12,5 +12,7 @@ export const graphId = (look: string, version: string) => `${look}-${version}`;
 export const sgLooksApi = {
   list: () => fetch('/api/dev/sg/looks').then(r => json<GraphLooks>(r)),
   rewrite: (look: string, version: string) => post('/api/dev/sg/rewrite-look', { look, version }).then(r => json<SgJob>(r)),
+  /** Stop the job rewriting a look: the theme it wrote is kept, and rewriting again carries on from it. */
+  stop: (theme: string) => post('/api/dev/sg/stop', { theme }).then(r => json<{ ok: boolean }>(r)),
   promote: (board: string, look: string, name: string) => post('/api/dev/sg/promote', { board, look, name }).then(r => json<{ moved: string[]; doc: StoryboardDoc }>(r)),
 };

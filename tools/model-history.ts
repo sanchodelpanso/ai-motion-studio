@@ -8,6 +8,8 @@ import { DATA_ROOT } from './scene-store.ts';
 
 export const MODEL_HISTORY_DIR = path.join(DATA_ROOT, 'renders', 'model-runs');
 const KEEP = 100;
+/** Calls made for the look library, which every storyboard's history shows too. */
+const LIBRARY_WORK = /^Scene graph rewrite/;
 const LIMIT = 64_000;
 const bounded = (text: string) => text.length > LIMIT ? `[… earlier text trimmed …]\n${text.slice(-LIMIT)}` : text;
 const append = (before: string, next: unknown) => typeof next === 'string' && next ? bounded(before + next) : before;
@@ -36,7 +38,7 @@ async function storedRuns(board?: string | null): Promise<ModelRunSummary[]> {
   const rows = await Promise.all(files.slice(0, KEEP).map(async file => {
     try {
       const run = await json(path.join(MODEL_HISTORY_DIR, file)) as unknown as ModelRun;
-      return (!board || run.board === board) ? summary({ ...run, historical: true }, `model:${file}`) : null;
+      return (!board || run.board === board || (!run.board && LIBRARY_WORK.test(run.source ?? ''))) ? summary({ ...run, historical: true }, `model:${file}`) : null;
     } catch { return null; }
   }));
   return rows.filter((row): row is ModelRunSummary => !!row);

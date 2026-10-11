@@ -17,6 +17,7 @@ import type { Plugin } from 'vite';
 import { API_HEALTH, API_PORT, apiRoute, type ApiHealth } from './api-process.ts';
 import { enableModelMonitor, streamModels } from './dev-monitor.ts';
 import { readModelHistory } from './model-history.ts';
+import { listJobHistory, noteFinished } from './job-history.ts';
 import { busy } from './busy.ts';
 import { ensureMlxServer } from './mlx-server.ts';
 import { DATA_ROOT, ROOT } from './scene-store.ts';
@@ -26,7 +27,7 @@ import { codexApi } from './vite-codex.ts';
 import { geminiApi } from './vite-gemini.ts';
 import { providersApi } from './vite-providers.ts';
 import { distillApi } from './vite-distill.ts';
-import { sgActivity, sgApi } from './vite-sg.ts';
+import { sgActivity, sgApi, sgEnded } from './vite-sg.ts';
 import { looksApi } from './vite-looks.ts';
 import { storyboardApi } from './vite-storyboard.ts';
 import { videoApi } from './vite-video.ts';
@@ -69,6 +70,19 @@ const reply = (res: ServerResponse, status: number, body: unknown) => {
   res.end(JSON.stringify(body));
 };
 
+const boardNames = async () => (await readdir(STORYBOARDS_DIR).catch(() => [] as string[])).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5));
+/** Every job that has ended and is still remembered by its own status: written down for the Dev page before it is forgotten. */
+async function noteEnded() {
+  const ended = [...activityOf('').finished, ...(await boardNames()).flatMap(name => activityOf(name).finished), ...lookActivity(new Map()).finished, ...await sgEnded()];
+  await noteFinished([...new Map(ended.map(j => [`${j.kind}:${j.id}`, j])).values()]);
+}
+let noting = false;
+setInterval(() => {
+  if (noting) return;
+  noting = true;
+  noteEnded().catch(() => undefined).finally(() => { noting = false; });
+}, 2000).unref();
+
 const server = http.createServer((req, res) => {
   const url = req.url ?? '/';
   if (url === API_HEALTH) return reply(res, 200, { pid: process.pid, root: DATA_ROOT, started, busy: busy() || inFlight > 0, ...(stale && { stale }) } satisfies ApiHealth);
@@ -82,10 +96,10 @@ const server = http.createServer((req, res) => {
   // Observing work must not keep a stale API process alive after the work finishes.
   if (url.split('?')[0] === '/api/dev/events' && req.method === 'GET') return streamModels(req, res, async () => {
     const board = new URL(url, 'http://localhost').searchParams.get('board');
-    const boards = board ? [board] : (await readdir(STORYBOARDS_DIR)).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5));
+    const boards = board ? [board] : await boardNames();
     const jobs = [...activityOf('').running, ...boards.flatMap(name => activityOf(name).running), ...lookActivity(new Map()).running, ...await sgActivity()];
     return [...new Map(jobs.map(j => [j.id, j])).values()];
-  });
+  }, () => listJobHistory(new URL(url, 'http://localhost').searchParams.get('board')));
   inFlight++;
   lastRequest = Date.now();
   if (req.method !== 'GET' && req.method !== 'HEAD') lastPost = lastRequest;
@@ -123,10 +137,13 @@ for (const dir of ['tools', 'src']) {
   });
 }
 
+let stopping = false;
 const stop = (why: string) => {
+  if (stopping) return;
+  stopping = true;
   console.log(why);
-  server.close();
-  process.exit(0);
+  // What ended since the last look is written down first: this process's memory of it goes with it.
+  void noteEnded().catch(() => undefined).finally(() => { server.close(); process.exit(0); });
 };
 setInterval(() => {
   if (busy() || inFlight > 0) return;

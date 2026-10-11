@@ -81,9 +81,16 @@ export function activityOf(board: string): ActivityStatus {
   const l2Phase = { direction: 'directing the video', style: 'writing the style', objects: 'making the video\'s objects', scenes: 'drawing scenes', connect: 'connecting cuts' } as const;
   if (l2.job) add({ id: l2.job.id, kind: 'look2d', board, title: l2Title(l2.job.kind, l2.job.name), started: l2.job.started,
     phase: `${l2Phase[l2.job.phase]}${l2.job.queued ? ` · ${l2.job.queued} more look${l2.job.queued === 1 ? '' : 's'} to try after it` : ''}`,
-    scenes: l2.job.scenes, done: l2.job.done, drawing: l2.job.drawing, failed: l2.job.failed });
+    scenes: l2.job.scenes, done: l2.job.done, drawing: l2.job.drawing, failed: l2.job.failed, log: l2.job.log.slice(-8).map(l => l.text), ...(l2.job.cost && { cost: l2.job.cost }) });
   if (l2.last) add({ id: l2.last.id, kind: 'look2d', board, title: l2Title(l2.last.kind), finished: l2.last.finished, ok: l2.last.ok, seconds: l2.last.seconds,
     failed: l2.last.failed, ...(l2.last.cost && { cost: l2.last.cost }), ...(l2.last.error && { error: l2.last.error }), summary: `${l2.last.drawn} scene${l2.last.drawn === 1 ? '' : 's'} drawn.` });
+
+  // A run that was paused, stopped or cut off waits to be carried on: it is not a failure, and not forgotten.
+  if (l2.paused && l2.paused.why !== 'failed') {
+    const p = l2.paused, why = { paused: 'Paused', stopped: 'Stopped', limit: 'Paused at the engine\'s usage limit', interrupted: 'Cut off', failed: 'Ended' }[p.why];
+    add({ id: p.id, kind: 'look2d', board, title: l2Title(p.kind, p.name), finished: p.at, ok: true, paused: true, seconds: (p.at - p.started) / 1000, ...(p.cost && { cost: p.cost }),
+      scenes: p.scenes, done: p.done, failed: p.failed, summary: `${why} at ${p.done.length} of ${p.scenes.length} scenes: continue it from the storyboard's Look & style or 2D animatic tab.` });
+  }
 
   const take = takeRenderStatus();
   if (take.job) {

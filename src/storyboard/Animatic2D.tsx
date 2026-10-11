@@ -11,7 +11,8 @@ import { look2dApi, planApi } from './api.ts';
 import { Change } from './ChangeView.tsx';
 import { PanelToggle } from './Navigation.tsx';
 import { EngineNote, useEngine } from './engine.tsx';
-import { cutFrames, framesFor, lookSceneStatuses, runLine, type Look2DRun } from './Look2D.tsx';
+import { cutFrames, framesFor, lookSceneStatuses, type Look2DRun } from './Look2D.tsx';
+import { LookRunPanel } from './LookRun.tsx';
 import { contentHash, contentParts } from './mock-plan.ts';
 import { took, usd } from './run-state.tsx';
 import { Cell, Chips, Colored, Section, Tip } from './Sections.tsx';
@@ -99,9 +100,9 @@ function ProduceVideo({ doc, run, label = 'Visual style', excluding }: { doc: St
     <EngineNote choice={choice} />
     <div className="actions">
       <button className="go" disabled={!!job || !choice.ready || !chosen} onClick={go}>{tr('Produce the whole video in 2D')}</button>
-      {job && <span className="hint" role="status">{runLine(doc, job)}</span>}
     </div>
     {error && <p className="error">{error}</p>}
+    <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />
   </div>;
 }
 
@@ -227,7 +228,7 @@ export function BuildPanel({ doc, run }: { doc: StoryboardDoc; run: Look2DRun })
 
   return <div className="build-panel sections">
     <p className="hint">{tr('Each scene drawn or cut connected is a model call; a drawing replaced is kept to put back, scene by scene.')}</p>
-    {job ? <div className="actions"><button className="go stop" onClick={cancel}>{tr('Stop')}</button><span className="run-line" role="status">{runLine(doc, job, false)} · {took((now - job.started) / 1000)}</span></div>
+    {job || run.paused ? <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />
       : last && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}</p>}
     {error && <p className="error">{error}</p>}
     <div className="points-grid one">
@@ -324,7 +325,7 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
 
   return <div className="build-panel sections">
     <p className="hint">{tr('Only this scene changes; a drawing replaced is kept to put back.')}</p>
-    {job ? <div className="actions"><button className="go stop" onClick={cancel}>{tr('Stop')}</button><span className="run-line" role="status">{runLine(doc, job, false)} · {took((now - job.started) / 1000)}</span></div>
+    {job || run.paused ? <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />
       : last && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}</p>}
     {error && <p className="error">{error}</p>}
     <div className="points-grid one">
@@ -388,7 +389,7 @@ export function SceneComments({ doc, index, run, onPatch, onSeek }: {
 
   return <div className="build-panel sections scene-comments-list">
     <p className="hint">{tr('Comment on an area with the player’s comment tool. Applying a comment redraws only what it touches, in 2D.')}</p>
-    {job ? <div className="actions"><button className="go stop" onClick={cancel}>{tr('Stop')}</button><span className="run-line" role="status">{runLine(doc, job, false)} · {took((now - job.started) / 1000)}</span></div>
+    {job || run.paused ? <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />
       : last && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}</p>}
     {error && <p className="error">{error}</p>}
     {!notes.length && <p className="brief-empty">{tr('No comments on this scene yet.')}</p>}
