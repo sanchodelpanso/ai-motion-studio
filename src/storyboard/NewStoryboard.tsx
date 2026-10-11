@@ -439,16 +439,15 @@ export default function NewStoryboardPage() {
       setPptError(tr('Please attach a modern PowerPoint presentation in .pptx format.'));
       return;
     }
+    const MAX_PPTX_BYTES = 150 * 1024 * 1024; // 150 MB
+    if (file.size > MAX_PPTX_BYTES) {
+      setPptError(`Presentation file is too large (${Math.round(file.size / (1024 * 1024))}MB). Maximum supported size is 150MB.`);
+      return;
+    }
     setPptError('');
     setUploadingPpt(true);
     try {
-      const reader = new FileReader();
-      const dataUrl = await new Promise<string>((resolve, reject) => {
-        reader.onload = () => resolve(reader.result as string);
-        reader.onerror = () => reject(new Error('Failed to read file.'));
-        reader.readAsDataURL(file);
-      });
-      const res = await newBoardApi.parsePresentation({ filename: file.name, data: dataUrl });
+      const res = await newBoardApi.parsePresentation({ filename: file.name, file });
       if (res.ok && res.presentation) {
         set({
           presentation: res.presentation,

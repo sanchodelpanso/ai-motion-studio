@@ -96,3 +96,36 @@ test('parsePptx parses presentation slides, titles, bullets and speaker notes', 
   assert.match(result.summaryText, /## Slide 1: How Hash Tables Work/);
   assert.match(result.summaryText, /## Slide 2: Handling Collisions/);
 });
+
+test('parsePptx handles Ukrainian slides and decks with media assets', async () => {
+  const zip = new JSZip();
+  zip.file('ppt/slides/slide1.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld>
+    <p:spTree>
+      <p:sp>
+        <p:nvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>
+        <p:txBody><a:p><a:r><a:t>Вступ до квантових обчислень</a:t></a:r></a:p></p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr><p:nvPr><p:ph type="body"/></p:nvPr></p:nvSpPr>
+        <p:txBody>
+          <a:p><a:r><a:t>Кубіти та суперпозиція</a:t></a:r></a:p>
+          <a:p><a:r><a:t>Квантова заплутаність</a:t></a:r></a:p>
+        </p:txBody>
+      </p:sp>
+    </p:spTree>
+  </p:cSld>
+</p:sld>`);
+  // Add binary media asset simulating high-res presentation asset
+  zip.file('ppt/media/photo.png', Buffer.alloc(1024 * 1024, 0x50));
+
+  const buffer = await zip.generateAsync({ type: 'nodebuffer', compression: 'STORE' });
+  const result = await parsePptx(buffer, 'квантові_обчислення.pptx');
+
+  assert.equal(result.filename, 'квантові_обчислення.pptx');
+  assert.equal(result.slideCount, 1);
+  assert.equal(result.slides[0].title, 'Вступ до квантових обчислень');
+  assert.deepEqual(result.slides[0].bullets, ['Кубіти та суперпозиція', 'Квантова заплутаність']);
+  assert.match(result.summaryText, /Вступ до квантових обчислень/);
+});

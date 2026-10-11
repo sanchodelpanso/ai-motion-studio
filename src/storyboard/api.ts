@@ -482,8 +482,20 @@ export const newBoardApi = {
   briefs: () => fetch('/api/storyboards-new/briefs').then(r => json<{ id: string; brief: ExplanationBrief }[]>(r)),
   /** Points for the brief from what the video explains, written by a fast model; nothing is saved. */
   suggest: (request: BriefSuggestRequest) => fetch('/api/storyboards-new/suggest', send('POST', request)).then(r => json<BriefSuggestion>(r)),
-  /** Parse a PowerPoint (.pptx) file buffer sent as base64 into a structured presentation attachment. */
-  parsePresentation: (payload: { filename: string; data: string }) => fetch('/api/storyboards-new/presentation', send('POST', payload)).then(r => json<{ ok: boolean; presentation: PresentationAttachment }>(r)),
+  /** Parse a PowerPoint (.pptx) file sent either as raw binary file stream or base64 into a structured presentation attachment. */
+  parsePresentation: (payload: { filename: string; file?: File | Blob; data?: string }) => {
+    if (payload.file) {
+      return fetch(`/api/storyboards-new/presentation?filename=${encodeURIComponent(payload.filename)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/octet-stream',
+          'x-filename': encodeURIComponent(payload.filename),
+        },
+        body: payload.file,
+      }).then(r => json<{ ok: boolean; presentation: PresentationAttachment }>(r));
+    }
+    return fetch('/api/storyboards-new/presentation', send('POST', { filename: payload.filename, data: payload.data })).then(r => json<{ ok: boolean; presentation: PresentationAttachment }>(r));
+  },
 };
 
 /** A finding to add, settle, reopen or remove (tools/plan-review.ts). */

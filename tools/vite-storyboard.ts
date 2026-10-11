@@ -26,7 +26,7 @@ import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationSta
 import { SPECIALISTS } from '../src/storyboard/specialists.ts';
 import { acceptPreparation, changeFindings, discardPreparation, editPlan, importCut, prepareForReview, readPreparationProposal, readRevisions, rewriteScene, type FindingChange } from './plan-review.ts';
 import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
+import { readBinaryBody, readBody, sameOrigin } from './vite-claude.ts';
 import { generateVideoTags, scoreVideoTag, tagGenerateErrors, tagScoreErrors } from './tag-explorer.ts';
 import { takeRenderStatus } from './blender-shot-render.ts';
 import { exportKit, lookFile, lookStillsDir, removeLookTest } from './look-test.ts';
@@ -184,12 +184,30 @@ export function storyboardApi(): Plugin {
             return reply(res, 200, await suggestBrief(body));
           }
           if (url === '/api/storyboards-new/presentation' && req.method === 'POST') {
-            const body = JSON.parse(await readBody(req)) as { filename?: string; data?: string };
-            if (!body.data || typeof body.data !== 'string') return reply(res, 400, { error: 'Send presentation file data as base64.' });
-            const raw = body.data.replace(/^data:[^;]+;base64,/, '');
-            const buffer = Buffer.from(raw, 'base64');
-            const presentation = await parsePptx(buffer, body.filename || 'presentation.pptx');
-            return reply(res, 200, { ok: true, presentation });
+            try {
+              const contentType = req.headers['content-type'] ?? '';
+              let buffer: Buffer;
+              let filename = 'presentation.pptx';
+
+              if (contentType.includes('application/json')) {
+                const body = JSON.parse(await readBody(req, 350_000_000)) as { filename?: string; data?: string };
+                if (!body.data || typeof body.data !== 'string') return reply(res, 400, { error: 'Send presentation file data as base64 or upload as binary stream.' });
+                const raw = body.data.replace(/^data:[^;]+;base64,/, '');
+                buffer = Buffer.from(raw, 'base64');
+                if (body.filename) filename = body.filename;
+              } else {
+                // Direct binary upload: fast, streamable, zero base64 memory overhead
+                const urlParams = new URL(req.url ?? '', 'http://127.0.0.1').searchParams;
+                filename = decodeURIComponent((req.headers['x-filename'] as string) || urlParams.get('filename') || 'presentation.pptx');
+                buffer = await readBinaryBody(req, 350_000_000);
+              }
+
+              if (!buffer.length) return reply(res, 400, { error: 'Empty presentation file.' });
+              const presentation = await parsePptx(buffer, filename);
+              return reply(res, 200, { ok: true, presentation });
+            } catch (err) {
+              return reply(res, 400, { error: (err as Error).message });
+            }
           }
 
           const tags = /^\/api\/storyboards\/([^/]+)\/tags\/(generate|score)$/.exec(url);

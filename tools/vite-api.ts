@@ -127,8 +127,9 @@ export function apiProcess(): Plugin {
           // connection never reached it, so asking again cannot start anything twice; nor can a read cut off as
           // it stopped.
           await forward(req, res, body).catch(async e => {
-            const code = (e as NodeJS.ErrnoException).code, read = req.method === 'GET' || req.method === 'HEAD';
-            if (res.headersSent || !(code === 'ECONNREFUSED' || (code === 'ECONNRESET' && read))) throw e;
+            const code = (e as NodeJS.ErrnoException).code;
+            const retryable = code === 'ECONNREFUSED' || code === 'EPIPE' || code === 'ECONNRESET';
+            if (res.headersSent || !retryable) throw e;
             await ensureApi();
             await forward(req, res, body);
           });

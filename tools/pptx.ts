@@ -32,6 +32,10 @@ function extractParagraphs(shapeXml: string): string[] {
     const text = extractTextRuns(match[1]);
     if (text) paragraphs.push(text);
   }
+  if (!paragraphs.length) {
+    const fallbackText = extractTextRuns(shapeXml);
+    if (fallbackText) paragraphs.push(fallbackText);
+  }
   return paragraphs;
 }
 

@@ -4,22 +4,62 @@ import type { Plugin } from 'vite';
 import { CLAUDE_EFFORTS, type ClaudeEffort, type ContentBlock } from '../src/agents/claude.ts';
 import { claudeStatus, runClaude } from './claude-cli.ts';
 
-const MAX_BODY = 25_000_000;
+const MAX_BODY = 100_000_000;
 
-export function readBody(req: IncomingMessage): Promise<string> {
+export function readBody(req: IncomingMessage, maxBody = MAX_BODY): Promise<string> {
   const context = modelContext.getStore();
   return new Promise((resolve, reject) => {
     let size = 0;
+    let exceeded = false;
     const chunks: Buffer[] = [];
-    req.on('data', (chunk: Buffer) => { size += chunk.length; if (size > MAX_BODY) { reject(new Error('Request too large')); req.destroy(); } else chunks.push(chunk); });
+    req.on('data', (chunk: Buffer) => {
+      if (exceeded) return;
+      size += chunk.length;
+      if (size > maxBody) {
+        exceeded = true;
+        reject(new Error(`Request exceeded ${Math.round(maxBody / 1_000_000)}MB size limit.`));
+        req.resume(); // drain incoming chunks so the socket isn't abruptly terminated with TCP RST / EPIPE
+        return;
+      }
+      chunks.push(chunk);
+    });
     req.on('end', () => {
+      if (exceeded) return;
       const text = Buffer.concat(chunks).toString('utf8');
       if (context && !context.board) {
         try { const body = JSON.parse(text); if (typeof body?.board === 'string') context.board = body.board; } catch { /* caller validates JSON */ }
       }
       resolve(text);
     });
-    req.on('error', reject);
+    req.on('error', err => {
+      if (!exceeded) reject(err);
+    });
+  });
+}
+
+export function readBinaryBody(req: IncomingMessage, maxBody = 350_000_000): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    let exceeded = false;
+    const chunks: Buffer[] = [];
+    req.on('data', (chunk: Buffer) => {
+      if (exceeded) return;
+      size += chunk.length;
+      if (size > maxBody) {
+        exceeded = true;
+        reject(new Error(`Upload exceeded ${Math.round(maxBody / 1_000_000)}MB size limit.`));
+        req.resume(); // drain stream to preserve clean connection
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      if (exceeded) return;
+      resolve(Buffer.concat(chunks));
+    });
+    req.on('error', err => {
+      if (!exceeded) reject(err);
+    });
   });
 }
 
