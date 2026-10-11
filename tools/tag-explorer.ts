@@ -132,7 +132,7 @@ export async function scoreVideoTag(request: TagScoreRequest, signal?: AbortSign
 export function tagGenerateErrors(raw: unknown): string[] {
   const r = raw as Partial<TagGenerateRequest>;
   const errors: string[] = [];
-  if (!r || !['claude', 'claude-docker', 'codex', 'gemini', 'ollama'].includes(r.engine ?? '')) errors.push('Choose an AI engine.');
+  if (!r || !['claude', 'codex', 'gemini', 'ollama'].includes(r.engine ?? '')) errors.push('Choose an AI engine.');
   if (typeof r?.model !== 'string' || !r.model.trim()) errors.push('Choose an AI model.');
   return errors;
 }

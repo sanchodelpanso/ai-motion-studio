@@ -2019,3 +2019,188 @@ body.sb-body #root { height: auto; min-height: 100%; }
   user-select: all;
 }
 
+/* PowerPoint presentation attachment */
+.sb .ppt-dropzone {
+  border: 1px dashed var(--line);
+  background: color-mix(in oklab, var(--panel2) 50%, transparent);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.sb .ppt-dropzone.dragging {
+  border-color: var(--cyan);
+  background: color-mix(in oklab, var(--cyan) 8%, transparent);
+}
+.sb .ppt-dropzone .btn-ppt-upload {
+  font: inherit;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  transition: border-color 0.12s, background 0.12s;
+}
+.sb .ppt-dropzone .btn-ppt-upload:hover:not(:disabled) {
+  border-color: var(--cyan);
+  color: #fff;
+}
+.sb .ppt-attached-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: color-mix(in oklab, var(--panel2) 75%, transparent);
+  border: 1px solid color-mix(in oklab, var(--amber) 40%, var(--line));
+  border-radius: 8px;
+}
+.sb .ppt-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: #D24726;
+  color: #fff;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+.sb .ppt-info-col {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.sb .ppt-filename {
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sb .ppt-meta {
+  font-size: 12px;
+  color: var(--soft);
+}
+.sb .ppt-actions-col {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sb .btn-sm {
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--text);
+  cursor: pointer;
+}
+.sb .btn-sm:hover:not(:disabled) {
+  border-color: var(--cyan);
+}
+.sb .lang-selector-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sb .hint-uk {
+  font-size: 12px;
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+/* Slides modal overlay */
+.sb .slides-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.sb .slides-modal {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  width: min(840px, 96vw);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+.sb .slides-modal-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sb .slides-modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sb .slide-item-card {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sb .slide-item-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sb .slide-num-pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  background: var(--line);
+  color: var(--soft);
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+.sb .slide-item-bullets {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sb .slide-item-notes {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  background: color-mix(in oklab, var(--line) 40%, transparent);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+

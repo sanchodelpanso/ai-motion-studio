@@ -7,9 +7,9 @@ export type ProviderState =
   | 'login'
   /** Signed in, but the plan's allowance is used up for now. */
   | 'limited'
-  /** Not installed, or its container image is not built. */
+  /** Not installed or binary missing. */
   | 'missing'
-  /** Something it needs is not running (Docker). */
+  /** Service or daemon is not reachable. */
   | 'down';
 
 export interface ProviderLimits { session: number; week: number; sessionResets: number; weekResets: number; status: string }

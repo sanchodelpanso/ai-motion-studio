@@ -29,7 +29,6 @@ const publicJob = ({ controller: _, ...j }: Live): VariantsJob => j;
 /** The chat client for an engine: the CLI's for Claude and Codex, the local server's for Ollama. */
 export function clientFor(r: Pick<VariantsJobRequest, 'engine' | 'effort'>): ChatClient {
   if (r.engine === 'claude') return new NodeClaudeClient((r.effort ?? 'low') as ClaudeEffort);
-  if (r.engine === 'claude-docker') return new NodeClaudeClient((r.effort ?? 'low') as ClaudeEffort, true);
   if (r.engine === 'codex') return new NodeCodexClient((r.effort ?? 'low') as CodexEffort);
   if (r.engine === 'gemini') return new NodeGeminiClient();
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');

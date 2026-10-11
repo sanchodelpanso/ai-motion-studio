@@ -1,29 +1,25 @@
 // Is each CLI provider usable right now? Installed, signed in, and not out of allowance; and the command that
-// fixes it when not. Claude has two accounts (this machine's login, and the Docker container's); the picker
-// shows both. Sign-in is interactive (a browser, a code to paste), so "log in" opens a terminal window with the
-// right command instead of trying to drive it from here.
+// fixes it when not. All providers are isolated to the app profile directory. Sign-in is interactive,
+// supported via in-app OAuth modal or terminal fallback.
 import { execFile, spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { chmod, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import type { ProviderLimits, ProviderState, ProviderStatus } from '../src/agents/providers.ts';
-import { claudeBin, claudeStatus, DOCKER_IMAGE, DOCKER_VOLUME, probeLimits } from './claude-cli.ts';
+import { claudeBin, claudeStatus, probeLimits } from './claude-cli.ts';
 import { codexBin, codexStatus } from './codex-cli.ts';
 import { geminiBin, geminiStatus } from './gemini-cli.ts';
 import { limitedNow } from './provider-health.ts';
 import { ROOT } from './scene-store.ts';
-import { getAppAuthDir, isDockerPreferred } from './cli-binaries.ts';
+import { getAppAuthDir } from './cli-binaries.ts';
 
 type Id = ProviderStatus['id'];
 const sh = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`;
 
-/** The command that signs a provider in (or, for Docker, sets everything up and signs in). */
+/** The command that signs a provider in. */
 export const loginCommand = (id: Id): string => ({
   claude: `CLAUDE_CONFIG_DIR=${sh(getAppAuthDir('claude'))} ${sh(claudeBin())} auth login`,
-  'claude-docker': isDockerPreferred()
-    ? `cd ${sh(ROOT)} && npm run claude:docker`
-    : `CLAUDE_CONFIG_DIR=${sh(getAppAuthDir('claude'))} ${sh(claudeBin())} auth login`,
   codex: `CODEX_HOME=${sh(getAppAuthDir('codex'))} ${sh(codexBin())} login`,
   gemini: `command -v ${sh(geminiBin())} >/dev/null || curl -fsSL https://antigravity.google/cli/install.sh | bash; echo 'Choose "Login with Google", finish in the browser, then type /quit.'; HOME=${sh(getAppAuthDir('gemini'))} ${sh(geminiBin())}`,
 })[id];
@@ -44,11 +40,11 @@ const authOf = (stdout: string): { loggedIn: boolean; account?: string } => {
 
 // Probing a limit costs a one-word request, so a reading is kept for a while and refreshed by real runs' errors.
 const limitCache = new Map<string, { at: number; value: ProviderLimits | null }>();
-async function limitsFor(id: 'claude' | 'claude-docker', fresh: boolean): Promise<ProviderLimits | null> {
-  const hit = limitCache.get(id);
+async function limitsFor(fresh: boolean): Promise<ProviderLimits | null> {
+  const hit = limitCache.get('claude');
   if (hit && !fresh && Date.now() - hit.at < 5 * 60_000) return hit.value;
-  const value = await probeLimits(false);
-  limitCache.set(id, { at: Date.now(), value });
+  const value = await probeLimits();
+  limitCache.set('claude', { at: Date.now(), value });
   return value;
 }
 const exhausted = (l: ProviderLimits | null) => !!l && (l.status === 'rejected' || l.session >= 1 || l.week >= 1);
@@ -57,16 +53,16 @@ const resetText = (l: ProviderLimits) => {
   return at ? ` Resets ${new Date(at).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' })}.` : '';
 };
 
-async function claudeProvider(id: 'claude' | 'claude-docker', fresh: boolean): Promise<ProviderStatus> {
-  const base = { id, command: loginCommand(id), canOpenTerminal: process.platform === 'darwin' };
-  const s = await claudeStatus(false);
+async function claudeProvider(fresh: boolean): Promise<ProviderStatus> {
+  const base = { id: 'claude' as const, command: loginCommand('claude'), canOpenTerminal: process.platform === 'darwin' };
+  const s = await claudeStatus();
   if (!s.available) return { ...base, state: 'missing', detail: s.error };
   const version = s.version;
   const auth = await run(claudeBin(), ['auth', 'status'], 15_000, { CLAUDE_CONFIG_DIR: getAppAuthDir('claude') });
   const who = authOf(auth.stdout);
   if (!who.loggedIn) return { ...base, state: 'login', ...(version && { version }), detail: 'Claude is not signed in. Press Sign in.' };
-  const seen = limitedNow(id);
-  const limits = await limitsFor(id, fresh);
+  const seen = limitedNow('claude');
+  const limits = await limitsFor(fresh);
   const out = (state: ProviderState, detail?: string): ProviderStatus => ({ ...base, state, ...(version && { version }), ...(who.account && { account: who.account }), ...(limits && { limits }), ...(detail && { detail }) });
   if (exhausted(limits)) return out('limited', `Out of ${limits!.session >= 1 ? '5-hour' : 'weekly'} allowance.${resetText(limits!)}`);
   if (seen) return out('limited', seen.message);
@@ -104,7 +100,7 @@ const cache = new Map<Id, { at: number; value: ProviderStatus }>();
 const pending = new Map<Id, Promise<ProviderStatus>>();
 const probes: Record<Id, (fresh: boolean) => Promise<ProviderStatus>> = {
   codex: () => codexProvider(), gemini: () => geminiProvider(),
-  claude: fresh => claudeProvider('claude', fresh), 'claude-docker': fresh => claudeProvider('claude-docker', fresh),
+  claude: fresh => claudeProvider(fresh),
 };
 
 /** One provider's status. Readings are reused for a few seconds, and a check already running is shared. */

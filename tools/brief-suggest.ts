@@ -37,10 +37,18 @@ const listOf = (items: string[]) => items.length ? items.map(x => `- ${x}`).join
 
 function userPrompt(r: BriefSuggestRequest, earlier: { title: string; objective: string }[]) {
   const c = r.current;
+  const isUk = r.language?.trim() && /ukrainian|українськ|ukr/i.test(r.language.trim());
+  const langPrompt = isUk
+    ? 'LANGUAGE: Write all suggested points in Ukrainian (Українська).'
+    : r.language?.trim() && !/^english$/i.test(r.language.trim())
+      ? `LANGUAGE: Write all suggested points in ${r.language.trim()}.`
+      : '';
   return [
     `WHAT THE VIDEO EXPLAINS: ${r.topic.trim()}`,
+    r.presentation && `ATTACHED POWERPOINT PRESENTATION ("${r.presentation.filename}", ${r.presentation.slideCount} slides):\n${r.presentation.summaryText}\n\nUse this presentation to formulate relevant audience points, prerequisites, new concepts, objective, and facts.`,
     `AUDIENCE: ${r.audience?.trim() || 'not named: infer it from the description'}`,
     `LENGTH: ${r.minutes} minute${r.minutes === 1 ? '' : 's'}`,
+    langPrompt,
     earlier.length && `EARLIER VIDEOS THEY HAVE SEEN (what these explained counts as known):\n${earlier.map(e => `- ${e.title}${e.objective ? `: ${e.objective.replace(/\n/g, ' ')}` : ''}`).join('\n')}`,
     `THE CREATOR'S POINTS SO FAR
 They know:
@@ -114,7 +122,7 @@ export function suggestBrief(request: BriefSuggestRequest): Promise<BriefSuggest
     if (request.engine === 'ollama') client = new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
     else if (request.engine === 'codex') client = new NodeCodexClient((request.effort ?? 'medium') as any);
     else if (request.engine === 'gemini') client = new NodeGeminiClient();
-    else client = new NodeClaudeClient((request.effort ?? 'medium') as any, request.engine === 'claude-docker');
+    else client = new NodeClaudeClient((request.effort ?? 'medium') as any);
 
     const started = Date.now();
     const messages: ChatMessage[] = [{ role: 'system', content: SYSTEM }, { role: 'user', content: userPrompt(request, await earlierVideos(request.buildsOn)) }];

@@ -5,9 +5,9 @@ import { codexBin } from './codex-cli.ts';
 import { geminiBin } from './gemini-cli.ts';
 import { ROOT } from './scene-store.ts';
 
-import { getAppAuthDir, isDockerPreferred } from './cli-binaries.ts';
+import { getAppAuthDir } from './cli-binaries.ts';
 
-export type ProviderId = 'claude' | 'claude-docker' | 'codex' | 'gemini';
+export type ProviderId = 'claude' | 'codex' | 'gemini';
 
 export interface AuthSessionState {
   id: ProviderId;
@@ -74,7 +74,7 @@ class AuthSession {
     let args: string[] = [];
     const env: NodeJS.ProcessEnv = { ...process.env, CI: 'false' };
 
-    if (this.id === 'claude' || this.id === 'claude-docker') {
+    if (this.id === 'claude') {
       bin = claudeBin();
       args = ['auth', 'login'];
       env.CLAUDE_CONFIG_DIR = getAppAuthDir('claude');
@@ -214,7 +214,7 @@ export function cancelAuthSession(id: ProviderId): AuthSessionState {
 export const authSessionManager = {
   getSession: (id: ProviderId) => activeSessions.get(id)?.getState() ?? null,
   startSession: async (id: ProviderId) => {
-    if (!['claude', 'claude-docker', 'codex', 'gemini'].includes(id)) {
+    if (!['claude', 'codex', 'gemini'].includes(id)) {
       return { id, status: 'error' as const, output: '', error: `Unknown provider ${id}`, startedAt: Date.now() };
     }
     return startAuthSession(id);

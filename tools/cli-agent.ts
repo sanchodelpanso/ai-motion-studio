@@ -14,7 +14,6 @@ import { CLAUDE_EFFORTS, type ClaudeEffort } from '../src/agents/claude.ts';
 import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, type CodexEffort } from '../src/agents/codex.ts';
 import { claudeCommand, usageAccount } from './claude-cli.ts';
 import { tracked } from './provider-health.ts';
-import { openMcpBridge, type McpBridge } from './mcp-bridge.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
 import { codexBin } from './codex-cli.ts';
 import { GEMINI_DEFAULT_MODEL } from '../src/agents/gemini.ts';
@@ -90,8 +89,6 @@ export interface CliAgentOptions {
   model: string;
   effort: string;
   server: McpServerSpec;
-  /** Claude only: run the CLI in the Docker account (its MCP server is bridged from the host). */
-  docker?: boolean;
   /** The most this run may spend, in US dollars (Claude only). Default MAX_BUDGET_USD. */
   budget?: number;
   signal?: AbortSignal;
@@ -211,14 +208,9 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
   const job = process.env.CLAUDE_JOB ?? '';
   assertWithinLimits(job);
   const dir = await mkdtemp(path.join(os.tmpdir(), 'cs-motion-agent-'));
-  // In Docker the server cannot be started by the CLI (Blender and the project are on the host), so it is bridged.
-  let bridge: McpBridge | null = null;
-  let config = path.join(dir, 'mcp.json');
-  if (o.docker) {
-    bridge = await openMcpBridge(o.server);
-    config = JSON.stringify({ mcpServers: { [o.server.name]: { command: bridge.command, args: bridge.args } } });
-  } else await writeFile(config, JSON.stringify(mcpConfig(o.server)));
-  const { bin, prefix } = claudeCommand(o.docker);
+  const config = path.join(dir, 'mcp.json');
+  await writeFile(config, JSON.stringify(mcpConfig(o.server)));
+  const { bin, prefix } = claudeCommand();
   const allowed = o.server.tools.map(t => `mcp__${o.server.name}__${t}`);
   const started = performance.now();
   const calls: CliAgentResult['calls'] = [];
@@ -287,7 +279,7 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
           const u = e.usage;
           const usage = u && { input: u.input_tokens ?? 0, cached: u.cache_read_input_tokens ?? 0, cacheWrite: u.cache_creation_input_tokens ?? 0, output: u.output_tokens ?? 0 };
           logUsage({
-            ts: Date.now(), account: usageAccount(!!o.docker), model: o.model, effort, job, input: usage?.input ?? 0, output: usage?.output ?? 0,
+            ts: Date.now(), account: usageAccount(), model: o.model, effort, job, input: usage?.input ?? 0, output: usage?.output ?? 0,
             cacheWrite: usage?.cacheWrite ?? 0, cacheRead: usage?.cached ?? 0, cost: e.total_cost_usd ?? 0, seconds: (performance.now() - started) / 1000, ok: true,
           });
           finish(() => resolve({ text: answer, reason: 'answered', calls, cost: e.total_cost_usd, ...(usage && { usage }), seconds: (performance.now() - started) / 1000 }));
@@ -295,7 +287,6 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
       },
     }));
   } finally {
-    bridge?.close();
     await rm(dir, { recursive: true, force: true }).catch(() => undefined);
   }
 }
@@ -498,10 +489,9 @@ export async function runGeminiAgent(o: CliAgentOptions): Promise<CliAgentResult
   }
 }
 
-/** The agent runner for an engine id; Claude's Docker account is the same runner with its container. */
+/** The agent runner for an engine id. */
 export function agentRunner(engine: string): (o: CliAgentOptions) => Promise<CliAgentResult> {
   if (engine === 'claude') return o => tracked('claude', runClaudeAgent(o));
-  if (engine === 'claude-docker') return o => tracked('claude-docker', runClaudeAgent({ ...o, docker: true }));
   if (engine === 'gemini') return o => tracked('gemini', runGeminiAgent(o));
   return o => tracked('codex', runCodexAgent(o));
 }

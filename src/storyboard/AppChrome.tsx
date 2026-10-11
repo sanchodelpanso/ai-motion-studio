@@ -8,7 +8,6 @@ export const Brand = () => <div className="brand"><span className="brand-mark" a
 
 const PROVIDER_TITLES: Record<ProviderStatus['id'], string> = {
   claude: 'Claude',
-  'claude-docker': 'Claude',
   codex: 'Codex',
   gemini: 'Gemini',
 };

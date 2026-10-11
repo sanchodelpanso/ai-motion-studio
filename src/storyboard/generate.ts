@@ -3,7 +3,7 @@
 // for every plan by the job and added to the instructions here. The plan is the explanation, not the picture:
 // what must be understood, what is said, and what each beat shows, anchored to the words it lands with. Times
 // are worked out here from the narration (an estimate until the voice is measured), never asked of the model.
-import { BOARD_NAME, PAUSE_REASONS, SENTENCE_BREAK, WORDS_PER_SECOND, anchoredTimes, beatsOf, checkStoryboard, isPause, narrationLine, newPartId, partAt, pointsOf, partSeconds, pauseSeconds, type Cue, type CueAnchor, type Entity, type ExplanationBrief, type NarrationItem, type PauseReason, type ProductionTarget, type StoryboardDoc, type StoryScene } from './types.ts';
+import { BOARD_NAME, PAUSE_REASONS, SENTENCE_BREAK, WORDS_PER_SECOND, anchoredTimes, beatsOf, checkStoryboard, isPause, narrationLine, newPartId, partAt, pointsOf, partSeconds, pauseSeconds, type Cue, type CueAnchor, type Entity, type ExplanationBrief, type NarrationItem, type PauseReason, type PresentationAttachment, type ProductionTarget, type StoryboardDoc, type StoryScene } from './types.ts';
 
 export { WORDS_PER_SECOND };
 
@@ -18,6 +18,8 @@ export interface BoardRequest {
   target?: ProductionTarget;
   /** What to explain and to whom. */
   brief?: ExplanationBrief;
+  /** PowerPoint presentation attached to guide the video plan. */
+  presentation?: PresentationAttachment;
   /** The earlier videos the brief builds on: their titles and what they explained. */
   earlier?: { title: string; objective: string }[];
 }
@@ -124,11 +126,19 @@ const listOf = (items: string[] = []) => items.map(x => `- ${x}`).join('\n');
 /** The request as the model reads it: the brief in plain sections, and the length. */
 export function boardPrompt(r: BoardRequest): string {
   const seconds = Math.round(r.minutes * 60), b = r.brief;
+  const pres = r.presentation ?? b?.presentation;
   const about = pointsOf(b?.audience.notes), objective = pointsOf(b?.objective);
   const hook = !b?.hook || b.hook.mode === 'auto' ? 'Open with a hook only if it poses the question the video answers.'
     : b.hook.mode === 'none' ? 'No hook: start with the idea itself.' : `Open with this: ${b.hook.text?.trim()}`;
+  const isUk = b?.language?.trim() && /ukrainian|українськ|ukr/i.test(b.language.trim());
+  const langPrompt = isUk
+    ? 'LANGUAGE: Write all human-readable content in Ukrainian (Українська): the title, kicker, lede, chapter names, scene titles, scene purpose, narration, on-screen text in "type" cues, visual beat descriptions ("shows"), and "keep" rules.\nImportant: Keep all JSON keys, IDs (scene "id", entity "id", chapter "id"), and category keys in lowercase English ASCII letters with hyphens (e.g. "intro", "main-concept", "summary").'
+    : b?.language?.trim() && !/^english$/i.test(b.language.trim())
+      ? `LANGUAGE: Write all human-readable content in ${b.language.trim()} (title, lede, scene titles, narration, and on-screen words). Keep IDs in lowercase English ASCII with hyphens.`
+      : '';
   return [
     `Plan this video: ${(b?.topic ?? r.prompt).trim()}`,
+    pres && `ATTACHED POWERPOINT PRESENTATION ("${pres.filename}", ${pres.slideCount} slides):\n${pres.summaryText}\n\nPresentation Instructions:\n- Ground the video explanation in the presentation's structure, facts, and progression.\n- Adapt the slide material into spoken narration and animated visual beats suited for an engaging motion graphics video.`,
     b && `AUDIENCE: ${b.audience.name}${about.length ? `\nAbout them:\n${listOf(about)}` : ''}\nThey know:\n${listOf(b.audience.knows) || '- Nothing stated: introduce what you rely on.'}\nNew to them:\n${listOf(b.audience.newTo) || '- Nothing stated.'}`,
     r.earlier?.length && `EARLIER VIDEOS THEY HAVE SEEN (what these explained counts as known; refer back to them where it helps):\n${r.earlier.map(e => `- ${e.title}${e.objective ? `: ${pointsOf(e.objective).join(' ')}` : ''}`).join('\n')}`,
     b && (objective.length ? `OBJECTIVE (what the viewer can explain afterwards):\n${listOf(objective)}` : 'OBJECTIVE: choose one that fits the topic and this audience, and state it in the lede.'),
@@ -137,7 +147,7 @@ export function boardPrompt(r: BoardRequest): string {
     b?.leaveOut?.length && `LEAVE OUT (do not cover these):\n${listOf(b.leaveOut)}`,
     b && `HOOK: ${hook}`,
     `LENGTH: about ${r.minutes} minute${r.minutes === 1 ? '' : 's'} (${seconds} seconds) in total, so about ${Math.round(seconds * WORDS_PER_SECOND * 0.85)} words of narration over ${Math.max(3, Math.round(seconds / 20))} to ${Math.max(4, Math.round(seconds / 13))} scenes.`,
-    b?.language?.trim() && !/^english$/i.test(b.language.trim()) && `LANGUAGE: write the narration and the on-screen words in ${b.language.trim()}.`,
+    langPrompt,
   ].filter(Boolean).join('\n\n');
 }
 
@@ -182,7 +192,20 @@ export function extractJson(text: string): unknown {
   return JSON.parse(fenced.slice(start, end + 1));
 }
 
-export const slug = (s: string, max = 40) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, max).replace(/-+$/, '');
+const UK_MAP: Record<string, string> = {
+  'а': 'a', 'б': 'b', 'в': 'v', 'г': 'h', 'ґ': 'g', 'д': 'd', 'е': 'e', 'є': 'ye', 'ж': 'zh',
+  'з': 'z', 'и': 'y', 'і': 'i', 'ї': 'yi', 'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm', 'н': 'n',
+  'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u', 'ф': 'f', 'х': 'kh', 'ц': 'ts',
+  'ч': 'ch', 'ш': 'sh', 'щ': 'shch', 'ь': '', 'ю': 'yu', 'я': 'ya', 'ъ': '', 'ы': 'y', 'э': 'e', 'ё': 'yo',
+};
+export const transliterate = (s: string) => s.replace(/[а-яіїєґёыэ]/gi, ch => {
+  const lower = ch.toLowerCase();
+  const repl = UK_MAP[lower] ?? ch;
+  return ch === ch.toUpperCase() && ch !== lower ? repl.charAt(0).toUpperCase() + repl.slice(1) : repl;
+});
+
+export const slug = (s: string, max = 40) =>
+  transliterate(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, max).replace(/-+$/, '');
 
 const text = (v: unknown, fallback = '') => typeof v === 'string' ? v.trim() : fallback;
 const strings = (v: unknown) => Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && !!x.trim()).map(x => x.trim()) : [];

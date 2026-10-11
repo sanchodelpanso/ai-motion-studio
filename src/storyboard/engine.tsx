@@ -19,7 +19,7 @@ interface Connection {
   waiting?: boolean;
 }
 
-export const ENGINE_LABEL: Record<ShotEngine, string> = { codex: 'Codex', gemini: 'Gemini', claude: 'Claude', 'claude-docker': 'Claude', ollama: 'Ollama' };
+export const ENGINE_LABEL: Record<ShotEngine, string> = { codex: 'Codex', gemini: 'Gemini', claude: 'Claude', ollama: 'Ollama' };
 
 const KEYS = {
   engine: 'cs-motion.storyboard.engine',
@@ -38,8 +38,7 @@ export const store = {
 // One choice for the whole app: every run reads it, and the top bar's picker sets it.
 interface Shared { engine: ShotEngine; claudeModel: string; claudeEffort: string; codexModel: string; codexEffort: string; geminiModel: string; ollamaModel: string; }
 const read = (): Shared => {
-  let eng = store.get<ShotEngine>(KEYS.engine, 'claude');
-  if (eng === 'claude-docker') eng = 'claude';
+  const eng = store.get<ShotEngine>(KEYS.engine, 'claude');
   return {
     engine: eng, claudeModel: store.get(KEYS.claudeModel, 'opus'), claudeEffort: store.get(KEYS.claudeEffort, 'medium'),
     codexModel: store.get(KEYS.codexModel, CODEX_DEFAULT_MODEL), codexEffort: store.get(KEYS.codexEffort, 'medium'),
@@ -90,7 +89,7 @@ interface PickerState {
   connection: Connection;
   /** Every engine's state, for the badges beside the engine buttons. */
   connections: Record<ShotEngine, Connection>;
-  /** Open the provider's sign-in (or Docker set-up) and wait for it to finish. */
+  /** Open the provider's sign-in and wait for it to finish. */
   signIn(id: ShotEngine): void;
   /** Check every provider again now. */
   refresh(): void;
@@ -112,7 +111,7 @@ export function useEngine({ tools }: { tools: boolean }): EngineChoice {
   const [codexModels, setCodexModels] = useState<readonly CodexModel[]>(CODEX_MODELS);
   const [ollamaModels, setOllamaModels] = useState<OllamaModel[]>([]);
   const [conn, setConn] = useState<Record<ShotEngine, Connection>>({
-    codex: { state: 'checking' }, gemini: { state: 'checking' }, claude: { state: 'checking' }, 'claude-docker': { state: 'checking' }, ollama: { state: 'checking' },
+    codex: { state: 'checking' }, gemini: { state: 'checking' }, claude: { state: 'checking' }, ollama: { state: 'checking' },
   });
 
   const loadProviders = useCallback(async (fresh = false) => {

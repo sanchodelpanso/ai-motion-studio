@@ -70,7 +70,7 @@ export interface RegenerateRun { engine?: Exclude<ShotEngine, 'ollama'>; model?:
 
 /** The engine it runs on: the one asked for, else the one that planned the board, as it planned it. */
 function engineFor(doc: StoryboardDoc, run: RegenerateRun): { engine: ShotEngine; model: string; effort: string } {
-  const planned = ['claude', 'claude-docker', 'codex', 'gemini'].includes(doc.guidance?.engine ?? '') ? doc.guidance!.engine as ShotEngine : 'claude';
+  const planned = ['claude', 'codex', 'gemini'].includes(doc.guidance?.engine ?? '') ? doc.guidance!.engine as ShotEngine : 'claude';
   const engine = run.engine ?? planned, same = engine === doc.guidance?.engine;
   return {
     engine,

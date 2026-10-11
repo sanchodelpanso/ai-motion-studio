@@ -13,7 +13,8 @@ import type { SpecialistKind, SpecialistRun, SpecialistStatus } from './speciali
 /** The Plan tab's review state: the specialists' reviews and the plans regenerated from accepted notes. */
 export type ReviewStatus = SpecialistStatus & RegenerationStatus;
 export interface RegenerateRequest { engine?: Exclude<ShotEngine, 'ollama'>; model?: string; effort?: string; extra?: string }
-import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, ProductionTarget, RestyleLayer, RevisionLog, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
+import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, PresentationAttachment, PresentationSlide, ProductionTarget, RestyleLayer, RevisionLog, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
+export type { PresentationAttachment, PresentationSlide };
 
 export type ShotEngine = import('../agents/engines.ts').EngineId;
 
@@ -401,6 +402,8 @@ export interface BoardJobRequest {
   target?: ProductionTarget;
   /** What to explain and to whom. */
   brief?: ExplanationBrief;
+  /** PowerPoint presentation outline attached to guide the video plan. */
+  presentation?: PresentationAttachment;
   /** Library looks to try it in first (at most MAX_LOOK_PICKS), each at the version shown when picked. */
   looks?: { look: string; version: string }[];
   engine: ShotEngine;
@@ -423,6 +426,8 @@ export interface BriefSuggestRequest {
   audience?: string;
   minutes: number;
   language?: string;
+  /** PowerPoint presentation outline attached to guide suggestions. */
+  presentation?: PresentationAttachment;
   /** Earlier storyboards it builds on: what they explained counts as known. */
   buildsOn?: string[];
   current: BriefPoints;
@@ -477,6 +482,8 @@ export const newBoardApi = {
   briefs: () => fetch('/api/storyboards-new/briefs').then(r => json<{ id: string; brief: ExplanationBrief }[]>(r)),
   /** Points for the brief from what the video explains, written by a fast model; nothing is saved. */
   suggest: (request: BriefSuggestRequest) => fetch('/api/storyboards-new/suggest', send('POST', request)).then(r => json<BriefSuggestion>(r)),
+  /** Parse a PowerPoint (.pptx) file buffer sent as base64 into a structured presentation attachment. */
+  parsePresentation: (payload: { filename: string; data: string }) => fetch('/api/storyboards-new/presentation', send('POST', payload)).then(r => json<{ ok: boolean; presentation: PresentationAttachment }>(r)),
 };
 
 /** A finding to add, settle, reopen or remove (tools/plan-review.ts). */

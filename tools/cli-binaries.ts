@@ -33,14 +33,6 @@ export function getAppAuthDir(provider?: string): string {
   return target;
 }
 
-/**
- * Whether the user explicitly wants to use Docker for Claude isolation instead of native app isolation.
- * Defaults to false (native isolated profile). Set CLAUDE_FORCE_DOCKER=1 to opt into Docker.
- */
-export const isDockerPreferred = (): boolean =>
-  process.env.CLAUDE_FORCE_DOCKER === '1' ||
-  process.env.CLAUDE_FORCE_DOCKER === 'true' ||
-  Boolean(process.env.CLAUDE_DOCKER_IMAGE || process.env.CLAUDE_DOCKER_VOLUME);
 
 /**
  * Finds a CLI binary by searching:

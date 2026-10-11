@@ -68,7 +68,6 @@ const fail = (status: number, message: string) => Object.assign(new Error(messag
 /** The chat client for an engine; Codex answers JSON when asked to, and code in a fenced block otherwise. */
 function clientFor(r: LookRunRequest, json: boolean): ChatClient {
   if (r.engine === 'claude') return new NodeClaudeClient((r.effort ?? 'medium') as ClaudeEffort);
-  if (r.engine === 'claude-docker') return new NodeClaudeClient((r.effort ?? 'medium') as ClaudeEffort, true);
   if (r.engine === 'codex') return new NodeCodexClient((r.effort ?? 'medium') as CodexEffort, json);
   if (r.engine === 'gemini') return new NodeGeminiClient(json);
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');

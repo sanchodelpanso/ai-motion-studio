@@ -61,7 +61,7 @@ export async function specialistStatus(board: string): Promise<SpecialistStatus>
 
 /** The engine a review runs on: the one asked for, else the one that planned the board; Claude in place of Ollama. */
 function engineFor(doc: StoryboardDoc, run: SpecialistRun): { engine: ShotEngine; model: string; effort: string } {
-  const planned = ['claude', 'claude-docker', 'codex', 'gemini'].includes(doc.guidance?.engine ?? '') ? doc.guidance!.engine as ShotEngine : 'claude';
+  const planned = ['claude', 'codex', 'gemini'].includes(doc.guidance?.engine ?? '') ? doc.guidance!.engine as ShotEngine : 'claude';
   const engine = run.engine ?? planned, same = engine === doc.guidance?.engine;
   return {
     engine,

@@ -4,7 +4,6 @@ import { tr } from '../i18n/index.ts';
 
 const PROVIDER_NAMES: Record<ProviderStatus['id'], string> = {
   claude: 'Claude',
-  'claude-docker': 'Claude',
   codex: 'Codex',
   gemini: 'Gemini',
 };

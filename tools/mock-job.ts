@@ -40,7 +40,6 @@ const fail = (status: number, message: string) => Object.assign(new Error(messag
 
 function clientFor(engine: ShotEngine, effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'low') as ClaudeEffort);
-  if (engine === 'claude-docker') return new NodeClaudeClient((effort ?? 'low') as ClaudeEffort, true);
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'low') as CodexEffort);
   if (engine === 'gemini') return new NodeGeminiClient();
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');

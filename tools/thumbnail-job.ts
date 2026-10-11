@@ -29,7 +29,6 @@ const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slic
 
 function clientFor(engine: ThumbnailRequest['engine'], effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
-  if (engine === 'claude-docker') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, true);
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, false);
   if (engine === 'gemini') return new NodeGeminiClient(false);
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');

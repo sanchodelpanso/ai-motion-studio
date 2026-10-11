@@ -349,6 +349,21 @@ export interface BriefFact { statement: string; source?: string; status: 'checke
 
 export type HookMode = 'auto' | 'supplied' | 'none';
 
+export interface PresentationSlide {
+  number: number;
+  title: string;
+  bullets: string[];
+  notes?: string;
+  text: string;
+}
+
+export interface PresentationAttachment {
+  filename: string;
+  slideCount: number;
+  slides: PresentationSlide[];
+  summaryText: string;
+}
+
 /** What a video is to explain and to whom: the New storyboard form, kept on the board planned from it. */
 export interface ExplanationBrief {
   topic: string;
@@ -365,6 +380,8 @@ export interface ExplanationBrief {
   hook?: { mode: HookMode; text?: string };
   minutes: number;
   language?: string;
+  /** PowerPoint presentation outline attached to guide the video plan. */
+  presentation?: PresentationAttachment;
   /** A question the viewer should be able to answer afterwards. Never sent to the planner; shown at review. */
   check?: { question: string; reasoning?: string };
 }

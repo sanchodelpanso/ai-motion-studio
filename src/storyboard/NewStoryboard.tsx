@@ -9,7 +9,7 @@ import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent } from 'react';
 import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
 import LookPreview from '../looks/LookPreview.tsx';
-import { boardApi, newBoardApi, type BoardDone, type BoardJob, type BriefPoints, type BriefSuggestion, type StoryboardSummary } from './api.ts';
+import { boardApi, newBoardApi, type BoardDone, type BoardJob, type BriefPoints, type BriefSuggestion, type PresentationAttachment, type StoryboardSummary } from './api.ts';
 import { ENGINE_LABEL, EngineMenu, EngineNote, store, useEngine } from './engine.tsx';
 import { BOARD_MINUTES } from './generate.ts';
 import { took, usd } from './run-state.tsx';
@@ -115,10 +115,11 @@ interface Draft {
   profile: string; audience: string; points: Points; buildsOn: string[];
   hook: HookMode; hookText: string; question: string; reasoning: string;
   looks: { look: string; version: string }[];
+  presentation?: PresentationAttachment;
 }
 const EMPTY: Draft = {
   topic: '', minutes: 3, language: 'English', target: '', profile: '', audience: '', points: emptyPoints(), buildsOn: [],
-  hook: 'auto', hookText: '', question: '', reasoning: '', looks: [],
+  hook: 'auto', hookText: '', question: '', reasoning: '', looks: [], presentation: undefined,
 };
 
 /** The draft kept in this browser; the dialog's topic carries over to a first one. */
@@ -143,6 +144,7 @@ function draftOf(b: ExplanationBrief, keep: Draft): Draft {
       facts: (b.facts ?? []).map(f => point(f.statement, { ...(f.source && { source: f.source }), checked: f.status === 'checked' })),
     },
     hook: b.hook?.mode ?? 'auto', hookText: b.hook?.text ?? '', question: b.check?.question ?? '', reasoning: b.check?.reasoning ?? '',
+    presentation: b.presentation ?? keep.presentation,
   };
 }
 
@@ -163,6 +165,7 @@ function briefOf(d: Draft): ExplanationBrief {
     hook: { mode: d.hook, ...(d.hook === 'supplied' && { text: d.hookText.trim() }) },
     minutes: d.minutes,
     ...(d.language.trim() && { language: d.language.trim() }),
+    ...(d.presentation && { presentation: d.presentation }),
     ...(d.question.trim() && { check: { question: d.question.trim(), ...(d.reasoning.trim() && { reasoning: d.reasoning.trim() }) } }),
   };
 }
@@ -351,6 +354,11 @@ export default function NewStoryboardPage() {
   const [suggesting, setSuggesting] = useState<number | null>(null);
   const [suggested, setSuggested] = useState<BriefSuggestion | null>(null);
   const [now, setNow] = useState(Date.now());
+  const [uploadingPpt, setUploadingPpt] = useState(false);
+  const [pptDragging, setPptDragging] = useState(false);
+  const [pptError, setPptError] = useState('');
+  const [showSlidesModal, setShowSlidesModal] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   // Writing needs no tools, so any local model will do.
   const choice = useEngine({ tools: false });
   const state = useBoardJob(useCallback((name: string) => { location.href = `/storyboard.html?board=${encodeURIComponent(name)}`; }, []));
@@ -402,7 +410,18 @@ export default function NewStoryboardPage() {
       facts: draft.points.facts.filter(p => p.text.trim()).map(p => ({ statement: p.text.trim(), ...(p.source && { source: p.source }) })),
     };
     try {
-      const s = await newBoardApi.suggest({ topic: draft.topic, ...(draft.audience.trim() && { audience: draft.audience.trim() }), minutes: draft.minutes, language: draft.language, ...(draft.buildsOn.length && { buildsOn: draft.buildsOn }), current, engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) });
+      const s = await newBoardApi.suggest({
+        topic: draft.topic,
+        ...(draft.audience.trim() && { audience: draft.audience.trim() }),
+        minutes: draft.minutes,
+        language: draft.language,
+        ...(draft.presentation && { presentation: draft.presentation }),
+        ...(draft.buildsOn.length && { buildsOn: draft.buildsOn }),
+        current,
+        engine: choice.engine,
+        model: choice.model,
+        ...(choice.effort && { effort: choice.effort }),
+      });
       const ai = (texts: string[]) => texts.map(t => point(t, { ai: true }));
       // Suggested facts are the model's, not checked: they go to the planner as supplied until you tick them.
       setPoints(all => ({
@@ -412,6 +431,63 @@ export default function NewStoryboardPage() {
       setSuggested(s);
     } catch (e) { setError((e as Error).message); }
     finally { setSuggesting(null); }
+  };
+
+  const handlePptFile = async (file: File) => {
+    if (!file) return;
+    if (!/\.pptx$/i.test(file.name)) {
+      setPptError(tr('Please attach a modern PowerPoint presentation in .pptx format.'));
+      return;
+    }
+    setPptError('');
+    setUploadingPpt(true);
+    try {
+      const reader = new FileReader();
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        reader.onload = () => resolve(reader.result as string);
+        reader.onerror = () => reject(new Error('Failed to read file.'));
+        reader.readAsDataURL(file);
+      });
+      const res = await newBoardApi.parsePresentation({ filename: file.name, data: dataUrl });
+      if (res.ok && res.presentation) {
+        set({
+          presentation: res.presentation,
+          ...(draft.topic.trim().length < 8 && res.presentation.slides[0]?.title && {
+            topic: res.presentation.slides[0].title,
+          }),
+        });
+        setSaid(`Attached presentation “${res.presentation.filename}” (${res.presentation.slideCount} slides).`);
+      }
+    } catch (e) {
+      setPptError((e as Error).message);
+    } finally {
+      setUploadingPpt(false);
+    }
+  };
+
+  const handlePptDrop = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setPptDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) void handlePptFile(file);
+  };
+
+  const fillFromPresentation = () => {
+    if (!draft.presentation) return;
+    const p = draft.presentation;
+    const title = p.slides[0]?.title ?? p.filename.replace(/\.pptx$/i, '');
+    const overview = p.slides.slice(1, 5).map(s => s.title).filter(Boolean);
+    const newTopic = draft.topic.trim().length >= 8 ? draft.topic : `${title}: ${overview.join(', ')}`;
+    const slideBullets = p.slides.flatMap(s => s.bullets).filter(b => b.length > 8 && b.length < 140);
+    const factsToAdd = slideBullets.slice(0, 5).map(b => point(b, { source: p.filename, checked: true }));
+
+    setPoints(cur => ({
+      ...cur,
+      objective: cur.objective.length ? cur.objective : [point(`Explain ${title} and its core ideas`)],
+      facts: [...cur.facts, ...factsToAdd.filter(f => !cur.facts.some(x => x.text === f.text))],
+    }));
+    set({ topic: newTopic });
+    setSaid(tr('Filled brief points from presentation slides.'));
   };
   const suggestions = ALL.reduce((n, s) => n + draft.points[s].filter(p => p.ai).length, 0);
   const settle = (keep: boolean) => setPoints(all => Object.fromEntries(ALL.map(s => [s, !all[s].some(p => p.ai) ? all[s] : keep ? all[s].map(({ ai: _, ...p }) => p) : all[s].filter(p => !p.ai)])) as Points);
@@ -431,7 +507,9 @@ export default function NewStoryboardPage() {
     setError('');
     try {
       await state.start({
-        prompt: draft.topic, minutes: draft.minutes, brief: briefOf(draft), ...(draft.target && { target: draft.target }), ...(draft.looks.length && { looks: draft.looks }),
+        prompt: draft.topic, minutes: draft.minutes, brief: briefOf(draft),
+        ...(draft.presentation && { presentation: draft.presentation }),
+        ...(draft.target && { target: draft.target }), ...(draft.looks.length && { looks: draft.looks }),
         engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }),
       });
     } catch (e) { setError((e as Error).message); }
@@ -480,6 +558,76 @@ export default function NewStoryboardPage() {
                 <textarea rows={4} maxLength={MAX_TOPIC_CHARS} value={draft.topic} disabled={busy} onChange={e => set({ topic: e.target.value })} autoFocus
                   placeholder={tr('e.g. How a hash table finds a value in one step, and what a collision costs. A whole plan or script can be pasted in too.')} />
               </label>
+
+              {/* PowerPoint Presentation Attachment Area */}
+              <div className="vfield">
+                <span className="field-label">{tr('PowerPoint presentation')}</span>
+                {!draft.presentation ? (
+                  <div
+                    className={`ppt-dropzone${pptDragging ? ' dragging' : ''}`}
+                    onDragOver={e => { e.preventDefault(); setPptDragging(true); }}
+                    onDragLeave={() => setPptDragging(false)}
+                    onDrop={handlePptDrop}>
+                    <input
+                      type="file"
+                      ref={fileInputRef}
+                      accept=".pptx"
+                      style={{ display: 'none' }}
+                      onChange={e => { const f = e.target.files?.[0]; if (f) void handlePptFile(f); }}
+                    />
+                    <button
+                      type="button"
+                      className="btn-ppt-upload"
+                      disabled={busy || uploadingPpt}
+                      onClick={() => fileInputRef.current?.click()}>
+                      {uploadingPpt ? tr('Reading PowerPoint…') : tr('📊 Attach PowerPoint presentation (.pptx)')}
+                    </button>
+                    <span className="hint">{tr('Drop a .pptx slide deck here to base the video plan on its slides.')}</span>
+                    {pptError && <span className="error">{pptError}</span>}
+                  </div>
+                ) : (
+                  <div className="ppt-attached-card">
+                    <div className="ppt-icon-col">
+                      <span className="ppt-badge">PPTX</span>
+                    </div>
+                    <div className="ppt-info-col">
+                      <div className="ppt-filename">{draft.presentation.filename}</div>
+                      <div className="ppt-meta">
+                        {draft.presentation.slideCount} {tr('slides extracted')}
+                        {draft.presentation.slides[0]?.title && ` · “${draft.presentation.slides[0].title}”`}
+                      </div>
+                    </div>
+                    <div className="ppt-actions-col">
+                      <button
+                        type="button"
+                        className="btn-sm"
+                        disabled={busy}
+                        onClick={() => setShowSlidesModal(true)}
+                        title={tr('Preview presentation slides')}>
+                        {tr('View slides')}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-sm"
+                        disabled={busy}
+                        onClick={fillFromPresentation}
+                        title={tr('Populate topic and points from slides')}>
+                        ✦ {tr('Use slides for brief')}
+                      </button>
+                      <button
+                        type="button"
+                        className="chip-icon"
+                        disabled={busy}
+                        onClick={() => set({ presentation: undefined })}
+                        title={tr('Remove presentation')}
+                        aria-label={tr('Remove presentation')}>
+                        ×
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <div className="new-row">
                 <div className="vfield">
                   <span className="field-label">{tr('Length')}</span>
@@ -487,8 +635,40 @@ export default function NewStoryboardPage() {
                     {BOARD_MINUTES.map(m => <button key={m} type="button" role="radio" aria-checked={draft.minutes === m} disabled={busy} onClick={() => set({ minutes: m })}>{m} {tr('min')}</button>)}
                   </div>
                 </div>
-                <label className="vfield"><span className="field-label">{tr('Language')}</span>
-                  <input value={draft.language} disabled={busy} onChange={e => set({ language: e.target.value })} /></label>
+                <div className="vfield">
+                  <span className="field-label">{tr('Language')}</span>
+                  <div className="lang-selector-group">
+                    <div className="seg-btns" role="radiogroup" aria-label={tr('Language')}>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={draft.language === 'English'}
+                        disabled={busy}
+                        onClick={() => set({ language: 'English' })}>
+                        English
+                      </button>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={draft.language === 'Ukrainian' || draft.language === 'Українська'}
+                        disabled={busy}
+                        onClick={() => set({ language: 'Ukrainian' })}>
+                        🇺🇦 Українська
+                      </button>
+                    </div>
+                    {draft.language !== 'English' && draft.language !== 'Ukrainian' && draft.language !== 'Українська' && (
+                      <input
+                        value={draft.language}
+                        disabled={busy}
+                        style={{ width: '130px' }}
+                        onChange={e => set({ language: e.target.value })}
+                      />
+                    )}
+                  </div>
+                  {(draft.language === 'Ukrainian' || draft.language === 'Українська') && (
+                    <span className="hint-uk">🇺🇦 План, дикторський текст та підписи створюватимуться українською мовою.</span>
+                  )}
+                </div>
               </div>
               <div className="new-suggest">
                 <button type="button" className="go" disabled={!topicReady || busy || suggesting !== null || !choice.ready} onClick={suggest}>
@@ -597,6 +777,39 @@ export default function NewStoryboardPage() {
           </aside>
         </div>
       </div>
+
+      {showSlidesModal && draft.presentation && (
+        <div className="slides-modal-backdrop" onClick={() => setShowSlidesModal(false)}>
+          <div className="slides-modal" onClick={e => e.stopPropagation()}>
+            <div className="slides-modal-head">
+              <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--text)' }}>
+                📊 {draft.presentation.filename} ({draft.presentation.slideCount} {tr('slides extracted')})
+              </h3>
+              <button type="button" className="chip-icon" onClick={() => setShowSlidesModal(false)} title={tr('Close')}>×</button>
+            </div>
+            <div className="slides-modal-body">
+              {draft.presentation.slides.map(slide => (
+                <div key={slide.number} className="slide-item-card">
+                  <div className="slide-item-title">
+                    <span className="slide-num-pill">#{slide.number}</span>
+                    {slide.title}
+                  </div>
+                  {!!slide.bullets.length && (
+                    <ul className="slide-item-bullets">
+                      {slide.bullets.map((b, idx) => <li key={idx}>{b}</li>)}
+                    </ul>
+                  )}
+                  {slide.notes && (
+                    <div className="slide-item-notes">
+                      <strong>Notes:</strong> {slide.notes}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

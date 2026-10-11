@@ -2,20 +2,30 @@
 // English text; a string with no translation shows in English. Changing the language reloads the page, so labels
 // computed once (module constants) follow it too.
 import { RU } from './ru.ts';
+import { UK } from './uk.ts';
 
-export type Lang = 'en' | 'ru';
-export const LANGS: { id: Lang; name: string }[] = [{ id: 'en', name: 'English' }, { id: 'ru', name: 'Русский' }];
+export type Lang = 'en' | 'uk' | 'ru';
+export const LANGS: { id: Lang; name: string }[] = [
+  { id: 'en', name: 'English' },
+  { id: 'uk', name: 'Українська' },
+  { id: 'ru', name: 'Русский' },
+];
 
 const KEY = 'ems.lang';
 
 function readLang(): Lang {
-  try { return localStorage.getItem(KEY) === 'ru' ? 'ru' : 'en'; } catch { return 'en'; }
+  try {
+    const val = localStorage.getItem(KEY);
+    return val === 'uk' ? 'uk' : val === 'ru' ? 'ru' : 'en';
+  } catch {
+    return 'en';
+  }
 }
 
 export const lang: Lang = typeof window === 'undefined' ? 'en' : readLang();
 if (typeof document !== 'undefined') document.documentElement.lang = lang;
 
-const DICTS: Record<Lang, Record<string, string> | null> = { en: null, ru: RU };
+const DICTS: Record<Lang, Record<string, string> | null> = { en: null, ru: RU, uk: UK };
 
 /** The interface text for this English text; {name} placeholders are filled from vars. */
 export function tr(en: string, vars?: Record<string, string | number>): string {

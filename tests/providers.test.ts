@@ -41,10 +41,6 @@ test('a run that fails on a limit marks the provider until a later run succeeds'
 test('sign-in commands are fixed per provider, and quote a path with spaces', () => {
   assert.equal(loginCommand('codex').endsWith(' login'), true);
   assert.match(loginCommand('claude'), / auth login$/);
-  assert.match(loginCommand('claude-docker'), /auth login$/);
-  process.env.CLAUDE_FORCE_DOCKER = '1';
-  try { assert.match(loginCommand('claude-docker'), /npm run claude:docker$/); }
-  finally { delete process.env.CLAUDE_FORCE_DOCKER; }
   assert.match(loginCommand('gemini'), /Login with Google/);
   const keep = process.env.CODEX_BIN;
   process.env.CODEX_BIN = "/opt/it's here/codex";

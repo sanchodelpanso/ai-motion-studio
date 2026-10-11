@@ -8,7 +8,7 @@ import { blenderStatus, liveBlenderStatus } from '../tools/blender.ts';
 const args = process.argv.slice(2);
 const flag = (f: string) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : undefined; };
 const positional = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--'));
-const ENGINES: BuildEngine[] = ['ollama', 'claude', 'claude-docker', 'codex', 'gemini'];
+const ENGINES: BuildEngine[] = ['ollama', 'claude', 'codex', 'gemini'];
 
 async function main() {
   const prompt = positional.join(' ').trim();
@@ -18,7 +18,7 @@ async function main() {
   }
   const engine = (flag('--engine') ?? 'claude') as BuildEngine;
   if (!ENGINES.includes(engine)) { console.error(`--engine must be one of ${ENGINES.join(', ')}`); return 1; }
-  const model = flag('--model') ?? (engine === 'claude' || engine === 'claude-docker' ? 'sonnet' : engine === 'codex' || engine === 'gemini' ? 'default' : 'qwen3-coder:30b');
+  const model = flag('--model') ?? (engine === 'claude' ? 'sonnet' : engine === 'codex' || engine === 'gemini' ? 'default' : 'qwen3-coder:30b');
 
   const live = args.includes('--live');
   const status = live ? await liveBlenderStatus() : await blenderStatus();

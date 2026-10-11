@@ -94,11 +94,7 @@ test('logs tokens per request and enforces the daily and job limits', async () =
   }
 });
 
-test('the Docker account runs the CLI through docker with the auth volume, per call', () => {
-  assert.equal(claudeCommand().bin, process.env.CLAUDE_BIN, 'the default is the host binary');
-  Object.assign(process.env, { CLAUDE_DOCKER_IMAGE: 'img', CLAUDE_DOCKER_VOLUME: 'vol' });
-  try {
-    assert.equal(claudeCommand().prefix.length, 0, 'the image alone does not switch the host account to Docker');
-    assert.deepEqual(claudeCommand(true), { bin: 'docker', prefix: ['run', '--rm', '-i', '--init', '--add-host', 'host.docker.internal:host-gateway', '-v', 'vol:/home/node/.claude', 'img'] });
-  } finally { delete process.env.CLAUDE_DOCKER_IMAGE; delete process.env.CLAUDE_DOCKER_VOLUME; }
+test('claudeCommand returns the resolved CLI binary', () => {
+  assert.equal(claudeCommand().bin, process.env.CLAUDE_BIN);
+  assert.equal(claudeCommand().prefix.length, 0);
 });
