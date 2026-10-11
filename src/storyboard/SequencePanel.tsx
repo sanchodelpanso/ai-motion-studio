@@ -2,6 +2,7 @@
 // camera move carries from one shot into the next. One run builds or revises all of it (or the shots picked),
 // and a render cuts it into each scene's take, which the storyboard, the cards and the video export play.
 import { tr } from '../i18n/index.ts';
+import { isClaude } from '../agents/engines.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MAX_SEQUENCE_FRAMES, TAKE_PRESETS, blenderShotApi, sequenceApi, sequenceBudget, shotApi, type SequenceStatus, type ShotEngine, type ShotVersion, type TakeDone, type TakeJob } from './api.ts';
 import { ENGINE_LABEL, EngineNote, store, useEngine } from './engine.tsx';
@@ -310,7 +311,7 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
             : <button className="go" onClick={() => build()} disabled={!!job || !ready || !blender?.ready || !!renderHere} title={renderHere ? tr('The whole video is rendering: wait for it or cancel it first') : undefined}>{canRestyle && restyle ? `Restyle the whole video: ${RESTYLE_LABEL[restyle].toLowerCase()}` : `${built && !fresh ? 'Revise' : 'Build'} ${works.length ? scope(works) : 'the whole video'} in Blender${sending.length ? ` · ${sending.length} note${sending.length === 1 ? '' : 's'}` : ''}`}</button>}
           {(built || begun) && !busy && !(canRestyle && restyle) && <label className="check"><input type="checkbox" checked={fresh} onChange={e => setFresh(e.target.checked)} disabled={!!job} /> {tr('Start over')}</label>}
           {busy && <span className="hint">{ENGINE_LABEL[job.engine]} {job.model} · {scope(job.shots)} · {took(elapsed)}</span>}
-          {!busy && !job && engine === 'claude' && <span className="hint">{tr('Claude stops at')} {usd(sequenceBudget(count))} {tr('at most for this run.')}</span>}
+          {!busy && !job && isClaude(engine) && <span className="hint">{tr('Claude stops at')} {usd(sequenceBudget(count))} {tr('at most for this run.')}</span>}
           {otherIndex >= 0 && <span className="hint">{tr('Building shot')} {pad2(otherIndex + 1)} · <button className="quiet" onClick={() => onSeek(otherIndex)}>{tr('Go to it')}</button></span>}
           {job?.look && <span className="hint">{tr('Testing the look (Look, below)')}</span>}
         </div>

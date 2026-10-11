@@ -33,6 +33,7 @@ const publicJob = ({ controller: _, ...j }: Live): BoardJob => j;
 
 function clientFor(r: BoardJobRequest): ChatClient {
   if (r.engine === 'claude') return new NodeClaudeClient((r.effort ?? 'medium') as ClaudeEffort);
+  if (r.engine === 'claude-docker') return new NodeClaudeClient((r.effort ?? 'medium') as ClaudeEffort, true);
   if (r.engine === 'codex') return new NodeCodexClient((r.effort ?? 'medium') as CodexEffort);
   if (r.engine === 'gemini') return new NodeGeminiClient();
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');

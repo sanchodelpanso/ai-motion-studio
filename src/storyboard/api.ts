@@ -12,10 +12,10 @@ import type { SpecialistKind, SpecialistRun, SpecialistStatus } from './speciali
 
 /** The Plan tab's review state: the specialists' reviews and the plans regenerated from accepted notes. */
 export type ReviewStatus = SpecialistStatus & RegenerationStatus;
-export interface RegenerateRequest { engine?: 'claude' | 'codex'; model?: string; effort?: string; extra?: string }
+export interface RegenerateRequest { engine?: Exclude<ShotEngine, 'ollama'>; model?: string; effort?: string; extra?: string }
 import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, ProductionTarget, RestyleLayer, RevisionLog, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
 
-export type ShotEngine = 'ollama' | 'claude' | 'codex' | 'gemini';
+export type ShotEngine = import('../agents/engines.ts').EngineId;
 
 export interface StoryboardSummary { name: string; title: string; scenes: number; shots: number; error?: string }
 

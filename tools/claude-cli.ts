@@ -1,5 +1,6 @@
 import { observedChat } from '../src/agents/telemetry.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
+import { tracked } from './provider-health.ts';
 // Runs the local Claude Code CLI (`claude -p`) as a plain text generator: no tools, no MCP servers,
 // no skills, no saved session, in an empty working directory so no project instructions are loaded.
 import { execFile, spawn } from 'node:child_process';
@@ -15,23 +16,23 @@ const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
 /** Per-call spending cap passed to the CLI (override with CLAUDE_MAX_BUDGET_USD). */
 const maxBudget = () => process.env.CLAUDE_MAX_BUDGET_USD || '2';
 
+export const DOCKER_IMAGE = () => process.env.CLAUDE_DOCKER_IMAGE || 'cs-motion-claude';
+export const DOCKER_VOLUME = () => process.env.CLAUDE_DOCKER_VOLUME || 'cs-motion-claude-auth';
+
 /**
- * With CLAUDE_DOCKER_IMAGE set, the CLI runs in a container whose credentials live in a named volume
- * (a second account, separate from the host login). Text generation only: cli-agent.ts keeps using the host binary.
+ * `docker`: run the CLI in the container, whose credentials live in a named volume (a second account,
+ * separate from the host login). It is chosen per request, so both accounts can work at once.
  */
-export function claudeCommand(): { bin: string; prefix: string[] } {
-  const image = process.env.CLAUDE_DOCKER_IMAGE;
-  if (!image) return { bin: claudeBin(), prefix: [] };
-  const volume = process.env.CLAUDE_DOCKER_VOLUME || 'cs-motion-claude-auth';
+export function claudeCommand(docker = false): { bin: string; prefix: string[] } {
+  if (!docker) return { bin: claudeBin(), prefix: [] };
+  const image = DOCKER_IMAGE(), volume = DOCKER_VOLUME();
   const env = ['CLAUDE_CODE_MAX_OUTPUT_TOKENS'].filter(k => process.env[k]).flatMap(k => ['-e', k]);
   // host.docker.internal is how an MCP bridge on the host is reached (see mcp-bridge.ts); Docker Desktop has it built in.
   return { bin: process.env.CLAUDE_DOCKER_BIN || 'docker', prefix: ['run', '--rm', '-i', '--init', '--add-host', 'host.docker.internal:host-gateway', '-v', `${volume}:/home/node/.claude`, ...env, image] };
 }
 
-/** True when the CLI runs in the container, so anything it must reach on the host goes through a bridge. */
-export const inDocker = () => !!process.env.CLAUDE_DOCKER_IMAGE;
 /** Which login a request used, for the usage log. */
-export const usageAccount = () => inDocker() ? (process.env.CLAUDE_DOCKER_VOLUME || 'docker') : 'host';
+export const usageAccount = (docker: boolean) => docker ? DOCKER_VOLUME() : 'host';
 
 // Variables that describe an enclosing Claude Code session. When the dev server is started from inside
 // Claude Code they would confuse the child; auth and config variables are kept.
@@ -81,10 +82,10 @@ const limitsOf = (r: RateLimitInfo): ClaudeLimits => ({
  * The subscription's meters now, without spending a request's worth: a one-word request on the smallest model,
  * stopped as soon as the CLI reports the meters (they come before any answer).
  */
-export async function probeLimits(): Promise<ClaudeLimits | null> {
+export async function probeLimits(docker = false): Promise<ClaudeLimits | null> {
   await mkdir(WORKDIR, { recursive: true });
   return new Promise(resolve => {
-    const { bin, prefix } = claudeCommand();
+    const { bin, prefix } = claudeCommand(docker);
     const child = spawn(bin, [...prefix, '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--model', 'claude-haiku-4-5-20251001', '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence'], { cwd: WORKDIR, env: childEnv(), stdio: ['pipe', 'pipe', 'ignore'] });
     let buffer = '', done = false;
     const end = (v: ClaudeLimits | null) => { if (done) return; done = true; child.kill('SIGTERM'); resolve(v); };
@@ -104,14 +105,14 @@ export async function probeLimits(): Promise<ClaudeLimits | null> {
 }
 
 /** Run one turn and report simplified events: text as it streams, a thinking marker, then the result. */
-export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort: ClaudeEffort; job?: string; signal?: AbortSignal; onEvent?(e: ClaudeStreamEvent): void; onThinking?(delta: string): void }): Promise<Done> {
+export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort: ClaudeEffort; job?: string; docker?: boolean; signal?: AbortSignal; onEvent?(e: ClaudeStreamEvent): void; onThinking?(delta: string): void }): Promise<Done> {
   const args = claudeArgs(turn, opts.model, opts.effort);
   const job = opts.job ?? process.env.CLAUDE_JOB ?? '';
   assertWithinLimits(job);
-  const { bin, prefix } = claudeCommand();
+  const { bin, prefix } = claudeCommand(opts.docker);
   await mkdir(WORKDIR, { recursive: true });
   const started = performance.now();
-  return new Promise<Done>((resolve, reject) => {
+  return tracked(opts.docker ? 'claude-docker' : 'claude', new Promise<Done>((resolve, reject) => {
     const child = spawn(bin, [...prefix, ...args], { cwd: WORKDIR, env: childEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
     let buffer = '', stderr = '', settled = false, thinking = false, limits: ClaudeLimits | undefined;
     const finish = (fn: () => void) => { if (!settled) { settled = true; fn(); } };
@@ -133,7 +134,7 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
       }
       if (e.type === 'result') {
         logUsage({
-          ts: Date.now(), account: usageAccount(),
+          ts: Date.now(), account: usageAccount(!!opts.docker),
           model: opts.model, effort: opts.effort, job, input: e.usage?.input_tokens ?? 0, output: e.usage?.output_tokens ?? 0,
           cacheWrite: e.usage?.cache_creation_input_tokens ?? 0, cacheRead: e.usage?.cache_read_input_tokens ?? 0,
           cost: e.total_cost_usd ?? 0, seconds: (e.duration_api_ms ?? 0) / 1000, ok: !e.is_error && e.subtype === 'success',
@@ -168,12 +169,12 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
     });
     child.stdin.on('error', () => { /* the process may exit before reading its input; reported on close */ });
     child.stdin.end(`${JSON.stringify({ type: 'user', message: { role: 'user', content: turn.content } })}\n`);
-  });
+  }));
 }
 
 /** ChatClient for Node scripts (storyboard and look jobs); the browser uses ClaudeCliClient through the dev server. */
 export class NodeClaudeClient implements ChatClient {
-  constructor(private effort: ClaudeEffort = 'medium') {}
+  constructor(private effort: ClaudeEffort = 'medium', private docker = false) {}
 
   chat(req: ChatRequest): Promise<ChatResult> {
     return observedChat('claude', req, request => this.chatUnobserved(request));
@@ -182,7 +183,7 @@ export class NodeClaudeClient implements ChatClient {
   private async chatUnobserved(req: ChatRequest): Promise<ChatResult> {
     let text = '', thinking = '';
     const done = await runClaude(toClaudeTurn(req.messages), {
-      model: req.model, effort: this.effort, signal: req.signal,
+      model: req.model, effort: this.effort, docker: this.docker, signal: req.signal,
       onThinking: delta => { thinking += delta; req.onThinking?.(delta, thinking); },
       onEvent: e => {
         if (e.type === 'thinking') req.onStatus?.('thinking');

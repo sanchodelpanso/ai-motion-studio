@@ -10,6 +10,7 @@ import {
   type CodexEffort, type CodexModel, type CodexStatus, type CodexStreamEvent, type CodexTurn,
 } from '../src/agents/codex.ts';
 import type { ChatClient, ChatRequest, ChatResult } from '../src/agents/ollama.ts';
+import { tracked } from './provider-health.ts';
 
 export const codexBin = () => process.env.CODEX_BIN || 'codex';
 const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
@@ -102,7 +103,7 @@ export async function runCodex(turn: CodexTurn, opts: {
   const started = performance.now();
 
   try {
-    return await new Promise<Done>((resolve, reject) => {
+    return await tracked('codex', new Promise<Done>((resolve, reject) => {
       const child = spawn(codexBin(), args, { cwd: workdir, env: childEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
       let buffer = '', stderr = '', content = '', outputTokens = 0, settled = false, thinking = false;
       const finish = (fn: () => void) => { if (!settled) { settled = true; fn(); } };
@@ -149,7 +150,7 @@ export async function runCodex(turn: CodexTurn, opts: {
       });
       child.stdin.on('error', () => { /* close reports an early exit */ });
       child.stdin.end(turn.prompt);
-    });
+    }));
   } finally {
     await rm(workdir, { recursive: true, force: true });
   }

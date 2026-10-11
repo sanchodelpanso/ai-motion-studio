@@ -8,6 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { CODEX_DEFAULT_MODEL } from '../src/agents/codex.ts';
+import { isClaude } from '../src/agents/engines.ts';
 import type { ChatMessage } from '../src/agents/ollama.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
@@ -65,15 +66,15 @@ async function readyNotes(board: string): Promise<SentNote[]> {
     notes.map(n => ({ review: review.id, note: n.id, kind: n.kind, severity: n.severity, scenes: n.scenes, problem: n.problem, fix: n.fix })));
 }
 
-export interface RegenerateRun { engine?: 'claude' | 'codex'; model?: string; effort?: string; extra?: string }
+export interface RegenerateRun { engine?: Exclude<ShotEngine, 'ollama'>; model?: string; effort?: string; extra?: string }
 
 /** The engine it runs on: the one asked for, else the one that planned the board, as it planned it. */
 function engineFor(doc: StoryboardDoc, run: RegenerateRun): { engine: ShotEngine; model: string; effort: string } {
-  const planned = doc.guidance?.engine === 'claude' || doc.guidance?.engine === 'codex' ? doc.guidance.engine : 'claude';
+  const planned = ['claude', 'claude-docker', 'codex', 'gemini'].includes(doc.guidance?.engine ?? '') ? doc.guidance!.engine as ShotEngine : 'claude';
   const engine = run.engine ?? planned, same = engine === doc.guidance?.engine;
   return {
     engine,
-    model: run.model ?? (same ? doc.guidance?.model : undefined) ?? (engine === 'claude' ? 'opus' : CODEX_DEFAULT_MODEL),
+    model: run.model ?? (same ? doc.guidance?.model : undefined) ?? (isClaude(engine) ? 'opus' : CODEX_DEFAULT_MODEL),
     effort: run.effort ?? (same ? doc.guidance?.effort : undefined) ?? 'medium',
   };
 }

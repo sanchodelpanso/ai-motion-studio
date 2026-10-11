@@ -18,7 +18,7 @@ import { connectBlenderTools } from './blender-agent.ts';
 import { BLENDER_SHOT_MCP } from './blender-shot-agent.ts';
 import { renderBlend, renderSetup } from './blender-shot-render.ts';
 import { SHOT_ENV, type ShotSetup } from './blender-shot-store.ts';
-import { runClaudeAgent, runGeminiAgent, runCodexAgent } from './cli-agent.ts';
+import { agentRunner } from './cli-agent.ts';
 import { reviewLook } from './look-review.ts';
 import { imageType } from './mesh-store.ts';
 import { runToolAgent } from './mcp-agent.ts';
@@ -131,7 +131,7 @@ export async function runLookTest(o: LookOptions): Promise<LookResult> {
       });
       return { text: r.text, calls: r.calls, cost: undefined as number | undefined };
     }
-    const cli = o.engine === 'claude' ? runClaudeAgent : o.engine === 'gemini' ? runGeminiAgent : runCodexAgent;
+    const cli = agentRunner(o.engine);
     const r = await cli({
       server: { ...BLENDER_SHOT_MCP, env: { ...BLENDER_SHOT_MCP.env, ...env } }, system, prompt,
       model: o.model, effort: o.effort ?? 'medium', budget: lookBudget(o.moments.length), signal: o.signal, onEvent: o.onEvent, onProgress: o.onProgress,

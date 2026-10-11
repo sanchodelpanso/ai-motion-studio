@@ -7,6 +7,7 @@
 // the same way (several on one set of stills, built once), and the one the director likes is applied to the Art
 // direction field.
 import { tr } from '../i18n/index.ts';
+import { isClaude } from '../agents/engines.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from './scenes-api.ts';
 import { LOOK_PRESETS, lookApi, lookBudget, shotApi, variantsApi, type ShotEngine, type VariantsDone, type VariantsJob } from './api.ts';
@@ -288,7 +289,7 @@ export default function LookTestPanel({ doc, artDirection, playhead, onPatch, on
           ? <button className="go stop" onClick={stop}>{tr('Stop')}</button>
           : <button className="go" onClick={() => test()} disabled={!!job || !ready || !moments.length}>{tr('Test the art direction above ·')} {moments.length} {tr('still')}{moments.length === 1 ? '' : 's'}</button>}
         {busy && <span className="hint">{testing ? `“${testing.name}”${job.batch ? ` (${job.batch.index} of ${job.batch.of})` : ''} · ` : ''}{ENGINE_LABEL[job.engine]} {job.model} · {took(elapsed)}</span>}
-        {!job && engine === 'claude' && <span className="hint">{tr('Claude stops at')} {usd(lookBudget(moments.length))} {tr('at most.')}</span>}
+        {!job && isClaude(engine) && <span className="hint">{tr('Claude stops at')} {usd(lookBudget(moments.length))} {tr('at most.')}</span>}
         {job && !busy && <span className="hint">{tr('A shot or the whole video is being built: a test starts when it is done.')}</span>}
       </div>
       {error && <p className="error">{error}</p>}
@@ -357,7 +358,7 @@ export default function LookTestPanel({ doc, artDirection, playhead, onPatch, on
             <button type="button" className="quiet" onClick={() => test(untested)} disabled={!!job || !ready || !moments.length}
               title={tr('The first builds the stills, every next one restyles them: the sets are built once')}>{tr('Test the')} {untested.length} {tr('untested on these frames')}</button>
           )}
-          {untested.length > 1 && !busy && engine === 'claude' && <span className="hint">{tr('Each stops at')} {usd(lookBudget(moments.length))} {tr('at most; all but the first only restyle.')}</span>}
+          {untested.length > 1 && !busy && isClaude(engine) && <span className="hint">{tr('Each stops at')} {usd(lookBudget(moments.length))} {tr('at most; all but the first only restyle.')}</span>}
         </div>
       </div>
 

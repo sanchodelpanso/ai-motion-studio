@@ -2,16 +2,23 @@
 // with its model and effort. The choice is remembered, and each engine is checked once so the picker can say
 // which are usable before a run fails on one.
 import { tr } from '../i18n/index.ts';
-import { useEffect, useState, useSyncExternalStore } from 'react';
-import { CLAUDE_EFFORTS, CLAUDE_MODELS, ClaudeCliClient, cliAtLeast } from '../agents/claude.ts';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { CLAUDE_EFFORTS, CLAUDE_MODELS, cliAtLeast } from '../agents/claude.ts';
+import { ENGINE_IDS, isClaude } from '../agents/engines.ts';
+import { providersApi, type ProviderLimits, type ProviderStatus } from '../agents/providers.ts';
 import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, CODEX_MODELS, CodexCliClient, codexModelsOf, type CodexModel } from '../agents/codex.ts';
 import { GEMINI_DEFAULT_MODEL, GEMINI_MODELS, GeminiCliClient } from '../agents/gemini.ts';
 import { OllamaClient, pickDefaultModel, type OllamaModel } from '../agents/ollama.ts';
 import type { ShotEngine } from './api.ts';
 
-interface Connection { state: 'checking' | 'ok' | 'down'; version?: string; error?: string }
+interface Connection {
+  state: 'checking' | 'ok' | 'down' | 'login' | 'limited' | 'missing';
+  version?: string; error?: string; account?: string; command?: string; canOpenTerminal?: boolean; limits?: ProviderLimits;
+  /** A sign-in window was opened and the app is waiting for it to finish. */
+  waiting?: boolean;
+}
 
-export const ENGINE_LABEL: Record<ShotEngine, string> = { claude: 'Claude', codex: 'Codex', gemini: 'Gemini', ollama: 'Local' };
+export const ENGINE_LABEL: Record<ShotEngine, string> = { codex: 'Codex', gemini: 'Gemini', claude: 'Claude (local)', 'claude-docker': 'Claude (Docker)', ollama: 'Ollama' };
 
 const KEYS = {
   engine: 'cs-motion.storyboard.engine',
@@ -76,10 +83,21 @@ interface PickerState {
   ollamaModel: string; setOllamaModel(m: string): void;
   ollamaModels: OllamaModel[];
   connection: Connection;
+  /** Every engine's state, for the badges beside the engine buttons. */
+  connections: Record<ShotEngine, Connection>;
+  /** Open the provider's sign-in (or Docker set-up) and wait for it to finish. */
+  signIn(id: ShotEngine): void;
+  /** Check every provider again now. */
+  refresh(): void;
   claudeTooOld: boolean;
   /** Only tool-calling Ollama models are offered. */
   tools: boolean;
 }
+
+const fromStatus = (s: ProviderStatus): Connection => ({
+  state: s.state === 'ready' ? 'ok' : s.state, ...(s.version && { version: s.version }), ...(s.detail && { error: s.detail }),
+  ...(s.account && { account: s.account }), ...(s.command && { command: s.command }), ...(s.canOpenTerminal && { canOpenTerminal: true }), ...(s.limits && { limits: s.limits }),
+});
 
 /** `tools`: the run calls tools (a shot build), so only Ollama models that make tool calls will do. */
 export function useEngine({ tools }: { tools: boolean }): EngineChoice {
@@ -88,57 +106,107 @@ export function useEngine({ tools }: { tools: boolean }): EngineChoice {
   // What this Codex sign-in can use, as its CLI lists them; a model it lacks fails the run.
   const [codexModels, setCodexModels] = useState<readonly CodexModel[]>(CODEX_MODELS);
   const [ollamaModels, setOllamaModels] = useState<OllamaModel[]>([]);
-  const [conn, setConn] = useState<Record<ShotEngine, Connection>>({ claude: { state: 'checking' }, codex: { state: 'checking' }, gemini: { state: 'checking' }, ollama: { state: 'checking' } });
+  const [conn, setConn] = useState<Record<ShotEngine, Connection>>({
+    codex: { state: 'checking' }, gemini: { state: 'checking' }, claude: { state: 'checking' }, 'claude-docker': { state: 'checking' }, ollama: { state: 'checking' },
+  });
+
+  const loadProviders = useCallback(async (fresh = false) => {
+    try {
+      const all = await providersApi.status(fresh);
+      setConn(cur => {
+        const next = { ...cur };
+        for (const s of all) next[s.id] = { ...fromStatus(s), ...(cur[s.id].waiting && s.state !== 'ready' && { waiting: true }) };
+        return next;
+      });
+      const codex = all.find(s => s.id === 'codex');
+      if (codex?.state === 'ready') {
+        const offered = codexModelsOf(await new CodexCliClient().status());
+        setCodexModels(offered);
+        setCodexModel(current => offered.some(m => m.id === current) ? current : CODEX_DEFAULT_MODEL);
+      }
+      return all;
+    } catch (e) {
+      setConn(cur => Object.fromEntries(Object.entries(cur).map(([k, v]) => [k, k === 'ollama' ? v : { state: 'down', error: (e as Error).message }])) as Record<ShotEngine, Connection>);
+      return [];
+    }
+  }, [setCodexModel]);
 
   useEffect(() => {
-    const check = async (which: ShotEngine, probe: () => Promise<Connection>) => {
-      try { const c = await probe(); setConn(all => ({ ...all, [which]: c })); }
-      catch (e) { setConn(all => ({ ...all, [which]: { state: 'down', error: (e as Error).message } })); }
-    };
-    check('claude', async () => { const s = await new ClaudeCliClient().status(); return s.available ? { state: 'ok', version: s.version } : { state: 'down', error: s.error }; });
-    check('codex', async () => {
-      const s = await new CodexCliClient().status(), offered = codexModelsOf(s);
-      setCodexModels(offered);
-      setCodexModel(current => offered.some(m => m.id === current) ? current : CODEX_DEFAULT_MODEL);
-      return s.available ? { state: 'ok', version: s.version } : { state: 'down', error: s.error };
-    });
-    check('gemini', async () => { const s = await new GeminiCliClient().status(); return s.available ? { state: 'ok', version: s.version } : { state: 'down', error: s.error }; });
-    check('ollama', async () => {
-      const client = new OllamaClient(), models = (await client.models()).filter(m => !tools || m.capabilities.includes('tools'));
-      setOllamaModels(models);
-      setOllamaModel(current => models.some(m => m.name === current) ? current : pickDefaultModel(models));
-      // MLX models run without Ollama; its version is only shown when it is up.
-      const version = await client.version().catch(() => 'MLX only');
-      return { state: 'ok', version };
-    });
-  }, [tools]);
+    void loadProviders();
+    (async () => {
+      try {
+        const client = new OllamaClient(), models = (await client.models()).filter(m => !tools || m.capabilities.includes('tools'));
+        setOllamaModels(models);
+        setOllamaModel(current => models.some(m => m.name === current) ? current : pickDefaultModel(models));
+        // MLX models run without Ollama; its version is only shown when it is up.
+        const version = await client.version().catch(() => 'MLX only');
+        setConn(all => ({ ...all, ollama: { state: 'ok', version } }));
+      } catch (e) { setConn(all => ({ ...all, ollama: { state: 'down', error: `Ollama is not running. Start it with "ollama serve". (${(e as Error).message})` } })); }
+    })();
+  }, [tools, loadProviders, setOllamaModel]);
 
-  const model = engine === 'claude' ? claudeModel : engine === 'codex' ? codexModel : engine === 'gemini' ? geminiModel : ollamaModel;
+  // After a sign-in window is opened, look again every few seconds until the provider is usable (or give up).
+  const waitFor = useRef<{ id: ShotEngine; until: number } | null>(null);
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(async () => {
+      const w = waitFor.current;
+      if (!w) return;
+      if (Date.now() > w.until) { waitFor.current = null; setConn(c => ({ ...c, [w.id]: { ...c[w.id], waiting: false } })); return; }
+      const all = await loadProviders(true);
+      if (all.find(s => s.id === w.id)?.state === 'ready') { waitFor.current = null; tick(n => n + 1); }
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [loadProviders]);
+
+  const signIn = useCallback(async (id: ShotEngine) => {
+    if (id === 'ollama') return;
+    setConn(c => ({ ...c, [id]: { ...c[id], waiting: true } }));
+    waitFor.current = { id, until: Date.now() + 5 * 60_000 };
+    const r = await providersApi.login(id).catch(e => ({ ok: false, command: '', opened: false, error: (e as Error).message }));
+    if (!r.ok) { waitFor.current = null; setConn(c => ({ ...c, [id]: { ...c[id], waiting: false, error: r.error ?? 'Could not open a terminal.' } })); }
+    else if (!r.opened) setConn(c => ({ ...c, [id]: { ...c[id], command: r.command } }));
+  }, []);
+
+  const model = isClaude(engine) ? claudeModel : engine === 'codex' ? codexModel : engine === 'gemini' ? geminiModel : ollamaModel;
   const connection = conn[engine];
-  const claudeTooOld = engine === 'claude' && connection.state === 'ok' && !cliAtLeast(connection.version, CLAUDE_MODELS.find(m => m.id === claudeModel)?.minVersion);
+  const claudeTooOld = isClaude(engine) && connection.state === 'ok' && !cliAtLeast(connection.version, CLAUDE_MODELS.find(m => m.id === claudeModel)?.minVersion);
   return {
     engine, model,
-    ...(engine === 'claude' && { effort: claudeEffort }), ...(engine === 'codex' && { effort: codexEffort }),
+    ...(isClaude(engine) && { effort: claudeEffort }), ...(engine === 'codex' && { effort: codexEffort }),
     vision: engine !== 'ollama' || !!ollamaModels.find(m => m.name === model)?.capabilities.includes('vision'),
     ready: connection.state === 'ok' && !!model && !claudeTooOld,
     picker: {
       engine, setEngine, claudeModel, setClaudeModel, claudeEffort, setClaudeEffort, codexModel, setCodexModel, codexEffort, setCodexEffort,
-      codexModels, geminiModel, setGeminiModel, ollamaModel, setOllamaModel, ollamaModels, connection, claudeTooOld, tools,
+      codexModels, geminiModel, setGeminiModel, ollamaModel, setOllamaModel, ollamaModels, connection, connections: conn, signIn,
+      refresh: () => { void loadProviders(true); }, claudeTooOld, tools,
     },
   };
 }
 
+const BADGE: Partial<Record<Connection['state'], string>> = { login: 'sign in', limited: 'limit', missing: 'set up', down: 'off' };
+const pct = (n: number) => `${Math.round(n * 100)}%`;
+
 /** The engine, model and effort pickers, and why the chosen engine cannot be used when it cannot. */
 /** `engines`: the ones this run can use, when not every engine will do. */
-export function EnginePicker({ choice, disabled, engines = ['claude', 'codex', 'gemini', 'ollama'] }: { choice: EngineChoice; disabled?: boolean; engines?: readonly ShotEngine[] }) {
+export function EnginePicker({ choice, disabled, engines = ENGINE_IDS }: { choice: EngineChoice; disabled?: boolean; engines?: readonly ShotEngine[] }) {
   const p = choice.picker, { connection } = p;
+  const label = ENGINE_LABEL[p.engine];
+  const fixable = p.engine !== 'ollama' && ['login', 'missing', 'down'].includes(connection.state);
+  const action = connection.state === 'login' ? tr('Sign in') : tr('Set up');
   return (
     <>
       <div className="engine">
         <div className="seg-btns" role="radiogroup" aria-label={tr('Engine')}>
-          {engines.map(e => <button key={e} type="button" role="radio" aria-checked={p.engine === e} disabled={disabled} onClick={() => p.setEngine(e)}>{ENGINE_LABEL[e]}</button>)}
+          {engines.map(e => {
+            const c = p.connections[e], badge = BADGE[c.state];
+            return <button key={e} type="button" role="radio" aria-checked={p.engine === e} disabled={disabled} onClick={() => p.setEngine(e)}
+              className={`eng-${c.state}`} title={c.state === 'ok' ? `${ENGINE_LABEL[e]} ${c.version ?? ''}` : c.error ?? c.state}>
+              <span className="eng-dot" aria-hidden="true" />{ENGINE_LABEL[e]}{badge && <span className="eng-badge">{tr(badge)}</span>}
+            </button>;
+          })}
         </div>
-        {p.engine === 'claude' && <>
+        {isClaude(p.engine) && <>
           <select aria-label={tr('Claude model')} value={p.claudeModel} onChange={e => p.setClaudeModel(e.target.value)} disabled={disabled}>
             {CLAUDE_MODELS.map(m => <option key={m.id} value={m.id} disabled={connection.state === 'ok' && !cliAtLeast(connection.version, m.minVersion)}>{m.label} · {m.note}</option>)}
           </select>
@@ -158,11 +226,27 @@ export function EnginePicker({ choice, disabled, engines = ['claude', 'codex', '
           </select>
         )}
         <span className={`conn ${connection.state}`} title={connection.error}>
-          {connection.state === 'ok' ? `${ENGINE_LABEL[p.engine]} ${connection.version ?? ''}` : connection.state === 'checking' ? tr('Checking…') : `${ENGINE_LABEL[p.engine]} unavailable`}
+          {connection.state === 'ok'
+            ? `${label} ${connection.version ?? ''}${connection.account ? ` · ${connection.account}` : ''}`
+            : connection.state === 'checking' ? tr('Checking…')
+            : connection.state === 'limited' ? `${label} ${tr('is out of allowance')}`
+            : connection.state === 'login' ? `${label} ${tr('is signed out')}` : `${label} ${tr('unavailable')}`}
         </span>
+        {connection.state === 'ok' && connection.limits && isClaude(p.engine) && (
+          <span className="conn" title={tr('Share of the plan\'s allowance used')}>{tr('5 h')} {pct(connection.limits.session)} · {tr('week')} {pct(connection.limits.week)}</span>
+        )}
+        <button type="button" className="eng-refresh" onClick={p.refresh} title={tr('Check the providers again')} aria-label={tr('Check the providers again')}>↻</button>
       </div>
       {p.claudeTooOld && <p className="error">{tr('This Claude Code is too old for')} {p.claudeModel}{tr('. Update it, or pick another model.')}</p>}
-      {connection.state === 'down' && connection.error && <p className="hint">{connection.error}</p>}
+      {connection.state === 'limited' && <p className="error">{connection.error ?? tr('The allowance is used up for now.')} {tr('Pick another engine, or wait for it to reset.')}</p>}
+      {fixable && (
+        <div className="eng-fix">
+          <p className="hint">{connection.error}</p>
+          <button type="button" onClick={() => p.signIn(p.engine)} disabled={disabled || connection.waiting}>{connection.waiting ? tr('Waiting for sign-in…') : action}</button>
+          {connection.command && <p className="hint">{tr('Or run this in a terminal:')} <code>{connection.command}</code></p>}
+        </div>
+      )}
+      {connection.state === 'down' && p.engine === 'ollama' && connection.error && <p className="hint">{connection.error}</p>}
     </>
   );
 }
@@ -188,7 +272,7 @@ export function EngineNote({ choice, engines }: { choice: EngineChoice; engines?
       <p className="hint engine-note">{tr('Runs on')} {describe(choice)} {tr('· change it in the top bar')}</p>
       {!allowed && <p className="error">{tr('This run can\'t use')} {ENGINE_LABEL[choice.engine]}{tr('. Pick')} {engines!.map(e => ENGINE_LABEL[e]).join(' or ')} {tr('in the top bar.')}</p>}
       {choice.picker.claudeTooOld && <p className="error">{tr('This Claude Code is too old for')} {choice.model}{tr('. Update it, or pick another model in the top bar.')}</p>}
-      {connection.state === 'down' && <p className="error">{ENGINE_LABEL[choice.engine]} {tr('is unavailable')}{connection.error ? `: ${connection.error}` : ''}.</p>}
+      {['down', 'missing', 'login', 'limited'].includes(connection.state) && <p className="error">{ENGINE_LABEL[choice.engine]} {connection.state === 'login' ? tr('is signed out') : connection.state === 'limited' ? tr('is out of allowance') : tr('is unavailable')}{connection.error ? `: ${connection.error}` : ''}</p>}
     </>
   );
 }

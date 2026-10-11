@@ -17,6 +17,7 @@
 // it loads every .jsonl of that folder, so nothing else goes there), heldout.jsonl (for tools/distill/eval.ts) and
 // manifest.json (where each record came from).
 import { createHash } from 'node:crypto';
+import { isClaude } from '../../src/agents/engines.ts';
 import { readFileSync } from 'node:fs';
 import { appendFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -64,7 +65,7 @@ for (const file of (await readdir(libDir)).filter(f => f.endsWith('.json'))) {
   const look = JSON.parse(await readFile(path.join(libDir, file), 'utf8')) as LibraryLook;
   for (const v of look.versions ?? []) {
     const sketch = v.sketch;
-    if (!sketch || sketch.engine !== 'claude') continue;
+    if (!sketch || !isClaude(sketch.engine)) continue;
     const doc = showcaseDoc(look, v);
     v.applications.forEach((a, index) => {
       const code = sketch.scenes[a.id];
@@ -80,7 +81,7 @@ const boardDir = path.join(ROOT, 'storyboards');
 for (const file of (await readdir(boardDir)).filter(f => f.endsWith('.json'))) {
   const doc = JSON.parse(await readFile(path.join(boardDir, file), 'utf8')) as StoryboardDoc;
   for (const look of (doc.looks2d ?? []) as Look2D[]) {
-    if (look.engine !== 'claude' || !look.style) continue;
+    if (!isClaude(look.engine) || !look.style) continue;
     const lookDoc: StoryboardDoc = { ...doc, look: { notes: look.notes, refs: look.refs, ...(look.spec && { spec: look.spec }) } };
     const shots = look.staging === 'free' ? look.direction?.scenes : undefined;
     doc.scenes.forEach((s, index) => {

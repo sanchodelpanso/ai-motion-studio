@@ -6,7 +6,7 @@ import { readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runClaudeAgent } from '../tools/cli-agent.ts';
+import { agentRunner } from '../tools/cli-agent.ts';
 import { openMcpBridge } from '../tools/mcp-bridge.ts';
 import { SCENE_MCP } from '../tools/shot-agent.ts';
 
@@ -47,7 +47,7 @@ test('in Docker the agent is started through docker run with the server bridged 
     CLAUDE_DOCKER_BIN: fileURLToPath(new URL('./fixtures/fake-claude-agent.mjs', import.meta.url)),
   });
   try {
-    await runClaudeAgent({ server: SCENE_MCP, system: 's', prompt: 'p', model: 'sonnet', effort: 'low' });
+    await agentRunner('claude-docker')({ server: SCENE_MCP, system: 's', prompt: 'p', model: 'sonnet', effort: 'low' });
     const argv: string[] = JSON.parse(await readFile(log, 'utf8'));
     assert.deepEqual(argv.slice(0, 2), ['run', '--rm']);
     assert.equal(argv.at(-1) === undefined, false);

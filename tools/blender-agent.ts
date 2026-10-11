@@ -10,12 +10,12 @@ import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import type { BuildMode } from '../src/agents/blender.ts';
 import type { MeshFile } from '../src/mesh/mesh-file.ts';
-import { BLENDER_MCP, LIVE_BLENDER_MCP, runClaudeAgent, runGeminiAgent, runCodexAgent, type McpServerSpec } from './cli-agent.ts';
+import { BLENDER_MCP, LIVE_BLENDER_MCP, agentRunner, type McpServerSpec } from './cli-agent.ts';
 import { imageType, listMeshes } from './mesh-store.ts';
 import { runToolAgent, type AgentEvent } from './mcp-agent.ts';
 import { ROOT } from './scene-store.ts';
 
-export type BuildEngine = 'ollama' | 'claude' | 'codex' | 'gemini';
+export type BuildEngine = import('../src/agents/engines.ts').EngineId;
 
 /**
  * Which Blender the model talks to. "headless" is this project's own server, which starts and owns a
@@ -164,7 +164,7 @@ export async function runBlenderBuild(o: BuildOptions): Promise<BuildResult> {
       });
       return { text: r.text, calls: r.calls, cost: undefined as number | undefined };
     }
-    const cli = o.engine === 'claude' ? runClaudeAgent : o.engine === 'gemini' ? runGeminiAgent : runCodexAgent;
+    const cli = agentRunner(o.engine);
     const r = await cli({
       server, system, prompt: task,
       model: o.model, effort: o.effort ?? 'medium', signal: o.signal, onEvent: o.onEvent,

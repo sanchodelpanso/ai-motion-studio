@@ -27,7 +27,7 @@ const REPAIRS = 2;
 /** Look references a scene being restyled sees; the style sees them all. */
 const SCENE_REFS = 2;
 /** Scenes drawn at once: a local model has one GPU. */
-const AT_ONCE: Record<ShotEngine, number> = { claude: 3, codex: 3, gemini: 3, ollama: 1 };
+const AT_ONCE: Record<ShotEngine, number> = { claude: 3, 'claude-docker': 3, codex: 3, gemini: 3, ollama: 1 };
 
 interface Live extends AnimaticJob { controller: AbortController; cost: number }
 
@@ -39,6 +39,7 @@ const strip = ({ previous: _, ...a }: Animatic): Omit<Animatic, 'previous'> => a
 
 function clientFor(engine: ShotEngine, effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
+  if (engine === 'claude-docker') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, true);
   // Code comes back in a fenced block, not as JSON.
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, false);
   if (engine === 'gemini') return new NodeGeminiClient(false);

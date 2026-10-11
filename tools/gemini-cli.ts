@@ -11,6 +11,7 @@ import path from 'node:path';
 import { GEMINI_DEFAULT_MODEL, toGeminiTurn, type GeminiStatus, type GeminiStreamEvent, type GeminiTurn } from '../src/agents/gemini.ts';
 import type { ChatClient, ChatRequest, ChatResult } from '../src/agents/ollama.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
+import { tracked } from './provider-health.ts';
 
 export const geminiBin = () => process.env.GEMINI_BIN || 'gemini';
 const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
@@ -99,7 +100,7 @@ export async function runGemini(turn: GeminiTurn, opts: {
   const prompt = refs.length ? `${turn.prompt}\n\nReference pictures: ${refs.join(' ')}` : turn.prompt;
   const started = performance.now();
   try {
-    return await new Promise((resolve, reject) => {
+    return await tracked('gemini', new Promise<Extract<GeminiStreamEvent, { type: 'done' }>>((resolve, reject) => {
       const child = spawn(geminiBin(), args, { cwd: dir, env: geminiEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
       let buffer = '', stderr = '', content = '', settled = false, thinking = false;
       const finish = (fn: () => void) => { if (!settled) { settled = true; fn(); } };
@@ -143,7 +144,7 @@ export async function runGemini(turn: GeminiTurn, opts: {
       });
       child.stdin.on('error', () => { /* close reports an early exit */ });
       child.stdin.end(prompt);
-    });
+    }));
   } finally {
     await rm(dir, { recursive: true, force: true }).catch(() => undefined);
   }

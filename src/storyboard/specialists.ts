@@ -178,7 +178,7 @@ export interface SpecialistStatus {
 }
 
 /** Run one specialist, or all. Left out, the engine is the one that planned the board (Claude when it was Ollama). */
-export interface SpecialistRun { kind?: SpecialistKind; engine?: 'claude' | 'codex'; model?: string; effort?: string }
+export interface SpecialistRun { kind?: SpecialistKind; engine?: Exclude<import('../agents/engines.ts').EngineId, 'ollama'>; model?: string; effort?: string }
 
 const ROLE: Record<SpecialistKind, string> = {
   opening: `You are the opening specialist on a team that plans short explainer videos. A planner has written the whole plan; you review only its opening: the first scene, as a viewer meets it in the seconds after pressing play, and how it hands over to the second scene. Where it falls short, you rewrite the first scene.

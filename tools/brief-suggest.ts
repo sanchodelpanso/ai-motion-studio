@@ -114,7 +114,7 @@ export function suggestBrief(request: BriefSuggestRequest): Promise<BriefSuggest
     if (request.engine === 'ollama') client = new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
     else if (request.engine === 'codex') client = new NodeCodexClient((request.effort ?? 'medium') as any);
     else if (request.engine === 'gemini') client = new NodeGeminiClient();
-    else client = new NodeClaudeClient((request.effort ?? 'medium') as any);
+    else client = new NodeClaudeClient((request.effort ?? 'medium') as any, request.engine === 'claude-docker');
 
     const started = Date.now();
     const messages: ChatMessage[] = [{ role: 'system', content: SYSTEM }, { role: 'user', content: userPrompt(request, await earlierVideos(request.buildsOn)) }];

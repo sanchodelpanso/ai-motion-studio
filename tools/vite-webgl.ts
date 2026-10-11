@@ -10,7 +10,7 @@ import { cancelWebgl, runningRender, startWebgl, webglStatus } from './webgl-job
 import { deleteRender, parseSource, sourceOf } from './webgl-store.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 
-const ENGINES = ['claude', 'codex', 'gemini', 'ollama'];
+const ENGINES = ['claude', 'claude-docker', 'codex', 'gemini', 'ollama'];
 const PICTURE = /^data:image\/(png|jpeg);base64,/;
 const MAX_FRAME_CHARS = 1_000_000;
 

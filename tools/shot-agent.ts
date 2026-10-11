@@ -11,7 +11,7 @@ import type { ChatClient } from '../src/agents/ollama.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { SHOT_SYSTEM, referenceCaptions, shotBrief, type ShotReferences } from '../src/storyboard/prompt.ts';
 import { parseGaps, shotName, type StoryboardDoc } from '../src/storyboard/types.ts';
-import { tsServer, runClaudeAgent, runGeminiAgent, runCodexAgent, type McpServerSpec } from './cli-agent.ts';
+import { tsServer, agentRunner, type McpServerSpec } from './cli-agent.ts';
 import { imageType } from './mesh-store.ts';
 import { connectSceneTools, runToolAgent } from './mcp-agent.ts';
 import { ROOT, SCENES_DIR, listScenes, scenePath } from './scene-store.ts';
@@ -108,7 +108,7 @@ export async function runShotBuild(o: ShotOptions): Promise<ShotResult> {
       });
       return { text: r.text, calls: r.calls, cost: undefined as number | undefined };
     }
-    const cli = o.engine === 'claude' ? runClaudeAgent : o.engine === 'gemini' ? runGeminiAgent : runCodexAgent;
+    const cli = agentRunner(o.engine);
     const r = await cli({ server: { ...SCENE_MCP, env }, system: SHOT_SYSTEM, prompt: brief, model: o.model, effort: o.effort ?? 'medium', signal: o.signal, onEvent: o.onEvent, onProgress: o.onProgress });
     return { text: r.text, calls: r.calls, cost: r.cost };
   };

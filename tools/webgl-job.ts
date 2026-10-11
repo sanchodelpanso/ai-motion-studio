@@ -40,6 +40,7 @@ const picture = (dataUrl: string) => dataUrl.replace(/^data:image\/\w+;base64,/,
 
 function clientFor(engine: string, effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
+  if (engine === 'claude-docker') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, true);
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, true);
   if (engine === 'gemini') return new NodeGeminiClient(true);
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
