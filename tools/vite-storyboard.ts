@@ -35,6 +35,7 @@ import { cancelVariantsJob, startVariantsJob, variantsJobStatus } from './look-v
 import { runningShotJob, startLookBatch, startLookJob, startSequenceJob, startShotJob, cancelShotJob, shotJobStatus, type LookJobInput } from './shot-job.ts';
 import { listStoryboards, readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
 import { parsePptx } from './pptx.ts';
+import { draftSources, scaleDraftSource } from './board-sources.ts';
 
 const ENGINES: ShotEngine[] = ['ollama', 'claude', 'codex', 'gemini'];
 const bad = (message: string) => Object.assign(new Error(message), { status: 400 });
@@ -183,6 +184,11 @@ export function storyboardApi(): Plugin {
             if (wrong.length) return reply(res, 400, { error: wrong.join(' ') });
             return reply(res, 200, await suggestBrief(body));
           }
+          if (url.startsWith('/api/storyboards-new/presentation/picture') && req.method === 'POST') {
+            // The page's scaled copy of a picture of the deck just attached, in place of the original.
+            const src = new URL(req.url ?? '', 'http://127.0.0.1').searchParams.get('src') ?? '';
+            return reply(res, 200, { path: await scaleDraftSource(src, await readBinaryBody(req, 20_000_000)) });
+          }
           if (url === '/api/storyboards-new/presentation' && req.method === 'POST') {
             try {
               const contentType = req.headers['content-type'] ?? '';
@@ -203,7 +209,7 @@ export function storyboardApi(): Plugin {
               }
 
               if (!buffer.length) return reply(res, 400, { error: 'Empty presentation file.' });
-              const presentation = await parsePptx(buffer, filename);
+              const presentation = await parsePptx(buffer, filename, await draftSources(buffer));
               return reply(res, 200, { ok: true, presentation });
             } catch (err) {
               return reply(res, 400, { error: (err as Error).message });

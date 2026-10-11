@@ -3,7 +3,7 @@
 // camera, how each beat is staged and what it opens and closes on. 2D production reads it in place of the
 // sketch mock, which stays for review only: the director never gets the mock's plan, frames or code.
 import type { LookApplication } from '../looks/library.ts';
-import { lookLines } from './animatic.ts';
+import { lookLines, subjectSection } from './animatic.ts';
 import { contentHash } from './mock-plan.ts';
 import { beatsOf, durationOf, narrationLine, pad2, timecode, type LookSpec, type StoryboardDoc } from './types.ts';
 
@@ -47,7 +47,12 @@ export interface Direction {
 }
 
 /** The look as the director reads it. */
-export interface DirectedLook { name: string; notes: string; spec?: LookSpec; pictures: number; examples?: LookApplication[] }
+export interface DirectedLook {
+  name: string; notes: string; spec?: LookSpec; pictures: number; examples?: LookApplication[];
+  /** Pictures of the subject attached after the look's: the source slides, and which slide each is from. */
+  subjects?: { count: number; key: string };
+}
+
 
 const CANVAS = `- HTML Canvas 2D on a 1600 × 900 frame, title safe x 80–1520, y 45–855; a kit of shapes, arrows, kinetic type, textures and grain.
 - camera() pans and zooms a flat plane: push in, pull out, pan. Isometric, cutaway or pseudo-3D only as drawing.
@@ -56,7 +61,9 @@ const CANVAS = `- HTML Canvas 2D on a 1600 × 900 frame, title safe x 80–1520,
 export const DIRECTOR_SYSTEM = `You are the visual director of a short explainer video. The explanation is accepted: what each scene teaches, its narration, its beats and their times, the words on screen and what each scene must keep true. The art direction is chosen. You decide how the video is shown in that look, so that it is visually interesting and every frame still explains.
 
 Rules:
-- Depict each entity once, in the look, and reuse that depiction in every scene. A state change shows as a change to the same depiction. Prefer a picture that fits both what the entity means and the look (a desk, a warehouse, lockers, a conveyor, cards…) over a labelled box, when it reads at once.
+- Depict each entity once, in the look, and reuse that depiction in every scene. A state change shows as a change to the same depiction.
+- The look decides how things are drawn (palette, line, shading, texture, projection, type, and how attention, labels and links are shown), never what they are. A thing with a real form the audience knows (an organ, a cell, a molecule, a body, a device, a building) is drawn as itself: its true silhouette, proportions and parts, simplified and rendered in the look's hand, so a specialist in the subject recognises it at once. Never replace it with a primitive solid or with the objects the look's references and showcase drew for their own subjects.
+- An abstract idea (a process, a quantity, a relation, a risk) gets a picture from the subject's own world that shows what it means, when one reads at once, rather than a labelled box; otherwise a plain shape in the look.
 - Choose each scene's view from what its purpose needs: an overview to set up; a cutaway to show what is inside; a close-up for a detail that matters; a comparison side by side; a process for a flow; an interface view where the real interface is the evidence. Vary the view where the idea changes; there is no quota of angles.
 - Each beat has one thing to look at: its attention target. Stage the beat so the eye goes there, with restraint. A beat adds no event, label or motion the plan does not have.
 - Every label, number and sign gets clear space of its own.
@@ -91,8 +98,9 @@ export function directorPrompt(doc: StoryboardDoc, look: DirectedLook): string {
     doc.legend.length ? `## Colour language (each colour means one thing in every scene)\n${doc.legend.map(l => `- ${l.label}`).join('\n')}` : '',
     doc.production?.continuity?.length ? `## Continuity rules from the plan\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
     `## The medium\n${CANVAS}`,
-    `## The look: ${look.name}\n${[look.notes.trim(), look.spec ? lookLines(look.spec, doc.legend).join('\n') : ''].filter(Boolean).join('\n\n') || 'None written.'}${look.pictures ? `\nThe ${look.pictures === 1 ? 'picture attached is its look reference' : `${look.pictures} pictures attached are its look references`}.` : ''}`,
-    look.examples?.length ? `## How this look has shown other subjects (examples of depiction, not of this video)\n${look.examples.map(a => `- ${a.title} (${a.perspective}): ${a.brief}`).join('\n')}` : '',
+    `## The look: ${look.name}\n${[look.notes.trim(), look.spec ? lookLines(look.spec, doc.legend).join('\n') : ''].filter(Boolean).join('\n\n') || 'None written.'}${look.pictures ? `\nThe ${look.subjects ? 'first ' : ''}${look.pictures === 1 ? 'picture attached is its look reference' : `${look.pictures} pictures attached are its look references`}.` : ''}\nThis is how the look draws. Where it names objects of its own (props, stands, pipes, solids), they come from the subjects it was made for: at most ground and connectors here, never a stand-in for a thing of this video.`,
+    look.examples?.length ? `## How this look has shown other subjects (its treatment, not its objects: this video's things are drawn as themselves)\n${look.examples.map(a => `- ${a.title} (${a.perspective}): ${a.brief}`).join('\n')}` : '',
+    look.subjects?.count ? subjectSection(look.subjects, look.pictures) : '',
     `## The scenes\n${doc.scenes.map((_, i) => scene(i)).join('\n\n')}`,
     `## Reply
 {"vocabulary": [{"entity": "<entity id>", "depiction": "how the look draws it", "states": {"<state>": "how it shows"}}],

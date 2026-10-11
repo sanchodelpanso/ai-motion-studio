@@ -355,6 +355,10 @@ export interface PresentationSlide {
   bullets: string[];
   notes?: string;
   text: string;
+  /** The slide's pictures, kept with the storyboard's sources (storyboards/sources/<board>/…) and sized for a model, in the order the slide draws them. */
+  pictures?: string[];
+  /** The pictures' alt text, where the deck gives it. */
+  pictureAlts?: string[];
 }
 
 export interface PresentationAttachment {

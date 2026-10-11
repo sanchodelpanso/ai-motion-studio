@@ -20,6 +20,8 @@ export interface BoardRequest {
   brief?: ExplanationBrief;
   /** PowerPoint presentation attached to guide the video plan. */
   presentation?: PresentationAttachment;
+  /** The presentation's pictures attached to the request, when they are: which slide each is from, in words. */
+  slidePictures?: { count: number; key: string };
   /** The earlier videos the brief builds on: their titles and what they explained. */
   earlier?: { title: string; objective: string }[];
 }
@@ -138,7 +140,7 @@ export function boardPrompt(r: BoardRequest): string {
       : '';
   return [
     `Plan this video: ${(b?.topic ?? r.prompt).trim()}`,
-    pres && `ATTACHED POWERPOINT PRESENTATION ("${pres.filename}", ${pres.slideCount} slides):\n${pres.summaryText}\n\nPresentation Instructions:\n- Ground the video explanation in the presentation's structure, facts, and progression.\n- Adapt the slide material into spoken narration and animated visual beats suited for an engaging motion graphics video.`,
+    pres && `ATTACHED POWERPOINT PRESENTATION ("${pres.filename}", ${pres.slideCount} slides):\n${pres.summaryText}\n\nPresentation Instructions:\n- Ground the video explanation in the presentation's structure, facts, and progression.\n- Adapt the slide material into spoken narration and animated visual beats suited for an engaging motion graphics video.${r.slidePictures?.count ? `\n\nTHE SLIDES' PICTURES: the ${r.slidePictures.count === 1 ? 'picture attached is a picture' : `${r.slidePictures.count} pictures attached are the pictures`} from the slides, in order (${r.slidePictures.key}). They are source material as much as the notes, and where a slide has no text they are the slide: read their headings, statements, numbers, diagrams and citations, and what each diagram relates to what. Take the facts, the structure and the things they picture; name as entities the real things they show (say in "means" what each physically is), so the director depicts those. Their layout, colours and style are not the video's.` : ''}`,
     b && `AUDIENCE: ${b.audience.name}${about.length ? `\nAbout them:\n${listOf(about)}` : ''}\nThey know:\n${listOf(b.audience.knows) || '- Nothing stated: introduce what you rely on.'}\nNew to them:\n${listOf(b.audience.newTo) || '- Nothing stated.'}`,
     r.earlier?.length && `EARLIER VIDEOS THEY HAVE SEEN (what these explained counts as known; refer back to them where it helps):\n${r.earlier.map(e => `- ${e.title}${e.objective ? `: ${pointsOf(e.objective).join(' ')}` : ''}`).join('\n')}`,
     b && (objective.length ? `OBJECTIVE (what the viewer can explain afterwards):\n${listOf(objective)}` : 'OBJECTIVE: choose one that fits the topic and this audience, and state it in the lede.'),

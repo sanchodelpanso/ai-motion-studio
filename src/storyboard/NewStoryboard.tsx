@@ -14,6 +14,7 @@ import { ENGINE_LABEL, EngineMenu, EngineNote, store, useEngine } from './engine
 import { BOARD_MINUTES } from './generate.ts';
 import { took, usd } from './run-state.tsx';
 import { MAX_LOOK_PICKS, MAX_TOPIC_CHARS, pad2, pointsOf, type AudienceProfile, type ExplanationBrief, type HookMode, type ProductionTarget } from './types.ts';
+import { fitSlidePictures, pictureCount } from './slide-pictures.ts';
 
 const DRAFT = 'cs-motion.storyboard.new-brief';
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -449,13 +450,15 @@ export default function NewStoryboardPage() {
     try {
       const res = await newBoardApi.parsePresentation({ filename: file.name, file });
       if (res.ok && res.presentation) {
+        // Its pictures are scaled to what a model reads, so the planner and the director can be sent them.
+        const presentation = await fitSlidePictures(res.presentation), pictures = pictureCount(presentation);
         set({
-          presentation: res.presentation,
-          ...(draft.topic.trim().length < 8 && res.presentation.slides[0]?.title && {
-            topic: res.presentation.slides[0].title,
+          presentation,
+          ...(draft.topic.trim().length < 8 && presentation.slides[0]?.title && !/^Slide \d+$/.test(presentation.slides[0].title) && {
+            topic: presentation.slides[0].title,
           }),
         });
-        setSaid(`Attached presentation “${res.presentation.filename}” (${res.presentation.slideCount} slides).`);
+        setSaid(`Attached presentation “${presentation.filename}” (${presentation.slideCount} slides${pictures ? `, ${pictures} picture${pictures === 1 ? '' : 's'} the planner and the visual director will see` : ''}).`);
       }
     } catch (e) {
       setPptError((e as Error).message);
@@ -793,6 +796,11 @@ export default function NewStoryboardPage() {
                     <span className="slide-num-pill">#{slide.number}</span>
                     {slide.title}
                   </div>
+                  {!!slide.pictures?.length && (
+                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', margin: '8px 0' }}>
+                      {slide.pictures.map(src => <img key={src} src={`/${src}`} alt="" loading="lazy" style={{ maxHeight: '140px', maxWidth: '100%', borderRadius: '6px', border: '1px solid var(--line, rgba(128,128,128,.3))' }} />)}
+                    </div>
+                  )}
                   {!!slide.bullets.length && (
                     <ul className="slide-item-bullets">
                       {slide.bullets.map((b, idx) => <li key={idx}>{b}</li>)}

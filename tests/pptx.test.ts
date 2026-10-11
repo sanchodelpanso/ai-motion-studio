@@ -129,3 +129,35 @@ test('parsePptx handles Ukrainian slides and decks with media assets', async () 
   assert.deepEqual(result.slides[0].bullets, ['Кубіти та суперпозиція', 'Квантова заплутаність']);
   assert.match(result.summaryText, /Вступ до квантових обчислень/);
 });
+
+test('parsePptx keeps each slide\'s pictures in order, with their alt text, and leaves icons and vector art out', async () => {
+  const zip = new JSZip();
+  const big = (fill: number) => new Uint8Array(20_000).fill(fill);
+  zip.file('ppt/slides/slide1.xml', `<p:sld xmlns:a="a" xmlns:p="p" xmlns:r="r"><p:cSld><p:spTree>
+    <p:pic><p:nvPicPr><p:cNvPr id="2" name="Picture 1" descr="Liver &amp; gallbladder"/></p:nvPicPr><p:blipFill><a:blip r:embed="rId2"/></p:blipFill></p:pic>
+    <p:pic><p:nvPicPr><p:cNvPr id="3" name="Logo"/></p:nvPicPr><p:blipFill><a:blip r:embed="rId3"/></p:blipFill></p:pic>
+    <p:pic><p:nvPicPr><p:cNvPr id="4" name="Vector"/></p:nvPicPr><p:blipFill><a:blip r:embed="rId4"/></p:blipFill></p:pic>
+    <p:pic><p:nvPicPr><p:cNvPr id="5" name="Picture 2"/></p:nvPicPr><p:blipFill><a:blip r:embed="rId5"/></p:blipFill></p:pic>
+  </p:spTree></p:cSld></p:sld>`);
+  zip.file('ppt/slides/_rels/slide1.xml.rels', `<Relationships>
+    <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image1.png"/>
+    <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/logo.png"/>
+    <Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/art.emf"/>
+    <Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image2.jpeg"/>
+    <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+  </Relationships>`);
+  zip.file('ppt/media/image1.png', big(1));
+  zip.file('ppt/media/logo.png', new Uint8Array(900));
+  zip.file('ppt/media/art.emf', big(2));
+  zip.file('ppt/media/image2.jpeg', big(3));
+  const buffer = await zip.generateAsync({ type: 'uint8array' });
+
+  const kept: string[] = [];
+  const p = await parsePptx(buffer, 'deck.pptx', async (bytes, ext) => { kept.push(`${bytes[0]}.${ext}`); return `refs/p${kept.length}.${ext}`; });
+  assert.deepEqual(kept, ['1.png', '3.jpeg']);
+  assert.deepEqual(p.slides[0].pictures, ['refs/p1.png', 'refs/p2.jpeg']);
+  assert.deepEqual(p.slides[0].pictureAlts, ['Liver & gallbladder']);
+  assert.match(p.summaryText, /Pictures on this slide: 2 \(the slide's content is in its pictures\)\n- Picture: Liver & gallbladder/);
+  // Without somewhere to keep them, the deck is read as text alone, as before.
+  assert.equal((await parsePptx(buffer, 'deck.pptx')).slides[0].pictures, undefined);
+});

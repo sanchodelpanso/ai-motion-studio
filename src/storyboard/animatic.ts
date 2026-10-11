@@ -426,7 +426,7 @@ export function lookLines(spec: LookSpec, legend: StoryboardDoc['legend']): stri
     spec.camera && spec.camera.projection !== 'perspective' && `- Projection: ${spec.camera.projection}; draw floors, boxes and objects in it${spec.camera.note ? ` (${spec.camera.note})` : ''}`,
     spec.composition && `- Composition: ${spec.composition}`,
     spec.type && `- Type: ${spec.type}`,
-    spec.signatures.length && `- What makes it this look (every frame shows these):\n${spec.signatures.map(x => `  - ${x}`).join('\n')}`,
+    spec.signatures.length && `- What makes it this look (every frame shows these in how it is drawn; objects named here are the look's own subjects', not this video's):\n${spec.signatures.map(x => `  - ${x}`).join('\n')}`,
     spec.avoid.length && `- Avoid: ${spec.avoid.join('; ')}`,
     meant.size && legend.length && `- The colour language in this look (keep every meaning; show it this way, not in the legend's own colour):\n${legend.map(l => `  - ${l.label}: ${meant.get(l.label) ?? `in ${l.color}`}`).join('\n')}`,
   ].filter((l): l is string => !!l);
@@ -454,6 +454,8 @@ export interface StylePromptInput {
   depict?: string[];
   /** The director's decisions, in place of `depict`: each thing as the look depicts it, and each scene's view by id. */
   directed?: { vocabulary: string[]; views: Record<string, string> };
+  /** Pictures of the subject attached after the look's: the source slides, and which slide each is from. */
+  subjects?: { count: number; key: string };
 }
 
 /** What the mock looks like: plain enough that it reads as blocking, not as a look. */
@@ -511,24 +513,30 @@ export function styleUseWarnings(style: string, code: string): string[] {
   } else if (helpers.length >= 3 && used.length < 2) out.push(`It hardly uses the style: draw the look's things with its helpers (${helpers.slice(0, 8).join(', ')}) wherever one fits.`);
   return out;
 }
+/** The subject's own pictures, for whoever decides or draws how a thing is depicted: what to take from them, and what not. */
+export const subjectSection = (subjects: { count: number; key: string }, after: number) => `## The subject as its source shows it
+${after ? `After the look's ${after === 1 ? 'picture' : `${after} pictures`}, the` : 'The'} ${subjects.count === 1 ? 'picture attached is a slide' : `${subjects.count} pictures attached are slides`} of the presentation this video was planned from (${subjects.key}). They show the things this video talks about as its audience knows them. Where one pictures a real thing (an organ, a cell, a device, a chart's shape), depict that thing so it matches the picture in silhouette, proportions and parts. Take only what the things are: none of the slides' style, colours, gradients, icons or layout. The look alone decides how it is drawn.`;
+
 /** The style request: the video's subject, colour language, look and recurring things. */
-export function stylePrompt({ doc, direction, current, pictures, restyle, reference, depict, directed }: StylePromptInput): string {
+export function stylePrompt({ doc, direction, current, pictures, restyle, reference, depict, directed, subjects }: StylePromptInput): string {
   const look = doc.look?.notes.trim(), spec = doc.look?.spec, own = !!restyle && ownColours(doc);
   return [
     `# ${doc.title}${doc.kicker ? ` · ${doc.kicker}` : ''}`,
     doc.lede ?? '',
     `${timecode(doc.duration)} long, ${doc.scenes.length} scenes.`,
     !restyle ? MOCK_LOOK : `## Art direction\n${look || (spec ? '' : pictures ? 'None written: the look references below are the look.' : 'None written. Choose a look that suits the subject and its audience: flat, bold and warm rather than corporate.')}${spec ? `${look ? '\n\n' : ''}Its parts:\n${lookLines(spec, doc.legend).join('\n')}` : ''}`,
-    restyle && pictures ? `## Look references\nThe ${pictures === 1 ? 'picture attached is' : `${pictures} pictures attached are`} the video's look references: take the palette, shapes, line, texture, type and mood from them.${restyle ? ' Match them: someone who knows these pictures should recognise the look in any frame.' : ''}` : '',
-    reference ? `## This look as the look library draws it\nIts style for its own showcase, which draws other subjects. Take its palette, LOOK, background, overlay and textures from it, and draw this video's things in the same hand:\n\`\`\`js\n${reference}\n\`\`\`` : '',
+    restyle && pictures ? `## Look references\nThe ${subjects?.count ? 'first ' : ''}${pictures === 1 ? 'picture attached is' : `${pictures} pictures attached are`} the video's look references: take the palette, shapes, line, texture, type and mood from them.${restyle ? ' Match them: someone who knows these pictures should recognise the look in any frame.' : ''}` : '',
+    reference ? `## This look as the look library draws it\nIts style for its own showcase, which draws other subjects. Take its palette, LOOK, background, overlay and textures from it, and draw this video's things in the same hand. Take none of its objects: each of this video's things is drawn as itself, or as depicted below:\n\`\`\`js\n${reference}\n\`\`\`` : '',
     directed ? `## This video's things, and how this look depicts them
 The director decided, from the explanation, how this look shows each thing the video talks about:
 ${directed.vocabulary.map(t => `- ${t}`).join('\n')}
+Where a depiction is of a real thing (an organ, a cell, a device…), draw its true silhouette, proportions and parts, simplified in the look's hand, so someone who knows it recognises it at once; never reduce it to a primitive solid.
 Begin the style with one comment line per thing, "// Depicts: <thing> as <depiction>", and write a helper for each, taking its state as an argument where it has states, so every scene draws a thing the same way.` : '',
     !directed && depict?.length ? `## This video's things, and how this look depicts them
 The scenes will be staged anew in this look, not copied from the mock. These are the things the video shows, by what each stands for:
 ${depict.map(t => `- ${t}`).join('\n')}
-Decide here, once, how this look depicts each: plain shapes, or a picture that fits both what it stands for and the look (lockers, books, tiles, cards…), so a viewer reads it at once. Begin the style with one comment line per thing, "// Depicts: <thing> as <depiction>", and write a helper for each, so every scene draws a thing the same way.` : '',
+Decide here, once, how this look depicts each, so a viewer reads it at once: a thing with a real form (an organ, a cell, a device…) as itself, its true silhouette and parts simplified in the look's hand; an abstract thing as a picture from the subject's own world that shows what it stands for, or a plain shape. The look decides how things are drawn, not what they are. Begin the style with one comment line per thing, "// Depicts: <thing> as <depiction>", and write a helper for each, so every scene draws a thing the same way.` : '',
+    subjects?.count ? subjectSection(subjects, restyle ? pictures : 0) : '',
     doc.legend.length ? `## Colour language (each colour means one thing in every scene)\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}${own ? '\nThese are meanings, not the palette: give each its key of P in the look\'s own colours, as the art direction shows it.' : ''}` : '',
     doc.production?.continuity?.length ? `## Continuity rules\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
     `## The scenes\n${directed

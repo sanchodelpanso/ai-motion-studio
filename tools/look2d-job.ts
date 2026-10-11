@@ -31,6 +31,10 @@ import { webglBusy } from './webgl-job.ts';
 import { renamed } from './sg/format.ts';
 import { copyGraphLook, drawGraphObjects, drawGraphScene, graphSystem } from './sg/produce.ts';
 import type { SceneDoc } from '../src/sg/types.ts';
+import { slidePictureKey, slidePictures } from './slide-pictures.ts';
+
+/** Subject pictures sent with a direction, a style or a video's objects, beside the look's own. */
+const MAX_SUBJECT_PICTURES = 12;
 import { deleteRenders } from './webgl-store.ts';
 
 /** Replies sent back with what failed before a piece is given up on. */
@@ -181,10 +185,21 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     try { return versionOf(await readLibraryLook(look.library.look), look.library.version).applications; } catch { return []; }
   };
   /** The visual director's one call for the whole video, from the explanation and the look; sent back once if incomplete. */
+  /**
+   * The subject as its source shows it: the slides of the presentation the board was planned from, attached after
+   * the look's pictures wherever a thing's depiction is decided or drawn. A local model is not sent them.
+   */
+  let subjectRead: Awaited<ReturnType<typeof slidePictures>> | undefined;
+  const subjectPictures = async (after: number) => {
+    subjectRead ??= input.engine === 'ollama' ? { images: [], slides: [] } : await slidePictures(doc.brief?.presentation, MAX_SUBJECT_PICTURES);
+    return { images: subjectRead.images, about: subjectRead.images.length ? { count: subjectRead.images.length, key: slidePictureKey(subjectRead.slides, after + 1) } : undefined };
+  };
   const directVideo = async (refs: string[]): Promise<Direction> => {
     const spent = current.cost;
-    const prompt = directorPrompt(doc, { name: look.name, notes: look.notes, ...(look.spec && { spec: look.spec }), pictures: refs.length, examples: await examplesOf() });
-    let messages: ChatMessage[] = [{ role: 'system', content: DIRECTOR_SYSTEM }, { role: 'user', content: prompt, ...(refs.length && { images: refs }) }];
+    const subject = await subjectPictures(refs.length);
+    const prompt = directorPrompt(doc, { name: look.name, notes: look.notes, ...(look.spec && { spec: look.spec }), pictures: refs.length, examples: await examplesOf(), ...(subject.about && { subjects: subject.about }) });
+    const images = [...refs, ...subject.images];
+    let messages: ChatMessage[] = [{ role: 'system', content: DIRECTOR_SYSTEM }, { role: 'user', content: prompt, ...(images.length && { images }) }];
     for (let attempt = 0; ; attempt++) {
       const reply = await client.chat({ model: input.model, messages, signal: current.controller.signal, temperature: 0.6, numCtx: 32_768, numPredict: 16_000 });
       current.cost += reply.cost ?? 0;
@@ -217,15 +232,19 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
       current.phase = 'style';
       // The sketch's own style is sent only to keep the mock's layout: staged anew, nothing of the mock is.
       const d = look.direction, directed = shots && d ? { vocabulary: vocabularyLines(doc, d), views: Object.fromEntries(Object.entries(d.scenes).map(([id, x]) => [id, x.view])) } : undefined;
-      const prompt = stylePrompt({ doc: lookDoc, direction: direction || undefined, ...(staging === 'keep' && doc.animatic?.style && { current: doc.animatic.style }), pictures: refs.length, restyle: 'scenes', ...(reference && { reference }), ...(directed && { directed }) });
-      style = await write([system, { role: 'user', content: prompt, ...(refs.length && { images: refs }) }], checkStyle, 12_000);
+      // Staged anew, the style draws the video's things: it sees the subject's own pictures, as the director did.
+      const subject = directed ? await subjectPictures(refs.length) : { images: [], about: undefined };
+      const prompt = stylePrompt({ doc: lookDoc, direction: direction || undefined, ...(staging === 'keep' && doc.animatic?.style && { current: doc.animatic.style }), pictures: refs.length, restyle: 'scenes', ...(reference && { reference }), ...(directed && { directed }), ...(subject.about && { subjects: subject.about }) });
+      const images = [...refs, ...subject.images];
+      style = await write([system, { role: 'user', content: prompt, ...(images.length && { images }) }], checkStyle, 12_000);
       const made = style;
       await save(l => ({ ...l, style: made, at: Date.now(), engine: input.engine, model: input.model, failed: [] }));
     } else await save(l => ({ ...l, failed: [] }));
     // A scene graph look makes the video's objects first, from the direction, so every scene places the same ones.
     if (look.graph && graphNow && look.direction && (kind === 'try' || kind === 'produce') && !Object.keys(graphNow.objects).length) {
       current.phase = 'objects';
-      const made = await drawGraphObjects({ client, model: input.model, signal: current.controller.signal, system: graphSystemPrompt, g: graphNow, vocabulary: vocabularyLines(doc, look.direction) });
+      const subject = await subjectPictures(0);
+      const made = await drawGraphObjects({ client, model: input.model, signal: current.controller.signal, system: graphSystemPrompt, g: graphNow, vocabulary: vocabularyLines(doc, look.direction), ...(subject.about && { subject: { images: subject.images, ...subject.about } }) });
       current.cost += made.cost;
       await save(l => { graphNow = { ...l.graph!, objects: { ...made.prefabs, ...l.graph!.objects }, materials: { ...made.materials, ...l.graph!.materials } }; return { ...l, graph: graphNow }; });
     }

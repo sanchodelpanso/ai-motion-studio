@@ -20,6 +20,8 @@ import { explainFailure } from './limits.ts';
 import { startRevisions } from './plan-review.ts';
 import { listStoryboards, updateStoryboard } from './storyboard-store.ts';
 import { hold } from './busy.ts';
+import { slidePictureKey, slidePictures } from './slide-pictures.ts';
+import { adoptSources } from './board-sources.ts';
 
 /** Replies sent back with what was wrong before the run gives up. */
 const REPAIRS = 2;
@@ -69,7 +71,12 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
     // The guidance as it is now: an edit to a card or the skill reaches the next plan, never this one.
     const { system, hash, cards } = await loadGuidance(input.planningSkill);
     const earlier = await earlierVideos(input.brief?.buildsOn);
-    const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: boardPrompt({ ...input, earlier }) }];
+    // The deck's pictures go with the request: on many decks they are the content. A local model may not read pictures.
+    const pictures = input.engine === 'ollama' ? { images: [], slides: [] } : await slidePictures(input.presentation ?? input.brief?.presentation);
+    const messages: ChatMessage[] = [{ role: 'system', content: system }, {
+      role: 'user', content: boardPrompt({ ...input, earlier, ...(pictures.images.length && { slidePictures: { count: pictures.images.length, key: slidePictureKey(pictures.slides) } }) }),
+      ...(pictures.images.length && { images: pictures.images }),
+    }];
     let cost = 0;
     for (let attempt = 1; attempt <= REPAIRS + 1; attempt++) {
       Object.assign(current, { attempt, phase: 'thinking', chars: 0, scenes: 0 });
@@ -93,9 +100,12 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
         const id = freeBoardId(String((raw as { title?: unknown }).title ?? input.prompt), taken);
         const result = normalizeBoard(raw, id, input.look, input.target);
         if (result.doc) {
+          // The deck's pictures become the board's own: copied from where they waited into its sources folder.
+          const deck = input.brief?.presentation ?? input.presentation;
+          const brief = input.brief && deck ? { ...input.brief, presentation: await adoptSources(deck, id) } : input.brief;
           const doc: StoryboardDoc = {
             ...result.doc,
-            ...(input.brief && { source: 'Planned from a brief on the storyboard page', brief: input.brief, review: { revision: 0, findings: [] } }),
+            ...(brief && { source: 'Planned from a brief on the storyboard page', brief, review: { revision: 0, findings: [] } }),
             ...(input.lookPicks?.length && { lookPicks: input.lookPicks }),
             guidance: { prompt: PLANNING_VERSION, hash, cards, engine: input.engine, model: input.model, ...(input.effort && { effort: input.effort }), at: Date.now(), ...(cost && { cost }) },
           };

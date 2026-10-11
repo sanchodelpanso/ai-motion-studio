@@ -18,3 +18,6 @@ experiments/webgl-looks/.work/
 electron/app/main.cjs
 electron/stage/
 release/
+
+# Pictures of a deck attached but not yet planned from (tools/board-sources.ts)
+storyboards/sources/_drafts/

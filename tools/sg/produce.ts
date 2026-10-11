@@ -9,6 +9,7 @@ import path from 'node:path';
 import type { ChatClient, ChatMessage } from '../../src/agents/ollama.ts';
 import type { Kit, Material, Prefab, SceneDoc, Theme } from '../../src/sg/types.ts';
 import type { GraphLook } from '../../src/storyboard/types.ts';
+import { subjectSection } from '../../src/storyboard/animatic.ts';
 import { ROOT } from '../scene-store.ts';
 import { card, compact, formatGuide, lean, patched, problemsIn, REPLY_GUIDE, take, withAdditions } from './format.ts';
 
@@ -48,6 +49,7 @@ ${formatGuide(types)}
 # Rules
 - No code anywhere: only the format.
 - Draw with the look: its palette keys, its prefabs and the kit's. Every frame must look like the worked example below: the same finish, materials, type and craft.
+- The look decides how things are drawn, never what they are. Its prefabs are the things it was made to show for other subjects, and its staging (grounds, connectors, labels, callouts): use one only for what it is. A thing of this video with a real form the audience knows (an organ, a cell, a molecule, a body, a device) is drawn as itself, its true silhouette, proportions and parts simplified in the look's manner; never as a box, a drum or another of the look's objects standing in for it.
 - Something the look has no prefab for: add it as a new prefab (data with params and anchors) in the additions block, drawn in the look's manner, so every scene of this video can use it. Never redefine an existing prefab or material: add a new name.
 - The theme's background and overlay are drawn for you: do not draw them again.
 - Every beat at its time; where the brief has no beat, nothing moves. The last beat holds to the end of the scene.
@@ -129,14 +131,20 @@ export async function drawGraphScene(o: GraphDrawInput): Promise<GraphDrawn> {
  * The video's own objects, before any scene: one prefab for each recurring thing the director depicts that the
  * look has no object for, so every scene places the same ones. Each is drawn on its own to check it.
  */
-export async function drawGraphObjects(o: { client: ChatClient; model: string; signal: AbortSignal; system: string; g: GraphLook; vocabulary: string[]; repairs?: number }): Promise<{ prefabs: Record<string, Prefab>; materials: Record<string, Material>; cost: number }> {
+export async function drawGraphObjects(o: {
+  client: ChatClient; model: string; signal: AbortSignal; system: string; g: GraphLook; vocabulary: string[]; repairs?: number;
+  /** The subject's own pictures (the source slides), attached: base64, how many, and which slide each is from. */
+  subject?: { images: string[]; count: number; key: string };
+}): Promise<{ prefabs: Record<string, Prefab>; materials: Record<string, Material>; cost: number }> {
   const ask = `# The video's objects
 Before any scene is drawn, make the objects this video's scenes will share. The director decided how this look depicts each thing the video talks about:
 ${o.vocabulary.map(v => `- ${v}`).join('\n')}
 
-For each of them that the look's prefabs and the kit do not draw already, add one prefab, drawn in the look's manner: its states as params (a fill level, a highlight, a label, a count), its size as params with sensible defaults, anchors where things attach. A thing the look draws already needs nothing new; one that is the look's prefab with other params needs nothing new either. Name each after the thing (skill-pill, area-tray), not after a scene.
+For each of them that the look's prefabs and the kit do not draw already, add one prefab, drawn in the look's manner: its states as params (a fill level, a highlight, a label, a count), its size as params with sensible defaults, anchors where things attach. A thing the look draws already needs nothing new; one that is the look's prefab with other params needs nothing new either. That holds only where the look's prefab is the thing itself: a real thing (an organ, a cell, a device) gets a prefab of its own, built from paths that trace its true silhouette and parts, never the look's box, drum or token with a label. Name each after the thing (skill-pill, area-tray, liver), not after a scene.${o.subject ? `
+
+${subjectSection(o.subject, 0)}` : ''}
 Reply with one \`\`\`json additions block: {prefabs:{…},materials:{…}}, compact, and nothing else.`;
-  let messages: ChatMessage[] = [{ role: 'system', content: o.system }, { role: 'user', content: ask }], cost = 0;
+  let messages: ChatMessage[] = [{ role: 'system', content: o.system }, { role: 'user', content: ask, ...(o.subject?.images.length && { images: o.subject.images }) }], cost = 0;
   const base: Theme = { ...o.g.theme, prefabs: { ...o.g.objects, ...o.g.theme.prefabs }, materials: { ...o.g.materials, ...o.g.theme.materials } };
   for (let attempt = 0; ; attempt++) {
     const r = await o.client.chat({ model: o.model, messages, signal: o.signal, temperature: 0.6, numCtx: 32_768, numPredict: 16_000 });

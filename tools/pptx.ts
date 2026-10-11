@@ -1,6 +1,9 @@
-// PowerPoint (.pptx) parser for video planning. Extracts slides, titles, bullet points, and speaker notes
-// from OpenXML presentation decks into structured text for storyboard planning.
+// PowerPoint (.pptx) parser for video planning. Extracts slides, titles, bullet points, speaker notes and the
+// pictures on each slide from OpenXML presentation decks, for storyboard planning. A deck is often a picture per
+// slide with its words inside the picture: the pictures are kept (by `keepPicture`: tools/board-sources.ts) so the planner and the visual
+// director can see them, not only the notes.
 import JSZip from 'jszip';
+import path from 'node:path';
 import type { PresentationAttachment, PresentationSlide } from '../src/storyboard/types.ts';
 
 const decodeXml = (s: string): string =>
@@ -39,8 +42,35 @@ function extractParagraphs(shapeXml: string): string[] {
   return paragraphs;
 }
 
-/** Parse an OpenXML PowerPoint (.pptx) file buffer into a structured presentation attachment. */
-export async function parsePptx(buffer: Buffer | Uint8Array, filename = 'presentation.pptx'): Promise<PresentationAttachment> {
+/** Raster pictures a model can read; vector ones (emf, wmf, svg) are left out. */
+const PICTURE_EXT = /\.(png|jpe?g|gif|webp)$/i;
+/** Smaller than this, a picture is an icon, a bullet or a logo, not slide content. */
+const MIN_PICTURE_BYTES = 12_000;
+
+/** Where each picture a slide shows is in the package, in the order the slide draws them, with its alt text. */
+async function picturesOf(zip: JSZip, slidePath: string, xml: string): Promise<{ path: string; alt?: string }[]> {
+  const relsFile = zip.file(slidePath.replace(/slides\/(slide\d+\.xml)$/, 'slides/_rels/$1.rels'));
+  if (!relsFile) return [];
+  const rels = new Map<string, string>();
+  for (const m of (await relsFile.async('text')).matchAll(/<Relationship\s+([^>]*)\/?>/g)) {
+    const id = /\bId="([^"]+)"/.exec(m[1])?.[1], target = /\bTarget="([^"]+)"/.exec(m[1])?.[1];
+    if (id && target && /\/image"/.test(m[1]) && !/TargetMode="External"/.test(m[1])) rels.set(id, path.posix.normalize(path.posix.join(path.posix.dirname(slidePath), target)));
+  }
+  const out: { path: string; alt?: string }[] = [];
+  for (const m of xml.matchAll(/<p:pic\b[\s\S]*?<\/p:pic>/g)) {
+    const target = rels.get(/r:embed="([^"]+)"/.exec(m[0])?.[1] ?? '');
+    if (!target || !PICTURE_EXT.test(target) || out.some(p => p.path === target)) continue;
+    const alt = decodeXml(/<p:cNvPr\b[^>]*\bdescr="([^"]*)"/.exec(m[0])?.[1] ?? '').trim();
+    out.push({ path: target, ...(alt && { alt }) });
+  }
+  return out;
+}
+
+/**
+ * Parse an OpenXML PowerPoint (.pptx) file buffer into a structured presentation attachment. With `keepPicture`,
+ * each slide's pictures are handed to it (bytes and extension) and the slide lists what it returns for each.
+ */
+export async function parsePptx(buffer: Buffer | Uint8Array, filename = 'presentation.pptx', keepPicture?: (bytes: Uint8Array, ext: string) => Promise<string>): Promise<PresentationAttachment> {
   const zip = await JSZip.loadAsync(buffer);
 
   // 1. Determine slide file paths in order from presentation.xml and presentation.xml.rels
@@ -174,8 +204,20 @@ export async function parsePptx(buffer: Buffer | Uint8Array, filename = 'present
       }
     }
 
+    // Its pictures, kept for the models that plan and direct from it
+    const pictures: string[] = [], alts: string[] = [];
+    if (keepPicture) {
+      for (const pic of await picturesOf(zip, slidePath, xml)) {
+        const bytes = await zip.file(pic.path)?.async('uint8array');
+        if (!bytes || bytes.length < MIN_PICTURE_BYTES) continue;
+        pictures.push(await keepPicture(bytes, path.posix.extname(pic.path).slice(1).toLowerCase()));
+        if (pic.alt) alts.push(pic.alt);
+      }
+    }
+
     const slideTextParts: string[] = [title];
     if (bullets.length) slideTextParts.push(...bullets);
+    if (alts.length) slideTextParts.push(...alts.map(a => `Picture: ${a}`));
     if (notes) slideTextParts.push(`Notes: ${notes}`);
 
     slides.push({
@@ -184,6 +226,8 @@ export async function parsePptx(buffer: Buffer | Uint8Array, filename = 'present
       bullets,
       notes,
       text: slideTextParts.join('\n'),
+      ...(pictures.length && { pictures }),
+      ...(alts.length && { pictureAlts: alts }),
     });
   }
 
@@ -197,6 +241,10 @@ export async function parsePptx(buffer: Buffer | Uint8Array, filename = 'present
     summaryLines.push(`## Slide ${s.number}: ${s.title}`);
     for (const b of s.bullets) {
       summaryLines.push(`- ${b}`);
+    }
+    if (s.pictures?.length) {
+      summaryLines.push(`Pictures on this slide: ${s.pictures.length}${s.bullets.length ? '' : ' (the slide\'s content is in its pictures)'}`);
+      for (const a of s.pictureAlts ?? []) summaryLines.push(`- Picture: ${a}`);
     }
     if (s.notes) {
       summaryLines.push(`Speaker Notes: ${s.notes}`);
