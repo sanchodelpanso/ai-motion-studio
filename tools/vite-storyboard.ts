@@ -107,7 +107,7 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *                                                   regenerated from review notes, newest first
  *   POST  /api/storyboards/<name>/specialists/run   SpecialistRun: start one specialist or all (202; the page polls)
  *   POST  /api/storyboards/<name>/specialists/keep  {review, proposal}: keep a proposal as one revision · …/discard: drop it
- *   POST  /api/storyboards/<name>/specialists/note  {review, note, decision: accept|reject|reopen}: an educator note
+ *   POST  /api/storyboards/<name>/specialists/note  {review, note, decision: accept|reject|reopen}: a review note
  *   POST  /api/storyboards/<name>/specialists/misconceptions  {review}: the educator's word on each misconception, as findings
  *   POST  /api/storyboards/<name>/regenerate        {engine?, model?, effort?, extra?}: regenerate the plan from the
  *                                                   accepted notes (202; saved as a proposal) · …/regenerate/keep

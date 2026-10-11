@@ -1,0 +1,2505 @@
+{
+  "version": 1,
+  "id": "how-a-name-becomes-an-address",
+  "title": "How a name becomes an address",
+  "kicker": "DNS, step by step",
+  "lede": "You will be able to trace a lookup for example.com from the browser to the authoritative server and back, saying what each server knows and what it hands back. You will also see why no single server holds every name, and why a repeat lookup is so much faster than the first. It is for people who type domain names every day and have met DNS only in error messages and settings.",
+  "source": "Planned from a brief on the storyboard page",
+  "duration": 240.533,
+  "legend": [
+    {
+      "color": "#5FA8A0",
+      "label": "Teal: a question in flight"
+    },
+    {
+      "color": "#E0A458",
+      "label": "Amber: a referral, meaning ask someone else"
+    },
+    {
+      "color": "#7BC47F",
+      "label": "Green: the answer, an address with its time to live"
+    },
+    {
+      "color": "#8E9AA6",
+      "label": "Grey: an empty cache"
+    }
+  ],
+  "categories": {
+    "question": {
+      "label": "Question",
+      "color": "#5FA8A0"
+    },
+    "overview": {
+      "label": "Overview",
+      "color": "#8E9AA6"
+    },
+    "mechanism": {
+      "label": "Mechanism",
+      "color": "#6C8EBF"
+    },
+    "misconception": {
+      "label": "Misconception",
+      "color": "#D9776A"
+    },
+    "apply": {
+      "label": "Apply",
+      "color": "#B58FD1"
+    },
+    "close": {
+      "label": "Close",
+      "color": "#7BC47F"
+    }
+  },
+  "chapters": [
+    {
+      "id": "question",
+      "name": "Question",
+      "title": "Why a name needs an address"
+    },
+    {
+      "id": "chase",
+      "name": "Chase",
+      "title": "Following the referrals"
+    },
+    {
+      "id": "cache",
+      "name": "Cache",
+      "title": "Why the second time is fast"
+    },
+    {
+      "id": "close",
+      "name": "Close",
+      "title": "The answer"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "enter",
+      "title": "A name, not an address",
+      "short": "Hook",
+      "start": 0,
+      "end": 15.968,
+      "category": "question",
+      "chapter": "question",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Fade up from black"
+      },
+      "narration": [
+        {
+          "id": "pcc0p8t",
+          "say": "You type example.com and press Enter."
+        },
+        {
+          "id": "prt9hqk",
+          "say": "But computers don't connect to names."
+        },
+        {
+          "id": "p6cefly",
+          "say": "They connect to IP addresses."
+        },
+        {
+          "id": "p2ogczj",
+          "say": "So before the page can load, something has to answer one question."
+        },
+        {
+          "id": "pyzsj12",
+          "say": "What is the address for example.com?"
+        },
+        {
+          "id": "pnga15z",
+          "say": "And usually that answer arrives in milliseconds."
+        }
+      ],
+      "visuals": [
+        "0.0s The name example.com is typed and submitted in the browser",
+        "2.5s The browser cannot connect: it holds a name, and the connection needs a number",
+        "10.7s The question appears: what is the address for example.com?",
+        "15.6s The question is held open, unanswered, as the thing the video will answer"
+      ],
+      "motion": [],
+      "onScreen": [
+        "example.com",
+        "example.com → ?"
+      ],
+      "composition": "",
+      "purpose": "Pose the question the video answers: how a name becomes an address, so quickly",
+      "assumes": [
+        "websites have names",
+        "computers on the internet have IP addresses"
+      ],
+      "establishes": [
+        "the browser needs an IP address before it can connect",
+        "the question is: what is the address for example.com?"
+      ],
+      "link": "The obvious place to ask is the website itself; the next scene tests that.",
+      "keep": [
+        "The name example.com is readable",
+        "The browser is shown waiting, not connected",
+        "The question mark stands where the address will go"
+      ],
+      "thumb": 0.7421052631578947,
+      "beats": [
+        [
+          0,
+          "The name example.com is typed and submitted in the browser",
+          {
+            "part": "pcc0p8t",
+            "attend": "browser"
+          }
+        ],
+        [
+          2.513,
+          "The browser cannot connect: it holds a name, and the connection needs a number",
+          {
+            "part": "prt9hqk",
+            "attend": "browser"
+          }
+        ],
+        [
+          10.727,
+          "The question appears: what is the address for example.com?",
+          {
+            "part": "pyzsj12",
+            "attend": "question"
+          }
+        ],
+        [
+          15.618,
+          "The question is held open, unanswered, as the thing the video will answer",
+          {
+            "part": "pnga15z",
+            "at": "end",
+            "attend": "question"
+          }
+        ]
+      ],
+      "type": [
+        [
+          0,
+          "example.com",
+          {
+            "part": "pcc0p8t"
+          }
+        ],
+        [
+          10.727,
+          "example.com → ?",
+          {
+            "part": "pyzsj12"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"pcc0p8t\",\"say\":\"You type example.com and press Enter.\"},{\"id\":\"prt9hqk\",\"say\":\"But computers don't connect to names.\"},{\"id\":\"p6cefly\",\"say\":\"They connect to IP addresses.\"},{\"id\":\"p2ogczj\",\"say\":\"So before the page can load, something has to answer one question.\"},{\"id\":\"pyzsj12\",\"say\":\"What is the address for example.com?\"},{\"id\":\"pnga15z\",\"say\":\"And usually that answer arrives in milliseconds.\"}]",
+        "duration": 15.968,
+        "parts": [
+          {
+            "id": "pcc0p8t",
+            "start": 0,
+            "end": 2.333
+          },
+          {
+            "id": "prt9hqk",
+            "start": 2.513,
+            "end": 4.504
+          },
+          {
+            "id": "p6cefly",
+            "start": 4.684,
+            "end": 6.485
+          },
+          {
+            "id": "p2ogczj",
+            "start": 6.665,
+            "end": 10.547
+          },
+          {
+            "id": "pyzsj12",
+            "start": 10.727,
+            "end": 12.781
+          },
+          {
+            "id": "pnga15z",
+            "start": 12.961,
+            "end": 15.618
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "ask-site",
+      "title": "Why not ask the website?",
+      "short": "Ask site?",
+      "start": 15.968,
+      "end": 30.629,
+      "category": "misconception",
+      "chapter": "question",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "ppl8te6",
+          "say": "Couldn't the browser just ask the website?"
+        },
+        {
+          "id": "pez37ao",
+          "pause": "the browser's question heads toward the website",
+          "reason": "predict",
+          "seconds": 2
+        },
+        {
+          "id": "pgyjgkp",
+          "say": "It can't."
+        },
+        {
+          "id": "ppsrnqi",
+          "say": "To reach the website at all, the browser already needs its address."
+        },
+        {
+          "id": "p8vkgpk",
+          "say": "So the question goes somewhere else: to DNS, the system that answers what address goes with a name."
+        }
+      ],
+      "visuals": [
+        "0.0s The mistaken expectation: the question sets off from the browser toward the website",
+        "4.0s The question has no route: the website has no address yet, so it cannot be reached",
+        "4.9s The missing address sits on the path between browser and website, blocking it",
+        "8.5s The question turns away from the website toward DNS"
+      ],
+      "motion": [],
+      "onScreen": [
+        "DNS: name → address"
+      ],
+      "composition": "",
+      "purpose": "Correct the idea that the browser asks the website for its address",
+      "assumes": [
+        "the browser needs the address to connect"
+      ],
+      "establishes": [
+        "the browser cannot reach the website without the address",
+        "DNS is the system that answers the question"
+      ],
+      "link": "If the website can't answer, someone else must; the next scene shows who, in outline.",
+      "keep": [
+        "The path from browser to website is visibly blocked by the missing address",
+        "The question leaves toward DNS, not toward the website"
+      ],
+      "thumb": 0.365,
+      "beats": [
+        [
+          0,
+          "The mistaken expectation: the question sets off from the browser toward the website",
+          {
+            "part": "ppl8te6",
+            "attend": "question"
+          }
+        ],
+        [
+          3.962,
+          "The question has no route: the website has no address yet, so it cannot be reached",
+          {
+            "part": "pgyjgkp",
+            "attend": "website"
+          }
+        ],
+        [
+          4.902,
+          "The missing address sits on the path between browser and website, blocking it",
+          {
+            "part": "ppsrnqi",
+            "attend": "website"
+          }
+        ],
+        [
+          8.521,
+          "The question turns away from the website toward DNS",
+          {
+            "part": "p8vkgpk",
+            "attend": "question"
+          }
+        ]
+      ],
+      "type": [
+        [
+          8.521,
+          "DNS: name → address",
+          {
+            "part": "p8vkgpk"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"ppl8te6\",\"say\":\"Couldn't the browser just ask the website?\"},{\"id\":\"pez37ao\",\"pause\":\"the browser's question heads toward the website\",\"reason\":\"predict\",\"seconds\":2},{\"id\":\"pgyjgkp\",\"say\":\"It can't.\"},{\"id\":\"ppsrnqi\",\"say\":\"To reach the website at all, the browser already needs its address.\"},{\"id\":\"p8vkgpk\",\"say\":\"So the question goes somewhere else: to DNS, the system that answers what address goes with a name.\"}]",
+        "duration": 14.661,
+        "parts": [
+          {
+            "id": "ppl8te6",
+            "start": 0,
+            "end": 1.962
+          },
+          {
+            "id": "pez37ao",
+            "start": 1.962,
+            "end": 3.962
+          },
+          {
+            "id": "pgyjgkp",
+            "start": 3.962,
+            "end": 4.722
+          },
+          {
+            "id": "ppsrnqi",
+            "start": 4.902,
+            "end": 8.341
+          },
+          {
+            "id": "p8vkgpk",
+            "start": 8.521,
+            "end": 14.311
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "whole-trip",
+      "title": "The whole trip in outline",
+      "short": "Outline",
+      "start": 30.629,
+      "end": 45.283,
+      "category": "overview",
+      "chapter": "question",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pf5fmur",
+          "say": "Here is the whole trip in outline."
+        },
+        {
+          "id": "p2yisra",
+          "say": "Your device asks one helper, called the recursive resolver."
+        },
+        {
+          "id": "pawk5nm",
+          "say": "The resolver asks up to three kinds of server: the root, the top-level domain, and the authoritative server."
+        },
+        {
+          "id": "pdi980o",
+          "say": "Then the answer travels back to your device."
+        }
+      ],
+      "visuals": [
+        "1.9s The device connected to the recursive resolver, and to nothing else",
+        "5.5s Three servers appear beyond the resolver, each linked only to the resolver: root, top-level domain, authoritative",
+        "12.0s A path back from the resolver to the device for the answer"
+      ],
+      "motion": [],
+      "onScreen": [
+        "Recursive resolver",
+        "Root · Top-level domain · Authoritative"
+      ],
+      "composition": "",
+      "purpose": "Give a simple view of the whole chain so the parts have somewhere to go",
+      "assumes": [
+        "DNS answers the question"
+      ],
+      "establishes": [
+        "the device asks the recursive resolver",
+        "the resolver asks root, top-level-domain and authoritative servers",
+        "the answer comes back to the device"
+      ],
+      "link": "Before anything leaves the device, though, there is a closer place to look.",
+      "keep": [
+        "The device links only to the resolver",
+        "The three servers are in order and each is labelled",
+        "No server is shown holding an answer yet"
+      ],
+      "thumb": 0.431578947368421,
+      "beats": [
+        [
+          1.879,
+          "The device connected to the recursive resolver, and to nothing else",
+          {
+            "part": "p2yisra",
+            "attend": "resolver"
+          }
+        ],
+        [
+          5.482,
+          "Three servers appear beyond the resolver, each linked only to the resolver: root, top-level domain, authoritative",
+          {
+            "part": "pawk5nm",
+            "attend": "resolver"
+          }
+        ],
+        [
+          11.987,
+          "A path back from the resolver to the device for the answer",
+          {
+            "part": "pdi980o",
+            "attend": "answer"
+          }
+        ]
+      ],
+      "type": [
+        [
+          1.879,
+          "Recursive resolver",
+          {
+            "part": "p2yisra"
+          }
+        ],
+        [
+          5.482,
+          "Root · Top-level domain · Authoritative",
+          {
+            "part": "pawk5nm"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"pf5fmur\",\"say\":\"Here is the whole trip in outline.\"},{\"id\":\"p2yisra\",\"say\":\"Your device asks one helper, called the recursive resolver.\"},{\"id\":\"pawk5nm\",\"say\":\"The resolver asks up to three kinds of server: the root, the top-level domain, and the authoritative server.\"},{\"id\":\"pdi980o\",\"say\":\"Then the answer travels back to your device.\"}]",
+        "duration": 14.654,
+        "parts": [
+          {
+            "id": "pf5fmur",
+            "start": 0,
+            "end": 1.699
+          },
+          {
+            "id": "p2yisra",
+            "start": 1.879,
+            "end": 5.302
+          },
+          {
+            "id": "pawk5nm",
+            "start": 5.482,
+            "end": 11.807
+          },
+          {
+            "id": "pdi980o",
+            "start": 11.987,
+            "end": 14.304
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "device-cache",
+      "title": "First, look close to home",
+      "short": "Local cache",
+      "start": 45.283,
+      "end": 57.814,
+      "category": "mechanism",
+      "chapter": "chase",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pv6o180",
+          "say": "The first check never leaves your machine."
+        },
+        {
+          "id": "pt5t7tu",
+          "say": "The browser keeps a cache of recent answers, and so does the operating system."
+        },
+        {
+          "id": "p5qqf18",
+          "say": "If either one holds example.com, the lookup is done."
+        },
+        {
+          "id": "pvr4dc5",
+          "say": "This time, both caches are empty."
+        }
+      ],
+      "visuals": [
+        "2.1s Two caches on the device, the browser's and the operating system's, checked in turn",
+        "6.8s What a hit would mean: the answer handed straight to the browser, nothing leaving the device",
+        "12.2s Both caches are empty: a miss"
+      ],
+      "motion": [],
+      "onScreen": [
+        "Browser cache · OS cache",
+        "Miss"
+      ],
+      "composition": "",
+      "purpose": "Introduce the device caches and set up a first-time miss",
+      "assumes": [
+        "the whole trip in outline"
+      ],
+      "establishes": [
+        "the browser and operating system each cache recent answers",
+        "a hit ends the lookup on the device",
+        "this first time, both are empty"
+      ],
+      "link": "With both caches empty, the device has to ask the resolver.",
+      "keep": [
+        "Two caches, both on the device",
+        "Both shown empty at the end",
+        "Nothing has left the device yet"
+      ],
+      "thumb": 0.6424242424242425,
+      "beats": [
+        [
+          2.126,
+          "Two caches on the device, the browser's and the operating system's, checked in turn",
+          {
+            "part": "pt5t7tu",
+            "attend": "device-cache"
+          }
+        ],
+        [
+          6.775,
+          "What a hit would mean: the answer handed straight to the browser, nothing leaving the device",
+          {
+            "part": "p5qqf18",
+            "attend": "device-cache"
+          }
+        ],
+        [
+          12.181,
+          "Both caches are empty: a miss",
+          {
+            "part": "pvr4dc5",
+            "at": "end",
+            "attend": "device-cache"
+          }
+        ]
+      ],
+      "type": [
+        [
+          2.126,
+          "Browser cache · OS cache",
+          {
+            "part": "pt5t7tu"
+          }
+        ],
+        [
+          10.177,
+          "Miss",
+          {
+            "part": "pvr4dc5"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"pv6o180\",\"say\":\"The first check never leaves your machine.\"},{\"id\":\"pt5t7tu\",\"say\":\"The browser keeps a cache of recent answers, and so does the operating system.\"},{\"id\":\"p5qqf18\",\"say\":\"If either one holds example.com, the lookup is done.\"},{\"id\":\"pvr4dc5\",\"say\":\"This time, both caches are empty.\"}]",
+        "duration": 12.531,
+        "parts": [
+          {
+            "id": "pv6o180",
+            "start": 0,
+            "end": 1.946
+          },
+          {
+            "id": "pt5t7tu",
+            "start": 2.126,
+            "end": 6.595
+          },
+          {
+            "id": "p5qqf18",
+            "start": 6.775,
+            "end": 9.997
+          },
+          {
+            "id": "pvr4dc5",
+            "start": 10.177,
+            "end": 12.181
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "resolver",
+      "title": "One question to the resolver",
+      "short": "Resolver",
+      "start": 57.814,
+      "end": 72.286,
+      "category": "mechanism",
+      "chapter": "chase",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pqt8neu",
+          "say": "On a miss, your device asks the recursive resolver."
+        },
+        {
+          "id": "pf11jhz",
+          "say": "It's usually run by your internet provider or a public service."
+        },
+        {
+          "id": "pzmtqdi",
+          "say": "Your device asks once, then waits for the final answer."
+        },
+        {
+          "id": "pvlatbf",
+          "say": "The resolver does all the asking from here."
+        },
+        {
+          "id": "p7l2666",
+          "say": "Its cache is empty too."
+        }
+      ],
+      "visuals": [
+        "0.0s The question travels from the device to the resolver",
+        "3.2s The resolver labelled as run by an internet provider or public service",
+        "6.9s The device holds, waiting; one question sent, no more",
+        "12.6s The resolver's own cache is empty"
+      ],
+      "motion": [],
+      "onScreen": [
+        "Asked once"
+      ],
+      "composition": "",
+      "purpose": "Introduce the recursive resolver and who does the asking",
+      "assumes": [
+        "the device caches missed"
+      ],
+      "establishes": [
+        "the device asks the resolver once and waits",
+        "the resolver does all further asking",
+        "the resolver's cache is empty too"
+      ],
+      "link": "So the resolver has to find out, which raises where it looks.",
+      "keep": [
+        "Exactly one question goes from the device to the resolver",
+        "The device stays in view, waiting",
+        "The resolver's cache is shown empty"
+      ],
+      "thumb": 0.5179487179487179,
+      "beats": [
+        [
+          0,
+          "The question travels from the device to the resolver",
+          {
+            "part": "pqt8neu",
+            "attend": "question"
+          }
+        ],
+        [
+          3.19,
+          "The resolver labelled as run by an internet provider or public service",
+          {
+            "part": "pf11jhz",
+            "attend": "resolver"
+          }
+        ],
+        [
+          6.914,
+          "The device holds, waiting; one question sent, no more",
+          {
+            "part": "pzmtqdi",
+            "attend": "browser"
+          }
+        ],
+        [
+          12.633,
+          "The resolver's own cache is empty",
+          {
+            "part": "p7l2666",
+            "attend": "resolver"
+          }
+        ]
+      ],
+      "type": [
+        [
+          6.914,
+          "Asked once",
+          {
+            "part": "pzmtqdi"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"pqt8neu\",\"say\":\"On a miss, your device asks the recursive resolver.\"},{\"id\":\"pf11jhz\",\"say\":\"It's usually run by your internet provider or a public service.\"},{\"id\":\"pzmtqdi\",\"say\":\"Your device asks once, then waits for the final answer.\"},{\"id\":\"pvlatbf\",\"say\":\"The resolver does all the asking from here.\"},{\"id\":\"p7l2666\",\"say\":\"Its cache is empty too.\"}]",
+        "duration": 14.472,
+        "parts": [
+          {
+            "id": "pqt8neu",
+            "start": 0,
+            "end": 3.01
+          },
+          {
+            "id": "pf11jhz",
+            "start": 3.19,
+            "end": 6.734
+          },
+          {
+            "id": "pzmtqdi",
+            "start": 6.914,
+            "end": 9.939
+          },
+          {
+            "id": "pvlatbf",
+            "start": 10.119,
+            "end": 12.453
+          },
+          {
+            "id": "p7l2666",
+            "start": 12.633,
+            "end": 14.122
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "one-list",
+      "title": "One list of everything?",
+      "short": "One list?",
+      "start": 72.286,
+      "end": 86.056,
+      "category": "misconception",
+      "chapter": "chase",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p70o8pv",
+          "say": "Where does the resolver look?"
+        },
+        {
+          "id": "pllxq97",
+          "say": "You might picture one central list of every website's address."
+        },
+        {
+          "id": "px3924z",
+          "say": "That list would hold every name on the internet and answer every lookup in the world."
+        },
+        {
+          "id": "p9qiiee",
+          "say": "No such list exists."
+        },
+        {
+          "id": "pcgbwj3",
+          "say": "Instead, the resolver starts at the root."
+        }
+      ],
+      "visuals": [
+        "1.6s The imagined central list, holding every name with its address",
+        "5.0s Every name and every lookup in the world converging on that one list",
+        "9.6s The central list is crossed out",
+        "11.2s The resolver's question heads to the root server instead"
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "Raise the mistaken idea of a central list, so the root scene can contrast it",
+      "assumes": [
+        "the resolver must find the address"
+      ],
+      "establishes": [
+        "the expected central list does not exist",
+        "the resolver starts at the root"
+      ],
+      "link": "The root is where the resolver starts, so the next scene asks what the root knows.",
+      "keep": [
+        "The central list is clearly marked as imagined, then crossed out",
+        "The question ends this scene heading to the root server"
+      ],
+      "thumb": 0.7894736842105263,
+      "beats": [
+        [
+          1.601,
+          "The imagined central list, holding every name with its address",
+          {
+            "part": "pllxq97",
+            "attend": "central-list"
+          }
+        ],
+        [
+          5.018,
+          "Every name and every lookup in the world converging on that one list",
+          {
+            "part": "px3924z",
+            "attend": "central-list"
+          }
+        ],
+        [
+          9.586,
+          "The central list is crossed out",
+          {
+            "part": "p9qiiee",
+            "attend": "central-list"
+          }
+        ],
+        [
+          11.167,
+          "The resolver's question heads to the root server instead",
+          {
+            "part": "pcgbwj3",
+            "attend": "root-server"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p70o8pv\",\"say\":\"Where does the resolver look?\"},{\"id\":\"pllxq97\",\"say\":\"You might picture one central list of every website's address.\"},{\"id\":\"px3924z\",\"say\":\"That list would hold every name on the internet and answer every lookup in the world.\"},{\"id\":\"p9qiiee\",\"say\":\"No such list exists.\"},{\"id\":\"pcgbwj3\",\"say\":\"Instead, the resolver starts at the root.\"}]",
+        "duration": 13.77,
+        "parts": [
+          {
+            "id": "p70o8pv",
+            "start": 0,
+            "end": 1.421
+          },
+          {
+            "id": "pllxq97",
+            "start": 1.601,
+            "end": 4.838
+          },
+          {
+            "id": "px3924z",
+            "start": 5.018,
+            "end": 9.406
+          },
+          {
+            "id": "p9qiiee",
+            "start": 9.586,
+            "end": 10.987
+          },
+          {
+            "id": "pcgbwj3",
+            "start": 11.167,
+            "end": 13.42
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "root",
+      "title": "The root refers",
+      "short": "Root",
+      "start": 86.056,
+      "end": 104.538,
+      "category": "mechanism",
+      "chapter": "chase",
+      "hero": true,
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pfcwpw2",
+          "say": "There are 13 root server names, a to m, each answered by many machines around the world."
+        },
+        {
+          "id": "pfdwgit",
+          "say": "Does a root server know the address of example.com?"
+        },
+        {
+          "id": "pi585qo",
+          "pause": "the question waits at the root server",
+          "reason": "predict",
+          "seconds": 3
+        },
+        {
+          "id": "pkssnmw",
+          "say": "It doesn't."
+        },
+        {
+          "id": "ps7f7n4",
+          "say": "It only knows which servers handle .com."
+        },
+        {
+          "id": "p356937",
+          "say": "So it hands back a referral: ask the .com servers."
+        }
+      ],
+      "visuals": [
+        "0.0s Thirteen root server names, a to m, each backed by many machines",
+        "5.7s The question arrives at a root server",
+        "11.8s Contrast with the central list: the root holds no address for example.com",
+        "12.8s What the root does hold: who handles .com",
+        "15.2s A referral returns from the root to the resolver: ask the .com servers"
+      ],
+      "motion": [],
+      "onScreen": [
+        "13 root names: a–m",
+        "Ask .com"
+      ],
+      "composition": "",
+      "purpose": "Show that the root does not know the address and only refers to the .com servers",
+      "assumes": [
+        "the resolver starts at the root"
+      ],
+      "establishes": [
+        "there are 13 root server names, a to m, each answered by many machines",
+        "the root does not know the address",
+        "the root hands back a referral to the .com servers"
+      ],
+      "link": "The resolver follows the referral, so it asks a .com server next.",
+      "keep": [
+        "The count 13 and the letters a to m are readable",
+        "The root's reply is a referral, told apart from an answer",
+        "The referral goes back to the resolver, not to the device"
+      ],
+      "thumb": 0.676595744680851,
+      "beats": [
+        [
+          0,
+          "Thirteen root server names, a to m, each backed by many machines",
+          {
+            "part": "pfcwpw2",
+            "attend": "root-server"
+          }
+        ],
+        [
+          5.718,
+          "The question arrives at a root server",
+          {
+            "part": "pfdwgit",
+            "attend": "question"
+          }
+        ],
+        [
+          11.834,
+          "Contrast with the central list: the root holds no address for example.com",
+          {
+            "part": "pkssnmw",
+            "attend": "root-server"
+          }
+        ],
+        [
+          12.789,
+          "What the root does hold: who handles .com",
+          {
+            "part": "ps7f7n4",
+            "attend": "root-server"
+          }
+        ],
+        [
+          15.179,
+          "A referral returns from the root to the resolver: ask the .com servers",
+          {
+            "part": "p356937",
+            "attend": "referral"
+          }
+        ]
+      ],
+      "type": [
+        [
+          0,
+          "13 root names: a–m",
+          {
+            "part": "pfcwpw2"
+          }
+        ],
+        [
+          15.179,
+          "Ask .com",
+          {
+            "part": "p356937"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"pfcwpw2\",\"say\":\"There are 13 root server names, a to m, each answered by many machines around the world.\"},{\"id\":\"pfdwgit\",\"say\":\"Does a root server know the address of example.com?\"},{\"id\":\"pi585qo\",\"pause\":\"the question waits at the root server\",\"reason\":\"predict\",\"seconds\":3},{\"id\":\"pkssnmw\",\"say\":\"It doesn't.\"},{\"id\":\"ps7f7n4\",\"say\":\"It only knows which servers handle .com.\"},{\"id\":\"p356937\",\"say\":\"So it hands back a referral: ask the .com servers.\"}]",
+        "duration": 18.482,
+        "parts": [
+          {
+            "id": "pfcwpw2",
+            "start": 0,
+            "end": 5.538
+          },
+          {
+            "id": "pfdwgit",
+            "start": 5.718,
+            "end": 8.834
+          },
+          {
+            "id": "pi585qo",
+            "start": 8.834,
+            "end": 11.834
+          },
+          {
+            "id": "pkssnmw",
+            "start": 11.834,
+            "end": 12.609
+          },
+          {
+            "id": "ps7f7n4",
+            "start": 12.789,
+            "end": 14.999
+          },
+          {
+            "id": "p356937",
+            "start": 15.179,
+            "end": 18.132
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "tld",
+      "title": "The .com server refers",
+      "short": ".com",
+      "start": 104.538,
+      "end": 119.52,
+      "category": "mechanism",
+      "chapter": "chase",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pvs8lm3",
+          "say": "Next, the resolver asks a .com server, a top-level-domain server."
+        },
+        {
+          "id": "p0aa7f9",
+          "say": "It doesn't know the address either."
+        },
+        {
+          "id": "pxgorjc",
+          "say": "It knows which servers are authoritative for example.com, and refers the resolver to them."
+        },
+        {
+          "id": "pgf3vyk",
+          "say": "Each referral moves the resolver one step closer."
+        }
+      ],
+      "visuals": [
+        "0.0s The question goes from the resolver to the .com server",
+        "4.2s The .com server holds no address for example.com",
+        "5.9s A second referral returns to the resolver: ask example.com's authoritative servers",
+        "11.5s The two referrals side by side, each pointing one level further down"
+      ],
+      "motion": [],
+      "onScreen": [
+        "Top-level domain: .com",
+        "Ask example.com's servers"
+      ],
+      "composition": "",
+      "purpose": "Show the top-level-domain server's slice and its referral",
+      "assumes": [
+        "the root referred the resolver to the .com servers"
+      ],
+      "establishes": [
+        "the .com server does not know the address",
+        "it refers the resolver to example.com's authoritative servers",
+        "each referral moves one step closer"
+      ],
+      "link": "The referral points to the authoritative server, which is asked next.",
+      "keep": [
+        "The root's referral stays in view beside the .com referral",
+        "Both replies are referrals, not answers",
+        "The resolver, not the device, does the asking"
+      ],
+      "thumb": 0.48000000000000004,
+      "beats": [
+        [
+          0,
+          "The question goes from the resolver to the .com server",
+          {
+            "part": "pvs8lm3",
+            "attend": "tld-server"
+          }
+        ],
+        [
+          4.188,
+          "The .com server holds no address for example.com",
+          {
+            "part": "p0aa7f9",
+            "attend": "tld-server"
+          }
+        ],
+        [
+          5.924,
+          "A second referral returns to the resolver: ask example.com's authoritative servers",
+          {
+            "part": "pxgorjc",
+            "attend": "referral"
+          }
+        ],
+        [
+          11.541,
+          "The two referrals side by side, each pointing one level further down",
+          {
+            "part": "pgf3vyk",
+            "attend": "referral"
+          }
+        ]
+      ],
+      "type": [
+        [
+          0,
+          "Top-level domain: .com",
+          {
+            "part": "pvs8lm3"
+          }
+        ],
+        [
+          5.924,
+          "Ask example.com's servers",
+          {
+            "part": "pxgorjc"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"pvs8lm3\",\"say\":\"Next, the resolver asks a .com server, a top-level-domain server.\"},{\"id\":\"p0aa7f9\",\"say\":\"It doesn't know the address either.\"},{\"id\":\"pxgorjc\",\"say\":\"It knows which servers are authoritative for example.com, and refers the resolver to them.\"},{\"id\":\"pgf3vyk\",\"say\":\"Each referral moves the resolver one step closer.\"}]",
+        "duration": 14.982,
+        "parts": [
+          {
+            "id": "pvs8lm3",
+            "start": 0,
+            "end": 4.008
+          },
+          {
+            "id": "p0aa7f9",
+            "start": 4.188,
+            "end": 5.744
+          },
+          {
+            "id": "pxgorjc",
+            "start": 5.924,
+            "end": 11.361
+          },
+          {
+            "id": "pgf3vyk",
+            "start": 11.541,
+            "end": 14.632
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "authoritative",
+      "title": "The authoritative answer",
+      "short": "Answer",
+      "start": 119.52,
+      "end": 137.143,
+      "category": "mechanism",
+      "chapter": "chase",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p76khhn",
+          "say": "The authoritative name server holds example.com's own records."
+        },
+        {
+          "id": "p32fc9z",
+          "say": "So it can answer: 203.0.113.10."
+        },
+        {
+          "id": "pcp9u3u",
+          "say": "That's a documentation address, used here as an example, not example.com's real one."
+        },
+        {
+          "id": "pw051g7",
+          "say": "The answer also carries a time to live, or TTL: 300 seconds."
+        }
+      ],
+      "visuals": [
+        "0.0s The question reaches the authoritative server, which holds example.com's records",
+        "4.0s The answer returns to the resolver: 203.0.113.10",
+        "7.5s A note marks the address as an example from a documentation range",
+        "12.7s The answer carries its TTL: 300 seconds"
+      ],
+      "motion": [],
+      "onScreen": [
+        "203.0.113.10",
+        "Example address",
+        "TTL 300 s"
+      ],
+      "composition": "",
+      "purpose": "Show the authoritative server answering with the address and its TTL",
+      "assumes": [
+        "the .com server referred the resolver to the authoritative server"
+      ],
+      "establishes": [
+        "the authoritative server holds the domain's records",
+        "the answer is 203.0.113.10",
+        "the answer carries a TTL of 300 seconds"
+      ],
+      "link": "The resolver now has the answer, so it passes it back to the device.",
+      "keep": [
+        "203.0.113.10 and TTL 300 s are readable",
+        "This reply is an answer, told apart from the two earlier referrals",
+        "Both referrals remain in view"
+      ],
+      "thumb": 0.4,
+      "beats": [
+        [
+          0,
+          "The question reaches the authoritative server, which holds example.com's records",
+          {
+            "part": "p76khhn",
+            "attend": "auth-server"
+          }
+        ],
+        [
+          3.974,
+          "The answer returns to the resolver: 203.0.113.10",
+          {
+            "part": "p32fc9z",
+            "attend": "answer"
+          }
+        ],
+        [
+          7.475,
+          "A note marks the address as an example from a documentation range",
+          {
+            "part": "pcp9u3u",
+            "attend": "answer"
+          }
+        ],
+        [
+          12.749,
+          "The answer carries its TTL: 300 seconds",
+          {
+            "part": "pw051g7",
+            "attend": "answer"
+          }
+        ]
+      ],
+      "type": [
+        [
+          3.974,
+          "203.0.113.10",
+          {
+            "part": "p32fc9z"
+          }
+        ],
+        [
+          7.475,
+          "Example address",
+          {
+            "part": "pcp9u3u"
+          }
+        ],
+        [
+          12.749,
+          "TTL 300 s",
+          {
+            "part": "pw051g7"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p76khhn\",\"say\":\"The authoritative name server holds example.com's own records.\"},{\"id\":\"p32fc9z\",\"say\":\"So it can answer: 203.0.113.10.\"},{\"id\":\"pcp9u3u\",\"say\":\"That's a documentation address, used here as an example, not example.com's real one.\"},{\"id\":\"pw051g7\",\"say\":\"The answer also carries a time to live, or TTL: 300 seconds.\"}]",
+        "duration": 17.623,
+        "parts": [
+          {
+            "id": "p76khhn",
+            "start": 0,
+            "end": 3.794
+          },
+          {
+            "id": "p32fc9z",
+            "start": 3.974,
+            "end": 7.295
+          },
+          {
+            "id": "pcp9u3u",
+            "start": 7.475,
+            "end": 12.569
+          },
+          {
+            "id": "pw051g7",
+            "start": 12.749,
+            "end": 17.273
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "back",
+      "title": "Back to the browser",
+      "short": "Return",
+      "start": 137.143,
+      "end": 149.617,
+      "category": "mechanism",
+      "chapter": "chase",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pua7uw0",
+          "say": "The resolver passes the answer back to your device."
+        },
+        {
+          "id": "p9sueng",
+          "say": "Now the browser can connect to 203.0.113.10, and the page starts to load."
+        },
+        {
+          "id": "pvmwa8w",
+          "say": "The resolver asked three servers."
+        },
+        {
+          "id": "pshgbf6",
+          "say": "Your device asked just once."
+        }
+      ],
+      "visuals": [
+        "0.0s The answer travels from the resolver to the device",
+        "2.9s The browser connects to the website at 203.0.113.10",
+        "8.5s The resolver's three trips counted: root, .com, authoritative",
+        "12.1s The device's single question counted beside them"
+      ],
+      "motion": [],
+      "onScreen": [
+        "Resolver: 3 questions",
+        "Device: 1 question"
+      ],
+      "composition": "",
+      "purpose": "Complete the trace and show who asked how many times",
+      "assumes": [
+        "the resolver holds the answer"
+      ],
+      "establishes": [
+        "the resolver passes the answer to the device",
+        "the browser connects",
+        "the resolver asked three servers; the device asked once"
+      ],
+      "link": "The chain shows three servers, each knowing only part; the next scene asks why it is split this way.",
+      "keep": [
+        "The full chain is in view: device, resolver, root, .com, authoritative",
+        "The counts 3 and 1 are readable side by side",
+        "The browser ends connected"
+      ],
+      "thumb": 0.7533333333333334,
+      "beats": [
+        [
+          0,
+          "The answer travels from the resolver to the device",
+          {
+            "part": "pua7uw0",
+            "attend": "answer"
+          }
+        ],
+        [
+          2.854,
+          "The browser connects to the website at 203.0.113.10",
+          {
+            "part": "p9sueng",
+            "attend": "website"
+          }
+        ],
+        [
+          8.508,
+          "The resolver's three trips counted: root, .com, authoritative",
+          {
+            "part": "pvmwa8w",
+            "attend": "resolver"
+          }
+        ],
+        [
+          12.124,
+          "The device's single question counted beside them",
+          {
+            "part": "pshgbf6",
+            "at": "end",
+            "attend": "browser"
+          }
+        ]
+      ],
+      "type": [
+        [
+          8.508,
+          "Resolver: 3 questions",
+          {
+            "part": "pvmwa8w"
+          }
+        ],
+        [
+          10.467,
+          "Device: 1 question",
+          {
+            "part": "pshgbf6"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"pua7uw0\",\"say\":\"The resolver passes the answer back to your device.\"},{\"id\":\"p9sueng\",\"say\":\"Now the browser can connect to 203.0.113.10, and the page starts to load.\"},{\"id\":\"pvmwa8w\",\"say\":\"The resolver asked three servers.\"},{\"id\":\"pshgbf6\",\"say\":\"Your device asked just once.\"}]",
+        "duration": 12.474,
+        "parts": [
+          {
+            "id": "pua7uw0",
+            "start": 0,
+            "end": 2.674
+          },
+          {
+            "id": "p9sueng",
+            "start": 2.854,
+            "end": 8.328
+          },
+          {
+            "id": "pvmwa8w",
+            "start": 8.508,
+            "end": 10.287
+          },
+          {
+            "id": "pshgbf6",
+            "start": 10.467,
+            "end": 12.124
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "split",
+      "title": "Why no one holds everything",
+      "short": "Slices",
+      "start": 149.617,
+      "end": 167.722,
+      "category": "mechanism",
+      "chapter": "chase",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pnyyaav",
+          "say": "So why doesn't one server just hold every name?"
+        },
+        {
+          "id": "pisvk6s",
+          "say": "Because each level knows only its own slice."
+        },
+        {
+          "id": "pacvdx0",
+          "say": "The root knows who runs .com."
+        },
+        {
+          "id": "pqf80bm",
+          "say": "The .com servers know who runs example.com."
+        },
+        {
+          "id": "pspotf6",
+          "say": "Only example.com's own servers know its address."
+        },
+        {
+          "id": "p5zkcdc",
+          "say": "So no server has to hold everything, and each domain keeps its own records."
+        }
+      ],
+      "visuals": [
+        "3.0s The three servers, each with its slice of knowledge beside it",
+        "5.5s The root's slice: who runs .com",
+        "7.3s The .com servers' slice: who runs example.com",
+        "10.2s The authoritative server's slice: the address itself",
+        "13.2s The three slices together cover the lookup; none of them alone does, and the crossed-out central list is recalled"
+      ],
+      "motion": [],
+      "onScreen": [
+        ".com → its servers",
+        "example.com → its servers",
+        "example.com → 203.0.113.10"
+      ],
+      "composition": "",
+      "purpose": "State the mechanism behind the central-list correction: each level knows only its slice",
+      "assumes": [
+        "the full trace"
+      ],
+      "establishes": [
+        "each level knows only its own slice",
+        "no server holds every name",
+        "each domain keeps its own records"
+      ],
+      "link": "The full chase takes several trips, which raises whether a second visit pays for it again.",
+      "keep": [
+        "All three slices stay in view together",
+        "Only the authoritative server's slice contains 203.0.113.10",
+        "The order root, .com, authoritative is kept"
+      ],
+      "thumb": 0.4956521739130435,
+      "beats": [
+        [
+          2.951,
+          "The three servers, each with its slice of knowledge beside it",
+          {
+            "part": "pisvk6s",
+            "attend": "root-server"
+          }
+        ],
+        [
+          5.529,
+          "The root's slice: who runs .com",
+          {
+            "part": "pacvdx0",
+            "attend": "root-server"
+          }
+        ],
+        [
+          7.267,
+          "The .com servers' slice: who runs example.com",
+          {
+            "part": "pqf80bm",
+            "attend": "tld-server"
+          }
+        ],
+        [
+          10.208,
+          "The authoritative server's slice: the address itself",
+          {
+            "part": "pspotf6",
+            "attend": "auth-server"
+          }
+        ],
+        [
+          13.154,
+          "The three slices together cover the lookup; none of them alone does, and the crossed-out central list is recalled",
+          {
+            "part": "p5zkcdc",
+            "attend": "central-list"
+          }
+        ]
+      ],
+      "type": [
+        [
+          5.529,
+          ".com → its servers",
+          {
+            "part": "pacvdx0"
+          }
+        ],
+        [
+          7.267,
+          "example.com → its servers",
+          {
+            "part": "pqf80bm"
+          }
+        ],
+        [
+          10.208,
+          "example.com → 203.0.113.10",
+          {
+            "part": "pspotf6"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"pnyyaav\",\"say\":\"So why doesn't one server just hold every name?\"},{\"id\":\"pisvk6s\",\"say\":\"Because each level knows only its own slice.\"},{\"id\":\"pacvdx0\",\"say\":\"The root knows who runs .com.\"},{\"id\":\"pqf80bm\",\"say\":\"The .com servers know who runs example.com.\"},{\"id\":\"pspotf6\",\"say\":\"Only example.com's own servers know its address.\"},{\"id\":\"p5zkcdc\",\"say\":\"So no server has to hold everything, and each domain keeps its own records.\"}]",
+        "duration": 18.105,
+        "parts": [
+          {
+            "id": "pnyyaav",
+            "start": 0,
+            "end": 2.771
+          },
+          {
+            "id": "pisvk6s",
+            "start": 2.951,
+            "end": 5.349
+          },
+          {
+            "id": "pacvdx0",
+            "start": 5.529,
+            "end": 7.087
+          },
+          {
+            "id": "pqf80bm",
+            "start": 7.267,
+            "end": 10.028
+          },
+          {
+            "id": "pspotf6",
+            "start": 10.208,
+            "end": 12.974
+          },
+          {
+            "id": "p5zkcdc",
+            "start": 13.154,
+            "end": 17.755
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "second-visit",
+      "title": "A minute later",
+      "short": "Again?",
+      "start": 167.722,
+      "end": 187.181,
+      "category": "misconception",
+      "chapter": "cache",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pmhp7nn",
+          "say": "A minute later, you open example.com again."
+        },
+        {
+          "id": "pmvmv5d",
+          "say": "Does the whole chase run again?"
+        },
+        {
+          "id": "phdeufs",
+          "pause": "the full chain is shown as it ran the first time",
+          "reason": "predict",
+          "seconds": 3
+        },
+        {
+          "id": "pfefq6d",
+          "say": "It feels like it should, but it doesn't."
+        },
+        {
+          "id": "ptnoltf",
+          "say": "Your device kept the answer, with a TTL of 300 seconds."
+        },
+        {
+          "id": "pjxl25j",
+          "say": "After one minute, 240 seconds remain, so the cached answer still counts."
+        }
+      ],
+      "visuals": [
+        "0.0s example.com entered a second time",
+        "4.6s The mistaken expectation: the full chain, ready to run again",
+        "9.9s The device cache now holds the answer: 203.0.113.10, TTL 300 seconds",
+        "14.1s The TTL has counted down from 300 to 240"
+      ],
+      "motion": [],
+      "onScreen": [
+        "203.0.113.10 · TTL 300 s",
+        "240 s left"
+      ],
+      "composition": "",
+      "purpose": "Raise the belief that every visit reruns the whole lookup, and show the cached answer",
+      "assumes": [
+        "the device caches",
+        "the TTL of 300 seconds"
+      ],
+      "establishes": [
+        "the device kept the answer",
+        "after 60 seconds, 240 seconds remain, so the answer still counts"
+      ],
+      "link": "Because the answer is still valid, the next scene shows where the lookup stops.",
+      "keep": [
+        "The device cache is shown holding the answer, unlike its empty state before",
+        "300 and 240 are readable, the drop shown as one minute passing"
+      ],
+      "thumb": 0.5956521739130435,
+      "beats": [
+        [
+          0,
+          "example.com entered a second time",
+          {
+            "part": "pmhp7nn",
+            "attend": "browser"
+          }
+        ],
+        [
+          4.646,
+          "The mistaken expectation: the full chain, ready to run again",
+          {
+            "part": "phdeufs",
+            "attend": "question"
+          }
+        ],
+        [
+          9.867,
+          "The device cache now holds the answer: 203.0.113.10, TTL 300 seconds",
+          {
+            "part": "ptnoltf",
+            "attend": "device-cache"
+          }
+        ],
+        [
+          14.082,
+          "The TTL has counted down from 300 to 240",
+          {
+            "part": "pjxl25j",
+            "attend": "answer"
+          }
+        ]
+      ],
+      "type": [
+        [
+          9.867,
+          "203.0.113.10 · TTL 300 s",
+          {
+            "part": "ptnoltf"
+          }
+        ],
+        [
+          14.082,
+          "240 s left",
+          {
+            "part": "pjxl25j"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"pmhp7nn\",\"say\":\"A minute later, you open example.com again.\"},{\"id\":\"pmvmv5d\",\"say\":\"Does the whole chase run again?\"},{\"id\":\"phdeufs\",\"pause\":\"the full chain is shown as it ran the first time\",\"reason\":\"predict\",\"seconds\":3},{\"id\":\"pfefq6d\",\"say\":\"It feels like it should, but it doesn't.\"},{\"id\":\"ptnoltf\",\"say\":\"Your device kept the answer, with a TTL of 300 seconds.\"},{\"id\":\"pjxl25j\",\"say\":\"After one minute, 240 seconds remain, so the cached answer still counts.\"}]",
+        "duration": 19.459,
+        "parts": [
+          {
+            "id": "pmhp7nn",
+            "start": 0,
+            "end": 2.889
+          },
+          {
+            "id": "pmvmv5d",
+            "start": 3.069,
+            "end": 4.646
+          },
+          {
+            "id": "phdeufs",
+            "start": 4.646,
+            "end": 7.646
+          },
+          {
+            "id": "pfefq6d",
+            "start": 7.646,
+            "end": 9.687
+          },
+          {
+            "id": "ptnoltf",
+            "start": 9.867,
+            "end": 13.902
+          },
+          {
+            "id": "pjxl25j",
+            "start": 14.082,
+            "end": 19.109
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "cache-hit",
+      "title": "The lookup ends at home",
+      "short": "Hit",
+      "start": 187.181,
+      "end": 199.779,
+      "category": "mechanism",
+      "chapter": "cache",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "pgle69c",
+          "say": "The lookup ends on your own machine."
+        },
+        {
+          "id": "p1bz0ig",
+          "say": "No resolver, no root, no trip across the network."
+        },
+        {
+          "id": "pnnd91c",
+          "say": "That's why a repeat lookup is so fast."
+        },
+        {
+          "id": "p9xtxfl",
+          "say": "When the TTL reaches zero, the answer is dropped, and the next lookup asks again."
+        }
+      ],
+      "visuals": [
+        "0.0s The device cache hands the answer straight to the browser",
+        "2.0s Resolver and servers sit unused; the path to them stays dark",
+        "5.2s The short path beside the first lookup's long chain",
+        "7.5s The TTL reaches zero and the answer leaves the cache, which is empty again"
+      ],
+      "motion": [],
+      "onScreen": [
+        "TTL 0: expired"
+      ],
+      "composition": "",
+      "purpose": "Contrast the repeat lookup with the first and explain the TTL's end",
+      "assumes": [
+        "the device cache holds a valid answer"
+      ],
+      "establishes": [
+        "a cache hit skips the resolver and every server",
+        "that is why repeat lookups are fast",
+        "at zero the answer is dropped and the next lookup asks again"
+      ],
+      "link": "Your own cache helps only you; the next scene asks what happens for another device.",
+      "keep": [
+        "The first lookup's chain and the repeat's short path can be compared",
+        "No server is asked on the repeat",
+        "The cache ends empty only after the TTL reaches zero"
+      ],
+      "thumb": 0.4666666666666667,
+      "beats": [
+        [
+          0,
+          "The device cache hands the answer straight to the browser",
+          {
+            "part": "pgle69c",
+            "attend": "device-cache"
+          }
+        ],
+        [
+          1.954,
+          "Resolver and servers sit unused; the path to them stays dark",
+          {
+            "part": "p1bz0ig",
+            "attend": "resolver"
+          }
+        ],
+        [
+          5.165,
+          "The short path beside the first lookup's long chain",
+          {
+            "part": "pnnd91c",
+            "attend": "answer"
+          }
+        ],
+        [
+          7.505,
+          "The TTL reaches zero and the answer leaves the cache, which is empty again",
+          {
+            "part": "p9xtxfl",
+            "attend": "answer"
+          }
+        ]
+      ],
+      "type": [
+        [
+          7.505,
+          "TTL 0: expired",
+          {
+            "part": "p9xtxfl"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"pgle69c\",\"say\":\"The lookup ends on your own machine.\"},{\"id\":\"p1bz0ig\",\"say\":\"No resolver, no root, no trip across the network.\"},{\"id\":\"pnnd91c\",\"say\":\"That's why a repeat lookup is so fast.\"},{\"id\":\"p9xtxfl\",\"say\":\"When the TTL reaches zero, the answer is dropped, and the next lookup asks again.\"}]",
+        "duration": 12.598,
+        "parts": [
+          {
+            "id": "pgle69c",
+            "start": 0,
+            "end": 1.774
+          },
+          {
+            "id": "p1bz0ig",
+            "start": 1.954,
+            "end": 4.985
+          },
+          {
+            "id": "pnnd91c",
+            "start": 5.165,
+            "end": 7.325
+          },
+          {
+            "id": "p9xtxfl",
+            "start": 7.505,
+            "end": 12.248
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "second-laptop",
+      "title": "Another device asks",
+      "short": "Laptop",
+      "start": 199.779,
+      "end": 223.813,
+      "category": "apply",
+      "chapter": "cache",
+      "hero": true,
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p80x39h",
+          "say": "Now a different laptop on the same network asks for example.com."
+        },
+        {
+          "id": "ppmyrak",
+          "say": "It uses the same resolver, two minutes after your first lookup."
+        },
+        {
+          "id": "pdhupcj",
+          "say": "Its own cache is empty."
+        },
+        {
+          "id": "p1qh9b2",
+          "say": "How far does its question go?"
+        },
+        {
+          "id": "pjbtho3",
+          "pause": "the laptop's question leaves for the resolver",
+          "reason": "predict",
+          "seconds": 3
+        },
+        {
+          "id": "pfhkk01",
+          "say": "Only to the resolver."
+        },
+        {
+          "id": "pjdn5g8",
+          "say": "The resolver still holds the answer, with 180 seconds left, so it replies at once."
+        },
+        {
+          "id": "pypmq8g",
+          "say": "That's why most lookups never reach the root."
+        }
+      ],
+      "visuals": [
+        "0.0s A second laptop joins, linked to the same resolver",
+        "8.0s The laptop's caches are empty",
+        "11.3s The question travels to the resolver",
+        "14.3s The question stops at the resolver; root, .com and authoritative stay unasked",
+        "15.8s The resolver's cached answer, 180 seconds left, goes to the laptop",
+        "23.7s The root server sits untouched"
+      ],
+      "motion": [],
+      "onScreen": [
+        "2 minutes later",
+        "180 s left"
+      ],
+      "composition": "",
+      "purpose": "Apply the idea to a changed case: a different device sharing the resolver",
+      "assumes": [
+        "the resolver caches answers with a TTL",
+        "the device asks the resolver on a miss"
+      ],
+      "establishes": [
+        "a shared resolver answers from its cache",
+        "120 seconds after the first lookup, 180 seconds remain",
+        "this is why most lookups never reach the root"
+      ],
+      "link": "With both the chase and the caches in place, the video can answer its opening question.",
+      "keep": [
+        "Laptop and your device share one resolver",
+        "The question stops at the resolver",
+        "180 s is readable: 300 minus 120"
+      ],
+      "thumb": 0.6305084745762712,
+      "beats": [
+        [
+          0,
+          "A second laptop joins, linked to the same resolver",
+          {
+            "part": "p80x39h",
+            "attend": "laptop"
+          }
+        ],
+        [
+          8.035,
+          "The laptop's caches are empty",
+          {
+            "part": "pdhupcj",
+            "attend": "laptop"
+          }
+        ],
+        [
+          11.313,
+          "The question travels to the resolver",
+          {
+            "part": "pjbtho3",
+            "attend": "question"
+          }
+        ],
+        [
+          14.313,
+          "The question stops at the resolver; root, .com and authoritative stay unasked",
+          {
+            "part": "pfhkk01",
+            "attend": "resolver"
+          }
+        ],
+        [
+          15.802,
+          "The resolver's cached answer, 180 seconds left, goes to the laptop",
+          {
+            "part": "pjdn5g8",
+            "attend": "answer"
+          }
+        ],
+        [
+          23.684,
+          "The root server sits untouched",
+          {
+            "part": "pypmq8g",
+            "at": "end",
+            "attend": "root-server"
+          }
+        ]
+      ],
+      "type": [
+        [
+          4.231,
+          "2 minutes later",
+          {
+            "part": "ppmyrak"
+          }
+        ],
+        [
+          15.802,
+          "180 s left",
+          {
+            "part": "pjdn5g8"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p80x39h\",\"say\":\"Now a different laptop on the same network asks for example.com.\"},{\"id\":\"ppmyrak\",\"say\":\"It uses the same resolver, two minutes after your first lookup.\"},{\"id\":\"pdhupcj\",\"say\":\"Its own cache is empty.\"},{\"id\":\"p1qh9b2\",\"say\":\"How far does its question go?\"},{\"id\":\"pjbtho3\",\"pause\":\"the laptop's question leaves for the resolver\",\"reason\":\"predict\",\"seconds\":3},{\"id\":\"pfhkk01\",\"say\":\"Only to the resolver.\"},{\"id\":\"pjdn5g8\",\"say\":\"The resolver still holds the answer, with 180 seconds left, so it replies at once.\"},{\"id\":\"pypmq8g\",\"say\":\"That's why most lookups never reach the root.\"}]",
+        "duration": 24.034,
+        "parts": [
+          {
+            "id": "p80x39h",
+            "start": 0,
+            "end": 4.051
+          },
+          {
+            "id": "ppmyrak",
+            "start": 4.231,
+            "end": 7.855
+          },
+          {
+            "id": "pdhupcj",
+            "start": 8.035,
+            "end": 9.554
+          },
+          {
+            "id": "p1qh9b2",
+            "start": 9.734,
+            "end": 11.313
+          },
+          {
+            "id": "pjbtho3",
+            "start": 11.313,
+            "end": 14.313
+          },
+          {
+            "id": "pfhkk01",
+            "start": 14.313,
+            "end": 15.622
+          },
+          {
+            "id": "pjdn5g8",
+            "start": 15.802,
+            "end": 21.22
+          },
+          {
+            "id": "pypmq8g",
+            "start": 21.4,
+            "end": 23.684
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "close",
+      "title": "How a name becomes an address",
+      "short": "Close",
+      "start": 223.813,
+      "end": 240.533,
+      "category": "close",
+      "chapter": "close",
+      "camera": {
+        "shot": "",
+        "angle": "",
+        "move": "",
+        "transition": "Cut"
+      },
+      "narration": [
+        {
+          "id": "p5o9kul",
+          "say": "So how does a name become an address, usually in milliseconds?"
+        },
+        {
+          "id": "pel88hi",
+          "say": "The first time, the resolver follows referrals: root, then .com, then the authoritative server, which holds the answer."
+        },
+        {
+          "id": "p9vaurf",
+          "say": "After that, each answer is cached for its time to live, so most lookups stop long before the root."
+        }
+      ],
+      "visuals": [
+        "0.0s The opening question returns: example.com → ?",
+        "3.8s The full chain lit in order: resolver, root, .com, authoritative, and the answer back",
+        "11.0s The caches on the device and resolver glow with the answer; most questions stop there",
+        "16.4s The whole picture held still: chain, caches and example.com → 203.0.113.10"
+      ],
+      "motion": [],
+      "onScreen": [
+        "example.com → 203.0.113.10"
+      ],
+      "composition": "",
+      "purpose": "Answer the opening question over the whole picture",
+      "assumes": [
+        "the full chase",
+        "caching with TTL"
+      ],
+      "establishes": [
+        "the first lookup follows referrals to the authoritative server",
+        "caches keep the answer for its TTL, so most lookups stop early"
+      ],
+      "link": "This is the end; the viewer leaves with the opening question answered.",
+      "keep": [
+        "The whole chain and both caches are in view together",
+        "Referrals and the answer keep their colours",
+        "example.com → 203.0.113.10 is readable at the end"
+      ],
+      "thumb": 0.6511627906976745,
+      "beats": [
+        [
+          0,
+          "The opening question returns: example.com → ?",
+          {
+            "part": "p5o9kul",
+            "attend": "question"
+          }
+        ],
+        [
+          3.776,
+          "The full chain lit in order: resolver, root, .com, authoritative, and the answer back",
+          {
+            "part": "pel88hi",
+            "attend": "referral"
+          }
+        ],
+        [
+          10.977,
+          "The caches on the device and resolver glow with the answer; most questions stop there",
+          {
+            "part": "p9vaurf",
+            "attend": "answer"
+          }
+        ],
+        [
+          16.37,
+          "The whole picture held still: chain, caches and example.com → 203.0.113.10",
+          {
+            "part": "p9vaurf",
+            "at": "end",
+            "attend": "answer"
+          }
+        ]
+      ],
+      "type": [
+        [
+          10.977,
+          "example.com → 203.0.113.10",
+          {
+            "part": "p9vaurf"
+          }
+        ]
+      ],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p5o9kul\",\"say\":\"So how does a name become an address, usually in milliseconds?\"},{\"id\":\"pel88hi\",\"say\":\"The first time, the resolver follows referrals: root, then .com, then the authoritative server, which holds the answer.\"},{\"id\":\"p9vaurf\",\"say\":\"After that, each answer is cached for its time to live, so most lookups stop long before the root.\"}]",
+        "duration": 16.72,
+        "parts": [
+          {
+            "id": "p5o9kul",
+            "start": 0,
+            "end": 3.596
+          },
+          {
+            "id": "pel88hi",
+            "start": 3.776,
+            "end": 10.797
+          },
+          {
+            "id": "p9vaurf",
+            "start": 10.977,
+            "end": 16.37
+          }
+        ]
+      },
+      "visualClocks": []
+    }
+  ],
+  "production": {
+    "heroShots": [
+      {
+        "title": "The root does not know",
+        "text": "Question reaches a root server → pause to predict → no address, only a referral to the .com servers"
+      },
+      {
+        "title": "The second laptop",
+        "text": "Laptop's cache is empty → pause to predict → question stops at the resolver, 180 seconds left → most lookups never reach the root"
+      }
+    ],
+    "continuity": [
+      "Teal is always a question in flight, amber always a referral, green always the answer, grey always an empty cache",
+      "The running example is example.com resolving to 203.0.113.10 with a TTL of 300 seconds in every scene",
+      "The chain is always device, resolver, root server, top-level-domain server, authoritative server; the device talks only to the resolver",
+      "Once a server has been asked, it stays in view with what it handed back until the chain is complete"
+    ],
+    "openQuestions": [
+      "Should the countdown of the TTL be shown as a number, a draining bar, or both?",
+      "Should the 13 root server letters a to m be shown individually or as one labelled group?",
+      "Is a closing on-screen recap of the four roles wanted, or does the held chain suffice?"
+    ]
+  },
+  "entities": [
+    {
+      "id": "browser",
+      "name": "Browser",
+      "means": "the app on your device that needs the address before it can connect",
+      "states": [
+        "waiting for an address",
+        "connected"
+      ]
+    },
+    {
+      "id": "website",
+      "name": "Website",
+      "means": "the computer serving example.com, reachable only by its IP address",
+      "states": [
+        "unreachable without an address",
+        "reached"
+      ]
+    },
+    {
+      "id": "device-cache",
+      "name": "Device caches",
+      "means": "the browser's and the operating system's stores of recent answers",
+      "states": [
+        "empty",
+        "holding the answer"
+      ]
+    },
+    {
+      "id": "resolver",
+      "name": "Recursive resolver",
+      "means": "the helper, usually run by an internet provider or public service, that does all the asking for your device",
+      "states": [
+        "cache empty",
+        "asking",
+        "holding the answer"
+      ]
+    },
+    {
+      "id": "root-server",
+      "name": "Root server",
+      "means": "one of the servers at the top, which knows only who handles each top-level domain",
+      "states": [
+        "asked",
+        "referring"
+      ]
+    },
+    {
+      "id": "tld-server",
+      "name": "Top-level-domain server",
+      "means": "a .com server, which knows only which servers are authoritative for each .com domain",
+      "states": [
+        "asked",
+        "referring"
+      ]
+    },
+    {
+      "id": "auth-server",
+      "name": "Authoritative server",
+      "means": "example.com's own name server, which holds its records",
+      "states": [
+        "asked",
+        "answering"
+      ]
+    },
+    {
+      "id": "question",
+      "name": "Question",
+      "means": "what is the address for example.com?",
+      "states": [
+        "in flight",
+        "answered"
+      ]
+    },
+    {
+      "id": "referral",
+      "name": "Referral",
+      "means": "a reply that does not give the address but names who to ask next",
+      "states": [
+        "to .com servers",
+        "to authoritative servers"
+      ]
+    },
+    {
+      "id": "answer",
+      "name": "Answer",
+      "means": "example.com is at 203.0.113.10, with a TTL of 300 seconds",
+      "states": [
+        "fresh",
+        "counting down",
+        "expired"
+      ]
+    },
+    {
+      "id": "central-list",
+      "name": "Central list",
+      "means": "the mistaken idea of one list holding every website's address",
+      "states": [
+        "imagined",
+        "crossed out"
+      ]
+    },
+    {
+      "id": "laptop",
+      "name": "Second laptop",
+      "means": "another device on the same network, using the same resolver",
+      "states": [
+        "cache empty",
+        "answered"
+      ]
+    }
+  ],
+  "brief": {
+    "topic": "How DNS turns a name like example.com into the address a browser connects to, and why the answer usually comes back in milliseconds.",
+    "audience": {
+      "profile": "tech-viewers",
+      "name": "Tech viewers",
+      "knows": [
+        "Programming basics in at least one language: variables, loops, functions, lists and arrays as things you use",
+        "Basic arithmetic and simple algebra",
+        "Everyday computing: files, apps, the web",
+        "That websites have names and that computers on the internet have IP addresses"
+      ],
+      "newTo": [
+        "Who answers a DNS question: the recursive resolver, the root servers, the top-level-domain servers and the authoritative server",
+        "That each server only refers the resolver one step closer, and that answers are cached for a set time"
+      ],
+      "notes": "They type domain names every day and have seen the word DNS in error messages and settings, without knowing what happens between pressing Enter and the page starting to load."
+    },
+    "objective": "Trace a lookup for a name from the browser to the authoritative server and back, saying what each server knows and what it hands back.\nExplain why no single server holds every name, and why a second lookup of the same name is much faster than the first.",
+    "misconceptions": [
+      "There is one central list of every website's address that a browser looks the name up in.",
+      "The browser asks the website itself for its address.",
+      "Every visit to a site runs the whole lookup again."
+    ],
+    "facts": [
+      {
+        "statement": "Computers connect to each other by IP address; DNS is the system that answers the question \"what is the address for this name?\".",
+        "status": "checked"
+      },
+      {
+        "statement": "A lookup first checks caches on the device (the browser's and the operating system's). On a miss it asks a recursive resolver, usually run by the internet provider or a public service.",
+        "status": "checked"
+      },
+      {
+        "statement": "A recursive resolver with nothing cached asks a root server, which does not know the address and refers it to the servers for the top-level domain (such as .com).",
+        "status": "checked"
+      },
+      {
+        "statement": "The top-level-domain server does not know the address either: it refers the resolver to the domain's authoritative name servers.",
+        "status": "checked"
+      },
+      {
+        "statement": "The authoritative name server holds the domain's records and answers with the address. The resolver passes that answer back to the device.",
+        "status": "checked"
+      },
+      {
+        "statement": "The resolver does the asking at each step; the device asks once and waits for the final answer.",
+        "status": "checked"
+      },
+      {
+        "statement": "Every answer carries a time to live (TTL), in seconds. Resolvers and devices may reuse the answer until it runs out, so most lookups never reach the root.",
+        "status": "checked"
+      },
+      {
+        "statement": "There are 13 root server names (a to m), each answered by many machines around the world.",
+        "status": "checked"
+      },
+      {
+        "statement": "In the example used here, example.com resolves to 203.0.113.10 with a TTL of 300 seconds.",
+        "source": "Illustrative values: 203.0.113.0/24 is an address range reserved for documentation, not the real address of example.com.",
+        "status": "supplied"
+      }
+    ],
+    "leaveOut": [
+      "Record types other than the address record (MX, CNAME, TXT and the rest)",
+      "DNSSEC, DNS over HTTPS and DNS over TLS",
+      "Anycast routing as a topic of its own",
+      "IPv6 and AAAA records",
+      "How to register or configure a domain",
+      "DNS attacks and cache poisoning"
+    ],
+    "hook": {
+      "mode": "auto"
+    },
+    "minutes": 5,
+    "language": "English",
+    "check": {
+      "question": "You open a site for the first time today, then open it again a minute later. Which servers does the resolver talk to the first time, and why does the second visit skip them?",
+      "reasoning": "First time, with nothing cached: a root server (refers to the .com servers), a .com server (refers to the domain's authoritative servers), then the authoritative server, which gives the address. The answer is cached for its TTL, so a minute later the device or the resolver answers from its cache without asking any of them."
+    }
+  },
+  "review": {
+    "revision": 0,
+    "findings": []
+  },
+  "guidance": {
+    "prompt": 5,
+    "hash": "fa349aa73bb8",
+    "cards": [
+      "p01@1",
+      "p02@1",
+      "p03@1",
+      "p05@1",
+      "p06@1",
+      "p07@1",
+      "p08@1",
+      "p09@1"
+    ],
+    "engine": "claude",
+    "model": "opus",
+    "effort": "medium",
+    "at": 1791719842731,
+    "cost": 0.380456
+  }
+}

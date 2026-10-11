@@ -1,4 +1,4 @@
-// The plan regenerated from review notes the creator accepted (specialists.ts, the educator's): one call to the
+// The plan regenerated from review notes the creator accepted (specialists.ts, the note writers'): one call to the
 // engine that planned it, with the planner's own instructions, the plan as it is and the notes. The reply names
 // every scene of the revised plan in order, and writes out only the ones it changes or adds; a scene it names by
 // id alone is taken from the plan as it is, so a scene no note touches cannot drift. Nothing on the board changes

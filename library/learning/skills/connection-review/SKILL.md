@@ -1,6 +1,7 @@
 ---
 name: connection-review
-description: How the connections specialist judges each join between neighbouring scenes as the viewer hears it, and writes the smallest bridge that makes a turn in the narration follow from what came before.
+description: How the connections specialist judges each cut between neighbouring scenes as the viewer meets it, in the words and in what the picture leaves and starts on, and writes the smallest bridge that makes a turn follow from what came before.
+source: Book.md §3.5, §6.2, §6.4, §7.1, §13.4–13.5
 ---
 # Connection review
 
@@ -20,6 +21,24 @@ three of the second aloud, as one passage, as a viewer who has followed everythi
   next?
 - Does the second scene start from what the first established, rather than from something said three scenes
   ago or not at all?
+
+## The picture across the cut
+
+The viewer also sees the cut. The plan does not draw it (a visual director decides later what carries across and
+how), but it decides what the director works from: the last beat of one scene, the first beat of the next, and the
+`link`, which says whether the idea continues (so the picture can too) or turns. Read them with the words:
+
+- **Is the step finished before the cut?** A scene that cuts away on the sentence that makes its point, before the
+  viewer has seen the result, ends mid-thought. The result is shown, and held where it needs reading (a pause
+  with reason "observe" or "read").
+- **Does a step end on something to look at?** At a chapter boundary especially, the last beat leaves a complete,
+  readable state (the finished calculation, the whole structure), not a picture mid-change.
+- **Does the picture follow the words across?** When the words say the idea continues ("look closer at that one
+  step"), the next scene starts from what the last one left, and the `link` says what carries over. When the
+  picture changes level, time, place or question (into one cell, to a later moment, to a new example), the words
+  say so. A change of picture the narration does not mention reads as a new video.
+- **Does it come back to the whole?** After a scene that zoomed into one part, the narration ties it back to the
+  question it serves ("That one multiplication is why access is instant.") before moving on.
 
 ## Joins that work
 
@@ -42,6 +61,10 @@ three of the second aloud, as one passage, as a viewer who has followed everythi
 - **False continuity.** "So…", "That's why…", "This means…" where nothing before causes or means it.
 - **Empty signpost.** "Next, let's talk about X" with no reason why X comes now.
 - **Echo.** The second scene restates the first scene's last sentence instead of moving on.
+- **Cut mid-thought.** The first scene ends on its key sentence before anything shows it, and the second starts
+  at once.
+- **Silent change of picture.** The second scene opens on a new view, level or example and the words carry on as
+  if nothing changed.
 
 ## When you write a bridge
 
@@ -51,7 +74,13 @@ three of the second aloud, as one passage, as a viewer who has followed everythi
   that starts from what was just settled belongs to the second.
 - A bridge says something: the reason for the turn, the question that is left, the consequence. Not filler.
 - Keep the voice of the narration around it: the same plain words, the same sentence length.
-- Update the scene's `link` so it matches the words.
+- Update the scene's `link` so it matches the words, and say in it whether the idea continues across the cut and
+  what carries over.
+- Where the step must be seen finished, change the last beat of the first scene, or add a short pause with its
+  reason; where the idea continues, add a `keep` line for what stays in view. Change beats only at the edges of
+  the join.
 - Do not change facts, add new content, or restructure the scenes. If a join cannot be fixed with a sentence or
   two because the scenes are in the wrong order or a step is missing, rate it broken, say what is missing, and
   propose the smallest spoken bridge that makes it followable; the creator decides the larger change.
+- The first join belongs to the opening specialist and the last to the closing specialist: rate both, but never
+  edit the first or the last scene.

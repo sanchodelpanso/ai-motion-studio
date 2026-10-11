@@ -1,10 +1,10 @@
-// The specialists who review a plan (src/storyboard/specialists.ts): the opening, the connections between scenes
-// and the educator. None runs until the creator asks, in the Plan tab, on Claude or Codex. Each reads the plan as
-// it is, with its craft read fresh. The opening and connections propose scene edits; nothing on the board changes
-// until the creator keeps one, as one revision of the plan (author "review"). The educator writes notes the creator
-// accepts or rejects; accepted ones are applied by regenerating the plan (plan-regenerate.ts). Reviews are kept
-// newest first in renders/review/<board>/specialists.json: a review run again is added beside the last, never in
-// its place.
+// The specialists who review a plan (src/storyboard/specialists.ts): the opening, the connections between scenes,
+// the closing, the narration, the visuals and the educator. None runs until the creator asks, in the Plan tab, on
+// Claude or Codex. Each reads the plan as it is, with its craft read fresh. The opening, connections and closing
+// propose scene edits; nothing on the board changes until the creator keeps one, as one revision of the plan
+// (author "review"). The narration, visuals and educator write notes the creator accepts or rejects; accepted ones
+// are applied by regenerating the plan (plan-regenerate.ts). Reviews are kept newest first in
+// renders/review/<board>/specialists.json: a review run again is added beside the last, never in its place.
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -185,7 +185,7 @@ export function discardSpecialistProposal(board: string, reviewId: string, propo
   });
 }
 
-/** Find an educator note, in the review that wrote it. */
+/** Find a note, in the review that wrote it. */
 async function noteOf(board: string, reviewId: string, noteId: string) {
   const review = (await readSpecialistReviews(board)).find(r => r.id === reviewId), note = review?.notes?.find(n => n.id === noteId);
   if (!review || !note) throw fail(404, 'That note is gone. Reload the page.');
@@ -202,8 +202,9 @@ async function dropFinding(board: string, finding?: string) {
 }
 
 /**
- * Accept an educator note to be applied when the plan is regenerated, reject it, or take either back. Accepting a
- * factual note opens a factual finding, so the plan cannot be accepted until the regenerated plan resolves it.
+ * Accept a note to be applied when the plan is regenerated, reject it, or take either back. Accepting a factual note
+ * (only the educator writes them) opens a factual finding, so the plan cannot be accepted until the regenerated plan
+ * resolves it.
  * A note already applied stays as it is.
  */
 export function decideNote(board: string, reviewId: string, noteId: string, decision: 'accept' | 'reject' | 'reopen') {

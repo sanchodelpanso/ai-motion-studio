@@ -1,6 +1,7 @@
 ---
 name: opening-review
 description: How the opening specialist judges and rewrites the first scene of a planned explainer, so the video starts from somewhere the viewer already stands instead of out of nowhere.
+source: Book.md §5.1, §7.5, §13.1, §13.3
 ---
 # Opening review
 
@@ -16,19 +17,27 @@ just pressed play and knows only what the brief says they know.
    surprises them. Never a definition, a new term, or a sentence that only makes sense once the video is done.
 2. **Asks the question the video answers, early.** Within the first two or three sentences the viewer can say in
    their own words what they are about to find out. A question, a puzzle or a contrast ("item 3 and item 900,000
-   take the same time — how?") beats a promise ("today we will learn about arrays").
+   take the same time — how?") beats a promise ("today we will learn about arrays"). Ask it in words the close can
+   answer in: the closing specialist checks that the video comes back to it.
 3. **Makes it matter to this audience.** One sentence on why they should care: what it lets them do, what goes
    wrong without it, where they will meet it. Specific to the audience in the brief, not "this is important".
-4. **Is concrete.** A particular example, value or scene the beats can show. Abstract openings ("Data structures
-   are fundamental to computing") give the picture nothing to draw and the viewer nothing to hold.
-5. **Is honest.** The video pays off every question and promise the opening makes, and nothing in the opening is
-   contradicted later. No invented statistic, no surprise the explanation does not deliver. Facts agree with the
+4. **Is concrete, with the video's own example.** A particular example, value or scene the beats can show, and
+   the one the explanation goes on to use (or one with the same structure). Abstract openings ("Data structures
+   are fundamental to computing") give the picture nothing to draw and the viewer nothing to hold; a story the
+   viewer must set aside before the explanation starts frames the idea wrongly.
+5. **Says what the viewer will be able to do.** By the end of the opening the viewer can tell what they will be
+   able to explain or work out ("by the end you'll see why…"), and it promises no more than this video delivers:
+   no "master arrays in five minutes". Where the video builds on something this audience may not have (an earlier
+   video, a prerequisite in the brief), one clause says so.
+6. **Is honest.** The video pays off every question and promise the opening makes, and nothing in the opening is
+   contradicted later. No invented statistic, no surprise the explanation does not resolve. Facts agree with the
    brief.
-6. **Hands over to the second scene.** The opening's last sentence leads into the second scene's first sentence
+7. **Hands over to the second scene.** The opening's last sentence leads into the second scene's first sentence
    as it stands: it names the first step of the answer, or says where the answer starts ("To see why, start with
    how memory is numbered"). A viewer should hear the turn, not just see the cut.
-7. **Is short and gets out of the way.** About a tenth of the video. No throat-clearing: no "Welcome", no "In this
-   video", no "Have you ever wondered", no table of contents listing everything to come.
+8. **Is short and gets out of the way.** About a tenth of the video. No throat-clearing: no "Welcome", no "In this
+   video", no "Have you ever wondered", no table of contents listing everything to come. The hook serves the
+   question; it never runs so long that the viewer loses what they are here to understand.
 
 ## Respect the brief's hook
 

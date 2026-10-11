@@ -12,7 +12,8 @@ import { readStoryboard } from './storyboard-store.ts';
 
 export const LEARNING_DIR = path.join(DATA_ROOT, 'library', 'learning');
 const PRINCIPLES_DIR = path.join(LEARNING_DIR, 'principles');
-const SKILL_FILE = path.join(LEARNING_DIR, 'skills', 'explanation-planning', 'SKILL.md');
+/** The planning procedure the planner reads unless another is asked for (a folder of library/learning/skills). */
+export const PLANNING_SKILL = 'explanation-planning-book';
 const AUDIENCES_DIR = path.join(LEARNING_DIR, 'audiences');
 const BRIEFS_DIR = path.join(LEARNING_DIR, 'briefs');
 export const PROFILE_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
@@ -66,8 +67,9 @@ async function snapshot(prompt: number, guidance: PlanningGuidance, system: stri
 
 const cardRules = (cards: Card[]) => cards.map(({ id, version, title, rule, boundary }) => ({ id, version, title, rule, boundary }));
 
-export async function loadGuidance(): Promise<LoadedGuidance> {
-  const cards = await activeCards(), skill = await readSkill(SKILL_FILE);
+export async function loadGuidance(planningSkill = PLANNING_SKILL): Promise<LoadedGuidance> {
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(planningSkill)) throw new Error(`Invalid planning skill "${planningSkill}".`);
+  const cards = await activeCards(), skill = await readSkill(path.join(LEARNING_DIR, 'skills', planningSkill, 'SKILL.md'));
   if (!cards.length || !skill.trim()) throw new Error('Planning needs active evidence cards and a non-empty planning skill.');
   const guidance: PlanningGuidance = { cards: cardRules(cards), skill };
   return snapshot(PLANNING_VERSION, guidance, planningSystem(guidance));

@@ -1,0 +1,50 @@
+{
+  "topic": "How DNS turns a name like example.com into the address a browser connects to, and why the answer usually comes back in milliseconds.",
+  "audience": {
+    "profile": "tech-viewers",
+    "name": "Tech viewers",
+    "knows": [
+      "Programming basics in at least one language: variables, loops, functions, lists and arrays as things you use",
+      "Basic arithmetic and simple algebra",
+      "Everyday computing: files, apps, the web",
+      "That websites have names and that computers on the internet have IP addresses"
+    ],
+    "newTo": [
+      "Who answers a DNS question: the recursive resolver, the root servers, the top-level-domain servers and the authoritative server",
+      "That each server only refers the resolver one step closer, and that answers are cached for a set time"
+    ],
+    "notes": "They type domain names every day and have seen the word DNS in error messages and settings, without knowing what happens between pressing Enter and the page starting to load."
+  },
+  "objective": "Trace a lookup for a name from the browser to the authoritative server and back, saying what each server knows and what it hands back.\nExplain why no single server holds every name, and why a second lookup of the same name is much faster than the first.",
+  "misconceptions": [
+    "There is one central list of every website's address that a browser looks the name up in.",
+    "The browser asks the website itself for its address.",
+    "Every visit to a site runs the whole lookup again."
+  ],
+  "facts": [
+    { "statement": "Computers connect to each other by IP address; DNS is the system that answers the question \"what is the address for this name?\".", "status": "checked" },
+    { "statement": "A lookup first checks caches on the device (the browser's and the operating system's). On a miss it asks a recursive resolver, usually run by the internet provider or a public service.", "status": "checked" },
+    { "statement": "A recursive resolver with nothing cached asks a root server, which does not know the address and refers it to the servers for the top-level domain (such as .com).", "status": "checked" },
+    { "statement": "The top-level-domain server does not know the address either: it refers the resolver to the domain's authoritative name servers.", "status": "checked" },
+    { "statement": "The authoritative name server holds the domain's records and answers with the address. The resolver passes that answer back to the device.", "status": "checked" },
+    { "statement": "The resolver does the asking at each step; the device asks once and waits for the final answer.", "status": "checked" },
+    { "statement": "Every answer carries a time to live (TTL), in seconds. Resolvers and devices may reuse the answer until it runs out, so most lookups never reach the root.", "status": "checked" },
+    { "statement": "There are 13 root server names (a to m), each answered by many machines around the world.", "status": "checked" },
+    { "statement": "In the example used here, example.com resolves to 203.0.113.10 with a TTL of 300 seconds.", "source": "Illustrative values: 203.0.113.0/24 is an address range reserved for documentation, not the real address of example.com.", "status": "supplied" }
+  ],
+  "leaveOut": [
+    "Record types other than the address record (MX, CNAME, TXT and the rest)",
+    "DNSSEC, DNS over HTTPS and DNS over TLS",
+    "Anycast routing as a topic of its own",
+    "IPv6 and AAAA records",
+    "How to register or configure a domain",
+    "DNS attacks and cache poisoning"
+  ],
+  "hook": { "mode": "auto" },
+  "minutes": 5,
+  "language": "English",
+  "check": {
+    "question": "You open a site for the first time today, then open it again a minute later. Which servers does the resolver talk to the first time, and why does the second visit skip them?",
+    "reasoning": "First time, with nothing cached: a root server (refers to the .com servers), a .com server (refers to the domain's authoritative servers), then the authoritative server, which gives the address. The answer is cached for its TTL, so a minute later the device or the resolver answers from its cache without asking any of them."
+  }
+}

@@ -39,6 +39,8 @@ function clientFor(r: BoardJobRequest): ChatClient {
 export interface BoardJobInput extends Omit<BoardJobRequest, 'looks'> {
   /** The library looks picked to try it in first, with their names: kept on the board for Look & style. */
   lookPicks?: LookPick[];
+  /** A planning procedure other than the usual one: a folder of library/learning/skills. */
+  planningSkill?: string;
   /** The engine's client, replaceable by a scripted one in tests. */
   client?: ChatClient;
   /** Told when the new storyboard is saved. */
@@ -63,7 +65,7 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
 
   hold((async () => {
     // The guidance as it is now: an edit to a card or the skill reaches the next plan, never this one.
-    const { system, hash, cards } = await loadGuidance();
+    const { system, hash, cards } = await loadGuidance(input.planningSkill);
     const earlier = await earlierVideos(input.brief?.buildsOn);
     const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: boardPrompt({ ...input, earlier }) }];
     let cost = 0;

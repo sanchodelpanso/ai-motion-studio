@@ -19,7 +19,7 @@ import { enableModelMonitor, streamModels } from './dev-monitor.ts';
 import { readModelHistory } from './model-history.ts';
 import { busy } from './busy.ts';
 import { ensureMlxServer } from './mlx-server.ts';
-import { ROOT } from './scene-store.ts';
+import { DATA_ROOT, ROOT } from './scene-store.ts';
 import { blenderShotsApi } from './vite-blender-shots.ts';
 import { claudeApi, sameOrigin } from './vite-claude.ts';
 import { codexApi } from './vite-codex.ts';
@@ -67,7 +67,7 @@ const reply = (res: ServerResponse, status: number, body: unknown) => {
 
 const server = http.createServer((req, res) => {
   const url = req.url ?? '/';
-  if (url === API_HEALTH) return reply(res, 200, { pid: process.pid, started, busy: busy() || inFlight > 0, ...(stale && { stale }) } satisfies ApiHealth);
+  if (url === API_HEALTH) return reply(res, 200, { pid: process.pid, root: DATA_ROOT, started, busy: busy() || inFlight > 0, ...(stale && { stale }) } satisfies ApiHealth);
   const history = /^\/api\/dev\/history\/(.+)$/.exec(url.split('?')[0]);
   if (history && req.method === 'GET') {
     if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });

@@ -1,4 +1,5 @@
-// The plan regenerated from the educator's notes the creator accepted (src/storyboard/regenerate.ts): run when the
+// The plan regenerated from the review notes the creator accepted (src/storyboard/regenerate.ts; the educator's,
+// the narration specialist's and the visuals specialist's, the newest review of each with any): run when the
 // creator asks, by the engine that planned the board (or the one picked), with the planner's own instructions and
 // today's guidance. The regenerated plan waits as a proposal beside the earlier ones in
 // renders/review/<board>/regenerations.json (newest first; discarded ones stay); keeping it makes it one revision
@@ -58,10 +59,10 @@ export async function regenerationStatus(board: string): Promise<RegenerationSta
   return { regenerations: await readRegenerations(board), regenerating: running.has(board), ...(f && { regenerateFailed: f }) };
 }
 
-/** The accepted notes not applied yet, from the newest educator review that has any, as they are sent. */
+/** The accepted notes not applied yet, from the newest review of each note writer that has any, as they are sent. */
 async function readyNotes(board: string): Promise<SentNote[]> {
-  const ready = readyNotesOf(await readSpecialistReviews(board));
-  return ready ? ready.notes.map(n => ({ review: ready.review.id, note: n.id, kind: n.kind, severity: n.severity, scenes: n.scenes, problem: n.problem, fix: n.fix })) : [];
+  return readyNotesOf(await readSpecialistReviews(board)).flatMap(({ review, notes }) =>
+    notes.map(n => ({ review: review.id, note: n.id, kind: n.kind, severity: n.severity, scenes: n.scenes, problem: n.problem, fix: n.fix })));
 }
 
 export interface RegenerateRun { engine?: 'claude' | 'codex'; model?: string; effort?: string; extra?: string }
@@ -169,7 +170,7 @@ export function keepRegeneration(board: string, id: string, revision: number) {
     const done = r.applied.filter(a => a.done).length;
     await append(board, {
       n, parent: n - 1, at: Date.now(), author: 'review',
-      note: `Regenerated from ${done} of ${r.notes.length} educator note${r.notes.length === 1 ? '' : 's'}${r.extra ? `; also: ${r.extra}` : ''}`.slice(0, MAX_NOTE_CHARS),
+      note: `Regenerated from ${done} of ${r.notes.length} review note${r.notes.length === 1 ? '' : 's'}${r.extra ? `; also: ${r.extra}` : ''}`.slice(0, MAX_NOTE_CHARS),
       scenes: [...new Set(r.changes.map(c => c.scene).filter(s => s !== '$board'))], changes: r.changes, guidance: r.guidance,
     });
     const at = Date.now();

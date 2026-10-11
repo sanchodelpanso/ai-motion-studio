@@ -47,6 +47,7 @@ function ensureApi(): Promise<ApiHealth> {
   return starting ??= (async () => {
     try {
       const up = await health();
+      if (up && up.root !== DATA_ROOT) throw new Error(`Port ${API_PORT} is answered by another checkout's API process (${up.root ?? 'an older one'}, pid ${up.pid}). Stop it, or set CS_MOTION_API_PORT.`);
       if (up) return up;
       let child = spawnApi(), tries = 1;
       for (const until = Date.now() + 30_000; Date.now() < until;) {

@@ -213,3 +213,95 @@ test('a creator can request a whole-plan change without educator notes', async (
   assert.equal(result.plan?.title, 'An updated title');
   assert.deepEqual(result.plan?.scenes.map(s => s.narration), current.scenes.map(s => s.narration));
 });
+
+test('the closing specialist rewrites only the last scene, and the last join is its, not the connections specialist\'s', async () => {
+  const { readSpecialistReply, specialistPrompt } = await import('./specialists.ts');
+  const { upgradeStoryboard } = await import('./upgrade.ts');
+  const doc = upgradeStoryboard(arrays) as StoryboardDoc;
+  const [last, before, middle] = [doc.scenes.at(-1)!, doc.scenes.at(-2)!, doc.scenes.at(-3)!];
+  const added = (s: StoryboardDoc['scenes'][number]) => ({ narration: [...s.narration, 'So any item is one calculation away.'] });
+  const closing = readSpecialistReply('closing', {
+    rating: 'weak', summary: 'It stops on a teaser.', checks: [{ check: 'Answers the opening\'s question', ok: false, note: 'It never comes back to it.' }],
+    proposals: [
+      { approach: 'back to the question', problem: 'It never answers the opening.', evidence: [], why: 'The viewer leaves with the answer.', edits: { [last.id]: added(last) } },
+      { problem: 'It rewrites the scene before.', edits: { [before.id]: added(before) } },
+    ],
+  }, doc);
+  assert.equal(closing.review.rating, 'weak');
+  assert.deepEqual(closing.review.proposals.map(p => [p.scenes, p.approach]), [[[last.id], 'back to the question']]);
+  assert.deepEqual(Object.keys(closing.review.proposals[0].before), [last.id]);
+  assert.match(closing.errors.join(' '), new RegExp(`edits more than the last scene "${last.id}"`));
+
+  const connections = readSpecialistReply('connections', {
+    summary: 'Two rough cuts.',
+    joins: [{ from: middle.id, to: before.id, rating: 'weak', note: 'A jump.' }, { from: before.id, to: last.id, rating: 'broken', note: 'Another.' }],
+    proposals: [
+      { join: [middle.id, before.id], problem: 'A jump.', edits: { [before.id]: added(before) } },
+      { join: [before.id, last.id], problem: 'Another jump.', edits: { [last.id]: added(last) } },
+    ],
+  }, doc);
+  assert.deepEqual(connections.review.proposals.map(p => p.join), [[middle.id, before.id]]);
+  assert.match(connections.errors.join(' '), /last join, which belongs to the closing specialist/);
+
+  const request = { prompt: doc.title, minutes: 8 };
+  assert.match(specialistPrompt('closing', request, doc), new RegExp(`The last scene is "${last.id}" .*; it follows "${before.id}"`));
+  assert.match(specialistPrompt('connections', request, doc), new RegExp(`and the last \\("${before.id}" → "${last.id}"\\)`));
+});
+
+test('the narration and visuals specialists write notes of their own craft, and every note writer\'s accepted notes are applied together', async () => {
+  const { readSpecialistReply, readyNotes, specialistPrompt } = await import('./specialists.ts');
+  const { upgradeStoryboard } = await import('./upgrade.ts');
+  const doc = upgradeStoryboard(arrays) as StoryboardDoc;
+  const [early, later] = [doc.scenes[1].id, doc.scenes[3].id];
+  const note = (kind: string, scenes: string[]) => ({ kind, severity: 'should', scenes, problem: 'A listener has to guess what "it" is.', evidence: ['It reads it.'], fix: 'The program reads the third item.' });
+  const narration = readSpecialistReply('narration', {
+    summary: 'Mostly clear.', checks: [{ check: 'Say which thing', ok: false, note: 'Two loose "it"s.' }],
+    notes: [note('referent', [later, early]), note('sync', [later]), note('voice', [])],
+  }, doc);
+  assert.deepEqual(narration.review.notes!.map(n => [n.id, n.kind, n.scenes]), [['n1', 'referent', [early, later]], ['n3', 'voice', []]]);
+  assert.match(narration.errors.join(' '), /Note 2: "kind" is one of relation, cause/);
+  assert.equal(narration.review.verdict, undefined);
+  const visuals = readSpecialistReply('visuals', { summary: 'The eye wanders.', checks: [{ check: 'One place to look', ok: false, note: '' }], notes: [note('sync', [later])] }, doc);
+  assert.deepEqual(visuals.errors, []);
+  // The educator hands the voice to the narration specialist and what can be shown to the visuals specialist.
+  const educator = readSpecialistReply('educator', { verdict: 'revise', summary: 'Close.', checks: [{ check: 'Facts and numbers', ok: true, note: '' }], notes: [note('voice', [])] }, doc);
+  assert.match(educator.errors.join(' '), /"kind" is one of factual, misconception/);
+
+  const guidance = { prompt: 3, hash: 'abcdefabcdef', cards: [], engine: 'claude', model: 'opus', at: 0 };
+  const review = (id: string, kind: 'educator' | 'narration' | 'visuals', accepted: boolean) => ({
+    id, kind, board: doc.id, revision: 0, at: 0, summary: '', proposals: [], guidance,
+    notes: [{ id: 'n1', kind: kind === 'educator' ? 'scope' as const : kind === 'narration' ? 'term' as const : 'sync' as const, severity: 'should' as const, scenes: [], problem: 'p', evidence: [], fix: 'f', ...(accepted && { accepted: { at: 1 } }) }],
+  });
+  // Newest first: the newest visuals review has nothing accepted, so the one before it is applied.
+  const reviews = [review('v2', 'visuals', false), review('v1', 'visuals', true), review('e1', 'educator', true), review('n1', 'narration', true)];
+  assert.deepEqual(readyNotes(reviews).map(r => r.review.id), ['e1', 'n1', 'v1']);
+
+  const briefed: StoryboardDoc = { ...doc, brief: { topic: doc.title, audience: { name: 'Tech viewers', knows: [], newTo: [] }, minutes: 8, check: { question: 'Why is item 3 as fast as item 900,000?' } } };
+  const request = { prompt: doc.title, minutes: 8 };
+  assert.doesNotMatch(specialistPrompt('narration', request, briefed), /CHECK QUESTION|THE COLOUR LEGEND|TIMING/);
+  assert.match(specialistPrompt('visuals', request, briefed), /THE COLOUR LEGEND[\s\S]*REVIEW THE PICTURE AGAINST THE WORDS/);
+  assert.doesNotMatch(specialistPrompt('visuals', request, briefed), /CHECK QUESTION/);
+  assert.match(specialistPrompt('educator', request, briefed), /CHECK QUESTION[\s\S]*TIMING[\s\S]*"kind": "factual" \| "misconception" \| "objective" \| "scope" \| "audience" \| "structure" \| "pacing" \| "continuity"/);
+});
+
+test('notes from two note writers about the same problem are labelled as one, and an unvoiced plan gets no dead-air notes', async () => {
+  const { alsoRaised, specialistPrompt } = await import('./specialists.ts');
+  const { upgradeStoryboard } = await import('./upgrade.ts');
+  const doc = upgradeStoryboard(arrays) as StoryboardDoc;
+  const guidance = { prompt: 4, hash: 'abcdefabcdef', cards: [], engine: 'claude', model: 'opus', at: 0 };
+  const note = (id: string, kind: 'factual' | 'claim' | 'sync', scenes: string[], problem: string, fix: string, evidence: string[]) => ({ id, kind, severity: 'should' as const, scenes, problem, evidence, fix });
+  const review = (id: string, kind: 'educator' | 'narration' | 'visuals', notes: ReturnType<typeof note>[]) => ({ id, kind, board: doc.id, revision: 0, at: 0, summary: '', proposals: [], guidance, notes });
+  const reviews = [
+    review('e', 'educator', [note('n1', 'factual', ['root'], 'A viewer would conclude that a root server knows only about .com, when it knows every top-level domain.', 'Say it knows which servers handle each top-level domain, like .com.', ['It only knows which servers handle .com.'])]),
+    review('n', 'narration', [note('n1', 'claim', ['root'], 'A listener takes away that the root server knows about .com and nothing else, when it knows every top-level domain.', 'It only knows which servers handle each top-level domain, like .com.', ['It only knows which servers handle .com.'])]),
+    review('v', 'visuals', [note('n1', 'sync', ['root'], 'The question waits at the root with nothing shown arriving.', 'Show the question arriving as the sentence starts.', ['Does a root server know the address?'])]),
+  ];
+  const also = alsoRaised(reviews);
+  assert.deepEqual(also.get('e/n1'), [{ kind: 'narration', severity: 'should' }]);
+  assert.deepEqual(also.get('n/n1'), [{ kind: 'educator', severity: 'should' }]);
+  assert.equal(also.get('v/n1'), undefined);
+  const request = { prompt: doc.title, minutes: 8 };
+  assert.match(specialistPrompt('educator', request, doc), /Write no pacing note about the time after the voice/);
+  assert.doesNotMatch(specialistPrompt('educator', request, doc, { speed: 1, measured: { [doc.scenes[0].id]: 12 } }), /Write no pacing note/);
+  assert.match(specialistPrompt('visuals', request, { ...doc, scenes: doc.scenes.map(s => ({ ...s, keep: ['both values stay in view'] })) }), /Keep \(what any picture of the scene must keep true\):\n {2}- both values stay in view/);
+});

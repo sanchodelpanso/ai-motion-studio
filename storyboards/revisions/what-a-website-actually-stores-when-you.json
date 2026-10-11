@@ -1,0 +1,1656 @@
+{
+  "board": "what-a-website-actually-stores-when-you",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1791722232356,
+      "author": "plan",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "hook",
+          "title": "What is it checking against?",
+          "short": "Hook",
+          "start": 0,
+          "end": 14.5,
+          "category": "question",
+          "chapter": "question",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Fade up from black"
+          },
+          "narration": [
+            {
+              "id": "pwbcbwy",
+              "say": "You type your password, and the site lets you in."
+            },
+            {
+              "id": "pgopj5z",
+              "say": "So it checked your password against something."
+            },
+            {
+              "id": "pjocj8c",
+              "say": "But a well-built site never keeps your password."
+            },
+            {
+              "id": "ppr4j9i",
+              "say": "So what is it checking against?"
+            }
+          ],
+          "visuals": [
+            "0.0s A user types sunflower at a login form and is let in",
+            "8.0s The site's database holds the user's record, with no password in it",
+            "14.0s The question stands over the empty password field"
+          ],
+          "motion": [],
+          "onScreen": [
+            "What is it checking against?"
+          ],
+          "composition": "",
+          "purpose": "Pose the question the video answers",
+          "assumes": [
+            "sites keep user accounts in a database"
+          ],
+          "establishes": [
+            "a well-built site checks your password without keeping it"
+          ],
+          "link": "The obvious answer is that the site keeps the password locked away; the next scene tests that.",
+          "keep": [
+            "The record in the database visibly has no password in it",
+            "The typed password is sunflower"
+          ],
+          "thumb": 0.6206896551724138,
+          "beats": [
+            [
+              0,
+              "A user types sunflower at a login form and is let in",
+              {
+                "part": "pwbcbwy",
+                "attend": "password"
+              }
+            ],
+            [
+              8,
+              "The site's database holds the user's record, with no password in it",
+              {
+                "part": "pjocj8c",
+                "attend": "record"
+              }
+            ],
+            [
+              14,
+              "The question stands over the empty password field",
+              {
+                "part": "ppr4j9i",
+                "at": "end",
+                "attend": "record"
+              }
+            ]
+          ],
+          "type": [
+            [
+              11.7,
+              "What is it checking against?",
+              {
+                "part": "ppr4j9i"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "locked-box",
+          "title": "The locked-box guess",
+          "short": "Locked box",
+          "start": 14.5,
+          "end": 36,
+          "category": "correction",
+          "chapter": "question",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p2tl1py",
+              "say": "The obvious guess: the site keeps your password locked away, encrypted, and unlocks it to compare."
+            },
+            {
+              "id": "pulgbpz",
+              "pause": "the database, password inside its lock, is copied out by a thief",
+              "reason": "predict",
+              "seconds": 2
+            },
+            {
+              "id": "p3snubx",
+              "say": "But anything the site can unlock, a thief who steals its data and key can unlock too."
+            },
+            {
+              "id": "pf0p8ag",
+              "say": "Good sites store something that cannot be unlocked at all."
+            }
+          ],
+          "visuals": [
+            "0.0s The mistaken model: sunflower sealed in a lock inside the record, unlocked at login to compare",
+            "7.2s The database and its key are copied out",
+            "9.4s The thief's copy unlocks, and sunflower is exposed",
+            "17.0s The locked password is crossed out as what a good site stores"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Mistaken: stored encrypted, decrypted to check"
+          ],
+          "composition": "",
+          "purpose": "Show the mistaken belief that the site stores the password encrypted and decrypts it",
+          "assumes": [
+            "the question from the hook"
+          ],
+          "establishes": [
+            "anything the site can unlock, a thief with its data can unlock too"
+          ],
+          "link": "So good sites store something no one can unlock; that something is a hash.",
+          "keep": [
+            "This picture is labelled as the mistaken idea",
+            "The thief gets the password back because the key leaks with the data"
+          ],
+          "thumb": 0.48372093023255813,
+          "beats": [
+            [
+              0,
+              "The mistaken model: sunflower sealed in a lock inside the record, unlocked at login to compare",
+              {
+                "part": "p2tl1py",
+                "attend": "password"
+              }
+            ],
+            [
+              7.2,
+              "The database and its key are copied out",
+              {
+                "part": "pulgbpz",
+                "attend": "record"
+              }
+            ],
+            [
+              9.4,
+              "The thief's copy unlocks, and sunflower is exposed",
+              {
+                "part": "p3snubx",
+                "attend": "password"
+              }
+            ],
+            [
+              17,
+              "The locked password is crossed out as what a good site stores",
+              {
+                "part": "pf0p8ag",
+                "attend": "record"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Mistaken: stored encrypted, decrypted to check",
+              {
+                "part": "p2tl1py"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "hash-function",
+          "title": "A hash function",
+          "short": "Hash",
+          "start": 36,
+          "end": 51.5,
+          "category": "concept",
+          "chapter": "hash",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pfscgyv",
+              "say": "That something is a hash."
+            },
+            {
+              "id": "pjn3732",
+              "say": "A hash function takes any input, one word or a whole file, and returns a short string of fixed length."
+            },
+            {
+              "id": "per3suh",
+              "say": "The same input always gives exactly the same output."
+            }
+          ],
+          "visuals": [
+            "2.3s sunflower goes into the hash function and a fixed-length hash comes out",
+            "11.4s A whole file goes in and a hash of the very same length comes out",
+            "11.4s sunflower goes in again and the identical hash comes out beside the first"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Hash function"
+          ],
+          "composition": "",
+          "purpose": "Introduce the hash function: any input, fixed-length output, deterministic",
+          "assumes": [
+            "functions take input and return output"
+          ],
+          "establishes": [
+            "a hash function turns any input into a fixed-length output",
+            "the same input always gives the same output"
+          ],
+          "link": "Same input, same output; the next scene shows what a different input does.",
+          "keep": [
+            "Hashes of a word and of a file have exactly the same length",
+            "The two sunflower hashes are visibly identical"
+          ],
+          "thumb": 0.8,
+          "beats": [
+            [
+              2.3,
+              "sunflower goes into the hash function and a fixed-length hash comes out",
+              {
+                "part": "pjn3732",
+                "attend": "hash-function"
+              }
+            ],
+            [
+              11.4,
+              "A whole file goes in and a hash of the very same length comes out",
+              {
+                "part": "pjn3732",
+                "at": "end",
+                "attend": "hash"
+              }
+            ],
+            [
+              11.4,
+              "sunflower goes in again and the identical hash comes out beside the first",
+              {
+                "part": "per3suh",
+                "attend": "hash"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Hash function",
+              {
+                "part": "pfscgyv"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tiny-change",
+          "title": "One letter changes everything",
+          "short": "Tiny change",
+          "start": 51.5,
+          "end": 65.5,
+          "category": "concept",
+          "chapter": "hash",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pwx9vk1",
+              "say": "Change the input slightly, and the output changes completely."
+            },
+            {
+              "id": "pnk7evj",
+              "say": "Sunflower with a capital S gives a hash that shares nothing with the first."
+            },
+            {
+              "id": "pq29226",
+              "pause": "the two hashes side by side",
+              "reason": "compare",
+              "seconds": 3
+            }
+          ],
+          "visuals": [
+            "4.2s Sunflower with a capital S goes in; a new hash comes out",
+            "10.7s The sunflower and Sunflower hashes sit side by side, with no shared pattern"
+          ],
+          "motion": [],
+          "onScreen": [
+            "sunflower",
+            "Sunflower"
+          ],
+          "composition": "",
+          "purpose": "Show that a tiny change to the input gives a completely different output",
+          "assumes": [
+            "same input gives same output"
+          ],
+          "establishes": [
+            "a tiny change to the input gives a completely different hash"
+          ],
+          "link": "So the hash reveals almost nothing about its input; can you get the input back from it anyway?",
+          "keep": [
+            "The two inputs differ only in the first letter's case",
+            "Both hashes stay in view together, the same length, visibly unrelated"
+          ],
+          "thumb": 0.8357142857142856,
+          "beats": [
+            [
+              4.2,
+              "Sunflower with a capital S goes in; a new hash comes out",
+              {
+                "part": "pnk7evj",
+                "attend": "hash"
+              }
+            ],
+            [
+              10.7,
+              "The sunflower and Sunflower hashes sit side by side, with no shared pattern",
+              {
+                "part": "pq29226",
+                "attend": "hash"
+              }
+            ]
+          ],
+          "type": [
+            [
+              4.2,
+              "sunflower",
+              {
+                "part": "pnk7evj"
+              }
+            ],
+            [
+              7.4,
+              "Sunflower",
+              {
+                "part": "pnk7evj"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "one-way",
+          "title": "No way back",
+          "short": "One way",
+          "start": 65.5,
+          "end": 86.5,
+          "category": "correction",
+          "chapter": "hash",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p1nf89z",
+              "say": "You might expect to run the function backwards and get sunflower back."
+            },
+            {
+              "id": "pxqncyj",
+              "say": "A cryptographic hash cannot be run backwards."
+            },
+            {
+              "id": "pdqnw62",
+              "say": "Given only a hash, the one way to find the input is to guess a word, hash it, and compare."
+            },
+            {
+              "id": "p1pjwh4",
+              "pause": "guesses are hashed one by one; most miss, one matches",
+              "reason": "observe",
+              "seconds": 3
+            }
+          ],
+          "visuals": [
+            "0.0s The mistaken idea: the hash fed back through the function, sunflower coming out",
+            "5.5s The reverse path is blocked; nothing comes back from the hash",
+            "8.6s A guess goes forward through the function and its hash is compared with the target",
+            "17.7s Several guesses miss; sunflower's hash matches"
+          ],
+          "motion": [],
+          "onScreen": [
+            "One way only"
+          ],
+          "composition": "",
+          "purpose": "Correct the belief that a hash can be reversed",
+          "assumes": [
+            "what a hash function does"
+          ],
+          "establishes": [
+            "a cryptographic hash cannot be run backwards",
+            "the only way to find an input is to guess and hash each guess"
+          ],
+          "link": "Because a hash cannot be reversed, a site can safely keep one; the next scene shows how.",
+          "keep": [
+            "The backward path is shown as the mistaken idea, then blocked",
+            "Guesses only ever go forward through the function",
+            "Only the guess sunflower matches the target hash"
+          ],
+          "thumb": 0.45714285714285713,
+          "beats": [
+            [
+              0,
+              "The mistaken idea: the hash fed back through the function, sunflower coming out",
+              {
+                "part": "p1nf89z",
+                "attend": "hash-function"
+              }
+            ],
+            [
+              5.5,
+              "The reverse path is blocked; nothing comes back from the hash",
+              {
+                "part": "pxqncyj",
+                "attend": "hash-function"
+              }
+            ],
+            [
+              8.6,
+              "A guess goes forward through the function and its hash is compared with the target",
+              {
+                "part": "pdqnw62",
+                "attend": "hash"
+              }
+            ],
+            [
+              17.7,
+              "Several guesses miss; sunflower's hash matches",
+              {
+                "part": "p1pjwh4",
+                "attend": "hash"
+              }
+            ]
+          ],
+          "type": [
+            [
+              5.5,
+              "One way only",
+              {
+                "part": "pxqncyj"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "sign-up",
+          "title": "Sign-up",
+          "short": "Sign-up",
+          "start": 86.5,
+          "end": 97,
+          "category": "mechanism",
+          "chapter": "login",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pyr0h5u",
+              "say": "When you sign up, the site hashes your password."
+            },
+            {
+              "id": "p0g279r",
+              "say": "It saves the hash in your account record, and throws the password away."
+            }
+          ],
+          "visuals": [
+            "0.0s sunflower passes through the hash function",
+            "4.3s The hash goes into the record; the plain-text password is discarded"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show what the site stores at sign-up",
+          "assumes": [
+            "a hash cannot be reversed"
+          ],
+          "establishes": [
+            "at sign-up the site stores a hash of the password and discards the password"
+          ],
+          "link": "The record now holds only a hash; at login the site must check against that.",
+          "keep": [
+            "The record holds a username and a hash, never the password",
+            "The password is visibly discarded, not stored"
+          ],
+          "thumb": 0.5047619047619047,
+          "beats": [
+            [
+              0,
+              "sunflower passes through the hash function",
+              {
+                "part": "pyr0h5u",
+                "attend": "password"
+              }
+            ],
+            [
+              4.3,
+              "The hash goes into the record; the plain-text password is discarded",
+              {
+                "part": "p0g279r",
+                "attend": "record"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "login-match",
+          "title": "Checking a login",
+          "short": "Login",
+          "start": 97,
+          "end": 111,
+          "category": "mechanism",
+          "chapter": "login",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p5eznzk",
+              "say": "At login, the site hashes whatever you typed."
+            },
+            {
+              "id": "po8bg76",
+              "say": "Then it compares that hash with the one it stored."
+            },
+            {
+              "id": "ppc2gn8",
+              "say": "They match, so you typed the same password, and you are in."
+            }
+          ],
+          "visuals": [
+            "0.0s Typed sunflower goes through the hash function",
+            "3.7s The new hash sits beside the stored hash",
+            "8.4s The two hashes match and the login succeeds"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Match"
+          ],
+          "composition": "",
+          "purpose": "Show how the site checks a login by comparing hashes",
+          "assumes": [
+            "the record stores a hash",
+            "same input gives same hash"
+          ],
+          "establishes": [
+            "at login the site hashes what was typed and compares it with the stored hash"
+          ],
+          "link": "That was a match; the next scene shows a mistyped password.",
+          "keep": [
+            "The new hash and the stored hash are side by side to compare",
+            "The stored password itself is never retrieved"
+          ],
+          "thumb": 0.33571428571428574,
+          "beats": [
+            [
+              0,
+              "Typed sunflower goes through the hash function",
+              {
+                "part": "p5eznzk",
+                "attend": "password"
+              }
+            ],
+            [
+              3.7,
+              "The new hash sits beside the stored hash",
+              {
+                "part": "po8bg76",
+                "attend": "hash"
+              }
+            ],
+            [
+              8.4,
+              "The two hashes match and the login succeeds",
+              {
+                "part": "ppc2gn8",
+                "attend": "hash"
+              }
+            ]
+          ],
+          "type": [
+            [
+              8.4,
+              "Match",
+              {
+                "part": "ppc2gn8"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "login-mismatch",
+          "title": "A wrong password",
+          "short": "Mismatch",
+          "start": 111,
+          "end": 123.5,
+          "category": "correction",
+          "chapter": "login",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pjhb6fu",
+              "say": "Type one letter wrong, and the hash comes out completely different."
+            },
+            {
+              "id": "pofnwjm",
+              "say": "No match, so the login fails."
+            },
+            {
+              "id": "p4zwszg",
+              "say": "Nothing was decrypted, because there was nothing to decrypt."
+            }
+          ],
+          "visuals": [
+            "0.0s sunflowr is typed and hashed; its hash sits beside the stored one",
+            "5.3s The hashes differ and the login is refused",
+            "8.2s The earlier locked-box picture returns, crossed out: only hashes were compared"
+          ],
+          "motion": [],
+          "onScreen": [
+            "sunflowr",
+            "No match"
+          ],
+          "composition": "",
+          "purpose": "Show a failed login and close the decryption misconception",
+          "assumes": [
+            "how a login is checked"
+          ],
+          "establishes": [
+            "a wrong password gives a different hash and fails",
+            "nothing is ever decrypted"
+          ],
+          "link": "If the site holds only hashes, what does a leak of its database give an attacker?",
+          "keep": [
+            "The mistyped password differs by one letter from sunflower",
+            "The two hashes are visibly different"
+          ],
+          "thumb": 0.504,
+          "beats": [
+            [
+              0,
+              "sunflowr is typed and hashed; its hash sits beside the stored one",
+              {
+                "part": "pjhb6fu",
+                "attend": "hash"
+              }
+            ],
+            [
+              5.3,
+              "The hashes differ and the login is refused",
+              {
+                "part": "pofnwjm",
+                "attend": "hash"
+              }
+            ],
+            [
+              8.2,
+              "The earlier locked-box picture returns, crossed out: only hashes were compared",
+              {
+                "part": "p4zwszg",
+                "attend": "record"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "sunflowr",
+              {
+                "part": "pjhb6fu"
+              }
+            ],
+            [
+              5.3,
+              "No match",
+              {
+                "part": "pofnwjm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "leak",
+          "title": "The database leaks",
+          "short": "Leak",
+          "start": 123.5,
+          "end": 135,
+          "category": "attack",
+          "chapter": "leak",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pap9232",
+              "say": "Now suppose the database leaks."
+            },
+            {
+              "id": "pbtvq63",
+              "say": "The attacker gets usernames and hashes, but no passwords."
+            },
+            {
+              "id": "p9anh1g",
+              "say": "They cannot reverse a hash, so they are left guessing."
+            }
+          ],
+          "visuals": [
+            "0.0s A copy of the records passes to the attacker",
+            "2.4s The leaked records show usernames and hashes only",
+            "6.7s The attacker starts hashing guesses"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show what an attacker holds after a leak",
+          "assumes": [
+            "records hold only hashes",
+            "hashes cannot be reversed"
+          ],
+          "establishes": [
+            "a leak gives the attacker usernames and hashes, so they must guess"
+          ],
+          "link": "Guessing is all they have, but guessing has a shortcut.",
+          "keep": [
+            "The leaked records contain no passwords",
+            "The attacker can only work forward: guess, hash, compare"
+          ],
+          "thumb": 0.2956521739130435,
+          "beats": [
+            [
+              0,
+              "A copy of the records passes to the attacker",
+              {
+                "part": "pap9232",
+                "attend": "attacker"
+              }
+            ],
+            [
+              2.4,
+              "The leaked records show usernames and hashes only",
+              {
+                "part": "pbtvq63",
+                "attend": "record"
+              }
+            ],
+            [
+              6.7,
+              "The attacker starts hashing guesses",
+              {
+                "part": "p9anh1g",
+                "attend": "attacker"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "precomputed",
+          "title": "Hash once, look up forever",
+          "short": "Lookup",
+          "start": 135,
+          "end": 151,
+          "category": "attack",
+          "chapter": "leak",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p1wkx2g",
+              "say": "The same password always hashes the same way."
+            },
+            {
+              "id": "ptrgli9",
+              "say": "So the attacker hashes a list of common passwords once and keeps the results."
+            },
+            {
+              "id": "phn8p2t",
+              "say": "Then every leaked hash is just a lookup."
+            },
+            {
+              "id": "p78shbu",
+              "pause": "leaked hashes are matched against the table",
+              "reason": "observe",
+              "seconds": 2
+            }
+          ],
+          "visuals": [
+            "3.7s A guess list of common passwords, sunflower among them, is hashed into a table",
+            "10.1s Each leaked hash is checked against the table",
+            "13.8s Several leaked hashes find matches, revealing their passwords"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Precomputed table"
+          ],
+          "composition": "",
+          "purpose": "Show the precomputed-list attack that same-input-same-output allows",
+          "assumes": [
+            "same input always gives same hash",
+            "the attacker must guess"
+          ],
+          "establishes": [
+            "an attacker can hash a list of common passwords once and look up every leaked hash"
+          ],
+          "link": "The same rule gives away a second thing: users who share a password.",
+          "keep": [
+            "The table is built once, before any lookup",
+            "Many leaked records are cracked by the one table"
+          ],
+          "thumb": 0.69375,
+          "beats": [
+            [
+              3.7,
+              "A guess list of common passwords, sunflower among them, is hashed into a table",
+              {
+                "part": "ptrgli9",
+                "attend": "guess-list"
+              }
+            ],
+            [
+              10.1,
+              "Each leaked hash is checked against the table",
+              {
+                "part": "phn8p2t",
+                "attend": "guess-list"
+              }
+            ],
+            [
+              13.8,
+              "Several leaked hashes find matches, revealing their passwords",
+              {
+                "part": "p78shbu",
+                "attend": "record"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3.7,
+              "Precomputed table",
+              {
+                "part": "ptrgli9"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "same-hash",
+          "title": "Same password, same hash",
+          "short": "Twins",
+          "start": 151,
+          "end": 161,
+          "category": "attack",
+          "chapter": "leak",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "phxm7cs",
+              "say": "And Ana and Ben both chose sunflower, so their stored hashes are identical."
+            },
+            {
+              "id": "p8s1auj",
+              "say": "Crack one, and you have cracked both."
+            }
+          ],
+          "visuals": [
+            "0.0s Ana's and Ben's records side by side with identical hashes",
+            "6.5s One lookup reveals sunflower for both"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Ana",
+            "Ben"
+          ],
+          "composition": "",
+          "purpose": "Show that users with the same password have the same hash",
+          "assumes": [
+            "same input gives same hash"
+          ],
+          "establishes": [
+            "two users with the same password have identical hashes"
+          ],
+          "link": "Both weaknesses come from the same password always giving the same hash; a salt breaks that.",
+          "keep": [
+            "Ana's and Ben's hashes are visibly identical",
+            "Both records are cracked by one match"
+          ],
+          "thumb": 0.75,
+          "beats": [
+            [
+              0,
+              "Ana's and Ben's records side by side with identical hashes",
+              {
+                "part": "phxm7cs",
+                "attend": "hash"
+              }
+            ],
+            [
+              6.5,
+              "One lookup reveals sunflower for both",
+              {
+                "part": "p8s1auj",
+                "attend": "record"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Ana",
+              {
+                "part": "phxm7cs"
+              }
+            ],
+            [
+              3.3,
+              "Ben",
+              {
+                "part": "phxm7cs"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "salt-intro",
+          "title": "Adding a salt",
+          "short": "Salt",
+          "start": 161,
+          "end": 176.5,
+          "category": "defense",
+          "chapter": "salt",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p09jo7c",
+              "say": "The fix is a salt: a random value the site makes for each user at sign-up."
+            },
+            {
+              "id": "pr62egt",
+              "say": "The site hashes the password together with the salt, and stores the salt next to the hash."
+            }
+          ],
+          "visuals": [
+            "0.0s A random salt is generated for Ana",
+            "7.5s sunflower and Ana's salt go into the hash function together; the record now holds salt and hash"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Salt"
+          ],
+          "composition": "",
+          "purpose": "Introduce the salt and where it is stored",
+          "assumes": [
+            "how sign-up hashing works"
+          ],
+          "establishes": [
+            "a salt is a random value per user, hashed with the password and stored beside the hash"
+          ],
+          "link": "Now apply this to Ana and Ben, who share a password.",
+          "keep": [
+            "Password and salt enter the hash function together",
+            "The record shows the salt stored in plain view beside the hash"
+          ],
+          "thumb": 0.5483870967741935,
+          "beats": [
+            [
+              0,
+              "A random salt is generated for Ana",
+              {
+                "part": "p09jo7c",
+                "attend": "salt"
+              }
+            ],
+            [
+              7.5,
+              "sunflower and Ana's salt go into the hash function together; the record now holds salt and hash",
+              {
+                "part": "pr62egt",
+                "attend": "record"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Salt",
+              {
+                "part": "p09jo7c"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "salt-effect",
+          "title": "Same password, different hashes",
+          "short": "Salted",
+          "start": 176.5,
+          "end": 192.5,
+          "category": "defense",
+          "chapter": "salt",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pum98f3",
+              "say": "Ana and Ben still both use sunflower, but their salts differ, so their hashes differ."
+            },
+            {
+              "id": "p3nck74",
+              "pause": "Ana's and Ben's salted hashes side by side",
+              "reason": "compare",
+              "seconds": 2
+            },
+            {
+              "id": "phjmcel",
+              "say": "And the precomputed table is useless, because none of it was made with these salts."
+            }
+          ],
+          "visuals": [
+            "0.0s Ana's and Ben's records with different salts and different hashes",
+            "6.9s The two hashes side by side, visibly unrelated",
+            "9.1s Leaked salted hashes are checked against the old table; nothing matches"
+          ],
+          "motion": [],
+          "onScreen": [
+            "No matches"
+          ],
+          "composition": "",
+          "purpose": "Show that salts make equal passwords hash differently and defeat the precomputed table",
+          "assumes": [
+            "what a salt is",
+            "the precomputed-table attack"
+          ],
+          "establishes": [
+            "the same password gives different hashes for different users",
+            "a precomputed table no longer works"
+          ],
+          "link": "But the salt sits in plain view; does that help the attacker?",
+          "keep": [
+            "Both users' password is sunflower; only the salts differ",
+            "Ana's and Ben's hashes are visibly different",
+            "The table finds no match at all"
+          ],
+          "thumb": 0.49375,
+          "beats": [
+            [
+              0,
+              "Ana's and Ben's records with different salts and different hashes",
+              {
+                "part": "pum98f3",
+                "attend": "salt"
+              }
+            ],
+            [
+              6.9,
+              "The two hashes side by side, visibly unrelated",
+              {
+                "part": "p3nck74",
+                "attend": "hash"
+              }
+            ],
+            [
+              9.1,
+              "Leaked salted hashes are checked against the old table; nothing matches",
+              {
+                "part": "phjmcel",
+                "attend": "guess-list"
+              }
+            ]
+          ],
+          "type": [
+            [
+              9.1,
+              "No matches",
+              {
+                "part": "phjmcel"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "salt-not-secret",
+          "title": "A salt is not a secret",
+          "short": "Not secret",
+          "start": 192.5,
+          "end": 214,
+          "category": "defense",
+          "chapter": "salt",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "proiukn",
+              "say": "The salt is not secret; the attacker has it too."
+            },
+            {
+              "id": "p56y8sl",
+              "say": "They can still guess Ana's password by hashing each guess with Ana's salt."
+            },
+            {
+              "id": "plrrdxw",
+              "say": "But that work tests only Ana; for Ben, they start over with Ben's salt."
+            },
+            {
+              "id": "pn5qewv",
+              "say": "A salt makes the attacker guess one user at a time."
+            }
+          ],
+          "visuals": [
+            "0.0s The leaked records show each salt beside its hash",
+            "4.5s Guesses are hashed with Ana's salt and compared with Ana's hash",
+            "10.3s The same guesses must be hashed again with Ben's salt for Ben"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Salt: one user at a time"
+          ],
+          "composition": "",
+          "purpose": "Say what a salt does and does not stop",
+          "assumes": [
+            "salts are stored beside hashes"
+          ],
+          "establishes": [
+            "a salt is not secret and does not stop guessing one user",
+            "a salt forces the attacker to guess each user separately"
+          ],
+          "link": "Guessing one user at a time still depends on how fast each guess is.",
+          "keep": [
+            "The salts are readable in the leaked data",
+            "Ana's guessing and Ben's guessing are separate runs"
+          ],
+          "thumb": 0.2558139534883721,
+          "beats": [
+            [
+              0,
+              "The leaked records show each salt beside its hash",
+              {
+                "part": "proiukn",
+                "attend": "salt"
+              }
+            ],
+            [
+              4.5,
+              "Guesses are hashed with Ana's salt and compared with Ana's hash",
+              {
+                "part": "p56y8sl",
+                "attend": "attacker"
+              }
+            ],
+            [
+              10.3,
+              "The same guesses must be hashed again with Ben's salt for Ben",
+              {
+                "part": "plrrdxw",
+                "attend": "attacker"
+              }
+            ]
+          ],
+          "type": [
+            [
+              16.6,
+              "Salt: one user at a time",
+              {
+                "part": "pn5qewv"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "fast-hash",
+          "title": "Fast hashes",
+          "short": "Fast",
+          "start": 214,
+          "end": 227,
+          "category": "attack",
+          "chapter": "slow",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pfz238o",
+              "say": "How long a guess takes depends on the hash function."
+            },
+            {
+              "id": "p1qmcwk",
+              "say": "Fast hashes like SHA-256 are built for speed: one graphics card tries billions of guesses a second."
+            }
+          ],
+          "visuals": [
+            "4.8s A graphics card hashing guesses against Ana's salted hash at a blurring rate"
+          ],
+          "motion": [],
+          "onScreen": [
+            "SHA-256: billions of guesses a second"
+          ],
+          "composition": "",
+          "purpose": "Show how fast guessing is with a hash built for speed",
+          "assumes": [
+            "the attacker guesses one user at a time"
+          ],
+          "establishes": [
+            "fast hashes like SHA-256 let one graphics card try billions of guesses a second"
+          ],
+          "link": "Password-hashing functions turn that speed around.",
+          "keep": [
+            "The rate reads as billions per second on one graphics card",
+            "SHA-256 is named"
+          ],
+          "thumb": 0.4461538461538461,
+          "beats": [
+            [
+              4.8,
+              "A graphics card hashing guesses against Ana's salted hash at a blurring rate",
+              {
+                "part": "p1qmcwk",
+                "attend": "hash-function"
+              }
+            ]
+          ],
+          "type": [
+            [
+              4.8,
+              "SHA-256: billions of guesses a second",
+              {
+                "part": "p1qmcwk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "slow-hash",
+          "title": "Slow on purpose",
+          "short": "Slow",
+          "start": 227,
+          "end": 251,
+          "category": "defense",
+          "chapter": "slow",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pgu6329",
+              "say": "Password-hashing functions like bcrypt and Argon2 are deliberately slow, and the slowness can be tuned."
+            },
+            {
+              "id": "p0ojk6a",
+              "say": "In our example, one hash takes about a tenth of a second."
+            },
+            {
+              "id": "pwsmcv8",
+              "say": "At login, you never notice."
+            },
+            {
+              "id": "poa7ybo",
+              "say": "For an attacker, that is about ten guesses a second per core, instead of billions."
+            },
+            {
+              "id": "pbnj8v3",
+              "pause": "the two rates side by side",
+              "reason": "compare",
+              "seconds": 3
+            }
+          ],
+          "visuals": [
+            "0.0s A slow hash function, with a setting that controls its cost",
+            "12.0s One login takes a tenth of a second and succeeds without delay to the user",
+            "14.2s The attacker's rate drops to about ten guesses a second per core",
+            "20.8s Billions a second against about ten a second"
+          ],
+          "motion": [],
+          "onScreen": [
+            "About 0.1 s per guess (illustrative)",
+            "Billions / s vs about 10 / s per core"
+          ],
+          "composition": "",
+          "purpose": "Show how a deliberately slow hash makes each guess expensive",
+          "assumes": [
+            "fast hashes allow billions of guesses a second"
+          ],
+          "establishes": [
+            "bcrypt and Argon2 are deliberately slow and tunable",
+            "about a tenth of a second per guess caps an attacker near ten guesses a second per core"
+          ],
+          "link": "Does that make any password safe?",
+          "keep": [
+            "0.1 seconds per guess and about 10 guesses per second per core agree",
+            "Both rates are visible together to compare",
+            "The figures are marked as illustrative"
+          ],
+          "thumb": 0.6333333333333333,
+          "beats": [
+            [
+              0,
+              "A slow hash function, with a setting that controls its cost",
+              {
+                "part": "pgu6329",
+                "attend": "hash-function"
+              }
+            ],
+            [
+              12,
+              "One login takes a tenth of a second and succeeds without delay to the user",
+              {
+                "part": "pwsmcv8",
+                "attend": "hash"
+              }
+            ],
+            [
+              14.2,
+              "The attacker's rate drops to about ten guesses a second per core",
+              {
+                "part": "poa7ybo",
+                "attend": "attacker"
+              }
+            ],
+            [
+              20.8,
+              "Billions a second against about ten a second",
+              {
+                "part": "pbnj8v3",
+                "attend": "attacker"
+              }
+            ]
+          ],
+          "type": [
+            [
+              6.6,
+              "About 0.1 s per guess (illustrative)",
+              {
+                "part": "p0ojk6a"
+              }
+            ],
+            [
+              20.8,
+              "Billions / s vs about 10 / s per core",
+              {
+                "part": "pbnj8v3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "weak-password",
+          "title": "Not a weak one",
+          "short": "Weak",
+          "start": 251,
+          "end": 272,
+          "category": "correction",
+          "chapter": "limits",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pixemq4",
+              "say": "So does this make any password safe?"
+            },
+            {
+              "id": "posjkxn",
+              "say": "Not a weak one."
+            },
+            {
+              "id": "pujsakq",
+              "say": "Sunflower sits near the top of every guessing list, so even at ten guesses a second it falls in seconds."
+            },
+            {
+              "id": "p68qp5y",
+              "say": "A salt and a slow hash buy time; they do not make a weak password strong."
+            }
+          ],
+          "visuals": [
+            "0.0s The mistaken expectation: a salted, slow hash marked safe",
+            "4.9s The guess list runs against Ana's salted slow hash; sunflower matches among the first guesses",
+            "13.9s The safe mark is crossed out"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Protections buy time"
+          ],
+          "composition": "",
+          "purpose": "Correct the belief that hashing makes any password safe",
+          "assumes": [
+            "salts and slow hashes"
+          ],
+          "establishes": [
+            "a password on every guessing list is found quickly even with a salt and a slow hash"
+          ],
+          "link": "That leaves a clear picture of what each layer does.",
+          "keep": [
+            "The safe label is shown as the mistaken expectation",
+            "sunflower is near the top of the guess list and matches early"
+          ],
+          "thumb": 0.28095238095238095,
+          "beats": [
+            [
+              0,
+              "The mistaken expectation: a salted, slow hash marked safe",
+              {
+                "part": "pixemq4",
+                "attend": "hash"
+              }
+            ],
+            [
+              4.9,
+              "The guess list runs against Ana's salted slow hash; sunflower matches among the first guesses",
+              {
+                "part": "pujsakq",
+                "attend": "guess-list"
+              }
+            ],
+            [
+              13.9,
+              "The safe mark is crossed out",
+              {
+                "part": "p68qp5y",
+                "attend": "password"
+              }
+            ]
+          ],
+          "type": [
+            [
+              13.9,
+              "Protections buy time",
+              {
+                "part": "p68qp5y"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "recap",
+          "title": "What each layer does",
+          "short": "Recap",
+          "start": 272,
+          "end": 295.5,
+          "category": "recap",
+          "chapter": "limits",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pxtj23n",
+              "say": "So the site never stores your password, only a salted, slow hash of it."
+            },
+            {
+              "id": "payg2or",
+              "say": "At login, it hashes what you typed and compares."
+            },
+            {
+              "id": "p5d2sqy",
+              "say": "The salt makes attackers guess one user at a time."
+            },
+            {
+              "id": "pkc6wv1",
+              "say": "The slow hash makes every guess expensive."
+            },
+            {
+              "id": "p0xyy6z",
+              "say": "And a password on no list leaves that guessing nothing quick to find."
+            }
+          ],
+          "visuals": [
+            "0.0s Ana's record: username, salt, hash, and no password",
+            "6.2s Typed password hashed with the salt, compared with the stored hash",
+            "10.2s Salt paired with the attack it slows: one user at a time",
+            "14.6s Slow hash paired with the attack it slows: each guess expensive"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Salt → one user at a time",
+            "Slow hash → each guess expensive"
+          ],
+          "composition": "",
+          "purpose": "Answer the opening question and pair each protection with the attack it slows",
+          "assumes": [
+            "everything above"
+          ],
+          "establishes": [
+            "the site stores a salted, slow hash and compares hashes at login",
+            "salt: one user at a time; slow hash: each guess expensive"
+          ],
+          "link": "This closes the video by answering the opening question.",
+          "keep": [
+            "The record holds no password",
+            "Each protection is paired with the attack it makes harder"
+          ],
+          "thumb": 0.47659574468085103,
+          "beats": [
+            [
+              0,
+              "Ana's record: username, salt, hash, and no password",
+              {
+                "part": "pxtj23n",
+                "attend": "record"
+              }
+            ],
+            [
+              6.2,
+              "Typed password hashed with the salt, compared with the stored hash",
+              {
+                "part": "payg2or",
+                "attend": "hash"
+              }
+            ],
+            [
+              10.2,
+              "Salt paired with the attack it slows: one user at a time",
+              {
+                "part": "p5d2sqy",
+                "attend": "salt"
+              }
+            ],
+            [
+              14.6,
+              "Slow hash paired with the attack it slows: each guess expensive",
+              {
+                "part": "pkc6wv1",
+                "attend": "hash-function"
+              }
+            ]
+          ],
+          "type": [
+            [
+              10.2,
+              "Salt → one user at a time",
+              {
+                "part": "p5d2sqy"
+              }
+            ],
+            [
+              14.6,
+              "Slow hash → each guess expensive",
+              {
+                "part": "pkc6wv1"
+              }
+            ]
+          ]
+        }
+      ],
+      "guidance": {
+        "prompt": 5,
+        "hash": "251c4813e4b8",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "opus",
+        "effort": "medium",
+        "at": 1791722232354,
+        "cost": 0.294096
+      }
+    }
+  ]
+}

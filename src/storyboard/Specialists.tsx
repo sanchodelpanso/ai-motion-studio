@@ -1,10 +1,12 @@
-// The specialists' reviews, in the Plan tab: the opening (how the video starts and hands over to its second scene),
-// the connections (how the narration moves from each scene into the next) and the educator (the whole plan, as an
-// educational creator checks it before production). None runs until the creator asks, here, on Claude or Codex.
-// The opening and connections propose edits, shown as the viewer hears the words now and as they would be; keeping
-// one is one revision of the plan, refused once a scene it edits has changed since. The educator writes notes: the
-// creator accepts or rejects each, then regenerates the plan from the accepted ones and keeps the result, or not,
-// once they have seen what it changes.
+// The specialists' reviews, in the Plan tab. Three own a part of the video and propose edits: the opening (how the
+// video starts and hands over to its second scene), the connections (how it moves from each scene into the next)
+// and the closing (how it ends). Four read the whole plan and write notes: the learning design (what the plan is
+// built on), the narration (the words, as heard), the
+// visuals (what is seen at each sentence) and the educator (the whole plan, as an educational creator checks it
+// before production). None runs until the creator asks, here, on Claude or Codex. Proposals are shown as the viewer
+// hears the words now and as they would be; keeping one is one revision of the plan, refused once a scene it edits
+// has changed since. Notes are accepted or rejected one by one; the creator then regenerates the plan from the
+// accepted ones and keeps the result, or not, once they have seen what it changes.
 import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useState } from 'react';
 import { planApi, type ReviewStatus } from './api.ts';
@@ -13,7 +15,7 @@ import { sceneChanges } from './edit.ts';
 import { ENGINE_LABEL, EngineNote, useEngine, type EngineChoice } from './engine.tsx';
 import type { Regeneration } from './regenerate.ts';
 import { usd } from './run-state.tsx';
-import { SPECIALISTS, SPECIALIST_LABEL, applyProposal, baseHolds, noteOpen, readyNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
+import { SPECIALISTS, SPECIALIST_LABEL, alsoRaised, applyProposal, baseHolds, noteOpen, readyNotes, writesNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type NoteWriter, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
 import { isPause, pad2, type NarrationItem, type StoryboardDoc, type StoryScene } from './types.ts';
 
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -25,7 +27,19 @@ const SEVERITY_BADGE: Record<NoteSeverity, string> = { must: 'err', should: 'war
 const SEVERITY_ORDER: NoteSeverity[] = ['must', 'should', 'consider'];
 const NOTE_KIND_LABEL: Record<ReviewNoteKind, string> = {
   factual: 'Factual', misconception: 'Misconception', objective: 'Objective', scope: 'Scope', audience: 'Audience',
-  structure: 'Structure', pacing: 'Pacing', continuity: 'Continuity', visual: 'Visual', voice: 'Voice',
+  structure: 'Structure', pacing: 'Pacing', continuity: 'Continuity',
+  outcome: 'Outcome', spine: 'Causal spine', whatif: 'What-if', parts: 'Parts first', segment: 'Segment', prediction: 'Prediction',
+  example: 'Example', whole: 'Whole', transfer: 'Transfer', effort: 'Effort',
+  relation: 'Relation', cause: 'Cause', density: 'Density', referent: 'Referent', term: 'Term', claim: 'Claim',
+  limit: 'Model limit', question: 'Question', aside: 'Aside', voice: 'Voice',
+  purpose: 'Purpose', sync: 'Sync', attention: 'Attention', labels: 'Labels', persistence: 'Persistence', build: 'Build',
+  layout: 'Layout', coding: 'Coding', motion: 'Motion', visual: 'Visual',
+};
+const NO_NOTES: Record<NoteWriter, string> = {
+  design: 'No notes: the plan is built so a viewer can use the idea, not only repeat it.',
+  educator: 'No notes: the educator would send it to production as it is.',
+  narration: 'No notes: every sentence says what it means.',
+  visuals: 'No notes: at every sentence the picture shows what the words are about.',
 };
 
 interface Line { text: string; mark?: 'changed' | 'dropped' | 'context' }
@@ -77,6 +91,13 @@ function Proposal({ doc, review, p, name, onSeek, busy, onKeep, onDiscard }: {
     const handover: Line[] = second ? [{ text: `— cut to ${name(second.id)} —`, mark: 'context' }, { text: said(second.narration.find(n => !isPause(n)) ?? second.narration[0]), mark: 'context' }] : [];
     before = [...w.before, ...handover];
     after = [...w.after, ...handover];
+  } else if (next && review.kind === 'closing') {
+    const last = p.scenes[0], prev = base.scenes[base.scenes.findIndex(s => s.id === last) - 1];
+    const w = around(scene(base, last).narration, scene(next, last).narration, 'start', Infinity);
+    const lead = prev && ([...prev.narration].reverse().find(n => !isPause(n)) ?? prev.narration.at(-1));
+    const entry: Line[] = lead ? [{ text: said(lead), mark: 'context' }, { text: `— cut to ${name(last)} —`, mark: 'context' }] : [];
+    before = [...entry, ...w.before];
+    after = [...entry, ...w.after];
   } else if (next && p.join) {
     const [a, b] = p.join, cut: Line = { text: `— cut to ${name(b)} —`, mark: 'context' };
     const end = around(scene(base, a).narration, scene(next, a).narration, 'end'), start = around(scene(base, b).narration, scene(next, b).narration, 'start');
@@ -113,9 +134,9 @@ function Proposal({ doc, review, p, name, onSeek, busy, onKeep, onDiscard }: {
   );
 }
 
-/** One educator note: what is wrong, the words that show it, the fix, and the creator's decision. */
-function Note({ n, name, onSeek, busy, onDecide }: {
-  n: ReviewNote; name(id: string): string; onSeek(id: string): void; busy: boolean; onDecide(decision: 'accept' | 'reject' | 'reopen'): void;
+/** One note: what is wrong, the words that show it, the fix, and the creator's decision. */
+function Note({ n, also, name, onSeek, busy, onDecide }: {
+  n: ReviewNote; also?: { kind: NoteWriter; severity: NoteSeverity }[]; name(id: string): string; onSeek(id: string): void; busy: boolean; onDecide(decision: 'accept' | 'reject' | 'reopen'): void;
 }) {
   const state = n.applied ? `applied in revision ${n.applied.revision}` : n.accepted ? `accepted${n.accepted.finding ? ' · opened a factual finding' : ''}` : n.rejected ? 'rejected' : '';
   return (
@@ -130,6 +151,7 @@ function Note({ n, name, onSeek, busy, onDecide }: {
       <p><b>{n.problem}</b></p>
       {!!n.evidence.length && <p className="hint">{n.evidence.map(e => `“${e}”`).join(' · ')}</p>}
       <p>{tr('Fix:')} {n.fix}</p>
+      {!!also?.length && <p className="hint">{tr('Also raised by')} {also.map(a => `${SPECIALIST_LABEL[a.kind]} (${a.severity})`).join(', ')}</p>}
       {!n.applied && (
         <div className="actions">
           {noteOpen(n)
@@ -144,9 +166,9 @@ function Note({ n, name, onSeek, busy, onDecide }: {
   );
 }
 
-/** The educator's review: verdict, the craft checked point by point, each misconception, and its notes. */
-function EducatorReview({ doc, review, name, onSeek, busy, onDecide, onRecord }: {
-  doc: StoryboardDoc; review: SpecialistReview; name(id: string): string; onSeek(id: string): void; busy: boolean;
+/** A note writer's review: the craft checked area by area, the educator's word on each misconception, and the notes. */
+function NotesReview({ doc, review, writer, also, name, onSeek, busy, onDecide, onRecord }: {
+  doc: StoryboardDoc; review: SpecialistReview; writer: NoteWriter; also: ReturnType<typeof alsoRaised>; name(id: string): string; onSeek(id: string): void; busy: boolean;
   onDecide(n: ReviewNote, decision: 'accept' | 'reject' | 'reopen'): void; onRecord(): void;
 }) {
   const findings = doc.review?.findings ?? [], misconceptions = doc.brief?.misconceptions ?? [];
@@ -171,8 +193,8 @@ function EducatorReview({ doc, review, name, onSeek, busy, onDecide, onRecord }:
         <span className="hint">{tr('Accepting the plan needs a finding on each misconception.')}</span>
       </div>
     </>}
-    {notes.map(n => <Note key={n.id} n={n} name={name} onSeek={onSeek} busy={busy} onDecide={d => onDecide(n, d)} />)}
-    {!notes.length && <p className="hint">{tr('No notes: the educator would send it to production as it is.')}</p>}
+    {notes.map(n => <Note key={n.id} n={n} also={also.get(`${review.id}/${n.id}`)} name={name} onSeek={onSeek} busy={busy} onDecide={d => onDecide(n, d)} />)}
+    {!notes.length && <p className="hint">{tr(NO_NOTES[writer])}</p>}
   </>;
 }
 
@@ -227,7 +249,7 @@ function Regenerate({ doc, status, choice, busy, onRun, onKeep, onDiscard }: {
   onRun(extra: string): void; onKeep(r: Regeneration): void; onDiscard(r: Regeneration): void;
 }) {
   const [extra, setExtra] = useState('');
-  const ready = readyNotes(status.reviews), count = ready?.notes.length ?? 0;
+  const count = readyNotes(status.reviews).reduce((n, ready) => n + ready.notes.length, 0);
   const latest = status.regenerations[0], earlier = status.regenerations.slice(latest && !latest.kept && !latest.discarded ? 1 : 0);
   const fail = status.regenerateFailed;
   const usable = ENGINES.includes(choice.engine as typeof ENGINES[number]) && choice.ready;
@@ -308,8 +330,9 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
   const engine = () => ({ engine: choice.engine as typeof ENGINES[number], model: choice.model, ...(choice.effort && { effort: choice.effort }) });
 
   const latest = (kind: SpecialistKind) => status?.reviews.find(r => r.kind === kind);
-  const waiting = SPECIALISTS.flatMap(k => latest(k)?.proposals.filter(p => !p.kept && !p.discarded && baseHolds(doc, p)) ?? []).length
-    + (latest('educator')?.notes?.filter(noteOpen).length ?? 0);
+  const also = alsoRaised(status?.reviews ?? []);
+  const waiting = SPECIALISTS.reduce((n, k) => n + (latest(k)?.proposals.filter(p => !p.kept && !p.discarded && baseHolds(doc, p)).length ?? 0)
+    + (latest(k)?.notes?.filter(noteOpen).length ?? 0), 0);
 
   useEffect(() => { onStatus?.({ running: running.length + (regenerating ? 1 : 0), waiting }); }, [running.length, regenerating, waiting]);
 
@@ -318,10 +341,10 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
       <div className="specialists-state">
         <span className="state">{running.length ? `${running.map(k => SPECIALIST_LABEL[k]).join(' and ')} reviewing…` : waiting ? `${waiting} waiting for you` : status?.reviews.length ? tr('Nothing waiting') : tr('Not reviewed yet')}</span>
       </div>
-      <p className="hint">{tr('Three reviewers, each run only when you ask: the opening, the connections between scenes (both propose the smallest edit, kept only when you keep it, as one revision), and the educator, who checks the whole plan as an educational creator would before production and writes notes with a fix. Accept the notes you agree with, then regenerate the plan from them and keep the result once you have seen it. Their craft is in library/learning/skills (opening-review, connection-review, educator-review).')}</p>
+      <p className="hint">{tr('Seven reviewers, each run only when you ask. Three own a part of the video and propose the smallest edit, kept only when you keep it, as one revision: the opening (the first scene), the connections (each cut between scenes) and the closing (the last scene). Four read the whole plan, each through one lens, and write notes with a fix: the learning design (what the viewer will be able to do, and what in the plan builds it), the narration (the words, as heard), the visuals (what is seen at each sentence) and the educator (facts, misconceptions, objectives, scope and pacing). Accept the notes you agree with, then regenerate the plan from them and keep the result once you have seen it. Their craft is in library/learning/skills.')}</p>
       <EngineNote choice={choice} engines={ENGINES} />
       <div className="actions">
-        <button className="go" disabled={!usable || running.length === SPECIALISTS.length} onClick={() => run()}>{status?.reviews.length ? tr('Review with all three again') : tr('Review with all three')}</button>
+        <button className="go" disabled={!usable || running.length === SPECIALISTS.length} onClick={() => run()}>{status?.reviews.length ? tr('Review with all seven again') : tr('Review with all seven')}</button>
         <span className="hint">{usable ? `${ENGINE_LABEL[choice.engine]} ${choice.model}; each reads the whole plan, a few minutes.` : tr('Specialists run on Claude or Codex.')}</span>
       </div>
 
@@ -343,12 +366,12 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
             {running.includes(kind) && <p className="hint">{tr('Reading the whole plan')}{review ? tr('; the review below is the last one') : ''}.</p>}
             {fail && !running.includes(kind) && (!review || fail.at > review.at) && <p className="error">{tr('The last review failed:')} {fail.error}</p>}
             {!review && !running.includes(kind) && !fail && <p className="hint">{tr('Not reviewed yet.')}</p>}
-            {review && kind === 'educator' && <EducatorReview doc={doc} review={review} name={name} onSeek={seek} busy={!!busy}
+            {review && writesNotes(kind) && <NotesReview doc={doc} review={review} writer={kind} also={also} name={name} onSeek={seek} busy={!!busy}
               onDecide={(n, decision) => act(`${review.id}/${n.id}`, () => planApi.decideNote(doc.id, review.id, n.id, decision), n.kind === 'factual')}
               onRecord={() => act(review.id, () => planApi.recordMisconceptions(doc.id, review.id), true)} />}
-            {review && kind === 'educator' && review.revision !== revision && <p className="hint">{tr('It read revision')} {review.revision}{tr('; the plan is at')} {revision}{tr('. Review again to judge the plan as it is now.')}</p>}
-            {review && kind === 'educator' && !!earlier.length && <p className="hint">{tr('Earlier:')} {earlier.map(r => `${when(r.at)} (${r.verdict ?? '—'}, ${r.notes?.filter(n => n.applied).length ?? 0} of ${r.notes?.length ?? 0} applied)`).join(' · ')}</p>}
-            {review && kind !== 'educator' && <>
+            {review && writesNotes(kind) && review.revision !== revision && <p className="hint">{tr('It read revision')} {review.revision}{tr('; the plan is at')} {revision}{tr('. Review again to judge the plan as it is now.')}</p>}
+            {review && writesNotes(kind) && !!earlier.length && <p className="hint">{tr('Earlier:')} {earlier.map(r => `${when(r.at)} (${r.verdict ? `${r.verdict}, ` : ''}${r.notes?.filter(n => n.applied).length ?? 0} of ${r.notes?.length ?? 0} applied)`).join(' · ')}</p>}
+            {review && !writesNotes(kind) && <>
               <p>{review.summary}</p>
               {review.revision !== revision && <p className="hint">{tr('It read revision')} {review.revision}{tr('; the plan is at')} {revision}{tr('. A proposal whose scenes changed since cannot be kept.')}</p>}
               {!!review.checks?.length && (
@@ -369,7 +392,7 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
               {!review.proposals.length && <p className="hint">{tr('No changes proposed.')}</p>}
               {!!review.unusable?.length && <details><summary className="hint">{review.unusable.length} {tr('thing')}{review.unusable.length === 1 ? '' : 's'} {tr('it proposed could not be used')}</summary><ul className="hint">{review.unusable.map(u => <li key={u}>{u}</li>)}</ul></details>}
             </>}
-            {kind !== 'educator' && !!earlier.length && <p className="hint">{tr('Earlier:')} {earlier.map(r => `${when(r.at)} (${r.proposals.filter(p => p.kept).length} of ${r.proposals.length} kept)`).join(' · ')}</p>}
+            {!writesNotes(kind) && !!earlier.length && <p className="hint">{tr('Earlier:')} {earlier.map(r => `${when(r.at)} (${r.proposals.filter(p => p.kept).length} of ${r.proposals.length} kept)`).join(' · ')}</p>}
           </div>
         );
       })}
