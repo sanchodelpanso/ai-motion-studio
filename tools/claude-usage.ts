@@ -5,7 +5,7 @@ import path from 'node:path';
 import { RENDERS_DIR } from './scene-store.ts';
 
 export interface UsageEntry {
-  ts: number; hour: number; dow: number; account: string; model: string; effort: string; job: string;
+  ts: number; hour: number; dow: number; account: string; /** Which CLI; rows from before this field are Claude. */ engine?: string; model: string; effort: string; job: string;
   input: number; output: number; cacheWrite: number; cacheRead: number; cost: number; seconds: number; ok: boolean;
 }
 export const usageFile = () => process.env.CLAUDE_USAGE_LOG || path.join(RENDERS_DIR, 'claude-usage.jsonl');
@@ -27,11 +27,11 @@ export function readUsage(): UsageEntry[] {
 
 const num = (name: string) => { const v = Number(process.env[name]); return v > 0 ? v : 0; };
 
-/** Throws when the daily or per-job allowance is already spent. Limits are env vars; unset means unlimited. */
-export function assertWithinLimits(job: string, now = Date.now()) {
+/** Throws when the daily or per-job allowance is already spent, counted per CLI. Limits are env vars; unset means unlimited. */
+export function assertWithinLimits(job: string, engine = 'claude', now = Date.now()) {
   const dayLimit = num('CLAUDE_DAILY_TOKEN_LIMIT'), jobLimit = num('CLAUDE_JOB_TOKEN_LIMIT');
   if (!dayLimit && !jobLimit) return;
-  const midnight = new Date(now).setHours(0, 0, 0, 0), rows = readUsage();
+  const midnight = new Date(now).setHours(0, 0, 0, 0), rows = readUsage().filter(r => (r.engine ?? 'claude') === engine);
   if (dayLimit) {
     const used = rows.filter(r => r.ts >= midnight).reduce((n, r) => n + totalTokens(r), 0);
     if (used >= dayLimit) throw new Error(`Claude daily token limit reached (${used.toLocaleString()} of ${dayLimit.toLocaleString()}). Raise CLAUDE_DAILY_TOKEN_LIMIT or wait until tomorrow.`);

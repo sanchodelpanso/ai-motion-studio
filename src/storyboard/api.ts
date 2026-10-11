@@ -15,7 +15,7 @@ export type ReviewStatus = SpecialistStatus & RegenerationStatus;
 export interface RegenerateRequest { engine?: 'claude' | 'codex'; model?: string; effort?: string; extra?: string }
 import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, ProductionTarget, RestyleLayer, RevisionLog, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
 
-export type ShotEngine = 'ollama' | 'claude' | 'codex';
+export type ShotEngine = 'ollama' | 'claude' | 'codex' | 'gemini';
 
 export interface StoryboardSummary { name: string; title: string; scenes: number; shots: number; error?: string }
 

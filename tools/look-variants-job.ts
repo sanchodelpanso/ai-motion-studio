@@ -11,6 +11,7 @@ import type { ClaudeEffort } from '../src/agents/claude.ts';
 import type { CodexEffort } from '../src/agents/codex.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
+import { NodeGeminiClient } from './gemini-cli.ts';
 import { readRef } from './shot-agent.ts';
 import { updateStoryboard } from './storyboard-store.ts';
 import { hold } from './busy.ts';
@@ -29,6 +30,7 @@ const publicJob = ({ controller: _, ...j }: Live): VariantsJob => j;
 export function clientFor(r: Pick<VariantsJobRequest, 'engine' | 'effort'>): ChatClient {
   if (r.engine === 'claude') return new NodeClaudeClient((r.effort ?? 'low') as ClaudeEffort);
   if (r.engine === 'codex') return new NodeCodexClient((r.effort ?? 'low') as CodexEffort);
+  if (r.engine === 'gemini') return new NodeGeminiClient();
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
 }
 

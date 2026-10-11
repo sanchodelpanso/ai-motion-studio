@@ -18,6 +18,7 @@ import type { CodexEffort } from '../src/agents/codex.ts';
 import { hold } from './busy.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
+import { NodeGeminiClient } from './gemini-cli.ts';
 import { earlierVideos, loadGuidance, readGuidanceSnapshot } from './learning.ts';
 import type { GuidanceStamp, RewriteOrigin } from '../src/storyboard/types.ts';
 import { explainFailure } from './limits.ts';
@@ -147,6 +148,7 @@ export function importCut(board: string, doc: StoryboardDoc) {
 export function clientFor(engine: ShotEngine, effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort);
+  if (engine === 'gemini') return new NodeGeminiClient();
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
 }
 

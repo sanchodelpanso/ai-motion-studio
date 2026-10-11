@@ -8,7 +8,7 @@ export const MAX_THUMBNAIL_COUNT = 4;
 /** The length a thumbnail's draw is checked and drawn at: it is drawn at its end, s = d. */
 export const THUMBNAIL_SECONDS = 1;
 
-export interface ThumbnailRequest { look: string; prompt: string; count: number; engine: 'ollama' | 'claude' | 'codex'; model: string; effort?: string }
+export interface ThumbnailRequest { look: string; prompt: string; count: number; engine: 'ollama' | 'claude' | 'codex' | 'gemini'; model: string; effort?: string }
 export interface ThumbnailJob { id: string; board: string; look: string; prompt: string; count: number; done: number; failed: string[]; started: number }
 export interface ThumbnailDone { id: string; board: string; ok: boolean; error?: string; drawn: number; finished: number; seconds: number; cost?: number }
 export interface ThumbnailStatus { job: ThumbnailJob | null; last: ThumbnailDone | null }

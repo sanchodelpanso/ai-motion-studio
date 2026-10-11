@@ -8,6 +8,7 @@ import { MAX_BRIEF_CHARS, MAX_TOPIC_CHARS } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
+import { NodeGeminiClient } from './gemini-cli.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';
 import { earlierVideos } from './learning.ts';
 import { explainFailure } from './limits.ts';
@@ -112,6 +113,7 @@ export function suggestBrief(request: BriefSuggestRequest): Promise<BriefSuggest
     let client: ChatClient;
     if (request.engine === 'ollama') client = new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
     else if (request.engine === 'codex') client = new NodeCodexClient((request.effort ?? 'medium') as any);
+    else if (request.engine === 'gemini') client = new NodeGeminiClient();
     else client = new NodeClaudeClient((request.effort ?? 'medium') as any);
 
     const started = Date.now();

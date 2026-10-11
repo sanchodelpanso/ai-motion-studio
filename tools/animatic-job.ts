@@ -17,6 +17,7 @@ import type { CodexEffort } from '../src/agents/codex.ts';
 import { checkAnimaticCode, probeTimes, type CodeCheck } from './animatic-check.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
+import { NodeGeminiClient } from './gemini-cli.ts';
 import { readRef } from './shot-agent.ts';
 import { updateStoryboard } from './storyboard-store.ts';
 import { hold } from './busy.ts';
@@ -26,7 +27,7 @@ const REPAIRS = 2;
 /** Look references a scene being restyled sees; the style sees them all. */
 const SCENE_REFS = 2;
 /** Scenes drawn at once: a local model has one GPU. */
-const AT_ONCE: Record<ShotEngine, number> = { claude: 3, codex: 3, ollama: 1 };
+const AT_ONCE: Record<ShotEngine, number> = { claude: 3, codex: 3, gemini: 3, ollama: 1 };
 
 interface Live extends AnimaticJob { controller: AbortController; cost: number }
 
@@ -40,6 +41,7 @@ function clientFor(engine: ShotEngine, effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
   // Code comes back in a fenced block, not as JSON.
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, false);
+  if (engine === 'gemini') return new NodeGeminiClient(false);
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
 }
 

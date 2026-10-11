@@ -16,6 +16,8 @@ import { claudeCommand, inDocker, usageAccount } from './claude-cli.ts';
 import { openMcpBridge, type McpBridge } from './mcp-bridge.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
 import { codexBin } from './codex-cli.ts';
+import { GEMINI_DEFAULT_MODEL } from '../src/agents/gemini.ts';
+import { geminiArgs, geminiBin, geminiEnv, writeGeminiWorkspace, type GeminiLine } from './gemini-cli.ts';
 import type { AgentProgress } from '../src/agents/agent-events.ts';
 import type { AgentEvent } from './mcp-agent.ts';
 import { SessionTrace, type TraceTarget } from './agent-trace.ts';
@@ -129,19 +131,20 @@ interface Spawned {
 }
 
 /** Shared child-process plumbing: line-split stdout, forward aborts, fail with the CLI's last words; every line traced. */
-async function drive(bin: string, cwd: string, o: CliAgentOptions, started: number, build: (finish: (fn: () => void) => void, resolve: (r: CliAgentResult) => void, reject: (e: Error) => void) => Spawned) {
-  const live = observeModel(path.basename(bin).startsWith('codex') ? 'codex' : 'claude', o.model, { system: o.system, prompt: o.prompt, session: o.trace?.name });
+async function drive(bin: string, cwd: string, o: CliAgentOptions, started: number, env: NodeJS.ProcessEnv | undefined, build: (finish: (fn: () => void) => void, resolve: (r: CliAgentResult) => void, reject: (e: Error) => void) => Spawned) {
+  const engineOf = (b: string) => { const n = path.basename(b); return n.startsWith('codex') ? 'codex' : n.startsWith('gemini') ? 'gemini' : 'claude'; };
+  const live = observeModel(engineOf(bin), o.model, { system: o.system, prompt: o.prompt, session: o.trace?.name });
   let streamedOutput = false;
   let stderr = '', trace: SessionTrace | null = null, opened: Promise<void> = Promise.resolve();
   const run = new Promise<CliAgentResult>((resolve, reject) => {
     let settled = false;
     const finish = (fn: () => void) => { if (!settled) { settled = true; fn(); } };
     const plan = build(finish, resolve, reject);
-    const engine = path.basename(bin).startsWith('codex') ? 'codex' : 'claude';
+    const engine = engineOf(bin);
     // The system prompt is in the trace's prompt file: the arguments keep only its size.
     const args = plan.args.map(a => a.startsWith(o.system) && a.length > 200 ? `<system prompt, ${a.length} chars>` : a);
     opened = SessionTrace.open(o.trace, { system: o.system, prompt: o.prompt, meta: { engine, model: o.model, effort: o.effort, bin, args } }).then(t => { trace = t; });
-    const child = spawn(bin, plan.args, { cwd, stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(bin, plan.args, { cwd, ...(env && { env }), stdio: ['pipe', 'pipe', 'pipe'] });
     let buffer = '';
     // Partial-message deltas (a few per token) are progress, not the run: the trace keeps the rest.
     const take = (line: string) => {
@@ -232,7 +235,7 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
   let text = '';
 
   try {
-    return await drive(bin, dir, o, started, (finish, resolve, reject) => ({
+    return await drive(bin, dir, o, started, undefined, (finish, resolve, reject) => ({
       args: [
         ...prefix, '-p', '--output-format', 'stream-json', '--verbose',
         '--model', o.model, '--effort', effort,
@@ -304,7 +307,7 @@ export async function runCodexAgent(o: CliAgentOptions): Promise<CliAgentResult>
   let text = '';
 
   try {
-    return await drive(codexBin(), dir, o, started, (finish, resolve, reject) => ({
+    return await drive(codexBin(), dir, o, started, undefined, (finish, resolve, reject) => ({
       args: [
         'exec', '--json', '--ephemeral', '--skip-git-repo-check', '--ignore-user-config', '--ignore-rules',
         '--sandbox', 'read-only', '--color', 'never',
@@ -371,6 +374,73 @@ export async function runCodexAgent(o: CliAgentOptions): Promise<CliAgentResult>
           const usage = u && { input: Math.max(0, (u.input_tokens ?? 0) - cached), cached, output: u.output_tokens ?? 0 };
           o.onEvent?.({ type: 'done', reason: 'answered', text });
           finish(() => resolve({ text, reason: 'answered', calls, ...(usage && { usage }), seconds: (performance.now() - started) / 1000 }));
+        }
+      },
+    }));
+  } finally {
+    await rm(dir, { recursive: true, force: true }).catch(() => undefined);
+  }
+}
+
+
+/**
+ * Gemini CLI, with the same server. Its server list lives in the run directory's .gemini/settings.json, it has no
+ * system-prompt flag worth using (the override replaces its built-in tool guidance), and it names tools
+ * mcp_<server>_<tool>, so the instructions lead the prompt and say so.
+ */
+export async function runGeminiAgent(o: CliAgentOptions): Promise<CliAgentResult> {
+  const model = o.model || GEMINI_DEFAULT_MODEL;
+  const job = process.env.CLAUDE_JOB ?? '';
+  assertWithinLimits(job, 'gemini');
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'cs-motion-agent-'));
+  await writeGeminiWorkspace(dir, { [o.server.name]: { command: o.server.command, args: o.server.args, ...(o.server.env && { env: o.server.env }), includeTools: o.server.tools } });
+  const started = performance.now();
+  const calls: CliAgentResult['calls'] = [];
+  const pending = new Map<string, string>();
+  const prefix = `mcp_${o.server.name}_`;
+  const short = (name: string) => name.startsWith(prefix) ? name.slice(prefix.length) : name;
+  let text = '', turn = '', chars = 0, reported = 0;
+  const note = `\n\nTOOL NAMES\nThis prompt calls the tools by their short names (${o.server.tools.slice(0, 3).join(', ')}, …). Their full names are ${prefix} and the short name (${prefix}${o.server.tools[0]}): always call them by the full name.`;
+
+  try {
+    return await drive(geminiBin(), dir, o, started, geminiEnv(), (finish, resolve, reject) => ({
+      args: [...geminiArgs(model), '--allowed-mcp-server-names', o.server.name],
+      stdin: `${o.system}${note}\n\n---\n\n${o.prompt}`,
+      handle(line) {
+        let e: GeminiLine;
+        try { e = JSON.parse(line); } catch { return; }
+        if (e.type === 'message' && e.role === 'assistant' && e.content) {
+          turn += e.content; chars += e.content.length;
+          if (performance.now() - reported > 400) { reported = performance.now(); o.onProgress?.({ phase: 'answering', chars }); }
+        }
+        if (e.type === 'tool_use' && e.tool_name) {
+          if (turn.trim()) { text = turn.trim(); o.onEvent?.({ type: 'text', text }); }
+          turn = ''; chars = 0;
+          const name = short(e.tool_name);
+          pending.set(e.tool_id ?? '', name);
+          o.onProgress?.({ phase: 'writing', tool: name, chars: 0 });
+          o.onEvent?.({ type: 'tool', name, arguments: e.parameters ?? {} });
+        }
+        if (e.type === 'tool_result') {
+          const name = pending.get(e.tool_id ?? '') ?? 'tool';
+          pending.delete(e.tool_id ?? '');
+          const ok = e.status !== 'error';
+          const [headline, ...rest] = (ok ? e.output ?? '' : e.error?.message ?? e.output ?? '').split('\n');
+          calls.push({ name, ok });
+          // The stream carries each result's text only; a picture goes to the model but is not reported here.
+          o.onEvent?.({ type: 'result', name, ok, summary: headline?.slice(0, 160) ?? '', detail: rest.join('\n').slice(0, 700), images: 0 });
+        }
+        if (e.type === 'result') {
+          const s = e.stats ?? {}, seconds = (performance.now() - started) / 1000;
+          logUsage({
+            ts: Date.now(), account: 'gemini', engine: 'gemini', model, effort: '', job,
+            input: s.input ?? 0, output: s.output_tokens ?? 0, cacheWrite: 0, cacheRead: s.cached ?? 0, cost: 0, seconds, ok: e.status === 'success',
+          });
+          if (e.status !== 'success') return finish(() => reject(new Error(`Gemini CLI: ${e.error?.message || 'the run failed'}`)));
+          const answer = (turn.trim() || text).trim();
+          o.onEvent?.({ type: 'done', reason: 'answered', text: answer });
+          const usage = { input: s.input ?? 0, cached: s.cached ?? 0, output: s.output_tokens ?? 0 };
+          finish(() => resolve({ text: answer, reason: 'answered', calls, usage, seconds }));
         }
       },
     }));

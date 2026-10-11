@@ -18,6 +18,7 @@ import { beatsOf, durationOf } from '../src/storyboard/types.ts';
 import { hold } from './busy.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
+import { NodeGeminiClient } from './gemini-cli.ts';
 import { explainFailure } from './limits.ts';
 import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { readStoryboard } from './storyboard-store.ts';
@@ -40,6 +41,7 @@ const picture = (dataUrl: string) => dataUrl.replace(/^data:image\/\w+;base64,/,
 function clientFor(engine: string, effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, true);
+  if (engine === 'gemini') return new NodeGeminiClient(true);
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
 }
 

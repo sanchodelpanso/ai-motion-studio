@@ -16,5 +16,5 @@ const total = groupUsage(rows, () => 'total')[0];
 console.log(`${rows.length} requests, ${total.tokens.toLocaleString()} tokens (${total.output.toLocaleString()} output), $${total.cost.toFixed(2)} notional`);
 table('By hour', groupUsage(rows, e => String(e.hour).padStart(2, '0') + ':00'));
 table('By weekday', groupUsage(rows, e => WEEK[e.dow]).sort((a, b) => WEEK.indexOf(a.key) - WEEK.indexOf(b.key)));
-table('By model', groupUsage(rows, e => `${e.model} / ${e.effort}`));
+table('By model', groupUsage(rows, e => `${e.engine ?? 'claude'} ${e.model}${e.effort ? ` / ${e.effort}` : ''}`));
 table('By job', groupUsage(rows, e => e.job || '(none)').sort((a, b) => b.tokens - a.tokens).slice(0, 15));

@@ -15,6 +15,7 @@ import { checkAnimaticCode, probeTimes } from './animatic-check.ts';
 import { hold } from './busy.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
+import { NodeGeminiClient } from './gemini-cli.ts';
 import { explainFailure } from './limits.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 
@@ -40,6 +41,7 @@ const fail = (status: number, message: string) => Object.assign(new Error(messag
 function clientFor(engine: ShotEngine, effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'low') as ClaudeEffort);
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'low') as CodexEffort);
+  if (engine === 'gemini') return new NodeGeminiClient();
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
 }
 

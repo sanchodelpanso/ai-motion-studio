@@ -12,6 +12,7 @@ import { checkAnimaticCode } from './animatic-check.ts';
 import { hold } from './busy.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
+import { NodeGeminiClient } from './gemini-cli.ts';
 import { explainFailure } from './limits.ts';
 import { readRef } from './shot-agent.ts';
 import { updateStoryboard } from './storyboard-store.ts';
@@ -29,6 +30,7 @@ const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slic
 function clientFor(engine: ThumbnailRequest['engine'], effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, false);
+  if (engine === 'gemini') return new NodeGeminiClient(false);
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
 }
 

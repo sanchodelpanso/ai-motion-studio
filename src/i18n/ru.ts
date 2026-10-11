@@ -241,6 +241,7 @@ export const RU: Record<string, string> = {
   "Closing": "Окончание",
   "Codex animatic review": "Ревью аниматика от Codex",
   "Codex model": "Модель Codex",
+  "Gemini model": "Модель Gemini",
   "Codex ·": "Codex ·",
   "Color language": "Цветовой язык",
   "Color theme": "Цветовая тема",

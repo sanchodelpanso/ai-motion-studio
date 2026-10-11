@@ -10,7 +10,7 @@ import { cancelWebgl, runningRender, startWebgl, webglStatus } from './webgl-job
 import { deleteRender, parseSource, sourceOf } from './webgl-store.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 
-const ENGINES = ['claude', 'codex', 'ollama'];
+const ENGINES = ['claude', 'codex', 'gemini', 'ollama'];
 const PICTURE = /^data:image\/(png|jpeg);base64,/;
 const MAX_FRAME_CHARS = 1_000_000;
 
@@ -23,7 +23,7 @@ const reply = (res: ServerResponse, status: number, body: unknown) => {
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 function requestOf(b: Record<string, unknown>): WebglRequest {
-  if (!ENGINES.includes(b.engine as string)) throw fail(400, 'Choose an engine: claude, codex or ollama.');
+  if (!ENGINES.includes(b.engine as string)) throw fail(400, 'Choose an engine: claude, codex, gemini or ollama.');
   if (typeof b.model !== 'string' || !b.model) throw fail(400, 'Choose a model.');
   const only = Array.isArray(b.only) ? b.only.filter((x): x is string => typeof x === 'string').slice(0, MAX_WEBGL_DRAWINGS) : [];
   const frames = (b.frames ?? {}) as Record<string, { at?: unknown; frames?: unknown }>;

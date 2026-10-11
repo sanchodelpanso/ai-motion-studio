@@ -21,6 +21,7 @@ import { addPrompt, addSystem, compactReasoning, mixPrompt, mixSystem, proposePr
 import { checkAnimaticCode, probeTimes, type CodeCheck } from './animatic-check.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
+import { NodeGeminiClient } from './gemini-cli.ts';
 import { readLibraryLooks, updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readRef } from './shot-agent.ts';
 import { hold } from './busy.ts';
@@ -68,6 +69,7 @@ const fail = (status: number, message: string) => Object.assign(new Error(messag
 function clientFor(r: LookRunRequest, json: boolean): ChatClient {
   if (r.engine === 'claude') return new NodeClaudeClient((r.effort ?? 'medium') as ClaudeEffort);
   if (r.engine === 'codex') return new NodeCodexClient((r.effort ?? 'medium') as CodexEffort, json);
+  if (r.engine === 'gemini') return new NodeGeminiClient(json);
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
 }
 

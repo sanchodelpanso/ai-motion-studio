@@ -16,7 +16,7 @@ import type { BuildTransport } from './blender-agent.ts';
 import { connectBlenderTools } from './blender-agent.ts';
 import { SHOT_ENV, builtFromSource, clearSession, cutSession, markSession, sequenceSetup, sequenceSource, shotFile, shotFileInfo, shotSetup, srcHasWorld, srcShots, type ShotSetup } from './blender-shot-store.ts';
 import { BlenderSession, blenderBin, liveOpenFile } from './blender.ts';
-import { BLENDER_MCP, runClaudeAgent, runCodexAgent, usageLine, type AgentUsage, type McpServerSpec } from './cli-agent.ts';
+import { BLENDER_MCP, runClaudeAgent, runGeminiAgent, runCodexAgent, usageLine, type AgentUsage, type McpServerSpec } from './cli-agent.ts';
 import { keepReferences, newTraceRun, type TraceTarget } from './agent-trace.ts';
 import { seedSource } from './source-templates.ts';
 import { listSkills } from './skills.ts';
@@ -119,7 +119,7 @@ export async function runBlenderShotBuild(o: ShotOptions): Promise<BlenderShotRe
       });
       return { text: r.text, calls: r.calls, cost: undefined as number | undefined };
     }
-    const cli = o.engine === 'claude' ? runClaudeAgent : runCodexAgent;
+    const cli = o.engine === 'claude' ? runClaudeAgent : o.engine === 'gemini' ? runGeminiAgent : runCodexAgent;
     const r = await cli({
       server: { ...BLENDER_SHOT_MCP, env: { ...BLENDER_SHOT_MCP.env, ...env } }, system, prompt: brief,
       model: o.model, effort: o.effort ?? 'medium', budget: BLENDER_SHOT_BUDGET_USD, signal: o.signal, onEvent: o.onEvent, onProgress: o.onProgress,
@@ -206,7 +206,7 @@ export async function runBlenderSequenceBuild(o: SequenceOptions): Promise<Blend
       });
       return { text: r.text, calls: r.calls, cost: undefined as number | undefined };
     }
-    const cli = o.engine === 'claude' ? runClaudeAgent : runCodexAgent;
+    const cli = o.engine === 'claude' ? runClaudeAgent : o.engine === 'gemini' ? runGeminiAgent : runCodexAgent;
     const r = await cli({
       server: { ...BLENDER_SHOT_MCP, env: { ...BLENDER_SHOT_MCP.env, ...env } }, system, prompt: brief,
       model: o.model, effort: o.effort ?? 'medium', budget: sequenceBudget(shots), signal: o.signal, onEvent: o.onEvent, onProgress: o.onProgress,
@@ -288,7 +288,7 @@ export async function runSourceSessions(o: SessionOptions, target: SourceTarget,
       });
       return { text: r.text, calls: r.calls, cost: undefined as number | undefined, usage: undefined as AgentUsage | undefined };
     }
-    const cli = o.engine === 'claude' ? runClaudeAgent : runCodexAgent;
+    const cli = o.engine === 'claude' ? runClaudeAgent : o.engine === 'gemini' ? runGeminiAgent : runCodexAgent;
     const r = await cli({
       server: { ...BLENDER_SHOT_MCP, env: { ...BLENDER_SHOT_MCP.env, ...env } }, system, prompt: brief,
       model: o.model, effort: o.effort ?? 'medium', budget, signal: o.signal, onEvent: o.onEvent, onProgress: o.onProgress, trace,

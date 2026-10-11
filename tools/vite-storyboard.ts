@@ -35,7 +35,7 @@ import { cancelVariantsJob, startVariantsJob, variantsJobStatus } from './look-v
 import { runningShotJob, startLookBatch, startLookJob, startSequenceJob, startShotJob, cancelShotJob, shotJobStatus, type LookJobInput } from './shot-job.ts';
 import { listStoryboards, readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
 
-const ENGINES: ShotEngine[] = ['ollama', 'claude', 'codex'];
+const ENGINES: ShotEngine[] = ['ollama', 'claude', 'codex', 'gemini'];
 const bad = (message: string) => Object.assign(new Error(message), { status: 400 });
 
 /** A note change the page sends: new notes inside the video with something to say, changes to notes that exist. */
@@ -149,7 +149,7 @@ export function storyboardApi(): Plugin {
             if (wrong.length) return reply(res, 400, { error: wrong.join(' ') });
             const prompt = brief?.topic ?? body.prompt;
             if (typeof prompt !== 'string' || prompt.trim().length < 8) return reply(res, 400, { error: 'Say what the video is about, in a sentence or two.' });
-            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude, codex or gemini.' });
             if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
             const minutes = Number(brief?.minutes ?? body.minutes);
             if (!(BOARD_MINUTES as readonly number[]).includes(minutes)) return reply(res, 400, { error: `Length must be one of ${BOARD_MINUTES.join(', ')} minutes.` });
@@ -213,7 +213,7 @@ export function storyboardApi(): Plugin {
               if (typeof body.id !== 'string') return reply(res, 400, { error: 'Say which thumbnail.' });
               return reply(res, 200, await deleteThumbnail(name, body.id));
             }
-            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude, codex or gemini.' });
             if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
             if (typeof body.look !== 'string') return reply(res, 400, { error: 'Say which look.' });
             if (typeof body.prompt !== 'string' || !body.prompt.trim() || body.prompt.length > MAX_THUMBNAIL_PROMPT) return reply(res, 400, { error: `Describe the thumbnail in at most ${MAX_THUMBNAIL_PROMPT} characters.` });
@@ -241,7 +241,7 @@ export function storyboardApi(): Plugin {
               const index = (body as { index?: unknown }).index;
               return reply(res, 200, await restoreLook2DScene(name, body.look!, body.scene, Number.isInteger(index) && (index as number) >= 0 ? index as number : 0));
             }
-            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude, codex or gemini.' });
             if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
             const doc = await readStoryboard(name), scenes = body.scenes ?? [];
             if (!Array.isArray(scenes) || !scenes.length || !scenes.every(id => typeof id === 'string' && doc.scenes.some(s => s.id === id))) return reply(res, 400, { error: 'scenes must be scene ids of this storyboard.' });
@@ -379,7 +379,7 @@ export function storyboardApi(): Plugin {
           }
           if (url === '/api/animatics/start' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as Partial<AnimaticRequest>;
-            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude, codex or gemini.' });
             if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
             if (typeof body.board !== 'string') return reply(res, 400, { error: 'Say which storyboard.' });
             const doc = await readStoryboard(body.board), scenes = body.scenes ?? [];
@@ -468,7 +468,7 @@ export function storyboardApi(): Plugin {
           if (url === '/api/looks/variants/cancel' && req.method === 'POST') return reply(res, 200, { ok: cancelVariantsJob() });
           if (url === '/api/looks/variants/start' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as Partial<VariantsJobRequest>;
-            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude, codex or gemini.' });
             if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
             if (typeof body.board !== 'string') return reply(res, 400, { error: 'Say which storyboard.' });
             const read = body.read === true;
@@ -495,7 +495,7 @@ export function storyboardApi(): Plugin {
           }
           if (url === '/api/looks/test' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as Partial<LookTestRequest>;
-            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude, codex or gemini.' });
             if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
             if (typeof body.board !== 'string') return reply(res, 400, { error: 'Say which storyboard.' });
             const doc = await readStoryboard(body.board);
@@ -555,7 +555,7 @@ export function storyboardApi(): Plugin {
           }
           if (url === '/api/shots/sequence' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as Partial<SequenceRequest>;
-            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude, codex or gemini.' });
             if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
             if (typeof body.board !== 'string') return reply(res, 400, { error: 'Say which storyboard to build.' });
             const doc = await readStoryboard(body.board), ids = new Set(doc.scenes.map(s => s.id));
@@ -600,7 +600,7 @@ export function storyboardApi(): Plugin {
           }
           if (url === '/api/shots/build' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as Partial<ShotRequest>;
-            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude or codex.' });
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude, codex or gemini.' });
             if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
             if (typeof body.board !== 'string' || typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which storyboard scene to build.' });
             const doc = await readStoryboard(body.board);

@@ -23,6 +23,7 @@ import { DATA_ROOT, ROOT } from './scene-store.ts';
 import { blenderShotsApi } from './vite-blender-shots.ts';
 import { claudeApi, sameOrigin } from './vite-claude.ts';
 import { codexApi } from './vite-codex.ts';
+import { geminiApi } from './vite-gemini.ts';
 import { distillApi } from './vite-distill.ts';
 import { sgActivity, sgApi } from './vite-sg.ts';
 import { looksApi } from './vite-looks.ts';
@@ -54,7 +55,7 @@ for (const k of ['log', 'info', 'warn', 'error'] as const) {
 }
 process.on('unhandledRejection', e => console.error('Unhandled rejection:', e));
 
-const routes = routesOf([storyboardApi(), looksApi(), blenderShotsApi(), claudeApi(), codexApi(), voiceApi(), soundApi(), videoApi(), webglApi(), distillApi(), sgApi()]);
+const routes = routesOf([storyboardApi(), looksApi(), blenderShotsApi(), claudeApi(), codexApi(), geminiApi(), voiceApi(), soundApi(), videoApi(), webglApi(), distillApi(), sgApi()]);
 enableModelMonitor();
 const started = Date.now();
 let inFlight = 0, lastPost = 0, lastRequest = started, stale: string | undefined;

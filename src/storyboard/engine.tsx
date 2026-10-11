@@ -1,16 +1,17 @@
-// Choosing who does the writing or building on the storyboard page: Claude Code, Codex or a local Ollama model,
+// Choosing who does the writing or building on the storyboard page: Claude Code, Codex, Gemini or a local Ollama model,
 // with its model and effort. The choice is remembered, and each engine is checked once so the picker can say
 // which are usable before a run fails on one.
 import { tr } from '../i18n/index.ts';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { CLAUDE_EFFORTS, CLAUDE_MODELS, ClaudeCliClient, cliAtLeast } from '../agents/claude.ts';
 import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, CODEX_MODELS, CodexCliClient, codexModelsOf, type CodexModel } from '../agents/codex.ts';
+import { GEMINI_DEFAULT_MODEL, GEMINI_MODELS, GeminiCliClient } from '../agents/gemini.ts';
 import { OllamaClient, pickDefaultModel, type OllamaModel } from '../agents/ollama.ts';
 import type { ShotEngine } from './api.ts';
 
 interface Connection { state: 'checking' | 'ok' | 'down'; version?: string; error?: string }
 
-export const ENGINE_LABEL: Record<ShotEngine, string> = { claude: 'Claude', codex: 'Codex', ollama: 'Local' };
+export const ENGINE_LABEL: Record<ShotEngine, string> = { claude: 'Claude', codex: 'Codex', gemini: 'Gemini', ollama: 'Local' };
 
 const KEYS = {
   engine: 'cs-motion.storyboard.engine',
@@ -18,6 +19,7 @@ const KEYS = {
   claudeEffort: 'cs-motion.storyboard.claude-effort',
   codexModel: 'cs-motion.storyboard.codex-model',
   codexEffort: 'cs-motion.storyboard.codex-effort',
+  geminiModel: 'cs-motion.storyboard.gemini-model',
   ollamaModel: 'cs-motion.storyboard.ollama-model',
 };
 export const store = {
@@ -26,11 +28,11 @@ export const store = {
 };
 
 // One choice for the whole app: every run reads it, and the top bar's picker sets it.
-interface Shared { engine: ShotEngine; claudeModel: string; claudeEffort: string; codexModel: string; codexEffort: string; ollamaModel: string; }
+interface Shared { engine: ShotEngine; claudeModel: string; claudeEffort: string; codexModel: string; codexEffort: string; geminiModel: string; ollamaModel: string; }
 const read = (): Shared => ({
   engine: store.get(KEYS.engine, 'claude'), claudeModel: store.get(KEYS.claudeModel, 'opus'), claudeEffort: store.get(KEYS.claudeEffort, 'medium'),
   codexModel: store.get(KEYS.codexModel, CODEX_DEFAULT_MODEL), codexEffort: store.get(KEYS.codexEffort, 'medium'),
-  ollamaModel: store.get(KEYS.ollamaModel, ''),
+  geminiModel: store.get(KEYS.geminiModel, GEMINI_DEFAULT_MODEL), ollamaModel: store.get(KEYS.ollamaModel, ''),
 });
 const shared = (() => {
   let state = read();
@@ -47,7 +49,7 @@ const shared = (() => {
   return {
     get: () => state,
     subscribe(l: () => void) { listeners.add(l); return () => { listeners.delete(l); }; },
-    setEngine: put('engine'), setClaudeModel: put('claudeModel'), setClaudeEffort: put('claudeEffort'), setCodexModel: put('codexModel'), setCodexEffort: put('codexEffort'), setOllamaModel: put('ollamaModel'),
+    setEngine: put('engine'), setClaudeModel: put('claudeModel'), setClaudeEffort: put('claudeEffort'), setCodexModel: put('codexModel'), setCodexEffort: put('codexEffort'), setGeminiModel: put('geminiModel'), setOllamaModel: put('ollamaModel'),
   };
 })();
 
@@ -70,6 +72,7 @@ interface PickerState {
   codexModel: string; setCodexModel(m: string): void;
   codexEffort: string; setCodexEffort(e: string): void;
   codexModels: readonly CodexModel[];
+  geminiModel: string; setGeminiModel(m: string): void;
   ollamaModel: string; setOllamaModel(m: string): void;
   ollamaModels: OllamaModel[];
   connection: Connection;
@@ -80,12 +83,12 @@ interface PickerState {
 
 /** `tools`: the run calls tools (a shot build), so only Ollama models that make tool calls will do. */
 export function useEngine({ tools }: { tools: boolean }): EngineChoice {
-  const { engine, claudeModel, claudeEffort, codexModel, codexEffort, ollamaModel } = useSyncExternalStore(shared.subscribe, shared.get);
-  const { setEngine, setClaudeModel, setClaudeEffort, setCodexModel, setCodexEffort, setOllamaModel } = shared;
+  const { engine, claudeModel, claudeEffort, codexModel, codexEffort, geminiModel, ollamaModel } = useSyncExternalStore(shared.subscribe, shared.get);
+  const { setEngine, setClaudeModel, setClaudeEffort, setCodexModel, setCodexEffort, setGeminiModel, setOllamaModel } = shared;
   // What this Codex sign-in can use, as its CLI lists them; a model it lacks fails the run.
   const [codexModels, setCodexModels] = useState<readonly CodexModel[]>(CODEX_MODELS);
   const [ollamaModels, setOllamaModels] = useState<OllamaModel[]>([]);
-  const [conn, setConn] = useState<Record<ShotEngine, Connection>>({ claude: { state: 'checking' }, codex: { state: 'checking' }, ollama: { state: 'checking' } });
+  const [conn, setConn] = useState<Record<ShotEngine, Connection>>({ claude: { state: 'checking' }, codex: { state: 'checking' }, gemini: { state: 'checking' }, ollama: { state: 'checking' } });
 
   useEffect(() => {
     const check = async (which: ShotEngine, probe: () => Promise<Connection>) => {
@@ -99,6 +102,7 @@ export function useEngine({ tools }: { tools: boolean }): EngineChoice {
       setCodexModel(current => offered.some(m => m.id === current) ? current : CODEX_DEFAULT_MODEL);
       return s.available ? { state: 'ok', version: s.version } : { state: 'down', error: s.error };
     });
+    check('gemini', async () => { const s = await new GeminiCliClient().status(); return s.available ? { state: 'ok', version: s.version } : { state: 'down', error: s.error }; });
     check('ollama', async () => {
       const client = new OllamaClient(), models = (await client.models()).filter(m => !tools || m.capabilities.includes('tools'));
       setOllamaModels(models);
@@ -109,7 +113,7 @@ export function useEngine({ tools }: { tools: boolean }): EngineChoice {
     });
   }, [tools]);
 
-  const model = engine === 'claude' ? claudeModel : engine === 'codex' ? codexModel : ollamaModel;
+  const model = engine === 'claude' ? claudeModel : engine === 'codex' ? codexModel : engine === 'gemini' ? geminiModel : ollamaModel;
   const connection = conn[engine];
   const claudeTooOld = engine === 'claude' && connection.state === 'ok' && !cliAtLeast(connection.version, CLAUDE_MODELS.find(m => m.id === claudeModel)?.minVersion);
   return {
@@ -119,14 +123,14 @@ export function useEngine({ tools }: { tools: boolean }): EngineChoice {
     ready: connection.state === 'ok' && !!model && !claudeTooOld,
     picker: {
       engine, setEngine, claudeModel, setClaudeModel, claudeEffort, setClaudeEffort, codexModel, setCodexModel, codexEffort, setCodexEffort,
-      codexModels, ollamaModel, setOllamaModel, ollamaModels, connection, claudeTooOld, tools,
+      codexModels, geminiModel, setGeminiModel, ollamaModel, setOllamaModel, ollamaModels, connection, claudeTooOld, tools,
     },
   };
 }
 
 /** The engine, model and effort pickers, and why the chosen engine cannot be used when it cannot. */
 /** `engines`: the ones this run can use, when not every engine will do. */
-export function EnginePicker({ choice, disabled, engines = ['claude', 'codex', 'ollama'] }: { choice: EngineChoice; disabled?: boolean; engines?: readonly ShotEngine[] }) {
+export function EnginePicker({ choice, disabled, engines = ['claude', 'codex', 'gemini', 'ollama'] }: { choice: EngineChoice; disabled?: boolean; engines?: readonly ShotEngine[] }) {
   const p = choice.picker, { connection } = p;
   return (
     <>
@@ -144,6 +148,9 @@ export function EnginePicker({ choice, disabled, engines = ['claude', 'codex', '
           <select aria-label={tr('Codex model')} value={p.codexModel} onChange={e => p.setCodexModel(e.target.value)} disabled={disabled}>{p.codexModels.map(m => <option key={m.id} value={m.id} title={m.note}>{m.label}</option>)}</select>
           <select aria-label={tr('Effort')} value={p.codexEffort} onChange={e => p.setCodexEffort(e.target.value)} disabled={disabled}>{CODEX_EFFORTS.map(v => <option key={v} value={v}>{v} {tr('effort')}</option>)}</select>
         </>}
+        {p.engine === 'gemini' && (
+          <select aria-label={tr('Gemini model')} value={p.geminiModel} onChange={e => p.setGeminiModel(e.target.value)} disabled={disabled}>{GEMINI_MODELS.map(m => <option key={m.id} value={m.id} title={m.note}>{m.label}</option>)}</select>
+        )}
         {p.engine === 'ollama' && (
           <select aria-label={tr('Ollama model')} value={p.ollamaModel} onChange={e => p.setOllamaModel(e.target.value)} disabled={disabled || !p.ollamaModels.length}>
             {!p.ollamaModels.length && <option value="">{p.tools ? tr('No tool-calling models') : tr('No models')}</option>}
