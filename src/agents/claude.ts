@@ -33,10 +33,16 @@ export type ContentBlock =
 export interface ClaudeTurn { system: string; content: ContentBlock[] }
 
 /** Events the dev server streams to the browser, one JSON object per line. */
+/**
+ * The subscription's own meters, as the Claude CLI reports them before a request: how much of the 5-hour session
+ * window and of the 7-day window is used (0–1), and when each resets (epoch seconds).
+ */
+export interface ClaudeLimits { session: number; week: number; sessionResets: number; weekResets: number; status: string }
+
 export type ClaudeStreamEvent =
   | { type: 'text'; text: string }
   | { type: 'thinking' }
-  | { type: 'done'; content: string; outputTokens: number; apiSeconds: number; totalSeconds: number; cost: number }
+  | { type: 'done'; content: string; outputTokens: number; inputTokens?: number; cachedTokens?: number; apiSeconds: number; totalSeconds: number; cost: number; limits?: ClaudeLimits }
   | { type: 'error'; message: string };
 
 /** Guess an image's media type from its first bytes (the CLI needs it; data URLs are not always kept). */

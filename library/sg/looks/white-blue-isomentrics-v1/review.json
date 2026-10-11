@@ -1,0 +1,42 @@
+{
+ "cache-latency-ladder": {
+  "notes": [],
+  "status": "accepted",
+  "decided": "2026-10-10T21:15:19.940Z"
+ },
+ "cpu-die-floorplan": {
+  "notes": [],
+  "status": "accepted",
+  "decided": "2026-10-10T21:15:40.821Z"
+ },
+ "down-the-server-aisle": {
+  "notes": [],
+  "status": "accepted",
+  "decided": "2026-10-10T21:15:56.908Z"
+ },
+ "next-token-title": {
+  "notes": [],
+  "status": "accepted",
+  "decided": "2026-10-10T21:16:19.830Z"
+ },
+ "shards-split-apart": {
+  "notes": [
+   {
+    "at": "2026-10-10T21:17:22.870Z",
+    "text": "1) z index problem on  2.5s\n2) cube sides not rendered correctly"
+   }
+  ],
+  "status": "accepted",
+  "decided": "2026-10-10T22:04:41.554Z"
+ },
+ "two-distant-cities": {
+  "notes": [
+   {
+    "at": "2026-10-10T21:17:36.210Z",
+    "text": "cube sides not rendered correctly"
+   }
+  ],
+  "status": "accepted",
+  "decided": "2026-10-10T22:04:50.733Z"
+ }
+}

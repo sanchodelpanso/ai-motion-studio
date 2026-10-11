@@ -1,0 +1,242 @@
+{
+ "sg": 1,
+ "id": "models-come-in-shapes",
+ "title": "Models come in shapes",
+ "look": "clay-mascots-lavender-pistachio-v1",
+ "duration": 5,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "camera",
+    "note": "a slow drift down and push in",
+    "camera": {
+     "at": [
+      800,
+      450
+     ],
+     "zoom": 1
+    },
+    "anim": [
+     {
+      "keys": {
+       "camera.at": [
+        [
+         0,
+         [
+          800,
+          450
+         ]
+        ],
+        [
+         2,
+         [
+          800,
+          460
+         ],
+         "eio"
+        ],
+        [
+         5,
+         [
+          800,
+          470
+         ],
+         "eio"
+        ]
+       ],
+       "camera.zoom": [
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         1.02,
+         "eio"
+        ],
+        [
+         5,
+         1.05,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "title",
+    "note": "'AI MODELS' in chunky clay letters, dropping onto the floor line one by one; A and I in violet",
+    "layer": 0,
+    "children": [
+     {
+      "id": "letter-A",
+      "use": "drop-letter",
+      "at": [
+       376.5,
+       0
+      ],
+      "props": {
+       "text": "A",
+       "k": 0,
+       "col": "mascot"
+      }
+     },
+     {
+      "id": "letter-I",
+      "use": "drop-letter",
+      "at": [
+       467,
+       0
+      ],
+      "props": {
+       "text": "I",
+       "k": 1,
+       "col": "mascot"
+      }
+     },
+     {
+      "id": "letter-M",
+      "use": "drop-letter",
+      "at": [
+       622.5,
+       0
+      ],
+      "props": {
+       "text": "M",
+       "k": 2,
+       "col": "prop"
+      }
+     },
+     {
+      "id": "letter-O",
+      "use": "drop-letter",
+      "at": [
+       768,
+       0
+      ],
+      "props": {
+       "text": "O",
+       "k": 3,
+       "col": "prop"
+      }
+     },
+     {
+      "id": "letter-D",
+      "use": "drop-letter",
+      "at": [
+       901.5,
+       0
+      ],
+      "props": {
+       "text": "D",
+       "k": 4,
+       "col": "prop"
+      }
+     },
+     {
+      "id": "letter-E",
+      "use": "drop-letter",
+      "at": [
+       1020,
+       0
+      ],
+      "props": {
+       "text": "E",
+       "k": 5,
+       "col": "prop"
+      }
+     },
+     {
+      "id": "letter-L",
+      "use": "drop-letter",
+      "at": [
+       1124.5,
+       0
+      ],
+      "props": {
+       "text": "L",
+       "k": 6,
+       "col": "prop"
+      }
+     },
+     {
+      "id": "letter-S",
+      "use": "drop-letter",
+      "at": [
+       1230.5,
+       0
+      ],
+      "props": {
+       "text": "S",
+       "k": 7,
+       "col": "prop"
+      }
+     }
+    ]
+   },
+   {
+    "id": "marcher-5",
+    "note": "fifth character, butter yellow, rightmost (drawn first)",
+    "use": "marcher",
+    "layer": 1,
+    "props": {
+     "i": 4,
+     "col": "partner",
+     "tone": 0,
+     "hero": 0
+    }
+   },
+   {
+    "id": "marcher-4",
+    "note": "fourth character, darker lilac",
+    "use": "marcher",
+    "layer": 2,
+    "props": {
+     "i": 3,
+     "col": "prop",
+     "tone": -0.12,
+     "hero": 0
+    }
+   },
+   {
+    "id": "marcher-hero",
+    "note": "the violet hero in the middle, a little larger; waves from 3.6 s",
+    "use": "marcher",
+    "layer": 3,
+    "props": {
+     "i": 2,
+     "col": "mascot",
+     "tone": 0,
+     "hero": 1
+    }
+   },
+   {
+    "id": "marcher-2",
+    "note": "second character, butter yellow",
+    "use": "marcher",
+    "layer": 4,
+    "props": {
+     "i": 1,
+     "col": "partner",
+     "tone": 0,
+     "hero": 0
+    }
+   },
+   {
+    "id": "marcher-1",
+    "note": "first character, lilac, leftmost (drawn last)",
+    "use": "marcher",
+    "layer": 5,
+    "props": {
+     "i": 0,
+     "col": "prop",
+     "tone": 0,
+     "hero": 0
+    }
+   }
+  ]
+ }
+}

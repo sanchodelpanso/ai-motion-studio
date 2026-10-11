@@ -24,6 +24,7 @@ import { blenderShotsApi } from './vite-blender-shots.ts';
 import { claudeApi, sameOrigin } from './vite-claude.ts';
 import { codexApi } from './vite-codex.ts';
 import { distillApi } from './vite-distill.ts';
+import { sgActivity, sgApi } from './vite-sg.ts';
 import { looksApi } from './vite-looks.ts';
 import { storyboardApi } from './vite-storyboard.ts';
 import { videoApi } from './vite-video.ts';
@@ -53,7 +54,7 @@ for (const k of ['log', 'info', 'warn', 'error'] as const) {
 }
 process.on('unhandledRejection', e => console.error('Unhandled rejection:', e));
 
-const routes = routesOf([storyboardApi(), looksApi(), blenderShotsApi(), claudeApi(), codexApi(), voiceApi(), soundApi(), videoApi(), webglApi(), distillApi()]);
+const routes = routesOf([storyboardApi(), looksApi(), blenderShotsApi(), claudeApi(), codexApi(), voiceApi(), soundApi(), videoApi(), webglApi(), distillApi(), sgApi()]);
 enableModelMonitor();
 const started = Date.now();
 let inFlight = 0, lastPost = 0, lastRequest = started, stale: string | undefined;
@@ -80,7 +81,7 @@ const server = http.createServer((req, res) => {
   if (url.split('?')[0] === '/api/dev/events' && req.method === 'GET') return streamModels(req, res, async () => {
     const board = new URL(url, 'http://localhost').searchParams.get('board');
     const boards = board ? [board] : (await readdir(STORYBOARDS_DIR)).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5));
-    const jobs = [...activityOf('').running, ...boards.flatMap(name => activityOf(name).running), ...lookActivity(new Map()).running];
+    const jobs = [...activityOf('').running, ...boards.flatMap(name => activityOf(name).running), ...lookActivity(new Map()).running, ...await sgActivity()];
     return [...new Map(jobs.map(j => [j.id, j])).values()];
   });
   inFlight++;

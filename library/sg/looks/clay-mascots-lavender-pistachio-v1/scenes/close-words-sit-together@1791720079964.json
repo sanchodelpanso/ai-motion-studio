@@ -1,0 +1,367 @@
+{
+ "sg": 1,
+ "id": "close-words-sit-together",
+ "title": "Close words sit together",
+ "look": "clay-mascots-lavender-pistachio-v1",
+ "duration": 6,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "camera",
+    "note": "holds, then eases in a touch as the clusters settle",
+    "camera": {
+     "at": [
+      800,
+      470
+     ],
+     "zoom": 1
+    },
+    "anim": [
+     {
+      "keys": {
+       "camera.at": [
+        [
+         0,
+         [
+          800,
+          470
+         ]
+        ],
+        [
+         3.8,
+         [
+          800,
+          470
+         ],
+         "eio"
+        ],
+        [
+         5.6,
+         [
+          800,
+          465
+         ],
+         "eio"
+        ]
+       ],
+       "camera.zoom": [
+        [
+         0,
+         1
+        ],
+        [
+         3.8,
+         1,
+         "eio"
+        ],
+        [
+         5.6,
+         1.05,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "tray",
+    "note": "the plum tray seen from above, with a faint inset grid",
+    "use": "card",
+    "at": [
+     800,
+     470
+    ],
+    "layer": -3,
+    "props": {
+     "w": 1080,
+     "h": 540,
+     "col": "card",
+     "grid": 68,
+     "r": 34
+    }
+   },
+   {
+    "id": "ring-animals",
+    "note": "green ring settling around the animal cluster, then breathing",
+    "use": "donut",
+    "at": [
+     585,
+     465
+    ],
+    "layer": -2,
+    "props": {
+     "r": "158*lerp(1.18,1,bout(seg(t,4,4.7)))*(1+sin(t*3)*0.008*seg(t,4.8,5.2))",
+     "p": "eout(seg(t,4,4.8))",
+     "col": "right",
+     "lw": 24
+    }
+   },
+   {
+    "id": "ring-vehicles",
+    "note": "butter ring settling around the vehicle cluster, then breathing",
+    "use": "donut",
+    "at": [
+     1040,
+     468
+    ],
+    "layer": -2,
+    "props": {
+     "r": "128*lerp(1.18,1,bout(seg(t,4.15,4.85)))*(1+sin(t*3)*0.008*seg(t,4.8,5.2))",
+     "p": "eout(seg(t,4.15,4.95))",
+     "col": "partner",
+     "lw": 24
+    }
+   },
+   {
+    "id": "distance-arrow",
+    "note": "faint dashed distance arrow drawing on between the two clusters",
+    "at": [
+     760,
+     465
+    ],
+    "layer": -1,
+    "opacity": 0.85,
+    "if": "t > 4.9",
+    "shape": {
+     "kind": "curve",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      135,
+      3
+     ],
+     "bend": 0,
+     "progress": "eio(seg(t,4.9,5.4))",
+     "head": 18
+    },
+    "style": {
+     "stroke": "groove",
+     "width": 5,
+     "dash": [
+      10,
+      12
+     ],
+     "cap": "round"
+    }
+   },
+   {
+    "id": "bead-cat",
+    "note": "CAT drops in, rolls to the animals",
+    "use": "word-bead",
+    "at": [
+     560,
+     600
+    ],
+    "props": {
+     "text": "CAT",
+     "i": 0,
+     "t0": 1,
+     "rollAt": 2.5,
+     "ringAt": 4,
+     "lit": "right"
+    },
+    "anim": [
+     {
+      "move": {
+       "at": 2.5,
+       "dur": 0.9,
+       "to": [
+        520,
+        420
+       ],
+       "ease": "eio"
+      }
+     }
+    ]
+   },
+   {
+    "id": "bead-bus",
+    "note": "BUS drops in, rolls to the vehicles",
+    "use": "word-bead",
+    "at": [
+     760,
+     340
+    ],
+    "props": {
+     "text": "BUS",
+     "i": 1,
+     "t0": 1.25,
+     "rollAt": 2.58,
+     "ringAt": 4.15,
+     "lit": "partner"
+    },
+    "anim": [
+     {
+      "move": {
+       "at": 2.58,
+       "dur": 0.9,
+       "to": [
+        1090,
+        510
+       ],
+       "ease": "eio"
+      }
+     }
+    ]
+   },
+   {
+    "id": "bead-dog",
+    "note": "DOG drops in, rolls to the animals",
+    "use": "word-bead",
+    "at": [
+     980,
+     590
+    ],
+    "props": {
+     "text": "DOG",
+     "i": 2,
+     "t0": 1.5,
+     "rollAt": 2.66,
+     "ringAt": 4,
+     "lit": "right"
+    },
+    "anim": [
+     {
+      "move": {
+       "at": 2.66,
+       "dur": 0.9,
+       "to": [
+        655,
+        440
+       ],
+       "ease": "eio"
+      }
+     }
+    ]
+   },
+   {
+    "id": "bead-car",
+    "note": "CAR drops in, rolls to the vehicles",
+    "use": "word-bead",
+    "at": [
+     1150,
+     360
+    ],
+    "props": {
+     "text": "CAR",
+     "i": 3,
+     "t0": 1.75,
+     "rollAt": 2.74,
+     "ringAt": 4.15,
+     "lit": "partner"
+    },
+    "anim": [
+     {
+      "move": {
+       "at": 2.74,
+       "dur": 0.9,
+       "to": [
+        990,
+        425
+       ],
+       "ease": "eio"
+      }
+     }
+    ]
+   },
+   {
+    "id": "bead-horse",
+    "note": "HORSE drops in, rolls to the animals",
+    "use": "word-bead",
+    "at": [
+     440,
+     330
+    ],
+    "props": {
+     "text": "HORSE",
+     "i": 4,
+     "t0": 2,
+     "rollAt": 2.82,
+     "ringAt": 4,
+     "lit": "right"
+    },
+    "anim": [
+     {
+      "move": {
+       "at": 2.82,
+       "dur": 0.9,
+       "to": [
+        575,
+        535
+       ],
+       "ease": "eio"
+      }
+     }
+    ]
+   },
+   {
+    "id": "chip-cue",
+    "note": "type cue chip at the top",
+    "use": "chip",
+    "space": "screen",
+    "layer": 1,
+    "at": [
+     800,
+     102
+    ],
+    "props": {
+     "text": "MEANING = DISTANCE",
+     "size": 34,
+     "align": "center"
+    },
+    "anim": [
+     {
+      "pop": 0.5
+     }
+    ]
+   },
+   {
+    "id": "chip-animals",
+    "note": "ANIMALS label under the green cluster",
+    "use": "chip",
+    "space": "screen",
+    "layer": 1,
+    "at": [
+     585,
+     800
+    ],
+    "props": {
+     "text": "ANIMALS",
+     "size": 24,
+     "align": "center"
+    },
+    "anim": [
+     {
+      "pop": 4.6
+     }
+    ]
+   },
+   {
+    "id": "chip-vehicles",
+    "note": "VEHICLES label under the butter cluster",
+    "use": "chip",
+    "space": "screen",
+    "layer": 1,
+    "at": [
+     1040,
+     800
+    ],
+    "props": {
+     "text": "VEHICLES",
+     "size": 24,
+     "align": "center"
+    },
+    "anim": [
+     {
+      "pop": 4.75
+     }
+    ]
+   }
+  ]
+ }
+}

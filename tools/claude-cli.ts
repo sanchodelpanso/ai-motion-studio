@@ -5,7 +5,7 @@ import { execFile, spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { CLAUDE_EFFORTS, toClaudeTurn, type ClaudeEffort, type ClaudeStatus, type ClaudeStreamEvent, type ClaudeTurn } from '../src/agents/claude.ts';
+import { CLAUDE_EFFORTS, toClaudeTurn, type ClaudeEffort, type ClaudeLimits, type ClaudeStatus, type ClaudeStreamEvent, type ClaudeTurn } from '../src/agents/claude.ts';
 import type { ChatClient, ChatRequest, ChatResult } from '../src/agents/ollama.ts';
 
 export const claudeBin = () => process.env.CLAUDE_BIN || 'claude';
@@ -51,6 +51,37 @@ export function claudeArgs(turn: ClaudeTurn, model: string, effort: ClaudeEffort
 
 type Done = Extract<ClaudeStreamEvent, { type: 'done' }>;
 
+interface RateLimitInfo { status?: string; unifiedWindows?: Record<string, { utilization?: number; resetsAt?: number }> }
+const limitsOf = (r: RateLimitInfo): ClaudeLimits => ({
+  session: r.unifiedWindows?.five_hour?.utilization ?? 0, week: r.unifiedWindows?.seven_day?.utilization ?? 0,
+  sessionResets: r.unifiedWindows?.five_hour?.resetsAt ?? 0, weekResets: r.unifiedWindows?.seven_day?.resetsAt ?? 0, status: r.status ?? '',
+});
+
+/**
+ * The subscription's meters now, without spending a request's worth: a one-word request on the smallest model,
+ * stopped as soon as the CLI reports the meters (they come before any answer).
+ */
+export async function probeLimits(): Promise<ClaudeLimits | null> {
+  await mkdir(WORKDIR, { recursive: true });
+  return new Promise(resolve => {
+    const child = spawn(claudeBin(), ['-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--model', 'claude-haiku-4-5-20251001', '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence'], { cwd: WORKDIR, env: childEnv(), stdio: ['pipe', 'pipe', 'ignore'] });
+    let buffer = '', done = false;
+    const end = (v: ClaudeLimits | null) => { if (done) return; done = true; child.kill('SIGTERM'); resolve(v); };
+    const timer = setTimeout(() => end(null), 60_000);
+    child.stdout.setEncoding('utf8');
+    child.stdout.on('data', (chunk: string) => {
+      buffer += chunk;
+      let nl: number;
+      while ((nl = buffer.indexOf('\n')) >= 0) {
+        const line = buffer.slice(0, nl); buffer = buffer.slice(nl + 1);
+        try { const e = JSON.parse(line); if (e.type === 'rate_limit_event' && e.rate_limit_info) { clearTimeout(timer); end(limitsOf(e.rate_limit_info)); } } catch { /* not a whole event */ }
+      }
+    });
+    child.on('error', () => end(null)); child.on('close', () => { clearTimeout(timer); end(null); });
+    child.stdin.end(`${JSON.stringify({ type: 'user', message: { role: 'user', content: 'ok' } })}\n`);
+  });
+}
+
 /** Run one turn and report simplified events: text as it streams, a thinking marker, then the result. */
 export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort: ClaudeEffort; signal?: AbortSignal; onEvent?(e: ClaudeStreamEvent): void; onThinking?(delta: string): void }): Promise<Done> {
   const args = claudeArgs(turn, opts.model, opts.effort);
@@ -58,15 +89,16 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
   const started = performance.now();
   return new Promise<Done>((resolve, reject) => {
     const child = spawn(claudeBin(), args, { cwd: WORKDIR, env: childEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
-    let buffer = '', stderr = '', settled = false, thinking = false;
+    let buffer = '', stderr = '', settled = false, thinking = false, limits: ClaudeLimits | undefined;
     const finish = (fn: () => void) => { if (!settled) { settled = true; fn(); } };
     const onAbort = () => { child.kill('SIGTERM'); finish(() => reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' }))); };
     if (opts.signal?.aborted) return onAbort();
     opts.signal?.addEventListener('abort', onAbort, { once: true });
 
     const handle = (line: string) => {
-      let e: { type?: string; subtype?: string; event?: { type?: string; delta?: { type?: string; text?: string; thinking?: string } }; is_error?: boolean; result?: string; usage?: { output_tokens?: number }; duration_api_ms?: number; total_cost_usd?: number };
+      let e: { type?: string; subtype?: string; event?: { type?: string; delta?: { type?: string; text?: string; thinking?: string } }; is_error?: boolean; result?: string; usage?: { output_tokens?: number; input_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number }; duration_api_ms?: number; total_cost_usd?: number; rate_limit_info?: RateLimitInfo };
       try { e = JSON.parse(line); } catch { return; }
+      if (e.type === 'rate_limit_event' && e.rate_limit_info) limits = limitsOf(e.rate_limit_info);
       if (e.type === 'stream_event' && e.event?.type === 'content_block_delta') {
         const delta = e.event.delta;
         if (delta?.type === 'text_delta' && delta.text) opts.onEvent?.({ type: 'text', text: delta.text });
@@ -82,7 +114,8 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
         }
         const done: Done = {
           type: 'done', content: e.result ?? '', outputTokens: e.usage?.output_tokens ?? 0,
-          apiSeconds: (e.duration_api_ms ?? 0) / 1000, totalSeconds: (performance.now() - started) / 1000, cost: e.total_cost_usd ?? 0,
+          inputTokens: (e.usage?.input_tokens ?? 0) + (e.usage?.cache_read_input_tokens ?? 0) + (e.usage?.cache_creation_input_tokens ?? 0), cachedTokens: e.usage?.cache_read_input_tokens ?? 0,
+          apiSeconds: (e.duration_api_ms ?? 0) / 1000, totalSeconds: (performance.now() - started) / 1000, cost: e.total_cost_usd ?? 0, ...(limits && { limits }),
         };
         opts.onEvent?.(done);
         finish(() => resolve(done));
@@ -126,6 +159,6 @@ export class NodeClaudeClient implements ChatClient {
         if (e.type === 'text') { if (!text) req.onStatus?.('writing'); text += e.text; req.onToken?.(e.text, text); }
       },
     });
-    return { content: done.content || text, evalCount: done.outputTokens, evalSeconds: done.apiSeconds, loadSeconds: 0, totalSeconds: done.totalSeconds, cost: done.cost };
+    return { content: done.content || text, evalCount: done.outputTokens, evalSeconds: done.apiSeconds, loadSeconds: 0, totalSeconds: done.totalSeconds, cost: done.cost, inputTokens: done.inputTokens, cachedTokens: done.cachedTokens, ...(done.limits && { limits: done.limits }) };
   }
 }

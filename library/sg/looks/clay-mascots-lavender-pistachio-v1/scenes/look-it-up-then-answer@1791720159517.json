@@ -1,0 +1,435 @@
+{
+ "sg": 1,
+ "id": "look-it-up-then-answer",
+ "title": "Look it up, then answer",
+ "look": "clay-mascots-lavender-pistachio-v1",
+ "duration": 8,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "camera",
+    "note": "drifts from the cabinet to the desk, closing in at the end",
+    "camera": {
+     "at": [
+      800,
+      450
+     ],
+     "zoom": 1
+    },
+    "anim": [
+     {
+      "keys": {
+       "camera.at": [
+        [
+         0,
+         [
+          800,
+          450
+         ]
+        ],
+        [
+         2,
+         [
+          720,
+          460
+         ],
+         "eio"
+        ],
+        [
+         4.3,
+         [
+          740,
+          460
+         ],
+         "eio"
+        ],
+        [
+         6.4,
+         [
+          960,
+          450
+         ],
+         "eio"
+        ],
+        [
+         8,
+         [
+          990,
+          445
+         ],
+         "eio"
+        ]
+       ],
+       "camera.zoom": [
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         1.05,
+         "eio"
+        ],
+        [
+         4.3,
+         1.04,
+         "eio"
+        ],
+        [
+         6.4,
+         1.08,
+         "eio"
+        ],
+        [
+         8,
+         1.12,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "cabinet",
+    "note": "filing cabinet that pops in; all three drawers slide open in turn at 2 s and close at 4.4 s",
+    "at": [
+     430,
+     535
+    ],
+    "layer": 0,
+    "anim": [
+     {
+      "pop": 0.05,
+      "dur": 0.4
+     }
+    ],
+    "children": [
+     {
+      "use": "cabinet"
+     },
+     {
+      "repeat": {
+       "count": 3,
+       "as": "i"
+      },
+      "if": "eout(seg(t,2+i*0.15,2.5+i*0.15))*(1-eio(seg(t,4.4,4.9)))>0",
+      "children": [
+       {
+        "use": "clay",
+        "at": [
+         "eout(seg(t,2+i*0.15,2.5+i*0.15))*(1-eio(seg(t,4.4,4.9)))*15",
+         "-100+i*100+eout(seg(t,2+i*0.15,2.5+i*0.15))*(1-eio(seg(t,4.4,4.9)))*7.5"
+        ],
+        "props": {
+         "w": 164,
+         "h": 82,
+         "col": "prop",
+         "tone": 0.15,
+         "r": 14
+        }
+       },
+       {
+        "use": "clay",
+        "at": [
+         "eout(seg(t,2+i*0.15,2.5+i*0.15))*(1-eio(seg(t,4.4,4.9)))*15",
+         "-106+i*100+eout(seg(t,2+i*0.15,2.5+i*0.15))*(1-eio(seg(t,4.4,4.9)))*7.5"
+        ],
+        "props": {
+         "w": 54,
+         "h": 16,
+         "col": "card",
+         "r": 8,
+         "shadow": 0
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "desk",
+    "note": "plum desk the cards are laid on",
+    "use": "desk",
+    "at": [
+     1185,
+     560
+    ],
+    "layer": 1,
+    "anim": [
+     {
+      "pop": 0.15,
+      "dur": 0.4
+     }
+    ]
+   },
+   {
+    "id": "mascot",
+    "note": "the mascot: holds the question, looks at the cabinet, catches the cards, walks to the desk and writes",
+    "use": "mascot",
+    "layer": 2,
+    "at": [
+     "lerp(740,965,eio(seg(t,4.7,6.2)))",
+     "620+sin(t*2.2)*3*(1-(t>4.7&&t<6.2?1:0))-(t>4.7&&t<6.2?1:0)*abs(sin(t*11))*12"
+    ],
+    "props": {
+     "look": "t<2?0.3:(t<4.5?-1+seg(t,3.8,4.4):1)",
+     "lookY": "seg(t,6.5,6.55)*(1-seg(t,7.4,7.5))>0?0.6:(t>7.4?-0.5:0)",
+     "blink": "max(clamp(1-abs(t-1.3)/0.08,0,1),clamp(1-abs(t-5.4)/0.08,0,1))",
+     "sq": "(t>4.7&&t<6.2?1:0)*abs(sin(t*11))*0.04",
+     "arm": "t<6.3?0.55:lerp(0.2,0.5+sin(t*28)*0.18,seg(t,6.5,6.55)*(1-seg(t,7.4,7.5)))",
+     "armSide": 1
+    },
+    "anim": [
+     {
+      "pop": 0,
+      "dur": 0.4
+     },
+     {
+      "land": {
+       "at": 3.25,
+       "k": 0.06
+      }
+     },
+     {
+      "land": {
+       "at": 3.53,
+       "k": 0.06
+      }
+     },
+     {
+      "land": {
+       "at": 3.81,
+       "k": 0.06
+      }
+     }
+    ]
+   },
+   {
+    "id": "card-question",
+    "note": "the question card held from 0.3 s, laid on the desk at 6.15 s",
+    "use": "fetched-card",
+    "layer": 3,
+    "props": {
+     "i": -1,
+     "mx": "lerp(740,965,eio(seg(t,4.7,6.2)))",
+     "my": "620+sin(t*2.2)*3*(1-(t>4.7&&t<6.2?1:0))-(t>4.7&&t<6.2?1:0)*abs(sin(t*11))*12",
+     "walk": "t>4.7&&t<6.2?1:0"
+    }
+   },
+   {
+    "id": "card-1",
+    "note": "first retrieved card, out of the top drawer",
+    "use": "fetched-card",
+    "layer": 3.01,
+    "props": {
+     "i": 0,
+     "mx": "lerp(740,965,eio(seg(t,4.7,6.2)))",
+     "my": "620+sin(t*2.2)*3*(1-(t>4.7&&t<6.2?1:0))-(t>4.7&&t<6.2?1:0)*abs(sin(t*11))*12",
+     "walk": "t>4.7&&t<6.2?1:0"
+    }
+   },
+   {
+    "id": "card-2",
+    "note": "second retrieved card, out of the middle drawer",
+    "use": "fetched-card",
+    "layer": 3.02,
+    "props": {
+     "i": 1,
+     "mx": "lerp(740,965,eio(seg(t,4.7,6.2)))",
+     "my": "620+sin(t*2.2)*3*(1-(t>4.7&&t<6.2?1:0))-(t>4.7&&t<6.2?1:0)*abs(sin(t*11))*12",
+     "walk": "t>4.7&&t<6.2?1:0"
+    }
+   },
+   {
+    "id": "card-3",
+    "note": "third retrieved card, out of the bottom drawer",
+    "use": "fetched-card",
+    "layer": 3.03,
+    "props": {
+     "i": 2,
+     "mx": "lerp(740,965,eio(seg(t,4.7,6.2)))",
+     "my": "620+sin(t*2.2)*3*(1-(t>4.7&&t<6.2?1:0))-(t>4.7&&t<6.2?1:0)*abs(sin(t*11))*12",
+     "walk": "t>4.7&&t<6.2?1:0"
+    }
+   },
+   {
+    "id": "answer-pool",
+    "note": "the answer card's pool on the desk, widening as it rises",
+    "use": "contact",
+    "layer": 4,
+    "at": [
+     1225,
+     540
+    ],
+    "if": "t>=6.5",
+    "props": {
+     "w": "120*eout(seg(t,6.6,7.3))",
+     "k": 0.35
+    }
+   },
+   {
+    "id": "answer",
+    "note": "the answer card pops up from the desk, rises and bobs; a green tick pops on it and a violet burst marks it",
+    "layer": 4.01,
+    "at": [
+     1225,
+     "lerp(510,380,eout(seg(t,6.6,7.3)))+sin(t*2.5)*4*seg(t,7.3,7.6)"
+    ],
+    "children": [
+     {
+      "anim": [
+       {
+        "pop": 6.5,
+        "dur": 0.4
+       }
+      ],
+      "children": [
+       {
+        "use": "clay",
+        "props": {
+         "w": 190,
+         "h": 130,
+         "col": "prop",
+         "r": 26,
+         "shadow": 0
+        }
+       },
+       {
+        "use": "groove",
+        "at": [
+         -10,
+         -22
+        ],
+        "props": {
+         "dx": 70,
+         "dy": 0,
+         "base": "prop",
+         "lw": 10
+        }
+       },
+       {
+        "use": "groove",
+        "at": [
+         -10,
+         8
+        ],
+        "props": {
+         "dx": 50,
+         "dy": 0,
+         "base": "prop",
+         "lw": 10
+        }
+       },
+       {
+        "use": "groove",
+        "at": [
+         -60,
+         38
+        ],
+        "props": {
+         "dx": 120,
+         "dy": 0,
+         "base": "prop",
+         "lw": 8
+        }
+       },
+       {
+        "at": [
+         -50,
+         -8
+        ],
+        "anim": [
+         {
+          "pop": 7,
+          "dur": 0.35
+         }
+        ],
+        "children": [
+         {
+          "use": "clay",
+          "props": {
+           "w": 64,
+           "h": 64,
+           "col": "right",
+           "r": 32,
+           "shadow": 0
+          }
+         },
+         {
+          "use": "tick",
+          "scale": 0.75,
+          "props": {
+           "col": "card"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "use": "burst",
+      "at": [
+       0,
+       -10
+      ],
+      "if": "t>=6.5",
+      "props": {
+       "at": 7.3,
+       "n": 12,
+       "r": 140,
+       "col": "mascot"
+      }
+     }
+    ]
+   },
+   {
+    "id": "chip-retrieve",
+    "note": "RETRIEVE label, pops in at 2 s and shrinks away at 6.1 s",
+    "use": "chip",
+    "space": "screen",
+    "layer": 6,
+    "at": [
+     800,
+     110
+    ],
+    "props": {
+     "text": "RETRIEVE",
+     "size": 44,
+     "align": "center",
+     "sc": "1-ein(seg(t,6.1,6.4))"
+    },
+    "anim": [
+     {
+      "pop": 2,
+      "dur": 0.4
+     }
+    ]
+   },
+   {
+    "id": "chip-generate",
+    "note": "GENERATE label, pops in at 6.5 s",
+    "use": "chip",
+    "space": "screen",
+    "layer": 6.01,
+    "at": [
+     800,
+     110
+    ],
+    "props": {
+     "text": "GENERATE",
+     "size": 44,
+     "align": "center"
+    },
+    "anim": [
+     {
+      "pop": 6.5,
+      "dur": 0.4
+     }
+    ]
+   }
+  ]
+ }
+}

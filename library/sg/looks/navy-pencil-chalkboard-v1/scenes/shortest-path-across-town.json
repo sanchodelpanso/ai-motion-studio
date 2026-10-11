@@ -1,0 +1,1151 @@
+{
+ "sg": 1,
+ "id": "shortest-path-across-town",
+ "title": "Shortest path across town",
+ "look": "navy-pencil-chalkboard-v1",
+ "duration": 8,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "camera",
+    "note": "settles in, then creeps right and closer as the token walks",
+    "camera": {
+     "at": [
+      800,
+      500
+     ],
+     "zoom": 0.95
+    },
+    "anim": [
+     {
+      "keys": {
+       "camera.at": [
+        [
+         0,
+         [
+          800,
+          500
+         ]
+        ],
+        [
+         3,
+         [
+          800,
+          490
+         ],
+         "eio"
+        ],
+        [
+         6,
+         [
+          800,
+          490
+         ],
+         "eio"
+        ],
+        [
+         8,
+         [
+          830,
+          490
+         ],
+         "eio"
+        ]
+       ],
+       "camera.zoom": [
+        [
+         0,
+         0.95
+        ],
+        [
+         3,
+         1,
+         "eio"
+        ],
+        [
+         6,
+         1.02,
+         "eio"
+        ],
+        [
+         8,
+         1.05,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "roads",
+    "note": "the ten pencilled roads with their weights",
+    "layer": 0,
+    "children": [
+     {
+      "id": "road-ab",
+      "use": "road",
+      "at": [
+       240,
+       480
+      ],
+      "props": {
+       "to": [
+        280,
+        -180
+       ],
+       "w": "4",
+       "p": 0,
+       "seed": 5,
+       "tilt": "(hash(0,9)-0.5)*0.2",
+       "k": "pop(t, 0.6)"
+      }
+     },
+     {
+      "id": "road-ac",
+      "use": "road",
+      "at": [
+       240,
+       480
+      ],
+      "props": {
+       "to": [
+        280,
+        200
+       ],
+       "w": "2",
+       "p": 0,
+       "seed": 6,
+       "tilt": "(hash(1,9)-0.5)*0.2",
+       "k": "pop(t, 0.67)"
+      }
+     },
+     {
+      "id": "road-cb",
+      "use": "road",
+      "at": [
+       520,
+       680
+      ],
+      "props": {
+       "to": [
+        0,
+        -380
+       ],
+       "w": "1",
+       "p": 0,
+       "seed": 7,
+       "tilt": "(hash(2,9)-0.5)*0.2",
+       "k": "pop(t, 0.74)"
+      }
+     },
+     {
+      "id": "road-bd",
+      "use": "road",
+      "at": [
+       520,
+       300
+      ],
+      "props": {
+       "to": [
+        280,
+        180
+       ],
+       "w": "5",
+       "p": 0,
+       "seed": 8,
+       "tilt": "(hash(3,9)-0.5)*0.2",
+       "k": "pop(t, 0.81)"
+      }
+     },
+     {
+      "id": "road-ch",
+      "use": "road",
+      "at": [
+       520,
+       680
+      ],
+      "props": {
+       "to": [
+        280,
+        100
+       ],
+       "w": "9",
+       "p": 0,
+       "seed": 9,
+       "tilt": "(hash(4,9)-0.5)*0.2",
+       "k": "pop(t, 0.88)"
+      }
+     },
+     {
+      "id": "road-de",
+      "use": "road",
+      "at": [
+       800,
+       480
+      ],
+      "props": {
+       "to": [
+        280,
+        -180
+       ],
+       "w": "3",
+       "p": 0,
+       "seed": 10,
+       "tilt": "(hash(5,9)-0.5)*0.2",
+       "k": "pop(t, 0.95)"
+      }
+     },
+     {
+      "id": "road-df",
+      "use": "road",
+      "at": [
+       800,
+       480
+      ],
+      "props": {
+       "to": [
+        280,
+        200
+       ],
+       "w": "7",
+       "p": 0,
+       "seed": 11,
+       "tilt": "(hash(6,9)-0.5)*0.2",
+       "k": "pop(t, 1.02)"
+      }
+     },
+     {
+      "id": "road-hf",
+      "use": "road",
+      "at": [
+       800,
+       780
+      ],
+      "props": {
+       "to": [
+        280,
+        -100
+       ],
+       "w": "3",
+       "p": 0,
+       "seed": 12,
+       "tilt": "(hash(7,9)-0.5)*0.2",
+       "k": "pop(t, 1.09)"
+      }
+     },
+     {
+      "id": "road-eg",
+      "use": "road",
+      "at": [
+       1080,
+       300
+      ],
+      "props": {
+       "to": [
+        280,
+        180
+       ],
+       "w": "3",
+       "p": 0,
+       "seed": 13,
+       "tilt": "(hash(8,9)-0.5)*0.2",
+       "k": "pop(t, 1.16)"
+      }
+     },
+     {
+      "id": "road-fg",
+      "use": "road",
+      "at": [
+       1080,
+       680
+      ],
+      "props": {
+       "to": [
+        280,
+        -200
+       ],
+       "w": "2",
+       "p": 0,
+       "seed": 14,
+       "tilt": "(hash(9,9)-0.5)*0.2",
+       "k": "pop(t, 1.23)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "roads-in",
+    "note": "the roads draw on one after another",
+    "clip": {
+     "targets": [
+      "road-ab",
+      "road-ac",
+      "road-cb",
+      "road-bd",
+      "road-ch",
+      "road-de",
+      "road-df",
+      "road-hf",
+      "road-eg",
+      "road-fg"
+     ],
+     "at": 0.15,
+     "stagger": 0.07,
+     "anim": [
+      {
+       "draw": [
+        0,
+        0.6
+       ],
+       "ease": "eout"
+      }
+     ]
+    }
+   },
+   {
+    "id": "route",
+    "note": "the shortest route A-C-B-D-E-G pencilled over in chalk as the token walks it",
+    "layer": 1,
+    "children": [
+     {
+      "id": "route-ac",
+      "if": "t >= 6",
+      "use": "pencil-line",
+      "at": [
+       240,
+       480
+      ],
+      "props": {
+       "to": [
+        280,
+        200
+       ],
+       "col": "chalk",
+       "lw": 6,
+       "seed": 60,
+       "p": "clamp(eio(seg(t,6,7.6))/0.19974, 0, 1)"
+      }
+     },
+     {
+      "id": "route-cb",
+      "if": "t >= 6",
+      "use": "pencil-line",
+      "at": [
+       520,
+       680
+      ],
+      "props": {
+       "to": [
+        0,
+        -380
+       ],
+       "col": "chalk",
+       "lw": 6,
+       "seed": 61,
+       "p": "clamp((eio(seg(t,6,7.6)) - 0.19974)/0.22059, 0, 1)"
+      }
+     },
+     {
+      "id": "route-bd",
+      "if": "t >= 6",
+      "use": "pencil-line",
+      "at": [
+       520,
+       300
+      ],
+      "props": {
+       "to": [
+        280,
+        180
+       ],
+       "col": "chalk",
+       "lw": 6,
+       "seed": 62,
+       "p": "clamp((eio(seg(t,6,7.6)) - 0.42033)/0.19323, 0, 1)"
+      }
+     },
+     {
+      "id": "route-de",
+      "if": "t >= 6",
+      "use": "pencil-line",
+      "at": [
+       800,
+       480
+      ],
+      "props": {
+       "to": [
+        280,
+        -180
+       ],
+       "col": "chalk",
+       "lw": 6,
+       "seed": 63,
+       "p": "clamp((eio(seg(t,6,7.6)) - 0.61356)/0.19323, 0, 1)"
+      }
+     },
+     {
+      "id": "route-eg",
+      "if": "t >= 6",
+      "use": "pencil-line",
+      "at": [
+       1080,
+       300
+      ],
+      "props": {
+       "to": [
+        280,
+        180
+       ],
+       "col": "chalk",
+       "lw": 6,
+       "seed": 64,
+       "p": "clamp((eio(seg(t,6,7.6)) - 0.80678)/0.19322, 0, 1)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "relax-arrows",
+    "note": "sage arrows sketching each relaxation, fading half a second later",
+    "layer": 2,
+    "children": [
+     {
+      "id": "relax-b-from-a",
+      "use": "sketch-arrow",
+      "at": [
+       292.15,
+       446.47
+      ],
+      "props": {
+       "to": [
+        175.7,
+        -112.94
+       ],
+       "p": 0,
+       "col": "note",
+       "lw": 3,
+       "bend": 0.12,
+       "head": 14,
+       "seed": 626
+      },
+      "anim": [
+       {
+        "draw": [
+         1.55,
+         1.8
+        ],
+        "ease": "eout"
+       },
+       {
+        "fade": {
+         "out": [
+          2.3,
+          0.4
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "relax-c-from-a",
+      "use": "sketch-arrow",
+      "at": [
+       290.45,
+       516.04
+      ],
+      "props": {
+       "to": [
+        179.1,
+        127.92
+       ],
+       "p": 0,
+       "col": "note",
+       "lw": 3,
+       "bend": 0.12,
+       "head": 14,
+       "seed": 934
+      },
+      "anim": [
+       {
+        "draw": [
+         1.75,
+         2
+        ],
+        "ease": "eout"
+       },
+       {
+        "fade": {
+         "out": [
+          2.5,
+          0.4
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "relax-b-from-c",
+      "use": "sketch-arrow",
+      "at": [
+       520,
+       618
+      ],
+      "props": {
+       "to": [
+        0,
+        -256
+       ],
+       "p": 0,
+       "col": "note",
+       "lw": 3,
+       "bend": 0.12,
+       "head": 14,
+       "seed": 882
+      },
+      "anim": [
+       {
+        "draw": [
+         3.85,
+         4.1
+        ],
+        "ease": "eout"
+       },
+       {
+        "fade": {
+         "out": [
+          4.6,
+          0.4
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "relax-h-from-c",
+      "use": "sketch-arrow",
+      "at": [
+       578.39,
+       700.85
+      ],
+      "props": {
+       "to": [
+        163.22,
+        58.3
+       ],
+       "p": 0,
+       "col": "note",
+       "lw": 3,
+       "bend": 0.12,
+       "head": 14,
+       "seed": 1338
+      },
+      "anim": [
+       {
+        "draw": [
+         3.9,
+         4.15
+        ],
+        "ease": "eout"
+       },
+       {
+        "fade": {
+         "out": [
+          4.65,
+          0.4
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "relax-d-from-b",
+      "use": "sketch-arrow",
+      "at": [
+       572.15,
+       333.53
+      ],
+      "props": {
+       "to": [
+        175.7,
+        112.94
+       ],
+       "p": 0,
+       "col": "note",
+       "lw": 3,
+       "bend": 0.12,
+       "head": 14,
+       "seed": 1019
+      },
+      "anim": [
+       {
+        "draw": [
+         4.15,
+         4.4
+        ],
+        "ease": "eout"
+       },
+       {
+        "fade": {
+         "out": [
+          4.9,
+          0.4
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "relax-e-from-d",
+      "use": "sketch-arrow",
+      "at": [
+       852.15,
+       446.47
+      ],
+      "props": {
+       "to": [
+        175.7,
+        -112.94
+       ],
+       "p": 0,
+       "col": "note",
+       "lw": 3,
+       "bend": 0.12,
+       "head": 14,
+       "seed": 1186
+      },
+      "anim": [
+       {
+        "draw": [
+         4.43,
+         4.68
+        ],
+        "ease": "eout"
+       },
+       {
+        "fade": {
+         "out": [
+          5.18,
+          0.4
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "relax-f-from-d",
+      "use": "sketch-arrow",
+      "at": [
+       850.45,
+       516.04
+      ],
+      "props": {
+       "to": [
+        179.1,
+        127.92
+       ],
+       "p": 0,
+       "col": "note",
+       "lw": 3,
+       "bend": 0.12,
+       "head": 14,
+       "seed": 1494
+      },
+      "anim": [
+       {
+        "draw": [
+         4.47,
+         4.72
+        ],
+        "ease": "eout"
+       },
+       {
+        "fade": {
+         "out": [
+          5.22,
+          0.4
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "relax-g-from-e",
+      "use": "sketch-arrow",
+      "at": [
+       1132.15,
+       333.53
+      ],
+      "props": {
+       "to": [
+        175.7,
+        112.94
+       ],
+       "p": 0,
+       "col": "note",
+       "lw": 3,
+       "bend": 0.12,
+       "head": 14,
+       "seed": 1579
+      },
+      "anim": [
+       {
+        "draw": [
+         4.71,
+         4.96
+        ],
+        "ease": "eout"
+       },
+       {
+        "fade": {
+         "out": [
+          5.46,
+          0.4
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "id": "relax-f-from-h",
+      "use": "sketch-arrow",
+      "at": [
+       858.39,
+       759.15
+      ],
+      "props": {
+       "to": [
+        163.22,
+        -58.3
+       ],
+       "p": 0,
+       "col": "note",
+       "lw": 3,
+       "bend": 0.12,
+       "head": 14,
+       "seed": 1559
+      },
+      "anim": [
+       {
+        "draw": [
+         4.99,
+         5.24
+        ],
+        "ease": "eout"
+       },
+       {
+        "fade": {
+         "out": [
+          5.74,
+          0.4
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nodes",
+    "note": "the eight towns, popping in, visited in Dijkstra order with their distances",
+    "layer": 3,
+    "children": [
+     {
+      "id": "node-a",
+      "use": "town-node",
+      "at": [
+       240,
+       480
+      ],
+      "props": {
+       "label": "A",
+       "seed": 20,
+       "n": 1,
+       "vt": 1.5,
+       "hot0": 1.5,
+       "hot1": 4,
+       "ph": 0,
+       "t0": 0.1,
+       "d1": 0,
+       "t1": 1.5,
+       "d2": 0,
+       "t2": 99
+      }
+     },
+     {
+      "id": "node-b",
+      "use": "town-node",
+      "at": [
+       520,
+       300
+      ],
+      "props": {
+       "label": "B",
+       "seed": 21,
+       "n": 3,
+       "vt": 4.28,
+       "hot0": 4.28,
+       "hot1": 4.56,
+       "ph": 1,
+       "t0": 0.16,
+       "d1": 4,
+       "t1": 1.8,
+       "d2": 3,
+       "t2": 4.1
+      }
+     },
+     {
+      "id": "node-c",
+      "use": "town-node",
+      "at": [
+       520,
+       680
+      ],
+      "props": {
+       "label": "C",
+       "seed": 22,
+       "n": 2,
+       "vt": 4,
+       "hot0": 4,
+       "hot1": 4.28,
+       "ph": 2,
+       "t0": 0.22,
+       "d1": 2,
+       "t1": 2,
+       "d2": 0,
+       "t2": 99
+      }
+     },
+     {
+      "id": "node-d",
+      "use": "town-node",
+      "at": [
+       800,
+       480
+      ],
+      "props": {
+       "label": "D",
+       "seed": 23,
+       "n": 4,
+       "vt": 4.56,
+       "hot0": 4.56,
+       "hot1": 4.84,
+       "ph": 3,
+       "t0": 0.28,
+       "d1": 8,
+       "t1": 4.4,
+       "d2": 0,
+       "t2": 99
+      }
+     },
+     {
+      "id": "node-e",
+      "use": "town-node",
+      "at": [
+       1080,
+       300
+      ],
+      "props": {
+       "label": "E",
+       "seed": 24,
+       "n": 5,
+       "vt": 4.84,
+       "hot0": 4.84,
+       "hot1": 5.12,
+       "ph": 4,
+       "t0": 0.34,
+       "d1": 11,
+       "t1": 4.68,
+       "d2": 0,
+       "t2": 99
+      }
+     },
+     {
+      "id": "node-f",
+      "use": "town-node",
+      "at": [
+       1080,
+       680
+      ],
+      "props": {
+       "label": "F",
+       "seed": 25,
+       "n": 7,
+       "vt": 5.4,
+       "hot0": 5.4,
+       "hot1": 5.68,
+       "ph": 5,
+       "t0": 0.4,
+       "d1": 15,
+       "t1": 4.72,
+       "d2": 14,
+       "t2": 5.24
+      }
+     },
+     {
+      "id": "node-g",
+      "use": "town-node",
+      "at": [
+       1360,
+       480
+      ],
+      "props": {
+       "label": "G",
+       "seed": 26,
+       "n": 8,
+       "vt": 5.68,
+       "hot0": 5.68,
+       "hot1": 6,
+       "ph": 6,
+       "t0": 0.46,
+       "d1": 14,
+       "t1": 4.96,
+       "d2": 0,
+       "t2": 99
+      }
+     },
+     {
+      "id": "node-h",
+      "use": "town-node",
+      "at": [
+       800,
+       780
+      ],
+      "props": {
+       "label": "H",
+       "seed": 27,
+       "n": 6,
+       "vt": 5.12,
+       "hot0": 5.12,
+       "hot1": 5.4,
+       "ph": 7,
+       "t0": 0.52,
+       "d1": 11,
+       "t1": 4.15,
+       "d2": 0,
+       "t2": 99
+      }
+     }
+    ]
+   },
+   {
+    "id": "token",
+    "note": "the yellow token with eyes hopping along the shortest route, one leg per road, landing on G with a squash",
+    "layer": 4,
+    "children": [
+     {
+      "id": "token-leg-ac",
+      "if": "t >= 6 && eio(seg(t,6,7.6)) <= 0.19974",
+      "at": [
+       "240 + 280*clamp(eio(seg(t,6,7.6))/0.19974,0,1)",
+       "480 + 200*clamp(eio(seg(t,6,7.6))/0.19974,0,1) - sin(PI*clamp(eio(seg(t,6,7.6))/0.19974,0,1))*22 - 6"
+      ],
+      "children": [
+       {
+        "use": "cell",
+        "scale": "pop(t, 6)",
+        "props": {
+         "w": 54,
+         "h": 50,
+         "fill": "now",
+         "r": 22,
+         "seed": 77,
+         "eyes": 1,
+         "look": 0.6
+        }
+       }
+      ]
+     },
+     {
+      "id": "token-leg-cb",
+      "if": "t >= 6 && eio(seg(t,6,7.6)) > 0.19974 && eio(seg(t,6,7.6)) <= 0.42033",
+      "at": [
+       520,
+       "680 - 380*clamp((eio(seg(t,6,7.6))-0.19974)/0.22059,0,1) - sin(PI*clamp((eio(seg(t,6,7.6))-0.19974)/0.22059,0,1))*22 - 6"
+      ],
+      "children": [
+       {
+        "use": "cell",
+        "scale": "pop(t, 6)",
+        "props": {
+         "w": 54,
+         "h": 50,
+         "fill": "now",
+         "r": 22,
+         "seed": 77,
+         "eyes": 1,
+         "look": 0
+        }
+       }
+      ]
+     },
+     {
+      "id": "token-leg-bd",
+      "if": "t >= 6 && eio(seg(t,6,7.6)) > 0.42033 && eio(seg(t,6,7.6)) <= 0.61356",
+      "at": [
+       "520 + 280*clamp((eio(seg(t,6,7.6))-0.42033)/0.19323,0,1)",
+       "300 + 180*clamp((eio(seg(t,6,7.6))-0.42033)/0.19323,0,1) - sin(PI*clamp((eio(seg(t,6,7.6))-0.42033)/0.19323,0,1))*22 - 6"
+      ],
+      "children": [
+       {
+        "use": "cell",
+        "scale": "pop(t, 6)",
+        "props": {
+         "w": 54,
+         "h": 50,
+         "fill": "now",
+         "r": 22,
+         "seed": 77,
+         "eyes": 1,
+         "look": 0.6
+        }
+       }
+      ]
+     },
+     {
+      "id": "token-leg-de",
+      "if": "t >= 6 && eio(seg(t,6,7.6)) > 0.61356 && eio(seg(t,6,7.6)) <= 0.80678",
+      "at": [
+       "800 + 280*clamp((eio(seg(t,6,7.6))-0.61356)/0.19323,0,1)",
+       "480 - 180*clamp((eio(seg(t,6,7.6))-0.61356)/0.19323,0,1) - sin(PI*clamp((eio(seg(t,6,7.6))-0.61356)/0.19323,0,1))*22 - 6"
+      ],
+      "children": [
+       {
+        "use": "cell",
+        "scale": "pop(t, 6)",
+        "props": {
+         "w": 54,
+         "h": 50,
+         "fill": "now",
+         "r": 22,
+         "seed": 77,
+         "eyes": 1,
+         "look": 0.6
+        }
+       }
+      ]
+     },
+     {
+      "id": "token-leg-eg",
+      "if": "t >= 6 && eio(seg(t,6,7.6)) > 0.80678",
+      "at": [
+       "1080 + 280*clamp((eio(seg(t,6,7.6))-0.80678)/0.19322,0,1)",
+       "300 + 180*clamp((eio(seg(t,6,7.6))-0.80678)/0.19322,0,1) - sin(PI*clamp((eio(seg(t,6,7.6))-0.80678)/0.19322,0,1))*22 - 6"
+      ],
+      "anim": [
+       {
+        "land": {
+         "at": 7.6,
+         "k": 0.8
+        }
+       }
+      ],
+      "children": [
+       {
+        "use": "cell",
+        "scale": "pop(t, 6)",
+        "props": {
+         "w": 54,
+         "h": 50,
+         "fill": "now",
+         "r": 22,
+         "seed": 77,
+         "eyes": 1,
+         "look": 0.6
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "arrival-burst",
+    "note": "chalk burst on G as the token lands",
+    "layer": 5,
+    "if": "t >= 6",
+    "use": "burst",
+    "at": [
+     1360,
+     480
+    ],
+    "props": {
+     "at": 7.6,
+     "n": 12,
+     "r": 90,
+     "col": "chalk"
+    }
+   },
+   {
+    "id": "title",
+    "note": "DIJKSTRA wiped on at the top left",
+    "space": "screen",
+    "layer": 6,
+    "use": "heading",
+    "at": [
+     110,
+     110
+    ],
+    "props": {
+     "text": "DIJKSTRA",
+     "size": 96,
+     "align": "left",
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       0.5,
+       1.2
+      ],
+      "ease": "eout"
+     }
+    ]
+   },
+   {
+    "id": "result",
+    "note": "SHORTEST: 14 wiped on at the top right as the walk starts",
+    "space": "screen",
+    "layer": 6,
+    "use": "heading",
+    "at": [
+     1500,
+     110
+    ],
+    "props": {
+     "text": "SHORTEST: 14",
+     "size": 72,
+     "align": "right",
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       6,
+       6.6
+      ],
+      "ease": "eout"
+     }
+    ]
+   },
+   {
+    "id": "result-bracket",
+    "note": "a dimension bracket growing leftward under the result",
+    "space": "screen",
+    "layer": 6,
+    "if": "t >= 6.4",
+    "use": "bracket",
+    "at": [
+     "1500 - 300*eout(seg(t,6.3,6.9))",
+     168
+    ],
+    "props": {
+     "len": "300*eout(seg(t,6.3,6.9))",
+     "p": "seg(t,6.3,6.9)",
+     "col": "note"
+    }
+   }
+  ]
+ }
+}

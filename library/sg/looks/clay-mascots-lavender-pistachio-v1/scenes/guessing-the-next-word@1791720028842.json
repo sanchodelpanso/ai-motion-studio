@@ -1,0 +1,483 @@
+{
+ "sg": 1,
+ "id": "guessing-the-next-word",
+ "title": "Guessing the next word",
+ "look": "clay-mascots-lavender-pistachio-v1",
+ "duration": 6,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "camera",
+    "note": "holds, then drifts right and pushes in as the guess lands",
+    "camera": {
+     "at": [
+      800,
+      450
+     ],
+     "zoom": 1
+    },
+    "anim": [
+     {
+      "keys": {
+       "camera.at": [
+        [
+         0,
+         [
+          800,
+          450
+         ]
+        ],
+        [
+         4.4,
+         [
+          800,
+          450
+         ],
+         "eio"
+        ],
+        [
+         5.6,
+         [
+          840,
+          430
+         ],
+         "eio"
+        ]
+       ],
+       "camera.zoom": [
+        [
+         0,
+         1
+        ],
+        [
+         4.4,
+         1,
+         "eio"
+        ],
+        [
+         5.6,
+         1.05,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "sentence",
+    "note": "the bobbing plum sentence card: 'the cat sat on the' in an inset strip, then a dashed blank slot with a blinking violet cursor; it squashes and shakes when the guess lands",
+    "at": [
+     800,
+     290
+    ],
+    "anim": [
+     {
+      "wave": {
+       "prop": "y",
+       "amp": 3,
+       "freq": 1.6
+      }
+     },
+     {
+      "shake": {
+       "at": 5.25,
+       "amp": 5,
+       "dur": 0.3,
+       "axis": "y"
+      }
+     }
+    ],
+    "children": [
+     {
+      "use": "card",
+      "props": {
+       "w": 1120,
+       "h": 190,
+       "col": "card"
+      },
+      "anim": [
+       {
+        "land": {
+         "at": 5.25,
+         "k": 0.02
+        }
+       }
+      ]
+     },
+     {
+      "shape": {
+       "kind": "rect",
+       "w": 1040,
+       "h": 100,
+       "r": 50
+      },
+      "style": {
+       "fill": "rgb(67,60,90)"
+      }
+     },
+     {
+      "use": "tile",
+      "at": [
+       -470,
+       0
+      ],
+      "props": {
+       "text": "the",
+       "size": 36,
+       "col": "prop",
+       "w": 116,
+       "h": 66
+      },
+      "anim": [
+       {
+        "wave": {
+         "prop": "y",
+         "amp": 1.5,
+         "freq": 2,
+         "phase": 0
+        }
+       }
+      ]
+     },
+     {
+      "use": "tile",
+      "at": [
+       -335,
+       0
+      ],
+      "props": {
+       "text": "cat",
+       "size": 36,
+       "col": "prop",
+       "w": 116,
+       "h": 66
+      },
+      "anim": [
+       {
+        "wave": {
+         "prop": "y",
+         "amp": 1.5,
+         "freq": 2,
+         "phase": 1
+        }
+       }
+      ]
+     },
+     {
+      "use": "tile",
+      "at": [
+       -200,
+       0
+      ],
+      "props": {
+       "text": "sat",
+       "size": 36,
+       "col": "prop",
+       "w": 116,
+       "h": 66
+      },
+      "anim": [
+       {
+        "wave": {
+         "prop": "y",
+         "amp": 1.5,
+         "freq": 2,
+         "phase": 2
+        }
+       }
+      ]
+     },
+     {
+      "use": "tile",
+      "at": [
+       -75,
+       0
+      ],
+      "props": {
+       "text": "on",
+       "size": 36,
+       "col": "prop",
+       "w": 96,
+       "h": 66
+      },
+      "anim": [
+       {
+        "wave": {
+         "prop": "y",
+         "amp": 1.5,
+         "freq": 2,
+         "phase": 3
+        }
+       }
+      ]
+     },
+     {
+      "use": "tile",
+      "at": [
+       50,
+       0
+      ],
+      "props": {
+       "text": "the",
+       "size": 36,
+       "col": "prop",
+       "w": 116,
+       "h": 66
+      },
+      "anim": [
+       {
+        "wave": {
+         "prop": "y",
+         "amp": 1.5,
+         "freq": 2,
+         "phase": 4
+        }
+       }
+      ]
+     },
+     {
+      "if": "t < 5.25",
+      "at": [
+       255,
+       0
+      ],
+      "shape": {
+       "kind": "rect",
+       "w": 170,
+       "h": 66,
+       "r": 33
+      },
+      "style": {
+       "stroke": "rgb(129,124,148)",
+       "width": 5,
+       "dash": [
+        12,
+        10
+       ]
+      }
+     },
+     {
+      "if": "t < 5.25",
+      "at": [
+       255,
+       0
+      ],
+      "opacity": "(floor(t*2.4)%2==0 ? 1 : 0.25)*(1-eio(seg(t,4.5,5.25)))",
+      "shape": {
+       "kind": "rect",
+       "w": 10,
+       "h": 44,
+       "r": 5
+      },
+      "style": {
+       "fill": "mascot"
+      }
+     }
+    ]
+   },
+   {
+    "id": "opt-mat",
+    "note": "candidate 'mat': the tallest bar; turns violet with a burst at 3.5, its pill squashing, and leaves at 4.5",
+    "use": "guess-option",
+    "at": [
+     480,
+     0
+    ],
+    "props": {
+     "text": "mat",
+     "ht": "230*(1+0.03*sin(t*3))",
+     "t0": 1.5,
+     "hot": 1,
+     "hotAt": 3.5,
+     "goneAt": 4.5,
+     "base": 735,
+     "pillY": 790,
+     "landK": 0.15
+    }
+   },
+   {
+    "id": "opt-floor",
+    "note": "candidate 'floor'",
+    "use": "guess-option",
+    "at": [
+     640,
+     0
+    ],
+    "props": {
+     "text": "floor",
+     "ht": 130,
+     "t0": 1.59,
+     "base": 735,
+     "pillY": 790
+    }
+   },
+   {
+    "id": "opt-sofa",
+    "note": "candidate 'sofa'",
+    "use": "guess-option",
+    "at": [
+     800,
+     0
+    ],
+    "props": {
+     "text": "sofa",
+     "ht": 95,
+     "t0": 1.68,
+     "base": 735,
+     "pillY": 790
+    }
+   },
+   {
+    "id": "opt-roof",
+    "note": "candidate 'roof'",
+    "use": "guess-option",
+    "at": [
+     960,
+     0
+    ],
+    "props": {
+     "text": "roof",
+     "ht": 62,
+     "t0": 1.77,
+     "base": 735,
+     "pillY": 790
+    }
+   },
+   {
+    "id": "opt-moon",
+    "note": "candidate 'moon'",
+    "use": "guess-option",
+    "at": [
+     1120,
+     0
+    ],
+    "props": {
+     "text": "moon",
+     "ht": 34,
+     "t0": 1.86,
+     "base": 735,
+     "pillY": 790
+    }
+   },
+   {
+    "id": "mat-fly",
+    "note": "the violet 'mat' pill arcing up into the blank slot, swelling mid-flight with violet speed lines, squashing as it lands",
+    "at": [
+     480,
+     790
+    ],
+    "use": "tile",
+    "props": {
+     "text": "mat",
+     "size": 36,
+     "w": 140,
+     "h": 66,
+     "col": "mascot",
+     "txt": "bg2",
+     "sc": "t<5.25 ? 1+0.12*sin(eio(seg(t,4.5,5.25))*PI) : 1"
+    },
+    "anim": [
+     {
+      "show": 4.5
+     },
+     {
+      "move": {
+       "at": 4.5,
+       "dur": 0.75,
+       "to": [
+        1055,
+        290
+       ],
+       "arc": 160,
+       "ease": "eio"
+      }
+     },
+     {
+      "wave": {
+       "prop": "y",
+       "amp": 3,
+       "freq": 1.6
+      }
+     },
+     {
+      "shake": {
+       "at": 5.25,
+       "amp": 5,
+       "dur": 0.3,
+       "axis": "y"
+      }
+     },
+     {
+      "land": {
+       "at": 5.25,
+       "k": 0.18
+      }
+     }
+    ],
+    "children": [
+     {
+      "if": "t < 5.25",
+      "at": [
+       -60,
+       0
+      ],
+      "use": "streaks",
+      "props": {
+       "dir": 1,
+       "a": "0.5*sin(eio(seg(t,4.5,5.25))*PI)",
+       "len": 140,
+       "col": "mascot"
+      }
+     }
+    ]
+   },
+   {
+    "id": "slot-burst",
+    "note": "violet impact burst at the slot as the guess lands",
+    "at": [
+     1055,
+     290
+    ],
+    "use": "burst",
+    "props": {
+     "at": 5.25,
+     "n": 10,
+     "r": 110,
+     "col": "mascot"
+    }
+   },
+   {
+    "id": "cue-chip",
+    "note": "'NEXT TOKEN?' chip popping in at the top, gently bobbing",
+    "space": "screen",
+    "layer": 3,
+    "at": [
+     800,
+     110
+    ],
+    "use": "chip",
+    "props": {
+     "text": "NEXT TOKEN?",
+     "size": 40,
+     "align": "center"
+    },
+    "anim": [
+     {
+      "pop": 1.5,
+      "dur": 0.4
+     },
+     {
+      "wave": {
+       "prop": "y",
+       "amp": 2,
+       "freq": 1.8
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

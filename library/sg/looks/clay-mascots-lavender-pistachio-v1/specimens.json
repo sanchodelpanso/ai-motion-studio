@@ -1,0 +1,919 @@
+[
+ {
+  "name": "contact",
+  "label": "full",
+  "call": "contact(c, 800, 600, 240, 1)",
+  "entity": {
+   "use": "contact",
+   "at": [
+    800,
+    600
+   ],
+   "props": {
+    "w": 240,
+    "k": 1
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "contact",
+  "label": "k = 0 (nothing)",
+  "call": "contact(c, 800, 600, 240, 0)",
+  "entity": {
+   "use": "contact",
+   "at": [
+    800,
+    600
+   ],
+   "props": {
+    "w": 240,
+    "k": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "clay",
+  "label": "full, violet",
+  "call": "clay(c, 800, 450, 240, 160, P.mascot, { r: 30 })",
+  "entity": {
+   "use": "clay",
+   "at": [
+    800,
+    450
+   ],
+   "props": {
+    "w": 240,
+    "h": 160,
+    "col": "mascot",
+    "r": 30
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "clay",
+  "label": "sc = 0 (nothing)",
+  "call": "clay(c, 800, 450, 240, 160, P.mascot, { r: 30, sc: 0 })",
+  "entity": {
+   "use": "clay",
+   "at": [
+    800,
+    450
+   ],
+   "props": {
+    "w": 240,
+    "h": 160,
+    "col": "mascot",
+    "r": 30,
+    "sc": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "clay",
+  "label": "midway, squashed and turned",
+  "call": "clay(c, 800, 450, 240, 160, P.prop, { sc: 0.5, sq: 0.1, rot: 0.1 })",
+  "entity": {
+   "use": "clay",
+   "at": [
+    800,
+    450
+   ],
+   "props": {
+    "w": 240,
+    "h": 160,
+    "col": "prop",
+    "sc": 0.5,
+    "sq": 0.1,
+    "rot": 0.1
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "clay",
+  "label": "shaded shelf leg",
+  "call": "clay(c, 900, 552, 30, 90, shade(P.prop, -0.1), { r: 12 })",
+  "entity": {
+   "use": "clay",
+   "at": [
+    900,
+    552
+   ],
+   "props": {
+    "w": 30,
+    "h": 90,
+    "col": "prop",
+    "tone": -0.1,
+    "r": 12
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "groove",
+  "label": "full",
+  "call": "groove(c, 700, 450, 900, 450, P.prop, 10)",
+  "entity": {
+   "use": "groove",
+   "at": [
+    700,
+    450
+   ],
+   "props": {
+    "dx": 200,
+    "dy": 0,
+    "base": "prop",
+    "lw": 10
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "mascot",
+  "label": "full, idle",
+  "call": "mascot(c, 800, 450, 1, {})",
+  "entity": {
+   "use": "mascot",
+   "at": [
+    800,
+    450
+   ]
+  },
+  "t": 0
+ },
+ {
+  "name": "mascot",
+  "label": "sc = 0 (nothing)",
+  "call": "mascot(c, 800, 450, 0, {})",
+  "entity": {
+   "use": "mascot",
+   "at": [
+    800,
+    450
+   ],
+   "props": {
+    "sc": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "mascot",
+  "label": "popping, midway",
+  "call": "mascot(c, 800, 450, 0.5, { look: 0.2 })",
+  "entity": {
+   "use": "mascot",
+   "at": [
+    800,
+    450
+   ],
+   "props": {
+    "sc": 0.5,
+    "look": 0.2
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "mascot",
+  "label": "blinking, looking up, arm raised, squashed",
+  "call": "mascot(c, 800, 450, 1, { look: 0.7, lookY: -0.6, blink: 1, arm: 1, sq: 0.1 })",
+  "entity": {
+   "use": "mascot",
+   "at": [
+    800,
+    450
+   ],
+   "props": {
+    "look": 0.7,
+    "lookY": -0.6,
+    "blink": 1,
+    "arm": 1,
+    "sq": 0.1
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "mascot",
+  "label": "small partner unit, shaded lilac",
+  "call": "mascot(c, 800, 700, 0.55, { col: shade(P.prop, -0.12), look: -0.8 })",
+  "entity": {
+   "use": "mascot",
+   "at": [
+    800,
+    700
+   ],
+   "props": {
+    "sc": 0.55,
+    "col": "prop",
+    "tone": -0.12,
+    "look": -0.8
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "chip",
+  "label": "full, centred",
+  "call": "chip(c, 'NEXT TOKEN?', 800, 110, 1, { size: 40, align: 'center' })",
+  "entity": {
+   "use": "chip",
+   "at": [
+    800,
+    110
+   ],
+   "props": {
+    "text": "NEXT TOKEN?",
+    "size": 40,
+    "align": "center"
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "chip",
+  "label": "sc = 0 (nothing)",
+  "call": "chip(c, 'NEXT TOKEN?', 800, 110, 0, { size: 40, align: 'center' })",
+  "entity": {
+   "use": "chip",
+   "at": [
+    800,
+    110
+   ],
+   "props": {
+    "text": "NEXT TOKEN?",
+    "size": 40,
+    "align": "center",
+    "sc": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "chip",
+  "label": "popping, midway, left aligned",
+  "call": "chip(c, 'thinking', 600, 360, 0.5, { size: 30 })",
+  "entity": {
+   "use": "chip",
+   "at": [
+    600,
+    360
+   ],
+   "props": {
+    "text": "thinking",
+    "size": 30,
+    "sc": 0.5
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "tile",
+  "label": "full, word in the sentence",
+  "call": "tile(c, 'the', 330, 290, 1, { size: 36, col: P.prop, w: 116, h: 66 })",
+  "entity": {
+   "use": "tile",
+   "at": [
+    330,
+    290
+   ],
+   "props": {
+    "text": "the",
+    "size": 36,
+    "w": 116,
+    "h": 66
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "tile",
+  "label": "sc = 0 (nothing)",
+  "call": "tile(c, 'floor', 640, 790, 0, { size: 30, w: 140, h: 58 })",
+  "entity": {
+   "use": "tile",
+   "at": [
+    640,
+    790
+   ],
+   "props": {
+    "text": "floor",
+    "size": 30,
+    "w": 140,
+    "h": 58,
+    "sc": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "tile",
+  "label": "active violet, landing squash",
+  "call": "tile(c, 'mat', 480, 790, 1, { size: 30, w: 140, h: 58, col: P.mascot, txt: P.bg2, sq: 0.1 })",
+  "entity": {
+   "use": "tile",
+   "at": [
+    480,
+    790
+   ],
+   "props": {
+    "text": "mat",
+    "size": 30,
+    "w": 140,
+    "h": 58,
+    "col": "mascot",
+    "txt": "bg2",
+    "sq": 0.1
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "tile",
+  "label": "bead sized to its word, pistachio",
+  "call": "tile(c, 'CAT', 560, 600, 1, { size: 36, col: shade(P.right, 0.35), txt: P.card })",
+  "entity": {
+   "use": "tile",
+   "at": [
+    560,
+    600
+   ],
+   "props": {
+    "text": "CAT",
+    "size": 36,
+    "col": "right",
+    "tone": 0.35,
+    "txt": "card"
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "bar",
+  "label": "full",
+  "call": "bar(c, 480, 735, 74, 230, P.prop)",
+  "entity": {
+   "use": "bar",
+   "at": [
+    480,
+    735
+   ],
+   "props": {
+    "w": 74,
+    "h": 230
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "bar",
+  "label": "h = 0 (nothing)",
+  "call": "bar(c, 480, 735, 74, 0, P.prop)",
+  "entity": {
+   "use": "bar",
+   "at": [
+    480,
+    735
+   ],
+   "props": {
+    "w": 74,
+    "h": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "bar",
+  "label": "growing midway, active violet",
+  "call": "bar(c, 480, 735, 74, 115, P.mascot)",
+  "entity": {
+   "use": "bar",
+   "at": [
+    480,
+    735
+   ],
+   "props": {
+    "w": 74,
+    "h": 115,
+    "col": "mascot"
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "card",
+  "label": "plum card with lines",
+  "call": "card(c, 800, 450, 400, 260, { col: P.card, lines: 3 })",
+  "entity": {
+   "use": "card",
+   "at": [
+    800,
+    450
+   ],
+   "props": {
+    "w": 400,
+    "h": 260,
+    "lines": 3
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "card",
+  "label": "plum tray with grid",
+  "call": "card(c, 800, 470, 1080, 540, { col: P.card, grid: 68, r: 34 })",
+  "entity": {
+   "use": "card",
+   "at": [
+    800,
+    470
+   ],
+   "props": {
+    "w": 1080,
+    "h": 540,
+    "grid": 68,
+    "r": 34
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "card",
+  "label": "sc = 0 (nothing)",
+  "call": "card(c, 916, 330, 210, 140, { col: P.right, sc: 0, rot: 0.04 })",
+  "entity": {
+   "use": "card",
+   "at": [
+    916,
+    330
+   ],
+   "props": {
+    "w": 210,
+    "h": 140,
+    "col": "right",
+    "sc": 0,
+    "rot": 0.04
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "card",
+  "label": "popping midway, pistachio, turned",
+  "call": "card(c, 916, 330, 210, 140, { col: P.right, sc: 0.5, rot: 0.04, lines: 0 })",
+  "entity": {
+   "use": "card",
+   "at": [
+    916,
+    330
+   ],
+   "props": {
+    "w": 210,
+    "h": 140,
+    "col": "right",
+    "sc": 0.5,
+    "rot": 0.04
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "donut",
+  "label": "full ring",
+  "call": "donut(c, 585, 465, 158, 1, { col: P.right, lw: 24 })",
+  "entity": {
+   "use": "donut",
+   "at": [
+    585,
+    465
+   ],
+   "props": {
+    "r": 158,
+    "p": 1,
+    "col": "right",
+    "lw": 24
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "donut",
+  "label": "p = 0 (nothing)",
+  "call": "donut(c, 585, 465, 158, 0, { col: P.right, lw: 24 })",
+  "entity": {
+   "use": "donut",
+   "at": [
+    585,
+    465
+   ],
+   "props": {
+    "r": 158,
+    "p": 0,
+    "col": "right",
+    "lw": 24
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "donut",
+  "label": "p = 0.5, butter yellow",
+  "call": "donut(c, 1040, 468, 128, 0.5, { col: P.partner, lw: 24 })",
+  "entity": {
+   "use": "donut",
+   "at": [
+    1040,
+    468
+   ],
+   "props": {
+    "r": 128,
+    "p": 0.5,
+    "col": "partner",
+    "lw": 24
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "tool",
+  "label": "calculator",
+  "call": "tool(c, 'calc', 980, 425, 1, {})",
+  "entity": {
+   "use": "tool",
+   "at": [
+    980,
+    425
+   ],
+   "props": {
+    "kind": "calc"
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "tool",
+  "label": "calculator active, tapped",
+  "call": "tool(c, 'calc', 980, 425, 1, { active: 1, sq: 0.1 })",
+  "entity": {
+   "use": "tool",
+   "at": [
+    980,
+    425
+   ],
+   "props": {
+    "kind": "calc",
+    "active": 1,
+    "sq": 0.1
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "tool",
+  "label": "magnifier",
+  "call": "tool(c, 'mag', 1125, 428, 1, {})",
+  "entity": {
+   "use": "tool",
+   "at": [
+    1125,
+    428
+   ],
+   "props": {
+    "kind": "mag"
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "tool",
+  "label": "magnifier active",
+  "call": "tool(c, 'mag', 1125, 428, 1, { active: 1 })",
+  "entity": {
+   "use": "tool",
+   "at": [
+    1125,
+    428
+   ],
+   "props": {
+    "kind": "mag",
+    "active": 1
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "tool",
+  "label": "terminal",
+  "call": "tool(c, 'term', 1265, 445, 1, {})",
+  "entity": {
+   "use": "tool",
+   "at": [
+    1265,
+    445
+   ],
+   "props": {
+    "kind": "term"
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "tool",
+  "label": "terminal active",
+  "call": "tool(c, 'term', 1265, 445, 1, { active: 1 })",
+  "entity": {
+   "use": "tool",
+   "at": [
+    1265,
+    445
+   ],
+   "props": {
+    "kind": "term",
+    "active": 1
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "tool",
+  "label": "sc = 0 (nothing)",
+  "call": "tool(c, 'calc', 980, 425, 0, {})",
+  "entity": {
+   "use": "tool",
+   "at": [
+    980,
+    425
+   ],
+   "props": {
+    "kind": "calc",
+    "sc": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "tool",
+  "label": "popping midway",
+  "call": "tool(c, 'term', 1265, 445, 0.5, {})",
+  "entity": {
+   "use": "tool",
+   "at": [
+    1265,
+    445
+   ],
+   "props": {
+    "kind": "term",
+    "sc": 0.5
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "cabinet",
+  "label": "closed",
+  "call": "cabinet(c, 430, 535, 1, {})",
+  "entity": {
+   "use": "cabinet",
+   "at": [
+    430,
+    535
+   ]
+  },
+  "t": 0
+ },
+ {
+  "name": "cabinet",
+  "label": "middle drawer open",
+  "call": "cabinet(c, 430, 535, 1, { open: 1, drawer: 1 })",
+  "entity": {
+   "use": "cabinet",
+   "at": [
+    430,
+    535
+   ],
+   "props": {
+    "open": 1,
+    "drawer": 1
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "cabinet",
+  "label": "top drawer half open",
+  "call": "cabinet(c, 430, 535, 1, { open: 0.5, drawer: 0 })",
+  "entity": {
+   "use": "cabinet",
+   "at": [
+    430,
+    535
+   ],
+   "props": {
+    "open": 0.5,
+    "drawer": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "cabinet",
+  "label": "sc = 0 (nothing)",
+  "call": "cabinet(c, 430, 535, 0, {})",
+  "entity": {
+   "use": "cabinet",
+   "at": [
+    430,
+    535
+   ],
+   "props": {
+    "sc": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "desk",
+  "label": "full",
+  "call": "desk(c, 1185, 560, 1, {})",
+  "entity": {
+   "use": "desk",
+   "at": [
+    1185,
+    560
+   ]
+  },
+  "t": 0
+ },
+ {
+  "name": "desk",
+  "label": "sc = 0 (nothing)",
+  "call": "desk(c, 1185, 560, 0, {})",
+  "entity": {
+   "use": "desk",
+   "at": [
+    1185,
+    560
+   ],
+   "props": {
+    "sc": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "desk",
+  "label": "popping midway",
+  "call": "desk(c, 1185, 560, 0.5, {})",
+  "entity": {
+   "use": "desk",
+   "at": [
+    1185,
+    560
+   ],
+   "props": {
+    "sc": 0.5
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "clay-type",
+  "label": "full, violet letter",
+  "call": "clayType(c, 'A', 800, 500, 170, { col: P.mascot })",
+  "entity": {
+   "use": "clay-type",
+   "at": [
+    800,
+    500
+   ],
+   "props": {
+    "text": "A",
+    "size": 170,
+    "col": "mascot"
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "clay-type",
+  "label": "a = 0 (nothing)",
+  "call": "clayType(c, 'M', 800, 500, 170, { a: 0 })",
+  "entity": {
+   "use": "clay-type",
+   "at": [
+    800,
+    500
+   ],
+   "props": {
+    "text": "M",
+    "size": 170,
+    "a": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "clay-type",
+  "label": "landing squash, lilac word",
+  "call": "clayType(c, 'MODELS', 800, 500, 140, { col: P.prop, sq: 0.15 })",
+  "entity": {
+   "use": "clay-type",
+   "at": [
+    800,
+    500
+   ],
+   "props": {
+    "text": "MODELS",
+    "size": 140,
+    "sq": 0.15
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "mini-card",
+  "label": "full, grooves",
+  "call": "miniCard(c, 900, 500, 1, { rot: 0.12 })",
+  "entity": {
+   "use": "mini-card",
+   "at": [
+    900,
+    500
+   ],
+   "props": {
+    "rot": 0.12
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "mini-card",
+  "label": "question card",
+  "call": "miniCard(c, 900, 500, 1, { rot: -0.12, q: true })",
+  "entity": {
+   "use": "mini-card",
+   "at": [
+    900,
+    500
+   ],
+   "props": {
+    "rot": -0.12,
+    "q": 1
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "mini-card",
+  "label": "flattening midway",
+  "call": "miniCard(c, 900, 500, 1, { flat: 0.3 })",
+  "entity": {
+   "use": "mini-card",
+   "at": [
+    900,
+    500
+   ],
+   "props": {
+    "flat": 0.3
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "mini-card",
+  "label": "flat on the desk",
+  "call": "miniCard(c, 1110, 507, 1, { flat: 1 })",
+  "entity": {
+   "use": "mini-card",
+   "at": [
+    1110,
+    507
+   ],
+   "props": {
+    "flat": 1
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "mini-card",
+  "label": "sc = 0 (nothing)",
+  "call": "miniCard(c, 900, 500, 0, {})",
+  "entity": {
+   "use": "mini-card",
+   "at": [
+    900,
+    500
+   ],
+   "props": {
+    "sc": 0
+   }
+  },
+  "t": 0
+ }
+]

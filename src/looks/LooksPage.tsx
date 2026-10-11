@@ -486,6 +486,7 @@ export default function LooksPage() {
           <a href="/storyboard.html">{tr('Storyboard')}</a>
           <a href="/looks.html" aria-current="page">{tr('Looks')}</a>
           <a href="/look-lab.html">{tr('Look lab')}</a>
+          <a href="/scene2d-studio.html">{tr('Scene 2D')}</a>
           <a href="/dev.html">Dev</a>
         </nav>
         <ActivityButton state={activity} doc={null} scope={tr('the look library')} />

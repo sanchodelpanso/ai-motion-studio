@@ -1,0 +1,252 @@
+[
+ {
+  "name": "wob",
+  "call": "wob(c, 800, 450, 572, 252, 14, 73, 1.3); c.strokeStyle = P.ink; c.lineWidth = 2; c.stroke()",
+  "entity": {
+   "use": "wob",
+   "at": [
+    800,
+    450
+   ],
+   "props": {
+    "w": 572,
+    "h": 252,
+    "r": 14,
+    "seed": 73,
+    "j": 1.3,
+    "stroke": "chalk",
+    "width": 2
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "cell",
+  "call": "cell(c, 440, 467, 210, 78, { fill: P.now, eyes: true, look: 1, seed: 21, r: 18, label: 4 })",
+  "entity": {
+   "use": "cell",
+   "at": [
+    440,
+    467
+   ],
+   "props": {
+    "w": 210,
+    "h": 78,
+    "fill": "now",
+    "eyes": 1,
+    "look": 1,
+    "seed": 21,
+    "r": 18,
+    "label": 4
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "smudge",
+  "call": "smudge(c, 440, 704, 230, 1)",
+  "entity": {
+   "use": "smudge",
+   "at": [
+    440,
+    704
+   ],
+   "props": {
+    "w": 230,
+    "a": 1
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "chip",
+  "call": "chip(c, 'HASH MACHINE', 520, 235, 1, { size: 20, align: 'left' })",
+  "entity": {
+   "use": "chip",
+   "at": [
+    520,
+    235
+   ],
+   "props": {
+    "text": "HASH MACHINE",
+    "size": 20,
+    "align": "left"
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "step-circle",
+  "call": "stepCircle(c, 460, 430, 3, 1, { hot: true })",
+  "entity": {
+   "use": "step-circle",
+   "at": [
+    460,
+    430
+   ],
+   "props": {
+    "n": 3,
+    "hot": 1
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "panel",
+  "call": "panel(c, 440, 470, 640, 560, 'STACK', { p: 1, n: 1 })",
+  "entity": {
+   "use": "panel",
+   "at": [
+    440,
+    470
+   ],
+   "props": {
+    "w": 640,
+    "h": 560,
+    "title": "STACK",
+    "p": 1,
+    "n": 1
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "heading",
+  "call": "heading(c, 'BUBBLE SORT', 800, 200, { size: 90, p: 1 })",
+  "entity": {
+   "use": "heading",
+   "at": [
+    800,
+    200
+   ],
+   "props": {
+    "text": "BUBBLE SORT",
+    "size": 90,
+    "p": 1
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "bracket",
+  "call": "bracket(c, 1158, 1282, 735, 'SORTED', 1)",
+  "entity": {
+   "use": "bracket",
+   "at": [
+    1158,
+    735
+   ],
+   "props": {
+    "len": 124,
+    "label": "SORTED",
+    "p": 1
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "sketch-arrow",
+  "call": "sketchArrow(c, 190, 250, 310, 400, 1, { bend: -.25 })",
+  "entity": {
+   "use": "sketch-arrow",
+   "at": [
+    190,
+    250
+   ],
+   "props": {
+    "to": [
+     120,
+     150
+    ],
+    "p": 1,
+    "bend": -0.25
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "sketch-head",
+  "call": "sketchArrow(c, 190, 250, 310, 400, 1, { bend: -.25 }) (its head)",
+  "entity": {
+   "use": "sketch-head",
+   "at": [
+    190,
+    250
+   ],
+   "props": {
+    "cx": 97.5,
+    "cy": 105,
+    "dx": 120,
+    "dy": 150,
+    "k": 1
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "pencil-line",
+  "call": "pencilLine(c, 240, 480, 520, 300, 1, P.muted, 3, 5)",
+  "entity": {
+   "use": "pencil-line",
+   "at": [
+    240,
+    480
+   ],
+   "props": {
+    "to": [
+     280,
+     -180
+    ],
+    "p": 1,
+    "col": "note",
+    "lw": 3,
+    "seed": 5
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "buddy",
+  "call": "buddy(c, 380, 720, 1.2, { s: 3, perk: 1, look: 0.5 })",
+  "entity": {
+   "use": "buddy",
+   "at": [
+    380,
+    720
+   ],
+   "scale": 1.2,
+   "props": {
+    "perk": 1,
+    "look": 0.5
+   }
+  },
+  "t": 3
+ },
+ {
+  "name": "heart",
+  "call": "heart(c, 882, 278, 1)",
+  "entity": {
+   "use": "heart",
+   "at": [
+    882,
+    278
+   ]
+  },
+  "t": 2
+ },
+ {
+  "name": "card-icon",
+  "call": "drawIcon(c, 820, 330, '^', 1)",
+  "entity": {
+   "use": "card-icon",
+   "at": [
+    820,
+    330
+   ],
+   "props": {
+    "k": "^"
+   }
+  },
+  "t": 1
+ }
+]

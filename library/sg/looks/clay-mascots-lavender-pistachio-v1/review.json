@@ -1,0 +1,27 @@
+{
+ "guessing-the-next-word": {
+  "notes": [],
+  "status": "accepted",
+  "decided": "2026-10-10T21:11:26.950Z"
+ },
+ "close-words-sit-together": {
+  "notes": [],
+  "status": "accepted",
+  "decided": "2026-10-10T21:11:44.586Z"
+ },
+ "look-it-up-then-answer": {
+  "notes": [],
+  "status": "accepted",
+  "decided": "2026-10-10T22:03:58.134Z"
+ },
+ "models-come-in-shapes": {
+  "notes": [],
+  "status": "accepted",
+  "decided": "2026-10-10T22:04:05.475Z"
+ },
+ "the-agent-picks-a-tool": {
+  "notes": [],
+  "status": "accepted",
+  "decided": "2026-10-10T22:04:14.066Z"
+ }
+}

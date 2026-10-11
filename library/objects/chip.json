@@ -1,9 +1,0 @@
-{
-  "id": "chip", "version": 1,
-  "role": "A short label on a plate: a query, a tag, a status.",
-  "params": { "text": { "type": "text", "default": "", "max": 32 } },
-  "states": ["idle", "active"],
-  "parts": {},
-  "anchors": ["center", "left", "right", "top", "bottom"],
-  "size": [200, 52]
-}

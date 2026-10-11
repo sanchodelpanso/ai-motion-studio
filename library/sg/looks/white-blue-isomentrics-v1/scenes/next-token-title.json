@@ -1,0 +1,341 @@
+{
+ "sg": 1,
+ "id": "next-token-title",
+ "title": "Next token",
+ "look": "white-blue-isomentrics-v1",
+ "duration": 5,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "camera",
+    "note": "drifts right and pushes in slowly toward the empty slot",
+    "camera": {
+     "at": [
+      800,
+      450
+     ],
+     "zoom": 1
+    },
+    "anim": [
+     {
+      "keys": {
+       "camera.at": [
+        [
+         0,
+         [
+          800,
+          450
+         ]
+        ],
+        [
+         2,
+         [
+          820,
+          450
+         ],
+         "eio"
+        ],
+        [
+         3.5,
+         [
+          860,
+          455
+         ],
+         "eio"
+        ],
+        [
+         5,
+         [
+          870,
+          458
+         ],
+         "eio"
+        ]
+       ],
+       "camera.zoom": [
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         1.03,
+         "eio"
+        ],
+        [
+         3.5,
+         1.07,
+         "eio"
+        ],
+        [
+         5,
+         1.09,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "ground-strip",
+    "note": "soft pale-blue strip under the sentence, fading in",
+    "space": "plane",
+    "at": [
+     238,
+     565
+    ],
+    "opacity": "0.5*eout(seg(t, 0, 0.6))",
+    "shape": {
+     "kind": "rect",
+     "w": 1124,
+     "h": 14,
+     "r": 7,
+     "align": "top-left"
+    },
+    "style": {
+     "fill": "tint"
+    }
+   },
+   {
+    "id": "word-the",
+    "note": "tile THE slides in",
+    "use": "word-slide",
+    "space": "plane",
+    "props": {
+     "x": 373,
+     "y": 470,
+     "w": 190,
+     "text": "THE",
+     "t0": 0.15,
+     "i": 0
+    }
+   },
+   {
+    "id": "word-cat",
+    "note": "tile CAT slides in",
+    "use": "word-slide",
+    "space": "plane",
+    "props": {
+     "x": 589,
+     "y": 470,
+     "w": 190,
+     "text": "CAT",
+     "t0": 0.5,
+     "i": 1
+    }
+   },
+   {
+    "id": "word-sat",
+    "note": "tile SAT slides in",
+    "use": "word-slide",
+    "space": "plane",
+    "props": {
+     "x": 805,
+     "y": 470,
+     "w": 190,
+     "text": "SAT",
+     "t0": 0.85,
+     "i": 2
+    }
+   },
+   {
+    "id": "word-on",
+    "note": "tile ON slides in",
+    "use": "word-slide",
+    "space": "plane",
+    "props": {
+     "x": 1006,
+     "y": 470,
+     "w": 160,
+     "text": "ON",
+     "t0": 1.2,
+     "i": 3
+    }
+   },
+   {
+    "id": "empty-slot",
+    "note": "the empty dashed tile pops in at 2 s and waits for the next word",
+    "space": "plane",
+    "if": "t < 3.5",
+    "at": [
+     1217,
+     "470 + sin(t*1.8 + 3.6)*3"
+    ],
+    "anim": [
+     {
+      "pop": 2,
+      "dur": 0.4
+     }
+    ],
+    "children": [
+     {
+      "use": "token",
+      "props": {
+       "w": 210,
+       "h": 130,
+       "text": "",
+       "variant": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "candidates",
+    "note": "candidate words flicker in the empty slot, changing 11 times a second",
+    "space": "plane",
+    "if": "t > 2.2 && t < 3.5",
+    "at": [
+     "1217 + (hash(floor(t*11), 9) - 0.5)*8",
+     "474 + sin(t*1.8 + 3.6)*3"
+    ],
+    "opacity": "(0.35 + 0.35*hash(floor(t*11), 3))*eout(seg(t, 2.2, 2.5))",
+    "shape": {
+     "kind": "text",
+     "text": "=floor(hash(floor(t*11), 7)*8) == 0 ? 'A' : floor(hash(floor(t*11), 7)*8) == 1 ? 'MY' : floor(hash(floor(t*11), 7)*8) == 2 ? 'HIS' : floor(hash(floor(t*11), 7)*8) == 3 ? 'THE' : floor(hash(floor(t*11), 7)*8) == 4 ? 'ITS' : floor(hash(floor(t*11), 7)*8) == 5 ? 'TOP' : floor(hash(floor(t*11), 7)*8) == 6 ? 'HER' : 'ONE'",
+     "size": 60,
+     "weight": 800,
+     "font": "display",
+     "align": "center",
+     "baseline": "middle"
+    },
+    "style": {
+     "fill": "text"
+    }
+   },
+   {
+    "id": "chosen-tile",
+    "note": "the chosen word THE: a cobalt tile popping in at 3.5 s, then breathing slightly",
+    "space": "plane",
+    "if": "t >= 3.5",
+    "at": [
+     1217,
+     "470 + sin(t*1.8 + 3.6)*3"
+    ],
+    "scale": "max(0.6, pop(t, 3.5, 0.4))*(1 + sin((t - 3.5)*4)*0.012*seg(t, 3.9, 4.3))",
+    "children": [
+     {
+      "use": "token",
+      "props": {
+       "w": 210,
+       "h": 130,
+       "text": "THE",
+       "size": 66,
+       "variant": 2
+      }
+     }
+    ]
+   },
+   {
+    "id": "chosen-burst",
+    "note": "cobalt burst as the word is chosen",
+    "space": "plane",
+    "if": "t >= 3.5",
+    "at": [
+     1217,
+     470
+    ],
+    "use": "burst",
+    "props": {
+     "at": 3.5,
+     "n": 12,
+     "r": 150,
+     "col": "side"
+    }
+   },
+   {
+    "id": "prob-bar",
+    "note": "the probability bar fills to 0.72 under the chosen tile, with a counting label",
+    "space": "plane",
+    "if": "t > 4.5",
+    "opacity": "eout(seg(t, 4.5, 4.65))",
+    "children": [
+     {
+      "note": "track",
+      "at": [
+       1122,
+       561
+      ],
+      "shape": {
+       "kind": "rect",
+       "w": 190,
+       "h": 10,
+       "r": 5,
+       "align": "top-left"
+      },
+      "style": {
+       "fill": "dim"
+      }
+     },
+     {
+      "note": "fill",
+      "at": [
+       1122,
+       561
+      ],
+      "shape": {
+       "kind": "rect",
+       "w": "max(10, 190*0.72*eout(seg(t, 4.5, 4.95)))",
+       "h": 10,
+       "r": 5,
+       "align": "top-left"
+      },
+      "style": {
+       "fill": "side"
+      }
+     },
+     {
+      "note": "label p = 0.xx",
+      "at": [
+       1122,
+       581
+      ],
+      "shape": {
+       "kind": "text",
+       "text": "=(count(t, 4.5, 4.95, 0, 72) < 10 ? 'p = 0.0' : 'p = 0.') + str(count(t, 4.5, 4.95, 0, 72))",
+       "size": 20,
+       "weight": 500,
+       "font": "mono",
+       "align": "left",
+       "baseline": "top"
+      },
+      "style": {
+       "fill": "text"
+      }
+     }
+    ]
+   },
+   {
+    "id": "callout-next-token",
+    "note": "the Next token callout writes in, with its leader down to the slot",
+    "use": "callout",
+    "space": "plane",
+    "layer": 2,
+    "props": {
+     "title": "Next token",
+     "x": 1177,
+     "y": 180,
+     "to": [
+      1217,
+      391
+     ],
+     "lines": 3,
+     "w": 200,
+     "size": 30,
+     "seed": 5,
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       2.2,
+       3.1
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

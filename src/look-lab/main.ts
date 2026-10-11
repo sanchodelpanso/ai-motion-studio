@@ -250,6 +250,7 @@ function mountUi() {
           <a href="/storyboard.html">Storyboard</a>
           <a href="/looks.html">Looks</a>
           <a href="/look-lab.html" aria-current="page">Look lab</a>
+          <a href="/scene2d-studio.html">Scene 2D</a>
           <a href="/dev.html">Dev</a>
         </nav>
         <div class="spacer"></div>

@@ -66,6 +66,11 @@ export interface ChatResult {
   totalSeconds: number;
   /** Reported by the Claude CLI, in USD. */
   cost?: number;
+  /** Tokens read this turn (Claude CLI): all of them, and those of them read from the cache. */
+  inputTokens?: number;
+  cachedTokens?: number;
+  /** The subscription's meters before this request (Claude CLI). */
+  limits?: import('./claude.ts').ClaudeLimits;
 }
 
 export interface ChatClient {
