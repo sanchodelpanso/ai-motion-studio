@@ -12,14 +12,30 @@ import { GEMINI_DEFAULT_MODEL, toGeminiTurn, type GeminiStatus, type GeminiStrea
 import type { ChatClient, ChatRequest, ChatResult } from '../src/agents/ollama.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
 import { tracked } from './provider-health.ts';
+import { getAppAuthDir, resolveCliBin } from './cli-binaries.ts';
 
-export const geminiBin = () => process.env.GEMINI_BIN || 'gemini';
+export const geminiBin = () => resolveCliBin('agy');
+export const isAgyBin = (bin = geminiBin()) => /(^|[/\\])agy(\.exe)?$/.test(bin);
 const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
 /** A runaway agent loop ends here (the CLI exits 53). */
 const MAX_TURNS = 120;
 
 export function geminiEnv(extra: Record<string, string> = {}) {
-  const env: Record<string, string | undefined> = { ...process.env, GEMINI_CLI_TRUST_WORKSPACE: 'true', GEMINI_CLI_NO_RELAUNCH: 'true', ...extra };
+  const geminiDir = getAppAuthDir('gemini');
+  const env: Record<string, string | undefined> = {
+    ...process.env,
+    HOME: geminiDir,
+    GEMINI_CLI_HOME: geminiDir,
+    AGY_CONFIG_DIR: path.join(geminiDir, '.gemini'),
+    GEMINI_CLI_TRUST_WORKSPACE: 'true',
+    GEMINI_CLI_NO_RELAUNCH: 'true',
+    ...extra,
+  };
+  if (process.platform === 'win32') {
+    env.USERPROFILE = geminiDir;
+    env.APPDATA = geminiDir;
+    env.LOCALAPPDATA = geminiDir;
+  }
   // An enclosing Gemini session's own markers must not leak into the child.
   for (const key of Object.keys(env)) if (/^GEMINI_(CLI_(IDE|ACTIVE|AGENT)|SESSION)/.test(key)) delete env[key];
   return env as NodeJS.ProcessEnv;
@@ -29,7 +45,7 @@ export interface McpEntry { command: string; args: string[]; env?: Record<string
 
 /** Write the workspace settings: no built-in tools, no memory files, the given MCP servers trusted. */
 export async function writeGeminiWorkspace(dir: string, servers: Record<string, McpEntry> = {}) {
-  await mkdir(path.join(dir, '.gemini'), { recursive: true });
+  await mkdir(path.join(dir, '.gemini', 'antigravity-cli'), { recursive: true });
   const settings = {
     // An empty core list leaves the model without file, shell or web tools; MCP tools are separate.
     tools: { core: [] },
@@ -41,7 +57,14 @@ export async function writeGeminiWorkspace(dir: string, servers: Record<string, 
     telemetry: { enabled: false },
     mcpServers: Object.fromEntries(Object.entries(servers).map(([name, s]) => [name, { ...s, trust: true }])),
   };
-  await writeFile(path.join(dir, '.gemini', 'settings.json'), JSON.stringify(settings));
+  const json = JSON.stringify(settings);
+  await writeFile(path.join(dir, '.gemini', 'settings.json'), json);
+  await writeFile(path.join(dir, '.gemini', 'antigravity-cli', 'settings.json'), json);
+  if (Object.keys(servers).length > 0) {
+    await writeFile(path.join(dir, '.mcp.json'), JSON.stringify({
+      mcpServers: Object.fromEntries(Object.entries(servers).map(([name, s]) => [name, { command: s.command, args: s.args, env: s.env }])),
+    }));
+  }
 }
 
 function exec(args: string[]) {
@@ -59,20 +82,40 @@ export async function geminiStatus(): Promise<GeminiStatus> {
     return { available: true, version };
   } catch (e) {
     const missing = (e as NodeJS.ErrnoException).code === 'ENOENT';
-    return { available: false, error: missing ? `"${geminiBin()}" was not found. Install it with "npm i -g @google/gemini-cli", or set GEMINI_BIN to its path.` : ((e as { stderr?: string }).stderr || (e as Error).message).trim() };
+    return { available: false, error: missing ? `"${geminiBin()}" was not found. Install Antigravity CLI with "curl -fsSL https://antigravity.google/cli/install.sh | bash", or set GEMINI_BIN to its path.` : ((e as { stderr?: string }).stderr || (e as Error).message).trim() };
   }
 }
 
-export function geminiArgs(model: string) {
+export function geminiArgs(model: string, bin = geminiBin(), prompt?: string) {
   if (model !== GEMINI_DEFAULT_MODEL && !MODEL.test(model)) throw new Error(`Invalid Gemini model "${model}".`);
+  const isAgy = isAgyBin(bin);
+  if (isAgy) {
+    return [
+      '-p', prompt ?? 'Respond to the input above.', '--output-format', 'stream-json', '--dangerously-skip-permissions',
+      ...(model === GEMINI_DEFAULT_MODEL ? [] : ['--model', model]),
+    ];
+  }
   return [
     '-p', 'Respond to the input above.', '-o', 'stream-json', '--approval-mode', 'yolo', '--skip-trust',
     ...(model === GEMINI_DEFAULT_MODEL ? [] : ['--model', model]),
   ];
 }
 
-/** One line of `gemini -o stream-json`, the parts used here. */
+/** One line of `gemini -o stream-json` or `agy --output-format stream-json`, the parts used here. */
 export interface GeminiLine {
+  // agy format fields
+  event?: string;
+  step_update?: {
+    step_type?: string; state?: string; text_delta?: string; duration_seconds?: number;
+    tool_name?: string; tool_id?: string; tool_info?: { name?: string; parameters?: Record<string, unknown>; output?: string };
+    usage?: { input_tokens?: number; output_tokens?: number; thinking_tokens?: number; cache_read_tokens?: number; total_tokens?: number };
+  };
+  result?: {
+    status?: string; response?: string; duration_seconds?: number;
+    usage?: { input_tokens?: number; output_tokens?: number; thinking_tokens?: number; cache_read_tokens?: number; total_tokens?: number };
+    error?: { message?: string };
+  };
+  // legacy gemini-cli format fields
   type?: string; role?: string; content?: string; delta?: boolean; status?: string;
   tool_name?: string; tool_id?: string; parameters?: Record<string, unknown>; output?: string; error?: { type?: string; message?: string };
   stats?: { total_tokens?: number; input_tokens?: number; output_tokens?: number; cached?: number; input?: number; duration_ms?: number; tool_calls?: number };
@@ -87,7 +130,6 @@ export async function runGemini(turn: GeminiTurn, opts: {
 }): Promise<Extract<GeminiStreamEvent, { type: 'done' }>> {
   const job = opts.job ?? process.env.CLAUDE_JOB ?? '';
   assertWithinLimits(job, 'gemini');
-  const args = geminiArgs(opts.model);
   const dir = await mkdtemp(path.join(os.tmpdir(), 'cs-motion-gemini-'));
   await writeGeminiWorkspace(dir);
   const refs: string[] = [];
@@ -97,7 +139,9 @@ export async function runGemini(turn: GeminiTurn, opts: {
     await writeFile(path.join(dir, name), Buffer.from(image.data, 'base64'));
     refs.push(`@${name}`);
   }
+  const isAgy = isAgyBin();
   const prompt = refs.length ? `${turn.prompt}\n\nReference pictures: ${refs.join(' ')}` : turn.prompt;
+  const args = geminiArgs(opts.model, undefined, isAgy ? prompt : undefined);
   const started = performance.now();
   try {
     return await tracked('gemini', new Promise<Extract<GeminiStreamEvent, { type: 'done' }>>((resolve, reject) => {
@@ -110,6 +154,34 @@ export async function runGemini(turn: GeminiTurn, opts: {
       const handle = (line: string) => {
         let e: GeminiLine;
         try { e = JSON.parse(line); } catch { return; }
+
+        // Antigravity CLI ('agy') format
+        if (e.event === 'init' && !thinking) { thinking = true; opts.onEvent?.({ type: 'thinking' }); }
+        if (e.event === 'step_update') {
+          const su = e.step_update;
+          if (su?.step_type === 'agent_response' && su.text_delta) {
+            content += su.text_delta;
+            opts.onEvent?.({ type: 'text', text: su.text_delta });
+          }
+        }
+        if (e.event === 'result') {
+          const r = e.result ?? {};
+          const u = r.usage ?? {};
+          const seconds = r.duration_seconds ?? ((performance.now() - started) / 1000);
+          const ok = r.status === 'SUCCESS';
+          logUsage({
+            ts: Date.now(), account: 'gemini', engine: 'gemini', model: opts.model, effort: '', job,
+            input: u.input_tokens ?? 0, output: u.output_tokens ?? 0, cacheWrite: 0, cacheRead: u.cache_read_tokens ?? 0, cost: 0, seconds, ok,
+          });
+          if (!ok) return finish(() => reject(new Error(`Antigravity CLI: ${r.error?.message || 'generation failed'}`)));
+          if (r.response && !content) content = r.response;
+          const done = { type: 'done' as const, content, outputTokens: u.output_tokens ?? 0, totalSeconds: seconds };
+          opts.onEvent?.(done);
+          finish(() => resolve(done));
+          return;
+        }
+
+        // Legacy Gemini CLI / test fixture format
         if (e.type === 'init' && !thinking) { thinking = true; opts.onEvent?.({ type: 'thinking' }); }
         if (e.type === 'message' && e.role === 'assistant' && e.content) {
           content += e.content;
@@ -136,14 +208,14 @@ export async function runGemini(turn: GeminiTurn, opts: {
       child.stderr.setEncoding('utf8');
       child.stderr.on('data', (chunk: string) => { stderr = (stderr + chunk).slice(-4000); });
       child.on('error', err => finish(() => reject((err as NodeJS.ErrnoException).code === 'ENOENT'
-        ? new Error(`"${geminiBin()}" was not found. Install it with "npm i -g @google/gemini-cli", or set GEMINI_BIN to its path.`) : err)));
+        ? new Error(`"${geminiBin()}" was not found. Install it with "curl -fsSL https://antigravity.google/cli/install.sh | bash", or set GEMINI_BIN to its path.`) : err)));
       child.on('close', code => {
         if (buffer.trim()) handle(buffer.trim());
         opts.signal?.removeEventListener('abort', onAbort);
         finish(() => reject(new Error(`Gemini CLI exited (${code}) without a result. ${stderr.trim().split('\n').slice(-3).join(' ')}`.trim())));
       });
       child.stdin.on('error', () => { /* close reports an early exit */ });
-      child.stdin.end(prompt);
+      if (isAgy) child.stdin.end(); else child.stdin.end(prompt);
     }));
   } finally {
     await rm(dir, { recursive: true, force: true }).catch(() => undefined);

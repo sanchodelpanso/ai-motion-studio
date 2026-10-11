@@ -50,9 +50,9 @@ async function main() {
   let who = auth();
   if (who.loggedIn) console.log(`  already signed in${who.email ? ` as ${who.email}` : ''}`);
   else {
-    if (!process.stdin.isTTY) fail('Not signed in, and this is not an interactive terminal. Run `npm run claude:docker` in a terminal.');
+    const tty = Boolean(process.stdin.isTTY);
     console.log('  Sign in with the OTHER Claude account (the one for Docker). A link appears; open it, approve, paste the code back here.\n');
-    const login = docker(['run', '--rm', '-it', ...mount, image, 'auth', 'login'], { inherit: true });
+    const login = docker(['run', '--rm', tty ? '-it' : '-i', ...mount, image, 'auth', 'login'], { inherit: true });
     who = auth();
     if (!who.loggedIn) fail(`Sign-in did not complete${login.status ? ` (exit ${login.status})` : ''}. Run this again.`);
     console.log(`\n  signed in${who.email ? ` as ${who.email}` : ''}`);

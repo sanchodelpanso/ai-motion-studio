@@ -28,6 +28,16 @@ export interface ProviderStatus {
   canOpenTerminal?: boolean;
 }
 
+export interface AuthSessionState {
+  id: ProviderStatus['id'];
+  status: 'starting' | 'running' | 'waiting_input' | 'done' | 'error';
+  output: string;
+  authUrl?: string;
+  error?: string;
+  startedAt?: number;
+  exitCode?: number | null;
+}
+
 export const providersApi = {
   async status(fresh = false): Promise<ProviderStatus[]> {
     const res = await fetch(`/api/providers/status${fresh ? '?fresh=1' : ''}`);
@@ -36,6 +46,26 @@ export const providersApi = {
   },
   async login(id: ProviderStatus['id']): Promise<{ ok: boolean; command: string; opened: boolean; error?: string }> {
     const res = await fetch('/api/providers/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
+    return res.json();
+  },
+  async startAuth(id: ProviderStatus['id']): Promise<AuthSessionState> {
+    const res = await fetch('/api/providers/auth/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
+    if (!res.ok) throw new Error(`Failed to start auth session (${res.status})`);
+    return res.json();
+  },
+  async sendAuthInput(id: ProviderStatus['id'], input: string): Promise<AuthSessionState> {
+    const res = await fetch('/api/providers/auth/input', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, input }) });
+    if (!res.ok) throw new Error(`Failed to send auth input (${res.status})`);
+    return res.json();
+  },
+  async cancelAuth(id: ProviderStatus['id']): Promise<AuthSessionState> {
+    const res = await fetch('/api/providers/auth/cancel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
+    if (!res.ok) throw new Error(`Failed to cancel auth session (${res.status})`);
+    return res.json();
+  },
+  async pollAuth(id: ProviderStatus['id']): Promise<AuthSessionState> {
+    const res = await fetch(`/api/providers/auth/poll?id=${id}`);
+    if (!res.ok) throw new Error(`Failed to poll auth (${res.status})`);
     return res.json();
   },
 };

@@ -11,8 +11,9 @@ import {
 } from '../src/agents/codex.ts';
 import type { ChatClient, ChatRequest, ChatResult } from '../src/agents/ollama.ts';
 import { tracked } from './provider-health.ts';
+import { getAppAuthDir, resolveCliBin } from './cli-binaries.ts';
 
-export const codexBin = () => process.env.CODEX_BIN || 'codex';
+export const codexBin = () => resolveCliBin('codex');
 const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
 const SESSION_VARS = [
   'CODEX_CI', 'CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'CODEX_PERMISSION_PROFILE', 'CODEX_SANDBOX',
@@ -22,6 +23,7 @@ const SESSION_VARS = [
 function childEnv() {
   const env = { ...process.env };
   for (const key of SESSION_VARS) delete env[key];
+  env.CODEX_HOME = getAppAuthDir('codex');
   return env;
 }
 

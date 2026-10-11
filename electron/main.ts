@@ -84,6 +84,26 @@ function takeShellPath() {
   if (found) process.env.PATH = found;
 }
 
+/** Prepend bundled CLI binary directories so the app runs out-of-the-box without user installs. */
+function configureBundledBinaries() {
+  const candidates: string[] = [];
+  if (app.isPackaged) {
+    candidates.push(
+      path.join(process.resourcesPath, 'bin'),
+      path.join(process.resourcesPath, 'studio', 'node_modules', '.bin')
+    );
+  } else {
+    candidates.push(
+      path.resolve(__dirname, '..', 'bin'),
+      path.resolve(__dirname, '..', 'node_modules', '.bin')
+    );
+  }
+  const existing = candidates.filter(p => existsSync(p));
+  if (existing.length > 0) {
+    process.env.PATH = `${existing.join(path.delimiter)}${path.delimiter}${process.env.PATH || ''}`;
+  }
+}
+
 /**
  * The Node to run the dev server with. Packaged, Electron's own, so nothing needs installing; from the checkout, the
  * one on PATH (what npm run dev uses), else Electron's. Everything the dev server starts with process.execPath (the
@@ -148,6 +168,7 @@ async function startStudio(p: Paths): Promise<string> {
       ...env, FORCE_COLOR: '0',
       // Where the MCP renderer finds this studio.
       CS_MOTION_URL: url,
+      CS_MOTION_AUTH_DIR: path.join(app.getPath('userData'), 'auth'),
       ...(p.data && { CS_MOTION_DATA: p.data, CS_MOTION_CACHE_DIR: path.join(app.getPath('userData'), 'cache'), CS_MOTION_API_PORT: String(DATA_PORTS.api) }),
     },
   });
@@ -243,6 +264,7 @@ function buildMenu() {
 
 async function start() {
   takeShellPath();
+  configureBundledBinaries();
   buildMenu();
   // Packaged, the icon is the bundle's; run from the checkout, Electron's own would show.
   if (!app.isPackaged) app.dock?.setIcon(path.resolve(__dirname, '..', 'build', 'icon.png'));

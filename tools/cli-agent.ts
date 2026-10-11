@@ -18,7 +18,7 @@ import { openMcpBridge, type McpBridge } from './mcp-bridge.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
 import { codexBin } from './codex-cli.ts';
 import { GEMINI_DEFAULT_MODEL } from '../src/agents/gemini.ts';
-import { geminiArgs, geminiBin, geminiEnv, writeGeminiWorkspace, type GeminiLine } from './gemini-cli.ts';
+import { geminiArgs, geminiBin, geminiEnv, isAgyBin, writeGeminiWorkspace, type GeminiLine } from './gemini-cli.ts';
 import type { AgentProgress } from '../src/agents/agent-events.ts';
 import type { AgentEvent } from './mcp-agent.ts';
 import { SessionTrace, type TraceTarget } from './agent-trace.ts';
@@ -406,12 +406,58 @@ export async function runGeminiAgent(o: CliAgentOptions): Promise<CliAgentResult
   const note = `\n\nTOOL NAMES\nThis prompt calls the tools by their short names (${o.server.tools.slice(0, 3).join(', ')}, …). Their full names are ${prefix} and the short name (${prefix}${o.server.tools[0]}): always call them by the full name.`;
 
   try {
+    const isAgy = isAgyBin();
+    const fullPrompt = `${o.system}${note}\n\n---\n\n${o.prompt}`;
     return await drive(geminiBin(), dir, o, started, geminiEnv(), (finish, resolve, reject) => ({
-      args: [...geminiArgs(model), '--allowed-mcp-server-names', o.server.name],
-      stdin: `${o.system}${note}\n\n---\n\n${o.prompt}`,
+      args: [...geminiArgs(model, undefined, isAgy ? fullPrompt : undefined), ...(isAgy ? [] : ['--allowed-mcp-server-names', o.server.name])],
+      stdin: isAgy ? '' : fullPrompt,
       handle(line) {
         let e: GeminiLine;
         try { e = JSON.parse(line); } catch { return; }
+
+        // Antigravity CLI ('agy') format
+        if (e.event === 'step_update') {
+          const su = e.step_update ?? {};
+          if (su.step_type === 'agent_response' && su.text_delta) {
+            turn += su.text_delta; chars += su.text_delta.length;
+            if (performance.now() - reported > 400) { reported = performance.now(); o.onProgress?.({ phase: 'answering', chars }); }
+          }
+          if (su.step_type === 'tool' && su.state === 'ACTIVE') {
+            if (turn.trim()) { text = turn.trim(); o.onEvent?.({ type: 'text', text }); }
+            turn = ''; chars = 0;
+            const name = short(su.tool_name ?? su.tool_info?.name ?? '');
+            pending.set(su.tool_id ?? String(su.tool_name), name);
+            o.onProgress?.({ phase: 'writing', tool: name, chars: 0 });
+            o.onEvent?.({ type: 'tool', name, arguments: su.tool_info?.parameters ?? {} });
+          }
+          if (su.step_type === 'tool' && su.state === 'DONE') {
+            const name = pending.get(su.tool_id ?? String(su.tool_name)) ?? 'tool';
+            pending.delete(su.tool_id ?? String(su.tool_name));
+            const ok = true;
+            const output = su.tool_info?.output ?? '';
+            const [headline, ...rest] = output.split('\n');
+            calls.push({ name, ok });
+            o.onEvent?.({ type: 'result', name, ok, summary: headline?.slice(0, 160) ?? '', detail: rest.join('\n').slice(0, 700), images: 0 });
+          }
+        }
+        if (e.event === 'result') {
+          const r = e.result ?? {};
+          const u = r.usage ?? {};
+          const seconds = r.duration_seconds ?? ((performance.now() - started) / 1000);
+          const ok = r.status === 'SUCCESS';
+          logUsage({
+            ts: Date.now(), account: 'gemini', engine: 'gemini', model, effort: '', job,
+            input: u.input_tokens ?? 0, output: u.output_tokens ?? 0, cacheWrite: 0, cacheRead: u.cache_read_tokens ?? 0, cost: 0, seconds, ok,
+          });
+          if (!ok) return finish(() => reject(new Error(`Antigravity CLI: ${r.error?.message || 'the run failed'}`)));
+          const answer = (turn.trim() || text || r.response || '').trim();
+          o.onEvent?.({ type: 'done', reason: 'answered', text: answer });
+          const usage = { input: u.input_tokens ?? 0, cached: u.cache_read_tokens ?? 0, output: u.output_tokens ?? 0 };
+          finish(() => resolve({ text: answer, reason: 'answered', calls, usage, seconds }));
+          return;
+        }
+
+        // Legacy Gemini CLI / test fixture format
         if (e.type === 'message' && e.role === 'assistant' && e.content) {
           turn += e.content; chars += e.content.length;
           if (performance.now() - reported > 400) { reported = performance.now(); o.onProgress?.({ phase: 'answering', chars }); }

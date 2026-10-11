@@ -10,6 +10,7 @@ import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, CODEX_MODELS, CodexCliClient, codex
 import { GEMINI_DEFAULT_MODEL, GEMINI_MODELS, GeminiCliClient } from '../agents/gemini.ts';
 import { OllamaClient, pickDefaultModel, type OllamaModel } from '../agents/ollama.ts';
 import type { ShotEngine } from './api.ts';
+import { ProviderAuthModal } from './ProviderAuthModal.tsx';
 
 interface Connection {
   state: 'checking' | 'ok' | 'down' | 'login' | 'limited' | 'missing';
@@ -18,7 +19,7 @@ interface Connection {
   waiting?: boolean;
 }
 
-export const ENGINE_LABEL: Record<ShotEngine, string> = { codex: 'Codex', gemini: 'Gemini', claude: 'Claude (local)', 'claude-docker': 'Claude (Docker)', ollama: 'Ollama' };
+export const ENGINE_LABEL: Record<ShotEngine, string> = { codex: 'Codex', gemini: 'Gemini', claude: 'Claude', 'claude-docker': 'Claude', ollama: 'Ollama' };
 
 const KEYS = {
   engine: 'cs-motion.storyboard.engine',
@@ -36,11 +37,15 @@ export const store = {
 
 // One choice for the whole app: every run reads it, and the top bar's picker sets it.
 interface Shared { engine: ShotEngine; claudeModel: string; claudeEffort: string; codexModel: string; codexEffort: string; geminiModel: string; ollamaModel: string; }
-const read = (): Shared => ({
-  engine: store.get(KEYS.engine, 'claude'), claudeModel: store.get(KEYS.claudeModel, 'opus'), claudeEffort: store.get(KEYS.claudeEffort, 'medium'),
-  codexModel: store.get(KEYS.codexModel, CODEX_DEFAULT_MODEL), codexEffort: store.get(KEYS.codexEffort, 'medium'),
-  geminiModel: store.get(KEYS.geminiModel, GEMINI_DEFAULT_MODEL), ollamaModel: store.get(KEYS.ollamaModel, ''),
-});
+const read = (): Shared => {
+  let eng = store.get<ShotEngine>(KEYS.engine, 'claude');
+  if (eng === 'claude-docker') eng = 'claude';
+  return {
+    engine: eng, claudeModel: store.get(KEYS.claudeModel, 'opus'), claudeEffort: store.get(KEYS.claudeEffort, 'medium'),
+    codexModel: store.get(KEYS.codexModel, CODEX_DEFAULT_MODEL), codexEffort: store.get(KEYS.codexEffort, 'medium'),
+    geminiModel: store.get(KEYS.geminiModel, GEMINI_DEFAULT_MODEL), ollamaModel: store.get(KEYS.ollamaModel, ''),
+  };
+};
 const shared = (() => {
   let state = read();
   const listeners = new Set<() => void>();
@@ -194,60 +199,127 @@ export function EnginePicker({ choice, disabled, engines = ENGINE_IDS }: { choic
   const label = ENGINE_LABEL[p.engine];
   const fixable = p.engine !== 'ollama' && ['login', 'missing', 'down'].includes(connection.state);
   const action = connection.state === 'login' ? tr('Sign in') : tr('Set up');
+  const [authModal, setAuthModal] = useState<ProviderStatus['id'] | null>(null);
+
   return (
-    <>
-      <div className="engine">
-        <div className="seg-btns" role="radiogroup" aria-label={tr('Engine')}>
-          {engines.map(e => {
-            const c = p.connections[e], badge = BADGE[c.state];
-            return <button key={e} type="button" role="radio" aria-checked={p.engine === e} disabled={disabled} onClick={() => p.setEngine(e)}
-              className={`eng-${c.state}`} title={c.state === 'ok' ? `${ENGINE_LABEL[e]} ${c.version ?? ''}` : c.error ?? c.state}>
-              <span className="eng-dot" aria-hidden="true" />{ENGINE_LABEL[e]}{badge && <span className="eng-badge">{tr(badge)}</span>}
-            </button>;
-          })}
-        </div>
-        {isClaude(p.engine) && <>
-          <select aria-label={tr('Claude model')} value={p.claudeModel} onChange={e => p.setClaudeModel(e.target.value)} disabled={disabled}>
-            {CLAUDE_MODELS.map(m => <option key={m.id} value={m.id} disabled={connection.state === 'ok' && !cliAtLeast(connection.version, m.minVersion)}>{m.label} · {m.note}</option>)}
-          </select>
-          <select aria-label={tr('Effort')} value={p.claudeEffort} onChange={e => p.setClaudeEffort(e.target.value)} disabled={disabled}>{CLAUDE_EFFORTS.map(v => <option key={v} value={v}>{v} {tr('effort')}</option>)}</select>
-        </>}
-        {p.engine === 'codex' && <>
-          <select aria-label={tr('Codex model')} value={p.codexModel} onChange={e => p.setCodexModel(e.target.value)} disabled={disabled}>{p.codexModels.map(m => <option key={m.id} value={m.id} title={m.note}>{m.label}</option>)}</select>
-          <select aria-label={tr('Effort')} value={p.codexEffort} onChange={e => p.setCodexEffort(e.target.value)} disabled={disabled}>{CODEX_EFFORTS.map(v => <option key={v} value={v}>{v} {tr('effort')}</option>)}</select>
-        </>}
+    <div className="engine-picker">
+      <div className="seg-btns" role="radiogroup" aria-label={tr('Engine')}>
+        {engines.map(e => {
+          const c = p.connections[e];
+          return (
+            <button
+              key={e}
+              type="button"
+              role="radio"
+              aria-checked={p.engine === e}
+              disabled={disabled}
+              onClick={() => p.setEngine(e)}
+              className={`eng-tab eng-${c.state}`}
+              title={c.state === 'ok' ? `${ENGINE_LABEL[e]} ${c.version ?? ''}` : c.error ?? c.state}
+            >
+              <span className="eng-dot" aria-hidden="true" />
+              <span className="eng-label-text">{ENGINE_LABEL[e]}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="engine-options-row">
+        {isClaude(p.engine) && (
+          <div className="engine-model-selects">
+            <select aria-label={tr('Claude model')} value={p.claudeModel} onChange={e => p.setClaudeModel(e.target.value)} disabled={disabled}>
+              {CLAUDE_MODELS.map(m => <option key={m.id} value={m.id} disabled={connection.state === 'ok' && !cliAtLeast(connection.version, m.minVersion)}>{m.label} · {m.note}</option>)}
+            </select>
+            <select aria-label={tr('Effort')} value={p.claudeEffort} onChange={e => p.setClaudeEffort(e.target.value)} disabled={disabled}>{CLAUDE_EFFORTS.map(v => <option key={v} value={v}>{v} {tr('effort')}</option>)}</select>
+          </div>
+        )}
+        {p.engine === 'codex' && (
+          <div className="engine-model-selects">
+            <select aria-label={tr('Codex model')} value={p.codexModel} onChange={e => p.setCodexModel(e.target.value)} disabled={disabled}>{p.codexModels.map(m => <option key={m.id} value={m.id} title={m.note}>{m.label}</option>)}</select>
+            <select aria-label={tr('Effort')} value={p.codexEffort} onChange={e => p.setCodexEffort(e.target.value)} disabled={disabled}>{CODEX_EFFORTS.map(v => <option key={v} value={v}>{v} {tr('effort')}</option>)}</select>
+          </div>
+        )}
         {p.engine === 'gemini' && (
-          <select aria-label={tr('Gemini model')} value={p.geminiModel} onChange={e => p.setGeminiModel(e.target.value)} disabled={disabled}>{GEMINI_MODELS.map(m => <option key={m.id} value={m.id} title={m.note}>{m.label}</option>)}</select>
+          <div className="engine-model-selects">
+            <select aria-label={tr('Gemini model')} value={p.geminiModel} onChange={e => p.setGeminiModel(e.target.value)} disabled={disabled}>{GEMINI_MODELS.map(m => <option key={m.id} value={m.id} title={m.note}>{m.label}</option>)}</select>
+          </div>
         )}
         {p.engine === 'ollama' && (
-          <select aria-label={tr('Ollama model')} value={p.ollamaModel} onChange={e => p.setOllamaModel(e.target.value)} disabled={disabled || !p.ollamaModels.length}>
-            {!p.ollamaModels.length && <option value="">{p.tools ? tr('No tool-calling models') : tr('No models')}</option>}
-            {p.ollamaModels.map(m => <option key={m.name} value={m.name}>{m.name.startsWith('mlx:') ? `${m.name.slice(m.name.lastIndexOf('/') + 1)} · MLX` : m.name}{m.capabilities.includes('vision') ? tr(' · sees') : ''}</option>)}
-          </select>
+          <div className="engine-model-selects">
+            <select aria-label={tr('Ollama model')} value={p.ollamaModel} onChange={e => p.setOllamaModel(e.target.value)} disabled={disabled || !p.ollamaModels.length}>
+              {!p.ollamaModels.length && <option value="">{p.tools ? tr('No tool-calling models') : tr('No models')}</option>}
+              {p.ollamaModels.map(m => <option key={m.name} value={m.name}>{m.name.startsWith('mlx:') ? `${m.name.slice(m.name.lastIndexOf('/') + 1)} · MLX` : m.name}{m.capabilities.includes('vision') ? tr(' · sees') : ''}</option>)}
+            </select>
+          </div>
         )}
-        <span className={`conn ${connection.state}`} title={connection.error}>
-          {connection.state === 'ok'
-            ? `${label} ${connection.version ?? ''}${connection.account ? ` · ${connection.account}` : ''}`
-            : connection.state === 'checking' ? tr('Checking…')
-            : connection.state === 'limited' ? `${label} ${tr('is out of allowance')}`
-            : connection.state === 'login' ? `${label} ${tr('is signed out')}` : `${label} ${tr('unavailable')}`}
-        </span>
-        {connection.state === 'ok' && connection.limits && isClaude(p.engine) && (
-          <span className="conn" title={tr('Share of the plan\'s allowance used')}>{tr('5 h')} {pct(connection.limits.session)} · {tr('week')} {pct(connection.limits.week)}</span>
-        )}
-        <button type="button" className="eng-refresh" onClick={p.refresh} title={tr('Check the providers again')} aria-label={tr('Check the providers again')}>↻</button>
+
+        <div className="engine-meta-row">
+          <span className={`conn ${connection.state}`} title={connection.error}>
+            {connection.state === 'ok'
+              ? `${connection.version ?? ''}${connection.account ? ` · ${connection.account}` : ''}`
+              : connection.state === 'checking' ? tr('Checking…')
+              : connection.state === 'limited' ? tr('Out of allowance')
+              : connection.state === 'login' ? tr('Signed out') : tr('Unavailable')}
+          </span>
+          {connection.state === 'ok' && connection.limits && isClaude(p.engine) && (
+            <span className="conn" title={tr('Share of the plan\'s allowance used')}>{tr('5 h')} {pct(connection.limits.session)} · {tr('week')} {pct(connection.limits.week)}</span>
+          )}
+          {connection.state === 'ok' && p.engine !== 'ollama' && (
+            <button
+              type="button"
+              className="eng-auth-trigger"
+              onClick={() => setAuthModal(p.engine as ProviderStatus['id'])}
+              title={tr('Switch account or re-authenticate')}
+            >
+              🔑 {tr('Auth')}
+            </button>
+          )}
+          <button type="button" className="eng-refresh" onClick={p.refresh} title={tr('Check the providers again')} aria-label={tr('Check the providers again')}>↻</button>
+        </div>
       </div>
+
       {p.claudeTooOld && <p className="error">{tr('This Claude Code is too old for')} {p.claudeModel}{tr('. Update it, or pick another model.')}</p>}
       {connection.state === 'limited' && <p className="error">{connection.error ?? tr('The allowance is used up for now.')} {tr('Pick another engine, or wait for it to reset.')}</p>}
+
       {fixable && (
-        <div className="eng-fix">
-          <p className="hint">{connection.error}</p>
-          <button type="button" onClick={() => p.signIn(p.engine)} disabled={disabled || connection.waiting}>{connection.waiting ? tr('Waiting for sign-in…') : action}</button>
-          {connection.command && <p className="hint">{tr('Or run this in a terminal:')} <code>{connection.command}</code></p>}
+        <div className="engine-auth-banner">
+          <div className="engine-auth-banner-info">
+            <span className="engine-auth-banner-title">
+              {label} {connection.state === 'login' ? tr('is not signed in') : tr('needs setup')}
+            </span>
+            <span className="engine-auth-banner-desc">
+              {connection.error || tr('Dedicated account for this app, isolated from your terminal.')}
+            </span>
+          </div>
+          <button
+            type="button"
+            className="engine-auth-banner-btn"
+            onClick={() => setAuthModal(p.engine as ProviderStatus['id'])}
+          >
+            🔑 {action}
+          </button>
         </div>
       )}
+
+      {fixable && connection.command && (
+        <details className="engine-terminal-collapse">
+          <summary>{tr('Terminal command fallback')}</summary>
+          <code>{connection.command}</code>
+        </details>
+      )}
+
       {connection.state === 'down' && p.engine === 'ollama' && connection.error && <p className="hint">{connection.error}</p>}
-    </>
+
+      {authModal && (
+        <ProviderAuthModal
+          id={authModal}
+          onClose={() => setAuthModal(null)}
+          onSuccess={() => {
+            p.refresh();
+          }}
+        />
+      )}
+    </div>
   );
 }
 

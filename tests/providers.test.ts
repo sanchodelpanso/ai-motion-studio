@@ -41,11 +41,14 @@ test('a run that fails on a limit marks the provider until a later run succeeds'
 test('sign-in commands are fixed per provider, and quote a path with spaces', () => {
   assert.equal(loginCommand('codex').endsWith(' login'), true);
   assert.match(loginCommand('claude'), / auth login$/);
-  assert.match(loginCommand('claude-docker'), /npm run claude:docker$/);
+  assert.match(loginCommand('claude-docker'), /auth login$/);
+  process.env.CLAUDE_FORCE_DOCKER = '1';
+  try { assert.match(loginCommand('claude-docker'), /npm run claude:docker$/); }
+  finally { delete process.env.CLAUDE_FORCE_DOCKER; }
   assert.match(loginCommand('gemini'), /Login with Google/);
   const keep = process.env.CODEX_BIN;
   process.env.CODEX_BIN = "/opt/it's here/codex";
-  try { assert.equal(loginCommand('codex'), `'/opt/it'\\''s here/codex' login`); }
+  try { assert.match(loginCommand('codex'), /'\/opt\/it'\\''s here\/codex' login$/); }
   finally { if (keep === undefined) delete process.env.CODEX_BIN; else process.env.CODEX_BIN = keep; }
 });
 
@@ -59,8 +62,8 @@ test('a provider whose CLI is missing is reported as missing, with the way to fi
     assert.match(by.codex.detail!, /not found/);
     assert.equal(by.gemini.state, 'missing');
     assert.match(by.gemini.detail!, /not installed/);
-    assert.match(by.gemini.command!, /npm i -g @google\/gemini-cli/);
-    assert.deepEqual(PROVIDER_IDS, ['codex', 'gemini', 'claude', 'claude-docker']);
+    assert.match(by.gemini.command!, /antigravity\.google\/cli\/install\.sh/);
+    assert.deepEqual(PROVIDER_IDS, ['codex', 'gemini', 'claude']);
     assert.ok(by.codex.command);
   } finally {
     if (keep.c === undefined) delete process.env.CODEX_BIN; else process.env.CODEX_BIN = keep.c;

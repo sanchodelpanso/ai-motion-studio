@@ -118,6 +118,13 @@
         "filter": [
           "**/*"
         ]
+      },
+      {
+        "from": "electron/stage/${os}-${arch}/bin",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
       }
     ],
     "npmRebuild": false,

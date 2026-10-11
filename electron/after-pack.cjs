@@ -1,6 +1,6 @@
 // electron-builder leaves node_modules out of extraResources whatever the filter says, so the studio's (installed
 // for the target by scripts/stage-app.mjs) is copied in here, after packing and before signing.
-const { cpSync, existsSync } = require('node:fs');
+const { cpSync, existsSync, readdirSync, chmodSync } = require('node:fs');
 const path = require('node:path');
 const { Arch } = require('builder-util');
 
@@ -12,4 +12,11 @@ exports.default = async function afterPack(context) {
     ? path.join(context.appOutDir, `${context.packager.appInfo.productFilename}.app`, 'Contents', 'Resources')
     : path.join(context.appOutDir, 'resources');
   cpSync(from, path.join(resources, 'studio', 'node_modules'), { recursive: true, verbatimSymlinks: true });
+
+  const binDir = path.join(resources, 'bin');
+  if (existsSync(binDir) && process.platform !== 'win32') {
+    for (const file of readdirSync(binDir)) {
+      try { chmodSync(path.join(binDir, file), 0o755); } catch { /* ignore */ }
+    }
+  }
 };

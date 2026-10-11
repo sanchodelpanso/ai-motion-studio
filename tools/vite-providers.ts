@@ -1,5 +1,6 @@
 import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
+import { cancelAuthSession, getAuthSession, sendAuthSessionInput, startAuthSession, type ProviderId } from './auth-session.ts';
 import { PROVIDER_IDS, openLogin, providerStatuses } from './providers.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 
@@ -16,10 +17,16 @@ export function providersApi(): Plugin {
     name: 'cs-motion-providers',
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
-        const [pathname, query = ''] = (req.url ?? '').split('?');
+        const [pathname, rawQuery = ''] = (req.url ?? '').split('?');
         if (!pathname.startsWith('/api/providers/')) return next();
         if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });
-        if (pathname === '/api/providers/status' && req.method === 'GET') return reply(res, 200, await providerStatuses(query.includes('fresh=1')));
+
+        const params = new URLSearchParams(rawQuery);
+
+        if (pathname === '/api/providers/status' && req.method === 'GET') {
+          return reply(res, 200, await providerStatuses(rawQuery.includes('fresh=1')));
+        }
+
         if (pathname === '/api/providers/login' && req.method === 'POST') {
           let body: { id?: unknown };
           try { body = JSON.parse(await readBody(req)); } catch (e) { return reply(res, 400, { error: (e as Error).message }); }
@@ -27,6 +34,68 @@ export function providersApi(): Plugin {
           if (!id) return reply(res, 400, { error: `Choose one of ${IDS.join(', ')}.` });
           return reply(res, 200, await openLogin(id));
         }
+
+        if (pathname === '/api/providers/auth/start' && req.method === 'POST') {
+          let body: { id?: unknown };
+          try { body = JSON.parse(await readBody(req)); } catch (e) { return reply(res, 400, { error: (e as Error).message }); }
+          const id = IDS.find(i => i === body.id) as ProviderId | undefined;
+          if (!id) return reply(res, 400, { error: `Choose one of ${IDS.join(', ')}.` });
+          return reply(res, 200, startAuthSession(id));
+        }
+
+        if (pathname === '/api/providers/auth/input' && req.method === 'POST') {
+          let body: { id?: unknown; input?: unknown };
+          try { body = JSON.parse(await readBody(req)); } catch (e) { return reply(res, 400, { error: (e as Error).message }); }
+          const id = IDS.find(i => i === body.id) as ProviderId | undefined;
+          if (!id || typeof body.input !== 'string') return reply(res, 400, { error: 'Invalid id or input string' });
+          try {
+            return reply(res, 200, sendAuthSessionInput(id, body.input));
+          } catch (e) {
+            return reply(res, 400, { error: (e as Error).message });
+          }
+        }
+
+        if (pathname === '/api/providers/auth/cancel' && req.method === 'POST') {
+          let body: { id?: unknown };
+          try { body = JSON.parse(await readBody(req)); } catch (e) { return reply(res, 400, { error: (e as Error).message }); }
+          const id = IDS.find(i => i === body.id) as ProviderId | undefined;
+          if (!id) return reply(res, 400, { error: `Choose one of ${IDS.join(', ')}.` });
+          return reply(res, 200, cancelAuthSession(id));
+        }
+
+        if (pathname === '/api/providers/auth/poll' && req.method === 'GET') {
+          const id = params.get('id') as ProviderId | null;
+          if (!id || !IDS.includes(id)) return reply(res, 400, { error: `Choose one of ${IDS.join(', ')}.` });
+          const session = getAuthSession(id);
+          if (!session) return reply(res, 404, { error: 'No active session' });
+          return reply(res, 200, session.getState());
+        }
+
+        if (pathname === '/api/providers/auth/stream' && req.method === 'GET') {
+          const id = params.get('id') as ProviderId | null;
+          if (!id || !IDS.includes(id)) return reply(res, 400, { error: `Choose one of ${IDS.join(', ')}.` });
+          const session = getAuthSession(id);
+          if (!session) return reply(res, 404, { error: 'No active session' });
+
+          res.writeHead(200, {
+            'Content-Type': 'text/event-stream',
+            'Cache-Control': 'no-cache',
+            Connection: 'keep-alive',
+          });
+
+          const unsubscribe = session.subscribe({
+            onUpdate(state) {
+              res.write(`data: ${JSON.stringify(state)}\n\n`);
+            },
+            onChunk(chunk) {
+              res.write(`event: chunk\ndata: ${JSON.stringify({ chunk })}\n\n`);
+            },
+          });
+
+          req.on('close', () => { unsubscribe(); });
+          return;
+        }
+
         return reply(res, 404, { error: 'Not found' });
       });
     },

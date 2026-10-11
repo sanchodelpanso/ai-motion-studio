@@ -8,10 +8,13 @@ export interface GeminiModel { id: string; label: string; note: string }
 /** Which models a sign-in may use depends on the plan, so "default" lets the CLI choose and is the safe pick. */
 export const GEMINI_MODELS: readonly GeminiModel[] = [
   { id: GEMINI_DEFAULT_MODEL, label: 'Gemini default', note: 'the CLI chooses' },
+  { id: 'gemini-3.1-pro-high', label: 'Gemini 3.1 Pro (High)', note: 'most capable reasoning' },
+  { id: 'gemini-3.8-flash-high', label: 'Gemini 3.8 Flash (High)', note: 'newest, fast reasoning' },
+  { id: 'gemini-3.7-flash-high', label: 'Gemini 3.7 Flash (High)', note: 'balanced, fast' },
   { id: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro', note: 'stable, strong' },
   { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', note: 'fast, cheap' },
-  { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro', note: 'preview, most capable' },
-  { id: 'gemini-3-flash-preview', label: 'Gemini 3 Flash', note: 'preview, fast' },
+  { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro (Preview)', note: 'preview, most capable' },
+  { id: 'gemini-3-flash-preview', label: 'Gemini 3 Flash (Preview)', note: 'preview, fast' },
 ];
 
 export type GeminiTurn = CodexTurn;

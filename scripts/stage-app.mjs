@@ -5,7 +5,7 @@
 //
 //   node scripts/stage-app.mjs mac arm64 | mac x64 | win x64
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,7 +18,7 @@ if (!NPM_OS || !['arm64', 'x64'].includes(arch)) {
 }
 
 const out = path.join(ROOT, 'electron', 'stage', `${os}-${arch}`);
-const studio = path.join(out, 'studio'), seed = path.join(out, 'seed');
+const studio = path.join(out, 'studio'), seed = path.join(out, 'seed'), binOut = path.join(out, 'bin');
 
 /** The code and pages. Tests come along with their folders; nothing reads them. */
 const CODE = ['tools', 'src', 'mcp', 'public', 'library/skills', 'vite.config.ts', 'tsconfig.json', 'package-lock.json',
@@ -33,9 +33,25 @@ const skip = src => /[\\/](\.history|\.DS_Store|__pycache__|\.venv)([\\/]|$)/.te
 rmSync(out, { recursive: true, force: true });
 mkdirSync(studio, { recursive: true });
 mkdirSync(seed, { recursive: true });
+mkdirSync(binOut, { recursive: true });
 
 for (const p of CODE) cpSync(path.join(ROOT, p), path.join(studio, p), { recursive: true, filter: s => !skip(s) });
 for (const p of SEED) if (existsSync(path.join(ROOT, p))) cpSync(path.join(ROOT, p), path.join(seed, p), { recursive: true, filter: s => !skip(s) });
+
+// Stage bundled CLI binaries (claude, codex, agy) so users do not need to install anything else
+const BINS = ['claude', 'codex', 'agy'];
+for (const b of BINS) {
+  const local = path.join(ROOT, 'bin', b);
+  const localExe = path.join(ROOT, 'bin', `${b}.exe`);
+  const homeBin = path.join(process.env.HOME || '', '.local', 'bin', b);
+  const brewBin = path.join('/opt/homebrew/bin', b);
+  const src = [local, localExe, homeBin, brewBin].find(p => existsSync(p));
+  if (src) {
+    console.log(`Staging CLI binary ${b} from ${src}…`);
+    cpSync(src, path.join(binOut, b), { recursive: true, dereference: true });
+    try { chmodSync(path.join(binOut, b), 0o755); } catch { /* ignore */ }
+  }
+}
 
 const pkg = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const lock = JSON.parse(readFileSync(path.join(ROOT, 'package-lock.json'), 'utf8'));

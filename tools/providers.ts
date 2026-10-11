@@ -13,21 +13,24 @@ import { codexBin, codexStatus } from './codex-cli.ts';
 import { geminiBin, geminiStatus } from './gemini-cli.ts';
 import { limitedNow } from './provider-health.ts';
 import { ROOT } from './scene-store.ts';
+import { getAppAuthDir, isDockerPreferred } from './cli-binaries.ts';
 
 type Id = ProviderStatus['id'];
 const sh = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`;
 
 /** The command that signs a provider in (or, for Docker, sets everything up and signs in). */
 export const loginCommand = (id: Id): string => ({
-  claude: `${sh(claudeBin())} auth login`,
-  'claude-docker': `cd ${sh(ROOT)} && npm run claude:docker`,
-  codex: `${sh(codexBin())} login`,
-  gemini: `command -v ${sh(geminiBin())} >/dev/null || npm i -g @google/gemini-cli; echo 'Choose "Login with Google", finish in the browser, then type /quit.'; ${sh(geminiBin())}`,
+  claude: `CLAUDE_CONFIG_DIR=${sh(getAppAuthDir('claude'))} ${sh(claudeBin())} auth login`,
+  'claude-docker': isDockerPreferred()
+    ? `cd ${sh(ROOT)} && npm run claude:docker`
+    : `CLAUDE_CONFIG_DIR=${sh(getAppAuthDir('claude'))} ${sh(claudeBin())} auth login`,
+  codex: `CODEX_HOME=${sh(getAppAuthDir('codex'))} ${sh(codexBin())} login`,
+  gemini: `command -v ${sh(geminiBin())} >/dev/null || curl -fsSL https://antigravity.google/cli/install.sh | bash; echo 'Choose "Login with Google", finish in the browser, then type /quit.'; HOME=${sh(getAppAuthDir('gemini'))} ${sh(geminiBin())}`,
 })[id];
 
-function run(bin: string, args: string[], timeout = 15_000) {
+function run(bin: string, args: string[], timeout = 15_000, extraEnv: Record<string, string> = {}) {
   return new Promise<{ code: number; stdout: string; stderr: string; missing: boolean }>(resolve => {
-    execFile(bin, args, { timeout, maxBuffer: 4 * 1024 * 1024, env: { ...process.env, CLAUDECODE: undefined } as NodeJS.ProcessEnv }, (error, stdout, stderr) => {
+    execFile(bin, args, { timeout, maxBuffer: 4 * 1024 * 1024, env: { ...process.env, CLAUDECODE: undefined, ...extraEnv } as NodeJS.ProcessEnv }, (error, stdout, stderr) => {
       const code = error ? (typeof (error as { code?: unknown }).code === 'number' ? (error as unknown as { code: number }).code : 1) : 0;
       resolve({ code, stdout, stderr, missing: (error as NodeJS.ErrnoException | null)?.code === 'ENOENT' });
     });
@@ -44,7 +47,7 @@ const limitCache = new Map<string, { at: number; value: ProviderLimits | null }>
 async function limitsFor(id: 'claude' | 'claude-docker', fresh: boolean): Promise<ProviderLimits | null> {
   const hit = limitCache.get(id);
   if (hit && !fresh && Date.now() - hit.at < 5 * 60_000) return hit.value;
-  const value = await probeLimits(id === 'claude-docker');
+  const value = await probeLimits(false);
   limitCache.set(id, { at: Date.now(), value });
   return value;
 }
@@ -56,25 +59,12 @@ const resetText = (l: ProviderLimits) => {
 
 async function claudeProvider(id: 'claude' | 'claude-docker', fresh: boolean): Promise<ProviderStatus> {
   const base = { id, command: loginCommand(id), canOpenTerminal: process.platform === 'darwin' };
-  const docker = id === 'claude-docker';
-  let version: string | undefined;
-  if (docker) {
-    const info = await run('docker', ['info', '--format', '{{.ServerVersion}}'], 10_000);
-    if (info.missing) return { ...base, state: 'missing', detail: 'Docker is not installed.' };
-    if (info.code !== 0) return { ...base, state: 'down', detail: 'Docker is not running. Start Docker Desktop, or press Set up.' };
-    if ((await run('docker', ['image', 'inspect', DOCKER_IMAGE()], 10_000)).code !== 0) return { ...base, state: 'missing', detail: 'The container image is not built yet. Press Set up.' };
-    const v = await run('docker', ['run', '--rm', '-v', `${DOCKER_VOLUME()}:/home/node/.claude`, DOCKER_IMAGE(), '--version'], 60_000);
-    version = v.stdout.trim().split(/\s+/)[0] || undefined;
-  } else {
-    const s = await claudeStatus();
-    if (!s.available) return { ...base, state: 'missing', detail: s.error };
-    version = s.version;
-  }
-  const auth = docker
-    ? await run('docker', ['run', '--rm', '-v', `${DOCKER_VOLUME()}:/home/node/.claude`, DOCKER_IMAGE(), 'auth', 'status'], 60_000)
-    : await run(claudeBin(), ['auth', 'status']);
+  const s = await claudeStatus(false);
+  if (!s.available) return { ...base, state: 'missing', detail: s.error };
+  const version = s.version;
+  const auth = await run(claudeBin(), ['auth', 'status'], 15_000, { CLAUDE_CONFIG_DIR: getAppAuthDir('claude') });
   const who = authOf(auth.stdout);
-  if (!who.loggedIn) return { ...base, state: 'login', ...(version && { version }), detail: docker ? 'The container account is not signed in. Press Sign in.' : 'Claude Code is not signed in on this machine. Press Sign in.' };
+  if (!who.loggedIn) return { ...base, state: 'login', ...(version && { version }), detail: 'Claude is not signed in. Press Sign in.' };
   const seen = limitedNow(id);
   const limits = await limitsFor(id, fresh);
   const out = (state: ProviderState, detail?: string): ProviderStatus => ({ ...base, state, ...(version && { version }), ...(who.account && { account: who.account }), ...(limits && { limits }), ...(detail && { detail }) });
@@ -95,16 +85,17 @@ async function codexProvider(): Promise<ProviderStatus> {
   return { ...base, state: seen ? 'limited' : 'ready', ...(s.version && { version: s.version }), ...(account && { account }), ...(seen && { detail: seen.message }) };
 }
 
-/** Gemini has no `status` command; a sign-in is a credentials file (or an API key / Vertex variable). */
-export function geminiSignedIn(env = process.env, home = os.homedir()) {
+/** Gemini / Antigravity CLI sign-in: credentials file in app auth directory or API key / Vertex variable. */
+export function geminiSignedIn(env = process.env, home = getAppAuthDir('gemini')) {
   return !!(env.GEMINI_API_KEY || env.GOOGLE_API_KEY || env.GOOGLE_GENAI_USE_VERTEXAI || env.GOOGLE_GENAI_USE_GCA
-    || existsSync(path.join(home, '.gemini', 'oauth_creds.json')));
+    || existsSync(path.join(home, '.gemini', 'oauth_creds.json'))
+    || existsSync(path.join(home, '.gemini', 'google_accounts.json')));
 }
 async function geminiProvider(): Promise<ProviderStatus> {
   const base = { id: 'gemini' as const, command: loginCommand('gemini'), canOpenTerminal: process.platform === 'darwin' };
   const s = await geminiStatus();
-  if (!s.available) return { ...base, state: 'missing', detail: 'Gemini CLI is not installed. Press Set up to install it and sign in.' };
-  if (!geminiSignedIn()) return { ...base, state: 'login', ...(s.version && { version: s.version }), detail: 'Gemini CLI is not signed in. Press Sign in.' };
+  if (!s.available) return { ...base, state: 'missing', detail: 'Antigravity CLI is not installed. Press Set up to install it and sign in.' };
+  if (!geminiSignedIn()) return { ...base, state: 'login', ...(s.version && { version: s.version }), detail: 'Antigravity CLI is not signed in. Press Sign in.' };
   const seen = limitedNow('gemini');
   return { ...base, state: seen ? 'limited' : 'ready', ...(s.version && { version: s.version }), ...(seen && { detail: seen.message }) };
 }
@@ -131,7 +122,7 @@ export function providerStatus(id: Id, fresh = false): Promise<ProviderStatus> {
 }
 
 /** All CLI providers, in the order the picker lists them. */
-export const PROVIDER_IDS: readonly Id[] = ['codex', 'gemini', 'claude', 'claude-docker'];
+export const PROVIDER_IDS: readonly Id[] = ['codex', 'gemini', 'claude'];
 export const providerStatuses = (fresh = false) => Promise.all(PROVIDER_IDS.map(id => providerStatus(id, fresh)));
 
 /** Open a terminal window running the provider's sign-in. Returns the command either way, for the UI to show. */

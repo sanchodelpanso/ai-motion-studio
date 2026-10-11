@@ -9,8 +9,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { CLAUDE_EFFORTS, toClaudeTurn, type ClaudeEffort, type ClaudeLimits, type ClaudeStatus, type ClaudeStreamEvent, type ClaudeTurn } from '../src/agents/claude.ts';
 import type { ChatClient, ChatRequest, ChatResult } from '../src/agents/ollama.ts';
+import { getAppAuthDir, isDockerPreferred, resolveCliBin } from './cli-binaries.ts';
 
-export const claudeBin = () => process.env.CLAUDE_BIN || 'claude';
+export const claudeBin = () => resolveCliBin('claude');
 const WORKDIR = path.join(os.tmpdir(), 'cs-motion-claude');
 const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
 /** Per-call spending cap passed to the CLI (override with CLAUDE_MAX_BUDGET_USD). */
@@ -20,19 +21,19 @@ export const DOCKER_IMAGE = () => process.env.CLAUDE_DOCKER_IMAGE || 'cs-motion-
 export const DOCKER_VOLUME = () => process.env.CLAUDE_DOCKER_VOLUME || 'cs-motion-claude-auth';
 
 /**
- * `docker`: run the CLI in the container, whose credentials live in a named volume (a second account,
- * separate from the host login). It is chosen per request, so both accounts can work at once.
+ * `docker`: run the CLI with the app-isolated credentials (or in Docker container if CLAUDE_FORCE_DOCKER=1).
+ * When running natively, it sets CLAUDE_CONFIG_DIR to the app's isolated profile directory, keeping it separate
+ * from the host's global CLI account without requiring Docker.
  */
 export function claudeCommand(docker = false): { bin: string; prefix: string[] } {
-  if (!docker) return { bin: claudeBin(), prefix: [] };
+  if (!docker || !isDockerPreferred()) return { bin: claudeBin(), prefix: [] };
   const image = DOCKER_IMAGE(), volume = DOCKER_VOLUME();
   const env = ['CLAUDE_CODE_MAX_OUTPUT_TOKENS'].filter(k => process.env[k]).flatMap(k => ['-e', k]);
-  // host.docker.internal is how an MCP bridge on the host is reached (see mcp-bridge.ts); Docker Desktop has it built in.
   return { bin: process.env.CLAUDE_DOCKER_BIN || 'docker', prefix: ['run', '--rm', '-i', '--init', '--add-host', 'host.docker.internal:host-gateway', '-v', `${volume}:/home/node/.claude`, ...env, image] };
 }
 
 /** Which login a request used, for the usage log. */
-export const usageAccount = (docker: boolean) => docker ? DOCKER_VOLUME() : 'host';
+export const usageAccount = (docker: boolean) => docker ? (isDockerPreferred() ? DOCKER_VOLUME() : 'app-profile') : 'host';
 
 // Variables that describe an enclosing Claude Code session. When the dev server is started from inside
 // Claude Code they would confuse the child; auth and config variables are kept.
@@ -42,16 +43,19 @@ const SESSION_VARS = [
   'CLAUDE_AGENT_SDK_VERSION', 'CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING', 'CLAUDE_CODE_ENABLE_TASKS',
 ];
 
-function childEnv() {
+export function childEnv(docker = false) {
   const env = { ...process.env };
   for (const key of SESSION_VARS) delete env[key];
+  if (!docker || !isDockerPreferred()) {
+    env.CLAUDE_CONFIG_DIR = getAppAuthDir('claude');
+  }
   return env;
 }
 
-export function claudeStatus(): Promise<ClaudeStatus> {
+export function claudeStatus(docker = false): Promise<ClaudeStatus> {
   return new Promise(resolve => {
-    const { bin, prefix } = claudeCommand();
-    execFile(bin, [...prefix, '--version'], { timeout: 15_000, env: childEnv() }, (error, stdout, stderr) => {
+    const { bin, prefix } = claudeCommand(docker);
+    execFile(bin, [...prefix, '--version'], { timeout: 15_000, env: childEnv(docker) }, (error, stdout, stderr) => {
       if (error) {
         const missing = (error as NodeJS.ErrnoException).code === 'ENOENT';
         resolve({ available: false, error: missing ? `"${claudeBin()}" was not found. Install Claude Code, or set CLAUDE_BIN to its path.` : (stderr || error.message).trim() });
@@ -86,7 +90,7 @@ export async function probeLimits(docker = false): Promise<ClaudeLimits | null> 
   await mkdir(WORKDIR, { recursive: true });
   return new Promise(resolve => {
     const { bin, prefix } = claudeCommand(docker);
-    const child = spawn(bin, [...prefix, '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--model', 'claude-haiku-4-5-20251001', '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence'], { cwd: WORKDIR, env: childEnv(), stdio: ['pipe', 'pipe', 'ignore'] });
+    const child = spawn(bin, [...prefix, '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--model', 'claude-haiku-4-5-20251001', '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence'], { cwd: WORKDIR, env: childEnv(docker), stdio: ['pipe', 'pipe', 'ignore'] });
     let buffer = '', done = false;
     const end = (v: ClaudeLimits | null) => { if (done) return; done = true; child.kill('SIGTERM'); resolve(v); };
     const timer = setTimeout(() => end(null), 60_000);
@@ -113,7 +117,7 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
   await mkdir(WORKDIR, { recursive: true });
   const started = performance.now();
   return tracked(opts.docker ? 'claude-docker' : 'claude', new Promise<Done>((resolve, reject) => {
-    const child = spawn(bin, [...prefix, ...args], { cwd: WORKDIR, env: childEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(bin, [...prefix, ...args], { cwd: WORKDIR, env: childEnv(opts.docker), stdio: ['pipe', 'pipe', 'pipe'] });
     let buffer = '', stderr = '', settled = false, thinking = false, limits: ClaudeLimits | undefined;
     const finish = (fn: () => void) => { if (!settled) { settled = true; fn(); } };
     const onAbort = () => { child.kill('SIGTERM'); finish(() => reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' }))); };
