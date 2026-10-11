@@ -1,0 +1,684 @@
+{
+ "sg": 1,
+ "id": "the-b-tree-path",
+ "title": "The B-tree path",
+ "look": "two-ink-riso-v1",
+ "duration": 6,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "camera",
+    "note": "holds, then drifts down-right and pushes in on the record",
+    "camera": {
+     "at": [
+      800,
+      450
+     ],
+     "zoom": 1
+    },
+    "anim": [
+     {
+      "keys": {
+       "camera.at": [
+        [
+         0,
+         [
+          800,
+          450
+         ]
+        ],
+        [
+         4.2,
+         [
+          800,
+          450
+         ],
+         "eio"
+        ],
+        [
+         5.6,
+         [
+          860,
+          500
+         ],
+         "eio"
+        ]
+       ],
+       "camera.zoom": [
+        [
+         0,
+         1
+        ],
+        [
+         4.2,
+         1,
+         "eio"
+        ],
+        [
+         5.6,
+         1.08,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "edge-root-0",
+    "note": "root's left pointer to the left child page",
+    "use": "pipe",
+    "at": [
+     744,
+     279
+    ],
+    "layer": -2,
+    "props": {
+     "x1": -364,
+     "y1": 162,
+     "lw": 4,
+     "p": 0
+    }
+   },
+   {
+    "id": "edge-root-1",
+    "note": "root's middle pointer to the middle child page",
+    "use": "pipe",
+    "at": [
+     800,
+     279
+    ],
+    "layer": -2,
+    "props": {
+     "x1": 0,
+     "y1": 162,
+     "lw": 4,
+     "p": 0
+    }
+   },
+   {
+    "id": "edge-root-2",
+    "note": "root's right pointer to the right child page",
+    "use": "pipe",
+    "at": [
+     856,
+     279
+    ],
+    "layer": -2,
+    "props": {
+     "x1": 364,
+     "y1": 162,
+     "lw": 4,
+     "p": 0
+    }
+   },
+   {
+    "id": "edge-mid-0",
+    "note": "middle page to the left leaf",
+    "use": "pipe",
+    "at": [
+     744,
+     499
+    ],
+    "layer": -2,
+    "props": {
+     "x1": -184,
+     "y1": 152,
+     "lw": 4,
+     "p": 0
+    }
+   },
+   {
+    "id": "edge-mid-1",
+    "note": "middle page to the middle leaf",
+    "use": "pipe",
+    "at": [
+     800,
+     499
+    ],
+    "layer": -2,
+    "props": {
+     "x1": 0,
+     "y1": 152,
+     "lw": 4,
+     "p": 0
+    }
+   },
+   {
+    "id": "edge-mid-2",
+    "note": "middle page to the right leaf",
+    "use": "pipe",
+    "at": [
+     856,
+     499
+    ],
+    "layer": -2,
+    "props": {
+     "x1": 184,
+     "y1": 152,
+     "lw": 4,
+     "p": 0
+    }
+   },
+   {
+    "id": "edges-in",
+    "note": "each level's edges draw on, staggered",
+    "clip": {
+     "targets": [],
+     "at": 0
+    },
+    "children": [
+     {
+      "clip": {
+       "targets": [
+        "edge-root-0",
+        "edge-root-1",
+        "edge-root-2"
+       ],
+       "at": 0.35,
+       "stagger": 0.08,
+       "anim": [
+        {
+         "draw": [
+          0,
+          0.5
+         ],
+         "ease": "eio"
+        }
+       ]
+      }
+     },
+     {
+      "clip": {
+       "targets": [
+        "edge-mid-0",
+        "edge-mid-1",
+        "edge-mid-2"
+       ],
+       "at": 0.75,
+       "stagger": 0.08,
+       "anim": [
+        {
+         "draw": [
+          0,
+          0.5
+         ],
+         "ease": "eio"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "stubs",
+    "note": "dotted stubs hinting at more tree under the side pages",
+    "layer": -2,
+    "repeat": {
+     "count": 2,
+     "as": "j"
+    },
+    "if": "eout(seg(t,1+j*0.1,1.5+j*0.1)) > 0",
+    "shape": {
+     "kind": "path",
+     "d": [
+      [
+       "M",
+       "380+j*840-40",
+       499
+      ],
+      [
+       "L",
+       "380+j*840-40*(1+eout(seg(t,1+j*0.1,1.5+j*0.1)))",
+       "499+90*eout(seg(t,1+j*0.1,1.5+j*0.1))"
+      ],
+      [
+       "M",
+       "380+j*840+40",
+       499
+      ],
+      [
+       "L",
+       "380+j*840+40*(1+eout(seg(t,1+j*0.1,1.5+j*0.1)))",
+       "499+90*eout(seg(t,1+j*0.1,1.5+j*0.1))"
+      ]
+     ]
+    },
+    "style": {
+     "stroke": "ink",
+     "width": 3,
+     "dash": [
+      2,
+      8
+     ],
+     "cap": "round"
+    }
+   },
+   {
+    "id": "live-1",
+    "note": "the live path, root to middle page, in vermilion",
+    "use": "pipe",
+    "at": [
+     800,
+     279
+    ],
+    "layer": -1,
+    "props": {
+     "x1": 0,
+     "y1": 162,
+     "lw": 9,
+     "on": 1,
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       3,
+       3.8
+      ],
+      "ease": "eio"
+     }
+    ]
+   },
+   {
+    "id": "live-2",
+    "note": "the live path, middle page to the leaf, in vermilion",
+    "use": "pipe",
+    "at": [
+     800,
+     499
+    ],
+    "layer": -1,
+    "props": {
+     "x1": 0,
+     "y1": 152,
+     "lw": 9,
+     "on": 1,
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       3.9,
+       4.6
+      ],
+      "ease": "eio"
+     }
+    ]
+   },
+   {
+    "id": "page-root",
+    "note": "root page 30 | 60, bobbing",
+    "use": "page",
+    "at": [
+     800,
+     250
+    ],
+    "props": {
+     "n": 2,
+     "k0": "30",
+     "k1": "60"
+    },
+    "anim": [
+     {
+      "pop": 0.05
+     },
+     {
+      "wave": {
+       "prop": "y",
+       "amp": 2,
+       "freq": 1.4,
+       "phase": 0
+      }
+     }
+    ]
+   },
+   {
+    "id": "page-k0",
+    "note": "child page 10 | 20",
+    "use": "page",
+    "at": [
+     380,
+     470
+    ],
+    "props": {
+     "n": 2,
+     "k0": "10",
+     "k1": "20"
+    },
+    "anim": [
+     {
+      "wave": {
+       "prop": "y",
+       "amp": 2,
+       "freq": 1.4,
+       "phase": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "page-k1",
+    "note": "child page 40 | 45, on the path",
+    "use": "page",
+    "at": [
+     800,
+     470
+    ],
+    "props": {
+     "n": 2,
+     "k0": "40",
+     "k1": "45"
+    },
+    "anim": [
+     {
+      "wave": {
+       "prop": "y",
+       "amp": 2,
+       "freq": 1.4,
+       "phase": 2
+      }
+     }
+    ]
+   },
+   {
+    "id": "page-k2",
+    "note": "child page 70 | 85",
+    "use": "page",
+    "at": [
+     1220,
+     470
+    ],
+    "props": {
+     "n": 2,
+     "k0": "70",
+     "k1": "85"
+    },
+    "anim": [
+     {
+      "wave": {
+       "prop": "y",
+       "amp": 2,
+       "freq": 1.4,
+       "phase": 3
+      }
+     }
+    ]
+   },
+   {
+    "id": "page-l0",
+    "note": "leaf 33 | 36 | 38",
+    "use": "page",
+    "at": [
+     560,
+     680
+    ],
+    "props": {
+     "n": 3,
+     "k0": "33",
+     "k1": "36",
+     "k2": "38"
+    },
+    "anim": [
+     {
+      "wave": {
+       "prop": "y",
+       "amp": 2,
+       "freq": 1.4,
+       "phase": 4
+      }
+     }
+    ]
+   },
+   {
+    "id": "page-l1",
+    "note": "leaf 41 | 42 | 44; key 42 lights up when the path arrives",
+    "use": "page",
+    "at": [
+     800,
+     680
+    ],
+    "props": {
+     "n": 3,
+     "k0": "41",
+     "k1": "42",
+     "k2": "44",
+     "hl": "t>=4.6?1:-1"
+    },
+    "anim": [
+     {
+      "wave": {
+       "prop": "y",
+       "amp": 2,
+       "freq": 1.4,
+       "phase": 5
+      }
+     }
+    ]
+   },
+   {
+    "id": "page-l2",
+    "note": "leaf 46 | 47 | 49",
+    "use": "page",
+    "at": [
+     1040,
+     680
+    ],
+    "props": {
+     "n": 3,
+     "k0": "46",
+     "k1": "47",
+     "k2": "49"
+    },
+    "anim": [
+     {
+      "wave": {
+       "prop": "y",
+       "amp": 2,
+       "freq": 1.4,
+       "phase": 6
+      }
+     }
+    ]
+   },
+   {
+    "id": "pages-in",
+    "note": "child pages then leaves pop in, staggered",
+    "clip": {
+     "targets": [],
+     "at": 0
+    },
+    "children": [
+     {
+      "clip": {
+       "targets": [
+        "page-k0",
+        "page-k1",
+        "page-k2"
+       ],
+       "at": 0.45,
+       "stagger": 0.08,
+       "anim": [
+        {
+         "pop": 0
+        }
+       ]
+      }
+     },
+     {
+      "clip": {
+       "targets": [
+        "page-l0",
+        "page-l1",
+        "page-l2"
+       ],
+       "at": 0.85,
+       "stagger": 0.08,
+       "anim": [
+        {
+         "pop": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "token",
+    "note": "the query token riding the head of the live path, shrinking away at the leaf",
+    "use": "query-token",
+    "layer": 1,
+    "if": "t>=3 && t<4.9",
+    "at": [
+     846,
+     "t<3.85 ? lerp(279,441,eio(seg(t,3,3.8))) : lerp(499,651,eio(seg(t,3.9,4.6)))"
+    ],
+    "props": {
+     "sc": "0.75*pop(t,3,0.3)*(1-eio(seg(t,4.6,4.9)))"
+    }
+   },
+   {
+    "id": "burst",
+    "note": "blue impact at the leaf as the path lands",
+    "use": "burst",
+    "at": [
+     800,
+     680
+    ],
+    "layer": 1,
+    "props": {
+     "at": 4.6,
+     "n": 12,
+     "r": 90,
+     "col": "ink"
+    }
+   },
+   {
+    "id": "flag",
+    "note": "the '42' query flag planted on the root",
+    "use": "flag-tag",
+    "at": [
+     800,
+     221
+    ],
+    "layer": 2,
+    "props": {
+     "text": "42",
+     "sc": "pop(t,1.5,0.4)"
+    },
+    "anim": [
+     {
+      "wave": {
+       "prop": "y",
+       "amp": 2,
+       "freq": 1.4,
+       "phase": 0
+      }
+     }
+    ]
+   },
+   {
+    "id": "callout-find",
+    "note": "FIND 42 heading tied to the root",
+    "use": "callout",
+    "space": "plane",
+    "at": [
+     0,
+     0
+    ],
+    "layer": 3,
+    "props": {
+     "ax": 744,
+     "ay": 260,
+     "tx": 560,
+     "ty": 130,
+     "head": "FIND 42",
+     "l1": "key = 42",
+     "l2": "root → page → leaf",
+     "size": 56,
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       1.5,
+       2.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   {
+    "id": "record",
+    "note": "the leaf's row lifts out as a vermilion record page, with its leader and callout",
+    "layer": 4,
+    "if": "t>5",
+    "children": [
+     {
+      "shape": {
+       "kind": "line",
+       "points": [
+        [
+         800,
+         651
+        ],
+        [
+         "lerp(800,1210,eout(seg(t,5,5.65)))-120",
+         "lerp(680,560,eout(seg(t,5,5.65)))+sin(t*3)*2*eout(seg(t,5,5.65))+2"
+        ]
+       ]
+      },
+      "style": {
+       "stroke": "ink",
+       "width": 2.5,
+       "dash": [
+        2,
+        7
+       ],
+       "cap": "round"
+      }
+     },
+     {
+      "use": "page",
+      "at": [
+       "lerp(800,1210,eout(seg(t,5,5.65)))",
+       "lerp(680,560,eout(seg(t,5,5.65)))+sin(t*3)*2*eout(seg(t,5,5.65))"
+      ],
+      "props": {
+       "n": 3,
+       "k0": "42",
+       "k1": "ADA",
+       "k2": "LONDON",
+       "cw": 96,
+       "on": 1,
+       "sc": "lerp(0.6,1,eout(seg(t,5,5.65)))"
+      }
+     },
+     {
+      "use": "callout",
+      "space": "plane",
+      "at": [
+       0,
+       0
+      ],
+      "props": {
+       "ax": "lerp(800,1210,eout(seg(t,5,5.65)))+60",
+       "ay": "lerp(680,560,eout(seg(t,5,5.65)))+sin(t*3)*2*eout(seg(t,5,5.65))+30",
+       "tx": 1300,
+       "ty": 680,
+       "head": "THE RECORD",
+       "l1": "id 42 · ada",
+       "l2": "city london",
+       "l3": "3 page reads",
+       "size": 36,
+       "dot": 0,
+       "p": "seg(t,5.4,6)"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

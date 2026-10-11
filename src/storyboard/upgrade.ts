@@ -45,6 +45,8 @@ function upgradeScene(s: StoryScene): StoryScene {
 export function upgradeStoryboard(raw: unknown): unknown {
   const d = raw as StoryboardDoc;
   if (!d || typeof d !== 'object' || !Array.isArray(d.scenes)) return raw;
+  const legacyVoice = d.voice && (d.voice as { engine?: string }).engine === 'macos';
+  const voice = legacyVoice ? { ...d.voice, engine: 'silero' as const, voice: 'mykyta' } : d.voice;
   const moved = new Map<string, { from: string; to: string }>();
   const scenes = d.scenes.map(s => {
     if (!s || typeof s !== 'object') return s;
@@ -52,11 +54,12 @@ export function upgradeStoryboard(raw: unknown): unknown {
     if (next !== s) moved.set(s.id, { from: legacyContentHash(s), to: contentHash(next) });
     return next;
   });
-  if (!moved.size) return raw;
+  if (!moved.size && !legacyVoice) return raw;
   const rehash = (id: string, hash: string) => { const m = moved.get(id); return m && m.from === hash ? m.to : hash; };
   return {
     ...d,
     scenes,
+    ...(legacyVoice && { voice }),
     ...(d.mockPlan && { mockPlan: { ...d.mockPlan, scenes: Object.fromEntries(Object.entries(d.mockPlan.scenes ?? {}).map(([id, e]) => [id, e && typeof e === 'object' ? { ...e, hash: rehash(id, e.hash) } : e])) } }),
     ...(d.looks2d && { looks2d: d.looks2d.map(l => l && typeof l === 'object' && l.scenes ? { ...l, scenes: Object.fromEntries(Object.entries(l.scenes).map(([id, x]) => [id, x && typeof x === 'object' ? { ...x, hash: rehash(id, x.hash) } : x])) } : l) }),
   };

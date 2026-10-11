@@ -1136,13 +1136,13 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
   if (!Array.isArray(d.chapters) || !d.chapters.every(c => c && text(c.id) && text(c.name) && text(c.title))) errors.push('chapters must be a list of {id, name, title}.');
   if (!Array.isArray(d.scenes) || !d.scenes.length) errors.push('scenes must be a non-empty list.');
   if (d.voice && (typeof d.voice.script !== 'string' || d.voice.script.length > MAX_SCRIPT_CHARS || typeof d.voice.voice !== 'string' || !validVoice(d.voice.engine ?? 'kokoro', d.voice.voice)
-    || (d.voice.engine !== undefined && d.voice.engine !== 'kokoro' && d.voice.engine !== 'qwen')
+    || (d.voice.engine !== undefined && d.voice.engine !== 'kokoro' && d.voice.engine !== 'qwen' && d.voice.engine !== 'silero')
     || (d.voice.instructions !== undefined && (typeof d.voice.instructions !== 'string' || d.voice.instructions.length > MAX_DELIVERY_CHARS))
     || typeof d.voice.speed !== 'number' || !(d.voice.speed >= 0.5 && d.voice.speed <= 2)
     || (d.voice.fit !== undefined && (typeof d.voice.fit !== 'number' || !(d.voice.fit >= d.voice.speed && d.voice.fit <= 2)))
     || (d.voice.numbers !== undefined && typeof d.voice.numbers !== 'boolean')
     || (d.voice.source !== undefined && d.voice.source !== 'narration' && d.voice.source !== 'script'))) {
-    errors.push('voice must be {script, engine? "kokoro" or "qwen", voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
+    errors.push('voice must be {script, engine? "kokoro", "qwen" or "silero", voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
   }
   if (d.look && (typeof d.look.notes !== 'string' || !strings(d.look.refs) || !d.look.refs.every(r => REF_PATH.test(r)))) errors.push('look must be {notes, refs} with refs like "refs/<file>.png".');
   else if (d.look?.spec !== undefined && !isSpec(d.look.spec)) errors.push(`look.spec must be {family: ${LOOK_FAMILIES.join(' | ')}, signatures: [...], avoid: [...], …}.`);

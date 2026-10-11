@@ -1,4 +1,4 @@
-import { MAX_DELIVERY_CHARS, QWEN_VOICES, engineOf, validVoice, type VoiceEngine } from '../src/voice/engines.ts';
+import { MAX_DELIVERY_CHARS, QWEN_VOICES, SILERO_VOICES, engineOf, validVoice, type VoiceEngine } from '../src/voice/engines.ts';
 import { rewriteNarration } from './narration-rewrite.ts';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -42,9 +42,10 @@ export function voiceApi(): Plugin {
         try {
           if (url === '/api/voice/status' && req.method === 'GET') {
             const board = new URLSearchParams(query ?? '').get('board') ?? '';
-            const engines = Object.fromEntries((['kokoro', 'qwen'] as const).map(engine => {
+            const engines = Object.fromEntries((['kokoro', 'qwen', 'silero'] as const).map(engine => {
               const problems = voiceProblems(engine);
-              return [engine, { ready: !problems.length, problems, voices: engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : englishVoices() }];
+              const voices = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : englishVoices();
+              return [engine, { ready: !problems.length, problems, voices }];
             })) as NonNullable<VoiceStatus['engines']>;
             const doc = BOARD.test(board) ? await readStoryboard(board).catch(() => null) : null;
             const selected = engines[engineOf(doc?.voice)];
@@ -58,7 +59,7 @@ export function voiceApi(): Plugin {
           if (url === '/api/voice/preview' && req.method === 'POST') {
             const body = JSON.parse(await readBody(req)) as { engine?: VoiceEngine; voice?: string; speed?: number; instructions?: string };
             const engine = body.engine ?? 'kokoro';
-            if (!['kokoro', 'qwen'].includes(engine) || typeof body.voice !== 'string' || !validVoice(engine, body.voice)
+            if (!['kokoro', 'qwen', 'silero'].includes(engine) || typeof body.voice !== 'string' || !validVoice(engine, body.voice)
               || typeof body.speed !== 'number' || !Number.isFinite(body.speed) || body.speed < 0.5 || body.speed > 2
               || (body.instructions !== undefined && (typeof body.instructions !== 'string' || body.instructions.length > MAX_DELIVERY_CHARS))) return reply(res, 400, { error: 'Choose a valid engine, voice, pace from 0.5 to 2, and delivery instructions up to 1000 characters.' });
             const problems = voiceProblems(engine);

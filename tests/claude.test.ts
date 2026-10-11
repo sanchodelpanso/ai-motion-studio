@@ -45,6 +45,7 @@ test('runs the CLI isolated: no tools, no MCP, no skills, no saved session, no i
   assert.equal(flag('--effort'), 'low');
   assert.equal(flag('--system-prompt'), 'SYSTEM');
   for (const f of ['-p', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--include-partial-messages']) assert.ok(call.argv.includes(f), f);
+  assert.equal(call.argv.includes('--max-budget-usd'), false, 'no budget limit by default');
   assert.equal(call.claudecode, null, 'enclosing session variables are removed');
   assert.equal(call.apiKey, 'kept', 'auth variables are kept');
   assert.ok(!call.cwd.startsWith(process.cwd()), 'runs outside the project so its CLAUDE.md, skills and .mcp.json are not loaded');
@@ -54,6 +55,17 @@ test('runs the CLI isolated: no tools, no MCP, no skills, no saved session, no i
   assert.ok(events.filter(e => e === 'text').length > 1, 'text streams in pieces');
   assert.equal(done.cost, 0.0123);
   assert.equal(done.outputTokens, 321);
+});
+
+test('passes --max-budget-usd only when CLAUDE_MAX_BUDGET_USD is explicitly set', async () => {
+  process.env.CLAUDE_MAX_BUDGET_USD = '10';
+  try {
+    await runClaude(turn, { model: 'sonnet', effort: 'low' });
+    const [call] = await calls();
+    assert.equal(call.argv[call.argv.indexOf('--max-budget-usd') + 1], '10');
+  } finally {
+    delete process.env.CLAUDE_MAX_BUDGET_USD;
+  }
 });
 
 test('reports CLI errors and missing installs clearly', async () => {

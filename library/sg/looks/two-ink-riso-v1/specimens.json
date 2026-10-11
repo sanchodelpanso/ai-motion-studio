@@ -1,0 +1,892 @@
+[
+ {
+  "name": "iso-box",
+  "label": "full",
+  "call": "isoBox(c, 800, 500, 56, 56, 34)",
+  "entity": {
+   "use": "iso-box",
+   "at": [
+    800,
+    500
+   ],
+   "props": {
+    "w": 56,
+    "d": 56,
+    "h": 34
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "iso-box",
+  "label": "live",
+  "call": "isoBox(c, 800, 500, 56, 56, 34, {live: true})",
+  "entity": {
+   "use": "iso-box",
+   "at": [
+    800,
+    500
+   ],
+   "props": {
+    "w": 56,
+    "d": 56,
+    "h": 34,
+    "on": 1
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "pedestal",
+  "label": "full",
+  "call": "pedestal(c, 800, 560, 1, {r: 115})",
+  "entity": {
+   "use": "pedestal",
+   "at": [
+    800,
+    560
+   ],
+   "props": {
+    "sc": 1,
+    "r": 115
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "pedestal",
+  "label": "start (sc 0)",
+  "call": "pedestal(c, 800, 560, 0, {r: 115})",
+  "entity": {
+   "use": "pedestal",
+   "at": [
+    800,
+    560
+   ],
+   "props": {
+    "sc": 0,
+    "r": 115
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "pedestal",
+  "label": "midway",
+  "call": "pedestal(c, 800, 560, 0.5, {r: 115})",
+  "entity": {
+   "use": "pedestal",
+   "at": [
+    800,
+    560
+   ],
+   "props": {
+    "sc": 0.5,
+    "r": 115
+   }
+  },
+  "t": 0.3
+ },
+ {
+  "name": "pedestal",
+  "label": "live",
+  "call": "pedestal(c, 800, 650, 0.72, {r: 110, live: true})",
+  "entity": {
+   "use": "pedestal",
+   "at": [
+    800,
+    650
+   ],
+   "props": {
+    "sc": 0.72,
+    "r": 110,
+    "on": 1
+   }
+  },
+  "t": 4
+ },
+ {
+  "name": "pedestal",
+  "label": "plan",
+  "call": "pedestal(c, 800, 400, 1, {plan: true, r: 110})",
+  "entity": {
+   "use": "pedestal",
+   "at": [
+    800,
+    400
+   ],
+   "props": {
+    "sc": 1,
+    "r": 110,
+    "plan": 1
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "pedestal",
+  "label": "plan live",
+  "call": "pedestal(c, 800, 400, 1, {plan: true, r: 110, live: true})",
+  "entity": {
+   "use": "pedestal",
+   "at": [
+    800,
+    400
+   ],
+   "props": {
+    "sc": 1,
+    "r": 110,
+    "plan": 1,
+    "on": 1
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "drum",
+  "label": "full",
+  "call": "cylinder(c, 290, 562, 1.1, {rows: 4})",
+  "entity": {
+   "use": "drum",
+   "at": [
+    290,
+    562
+   ],
+   "props": {
+    "sc": 1.1,
+    "rows": 4
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "drum",
+  "label": "highlighted row",
+  "call": "cylinder(c, 290, 562, 1.1, {rows: 4, hl: 1})",
+  "entity": {
+   "use": "drum",
+   "at": [
+    290,
+    562
+   ],
+   "props": {
+    "sc": 1.1,
+    "rows": 4,
+    "hl": 1
+   }
+  },
+  "t": 3
+ },
+ {
+  "name": "drum",
+  "label": "start (sc 0)",
+  "call": "cylinder(c, 290, 562, 0)",
+  "entity": {
+   "use": "drum",
+   "at": [
+    290,
+    562
+   ],
+   "props": {
+    "sc": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "drum",
+  "label": "live",
+  "call": "cylinder(c, 800, 500, 1, {live: true})",
+  "entity": {
+   "use": "drum",
+   "at": [
+    800,
+    500
+   ],
+   "props": {
+    "sc": 1,
+    "on": 1
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "pipe",
+  "label": "full with node",
+  "call": "pipe(c, 400, 568, 520, 568, 1, {lw: 9, nodes: [0.5]})",
+  "entity": {
+   "use": "pipe",
+   "at": [
+    400,
+    568
+   ],
+   "props": {
+    "x1": 120,
+    "y1": 0,
+    "p": 1,
+    "lw": 9,
+    "node": 0.5
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "pipe",
+  "label": "start (p 0)",
+  "call": "pipe(c, 400, 568, 520, 568, 0, {lw: 9})",
+  "entity": {
+   "use": "pipe",
+   "at": [
+    400,
+    568
+   ],
+   "props": {
+    "x1": 120,
+    "y1": 0,
+    "p": 0,
+    "lw": 9
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "pipe",
+  "label": "midway",
+  "call": "pipe(c, 744, 279, 380, 441, 0.5, {lw: 4})",
+  "entity": {
+   "use": "pipe",
+   "at": [
+    744,
+    279
+   ],
+   "props": {
+    "x1": -364,
+    "y1": 162,
+    "p": 0.5,
+    "lw": 4
+   }
+  },
+  "t": 0.6
+ },
+ {
+  "name": "pipe",
+  "label": "live",
+  "call": "pipe(c, 800, 279, 800, 441, 1, {lw: 9, live: true})",
+  "entity": {
+   "use": "pipe",
+   "at": [
+    800,
+    279
+   ],
+   "props": {
+    "x1": 0,
+    "y1": 162,
+    "p": 1,
+    "lw": 9,
+    "on": 1
+   }
+  },
+  "t": 4
+ },
+ {
+  "name": "pipe",
+  "label": "pulse",
+  "call": "pipe(c, 700, 450, 430, 540, 1, {nodes: [0.5], pulse: 0.4})",
+  "entity": {
+   "use": "pipe",
+   "at": [
+    700,
+    450
+   ],
+   "props": {
+    "x1": -270,
+    "y1": 90,
+    "p": 1,
+    "node": 0.5,
+    "pulse": 0.4
+   }
+  },
+  "t": 3.5
+ },
+ {
+  "name": "callout",
+  "label": "full",
+  "call": "callout(c, 744, 260, 560, 130, 'FIND 42', ['key = 42', 'root → page → leaf'], 1, {size: 56})",
+  "entity": {
+   "use": "callout",
+   "props": {
+    "ax": 744,
+    "ay": 260,
+    "tx": 560,
+    "ty": 130,
+    "head": "FIND 42",
+    "l1": "key = 42",
+    "l2": "root → page → leaf",
+    "p": 1,
+    "size": 56
+   }
+  },
+  "t": 3
+ },
+ {
+  "name": "callout",
+  "label": "start (p 0)",
+  "call": "callout(c, 744, 260, 560, 130, 'FIND 42', ['key = 42'], 0, {size: 56})",
+  "entity": {
+   "use": "callout",
+   "props": {
+    "ax": 744,
+    "ay": 260,
+    "tx": 560,
+    "ty": 130,
+    "head": "FIND 42",
+    "l1": "key = 42",
+    "p": 0,
+    "size": 56
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "callout",
+  "label": "midway",
+  "call": "callout(c, 744, 260, 560, 130, 'FIND 42', ['key = 42'], 0.5, {size: 56})",
+  "entity": {
+   "use": "callout",
+   "props": {
+    "ax": 744,
+    "ay": 260,
+    "tx": 560,
+    "ty": 130,
+    "head": "FIND 42",
+    "l1": "key = 42",
+    "p": 0.5,
+    "size": 56
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "callout",
+  "label": "centred, no dot",
+  "call": "callout(c, 290, 636, 290, 770, 'SQL', ['tables of rows', 'joins + schema'], 1, {align: 'center', size: 34, dot: false})",
+  "entity": {
+   "use": "callout",
+   "props": {
+    "ax": 290,
+    "ay": 636,
+    "tx": 290,
+    "ty": 770,
+    "head": "SQL",
+    "l1": "tables of rows",
+    "l2": "joins + schema",
+    "p": 1,
+    "align": "center",
+    "size": 34,
+    "dot": 0
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "flag-tag",
+  "label": "full",
+  "call": "flagTag(c, 800, 221, '42', 1)",
+  "entity": {
+   "use": "flag-tag",
+   "at": [
+    800,
+    221
+   ],
+   "props": {
+    "text": "42",
+    "sc": 1
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "flag-tag",
+  "label": "start (sc 0)",
+  "call": "flagTag(c, 800, 221, '42', 0)",
+  "entity": {
+   "use": "flag-tag",
+   "at": [
+    800,
+    221
+   ],
+   "props": {
+    "text": "42",
+    "sc": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "flag-tag",
+  "label": "left",
+  "call": "flagTag(c, 800, 221, 'k=3', 1, {left: true})",
+  "entity": {
+   "use": "flag-tag",
+   "at": [
+    800,
+    221
+   ],
+   "props": {
+    "text": "k=3",
+    "sc": 1,
+    "left": 1
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "page",
+  "label": "full",
+  "call": "page(c, 800, 250, [30, 60])",
+  "entity": {
+   "use": "page",
+   "at": [
+    800,
+    250
+   ],
+   "props": {
+    "n": 2,
+    "k0": "30",
+    "k1": "60"
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "page",
+  "label": "start (sc 0)",
+  "call": "page(c, 800, 250, [30, 60], {sc: 0})",
+  "entity": {
+   "use": "page",
+   "at": [
+    800,
+    250
+   ],
+   "props": {
+    "n": 2,
+    "k0": "30",
+    "k1": "60",
+    "sc": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "page",
+  "label": "highlighted key",
+  "call": "page(c, 800, 680, [41, 42, 44], {hl: 1})",
+  "entity": {
+   "use": "page",
+   "at": [
+    800,
+    680
+   ],
+   "props": {
+    "n": 3,
+    "k0": "41",
+    "k1": "42",
+    "k2": "44",
+    "hl": 1
+   }
+  },
+  "t": 5
+ },
+ {
+  "name": "page",
+  "label": "live record",
+  "call": "page(c, 1210, 560, ['42', 'ADA', 'LONDON'], {cw: 96, live: true})",
+  "entity": {
+   "use": "page",
+   "at": [
+    1210,
+    560
+   ],
+   "props": {
+    "n": 3,
+    "k0": "42",
+    "k1": "ADA",
+    "k2": "LONDON",
+    "cw": 96,
+    "on": 1
+   }
+  },
+  "t": 6
+ },
+ {
+  "name": "doc-chip",
+  "label": "full",
+  "call": "docChip(c, 630, 480, {w: 80, h: 100, rot: -0.12, seed: 1})",
+  "entity": {
+   "use": "doc-chip",
+   "at": [
+    630,
+    480
+   ],
+   "props": {
+    "w": 80,
+    "h": 100,
+    "rot": -0.12,
+    "seed": 1
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "doc-chip",
+  "label": "labelled",
+  "call": "docChip(c, 630, 480, {w: 66, h: 82, seed: 3, rot: -0.08, label: '{ }'})",
+  "entity": {
+   "use": "doc-chip",
+   "at": [
+    630,
+    480
+   ],
+   "props": {
+    "w": 66,
+    "h": 82,
+    "seed": 3,
+    "rot": -0.08,
+    "label": "{ }"
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "doc-chip",
+  "label": "live",
+  "call": "docChip(c, 630, 480, {live: true})",
+  "entity": {
+   "use": "doc-chip",
+   "at": [
+    630,
+    480
+   ],
+   "props": {
+    "on": 1
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "doc-chip",
+  "label": "start (sc 0)",
+  "call": "docChip(c, 630, 480, {sc: 0})",
+  "entity": {
+   "use": "doc-chip",
+   "at": [
+    630,
+    480
+   ],
+   "props": {
+    "sc": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "node-graph",
+  "label": "graph",
+  "call": "nodeGraph(c, 970, 475, 1.1, s)",
+  "entity": {
+   "use": "node-graph",
+   "at": [
+    970,
+    475
+   ],
+   "props": {
+    "sc": 1.1
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "node-graph",
+  "label": "cloud live",
+  "call": "nodeGraph(c, 1310, 470, 1.2, s, {cloud: true, live: 5})",
+  "entity": {
+   "use": "node-graph",
+   "at": [
+    1310,
+    470
+   ],
+   "props": {
+    "sc": 1.2,
+    "cloud": 1,
+    "on": 5
+   }
+  },
+  "t": 4
+ },
+ {
+  "name": "node-graph",
+  "label": "start (sc 0)",
+  "call": "nodeGraph(c, 970, 475, 0, s)",
+  "entity": {
+   "use": "node-graph",
+   "at": [
+    970,
+    475
+   ],
+   "props": {
+    "sc": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "query-token",
+  "label": "full",
+  "call": "token(c, 846, 360, 0.75)",
+  "entity": {
+   "use": "query-token",
+   "at": [
+    846,
+    360
+   ],
+   "props": {
+    "sc": 0.75
+   }
+  },
+  "t": 3.5
+ },
+ {
+  "name": "query-token",
+  "label": "with ground shadow",
+  "call": "token(c, 800, 400, 1, {gy: 520})",
+  "entity": {
+   "use": "query-token",
+   "at": [
+    800,
+    400
+   ],
+   "props": {
+    "sc": 1,
+    "ground": 1,
+    "gdy": 120
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "query-token",
+  "label": "start (sc 0)",
+  "call": "token(c, 846, 360, 0)",
+  "entity": {
+   "use": "query-token",
+   "at": [
+    846,
+    360
+   ],
+   "props": {
+    "sc": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "plan-table",
+  "label": "full",
+  "call": "planTable(c, 330, 560, 130, 4, {seed: 3})",
+  "entity": {
+   "use": "plan-table",
+   "at": [
+    330,
+    560
+   ],
+   "props": {
+    "w": 130,
+    "rows": 4,
+    "seed": 3
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "plan-table",
+  "label": "live row and ink row",
+  "call": "planTable(c, 800, 400, 150, 4, {rowLive: 1, rowInk: 3})",
+  "entity": {
+   "use": "plan-table",
+   "at": [
+    800,
+    400
+   ],
+   "props": {
+    "w": 150,
+    "rows": 4,
+    "rowLive": 1,
+    "rowInk": 3
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "plan-table",
+  "label": "live, no header",
+  "call": "planTable(c, 800, 600, 150, 2, {header: false, live: true, seed: 2})",
+  "entity": {
+   "use": "plan-table",
+   "at": [
+    800,
+    600
+   ],
+   "props": {
+    "w": 150,
+    "rows": 2,
+    "header": 0,
+    "on": 1,
+    "seed": 2
+   }
+  },
+  "t": 5.8
+ },
+ {
+  "name": "headline",
+  "label": "start",
+  "call": "headline(c, 0)",
+  "entity": {
+   "use": "headline",
+   "at": [
+    800,
+    290
+   ]
+  },
+  "t": 0
+ },
+ {
+  "name": "headline",
+  "label": "midway",
+  "call": "headline(c, 0.6)",
+  "entity": {
+   "use": "headline",
+   "at": [
+    800,
+    290
+   ]
+  },
+  "t": 0.6
+ },
+ {
+  "name": "headline",
+  "label": "full",
+  "call": "headline(c, 2)",
+  "entity": {
+   "use": "headline",
+   "at": [
+    800,
+    290
+   ]
+  },
+  "t": 2
+ },
+ {
+  "name": "word-cell",
+  "label": "full",
+  "call": "ixWordCell(c, 420, 342, 'index', 1, false)",
+  "entity": {
+   "use": "word-cell",
+   "at": [
+    420,
+    342
+   ],
+   "props": {
+    "text": "index",
+    "sc": 1
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "word-cell",
+  "label": "live",
+  "call": "ixWordCell(c, 420, 250, 'cache', 1, true)",
+  "entity": {
+   "use": "word-cell",
+   "at": [
+    420,
+    250
+   ],
+   "props": {
+    "text": "cache",
+    "sc": 1,
+    "on": 1
+   }
+  },
+  "t": 4
+ },
+ {
+  "name": "word-cell",
+  "label": "start (sc 0)",
+  "call": "ixWordCell(c, 420, 250, 'cache', 0, false)",
+  "entity": {
+   "use": "word-cell",
+   "at": [
+    420,
+    250
+   ],
+   "props": {
+    "text": "cache",
+    "sc": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "doc-row",
+  "label": "full",
+  "call": "ixDocRow(c, 1120, 250, 0, 1, false)",
+  "entity": {
+   "use": "doc-row",
+   "at": [
+    1120,
+    250
+   ],
+   "props": {
+    "j": 0,
+    "a": 1
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "doc-row",
+  "label": "live",
+  "call": "ixDocRow(c, 1120, 250, 1, 1, true)",
+  "entity": {
+   "use": "doc-row",
+   "at": [
+    1120,
+    250
+   ],
+   "props": {
+    "j": 1,
+    "a": 1,
+    "on": 1
+   }
+  },
+  "t": 5
+ },
+ {
+  "name": "doc-row",
+  "label": "start (a 0)",
+  "call": "ixDocRow(c, 1120, 250, 0, 0, false)",
+  "entity": {
+   "use": "doc-row",
+   "at": [
+    1120,
+    250
+   ],
+   "props": {
+    "j": 0,
+    "a": 0
+   }
+  },
+  "t": 0
+ }
+]

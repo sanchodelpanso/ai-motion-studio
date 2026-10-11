@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
-import { DEFAULT_VOICES, PREVIEW_TEXT, QWEN_VOICES, VOICE_MODELS, deliveryOf, engineOf, sameVoice, type VoiceEngine, type VoiceIdentity } from '../src/voice/engines.ts';
-// Speaks a voice-over script with Kokoro-82M (Apache-2.0) on Apple Silicon through mlx-audio: one WAV per clip,
-// plus the whole track with every clip placed at its start time. `npm run voice:setup` installs it next to this project.
+import { DEFAULT_VOICES, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, deliveryOf, engineOf, previewTextOf, sameVoice, type VoiceEngine, type VoiceIdentity } from '../src/voice/engines.ts';
+// Speaks a voice-over script with Kokoro-82M, Qwen3-TTS on MLX, or Silero TTS.
 import { spawn } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
@@ -44,12 +43,15 @@ export function listVoices(): string[] {
 export const englishVoices = () => listVoices().filter(v => /^[ab][fm]_/.test(v));
 
 export function voiceProblems(engine: VoiceEngine = 'kokoro'): { message: string; fix?: string }[] {
-  const setup = engine === 'qwen' ? 'npm run voice:setup:qwen' : 'npm run voice:setup';
+  const setup = engine === 'qwen' ? 'npm run voice:setup:qwen' : engine === 'silero' ? 'npm run voice:setup:silero' : 'npm run voice:setup';
   if (process.platform !== 'darwin' || process.arch !== 'arm64') return [{ message: 'Local voice generation needs a Mac with Apple Silicon.' }];
   if (!existsSync(voicePython())) return [{ message: `The voice environment is not installed at ${voiceDir()}. Set VOICE_TTS_DIR if it is somewhere else.`, fix: setup }];
   if (engine === 'qwen') {
     const complete = snapshots(VOICE_MODELS.qwen).some(s => existsSync(path.join(s, 'config.json')) && existsSync(path.join(s, 'speech_tokenizer', 'config.json')) && readdirSync(s).some(f => f.endsWith('.safetensors') && existsSync(path.join(s, f))));
     return complete ? [] : [{ message: 'Qwen3-TTS has not been downloaded yet.', fix: setup }];
+  }
+  if (engine === 'silero') {
+    return [];
   }
   if (!listVoices().length) return [{ message: 'The Kokoro weights and voices are not downloaded.', fix: setup }];
   return [];
@@ -91,7 +93,7 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
   const engine = engineOf(run), model = VOICE_MODELS[engine], instructions = deliveryOf(run);
   const voice = run.voice ?? DEFAULT_VOICES[engine], speed = run.speed ?? 1;
   if (new Set(run.script.clips.map(c => c.id)).size !== run.script.clips.length || run.script.clips.some(c => !/^[a-z0-9][a-z0-9_-]{0,150}$/i.test(c.id))) throw new Error('Voice clip IDs must be unique and use letters, numbers, underscores or hyphens.');
-  const voices: readonly string[] = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : listVoices();
+  const voices: readonly string[] = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : listVoices();
   if (voices.length && !voices.includes(voice)) throw new Error(`No voice "${voice}". Choose one of: ${voices.join(', ')}.`);
   await mkdir(run.out, { recursive: true });
   const previous = await readVoiceManifest(run.out);
@@ -106,7 +108,9 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
   const staging = await mkdtemp(path.join(run.out, '.voice-'));
   try {
     const job = {
-      model, engine, instructions, voice, speed, lang: engine === 'qwen' ? 'English' : voice[0], fit: run.timing || engine === 'qwen' ? undefined : run.fit,
+      model, engine, instructions, voice, speed,
+      lang: engine === 'qwen' ? 'English' : engine === 'silero' ? (voice.startsWith('en_') ? 'English' : 'uk') : voice[0],
+      fit: run.timing || engine === 'qwen' ? undefined : run.fit,
       clips: clips.map(c => ({ id: c.id, text: say(c), slot: c.slot, speed: c.speed, out: path.join(staging, clipFile(c.id)) })),
     };
     const byId = new Map(run.script.clips.map(c => [c.id, c]));
@@ -122,7 +126,7 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
     const parts = script.clips.filter(c => known.has(c.id));
     const generated = new Set(clips.map(c => c.id));
     const track = `${run.name}.wav`;
-    await speak({ clips: [], mix: {
+    await speak({ voice, speed, clips: [], mix: {
       out: path.join(staging, track), seconds: script.runtime ?? Math.max(0, ...parts.map(c => c.start + known.get(c.id)!.seconds)),
       parts: parts.map(c => ({ path: path.join(generated.has(c.id) ? staging : run.out, clipFile(c.id)), start: c.start })),
     } }, run.signal, () => undefined);
@@ -211,19 +215,20 @@ export const voiceJobStatus = () => ({ job: job && publicJob(job), last });
 export const voicePreviewDir = (key: string) => path.join(RENDERS_DIR, 'voice-previews', key);
 export function voicePreviewKey(settings: VoiceIdentity & { speed: number }): string {
   const engine = engineOf(settings);
-  return createHash('sha256').update(JSON.stringify([2, VOICE_MODELS[engine], engine, settings.voice, settings.speed, deliveryOf(settings), PREVIEW_TEXT])).digest('hex').slice(0, 32);
+  return createHash('sha256').update(JSON.stringify([2, VOICE_MODELS[engine], engine, settings.voice, settings.speed, deliveryOf(settings), previewTextOf(settings)])).digest('hex').slice(0, 32);
 }
 
 /** A preview has its own cache and uses the same GPU lock as narration; it never touches a storyboard. */
 export async function previewVoice(settings: VoiceIdentity & { speed: number }): Promise<VoicePreview> {
   const key = voicePreviewKey(settings), out = voicePreviewDir(key);
+  const text = previewTextOf(settings);
   const result = (manifest: VoiceManifest): VoicePreview => ({ key, url: `/api/voice/preview/${key}.wav`, seconds: manifest.clips[0].seconds });
   const cached = await readVoiceManifest(out);
   if (cached?.track && cached.clips.length) return result(cached);
   return new Promise((resolve, reject) => {
     startVoiceJob('voice-preview', {
       ...settings,
-      script: { title: 'Voice preview', format: 'narration', clips: [{ id: 'sample', title: 'Voice preview', start: 0, text: PREVIEW_TEXT }] },
+      script: { title: 'Voice preview', format: 'narration', clips: [{ id: 'sample', title: 'Voice preview', start: 0, text }] },
     }, () => {
       const error = last?.error;
       if (error) { reject(new Error(error)); return; }

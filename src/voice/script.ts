@@ -164,6 +164,6 @@ export function numberWords(n: number): string {
  * Kokoro reads "1016" as a year ("ten sixteen"); smaller ones and decimals it reads well as they are.
  */
 export function speakable(text: string, { numbers = true } = {}) {
-  if (!numbers) return text;
+  if (!numbers || /[а-яіїєґ]/i.test(text)) return text;
   return text.replace(/(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d{4,12})(?![\d]|[.,]\d)/g, m => numberWords(Number(m.replace(/,/g, ''))));
 }

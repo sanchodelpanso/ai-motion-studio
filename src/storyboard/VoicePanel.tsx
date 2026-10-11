@@ -1,5 +1,5 @@
 import { tr } from '../i18n/index.ts';
-import { DEFAULT_VOICES, MAX_DELIVERY_CHARS, PREVIEW_TEXT, QWEN_VOICES, engineOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
+import { DEFAULT_VOICES, MAX_DELIVERY_CHARS, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, engineOf, previewTextOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
 import VoiceSection from './VoiceSection.tsx';
 import { clipMatches, voiceTrackMatches } from './voice-timing.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -177,18 +177,23 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
     }
     return () => { if (previewRequest.current) { previewRequest.current.abort(); previewRequest.current = null; voiceApi.cancelPreview().catch(() => undefined); } };
   }, [active]);
-  const voices = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engineStatus?.voices.length ? engineStatus.voices : [saved.voice];
+  const voices = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engineStatus?.voices.length ? engineStatus.voices : [saved.voice];
   const groups = engine === 'qwen'
     ? [{ label: tr('Native English voices'), voices: QWEN_VOICES.filter(v => v.language === 'English').map(v => v.id) }, { label: tr('More voices · also speak English'), voices: QWEN_VOICES.filter(v => v.language !== 'English').map(v => v.id) }]
-    : Object.entries(ACCENT).map(([prefix, label]) => ({ label, voices: voices.filter(v => v.startsWith(`${prefix}_`)) })).filter(g => g.voices.length);
-  const voiceName = (v: string) => engine === 'qwen' ? v.replace('_', ' ') : voiceLabel(v);
-  const selectedVoice = QWEN_VOICES.find(v => v.id === saved.voice);
+    : engine === 'silero'
+      ? [
+          { label: tr('Ukrainian voices'), voices: SILERO_VOICES.filter(v => v.language === 'Ukrainian').map(v => v.id) },
+          { label: tr('English voices'), voices: SILERO_VOICES.filter(v => v.language === 'English').map(v => v.id) },
+        ].filter(g => g.voices.length)
+      : Object.entries(ACCENT).map(([prefix, label]) => ({ label, voices: voices.filter(v => v.startsWith(`${prefix}_`)) })).filter(g => g.voices.length);
+  const voiceName = (v: string) => engine === 'qwen' ? v.replace('_', ' ') : engine === 'silero' ? (SILERO_VOICES.find(s => s.id === v)?.name ?? v) : voiceLabel(v);
+  const selectedVoice = engine === 'qwen' ? QWEN_VOICES.find(v => v.id === saved.voice) : engine === 'silero' ? SILERO_VOICES.find(v => v.id === saved.voice) : null;
   const busy = !!status?.job || previewPending;
   const s = parsed.script;
 
   return (
     <section aria-labelledby="vo-h">
-      <div className="sec-head"><h2 className="sec" id="vo-h">{tr('Voice-over')}</h2><p>{tr('Generate narration locally with Kokoro or Qwen3-TTS. Preview a voice before recording your sections.')}</p></div>
+      <div className="sec-head"><h2 className="sec" id="vo-h">{tr('Voice-over')}</h2><p>{tr('Generate narration locally with Kokoro, Qwen3-TTS, or Silero. Preview a voice before recording your sections.')}</p></div>
       <div className="voice">
         <div>
           <div className="seg-btns source" role="radiogroup" aria-label={tr('What is spoken')}>
@@ -238,6 +243,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
             }}>
               <option value="kokoro">{tr('Kokoro · fast narration')}</option>
               <option value="qwen">{tr('Qwen3-TTS · expressive delivery')}</option>
+              <option value="silero">{tr('Silero · Ukrainian & multilingual')}</option>
             </select>
           </label>
           <label className="vfield">
@@ -246,12 +252,12 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
               {groups.map(g => <optgroup key={g.label} label={g.label}>{g.voices.map(v => <option key={v} value={v}>{voiceName(v)}</option>)}</optgroup>)}
             </select>
           </label>
-          {engine === 'qwen' && <p className="hint">{selectedVoice?.description}{tr('. Native language:')} {selectedVoice?.language}{tr('. All previews are in English.')}</p>}
+          {selectedVoice && <p className="hint">{selectedVoice.description}{tr('. Native language:')} {selectedVoice.language}</p>}
           <div className="voice-audition">
             <button className="quiet" disabled={!previewPending && (busy || !engineStatus?.ready)} onClick={preview}>
               {previewPending ? tr('Cancel voice preview') : playing === 'preview' ? tr('Stop voice preview') : `Preview ${voiceName(saved.voice)}`}
             </button>
-            <p className="hint" role={previewPending ? 'status' : undefined}>{previewPending ? tr('Preparing a short voice sample… The first preview may take a little longer.') : PREVIEW_TEXT}</p>
+            <p className="hint" role={previewPending ? 'status' : undefined}>{previewPending ? tr('Preparing a short voice sample… The first preview may take a little longer.') : previewTextOf(saved)}</p>
           </div>
           {engine === 'qwen' && <label className="vfield">
             <span className="field-label">{tr('Delivery instructions')}</span>

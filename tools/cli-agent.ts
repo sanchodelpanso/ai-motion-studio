@@ -24,8 +24,11 @@ import { SessionTrace, type TraceTarget } from './agent-trace.ts';
 import { ROOT, runtimeEnv } from './scene-store.ts';
 
 const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
-/** Per-run spending cap handed to the Claude CLI. A build is many turns, so it is higher than a generation. */
-const MAX_BUDGET_USD = '5';
+/** Optional per-run spending cap handed to the Claude CLI when explicitly set. Unset means no limit. */
+const maxBudget = () => {
+  const b = process.env.CLAUDE_MAX_BUDGET_USD?.trim();
+  return b && b !== '0' && b.toLowerCase() !== 'none' && b.toLowerCase() !== 'unlimited' ? b : undefined;
+};
 
 /**
  * One of this project's TypeScript MCP servers, as a CLI is told to start it: this Node (or the desktop app's
@@ -230,6 +233,7 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
   let text = '';
 
   try {
+    const budget = o.budget != null ? String(o.budget) : maxBudget();
     return await drive(bin, dir, o, started, undefined, (finish, resolve, reject) => ({
       args: [
         ...prefix, '-p', '--output-format', 'stream-json', '--verbose',
@@ -239,7 +243,8 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
         '--tools', '', '--allowedTools', ...allowed,
         // No user, project or local settings: the user's CLAUDE.md, hooks and plugins stay out of the run.
         '--setting-sources', 'local',
-        '--disable-slash-commands', '--no-session-persistence', '--max-budget-usd', String(o.budget ?? MAX_BUDGET_USD),
+        '--disable-slash-commands', '--no-session-persistence',
+        ...(budget ? ['--max-budget-usd', budget] : []),
         '--include-partial-messages',
       ],
       stdin: o.prompt,
@@ -273,7 +278,10 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
           }
         }
         if (e.type === 'result') {
-          if (e.is_error || e.subtype !== 'success') return finish(() => reject(new Error(`Claude CLI: ${e.result || e.subtype || 'error'}`)));
+          if (e.is_error || e.subtype !== 'success') {
+            const detail = e.result || (e.subtype === 'error_max_budget_usd' ? 'budget limit exceeded (error_max_budget_usd)' : e.subtype) || 'error';
+            return finish(() => reject(new Error(`Claude CLI: ${detail}`)));
+          }
           const answer = (e.result ?? text).trim();
           o.onEvent?.({ type: 'done', reason: 'answered', text: answer });
           const u = e.usage;

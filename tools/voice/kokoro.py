@@ -39,26 +39,65 @@ def read_wav(path, rate):
         return np.frombuffer(f.readframes(f.getnframes()), dtype="<i2").astype(np.float32) / 32767
 
 
+SILERO_MODELS = {}
+
+
+def get_silero_dir():
+    d = os.environ.get("SILERO_MODELS_DIR") or os.path.join(os.path.expanduser("~"), ".cache", "silero")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def load_silero_model(voice):
+    import torch
+    is_en = voice.startswith("en_")
+    model_name = "v3_en.pt" if is_en else "v4_ua.pt"
+    if model_name in SILERO_MODELS:
+        return SILERO_MODELS[model_name]
+
+    silero_dir = get_silero_dir()
+    local_path = os.path.join(silero_dir, model_name)
+    if not os.path.isfile(local_path):
+        url = f"https://models.silero.ai/models/tts/{'en' if is_en else 'ua'}/{model_name}"
+        torch.hub.download_url_to_file(url, local_path)
+
+    importer = torch.package.PackageImporter(local_path)
+    model = importer.load_pickle("tts_models", "model")
+    model.to(torch.device("cpu"))
+    setattr(model, "sample_rate", 24000)
+    SILERO_MODELS[model_name] = model
+    return model
+
+
 def speak(model, text, voice, speed, lang, engine="kokoro", instructions=""):
     if engine == "qwen":
         generated = model.generate_custom_voice(text=text, speaker=voice, language="English",
                                                 instruct=instructions or None, max_tokens=2048,
                                                 temperature=0.7, verbose=False)
+        parts = [np.array(r.audio, dtype=np.float32).reshape(-1) for r in generated]
+        audio = np.concatenate(parts) if parts else np.zeros(0, dtype=np.float32)
+        rate = model.sample_rate
+    elif engine == "silero":
+        speakers = getattr(model, "speakers", [])
+        speaker = voice if voice in speakers else ("mykyta" if not voice.startswith("en_") else "en_0")
+        audio_tensor = model.apply_tts(text=text, speaker=speaker, sample_rate=24000, put_accent=True)
+        audio = audio_tensor.cpu().numpy().astype(np.float32)
+        rate = 24000
     else:
         generated = model.generate(text=text, voice=voice, speed=speed, lang_code=lang)
-    parts = [np.array(r.audio, dtype=np.float32).reshape(-1) for r in generated]
-    audio = np.concatenate(parts) if parts else np.zeros(0, dtype=np.float32)
+        parts = [np.array(r.audio, dtype=np.float32).reshape(-1) for r in generated]
+        audio = np.concatenate(parts) if parts else np.zeros(0, dtype=np.float32)
+        rate = model.sample_rate
     # Remove only near-silent outer padding; retain short edges so consonants and breaths are not cut.
     audible = np.flatnonzero(np.abs(audio) > 0.001)
     if not len(audible):
         raise ValueError("The voice returned silent audio; try speaking this sentence again.")
-    rate = model.sample_rate
     audio = audio[max(0, audible[0] - int(rate * 0.04)):min(len(audio), audible[-1] + int(rate * 0.08) + 1)]
-    if engine == "qwen" and abs(speed - 1.0) > 0.001:
-        # CustomVoice has no numeric speed parameter. Time-stretch without shifting the voice's pitch.
+    if (engine == "qwen" or engine == "silero") and abs(speed - 1.0) > 0.001:
+        # Time-stretch without shifting the voice's pitch.
         ffmpeg = os.environ.get("FFMPEG_PATH") or shutil.which("ffmpeg")
         if not ffmpeg:
-            raise ValueError("Changing Qwen playback pace needs ffmpeg. Install it with brew install ffmpeg, or use pace 1.0.")
+            raise ValueError(f"Changing {engine} playback pace needs ffmpeg. Install it with brew install ffmpeg, or use pace 1.0.")
         adjusted = subprocess.run([ffmpeg, "-hide_banner", "-loglevel", "error", "-f", "f32le", "-ar", str(rate),
                                    "-ac", "1", "-i", "pipe:0", "-af", f"atempo={speed}", "-f", "f32le", "pipe:1"],
                                   input=audio.astype("<f4").tobytes(), capture_output=True, check=True)
@@ -70,8 +109,12 @@ def speak(model, text, voice, speed, lang, engine="kokoro", instructions=""):
 
 def main():
     job = json.load(sys.stdin)
-    model = load_model(model_path=job["model"]) if job["clips"] else None
-    if model is not None:
+    engine = job.get("engine", "kokoro")
+    if engine == "silero":
+        model = load_silero_model(job.get("voice", "mykyta")) if job.get("clips") else None
+        rate = 24000
+    elif job.get("clips"):
+        model = load_model(model_path=job["model"])
         rate = model.sample_rate
     elif job.get("mix", {}).get("parts"):
         with wave.open(job["mix"]["parts"][0]["path"], "rb") as f:

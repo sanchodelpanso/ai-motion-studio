@@ -53,3 +53,20 @@ test('Qwen measurements drive the timeline, and changing delivery makes the trac
   assert.ok(voiceTrackMatches(timed, track));
   assert.ok(!voiceTrackMatches({ ...timed, voice: { ...doc.voice, instructions: 'Energetic.' } }, track));
 });
+
+test('Silero TTS engine supports Ukrainian voices and validates in storyboards', () => {
+  assert.equal(DEFAULT_VOICES.silero, 'mykyta');
+  assert.equal(VOICE_MODELS.silero, 'silero-models-v4-ua');
+  assert.ok(validVoice('silero', 'mykyta'));
+  assert.ok(validVoice('silero', 'en_0'));
+  assert.ok(!validVoice('silero', 'invented'));
+
+  const doc = { ...original, voice: { script: '', engine: 'silero' as const, voice: 'mykyta', speed: 1 } };
+  assert.deepEqual(checkStoryboard(doc).errors, []);
+
+  const keyMykyta = voicePreviewKey({ engine: 'silero', voice: 'mykyta', speed: 1 });
+  const keyEn = voicePreviewKey({ engine: 'silero', voice: 'en_0', speed: 1 });
+  assert.match(keyMykyta, /^[a-f0-9]{32}$/);
+  assert.notEqual(keyMykyta, keyEn);
+});
+

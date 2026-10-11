@@ -1,0 +1,3034 @@
+{
+  "id": "two-ink-riso-v1",
+  "name": "Two-Ink Riso",
+  "source": {
+    "look": "two-ink-riso",
+    "version": "v1"
+  },
+  "palette": {
+    "bg": "#F3EBDC",
+    "bg2": "#E8E2DA",
+    "ink": "#2F4FB3",
+    "ind": "#F3EBDC",
+    "muted": "#8EA0D8",
+    "dim": "#C4CBE2",
+    "shadow": "#B4BEE0",
+    "deep": "#2F4FB3",
+    "accent": "#E1542D",
+    "warn": "#6A3A6E",
+    "line": "#2F4FB3",
+    "screen": "#8EA0D8",
+    "live": "#E1542D",
+    "over": "#6A3A6E"
+  },
+  "fonts": {
+    "display": "'Archivo Variable', 'Inter', sans-serif",
+    "mono": "'JetBrains Mono', 'DM Mono', monospace",
+    "weight": 800
+  },
+  "radius": 4,
+  "kit": {
+    "shadow": [
+      6,
+      6
+    ],
+    "line": {
+      "color": "#2F4FB3",
+      "width": 2.5
+    }
+  },
+  "backdrop": "#2F4FB3",
+  "camera": {
+    "projection": "flat",
+    "circle": [
+      1,
+      0.5
+    ]
+  },
+  "shadows": {
+    "cast": {
+      "color": "screen",
+      "blur": 0,
+      "alpha": 1
+    }
+  },
+  "materials": {
+    "riso": {
+      "top": "bg",
+      "left": {
+        "pattern": "halftone",
+        "col": "screen",
+        "gap": 7,
+        "density": 0.5
+      },
+      "right": "ink",
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 2.5
+        }
+      ]
+    }
+  },
+  "background": [
+    {
+      "note": "warm cream stock",
+      "shape": {
+        "kind": "rect",
+        "w": 1600,
+        "h": 900,
+        "align": "top-left"
+      },
+      "style": {
+        "fill": "bg"
+      }
+    },
+    {
+      "note": "faint paper fibres",
+      "repeat": {
+        "count": 60,
+        "as": "i"
+      },
+      "shape": {
+        "kind": "path",
+        "d": [
+          [
+            "M",
+            "hash(i,1)*1600",
+            "hash(i,2)*900"
+          ],
+          [
+            "Q",
+            "hash(i,1)*1600 + cos(hash(i,3)*PI)*(10 + hash(i,4)*26)*0.5 + 4",
+            "hash(i,2)*900 + sin(hash(i,3)*PI)*(10 + hash(i,4)*26)*0.5",
+            "hash(i,1)*1600 + cos(hash(i,3)*PI)*(10 + hash(i,4)*26)",
+            "hash(i,2)*900 + sin(hash(i,3)*PI)*(10 + hash(i,4)*26)"
+          ]
+        ]
+      },
+      "style": {
+        "stroke": "dim",
+        "width": 1,
+        "alpha": 0.35
+      }
+    },
+    {
+      "note": "halftone grid dots at the crossings",
+      "shape": {
+        "kind": "rect",
+        "w": 1600,
+        "h": 900,
+        "align": "top-left"
+      },
+      "style": {
+        "fill": {
+          "pattern": "halftone",
+          "col": "dim",
+          "gap": 40,
+          "density": 0.006
+        }
+      }
+    },
+    {
+      "note": "dotted vertical rules every 120",
+      "repeat": {
+        "count": 13,
+        "as": "k"
+      },
+      "shape": {
+        "kind": "line",
+        "points": [
+          [
+            "40 + k*120",
+            0
+          ],
+          [
+            "40 + k*120",
+            900
+          ]
+        ]
+      },
+      "style": {
+        "stroke": "dim",
+        "width": 1.5,
+        "alpha": 0.55,
+        "dash": [
+          1.5,
+          6
+        ]
+      }
+    },
+    {
+      "note": "dotted horizontal rules every 120",
+      "repeat": {
+        "count": 7,
+        "as": "k"
+      },
+      "shape": {
+        "kind": "line",
+        "points": [
+          [
+            0,
+            "60 + k*120"
+          ],
+          [
+            1600,
+            "60 + k*120"
+          ]
+        ]
+      },
+      "style": {
+        "stroke": "dim",
+        "width": 1.5,
+        "alpha": 0.55,
+        "dash": [
+          1.5,
+          6
+        ]
+      }
+    },
+    {
+      "note": "uneven ink tooth, boiling slowly",
+      "use": "grain",
+      "props": {
+        "amount": 0.05,
+        "col": "screen",
+        "size": 3,
+        "density": 0.2,
+        "boil": 4
+      }
+    }
+  ],
+  "overlay": [
+    {
+      "note": "blue ink speckle, multiplied",
+      "use": "grain",
+      "props": {
+        "amount": 0.13,
+        "col": "ink",
+        "size": 2,
+        "density": 0.3,
+        "boil": 8,
+        "mode": "multiply"
+      }
+    },
+    {
+      "note": "cream drop-outs in the solids",
+      "use": "grain",
+      "props": {
+        "amount": 0.08,
+        "col": "bg",
+        "size": 2,
+        "density": 0.25,
+        "boil": 8,
+        "mode": "source-over"
+      }
+    }
+  ],
+  "prefabs": {
+    "iso-box": {
+      "note": "An isometric prism standing on its ground point (frame pixels). It casts a flat light-blue halftone shadow to the lower right. Its top is bare cream, its left face a blue halftone over cream and its right face solid blue. With on = 1 it is the live object: a vermilion top, a vermilion halftone left face and an overprint-purple right face, misregistered by mis px against the blue outline.",
+      "params": {
+        "w": 56,
+        "d": 56,
+        "h": 34,
+        "on": 0,
+        "mis": 1.5,
+        "a": 1
+      },
+      "anchors": {
+        "top": [
+          0,
+          "-h"
+        ]
+      },
+      "children": [
+        {
+          "opacity": "a",
+          "children": [
+            {
+              "note": "halftone cast shadow",
+              "shape": {
+                "kind": "poly",
+                "points": [
+                  [
+                    "(d-w)*0.433",
+                    "-(w+d)*0.25"
+                  ],
+                  [
+                    "(w+d)*0.433",
+                    "(w-d)*0.25"
+                  ],
+                  [
+                    "(w+d)*0.433 + h*0.9 + 8",
+                    "(w-d)*0.25 + h*0.45 + 4"
+                  ],
+                  [
+                    "(w-d)*0.433 + h*0.9 + 8",
+                    "(w+d)*0.25 + h*0.45 + 4"
+                  ],
+                  [
+                    "-(w+d)*0.433 + h*0.9 + 8",
+                    "(d-w)*0.25 + h*0.45 + 4"
+                  ],
+                  [
+                    "-(w+d)*0.433",
+                    "(d-w)*0.25"
+                  ]
+                ]
+              },
+              "style": {
+                "fill": {
+                  "pattern": "halftone",
+                  "col": "screen",
+                  "gap": 7,
+                  "density": 0.38
+                }
+              }
+            },
+            {
+              "note": "faces, misregistered when live",
+              "at": [
+                "on*mis",
+                "on*mis*0.6"
+              ],
+              "children": [
+                {
+                  "shape": {
+                    "kind": "poly",
+                    "points": [
+                      [
+                        "-(w+d)*0.433",
+                        "(d-w)*0.25"
+                      ],
+                      [
+                        "(w-d)*0.433",
+                        "(w+d)*0.25"
+                      ],
+                      [
+                        "(w-d)*0.433",
+                        "(w+d)*0.25 - h"
+                      ],
+                      [
+                        "-(w+d)*0.433",
+                        "(d-w)*0.25 - h"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "fill": "bg"
+                  }
+                },
+                {
+                  "if": "!on",
+                  "shape": {
+                    "kind": "poly",
+                    "points": [
+                      [
+                        "-(w+d)*0.433",
+                        "(d-w)*0.25"
+                      ],
+                      [
+                        "(w-d)*0.433",
+                        "(w+d)*0.25"
+                      ],
+                      [
+                        "(w-d)*0.433",
+                        "(w+d)*0.25 - h"
+                      ],
+                      [
+                        "-(w+d)*0.433",
+                        "(d-w)*0.25 - h"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "halftone",
+                      "col": "screen",
+                      "gap": 7,
+                      "density": 0.5
+                    }
+                  }
+                },
+                {
+                  "if": "on",
+                  "shape": {
+                    "kind": "poly",
+                    "points": [
+                      [
+                        "-(w+d)*0.433",
+                        "(d-w)*0.25"
+                      ],
+                      [
+                        "(w-d)*0.433",
+                        "(w+d)*0.25"
+                      ],
+                      [
+                        "(w-d)*0.433",
+                        "(w+d)*0.25 - h"
+                      ],
+                      [
+                        "-(w+d)*0.433",
+                        "(d-w)*0.25 - h"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "halftone",
+                      "col": "live",
+                      "gap": 7,
+                      "density": 0.5
+                    }
+                  }
+                },
+                {
+                  "shape": {
+                    "kind": "poly",
+                    "points": [
+                      [
+                        "(w+d)*0.433",
+                        "(w-d)*0.25"
+                      ],
+                      [
+                        "(w-d)*0.433",
+                        "(w+d)*0.25"
+                      ],
+                      [
+                        "(w-d)*0.433",
+                        "(w+d)*0.25 - h"
+                      ],
+                      [
+                        "(w+d)*0.433",
+                        "(w-d)*0.25 - h"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "fill": "mix(ink,over,on)"
+                  }
+                },
+                {
+                  "shape": {
+                    "kind": "poly",
+                    "points": [
+                      [
+                        "(d-w)*0.433",
+                        "-(w+d)*0.25 - h"
+                      ],
+                      [
+                        "(w+d)*0.433",
+                        "(w-d)*0.25 - h"
+                      ],
+                      [
+                        "(w-d)*0.433",
+                        "(w+d)*0.25 - h"
+                      ],
+                      [
+                        "-(w+d)*0.433",
+                        "(d-w)*0.25 - h"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "fill": "mix(bg,live,on)"
+                  }
+                }
+              ]
+            },
+            {
+              "note": "blue outlines, in register",
+              "shape": {
+                "kind": "poly",
+                "points": [
+                  [
+                    "-(w+d)*0.433",
+                    "(d-w)*0.25"
+                  ],
+                  [
+                    "(w-d)*0.433",
+                    "(w+d)*0.25"
+                  ],
+                  [
+                    "(w-d)*0.433",
+                    "(w+d)*0.25 - h"
+                  ],
+                  [
+                    "-(w+d)*0.433",
+                    "(d-w)*0.25 - h"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 2.5,
+                "join": "round"
+              }
+            },
+            {
+              "shape": {
+                "kind": "poly",
+                "points": [
+                  [
+                    "(w+d)*0.433",
+                    "(w-d)*0.25"
+                  ],
+                  [
+                    "(w-d)*0.433",
+                    "(w+d)*0.25"
+                  ],
+                  [
+                    "(w-d)*0.433",
+                    "(w+d)*0.25 - h"
+                  ],
+                  [
+                    "(w+d)*0.433",
+                    "(w-d)*0.25 - h"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 2.5,
+                "join": "round"
+              }
+            },
+            {
+              "shape": {
+                "kind": "poly",
+                "points": [
+                  [
+                    "(d-w)*0.433",
+                    "-(w+d)*0.25 - h"
+                  ],
+                  [
+                    "(w+d)*0.433",
+                    "(w-d)*0.25 - h"
+                  ],
+                  [
+                    "(w-d)*0.433",
+                    "(w+d)*0.25 - h"
+                  ],
+                  [
+                    "-(w+d)*0.433",
+                    "(d-w)*0.25 - h"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 2.5,
+                "join": "round"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "pedestal": {
+      "note": "A round pedestal whose top centre is the entity's point, scaled by sc (nothing at sc 0). Its outline stays 2.5 px. In iso it is a cream disc with a dotted inner ring on a 16·sc rim. The rim is a blue halftone with a solid blue right part, and a halftone shadow is cast to the lower right. With plan = 1 it is seen from above: a cream circle with a dotted ring and an offset halftone shadow. With on = 1 a misregistered vermilion ring circles it.",
+      "params": {
+        "sc": 1,
+        "r": 120,
+        "plan": 0,
+        "on": 0
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "children": [
+            {
+              "if": "!plan",
+              "children": [
+                {
+                  "note": "halftone cast shadow",
+                  "at": [
+                    "46*sc",
+                    "38*sc"
+                  ],
+                  "shape": {
+                    "kind": "ellipse",
+                    "rx": "r*sc*1.04",
+                    "ry": "r*sc*0.52",
+                    "plane": "screen"
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "halftone",
+                      "col": "screen",
+                      "gap": 7,
+                      "density": 0.36
+                    }
+                  }
+                },
+                {
+                  "note": "rim: cream, halftone, solid blue on the right",
+                  "mask": true,
+                  "shape": {
+                    "kind": "path",
+                    "d": [
+                      [
+                        "M",
+                        "r*sc",
+                        0
+                      ],
+                      [
+                        "L",
+                        "r*sc",
+                        "16*sc"
+                      ],
+                      [
+                        "E",
+                        0,
+                        "16*sc",
+                        "r*sc",
+                        "r*sc*0.5",
+                        0,
+                        0,
+                        "PI"
+                      ],
+                      [
+                        "L",
+                        "-r*sc",
+                        0
+                      ],
+                      [
+                        "Z"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "fill": "bg"
+                  },
+                  "children": [
+                    {
+                      "shape": {
+                        "kind": "path",
+                        "d": [
+                          [
+                            "M",
+                            "r*sc",
+                            0
+                          ],
+                          [
+                            "L",
+                            "r*sc",
+                            "16*sc"
+                          ],
+                          [
+                            "E",
+                            0,
+                            "16*sc",
+                            "r*sc",
+                            "r*sc*0.5",
+                            0,
+                            0,
+                            "PI"
+                          ],
+                          [
+                            "L",
+                            "-r*sc",
+                            0
+                          ],
+                          [
+                            "Z"
+                          ]
+                        ]
+                      },
+                      "style": {
+                        "fill": {
+                          "pattern": "halftone",
+                          "col": "screen",
+                          "gap": 7,
+                          "density": 0.5
+                        }
+                      }
+                    },
+                    {
+                      "at": [
+                        "r*sc*0.4",
+                        -10
+                      ],
+                      "shape": {
+                        "kind": "rect",
+                        "w": "r*sc",
+                        "h": "16*sc + r*sc*0.5 + 20",
+                        "align": "top-left"
+                      },
+                      "style": {
+                        "fill": "ink"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "shape": {
+                    "kind": "path",
+                    "d": [
+                      [
+                        "M",
+                        "r*sc",
+                        0
+                      ],
+                      [
+                        "L",
+                        "r*sc",
+                        "16*sc"
+                      ],
+                      [
+                        "E",
+                        0,
+                        "16*sc",
+                        "r*sc",
+                        "r*sc*0.5",
+                        0,
+                        0,
+                        "PI"
+                      ],
+                      [
+                        "L",
+                        "-r*sc",
+                        0
+                      ],
+                      [
+                        "Z"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "stroke": "ink",
+                    "width": 2.5,
+                    "join": "round"
+                  }
+                },
+                {
+                  "note": "cream top",
+                  "shape": {
+                    "kind": "ellipse",
+                    "rx": "r*sc",
+                    "ry": "r*sc*0.5",
+                    "plane": "screen"
+                  },
+                  "style": {
+                    "fill": "bg",
+                    "stroke": "ink",
+                    "width": 2.5
+                  }
+                },
+                {
+                  "note": "dotted inner ring",
+                  "shape": {
+                    "kind": "ellipse",
+                    "rx": "r*sc*0.72",
+                    "ry": "r*sc*0.36",
+                    "plane": "screen"
+                  },
+                  "style": {
+                    "stroke": "ink",
+                    "width": 1.5,
+                    "dash": [
+                      2,
+                      5
+                    ]
+                  }
+                },
+                {
+                  "if": "on",
+                  "at": [
+                    1.5,
+                    1
+                  ],
+                  "shape": {
+                    "kind": "ellipse",
+                    "rx": "r*sc + 4",
+                    "ry": "r*sc*0.5 + 2",
+                    "plane": "screen"
+                  },
+                  "style": {
+                    "stroke": "live",
+                    "width": 4
+                  }
+                }
+              ]
+            },
+            {
+              "if": "plan",
+              "children": [
+                {
+                  "at": [
+                    "26*sc",
+                    "20*sc"
+                  ],
+                  "shape": {
+                    "kind": "circle",
+                    "r": "r*sc"
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "halftone",
+                      "col": "screen",
+                      "gap": 7,
+                      "density": 0.4
+                    }
+                  }
+                },
+                {
+                  "shape": {
+                    "kind": "circle",
+                    "r": "r*sc"
+                  },
+                  "style": {
+                    "fill": "bg",
+                    "stroke": "ink",
+                    "width": 2.5
+                  }
+                },
+                {
+                  "shape": {
+                    "kind": "circle",
+                    "r": "r*sc*0.82"
+                  },
+                  "style": {
+                    "stroke": "ink",
+                    "width": 1.5,
+                    "dash": [
+                      2,
+                      5
+                    ]
+                  }
+                },
+                {
+                  "if": "on",
+                  "at": [
+                    1.5,
+                    1
+                  ],
+                  "shape": {
+                    "kind": "circle",
+                    "r": "r*sc + 5"
+                  },
+                  "style": {
+                    "stroke": "live",
+                    "width": 4
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "drum": {
+      "note": "A database drum of table rows standing on its ground point, scaled by sc (nothing at sc 0). It casts a halftone shadow. The body is a blue halftone with a solid blue right third, ruled into rows by blue arcs with cream gaps where they cross the solid. Row hl is a thick misregistered vermilion band. The cream top turns vermilion with on.",
+      "params": {
+        "sc": 1,
+        "rows": 4,
+        "hl": -1,
+        "on": 0
+      },
+      "anchors": {
+        "top": [
+          0,
+          "-96*sc"
+        ]
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "children": [
+            {
+              "at": [
+                "48*sc",
+                "21.12*sc"
+              ],
+              "shape": {
+                "kind": "ellipse",
+                "rx": "72.5*sc",
+                "ry": "31.9*sc",
+                "plane": "screen"
+              },
+              "style": {
+                "fill": {
+                  "pattern": "halftone",
+                  "col": "screen",
+                  "gap": 7,
+                  "density": 0.36
+                }
+              }
+            },
+            {
+              "note": "body with its rows",
+              "mask": true,
+              "shape": {
+                "kind": "path",
+                "d": [
+                  [
+                    "M",
+                    "58*sc",
+                    "-96*sc"
+                  ],
+                  [
+                    "L",
+                    "58*sc",
+                    0
+                  ],
+                  [
+                    "E",
+                    0,
+                    0,
+                    "58*sc",
+                    "29*sc",
+                    0,
+                    0,
+                    "PI"
+                  ],
+                  [
+                    "L",
+                    "-58*sc",
+                    "-96*sc"
+                  ],
+                  [
+                    "Z"
+                  ]
+                ]
+              },
+              "style": {
+                "fill": "bg"
+              },
+              "children": [
+                {
+                  "shape": {
+                    "kind": "path",
+                    "d": [
+                      [
+                        "M",
+                        "58*sc",
+                        "-96*sc"
+                      ],
+                      [
+                        "L",
+                        "58*sc",
+                        0
+                      ],
+                      [
+                        "E",
+                        0,
+                        0,
+                        "58*sc",
+                        "29*sc",
+                        0,
+                        0,
+                        "PI"
+                      ],
+                      [
+                        "L",
+                        "-58*sc",
+                        "-96*sc"
+                      ],
+                      [
+                        "Z"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "halftone",
+                      "col": "screen",
+                      "gap": 7,
+                      "density": 0.5
+                    }
+                  }
+                },
+                {
+                  "at": [
+                    "17.4*sc",
+                    "-125*sc"
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": "58*sc",
+                    "h": "154*sc",
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": "ink"
+                  }
+                },
+                {
+                  "repeat": {
+                    "count": "rows",
+                    "as": "j"
+                  },
+                  "children": [
+                    {
+                      "if": "hl == j",
+                      "at": [
+                        1.5,
+                        "-96*sc + (j+1)*96*sc/(rows+1) + 1"
+                      ],
+                      "shape": {
+                        "kind": "path",
+                        "d": [
+                          [
+                            "M",
+                            "58*sc",
+                            0
+                          ],
+                          [
+                            "E",
+                            0,
+                            0,
+                            "58*sc",
+                            "29*sc",
+                            0,
+                            0,
+                            "PI"
+                          ]
+                        ]
+                      },
+                      "style": {
+                        "stroke": "live",
+                        "width": 7
+                      }
+                    },
+                    {
+                      "if": "hl != j",
+                      "at": [
+                        0,
+                        "-96*sc + (j+1)*96*sc/(rows+1)"
+                      ],
+                      "shape": {
+                        "kind": "path",
+                        "d": [
+                          [
+                            "M",
+                            "58*sc",
+                            0
+                          ],
+                          [
+                            "E",
+                            0,
+                            0,
+                            "58*sc",
+                            "29*sc",
+                            0,
+                            0,
+                            "PI"
+                          ]
+                        ]
+                      },
+                      "style": {
+                        "stroke": "ink",
+                        "width": 2
+                      }
+                    },
+                    {
+                      "if": "hl != j",
+                      "mask": true,
+                      "at": [
+                        "17.4*sc",
+                        "-96*sc + (j+1)*96*sc/(rows+1) - 2"
+                      ],
+                      "shape": {
+                        "kind": "rect",
+                        "w": "58*sc",
+                        "h": "29*sc + 4",
+                        "align": "top-left"
+                      },
+                      "children": [
+                        {
+                          "at": [
+                            "-17.4*sc",
+                            2
+                          ],
+                          "shape": {
+                            "kind": "path",
+                            "d": [
+                              [
+                                "M",
+                                "58*sc",
+                                0
+                              ],
+                              [
+                                "E",
+                                0,
+                                0,
+                                "58*sc",
+                                "29*sc",
+                                0,
+                                0,
+                                "PI"
+                              ]
+                            ]
+                          },
+                          "style": {
+                            "stroke": "bg",
+                            "width": 1.5
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shape": {
+                "kind": "path",
+                "d": [
+                  [
+                    "M",
+                    "58*sc",
+                    "-96*sc"
+                  ],
+                  [
+                    "L",
+                    "58*sc",
+                    0
+                  ],
+                  [
+                    "E",
+                    0,
+                    0,
+                    "58*sc",
+                    "29*sc",
+                    0,
+                    0,
+                    "PI"
+                  ],
+                  [
+                    "L",
+                    "-58*sc",
+                    "-96*sc"
+                  ],
+                  [
+                    "Z"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 2.5,
+                "join": "round"
+              }
+            },
+            {
+              "at": [
+                "on*1.5",
+                "-96*sc + on"
+              ],
+              "shape": {
+                "kind": "ellipse",
+                "rx": "58*sc",
+                "ry": "29*sc",
+                "plane": "screen"
+              },
+              "style": {
+                "fill": "mix(bg,live,on)"
+              }
+            },
+            {
+              "at": [
+                0,
+                "-96*sc"
+              ],
+              "shape": {
+                "kind": "ellipse",
+                "rx": "58*sc",
+                "ry": "29*sc",
+                "plane": "screen"
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 2.5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "pipe": {
+      "note": "A straight band from the entity's point to (x1, y1) frame px from it, drawing on to p (nothing at p 0). It has cream square nodes outlined in blue: one at the start, one at fraction node (−1: none) once reached, and one at the end once p ≥ 0.98. With on = 1 the band is vermilion and misregistered. With pulse in 0..1, a vermilion square packet rides the pipe at that fraction.",
+      "params": {
+        "x1": 200,
+        "y1": 0,
+        "p": 1,
+        "lw": 10,
+        "on": 0,
+        "node": -1,
+        "pulse": -1
+      },
+      "children": [
+        {
+          "if": "p > 0",
+          "children": [
+            {
+              "shape": {
+                "kind": "line",
+                "points": [
+                  [
+                    "on*1.5",
+                    "on"
+                  ],
+                  [
+                    "x1*p + on*1.5",
+                    "y1*p + on"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "mix(ink,live,on)",
+                "width": "lw",
+                "cap": "butt"
+              }
+            },
+            {
+              "shape": {
+                "kind": "rect",
+                "w": 16,
+                "h": 16
+              },
+              "style": {
+                "fill": "bg",
+                "stroke": "ink",
+                "width": 2.5
+              }
+            },
+            {
+              "if": "node >= 0 && node <= p",
+              "at": [
+                "x1*node",
+                "y1*node"
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": 12,
+                "h": 12
+              },
+              "style": {
+                "fill": "bg",
+                "stroke": "ink",
+                "width": 2.5
+              }
+            },
+            {
+              "if": "p >= 0.98",
+              "at": [
+                "x1",
+                "y1"
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": 16,
+                "h": 16
+              },
+              "style": {
+                "fill": "bg",
+                "stroke": "ink",
+                "width": 2.5
+              }
+            },
+            {
+              "if": "pulse >= 0 && pulse <= 1",
+              "at": [
+                "x1*pulse",
+                "y1*pulse"
+              ],
+              "children": [
+                {
+                  "at": [
+                    -10.5,
+                    -10
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": 21,
+                    "h": 21,
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": "live"
+                  }
+                },
+                {
+                  "at": [
+                    -12,
+                    -11
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": 21,
+                    "h": 21,
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "stroke": "ink",
+                    "width": 2.5
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "callout": {
+      "note": "A bold blue heading at (tx, ty) with up to three tiny mono body lines under it, tied to an object at (ax, ay) by a dotted blue leader. The leader ends in a vermilion dot unless dot = 0. All in absolute frame pixels; put the entity at the origin. p 0 → 1 draws the leader on, pops the dot and fades the type in. align is 'left', 'right', 'center', or '' (right when the text is left of the object).",
+      "params": {
+        "ax": 0,
+        "ay": 0,
+        "tx": 200,
+        "ty": 100,
+        "head": "HEAD",
+        "l1": "",
+        "l2": "",
+        "l3": "",
+        "p": 1,
+        "align": "",
+        "size": 30,
+        "dot": 1
+      },
+      "children": [
+        {
+          "if": "p > 0",
+          "children": [
+            {
+              "note": "dotted leader",
+              "shape": {
+                "kind": "line",
+                "points": [
+                  [
+                    "tx + ((align == 'right' || (align == '' && tx < ax)) ? 14 : (align == 'center' ? 0 : -14))",
+                    "ty - size*0.35"
+                  ],
+                  [
+                    "lerp(tx + ((align == 'right' || (align == '' && tx < ax)) ? 14 : (align == 'center' ? 0 : -14)), ax, eout(seg(p, 0, 0.6)))",
+                    "lerp(ty - size*0.35, ay, eout(seg(p, 0, 0.6)))"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 2.5,
+                "cap": "round",
+                "dash": [
+                  0.5,
+                  7
+                ]
+              }
+            },
+            {
+              "note": "vermilion end dot",
+              "if": "dot && pop(p, 0.55, 0.3) > 0",
+              "at": [
+                "ax + 1.5",
+                "ay + 1"
+              ],
+              "shape": {
+                "kind": "circle",
+                "r": "6.5*pop(p, 0.55, 0.3)"
+              },
+              "style": {
+                "fill": "live"
+              }
+            },
+            {
+              "opacity": "eout(seg(p, 0.35, 0.9))",
+              "children": [
+                {
+                  "if": "align == 'right' || (align == '' && tx < ax)",
+                  "children": [
+                    {
+                      "at": [
+                        "tx",
+                        "ty"
+                      ],
+                      "shape": {
+                        "kind": "text",
+                        "text": "=head",
+                        "size": "size",
+                        "weight": 800,
+                        "font": "display",
+                        "align": "right",
+                        "baseline": "alphabetic"
+                      },
+                      "style": {
+                        "fill": "ink"
+                      }
+                    },
+                    {
+                      "repeat": {
+                        "count": 3,
+                        "as": "k"
+                      },
+                      "if": "(k == 0 ? l1 : (k == 1 ? l2 : l3)) != ''",
+                      "at": [
+                        "tx",
+                        "ty + size*0.62 + k*size*0.58"
+                      ],
+                      "shape": {
+                        "kind": "text",
+                        "text": "=k == 0 ? l1 : (k == 1 ? l2 : l3)",
+                        "size": "max(12, size*0.43)",
+                        "weight": 400,
+                        "font": "mono",
+                        "align": "right",
+                        "baseline": "alphabetic"
+                      },
+                      "style": {
+                        "fill": "ink"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "if": "align == 'left' || (align == '' && tx >= ax)",
+                  "children": [
+                    {
+                      "at": [
+                        "tx",
+                        "ty"
+                      ],
+                      "shape": {
+                        "kind": "text",
+                        "text": "=head",
+                        "size": "size",
+                        "weight": 800,
+                        "font": "display",
+                        "align": "left",
+                        "baseline": "alphabetic"
+                      },
+                      "style": {
+                        "fill": "ink"
+                      }
+                    },
+                    {
+                      "repeat": {
+                        "count": 3,
+                        "as": "k"
+                      },
+                      "if": "(k == 0 ? l1 : (k == 1 ? l2 : l3)) != ''",
+                      "at": [
+                        "tx",
+                        "ty + size*0.62 + k*size*0.58"
+                      ],
+                      "shape": {
+                        "kind": "text",
+                        "text": "=k == 0 ? l1 : (k == 1 ? l2 : l3)",
+                        "size": "max(12, size*0.43)",
+                        "weight": 400,
+                        "font": "mono",
+                        "align": "left",
+                        "baseline": "alphabetic"
+                      },
+                      "style": {
+                        "fill": "ink"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "if": "align == 'center'",
+                  "children": [
+                    {
+                      "at": [
+                        "tx",
+                        "ty"
+                      ],
+                      "shape": {
+                        "kind": "text",
+                        "text": "=head",
+                        "size": "size",
+                        "weight": 800,
+                        "font": "display",
+                        "align": "center",
+                        "baseline": "alphabetic"
+                      },
+                      "style": {
+                        "fill": "ink"
+                      }
+                    },
+                    {
+                      "repeat": {
+                        "count": 3,
+                        "as": "k"
+                      },
+                      "if": "(k == 0 ? l1 : (k == 1 ? l2 : l3)) != ''",
+                      "at": [
+                        "tx",
+                        "ty + size*0.62 + k*size*0.58"
+                      ],
+                      "shape": {
+                        "kind": "text",
+                        "text": "=k == 0 ? l1 : (k == 1 ? l2 : l3)",
+                        "size": "max(12, size*0.43)",
+                        "weight": 400,
+                        "font": "mono",
+                        "align": "center",
+                        "baseline": "alphabetic"
+                      },
+                      "style": {
+                        "fill": "ink"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "flag-tag": {
+      "note": "A vermilion flag-tag with cream mono numerals on a 74 px blue pole, with a square blue foot planted on the entity's point. It is scaled by sc (nothing at sc 0). With left = 1 the flag flies to the left of the pole.",
+      "params": {
+        "text": "42",
+        "sc": 1,
+        "left": 0
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "scale": "sc",
+          "children": [
+            {
+              "note": "pole",
+              "shape": {
+                "kind": "line",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    -74
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 3
+              }
+            },
+            {
+              "note": "foot",
+              "shape": {
+                "kind": "rect",
+                "w": 10,
+                "h": 10
+              },
+              "style": {
+                "fill": "ink"
+              }
+            },
+            {
+              "note": "flag flying right",
+              "if": "!left",
+              "shape": {
+                "kind": "poly",
+                "points": [
+                  [
+                    3.5,
+                    -73
+                  ],
+                  [
+                    "3.5 + textw(text, 22) + 34",
+                    -73
+                  ],
+                  [
+                    "3.5 + textw(text, 22) + 23",
+                    -55.5
+                  ],
+                  [
+                    "3.5 + textw(text, 22) + 34",
+                    -38
+                  ],
+                  [
+                    3.5,
+                    -38
+                  ]
+                ]
+              },
+              "style": {
+                "fill": "live"
+              }
+            },
+            {
+              "note": "flag flying left",
+              "if": "left",
+              "shape": {
+                "kind": "poly",
+                "points": [
+                  [
+                    -3.5,
+                    -73
+                  ],
+                  [
+                    "-3.5 - textw(text, 22) - 34",
+                    -73
+                  ],
+                  [
+                    "-3.5 - textw(text, 22) - 23",
+                    -55.5
+                  ],
+                  [
+                    "-3.5 - textw(text, 22) - 34",
+                    -38
+                  ],
+                  [
+                    -3.5,
+                    -38
+                  ]
+                ]
+              },
+              "style": {
+                "fill": "live"
+              }
+            },
+            {
+              "if": "!left",
+              "at": [
+                14,
+                -55
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": 22,
+                "weight": 500,
+                "font": "mono",
+                "align": "left",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "bg"
+              }
+            },
+            {
+              "if": "left",
+              "at": [
+                -14,
+                -55
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": 22,
+                "weight": 500,
+                "font": "mono",
+                "align": "right",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "bg"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "page": {
+      "note": "A front-on B-tree page of n key cells (k0, k1, k2), cw wide and h high, centred on the point and scaled by sc (nothing at sc 0). It is cream with a halftone shadow 9 px down-right, blue cell walls and square blue pointer feet. Key hl gets a misregistered vermilion cell with cream type. With on = 1 the whole page is vermilion with cream type.",
+      "params": {
+        "n": 2,
+        "k0": "30",
+        "k1": "60",
+        "k2": "",
+        "cw": 56,
+        "h": 58,
+        "sc": 1,
+        "on": 0,
+        "hl": -1,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "opacity": "a",
+          "scale": "sc",
+          "children": [
+            {
+              "at": [
+                "-max(1, n)*cw/2",
+                "-h/2"
+              ],
+              "children": [
+                {
+                  "at": [
+                    9,
+                    9
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": "max(1, n)*cw",
+                    "h": "h",
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "halftone",
+                      "col": "screen",
+                      "gap": 7,
+                      "density": 0.42
+                    }
+                  }
+                },
+                {
+                  "at": [
+                    "on*1.5",
+                    "on"
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": "max(1, n)*cw",
+                    "h": "h",
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": "mix(bg,live,on)"
+                  }
+                },
+                {
+                  "if": "hl >= 0 && !on",
+                  "at": [
+                    "hl*cw + 1.5",
+                    1
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": "cw",
+                    "h": "h",
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": "live"
+                  }
+                },
+                {
+                  "shape": {
+                    "kind": "rect",
+                    "w": "max(1, n)*cw",
+                    "h": "h",
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "stroke": "ink",
+                    "width": 2.5
+                  }
+                },
+                {
+                  "repeat": {
+                    "count": "n - 1",
+                    "as": "i"
+                  },
+                  "shape": {
+                    "kind": "line",
+                    "points": [
+                      [
+                        "(i+1)*cw",
+                        0
+                      ],
+                      [
+                        "(i+1)*cw",
+                        "h"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "stroke": "ink",
+                    "width": 2.5
+                  }
+                },
+                {
+                  "repeat": {
+                    "count": "n",
+                    "as": "i"
+                  },
+                  "children": [
+                    {
+                      "if": "on || hl == i",
+                      "at": [
+                        "i*cw + cw/2",
+                        "h/2 + 1"
+                      ],
+                      "shape": {
+                        "kind": "text",
+                        "text": "=i == 0 ? k0 : (i == 1 ? k1 : k2)",
+                        "size": 20,
+                        "weight": 500,
+                        "font": "mono",
+                        "align": "center",
+                        "baseline": "middle"
+                      },
+                      "style": {
+                        "fill": "bg"
+                      }
+                    },
+                    {
+                      "if": "!(on || hl == i)",
+                      "at": [
+                        "i*cw + cw/2",
+                        "h/2 + 1"
+                      ],
+                      "shape": {
+                        "kind": "text",
+                        "text": "=i == 0 ? k0 : (i == 1 ? k1 : k2)",
+                        "size": 20,
+                        "weight": 500,
+                        "font": "mono",
+                        "align": "center",
+                        "baseline": "middle"
+                      },
+                      "style": {
+                        "fill": "ink"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "repeat": {
+                    "count": "n + 1",
+                    "as": "i"
+                  },
+                  "at": [
+                    "i*cw",
+                    "h"
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": 8,
+                    "h": 8
+                  },
+                  "style": {
+                    "fill": "ink"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "doc-chip": {
+      "note": "A document sheet with a folded top-right corner, centred on the point, turned by rot and scaled by sc (nothing at sc 0). It is cream with a halftone shadow, a blue outline, seeded blue text bars and an optional mono label. With on = 1 it is a misregistered vermilion sheet with cream bars.",
+      "params": {
+        "w": 90,
+        "h": 110,
+        "sc": 1,
+        "rot": 0,
+        "label": "",
+        "on": 0,
+        "seed": 0,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "opacity": "a",
+          "rotate": "rot",
+          "scale": "sc",
+          "children": [
+            {
+              "at": [
+                "-w/2",
+                "-h/2"
+              ],
+              "children": [
+                {
+                  "shape": {
+                    "kind": "path",
+                    "d": [
+                      [
+                        "M",
+                        8,
+                        8
+                      ],
+                      [
+                        "L",
+                        "8 + w - min(w,h)*0.22",
+                        8
+                      ],
+                      [
+                        "L",
+                        "8 + w",
+                        "8 + min(w,h)*0.22"
+                      ],
+                      [
+                        "L",
+                        "8 + w",
+                        "8 + h"
+                      ],
+                      [
+                        "L",
+                        8,
+                        "8 + h"
+                      ],
+                      [
+                        "Z"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "halftone",
+                      "col": "screen",
+                      "gap": 7,
+                      "density": 0.42
+                    }
+                  }
+                },
+                {
+                  "at": [
+                    "on*1.5",
+                    "on"
+                  ],
+                  "shape": {
+                    "kind": "path",
+                    "d": [
+                      [
+                        "M",
+                        0,
+                        0
+                      ],
+                      [
+                        "L",
+                        "w - min(w,h)*0.22",
+                        0
+                      ],
+                      [
+                        "L",
+                        "w",
+                        "min(w,h)*0.22"
+                      ],
+                      [
+                        "L",
+                        "w",
+                        "h"
+                      ],
+                      [
+                        "L",
+                        0,
+                        "h"
+                      ],
+                      [
+                        "Z"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "fill": "mix(bg,live,on)"
+                  }
+                },
+                {
+                  "shape": {
+                    "kind": "path",
+                    "d": [
+                      [
+                        "M",
+                        0,
+                        0
+                      ],
+                      [
+                        "L",
+                        "w - min(w,h)*0.22",
+                        0
+                      ],
+                      [
+                        "L",
+                        "w",
+                        "min(w,h)*0.22"
+                      ],
+                      [
+                        "L",
+                        "w",
+                        "h"
+                      ],
+                      [
+                        "L",
+                        0,
+                        "h"
+                      ],
+                      [
+                        "Z"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "stroke": "ink",
+                    "width": 2.5,
+                    "join": "round"
+                  }
+                },
+                {
+                  "shape": {
+                    "kind": "path",
+                    "d": [
+                      [
+                        "M",
+                        "w - min(w,h)*0.22",
+                        0
+                      ],
+                      [
+                        "L",
+                        "w - min(w,h)*0.22",
+                        "min(w,h)*0.22"
+                      ],
+                      [
+                        "L",
+                        "w",
+                        "min(w,h)*0.22"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "stroke": "ink",
+                    "width": 2.5,
+                    "join": "round"
+                  }
+                },
+                {
+                  "repeat": {
+                    "count": "max(2, floor((h - (label != '' ? h*0.42 : h*0.3) - 10)/14))",
+                    "as": "i"
+                  },
+                  "at": [
+                    10,
+                    "(label != '' ? h*0.42 : h*0.3) + i*14"
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": "(w - 20)*(0.45 + 0.55*hash(seed, i))",
+                    "h": 4,
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": "mix(ink,bg,on)"
+                  }
+                },
+                {
+                  "if": "label != ''",
+                  "at": [
+                    10,
+                    "h*0.2"
+                  ],
+                  "shape": {
+                    "kind": "text",
+                    "text": "=label",
+                    "size": "min(16, w*0.17)",
+                    "weight": 500,
+                    "font": "mono",
+                    "align": "left",
+                    "baseline": "middle"
+                  },
+                  "style": {
+                    "fill": "mix(ink,bg,on)"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "node-graph": {
+      "note": "A ball-and-stick graph of six bobbing nodes and eight thick blue edges, centred on the point and scaled by sc (nothing at sc 0). Each node is a halftone ball with a solid blue core and a halftone shadow. With cloud = 1 it is a vector cloud of 34 drifting blue and halftone points inside a dotted ellipse. on is the index of the vermilion node or point (−1: none).",
+      "params": {
+        "sc": 1,
+        "cloud": 0,
+        "on": -1,
+        "a": 1,
+        "nx": [
+          0,
+          -70,
+          64,
+          -40,
+          44,
+          0
+        ],
+        "ny": [
+          -62,
+          -20,
+          -28,
+          46,
+          50,
+          4
+        ]
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "opacity": "a",
+          "scale": "sc",
+          "children": [
+            {
+              "if": "cloud",
+              "children": [
+                {
+                  "shape": {
+                    "kind": "ellipse",
+                    "rx": 92,
+                    "ry": 62,
+                    "plane": "screen"
+                  },
+                  "style": {
+                    "stroke": "ink",
+                    "width": 2.5,
+                    "dash": [
+                      2,
+                      6
+                    ]
+                  }
+                },
+                {
+                  "repeat": {
+                    "count": 34,
+                    "as": "i"
+                  },
+                  "at": [
+                    "cos(hash(i,11)*PI*2)*sqrt(hash(i,12))*80 + sin(t*0.8 + i)*2",
+                    "sin(hash(i,11)*PI*2)*sqrt(hash(i,12))*52 + cos(t*0.7 + i)*2"
+                  ],
+                  "children": [
+                    {
+                      "if": "on == i",
+                      "at": [
+                        1.5,
+                        1
+                      ],
+                      "shape": {
+                        "kind": "circle",
+                        "r": 10
+                      },
+                      "style": {
+                        "fill": "live"
+                      }
+                    },
+                    {
+                      "if": "on == i",
+                      "shape": {
+                        "kind": "circle",
+                        "r": 15
+                      },
+                      "style": {
+                        "stroke": "ink",
+                        "width": 2.5
+                      }
+                    },
+                    {
+                      "if": "on != i && i % 3 != 0",
+                      "shape": {
+                        "kind": "circle",
+                        "r": "3.5 + hash(i,13)*3.5"
+                      },
+                      "style": {
+                        "fill": "ink"
+                      }
+                    },
+                    {
+                      "if": "on != i && i % 3 == 0",
+                      "shape": {
+                        "kind": "circle",
+                        "r": "3.5 + hash(i,13)*3.5"
+                      },
+                      "style": {
+                        "fill": "screen"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "if": "!cloud",
+              "children": [
+                {
+                  "note": "edges",
+                  "shape": {
+                    "kind": "path",
+                    "d": [
+                      [
+                        "M",
+                        0,
+                        "-62 + sin(t*1.6)*3"
+                      ],
+                      [
+                        "L",
+                        -70,
+                        "-20 + sin(t*1.6 + 1.3)*3"
+                      ],
+                      [
+                        "M",
+                        0,
+                        "-62 + sin(t*1.6)*3"
+                      ],
+                      [
+                        "L",
+                        64,
+                        "-28 + sin(t*1.6 + 2.6)*3"
+                      ],
+                      [
+                        "M",
+                        -70,
+                        "-20 + sin(t*1.6 + 1.3)*3"
+                      ],
+                      [
+                        "L",
+                        0,
+                        "4 + sin(t*1.6 + 6.5)*3"
+                      ],
+                      [
+                        "M",
+                        64,
+                        "-28 + sin(t*1.6 + 2.6)*3"
+                      ],
+                      [
+                        "L",
+                        0,
+                        "4 + sin(t*1.6 + 6.5)*3"
+                      ],
+                      [
+                        "M",
+                        -70,
+                        "-20 + sin(t*1.6 + 1.3)*3"
+                      ],
+                      [
+                        "L",
+                        -40,
+                        "46 + sin(t*1.6 + 3.9)*3"
+                      ],
+                      [
+                        "M",
+                        -40,
+                        "46 + sin(t*1.6 + 3.9)*3"
+                      ],
+                      [
+                        "L",
+                        0,
+                        "4 + sin(t*1.6 + 6.5)*3"
+                      ],
+                      [
+                        "M",
+                        0,
+                        "4 + sin(t*1.6 + 6.5)*3"
+                      ],
+                      [
+                        "L",
+                        44,
+                        "50 + sin(t*1.6 + 5.2)*3"
+                      ],
+                      [
+                        "M",
+                        64,
+                        "-28 + sin(t*1.6 + 2.6)*3"
+                      ],
+                      [
+                        "L",
+                        44,
+                        "50 + sin(t*1.6 + 5.2)*3"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "stroke": "ink",
+                    "width": 4
+                  }
+                },
+                {
+                  "repeat": {
+                    "count": 6,
+                    "as": "i"
+                  },
+                  "at": [
+                    "nx[i]",
+                    "ny[i] + sin(t*1.6 + i*1.3)*3"
+                  ],
+                  "children": [
+                    {
+                      "at": [
+                        9,
+                        9
+                      ],
+                      "shape": {
+                        "kind": "circle",
+                        "r": "i == 5 ? 18 : 14"
+                      },
+                      "style": {
+                        "fill": {
+                          "pattern": "halftone",
+                          "col": "screen",
+                          "gap": 7,
+                          "density": 0.4
+                        }
+                      }
+                    },
+                    {
+                      "if": "on == i",
+                      "at": [
+                        1.5,
+                        1
+                      ],
+                      "shape": {
+                        "kind": "circle",
+                        "r": "i == 5 ? 18 : 14"
+                      },
+                      "style": {
+                        "fill": "live"
+                      }
+                    },
+                    {
+                      "if": "on != i",
+                      "shape": {
+                        "kind": "circle",
+                        "r": "i == 5 ? 18 : 14"
+                      },
+                      "style": {
+                        "fill": "bg"
+                      }
+                    },
+                    {
+                      "if": "on != i",
+                      "shape": {
+                        "kind": "circle",
+                        "r": "i == 5 ? 18 : 14"
+                      },
+                      "style": {
+                        "fill": {
+                          "pattern": "halftone",
+                          "col": "screen",
+                          "gap": 7,
+                          "density": 0.5
+                        }
+                      }
+                    },
+                    {
+                      "if": "on == i",
+                      "at": [
+                        "(i == 5 ? 18 : 14)*0.35",
+                        "(i == 5 ? 18 : 14)*0.35"
+                      ],
+                      "shape": {
+                        "kind": "circle",
+                        "r": "(i == 5 ? 18 : 14)*0.55"
+                      },
+                      "style": {
+                        "fill": "over"
+                      }
+                    },
+                    {
+                      "if": "on != i",
+                      "at": [
+                        "(i == 5 ? 18 : 14)*0.35",
+                        "(i == 5 ? 18 : 14)*0.35"
+                      ],
+                      "shape": {
+                        "kind": "circle",
+                        "r": "(i == 5 ? 18 : 14)*0.55"
+                      },
+                      "style": {
+                        "fill": "ink"
+                      }
+                    },
+                    {
+                      "shape": {
+                        "kind": "circle",
+                        "r": "i == 5 ? 18 : 14"
+                      },
+                      "style": {
+                        "stroke": "ink",
+                        "width": 2.5
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "query-token": {
+      "note": "The vermilion query token: a faceted diamond 40 × 60 centred on the point and scaled by sc (nothing at sc 0). Its left facet is vermilion and its right facet overprint purple, misregistered under a blue outline and spine. With ground = 1 a halftone shadow sits gdy px below, shrinking with height.",
+      "params": {
+        "sc": 1,
+        "ground": 0,
+        "gdy": 120
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "children": [
+            {
+              "if": "ground",
+              "at": [
+                "14*sc",
+                "gdy"
+              ],
+              "shape": {
+                "kind": "ellipse",
+                "rx": "22*sc*clamp(1 - gdy/300, 0.3, 1)",
+                "ry": "8*sc*clamp(1 - gdy/300, 0.3, 1)",
+                "plane": "screen"
+              },
+              "style": {
+                "fill": {
+                  "pattern": "halftone",
+                  "col": "screen",
+                  "gap": 7,
+                  "density": 0.45
+                }
+              }
+            },
+            {
+              "scale": "sc",
+              "children": [
+                {
+                  "shape": {
+                    "kind": "poly",
+                    "points": [
+                      [
+                        1.5,
+                        -29
+                      ],
+                      [
+                        1.5,
+                        31
+                      ],
+                      [
+                        -18.5,
+                        1
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "fill": "live"
+                  }
+                },
+                {
+                  "shape": {
+                    "kind": "poly",
+                    "points": [
+                      [
+                        1.5,
+                        -29
+                      ],
+                      [
+                        1.5,
+                        31
+                      ],
+                      [
+                        21.5,
+                        1
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "fill": "over"
+                  }
+                },
+                {
+                  "shape": {
+                    "kind": "poly",
+                    "points": [
+                      [
+                        0,
+                        -30
+                      ],
+                      [
+                        20,
+                        0
+                      ],
+                      [
+                        0,
+                        30
+                      ],
+                      [
+                        -20,
+                        0
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "stroke": "ink",
+                    "width": 2.5,
+                    "join": "round"
+                  }
+                },
+                {
+                  "shape": {
+                    "kind": "line",
+                    "points": [
+                      [
+                        0,
+                        -30
+                      ],
+                      [
+                        0,
+                        30
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "stroke": "ink",
+                    "width": 2.5
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "plan-table": {
+      "note": "A table seen from above, w wide, centred on the point. It has a solid blue header strip 20·hk high (header = 0: none), rows of 24 ruled in blue with a key column, seeded bars and a halftone shadow. Row rowLive is a misregistered vermilion row with cream bars, and row rowInk a blue halftone row. With on = 1 the whole table is vermilion with a purple header.",
+      "params": {
+        "w": 130,
+        "rows": 4,
+        "header": 1,
+        "hk": 1,
+        "on": 0,
+        "rowLive": -1,
+        "rowInk": -1,
+        "seed": 0
+      },
+      "children": [
+        {
+          "at": [
+            "-w/2",
+            "-((header ? 20*hk : 0) + rows*24)/2"
+          ],
+          "children": [
+            {
+              "at": [
+                9,
+                9
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": "w",
+                "h": "(header ? 20*hk : 0) + rows*24",
+                "align": "top-left"
+              },
+              "style": {
+                "fill": {
+                  "pattern": "halftone",
+                  "col": "screen",
+                  "gap": 7,
+                  "density": 0.45
+                }
+              }
+            },
+            {
+              "at": [
+                "on*1.5",
+                "on"
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": "w",
+                "h": "(header ? 20*hk : 0) + rows*24",
+                "align": "top-left"
+              },
+              "style": {
+                "fill": "mix(bg,live,on)"
+              }
+            },
+            {
+              "if": "header && hk > 0",
+              "shape": {
+                "kind": "rect",
+                "w": "w",
+                "h": "20*hk",
+                "align": "top-left"
+              },
+              "style": {
+                "fill": "mix(ink,over,on)"
+              }
+            },
+            {
+              "repeat": {
+                "count": "rows",
+                "as": "i"
+              },
+              "at": [
+                0,
+                "(header ? 20*hk : 0) + i*24"
+              ],
+              "children": [
+                {
+                  "if": "rowLive == i",
+                  "at": [
+                    1.5,
+                    1
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": "w",
+                    "h": 24,
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": "live"
+                  }
+                },
+                {
+                  "if": "rowInk == i && rowLive != i",
+                  "shape": {
+                    "kind": "rect",
+                    "w": "w",
+                    "h": 24,
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "halftone",
+                      "col": "ink",
+                      "gap": 6,
+                      "density": 0.55
+                    }
+                  }
+                },
+                {
+                  "if": "on || rowLive == i",
+                  "children": [
+                    {
+                      "at": [
+                        10,
+                        10
+                      ],
+                      "shape": {
+                        "kind": "rect",
+                        "w": 18,
+                        "h": 4,
+                        "align": "top-left"
+                      },
+                      "style": {
+                        "fill": "bg"
+                      }
+                    },
+                    {
+                      "at": [
+                        44,
+                        10
+                      ],
+                      "shape": {
+                        "kind": "rect",
+                        "w": "(w - 60)*(0.45 + 0.5*hash(i + seed, 7))",
+                        "h": 4,
+                        "align": "top-left"
+                      },
+                      "style": {
+                        "fill": "bg"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "if": "!(on || rowLive == i)",
+                  "children": [
+                    {
+                      "at": [
+                        10,
+                        10
+                      ],
+                      "shape": {
+                        "kind": "rect",
+                        "w": 18,
+                        "h": 4,
+                        "align": "top-left"
+                      },
+                      "style": {
+                        "fill": "ink"
+                      }
+                    },
+                    {
+                      "at": [
+                        44,
+                        10
+                      ],
+                      "shape": {
+                        "kind": "rect",
+                        "w": "(w - 60)*(0.45 + 0.5*hash(i + seed, 7))",
+                        "h": 4,
+                        "align": "top-left"
+                      },
+                      "style": {
+                        "fill": "ink"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "shape": {
+                "kind": "rect",
+                "w": "w",
+                "h": "(header ? 20*hk : 0) + rows*24",
+                "align": "top-left"
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 2.5
+              }
+            },
+            {
+              "repeat": {
+                "count": "rows - 1",
+                "as": "i"
+              },
+              "shape": {
+                "kind": "line",
+                "points": [
+                  [
+                    0,
+                    "(header ? 20*hk : 0) + (i+1)*24"
+                  ],
+                  [
+                    "w",
+                    "(header ? 20*hk : 0) + (i+1)*24"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 2.5
+              }
+            },
+            {
+              "shape": {
+                "kind": "line",
+                "points": [
+                  [
+                    34,
+                    "header ? 20*hk : 0"
+                  ],
+                  [
+                    34,
+                    "(header ? 20*hk : 0) + rows*24"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 2.5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "headline": {
+      "note": "A 124 px black-weight blue headline centred on the point, punching in from t0 (scale 1.08 to 1, fading in). A halftone second pass slides out behind it to 10 px down-right, and a printed 840 × 6 rule draws out from the centre 32 px below.",
+      "params": {
+        "text": "EVERY DATABASE",
+        "t0": 0
+      },
+      "children": [
+        {
+          "if": "expo(seg(t - t0, 0, 0.55)) > 0",
+          "scale": "lerp(1.08, 1, expo(seg(t - t0, 0, 0.55)))",
+          "opacity": "clamp(expo(seg(t - t0, 0, 0.55))*1.6, 0, 1)",
+          "children": [
+            {
+              "at": [
+                "lerp(0, 10, eout(seg(t - t0, 0.15, 0.9)))",
+                "lerp(0, 10, eout(seg(t - t0, 0.15, 0.9)))"
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": 124,
+                "weight": 900,
+                "font": "display",
+                "align": "center",
+                "baseline": "alphabetic"
+              },
+              "style": {
+                "fill": {
+                  "pattern": "halftone",
+                  "col": "screen",
+                  "gap": 6,
+                  "density": 0.55
+                }
+              }
+            },
+            {
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": 124,
+                "weight": 900,
+                "font": "display",
+                "align": "center",
+                "baseline": "alphabetic"
+              },
+              "style": {
+                "fill": "ink",
+                "stroke": "ink",
+                "width": 1.5,
+                "join": "round"
+              }
+            }
+          ]
+        },
+        {
+          "if": "eout(seg(t - t0, 0.5, 1.2)) > 0",
+          "at": [
+            "-420*eout(seg(t - t0, 0.5, 1.2))",
+            32
+          ],
+          "shape": {
+            "kind": "rect",
+            "w": "840*eout(seg(t - t0, 0.5, 1.2))",
+            "h": 6,
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "ink"
+          }
+        }
+      ]
+    },
+    "word-cell": {
+      "note": "An inverted-index term cell, 230 × 66, centred on the point and scaled by sc (nothing at sc 0). It is cream with a halftone shadow, a blue outline, two square blue corner marks and a 32 px mono word. With on = 1 it is a misregistered vermilion cell with a cream word.",
+      "params": {
+        "text": "cache",
+        "sc": 1,
+        "on": 0
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "scale": "sc",
+          "children": [
+            {
+              "at": [
+                9,
+                9
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": 230,
+                "h": 66
+              },
+              "style": {
+                "fill": {
+                  "pattern": "halftone",
+                  "col": "screen",
+                  "gap": 7,
+                  "density": 0.42
+                }
+              }
+            },
+            {
+              "at": [
+                "on*1.5",
+                "on"
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": 230,
+                "h": 66
+              },
+              "style": {
+                "fill": "mix(bg,live,on)"
+              }
+            },
+            {
+              "shape": {
+                "kind": "rect",
+                "w": 230,
+                "h": 66
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 2.5
+              }
+            },
+            {
+              "at": [
+                -115,
+                -33
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": 8,
+                "h": 8
+              },
+              "style": {
+                "fill": "ink"
+              }
+            },
+            {
+              "at": [
+                115,
+                33
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": 8,
+                "h": 8
+              },
+              "style": {
+                "fill": "ink"
+              }
+            },
+            {
+              "at": [
+                0,
+                2
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": 32,
+                "weight": 500,
+                "font": "mono",
+                "align": "center",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "mix(ink,bg,on)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "doc-row": {
+      "note": "An inverted-index document row, 440 × 70, centred on the point at opacity a (nothing at a 0). It has a halftone shadow, a blue outline, a small doc chip, a bold 'DOC j+1' and two seeded body bars. With on = 1 the row is misregistered vermilion with cream type.",
+      "params": {
+        "j": 0,
+        "a": 1,
+        "on": 0
+      },
+      "children": [
+        {
+          "if": "a > 0",
+          "opacity": "a",
+          "children": [
+            {
+              "at": [
+                -211,
+                -26
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": 440,
+                "h": 70,
+                "align": "top-left"
+              },
+              "style": {
+                "fill": {
+                  "pattern": "halftone",
+                  "col": "screen",
+                  "gap": 7,
+                  "density": 0.42
+                }
+              }
+            },
+            {
+              "at": [
+                "-220 + on*1.5",
+                "-35 + on"
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": 440,
+                "h": 70,
+                "align": "top-left"
+              },
+              "style": {
+                "fill": "mix(bg,live,on)"
+              }
+            },
+            {
+              "at": [
+                -220,
+                -35
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": 440,
+                "h": 70,
+                "align": "top-left"
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 2.5
+              }
+            },
+            {
+              "use": "doc-chip",
+              "at": [
+                -180,
+                0
+              ],
+              "props": {
+                "w": 38,
+                "h": 48,
+                "seed": "j"
+              }
+            },
+            {
+              "at": [
+                -140,
+                -10
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "='DOC ' + str(j + 1)",
+                "size": 26,
+                "weight": 800,
+                "font": "display",
+                "align": "left",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "mix(ink,bg,on)"
+              }
+            },
+            {
+              "repeat": {
+                "count": 2,
+                "as": "k"
+              },
+              "at": [
+                -140,
+                "10 + k*11"
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": "260*(0.5 + 0.5*hash(j + 7, k))",
+                "h": 4,
+                "align": "top-left"
+              },
+              "style": {
+                "fill": "mix(ink,bg,on)"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

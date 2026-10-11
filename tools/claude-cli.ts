@@ -14,8 +14,11 @@ import { getAppAuthDir, resolveCliBin } from './cli-binaries.ts';
 export const claudeBin = () => resolveCliBin('claude');
 const WORKDIR = path.join(os.tmpdir(), 'cs-motion-claude');
 const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
-/** Per-call spending cap passed to the CLI (override with CLAUDE_MAX_BUDGET_USD). */
-const maxBudget = () => process.env.CLAUDE_MAX_BUDGET_USD || '2';
+/** Optional per-call spending cap passed to the CLI (only if explicitly set in CLAUDE_MAX_BUDGET_USD; unset means no limit). */
+export const maxBudget = () => {
+  const b = process.env.CLAUDE_MAX_BUDGET_USD?.trim();
+  return b && b !== '0' && b.toLowerCase() !== 'none' && b.toLowerCase() !== 'unlimited' ? b : undefined;
+};
 
 export function claudeCommand(): { bin: string; prefix: string[] } {
   return { bin: claudeBin(), prefix: [] };
@@ -53,10 +56,12 @@ export function claudeStatus(): Promise<ClaudeStatus> {
 export function claudeArgs(turn: ClaudeTurn, model: string, effort: ClaudeEffort) {
   if (!MODEL.test(model)) throw new Error(`Invalid Claude model "${model}".`);
   if (!CLAUDE_EFFORTS.includes(effort)) throw new Error(`Invalid effort "${effort}".`);
+  const budget = maxBudget();
   return [
     '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
     '--model', model, '--effort', effort, '--system-prompt', turn.system,
-    '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--max-budget-usd', maxBudget(),
+    '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence',
+    ...(budget ? ['--max-budget-usd', budget] : []),
   ];
 }
 
@@ -128,7 +133,8 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
           cost: e.total_cost_usd ?? 0, seconds: (e.duration_api_ms ?? 0) / 1000, ok: !e.is_error && e.subtype === 'success',
         });
         if (e.is_error || e.subtype !== 'success') {
-          finish(() => reject(new Error(`Claude CLI: ${e.result || e.subtype || 'error'}`)));
+          const detail = e.result || (e.subtype === 'error_max_budget_usd' ? 'budget limit exceeded (error_max_budget_usd)' : e.subtype) || 'error';
+          finish(() => reject(new Error(`Claude CLI: ${detail}`)));
           return;
         }
         const done: Done = {
