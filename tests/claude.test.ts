@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { toClaudeTurn } from '../src/agents/claude.ts';
-import { NodeClaudeClient, runClaude } from '../tools/claude-cli.ts';
+import { NodeClaudeClient, claudeCommand, runClaude } from '../tools/claude-cli.ts';
 
 const FAKE = fileURLToPath(new URL('./fixtures/fake-claude.mjs', import.meta.url));
 let dir = '', log = '';
@@ -72,4 +72,31 @@ test('stopping kills the CLI', async () => {
   const run = runClaude(turn, { model: 'sonnet', effort: 'low', signal: controller.signal });
   setTimeout(() => controller.abort(), 300);
   await assert.rejects(run, { name: 'AbortError' });
+});
+
+test('logs tokens per request and enforces the daily and job limits', async () => {
+  const usage = path.join(dir, `usage-${Date.now()}.jsonl`);
+  Object.assign(process.env, { CLAUDE_USAGE_LOG: usage, CLAUDE_JOB: 'storyboard-a' });
+  try {
+    await runClaude(turn, { model: 'sonnet', effort: 'low' });
+    const [row] = (await readFile(usage, 'utf8')).trim().split('\n').map(l => JSON.parse(l));
+    assert.deepEqual([row.input, row.output, row.cacheWrite, row.cacheRead, row.job, row.ok], [10, 321, 100, 5, 'storyboard-a', true]);
+    assert.ok(row.hour >= 0 && row.hour < 24 && row.dow >= 0 && row.dow < 7);
+
+    process.env.CLAUDE_JOB_TOKEN_LIMIT = '400';
+    await assert.rejects(runClaude(turn, { model: 'sonnet', effort: 'low' }), /job "storyboard-a" reached its token limit/);
+    await runClaude(turn, { model: 'sonnet', effort: 'low', job: 'other' });
+    delete process.env.CLAUDE_JOB_TOKEN_LIMIT;
+    process.env.CLAUDE_DAILY_TOKEN_LIMIT = '800';
+    await assert.rejects(runClaude(turn, { model: 'sonnet', effort: 'low' }), /daily token limit/);
+  } finally {
+    for (const k of ['CLAUDE_USAGE_LOG', 'CLAUDE_JOB', 'CLAUDE_JOB_TOKEN_LIMIT', 'CLAUDE_DAILY_TOKEN_LIMIT']) delete process.env[k];
+  }
+});
+
+test('CLAUDE_DOCKER_IMAGE runs the CLI through docker with the auth volume', () => {
+  Object.assign(process.env, { CLAUDE_DOCKER_IMAGE: 'img', CLAUDE_DOCKER_VOLUME: 'vol' });
+  try {
+    assert.deepEqual(claudeCommand(), { bin: 'docker', prefix: ['run', '--rm', '-i', '--init', '--add-host', 'host.docker.internal:host-gateway', '-v', 'vol:/home/node/.claude', 'img'] });
+  } finally { delete process.env.CLAUDE_DOCKER_IMAGE; delete process.env.CLAUDE_DOCKER_VOLUME; }
 });

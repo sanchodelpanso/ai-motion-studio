@@ -18,5 +18,5 @@ else {
   for (let i = 0; i < text.length; i += 8) out({ type: 'stream_event', event: { type: 'content_block_delta', delta: { type: 'text_delta', text: text.slice(i, i + 8) } } });
   out(mode === 'error'
     ? { type: 'result', subtype: 'error_max_budget_usd', is_error: true, result: 'Budget exceeded' }
-    : { type: 'result', subtype: 'success', is_error: false, result: text, usage: { output_tokens: 321 }, duration_api_ms: 1500, total_cost_usd: 0.0123 });
+    : { type: 'result', subtype: 'success', is_error: false, result: text, usage: { input_tokens: 10, output_tokens: 321, cache_creation_input_tokens: 100, cache_read_input_tokens: 5 }, duration_api_ms: 1500, total_cost_usd: 0.0123 });
 }

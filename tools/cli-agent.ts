@@ -12,7 +12,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { CLAUDE_EFFORTS, type ClaudeEffort } from '../src/agents/claude.ts';
 import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, type CodexEffort } from '../src/agents/codex.ts';
-import { claudeBin } from './claude-cli.ts';
+import { claudeCommand, inDocker, usageAccount } from './claude-cli.ts';
+import { openMcpBridge, type McpBridge } from './mcp-bridge.ts';
+import { assertWithinLimits, logUsage } from './claude-usage.ts';
 import { codexBin } from './codex-cli.ts';
 import type { AgentProgress } from '../src/agents/agent-events.ts';
 import type { AgentEvent } from './mcp-agent.ts';
@@ -200,9 +202,17 @@ const toolNames = (server: McpServerSpec) =>
 export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult> {
   if (!MODEL.test(o.model)) throw new Error(`Invalid Claude model "${o.model}".`);
   const effort = (CLAUDE_EFFORTS as readonly string[]).includes(o.effort) ? o.effort as ClaudeEffort : 'medium';
+  const job = process.env.CLAUDE_JOB ?? '';
+  assertWithinLimits(job);
   const dir = await mkdtemp(path.join(os.tmpdir(), 'cs-motion-agent-'));
-  const config = path.join(dir, 'mcp.json');
-  await writeFile(config, JSON.stringify(mcpConfig(o.server)));
+  // In Docker the server cannot be started by the CLI (Blender and the project are on the host), so it is bridged.
+  let bridge: McpBridge | null = null;
+  let config = path.join(dir, 'mcp.json');
+  if (inDocker()) {
+    bridge = await openMcpBridge(o.server);
+    config = JSON.stringify({ mcpServers: { [o.server.name]: { command: bridge.command, args: bridge.args } } });
+  } else await writeFile(config, JSON.stringify(mcpConfig(o.server)));
+  const { bin, prefix } = claudeCommand();
   const allowed = o.server.tools.map(t => `mcp__${o.server.name}__${t}`);
   const started = performance.now();
   const calls: CliAgentResult['calls'] = [];
@@ -222,9 +232,9 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
   let text = '';
 
   try {
-    return await drive(claudeBin(), dir, o, started, (finish, resolve, reject) => ({
+    return await drive(bin, dir, o, started, (finish, resolve, reject) => ({
       args: [
-        '-p', '--output-format', 'stream-json', '--verbose',
+        ...prefix, '-p', '--output-format', 'stream-json', '--verbose',
         '--model', o.model, '--effort', effort,
         '--system-prompt', `${o.system}${toolNames(o.server)}`,
         '--mcp-config', config, '--strict-mcp-config',
@@ -270,11 +280,16 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
           o.onEvent?.({ type: 'done', reason: 'answered', text: answer });
           const u = e.usage;
           const usage = u && { input: u.input_tokens ?? 0, cached: u.cache_read_input_tokens ?? 0, cacheWrite: u.cache_creation_input_tokens ?? 0, output: u.output_tokens ?? 0 };
+          logUsage({
+            ts: Date.now(), account: usageAccount(), model: o.model, effort, job, input: usage?.input ?? 0, output: usage?.output ?? 0,
+            cacheWrite: usage?.cacheWrite ?? 0, cacheRead: usage?.cached ?? 0, cost: e.total_cost_usd ?? 0, seconds: (performance.now() - started) / 1000, ok: true,
+          });
           finish(() => resolve({ text: answer, reason: 'answered', calls, cost: e.total_cost_usd, ...(usage && { usage }), seconds: (performance.now() - started) / 1000 }));
         }
       },
     }));
   } finally {
+    bridge?.close();
     await rm(dir, { recursive: true, force: true }).catch(() => undefined);
   }
 }

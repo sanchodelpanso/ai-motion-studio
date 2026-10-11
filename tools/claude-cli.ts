@@ -1,4 +1,5 @@
 import { observedChat } from '../src/agents/telemetry.ts';
+import { assertWithinLimits, logUsage } from './claude-usage.ts';
 // Runs the local Claude Code CLI (`claude -p`) as a plain text generator: no tools, no MCP servers,
 // no skills, no saved session, in an empty working directory so no project instructions are loaded.
 import { execFile, spawn } from 'node:child_process';
@@ -11,8 +12,26 @@ import type { ChatClient, ChatRequest, ChatResult } from '../src/agents/ollama.t
 export const claudeBin = () => process.env.CLAUDE_BIN || 'claude';
 const WORKDIR = path.join(os.tmpdir(), 'cs-motion-claude');
 const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
-/** Per-call spending cap passed to the CLI. */
-const MAX_BUDGET_USD = '2';
+/** Per-call spending cap passed to the CLI (override with CLAUDE_MAX_BUDGET_USD). */
+const maxBudget = () => process.env.CLAUDE_MAX_BUDGET_USD || '2';
+
+/**
+ * With CLAUDE_DOCKER_IMAGE set, the CLI runs in a container whose credentials live in a named volume
+ * (a second account, separate from the host login). Text generation only: cli-agent.ts keeps using the host binary.
+ */
+export function claudeCommand(): { bin: string; prefix: string[] } {
+  const image = process.env.CLAUDE_DOCKER_IMAGE;
+  if (!image) return { bin: claudeBin(), prefix: [] };
+  const volume = process.env.CLAUDE_DOCKER_VOLUME || 'cs-motion-claude-auth';
+  const env = ['CLAUDE_CODE_MAX_OUTPUT_TOKENS'].filter(k => process.env[k]).flatMap(k => ['-e', k]);
+  // host.docker.internal is how an MCP bridge on the host is reached (see mcp-bridge.ts); Docker Desktop has it built in.
+  return { bin: process.env.CLAUDE_DOCKER_BIN || 'docker', prefix: ['run', '--rm', '-i', '--init', '--add-host', 'host.docker.internal:host-gateway', '-v', `${volume}:/home/node/.claude`, ...env, image] };
+}
+
+/** True when the CLI runs in the container, so anything it must reach on the host goes through a bridge. */
+export const inDocker = () => !!process.env.CLAUDE_DOCKER_IMAGE;
+/** Which login a request used, for the usage log. */
+export const usageAccount = () => inDocker() ? (process.env.CLAUDE_DOCKER_VOLUME || 'docker') : 'host';
 
 // Variables that describe an enclosing Claude Code session. When the dev server is started from inside
 // Claude Code they would confuse the child; auth and config variables are kept.
@@ -30,7 +49,8 @@ function childEnv() {
 
 export function claudeStatus(): Promise<ClaudeStatus> {
   return new Promise(resolve => {
-    execFile(claudeBin(), ['--version'], { timeout: 15_000, env: childEnv() }, (error, stdout, stderr) => {
+    const { bin, prefix } = claudeCommand();
+    execFile(bin, [...prefix, '--version'], { timeout: 15_000, env: childEnv() }, (error, stdout, stderr) => {
       if (error) {
         const missing = (error as NodeJS.ErrnoException).code === 'ENOENT';
         resolve({ available: false, error: missing ? `"${claudeBin()}" was not found. Install Claude Code, or set CLAUDE_BIN to its path.` : (stderr || error.message).trim() });
@@ -45,19 +65,22 @@ export function claudeArgs(turn: ClaudeTurn, model: string, effort: ClaudeEffort
   return [
     '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
     '--model', model, '--effort', effort, '--system-prompt', turn.system,
-    '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--max-budget-usd', MAX_BUDGET_USD,
+    '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--max-budget-usd', maxBudget(),
   ];
 }
 
 type Done = Extract<ClaudeStreamEvent, { type: 'done' }>;
 
 /** Run one turn and report simplified events: text as it streams, a thinking marker, then the result. */
-export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort: ClaudeEffort; signal?: AbortSignal; onEvent?(e: ClaudeStreamEvent): void; onThinking?(delta: string): void }): Promise<Done> {
+export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort: ClaudeEffort; job?: string; signal?: AbortSignal; onEvent?(e: ClaudeStreamEvent): void; onThinking?(delta: string): void }): Promise<Done> {
   const args = claudeArgs(turn, opts.model, opts.effort);
+  const job = opts.job ?? process.env.CLAUDE_JOB ?? '';
+  assertWithinLimits(job);
+  const { bin, prefix } = claudeCommand();
   await mkdir(WORKDIR, { recursive: true });
   const started = performance.now();
   return new Promise<Done>((resolve, reject) => {
-    const child = spawn(claudeBin(), args, { cwd: WORKDIR, env: childEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(bin, [...prefix, ...args], { cwd: WORKDIR, env: childEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
     let buffer = '', stderr = '', settled = false, thinking = false;
     const finish = (fn: () => void) => { if (!settled) { settled = true; fn(); } };
     const onAbort = () => { child.kill('SIGTERM'); finish(() => reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' }))); };
@@ -65,7 +88,7 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
     opts.signal?.addEventListener('abort', onAbort, { once: true });
 
     const handle = (line: string) => {
-      let e: { type?: string; subtype?: string; event?: { type?: string; delta?: { type?: string; text?: string; thinking?: string } }; is_error?: boolean; result?: string; usage?: { output_tokens?: number }; duration_api_ms?: number; total_cost_usd?: number };
+      let e: { type?: string; subtype?: string; event?: { type?: string; delta?: { type?: string; text?: string; thinking?: string } }; is_error?: boolean; result?: string; usage?: { input_tokens?: number; output_tokens?: number; cache_creation_input_tokens?: number; cache_read_input_tokens?: number }; duration_api_ms?: number; total_cost_usd?: number };
       try { e = JSON.parse(line); } catch { return; }
       if (e.type === 'stream_event' && e.event?.type === 'content_block_delta') {
         const delta = e.event.delta;
@@ -76,6 +99,12 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
         }
       }
       if (e.type === 'result') {
+        logUsage({
+          ts: Date.now(), account: usageAccount(),
+          model: opts.model, effort: opts.effort, job, input: e.usage?.input_tokens ?? 0, output: e.usage?.output_tokens ?? 0,
+          cacheWrite: e.usage?.cache_creation_input_tokens ?? 0, cacheRead: e.usage?.cache_read_input_tokens ?? 0,
+          cost: e.total_cost_usd ?? 0, seconds: (e.duration_api_ms ?? 0) / 1000, ok: !e.is_error && e.subtype === 'success',
+        });
         if (e.is_error || e.subtype !== 'success') {
           finish(() => reject(new Error(`Claude CLI: ${e.result || e.subtype || 'error'}`)));
           return;
@@ -97,7 +126,7 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
     child.stderr.setEncoding('utf8');
     child.stderr.on('data', (chunk: string) => { stderr = (stderr + chunk).slice(-4000); });
     child.on('error', err => finish(() => reject((err as NodeJS.ErrnoException).code === 'ENOENT'
-      ? new Error(`"${claudeBin()}" was not found. Install Claude Code, or set CLAUDE_BIN to its path.`) : err)));
+      ? new Error(`"${bin}" was not found. Install ${prefix.length ? 'Docker' : 'Claude Code, or set CLAUDE_BIN to its path'}.`) : err)));
     child.on('close', code => {
       if (buffer.trim()) handle(buffer.trim());
       opts.signal?.removeEventListener('abort', onAbort);
