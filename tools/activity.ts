@@ -78,7 +78,7 @@ export function activityOf(board: string): ActivityStatus {
 
   const l2 = look2DJobStatus(board);
   const l2Title = (kind: string, name?: string) => `${kind === 'try' ? 'Trying' : kind === 'produce' ? 'Producing the video in' : kind === 'fix' ? 'Fixing timeline notes in' : kind === 'connect' ? 'Connecting scenes in' : 'Drawing scenes in'} ${name ? `“${name}”` : 'a look'}${kind === 'try' || kind === 'produce' ? ' in 2D' : ''}`;
-  const l2Phase = { direction: 'directing the video', style: 'writing the style', scenes: 'drawing scenes', connect: 'connecting cuts' } as const;
+  const l2Phase = { direction: 'directing the video', style: 'writing the style', objects: 'making the video\'s objects', scenes: 'drawing scenes', connect: 'connecting cuts' } as const;
   if (l2.job) add({ id: l2.job.id, kind: 'look2d', board, title: l2Title(l2.job.kind, l2.job.name), started: l2.job.started,
     phase: `${l2Phase[l2.job.phase]}${l2.job.queued ? ` · ${l2.job.queued} more look${l2.job.queued === 1 ? '' : 's'} to try after it` : ''}`,
     scenes: l2.job.scenes, done: l2.job.done, drawing: l2.job.drawing, failed: l2.job.failed });

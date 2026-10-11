@@ -27,6 +27,7 @@ import SequencePanel from './SequencePanel.tsx';
 import ShotPanel from './ShotPanel.tsx';
 import VoicePanel from './VoicePanel.tsx';
 import SoundPanel from './SoundPanel.tsx';
+import { ObjectsPanel } from './ObjectsPanel.tsx';
 import { VoicePlayer, useVoiceStatus } from './voice-state.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
 import { contentHash } from './mock-plan.ts';
@@ -691,6 +692,10 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
 
       <div id="workspace-panel-export" role="tabpanel" aria-labelledby="workspace-tab-export" hidden={workspace !== 'export'}>
       <ExportPanel doc={doc} compiled={compiled} index={index} voice={voice.status} sound={sound.status} />
+      </div>
+
+      <div id="workspace-panel-objects" role="tabpanel" aria-labelledby="workspace-tab-objects" hidden={workspace !== 'objects'}>
+        {workspace === 'objects' && <ObjectsPanel doc={doc} onRefresh={onRefresh} />}
       </div>
 
       <div id="workspace-panel-look" role="tabpanel" aria-labelledby="workspace-tab-look" hidden={workspace !== 'look'}>

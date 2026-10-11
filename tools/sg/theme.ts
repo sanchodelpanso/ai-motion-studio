@@ -20,7 +20,7 @@ import { changed, closeFrames, renderOriginal, renderRewrite, sheet } from './fr
 const args = process.argv.slice(2), opt = (name: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : undefined; };
 const [lookId, version] = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--'));
 if (!lookId || !version) { console.log('Usage: theme.ts <library-look> <version> [--rounds 3]'); process.exit(1); }
-const ROUNDS = Number(opt('rounds') ?? 3), MODEL = opt('model') ?? 'claude-opus-5-5', EFFORT = (opt('effort') ?? 'high') as 'low' | 'medium' | 'high';
+const ROUNDS = Number(opt('rounds') ?? 3), MODEL = opt('model') ?? 'claude-opus-5-5', EFFORT = (opt('effort') ?? 'medium') as 'low' | 'medium' | 'high';
 const LIB = path.join(ROOT, 'library'), themeId = `${lookId}-${version}`, DIR = path.join(LIB, 'sg', 'looks', themeId), OUT = path.join(ROOT, 'renders', 'sg', themeId);
 const log = (text: string) => { console.log(text); return appendFile(API_LOG, `${new Date().toLocaleTimeString()} [sg] ${text}\n`).catch(() => undefined); };
 if (existsSync(path.join(DIR, 'theme.json'))) { console.log(`${themeId} has a theme already; a rerun never overwrites it.`); process.exit(0); }
@@ -153,7 +153,8 @@ async function sheets(th: Theme, specimens: Specimen[]): Promise<string[]> {
 }
 
 await mkdir(OUT, { recursive: true }); await mkdir(DIR, { recursive: true });
-const messages: ChatMessage[] = [{ role: 'system', content: SYSTEM }, { role: 'user', content: USER }];
+// The look's style and the worked example go with the system prompt, which the CLI caches across the repair turns.
+const messages: ChatMessage[] = [{ role: 'system', content: `${SYSTEM}\n\n${USER}` }, { role: 'user', content: 'Rewrite this style as a theme now, as the reply format says.' }];
 const rounds: { kind: string; at: string; cost: number; seconds: number; problems: string[] }[] = [];
 let best: { theme: Theme; specimens: Specimen[]; problems: string[]; note: string } | null = null;
 const turn = async (kind: string) => {
@@ -205,3 +206,5 @@ try {
   process.exitCode = 1;
 }
 await closeFrames();
+// A CLI child's pipes can outlive its answer: leave now rather than wait for them.
+process.exit(process.exitCode ?? 0);

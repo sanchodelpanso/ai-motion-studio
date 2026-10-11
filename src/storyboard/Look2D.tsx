@@ -7,6 +7,7 @@ import { Disclosure } from './ui-state.tsx';
 // review only and none of it is sent. Producing does it all in one run, every scene and then the cuts.
 import { useEffect, useRef, useState } from 'react';
 import { currentVersion, libraryApi, type LibraryLookSummary } from '../looks/library.ts';
+import { graphId, sgLooksApi, type GraphLooks } from '../sg/api.ts';
 import { look2dApi, MAX_LOOK2D_FRAMES, type Look2DRequest, type Look2DStatus } from './api.ts';
 import { EngineNote, store, useEngine } from './engine.tsx';
 import { contentHash } from './mock-plan.ts';
@@ -19,6 +20,17 @@ const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'sh
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const scenesKey = (board: string) => `cs-motion.storyboard.look2d-scenes.${board}`;
 const STAGING_KEY = 'cs-motion.storyboard.look2d-staging';
+const FORMAT_KEY = 'cs-motion.storyboard.look2d-graph';
+
+/** Which library looks have a scene graph version, read again every few seconds while one is being rewritten. */
+function useGraphLooks() {
+  const [state, setState] = useState<GraphLooks | null>(null);
+  const load = () => sgLooksApi.list().then(setState).catch(() => undefined);
+  useEffect(() => { load(); }, []);
+  const busy = !!state?.jobs.some(j => j.alive);
+  useEffect(() => { if (!busy) return; const id = setInterval(load, 5000); return () => clearInterval(id); }, [busy]);
+  return { state, reload: load };
+}
 
 /** What a look's style says it depicts the video's things as: its "// Depicts:" lines. */
 const depictionsOf = (style: string) => [...style.matchAll(/^\s*\/\/\s*Depicts:\s*(.+)$/gim)].map(m => m[1].trim()).slice(0, 8);
@@ -29,7 +41,7 @@ const FPS = 20;
 export function runLine(doc: StoryboardDoc, job: NonNullable<Look2DStatus['job']>, named = true): string {
   const sc = (id: string) => `SC ${pad2(doc.scenes.findIndex(s => s.id === id) + 1)}`, inLook = named ? ` in ${job.name}` : '';
   const counts = `${job.done.length} of ${job.scenes.length}${job.drawing.length ? ` · now ${job.drawing.map(sc).join(', ')}` : ''}${job.failed.length ? ` · ${job.failed.length} failed` : ''}`;
-  const now = job.phase === 'direction' ? `Directing the video${inLook}…` : job.phase === 'style' ? `Writing the style${inLook}…`
+  const now = job.phase === 'direction' ? `Directing the video${inLook}…` : job.phase === 'style' ? `Writing the style${inLook}…` : job.phase === 'objects' ? `Making the video's objects${inLook}…`
     : job.phase === 'connect' ? `Connecting cuts${inLook}${job.drawing.length ? ` · now ${job.drawing.map(sc).join(', ')}` : ''}` : `${job.kind === 'connect' ? 'Connecting' : 'Drawing'}${inLook} · ${counts}`;
   return `${now}${job.queued ? ` · then ${job.queued} more look${job.queued === 1 ? '' : 's'}` : ''}`;
 }
@@ -177,6 +189,10 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
   const [hovered, setHovered] = useState('');
   const [error, setError] = useState('');
   const [now, setNow] = useState(Date.now());
+  // Drawn as scene graphs (the default where the look has a graph version) or as canvas code.
+  const graphs = useGraphLooks();
+  const [asGraph, setAsGraph] = useState(() => store.get<boolean>(FORMAT_KEY, true));
+  useEffect(() => { store.set(FORMAT_KEY, asGraph); }, [asGraph]);
   // The looks picked on New storyboard come first, and the first of them not tried yet is the one offered.
   const picks = doc.lookPicks ?? [];
   useEffect(() => {
@@ -208,7 +224,16 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
     setError('');
     try { await start({ ...request, ...engine }); } catch (e) { setError((e as Error).message); }
   };
-  const tryIt = () => go({ scenes, staging, ...framesFor(doc, staging, scenes), ...(pick && { source: { library: { look: pick.id, version: pick.version } } }), ...(direction.trim() && { direction }) });
+  const pickGraph = pick ? graphId(pick.id, pick.version) : '', hasGraph = !!pick && !!graphs.state?.graph.includes(pickGraph);
+  const rewriting = graphs.state?.jobs.find(j => j.alive && j.theme === pickGraph), rewriteEnded = graphs.state?.jobs.find(j => !j.alive && j.theme === pickGraph);
+  const inGraph = !!pick && asGraph;
+  const rewriteLook = async () => {
+    if (!pick) return;
+    if (!confirm(`Rewrite "${pick.name}" ${pick.version} as a scene graph? Its style becomes a theme and one of its showcase scenes the look's worked example: a few model calls, a few minutes. It is saved in the look library for every video.`)) return;
+    setError('');
+    try { await sgLooksApi.rewrite(pick.id, pick.version); await graphs.reload(); } catch (e) { setError((e as Error).message); }
+  };
+  const tryIt = () => go({ scenes, staging, ...framesFor(doc, staging, scenes), ...(pick && { source: { library: { look: pick.id, version: pick.version } } }), ...(inGraph && hasGraph && { graph: true }), ...(direction.trim() && { direction }) });
   /** Every look picked for this video and not tried yet, one after another on the same scenes. */
   const tryPicks = () => {
     const [first, ...rest] = untried;
@@ -269,6 +294,20 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
           </div>
         </div>
       </div>
+      {pick && <div className="vfield">
+        <span className="field-label">{tr('Drawn as')}<span>{inGraph ? tr('Scenes are data in the look\'s scene graph: its objects, placed and animated') : tr('Each scene is canvas code written in the look\'s style')}</span></span>
+        <div className="seg-btns" role="radiogroup" aria-label={tr('Drawn as')}>
+          <button type="button" role="radio" aria-checked={asGraph} disabled={!!job} onClick={() => setAsGraph(true)}>{tr('Scene graph')}</button>
+          <button type="button" role="radio" aria-checked={!asGraph} disabled={!!job} onClick={() => setAsGraph(false)}>{tr('Canvas code')}</button>
+        </div>
+        {asGraph && !hasGraph && <div className="actions">
+          {rewriting
+            ? <span className="hint" role="status">{tr('Rewriting this look as a scene graph: the theme, then one example scene…')} {rewriting.tail.at(-1) ?? ''}</span>
+            : <><span className="hint">{tr('This look has no scene graph version yet.')}</span><button type="button" className="go" disabled={!!job} onClick={rewriteLook}>{tr('Rewrite this look as a scene graph')}</button></>}
+          {!rewriting && rewriteEnded && <span className="error">{tr('The last rewrite of this look stopped')}: {rewriteEnded.tail.at(-1) ?? ''}</span>}
+        </div>}
+        {asGraph && hasGraph && <p className="hint">{tr('The scene graph version is in the look library. Trying it copies it to this storyboard: everything drawn for this video stays here, and objects made for it are in the Objects tab.')}</p>}
+      </div>}
       <div className="vfield">
         <span className="field-label">{tr('Staging')}<span>{staging === 'free' ? tr('The mock says what each scene shows; the look decides how: its own depictions, camera and composition') : tr('The mock\'s own layout, redrawn in the look')}</span></span>
         <div className="seg-btns" role="radiogroup" aria-label={tr('Staging')}>
@@ -283,7 +322,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
         {job
           ? <button className="go stop" onClick={cancel}>{tr('Stop')}</button>
           : <>
-            <button className="go" disabled={!choice.ready || !scenes.length || !source} onClick={tryIt}>{tr('Try it in 2D')}</button>
+            <button className="go" disabled={!choice.ready || !scenes.length || !source || (inGraph && !hasGraph)} onClick={tryIt}>{tr('Try it in 2D')}</button>
             {untried.length > 1 && <button className="quiet" disabled={!choice.ready || !scenes.length} onClick={tryPicks}
               title={`${untried.map(p => p.name).join(', then ')}: one after another, on the scenes picked`}>{tr('Try the')} {untried.length} {tr('picked looks')}</button>}
           </>}
@@ -302,6 +341,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
                   <strong>{l.name}{l.library ? ` ${l.library.version}` : ''}</strong>
                   {chosen && <span className="badge solid">{tr('Produced in this look')}</span>}
                   <span className="badge">{l.staging === 'free' ? tr('Staged anew') : tr('Mock layout')}</span>
+                  {l.graph && <span className="badge" title={tr('Drawn from the look\'s scene graph version, copied to this storyboard {when}', { when: when(l.graph.at) })}>{tr('Scene graph')}{Object.keys(l.graph.objects).length ? ` · ${Object.keys(l.graph.objects).length} ${tr('objects made')}` : ''}</span>}
                   <span className="hint">{drawn.length} {tr('of')} {doc.scenes.length} {tr('scenes ·')} {madeBy(l)}</span>
                 </div>
                 {!!depictionsOf(l.style).length && <p className="hint look2d-depicts">{tr('Depicts')} {depictionsOf(l.style).join(' · ')}</p>}
@@ -315,8 +355,8 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
                 <div className="actions">
                   {chosen
                     ? <button className="quiet" disabled={!!job} onClick={() => look2dApi.use(doc.id, null).then(onRefresh, e => setError((e as Error).message))}>{tr('Stop producing in it')}</button>
-                    : <button className="go" disabled={!!job || !l.style || !choice.ready} onClick={() => use(l)}>{tr('Produce the whole video in this look')}</button>}
-                  {!l.scenes[scene.id] && <button className="quiet" disabled={!!job || !choice.ready || !l.style} onClick={() => go({ look: l.id, scenes: [scene.id], ...framesFor(doc, l.staging, [scene.id]) })}>{tr('Draw scene')} {pad2(index + 1)} {tr('too')}</button>}
+                    : <button className="go" disabled={!!job || (!l.style && !l.graph) || !choice.ready} onClick={() => use(l)}>{tr('Produce the whole video in this look')}</button>}
+                  {!l.scenes[scene.id] && <button className="quiet" disabled={!!job || !choice.ready || (!l.style && !l.graph)} onClick={() => go({ look: l.id, scenes: [scene.id], ...framesFor(doc, l.staging, [scene.id]) })}>{tr('Draw scene')} {pad2(index + 1)} {tr('too')}</button>}
                   <button className="quiet" disabled={job?.look === l.id} onClick={() => remove(l)}>{tr('Delete')}</button>
                 </div>
               </div>

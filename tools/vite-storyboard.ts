@@ -267,6 +267,7 @@ export function storyboardApi(): Plugin {
               ...(typeof body.effort === 'string' && { effort: body.effort }),
               ...(typeof body.look === 'string' && { look: body.look }),
               ...(lib && { source: { library: { look: lib.look, version: lib.version } } }),
+              ...(lib && body.graph === true && { graph: true }),
               ...(next.length && { next: next.map(l => ({ look: l.look, version: l.version })) }),
               ...(body.connect === true && { connect: true }),
               ...(body.produce === true && { produce: true }),
