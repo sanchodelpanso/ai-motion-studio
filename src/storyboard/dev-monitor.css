@@ -56,3 +56,15 @@
 .distill-player { margin-top: 14px; max-width: 960px; }
 .distill-issues { font-size: 12px; color: var(--muted); }
 .distill-player pre { max-height: 360px; overflow: auto; font: 11px/1.5 var(--mono); white-space: pre-wrap; }
+.distill-chart polyline.val { stroke: var(--amber); stroke-dasharray: 5 4; }
+.distill-chart circle.val { fill: var(--amber); }
+.distill-key { display: inline-block; width: 14px; height: 2px; margin: 0 4px 3px 8px; vertical-align: middle; background: var(--cyan); }
+.distill-key.val { background: var(--amber); }
+.eval-grid { display: grid; gap: 8px; align-items: start; overflow-x: auto; margin-top: 12px; }
+.eval-grid > b { font-size: 12px; overflow-wrap: anywhere; }
+.eval-grid > b small { display: block; font-weight: 400; color: var(--muted); }
+.eval-grid .distill-probe { flex: none; }
+.eval-scene { display: grid; gap: 2px; font-size: 12px; }
+.eval-scene small { color: var(--muted); }
+.eval-pick { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0; font: 11px var(--mono); color: var(--muted); }
+.eval-pick label { display: flex; align-items: center; gap: 5px; }

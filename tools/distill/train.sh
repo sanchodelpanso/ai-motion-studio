@@ -20,6 +20,9 @@ PY="${MLX_PYTHON:-$HOME/.local/mlx/.venv/bin/python}"
 OUT="$DIR/adapters-$(basename "$MODEL")${NAME:+-$NAME}"
 LENGTH=(--epochs "$EPOCHS"); SPAN="$EPOCHS epochs"
 [ -n "${ITERS:-}" ] && { LENGTH=(--iters "$ITERS"); SPAN="$ITERS steps"; }
+# RESUME=1 takes the run up from the adapter saved in its folder (ITERS = the steps left), adding to its log.
+RESUME_ARGS=(); TEE=(tee)
+[ -n "${RESUME:-}" ] && { RESUME_ARGS=(--adapter-path "$OUT"); TEE=(tee -a); }
 API_LOG="$HERE/renders/api-server.log"
 # Each line to the API log as it comes (progress bars' \r split, colours stripped, no blank lines), unbuffered.
 TO_LOG='$|=1; for (split /\r/) { s/\e\[[0-9;]*m//g; next unless /\S/; chomp; print strftime("%-I:%M:%S %p", localtime), " [train] $_\n" }'
@@ -27,15 +30,17 @@ export PYTHONUNBUFFERED=1
 mkdir -p "$OUT"
 echo "Training $MODEL on $DIR ($(wc -l < "$DIR/data/train.jsonl" | tr -d " ") examples, $SPAN) → $OUT" | tee -a "$API_LOG"
 
-# Examples run to ~16k tokens (most ~10k): batch 1, gradients over 4, checkpointed to fit in memory. lora.py is
+# Examples run to ~18k tokens (most ~10k): batch 1, gradients over 4, checkpointed to fit in memory, and those over
+# MAX_TOKENS (12500, about one in eight) left out: the longest ran a 64 GB Mac out of GPU memory. lora.py is
 # mlx-vlm's trainer with a loss that scores only the answer and checkpointing that reaches the decoder layers.
-"$PY" "$HERE/tools/distill/lora.py" \
+SAVE=25
+SAVE_STEPS=$SAVE MAX_TOKENS="${MAX_TOKENS:-12500}" "$PY" "$HERE/tools/distill/lora.py" \
   --model-path "$MODEL" \
   --dataset "$DIR/data" --split train \
-  --train-on-completions \
+  --train-on-completions ${RESUME_ARGS[@]+"${RESUME_ARGS[@]}"} \
   "${LENGTH[@]}" --batch-size 1 --gradient-accumulation-steps 4 \
   --learning-rate 1e-4 --lora-rank 16 --lora-alpha 32 --lora-dropout 0.05 \
   --max-seq-length 16384 --grad-checkpoint --grad-clip 1.0 \
-  --steps-per-report "${REPORT:-10}" --steps-per-save 100 \
-  --output-path "$OUT" 2>&1 | tee "$OUT/train.log" \
+  --steps-per-report "${REPORT:-10}" --steps-per-save $SAVE \
+  --output-path "$OUT" 2>&1 | "${TEE[@]}" "$OUT/train.log" \
   | tee >(perl -MPOSIX -ne "$TO_LOG" >> "$API_LOG")

@@ -6,7 +6,7 @@ export interface DistillProbe { iter: number; at: number; seconds: number; token
 
 export interface DistillRun {
   id: string;
-  phase: 'waiting' | 'training' | 'done' | 'failed' | 'stopped';
+  phase: 'waiting' | 'training' | 'done' | 'failed' | 'stopped' | 'paused';
   pid: number;
   model: string;
   epochs: number;
@@ -17,7 +17,15 @@ export interface DistillRun {
   error?: string;
   /** Total steps, once training has started. */
   iters: number;
+  /** The step its adapter was last saved at: where Continue takes it up. */
+  saved: number;
+  /** The step this attempt started from: 0, or where it was continued. */
+  from: number;
+  /** Asked to pause: it stops after its next save. */
+  pausing: boolean;
   losses: { iter: number; loss: number }[];
+  /** The loss on scenes of looks it never trains on, measured with each probe. */
+  valLosses: { iter: number; loss: number }[];
   probes: DistillProbe[];
   sceneTitle: string;
   style: string;
@@ -28,3 +36,11 @@ export interface DistillRun {
 }
 
 export interface DistillStatus { exports: string[]; runs: DistillRun[] }
+
+/** One model's drawing of a held-out scene (tools/distill/eval.ts). */
+export interface EvalResult { ok: boolean; errors: string[]; warnings: string[]; code: string; tokens: number; seconds: number; /** Repair rounds it took (a workflow run). */ rounds?: number }
+/** Held-out scenes as several models drew them, beside Claude's. */
+export interface EvalCompare {
+  scenes: { id: string; title: string; look: string; style: string; transition: Transition; d: number; claude: string }[];
+  models: { label: string; model: string; results: Record<string, EvalResult> }[];
+}
