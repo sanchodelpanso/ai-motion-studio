@@ -1,0 +1,484 @@
+{
+ "sg": 1,
+ "id": "you-might-like-this",
+ "title": "You might like this",
+ "look": "navy-pencil-chalkboard-v1",
+ "duration": 7,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "camera",
+    "note": "holds, then drifts left and down and pushes in on the pick",
+    "camera": {
+     "at": [
+      800,
+      450
+     ],
+     "zoom": 1
+    },
+    "anim": [
+     {
+      "keys": {
+       "camera.at": [
+        [
+         0,
+         [
+          800,
+          450
+         ]
+        ],
+        [
+         5.2,
+         [
+          800,
+          450
+         ],
+         "eio"
+        ],
+        [
+         6.6,
+         [
+          720,
+          500
+         ],
+         "eio"
+        ]
+       ],
+       "camera.zoom": [
+        [
+         0,
+         1
+        ],
+        [
+         5.2,
+         1,
+         "eio"
+        ],
+        [
+         6.6,
+         1.08,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "shelf-panel",
+    "note": "faint ruled SHELF panel behind the grid, drawing on",
+    "layer": -4,
+    "use": "panel",
+    "at": [
+     1010,
+     455
+    ],
+    "props": {
+     "w": 640,
+     "h": 520,
+     "title": "SHELF",
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       0,
+       0.9
+      ],
+      "ease": "eout"
+     }
+    ]
+   },
+   {
+    "id": "link-a",
+    "note": "sketch arrow from liked card 1 to the similar card",
+    "layer": -3,
+    "use": "sketch-arrow",
+    "at": [
+     820,
+     380
+    ],
+    "opacity": "1 - eio(seg(t, 5.5, 6))",
+    "props": {
+     "to": [
+      30,
+      200
+     ],
+     "p": 0,
+     "col": "note",
+     "lw": 3,
+     "bend": 0.25,
+     "head": 14,
+     "seed": 1400
+    },
+    "anim": [
+     {
+      "draw": [
+       3.5,
+       4.3
+      ],
+      "ease": "eout"
+     }
+    ]
+   },
+   {
+    "id": "link-b",
+    "note": "sketch arrow from liked card 5 to the similar card",
+    "layer": -3,
+    "use": "sketch-arrow",
+    "at": [
+     1010,
+     530
+    ],
+    "opacity": "1 - eio(seg(t, 5.5, 6))",
+    "props": {
+     "to": [
+      -160,
+      50
+     ],
+     "p": 0,
+     "col": "note",
+     "lw": 3,
+     "bend": -0.2,
+     "head": 14,
+     "seed": 1590
+    },
+    "anim": [
+     {
+      "draw": [
+       3.9,
+       4.7
+      ],
+      "ease": "eout"
+     }
+    ]
+   },
+   {
+    "id": "chip-similar",
+    "note": "SIMILAR label, popping in and fading with the links",
+    "layer": -2,
+    "if": "pop(t, 4.4)*(1 - eio(seg(t, 5.5, 6))) > 0",
+    "use": "chip",
+    "at": [
+     700,
+     470
+    ],
+    "scale": "pop(t, 4.4)*(1 - eio(seg(t, 5.5, 6)))",
+    "props": {
+     "text": "SIMILAR",
+     "size": 20
+    }
+   },
+   {
+    "id": "empty-slot",
+    "note": "dashed outline left where the pick was",
+    "layer": -2,
+    "if": "t > 5.6",
+    "at": [
+     820,
+     630
+    ],
+    "opacity": "eout(seg(t, 5.6, 6))",
+    "use": "wob",
+    "props": {
+     "w": 150,
+     "h": 112,
+     "r": 16,
+     "seed": 77,
+     "j": 1.2,
+     "stroke": "dim",
+     "width": 2.4,
+     "dash": 1
+    }
+   },
+   {
+    "id": "card-1",
+    "note": "liked card (ring), tapped at 1.5 s",
+    "use": "shelf-card",
+    "at": [
+     820,
+     330
+    ],
+    "props": {
+     "k": "o",
+     "seed": 20,
+     "t0": 0.1,
+     "tap": 1.5,
+     "ph": 0,
+     "idx": 0
+    }
+   },
+   {
+    "id": "card-2",
+    "note": "card (triangle)",
+    "use": "shelf-card",
+    "at": [
+     1010,
+     330
+    ],
+    "props": {
+     "k": "^",
+     "seed": 21,
+     "t0": 0.16,
+     "ph": 1.3,
+     "idx": 1
+    }
+   },
+   {
+    "id": "card-3",
+    "note": "card (square)",
+    "use": "shelf-card",
+    "at": [
+     1200,
+     330
+    ],
+    "props": {
+     "k": "#",
+     "seed": 22,
+     "t0": 0.22,
+     "ph": 2.6,
+     "idx": 2
+    }
+   },
+   {
+    "id": "card-4",
+    "note": "card (wave)",
+    "use": "shelf-card",
+    "at": [
+     820,
+     480
+    ],
+    "props": {
+     "k": "~",
+     "seed": 23,
+     "t0": 0.28,
+     "ph": 3.9,
+     "idx": 3
+    }
+   },
+   {
+    "id": "card-5",
+    "note": "liked card (ring), tapped at 2.3 s",
+    "use": "shelf-card",
+    "at": [
+     1010,
+     480
+    ],
+    "props": {
+     "k": "o",
+     "seed": 24,
+     "t0": 0.34,
+     "tap": 2.3,
+     "ph": 5.2,
+     "idx": 4
+    }
+   },
+   {
+    "id": "card-6",
+    "note": "card (triangle)",
+    "use": "shelf-card",
+    "at": [
+     1200,
+     480
+    ],
+    "props": {
+     "k": "^",
+     "seed": 25,
+     "t0": 0.4,
+     "ph": 6.5,
+     "idx": 5
+    }
+   },
+   {
+    "id": "card-pick",
+    "note": "the similar card: turns yellow at 5.5 s, flies out to the buddy with speed streaks and lands with a squash",
+    "at": [
+     820,
+     630
+    ],
+    "anim": [
+     {
+      "move": {
+       "at": 5.6,
+       "dur": 0.6,
+       "to": [
+        600,
+        600
+       ],
+       "arc": 90,
+       "ease": "eio"
+      }
+     }
+    ],
+    "children": [
+     {
+      "id": "pick-streaks",
+      "note": "speed lines trailing right while in flight",
+      "if": "t > 5.6 && t < 6.2",
+      "at": [
+       80,
+       0
+      ],
+      "use": "streaks",
+      "props": {
+       "dir": -1,
+       "a": "0.6*(1 - seg(t, 6, 6.2))",
+       "len": 140,
+       "col": "note"
+      }
+     },
+     {
+      "id": "pick-card",
+      "note": "the picked card itself",
+      "use": "shelf-card",
+      "props": {
+       "k": "o",
+       "seed": 26,
+       "t0": 0.46,
+       "fill": "=t > 5.5 ? 'now' : 'chalk'",
+       "ph": 7.8,
+       "idx": 6,
+       "bob": "(t < 5.6 || t >= 6.2) ? 1 : 0",
+       "land2": 6.2
+      }
+     }
+    ]
+   },
+   {
+    "id": "card-8",
+    "note": "card (square)",
+    "use": "shelf-card",
+    "at": [
+     1010,
+     630
+    ],
+    "props": {
+     "k": "#",
+     "seed": 27,
+     "t0": 0.52,
+     "ph": 9.1,
+     "idx": 7
+    }
+   },
+   {
+    "id": "card-9",
+    "note": "card (wave)",
+    "use": "shelf-card",
+    "at": [
+     1200,
+     630
+    ],
+    "props": {
+     "k": "~",
+     "seed": 28,
+     "t0": 0.58,
+     "ph": 10.4,
+     "idx": 8
+    }
+   },
+   {
+    "id": "landing-burst",
+    "note": "sage burst where the pick lands",
+    "layer": 1,
+    "use": "burst",
+    "at": [
+     600,
+     600
+    ],
+    "props": {
+     "at": 6.2,
+     "n": 10,
+     "r": 110,
+     "col": "note"
+    }
+   },
+   {
+    "id": "buddy",
+    "note": "the chalk box character: pops in, hops at each tap, turns its eyes to the pick and perks up when it arrives",
+    "layer": 2,
+    "use": "buddy",
+    "at": [
+     380,
+     "720 - ((seg(t, 1.4, 1.7) > 0 && t < 1.9 ? sin(seg(t, 1.4, 1.8)*PI)*10 : 0) + (t > 2.2 && t < 2.7 ? sin(seg(t, 2.2, 2.6)*PI)*10 : 0))"
+    ],
+    "scale": "1.2*pop(t, 0, 0.45)",
+    "props": {
+     "perk": "bout(seg(t, 6, 6.45))",
+     "look": "t > 5.5 ? lerp(0.9, 0.5, eio(seg(t, 5.5, 6.1))) : 0.9"
+    }
+   },
+   {
+    "id": "buddy-arm",
+    "note": "little reaching arm toward the cards during the taps",
+    "layer": 3,
+    "if": "max(sin(seg(t, 1.3, 1.9)*PI), sin(seg(t, 2.1, 2.7)*PI)) > 0.01",
+    "shape": {
+     "kind": "path",
+     "d": [
+      [
+       "M",
+       470,
+       620
+      ],
+      [
+       "Q",
+       510,
+       "590 - max(sin(seg(t, 1.3, 1.9)*PI), sin(seg(t, 2.1, 2.7)*PI))*20",
+       "470 + max(sin(seg(t, 1.3, 1.9)*PI), sin(seg(t, 2.1, 2.7)*PI))*90",
+       "600 - max(sin(seg(t, 1.3, 1.9)*PI), sin(seg(t, 2.1, 2.7)*PI))*40"
+      ]
+     ]
+    },
+    "style": {
+     "stroke": "chalk",
+     "width": 3.4,
+     "cap": "round"
+    }
+   },
+   {
+    "id": "heading",
+    "note": "YOU MIGHT LIKE, wiped on",
+    "space": "screen",
+    "layer": 4,
+    "at": [
+     800,
+     112
+    ],
+    "use": "heading",
+    "props": {
+     "text": "YOU MIGHT LIKE",
+     "size": 104,
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       0.5,
+       1.2
+      ],
+      "ease": "eout"
+     }
+    ]
+   },
+   {
+    "id": "chip-for-you",
+    "note": "FOR YOU label popping in at the end",
+    "space": "screen",
+    "layer": 4,
+    "if": "pop(t, 6.4) > 0",
+    "at": [
+     800,
+     820
+    ],
+    "use": "chip",
+    "scale": "pop(t, 6.4)",
+    "props": {
+     "text": "FOR YOU",
+     "size": 24
+    }
+   }
+  ]
+ }
+}

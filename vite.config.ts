@@ -49,7 +49,7 @@ export default defineConfig(({ command }) => ({
     // three.js alone is ~620 kB minified; the studio is a desktop authoring tool.
     chunkSizeWarningLimit: 800,
     rolldownOptions: {
-      input: { dev: 'dev.html', index: 'index.html', storyboard: 'storyboard.html', newStoryboard: 'new-storyboard.html', looks: 'looks.html', lookLab: 'look-lab.html', render: 'render.html', array2d: 'array-2d.html' },
+      input: { dev: 'dev.html', index: 'index.html', storyboard: 'storyboard.html', newStoryboard: 'new-storyboard.html', looks: 'looks.html', lookLab: 'look-lab.html', render: 'render.html', array2d: 'array-2d.html', scene2dStudio: 'scene2d-studio.html', sgRender: 'sg-render.html' },
     },
   },
 }));

@@ -109,6 +109,7 @@ export default function StoryboardPage() {
           <a href="/storyboard.html" aria-current="page">{tr('Storyboard')}</a>
           <a href="/looks.html">{tr('Looks')}</a>
           <a href="/look-lab.html">{tr('Look lab')}</a>
+          <a href="/scene2d-studio.html">{tr('Scene 2D')}</a>
           <a href="/dev.html">Dev</a>
         </nav>
         <div className="spacer" />

@@ -2,6 +2,7 @@ import { visualTime } from '../voice-timing.ts';
 // 2D animatics: flat blocking drawn per scene, which the 3D shots are built from. A storyboard's scenes draw
 // from the animatic a model wrote for it (`animatic`, compiled here with the motion kit), else from the
 // hand-made one it names in `sketch`, else as text cards.
+import { graphScene, isGraphCode } from '../../sg/look.ts';
 import { animaticSource, transitionOf, type AnimaticScene } from '../animatic.ts';
 import { beatAt, beatsOf, durationOf, type Look2D, type StoryboardDoc, type StoryScene } from '../types.ts';
 import * as arrays from './arrays.ts';
@@ -86,7 +87,18 @@ const warnOnce = (what: string, e: unknown) => {
 
 /** The animatic's scene `index`, compiled, or null when it has none or it does not compile. */
 function animaticScene(doc: StoryboardDoc, index: number): AnimaticScene | null {
-  const s = doc.scenes[index], code = doc.animatic?.scenes[s.id];
+  const s = doc.scenes[index], code = doc.animatic?.scenes[s.id], graph = doc.animatic?.graph;
+  // A scene drawn in a scene graph look is its graph; the rest of the look's scenes are the mock's canvas code.
+  if (code && graph && isGraphCode(code)) {
+    const key = `graph:${graph.from}:${graph.at}:${Object.keys(graph.objects).length}:${code}`;
+    if (!compiled.has(key)) {
+      let made: AnimaticScene | null = null;
+      try { made = graphScene(graph, code); } catch (e) { warnOnce(`scene "${s.id}" is not a scene graph`, e); }
+      if (compiled.size > 400) compiled.delete(compiled.keys().next().value!);
+      compiled.set(key, made);
+    }
+    return compiled.get(key)!;
+  }
   if (!code || !doc.animatic?.style) return null;
   const { source } = animaticSource(doc.animatic.style, code, transitionOf(s));
   if (!compiled.has(source)) {
@@ -105,6 +117,8 @@ function animaticScene(doc: StoryboardDoc, index: number): AnimaticScene | null 
  */
 export function drawnInLook(doc: StoryboardDoc, look: Look2D): StoryboardDoc {
   const mock = doc.animatic, scenes = { ...mock?.scenes, ...Object.fromEntries(Object.entries(look.scenes).map(([id, s]) => [id, s.code])) };
+  // A scene graph look has no style: the scenes it has not drawn yet run on the mock's own.
+  if (look.graph) return { ...doc, animatic: { style: mock?.style ?? '', scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model, graph: look.graph } };
   return { ...doc, animatic: { style: look.style, scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model } };
 }
 

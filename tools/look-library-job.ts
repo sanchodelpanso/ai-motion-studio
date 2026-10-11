@@ -17,14 +17,13 @@ import { OllamaClient } from '../src/agents/ollama.ts';
 import type { ClaudeEffort } from '../src/agents/claude.ts';
 import type { CodexEffort } from '../src/agents/codex.ts';
 import { SHOWCASE_SIZE, normalizeApplications, showcaseDoc, specOf, type LibraryLook, type LookApplication, type LookJob, type LookJobDone, type LookJobStatus, type LookRunRequest, type LookSketch, type LookVersion } from '../src/looks/library.ts';
-import { addPrompt, addSystem, compactReasoning, mixPrompt, mixSystem, proposePrompt, proposeSystem } from '../src/looks/propose.ts';
+import { addPrompt, addSystem, compactReasoning, mixPrompt, mixSystem, proposePrompt, proposeSystem, showcaseIndex } from '../src/looks/propose.ts';
 import { checkAnimaticCode, probeTimes, type CodeCheck } from './animatic-check.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
-import { updateLibraryLook, versionOf } from './look-library-store.ts';
+import { readLibraryLooks, updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readRef } from './shot-agent.ts';
 import { hold } from './busy.ts';
-import { isMlxModel } from '../src/agents/mlx.ts';
 import type { Activity, ActivityStatus } from '../src/storyboard/api.ts';
 import { RENDERS_DIR } from './scene-store.ts';
 
@@ -32,9 +31,6 @@ import { RENDERS_DIR } from './scene-store.ts';
 const REPAIRS = 2;
 /** Look references an application being drawn sees; the style sees them all. */
 const APP_REFS = 2;
-const AT_ONCE: Record<string, number> = { claude: 3, codex: 3, ollama: 1 };
-/** An MLX model draws two at once: generating is bound by memory bandwidth, so the second costs little per step. */
-const MLX_AT_ONCE = 2;
 /** Worked examples a local model is shown per application, and the longest scene code shown as one. */
 const EXAMPLES = 2;
 const EXAMPLE_MAX = 9000;
@@ -109,10 +105,10 @@ export function startPropose(input: ProposeInput): LookJob {
   const client = input.client ?? clientFor(input, true);
 
   hold((async () => {
-    const refs = await pictures(v.refs);
+    const refs = await pictures(v.refs), index = showcaseIndex(await readLibraryLooks(), { look: look.id, version: v.id });
     const messages: ChatMessage[] = [
       { role: 'system', content: proposeSystem(!!input.topics) },
-      { role: 'user', content: proposePrompt({ name: look.name, notes: v.notes, pictures: refs.length, ask: input.ask, keep: kept, topics: input.topics }), ...(refs.length && { images: refs.map(r => r.bytes.toString('base64')) }) },
+      { role: 'user', content: proposePrompt({ name: look.name, notes: v.notes, pictures: refs.length, ask: input.ask, keep: kept, topics: input.topics, index }), ...(refs.length && { images: refs.map(r => r.bytes.toString('base64')) }) },
     ];
     for (let attempt = 1; attempt <= 2; attempt++) {
       Object.assign(current, { phase: 'thinking' });
@@ -224,10 +220,10 @@ export function startAdd(input: AddInput): LookJob {
 
   const plan = async (): Promise<LookApplication> => {
     const client = input.client ?? clientFor(input, true);
-    const refs = await pictures(v.refs);
+    const refs = await pictures(v.refs), index = showcaseIndex(await readLibraryLooks(), { look: look.id, version: v.id });
     const messages: ChatMessage[] = [
       { role: 'system', content: addSystem + (input.reasoning === 'compact' ? compactReasoning : '') },
-      { role: 'user', content: addPrompt({ name: look.name, notes: v.notes, pictures: refs.length, have: v.applications, domain: input.domain, perspective: input.perspective, ask: input.ask }), ...(refs.length && { images: refs.map(r => r.bytes.toString('base64')) }) },
+      { role: 'user', content: addPrompt({ name: look.name, notes: v.notes, pictures: refs.length, have: v.applications, domain: input.domain, perspective: input.perspective, ask: input.ask, index }), ...(refs.length && { images: refs.map(r => r.bytes.toString('base64')) }) },
     ];
     for (let attempt = 1; ; attempt++) {
       current.phase = 'thinking';
@@ -393,9 +389,9 @@ export function startSketch(input: SketchInput): LookJob {
         current.drawing = current.drawing.filter(x => x !== id);
       }
     };
-    await Promise.all(Array.from({ length: Math.min(isMlxModel(input.model) ? MLX_AT_ONCE : AT_ONCE[input.engine] ?? 1, queue.length) }, async () => {
-      for (let id = queue.shift(); id; id = queue.shift()) await one(id);
-    }));
+    // One application at a time: each is shown the others already drawn, so drawing in parallel would have them
+    // miss each other as worked examples and race to save the same version.
+    for (let id = queue.shift(); id; id = queue.shift()) await one(id);
     await save(s => ({ ...s, ...(current.cost && { cost: current.cost }) }));
     end(current, current.done.length || !todo.length ? { ok: true } : { ok: false, error: 'No application could be drawn.' });
   })().catch(e => end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message })));

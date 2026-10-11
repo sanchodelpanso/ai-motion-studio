@@ -20,6 +20,12 @@ export async function readLibraryLook(id: string): Promise<LibraryLook> {
   catch (e) { throw (e as NodeJS.ErrnoException).code === 'ENOENT' ? fail(404, `No look "${id}" in the library.`) : e; }
 }
 
+/** Every look in full, for what reads across the library (what its showcases already show). */
+export async function readLibraryLooks(): Promise<LibraryLook[]> {
+  const names = (await readdir(LIBRARY_DIR).catch(() => [] as string[])).filter(f => f.endsWith('.json'));
+  return (await Promise.all(names.map(f => readLibraryLook(f.slice(0, -5)).catch(() => null)))).filter((l): l is LibraryLook => !!l);
+}
+
 export async function listLibraryLooks(): Promise<LibraryLookSummary[]> {
   const names = (await readdir(LIBRARY_DIR).catch(() => [] as string[])).filter(f => f.endsWith('.json'));
   const looks = await Promise.all(names.map(f => readLibraryLook(f.slice(0, -5)).catch(() => null)));

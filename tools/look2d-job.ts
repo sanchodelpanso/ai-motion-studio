@@ -27,6 +27,9 @@ import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { readRef } from './shot-agent.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { webglBusy } from './webgl-job.ts';
+import { renamed } from './sg/format.ts';
+import { copyGraphLook, drawGraphObjects, drawGraphScene, graphSystem } from './sg/produce.ts';
+import type { SceneDoc } from '../src/sg/types.ts';
 import { deleteRenders } from './webgl-store.ts';
 
 /** Replies sent back with what failed before a piece is given up on. */
@@ -60,6 +63,12 @@ export interface Look2DJobInput extends Look2DRequest {
   client?: ChatClient;
 }
 
+/** A scene's brief from its canvas prompt: what it shows and how it is directed, without the canvas parts. */
+function graphBrief(prompt: string): string {
+  const canvasOnly = /^## (The video's style|The style's helpers|Write it|Look references|The mock\b)/;
+  return prompt.split(/\n\n(?=## )/).filter(part => !canvasOnly.test(part)).join('\n\n');
+}
+
 export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> {
   const { doc } = input;
   if (jobs.has(doc.id)) throw fail(409, 'A look is already being drawn for this storyboard. Wait for it or stop it.');
@@ -75,14 +84,17 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     look = found;
   } else if (input.source?.library) {
     const lib = await readLibraryLook(input.source.library.look), v = versionOf(lib, input.source.library.version);
-    look = { id: newId(), name: lib.name, library: { look: lib.id, version: v.id }, notes: v.notes, refs: [...v.refs], ...(v.spec && { spec: v.spec }), staging: input.staging ?? 'free', style: '', scenes: {}, at: Date.now(), engine: input.engine, model: input.model };
+    // Drawn as scene graphs: the board takes its own copy of the look's graph version, kept as it is now.
+    const graph = input.graph ? await copyGraphLook(lib.id, v.id) : undefined;
+    look = { id: newId(), name: lib.name, library: { look: lib.id, version: v.id }, notes: v.notes, refs: [...v.refs], ...(v.spec && { spec: v.spec }), ...(graph && { graph }), staging: input.staging ?? 'free', style: '', scenes: {}, at: Date.now(), engine: input.engine, model: input.model };
     reference = v.sketch?.style;
   } else {
     const own = doc.look;
     if (!own?.notes.trim() && !own?.refs.length && !own?.spec) throw fail(400, 'Write an art direction or add look references first, or pick a look from the library.');
     look = { id: newId(), name: 'Art direction', notes: own.notes, refs: [...own.refs], ...(own.spec && { spec: own.spec }), staging: input.staging ?? 'free', style: '', scenes: {}, at: Date.now(), engine: input.engine, model: input.model };
   }
-  if ((kind === 'draw' || kind === 'connect' || kind === 'fix') && !look.style) throw fail(409, 'This look has no style yet: try it first.');
+  if ((kind === 'draw' || kind === 'connect' || kind === 'fix') && !look.style && !look.graph) throw fail(409, 'This look has no style yet: try it first.');
+  if (kind === 'connect' && look.graph) throw fail(400, 'Connecting cuts is not there yet for a scene graph look: each scene opens on its own transition.');
   // Fixing notes touches only what they are about: per scene, the notes to revise it for, and the notes on its cut in.
   const fixing = kind === 'fix' ? openNotes(doc).filter(n => input.notes!.includes(n.id)).map(n => ({ note: n, ...noteWork(doc, n) })) : [];
   const reviseFor: Record<string, string[]> = {}, cutFor: Record<string, string[]> = {};
@@ -105,7 +117,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
 
   const current: Live = {
     id: newId(), board: doc.id, look: look.id, name: look.name, kind, engine: input.engine, model: input.model, started: Date.now(),
-    phase: kind === 'try' || (kind === 'produce' && !look.style) ? 'style' : 'scenes', scenes: ids, drawing: [], done: [], failed: [], repairs: 0, controller: new AbortController(), cost: 0,
+    phase: !look.graph && (kind === 'try' || (kind === 'produce' && !look.style)) ? 'style' : 'scenes', scenes: ids, drawing: [], done: [], failed: [], repairs: 0, controller: new AbortController(), cost: 0,
     ...(kind === 'try' && input.next?.length && { queued: input.next.length }),
   };
   jobs.set(doc.id, current);
@@ -196,7 +208,10 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     }
     const shots = staging === 'free' ? look.direction?.scenes : undefined;
     let style = look.style;
-    if (kind === 'try' || (kind === 'produce' && !style)) {
+    // A scene graph look has no style to write: its theme is the board's copy of the look's.
+    const graphSystemPrompt = look.graph ? await graphSystem(look.graph) : '';
+    let graphNow = look.graph;
+    if (!look.graph && (kind === 'try' || (kind === 'produce' && !style))) {
       current.phase = 'style';
       // The sketch's own style is sent only to keep the mock's layout: staged anew, nothing of the mock is.
       const d = look.direction, directed = shots && d ? { vocabulary: vocabularyLines(doc, d), views: Object.fromEntries(Object.entries(d.scenes).map(([id, x]) => [id, x.view])) } : undefined;
@@ -205,6 +220,13 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
       const made = style;
       await save(l => ({ ...l, style: made, at: Date.now(), engine: input.engine, model: input.model, failed: [] }));
     } else await save(l => ({ ...l, failed: [] }));
+    // A scene graph look makes the video's objects first, from the direction, so every scene places the same ones.
+    if (look.graph && graphNow && look.direction && (kind === 'try' || kind === 'produce') && !Object.keys(graphNow.objects).length) {
+      current.phase = 'objects';
+      const made = await drawGraphObjects({ client, model: input.model, signal: current.controller.signal, system: graphSystemPrompt, g: graphNow, vocabulary: vocabularyLines(doc, look.direction) });
+      current.cost += made.cost;
+      await save(l => { graphNow = { ...l.graph!, objects: { ...made.prefabs, ...l.graph!.objects }, materials: { ...made.materials, ...l.graph!.materials } }; return { ...l, graph: graphNow }; });
+    }
     current.phase = kind === 'connect' ? 'connect' : 'scenes';
 
     // Each scene's code as it is now, for connecting: what the look had, and what this run draws.
@@ -252,9 +274,43 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     else {
       // Fixing notes revises the scenes they lie in, from their code as drawn, then connects the cuts they span.
       const queue = kind === 'fix' ? ids.filter(id => reviseFor[id]) : [...ids];
+      /** A scene drawn as a scene graph, with the objects it made added to the board's look. */
+      const oneGraph = async (id: string, index: number) => {
+        const scene = doc.scenes[index], d = durationOf(scene), was = look.scenes[id];
+        const brief = graphBrief(scenePrompt({ doc: lookDoc, index, style: '', direction: direction || undefined, styled: true, ...(shots?.[id] && { shots }) }));
+        const drawn = await drawGraphScene({
+          client, model: input.model, signal: current.controller.signal, system: graphSystemPrompt, brief, g: graphNow!,
+          id, title: scene.title, duration: d, transition: transitionOf(scene), times: probeTimes(d, beatsOf(scene).map(([t]) => t)),
+          ...(kind === 'fix' && was && { current: JSON.parse(was.code) as SceneDoc, change: `What the creator said about this scene, watching the video:\n${reviseFor[id]!.join('\n')}` }),
+        });
+        current.cost += drawn.cost; current.repairs += drawn.repairs;
+        // New objects join the board's look; a name another scene took meanwhile is given a new one.
+        let names: Record<string, string> = {};
+        await save(l => {
+          const g = l.graph!, objects = { ...g.objects }, materials = { ...g.materials };
+          names = {};
+          for (const [k, p] of Object.entries(drawn.prefabs)) {
+            let n = k;
+            if (objects[n] && JSON.stringify(objects[n]) === JSON.stringify(p)) continue;
+            for (let i = 2; objects[n] || g.theme.prefabs[n] || g.kit.prefabs[n]; i++) n = `${k}-${i}`;
+            if (n !== k) names[k] = n;
+            objects[n] = p;
+          }
+          for (const [k, m] of Object.entries(drawn.materials)) if (!materials[k] && !g.theme.materials[k]) materials[k] = m;
+          graphNow = { ...g, objects, materials };
+          return { ...l, graph: graphNow };
+        });
+        await keep(id, JSON.stringify(renamed(drawn.doc, names)), false);
+        revised.add(id);
+      };
       const one = async (id: string) => {
         const index = doc.scenes.findIndex(s => s.id === id);
         current.drawing.push(id);
+        if (look.graph) {
+          try { await oneGraph(id, index); } catch (e) { await failed(id, e); }
+          finally { current.drawing = current.drawing.filter(x => x !== id); }
+          return;
+        }
         try {
           // Staged anew: the scene's direction and its neighbours' boundaries. The mock's layout: its plan and frames.
           const directed = !!shots?.[id];
@@ -281,13 +337,13 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
       }));
       // Producing ends on the cuts the direction carries something across, where either side was just drawn or
       // they were never connected: from the code and the boundaries, as no frames are drawn in this process.
-      if (kind === 'produce' && shots) {
+      if (kind === 'produce' && shots && !look.graph) {
         const cuts = doc.scenes.flatMap((s, i) => i > 0 && shots[s.id]?.carries?.length && codes[s.id] && codes[doc.scenes[i - 1].id]
           && (ids.includes(s.id) || ids.includes(doc.scenes[i - 1].id) || !codes[s.id].connected) ? [s.id] : []);
         if (cuts.length) { current.phase = 'connect'; await connectAll(cuts, false); }
       }
       if (kind === 'fix') {
-        const cuts = ids.filter(id => cutFor[id]);
+        const cuts = look.graph ? [] : ids.filter(id => cutFor[id]);
         if (cuts.length) { current.phase = 'connect'; await connectAll(cuts, true); }
         // A note is addressed once everything it touched was redrawn; it says what was done, and can be reopened.
         const failed = new Set(current.failed.map(f => f.scene)), sc = (id: string) => `SC ${pad2(doc.scenes.findIndex(s => s.id === id) + 1)}`;

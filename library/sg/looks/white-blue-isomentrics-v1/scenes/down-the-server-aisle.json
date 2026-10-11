@@ -1,0 +1,105 @@
+{
+ "sg": 1,
+ "id": "down-the-server-aisle",
+ "title": "Down the server aisle",
+ "look": "white-blue-isomentrics-v1",
+ "duration": 8,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "aisle",
+    "note": "The perspective server aisle. It dollies 900 units in from 2 s to 7 s with a slight sway. LEDs flicker, a wave ripples down from 4 s, and rack 16 on the right is outlined at 7 s.",
+    "use": "server-aisle",
+    "space": "screen",
+    "at": [
+     0,
+     0
+    ],
+    "props": {
+     "cz": "900*eio(seg(t, 2, 7)) + sin(t*0.9)*4",
+     "n": 55,
+     "tgt": 16
+    }
+   },
+   {
+    "id": "burst-chosen",
+    "note": "cobalt impact burst below the chosen rack's top corner at 7.1 s",
+    "use": "burst",
+    "space": "screen",
+    "layer": 1,
+    "at": [
+     "800 + 182000/(1410 - (900*eio(seg(t, 2, 7)) + sin(t*0.9)*4))",
+     "450 - 77000/(1410 - (900*eio(seg(t, 2, 7)) + sin(t*0.9)*4)) + 60"
+    ],
+    "props": {
+     "at": 7.1,
+     "n": 10,
+     "r": 60,
+     "col": "side"
+    }
+   },
+   {
+    "id": "headline",
+    "note": "kinetic headline, its first word on a cobalt plate, out at 6.5 s",
+    "space": "screen",
+    "layer": 2,
+    "at": [
+     800,
+     140
+    ],
+    "shape": {
+     "kind": "text",
+     "text": "MILLIONS OF SERVERS",
+     "size": 80
+    },
+    "style": {
+     "fill": "head"
+    },
+    "anim": [
+     {
+      "words": {
+       "at": 1,
+       "out": 6.5,
+       "hl": [
+        0
+       ],
+       "hlFill": "side"
+      }
+     }
+    ]
+   },
+   {
+    "id": "callout-rack",
+    "note": "the chosen rack's callout, its dotted leader down to the rack's top corner",
+    "use": "callout",
+    "space": "screen",
+    "layer": 3,
+    "props": {
+     "title": "RACK 4,812",
+     "x": "740 + 182000/(1410 - (900*eio(seg(t, 2, 7)) + sin(t*0.9)*4))",
+     "y": 104,
+     "to": [
+      "800 + 182000/(1410 - (900*eio(seg(t, 2, 7)) + sin(t*0.9)*4))",
+      "454 - 77000/(1410 - (900*eio(seg(t, 2, 7)) + sin(t*0.9)*4))"
+     ],
+     "lines": 3,
+     "w": 240,
+     "size": 46,
+     "seed": 4812,
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       7,
+       7.85
+      ],
+      "ease": "eout"
+     }
+    ]
+   }
+  ]
+ }
+}

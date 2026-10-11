@@ -1344,3 +1344,10 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .review-workspace:fullscreen .frame { width: var(--fs-w) !important; margin-inline: auto; }
 .sb .review-workspace:fullscreen .controls { width: var(--fs-w); margin-inline: auto; }
 .sb .review-workspace:fullscreen .review-timeline { width: 100%; box-sizing: border-box; }
+
+/* Objects: what a scene graph look draws with, each drawn in the look. */
+.sb .objects-panel { display: grid; gap: 22px; }
+.sb .objects-section { display: grid; gap: 10px; }
+.sb details.objects-section > summary { cursor: pointer; }
+.sb .object-card .object-specimen canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--ground); }
+.sb .object-card .look2d-head .quiet, .sb .object-card .look2d-head .badge { margin-left: auto; }

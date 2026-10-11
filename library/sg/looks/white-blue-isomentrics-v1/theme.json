@@ -1,0 +1,3008 @@
+{
+  "id": "white-blue-isomentrics-v1",
+  "name": "White Blue Isometrics",
+  "source": {
+    "look": "white-blue-isomentrics",
+    "version": "v1"
+  },
+  "palette": {
+    "bg": "#F6F7F9",
+    "bg2": "#FFFFFF",
+    "ink": "#1F2328",
+    "ind": "#FFFFFF",
+    "muted": "#9AA0A8",
+    "dim": "#E3E6EB",
+    "shadow": "#DCE4F8",
+    "deep": "#1E3FA8",
+    "accent": "#2F5BD6",
+    "warn": "#1E3FA8",
+    "side": "#2F5BD6",
+    "dark": "#1E3FA8",
+    "lit": "#8FA8EC",
+    "tint": "#DCE4F8",
+    "grid": "#E3E6EB",
+    "head": "#1F2328",
+    "text": "#9AA0A8",
+    "shade2": "#C9D3EE",
+    "face": "#EEF2FC",
+    "top": "#FFFFFF"
+  },
+  "fonts": {
+    "display": "'Archivo Variable', 'DM Sans Variable', sans-serif",
+    "mono": "'DM Mono', 'JetBrains Mono', monospace",
+    "weight": 750
+  },
+  "radius": 10,
+  "kit": {
+    "shadow": true
+  },
+  "backdrop": "#1E3FA8",
+  "camera": {
+    "projection": "iso",
+    "circle": [
+      1,
+      0.5
+    ]
+  },
+  "shadows": {
+    "cast": {
+      "color": "shade2",
+      "blur": 9,
+      "alpha": 0.75
+    }
+  },
+  "materials": {
+    "panel": {
+      "left": "face",
+      "right": "lit",
+      "top": "grid",
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "#FFFFFF",
+          "width": 1.5,
+          "alpha": 0.9
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "stroke": "lit",
+          "width": 1,
+          "alpha": 0.9
+        }
+      ]
+    },
+    "block": {
+      "left": {
+        "stops": [
+          [
+            0,
+            "face"
+          ],
+          [
+            1,
+            "mix(face,lit,0.55)"
+          ]
+        ],
+        "from": [
+          0,
+          1
+        ],
+        "to": [
+          0,
+          0
+        ],
+        "axis": "y"
+      },
+      "right": {
+        "stops": [
+          [
+            0,
+            "side"
+          ],
+          [
+            1,
+            "dark"
+          ]
+        ],
+        "from": [
+          1,
+          1
+        ],
+        "to": [
+          0,
+          0
+        ],
+        "axis": "y"
+      },
+      "top": "top",
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "#FFFFFF",
+          "width": 1.5,
+          "alpha": 0.9
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "stroke": "lit",
+          "width": 1,
+          "alpha": 0.9
+        }
+      ]
+    },
+    "joint": {
+      "left": "face",
+      "right": "side",
+      "top": "top",
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "#FFFFFF",
+          "width": 1.5,
+          "alpha": 0.9
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "stroke": "lit",
+          "width": 1,
+          "alpha": 0.9
+        }
+      ]
+    },
+    "pedestal-rim": {
+      "side": {
+        "stops": [
+          [
+            0,
+            "side"
+          ],
+          [
+            0.6,
+            "side"
+          ],
+          [
+            1,
+            "dark"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          1,
+          0
+        ],
+        "axis": "x"
+      }
+    },
+    "pedestal-cap": {
+      "side": {
+        "stops": [
+          [
+            0,
+            "#FFFFFF"
+          ],
+          [
+            1,
+            "tint"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          1,
+          0
+        ],
+        "axis": "x"
+      }
+    },
+    "drum": {
+      "side": {
+        "stops": [
+          [
+            0,
+            "#FFFFFF"
+          ],
+          [
+            0.55,
+            "face"
+          ],
+          [
+            1,
+            "lit"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          1,
+          0
+        ],
+        "axis": "x"
+      }
+    },
+    "drum-glass": {
+      "side": {
+        "stops": [
+          [
+            0,
+            "rgba(220,228,248,.75)"
+          ],
+          [
+            1,
+            "rgba(143,168,236,.75)"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          1,
+          0
+        ],
+        "axis": "x"
+      }
+    }
+  },
+  "background": [
+    {
+      "note": "the paper",
+      "shape": {
+        "kind": "rect",
+        "w": 1600,
+        "h": 900,
+        "align": "top-left"
+      },
+      "style": {
+        "fill": "bg"
+      }
+    },
+    {
+      "note": "four large soft ground panels, drifting slowly",
+      "children": [
+        {
+          "at": [
+            "-60 + sin(t*0.12)*14",
+            "120 + cos(t*0.1)*8"
+          ],
+          "opacity": "0.38 + 0.08*sin(t*0.3)",
+          "shape": {
+            "kind": "rect",
+            "w": 620,
+            "h": 260,
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "grid"
+          }
+        },
+        {
+          "at": [
+            "980 + sin(t*0.12 + 1.7)*14",
+            "40 + cos(t*0.1 + 1)*8"
+          ],
+          "opacity": "0.38 + 0.08*sin(t*0.3 + 1)",
+          "shape": {
+            "kind": "rect",
+            "w": 700,
+            "h": 220,
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "grid"
+          }
+        },
+        {
+          "at": [
+            "300 + sin(t*0.12 + 3.4)*14",
+            "600 + cos(t*0.1 + 2)*8"
+          ],
+          "opacity": "0.38 + 0.08*sin(t*0.3 + 2)",
+          "shape": {
+            "kind": "rect",
+            "w": 760,
+            "h": 240,
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "grid"
+          }
+        },
+        {
+          "at": [
+            "1180 + sin(t*0.12 + 5.1)*14",
+            "560 + cos(t*0.1 + 3)*8"
+          ],
+          "opacity": "0.38 + 0.08*sin(t*0.3 + 3)",
+          "shape": {
+            "kind": "rect",
+            "w": 520,
+            "h": 380,
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "grid"
+          }
+        }
+      ]
+    },
+    {
+      "note": "the faint square grid",
+      "shape": {
+        "kind": "grid",
+        "w": 1600,
+        "h": 900,
+        "step": 40,
+        "offset": 0.5
+      },
+      "style": {
+        "stroke": "grid",
+        "width": 1,
+        "alpha": 0.9
+      }
+    },
+    {
+      "note": "every fifth line",
+      "shape": {
+        "kind": "grid",
+        "w": 1600,
+        "h": 900,
+        "step": 200
+      },
+      "style": {
+        "stroke": "grid",
+        "width": 1.5,
+        "alpha": 0.5
+      }
+    }
+  ],
+  "prefabs": {
+    "slab": {
+      "note": "A flat oblique slab in frame pixels, top-left corner on the entity's point (the scene's slab helper). It has a w × h top face, a front (lower) face dropped dz down and dz*0.55 to the right, a right side face and a white bevel along its left and top edges. With shadow = 1 it casts a soft pale shadow swept dz*2.4+6, dz*1.8+6 at strength sa. kind picks the colours. 0: white slab (white top, cobalt side, pale-to-lit front gradient). 1: the same with a pale face top (the package). 2: a core that turns cobalt with k (top white to cobalt, side cobalt to deep, front gradient or lit to deep). 3: a pipeline stage that darkens with k (face to deep top, lit to deep side, tint to deep front). 4: a lit stage (white top, cobalt side, lit front). 5: a cache cell that lights with k (white to cobalt top, lit to deep side, tint to lit front).",
+      "params": {
+        "w": 100,
+        "h": 60,
+        "dz": 10,
+        "kind": 0,
+        "k": 0,
+        "shadow": 0,
+        "sa": 1
+      },
+      "children": [
+        {
+          "note": "carrier of the cast shadow, hidden under the top face",
+          "if": "shadow",
+          "shape": {
+            "kind": "rect",
+            "w": "w",
+            "h": "h",
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "top"
+          },
+          "shadow": {
+            "dx": "dz*2.4 + 6",
+            "dy": "dz*1.8 + 6",
+            "style": "cast",
+            "alpha": "sa"
+          }
+        },
+        {
+          "note": "front face, default pale-to-lit gradient",
+          "if": "kind <= 1 || (kind == 2 && k <= 0.01)",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                0,
+                "h"
+              ],
+              [
+                "w",
+                "h"
+              ],
+              [
+                "w + dz*0.55",
+                "h + dz"
+              ],
+              [
+                "dz*0.55",
+                "h + dz"
+              ]
+            ]
+          },
+          "style": {
+            "fill": {
+              "stops": [
+                [
+                  0,
+                  "mix(face,lit,0.45)"
+                ],
+                [
+                  1,
+                  "lit"
+                ]
+              ],
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                0,
+                1
+              ],
+              "axis": "y"
+            }
+          }
+        },
+        {
+          "note": "front face, core turning deep",
+          "if": "kind == 2 && k > 0.01",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                0,
+                "h"
+              ],
+              [
+                "w",
+                "h"
+              ],
+              [
+                "w + dz*0.55",
+                "h + dz"
+              ],
+              [
+                "dz*0.55",
+                "h + dz"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "mix(lit,dark,k)"
+          }
+        },
+        {
+          "note": "front face, stage",
+          "if": "kind == 3",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                0,
+                "h"
+              ],
+              [
+                "w",
+                "h"
+              ],
+              [
+                "w + dz*0.55",
+                "h + dz"
+              ],
+              [
+                "dz*0.55",
+                "h + dz"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "mix(tint,dark,k)"
+          }
+        },
+        {
+          "note": "front face, lit stage",
+          "if": "kind == 4",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                0,
+                "h"
+              ],
+              [
+                "w",
+                "h"
+              ],
+              [
+                "w + dz*0.55",
+                "h + dz"
+              ],
+              [
+                "dz*0.55",
+                "h + dz"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "lit"
+          }
+        },
+        {
+          "note": "front face, cache cell",
+          "if": "kind == 5",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                0,
+                "h"
+              ],
+              [
+                "w",
+                "h"
+              ],
+              [
+                "w + dz*0.55",
+                "h + dz"
+              ],
+              [
+                "dz*0.55",
+                "h + dz"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "mix(tint,lit,k)"
+          }
+        },
+        {
+          "note": "side face, cobalt",
+          "if": "kind <= 1 || kind == 4",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                "w",
+                0
+              ],
+              [
+                "w + dz*0.55",
+                "dz"
+              ],
+              [
+                "w + dz*0.55",
+                "h + dz"
+              ],
+              [
+                "w",
+                "h"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "side"
+          }
+        },
+        {
+          "note": "side face, core turning deep",
+          "if": "kind == 2",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                "w",
+                0
+              ],
+              [
+                "w + dz*0.55",
+                "dz"
+              ],
+              [
+                "w + dz*0.55",
+                "h + dz"
+              ],
+              [
+                "w",
+                "h"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "mix(side,dark,k)"
+          }
+        },
+        {
+          "note": "side face, stage or cell",
+          "if": "kind == 3 || kind == 5",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                "w",
+                0
+              ],
+              [
+                "w + dz*0.55",
+                "dz"
+              ],
+              [
+                "w + dz*0.55",
+                "h + dz"
+              ],
+              [
+                "w",
+                "h"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "mix(lit,dark,k)"
+          }
+        },
+        {
+          "note": "top face, white",
+          "if": "kind == 0 || kind == 4",
+          "shape": {
+            "kind": "rect",
+            "w": "w",
+            "h": "h",
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "top"
+          }
+        },
+        {
+          "note": "top face, pale face",
+          "if": "kind == 1",
+          "shape": {
+            "kind": "rect",
+            "w": "w",
+            "h": "h",
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "face"
+          }
+        },
+        {
+          "note": "top face, white to cobalt",
+          "if": "kind == 2 || kind == 5",
+          "shape": {
+            "kind": "rect",
+            "w": "w",
+            "h": "h",
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "mix(top,side,k)"
+          }
+        },
+        {
+          "note": "top face, face to deep",
+          "if": "kind == 3",
+          "shape": {
+            "kind": "rect",
+            "w": "w",
+            "h": "h",
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "mix(face,dark,k)"
+          }
+        },
+        {
+          "note": "white bevel along the left and top edges",
+          "shape": {
+            "kind": "line",
+            "points": [
+              [
+                1,
+                "h"
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                "w",
+                1
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "#FFFFFF",
+            "width": 1.5,
+            "alpha": 0.85
+          }
+        }
+      ]
+    },
+    "core-stage": {
+      "note": "One pipeline stage tile inside a core (FETCH, DECODE, EXECUTE), 122 × 30, centred on its point so it can bump. It is a thin stage slab darkening with k, with a white-and-cobalt lit slab fading over it with lj. It carries a mono name and a small rounded marker that turn deep and cobalt once lit.",
+      "params": {
+        "name": "FETCH",
+        "k": 0,
+        "lj": 0
+      },
+      "children": [
+        {
+          "use": "slab",
+          "at": [
+            -61,
+            -15
+          ],
+          "props": {
+            "w": 122,
+            "h": 30,
+            "dz": 4,
+            "kind": 3,
+            "k": "k"
+          }
+        },
+        {
+          "note": "the lit overlay",
+          "if": "lj > 0",
+          "use": "slab",
+          "at": [
+            -61,
+            -15
+          ],
+          "opacity": "lj",
+          "props": {
+            "w": 122,
+            "h": 30,
+            "dz": 4,
+            "kind": 4
+          }
+        },
+        {
+          "note": "stage name, lit",
+          "if": "lj > 0.5",
+          "at": [
+            -51,
+            1
+          ],
+          "shape": {
+            "kind": "text",
+            "text": "=name",
+            "size": 12,
+            "weight": 500,
+            "font": "mono",
+            "align": "left",
+            "baseline": "middle"
+          },
+          "style": {
+            "fill": "dark"
+          }
+        },
+        {
+          "note": "stage name",
+          "if": "lj <= 0.5",
+          "at": [
+            -51,
+            1
+          ],
+          "shape": {
+            "kind": "text",
+            "text": "=name",
+            "size": 12,
+            "weight": 500,
+            "font": "mono",
+            "align": "left",
+            "baseline": "middle"
+          },
+          "style": {
+            "fill": "mix(text,lit,k)"
+          }
+        },
+        {
+          "note": "marker, lit",
+          "if": "lj > 0.5",
+          "at": [
+            31,
+            -3
+          ],
+          "shape": {
+            "kind": "rect",
+            "w": 18,
+            "h": 6,
+            "r": 3,
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "side"
+          }
+        },
+        {
+          "note": "marker",
+          "if": "lj <= 0.5",
+          "at": [
+            31,
+            -3
+          ],
+          "shape": {
+            "kind": "rect",
+            "w": 18,
+            "h": 6,
+            "r": 3,
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "mix(dim,side,k)"
+          }
+        }
+      ]
+    },
+    "cpu-core": {
+      "note": "One CPU core on the die floorplan, 150 × 165, centred on its point so it can scale. It is a core slab, deeper and cobalt as k rises, with a stronger shadow. It has a mono 'CORE i' label, two short bars and three stage tiles. With sel = 1 the stages light in turn at 3, 3.6 and 4.2 s, each with a small bump.",
+      "params": {
+        "i": 0,
+        "k": 0,
+        "sel": 0
+      },
+      "children": [
+        {
+          "use": "slab",
+          "at": [
+            -75,
+            -82.5
+          ],
+          "props": {
+            "w": 150,
+            "h": 165,
+            "dz": "10 + 8*k",
+            "kind": 2,
+            "k": "k",
+            "shadow": 1,
+            "sa": "0.6 + 0.6*k"
+          }
+        },
+        {
+          "note": "core label",
+          "at": [
+            -61,
+            -62.5
+          ],
+          "shape": {
+            "kind": "text",
+            "text": "='CORE ' + str(i)",
+            "size": 13,
+            "weight": 500,
+            "font": "mono",
+            "align": "left",
+            "baseline": "middle"
+          },
+          "style": {
+            "fill": "mix(text,ind,k)"
+          }
+        },
+        {
+          "note": "two short bars",
+          "at": [
+            17,
+            -67.5
+          ],
+          "shape": {
+            "kind": "rect",
+            "w": 44,
+            "h": 4,
+            "r": 2,
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "mix(dim,lit,k)"
+          }
+        },
+        {
+          "at": [
+            17,
+            -59.5
+          ],
+          "shape": {
+            "kind": "rect",
+            "w": 30,
+            "h": 4,
+            "r": 2,
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "mix(dim,lit,k)"
+          }
+        },
+        {
+          "note": "the three stages",
+          "repeat": {
+            "count": 3,
+            "as": "j"
+          },
+          "use": "core-stage",
+          "at": [
+            0,
+            "-27.5 + j*40"
+          ],
+          "scale": "sel ? 1 + 0.08*sin(PI*seg(t, 3 + j*0.6, 3.35 + j*0.6)) : 1",
+          "props": {
+            "name": "=j == 0 ? 'FETCH' : (j == 1 ? 'DECODE' : 'EXECUTE')",
+            "k": "k",
+            "lj": "sel ? eout(seg(t, 3 + j*0.6, 3.25 + j*0.6)) : 0"
+          }
+        }
+      ]
+    },
+    "l3-cell": {
+      "note": "One L3 cache cell, 75.5 × 80, with its bottom centre on the point so it can squash. It is a cell slab lighting cobalt with on, carrying two faint rule lines and a mono 'L3' label.",
+      "params": {
+        "on": 0
+      },
+      "children": [
+        {
+          "use": "slab",
+          "at": [
+            -37.75,
+            -80
+          ],
+          "props": {
+            "w": 75.5,
+            "h": 80,
+            "dz": 5,
+            "kind": 5,
+            "k": "on"
+          }
+        },
+        {
+          "shape": {
+            "kind": "line",
+            "points": [
+              [
+                -29.75,
+                -50
+              ],
+              [
+                29.75,
+                -50
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "mix(dim,lit,on)",
+            "width": 1.5
+          }
+        },
+        {
+          "shape": {
+            "kind": "line",
+            "points": [
+              [
+                -29.75,
+                -25
+              ],
+              [
+                29.75,
+                -25
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "mix(dim,lit,on)",
+            "width": 1.5
+          }
+        },
+        {
+          "at": [
+            -29.75,
+            -65
+          ],
+          "shape": {
+            "kind": "text",
+            "text": "L3",
+            "size": 11,
+            "weight": 500,
+            "font": "mono",
+            "align": "left",
+            "baseline": "middle"
+          },
+          "style": {
+            "fill": "mix(text,ind,on)"
+          }
+        }
+      ]
+    },
+    "ladder-bar": {
+      "note": "A flat chart bar in frame pixels with its left end centred on the entity's point (the scene's ladderBar helper). It has a soft cast shadow swept 34, 22 down-right at 0.8 strength and a white top face slanted back by bd. Its front face shades from a colour toward a darker one, it has an end cap in the darker colour, and a white bevel runs along its top edge. tone picks the colour pair: 0 face/tint, 1 tint/lit, 2 lit/side, 3 side/dark. It is not drawn when len < 1.",
+      "params": {
+        "len": 100,
+        "h": 54,
+        "bd": 14,
+        "tone": 0,
+        "a": 1
+      },
+      "anchors": {
+        "end": [
+          "len",
+          0
+        ]
+      },
+      "children": [
+        {
+          "if": "len >= 1",
+          "opacity": "a",
+          "children": [
+            {
+              "note": "front face, face to tint, carrying the bar's cast shadow",
+              "if": "tone == 0",
+              "at": [
+                0,
+                "-h/2"
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": "len",
+                "h": "h",
+                "align": "top-left"
+              },
+              "style": {
+                "fill": {
+                  "stops": [
+                    [
+                      0,
+                      "face"
+                    ],
+                    [
+                      1,
+                      "mix(face,tint,0.6)"
+                    ]
+                  ],
+                  "from": [
+                    0,
+                    0
+                  ],
+                  "to": [
+                    0,
+                    1
+                  ],
+                  "axis": "y"
+                }
+              },
+              "shadow": {
+                "dx": 34,
+                "dy": 22,
+                "style": "cast",
+                "alpha": 0.8
+              }
+            },
+            {
+              "note": "front face, tint to lit, carrying the bar's cast shadow",
+              "if": "tone == 1",
+              "at": [
+                0,
+                "-h/2"
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": "len",
+                "h": "h",
+                "align": "top-left"
+              },
+              "style": {
+                "fill": {
+                  "stops": [
+                    [
+                      0,
+                      "tint"
+                    ],
+                    [
+                      1,
+                      "mix(tint,lit,0.6)"
+                    ]
+                  ],
+                  "from": [
+                    0,
+                    0
+                  ],
+                  "to": [
+                    0,
+                    1
+                  ],
+                  "axis": "y"
+                }
+              },
+              "shadow": {
+                "dx": 34,
+                "dy": 22,
+                "style": "cast",
+                "alpha": 0.8
+              }
+            },
+            {
+              "note": "front face, lit to cobalt, carrying the bar's cast shadow",
+              "if": "tone == 2",
+              "at": [
+                0,
+                "-h/2"
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": "len",
+                "h": "h",
+                "align": "top-left"
+              },
+              "style": {
+                "fill": {
+                  "stops": [
+                    [
+                      0,
+                      "lit"
+                    ],
+                    [
+                      1,
+                      "mix(lit,side,0.6)"
+                    ]
+                  ],
+                  "from": [
+                    0,
+                    0
+                  ],
+                  "to": [
+                    0,
+                    1
+                  ],
+                  "axis": "y"
+                }
+              },
+              "shadow": {
+                "dx": 34,
+                "dy": 22,
+                "style": "cast",
+                "alpha": 0.8
+              }
+            },
+            {
+              "note": "front face, cobalt to deep, carrying the bar's cast shadow",
+              "if": "tone == 3",
+              "at": [
+                0,
+                "-h/2"
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": "len",
+                "h": "h",
+                "align": "top-left"
+              },
+              "style": {
+                "fill": {
+                  "stops": [
+                    [
+                      0,
+                      "side"
+                    ],
+                    [
+                      1,
+                      "mix(side,dark,0.6)"
+                    ]
+                  ],
+                  "from": [
+                    0,
+                    0
+                  ],
+                  "to": [
+                    0,
+                    1
+                  ],
+                  "axis": "y"
+                }
+              },
+              "shadow": {
+                "dx": 34,
+                "dy": 22,
+                "style": "cast",
+                "alpha": 0.8
+              }
+            },
+            {
+              "note": "white top face",
+              "shape": {
+                "kind": "poly",
+                "points": [
+                  [
+                    0,
+                    "-h/2"
+                  ],
+                  [
+                    "len",
+                    "-h/2"
+                  ],
+                  [
+                    "len + bd",
+                    "-h/2 - bd"
+                  ],
+                  [
+                    "bd",
+                    "-h/2 - bd"
+                  ]
+                ]
+              },
+              "style": {
+                "fill": "top"
+              }
+            },
+            {
+              "note": "end cap, tint",
+              "if": "tone == 0",
+              "shape": {
+                "kind": "poly",
+                "points": [
+                  [
+                    "len",
+                    "-h/2"
+                  ],
+                  [
+                    "len + bd",
+                    "-h/2 - bd"
+                  ],
+                  [
+                    "len + bd",
+                    "h/2 - bd"
+                  ],
+                  [
+                    "len",
+                    "h/2"
+                  ]
+                ]
+              },
+              "style": {
+                "fill": "tint"
+              }
+            },
+            {
+              "note": "end cap, lit",
+              "if": "tone == 1",
+              "shape": {
+                "kind": "poly",
+                "points": [
+                  [
+                    "len",
+                    "-h/2"
+                  ],
+                  [
+                    "len + bd",
+                    "-h/2 - bd"
+                  ],
+                  [
+                    "len + bd",
+                    "h/2 - bd"
+                  ],
+                  [
+                    "len",
+                    "h/2"
+                  ]
+                ]
+              },
+              "style": {
+                "fill": "lit"
+              }
+            },
+            {
+              "note": "end cap, cobalt",
+              "if": "tone == 2",
+              "shape": {
+                "kind": "poly",
+                "points": [
+                  [
+                    "len",
+                    "-h/2"
+                  ],
+                  [
+                    "len + bd",
+                    "-h/2 - bd"
+                  ],
+                  [
+                    "len + bd",
+                    "h/2 - bd"
+                  ],
+                  [
+                    "len",
+                    "h/2"
+                  ]
+                ]
+              },
+              "style": {
+                "fill": "side"
+              }
+            },
+            {
+              "note": "end cap, deep blue",
+              "if": "tone == 3",
+              "shape": {
+                "kind": "poly",
+                "points": [
+                  [
+                    "len",
+                    "-h/2"
+                  ],
+                  [
+                    "len + bd",
+                    "-h/2 - bd"
+                  ],
+                  [
+                    "len + bd",
+                    "h/2 - bd"
+                  ],
+                  [
+                    "len",
+                    "h/2"
+                  ]
+                ]
+              },
+              "style": {
+                "fill": "dark"
+              }
+            },
+            {
+              "note": "bevel highlight along the top edge",
+              "shape": {
+                "kind": "line",
+                "points": [
+                  [
+                    0,
+                    "-h/2 + 0.5"
+                  ],
+                  [
+                    "len",
+                    "-h/2 + 0.5"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "#FFFFFF",
+                "width": 1.5,
+                "alpha": 0.9
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "row-label": {
+      "note": "A chart row label in frame pixels: a bold 44 px word with its baseline 6 below the point. Under it sit two short grey body lines whose widths are seeded by i. Scale the entity to pop it; it pivots on the point.",
+      "params": {
+        "text": "L1",
+        "i": 0
+      },
+      "children": [
+        {
+          "note": "the label word",
+          "at": [
+            0,
+            6
+          ],
+          "shape": {
+            "kind": "text",
+            "text": "=text",
+            "size": 44,
+            "weight": 800,
+            "font": "display",
+            "align": "left",
+            "baseline": "alphabetic"
+          },
+          "style": {
+            "fill": "head"
+          }
+        },
+        {
+          "note": "grey body lines",
+          "repeat": {
+            "count": 2,
+            "as": "j"
+          },
+          "at": [
+            0,
+            "18 + j*11"
+          ],
+          "shape": {
+            "kind": "rect",
+            "align": "top-left",
+            "w": "70 + 40*hash(i, j)",
+            "h": 4,
+            "r": 2
+          },
+          "style": {
+            "fill": "text"
+          }
+        }
+      ]
+    },
+    "laptop": {
+      "note": "A small isometric laptop standing on its ground point (the look's laptop helper). It has a cobalt lid tilted back and a pale screen that brightens toward mid blue with glow. It sits on a white block base with a soft cast shadow and a pale keyboard plate.",
+      "params": {
+        "glow": 0
+      },
+      "anchors": {
+        "top": [
+          0,
+          0,
+          6
+        ]
+      },
+      "children": [
+        {
+          "note": "lid, tilted back",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                -48,
+                -33,
+                6
+              ],
+              [
+                48,
+                -33,
+                6
+              ],
+              [
+                48,
+                -43,
+                66
+              ],
+              [
+                -48,
+                -43,
+                66
+              ]
+            ]
+          },
+          "style": {
+            "fill": "side"
+          }
+        },
+        {
+          "note": "screen, brightening with glow",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                -41,
+                -34,
+                13
+              ],
+              [
+                41,
+                -34,
+                13
+              ],
+              [
+                41,
+                -42,
+                60
+              ],
+              [
+                -41,
+                -42,
+                60
+              ]
+            ]
+          },
+          "style": {
+            "fill": "mix(tint,lit,glow)"
+          }
+        },
+        {
+          "note": "base slab with the laptop's cast shadow",
+          "shape": {
+            "kind": "box",
+            "w": 96,
+            "d": 66,
+            "h": 6
+          },
+          "material": "block",
+          "shadow": {
+            "dx": 60,
+            "dy": 30
+          }
+        },
+        {
+          "note": "keyboard plate",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                -38,
+                -25,
+                6.2
+              ],
+              [
+                38,
+                -25,
+                6.2
+              ],
+              [
+                38,
+                11,
+                6.2
+              ],
+              [
+                -38,
+                11,
+                6.2
+              ]
+            ]
+          },
+          "style": {
+            "fill": "tint"
+          }
+        }
+      ]
+    },
+    "server": {
+      "note": "Stacked rack units on a ground point (the look's server helper). Each unit is a block 34 high with a 4 gap, w wide and deep, with one slot and LED. One cast shadow covers the whole stack. The LEDs idle in a slow wave down the stack; with on = 1 they pulse bright and fast.",
+      "params": {
+        "units": 4,
+        "w": 110,
+        "on": 0
+      },
+      "anchors": {
+        "top": [
+          0,
+          0,
+          "units*38"
+        ]
+      },
+      "children": [
+        {
+          "note": "the bottom unit's body, carrying the shadow of the whole stack",
+          "shape": {
+            "kind": "box",
+            "w": "w",
+            "d": "w",
+            "h": 34
+          },
+          "material": "block",
+          "shadow": {
+            "dx": "units*38*0.95",
+            "dy": "units*38*0.5"
+          }
+        },
+        {
+          "note": "the rack units, bottom to top",
+          "repeat": {
+            "count": "units",
+            "as": "i"
+          },
+          "use": "block",
+          "at": [
+            0,
+            0,
+            "i*38"
+          ],
+          "props": {
+            "w": "w",
+            "d": "w",
+            "h": 34,
+            "slots": 1,
+            "shadow": 0,
+            "led": "on ? 0.75 + 0.25*sin(t*8 + i) : 0.2 + 0.3*(0.5 + 0.5*sin(t*3 - i*0.9))"
+          }
+        }
+      ]
+    },
+    "token": {
+      "note": "A rounded word tile centred on its point (the look's token helper): a 14 px rounded plate with a soft pale-blue drop shadow, a 2 px outline and a bold centred word. variant 0 is a white word tile (bg2 fill, tint outline, head ink). Variant 1 is the empty slot (bg2 fill, dashed lit outline). Variant 2 is the chosen tile (cobalt fill, deep outline, white ink). Scale the entity to pop it; a is its opacity.",
+      "params": {
+        "w": 200,
+        "h": 100,
+        "text": "",
+        "size": 0,
+        "variant": 0,
+        "a": 1
+      },
+      "children": [
+        {
+          "opacity": "a",
+          "children": [
+            {
+              "note": "white plate with its drop shadow",
+              "if": "variant < 2",
+              "shape": {
+                "kind": "rect",
+                "w": "w",
+                "h": "h",
+                "r": 14
+              },
+              "style": {
+                "fill": "bg2"
+              },
+              "shadow": {
+                "dx": 6,
+                "dy": 8,
+                "style": "cast"
+              }
+            },
+            {
+              "note": "cobalt plate with its drop shadow",
+              "if": "variant == 2",
+              "shape": {
+                "kind": "rect",
+                "w": "w",
+                "h": "h",
+                "r": 14
+              },
+              "style": {
+                "fill": "side"
+              },
+              "shadow": {
+                "dx": 6,
+                "dy": 8,
+                "style": "cast"
+              }
+            },
+            {
+              "note": "pale outline of a word tile",
+              "if": "variant == 0",
+              "shape": {
+                "kind": "rect",
+                "w": "w",
+                "h": "h",
+                "r": 14
+              },
+              "style": {
+                "stroke": "tint",
+                "width": 2
+              }
+            },
+            {
+              "note": "dashed outline of the empty slot",
+              "if": "variant == 1",
+              "shape": {
+                "kind": "rect",
+                "w": "w",
+                "h": "h",
+                "r": 14
+              },
+              "style": {
+                "stroke": "lit",
+                "width": 2,
+                "dash": [
+                  8,
+                  7
+                ]
+              }
+            },
+            {
+              "note": "deep outline of the chosen tile",
+              "if": "variant == 2",
+              "shape": {
+                "kind": "rect",
+                "w": "w",
+                "h": "h",
+                "r": 14
+              },
+              "style": {
+                "stroke": "dark",
+                "width": 2
+              }
+            },
+            {
+              "note": "the word, dark ink",
+              "if": "variant < 2",
+              "at": [
+                0,
+                "h*0.03"
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": "size > 0 ? size : h*0.5",
+                "weight": 800,
+                "font": "display",
+                "align": "center",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "head"
+              }
+            },
+            {
+              "note": "the word, white ink",
+              "if": "variant == 2",
+              "at": [
+                0,
+                "h*0.03"
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": "size > 0 ? size : h*0.5",
+                "weight": 800,
+                "font": "display",
+                "align": "center",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "ind"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "word-slide": {
+      "note": "A white word tile, 130 high, whose bottom centre is at (x, y + 65). From t0 it slides in from 320 px to the right over 0.5 s and fades in, with pale speed streaks trailing to the right. It lands with a squash from its bottom edge, then bobs gently. Frame pixels.",
+      "params": {
+        "x": 0,
+        "y": 470,
+        "w": 190,
+        "text": "WORD",
+        "t0": 0,
+        "i": 0
+      },
+      "children": [
+        {
+          "note": "the tile, pivoting on its bottom edge for the landing squash",
+          "if": "t > t0",
+          "at": [
+            "x + (1 - eout(seg(t, t0, t0 + 0.5)))*320",
+            "y + 65 + sin(t*1.8 + i*0.9)*3"
+          ],
+          "anim": [
+            {
+              "land": {
+                "at": "t0 + 0.5",
+                "k": 0.12
+              }
+            }
+          ],
+          "children": [
+            {
+              "use": "token",
+              "at": [
+                0,
+                -65
+              ],
+              "props": {
+                "w": "w",
+                "h": 130,
+                "text": "=text",
+                "size": 64,
+                "variant": 0,
+                "a": "eout(seg(t, t0, t0 + 0.5))"
+              }
+            }
+          ]
+        },
+        {
+          "note": "speed streaks while it slides",
+          "if": "eout(seg(t, t0, t0 + 0.5)) > 0.05 && eout(seg(t, t0, t0 + 0.5)) < 1",
+          "at": [
+            "x + (1 - eout(seg(t, t0, t0 + 0.5)))*320 + w/2 + 20",
+            "y"
+          ],
+          "use": "streaks",
+          "props": {
+            "dir": -1,
+            "a": "(1 - eout(seg(t, t0, t0 + 0.5)))*0.6",
+            "len": 120,
+            "col": "lit"
+          }
+        }
+      ]
+    },
+    "server-aisle": {
+      "note": "A one-point-perspective server aisle seen from eye height (focal 700, eye 120 above the floor, vanishing point at frame 800,450), with the camera dollied to depth cz. It draws sky and floor gradients, a white glow at the vanishing point, a perspective floor grid, ceiling light strips, pale shadow strips along the rack bases, and n racks a side from far to near. All in frame pixels.",
+      "params": {
+        "cz": 0,
+        "n": 55,
+        "tgt": 16
+      },
+      "children": [
+        {
+          "note": "sky: dim blue light fading to the paper at the horizon",
+          "shape": {
+            "kind": "rect",
+            "w": 1600,
+            "h": 450,
+            "align": "top-left"
+          },
+          "style": {
+            "fill": {
+              "stops": [
+                [
+                  0,
+                  "mix(tint,lit,0.35)"
+                ],
+                [
+                  1,
+                  "bg"
+                ]
+              ],
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                0,
+                1
+              ],
+              "axis": "y"
+            }
+          }
+        },
+        {
+          "note": "floor: paper at the horizon, pale blue-grey at the bottom",
+          "at": [
+            0,
+            450
+          ],
+          "shape": {
+            "kind": "rect",
+            "w": 1600,
+            "h": 450,
+            "align": "top-left"
+          },
+          "style": {
+            "fill": {
+              "stops": [
+                [
+                  0,
+                  "bg"
+                ],
+                [
+                  1,
+                  "mix(tint,dim,0.4)"
+                ]
+              ],
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                0,
+                1
+              ],
+              "axis": "y"
+            }
+          }
+        },
+        {
+          "note": "white glow at the vanishing point (radial 0.9 to 0 over 260 px), built from 12 stacked discs",
+          "at": [
+            800,
+            450
+          ],
+          "repeat": {
+            "count": 12,
+            "as": "g"
+          },
+          "shape": {
+            "kind": "circle",
+            "r": "260*(1 - g/12)"
+          },
+          "style": {
+            "fill": "#FFFFFF",
+            "alpha": "0.075/(1 - 0.075*g)"
+          }
+        },
+        {
+          "note": "floor grid: lines running down the aisle",
+          "repeat": {
+            "count": 7,
+            "as": "j"
+          },
+          "shape": {
+            "kind": "line",
+            "points": [
+              [
+                "800 + (-240 + 80*j)*700/22",
+                "450 + 84000/22"
+              ],
+              [
+                "800 + (-240 + 80*j)*700/(5200 - cz)",
+                "450 + 84000/(5200 - cz)"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "shade2",
+            "width": 1.2,
+            "alpha": 0.7
+          }
+        },
+        {
+          "note": "floor grid: cross lines every 80 units of depth, sliding toward the camera",
+          "repeat": {
+            "count": 63,
+            "as": "j"
+          },
+          "if": "ceil((cz + 30)/80)*80 + 80*j < 5000",
+          "shape": {
+            "kind": "line",
+            "points": [
+              [
+                "800 - 182000/(ceil((cz + 30)/80)*80 + 80*j - cz)",
+                "450 + 84000/(ceil((cz + 30)/80)*80 + 80*j - cz)"
+              ],
+              [
+                "800 + 182000/(ceil((cz + 30)/80)*80 + 80*j - cz)",
+                "450 + 84000/(ceil((cz + 30)/80)*80 + 80*j - cz)"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "shade2",
+            "width": 1.2,
+            "alpha": 0.7
+          }
+        },
+        {
+          "note": "ceiling light strips every 240 units, fading with distance",
+          "repeat": {
+            "count": 20,
+            "as": "j"
+          },
+          "if": "ceil((cz + 60)/240)*240 + 240*j < 4800",
+          "opacity": "clamp(1 - (ceil((cz + 60)/240)*240 + 240*j - cz)/4200, 0, 1)*0.9",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                "800 - 35000/(ceil((cz + 60)/240)*240 + 240*j - cz)",
+                "450 - 147000/(ceil((cz + 60)/240)*240 + 240*j - cz)"
+              ],
+              [
+                "800 + 35000/(ceil((cz + 60)/240)*240 + 240*j - cz)",
+                "450 - 147000/(ceil((cz + 60)/240)*240 + 240*j - cz)"
+              ],
+              [
+                "800 + 35000/(ceil((cz + 60)/240)*240 + 240*j + 110 - cz)",
+                "450 - 147000/(ceil((cz + 60)/240)*240 + 240*j + 110 - cz)"
+              ],
+              [
+                "800 - 35000/(ceil((cz + 60)/240)*240 + 240*j + 110 - cz)",
+                "450 - 147000/(ceil((cz + 60)/240)*240 + 240*j + 110 - cz)"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "bg2"
+          }
+        },
+        {
+          "note": "pale shadow strip along the left rack bases",
+          "opacity": 0.55,
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                "800 - 182000/22",
+                "450 + 84000/22"
+              ],
+              [
+                "800 - 133000/22",
+                "450 + 84000/22"
+              ],
+              [
+                "800 - 133000/(4800 - cz)",
+                "450 + 84000/(4800 - cz)"
+              ],
+              [
+                "800 - 182000/(4800 - cz)",
+                "450 + 84000/(4800 - cz)"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "shade2"
+          }
+        },
+        {
+          "note": "pale shadow strip along the right rack bases",
+          "opacity": 0.3,
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                "800 + 182000/22",
+                "450 + 84000/22"
+              ],
+              [
+                "800 + 150500/22",
+                "450 + 84000/22"
+              ],
+              [
+                "800 + 150500/(4800 - cz)",
+                "450 + 84000/(4800 - cz)"
+              ],
+              [
+                "800 + 182000/(4800 - cz)",
+                "450 + 84000/(4800 - cz)"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "shade2"
+          }
+        },
+        {
+          "note": "the racks, far to near, left then right; each pair fades with depth and is culled once it is behind the camera",
+          "repeat": {
+            "count": "n",
+            "as": "j"
+          },
+          "if": "160 + (n - 1 - j)*80 > cz + 25",
+          "opacity": "clamp(1.12 - (100 + (n - 1 - j)*80 - cz)/4300, 0.12, 1)",
+          "children": [
+            {
+              "use": "aisle-rack",
+              "props": {
+                "i": "n - 1 - j",
+                "sd": -1,
+                "cz": "cz",
+                "tgt": "tgt"
+              }
+            },
+            {
+              "use": "aisle-rack",
+              "props": {
+                "i": "n - 1 - j",
+                "sd": 1,
+                "cz": "cz",
+                "tgt": "tgt"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "aisle-rack": {
+      "note": "One rack of the perspective aisle. Rack i spans depth 100+80i to +60 on side sd (-1 left, 1 right). It has a cobalt end face toward the camera, a lit aisle face, a white bevel, and rows of slots with LEDs (3 rows when far). After 7 s the chosen rack tgt gets a cobalt outline.",
+      "params": {
+        "i": 0,
+        "sd": 1,
+        "cz": 0,
+        "tgt": 16
+      },
+      "children": [
+        {
+          "note": "end face toward the camera (left)",
+          "if": "sd < 0",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                "800 + sd*182000/(max(100 + i*80, cz + 25) - cz)",
+                "450 + 84000/(max(100 + i*80, cz + 25) - cz)"
+              ],
+              [
+                "800 + sd*301000/(max(100 + i*80, cz + 25) - cz)",
+                "450 + 84000/(max(100 + i*80, cz + 25) - cz)"
+              ],
+              [
+                "800 + sd*301000/(max(100 + i*80, cz + 25) - cz)",
+                "450 - 77000/(max(100 + i*80, cz + 25) - cz)"
+              ],
+              [
+                "800 + sd*182000/(max(100 + i*80, cz + 25) - cz)",
+                "450 - 77000/(max(100 + i*80, cz + 25) - cz)"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "side"
+          }
+        },
+        {
+          "note": "end face toward the camera (right, darker)",
+          "if": "sd > 0",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                "800 + sd*182000/(max(100 + i*80, cz + 25) - cz)",
+                "450 + 84000/(max(100 + i*80, cz + 25) - cz)"
+              ],
+              [
+                "800 + sd*301000/(max(100 + i*80, cz + 25) - cz)",
+                "450 + 84000/(max(100 + i*80, cz + 25) - cz)"
+              ],
+              [
+                "800 + sd*301000/(max(100 + i*80, cz + 25) - cz)",
+                "450 - 77000/(max(100 + i*80, cz + 25) - cz)"
+              ],
+              [
+                "800 + sd*182000/(max(100 + i*80, cz + 25) - cz)",
+                "450 - 77000/(max(100 + i*80, cz + 25) - cz)"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "mix(side,dark,0.5)"
+          }
+        },
+        {
+          "note": "aisle face (left, pale blue)",
+          "if": "sd < 0",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                "800 + sd*182000/(max(100 + i*80, cz + 25) - cz)",
+                "450 + 84000/(max(100 + i*80, cz + 25) - cz)"
+              ],
+              [
+                "800 + sd*182000/(160 + i*80 - cz)",
+                "450 + 84000/(160 + i*80 - cz)"
+              ],
+              [
+                "800 + sd*182000/(160 + i*80 - cz)",
+                "450 - 77000/(160 + i*80 - cz)"
+              ],
+              [
+                "800 + sd*182000/(max(100 + i*80, cz + 25) - cz)",
+                "450 - 77000/(max(100 + i*80, cz + 25) - cz)"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "mix(face,lit,0.45)"
+          }
+        },
+        {
+          "note": "aisle face (right, near white)",
+          "if": "sd > 0",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                "800 + sd*182000/(max(100 + i*80, cz + 25) - cz)",
+                "450 + 84000/(max(100 + i*80, cz + 25) - cz)"
+              ],
+              [
+                "800 + sd*182000/(160 + i*80 - cz)",
+                "450 + 84000/(160 + i*80 - cz)"
+              ],
+              [
+                "800 + sd*182000/(160 + i*80 - cz)",
+                "450 - 77000/(160 + i*80 - cz)"
+              ],
+              [
+                "800 + sd*182000/(max(100 + i*80, cz + 25) - cz)",
+                "450 - 77000/(max(100 + i*80, cz + 25) - cz)"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "mix(bg2,face,0.6)"
+          }
+        },
+        {
+          "note": "white bevel on the near edge",
+          "shape": {
+            "kind": "line",
+            "points": [
+              [
+                "800 + sd*182000/(max(100 + i*80, cz + 25) - cz)",
+                "450 - 77000/(max(100 + i*80, cz + 25) - cz)"
+              ],
+              [
+                "800 + sd*182000/(max(100 + i*80, cz + 25) - cz)",
+                "450 + 84000/(max(100 + i*80, cz + 25) - cz)"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "#FFFFFF",
+            "width": "max(1, 700/(max(100 + i*80, cz + 25) - cz))"
+          }
+        },
+        {
+          "note": "slot rows with their LEDs",
+          "repeat": {
+            "count": "100 + i*80 - cz > 2600 ? 3 : 6",
+            "as": "r"
+          },
+          "use": "aisle-row",
+          "props": {
+            "X": "sd*260",
+            "yc": "230*(r + 0.5)/(100 + i*80 - cz > 2600 ? 3 : 6)",
+            "th": "100 + i*80 - cz > 2600 ? 12 : 8",
+            "za": "max(106 + i*80, cz + 25)",
+            "zb": "138 + i*80",
+            "lz": "150 + i*80",
+            "cz": "cz",
+            "i": "i",
+            "sd": "sd",
+            "rr": "r*6/(100 + i*80 - cz > 2600 ? 3 : 6)",
+            "tgt": "tgt"
+          }
+        },
+        {
+          "note": "the chosen rack: a cobalt outline round its aisle face",
+          "if": "sd == 1 && i == tgt && t > 7",
+          "opacity": "eout(seg(t, 7, 7.4))",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                "800 + sd*182000/(max(100 + i*80, cz + 25) - cz)",
+                "450 + 84000/(max(100 + i*80, cz + 25) - cz)"
+              ],
+              [
+                "800 + sd*182000/(160 + i*80 - cz)",
+                "450 + 84000/(160 + i*80 - cz)"
+              ],
+              [
+                "800 + sd*182000/(160 + i*80 - cz)",
+                "450 - 77000/(160 + i*80 - cz)"
+              ],
+              [
+                "800 + sd*182000/(max(100 + i*80, cz + 25) - cz)",
+                "450 - 77000/(max(100 + i*80, cz + 25) - cz)"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "side",
+            "width": 4
+          }
+        }
+      ]
+    },
+    "aisle-row": {
+      "note": "One slot row on a rack's aisle face in the perspective aisle. It has a deep blue slot between depths za and zb and an LED at depth lz. The LED idles with a flicker, catches a wave rippling toward the vanishing point from 4 s, then chatters. The chosen LED pulses after 7 s.",
+      "params": {
+        "X": 260,
+        "yc": 0,
+        "th": 8,
+        "za": 0,
+        "zb": 0,
+        "lz": 0,
+        "cz": 0,
+        "i": 0,
+        "sd": 1,
+        "rr": 0,
+        "tgt": 16
+      },
+      "children": [
+        {
+          "note": "slot",
+          "if": "zb > za",
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                "800 + X*700/(za - cz)",
+                "450 + (120 - yc + th)*700/(za - cz)"
+              ],
+              [
+                "800 + X*700/(zb - cz)",
+                "450 + (120 - yc + th)*700/(zb - cz)"
+              ],
+              [
+                "800 + X*700/(zb - cz)",
+                "450 + (120 - yc - th)*700/(zb - cz)"
+              ],
+              [
+                "800 + X*700/(za - cz)",
+                "450 + (120 - yc - th)*700/(za - cz)"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "dark"
+          }
+        },
+        {
+          "note": "LED",
+          "if": "lz > cz + 25",
+          "use": "aisle-led",
+          "at": [
+            "800 + X*700/(lz - cz)",
+            "450 + (120 - yc)*700/(lz - cz)"
+          ],
+          "props": {
+            "r": "max(0.9, 3500/(lz - cz))",
+            "v": "sd == 1 && i*2 == tgt && t > 7 ? 0.75 + 0.25*sin(t*9 + rr) : (t >= 4 ? max(max((hash(i*14 + rr + (sd > 0 ? 300 : 0), floor(t*3)) > 0.72 ? 0.45 : 0.12), exp(-pow(i*2 + rr*0.35 - (t - 4)*10, 2)/3)), (i*2 + rr*0.35 - (t - 4)*10 + 2 < 0) ? (hash(i*26 + rr, floor(t*7) + sd) > 0.45 ? 0.85 : 0.3) : 0) : (hash(i*14 + rr + (sd > 0 ? 300 : 0), floor(t*3)) > 0.72 ? 0.45 : 0.12))"
+          }
+        }
+      ]
+    },
+    "aisle-led": {
+      "note": "A rack LED facing the camera: cobalt to mid blue with brightness v, with a pale glow when bright.",
+      "params": {
+        "r": 3,
+        "v": 0
+      },
+      "children": [
+        {
+          "if": "v > 0.4",
+          "shape": {
+            "kind": "circle",
+            "r": "r*2.4"
+          },
+          "style": {
+            "fill": "tint",
+            "alpha": "(v - 0.3)*0.6"
+          }
+        },
+        {
+          "shape": {
+            "kind": "circle",
+            "r": "r"
+          },
+          "style": {
+            "fill": "mix(side,lit,v)"
+          }
+        }
+      ]
+    },
+    "block": {
+      "note": "An isometric block standing on its ground point: white top, pale gradient front-left, cobalt right; slots with LEDs on its front.",
+      "params": {
+        "w": 70,
+        "d": 70,
+        "h": 34,
+        "slots": 0,
+        "led": 0.3,
+        "shadow": 1
+      },
+      "anchors": {
+        "top": [
+          0,
+          0,
+          "h"
+        ]
+      },
+      "children": [
+        {
+          "if": "shadow",
+          "shape": {
+            "kind": "box",
+            "w": "w",
+            "d": "d",
+            "h": "h"
+          },
+          "material": "block",
+          "shadow": {
+            "dx": "h*0.95",
+            "dy": "h*0.5"
+          }
+        },
+        {
+          "if": "!shadow",
+          "shape": {
+            "kind": "box",
+            "w": "w",
+            "d": "d",
+            "h": "h"
+          },
+          "material": "block"
+        },
+        {
+          "repeat": {
+            "count": "slots",
+            "as": "i"
+          },
+          "children": [
+            {
+              "note": "a slot",
+              "shape": {
+                "kind": "poly",
+                "points": [
+                  [
+                    "-w/2*0.82",
+                    "d/2",
+                    "h*(i+0.5)/slots - max(3, h/slots*0.32)/2"
+                  ],
+                  [
+                    "w/2*0.45",
+                    "d/2",
+                    "h*(i+0.5)/slots - max(3, h/slots*0.32)/2"
+                  ],
+                  [
+                    "w/2*0.45",
+                    "d/2",
+                    "h*(i+0.5)/slots + max(3, h/slots*0.32)/2"
+                  ],
+                  [
+                    "-w/2*0.82",
+                    "d/2",
+                    "h*(i+0.5)/slots + max(3, h/slots*0.32)/2"
+                  ]
+                ]
+              },
+              "style": {
+                "fill": "dark"
+              }
+            },
+            {
+              "note": "its LED",
+              "at": [
+                "w/2*0.7",
+                "d/2",
+                "h*(i+0.5)/slots"
+              ],
+              "shape": {
+                "kind": "circle",
+                "r": 3.2
+              },
+              "style": {
+                "fill": "mix(side,lit,led)"
+              }
+            },
+            {
+              "note": "the LED's glow",
+              "if": "led > 0.05",
+              "at": [
+                "w/2*0.7",
+                "d/2",
+                "h*(i+0.5)/slots"
+              ],
+              "shape": {
+                "kind": "circle",
+                "r": 6
+              },
+              "style": {
+                "stroke": "tint",
+                "width": 2,
+                "alpha": "led*0.6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "joint": {
+      "note": "The small square block at a pipe's end.",
+      "params": {
+        "w": 14,
+        "d": 14,
+        "h": 10
+      },
+      "children": [
+        {
+          "shape": {
+            "kind": "box",
+            "w": "w",
+            "d": "d",
+            "h": "h"
+          },
+          "material": "joint"
+        }
+      ]
+    },
+    "pedestal": {
+      "note": "A round white disc with a thick cobalt rim.",
+      "params": {
+        "r": 90
+      },
+      "anchors": {
+        "top": [
+          0,
+          0,
+          "r*0.24"
+        ]
+      },
+      "children": [
+        {
+          "note": "rim",
+          "shape": {
+            "kind": "cylinder",
+            "r": "r",
+            "h": "r*0.24*0.62"
+          },
+          "material": "pedestal-rim",
+          "shadow": {
+            "dx": "r*0.24*2.2",
+            "dy": "r*0.24*1.1"
+          }
+        },
+        {
+          "note": "white band above the rim",
+          "at": [
+            0,
+            0,
+            "r*0.24*0.62"
+          ],
+          "shape": {
+            "kind": "cylinder",
+            "r": "r",
+            "h": "r*0.24*0.38"
+          },
+          "material": "pedestal-cap"
+        },
+        {
+          "note": "top",
+          "at": [
+            0,
+            0,
+            "r*0.24"
+          ],
+          "shape": {
+            "kind": "ellipse",
+            "r": "r"
+          },
+          "style": {
+            "fill": "top"
+          }
+        },
+        {
+          "note": "inner ring",
+          "at": [
+            0,
+            0,
+            "r*0.24"
+          ],
+          "shape": {
+            "kind": "ellipse",
+            "r": "r*0.8"
+          },
+          "style": {
+            "stroke": "face",
+            "width": 2
+          }
+        }
+      ]
+    },
+    "drum": {
+      "note": "A database drum: a white (or glass) cylinder with cobalt bands and a rimmed top.",
+      "params": {
+        "r": 60,
+        "h": 150,
+        "bands": 3,
+        "glass": 0
+      },
+      "anchors": {
+        "top": [
+          0,
+          0,
+          "h"
+        ]
+      },
+      "children": [
+        {
+          "if": "!glass",
+          "shape": {
+            "kind": "cylinder",
+            "r": "r",
+            "h": "h"
+          },
+          "material": "drum",
+          "shadow": {
+            "dx": "h*0.9",
+            "dy": "h*0.45"
+          }
+        },
+        {
+          "if": "glass",
+          "shape": {
+            "kind": "cylinder",
+            "r": "r",
+            "h": "h"
+          },
+          "material": "drum-glass",
+          "shadow": {
+            "dx": "h*0.9",
+            "dy": "h*0.45"
+          }
+        },
+        {
+          "note": "bands",
+          "repeat": {
+            "count": "bands",
+            "as": "i"
+          },
+          "at": [
+            0,
+            0,
+            "(bands > 1 ? i/(bands-1)*(h-8) : 0) + 4"
+          ],
+          "shape": {
+            "kind": "ellipse",
+            "r": "r",
+            "part": "front"
+          },
+          "style": {
+            "stroke": {
+              "stops": [
+                [
+                  0,
+                  "side"
+                ],
+                [
+                  0.7,
+                  "side"
+                ],
+                [
+                  1,
+                  "dark"
+                ]
+              ],
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                1,
+                0
+              ],
+              "axis": "x"
+            },
+            "width": 7,
+            "cap": "butt"
+          }
+        },
+        {
+          "if": "!glass",
+          "at": [
+            0,
+            0,
+            "h"
+          ],
+          "shape": {
+            "kind": "ellipse",
+            "r": "r"
+          },
+          "style": {
+            "fill": "top",
+            "stroke": "side",
+            "width": 4
+          }
+        },
+        {
+          "if": "glass",
+          "at": [
+            0,
+            0,
+            "h"
+          ],
+          "shape": {
+            "kind": "ellipse",
+            "r": "r"
+          },
+          "style": {
+            "fill": "tint",
+            "stroke": "side",
+            "width": 4
+          }
+        },
+        {
+          "at": [
+            0,
+            0,
+            "h"
+          ],
+          "shape": {
+            "kind": "ellipse",
+            "r": "r*0.62"
+          },
+          "style": {
+            "stroke": "tint",
+            "width": 2
+          }
+        }
+      ]
+    },
+    "pipe": {
+      "note": "A straight blue connector between two world points, drawing on with p, square joints at its ends, packets flowing along it.",
+      "params": {
+        "from": [
+          0,
+          0,
+          0
+        ],
+        "to": [
+          0,
+          0,
+          0
+        ],
+        "p": 1,
+        "lw": 6,
+        "nodes": 1,
+        "packets": 0,
+        "pkFrom": 6,
+        "pkSpeed": 0.75,
+        "pkPhase": 0
+      },
+      "children": [
+        {
+          "shape": {
+            "kind": "line",
+            "points": [
+              [
+                "from[0]",
+                "from[1]",
+                "from[2]"
+              ],
+              [
+                "to[0]",
+                "to[1]",
+                "to[2]"
+              ]
+            ],
+            "progress": "p",
+            "layers": [
+              {
+                "stroke": "dark",
+                "width": "lw",
+                "offset": [
+                  0,
+                  "lw*0.35"
+                ]
+              },
+              {
+                "stroke": "side",
+                "width": "lw*0.8"
+              },
+              {
+                "stroke": "lit",
+                "width": "max(1, lw*0.18)",
+                "offset": [
+                  0,
+                  "-lw*0.2"
+                ]
+              }
+            ]
+          },
+          "style": {
+            "cap": "butt"
+          }
+        },
+        {
+          "if": "nodes && p > 0",
+          "use": "joint",
+          "at": [
+            "from[0]",
+            "from[1]",
+            "from[2]"
+          ],
+          "nudge": [
+            0,
+            5
+          ]
+        },
+        {
+          "if": "nodes && p > 0.85",
+          "use": "joint",
+          "at": [
+            "to[0]",
+            "to[1]",
+            "to[2]"
+          ],
+          "nudge": [
+            0,
+            5
+          ],
+          "scale": "eout(seg(p, 0.85, 1))"
+        },
+        {
+          "note": "packets",
+          "repeat": {
+            "count": "packets",
+            "as": "m"
+          },
+          "if": "t >= pkFrom && fract((t - pkFrom)*pkSpeed + m/packets + pkPhase) <= p",
+          "at": [
+            "lerp(from[0], to[0], fract((t - pkFrom)*pkSpeed + m/packets + pkPhase))",
+            "lerp(from[1], to[1], fract((t - pkFrom)*pkSpeed + m/packets + pkPhase))",
+            "lerp(from[2], to[2], fract((t - pkFrom)*pkSpeed + m/packets + pkPhase))"
+          ],
+          "children": [
+            {
+              "shape": {
+                "kind": "circle",
+                "r": 13
+              },
+              "style": {
+                "fill": "tint"
+              }
+            },
+            {
+              "shape": {
+                "kind": "circle",
+                "r": 7
+              },
+              "style": {
+                "fill": "side"
+              }
+            },
+            {
+              "nudge": [
+                -2,
+                -2
+              ],
+              "shape": {
+                "kind": "circle",
+                "r": 2
+              },
+              "style": {
+                "fill": "#FFFFFF"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "callout": {
+      "note": "A bold heading at (x, y), grey text lines writing in, a dotted leader down to a blue dot at `to`. Picture plane; p from 0 to 1 writes it in.",
+      "params": {
+        "title": "Title",
+        "x": 0,
+        "y": 0,
+        "p": 1,
+        "to": [
+          0,
+          0
+        ],
+        "lines": 3,
+        "w": 220,
+        "size": 28,
+        "seed": 1
+      },
+      "children": [
+        {
+          "if": "p > 0",
+          "opacity": "eout(seg(p, 0, 0.5))",
+          "children": [
+            {
+              "at": [
+                "x",
+                "y + size + (1 - eout(seg(p, 0, 0.6)))*14"
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=title",
+                "size": "size",
+                "weight": 800,
+                "align": "left",
+                "baseline": "alphabetic"
+              },
+              "style": {
+                "fill": "head"
+              }
+            },
+            {
+              "repeat": {
+                "count": "lines",
+                "as": "i"
+              },
+              "if": "w*(0.55 + 0.45*hash(seed, i))*eout(seg(p, 0.2 + i*0.1, 0.6 + i*0.1)) > 1",
+              "at": [
+                "x",
+                "y + size + 16 + (1 - eout(seg(p, 0, 0.6)))*14 + i*13"
+              ],
+              "shape": {
+                "kind": "rect",
+                "align": "top-left",
+                "w": "w*(0.55 + 0.45*hash(seed, i))*eout(seg(p, 0.2 + i*0.1, 0.6 + i*0.1))",
+                "h": 5,
+                "r": 2.5
+              },
+              "style": {
+                "fill": "text"
+              }
+            },
+            {
+              "note": "dotted leader",
+              "shape": {
+                "kind": "line",
+                "points": [
+                  [
+                    "to[0]",
+                    "to[1] > y ? y + size + 16 + (1 - eout(seg(p, 0, 0.6)))*14 + lines*13 + 6 : y - 8"
+                  ],
+                  [
+                    "to[0]",
+                    "lerp(to[1] > y ? y + size + 16 + (1 - eout(seg(p, 0, 0.6)))*14 + lines*13 + 6 : y - 8, to[1], eio(seg(p, 0.3, 1)))"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "text",
+                "width": 1.6,
+                "dash": [
+                  2,
+                  5
+                ]
+              }
+            },
+            {
+              "if": "eio(seg(p, 0.3, 1)) >= 1",
+              "at": [
+                "to[0]",
+                "to[1]"
+              ],
+              "shape": {
+                "kind": "circle",
+                "r": 5.5
+              },
+              "style": {
+                "fill": "side"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

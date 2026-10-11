@@ -1,0 +1,745 @@
+{
+ "sg": 1,
+ "id": "bubble-sort-pass-one",
+ "title": "Bubble sort: pass one",
+ "look": "navy-pencil-chalkboard-v1",
+ "duration": 7,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "camera",
+    "note": "holds still, then leans in toward the right as the 8 bubbles along, and settles back",
+    "camera": {
+     "at": [
+      800,
+      450
+     ],
+     "zoom": 1
+    },
+    "anim": [
+     {
+      "keys": {
+       "camera.at": [
+        [
+         0,
+         [
+          800,
+          450
+         ]
+        ],
+        [
+         2.8,
+         [
+          800,
+          450
+         ],
+         "eio"
+        ],
+        [
+         4.6,
+         [
+          830,
+          470
+         ],
+         "eio"
+        ],
+        [
+         5.5,
+         [
+          800,
+          455
+         ],
+         "eio"
+        ],
+        [
+         7,
+         [
+          800,
+          450
+         ],
+         "eio"
+        ]
+       ],
+       "camera.zoom": [
+        [
+         0,
+         1
+        ],
+        [
+         2.8,
+         1,
+         "eio"
+        ],
+        [
+         4.6,
+         1.04,
+         "eio"
+        ],
+        [
+         5.5,
+         1.02,
+         "eio"
+        ],
+        [
+         7,
+         1,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "panel",
+    "note": "the ruled PASS 1 panel with step circle 1, drawing on",
+    "use": "panel",
+    "layer": 0,
+    "at": [
+     800,
+     450
+    ],
+    "props": {
+     "w": 1360,
+     "h": 760,
+     "title": "PASS 1",
+     "n": 1,
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       0,
+       0.8
+      ],
+      "ease": "eio"
+     }
+    ]
+   },
+   {
+    "id": "heading",
+    "note": "BUBBLE SORT heading wiping on",
+    "use": "heading",
+    "layer": 1,
+    "at": [
+     800,
+     200
+    ],
+    "props": {
+     "text": "BUBBLE SORT",
+     "size": 90,
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       0.15,
+       0.9
+      ],
+      "ease": "eout"
+     }
+    ]
+   },
+   {
+    "id": "base-line",
+    "note": "the ruled chalk base line the bars stand on, drawing left to right with a lighter second pass",
+    "layer": 2,
+    "at": [
+     0,
+     0
+    ],
+    "if": "t > 0.1",
+    "children": [
+     {
+      "shape": {
+       "kind": "path",
+       "d": [
+        [
+         "M",
+         200,
+         702
+        ],
+        [
+         "Q",
+         "(200 + lerp(200, 1400, eio(seg(t, 0.1, 0.7))))/2",
+         704,
+         "lerp(200, 1400, eio(seg(t, 0.1, 0.7)))",
+         701
+        ]
+       ]
+      },
+      "style": {
+       "stroke": "chalk",
+       "width": 2.6,
+       "cap": "round"
+      }
+     },
+     {
+      "opacity": 0.4,
+      "shape": {
+       "kind": "path",
+       "d": [
+        [
+         "M",
+         206,
+         705
+        ],
+        [
+         "L",
+         "lerp(200, 1400, eio(seg(t, 0.1, 0.7))) - 4",
+         704
+        ]
+       ]
+      },
+      "style": {
+       "stroke": "chalk",
+       "width": 1.2,
+       "cap": "round"
+      }
+     }
+    ]
+   },
+   {
+    "id": "bar-0",
+    "note": "value 6: compared first, it hops over 3 to slot 1, then is compared with 8",
+    "use": "sort-bar",
+    "layer": 3,
+    "at": [
+     310,
+     700
+    ],
+    "props": {
+     "v": 6,
+     "seed": 5,
+     "ph": 0,
+     "hot": "t >= 1 && t < 3.42 ? 1 : 0",
+     "look": "t >= 1 && t < 3.42 ? 1 : 0",
+     "lift": "300*eio(seg(t, 1.3, 1.9))*(1 - eio(seg(t, 1.3, 1.9)))",
+     "sq": "(t >= 0.6 ? 0.12*exp(-(t - 0.6)*7)*cos((t - 0.6)*16) : 0) + (t >= 1.9 ? 0.16*exp(-(t - 1.9)*7)*cos((t - 1.9)*16) : 0)"
+    },
+    "anim": [
+     {
+      "keys": {
+       "x": [
+        [
+         1.3,
+         310
+        ],
+        [
+         1.9,
+         450,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "bar-1",
+    "note": "value 3: slides left under the hop",
+    "use": "sort-bar",
+    "layer": 3,
+    "at": [
+     450,
+     700
+    ],
+    "props": {
+     "v": 3,
+     "seed": 8,
+     "ph": 0.9,
+     "hot": "t >= 1 && t < 3 ? 1 : 0",
+     "look": "t >= 1 && t < 3 ? -1 : 0",
+     "lift": 0,
+     "sq": "(t >= 0.67 ? 0.12*exp(-(t - 0.67)*7)*cos((t - 0.67)*16) : 0) + (t >= 1.9 ? 0.16*exp(-(t - 1.9)*7)*cos((t - 1.9)*16) : 0)"
+    },
+    "anim": [
+     {
+      "keys": {
+       "x": [
+        [
+         1.3,
+         450
+        ],
+        [
+         1.9,
+         310,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "bar-2",
+    "note": "value 8, the tallest: bubbles right in five hops, then settles at the end with a little jump",
+    "use": "sort-bar",
+    "layer": 3,
+    "at": [
+     590,
+     700
+    ],
+    "props": {
+     "v": 8,
+     "seed": 11,
+     "ph": 1.8,
+     "hot": "t >= 3 && t < 5.5 ? 1 : 0",
+     "look": "t >= 3 && t < 3.42 ? -1 : (t >= 3.42 && t < 5.5 ? 1 : 0)",
+     "lift": "220*eio(seg(t, 3.48, 3.78))*(1 - eio(seg(t, 3.48, 3.78))) + 220*eio(seg(t, 3.9, 4.2))*(1 - eio(seg(t, 3.9, 4.2))) + 220*eio(seg(t, 4.32, 4.62))*(1 - eio(seg(t, 4.32, 4.62))) + 220*eio(seg(t, 4.74, 5.04))*(1 - eio(seg(t, 4.74, 5.04))) + 220*eio(seg(t, 5.16, 5.46))*(1 - eio(seg(t, 5.16, 5.46))) + sin(seg(t, 5.5, 5.85)*PI)*34",
+     "sq": "(t >= 0.74 ? 0.12*exp(-(t - 0.74)*7)*cos((t - 0.74)*16) : 0) + (t >= 3.78 ? 0.16*exp(-(t - 3.78)*7)*cos((t - 3.78)*16) : 0) + (t >= 4.2 ? 0.16*exp(-(t - 4.2)*7)*cos((t - 4.2)*16) : 0) + (t >= 4.62 ? 0.16*exp(-(t - 4.62)*7)*cos((t - 4.62)*16) : 0) + (t >= 5.04 ? 0.16*exp(-(t - 5.04)*7)*cos((t - 5.04)*16) : 0) + (t >= 5.46 ? 0.16*exp(-(t - 5.46)*7)*cos((t - 5.46)*16) : 0) + (t >= 5.85 ? 0.2*exp(-(t - 5.85)*7)*cos((t - 5.85)*16) : 0)"
+    },
+    "anim": [
+     {
+      "keys": {
+       "x": [
+        [
+         3.48,
+         590
+        ],
+        [
+         3.78,
+         730,
+         "eio"
+        ],
+        [
+         3.9,
+         730
+        ],
+        [
+         4.2,
+         870,
+         "eio"
+        ],
+        [
+         4.32,
+         870
+        ],
+        [
+         4.62,
+         1010,
+         "eio"
+        ],
+        [
+         4.74,
+         1010
+        ],
+        [
+         5.04,
+         1150,
+         "eio"
+        ],
+        [
+         5.16,
+         1150
+        ],
+        [
+         5.46,
+         1290,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "bar-3",
+    "note": "value 2: slides left under the 8",
+    "use": "sort-bar",
+    "layer": 3,
+    "at": [
+     730,
+     700
+    ],
+    "props": {
+     "v": 2,
+     "seed": 14,
+     "ph": 2.7,
+     "hot": "t >= 3.42 && t < 3.84 ? 1 : 0",
+     "look": "t >= 3.42 && t < 3.84 ? -1 : 0",
+     "lift": 0,
+     "sq": "(t >= 0.81 ? 0.12*exp(-(t - 0.81)*7)*cos((t - 0.81)*16) : 0) + (t >= 3.78 ? 0.16*exp(-(t - 3.78)*7)*cos((t - 3.78)*16) : 0)"
+    },
+    "anim": [
+     {
+      "keys": {
+       "x": [
+        [
+         3.48,
+         730
+        ],
+        [
+         3.78,
+         590,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "bar-4",
+    "note": "value 5: slides left under the 8",
+    "use": "sort-bar",
+    "layer": 3,
+    "at": [
+     870,
+     700
+    ],
+    "props": {
+     "v": 5,
+     "seed": 17,
+     "ph": 3.6,
+     "hot": "t >= 3.84 && t < 4.26 ? 1 : 0",
+     "look": "t >= 3.84 && t < 4.26 ? -1 : 0",
+     "lift": 0,
+     "sq": "(t >= 0.88 ? 0.12*exp(-(t - 0.88)*7)*cos((t - 0.88)*16) : 0) + (t >= 4.2 ? 0.16*exp(-(t - 4.2)*7)*cos((t - 4.2)*16) : 0)"
+    },
+    "anim": [
+     {
+      "keys": {
+       "x": [
+        [
+         3.9,
+         870
+        ],
+        [
+         4.2,
+         730,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "bar-5",
+    "note": "value 1: slides left under the 8",
+    "use": "sort-bar",
+    "layer": 3,
+    "at": [
+     1010,
+     700
+    ],
+    "props": {
+     "v": 1,
+     "seed": 20,
+     "ph": 4.5,
+     "hot": "t >= 4.26 && t < 4.68 ? 1 : 0",
+     "look": "t >= 4.26 && t < 4.68 ? -1 : 0",
+     "lift": 0,
+     "sq": "(t >= 0.95 ? 0.12*exp(-(t - 0.95)*7)*cos((t - 0.95)*16) : 0) + (t >= 4.62 ? 0.16*exp(-(t - 4.62)*7)*cos((t - 4.62)*16) : 0)"
+    },
+    "anim": [
+     {
+      "keys": {
+       "x": [
+        [
+         4.32,
+         1010
+        ],
+        [
+         4.62,
+         870,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "bar-6",
+    "note": "value 7: slides left under the 8",
+    "use": "sort-bar",
+    "layer": 3,
+    "at": [
+     1150,
+     700
+    ],
+    "props": {
+     "v": 7,
+     "seed": 23,
+     "ph": 5.4,
+     "hot": "t >= 4.68 && t < 5.1 ? 1 : 0",
+     "look": "t >= 4.68 && t < 5.1 ? -1 : 0",
+     "lift": 0,
+     "sq": "(t >= 1.02 ? 0.12*exp(-(t - 1.02)*7)*cos((t - 1.02)*16) : 0) + (t >= 5.04 ? 0.16*exp(-(t - 5.04)*7)*cos((t - 5.04)*16) : 0)"
+    },
+    "anim": [
+     {
+      "keys": {
+       "x": [
+        [
+         4.74,
+         1150
+        ],
+        [
+         5.04,
+         1010,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "bar-7",
+    "note": "value 4: slides left under the 8",
+    "use": "sort-bar",
+    "layer": 3,
+    "at": [
+     1290,
+     700
+    ],
+    "props": {
+     "v": 4,
+     "seed": 26,
+     "ph": 6.3,
+     "hot": "t >= 5.1 && t < 5.5 ? 1 : 0",
+     "look": "t >= 5.1 && t < 5.5 ? -1 : 0",
+     "lift": 0,
+     "sq": "(t >= 1.09 ? 0.12*exp(-(t - 1.09)*7)*cos((t - 1.09)*16) : 0) + (t >= 5.46 ? 0.16*exp(-(t - 5.46)*7)*cos((t - 5.46)*16) : 0)"
+    },
+    "anim": [
+     {
+      "keys": {
+       "x": [
+        [
+         5.16,
+         1290
+        ],
+        [
+         5.46,
+         1150,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "bars-in",
+    "note": "the eight bars pop up left to right",
+    "clip": {
+     "targets": [
+      "bar-0",
+      "bar-1",
+      "bar-2",
+      "bar-3",
+      "bar-4",
+      "bar-5",
+      "bar-6",
+      "bar-7"
+     ],
+     "at": 0.25,
+     "stagger": 0.07,
+     "anim": [
+      {
+       "pop": 0,
+       "dur": 0.4
+      }
+     ]
+    }
+   },
+   {
+    "id": "compare-bracket",
+    "note": "the bracket under the pair being compared: it draws on at 1 s, then steps right one slot per compare",
+    "use": "bracket",
+    "layer": 4,
+    "at": [
+     260,
+     735
+    ],
+    "if": "t >= 1 && t < 5.5",
+    "props": {
+     "len": 240,
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       1,
+       1.3
+      ],
+      "ease": "eout"
+     },
+     {
+      "keys": {
+       "x": [
+        [
+         2.98,
+         260
+        ],
+        [
+         3.2,
+         400,
+         "eio"
+        ],
+        [
+         3.4,
+         400
+        ],
+        [
+         3.62,
+         540,
+         "eio"
+        ],
+        [
+         3.82,
+         540
+        ],
+        [
+         4.04,
+         680,
+         "eio"
+        ],
+        [
+         4.24,
+         680
+        ],
+        [
+         4.46,
+         820,
+         "eio"
+        ],
+        [
+         4.66,
+         820
+        ],
+        [
+         4.88,
+         960,
+         "eio"
+        ],
+        [
+         5.08,
+         960
+        ],
+        [
+         5.3,
+         1100,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "settle-burst",
+    "note": "sage burst over the 8 as it settles at the right end",
+    "use": "burst",
+    "layer": 5,
+    "at": [
+     1290,
+     308
+    ],
+    "props": {
+     "at": 5.85,
+     "n": 9,
+     "r": 70,
+     "col": "muted"
+    }
+   },
+   {
+    "id": "sorted-bracket",
+    "note": "bracket under the last slot with a SORTED chip",
+    "use": "bracket",
+    "layer": 6,
+    "at": [
+     1228,
+     735
+    ],
+    "props": {
+     "len": 124,
+     "label": "SORTED",
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       5.9,
+       6.3
+      ],
+      "ease": "eout"
+     }
+    ]
+   },
+   {
+    "id": "done-heading",
+    "note": "PASS 1 DONE heading wiping on under the bars",
+    "use": "heading",
+    "layer": 7,
+    "at": [
+     790,
+     785
+    ],
+    "props": {
+     "text": "PASS 1 DONE",
+     "size": 56,
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       5.5,
+       6.1
+      ],
+      "ease": "eout"
+     }
+    ]
+   },
+   {
+    "id": "compare-counter",
+    "note": "yellow COMPARE n/7 counter, fixed on screen",
+    "use": "chip",
+    "space": "screen",
+    "layer": 8,
+    "at": [
+     1360,
+     150
+    ],
+    "if": "t >= 1 && t < 5.5",
+    "props": {
+     "text": "='COMPARE ' + str(1 + (t >= 3 ? 1 : 0) + (t >= 3.42 ? 1 : 0) + (t >= 3.84 ? 1 : 0) + (t >= 4.26 ? 1 : 0) + (t >= 4.68 ? 1 : 0) + (t >= 5.1 ? 1 : 0)) + '/7'",
+     "size": 22,
+     "hot": 1
+    },
+    "anim": [
+     {
+      "pop": 1
+     }
+    ]
+   },
+   {
+    "id": "compares-total",
+    "note": "7 COMPARES chip once the pass is done",
+    "use": "chip",
+    "space": "screen",
+    "layer": 8,
+    "at": [
+     1360,
+     150
+    ],
+    "if": "t >= 5.5",
+    "props": {
+     "text": "7 COMPARES",
+     "size": 22
+    },
+    "anim": [
+     {
+      "pop": 5.5
+     }
+    ]
+   }
+  ]
+ }
+}

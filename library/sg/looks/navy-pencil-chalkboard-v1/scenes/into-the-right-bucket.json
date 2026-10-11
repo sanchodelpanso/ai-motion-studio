@@ -1,0 +1,642 @@
+{
+ "sg": 1,
+ "id": "into-the-right-bucket",
+ "title": "Into the Right Bucket",
+ "look": "navy-pencil-chalkboard-v1",
+ "duration": 7,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "camera",
+    "note": "leans toward the buckets as APPLE drops, settles, then pushes in on the collision",
+    "camera": {
+     "at": [
+      800,
+      450
+     ],
+     "zoom": 1
+    },
+    "anim": [
+     {
+      "keys": {
+       "camera.at": [
+        [
+         0,
+         [
+          800,
+          450
+         ]
+        ],
+        [
+         3.4,
+         [
+          800,
+          450
+         ],
+         "eio"
+        ],
+        [
+         4.1,
+         [
+          740,
+          480
+         ],
+         "eio"
+        ],
+        [
+         4.9,
+         [
+          800,
+          450
+         ],
+         "eio"
+        ],
+        [
+         6.3,
+         [
+          800,
+          450
+         ],
+         "eio"
+        ],
+        [
+         6.9,
+         [
+          720,
+          500
+         ],
+         "eio"
+        ]
+       ],
+       "camera.zoom": [
+        [
+         0,
+         1
+        ],
+        [
+         3.4,
+         1,
+         "eio"
+        ],
+        [
+         4.1,
+         1.04,
+         "eio"
+        ],
+        [
+         4.9,
+         1,
+         "eio"
+        ],
+        [
+         6.3,
+         1,
+         "eio"
+        ],
+        [
+         6.9,
+         1.07,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "machine",
+    "note": "the hash machine, cut open: it fades in and rises 30 px over 0.6 s",
+    "layer": 0,
+    "at": [
+     0,
+     "(1 - eout(seg(t, 0, 0.6)))*30"
+    ],
+    "opacity": "eout(seg(t, 0, 0.6))",
+    "children": [
+     {
+      "id": "machine-interior",
+      "note": "the cut-open interior, filled with sage pencil hatching",
+      "at": [
+       800,
+       345
+      ],
+      "shape": {
+       "kind": "path",
+       "d": [
+        [
+         "R",
+         -286,
+         -126,
+         572,
+         252,
+         14
+        ]
+       ]
+      },
+      "style": {
+       "fill": {
+        "pattern": "hatch",
+        "col": "note",
+        "gap": 6,
+        "lw": 1.6,
+        "angle": 0.78
+       }
+      }
+     },
+     {
+      "id": "machine-outer",
+      "note": "outer shell outline",
+      "at": [
+       800,
+       345
+      ],
+      "use": "wob",
+      "props": {
+       "w": 620,
+       "h": 300,
+       "r": 22,
+       "seed": 71,
+       "j": 1.5,
+       "stroke": "chalk",
+       "width": 2.6
+      }
+     },
+     {
+      "id": "machine-inner",
+      "note": "inner shell outline",
+      "at": [
+       800,
+       345
+      ],
+      "use": "wob",
+      "props": {
+       "w": 572,
+       "h": 252,
+       "r": 14,
+       "seed": 73,
+       "j": 1.3,
+       "stroke": "chalk",
+       "width": 2
+      }
+     },
+     {
+      "id": "slot-in",
+      "note": "the slot cut in the left wall",
+      "at": [
+       486,
+       340
+      ],
+      "shape": {
+       "kind": "rect",
+       "w": 30,
+       "h": 64,
+       "align": "top-left"
+      },
+      "style": {
+       "fill": "bg"
+      }
+     },
+     {
+      "id": "chute-out",
+      "note": "the chute cut in the floor",
+      "at": [
+       752,
+       468
+      ],
+      "shape": {
+       "kind": "rect",
+       "w": 76,
+       "h": 32,
+       "align": "top-left"
+      },
+      "style": {
+       "fill": "bg"
+      }
+     },
+     {
+      "id": "slot-chute-edges",
+      "note": "chalk edges of the slot and the chute",
+      "shape": {
+       "kind": "path",
+       "d": [
+        [
+         "M",
+         488,
+         340
+        ],
+        [
+         "L",
+         514,
+         341
+        ],
+        [
+         "M",
+         488,
+         404
+        ],
+        [
+         "L",
+         514,
+         403
+        ],
+        [
+         "M",
+         752,
+         470
+        ],
+        [
+         "L",
+         749,
+         506
+        ],
+        [
+         "M",
+         828,
+         470
+        ],
+        [
+         "L",
+         831,
+         506
+        ]
+       ]
+      },
+      "style": {
+       "stroke": "chalk",
+       "width": 2.4,
+       "cap": "round"
+      }
+     }
+    ]
+   },
+   {
+    "id": "chip-hash-machine",
+    "note": "machine label",
+    "layer": 1,
+    "at": [
+     520,
+     235
+    ],
+    "use": "chip",
+    "props": {
+     "text": "HASH MACHINE",
+     "size": 20,
+     "align": "left"
+    },
+    "anim": [
+     {
+      "pop": 0.3
+     }
+    ]
+   },
+   {
+    "id": "chip-cutaway",
+    "note": "cutaway label",
+    "layer": 1,
+    "at": [
+     1080,
+     235
+    ],
+    "use": "chip",
+    "props": {
+     "text": "CUTAWAY",
+     "size": 18,
+     "align": "right"
+    },
+    "anim": [
+     {
+      "pop": 0.45
+     }
+    ]
+   },
+   {
+    "id": "wheel",
+    "note": "the hash wheel: it grows in and idles, spins 2¼ turns to land on 3 for APPLE, then spins two full turns for GRAPE",
+    "layer": 2,
+    "at": [
+     900,
+     378
+    ],
+    "use": "hash-wheel",
+    "props": {
+     "R": "86*pop(t, 0.35, 0.45)",
+     "rot": "-(PI/2 + 4*PI)*eout(seg(t, 1.95, 3.15)) - 4*PI*eout(seg(t, 5.35, 5.95)) + sin(t*1.6)*0.02*(1 - seg(t, 1.8, 1.95))"
+    }
+   },
+   {
+    "id": "feed-arrow-1",
+    "note": "feed arrow into the wheel for APPLE",
+    "layer": 3,
+    "at": [
+     680,
+     330
+    ],
+    "use": "sketch-arrow",
+    "props": {
+     "to": [
+      125,
+      30
+     ],
+     "p": 0,
+     "bend": -0.2,
+     "seed": 1040
+    },
+    "anim": [
+     {
+      "draw": [
+       1.95,
+       2.3
+      ],
+      "ease": "linear"
+     },
+     {
+      "fade": {
+       "out": [
+        3.1,
+        0.2
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "feed-arrow-2",
+    "note": "feed arrow into the wheel for GRAPE",
+    "layer": 3,
+    "at": [
+     680,
+     330
+    ],
+    "use": "sketch-arrow",
+    "props": {
+     "to": [
+      125,
+      30
+     ],
+     "p": 0,
+     "bend": -0.2,
+     "seed": 1040
+    },
+    "anim": [
+     {
+      "draw": [
+       5.35,
+       5.65
+      ],
+      "ease": "linear"
+     },
+     {
+      "fade": {
+       "out": [
+        5.95,
+        0.2
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "buckets",
+    "note": "buckets 1–8 (all but 3) pop in left to right and bob",
+    "layer": 4,
+    "repeat": {
+     "count": 8,
+     "as": "i"
+    },
+    "if": "i != 2",
+    "at": [
+     "270 + i*151.4",
+     "715 + sin(t*1.8 + i)*1.5"
+    ],
+    "use": "bucket",
+    "props": {
+     "w": 128,
+     "h": 150,
+     "n": "i + 1",
+     "sc": "pop(t, 0.15 + i*0.06, 0.4)"
+    }
+   },
+   {
+    "id": "bucket-3",
+    "note": "bucket 3, the right bucket: it shakes when the collision lands",
+    "layer": 4,
+    "at": [
+     572.8,
+     "715 + sin(t*1.8 + 2)*1.5"
+    ],
+    "use": "bucket",
+    "props": {
+     "w": 128,
+     "h": 150,
+     "n": 3,
+     "sc": "pop(t, 0.27, 0.4)"
+    },
+    "anim": [
+     {
+      "shake": {
+       "at": 6.6,
+       "amp": 5,
+       "dur": 0.3,
+       "axis": "x"
+      }
+     }
+    ]
+   },
+   {
+    "id": "bucket-smudge",
+    "note": "long smudge under the bucket row, fading in with the machine",
+    "layer": 5,
+    "at": [
+     800,
+     800
+    ],
+    "use": "smudge",
+    "props": {
+     "w": 1180,
+     "a": "0.5*eout(seg(t, 0, 0.6))"
+    }
+   },
+   {
+    "id": "card-apple",
+    "note": "APPLE: slides in, goes down the chute and drops into bucket 3; yellow until 5 s",
+    "layer": 6,
+    "use": "drop-card",
+    "props": {
+     "word": "APPLE",
+     "t0": 1.5,
+     "tc": 3.2,
+     "td": 3.45,
+     "x1": 572.8,
+     "y1": 760,
+     "hot": "t < 5 ? 1 : 0",
+     "seed": 25,
+     "shakeAt": 6.6
+    }
+   },
+   {
+    "id": "burst-apple",
+    "note": "impact as APPLE lands",
+    "layer": 7,
+    "at": [
+     572.8,
+     730
+    ],
+    "use": "burst",
+    "props": {
+     "at": 3.85,
+     "n": 10,
+     "r": 80,
+     "col": "note"
+    }
+   },
+   {
+    "id": "card-grape",
+    "note": "GRAPE: same trip, lands on top of APPLE in bucket 3",
+    "layer": 8,
+    "use": "drop-card",
+    "props": {
+     "word": "GRAPE",
+     "t0": 5,
+     "tc": 6,
+     "td": 6.2,
+     "x1": 572.8,
+     "y1": 704,
+     "hot": 1,
+     "seed": 25,
+     "shakeAt": 6.6
+    }
+   },
+   {
+    "id": "burst-grape",
+    "note": "bigger impact as GRAPE lands",
+    "layer": 9,
+    "at": [
+     572.8,
+     680
+    ],
+    "use": "burst",
+    "props": {
+     "at": 6.6,
+     "n": 12,
+     "r": 95,
+     "col": "note"
+    }
+   },
+   {
+    "id": "collision-arrow",
+    "note": "arrow from the note down to bucket 3",
+    "layer": 10,
+    "if": "t > 6.6",
+    "at": [
+     780,
+     600
+    ],
+    "use": "sketch-arrow",
+    "props": {
+     "to": [
+      -127.2,
+      90
+     ],
+     "p": 0,
+     "bend": 0.25,
+     "seed": 1470
+    },
+    "anim": [
+     {
+      "draw": [
+       6.65,
+       6.9
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   {
+    "id": "collision-chip",
+    "note": "2 KEYS · 1 BUCKET note",
+    "layer": 11,
+    "if": "t > 6.6",
+    "at": [
+     790,
+     588
+    ],
+    "use": "chip",
+    "props": {
+     "text": "2 KEYS · 1 BUCKET",
+     "size": 20,
+     "align": "left"
+    },
+    "anim": [
+     {
+      "pop": 6.7
+     }
+    ]
+   },
+   {
+    "id": "heading-hash",
+    "note": "HASH(APPLE) = 3 wipes on, fades at 4.75",
+    "space": "screen",
+    "layer": 12,
+    "at": [
+     800,
+     112
+    ],
+    "use": "heading",
+    "props": {
+     "text": "HASH(APPLE) = 3",
+     "size": 76,
+     "p": 0
+    },
+    "anim": [
+     {
+      "draw": [
+       1.5,
+       2.1
+      ],
+      "ease": "eout"
+     },
+     {
+      "fade": {
+       "out": [
+        4.75,
+        0.25
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "heading-collision",
+    "note": "COLLISION pops and wipes on at 5 s",
+    "space": "screen",
+    "layer": 13,
+    "if": "t >= 5",
+    "at": [
+     800,
+     112
+    ],
+    "use": "heading",
+    "props": {
+     "text": "COLLISION",
+     "size": 84,
+     "p": 0
+    },
+    "anim": [
+     {
+      "pop": 5,
+      "dur": 0.4
+     },
+     {
+      "draw": [
+       5,
+       5.4
+      ],
+      "ease": "eout"
+     }
+    ]
+   }
+  ]
+ }
+}

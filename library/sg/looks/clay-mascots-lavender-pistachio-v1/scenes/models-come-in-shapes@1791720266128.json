@@ -1,0 +1,259 @@
+{
+ "sg": 1,
+ "id": "models-come-in-shapes",
+ "title": "Models come in shapes",
+ "look": "clay-mascots-lavender-pistachio-v1",
+ "duration": 5,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "camera",
+    "camera": {
+     "at": [
+      800,
+      450
+     ],
+     "zoom": 1
+    },
+    "anim": [
+     {
+      "keys": {
+       "camera.at": [
+        [
+         0,
+         [
+          800,
+          450
+         ]
+        ],
+        [
+         2,
+         [
+          800,
+          460
+         ],
+         "eio"
+        ],
+        [
+         5,
+         [
+          800,
+          470
+         ],
+         "eio"
+        ]
+       ],
+       "camera.zoom": [
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         1.02,
+         "eio"
+        ],
+        [
+         5,
+         1.05,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": "slow push in and drift down"
+   },
+   {
+    "id": "letter-a",
+    "use": "drop-letter",
+    "at": [
+     375.3,
+     0
+    ],
+    "props": {
+     "text": "A",
+     "k": 0,
+     "size": 170,
+     "base": 500,
+     "col": "mascot"
+    },
+    "note": "title letter A, violet, drops first"
+   },
+   {
+    "id": "letter-i",
+    "use": "drop-letter",
+    "at": [
+     465.75,
+     0
+    ],
+    "props": {
+     "text": "I",
+     "k": 1,
+     "size": 170,
+     "base": 500,
+     "col": "mascot"
+    },
+    "note": "title letter I, violet"
+   },
+   {
+    "id": "letter-m",
+    "use": "drop-letter",
+    "at": [
+     622.85,
+     0
+    ],
+    "props": {
+     "text": "M",
+     "k": 2,
+     "size": 170,
+     "base": 500,
+     "col": "prop"
+    },
+    "note": "title letter M"
+   },
+   {
+    "id": "letter-o",
+    "use": "drop-letter",
+    "at": [
+     768.55,
+     0
+    ],
+    "props": {
+     "text": "O",
+     "k": 3,
+     "size": 170,
+     "base": 500,
+     "col": "prop"
+    },
+    "note": "title letter O"
+   },
+   {
+    "id": "letter-d",
+    "use": "drop-letter",
+    "at": [
+     901.5,
+     0
+    ],
+    "props": {
+     "text": "D",
+     "k": 4,
+     "size": 170,
+     "base": 500,
+     "col": "prop"
+    },
+    "note": "title letter D"
+   },
+   {
+    "id": "letter-e",
+    "use": "drop-letter",
+    "at": [
+     1020,
+     0
+    ],
+    "props": {
+     "text": "E",
+     "k": 5,
+     "size": 170,
+     "base": 500,
+     "col": "prop"
+    },
+    "note": "title letter E"
+   },
+   {
+    "id": "letter-l",
+    "use": "drop-letter",
+    "at": [
+     1124.05,
+     0
+    ],
+    "props": {
+     "text": "L",
+     "k": 6,
+     "size": 170,
+     "base": 500,
+     "col": "prop"
+    },
+    "note": "title letter L"
+   },
+   {
+    "id": "letter-s",
+    "use": "drop-letter",
+    "at": [
+     1230.65,
+     0
+    ],
+    "props": {
+     "text": "S",
+     "k": 7,
+     "size": 170,
+     "base": 500,
+     "col": "prop"
+    },
+    "note": "title letter S, drops last"
+   },
+   {
+    "id": "marcher-4",
+    "use": "marcher",
+    "props": {
+     "i": 4,
+     "col": "partner",
+     "tone": 0,
+     "hero": 0,
+     "row": 700
+    },
+    "note": "fifth small mascot, butter yellow, drawn first (furthest back)"
+   },
+   {
+    "id": "marcher-3",
+    "use": "marcher",
+    "props": {
+     "i": 3,
+     "col": "prop",
+     "tone": -0.12,
+     "hero": 0,
+     "row": 700
+    },
+    "note": "fourth small mascot, darker lilac"
+   },
+   {
+    "id": "marcher-2",
+    "use": "marcher",
+    "props": {
+     "i": 2,
+     "col": "mascot",
+     "tone": 0,
+     "hero": 1,
+     "row": 700
+    },
+    "note": "the violet hero mascot in the middle, waves from 3.6 s"
+   },
+   {
+    "id": "marcher-1",
+    "use": "marcher",
+    "props": {
+     "i": 1,
+     "col": "partner",
+     "tone": 0,
+     "hero": 0,
+     "row": 700
+    },
+    "note": "second small mascot, butter yellow"
+   },
+   {
+    "id": "marcher-0",
+    "use": "marcher",
+    "props": {
+     "i": 0,
+     "col": "prop",
+     "tone": 0,
+     "hero": 0,
+     "row": 700
+    },
+    "note": "first small mascot, lilac, drawn last"
+   }
+  ]
+ }
+}

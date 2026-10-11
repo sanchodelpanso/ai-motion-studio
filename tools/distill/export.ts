@@ -4,6 +4,11 @@
 // storyboard, so the test set holds looks the model never trained on.
 //
 //   node --import tsx tools/distill/export.ts [--max-tokens 16000] [--no-system]
+//   node --import tsx tools/distill/export.ts --add-to <export dir> --look <look id>[,<look id>…]
+//
+// --add-to adds looks drawn since an export to its training set, as that export was written (with or without the
+// system prompt), leaving its held-out looks as they are: a new export would deal the looks out again, and a run
+// continued on it (tools/distill/overnight.sh --continue) would then train on what it is tested with.
 //
 // --no-system leaves out the system prompt (the canvas rules and kit, the same in every example): the student learns
 // them from the examples, trains on shorter sequences and reads less when it draws (tools/distill/eval.ts follows).
@@ -12,7 +17,8 @@
 // it loads every .jsonl of that folder, so nothing else goes there), heldout.jsonl (for tools/distill/eval.ts) and
 // manifest.json (where each record came from).
 import { createHash } from 'node:crypto';
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { appendFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ANIMATIC_SYSTEM, scenePrompt, transitionOf } from '../../src/storyboard/animatic.ts';
 import { showcaseDoc, type LibraryLook } from '../../src/looks/library.ts';
@@ -22,7 +28,12 @@ import { RENDERS_DIR, ROOT } from '../scene-store.ts';
 
 const args = process.argv.slice(2);
 const MAX_TOKENS = Number(args[args.indexOf('--max-tokens') + 1]) || 16_000;
-const SYSTEM = args.includes('--no-system') ? '' : ANIMATIC_SYSTEM;
+const opt = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+const ADD_TO = opt('--add-to'), ADD_LOOKS = new Set((opt('--look') ?? '').split(',').filter(Boolean).map(l => `look:${l}`));
+if (ADD_TO && !ADD_LOOKS.size) throw new Error('--add-to needs --look <look id>[,<look id>…]');
+interface Manifest { system: boolean; counts: { train: number }; records: { split: string; id: string; title: string; group: string; tokens: number }[]; added?: { at: string; looks: string[]; count: number }[] }
+const into = ADD_TO ? JSON.parse(readFileSync(path.join(ADD_TO, 'manifest.json'), 'utf8')) as Manifest : undefined;
+const SYSTEM = (into ? !into.system : args.includes('--no-system')) ? '' : ANIMATIC_SYSTEM;
 /** Rough tokens of code and English prompts. */
 const tokensOf = (text: string) => Math.ceil(text.length / 3.4);
 const hash = (text: string) => createHash('sha1').update(text).digest('hex');
@@ -87,12 +98,29 @@ const nHeld = Math.max(1, Math.round(groups.length / 10));
 const test = new Set(groups.slice(0, nHeld)), valid = new Set(groups.slice(nHeld, nHeld * 2));
 const splitOf = (r: Record) => test.has(r.group) ? 'test' : valid.has(r.group) ? 'valid' : 'train';
 
-const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
-const out = path.join(RENDERS_DIR, 'distill', stamp);
-await mkdir(path.join(out, 'data'), { recursive: true });
 const line = (r: Record) => JSON.stringify({ messages: [
   ...(r.system ? [{ role: 'system', content: r.system }] : []), { role: 'user', content: r.prompt }, { role: 'assistant', content: `\`\`\`js\n${r.code}\n\`\`\`` },
 ] });
+
+if (ADD_TO && into) {
+  const have = new Set(into.records.map(r => r.id)), held = new Set(into.records.filter(r => r.split !== 'train').map(r => r.group));
+  const clash = [...ADD_LOOKS].filter(g => held.has(g));
+  if (clash.length) throw new Error(`${clash.join(', ')} is held out in that export: adding it to training would spoil its test.`);
+  const added = records.filter(r => ADD_LOOKS.has(r.group) && !have.has(r.id));
+  if (added.length) {
+    await appendFile(path.join(ADD_TO, 'data', 'train.jsonl'), added.map(line).join('\n') + '\n');
+    into.records.push(...added.map(r => ({ split: 'train', id: r.id, title: r.title, group: r.group, tokens: tokensOf(r.system + r.prompt + r.code) })));
+    into.counts.train += added.length;
+    (into.added ??= []).push({ at: new Date().toISOString(), looks: [...ADD_LOOKS], count: added.length });
+    await writeFile(path.join(ADD_TO, 'manifest.json'), JSON.stringify(into, null, 2));
+  }
+  console.log(JSON.stringify({ added: added.map(r => r.id), train: into.counts.train, skipped }, null, 2));
+  process.exit(0);
+}
+
+const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+const out = path.join(RENDERS_DIR, 'distill', stamp);
+await mkdir(path.join(out, 'data'), { recursive: true });
 for (const split of ['train', 'valid', 'test'] as const) {
   await writeFile(path.join(out, 'data', `${split}.jsonl`), records.filter(r => splitOf(r) === split).map(line).join('\n') + '\n');
 }

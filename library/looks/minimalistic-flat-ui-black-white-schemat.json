@@ -1,0 +1,822 @@
+{
+  "id": "minimalistic-flat-ui-black-white-schemat",
+  "name": "Signal Dashboard",
+  "at": 1791670657411,
+  "versions": [
+    {
+      "id": "v3",
+      "at": 1791671689110,
+      "from": "v2",
+      "notes": "Mix: Minimalistic flat UI × Black&White Schematics.\n\nFrom Minimalistic flat UI: the dark ground, the coral/apricot/mint accent language, and the modular tiled-card composition with UI chrome. From Black&White Schematics: the craft and line itself — uniform white hairline outlines, all-caps HUD label boxes, triangle markers, and the active/inactive line-weight logic — carried over without its isometric camera, per direction, into a flat, straight-on dashboard view. The result is a vector line-art UI: rings, discs, pills and bars drawn as clean outline icons on near-black cards, mostly unfilled, with colour reserved only for the single 'active' shape per tile. No 3D bevels, no soft shading — depth comes from line weight, occlusion and flat accent fills, read like a status board rather than a rendered object.",
+      "refs": [],
+      "spec": {
+        "family": "flat",
+        "medium": "a vector line-art UI dashboard: near-black status-board cards holding white hairline outline icons and diagrams, one accent-filled 'active' shape per tile",
+        "palette": {
+          "paper": "#0B0E12",
+          "inks": [
+            {
+              "color": "#F2F4F6",
+              "role": "hairline outline, labels, inactive structure"
+            },
+            {
+              "color": "#FF6B57",
+              "role": "coral — primary active signal, alert, trigger"
+            },
+            {
+              "color": "#FFB36B",
+              "role": "apricot — secondary/in-progress metric"
+            },
+            {
+              "color": "#59E8C2",
+              "role": "mint — healthy, confirmed, success state"
+            }
+          ],
+          "limit": 4
+        },
+        "texture": "none — flat vector fills throughout; occasionally a faint 1px schematic grid along a card's edge, no grain or paper tooth anywhere",
+        "shading": "none; every surface is a single flat tone, no gradients, no bevels — a shape reads as a diagrammed state, not a lit object",
+        "shadows": "no cast shadows; all depth comes from line-weight contrast and occlusion where one hairline overlaps another",
+        "line": "uniform white hairline outline (~2px) on every shape; inactive elements stay thin and dim grey-white, active elements thicken and are often solid-filled with one accent colour",
+        "camera": {
+          "projection": "orthographic",
+          "note": "flat, straight-on dashboard framing, uniform height, no tilt and no isometric depth — each application is a card seen face-on"
+        },
+        "composition": "a modular grid of rounded-rect tiles on near-black ground; each tile holds one outline icon or diagram with an all-caps monospace label pill; generous flat negative space between tiles; crowds are rendered as rows of identical thin outline icons with exactly one highlighted",
+        "type": "all-caps monospace/grotesk HUD face, small tracked-out label pills (white-on-black or black-on-accent) tagging parts of the diagram; type stays small except on title-card moments where a single line of code or text becomes the hero",
+        "signatures": [
+          "every shape gets a uniform white hairline outline; interiors stay unfilled except the single active shape per tile, which takes a flat coral, apricot or mint fill",
+          "all-caps monospace HUD label pills tag key elements — white text on black, or black text on an accent fill",
+          "small triangle markers mark direction, status or a travelling signal, sitting at line ends or on active shapes",
+          "active/inactive line-weight logic: active paths or shapes are thick and often filled, inactive ones are thin dim outline only",
+          "flat, straight-on dashboard camera with no isometric tilt and no 3D perspective — depth comes only from overlap and line weight, never shading"
+        ],
+        "avoid": [
+          "isometric camera tilt or any 3D diorama framing",
+          "3D bevels, soft shading, ambient occlusion or gradient fills",
+          "painterly texture, grain or paper tooth",
+          "photographic or rendered-glass/metal realism",
+          "drop shadows or more than one filled accent colour per tile"
+        ],
+        "meanings": [
+          {
+            "label": "Active / Healthy",
+            "treatment": "outline thickens and the shape's interior fills solid mint"
+          },
+          {
+            "label": "Warning / Secondary",
+            "treatment": "apricot fill reserved for a secondary, pending or in-progress state"
+          },
+          {
+            "label": "Critical / Alert",
+            "treatment": "coral fill on the one shape signalling a trigger, request or error"
+          },
+          {
+            "label": "Neutral / Structural",
+            "treatment": "plain white hairline outline, left unfilled, on everything not currently active"
+          }
+        ]
+      },
+      "applications": [
+        {
+          "id": "inside-a-packet",
+          "title": "Inside A Packet",
+          "perspective": "cutaway or cross-section",
+          "domain": "Every Network Protocol Explained",
+          "brief": "A single horizontal packet bar is shown flat, divided by hairlines into HEADER / PAYLOAD / CHECKSUM segments; a triangle marker ticks left to right along the top edge, briefly filling HEADER coral as it passes, then flashing CHECKSUM mint to confirm it's valid.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "packet bar laid out in outline segments with label pills below each"
+            ],
+            [
+              1.5,
+              "triangle marker enters from the left edge, travels along the top"
+            ],
+            [
+              3,
+              "HEADER segment fills coral briefly as the marker passes over it"
+            ],
+            [
+              5,
+              "CHECKSUM segment fills mint, a VALID tag appears"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "HEADER"
+            ],
+            [
+              5,
+              "VALID"
+            ]
+          ]
+        },
+        {
+          "id": "where-blocks-are-claimed",
+          "title": "Where Blocks Are Claimed",
+          "perspective": "top-down plan",
+          "domain": "Every Type of File System Explained",
+          "brief": "Seen directly overhead, a grid of small square outline block icons tiles the dark card like a disk map; as a file is written, scattered non-contiguous squares fill apricot one by one, then a mint outline draws around the whole claimed set to show the fragmented file.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "full grid of dim empty block squares, label FREE SPACE at top"
+            ],
+            [
+              2,
+              "scattered squares begin filling apricot one at a time, non-contiguous"
+            ],
+            [
+              4.5,
+              "an ALLOCATED tag appears beside the growing filled cluster"
+            ],
+            [
+              6,
+              "a mint outline border traces around the full claimed set, FILE A tag appears"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "FREE SPACE"
+            ],
+            [
+              6,
+              "FILE A"
+            ]
+          ]
+        },
+        {
+          "id": "finding-the-nearest-vector",
+          "title": "Finding The Nearest Vector",
+          "perspective": "flat front-on 2D",
+          "domain": "Every Type of Database Explained",
+          "brief": "A flat plane on the dark card scatters ~15 small outline dots; a centre dot flashes coral as a query, then thin hairlines draw out to its three closest dots, each snapping to mint as the nearest neighbours are found.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "scattered dim dots across the plane, label VECTOR DB at top"
+            ],
+            [
+              2,
+              "centre dot flashes coral with a small triangle query marker beside it"
+            ],
+            [
+              3.5,
+              "three thin lines draw from the query dot to its nearest dots"
+            ],
+            [
+              5.5,
+              "the three connected dots turn mint, a NEAREST tag appears"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "VECTOR DB"
+            ],
+            [
+              5.5,
+              "NEAREST"
+            ]
+          ]
+        },
+        {
+          "id": "breaking-the-line-into-tokens",
+          "title": "Breaking The Line Into Tokens",
+          "perspective": "typography-led title card",
+          "domain": "How Code Becomes Machine Code",
+          "brief": "A single line of source code, 'sum = a+b', sits large and centred in monospace; thin white brackets draw beneath each segment, each flashing a coloured tag as it's classified, then the segments slide apart with small gaps to show the line broken into tokens.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "source line sum = a+b sits large and centred, no brackets yet"
+            ],
+            [
+              1.5,
+              "thin brackets draw beneath each token segment of the line"
+            ],
+            [
+              3,
+              "each bracket flashes a tag above it, alternating coral and apricot"
+            ],
+            [
+              5,
+              "the tokens slide apart with small gaps, a TOKENIZED label appears below"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "sum = a+b"
+            ],
+            [
+              5,
+              "TOKENIZED"
+            ]
+          ]
+        },
+        {
+          "id": "the-three-way-handshake",
+          "title": "The Three-Way Handshake",
+          "perspective": "isometric diorama",
+          "domain": "Every Network Protocol Explained",
+          "brief": "A small isometric plinth floats in a wide near-black void, with a white-hairline client terminal on the far left corner and a server rack on the far right, joined by a thin dashed cable across the empty floor; three outline pill packets cross the cable in turn, coral SYN out, apricot SYN-ACK back and mint ACK out, before the dashed cable redraws as a heavy solid line to show the connection is open",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Plinth, terminal and rack sit as idle hairline outlines with a faint dashed cable between them and lots of dark space around"
+            ],
+            [
+              1.2,
+              "A coral pill tagged SYN leaves the terminal and slides along the cable, with a triangle marker riding above it, until it docks at the rack"
+            ],
+            [
+              3,
+              "The rack's front panel flashes apricot and an apricot SYN-ACK pill travels back to the terminal"
+            ],
+            [
+              4.8,
+              "A mint ACK pill crosses to the rack, then the dashed cable thickens into a solid mint active line and both devices' status discs fill mint"
+            ]
+          ],
+          "type": [
+            [
+              0.4,
+              "THREE-WAY HANDSHAKE"
+            ],
+            [
+              5.6,
+              "CONNECTION OPEN"
+            ]
+          ]
+        },
+        {
+          "id": "cost-of-each-hop",
+          "title": "Cost Of Each Hop",
+          "perspective": "chart or data graphic",
+          "domain": "SQL vs NoSQL vs Graph vs Vector Databases",
+          "brief": "A single near-black dashboard card holds a flat line chart, with QUERY TIME on the y-axis and HOPS 1–5 on the x-axis, both labelled in tiny all-caps HUD boxes with hairline tick marks. A thin white line labelled SQL JOINS climbs steeply as each extra hop adds a join, while a heavier mint line labelled GRAPH stays nearly flat along the floor, and a hairline bracket at hop 5 measures the gap between",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Empty card; axes draw in as white hairlines, then five tiny tick labels HOP 1 to HOP 5 and a small QUERY TIME label box pop on one by one"
+            ],
+            [
+              1.4,
+              "A thin white hairline traces left to right from hop 1, bending sharply upward at each tick as a joined table is added, with a triangle marker riding its tip to"
+            ],
+            [
+              3.4,
+              "A heavier mint line draws along the same hops but stays almost level near the x-axis, its triangle marker gliding flat to hop 5, where a GRAPH label box snaps o"
+            ],
+            [
+              4.9,
+              "At hop 5 a dashed vertical hairline drops between the two line ends, and a white bracket with triangle caps spans the wide gap as the SQL line dims to inactive"
+            ]
+          ],
+          "type": [
+            [
+              0.6,
+              "COST PER HOP"
+            ],
+            [
+              5.2,
+              "GRAPH STAYS FLAT"
+            ]
+          ]
+        }
+      ],
+      "sketch": {
+        "style": "/* RECIPE\n One card per scene: a near-black rounded tile (~1240×620) centred on the frame. The subject sits in its middle at 60–70% of the card's width.\n A frame holds one diagram, plus 1–4 HUD tag pills. Crowds are rows or fields of identical thin outline icons, and exactly one set is highlighted.\n A beat runs appear (hairlines draw on, 0.5 s) → act (a triangle marker travels, or one shape fills flat) → focus (corner brackets) → hold dead still.\n Change of state: an outline thickens 2→4 px and takes ONE flat accent fill. Coral means trigger or active, apricot means in progress, mint means confirmed.\n Comparison: show things side by side at the same scale and line weight; only the line weight and the fill differ.\n Quantity: show a count of identical outline icons, never a bar gradient or a 3D stack.\n Type: small, tracked, all-caps mono pills. Use white on black, or black on an accent. Tags carry a hairline leader and end in a triangle.\n Never use shading, gradients, drop shadows, grain, isometric tilt, a bounce or wobble, or two accent fills in one tile.\n*/\n\nconst P = {\n  bg: '#0B0E12',\n  bg2: '#12161C',\n  ink: '#F2F4F6',\n  ind: '#0B0E12',\n  muted: '#9DA2A8',\n  dim: '#4A5058',\n  shadow: '#06080A',\n  deep: '#07090C',\n  accent: '#FF6B57',\n  warn: '#FF6B57',\n  line: '#F2F4F6',     // hairline outline, labels, inactive structure\n  active: '#FF6B57',   // coral: primary active signal, alert, trigger\n  progress: '#FFB36B', // apricot: secondary / in-progress metric\n  ok: '#59E8C2',       // mint: healthy, confirmed, success state\n  grid: '#1A1F26'\n};\n\nconst LOOK = {\n  shadow: false,\n  r: 14,\n  line: { col: '#F2F4F6', lw: 2 },\n  font: '\"Archivo Variable\", sans-serif',\n  weight: 600,\n  mono: '\"JetBrains Mono\", monospace'\n};\n\n// background(c, s): flat near-black ground with four static registration corners\nfunction background(c, s) {\n  c.save();\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n  c.strokeStyle = P.dim;\n  c.lineWidth = 1;\n  const m = 40, L = 18;\n  [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([x, y, sx, sy]) => {\n    c.beginPath();\n    c.moveTo(x, y + sy * L);\n    c.lineTo(x, y);\n    c.lineTo(x + sx * L, y);\n    c.stroke();\n  });\n  c.restore();\n}\n\n// appear(s, t, d): a hairline draws on, opacity leading the stroke; no scale bounce\nfunction appear(s, t, d = .5) {\n  const p = eout(seg(s, t, t + d));\n  return { a: clamp(p * 2.5), sc: 1, p };\n}\n\n// vanish(s, t, d): reverse of appear\nfunction vanish(s, t, d = .4) {\n  const p = 1 - ein(seg(s, t, t + d));\n  return { a: clamp(p * 2.5), sc: 1, p };\n}\n\n// tri(c, x, y, sc = 1, o = {dir: 0 rad (points right), col, fill = true, a}): triangle marker\nfunction tri(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const col = o.col || P.ink;\n  c.save();\n  c.globalAlpha *= (o.a == null ? 1 : o.a);\n  c.translate(x, y);\n  c.rotate(o.dir || 0);\n  c.scale(sc, sc);\n  c.beginPath();\n  c.moveTo(9, 0);\n  c.lineTo(-6, -8);\n  c.lineTo(-6, 8);\n  c.closePath();\n  if (o.fill === false) {\n    c.strokeStyle = col;\n    c.lineWidth = 2 / sc;\n    c.stroke();\n  } else {\n    c.fillStyle = col;\n    c.fill();\n  }\n  c.restore();\n}\n\n// card(c, x, y, w, h, o = {title, a = 1, p = 1, grid = true}): status-board tile with UI chrome, centred\nfunction card(c, x, y, w, h, o = {}) {\n  const a = o.a == null ? 1 : o.a;\n  const p = o.p == null ? 1 : o.p;\n  const x0 = x - w / 2, y0 = y - h / 2;\n  c.save();\n  c.globalAlpha *= a;\n  c.fillStyle = P.bg2;\n  rr(c, x0, y0, w, h, LOOK.r);\n  c.fill();\n  if (o.grid !== false) {\n    c.strokeStyle = P.grid;\n    c.lineWidth = 1;\n    c.beginPath();\n    for (let gx = x0 + 24; gx < x0 + w - 10; gx += 24) {\n      c.moveTo(gx, y0 + h - 28);\n      c.lineTo(gx, y0 + h - 8);\n    }\n    c.stroke();\n  }\n  trace(c, x0, y0, w, h, LOOK.r, p, P.dim, 2);\n  c.strokeStyle = P.dim;\n  c.lineWidth = 1;\n  c.beginPath();\n  c.moveTo(x0 + 1, y0 + 52);\n  c.lineTo(x0 + 1 + (w - 2) * p, y0 + 52);\n  c.stroke();\n  if (o.title) {\n    c.fillStyle = P.muted;\n    c.font = FM(18, 500);\n    c.textAlign = 'left';\n    c.textBaseline = 'middle';\n    try { c.letterSpacing = '3px'; } catch (e) {}\n    c.fillText(o.title, x0 + 26, y0 + 27);\n  }\n  for (let i = 0; i < 3; i++) {\n    c.beginPath();\n    c.arc(x0 + w - 30 - i * 22, y0 + 26, 5, 0, Math.PI * 2);\n    c.strokeStyle = P.dim;\n    c.lineWidth = 1.5;\n    c.stroke();\n  }\n  c.restore();\n}\n\n// tag(c, text, x, y, o = {fill: accent → black text, to: [x, y], sc, a, size = 20}): HUD label pill, centred\nfunction tag(c, text, x, y, o = {}) {\n  const sc = o.sc == null ? 1 : o.sc;\n  const a = o.a == null ? 1 : o.a;\n  if (sc <= 0 || a <= 0) return;\n  const size = o.size || 20;\n  c.save();\n  c.globalAlpha *= a;\n  c.font = FM(size, 500);\n  try { c.letterSpacing = '2px'; } catch (e) {}\n  const tw = c.measureText(text).width;\n  const w = tw + 32, h = size + 20;\n  if (o.to) {\n    const [tx, ty] = o.to;\n    const ang = Math.atan2(ty - y, tx - x);\n    const sx = x + Math.cos(ang) * Math.min(w / 2, Math.abs((h / 2) / (Math.sin(ang) || 1e-6)));\n    const sy = y + Math.sin(ang) * Math.min(h / 2, Math.abs((w / 2) / (Math.cos(ang) || 1e-6)));\n    c.strokeStyle = P.muted;\n    c.lineWidth = 1.5;\n    c.beginPath();\n    c.moveTo(sx, sy);\n    c.lineTo(lerp(sx, tx, sc), lerp(sy, ty, sc));\n    c.stroke();\n    if (sc >= 1) tri(c, tx, ty, .7, { dir: ang, col: o.fill || P.ink });\n  }\n  c.translate(x, y);\n  c.scale(sc, sc);\n  rr(c, -w / 2, -h / 2, w, h, h / 2);\n  c.fillStyle = o.fill || P.ind;\n  c.fill();\n  c.strokeStyle = o.fill || P.ink;\n  c.lineWidth = 1.5;\n  c.stroke();\n  c.fillStyle = o.fill ? P.ind : P.ink;\n  c.textAlign = 'center';\n  c.textBaseline = 'middle';\n  c.fillText(text, 1, 1);\n  c.restore();\n}\n\n// focus(c, x, y, w, h, p, o = {col}): four corner brackets drawing on around a thing centred on x, y\nfunction focus(c, x, y, w, h, p, o = {}) {\n  if (p <= 0) return;\n  const col = o.col || P.ink;\n  const L = Math.min(w, h) * .28 * eout(p);\n  const x0 = x - w / 2 - 10, y0 = y - h / 2 - 10, x1 = x + w / 2 + 10, y1 = y + h / 2 + 10;\n  c.save();\n  c.globalAlpha *= clamp(p * 3);\n  c.strokeStyle = col;\n  c.lineWidth = 3;\n  c.lineCap = 'square';\n  c.beginPath();\n  [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].forEach(([cx, cy, sx, sy]) => {\n    c.moveTo(cx, cy + sy * L);\n    c.lineTo(cx, cy);\n    c.lineTo(cx + sx * L, cy);\n  });\n  c.stroke();\n  c.restore();\n}\n\n// flow(c, x0, y0, x1, y1, p, o = {col = P.ink, active = false, marker = true, dash}): hairline drawing on with a triangle at its head\nfunction flow(c, x0, y0, x1, y1, p, o = {}) {\n  if (p <= 0) return;\n  const col = o.col || P.ink;\n  const xe = lerp(x0, x1, p), ye = lerp(y0, y1, p);\n  c.save();\n  c.strokeStyle = col;\n  c.lineWidth = o.active ? 4 : 2;\n  c.lineCap = 'round';\n  if (o.dash) c.setLineDash(o.dash);\n  c.beginPath();\n  c.moveTo(x0, y0);\n  c.lineTo(xe, ye);\n  c.stroke();\n  c.setLineDash([]);\n  if (o.marker !== false && p < 1) {\n    tri(c, xe, ye, o.active ? 1 : .75, { dir: Math.atan2(y1 - y0, x1 - x0), col });\n  }\n  c.restore();\n}\n\n// packet(c, x, y, w, h, o = {segs: [{label, frac, fill}], p = 1, a = 1}): flat bar split by hairlines, centred\nfunction packet(c, x, y, w, h, o = {}) {\n  const segs = o.segs || [];\n  const p = o.p == null ? 1 : o.p;\n  const a = o.a == null ? 1 : o.a;\n  const x0 = x - w / 2, y0 = y - h / 2;\n  c.save();\n  c.globalAlpha *= a;\n  let cx = x0;\n  segs.forEach(sg => {\n    const sw = w * sg.frac;\n    if (sg.fill) {\n      c.fillStyle = sg.fill;\n      c.fillRect(cx, y0, sw, h);\n    }\n    c.fillStyle = sg.fill ? P.ind : P.ink;\n    c.font = FM(Math.min(28, h * .32), 500);\n    try { c.letterSpacing = '3px'; } catch (e) {}\n    c.textAlign = 'center';\n    c.textBaseline = 'middle';\n    if (p >= 1) c.fillText(sg.label, cx + sw / 2, y);\n    cx += sw;\n  });\n  trace(c, x0, y0, w, h, 4, p, P.ink, segs.some(sg => sg.fill) ? 3 : 2);\n  c.strokeStyle = P.ink;\n  c.lineWidth = 2;\n  cx = x0;\n  for (let i = 0; i < segs.length - 1; i++) {\n    cx += w * segs[i].frac;\n    c.beginPath();\n    c.moveTo(cx, y0);\n    c.lineTo(cx, y0 + h * p);\n    c.stroke();\n  }\n  c.restore();\n}\n\n// block(c, x, y, sz, o = {fill, a = 1, col}): one square outline disk-block icon, centred\nfunction block(c, x, y, sz, o = {}) {\n  c.save();\n  c.globalAlpha *= (o.a == null ? 1 : o.a);\n  rr(c, x - sz / 2, y - sz / 2, sz, sz, 3);\n  if (o.fill) {\n    c.fillStyle = o.fill;\n    c.fill();\n  }\n  c.strokeStyle = o.fill ? o.fill : (o.col || P.dim);\n  c.lineWidth = o.fill ? 3 : 1.5;\n  c.stroke();\n  c.restore();\n}\n\n// node(c, x, y, r, o = {fill, col = P.ink, a = 1, lw}): outline dot; filled when active\nfunction node(c, x, y, r, o = {}) {\n  c.save();\n  c.globalAlpha *= (o.a == null ? 1 : o.a);\n  c.beginPath();\n  c.arc(x, y, Math.max(0, r), 0, Math.PI * 2);\n  if (o.fill) {\n    c.fillStyle = o.fill;\n    c.fill();\n  }\n  c.strokeStyle = o.fill || o.col || P.ink;\n  c.lineWidth = o.lw || (o.fill ? 3 : 2);\n  c.stroke();\n  c.restore();\n}\n\n// bracket(c, x0, x1, y, p, o = {col = P.ink, lw = 2, depth = 14}): an under-bracket spanning x0..x1, drawing on from its centre\nfunction bracket(c, x0, x1, y, p, o = {}) {\n  if (p <= 0) return;\n  const col = o.col || P.ink;\n  const dpt = o.depth || 14;\n  const mx = (x0 + x1) / 2;\n  const hw = (x1 - x0) / 2 * eout(p);\n  c.save();\n  c.strokeStyle = col;\n  c.lineWidth = o.lw || 2;\n  c.beginPath();\n  c.moveTo(mx - hw, y - (p >= 1 ? dpt : 0));\n  c.lineTo(mx - hw, y);\n  c.lineTo(mx + hw, y);\n  c.lineTo(mx + hw, y - (p >= 1 ? dpt : 0));\n  c.moveTo(mx, y);\n  c.lineTo(mx, y + 8 * p);\n  c.stroke();\n  c.restore();\n}\n\n// codeText(c, text, x, y, size = 96, o = {col = P.ink, align = 'left', a = 1}): hero monospace code glyphs\nfunction codeText(c, text, x, y, size = 96, o = {}) {\n  c.save();\n  c.globalAlpha *= (o.a == null ? 1 : o.a);\n  c.font = FM(size, 500);\n  c.fillStyle = o.col || P.ink;\n  c.textAlign = o.align || 'left';\n  c.textBaseline = 'middle';\n  c.fillText(text, x, y);\n  c.restore();\n}",
+        "scenes": {
+          "inside-a-packet": "function draw(c, s, d) {\n  const CX = 800, CY = 450;\n  const BW = 860, BH = 110, BY = 430;\n  const X0 = CX - BW / 2, TOP = BY - BH / 2, BOT = BY + BH / 2;\n  const segs = [\n    { name: 'HEADER', frac: .3 },\n    { name: 'PAYLOAD', frac: .5 },\n    { name: 'CHECKSUM', frac: .2 }\n  ];\n  let acc = X0;\n  segs.forEach(sg => { sg.x = acc; sg.w = BW * sg.frac; sg.cx = acc + sg.w / 2; acc += sg.w; });\n  const H_ = segs[0], C_ = segs[2];\n\n  // card\n  const ca = appear(s, 0, .5);\n  card(c, CX, CY, 1240, 620, { a: ca.a, p: ca.p });\n\n  // state\n  const headerOn = s >= 2.75 && s < 3.6;\n  const headerA = s < 2.75 ? 0 : (s < 3.4 ? clamp((s - 2.75) / .1) : clamp(1 - (s - 3.4) / .2));\n  const sumOn = s >= 5;\n  const sumA = clamp((s - 5) / .12);\n\n  // packet bar outline\n  const pa = appear(s, 0, .5);\n  packet(c, CX, BY, BW, BH, {\n    segs: segs.map(sg => ({ label: '', frac: sg.frac })),\n    p: pa.p, a: pa.a\n  });\n\n  // flat accent fills: one at a time\n  function fillSeg(sg, col, a) {\n    if (a <= 0) return;\n    c.save();\n    c.globalAlpha *= a;\n    c.fillStyle = col;\n    c.fillRect(sg.x + 1, TOP + 1, sg.w - 2, BH - 2);\n    c.strokeStyle = col;\n    c.lineWidth = 4;\n    c.strokeRect(sg.x, TOP, sg.w, BH);\n    c.restore();\n  }\n  if (headerOn) fillSeg(H_, P.active, headerA);\n  if (sumOn) fillSeg(C_, P.ok, sumA);\n\n  // label pills below each segment\n  segs.forEach((sg, i) => {\n    const t = .2 + i * .15;\n    const ap = appear(s, t, .5);\n    if (ap.a <= 0) return;\n    tag(c, sg.name, sg.cx, 570, { to: [sg.cx, BOT + 6], sc: ap.p, a: ap.a });\n  });\n\n  // travelling triangle marker along the top\n  if (s >= 1.5) {\n    const MY = TOP - 24;\n    let mx;\n    if (s < 3) mx = lerp(180, H_.cx, eio(seg(s, 1.5, 3)) * 0 + seg(s, 1.5, 3));\n    else mx = lerp(H_.cx, C_.cx, eout(seg(s, 3, 5)));\n    const ma = clamp((s - 1.5) / .15);\n    const col = sumOn ? P.ok : P.active;\n    // hairline track behind marker\n    c.save();\n    c.globalAlpha *= ma;\n    c.strokeStyle = P.dim;\n    c.lineWidth = 2;\n    c.beginPath();\n    c.moveTo(180, MY);\n    c.lineTo(mx - 14, MY);\n    c.stroke();\n    c.restore();\n    tri(c, mx, MY, 1.4, { dir: sumOn ? Math.PI / 2 : 0, col, a: ma });\n  }\n\n  // checksum confirmed: focus + VALID tag\n  if (sumOn) {\n    focus(c, C_.cx, BY, C_.w, BH, seg(s, 5.1, 5.5), { col: P.ok });\n    const ap = appear(s, 5, .4);\n    tag(c, 'VALID', 1330, 280, { fill: P.ok, to: [C_.x + C_.w - 10, TOP - 14], sc: ap.p, a: ap.a });\n  }\n}",
+          "where-blocks-are-claimed": "function draw(c, s, d) {\n  const CX = 800, CY = 450;\n  card(c, CX, CY, 1240, 620, { a: appear(s, 0, .5).a, p: appear(s, 0, .5).p });\n\n  const COLS = 16, ROWS = 8, SZ = 44, GAP = 56;\n  const gx0 = 380, gy0 = 274;\n  const cx = i => gx0 + GAP * i;\n  const cy = r => gy0 + GAP * r;\n\n  // claimed cells, scattered and non-contiguous, in fill order\n  const claimed = [[6, 1], [3, 5], [9, 2], [4, 3], [10, 4], [7, 3], [3, 1], [8, 6], [6, 5], [10, 6]];\n  const t0 = 2.0, step = .24;\n  const fillT = {};\n  claimed.forEach(([i, r], k) => { fillT[i + ',' + r] = t0 + k * step; });\n\n  // 0.0 s: full grid of dim empty blocks\n  for (let r = 0; r < ROWS; r++) {\n    for (let i = 0; i < COLS; i++) {\n      const ap = appear(s, (i + r) * .02, .4);\n      if (ap.a <= 0) continue;\n      const ft = fillT[i + ',' + r];\n      const filled = ft != null && s >= ft;\n      block(c, cx(i), cy(r), SZ, { a: ap.a, fill: filled ? P.progress : undefined, col: P.dim });\n    }\n  }\n\n  // FREE SPACE label at top\n  const fs = appear(s, 0, .5);\n  tag(c, 'FREE SPACE', CX, 222, { a: fs.a });\n\n  // 4.5 s: ALLOCATED tag beside the growing cluster\n  if (s >= 4.5) {\n    const al = appear(s, 4.5, .5);\n    tag(c, 'ALLOCATED', 1320, 470, { fill: P.progress, a: al.a, sc: al.p >= .999 ? 1 : al.p, to: [968, 470] });\n  }\n\n  // 6.0 s: mint border around the full claimed set, FILE A tag\n  if (s >= 6) {\n    const bx0 = cx(3) - SZ / 2 - 12, bx1 = cx(10) + SZ / 2 + 12;\n    const by0 = cy(1) - SZ / 2 - 12, by1 = cy(6) + SZ / 2 + 12;\n    const bp = eio(seg(s, 6, 6.6));\n    trace(c, bx0, by0, bx1 - bx0, by1 - by0, 6, bp, P.ok, 3);\n    const fa = appear(s, 6, .5);\n    tag(c, 'FILE A', 300, 470, { fill: P.ok, a: fa.a, sc: fa.p >= .999 ? 1 : fa.p, to: [bx0 - 6, 470] });\n  }\n}",
+          "finding-the-nearest-vector": "function sceneDots() {\n  const pts = [];\n  let k = 0;\n  for (let r = 0; r < 7; r++) {\n    for (let col = 0; col < 14; col++) {\n      k++;\n      if (hash(col + 3, r + 11) > 0.62) continue;\n      const x = 270 + col * 82 + (hash(col, r + 40) - 0.5) * 46;\n      const y = 250 + r * 82 + (hash(col + 70, r) - 0.5) * 46;\n      if (Math.hypot(x - 800, y - 450) < 200) continue;\n      if (x > 950 && x < 1180 && y > 300 && y < 380) continue;\n      pts.push([x, y, k]);\n    }\n  }\n  return pts;\n}\n\nfunction draw(c, s, d) {\n  const cx = 800, cy = 450;\n  const intro = appear(s, 0, 0.5);\n\n  card(c, cx, cy, 1240, 620, { a: intro.a, p: intro.p });\n  tag(c, 'VECTOR DB', cx, 166, { a: intro.a, size: 20 });\n\n  // field of dim database vectors\n  const pts = sceneDots();\n  pts.forEach(([x, y], i) => {\n    const ap = appear(s, 0.1 + (i % 9) * 0.03, 0.5);\n    node(c, x, y, 7, { col: P.dim, a: ap.a });\n  });\n\n  // the three nearest neighbours\n  const near = [[712, 392], [902, 404], [818, 552]];\n  const toMint = seg(s, 5.5, 5.75);\n  near.forEach(([x, y], i) => {\n    const ap = appear(s, 0.15 + i * 0.05, 0.5);\n    node(c, x, y, 7, { col: P.dim, a: ap.a * (1 - toMint) });\n    if (toMint > 0) node(c, x, y, 9, { fill: P.ok, lw: 4, a: toMint });\n  });\n\n  // query dot: dim until it flashes coral at 2.0\n  const qa = appear(s, 0.2, 0.5);\n  const hot = seg(s, 2.0, 2.2);\n  node(c, cx, cy, 8, { col: P.dim, a: qa.a * (1 - hot) });\n  if (hot > 0) {\n    node(c, cx, cy, 11, { fill: P.active, lw: 4, a: hot });\n    const ta = appear(s, 2.0, 0.4);\n    tri(c, cx - 34, cy, 1.1, { dir: 0, col: P.active, a: ta.a });\n  }\n\n  // three thin lines to the nearest dots\n  near.forEach(([x, y], i) => {\n    const t0 = 3.5 + i * 0.35;\n    const p = eio(seg(s, t0, t0 + 0.6));\n    if (p <= 0) return;\n    const ang = Math.atan2(y - cy, x - cx);\n    const x0 = cx + Math.cos(ang) * 16, y0 = cy + Math.sin(ang) * 16;\n    const x1 = x - Math.cos(ang) * 14, y1 = y - Math.sin(ang) * 14;\n    flow(c, x0, y0, x1, y1, p, { col: P.ink });\n  });\n\n  // NEAREST tag\n  if (s >= 5.5) {\n    const ap = appear(s, 5.5, 0.5);\n    tag(c, 'NEAREST', 1066, 340, { fill: P.ok, to: [912, 396], sc: ap.p, a: ap.a, size: 20 });\n  }\n}",
+          "breaking-the-line-into-tokens": "// Scene 04: Breaking The Line Into Tokens\n// tokens of \"sum = a+b\": [label, char start, char count]\nconst TOKENS04 = [['sum', 0, 3], ['=', 4, 1], ['a', 6, 1], ['+', 7, 1], ['b', 8, 1]];\n\nfunction draw(c, s, d) {\n  // the tile: one card, face-on, centred\n  card(c, 800, 450, 1240, 620, { grid: true });\n\n  const size = 132;\n  const lineY = 440;\n  c.save();\n  c.font = FM(size, 500);\n  const cw = c.measureText('M').width;\n  c.restore();\n  const startX = 800 - 4.5 * cw;\n\n  // 5.0 s: tokens slide apart with small gaps\n  const slide = eio(seg(s, 5, 5.6));\n  const gap = 46;\n\n  const brY = lineY + 86;\n  const tagY = lineY - 118;\n\n  TOKENS04.forEach(([label, i0, n], k) => {\n    const dx = (k - 2) * gap * slide;\n    const x0 = startX + i0 * cw + dx;\n    const x1 = x0 + n * cw;\n    const mx = (x0 + x1) / 2;\n\n    // 0.0 s: source glyphs\n    codeText(c, label, x0, lineY, size, { col: P.ink });\n\n    // 1.5 s: thin brackets draw beneath each token\n    const bt = 1.5 + k * 0.15;\n    const bp = seg(s, bt, bt + 0.5);\n    if (bp > 0) {\n      bracket(c, x0 + 6, x1 - 6, brY, bp, { col: P.ink, lw: 2, depth: 14 });\n    }\n\n    // 3.0 s: each bracket flashes a tag above it, alternating coral and apricot\n    const tt = 3.0 + k * 0.12;\n    const ta = appear(s, tt, 0.3);\n    if (ta.a > 0) {\n      const col = k % 2 === 0 ? P.active : P.progress;\n      const flash = 1 - seg(s, tt, tt + 0.35); // brief outline flare on arrival\n      const tw = Math.max(34, n * cw * 0.7), th = 16;\n      c.save();\n      c.globalAlpha *= ta.a;\n      // hairline leader down toward the glyph\n      c.strokeStyle = P.muted;\n      c.lineWidth = 1.5;\n      c.beginPath();\n      c.moveTo(mx, tagY + th / 2 + 4);\n      c.lineTo(mx, tagY + th / 2 + 4 + 22 * ta.p);\n      c.stroke();\n      // flat accent pill\n      rr(c, mx - tw / 2, tagY - th / 2, tw, th, th / 2);\n      c.fillStyle = col;\n      c.fill();\n      if (flash > 0) {\n        c.globalAlpha *= flash;\n        rr(c, mx - tw / 2 - 6, tagY - th / 2 - 6, tw + 12, th + 12, (th + 12) / 2);\n        c.strokeStyle = col;\n        c.lineWidth = 2;\n        c.stroke();\n      }\n      c.restore();\n      if (ta.p >= 1) tri(c, mx, tagY + th / 2 + 30, 0.6, { dir: Math.PI / 2, col });\n    }\n  });\n\n  // 5.0 s: TOKENIZED label below\n  const la = appear(s, 5, 0.5);\n  if (la.a > 0) {\n    tag(c, 'TOKENIZED', 800, 640, { a: la.a, size: 22 });\n  }\n}",
+          "the-three-way-handshake": "function draw(c, s, d) {\n  const A = appear(s, 0, .5);\n  card(c, 800, 470, 1240, 620, { title: 'HANDSHAKE', a: A.a, p: A.p });\n\n  // Plinth\n  trace(c, 320, 600, 960, 30, 4, A.p, P.dim, 2);\n\n  // Terminal: monitor, neck, foot\n  trace(c, 360, 345, 220, 150, 8, A.p, P.ink, 2);\n  trace(c, 380, 365, 180, 110, 4, A.p, P.dim, 1.5);\n  c.save();\n  c.globalAlpha *= A.a;\n  c.strokeStyle = P.ink;\n  c.lineWidth = 2;\n  c.beginPath();\n  c.moveTo(470, 495); c.lineTo(470, 560);\n  c.stroke();\n  c.restore();\n  trace(c, 410, 560, 120, 40, 4, A.p, P.ink, 2);\n\n  // Rack: body, front panel, unit lines\n  trace(c, 1045, 290, 170, 310, 6, A.p, P.ink, 2);\n  const fl = s >= 3 ? 1 - seg(s, 3.0, 3.6) : 0;\n  if (fl > 0) {\n    c.save();\n    c.globalAlpha *= fl;\n    c.fillStyle = P.progress;\n    rr(c, 1065, 340, 130, 80, 4);\n    c.fill();\n    c.restore();\n  }\n  trace(c, 1065, 340, 130, 80, 4, A.p, s >= 3 && s < 3.6 ? P.progress : P.dim, s >= 3 && s < 3.6 ? 3 : 1.5);\n  c.save();\n  c.globalAlpha *= A.a;\n  c.strokeStyle = P.dim;\n  c.lineWidth = 1.5;\n  c.beginPath();\n  for (let y = 450; y <= 570; y += 40) {\n    c.moveTo(1065, y);\n    c.lineTo(1065 + 130 * A.p, y);\n  }\n  c.stroke();\n  c.restore();\n\n  // Status discs\n  const ok = eout(seg(s, 5.8, 6.1));\n  node(c, 555, 472, 8, { col: P.dim, a: A.a, fill: ok > 0 ? P.ok : undefined, lw: ok > 0 ? 4 : 2 });\n  node(c, 1190, 312, 8, { col: P.dim, a: A.a, fill: ok > 0 ? P.ok : undefined, lw: ok > 0 ? 4 : 2 });\n\n  // Cable: faint dashed, then solid mint active line\n  const cy = 540, cx0 = 600, cx1 = 1040;\n  const live = seg(s, 5.6, 6.0);\n  c.save();\n  c.globalAlpha *= A.a * (1 - live);\n  flow(c, cx0, cy, cx1, cy, A.p, { col: P.dim, dash: [8, 10], marker: false });\n  c.restore();\n  if (live > 0) flow(c, cx0, cy, cx1, cy, eio(live), { col: P.ok, active: true, marker: false });\n\n  // Travelling pills with riding triangle markers\n  function pill3(text, col, t0, t1, from, to) {\n    if (s < t0) return;\n    const p = eio(seg(s, t0, t1));\n    const x = lerp(from, to, p);\n    const a = appear(s, t0, .3).a * vanish(s, t1 + .1, .25).a;\n    if (a <= 0) return;\n    tag(c, text, x, cy, { fill: col, a });\n    tri(c, x, cy - 42, 1, { dir: to > from ? 0 : Math.PI, col, a });\n  }\n  pill3('SYN', P.active, 1.2, 2.6, 640, 1000);\n  pill3('SYN-ACK', P.progress, 3.2, 4.4, 1000, 640);\n  pill3('ACK', P.ok, 4.8, 5.45, 640, 1000);\n\n  // Type\n  const T = appear(s, .4, .4);\n  tag(c, 'THREE-WAY HANDSHAKE', 800, 105, { a: T.a });\n  if (s >= 5.6) {\n    const O = appear(s, 5.6, .4);\n    tag(c, 'CONNECTION OPEN', 800, 700, { fill: P.ok, a: O.a, size: 22 });\n  }\n}",
+          "cost-of-each-hop": "// Scene 06: Cost Of Each Hop\nconst OX = 300, OY = 680;                 // chart origin\nconst HX = [360, 580, 800, 1020, 1240];   // hop 1..5\nconst SQL_PTS = [[360, 656], [580, 612], [800, 528], [1020, 396], [1240, 256]];\nconst GR_PTS = [[360, 664], [580, 662], [800, 660], [1020, 658], [1240, 656]];\n\n// draws a polyline up to fraction p of its length; returns the tip [x, y, angle]\nfunction polyOn(c, pts, p, col, lw) {\n  const lens = [];\n  let total = 0;\n  for (let i = 1; i < pts.length; i++) {\n    const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);\n    lens.push(l);\n    total += l;\n  }\n  let left = total * clamp(p);\n  let tip = [pts[0][0], pts[0][1], 0];\n  c.save();\n  c.strokeStyle = col;\n  c.lineWidth = lw;\n  c.lineJoin = 'miter';\n  c.lineCap = 'round';\n  c.beginPath();\n  c.moveTo(pts[0][0], pts[0][1]);\n  for (let i = 1; i < pts.length; i++) {\n    const [ax, ay] = pts[i - 1], [bx, by] = pts[i];\n    const ang = Math.atan2(by - ay, bx - ax);\n    if (left >= lens[i - 1]) {\n      c.lineTo(bx, by);\n      left -= lens[i - 1];\n      tip = [bx, by, ang];\n    } else {\n      const f = left / lens[i - 1];\n      const ex = lerp(ax, bx, f), ey = lerp(ay, by, f);\n      c.lineTo(ex, ey);\n      tip = [ex, ey, ang];\n      break;\n    }\n  }\n  if (p > 0) c.stroke();\n  c.restore();\n  return tip;\n}\n\nfunction draw(c, s, d) {\n  // the card\n  card(c, 800, 450, 1240, 620, { a: 1, p: 1 });\n\n  // 0.6 title\n  const tA = appear(s, .6, .4);\n  if (tA.a > 0) {\n    c.save();\n    c.globalAlpha *= tA.a;\n    c.fillStyle = P.ink;\n    c.font = FM(18, 500);\n    c.textAlign = 'left';\n    c.textBaseline = 'middle';\n    try { c.letterSpacing = '3px'; } catch (e) {}\n    c.fillText('COST PER HOP', 206, 167);\n    c.restore();\n  }\n\n  // 0.0 axes draw in as white hairlines\n  const ax = appear(s, 0, .5);\n  if (ax.p > 0) {\n    c.save();\n    c.globalAlpha *= ax.a;\n    c.strokeStyle = P.ink;\n    c.lineWidth = 2;\n    c.beginPath();\n    c.moveTo(OX, OY);\n    c.lineTo(OX, lerp(OY, 246, ax.p));\n    c.moveTo(OX, OY);\n    c.lineTo(lerp(OX, 1330, ax.p), OY);\n    c.stroke();\n    // hop ticks on the x-axis\n    c.beginPath();\n    HX.forEach(hx => {\n      if (lerp(OX, 1330, ax.p) >= hx) {\n        c.moveTo(hx, OY - 6);\n        c.lineTo(hx, OY + 6);\n      }\n    });\n    c.stroke();\n    if (ax.p >= 1) {\n      tri(c, 1336, OY, .7, { dir: 0, col: P.ink });\n      tri(c, OX, 240, .7, { dir: -Math.PI / 2, col: P.ink });\n    }\n    c.restore();\n  }\n\n  // tick labels HOP 1..5 one by one, then QUERY TIME\n  HX.forEach((hx, i) => {\n    const a = appear(s, .5 + i * .12, .25);\n    tag(c, 'HOP ' + (i + 1), hx, 712, { size: 14, a: a.a });\n  });\n  const qa = appear(s, 1.1, .25);\n  tag(c, 'QUERY TIME', OX, 216, { size: 14, a: qa.a });\n\n  // 1.4 SQL hairline bending upward at each hop\n  if (s >= 1.4) {\n    const p = eio(seg(s, 1.4, 3.2));\n    const dimA = lerp(1, .35, eio(seg(s, 4.9, 5.3)));\n    c.save();\n    c.globalAlpha *= dimA;\n    const tip = polyOn(c, SQL_PTS, p, P.ink, 2);\n    // joined-table vertices as small outline nodes once passed\n    SQL_PTS.forEach(([px, py], i) => {\n      if (i > 0 && tip[0] >= px - .5) node(c, px, py, 4, { col: P.ink, lw: 2 });\n    });\n    tri(c, tip[0], tip[1], .8, { dir: tip[2], col: P.ink });\n    c.restore();\n  }\n\n  // 3.4 heavier mint line, almost level\n  if (s >= 3.4) {\n    const p = eio(seg(s, 3.4, 4.6));\n    const tip = polyOn(c, GR_PTS, p, P.ok, 4);\n    tri(c, tip[0], tip[1], 1, { dir: tip[2], col: P.ok });\n  }\n\n  // GRAPH label box snaps on at hop 5\n  const ga = appear(s, 4.6, .15);\n  tag(c, 'GRAPH', 1100, 604, { size: 16, fill: P.ok, a: ga.a, to: [1228, 650] });\n\n  // 4.9 dashed vertical hairline between the two line ends\n  if (s >= 4.9) {\n    const p = eout(seg(s, 4.9, 5.3));\n    c.save();\n    c.strokeStyle = P.ink;\n    c.lineWidth = 2;\n    c.setLineDash([8, 8]);\n    c.beginPath();\n    c.moveTo(1240, 268);\n    c.lineTo(1240, lerp(268, 644, p));\n    c.stroke();\n    c.restore();\n\n    // white bracket with triangle caps spanning the gap\n    const bp = eout(seg(s, 4.9, 5.4));\n    const bx = 1292, top = 262, bot = 650, mid = (top + bot) / 2;\n    const hh = (bot - top) / 2 * bp;\n    c.save();\n    c.strokeStyle = P.ink;\n    c.lineWidth = 2;\n    c.beginPath();\n    c.moveTo(bx, mid - hh);\n    c.lineTo(bx, mid + hh);\n    c.moveTo(bx, mid);\n    c.lineTo(bx - 10 * bp, mid);\n    c.stroke();\n    c.restore();\n    if (bp > 0) {\n      tri(c, bx, mid - hh, .8, { dir: -Math.PI / 2, col: P.ink });\n      tri(c, bx, mid + hh, .8, { dir: Math.PI / 2, col: P.ink });\n    }\n  }\n\n  // 5.2 GRAPH STAYS FLAT\n  const fa = appear(s, 5.2, .3);\n  tag(c, 'GRAPH STAYS FLAT', 1040, 456, { size: 16, a: fa.a, to: [1278, 456] });\n}"
+        },
+        "at": 1791671293756,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 0.18288079999999998
+      }
+    },
+    {
+      "id": "v2",
+      "at": 1791671582556,
+      "from": "v1",
+      "notes": "Mix: Minimalistic flat UI × Black&White Schematics.\n\nFrom Minimalistic flat UI: the dark ground, the coral/apricot/mint accent language, and the modular tiled-card composition with UI chrome. From Black&White Schematics: the craft and line itself — uniform white hairline outlines, all-caps HUD label boxes, triangle markers, and the active/inactive line-weight logic — carried over without its isometric camera, per direction, into a flat, straight-on dashboard view. The result is a vector line-art UI: rings, discs, pills and bars drawn as clean outline icons on near-black cards, mostly unfilled, with colour reserved only for the single 'active' shape per tile. No 3D bevels, no soft shading — depth comes from line weight, occlusion and flat accent fills, read like a status board rather than a rendered object.",
+      "refs": [],
+      "spec": {
+        "family": "flat",
+        "medium": "a vector line-art UI dashboard: near-black status-board cards holding white hairline outline icons and diagrams, one accent-filled 'active' shape per tile",
+        "palette": {
+          "paper": "#0B0E12",
+          "inks": [
+            {
+              "color": "#F2F4F6",
+              "role": "hairline outline, labels, inactive structure"
+            },
+            {
+              "color": "#FF6B57",
+              "role": "coral — primary active signal, alert, trigger"
+            },
+            {
+              "color": "#FFB36B",
+              "role": "apricot — secondary/in-progress metric"
+            },
+            {
+              "color": "#59E8C2",
+              "role": "mint — healthy, confirmed, success state"
+            }
+          ],
+          "limit": 4
+        },
+        "texture": "none — flat vector fills throughout; occasionally a faint 1px schematic grid along a card's edge, no grain or paper tooth anywhere",
+        "shading": "none; every surface is a single flat tone, no gradients, no bevels — a shape reads as a diagrammed state, not a lit object",
+        "shadows": "no cast shadows; all depth comes from line-weight contrast and occlusion where one hairline overlaps another",
+        "line": "uniform white hairline outline (~2px) on every shape; inactive elements stay thin and dim grey-white, active elements thicken and are often solid-filled with one accent colour",
+        "camera": {
+          "projection": "orthographic",
+          "note": "flat, straight-on dashboard framing, uniform height, no tilt and no isometric depth — each application is a card seen face-on"
+        },
+        "composition": "a modular grid of rounded-rect tiles on near-black ground; each tile holds one outline icon or diagram with an all-caps monospace label pill; generous flat negative space between tiles; crowds are rendered as rows of identical thin outline icons with exactly one highlighted",
+        "type": "all-caps monospace/grotesk HUD face, small tracked-out label pills (white-on-black or black-on-accent) tagging parts of the diagram; type stays small except on title-card moments where a single line of code or text becomes the hero",
+        "signatures": [
+          "every shape gets a uniform white hairline outline; interiors stay unfilled except the single active shape per tile, which takes a flat coral, apricot or mint fill",
+          "all-caps monospace HUD label pills tag key elements — white text on black, or black text on an accent fill",
+          "small triangle markers mark direction, status or a travelling signal, sitting at line ends or on active shapes",
+          "active/inactive line-weight logic: active paths or shapes are thick and often filled, inactive ones are thin dim outline only",
+          "flat, straight-on dashboard camera with no isometric tilt and no 3D perspective — depth comes only from overlap and line weight, never shading"
+        ],
+        "avoid": [
+          "isometric camera tilt or any 3D diorama framing",
+          "3D bevels, soft shading, ambient occlusion or gradient fills",
+          "painterly texture, grain or paper tooth",
+          "photographic or rendered-glass/metal realism",
+          "drop shadows or more than one filled accent colour per tile"
+        ],
+        "meanings": [
+          {
+            "label": "Active / Healthy",
+            "treatment": "outline thickens and the shape's interior fills solid mint"
+          },
+          {
+            "label": "Warning / Secondary",
+            "treatment": "apricot fill reserved for a secondary, pending or in-progress state"
+          },
+          {
+            "label": "Critical / Alert",
+            "treatment": "coral fill on the one shape signalling a trigger, request or error"
+          },
+          {
+            "label": "Neutral / Structural",
+            "treatment": "plain white hairline outline, left unfilled, on everything not currently active"
+          }
+        ]
+      },
+      "applications": [
+        {
+          "id": "inside-a-packet",
+          "title": "Inside A Packet",
+          "perspective": "cutaway or cross-section",
+          "domain": "Every Network Protocol Explained",
+          "brief": "A single horizontal packet bar is shown flat, divided by hairlines into HEADER / PAYLOAD / CHECKSUM segments; a triangle marker ticks left to right along the top edge, briefly filling HEADER coral as it passes, then flashing CHECKSUM mint to confirm it's valid.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "packet bar laid out in outline segments with label pills below each"
+            ],
+            [
+              1.5,
+              "triangle marker enters from the left edge, travels along the top"
+            ],
+            [
+              3,
+              "HEADER segment fills coral briefly as the marker passes over it"
+            ],
+            [
+              5,
+              "CHECKSUM segment fills mint, a VALID tag appears"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "HEADER"
+            ],
+            [
+              5,
+              "VALID"
+            ]
+          ]
+        },
+        {
+          "id": "where-blocks-are-claimed",
+          "title": "Where Blocks Are Claimed",
+          "perspective": "top-down plan",
+          "domain": "Every Type of File System Explained",
+          "brief": "Seen directly overhead, a grid of small square outline block icons tiles the dark card like a disk map; as a file is written, scattered non-contiguous squares fill apricot one by one, then a mint outline draws around the whole claimed set to show the fragmented file.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "full grid of dim empty block squares, label FREE SPACE at top"
+            ],
+            [
+              2,
+              "scattered squares begin filling apricot one at a time, non-contiguous"
+            ],
+            [
+              4.5,
+              "an ALLOCATED tag appears beside the growing filled cluster"
+            ],
+            [
+              6,
+              "a mint outline border traces around the full claimed set, FILE A tag appears"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "FREE SPACE"
+            ],
+            [
+              6,
+              "FILE A"
+            ]
+          ]
+        },
+        {
+          "id": "finding-the-nearest-vector",
+          "title": "Finding The Nearest Vector",
+          "perspective": "flat front-on 2D",
+          "domain": "Every Type of Database Explained",
+          "brief": "A flat plane on the dark card scatters ~15 small outline dots; a centre dot flashes coral as a query, then thin hairlines draw out to its three closest dots, each snapping to mint as the nearest neighbours are found.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "scattered dim dots across the plane, label VECTOR DB at top"
+            ],
+            [
+              2,
+              "centre dot flashes coral with a small triangle query marker beside it"
+            ],
+            [
+              3.5,
+              "three thin lines draw from the query dot to its nearest dots"
+            ],
+            [
+              5.5,
+              "the three connected dots turn mint, a NEAREST tag appears"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "VECTOR DB"
+            ],
+            [
+              5.5,
+              "NEAREST"
+            ]
+          ]
+        },
+        {
+          "id": "breaking-the-line-into-tokens",
+          "title": "Breaking The Line Into Tokens",
+          "perspective": "typography-led title card",
+          "domain": "How Code Becomes Machine Code",
+          "brief": "A single line of source code, 'sum = a+b', sits large and centred in monospace; thin white brackets draw beneath each segment, each flashing a coloured tag as it's classified, then the segments slide apart with small gaps to show the line broken into tokens.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "source line sum = a+b sits large and centred, no brackets yet"
+            ],
+            [
+              1.5,
+              "thin brackets draw beneath each token segment of the line"
+            ],
+            [
+              3,
+              "each bracket flashes a tag above it, alternating coral and apricot"
+            ],
+            [
+              5,
+              "the tokens slide apart with small gaps, a TOKENIZED label appears below"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "sum = a+b"
+            ],
+            [
+              5,
+              "TOKENIZED"
+            ]
+          ]
+        },
+        {
+          "id": "the-three-way-handshake",
+          "title": "The Three-Way Handshake",
+          "perspective": "isometric diorama",
+          "domain": "Every Network Protocol Explained",
+          "brief": "A small isometric plinth floats in a wide near-black void, with a white-hairline client terminal on the far left corner and a server rack on the far right, joined by a thin dashed cable across the empty floor; three outline pill packets cross the cable in turn, coral SYN out, apricot SYN-ACK back and mint ACK out, before the dashed cable redraws as a heavy solid line to show the connection is open",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Plinth, terminal and rack sit as idle hairline outlines with a faint dashed cable between them and lots of dark space around"
+            ],
+            [
+              1.2,
+              "A coral pill tagged SYN leaves the terminal and slides along the cable, with a triangle marker riding above it, until it docks at the rack"
+            ],
+            [
+              3,
+              "The rack's front panel flashes apricot and an apricot SYN-ACK pill travels back to the terminal"
+            ],
+            [
+              4.8,
+              "A mint ACK pill crosses to the rack, then the dashed cable thickens into a solid mint active line and both devices' status discs fill mint"
+            ]
+          ],
+          "type": [
+            [
+              0.4,
+              "THREE-WAY HANDSHAKE"
+            ],
+            [
+              5.6,
+              "CONNECTION OPEN"
+            ]
+          ]
+        }
+      ],
+      "sketch": {
+        "style": "/* RECIPE\n One card per scene: a near-black rounded tile (~1240×620) centred on the frame. The subject sits in its middle at 60–70% of the card's width.\n A frame holds one diagram, plus 1–4 HUD tag pills. Crowds are rows or fields of identical thin outline icons, and exactly one set is highlighted.\n A beat runs appear (hairlines draw on, 0.5 s) → act (a triangle marker travels, or one shape fills flat) → focus (corner brackets) → hold dead still.\n Change of state: an outline thickens 2→4 px and takes ONE flat accent fill. Coral means trigger or active, apricot means in progress, mint means confirmed.\n Comparison: show things side by side at the same scale and line weight; only the line weight and the fill differ.\n Quantity: show a count of identical outline icons, never a bar gradient or a 3D stack.\n Type: small, tracked, all-caps mono pills. Use white on black, or black on an accent. Tags carry a hairline leader and end in a triangle.\n Never use shading, gradients, drop shadows, grain, isometric tilt, a bounce or wobble, or two accent fills in one tile.\n*/\n\nconst P = {\n  bg: '#0B0E12',\n  bg2: '#12161C',\n  ink: '#F2F4F6',\n  ind: '#0B0E12',\n  muted: '#9DA2A8',\n  dim: '#4A5058',\n  shadow: '#06080A',\n  deep: '#07090C',\n  accent: '#FF6B57',\n  warn: '#FF6B57',\n  line: '#F2F4F6',     // hairline outline, labels, inactive structure\n  active: '#FF6B57',   // coral: primary active signal, alert, trigger\n  progress: '#FFB36B', // apricot: secondary / in-progress metric\n  ok: '#59E8C2',       // mint: healthy, confirmed, success state\n  grid: '#1A1F26'\n};\n\nconst LOOK = {\n  shadow: false,\n  r: 14,\n  line: { col: '#F2F4F6', lw: 2 },\n  font: '\"Archivo Variable\", sans-serif',\n  weight: 600,\n  mono: '\"JetBrains Mono\", monospace'\n};\n\n// background(c, s): flat near-black ground with four static registration corners\nfunction background(c, s) {\n  c.save();\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n  c.strokeStyle = P.dim;\n  c.lineWidth = 1;\n  const m = 40, L = 18;\n  [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([x, y, sx, sy]) => {\n    c.beginPath();\n    c.moveTo(x, y + sy * L);\n    c.lineTo(x, y);\n    c.lineTo(x + sx * L, y);\n    c.stroke();\n  });\n  c.restore();\n}\n\n// appear(s, t, d): a hairline draws on, opacity leading the stroke; no scale bounce\nfunction appear(s, t, d = .5) {\n  const p = eout(seg(s, t, t + d));\n  return { a: clamp(p * 2.5), sc: 1, p };\n}\n\n// vanish(s, t, d): reverse of appear\nfunction vanish(s, t, d = .4) {\n  const p = 1 - ein(seg(s, t, t + d));\n  return { a: clamp(p * 2.5), sc: 1, p };\n}\n\n// tri(c, x, y, sc = 1, o = {dir: 0 rad (points right), col, fill = true, a}): triangle marker\nfunction tri(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const col = o.col || P.ink;\n  c.save();\n  c.globalAlpha *= (o.a == null ? 1 : o.a);\n  c.translate(x, y);\n  c.rotate(o.dir || 0);\n  c.scale(sc, sc);\n  c.beginPath();\n  c.moveTo(9, 0);\n  c.lineTo(-6, -8);\n  c.lineTo(-6, 8);\n  c.closePath();\n  if (o.fill === false) {\n    c.strokeStyle = col;\n    c.lineWidth = 2 / sc;\n    c.stroke();\n  } else {\n    c.fillStyle = col;\n    c.fill();\n  }\n  c.restore();\n}\n\n// card(c, x, y, w, h, o = {title, a = 1, p = 1, grid = true}): status-board tile with UI chrome, centred\nfunction card(c, x, y, w, h, o = {}) {\n  const a = o.a == null ? 1 : o.a;\n  const p = o.p == null ? 1 : o.p;\n  const x0 = x - w / 2, y0 = y - h / 2;\n  c.save();\n  c.globalAlpha *= a;\n  c.fillStyle = P.bg2;\n  rr(c, x0, y0, w, h, LOOK.r);\n  c.fill();\n  if (o.grid !== false) {\n    c.strokeStyle = P.grid;\n    c.lineWidth = 1;\n    c.beginPath();\n    for (let gx = x0 + 24; gx < x0 + w - 10; gx += 24) {\n      c.moveTo(gx, y0 + h - 28);\n      c.lineTo(gx, y0 + h - 8);\n    }\n    c.stroke();\n  }\n  trace(c, x0, y0, w, h, LOOK.r, p, P.dim, 2);\n  c.strokeStyle = P.dim;\n  c.lineWidth = 1;\n  c.beginPath();\n  c.moveTo(x0 + 1, y0 + 52);\n  c.lineTo(x0 + 1 + (w - 2) * p, y0 + 52);\n  c.stroke();\n  if (o.title) {\n    c.fillStyle = P.muted;\n    c.font = FM(18, 500);\n    c.textAlign = 'left';\n    c.textBaseline = 'middle';\n    try { c.letterSpacing = '3px'; } catch (e) {}\n    c.fillText(o.title, x0 + 26, y0 + 27);\n  }\n  for (let i = 0; i < 3; i++) {\n    c.beginPath();\n    c.arc(x0 + w - 30 - i * 22, y0 + 26, 5, 0, Math.PI * 2);\n    c.strokeStyle = P.dim;\n    c.lineWidth = 1.5;\n    c.stroke();\n  }\n  c.restore();\n}\n\n// tag(c, text, x, y, o = {fill: accent → black text, to: [x, y], sc, a, size = 20}): HUD label pill, centred\nfunction tag(c, text, x, y, o = {}) {\n  const sc = o.sc == null ? 1 : o.sc;\n  const a = o.a == null ? 1 : o.a;\n  if (sc <= 0 || a <= 0) return;\n  const size = o.size || 20;\n  c.save();\n  c.globalAlpha *= a;\n  c.font = FM(size, 500);\n  try { c.letterSpacing = '2px'; } catch (e) {}\n  const tw = c.measureText(text).width;\n  const w = tw + 32, h = size + 20;\n  if (o.to) {\n    const [tx, ty] = o.to;\n    const ang = Math.atan2(ty - y, tx - x);\n    const sx = x + Math.cos(ang) * Math.min(w / 2, Math.abs((h / 2) / (Math.sin(ang) || 1e-6)));\n    const sy = y + Math.sin(ang) * Math.min(h / 2, Math.abs((w / 2) / (Math.cos(ang) || 1e-6)));\n    c.strokeStyle = P.muted;\n    c.lineWidth = 1.5;\n    c.beginPath();\n    c.moveTo(sx, sy);\n    c.lineTo(lerp(sx, tx, sc), lerp(sy, ty, sc));\n    c.stroke();\n    if (sc >= 1) tri(c, tx, ty, .7, { dir: ang, col: o.fill || P.ink });\n  }\n  c.translate(x, y);\n  c.scale(sc, sc);\n  rr(c, -w / 2, -h / 2, w, h, h / 2);\n  c.fillStyle = o.fill || P.ind;\n  c.fill();\n  c.strokeStyle = o.fill || P.ink;\n  c.lineWidth = 1.5;\n  c.stroke();\n  c.fillStyle = o.fill ? P.ind : P.ink;\n  c.textAlign = 'center';\n  c.textBaseline = 'middle';\n  c.fillText(text, 1, 1);\n  c.restore();\n}\n\n// focus(c, x, y, w, h, p, o = {col}): four corner brackets drawing on around a thing centred on x, y\nfunction focus(c, x, y, w, h, p, o = {}) {\n  if (p <= 0) return;\n  const col = o.col || P.ink;\n  const L = Math.min(w, h) * .28 * eout(p);\n  const x0 = x - w / 2 - 10, y0 = y - h / 2 - 10, x1 = x + w / 2 + 10, y1 = y + h / 2 + 10;\n  c.save();\n  c.globalAlpha *= clamp(p * 3);\n  c.strokeStyle = col;\n  c.lineWidth = 3;\n  c.lineCap = 'square';\n  c.beginPath();\n  [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].forEach(([cx, cy, sx, sy]) => {\n    c.moveTo(cx, cy + sy * L);\n    c.lineTo(cx, cy);\n    c.lineTo(cx + sx * L, cy);\n  });\n  c.stroke();\n  c.restore();\n}\n\n// flow(c, x0, y0, x1, y1, p, o = {col = P.ink, active = false, marker = true, dash}): hairline drawing on with a triangle at its head\nfunction flow(c, x0, y0, x1, y1, p, o = {}) {\n  if (p <= 0) return;\n  const col = o.col || P.ink;\n  const xe = lerp(x0, x1, p), ye = lerp(y0, y1, p);\n  c.save();\n  c.strokeStyle = col;\n  c.lineWidth = o.active ? 4 : 2;\n  c.lineCap = 'round';\n  if (o.dash) c.setLineDash(o.dash);\n  c.beginPath();\n  c.moveTo(x0, y0);\n  c.lineTo(xe, ye);\n  c.stroke();\n  c.setLineDash([]);\n  if (o.marker !== false && p < 1) {\n    tri(c, xe, ye, o.active ? 1 : .75, { dir: Math.atan2(y1 - y0, x1 - x0), col });\n  }\n  c.restore();\n}\n\n// packet(c, x, y, w, h, o = {segs: [{label, frac, fill}], p = 1, a = 1}): flat bar split by hairlines, centred\nfunction packet(c, x, y, w, h, o = {}) {\n  const segs = o.segs || [];\n  const p = o.p == null ? 1 : o.p;\n  const a = o.a == null ? 1 : o.a;\n  const x0 = x - w / 2, y0 = y - h / 2;\n  c.save();\n  c.globalAlpha *= a;\n  let cx = x0;\n  segs.forEach(sg => {\n    const sw = w * sg.frac;\n    if (sg.fill) {\n      c.fillStyle = sg.fill;\n      c.fillRect(cx, y0, sw, h);\n    }\n    c.fillStyle = sg.fill ? P.ind : P.ink;\n    c.font = FM(Math.min(28, h * .32), 500);\n    try { c.letterSpacing = '3px'; } catch (e) {}\n    c.textAlign = 'center';\n    c.textBaseline = 'middle';\n    if (p >= 1) c.fillText(sg.label, cx + sw / 2, y);\n    cx += sw;\n  });\n  trace(c, x0, y0, w, h, 4, p, P.ink, segs.some(sg => sg.fill) ? 3 : 2);\n  c.strokeStyle = P.ink;\n  c.lineWidth = 2;\n  cx = x0;\n  for (let i = 0; i < segs.length - 1; i++) {\n    cx += w * segs[i].frac;\n    c.beginPath();\n    c.moveTo(cx, y0);\n    c.lineTo(cx, y0 + h * p);\n    c.stroke();\n  }\n  c.restore();\n}\n\n// block(c, x, y, sz, o = {fill, a = 1, col}): one square outline disk-block icon, centred\nfunction block(c, x, y, sz, o = {}) {\n  c.save();\n  c.globalAlpha *= (o.a == null ? 1 : o.a);\n  rr(c, x - sz / 2, y - sz / 2, sz, sz, 3);\n  if (o.fill) {\n    c.fillStyle = o.fill;\n    c.fill();\n  }\n  c.strokeStyle = o.fill ? o.fill : (o.col || P.dim);\n  c.lineWidth = o.fill ? 3 : 1.5;\n  c.stroke();\n  c.restore();\n}\n\n// node(c, x, y, r, o = {fill, col = P.ink, a = 1, lw}): outline dot; filled when active\nfunction node(c, x, y, r, o = {}) {\n  c.save();\n  c.globalAlpha *= (o.a == null ? 1 : o.a);\n  c.beginPath();\n  c.arc(x, y, Math.max(0, r), 0, Math.PI * 2);\n  if (o.fill) {\n    c.fillStyle = o.fill;\n    c.fill();\n  }\n  c.strokeStyle = o.fill || o.col || P.ink;\n  c.lineWidth = o.lw || (o.fill ? 3 : 2);\n  c.stroke();\n  c.restore();\n}\n\n// bracket(c, x0, x1, y, p, o = {col = P.ink, lw = 2, depth = 14}): an under-bracket spanning x0..x1, drawing on from its centre\nfunction bracket(c, x0, x1, y, p, o = {}) {\n  if (p <= 0) return;\n  const col = o.col || P.ink;\n  const dpt = o.depth || 14;\n  const mx = (x0 + x1) / 2;\n  const hw = (x1 - x0) / 2 * eout(p);\n  c.save();\n  c.strokeStyle = col;\n  c.lineWidth = o.lw || 2;\n  c.beginPath();\n  c.moveTo(mx - hw, y - (p >= 1 ? dpt : 0));\n  c.lineTo(mx - hw, y);\n  c.lineTo(mx + hw, y);\n  c.lineTo(mx + hw, y - (p >= 1 ? dpt : 0));\n  c.moveTo(mx, y);\n  c.lineTo(mx, y + 8 * p);\n  c.stroke();\n  c.restore();\n}\n\n// codeText(c, text, x, y, size = 96, o = {col = P.ink, align = 'left', a = 1}): hero monospace code glyphs\nfunction codeText(c, text, x, y, size = 96, o = {}) {\n  c.save();\n  c.globalAlpha *= (o.a == null ? 1 : o.a);\n  c.font = FM(size, 500);\n  c.fillStyle = o.col || P.ink;\n  c.textAlign = o.align || 'left';\n  c.textBaseline = 'middle';\n  c.fillText(text, x, y);\n  c.restore();\n}",
+        "scenes": {
+          "inside-a-packet": "function draw(c, s, d) {\n  const CX = 800, CY = 450;\n  const BW = 860, BH = 110, BY = 430;\n  const X0 = CX - BW / 2, TOP = BY - BH / 2, BOT = BY + BH / 2;\n  const segs = [\n    { name: 'HEADER', frac: .3 },\n    { name: 'PAYLOAD', frac: .5 },\n    { name: 'CHECKSUM', frac: .2 }\n  ];\n  let acc = X0;\n  segs.forEach(sg => { sg.x = acc; sg.w = BW * sg.frac; sg.cx = acc + sg.w / 2; acc += sg.w; });\n  const H_ = segs[0], C_ = segs[2];\n\n  // card\n  const ca = appear(s, 0, .5);\n  card(c, CX, CY, 1240, 620, { a: ca.a, p: ca.p });\n\n  // state\n  const headerOn = s >= 2.75 && s < 3.6;\n  const headerA = s < 2.75 ? 0 : (s < 3.4 ? clamp((s - 2.75) / .1) : clamp(1 - (s - 3.4) / .2));\n  const sumOn = s >= 5;\n  const sumA = clamp((s - 5) / .12);\n\n  // packet bar outline\n  const pa = appear(s, 0, .5);\n  packet(c, CX, BY, BW, BH, {\n    segs: segs.map(sg => ({ label: '', frac: sg.frac })),\n    p: pa.p, a: pa.a\n  });\n\n  // flat accent fills: one at a time\n  function fillSeg(sg, col, a) {\n    if (a <= 0) return;\n    c.save();\n    c.globalAlpha *= a;\n    c.fillStyle = col;\n    c.fillRect(sg.x + 1, TOP + 1, sg.w - 2, BH - 2);\n    c.strokeStyle = col;\n    c.lineWidth = 4;\n    c.strokeRect(sg.x, TOP, sg.w, BH);\n    c.restore();\n  }\n  if (headerOn) fillSeg(H_, P.active, headerA);\n  if (sumOn) fillSeg(C_, P.ok, sumA);\n\n  // label pills below each segment\n  segs.forEach((sg, i) => {\n    const t = .2 + i * .15;\n    const ap = appear(s, t, .5);\n    if (ap.a <= 0) return;\n    tag(c, sg.name, sg.cx, 570, { to: [sg.cx, BOT + 6], sc: ap.p, a: ap.a });\n  });\n\n  // travelling triangle marker along the top\n  if (s >= 1.5) {\n    const MY = TOP - 24;\n    let mx;\n    if (s < 3) mx = lerp(180, H_.cx, eio(seg(s, 1.5, 3)) * 0 + seg(s, 1.5, 3));\n    else mx = lerp(H_.cx, C_.cx, eout(seg(s, 3, 5)));\n    const ma = clamp((s - 1.5) / .15);\n    const col = sumOn ? P.ok : P.active;\n    // hairline track behind marker\n    c.save();\n    c.globalAlpha *= ma;\n    c.strokeStyle = P.dim;\n    c.lineWidth = 2;\n    c.beginPath();\n    c.moveTo(180, MY);\n    c.lineTo(mx - 14, MY);\n    c.stroke();\n    c.restore();\n    tri(c, mx, MY, 1.4, { dir: sumOn ? Math.PI / 2 : 0, col, a: ma });\n  }\n\n  // checksum confirmed: focus + VALID tag\n  if (sumOn) {\n    focus(c, C_.cx, BY, C_.w, BH, seg(s, 5.1, 5.5), { col: P.ok });\n    const ap = appear(s, 5, .4);\n    tag(c, 'VALID', 1330, 280, { fill: P.ok, to: [C_.x + C_.w - 10, TOP - 14], sc: ap.p, a: ap.a });\n  }\n}",
+          "where-blocks-are-claimed": "function draw(c, s, d) {\n  const CX = 800, CY = 450;\n  card(c, CX, CY, 1240, 620, { a: appear(s, 0, .5).a, p: appear(s, 0, .5).p });\n\n  const COLS = 16, ROWS = 8, SZ = 44, GAP = 56;\n  const gx0 = 380, gy0 = 274;\n  const cx = i => gx0 + GAP * i;\n  const cy = r => gy0 + GAP * r;\n\n  // claimed cells, scattered and non-contiguous, in fill order\n  const claimed = [[6, 1], [3, 5], [9, 2], [4, 3], [10, 4], [7, 3], [3, 1], [8, 6], [6, 5], [10, 6]];\n  const t0 = 2.0, step = .24;\n  const fillT = {};\n  claimed.forEach(([i, r], k) => { fillT[i + ',' + r] = t0 + k * step; });\n\n  // 0.0 s: full grid of dim empty blocks\n  for (let r = 0; r < ROWS; r++) {\n    for (let i = 0; i < COLS; i++) {\n      const ap = appear(s, (i + r) * .02, .4);\n      if (ap.a <= 0) continue;\n      const ft = fillT[i + ',' + r];\n      const filled = ft != null && s >= ft;\n      block(c, cx(i), cy(r), SZ, { a: ap.a, fill: filled ? P.progress : undefined, col: P.dim });\n    }\n  }\n\n  // FREE SPACE label at top\n  const fs = appear(s, 0, .5);\n  tag(c, 'FREE SPACE', CX, 222, { a: fs.a });\n\n  // 4.5 s: ALLOCATED tag beside the growing cluster\n  if (s >= 4.5) {\n    const al = appear(s, 4.5, .5);\n    tag(c, 'ALLOCATED', 1320, 470, { fill: P.progress, a: al.a, sc: al.p >= .999 ? 1 : al.p, to: [968, 470] });\n  }\n\n  // 6.0 s: mint border around the full claimed set, FILE A tag\n  if (s >= 6) {\n    const bx0 = cx(3) - SZ / 2 - 12, bx1 = cx(10) + SZ / 2 + 12;\n    const by0 = cy(1) - SZ / 2 - 12, by1 = cy(6) + SZ / 2 + 12;\n    const bp = eio(seg(s, 6, 6.6));\n    trace(c, bx0, by0, bx1 - bx0, by1 - by0, 6, bp, P.ok, 3);\n    const fa = appear(s, 6, .5);\n    tag(c, 'FILE A', 300, 470, { fill: P.ok, a: fa.a, sc: fa.p >= .999 ? 1 : fa.p, to: [bx0 - 6, 470] });\n  }\n}",
+          "finding-the-nearest-vector": "function sceneDots() {\n  const pts = [];\n  let k = 0;\n  for (let r = 0; r < 7; r++) {\n    for (let col = 0; col < 14; col++) {\n      k++;\n      if (hash(col + 3, r + 11) > 0.62) continue;\n      const x = 270 + col * 82 + (hash(col, r + 40) - 0.5) * 46;\n      const y = 250 + r * 82 + (hash(col + 70, r) - 0.5) * 46;\n      if (Math.hypot(x - 800, y - 450) < 200) continue;\n      if (x > 950 && x < 1180 && y > 300 && y < 380) continue;\n      pts.push([x, y, k]);\n    }\n  }\n  return pts;\n}\n\nfunction draw(c, s, d) {\n  const cx = 800, cy = 450;\n  const intro = appear(s, 0, 0.5);\n\n  card(c, cx, cy, 1240, 620, { a: intro.a, p: intro.p });\n  tag(c, 'VECTOR DB', cx, 166, { a: intro.a, size: 20 });\n\n  // field of dim database vectors\n  const pts = sceneDots();\n  pts.forEach(([x, y], i) => {\n    const ap = appear(s, 0.1 + (i % 9) * 0.03, 0.5);\n    node(c, x, y, 7, { col: P.dim, a: ap.a });\n  });\n\n  // the three nearest neighbours\n  const near = [[712, 392], [902, 404], [818, 552]];\n  const toMint = seg(s, 5.5, 5.75);\n  near.forEach(([x, y], i) => {\n    const ap = appear(s, 0.15 + i * 0.05, 0.5);\n    node(c, x, y, 7, { col: P.dim, a: ap.a * (1 - toMint) });\n    if (toMint > 0) node(c, x, y, 9, { fill: P.ok, lw: 4, a: toMint });\n  });\n\n  // query dot: dim until it flashes coral at 2.0\n  const qa = appear(s, 0.2, 0.5);\n  const hot = seg(s, 2.0, 2.2);\n  node(c, cx, cy, 8, { col: P.dim, a: qa.a * (1 - hot) });\n  if (hot > 0) {\n    node(c, cx, cy, 11, { fill: P.active, lw: 4, a: hot });\n    const ta = appear(s, 2.0, 0.4);\n    tri(c, cx - 34, cy, 1.1, { dir: 0, col: P.active, a: ta.a });\n  }\n\n  // three thin lines to the nearest dots\n  near.forEach(([x, y], i) => {\n    const t0 = 3.5 + i * 0.35;\n    const p = eio(seg(s, t0, t0 + 0.6));\n    if (p <= 0) return;\n    const ang = Math.atan2(y - cy, x - cx);\n    const x0 = cx + Math.cos(ang) * 16, y0 = cy + Math.sin(ang) * 16;\n    const x1 = x - Math.cos(ang) * 14, y1 = y - Math.sin(ang) * 14;\n    flow(c, x0, y0, x1, y1, p, { col: P.ink });\n  });\n\n  // NEAREST tag\n  if (s >= 5.5) {\n    const ap = appear(s, 5.5, 0.5);\n    tag(c, 'NEAREST', 1066, 340, { fill: P.ok, to: [912, 396], sc: ap.p, a: ap.a, size: 20 });\n  }\n}",
+          "breaking-the-line-into-tokens": "// Scene 04: Breaking The Line Into Tokens\n// tokens of \"sum = a+b\": [label, char start, char count]\nconst TOKENS04 = [['sum', 0, 3], ['=', 4, 1], ['a', 6, 1], ['+', 7, 1], ['b', 8, 1]];\n\nfunction draw(c, s, d) {\n  // the tile: one card, face-on, centred\n  card(c, 800, 450, 1240, 620, { grid: true });\n\n  const size = 132;\n  const lineY = 440;\n  c.save();\n  c.font = FM(size, 500);\n  const cw = c.measureText('M').width;\n  c.restore();\n  const startX = 800 - 4.5 * cw;\n\n  // 5.0 s: tokens slide apart with small gaps\n  const slide = eio(seg(s, 5, 5.6));\n  const gap = 46;\n\n  const brY = lineY + 86;\n  const tagY = lineY - 118;\n\n  TOKENS04.forEach(([label, i0, n], k) => {\n    const dx = (k - 2) * gap * slide;\n    const x0 = startX + i0 * cw + dx;\n    const x1 = x0 + n * cw;\n    const mx = (x0 + x1) / 2;\n\n    // 0.0 s: source glyphs\n    codeText(c, label, x0, lineY, size, { col: P.ink });\n\n    // 1.5 s: thin brackets draw beneath each token\n    const bt = 1.5 + k * 0.15;\n    const bp = seg(s, bt, bt + 0.5);\n    if (bp > 0) {\n      bracket(c, x0 + 6, x1 - 6, brY, bp, { col: P.ink, lw: 2, depth: 14 });\n    }\n\n    // 3.0 s: each bracket flashes a tag above it, alternating coral and apricot\n    const tt = 3.0 + k * 0.12;\n    const ta = appear(s, tt, 0.3);\n    if (ta.a > 0) {\n      const col = k % 2 === 0 ? P.active : P.progress;\n      const flash = 1 - seg(s, tt, tt + 0.35); // brief outline flare on arrival\n      const tw = Math.max(34, n * cw * 0.7), th = 16;\n      c.save();\n      c.globalAlpha *= ta.a;\n      // hairline leader down toward the glyph\n      c.strokeStyle = P.muted;\n      c.lineWidth = 1.5;\n      c.beginPath();\n      c.moveTo(mx, tagY + th / 2 + 4);\n      c.lineTo(mx, tagY + th / 2 + 4 + 22 * ta.p);\n      c.stroke();\n      // flat accent pill\n      rr(c, mx - tw / 2, tagY - th / 2, tw, th, th / 2);\n      c.fillStyle = col;\n      c.fill();\n      if (flash > 0) {\n        c.globalAlpha *= flash;\n        rr(c, mx - tw / 2 - 6, tagY - th / 2 - 6, tw + 12, th + 12, (th + 12) / 2);\n        c.strokeStyle = col;\n        c.lineWidth = 2;\n        c.stroke();\n      }\n      c.restore();\n      if (ta.p >= 1) tri(c, mx, tagY + th / 2 + 30, 0.6, { dir: Math.PI / 2, col });\n    }\n  });\n\n  // 5.0 s: TOKENIZED label below\n  const la = appear(s, 5, 0.5);\n  if (la.a > 0) {\n    tag(c, 'TOKENIZED', 800, 640, { a: la.a, size: 22 });\n  }\n}",
+          "the-three-way-handshake": "function draw(c, s, d) {\n  const A = appear(s, 0, .5);\n  card(c, 800, 470, 1240, 620, { title: 'HANDSHAKE', a: A.a, p: A.p });\n\n  // Plinth\n  trace(c, 320, 600, 960, 30, 4, A.p, P.dim, 2);\n\n  // Terminal: monitor, neck, foot\n  trace(c, 360, 345, 220, 150, 8, A.p, P.ink, 2);\n  trace(c, 380, 365, 180, 110, 4, A.p, P.dim, 1.5);\n  c.save();\n  c.globalAlpha *= A.a;\n  c.strokeStyle = P.ink;\n  c.lineWidth = 2;\n  c.beginPath();\n  c.moveTo(470, 495); c.lineTo(470, 560);\n  c.stroke();\n  c.restore();\n  trace(c, 410, 560, 120, 40, 4, A.p, P.ink, 2);\n\n  // Rack: body, front panel, unit lines\n  trace(c, 1045, 290, 170, 310, 6, A.p, P.ink, 2);\n  const fl = s >= 3 ? 1 - seg(s, 3.0, 3.6) : 0;\n  if (fl > 0) {\n    c.save();\n    c.globalAlpha *= fl;\n    c.fillStyle = P.progress;\n    rr(c, 1065, 340, 130, 80, 4);\n    c.fill();\n    c.restore();\n  }\n  trace(c, 1065, 340, 130, 80, 4, A.p, s >= 3 && s < 3.6 ? P.progress : P.dim, s >= 3 && s < 3.6 ? 3 : 1.5);\n  c.save();\n  c.globalAlpha *= A.a;\n  c.strokeStyle = P.dim;\n  c.lineWidth = 1.5;\n  c.beginPath();\n  for (let y = 450; y <= 570; y += 40) {\n    c.moveTo(1065, y);\n    c.lineTo(1065 + 130 * A.p, y);\n  }\n  c.stroke();\n  c.restore();\n\n  // Status discs\n  const ok = eout(seg(s, 5.8, 6.1));\n  node(c, 555, 472, 8, { col: P.dim, a: A.a, fill: ok > 0 ? P.ok : undefined, lw: ok > 0 ? 4 : 2 });\n  node(c, 1190, 312, 8, { col: P.dim, a: A.a, fill: ok > 0 ? P.ok : undefined, lw: ok > 0 ? 4 : 2 });\n\n  // Cable: faint dashed, then solid mint active line\n  const cy = 540, cx0 = 600, cx1 = 1040;\n  const live = seg(s, 5.6, 6.0);\n  c.save();\n  c.globalAlpha *= A.a * (1 - live);\n  flow(c, cx0, cy, cx1, cy, A.p, { col: P.dim, dash: [8, 10], marker: false });\n  c.restore();\n  if (live > 0) flow(c, cx0, cy, cx1, cy, eio(live), { col: P.ok, active: true, marker: false });\n\n  // Travelling pills with riding triangle markers\n  function pill3(text, col, t0, t1, from, to) {\n    if (s < t0) return;\n    const p = eio(seg(s, t0, t1));\n    const x = lerp(from, to, p);\n    const a = appear(s, t0, .3).a * vanish(s, t1 + .1, .25).a;\n    if (a <= 0) return;\n    tag(c, text, x, cy, { fill: col, a });\n    tri(c, x, cy - 42, 1, { dir: to > from ? 0 : Math.PI, col, a });\n  }\n  pill3('SYN', P.active, 1.2, 2.6, 640, 1000);\n  pill3('SYN-ACK', P.progress, 3.2, 4.4, 1000, 640);\n  pill3('ACK', P.ok, 4.8, 5.45, 640, 1000);\n\n  // Type\n  const T = appear(s, .4, .4);\n  tag(c, 'THREE-WAY HANDSHAKE', 800, 105, { a: T.a });\n  if (s >= 5.6) {\n    const O = appear(s, 5.6, .4);\n    tag(c, 'CONNECTION OPEN', 800, 700, { fill: P.ok, a: O.a, size: 22 });\n  }\n}"
+        },
+        "at": 1791671293756,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 0.13587679999999996
+      }
+    },
+    {
+      "id": "v1",
+      "at": 1791670657411,
+      "notes": "Mix: Minimalistic flat UI × Black&White Schematics.\n\nFrom Minimalistic flat UI: the dark ground, the coral/apricot/mint accent language, and the modular tiled-card composition with UI chrome. From Black&White Schematics: the craft and line itself — uniform white hairline outlines, all-caps HUD label boxes, triangle markers, and the active/inactive line-weight logic — carried over without its isometric camera, per direction, into a flat, straight-on dashboard view. The result is a vector line-art UI: rings, discs, pills and bars drawn as clean outline icons on near-black cards, mostly unfilled, with colour reserved only for the single 'active' shape per tile. No 3D bevels, no soft shading — depth comes from line weight, occlusion and flat accent fills, read like a status board rather than a rendered object.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "inside-a-packet",
+          "title": "Inside A Packet",
+          "perspective": "cutaway or cross-section",
+          "domain": "Every Network Protocol Explained",
+          "brief": "A single horizontal packet bar is shown flat, divided by hairlines into HEADER / PAYLOAD / CHECKSUM segments; a triangle marker ticks left to right along the top edge, briefly filling HEADER coral as it passes, then flashing CHECKSUM mint to confirm it's valid.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "packet bar laid out in outline segments with label pills below each"
+            ],
+            [
+              1.5,
+              "triangle marker enters from the left edge, travels along the top"
+            ],
+            [
+              3,
+              "HEADER segment fills coral briefly as the marker passes over it"
+            ],
+            [
+              5,
+              "CHECKSUM segment fills mint, a VALID tag appears"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "HEADER"
+            ],
+            [
+              5,
+              "VALID"
+            ]
+          ]
+        },
+        {
+          "id": "where-blocks-are-claimed",
+          "title": "Where Blocks Are Claimed",
+          "perspective": "top-down plan",
+          "domain": "Every Type of File System Explained",
+          "brief": "Seen directly overhead, a grid of small square outline block icons tiles the dark card like a disk map; as a file is written, scattered non-contiguous squares fill apricot one by one, then a mint outline draws around the whole claimed set to show the fragmented file.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "full grid of dim empty block squares, label FREE SPACE at top"
+            ],
+            [
+              2,
+              "scattered squares begin filling apricot one at a time, non-contiguous"
+            ],
+            [
+              4.5,
+              "an ALLOCATED tag appears beside the growing filled cluster"
+            ],
+            [
+              6,
+              "a mint outline border traces around the full claimed set, FILE A tag appears"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "FREE SPACE"
+            ],
+            [
+              6,
+              "FILE A"
+            ]
+          ]
+        },
+        {
+          "id": "finding-the-nearest-vector",
+          "title": "Finding The Nearest Vector",
+          "perspective": "flat front-on 2D",
+          "domain": "Every Type of Database Explained",
+          "brief": "A flat plane on the dark card scatters ~15 small outline dots; a centre dot flashes coral as a query, then thin hairlines draw out to its three closest dots, each snapping to mint as the nearest neighbours are found.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "scattered dim dots across the plane, label VECTOR DB at top"
+            ],
+            [
+              2,
+              "centre dot flashes coral with a small triangle query marker beside it"
+            ],
+            [
+              3.5,
+              "three thin lines draw from the query dot to its nearest dots"
+            ],
+            [
+              5.5,
+              "the three connected dots turn mint, a NEAREST tag appears"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "VECTOR DB"
+            ],
+            [
+              5.5,
+              "NEAREST"
+            ]
+          ]
+        },
+        {
+          "id": "breaking-the-line-into-tokens",
+          "title": "Breaking The Line Into Tokens",
+          "perspective": "typography-led title card",
+          "domain": "How Code Becomes Machine Code",
+          "brief": "A single line of source code, 'sum = a+b', sits large and centred in monospace; thin white brackets draw beneath each segment, each flashing a coloured tag as it's classified, then the segments slide apart with small gaps to show the line broken into tokens.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "source line sum = a+b sits large and centred, no brackets yet"
+            ],
+            [
+              1.5,
+              "thin brackets draw beneath each token segment of the line"
+            ],
+            [
+              3,
+              "each bracket flashes a tag above it, alternating coral and apricot"
+            ],
+            [
+              5,
+              "the tokens slide apart with small gaps, a TOKENIZED label appears below"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "sum = a+b"
+            ],
+            [
+              5,
+              "TOKENIZED"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "flat",
+        "medium": "a vector line-art UI dashboard: near-black status-board cards holding white hairline outline icons and diagrams, one accent-filled 'active' shape per tile",
+        "palette": {
+          "paper": "#0B0E12",
+          "inks": [
+            {
+              "color": "#F2F4F6",
+              "role": "hairline outline, labels, inactive structure"
+            },
+            {
+              "color": "#FF6B57",
+              "role": "coral — primary active signal, alert, trigger"
+            },
+            {
+              "color": "#FFB36B",
+              "role": "apricot — secondary/in-progress metric"
+            },
+            {
+              "color": "#59E8C2",
+              "role": "mint — healthy, confirmed, success state"
+            }
+          ],
+          "limit": 4
+        },
+        "texture": "none — flat vector fills throughout; occasionally a faint 1px schematic grid along a card's edge, no grain or paper tooth anywhere",
+        "shading": "none; every surface is a single flat tone, no gradients, no bevels — a shape reads as a diagrammed state, not a lit object",
+        "shadows": "no cast shadows; all depth comes from line-weight contrast and occlusion where one hairline overlaps another",
+        "line": "uniform white hairline outline (~2px) on every shape; inactive elements stay thin and dim grey-white, active elements thicken and are often solid-filled with one accent colour",
+        "camera": {
+          "projection": "orthographic",
+          "note": "flat, straight-on dashboard framing, uniform height, no tilt and no isometric depth — each application is a card seen face-on"
+        },
+        "composition": "a modular grid of rounded-rect tiles on near-black ground; each tile holds one outline icon or diagram with an all-caps monospace label pill; generous flat negative space between tiles; crowds are rendered as rows of identical thin outline icons with exactly one highlighted",
+        "type": "all-caps monospace/grotesk HUD face, small tracked-out label pills (white-on-black or black-on-accent) tagging parts of the diagram; type stays small except on title-card moments where a single line of code or text becomes the hero",
+        "signatures": [
+          "every shape gets a uniform white hairline outline; interiors stay unfilled except the single active shape per tile, which takes a flat coral, apricot or mint fill",
+          "all-caps monospace HUD label pills tag key elements — white text on black, or black text on an accent fill",
+          "small triangle markers mark direction, status or a travelling signal, sitting at line ends or on active shapes",
+          "active/inactive line-weight logic: active paths or shapes are thick and often filled, inactive ones are thin dim outline only",
+          "flat, straight-on dashboard camera with no isometric tilt and no 3D perspective — depth comes only from overlap and line weight, never shading"
+        ],
+        "avoid": [
+          "isometric camera tilt or any 3D diorama framing",
+          "3D bevels, soft shading, ambient occlusion or gradient fills",
+          "painterly texture, grain or paper tooth",
+          "photographic or rendered-glass/metal realism",
+          "drop shadows or more than one filled accent colour per tile"
+        ],
+        "meanings": [
+          {
+            "label": "Active / Healthy",
+            "treatment": "outline thickens and the shape's interior fills solid mint"
+          },
+          {
+            "label": "Warning / Secondary",
+            "treatment": "apricot fill reserved for a secondary, pending or in-progress state"
+          },
+          {
+            "label": "Critical / Alert",
+            "treatment": "coral fill on the one shape signalling a trigger, request or error"
+          },
+          {
+            "label": "Neutral / Structural",
+            "treatment": "plain white hairline outline, left unfilled, on everything not currently active"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "/* RECIPE\n One card per scene: a near-black rounded tile (~1240×620) centred on the frame. The subject sits in its middle at 60–70% of the card's width.\n A frame holds one diagram, plus 1–4 HUD tag pills. Crowds are rows or fields of identical thin outline icons, and exactly one set is highlighted.\n A beat runs appear (hairlines draw on, 0.5 s) → act (a triangle marker travels, or one shape fills flat) → focus (corner brackets) → hold dead still.\n Change of state: an outline thickens 2→4 px and takes ONE flat accent fill. Coral means trigger or active, apricot means in progress, mint means confirmed.\n Comparison: show things side by side at the same scale and line weight; only the line weight and the fill differ.\n Quantity: show a count of identical outline icons, never a bar gradient or a 3D stack.\n Type: small, tracked, all-caps mono pills. Use white on black, or black on an accent. Tags carry a hairline leader and end in a triangle.\n Never use shading, gradients, drop shadows, grain, isometric tilt, a bounce or wobble, or two accent fills in one tile.\n*/\n\nconst P = {\n  bg: '#0B0E12',\n  bg2: '#12161C',\n  ink: '#F2F4F6',\n  ind: '#0B0E12',\n  muted: '#9DA2A8',\n  dim: '#4A5058',\n  shadow: '#06080A',\n  deep: '#07090C',\n  accent: '#FF6B57',\n  warn: '#FF6B57',\n  line: '#F2F4F6',     // hairline outline, labels, inactive structure\n  active: '#FF6B57',   // coral: primary active signal, alert, trigger\n  progress: '#FFB36B', // apricot: secondary / in-progress metric\n  ok: '#59E8C2',       // mint: healthy, confirmed, success state\n  grid: '#1A1F26'\n};\n\nconst LOOK = {\n  shadow: false,\n  r: 14,\n  line: { col: '#F2F4F6', lw: 2 },\n  font: '\"Archivo Variable\", sans-serif',\n  weight: 600,\n  mono: '\"JetBrains Mono\", monospace'\n};\n\n// background(c, s): flat near-black ground with four static registration corners\nfunction background(c, s) {\n  c.save();\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n  c.strokeStyle = P.dim;\n  c.lineWidth = 1;\n  const m = 40, L = 18;\n  [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([x, y, sx, sy]) => {\n    c.beginPath();\n    c.moveTo(x, y + sy * L);\n    c.lineTo(x, y);\n    c.lineTo(x + sx * L, y);\n    c.stroke();\n  });\n  c.restore();\n}\n\n// appear(s, t, d): a hairline draws on, opacity leading the stroke; no scale bounce\nfunction appear(s, t, d = .5) {\n  const p = eout(seg(s, t, t + d));\n  return { a: clamp(p * 2.5), sc: 1, p };\n}\n\n// vanish(s, t, d): reverse of appear\nfunction vanish(s, t, d = .4) {\n  const p = 1 - ein(seg(s, t, t + d));\n  return { a: clamp(p * 2.5), sc: 1, p };\n}\n\n// tri(c, x, y, sc = 1, o = {dir: 0 rad (points right), col, fill = true, a}): triangle marker\nfunction tri(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const col = o.col || P.ink;\n  c.save();\n  c.globalAlpha *= (o.a == null ? 1 : o.a);\n  c.translate(x, y);\n  c.rotate(o.dir || 0);\n  c.scale(sc, sc);\n  c.beginPath();\n  c.moveTo(9, 0);\n  c.lineTo(-6, -8);\n  c.lineTo(-6, 8);\n  c.closePath();\n  if (o.fill === false) {\n    c.strokeStyle = col;\n    c.lineWidth = 2 / sc;\n    c.stroke();\n  } else {\n    c.fillStyle = col;\n    c.fill();\n  }\n  c.restore();\n}\n\n// card(c, x, y, w, h, o = {title, a = 1, p = 1, grid = true}): status-board tile with UI chrome, centred\nfunction card(c, x, y, w, h, o = {}) {\n  const a = o.a == null ? 1 : o.a;\n  const p = o.p == null ? 1 : o.p;\n  const x0 = x - w / 2, y0 = y - h / 2;\n  c.save();\n  c.globalAlpha *= a;\n  c.fillStyle = P.bg2;\n  rr(c, x0, y0, w, h, LOOK.r);\n  c.fill();\n  if (o.grid !== false) {\n    c.strokeStyle = P.grid;\n    c.lineWidth = 1;\n    c.beginPath();\n    for (let gx = x0 + 24; gx < x0 + w - 10; gx += 24) {\n      c.moveTo(gx, y0 + h - 28);\n      c.lineTo(gx, y0 + h - 8);\n    }\n    c.stroke();\n  }\n  trace(c, x0, y0, w, h, LOOK.r, p, P.dim, 2);\n  c.strokeStyle = P.dim;\n  c.lineWidth = 1;\n  c.beginPath();\n  c.moveTo(x0 + 1, y0 + 52);\n  c.lineTo(x0 + 1 + (w - 2) * p, y0 + 52);\n  c.stroke();\n  if (o.title) {\n    c.fillStyle = P.muted;\n    c.font = FM(18, 500);\n    c.textAlign = 'left';\n    c.textBaseline = 'middle';\n    try { c.letterSpacing = '3px'; } catch (e) {}\n    c.fillText(o.title, x0 + 26, y0 + 27);\n  }\n  for (let i = 0; i < 3; i++) {\n    c.beginPath();\n    c.arc(x0 + w - 30 - i * 22, y0 + 26, 5, 0, Math.PI * 2);\n    c.strokeStyle = P.dim;\n    c.lineWidth = 1.5;\n    c.stroke();\n  }\n  c.restore();\n}\n\n// tag(c, text, x, y, o = {fill: accent → black text, to: [x, y], sc, a, size = 20}): HUD label pill, centred\nfunction tag(c, text, x, y, o = {}) {\n  const sc = o.sc == null ? 1 : o.sc;\n  const a = o.a == null ? 1 : o.a;\n  if (sc <= 0 || a <= 0) return;\n  const size = o.size || 20;\n  c.save();\n  c.globalAlpha *= a;\n  c.font = FM(size, 500);\n  try { c.letterSpacing = '2px'; } catch (e) {}\n  const tw = c.measureText(text).width;\n  const w = tw + 32, h = size + 20;\n  if (o.to) {\n    const [tx, ty] = o.to;\n    const ang = Math.atan2(ty - y, tx - x);\n    const sx = x + Math.cos(ang) * Math.min(w / 2, Math.abs((h / 2) / (Math.sin(ang) || 1e-6)));\n    const sy = y + Math.sin(ang) * Math.min(h / 2, Math.abs((w / 2) / (Math.cos(ang) || 1e-6)));\n    c.strokeStyle = P.muted;\n    c.lineWidth = 1.5;\n    c.beginPath();\n    c.moveTo(sx, sy);\n    c.lineTo(lerp(sx, tx, sc), lerp(sy, ty, sc));\n    c.stroke();\n    if (sc >= 1) tri(c, tx, ty, .7, { dir: ang, col: o.fill || P.ink });\n  }\n  c.translate(x, y);\n  c.scale(sc, sc);\n  rr(c, -w / 2, -h / 2, w, h, h / 2);\n  c.fillStyle = o.fill || P.ind;\n  c.fill();\n  c.strokeStyle = o.fill || P.ink;\n  c.lineWidth = 1.5;\n  c.stroke();\n  c.fillStyle = o.fill ? P.ind : P.ink;\n  c.textAlign = 'center';\n  c.textBaseline = 'middle';\n  c.fillText(text, 1, 1);\n  c.restore();\n}\n\n// focus(c, x, y, w, h, p, o = {col}): four corner brackets drawing on around a thing centred on x, y\nfunction focus(c, x, y, w, h, p, o = {}) {\n  if (p <= 0) return;\n  const col = o.col || P.ink;\n  const L = Math.min(w, h) * .28 * eout(p);\n  const x0 = x - w / 2 - 10, y0 = y - h / 2 - 10, x1 = x + w / 2 + 10, y1 = y + h / 2 + 10;\n  c.save();\n  c.globalAlpha *= clamp(p * 3);\n  c.strokeStyle = col;\n  c.lineWidth = 3;\n  c.lineCap = 'square';\n  c.beginPath();\n  [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].forEach(([cx, cy, sx, sy]) => {\n    c.moveTo(cx, cy + sy * L);\n    c.lineTo(cx, cy);\n    c.lineTo(cx + sx * L, cy);\n  });\n  c.stroke();\n  c.restore();\n}\n\n// flow(c, x0, y0, x1, y1, p, o = {col = P.ink, active = false, marker = true, dash}): hairline drawing on with a triangle at its head\nfunction flow(c, x0, y0, x1, y1, p, o = {}) {\n  if (p <= 0) return;\n  const col = o.col || P.ink;\n  const xe = lerp(x0, x1, p), ye = lerp(y0, y1, p);\n  c.save();\n  c.strokeStyle = col;\n  c.lineWidth = o.active ? 4 : 2;\n  c.lineCap = 'round';\n  if (o.dash) c.setLineDash(o.dash);\n  c.beginPath();\n  c.moveTo(x0, y0);\n  c.lineTo(xe, ye);\n  c.stroke();\n  c.setLineDash([]);\n  if (o.marker !== false && p < 1) {\n    tri(c, xe, ye, o.active ? 1 : .75, { dir: Math.atan2(y1 - y0, x1 - x0), col });\n  }\n  c.restore();\n}\n\n// packet(c, x, y, w, h, o = {segs: [{label, frac, fill}], p = 1, a = 1}): flat bar split by hairlines, centred\nfunction packet(c, x, y, w, h, o = {}) {\n  const segs = o.segs || [];\n  const p = o.p == null ? 1 : o.p;\n  const a = o.a == null ? 1 : o.a;\n  const x0 = x - w / 2, y0 = y - h / 2;\n  c.save();\n  c.globalAlpha *= a;\n  let cx = x0;\n  segs.forEach(sg => {\n    const sw = w * sg.frac;\n    if (sg.fill) {\n      c.fillStyle = sg.fill;\n      c.fillRect(cx, y0, sw, h);\n    }\n    c.fillStyle = sg.fill ? P.ind : P.ink;\n    c.font = FM(Math.min(28, h * .32), 500);\n    try { c.letterSpacing = '3px'; } catch (e) {}\n    c.textAlign = 'center';\n    c.textBaseline = 'middle';\n    if (p >= 1) c.fillText(sg.label, cx + sw / 2, y);\n    cx += sw;\n  });\n  trace(c, x0, y0, w, h, 4, p, P.ink, segs.some(sg => sg.fill) ? 3 : 2);\n  c.strokeStyle = P.ink;\n  c.lineWidth = 2;\n  cx = x0;\n  for (let i = 0; i < segs.length - 1; i++) {\n    cx += w * segs[i].frac;\n    c.beginPath();\n    c.moveTo(cx, y0);\n    c.lineTo(cx, y0 + h * p);\n    c.stroke();\n  }\n  c.restore();\n}\n\n// block(c, x, y, sz, o = {fill, a = 1, col}): one square outline disk-block icon, centred\nfunction block(c, x, y, sz, o = {}) {\n  c.save();\n  c.globalAlpha *= (o.a == null ? 1 : o.a);\n  rr(c, x - sz / 2, y - sz / 2, sz, sz, 3);\n  if (o.fill) {\n    c.fillStyle = o.fill;\n    c.fill();\n  }\n  c.strokeStyle = o.fill ? o.fill : (o.col || P.dim);\n  c.lineWidth = o.fill ? 3 : 1.5;\n  c.stroke();\n  c.restore();\n}\n\n// node(c, x, y, r, o = {fill, col = P.ink, a = 1, lw}): outline dot; filled when active\nfunction node(c, x, y, r, o = {}) {\n  c.save();\n  c.globalAlpha *= (o.a == null ? 1 : o.a);\n  c.beginPath();\n  c.arc(x, y, Math.max(0, r), 0, Math.PI * 2);\n  if (o.fill) {\n    c.fillStyle = o.fill;\n    c.fill();\n  }\n  c.strokeStyle = o.fill || o.col || P.ink;\n  c.lineWidth = o.lw || (o.fill ? 3 : 2);\n  c.stroke();\n  c.restore();\n}\n\n// bracket(c, x0, x1, y, p, o = {col = P.ink, lw = 2, depth = 14}): an under-bracket spanning x0..x1, drawing on from its centre\nfunction bracket(c, x0, x1, y, p, o = {}) {\n  if (p <= 0) return;\n  const col = o.col || P.ink;\n  const dpt = o.depth || 14;\n  const mx = (x0 + x1) / 2;\n  const hw = (x1 - x0) / 2 * eout(p);\n  c.save();\n  c.strokeStyle = col;\n  c.lineWidth = o.lw || 2;\n  c.beginPath();\n  c.moveTo(mx - hw, y - (p >= 1 ? dpt : 0));\n  c.lineTo(mx - hw, y);\n  c.lineTo(mx + hw, y);\n  c.lineTo(mx + hw, y - (p >= 1 ? dpt : 0));\n  c.moveTo(mx, y);\n  c.lineTo(mx, y + 8 * p);\n  c.stroke();\n  c.restore();\n}\n\n// codeText(c, text, x, y, size = 96, o = {col = P.ink, align = 'left', a = 1}): hero monospace code glyphs\nfunction codeText(c, text, x, y, size = 96, o = {}) {\n  c.save();\n  c.globalAlpha *= (o.a == null ? 1 : o.a);\n  c.font = FM(size, 500);\n  c.fillStyle = o.col || P.ink;\n  c.textAlign = o.align || 'left';\n  c.textBaseline = 'middle';\n  c.fillText(text, x, y);\n  c.restore();\n}",
+        "scenes": {
+          "inside-a-packet": "function draw(c, s, d) {\n  const CX = 800, CY = 450;\n  const BW = 860, BH = 110, BY = 430;\n  const X0 = CX - BW / 2, TOP = BY - BH / 2, BOT = BY + BH / 2;\n  const segs = [\n    { name: 'HEADER', frac: .3 },\n    { name: 'PAYLOAD', frac: .5 },\n    { name: 'CHECKSUM', frac: .2 }\n  ];\n  let acc = X0;\n  segs.forEach(sg => { sg.x = acc; sg.w = BW * sg.frac; sg.cx = acc + sg.w / 2; acc += sg.w; });\n  const H_ = segs[0], C_ = segs[2];\n\n  // card\n  const ca = appear(s, 0, .5);\n  card(c, CX, CY, 1240, 620, { a: ca.a, p: ca.p });\n\n  // state\n  const headerOn = s >= 2.75 && s < 3.6;\n  const headerA = s < 2.75 ? 0 : (s < 3.4 ? clamp((s - 2.75) / .1) : clamp(1 - (s - 3.4) / .2));\n  const sumOn = s >= 5;\n  const sumA = clamp((s - 5) / .12);\n\n  // packet bar outline\n  const pa = appear(s, 0, .5);\n  packet(c, CX, BY, BW, BH, {\n    segs: segs.map(sg => ({ label: '', frac: sg.frac })),\n    p: pa.p, a: pa.a\n  });\n\n  // flat accent fills: one at a time\n  function fillSeg(sg, col, a) {\n    if (a <= 0) return;\n    c.save();\n    c.globalAlpha *= a;\n    c.fillStyle = col;\n    c.fillRect(sg.x + 1, TOP + 1, sg.w - 2, BH - 2);\n    c.strokeStyle = col;\n    c.lineWidth = 4;\n    c.strokeRect(sg.x, TOP, sg.w, BH);\n    c.restore();\n  }\n  if (headerOn) fillSeg(H_, P.active, headerA);\n  if (sumOn) fillSeg(C_, P.ok, sumA);\n\n  // label pills below each segment\n  segs.forEach((sg, i) => {\n    const t = .2 + i * .15;\n    const ap = appear(s, t, .5);\n    if (ap.a <= 0) return;\n    tag(c, sg.name, sg.cx, 570, { to: [sg.cx, BOT + 6], sc: ap.p, a: ap.a });\n  });\n\n  // travelling triangle marker along the top\n  if (s >= 1.5) {\n    const MY = TOP - 24;\n    let mx;\n    if (s < 3) mx = lerp(180, H_.cx, eio(seg(s, 1.5, 3)) * 0 + seg(s, 1.5, 3));\n    else mx = lerp(H_.cx, C_.cx, eout(seg(s, 3, 5)));\n    const ma = clamp((s - 1.5) / .15);\n    const col = sumOn ? P.ok : P.active;\n    // hairline track behind marker\n    c.save();\n    c.globalAlpha *= ma;\n    c.strokeStyle = P.dim;\n    c.lineWidth = 2;\n    c.beginPath();\n    c.moveTo(180, MY);\n    c.lineTo(mx - 14, MY);\n    c.stroke();\n    c.restore();\n    tri(c, mx, MY, 1.4, { dir: sumOn ? Math.PI / 2 : 0, col, a: ma });\n  }\n\n  // checksum confirmed: focus + VALID tag\n  if (sumOn) {\n    focus(c, C_.cx, BY, C_.w, BH, seg(s, 5.1, 5.5), { col: P.ok });\n    const ap = appear(s, 5, .4);\n    tag(c, 'VALID', 1330, 280, { fill: P.ok, to: [C_.x + C_.w - 10, TOP - 14], sc: ap.p, a: ap.a });\n  }\n}",
+          "where-blocks-are-claimed": "function draw(c, s, d) {\n  const CX = 800, CY = 450;\n  card(c, CX, CY, 1240, 620, { a: appear(s, 0, .5).a, p: appear(s, 0, .5).p });\n\n  const COLS = 16, ROWS = 8, SZ = 44, GAP = 56;\n  const gx0 = 380, gy0 = 274;\n  const cx = i => gx0 + GAP * i;\n  const cy = r => gy0 + GAP * r;\n\n  // claimed cells, scattered and non-contiguous, in fill order\n  const claimed = [[6, 1], [3, 5], [9, 2], [4, 3], [10, 4], [7, 3], [3, 1], [8, 6], [6, 5], [10, 6]];\n  const t0 = 2.0, step = .24;\n  const fillT = {};\n  claimed.forEach(([i, r], k) => { fillT[i + ',' + r] = t0 + k * step; });\n\n  // 0.0 s: full grid of dim empty blocks\n  for (let r = 0; r < ROWS; r++) {\n    for (let i = 0; i < COLS; i++) {\n      const ap = appear(s, (i + r) * .02, .4);\n      if (ap.a <= 0) continue;\n      const ft = fillT[i + ',' + r];\n      const filled = ft != null && s >= ft;\n      block(c, cx(i), cy(r), SZ, { a: ap.a, fill: filled ? P.progress : undefined, col: P.dim });\n    }\n  }\n\n  // FREE SPACE label at top\n  const fs = appear(s, 0, .5);\n  tag(c, 'FREE SPACE', CX, 222, { a: fs.a });\n\n  // 4.5 s: ALLOCATED tag beside the growing cluster\n  if (s >= 4.5) {\n    const al = appear(s, 4.5, .5);\n    tag(c, 'ALLOCATED', 1320, 470, { fill: P.progress, a: al.a, sc: al.p >= .999 ? 1 : al.p, to: [968, 470] });\n  }\n\n  // 6.0 s: mint border around the full claimed set, FILE A tag\n  if (s >= 6) {\n    const bx0 = cx(3) - SZ / 2 - 12, bx1 = cx(10) + SZ / 2 + 12;\n    const by0 = cy(1) - SZ / 2 - 12, by1 = cy(6) + SZ / 2 + 12;\n    const bp = eio(seg(s, 6, 6.6));\n    trace(c, bx0, by0, bx1 - bx0, by1 - by0, 6, bp, P.ok, 3);\n    const fa = appear(s, 6, .5);\n    tag(c, 'FILE A', 300, 470, { fill: P.ok, a: fa.a, sc: fa.p >= .999 ? 1 : fa.p, to: [bx0 - 6, 470] });\n  }\n}",
+          "finding-the-nearest-vector": "function sceneDots() {\n  const pts = [];\n  let k = 0;\n  for (let r = 0; r < 7; r++) {\n    for (let col = 0; col < 14; col++) {\n      k++;\n      if (hash(col + 3, r + 11) > 0.62) continue;\n      const x = 270 + col * 82 + (hash(col, r + 40) - 0.5) * 46;\n      const y = 250 + r * 82 + (hash(col + 70, r) - 0.5) * 46;\n      if (Math.hypot(x - 800, y - 450) < 200) continue;\n      if (x > 950 && x < 1180 && y > 300 && y < 380) continue;\n      pts.push([x, y, k]);\n    }\n  }\n  return pts;\n}\n\nfunction draw(c, s, d) {\n  const cx = 800, cy = 450;\n  const intro = appear(s, 0, 0.5);\n\n  card(c, cx, cy, 1240, 620, { a: intro.a, p: intro.p });\n  tag(c, 'VECTOR DB', cx, 166, { a: intro.a, size: 20 });\n\n  // field of dim database vectors\n  const pts = sceneDots();\n  pts.forEach(([x, y], i) => {\n    const ap = appear(s, 0.1 + (i % 9) * 0.03, 0.5);\n    node(c, x, y, 7, { col: P.dim, a: ap.a });\n  });\n\n  // the three nearest neighbours\n  const near = [[712, 392], [902, 404], [818, 552]];\n  const toMint = seg(s, 5.5, 5.75);\n  near.forEach(([x, y], i) => {\n    const ap = appear(s, 0.15 + i * 0.05, 0.5);\n    node(c, x, y, 7, { col: P.dim, a: ap.a * (1 - toMint) });\n    if (toMint > 0) node(c, x, y, 9, { fill: P.ok, lw: 4, a: toMint });\n  });\n\n  // query dot: dim until it flashes coral at 2.0\n  const qa = appear(s, 0.2, 0.5);\n  const hot = seg(s, 2.0, 2.2);\n  node(c, cx, cy, 8, { col: P.dim, a: qa.a * (1 - hot) });\n  if (hot > 0) {\n    node(c, cx, cy, 11, { fill: P.active, lw: 4, a: hot });\n    const ta = appear(s, 2.0, 0.4);\n    tri(c, cx - 34, cy, 1.1, { dir: 0, col: P.active, a: ta.a });\n  }\n\n  // three thin lines to the nearest dots\n  near.forEach(([x, y], i) => {\n    const t0 = 3.5 + i * 0.35;\n    const p = eio(seg(s, t0, t0 + 0.6));\n    if (p <= 0) return;\n    const ang = Math.atan2(y - cy, x - cx);\n    const x0 = cx + Math.cos(ang) * 16, y0 = cy + Math.sin(ang) * 16;\n    const x1 = x - Math.cos(ang) * 14, y1 = y - Math.sin(ang) * 14;\n    flow(c, x0, y0, x1, y1, p, { col: P.ink });\n  });\n\n  // NEAREST tag\n  if (s >= 5.5) {\n    const ap = appear(s, 5.5, 0.5);\n    tag(c, 'NEAREST', 1066, 340, { fill: P.ok, to: [912, 396], sc: ap.p, a: ap.a, size: 20 });\n  }\n}",
+          "breaking-the-line-into-tokens": "// Scene 04: Breaking The Line Into Tokens\n// tokens of \"sum = a+b\": [label, char start, char count]\nconst TOKENS04 = [['sum', 0, 3], ['=', 4, 1], ['a', 6, 1], ['+', 7, 1], ['b', 8, 1]];\n\nfunction draw(c, s, d) {\n  // the tile: one card, face-on, centred\n  card(c, 800, 450, 1240, 620, { grid: true });\n\n  const size = 132;\n  const lineY = 440;\n  c.save();\n  c.font = FM(size, 500);\n  const cw = c.measureText('M').width;\n  c.restore();\n  const startX = 800 - 4.5 * cw;\n\n  // 5.0 s: tokens slide apart with small gaps\n  const slide = eio(seg(s, 5, 5.6));\n  const gap = 46;\n\n  const brY = lineY + 86;\n  const tagY = lineY - 118;\n\n  TOKENS04.forEach(([label, i0, n], k) => {\n    const dx = (k - 2) * gap * slide;\n    const x0 = startX + i0 * cw + dx;\n    const x1 = x0 + n * cw;\n    const mx = (x0 + x1) / 2;\n\n    // 0.0 s: source glyphs\n    codeText(c, label, x0, lineY, size, { col: P.ink });\n\n    // 1.5 s: thin brackets draw beneath each token\n    const bt = 1.5 + k * 0.15;\n    const bp = seg(s, bt, bt + 0.5);\n    if (bp > 0) {\n      bracket(c, x0 + 6, x1 - 6, brY, bp, { col: P.ink, lw: 2, depth: 14 });\n    }\n\n    // 3.0 s: each bracket flashes a tag above it, alternating coral and apricot\n    const tt = 3.0 + k * 0.12;\n    const ta = appear(s, tt, 0.3);\n    if (ta.a > 0) {\n      const col = k % 2 === 0 ? P.active : P.progress;\n      const flash = 1 - seg(s, tt, tt + 0.35); // brief outline flare on arrival\n      const tw = Math.max(34, n * cw * 0.7), th = 16;\n      c.save();\n      c.globalAlpha *= ta.a;\n      // hairline leader down toward the glyph\n      c.strokeStyle = P.muted;\n      c.lineWidth = 1.5;\n      c.beginPath();\n      c.moveTo(mx, tagY + th / 2 + 4);\n      c.lineTo(mx, tagY + th / 2 + 4 + 22 * ta.p);\n      c.stroke();\n      // flat accent pill\n      rr(c, mx - tw / 2, tagY - th / 2, tw, th, th / 2);\n      c.fillStyle = col;\n      c.fill();\n      if (flash > 0) {\n        c.globalAlpha *= flash;\n        rr(c, mx - tw / 2 - 6, tagY - th / 2 - 6, tw + 12, th + 12, (th + 12) / 2);\n        c.strokeStyle = col;\n        c.lineWidth = 2;\n        c.stroke();\n      }\n      c.restore();\n      if (ta.p >= 1) tri(c, mx, tagY + th / 2 + 30, 0.6, { dir: Math.PI / 2, col });\n    }\n  });\n\n  // 5.0 s: TOKENIZED label below\n  const la = appear(s, 5, 0.5);\n  if (la.a > 0) {\n    tag(c, 'TOKENIZED', 800, 640, { a: la.a, size: 22 });\n  }\n}"
+        },
+        "at": 1791671293756,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 0.6524079999999999
+      }
+    }
+  ]
+}

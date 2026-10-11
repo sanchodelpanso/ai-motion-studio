@@ -1,0 +1,677 @@
+{
+ "sg": 1,
+ "id": "cache-latency-ladder",
+ "title": "Cache latency ladder",
+ "look": "white-blue-isomentrics-v1",
+ "duration": 7,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "camera",
+    "note": "holds still, then drifts right and pushes in slightly as the SSD bar shoots out",
+    "camera": {
+     "at": [
+      800,
+      450
+     ],
+     "zoom": 1
+    },
+    "anim": [
+     {
+      "keys": {
+       "camera.at": [
+        [
+         0,
+         [
+          800,
+          450
+         ]
+        ],
+        [
+         4.9,
+         [
+          800,
+          450
+         ],
+         "eio"
+        ],
+        [
+         5.4,
+         [
+          830,
+          470
+         ],
+         "eio"
+        ],
+        [
+         7,
+         [
+          845,
+          472
+         ],
+         "eio"
+        ]
+       ],
+       "camera.zoom": [
+        [
+         0,
+         1
+        ],
+        [
+         4.9,
+         1,
+         "eio"
+        ],
+        [
+         5.4,
+         1.04,
+         "eio"
+        ],
+        [
+         7,
+         1.06,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "chart",
+    "note": "the whole latency chart, flat on the picture plane; it shakes when the SSD bar hits at 5.3 s (x by 10, y by 0.4 of that)",
+    "space": "plane",
+    "at": [
+     0,
+     0
+    ],
+    "anim": [
+     {
+      "shake": {
+       "at": 5.3,
+       "amp": 10,
+       "dur": 0.35,
+       "axis": "x"
+      }
+     },
+     {
+      "shake": {
+       "at": 5.3,
+       "amp": 4,
+       "dur": 0.35,
+       "axis": "y"
+      }
+     }
+    ],
+    "children": [
+     {
+      "id": "axis-spine",
+      "note": "vertical cobalt spine drawing down",
+      "shape": {
+       "kind": "line",
+       "points": [
+        [
+         292,
+         220
+        ],
+        [
+         292,
+         770
+        ]
+       ],
+       "progress": "eio(seg(t, 0, 0.6))"
+      },
+      "style": {
+       "stroke": "side",
+       "width": 4,
+       "cap": "butt"
+      }
+     },
+     {
+      "id": "axis-baseline",
+      "note": "dotted grey baseline drawing right",
+      "shape": {
+       "kind": "line",
+       "points": [
+        [
+         292,
+         770
+        ],
+        [
+         1560,
+         770
+        ]
+       ],
+       "progress": "eio(seg(t, 0.3, 1.1))"
+      },
+      "style": {
+       "stroke": "text",
+       "width": 1.6,
+       "dash": [
+        2,
+        6
+       ]
+      }
+     },
+     {
+      "id": "axis-ticks",
+      "note": "seven cobalt tick dots fading in as the baseline passes",
+      "repeat": {
+       "count": 7,
+       "as": "i"
+      },
+      "if": "seg(eio(seg(t, 0.3, 1.1)), i/7, i/7 + 0.15) > 0",
+      "at": [
+       "300 + i*200",
+       770
+      ],
+      "opacity": "seg(eio(seg(t, 0.3, 1.1)), i/7, i/7 + 0.15)",
+      "shape": {
+       "kind": "circle",
+       "r": 5
+      },
+      "style": {
+       "fill": "side"
+      }
+     },
+     {
+      "id": "label-l1",
+      "note": "row label L1",
+      "use": "row-label",
+      "at": [
+       130,
+       285
+      ],
+      "props": {
+       "text": "L1",
+       "i": 0
+      },
+      "anim": [
+       {
+        "pop": 0.1
+       }
+      ]
+     },
+     {
+      "id": "spine-dot-l1",
+      "note": "leader dot on the spine",
+      "use": "dot",
+      "at": [
+       292,
+       285
+      ],
+      "props": {
+       "r": 6,
+       "fill": "side",
+       "shadow": 0
+      },
+      "anim": [
+       {
+        "pop": 0.1
+       }
+      ]
+     },
+     {
+      "id": "label-l2",
+      "note": "row label L2",
+      "use": "row-label",
+      "at": [
+       130,
+       385
+      ],
+      "props": {
+       "text": "L2",
+       "i": 1
+      },
+      "anim": [
+       {
+        "pop": 0.19
+       }
+      ]
+     },
+     {
+      "id": "spine-dot-l2",
+      "note": "leader dot on the spine",
+      "use": "dot",
+      "at": [
+       292,
+       385
+      ],
+      "props": {
+       "r": 6,
+       "fill": "side",
+       "shadow": 0
+      },
+      "anim": [
+       {
+        "pop": 0.19
+       }
+      ]
+     },
+     {
+      "id": "label-l3",
+      "note": "row label L3",
+      "use": "row-label",
+      "at": [
+       130,
+       485
+      ],
+      "props": {
+       "text": "L3",
+       "i": 2
+      },
+      "anim": [
+       {
+        "pop": 0.28
+       }
+      ]
+     },
+     {
+      "id": "spine-dot-l3",
+      "note": "leader dot on the spine",
+      "use": "dot",
+      "at": [
+       292,
+       485
+      ],
+      "props": {
+       "r": 6,
+       "fill": "side",
+       "shadow": 0
+      },
+      "anim": [
+       {
+        "pop": 0.28
+       }
+      ]
+     },
+     {
+      "id": "label-ram",
+      "note": "row label RAM",
+      "use": "row-label",
+      "at": [
+       130,
+       585
+      ],
+      "props": {
+       "text": "RAM",
+       "i": 3
+      },
+      "anim": [
+       {
+        "pop": 0.37
+       }
+      ]
+     },
+     {
+      "id": "spine-dot-ram",
+      "note": "leader dot on the spine",
+      "use": "dot",
+      "at": [
+       292,
+       585
+      ],
+      "props": {
+       "r": 6,
+       "fill": "side",
+       "shadow": 0
+      },
+      "anim": [
+       {
+        "pop": 0.37
+       }
+      ]
+     },
+     {
+      "id": "label-ssd",
+      "note": "row label SSD",
+      "use": "row-label",
+      "at": [
+       130,
+       700
+      ],
+      "props": {
+       "text": "SSD",
+       "i": 4
+      },
+      "anim": [
+       {
+        "pop": 0.46
+       }
+      ]
+     },
+     {
+      "id": "spine-dot-ssd",
+      "note": "leader dot on the spine",
+      "use": "dot",
+      "at": [
+       292,
+       700
+      ],
+      "props": {
+       "r": 6,
+       "fill": "side",
+       "shadow": 0
+      },
+      "anim": [
+       {
+        "pop": 0.46
+       }
+      ]
+     },
+     {
+      "id": "bar-l1",
+      "note": "L1 bar: short, bounces out at 1.5 s",
+      "use": "ladder-bar",
+      "at": [
+       300,
+       "285 + sin(t*1.6)*1.5"
+      ],
+      "props": {
+       "len": "60*bout(seg(t, 1.5, 2))",
+       "h": 54,
+       "bd": 14,
+       "tone": 0
+      }
+     },
+     {
+      "id": "bar-l2",
+      "note": "L2 bar: bounces out at 1.7 s",
+      "use": "ladder-bar",
+      "at": [
+       300,
+       "385 + sin(t*1.6 + 1)*1.5"
+      ],
+      "props": {
+       "len": "110*bout(seg(t, 1.7, 2.2))",
+       "h": 54,
+       "bd": 14,
+       "tone": 0
+      }
+     },
+     {
+      "id": "bar-l3",
+      "note": "L3 bar: bounces out at 1.9 s",
+      "use": "ladder-bar",
+      "at": [
+       300,
+       "485 + sin(t*1.6 + 2)*1.5"
+      ],
+      "props": {
+       "len": "200*bout(seg(t, 1.9, 2.4))",
+       "h": 54,
+       "bd": 14,
+       "tone": 1
+      }
+     },
+     {
+      "id": "bar-ram",
+      "note": "RAM bar: eases out long from 3.5 s",
+      "use": "ladder-bar",
+      "at": [
+       300,
+       "585 + sin(t*1.6 + 3)*1.5"
+      ],
+      "props": {
+       "len": "760*eout(seg(t, 3.5, 4.3))",
+       "h": 54,
+       "bd": 14,
+       "tone": 2
+      }
+     },
+     {
+      "id": "streaks-ram",
+      "note": "speed lines behind the RAM bar's end while it grows",
+      "if": "seg(t, 3.5, 4.3) > 0 && seg(t, 3.5, 4.3) < 1",
+      "at": [
+       "300 + 760*eout(seg(t, 3.5, 4.3)) - 30",
+       585
+      ],
+      "use": "streaks",
+      "props": {
+       "dir": 1,
+       "a": "(1 - seg(t, 3.5, 4.3))*0.7",
+       "len": 140,
+       "col": "lit"
+      }
+     },
+     {
+      "id": "bar-ssd",
+      "note": "SSD bar: shoots right across the frame from 5 s",
+      "use": "ladder-bar",
+      "at": [
+       300,
+       "700 + sin(t*1.6 + 4)*1.5"
+      ],
+      "props": {
+       "len": "1700*expo(seg(t, 5, 5.5))",
+       "h": 54,
+       "bd": 14,
+       "tone": 3
+      }
+     },
+     {
+      "id": "streaks-ssd",
+      "note": "speed lines behind the SSD bar's end while it shoots out",
+      "if": "seg(t, 5, 5.5) > 0 && seg(t, 5, 5.5) < 1",
+      "at": [
+       "300 + 1700*expo(seg(t, 5, 5.5)) - 40",
+       700
+      ],
+      "use": "streaks",
+      "props": {
+       "dir": 1,
+       "a": "1 - seg(t, 5, 5.5)",
+       "len": 220,
+       "col": "lit"
+      }
+     },
+     {
+      "id": "burst-ssd",
+      "note": "impact burst where the SSD bar hits the edge",
+      "at": [
+       1560,
+       700
+      ],
+      "use": "burst",
+      "props": {
+       "at": 5.35,
+       "col": "side",
+       "n": 10,
+       "r": 60
+      }
+     },
+     {
+      "id": "tag-l1",
+      "note": "value tag for L1: the cobalt one",
+      "use": "pill",
+      "at": [
+       444,
+       281
+      ],
+      "props": {
+       "text": "1 NS",
+       "fill": "side",
+       "txt": "#FFFFFF",
+       "size": 28
+      },
+      "anim": [
+       {
+        "pop": 2
+       }
+      ]
+     },
+     {
+      "id": "tag-l2",
+      "note": "value tag for L2",
+      "use": "pill",
+      "at": [
+       494,
+       381
+      ],
+      "props": {
+       "text": "4 NS",
+       "fill": "bg2",
+       "txt": "head",
+       "size": 28
+      },
+      "anim": [
+       {
+        "pop": 2.3
+       }
+      ]
+     },
+     {
+      "id": "tag-l3",
+      "note": "value tag for L3",
+      "use": "pill",
+      "at": [
+       584,
+       481
+      ],
+      "props": {
+       "text": "40 NS",
+       "fill": "bg2",
+       "txt": "head",
+       "size": 28
+      },
+      "anim": [
+       {
+        "pop": 2.6
+       }
+      ]
+     },
+     {
+      "id": "tag-ram",
+      "note": "value tag for RAM",
+      "use": "pill",
+      "at": [
+       1144,
+       581
+      ],
+      "props": {
+       "text": "100 NS",
+       "fill": "bg2",
+       "txt": "head",
+       "size": 28
+      },
+      "anim": [
+       {
+        "pop": 4.3
+       }
+      ]
+     },
+     {
+      "id": "ssd-value",
+      "note": "the SSD value counting up on the bar itself, with thousands separators",
+      "if": "t > 5.6",
+      "at": [
+       360,
+       702
+      ],
+      "opacity": "eout(seg(t, 5.6, 6))",
+      "shape": {
+       "kind": "text",
+       "text": "=(count(t, 5.6, 6.3, 100, 100000) >= 1000 ? str(floor(count(t, 5.6, 6.3, 100, 100000)/1000)) + ',' + str(floor((count(t, 5.6, 6.3, 100, 100000) % 1000)/100)) + str(floor((count(t, 5.6, 6.3, 100, 100000) % 100)/10)) + str(floor(count(t, 5.6, 6.3, 100, 100000) % 10)) : str(floor(count(t, 5.6, 6.3, 100, 100000)))) + ' NS'",
+       "size": 34,
+       "weight": 800,
+       "font": "display",
+       "align": "left",
+       "baseline": "middle"
+      },
+      "style": {
+       "fill": "#FFFFFF"
+      }
+     },
+     {
+      "id": "ssd-packet",
+      "note": "a data packet crawling the long way along the top of the SSD bar",
+      "if": "t > 5.5",
+      "at": [
+       "lerp(330, 1560, eio(seg(t, 5.5, 7.6)))",
+       666
+      ],
+      "children": [
+       {
+        "shape": {
+         "kind": "circle",
+         "r": 12
+        },
+        "style": {
+         "fill": "tint"
+        }
+       },
+       {
+        "shape": {
+         "kind": "circle",
+         "r": 6.5
+        },
+        "style": {
+         "fill": "side"
+        }
+       }
+      ]
+     },
+     {
+      "id": "callout-far",
+      "note": "payoff callout pinned to the SSD bar",
+      "use": "callout",
+      "props": {
+       "title": "FAR, FAR AWAY",
+       "x": 1140,
+       "y": 300,
+       "to": [
+        1200,
+        664
+       ],
+       "lines": 3,
+       "w": 230,
+       "size": 34,
+       "seed": 6,
+       "p": 0
+      },
+      "anim": [
+       {
+        "draw": [
+         5.8,
+         6.6
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "headline",
+    "note": "the question, fixed on screen; its third word sits on a cobalt plate",
+    "space": "screen",
+    "layer": 3,
+    "at": [
+     800,
+     135
+    ],
+    "shape": {
+     "kind": "text",
+     "text": "HOW FAR AWAY?",
+     "size": 76
+    },
+    "style": {
+     "fill": "head"
+    },
+    "anim": [
+     {
+      "words": {
+       "at": 0.5,
+       "hl": [
+        2
+       ],
+       "hlFill": "side"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

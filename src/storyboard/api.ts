@@ -99,7 +99,7 @@ export interface ShotDone {
 export interface ShotStatus { job: ShotJob | null; last: ShotDone | null }
 
 /** The kinds of work the API process does for a storyboard. */
-export type ActivityKind = 'board' | 'shot' | 'look-test' | 'sequence' | 'variants' | 'animatic' | 'sketch' | 'look2d' | 'render' | 'voice' | 'request';
+export type ActivityKind = 'board' | 'shot' | 'look-test' | 'sequence' | 'variants' | 'animatic' | 'sketch' | 'look2d' | 'render' | 'voice' | 'request' | 'rewrite';
 
 /** One piece of work going on in the API process, or how it last ended: what the page's status bar lists. */
 export interface Activity {
@@ -646,6 +646,8 @@ export interface Look2DRequest {
    */
   frames?: Record<string, AnimaticFrames>;
   direction?: string;
+  /** A new try in a library look: drawn as scene graphs, from the look's graph version (it must have one). */
+  graph?: boolean;
   /** A new try only: library looks to try after it, one after another, on the same scenes. */
   next?: { look: string; version: string }[];
   engine: ShotEngine;
@@ -664,7 +666,7 @@ export interface Look2DJob {
   model: string;
   started: number;
   /** Directing the video in the look, writing its style, drawing the scenes, then connecting cuts. */
-  phase: 'direction' | 'style' | 'scenes' | 'connect';
+  phase: 'direction' | 'style' | 'objects' | 'scenes' | 'connect';
   scenes: string[];
   drawing: string[];
   done: string[];

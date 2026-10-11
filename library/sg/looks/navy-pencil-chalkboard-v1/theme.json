@@ -1,0 +1,2391 @@
+{
+  "id": "navy-pencil-chalkboard-v1",
+  "name": "Navy Pencil · Chalkboard",
+  "source": {
+    "look": "navy-pencil-chalkboard",
+    "version": "v1"
+  },
+  "palette": {
+    "bg": "#22372D",
+    "bg2": "#2E4639",
+    "ink": "#F1EFE6",
+    "ind": "#18281F",
+    "muted": "#A6C0AE",
+    "dim": "#5F7D6B",
+    "shadow": "#18281F",
+    "deep": "#18281F",
+    "accent": "#F2CF5B",
+    "warn": "#A6C0AE",
+    "chalk": "#F1EFE6",
+    "note": "#A6C0AE",
+    "rule": "#2E4639",
+    "now": "#F2CF5B",
+    "chip": "#18281F"
+  },
+  "fonts": {
+    "display": "\"Roboto Condensed\", \"Archivo Variable\", sans-serif",
+    "mono": "\"DM Mono\", \"JetBrains Mono\", monospace",
+    "weight": 700
+  },
+  "radius": 14,
+  "kit": {
+    "shadow": false,
+    "line": {
+      "color": "#F1EFE6",
+      "width": 2.5
+    }
+  },
+  "backdrop": "#18281F",
+  "camera": {
+    "projection": "flat"
+  },
+  "shadows": {
+    "cast": {
+      "color": "note",
+      "blur": 0,
+      "alpha": 0.5
+    }
+  },
+  "materials": {},
+  "background": [
+    {
+      "note": "deep green board",
+      "shape": {
+        "kind": "rect",
+        "w": 1600,
+        "h": 900,
+        "align": "top-left"
+      },
+      "style": {
+        "fill": "bg"
+      }
+    },
+    {
+      "note": "fine lighter grid, 1/60 of the frame width",
+      "shape": {
+        "kind": "grid",
+        "w": 1600,
+        "h": 900,
+        "step": "1600/60"
+      },
+      "style": {
+        "stroke": "rule",
+        "width": 1.2
+      }
+    },
+    {
+      "note": "six drifting chalk-dust smudges",
+      "repeat": {
+        "count": 6,
+        "as": "i"
+      },
+      "at": [
+        "hash(i,1)*1600 + sin(t*0.12 + i)*14",
+        "hash(i,2)*900 + cos(t*0.1 + i*2)*8"
+      ],
+      "rotate": "hash(i,6) - 0.5",
+      "opacity": "0.07 + hash(i,5)*0.05",
+      "shape": {
+        "kind": "ellipse",
+        "plane": "screen",
+        "rx": "120 + hash(i,3)*220",
+        "ry": "40 + hash(i,4)*70"
+      },
+      "style": {
+        "fill": {
+          "pattern": "grain",
+          "col": "chalk",
+          "size": 2,
+          "density": 0.18
+        }
+      }
+    }
+  ],
+  "overlay": [
+    {
+      "note": "chalk pencil dust",
+      "use": "grain",
+      "props": {
+        "amount": 0.06,
+        "col": "chalk",
+        "size": 2,
+        "density": 0.22,
+        "boil": 8,
+        "mode": "screen"
+      }
+    },
+    {
+      "note": "the board's tooth pressing back",
+      "use": "grain",
+      "props": {
+        "amount": 0.12,
+        "col": "chip",
+        "size": 2,
+        "density": 0.3,
+        "boil": 8,
+        "mode": "multiply"
+      }
+    }
+  ],
+  "prefabs": {
+    "hash-wheel": {
+      "note": "The hash machine's numbered wheel, centred on its point (the scene's wheel04). It is a dark-green wobbly disc of radius R with faint sage hatching and a chalk outline. Eight sage spokes and the chalk numerals 1–8 all turn by rot. A sage hub dot sits in the middle, and a fixed dark pointer with a sage outline sits above the top.",
+      "params": {
+        "R": 86,
+        "rot": 0
+      },
+      "anchors": {
+        "center": [
+          0,
+          0
+        ]
+      },
+      "children": [
+        {
+          "if": "R > 0",
+          "children": [
+            {
+              "note": "dark disc",
+              "use": "wob",
+              "props": {
+                "w": "R*2",
+                "h": "R*2",
+                "r": "R",
+                "seed": 61,
+                "j": 1.2,
+                "fill": "chip",
+                "stroke": "rgba(0,0,0,0)",
+                "width": 0
+              }
+            },
+            {
+              "note": "faint sage hatching inside",
+              "shape": {
+                "kind": "circle",
+                "r": "R"
+              },
+              "style": {
+                "fill": {
+                  "pattern": "hatch",
+                  "col": "note",
+                  "gap": 7,
+                  "lw": 1.3,
+                  "angle": 0.8
+                },
+                "alpha": 0.35
+              }
+            },
+            {
+              "note": "chalk outline",
+              "use": "wob",
+              "props": {
+                "w": "R*2",
+                "h": "R*2",
+                "r": "R",
+                "seed": 61,
+                "j": 1.2,
+                "stroke": "chalk",
+                "width": 2.6
+              }
+            },
+            {
+              "note": "eight spokes, between the numerals",
+              "repeat": {
+                "count": 8,
+                "as": "k"
+              },
+              "shape": {
+                "kind": "path",
+                "d": [
+                  [
+                    "M",
+                    "cos(-PI/2 + (k + 0.5)*PI/4 + rot)*R*0.22",
+                    "sin(-PI/2 + (k + 0.5)*PI/4 + rot)*R*0.22"
+                  ],
+                  [
+                    "L",
+                    "cos(-PI/2 + (k + 0.5)*PI/4 + rot)*R*0.92",
+                    "sin(-PI/2 + (k + 0.5)*PI/4 + rot)*R*0.92"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "note",
+                "width": 2,
+                "cap": "round"
+              }
+            },
+            {
+              "note": "numerals 1-8",
+              "repeat": {
+                "count": 8,
+                "as": "k"
+              },
+              "at": [
+                "cos(-PI/2 + k*PI/4 + rot)*R*0.68",
+                "sin(-PI/2 + k*PI/4 + rot)*R*0.68 + 1"
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=str(k + 1)",
+                "size": 30,
+                "weight": 700,
+                "font": "display",
+                "align": "center",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "chalk"
+              }
+            },
+            {
+              "note": "hub",
+              "use": "dot",
+              "props": {
+                "r": 10,
+                "fill": "note",
+                "shadow": 0
+              }
+            },
+            {
+              "note": "pointer",
+              "shape": {
+                "kind": "path",
+                "d": [
+                  [
+                    "M",
+                    -13,
+                    "-R - 22"
+                  ],
+                  [
+                    "L",
+                    13,
+                    "-R - 21"
+                  ],
+                  [
+                    "L",
+                    0.5,
+                    "-R - 3"
+                  ],
+                  [
+                    "Z"
+                  ]
+                ]
+              },
+              "style": {
+                "fill": "chip",
+                "stroke": "note",
+                "width": 2.6,
+                "join": "round"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "bucket": {
+      "note": "One hash bucket, centred on its point (the scene's bucket04). It is a tapered, open-topped pail with faint sage hatching inside. It has a chalk outline with a lighter second pass and sage rim flicks. A numbered step circle sits 28 below it. sc pops the pail; the step circle stays in place and scales by sc*0.9.",
+      "params": {
+        "w": 128,
+        "h": 150,
+        "n": 1,
+        "sc": 1
+      },
+      "anchors": {
+        "top": [
+          0,
+          "-h/2"
+        ]
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "children": [
+            {
+              "scale": "sc",
+              "children": [
+                {
+                  "note": "hatched inside",
+                  "shape": {
+                    "kind": "path",
+                    "d": [
+                      [
+                        "M",
+                        "-w/2-6",
+                        "-h/2"
+                      ],
+                      [
+                        "L",
+                        "-w/2+6",
+                        "h/2-18"
+                      ],
+                      [
+                        "Q",
+                        "-w/2+9",
+                        "h/2+1",
+                        "-w/2+26",
+                        "h/2"
+                      ],
+                      [
+                        "L",
+                        "w/2-26",
+                        "h/2+1"
+                      ],
+                      [
+                        "Q",
+                        "w/2-8",
+                        "h/2",
+                        "w/2-6",
+                        "h/2-18"
+                      ],
+                      [
+                        "L",
+                        "w/2+6",
+                        "-h/2"
+                      ],
+                      [
+                        "Z"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "hatch",
+                      "col": "note",
+                      "gap": 8,
+                      "lw": 1.3,
+                      "angle": 0.8
+                    },
+                    "alpha": 0.4
+                  }
+                },
+                {
+                  "note": "outline",
+                  "shape": {
+                    "kind": "path",
+                    "d": [
+                      [
+                        "M",
+                        "-w/2-6",
+                        "-h/2"
+                      ],
+                      [
+                        "L",
+                        "-w/2+6",
+                        "h/2-18"
+                      ],
+                      [
+                        "Q",
+                        "-w/2+9",
+                        "h/2+1",
+                        "-w/2+26",
+                        "h/2"
+                      ],
+                      [
+                        "L",
+                        "w/2-26",
+                        "h/2+1"
+                      ],
+                      [
+                        "Q",
+                        "w/2-8",
+                        "h/2",
+                        "w/2-6",
+                        "h/2-18"
+                      ],
+                      [
+                        "L",
+                        "w/2+6",
+                        "-h/2"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "stroke": "chalk",
+                    "width": 2.8,
+                    "cap": "round",
+                    "join": "round"
+                  }
+                },
+                {
+                  "note": "lighter pressure pass",
+                  "at": [
+                    1,
+                    -0.8
+                  ],
+                  "opacity": 0.45,
+                  "shape": {
+                    "kind": "path",
+                    "d": [
+                      [
+                        "M",
+                        "-w/2-6",
+                        "-h/2"
+                      ],
+                      [
+                        "L",
+                        "-w/2+6",
+                        "h/2-18"
+                      ],
+                      [
+                        "Q",
+                        "-w/2+9",
+                        "h/2+1",
+                        "-w/2+26",
+                        "h/2"
+                      ],
+                      [
+                        "L",
+                        "w/2-26",
+                        "h/2+1"
+                      ],
+                      [
+                        "Q",
+                        "w/2-8",
+                        "h/2",
+                        "w/2-6",
+                        "h/2-18"
+                      ],
+                      [
+                        "L",
+                        "w/2+6",
+                        "-h/2"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "stroke": "chalk",
+                    "width": 1.3,
+                    "cap": "round",
+                    "join": "round"
+                  }
+                },
+                {
+                  "note": "rim flicks",
+                  "shape": {
+                    "kind": "path",
+                    "d": [
+                      [
+                        "M",
+                        "-w/2-12",
+                        "-h/2"
+                      ],
+                      [
+                        "L",
+                        "-w/2",
+                        "-h/2+1"
+                      ],
+                      [
+                        "M",
+                        "w/2",
+                        "-h/2+1"
+                      ],
+                      [
+                        "L",
+                        "w/2+12",
+                        "-h/2"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "stroke": "note",
+                    "width": 2,
+                    "cap": "round"
+                  }
+                }
+              ]
+            },
+            {
+              "note": "bucket number",
+              "use": "step-circle",
+              "at": [
+                0,
+                "h/2 + 28"
+              ],
+              "scale": "sc*0.9",
+              "props": {
+                "n": "n"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "drop-card": {
+      "note": "A word card that goes through the hash machine (the scene's card04). It appears at t0 off the left and slides in to (610, 372) by t0 + 0.45, then jitters while it waits. At tc it is sent down to the chute at (790, 528) with speed lines. At td it drops along an arc into its bucket at (x1, y1) and lands with a squash at td + 0.4. It shakes with its bucket at shakeAt. hot = 1 fills it chalk yellow. Place the instance at the frame origin.",
+      "params": {
+        "word": "APPLE",
+        "t0": 1.5,
+        "tc": 3.2,
+        "td": 3.45,
+        "x1": 572.8,
+        "y1": 760,
+        "hot": 1,
+        "seed": 25,
+        "shakeAt": 6.6
+      },
+      "children": [
+        {
+          "note": "the travelling card",
+          "if": "t >= t0",
+          "at": [
+            -140,
+            372
+          ],
+          "anim": [
+            {
+              "keys": {
+                "x": [
+                  [
+                    "t0",
+                    -140
+                  ],
+                  [
+                    "t0 + 0.45",
+                    610,
+                    "eout"
+                  ],
+                  [
+                    "tc",
+                    610
+                  ],
+                  [
+                    "tc + 0.25",
+                    790,
+                    "eio"
+                  ]
+                ],
+                "y": [
+                  [
+                    "tc",
+                    372
+                  ],
+                  [
+                    "tc + 0.25",
+                    528,
+                    "eio"
+                  ]
+                ]
+              }
+            },
+            {
+              "move": {
+                "at": "td",
+                "dur": 0.4,
+                "to": [
+                  "x1",
+                  "y1"
+                ],
+                "arc": 80,
+                "ease": "ein"
+              }
+            },
+            {
+              "shake": {
+                "at": "shakeAt",
+                "amp": 5,
+                "dur": 0.3,
+                "axis": "x"
+              }
+            }
+          ],
+          "children": [
+            {
+              "note": "speed lines down the chute",
+              "if": "t > tc && t < tc + 0.25",
+              "at": [
+                -60,
+                0
+              ],
+              "use": "streaks",
+              "props": {
+                "dir": 1,
+                "a": 0.5,
+                "len": 90,
+                "col": "note"
+              }
+            },
+            {
+              "note": "jitters while waiting, squashes on landing",
+              "at": [
+                0,
+                "(t > t0 + 0.45 && t < tc) ? sin(t*9)*1.5 : 0"
+              ],
+              "anim": [
+                {
+                  "land": {
+                    "at": "td + 0.4",
+                    "k": 0.22
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "use": "cell",
+                  "props": {
+                    "w": 112,
+                    "h": 52,
+                    "fill": "=hot ? 'now' : 'chalk'",
+                    "label": "=word",
+                    "fs": 28,
+                    "seed": "seed",
+                    "r": 12
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "shelf-card": {
+      "note": "One card of the shelf scene, centred on its point. It is a bobbing pencil cell (150 × 112, r 16) with a dark icon k, and it pops in at t0. It squashes as it settles at t0 + 0.4, when tapped at `tap` and when it lands at land2. A tapped card also gets a widening, thinning sage tap ring and a bobbing heart that pops in at tap + 0.12. bob 0 stops the bob (mid-flight).",
+      "params": {
+        "k": "o",
+        "seed": 20,
+        "t0": 0.1,
+        "tap": 99,
+        "land2": 99,
+        "fill": "chalk",
+        "ph": 0,
+        "idx": 0,
+        "bob": 1
+      },
+      "anchors": {
+        "center": [
+          0,
+          0
+        ]
+      },
+      "children": [
+        {
+          "note": "bobbing body",
+          "at": [
+            0,
+            "sin(t*1.8 + ph)*2.5*bob"
+          ],
+          "children": [
+            {
+              "note": "squashes on settling, on its tap and on landing",
+              "anim": [
+                {
+                  "land": {
+                    "at": "t0 + 0.4",
+                    "k": 0.12
+                  }
+                },
+                {
+                  "land": {
+                    "at": "tap",
+                    "k": 0.18
+                  }
+                },
+                {
+                  "land": {
+                    "at": "land2",
+                    "k": 0.22
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "note": "the card's pencil cell",
+                  "if": "pop(t, t0, 0.4) > 0",
+                  "use": "cell",
+                  "scale": "pop(t, t0, 0.4)",
+                  "props": {
+                    "w": 150,
+                    "h": 112,
+                    "fill": "=fill",
+                    "r": 16,
+                    "seed": "seed"
+                  }
+                }
+              ]
+            },
+            {
+              "note": "the card's icon",
+              "if": "pop(t, t0, 0.4) > 0",
+              "use": "card-icon",
+              "scale": "pop(t, t0, 0.4)",
+              "props": {
+                "k": "=k"
+              }
+            },
+            {
+              "note": "tap ring, widening and thinning",
+              "if": "seg(t, tap, tap + 0.45) > 0 && seg(t, tap, tap + 0.45) < 1",
+              "use": "ring",
+              "props": {
+                "r": "40 + seg(t, tap, tap + 0.45)*50",
+                "p": 1,
+                "col": "note",
+                "lw": "4*(1 - seg(t, tap, tap + 0.45)) + 0.5"
+              }
+            },
+            {
+              "note": "liked heart, bobbing at the top right",
+              "if": "pop(t, tap + 0.12, 0.4) > 0",
+              "at": [
+                62,
+                "-52 + sin(t*3 + idx)*3"
+              ],
+              "use": "heart",
+              "scale": "pop(t, tap + 0.12, 0.4)"
+            }
+          ]
+        }
+      ]
+    },
+    "road": {
+      "note": "One town road (the graph scene's edge). A pale-sage pencil line runs from its point to `to` and draws on with p. Its pencilled weight sits 26 px off the middle on the left-hand side, tilted by tilt, at 85% chalk, and pops with k.",
+      "params": {
+        "to": [
+          280,
+          -180
+        ],
+        "w": "4",
+        "p": 1,
+        "k": 1,
+        "seed": 5,
+        "tilt": 0
+      },
+      "anchors": {
+        "end": [
+          "to[0]",
+          "to[1]"
+        ]
+      },
+      "children": [
+        {
+          "note": "the road",
+          "use": "pencil-line",
+          "props": {
+            "to": [
+              "to[0]",
+              "to[1]"
+            ],
+            "p": "p",
+            "col": "note",
+            "lw": 3,
+            "seed": "seed"
+          }
+        },
+        {
+          "note": "pencilled weight",
+          "if": "k > 0",
+          "at": [
+            "to[0]/2 - to[1]/max(1, sqrt(to[0]*to[0] + to[1]*to[1]))*26",
+            "to[1]/2 + to[0]/max(1, sqrt(to[0]*to[0] + to[1]*to[1]))*26"
+          ],
+          "scale": "k",
+          "rotate": "tilt",
+          "opacity": 0.85,
+          "shape": {
+            "kind": "text",
+            "text": "=w",
+            "size": 30,
+            "weight": 500,
+            "font": "mono",
+            "align": "center",
+            "baseline": "middle"
+          },
+          "style": {
+            "fill": "chalk"
+          }
+        }
+      ]
+    },
+    "town-node": {
+      "note": "One town of the shortest-path graph, centred on its point. It has a smudge and a bobbing pencil cell with its letter. The cell is dim with a sage outline until visited and chalk after; it turns chalk yellow and pulses while it is the current node (hot0..hot1). It pops in at t0 and lands with a squash at vt, when its numbered step circle pops in. Its D= distance chip shows d1 from t1 and d2 from t2, popping again each time.",
+      "params": {
+        "label": "A",
+        "seed": 20,
+        "n": 1,
+        "vt": 1.5,
+        "hot0": 1.5,
+        "hot1": 4,
+        "ph": 0,
+        "t0": 0.1,
+        "d1": 0,
+        "t1": 1.5,
+        "d2": 0,
+        "t2": 99
+      },
+      "anchors": {
+        "top": [
+          0,
+          -43
+        ]
+      },
+      "children": [
+        {
+          "note": "smudge under the town",
+          "use": "smudge",
+          "at": [
+            0,
+            48
+          ],
+          "props": {
+            "w": 90,
+            "a": "pop(t, t0, 0.4)"
+          }
+        },
+        {
+          "note": "bobbing body",
+          "at": [
+            0,
+            "sin(t*2 + ph)*2.5"
+          ],
+          "children": [
+            {
+              "note": "lands with a squash when visited",
+              "anim": [
+                {
+                  "land": {
+                    "at": "vt",
+                    "k": 0.6
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "note": "the town's cell",
+                  "if": "pop(t, t0, 0.4) > 0",
+                  "use": "cell",
+                  "scale": "pop(t, t0, 0.4)*((t >= hot0 && t < hot1) ? 1 + 0.06*sin(t*8) : 1)",
+                  "props": {
+                    "w": 100,
+                    "h": 86,
+                    "fill": "=(t >= hot0 && t < hot1) ? 'now' : (t >= vt ? 'chalk' : 'dim')",
+                    "outline": "=t >= vt ? 'chalk' : 'note'",
+                    "r": 26,
+                    "seed": "seed",
+                    "label": "=label",
+                    "fs": 44,
+                    "txt": "ind",
+                    "eyes": 0
+                  }
+                }
+              ]
+            },
+            {
+              "note": "visit-order step circle",
+              "if": "t >= vt",
+              "use": "step-circle",
+              "at": [
+                -60,
+                -50
+              ],
+              "scale": "pop(t, vt)*0.8",
+              "props": {
+                "n": "n",
+                "hot": "(t >= hot0 && t < hot1) ? 1 : 0"
+              }
+            },
+            {
+              "note": "tentative distance chip",
+              "if": "t >= t1",
+              "use": "chip",
+              "at": [
+                34,
+                -76
+              ],
+              "scale": "0.6 + 0.4*pop(t, t >= t2 ? t2 : t1)",
+              "props": {
+                "text": "=t >= t2 ? 'D=' + str(d2) : 'D=' + str(d1)",
+                "size": 22,
+                "col": "=t >= vt ? 'chalk' : 'note'"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "sort-bar": {
+      "note": "One bar of the sort scene, standing with its foot on its point on the base line. A pale-sage smudge sits under it and shrinks as the bar lifts. Its pencil cell body lifts by `lift`, squashes by sq and breathes about its foot. The body is 100 wide and 20 + v*44 tall, carries its value as a label and has eyes when v >= 4. hot = 1 turns it chalk yellow; look turns its eyes. Scale the entity to pop it about its foot.",
+      "params": {
+        "v": 4,
+        "seed": 5,
+        "hot": 0,
+        "look": 0,
+        "lift": 0,
+        "ph": 0,
+        "sq": 0
+      },
+      "anchors": {
+        "top": [
+          0,
+          "-lift - (20 + v*44)"
+        ]
+      },
+      "children": [
+        {
+          "note": "smudge on the base line, shrinking as the bar lifts",
+          "use": "smudge",
+          "at": [
+            0,
+            4
+          ],
+          "props": {
+            "w": "110*(1 - clamp(lift/200, 0, 1))"
+          }
+        },
+        {
+          "note": "the bar's body, lifted, squashing and breathing about its foot",
+          "at": [
+            0,
+            "-lift"
+          ],
+          "scale": [
+            "1 + sq + sin(t*2.2 + ph)*0.008",
+            "1 - sq - sin(t*2.2 + ph)*0.008"
+          ],
+          "children": [
+            {
+              "note": "the pencil cell with its value",
+              "use": "cell",
+              "at": [
+                0,
+                "-(20 + v*44)/2"
+              ],
+              "props": {
+                "w": 100,
+                "h": "20 + v*44",
+                "fill": "=hot ? 'now' : 'chalk'",
+                "r": 16,
+                "seed": "seed",
+                "label": "=str(v)",
+                "fs": "round(min(40, (20 + v*44)*0.6))",
+                "eyes": "v >= 4 ? 1 : 0",
+                "look": "look"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "wob": {
+      "note": "The look's wobbly hand-drawn rounded rect (wob) centred on its point. r must be at most min(w,h)/2. It is filled with fill (transparent by default) and stroked with stroke at width. draw < 1 draws the outline on; dash = 1 makes it dashed 8/9.",
+      "params": {
+        "w": 120,
+        "h": 80,
+        "r": 14,
+        "seed": 1,
+        "j": 1.3,
+        "fill": "rgba(0,0,0,0)",
+        "stroke": "chalk",
+        "width": 2.6,
+        "draw": 1,
+        "dash": 0
+      },
+      "children": [
+        {
+          "if": "draw > 0",
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "M",
+                "-w/2+r+(hash(seed,0)-0.5)*2*j",
+                "-h/2+(hash(seed+31,0)-0.5)*2*j"
+              ],
+              [
+                "Q",
+                "(hash(seed,1)-0.5)*2*j",
+                "-h/2+(hash(seed+31,1)-0.5)*2*j",
+                "w/2-r+(hash(seed,2)-0.5)*2*j",
+                "-h/2+(hash(seed+31,2)-0.5)*2*j"
+              ],
+              [
+                "Q",
+                "w/2+(hash(seed,3)-0.5)*2*j",
+                "-h/2+(hash(seed+31,3)-0.5)*2*j",
+                "w/2+(hash(seed,4)-0.5)*2*j",
+                "-h/2+r+(hash(seed+31,4)-0.5)*2*j"
+              ],
+              [
+                "Q",
+                "w/2+(hash(seed,5)-0.5)*2*j",
+                "(hash(seed+31,5)-0.5)*2*j",
+                "w/2+(hash(seed,6)-0.5)*2*j",
+                "h/2-r+(hash(seed+31,6)-0.5)*2*j"
+              ],
+              [
+                "Q",
+                "w/2+(hash(seed,7)-0.5)*2*j",
+                "h/2+(hash(seed+31,7)-0.5)*2*j",
+                "w/2-r+(hash(seed,8)-0.5)*2*j",
+                "h/2+(hash(seed+31,8)-0.5)*2*j"
+              ],
+              [
+                "Q",
+                "(hash(seed,9)-0.5)*2*j",
+                "h/2+(hash(seed+31,9)-0.5)*2*j",
+                "-w/2+r+(hash(seed,10)-0.5)*2*j",
+                "h/2+(hash(seed+31,10)-0.5)*2*j"
+              ],
+              [
+                "Q",
+                "-w/2+(hash(seed,11)-0.5)*2*j",
+                "h/2+(hash(seed+31,11)-0.5)*2*j",
+                "-w/2+(hash(seed,12)-0.5)*2*j",
+                "h/2-r+(hash(seed+31,12)-0.5)*2*j"
+              ],
+              [
+                "Q",
+                "-w/2+(hash(seed,13)-0.5)*2*j",
+                "(hash(seed+31,13)-0.5)*2*j",
+                "-w/2+(hash(seed,14)-0.5)*2*j",
+                "-h/2+r+(hash(seed+31,14)-0.5)*2*j"
+              ],
+              [
+                "Q",
+                "-w/2+(hash(seed,15)-0.5)*2*j",
+                "-h/2+(hash(seed+31,15)-0.5)*2*j",
+                "-w/2+r+(hash(seed,0)-0.5)*2*j",
+                "-h/2+(hash(seed+31,0)-0.5)*2*j"
+              ],
+              [
+                "Z"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "=fill",
+            "stroke": "=stroke",
+            "width": "width",
+            "cap": "round",
+            "join": "round",
+            "dash": [
+              "dash ? 8 : (2*(w+h)+40)*draw",
+              "dash ? 9 : 2*(w+h)+60"
+            ]
+          }
+        }
+      ]
+    },
+    "cell": {
+      "note": "A chunky pencil-filled toy cell centred on its point (the look's cell). The fill is a faint wash and directional hatching in fill, fuller strokes on the lit left, and green tooth specks. The right and lower bands are sparser with pale-sage hatching, and the strokes are denser at the edges. It has a wobbly outline with a lighter second pass. It can carry dot eyes that look left/right and a centred label. sq squashes it; scale the entity for sc and set its opacity for a.",
+      "params": {
+        "w": 150,
+        "h": 112,
+        "fill": "chalk",
+        "sq": 0,
+        "r": 16,
+        "label": "",
+        "txt": "ind",
+        "fs": 0,
+        "seed": 3,
+        "eyes": 0,
+        "look": 0,
+        "outline": "chalk",
+        "lw": 2.6,
+        "ang": -0.95
+      },
+      "children": [
+        {
+          "if": "w > 0 && h > 0",
+          "scale": [
+            "1 + sq",
+            "1 - sq"
+          ],
+          "children": [
+            {
+              "note": "faint wash of the fill, clipping the pencil strokes",
+              "mask": true,
+              "shape": {
+                "kind": "rect",
+                "w": "w",
+                "h": "h",
+                "r": "r"
+              },
+              "style": {
+                "fill": "=fill",
+                "alpha": 0.18
+              },
+              "children": [
+                {
+                  "note": "directional strokes",
+                  "shape": {
+                    "kind": "rect",
+                    "w": "w+8",
+                    "h": "h+8"
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "hatch",
+                      "col": "=fill",
+                      "gap": 4,
+                      "lw": 2.2,
+                      "angle": "ang"
+                    }
+                  }
+                },
+                {
+                  "note": "lit left face: fuller strokes",
+                  "at": [
+                    "-w/2-4",
+                    "-h/2-4"
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": "w*0.45",
+                    "h": "h+8",
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "hatch",
+                      "col": "=fill",
+                      "gap": 5,
+                      "lw": 2,
+                      "angle": "ang+0.3"
+                    }
+                  }
+                },
+                {
+                  "note": "tooth: green specks through the fill",
+                  "shape": {
+                    "kind": "rect",
+                    "w": "w+8",
+                    "h": "h+8"
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "grain",
+                      "col": "bg",
+                      "size": 2,
+                      "density": 0.22
+                    }
+                  }
+                },
+                {
+                  "note": "right band, sparser",
+                  "at": [
+                    "w*0.22",
+                    "-h/2-4"
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": "w*0.3",
+                    "h": "h+8",
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "grain",
+                      "col": "bg",
+                      "size": 3,
+                      "density": 0.3
+                    }
+                  }
+                },
+                {
+                  "note": "lower band, sparser",
+                  "at": [
+                    "-w/2-4",
+                    "h*0.28"
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": "w+8",
+                    "h": "h*0.25",
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "grain",
+                      "col": "bg",
+                      "size": 3,
+                      "density": 0.3
+                    }
+                  }
+                },
+                {
+                  "note": "sage hatching, right",
+                  "at": [
+                    "w*0.22",
+                    "-h/2-4"
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": "w*0.3",
+                    "h": "h+8",
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "hatch",
+                      "col": "note",
+                      "gap": 6,
+                      "lw": 1.5,
+                      "angle": 0.75
+                    }
+                  }
+                },
+                {
+                  "note": "sage hatching, below",
+                  "at": [
+                    "-w/2-4",
+                    "h*0.28"
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": "w+8",
+                    "h": "h*0.25",
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": {
+                      "pattern": "hatch",
+                      "col": "note",
+                      "gap": 6,
+                      "lw": 1.5,
+                      "angle": 0.75
+                    }
+                  }
+                },
+                {
+                  "note": "denser strokes at the edges",
+                  "shape": {
+                    "kind": "rect",
+                    "w": "w",
+                    "h": "h",
+                    "r": "r"
+                  },
+                  "style": {
+                    "stroke": {
+                      "pattern": "hatch",
+                      "col": "=fill",
+                      "gap": 3,
+                      "lw": 2,
+                      "angle": "ang"
+                    },
+                    "width": 8
+                  }
+                }
+              ]
+            },
+            {
+              "note": "wobbly outline",
+              "use": "wob",
+              "props": {
+                "w": "w",
+                "h": "h",
+                "r": "r",
+                "seed": "seed",
+                "j": 1.2,
+                "stroke": "=outline",
+                "width": "lw"
+              }
+            },
+            {
+              "note": "lighter pressure pass",
+              "use": "wob",
+              "opacity": 0.45,
+              "props": {
+                "w": "w",
+                "h": "h",
+                "r": "r",
+                "seed": "seed+11",
+                "j": 1.6,
+                "stroke": "=outline",
+                "width": "lw*0.5"
+              }
+            },
+            {
+              "if": "eyes",
+              "children": [
+                {
+                  "at": [
+                    "-w*0.16 + look*max(3, min(w,h)*0.055)",
+                    "-h*0.1"
+                  ],
+                  "shape": {
+                    "kind": "circle",
+                    "r": "max(3, min(w,h)*0.055)"
+                  },
+                  "style": {
+                    "fill": "ind"
+                  }
+                },
+                {
+                  "at": [
+                    "w*0.16 + look*max(3, min(w,h)*0.055)",
+                    "-h*0.1"
+                  ],
+                  "shape": {
+                    "kind": "circle",
+                    "r": "max(3, min(w,h)*0.055)"
+                  },
+                  "style": {
+                    "fill": "ind"
+                  }
+                }
+              ]
+            },
+            {
+              "if": "label != ''",
+              "at": [
+                0,
+                "eyes ? h*0.18 : 2"
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=str(label)",
+                "size": "fs > 0 ? fs : round(min(h*0.5, w*0.55))",
+                "weight": 700,
+                "font": "display",
+                "align": "center",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "=txt"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "smudge": {
+      "note": "A loose pale-sage hatched smudge under something sitting on a line, centred on its point (the look's smudge).",
+      "params": {
+        "w": 150,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "w > 0 && a > 0",
+          "shape": {
+            "kind": "ellipse",
+            "plane": "screen",
+            "rx": "w/2",
+            "ry": "max(2, w*0.07)"
+          },
+          "style": {
+            "fill": {
+              "pattern": "hatch",
+              "col": "note",
+              "gap": 5,
+              "lw": 1.5,
+              "angle": 0.8
+            },
+            "alpha": "0.6*a"
+          }
+        }
+      ]
+    },
+    "chip": {
+      "note": "A monospace label on a darker-green wobbly pill (the look's chip). align says where the point is: centre, left edge or right edge. hot = 1 turns the text and outline chalk yellow. Pass the text in capitals. Scale the entity for sc; set its opacity for a.",
+      "params": {
+        "text": "LABEL",
+        "size": 24,
+        "col": "note",
+        "bg": "chip",
+        "align": "center",
+        "hot": 0
+      },
+      "children": [
+        {
+          "at": [
+            "align == 'left' ? (textw(text,size,500,1) + size*1.1)/2 : (align == 'right' ? -(textw(text,size,500,1) + size*1.1)/2 : 0)",
+            0
+          ],
+          "children": [
+            {
+              "use": "wob",
+              "props": {
+                "w": "textw(text,size,500,1) + size*1.1",
+                "h": "size*1.6",
+                "r": "size*0.8",
+                "seed": 7,
+                "j": 0.9,
+                "fill": "=bg",
+                "stroke": "rgba(0,0,0,0)",
+                "width": 0
+              }
+            },
+            {
+              "use": "wob",
+              "opacity": 0.8,
+              "props": {
+                "w": "textw(text,size,500,1) + size*1.1",
+                "h": "size*1.6",
+                "r": "size*0.8",
+                "seed": 7,
+                "j": 0.9,
+                "stroke": "=hot ? 'now' : 'note'",
+                "width": 1.6
+              }
+            },
+            {
+              "if": "!hot",
+              "at": [
+                0,
+                1
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": "size",
+                "weight": 500,
+                "font": "mono",
+                "align": "center",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "=col"
+              }
+            },
+            {
+              "if": "hot",
+              "at": [
+                0,
+                1
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": "size",
+                "weight": 500,
+                "font": "mono",
+                "align": "center",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "now"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "step-circle": {
+      "note": "A numbered step circle centred on its point (the look's stepCircle): a dark-green wobbly disc with a sage ring and numeral, or yellow when hot. Scale the entity for sc.",
+      "params": {
+        "n": 1,
+        "col": "note",
+        "hot": 0
+      },
+      "children": [
+        {
+          "use": "wob",
+          "props": {
+            "w": 52,
+            "h": 52,
+            "r": 26,
+            "seed": "90+n",
+            "j": 0.9,
+            "fill": "chip",
+            "stroke": "=hot ? 'now' : col",
+            "width": 2.6
+          }
+        },
+        {
+          "if": "!hot",
+          "at": [
+            0,
+            1
+          ],
+          "shape": {
+            "kind": "text",
+            "text": "=str(n)",
+            "size": 26,
+            "weight": 500,
+            "font": "mono",
+            "align": "center",
+            "baseline": "middle"
+          },
+          "style": {
+            "fill": "=col"
+          }
+        },
+        {
+          "if": "hot",
+          "at": [
+            0,
+            1
+          ],
+          "shape": {
+            "kind": "text",
+            "text": "=str(n)",
+            "size": 26,
+            "weight": 500,
+            "font": "mono",
+            "align": "center",
+            "baseline": "middle"
+          },
+          "style": {
+            "fill": "now"
+          }
+        }
+      ]
+    },
+    "panel": {
+      "note": "A ruled panel w × h centred on its point (the look's panel). It has a thick and a thin wobbly rule line drawing on with p and a header rule along the top. Its uppercase header chip pops in, and it has a numbered step circle when n >= 0.",
+      "params": {
+        "w": 640,
+        "h": 560,
+        "title": "",
+        "p": 1,
+        "n": -1
+      },
+      "children": [
+        {
+          "if": "p > 0",
+          "children": [
+            {
+              "use": "wob",
+              "props": {
+                "w": "w",
+                "h": "h",
+                "r": 8,
+                "seed": "41 + round(w)",
+                "j": 1.5,
+                "stroke": "rule",
+                "width": 5,
+                "draw": "p"
+              }
+            },
+            {
+              "use": "wob",
+              "opacity": 0.7,
+              "props": {
+                "w": "w-14",
+                "h": "h-14",
+                "r": 6,
+                "seed": "43 + round(h)",
+                "j": 1.2,
+                "stroke": "rule",
+                "width": 1.6,
+                "draw": "p"
+              }
+            },
+            {
+              "note": "header rule",
+              "if": "p > 0.2",
+              "shape": {
+                "kind": "path",
+                "d": [
+                  [
+                    "M",
+                    "-w/2+20",
+                    "-h/2+62"
+                  ],
+                  [
+                    "Q",
+                    "(-w/2+20 + lerp(-w/2+20, w/2-20, eio(seg(p,0.2,1))))/2",
+                    "-h/2+63.5",
+                    "lerp(-w/2+20, w/2-20, eio(seg(p,0.2,1)))",
+                    "-h/2+62"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "rule",
+                "width": 3,
+                "cap": "round"
+              }
+            },
+            {
+              "if": "title != '' && p > 0.4",
+              "use": "chip",
+              "at": [
+                "-w/2 + (n >= 0 ? 84 : 30)",
+                "-h/2+32"
+              ],
+              "scale": "seg(p,0.4,1)",
+              "props": {
+                "text": "=title",
+                "size": 22,
+                "align": "left"
+              }
+            },
+            {
+              "if": "n >= 0 && p > 0.4",
+              "use": "step-circle",
+              "at": [
+                "-w/2+48",
+                "-h/2+32"
+              ],
+              "scale": "seg(p,0.4,1)*0.8",
+              "props": {
+                "n": "n"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "heading": {
+      "note": "Tall condensed chalk capitals (the look's heading), filled with pencil hatching and outlined twice. p wipes them on from left to right; align says where the point is. Pass the text in capitals.",
+      "params": {
+        "text": "HEADING",
+        "size": 96,
+        "p": 1,
+        "align": "center",
+        "col": "chalk"
+      },
+      "children": [
+        {
+          "if": "p > 0",
+          "mask": true,
+          "at": [
+            "(align == 'center' ? -textw(text,size)/2 : (align == 'right' ? -textw(text,size) : 0)) - 10",
+            "-size"
+          ],
+          "shape": {
+            "kind": "rect",
+            "w": "(textw(text,size) + 20)*p",
+            "h": "size*2",
+            "align": "top-left"
+          },
+          "children": [
+            {
+              "at": [
+                10,
+                "size"
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": "size",
+                "weight": 700,
+                "font": "display",
+                "align": "left",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": {
+                  "pattern": "hatch",
+                  "col": "=col",
+                  "gap": 5,
+                  "lw": 1.6,
+                  "angle": -0.9
+                },
+                "stroke": "=col",
+                "width": 2.6,
+                "join": "round"
+              }
+            },
+            {
+              "at": [
+                10.9,
+                "size - 0.7"
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": "size",
+                "weight": 700,
+                "font": "display",
+                "align": "left",
+                "baseline": "middle"
+              },
+              "style": {
+                "stroke": "=col",
+                "width": 1.3,
+                "alpha": 0.45,
+                "join": "round"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "bracket": {
+      "note": "A hand-drawn dimension bracket (the look's bracket) from its point (x0, y) along len px to the right. Its start tick and the gently bowed line draw on with p, and the end tick appears at p = 1. An optional chip label pops in 34 below the middle.",
+      "params": {
+        "len": 240,
+        "label": "",
+        "p": 1,
+        "col": "note",
+        "tick": 14
+      },
+      "children": [
+        {
+          "if": "p > 0",
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "M",
+                0,
+                "-tick"
+              ],
+              [
+                "L",
+                0.8,
+                "tick"
+              ],
+              [
+                "M",
+                0,
+                0
+              ],
+              [
+                "Q",
+                "len*eio(clamp(p,0,1))/2",
+                1.6,
+                "len*eio(clamp(p,0,1))",
+                0
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "=col",
+            "width": 2.6,
+            "cap": "round"
+          }
+        },
+        {
+          "if": "p >= 1",
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "M",
+                "len",
+                "-tick"
+              ],
+              [
+                "L",
+                "len-0.8",
+                "tick"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "=col",
+            "width": 2.6,
+            "cap": "round"
+          }
+        },
+        {
+          "if": "label != '' && p > 0.7",
+          "use": "chip",
+          "at": [
+            "len/2",
+            34
+          ],
+          "scale": "pop(p, 0.7, 0.3)",
+          "props": {
+            "text": "=label",
+            "size": 20
+          }
+        }
+      ]
+    },
+    "sketch-head": {
+      "note": "The small open head of a sketch arrow, at parameter k of the quadratic from (0,0) via (cx,cy) to (dx,dy), turned along it.",
+      "params": {
+        "cx": 0,
+        "cy": 0,
+        "dx": 100,
+        "dy": 0,
+        "k": 1,
+        "head": 14,
+        "col": "note",
+        "lw": 3
+      },
+      "children": [
+        {
+          "at": [
+            "2*(1-k)*k*cx + k*k*dx",
+            "2*(1-k)*k*cy + k*k*dy"
+          ],
+          "rotate": "atan2((1-k)*cy + k*(dy-cy), (1-k)*cx + k*(dx-cx))",
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "M",
+                "-0.857*head",
+                "0.516*head"
+              ],
+              [
+                "L",
+                0,
+                0
+              ],
+              [
+                "L",
+                "-0.857*head",
+                "-0.516*head"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "=col",
+            "width": "lw",
+            "cap": "round",
+            "join": "round"
+          }
+        }
+      ]
+    },
+    "sketch-arrow": {
+      "note": "A wobbly hand-drawn pencil arrow (the look's sketchArrow) from its point to `to` (frame px from it). It is bowed by bend and drawn on with p, with a small open head.",
+      "params": {
+        "to": [
+          120,
+          60
+        ],
+        "p": 1,
+        "col": "note",
+        "lw": 3,
+        "bend": 0.2,
+        "head": 14,
+        "seed": 1
+      },
+      "children": [
+        {
+          "if": "p > 0",
+          "shape": {
+            "kind": "line",
+            "progress": "clamp(p,0,1)",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                "0.1528*(to[0]/2-to[1]*bend)+0.0069*to[0]+(hash(1,seed)-0.5)*1.6",
+                "0.1528*(to[1]/2+to[0]*bend)+0.0069*to[1]-(hash(1,seed)-0.5)*1.6"
+              ],
+              [
+                "0.2778*(to[0]/2-to[1]*bend)+0.0278*to[0]+(hash(2,seed)-0.5)*1.6",
+                "0.2778*(to[1]/2+to[0]*bend)+0.0278*to[1]-(hash(2,seed)-0.5)*1.6"
+              ],
+              [
+                "0.375*(to[0]/2-to[1]*bend)+0.0625*to[0]+(hash(3,seed)-0.5)*1.6",
+                "0.375*(to[1]/2+to[0]*bend)+0.0625*to[1]-(hash(3,seed)-0.5)*1.6"
+              ],
+              [
+                "0.4444*(to[0]/2-to[1]*bend)+0.1111*to[0]+(hash(4,seed)-0.5)*1.6",
+                "0.4444*(to[1]/2+to[0]*bend)+0.1111*to[1]-(hash(4,seed)-0.5)*1.6"
+              ],
+              [
+                "0.4861*(to[0]/2-to[1]*bend)+0.1736*to[0]+(hash(5,seed)-0.5)*1.6",
+                "0.4861*(to[1]/2+to[0]*bend)+0.1736*to[1]-(hash(5,seed)-0.5)*1.6"
+              ],
+              [
+                "0.5*(to[0]/2-to[1]*bend)+0.25*to[0]+(hash(6,seed)-0.5)*1.6",
+                "0.5*(to[1]/2+to[0]*bend)+0.25*to[1]-(hash(6,seed)-0.5)*1.6"
+              ],
+              [
+                "0.4861*(to[0]/2-to[1]*bend)+0.3403*to[0]+(hash(7,seed)-0.5)*1.6",
+                "0.4861*(to[1]/2+to[0]*bend)+0.3403*to[1]-(hash(7,seed)-0.5)*1.6"
+              ],
+              [
+                "0.4444*(to[0]/2-to[1]*bend)+0.4444*to[0]+(hash(8,seed)-0.5)*1.6",
+                "0.4444*(to[1]/2+to[0]*bend)+0.4444*to[1]-(hash(8,seed)-0.5)*1.6"
+              ],
+              [
+                "0.375*(to[0]/2-to[1]*bend)+0.5625*to[0]+(hash(9,seed)-0.5)*1.6",
+                "0.375*(to[1]/2+to[0]*bend)+0.5625*to[1]-(hash(9,seed)-0.5)*1.6"
+              ],
+              [
+                "0.2778*(to[0]/2-to[1]*bend)+0.6944*to[0]+(hash(10,seed)-0.5)*1.6",
+                "0.2778*(to[1]/2+to[0]*bend)+0.6944*to[1]-(hash(10,seed)-0.5)*1.6"
+              ],
+              [
+                "0.1528*(to[0]/2-to[1]*bend)+0.8403*to[0]+(hash(11,seed)-0.5)*1.6",
+                "0.1528*(to[1]/2+to[0]*bend)+0.8403*to[1]-(hash(11,seed)-0.5)*1.6"
+              ],
+              [
+                "to[0]",
+                "to[1]"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "=col",
+            "width": "lw",
+            "cap": "round",
+            "join": "round"
+          }
+        },
+        {
+          "if": "p > 0.05",
+          "use": "sketch-head",
+          "props": {
+            "cx": "to[0]/2 - to[1]*bend",
+            "cy": "to[1]/2 + to[0]*bend",
+            "dx": "to[0]",
+            "dy": "to[1]",
+            "k": "min(p,1)",
+            "head": "head",
+            "col": "=col",
+            "lw": "lw"
+          }
+        }
+      ]
+    },
+    "pencil-line": {
+      "note": "A straight wobbly pencil road from its point to `to`, drawn on with p, with a lighter second pass offset 1 px up-right (the graph scene's pencilLine).",
+      "params": {
+        "to": [
+          280,
+          -180
+        ],
+        "p": 1,
+        "col": "note",
+        "lw": 3,
+        "seed": 1
+      },
+      "children": [
+        {
+          "if": "p > 0",
+          "shape": {
+            "kind": "line",
+            "progress": "clamp(p,0,1)",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                "to[0]*0.0714+(hash(seed,1)-0.5)*2.2",
+                "to[1]*0.0714-(hash(seed,1)-0.5)*2.2"
+              ],
+              [
+                "to[0]*0.1429+(hash(seed,2)-0.5)*2.2",
+                "to[1]*0.1429-(hash(seed,2)-0.5)*2.2"
+              ],
+              [
+                "to[0]*0.2143+(hash(seed,3)-0.5)*2.2",
+                "to[1]*0.2143-(hash(seed,3)-0.5)*2.2"
+              ],
+              [
+                "to[0]*0.2857+(hash(seed,4)-0.5)*2.2",
+                "to[1]*0.2857-(hash(seed,4)-0.5)*2.2"
+              ],
+              [
+                "to[0]*0.3571+(hash(seed,5)-0.5)*2.2",
+                "to[1]*0.3571-(hash(seed,5)-0.5)*2.2"
+              ],
+              [
+                "to[0]*0.4286+(hash(seed,6)-0.5)*2.2",
+                "to[1]*0.4286-(hash(seed,6)-0.5)*2.2"
+              ],
+              [
+                "to[0]*0.5+(hash(seed,7)-0.5)*2.2",
+                "to[1]*0.5-(hash(seed,7)-0.5)*2.2"
+              ],
+              [
+                "to[0]*0.5714+(hash(seed,8)-0.5)*2.2",
+                "to[1]*0.5714-(hash(seed,8)-0.5)*2.2"
+              ],
+              [
+                "to[0]*0.6429+(hash(seed,9)-0.5)*2.2",
+                "to[1]*0.6429-(hash(seed,9)-0.5)*2.2"
+              ],
+              [
+                "to[0]*0.7143+(hash(seed,10)-0.5)*2.2",
+                "to[1]*0.7143-(hash(seed,10)-0.5)*2.2"
+              ],
+              [
+                "to[0]*0.7857+(hash(seed,11)-0.5)*2.2",
+                "to[1]*0.7857-(hash(seed,11)-0.5)*2.2"
+              ],
+              [
+                "to[0]*0.8571+(hash(seed,12)-0.5)*2.2",
+                "to[1]*0.8571-(hash(seed,12)-0.5)*2.2"
+              ],
+              [
+                "to[0]*0.9286+(hash(seed,13)-0.5)*2.2",
+                "to[1]*0.9286-(hash(seed,13)-0.5)*2.2"
+              ],
+              [
+                "to[0]",
+                "to[1]"
+              ]
+            ],
+            "layers": [
+              {
+                "stroke": "=col",
+                "width": "lw"
+              },
+              {
+                "stroke": "=col",
+                "width": "lw*0.5",
+                "offset": [
+                  1,
+                  -1
+                ],
+                "alpha": 0.4
+              }
+            ]
+          },
+          "style": {
+            "cap": "round",
+            "join": "round"
+          }
+        }
+      ]
+    },
+    "buddy": {
+      "note": "The chalk box character standing with its feet on its point (the look's buddy). It has a sage smudge under it, two pencil legs, a bobbing cell body with blinking eyes and a mouth. perk 0..1 lifts it, makes it smile and adds sage perk marks; look -1..1 turns its eyes. Scale the entity for sc.",
+      "params": {
+        "perk": 0,
+        "look": 0,
+        "fill": "chalk"
+      },
+      "children": [
+        {
+          "use": "smudge",
+          "at": [
+            0,
+            4
+          ],
+          "props": {
+            "w": 150
+          }
+        },
+        {
+          "note": "legs",
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "M",
+                -28,
+                "-18 - perk*14"
+              ],
+              [
+                "L",
+                -30,
+                0
+              ],
+              [
+                "M",
+                28,
+                "-18 - perk*14"
+              ],
+              [
+                "L",
+                31,
+                0
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "chalk",
+            "width": 3,
+            "cap": "round"
+          }
+        },
+        {
+          "note": "body",
+          "use": "cell",
+          "at": [
+            0,
+            "-77 - perk*20 + sin(t*2.4)*3"
+          ],
+          "props": {
+            "w": 150,
+            "h": "118 + perk*12",
+            "fill": "=fill",
+            "r": 34,
+            "seed": 17
+          }
+        },
+        {
+          "note": "eyes, blinking",
+          "at": [
+            "-30 + look*7",
+            "-89 - perk*24 + sin(t*2.4)*3"
+          ],
+          "shape": {
+            "kind": "ellipse",
+            "plane": "screen",
+            "rx": 7,
+            "ry": "7*(fract(t*0.55) > 0.96 ? 0.15 : 1) + perk*1.5"
+          },
+          "style": {
+            "fill": "ind"
+          }
+        },
+        {
+          "at": [
+            "30 + look*7",
+            "-89 - perk*24 + sin(t*2.4)*3"
+          ],
+          "shape": {
+            "kind": "ellipse",
+            "plane": "screen",
+            "rx": 7,
+            "ry": "7*(fract(t*0.55) > 0.96 ? 0.15 : 1) + perk*1.5"
+          },
+          "style": {
+            "fill": "ind"
+          }
+        },
+        {
+          "note": "mouth",
+          "at": [
+            0,
+            "-77 - perk*20 + sin(t*2.4)*3"
+          ],
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "M",
+                "-14 + look*5",
+                16
+              ],
+              [
+                "Q",
+                "look*5",
+                "20 + perk*12",
+                "14 + look*5",
+                16
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "ind",
+            "width": 3,
+            "cap": "round"
+          }
+        },
+        {
+          "note": "perk marks",
+          "if": "perk > 0.05",
+          "at": [
+            0,
+            "-77 - perk*20 + sin(t*2.4)*3"
+          ],
+          "opacity": "clamp(perk*1.5, 0, 1)",
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "M",
+                -55.8,
+                "-56 - 0.7457*(6 + 6*perk)"
+              ],
+              [
+                "L",
+                "-55.8 - 0.6663*(10 + 10*perk)",
+                "-56 - 0.7457*(16 + 16*perk)"
+              ],
+              [
+                "M",
+                0,
+                "-74 - (6 + 6*perk)"
+              ],
+              [
+                "L",
+                0,
+                "-74 - (16 + 16*perk)"
+              ],
+              [
+                "M",
+                55.8,
+                "-56 - 0.7446*(6 + 6*perk)"
+              ],
+              [
+                "L",
+                "55.8 + 0.6675*(10 + 10*perk)",
+                "-56 - 0.7446*(16 + 16*perk)"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "note",
+            "width": 3,
+            "cap": "round"
+          }
+        }
+      ]
+    },
+    "heart": {
+      "note": "A small pencil heart centred on its point (the shelf scene's heart). It is dark green with sage hatching and a chalk outline. Scale the entity for sc.",
+      "params": {},
+      "children": [
+        {
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "M",
+                0,
+                14
+              ],
+              [
+                "C",
+                -26,
+                -4,
+                -16,
+                -26,
+                0,
+                -12
+              ],
+              [
+                "C",
+                16,
+                -26,
+                26,
+                -4,
+                0,
+                14
+              ],
+              [
+                "Z"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "chip"
+          }
+        },
+        {
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "M",
+                0,
+                14
+              ],
+              [
+                "C",
+                -26,
+                -4,
+                -16,
+                -26,
+                0,
+                -12
+              ],
+              [
+                "C",
+                16,
+                -26,
+                26,
+                -4,
+                0,
+                14
+              ],
+              [
+                "Z"
+              ]
+            ]
+          },
+          "style": {
+            "fill": {
+              "pattern": "hatch",
+              "col": "note",
+              "gap": 4,
+              "lw": 1.6,
+              "angle": -0.9
+            },
+            "stroke": "chalk",
+            "width": 2.4,
+            "join": "round"
+          }
+        }
+      ]
+    },
+    "card-icon": {
+      "note": "A dark pencil icon drawn on a card (the shelf scene's drawIcon). k picks it: 'o' ring, '^' triangle, '#' wobbly square, '~' wave. Scale the entity for sc.",
+      "params": {
+        "k": "o"
+      },
+      "children": [
+        {
+          "if": "k == 'o'",
+          "shape": {
+            "kind": "circle",
+            "r": 24
+          },
+          "style": {
+            "stroke": "ind",
+            "width": 4
+          }
+        },
+        {
+          "if": "k == '^'",
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "M",
+                -26,
+                20
+              ],
+              [
+                "L",
+                0,
+                -24
+              ],
+              [
+                "L",
+                26,
+                20
+              ],
+              [
+                "Z"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "ind",
+            "width": 4,
+            "cap": "round",
+            "join": "round"
+          }
+        },
+        {
+          "if": "k == '#'",
+          "use": "wob",
+          "props": {
+            "w": 46,
+            "h": 46,
+            "r": 6,
+            "seed": 5,
+            "j": 1,
+            "stroke": "ind",
+            "width": 4
+          }
+        },
+        {
+          "if": "k == '~'",
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "M",
+                -30,
+                0
+              ],
+              [
+                "Q",
+                -15,
+                -22,
+                0,
+                0
+              ],
+              [
+                "Q",
+                15,
+                22,
+                30,
+                0
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "ind",
+            "width": 4,
+            "cap": "round",
+            "join": "round"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2273 @@
+{
+  "id": "clay-mascots-lavender-pistachio-v1",
+  "name": "Clay Mascots · Lavender Pistachio",
+  "source": {
+    "look": "clay-mascots-lavender-pistachio",
+    "version": "v1"
+  },
+  "palette": {
+    "bg": "#ECE8F3",
+    "bg2": "#F6F4FA",
+    "ink": "#4B4466",
+    "ind": "#DCD6E8",
+    "muted": "#8D86A6",
+    "dim": "#D2CCDF",
+    "shadow": "#C6BED8",
+    "deep": "#1D1A26",
+    "accent": "#6E55E6",
+    "warn": "#4B4466",
+    "mascot": "#6E55E6",
+    "prop": "#DCD6E8",
+    "card": "#4B4466",
+    "partner": "#F3DC8E",
+    "right": "#A9D9A0",
+    "chip": "#1D1A26",
+    "groove": "#D2CCDF",
+    "occl": "#B3AAC9",
+    "star": "#9280EC",
+    "violet2": "#8B77EB",
+    "termOn": "#9A88EE",
+    "qShade": "#403A56",
+    "sky": "#E2DEE9",
+    "floor2": "#E8E4EF"
+  },
+  "fonts": {
+    "display": "\"DM Sans Variable\", sans-serif",
+    "mono": "\"JetBrains Mono\", monospace",
+    "weight": 800
+  },
+  "radius": 22,
+  "kit": {
+    "shadow": true
+  },
+  "backdrop": "#1D1A26",
+  "camera": {
+    "projection": "flat"
+  },
+  "shadows": {
+    "cast": {
+      "color": "occl",
+      "blur": 12,
+      "alpha": 0.5
+    }
+  },
+  "materials": {},
+  "background": [
+    {
+      "note": "studio wall: a touch darker at the top, easing to the paper at the horizon",
+      "shape": {
+        "kind": "rect",
+        "w": 1600,
+        "h": 900,
+        "align": "top-left"
+      },
+      "style": {
+        "fill": {
+          "stops": [
+            [
+              0,
+              "sky"
+            ],
+            [
+              1,
+              "bg"
+            ]
+          ],
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            0.7444
+          ],
+          "axis": "y"
+        }
+      }
+    },
+    {
+      "note": "seamless floor with a soft curved horizon (the curve masks the floor gradient)",
+      "shape": {
+        "kind": "path",
+        "d": [
+          [
+            "M",
+            0,
+            650
+          ],
+          [
+            "Q",
+            800,
+            560,
+            1600,
+            650
+          ],
+          [
+            "L",
+            1600,
+            900
+          ],
+          [
+            "L",
+            0,
+            900
+          ],
+          [
+            "Z"
+          ]
+        ]
+      },
+      "mask": true,
+      "children": [
+        {
+          "at": [
+            0,
+            580
+          ],
+          "shape": {
+            "kind": "rect",
+            "w": 1600,
+            "h": 320,
+            "align": "top-left"
+          },
+          "style": {
+            "fill": {
+              "stops": [
+                [
+                  0,
+                  "rgba(246,244,250,0)"
+                ],
+                [
+                  0.18,
+                  "bg2"
+                ],
+                [
+                  1,
+                  "floor2"
+                ]
+              ],
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                0,
+                1
+              ],
+              "axis": "y"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "note": "drifting soft key light, top left",
+      "at": [
+        "520 + sin(t*0.25)*60",
+        "260 + cos(t*0.2)*30"
+      ],
+      "shape": {
+        "kind": "circle",
+        "r": 700
+      },
+      "style": {
+        "fill": {
+          "stops": [
+            [
+              0,
+              "rgba(255,255,255,0.35)"
+            ],
+            [
+              1,
+              "rgba(255,255,255,0)"
+            ]
+          ],
+          "radial": {
+            "at": [
+              0.5,
+              0.5
+            ],
+            "r0": 0,
+            "r1": 0.5
+          }
+        }
+      }
+    },
+    {
+      "note": "gentle studio falloff toward the edges",
+      "shape": {
+        "kind": "rect",
+        "w": 1600,
+        "h": 900,
+        "align": "top-left"
+      },
+      "style": {
+        "fill": {
+          "stops": [
+            [
+              0,
+              "rgba(198,190,216,0)"
+            ],
+            [
+              1,
+              "rgba(198,190,216,0.45)"
+            ]
+          ],
+          "radial": {
+            "at": [
+              0.5,
+              0.55
+            ],
+            "r0": 0.1875,
+            "r1": 0.625
+          }
+        }
+      }
+    }
+  ],
+  "prefabs": {
+    "carried-card": {
+      "note": "A mini card being carried, then laid on the desk (the scene's cardState 'onto the desk' step). x, y and rot are where it would be without the desk step. From 6.15 + slot*0.05 it arcs (lift 50) onto the desk stack at deskX, deskTop - 11 - slot*22 over 0.35 s (eout), straightening and flattening as it goes. A faint floor pool on the floor line follows its x and is gone halfway down.",
+      "params": {
+        "x": 0,
+        "y": 0,
+        "rot": 0,
+        "sc": 1,
+        "slot": 0,
+        "q": 0,
+        "floor": 702,
+        "deskX": 1110,
+        "deskTop": 540
+      },
+      "anchors": {},
+      "children": [
+        {
+          "note": "faint floor pool under the floating card",
+          "if": "sc > 0 && eout(seg(t, 6.15 + slot*0.05, 6.5 + slot*0.05)) < 0.5",
+          "use": "contact",
+          "at": [
+            "x*(1 - eout(seg(t, 6.15 + slot*0.05, 6.5 + slot*0.05))) + deskX*eout(seg(t, 6.15 + slot*0.05, 6.5 + slot*0.05))",
+            "floor"
+          ],
+          "props": {
+            "w": 60,
+            "k": "0.25*(1 - 2*eout(seg(t, 6.15 + slot*0.05, 6.5 + slot*0.05)))"
+          }
+        },
+        {
+          "note": "the card itself",
+          "use": "mini-card",
+          "at": [
+            "x*(1 - eout(seg(t, 6.15 + slot*0.05, 6.5 + slot*0.05))) + deskX*eout(seg(t, 6.15 + slot*0.05, 6.5 + slot*0.05))",
+            "pow(1 - eout(seg(t, 6.15 + slot*0.05, 6.5 + slot*0.05)), 2)*y + 2*(1 - eout(seg(t, 6.15 + slot*0.05, 6.5 + slot*0.05)))*eout(seg(t, 6.15 + slot*0.05, 6.5 + slot*0.05))*(min(y, deskTop - 11 - slot*22) - 50) + pow(eout(seg(t, 6.15 + slot*0.05, 6.5 + slot*0.05)), 2)*(deskTop - 11 - slot*22)"
+          ],
+          "props": {
+            "sc": "sc",
+            "rot": "lerp(rot, 0, eout(seg(t, 6.15 + slot*0.05, 6.5 + slot*0.05)))",
+            "flat": "eout(seg(t, 6.15 + slot*0.05, 6.5 + slot*0.05))",
+            "q": "q"
+          }
+        }
+      ]
+    },
+    "fetched-card": {
+      "note": "One card of the retrieval choreography. i -1 is the question card the mascot holds from 0.3 s. i 0–2 are the retrieved cards: each pops out of its open drawer at 2.45 + i*0.28 and arcs (lift 130) over 0.8 s into a fan beside the mascot, spinning a little, then settles into the held stack from 4.5 s. mx and my are the mascot's centre, and walk is 1 while it walks. Last, the card is laid on the desk (carried-card).",
+      "params": {
+        "i": -1,
+        "mx": 740,
+        "my": 620,
+        "walk": 0
+      },
+      "children": [
+        {
+          "use": "carried-card",
+          "props": {
+            "x": "i < 0 ? mx + 92 : (t < 3.25 + i*0.28 ? lerp(444, mx + 115 + i*34, eout(seg(t, 2.45 + i*0.28, 3.25 + i*0.28))) : lerp(mx + 115 + i*34, mx + 98 + i*6, eio(seg(t, 4.5, 4.85))))",
+            "y": "i < 0 ? my - 62 : (t < 3.25 + i*0.28 ? pow(1 - eout(seg(t, 2.45 + i*0.28, 3.25 + i*0.28)), 2)*(405 + i*100) + 2*(1 - eout(seg(t, 2.45 + i*0.28, 3.25 + i*0.28)))*eout(seg(t, 2.45 + i*0.28, 3.25 + i*0.28))*(min(405 + i*100, my - 120 - i*46) - 130) + pow(eout(seg(t, 2.45 + i*0.28, 3.25 + i*0.28)), 2)*(my - 120 - i*46) : lerp(my - 120 - i*46, my - 72 - i*10, eio(seg(t, 4.5, 4.85))))",
+            "rot": "i < 0 ? -0.12 + sin(t*3)*0.04*(1 - walk) : (t < 3.25 + i*0.28 ? sin(eout(seg(t, 2.45 + i*0.28, 3.25 + i*0.28))*PI)*0.5*(i % 2 == 1 ? -1 : 1) : lerp(0.12 - i*0.1, -0.12, eio(seg(t, 4.5, 4.85))) + sin(t*3 + i)*0.03*(1 - eio(seg(t, 4.5, 4.85))))",
+            "sc": "i < 0 ? pop(t, 0.3, 0.4) : (t < 2.45 + i*0.28 ? 0 : pop(t, 2.45 + i*0.28, 0.3))",
+            "slot": "i + 1",
+            "q": "i < 0 ? 1 : 0"
+          }
+        }
+      ]
+    },
+    "drop-letter": {
+      "note": "One clay letter of the title dropping onto the floor line (the scene's falling clayType). It falls from y -220 to base over 0.38 s (ein), from 0.1 + k*0.16, stretching slightly (-0.08) as it falls. It squashes (0.18) on landing, then breathes with a 2 px bob. Its contact pool falls with it. Stand the entity at the letter's centre x, y 0.",
+      "params": {
+        "text": "A",
+        "k": 0,
+        "size": 170,
+        "base": 500,
+        "col": "prop"
+      },
+      "anchors": {
+        "foot": [
+          0,
+          500
+        ]
+      },
+      "children": [
+        {
+          "note": "the letter, standing on its baseline: falling, landing, breathing",
+          "if": "t >= 0.1 + k*0.16",
+          "at": [
+            0,
+            "lerp(-220, base, ein(seg(t, 0.1 + k*0.16, 0.48 + k*0.16))) + (t > 0.48 + k*0.16 ? sin(t*2.2 + k)*2 : 0)"
+          ],
+          "anim": [
+            {
+              "land": {
+                "at": "0.48 + k*0.16",
+                "k": 0.18
+              }
+            }
+          ],
+          "use": "clay-type",
+          "props": {
+            "text": "=text",
+            "size": "size",
+            "col": "=col",
+            "sq": "t < 0.48 + k*0.16 ? -0.08*ein(seg(t, 0.1 + k*0.16, 0.48 + k*0.16)) : 0",
+            "align": "center",
+            "a": 1
+          }
+        }
+      ]
+    },
+    "marcher": {
+      "note": "One small mascot marching in from the right (the scene's per-character walk). It enters at 2 + i*0.1 from x 1780 + i*60 and eases out to 800 + (i-2)*150 by 3.3 + i*0.05. While walking it hops (|sin| × 16), wiggles its body, looks left and trails faint muted speed lines. It lands with a squash (0.15) from its feet, then idles with a bob, looking around. The hero (hero 1) is 1.12× larger and waves its arm from 3.6 s. It blinks every 2.3 s.",
+      "params": {
+        "i": 0,
+        "col": "prop",
+        "tone": 0,
+        "hero": 0,
+        "row": 700
+      },
+      "children": [
+        {
+          "note": "feet point: the landing squash is taken from here",
+          "if": "t >= 2 + i*0.1",
+          "at": [
+            "lerp(1780 + i*60, 800 + (i - 2)*150, eout(seg(t, 2 + i*0.1, 3.3 + i*0.05)))",
+            "row - (t < 3.3 + i*0.05 ? abs(sin(t*13 + i*1.3))*16 : 0) + (t < 3.3 + i*0.05 ? 0 : sin(t*3 + i)*2) + 82*(hero ? 0.616 : 0.55)"
+          ],
+          "anim": [
+            {
+              "land": {
+                "at": "3.3 + i*0.05",
+                "k": 0.15
+              }
+            }
+          ],
+          "children": [
+            {
+              "note": "the character",
+              "use": "mascot",
+              "at": [
+                0,
+                "-82*(hero ? 0.616 : 0.55)"
+              ],
+              "props": {
+                "sc": "hero ? 0.616 : 0.55",
+                "col": "=col",
+                "tone": "tone",
+                "look": "t < 3.3 + i*0.05 ? -0.8 : (hero ? 0 : lerp(-0.3, 0.3, i/4)*(1 - sin(t*1.5)*0.3))",
+                "lookY": 0,
+                "blink": "max(0, 1 - abs((t + i*0.37) % 2.3 - 2.1)*12)",
+                "sq": "t < 3.3 + i*0.05 ? sin(t*26 + i*2.6)*0.04 : 0",
+                "arm": "(hero && t > 3.6) ? clamp((t - 3.6)/0.25, 0, 1)*(0.75 + 0.25*sin((t - 3.6)*14)) : 0",
+                "armSide": 1,
+                "a": 1
+              }
+            }
+          ]
+        },
+        {
+          "note": "speed lines trailing to its right while it walks",
+          "if": "t > 2.1 + i*0.1 && t < 3.3 + i*0.05",
+          "at": [
+            "lerp(1780 + i*60, 800 + (i - 2)*150, eout(seg(t, 2 + i*0.1, 3.3 + i*0.05))) + 60",
+            "row - 20 - abs(sin(t*13 + i*1.3))*16"
+          ],
+          "use": "streaks",
+          "props": {
+            "dir": -1,
+            "a": "0.25*(1 - eout(seg(t, 2 + i*0.1, 3.3 + i*0.05)))",
+            "len": 90,
+            "col": "muted"
+          }
+        }
+      ]
+    },
+    "chip-sized": {
+      "note": "The look's chip with its text width given as tw, in mono advance (0.6 em per character): a near-black rounded label chip led by a violet ✦, in pale lilac mono. It has a soft lilac offset shadow and is anchored at the point by align. sc scales it from its centre.",
+      "params": {
+        "text": "LABEL",
+        "sc": 1,
+        "size": 26,
+        "align": "left",
+        "a": 1,
+        "tw": "textw(text, size, 500, 1)"
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "opacity": "a",
+          "at": [
+            "(align == 'left' ? 1 : (align == 'right' ? -1 : 0))*(tw + size*2.4)/2*sc",
+            0
+          ],
+          "scale": "sc",
+          "children": [
+            {
+              "note": "soft lilac shadow",
+              "at": [
+                4,
+                6
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": "tw + size*2.4",
+                "h": "size*1.9",
+                "r": "size*0.95"
+              },
+              "style": {
+                "fill": "rgba(179,170,201,0.45)"
+              }
+            },
+            {
+              "note": "the chip",
+              "shape": {
+                "kind": "rect",
+                "w": "tw + size*2.4",
+                "h": "size*1.9",
+                "r": "size*0.95"
+              },
+              "style": {
+                "fill": "chip"
+              }
+            },
+            {
+              "note": "violet star",
+              "at": [
+                "-(tw + size*2.4)/2 + size*0.65",
+                1
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "✦",
+                "size": "size",
+                "weight": 500,
+                "font": "mono",
+                "align": "left",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "star"
+              }
+            },
+            {
+              "note": "label",
+              "at": [
+                "-(tw + size*2.4)/2 + size*1.75",
+                1
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": "size",
+                "weight": 500,
+                "font": "mono",
+                "align": "left",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "prop"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "word-bead": {
+      "note": "One word bead from the scene: a clay pill in mono 36 with plum ink. It drops 320 px in from t0 (ein over 0.35 s) and fades in over the first third of the fall. It squashes (0.22) on landing, then idles with a small bob. From rollAt it rolls to its cluster over 0.9 s: the entity's own position moves, and the bead adds a wobble here. It squashes again (0.1) when it arrives. Once its cluster's ring (drawing from ringAt) is nearly closed, it turns lit shaded +0.35.",
+      "params": {
+        "text": "CAT",
+        "i": 0,
+        "t0": 1,
+        "rollAt": 2.5,
+        "ringAt": 4,
+        "lit": "right"
+      },
+      "anchors": {
+        "center": [
+          0,
+          0
+        ]
+      },
+      "children": [
+        {
+          "note": "the bead's bottom: wobble, drop and idle bob; it squashes from here on its landings",
+          "if": "t >= t0",
+          "at": [
+            0,
+            "sin(eio(seg(t, rollAt, rollAt + 0.9))*18 + i)*4*sin(eio(seg(t, rollAt, rollAt + 0.9))*PI) - 320*(1 - ein(seg(t, t0, t0 + 0.35))) + sin(t*2.2 + i*1.3)*2.5*seg(t, t0 + 0.35, t0 + 0.65) + 31.5"
+          ],
+          "anim": [
+            {
+              "land": {
+                "at": "t0 + 0.35",
+                "k": 0.22
+              }
+            },
+            {
+              "land": {
+                "at": "rollAt + 0.9",
+                "k": 0.1
+              }
+            }
+          ],
+          "children": [
+            {
+              "note": "the word pill",
+              "use": "tile",
+              "at": [
+                0,
+                -31.5
+              ],
+              "props": {
+                "text": "=text",
+                "size": 36,
+                "sc": 1,
+                "col": "=eout(seg(t, ringAt, ringAt + 0.8)) > 0.95 ? lit : 'prop'",
+                "tone": "eout(seg(t, ringAt, ringAt + 0.8)) > 0.95 ? 0.35 : 0",
+                "txt": "card",
+                "a": "clamp(ein(seg(t, t0, t0 + 0.35))*3, 0, 1)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "guess-option": {
+      "note": "One candidate next word (the scene's per-option bar and tile). A clay bar rises from the base line to ht, and below it the word pill rises 80 px and pops in. With hot, the bar and pill turn violet at hotAt and a violet burst marks the bar's top. The pill squashes from its bottom by landK at hotAt. It leaves at goneAt, when it flies off as its own entity.",
+      "params": {
+        "text": "word",
+        "ht": 100,
+        "t0": 1.5,
+        "hot": 0,
+        "hotAt": 3.5,
+        "goneAt": 99,
+        "base": 735,
+        "pillY": 790,
+        "landK": 0
+      },
+      "anchors": {
+        "pill": [
+          0,
+          790
+        ]
+      },
+      "children": [
+        {
+          "note": "the bar, growing, and gently breathing when hot",
+          "if": "pop(t, t0, 0.45) > 0",
+          "use": "bar",
+          "at": [
+            0,
+            "base"
+          ],
+          "props": {
+            "w": 74,
+            "h": "ht*eout(seg(t, t0 + 0.2, t0 + 1))*(1 + (hot ? 0.03*sin(t*3) : 0))",
+            "col": "=(hot && t >= hotAt) ? 'mascot' : 'prop'"
+          }
+        },
+        {
+          "note": "violet burst over the winning bar's top",
+          "if": "hot && t >= hotAt",
+          "use": "burst",
+          "at": [
+            0,
+            "base - ht*eout(seg(t, t0 + 0.2, t0 + 1))*(1 + 0.03*sin(t*3)) - 20"
+          ],
+          "props": {
+            "at": "hotAt",
+            "n": 8,
+            "r": 60,
+            "col": "mascot"
+          }
+        },
+        {
+          "note": "the word pill's bottom, rising 80 px into place as it pops; it squashes from here",
+          "if": "t < goneAt",
+          "at": [
+            0,
+            "pillY + 29 + (1 - eout(seg(t, t0, t0 + 0.5)))*80"
+          ],
+          "anim": [
+            {
+              "land": {
+                "at": "hotAt",
+                "k": "landK"
+              }
+            }
+          ],
+          "children": [
+            {
+              "use": "tile",
+              "at": [
+                0,
+                -29
+              ],
+              "props": {
+                "text": "=text",
+                "size": 30,
+                "w": 140,
+                "h": 58,
+                "sc": "pop(t, t0, 0.45)",
+                "col": "=(hot && t >= hotAt) ? 'mascot' : 'prop'",
+                "txt": "=(hot && t >= hotAt) ? 'bg2' : 'ink'"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "note": "Soft lilac occlusion pool on the floor (the look's contact helper). It is a radial pool w*0.62 wide, flattened to a fifth of its height, set w*0.07 right and 3 px below the point. k is its strength.",
+      "params": {
+        "w": 100,
+        "k": 1
+      },
+      "children": [
+        {
+          "if": "w > 0 && k > 0",
+          "at": [
+            "w*0.07",
+            3
+          ],
+          "scale": [
+            1,
+            0.2
+          ],
+          "opacity": "k",
+          "shape": {
+            "kind": "circle",
+            "r": "w*0.62"
+          },
+          "style": {
+            "fill": {
+              "stops": [
+                [
+                  0,
+                  "rgba(179,170,201,0.75)"
+                ],
+                [
+                  0.55,
+                  "rgba(179,170,201,0.35)"
+                ],
+                [
+                  1,
+                  "rgba(179,170,201,0)"
+                ]
+              ],
+              "radial": {
+                "at": [
+                  0.5,
+                  0.5
+                ],
+                "r0": 0,
+                "r1": 0.5
+              }
+            }
+          }
+        }
+      ]
+    },
+    "clay": {
+      "note": "A matte clay rounded box centred on its point (the look's clay helper). It has a diagonal key-light gradient, a lighter top rim and darker underside, side bevels and a contact pool. It squashes (sq) and scales (sc) from its bottom centre and turns by rot. tone and tone2 shade col toward white (+) or near-black plum (−), as shade(col, k) did. A shaded colour (tone ≠ 0, or raw = 1) gets the original's diagonal running from dark grey through the colour to near-black, as shade() on an already-shaded colour did.",
+      "params": {
+        "w": 100,
+        "h": 100,
+        "col": "prop",
+        "tone": 0,
+        "tone2": 0,
+        "raw": 0,
+        "r": 22,
+        "sc": 1,
+        "sq": 0,
+        "rot": 0,
+        "a": 1,
+        "shadow": 1
+      },
+      "children": [
+        {
+          "if": "sc > 0 && a > 0",
+          "opacity": "a",
+          "at": [
+            0,
+            "h/2*sc"
+          ],
+          "children": [
+            {
+              "if": "shadow",
+              "use": "contact",
+              "props": {
+                "w": "w*sc*(1+sq)",
+                "k": 1
+              }
+            },
+            {
+              "rotate": "rot",
+              "scale": [
+                "sc*(1+sq)",
+                "sc*(1-sq)"
+              ],
+              "children": [
+                {
+                  "at": [
+                    0,
+                    "-h/2"
+                  ],
+                  "children": [
+                    {
+                      "note": "the clay",
+                      "shape": {
+                        "kind": "rect",
+                        "w": "w",
+                        "h": "h",
+                        "r": "max(0, min(r, min(w, h)/2))"
+                      },
+                      "style": {
+                        "fill": "=col"
+                      }
+                    },
+                    {
+                      "if": "tone > 0",
+                      "shape": {
+                        "kind": "rect",
+                        "w": "w",
+                        "h": "h",
+                        "r": "max(0, min(r, min(w, h)/2))"
+                      },
+                      "style": {
+                        "fill": "#FFFFFF",
+                        "alpha": "min(1, tone)"
+                      }
+                    },
+                    {
+                      "if": "tone < 0",
+                      "shape": {
+                        "kind": "rect",
+                        "w": "w",
+                        "h": "h",
+                        "r": "max(0, min(r, min(w, h)/2))"
+                      },
+                      "style": {
+                        "fill": "deep",
+                        "alpha": "min(1, -tone)"
+                      }
+                    },
+                    {
+                      "if": "tone2 > 0",
+                      "shape": {
+                        "kind": "rect",
+                        "w": "w",
+                        "h": "h",
+                        "r": "max(0, min(r, min(w, h)/2))"
+                      },
+                      "style": {
+                        "fill": "#FFFFFF",
+                        "alpha": "min(1, tone2)"
+                      }
+                    },
+                    {
+                      "if": "tone2 < 0",
+                      "shape": {
+                        "kind": "rect",
+                        "w": "w",
+                        "h": "h",
+                        "r": "max(0, min(r, min(w, h)/2))"
+                      },
+                      "style": {
+                        "fill": "deep",
+                        "alpha": "min(1, -tone2)"
+                      }
+                    },
+                    {
+                      "note": "key light across the form, top left to bottom right",
+                      "if": "abs(tone) + abs(tone2) + raw <= 0",
+                      "shape": {
+                        "kind": "rect",
+                        "w": "w",
+                        "h": "h",
+                        "r": "max(0, min(r, min(w, h)/2))"
+                      },
+                      "style": {
+                        "fill": {
+                          "stops": [
+                            [
+                              0,
+                              "rgba(255,255,255,0.16)"
+                            ],
+                            [
+                              0.5,
+                              "rgba(255,255,255,0)"
+                            ],
+                            [
+                              0.5,
+                              "rgba(29,26,38,0)"
+                            ],
+                            [
+                              1,
+                              "rgba(29,26,38,0.1)"
+                            ]
+                          ],
+                          "from": [
+                            0,
+                            0
+                          ],
+                          "to": [
+                            1,
+                            1
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "note": "a shaded colour's diagonal: dark grey, the colour, near-black",
+                      "if": "abs(tone) + abs(tone2) + raw > 0",
+                      "shape": {
+                        "kind": "rect",
+                        "w": "w",
+                        "h": "h",
+                        "r": "max(0, min(r, min(w, h)/2))"
+                      },
+                      "style": {
+                        "fill": {
+                          "stops": [
+                            [
+                              0,
+                              "rgba(41,41,41,1)"
+                            ],
+                            [
+                              0.5,
+                              "rgba(41,41,41,0)"
+                            ],
+                            [
+                              0.5,
+                              "rgba(3,3,4,0)"
+                            ],
+                            [
+                              1,
+                              "rgba(3,3,4,1)"
+                            ]
+                          ],
+                          "from": [
+                            0,
+                            0
+                          ],
+                          "to": [
+                            1,
+                            1
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "note": "fat bevel: lighter rim on top, darker underside",
+                      "shape": {
+                        "kind": "rect",
+                        "w": "w",
+                        "h": "h",
+                        "r": "max(0, min(r, min(w, h)/2))"
+                      },
+                      "style": {
+                        "fill": {
+                          "stops": [
+                            [
+                              0,
+                              "rgba(255,255,255,0.38)"
+                            ],
+                            [
+                              "min(0.3, 14/h)",
+                              "rgba(255,255,255,0)"
+                            ],
+                            [
+                              "max(0.7, 1 - 18/h)",
+                              "rgba(29,26,38,0)"
+                            ],
+                            [
+                              1,
+                              "rgba(29,26,38,0.2)"
+                            ]
+                          ],
+                          "from": [
+                            0,
+                            0
+                          ],
+                          "to": [
+                            0,
+                            1
+                          ],
+                          "axis": "y"
+                        }
+                      }
+                    },
+                    {
+                      "note": "side bevels",
+                      "shape": {
+                        "kind": "rect",
+                        "w": "w",
+                        "h": "h",
+                        "r": "max(0, min(r, min(w, h)/2))"
+                      },
+                      "style": {
+                        "fill": {
+                          "stops": [
+                            [
+                              0,
+                              "rgba(255,255,255,0.12)"
+                            ],
+                            [
+                              0.12,
+                              "rgba(255,255,255,0)"
+                            ],
+                            [
+                              0.88,
+                              "rgba(29,26,38,0)"
+                            ],
+                            [
+                              1,
+                              "rgba(29,26,38,0.12)"
+                            ]
+                          ],
+                          "from": [
+                            0,
+                            0
+                          ],
+                          "to": [
+                            1,
+                            0
+                          ],
+                          "axis": "x"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "groove": {
+      "note": "An inset line pressed into clay (the look's groove helper), from the point to (dx, dy). It has a white lip 2 px below and a round-capped stroke of base shaded −0.18. A pre-shaded base (tone ≠ 0, as shade(base, tone) passed in) comes out near-black, as in the original.",
+      "params": {
+        "dx": 100,
+        "dy": 0,
+        "base": "prop",
+        "tone": 0,
+        "lw": 6
+      },
+      "children": [
+        {
+          "note": "white lip",
+          "shape": {
+            "kind": "line",
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                "dx",
+                "dy + 2"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "rgba(255,255,255,0.3)",
+            "width": "lw",
+            "cap": "round"
+          }
+        },
+        {
+          "if": "abs(tone) <= 0",
+          "shape": {
+            "kind": "line",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                "dx",
+                "dy"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "=base",
+            "width": "lw",
+            "cap": "round"
+          }
+        },
+        {
+          "if": "abs(tone) <= 0",
+          "note": "the groove's darker floor",
+          "shape": {
+            "kind": "line",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                "dx",
+                "dy"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "deep",
+            "width": "lw",
+            "cap": "round",
+            "alpha": 0.18
+          }
+        },
+        {
+          "if": "abs(tone) > 0",
+          "note": "near-black groove of a pre-shaded base",
+          "shape": {
+            "kind": "line",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                "dx",
+                "dy"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "#050507",
+            "width": "lw",
+            "cap": "round"
+          }
+        }
+      ]
+    },
+    "mascot": {
+      "note": "The chunky box character centred on its point (the look's mascot helper). It is a 130 × 120 clay body (r 34) on two dark-shaded feet, with an arm nub and an occlusion pool. Its near-black oval eyes follow look/lookY and close with blink. arm 0..1 raises the arm on armSide; sq squashes from the base, sc scales. tone shades the body colour as shade(col, tone) did.",
+      "params": {
+        "sc": 1,
+        "col": "mascot",
+        "tone": 0,
+        "look": 0,
+        "lookY": 0,
+        "blink": 0,
+        "sq": 0,
+        "arm": 0,
+        "armSide": 1,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "opacity": "a",
+          "scale": "sc",
+          "children": [
+            {
+              "note": "occlusion pool",
+              "use": "contact",
+              "at": [
+                0,
+                82
+              ],
+              "props": {
+                "w": 150,
+                "k": 1.1
+              }
+            },
+            {
+              "note": "left foot",
+              "use": "clay",
+              "at": [
+                -30,
+                71
+              ],
+              "props": {
+                "w": 36,
+                "h": 24,
+                "col": "=abs(tone) > 0 ? '#050507' : col",
+                "tone": "abs(tone) > 0 ? 0 : -0.18",
+                "raw": 1,
+                "r": 12,
+                "shadow": 0
+              }
+            },
+            {
+              "note": "right foot",
+              "use": "clay",
+              "at": [
+                30,
+                71
+              ],
+              "props": {
+                "w": 36,
+                "h": 24,
+                "col": "=abs(tone) > 0 ? '#050507' : col",
+                "tone": "abs(tone) > 0 ? 0 : -0.18",
+                "raw": 1,
+                "r": 12,
+                "shadow": 0
+              }
+            },
+            {
+              "note": "body, squashing from its base",
+              "at": [
+                0,
+                60
+              ],
+              "scale": [
+                "1 + sq",
+                "1 - sq"
+              ],
+              "children": [
+                {
+                  "note": "arm nub",
+                  "at": [
+                    "armSide*65",
+                    -52
+                  ],
+                  "rotate": "armSide*(-0.3 - arm*1.9)",
+                  "children": [
+                    {
+                      "use": "clay",
+                      "at": [
+                        "armSide*10",
+                        0
+                      ],
+                      "props": {
+                        "w": 22,
+                        "h": 44,
+                        "col": "=abs(tone) > 0 ? '#020202' : col",
+                        "tone": "abs(tone) > 0 ? 0 : -0.06",
+                        "raw": 1,
+                        "r": 11,
+                        "shadow": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "note": "the box body",
+                  "use": "clay",
+                  "at": [
+                    0,
+                    -60
+                  ],
+                  "props": {
+                    "w": 130,
+                    "h": 120,
+                    "col": "=col",
+                    "tone": "tone",
+                    "r": 34,
+                    "shadow": 0
+                  }
+                },
+                {
+                  "note": "dot eyes",
+                  "repeat": {
+                    "count": 2,
+                    "as": "e"
+                  },
+                  "at": [
+                    "(e*2 - 1)*24 + look*16",
+                    "-72 + lookY*10"
+                  ],
+                  "shape": {
+                    "kind": "ellipse",
+                    "plane": "screen",
+                    "rx": 9,
+                    "ry": "max(1.5, 13*(1 - clamp(blink, 0, 1)*0.85))"
+                  },
+                  "style": {
+                    "fill": "chip"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "chip": {
+      "note": "A near-black rounded label chip led by a violet ✦ (the look's chip helper), in pale lilac mono. It has a soft lilac offset shadow and is anchored at the point by align (left, center, right). sc scales it from its centre.",
+      "params": {
+        "text": "LABEL",
+        "sc": 1,
+        "size": 26,
+        "align": "left",
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "opacity": "a",
+          "at": [
+            "(align == 'left' ? 1 : (align == 'right' ? -1 : 0))*(textw(text, size, 500, 1) + size*2.4)/2*sc",
+            0
+          ],
+          "scale": "sc",
+          "children": [
+            {
+              "note": "soft lilac shadow",
+              "at": [
+                4,
+                6
+              ],
+              "shape": {
+                "kind": "rect",
+                "w": "textw(text, size, 500, 1) + size*2.4",
+                "h": "size*1.9",
+                "r": "size*0.95"
+              },
+              "style": {
+                "fill": "rgba(179,170,201,0.45)"
+              }
+            },
+            {
+              "note": "the chip",
+              "shape": {
+                "kind": "rect",
+                "w": "textw(text, size, 500, 1) + size*2.4",
+                "h": "size*1.9",
+                "r": "size*0.95"
+              },
+              "style": {
+                "fill": "chip"
+              }
+            },
+            {
+              "note": "violet star",
+              "at": [
+                "-(textw(text, size, 500, 1) + size*2.4)/2 + size*0.65",
+                1
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "✦",
+                "size": "size",
+                "weight": 500,
+                "font": "mono",
+                "align": "left",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "star"
+              }
+            },
+            {
+              "note": "label",
+              "at": [
+                "-(textw(text, size, 500, 1) + size*2.4)/2 + size*1.75",
+                1
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": "size",
+                "weight": 500,
+                "font": "mono",
+                "align": "left",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "prop"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "tile": {
+      "note": "A raised clay word pill centred on its point (the look's tile helper), fully rounded and sized to its word unless w/h are given. Its mono word has a faint white emboss. col (shaded by tone) and txt colour it; sq squashes it on landing, sc pops it, a fades it.",
+      "params": {
+        "text": "word",
+        "sc": 1,
+        "col": "prop",
+        "tone": 0,
+        "txt": "ink",
+        "size": 38,
+        "w": 0,
+        "h": 0,
+        "sq": 0,
+        "a": 1
+      },
+      "children": [
+        {
+          "use": "clay",
+          "props": {
+            "w": "w > 0 ? w : textw(text, size, 500, 1) + size*1.3",
+            "h": "h > 0 ? h : size*1.75",
+            "col": "=col",
+            "tone": "tone",
+            "r": "(h > 0 ? h : size*1.75)/2",
+            "sc": "sc",
+            "sq": "sq",
+            "a": "a"
+          }
+        },
+        {
+          "if": "sc > 0 && a > 0",
+          "opacity": "a",
+          "at": [
+            0,
+            "(h > 0 ? h : size*1.75)/2*sc*sq*0.5"
+          ],
+          "scale": [
+            "sc*(1+sq)",
+            "sc*(1-sq)"
+          ],
+          "children": [
+            {
+              "note": "emboss",
+              "at": [
+                0,
+                3
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": "size",
+                "weight": 500,
+                "font": "mono",
+                "align": "center",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "rgba(255,255,255,0.35)"
+              }
+            },
+            {
+              "at": [
+                0,
+                1
+              ],
+              "shape": {
+                "kind": "text",
+                "text": "=text",
+                "size": "size",
+                "weight": 500,
+                "font": "mono",
+                "align": "center",
+                "baseline": "middle"
+              },
+              "style": {
+                "fill": "=txt"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "bar": {
+      "note": "A clay chart bar standing on its point, the base line (the look's bar helper). It is w wide and h tall with radius min(w/2, 18); nothing is drawn when h ≤ 1.",
+      "params": {
+        "w": 74,
+        "h": 100,
+        "col": "prop",
+        "tone": 0
+      },
+      "children": [
+        {
+          "if": "h > 1",
+          "use": "clay",
+          "at": [
+            0,
+            "-h/2"
+          ],
+          "props": {
+            "w": "w",
+            "h": "h",
+            "col": "=col",
+            "tone": "tone",
+            "r": "min(w/2, 18)"
+          }
+        }
+      ]
+    },
+    "card": {
+      "note": "A clay card, screen or tray centred on its point (the look's card helper). It carries inset placeholder grooves (lines, the last one 60% long) or a faint inset grid of cell size grid. Grooves on plum cards come out near-black, as the original's shaded groove colour did; on other cards they are the card's colour or the groove lilac. sc, rot and sq turn and squash it from its bottom centre.",
+      "params": {
+        "w": 300,
+        "h": 200,
+        "col": "card",
+        "tone": 0,
+        "lines": 0,
+        "grid": 0,
+        "sc": 1,
+        "rot": 0,
+        "a": 1,
+        "sq": 0,
+        "r": 26
+      },
+      "children": [
+        {
+          "use": "clay",
+          "props": {
+            "w": "w",
+            "h": "h",
+            "col": "=col",
+            "tone": "tone",
+            "r": "r",
+            "sc": "sc",
+            "rot": "rot",
+            "a": "a",
+            "sq": "sq"
+          }
+        },
+        {
+          "if": "sc > 0 && a > 0",
+          "opacity": "a",
+          "at": [
+            0,
+            "h/2*sc"
+          ],
+          "rotate": "rot",
+          "scale": [
+            "sc*(1+sq)",
+            "sc*(1-sq)"
+          ],
+          "children": [
+            {
+              "at": [
+                0,
+                "-h/2"
+              ],
+              "children": [
+                {
+                  "note": "placeholder lines",
+                  "repeat": {
+                    "count": "lines",
+                    "as": "i"
+                  },
+                  "use": "groove",
+                  "at": [
+                    "-w/2 + 35",
+                    "-h/2 + 36 + i*30"
+                  ],
+                  "props": {
+                    "dx": "(w - 70)*(i == lines - 1 ? 0.6 : 1)",
+                    "dy": 0,
+                    "base": "=col == 'card' ? 'card' : col",
+                    "tone": "col == 'card' ? 0.4 : tone",
+                    "lw": 10
+                  }
+                },
+                {
+                  "note": "faint inset grid",
+                  "if": "grid > 0",
+                  "opacity": 0.5,
+                  "children": [
+                    {
+                      "repeat": {
+                        "count": "grid > 0 ? ceil((w - 4)/grid) - 1 : 0",
+                        "as": "j"
+                      },
+                      "use": "groove",
+                      "at": [
+                        "-w/2 + grid*(j + 1)",
+                        "-h/2 + 18"
+                      ],
+                      "props": {
+                        "dx": 0,
+                        "dy": "h - 36",
+                        "base": "=col == 'card' ? 'card' : 'groove'",
+                        "tone": "col == 'card' ? 0.12 : 0",
+                        "lw": 2
+                      }
+                    },
+                    {
+                      "repeat": {
+                        "count": "grid > 0 ? ceil((h - 4)/grid) - 1 : 0",
+                        "as": "j"
+                      },
+                      "use": "groove",
+                      "at": [
+                        "-w/2 + 18",
+                        "-h/2 + grid*(j + 1)"
+                      ],
+                      "props": {
+                        "dx": "w - 36",
+                        "dy": 0,
+                        "base": "=col == 'card' ? 'card' : 'groove'",
+                        "tone": "col == 'card' ? 0.12 : 0",
+                        "lw": 2
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "donut": {
+      "note": "A fat clay ring around its point drawing on clockwise from 12 o'clock as p goes 0 → 1 (the look's donut helper). It has a soft lilac shadow offset (6, 9), a darker outer edge and a pale inner rim, all with round ends.",
+      "params": {
+        "r": 100,
+        "p": 1,
+        "col": "right",
+        "lw": 26,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "p > 0",
+          "opacity": "a",
+          "children": [
+            {
+              "note": "shadow",
+              "at": [
+                6,
+                9
+              ],
+              "shape": {
+                "kind": "path",
+                "d": [
+                  [
+                    "A",
+                    0,
+                    0,
+                    "r",
+                    "-PI/2",
+                    "-PI/2 + 2*PI*clamp(p, 0, 1)"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "rgba(179,170,201,0.4)",
+                "width": "lw + 8",
+                "cap": "round"
+              }
+            },
+            {
+              "note": "the ring",
+              "shape": {
+                "kind": "path",
+                "d": [
+                  [
+                    "A",
+                    0,
+                    0,
+                    "r",
+                    "-PI/2",
+                    "-PI/2 + 2*PI*clamp(p, 0, 1)"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "=col",
+                "width": "lw",
+                "cap": "round"
+              }
+            },
+            {
+              "note": "darker outer edge",
+              "at": [
+                2,
+                3
+              ],
+              "shape": {
+                "kind": "path",
+                "d": [
+                  [
+                    "A",
+                    0,
+                    0,
+                    "r + lw*0.3",
+                    "-PI/2",
+                    "-PI/2 + 2*PI*clamp(p, 0, 1)"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "=col",
+                "width": "lw*0.28",
+                "cap": "round"
+              }
+            },
+            {
+              "at": [
+                2,
+                3
+              ],
+              "shape": {
+                "kind": "path",
+                "d": [
+                  [
+                    "A",
+                    0,
+                    0,
+                    "r + lw*0.3",
+                    "-PI/2",
+                    "-PI/2 + 2*PI*clamp(p, 0, 1)"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "deep",
+                "width": "lw*0.28",
+                "cap": "round",
+                "alpha": 0.12
+              }
+            },
+            {
+              "note": "pale inner rim",
+              "at": [
+                -2,
+                -3
+              ],
+              "shape": {
+                "kind": "path",
+                "d": [
+                  [
+                    "A",
+                    0,
+                    0,
+                    "r - lw*0.18",
+                    "-PI/2",
+                    "-PI/2 + 2*PI*clamp(p, 0, 1)"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "rgba(255,255,255,0.35)",
+                "width": "lw*0.28",
+                "cap": "round"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "tool": {
+      "note": "A clay tool centred on its point (the look's tool helper). kind 'mag' is a lilac magnifier ring on a dark handle. kind 'calc' is a lilac calculator with a plum display and a 3 × 3 keypad, its last key butter yellow. kind 'term' is a plum terminal with a dark screen and a '>_' prompt. active lights the ring, display or prompt violet. sq squashes the calculator and the terminal body; sc pops it.",
+      "params": {
+        "kind": "calc",
+        "sc": 1,
+        "active": 0,
+        "sq": 0,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "opacity": "a",
+          "scale": "sc",
+          "children": [
+            {
+              "if": "kind == 'mag'",
+              "children": [
+                {
+                  "use": "contact",
+                  "at": [
+                    0,
+                    70
+                  ],
+                  "props": {
+                    "w": 120,
+                    "k": 0.9
+                  }
+                },
+                {
+                  "note": "handle",
+                  "at": [
+                    26,
+                    34
+                  ],
+                  "rotate": -0.7,
+                  "children": [
+                    {
+                      "use": "clay",
+                      "props": {
+                        "w": 26,
+                        "h": 70,
+                        "col": "prop",
+                        "tone": -0.15,
+                        "r": 13,
+                        "shadow": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "note": "lens ring",
+                  "use": "donut",
+                  "at": [
+                    -10,
+                    -12
+                  ],
+                  "props": {
+                    "r": 38,
+                    "p": 1,
+                    "col": "=active ? 'mascot' : 'prop'",
+                    "lw": 22
+                  }
+                },
+                {
+                  "note": "lens",
+                  "at": [
+                    -10,
+                    -12
+                  ],
+                  "shape": {
+                    "kind": "circle",
+                    "r": 27
+                  },
+                  "style": {
+                    "fill": "rgba(210,204,223,0.6)"
+                  }
+                }
+              ]
+            },
+            {
+              "if": "kind == 'calc'",
+              "children": [
+                {
+                  "use": "clay",
+                  "props": {
+                    "w": 120,
+                    "h": 150,
+                    "col": "prop",
+                    "r": 24,
+                    "sq": "sq"
+                  }
+                },
+                {
+                  "at": [
+                    0,
+                    75
+                  ],
+                  "scale": [
+                    "1 + sq",
+                    "1 - sq"
+                  ],
+                  "children": [
+                    {
+                      "note": "display",
+                      "use": "clay",
+                      "at": [
+                        0,
+                        -117
+                      ],
+                      "props": {
+                        "w": 92,
+                        "h": 34,
+                        "col": "=active ? 'mascot' : 'card'",
+                        "r": 10,
+                        "shadow": 0
+                      }
+                    },
+                    {
+                      "repeat": {
+                        "count": 3,
+                        "as": "i"
+                      },
+                      "children": [
+                        {
+                          "repeat": {
+                            "count": 3,
+                            "as": "j"
+                          },
+                          "use": "clay",
+                          "at": [
+                            "-30 + j*30",
+                            "i*24 - 75"
+                          ],
+                          "props": {
+                            "w": 22,
+                            "h": 17,
+                            "col": "=(i == 2 && j == 2) ? 'partner' : 'groove'",
+                            "r": 6,
+                            "shadow": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "if": "kind == 'term'",
+              "children": [
+                {
+                  "use": "clay",
+                  "props": {
+                    "w": 140,
+                    "h": 110,
+                    "col": "card",
+                    "r": 22,
+                    "sq": "sq"
+                  }
+                },
+                {
+                  "note": "screen",
+                  "use": "clay",
+                  "at": [
+                    0,
+                    -6
+                  ],
+                  "props": {
+                    "w": 112,
+                    "h": 72,
+                    "col": "card",
+                    "tone": -0.3,
+                    "r": 12,
+                    "shadow": 0
+                  }
+                },
+                {
+                  "if": "active",
+                  "at": [
+                    -40,
+                    -6
+                  ],
+                  "shape": {
+                    "kind": "text",
+                    "text": ">_",
+                    "size": 26,
+                    "weight": 500,
+                    "font": "mono",
+                    "align": "left",
+                    "baseline": "middle"
+                  },
+                  "style": {
+                    "fill": "termOn"
+                  }
+                },
+                {
+                  "if": "!active",
+                  "at": [
+                    -40,
+                    -6
+                  ],
+                  "shape": {
+                    "kind": "text",
+                    "text": ">_",
+                    "size": 26,
+                    "weight": 500,
+                    "font": "mono",
+                    "align": "left",
+                    "baseline": "middle"
+                  },
+                  "style": {
+                    "fill": "groove"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "cabinet": {
+      "note": "A tall lilac clay filing cabinet centred on its point, 200 × 330 (the look's cabinet helper). It has three dark-shaded drawers with plum handles. Drawer number drawer (0–2) slides out down-right by open 0..1, lightening and casting its own pool.",
+      "params": {
+        "sc": 1,
+        "open": 0,
+        "drawer": 0,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "opacity": "a",
+          "scale": "sc",
+          "children": [
+            {
+              "use": "clay",
+              "props": {
+                "w": 200,
+                "h": 330,
+                "col": "prop",
+                "r": 26
+              }
+            },
+            {
+              "repeat": {
+                "count": 3,
+                "as": "i"
+              },
+              "children": [
+                {
+                  "note": "drawer front",
+                  "use": "clay",
+                  "at": [
+                    "(i == drawer ? eout(clamp(open, 0, 1))*26 : 0)*0.4",
+                    "-100 + i*100 + (i == drawer ? eout(clamp(open, 0, 1))*26 : 0)*0.3"
+                  ],
+                  "props": {
+                    "w": 164,
+                    "h": 82,
+                    "col": "prop",
+                    "tone": "(i == drawer && open > 0) ? 0.15 : -0.04",
+                    "r": 14,
+                    "shadow": "(i == drawer && open > 0) ? 1 : 0"
+                  }
+                },
+                {
+                  "note": "handle",
+                  "use": "clay",
+                  "at": [
+                    "(i == drawer ? eout(clamp(open, 0, 1))*26 : 0)*0.4",
+                    "-106 + i*100 + (i == drawer ? eout(clamp(open, 0, 1))*26 : 0)*0.3"
+                  ],
+                  "props": {
+                    "w": 54,
+                    "h": 16,
+                    "col": "card",
+                    "r": 8,
+                    "shadow": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "desk": {
+      "note": "A plum clay desk centred on its top (the look's desk helper). It has a 280 × 40 top on two dark-shaded legs and a wide occlusion pool 140 below.",
+      "params": {
+        "sc": 1,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "opacity": "a",
+          "scale": "sc",
+          "children": [
+            {
+              "use": "contact",
+              "at": [
+                0,
+                140
+              ],
+              "props": {
+                "w": 280,
+                "k": 1
+              }
+            },
+            {
+              "use": "clay",
+              "at": [
+                -100,
+                75
+              ],
+              "props": {
+                "w": 34,
+                "h": 130,
+                "col": "card",
+                "tone": -0.15,
+                "r": 12,
+                "shadow": 0
+              }
+            },
+            {
+              "use": "clay",
+              "at": [
+                100,
+                75
+              ],
+              "props": {
+                "w": 34,
+                "h": 130,
+                "col": "card",
+                "tone": -0.15,
+                "r": 12,
+                "shadow": 0
+              }
+            },
+            {
+              "use": "clay",
+              "props": {
+                "w": 280,
+                "h": 40,
+                "col": "card",
+                "r": 16,
+                "shadow": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "clay-type": {
+      "note": "Chunky extruded clay letters standing on the floor line at the point (the look's clayType helper). The display face at 800 has ten darkening extrusion layers stepping down-right by size*0.1. The face has a light-to-col gradient and there is an occlusion pool under the word. align anchors it; sq squashes it from the baseline.",
+      "params": {
+        "text": "AI",
+        "size": 140,
+        "col": "prop",
+        "sq": 0,
+        "a": 1,
+        "align": "center"
+      },
+      "children": [
+        {
+          "if": "a > 0",
+          "opacity": "a",
+          "children": [
+            {
+              "use": "contact",
+              "at": [
+                "(align == 'left' ? 1 : (align == 'right' ? -1 : 0))*textw(text, size)/2",
+                6
+              ],
+              "props": {
+                "w": "textw(text, size)*0.9",
+                "k": 1
+              }
+            },
+            {
+              "scale": [
+                "1 + sq",
+                "1 - sq"
+              ],
+              "children": [
+                {
+                  "note": "extrusion, back to front",
+                  "repeat": {
+                    "count": 10,
+                    "as": "n"
+                  },
+                  "children": [
+                    {
+                      "at": [
+                        "(align == 'left' ? 1 : (align == 'right' ? -1 : 0))*textw(text, size)/2 + (10 - n)/10*size*0.1*0.45",
+                        "(10 - n)/10*size*0.1"
+                      ],
+                      "shape": {
+                        "kind": "text",
+                        "text": "=text",
+                        "size": "size",
+                        "weight": 800,
+                        "font": "display",
+                        "align": "center",
+                        "baseline": "alphabetic"
+                      },
+                      "style": {
+                        "fill": "=col"
+                      }
+                    },
+                    {
+                      "at": [
+                        "(align == 'left' ? 1 : (align == 'right' ? -1 : 0))*textw(text, size)/2 + (10 - n)/10*size*0.1*0.45",
+                        "(10 - n)/10*size*0.1"
+                      ],
+                      "shape": {
+                        "kind": "text",
+                        "text": "=text",
+                        "size": "size",
+                        "weight": 800,
+                        "font": "display",
+                        "align": "center",
+                        "baseline": "alphabetic"
+                      },
+                      "style": {
+                        "fill": "deep",
+                        "alpha": "0.12 + 0.012*(10 - n)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "note": "the face",
+                  "at": [
+                    "(align == 'left' ? 1 : (align == 'right' ? -1 : 0))*textw(text, size)/2",
+                    0
+                  ],
+                  "shape": {
+                    "kind": "text",
+                    "text": "=text",
+                    "size": "size",
+                    "weight": 800,
+                    "font": "display",
+                    "align": "center",
+                    "baseline": "alphabetic"
+                  },
+                  "style": {
+                    "fill": "=col"
+                  }
+                },
+                {
+                  "note": "the face's soft top light",
+                  "at": [
+                    "(align == 'left' ? 1 : (align == 'right' ? -1 : 0))*textw(text, size)/2",
+                    0
+                  ],
+                  "shape": {
+                    "kind": "text",
+                    "text": "=text",
+                    "size": "size",
+                    "weight": 800,
+                    "font": "display",
+                    "align": "center",
+                    "baseline": "alphabetic"
+                  },
+                  "style": {
+                    "fill": {
+                      "stops": [
+                        [
+                          0,
+                          "rgba(255,255,255,0.3)"
+                        ],
+                        [
+                          0.6,
+                          "rgba(255,255,255,0)"
+                        ],
+                        [
+                          0.6,
+                          "rgba(29,26,38,0)"
+                        ],
+                        [
+                          1,
+                          "rgba(29,26,38,0.06)"
+                        ]
+                      ],
+                      "from": [
+                        0,
+                        0
+                      ],
+                      "to": [
+                        0,
+                        1
+                      ],
+                      "axis": "y"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mini-card": {
+      "note": "An upright plum-slate clay card, 118 wide, centred on its point, with no floor pool of its own (the scenes' miniCard). It carries two dark grooves, or a butter-yellow '?' when q. flat 0 → 1 flattens it from 84 to 22 high, fading its marks out by flat 0.6. rot turns it and sc pops it.",
+      "params": {
+        "sc": 1,
+        "col": "card",
+        "rot": 0,
+        "flat": 0,
+        "q": 0,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "opacity": "a",
+          "rotate": "rot",
+          "scale": "sc",
+          "children": [
+            {
+              "use": "clay",
+              "props": {
+                "w": 118,
+                "h": "lerp(84, 22, flat)",
+                "col": "=col",
+                "r": "min(14, lerp(84, 22, flat)/2)",
+                "shadow": 0
+              }
+            },
+            {
+              "if": "flat < 0.6",
+              "opacity": "1 - flat/0.6",
+              "children": [
+                {
+                  "if": "q",
+                  "at": [
+                    2,
+                    4
+                  ],
+                  "shape": {
+                    "kind": "text",
+                    "text": "?",
+                    "size": 50,
+                    "weight": 800,
+                    "font": "display",
+                    "align": "center",
+                    "baseline": "middle"
+                  },
+                  "style": {
+                    "fill": "qShade"
+                  }
+                },
+                {
+                  "if": "q",
+                  "at": [
+                    0,
+                    1
+                  ],
+                  "shape": {
+                    "kind": "text",
+                    "text": "?",
+                    "size": 50,
+                    "weight": 800,
+                    "font": "display",
+                    "align": "center",
+                    "baseline": "middle"
+                  },
+                  "style": {
+                    "fill": "partner"
+                  }
+                },
+                {
+                  "if": "!q",
+                  "use": "groove",
+                  "at": [
+                    -38,
+                    -14
+                  ],
+                  "props": {
+                    "dx": 76,
+                    "dy": 0,
+                    "base": "card",
+                    "tone": 0.35,
+                    "lw": 9
+                  }
+                },
+                {
+                  "if": "!q",
+                  "use": "groove",
+                  "at": [
+                    -38,
+                    12
+                  ],
+                  "props": {
+                    "dx": 50,
+                    "dy": 0,
+                    "base": "card",
+                    "tone": 0.35,
+                    "lw": 9
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

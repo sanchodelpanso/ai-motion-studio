@@ -1,0 +1,259 @@
+{
+ "sg": 1,
+ "id": "models-come-in-shapes",
+ "title": "Models come in shapes",
+ "look": "clay-mascots-lavender-pistachio-v1",
+ "duration": 5,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "camera",
+    "camera": {
+     "at": [
+      800,
+      450
+     ],
+     "zoom": 1
+    },
+    "anim": [
+     {
+      "keys": {
+       "camera.at": [
+        [
+         0,
+         [
+          800,
+          450
+         ]
+        ],
+        [
+         2,
+         [
+          800,
+          460
+         ],
+         "eio"
+        ],
+        [
+         5,
+         [
+          800,
+          470
+         ],
+         "eio"
+        ]
+       ],
+       "camera.zoom": [
+        [
+         0,
+         1
+        ],
+        [
+         2,
+         1.02,
+         "eio"
+        ],
+        [
+         5,
+         1.05,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ],
+    "note": "drifts down and pushes in slowly"
+   },
+   {
+    "id": "letter-a",
+    "use": "drop-letter",
+    "at": [
+     371.9,
+     0
+    ],
+    "props": {
+     "text": "A",
+     "k": 0,
+     "size": 170,
+     "base": 500,
+     "col": "mascot"
+    },
+    "note": "violet clay A drops onto the floor line"
+   },
+   {
+    "id": "letter-i",
+    "use": "drop-letter",
+    "at": [
+     462.4,
+     0
+    ],
+    "props": {
+     "text": "I",
+     "k": 1,
+     "size": 170,
+     "base": 500,
+     "col": "mascot"
+    },
+    "note": "violet clay I drops in"
+   },
+   {
+    "id": "letter-m",
+    "use": "drop-letter",
+    "at": [
+     619.5,
+     0
+    ],
+    "props": {
+     "text": "M",
+     "k": 2,
+     "size": 170,
+     "base": 500,
+     "col": "prop"
+    },
+    "note": "lilac clay M drops in"
+   },
+   {
+    "id": "letter-o",
+    "use": "drop-letter",
+    "at": [
+     766,
+     0
+    ],
+    "props": {
+     "text": "O",
+     "k": 3,
+     "size": 170,
+     "base": 500,
+     "col": "prop"
+    },
+    "note": "lilac clay O drops in"
+   },
+   {
+    "id": "letter-d",
+    "use": "drop-letter",
+    "at": [
+     899.8,
+     0
+    ],
+    "props": {
+     "text": "D",
+     "k": 4,
+     "size": 170,
+     "base": 500,
+     "col": "prop"
+    },
+    "note": "lilac clay D drops in"
+   },
+   {
+    "id": "letter-e",
+    "use": "drop-letter",
+    "at": [
+     1020,
+     0
+    ],
+    "props": {
+     "text": "E",
+     "k": 5,
+     "size": 170,
+     "base": 500,
+     "col": "prop"
+    },
+    "note": "lilac clay E drops in"
+   },
+   {
+    "id": "letter-l",
+    "use": "drop-letter",
+    "at": [
+     1125.8,
+     0
+    ],
+    "props": {
+     "text": "L",
+     "k": 6,
+     "size": 170,
+     "base": 500,
+     "col": "prop"
+    },
+    "note": "lilac clay L drops in"
+   },
+   {
+    "id": "letter-s",
+    "use": "drop-letter",
+    "at": [
+     1233.2,
+     0
+    ],
+    "props": {
+     "text": "S",
+     "k": 7,
+     "size": 170,
+     "base": 500,
+     "col": "prop"
+    },
+    "note": "lilac clay S drops in, last"
+   },
+   {
+    "id": "marcher-4",
+    "use": "marcher",
+    "props": {
+     "i": 4,
+     "col": "partner",
+     "tone": 0,
+     "hero": 0,
+     "row": 700
+    },
+    "note": "butter-yellow mascot marching in to the far right (drawn first, behind)"
+   },
+   {
+    "id": "marcher-3",
+    "use": "marcher",
+    "props": {
+     "i": 3,
+     "col": "prop",
+     "tone": -0.12,
+     "hero": 0,
+     "row": 700
+    },
+    "note": "darker lilac mascot marching in"
+   },
+   {
+    "id": "marcher-2",
+    "use": "marcher",
+    "props": {
+     "i": 2,
+     "col": "mascot",
+     "tone": 0,
+     "hero": 1,
+     "row": 700
+    },
+    "note": "the violet hero mascot, larger, waves after landing in the centre"
+   },
+   {
+    "id": "marcher-1",
+    "use": "marcher",
+    "props": {
+     "i": 1,
+     "col": "partner",
+     "tone": 0,
+     "hero": 0,
+     "row": 700
+    },
+    "note": "butter-yellow mascot marching in"
+   },
+   {
+    "id": "marcher-0",
+    "use": "marcher",
+    "props": {
+     "i": 0,
+     "col": "prop",
+     "tone": 0,
+     "hero": 0,
+     "row": 700
+    },
+    "note": "lilac mascot marching in to the far left (drawn last, in front)"
+   }
+  ]
+ }
+}

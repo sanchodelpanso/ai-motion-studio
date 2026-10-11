@@ -276,6 +276,11 @@ export interface Look2D {
   direction?: Direction;
   /** JavaScript: P, LOOK, background, overlay and the helpers, in the look. The mock's scenes run on it too. */
   style: string;
+  /**
+   * Drawn as scene graphs (src/sg/) instead of canvas code: the board's own copy of the library look's graph theme,
+   * and the objects made for this video. Its scenes' code is each a SceneDoc as JSON; style is empty.
+   */
+  graph?: GraphLook;
   scenes: Record<string, Look2DScene>;
   at: number;
   engine: string;
@@ -287,6 +292,20 @@ export interface Look2D {
 }
 
 export type Staging = 'free' | 'keep';
+
+/** A 2D look drawn as scene graphs on a board: everything it draws with, kept on the board. */
+export interface GraphLook {
+  /** The global graph theme it was copied from (library/sg/looks/<from>/theme.json), and when. */
+  from: string;
+  at: number;
+  theme: import('../sg/types.ts').Theme;
+  kit: import('../sg/types.ts').Kit;
+  /** Prefabs and materials made for this video's scenes. */
+  objects: Record<string, import('../sg/types.ts').Prefab>;
+  materials?: Record<string, import('../sg/types.ts').Material>;
+  /** Objects moved to the global look, and when. */
+  promoted?: Record<string, number>;
+}
 
 export interface Look2DScene {
   /** draw(c, s, d) in the look's style. */
@@ -474,6 +493,8 @@ export interface Animatic {
   kind?: 'mock' | 'look';
   /** Sketched: every scene compiled from its mock plan (`mockPlan`), not written as code. */
   compiled?: boolean;
+  /** Drawn in a scene graph look: its scenes that are graphs (JSON) draw with this; the rest run on `style`. */
+  graph?: GraphLook;
   /** The art direction it was drawn in (lookStamp), to tell when that has changed since; empty for the mock. */
   look?: string;
   /** What the last run on it was asked to change. */
@@ -1074,7 +1095,7 @@ const isReview = (r: Partial<BoardReview>) => !!r && Number.isInteger(r.revision
   && (r.accepted === undefined || (!!r.accepted && typeof r.accepted.at === 'number' && Number.isInteger(r.accepted.revision)));
 const isLook2D = (l: Partial<Look2D>) => !!l && typeof l.id === 'string' && LOOK_ID.test(l.id) && text(l.name) && typeof l.notes === 'string' && strings(l.refs)
   && (l.staging === undefined || l.staging === 'free' || l.staging === 'keep')
-  && typeof l.style === 'string' && typeof l.at === 'number' && typeof l.engine === 'string' && typeof l.model === 'string' && (l.spec === undefined || isSpec(l.spec))
+  && typeof l.style === 'string' && (l.graph === undefined || (!!l.graph && typeof l.graph.from === 'string' && !!l.graph.theme && !!l.graph.kit && !!l.graph.objects)) && typeof l.at === 'number' && typeof l.engine === 'string' && typeof l.model === 'string' && (l.spec === undefined || isSpec(l.spec))
   && !!l.scenes && typeof l.scenes === 'object' && !Array.isArray(l.scenes) && Object.values(l.scenes).every(s => !!s && typeof s.code === 'string' && typeof s.hash === 'string' && typeof s.at === 'number');
 const isMockPlan = (m: Partial<StoryMockPlan>) => !!m && typeof m.at === 'number' && typeof m.engine === 'string' && typeof m.model === 'string'
   && !!m.scenes && typeof m.scenes === 'object' && !Array.isArray(m.scenes)
