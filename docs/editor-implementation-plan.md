@@ -1,6 +1,17 @@
 **Editor — a timeline for the final cut**
 
-Status: **Implementation plan, 12 October 2026.** Checked against `main` at `a0ae734`. Nothing here is built yet. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
+Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. Nothing here is built yet. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
+
+The review revision:
+
+- adds **ElevenLabs as the production voice** (ED-16). Kokoro, Qwen and Silero stay for drafting and development. Word timings come from ElevenLabs' own alignment, which removes the need for Whisper in production (ED-05);
+- adds a 5 ms raised-cosine fade at every point where audio is sliced (ED-07, ED-09);
+- sets the ducking defaults to −11 dB, 150 ms attack with 50 ms look-ahead, and 350 ms release (ED-10);
+- makes `ProgramPlayer` an explicit look-ahead scheduler, so fast scrubbing does not pile up audio nodes (ED-09);
+- fixes the master format at 48 kHz stereo (ED-09);
+- stores manual pause edits against stable silence anchors, and stores no condense output at all (ED-04);
+- lowers the floor for explicit `transition` pauses (ED-07);
+- resolves the six creator decisions (ED-15).
 
 ---
 
@@ -11,6 +22,7 @@ A new **Editor** workspace where the creator finishes the cut by hand, the way t
 - **Audio.** Change each track's and each clip's volume. Move clips in time. Shorten or lengthen pauses, or cut them out. Use different music in different sections, with fades and crossfades. Lower the music automatically while the voice speaks ("ducking").
 - **Video.** Change the length of a scene, or of part of a scene. When a scene gets shorter, its voice-over is tightened to fit: the pauses between sentences and between words get shorter first, the words themselves last.
 - **See the detail.** Decode the audio and show its waveform, every pause and every word on the timeline. Zoom from the whole video down to a single word or a single frame.
+- **Production voice.** The final video is voiced by ElevenLabs. Local engines (Kokoro, Qwen, Silero) are for drafting the cut cheaply. The Editor works the same with either, and edits carry over when the voice is switched (ED-12, ED-16).
 - **AI assist.** Ask a model to sync the audio and pictures, or to make the cut fit a target length. Its suggestions come back as ordinary edits that the creator can see on the timeline and accept or reject one by one.
 
 The cut must play the same in three places: the Editor, the Review player, and the exported MP4. Today there are three different audio mixers, so this does not hold yet (see ED-02). Making it hold is the main engineering goal of this plan.
@@ -26,6 +38,7 @@ The cut must play the same in three places: the Editor, the Review player, and t
 | Voice clips | One WAV per narration part (sentence), 24 kHz mono. The id is `<scene>__<part>`. `kokoro.py` already trims silence from the start and end of each clip. | `tools/voice.ts`, `tools/voice/kokoro.py`, `narration.ts` |
 | Voice timing | `applyMeasuredVoice` lays scenes out from measured clip lengths: each part, plus an 0.18 s breath between sentences, plus explicit pauses (`StoryPause.seconds`), plus a 0.35 s tail. It rewrites scene `start`/`end`, moves anchored cues, and writes `visualClocks` (piecewise time maps) so existing drawings follow the new timing. | `voice-timing.ts` |
 | Voice track | Mixed in Python (`kokoro.py` `mix`) by summing clips at their start times. | `tools/voice.ts` |
+| ElevenLabs | Already used for **music and sound effects**: `eleven()` in `tools/sound.ts` posts with `xi-api-key` from `ELEVENLABS_API_KEY`, server-side only. It is **not** used for the voice. | `tools/sound.ts`, `tools/vite-sound.ts` |
 | Music & effects | A single music asset that loops from 0. Effects are placed at scene cue times. There is one global `musicVolume` and one `effectsVolume`. | `tools/sound.ts`, `src/sound/api.ts` |
 | Preview | `VoicePlayer` (one decoded track) and `SoundPlayer` (music loop and effects) both follow the board's clock through Web Audio. | `voice-state.ts`, `sound/state.ts` |
 | Export | Frames are encoded with WebCodecs in the browser. ffmpeg on the server mixes voice, music and effects with `volume`/`adelay`/`amix`, then muxes. | `export-video.ts`, `tools/video-export.ts` |
@@ -47,7 +60,7 @@ resolveProgram(doc, analysis) → Program
   music:  [{ asset, start, end, srcIn, loop, gain, fadeIn, fadeOut, duck }]
   effects:[{ asset, start, srcIn, srcOut, gain }]
   buses:  { voice, music, effects, master }            ← dB
-  duck:   { amount, attack, release }                   ← envelope computed from the voice pieces
+  duck:   { amount, attack, lookahead, release }        ← envelope computed from the voice pieces (ED-10)
   duration
 ```
 
@@ -71,7 +84,8 @@ Added to `StoryboardDoc` and versioned on its own:
 ```ts
 interface StoryEdit {
   version: 1;
-  buses?: { voice?: number; music?: number; effects?: number; master?: number }; // dB, default 0
+  /** dB. Left out, each bus takes the level the board plays at today (see "Migration" below). */
+  buses?: { voice?: number; music?: number; effects?: number; master?: number };
   /** Per voice clip (id = <scene>__<part>). */
   clips?: Record<string, ClipEdit>;
   /** Per scene: target length and how it is reached. */
@@ -79,7 +93,8 @@ interface StoryEdit {
   /** Music laid out in sections; replaces the single looping track once used. */
   music?: MusicCue[];
   effects?: Record<string, { gain?: number; offset?: number; mute?: boolean }>;
-  duck?: { on: boolean; amount: number /* dB */; attack: number; release: number };
+  /** Defaults: on, −11 dB, attack 150 ms with 50 ms look-ahead, release 350 ms (ED-10). */
+  duck?: { on: boolean; amount: number; attack: number; lookahead: number; release: number };
 }
 
 interface ClipEdit {
@@ -87,8 +102,12 @@ interface ClipEdit {
   offset?: number;          // s, nudge against its laid-out start
   trimIn?: number; trimOut?: number;  // s inside the clip
   fadeIn?: number; fadeOut?: number;
-  /** Pause edits inside the clip, keyed to detected silences (ED-05). */
-  gaps?: Record<string, { keep: number /* s kept of the silence */ }>;
+  /**
+   * Pause lengths the creator set by hand, keyed to a silence anchor (ED-05): "<class>:<ordinal>@<centre>",
+   * for example "phrase:2@1.42". Only manual edits are stored here. What condense takes out is never stored:
+   * it is solved again from the scene's target length every time the Program is resolved (ED-07).
+   */
+  gaps?: Record<string, { keep: number /* s of silence kept */ }>;
 }
 
 interface SceneEdit {
@@ -116,6 +135,9 @@ interface MusicCue {
 ```
 
 - **Patches.** `StoryboardPatch` gains `edit?: EditOp[]`. These are small, typed operations, for example `{ op: 'clip.gain', clip, value }`, `{ op: 'gap.keep', clip, gap, keep }`, `{ op: 'scene.duration', scene, value }`, `{ op: 'music.add', cue }`. The same operation list serves the manual UI, undo/redo, the revision log and the AI proposals (ED-11). `mergeStoryboard` applies the ops and then re-commits the resolved Program (ED-03).
+- **Intent, not output.** `doc.edit` holds only what the creator decided: a target length, a pause they dragged, a level they set. Anything a solver works out from those (condensed pauses, clock points, ducking curves) is recomputed by `resolveProgram`. That is what lets a cut survive a regenerated voice (ED-12): the intents stay valid, and the derived values are simply solved again on the new audio.
+- **Undo history** is kept in memory for the session. The durable record of edits is the existing revision log, not a list inside the document, so the storyboard file does not grow with every drag.
+- **Migration of levels.** Today's `musicVolume` (0.22 by default) and `effectsVolume` (0.75) become the music and effects bus levels in dB (−13.2 dB and −2.5 dB). An existing board therefore sounds exactly as it does now, and the plain defaults (0 dB voice, −3 dB effects, and the music level from the manifest) apply only to new boards.
 - **Sound manifest.** It grows from `music?: SoundAsset` to `musicLibrary: SoundAsset[]`. When an old board is read, its single music asset becomes one `MusicCue` covering the whole video with `loop: true`, so old boards play exactly as before.
 - **Upgrade.** `upgrade.ts` treats a missing `edit` as "no edits". The Program of an unedited board must be identical to today's playback. A test checks this (ED-13).
 
@@ -127,18 +149,71 @@ A server step runs **per audio file**, is cached by content hash, and lives in `
 
 1. **Decode.** WAV clips are read directly as PCM. Uploads (mp3, m4a and so on) are decoded with `ffmpeg -f f32le`, which is already a dependency of export.
 2. **Peaks pyramid.** Min/max pairs at 64, 256, 1024 and 4096 samples per bucket, stored as `Int8Array` → base64. The timeline picks the level of detail that matches its zoom (ED-08). Minutes of audio fit in kilobytes.
-3. **Silences.** RMS in 10 ms frames, with the threshold relative to the clip's speech level (start at −38 dBFS below its 95th percentile, with hysteresis) and a minimum length of 60 ms. Each silence gets a stable id from its rank and centre time, for example `g3@1.42`, so edits survive small changes. Each is classified:
+3. **Silences.** RMS in 10 ms frames, with the threshold relative to the clip's speech level (start at −38 dBFS below its 95th percentile, with hysteresis) and a minimum length of 60 ms. Each silence gets a stable anchor from its class, its ordinal within that class in the clip, and its centre time, for example `phrase:2@1.42`, so edits survive small changes (ED-12). Each is classified:
    - `edge` — the start or end of a clip;
    - `word` — 60–250 ms;
    - `phrase` — over 250 ms, usually at commas.
    The gaps *between* clips are not analysed. They come from the layout itself: `breath`, explicit `pause`, and the scene `tail`.
-4. **Words.** Each word gets a start and end inside its clip:
-   - **v1 (no new dependency):** the clip's known text (`speakable(...)`) is split into words and spread across the speech islands between silences, weighted by character count. This is reliable at phrase level and close at word level. It is labelled "estimated" in the UI.
-   - **v2 (optional, ED-14 step 9):** forced alignment with an MLX Whisper model and word timestamps on Apple Silicon, matched against the known text. If the TTS engine reports token timestamps, those are used first. Each word records which source it came from.
+4. **Words.** Each word gets a start and end inside its clip. Every word records where its timing came from (`source: 'elevenlabs' | 'estimated' | 'whisper'`), and the UI marks estimated words.
+   - **ElevenLabs clips (production):** exact timings from the alignment ElevenLabs returns with the audio (ED-16). ElevenLabs gives **character** start and end times. Words are built by grouping characters between spaces; punctuation stays with the word before it. Nothing is estimated.
+   - **Local engines (drafting):** the clip's known text (`speakable(...)`) is split into words and spread across the speech islands between silences, weighted by character count. This is reliable at phrase level and close at word level, which is enough for drafting the cut.
+   - **Whisper (optional, last):** forced alignment with an MLX Whisper model, only for local engines. With ElevenLabs producing exact timings, this is a nice-to-have for drafts and moves to the end of the build order.
+   - **Silences still come from the audio** for every engine. With ElevenLabs, the alignment improves their classes: a silence after a comma or other punctuation is a `phrase`, and one between two words is a `word`.
 5. **Loudness.** Integrated LUFS and peak for each clip and each music asset, which "Normalize" (ED-11) uses.
 
+- **Format:** clip audio is analysed at its own rate (24 kHz for Kokoro, 44.1 kHz or 24 kHz for ElevenLabs depending on the output format, ED-16). Times are stored in seconds, so the rate never leaks into the Program.
 - **API:** `GET /api/edit/analysis/<board>` returns `{ clips: { [id]: Analysis }, music: {...}, effects: {...} }`. Entries are computed lazily, and the Editor shows a progress bar while it waits. The cache lives in `renders/voice/<board>/analysis/<clip>.<hash>.json` and is reused whenever the audio has not changed.
 - **Tests:** synthetic WAVs (tones with known gaps) check silence detection, classification and stable ids, and word spreading is checked against known layouts.
+
+---
+
+**ED-16 · ElevenLabs as the production voice**
+
+_Added in the review revision; placed here because the analysis above and everything after it depend on it._
+
+Kokoro, Qwen and Silero are local, free and quick, so they stay for drafting the cut and for development. The final video is voiced by ElevenLabs. It becomes a fourth voice engine, `elevenlabs`, behind the same `VoiceSettings`, job and manifest, so the rest of the studio does not care which engine spoke a clip.
+
+- **Engine and settings:**
+  - `VoiceEngine` gains `'elevenlabs'`. For this engine, `VoiceSettings.voice` holds an ElevenLabs `voice_id`, and a new `model` field holds the model id. The default is `eleven_multilingual_v2`, which covers English and Ukrainian.
+  - New optional settings: `stability`, `similarity`, `style`, `speakerBoost`, and `language` (for example `uk`). They map onto the API's `voice_settings` and `language_code`.
+  - `sameVoice` compares all of these, so changing any of them marks clips as stale, exactly as changing a Kokoro voice does today.
+- **Generation (`tools/voice-eleven.ts`, TypeScript, no Python):**
+  - One request per clip (sentence): `POST /v1/text-to-speech/{voice_id}/with-timestamps`.
+  - The body carries the speakable text, `model_id`, `voice_settings` (including `speed`), `language_code` and a fixed `seed`, so a retake is reproducible unless a new take is asked for.
+  - It also carries `previous_text` and `next_text`, the neighbouring sentences in the same scene. Clips are spoken one sentence at a time, and this keeps the intonation joined up across them.
+  - The reply holds `audio_base64` plus an `alignment` with each character's start and end time.
+  - **Format:** `pcm_44100` where the account's tier allows it, otherwise `pcm_24000`. Raw PCM is wrapped as a WAV with no lossy step. `mp3_44100_128` is the fallback, decoded with ffmpeg.
+  - **Files:** each clip is written as `clip-<id>.wav` plus `clip-<id>.align.json`. The near-silent edges are trimmed with the same rule as `kokoro.py`, and the alignment is shifted by the same amount.
+  - **Requests:** two run in parallel. 429 and 5xx responses retry with exponential backoff. Stop aborts the requests in flight.
+  - The API key is read from `ELEVENLABS_API_KEY` on the server, as for music and effects. It is never sent to the browser.
+- **Speed:**
+  - The voice speed times each sentence's own speed maps to `voice_settings.speed`. ElevenLabs accepts about 0.7–1.2; values outside that are clamped, with a warning.
+  - There are **no automatic "fit" retakes** for this engine. Each retake costs credits, and the Editor's condense does the fitting instead (ED-07).
+- **Credits:**
+  - Only clips that changed are spoken. This reuses today's reuse rule (same text, voice, model, settings and speed).
+  - Every clip spoken is also kept in a content-addressed cache, `renders/voice/<board>/cache/<hash>.wav` plus its `.align.json`. Switching back and forth between a draft engine and ElevenLabs, or undoing a reword, costs nothing.
+  - **Before a run**, the panel shows the characters to be spoken and the account's remaining characters (`GET /v1/user/subscription`), and asks for confirmation. The job is given that character budget and stops if it would go over.
+- **Takes:**
+  - "Speak again" on one clip makes a new take with a new seed. The earlier takes stay in the cache.
+  - The Inspector lists a clip's takes so the creator can listen and pick one (`ClipEdit.take`). This is the Final Cut idea of alternate takes, and it is the main way to fix one badly read sentence without re-voicing the scene.
+- **Voices:**
+  - The voice picker lists the account's voices from `GET /v2/voices`, cached, with each voice's name, labels and language.
+  - Each voice is auditioned from its `preview_url`, which costs no credits.
+  - The existing "Preview" button speaks the preview sentence as a normal small run, and its cost is shown.
+- **The track:**
+  - Until the Node mixdown (ED-09) lands, the voice-only track for this engine is summed in TypeScript; `kokoro.py`'s `mix` cannot be used because a production machine may have no Python voice environment.
+  - This small mixer becomes the first piece of `tools/mixdown.ts`.
+- **Final review and export:**
+  - Final review gets a check: "The voice is a draft voice (Kokoro). Switch to ElevenLabs before the final export."
+  - The export records the engine, model and voice of every clip, which the manifest already holds per clip.
+- **Desktop app:** in development the key comes from the environment. The packaged Electron app later keeps it in the OS keychain through `safeStorage`, entered once in Settings.
+- **Check against the live API when building:**
+  - which models support `with-timestamps` together with `previous_text`/`next_text`;
+  - whether `eleven_v3` should be offered;
+  - which output formats the account's tier allows;
+  - the current `speed` range.
+  
+  The plan does not depend on any one of these answers: the model id and format are settings, and the engine probes the format once and remembers the result.
 
 ---
 
@@ -170,7 +245,7 @@ When a scene's target length is shorter than its natural length, a solver takes 
 
 | Order | What is shortened | Default floor |
 |---|---|---|
-| 1 | Explicit pauses (`StoryPause.seconds`) | 0.4 s, or 50 % of the planned length if longer |
+| 1 | Explicit pauses (`StoryPause.seconds`) | 0.20 s for a `transition` pause; 0.40 s for `read`, `predict`, `compare` and `observe` pauses, since the plan asked for time to think there |
 | 2 | Scene tail (0.35 s) | 0.12 s |
 | 3 | Breaths between sentences (0.18 s) | 0.08 s |
 | 4 | `phrase` silences inside clips | 0.12 s |
@@ -180,7 +255,9 @@ When a scene's target length is shorter than its natural length, a solver takes 
 - Within each tier, the time is taken from every candidate in proportion to how much it can give. That keeps the rhythm natural rather than removing one pause entirely.
 - If the target cannot be reached even at the floors, the solver says how far it got ("−2.1 s of −3.0 s; 0.9 s would need faster speech or cutting a sentence") and offers the next option. It never silently cuts words.
 - **Lengthening** does the reverse: it adds to pauses and the tail, up to a ceiling, and the picture holds.
-- **Output:** `gap.keep` values and clip piece boundaries. A cut inside a clip is made at a zero crossing with a 5 ms crossfade, so there are no clicks.
+- **Output:** clip piece boundaries and pause lengths in the resolved Program. They are derived, not stored (ED-04), so a regenerated voice is condensed again from the same target length.
+- **No clicks.** Every slice boundary, whether a cut silence, a trim or a jump cut, is placed at the nearest zero crossing within ±2 ms and gets a **5 ms raised-cosine fade** out and in. Web Audio and the Node mixdown apply the same fade curve from the same function (ED-09); neither ever hard-cuts a voice buffer.
+- **The picture follows.** The new part times feed the scene clock (ED-06), which keeps it monotone: Δsource/Δedit ≥ 0, so a drawing or 3D shot never plays backwards.
 - **Preview before applying.** The scene's Inspector shows the plan ("6 pauses −1.8 s · 9 word gaps −0.4 s · tail −0.2 s"). One click applies it as normal edit ops, which can be undone.
 - **Whole video:** "Fit to N:NN" runs the solver across scenes, weighted by the slack each scene has.
 - **Tests:** the solver never goes below a floor, the result sums to the target within one sample, and it is idempotent.
@@ -238,10 +315,12 @@ When a scene's target length is shorter than its natural length, a solver takes 
   - Decoded buffers are cached by URL.
   - Each Program piece is scheduled as `AudioBufferSourceNode.start(when, srcIn, dur)` into a per-piece gain, then a bus gain, then the master gain.
   - Fades and the ducking envelope are written as `setValueCurveAtTime`/`linearRampToValueAtTime` automation from the same envelope function the mixdown uses.
-  - On seek or edit it reschedules a short look-ahead window rather than the whole video, so edits are heard immediately.
+  - **A look-ahead scheduler, not the whole video at once.** A 25 ms timer schedules only the pieces that start within the next 100 ms of the audio clock. A seek, an edit or a scrub stops the nodes that are playing and resets the cursor. Rapid scrubbing therefore never builds up dozens of queued nodes, and edits are heard immediately.
+  - Every piece boundary gets the 5 ms raised-cosine fade from ED-07.
   - It replaces `VoicePlayer` and `SoundPlayer` in Review too, and the Audio track menu keeps working as bus mutes.
 - **Export (Node `tools/mixdown.ts`):**
-  - All sources are decoded to float32 at 48 kHz (ffmpeg `-ar 48000` resampling for the 24 kHz clips) and mixed sample by sample from the Program.
+  - **Master format: 48 kHz stereo float32.** Sources arrive at 24 kHz (Kokoro, ElevenLabs PCM), 44.1 kHz (ElevenLabs, music, effects) and 48 kHz. Each is decoded and resampled once with ffmpeg's SoX resampler (`-ar 48000 -ac 2 -af aresample=resampler=soxr`) and cached. This is faster and better than resampling in JavaScript; ffmpeg is already required for export. Mono voice is centred.
+  - The Program is then mixed sample by sample in Node.
   - Gains, fades and ducking are applied, and the result is limited to −1 dBTP.
   - It writes one WAV, which `video-export.ts` muxes as its only audio input. The ffmpeg `volume/adelay/amix` graph is removed.
   - The voice-only track (`<board>.wav`, used for "Download WAV") is rendered from the same Program with the music and effects buses muted, so `kokoro.py` no longer needs its `mix` step.
@@ -257,7 +336,11 @@ When a scene's target length is shorter than its natural length, a solver takes 
   - "Add music to chapter / selection" creates a `MusicCue` anchored to chapter or scene bounds, so it moves when the cut moves. A cue can also be unanchored, with free times.
   - Two adjacent cues get a crossfade, 2 s by default, that can be edited. A cue longer than its asset loops, with a short crossfade at the loop point.
 - **Generate for a section:** the music prompt is filled in from the chapter's purpose and mood. The section's length is passed to Stable Audio or ElevenLabs as `seconds`, rounded up to cover the fades.
-- **Ducking:** a sidechain-style envelope driven by the voice pieces lowers music by −10 dB by default, with 80 ms attack and 350 ms release. The amount can be set globally and switched per cue. It is computed, not real-time compression, so preview and export match exactly.
+- **Ducking:** an analytic envelope computed from the voice pieces, not a compressor reacting to the signal.
+  - The music starts going down **50 ms before** each voice piece (look-ahead). It ramps linearly to **−11 dB** over **150 ms**. After the piece ends, it recovers exponentially over **350 ms**.
+  - Gaps between voice pieces shorter than the release are bridged, so the music does not pump between words.
+  - The amount can be set globally and switched per cue.
+  - The same array of gains is scheduled with `setValueCurveAtTime` in Web Audio and multiplied sample by sample in the Node mixdown, so preview and export cannot drift. Real-time compressors (`sidechaincompress`, `DynamicsCompressorNode`) depend on the signal and behave differently on each platform, which is why they are not used.
 - **Fades:** in and out on every cue, with an equal-power curve. There is also a "fade out over the end card" preset for the last cue.
 
 ---
@@ -290,6 +373,7 @@ Two kinds of help, both producing **the same `EditOp[]`** that a person would ma
 **ED-12 · Keeping edits through regeneration**
 
 - **Voice regenerated (same text):** clip analysis is recomputed, and gap edits are carried over by the order of each silence class and the nearest centre time. Edits that cannot be matched are dropped and listed in the Inspector ("2 pause edits in scene 3 no longer match; the sentence was spoken differently").
+- **Switching engine (Kokoro draft → ElevenLabs final):** this is a regeneration of every clip with the same text. Scene target lengths, levels, fades, music cues and ducking carry over unchanged, and condense re-solves on the new audio. Manual pause edits are carried over by anchor. The Inspector lists any that no longer match. The recommended workflow is to rough-cut on a local voice and do the fine word-level pause work after switching to ElevenLabs.
 - **Sentence reworded:** the edits for that clip are cleared. The scene target length stays, and condense re-solves it.
 - **Scene added or removed:** its `SceneEdit` is added or removed with it, and music cue anchors re-resolve.
 - **Drawing regenerated:** the new drawing is made at the edited timing, so its clock is the identity. Existing clocks compose, as today.
@@ -309,6 +393,7 @@ Two kinds of help, both producing **the same `EditOp[]`** that a person would ma
   - mapping gap edits across regeneration;
   - the music manifest migration;
   - the envelope function.
+- **ElevenLabs (ED-16), with the HTTP API mocked:** the with-timestamps reply is parsed into a WAV and word timings; character alignment groups into words correctly, including punctuation and Cyrillic; edge trimming shifts the alignment by the same amount; unchanged clips make no request; a 429 response retries with backoff; the run stops before spending when the confirmed character budget would be exceeded; the key never reaches the browser.
 - **Mixdown:** golden-file RMS windows, and Node vs `OfflineAudioContext` parity.
 - **Browser (Playwright):**
   - Editor zoom keeps the time under the cursor in place;
@@ -327,27 +412,36 @@ Each step ends usable and keeps unedited boards byte-identical in playback.
 1. **Shared player + Editor shell.**
    - Extract `StoryPlayer` from `Board.tsx`.
    - Add the `editor` workspace to the rail, with its toolbar, scene strip and Inspector side panel.
-   - Add `StoryEdit` types and the upgrade.
+   - Add `StoryEdit` types and the upgrade, including the migration of levels.
    - Add `resolveProgram` for the identity case, with tests.
-2. **Audio analysis service** (ED-05 v1): peaks, silences and estimated words, with the API, the cache and tests.
-3. **Read-only timeline:** zoomable ruler, Scenes, Voice (waveform, pauses, words), Beats and Notes lanes, playhead sync and click-to-seek.
-4. **`ProgramPlayer`** replaces `VoicePlayer`/`SoundPlayer` in Review and Editor. Bus faders.
-5. **Voice editing:** clip gain, nudge, trim, fades, pause lengths, undo/redo, persistence via `EditOp` patches, and commit back to the scenes.
-6. **Scene length and condense:** the solver, scene clocks for every renderer, part-of-scene ranges, and "Fit to length".
-7. **Node mixdown + export** from the Program. Remove the ffmpeg mix graph and the `kokoro.py` mix step. Retime subtitles.
-8. **Music sections:** library, cues, fades, crossfades, ducking, generate-for-section. Effects lane gain and offset.
-9. **AI assist:** the deterministic tools first, then "Sync with AI" proposals. Optional MLX Whisper word alignment (ED-05 v2).
-10. **Polish:** the full keyboard map, markers, snapping guides, meters, performance on 10-minute boards, and a History view of edit ops.
+2. **ElevenLabs voice engine** (ED-16): clips with alignment, the credit check and budget, the content-addressed cache, takes, the voice picker, and the TypeScript track sum. This comes early because production word timings depend on it, and every later step can be checked against real production audio.
+3. **Audio analysis service** (ED-05): peaks, silences with anchors, and words from ElevenLabs alignment or estimated for local engines, with the API, the cache and tests.
+4. **Read-only timeline:** zoomable ruler, Scenes, Voice (waveform, pauses, words), Beats and Notes lanes, playhead sync and click-to-seek.
+5. **`ProgramPlayer`** with the look-ahead scheduler replaces `VoicePlayer`/`SoundPlayer` in Review and Editor. Bus faders.
+6. **Voice editing:** clip gain, nudge, trim, fades, takes, pause lengths with micro-fades, undo/redo, persistence via `EditOp` patches, and commit back to the scenes.
+7. **Scene length and condense:** the solver, scene clocks for every renderer, part-of-scene ranges, and "Fit to length".
+8. **Node mixdown + export** from the Program at 48 kHz stereo. Remove the ffmpeg mix graph and the `kokoro.py` mix step. Retime subtitles. Add the draft-voice check to Final review.
+9. **Music sections:** library, cues, fades, crossfades, analytic ducking, generate-for-section. Effects lane gain and offset.
+10. **AI assist:** the deterministic tools first, then "Sync with AI" proposals.
+11. **Polish:** the full keyboard map (including `Alt`-drag to slip without ripple), markers, snapping guides, meters, performance on 10-minute boards, a History view of edit ops, and optional MLX Whisper alignment for local draft voices.
 
 ---
 
 **ED-15 · Decisions for the creator**
 
-These have defaults chosen so the work can start; any of them can be changed.
+Resolved in the creator's review:
 
-1. **Longer scenes:** hold the picture at beats (default) or slow everything evenly?
-2. **Faster speech in condense:** off by default, with an opt-in limit of 1.08×?
-3. **Word timing:** start with estimated words (no new dependency), and add Whisper alignment later?
-4. **Committing edits:** write resolved times back into `scene.start/end` (recommended, so nothing downstream changes), or keep scenes as planned and resolve only at play/export time?
-5. **Music ducking:** on by default at −10 dB?
-6. **Ripple:** on by default?
+| # | Decision | Resolution |
+|---|---|---|
+| 1 | Longer scenes | **Hold the picture at beats** by default. Slowing everything evenly spoils easing, bounces and kinetic type. `stretch` stays available per scene. |
+| 2 | Faster speech in condense | **Off by default.** Opt-in up to 1.08×; artefacts become audible above about 1.10×. Silence is always used up first. |
+| 3 | Word timing | **ElevenLabs alignment in production**; estimated words for local draft voices. Whisper is optional and last. |
+| 4 | Committing edits | **Write resolved times back** into `scene.start/end`, as a materialised view of `doc.edit`, so Blender frames, notes, thumbnails and the Review bar work unchanged. |
+| 5 | Music ducking | **On by default at −11 dB**, 150 ms attack with 50 ms look-ahead, 350 ms release. |
+| 6 | Ripple | **On by default.** `Alt`/`Option`-drag moves an item without moving what follows. |
+
+Still open, all with defaults so work can start:
+
+7. **ElevenLabs model:** `eleven_multilingual_v2` (default: stable, English and Ukrainian, supports joining neighbouring sentences) or `eleven_v3` (more expressive, to be checked against timestamps and joining)?
+8. **Credit confirmation:** ask before every ElevenLabs run (default), or only above a character threshold?
+9. **Takes kept per clip:** keep the last 5 (default), or all?
