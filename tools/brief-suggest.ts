@@ -4,7 +4,7 @@
 // Nothing is saved here; the brief is still the creator's to plan from.
 import type { BriefPoints, BriefSuggestRequest, BriefSuggestion } from '../src/storyboard/api.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
-import { MAX_BRIEF_CHARS, MAX_TOPIC_CHARS } from '../src/storyboard/types.ts';
+import { MAX_BOARD_MINUTES, MAX_BRIEF_CHARS, MAX_TOPIC_CHARS } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
@@ -115,7 +115,7 @@ export function suggestErrors(raw: unknown): string[] {
   if (deck !== undefined && !(deck && typeof deck.filename === 'string' && typeof deck.summaryText === 'string' && Array.isArray(deck.slides))) errors.push('The presentation is the one attached: {filename, slideCount, slides, summaryText}.');
   if (typeof r.topic !== 'string' || (r.topic.trim().length < 8 && !deck)) errors.push('Say what the video explains, in a sentence or two, or attach a presentation, first.');
   else if (r.topic.length > MAX_TOPIC_CHARS) errors.push(`What the video explains is at most ${MAX_TOPIC_CHARS} characters.`);
-  if (!(typeof r.minutes === 'number' && r.minutes > 0 && r.minutes <= 20)) errors.push('The length is a number of minutes.');
+  if (!(typeof r.minutes === 'number' && r.minutes > 0 && r.minutes <= MAX_BOARD_MINUTES)) errors.push('The length is a number of minutes.');
   if (r.audience !== undefined && (typeof r.audience !== 'string' || r.audience.length > MAX_BRIEF_CHARS)) errors.push('The audience is a name.');
   if (r.buildsOn !== undefined && !strings(r.buildsOn)) errors.push('The earlier videos are storyboard ids.');
   if (!c || !strings(c.knows) || !strings(c.newTo) || !strings(c.about) || !strings(c.objective)

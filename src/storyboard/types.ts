@@ -1095,6 +1095,10 @@ export const WORDS_PER_SECOND = 2.4;
 export const CYRILLIC_WORDS_PER_SECOND = 2;
 /** The rate a sentence is timed at, by the script it is written in. */
 export const wordsPerSecond = (text: string) => /[а-яіїєґ]/i.test(text) ? CYRILLIC_WORDS_PER_SECOND : WORDS_PER_SECOND;
+/** The lengths a new storyboard can be asked for, in minutes. */
+export const BOARD_MINUTES = [1, 2, 3, 5, 8, 10, 15, 20, 25, 30] as const;
+/** The longest a brief can ask for. */
+export const MAX_BOARD_MINUTES = BOARD_MINUTES[BOARD_MINUTES.length - 1];
 /** How far past the length its brief asks for a plan may run: a small overshoot is fine, more is sent back to be cut. */
 export const LENGTH_TOLERANCE = 1.15;
 /** The most seconds a plan asked to run `minutes` may run. */
@@ -1255,7 +1259,7 @@ export function briefErrors(raw: unknown): string[] {
   const errors: string[] = [];
   if (!text(b.topic) || b.topic!.length > MAX_TOPIC_CHARS) errors.push('Say what the video explains.');
   if (!a || !text(a.name) || !items(a.knows) || !items(a.newTo) || !short(a.notes) || !short(a.profile)) errors.push('Say who the video is for: a name, what they know and what is new to them.');
-  if (!(typeof b.minutes === 'number' && b.minutes > 0 && b.minutes <= 20)) errors.push('The length is a number of minutes.');
+  if (!(typeof b.minutes === 'number' && b.minutes > 0 && b.minutes <= MAX_BOARD_MINUTES)) errors.push('The length is a number of minutes.');
   if (!short(b.objective) || !short(b.language)) errors.push('The objective and the language are short text.');
   if (!items(b.misconceptions) || !items(b.leaveOut) || !items(b.buildsOn)) errors.push(`Misconceptions, what to leave out and earlier videos are lists of at most ${MAX_BRIEF_ITEMS}.`);
   if (b.facts !== undefined && !(Array.isArray(b.facts) && b.facts.length <= MAX_BRIEF_ITEMS && b.facts.every(f => f && text(f.statement) && short(f.statement) && short(f.source) && (f.status === 'checked' || f.status === 'supplied')))) {

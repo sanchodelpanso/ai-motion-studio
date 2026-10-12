@@ -3,9 +3,9 @@
 // for every plan by the job and added to the instructions here. The plan is the explanation, not the picture:
 // what must be understood, what is said, and what each beat shows, anchored to the words it lands with. Times
 // are worked out here from the narration (an estimate until the voice is measured), never asked of the model.
-import { BOARD_NAME, CYRILLIC_WORDS_PER_SECOND, LENGTH_TOLERANCE, PAUSE_REASONS, SENTENCE_BREAK, WORDS_PER_SECOND, anchoredTimes, beatsOf, checkStoryboard, durationOf, isPause, lengthLimit, narrationLine, newPartId, partAt, pointsOf, partSeconds, pauseSeconds, spokenWords, timecode, type Cue, type CueAnchor, type Entity, type ExplanationBrief, type NarrationItem, type PauseReason, type PresentationAttachment, type ProductionTarget, type StoryboardDoc, type StoryScene } from './types.ts';
+import { BOARD_MINUTES, BOARD_NAME, CYRILLIC_WORDS_PER_SECOND, LENGTH_TOLERANCE, PAUSE_REASONS, SENTENCE_BREAK, WORDS_PER_SECOND, anchoredTimes, beatsOf, checkStoryboard, durationOf, isPause, lengthLimit, narrationLine, newPartId, partAt, pointsOf, partSeconds, pauseSeconds, spokenWords, timecode, type Cue, type CueAnchor, type Entity, type ExplanationBrief, type NarrationItem, type PauseReason, type PresentationAttachment, type ProductionTarget, type StoryboardDoc, type StoryScene } from './types.ts';
 
-export { WORDS_PER_SECOND };
+export { BOARD_MINUTES, WORDS_PER_SECOND };
 
 export interface BoardRequest {
   /** What the video is about, in the creator's words: the brief's topic when there is a brief. */
@@ -26,7 +26,6 @@ export interface BoardRequest {
   earlier?: { title: string; objective: string }[];
 }
 
-export const BOARD_MINUTES = [1, 2, 3, 5, 8] as const;
 /** Raised whenever the planning instructions change, so a board says which ones planned it. */
 export const PLANNING_VERSION = 6;
 /** Room to look at the start and end of a scene, on top of its narration, until the voice is measured. */
