@@ -1,6 +1,6 @@
 **Editor — a timeline for the final cut**
 
-Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–9 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
+Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–10 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
 
 The review revision:
 
@@ -458,6 +458,9 @@ Each step ends usable and keeps unedited boards byte-identical in playback.
    - A cue of a track no longer in the library is left out of the cut rather than failing to load.
    - _Not done:_ a crossfade at a loop point inside one cue (a loop restarts its track as it is; generated beds are asked for a clean edit point).
 10. **AI assist:** the deterministic tools first, then "Sync with AI" proposals.
+   _Done:_ `src/editor/assist.ts` proposes, at once, Tighten pauses, Normalize the voice (each sentence to −18 LUFS), Auto-duck (the music about 15 dB under the voice while it speaks) and Music to chapters; Fit to length stays where it was, in the cut's Inspector. "Sync with AI" (`tools/edit-assist.ts`, `POST /api/edit/propose/<board>`) sends the model chosen in the top bar the cut as it reads it (`cutForModel`: each scene's sentences with their timing and the pauses in them by anchor, the silences between them by key, its beats, the music and library, the levels, the open notes) and the creator's ask; it answers with edit operations, each with its reason. Every one is checked against a zod schema and by applying it; what fails is listed as not used, never applied. A proposal is heard and drawn on the timeline while it is looked at, each edit ticked to keep, and kept as one step that one undo takes back; one made against a cut that has changed since asks first. The request shows in the activity menu like other model calls. _As built:_
+   - The model may change only timing and levels: pauses, silences, scene lengths and their fill, sentence levels and fades, buses, ducking, music cues and effects. Never words, beats or pictures.
+   - _Not done:_ "Snap beats to words". An anchored beat lands with its sentence (`CueAnchor`); landing on one of its words needs a word in the anchor, a change to the storyboard's cues rather than to the cut.
 11. **Polish:** the full keyboard map (including `Alt`-drag to slip without ripple), markers, snapping guides, meters, performance on 10-minute boards, a History view of edit ops, and optional MLX Whisper alignment for local draft voices.
 
 ---

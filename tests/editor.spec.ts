@@ -218,3 +218,54 @@ test('music from the library is placed over a scene, follows it, and fades in by
   await expect(page.getByRole('combobox', { name: 'Plays over' })).toHaveValue(`scene:${doc.scenes[0].id}`);
   expect(errors).toEqual([]);
 });
+
+test('a proposal from the AI is looked at on the timeline, kept in part as one step, and taken back by one undo', async ({ page, request }) => {
+  const source = await (await request.get(`/api/storyboards/${BOARD}`)).json() as StoryboardDoc;
+  const unvoiced = { ...source, voice: { script: '', source: 'narration' as const, voice: 'af_heart', speed: 1 } };
+  const clips = narrationScript(unvoiced).clips.map((c): SpokenClip => ({ ...c, seconds: 1.5, speed: 1, voice: 'af_heart', engine: 'kokoro', model: 'mlx-community/Kokoro-82M-bf16', text: speakable(c.text), file: `clip-${c.id}.wav`,
+    silences: [{ anchor: 'phrase:1@0.70', kind: 'phrase', start: 0.6, end: 0.8 }] }));
+  let { doc, voice } = layoutCut(applyMeasuredVoice(unvoiced, clips), { script: source.title, model: 'test', track: 'full.wav', built: 1, clips }) as { doc: StoryboardDoc; voice: VoiceManifest };
+  const sent: EditOp[][] = [], asked: string[] = [];
+  await page.route(`**/api/storyboards/${BOARD}`, r => r.request().method() === 'GET' ? r.fulfill({ json: doc }) : r.continue());
+  await page.route('**/api/voice/status*', r => r.fulfill({ json: { ready: true, problems: [], voices: ['af_heart'], job: null, last: null, manifest: voice } }));
+  await page.route(`**/api/edit/analysis/${BOARD}`, r => r.fulfill({ json: { clips: {}, music: {}, effects: {}, pending: 0, total: 0, errors: {} } }));
+  await page.route(`**/api/voice/${BOARD}/*`, r => r.fulfill({ status: 404, json: { error: 'none' } }));
+  await page.route('**/api/providers/status*', r => r.fulfill({ json: [{ id: 'claude', state: 'ready', version: '99.0.0' }, { id: 'codex', state: 'ready', version: '99.0.0' }, { id: 'gemini', state: 'missing' }] }));
+  await page.route(`**/api/edit/propose/${BOARD}`, async r => {
+    asked.push((r.request().postDataJSON() as { ask: string }).ask);
+    await r.fulfill({ json: { title: 'Sync with AI', source: 'ai', base: JSON.stringify(doc.edit ?? null), edits: [
+      { op: { op: 'sceneGap', scene: doc.scenes[0].id, key: 'tail', seconds: 1.35 }, why: 'Let the opening land for a second.' },
+      { op: { op: 'gap', clip: clips[0].id, anchor: 'phrase:1@0.70', keep: 0.05 }, why: 'Run the first sentence on.' },
+    ] } });
+  });
+  await page.route(`**/api/edit/ops/${BOARD}`, async r => {
+    const { ops } = r.request().postDataJSON() as { ops: EditOp[] };
+    sent.push(ops);
+    const edit = applyEditOps(doc.edit, ops), { edit: _, ...rest } = doc;
+    ({ doc, voice } = layoutCut(edit ? { ...rest, edit } : rest, voice) as { doc: StoryboardDoc; voice: VoiceManifest });
+    await r.fulfill({ json: { doc, voice } });
+  });
+  const errors = await openEditor(page);
+  const length = async () => Number(/· ([\d.]+) s/.exec(await page.locator('.editor-item.scene').first().getAttribute('title') ?? '')?.[1]);
+  const before = await length();
+  await page.getByRole('button', { name: 'Inspector' }).click();
+  await page.getByRole('textbox', { name: 'What the cut needs' }).fill('Give the opening room to land.');
+  await page.getByRole('button', { name: 'Sync with AI' }).click();
+  const panel = page.getByRole('region', { name: 'Proposed edits' });
+  await expect(panel).toContainText('Let the opening land for a second.');
+  expect(asked).toEqual(['Give the opening room to land.']);
+  // Looked at before anything is saved: both edits are heard and drawn (+1 s of tail, −150 ms of pause).
+  await expect.poll(length).toBeCloseTo(before + 0.85, 2);
+  expect(sent).toHaveLength(0);
+  await panel.getByRole('checkbox', { name: 'Run the first sentence on.' }).uncheck();
+  await expect.poll(length).toBeCloseTo(before + 1, 2);
+  await panel.getByRole('button', { name: 'Keep 1 edit' }).click();
+  await expect.poll(() => sent.length).toBe(1);
+  expect(sent[0]).toEqual([{ op: 'sceneGap', scene: doc.scenes[0].id, key: 'tail', seconds: 1.35 }]);
+  await expect(panel).toHaveCount(0);
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect.poll(() => sent.length).toBe(2);
+  expect(sent[1]).toEqual([{ op: 'set', edit: null }]);
+  await expect.poll(length).toBe(before);
+  expect(errors).toEqual([]);
+});

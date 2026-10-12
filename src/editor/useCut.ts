@@ -8,6 +8,7 @@ import { innerSilences, type BoardAnalysis } from './analysis.ts';
 import { editApi } from './api.ts';
 import { layoutCut } from './layout.ts';
 import { applyEditOps, type EditOp } from './ops.ts';
+import { proposalBase, type Proposal } from './assist.ts';
 import { resolveProgram } from './program.ts';
 
 /** What is selected on the timeline: a scene, a voice clip, a pause inside one (by its anchor), or a silence of the layout. */
@@ -30,6 +31,10 @@ export function useCut({ doc, voice, sound, analysis, onReplace, onVoice }: {
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(0);
   const [selected, select] = useState<Selection | null>(null);
+  // A proposal under review (AI assist): the edits ticked in it are heard and drawn as a draft until it is accepted.
+  const [proposal, setProposal] = useState<{ p: Proposal; on: boolean[] } | null>(null);
+  const proposed = useMemo(() => proposal ? proposal.p.edits.filter((_, i) => proposal.on[i]).map(e => e.op) : null, [proposal]);
+  const shown = draft ?? (proposed?.length ? proposed : null);
   const history = useRef({ undo: [] as (StoryEdit | undefined)[], redo: [] as (StoryEdit | undefined)[] });
   const [, setVersion] = useState(0);
   // The edit layer as the last save left it, before the board passed back down has caught up with it.
@@ -42,10 +47,10 @@ export function useCut({ doc, voice, sound, analysis, onReplace, onVoice }: {
   // about how a clip plays.
   const silenced = useMemo(() => voice && analysis ? { ...voice, clips: voice.clips.map(c => c.silences || !analysis.clips[c.id] ? c : { ...c, silences: innerSilences(analysis.clips[c.id]) }) } : voice, [voice, analysis]);
   const cut = useMemo(() => {
-    if (!draft) return { doc, voice: silenced, draftError: '' };
-    try { return { ...layoutCut(withEdit(doc, applyEditOps(doc.edit, draft)), silenced), draftError: '' }; }
+    if (!shown) return { doc, voice: silenced, draftError: '' };
+    try { return { ...layoutCut(withEdit(doc, applyEditOps(doc.edit, shown)), silenced), draftError: '' }; }
     catch (e) { return { doc, voice: silenced, draftError: (e as Error).message }; }
-  }, [doc, draft, silenced]);
+  }, [doc, shown, silenced]);
   const program = useMemo(() => resolveProgram(cut.doc, { voice: cut.voice, sound }), [cut, sound]);
 
   /** Saves edits after any still being saved; `as` says which history they go to. */
@@ -79,6 +84,16 @@ export function useCut({ doc, voice, sound, analysis, onReplace, onVoice }: {
     save(() => ops, 'do').finally(() => setDraft(d => d === ops ? null : d));
   }, [save]);
   const cancelDraft = useCallback(() => setDraft(null), []);
+  const propose = useCallback((p: Proposal | null) => setProposal(p && { p, on: p.edits.map(() => true) }), []);
+  const reject = useCallback(() => setProposal(null), []);
+  const tick = useCallback((i: number) => setProposal(s => s && { ...s, on: s.on.map((v, k) => k === i ? !v : v) }), []);
+  /** Saves the ticked edits as one step (one undo); asks first when the cut changed since they were proposed. */
+  const accept = useCallback(() => {
+    if (!proposal || !proposed) return;
+    if (proposal.p.base !== proposalBase(doc) && !confirm('The cut changed since these edits were proposed. Apply them to it anyway?')) return;
+    setProposal(null);
+    if (proposed.length) editCut(proposed);
+  }, [proposal, proposed, doc, editCut]);
   const undo = useCallback(() => save(() => { const h = history.current; return h.undo.length ? [{ op: 'set', edit: h.undo.pop() ?? null }] : null; }, 'undo'), [save]);
   const redo = useCallback(() => save(() => { const h = history.current; return h.redo.length ? [{ op: 'set', edit: h.redo.pop() ?? null }] : null; }, 'redo'), [save]);
 
@@ -87,5 +102,6 @@ export function useCut({ doc, voice, sound, analysis, onReplace, onVoice }: {
     doc: cut.doc, voice: cut.voice, program, editCut, cancelDraft, undo, redo,
     canUndo: history.current.undo.length > 0, canRedo: history.current.redo.length > 0,
     saving: saving > 0, error: error || cut.draftError, selected, select,
+    proposal: proposal?.p ?? null, proposalOn: proposal?.on ?? [], propose, tick, accept, reject,
   };
 }

@@ -32,6 +32,7 @@ import { ObjectsPanel } from './ObjectsPanel.tsx';
 import { shotSceneStatuses, soundSceneStatuses, voiceSceneStatuses } from './scene-status.ts';
 import { EditorTimeline } from '../editor/EditorTimeline.tsx';
 import { CutSummary, SelectionInspector } from '../editor/Inspector.tsx';
+import { ProposalPanel } from '../editor/AssistPanel.tsx';
 import { editPoints, frameTimecode, nextEditPoint, stepFrames } from '../editor/timeline-math.ts';
 import { useAnalysis } from '../editor/useAnalysis.ts';
 import { useVoiceStatus } from './voice-state.ts';
@@ -642,10 +643,11 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       </div>
 
       {workspace === 'editor' && <SidePanel id="editor-inspector" kicker={tr('Editor')} title={tr('Inspector')} open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>
+        {cut.proposal && <ProposalPanel proposal={cut.proposal} on={cut.proposalOn} onTick={cut.tick} onAccept={cut.accept} onReject={cut.reject} />}
         {cut.selected
           ? <SelectionInspector board={doc.id} doc={cut.doc} program={program} voice={cut.voice} sound={sound.status} selected={cut.selected} onEdit={cut.editCut} onSelect={selectInCut} error={cut.error} />
           : <CutSummary board={doc.id} doc={cut.doc} voice={cut.voice} sound={sound.status} program={program} analysis={analysis} analysisError={analysisError} time={currentTime}
-            onEdit={cut.editCut} onSelect={selectInCut} onSound={sound.refresh} error={cut.error} />}
+            onEdit={cut.editCut} onSelect={selectInCut} onSound={sound.refresh} onPropose={cut.propose} error={cut.error} />}
       </SidePanel>}
 
       <div id="workspace-panel-plan" role="tabpanel" aria-labelledby="workspace-tab-plan" hidden={workspace !== 'plan'}>

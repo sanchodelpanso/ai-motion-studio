@@ -8,6 +8,8 @@ import { readBody, sameOrigin } from './vite-claude.ts';
 import { boardVoiceDir, readVoiceManifest } from './voice.ts';
 import { clipTakes, starTake, takeFiles } from './voice-eleven.ts';
 import { applyEditOps, type EditOp } from '../src/editor/ops.ts';
+import { ENGINE_IDS, type EngineId } from '../src/agents/engines.ts';
+import { proposeEdits } from './edit-assist.ts';
 import { existsSync } from 'node:fs';
 
 const reply = (res: ServerResponse, status: number, body: unknown) => {
@@ -37,6 +39,8 @@ async function elevenClip(board: string, id: string) {
  *   GET /api/edit/takes/<board>/<clip>       the takes of an ElevenLabs sentence kept in the cache.
  *   GET /api/edit/takes/<board>/<clip>/<n>   one of them, to listen to.
  *   POST /api/edit/takes/<board>/<clip>      {take, starred} keeps a take for good, or lets it go.
+ *   POST /api/edit/propose/<board>           {ask, engine, model?, effort?} edits a model proposes for the ask
+ *                                            (tools/edit-assist.ts), checked; nothing is saved.
  */
 export function editApi(): Plugin {
   return {
@@ -66,6 +70,15 @@ export function editApi(): Plugin {
               const { edit: _, ...rest } = doc;
               return edit ? { ...rest, edit } : rest;
             }, { voice: touchesVoice(ops) }));
+          }
+          const propose = /^\/api\/edit\/propose\/([^/]+)$/.exec(url);
+          if (propose && req.method === 'POST') {
+            const board = decodeURIComponent(propose[1]);
+            if (!BOARD.test(board)) return reply(res, 400, { error: 'Say which storyboard.' });
+            const body = JSON.parse(await readBody(req)) as { ask?: unknown; engine?: unknown; model?: unknown; effort?: unknown };
+            if (typeof body.ask !== 'string' || !body.ask.trim() || body.ask.length > 2000) return reply(res, 400, { error: 'Say what the cut needs, in up to 2000 characters.' });
+            if (!ENGINE_IDS.includes(body.engine as EngineId) || (body.model !== undefined && typeof body.model !== 'string') || (body.effort !== undefined && typeof body.effort !== 'string')) return reply(res, 400, { error: 'Choose the engine to ask.' });
+            return reply(res, 200, await proposeEdits(board, body.ask.trim(), { engine: body.engine as EngineId, ...(body.model && { model: body.model as string }), ...(body.effort && { effort: body.effort as string }) }));
           }
           const takes = /^\/api\/edit\/takes\/([^/]+)\/([^/]+)(?:\/(\d{1,3}))?$/.exec(url);
           if (takes) {

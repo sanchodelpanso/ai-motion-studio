@@ -91,7 +91,7 @@ async function useTakes(dir: string, doc: StoryboardDoc, voice: VoiceManifest): 
 }
 
 /** Every clip with the pauses inside its audio, from the analysis (worked out now for audio not analysed yet). */
-async function withSilences(board: string, voice: VoiceManifest): Promise<VoiceManifest> {
+export async function withSilences(board: string, voice: VoiceManifest): Promise<VoiceManifest> {
   if (voice.clips.every(c => c.silences)) return voice;
   const analysis = await analysedBoard(board);
   return { ...voice, clips: voice.clips.map(c => { const a = analysis.clips[c.id]; return c.silences || !a ? c : { ...c, silences: innerSilences(a) }; }) };

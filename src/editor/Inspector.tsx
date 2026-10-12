@@ -14,6 +14,8 @@ import { BREATH, LEAD, TAIL, clipParts, layoutSilences, type LayoutSilence } fro
 import type { EditOp } from './ops.ts';
 import type { Selection } from './useCut.ts';
 import { EffectInspector, MusicInspector, MusicSection } from './MusicInspector.tsx';
+import { AssistSection } from './AssistPanel.tsx';
+import type { Proposal } from './assist.ts';
 import type { SoundStatus } from '../sound/api.ts';
 
 export { Fader, formatDb, type EditCut } from './controls.tsx';
@@ -22,9 +24,9 @@ import { Fader, formatDb, type EditCut } from './controls.tsx';
 const BUS_NAMES: Record<EditBus, string> = { voice: 'Voice', music: 'Music', effects: 'Effects', master: 'Master' };
 
 /** What the Inspector shows with nothing selected: the cut as a whole. */
-export function CutSummary({ board, doc, voice, sound, program, analysis, analysisError, time, onEdit, onSelect, onSound, error }: {
+export function CutSummary({ board, doc, voice, sound, program, analysis, analysisError, time, onEdit, onSelect, onSound, onPropose, error }: {
   board: string; doc: StoryboardDoc; voice: VoiceManifest | null; sound: SoundStatus | null; program: Program; analysis: BoardAnalysis | null; analysisError: string;
-  time(): number; onEdit: EditCut; onSelect(selection: Selection | null): void; onSound(): Promise<unknown>; error: string;
+  time(): number; onEdit: EditCut; onSelect(selection: Selection | null): void; onSound(): Promise<unknown>; onPropose(p: Proposal): void; error: string;
 }) {
   const voiced = program.voice.reduce((n, v) => n + v.srcOut - v.srcIn, 0);
   return <div className="cut-summary">
@@ -43,6 +45,7 @@ export function CutSummary({ board, doc, voice, sound, program, analysis, analys
     {program.duck.on && <Fader label={tr('Lowered by')} value={program.duck.amount} min={-30} max={0} reset={DEFAULT_DUCK.amount} format={formatDb}
       onChange={(amount, preview) => onEdit([{ op: 'duck', duck: { ...program.duck, amount } }], preview)} />}
     {voiceSource(doc) === 'narration' && !!voice && <FitWhole doc={doc} voice={voice} duration={program.duration} onEdit={onEdit} />}
+    <AssistSection board={board} doc={doc} program={program} analysis={analysis} library={sound?.manifest?.library ?? []} onPropose={onPropose} />
     <MusicSection board={board} doc={doc} program={program} sound={sound} time={time} onEdit={onEdit} onSelect={onSelect} onSound={onSound} />
     {error && <p className="error" role="alert">{error}</p>}
     <AnalysisSummary program={program} analysis={analysis} error={analysisError} />
