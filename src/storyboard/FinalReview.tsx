@@ -3,6 +3,7 @@
 import { tr } from '../i18n/index.ts';
 import { useMemo, useState } from 'react';
 import { voiceApi, type VoiceManifest } from '../voice/api.ts';
+import { boardBudget } from './ElevenVoice.tsx';
 import { EngineNote, useEngine } from './engine.tsx';
 import { finalReview, worst, type Finding } from './final-review.ts';
 import { cutFrames, framesFor, type Look2DRun } from './Look2D.tsx';
@@ -46,13 +47,17 @@ export default function FinalReview({ doc, manifest, look2d, voiceBusy, onPatch,
       if (fix.kind === 'redraw') await look2d.start({ look: look!.id, scenes: fix.scenes, ...framesFor(doc, look!.staging, fix.scenes), ...engine });
       else if (fix.kind === 'connect') await look2d.start({ look: look!.id, scenes: fix.scenes, connect: true, frames: cutFrames(doc, look!, fix.scenes), ...engine });
       else if (fix.kind === 'voice-settings') { await onPatch({ voice: fix.voice }); onVoiceRefresh(); }
-      else if (fix.kind === 'speak') { await voiceApi.generate(doc.id, fix.only); onVoiceRefresh(); }
+      else if (fix.kind === 'speak') {
+        const budget = await boardBudget(doc, fix.only);
+        if (!budget) return;
+        await voiceApi.generate(doc.id, fix.only, budget); onVoiceRefresh();
+      }
       else if (fix.kind === 'hold-end') {
         const last = doc.scenes.at(-1)!;
         const narration = [...last.narration, { id: newPartId(last.narration.map(n => n.id)), pause: 'Hold on the final frame', reason: 'observe' as const, seconds: fix.seconds }];
         await onPatch({ narration: { [last.id]: narration } });
-        // A pause needs no speech: re-time from the audio there is so the hold is in the track too.
-        await voiceApi.generate(doc.id, []);
+        // A pause needs no speech: re-time from the audio there is so the hold is in the track too. It costs nothing.
+        await voiceApi.generate(doc.id, [], { budget: 0 });
         onVoiceRefresh();
       }
       setDone(fix.kind === 'redraw' || fix.kind === 'connect' ? 'Drawing started: follow it in 2D animatic. This list updates as scenes finish.'

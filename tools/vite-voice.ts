@@ -1,4 +1,6 @@
-import { MAX_DELIVERY_CHARS, QWEN_VOICES, SILERO_VOICES, engineOf, validVoice, type VoiceEngine } from '../src/voice/engines.ts';
+import { MAX_DELIVERY_CHARS, QWEN_VOICES, SILERO_VOICES, VOICE_ENGINES, engineOf, validVoice, type VoiceEngine } from '../src/voice/engines.ts';
+import { isElevenSettings } from '../src/storyboard/types.ts';
+import { elevenQuota, elevenVoices } from './voice-eleven.ts';
 import { rewriteNarration } from './narration-rewrite.ts';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -6,6 +8,7 @@ import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import type { VoiceStatus } from '../src/voice/api.ts';
 import { measuredVoiceRun } from './voice-timing.ts';
+import { afterVoiceRun } from './edit-commit.ts';
 import { boardVoiceScript, narrationClipId, voiceSource } from '../src/storyboard/narration.ts';
 import { pickClips } from '../src/voice/script.ts';
 import { serveFile } from './serve-file.ts';
@@ -30,6 +33,10 @@ const AUDIO = /^[a-z0-9][a-z0-9_.-]{0,180}\.wav$/i;
  *   POST /api/voice/generate              {board, only?: [clip ids]} speak the board's clips, or only those ([] re-times and rebuilds the track)
  *   POST /api/voice/cancel                stop the running job
  *   GET  /api/voice/<board>/<file>.wav    a clip or the whole track, from renders/voice/<board>/
+ *   GET  /api/voice/eleven/voices         the ElevenLabs account's voices
+ *   GET  /api/voice/eleven/quota          ElevenLabs characters used and allowed this period
+ * An ElevenLabs run spends characters, so /generate takes the most it may spend ({budget}) and, for a retake,
+ * the clips to speak as a new take ({newTake}).
  */
 export function voiceApi(): Plugin {
   return {
@@ -42,9 +49,10 @@ export function voiceApi(): Plugin {
         try {
           if (url === '/api/voice/status' && req.method === 'GET') {
             const board = new URLSearchParams(query ?? '').get('board') ?? '';
-            const engines = Object.fromEntries((['kokoro', 'qwen', 'silero'] as const).map(engine => {
+            const engines = Object.fromEntries(VOICE_ENGINES.map(engine => {
               const problems = voiceProblems(engine);
-              const voices = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : englishVoices();
+              // ElevenLabs voices come from the account, with names, from /api/voice/eleven/voices.
+              const voices = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engine === 'elevenlabs' ? [] : englishVoices();
               return [engine, { ready: !problems.length, problems, voices }];
             })) as NonNullable<VoiceStatus['engines']>;
             const doc = BOARD.test(board) ? await readStoryboard(board).catch(() => null) : null;
@@ -55,16 +63,19 @@ export function voiceApi(): Plugin {
             };
             return reply(res, 200, status);
           }
+          if (url === '/api/voice/eleven/voices' && req.method === 'GET') return reply(res, 200, await elevenVoices());
+          if (url === '/api/voice/eleven/quota' && req.method === 'GET') return reply(res, 200, await elevenQuota());
           if (url === '/api/voice/preview/cancel' && req.method === 'POST') return reply(res, 200, { ok: cancelVoiceJob(true) });
           if (url === '/api/voice/preview' && req.method === 'POST') {
-            const body = JSON.parse(await readBody(req)) as { engine?: VoiceEngine; voice?: string; speed?: number; instructions?: string };
+            const body = JSON.parse(await readBody(req)) as { engine?: VoiceEngine; voice?: string; speed?: number; instructions?: string; model?: string; eleven?: unknown };
             const engine = body.engine ?? 'kokoro';
-            if (!['kokoro', 'qwen', 'silero'].includes(engine) || typeof body.voice !== 'string' || !validVoice(engine, body.voice)
+            if (engine === 'elevenlabs' && ((body.model !== undefined && (typeof body.model !== 'string' || !/^[a-z0-9_]{3,60}$/.test(body.model))) || (body.eleven !== undefined && !isElevenSettings(body.eleven)))) return reply(res, 400, { error: 'Choose a valid ElevenLabs model and voice settings.' });
+            if (!VOICE_ENGINES.includes(engine) || typeof body.voice !== 'string' || !validVoice(engine, body.voice)
               || typeof body.speed !== 'number' || !Number.isFinite(body.speed) || body.speed < 0.5 || body.speed > 2
               || (body.instructions !== undefined && (typeof body.instructions !== 'string' || body.instructions.length > MAX_DELIVERY_CHARS))) return reply(res, 400, { error: 'Choose a valid engine, voice, pace from 0.5 to 2, and delivery instructions up to 1000 characters.' });
             const problems = voiceProblems(engine);
             if (problems.length) return reply(res, 503, { error: problems.map(p => `${p.message} ${p.fix ?? ''}`).join(' ') });
-            return reply(res, 200, await previewVoice({ engine, voice: body.voice, speed: body.speed, instructions: body.instructions }));
+            return reply(res, 200, await previewVoice({ engine, voice: body.voice, speed: body.speed, instructions: body.instructions, ...(engine === 'elevenlabs' && { model: body.model, eleven: body.eleven as never }) }));
           }
           const previewFile = /^\/api\/voice\/preview\/([a-f0-9]{32})\.wav$/.exec(url);
           if (previewFile && (req.method === 'GET' || req.method === 'HEAD')) {
@@ -80,9 +91,13 @@ export function voiceApi(): Plugin {
             return reply(res, 200, await rewriteNarration(await readStoryboard(body.board), body.scene, body.prompt.trim()));
           }
           if (url === '/api/voice/generate' && req.method === 'POST') {
-            const body = JSON.parse(await readBody(req)) as { board?: string; only?: string[]; scene?: string };
+            const body = JSON.parse(await readBody(req)) as { board?: string; only?: string[]; scene?: string; budget?: number; newTake?: string[] };
             if (typeof body.board !== 'string' || !BOARD.test(body.board)) return reply(res, 400, { error: 'Say which storyboard.' });
+            if (body.budget !== undefined && !(Number.isInteger(body.budget) && body.budget >= 0 && body.budget <= 1_000_000)) return reply(res, 400, { error: 'The character budget must be a whole number from 0 to 1,000,000.' });
+            if (body.newTake !== undefined && !(Array.isArray(body.newTake) && body.newTake.every(id => typeof id === 'string'))) return reply(res, 400, { error: 'newTake must be a list of clip ids.' });
             const doc = await readStoryboard(body.board);
+            // ElevenLabs spends the account's characters: a run must say how many it may use.
+            if (engineOf(doc.voice) === 'elevenlabs' && body.budget === undefined) return reply(res, 400, { error: 'Say how many ElevenLabs characters this run may spend.' });
             const problems = voiceProblems(engineOf(doc.voice));
             if (problems.length) return reply(res, 503, { error: problems.map(p => `${p.message}${p.fix ? ` Run: ${p.fix}` : ''}`).join(' ') });
             let script;
@@ -93,12 +108,15 @@ export function voiceApi(): Plugin {
               body.only = section.narration.filter(n => 'say' in n).map(n => narrationClipId(section.id, n.id));
             }
             let clips;
-            try { clips = Array.isArray(body.only) ? pickClips(script.clips, body.only.map(String)) : undefined; }
+            // A clip asked for as a new take is spoken whatever else is; alone, those are all that is spoken.
+            const ids = Array.isArray(body.only) ? [...body.only.map(String), ...(body.newTake ?? [])] : body.newTake?.length ? body.newTake : undefined;
+            try { clips = ids ? pickClips(script.clips, ids) : undefined; }
             catch (e) { return reply(res, 400, { error: (e as Error).message }); }
             // An empty list speaks nothing new: it lays the scenes out again from the audio there is and rebuilds the track.
             if (clips && !clips.length && (voiceSource(doc) !== 'narration' || body.scene !== undefined)) return reply(res, 400, { error: 'No clips to speak.' });
-            const { voice, speed, fit, numbers, engine, instructions } = doc.voice ?? { voice: DEFAULT_VOICE, speed: 1, fit: undefined, numbers: true, engine: undefined, instructions: undefined };
-            return reply(res, 202, startVoiceJob(doc.id, { script, clips, voice, speed, fit, numbers, engine, instructions, ...(voiceSource(doc) === 'narration' && { timing: measuredVoiceRun(doc) }) }));
+            const { voice, speed, fit, numbers, engine, instructions, model, eleven } = doc.voice ?? { voice: DEFAULT_VOICE, speed: 1, fit: undefined, numbers: true, engine: undefined, instructions: undefined, model: undefined, eleven: undefined };
+            return reply(res, 202, startVoiceJob(doc.id, { script, clips, voice, speed, fit, numbers, engine, instructions, model, eleven, budget: body.budget, newTake: body.newTake,
+              ...(voiceSource(doc) === 'narration' && { timing: measuredVoiceRun(doc) }) }, undefined, undefined, () => afterVoiceRun(doc.id, body.newTake)));
           }
           const file = /^\/api\/voice\/([^/]+)\/([^/]+)$/.exec(url);
           if (file && (req.method === 'GET' || req.method === 'HEAD')) {

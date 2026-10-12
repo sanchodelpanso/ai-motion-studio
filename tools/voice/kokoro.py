@@ -2,9 +2,10 @@
 to stdin and reads one JSON object per line from stdout.
 
   job:    {"model", "voice", "speed", "lang", "fit"?: max speed,
-           "clips": [{"id", "text", "out", "slot"?}],
-           "mix"?: {"out", "seconds", "parts": [{"path", "start"}]}}
-  events: {"event": "ready"} · {"event": "clip", "id", "seconds", "speed"} · {"event": "mix", "seconds"}
+           "clips": [{"id", "text", "out", "slot"?}]}
+  events: {"event": "ready"} · {"event": "clip", "id", "seconds", "speed"}
+
+The full track is summed by tools/voice.ts.
 
 With "fit", a clip longer than its slot is spoken once more, faster, up to that speed.
 """
@@ -30,13 +31,6 @@ def write_wav(path, audio, rate):
         f.setsampwidth(2)
         f.setframerate(rate)
         f.writeframes(pcm.tobytes())
-
-
-def read_wav(path, rate):
-    with wave.open(path, "rb") as f:
-        if f.getframerate() != rate or f.getnchannels() != 1 or f.getsampwidth() != 2:
-            raise ValueError(f"{path} is not {rate} Hz mono 16-bit; speak it again.")
-        return np.frombuffer(f.readframes(f.getnframes()), dtype="<i2").astype(np.float32) / 32767
 
 
 SILERO_MODELS = {}
@@ -116,9 +110,6 @@ def main():
     elif job.get("clips"):
         model = load_model(model_path=job["model"])
         rate = model.sample_rate
-    elif job.get("mix", {}).get("parts"):
-        with wave.open(job["mix"]["parts"][0]["path"], "rb") as f:
-            rate = f.getframerate()
     else:
         rate = 24000
     emit(event="ready", rate=rate)
@@ -138,17 +129,6 @@ def main():
         write_wav(clip["out"], audio, rate)
         emit(event="clip", id=clip["id"], seconds=round(len(audio) / rate, 3), speed=speed)
 
-    mix = job.get("mix")
-    if mix:
-        track = np.zeros(int(mix["seconds"] * rate), dtype=np.float32)
-        for part in mix["parts"]:
-            audio, at = read_wav(part["path"], rate), int(part["start"] * rate)
-            if at + len(audio) > len(track):
-                track = np.pad(track, (0, at + len(audio) - len(track)))
-            # Summed rather than overwritten, so a clip that runs into the next one is audible as an overlap.
-            track[at:at + len(audio)] += audio
-        write_wav(mix["out"], track, rate)
-        emit(event="mix", seconds=round(len(track) / rate, 3))
 
 
 if __name__ == "__main__":

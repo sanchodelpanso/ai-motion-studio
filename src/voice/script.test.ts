@@ -81,4 +81,9 @@ test('subtitles split each clip into sentences over its spoken length, clipped t
   assert.match(toSrt(cues), /^1\n00:00:10,000 --> 00:00:11,143\nOne two\.\n/);
   const long = subtitleCues([{ start: 0, seconds: 10, text: 'So instead of squeezing whole names onto the shelf, each slot holds a small, identical ticket that says where the name is really kept.' }]);
   assert.ok(long.length > 1 && long.every(c => c.text.length <= 90));
+  // With the words where the cut plays them (a pause shortened between the sentences), each line runs from its first
+  // word to its last; words that do not match the text one to one are not used.
+  const words = [[10, 10.4], [10.5, 10.9], [11.2, 11.5], [11.6, 11.8], [11.9, 12.2], [12.3, 12.9]].map(([start, end]) => ({ start, end }));
+  assert.deepEqual(subtitleCues([{ start: 10, seconds: 3, text: 'One two. Three four five six.', words }]).map(c => [c.start, c.end]), [[10, 10.9], [11.2, 12.9]]);
+  assert.deepEqual(subtitleCues([{ start: 10, seconds: 3, text: 'One two. Three four five six.', words: words.slice(1) }]).map(c => c.start), [10, 10.857]);
 });

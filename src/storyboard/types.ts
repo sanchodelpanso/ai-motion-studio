@@ -1,4 +1,4 @@
-import { MAX_DELIVERY_CHARS, validVoice, type VoiceEngine } from '../voice/engines.ts';
+import { MAX_DELIVERY_CHARS, VOICE_ENGINES, validVoice, type ElevenSettings, type VoiceEngine } from '../voice/engines.ts';
 // A storyboard: the plan for a whole video, scene by scene, imported from a storyboard artifact. Each of its
 // scenes can be built as a 3D shot, which is an ordinary CS Motion scene file in scenes/. The storyboard file
 // (storyboards/<id>.json) holds the plan and, per scene, the production state of its shot.
@@ -224,7 +224,8 @@ export interface StoryboardDoc {
   /** The library look picked on New storyboard (MAX_LOOK_PICKS); storyboards from before kept up to STORED_LOOK_PICKS. */
   lookPicks?: LookPick[];
   /** Thumbnails drawn from a prompt in one of the 2D looks, newest first; only the creator deletes one. */
-  thumbnails?: Thumbnail[];
+  thumbnails?: Thumbnail[];  /** The creator's edits to the cut, made in the Editor: intents only, resolved into a Program (src/editor/program.ts). */
+  edit?: StoryEdit;
 }
 
 /** A still 1600 × 900 frame drawn in a 2D look: the look's style as it was, and the frame's draw code on it. */
@@ -741,9 +742,158 @@ export interface VoiceSettings {
   fit?: number;
   /** Speak numbers of four digits or more as quantities ("1016" → "one thousand sixteen"). */
   numbers?: boolean;
+  /** ElevenLabs only: the model, and how the voice is spoken (ED-16). */
+  model?: string;
+  eleven?: ElevenSettings;
 }
 
 export type VoiceSource = 'narration' | 'script';
+
+const unit = (v: unknown) => typeof v === 'number' && v >= 0 && v <= 1;
+export const isElevenSettings = (v: unknown): v is ElevenSettings => !!v && typeof v === 'object'
+  && unit((v as ElevenSettings).stability) && unit((v as ElevenSettings).similarity) && unit((v as ElevenSettings).style)
+  && typeof (v as ElevenSettings).speakerBoost === 'boolean'
+  && ((v as ElevenSettings).language === undefined || /^[a-z]{2,3}$/.test((v as ElevenSettings).language!));
+
+/**
+ * The cut as the creator edited it in the Editor (docs/editor-implementation-plan.md, ED-04). It holds intents
+ * only: what was decided by hand. What a solver works out from them (condensed pauses, clock points, ducking
+ * curves) is never stored; resolveProgram works it out again, so the cut survives a regenerated voice.
+ * A board without it plays exactly as it did before the Editor.
+ */
+export interface StoryEdit {
+  version: 1;
+  /** Bus levels in dB. Left out, a bus plays at the level the board had before it was edited. */
+  buses?: Partial<Record<EditBus, number>>;
+  /** Music lowered under the voice. */
+  duck?: DuckSettings;
+  /** By voice clip id (<scene>__<part>). */
+  clips?: Record<string, ClipEdit>;
+  /** By scene id. */
+  scenes?: Record<string, SceneEdit>;
+  /** Music laid out in sections. Left out, the board's one music track loops under the whole video, as before. */
+  music?: MusicCue[];
+  /** By sound effect id (<scene>-<cue>). */
+  effects?: Record<string, EffectEdit>;
+  /** Points marked on the timeline (M), to find again and to step between; they change nothing that plays. */
+  markers?: EditMarker[];
+}
+export interface EditMarker { id: string; t: number; text?: string }
+export type EditBus = 'voice' | 'music' | 'effects' | 'master';
+export const EDIT_BUSES: EditBus[] = ['voice', 'music', 'effects', 'master'];
+export interface DuckSettings {
+  on: boolean;
+  /** dB the music goes down by, a negative number. */
+  amount: number;
+  /** Seconds: the ramp down, how early it starts before the voice, and the recovery after it. */
+  attack: number;
+  lookahead: number;
+  release: number;
+}
+/** ED-15 #5: on for an edited board, at −11 dB, 150 ms attack with 50 ms look-ahead, 350 ms release. */
+export const DEFAULT_DUCK: DuckSettings = { on: true, amount: -11, attack: 0.15, lookahead: 0.05, release: 0.35 };
+export interface ClipEdit {
+  /** dB. */
+  gain?: number;
+  /** Seconds the clip is moved from where the layout puts it. */
+  offset?: number;
+  /** Seconds trimmed from its start and its end. */
+  trimIn?: number;
+  trimOut?: number;
+  fadeIn?: number;
+  fadeOut?: number;
+  /** The take that plays, when it has several (ED-16); left out, the one spoken last. */
+  take?: number;
+  /** Pause lengths set by hand, by silence anchor ("phrase:2@1.42"): seconds of silence kept. */
+  gaps?: Record<string, { keep: number }>;
+}
+export interface SceneEdit {
+  /** The length asked for, in seconds; left out, the natural length from its audio. */
+  duration?: number;
+  /** How the picture fills a longer scene: holding before beats, or slowing evenly. */
+  fill?: 'hold' | 'stretch';
+  /**
+   * Part of the scene given a length: from one narration item to another (ids, both included). Its pauses are
+   * condensed or lengthened to fit, as for the whole scene. Held by item, so it survives the voice being spoken again.
+   */
+  ranges?: { from: string; to: string; length: number }[];
+  /**
+   * Silences of the layout set by hand, in seconds: a written pause by its id, the breath after a sentence as
+   * "breath:<part id>", the silence before the first sentence as "lead", and the scene's ending as "tail".
+   */
+  gaps?: Record<string, number>;
+}
+/** A stretch of the video by what it holds: a scene, or a chapter (from its first scene to its last). */
+export interface SectionRef { scene?: string; chapter?: string }
+export interface MusicCue {
+  id: string;
+  /** A file in the board's sound folder. */
+  asset: string;
+  /** Timeline seconds; with an anchor, where the section was when the cue was placed (the anchor wins while it holds). */
+  start: number;
+  end: number;
+  /** The section it covers, from the start of `from` to the end of `to` (or of `from`): it moves when the cut moves. */
+  anchor?: { from: SectionRef; to?: SectionRef };
+  /** Seconds into the asset where the cue starts. */
+  srcIn?: number;
+  loop?: boolean;
+  gain?: number;
+  fadeIn?: number;
+  fadeOut?: number;
+  /** Seconds of crossfade with the cue before it. */
+  crossfade?: number;
+  /** Lowered under the voice; on unless false. */
+  duck?: boolean;
+}
+export interface EffectEdit { gain?: number; offset?: number; mute?: boolean }
+
+const finite = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+const optionalNumber = (v: unknown, min = -Infinity, max = Infinity) => v === undefined || (finite(v) && (v as number) >= min && (v as number) <= max);
+const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/** What is wrong with an edit layer read from a file or a patch; empty when it is sound. */
+export function editErrors(raw: unknown): string[] {
+  if (!record(raw)) return ['edit must be an object.'];
+  const e = raw as Partial<StoryEdit>, errors: string[] = [];
+  if (e.version !== 1) errors.push('edit.version must be 1.');
+  if (e.buses !== undefined && !(record(e.buses) && Object.entries(e.buses).every(([k, v]) => EDIT_BUSES.includes(k as EditBus) && finite(v) && (v as number) >= -60 && (v as number) <= 12))) {
+    errors.push('edit.buses must be {voice?, music?, effects?, master?} in dB, −60 to 12.');
+  }
+  if (e.duck !== undefined && !(record(e.duck) && typeof e.duck.on === 'boolean' && finite(e.duck.amount) && e.duck.amount <= 0 && e.duck.amount >= -40
+    && [e.duck.attack, e.duck.lookahead, e.duck.release].every(v => finite(v) && v >= 0 && v <= 5))) {
+    errors.push('edit.duck must be {on, amount −40 to 0 dB, attack, lookahead, release in seconds}.');
+  }
+  if (e.clips !== undefined && !(record(e.clips) && Object.values(e.clips).every(c => record(c) && optionalNumber(c.gain, -60, 12)
+    && optionalNumber(c.offset, -30, 30) && [c.trimIn, c.trimOut, c.fadeIn, c.fadeOut].every(v => optionalNumber(v, 0, 60))
+    && (c.take === undefined || (Number.isInteger(c.take) && (c.take as number) >= 0 && (c.take as number) < 1000))
+    && (c.gaps === undefined || (record(c.gaps) && Object.values(c.gaps).every(g => record(g) && finite(g.keep) && (g.keep as number) >= 0 && (g.keep as number) <= 30)))))) {
+    errors.push('edit.clips must map clip ids to {gain?, offset?, trimIn?, trimOut?, fadeIn?, fadeOut?, take?, gaps?}.');
+  }
+  const ranges = (v: unknown) => v === undefined || (Array.isArray(v) && v.every(r => record(r) && typeof r.from === 'string' && typeof r.to === 'string' && finite(r.length) && (r.length as number) > 0 && (r.length as number) <= 3600));
+  const seconds = (v: unknown) => v === undefined || (record(v) && Object.values(v).every(x => finite(x) && (x as number) >= 0 && (x as number) <= 60));
+  if (e.scenes !== undefined && !(record(e.scenes) && Object.values(e.scenes).every(s => record(s) && optionalNumber(s.duration, 0.1, 3600)
+    && (s.fill === undefined || s.fill === 'hold' || s.fill === 'stretch') && ranges(s.ranges) && seconds(s.gaps)))) {
+    errors.push('edit.scenes must map scene ids to {duration?, fill? "hold" or "stretch", ranges? [{from, to, length}], gaps? {<key>: seconds}}.');
+  }
+  const keys = [e.clips, e.scenes, e.effects, ...Object.values(e.clips ?? {}).map(c => (c as ClipEdit)?.gaps), ...Object.values(e.scenes ?? {}).map(s => (s as SceneEdit)?.gaps)];
+  if (keys.some(r => r && Object.keys(r).some(k => k === '__proto__' || k === 'constructor' || k === 'prototype'))) errors.push('edit has a key that is not allowed.');
+  const section = (v: unknown) => record(v) && (typeof v.scene === 'string' || typeof v.chapter === 'string') && Object.keys(v).every(k => (k === 'scene' || k === 'chapter') && typeof v[k] === 'string');
+  if (e.music !== undefined && !(Array.isArray(e.music) && e.music.every(m => record(m) && typeof m.id === 'string' && typeof m.asset === 'string' && !m.asset.split('/').includes('..')
+    && finite(m.start) && finite(m.end) && m.end > m.start && m.start >= 0 && optionalNumber(m.srcIn, 0) && optionalNumber(m.gain, -60, 12)
+    && [m.fadeIn, m.fadeOut, m.crossfade].every(v => optionalNumber(v, 0, 60)) && (m.loop === undefined || typeof m.loop === 'boolean') && (m.duck === undefined || typeof m.duck === 'boolean')
+    && (m.anchor === undefined || (record(m.anchor) && section(m.anchor.from) && (m.anchor.to === undefined || section(m.anchor.to)))))
+    && new Set(e.music.map(m => m.id)).size === e.music.length)) {
+    errors.push('edit.music must be music cues ({id, asset, start < end, srcIn?, loop?, gain?, fadeIn?, fadeOut?, crossfade?, duck?, anchor? {from, to?}}), each id once.');
+  }
+  if (e.effects !== undefined && !(record(e.effects) && Object.values(e.effects).every(f => record(f) && optionalNumber(f.gain, -60, 12) && optionalNumber(f.offset, -30, 30) && (f.mute === undefined || typeof f.mute === 'boolean')))) {
+    errors.push('edit.effects must map effect ids to {gain?, offset?, mute?}.');
+  }
+  if (e.markers !== undefined && !(Array.isArray(e.markers) && e.markers.every(m => record(m) && typeof m.id === 'string' && finite(m.t) && (m.t as number) >= 0 && (m.text === undefined || (typeof m.text === 'string' && m.text.length <= 200)))
+    && new Set(e.markers.map(m => m.id)).size === e.markers.length)) {
+    errors.push('edit.markers must be {id, t, text?} with each id once.');
+  }
+  return errors;
+}
 
 export const VOICE_NAME = /^[ab][fm]_[a-z]+$/;
 export const MAX_SCRIPT_CHARS = 200_000;
@@ -1149,13 +1299,15 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
   if (!Array.isArray(d.chapters) || !d.chapters.every(c => c && text(c.id) && text(c.name) && text(c.title))) errors.push('chapters must be a list of {id, name, title}.');
   if (!Array.isArray(d.scenes) || !d.scenes.length) errors.push('scenes must be a non-empty list.');
   if (d.voice && (typeof d.voice.script !== 'string' || d.voice.script.length > MAX_SCRIPT_CHARS || typeof d.voice.voice !== 'string' || !validVoice(d.voice.engine ?? 'kokoro', d.voice.voice)
-    || (d.voice.engine !== undefined && d.voice.engine !== 'kokoro' && d.voice.engine !== 'qwen' && d.voice.engine !== 'silero')
+    || (d.voice.engine !== undefined && !VOICE_ENGINES.includes(d.voice.engine))
+    || (d.voice.model !== undefined && (typeof d.voice.model !== 'string' || !/^[a-z0-9_]{3,60}$/.test(d.voice.model)))
+    || (d.voice.eleven !== undefined && !isElevenSettings(d.voice.eleven))
     || (d.voice.instructions !== undefined && (typeof d.voice.instructions !== 'string' || d.voice.instructions.length > MAX_DELIVERY_CHARS))
     || typeof d.voice.speed !== 'number' || !(d.voice.speed >= 0.5 && d.voice.speed <= 2)
     || (d.voice.fit !== undefined && (typeof d.voice.fit !== 'number' || !(d.voice.fit >= d.voice.speed && d.voice.fit <= 2)))
     || (d.voice.numbers !== undefined && typeof d.voice.numbers !== 'boolean')
     || (d.voice.source !== undefined && d.voice.source !== 'narration' && d.voice.source !== 'script'))) {
-    errors.push('voice must be {script, engine? "kokoro", "qwen" or "silero", voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
+    errors.push('voice must be {script, engine? "kokoro", "qwen", "silero" or "elevenlabs", model?, eleven? {stability, similarity, style 0–1, speakerBoost, language?}, voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
   }
   if (d.look && (typeof d.look.notes !== 'string' || !strings(d.look.refs) || !d.look.refs.every(r => REF_PATH.test(r)))) errors.push('look must be {notes, refs} with refs like "refs/<file>.png".');
   else if (d.look?.spec !== undefined && !isSpec(d.look.spec)) errors.push(`look.spec must be {family: ${LOOK_FAMILIES.join(' | ')}, signatures: [...], avoid: [...], …}.`);
@@ -1177,6 +1329,7 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     errors.push('animatic must be {style, scenes: {<scene id>: code}, at, engine, model, …}.');
   }
   if (d.brief !== undefined) errors.push(...briefErrors(d.brief).map(e => `brief: ${e}`));
+  if (d.edit !== undefined) errors.push(...editErrors(d.edit));
   if (d.guidance !== undefined && !(d.guidance && typeof d.guidance.prompt === 'number' && typeof d.guidance.hash === 'string' && strings(d.guidance.cards)
     && typeof d.guidance.engine === 'string' && typeof d.guidance.model === 'string' && typeof d.guidance.at === 'number')) errors.push('guidance must be {prompt, hash, cards, engine, model, at}.');
   if (d.review !== undefined && !isReview(d.review)) errors.push('review must be {revision, findings: [{id, kind, text, at, …}], accepted?}, each finding id once.');

@@ -97,3 +97,23 @@ test('longer speech keeps legacy gestures at normal speed and adds a hold before
   assert.ok(visualTime(scene, 'original-code', reveal - 0.5).seconds < 8);
   assert.ok(Math.abs(visualTime(scene, 'original-code', reveal).seconds - 8) < 0.001);
 });
+
+test('unanchored cues survive measured voice as [time, text], and a board saved with null anchors opens again', async () => {
+  const { checkStoryboard } = await import('./types.ts');
+  const { upgradeStoryboard } = await import('./upgrade.ts');
+  const { contentHash } = await import('./mock-plan.ts');
+  const doc: StoryboardDoc = { ...fixture(), look2d: undefined };
+  doc.scenes = doc.scenes.map(s => ({ ...s, beats: [[0, 'Arrive'], [8, 'Move']], type: [[2, 'ORDER']], sfx: [] }));
+  const next = applyMeasuredVoice(doc, recordings(doc));
+  assert.ok(next.scenes.every(s => [...s.beats!, ...s.type!].every(c => c.length === 2)));
+  // What a voice run saves must be readable again.
+  const saved = JSON.parse(JSON.stringify(next));
+  assert.deepEqual(checkStoryboard(upgradeStoryboard(saved)).errors, []);
+  // A board saved before this fix, with null where no anchor was: repaired on read, its drawings still current.
+  const broken = JSON.parse(JSON.stringify({ ...next, scenes: next.scenes.map(s => ({ ...s, beats: s.beats!.map(c => [c[0], c[1], null]) })) }));
+  assert.ok(checkStoryboard(broken).errors.length, 'unreadable as it was written');
+  const read = checkStoryboard(upgradeStoryboard(broken));
+  assert.deepEqual(read.errors, []);
+  assert.deepEqual(read.doc!.scenes[0].beats, next.scenes[0].beats);
+  assert.equal(contentHash(read.doc!.scenes[0]), contentHash(next.scenes[0]));
+});

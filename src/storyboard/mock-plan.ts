@@ -502,8 +502,6 @@ export function legacyContentHash(scene: StoryScene): string {
   return fnv(JSON.stringify([scene.title, scene.narration, beatsOf(scene), scene.type ?? [], scene.onScreen, durationOf(scene), scene.composition, scene.focus, ...(scene.keep?.length ? [scene.keep] : [])]));
 }
 
-/** Scenes whose sketch is missing or was drawn for content they no longer have. */
-export const staleScenes = (doc: StoryboardDoc) => doc.scenes.filter(s => doc.mockPlan?.scenes[s.id]?.hash !== contentHash(s) || !doc.animatic?.scenes[s.id]);
 
 export const MOCK_SYSTEM = `You block out explainer videos as plain mocks. For each scene of a storyboard you write a small plan of what is on screen and when it changes, as JSON. A fixed renderer draws it in neutral greys on a 1600 × 900 frame; you never write drawing code. The mock exists so the creator can check the explanation: what is where, what the eye is drawn to, and that every event lands with the words about it. It is not the final look.
 

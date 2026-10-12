@@ -14,7 +14,8 @@ import { PanelToggle } from './Navigation.tsx';
 import { EngineNote, useEngine } from './engine.tsx';
 import { cutFrames, framesFor, lookSceneStatuses, type Look2DRun } from './Look2D.tsx';
 import { LookRunPanel } from './LookRun.tsx';
-import { contentHash, contentParts } from './mock-plan.ts';
+import { contentParts } from './mock-plan.ts';
+import { changedSinceDrawn } from './staleness.ts';
 import { took, usd } from './run-state.tsx';
 import { Cell, Chips, Colored, Section, Tip } from './Sections.tsx';
 import { drawnInLook } from './sketches/index.ts';
@@ -80,7 +81,7 @@ function ProduceVideo({ doc, run, label = 'Visual style', excluding }: { doc: St
   const go = async () => {
     const [kind, id] = chosen.split(':') as [string, string | undefined];
     const tried = kind === 'try' ? tries.find(l => l.id === id) : undefined;
-    const left = tried ? doc.scenes.filter(s => !tried.scenes[s.id] || tried.scenes[s.id].hash !== contentHash(s)).length : doc.scenes.length;
+    const left = tried ? doc.scenes.filter(s => !tried.scenes[s.id] || changedSinceDrawn(s, tried.scenes[s.id].hash, tried.scenes[s.id].code)).length : doc.scenes.length;
     if (!confirm(`Produce the whole video in 2D in this look? ${tried ? '' : 'It is directed and styled first, then '}${left} scene${left === 1 ? '' : 's'} ${tried ? 'are' : 'are then'} drawn (a model call each) and the cuts that carry something over connected.`)) return;
     setError('');
     const pick = picks.find(p => p.look === id), lib = library.find(l => l.id === id);
@@ -192,7 +193,7 @@ export function ChooseLook({ doc, run, onChoose }: { doc: StoryboardDoc; run: Lo
 /** The scenes left to draw in the look the 2D is produced in: never drawn in it, or changed since. */
 export function scenesLeft(doc: StoryboardDoc) {
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
-  return look ? doc.scenes.filter(s => !look.scenes[s.id] || look.scenes[s.id].hash !== contentHash(s)).map(s => s.id) : [];
+  return look ? doc.scenes.filter(s => !look.scenes[s.id] || changedSinceDrawn(s, look.scenes[s.id].hash, look.scenes[s.id].code)).map(s => s.id) : [];
 }
 
 /**
@@ -523,7 +524,7 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
   if (!look) return null;
   const notes = sceneNotes(doc, index), openCount = notes.filter(n => !n.done).length, declinedCount = notes.filter(n => noteState(n) === 'declined').length;
   const style = { '--cat': doc.categories[scene.category]?.color } as CSSProperties;
-  const here = look.scenes[scene.id], stale = !!here && here.hash !== contentHash(scene);
+  const here = look.scenes[scene.id], stale = !!here && changedSinceDrawn(scene, here.hash, here.code);
   const failed = (job?.look === look.id ? job.failed : look.failed ?? []).find(f => f.scene === scene.id)?.error;
   const x = look.direction?.scenes[scene.id];
   const prev = index > 0 ? doc.scenes[index - 1] : undefined, prevX = prev && look.direction?.scenes[prev.id];

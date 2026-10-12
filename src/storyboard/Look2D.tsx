@@ -13,6 +13,7 @@ import { look2dApi, MAX_LOOK2D_FRAMES, type Look2DRequest, type Look2DStatus } f
 import { EngineNote, store, useEngine } from './engine.tsx';
 import { LookRunPanel } from './LookRun.tsx';
 import { contentHash } from './mock-plan.ts';
+import { changedSinceDrawn } from './staleness.ts';
 import { took, usd } from './run-state.tsx';
 import { FRAME_H, FRAME_W, SKETCH_FONTS, blockingFrames, drawSketch, drawnInLook } from './sketches/index.ts';
 import { transitionOf } from './animatic.ts';
@@ -330,7 +331,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
         onUsed?.(look.versions.find(v => v.id === l.library!.version)?.notes ?? currentVersion(look).notes);
       }
       // Producing in it draws every scene left and connects the cuts, in one run; it becomes the 2D's look at once.
-      const left = doc.scenes.filter(s => !l.scenes[s.id] || l.scenes[s.id].hash !== contentHash(s)).map(s => s.id);
+      const left = doc.scenes.filter(s => !l.scenes[s.id] || changedSinceDrawn(s, l.scenes[s.id].hash, l.scenes[s.id].code)).map(s => s.id);
       if (!left.length) { await look2dApi.use(doc.id, l.id); onRefresh(); return; }
       if (!confirm(`Produce the whole video in "${l.name}"? The ${left.length} scene${left.length === 1 ? '' : 's'} not drawn in it are drawn (a model call each), then the cuts that carry something over are connected.`)) return;
       await start({ look: l.id, produce: true, scenes: doc.scenes.map(s => s.id), ...engine, ...framesFor(doc, l.staging, doc.scenes.map(s => s.id)) });
@@ -459,7 +460,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
         <div className="looks2d-grid">
           {tries.map(l => {
             const drawn = doc.scenes.flatMap((s, i) => l.scenes[s.id] ? [i] : []), shown = drawnInLook(doc, l), chosen = doc.look2d === l.id;
-            const leftHere = doc.scenes.filter(s => !l.scenes[s.id] || l.scenes[s.id].hash !== contentHash(s)).length;
+            const leftHere = doc.scenes.filter(s => !l.scenes[s.id] || changedSinceDrawn(s, l.scenes[s.id].hash, l.scenes[s.id].code)).length;
             return (
               <div key={l.id} className={`look2d${chosen ? ' on' : ''}`} onMouseEnter={() => setHovered(l.id)} onMouseLeave={() => setHovered('')} onFocus={() => setHovered(l.id)}>
                 <div className="look2d-head">
@@ -517,7 +518,7 @@ export function lookSceneStatuses(doc: StoryboardDoc, run: Pick<Look2DRun, 'job'
   const job = run.job?.look === look.id ? run.job : null;
   const failed = new Map((job ? job.failed : look.failed ?? []).map(f => [f.scene, f.error]));
   return doc.scenes.map(s => {
-    const drawn = look.scenes[s.id], stale = !!drawn && drawn.hash !== contentHash(s);
+    const drawn = look.scenes[s.id], stale = !!drawn && changedSinceDrawn(s, drawn.hash, drawn.code);
     const state = job?.drawing.includes(s.id) ? 'drawing' : failed.has(s.id) ? 'failed' : stale ? 'stale' : drawn ? 'ready' : 'empty';
     const label = state === 'drawing' ? tr('Drawing') : state === 'failed' ? tr('Failed') : state === 'stale' ? tr('Needs update') : state === 'ready' ? tr('Ready') : tr('Not drawn');
     const detail = state === 'drawing' ? 'being drawn' : state === 'failed' ? `could not be drawn: ${failed.get(s.id)}` : state === 'stale' ? 'changed since it was drawn in the look'

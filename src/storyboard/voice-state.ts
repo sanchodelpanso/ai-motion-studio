@@ -17,65 +17,7 @@ export function useVoiceStatus(board: string) {
     const id = setInterval(refresh, 700);
     return () => clearInterval(id);
   }, [status?.job?.id, refresh]);
-  return { status, error, refresh, running };
-}
-
-/**
- * Plays the voice-over along with the storyboard. The storyboard's clock leads: every frame reports where the
- * playhead is, and the audio restarts from there whenever it has drifted (a seek, a loop, a speed change).
- */
-export class VoicePlayer {
-  private ctx: AudioContext | null = null;
-  private buffer: AudioBuffer | null = null;
-  private source: AudioBufferSourceNode | null = null;
-  private url = '';
-  private startedAt = 0;
-  private offset = 0;
-  private rate = 1;
-
-  /** Call from a click: browsers only let audio start from a user gesture. */
-  unlock() {
-    this.ctx ??= new AudioContext();
-    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => undefined);
-  }
-
-  async load(url: string | null) {
-    if (url === this.url) return;
-    this.url = url ?? '';
-    this.stop();
-    this.buffer = null;
-    if (!url) return;
-    this.ctx ??= new AudioContext();
-    const data = await (await fetch(url)).arrayBuffer();
-    const buffer = await this.ctx.decodeAudioData(data);
-    if (this.url === url) this.buffer = buffer;
-  }
-
-  get ready() { return !!this.buffer; }
-
-  sync(time: number, playing: boolean, rate: number) {
-    if (!playing || !this.buffer || !this.ctx) { this.stop(); return; }
-    const at = this.offset + (this.ctx.currentTime - this.startedAt) * this.rate;
-    if (this.source && this.rate === rate && Math.abs(at - time) < 0.15) return;
-    this.stop();
-    if (time >= this.buffer.duration) return;
-    const source = this.ctx.createBufferSource();
-    source.buffer = this.buffer;
-    source.playbackRate.value = rate;
-    source.connect(this.ctx.destination);
-    source.start(0, Math.max(0, time));
-    this.source = source; this.startedAt = this.ctx.currentTime; this.offset = time; this.rate = rate;
-  }
-
-  stop() {
-    try { this.source?.stop(); } catch { /* already ended */ }
-    this.source?.disconnect();
-    this.source = null;
-  }
-
-  dispose() {
-    this.stop();
-    this.ctx?.close().catch(() => undefined);
-    this.ctx = null;
-  }
+  /** The voice-over as a request that changed it returned, without asking again. */
+  const setManifest = useCallback((manifest: VoiceStatus['manifest']) => setStatus(s => s && { ...s, manifest }), []);
+  return { status, error, refresh, running, setManifest };
 }

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { engineOf } from '../voice/engines.ts';
-import { voiceApi, voiceUrl, type VoiceStatus } from '../voice/api.ts';
+import { trackVersion, voiceApi, voiceUrl, type VoiceStatus } from '../voice/api.ts';
 import { planApi } from './api.ts';
+import { boardBudget } from './ElevenVoice.tsx';
 import { narrationClipId } from './narration.ts';
 import { Cell, Chips, SectionHead } from './Sections.tsx';
 import { clipMatches } from './voice-timing.ts';
@@ -161,7 +162,7 @@ export default function SelectedScenePlan({ doc, index, active, voice, voiceErro
   const playVoice = () => {
     if (playing) { audio.current?.pause(); audio.current = null; setPlaying(false); return; }
     if (!manifest?.track || !playable) return;
-    const next = new Audio(voiceUrl(doc.id, manifest.track, manifest.built));
+    const next = new Audio(voiceUrl(doc.id, manifest.track, trackVersion(manifest)));
     const stop = () => { next.pause(); if (audio.current === next) { audio.current = null; setPlaying(false); } };
     next.onloadedmetadata = () => { next.currentTime = scene.start; next.play().catch(e => { stop(); setError((e as Error).message); }); };
     next.ontimeupdate = () => { if (next.currentTime >= scene.end) stop(); };
@@ -170,7 +171,11 @@ export default function SelectedScenePlan({ doc, index, active, voice, voiceErro
   };
   const generateVoice = async () => {
     setError('');
-    try { await voiceApi.generateSection(doc.id, scene.id); await onVoiceRefresh(); }
+    try {
+      const budget = await boardBudget(doc, scene.narration.flatMap(n => 'say' in n ? [narrationClipId(scene.id, n.id)] : []));
+      if (!budget) return;
+      await voiceApi.generateSection(doc.id, scene.id, budget); await onVoiceRefresh();
+    }
     catch (e) { setError((e as Error).message); }
   };
 

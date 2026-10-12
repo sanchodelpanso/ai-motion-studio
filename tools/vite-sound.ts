@@ -5,13 +5,13 @@ import type { Plugin } from 'vite';
 import type { SoundProvider } from '../src/sound/api.ts';
 import { during } from './activity.ts';
 import { hold } from './busy.ts';
-import { boardSoundDir, EFFECTS_MODEL, ELEVEN_EFFECTS_MODEL, ELEVEN_MUSIC_MODEL, generateEffect, generateMusic, MUSIC_MODEL, readSoundManifest, removeSound, saveSoundSettings, soundProblems, uploadSound } from './sound.ts';
+import { boardSoundDir, EFFECTS_MODEL, ELEVEN_EFFECTS_MODEL, ELEVEN_MUSIC_MODEL, generateEffect, generateMusic, MUSIC_MODEL, readSoundManifest, removeSound, saveSoundSettings, soundProblems, uploadSound, useMusic } from './sound.ts';
 import { serveFile } from './serve-file.ts';
 import { readStoryboard } from './storyboard-store.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 
 const BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
-const AUDIO = /^(music\.(?:mp3|wav|m4a|aac|ogg|flac)|effects\/[a-z0-9_-]+\.(?:mp3|wav|m4a|aac|ogg|flac))$/i;
+const AUDIO = /^(music\.(?:mp3|wav|m4a|aac|ogg|flac)|(?:music|effects)\/[a-z0-9_-]+\.(?:mp3|wav|m4a|aac|ogg|flac))$/i;
 const TYPES: Record<string, string> = { mp3: 'audio/mpeg', wav: 'audio/wav', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg', flac: 'audio/flac' };
 const reply = (res: ServerResponse, status: number, body: unknown) => {
   res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(body));
@@ -51,7 +51,7 @@ export function soundApi(): Plugin {
             ...(q.get('scene') && { scene: q.get('scene')! }), ...(cue !== null && { cue: Number(cue) }), ...(q.get('prompt') && { prompt: q.get('prompt')! }),
           }));
         }
-        if (['/api/sound/music', '/api/sound/effect', '/api/sound/settings', '/api/sound/remove'].includes(url) && req.method === 'POST') {
+        if (['/api/sound/music', '/api/sound/effect', '/api/sound/settings', '/api/sound/remove', '/api/sound/use'].includes(url) && req.method === 'POST') {
           const body = JSON.parse(await readBody(req)) as Record<string, unknown>, board = body.board;
           if (typeof board !== 'string' || !BOARD.test(board)) return reply(res, 400, { error: 'Say which storyboard.' });
           const doc = await readStoryboard(board);
@@ -60,7 +60,10 @@ export function soundApi(): Plugin {
           if (url === '/api/sound/music') {
             if (typeof body.prompt !== 'string' || !body.prompt.trim() || body.prompt.length > 4100) return reply(res, 400, { error: 'Describe the music in up to 4100 characters.' });
             const title = provider === 'local' ? 'Generating background music locally' : 'Generating background music with ElevenLabs';
-            return reply(res, 200, await hold(during(board, title, () => generateMusic(doc, body.prompt!.toString().trim(), provider))));
+            // A section's track is as long as it asks (ED-10); the whole video's otherwise.
+            const seconds = body.seconds === undefined ? doc.duration : Number(body.seconds);
+            if (!(Number.isFinite(seconds) && seconds > 0 && seconds <= 3600)) return reply(res, 400, { error: 'Say how many seconds of music to make.' });
+            return reply(res, 200, await hold(during(board, title, () => generateMusic(doc, body.prompt!.toString().trim(), provider, seconds, body.section === true))));
           }
           if (url === '/api/sound/effect') {
             if (typeof body.scene !== 'string' || !Number.isInteger(body.cue) || typeof body.prompt !== 'string' || !body.prompt.trim() || body.prompt.length > 1000) return reply(res, 400, { error: 'Choose a sound cue and describe the effect.' });
@@ -72,7 +75,11 @@ export function soundApi(): Plugin {
             if (![music, effects].every(v => Number.isFinite(v) && v >= 0 && v <= 2)) return reply(res, 400, { error: 'Sound volumes must be between 0 and 2.' });
             return reply(res, 200, await saveSoundSettings(board, music, effects));
           }
-          if ((body.kind !== 'music' && body.kind !== 'effect') || (body.kind === 'effect' && typeof body.id !== 'string')) return reply(res, 400, { error: 'Choose music or an effect to remove.' });
+          if (url === '/api/sound/use') {
+            if (typeof body.file !== 'string') return reply(res, 400, { error: 'Choose a track of the library.' });
+            return reply(res, 200, await useMusic(board, body.file));
+          }
+          if ((body.kind !== 'music' && body.kind !== 'effect') || (body.kind === 'effect' && typeof body.id !== 'string') || (body.id !== undefined && typeof body.id !== 'string')) return reply(res, 400, { error: 'Choose music or an effect to remove.' });
           return reply(res, 200, await removeSound(board, body.kind, body.id as string | undefined));
         }
         const file = /^\/api\/sound\/([^/]+)\/(.+)$/.exec(url);

@@ -23,20 +23,22 @@ function pieces(text: string): string[] {
 
 /**
  * Cues for the clips that have been spoken, clipped to [from, to] and shifted so `from` is 0.
- * `seconds` is how long the clip's audio actually runs.
+ * `seconds` is how long the clip plays. With the clip's words on the timeline (one to each word of `text`), each cue
+ * runs from its first word to its last; otherwise the clip's time is shared by the cues' lengths.
  */
-export function subtitleCues(clips: { start: number; seconds: number; text: string }[], from = 0, to = Infinity): Cue[] {
+export function subtitleCues(clips: { start: number; seconds: number; text: string; words?: { start: number; end: number }[] | null }[], from = 0, to = Infinity): Cue[] {
   const cues: Cue[] = [];
+  const push = (a0: number, b0: number, text: string) => { const a = Math.max(a0, from), b = Math.min(b0, to); if (b - a > 0.05) cues.push({ start: +(a - from).toFixed(3), end: +(b - from).toFixed(3), text }); };
   for (const clip of clips) {
-    const parts = pieces(clip.text);
+    const parts = pieces(clip.text), counts = parts.map(p => p.split(/\s+/).filter(Boolean).length);
+    if (clip.words && clip.words.length === counts.reduce((a, b) => a + b, 0)) {
+      let k = 0;
+      parts.forEach((text, i) => { const first = clip.words![k], last = clip.words![k + counts[i] - 1]; k += counts[i]; push(first.start, last.end, text); });
+      continue;
+    }
     const total = parts.reduce((n, p) => n + p.length, 0) || 1;
     let at = clip.start;
-    for (const text of parts) {
-      const end = at + clip.seconds * text.length / total;
-      const a = Math.max(at, from), b = Math.min(end, to);
-      if (b - a > 0.05) cues.push({ start: +(a - from).toFixed(3), end: +(b - from).toFixed(3), text });
-      at = end;
-    }
+    for (const text of parts) { const end = at + clip.seconds * text.length / total; push(at, end, text); at = end; }
   }
   return cues;
 }

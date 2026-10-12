@@ -16,6 +16,7 @@ import { DIRECTOR_SYSTEM, directionRepairPrompt, directorPrompt, readDirection, 
 import { addSpend, mergeSpend, type Spend } from '../src/agents/spend.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { contentHash, contentParts } from '../src/storyboard/mock-plan.ts';
+import { changedSinceDrawn } from '../src/storyboard/staleness.ts';
 import { beatsOf, durationOf, earlierDrawings, noteWork, openNotes, pad2, type Look2D, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
 import type { LookApplication } from '../src/looks/library.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
@@ -170,7 +171,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     if (undrawn.length) throw fail(400, `Draw ${undrawn.join(', ')} in this look first (or the scene before a cut): a note fixes a drawing.`);
   }
   // Producing draws every scene not drawn in the look yet, or changed since; then it connects the cuts.
-  if (kind === 'produce') ids = doc.scenes.filter(s => !look.scenes[s.id] || look.scenes[s.id].hash !== contentHash(s)).map(s => s.id);
+  if (kind === 'produce') ids = doc.scenes.filter(s => !look.scenes[s.id] || changedSinceDrawn(s, look.scenes[s.id].hash, look.scenes[s.id].code)).map(s => s.id);
   if (kind === 'connect') {
     const missing = ids.filter(id => { const i = doc.scenes.findIndex(s => s.id === id); return i < 1 || !look.scenes[id] || !look.scenes[doc.scenes[i - 1].id]; });
     if (missing.length) throw fail(400, `To connect a scene, it and the scene before it must be drawn in this look first (${missing.join(', ')}).`);
@@ -388,7 +389,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
         // The drawing it replaces is kept, with every one before it.
         const next: Look2DScene = {
           code, hash: contentHash(scene), drawnFor: contentParts(scene), at: Date.now(), ...(was && { earlier: [{ code: was.code, at: was.at, hash: was.hash }, ...earlierDrawings(was)] }),
-          ...((connected || (was?.connected && was.hash === contentHash(scene))) && { connected: true }),
+          ...((connected || (was?.connected && !changedSinceDrawn(scene, was.hash, was.code))) && { connected: true }),
         };
         return { ...l, scenes: { ...l.scenes, [id]: next } };
       });

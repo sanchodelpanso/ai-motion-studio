@@ -30,6 +30,6 @@ export interface ApiHealth {
 const ROUTES = [
   '/api/storyboards', '/api/shots/', '/api/looks/', '/api/animatics/', '/api/library/', '/api/blender-shots/', '/api/blender-sequences/',
   '/api/blender-renders/', '/api/claude/', '/api/codex/', '/api/voice/', '/api/video/', '/api/webgl/',
-  '/api/sound/', '/api/dev/', '/api/providers/',
+  '/api/sound/', '/api/dev/', '/api/providers/', '/api/edit/',
 ];
 export const apiRoute = (url: string) => ROUTES.some(r => url.startsWith(r));
