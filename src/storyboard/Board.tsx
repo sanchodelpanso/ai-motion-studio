@@ -643,8 +643,9 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
 
       {workspace === 'editor' && <SidePanel id="editor-inspector" kicker={tr('Editor')} title={tr('Inspector')} open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>
         {cut.selected
-          ? <SelectionInspector board={doc.id} doc={cut.doc} program={program} voice={cut.voice} selected={cut.selected} onEdit={cut.editCut} onSelect={selectInCut} error={cut.error} />
-          : <CutSummary doc={cut.doc} voice={cut.voice} program={program} analysis={analysis} analysisError={analysisError} onEdit={cut.editCut} error={cut.error} />}
+          ? <SelectionInspector board={doc.id} doc={cut.doc} program={program} voice={cut.voice} sound={sound.status} selected={cut.selected} onEdit={cut.editCut} onSelect={selectInCut} error={cut.error} />
+          : <CutSummary board={doc.id} doc={cut.doc} voice={cut.voice} sound={sound.status} program={program} analysis={analysis} analysisError={analysisError} time={currentTime}
+            onEdit={cut.editCut} onSelect={selectInCut} onSound={sound.refresh} error={cut.error} />}
       </SidePanel>}
 
       <div id="workspace-panel-plan" role="tabpanel" aria-labelledby="workspace-tab-plan" hidden={workspace !== 'plan'}>

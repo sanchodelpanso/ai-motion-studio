@@ -55,7 +55,7 @@ export default function SoundPanel({ doc, index, status, statusError, onRefresh,
         {provider === 'local' && <p className="hint">{tr('Runs locally with Stable Audio 3 Medium on Apple Silicon. Tracks longer than 6:20 use a loopable bed.')}</p>}
         {provider === 'elevenlabs' && <p className="hint">{tr('Uses your ElevenLabs API credits. The API key stays in the server environment and is never sent to the browser.')}</p>}
         <div className="actions">
-          <button className="go" disabled={!selected?.ready || !!busy || !musicPrompt.trim()} onClick={() => work('music', () => soundApi.music(doc.id, musicPrompt.trim(), doc.duration, provider))}>{busy === 'music' ? tr('Generating music…') : manifest?.music ? tr('Generate another take') : tr('Generate music')}</button>
+          <button className="go" disabled={!selected?.ready || !!busy || !musicPrompt.trim()} onClick={() => work('music', () => soundApi.music(doc.id, musicPrompt.trim(), doc.duration, provider))}>{busy === 'music' ? tr('Generating music…') : manifest?.music ? tr('Generate another track') : tr('Generate music')}</button>
           <label className={`quiet file-button${busy ? ' disabled' : ''}`}>{tr('Upload audio…')}<input type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" disabled={!!busy} onChange={e => { const file = e.target.files?.[0]; if (file) work('music-upload', () => soundApi.upload(doc.id, 'music', file, { prompt: musicPrompt.trim() })); e.target.value = ''; }} /></label>
           {manifest?.music && <button className="quiet" disabled={!!busy} onClick={() => work('music-remove', () => soundApi.remove(doc.id, 'music'))}>{tr('Remove')}</button>}
         </div>
@@ -63,6 +63,18 @@ export default function SoundPanel({ doc, index, status, statusError, onRefresh,
           ? tr('Stable Audio is working locally. The first run may spend several minutes downloading and loading the model; you can follow it in the running-status menu above.')
           : tr('ElevenLabs is generating the track; you can follow it in the running-status menu above.')}</p>}
         {manifest?.music && <div className="track-out"><audio controls preload="metadata" src={soundUrl(doc.id, manifest.music.file, manifest.music.built)} /><span className="hint">{manifest.music.prompt} · {manifest.music.model}</span></div>}
+        {(manifest?.library?.length ?? 0) > 1 && <div className="track-library">
+          <div className="field-label">{tr('Library')}<span>{tr('Every track is kept: place them over sections in the Editor')}</span></div>
+          <ul>{manifest!.library!.map(t => <li key={t.file} className={t.file === manifest!.music?.file ? 'on' : undefined}>
+            <audio controls preload="none" src={soundUrl(doc.id, t.file, t.built)} />
+            <span className="hint">{t.prompt} · {t.model}</span>
+            <span className="actions">
+              {t.file === manifest!.music?.file ? <span className="badge ready">{tr('Whole video')}</span>
+                : <button className="quiet" disabled={!!busy} onClick={() => work('use', () => soundApi.use(doc.id, t.file))}>{tr('Use for the whole video')}</button>}
+              <button className="quiet" disabled={!!busy} onClick={() => work(`remove-${t.file}`, () => soundApi.remove(doc.id, 'music', t.file))}>{tr('Remove')}</button>
+            </span>
+          </li>)}</ul>
+        </div>}
         <label className="vfield sound-volume"><span className="field-label">{tr('Music level')}<span>{Math.round(musicVolume * 100)}%</span></span><input type="range" min="0" max="1" step="0.01" value={musicVolume} onChange={e => setMusicVolume(Number(e.target.value))} onPointerUp={saveVolumes} onKeyUp={saveVolumes} /></label>
       </div>
 

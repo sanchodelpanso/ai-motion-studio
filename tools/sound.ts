@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import type { SoundEffectAsset, SoundManifest } from '../src/sound/api.ts';
+import type { SoundAsset, SoundEffectAsset, SoundManifest } from '../src/sound/api.ts';
 import type { SoundProvider } from '../src/sound/api.ts';
 import type { StoryboardDoc } from '../src/storyboard/types.ts';
 import { RENDERS_DIR, ROOT } from './scene-store.ts';
@@ -28,7 +28,8 @@ export async function readSoundManifest(board: string): Promise<SoundManifest | 
   try {
     const value = JSON.parse(await readFile(manifestPath(board), 'utf8')) as SoundManifest;
     if (!value || !Array.isArray(value.effects)) return null;
-    return { ...value, musicVolume: value.musicVolume ?? 0.22, effectsVolume: value.effectsVolume ?? 0.75 };
+    // A manifest from before the library holds its one track there.
+    return { ...value, musicVolume: value.musicVolume ?? 0.22, effectsVolume: value.effectsVolume ?? 0.75, library: value.library ?? (value.music ? [value.music] : []) };
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null;
     throw e;
@@ -74,20 +75,32 @@ async function eleven(pathname: string, body: unknown): Promise<Buffer> {
   return Buffer.from(await response.arrayBuffer());
 }
 
-export async function generateMusic(doc: StoryboardDoc, prompt: string, provider: SoundProvider) {
-  const dir = boardSoundDir(doc.id), relative = provider === 'local' ? 'music.wav' : 'music.mp3', file = path.join(dir, relative);
-  await mkdir(dir, { recursive: true });
+/** A new track's file: each is kept in the board's library under a name of its own. */
+const trackFile = (ext: string) => `music/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}.${ext}`;
+/** The manifest with a new track in the library, as the board's track. */
+const withTrack = (old: SoundManifest, track: SoundAsset): SoundManifest => ({ ...old, built: track.built, music: track, library: [...(old.library ?? []), track] });
+
+/** A track for the whole video, or for `seconds` of it (a section, ED-10). */
+export async function generateMusic(doc: StoryboardDoc, prompt: string, provider: SoundProvider, seconds = doc.duration) {
+  const dir = boardSoundDir(doc.id), relative = trackFile(provider === 'local' ? 'wav' : 'mp3'), file = path.join(dir, relative);
+  await mkdir(path.dirname(file), { recursive: true });
   if (provider === 'local') {
-    const tmp = path.join(dir, `music.${process.pid}.wav`);
-    await stableAudio(`${prompt}. Instrumental only, no speech or vocals. Make a seamless loop with a clean edit point.`, 'music', Math.max(10, Math.min(380, Math.ceil(doc.duration))), tmp);
+    const tmp = `${file}.${process.pid}.tmp.wav`;
+    await stableAudio(`${prompt}. Instrumental only, no speech or vocals. Make a seamless loop with a clean edit point.`, 'music', Math.max(10, Math.min(380, Math.ceil(seconds))), tmp);
     await rename(tmp, file);
   } else {
-    if (doc.duration > 600) throw Object.assign(new Error('ElevenLabs Music can generate up to 10 minutes.'), { status: 400 });
-    await audioFile(doc.id, relative, await eleven('/v1/music?output_format=mp3_44100_128', { prompt, music_length_ms: Math.max(3000, Math.round(doc.duration * 1000)), model_id: ELEVEN_MUSIC_MODEL, force_instrumental: true }));
+    if (seconds > 600) throw Object.assign(new Error('ElevenLabs Music can generate up to 10 minutes.'), { status: 400 });
+    await audioFile(doc.id, relative, await eleven('/v1/music?output_format=mp3_44100_128', { prompt, music_length_ms: Math.max(3000, Math.round(seconds * 1000)), model_id: ELEVEN_MUSIC_MODEL, force_instrumental: true }));
   }
   const old = await readSoundManifest(doc.id) ?? defaults(), built = Date.now();
-  if (old.music && old.music.file !== relative) await rm(path.join(dir, old.music.file), { force: true });
-  return save(doc.id, { ...old, built, music: { file: relative, prompt, model: provider === 'local' ? MUSIC_MODEL : `ElevenLabs ${ELEVEN_MUSIC_MODEL}`, built } });
+  return save(doc.id, withTrack(old, { file: relative, prompt, model: provider === 'local' ? MUSIC_MODEL : `ElevenLabs ${ELEVEN_MUSIC_MODEL}`, built }));
+}
+
+/** Makes a track of the library the board's track. */
+export async function useMusic(board: string, file: string) {
+  const old = await readSoundManifest(board) ?? defaults(), track = old.library?.find(t => t.file === file);
+  if (!track) throw Object.assign(new Error('That track is not in the library.'), { status: 404 });
+  return save(board, { ...old, built: Date.now(), music: track });
 }
 
 export async function generateEffect(doc: StoryboardDoc, sceneId: string, cueIndex: number, prompt: string, provider: SoundProvider) {
@@ -117,9 +130,12 @@ export async function saveSoundSettings(board: string, musicVolume: number, effe
 export async function removeSound(board: string, kind: 'music' | 'effect', id?: string) {
   const old = await readSoundManifest(board) ?? defaults();
   if (kind === 'music') {
-    if (old.music) await rm(path.join(boardSoundDir(board), old.music.file), { force: true });
-    const { music: _, ...rest } = old;
-    return save(board, { ...rest, built: Date.now() });
+    // A track of the library, the board's track unless another is named; the board's track is then the newest left.
+    const file = id ?? old.music?.file, library = (old.library ?? []).filter(t => t.file !== file);
+    if (file && (old.library ?? []).some(t => t.file === file)) await rm(path.join(boardSoundDir(board), file), { force: true });
+    const { music, ...rest } = old;
+    const next = music && music.file !== file ? music : library.at(-1);
+    return save(board, { ...rest, built: Date.now(), library, ...(next && { music: next }) });
   }
   const found = old.effects.find(e => e.id === id);
   if (found) await rm(path.join(boardSoundDir(board), found.file), { force: true });
@@ -137,10 +153,9 @@ export async function uploadSound(doc: StoryboardDoc, kind: 'music' | 'effect', 
   if (!ext) throw Object.assign(new Error('Choose an MP3, WAV, M4A, AAC, OGG or FLAC audio file.'), { status: 400 });
   const old = await readSoundManifest(doc.id) ?? defaults(), built = Date.now();
   if (kind === 'music') {
-    const file = `music.${ext}`;
-    if (old.music && old.music.file !== file) await rm(path.join(boardSoundDir(doc.id), old.music.file), { force: true });
+    const file = trackFile(ext);
     await audioFile(doc.id, file, bytes);
-    return save(doc.id, { ...old, built, music: { file, prompt: meta.prompt ?? name, model: 'uploaded', built, uploaded: true } });
+    return save(doc.id, withTrack(old, { file, prompt: meta.prompt ?? name, model: 'uploaded', built, uploaded: true }));
   }
   const scene = doc.scenes.find(s => s.id === meta.scene), cueIndex = meta.cue, cue = scene && Number.isInteger(cueIndex) ? scene.sfx?.[cueIndex!] : undefined;
   if (!scene || cueIndex === undefined || !cue) throw Object.assign(new Error('Choose a current sound cue for this file.'), { status: 400 });

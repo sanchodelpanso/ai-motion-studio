@@ -86,7 +86,17 @@ test('edits move, trim, fade and level clips, set buses and turn ducking on', ()
 test('music cues replace the looping track and stop at the end of the video', () => {
   const { doc } = voiced(), music = [{ id: 'a', asset: 'music/a.mp3', start: 0, end: 10, fadeOut: 2 }, { id: 'b', asset: 'music/b.mp3', start: 9, end: 999, crossfade: 1, duck: false }];
   const p = resolveProgram({ ...doc, edit: { version: 1, music } }, { sound });
-  assert.deepEqual(p.music.map(m => [m.cue, m.start, m.end, m.loop, m.duck]), [['a', 0, 10, false, true], ['b', 9, doc.duration, false, false]]);
+  // b crosses with a: it comes in half a second early, fading in, as a runs half a second on, fading out.
+  assert.deepEqual(p.music.map(m => [m.cue, m.start, m.end, m.loop, m.duck, m.fadeIn, m.fadeOut]), [['a', 0, 10.5, false, true, 0, 2], ['b', 8.5, doc.duration, false, false, 1, 0]]);
+});
+
+test('a cue anchored to a section lies where the section is now; one of a track no longer in the library is left out', () => {
+  const { doc } = voiced(), library = [{ file: 'music/a.mp3', prompt: '', model: '', built: 1 }];
+  const music = [{ id: 'a', asset: 'music/a.mp3', start: 1, end: 2, anchor: { from: { scene: 'second' } } }, { id: 'b', asset: 'music/b.mp3', start: 0, end: 4 },
+    { id: 'c', asset: 'music/a.mp3', start: 0, end: 3, anchor: { from: { chapter: doc.scenes[0].chapter } } }, { id: 'd', asset: 'music/a.mp3', start: 3, end: 5, anchor: { from: { scene: 'gone' } } }];
+  const p = resolveProgram({ ...doc, edit: { version: 1, music } }, { sound: { ...sound, library } });
+  const second = doc.scenes[1];
+  assert.deepEqual(p.music.map(m => [m.cue, m.start, m.end]), [['c', 0, doc.duration], ['d', 3, 5], ['a', second.start, second.end]].sort((x, y) => (x[1] as number) - (y[1] as number)));
 });
 
 test('edit layers are checked when a storyboard is read', () => {

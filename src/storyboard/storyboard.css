@@ -2431,3 +2431,27 @@ body.sb-body #root { height: auto; min-height: 100%; }
 /* The Inspector's content never grows past its panel: long names in its menus are cut, not widening it. */
 .sb .cut-summary { min-width: 0; }
 .sb .cut-summary select { max-width: 100%; text-overflow: ellipsis; }
+/* Music cues: fades drawn at their ends, corner handles to drag them, the selection; effects selectable. */
+.sb .editor-item.cue { cursor: grab; touch-action: none; }
+.sb .editor-item.cue.selected { border: 1.5px solid var(--amber); }
+.sb .editor-fade { position: absolute; top: 0; bottom: 0; pointer-events: none; }
+.sb .editor-fade.in { left: 0; background: linear-gradient(to bottom right, color-mix(in oklab, var(--ground) 70%, transparent) 50%, transparent 50%); }
+.sb .editor-fade.out { right: 0; background: linear-gradient(to bottom left, color-mix(in oklab, var(--ground) 70%, transparent) 50%, transparent 50%); }
+.sb .editor-corner { position: absolute; top: 0; width: 9px; height: 9px; cursor: ew-resize; z-index: 2; }
+.sb .editor-corner.in { left: 0; border-top-left-radius: 4px; }
+.sb .editor-corner.out { right: 0; border-top-right-radius: 4px; }
+.sb .editor-item.cue:hover .editor-corner, .sb .editor-item.cue.selected .editor-corner { background: var(--amber); }
+.sb .editor-item.cue .editor-handle { width: 5px; }
+.sb .editor-item.cue:hover .editor-handle, .sb .editor-item.cue.selected .editor-handle { background: color-mix(in oklab, var(--amber) 35%, transparent); }
+.sb .editor-cue.effect { cursor: grab; touch-action: none; }
+.sb .editor-cue.effect.selected { width: 4px; margin-left: -2px; box-shadow: 0 0 0 2px color-mix(in oklab, var(--ok) 45%, transparent); }
+.sb .cut-summary .track-preview { width: 100%; height: 32px; margin: 2px 0 8px; }
+.sb .cut-summary .make-music { margin: 4px 0 10px; }
+.sb .cut-summary .make-music summary { cursor: pointer; font-size: 12.5px; color: var(--soft); }
+.sb .cut-summary .make-music textarea { width: 100%; box-sizing: border-box; margin: 6px 0; }
+.sb .cut-summary .vfield select { width: 100%; }
+.sb .track-library ul { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 8px; }
+.sb .track-library li { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.sb .track-library li.on { border-color: color-mix(in oklab, var(--ok) 50%, var(--line)); }
+.sb .track-library audio { width: 100%; height: 32px; }
+.sb .track-library .actions { display: flex; gap: 6px; align-items: center; }

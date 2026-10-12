@@ -15,7 +15,9 @@ export type Selection =
   | { kind: 'scene'; scene: string }
   | { kind: 'clip'; clip: string }
   | { kind: 'gap'; clip: string; anchor: string }
-  | { kind: 'silence'; scene: string; key: string };
+  | { kind: 'silence'; scene: string; key: string }
+  | { kind: 'music'; cue: string }
+  | { kind: 'effect'; id: string };
 
 const withEdit = (doc: StoryboardDoc, edit: StoryEdit | undefined): StoryboardDoc => { const { edit: _, ...rest } = doc; return edit ? { ...rest, edit } : rest; };
 const HISTORY = 100;

@@ -177,3 +177,44 @@ test('pauses and sentences are edited on the timeline, heard while dragged, save
   await expect(page.getByRole('button', { name: 'Redo', exact: true })).toBeEnabled();
   expect(errors).toEqual([]);
 });
+
+test('music from the library is placed over a scene, follows it, and fades in by its corner', async ({ page, request }) => {
+  let doc = await (await request.get(`/api/storyboards/${BOARD}`)).json() as StoryboardDoc;
+  const sent: EditOp[][] = [];
+  const library = [{ file: 'music/calm.mp3', prompt: 'Calm bed', model: 'uploaded', built: 1 }, { file: 'music/bright.mp3', prompt: 'Bright theme', model: 'uploaded', built: 2 }];
+  await page.route(`**/api/storyboards/${BOARD}`, r => r.request().method() === 'GET' ? r.fulfill({ json: doc }) : r.continue());
+  await page.route('**/api/sound/status*', r => r.fulfill({ json: { ready: true, musicModel: 'm', effectsModel: 'e', providers: { local: { ready: true, musicModel: 'm', effectsModel: 'e' }, elevenlabs: { ready: false, problem: 'No key', musicModel: 'm', effectsModel: 'e' } },
+    manifest: { built: 1, musicVolume: 0.22, effectsVolume: 0.75, music: library[0], library, effects: [] } } }));
+  await page.route('**/api/sound/*/music/*', r => r.fulfill({ status: 404, json: { error: 'none' } }));
+  await page.route(`**/api/edit/ops/${BOARD}`, async r => {
+    const { ops } = r.request().postDataJSON() as { ops: EditOp[] };
+    sent.push(ops);
+    doc = { ...doc, edit: applyEditOps(doc.edit, ops) };
+    await r.fulfill({ json: { doc, voice: null } });
+  });
+  const errors = await openEditor(page);
+  await page.getByRole('button', { name: 'Inspector' }).click();
+  // Unedited, the board's track loops under the whole video.
+  await expect(page.locator('.editor-item.cue')).toHaveCount(1);
+  await page.getByRole('combobox', { name: 'Section to place music over' }).selectOption({ label: `SC 01 ${doc.scenes[0].short || doc.scenes[0].title}` });
+  await page.getByRole('combobox', { name: 'Track of the library' }).selectOption('music/bright.mp3');
+  await page.getByRole('button', { name: 'Place', exact: true }).click();
+  await expect.poll(() => sent.length).toBe(1);
+  expect(sent[0][0]).toMatchObject({ op: 'music', cue: { asset: 'music/bright.mp3', anchor: { from: { scene: doc.scenes[0].id } }, start: doc.scenes[0].start, end: doc.scenes[0].end, loop: true } });
+  // Placed music replaces the board's track; the cue covers the scene.
+  const cue = page.locator('.editor-item.cue');
+  await expect(cue).toHaveCount(1);
+  const timeline = (await page.locator('.editor-content').boundingBox())!, box = (await cue.boundingBox())!;
+  const pps = timeline.width / doc.duration;
+  expect(Math.abs(box.width - (doc.scenes[0].end - doc.scenes[0].start) * pps)).toBeLessThan(3);
+  // Its fade in: dragged in by its top-left corner.
+  await page.mouse.move(box.x + 3, box.y + 3);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 3 + pps * 1.5, box.y + 3, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(() => sent.length).toBe(2);
+  expect((sent[1][0] as { cue: { fadeIn: number } }).cue.fadeIn).toBeGreaterThan(1.2);
+  await expect(page.locator('#editor-inspector')).toContainText('Plays over');
+  await expect(page.getByRole('combobox', { name: 'Plays over' })).toHaveValue(`scene:${doc.scenes[0].id}`);
+  expect(errors).toEqual([]);
+});

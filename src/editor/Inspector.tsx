@@ -13,39 +13,18 @@ import { editApi, type Takes } from './api.ts';
 import { BREATH, LEAD, TAIL, clipParts, layoutSilences, type LayoutSilence } from './cut.ts';
 import type { EditOp } from './ops.ts';
 import type { Selection } from './useCut.ts';
+import { EffectInspector, MusicInspector, MusicSection } from './MusicInspector.tsx';
+import type { SoundStatus } from '../sound/api.ts';
 
-/** Applies edits: heard at once while `preview`, saved when not. */
-export type EditCut = (ops: EditOp[], preview?: boolean) => void;
-
-/**
- * A level control: dragged, its value is heard at once; let go (or changed with the keyboard), it is saved.
- * Double-click puts it back to `reset`.
- */
-export function Fader({ label, value, min, max, step = 0.5, reset, format, onChange }: {
-  label: string; value: number; min: number; max: number; step?: number; reset: number; format(v: number): string;
-  onChange(value: number, preview: boolean): void;
-}) {
-  const [local, setLocal] = useState(value);
-  // A value heard but not saved yet: the preview moves `value` too, so it cannot tell what is left to save.
-  const pending = useRef<number | null>(null);
-  useEffect(() => { if (pending.current === null) setLocal(value); }, [value]);
-  const commit = () => { const v = pending.current; pending.current = null; if (v !== null) onChange(v, false); };
-  return <label className="fader">
-    <span className="fader-name">{label}</span>
-    <input type="range" min={min} max={max} step={step} value={Math.min(max, Math.max(min, local))} aria-label={label} aria-valuetext={format(local)}
-      onPointerUp={commit} onPointerCancel={commit} onKeyUp={commit} onBlur={commit}
-      onChange={e => { const v = Number(e.target.value); setLocal(v); pending.current = v; onChange(v, true); }}
-      onDoubleClick={() => { pending.current = null; setLocal(reset); onChange(reset, false); }} />
-    <span className="fader-value">{format(local)}</span>
-  </label>;
-}
+export { Fader, formatDb, type EditCut } from './controls.tsx';
+import { Fader, formatDb, type EditCut } from './controls.tsx';
 
 const BUS_NAMES: Record<EditBus, string> = { voice: 'Voice', music: 'Music', effects: 'Effects', master: 'Master' };
-export const formatDb = (db: number) => db === -Infinity ? '−∞ dB' : `${db > 0 ? '+' : db < 0 ? '−' : ''}${Math.abs(db).toFixed(1)} dB`;
 
 /** What the Inspector shows with nothing selected: the cut as a whole. */
-export function CutSummary({ doc, voice, program, analysis, analysisError, onEdit, error }: {
-  doc: StoryboardDoc; voice: VoiceManifest | null; program: Program; analysis: BoardAnalysis | null; analysisError: string; onEdit: EditCut; error: string;
+export function CutSummary({ board, doc, voice, sound, program, analysis, analysisError, time, onEdit, onSelect, onSound, error }: {
+  board: string; doc: StoryboardDoc; voice: VoiceManifest | null; sound: SoundStatus | null; program: Program; analysis: BoardAnalysis | null; analysisError: string;
+  time(): number; onEdit: EditCut; onSelect(selection: Selection | null): void; onSound(): Promise<unknown>; error: string;
 }) {
   const voiced = program.voice.reduce((n, v) => n + v.srcOut - v.srcIn, 0);
   return <div className="cut-summary">
@@ -64,6 +43,7 @@ export function CutSummary({ doc, voice, program, analysis, analysisError, onEdi
     {program.duck.on && <Fader label={tr('Lowered by')} value={program.duck.amount} min={-30} max={0} reset={DEFAULT_DUCK.amount} format={formatDb}
       onChange={(amount, preview) => onEdit([{ op: 'duck', duck: { ...program.duck, amount } }], preview)} />}
     {voiceSource(doc) === 'narration' && !!voice && <FitWhole doc={doc} voice={voice} duration={program.duration} onEdit={onEdit} />}
+    <MusicSection board={board} doc={doc} program={program} sound={sound} time={time} onEdit={onEdit} onSelect={onSelect} onSound={onSound} />
     {error && <p className="error" role="alert">{error}</p>}
     <AnalysisSummary program={program} analysis={analysis} error={analysisError} />
   </div>;
@@ -129,13 +109,15 @@ const signedMs = (s: number) => `${s > 0 ? '+' : s < 0 ? '−' : ''}${Math.round
 const SILENCE_NAMES: Record<LayoutSilence['kind'], string> = { lead: 'Silence before the first sentence', breath: 'Breath between sentences', pause: 'Written pause', tail: 'Ending of the scene' };
 
 /** What the Inspector shows for what is selected on the timeline. */
-export function SelectionInspector({ board, doc, program, voice, selected, onEdit, onSelect, error }: {
-  board: string; doc: StoryboardDoc; program: Program; voice: VoiceManifest | null; selected: Selection;
+export function SelectionInspector({ board, doc, program, voice, sound, selected, onEdit, onSelect, error }: {
+  board: string; doc: StoryboardDoc; program: Program; voice: VoiceManifest | null; sound: SoundStatus | null; selected: Selection;
   onEdit: EditCut; onSelect(selection: Selection | null): void; error: string;
 }) {
   return <div className="cut-summary">
     <button type="button" className="quiet back" onClick={() => onSelect(null)}>← {tr('The whole cut')}</button>
-    {selected.kind === 'scene' ? <SceneInspector doc={doc} voice={voice} scene={selected.scene} onEdit={onEdit} />
+    {selected.kind === 'music' ? <MusicInspector board={board} doc={doc} program={program} library={sound?.manifest?.library ?? []} cue={selected.cue} onEdit={onEdit} />
+      : selected.kind === 'effect' ? <EffectInspector board={board} doc={doc} program={program} effects={sound?.manifest?.effects ?? []} id={selected.id} onEdit={onEdit} />
+      : selected.kind === 'scene' ? <SceneInspector doc={doc} voice={voice} scene={selected.scene} onEdit={onEdit} />
       : selected.kind === 'clip' ? <ClipInspector board={board} doc={doc} program={program} voice={voice} clip={selected.clip} onEdit={onEdit} onSelect={onSelect} />
       : selected.kind === 'gap' ? <GapInspector program={program} clip={selected.clip} anchor={selected.anchor} onEdit={onEdit} />
       : <SilenceInspector doc={doc} scene={selected.scene} silenceKey={selected.key} onEdit={onEdit} />}

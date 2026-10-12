@@ -4,7 +4,7 @@
 // Pure and deterministic: the same board, audio and edits always resolve to the same Program.
 import { currentSoundEffects, type SoundManifest } from '../sound/api.ts';
 import type { VoiceManifest } from '../voice/api.ts';
-import { DEFAULT_DUCK, EDIT_BUSES, durationOf, type DuckSettings, type EditBus, type StoryboardDoc } from '../storyboard/types.ts';
+import { DEFAULT_DUCK, EDIT_BUSES, chapterEnd, chapterStart, durationOf, type DuckSettings, type EditBus, type MusicCue, type SectionRef, type StoryboardDoc } from '../storyboard/types.ts';
 import { matchingClips } from '../storyboard/voice-timing.ts';
 import { voiceSource } from '../storyboard/narration.ts';
 import { clipParts, cutClip, type ClipGap } from './cut.ts';
@@ -85,12 +85,21 @@ export function resolveProgram(doc: StoryboardDoc, sources: ProgramSources = {})
     }));
   });
 
-  // Unedited, the board's one music track loops from the start under the whole video.
-  const cues = edit?.music ?? (sound?.music ? [{ id: 'music', asset: sound.music.file, start: 0, end: doc.duration, loop: true }] : []);
-  const music: MusicPiece[] = cues.map(c => ({
-    cue: c.id, file: c.asset, start: c.start, end: Math.min(c.end, doc.duration), srcIn: c.srcIn ?? 0, loop: c.loop ?? false,
-    gain: c.gain ?? 0, fadeIn: c.fadeIn ?? 0, fadeOut: c.fadeOut ?? 0, duck: c.duck ?? true,
-  })).filter(m => m.end > m.start);
+  // Unedited, the board's one music track loops from the start under the whole video. Edited, the cues lie where their
+  // sections are now (ED-10), each of a track still in the board's library.
+  const cues: MusicCue[] = edit?.music ?? (sound?.music ? [{ id: 'music', asset: sound.music.file, start: 0, end: doc.duration, loop: true }] : []);
+  const library = sound?.library ? new Set([...sound.library, ...(sound.music ? [sound.music] : [])].map(t => t.file)) : null;
+  const music: MusicPiece[] = cues.filter(c => !library || library.has(c.asset)).map(c => {
+    const at = c.anchor && sectionSpan(doc, c.anchor.from, c.anchor.to);
+    return { cue: c.id, file: c.asset, start: at ? at[0] : c.start, end: Math.min(at ? at[1] : c.end, doc.duration), srcIn: c.srcIn ?? 0, loop: c.loop ?? false,
+      gain: c.gain ?? 0, fadeIn: c.fadeIn ?? 0, fadeOut: c.fadeOut ?? 0, duck: c.duck ?? true, crossfade: c.crossfade ?? 0 };
+  }).filter(m => m.end > m.start).sort((a, b) => a.start - b.start).map(({ crossfade, ...m }, i, all) => {
+    // A crossfade with the cue before: this one comes in half of it early, as that one runs half of it on, both on
+    // equal-power fades, so the music keeps its loudness through the change.
+    const prev = all[i - 1], next = all[i + 1], into = prev && crossfade > 0 && prev.end >= m.start - 1e-3 ? crossfade : 0;
+    const out = next && next.crossfade > 0 && m.end >= next.start - 1e-3 ? next.crossfade : 0;
+    return { ...m, start: ms(Math.max(0, m.start - into / 2)), end: ms(Math.min(doc.duration, m.end + out / 2)), fadeIn: Math.max(m.fadeIn, into), fadeOut: Math.max(m.fadeOut, out) };
+  });
 
   const effects: EffectPiece[] = currentSoundEffects(doc, sound).flatMap(e => {
     const x = edit?.effects?.[e.id] ?? {};
@@ -116,4 +125,14 @@ export function wordsOnTimeline(program: Pick<Program, 'voice'>, clip: string, w
   const out: { start: number; end: number }[] = [];
   for (const w of words) { const a = at(w.start), b = at(w.end); if (a === null || b === null) return null; out.push({ start: a, end: Math.max(a, b) }); }
   return out;
+}
+
+/** Where a section is on the timeline now: from the start of `from` to the end of `to` (or of `from`); null if gone. */
+export function sectionSpan(doc: StoryboardDoc, from: SectionRef, to?: SectionRef): [number, number] | null {
+  const span = (r: SectionRef): [number, number] | null => {
+    if (r.scene) { const s = doc.scenes.find(x => x.id === r.scene); return s ? [s.start, s.end] : null; }
+    return r.chapter && doc.scenes.some(s => s.chapter === r.chapter) ? [chapterStart(doc, r.chapter), chapterEnd(doc, r.chapter)] : null;
+  };
+  const a = span(from), b = span(to ?? from);
+  return a && b && b[1] > a[0] ? [a[0], b[1]] : null;
 }

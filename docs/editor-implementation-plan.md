@@ -1,6 +1,6 @@
 **Editor — a timeline for the final cut**
 
-Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–8 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
+Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–9 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
 
 The review revision:
 
@@ -452,6 +452,11 @@ Each step ends usable and keeps unedited boards byte-identical in playback.
    - The export checks the cut by a hash of its resolved Program (`tools/cut-program.ts`), taken when it starts, rather than by the voice and sound versions (ED-12).
    - A sound effect now belongs to its cue while the cue says the same thing, and plays where the cue is now: retiming a scene used to drop its effects until they were made again.
 9. **Music sections:** library, cues, fades, crossfades, analytic ducking, generate-for-section. Effects lane gain and offset.
+   _Done:_ every music track made or uploaded is kept in the board's library (`SoundManifest.library`, each under a name of its own); the newest is the board's track, which an unedited board loops as before, and another can be picked or removed in Sound. In the Editor a track is placed over a section (the whole video, a chapter or a scene) from the Inspector, or made for it (its length asked of the generator); a cue placed over a section follows it when the cut moves (`MusicCue.anchor`). On the Music lane a cue is dragged (free of its section from then on), its ends are dragged, and its fades by its top corners; its Inspector has the track, the section, level, fades, crossfade with the cue before, loop, ducking, and a fade over the last scene. Effects are dragged along their lane; their Inspector has level, offset and mute. _As built:_
+   - A crossfade makes the later cue come in half of it early and the earlier run half of it on, both on equal-power fades; placing a cue against music already playing gives it 2 s.
+   - Placing the first cue replaces the board's looping track, and the Inspector says so.
+   - A cue of a track no longer in the library is left out of the cut rather than failing to load.
+   - _Not done:_ a crossfade at a loop point inside one cue (a loop restarts its track as it is; generated beds are asked for a clean edit point).
 10. **AI assist:** the deterministic tools first, then "Sync with AI" proposals.
 11. **Polish:** the full keyboard map (including `Alt`-drag to slip without ripple), markers, snapping guides, meters, performance on 10-minute boards, a History view of edit ops, and optional MLX Whisper alignment for local draft voices.
 

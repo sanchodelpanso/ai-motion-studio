@@ -820,13 +820,17 @@ export interface SceneEdit {
    */
   gaps?: Record<string, number>;
 }
+/** A stretch of the video by what it holds: a scene, or a chapter (from its first scene to its last). */
+export interface SectionRef { scene?: string; chapter?: string }
 export interface MusicCue {
   id: string;
   /** A file in the board's sound folder. */
   asset: string;
-  /** Timeline seconds. */
+  /** Timeline seconds; with an anchor, where the section was when the cue was placed (the anchor wins while it holds). */
   start: number;
   end: number;
+  /** The section it covers, from the start of `from` to the end of `to` (or of `from`): it moves when the cut moves. */
+  anchor?: { from: SectionRef; to?: SectionRef };
   /** Seconds into the asset where the cue starts. */
   srcIn?: number;
   loop?: boolean;
@@ -870,11 +874,13 @@ export function editErrors(raw: unknown): string[] {
   }
   const keys = [e.clips, e.scenes, e.effects, ...Object.values(e.clips ?? {}).map(c => (c as ClipEdit)?.gaps), ...Object.values(e.scenes ?? {}).map(s => (s as SceneEdit)?.gaps)];
   if (keys.some(r => r && Object.keys(r).some(k => k === '__proto__' || k === 'constructor' || k === 'prototype'))) errors.push('edit has a key that is not allowed.');
-  if (e.music !== undefined && !(Array.isArray(e.music) && e.music.every(m => record(m) && typeof m.id === 'string' && typeof m.asset === 'string'
+  const section = (v: unknown) => record(v) && (typeof v.scene === 'string' || typeof v.chapter === 'string') && Object.keys(v).every(k => (k === 'scene' || k === 'chapter') && typeof v[k] === 'string');
+  if (e.music !== undefined && !(Array.isArray(e.music) && e.music.every(m => record(m) && typeof m.id === 'string' && typeof m.asset === 'string' && !m.asset.split('/').includes('..')
     && finite(m.start) && finite(m.end) && m.end > m.start && m.start >= 0 && optionalNumber(m.srcIn, 0) && optionalNumber(m.gain, -60, 12)
-    && [m.fadeIn, m.fadeOut, m.crossfade].every(v => optionalNumber(v, 0, 60)) && (m.loop === undefined || typeof m.loop === 'boolean') && (m.duck === undefined || typeof m.duck === 'boolean'))
+    && [m.fadeIn, m.fadeOut, m.crossfade].every(v => optionalNumber(v, 0, 60)) && (m.loop === undefined || typeof m.loop === 'boolean') && (m.duck === undefined || typeof m.duck === 'boolean')
+    && (m.anchor === undefined || (record(m.anchor) && section(m.anchor.from) && (m.anchor.to === undefined || section(m.anchor.to)))))
     && new Set(e.music.map(m => m.id)).size === e.music.length)) {
-    errors.push('edit.music must be music cues ({id, asset, start < end, srcIn?, loop?, gain?, fadeIn?, fadeOut?, crossfade?, duck?}), each id once.');
+    errors.push('edit.music must be music cues ({id, asset, start < end, srcIn?, loop?, gain?, fadeIn?, fadeOut?, crossfade?, duck?, anchor? {from, to?}}), each id once.');
   }
   if (e.effects !== undefined && !(record(e.effects) && Object.values(e.effects).every(f => record(f) && optionalNumber(f.gain, -60, 12) && optionalNumber(f.offset, -30, 30) && (f.mute === undefined || typeof f.mute === 'boolean')))) {
     errors.push('edit.effects must map effect ids to {gain?, offset?, mute?}.');

@@ -4,10 +4,10 @@
 // when something changes; scenes, cues, clips and notes are elements over it, each with its name for a tooltip.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject, type PointerEvent as ReactPointerEvent, type Ref } from 'react';
 import { tr } from '../i18n/index.ts';
-import { beatsOf, isPause, pad2, timecodeTenths, type StoryboardDoc } from '../storyboard/types.ts';
+import { beatsOf, isPause, pad2, timecodeTenths, type MusicCue, type StoryboardDoc } from '../storyboard/types.ts';
 import { narrationScript, voiceSource } from '../storyboard/narration.ts';
 import { readUI, writeUI } from '../storyboard/ui-state.tsx';
-import type { Program, VoiceClipPlacement } from './program.ts';
+import { sectionSpan, type Program, type VoiceClipPlacement } from './program.ts';
 import { decodePeaks, levelFor, type AudioAnalysis, type BoardAnalysis, type PeakLevel } from './analysis.ts';
 import { clipParts, layoutSilences, type ClipGap, type LayoutSilence } from './cut.ts';
 import type { EditCut } from './Inspector.tsx';
@@ -301,6 +301,19 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
       return [{ op: 'sceneGap', scene: before.scene, key: before.key, seconds: ms3(clamp(before.seconds + dt, 0, 60)) }];
     });
   };
+  /** Dragging a music cue moves it (free of its section from then on); its ends and its fades are dragged at its edges and corners. */
+  const dragMusic = (e: ReactPointerEvent, c: MusicCue, what: 'body' | 'in' | 'out' | 'fadeIn' | 'fadeOut') => {
+    const at = c.anchor ? sectionSpan(doc, c.anchor.from, c.anchor.to) : null, start = at?.[0] ?? c.start, end = at?.[1] ?? c.end, length = end - start;
+    const { anchor: _, ...free } = c;
+    drag(e, { kind: 'music', cue: c.id }, dt => {
+      if (what === 'fadeIn') return [{ op: 'music', cue: { ...c, fadeIn: ms3(clamp((c.fadeIn ?? 0) + dt, 0, length / 2)) } }];
+      if (what === 'fadeOut') return [{ op: 'music', cue: { ...c, fadeOut: ms3(clamp((c.fadeOut ?? 0) - dt, 0, length / 2)) } }];
+      if (what === 'in') return [{ op: 'music', cue: { ...free, start: ms3(clamp(start + dt, 0, end - 0.5)), end } }];
+      if (what === 'out') return [{ op: 'music', cue: { ...free, start, end: ms3(clamp(end + dt, start + 0.5, d)) } }];
+      const move = clamp(dt, -start, d - end);
+      return [{ op: 'music', cue: { ...free, start: ms3(start + move), end: ms3(end + move) } }];
+    });
+  };
   /** Dragging a pause's end makes it longer or shorter, and what follows moves with it. */
   const dragGap = (e: ReactPointerEvent, c: VoiceClipPlacement, g: ClipGap) =>
     drag(e, { kind: 'gap', clip: c.clip, anchor: g.anchor }, dt => [{ op: 'gap', clip: c.clip, anchor: g.anchor, keep: ms3(clamp(g.length + dt, 0, 30)) }]);
@@ -328,7 +341,9 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
       } else if (selected.kind === 'scene') {
         const s = program.scenes.find(x => x.scene === selected.scene);
         if (s && live.current.doc.scenes.find(x => x.id === selected.scene)?.voiceTiming) op = { op: 'scene', scene: selected.scene, set: { duration: reset ? null : ms3(Math.max(0.5, s.end - s.start + by * step)) } };
-      } else if (reset) op = { op: 'clip', clip: selected.clip, reset: true };
+      } else if (selected.kind === 'music') { if (reset) op = { op: 'musicRemove', id: selected.cue }; }
+      else if (selected.kind === 'effect') { if (reset) op = { op: 'effect', id: selected.id, reset: true }; }
+      else if (reset) op = { op: 'clip', clip: selected.clip, reset: true };
       if (!op) return;
       e.preventDefault();
       onEdit([op]);
@@ -414,13 +429,29 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
             {!program.voice.length && !unspoken.length && <span className="editor-lane-empty">{tr('No voice-over that matches the cut yet. Generate it in Voice-over.')}</span>}
           </div>
           <div className="editor-row" style={{ top: TOP.music, height: 44 }}>
-            {program.music.length ? program.music.map(m => <div key={m.cue} className="editor-item cue" style={span(m.start, m.end)} title={`${m.file}${m.loop ? ` · ${tr('loops')}` : ''}`}>
-              <span className="editor-label">{m.file.split('/').pop()}{m.loop ? ' ↻' : ''}</span></div>)
-              : <span className="editor-lane-empty">{tr('No music yet. Add it in Sound.')}</span>}
+            {program.music.length ? program.music.map(m => {
+              const on = selected?.kind === 'music' && selected.cue === m.cue, c = musicCue(doc, program, m.cue);
+              return <div key={m.cue} className={`editor-item cue${on ? ' selected' : ''}`} style={span(m.start, m.end)} role="button" tabIndex={0} aria-pressed={on}
+                aria-label={`${tr('Music')}: ${m.file.split('/').pop()}`} title={`${m.file.split('/').pop()}${m.loop ? ` · ${tr('loops')}` : ''}${c?.anchor ? ` · ${tr('follows its section')}` : ''}\n${tr('Drag to move it; drag its ends to change them and its top corners to fade.')}`}
+                onKeyDown={e => { if (e.key === 'Enter') onSelect({ kind: 'music', cue: m.cue }); }}
+                onPointerDown={e => c && dragMusic(e, c, 'body')}>
+                {m.fadeIn > 0 && <i className="editor-fade in" style={{ width: pct(m.fadeIn * d / (m.end - m.start)) }} />}
+                {m.fadeOut > 0 && <i className="editor-fade out" style={{ width: pct(m.fadeOut * d / (m.end - m.start)) }} />}
+                <span className="editor-label">{m.file.split('/').pop()}{m.loop ? ' ↻' : ''}{c?.anchor ? ' ⚓' : ''}</span>
+                {c && <><i className="editor-handle in" title={tr('Its start')} onPointerDown={e => dragMusic(e, c, 'in')} />
+                  <i className="editor-handle out" title={tr('Its end')} onPointerDown={e => dragMusic(e, c, 'out')} />
+                  <i className="editor-corner in" title={tr('Fade in')} onPointerDown={e => dragMusic(e, c, 'fadeIn')} />
+                  <i className="editor-corner out" title={tr('Fade out')} onPointerDown={e => dragMusic(e, c, 'fadeOut')} /></>}
+              </div>;
+            }) : <span className="editor-lane-empty">{tr('No music yet. Make or upload a track in Sound, then place it from the Inspector.')}</span>}
           </div>
           <div className="editor-row" style={{ top: TOP.effects, height: 32 }}>
-            {program.effects.length ? program.effects.map(e => <i key={e.id} className="editor-cue effect" style={{ left: pct(e.start) }} title={`${e.id} · ${timecodeTenths(e.start)}`} />)
-              : <span className="editor-lane-empty">{tr('No sound effects made yet.')}</span>}
+            {program.effects.length ? program.effects.map(e => {
+              const on = selected?.kind === 'effect' && selected.id === e.id;
+              return <i key={e.id} className={`editor-cue effect${on ? ' selected' : ''}`} style={{ left: pct(e.start) }} role="button" tabIndex={0} aria-pressed={on} aria-label={`${tr('Sound effect')} ${e.id}`}
+                title={`${e.id} · ${timecodeTenths(e.start)}\n${tr('Drag to move it.')}`} onKeyDown={k => { if (k.key === 'Enter') onSelect({ kind: 'effect', id: e.id }); }}
+                onPointerDown={ev => { const offset = doc.edit?.effects?.[e.id]?.offset ?? 0; drag(ev, { kind: 'effect', id: e.id }, dt => [{ op: 'effect', id: e.id, set: { offset: ms3(clamp(offset + dt, -30, 30)) } }]); }} />;
+            }) : <span className="editor-lane-empty">{tr('No sound effects made yet.')}</span>}
           </div>
           <div className="editor-row" style={{ top: TOP.notes, height: 22 }}>
             {notes.map(n => <div key={n.id} className={`editor-item note${n.done ? ' done' : ''}`} style={span(n.start, Math.max(n.end, n.start + 0.05))} title={`${tr('Note')} ${n.n}: ${n.text}`}>
@@ -431,6 +462,14 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
       </div>
     </div>
   </section>;
+}
+
+/** A music cue as the edit holds it; on an unedited board, the board's track looping under the whole video. */
+export function musicCue(doc: StoryboardDoc, program: Program, id: string): MusicCue | null {
+  const cue = doc.edit?.music?.find(c => c.id === id);
+  if (cue) return cue;
+  const m = !doc.edit?.music && program.music.find(x => x.cue === id);
+  return m ? { id, asset: m.file, start: 0, end: program.duration, loop: true } : null;
 }
 
 const SILENCE_NAMES: Record<LayoutSilence['kind'], string> = { lead: 'Silence before the first sentence', breath: 'Breath between sentences', pause: 'Written pause', tail: 'Ending of the scene' };

@@ -22,7 +22,10 @@ export interface SoundManifest {
   built: number;
   musicVolume: number;
   effectsVolume: number;
+  /** The board's track: what a board without music cues loops under the whole video. */
   music?: SoundAsset;
+  /** Every track made or uploaded for the board, kept to place in sections (ED-10); the board's track among them. */
+  library?: SoundAsset[];
   effects: SoundEffectAsset[];
 }
 
@@ -69,7 +72,10 @@ export const soundApi = {
   music: (board: string, prompt: string, seconds: number, provider: SoundProvider) => fetch('/api/sound/music', post({ board, prompt, seconds, provider })).then(r => json<SoundManifest>(r)),
   effect: (board: string, scene: string, cue: number, prompt: string, provider: SoundProvider) => fetch('/api/sound/effect', post({ board, scene, cue, prompt, provider })).then(r => json<SoundManifest>(r)),
   settings: (board: string, musicVolume: number, effectsVolume: number) => fetch('/api/sound/settings', post({ board, musicVolume, effectsVolume })).then(r => json<SoundManifest>(r)),
+  /** Removes an effect, or a track of the library (the board's track when `id` is left out). */
   remove: (board: string, kind: 'music' | 'effect', id?: string) => fetch('/api/sound/remove', post({ board, kind, id })).then(r => json<SoundManifest>(r)),
+  /** Makes a track of the library the board's track. */
+  use: (board: string, file: string) => fetch('/api/sound/use', post({ board, file })).then(r => json<SoundManifest>(r)),
   upload: (board: string, kind: 'music' | 'effect', file: File, meta: { scene?: string; cue?: number; prompt?: string } = {}) => {
     const q = new URLSearchParams({ board, kind, name: file.name, type: file.type, ...(meta.scene && { scene: meta.scene }), ...(meta.cue !== undefined && { cue: String(meta.cue) }), ...(meta.prompt && { prompt: meta.prompt }) });
     return fetch(`/api/sound/upload?${q}`, { method: 'POST', headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file }).then(r => json<SoundManifest>(r));
