@@ -107,12 +107,14 @@ export function Tabs<T extends string>({ id, label, items, value, onChange }: {
 }
 
 /** A workspace's views as tabs (when it has several), the buttons that open its side panels, and what it holds as a tooltip on ⓘ. */
-export function ViewToolbar<T extends string>({ tabs, help, helpLabel, children }: {
+export function ViewToolbar<T extends string>({ tabs, lead, help, helpLabel, children }: {
   tabs?: { id: string; label: string; items: readonly { id: T; label: string }[]; value: T; onChange(value: T): void };
+  /** What sits on the left when the workspace has no views: a line saying where it stands. */
+  lead?: ReactNode;
   help: string; helpLabel: string; children?: ReactNode;
 }) {
-  return <div className="view-toolbar">
-    {tabs ? <Tabs<T> {...tabs} /> : <span />}
+  return <div className={`view-toolbar${tabs || lead || children ? '' : ' bare'}`}>
+    {tabs ? <Tabs<T> {...tabs} /> : lead ? <div className="view-toolbar-lead">{lead}</div> : <span />}
     <div className="view-toolbar-actions">
       {children}
       <button type="button" className="view-help" aria-label={helpLabel} data-tooltip={help}>

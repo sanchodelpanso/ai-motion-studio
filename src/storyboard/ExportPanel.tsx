@@ -182,7 +182,7 @@ export default function ExportPanel({ doc, compiled, index, voice, sound }: Prop
 
   return (
     <section aria-labelledby="ex-h">
-      <div className="sec-head"><h2 className="sec" id="ex-h">{tr('Export video')}</h2><p>{tr('Rendered frame by frame on this computer\'s GPU, then saved as an MP4. Pick 2D or 3D below: each has its own export, progress and history.')}</p></div>
+      <h2 className="visually-hidden" id="ex-h">{tr('Export video')}</h2>
       <div className="export">
         <div className="export-grid">
           <div className="vfield">

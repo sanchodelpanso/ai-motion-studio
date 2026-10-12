@@ -46,7 +46,7 @@ function ThumbnailCard({ doc, thumb, onPrompt, onDeleted }: { doc: StoryboardDoc
   </figure>;
 }
 
-export default function ThumbnailPanel({ doc, onRefresh }: { doc: StoryboardDoc; onRefresh(): void }) {
+export default function ThumbnailPanel({ doc, onRefresh, onOpenLook }: { doc: StoryboardDoc; onRefresh(): void; onOpenLook?(): void }) {
   const choice = useEngine({ tools: false });
   const looks = thumbnailLooks(doc);
   const [look, setLook] = useState(() => store.get(LOOK_KEY(doc.id), doc.look2d ?? ''));
@@ -88,8 +88,9 @@ export default function ThumbnailPanel({ doc, onRefresh }: { doc: StoryboardDoc;
   const thumbs = doc.thumbnails ?? [];
 
   return <section aria-labelledby="thumbnails-h">
-    <div className="sec-head"><h2 className="sec" id="thumbnails-h">{tr('Thumbnails')}</h2><p>{tr('Describe the thumbnail and pick an art direction: a model draws it as a still 1600 × 900 frame in that look\'s style. Each run adds versions; nothing is replaced.')}</p></div>
-    {!looks.length ? <p className="hint">{tr('No 2D look has a style yet. Try a look in')} <strong>{tr('Look & style')}</strong> {tr('first, then draw thumbnails in it.')}</p> : <div className="thumbnail-form">
+    <h2 className="visually-hidden" id="thumbnails-h">{tr('Thumbnails')}</h2>
+    {!looks.length ? <div className="workspace-empty"><p>{tr('No 2D look has a style yet. Try a look in')} <strong>{tr('Look & style')}</strong> {tr('first, then draw thumbnails in it.')}</p>
+      {onOpenLook && <button type="button" className="go" onClick={onOpenLook}>{tr('Open Look & style')}</button>}</div> : <div className="thumbnail-form">
       <label className="field"><span className="field-label">{tr('Art direction')}</span>
         <select value={chosen?.id ?? ''} onChange={e => setLook(e.target.value)} disabled={!!job}>
           {looks.map(l => <option key={l.id} value={l.id}>{l.name}{l.id === doc.look2d ? tr(' (produced in)') : ''}</option>)}

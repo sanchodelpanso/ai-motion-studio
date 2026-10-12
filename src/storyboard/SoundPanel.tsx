@@ -35,7 +35,7 @@ export default function SoundPanel({ doc, index, status, statusError, onRefresh,
   };
 
   return <section aria-labelledby="sound-h">
-    <div className="sec-head"><h2 className="sec" id="sound-h">{tr('Sound')}</h2><p>{tr('Add an instrumental background score and generate or upload the timed effects planned in each scene. Both preview with the storyboard and can be mixed into exported video.')}</p></div>
+    <h2 className="visually-hidden" id="sound-h">{tr('Sound')}</h2>
     <div className="sound-panel">
       <div className="sound-provider">
         <div className="field-label">{tr('Generate with')}<span>{tr('Choose before each take; uploads are always available')}</span></div>

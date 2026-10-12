@@ -193,7 +193,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
 
   return (
     <section aria-labelledby="vo-h">
-      <div className="sec-head"><h2 className="sec" id="vo-h">{tr('Voice-over')}</h2><p>{tr('Generate narration locally with Kokoro, Qwen3-TTS, or Silero. Preview a voice before recording your sections.')}</p></div>
+      <h2 className="visually-hidden" id="vo-h">{tr('Voice-over')}</h2>
       <div className="voice">
         <div>
           <div className="seg-btns source" role="radiogroup" aria-label={tr('What is spoken')}>

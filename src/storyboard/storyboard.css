@@ -2298,3 +2298,44 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .looks2d-grid { align-items: start; }
 .sb .look2d { align-content: start; }
 .sb .look2d .ui-section { margin-block: 0; }
+
+/* Every workspace opens on the same toolbar: views or where it stands on the left, its panels and ⓘ on the right. */
+.sb .view-toolbar-lead { min-width: 0; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--soft); }
+.sb .final-summary { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font: 13px var(--display); }
+.sb .final-summary::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.sb .final-summary.fix::before { background: var(--err); }
+.sb .view-toolbar + .scene-strip, .sb .view-toolbar + .plan-warning + .scene-strip { margin-top: -6px; }
+@media (max-width: 760px) {
+  .sb .view-toolbar { flex-wrap: wrap; }
+  .sb .view-toolbar .workspace-tabs { overflow-x: auto; max-width: 100%; }
+  .sb .view-toolbar-actions { flex-wrap: wrap; }
+}
+
+/* A workspace with nothing to show yet: what goes here, and the button that gets it started. */
+.sb .workspace-empty { display: grid; gap: 12px; justify-items: center; padding: 48px 24px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); text-align: center; }
+.sb .workspace-empty h2 { margin: 0; font-size: 18px; color: var(--text); }
+.sb .workspace-empty p { margin: 0; max-width: 60ch; font-size: 14px; line-height: 1.5; }
+
+/* Look & style's direction view leads on to trying the look. */
+.sb .look-next { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+/* Thumbnails: labels sit above their fields, not in the app's narrow label column. */
+.sb .thumbnail-form .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.sb .thumbnail-form .field-label { overflow: visible; }
+
+/* Export's sound checks: a long label wraps beside its box instead of under it. */
+.sb .vfield > .check { flex-wrap: nowrap; align-items: flex-start; }
+.sb .vfield > .check input { margin-top: 2px; flex: none; }
+
+/* Production notes as numbered sections, like the plan. */
+.sb .production-notes .chaps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sb .production-notes .chaps li { grid-template-columns: 4em 1fr; align-items: baseline; font-size: 14px; }
+.sb .production-notes .chaps button.tcode { padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.sb .production-notes .chaps button.tcode:hover, .sb .production-notes .chaps button.tcode:focus-visible { text-decoration: underline; outline: none; }
+.sb .production-notes .prod-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; color: #C9CDD2; }
+.sb .production-notes .prod-list b { color: var(--text); font-weight: 600; }
+.sb .production-notes .backlog-list .chip { display: flex; gap: 8px; align-items: baseline; }
+.sb .view-toolbar.bare { margin-bottom: 10px; }
+.sb .production-notes .field-label > span { text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.sb .voice-timing .hint { margin: 0; }
+.sb .voice-timing .voice-part { padding: 10px 0; border-top: 1px solid var(--line); }
