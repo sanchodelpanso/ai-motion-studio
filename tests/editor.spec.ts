@@ -105,7 +105,8 @@ test('a fader is heard while it moves and saved once, when it is let go; double-
   await expect(page.getByRole('slider', { name: 'Lowered by' })).toHaveAttribute('aria-valuetext', '−11.0 dB');
   await voice.dblclick();
   await expect(voice).toHaveAttribute('aria-valuetext', '0.0 dB');
-  expect(sent.at(-1)).toEqual([{ op: 'bus', bus: 'voice', db: 0 }]);
+  // Saves go one after another, so the last one is sent a moment after the fader shows it.
+  await expect.poll(() => sent.at(-1)).toEqual([{ op: 'bus', bus: 'voice', db: 0 }]);
   expect(errors).toEqual([]);
 });
 
