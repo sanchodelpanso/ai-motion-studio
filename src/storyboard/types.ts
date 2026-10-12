@@ -224,7 +224,8 @@ export interface StoryboardDoc {
   /** The library look picked on New storyboard (MAX_LOOK_PICKS); storyboards from before kept up to STORED_LOOK_PICKS. */
   lookPicks?: LookPick[];
   /** Thumbnails drawn from a prompt in one of the 2D looks, newest first; only the creator deletes one. */
-  thumbnails?: Thumbnail[];
+  thumbnails?: Thumbnail[];  /** The creator's edits to the cut, made in the Editor: intents only, resolved into a Program (src/editor/program.ts). */
+  edit?: StoryEdit;
 }
 
 /** A still 1600 × 900 frame drawn in a 2D look: the look's style as it was, and the frame's draw code on it. */
@@ -745,6 +746,124 @@ export interface VoiceSettings {
 
 export type VoiceSource = 'narration' | 'script';
 
+/**
+ * The cut as the creator edited it in the Editor (docs/editor-implementation-plan.md, ED-04). It holds intents
+ * only: what was decided by hand. What a solver works out from them (condensed pauses, clock points, ducking
+ * curves) is never stored; resolveProgram works it out again, so the cut survives a regenerated voice.
+ * A board without it plays exactly as it did before the Editor.
+ */
+export interface StoryEdit {
+  version: 1;
+  /** Bus levels in dB. Left out, a bus plays at the level the board had before it was edited. */
+  buses?: Partial<Record<EditBus, number>>;
+  /** Music lowered under the voice. */
+  duck?: DuckSettings;
+  /** By voice clip id (<scene>__<part>). */
+  clips?: Record<string, ClipEdit>;
+  /** By scene id. */
+  scenes?: Record<string, SceneEdit>;
+  /** Music laid out in sections. Left out, the board's one music track loops under the whole video, as before. */
+  music?: MusicCue[];
+  /** By sound effect id (<scene>-<cue>). */
+  effects?: Record<string, EffectEdit>;
+}
+export type EditBus = 'voice' | 'music' | 'effects' | 'master';
+export const EDIT_BUSES: EditBus[] = ['voice', 'music', 'effects', 'master'];
+export interface DuckSettings {
+  on: boolean;
+  /** dB the music goes down by, a negative number. */
+  amount: number;
+  /** Seconds: the ramp down, how early it starts before the voice, and the recovery after it. */
+  attack: number;
+  lookahead: number;
+  release: number;
+}
+/** ED-15 #5: on for an edited board, at −11 dB, 150 ms attack with 50 ms look-ahead, 350 ms release. */
+export const DEFAULT_DUCK: DuckSettings = { on: true, amount: -11, attack: 0.15, lookahead: 0.05, release: 0.35 };
+export interface ClipEdit {
+  /** dB. */
+  gain?: number;
+  /** Seconds the clip is moved from where the layout puts it. */
+  offset?: number;
+  /** Seconds trimmed from its start and its end. */
+  trimIn?: number;
+  trimOut?: number;
+  fadeIn?: number;
+  fadeOut?: number;
+  /** The take that plays, when it has several (ED-16). */
+  take?: string;
+  /** Pause lengths set by hand, by silence anchor ("phrase:2@1.42"): seconds of silence kept. */
+  gaps?: Record<string, { keep: number }>;
+}
+export interface SceneEdit {
+  /** The length asked for, in seconds; left out, the natural length from its audio. */
+  duration?: number;
+  /** How the picture fills a longer scene: holding before beats, or slowing evenly. */
+  fill?: 'hold' | 'stretch';
+  /** Source ranges of the scene given a new length. */
+  ranges?: { from: number; to: number; length: number }[];
+  /** Source ranges dropped from the scene, picture and sound together. */
+  cuts?: { from: number; to: number }[];
+}
+export interface MusicCue {
+  id: string;
+  /** A file in the board's sound folder. */
+  asset: string;
+  /** Timeline seconds. */
+  start: number;
+  end: number;
+  /** Seconds into the asset where the cue starts. */
+  srcIn?: number;
+  loop?: boolean;
+  gain?: number;
+  fadeIn?: number;
+  fadeOut?: number;
+  /** Seconds of crossfade with the cue before it. */
+  crossfade?: number;
+  /** Lowered under the voice; on unless false. */
+  duck?: boolean;
+}
+export interface EffectEdit { gain?: number; offset?: number; mute?: boolean }
+
+const finite = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+const optionalNumber = (v: unknown, min = -Infinity, max = Infinity) => v === undefined || (finite(v) && (v as number) >= min && (v as number) <= max);
+const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/** What is wrong with an edit layer read from a file or a patch; empty when it is sound. */
+export function editErrors(raw: unknown): string[] {
+  if (!record(raw)) return ['edit must be an object.'];
+  const e = raw as Partial<StoryEdit>, errors: string[] = [];
+  if (e.version !== 1) errors.push('edit.version must be 1.');
+  if (e.buses !== undefined && !(record(e.buses) && Object.entries(e.buses).every(([k, v]) => EDIT_BUSES.includes(k as EditBus) && finite(v) && (v as number) >= -60 && (v as number) <= 12))) {
+    errors.push('edit.buses must be {voice?, music?, effects?, master?} in dB, −60 to 12.');
+  }
+  if (e.duck !== undefined && !(record(e.duck) && typeof e.duck.on === 'boolean' && finite(e.duck.amount) && e.duck.amount <= 0 && e.duck.amount >= -40
+    && [e.duck.attack, e.duck.lookahead, e.duck.release].every(v => finite(v) && v >= 0 && v <= 5))) {
+    errors.push('edit.duck must be {on, amount −40 to 0 dB, attack, lookahead, release in seconds}.');
+  }
+  if (e.clips !== undefined && !(record(e.clips) && Object.values(e.clips).every(c => record(c) && optionalNumber(c.gain, -60, 12)
+    && optionalNumber(c.offset, -30, 30) && [c.trimIn, c.trimOut, c.fadeIn, c.fadeOut].every(v => optionalNumber(v, 0, 60))
+    && (c.take === undefined || typeof c.take === 'string')
+    && (c.gaps === undefined || (record(c.gaps) && Object.values(c.gaps).every(g => record(g) && finite(g.keep) && (g.keep as number) >= 0 && (g.keep as number) <= 30)))))) {
+    errors.push('edit.clips must map clip ids to {gain?, offset?, trimIn?, trimOut?, fadeIn?, fadeOut?, take?, gaps?}.');
+  }
+  const ranges = (v: unknown, length: boolean) => v === undefined || (Array.isArray(v) && v.every(r => record(r) && finite(r.from) && finite(r.to) && (r.from as number) >= 0 && (r.to as number) > (r.from as number) && (!length || (finite(r.length) && (r.length as number) > 0))));
+  if (e.scenes !== undefined && !(record(e.scenes) && Object.values(e.scenes).every(s => record(s) && optionalNumber(s.duration, 0.1, 3600)
+    && (s.fill === undefined || s.fill === 'hold' || s.fill === 'stretch') && ranges(s.ranges, true) && ranges(s.cuts, false)))) {
+    errors.push('edit.scenes must map scene ids to {duration?, fill? "hold" or "stretch", ranges?, cuts?}.');
+  }
+  if (e.music !== undefined && !(Array.isArray(e.music) && e.music.every(m => record(m) && typeof m.id === 'string' && typeof m.asset === 'string'
+    && finite(m.start) && finite(m.end) && m.end > m.start && m.start >= 0 && optionalNumber(m.srcIn, 0) && optionalNumber(m.gain, -60, 12)
+    && [m.fadeIn, m.fadeOut, m.crossfade].every(v => optionalNumber(v, 0, 60)) && (m.loop === undefined || typeof m.loop === 'boolean') && (m.duck === undefined || typeof m.duck === 'boolean'))
+    && new Set(e.music.map(m => m.id)).size === e.music.length)) {
+    errors.push('edit.music must be music cues ({id, asset, start < end, srcIn?, loop?, gain?, fadeIn?, fadeOut?, crossfade?, duck?}), each id once.');
+  }
+  if (e.effects !== undefined && !(record(e.effects) && Object.values(e.effects).every(f => record(f) && optionalNumber(f.gain, -60, 12) && optionalNumber(f.offset, -30, 30) && (f.mute === undefined || typeof f.mute === 'boolean')))) {
+    errors.push('edit.effects must map effect ids to {gain?, offset?, mute?}.');
+  }
+  return errors;
+}
+
 export const VOICE_NAME = /^[ab][fm]_[a-z]+$/;
 export const MAX_SCRIPT_CHARS = 200_000;
 
@@ -1177,6 +1296,7 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     errors.push('animatic must be {style, scenes: {<scene id>: code}, at, engine, model, …}.');
   }
   if (d.brief !== undefined) errors.push(...briefErrors(d.brief).map(e => `brief: ${e}`));
+  if (d.edit !== undefined) errors.push(...editErrors(d.edit));
   if (d.guidance !== undefined && !(d.guidance && typeof d.guidance.prompt === 'number' && typeof d.guidance.hash === 'string' && strings(d.guidance.cards)
     && typeof d.guidance.engine === 'string' && typeof d.guidance.model === 'string' && typeof d.guidance.at === 'number')) errors.push('guidance must be {prompt, hash, cards, engine, model, at}.');
   if (d.review !== undefined && !isReview(d.review)) errors.push('review must be {revision, findings: [{id, kind, text, at, …}], accepted?}, each finding id once.');

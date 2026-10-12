@@ -1,6 +1,6 @@
 **Editor — a timeline for the final cut**
 
-Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. Nothing here is built yet. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
+Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build step 1 is done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
 
 The review revision:
 
@@ -409,11 +409,12 @@ Two kinds of help, both producing **the same `EditOp[]`** that a person would ma
 
 Each step ends usable and keeps unedited boards byte-identical in playback.
 
-1. **Shared player + Editor shell.**
-   - Extract `StoryPlayer` from `Board.tsx`.
+1. **Shared player + Editor shell.** _Done._
+   - Share the player between Review and the Editor. _As built:_ rather than moving the player into its own component in one step, Review's stage (frame, render loop, controls) is one container shown in both workspaces, so there is still one renderer and one clock; each workspace adds its own timeline under it. Moving it into a `StoryPlayer` component can happen when a third place needs it.
    - Add the `editor` workspace to the rail, with its toolbar, scene strip and Inspector side panel.
    - Add `StoryEdit` types and the upgrade, including the migration of levels.
-   - Add `resolveProgram` for the identity case, with tests.
+   - Add `resolveProgram` for the identity case, with tests. _As built:_ `src/editor/program.ts` also applies clip gain, offset, trims and fades, bus levels, effect edits and music cues, since they need no analysis; scene lengths and pause edits follow with steps 3 and 7. An unedited board keeps ducking off, so it plays exactly as before; the first edit turns on the ED-15 defaults.
+   - _As built:_ the Editor shows the Program as lanes (Scenes, Voice, Music, Effects) over the whole video, with click-and-drag seeking, and an Inspector with the cut's levels.
 2. **ElevenLabs voice engine** (ED-16): clips with alignment, the credit check and budget, the content-addressed cache, takes, the voice picker, and the TypeScript track sum. This comes early because production word timings depend on it, and every later step can be checked against real production audio.
 3. **Audio analysis service** (ED-05): peaks, silences with anchors, and words from ElevenLabs alignment or estimated for local engines, with the API, the cache and tests.
 4. **Read-only timeline:** zoomable ruler, Scenes, Voice (waveform, pauses, words), Beats and Notes lanes, playhead sync and click-to-seek.

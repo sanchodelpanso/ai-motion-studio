@@ -30,10 +30,12 @@ import VoicePanel from './VoicePanel.tsx';
 import SoundPanel from './SoundPanel.tsx';
 import { ObjectsPanel } from './ObjectsPanel.tsx';
 import { shotSceneStatuses, soundSceneStatuses, voiceSceneStatuses } from './scene-status.ts';
+import { resolveProgram } from '../editor/program.ts';
+import { CutSummary, EditorTimeline } from '../editor/EditorTimeline.tsx';
 import { VoicePlayer, useVoiceStatus } from './voice-state.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
 import { contentHash } from './mock-plan.ts';
-import { activeTake, chapterEnd, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, wordCount, type NarrationItem, type StoryboardDoc, type StoryboardPatch } from './types.ts';
+import { activeTake, chapterEnd, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 
 /** What the frame shows: the 2D animatic, the 3D shot, or both split by a wipe. */
 type View = 'sketch' | 'look' | '3d' | 'compare';
@@ -55,6 +57,9 @@ const LOOK_VIEWS = [
 ] as const;
 type LookView = typeof LOOK_VIEWS[number]['id'];
 /** Icons for the side panels the workspaces open from their toolbars. */
+/** The workspaces that show the shared player: Review, and the Editor under which the cut's timeline sits. */
+const PLAYER_WORKSPACES = new Set<Workspace>(['review', 'editor']);
+const INSPECTOR_ICON = <><rect x="3" y="3.5" width="14" height="13" rx="2" /><path d="M12 3.5v13M14.2 7h.01M14.2 10h.01" /></>;
 const TIMING_ICON = <><circle cx="10" cy="11" r="6.25" /><path d="M10 7.5V11l2.4 1.6M8 2.5h4" /></>;
 const TRACKS_KEY = 'cs-motion.storyboard.tracks';
 /** The audio tracks the preview can play, each on or off. */
@@ -103,6 +108,8 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const [planView, setPlanView] = useUIState<PlanView>(doc.id, 'plan-view', 'overview', v => PLAN_VIEWS.some(view => view.id === v));
   const [sequenceView, setSequenceView] = useUIState<SequenceView>(doc.id, 'sequence-view', 'scene', v => SEQUENCE_VIEWS.some(view => view.id === v));
   const [lookView, setLookView] = useUIState<LookView>(doc.id, 'look-view', 'direction', v => LOOK_VIEWS.some(view => view.id === v));
+  /** The Editor's Inspector, on the right. */
+  const [inspectorOpen, setInspectorOpen] = useState(false);
   /** Voice-over's side panel: the selected scene's per-sentence speed and pauses. */
   const [timingOpen, setTimingOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -117,7 +124,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const workspaceTop = useRef<HTMLDivElement>(null);
   const openWorkspace = (next: Workspace) => {
     setWorkspace(next);
-    if (next !== 'review') setPlaying(false);
+    if (!PLAYER_WORKSPACES.has(next)) setPlaying(false);
     const top = workspaceTop.current?.getBoundingClientRect().top ?? 0;
     if (top < 112) workspaceTop.current?.scrollIntoView({ block: 'start' });
   };
@@ -166,6 +173,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const guideCanvas = useRef<HTMLCanvasElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const playhead = useRef<HTMLDivElement>(null);
+  const editorPlayhead = useRef<HTMLDivElement>(null);
 
   const compiled = useMemo(() => doc.scenes.map((_, i) => {
     const scene = shots[shotName(doc, i)];
@@ -177,6 +185,8 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const shotStatuses = useMemo(() => shotSceneStatuses(doc, compiled.map((c, i) => !!c || !!takes[i])), [doc, compiled, takes]);
   const voiceStatuses = useMemo(() => voiceSceneStatuses(doc, voice.status?.manifest, !!voice.status?.job && voice.status.job.kind !== 'preview'), [doc, voice.status]);
   const soundStatuses = useMemo(() => soundSceneStatuses(doc, sound.status?.manifest), [doc, sound.status?.manifest]);
+  // The cut as it plays, resolved from the board, its audio and the creator's edits.
+  const program = useMemo(() => resolveProgram(doc, { voice: voice.status?.manifest, sound: sound.status?.manifest }), [doc, voice.status?.manifest, sound.status?.manifest]);
   const cued = doc.scenes.filter(x => x.sfx?.length).length;
   const soundSummary = cued ? `${soundStatuses.filter(x => x.tone === 'ready').length} ${tr('of')} ${cued} ${tr('scenes with cues ready')}` : tr('No sound cues planned');
 
@@ -293,6 +303,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
         if (L.guides) drawGuides(overlay, s);
         else { overlay.setTransform(1, 0, 0, 1, 0, 0); overlay.clearRect(0, 0, overlay.canvas.width, overlay.canvas.height); }
         playhead.current!.style.left = `${T.current / d.duration * 100}%`;
+        if (editorPlayhead.current) editorPlayhead.current.style.left = `${T.current / d.duration * 100}%`;
         setIndex(i); setSecond(Math.floor(T.current));
         L.dirty = false;
       }
@@ -317,7 +328,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   }, [seek]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (workspace !== 'review' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (!PLAYER_WORKSPACES.has(workspace) || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.target !== document.body && !(e.target instanceof HTMLElement && e.target.classList.contains('player'))) return;
       if (e.key === ' ') { e.preventDefault(); togglePlay(); }
       else if (e.key === 'ArrowRight') step(1);
@@ -343,7 +354,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
 
   // Review fits the page: the frame takes the height the rest of the page leaves, at 16:9, so nothing scrolls.
   useEffect(() => {
-    if (workspace !== 'review') return;
+    if (!PLAYER_WORKSPACES.has(workspace)) return;
     const f = frame.current!, panel = f.closest<HTMLElement>('.review-workspace')!, wrap = f.closest<HTMLElement>('.wrap')!;
     const fit = () => {
       if (document.fullscreenElement) return;
@@ -455,7 +466,14 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       <div className="workspace-layout" ref={workspaceTop}>
         <main className="workspace-content">
         {workspace === 'review' && <SceneStrip doc={doc} index={index} onSelect={goTo} statuses={lookStatuses ?? sketchStatuses} />}
-        <div id="workspace-panel-review" role="tabpanel" aria-labelledby="workspace-tab-review" hidden={workspace !== 'review'} className="review-workspace" ref={stage}>
+        {workspace === 'editor' && <ViewToolbar helpLabel={tr('About the Editor workspace')}
+          help={tr('The cut as it plays: every scene, voice clip, music cue and sound effect at its place on the timeline, under the same player as Review. Click or drag on the timeline to move the playhead. The Inspector, on the right, shows the levels and what is selected.')}
+          lead={<span className="hint">{program.edited ? tr('Edited cut') : tr('Unedited cut')} · {timecodeTenths(program.duration)}</span>}>
+          <PanelToggle panel="editor-inspector" open={inspectorOpen} onToggle={() => setInspectorOpen(open => !open)} label={tr('Inspector')} icon={INSPECTOR_ICON} />
+        </ViewToolbar>}
+        {/* Review and the Editor share one player: one renderer, one clock. Each adds its own timeline under it. */}
+        <div id={workspace === 'editor' ? 'workspace-panel-editor' : 'workspace-panel-review'} role="tabpanel" aria-labelledby={`workspace-tab-${workspace === 'editor' ? 'editor' : 'review'}`}
+          hidden={!PLAYER_WORKSPACES.has(workspace)} className={`review-workspace${workspace === 'editor' ? ' editor-workspace' : ''}`} ref={stage}>
       <section className="stage">
         <div className="player" tabIndex={0} role="region" aria-label={tr('Scene preview')} onClick={e => { if (e.target instanceof HTMLCanvasElement) e.currentTarget.focus({ preventScroll: true }); }}>
           <div ref={frame} className={`frame${show3d ? ' show-3d' : ''}${showTake ? ' show-take' : ''}${view === 'compare' ? ' compare' : ''}`} style={{ '--wipe': `${wipe * 100}%` } as CSSProperties} data-inspect={selectArea || undefined}
@@ -552,7 +570,8 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
         </div>
 
       </section>
-      <section className="review-timeline" aria-label={tr('Timeline')}>
+      {workspace === 'editor' && <EditorTimeline doc={doc} program={program} index={index} onSeek={seek} playhead={editorPlayhead} />}
+      <section className="review-timeline" aria-label={tr('Timeline')} hidden={workspace === 'editor'}>
         <div className="chapters" aria-label={tr('Chapters')}>
           {doc.chapters.map((h, k) => {
             const start = chapterStart(doc, h.id), end = chapterEnd(doc, h.id);
@@ -582,6 +601,10 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       </section>
 
       </div>
+
+      {workspace === 'editor' && <SidePanel id="editor-inspector" kicker={tr('Editor')} title={tr('Inspector')} open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>
+        <CutSummary program={program} />
+      </SidePanel>}
 
       <div id="workspace-panel-plan" role="tabpanel" aria-labelledby="workspace-tab-plan" hidden={workspace !== 'plan'}>
       <ViewToolbar<PlanView> tabs={{ id: 'plan-view', label: tr('Plan views'), items: PLAN_VIEWS, value: planView, onChange: setPlanView }} helpLabel={tr('About the Plan workspace')}
