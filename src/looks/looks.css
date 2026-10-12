@@ -1,26 +1,30 @@
-/* The look library page: a list of looks beside the one open, its versions, art direction and showcase. */
-.sb.looks .looks-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; padding: 20px 24px 48px; align-items: start; }
-/* Sticky beside the open look and scrolled on its own: every look has a 16:9 preview, so the list is taller than the screen. */
-.sb.looks .looks-list { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 92px); overflow-y: auto; overscroll-behavior: contain; }
-.sb.looks .looks-new { display: flex; gap: 6px; margin-bottom: 8px; }
-.sb.looks .looks-list .deck-look .actions { flex-direction: column; align-items: stretch; gap: 6px; }
-.sb.looks .looks-list .deck-look .hint { flex: none; font-size: 12px; }
+/* The look library page: every look in a grid, opened into its versions, art direction and showcase. */
+.sb.looks .looks-page { padding: 20px 24px 48px; }
+.sb.looks .looks-library { display: flex; flex-direction: column; gap: 20px; }
+.sb.looks .looks-intro h1 { font-size: 40px; margin: 8px 0 10px; }
+.sb.looks .looks-intro p { max-width: 70ch; margin: 0; color: var(--soft); }
+/* The ways to start a look, side by side above the grid; each keeps the width it needs for its hint. */
+.sb.looks .looks-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 12px; align-items: start; }
+.sb.looks .looks-new { display: flex; gap: 6px; }
+.sb.looks .looks-tools .deck-look .actions { flex-direction: column; align-items: stretch; gap: 6px; }
+.sb.looks .looks-tools .deck-look .hint { flex: none; font-size: 12px; }
 .sb.looks .looks-new input { flex: 1; min-width: 0; }
-.sb.looks .looks-item { display: grid; gap: 4px; text-align: left; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); font: inherit; }
-.sb.looks .looks-item.on { border-color: var(--cyan); box-shadow: inset 3px 0 var(--cyan); }
-.sb.looks .looks-item { position: relative; }
-.sb.looks .looks-item.picked { border-color: var(--amber); box-shadow: inset 3px 0 var(--amber); }
+.sb.looks .looks-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+.sb.looks .looks-item { position: relative; display: grid; gap: 4px; align-content: start; text-align: left; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); font: inherit; cursor: pointer; transition: border-color .2s; }
+.sb.looks .looks-item:hover { border-color: #3A4047; }
+.sb.looks .looks-item.picked { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
 .sb.looks .looks-mix-mark { position: absolute; z-index: 1; top: 16px; right: 16px; width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--ground); font: 700 11px var(--mono); color: var(--ground); }
 .sb.looks .looks-item.picked .looks-mix-mark { border-color: var(--amber); background: var(--amber); }
-.sb.looks .looks-mix-start { width: 100%; margin-bottom: 8px; }
-.sb.looks .looks-mix { display: grid; gap: 8px; margin-bottom: 10px; padding: 12px; border: 1px solid color-mix(in oklab, var(--amber) 45%, var(--line)); border-radius: 9px; background: var(--panel); }
+.sb.looks .looks-mix-start { width: 100%; }
+.sb.looks .looks-mix { display: grid; gap: 8px; padding: 12px; border: 1px solid color-mix(in oklab, var(--amber) 45%, var(--line)); border-radius: 9px; background: var(--panel); }
 .sb.looks .looks-mix .field-label { flex-direction: column; align-items: flex-start; gap: 2px; margin: 0; }
 .sb.looks .looks-mix-picked { margin: 0; font-size: 14px; font-weight: 600; color: var(--text); }
 .sb.looks .looks-mix textarea { min-height: 0; font-size: 13px; }
-.sb.looks .looks-name { font-weight: 600; }
+.sb.looks .looks-name { margin-top: 4px; font-weight: 600; }
 .sb.looks .looks-main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-.sb.looks .looks-head { display: flex; gap: 12px; align-items: center; }
-.sb.looks .looks-title { flex: 1; font: 700 24px var(--display); background: transparent; border: 1px solid transparent; color: var(--text); padding: 4px 6px; border-radius: 6px; }
+.sb.looks .looks-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.sb.looks .looks-back { white-space: nowrap; }
+.sb.looks .looks-title { flex: 1 1 240px; min-width: 0; font: 700 24px var(--display); background: transparent; border: 1px solid transparent; color: var(--text); padding: 4px 6px; border-radius: 6px; }
 .sb.looks .looks-title:hover, .sb.looks .looks-title:focus { border-color: var(--line); }
 .sb.looks .looks-versions { display: flex; flex-wrap: wrap; gap: 6px; }
 .sb.looks .looks-version { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel2); color: var(--soft); font: inherit; font-size: 13px; }
@@ -56,7 +60,7 @@
 .sb.looks .look-app-tags { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12.5px; }
 .sb.looks .look-app-tags input { flex: 1; min-width: 0; }
 .sb.looks .empty { max-width: 620px; }
-@media (max-width: 860px) { .sb.looks .looks-layout { grid-template-columns: 1fr; } .sb.looks .looks-list { position: static; max-height: none; overflow: visible; } }
+@media (max-width: 600px) { .sb.looks .looks-page { padding: 16px 16px 40px; } .sb.looks .looks-intro h1 { font-size: 32px; } }
 .sb.looks .looks-plan, .sb.looks .looks-showcase, .sb.looks .looks-3d { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
 .sb.looks .looks-showcase-head .hint { text-align: right; }
 .sb.looks .looks-showcase-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
@@ -69,7 +73,7 @@
 .sb.looks .looks-add-row > select, .sb.looks .looks-run .actions > select { max-width: 100%; }
 .sb.looks .looks-reasoning { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .sb.looks .looks-reasoning select { max-width: 150px; }
-.sb.looks .looks-export { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 13px; }
+.sb.looks .looks-export { display: flex; flex-direction: column; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 13px; }
 .sb.looks .looks-export summary { cursor: pointer; font-weight: 600; }
 .sb.looks .looks-export[open] > * + * { margin-top: 8px; }
 .sb.looks .looks-export .hint { display: block; }

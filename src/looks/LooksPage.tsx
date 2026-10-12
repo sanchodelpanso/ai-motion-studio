@@ -17,7 +17,8 @@ import { TOPICS } from './topics.ts';
 import { DOMAINS, PERSPECTIVES } from './propose.ts';
 import { exportLibrary, type LibraryExportProgress, type LibraryExportResult } from './export-library.ts';
 import { EngineMenu, EngineNote, store, useEngine } from '../storyboard/engine.tsx';
-import { took, usd } from '../storyboard/run-state.tsx';
+import { took, usd, useShotRun } from '../storyboard/run-state.tsx';
+import type { ShotJob } from '../storyboard/api.ts';
 import { ActivityButton, ActivityNotes, useActivity } from '../storyboard/Activity.tsx';
 import { FRAME_H, FRAME_W, drawSketch } from '../storyboard/sketches/index.ts';
 import { FAMILY_LABEL, type StoryboardDoc } from '../storyboard/types.ts';
@@ -309,6 +310,13 @@ function WebglSection({ look, v, doc, busy }: { look: LibraryLook; v: LookVersio
   );
 }
 
+/** Blender's run, followed from the library's grid where no look's 3D panel is open: the look it is building. */
+function Building3D({ onRun, onDone }: { onRun(job: ShotJob | null): void; onDone(): void }) {
+  const run = useShotRun(onDone);
+  useEffect(() => { onRun(run.job); }, [run.job?.id]);
+  return null;
+}
+
 function Spec({ v }: { v: LookVersion }) {
   const spec = v.spec;
   if (!spec) return null;
@@ -387,10 +395,16 @@ export default function LooksPage() {
     setError('');
     setAttached(null);
     loadLook();
+    // Opening a look and going back to the library are steps the browser's back and forward retrace.
     const url = new URL(location.href);
     if (id) url.searchParams.set('look', id); else url.searchParams.delete('look');
-    history.replaceState(null, '', url);
+    if (url.href !== location.href) { history.pushState(null, '', url); scrollTo(0, 0); }
   }, [id, loadLook]);
+  useEffect(() => {
+    const moved = () => setId(new URLSearchParams(location.search).get('look') ?? '');
+    addEventListener('popstate', moved);
+    return () => removeEventListener('popstate', moved);
+  }, []);
 
   // While a run works on the look: its progress, and the look as it saves more of it.
   const job = status.job;
@@ -505,6 +519,8 @@ export default function LooksPage() {
 
   const lastHere = status.last && status.last.look === id ? status.last : null;
   const noted = Object.values(notes).filter(n => n.trim()).length;
+  /** The library's grid shows with no look open, and while mixing, to pick the looks from. */
+  const library = !id || mixing !== null;
 
   return (
     <div className="sb looks">
@@ -523,46 +539,58 @@ export default function LooksPage() {
         <SettingsMenu />
       </header>
 
-      <div className="looks-layout">
-        <aside className="looks-list" aria-label={tr('Looks')}>
-          <form className="looks-new" onSubmit={e => { e.preventDefault(); if (newName.trim()) create(); }}>
-            <input value={newName} onChange={e => setNewName(e.target.value)} placeholder={tr('New look\'s name')} aria-label={tr('New look\'s name')} />
-            <button className="go" disabled={!newName.trim()}>{tr('New look')}</button>
-          </form>
-          {mixing ? <div className="looks-mix" role="group" aria-label={tr('Mix looks')}>
-            <div className="field-label">{tr('Mix looks')}<span>{tr('Pick')} {MIX_LOOKS.min} {tr('or')} {MIX_LOOKS.max} {tr('in the list below')}</span></div>
-            <p className="looks-mix-picked">{mixed.length ? mixed.map(l => l.name).join(' × ') : tr('None picked yet')}</p>
-            <textarea rows={3} value={mixAsk} onChange={e => setMixAsk(e.target.value)} aria-label={tr('What to take from each')}
-              placeholder={tr('Optional. e.g. The cel shading and outlines from one, the palette and white grid from the other.')} />
-            <EngineNote choice={choice} />
-            <p className="hint">{tr('The mix is a new look with its own words and parts and no pictures; then propose its showcase and draw it like any look.')}</p>
-            <div className="actions">
-              <button className="go" disabled={mixed.length < MIX_LOOKS.min || !choice.ready} onClick={mix}>{tr('Mix into a new look')}</button>
-              <button className="quiet" onClick={stopMixing}>{tr('Cancel')}</button>
+      <div className="looks-page">
+        {library ? (
+          <main className="looks-library" aria-labelledby="looks-library-h">
+            <Building3D onRun={j => setBuilding3d(j?.board ?? null)} onDone={loadList} />
+            {error && <p className="error" role="alert">{error}</p>}
+            <div className="looks-intro">
+              <h1 id="looks-library-h">{tr('Look library')}</h1>
+              <p>{tr('Art directions kept across storyboards. Each is tried on ten applications, from different subjects and seen in different ways, drawn as short 2D loops; every round of changes is a version, and a storyboard takes one as its guide.')}</p>
             </div>
-          </div> : <button type="button" className="quiet looks-mix-start" onClick={() => setMixing(id ? [id] : [])}>{tr('Mix looks into a new one…')}</button>}
-          {!mixing && <DeckLook choice={choice} then={tr('It opens here.')} onMade={async made => { await loadList(); setId(made.id); }} />}
-          <ExportLibrary />
-          {looks?.map(l => (
-            <button key={l.id} type="button" className={`looks-item${mixing ? (mixing.includes(l.id) ? ' picked' : '') : l.id === id ? ' on' : ''}`}
-              aria-pressed={mixing ? mixing.includes(l.id) : undefined} onClick={() => mixing ? pickToMix(l.id) : setId(l.id)}>
-              {mixing && <span className="looks-mix-mark" aria-hidden="true">{mixing.includes(l.id) ? mixing.indexOf(l.id) + 1 : ''}</span>}
-              <LookPreview look={l} playing={playing} />
-              <span className="looks-name">{l.name}</span>
-              <span className="hint">{l.versions} {tr('version')}{l.versions === 1 ? '' : 's'}{l.current ? ` · ${l.current} current` : ''}{building3d === showcaseBoard(l.id) && <span className="busy3d"> {tr('· building in 3D')}</span>}</span>
-            </button>
-          ))}
-          {looks && !looks.length && <p className="hint">{tr('No looks yet. Name one above to start: describe it in words and pictures, and its showcase is planned and drawn from them.')}</p>}
-        </aside>
-
+            <div className="looks-tools">
+              <form className="looks-new" onSubmit={e => { e.preventDefault(); if (newName.trim()) create(); }}>
+                <input value={newName} onChange={e => setNewName(e.target.value)} placeholder={tr('New look\'s name')} aria-label={tr('New look\'s name')} />
+                <button className="go" disabled={!newName.trim()}>{tr('New look')}</button>
+              </form>
+              {mixing ? <div className="looks-mix" role="group" aria-label={tr('Mix looks')}>
+                <div className="field-label">{tr('Mix looks')}<span>{tr('Pick')} {MIX_LOOKS.min} {tr('or')} {MIX_LOOKS.max} {tr('in the list below')}</span></div>
+                <p className="looks-mix-picked">{mixed.length ? mixed.map(l => l.name).join(' × ') : tr('None picked yet')}</p>
+                <textarea rows={3} value={mixAsk} onChange={e => setMixAsk(e.target.value)} aria-label={tr('What to take from each')}
+                  placeholder={tr('Optional. e.g. The cel shading and outlines from one, the palette and white grid from the other.')} />
+                <EngineNote choice={choice} />
+                <p className="hint">{tr('The mix is a new look with its own words and parts and no pictures; then propose its showcase and draw it like any look.')}</p>
+                <div className="actions">
+                  <button className="go" disabled={mixed.length < MIX_LOOKS.min || !choice.ready} onClick={mix}>{tr('Mix into a new look')}</button>
+                  <button className="quiet" onClick={stopMixing}>{tr('Cancel')}</button>
+                </div>
+              </div> : <button type="button" className="quiet looks-mix-start" onClick={() => setMixing([])}>{tr('Mix looks into a new one…')}</button>}
+              {!mixing && <DeckLook choice={choice} then={tr('It opens here.')} onMade={async made => { await loadList(); setId(made.id); }} />}
+              <ExportLibrary />
+            </div>
+            <div className="looks-gallery">
+              {looks?.map(l => (
+                <button key={l.id} type="button" className={`looks-item${mixing?.includes(l.id) ? ' picked' : ''}`}
+                  aria-pressed={mixing ? mixing.includes(l.id) : undefined} onClick={() => mixing ? pickToMix(l.id) : setId(l.id)}>
+                  {mixing && <span className="looks-mix-mark" aria-hidden="true">{mixing.includes(l.id) ? mixing.indexOf(l.id) + 1 : ''}</span>}
+                  <LookPreview look={l} playing={playing} />
+                  <span className="looks-name">{l.name}</span>
+                  <span className="hint">{l.versions} {tr('version')}{l.versions === 1 ? '' : 's'}{l.current ? ` · ${l.current} current` : ''}{building3d === showcaseBoard(l.id) && <span className="busy3d"> {tr('· building in 3D')}</span>}</span>
+                </button>
+              ))}
+            </div>
+            {looks && !looks.length && <p className="hint">{tr('No looks yet. Name one above to start: describe it in words and pictures, and its showcase is planned and drawn from them.')}</p>}
+          </main>
+        ) : (
         <main className="looks-main">
           {error && <p className="error" role="alert">{error}</p>}
-          {!look && <div className="empty"><h1>{tr('Look library')}</h1><p>{tr('Art directions kept across storyboards. Each is tried on ten applications, from different subjects and seen in different ways, drawn as short 2D loops; every round of changes is a version, and a storyboard takes one as its guide.')}</p></div>}
           {look && look.id === id && v && doc && (
             <>
               <div className="looks-head">
+                <button type="button" className="quiet looks-back" onClick={() => setId('')}>← {tr('All looks')}</button>
                 <input className="looks-title" defaultValue={look.name} key={look.id} aria-label={tr('Look name')}
                   onBlur={e => { const name = e.target.value.trim(); if (name && name !== look.name) act(async () => { setLook(await libraryApi.rename(look.id, name)); loadList(); }); }} />
+                <button type="button" className="quiet" onClick={() => setMixing([look.id])} title={tr('Mix looks into a new one…')}>{tr('Mix with other looks…')}</button>
                 <button type="button" className="quiet" onClick={removeLook} disabled={busy}>{tr('Delete look')}</button>
               </div>
 
@@ -729,6 +757,7 @@ export default function LooksPage() {
             </>
           )}
         </main>
+        )}
       </div>
       <ActivityNotes state={activity} doc={null} />
     </div>
