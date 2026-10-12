@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
-import { DEFAULT_VOICES, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, deliveryOf, engineOf, previewTextOf, sameVoice, type VoiceEngine, type VoiceIdentity } from '../src/voice/engines.ts';
+import { DEFAULT_ELEVEN, DEFAULT_VOICES, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, deliveryOf, elevenKey, engineOf, modelOf, previewTextOf, sameVoice, type VoiceEngine, type VoiceIdentity } from '../src/voice/engines.ts';
+import { elevenCacheKey, elevenProblems, pruneTakes, speakEleven } from './voice-eleven.ts';
+import { decodeWav, encodeWav, mixClips } from './wav.ts';
 // Speaks a voice-over script with Kokoro-82M, Qwen3-TTS on MLX, or Silero TTS.
 import { spawn } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
@@ -43,6 +45,8 @@ export function listVoices(): string[] {
 export const englishVoices = () => listVoices().filter(v => /^[ab][fm]_/.test(v));
 
 export function voiceProblems(engine: VoiceEngine = 'kokoro'): { message: string; fix?: string }[] {
+  // ElevenLabs runs in the cloud: it needs its key, not a Mac or a Python environment.
+  if (engine === 'elevenlabs') return elevenProblems();
   const setup = engine === 'qwen' ? 'npm run voice:setup:qwen' : engine === 'silero' ? 'npm run voice:setup:silero' : 'npm run voice:setup';
   if (process.platform !== 'darwin' || process.arch !== 'arm64') return [{ message: 'Local voice generation needs a Mac with Apple Silicon.' }];
   if (!existsSync(voicePython())) return [{ message: `The voice environment is not installed at ${voiceDir()}. Set VOICE_TTS_DIR if it is somewhere else.`, fix: setup }];
@@ -60,6 +64,13 @@ export function voiceProblems(engine: VoiceEngine = 'kokoro'): { message: string
 export interface VoiceRun {
   engine?: VoiceEngine;
   instructions?: string;
+  /** ElevenLabs: the model and how the voice is set (ED-16). */
+  model?: string;
+  eleven?: VoiceIdentity['eleven'];
+  /** ElevenLabs: the most characters the run may spend. */
+  budget?: number;
+  /** ElevenLabs: clips to speak again as a new take, keeping the earlier ones. */
+  newTake?: string[];
   script: VoiceScript;
   /** The clips to speak; all of them by default. */
   clips?: VoiceClip[];
@@ -80,6 +91,8 @@ export interface VoiceRun {
 }
 
 const clipFile = (id: string) => `clip-${id}.wav`;
+/** Word timings beside a clip, when its engine gives them (ElevenLabs). */
+export const alignFile = (id: string) => `clip-${id}.align.json`;
 
 export async function readVoiceManifest(out: string): Promise<VoiceManifest | null> {
   const manifest: VoiceManifest | null = await readFile(path.join(out, 'manifest.json'), 'utf8').then(JSON.parse, () => null);
@@ -90,7 +103,8 @@ export async function readVoiceManifest(out: string): Promise<VoiceManifest | nu
 
 /** Speak the clips, then rebuild the full track from every clip WAV in `out`, including ones from earlier runs. */
 export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
-  const engine = engineOf(run), model = VOICE_MODELS[engine], instructions = deliveryOf(run);
+  const engine = engineOf(run), model = modelOf(run), instructions = deliveryOf(run);
+  const eleven = engine === 'elevenlabs' ? { ...DEFAULT_ELEVEN, ...run.eleven } : undefined;
   const voice = run.voice ?? DEFAULT_VOICES[engine], speed = run.speed ?? 1;
   if (new Set(run.script.clips.map(c => c.id)).size !== run.script.clips.length || run.script.clips.some(c => !/^[a-z0-9][a-z0-9_-]{0,150}$/i.test(c.id))) throw new Error('Voice clip IDs must be unique and use letters, numbers, underscores or hyphens.');
   const voices: readonly string[] = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : listVoices();
@@ -98,7 +112,7 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
   await mkdir(run.out, { recursive: true });
   const previous = await readVoiceManifest(run.out);
   const say = (c: VoiceClip) => speakable(c.text, { numbers: run.numbers ?? true });
-  const reusable = (c: VoiceClip, old?: SpokenClip) => old && old.text === say(c) && sameVoice(old, { engine, voice, instructions })
+  const reusable = (c: VoiceClip, old?: SpokenClip) => old && !run.newTake?.includes(c.id) && old.text === say(c) && sameVoice(old, { engine, voice, instructions, model, eleven })
     && (Math.abs(old.speed - speed * (c.speed ?? 1)) < 0.001 || (!run.timing && run.fit !== undefined && old.speed >= speed * (c.speed ?? 1) && old.speed <= run.fit));
   const known = new Map((previous?.clips ?? []).filter(c => {
     const current = run.script.clips.find(x => x.id === c.id);
@@ -114,7 +128,25 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
       clips: clips.map(c => ({ id: c.id, text: say(c), slot: c.slot, speed: c.speed, out: path.join(staging, clipFile(c.id)) })),
     };
     const byId = new Map(run.script.clips.map(c => [c.id, c]));
-    await speak(job, run.signal, event => {
+    if (engine === 'elevenlabs') {
+      // Sentences of the same scene are each other's context; a new take of one gets the next seed.
+      const all = run.script.clips, sceneOf = (id: string) => id.includes('__') ? id.split('__')[0] : '';
+      const takes = new Map<string, number>();
+      const asked = clips.map(c => {
+        const at = all.findIndex(x => x.id === c.id), near = (x?: VoiceClip) => x && sceneOf(x.id) === sceneOf(c.id) ? say(x) : undefined;
+        const old = previous?.clips.find(x => x.id === c.id);
+        const take = run.newTake?.includes(c.id) ? (old?.take ?? 0) + 1 : old && old.text === say(c) ? old.take ?? 0 : 0;
+        takes.set(c.id, take);
+        return { id: c.id, text: say(c), speed: speed * (c.speed ?? 1), take, previous: near(all[at - 1]), next: near(all[at + 1]) };
+      });
+      await speakEleven({ voice, model, settings: eleven!, clips: asked, out: staging, cache: path.join(run.out, 'cache'), budget: run.budget, signal: run.signal, onClip: e => {
+        const c = byId.get(e.id)!;
+        const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: e.seconds, speed: speed * (c.speed ?? 1), voice, engine, model, text: say(c), file: clipFile(c.id),
+          eleven, take: takes.get(c.id), aligned: existsSync(path.join(staging, alignFile(c.id))) };
+        known.set(c.id, done);
+        run.onClip?.(done);
+      } });
+    } else await speak(job, run.signal, event => {
       if (event.event !== 'clip') return;
       const c = byId.get(event.id)!;
       const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: event.seconds, speed: event.speed, voice, engine, model, instructions, text: say(c), file: clipFile(c.id) };
@@ -126,13 +158,22 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
     const parts = script.clips.filter(c => known.has(c.id));
     const generated = new Set(clips.map(c => c.id));
     const track = `${run.name}.wav`;
-    await speak({ voice, speed, clips: [], mix: {
+    const mix = {
       out: path.join(staging, track), seconds: script.runtime ?? Math.max(0, ...parts.map(c => c.start + known.get(c.id)!.seconds)),
       parts: parts.map(c => ({ path: path.join(generated.has(c.id) ? staging : run.out, clipFile(c.id)), start: c.start })),
-    } }, run.signal, () => undefined);
+    };
+    // A production machine may have no Python voice environment: ElevenLabs clips are summed here (ED-16).
+    if (engine === 'elevenlabs') {
+      const pcms = await Promise.all(mix.parts.map(async p => ({ pcm: decodeWav(await readFile(p.path)), start: p.start })));
+      await writeFile(mix.out, encodeWav(mixClips(pcms, mix.seconds)));
+    } else await speak({ voice, speed, clips: [], mix }, run.signal, () => undefined);
     if (run.signal?.aborted) throw new Error('Stopped.');
     await timed?.commit();
-    for (const c of clips) await rename(path.join(staging, clipFile(c.id)), path.join(run.out, clipFile(c.id)));
+    for (const c of clips) {
+      await rename(path.join(staging, clipFile(c.id)), path.join(run.out, clipFile(c.id)));
+      if (existsSync(path.join(staging, alignFile(c.id)))) await rename(path.join(staging, alignFile(c.id)), path.join(run.out, alignFile(c.id)));
+      else await rm(path.join(run.out, alignFile(c.id)), { force: true });
+    }
     await rename(path.join(staging, track), path.join(run.out, track));
     const manifest: VoiceManifest = {
       script: script.title, model, track, built: Date.now(),
@@ -140,6 +181,9 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
     };
     await writeFile(path.join(staging, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
     await rename(path.join(staging, 'manifest.json'), path.join(run.out, 'manifest.json'));
+    // Keep the last takes of each sentence, and always the ones playing now (ED-15 #9).
+    if (engine === 'elevenlabs') await pruneTakes(path.join(run.out, 'cache'), new Set(manifest.clips.filter(c => c.engine === 'elevenlabs').map(c =>
+      `${c.id}.${elevenCacheKey({ voice: c.voice, model: c.model ?? model, settings: { ...DEFAULT_ELEVEN, ...c.eleven } }, { id: c.id, text: c.text, speed: c.speed, take: c.take ?? 0 })}`)));
     return manifest;
   } finally { await rm(staging, { recursive: true, force: true }); }
 }
@@ -215,7 +259,7 @@ export const voiceJobStatus = () => ({ job: job && publicJob(job), last });
 export const voicePreviewDir = (key: string) => path.join(RENDERS_DIR, 'voice-previews', key);
 export function voicePreviewKey(settings: VoiceIdentity & { speed: number }): string {
   const engine = engineOf(settings);
-  return createHash('sha256').update(JSON.stringify([2, VOICE_MODELS[engine], engine, settings.voice, settings.speed, deliveryOf(settings), previewTextOf(settings)])).digest('hex').slice(0, 32);
+  return createHash('sha256').update(JSON.stringify([2, modelOf(settings), engine, settings.voice, settings.speed, deliveryOf(settings), previewTextOf(settings), ...(engine === 'elevenlabs' ? [elevenKey(settings)] : [])])).digest('hex').slice(0, 32);
 }
 
 /** A preview has its own cache and uses the same GPU lock as narration; it never touches a storyboard. */

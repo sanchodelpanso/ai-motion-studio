@@ -1,6 +1,6 @@
 **Editor — a timeline for the final cut**
 
-Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build step 1 is done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
+Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1 and 2 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
 
 The review revision:
 
@@ -416,6 +416,7 @@ Each step ends usable and keeps unedited boards byte-identical in playback.
    - Add `resolveProgram` for the identity case, with tests. _As built:_ `src/editor/program.ts` also applies clip gain, offset, trims and fades, bus levels, effect edits and music cues, since they need no analysis; scene lengths and pause edits follow with steps 3 and 7. An unedited board keeps ducking off, so it plays exactly as before; the first edit turns on the ED-15 defaults.
    - _As built:_ the Editor shows the Program as lanes (Scenes, Voice, Music, Effects) over the whole video, with click-and-drag seeking, and an Inspector with the cut's levels.
 2. **ElevenLabs voice engine** (ED-16): clips with alignment, the credit check and budget, the content-addressed cache, takes, the voice picker, and the TypeScript track sum. This comes early because production word timings depend on it, and every later step can be checked against real production audio.
+   _Done, tested against a mocked API:_ `tools/voice-eleven.ts` (requests with character timings, retries, the format probe from 44.1 kHz down to 24 kHz PCM and then MP3, the cache, the budget and pruning to the last 5 takes), `tools/wav.ts` (WAV in and out, edge trimming, the track sum), `src/voice/alignment.ts` (characters to words) and the panel in `src/storyboard/ElevenVoice.tsx`. The server refuses an ElevenLabs run that does not say its budget. _Still to do:_ the check of `eleven_v3` against a real account, the Inspector's take picker and starring (step 6), and the draft-voice check in Final review (step 8).
 3. **Audio analysis service** (ED-05): peaks, silences with anchors, and words from ElevenLabs alignment or estimated for local engines, with the API, the cache and tests.
 4. **Read-only timeline:** zoomable ruler, Scenes, Voice (waveform, pauses, words), Beats and Notes lanes, playhead sync and click-to-seek.
 5. **`ProgramPlayer`** with the look-ahead scheduler replaces `VoicePlayer`/`SoundPlayer` in Review and Editor. Bus faders.

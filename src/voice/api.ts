@@ -1,4 +1,4 @@
-import type { VoiceEngine, VoiceIdentity } from './engines.ts';
+import type { ElevenSettings, VoiceEngine, VoiceIdentity } from './engines.ts';
 import type { NarrationItem } from '../storyboard/types.ts';
 // The storyboard page's side of /api/voice (speaking the voice-over with Kokoro in the dev server) and
 // /api/video (muxing the frames the page encodes with that voice-over into an MP4).
@@ -18,6 +18,10 @@ export interface SpokenClip {
   /** What was spoken, after numbers were written out: a clip whose text changes needs speaking again. */
   text: string;
   file: string;
+  /** ElevenLabs: how the voice was set, which take of the sentence this is, and whether its word timings were saved. */
+  eleven?: ElevenSettings;
+  take?: number;
+  aligned?: boolean;
 }
 
 export interface VoiceManifest {
@@ -32,6 +36,11 @@ export interface VoiceManifest {
 
 export interface VoiceJob { kind?: 'narration' | 'preview'; id: string; board: string; started: number; total: number; done: SpokenClip[] }
 export interface VoiceDone { id: string; board: string; finished: number; error?: string }
+
+/** ElevenLabs runs spend characters: the most a run may use, and the clips to speak as a new take. */
+export interface GenerateOptions { budget?: number; newTake?: string[] }
+export interface ElevenVoice { id: string; name: string; category: string; labels: Record<string, string>; previewUrl?: string }
+export interface ElevenQuota { used: number; limit: number; resets?: number }
 
 export interface VoiceEngineStatus { ready: boolean; problems: { message: string; fix?: string }[]; voices: string[] }
 export interface VoicePreview { url: string; key: string; seconds: number }
@@ -84,8 +93,10 @@ export const voiceApi = {
   rewrite: (board: string, scene: string, prompt: string) => fetch('/api/voice/rewrite', send({ board, scene, prompt })).then(r => json<{ narration: NarrationItem[]; revision: number }>(r)),
   status: (board: string) => fetch(`/api/voice/status?board=${encodeURIComponent(board)}`).then(r => json<VoiceStatus>(r)),
   /** Speak the board's saved script: every clip, or only these. */
-  generate: (board: string, only?: string[]) => fetch('/api/voice/generate', send({ board, ...(only && { only }) })).then(r => json<VoiceJob>(r)),
-  generateSection: (board: string, scene: string) => fetch('/api/voice/generate', send({ board, scene })).then(r => json<VoiceJob>(r)),
+  generate: (board: string, only?: string[], options: GenerateOptions = {}) => fetch('/api/voice/generate', send({ board, ...(only && { only }), ...options })).then(r => json<VoiceJob>(r)),
+  generateSection: (board: string, scene: string, options: GenerateOptions = {}) => fetch('/api/voice/generate', send({ board, scene, ...options })).then(r => json<VoiceJob>(r)),
+  elevenVoices: () => fetch('/api/voice/eleven/voices').then(r => json<ElevenVoice[]>(r)),
+  elevenQuota: () => fetch('/api/voice/eleven/quota').then(r => json<ElevenQuota>(r)),
   cancel: () => fetch('/api/voice/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
 };
 

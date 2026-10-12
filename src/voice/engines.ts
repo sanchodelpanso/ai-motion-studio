@@ -1,11 +1,27 @@
 /** Shared by the editor, generator, cache, and stale-audio checks. */
-export type VoiceEngine = 'kokoro' | 'qwen' | 'silero';
+/** Kokoro, Qwen and Silero run locally and are for drafting; ElevenLabs voices the final video (ED-16). */
+export type VoiceEngine = 'kokoro' | 'qwen' | 'silero' | 'elevenlabs';
+export const VOICE_ENGINES: VoiceEngine[] = ['kokoro', 'qwen', 'silero', 'elevenlabs'];
+/** The model each engine speaks with; for ElevenLabs, the default of a setting (VoiceSettings.model). */
 export const VOICE_MODELS: Record<VoiceEngine, string> = {
   kokoro: 'mlx-community/Kokoro-82M-bf16',
   qwen: 'mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-6bit',
   silero: 'silero-models-v4-ua',
+  elevenlabs: 'eleven_multilingual_v2',
 };
-export const DEFAULT_VOICES: Record<VoiceEngine, string> = { kokoro: 'af_heart', qwen: 'Ryan', silero: 'mykyta' };
+/** George, one of ElevenLabs' premade voices, available on every account. */
+export const DEFAULT_VOICES: Record<VoiceEngine, string> = { kokoro: 'af_heart', qwen: 'Ryan', silero: 'mykyta', elevenlabs: 'JBFqnCBsd6RMkjVDRZzb' };
+export const ELEVEN_MODELS = [
+  { id: 'eleven_multilingual_v2', label: 'Multilingual v2 · steady narration (recommended)' },
+  { id: 'eleven_v3', label: 'Eleven v3 · more expressive' },
+  { id: 'eleven_flash_v2_5', label: 'Flash v2.5 · fast drafts, fewer credits' },
+] as const;
+/** How an ElevenLabs voice is spoken: its voice_settings, and the language when it should not be detected. */
+export interface ElevenSettings { stability: number; similarity: number; style: number; speakerBoost: boolean; language?: string }
+export const DEFAULT_ELEVEN: ElevenSettings = { stability: 0.5, similarity: 0.75, style: 0, speakerBoost: true };
+/** The speed range ElevenLabs accepts; faster or slower asks are spoken at the nearest end of it. */
+export const ELEVEN_SPEED = { min: 0.7, max: 1.2 } as const;
+export const ELEVEN_LANGUAGES = [{ id: '', label: 'Detect from the text' }, { id: 'en', label: 'English' }, { id: 'uk', label: 'Ukrainian' }] as const;
 export const SILERO_VOICES = [
   { id: 'mykyta', name: 'Mykyta', language: 'Ukrainian', description: 'Clear Ukrainian male narrator voice' },
   { id: 'en_0', name: 'English 0', language: 'English', description: 'Expressive American voice' },
@@ -26,18 +42,27 @@ export const QWEN_VOICES = [
 export const PREVIEW_TEXT = "One tap sends an order into the market. Let's follow what happens next.";
 export const UK_PREVIEW_TEXT = "Один дотик відправляє замовлення на ринок. Погляньмо, що відбувається далі.";
 export const MAX_DELIVERY_CHARS = 1000;
-export interface VoiceIdentity { engine?: VoiceEngine; voice?: string; instructions?: string; model?: string }
+export interface VoiceIdentity { engine?: VoiceEngine; voice?: string; instructions?: string; model?: string; eleven?: ElevenSettings }
 export const engineOf = (voice?: VoiceIdentity): VoiceEngine => voice?.engine ?? 'kokoro';
+/** The model a voice speaks with: a setting for ElevenLabs, fixed for the local engines. */
+export const modelOf = (voice?: VoiceIdentity) => engineOf(voice) === 'elevenlabs' ? voice?.model || VOICE_MODELS.elevenlabs : VOICE_MODELS[engineOf(voice)];
+/** ElevenLabs settings in a fixed order, so two identities compare by value. */
+export const elevenKey = (voice?: VoiceIdentity) => {
+  if (engineOf(voice) !== 'elevenlabs') return '';
+  const e = { ...DEFAULT_ELEVEN, ...voice?.eleven };
+  return JSON.stringify([e.stability, e.similarity, e.style, e.speakerBoost, e.language || '']);
+};
 export const deliveryOf = (voice?: VoiceIdentity) => engineOf(voice) === 'qwen' ? voice?.instructions?.trim() ?? '' : '';
 export const isUkVoice = (voice = '') => /mykyta|uk/i.test(voice);
 export const previewTextOf = (voice?: VoiceIdentity) => (voice?.engine === 'silero' && isUkVoice(voice.voice)) ? UK_PREVIEW_TEXT : PREVIEW_TEXT;
 export const validVoice = (engine: VoiceEngine, voice: string) => {
   if (engine === 'qwen') return QWEN_VOICES.some(v => v.id === voice);
   if (engine === 'silero') return SILERO_VOICES.some(v => v.id === voice) || voice === 'mykyta' || /^en_\d+$/.test(voice);
+  if (engine === 'elevenlabs') return /^[A-Za-z0-9]{8,40}$/.test(voice);
   return /^[ab][fm]_[a-z]+$/.test(voice);
 };
 export function sameVoice(recorded: VoiceIdentity, wanted?: VoiceIdentity): boolean {
   const engine = engineOf(wanted);
-  return engineOf(recorded) === engine && (recorded.model ?? VOICE_MODELS.kokoro) === VOICE_MODELS[engine]
+  return engineOf(recorded) === engine && (recorded.model ?? VOICE_MODELS.kokoro) === modelOf(wanted) && elevenKey(recorded) === elevenKey(wanted)
     && recorded.voice === (wanted?.voice ?? DEFAULT_VOICES[engine]) && deliveryOf(recorded) === deliveryOf(wanted);
 }

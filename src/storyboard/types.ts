@@ -1,4 +1,4 @@
-import { MAX_DELIVERY_CHARS, validVoice, type VoiceEngine } from '../voice/engines.ts';
+import { MAX_DELIVERY_CHARS, VOICE_ENGINES, validVoice, type ElevenSettings, type VoiceEngine } from '../voice/engines.ts';
 // A storyboard: the plan for a whole video, scene by scene, imported from a storyboard artifact. Each of its
 // scenes can be built as a 3D shot, which is an ordinary CS Motion scene file in scenes/. The storyboard file
 // (storyboards/<id>.json) holds the plan and, per scene, the production state of its shot.
@@ -742,9 +742,18 @@ export interface VoiceSettings {
   fit?: number;
   /** Speak numbers of four digits or more as quantities ("1016" → "one thousand sixteen"). */
   numbers?: boolean;
+  /** ElevenLabs only: the model, and how the voice is spoken (ED-16). */
+  model?: string;
+  eleven?: ElevenSettings;
 }
 
 export type VoiceSource = 'narration' | 'script';
+
+const unit = (v: unknown) => typeof v === 'number' && v >= 0 && v <= 1;
+export const isElevenSettings = (v: unknown): v is ElevenSettings => !!v && typeof v === 'object'
+  && unit((v as ElevenSettings).stability) && unit((v as ElevenSettings).similarity) && unit((v as ElevenSettings).style)
+  && typeof (v as ElevenSettings).speakerBoost === 'boolean'
+  && ((v as ElevenSettings).language === undefined || /^[a-z]{2,3}$/.test((v as ElevenSettings).language!));
 
 /**
  * The cut as the creator edited it in the Editor (docs/editor-implementation-plan.md, ED-04). It holds intents
@@ -1268,13 +1277,15 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
   if (!Array.isArray(d.chapters) || !d.chapters.every(c => c && text(c.id) && text(c.name) && text(c.title))) errors.push('chapters must be a list of {id, name, title}.');
   if (!Array.isArray(d.scenes) || !d.scenes.length) errors.push('scenes must be a non-empty list.');
   if (d.voice && (typeof d.voice.script !== 'string' || d.voice.script.length > MAX_SCRIPT_CHARS || typeof d.voice.voice !== 'string' || !validVoice(d.voice.engine ?? 'kokoro', d.voice.voice)
-    || (d.voice.engine !== undefined && d.voice.engine !== 'kokoro' && d.voice.engine !== 'qwen' && d.voice.engine !== 'silero')
+    || (d.voice.engine !== undefined && !VOICE_ENGINES.includes(d.voice.engine))
+    || (d.voice.model !== undefined && (typeof d.voice.model !== 'string' || !/^[a-z0-9_]{3,60}$/.test(d.voice.model)))
+    || (d.voice.eleven !== undefined && !isElevenSettings(d.voice.eleven))
     || (d.voice.instructions !== undefined && (typeof d.voice.instructions !== 'string' || d.voice.instructions.length > MAX_DELIVERY_CHARS))
     || typeof d.voice.speed !== 'number' || !(d.voice.speed >= 0.5 && d.voice.speed <= 2)
     || (d.voice.fit !== undefined && (typeof d.voice.fit !== 'number' || !(d.voice.fit >= d.voice.speed && d.voice.fit <= 2)))
     || (d.voice.numbers !== undefined && typeof d.voice.numbers !== 'boolean')
     || (d.voice.source !== undefined && d.voice.source !== 'narration' && d.voice.source !== 'script'))) {
-    errors.push('voice must be {script, engine? "kokoro", "qwen" or "silero", voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
+    errors.push('voice must be {script, engine? "kokoro", "qwen", "silero" or "elevenlabs", model?, eleven? {stability, similarity, style 0–1, speakerBoost, language?}, voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
   }
   if (d.look && (typeof d.look.notes !== 'string' || !strings(d.look.refs) || !d.look.refs.every(r => REF_PATH.test(r)))) errors.push('look must be {notes, refs} with refs like "refs/<file>.png".');
   else if (d.look?.spec !== undefined && !isSpec(d.look.spec)) errors.push(`look.spec must be {family: ${LOOK_FAMILIES.join(' | ')}, signatures: [...], avoid: [...], …}.`);

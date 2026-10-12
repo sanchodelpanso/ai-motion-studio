@@ -1,5 +1,6 @@
 import { tr } from '../i18n/index.ts';
-import { DEFAULT_VOICES, MAX_DELIVERY_CHARS, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, engineOf, previewTextOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
+import { DEFAULT_ELEVEN, DEFAULT_VOICES, ELEVEN_SPEED, MAX_DELIVERY_CHARS, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, engineOf, previewTextOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
+import { ElevenVoiceSettings, approveCharacters } from './ElevenVoice.tsx';
 import VoiceSection from './VoiceSection.tsx';
 import { clipMatches, voiceTrackMatches } from './voice-timing.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -95,13 +96,21 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
     save({ script: text, source: 'script' });
   };
 
-  const generate = async (only?: string[]) => {
+  /** ElevenLabs: the most characters speaking these clips can cost (cached sentences cost nothing), approved first. */
+  const budgetFor = async (ids?: string[]): Promise<{ budget?: number } | null> => {
+    if (engine !== 'elevenlabs') return {};
+    const chars = rows.filter(r => !ids || ids.includes(r.clip.id)).reduce((n, r) => n + speakable(r.clip.text, { numbers: saved.numbers ?? true }).length, 0);
+    return await approveCharacters(chars) ? { budget: chars } : null;
+  };
+  const generate = async (only?: string[], newTake?: string[]) => {
     setError('');
     try {
       await saving.current;
       if (engine === 'qwen' && delivery.trim() !== (saved.instructions ?? '').trim()) await save({ instructions: delivery.trim() });
       if (source === 'script' && script !== saved.script) await save({ script });
-      await voiceApi.generate(doc.id, only);
+      const budget = await budgetFor(only);
+      if (!budget) return;
+      await voiceApi.generate(doc.id, only, { ...budget, ...(newTake && { newTake }) });
       await onRefresh();
     } catch (e) { setError((e as Error).message); }
   };
@@ -212,7 +221,12 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
               });
               return <VoiceSection key={scene.id} doc={doc} scene={scene} index={i} busy={busy} ready={!!engineStatus?.ready}
                 playable={playable} playing={playing === `section:${scene.id}`} onPlay={() => playSection(scene.id, scene.start, scene.end)}
-                onGenerate={async () => { await saving.current; await voiceApi.generateSection(doc.id, scene.id); await onRefresh(); }}
+                onGenerate={async () => {
+                  await saving.current;
+                  const budget = await budgetFor(scene.narration.filter(n => 'say' in n).map(n => narrationClipId(scene.id, n.id)));
+                  if (!budget) return;
+                  await voiceApi.generateSection(doc.id, scene.id, budget); await onRefresh();
+                }}
                 onRefresh={onBoardRefresh} onSeek={() => onSeek(scene.start)} />;
             })}
           </ol>
@@ -239,13 +253,15 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
             <span className="field-label">{tr('Voice engine')}</span>
             <select aria-label={tr('Voice engine')} value={engine} disabled={busy} onChange={e => {
               const next = e.target.value as VoiceEngine;
-              save({ engine: next, voice: DEFAULT_VOICES[next], speed: 1, fit: undefined });
+              save({ engine: next, voice: DEFAULT_VOICES[next], speed: 1, fit: undefined, ...(next === 'elevenlabs' ? { model: saved.model ?? VOICE_MODELS.elevenlabs, eleven: saved.eleven ?? DEFAULT_ELEVEN } : {}) });
             }}>
               <option value="kokoro">{tr('Kokoro · fast narration')}</option>
               <option value="qwen">{tr('Qwen3-TTS · expressive delivery')}</option>
               <option value="silero">{tr('Silero · Ukrainian & multilingual')}</option>
+              <option value="elevenlabs">{tr('ElevenLabs · production voice')}</option>
             </select>
           </label>
+          {engine === 'elevenlabs' ? <ElevenVoiceSettings saved={saved} busy={busy} onSave={save} onError={setError} /> : <>
           <label className="vfield">
             <span className="field-label">{tr('Voice')}</span>
             <select aria-label={tr('Narrator voice')} value={saved.voice} onChange={e => save({ voice: e.target.value })} disabled={busy}>
@@ -266,9 +282,10 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
               placeholder={tr('Warm, conversational explainer. Build curiosity and sound quietly surprised at reveals.')} />
             <span className="hint">{tr('Directions for how to speak, not words to read aloud. Applied to previews and newly generated narration.')}</span>
           </label>}
+          </>}
           <label className="vfield">
             <span className="field-label">{engine === 'qwen' ? tr('Playback pace') : tr('Speed')}<span>{speed.toFixed(2)}× · {engine === 'qwen' ? tr('pitch preserved') : `about ${Math.round(180 * speed)} words a minute`}</span></span>
-            <input type="range" min={0.7} max={1.3} step={0.05} value={speed} disabled={busy} aria-label={tr('Speaking speed')}
+            <input type="range" min={0.7} max={engine === 'elevenlabs' ? ELEVEN_SPEED.max : 1.3} step={0.05} value={speed} disabled={busy} aria-label={tr('Speaking speed')}
               onChange={e => setSpeed(Number(e.target.value))} onPointerUp={() => speed !== saved.speed && save({ speed })} onKeyUp={() => speed !== saved.speed && save({ speed })} />
           </label>
           {source === 'script' && engine === 'kokoro' && <label className="check">
@@ -330,7 +347,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
                   </td>
                   <td className="mono">{spoken ? `${wordsPerMinute(clip.text, spoken.seconds)} wpm${spoken.speed !== saved.speed ? ` · ${spoken.speed}×` : ''}` : ''}</td>
                   <td className="state">{stale ? (spoken ? tr('changed') : tr('not spoken')) : over ? `+${(spoken!.seconds - clip.slot!).toFixed(1)} s` : ''}
-                    {!job && spoken && <button className="icon-btn" aria-label={`Speak clip ${clip.id} again`} title={tr('Speak again')} disabled={busy || !engineStatus?.ready} onClick={() => generate([clip.id])}>↻</button>}
+                    {!job && spoken && <button className="icon-btn" aria-label={`Speak clip ${clip.id} again`} title={engine === 'elevenlabs' ? tr('Speak again as a new take; earlier takes are kept') : tr('Speak again')} disabled={busy || !engineStatus?.ready} onClick={() => engine === 'elevenlabs' ? generate([clip.id], [clip.id]) : generate([clip.id])}>↻</button>}
                   </td>
                 </tr>
               );
