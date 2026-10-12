@@ -1,4 +1,4 @@
-import { visualTime } from '../voice-timing.ts';
+import { codeKey, visualTime } from '../voice-timing.ts';
 // 2D animatics: flat blocking drawn per scene, which the 3D shots are built from. A storyboard's scenes draw
 // from the animatic a model wrote for it (`animatic`, compiled here with the motion kit), else from the
 // hand-made one it names in `sketch`, else as text cards.
@@ -117,16 +117,50 @@ function animaticScene(doc: StoryboardDoc, index: number): AnimaticScene | null 
  */
 export function drawnInLook(doc: StoryboardDoc, look: Look2D): StoryboardDoc {
   const mock = doc.animatic, scenes = { ...mock?.scenes, ...Object.fromEntries(Object.entries(look.scenes).map(([id, s]) => [id, s.code])) };
+  // Staged anew, each scene opens on the transition its visual direction chose, where it chose one.
+  const shots = look.staging === 'free' ? look.direction?.scenes : undefined;
+  const directed = shots ? { scenes: doc.scenes.map(s => shots[s.id]?.transition ? { ...s, camera: { ...s.camera, transition: shots[s.id].transition! } } : s) } : {};
   // A scene graph look has no style: the scenes it has not drawn yet run on the mock's own.
-  if (look.graph) return { ...doc, animatic: { style: mock?.style ?? '', scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model, graph: look.graph } };
-  return { ...doc, animatic: { style: look.style, scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model } };
+  if (look.graph) return { ...doc, ...directed, animatic: { style: mock?.style ?? '', scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model, graph: look.graph } };
+  return { ...doc, ...directed, animatic: { style: look.style, scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model } };
 }
 
 /** A part a generated scene drew, for Inspect: bounds are [x, y, w, h] as fractions of the frame. */
 export interface FrameNode { type: string; label: string; bounds: [number, number, number, number] }
 
-/** Draw scene `index` at t (a fraction of the scene) onto a canvas of any size; `outTree` collects what it drew. */
-export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number, strict = false, outTree?: FrameNode[]) {
+/** The last frames of scenes, as the transition into the next shows them, by what drew them. */
+const lastFrames = new Map<string, HTMLCanvasElement | OffscreenCanvas>();
+
+/**
+ * Scene `index`'s last frame at `width`, drawn once and kept: what a transition into the next scene shows of it.
+ * Null where nothing can be drawn off screen.
+ */
+function lastFrame(doc: StoryboardDoc, index: number, width: number): HTMLCanvasElement | OffscreenCanvas | null {
+  const s = doc.scenes[index], code = doc.animatic?.scenes[s.id] ?? '';
+  const key = [width, index, s.id, durationOf(s), doc.sketch ?? '', codeKey(doc.animatic?.style ?? ''), codeKey(code), doc.animatic?.graph?.at ?? '', s.title].join('|');
+  const hit = lastFrames.get(key);
+  if (hit) return hit;
+  const height = Math.round(width * FRAME_H / FRAME_W);
+  const canvas = typeof document !== 'undefined' ? Object.assign(document.createElement('canvas'), { width, height }) : typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(width, height) : null;
+  const c = canvas?.getContext('2d') as Ctx | null | undefined;
+  if (!canvas || !c) return null;
+  drawSketch(c, doc, index, 1);
+  // Drawn before the faces have loaded, it would keep the fallback type: drawn again next time instead.
+  if (typeof document === 'undefined' || document.fonts?.status === 'loaded') {
+    // Full-size canvases: a few are enough, since playing on only ever needs the scene just before.
+    if (lastFrames.size >= 4) lastFrames.delete(lastFrames.keys().next().value!);
+    lastFrames.set(key, canvas);
+  }
+  return canvas;
+}
+
+/**
+ * Draw scene `index` at t (a fraction of the scene) onto a canvas of any size; `outTree` collects what it drew.
+ * `joined` plays the scene on from the one before it: its transition in shows that scene's last frame (`true`: as
+ * the 2D draws it; an image: that picture of it, such as the frame a video export just encoded). Without it, a
+ * scene opens on its own, over the deep colour.
+ */
+export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number, strict = false, outTree?: FrameNode[], joined: boolean | CanvasImageSource = false) {
   const s = doc.scenes[index], sketch = doc.sketch ? SKETCHES[doc.sketch] : undefined, d = durationOf(s);
   const scale = c.canvas.width / FRAME_W;
   t = clamp(t);
@@ -137,8 +171,15 @@ export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number,
   if (strict && !generated) { c.restore(); throw new Error(`Scene "${s.id}" could not compile for review.`); }
   let drawn = false;
   if (generated) {
-    if (outTree) (globalThis as any).__TREE = outTree;
-    try { const clock = visualTime(s, doc.animatic!.scenes[s.id], t * d); generated.frame(c, clock.seconds, clock.duration); drawn = true; } catch (e) {
+    try {
+      const clock = visualTime(s, doc.animatic!.scenes[s.id], t * d);
+      // Only the opening needs the scene before (every transition in is over within its first 0.6 s). It is drawn
+      // before Inspect starts listing, so none of its parts are listed as this scene's.
+      const prev = joined && index > 0 && clock.seconds < 0.6 ? joined === true ? lastFrame(doc, index - 1, c.canvas.width) : joined : null;
+      if (outTree) (globalThis as any).__TREE = outTree;
+      generated.frame(c, clock.seconds, clock.duration, prev);
+      drawn = true;
+    } catch (e) {
       if (strict) { c.restore(); delete (globalThis as any).__TREE; throw e; }
       warnOnce(`scene "${s.id}" failed at ${(t * d).toFixed(2)} s`, e);
       // It may have stopped inside its own save()s: unwind them all, then draw it the other way.

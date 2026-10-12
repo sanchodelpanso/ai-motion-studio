@@ -17,7 +17,15 @@ export interface ExportSettings extends Omit<VideoRequest, 'board'> {
   shots3d: boolean;
   /** Draw each shot's own captions into the picture. */
   captions: boolean;
+  /** Blur what moves, as a film camera's shutter does: the 2D and the 3D scenes (a Blender render keeps its own). */
+  motionBlur?: boolean;
 }
+
+/**
+ * Motion blur: samples averaged per frame, spread back over a 180° shutter (half a frame), as Remotion's
+ * CameraMotionBlur does. Every frame is a pure function of its time, so a sample is the same frame drawn earlier.
+ */
+const BLUR_SAMPLES = 8, SHUTTER = 0.5;
 
 /**
  * Frames of Blender takes, fetched a few ahead of the one being encoded so the network and decoding overlap
@@ -92,6 +100,35 @@ export async function exportVideo(doc: StoryboardDoc, compiled: (Compiled | null
   const takeCanvas = Object.assign(document.createElement('canvas'), { width, height });
   const takePainter = takeCanvas.getContext('2d')!;
   const takeFrames = new TakeFrames();
+  const blurCanvas = Object.assign(document.createElement('canvas'), { width, height });
+  const blurPainter = blurCanvas.getContext('2d')!;
+  // The last frame encoded of the scene before, which the transition into the next scene shows.
+  const heldCanvas = Object.assign(document.createElement('canvas'), { width, height });
+  const heldPainter = heldCanvas.getContext('2d')!;
+  let held = -1, last: { scene: number; source: HTMLCanvasElement } | null = null;
+
+  /** Scene `i` at `local` seconds into it: its Blender take, its 3D scene, or its 2D. */
+  const render = async (i: number, local: number): Promise<HTMLCanvasElement> => {
+    const scene = doc.scenes[i], take = shots3d ? activeTake(scene.shot) : null, c = shots3d && !take ? compiled[i] : null;
+    if (take) {
+      const image = await takeFrames.get(shotName(doc, i), take, takeFrame(take, local));
+      takePainter.imageSmoothingQuality = 'high';
+      takePainter.drawImage(image, 0, 0, width, height);
+      return takeCanvas;
+    }
+    if (c) {
+      if (!renderer) {
+        renderer = new SceneRenderer(glCanvas, { preserveDrawingBuffer: true });
+        renderer.setSize(width, height, 1);
+      }
+      if (c !== loaded) { renderer.load(c); loaded = c; renderer.apply(sample(c, Math.min(local, c.duration)), { sceneCamera: true }); await renderer.whenLoaded(); }
+      renderer.apply(sample(c, Math.min(local, c.duration)), { sceneCamera: true });
+      renderer.render(undefined, { captions });
+      return glCanvas;
+    }
+    drawSketch(sketch, doc, i, local / durationOf(scene), false, undefined, held === i ? heldCanvas : false);
+    return sketchCanvas;
+  };
 
   // Encoded bytes are sent in ~4 MB pieces, one request at a time so they arrive in order.
   let pending: Uint8Array[] = [], pendingBytes = 0, upload: Promise<unknown> = Promise.resolve(), failed: Error | null = null;
@@ -122,26 +159,20 @@ export async function exportVideo(doc: StoryboardDoc, compiled: (Compiled | null
       if (signal?.aborted) throw new DOMException('Export cancelled.', 'AbortError');
       if (failed) throw failed;
       const t = Math.min(from + n / fps, doc.duration - 0.001);
-      const i = sceneAt(doc, t), scene = doc.scenes[i], local = t - scene.start, take = shots3d ? activeTake(scene.shot) : null, c = shots3d && !take ? compiled[i] : null;
+      const i = sceneAt(doc, t), scene = doc.scenes[i], local = t - scene.start;
+      if (last && last.scene !== i) { heldPainter.drawImage(last.source, 0, 0, width, height); held = i; }
       let source: HTMLCanvasElement;
-      if (take) {
-        const image = await takeFrames.get(shotName(doc, i), take, takeFrame(take, local));
-        takePainter.imageSmoothingQuality = 'high';
-        takePainter.drawImage(image, 0, 0, width, height);
-        source = takeCanvas;
-      } else if (c) {
-        if (!renderer) {
-          renderer = new SceneRenderer(glCanvas, { preserveDrawingBuffer: true });
-          renderer.setSize(width, height, 1);
+      if (settings.motionBlur && !(shots3d && activeTake(scene.shot))) {
+        // A running mean: each sample over the ones before at 1/(k+1). Samples stay inside the scene.
+        blurPainter.clearRect(0, 0, width, height);
+        for (let k = 0; k < BLUR_SAMPLES; k++) {
+          blurPainter.globalAlpha = 1 / (k + 1);
+          blurPainter.drawImage(await render(i, Math.max(0, local - SHUTTER / fps * k / BLUR_SAMPLES)), 0, 0, width, height);
         }
-        if (c !== loaded) { renderer.load(c); loaded = c; renderer.apply(sample(c, Math.min(local, c.duration)), { sceneCamera: true }); await renderer.whenLoaded(); }
-        renderer.apply(sample(c, Math.min(local, c.duration)), { sceneCamera: true });
-        renderer.render(undefined, { captions });
-        source = glCanvas;
-      } else {
-        drawSketch(sketch, doc, i, local / durationOf(scene));
-        source = sketchCanvas;
-      }
+        blurPainter.globalAlpha = 1;
+        source = blurCanvas;
+      } else source = await render(i, local);
+      last = { scene: i, source };
       const frame = new VideoFrame(source, { timestamp: Math.round(n * 1e6 / fps), duration: Math.round(1e6 / fps) });
       encoder.encode(frame, { keyFrame: n % (fps * 2) === 0 });
       frame.close();
@@ -162,7 +193,8 @@ export async function exportVideo(doc: StoryboardDoc, compiled: (Compiled | null
     throw e;
   } finally {
     if (encoder.state !== 'closed') encoder.close();
-    renderer?.dispose();
+    // Made inside render(), which the compiler does not follow.
+    (renderer as SceneRenderer | null)?.dispose();
     takeFrames.dispose();
   }
 }

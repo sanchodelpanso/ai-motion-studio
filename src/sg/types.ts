@@ -82,7 +82,7 @@ export type Anim =
   | { wave: { prop: string; amp: Num; freq: Num; phase?: Num } }
   /** A text's words in, staggered, with highlight plates (kinetic type). */
   | { words: { at: Num; out?: Num; stagger?: Num; hl?: number[]; hlFill?: string; hlInk?: string } }
-  /** A text typed on, `cps` characters a second, with a blinking caret (the kit's typeOn). */
+  /** A text typed on, `cps` characters a second, behind a caret that fades once it is typed (the kit's typeOn). */
   | { type: { at: Num; cps?: Num; caret?: boolean } };
 
 /** The shared kit: prefabs every look inherits (a look's own prefab of the same name wins). */
@@ -182,7 +182,7 @@ export interface Theme {
   source?: { look: string; version: string };
 }
 
-export type Transition = 'cut' | 'fade' | 'punch' | 'whip' | 'iris' | 'wipe';
+export type Transition = 'cut' | 'fade' | 'dissolve' | 'slide' | 'clock' | 'punch' | 'whip' | 'iris' | 'wipe';
 
 export interface SceneDoc {
   sg: 1;

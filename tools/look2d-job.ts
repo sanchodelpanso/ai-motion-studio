@@ -283,7 +283,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
   };
   const checkScene = (style: string, code: string, index: number) => {
     const scene = doc.scenes[index], d = durationOf(scene);
-    return checkAnimaticCode(style, code, transitionOf(scene), d, probeTimes(d, beatsOf(scene).map(([t]) => t)));
+    return checkAnimaticCode(style, code, transitionOf(scene, staging === 'free' ? look.direction?.scenes[scene.id] : undefined), d, probeTimes(d, beatsOf(scene).map(([t]) => t)));
   };
   /** A style on its own, and with the mock's scenes, which the scenes not drawn in the look yet run on. */
   const checkStyle = (code: string): CodeCheck => {
@@ -443,7 +443,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
         const brief = graphBrief(scenePrompt({ doc: lookDoc, index, style: '', direction: direction || undefined, styled: true, ...(shots?.[id] && { shots }) }));
         const drawn = await drawGraphScene({
           client: watched(id), model: input.model, signal: current.controller.signal, system: graphSystemPrompt, brief, g: graphNow!,
-          id, title: scene.title, duration: d, transition: transitionOf(scene), times: probeTimes(d, beatsOf(scene).map(([t]) => t)),
+          id, title: scene.title, duration: d, transition: transitionOf(scene, shots?.[id]), times: probeTimes(d, beatsOf(scene).map(([t]) => t)),
           ...(kind === 'fix' && was && { current: JSON.parse(was.code) as SceneDoc, change: `What the creator said about this scene, watching the video:\n${reviseFor[id]!.join('\n')}` }),
         });
         current.cost += drawn.cost; current.repairs += drawn.repairs;

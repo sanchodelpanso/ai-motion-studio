@@ -512,7 +512,7 @@ Parameters on every step:
 | `id` | string |  | Stable editor identifier for this step. Optional in hand-authored files. |
 | `at` | string |  | When to start. Omit = when the previous step ends. Number = absolute seconds. "<" = with the previous step, "<+0.2" = 0.2s after it starts, ">" / ">+0.3" = after it ends, "+=0.5" = 0.5s after everything so far, "label" / "label+0.5". |
 | `duration` | number |  | Seconds per target. Defaults per verb. |
-| `ease` | "linear" \| "inQuad" \| "outQuad" \| "inOutQuad" \| "inCubic" \| "outCubic" \| "inOutCubic" \| "inOutSine" \| "outBack" \| "inOutBack" \| "outBounce" \| "outElastic" |  | Easing curve. |
+| `ease` | "linear" \| "inQuad" \| "outQuad" \| "inOutQuad" \| "inCubic" \| "outCubic" \| "inOutCubic" \| "inOutSine" \| "outBack" \| "inOutBack" \| "outBounce" \| "outElastic" \| "springSmooth" \| "springSnappy" \| "springBouncy" |  | Easing curve. |
 | `target` | string |  | Object id or list of ids. |
 | `stagger` | number |  | With several targets: seconds between each target starting. |
 | `staggerFrom` | "start" \| "end" \| "center" |  | Stagger order. |
@@ -700,7 +700,9 @@ Default duration 0s, ease linear, no target.
 
 ## Eases
 
-`linear`, `inQuad`, `outQuad`, `inOutQuad`, `inCubic`, `outCubic`, `inOutCubic`, `inOutSine`, `outBack`, `inOutBack`, `outBounce`, `outElastic`
+`linear`, `inQuad`, `outQuad`, `inOutQuad`, `inCubic`, `outCubic`, `inOutCubic`, `inOutSine`, `outBack`, `inOutBack`, `outBounce`, `outElastic`, `springSmooth`, `springSnappy`, `springBouncy`
+
+The `spring…` eases are a physical spring fitted to the step's duration, settling exactly as it ends: `springSmooth` never overshoots, `springSnappy` overshoots a little, `springBouncy` bounces.
 
 ## Default palette
 

@@ -1,4 +1,5 @@
 import type { EaseName } from './registry.ts';
+import { SPRING_PRESETS, springEase } from './spring.ts';
 
 export const clamp = (n: number, min = 0, max = 1) => Math.max(min, Math.min(max, n));
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -25,6 +26,10 @@ export const EASING: Record<EaseName, (t: number) => number> = {
   inOutBack: t => t < 0.5 ? ((2 * t) ** 2 * ((c2 + 1) * 2 * t - c2)) / 2 : ((2 * t - 2) ** 2 * ((c2 + 1) * (t * 2 - 2) + c2) + 2) / 2,
   outBounce,
   outElastic: t => t === 0 || t === 1 ? t : 2 ** (-10 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI) / 3) + 1,
+  // A physical spring fitted to the step's duration: it settles exactly as the step ends.
+  springSmooth: t => springEase(t, SPRING_PRESETS.smooth),
+  springSnappy: t => springEase(t, SPRING_PRESETS.snappy),
+  springBouncy: t => springEase(t, SPRING_PRESETS.bouncy),
 };
 
 export const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;

@@ -3,6 +3,8 @@
 // indexing (a[0], a.x), and a fixed set of functions. No assignment, no access to anything but the scope.
 // Each distinct source is compiled once to a closure.
 
+import { SPRING_PRESETS, springAt, springConfig, springEase, springSettle } from '../engine/spring.ts';
+
 export type Value = number | Value[] | string | boolean | undefined;
 export type Scope = Record<string, unknown>;
 
@@ -18,6 +20,10 @@ export const EASES: Record<string, (p: number) => number> = {
   expo: p => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p)),
   bout: p => { const k = 1.70158; return 1 + (k + 1) * Math.pow(p - 1, 3) + k * Math.pow(p - 1, 2); },
   elastic: p => (p <= 0 ? 0 : p >= 1 ? 1 : Math.pow(2, -10 * p) * Math.sin((p * 10 - 0.75) * 2 * Math.PI / 3) + 1),
+  // A physical spring fitted to the span, settling as it ends: no overshoot, a small one, a bounce.
+  smooth: p => springEase(p, SPRING_PRESETS.smooth),
+  snappy: p => springEase(p, SPRING_PRESETS.snappy),
+  bouncy: p => springEase(p, SPRING_PRESETS.bouncy),
 };
 export const ease = (name: string | undefined, p: number) => (EASES[name ?? 'linear'] ?? EASES.linear)(clamp(p));
 
@@ -49,6 +55,16 @@ export const FUNCTIONS: Record<string, (...a: unknown[]) => Value> = {
   pop: (s, t, d = 0.35) => (n(s) < n(t) ? 0 : EASES.bout(seg(n(s), n(t), n(t) + n(d)))),
   fade: (s, t, d = 0.3) => 1 - seg(n(s), n(t), n(t) + n(d)),
   ...Object.fromEntries(Object.entries(EASES).map(([k, f]) => [k, (p: unknown) => f(clamp(n(p)))])),
+  /**
+   * The kit's spring: 0 before t, then a physical spring toward 1. `how` is a preset ('smooth', 'snappy', 'bouncy',
+   * 'heavy') or a damping (stiffness 100, mass 1); with `dur` it is fitted to land exactly at t + dur.
+   */
+  spring: (s, t, how, dur = 0) => {
+    const e = n(s) - n(t), config = springConfig(typeof how === 'string' ? how : typeof how === 'number' ? { damping: how } : undefined);
+    if (!(e > 0)) return 0;
+    if (n(dur) > 0) return e >= n(dur) ? 1 : springAt(e * springSettle(config) / n(dur), config);
+    return springAt(e, config);
+  },
 };
 const CONSTANTS: Scope = { PI: Math.PI, true: 1, false: 0 };
 

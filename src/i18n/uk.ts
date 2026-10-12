@@ -132,4 +132,8 @@ export const UK: Record<string, string> = {
   "Generate all again": "Згенерувати все наново",
   "The whole voice-over": "Повне озвучення",
   "Download WAV": "Завантажити WAV",
+  "Motion blur": "Розмиття руху",
+  "8 samples a frame: about 8× as long to export": "8 вибірок на кадр: експорт триває приблизно у 8 разів довше",
+  "Blur what moves, as a film camera does (Blender renders keep their own)": "Розмивати те, що рухається, як це робить кінокамера (рендери Blender мають власне)",
+  "Transition in": "Перехід",
 };

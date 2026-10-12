@@ -310,9 +310,11 @@ function text(x: Ctx, it: Item) {
     const k = Math.min(str.length, Math.floor((t - ty.at) * ty.cps)), shown = str.slice(0, k), al = (sh.align as CanvasTextAlign) ?? 'left';
     c.textAlign = al; c.textBaseline = (sh.baseline as CanvasTextBaseline) ?? 'middle'; c.fillStyle = plain(fill);
     write(shown, ox, oy);
-    if (ty.caret && (k < str.length || Math.floor(t * 2) % 2 === 0)) {
+    // The caret leads the typing, then fades once the line is typed (the kit's typeOn): a hold stays still.
+    const ca = k < str.length ? 1 : 1 - seg(t, ty.at + str.length / ty.cps, ty.at + str.length / ty.cps + 0.3);
+    if (ty.caret && ca > 0) {
       const sw = c.measureText(shown).width, cx = al === 'left' ? ox + sw + 4 : al === 'right' ? ox + 4 : ox + sw / 2 + 4;
-      c.fillRect(cx, oy - size * 0.5, size * 0.08 + 2, size);
+      c.save(); c.globalAlpha *= ca; c.fillRect(cx, oy - size * 0.5, size * 0.08 + 2, size); c.restore();
     }
     return;
   }
@@ -370,17 +372,26 @@ export function measureIn(theme: Theme) {
   setMeasure((text, size, weight, mono) => { m.font = `${weight || theme.fonts.weight || 800} ${size}px ${mono ? theme.fonts.mono : theme.fonts.display}`; return m.measureText(text).width; });
 }
 
-/** A frame: the scene at time t, painted on a context whose transform maps 1600 × 900 to the canvas. */
-export function paintFrame(c: CanvasRenderingContext2D, frame: Frame, doc: SceneDoc, theme: Theme) {
-  const x: Ctx = { c, proj: projection(theme.camera, frame.camera), theme, t: frame.t }, s = frame.t, tr: Transition = doc.transition ?? 'cut', p = seg(s, 0, 0.32);
+/**
+ * A frame: the scene at time t, painted on a context whose transform maps 1600 × 900 to the canvas. Given the
+ * previous scene's last frame (`prev`), the transition in shows it where this scene has not arrived yet, as the
+ * kit's do (src/storyboard/animatic.ts, __frame).
+ */
+export function paintFrame(c: CanvasRenderingContext2D, frame: Frame, doc: SceneDoc, theme: Theme, prev?: CanvasImageSource | null) {
+  const x: Ctx = { c, proj: projection(theme.camera, frame.camera), theme, t: frame.t }, s = frame.t, tr: Transition = doc.transition ?? 'cut';
+  const p = seg(s, 0, tr === 'fade' ? 0.6 : tr === 'dissolve' || tr === 'slide' || tr === 'clock' ? 0.5 : 0.32), on = p < 1;
+  const join = on && !!prev && (tr === 'iris' || tr === 'wipe' || tr === 'clock' || tr === 'whip' || tr === 'slide' || tr === 'dissolve');
+  const ri = lerp(0, 960, ease('eout', p)), xw = W * ease('eout', p), sweep = ease('eio', p) * Math.PI * 2;
+  const ox = !on ? 0 : tr === 'whip' ? (1 - ease('expo', p)) * (join ? W : 760) : tr === 'slide' ? (1 - ease('eio', p)) * W : 0;
   const deep = theme.backdrop ?? theme.palette.deep ?? '#000';
   c.save();
   c.fillStyle = deep; c.fillRect(0, 0, W, H);
   c.save();
-  if (p < 1 && tr === 'iris') { c.beginPath(); c.arc(W / 2, H / 2, lerp(0, 960, ease('eout', p)), 0, Math.PI * 2); c.clip(); }
-  if (p < 1 && tr === 'wipe') { c.beginPath(); c.rect(0, 0, W * ease('eout', p), H); c.clip(); }
-  if (p < 1 && tr === 'whip') c.translate((1 - ease('expo', p)) * 760, 0);
-  if (p < 1 && tr === 'punch') { const z = lerp(1.25, 1, ease('eout', p)); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); }
+  if (on && !join && tr === 'iris') { c.beginPath(); c.arc(W / 2, H / 2, ri, 0, Math.PI * 2); c.clip(); }
+  if (on && !join && tr === 'wipe') { c.beginPath(); c.rect(0, 0, xw, H); c.clip(); }
+  if (on && !join && tr === 'clock') { c.beginPath(); c.moveTo(W / 2, H / 2); c.arc(W / 2, H / 2, 1000, -Math.PI / 2, -Math.PI / 2 + sweep); c.closePath(); c.clip(); }
+  if (ox) c.translate(ox, 0);
+  if (on && tr === 'punch') { const z = lerp(1.25, 1, ease('eout', p)); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); }
   c.save(); paintBlocks(x, frame.background); c.restore();
   c.save();
   c.save();
@@ -391,11 +402,25 @@ export function paintFrame(c: CanvasRenderingContext2D, frame: Frame, doc: Scene
   paintBlocks(x, frame.scene.filter(b => b.space === 'screen'));
   c.restore();
   c.restore();
-  if (p < 1 && tr === 'whip') { c.save(); c.globalAlpha = (1 - p) * 0.7; c.strokeStyle = theme.palette.ink; c.lineCap = 'round'; for (let k = 0; k < 14; k++) { const y = hash(k, 9) * H, l = 200 + hash(k, 8) * 500, xx = hash(k, 7) * W; c.lineWidth = 3 + hash(k, 6) * 6; c.beginPath(); c.moveTo(xx, y); c.lineTo(xx + l, y); c.stroke(); } c.restore(); }
-  if (p < 1 && tr === 'punch') { c.save(); c.globalAlpha = Math.min(1, 0.3 * (1 - p)); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.restore(); }
-  if (p < 1 && tr === 'iris') { c.save(); c.strokeStyle = theme.palette.accent; c.lineWidth = 14 * (1 - p) + 2; c.beginPath(); c.arc(W / 2, H / 2, lerp(0, 960, ease('eout', p)), 0, Math.PI * 2); c.stroke(); c.restore(); }
-  if (tr === 'fade') { const a = 1 - seg(s, 0, 0.6); if (a > 0) { c.save(); c.globalAlpha = a; c.fillStyle = deep; c.fillRect(0, 0, W, H); c.restore(); } }
-  c.save(); paintBlocks(x, frame.overlay); c.restore();
+  const fin = () => { c.save(); paintBlocks(x, frame.overlay); c.restore(); };
+  // The previous frame already has its finish, so this scene's goes on first and the previous frame over it.
+  if (join) {
+    fin();
+    c.save(); c.beginPath();
+    if (tr === 'iris') { c.rect(0, 0, W, H); c.moveTo(W / 2 + ri, H / 2); c.arc(W / 2, H / 2, ri, 0, Math.PI * 2); c.clip('evenodd'); }
+    if (tr === 'wipe') { c.rect(xw, 0, W - xw, H); c.clip(); }
+    if (tr === 'clock') { c.moveTo(W / 2, H / 2); c.arc(W / 2, H / 2, 1000, -Math.PI / 2 + sweep, Math.PI * 1.5); c.closePath(); c.clip(); }
+    if (tr === 'whip' || tr === 'slide') c.translate(ox - W, 0);
+    if (tr === 'dissolve') c.globalAlpha = 1 - ease('eio', p);
+    c.drawImage(prev!, 0, 0, W, H);
+    c.restore();
+  }
+  if (on && tr === 'whip') { c.save(); c.globalAlpha = (1 - p) * 0.7; c.strokeStyle = theme.palette.ink; c.lineCap = 'round'; for (let k = 0; k < 14; k++) { const y = hash(k, 9) * H, l = 200 + hash(k, 8) * 500, xx = hash(k, 7) * W; c.lineWidth = 3 + hash(k, 6) * 6; c.beginPath(); c.moveTo(xx, y); c.lineTo(xx + l, y); c.stroke(); } c.restore(); }
+  if (on && tr === 'punch') { c.save(); c.globalAlpha = Math.min(1, 0.3 * (1 - p)); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.restore(); }
+  if (on && tr === 'iris') { c.save(); c.strokeStyle = theme.palette.accent; c.lineWidth = 14 * (1 - p) + 2; c.beginPath(); c.arc(W / 2, H / 2, ri, 0, Math.PI * 2); c.stroke(); c.restore(); }
+  // Through the deep colour: a fade, and a dissolve with no previous scene to mix with.
+  if ((tr === 'fade' || tr === 'dissolve') && !join) { const a = 1 - p; if (a > 0) { c.save(); c.globalAlpha = a; c.fillStyle = deep; c.fillRect(0, 0, W, H); c.restore(); } }
+  if (!join) fin();
   c.restore();
 }
 

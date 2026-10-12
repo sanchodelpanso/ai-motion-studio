@@ -19,6 +19,7 @@ import { took, usd } from './run-state.tsx';
 import { Cell, Chips, Colored, Section, Tip } from './Sections.tsx';
 import { drawnInLook } from './sketches/index.ts';
 import StyleTiles, { StylePreview, type StyleOption } from './StyleTiles.tsx';
+import { transitionOf } from './animatic.ts';
 import { beatsOf, durationOf, earlierDrawings, noteWork, openNotes, pad2, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 import ScenePlayer, { noteArea, noteState, noteWords, sceneNotes } from './ScenePlayer.tsx';
 import { useUIState } from './ui-state.tsx';
@@ -546,7 +547,7 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
     : !x ? <p className="brief-empty">{tr('No visual direction has been written for this scene yet.')}</p>
     : aside.kind === 'view' ? <><p className="aside-lead">{x.view}</p><p className="aside-text"><Colored text={x.why} /></p></>
     : aside.kind === 'composition' ? <p className="aside-text"><Colored text={x.composition} /></p>
-    : aside.kind === 'camera' ? <p className="aside-text"><Colored text={x.camera} /></p>
+    : aside.kind === 'camera' ? <><p className="aside-text"><Colored text={x.camera} /></p><p className="scene-subtle">{tr('Transition in')}: {transitionOf(scene, x)}</p></>
     : aside.kind === 'opens' ? <p className="aside-text"><Colored text={x.opens} /></p>
     : aside.kind === 'closes' ? <p className="aside-text"><Colored text={x.closes} /></p>
     : <>

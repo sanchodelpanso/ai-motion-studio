@@ -3142,7 +3142,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -3246,7 +3249,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -3350,7 +3356,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -3438,7 +3447,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -3571,7 +3583,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -3658,7 +3673,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -3750,7 +3768,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -3841,7 +3862,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -3937,7 +3961,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -4020,7 +4047,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -4107,7 +4137,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -4194,7 +4227,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -4284,7 +4320,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -4367,7 +4406,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -4450,7 +4492,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -4533,7 +4578,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -4658,7 +4706,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -4746,7 +4797,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -4852,7 +4906,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -4950,7 +5007,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {
@@ -5033,7 +5093,10 @@
             "outBack",
             "inOutBack",
             "outBounce",
-            "outElastic"
+            "outElastic",
+            "springSmooth",
+            "springSnappy",
+            "springBouncy"
           ]
         },
         "target": {

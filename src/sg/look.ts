@@ -19,6 +19,6 @@ export const isGraphCode = (code: string) => /^\s*\{/.test(code);
 /** A scene graph scene, drawn as an animatic scene draws: frame and draw paint the whole frame (background and transition in). */
 export function graphScene(g: GraphLook, code: string) {
   const doc = JSON.parse(code) as SceneDoc, theme = boardTheme(g);
-  const paint = (c: CanvasRenderingContext2D, s: number) => { measureIn(theme); paintFrame(c, evaluate(doc, theme, s, g.kit), doc, theme); };
-  return { doc, frame: paint, draw: paint, background: () => undefined, palette: theme.palette as Record<string, unknown> };
+  const paint = (c: CanvasRenderingContext2D, s: number, _d?: number, prev?: CanvasImageSource | null) => { measureIn(theme); paintFrame(c, evaluate(doc, theme, s, g.kit), doc, theme, prev); };
+  return { doc, frame: paint, draw: (c: CanvasRenderingContext2D, s: number) => paint(c, s), background: () => undefined, palette: theme.palette as Record<string, unknown> };
 }
