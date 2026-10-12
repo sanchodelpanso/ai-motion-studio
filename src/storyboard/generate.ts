@@ -445,6 +445,13 @@ export function freeBoardId(title: string, taken: Set<string>): string {
 export const repairPrompt = (errors: string[]) =>
   `That storyboard could not be used:\n${errors.slice(0, 12).map(e => `- ${e}`).join('\n')}\n\nReply with the whole corrected storyboard as one JSON object, nothing else.`;
 
+/**
+ * The tokens a whole plan of `minutes` may take to write on a local model: about 24 000 up to 8 minutes, and 3 000
+ * a minute past that (an 8-minute plan runs to about 38 000 characters, Cyrillic narration taking more tokens).
+ * Engines that set their own output limit do not use it.
+ */
+export const planTokens = (minutes: number) => Math.max(24_000, minutes * 3_000);
+
 /** How a plan's length stands against the length asked for: its seconds over, and the words its scenes and pauses leave room for. */
 export function lengthOf(doc: Pick<StoryboardDoc, 'scenes' | 'duration'>, minutes: number) {
   const asked = minutes * 60, words = doc.scenes.reduce((n, s) => n + spokenWords(s.narration), 0);

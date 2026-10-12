@@ -7,7 +7,7 @@
 // when the creator asks, in the Sketch tab. The specialists (specialist-review.ts) review it only when the
 // creator asks, in the Plan tab.
 import type { BoardDone, BoardJob, BoardJobRequest, BoardStatus } from '../src/storyboard/api.ts';
-import { PLANNING_VERSION, boardPrompt, extractJson, freeBoardId, lengthRepair, normalizeBoard, repairPrompt } from '../src/storyboard/generate.ts';
+import { PLANNING_VERSION, boardPrompt, extractJson, freeBoardId, lengthRepair, normalizeBoard, planTokens, repairPrompt } from '../src/storyboard/generate.ts';
 import type { LookPick, StoryboardDoc } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';
@@ -101,8 +101,8 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
       Object.assign(current, { attempt, phase: 'thinking', chars: 0, scenes: 0 });
       const reply = await client.chat({
         model: input.model, messages, signal: current.controller.signal, temperature: 0.7,
-        // A storyboard is long: leave room for it on a local model.
-        numCtx: 32_768, numPredict: 24_000,
+        // A storyboard is long: leave room for it on a local model, and more for a longer video.
+        numCtx: planTokens(input.minutes) + 8_768, numPredict: planTokens(input.minutes),
         onStatus: s => { current.phase = s; },
         onToken: (_, text) => {
           current.phase = 'writing';

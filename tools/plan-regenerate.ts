@@ -11,7 +11,7 @@ import { CODEX_DEFAULT_MODEL } from '../src/agents/codex.ts';
 import { isClaude } from '../src/agents/engines.ts';
 import type { ChatMessage } from '../src/agents/ollama.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
-import { extractJson } from '../src/storyboard/generate.ts';
+import { extractJson, planTokens } from '../src/storyboard/generate.ts';
 import { readRegeneration, regeneratePrompt, type Regeneration, type RegenerationStatus, type SentNote } from '../src/storyboard/regenerate.ts';
 import { readyNotes as readyNotesOf } from '../src/storyboard/specialists.ts';
 import { BOARD_NAME, MAX_NOTE_CHARS, type GuidanceStamp, type StoryboardDoc } from '../src/storyboard/types.ts';
@@ -103,7 +103,7 @@ export async function startRegeneration(board: string, run: RegenerateRun = {}):
     let cost = 0;
     try {
       for (let attempt = 0; ; attempt++) {
-        const reply = await client.chat({ model, messages, temperature: 0.4, numCtx: 131_072, numPredict: 32_000 });
+        const reply = await client.chat({ model, messages, temperature: 0.4, numCtx: Math.max(131_072, 2 * planTokens(request.minutes) + 16_384), numPredict: Math.max(32_000, planTokens(request.minutes)) });
         cost += reply.cost ?? 0;
         let errors: string[];
         try {

@@ -1085,6 +1085,10 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .new-look-mix { margin: 0; padding: 9px 12px; border-left: 2px solid var(--amber); border-radius: 0 6px 6px 0; background: color-mix(in oklab, var(--amber) 7%, transparent); font-size: 13px; line-height: 1.5; color: var(--soft); }
 .sb .new-look-mix a { color: var(--cyan); white-space: nowrap; }
 .sb .new-row { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 28px; }
+/* Ten lengths: on a narrow screen they wrap rather than run off the edge. */
+.sb .new-row .vfield { min-width: 0; max-width: 100%; }
+.sb .new-row .seg-btns { flex-wrap: wrap; max-width: 100%; }
+.sb .new-row .seg-btns button { white-space: nowrap; }
 .sb .new-audience { align-items: center; gap: 8px 10px; }
 .sb .new-audience input { flex: 1 1 200px; }
 .sb .new-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }

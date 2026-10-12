@@ -1,0 +1,20 @@
+{
+  "id": "ai-crowd",
+  "name": "AI crowd",
+  "knows": [
+    "They have typed prompts into at least one AI chatbot such as ChatGPT, Gemini or Copilot.",
+    "They know the big tech companies by name: Google, Microsoft, Meta, OpenAI, Nvidia.",
+    "They have seen AI headlines but couldn't say how the models differ or relate.",
+    "They know the difference between using a web service and installing software on their own computer.",
+    "They understand that a company's stock price and market value can rise or fall sharply in a day."
+  ],
+  "newTo": [
+    "A model is the engine and an app is the product built on it; one model can power many apps.",
+    "Text is split into tokens, and a language model works by predicting the next token.",
+    "A context window is how many tokens a model can consider at once; thinking models reason before they answer.",
+    "Closed models are rented through an app or API; open-weight models can be downloaded and run offline.",
+    "Mixture of Experts uses only a few sub-networks per token, so a huge model can run cheaply.",
+    "The Transformer, from a 2017 Google paper, is the architecture almost every model here builds on."
+  ],
+  "notes": "Curious generalists who use one chatbot, feel lost among the names, and want to know which tool fits which job.\nThey often think ChatGPT is the model, mix up version numbers, and assume open-weight means open source or free.\nA minority of model trackers watch for errors and bias and will judge the video on precision and fairness."
+}

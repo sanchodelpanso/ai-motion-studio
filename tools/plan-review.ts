@@ -9,7 +9,7 @@ import { RENDERS_DIR } from './scene-store.ts';
 import path from 'node:path';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { applySceneEdit, planChanges, sceneChanges, type SceneEdit } from '../src/storyboard/edit.ts';
-import { extractJson, normalizeScene, repairPrompt, rewritePrompt } from '../src/storyboard/generate.ts';
+import { extractJson, normalizeScene, planTokens, repairPrompt, rewritePrompt } from '../src/storyboard/generate.ts';
 import { BOARD_NAME, FINDING_KINDS, MAX_NOTE_CHARS, carryProduction, durationOf, type CommentSection, type Finding, type FindingAnchor, type FindingKind, type Revision, type RevisionLog, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';
@@ -173,7 +173,7 @@ export function rewriteScene(board: string, sceneId: string, note: string): Prom
     let cost = 0;
     try {
       for (let attempt = 0; ; attempt++) {
-        const reply = await client.chat({ model, messages, temperature: 0.7, numCtx: 32_768, numPredict: 8_000 });
+        const reply = await client.chat({ model, messages, temperature: 0.7, numCtx: planTokens(request.minutes) + 8_768, numPredict: 8_000 });
         cost += reply.cost ?? 0;
         let errors: string[];
         try {
