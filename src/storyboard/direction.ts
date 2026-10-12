@@ -3,7 +3,7 @@
 // camera, how each beat is staged and what it opens and closes on. 2D production reads it in place of the
 // sketch mock, which stays for review only: the director never gets the mock's plan, frames or code.
 import type { LookApplication } from '../looks/library.ts';
-import { lookLines, subjectSection } from './animatic.ts';
+import { TRANSITIONS, lookLines, subjectSection, type Transition } from './animatic.ts';
 import { contentHash } from './mock-plan.ts';
 import { beatsOf, durationOf, narrationLine, pad2, timecode, type LookSpec, type StoryboardDoc } from './types.ts';
 
@@ -24,6 +24,8 @@ export interface SceneDirection {
   composition: string;
   /** "Holds wide; pushes in on the check at beat 3." */
   camera: string;
+  /** How the scene opens from the one before: a cut unless another transition carries meaning. Left out: the plan's. */
+  transition?: Transition;
   /** How each planned beat is staged, by its index. */
   beats: string[];
   /** Entities that continue from the scene before, in the same place and state. */
@@ -56,6 +58,7 @@ export interface DirectedLook {
 
 const CANVAS = `- HTML Canvas 2D on a 1600 × 900 frame, title safe x 80–1520, y 45–855; a kit of shapes, arrows, kinetic type, textures and grain.
 - camera() pans and zooms a flat plane: push in, pull out, pan. Isometric, cutaway or pseudo-3D only as drawing.
+- Each scene opens on a transition from the one before, drawn for it: cut; fade (up from the dark); dissolve (the scene before mixes into this one); slide (this scene pushes the one before out to the left); whip (a fast push with speed lines); wipe (left to right), clock (a clock wipe) and iris (a circle opening from the centre), each uncovering this scene over the last frame of the one before; punch (a zoom in with a flash).
 - No images or photos: everything is drawn. The page's fonts only.`;
 
 export const DIRECTOR_SYSTEM = `You are the visual director of a short explainer video. The explanation is accepted: what each scene teaches, its narration, its beats and their times, the words on screen and what each scene must keep true. The art direction is chosen. You decide how the video is shown in that look, so that it is visually interesting and every frame still explains.
@@ -68,6 +71,7 @@ Rules:
 - Each beat has one thing to look at: its attention target. Stage the beat so the eye goes there, with restraint. A beat adds no event, label or motion the plan does not have.
 - Every label, number and sign gets clear space of its own.
 - An entity carries across a cut only where the scene's link says the idea continues. Where it does, the scene opens exactly on the frame the scene before closes on: the same framing (zoom and pan), the same projection (isometric stays isometric, flat stays flat), the same things in the same places and states. A change of framing, projection or arrangement happens as camera or object motion inside the scene, never at the cut.
+- Choose how each scene opens from the one before ("transition"). A cut, unless another transition says something about how the two scenes relate: a dissolve where the same idea goes on in a new view or time passes; a slide to the next of a series (the next item, step or case); a wipe where one state replaces another; a clock wipe for time going round (a cycle, a tick); an iris to close in on one thing or open a new part; a whip for a jump somewhere else; a punch for a sudden emphasis; a fade up from the dark to open the video or a new part. A transition used at every cut says nothing: most cuts are cuts. An entity carried over keeps its place across a cut, a dissolve, a wipe, a clock wipe or an iris, never across a slide or a whip, which push the scene before away.
 - Write each scene's opens and closes concretely (what is on screen, where in the frame, in what state, how it is framed), so a neighbour can be drawn from the boundary alone.
 - Stay within what the medium can draw, and keep every line of each scene's "Must keep".
 
@@ -106,7 +110,7 @@ export function directorPrompt(doc: StoryboardDoc, look: DirectedLook): string {
 {"vocabulary": [{"entity": "<entity id>", "depiction": "how the look draws it", "states": {"<state>": "how it shows"}}],
  "continuity": ["what holds across scenes in this look"],
  "scenes": {${doc.scenes.map(s => `"${s.id}": {…}`).join(', ')}}}
-Each scene: {"view", "why", "composition", "camera", "beats": [one line per beat above, in order: how it is staged], "carries": [entity ids continuing from the scene before], "opens", "closes"}. Every entity in the vocabulary once; every scene once.`,
+Each scene: {"view", "why", "composition", "camera", "transition": one of ${TRANSITIONS.map(t => `"${t}"`).join(', ')}, "beats": [one line per beat above, in order: how it is staged], "carries": [entity ids continuing from the scene before], "opens", "closes"}. Every entity in the vocabulary once; every scene once.`,
   ].filter(Boolean).join('\n\n');
 }
 
@@ -135,7 +139,10 @@ export function readDirection(raw: unknown, doc: StoryboardDoc, meta: Pick<Direc
     const beats = Array.isArray(o.beats) ? o.beats.map(str) : [];
     if (beats.length !== beatsOf(s).length) errors.push(`Scene "${s.id}" stages ${beats.length} beats; it has ${beatsOf(s).length}.`);
     const carries = Array.isArray(o.carries) ? o.carries.map(str).filter(Boolean) : [];
-    scenes[s.id] = { view: str(o.view), why: str(o.why), composition: str(o.composition), camera: str(o.camera), beats, ...(carries.length && { carries }), opens: str(o.opens), closes: str(o.closes), hash: contentHash(s) };
+    const transition = str(o.transition).toLowerCase();
+    if (transition && !(TRANSITIONS as readonly string[]).includes(transition)) errors.push(`Scene "${s.id}": transition "${str(o.transition)}" is not one of ${TRANSITIONS.join(', ')}.`);
+    else if ((transition === 'slide' || transition === 'whip') && carries.length) errors.push(`Scene "${s.id}" carries ${carries.join(', ')} over from the scene before, so it cannot open on a ${transition}, which pushes that scene away: open it on a cut or a dissolve, or carry nothing over.`);
+    scenes[s.id] = { view: str(o.view), why: str(o.why), composition: str(o.composition), camera: str(o.camera), ...(transition && { transition: transition as Transition }), beats, ...(carries.length && { carries }), opens: str(o.opens), closes: str(o.closes), hash: contentHash(s) };
   });
   if (errors.length) return { errors };
   const continuity = Array.isArray(r.continuity) ? r.continuity.map(str).filter(Boolean) : [];

@@ -156,3 +156,42 @@ test('connecting a cut says what its transition already shows of the scene befor
   assert.match(prompt('Cross-dissolve'), /mixes into this one/);
   assert.doesNotMatch(prompt('Cut'), /last frame of the scene before (mixes|stays|out)/);
 });
+
+test('the visual director chooses each scene\'s transition, within what the canvas draws', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { DIRECTOR_SYSTEM, directorPrompt, readDirection } = await import('./direction.ts');
+  const { beatsOf } = await import('./types.ts');
+  const doc = { ...JSON.parse(readFileSync(new URL('../../storyboards/arrays.json', import.meta.url), 'utf8')), entities: [] };
+  const reply = (extra: Record<string, Record<string, unknown>>) => ({
+    vocabulary: [], continuity: [],
+    scenes: Object.fromEntries(doc.scenes.map((s: StoryScene) => [s.id, { view: 'overview', why: 'sets it up', composition: 'centred', camera: 'holds', beats: beatsOf(s).map(() => 'shown'), opens: 'a row', closes: 'a row', ...extra[s.id] }])),
+  });
+  const [first, second, third] = doc.scenes.map((s: StoryScene) => s.id);
+  const meta = { engine: 'test', model: 'test', at: 0 };
+
+  assert.match(DIRECTOR_SYSTEM, /most cuts are cuts/);
+  assert.match(directorPrompt(doc, { name: 'Look', notes: '', pictures: 0 }), /"transition": one of "cut", "fade", "dissolve"/);
+
+  const read = readDirection(reply({ [second]: { transition: 'Dissolve' }, [third]: { transition: 'slide' } }), doc, meta);
+  assert.deepEqual(read.errors, []);
+  assert.equal(read.direction!.scenes[second].transition, 'dissolve');
+  assert.equal(read.direction!.scenes[third].transition, 'slide');
+  assert.equal(read.direction!.scenes[first].transition, undefined, 'left out, the plan\'s transition stands');
+
+  assert.match(readDirection(reply({ [second]: { transition: 'morph' } }), doc, meta).errors.join(), /"morph" is not one of cut, fade/);
+  assert.match(readDirection(reply({ [second]: { transition: 'slide', carries: ['array'] } }), doc, meta).errors.join(), /cannot open on a slide/);
+  assert.deepEqual(readDirection(reply({ [second]: { transition: 'dissolve', carries: ['array'] } }), doc, meta).errors, [], 'a dissolve may carry things over');
+});
+
+test('a look staged anew plays each scene on its directed transition; the mock keeps the plan\'s', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { drawnInLook } = await import('./sketches/index.ts');
+  const { connectPrompt } = await import('./animatic.ts');
+  const doc = JSON.parse(readFileSync(new URL('../../storyboards/arrays.json', import.meta.url), 'utf8'));
+  const id = doc.scenes[1].id, shot = { view: '', why: '', composition: '', camera: '', beats: [], opens: '', closes: '', hash: '', transition: 'clock' as const };
+  const look = { id: 'l', name: 'Look', notes: '', refs: [], style: '', scenes: {}, at: 0, engine: 'test', model: 'test', direction: { vocabulary: [], continuity: [], scenes: { [id]: shot }, engine: 'test', model: 'test', at: 0 } };
+  assert.equal(transitionOf(drawnInLook(doc, { ...look, staging: 'free' }).scenes[1]), 'clock');
+  assert.equal(transitionOf(drawnInLook(doc, { ...look, staging: 'keep' }).scenes[1]), transitionOf(doc.scenes[1]), 'in the mock\'s layout there is no direction to follow');
+  assert.equal(transitionOf(doc.scenes[1], shot), 'clock');
+  assert.match(connectPrompt({ doc, index: 1, style: '', code: '', before: '', shots: { [id]: { ...shot, transition: 'slide' } } }), /\(slide, drawn for you\).*nothing has to start where it was/);
+});

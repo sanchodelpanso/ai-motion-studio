@@ -15,6 +15,7 @@ import { LookRunPanel } from './LookRun.tsx';
 import { contentHash } from './mock-plan.ts';
 import { took, usd } from './run-state.tsx';
 import { FRAME_H, FRAME_W, SKETCH_FONTS, blockingFrames, drawSketch, drawnInLook } from './sketches/index.ts';
+import { transitionOf } from './animatic.ts';
 import { defaultMoments, durationOf, keyMoments, pad2, type Look2D, type Staging, type StoryboardDoc } from './types.ts';
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -79,7 +80,7 @@ function DirectionView({ doc, look, index }: { doc: StoryboardDoc; look: Look2D;
     {x ? <div className="scene-direction">
       <div className="actions"><span className="badge">{x.view}</span>{x.hash !== contentHash(scene) && <span className="badge warn">{tr('Scene changed since direction was written')}</span>}</div>
       <p className="hint">{x.why}</p>
-      <dl><div><dt>{tr('Composition')}</dt><dd>{x.composition}</dd></div><div><dt>{tr('Camera')}</dt><dd>{x.camera}</dd></div><div><dt>{tr('Opening')}</dt><dd>{x.opens}</dd></div><div><dt>{tr('Closing')}</dt><dd>{x.closes}</dd></div>
+      <dl><div><dt>{tr('Composition')}</dt><dd>{x.composition}</dd></div><div><dt>{tr('Camera')}</dt><dd>{x.camera}</dd></div><div><dt>{tr('Transition in')}</dt><dd>{transitionOf(scene, x)}</dd></div><div><dt>{tr('Opening')}</dt><dd>{x.opens}</dd></div><div><dt>{tr('Closing')}</dt><dd>{x.closes}</dd></div>
       {!!x.carries?.length && <div><dt>{tr('Carries over')}</dt><dd>{x.carries.map(name).join(', ')}</dd></div>}</dl>
     </div> : <p className="hint">{tr('No visual direction has been generated for this scene yet.')}</p>}
   </Disclosure>;

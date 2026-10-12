@@ -117,9 +117,12 @@ function animaticScene(doc: StoryboardDoc, index: number): AnimaticScene | null 
  */
 export function drawnInLook(doc: StoryboardDoc, look: Look2D): StoryboardDoc {
   const mock = doc.animatic, scenes = { ...mock?.scenes, ...Object.fromEntries(Object.entries(look.scenes).map(([id, s]) => [id, s.code])) };
+  // Staged anew, each scene opens on the transition its visual direction chose, where it chose one.
+  const shots = look.staging === 'free' ? look.direction?.scenes : undefined;
+  const directed = shots ? { scenes: doc.scenes.map(s => shots[s.id]?.transition ? { ...s, camera: { ...s.camera, transition: shots[s.id].transition! } } : s) } : {};
   // A scene graph look has no style: the scenes it has not drawn yet run on the mock's own.
-  if (look.graph) return { ...doc, animatic: { style: mock?.style ?? '', scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model, graph: look.graph } };
-  return { ...doc, animatic: { style: look.style, scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model } };
+  if (look.graph) return { ...doc, ...directed, animatic: { style: mock?.style ?? '', scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model, graph: look.graph } };
+  return { ...doc, ...directed, animatic: { style: look.style, scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model } };
 }
 
 /** A part a generated scene drew, for Inspect: bounds are [x, y, w, h] as fractions of the frame. */

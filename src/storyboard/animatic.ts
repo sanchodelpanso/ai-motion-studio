@@ -6,13 +6,16 @@
 import type { Direction } from './direction.ts';
 import { beatsOf, durationOf, narrationLine, pad2, timecode, type Cue, type LookFamily, type LookSpec, type Staging, type StoryboardDoc, type StoryScene } from './types.ts';
 
-export type Transition = 'cut' | 'fade' | 'dissolve' | 'slide' | 'clock' | 'punch' | 'whip' | 'iris' | 'wipe';
+/** The transitions a scene can open on, as the kit draws them (__frame). */
+export const TRANSITIONS = ['cut', 'fade', 'dissolve', 'slide', 'whip', 'wipe', 'clock', 'iris', 'punch'] as const;
+export type Transition = typeof TRANSITIONS[number];
 
 /** The colours every style's palette has, which the kit draws with. */
 export const PALETTE_KEYS = ['bg', 'bg2', 'ink', 'ind', 'muted', 'dim', 'shadow', 'deep', 'accent', 'warn'] as const;
 
-/** The transition a scene opens on, read from its camera notes. */
-export function transitionOf(scene: StoryScene): Transition {
+/** The transition a scene opens on: the one its visual direction chose, else read from its camera notes. */
+export function transitionOf(scene: StoryScene, shot?: { transition?: Transition }): Transition {
+  if (shot?.transition) return shot.transition;
   // "No black, no title card" is not a fade, and how a scene ends ("fade out at the end") is not how it opens.
   const t = scene.camera.transition.toLowerCase().replace(/\b(no|not|without|never)\s+[a-z-]+/g, '').replace(/\b(fades?|dissolves?)\s+(out|to black)\b[^,;.]*/g, '');
   if (/iris|circle/.test(t)) return 'iris';
@@ -685,7 +688,7 @@ function directedScene({ doc, index, style, direction, refs = 0, shot, shots, cu
   const name = (id: string) => doc.entities?.find(e => e.id === id)?.name ?? id;
   return [
     `# Scene ${pad2(index + 1)} of ${doc.scenes.length}: ${s.title}`,
-    `d = ${d} s. It opens on a ${transitionOf(s)} transition, drawn for you.${s.hero ? ' A hero shot: make it the most striking scene of the video.' : ''}`,
+    `d = ${d} s. It opens on a ${transitionOf(s, shot)} transition, drawn for you.${s.hero ? ' A hero shot: make it the most striking scene of the video.' : ''}`,
     `## What it explains
 ${[s.purpose && `Purpose: ${s.purpose}`, s.establishes?.length && `Establishes: ${s.establishes.join('; ')}`, `Narration over it (not to put on screen): ${narrationLine(s.narration)}`].filter(Boolean).join('\n')}
 Beats (seconds into the scene), each staged as directed:
@@ -719,7 +722,7 @@ export function scenePrompt({ doc, index, style, direction, current, keepBlockin
   if (shot) return directedScene({ doc, index, style, direction, refs, shot, shots: shots!, ...(current && { current }) });
   return [
     `# Scene ${pad2(index + 1)} of ${doc.scenes.length}: ${s.title}`,
-    `d = ${d} s. It opens on a ${transitionOf(s)} transition, drawn for you.${s.hero ? ' A hero shot: make it the most striking scene of the video.' : ''}`,
+    `d = ${d} s. It opens on a ${transitionOf(s, shots?.[s.id])} transition, drawn for you.${s.hero ? ' A hero shot: make it the most striking scene of the video.' : ''}`,
     `## The storyboard for it
 Camera: ${[s.camera.shot, s.camera.angle, s.camera.move].filter(Boolean).join(' · ')}
 ${beats.length ? `Beats (seconds into the scene):\n${cueLines(beats)}` : `Visuals:\n${s.visuals.map(v => `- ${v}`).join('\n')}`}
@@ -825,7 +828,7 @@ const JOINED: Partial<Record<Transition, string>> = {
  * frame of the scene before and the first frame of this one. Only the opening changes.
  */
 export function connectPrompt({ doc, index, style, code, before, pictures = true, shots, note, revisedBefore }: ConnectPromptInput): string {
-  const s = doc.scenes[index], prev = doc.scenes[index - 1], closes = shots?.[prev.id]?.closes, opens = shots?.[s.id]?.opens;
+  const s = doc.scenes[index], prev = doc.scenes[index - 1], closes = shots?.[prev.id]?.closes, opens = shots?.[s.id]?.opens, tr = transitionOf(s, shots?.[s.id]);
   return [
     `# Connecting scene ${pad2(index + 1)} (${s.title}) to scene ${pad2(index)} (${prev.title})`,
     `Each scene was drawn on its own. ${pictures ? `The two pictures attached are the last frame of scene ${pad2(index)} and the first frame of scene ${pad2(index + 1)} as drawn now.` : `Read both scenes' code below for where everything is at the end of scene ${pad2(index)} and at the start of scene ${pad2(index + 1)}.`} Make the cut between them read as one video.`,
@@ -835,7 +838,7 @@ export function connectPrompt({ doc, index, style, code, before, pictures = true
     `## What to change
 - Anything both scenes show (the same object, label or row of cells) starts this scene where the scene before left it: the same place, size, colour and state. Where it moves on, it moves from there.
 - What the scene before shows and this one does not leaves at the cut or within the opening; what is new enters as this scene's beats say.
-- Keep the transition into this scene (${transitionOf(s)}, drawn for you) and every beat at its time.${JOINED[transitionOf(s)] ? ` ${JOINED[transitionOf(s)]}` : ''} Change only the opening, without delaying a cue or animating over a hold. The accepted plan below wins if either drawing contradicts it; do not carry a mistake forward for continuity.`,
+- Keep the transition into this scene (${tr}, drawn for you) and every beat at its time.${JOINED[tr] ? ` ${JOINED[tr]}` : ''} Change only the opening, without delaying a cue or animating over a hold. The accepted plan below wins if either drawing contradicts it; do not carry a mistake forward for continuity.`,
     `## Accepted scene constraints
 Narration: ${narrationLine(s.narration)}
 Beats: ${JSON.stringify(beatsOf(s))}
