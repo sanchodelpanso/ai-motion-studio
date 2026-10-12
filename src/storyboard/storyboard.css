@@ -2386,3 +2386,31 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .fader input[type="range"] { width: 100%; accent-color: var(--cyan); }
 .sb .fader-value { font: 11.5px var(--mono); color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
 .sb .cut-summary .check { margin: 4px 0 6px; }
+/* Editing on the timeline: sentences with trim handles, pauses with a handle at their end, the selection. */
+.sb .editor-item.clip { cursor: grab; touch-action: none; }
+.sb .editor-item.clip.edited { border-color: color-mix(in oklab, var(--cyan) 75%, transparent); }
+.sb .editor-item.clip.selected { border: 1.5px solid var(--cyan); box-shadow: 0 0 0 1px color-mix(in oklab, var(--cyan) 35%, transparent); }
+.sb .editor-item.clip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.sb .editor-handle { position: absolute; top: 0; bottom: 0; width: 6px; cursor: ew-resize; z-index: 1; }
+.sb .editor-handle.in { left: 0; }
+.sb .editor-handle.out { right: 0; }
+.sb .editor-item.clip.selected .editor-handle, .sb .editor-item.clip:hover .editor-handle { background: color-mix(in oklab, var(--cyan) 35%, transparent); }
+.sb .editor-gap { position: absolute; top: 1px; height: 56px; min-width: 3px; box-sizing: border-box; z-index: 1; cursor: pointer; touch-action: none; }
+.sb .editor-gap:hover { background: color-mix(in oklab, var(--amber) 14%, transparent); }
+.sb .editor-gap.edited { border-top: 2px solid var(--cyan); }
+.sb .editor-gap.selected { outline: 1.5px solid var(--amber); outline-offset: -1px; background: color-mix(in oklab, var(--amber) 16%, transparent); }
+.sb .editor-gap .editor-handle.out { right: -3px; }
+.sb .editor-gap:hover .editor-handle, .sb .editor-gap.selected .editor-handle { background: color-mix(in oklab, var(--amber) 55%, transparent); }
+.sb .editor-history { display: inline-flex; gap: 2px; }
+.sb .editor-history button.quiet { width: 30px; padding: 0; font-size: 15px; }
+/* The Inspector for what is selected. */
+.sb .cut-summary .back { margin: 0 0 8px; padding: 0 6px; font-size: 12px; }
+.sb .cut-summary .said { margin: 4px 0 10px; font-size: 13.5px; line-height: 1.45; color: var(--text); }
+.sb .cut-summary .hint.warn { color: var(--amber); }
+.sb .cut-summary .gap-list, .sb .cut-summary .takes { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 2px; }
+.sb .cut-summary .gap-list button { width: 100%; justify-content: flex-start; text-align: left; font: 12px var(--mono); }
+.sb .cut-summary .takes li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 28px auto; align-items: center; gap: 4px; padding: 2px 4px; border-radius: 6px; font-size: 12.5px; }
+.sb .cut-summary .takes li.on { background: color-mix(in oklab, var(--cyan) 12%, transparent); }
+.sb .cut-summary .takes button { padding: 0 6px; height: 24px; }
+/* On a wide screen the Editor makes room for its Inspector rather than being covered by it: the timeline stays whole. */
+@media (min-width: 1180px) { .sb .workspace-content.editor-docked { padding-right: 530px; } }

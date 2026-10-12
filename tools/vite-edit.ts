@@ -1,9 +1,14 @@
 import type { ServerResponse } from 'node:http';
+import path from 'node:path';
 import type { Plugin } from 'vite';
 import { analyseBoard } from './audio-analysis.ts';
-import { updateStoryboard } from './storyboard-store.ts';
+import { commitCut, takeOf, touchesVoice } from './edit-commit.ts';
+import { serveFile } from './serve-file.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
+import { boardVoiceDir, readVoiceManifest } from './voice.ts';
+import { clipTakes, starTake, takeFiles } from './voice-eleven.ts';
 import { applyEditOps, type EditOp } from '../src/editor/ops.ts';
+import { existsSync } from 'node:fs';
 
 const reply = (res: ServerResponse, status: number, body: unknown) => {
   res.statusCode = status;
@@ -12,13 +17,26 @@ const reply = (res: ServerResponse, status: number, body: unknown) => {
   res.end(JSON.stringify(body));
 };
 const BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
+const CLIP = /^[a-z0-9][a-z0-9_-]{0,150}$/i;
+
+/** An ElevenLabs clip of the board's voice-over, whose takes are kept. */
+async function elevenClip(board: string, id: string) {
+  const clip = (await readVoiceManifest(boardVoiceDir(board)))?.clips.find(c => c.id === id);
+  if (!clip) throw Object.assign(new Error('That sentence has not been spoken yet.'), { status: 404 });
+  return clip;
+}
 
 /**
  * The Editor's server side (docs/editor-implementation-plan.md).
- *   GET /api/edit/analysis/<board>   every audio file of the board analysed: waveform, pauses, words, loudness.
- *                                    Files not analysed yet are started in the background and counted as pending;
- *                                    the page asks again until none are.
- *   POST /api/edit/ops/<board>       {ops: [...]} edits to the cut (src/editor/ops.ts); returns the board as saved.
+ *   GET /api/edit/analysis/<board>           every audio file of the board analysed: waveform, pauses, words,
+ *                                            loudness. Files not analysed yet are started in the background and
+ *                                            counted as pending; the page asks again until none are.
+ *   POST /api/edit/ops/<board>               {ops: [...]} edits to the cut (src/editor/ops.ts), committed with the
+ *                                            layout and voice track they make (tools/edit-commit.ts); returns
+ *                                            {doc, voice}, the board and its voice-over as saved.
+ *   GET /api/edit/takes/<board>/<clip>       the takes of an ElevenLabs sentence kept in the cache.
+ *   GET /api/edit/takes/<board>/<clip>/<n>   one of them, to listen to.
+ *   POST /api/edit/takes/<board>/<clip>      {take, starred} keeps a take for good, or lets it go.
  */
 export function editApi(): Plugin {
   return {
@@ -41,14 +59,33 @@ export function editApi(): Plugin {
             if (!BOARD.test(board)) return reply(res, 400, { error: 'Say which storyboard.' });
             const body = JSON.parse(await readBody(req)) as { ops?: unknown };
             if (!Array.isArray(body.ops) || !body.ops.length || body.ops.length > 500) return reply(res, 400, { error: 'Send the edits as {ops: [...]}, at most 500 at a time.' });
-            const saved = await updateStoryboard(board, doc => {
-              if (!doc) throw Object.assign(new Error(`No storyboard "${board}".`), { status: 404 });
+            const ops = body.ops as EditOp[];
+            return reply(res, 200, await commitCut(board, doc => {
               let edit;
-              try { edit = applyEditOps(doc.edit, body.ops as EditOp[]); } catch (e) { throw Object.assign(e as Error, { status: 400 }); }
+              try { edit = applyEditOps(doc.edit, ops); } catch (e) { throw Object.assign(e as Error, { status: 400 }); }
               const { edit: _, ...rest } = doc;
               return edit ? { ...rest, edit } : rest;
-            });
-            return reply(res, 200, saved.doc);
+            }, { voice: touchesVoice(ops) }));
+          }
+          const takes = /^\/api\/edit\/takes\/([^/]+)\/([^/]+)(?:\/(\d{1,3}))?$/.exec(url);
+          if (takes) {
+            const board = decodeURIComponent(takes[1]), id = decodeURIComponent(takes[2]);
+            if (!BOARD.test(board) || !CLIP.test(id)) return reply(res, 400, { error: 'Say which sentence.' });
+            const clip = await elevenClip(board, id), cache = path.join(boardVoiceDir(board), 'cache');
+            if (clip.engine !== 'elevenlabs') return reply(res, req.method === 'GET' && !takes[3] ? 200 : 400, req.method === 'GET' && !takes[3] ? { takes: [], current: 0 } : { error: 'Only ElevenLabs sentences keep takes.' });
+            if (req.method === 'GET' && takes[3]) {
+              const file = takeFiles(cache, takeOf(clip), Number(takes[3])).wav;
+              if (!existsSync(file)) return reply(res, 404, { error: 'That take is no longer kept.' });
+              return await serveFile(req, res, file, 'audio/wav');
+            }
+            if (req.method === 'GET') return reply(res, 200, { takes: await clipTakes(cache, takeOf(clip)), current: clip.take ?? 0 });
+            if (req.method === 'POST' && !takes[3]) {
+              const body = JSON.parse(await readBody(req)) as { take?: unknown; starred?: unknown };
+              if (!Number.isInteger(body.take) || (body.take as number) < 0 || typeof body.starred !== 'boolean') return reply(res, 400, { error: 'Send {take, starred}.' });
+              if (!existsSync(takeFiles(cache, takeOf(clip), body.take as number).wav)) return reply(res, 404, { error: 'That take is no longer kept.' });
+              await starTake(cache, takeOf(clip), body.take as number, body.starred);
+              return reply(res, 200, { takes: await clipTakes(cache, takeOf(clip)), current: clip.take ?? 0 });
+            }
           }
           reply(res, 404, { error: 'Not found' });
         } catch (e) {

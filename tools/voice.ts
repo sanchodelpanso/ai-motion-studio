@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { DEFAULT_ELEVEN, DEFAULT_VOICES, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, deliveryOf, elevenKey, engineOf, modelOf, previewTextOf, sameVoice, type VoiceEngine, type VoiceIdentity } from '../src/voice/engines.ts';
-import { elevenCacheKey, elevenProblems, pruneTakes, speakEleven } from './voice-eleven.ts';
+import { elevenCacheKey, elevenProblems, nextTake, pruneTakes, speakEleven } from './voice-eleven.ts';
 import { decodeWav, encodeWav, mixClips } from './wav.ts';
 // Speaks a voice-over script with Kokoro-82M, Qwen3-TTS on MLX, or Silero TTS.
 import { spawn } from 'node:child_process';
@@ -131,14 +131,15 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
     if (engine === 'elevenlabs') {
       // Sentences of the same scene are each other's context; a new take of one gets the next seed.
       const all = run.script.clips, sceneOf = (id: string) => id.includes('__') ? id.split('__')[0] : '';
-      const takes = new Map<string, number>();
-      const asked = clips.map(c => {
+      const takes = new Map<string, number>(), cache = path.join(run.out, 'cache');
+      const asked = await Promise.all(clips.map(async c => {
         const at = all.findIndex(x => x.id === c.id), near = (x?: VoiceClip) => x && sceneOf(x.id) === sceneOf(c.id) ? say(x) : undefined;
         const old = previous?.clips.find(x => x.id === c.id);
-        const take = run.newTake?.includes(c.id) ? (old?.take ?? 0) + 1 : old && old.text === say(c) ? old.take ?? 0 : 0;
+        const take = run.newTake?.includes(c.id) ? await nextTake(cache, { id: c.id, text: say(c), speed: speed * (c.speed ?? 1), voice, model, settings: eleven! }, old?.take ?? 0)
+          : old && old.text === say(c) ? old.take ?? 0 : 0;
         takes.set(c.id, take);
         return { id: c.id, text: say(c), speed: speed * (c.speed ?? 1), take, previous: near(all[at - 1]), next: near(all[at + 1]) };
-      });
+      }));
       await speakEleven({ voice, model, settings: eleven!, clips: asked, out: staging, cache: path.join(run.out, 'cache'), budget: run.budget, signal: run.signal, onClip: e => {
         const c = byId.get(e.id)!;
         const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: e.seconds, speed: speed * (c.speed ?? 1), voice, engine, model, text: say(c), file: clipFile(c.id),
@@ -236,12 +237,20 @@ let job: (VoiceJob & { controller: AbortController }) | null = null;
 let last: VoiceDone | null = null;
 const publicJob = ({ controller: _, ...rest }: VoiceJob & { controller: AbortController }): VoiceJob => ({ ...rest, done: [...rest.done] });
 
-export function startVoiceJob(board: string, run: Omit<VoiceRun, 'out' | 'name' | 'signal' | 'onClip'>, onDone?: () => void, preview?: { out: string; name: string }): VoiceJob {
+/**
+ * Starts speaking a board's voice-over in the background. `after` runs once it is spoken, as part of the job, so the
+ * page sees the job end only when it is done too (the Editor lays its edits out on the new audio there).
+ */
+export function startVoiceJob(board: string, run: Omit<VoiceRun, 'out' | 'name' | 'signal' | 'onClip'>, onDone?: () => void, preview?: { out: string; name: string }, after?: () => Promise<void>): VoiceJob {
   if (job) throw Object.assign(new Error(`The voice-over for "${job.board}" is being spoken. Wait for it or stop it.`), { status: 409 });
   const current = { kind: preview ? 'preview' as const : 'narration' as const, id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, board, started: Date.now(), total: (run.clips ?? run.script.clips).length, done: [] as SpokenClip[], controller: new AbortController() };
   job = current;
   hold(runVoice({ ...run, out: preview?.out ?? boardVoiceDir(board), name: preview?.name ?? board, signal: current.controller.signal, onClip: c => current.done.push(c) })
-    .then(() => { last = { id: current.id, board, finished: Date.now() }; },
+    .then(async () => {
+      // The voice is spoken whatever happens after it: a failure there is reported, not the run's.
+      await after?.().catch(e => console.error(`[voice] ${board}: ${(e as Error).message}`));
+      last = { id: current.id, board, finished: Date.now() };
+    },
       e => { last = { id: current.id, board, finished: Date.now(), error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message }; })
     .finally(() => { if (job === current) job = null; onDone?.(); }));
   return publicJob(current);

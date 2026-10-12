@@ -8,6 +8,7 @@ import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import type { VoiceStatus } from '../src/voice/api.ts';
 import { measuredVoiceRun } from './voice-timing.ts';
+import { afterVoiceRun } from './edit-commit.ts';
 import { boardVoiceScript, narrationClipId, voiceSource } from '../src/storyboard/narration.ts';
 import { pickClips } from '../src/voice/script.ts';
 import { serveFile } from './serve-file.ts';
@@ -114,7 +115,7 @@ export function voiceApi(): Plugin {
             const { voice, speed, fit, numbers, engine, instructions, model, eleven } = doc.voice ?? { voice: DEFAULT_VOICE, speed: 1, fit: undefined, numbers: true, engine: undefined, instructions: undefined, model: undefined, eleven: undefined };
             if (body.newTake?.length && !clips) clips = pickClips(script.clips, body.newTake);
             return reply(res, 202, startVoiceJob(doc.id, { script, clips, voice, speed, fit, numbers, engine, instructions, model, eleven, budget: body.budget, newTake: body.newTake,
-              ...(voiceSource(doc) === 'narration' && { timing: measuredVoiceRun(doc) }) }));
+              ...(voiceSource(doc) === 'narration' && { timing: measuredVoiceRun(doc) }) }, undefined, undefined, () => afterVoiceRun(doc.id, body.newTake)));
           }
           const file = /^\/api\/voice\/([^/]+)\/([^/]+)$/.exec(url);
           if (file && (req.method === 'GET' || req.method === 'HEAD')) {

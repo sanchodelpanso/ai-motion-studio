@@ -49,15 +49,16 @@ test('every stored storyboard resolves, unedited, to the cut it played before th
   }
 });
 
-test('the voice plays clip by clip where the track had them, and only while it matches the cut', () => {
+test('the voice plays clip by clip where the track had them, and only where it still matches the cut', () => {
   const { doc, manifest } = voiced(), p = resolveProgram(doc, { voice: manifest });
   assert.equal(p.voice.length, 6);
   assert.deepEqual(p.voice.map(v => v.start), manifest.clips.map(c => c.start));
   assert.ok(p.voice.every(v => v.srcIn === 0 && v.srcOut === 1.5 && v.gain === 0 && v.fadeIn === 0 && v.fadeOut === 0));
   assert.equal(p.versions.voice, 7);
-  const reworded = structuredClone(doc);
-  (reworded.scenes[0].narration[0] as { say: string }).say = 'Something else.';
-  assert.deepEqual(resolveProgram(reworded, { voice: manifest }).voice, []);
+  // A sentence reworded since it was spoken drops out with the rest of its scene (laid out for the old words); the
+  // other scenes still play.
+  const reworded = { ...doc, scenes: doc.scenes.map((s, i) => i ? s : { ...s, narration: s.narration.map((n, k) => k ? n : { ...n, say: 'Something else.' }) }) };
+  assert.deepEqual(resolveProgram(reworded, { voice: manifest }).voice.map(v => v.clip), ['second__m1', 'second__m3', 'second__m4']);
 });
 
 test('unedited music loops from the start under the whole video at the manifest\'s level', () => {
@@ -72,7 +73,8 @@ test('edits move, trim, fade and level clips, set buses and turn ducking on', ()
   assert.deepEqual(editErrors(edit), []);
   const p = resolveProgram({ ...doc, edit }, { voice: manifest, sound: { ...sound, effects: [{ id: 'first-0', scene: 'first', cue: 0, at: doc.scenes[0].start + 1, text: 'Click', prompt: 'click', file: 'fx/click.mp3', model: 'm', built: 1 }] } });
   const piece = p.voice.find(v => v.clip === id)!;
-  assert.deepEqual({ ...piece, start: +piece.start.toFixed(3) }, { clip: id, file: `clip-${id}.wav`, start: +(manifest.clips[1].start + 0.35).toFixed(3), srcIn: 0.1, srcOut: 1.3, gain: -3, fadeIn: 0.05, fadeOut: 0.1 });
+  // A laid-out board plays a trimmed clip from where the clip starts: the layout (layoutCut) moves up what follows.
+  assert.deepEqual({ ...piece, start: +piece.start.toFixed(3) }, { clip: id, file: `clip-${id}.wav`, start: +(manifest.clips[1].start + 0.25).toFixed(3), srcIn: 0.1, srcOut: 1.3, gain: -3, fadeIn: 0.05, fadeOut: 0.1 });
   assert.equal(p.buses.voice, -2);
   assert.equal(p.buses.music, -18);
   assert.ok(Math.abs(fromDb(p.buses.effects) - 0.75) < 1e-12);

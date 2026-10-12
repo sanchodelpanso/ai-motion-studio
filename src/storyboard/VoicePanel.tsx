@@ -4,7 +4,7 @@ import { ElevenVoiceSettings, approveCharacters } from './ElevenVoice.tsx';
 import VoiceSection from './VoiceSection.tsx';
 import { clipMatches, voiceTrackMatches } from './voice-timing.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { voiceApi, voiceUrl, type SpokenClip, type VoiceStatus } from '../voice/api.ts';
+import { trackVersion, voiceApi, voiceUrl, type SpokenClip, type VoiceStatus } from '../voice/api.ts';
 import { formatClips, formatTimecode, parseVoiceScript, speakable, wordsPerMinute, type VoiceClip, type VoiceScript } from '../voice/script.ts';
 import { narrationClipId, narrationScript, voiceSource } from './narration.ts';
 import { pad2, timecode, type StoryboardDoc, type StoryboardPatch, type VoiceSettings, type VoiceSource } from './types.ts';
@@ -139,7 +139,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
     const key = `section:${id}`;
     if (playing === key) { setPlaying(null); return; }
     if (!manifest?.track) return;
-    const a = new Audio(voiceUrl(doc.id, manifest.track, manifest.built));
+    const a = new Audio(voiceUrl(doc.id, manifest.track, trackVersion(manifest)));
     const done = () => { a.pause(); if (audio.current === a) setPlaying(null); };
     a.onloadedmetadata = () => { if (audio.current !== a) return; a.currentTime = start; a.play().catch(e => { done(); setError((e as Error).message); }); };
     a.onplay = () => {
@@ -320,8 +320,8 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
           {last?.error && !job && <p className="error">{last.error}</p>}
           {manifest?.track && !job && (
             <div className="track-out">
-              <audio controls preload="none" onPlay={e => { if (audio.current !== e.currentTarget) audio.current?.pause(); audio.current = e.currentTarget; setPlaying('track'); }} src={voiceUrl(doc.id, manifest.track, manifest.built)} aria-label={tr('The whole voice-over')} />
-              <a href={voiceUrl(doc.id, manifest.track, manifest.built)} download={`${doc.id}-voice-over.wav`}>{tr('Download WAV')}</a>
+              <audio controls preload="none" onPlay={e => { if (audio.current !== e.currentTarget) audio.current?.pause(); audio.current = e.currentTarget; setPlaying('track'); }} src={voiceUrl(doc.id, manifest.track, trackVersion(manifest))} aria-label={tr('The whole voice-over')} />
+              <a href={voiceUrl(doc.id, manifest.track, trackVersion(manifest))} download={`${doc.id}-voice-over.wav`}>{tr('Download WAV')}</a>
             </div>
           )}
           {manifest?.track && !job && !voiceTrackMatches(doc, manifest) && <p className="hint">{tr('The full track is out of date or incomplete. Generate the changed sections before previewing or exporting with narration.')}</p>}

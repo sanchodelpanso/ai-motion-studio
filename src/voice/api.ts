@@ -1,5 +1,6 @@
 import type { ElevenSettings, VoiceEngine, VoiceIdentity } from './engines.ts';
 import type { NarrationItem } from '../storyboard/types.ts';
+import type { Silence } from '../editor/analysis.ts';
 // The storyboard page's side of /api/voice (speaking the voice-over with Kokoro in the dev server) and
 // /api/video (muxing the frames the page encodes with that voice-over into an MP4).
 
@@ -22,6 +23,8 @@ export interface SpokenClip {
   eleven?: ElevenSettings;
   take?: number;
   aligned?: boolean;
+  /** The pauses inside its audio, from the audio analysis: where the Editor's pause edits cut it (src/editor/cut.ts). */
+  silences?: Silence[];
 }
 
 export interface VoiceManifest {
@@ -29,10 +32,15 @@ export interface VoiceManifest {
   model: string;
   /** The whole voice-over, every clip at its start time. */
   track?: string;
-  /** When the track was last built (epoch ms). */
+  /** When its clips last changed (epoch ms): spoken, or a take picked. */
   built?: number;
+  /** When the track was last mixed again from the cut alone, its clips unchanged (the Editor's edits). */
+  mixed?: number;
   clips: SpokenClip[];
 }
+
+/** The version of the whole track, for its URL: it changes whenever the track is written again. */
+export const trackVersion = (manifest: Pick<VoiceManifest, 'built' | 'mixed'>) => Math.max(manifest.built ?? 0, manifest.mixed ?? 0) || undefined;
 
 export interface VoiceJob { kind?: 'narration' | 'preview'; id: string; board: string; started: number; total: number; done: SpokenClip[] }
 export interface VoiceDone { id: string; board: string; finished: number; error?: string }

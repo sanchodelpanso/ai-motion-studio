@@ -5,7 +5,10 @@
 import { currentSoundEffects, type SoundManifest } from '../sound/api.ts';
 import type { VoiceManifest } from '../voice/api.ts';
 import { DEFAULT_DUCK, EDIT_BUSES, durationOf, type DuckSettings, type EditBus, type StoryboardDoc } from '../storyboard/types.ts';
-import { voiceTrackMatches } from '../storyboard/voice-timing.ts';
+import { matchingClips } from '../storyboard/voice-timing.ts';
+import { voiceSource } from '../storyboard/narration.ts';
+import { cutClip, type ClipGap } from './cut.ts';
+import { MICRO_FADE } from './envelope.ts';
 
 /** A scene's place in the cut, and its clock: [timeline seconds into the scene, source seconds] points. */
 export interface ProgramScene { scene: string; start: number; end: number; clock: [number, number][] }
@@ -14,11 +17,15 @@ export interface VoicePiece { clip: string; file: string; start: number; srcIn: 
 export interface MusicPiece { cue: string; file: string; start: number; end: number; srcIn: number; loop: boolean; gain: number; fadeIn: number; fadeOut: number; duck: boolean }
 /** A sound effect; without srcOut it plays to the end of its file. */
 export interface EffectPiece { id: string; file: string; start: number; srcIn: number; srcOut?: number; gain: number }
+/** A voice clip as a whole: where it starts playing, for how long, and the pauses inside it as they play. */
+export interface VoiceClipPlacement { clip: string; file: string; start: number; length: number; seconds: number; gaps: ClipGap[]; unmatched: string[] }
 
 export interface Program {
   duration: number;
   scenes: ProgramScene[];
   voice: VoicePiece[];
+  /** The clips the voice pieces are cut from, one to a clip. */
+  clips: VoiceClipPlacement[];
   music: MusicPiece[];
   effects: EffectPiece[];
   /** dB. */
@@ -51,13 +58,25 @@ export function resolveProgram(doc: StoryboardDoc, sources: ProgramSources = {})
 
   const scenes: ProgramScene[] = doc.scenes.map(s => ({ scene: s.id, start: s.start, end: s.end, clock: [[0, 0], [durationOf(s), durationOf(s)]] }));
 
-  // The voice plays only when its clips still line up with the cut, as the track did before the Editor.
-  const spoken = voice && voiceTrackMatches(doc, voice, { settings: false }) ? voice.clips : [];
+  // The voice plays clip by clip where it still lines up with the cut: a sentence reworded since it was spoken drops
+  // out with its scene until it is spoken again, and the rest plays on.
+  const spoken = matchingClips(doc, voice);
+  // A laid-out board starts a trimmed clip where the clip starts (what follows moves up); a script's clips keep their
+  // place, so a trimmed start leaves silence before it.
+  const laidOut = voiceSource(doc) === 'narration';
+  const clips: VoiceClipPlacement[] = [];
   const voicePieces = spoken.flatMap((clip): VoicePiece[] => {
     const e = edit?.clips?.[clip.id] ?? {};
-    const srcIn = Math.min(e.trimIn ?? 0, clip.seconds), srcOut = Math.max(srcIn, clip.seconds - (e.trimOut ?? 0));
-    if (srcOut - srcIn <= 0) return [];
-    return [{ clip: clip.id, file: clip.file, start: ms(clip.start + (e.offset ?? 0) + srcIn), srcIn, srcOut, gain: e.gain ?? 0, fadeIn: e.fadeIn ?? 0, fadeOut: e.fadeOut ?? 0 }];
+    const cut = cutClip(clip.seconds, e, clip.silences), start = clip.start + (e.offset ?? 0) + (laidOut ? 0 : Math.min(e.trimIn ?? 0, clip.seconds));
+    if (cut.length <= 0) return [];
+    clips.push({ clip: clip.id, file: clip.file, start: ms(start), length: ms(cut.length), seconds: clip.seconds, gaps: cut.gaps, unmatched: cut.unmatched });
+    const last = cut.pieces.length - 1;
+    return cut.pieces.map((p, k) => ({
+      clip: clip.id, file: clip.file, start: ms(start + p.at), srcIn: p.srcIn, srcOut: p.srcOut, gain: e.gain ?? 0,
+      // The clip's own fades at its ends. A cut inside it, or a trim into it, fades over a few milliseconds so it never clicks.
+      fadeIn: k === 0 ? Math.max(e.fadeIn ?? 0, p.srcIn > 0 ? MICRO_FADE : 0) : MICRO_FADE,
+      fadeOut: k === last ? Math.max(e.fadeOut ?? 0, p.srcOut < clip.seconds ? MICRO_FADE : 0) : MICRO_FADE,
+    }));
   });
 
   // Unedited, the board's one music track loops from the start under the whole video.
@@ -73,7 +92,7 @@ export function resolveProgram(doc: StoryboardDoc, sources: ProgramSources = {})
   });
 
   return {
-    duration: doc.duration, scenes, voice: voicePieces, music, effects, buses, levelsBefore,
+    duration: doc.duration, scenes, voice: voicePieces, clips, music, effects, buses, levelsBefore,
     duck: edit?.duck ?? { ...DEFAULT_DUCK, on: !!edit },
     edited: !!edit,
     versions: { voice: voice?.built, sound: sound?.built },

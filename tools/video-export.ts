@@ -7,7 +7,7 @@ import { mkdir, mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import type { IncomingMessage } from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import type { VideoFile, VideoRequest } from '../src/voice/api.ts';
+import { trackVersion, type VideoFile, type VideoRequest } from '../src/voice/api.ts';
 import { boardVoiceScript } from '../src/storyboard/narration.ts';
 import { subtitleCues, toSrt } from '../src/voice/subtitles.ts';
 import { RENDERS_DIR } from './scene-store.ts';
@@ -65,7 +65,7 @@ export async function startVideo(request: VideoRequest): Promise<{ id: string }>
     if (request.volume !== undefined && !(request.volume >= 0 && request.volume <= 2)) throw fail(400, 'The voice-over volume must be 0 to 2.');
     const manifest = await readVoiceManifest(boardVoiceDir(request.board));
     if (!voiceTrackMatches(doc, manifest, { settings: false })) throw fail(400, 'Generate the current narration before exporting with voice-over.');
-    voiceBuilt = manifest?.built;
+    voiceBuilt = manifest ? trackVersion(manifest) : undefined;
   }
   let soundBuilt: number | undefined;
   if (request.music || request.effects) {
@@ -130,7 +130,7 @@ export async function finishVideo(id: string): Promise<VideoFile> {
     const voiceDir = boardVoiceDir(r.board);
     const manifest = await readVoiceManifest(voiceDir);
     const currentDoc = await readStoryboard(r.board);
-    if ((r.volume !== undefined || r.subtitles) && (!voiceTrackMatches(currentDoc, manifest, { settings: false }) || manifest?.built !== s.voiceBuilt || JSON.stringify(currentDoc) !== s.boardVersion)) throw fail(409, 'The voice-over no longer matches this edit. Regenerate it before exporting.');
+    if ((r.volume !== undefined || r.subtitles) && (!voiceTrackMatches(currentDoc, manifest, { settings: false }) || (manifest ? trackVersion(manifest) : undefined) !== s.voiceBuilt || JSON.stringify(currentDoc) !== s.boardVersion)) throw fail(409, 'The voice-over no longer matches this edit. Regenerate it before exporting.');
     if (r.volume !== undefined && manifest?.track) {
       inputs.push('-ss', r.from.toFixed(3), '-t', duration.toFixed(3), '-i', path.join(voiceDir, manifest.track));
       filters.push(`[${inputIndex}:a]volume=${r.volume}[voice]`); audio.push('[voice]'); inputIndex++;

@@ -4,12 +4,16 @@
 // when something changes; scenes, cues, clips and notes are elements over it, each with its name for a tooltip.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject, type PointerEvent as ReactPointerEvent, type Ref } from 'react';
 import { tr } from '../i18n/index.ts';
-import { beatsOf, pad2, timecodeTenths, type StoryboardDoc } from '../storyboard/types.ts';
+import { beatsOf, isPause, pad2, timecodeTenths, type StoryboardDoc } from '../storyboard/types.ts';
 import { narrationScript, voiceSource } from '../storyboard/narration.ts';
 import { readUI, writeUI } from '../storyboard/ui-state.tsx';
-import type { Program } from './program.ts';
-import { decodePeaks, innerSilences, levelFor, type AudioAnalysis, type BoardAnalysis, type PeakLevel } from './analysis.ts';
-import { clampZoom, columnPeaks, fitZoom, frameTimecode, layoutGaps, maxZoom, rulerStep, scrollFor, sliderFromZoom, zoomFromSlider } from './timeline-math.ts';
+import type { Program, VoiceClipPlacement } from './program.ts';
+import { decodePeaks, levelFor, type AudioAnalysis, type BoardAnalysis, type PeakLevel } from './analysis.ts';
+import { clipParts, layoutSilences, type ClipGap, type LayoutSilence } from './cut.ts';
+import type { EditCut } from './Inspector.tsx';
+import type { EditOp } from './ops.ts';
+import type { Selection } from './useCut.ts';
+import { clampZoom, columnPeaks, fitZoom, frameTimecode, maxZoom, rulerStep, scrollFor, sliderFromZoom, zoomFromSlider } from './timeline-math.ts';
 
 /** The lanes, top to bottom, and how tall each is. The ruler is drawn; the others hold items. */
 const LANES = [
@@ -37,9 +41,27 @@ const alpha = (hex: string, a: number) => { const n = parseInt(hex.trim().replac
 
 interface View { pps: number; t: number }
 
-export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead, clock, follow, time }: {
+const ms3 = (n: number) => Math.round(n * 1000) / 1000;
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+/** The silence of the layout just before a sentence: what dragging the sentence along the timeline lengthens or shortens. */
+export function silenceBefore(doc: StoryboardDoc, silences: LayoutSilence[], clip: string): { scene: string; key: string; seconds: number } | null {
+  const { scene: id, part } = clipParts(clip), scene = doc.scenes.find(s => s.id === id);
+  const k = scene?.narration.findIndex(n => n.id === part) ?? -1;
+  if (!scene || k < 0) return null;
+  const prev = scene.narration[k - 1], key = !prev ? 'lead' : isPause(prev) ? prev.id : `breath:${prev.id}`;
+  const s = silences.find(x => x.scene === id && x.key === key);
+  return { scene: id, key, seconds: s ? s.end - s.start : 0 };
+}
+
+export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead, clock, follow, time, selected, onSelect, onEdit, onCancelEdit }: {
   doc: StoryboardDoc; program: Program; analysis: BoardAnalysis | null; index: number;
   onSeek(t: number): void;
+  selected: Selection | null;
+  onSelect(selection: Selection | null): void;
+  /** Edits from dragging a handle: previewed while it moves, saved when it is let go. */
+  onEdit: EditCut;
+  onCancelEdit(): void;
   /** Moved by the player's loop, as are the clock readout and the scroll that follows the playhead. */
   playhead: Ref<HTMLDivElement>;
   clock: Ref<HTMLSpanElement>;
@@ -54,11 +76,9 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   const zoom = pps ? clampZoom(pps, width, d) : fit;
   /** Where to scroll once the content is drawn at the zoom the scroll was worked out for. */
   const pendingScroll = useRef<{ scroll: number; zoom: number } | null>(null);
-  const live = useRef({ zoom, doc, program, analysis, width });
-  live.current = { zoom, doc, program, analysis, width };
-  const gaps = useMemo(() => layoutGaps(doc, program), [doc, program]);
-  const gapsRef = useRef(gaps);
-  gapsRef.current = gaps;
+  const silences = useMemo(() => layoutSilences(doc), [doc]);
+  const live = useRef({ zoom, doc, program, analysis, width, silences, selected });
+  live.current = { zoom, doc, program, analysis, width, silences, selected };
 
   // ---- drawing, on demand ----
   const frame = useRef(0);
@@ -97,26 +117,29 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
       ctx.fillStyle = C.faint; ctx.fillText(frameTimecode(t, frames), at + 3, 2);
     }
 
-    // Voice: each clip's waveform, its pauses shaded with their length, and its words underneath when zoomed in.
+    // Voice: the layout's silences and each clip's pauses shaded with their length (as edited: what plays), each
+    // piece's waveform, and its words underneath when zoomed in.
     const vy = TOP.voice + 2, wh = WAVE - 4;
-    for (const g of gapsRef.current) {
-      if (g.end < t0 || g.start > t1) continue;
-      ctx.fillStyle = g.kind === 'pause' ? alpha(C.amber, 0.16) : g.kind === 'breath' ? alpha(C.muted, 0.1) : alpha(C.muted, 0.05);
-      ctx.fillRect(x(g.start), vy, (g.end - g.start) * zoom, wh);
-      if (g.kind === 'pause' || zoom >= WORD_GAPS) label(ctx, `${Math.round((g.end - g.start) * 1000)} ms`, x(g.start), (g.end - g.start) * zoom, vy + wh - 13, g.kind === 'pause' ? C.amber : C.muted);
+    const shade = (from: number, to: number, fill: string, text: string, color: string, show: boolean) => {
+      if (to < t0 || from > t1) return;
+      ctx.fillStyle = fill;
+      ctx.fillRect(x(from), vy, (to - from) * zoom, wh);
+      if (show) label(ctx, text, x(from), (to - from) * zoom, vy + wh - 13, color);
+    };
+    const length = (seconds: number, natural?: number) => `${Math.round(seconds * 1000)} ms${natural !== undefined && Math.abs(natural - seconds) > 5e-4 ? ` (${Math.round(natural * 1000)})` : ''}`;
+    for (const g of live.current.silences) {
+      const loud = g.kind === 'pause' || g.edited;
+      shade(g.start, g.end, g.kind === 'pause' ? alpha(C.amber, 0.16) : g.kind === 'breath' ? alpha(C.muted, 0.1) : alpha(C.muted, 0.06), length(g.end - g.start), g.edited ? C.cyan : loud ? C.amber : C.muted, loud || zoom >= WORD_GAPS);
+    }
+    for (const c of program.clips) for (const g of c.gaps) {
+      const from = c.start + g.at;
+      shade(from, from + g.length, g.kind === 'phrase' ? alpha(C.amber, 0.14) : alpha(C.cyan, 0.09), length(g.length, g.natural), g.edited ? C.cyan : g.kind === 'phrase' ? C.amber : C.muted, g.kind === 'phrase' || g.edited || zoom >= WORD_GAPS);
     }
     for (const v of program.voice) {
       const end = v.start + v.srcOut - v.srcIn;
       if (end < t0 || v.start > t1) continue;
       const a = analysis?.clips[v.clip];
       if (!a) { ctx.fillStyle = alpha(C.cyan, 0.08); ctx.fillRect(x(v.start), vy, (end - v.start) * zoom, wh); continue; }
-      for (const s of innerSilences(a)) {
-        const from = Math.max(v.start, v.start + s.start - v.srcIn), to = Math.min(end, v.start + s.end - v.srcIn);
-        if (to <= from || to < t0 || from > t1) continue;
-        ctx.fillStyle = s.kind === 'phrase' ? alpha(C.amber, 0.14) : alpha(C.cyan, 0.09);
-        ctx.fillRect(x(from), vy, (to - from) * zoom, wh);
-        if (s.kind === 'phrase' || zoom >= WORD_GAPS) label(ctx, `${Math.round((s.end - s.start) * 1000)} ms`, x(from), (to - from) * zoom, vy + wh - 13, s.kind === 'phrase' ? C.amber : C.muted);
-      }
       wave(ctx, a, v.start, v.srcIn, end, false, t0, zoom, w, vy, wh, alpha(C.cyan, 0.85));
       if (zoom >= WORDS && a.words) {
         for (const word of a.words) {
@@ -247,6 +270,70 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   // Click or drag anywhere on the lanes to move the playhead.
   const timeAt = (e: ReactPointerEvent) => { const vp = viewport.current!; return Math.min(d, Math.max(0, (e.clientX - vp.getBoundingClientRect().left + vp.scrollLeft) / live.current.zoom)); };
 
+  // ---- editing by dragging: heard and drawn while it moves, saved when let go, a click alone selects ----
+  const drag = (e: ReactPointerEvent, select: Selection, ops: (dt: number, alt: boolean) => EditOp[] | null) => {
+    if (e.button !== 0) return;
+    e.stopPropagation();
+    e.preventDefault();
+    const el = e.currentTarget as HTMLElement, x0 = e.clientX, zoom = live.current.zoom;
+    el.setPointerCapture(e.pointerId);
+    let moved = false;
+    const at = (ev: PointerEvent) => ops((ev.clientX - x0) / zoom, ev.altKey);
+    const move = (ev: PointerEvent) => { if (Math.abs(ev.clientX - x0) > 3) moved = true; const list = moved && at(ev); if (list) onEdit(list, true); };
+    const up = (ev: PointerEvent) => {
+      el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+      onSelect(select);
+      const list = moved && ev.type === 'pointerup' && at(ev);
+      if (list) onEdit(list, false); else onCancelEdit();
+    };
+    el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  };
+  const laidOut = voiceSource(doc) === 'narration';
+  /** Dragging a sentence: along the timeline it lengthens or shortens the silence before it, and everything after moves
+   *  with it; with Alt (or on a script's voice-over) it slips alone. Its edges trim it. */
+  const dragClip = (e: ReactPointerEvent, c: VoiceClipPlacement, what: 'body' | 'in' | 'out') => {
+    const edit = doc.edit?.clips?.[c.clip] ?? {}, trimIn = edit.trimIn ?? 0, trimOut = edit.trimOut ?? 0, offset = edit.offset ?? 0;
+    const before = silenceBefore(doc, silences, c.clip);
+    drag(e, { kind: 'clip', clip: c.clip }, (dt, alt) => {
+      if (what === 'in') return [{ op: 'clip', clip: c.clip, set: { trimIn: ms3(clamp(trimIn + dt, 0, c.seconds - trimOut - 0.05)) } }];
+      if (what === 'out') return [{ op: 'clip', clip: c.clip, set: { trimOut: ms3(clamp(trimOut - dt, 0, c.seconds - trimIn - 0.05)) } }];
+      if (alt || !laidOut || !before) return [{ op: 'clip', clip: c.clip, set: { offset: ms3(clamp(offset + dt, -30, 30)) } }];
+      return [{ op: 'sceneGap', scene: before.scene, key: before.key, seconds: ms3(clamp(before.seconds + dt, 0, 60)) }];
+    });
+  };
+  /** Dragging a pause's end makes it longer or shorter, and what follows moves with it. */
+  const dragGap = (e: ReactPointerEvent, c: VoiceClipPlacement, g: ClipGap) =>
+    drag(e, { kind: 'gap', clip: c.clip, anchor: g.anchor }, dt => [{ op: 'gap', clip: c.clip, anchor: g.anchor, keep: ms3(clamp(g.length + dt, 0, 30)) }]);
+  const dragSilence = (e: ReactPointerEvent, g: LayoutSilence) =>
+    drag(e, { kind: 'silence', scene: g.scene, key: g.key }, dt => [{ op: 'sceneGap', scene: g.scene, key: g.key, seconds: ms3(clamp(g.end - g.start + dt, 0, 60)) }]);
+
+  // [ and ] shorten and lengthen the selected pause (by 50 ms, 10 ms with Shift); Delete puts it back as it was;
+  // Escape lets go of the selection.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || (e.target instanceof HTMLElement && (e.target.closest('input, textarea, select') || e.target.isContentEditable))) return;
+      const { selected, program, silences } = live.current;
+      if (!selected) return;
+      if (e.key === 'Escape') { onSelect(null); return; }
+      const by = e.code === 'BracketLeft' ? -1 : e.code === 'BracketRight' ? 1 : 0, step = e.shiftKey ? 0.01 : 0.05;
+      const reset = e.key === 'Delete' || e.key === 'Backspace';
+      if (!by && !reset) return;
+      let op: EditOp | null = null;
+      if (selected.kind === 'gap') {
+        const g = program.clips.find(c => c.clip === selected.clip)?.gaps.find(x => x.anchor === selected.anchor);
+        if (g) op = { op: 'gap', clip: selected.clip, anchor: selected.anchor, keep: reset ? null : ms3(clamp(g.length + by * step, 0, 30)) };
+      } else if (selected.kind === 'silence') {
+        const g = silences.find(x => x.scene === selected.scene && x.key === selected.key);
+        if (g || reset) op = { op: 'sceneGap', scene: selected.scene, key: selected.key, seconds: reset ? null : ms3(clamp((g ? g.end - g.start : 0) + by * step, 0, 60)) };
+      } else if (reset) op = { op: 'clip', clip: selected.clip, reset: true };
+      if (!op) return;
+      e.preventDefault();
+      onEdit([op]);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onEdit, onSelect]);
+
   const pct = (t: number) => `${t / d * 100}%`;
   const span = (start: number, end: number): CSSProperties => ({ left: pct(start), width: pct(Math.max(0, end - start)) });
   const unspoken = useMemo(() => voiceSource(doc) === 'narration' ? narrationScript(doc).clips.filter(c => !program.voice.some(v => v.clip === c.id)) : [], [doc, program]);
@@ -290,8 +377,28 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
             ])}
           </div>
           <div className="editor-row" style={{ top: TOP.voice, height: 78 }}>
-            {program.voice.map(v => <div key={`${v.clip}:${v.srcIn}`} className="editor-item clip" style={span(v.start, v.start + v.srcOut - v.srcIn)}
-              title={`${v.clip.split('__').pop()} · ${timecodeTenths(v.start)} · ${(v.srcOut - v.srcIn).toFixed(2)} s`} />)}
+            {program.clips.map(c => {
+              const on = selected?.kind === 'clip' && selected.clip === c.clip, text = sentence(doc, c.clip);
+              return <div key={c.clip} className={`editor-item clip${on ? ' selected' : ''}${doc.edit?.clips?.[c.clip] ? ' edited' : ''}`} style={span(c.start, c.start + c.length)}
+                role="button" tabIndex={0} aria-pressed={on} aria-label={`${tr('Sentence')}: ${text}`}
+                title={`${text} · ${timecodeTenths(c.start)} · ${c.length.toFixed(2)} s\n${laidOut ? tr('Drag to move it and what follows (Alt: it alone); drag its edges to trim.') : tr('Drag to move it; drag its edges to trim.')}`}
+                onPointerDown={e => dragClip(e, c, 'body')} onKeyDown={e => { if (e.key === 'Enter') onSelect({ kind: 'clip', clip: c.clip }); }}>
+                <i className="editor-handle in" onPointerDown={e => dragClip(e, c, 'in')} title={tr('Trim its start')} />
+                <i className="editor-handle out" onPointerDown={e => dragClip(e, c, 'out')} title={tr('Trim its end')} />
+              </div>;
+            })}
+            {program.clips.flatMap(c => c.gaps.map(g => {
+              const on = selected?.kind === 'gap' && selected.clip === c.clip && selected.anchor === g.anchor;
+              return <div key={`${c.clip}|${g.anchor}`} className={`editor-gap ${g.kind}${g.edited ? ' edited' : ''}${on ? ' selected' : ''}`} style={span(c.start + g.at, c.start + g.at + g.length)}
+                title={`${g.kind === 'phrase' ? tr('Pause') : tr('Gap between words')} · ${Math.round(g.length * 1000)} ms${g.edited ? ` (${tr('as spoken')} ${Math.round(g.natural * 1000)} ms)` : ''}\n${tr('Drag its end to change it; [ and ] when selected.')}`}
+                onPointerDown={e => dragGap(e, c, g)}><i className="editor-handle out" /></div>;
+            }))}
+            {silences.map(g => {
+              const on = selected?.kind === 'silence' && selected.scene === g.scene && selected.key === g.key;
+              return <div key={`${g.scene}|${g.key}`} className={`editor-gap layout ${g.kind}${g.edited ? ' edited' : ''}${on ? ' selected' : ''}`} style={span(g.start, g.end)}
+                title={`${tr(SILENCE_NAMES[g.kind])} · ${Math.round((g.end - g.start) * 1000)} ms\n${tr('Drag its end to change it; [ and ] when selected.')}`}
+                onPointerDown={e => dragSilence(e, g)}><i className="editor-handle out" /></div>;
+            })}
             {unspoken.map(c => <div key={c.id} className="editor-item clip unspoken" style={span(c.start, c.start + (c.slot ?? 1))} title={`${tr('Not spoken for this cut yet')}: ${c.text}`} />)}
             {!program.voice.length && !unspoken.length && <span className="editor-lane-empty">{tr('No voice-over that matches the cut yet. Generate it in Voice-over.')}</span>}
           </div>
@@ -313,6 +420,13 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
       </div>
     </div>
   </section>;
+}
+
+const SILENCE_NAMES: Record<LayoutSilence['kind'], string> = { lead: 'Silence before the first sentence', breath: 'Breath between sentences', pause: 'Written pause', tail: 'Ending of the scene' };
+/** The words of a sentence of the voice-over, for its label. */
+function sentence(doc: StoryboardDoc, clip: string) {
+  const { scene, part } = clipParts(clip), item = doc.scenes.find(s => s.id === scene)?.narration.find(n => n.id === part);
+  return item && !isPause(item) ? item.say : part;
 }
 
 /** A text label inside [x, x + width], cut to fit and left out when it cannot fit at all. */

@@ -1,6 +1,6 @@
 **Editor — a timeline for the final cut**
 
-Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–5 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
+Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–6 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
 
 The review revision:
 
@@ -431,6 +431,14 @@ Each step ends usable and keeps unedited boards byte-identical in playback.
    - A level changed while pieces play (a bus, a clip's gain, the ducking) changes under them; anything else about the cut starts them again from the playhead.
    - The first edit of a board writes the ducking defaults into the edit layer, so the Inspector shows them and they can be turned off (ED-15 #5).
 6. **Voice editing:** clip gain, nudge, trim, fades, takes, pause lengths with micro-fades, undo/redo, persistence via `EditOp` patches, and commit back to the scenes.
+   _Done:_ `src/editor/cut.ts` cuts a clip by its trims and pause edits (a shorter pause loses its middle, a longer one gains silence there; the speech is never cut) and lists the layout's silences; `applyMeasuredVoice` lays the cut out from it, and `src/editor/layout.ts` places the clips. On the timeline a sentence is dragged along (the silence before it changes and what follows moves; Alt slips it alone) and trimmed at its edges; a pause or a silence of the layout is dragged at its end, or changed with `[`/`]`, and Delete puts it back. The Inspector shows the selection: a sentence's level, fades, trims, slip, its pauses and its ElevenLabs takes (listen, star, use, speak again); a pause's or a silence's length. Undo and redo (⌘Z, ⇧⌘Z) replay whole edit layers. _As built:_
+   - **Committing** (`tools/edit-commit.ts`): an edit that moves the voice is saved with the layout it makes: the scenes laid out again, the clips placed, a picked take copied in from the cache, and the voice track mixed again in Node from the Program (`tools/mixdown.ts`, the first piece of the ED-09 mixdown). The clips keep the pauses the analysis found in them (`SpokenClip.silences`), so the page, the player and the server cut a clip identically without loading the analysis. Commits run one at a time per board, never during a voice run; a voice run on an edited board ends by laying the edits out on the new audio, within the job.
+   - Pause edits are found again in re-spoken audio by their class and number when the exact anchor is gone; those that cannot be are listed in the sentence's Inspector (ED-12).
+   - Dragging is drawn and heard at once: the page lays the draft out with the server's own function. A level changed while playing changes under the sound; a cut changed starts it again.
+   - The voice plays **clip by clip** where it still lines up: a reworded sentence drops out with its scene until it is spoken again, rather than silencing the whole voice-over.
+   - The manifest's `built` now moves only when clip files change; `mixed` marks a track mixed again from the cut, so editing never makes the page fetch and decode every clip again.
+   - In the Editor the Inspector sits beside the timeline on wide screens rather than over it.
+   - _Left for step 7_, as planned: a scene retimed by an edit (as by a voice run) still shows its drawing as out of date; Final review already tells retiming from editing, and that check is to be shared.
 7. **Scene length and condense:** the solver, scene clocks for every renderer, part-of-scene ranges, and "Fit to length".
 8. **Node mixdown + export** from the Program at 48 kHz stereo. Remove the ffmpeg mix graph and the `kokoro.py` mix step. Retime subtitles. Add the draft-voice check to Final review.
 9. **Music sections:** library, cues, fades, crossfades, analytic ducking, generate-for-section. Effects lane gain and offset.

@@ -36,7 +36,7 @@ test('the player looks only a moment ahead, follows the audio clock, and starts 
   await new Promise(r => setTimeout(r, 10));
   const ctx = FakeContext.current;
   player.sync(0, true, 1);
-  assert.deepEqual(started, [], 'nothing sounds in the first moment');
+  assert.equal(started.length, 0, 'nothing sounds in the first moment');
   // Frame after frame at the same moment: the stretch looked at does not grow, so b (at 3 s) is not started early.
   ctx.currentTime = 0.93;
   for (let i = 0; i < 200; i++) player.sync(0.9, true, 1);

@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { clampZoom, columnPeaks, editPoints, fitZoom, frameTimecode, layoutGaps, maxZoom, nextEditPoint, rulerStep, scrollFor, sliderFromZoom, stepFrames, zoomFromSlider } from './timeline-math.ts';
-import type { Program } from './program.ts';
+import { clampZoom, columnPeaks, editPoints, fitZoom, frameTimecode, maxZoom, nextEditPoint, rulerStep, scrollFor, sliderFromZoom, stepFrames, zoomFromSlider } from './timeline-math.ts';
 import type { StoryboardDoc } from '../storyboard/types.ts';
 
 test('zoom runs from the whole video to 60 px a frame, and keeps the time under the cursor in place', () => {
@@ -44,15 +43,9 @@ test('a waveform column takes the quietest and loudest bucket it covers', () => 
   assert.equal(columnPeaks(pairs, 100, 1000, -1, -0.5), null);
 });
 
-test('gaps between voice clips are told apart: a written pause, a breath, a cut to the next scene', async () => {
+test('↑ and ↓ go to the cuts between scenes and to the ends of the video', async () => {
   const base = JSON.parse(await readFile(new URL('../../storyboards/what-actually-happens-when-you-buy-a-sto.json', import.meta.url), 'utf8')) as StoryboardDoc;
-  const scene = (id: string) => ({ ...base.scenes[0], id, narration: [{ id: 'm1', say: 'One.' }, { id: 'm2', say: 'Two.' }, { id: 'p', pause: 'Look', seconds: 1 }, { id: 'm3', say: 'Three.' }] });
-  const doc = { ...base, scenes: [scene('a'), scene('b')] } as StoryboardDoc;
-  const piece = (clip: string, start: number) => ({ clip, file: `${clip}.wav`, start, srcIn: 0, srcOut: 1, gain: 0, fadeIn: 0, fadeOut: 0 });
-  const program = { voice: [piece('a__m1', 0), piece('a__m2', 1.18), piece('a__m3', 3.18), piece('b__m1', 4.53)] } as unknown as Program;
-  assert.deepEqual(layoutGaps(doc, program), [
-    { start: 1, end: 1.18, kind: 'breath' }, { start: 2.18, end: 3.18, kind: 'pause' }, { start: 4.18, end: 4.53, kind: 'cut' },
-  ]);
+  const doc = { ...base, scenes: [{ ...base.scenes[0], id: 'a' }, { ...base.scenes[0], id: 'b' }] } as StoryboardDoc;
   const points = editPoints({ ...doc, duration: 9, scenes: [{ ...doc.scenes[0], start: 0, end: 4.5 }, { ...doc.scenes[1], start: 4.5, end: 9 }] });
   assert.deepEqual(points, [0, 4.5, 9]);
   assert.equal(nextEditPoint(points, 0, 1), 4.5);

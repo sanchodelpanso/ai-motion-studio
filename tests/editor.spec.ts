@@ -1,6 +1,11 @@
 import { test, expect, type Page } from '@playwright/test';
 import { applyEditOps, type EditOp } from '../src/editor/ops.ts';
+import { layoutCut } from '../src/editor/layout.ts';
+import { applyMeasuredVoice } from '../src/storyboard/voice-timing.ts';
+import { narrationScript } from '../src/storyboard/narration.ts';
+import { speakable } from '../src/voice/script.ts';
 import type { StoryboardDoc } from '../src/storyboard/types.ts';
+import type { SpokenClip, VoiceManifest } from '../src/voice/api.ts';
 
 // The Editor's timeline on a storyboard from the repository: zoom, the view it remembers, the keys that move the
 // playhead, and the Inspector's levels. Nothing is written: the board is only read, and edits are answered here.
@@ -82,7 +87,7 @@ test('a fader is heard while it moves and saved once, when it is let go; double-
     const { ops } = route.request().postDataJSON() as { ops: EditOp[] };
     sent.push(ops);
     doc = { ...doc, edit: applyEditOps(doc.edit, ops) };
-    await route.fulfill({ json: doc });
+    await route.fulfill({ json: { doc, voice: null } });
   });
   const errors = await openEditor(page);
   await page.getByRole('button', { name: 'Inspector' }).click();
@@ -101,5 +106,73 @@ test('a fader is heard while it moves and saved once, when it is let go; double-
   await voice.dblclick();
   await expect(voice).toHaveAttribute('aria-valuetext', '0.0 dB');
   expect(sent.at(-1)).toEqual([{ op: 'bus', bus: 'voice', db: 0 }]);
+  expect(errors).toEqual([]);
+});
+
+test('pauses and sentences are edited on the timeline, heard while dragged, saved when let go, and undone', async ({ page, request }) => {
+  // A board voiced with 1.5 s sentences, each with a 200 ms pause in it; the server's commit is answered here with
+  // the same layout (src/editor/layout.ts) the server uses.
+  const source = await (await request.get(`/api/storyboards/${BOARD}`)).json() as StoryboardDoc;
+  const unvoiced = { ...source, voice: { script: '', source: 'narration' as const, voice: 'af_heart', speed: 1 } };
+  const clips = narrationScript(unvoiced).clips.map((c): SpokenClip => ({ ...c, seconds: 1.5, speed: 1, voice: 'af_heart', engine: 'kokoro', model: 'mlx-community/Kokoro-82M-bf16', text: speakable(c.text), file: `clip-${c.id}.wav`,
+    silences: [{ anchor: 'phrase:1@0.70', kind: 'phrase', start: 0.6, end: 0.8 }] }));
+  let { doc, voice } = layoutCut(applyMeasuredVoice(unvoiced, clips), { script: source.title, model: 'test', track: 'full.wav', built: 1, clips }) as { doc: StoryboardDoc; voice: VoiceManifest };
+  const sent: EditOp[][] = [];
+  await page.route(`**/api/storyboards/${BOARD}`, r => r.request().method() === 'GET' ? r.fulfill({ json: doc }) : r.continue());
+  await page.route('**/api/voice/status*', r => r.fulfill({ json: { ready: true, problems: [], voices: ['af_heart'], job: null, last: null, manifest: voice } }));
+  await page.route(`**/api/edit/analysis/${BOARD}`, r => r.fulfill({ json: { clips: {}, music: {}, effects: {}, pending: 0, total: 0, errors: {} } }));
+  await page.route(`**/api/voice/${BOARD}/*`, r => r.fulfill({ status: 404, json: { error: 'none' } }));
+  await page.route(`**/api/edit/ops/${BOARD}`, async r => {
+    const { ops } = r.request().postDataJSON() as { ops: EditOp[] };
+    sent.push(ops);
+    const edit = applyEditOps(doc.edit, ops), { edit: _, ...rest } = doc;
+    ({ doc, voice } = layoutCut(edit ? { ...rest, edit } : rest, voice) as { doc: StoryboardDoc; voice: VoiceManifest });
+    await r.fulfill({ json: { doc, voice } });
+  });
+  const errors = await openEditor(page);
+  const length = async () => Number(/· ([\d.]+) s/.exec(await page.locator('.editor-item.scene').first().getAttribute('title') ?? '')?.[1]);
+  await page.locator('.editor-viewport').click({ position: { x: 5, y: 10 } });
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Shift+Z');
+  const before = await length();
+  // The first sentence's pause: drag its end 100 ms shorter.
+  const pause = page.locator('.editor-gap.phrase').first();
+  await expect(pause).toHaveAttribute('title', /^Pause · 200 ms/);
+  const box = (await pause.boundingBox())!;
+  const pps = box.width / 0.2;
+  await page.mouse.move(box.x + box.width - 1, box.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width - 1 - pps * 0.1, box.y + 20, { steps: 4 });
+  // While dragged, it is drawn shorter already, and nothing is saved.
+  await expect(pause).toHaveAttribute('title', /^Pause · 10\d ms \(as spoken 200 ms\)/);
+  expect(sent).toHaveLength(0);
+  await page.mouse.up();
+  await expect.poll(() => sent.length).toBe(1);
+  expect(sent[0][0]).toMatchObject({ op: 'gap', clip: clips[0].id, anchor: 'phrase:1@0.70' });
+  await expect.poll(length).toBeLessThan(before - 0.09);
+  await expect(page.locator('#editor-inspector')).toContainText('Pause inside a sentence');
+  // [ shortens the selected pause by 50 ms; undo puts back the length before each edit.
+  await page.keyboard.press(']');
+  await expect.poll(() => sent.length).toBe(2);
+  expect((sent[1][0] as { keep: number }).keep).toBeCloseTo((sent[0][0] as { keep: number }).keep + 0.05, 3);
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect.poll(() => sent.length).toBe(4);
+  expect(sent[3]).toEqual([{ op: 'set', edit: null }]);
+  await expect.poll(length).toBe(before);
+  // A sentence dragged later lengthens the breath before it; everything after moves with it. ⌘Z undoes it.
+  const second = page.locator('.editor-item.clip').nth(1), cb = (await second.boundingBox())!;
+  await page.mouse.move(cb.x + cb.width / 4, cb.y + 8);
+  await page.mouse.down();
+  await page.mouse.move(cb.x + cb.width / 4 + pps * 0.5, cb.y + 8, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(() => sent.length).toBe(5);
+  expect(sent[4][0]).toMatchObject({ op: 'sceneGap', key: `breath:${clips[0].id.split('__')[1]}` });
+  await expect.poll(length).toBeGreaterThan(before + 0.4);
+  await expect(page.locator('#editor-inspector')).toContainText('Sentence');
+  await page.keyboard.press('ControlOrMeta+z');
+  await expect.poll(() => sent.length).toBe(6);
+  await expect.poll(length).toBe(before);
+  await expect(page.getByRole('button', { name: 'Redo', exact: true })).toBeEnabled();
   expect(errors).toEqual([]);
 });

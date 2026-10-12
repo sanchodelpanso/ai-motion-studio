@@ -799,8 +799,8 @@ export interface ClipEdit {
   trimOut?: number;
   fadeIn?: number;
   fadeOut?: number;
-  /** The take that plays, when it has several (ED-16). */
-  take?: string;
+  /** The take that plays, when it has several (ED-16); left out, the one spoken last. */
+  take?: number;
   /** Pause lengths set by hand, by silence anchor ("phrase:2@1.42"): seconds of silence kept. */
   gaps?: Record<string, { keep: number }>;
 }
@@ -816,7 +816,7 @@ export interface SceneEdit {
   ranges?: { from: string; to: string; length: number }[];
   /**
    * Silences of the layout set by hand, in seconds: a written pause by its id, the breath after a sentence as
-   * "breath:<part id>", and the scene's ending as "tail".
+   * "breath:<part id>", the silence before the first sentence as "lead", and the scene's ending as "tail".
    */
   gaps?: Record<string, number>;
 }
@@ -858,7 +858,7 @@ export function editErrors(raw: unknown): string[] {
   }
   if (e.clips !== undefined && !(record(e.clips) && Object.values(e.clips).every(c => record(c) && optionalNumber(c.gain, -60, 12)
     && optionalNumber(c.offset, -30, 30) && [c.trimIn, c.trimOut, c.fadeIn, c.fadeOut].every(v => optionalNumber(v, 0, 60))
-    && (c.take === undefined || typeof c.take === 'string')
+    && (c.take === undefined || (Number.isInteger(c.take) && (c.take as number) >= 0 && (c.take as number) < 1000))
     && (c.gaps === undefined || (record(c.gaps) && Object.values(c.gaps).every(g => record(g) && finite(g.keep) && (g.keep as number) >= 0 && (g.keep as number) <= 30)))))) {
     errors.push('edit.clips must map clip ids to {gain?, offset?, trimIn?, trimOut?, fadeIn?, fadeOut?, take?, gaps?}.');
   }

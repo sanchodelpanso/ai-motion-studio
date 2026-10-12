@@ -7,7 +7,7 @@ import { planProblems } from './edit.ts';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { compile, sample, type Compiled, type SceneDoc } from '../engine/index.ts';
 import { SceneRenderer } from '../render/SceneRenderer.ts';
-import { voiceUrl } from '../voice/api.ts';
+import { trackVersion, voiceUrl } from '../voice/api.ts';
 import { useSoundStatus, type SoundKind } from '../sound/state.ts';
 import { Cell, Chips, Section } from './Sections.tsx';
 import { PanelToggle, SceneStrip, SidePanel, ViewToolbar, WorkspaceRail, WORKSPACES, type Workspace } from './Navigation.tsx';
@@ -30,15 +30,13 @@ import VoicePanel from './VoicePanel.tsx';
 import SoundPanel from './SoundPanel.tsx';
 import { ObjectsPanel } from './ObjectsPanel.tsx';
 import { shotSceneStatuses, soundSceneStatuses, voiceSceneStatuses } from './scene-status.ts';
-import { resolveProgram } from '../editor/program.ts';
 import { EditorTimeline } from '../editor/EditorTimeline.tsx';
-import { CutSummary } from '../editor/Inspector.tsx';
+import { CutSummary, SelectionInspector } from '../editor/Inspector.tsx';
 import { editPoints, frameTimecode, nextEditPoint, stepFrames } from '../editor/timeline-math.ts';
 import { useAnalysis } from '../editor/useAnalysis.ts';
 import { useVoiceStatus } from './voice-state.ts';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
-import { applyEditOps, type EditOp } from '../editor/ops.ts';
-import { editApi } from '../editor/api.ts';
+import { useCut } from '../editor/useCut.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
 import { contentHash } from './mock-plan.ts';
 import { activeTake, chapterEnd, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type StoryboardDoc, type StoryboardPatch } from './types.ts';
@@ -194,19 +192,26 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const shotStatuses = useMemo(() => shotSceneStatuses(doc, compiled.map((c, i) => !!c || !!takes[i])), [doc, compiled, takes]);
   const voiceStatuses = useMemo(() => voiceSceneStatuses(doc, voice.status?.manifest, !!voice.status?.job && voice.status.job.kind !== 'preview'), [doc, voice.status]);
   const soundStatuses = useMemo(() => soundSceneStatuses(doc, sound.status?.manifest), [doc, sound.status?.manifest]);
-  // The cut as it plays, resolved from the board, its audio and the creator's edits. While a control is being
-  // dragged, its edit is heard at once (the draft); letting go saves it, and the saved board takes over.
-  const [draft, setDraft] = useState<{ edit: StoryboardDoc['edit'] } | null>(null);
-  const [editError, setEditError] = useState('');
-  const cut = useMemo(() => draft ? { ...doc, edit: draft.edit } : doc, [doc, draft]);
-  const program = useMemo(() => resolveProgram(cut, { voice: voice.status?.manifest, sound: sound.status?.manifest }), [cut, voice.status?.manifest, sound.status?.manifest]);
-  const editCut = useCallback(async (ops: EditOp[], preview = false) => {
-    setEditError('');
-    if (preview) { try { setDraft({ edit: applyEditOps(doc.edit, ops) }); } catch (e) { setEditError((e as Error).message); } return; }
-    try { onReplace(await editApi.apply(doc.id, ops)); } catch (e) { setEditError((e as Error).message); } finally { setDraft(null); }
-  }, [doc.id, doc.edit, onReplace]);
   // What the audio holds (waveform, pauses, words, loudness), worked out on the server once the Editor is opened.
-  const { analysis, error: analysisError } = useAnalysis(doc.id, `${program.versions.voice}|${program.versions.sound}|${(doc.edit?.music ?? []).map(m => m.asset).join(',')}`, workspace === 'editor');
+  const { analysis, error: analysisError } = useAnalysis(doc.id, `${voice.status?.manifest?.built}|${sound.status?.manifest?.built}|${(doc.edit?.music ?? []).map(m => m.asset).join(',')}`, workspace === 'editor');
+  // The cut as it plays, resolved from the board, its audio and the creator's edits. While a handle or a control is
+  // being dragged, its edit is heard and drawn at once (the draft); letting go saves it, and the saved board takes over.
+  const cut = useCut({ doc, voice: voice.status?.manifest ?? null, sound: sound.status?.manifest ?? null, analysis, onReplace, onVoice: voice.setManifest });
+  const program = cut.program;
+  // Selecting something on the timeline shows it in the Inspector.
+  const selectInCut = useCallback((selection: Parameters<typeof cut.select>[0]) => { cut.select(selection); if (selection) setInspectorOpen(true); }, [cut.select]);
+  // ⌘Z and ⇧⌘Z (Ctrl on other systems) undo and redo the Editor's edits.
+  useEffect(() => {
+    if (workspace !== 'editor') return;
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey) || e.altKey || e.key.toLowerCase() !== 'z' && e.key.toLowerCase() !== 'y') return;
+      if (e.target instanceof HTMLElement && (e.target.closest('input[type="text"], input[type="number"], textarea, select') || e.target.isContentEditable)) return;
+      e.preventDefault();
+      if (e.shiftKey || e.key.toLowerCase() === 'y') cut.redo(); else cut.undo();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [workspace, cut.undo, cut.redo]);
   const cued = doc.scenes.filter(x => x.sfx?.length).length;
   const soundSummary = cued ? `${soundStatuses.filter(x => x.tone === 'ready').length} ${tr('of')} ${cued} ${tr('scenes with cues ready')}` : tr('No sound cues planned');
 
@@ -228,7 +233,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
     if (manifest?.built && voiceBuild.current !== manifest.built) { voiceBuild.current = manifest.built; onRefresh(); }
   }, [manifest?.built, onRefresh]);
   // The 2D animatic's scene player still plays the voice-over as one track.
-  const trackUrl = manifest?.track && voiceTrackMatches(doc, manifest, { settings: false }) ? voiceUrl(doc.id, manifest.track, manifest.built) : null;
+  const trackUrl = manifest?.track && voiceTrackMatches(doc, manifest, { settings: false }) ? voiceUrl(doc.id, manifest.track, trackVersion(manifest)) : null;
   useEffect(() => { audio.current!.load(doc.id, program); invalidate(); }, [doc.id, program, invalidate]);
   useEffect(() => { audio.current!.setOn({ voice: voiceOn, music: soundOn.has('music'), effects: soundOn.has('effects') }); }, [voiceOn, soundOn]);
   useEffect(() => () => audio.current?.dispose(), []);
@@ -488,11 +493,16 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         </div>
       <WorkspaceRail value={workspace} onChange={openWorkspace} boardTitle={doc.title} detailsOpen={detailsOpen} />
       <div className="workspace-layout" ref={workspaceTop}>
-        <main className="workspace-content">
+        <main className={`workspace-content${workspace === 'editor' && inspectorOpen ? ' editor-docked' : ''}`}>
         {workspace === 'review' && <SceneStrip doc={doc} index={index} onSelect={goTo} statuses={lookStatuses ?? sketchStatuses} />}
         {workspace === 'editor' && <ViewToolbar helpLabel={tr('About the Editor workspace')}
           help={tr('The cut as it plays: every scene, voice clip, music cue and sound effect at its place on the timeline, under the same player as Review. Click or drag on the timeline to move the playhead. The Inspector, on the right, shows the levels and what is selected.')}
           lead={<span className="hint">{program.edited ? tr('Edited cut') : tr('Unedited cut')} · {timecodeTenths(program.duration)}{analysis?.pending ? ` · ${tr('analysing the audio')} ${analysis.total - analysis.pending}/${analysis.total}` : ''}</span>}>
+          <span className="editor-history" role="group" aria-label={tr('History')}>
+            <button type="button" className="quiet" onClick={cut.undo} disabled={!cut.canUndo} title={tr('Undo (⌘Z)')} aria-label={tr('Undo')}>↶</button>
+            <button type="button" className="quiet" onClick={cut.redo} disabled={!cut.canRedo} title={tr('Redo (⇧⌘Z)')} aria-label={tr('Redo')}>↷</button>
+          </span>
+          {cut.saving && <span className="hint" role="status">{tr('Saving…')}</span>}
           <PanelToggle panel="editor-inspector" open={inspectorOpen} onToggle={() => setInspectorOpen(open => !open)} label={tr('Inspector')} icon={INSPECTOR_ICON} />
         </ViewToolbar>}
         {/* Review and the Editor share one player: one renderer, one clock. Each adds its own timeline under it. */}
@@ -594,7 +604,8 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         </div>
 
       </section>
-      {workspace === 'editor' && <EditorTimeline doc={doc} program={program} analysis={analysis} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} follow={editorFollow} time={currentTime} />}
+      {workspace === 'editor' && <EditorTimeline doc={cut.doc} program={program} analysis={analysis} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} follow={editorFollow} time={currentTime}
+        selected={cut.selected} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft} />}
       <section className="review-timeline" aria-label={tr('Timeline')} hidden={workspace === 'editor'}>
         <div className="chapters" aria-label={tr('Chapters')}>
           {doc.chapters.map((h, k) => {
@@ -627,7 +638,9 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       </div>
 
       {workspace === 'editor' && <SidePanel id="editor-inspector" kicker={tr('Editor')} title={tr('Inspector')} open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>
-        <CutSummary program={program} analysis={analysis} analysisError={analysisError} onEdit={editCut} error={editError} />
+        {cut.selected
+          ? <SelectionInspector board={doc.id} doc={cut.doc} program={program} voice={cut.voice} selected={cut.selected} onEdit={cut.editCut} onSelect={selectInCut} error={cut.error} />
+          : <CutSummary program={program} analysis={analysis} analysisError={analysisError} onEdit={cut.editCut} error={cut.error} />}
       </SidePanel>}
 
       <div id="workspace-panel-plan" role="tabpanel" aria-labelledby="workspace-tab-plan" hidden={workspace !== 'plan'}>

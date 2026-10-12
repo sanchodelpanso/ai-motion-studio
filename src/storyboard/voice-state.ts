@@ -17,5 +17,7 @@ export function useVoiceStatus(board: string) {
     const id = setInterval(refresh, 700);
     return () => clearInterval(id);
   }, [status?.job?.id, refresh]);
-  return { status, error, refresh, running };
+  /** The voice-over as a request that changed it returned, without asking again. */
+  const setManifest = useCallback((manifest: VoiceStatus['manifest']) => setStatus(s => s && { ...s, manifest }), []);
+  return { status, error, refresh, running, setManifest };
 }

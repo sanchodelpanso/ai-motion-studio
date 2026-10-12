@@ -5,7 +5,7 @@
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { copyFile, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ELEVEN_SPEED, elevenKey, type ElevenSettings } from '../src/voice/engines.ts';
 import { shiftAlignment, type CharacterAlignment } from '../src/voice/alignment.ts';
@@ -185,12 +185,52 @@ function decodeMp3(bytes: Buffer, rate: number): Promise<Uint8Array> {
   });
 }
 
+/** A clip as its takes are kept: the words, the voice and how it is set, and the speed. */
+export interface TakeOf { id: string; text: string; speed: number; voice: string; model: string; settings: ElevenSettings }
+/** The most takes looked for of one sentence. */
+const MAX_TAKES = 64;
+export const takeKey = (clip: TakeOf, take: number) => elevenCacheKey(clip, { id: clip.id, text: clip.text, speed: clip.speed, take });
+export const takeFiles = (cache: string, clip: TakeOf, take: number) => cached(cache, clip.id, takeKey(clip, take));
+
+/** The takes of a sentence kept in the cache, oldest number first, each with its length and whether it is starred. */
+export async function clipTakes(cache: string, clip: TakeOf): Promise<{ take: number; seconds: number; made: number; starred: boolean }[]> {
+  const stars = await starredTakes(cache), out = [];
+  for (let take = 0; take < MAX_TAKES; take++) {
+    const file = takeFiles(cache, clip, take).wav;
+    if (!existsSync(file)) continue;
+    const pcm = decodeWav(await readFile(file));
+    out.push({ take, seconds: +(pcm.samples.length / pcm.rate).toFixed(3), made: (await stat(file)).mtimeMs, starred: stars.has(`${clip.id}.${takeKey(clip, take)}`) });
+  }
+  return out;
+}
+
+/** The number a new take of a sentence gets: one past every take kept, so it never lands on an earlier one. */
+export async function nextTake(cache: string, clip: TakeOf, current = 0): Promise<number> {
+  let last = current;
+  for (let take = 0; take < MAX_TAKES; take++) if (existsSync(takeFiles(cache, clip, take).wav)) last = Math.max(last, take);
+  return last + 1;
+}
+
+const starsFile = (cache: string) => path.join(cache, 'starred.json');
+/** Takes starred to be kept for good, as "<clip id>.<key>". */
+export async function starredTakes(cache: string): Promise<Set<string>> {
+  try { return new Set(JSON.parse(await readFile(starsFile(cache), 'utf8')) as string[]); } catch { return new Set(); }
+}
+export async function starTake(cache: string, clip: TakeOf, take: number, starred: boolean) {
+  const stars = await starredTakes(cache), key = `${clip.id}.${takeKey(clip, take)}`;
+  if (starred) stars.add(key); else stars.delete(key);
+  await mkdir(cache, { recursive: true });
+  await writeFile(`${starsFile(cache)}.tmp`, JSON.stringify([...stars].sort()));
+  await rename(`${starsFile(cache)}.tmp`, starsFile(cache));
+}
+
 /**
  * Keeps the cache to the last `keep` takes of each clip (ED-15 #9), newest first, never removing a take in
- * `protect` (the ones playing now, or starred). Takes of reworded sentences stay `graceDays` so an undo is free.
+ * `protect` (the ones playing now) or a starred one. Takes of reworded sentences stay `graceDays` so an undo is free.
  */
-export async function pruneTakes(cache: string, protect: Set<string>, { keep = 5, graceDays = 30, now = Date.now() } = {}) {
+export async function pruneTakes(cache: string, playing: Set<string>, { keep = 5, graceDays = 30, now = Date.now() } = {}) {
   if (!existsSync(cache)) return;
+  const protect = new Set([...playing, ...await starredTakes(cache)]);
   const takes = new Map<string, { key: string; at: number }[]>();
   for (const name of await readdir(cache)) {
     const m = /^(.+)\.([a-f0-9]{24})\.wav$/.exec(name);

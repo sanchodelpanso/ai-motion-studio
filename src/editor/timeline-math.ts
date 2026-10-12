@@ -1,7 +1,6 @@
 // The Editor timeline's arithmetic, kept apart from drawing so it can be tested: zoom, the ruler, frame timecodes,
-// waveform columns and the gaps the layout leaves between voice clips (docs/editor-implementation-plan.md, ED-08).
-import { isPause, type StoryboardDoc } from '../storyboard/types.ts';
-import type { Program } from './program.ts';
+// waveform columns and the edit points (docs/editor-implementation-plan.md, ED-08).
+import type { StoryboardDoc } from '../storyboard/types.ts';
 
 /** The frame grid the Editor steps and labels by: the export's default rate. */
 export const EDIT_FPS = 30;
@@ -49,29 +48,6 @@ export function columnPeaks(pairs: Int8Array, bucket: number, rate: number, from
   let lo = 0, hi = 0;
   for (let i = Math.max(0, a); i <= Math.min(n - 1, b); i++) { if (pairs[2 * i] < lo) lo = pairs[2 * i]; if (pairs[2 * i + 1] > hi) hi = pairs[2 * i + 1]; }
   return [lo / 127, hi / 127];
-}
-
-/**
- * The silences the layout leaves between one voice clip and the next: a written pause (`pause`), the short
- * breath between sentences (`breath`), or the end of a scene and the start of the next (`cut`).
- */
-export interface LayoutGap { start: number; end: number; kind: 'pause' | 'breath' | 'cut' }
-export function layoutGaps(doc: StoryboardDoc, program: Program): LayoutGap[] {
-  const pieces = [...program.voice].sort((a, b) => a.start - b.start), gaps: LayoutGap[] = [];
-  const where = (clip: string) => { const [scene, part] = clip.split('__'); return part === undefined ? { scene: '', part: clip } : { scene, part }; };
-  for (let i = 1; i < pieces.length; i++) {
-    const a = pieces[i - 1], b = pieces[i], start = a.start + a.srcOut - a.srcIn, end = b.start;
-    if (end - start < 0.02) continue;
-    const pa = where(a.clip), pb = where(b.clip);
-    let kind: LayoutGap['kind'] = pa.scene !== pb.scene ? 'cut' : 'breath';
-    if (kind === 'breath') {
-      const narration = doc.scenes.find(s => s.id === pa.scene)?.narration ?? [];
-      const from = narration.findIndex(n => n.id === pa.part), to = narration.findIndex(n => n.id === pb.part);
-      if (from >= 0 && to > from && narration.slice(from + 1, to).some(isPause)) kind = 'pause';
-    }
-    gaps.push({ start: Math.round(start * 1000) / 1000, end: Math.round(end * 1000) / 1000, kind });
-  }
-  return gaps;
 }
 
 /** The moments ↑ and ↓ go to: the cuts between scenes, and the start and end of the video. */

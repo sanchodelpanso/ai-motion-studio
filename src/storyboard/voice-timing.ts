@@ -1,4 +1,5 @@
 import { sameVoice } from '../voice/engines.ts';
+import { BREATH, LEAD, TAIL, cutClip } from '../editor/cut.ts';
 import type { SpokenClip, VoiceManifest } from '../voice/api.ts';
 import { speakable } from '../voice/script.ts';
 import { boardVoiceScript, narrationClipId, voiceSource } from './narration.ts';
@@ -45,32 +46,39 @@ export function visualTime(scene: StoryScene, code: string, seconds: number) {
   return { seconds: sampled, duration: clock.duration };
 }
 
-export function clipMatches(doc: StoryboardDoc, scene: StoryScene, partId: string, clip?: SpokenClip) {
+/** Whether a clip speaks this part as it is written now; with `settings: false`, in any voice and at any speed. */
+export function clipMatches(doc: StoryboardDoc, scene: StoryScene, partId: string, clip?: SpokenClip, { settings = true } = {}) {
   const part = scene.narration.find(n => n.id === partId);
   return !!part && !isPause(part) && !!clip && Number.isFinite(clip.seconds) && clip.seconds > 0
     && clip.text === speakable(part.say, { numbers: doc.voice?.numbers ?? true })
-    && sameVoice(clip, doc.voice)
-    && Math.abs(clip.speed - (doc.voice?.speed ?? 1) * (part.speed ?? 1)) < 0.001;
+    && (!settings || sameVoice(clip, doc.voice) && Math.abs(clip.speed - (doc.voice?.speed ?? 1) * (part.speed ?? 1)) < 0.001);
 }
 
-/** Reflow only fully measured scenes. Partial generation can never substitute stale audio for edited words. */
-export function applyMeasuredVoice(doc: StoryboardDoc, clips: SpokenClip[]): StoryboardDoc {
+/**
+ * Reflow only fully measured scenes. Partial generation can never substitute stale audio for edited words.
+ * The Editor's edits are laid out too (docs/editor-implementation-plan.md, ED-03): each sentence takes as long as it
+ * plays after its trims and pause edits, and the breaths, written pauses, lead and tail take the lengths set by hand.
+ * With `settings: false`, clips spoken in an earlier voice or speed still lay their scene out (the Editor's cut).
+ */
+export function applyMeasuredVoice(doc: StoryboardDoc, clips: SpokenClip[], { settings = true } = {}): StoryboardDoc {
   const byId = new Map(clips.map(c => [c.id, c]));
   let cursor = 0;
   const scenes = doc.scenes.map(was => {
-    const complete = was.narration.every(n => isPause(n) || clipMatches(doc, was, n.id, byId.get(narrationClipId(was.id, n.id))));
+    const complete = was.narration.every(n => isPause(n) || clipMatches(doc, was, n.id, byId.get(narrationClipId(was.id, n.id)), { settings }));
     let scene = was;
     if (complete && was.narration.length) {
-      let at = 0;
+      const gaps = doc.edit?.scenes?.[was.id]?.gaps ?? {};
+      const spoken = (id: string) => { const clip = byId.get(id)!; return cutClip(clip.seconds, doc.edit?.clips?.[id], clip.silences).length; };
+      let at = milliseconds(gaps.lead ?? LEAD);
       const parts = was.narration.map((n, i) => {
         const start = at;
-        at = milliseconds(at + (isPause(n) ? pauseSeconds(n) : byId.get(narrationClipId(was.id, n.id))!.seconds));
+        at = milliseconds(at + (isPause(n) ? gaps[n.id] ?? pauseSeconds(n) : spoken(narrationClipId(was.id, n.id))));
         const end = at;
         // An explicit pause replaces the default breath; never add both.
-        if (!isPause(n) && was.narration[i + 1] && !isPause(was.narration[i + 1])) at = milliseconds(at + 0.18);
+        if (!isPause(n) && was.narration[i + 1] && !isPause(was.narration[i + 1])) at = milliseconds(at + (gaps[`breath:${n.id}`] ?? BREATH));
         return { id: n.id, start, end };
       });
-      const d = milliseconds(Math.max(2, at + (isPause(was.narration.at(-1)!) ? 0 : 0.35)));
+      const d = milliseconds(Math.max(2, at + (isPause(was.narration.at(-1)!) ? 0 : gaps.tail ?? TAIL)));
       scene = { ...was, end: was.start + d, voiceTiming: { signature: timingSignature(was), duration: d, parts } };
       const oldParts = narrationParts(was), newParts = new Map(parts.map(p => [p.id, p]));
       const points: [number, number][] = [[0, 0]];
@@ -97,6 +105,24 @@ export function applyMeasuredVoice(doc: StoryboardDoc, clips: SpokenClip[]): Sto
     return scene;
   });
   return { ...doc, scenes, duration: cursor };
+}
+
+/**
+ * The clips that still line up with the board, one by one: the words they speak are the words written, and they start
+ * where the layout puts them. A reworded sentence drops out, with the rest of its scene (laid out for the old words),
+ * and the others still play.
+ */
+export function matchingClips(doc: StoryboardDoc, manifest?: VoiceManifest | null): SpokenClip[] {
+  if (!manifest) return [];
+  let script;
+  try { script = boardVoiceScript(doc); } catch { return []; }
+  const planned = new Map(script.clips.map(c => [c.id, c])), laidOut = voiceSource(doc) === 'narration';
+  const measured = new Set(doc.scenes.filter(s => s.voiceTiming && s.voiceTiming.signature === timingSignature(s) && Math.abs(s.voiceTiming.duration - durationOf(s)) <= 0.002).map(s => s.id));
+  return manifest.clips.filter(a => {
+    const c = planned.get(a.id);
+    if (!c || a.text !== speakable(c.text, { numbers: doc.voice?.numbers ?? true }) || Math.abs(a.start - c.start) >= 0.002) return false;
+    return !laidOut || measured.has(a.id.slice(0, a.id.lastIndexOf('__')));
+  });
 }
 
 /** A full track is usable only when every sentence and its placement still match this edit.

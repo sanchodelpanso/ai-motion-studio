@@ -1,11 +1,16 @@
 // The Editor's Inspector, on the right: with nothing selected, the cut as a whole (its levels, and what the audio
-// analysis found in the voice); later, whatever is selected on the timeline.
+// analysis found in the voice); otherwise whatever is selected on the timeline: a sentence, a pause inside one, or a
+// silence of the layout.
 import { useEffect, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
-import { DEFAULT_DUCK, EDIT_BUSES, timecodeTenths, type EditBus } from '../storyboard/types.ts';
+import { DEFAULT_DUCK, EDIT_BUSES, isPause, pad2, pauseSeconds, timecodeTenths, type EditBus, type StoryboardDoc } from '../storyboard/types.ts';
+import { voiceApi, type VoiceManifest } from '../voice/api.ts';
 import type { Program } from './program.ts';
 import { summariseVoice, type BoardAnalysis } from './analysis.ts';
+import { editApi, type Takes } from './api.ts';
+import { BREATH, LEAD, TAIL, clipParts, layoutSilences, type LayoutSilence } from './cut.ts';
 import type { EditOp } from './ops.ts';
+import type { Selection } from './useCut.ts';
 
 /** Applies edits: heard at once while `preview`, saved when not. */
 export type EditCut = (ops: EditOp[], preview?: boolean) => void;
@@ -43,7 +48,7 @@ export function CutSummary({ program, analysis, analysisError, onEdit, error }: 
     <p className="hint">{program.edited ? tr('This cut has edits.') : tr('This cut is unedited: it plays exactly as the storyboard lays it out.')}</p>
     <dl>
       <dt>{tr('Length')}</dt><dd>{timecodeTenths(program.duration)}</dd>
-      <dt>{tr('Voice')}</dt><dd>{program.voice.length} {tr('clips')} · {voiced.toFixed(1)} s {tr('spoken')}</dd>
+      <dt>{tr('Voice')}</dt><dd>{program.clips.length} {tr('clips')} · {voiced.toFixed(1)} s {tr('spoken')}</dd>
       <dt>{tr('Music')}</dt><dd>{program.music.length} {program.music.length === 1 ? tr('cue') : tr('cues')}</dd>
       <dt>{tr('Effects')}</dt><dd>{program.effects.length}</dd>
     </dl>
@@ -62,7 +67,7 @@ export function CutSummary({ program, analysis, analysisError, onEdit, error }: 
 /** What the audio analysis found in the voice that plays: its pauses, its words and how loud it is. */
 function AnalysisSummary({ program, analysis, error }: { program: Program; analysis: BoardAnalysis | null; error: string }) {
   const failed = analysis ? Object.entries(analysis.errors) : [];
-  const v = analysis && summariseVoice(program.voice.map(p => p.clip), analysis);
+  const v = analysis && summariseVoice(program.clips.map(c => c.clip), analysis);
   const signed = (n: number) => `${n < 0 ? '−' : ''}${Math.abs(n).toFixed(1)}`;
   const lufs = (n: number | null) => n === null ? '—' : `${signed(n)} LUFS`;
   return <>
@@ -80,5 +85,104 @@ function AnalysisSummary({ program, analysis, error }: { program: Program; analy
           <dt>{tr('Loudness')}</dt><dd title={tr('Integrated loudness of the voice, and its quietest and loudest clip')}>{lufs(v.lufs)}{v.quietest !== null && v.loudest !== null && v.loudest - v.quietest >= 0.1 ? ` · ${signed(v.quietest)} … ${signed(v.loudest)}` : ''}</dd>
         </dl>}
     {!!failed.length && <p className="error" title={failed.map(([k, m]) => `${k}: ${m}`).join('\n')}>{failed.length} {failed.length === 1 ? tr('file could not be read') : tr('files could not be read')}.</p>}
+  </>;
+}
+
+const ms = (s: number) => `${Math.round(s * 1000)} ms`;
+const signedMs = (s: number) => `${s > 0 ? '+' : s < 0 ? '−' : ''}${Math.round(Math.abs(s) * 1000)} ms`;
+const SILENCE_NAMES: Record<LayoutSilence['kind'], string> = { lead: 'Silence before the first sentence', breath: 'Breath between sentences', pause: 'Written pause', tail: 'Ending of the scene' };
+
+/** What the Inspector shows for what is selected on the timeline. */
+export function SelectionInspector({ board, doc, program, voice, selected, onEdit, onSelect, error }: {
+  board: string; doc: StoryboardDoc; program: Program; voice: VoiceManifest | null; selected: Selection;
+  onEdit: EditCut; onSelect(selection: Selection | null): void; error: string;
+}) {
+  return <div className="cut-summary">
+    <button type="button" className="quiet back" onClick={() => onSelect(null)}>← {tr('The whole cut')}</button>
+    {selected.kind === 'clip' ? <ClipInspector board={board} doc={doc} program={program} voice={voice} clip={selected.clip} onEdit={onEdit} onSelect={onSelect} />
+      : selected.kind === 'gap' ? <GapInspector program={program} clip={selected.clip} anchor={selected.anchor} onEdit={onEdit} />
+      : <SilenceInspector doc={doc} scene={selected.scene} silenceKey={selected.key} onEdit={onEdit} />}
+    {error && <p className="error" role="alert">{error}</p>}
+  </div>;
+}
+
+function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect }: {
+  board: string; doc: StoryboardDoc; program: Program; voice: VoiceManifest | null; clip: string; onEdit: EditCut; onSelect(selection: Selection | null): void;
+}) {
+  const c = program.clips.find(x => x.clip === clip), spoken = voice?.clips.find(x => x.id === clip);
+  if (!c || !spoken) return <p className="hint">{tr('This sentence is not in the cut any more.')}</p>;
+  const e = doc.edit?.clips?.[clip] ?? {}, { scene } = clipParts(clip), n = doc.scenes.findIndex(s => s.id === scene);
+  const set = (field: 'gain' | 'fadeIn' | 'fadeOut' | 'trimIn' | 'trimOut' | 'offset', value: number, preview: boolean) => onEdit([{ op: 'clip', clip, set: { [field]: value } }], preview);
+  const trimIn = e.trimIn ?? 0, trimOut = e.trimOut ?? 0;
+  return <>
+    <div className="field-label">{tr('Sentence')}<span>{pad2(n + 1)} · {timecodeTenths(c.start)} · {c.length.toFixed(2)} s</span></div>
+    <p className="said">“{spoken.text}”</p>
+    <Fader label={tr('Level')} value={e.gain ?? 0} min={-24} max={12} reset={0} format={formatDb} onChange={(v, p) => set('gain', v, p)} />
+    <Fader label={tr('Fade in')} value={e.fadeIn ?? 0} min={0} max={2} step={0.01} reset={0} format={ms} onChange={(v, p) => set('fadeIn', v, p)} />
+    <Fader label={tr('Fade out')} value={e.fadeOut ?? 0} min={0} max={2} step={0.01} reset={0} format={ms} onChange={(v, p) => set('fadeOut', v, p)} />
+    <Fader label={tr('Trim start')} value={trimIn} min={0} max={Math.max(0, +(spoken.seconds - trimOut - 0.05).toFixed(2))} step={0.01} reset={0} format={ms} onChange={(v, p) => set('trimIn', v, p)} />
+    <Fader label={tr('Trim end')} value={trimOut} min={0} max={Math.max(0, +(spoken.seconds - trimIn - 0.05).toFixed(2))} step={0.01} reset={0} format={ms} onChange={(v, p) => set('trimOut', v, p)} />
+    <Fader label={tr('Slip')} value={e.offset ?? 0} min={-2} max={2} step={0.01} reset={0} format={signedMs} onChange={(v, p) => set('offset', v, p)} />
+    <p className="hint">{tr('Slip moves the sentence alone, leaving what follows where it is. Dragging it on the timeline moves what follows too.')}</p>
+    {!!c.gaps.length && <>
+      <div className="field-label">{tr('Pauses inside it')}</div>
+      <ul className="gap-list">{c.gaps.map(g => <li key={g.anchor}><button type="button" className="quiet" onClick={() => onSelect({ kind: 'gap', clip, anchor: g.anchor })}>
+        {g.kind === 'phrase' ? tr('Pause') : tr('Gap between words')} · {ms(g.length)}{g.edited ? ` (${tr('as spoken')} ${ms(g.natural)})` : ''}</button></li>)}</ul>
+    </>}
+    {!!c.unmatched.length && <p className="hint warn">{c.unmatched.length} {c.unmatched.length === 1 ? tr('pause edit no longer matches: the sentence was spoken differently.') : tr('pause edits no longer match: the sentence was spoken differently.')}</p>}
+    {spoken.engine === 'elevenlabs' && <TakeList board={board} clip={clip} text={spoken.text} playing={spoken.take ?? 0} built={voice?.built} onEdit={onEdit} />}
+    <button type="button" className="quiet" disabled={!doc.edit?.clips?.[clip]} onClick={() => onEdit([{ op: 'clip', clip, reset: true }])}>{tr('Undo every change to this sentence')}</button>
+  </>;
+}
+
+/** The takes of an ElevenLabs sentence: listen, star to keep, pick the one that plays, or speak it again. */
+function TakeList({ board, clip, text, playing, built, onEdit }: { board: string; clip: string; text: string; playing: number; built?: number; onEdit: EditCut }) {
+  const [takes, setTakes] = useState<Takes | null>(null), [error, setError] = useState(''), [asked, setAsked] = useState(false);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  useEffect(() => { setError(''); editApi.takes(board, clip).then(setTakes, e => setError((e as Error).message)); }, [board, clip, built]);
+  useEffect(() => () => audio.current?.pause(), []);
+  const listen = (take: number) => { audio.current?.pause(); audio.current = new Audio(editApi.takeUrl(board, clip, take)); audio.current.play().catch(() => undefined); };
+  const again = () => {
+    setAsked(true);
+    voiceApi.generate(board, [clip], { newTake: [clip], budget: text.length }).catch(e => setError((e as Error).message)).finally(() => setAsked(false));
+  };
+  return <>
+    <div className="field-label">{tr('Takes')}<span>{tr('the last 5 are kept, and the starred ones')}</span></div>
+    {takes && <ul className="takes">{takes.takes.map(t => <li key={t.take} className={t.take === playing ? 'on' : undefined}>
+      <button type="button" className="quiet" aria-label={`${tr('Listen to take')} ${t.take + 1}`} onClick={() => listen(t.take)}>▶</button>
+      <span>{tr('Take')} {t.take + 1} · {t.seconds.toFixed(2)} s{t.take === playing ? ` · ${tr('plays')}` : ''}</span>
+      <button type="button" className="quiet" aria-pressed={t.starred} title={t.starred ? tr('Starred: kept for good') : tr('Star to keep it for good')}
+        onClick={() => editApi.star(board, clip, t.take, !t.starred).then(setTakes, e => setError((e as Error).message))}>{t.starred ? '★' : '☆'}</button>
+      {t.take !== playing && <button type="button" className="quiet" onClick={() => onEdit([{ op: 'clip', clip, set: { take: t.take } }])}>{tr('Use')}</button>}
+    </li>)}</ul>}
+    <button type="button" className="quiet" disabled={asked} onClick={again} title={`${text.length} ${tr('ElevenLabs characters')}`}>{tr('Speak it again')} · {text.length} {tr('characters')}</button>
+    {error && <p className="error">{error}</p>}
+  </>;
+}
+
+function GapInspector({ program, clip, anchor, onEdit }: { program: Program; clip: string; anchor: string; onEdit: EditCut }) {
+  const g = program.clips.find(x => x.clip === clip)?.gaps.find(x => x.anchor === anchor);
+  if (!g) return <p className="hint">{tr('This pause is not in the cut any more.')}</p>;
+  return <>
+    <div className="field-label">{g.kind === 'phrase' ? tr('Pause inside a sentence') : tr('Gap between two words')}<span>{tr('as spoken')} {ms(g.natural)}</span></div>
+    <Fader label={tr('Length')} value={g.length} min={0} max={Math.max(2, +(g.natural * 2).toFixed(2))} step={0.01} reset={g.natural} format={ms}
+      onChange={(keep, preview) => onEdit([{ op: 'gap', clip, anchor, keep }], preview)} />
+    <p className="hint">{tr('Shorter takes out the middle of the pause; longer adds silence there. The words either side are never cut. [ and ] change it by 50 ms (10 ms with Shift).')}</p>
+    <button type="button" className="quiet" disabled={!g.edited} onClick={() => onEdit([{ op: 'gap', clip, anchor, keep: null }])}>{tr('Back to as spoken')}</button>
+  </>;
+}
+
+function SilenceInspector({ doc, scene, silenceKey, onEdit }: { doc: StoryboardDoc; scene: string; silenceKey: string; onEdit: EditCut }) {
+  const g = layoutSilences(doc).find(x => x.scene === scene && x.key === silenceKey), s = doc.scenes.find(x => x.id === scene);
+  if (!g || !s) return <p className="hint">{tr('This silence is not in the cut any more.')}</p>;
+  const item = s.narration.find(n => n.id === g.key);
+  const natural = g.kind === 'lead' ? LEAD : g.kind === 'tail' ? TAIL : g.kind === 'breath' ? BREATH : item && isPause(item) ? pauseSeconds(item) : 0;
+  return <>
+    <div className="field-label">{tr(SILENCE_NAMES[g.kind])}<span>{pad2(doc.scenes.indexOf(s) + 1)} · {tr('laid out at')} {ms(natural)}</span></div>
+    {item && isPause(item) && <p className="said">[{item.pause}]</p>}
+    <Fader label={tr('Length')} value={+(g.end - g.start).toFixed(3)} min={0} max={Math.max(5, +(natural * 2).toFixed(2))} step={0.01} reset={natural} format={ms}
+      onChange={(seconds, preview) => onEdit([{ op: 'sceneGap', scene, key: silenceKey, seconds }], preview)} />
+    <p className="hint">{tr('What follows moves with it. A scene is never shorter than 2 s. [ and ] change it by 50 ms (10 ms with Shift).')}</p>
+    <button type="button" className="quiet" disabled={!g.edited} onClick={() => onEdit([{ op: 'sceneGap', scene, key: silenceKey, seconds: null }])}>{tr('Back to the layout\'s length')}</button>
   </>;
 }
