@@ -192,10 +192,10 @@ Kokoro, Qwen and Silero are local, free and quick, so they stay for drafting the
 - **Credits:**
   - Only clips that changed are spoken. This reuses today's reuse rule (same text, voice, model, settings and speed).
   - Every clip spoken is also kept in a content-addressed cache, `renders/voice/<board>/cache/<hash>.wav` plus its `.align.json`. Switching back and forth between a draft engine and ElevenLabs, or undoing a reword, costs nothing.
-  - **Before a run**, the panel shows the characters to be spoken and the account's remaining characters (`GET /v1/user/subscription`), and asks for confirmation. The job is given that character budget and stops if it would go over.
+  - **Before a run**, the panel shows the characters to be spoken and the account's remaining characters (`GET /v1/user/subscription`). It asks for confirmation only above a threshold, 1,000 characters by default (ED-15 #8). Every run is given a character budget and stops if it would go over.
 - **Takes:**
   - "Speak again" on one clip makes a new take with a new seed. The earlier takes stay in the cache.
-  - The Inspector lists a clip's takes so the creator can listen and pick one (`ClipEdit.take`). This is the Final Cut idea of alternate takes, and it is the main way to fix one badly read sentence without re-voicing the scene.
+  - The Inspector lists a clip's takes so the creator can listen and pick one (`ClipEdit.take`). The last 5 are kept, plus the selected and starred takes (ED-15 #9). This is the Final Cut idea of alternate takes, and it is the main way to fix one badly read sentence without re-voicing the scene.
 - **Voices:**
   - The voice picker lists the account's voices from `GET /v2/voices`, cached, with each voice's name, labels and language.
   - Each voice is auditioned from its `preview_url`, which costs no credits.
@@ -440,8 +440,10 @@ Resolved in the creator's review:
 | 5 | Music ducking | **On by default at −11 dB**, 150 ms attack with 50 ms look-ahead, 350 ms release. |
 | 6 | Ripple | **On by default.** `Alt`/`Option`-drag moves an item without moving what follows. |
 
-Still open, all with defaults so work can start:
+Resolved after the follow-up:
 
-7. **ElevenLabs model:** `eleven_multilingual_v2` (default: stable, English and Ukrainian, supports joining neighbouring sentences) or `eleven_v3` (more expressive, to be checked against timestamps and joining)?
-8. **Credit confirmation:** ask before every ElevenLabs run (default), or only above a character threshold?
-9. **Takes kept per clip:** keep the last 5 (default), or all?
+| # | Decision | Resolution |
+|---|---|---|
+| 7 | ElevenLabs model | **`eleven_multilingual_v2`** for production. Build step 2 checks `eleven_v3` against the account (`GET /v1/models` and one timed request). If it returns timings and accepts neighbouring text, it becomes a choice in the voice panel. |
+| 8 | Credit confirmation | **Ask only above a threshold**, 1,000 characters by default and set by the creator. Smaller runs start at once and show their cost in the job status. A running total is shown per session. Every run still gets a hard budget it cannot exceed. |
+| 9 | Takes kept per sentence | **The last 5**, plus the selected take and any starred takes, which are never removed. Takes of reworded sentences are kept 30 days so an undo costs nothing. "Remove unused takes" in Technical details. |
