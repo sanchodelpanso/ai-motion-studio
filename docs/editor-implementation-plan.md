@@ -1,6 +1,6 @@
 **Editor — a timeline for the final cut**
 
-Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–4 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
+Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–5 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
 
 The review revision:
 
@@ -426,6 +426,10 @@ Each step ends usable and keeps unedited boards byte-identical in playback.
 4. **Read-only timeline:** zoomable ruler, Scenes, Voice (waveform, pauses, words), Beats and Notes lanes, playhead sync and click-to-seek.
    _Done:_ `src/editor/EditorTimeline.tsx` with the arithmetic in `src/editor/timeline-math.ts`. Lanes: Scenes, Cues (beats and on-screen type), Voice (waveform, pauses shaded and timed, the layout's breaths, written pauses and cuts between clips, words when zoomed in, sentences not yet spoken), Music, Effects and Notes. Zoom with ⌘/Ctrl-scroll or pinch around the pointer, the slider, `+`/`−` around the playhead, `Z` to fit and `⇧Z` for the scene; ←/→ step a frame, ⇧←/→ a second, ↑/↓ go to the cuts. The view follows the playhead while playing, and each board's zoom and scroll are remembered.
 5. **`ProgramPlayer`** with the look-ahead scheduler replaces `VoicePlayer`/`SoundPlayer` in Review and Editor. Bus faders.
+   _Done:_ `src/editor/ProgramPlayer.ts` plays every voice clip, music cue and effect of the Program; the fades and the ducking come from `src/editor/envelope.ts`, which the mixdown will share (step 8). Edits are small operations (`src/editor/ops.ts`) sent to `POST /api/edit/ops/<board>`; the Inspector's faders for the four buses and the ducking are heard while they move and saved when let go. _As built:_
+   - The scheduler runs on the page's frame loop rather than a separate 25 ms timer, looking 150 ms ahead of the audio clock. While sound plays, **the picture follows the audio clock**, not the frame clock: a slow frame (a 3D scene loading, a large waveform drawn) used to pull the two apart and restart the sound. A seek or scrub starts the sound again from the new place; an audio clock that stands still for 0.3 s is no longer followed.
+   - A level changed while pieces play (a bus, a clip's gain, the ducking) changes under them; anything else about the cut starts them again from the playhead.
+   - The first edit of a board writes the ducking defaults into the edit layer, so the Inspector shows them and they can be turned off (ED-15 #5).
 6. **Voice editing:** clip gain, nudge, trim, fades, takes, pause lengths with micro-fades, undo/redo, persistence via `EditOp` patches, and commit back to the scenes.
 7. **Scene length and condense:** the solver, scene clocks for every renderer, part-of-scene ranges, and "Fit to length".
 8. **Node mixdown + export** from the Program at 48 kHz stereo. Remove the ffmpeg mix graph and the `kokoro.py` mix step. Retime subtitles. Add the draft-voice check to Final review.

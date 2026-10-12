@@ -809,10 +809,16 @@ export interface SceneEdit {
   duration?: number;
   /** How the picture fills a longer scene: holding before beats, or slowing evenly. */
   fill?: 'hold' | 'stretch';
-  /** Source ranges of the scene given a new length. */
-  ranges?: { from: number; to: number; length: number }[];
-  /** Source ranges dropped from the scene, picture and sound together. */
-  cuts?: { from: number; to: number }[];
+  /**
+   * Part of the scene given a length: from one narration item to another (ids, both included). Its pauses are
+   * condensed or lengthened to fit, as for the whole scene. Held by item, so it survives the voice being spoken again.
+   */
+  ranges?: { from: string; to: string; length: number }[];
+  /**
+   * Silences of the layout set by hand, in seconds: a written pause by its id, the breath after a sentence as
+   * "breath:<part id>", and the scene's ending as "tail".
+   */
+  gaps?: Record<string, number>;
 }
 export interface MusicCue {
   id: string;
@@ -856,11 +862,14 @@ export function editErrors(raw: unknown): string[] {
     && (c.gaps === undefined || (record(c.gaps) && Object.values(c.gaps).every(g => record(g) && finite(g.keep) && (g.keep as number) >= 0 && (g.keep as number) <= 30)))))) {
     errors.push('edit.clips must map clip ids to {gain?, offset?, trimIn?, trimOut?, fadeIn?, fadeOut?, take?, gaps?}.');
   }
-  const ranges = (v: unknown, length: boolean) => v === undefined || (Array.isArray(v) && v.every(r => record(r) && finite(r.from) && finite(r.to) && (r.from as number) >= 0 && (r.to as number) > (r.from as number) && (!length || (finite(r.length) && (r.length as number) > 0))));
+  const ranges = (v: unknown) => v === undefined || (Array.isArray(v) && v.every(r => record(r) && typeof r.from === 'string' && typeof r.to === 'string' && finite(r.length) && (r.length as number) > 0 && (r.length as number) <= 3600));
+  const seconds = (v: unknown) => v === undefined || (record(v) && Object.values(v).every(x => finite(x) && (x as number) >= 0 && (x as number) <= 60));
   if (e.scenes !== undefined && !(record(e.scenes) && Object.values(e.scenes).every(s => record(s) && optionalNumber(s.duration, 0.1, 3600)
-    && (s.fill === undefined || s.fill === 'hold' || s.fill === 'stretch') && ranges(s.ranges, true) && ranges(s.cuts, false)))) {
-    errors.push('edit.scenes must map scene ids to {duration?, fill? "hold" or "stretch", ranges?, cuts?}.');
+    && (s.fill === undefined || s.fill === 'hold' || s.fill === 'stretch') && ranges(s.ranges) && seconds(s.gaps)))) {
+    errors.push('edit.scenes must map scene ids to {duration?, fill? "hold" or "stretch", ranges? [{from, to, length}], gaps? {<key>: seconds}}.');
   }
+  const keys = [e.clips, e.scenes, e.effects, ...Object.values(e.clips ?? {}).map(c => (c as ClipEdit)?.gaps), ...Object.values(e.scenes ?? {}).map(s => (s as SceneEdit)?.gaps)];
+  if (keys.some(r => r && Object.keys(r).some(k => k === '__proto__' || k === 'constructor' || k === 'prototype'))) errors.push('edit has a key that is not allowed.');
   if (e.music !== undefined && !(Array.isArray(e.music) && e.music.every(m => record(m) && typeof m.id === 'string' && typeof m.asset === 'string'
     && finite(m.start) && finite(m.end) && m.end > m.start && m.start >= 0 && optionalNumber(m.srcIn, 0) && optionalNumber(m.gain, -60, 12)
     && [m.fadeIn, m.fadeOut, m.crossfade].every(v => optionalNumber(v, 0, 60)) && (m.loop === undefined || typeof m.loop === 'boolean') && (m.duck === undefined || typeof m.duck === 'boolean'))

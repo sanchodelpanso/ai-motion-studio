@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import { compile, sample, type Compiled, type SceneDoc } from '../engine/index.ts';
 import { SceneRenderer } from '../render/SceneRenderer.ts';
 import { voiceUrl } from '../voice/api.ts';
-import { SoundPlayer, useSoundStatus, type SoundKind } from '../sound/state.ts';
+import { useSoundStatus, type SoundKind } from '../sound/state.ts';
 import { Cell, Chips, Section } from './Sections.tsx';
 import { PanelToggle, SceneStrip, SidePanel, ViewToolbar, WorkspaceRail, WORKSPACES, type Workspace } from './Navigation.tsx';
 import AnimaticPanel, { sketchSceneStatuses, useSketch } from './AnimaticPanel.tsx';
@@ -35,7 +35,10 @@ import { EditorTimeline } from '../editor/EditorTimeline.tsx';
 import { CutSummary } from '../editor/Inspector.tsx';
 import { editPoints, frameTimecode, nextEditPoint, stepFrames } from '../editor/timeline-math.ts';
 import { useAnalysis } from '../editor/useAnalysis.ts';
-import { VoicePlayer, useVoiceStatus } from './voice-state.ts';
+import { useVoiceStatus } from './voice-state.ts';
+import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
+import { applyEditOps, type EditOp } from '../editor/ops.ts';
+import { editApi } from '../editor/api.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
 import { contentHash } from './mock-plan.ts';
 import { activeTake, chapterEnd, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type StoryboardDoc, type StoryboardPatch } from './types.ts';
@@ -104,9 +107,11 @@ interface Props {
   shots: Record<string, SceneDoc>;
   onPatch(patch: StoryboardPatch): Promise<void>;
   onRefresh(): void;
+  /** The board as the server saved it, after an edit made elsewhere than a patch (the Editor's). */
+  onReplace(doc: StoryboardDoc): void;
 }
 
-export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
+export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Props) {
   const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', 'review', v => WORKSPACES.some(w => w.id === v));
   const [planView, setPlanView] = useUIState<PlanView>(doc.id, 'plan-view', 'overview', v => PLAN_VIEWS.some(view => view.id === v));
   const [sequenceView, setSequenceView] = useUIState<SequenceView>(doc.id, 'sequence-view', 'scene', v => SEQUENCE_VIEWS.some(view => view.id === v));
@@ -165,10 +170,9 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   // The 2D in the look it is produced in, drawn over the mock: what the Look view plays.
   const produced = doc.looks2d?.find(l => l.id === doc.look2d);
   const lookDoc = useMemo(() => produced ? drawnInLook(doc, produced) : null, [doc, produced]);
-  const player = useRef<VoicePlayer | null>(null);
-  player.current ??= new VoicePlayer();
-  const soundPlayer = useRef<SoundPlayer | null>(null);
-  soundPlayer.current ??= new SoundPlayer();
+  // One player for the whole cut: voice, music and effects, as the Program lays them out.
+  const audio = useRef<ProgramPlayer | null>(null);
+  audio.current ??= new ProgramPlayer();
   const frame = useRef<HTMLDivElement>(null);
   const sketchCanvas = useRef<HTMLCanvasElement>(null);
   const glCanvas = useRef<HTMLCanvasElement>(null);
@@ -190,8 +194,17 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const shotStatuses = useMemo(() => shotSceneStatuses(doc, compiled.map((c, i) => !!c || !!takes[i])), [doc, compiled, takes]);
   const voiceStatuses = useMemo(() => voiceSceneStatuses(doc, voice.status?.manifest, !!voice.status?.job && voice.status.job.kind !== 'preview'), [doc, voice.status]);
   const soundStatuses = useMemo(() => soundSceneStatuses(doc, sound.status?.manifest), [doc, sound.status?.manifest]);
-  // The cut as it plays, resolved from the board, its audio and the creator's edits.
-  const program = useMemo(() => resolveProgram(doc, { voice: voice.status?.manifest, sound: sound.status?.manifest }), [doc, voice.status?.manifest, sound.status?.manifest]);
+  // The cut as it plays, resolved from the board, its audio and the creator's edits. While a control is being
+  // dragged, its edit is heard at once (the draft); letting go saves it, and the saved board takes over.
+  const [draft, setDraft] = useState<{ edit: StoryboardDoc['edit'] } | null>(null);
+  const [editError, setEditError] = useState('');
+  const cut = useMemo(() => draft ? { ...doc, edit: draft.edit } : doc, [doc, draft]);
+  const program = useMemo(() => resolveProgram(cut, { voice: voice.status?.manifest, sound: sound.status?.manifest }), [cut, voice.status?.manifest, sound.status?.manifest]);
+  const editCut = useCallback(async (ops: EditOp[], preview = false) => {
+    setEditError('');
+    if (preview) { try { setDraft({ edit: applyEditOps(doc.edit, ops) }); } catch (e) { setEditError((e as Error).message); } return; }
+    try { onReplace(await editApi.apply(doc.id, ops)); } catch (e) { setEditError((e as Error).message); } finally { setDraft(null); }
+  }, [doc.id, doc.edit, onReplace]);
   // What the audio holds (waveform, pauses, words, loudness), worked out on the server once the Editor is opened.
   const { analysis, error: analysisError } = useAnalysis(doc.id, `${program.versions.voice}|${program.versions.sound}|${(doc.edit?.music ?? []).map(m => m.asset).join(',')}`, workspace === 'editor');
   const cued = doc.scenes.filter(x => x.sfx?.length).length;
@@ -214,19 +227,11 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   useEffect(() => {
     if (manifest?.built && voiceBuild.current !== manifest.built) { voiceBuild.current = manifest.built; onRefresh(); }
   }, [manifest?.built, onRefresh]);
+  // The 2D animatic's scene player still plays the voice-over as one track.
   const trackUrl = manifest?.track && voiceTrackMatches(doc, manifest, { settings: false }) ? voiceUrl(doc.id, manifest.track, manifest.built) : null;
-  useEffect(() => {
-    player.current!.load(voiceOn ? trackUrl : null).then(invalidate, () => undefined);
-  }, [trackUrl, voiceOn, invalidate]);
-  useEffect(() => () => player.current?.dispose(), []);
-  const soundManifest = sound.status?.manifest;
-  const soundBuild = soundManifest?.built;
-  const [soundHas, setSoundHas] = useState<SoundKind[]>([]);
-  useEffect(() => {
-    setSoundHas([]);
-    soundPlayer.current!.load(doc, soundManifest).then(() => { setSoundHas((['music', 'effects'] as const).filter(k => soundPlayer.current!.has(k))); invalidate(); }, () => setSoundHas([]));
-  }, [doc, soundBuild, invalidate]);
-  useEffect(() => () => soundPlayer.current?.dispose(), []);
+  useEffect(() => { audio.current!.load(doc.id, program); invalidate(); }, [doc.id, program, invalidate]);
+  useEffect(() => { audio.current!.setOn({ voice: voiceOn, music: soundOn.has('music'), effects: soundOn.has('effects') }); }, [voiceOn, soundOn]);
+  useEffect(() => () => audio.current?.dispose(), []);
   useEffect(() => { if (!notesFocused) setNotes(doc.look?.notes ?? ''); }, [doc.look?.notes, notesFocused]);
 
   useEffect(() => {
@@ -236,7 +241,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
     return () => { save(); clearInterval(timer); window.removeEventListener('pagehide', save); };
   }, [doc.id]);
 
-  const seek = useCallback((t: number) => { T.current = clamp(t, 0, live.current.doc.duration - 0.001); invalidate(); }, [invalidate]);
+  const seek = useCallback((t: number) => { T.current = clamp(t, 0, live.current.doc.duration - 0.001); audio.current!.jump(); invalidate(); }, [invalidate]);
   const currentTime = useCallback(() => T.current, []);
 
   useEffect(() => {
@@ -265,13 +270,14 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       if (!L.dirty && !L.playing) return;
       if (L.playing) {
         const s = d.scenes[sceneAt(d, T.current)];
-        T.current += dt * L.speed;
+        // While the sound plays, the picture follows its clock, so a slow frame never pulls the two apart.
+        const heard = audio.current!.clock();
+        T.current = heard === null ? T.current + dt * L.speed : Math.max(T.current, heard);
         if (L.loop) { if (T.current >= s.end) T.current = s.start + ((T.current - s.end) % durationOf(s)); }
         else if (T.current >= d.duration) { T.current = d.duration - 0.001; setPlaying(false); }
         L.dirty = true;
       }
-      player.current!.sync(T.current, L.playing && L.voiceOn, L.speed);
-      soundPlayer.current!.sync(T.current, L.playing ? L.soundOn : new Set(), L.speed);
+      audio.current!.sync(T.current, L.playing, L.speed);
       const i = sceneAt(d, T.current), s = d.scenes[i], local = T.current - s.start, f = local / durationOf(s), c = L.compiled[i];
       // The Look view without a look chosen is the mock; 3D and Compare show what is built in 3D.
       const view = L.view === 'look' && !L.lookDoc ? 'sketch' : L.view, wants3d = view === '3d' || view === 'compare';
@@ -331,8 +337,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
     else seek(T.current - d.scenes[i].start > 1.5 ? d.scenes[i].start : d.scenes[Math.max(0, i - 1)].start);
   }, [seek]);
   const togglePlay = useCallback(() => {
-    player.current!.unlock();
-    soundPlayer.current!.unlock();
+    audio.current!.unlock();
     if (!live.current.playing && T.current >= live.current.doc.duration - 0.01) seek(0);
     setPlaying(p => !p);
   }, [seek]);
@@ -576,9 +581,9 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
               {VIEWS.filter(v => v.id !== 'look' || lookDoc).map(v => <button key={v.id} role="radio" aria-checked={shownView === v.id} title={v.title} onClick={() => setView(v.id)}>{v.label}</button>)}
             </span>
             <TrackMenu tracks={AUDIO_TRACKS.map(t => {
-              const has = t.id === 'voice' ? !!trackUrl : soundHas.includes(t.id);
+              const has = t.id === 'voice' ? !!program.voice.length : t.id === 'music' ? !!program.music.length : !!program.effects.length;
               return { ...t, has, why: has ? '' : t.id === 'voice' ? tr('Generate it in Voice-over') : tr('Add it in Sound') };
-            })} on={tracksOn} onChange={next => { player.current!.unlock(); soundPlayer.current!.unlock(); setTracksOn(next); }} />
+            })} on={tracksOn} onChange={next => { audio.current!.unlock(); setTracksOn(next); }} />
             <button className="icon" aria-pressed={full} title={full ? tr('Exit full screen (F)') : tr('Full screen (F)')} aria-label={full ? tr('Exit full screen') : tr('Full screen')} onClick={toggleFull}>
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">{full
                 ? <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" />
@@ -622,7 +627,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       </div>
 
       {workspace === 'editor' && <SidePanel id="editor-inspector" kicker={tr('Editor')} title={tr('Inspector')} open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>
-        <CutSummary program={program} analysis={analysis} analysisError={analysisError} />
+        <CutSummary program={program} analysis={analysis} analysisError={analysisError} onEdit={editCut} error={editError} />
       </SidePanel>}
 
       <div id="workspace-panel-plan" role="tabpanel" aria-labelledby="workspace-tab-plan" hidden={workspace !== 'plan'}>
@@ -770,7 +775,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
 
       <div id="workspace-panel-final" role="tabpanel" aria-labelledby="workspace-tab-final" hidden={workspace !== 'final'}>
       {workspace === 'final' && <FinalReview doc={doc} manifest={voice.status?.manifest ?? null} look2d={look2d} voiceBusy={!!voice.status?.job && voice.status.job.kind !== 'preview'}
-        onPatch={onPatch} onRefresh={onRefresh} onVoiceRefresh={voice.refresh} onOpen={(w, i) => { if (i !== undefined) pick(i); openWorkspace(w); }} onWatch={t => { if (lookDoc) setView('look'); player.current!.unlock(); setVoiceOn(true); seekTo(t); setPlaying(true); }} />}
+        onPatch={onPatch} onRefresh={onRefresh} onVoiceRefresh={voice.refresh} onOpen={(w, i) => { if (i !== undefined) pick(i); openWorkspace(w); }} onWatch={t => { if (lookDoc) setView('look'); audio.current!.unlock(); setVoiceOn(true); seekTo(t); setPlaying(true); }} />}
       </div>
 
       <div id="workspace-panel-export" role="tabpanel" aria-labelledby="workspace-tab-export" hidden={workspace !== 'export'}>

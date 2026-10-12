@@ -23,6 +23,8 @@ export interface Program {
   effects: EffectPiece[];
   /** dB. */
   buses: Record<EditBus, number>;
+  /** The levels before any edit: what a fader goes back to. */
+  levelsBefore: Record<EditBus, number>;
   duck: DuckSettings;
   /** Whether the creator has edited the cut: an unedited board plays exactly as before the Editor. */
   edited: boolean;
@@ -40,10 +42,11 @@ const ms = (n: number) => Math.round(n * 1000) / 1000;
 
 export function resolveProgram(doc: StoryboardDoc, sources: ProgramSources = {}): Program {
   const edit = doc.edit, voice = sources.voice, sound = sources.sound;
-  const buses: Record<EditBus, number> = {
+  const levelsBefore: Record<EditBus, number> = {
     voice: 0, master: 0,
     music: toDb(sound?.musicVolume ?? MUSIC_VOLUME), effects: toDb(sound?.effectsVolume ?? EFFECTS_VOLUME),
   };
+  const buses = { ...levelsBefore };
   for (const bus of EDIT_BUSES) if (edit?.buses?.[bus] !== undefined) buses[bus] = edit.buses[bus]!;
 
   const scenes: ProgramScene[] = doc.scenes.map(s => ({ scene: s.id, start: s.start, end: s.end, clock: [[0, 0], [durationOf(s), durationOf(s)]] }));
@@ -70,7 +73,7 @@ export function resolveProgram(doc: StoryboardDoc, sources: ProgramSources = {})
   });
 
   return {
-    duration: doc.duration, scenes, voice: voicePieces, music, effects, buses,
+    duration: doc.duration, scenes, voice: voicePieces, music, effects, buses, levelsBefore,
     duck: edit?.duck ?? { ...DEFAULT_DUCK, on: !!edit },
     edited: !!edit,
     versions: { voice: voice?.built, sound: sound?.built },

@@ -1,15 +1,43 @@
 // The Editor's Inspector, on the right: with nothing selected, the cut as a whole (its levels, and what the audio
 // analysis found in the voice); later, whatever is selected on the timeline.
-import { Fragment } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
-import { EDIT_BUSES, timecodeTenths } from '../storyboard/types.ts';
+import { DEFAULT_DUCK, EDIT_BUSES, timecodeTenths, type EditBus } from '../storyboard/types.ts';
 import type { Program } from './program.ts';
 import { summariseVoice, type BoardAnalysis } from './analysis.ts';
+import type { EditOp } from './ops.ts';
 
+/** Applies edits: heard at once while `preview`, saved when not. */
+export type EditCut = (ops: EditOp[], preview?: boolean) => void;
+
+/**
+ * A level control: dragged, its value is heard at once; let go (or changed with the keyboard), it is saved.
+ * Double-click puts it back to `reset`.
+ */
+export function Fader({ label, value, min, max, step = 0.5, reset, format, onChange }: {
+  label: string; value: number; min: number; max: number; step?: number; reset: number; format(v: number): string;
+  onChange(value: number, preview: boolean): void;
+}) {
+  const [local, setLocal] = useState(value);
+  // A value heard but not saved yet: the preview moves `value` too, so it cannot tell what is left to save.
+  const pending = useRef<number | null>(null);
+  useEffect(() => { if (pending.current === null) setLocal(value); }, [value]);
+  const commit = () => { const v = pending.current; pending.current = null; if (v !== null) onChange(v, false); };
+  return <label className="fader">
+    <span className="fader-name">{label}</span>
+    <input type="range" min={min} max={max} step={step} value={Math.min(max, Math.max(min, local))} aria-label={label} aria-valuetext={format(local)}
+      onPointerUp={commit} onPointerCancel={commit} onKeyUp={commit} onBlur={commit}
+      onChange={e => { const v = Number(e.target.value); setLocal(v); pending.current = v; onChange(v, true); }}
+      onDoubleClick={() => { pending.current = null; setLocal(reset); onChange(reset, false); }} />
+    <span className="fader-value">{format(local)}</span>
+  </label>;
+}
+
+const BUS_NAMES: Record<EditBus, string> = { voice: 'Voice', music: 'Music', effects: 'Effects', master: 'Master' };
 export const formatDb = (db: number) => db === -Infinity ? '−∞ dB' : `${db > 0 ? '+' : db < 0 ? '−' : ''}${Math.abs(db).toFixed(1)} dB`;
 
 /** What the Inspector shows with nothing selected: the cut as a whole. */
-export function CutSummary({ program, analysis, analysisError }: { program: Program; analysis: BoardAnalysis | null; analysisError: string }) {
+export function CutSummary({ program, analysis, analysisError, onEdit, error }: { program: Program; analysis: BoardAnalysis | null; analysisError: string; onEdit: EditCut; error: string }) {
   const voiced = program.voice.reduce((n, v) => n + v.srcOut - v.srcIn, 0);
   return <div className="cut-summary">
     <p className="hint">{program.edited ? tr('This cut has edits.') : tr('This cut is unedited: it plays exactly as the storyboard lays it out.')}</p>
@@ -18,10 +46,15 @@ export function CutSummary({ program, analysis, analysisError }: { program: Prog
       <dt>{tr('Voice')}</dt><dd>{program.voice.length} {tr('clips')} · {voiced.toFixed(1)} s {tr('spoken')}</dd>
       <dt>{tr('Music')}</dt><dd>{program.music.length} {program.music.length === 1 ? tr('cue') : tr('cues')}</dd>
       <dt>{tr('Effects')}</dt><dd>{program.effects.length}</dd>
-      <dt>{tr('Ducking')}</dt><dd>{program.duck.on ? `${formatDb(program.duck.amount)} · ${Math.round(program.duck.attack * 1000)} / ${Math.round(program.duck.release * 1000)} ms` : tr('Off')}</dd>
     </dl>
-    <div className="field-label">{tr('Levels')}</div>
-    <dl>{EDIT_BUSES.map(b => <Fragment key={b}><dt>{tr(b[0].toUpperCase() + b.slice(1))}</dt><dd>{formatDb(program.buses[b])}</dd></Fragment>)}</dl>
+    <div className="field-label">{tr('Levels')}<span>{tr('double-click a fader to reset it')}</span></div>
+    {EDIT_BUSES.map(b => <Fader key={b} label={tr(BUS_NAMES[b])} value={program.buses[b]} min={-40} max={12} reset={b === 'music' || b === 'effects' ? program.levelsBefore[b] : 0} format={formatDb}
+      onChange={(db, preview) => onEdit([{ op: 'bus', bus: b, db }], preview)} />)}
+    <div className="field-label">{tr('Music under the voice')}<span>{program.duck.on ? `${Math.round(program.duck.attack * 1000)} ms ${tr('down')} · ${Math.round(program.duck.release * 1000)} ms ${tr('back up')}` : ''}</span></div>
+    <label className="check"><input type="checkbox" checked={program.duck.on} onChange={e => onEdit([{ op: 'duck', duck: { ...DEFAULT_DUCK, ...program.duck, on: e.target.checked } }])} />{tr('Lower the music while the voice speaks')}</label>
+    {program.duck.on && <Fader label={tr('Lowered by')} value={program.duck.amount} min={-30} max={0} reset={DEFAULT_DUCK.amount} format={formatDb}
+      onChange={(amount, preview) => onEdit([{ op: 'duck', duck: { ...program.duck, amount } }], preview)} />}
+    {error && <p className="error" role="alert">{error}</p>}
     <AnalysisSummary program={program} analysis={analysis} error={analysisError} />
   </div>;
 }

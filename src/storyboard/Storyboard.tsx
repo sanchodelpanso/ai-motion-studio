@@ -135,7 +135,7 @@ export default function StoryboardPage() {
       <ActivityNotes state={activity} doc={doc} />
       {error && <div className="wrap" style={{ paddingBlock: '16px 0' }}><p className="error" role="alert">{error}</p></div>}
       {doc
-        ? <Board key={doc.id} doc={doc} shots={shots} onPatch={patch} onRefresh={refresh} />
+        ? <Board key={doc.id} doc={doc} shots={shots} onPatch={patch} onRefresh={refresh} onReplace={setDoc} />
         : boards && !boards.length && (
           <div className="wrap"><div className="empty">
             <h1>{tr('No storyboard yet')}</h1>
