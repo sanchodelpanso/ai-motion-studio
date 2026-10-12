@@ -22,6 +22,8 @@ export interface SpokenClip {
   /** ElevenLabs: how the voice was set, which take of the sentence this is, and whether its word timings were saved. */
   eleven?: ElevenSettings;
   take?: number;
+  /** ElevenLabs: the take its voice run spoke, which plays again when no take is picked (a pick undone, say). */
+  spoken?: number;
   aligned?: boolean;
   /** The pauses inside its audio, from the audio analysis: where the Editor's pause edits cut it (src/editor/cut.ts). */
   silences?: Silence[];

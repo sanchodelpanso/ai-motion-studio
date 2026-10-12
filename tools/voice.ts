@@ -107,7 +107,8 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
   const eleven = engine === 'elevenlabs' ? { ...DEFAULT_ELEVEN, ...run.eleven } : undefined;
   const voice = run.voice ?? DEFAULT_VOICES[engine], speed = run.speed ?? 1;
   if (new Set(run.script.clips.map(c => c.id)).size !== run.script.clips.length || run.script.clips.some(c => !/^[a-z0-9][a-z0-9_-]{0,150}$/i.test(c.id))) throw new Error('Voice clip IDs must be unique and use letters, numbers, underscores or hyphens.');
-  const voices: readonly string[] = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : listVoices();
+  // An ElevenLabs voice is one of the account's; the Kokoro pack has nothing to say about it.
+  const voices: readonly string[] = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engine === 'elevenlabs' ? [] : listVoices();
   if (voices.length && !voices.includes(voice)) throw new Error(`No voice "${voice}". Choose one of: ${voices.join(', ')}.`);
   await mkdir(run.out, { recursive: true });
   const previous = await readVoiceManifest(run.out);
@@ -143,7 +144,7 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
       await speakEleven({ voice, model, settings: eleven!, clips: asked, out: staging, cache: path.join(run.out, 'cache'), budget: run.budget, signal: run.signal, onClip: e => {
         const c = byId.get(e.id)!;
         const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: e.seconds, speed: speed * (c.speed ?? 1), voice, engine, model, text: say(c), file: clipFile(c.id),
-          eleven, take: takes.get(c.id), aligned: existsSync(path.join(staging, alignFile(c.id))) };
+          eleven, take: takes.get(c.id), spoken: takes.get(c.id), aligned: existsSync(path.join(staging, alignFile(c.id))) };
         known.set(c.id, done);
         run.onClip?.(done);
       } });

@@ -77,11 +77,14 @@ async function eleven(pathname: string, body: unknown): Promise<Buffer> {
 
 /** A new track's file: each is kept in the board's library under a name of its own. */
 const trackFile = (ext: string) => `music/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}.${ext}`;
-/** The manifest with a new track in the library, as the board's track. */
-const withTrack = (old: SoundManifest, track: SoundAsset): SoundManifest => ({ ...old, built: track.built, music: track, library: [...(old.library ?? []), track] });
+/** The manifest with a new track in the library: the board's track too, unless it was made for one section. */
+const withTrack = (old: SoundManifest, track: SoundAsset, section = false): SoundManifest => ({ ...old, built: track.built, ...(!section && { music: track }), library: [...(old.library ?? []), track] });
 
-/** A track for the whole video, or for `seconds` of it (a section, ED-10). */
-export async function generateMusic(doc: StoryboardDoc, prompt: string, provider: SoundProvider, seconds = doc.duration) {
+/**
+ * A track for the whole video, or for `seconds` of one section (ED-10). A section's track only joins the library: it
+ * never loops under the whole video.
+ */
+export async function generateMusic(doc: StoryboardDoc, prompt: string, provider: SoundProvider, seconds = doc.duration, section = false) {
   const dir = boardSoundDir(doc.id), relative = trackFile(provider === 'local' ? 'wav' : 'mp3'), file = path.join(dir, relative);
   await mkdir(path.dirname(file), { recursive: true });
   if (provider === 'local') {
@@ -93,7 +96,7 @@ export async function generateMusic(doc: StoryboardDoc, prompt: string, provider
     await audioFile(doc.id, relative, await eleven('/v1/music?output_format=mp3_44100_128', { prompt, music_length_ms: Math.max(3000, Math.round(seconds * 1000)), model_id: ELEVEN_MUSIC_MODEL, force_instrumental: true }));
   }
   const old = await readSoundManifest(doc.id) ?? defaults(), built = Date.now();
-  return save(doc.id, withTrack(old, { file: relative, prompt, model: provider === 'local' ? MUSIC_MODEL : `ElevenLabs ${ELEVEN_MUSIC_MODEL}`, built }));
+  return save(doc.id, withTrack(old, { file: relative, prompt, model: provider === 'local' ? MUSIC_MODEL : `ElevenLabs ${ELEVEN_MUSIC_MODEL}`, built }, section));
 }
 
 /** Makes a track of the library the board's track. */

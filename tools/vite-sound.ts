@@ -63,7 +63,7 @@ export function soundApi(): Plugin {
             // A section's track is as long as it asks (ED-10); the whole video's otherwise.
             const seconds = body.seconds === undefined ? doc.duration : Number(body.seconds);
             if (!(Number.isFinite(seconds) && seconds > 0 && seconds <= 3600)) return reply(res, 400, { error: 'Say how many seconds of music to make.' });
-            return reply(res, 200, await hold(during(board, title, () => generateMusic(doc, body.prompt!.toString().trim(), provider, seconds))));
+            return reply(res, 200, await hold(during(board, title, () => generateMusic(doc, body.prompt!.toString().trim(), provider, seconds, body.section === true))));
           }
           if (url === '/api/sound/effect') {
             if (typeof body.scene !== 'string' || !Number.isInteger(body.cue) || typeof body.prompt !== 'string' || !body.prompt.trim() || body.prompt.length > 1000) return reply(res, 400, { error: 'Choose a sound cue and describe the effect.' });

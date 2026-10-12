@@ -107,7 +107,8 @@ export function MusicSection({ board, doc, program, sound, time, onEdit, onSelec
     const at = sectionSpan(doc, section.anchor.from, section.anchor.to) ?? [0, program.duration];
     setBusy(true); setError('');
     // Made a little longer than the section, so its fades have room.
-    try { const m = await soundApi.music(board, prompt.trim(), Math.ceil(at[1] - at[0] + 2), provider); await onSound(); if (m.music) place(m.music.file); }
+    // The new track is the library's last; the board's track stays as it was.
+    try { const m = await soundApi.music(board, prompt.trim(), Math.ceil(at[1] - at[0] + 2), provider, true); await onSound(); const made = m.library?.at(-1); if (made) place(made.file); }
     catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   };
   const ready = sound?.providers?.[provider];

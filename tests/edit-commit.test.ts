@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { applyMeasuredVoice, voiceTrackMatches } from '../src/storyboard/voice-timing.ts';
@@ -97,6 +97,27 @@ test('picking an ElevenLabs take copies it in from the cache and lays the cut ou
   assert.equal(decodeWav(await readFile(path.join(dir, now.file))).samples.length, Math.round(2.1 * RATE));
   assert.equal(doc.scenes[0].end, 4.23);
   await assert.rejects(commitCut('commit-take', d => ({ ...d, edit: applyEditOps(d.edit, [{ op: 'clip', clip: clip.id, set: { take: 4 } }]) })), /no longer kept/);
+});
+
+test('undoing a take pick plays the take the voice run spoke again, and a spoken take gone from the cache leaves the audio as it is', async () => {
+  const { manifest, dir } = await board('commit-take-undo', 'elevenlabs');
+  const clip = manifest.clips[1], cache = path.join(dir, 'cache');
+  const take0 = takeFiles(cache, takeOf(clip), 0), take1 = takeFiles(cache, takeOf(clip), 1);
+  await mkdir(cache, { recursive: true });
+  await writeFile(take0.wav, encodeWav({ rate: RATE, samples: sentence() }));
+  await writeFile(take1.wav, encodeWav({ rate: RATE, samples: sentence(0.9) }));
+  const picked = await commitCut('commit-take-undo', d => ({ ...d, edit: applyEditOps(d.edit, [{ op: 'clip', clip: clip.id, set: { take: 1 } }]) }));
+  assert.deepEqual([picked.voice!.clips[1].take, picked.voice!.clips[1].spoken, picked.voice!.clips[1].seconds], [1, 0, 2.1]);
+  const back = await commitCut('commit-take-undo', d => ({ ...d, edit: applyEditOps(d.edit, [{ op: 'set', edit: null }]) }));
+  const now = back.voice!.clips[1];
+  assert.deepEqual([now.take, now.seconds], [0, 1.6]);
+  assert.equal(decodeWav(await readFile(path.join(dir, now.file))).samples.length, Math.round(1.6 * RATE));
+  assert.equal(back.doc.scenes[0].end, 3.73);
+  // Picked again, then the spoken take pruned: undoing the pick keeps the picked take playing rather than failing.
+  await commitCut('commit-take-undo', d => ({ ...d, edit: applyEditOps(d.edit, [{ op: 'clip', clip: clip.id, set: { take: 1 } }]) }));
+  await rm(take0.wav);
+  const kept = await commitCut('commit-take-undo', d => ({ ...d, edit: applyEditOps(d.edit, [{ op: 'set', edit: null }]) }));
+  assert.equal(kept.voice!.clips[1].take, 1);
 });
 
 test('a scene given a length is committed condensed: its pauses shortened, and the track mixed at that length', async () => {

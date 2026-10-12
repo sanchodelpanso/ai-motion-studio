@@ -3,9 +3,11 @@
 // ElevenLabs run goes through: it asks before spending more than the creator's threshold (ED-15 #8).
 import { useEffect, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
-import { DEFAULT_ELEVEN, ELEVEN_LANGUAGES, ELEVEN_MODELS, VOICE_MODELS, type ElevenSettings } from '../voice/engines.ts';
-import { voiceApi, type ElevenVoice } from '../voice/api.ts';
-import type { VoiceSettings } from './types.ts';
+import { DEFAULT_ELEVEN, ELEVEN_LANGUAGES, ELEVEN_MODELS, VOICE_MODELS, engineOf, type ElevenSettings } from '../voice/engines.ts';
+import { voiceApi, type ElevenVoice, type GenerateOptions } from '../voice/api.ts';
+import { speakable } from '../voice/script.ts';
+import { boardVoiceScript } from './narration.ts';
+import type { StoryboardDoc, VoiceSettings } from './types.ts';
 
 const THRESHOLD_KEY = 'cs-motion.eleven.confirm-over';
 const SPENT_KEY = 'cs-motion.eleven.session';
@@ -28,6 +30,16 @@ export async function approveCharacters(characters: number): Promise<boolean> {
   }
   write(() => sessionStorage, SPENT_KEY, sessionCharacters() + characters);
   return true;
+}
+
+/**
+ * The budget for speaking these clips of the board as it is saved (all of them when `ids` is left out), approved
+ * first: nothing for a local engine, and null when the creator turns the run down. Re-timing alone costs nothing.
+ */
+export async function boardBudget(doc: StoryboardDoc, ids?: string[]): Promise<Pick<GenerateOptions, 'budget'> | null> {
+  if (engineOf(doc.voice) !== 'elevenlabs') return {};
+  const chars = boardVoiceScript(doc).clips.filter(c => !ids || ids.includes(c.id)).reduce((n, c) => n + speakable(c.text, { numbers: doc.voice?.numbers ?? true }).length, 0);
+  return await approveCharacters(chars) ? { budget: chars } : null;
 }
 
 export function ElevenVoiceSettings({ saved, busy, onSave, onError }: {

@@ -53,9 +53,12 @@ export function trimEdges({ rate, samples }: Pcm): Pcm & { offset: number } {
   return { rate, samples: samples.slice(start, end), offset: start / rate };
 }
 
-/** Sums clips into one track at their start times; a clip at another rate is resampled linearly to the first's. */
+/**
+ * Sums clips into one track at their start times, at the highest rate among them (as tools/mixdown.ts mixVoice does):
+ * a clip at a lower rate is resampled up linearly, so nothing is taken down to a rate that would alias it.
+ */
 export function mixClips(parts: { pcm: Pcm; start: number }[], seconds: number): Pcm {
-  const rate = parts[0]?.pcm.rate ?? 24000;
+  const rate = Math.max(0, ...parts.map(p => p.pcm.rate)) || 24000;
   const length = Math.max(Math.round(seconds * rate), ...parts.map(p => Math.round(p.start * rate) + Math.round(p.pcm.samples.length * rate / p.pcm.rate)));
   const out = new Float32Array(length);
   for (const { pcm, start } of parts) {

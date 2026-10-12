@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { engineOf } from '../voice/engines.ts';
 import { trackVersion, voiceApi, voiceUrl, type VoiceStatus } from '../voice/api.ts';
 import { planApi } from './api.ts';
+import { boardBudget } from './ElevenVoice.tsx';
 import { narrationClipId } from './narration.ts';
 import { Cell, Chips, SectionHead } from './Sections.tsx';
 import { clipMatches } from './voice-timing.ts';
@@ -170,7 +171,11 @@ export default function SelectedScenePlan({ doc, index, active, voice, voiceErro
   };
   const generateVoice = async () => {
     setError('');
-    try { await voiceApi.generateSection(doc.id, scene.id); await onVoiceRefresh(); }
+    try {
+      const budget = await boardBudget(doc, scene.narration.flatMap(n => 'say' in n ? [narrationClipId(scene.id, n.id)] : []));
+      if (!budget) return;
+      await voiceApi.generateSection(doc.id, scene.id, budget); await onVoiceRefresh();
+    }
     catch (e) { setError((e as Error).message); }
   };
 

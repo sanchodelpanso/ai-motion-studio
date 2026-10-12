@@ -69,7 +69,8 @@ export function currentSoundEffects(doc: StoryboardDoc, manifest?: SoundManifest
 
 export const soundApi = {
   status: (board: string) => fetch(`/api/sound/status?board=${enc(board)}`).then(r => json<SoundStatus>(r)),
-  music: (board: string, prompt: string, seconds: number, provider: SoundProvider) => fetch('/api/sound/music', post({ board, prompt, seconds, provider })).then(r => json<SoundManifest>(r)),
+  /** A track for the whole video, or with `section` one for a section alone, kept in the library. */
+  music: (board: string, prompt: string, seconds: number, provider: SoundProvider, section = false) => fetch('/api/sound/music', post({ board, prompt, seconds, provider, ...(section && { section }) })).then(r => json<SoundManifest>(r)),
   effect: (board: string, scene: string, cue: number, prompt: string, provider: SoundProvider) => fetch('/api/sound/effect', post({ board, scene, cue, prompt, provider })).then(r => json<SoundManifest>(r)),
   settings: (board: string, musicVolume: number, effectsVolume: number) => fetch('/api/sound/settings', post({ board, musicVolume, effectsVolume })).then(r => json<SoundManifest>(r)),
   /** Removes an effect, or a track of the library (the board's track when `id` is left out). */

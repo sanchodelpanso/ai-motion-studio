@@ -108,12 +108,13 @@ export function voiceApi(): Plugin {
               body.only = section.narration.filter(n => 'say' in n).map(n => narrationClipId(section.id, n.id));
             }
             let clips;
-            try { clips = Array.isArray(body.only) ? pickClips(script.clips, body.only.map(String)) : undefined; }
+            // A clip asked for as a new take is spoken whatever else is; alone, those are all that is spoken.
+            const ids = Array.isArray(body.only) ? [...body.only.map(String), ...(body.newTake ?? [])] : body.newTake?.length ? body.newTake : undefined;
+            try { clips = ids ? pickClips(script.clips, ids) : undefined; }
             catch (e) { return reply(res, 400, { error: (e as Error).message }); }
             // An empty list speaks nothing new: it lays the scenes out again from the audio there is and rebuilds the track.
             if (clips && !clips.length && (voiceSource(doc) !== 'narration' || body.scene !== undefined)) return reply(res, 400, { error: 'No clips to speak.' });
             const { voice, speed, fit, numbers, engine, instructions, model, eleven } = doc.voice ?? { voice: DEFAULT_VOICE, speed: 1, fit: undefined, numbers: true, engine: undefined, instructions: undefined, model: undefined, eleven: undefined };
-            if (body.newTake?.length && !clips) clips = pickClips(script.clips, body.newTake);
             return reply(res, 202, startVoiceJob(doc.id, { script, clips, voice, speed, fit, numbers, engine, instructions, model, eleven, budget: body.budget, newTake: body.newTake,
               ...(voiceSource(doc) === 'narration' && { timing: measuredVoiceRun(doc) }) }, undefined, undefined, () => afterVoiceRun(doc.id, body.newTake)));
           }

@@ -67,6 +67,8 @@ export function useCut({ doc, voice, sound, analysis, onReplace, onVoice }: {
         onReplace(saved.doc);
         onVoice(saved.voice);
         const h = history.current;
+        // The step undone or redone leaves its list only once it is saved: a failed save can be tried again.
+        if (as !== 'do') (as === 'undo' ? h.undo : h.redo).pop();
         (as === 'undo' ? h.redo : h.undo).push(before);
         if (as === 'do') h.redo = [];
         if (h.undo.length > HISTORY) h.undo.shift();
@@ -95,8 +97,8 @@ export function useCut({ doc, voice, sound, analysis, onReplace, onVoice }: {
     setProposal(null);
     if (proposed.length) editCut(proposed);
   }, [proposal, proposed, doc, editCut]);
-  const undo = useCallback(() => save(() => { const h = history.current; return h.undo.length ? [{ op: 'set', edit: h.undo.pop() ?? null }] : null; }, 'undo'), [save]);
-  const redo = useCallback(() => save(() => { const h = history.current; return h.redo.length ? [{ op: 'set', edit: h.redo.pop() ?? null }] : null; }, 'redo'), [save]);
+  const undo = useCallback(() => save(() => { const h = history.current; return h.undo.length ? [{ op: 'set', edit: h.undo.at(-1) ?? null }] : null; }, 'undo'), [save]);
+  const redo = useCallback(() => save(() => { const h = history.current; return h.redo.length ? [{ op: 'set', edit: h.redo.at(-1) ?? null }] : null; }, 'redo'), [save]);
 
   return {
     /** The board and its voice as the cut plays now: with the edit being dragged, laid out. */

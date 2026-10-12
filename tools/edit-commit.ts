@@ -71,21 +71,29 @@ async function commit(board: string, change: (doc: StoryboardDoc) => StoryboardD
   return { doc: saved, voice: await readVoiceManifest(dir) };
 }
 
-/** Each ElevenLabs clip playing the take its edit picks, copied in from the cache. The same manifest when none moves. */
+/**
+ * Each ElevenLabs clip playing the take its edit picks, copied in from the cache; with no pick, the take its voice run
+ * spoke (so undoing a pick puts the audio back too). The same manifest when none moves.
+ */
 async function useTakes(dir: string, doc: StoryboardDoc, voice: VoiceManifest): Promise<VoiceManifest> {
   let moved = false;
   const clips = await Promise.all(voice.clips.map(async (c): Promise<SpokenClip> => {
-    const want = doc.edit?.clips?.[c.id]?.take;
-    if (want === undefined || want === (c.take ?? 0) || c.engine !== 'elevenlabs') return c;
+    const picked = doc.edit?.clips?.[c.id]?.take, want = picked ?? c.spoken ?? c.take ?? 0;
+    if (want === (c.take ?? 0) || c.engine !== 'elevenlabs') return c;
     const from = takeFiles(path.join(dir, 'cache'), takeOf(c), want);
-    if (!existsSync(from.wav)) throw fail(404, `Take ${want + 1} of this sentence is no longer kept. Pick another.`);
+    if (!existsSync(from.wav)) {
+      // The spoken take has left the cache: the one playing stays rather than the edit failing.
+      if (picked === undefined) return c;
+      throw fail(404, `Take ${want + 1} of this sentence is no longer kept. Pick another.`);
+    }
     const wav = path.join(dir, c.file), align = path.join(dir, c.file.replace(/\.wav$/, '.align.json'));
     await copyFile(from.wav, wav);
     if (existsSync(from.align)) await copyFile(from.align, align); else await rm(align, { force: true });
     const pcm = decodeWav(await readFile(wav));
     moved = true;
     const { silences: _, ...rest } = c;
-    return { ...rest, take: want, seconds: +(pcm.samples.length / pcm.rate).toFixed(3), aligned: existsSync(from.align) };
+    // A manifest from before `spoken` was kept: the take playing before the first pick is the spoken one.
+    return { ...rest, take: want, spoken: c.spoken ?? c.take ?? 0, seconds: +(pcm.samples.length / pcm.rate).toFixed(3), aligned: existsSync(from.align) };
   }));
   return moved ? { ...voice, clips } : voice;
 }

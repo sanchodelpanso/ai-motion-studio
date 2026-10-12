@@ -16,7 +16,7 @@ import type { SpokenClip } from '../src/voice/api.ts';
 const data = mkdtempSync(path.join(os.tmpdir(), 'mixdown-'));
 process.env.CS_MOTION_DATA = data;
 const { MASTER_RATE, limit, mixProgram } = await import('../tools/mixdown.ts');
-const { encodeWav } = await import('../tools/wav.ts');
+const { encodeWav, mixClips } = await import('../tools/wav.ts');
 const { startVideo, appendVideo, finishVideo, VIDEO_DIR } = await import('../tools/video-export.ts');
 
 const R = MASTER_RATE;
@@ -62,6 +62,15 @@ test('the limiter keeps every sample under −1 dBFS and leaves a quiet mix alon
   limit(l, r, R);
   assert.ok(Math.max(...l.map(Math.abs)) <= 10 ** (-1 / 20) + 1e-6);
   assert.ok(Math.abs(rms(l, 0.1, 0.3) - rms(loud, 0.1, 0.3)) < 1e-6, 'well before the loud part, untouched');
+});
+
+test('a voice track is built at the highest rate of its clips, whichever comes first', () => {
+  const draft = { rate: 24000, samples: tone(24000, 0.5, 0.5) }, eleven = { rate: 44100, samples: tone(44100, 0.5, 0.5, 6000) };
+  const track = mixClips([{ pcm: draft, start: 0 }, { pcm: eleven, start: 1 }], 2);
+  assert.equal(track.rate, 44100);
+  assert.equal(track.samples.length, 2 * 44100);
+  // The 44.1 kHz clip is copied in as it is, not taken down to 24 kHz and back.
+  for (const i of [100, 1000, 10000]) assert.ok(Math.abs(track.samples[44100 + i] - eleven.samples[i]) < 1e-6);
 });
 
 test('an export carries the cut as edited: one mixed track, and subtitles timed where the lines play now', async () => {

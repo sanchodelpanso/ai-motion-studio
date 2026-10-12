@@ -1,16 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { mkdtemp, readdir, readFile, rm, utimes } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { elevenCost, pruneTakes, resetElevenFormat, setElevenTransport, speakEleven, type ElevenRun } from '../tools/voice-eleven.ts';
-import { runVoice, voiceProblems } from '../tools/voice.ts';
 import { decodeWav } from '../tools/wav.ts';
 import { alignmentWords, shiftAlignment } from '../src/voice/alignment.ts';
-import { DEFAULT_ELEVEN, sameVoice } from '../src/voice/engines.ts';
+import { DEFAULT_ELEVEN, VOICE_MODELS, sameVoice } from '../src/voice/engines.ts';
 
 process.env.ELEVENLABS_API_KEY = 'test-key';
+// The Kokoro voices downloaded too, as on a Mac set up for drafting: an ElevenLabs voice is not looked for among them.
+process.env.HF_HOME = mkdtempSync(path.join(os.tmpdir(), 'eleven-hf-'));
+const kokoro = path.join(process.env.HF_HOME, 'hub', `models--${VOICE_MODELS.kokoro.replace('/', '--')}`, 'snapshots', 'test', 'voices');
+mkdirSync(kokoro, { recursive: true });
+writeFileSync(path.join(kokoro, 'af_heart.safetensors'), '');
+const { listVoices, runVoice, voiceProblems } = await import('../tools/voice.ts');
 
 /** 0.3 s of silence, then a 440 Hz tone for the word, then 0.3 s of silence, as 16-bit PCM. */
 function speech(rate: number, seconds = 0.6) {
@@ -119,6 +124,7 @@ test('a board voiced with ElevenLabs: clips, a track, takes, and only the last t
   const base = { engine: 'elevenlabs' as const, voice: 'JBFqnCBsd6RMkjVDRZzb', speed: 1, script, out, name: 'board', budget: 1000 };
   try {
     assert.deepEqual(voiceProblems('elevenlabs'), []);
+    assert.deepEqual(listVoices(), ['af_heart']);
     const first = await runVoice(base);
     assert.equal(calls.length, 2);
     assert.equal(calls[1].body.previous_text, 'First sentence.');
