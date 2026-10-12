@@ -305,3 +305,79 @@ test('notes from two note writers about the same problem are labelled as one, an
   assert.doesNotMatch(specialistPrompt('educator', request, doc, { speed: 1, measured: { [doc.scenes[0].id]: 12 } }), /Write no pacing note/);
   assert.match(specialistPrompt('visuals', request, { ...doc, scenes: doc.scenes.map(s => ({ ...s, keep: ['both values stay in view'] })) }), /Keep \(what any picture of the scene must keep true\):\n {2}- both values stay in view/);
 });
+
+// A plan small enough to count by hand: `words` spoken words a scene, in the planner's own form.
+const sized = (words: number, scenes = 3, say = 'word') => ({
+  title: 'Sized', entities: [{ id: 'thing', name: 'Thing', means: 'what it is about' }],
+  chapters: [{ id: 'main', name: 'Main', title: 'Main' }], categories: { step: { label: 'Step', color: '#8E9AA6' } },
+  scenes: Array.from({ length: scenes }, (_, i) => ({
+    id: `s${i + 1}`, title: `Scene ${i + 1}`, short: `S${i + 1}`, category: 'step', chapter: 'main',
+    purpose: 'Take one step.', assumes: [], establishes: ['One thing more.'], link: 'On to the next.',
+    narration: [`${Array.from({ length: words }, () => say).join(' ')}.`], beats: [{ says: 0, shows: 'It happens', attend: 'thing' }], type: [], sfx: [], keep: [],
+  })),
+});
+const briefFor = (minutes: number, language?: string) => ({ topic: 'Sized', audience: { name: 'Viewers', knows: [], newTo: [] }, minutes, ...(language && { language }) });
+
+test('the length asked for is a budget in the words of the brief\'s language, and a plan past it is sent back with where its time goes', async () => {
+  const { boardPrompt, lengthRepair, normalizeBoard } = await import('./generate.ts');
+  const { partSeconds } = await import('./types.ts');
+  assert.match(boardPrompt({ prompt: 'x', minutes: 3 }), /LENGTH: 3 minutes \(180 seconds\) in total, which is about 367 words of narration over 9 to 14 scenes\. .*narration at 2\.4 words a second.*more than 15% over is sent back/);
+  // Ukrainian words are longer: fewer of them fit, and the estimate a plan is timed by says so too.
+  assert.match(boardPrompt({ prompt: 'x', minutes: 3, brief: briefFor(3, 'Ukrainian') }), /about 306 words of narration.*narration at 2 words a second/);
+  assert.equal(partSeconds({ id: 'p1', say: 'Печінка ще й синтезує білок.' }), 2.5);
+  assert.equal(partSeconds({ id: 'p1', say: 'The liver also makes a protein.' }), 6 / 2.4);
+
+  // Three scenes of 48 words at 2.4 a second, 1.5 s around each: 64.5 s for a minute asked is inside the 15% allowed.
+  const fits = normalizeBoard(sized(48), 'zz-sized').doc!;
+  assert.equal(fits.duration, 64.5);
+  assert.equal(lengthRepair(fits, 1), null);
+  const long = normalizeBoard(sized(72), 'zz-sized').doc!;
+  assert.equal(long.duration, 94.5);
+  const repair = lengthRepair(long, 1)!;
+  assert.match(repair, /runs 1:34 as it is timed, and the brief asks for 1:00: it is 35 seconds too long\. It has 216 words of narration in 3 scenes; .* room for about 130\./);
+  assert.match(repair, /- "s2": 32 s · 72 words\n/);
+  assert.match(repair, /covering less, not by clipping every sentence/);
+});
+
+test('a specialist\'s fix or a regenerated plan may not take the plan past the length its brief allows', async () => {
+  const { normalizeBoard } = await import('./generate.ts');
+  const { readSpecialistReply, specialistPrompt } = await import('./specialists.ts');
+  const { readRegeneration, regeneratePrompt } = await import('./regenerate.ts');
+  const { planProblems } = await import('./edit.ts');
+  const plan = normalizeBoard(sized(72), 'zz-sized').doc!, last = plan.scenes[2];
+  const kept = last.narration.map(n => ({ id: n.id, say: 'say' in n ? n.say : '' }));
+  const closing = (doc: StoryboardDoc, narration: unknown[]) => readSpecialistReply('closing', {
+    rating: 'weak', summary: 'It stops.', checks: [{ check: 'Answers the opening\'s question', ok: false, note: '' }],
+    proposals: [{ approach: 'answer it', problem: 'It never answers.', evidence: [], why: 'The viewer leaves with it.', edits: { s3: { narration } } }],
+  }, doc);
+  const more = [...kept, 'So that is the whole answer to the question we opened with.'];
+
+  // 94.5 s against a minute asked: already too long, so a sentence more is refused and a rewrite of the same size is not.
+  const over: StoryboardDoc = { ...plan, brief: briefFor(1) };
+  assert.match(closing(over, more).errors.join(' '), /Proposal 1 makes the plan 5 s longer, and the brief asks for 1:00 \(the plan runs 1:35\)/);
+  assert.equal(closing(over, more).review.proposals.length, 0);
+  const reworded = closing(over, [{ id: kept[0].id, say: kept[0].say.replace('word', 'answer') }]);
+  assert.deepEqual([reworded.errors, reworded.review.proposals.length], [[], 1]);
+  // Against two minutes there is room for it.
+  assert.deepEqual(closing({ ...plan, brief: briefFor(2) }, more).errors, []);
+  // A board with no brief has no length to keep to.
+  assert.deepEqual(closing(plan, more).errors, []);
+
+  const request = { prompt: 'Sized', minutes: 1, brief: briefFor(1) };
+  assert.match(specialistPrompt('closing', request, over), /## 03 "s3": Scene 3 \(≈ 32 s, 72 words\)[\s\S]*LENGTH\nThe brief asks for 1:00; the plan runs 1:35 as it is timed, with 216 words of narration: 35 seconds over, which is too long\. Your edits may not make it longer/);
+  assert.match(specialistPrompt('connections', { ...request, minutes: 2 }, { ...plan, brief: briefFor(2) }), /Your edits together may add at most 43 seconds, about 98 words/);
+  assert.match(specialistPrompt('educator', request, over), /LENGTH\n[\s\S]*A plan more than 15% over its length gets a "scope" note of severity "must"/);
+  assert.doesNotMatch(specialistPrompt('narration', request, over), /"scope" note/);
+  assert.doesNotMatch(specialistPrompt('closing', { prompt: 'Sized', minutes: 2 }, plan), /\nLENGTH\n/);
+
+  // The same for a revision: it comes back with its plan, to be sent back once and not lost on the second try.
+  const revised = { scenes: [{ id: 's1' }, { id: 's2' }, { ...sized(72).scenes[2], narration: more }], applied: [] };
+  const longer = readRegeneration(revised, over, 0);
+  assert.match(longer.errors.join(' '), /The revised plan runs 1:39, 5 s longer than the plan it revises, and the brief asks for 1:00: apply the notes in no more time than 1:34/);
+  assert.ok(longer.plan);
+  assert.deepEqual(readRegeneration(revised, { ...plan, brief: briefFor(2) }, 0).errors, []);
+  assert.match(regeneratePrompt(request, over, []), /- Length: the brief asks for 1:00 and the plan runs 1:34 as it is timed, with 216 words of narration\. The revised plan runs no longer than 1:34: .*and where the notes allow, make it shorter/);
+
+  assert.match(planProblems(over).join(' '), /The video runs 1:34 and the brief asks for 1:00/);
+  assert.deepEqual(planProblems({ ...plan, brief: briefFor(2) }), []);
+});

@@ -7,6 +7,7 @@
 // the same way (several on one set of stills, built once), and the one the director likes is applied to the Art
 // direction field.
 import { tr } from '../i18n/index.ts';
+import { andSpend } from '../agents/spend.ts';
 import { isClaude } from '../agents/engines.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from './scenes-api.ts';
@@ -371,7 +372,7 @@ export default function LookTestPanel({ doc, artDirection, playhead, onPatch, on
                 {variantOf(t.variant) && <span className="badge">{variantOf(t.variant)!.name}</span>}
                 {t.spec && <span className="badge">{FAMILY_LABEL[t.spec.family]}</span>}
                 {kit?.test === t.id && <span className="badge solid">{tr('Shots use its kit')}</span>}
-                <span className="hint">{ENGINE_LABEL[t.engine as ShotEngine] ?? t.engine} {t.model} · {LOOK_PRESETS[t.render]?.label ?? t.render} · {took(t.seconds)}{t.cost !== undefined ? ` · ${usd(t.cost)}` : ''}{t.from ? tr(' · restyled') : ''}</span>
+                <span className="hint">{ENGINE_LABEL[t.engine as ShotEngine] ?? t.engine} {t.model} · {LOOK_PRESETS[t.render]?.label ?? t.render} · {took(t.seconds)}{andSpend(t.cost)}{t.from ? tr(' · restyled') : ''}</span>
                 <span className="row-actions">
                   <button type="button" className="quiet" onClick={() => applyTest(t)} disabled={!t.stills || kit?.test === t.id || applying === t.id || (busy && job?.name === t.id)}
                     title={tr('Make this look the one every run reads: its art direction and parts, and its Blender kit (world, materials, settings) for every shot')}>{applying === t.id ? tr('Applying…') : kit?.test === t.id ? tr('Applied') : tr('Apply this look')}</button>

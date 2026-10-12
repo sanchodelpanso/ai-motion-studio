@@ -2,7 +2,7 @@
 // as a spec, and plans ten applications of it, each a moment of an explainer from another subject, seen another
 // way, so the look is tried on everything a video might show before any video uses it.
 import { SPEC_SHAPE } from '../storyboard/look-spec.ts';
-import { SHOWCASE_SIZE, type LibraryLook, type LookApplication } from './library.ts';
+import { DECK_APPLICATIONS, MAX_DECK_TEXT, SHOWCASE_SIZE, type LibraryLook, type LookApplication } from './library.ts';
 import { TOPICS } from './topics.ts';
 
 /** The ways of seeing a showcase spreads over: no two applications share one while there are unused ones. */
@@ -43,7 +43,12 @@ const shownIn = (index: ShowcaseIndex, subject: string) => Object.entries(index)
  * What a new showcase is steered by: the subjects the library has shown least (twice as many as are wanted, so
  * there is a choice), and the moments already taken from them, which are not planned again.
  */
-function unseen(index: ShowcaseIndex, topics: boolean, want: number, kept: LookApplication[]): string {
+function unseen(index: ShowcaseIndex, topics: boolean, want: number, kept: LookApplication[], domain?: string): string {
+  if (domain) {
+    // One subject or video: nothing to choose between, only its moments already taken.
+    const shown = shownIn(index, domain).filter(t => !kept.some(a => sameSubject(a.title, t)));
+    return shown.length ? `## Already in the library\nOther looks already show these moments of ${TOPICS.includes(domain) ? 'this video' : 'this subject'}: ${shown.join('; ')}. Pick other ideas from it: a different object, mechanism or step each, never one of these under a new title.` : '';
+  }
   const pool = (topics ? TOPICS : DOMAINS).filter(s => !kept.some(a => sameSubject(a.domain, s)));
   // Ties in a random order: two looks proposed one after the other do not get the same list.
   const fresh = pool.map(s => ({ s, n: shownIn(index, s).length, r: Math.random() })).sort((a, b) => a.n - b.n || a.r - b.r).slice(0, Math.max(want * 2, 6));
@@ -63,19 +68,25 @@ export const compactReasoning = `
 PRIVATE REASONING STYLE
 Reason fully, but keep the private reasoning as terse working notes rather than prose for a reader. Do not address anyone, narrate the process, restate the request, or explain obvious checks. Record only constraints, decisions, comparisons that could change the decision, and concrete problems and corrections. Do not skip validation or reduce care. Then return the requested JSON.`;
 
-/** Where the applications come from: any subject, or only the videos planned this quarter. */
-const spread = (topics: boolean) => topics
+/** Where the applications come from: any subject, only the videos planned this quarter, the one the director picked, or a presentation. */
+const spread = (topics: boolean, domain: string, deck: boolean) => deck
+  ? `- Every application is a moment of the presentation below, taken from its content: a different idea from a different slide or part of its argument each (a thing, a mechanism, a process over time, a comparison, a number), spread over the whole deck rather than its opening slides. What a slide lists, an application shows happening. Words on screen are in the deck's own language; everything else you write is in English.`
+  : domain
+  ? TOPICS.includes(domain)
+    ? `- Every application is a different moment of one of the studio's videos, "${domain}": another object, mechanism or step of it each, spread over the whole video from its opening idea to its last, never two takes on one moment.`
+    : `- Every application comes from the one subject the director picked, ${domain}: another idea from it each (a different object, mechanism, process or scale), spread over the whole subject rather than taking several from one corner of it.`
+  : topics
   ? `- Every application is a moment from a different one of the studio's videos this quarter, listed below: computing, software, networks and AI only, never general maths, biology, physics, chemistry, finance or history. Spread over the list (hardware, memory and storage, networks and the web, data and databases, systems and scale, security, code and tools, AI) rather than taking several from one corner, and favour the ideas a moving 3D explainer shows best: machines with insides, data flowing between parts, structures that build up or change.
 ${TOPICS.map(t => `  - ${t}`).join('\n')}`
   : `- Every application comes from a different subject. Spread over: ${DOMAINS.join('; ')}. One or two may come from the subject the look was made for, if the words say.`;
 
-export const proposeSystem = (topics = false) => `You are the art director of a studio that makes short educational explainer videos. Before an art direction is used on any video, you plan its showcase: ${SHOWCASE_SIZE} applications of it, each one moment of an explainer, that together show what the look does to anything a video might need to show.
+export const proposeSystem = (topics = false, domain = '', deck = false) => `You are the art director of a studio that makes short educational explainer videos. Before an art direction is used on any video, you plan its showcase: ${SHOWCASE_SIZE} applications of it, each one moment of an explainer, that together show what the look does to anything a video might need to show.
 
 An application is a 3 to 8 second moment with a clear subject and a little motion: what is on screen, how it is seen, what happens in it, and at most a few words on screen. It is drawn in the look as a short 2D animation first, and later built in 3D, so it is concrete and buildable: name the objects, the layout and the moves.
 
 THE SPREAD
 - Every application is seen a different way. Use these, one each, before repeating any: ${PERSPECTIVES.join('; ')}.
-${spread(topics)}
+${spread(topics, domain, deck)}
 - Mix what is shown: objects, diagrams, a process over time, data, type, a character, a place. Include at least one dense scene and one sparse one, one with type as the hero, and one that moves the camera.
 - Each application tests something about the look: how it draws glass or metal, small type, a crowd of similar parts, a dark scene, a big empty space, a gradient of meaning in colour.
 
@@ -84,9 +95,9 @@ Read the art direction (and its pictures, if attached) closely and write its par
 
 Reply with JSON only:
 {
-  ${SPEC_SHAPE.replace(/\n/g, '\n  ')},
+  ${SPEC_SHAPE.replace(/\n/g, '\n  ')},${deck ? `\n  "topic": "what the presentation is about, in two to five words",` : ''}
   "applications": [
-    {"title": "two to five words", "perspective": "one of the ways of seeing above", "domain": "${topics ? 'the video it comes from, its title as listed' : 'the subject'}", "brief": "what is on screen, how it is laid out and how it moves, in one or two sentences", "d": <seconds, 3 to 8>, "beats": [[<seconds>, "what happens then"], …3 or 4], "type": [[<seconds>, "AT MOST FOUR WORDS"]]}
+    {"title": "two to five words", "perspective": "one of the ways of seeing above", "domain": "${deck ? 'the topic above' : domain ? 'the one the director picked, as named' : topics ? 'the video it comes from, its title as listed' : 'the subject'}", "brief": "what is on screen, how it is laid out and how it moves, in one or two sentences", "d": <seconds, 3 to 8>, "beats": [[<seconds>, "what happens then"], …3 or 4], "type": [[<seconds>, "AT MOST FOUR WORDS"]]}
   ]
 }`;
 
@@ -101,19 +112,42 @@ export interface ProposeRequest {
   keep?: LookApplication[];
   /** Take every application from this quarter's videos (TOPICS). */
   topics?: boolean;
+  /** Take every application from this one subject or video, rather than spreading over many. */
+  domain?: string;
   /** What the rest of the library already shows: the new ones come from what it has shown least. */
   index?: ShowcaseIndex;
+  /**
+   * Take every application from this presentation: its words, its topic if known, how many of its slides' pictures
+   * are attached after the look's, and whether the look's own pictures are slides of it too (a look read from it).
+   */
+  deck?: { filename: string; text: string; topic?: string; pictures: number; shared?: boolean };
+}
+
+/** How many applications a proposal plans: the showcase filled up, or from a presentation, a few more. */
+export const proposeCount = (kept: number, deck: boolean) => Math.max(0, deck ? Math.min(DECK_APPLICATIONS, SHOWCASE_SIZE - kept) : SHOWCASE_SIZE - kept);
+
+/** A presentation's content for a model: its words, as much as one call reads, and its pictures as content, not look. */
+function deckContent(d: NonNullable<ProposeRequest['deck']>, after: number): string {
+  const text = d.text.trim().slice(0, MAX_DECK_TEXT);
+  return [
+    `## The presentation${d.filename ? ` "${d.filename}"` : ''}`,
+    text ? `Its words, slide by slide. Where a slide's content is in its picture, read it there.\n\n${text}` : 'No words could be read from its slides: its content is in its pictures.',
+    d.shared ? `The look's own pictures are pictures from this presentation too: read them for what it says and shows as well.` : '',
+    d.pictures ? `${after ? `The last ${d.pictures === 1 ? 'picture' : `${d.pictures} pictures`} attached ${d.pictures === 1 ? 'is a picture' : 'are pictures'}` : `The ${d.pictures === 1 ? 'picture' : `${d.pictures} pictures`} attached ${d.pictures === 1 ? 'is a picture' : 'are pictures'}`} from its slides, in slide order: read them for what the deck says and shows, never for the look.` : '',
+  ].filter(Boolean).join('\n\n');
 }
 
 export function proposePrompt(r: ProposeRequest): string {
-  const keep = r.keep ?? [], want = SHOWCASE_SIZE - keep.length;
+  const keep = r.keep ?? [], want = proposeCount(keep.length, !!r.deck), domain = r.deck ? undefined : r.domain?.trim();
+  const look = r.deck?.pictures && r.pictures ? `The first ${r.pictures === 1 ? 'picture' : `${r.pictures} pictures`} attached ${r.pictures === 1 ? 'is' : 'are'}` : r.pictures === 1 ? 'The picture attached is' : `The ${r.pictures} pictures attached are`;
   return [
     `# The look: ${r.name}`,
     r.notes.trim() ? `## The art direction\n${r.notes.trim()}` : '## The art direction\nNone written: the pictures are the look.',
-    r.pictures ? `## Its pictures\n${r.pictures === 1 ? 'The picture attached is' : `The ${r.pictures} pictures attached are`} the look: take the palette, medium, line, texture, light and type from ${r.pictures === 1 ? 'it' : 'them'}.` : '',
-    keep.length ? `## Applications kept\nThe director keeps these: plan the others around them, seen other ways and from other ${r.topics ? 'videos' : 'subjects'}.\n${keep.map(a => `- ${a.title} (${a.perspective}, ${a.domain}): ${a.brief}`).join('\n')}` : '',
-    r.index ? unseen(r.index, !!r.topics, want, keep) : '',
-    `## Asked for\n${want} application${want === 1 ? '' : 's'}${keep.length ? ' (not repeating the kept ones)' : ''}, and the spec.${r.ask?.trim() ? ` The director wants them to explore: ${r.ask.trim()}` : ''}`,
+    r.pictures ? `## Its pictures\n${look} the look: take the palette, medium, line, texture, light and type from ${r.pictures === 1 ? 'it' : 'them'}.` : '',
+    r.deck ? deckContent(r.deck, r.pictures) : '',
+    keep.length ? `## Applications kept\nThe director keeps these: plan the others around them, seen other ways and ${domain || r.deck ? 'showing other ideas' : `from other ${r.topics ? 'videos' : 'subjects'}`}.\n${keep.map(a => `- ${a.title} (${a.perspective}, ${a.domain}): ${a.brief}`).join('\n')}` : '',
+    r.index && !r.deck ? unseen(r.index, !!r.topics, want, keep, domain) : '',
+    `## Asked for\n${want} application${want === 1 ? '' : 's'}${keep.length ? ' (not repeating the kept ones)' : ''}, and the spec.${r.deck ? ` Every one is a moment of the presentation's content.${r.deck.topic ? ` Its topic is "${r.deck.topic}": give it as the topic.` : ''}` : ''}${domain ? ` Every one comes from ${TOPICS.includes(domain) ? `the studio's video "${domain}"` : `the subject: ${domain}`}.` : ''}${r.ask?.trim() ? ` The director wants them to explore: ${r.ask.trim()}` : ''}`,
   ].filter(Boolean).join('\n\n');
 }
 
@@ -188,5 +222,54 @@ export function mixPrompt(parents: MixParent[], ask?: string): string {
       p.pictures ? `### Its pictures\nThe ${p.pictures === 1 ? 'next picture attached is' : `next ${p.pictures} pictures attached are`} ${p.name}, in the order the parents are listed.` : '',
     ].filter(Boolean).join('\n\n')),
     `## Asked for\nThe mix's name, notes and spec.${ask?.trim() ? ` The director wants: ${ask.trim()}` : ''}`,
+  ].join('\n\n');
+}
+
+/** Reading a presentation's look: a new look whose pictures are the deck's own, its art direction, parts and first applications written from the deck. */
+export const deckSystem = `You are the art director of a studio that makes short educational explainer videos. You make a new look for the studio's library from a presentation: a video made from a deck should look as if the people who designed the deck made it too, so its audience recognises it at once.
+
+A look is an art direction: words, pictures, its parts written as a spec, and a showcase of applications that show it at work. This look's pictures are the deck's own, attached here; the rest is yours to write.
+
+THE LOOK
+Read what the pictures share, not what any one of them shows:
+- the ground: the background colour or gradient, and what sits behind the content (panels, cards, bands, shapes)
+- the palette: every colour the deck keeps returning to, sampled as hex, and what each is used for (titles, accents, kinds of things)
+- how things are drawn: flat vector, soft-shaded illustration, 3D render, photograph, line drawing; outlines or none; shadows, gradients, glows
+- the furniture: cards and their corners, icons and their badges, arrows and connectors, dividers, how numbers and callouts are set
+- the type: the faces (or the nearest common ones), weights, case, the size of titles against body text, the colours type takes
+- the composition: how things are aligned and grouped, and how much air there is
+
+A slide is read standing still and holds a whole argument; a video frame shows one idea and moves. So carry the deck's design language into frames of one idea each, never its density: its small print, footnotes, citations, logos and page furniture stay behind, and what a slide says in paragraphs the video says in a few words.
+
+- Name it for the look, in two or three words, not for the deck's subject or its file.
+- The notes describe it as one art direction a single illustrator could draw every scene of a video in: medium, ground, palette with hex colours, how objects and people are drawn, light and shadow, line, cards and connectors, composition, type, and how it moves (the deck stands still: give it motion that suits it).
+- The signatures are what anyone would name first about these slides; the avoid list is what would make a frame look like another deck's.
+
+THE SHOWCASE
+A look is first seen on its showcase. Plan ${DECK_APPLICATIONS} applications of it from the deck's own content, so it is shown on the very subject it was made for. An application is a 3 to 8 second moment of an explainer with a clear subject and a little motion: what is on screen, how it is seen, what happens in it, and at most a few words on screen. It is drawn in the look as a short 2D animation first, and later built in 3D, so it is concrete and buildable: name the objects, the layout and the moves.
+- Each takes a different idea from the deck, from a different slide or part of its argument: a thing, a mechanism, a process over time, a comparison, a number. Spread over the whole deck, not its opening slides. What a slide lists, an application shows happening.
+- Each is seen a different way, from: ${PERSPECTIVES.join('; ')}.
+- Between them they try the look out: one dense scene and one sparse one, one with type as the hero, one with its subject drawn large.
+- Words on screen are in the deck's own language; everything else you write is in English.
+- Say what the deck is about, in two to five words, as its topic.
+
+Reply with JSON only:
+{
+  "name": "two or three words",
+  "topic": "the deck's subject, in two to five words",
+  "notes": "the art direction, 100 to 180 words",
+  ${SPEC_SHAPE.replace(/\n/g, '\n  ')},
+  "applications": [
+    {"title": "two to five words", "perspective": "one of the ways of seeing above", "brief": "what is on screen, how it is laid out and how it moves, in one or two sentences", "d": <seconds, 3 to 8>, "beats": [[<seconds>, "what happens then"], …3 or 4], "type": [[<seconds>, "AT MOST FOUR WORDS"]]}
+  ]
+}`;
+
+export function deckPrompt(r: { filename: string; pictures: number; text?: string }): string {
+  const text = r.text?.trim() ?? '';
+  return [
+    `# The look of the presentation${r.filename ? ` "${r.filename}"` : ''}`,
+    `## Its pictures\n${r.pictures === 1 ? 'The picture attached is one of its slides\' pictures' : `The ${r.pictures} pictures attached are pictures from its slides, in slide order`}: a whole slide where the deck was made of pictures, an illustration or a diagram where it was not. They become the look's own pictures, which everyone who draws in it is shown.`,
+    text ? `## Its content\nThe deck's words, slide by slide. Where a slide's content is in its picture, read it there.\n\n${text.length > MAX_DECK_TEXT ? `${text.slice(0, MAX_DECK_TEXT)}\n…` : text}` : '## Its content\nNo words could be read from its slides: its content is in its pictures.',
+    `## Asked for\nThe look's name, the deck's topic, the notes, the spec, and ${DECK_APPLICATIONS} applications taken from the deck's content.`,
   ].join('\n\n');
 }

@@ -2,6 +2,7 @@
 // as a still of each and short loops of a few. Built once per version; what is asked of it after (a layer of the
 // look restyled, notes on applications) makes the next version, its 2D drawing kept, so versions compare.
 import { tr } from '../i18n/index.ts';
+import { andSpend } from '../agents/spend.ts';
 import { useEffect, useMemo, useState } from 'react';
 import { MAX_SEQUENCE_FRAMES, shotApi, type ShotJob } from '../storyboard/api.ts';
 import { EngineNote, useEngine } from '../storyboard/engine.tsx';
@@ -70,7 +71,7 @@ export default function Showcase3D({ look, v, doc, busy2d, onChanged, onVersion,
       <div className="looks-showcase-head">
         <h2 className="sec" id={`looks-3d-${v.id}`}>3D</h2>
         <span className="hint">{built
-          ? built.ok ? `Built ${new Date(built.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })} · ${built.model}${built.seconds ? ` · ${took(built.seconds)}` : ''}${built.cost ? ` · ${usd(built.cost)}` : ''}${built.layer ? ` · restyled ${RESTYLE_LABEL[built.layer].toLowerCase()}` : ''}` : `The build stopped: ${built.error ?? 'no reason given'}`
+          ? built.ok ? `Built ${new Date(built.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })} · ${built.model}${built.seconds ? ` · ${took(built.seconds)}` : ''}${andSpend(built.cost)}${built.layer ? ` · restyled ${RESTYLE_LABEL[built.layer].toLowerCase()}` : ''}` : `The build stopped: ${built.error ?? 'no reason given'}`
           : tr('The applications built in Blender, guided by their 2D drawings: a still of each, and loops of a few.')}</span>
       </div>
       {mine && <p className="looks-status building" role="status">{tr('Building')} {named(v.applications.filter(a => inRun(a.id)))} {tr('in 3D ·')} {took(run.elapsed)}{tr('. What it is doing shows under the applications.')}</p>}

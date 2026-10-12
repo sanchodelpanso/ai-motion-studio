@@ -1,0 +1,2104 @@
+{
+  "id": "futuristic-v2-v2",
+  "name": "Futuristic V2",
+  "source": {
+    "look": "futuristic-v2",
+    "version": "v2"
+  },
+  "palette": {
+    "bg": "#ECDFC2",
+    "bg2": "#F3EAD3",
+    "ink": "#2A251F",
+    "ind": "#ECDFC2",
+    "muted": "#5F5B54",
+    "dim": "#C9B48C",
+    "shadow": "#9A9894",
+    "deep": "#2A251F",
+    "accent": "#D8A72E",
+    "warn": "#B5352B",
+    "line": "#2A251F",
+    "hero": "#D8A72E",
+    "heroDark": "#9C6F1E",
+    "key": "#B5352B",
+    "mech": "#5F5B54",
+    "alt": "#E8901F",
+    "stain": "#C9B48C",
+    "cast": "#9A9894",
+    "paper": "#F7F2E7"
+  },
+  "fonts": {
+    "display": "\"Roboto Condensed\", \"Archivo Variable\", sans-serif",
+    "mono": "\"DM Mono\", \"JetBrains Mono\", monospace",
+    "weight": 700
+  },
+  "radius": 3,
+  "kit": {
+    "shadow": [
+      5,
+      7
+    ],
+    "line": {
+      "color": "#2A251F",
+      "width": 2.5
+    }
+  },
+  "backdrop": "#2A251F",
+  "camera": {
+    "projection": "flat"
+  },
+  "shadows": {
+    "cast": {
+      "color": "cast",
+      "blur": 0,
+      "alpha": 0.85
+    }
+  },
+  "materials": {
+    "hero": {
+      "top": "hero",
+      "left": "hero",
+      "right": "heroDark",
+      "front": "hero",
+      "side": "heroDark",
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 2.2
+        },
+        {
+          "points": [
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              -1,
+              0
+            ]
+          ],
+          "stroke": "ink",
+          "width": 2.5
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 1.5
+        }
+      ],
+      "topStroke": "ink",
+      "topWidth": 2.2
+    },
+    "paper": {
+      "top": "paper",
+      "left": "bg2",
+      "right": "bg",
+      "front": "bg2",
+      "side": "bg",
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 2.2
+        },
+        {
+          "points": [
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              -1,
+              0
+            ]
+          ],
+          "stroke": "ink",
+          "width": 2.5
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 1.5
+        }
+      ],
+      "topStroke": "ink",
+      "topWidth": 2.2
+    }
+  },
+  "background": [
+    {
+      "note": "the parchment",
+      "shape": {
+        "kind": "rect",
+        "w": 1600,
+        "h": 900,
+        "align": "top-left"
+      },
+      "style": {
+        "fill": "bg"
+      }
+    },
+    {
+      "note": "24 soft mottled foxing stains, drifting a little",
+      "repeat": {
+        "count": 24,
+        "as": "i"
+      },
+      "at": [
+        "hash(i,1)*1600 + sin(t*0.12 + i)*3",
+        "hash(i,2)*900 + cos(t*0.1 + i)*2"
+      ],
+      "opacity": "0.07 + hash(i,4)*0.1",
+      "shape": {
+        "kind": "poly",
+        "points": [
+          [
+            "cos(0*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,10)*0.4)",
+            "sin(0*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,10)*0.4)*0.8"
+          ],
+          [
+            "cos(1*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,11)*0.4)",
+            "sin(1*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,11)*0.4)*0.8"
+          ],
+          [
+            "cos(2*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,12)*0.4)",
+            "sin(2*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,12)*0.4)*0.8"
+          ],
+          [
+            "cos(3*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,13)*0.4)",
+            "sin(3*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,13)*0.4)*0.8"
+          ],
+          [
+            "cos(4*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,14)*0.4)",
+            "sin(4*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,14)*0.4)*0.8"
+          ],
+          [
+            "cos(5*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,15)*0.4)",
+            "sin(5*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,15)*0.4)*0.8"
+          ],
+          [
+            "cos(6*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,16)*0.4)",
+            "sin(6*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,16)*0.4)*0.8"
+          ],
+          [
+            "cos(7*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,17)*0.4)",
+            "sin(7*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,17)*0.4)*0.8"
+          ],
+          [
+            "cos(8*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,18)*0.4)",
+            "sin(8*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,18)*0.4)*0.8"
+          ],
+          [
+            "cos(9*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,19)*0.4)",
+            "sin(9*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,19)*0.4)*0.8"
+          ],
+          [
+            "cos(10*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,20)*0.4)",
+            "sin(10*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,20)*0.4)*0.8"
+          ],
+          [
+            "cos(11*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,21)*0.4)",
+            "sin(11*PI/6)*(30+hash(i,3)*150)*(0.72+hash(i,21)*0.4)*0.8"
+          ]
+        ]
+      },
+      "style": {
+        "fill": "stain"
+      }
+    },
+    {
+      "note": "40 small foxing specks",
+      "repeat": {
+        "count": 40,
+        "as": "j"
+      },
+      "at": [
+        "hash(j,22)*1600",
+        "hash(j,23)*900"
+      ],
+      "shape": {
+        "kind": "circle",
+        "r": "1 + hash(j,24)*3.5"
+      },
+      "style": {
+        "fill": "stain",
+        "alpha": "0.18 + hash(j,21)*0.25"
+      }
+    },
+    {
+      "note": "burnt edges: seven wide soft stain frames",
+      "repeat": {
+        "count": 7,
+        "as": "k"
+      },
+      "at": [
+        "k*13 - 12",
+        "k*11 - 12"
+      ],
+      "shape": {
+        "kind": "rect",
+        "w": "1600 - k*26 + 24",
+        "h": "900 - k*22 + 24",
+        "align": "top-left"
+      },
+      "style": {
+        "stroke": "stain",
+        "width": 44,
+        "alpha": 0.1
+      }
+    },
+    {
+      "note": "ink darkening at the very edge",
+      "shape": {
+        "kind": "rect",
+        "w": 1600,
+        "h": 900,
+        "align": "top-left"
+      },
+      "style": {
+        "stroke": "ink",
+        "width": 14,
+        "alpha": 0.07
+      }
+    },
+    {
+      "note": "ruled sheet border",
+      "at": [
+        36,
+        26
+      ],
+      "shape": {
+        "kind": "rect",
+        "w": 1528,
+        "h": 848,
+        "align": "top-left"
+      },
+      "style": {
+        "stroke": "ink",
+        "width": 2,
+        "alpha": 0.75
+      }
+    },
+    {
+      "note": "inner hairline border",
+      "at": [
+        43,
+        33
+      ],
+      "shape": {
+        "kind": "rect",
+        "w": 1514,
+        "h": 834,
+        "align": "top-left"
+      },
+      "style": {
+        "stroke": "ink",
+        "width": 0.9,
+        "alpha": 0.45
+      }
+    }
+  ],
+  "overlay": [
+    {
+      "note": "fine paper tooth, multiplied",
+      "use": "grain",
+      "props": {
+        "amount": 0.13,
+        "col": "ink",
+        "size": 1.6,
+        "density": 0.3,
+        "boil": 8,
+        "mode": "multiply"
+      }
+    }
+  ],
+  "prefabs": {
+    "ink-ellipse": {
+      "note": "The scene's inkStroke along an ellipse arc (cx, cy, rx, ry, from → to radians), drawn on with p over its length len. A thin offset twin at 0.6 alpha follows it. Nothing at p = 0.",
+      "params": {
+        "cx": 0,
+        "cy": 0,
+        "rx": 50,
+        "ry": 50,
+        "from": -1.5708,
+        "to": 4.7124,
+        "len": 320,
+        "p": 1,
+        "lw": 2,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "p>0",
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "E",
+                "cx",
+                "cy",
+                "rx",
+                "ry",
+                0,
+                "from",
+                "to"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "ink",
+            "width": "lw",
+            "cap": "round",
+            "join": "round",
+            "dash": [
+              "len*p",
+              "len*2+10"
+            ],
+            "alpha": "a"
+          }
+        },
+        {
+          "if": "p>0",
+          "nudge": [
+            "lw*.5",
+            "-lw*.4"
+          ],
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "E",
+                "cx",
+                "cy",
+                "rx",
+                "ry",
+                0,
+                "from",
+                "to"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "ink",
+            "width": "lw*.4",
+            "cap": "round",
+            "join": "round",
+            "dash": [
+              "len*p",
+              "len*2+10"
+            ],
+            "alpha": "a*.6"
+          }
+        }
+      ]
+    },
+    "ink-quad": {
+      "note": "The scene's inkStroke along a quadratic from (ax, ay) via (qx, qy) to (bx, by), drawn on with p over len. A thin offset twin at 0.6 alpha follows it. Nothing at p = 0.",
+      "params": {
+        "ax": 0,
+        "ay": 0,
+        "qx": 50,
+        "qy": 0,
+        "bx": 100,
+        "by": 0,
+        "len": 120,
+        "p": 1,
+        "lw": 2,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "p>0",
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "M",
+                "ax",
+                "ay"
+              ],
+              [
+                "Q",
+                "qx",
+                "qy",
+                "bx",
+                "by"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "ink",
+            "width": "lw",
+            "cap": "round",
+            "join": "round",
+            "dash": [
+              "len*p",
+              "len*2+10"
+            ],
+            "alpha": "a"
+          }
+        },
+        {
+          "if": "p>0",
+          "nudge": [
+            "lw*.5",
+            "-lw*.4"
+          ],
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "M",
+                "ax",
+                "ay"
+              ],
+              [
+                "Q",
+                "qx",
+                "qy",
+                "bx",
+                "by"
+              ]
+            ]
+          },
+          "style": {
+            "stroke": "ink",
+            "width": "lw*.4",
+            "cap": "round",
+            "join": "round",
+            "dash": [
+              "len*p",
+              "len*2+10"
+            ],
+            "alpha": "a*.6"
+          }
+        }
+      ]
+    },
+    "ink": {
+      "note": "A hand-inked line from (x0, y0) to (x1, y1), frame pixels from the entity. Its ends overshoot by up to `over`, it bows slightly by seed and draws on from x0, y0 with p. A thin offset second stroke at 0.7 alpha gives the uneven nib weight. Nothing is drawn at p = 0.",
+      "params": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 100,
+        "y1": 0,
+        "p": 1,
+        "lw": 2.4,
+        "over": 6,
+        "col": "ink",
+        "seed": 0,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "p > 0",
+          "use": "ink-line",
+          "props": {
+            "ax": "x0 - (x1-x0)/max(sqrt(pow(x1-x0,2)+pow(y1-y0,2)),0.001)*over*(0.4+hash(seed,1)*0.6)",
+            "ay": "y0 - (y1-y0)/max(sqrt(pow(x1-x0,2)+pow(y1-y0,2)),0.001)*over*(0.4+hash(seed,1)*0.6)",
+            "bx": "x1 + (x1-x0)/max(sqrt(pow(x1-x0,2)+pow(y1-y0,2)),0.001)*over*(0.4+hash(seed,2)*0.6)",
+            "by": "y1 + (y1-y0)/max(sqrt(pow(x1-x0,2)+pow(y1-y0,2)),0.001)*over*(0.4+hash(seed,2)*0.6)",
+            "ux": "(x1-x0)/max(sqrt(pow(x1-x0,2)+pow(y1-y0,2)),0.001)",
+            "uy": "(y1-y0)/max(sqrt(pow(x1-x0,2)+pow(y1-y0,2)),0.001)",
+            "bw": "(hash(seed,3)-0.5)*min(sqrt(pow(x1-x0,2)+pow(y1-y0,2))*0.012, 6)",
+            "p": "p",
+            "lw": "lw",
+            "col": "=col",
+            "a": "a"
+          }
+        }
+      ]
+    },
+    "ink-line": {
+      "note": "The stroke of `ink` once its overshooting ends and bow are known: a solid round-capped line through a bowed midpoint, drawing on with p. A hair-thin twin is offset to one side.",
+      "params": {
+        "ax": 0,
+        "ay": 0,
+        "bx": 100,
+        "by": 0,
+        "ux": 1,
+        "uy": 0,
+        "bw": 0,
+        "p": 1,
+        "lw": 2.4,
+        "col": "ink",
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "p > 0",
+          "opacity": "a",
+          "shape": {
+            "kind": "line",
+            "points": [
+              [
+                "ax",
+                "ay"
+              ],
+              [
+                "(ax+bx)/2 - uy*bw/2",
+                "(ay+by)/2 + ux*bw/2"
+              ],
+              [
+                "bx",
+                "by"
+              ]
+            ],
+            "progress": "p",
+            "layers": [
+              {
+                "stroke": "=col",
+                "width": "lw"
+              },
+              {
+                "stroke": "=col",
+                "width": "lw*0.45",
+                "offset": [
+                  "uy*lw*0.55",
+                  "-ux*lw*0.55"
+                ],
+                "alpha": 0.7
+              }
+            ]
+          },
+          "style": {
+            "stroke": "=col",
+            "width": "lw",
+            "cap": "round",
+            "join": "round"
+          }
+        }
+      ]
+    },
+    "hand": {
+      "note": "Hand-lettered drafting capitals in the condensed display face, one line, centred vertically on the entity's point. It is aligned left, center or right of the point and lettered on left to right with p, under a mask the lettered share of the line wide. track is the letter spacing (−1: size × 0.05).",
+      "params": {
+        "text": "LABEL",
+        "size": 26,
+        "col": "ink",
+        "align": "left",
+        "p": 1,
+        "track": -1,
+        "weight": 700,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "p > 0",
+          "note": "reveal mask, the lettered share of the line",
+          "at": [
+            "p >= 1 ? -3000 : (align == 'center' ? -textw(text, size)*1.05/2 : (align == 'right' ? -textw(text, size)*1.05 : 0))",
+            "-size"
+          ],
+          "shape": {
+            "kind": "rect",
+            "w": "p >= 1 ? 6000 : textw(text, size)*1.05*p",
+            "h": "size*2",
+            "align": "top-left"
+          },
+          "mask": true,
+          "children": [
+            {
+              "at": [
+                "p >= 1 ? 3000 : (align == 'center' ? textw(text, size)*1.05/2 : (align == 'right' ? textw(text, size)*1.05 : 0))",
+                "size"
+              ],
+              "opacity": "a",
+              "children": [
+                {
+                  "if": "align == 'left'",
+                  "shape": {
+                    "kind": "text",
+                    "text": "=text",
+                    "size": "size",
+                    "weight": "weight",
+                    "font": "display",
+                    "align": "left",
+                    "baseline": "middle",
+                    "spacing": "track < 0 ? size*0.05 : track"
+                  },
+                  "style": {
+                    "fill": "=col"
+                  }
+                },
+                {
+                  "if": "align == 'center'",
+                  "shape": {
+                    "kind": "text",
+                    "text": "=text",
+                    "size": "size",
+                    "weight": "weight",
+                    "font": "display",
+                    "align": "center",
+                    "baseline": "middle",
+                    "spacing": "track < 0 ? size*0.05 : track"
+                  },
+                  "style": {
+                    "fill": "=col"
+                  }
+                },
+                {
+                  "if": "align == 'right'",
+                  "shape": {
+                    "kind": "text",
+                    "text": "=text",
+                    "size": "size",
+                    "weight": "weight",
+                    "font": "display",
+                    "align": "right",
+                    "baseline": "middle",
+                    "spacing": "track < 0 ? size*0.05 : track"
+                  },
+                  "style": {
+                    "fill": "=col"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "marker-tex": {
+      "note": "The inside of a marker fill, over a w × h box: diagonal streaks where marker passes overlap (band wide, turned by angle) and a fine paper tooth showing through.",
+      "params": {
+        "w": 200,
+        "h": 120,
+        "band": 46,
+        "angle": -0.5,
+        "seed": 0,
+        "streak": "ink"
+      },
+      "children": [
+        {
+          "at": [
+            "w/2",
+            "h/2"
+          ],
+          "rotate": "angle",
+          "children": [
+            {
+              "repeat": {
+                "count": "min(80, ceil((sqrt(w*w+h*h) + 2*band)/band))",
+                "as": "k"
+              },
+              "children": [
+                {
+                  "at": [
+                    "-(sqrt(w*w+h*h)/2 + band) + k*band + band*0.8",
+                    "-(sqrt(w*w+h*h)/2 + band)"
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": "band*0.22",
+                    "h": "sqrt(w*w+h*h) + 2*band",
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": "=streak",
+                    "alpha": "0.04 + hash(k, seed+3)*0.06"
+                  }
+                },
+                {
+                  "at": [
+                    "-(sqrt(w*w+h*h)/2 + band) + k*band + band - 1.5",
+                    "-(sqrt(w*w+h*h)/2 + band)"
+                  ],
+                  "shape": {
+                    "kind": "rect",
+                    "w": 1.5,
+                    "h": "sqrt(w*w+h*h) + 2*band",
+                    "align": "top-left"
+                  },
+                  "style": {
+                    "fill": "=streak",
+                    "alpha": 0.1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "shape": {
+            "kind": "rect",
+            "w": "w",
+            "h": "h",
+            "align": "top-left"
+          },
+          "style": {
+            "fill": {
+              "pattern": "grain",
+              "col": "bg",
+              "size": 1.5,
+              "density": 0.14
+            },
+            "alpha": 0.55
+          }
+        }
+      ]
+    },
+    "marker-rect": {
+      "note": "Streaky flat alcohol marker filling a w × h rectangle (ell = 1: the ellipse inside it), top-left on the entity's point. It has a flat colour, overlap streaks and paper tooth, at strength a; nothing at a = 0.",
+      "params": {
+        "w": 200,
+        "h": 120,
+        "col": "hero",
+        "a": 1,
+        "seed": 0,
+        "band": 46,
+        "angle": -0.5,
+        "streak": "ink",
+        "ell": 0
+      },
+      "children": [
+        {
+          "if": "a > 0 && ell == 0",
+          "opacity": "a",
+          "mask": true,
+          "shape": {
+            "kind": "rect",
+            "w": "w",
+            "h": "h",
+            "align": "top-left"
+          },
+          "style": {
+            "fill": "=col"
+          },
+          "children": [
+            {
+              "use": "marker-tex",
+              "props": {
+                "w": "w",
+                "h": "h",
+                "band": "band",
+                "angle": "angle",
+                "seed": "seed",
+                "streak": "=streak"
+              }
+            }
+          ]
+        },
+        {
+          "if": "a > 0 && ell == 1",
+          "opacity": "a",
+          "mask": true,
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "E",
+                "w/2",
+                "h/2",
+                "w/2",
+                "h/2",
+                0,
+                0,
+                "2*PI"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "=col"
+          },
+          "children": [
+            {
+              "use": "marker-tex",
+              "props": {
+                "w": "w",
+                "h": "h",
+                "band": "band",
+                "angle": "angle",
+                "seed": "seed",
+                "streak": "=streak"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "hatch-rect": {
+      "note": "Ink hatching over a w × h rectangle (ell = 1: its ellipse), top-left on the point: parallel lines gap apart at angle, cross = 1 adds the cross-hatch, at alpha a.",
+      "params": {
+        "w": 200,
+        "h": 120,
+        "gap": 7,
+        "lw": 1.2,
+        "angle": 0,
+        "cross": 0,
+        "col": "ink",
+        "a": 0.8,
+        "ell": 0
+      },
+      "children": [
+        {
+          "if": "ell == 0",
+          "opacity": "a",
+          "shape": {
+            "kind": "rect",
+            "w": "w",
+            "h": "h",
+            "align": "top-left"
+          },
+          "style": {
+            "fill": {
+              "pattern": "hatch",
+              "col": "=col",
+              "gap": "gap",
+              "lw": "lw",
+              "angle": "angle"
+            }
+          }
+        },
+        {
+          "if": "ell == 0 && cross",
+          "opacity": "a",
+          "shape": {
+            "kind": "rect",
+            "w": "w",
+            "h": "h",
+            "align": "top-left"
+          },
+          "style": {
+            "fill": {
+              "pattern": "hatch",
+              "col": "=col",
+              "gap": "gap*1.15",
+              "lw": "lw*0.85",
+              "angle": "angle + PI/2"
+            }
+          }
+        },
+        {
+          "if": "ell == 1",
+          "opacity": "a",
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "E",
+                "w/2",
+                "h/2",
+                "w/2",
+                "h/2",
+                0,
+                0,
+                "2*PI"
+              ]
+            ]
+          },
+          "style": {
+            "fill": {
+              "pattern": "hatch",
+              "col": "=col",
+              "gap": "gap",
+              "lw": "lw",
+              "angle": "angle"
+            }
+          }
+        },
+        {
+          "if": "ell == 1 && cross",
+          "opacity": "a",
+          "shape": {
+            "kind": "path",
+            "d": [
+              [
+                "E",
+                "w/2",
+                "h/2",
+                "w/2",
+                "h/2",
+                0,
+                0,
+                "2*PI"
+              ]
+            ]
+          },
+          "style": {
+            "fill": {
+              "pattern": "hatch",
+              "col": "=col",
+              "gap": "gap*1.15",
+              "lw": "lw*0.85",
+              "angle": "angle + PI/2"
+            }
+          }
+        }
+      ]
+    },
+    "cast-shadow": {
+      "note": "A flat cool-grey marker band centred on the point, w × h, with ragged straight edges and the lower edge skewed 4% right. Six faint muted marker strokes run across it.",
+      "params": {
+        "w": 600,
+        "h": 36,
+        "a": 0.85,
+        "col": "cast",
+        "seed": 3
+      },
+      "children": [
+        {
+          "if": "w > 0",
+          "opacity": "a",
+          "mask": true,
+          "shape": {
+            "kind": "poly",
+            "points": [
+              [
+                "-w/2 + w*0/14 + (hash(seed,0)-0.5)*6",
+                "-h/2 + (hash(0,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*1/14 + (hash(seed,1)-0.5)*6",
+                "-h/2 + (hash(1,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*2/14 + (hash(seed,2)-0.5)*6",
+                "-h/2 + (hash(2,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*3/14 + (hash(seed,3)-0.5)*6",
+                "-h/2 + (hash(3,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*4/14 + (hash(seed,4)-0.5)*6",
+                "-h/2 + (hash(4,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*5/14 + (hash(seed,5)-0.5)*6",
+                "-h/2 + (hash(5,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*6/14 + (hash(seed,6)-0.5)*6",
+                "-h/2 + (hash(6,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*7/14 + (hash(seed,7)-0.5)*6",
+                "-h/2 + (hash(7,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*8/14 + (hash(seed,8)-0.5)*6",
+                "-h/2 + (hash(8,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*9/14 + (hash(seed,9)-0.5)*6",
+                "-h/2 + (hash(9,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*10/14 + (hash(seed,10)-0.5)*6",
+                "-h/2 + (hash(10,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*11/14 + (hash(seed,11)-0.5)*6",
+                "-h/2 + (hash(11,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*12/14 + (hash(seed,12)-0.5)*6",
+                "-h/2 + (hash(12,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*13/14 + (hash(seed,13)-0.5)*6",
+                "-h/2 + (hash(13,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*14/14 + (hash(seed,14)-0.5)*6",
+                "-h/2 + (hash(14,seed)-0.5)*h*0.12"
+              ],
+              [
+                "-w/2 + w*14/14 + w*0.04 + (hash(seed+9,14)-0.5)*6",
+                "h/2 + (hash(14,seed+9)-0.5)*h*0.18"
+              ],
+              [
+                "-w/2 + w*13/14 + w*0.04 + (hash(seed+9,13)-0.5)*6",
+                "h/2 + (hash(13,seed+9)-0.5)*h*0.18"
+              ],
+              [
+                "-w/2 + w*12/14 + w*0.04 + (hash(seed+9,12)-0.5)*6",
+                "h/2 + (hash(12,seed+9)-0.5)*h*0.18"
+              ],
+              [
+                "-w/2 + w*11/14 + w*0.04 + (hash(seed+9,11)-0.5)*6",
+                "h/2 + (hash(11,seed+9)-0.5)*h*0.18"
+              ],
+              [
+                "-w/2 + w*10/14 + w*0.04 + (hash(seed+9,10)-0.5)*6",
+                "h/2 + (hash(10,seed+9)-0.5)*h*0.18"
+              ],
+              [
+                "-w/2 + w*9/14 + w*0.04 + (hash(seed+9,9)-0.5)*6",
+                "h/2 + (hash(9,seed+9)-0.5)*h*0.18"
+              ],
+              [
+                "-w/2 + w*8/14 + w*0.04 + (hash(seed+9,8)-0.5)*6",
+                "h/2 + (hash(8,seed+9)-0.5)*h*0.18"
+              ],
+              [
+                "-w/2 + w*7/14 + w*0.04 + (hash(seed+9,7)-0.5)*6",
+                "h/2 + (hash(7,seed+9)-0.5)*h*0.18"
+              ],
+              [
+                "-w/2 + w*6/14 + w*0.04 + (hash(seed+9,6)-0.5)*6",
+                "h/2 + (hash(6,seed+9)-0.5)*h*0.18"
+              ],
+              [
+                "-w/2 + w*5/14 + w*0.04 + (hash(seed+9,5)-0.5)*6",
+                "h/2 + (hash(5,seed+9)-0.5)*h*0.18"
+              ],
+              [
+                "-w/2 + w*4/14 + w*0.04 + (hash(seed+9,4)-0.5)*6",
+                "h/2 + (hash(4,seed+9)-0.5)*h*0.18"
+              ],
+              [
+                "-w/2 + w*3/14 + w*0.04 + (hash(seed+9,3)-0.5)*6",
+                "h/2 + (hash(3,seed+9)-0.5)*h*0.18"
+              ],
+              [
+                "-w/2 + w*2/14 + w*0.04 + (hash(seed+9,2)-0.5)*6",
+                "h/2 + (hash(2,seed+9)-0.5)*h*0.18"
+              ],
+              [
+                "-w/2 + w*1/14 + w*0.04 + (hash(seed+9,1)-0.5)*6",
+                "h/2 + (hash(1,seed+9)-0.5)*h*0.18"
+              ],
+              [
+                "-w/2 + w*0/14 + w*0.04 + (hash(seed+9,0)-0.5)*6",
+                "h/2 + (hash(0,seed+9)-0.5)*h*0.18"
+              ]
+            ]
+          },
+          "style": {
+            "fill": "=col"
+          },
+          "children": [
+            {
+              "repeat": {
+                "count": 6,
+                "as": "i"
+              },
+              "shape": {
+                "kind": "line",
+                "points": [
+                  [
+                    "-w/2",
+                    "-h/2 + h*(i+0.5)/6 + (hash(i,seed)-0.5)*4"
+                  ],
+                  [
+                    "w/2 + w*0.04",
+                    "-h/2 + h*(i+0.5)/6"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "muted",
+                "width": 1.2,
+                "alpha": 0.35
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "callout": {
+      "note": "A leader callout in frame pixels. From t0 a thin ink leader draws from the label point (tx, ty) to the object at (ax, ay), with a dot at the label end. An arrowhead (end 'arrow') or dot (end 'dot') pops on the object, then the hand-lettered text writes in beside the label point at about 40 letters a second. align 'left' puts the text right of tx, 'right' puts it left; '' picks by side.",
+      "params": {
+        "ax": 500,
+        "ay": 300,
+        "tx": 340,
+        "ty": 110,
+        "text": "CALLOUT",
+        "t0": 0,
+        "size": 24,
+        "col": "ink",
+        "align": "",
+        "end": "arrow",
+        "seed": 1,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "eout(seg(t, t0, t0 + 0.45)) > 0",
+          "opacity": "a",
+          "children": [
+            {
+              "use": "ink",
+              "props": {
+                "x0": "tx",
+                "y0": "ty",
+                "x1": "ax",
+                "y1": "ay",
+                "p": "eout(seg(t, t0, t0 + 0.45))",
+                "lw": 1.6,
+                "over": 0,
+                "seed": "seed",
+                "col": "=col"
+              }
+            },
+            {
+              "at": [
+                "tx",
+                "ty"
+              ],
+              "shape": {
+                "kind": "circle",
+                "r": "3*clamp(eout(seg(t, t0, t0 + 0.45))*4, 0, 1)"
+              },
+              "style": {
+                "fill": "=col"
+              }
+            },
+            {
+              "if": "pop(t, t0 + 0.4, 0.25) > 0 && end != 'dot'",
+              "at": [
+                "ax",
+                "ay"
+              ],
+              "rotate": "atan2(ay - ty, ax - tx)",
+              "scale": "pop(t, t0 + 0.4, 0.25)",
+              "shape": {
+                "kind": "poly",
+                "points": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    -13,
+                    -5
+                  ],
+                  [
+                    -10,
+                    0
+                  ],
+                  [
+                    -13,
+                    5
+                  ]
+                ]
+              },
+              "style": {
+                "fill": "=col"
+              }
+            },
+            {
+              "if": "pop(t, t0 + 0.4, 0.25) > 0 && end == 'dot'",
+              "at": [
+                "ax",
+                "ay"
+              ],
+              "scale": "pop(t, t0 + 0.4, 0.25)",
+              "shape": {
+                "kind": "circle",
+                "r": 4.5
+              },
+              "style": {
+                "fill": "=col"
+              }
+            },
+            {
+              "use": "hand",
+              "at": [
+                "(align == 'left' || (align != 'right' && tx >= ax)) ? tx + 12 : tx - 12",
+                "ty"
+              ],
+              "props": {
+                "text": "=text",
+                "size": "size",
+                "col": "=col",
+                "align": "=(align == 'left' || (align != 'right' && tx >= ax)) ? 'left' : 'right'",
+                "p": "seg(t, t0 + 0.3, t0 + 0.3 + max(textw(text, 10)*0.2, 0.05)/40)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "dim-line": {
+      "note": "A dimension line from (ax, ay) to (bx, by) in frame pixels (the helper's x0, y0, x1, y1), growing from its middle as p goes 0 to 1. Optional extension lines run back ext toward the object and draw on with it. 45° tick ends ink on from p 0.55, then a handwritten number (label) letters in from p 0.6, set off the line by off (999: automatic) and turned with the line unless upright.",
+      "params": {
+        "ax": 0,
+        "ay": 0,
+        "bx": 300,
+        "by": 0,
+        "label": "100",
+        "p": 1,
+        "ext": 0,
+        "off": 999,
+        "size": 24,
+        "upright": 0,
+        "col": "ink",
+        "seed": 21,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "p > 0",
+          "opacity": "a",
+          "children": [
+            {
+              "note": "extension line at the start",
+              "if": "ext != 0",
+              "shape": {
+                "kind": "line",
+                "points": [
+                  [
+                    "ax - (by-ay)/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*(ext > 0 ? 1 : -1)*12",
+                    "ay + (bx-ax)/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*(ext > 0 ? 1 : -1)*12"
+                  ],
+                  [
+                    "ax + (by-ay)/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*ext",
+                    "ay - (bx-ax)/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*ext"
+                  ]
+                ],
+                "progress": "eio(seg(clamp(p, 0, 1), 0, 0.7))"
+              },
+              "style": {
+                "stroke": "=col",
+                "width": 0.9,
+                "cap": "round",
+                "alpha": 0.7
+              }
+            },
+            {
+              "note": "extension line at the end",
+              "if": "ext != 0",
+              "shape": {
+                "kind": "line",
+                "points": [
+                  [
+                    "bx - (by-ay)/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*(ext > 0 ? 1 : -1)*12",
+                    "by + (bx-ax)/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*(ext > 0 ? 1 : -1)*12"
+                  ],
+                  [
+                    "bx + (by-ay)/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*ext",
+                    "by - (bx-ax)/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*ext"
+                  ]
+                ],
+                "progress": "eio(seg(clamp(p, 0, 1), 0, 0.7))"
+              },
+              "style": {
+                "stroke": "=col",
+                "width": 0.9,
+                "cap": "round",
+                "alpha": 0.7
+              }
+            },
+            {
+              "note": "the dimension line, growing from its middle",
+              "shape": {
+                "kind": "line",
+                "points": [
+                  [
+                    "(ax+bx)/2 - (bx-ax)/2*eio(seg(clamp(p, 0, 1), 0, 0.7))",
+                    "(ay+by)/2 - (by-ay)/2*eio(seg(clamp(p, 0, 1), 0, 0.7))"
+                  ],
+                  [
+                    "(ax+bx)/2 + (bx-ax)/2*eio(seg(clamp(p, 0, 1), 0, 0.7))",
+                    "(ay+by)/2 + (by-ay)/2*eio(seg(clamp(p, 0, 1), 0, 0.7))"
+                  ]
+                ],
+                "layers": [
+                  {
+                    "stroke": "=col",
+                    "width": 1.4
+                  },
+                  {
+                    "stroke": "=col",
+                    "width": 0.63,
+                    "offset": [
+                      0,
+                      -0.77
+                    ],
+                    "alpha": 0.7
+                  }
+                ]
+              },
+              "style": {
+                "stroke": "=col",
+                "width": 1.4,
+                "cap": "round"
+              }
+            },
+            {
+              "note": "tick at the start",
+              "if": "seg(clamp(p, 0, 1), 0.55, 0.8) > 0",
+              "shape": {
+                "kind": "line",
+                "points": [
+                  [
+                    "ax - ((bx-ax) - (by-ay))/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*7",
+                    "ay - ((by-ay) + (bx-ax))/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*7"
+                  ],
+                  [
+                    "ax + ((bx-ax) - (by-ay))/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*7",
+                    "ay + ((by-ay) + (bx-ax))/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*7"
+                  ]
+                ],
+                "progress": "seg(clamp(p, 0, 1), 0.55, 0.8)"
+              },
+              "style": {
+                "stroke": "=col",
+                "width": 2.2,
+                "cap": "round"
+              }
+            },
+            {
+              "note": "tick at the end",
+              "if": "seg(clamp(p, 0, 1), 0.55, 0.8) > 0",
+              "shape": {
+                "kind": "line",
+                "points": [
+                  [
+                    "bx - ((bx-ax) - (by-ay))/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*7",
+                    "by - ((by-ay) + (bx-ax))/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*7"
+                  ],
+                  [
+                    "bx + ((bx-ax) - (by-ay))/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*7",
+                    "by + ((by-ay) + (bx-ax))/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*7"
+                  ]
+                ],
+                "progress": "seg(clamp(p, 0, 1), 0.55, 0.8)"
+              },
+              "style": {
+                "stroke": "=col",
+                "width": 2.2,
+                "cap": "round"
+              }
+            },
+            {
+              "note": "the handwritten number",
+              "if": "seg(clamp(p, 0, 1), 0.6, 1) > 0 && label != ''",
+              "at": [
+                "(ax+bx)/2 - (by-ay)/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*(off == 999 ? -(size*0.75 + 4) : off)",
+                "(ay+by)/2 + (bx-ax)/max(sqrt(pow(bx-ax,2)+pow(by-ay,2)),1)*(off == 999 ? -(size*0.75 + 4) : off)"
+              ],
+              "rotate": "upright ? 0 : (atan2(by-ay, bx-ax) > PI/2 + 0.01 ? atan2(by-ay, bx-ax) - PI : (atan2(by-ay, bx-ax) < -PI/2 + 0.01 ? atan2(by-ay, bx-ax) + PI : atan2(by-ay, bx-ax)))",
+              "children": [
+                {
+                  "use": "hand",
+                  "props": {
+                    "text": "=label",
+                    "size": "size",
+                    "align": "center",
+                    "p": "seg(clamp(p, 0, 1), 0.6, 1)",
+                    "col": "=col"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "title-block": {
+      "note": "A ruled title block centred on its point, w × h, ruling and lettering in from t0. It has a pale paper wash, a heavy inked frame, an inner hairline, and a heavy condensed title lettering in at about 20 letters a second. Below it are up to three rows (n) of muted key and ink value split by a vertical rule; with n = 0 the title fills the block.",
+      "params": {
+        "w": 320,
+        "h": 118,
+        "title": "TITLE",
+        "n": 0,
+        "k0": "",
+        "v0": "",
+        "k1": "",
+        "v1": "",
+        "k2": "",
+        "v2": "",
+        "t0": 0,
+        "size": 0,
+        "split": 0.46,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "seg(t, t0, t0 + 0.7) > 0",
+          "opacity": "a",
+          "children": [
+            {
+              "opacity": "0.55*eout(seg(t, t0, t0 + 0.7))",
+              "shape": {
+                "kind": "rect",
+                "w": "w",
+                "h": "h"
+              },
+              "style": {
+                "fill": "bg2"
+              }
+            },
+            {
+              "use": "ink",
+              "props": {
+                "x0": "-w/2",
+                "y0": "-h/2",
+                "x1": "w/2",
+                "y1": "-h/2",
+                "p": "eio(seg(t, t0, t0 + 0.7))",
+                "lw": 3,
+                "seed": 31
+              }
+            },
+            {
+              "use": "ink",
+              "props": {
+                "x0": "w/2",
+                "y0": "-h/2",
+                "x1": "w/2",
+                "y1": "h/2",
+                "p": "eio(seg(t, t0, t0 + 0.7))",
+                "lw": 3,
+                "seed": 32
+              }
+            },
+            {
+              "use": "ink",
+              "props": {
+                "x0": "w/2",
+                "y0": "h/2",
+                "x1": "-w/2",
+                "y1": "h/2",
+                "p": "eio(seg(t, t0, t0 + 0.7))",
+                "lw": 3,
+                "seed": 33
+              }
+            },
+            {
+              "use": "ink",
+              "props": {
+                "x0": "-w/2",
+                "y0": "h/2",
+                "x1": "-w/2",
+                "y1": "-h/2",
+                "p": "eio(seg(t, t0, t0 + 0.7))",
+                "lw": 3,
+                "seed": 34
+              }
+            },
+            {
+              "opacity": "0.6*eio(seg(t, t0, t0 + 0.7))",
+              "shape": {
+                "kind": "rect",
+                "w": "w - 12",
+                "h": "h - 12"
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 1
+              }
+            },
+            {
+              "use": "hand",
+              "at": [
+                0,
+                "-h/2 + (n > 0 ? h*split : h)/2"
+              ],
+              "props": {
+                "text": "=title",
+                "size": "size > 0 ? size : min((n > 0 ? h*split : h)*0.55, 84)",
+                "align": "center",
+                "track": 2,
+                "p": "seg(t, t0 + 0.4, t0 + 0.4 + max(textw(title, 10)*0.2, 0.05)/20)"
+              }
+            },
+            {
+              "if": "n > 0",
+              "use": "ink",
+              "props": {
+                "x0": "-w/2 + w*0.36",
+                "y0": "-h/2 + h*split",
+                "x1": "-w/2 + w*0.36",
+                "y1": "h/2",
+                "p": "seg(t, t0 + 0.4, t0 + 0.9)",
+                "lw": 1.2,
+                "over": 4,
+                "seed": 39
+              }
+            },
+            {
+              "repeat": {
+                "count": "n",
+                "as": "i"
+              },
+              "children": [
+                {
+                  "use": "ink",
+                  "props": {
+                    "x0": "-w/2",
+                    "y0": "-h/2 + h*split + (h - h*split)/n*i",
+                    "x1": "w/2",
+                    "y1": "-h/2 + h*split + (h - h*split)/n*i",
+                    "p": "seg(t, t0 + 0.3 + i*0.08, t0 + 0.7 + i*0.08)",
+                    "lw": "i > 0 ? 1.2 : 2.2",
+                    "over": 4,
+                    "seed": "40 + i"
+                  }
+                },
+                {
+                  "use": "hand",
+                  "at": [
+                    "-w/2 + 16",
+                    "-h/2 + h*split + (h - h*split)/n*(i + 0.5)"
+                  ],
+                  "props": {
+                    "text": "=i == 0 ? k0 : (i == 1 ? k1 : k2)",
+                    "size": "min((h - h*split)/n*0.5, 26)",
+                    "col": "muted",
+                    "p": "seg(t, t0 + 0.6 + i*0.14, t0 + 1.1 + i*0.14)"
+                  }
+                },
+                {
+                  "use": "hand",
+                  "at": [
+                    "-w/2 + w*0.36 + 14",
+                    "-h/2 + h*split + (h - h*split)/n*(i + 0.5)"
+                  ],
+                  "props": {
+                    "text": "=i == 0 ? v0 : (i == 1 ? v1 : v2)",
+                    "size": "min((h - h*split)/n*0.5, 26)",
+                    "p": "seg(t, t0 + 0.6 + i*0.14, t0 + 1.1 + i*0.14)"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ink-box": {
+      "note": "A drafted box centred on its point, w × h, turned by rot and scaled by sc. Its four ink edges overshoot their corners, the right and bottom heavier, and draw on in turn with p. Options: marker fill (fill), a darker pass on the lower quarter (dark), a stripe band at stripeAt down (stripe), hatching (hatch 1, cross 2), bare paper behind the line (paper), panel seams (seams) and long faint construction guides (guides). Nothing at p = 0 or sc = 0.",
+      "params": {
+        "w": 120,
+        "h": 80,
+        "p": 1,
+        "sc": 1,
+        "rot": 0,
+        "fill": "",
+        "dark": "",
+        "stripe": "",
+        "stripeAt": 0.35,
+        "seams": 0,
+        "hatch": 0,
+        "paper": 0,
+        "guides": 0,
+        "lw": 2.6,
+        "seed": 1,
+        "a": 1
+      },
+      "children": [
+        {
+          "if": "sc > 0 && p > 0",
+          "rotate": "rot",
+          "scale": "sc",
+          "opacity": "a",
+          "children": [
+            {
+              "if": "guides",
+              "children": [
+                {
+                  "use": "ink",
+                  "props": {
+                    "x0": "-w/2",
+                    "y0": "-h/2",
+                    "x1": "-w/2 - (120 + hash(seed,1)*380)",
+                    "y1": "-h/2",
+                    "p": "eout(seg(p, 0, 0.8))",
+                    "lw": 0.8,
+                    "over": 0,
+                    "a": 0.35
+                  }
+                },
+                {
+                  "use": "ink",
+                  "props": {
+                    "x0": "w/2",
+                    "y0": "h/2",
+                    "x1": "w/2 + 120 + hash(seed,2)*380",
+                    "y1": "h/2",
+                    "p": "eout(seg(p, 0, 0.8))",
+                    "lw": 0.8,
+                    "over": 0,
+                    "a": 0.35
+                  }
+                },
+                {
+                  "use": "ink",
+                  "props": {
+                    "x0": "-w/2",
+                    "y0": "h/2",
+                    "x1": "-w/2",
+                    "y1": "h/2 + 120 + hash(seed,3)*380",
+                    "p": "eout(seg(p, 0, 0.8))",
+                    "lw": 0.8,
+                    "over": 0,
+                    "a": 0.35
+                  }
+                },
+                {
+                  "use": "ink",
+                  "props": {
+                    "x0": "w/2",
+                    "y0": "-h/2",
+                    "x1": "w/2",
+                    "y1": "-h/2 - (120 + hash(seed,4)*380)",
+                    "p": "eout(seg(p, 0, 0.8))",
+                    "lw": 0.8,
+                    "over": 0,
+                    "a": 0.35
+                  }
+                }
+              ]
+            },
+            {
+              "if": "paper && fill == ''",
+              "opacity": "seg(p, 0.45, 1)",
+              "shape": {
+                "kind": "rect",
+                "w": "w",
+                "h": "h"
+              },
+              "style": {
+                "fill": "bg"
+              }
+            },
+            {
+              "if": "fill != ''",
+              "use": "marker-rect",
+              "at": [
+                "-w/2",
+                "-h/2"
+              ],
+              "props": {
+                "w": "w",
+                "h": "h",
+                "col": "=fill",
+                "a": "seg(p, 0.45, 1)",
+                "seed": "seed"
+              }
+            },
+            {
+              "if": "dark != ''",
+              "use": "marker-rect",
+              "at": [
+                "-w/2",
+                "h/4"
+              ],
+              "props": {
+                "w": "w",
+                "h": "h/4",
+                "col": "=dark",
+                "a": "seg(p, 0.45, 1)",
+                "seed": "seed + 1"
+              }
+            },
+            {
+              "if": "stripe != ''",
+              "use": "marker-rect",
+              "at": [
+                "-w/2",
+                "-h/2 + h*stripeAt - h*0.05"
+              ],
+              "props": {
+                "w": "w",
+                "h": "h*0.1",
+                "col": "=stripe",
+                "a": "seg(p, 0.45, 1)",
+                "seed": "seed + 2",
+                "band": 30
+              }
+            },
+            {
+              "if": "hatch > 0",
+              "use": "hatch-rect",
+              "at": [
+                "-w/2",
+                "-h/2"
+              ],
+              "props": {
+                "w": "w",
+                "h": "h",
+                "cross": "hatch == 2",
+                "a": "0.55*seg(p, 0.45, 1)"
+              }
+            },
+            {
+              "repeat": {
+                "count": "seams",
+                "as": "i"
+              },
+              "use": "ink",
+              "props": {
+                "x0": "-w/2 + w*(i + 1)/(seams + 1)",
+                "y0": "-h/2",
+                "x1": "-w/2 + w*(i + 1)/(seams + 1)",
+                "y1": "h/2",
+                "p": "seg(p, 0.45, 1)",
+                "lw": 0.8,
+                "over": 0,
+                "seed": "seed + 21 + i",
+                "a": 0.8
+              }
+            },
+            {
+              "use": "ink",
+              "props": {
+                "x0": "-w/2",
+                "y0": "-h/2",
+                "x1": "w/2",
+                "y1": "-h/2",
+                "p": "seg(p, 0, 0.5)",
+                "lw": "lw",
+                "over": 7,
+                "seed": "seed"
+              }
+            },
+            {
+              "use": "ink",
+              "props": {
+                "x0": "w/2",
+                "y0": "-h/2",
+                "x1": "w/2",
+                "y1": "h/2",
+                "p": "seg(p, 0.1, 0.6)",
+                "lw": "lw*1.25",
+                "over": 7,
+                "seed": "seed + 7"
+              }
+            },
+            {
+              "use": "ink",
+              "props": {
+                "x0": "w/2",
+                "y0": "h/2",
+                "x1": "-w/2",
+                "y1": "h/2",
+                "p": "seg(p, 0.2, 0.7)",
+                "lw": "lw*1.25",
+                "over": 7,
+                "seed": "seed + 14"
+              }
+            },
+            {
+              "use": "ink",
+              "props": {
+                "x0": "-w/2",
+                "y0": "h/2",
+                "x1": "-w/2",
+                "y1": "-h/2",
+                "p": "seg(p, 0.3, 0.8)",
+                "lw": "lw",
+                "over": 7,
+                "seed": "seed + 21"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "fan": {
+      "note": "An engine fan face centred on its point, radius r, squeezed to sx across and scaled by sc. It has a grey marker disc with cross-hatched depth, n curved ink blades turned by rot (blur > 0.05 adds two faint smear ghosts) and a paper spinner. The spinner has a hatched half, a heavy ring and a spiral mark, inside a hairline ring and a heavy rim.",
+      "params": {
+        "r": 172,
+        "rot": 0,
+        "n": 16,
+        "sx": 1,
+        "blur": 0,
+        "sc": 1
+      },
+      "children": [
+        {
+          "if": "sc > 0",
+          "scale": [
+            "sx*sc",
+            "sc"
+          ],
+          "children": [
+            {
+              "use": "marker-rect",
+              "at": [
+                "-r",
+                "-r"
+              ],
+              "props": {
+                "w": "2*r",
+                "h": "2*r",
+                "col": "mech",
+                "seed": 4,
+                "band": 36,
+                "ell": 1
+              }
+            },
+            {
+              "use": "hatch-rect",
+              "at": [
+                "-r*0.97",
+                "-r*0.97"
+              ],
+              "props": {
+                "w": "2*r*0.97",
+                "h": "2*r*0.97",
+                "cross": 1,
+                "gap": 6,
+                "a": 0.4,
+                "ell": 1
+              }
+            },
+            {
+              "repeat": {
+                "count": "blur > 0.05 ? 3 : 1",
+                "as": "g"
+              },
+              "children": [
+                {
+                  "repeat": {
+                    "count": "n",
+                    "as": "i"
+                  },
+                  "shape": {
+                    "kind": "path",
+                    "d": [
+                      [
+                        "M",
+                        "cos(rot - g*0.08*blur + i*2*PI/n)*r*0.28",
+                        "sin(rot - g*0.08*blur + i*2*PI/n)*r*0.28"
+                      ],
+                      [
+                        "Q",
+                        "cos(rot - g*0.08*blur + i*2*PI/n + 0.35)*r*0.65",
+                        "sin(rot - g*0.08*blur + i*2*PI/n + 0.35)*r*0.65",
+                        "cos(rot - g*0.08*blur + i*2*PI/n + 0.5)*r*0.95",
+                        "sin(rot - g*0.08*blur + i*2*PI/n + 0.5)*r*0.95"
+                      ]
+                    ]
+                  },
+                  "style": {
+                    "stroke": "ink",
+                    "width": "g == 0 ? 1.8 : 1",
+                    "cap": "round",
+                    "alpha": "g == 0 ? 1 - blur*0.55 : 0.28*blur"
+                  }
+                }
+              ]
+            },
+            {
+              "shape": {
+                "kind": "circle",
+                "r": "r*0.26"
+              },
+              "style": {
+                "fill": "bg"
+              }
+            },
+            {
+              "shape": {
+                "kind": "path",
+                "d": [
+                  [
+                    "A",
+                    0,
+                    0,
+                    "r*0.26",
+                    "PI*0.1",
+                    "PI*1.1"
+                  ],
+                  [
+                    "Z"
+                  ]
+                ]
+              },
+              "style": {
+                "fill": {
+                  "pattern": "hatch",
+                  "col": "ink",
+                  "gap": 4,
+                  "lw": 1.2
+                },
+                "alpha": 0.6
+              }
+            },
+            {
+              "shape": {
+                "kind": "circle",
+                "r": "r*0.26"
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 2.2
+              }
+            },
+            {
+              "shape": {
+                "kind": "path",
+                "d": [
+                  [
+                    "M",
+                    0,
+                    0
+                  ],
+                  [
+                    "L",
+                    "cos(rot + 1/14*5.5)*r*0.22*1/14",
+                    "sin(rot + 1/14*5.5)*r*0.22*1/14"
+                  ],
+                  [
+                    "L",
+                    "cos(rot + 2/14*5.5)*r*0.22*2/14",
+                    "sin(rot + 2/14*5.5)*r*0.22*2/14"
+                  ],
+                  [
+                    "L",
+                    "cos(rot + 3/14*5.5)*r*0.22*3/14",
+                    "sin(rot + 3/14*5.5)*r*0.22*3/14"
+                  ],
+                  [
+                    "L",
+                    "cos(rot + 4/14*5.5)*r*0.22*4/14",
+                    "sin(rot + 4/14*5.5)*r*0.22*4/14"
+                  ],
+                  [
+                    "L",
+                    "cos(rot + 5/14*5.5)*r*0.22*5/14",
+                    "sin(rot + 5/14*5.5)*r*0.22*5/14"
+                  ],
+                  [
+                    "L",
+                    "cos(rot + 6/14*5.5)*r*0.22*6/14",
+                    "sin(rot + 6/14*5.5)*r*0.22*6/14"
+                  ],
+                  [
+                    "L",
+                    "cos(rot + 7/14*5.5)*r*0.22*7/14",
+                    "sin(rot + 7/14*5.5)*r*0.22*7/14"
+                  ],
+                  [
+                    "L",
+                    "cos(rot + 8/14*5.5)*r*0.22*8/14",
+                    "sin(rot + 8/14*5.5)*r*0.22*8/14"
+                  ],
+                  [
+                    "L",
+                    "cos(rot + 9/14*5.5)*r*0.22*9/14",
+                    "sin(rot + 9/14*5.5)*r*0.22*9/14"
+                  ],
+                  [
+                    "L",
+                    "cos(rot + 10/14*5.5)*r*0.22*10/14",
+                    "sin(rot + 10/14*5.5)*r*0.22*10/14"
+                  ],
+                  [
+                    "L",
+                    "cos(rot + 11/14*5.5)*r*0.22*11/14",
+                    "sin(rot + 11/14*5.5)*r*0.22*11/14"
+                  ],
+                  [
+                    "L",
+                    "cos(rot + 12/14*5.5)*r*0.22*12/14",
+                    "sin(rot + 12/14*5.5)*r*0.22*12/14"
+                  ],
+                  [
+                    "L",
+                    "cos(rot + 13/14*5.5)*r*0.22*13/14",
+                    "sin(rot + 13/14*5.5)*r*0.22*13/14"
+                  ],
+                  [
+                    "L",
+                    "cos(rot + 5.5)*r*0.22",
+                    "sin(rot + 5.5)*r*0.22"
+                  ]
+                ]
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 1.4
+              }
+            },
+            {
+              "shape": {
+                "kind": "circle",
+                "r": "r*0.9"
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 1
+              }
+            },
+            {
+              "shape": {
+                "kind": "circle",
+                "r": "r"
+              },
+              "style": {
+                "stroke": "ink",
+                "width": 3.4
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

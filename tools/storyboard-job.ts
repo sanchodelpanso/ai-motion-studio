@@ -1,12 +1,13 @@
 // Planning a new storyboard from a brief, one at a time, in the API process so it survives the page closing. The
 // chosen engine writes it as one JSON object from the planning instructions and the guidance in library/learning
 // (read fresh, and stamped on the board with a hash); it is normalized (src/storyboard/generate.ts), sent back once
-// or twice with what was wrong if it cannot be used, and saved as storyboards/<id>.json under a name of its own,
+// or twice with what was wrong if it cannot be used or runs past the length asked for (the shortest plan written is
+// the one kept), and saved as storyboards/<id>.json under a name of its own,
 // with the brief, an empty review and the first entry of its revision log. Its mock is sketched (mock-job.ts) only
 // when the creator asks, in the Sketch tab. The specialists (specialist-review.ts) review it only when the
 // creator asks, in the Plan tab.
 import type { BoardDone, BoardJob, BoardJobRequest, BoardStatus } from '../src/storyboard/api.ts';
-import { PLANNING_VERSION, boardPrompt, extractJson, freeBoardId, normalizeBoard, repairPrompt } from '../src/storyboard/generate.ts';
+import { PLANNING_VERSION, boardPrompt, extractJson, freeBoardId, lengthRepair, normalizeBoard, repairPrompt } from '../src/storyboard/generate.ts';
 import type { LookPick, StoryboardDoc } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';
@@ -78,6 +79,24 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
       ...(pictures.images.length && { images: pictures.images }),
     }];
     let cost = 0;
+    // The shortest plan that can be used: what is saved if none comes in at the length asked for.
+    let shortest: StoryboardDoc | null = null;
+    const save = async (planned: StoryboardDoc) => {
+      const id = planned.id;
+      // The deck's pictures become the board's own: copied from where they waited into its sources folder.
+      const deck = input.brief?.presentation ?? input.presentation;
+      const brief = input.brief && deck ? { ...input.brief, presentation: await adoptSources(deck, id) } : input.brief;
+      const doc: StoryboardDoc = {
+        ...planned,
+        ...(brief && { source: 'Planned from a brief on the storyboard page', brief, review: { revision: 0, findings: [] } }),
+        ...(input.lookPicks?.length && { lookPicks: input.lookPicks }),
+        guidance: { prompt: PLANNING_VERSION, hash, cards, engine: input.engine, model: input.model, ...(input.effort && { effort: input.effort }), at: Date.now(), ...(cost && { cost }) },
+      };
+      await updateStoryboard(id, () => doc);
+      await startRevisions(id, doc.scenes, 'plan', doc.guidance);
+      input.onSaved?.(id);
+      finish({ ok: true, name: id, title: doc.title, scenes: doc.scenes.length, duration: doc.duration, ...(cost && { cost }) });
+    };
     for (let attempt = 1; attempt <= REPAIRS + 1; attempt++) {
       Object.assign(current, { attempt, phase: 'thinking', chars: 0, scenes: 0 });
       const reply = await client.chat({
@@ -93,34 +112,32 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
       });
       cost += reply.cost ?? 0;
       current.phase = 'checking';
-      let errors: string[];
+      let errors: string[] = [], repair: string;
       try {
         const raw = extractJson(reply.content);
         const taken = new Set((await listStoryboards()).map(b => b.name));
         const id = freeBoardId(String((raw as { title?: unknown }).title ?? input.prompt), taken);
         const result = normalizeBoard(raw, id, input.look, input.target);
         if (result.doc) {
-          // The deck's pictures become the board's own: copied from where they waited into its sources folder.
-          const deck = input.brief?.presentation ?? input.presentation;
-          const brief = input.brief && deck ? { ...input.brief, presentation: await adoptSources(deck, id) } : input.brief;
-          const doc: StoryboardDoc = {
-            ...result.doc,
-            ...(brief && { source: 'Planned from a brief on the storyboard page', brief, review: { revision: 0, findings: [] } }),
-            ...(input.lookPicks?.length && { lookPicks: input.lookPicks }),
-            guidance: { prompt: PLANNING_VERSION, hash, cards, engine: input.engine, model: input.model, ...(input.effort && { effort: input.effort }), at: Date.now(), ...(cost && { cost }) },
-          };
-          await updateStoryboard(id, () => doc);
-          await startRevisions(id, doc.scenes, 'plan', doc.guidance);
-          input.onSaved?.(id);
-          finish({ ok: true, name: id, title: doc.title, scenes: doc.scenes.length, duration: doc.duration, ...(cost && { cost }) });
-          return;
+          if (!shortest || result.doc.duration < shortest.duration) shortest = result.doc;
+          // A plan that runs past the length asked for is sent back to be cut, like one that cannot be used.
+          const long = lengthRepair(result.doc, input.minutes);
+          if (!long) return await save(result.doc);
+          repair = long;
+        } else {
+          errors = result.errors;
+          repair = repairPrompt(errors);
         }
-        errors = result.errors;
       } catch (e) {
         errors = [(e as Error).message];
+        repair = repairPrompt(errors);
       }
-      messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: repairPrompt(errors) });
-      if (attempt > REPAIRS) throw new Error(`The storyboard could not be used: ${errors.slice(0, 3).join(' ')}`);
+      if (attempt > REPAIRS) {
+        // Still too long after the last try: a long plan the creator can cut is worth more than none.
+        if (shortest) return await save(shortest);
+        throw new Error(`The storyboard could not be used: ${errors.slice(0, 3).join(' ')}`);
+      }
+      messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: repair });
     }
   })().catch(e => finish({ ok: false, error: current.controller.signal.aborted ? 'Stopped.' : explainFailure((e as Error).message) })));
   return publicJob(current);

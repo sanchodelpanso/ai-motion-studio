@@ -40,5 +40,8 @@ export async function fitSlidePictures(p: PresentationAttachment): Promise<Prese
   return { ...p, slides };
 }
 
+/** A presentation's pictures in slide order, each once (a deck often repeats one across slides). */
+export const pictureList = (p: PresentationAttachment) => [...new Set(p.slides.flatMap(s => s.pictures ?? []))];
+
 /** How many pictures a presentation has, across its slides. */
 export const pictureCount = (p: PresentationAttachment) => p.slides.reduce((n, s) => n + (s.pictures?.length ?? 0), 0);

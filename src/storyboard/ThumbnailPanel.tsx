@@ -1,6 +1,7 @@
 // Thumbnails: describe the picture, pick one of the video's 2D looks, and a model draws it as a still frame in that
 // look. Every run adds versions beside the old ones; each can be downloaded as a PNG or deleted.
 import { tr } from '../i18n/index.ts';
+import { andSpend } from '../agents/spend.ts';
 import { useEffect, useRef, useState } from 'react';
 import { thumbnailApi } from './api.ts';
 import { EngineNote, store, useEngine } from './engine.tsx';
@@ -35,7 +36,7 @@ function ThumbnailCard({ doc, thumb, onPrompt, onDeleted }: { doc: StoryboardDoc
     {broken && <p className="error">{tr('This thumbnail does not draw.')}</p>}
     <figcaption>
       <p className="thumbnail-prompt">{thumb.prompt}</p>
-      <p className="hint">{thumb.lookName} · {thumb.engine} {thumb.model} · {when(thumb.at)}{thumb.cost ? ` · ≈ $${thumb.cost.toFixed(2)} at API prices` : ''}</p>
+      <p className="hint">{thumb.lookName} · {thumb.engine} {thumb.model} · {when(thumb.at)}{andSpend(thumb.cost)}</p>
       <div className="thumbnail-actions">
         <button disabled={broken} onClick={download}>{tr('Download PNG')}</button>
         <button className="quiet" onClick={() => onPrompt(thumb.prompt)}>{tr('Reuse prompt')}</button>

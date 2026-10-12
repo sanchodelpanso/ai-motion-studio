@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { spendLine } from '../agents/spend.ts';
 import type { ModelRun, ModelRunSummary } from '../agents/telemetry.ts';
 import type { Activity } from './api.ts';
 import { Brand, SettingsMenu } from './AppChrome.tsx';
@@ -8,7 +9,6 @@ import './dev-monitor.css';
 type Feed = { runs: ModelRun[]; jobs: Activity[]; history: ModelRunSummary[]; past: Activity[] };
 const NO_FEED: Feed = { runs: [], jobs: [], history: [], past: [] };
 const took = (s: number) => s >= 90 ? `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, '0')}s` : `${Math.round(s)}s`;
-const usd = (n: number) => n < 0.01 ? `$${n.toFixed(4)}` : `$${n.toFixed(2)}`;
 /** How an ended job ended: waiting to be continued, failed, done with scenes that failed, or done. */
 const endOf = (a: Activity) => a.paused ? 'paused' : !a.ok ? 'failed' : a.failed?.length ? 'partial' : 'done';
 const END_LABEL = { paused: 'Paused', failed: 'Failed', partial: 'Done, with problems', done: 'Done' };
@@ -87,7 +87,7 @@ export function DevMonitor({ board }: { board?: string }) {
           <b>{job.title}</b><span className="badge">Running</span>{!!going.length && <span className="dev-state running">{going.length} model call{going.length === 1 ? '' : 's'} going</span>}
           <span className="dev-job-more">{feed.jobs.length === 1 ? '' : open ? 'Hide details' : 'Details'}</span>
         </button>
-        <p>{[job.board, job.phase, job.started && seconds(job.started, now), job.cost && `≈ ${usd(job.cost)}`].filter(Boolean).join(' · ')}</p>
+        <p>{[job.board, job.phase, job.started && seconds(job.started, now), spendLine(job.cost, job.usage)].filter(Boolean).join(' · ')}</p>
         {job.progress && <p>{job.progress.done}{job.progress.of ? ` / ${job.progress.of}` : ''} {job.progress.unit}</p>}
         {!!job.scenes?.length && <p>{job.done?.length ?? 0} / {job.scenes.length} scenes{job.drawing?.length ? ` · ${job.drawing.length} in hand` : ''} · {job.failed?.length ?? 0} failed</p>}
         {shareOf(job) !== null && <div className="dev-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(shareOf(job)! * 100)}><i style={{ width: `${Math.min(100, shareOf(job)! * 100)}%` }} /></div>}
@@ -109,7 +109,7 @@ export function DevMonitor({ board }: { board?: string }) {
         {feed.past.filter(a => !problems || endOf(a) !== 'done').map(a => <li key={`${a.kind}:${a.id}:${a.finished}`} className={endOf(a)}>
           <span className={`dev-state ${endOf(a)}`}>{END_LABEL[endOf(a)]}</span>
           <b>{a.title}</b>
-          <small>{[a.board, a.finished && new Date(a.finished).toLocaleString(), a.seconds !== undefined && `took ${took(a.seconds)}`, a.cost && `≈ ${usd(a.cost)}`,
+          <small>{[a.board, a.finished && new Date(a.finished).toLocaleString(), a.seconds !== undefined && `took ${took(a.seconds)}`, spendLine(a.cost, a.usage),
             a.scenes && a.scenes.length > 1 && a.done && `${a.done.length} / ${a.scenes.length} scenes`].filter(Boolean).join(' · ')}</small>
           {(a.error || a.summary) && <p className={a.error ? 'error' : ''}>{a.error ?? a.summary}</p>}
           {!!a.failed?.length && <p>{a.failed.slice(0, 4).map(f => `${f.scene}: ${f.error}`).join(' · ')}{a.failed.length > 4 ? ` · +${a.failed.length - 4} more` : ''}</p>}

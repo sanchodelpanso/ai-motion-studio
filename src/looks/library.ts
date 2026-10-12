@@ -14,6 +14,27 @@ export const LOOK_VERSION_ID = /^v\d{1,4}$/;
 /** Applications a showcase has. */
 export const SHOWCASE_SIZE = 10;
 export const MAX_LOOK_REFS = 8;
+/** A look read from a presentation keeps this many of the deck's pictures as its own, spread over the deck. */
+export const DECK_LOOK_PICTURES = 6;
+/** Its showcase starts with this many applications, each a moment of the deck's own content; a showcase proposed from a deck plans this many. */
+export const DECK_APPLICATIONS = 5;
+/** A deck's words as a look keeps them and a run reads them. */
+export const MAX_DECK_TEXT = 16_000;
+
+/** The presentation a version's applications are taken from: its words and pictures, kept with the version to propose from again. */
+export interface LookDeck {
+  filename: string;
+  /** The deck's words, slide by slide (its summary as parsed). */
+  text: string;
+  slides?: number;
+  /**
+   * A few of its slides' pictures, spread over the deck. Kept with a version, they are copies among the style
+   * references (refs/deck-…); sent with a deck just attached, they are where the deck keeps them (storyboards/sources/…).
+   */
+  pictures?: string[];
+  /** What it is about, in a few words: the subject every application from it carries. */
+  topic?: string;
+}
 export const MAX_LOOK_NOTES = 3000;
 export const MAX_FEEDBACK = 2000;
 
@@ -87,6 +108,8 @@ export interface LookVersion {
   refs: string[];
   spec?: LookSpec;
   applications: LookApplication[];
+  /** The presentation its applications were taken from, if they were. */
+  deck?: LookDeck;
   /** Drawn: from then on the version is kept as it is, and a change makes a new one. */
   sketch?: LookSketch;
   /** Built in 3D. */
@@ -180,16 +203,31 @@ export function normalizeApplications(raw: unknown, taken: string[] = []): LookA
 }
 
 /** The look's parts from a reply, when it has usable ones. */
+/** A deck's picture as a request may name it: where the deck keeps it, or a copy a version kept among the references. */
+const DECK_PICTURE = /^(?:storyboards\/sources\/(?:_drafts\/[a-f0-9]{16}|[a-z0-9][a-z0-9_-]{0,47})\/[a-z0-9-]+|refs\/[\w.-]{1,200})\.(?:png|jpe?g|webp)$/i;
+
+/** A presentation as a request gives it, its words cut to what a run reads; null when it has neither words nor pictures. */
+export function normalizeDeck(v: unknown): LookDeck | null {
+  const d = (v ?? {}) as Record<string, unknown>;
+  const pictures = Array.isArray(d.pictures) ? [...new Set(d.pictures.filter((p): p is string => typeof p === 'string' && DECK_PICTURE.test(p)))].slice(0, 64) : [];
+  const text = typeof d.text === 'string' ? d.text.slice(0, MAX_DECK_TEXT).trim() : '';
+  if (!text && !pictures.length) return null;
+  const filename = typeof d.filename === 'string' ? d.filename.replace(/["\n]/g, ' ').trim().slice(0, 120) : '';
+  const topic = typeof d.topic === 'string' ? d.topic.trim().slice(0, 60) : '';
+  const slides = typeof d.slides === 'number' && Number.isInteger(d.slides) && d.slides > 0 ? d.slides : 0;
+  return { filename, text, ...(pictures.length && { pictures }), ...(topic && { topic }), ...(slides && { slides }) };
+}
+
 export const specOf = (raw: unknown) => normalizeSpec((raw as { spec?: unknown })?.spec) ?? undefined;
 
 // ---- what the page asks the dev server ----
 
-/** A run on a look: mixing it from others, proposing its applications, adding one, or drawing its showcase. */
+/** A run on a look: mixing it from others, reading it from a presentation, proposing its applications, adding one, or drawing its showcase. */
 export interface LookJob {
   id: string;
   look: string;
   version: string;
-  kind: 'mix' | 'propose' | 'add' | 'sketch' | 'teach';
+  kind: 'mix' | 'deck' | 'propose' | 'add' | 'sketch' | 'teach';
   engine: string;
   model: string;
   started: number;
@@ -233,6 +271,12 @@ export const libraryApi = {
   create: (b: { name: string; notes: string; refs: string[] }) => fetch('/api/library/looks', post(b)).then(r => json<LibraryLook>(r)),
   /** A new look mixed from two or three others (each at the version given): made at once, its words and parts written by a run. */
   mix: (b: LookRunRequest & { looks: { look: string; version: string }[]; ask?: string }) => fetch('/api/library/looks', post({ ...b, mix: b.looks })).then(r => json<{ look: LibraryLook; job: LookJob }>(r)),
+  /**
+   * A new look read from a presentation's pictures (as the deck keeps them: storyboards/sources/…): made at once with
+   * a few of them as its own, its words, parts and first applications (moments of the deck's content, `text`: its
+   * slides' words) written by a run. A run that fails or is stopped takes the look back.
+   */
+  fromDeck: (b: LookRunRequest & { filename: string; pictures: string[]; text?: string; slides?: number }) => { const { filename, pictures, text, slides, ...run } = b; return fetch('/api/library/looks', post({ ...run, deck: { filename, pictures, ...(text && { text }), ...(slides && { slides }) } })).then(r => json<{ look: LibraryLook; job: LookJob }>(r)); },
   rename: (id: string, name: string) => fetch(`${base(id)}/rename`, post({ name })).then(r => json<LibraryLook>(r)),
   remove: (id: string) => fetch(`${base(id)}/delete`, post({})).then(r => json<{ ok: boolean }>(r)),
   /** Change a draft version in place. */
@@ -241,7 +285,8 @@ export const libraryApi = {
   branch: (id: string, from: string) => fetch(`${base(id)}/branch`, post({ from })).then(r => json<LibraryLook>(r)),
   setCurrent: (id: string, version: string) => fetch(`${base(id)}/current`, post({ version })).then(r => json<LibraryLook>(r)),
   removeVersion: (id: string, version: string) => fetch(`${base(id)}/version-delete`, post({ version })).then(r => json<LibraryLook>(r)),
-  propose: (id: string, b: LookRunRequest & { version: string; ask?: string; keep?: string[]; topics?: boolean }) => fetch(`${base(id)}/propose`, post(b)).then(r => json<LookJob>(r)),
+  /** With deck, every application is a moment of that presentation (pictures: its slides' pictures, as it keeps them). */
+  propose: (id: string, b: LookRunRequest & { version: string; ask?: string; keep?: string[]; topics?: boolean; domain?: string; deck?: LookDeck }) => fetch(`${base(id)}/propose`, post(b)).then(r => json<LookJob>(r)),
   /**
    * Plan one more application from a domain. On a draft it is added in place; on a drawn version, to the next
    * version made from it, which then draws just that one (the version it lands in is returned). With app, that

@@ -1,5 +1,5 @@
 // Runs on the look library, in the dev server so they carry on when the page closes: mixing looks into a new one (its
-// words and parts, one text call), proposing a version's showcase (its parts and ten applications, one text call),
+// words and parts, one text call), reading one from a presentation's pictures (the same), proposing a version's showcase (its parts and ten applications, one text call),
 // and drawing it in 2D (the style once, then each
 // application, a few at a time, each checked in the sandbox and sent back until it runs, and saved as soon as it
 // does). One run per look at a time.
@@ -16,15 +16,16 @@ import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';
 import type { ClaudeEffort } from '../src/agents/claude.ts';
 import type { CodexEffort } from '../src/agents/codex.ts';
-import { SHOWCASE_SIZE, normalizeApplications, showcaseDoc, specOf, type LibraryLook, type LookApplication, type LookJob, type LookJobDone, type LookJobStatus, type LookRunRequest, type LookSketch, type LookVersion } from '../src/looks/library.ts';
-import { addPrompt, addSystem, compactReasoning, mixPrompt, mixSystem, proposePrompt, proposeSystem, showcaseIndex } from '../src/looks/propose.ts';
+import { DECK_APPLICATIONS, DECK_LOOK_PICTURES, MAX_DECK_TEXT, normalizeApplications, showcaseDoc, specOf, type LibraryLook, type LookApplication, type LookDeck, type LookJob, type LookJobDone, type LookJobStatus, type LookRunRequest, type LookSketch, type LookVersion } from '../src/looks/library.ts';
+import { addPrompt, addSystem, compactReasoning, deckPrompt, deckSystem, mixPrompt, mixSystem, proposeCount, proposePrompt, proposeSystem, showcaseIndex } from '../src/looks/propose.ts';
 import { checkAnimaticCode, probeTimes, type CodeCheck } from './animatic-check.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { NodeGeminiClient } from './gemini-cli.ts';
-import { readLibraryLooks, updateLibraryLook, versionOf } from './look-library-store.ts';
+import { createLibraryLook, deleteLibraryLook, readLibraryLooks, updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readRef } from './shot-agent.ts';
 import { hold } from './busy.ts';
+import { deckLookRefs } from './slide-pictures.ts';
 import type { Activity, ActivityStatus } from '../src/storyboard/api.ts';
 import { RENDERS_DIR } from './scene-store.ts';
 
@@ -32,6 +33,20 @@ import { RENDERS_DIR } from './scene-store.ts';
 const REPAIRS = 2;
 /** Look references an application being drawn sees; the style sees them all. */
 const APP_REFS = 2;
+/** A presentation's pictures a proposal from it reads for its content, spread over the deck. */
+const DECK_PICTURES = 6;
+/** A picture among the style references, as a version keeps a deck's. */
+const REF_PICTURE = /^refs\/[\w.-]{1,200}\.(png|jpe?g|webp)$/i;
+
+/**
+ * A deck's pictures as a version keeps them: a deck just attached has a few of its pictures (spread over it)
+ * copied among the style references, since its own wait in the deck's drafts and are cleared; a deck kept with a
+ * version has its copies already.
+ */
+async function keptDeckPictures(pictures: string[] = []): Promise<string[]> {
+  const drafts = pictures.filter(p => p.startsWith('storyboards/sources/')), kept = pictures.filter(p => REF_PICTURE.test(p));
+  return [...new Set([...(drafts.length ? await deckLookRefs(drafts, DECK_PICTURES) : []), ...kept])].slice(0, DECK_PICTURES);
+}
 /** Worked examples a local model is shown per application, and the longest scene code shown as one. */
 const EXAMPLES = 2;
 const EXAMPLE_MAX = 9000;
@@ -96,7 +111,12 @@ function end(current: Live, done: { ok: boolean; error?: string; suggestion?: Lo
 
 const pictures = async (refs: string[]) => (await Promise.all(refs.map(readRef))).filter(r => r !== null);
 
-export interface ProposeInput extends LookRunRequest { look: LibraryLook; version: string; ask?: string; keep?: string[]; topics?: boolean; client?: ChatClient }
+export interface ProposeInput extends LookRunRequest {
+  look: LibraryLook; version: string; ask?: string; keep?: string[]; topics?: boolean; domain?: string;
+  /** Take every application from this presentation; its pictures are read for its content, and kept with the version. */
+  deck?: LookDeck;
+  client?: ChatClient;
+}
 
 /** Plan a draft version's showcase: its spec and its applications, around the ones the director keeps. */
 export function startPropose(input: ProposeInput): LookJob {
@@ -107,10 +127,20 @@ export function startPropose(input: ProposeInput): LookJob {
   const client = input.client ?? clientFor(input, true);
 
   hold((async () => {
+    const { deck } = input, want = proposeCount(kept.length, !!deck);
     const refs = await pictures(v.refs), index = showcaseIndex(await readLibraryLooks(), { look: look.id, version: v.id });
+    // A look read from this deck has some of its pictures as its own: those are not sent twice.
+    const deckRefs = deck ? await keptDeckPictures(deck.pictures) : [], shared = deckRefs.some(r => v.refs.includes(r));
+    const slides = await pictures(deckRefs.filter(r => !v.refs.includes(r)));
+    const images = [...refs, ...slides].map(r => r.bytes.toString('base64'));
     const messages: ChatMessage[] = [
-      { role: 'system', content: proposeSystem(!!input.topics) },
-      { role: 'user', content: proposePrompt({ name: look.name, notes: v.notes, pictures: refs.length, ask: input.ask, keep: kept, topics: input.topics, index }), ...(refs.length && { images: refs.map(r => r.bytes.toString('base64')) }) },
+      { role: 'system', content: proposeSystem(!!input.topics, input.domain, !!deck) },
+      {
+        role: 'user', content: proposePrompt({
+          name: look.name, notes: v.notes, pictures: refs.length, ask: input.ask, keep: kept, topics: input.topics, domain: input.domain, index,
+          ...(deck && { deck: { filename: deck.filename, text: deck.text, topic: deck.topic, pictures: slides.length, shared } }),
+        }), ...(images.length && { images }),
+      },
     ];
     for (let attempt = 1; attempt <= 2; attempt++) {
       Object.assign(current, { phase: 'thinking' });
@@ -122,11 +152,20 @@ export function startPropose(input: ProposeInput): LookJob {
       current.cost += reply.cost ?? 0;
       let problem: string;
       try {
-        const raw = extractJson(reply.content);
-        const made = normalizeApplications(raw, kept.map(a => a.id)).slice(0, SHOWCASE_SIZE - kept.length), spec = specOf(raw);
+        const raw = extractJson(reply.content) as { topic?: unknown };
+        // From a presentation, every application carries its topic: the one it had, else the one the model names.
+        const topic = deck && (deck.topic || (typeof raw.topic === 'string' && raw.topic.trim()) || deck.filename || 'the presentation').slice(0, 60);
+        const subject = topic || input.domain?.slice(0, 60);
+        const made = normalizeApplications(raw, kept.map(a => a.id)).slice(0, want)
+          .map(a => subject ? { ...a, domain: subject } : a), spec = specOf(raw);
         if (made.length) {
+          // The version keeps the deck's words and its pictures' copies, to propose from again as it was.
+          const from: LookDeck | undefined = deck && {
+            filename: deck.filename, text: deck.text.slice(0, MAX_DECK_TEXT), ...(deck.slides && { slides: deck.slides }),
+            ...(deckRefs.length && { pictures: deckRefs }), topic: topic || deck.filename,
+          };
           await updateLibraryLook(look.id, l => ({
-            ...l, versions: l.versions.map(x => x.id !== v.id ? x : { ...x, applications: [...kept, ...made], ...(spec && { spec }) }),
+            ...l, versions: l.versions.map(x => x.id !== v.id ? x : { ...x, applications: [...kept, ...made], ...(spec && { spec }), ...(from && { deck: from }) }),
           }));
           return end(current, { ok: true });
         }
@@ -193,6 +232,88 @@ export function startMix(input: MixInput): LookJob {
       messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: `That reply could not be used: ${problem} Reply again with JSON only, as asked.` });
     }
   })().catch(e => end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message })));
+  return publicJob(current);
+}
+
+/** A presentation's file name as a look says it. */
+const deckName = (filename: string) => filename.replace(/\.pptx$/i, '').trim().slice(0, 80);
+
+/**
+ * A new look made from a presentation, for a run to write: a few of the deck's pictures (spread over it) copied in as
+ * its own, and the deck itself kept with its version from the start, so its showcase is proposed from the deck with
+ * nothing attached again. Null when none of the deck's pictures can be read.
+ */
+export async function createDeckLook(deck: LookDeck): Promise<LibraryLook | null> {
+  const refs = await deckLookRefs(deck.pictures ?? [], DECK_LOOK_PICTURES);
+  if (!refs.length) return null;
+  const name = deckName(deck.filename);
+  const look = await createLibraryLook(`Look of ${name || 'a presentation'}`.slice(0, 80), `From the presentation${name ? ` "${name}"` : ''}.`, refs);
+  const kept: LookDeck = { ...deck, text: deck.text.slice(0, MAX_DECK_TEXT), pictures: refs };
+  return updateLibraryLook(look.id, l => ({ ...l, versions: l.versions.map(v => v.id === look.versions[0].id ? { ...v, deck: kept } : v) }));
+}
+
+export interface DeckLookInput extends LookRunRequest {
+  /** The new look, made with createDeckLook: its pictures and the deck it keeps are what the run reads. */
+  look: LibraryLook;
+  client?: ChatClient;
+}
+
+/**
+ * Write a new look read from a presentation: its name, its art direction in words (starting "From the
+ * presentation …"), its parts, and its first applications, each a moment of the deck's own content, from the deck's
+ * pictures it was made with and the deck's words. A run that fails or is stopped takes the look back: it was made
+ * for this run, and a second try makes it again.
+ */
+export function startDeckLook(input: DeckLookInput): LookJob {
+  const { look } = input, v = look.versions[0];
+  const current = begin(look, v.id, 'deck', input);
+  const client = input.client ?? clientFor(input, true);
+
+  hold((async () => {
+    const refs = await pictures(v.refs), filename = deckName(v.deck?.filename ?? '');
+    if (!refs.length) throw new Error('The presentation\'s pictures are gone.');
+    const messages: ChatMessage[] = [
+      { role: 'system', content: deckSystem },
+      { role: 'user', content: deckPrompt({ filename, pictures: refs.length, text: v.deck?.text }), images: refs.map(r => r.bytes.toString('base64')) },
+    ];
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      Object.assign(current, { phase: 'thinking' });
+      const reply = await client.chat({
+        model: input.model, messages, signal: current.controller.signal, temperature: 0.6, numCtx: 16_384, numPredict: 6_000,
+        onStatus: s => { current.phase = s === 'writing' ? 'writing' : 'thinking'; },
+        onToken: () => { current.phase = 'writing'; },
+      });
+      current.cost += reply.cost ?? 0;
+      let problem: string;
+      try {
+        const raw = extractJson(reply.content) as { name?: unknown; notes?: unknown; topic?: unknown };
+        const notes = typeof raw.notes === 'string' ? raw.notes.trim() : '', spec = specOf(raw);
+        const name = typeof raw.name === 'string' ? raw.name.trim().slice(0, 80) : '';
+        // Every application is the deck's: its topic is the subject they all come from.
+        const topic = ((typeof raw.topic === 'string' && raw.topic.trim()) || filename || 'the presentation').slice(0, 60);
+        const made = normalizeApplications(raw).slice(0, DECK_APPLICATIONS).map(a => ({ ...a, domain: topic }));
+        // A look whose applications could not be read twice is still a look: they are proposed like any other's.
+        if (notes && spec && (made.length || attempt === 2)) {
+          await updateLibraryLook(look.id, l => ({
+            ...l, ...(name && { name }),
+            versions: l.versions.map(x => x.id !== v.id ? x : {
+              ...x, notes: `${x.notes}\n\n${notes}`.trim(), spec, applications: made,
+              ...(x.deck && { deck: { ...x.deck, topic } }),
+            }),
+          }));
+          return end(current, { ok: true });
+        }
+        problem = !notes ? 'It has no notes.' : !spec ? 'Its spec has no usable family.' : 'It has no applications with a title and a brief.';
+      } catch (e) {
+        problem = (e as Error).message;
+      }
+      if (attempt === 2) throw new Error(`The look could not be used: ${problem}`);
+      messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: `That reply could not be used: ${problem} Reply again with JSON only, as asked.` });
+    }
+  })().catch(async e => {
+    await deleteLibraryLook(look.id).catch(() => undefined);
+    end(current, { ok: false, error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message });
+  }));
   return publicJob(current);
 }
 
@@ -465,7 +586,7 @@ export function lookJobStatus(look: string): LookJobStatus {
   return { job: job ? publicJob(job) : null, last };
 }
 
-const KIND_TITLE: Record<LookJob['kind'], string> = { mix: 'Mixing a look', propose: 'Planning the showcase', add: 'Adding an application', sketch: 'Drawing the showcase in 2D', teach: 'Teaching the style' };
+const KIND_TITLE: Record<LookJob['kind'], string> = { mix: 'Mixing a look', deck: 'Reading a look from a presentation', propose: 'Planning the showcase', add: 'Adding an application', sketch: 'Drawing the showcase in 2D', teach: 'Teaching the style' };
 
 /** Every run going now across looks, and how each look's last one ended, in the storyboard page's activity shape. */
 export function lookActivity(names: Map<string, string>): ActivityStatus {

@@ -3,6 +3,7 @@
 // has none of it and is prepared here first: a proposal from the engine that planned it, made against one
 // revision, shown as the plan would read with it, and kept as one revision or dropped.
 import { tr } from '../i18n/index.ts';
+import { andSpend } from '../agents/spend.ts';
 import { useEffect, useState } from 'react';
 import { planApi } from './api.ts';
 import { applyPreparation, needsPreparation, type Preparation } from './prepare.ts';
@@ -102,7 +103,7 @@ export default function Explanation({ n, doc, onRefresh, onSeek }: Props) {
     <Section n={n} title="Explanation" className="explanation-sec" tip="The things the explanation talks about, named once and shown the same way in every scene. What each scene is for is under Selected scene."
       aside={<p className="sec-meta">{doc.entities?.length ?? 0} {tr('entities ·')} {linked} {tr('of')} {doc.scenes.length} {tr('scenes linked')}</p>}>
       {proposal ? <>
-        <p className="hint">{tr('Proposed')} {when(proposal.at)} {tr('on revision')} {proposal.revision} · {proposal.guidance.engine} {proposal.guidance.model}{proposal.cost ? ` · ≈ ${usd(proposal.cost)} at API prices` : ''}{tr('. The plan as it would read with it; no word, beat or time changes.')}</p>
+        <p className="hint">{tr('Proposed')} {when(proposal.at)} {tr('on revision')} {proposal.revision} · {proposal.guidance.engine} {proposal.guidance.model}{andSpend(proposal.cost)}{tr('. The plan as it would read with it; no word, beat or time changes.')}</p>
         {stale && <p className="hint warn-text">{tr('The plan has changed since (it is at revision')} {revision}{tr('): prepare it again to keep one.')}</p>}
         <div className="actions">
           <button className="go" disabled={!!busy || stale} onClick={keep}>{busy === 'keeping' ? tr('Keeping…') : tr('Keep it')}</button>

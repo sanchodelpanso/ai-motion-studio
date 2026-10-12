@@ -8,6 +8,7 @@
 // has changed since. Notes are accepted or rejected one by one; the creator then regenerates the plan from the
 // accepted ones and keeps the result, or not, once they have seen what it changes.
 import { tr } from '../i18n/index.ts';
+import { andSpend } from '../agents/spend.ts';
 import { useCallback, useEffect, useState } from 'react';
 import { planApi, type ReviewStatus } from './api.ts';
 import { Change } from './ChangeView.tsx';
@@ -216,7 +217,7 @@ function RegenerationView({ doc, r, busy, onKeep, onDiscard }: { doc: Storyboard
   return (
     <div className={`proposal${r.kept || r.discarded ? ' settled' : ''}`}>
       <div className="field-label">
-        <span className="proposal-where">{tr('Regenerated from')} {r.notes.length} {tr('note')}{r.notes.length === 1 ? '' : 's'} · {when(r.at)} · {r.guidance.engine} {r.guidance.model}{r.cost ? ` · ≈ ${usd(r.cost)} at API prices` : ''}</span>
+        <span className="proposal-where">{tr('Regenerated from')} {r.notes.length} {tr('note')}{r.notes.length === 1 ? '' : 's'} · {when(r.at)} · {r.guidance.engine} {r.guidance.model}{andSpend(r.cost)}</span>
         {state && <span>{state}</span>}
       </div>
       <ul className="checks">{r.notes.map((n, k) => (
@@ -360,7 +361,7 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
               {review?.verdict && <span className={`badge ${VERDICT_BADGE[review.verdict]}`}>{review.verdict}</span>}
               {review?.notes && <span className="hint">{review.notes.length} {tr('note')}{review.notes.length === 1 ? '' : 's'}{review.notes.some(n => n.severity === 'must') ? ` · ${review.notes.filter(n => n.severity === 'must').length} must` : ''}{review.notes.some(n => n.accepted) ? ` · ${review.notes.filter(n => n.accepted).length} accepted` : ''}</span>}
               {review?.joins && <span className="hint">{counts.smooth ?? 0} {tr('of')} {review.joins.length} {tr('joins smooth')}{counts.weak ? ` · ${counts.weak} weak` : ''}{counts.broken ? ` · ${counts.broken} broken` : ''}</span>}
-              {review && <span className="hint">{when(review.at)} · {review.guidance.engine} {review.guidance.model}{review.cost ? ` · ≈ ${usd(review.cost)} at API prices` : ''}</span>}
+              {review && <span className="hint">{when(review.at)} · {review.guidance.engine} {review.guidance.model}{andSpend(review.cost)}</span>}
               <button className="quiet" disabled={!usable || running.includes(kind)} onClick={() => run(kind)}>{running.includes(kind) ? tr('Reviewing…') : review ? tr('Review again') : tr('Review')}</button>
             </div>
             {running.includes(kind) && <p className="hint">{tr('Reading the whole plan')}{review ? tr('; the review below is the last one') : ''}.</p>}

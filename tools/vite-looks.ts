@@ -1,6 +1,10 @@
 // The look library's API, for looks.html:
 //   GET  /api/library/looks                     every look, newest first
 //   POST /api/library/looks                     {name, notes, refs}: a new look, its v1 a draft
+//                                                {mix: [{look, version}], engine, model, effort?, ask?}: one mixed from others
+//                                                {deck: {filename, pictures, text?}, engine, model, effort?}: one read
+//                                                from a presentation: a few of its pictures (storyboards/sources/…)
+//                                                kept as its own, its first applications taken from its words (text)
 //   GET  /api/library/looks/<id>                the look with every version
 //   POST /api/library/looks/<id>/rename         {name}
 //   POST /api/library/looks/<id>/delete
@@ -8,7 +12,10 @@
 //   POST /api/library/looks/<id>/branch         {from}: a new draft made from a version
 //   POST /api/library/looks/<id>/current        {version}: the version boards take
 //   POST /api/library/looks/<id>/version-delete {version}
-//   POST /api/library/looks/<id>/propose        {version, engine, model, effort?, ask?, keep?, topics?}: plan the showcase
+//   POST /api/library/looks/<id>/propose        {version, engine, model, effort?, ask?, keep?, topics?, domain?, deck?}: plan the
+//                                                showcase; deck {filename, text, slides?, topic?, pictures?}: every
+//                                                application a moment of that presentation; its pictures (the deck's
+//                                                own, or refs/ copies a version kept) are read and kept with it
 //   POST /api/library/looks/<id>/add            {version, engine, model, effort?, domain, perspective?, ask?, app?,
 //                                                suggest?}: one more application (app: as given); on a drawn version,
 //                                                in the next version, then drawn; suggest: only planned, handed back
@@ -32,13 +39,13 @@ import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { cp, mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { MAX_FEEDBACK, MAX_LOOK_NOTES, MAX_LOOK_REFS, MAX_LOOPS, MIX_LOOKS, isDraft, normalizeApplications, type LibraryLook, type LookRunRequest } from '../src/looks/library.ts';
+import { MAX_FEEDBACK, MAX_LOOK_NOTES, MAX_LOOK_REFS, MAX_LOOPS, MIX_LOOKS, isDraft, normalizeApplications, normalizeDeck, type LibraryLook, type LookRunRequest } from '../src/looks/library.ts';
 import { MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type ShotEngine } from '../src/storyboard/api.ts';
 import type { RestyleLayer } from '../src/storyboard/types.ts';
 import { cutSession, sequenceSource, srcHasWorld } from './blender-shot-store.ts';
 import { runningShotJob, startShowcaseJob } from './shot-job.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
-import { cancelLookJob, lookActivity, lookBusy, lookJobStatus, startAdd, startMix, startPropose, startSketch, startTeach } from './look-library-job.ts';
+import { cancelLookJob, createDeckLook, lookActivity, lookBusy, lookJobStatus, startAdd, startDeckLook, startMix, startPropose, startSketch, startTeach } from './look-library-job.ts';
 import { branchVersion, createLibraryLook, deleteLibraryLook, listLibraryLooks, readLibraryLook, showcaseSource, updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 import { addClip, exportFile, finishExport, startExport } from './look-library-export.ts';
@@ -139,6 +146,13 @@ export function looksApi(): Plugin {
                 const ask = typeof b.ask === 'string' ? b.ask.slice(0, MAX_FEEDBACK).trim() : '';
                 return reply(res, 202, { look, job: startMix({ ...run, look, parents, ...(ask && { ask }) }) });
               }
+              // From a presentation: made now with a few of the deck's pictures as its own, its words and parts written by a run reading them.
+              if (b.deck !== undefined) {
+                const run = runOf(b), deck = normalizeDeck(b.deck);
+                const look = deck?.pictures?.length ? await createDeckLook(deck) : null;
+                if (!look) throw fail(400, 'None of the presentation\'s pictures can be read. Attach the presentation again.');
+                return reply(res, 202, { look, job: startDeckLook({ ...run, look }) });
+              }
               const name = text(b.name, 80, 'name').trim();
               if (!name) throw fail(400, 'Give the look a name.');
               return reply(res, 200, await createLibraryLook(name, text(b.notes ?? '', MAX_LOOK_NOTES, 'notes'), refsOf(b.refs ?? [])));
@@ -202,7 +216,9 @@ export function looksApi(): Plugin {
           if (action === 'propose') {
             const run = runOf(b), look = await readLibraryLook(id);
             const keep = Array.isArray(b.keep) ? b.keep.filter((k): k is string => typeof k === 'string') : [];
-            return reply(res, 202, startPropose({ ...run, look, version: String(b.version), ...(typeof b.ask === 'string' && { ask: b.ask.slice(0, MAX_FEEDBACK) }), keep, topics: b.topics === true }));
+            const domain = typeof b.domain === 'string' ? b.domain.slice(0, 120).trim() : '', deck = b.deck === undefined ? null : normalizeDeck(b.deck);
+            if (b.deck !== undefined && !deck) throw fail(400, 'The presentation has no words or pictures to take the applications from.');
+            return reply(res, 202, startPropose({ ...run, look, version: String(b.version), ...(typeof b.ask === 'string' && { ask: b.ask.slice(0, MAX_FEEDBACK) }), keep, topics: b.topics === true, ...(domain && { domain }), ...(deck && { deck }) }));
           }
           if (action === 'add') {
             const run = runOf(b), domain = text(b.domain, 120, 'domain').trim();

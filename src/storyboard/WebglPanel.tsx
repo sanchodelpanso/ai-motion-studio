@@ -3,6 +3,7 @@
 // beside its Canvas drawing at the same moment, with the camera free to orbit. Rerendering adds a record every time:
 // the Canvas drawing and the rerenders before stay as they are, and only the creator deletes one.
 import { tr } from '../i18n/index.ts';
+import { andSpend } from '../agents/spend.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LookRenderer } from '../look-renderer/LookRenderer.ts';
 import { MAX_WEBGL_FRAMES, sourceKey, webglApi, withAdditions, type WebglRender, type WebglSource, type WebglStatus } from '../look-renderer/renders.ts';
@@ -248,7 +249,7 @@ export default function WebglPanel({ source, doc, drawn, hashes, current, label,
           <p className="hint">
             #{shown.n}: {shown.engine} {shown.model}{shown.effort ? ` (${shown.effort})` : ''} · {shown.recipeFrom ? `recipe from #${renders.find(r => r.id === shown.recipeFrom)?.n ?? '(deleted)'}` : tr('its own recipe')}
             {scene ? ` · ${scene.repairs ? `validated after ${scene.repairs} repair${scene.repairs === 1 ? '' : 's'}` : 'validated first time'}` : ''}
-            {shown.cost ? ` · ≈ ${usd(shown.cost)} at API prices` : ''}{shown.seconds ? ` · ${took(shown.seconds)}` : ''}
+            {andSpend(shown.cost)}{shown.seconds ? ` · ${took(shown.seconds)}` : ''}
             {shown.ask ? ` · asked: “${shown.ask}”` : ''}
           </p>
           {failure && <p className="error">{tr('Could not port it:')} {failure.error}</p>}

@@ -42,6 +42,8 @@ export interface SgJob {
   kind?: 'revise' | 'look'; pid: number; theme: string; app: string; note: string; started: string; alive: boolean; tail: string[];
   /** A look being rewritten: its theme first, then one scene as its worked example. Which it is on, and whether it was stopped. */
   stage?: 'theme' | 'scene'; stopped?: boolean;
+  /** Once it has ended: when (its log's last line). */
+  ended?: number;
 }
 
 async function records(): Promise<Record<string, SgRecord>> {
@@ -67,7 +69,7 @@ async function jobs(): Promise<SgJob[]> {
     if (!job) continue;
     const going = alive(job.pid);
     if (!going && Date.now() - (await stat(file)).mtimeMs > 86_400_000) { await unlink(file).catch(() => undefined); await unlink(logFile).catch(() => undefined); continue; }
-    out.push({ ...job, alive: going, ...(job.kind === 'look' && { stage: existsSync(path.join(SG, job.theme, 'theme.json')) ? 'scene' as const : 'theme' as const }), tail: (await readFile(logFile, 'utf8').catch(() => '')).split('\n').map(l => l.trimEnd()).filter(Boolean).slice(-6) });
+    out.push({ ...job, alive: going, ...(!going && { ended: (await stat(logFile).catch(() => null))?.mtimeMs ?? Date.parse(job.started) }), ...(job.kind === 'look' && { stage: existsSync(path.join(SG, job.theme, 'theme.json')) ? 'scene' as const : 'theme' as const }), tail: (await readFile(logFile, 'utf8').catch(() => '')).split('\n').map(l => l.trimEnd()).filter(Boolean).slice(-6) });
   }
   return out.sort((a, b) => b.started.localeCompare(a.started));
 }
@@ -83,7 +85,18 @@ export function sgApi(): Plugin {
         if (url === '/api/dev/sg' && req.method === 'GET') {
           return reply(res, 200, { reviews: await reviews(), records: await records(), jobs: await jobs(), batch: await json(path.join(RENDERS, 'batch.json'), null) });
         }
-        if (url === '/api/dev/sg/looks' && req.method === 'GET') return reply(res, 200, { graph: await graphLooks(), jobs: (await jobs()).filter(j => j.kind === 'look') });
+        if (url === '/api/dev/sg/looks' && req.method === 'GET') {
+          const graph = await graphLooks(), about: Record<string, { objects: string[]; scenes: string[]; sheets: string[] }> = {};
+          // What each graph look holds, to show: its objects, the scenes drawn in it, and the sheets comparing each object with the original.
+          for (const id of graph) {
+            const theme = await json<Theme | null>(path.join(SG, id, 'theme.json'), null);
+            about[id] = {
+              objects: Object.keys(theme?.prefabs ?? {}), scenes: (await readdir(path.join(SG, id, 'scenes')).catch(() => [] as string[])).filter(f => f.endsWith('.json') && !f.includes('@')).map(f => f.slice(0, -5)),
+              sheets: (await readdir(path.join(RENDERS, id)).catch(() => [] as string[])).filter(f => /^theme(-\d+)?\.jpg$/.test(f)).sort().map(f => `/renders/sg/${id}/${f}`),
+            };
+          }
+          return reply(res, 200, { graph, about, jobs: (await jobs()).filter(j => j.kind === 'look') });
+        }
         if (req.method !== 'POST') return next();
         const body = JSON.parse((await readBody(req)) || '{}') as { theme?: string; scene?: string; app?: string; decision?: string; note?: string; look?: string; version?: string; board?: string; name?: string };
         if (url === '/api/dev/sg/rewrite-look') return rewriteLook(res, String(body.look ?? ''), String(body.version ?? ''));

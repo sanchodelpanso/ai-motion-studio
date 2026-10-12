@@ -4,9 +4,9 @@
 // id alone is taken from the plan as it is, so a scene no note touches cannot drift. Nothing on the board changes
 // until the creator has looked at the regenerated plan and kept it, as one revision.
 import { planChanges, retime, spokenSeconds } from './edit.ts';
-import { boardPrompt, normalizeBoard, sceneForPrompt, type BoardRequest } from './generate.ts';
+import { boardPrompt, lengthCeiling, lengthOf, normalizeBoard, sceneForPrompt, type BoardRequest } from './generate.ts';
 import type { ReviewNote } from './specialists.ts';
-import { anchoredTimes, durationOf, type GuidanceStamp, type SceneChange, type StoryboardDoc, type StoryScene } from './types.ts';
+import { anchoredTimes, durationOf, timecode, type GuidanceStamp, type SceneChange, type StoryboardDoc, type StoryScene } from './types.ts';
 
 /** The parts of a board a regeneration may change: the plan itself, none of what was produced from it. */
 export const PLAN_FIELDS = ['title', 'kicker', 'lede', 'legend', 'categories', 'chapters', 'entities', 'production'] as const;
@@ -54,6 +54,9 @@ export function planForPrompt(doc: StoryboardDoc) {
 /** The request: the brief, the plan as it is, the notes to apply and what the reply looks like. */
 export function regeneratePrompt(request: BoardRequest, doc: StoryboardDoc, notes: SentNote[], extra?: string): string {
   const name = (id: string) => `"${id}"`;
+  // Notes add words one by one; the revision is where they have to fit the length together.
+  const length = doc.brief && lengthOf(doc, doc.brief.minutes);
+  const fits = !length ? '' : `\n- Length: the brief asks for ${timecode(length.asked)} and the plan runs ${timecode(doc.duration)} as it is timed, with ${length.words} words of narration. The revised plan runs no longer than ${timecode(lengthCeiling(doc))}: where a note adds words, a pause or a scene, cut as much from what the objective can best do without${length.tooLong ? ', and where the notes allow, make it shorter' : ''}. A creator instruction about the length comes before this.`;
   return [
     boardPrompt(request),
     `THE PLAN AS IT IS (in your own form; scene ids and narration part ids are kept from it)\n${JSON.stringify(planForPrompt(doc))}`,
@@ -76,7 +79,7 @@ Apply the creator instructions and every accepted note above, and change nothing
 - In a scene you change, keep the id of every narration part you keep or reword ({"id": "m3", "say": "…"}); a new sentence is a plain string. "says" in beats and type is a part id, or the index of a new item in the scene's narration list.
 - A new scene is written in full in the planner's form, with an id no scene has; give it a chapter from "chapters" and entities from "entities" (send either whole if you add to it).
 - Every number and fact stays correct and agrees with the brief: work out any arithmetic you touch, and keep values the same where scenes show the same example.
-- When a note cannot be applied as written, apply its intent as far as the brief allows, or leave it and say why in "applied" with "done": false.`,
+- When a note cannot be applied as written, apply its intent as far as the brief allows, or leave it and say why in "applied" with "done": false.${fits}`,
   ].filter(Boolean).join('\n\n');
 }
 
@@ -92,7 +95,8 @@ export function planPart(doc: Pick<StoryboardDoc, (typeof PLAN_FIELDS)[number] |
 /**
  * The reply as a revised plan of `doc`: scenes named by id alone are taken as they are; changed ones keep the time
  * they had beyond their words, with their cues laid on the parts they land with; new ones are timed by their
- * words. What cannot be used is listed, for one more try.
+ * words. What cannot be used is listed, for one more try; a revision that only runs too long comes with its plan,
+ * so the second try is not lost over it.
  */
 export function readRegeneration(raw: unknown, doc: StoryboardDoc, notes: number): { plan?: PlanPart; applied: Regeneration['applied']; changes: SceneChange[]; errors: string[] } {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>, errors: string[] = [];
@@ -150,5 +154,8 @@ export function readRegeneration(raw: unknown, doc: StoryboardDoc, notes: number
   const plan = planPart({ ...doc, ...fields, scenes: timed, duration });
   const changes = planChanges({ ...doc, ...planPart(doc) }, { ...doc, ...plan });
   if (!changes.length) return { applied, changes, errors: ['The revised plan is the same as the plan: apply the notes.'] };
+  if (duration > lengthCeiling(doc) + 0.05) {
+    return { plan, applied, changes, errors: [`The revised plan runs ${timecode(duration)}, ${Math.round(duration - doc.duration)} s longer than the plan it revises, and the brief asks for ${timecode(doc.brief!.minutes * 60)}: apply the notes in no more time than ${timecode(lengthCeiling(doc))}, cutting as much as you add.`] };
+  }
   return { plan, applied, changes, errors: [] };
 }

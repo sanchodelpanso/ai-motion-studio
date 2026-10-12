@@ -6,7 +6,8 @@ import type { SgJob } from '../../tools/vite-sg.ts';
 const json = async <T>(r: Response): Promise<T> => { const body = await r.json(); if (!r.ok) throw new Error(body.error ?? r.statusText); return body as T; };
 const post = (url: string, body: unknown) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
-export interface GraphLooks { graph: string[]; jobs: SgJob[] }
+/** `about`: per graph look, its objects, the scenes drawn in it, and the pictures comparing each object with the original. */
+export interface GraphLooks { graph: string[]; about?: Record<string, { objects: string[]; scenes: string[]; sheets: string[] }>; jobs: SgJob[] }
 export const graphId = (look: string, version: string) => `${look}-${version}`;
 
 export const sgLooksApi = {

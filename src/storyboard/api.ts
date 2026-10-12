@@ -1,4 +1,5 @@
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
+import type { Spend } from '../agents/spend.ts';
 import type { VisualReviewRun, VisualReviewStatus } from './animatic-review.ts';
 import type { TagGenerateRequest, TagGeneration, TagScore, TagScoreRequest } from './tag-explorer.ts';
 // The storyboard page's side of /api/storyboards and /api/shots. A shot is built by an agent in the dev
@@ -128,6 +129,8 @@ export interface Activity {
   summary?: string;
   seconds?: number;
   cost?: number;
+  /** The tokens its model calls used and the plan's meters, where the job reports them. */
+  usage?: Spend;
   /** Its latest lines: what it has been doing, oldest first. */
   log?: string[];
   /** Its model calls made outside the API process are the ones whose source names this (a look's graph id). */
@@ -442,8 +445,11 @@ export interface BriefSuggestRequest {
   effort?: string;
 }
 
-/** New points only, none of the creator's own again; facts are taken as supplied until the creator checks them. */
-export interface BriefSuggestion extends BriefPoints { engine: string; model: string; seconds: number; cost?: number }
+/**
+ * New points only, none of the creator's own again; facts are taken as supplied until the creator checks them. With
+ * no description and a presentation attached, `topic` is what the video explains, read from the deck.
+ */
+export interface BriefSuggestion extends BriefPoints { topic?: string; engine: string; model: string; seconds: number; cost?: number }
 
 export interface BoardJob {
   id: string;
@@ -715,8 +721,9 @@ export interface Look2DJob {
   pausing?: boolean;
   /** Whether it can be paused and continued (a try, more scenes, the whole video; not a note fix or connecting cuts). */
   resumable: boolean;
-  /** Spent so far, at API prices. */
+  /** Spent so far, at API prices; and the tokens and the plan's meters. */
   cost?: number;
+  usage?: Spend;
 }
 
 /** A model call in hand: what it is doing, how much it has thought or written in this turn, and which try it is. */
@@ -748,6 +755,7 @@ export interface Look2DPaused {
   failed: AnimaticFailure[];
   log: Look2DLogLine[];
   cost?: number;
+  usage?: Spend;
 }
 
 export interface Look2DDone {
@@ -761,6 +769,7 @@ export interface Look2DDone {
   drawn: number;
   failed: AnimaticFailure[];
   cost?: number;
+  usage?: Spend;
   error?: string;
 }
 

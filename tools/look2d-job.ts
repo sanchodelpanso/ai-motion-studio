@@ -13,6 +13,7 @@ import path from 'node:path';
 import type { Look2DDone, Look2DJob, Look2DPaused, Look2DRequest, ShotEngine } from '../src/storyboard/api.ts';
 import { ANIMATIC_SYSTEM, connectPrompt, extractCode, repairCodePrompt, scenePrompt, stylePrompt, transitionOf } from '../src/storyboard/animatic.ts';
 import { DIRECTOR_SYSTEM, directionRepairPrompt, directorPrompt, readDirection, vocabularyLines, type Direction } from '../src/storyboard/direction.ts';
+import { addSpend, mergeSpend, type Spend } from '../src/agents/spend.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { contentHash, contentParts } from '../src/storyboard/mock-plan.ts';
 import { beatsOf, durationOf, earlierDrawings, noteWork, openNotes, pad2, type Look2D, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
@@ -53,14 +54,15 @@ const LOG_LINES = 60;
 const PAUSE = Symbol('paused');
 
 /** `cost` is this run's own; `before` what the runs it carries on from spent. */
-interface Live extends Look2DJob { controller: AbortController; cost: number; before: number; limit?: string }
+/** `spent` likewise: this run's tokens; `usage` (what the page sees) has the earlier runs' with them. */
+interface Live extends Look2DJob { controller: AbortController; cost: number; before: number; limit?: string; spent?: Spend; spentBefore?: Spend }
 
 const jobs = new Map<string, Live>();
 const lasts = new Map<string, Look2DDone>();
 
-const publicJob = ({ controller: _, before, limit: __, ...j }: Live): Look2DJob => ({
+const publicJob = ({ controller: _, before, limit: __, spent, spentBefore, ...j }: Live): Look2DJob => ({
   ...j, drawing: [...j.drawing], done: [...j.done], failed: [...j.failed], plan: [...j.plan], log: [...j.log],
-  live: Object.fromEntries(Object.entries(j.live).map(([k, v]) => [k, { ...v }])), ...(before + j.cost > 0 ? { cost: before + j.cost } : { cost: undefined }),
+  live: Object.fromEntries(Object.entries(j.live).map(([k, v]) => [k, { ...v }])), ...(before + j.cost > 0 ? { cost: before + j.cost } : { cost: undefined }), usage: mergeSpend(spentBefore, spent),
 });
 
 // A run's record, on disk while it goes and after it ends with work left: what it was asked (its request, in a file
@@ -118,7 +120,7 @@ export interface Look2DJobInput extends Look2DRequest {
   doc: StoryboardDoc;
   client?: ChatClient;
   /** Carrying on a run that ended with work left: what it was, and how far it got. */
-  resume?: Pick<Look2DPaused, 'kind' | 'done' | 'log' | 'cost'>;
+  resume?: Pick<Look2DPaused, 'kind' | 'done' | 'log' | 'cost' | 'usage'>;
 }
 
 /** A scene's brief from its canvas prompt: what it shows and how it is directed, without the canvas parts. */
@@ -190,7 +192,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     id: newId(), board: doc.id, look: look.id, name: look.name, kind, engine: input.engine, model: input.model, started: Date.now(),
     phase: plan[0], scenes: doc.scenes.filter(s => before.includes(s.id) || ids.includes(s.id)).map(s => s.id), drawing: [], done: before, failed: [], repairs: 0,
     plan, live: {}, log: [...(input.resume?.log ?? [])], resumable: kind === 'try' || kind === 'produce' || kind === 'draw',
-    controller: new AbortController(), cost: 0, before: input.resume?.cost ?? 0,
+    controller: new AbortController(), cost: 0, before: input.resume?.cost ?? 0, ...(input.resume?.usage && { spentBefore: input.resume.usage }),
     ...(kind === 'try' && input.next?.length && { queued: input.next.length }),
   };
   jobs.set(doc.id, current);
@@ -204,7 +206,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
   const record = (status: RunRecord['status'], why: Look2DPaused['why'] = 'interrupted', reason?: string): RunRecord => ({
     id: current.id, board: doc.id, look: look.id, name: look.name, kind, engine: input.engine, model: input.model, started: current.started, at: Date.now(), why,
     ...(reason && { reason }), phase: current.phase, plan, scenes: [...current.scenes], done: [...current.done], failed: [...current.failed], log: [...current.log],
-    ...(current.before + current.cost > 0 && { cost: current.before + current.cost }), status, pid: process.pid,
+    ...(current.before + current.cost > 0 && { cost: current.before + current.cost }), ...(mergeSpend(current.spentBefore, current.spent) && { usage: mergeSpend(current.spentBefore, current.spent) }), status, pid: process.pid,
   });
   const persist = () => { if (current.resumable && jobs.get(doc.id) === current) void keepRecord(record('running')); };
   /** A line in the run's log: what the page shows under its progress. */
@@ -229,7 +231,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
         onStatus: status => { set(status, 0); req.onStatus?.(status); },
         onThinking: (delta, text) => { set('thinking', delta.length); req.onThinking?.(delta, text); },
         onToken: (delta, text) => { set('writing', delta.length); req.onToken?.(delta, text); },
-      });
+      }).then(reply => { current.spent = addSpend(current.spent, reply); return reply; });
     },
   });
   if (current.resumable) {
@@ -246,7 +248,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
   const finish = (done: Pick<Look2DDone, 'ok' | 'error'>, kept?: { why: Look2DPaused['why']; reason?: string }) => {
     const held = kept && current.resumable ? kept : undefined;
     if (held?.why === 'paused' || held?.why === 'limit' || held?.why === 'stopped') lasts.delete(doc.id);
-    else lasts.set(doc.id, { id: current.id, board: doc.id, look: look.id, kind, finished: Date.now(), seconds: (Date.now() - current.started) / 1000, drawn: current.done.length, failed: [...current.failed], ...(current.cost && { cost: current.cost }), ...done });
+    else lasts.set(doc.id, { id: current.id, board: doc.id, look: look.id, kind, finished: Date.now(), seconds: (Date.now() - current.started) / 1000, drawn: current.done.length, failed: [...current.failed], ...(current.cost && { cost: current.cost }), ...(current.spent && { usage: current.spent }), ...done });
     current.live = {};
     if (held) void keepRecord(record('ended', held.why, held.reason)); else void dropRecord(doc.id);
     jobs.delete(doc.id);
@@ -531,7 +533,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     try { await run(); } catch (e) { if (e === PAUSE) paused = true; else thrown = e as Error; }
     const stopped = current.controller.signal.aborted;
     // What it spent is the look's, however it ended.
-    if (current.cost) await save(l => ({ ...l, cost: (l.cost ?? 0) + current.cost })).catch(() => undefined);
+    if (current.cost || current.spent) await save(l => ({ ...l, ...(current.cost && { cost: (l.cost ?? 0) + current.cost }), ...(current.spent && { usage: mergeSpend(l.usage, current.spent) }) })).catch(() => undefined);
     const left = current.scenes.filter(id => !current.done.includes(id)).length, at = `${current.done.length} of ${current.scenes.length} scenes drawn`;
     if (thrown) {
       const message = thrown.message, limited = !stopped && isLimit(message);
@@ -584,7 +586,7 @@ export async function resumeLook2DJob(board: string, engine?: { engine: ShotEngi
   return startLook2DJob({
     ...asked, ...(engine ?? {}), doc, ...(client && { client }),
     ...(there ? { look: was.look, source: undefined, scenes: was.kind === 'produce' ? asked.scenes : left } : {}),
-    resume: { kind: was.kind, done: was.done, log: was.log, ...(was.cost && { cost: was.cost }) },
+    resume: { kind: was.kind, done: was.done, log: was.log, ...(was.cost && { cost: was.cost }), ...(was.usage && { usage: was.usage }) },
   });
 }
 

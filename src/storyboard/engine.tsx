@@ -336,11 +336,12 @@ export function EngineMenu() {
 }
 
 /** What a run will use, in place of a picker beside each action; it is changed in the top bar. */
-export function EngineNote({ choice, engines }: { choice: EngineChoice; engines?: readonly ShotEngine[] }) {
+/** quiet: only what stops the run is said (the engine signed out, limited, too old), not which engine it runs on. */
+export function EngineNote({ choice, engines, quiet }: { choice: EngineChoice; engines?: readonly ShotEngine[]; quiet?: boolean }) {
   const { connection } = choice.picker, allowed = !engines || engines.includes(choice.engine);
   return (
     <>
-      <p className="hint engine-note">{tr('Runs on')} {describe(choice)} {tr('· change it in the top bar')}</p>
+      {!quiet && <p className="hint engine-note">{tr('Runs on')} {describe(choice)} {tr('· change it in the top bar')}</p>}
       {!allowed && <p className="error">{tr('This run can\'t use')} {ENGINE_LABEL[choice.engine]}{tr('. Pick')} {engines!.map(e => ENGINE_LABEL[e]).join(' or ')} {tr('in the top bar.')}</p>}
       {choice.picker.claudeTooOld && <p className="error">{tr('This Claude Code is too old for')} {choice.model}{tr('. Update it, or pick another model in the top bar.')}</p>}
       {['down', 'missing', 'login', 'limited'].includes(connection.state) && <p className="error">{ENGINE_LABEL[choice.engine]} {connection.state === 'login' ? tr('is signed out') : connection.state === 'limited' ? tr('is out of allowance') : tr('is unavailable')}{connection.error ? `: ${connection.error}` : ''}</p>}

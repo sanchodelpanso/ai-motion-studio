@@ -13,6 +13,7 @@ import { OllamaClient } from '../src/agents/ollama.ts';
 import { earlierVideos } from './learning.ts';
 import { explainFailure } from './limits.ts';
 import { hold } from './busy.ts';
+import { slidePictureKey, slidePictures } from './slide-pictures.ts';
 
 /** Suggesting is a short reply: a fast model, so the form fills in while the creator is still on it. */
 export const SUGGEST_ENGINE = { engine: 'claude', model: 'sonnet', effort: 'low' } as const;
@@ -33,9 +34,15 @@ Each point is one short sentence of at most 140 characters, plain text, without 
 The creator's points so far are given. They are theirs: never repeat, reword or contradict one; add only what is missing. A section that already has what it needs gets an empty list.
 Scale to the length: a 1-minute video introduces one or two new things; an 8-minute one can introduce more.`;
 
+/** The description is not written yet: the presentation is all there is to go on. */
+const fromDeck = (r: Pick<BriefSuggestRequest, 'topic' | 'presentation'>) => r.topic.trim().length < 8 && !!r.presentation;
+
+/** What the reply also says when the description comes from the deck. */
+const TOPIC_TASK = `The creator has not described the video yet: the attached presentation is what it explains. Add "topic" to the JSON: what the video explains, in one to three sentences, as the creator would describe it (its subject, the argument it makes and where it ends up), in the language the points are written in. Take the points from the presentation too.`;
+
 const listOf = (items: string[]) => items.length ? items.map(x => `- ${x}`).join('\n') : '- (none yet)';
 
-function userPrompt(r: BriefSuggestRequest, earlier: { title: string; objective: string }[]) {
+export function userPrompt(r: BriefSuggestRequest, earlier: { title: string; objective: string }[], pictures?: { count: number; key: string }) {
   const c = r.current;
   const isUk = r.language?.trim() && /ukrainian|українськ|ukr/i.test(r.language.trim());
   const langPrompt = isUk
@@ -44,7 +51,8 @@ function userPrompt(r: BriefSuggestRequest, earlier: { title: string; objective:
       ? `LANGUAGE: Write all suggested points in ${r.language.trim()}.`
       : '';
   return [
-    `WHAT THE VIDEO EXPLAINS: ${r.topic.trim()}`,
+    fromDeck(r) ? `WHAT THE VIDEO EXPLAINS: not described yet. ${TOPIC_TASK}` : `WHAT THE VIDEO EXPLAINS: ${r.topic.trim()}`,
+    pictures && `THE PRESENTATION'S PICTURES: the ${pictures.count} pictures attached are its slides' pictures (${pictures.key}). Where a slide's words are few, its content is in its picture: read it there.`,
     r.presentation && `ATTACHED POWERPOINT PRESENTATION ("${r.presentation.filename}", ${r.presentation.slideCount} slides):\n${r.presentation.summaryText}\n\nUse this presentation to formulate relevant audience points, prerequisites, new concepts, objective, and facts.`,
     `AUDIENCE: ${r.audience?.trim() || 'not named: infer it from the description'}`,
     `LENGTH: ${r.minutes} minute${r.minutes === 1 ? '' : 's'}`,
@@ -103,7 +111,9 @@ export function suggestErrors(raw: unknown): string[] {
   const r = raw as Partial<BriefSuggestRequest>, c = r?.current;
   if (!r || typeof r !== 'object') return ['A request is an object.'];
   const errors: string[] = [];
-  if (typeof r.topic !== 'string' || r.topic.trim().length < 8) errors.push('Say what the video explains, in a sentence or two, first.');
+  const deck = r.presentation as Partial<BriefSuggestRequest['presentation']> | undefined;
+  if (deck !== undefined && !(deck && typeof deck.filename === 'string' && typeof deck.summaryText === 'string' && Array.isArray(deck.slides))) errors.push('The presentation is the one attached: {filename, slideCount, slides, summaryText}.');
+  if (typeof r.topic !== 'string' || (r.topic.trim().length < 8 && !deck)) errors.push('Say what the video explains, in a sentence or two, or attach a presentation, first.');
   else if (r.topic.length > MAX_TOPIC_CHARS) errors.push(`What the video explains is at most ${MAX_TOPIC_CHARS} characters.`);
   if (!(typeof r.minutes === 'number' && r.minutes > 0 && r.minutes <= 20)) errors.push('The length is a number of minutes.');
   if (r.audience !== undefined && (typeof r.audience !== 'string' || r.audience.length > MAX_BRIEF_CHARS)) errors.push('The audience is a name.');
@@ -125,15 +135,23 @@ export function suggestBrief(request: BriefSuggestRequest): Promise<BriefSuggest
     else client = new NodeClaudeClient((request.effort ?? 'medium') as any);
 
     const started = Date.now();
-    const messages: ChatMessage[] = [{ role: 'system', content: SYSTEM }, { role: 'user', content: userPrompt(request, await earlierVideos(request.buildsOn)) }];
+    // A deck's content is often in its pictures: they go along, as they do to the planner (not to a local model).
+    const slides = request.engine === 'ollama' || !request.presentation ? { images: [], slides: [] } : await slidePictures(request.presentation, 8);
+    const seen = slides.images.length ? { count: slides.images.length, key: slidePictureKey(slides.slides) } : undefined;
+    const messages: ChatMessage[] = [
+      { role: 'system', content: SYSTEM },
+      { role: 'user', content: userPrompt(request, await earlierVideos(request.buildsOn), seen), ...(slides.images.length && { images: slides.images }) },
+    ];
     let cost = 0;
     try {
       for (let attempt = 0; ; attempt++) {
         const reply = await client.chat({ model: request.model, messages, temperature: 0.4, numCtx: 8_192, numPredict: 4_000 });
         cost += reply.cost ?? 0;
         try {
-          const points = suggestedPoints(extractJson(reply.content), request.current);
-          return { ...points, engine: request.engine, model: request.model, seconds: (Date.now() - started) / 1000, ...(cost && { cost }) };
+          const raw = extractJson(reply.content) as { topic?: unknown };
+          const points = suggestedPoints(raw, request.current);
+          const topic = fromDeck(request) && typeof raw.topic === 'string' ? raw.topic.trim().slice(0, MAX_TOPIC_CHARS) : '';
+          return { ...points, ...(topic && { topic }), engine: request.engine, model: request.model, seconds: (Date.now() - started) / 1000, ...(cost && { cost }) };
         } catch (e) {
           if (attempt >= 1) throw fail(422, `The suggestions could not be read: ${(e as Error).message}`);
           messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: 'Reply with only the JSON object asked for: {"knows": [...], "newTo": [...], "about": [...], "objective": [...], "facts": [{"statement": ..., "source": ...}]}.' });

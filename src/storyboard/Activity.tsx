@@ -2,6 +2,7 @@
 // running now and how each kind of work last ended, notes when work starts or ends (work no button on this page
 // started too), and a dot in the tab's title while anything runs.
 import { tr } from '../i18n/index.ts';
+import { spendLine } from '../agents/spend.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { boardApi, type Activity, type ActivityStatus } from './api.ts';
 import { took, usd } from './run-state.tsx';
@@ -157,7 +158,7 @@ function Running({ a, doc, now }: { a: Activity; doc: StoryboardDoc | null; now:
 }
 
 function Finished({ a, doc, now }: { a: Activity; doc: StoryboardDoc | null; now: number }) {
-  const tone = toneOf(a), line = [a.summary?.replace(/\.$/, ''), a.ok && progressLine(a, doc), a.seconds !== undefined && `took ${took(a.seconds)}`, a.cost && `≈ ${usd(a.cost)}`].filter(Boolean).join(' · ');
+  const tone = toneOf(a), line = [a.summary?.replace(/\.$/, ''), a.ok && progressLine(a, doc), a.seconds !== undefined && `took ${took(a.seconds)}`, spendLine(a.cost, a.usage)].filter(Boolean).join(' · ');
   return <li className={`activity-item ${tone}`}>
     <div className="activity-head"><i className="mark" aria-hidden="true">{a.paused ? 'Ⅱ' : tone === 'ok' ? '✓' : tone === 'warn' ? '!' : '✗'}</i><b>{a.title}</b><span className="mono">{a.finished ? ago(now - a.finished) : ''}</span></div>
     {line && <p className="hint">{line}</p>}

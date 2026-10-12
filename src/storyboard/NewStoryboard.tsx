@@ -5,9 +5,11 @@
 // their place. The planning runs in the API process, so it carries on if the page is closed or reloaded; the page
 // follows it and opens the storyboard when it is saved. Its mock is sketched only when the creator asks, in the Sketch tab.
 import { Brand, SettingsMenu } from './AppChrome.tsx';
+import { andSpend } from '../agents/spend.ts';
 import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent } from 'react';
 import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
+import DeckLook from '../looks/DeckLook.tsx';
 import LookPreview from '../looks/LookPreview.tsx';
 import { boardApi, newBoardApi, type BoardDone, type BoardJob, type BriefPoints, type BriefSuggestion, type PresentationAttachment, type StoryboardSummary } from './api.ts';
 import { ENGINE_LABEL, EngineMenu, EngineNote, store, useEngine } from './engine.tsx';
@@ -303,9 +305,10 @@ function PointSection({ section, points, disabled, dragging, onDrag, setPoints }
 
 /**
  * The look library as a grid of previews; one look is picked to try the video in first. The list is read again when
- * the page is back in view, so a look mixed in the library meanwhile is there to pick.
+ * the page is back in view, so a look mixed in the library meanwhile is there to pick, and when `fresh` changes:
+ * a look was made from here.
  */
-function LookPicks({ picked, disabled, onChange }: { picked: Draft['looks']; disabled: boolean; onChange(change: (picked: Draft['looks']) => Draft['looks']): void }) {
+function LookPicks({ picked, disabled, fresh, onChange }: { picked: Draft['looks']; disabled: boolean; fresh: number; onChange(change: (picked: Draft['looks']) => Draft['looks']): void }) {
   const [looks, setLooks] = useState<LibraryLookSummary[] | null>(null);
   const [hovered, setHovered] = useState('');
   useEffect(() => {
@@ -318,7 +321,7 @@ function LookPicks({ picked, disabled, onChange }: { picked: Draft['looks']; dis
     const back = () => { if (document.visibilityState === 'visible') load(); };
     document.addEventListener('visibilitychange', back);
     return () => document.removeEventListener('visibilitychange', back);
-  }, []);
+  }, [fresh]);
   if (!looks) return <p className="hint">{tr('Loading the look library…')}</p>;
   if (!looks.length) return <p className="hint">{tr('No looks in the library yet.')} <a href="/looks.html">{tr('Make one')}</a>{tr(', or choose a look on the board later.')}</p>;
   return (
@@ -362,6 +365,8 @@ export default function NewStoryboardPage() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   // Writing needs no tools, so any local model will do.
   const choice = useEngine({ tools: false });
+  /** Counts the looks made from here, for the picks to read the library again. */
+  const [looksMade, setLooksMade] = useState(0);
   const state = useBoardJob(useCallback((name: string) => { location.href = `/storyboard.html?board=${encodeURIComponent(name)}`; }, []));
   const { job, last } = state;
 
@@ -429,6 +434,8 @@ export default function NewStoryboardPage() {
         ...all, knows: [...all.knows, ...ai(s.knows)], newTo: [...all.newTo, ...ai(s.newTo)], about: [...all.about, ...ai(s.about)], objective: [...all.objective, ...ai(s.objective)],
         facts: [...all.facts, ...s.facts.map(f => point(f.statement, { ...(f.source && { source: f.source }), checked: false, ai: true }))],
       }));
+      // Described from the deck: the creator's to edit, and kept if they wrote one meanwhile.
+      if (s.topic) setDraft(d => d.topic.trim().length < 8 ? { ...d, topic: s.topic! } : d);
       setSuggested(s);
     } catch (e) { setError((e as Error).message); }
     finally { setSuggesting(null); }
@@ -673,18 +680,19 @@ export default function NewStoryboardPage() {
                 </div>
               </div>
               <div className="new-suggest">
-                <button type="button" className="go" disabled={!topicReady || busy || suggesting !== null || !choice.ready} onClick={suggest}>
+                <button type="button" className="go" disabled={(!topicReady && !draft.presentation) || busy || suggesting !== null || !choice.ready} onClick={suggest}>
                   {suggesting !== null ? `Filling in… ${clock((now - suggesting) / 1000)}` : tr('✦ Fill in with AI')}
                 </button>
                 <p className="hint">
                   {suggesting !== null ? `${ENGINE_LABEL[choice.engine]} ${choice.model} ` + tr('is writing what they know, what is new to them, about them, the objective and the facts.')
-                    : !topicReady ? tr('Describe the video first, then let AI suggest the points below.')
+                    : !topicReady && draft.presentation ? `${ENGINE_LABEL[choice.engine]} ${choice.model} ` + tr('describes the video from the attached presentation and suggests the points below. Your own points stay; its points are marked ✦.')
+                    : !topicReady ? tr('Describe the video or attach a presentation first, then let AI suggest the points below.')
                       : `${ENGINE_LABEL[choice.engine]} ${choice.model} ` + tr('suggests what they know, what is new to them, about them, the objective and facts from the description. Your own points stay; its points are marked ✦.')}
                 </p>
               </div>
               {suggested && suggesting === null && (
                 <p className="hint" role="status">
-                  {added ? `Added ${added} suggestion${added === 1 ? '' : 's'}` : tr('Nothing to add: the brief already has what it needs')} {tr('in')} {took(suggested.seconds)}{suggested.cost ? ` · ≈ ${usd(suggested.cost)} at API prices` : ''}{tr('. Suggested facts are taken as supplied until you tick ✓.')}
+                  {suggested.topic ? `${tr('Described the video from the presentation.')} ` : ''}{added ? `Added ${added} suggestion${added === 1 ? '' : 's'}` : tr('Nothing to add: the brief already has what it needs')} {tr('in')} {took(suggested.seconds)}{andSpend(suggested.cost)}{tr('. Suggested facts are taken as supplied until you tick ✓.')}
                 </p>
               )}
               {!!suggestions && (
@@ -720,7 +728,9 @@ export default function NewStoryboardPage() {
               <p className="hint">{tr('The plan and its mock stay plain. The look you pick comes first in Look & style and in the 2D animatic.')}</p>
               <p className="new-look-mix">{tr('One look per video. To use two or three looks together, mix them into a new look in the Looks library, then pick the mix here.')}{' '}
                 <a href={`/looks.html?mix=${draft.looks[0]?.look ?? ''}`} target="_blank" rel="noreferrer">{tr('Mix looks in the library')}</a></p>
-              <LookPicks picked={draft.looks} disabled={busy} onChange={setLooks} />
+              <DeckLook presentation={draft.presentation} choice={choice} disabled={busy} then={tr('It is picked for this video.')}
+                onMade={look => { setLooks(() => [{ look: look.id, version: look.versions[0].id }]); setLooksMade(n => n + 1); }} />
+              <LookPicks picked={draft.looks} disabled={busy} fresh={looksMade} onChange={setLooks} />
               <div className="vfield">
                 <span className="field-label">{tr('Produce in')}<span>{tr('Optional · decides what the visual direction can do; the plan is the same either way')}</span></span>
                 <div className="seg-btns" role="radiogroup" aria-label={tr('Produce in')}>

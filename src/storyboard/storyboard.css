@@ -627,6 +627,8 @@ body.sb-body #root { height: auto; min-height: 100%; }
 /* The look library, from a storyboard's Look section: a strip of looks with previews. */
 .sb .library-looks { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
 .sb .library-strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+.sb .deck-look { display: flex; flex-direction: column; gap: 6px; }
+.sb .deck-look .hint { flex: 1 1 260px; margin: 0; }
 .sb .library-look { flex: 0 0 300px; display: flex; flex-direction: column; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .sb .library-look.on { border-color: var(--cyan); }
 .sb .library-previews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; min-height: 52px; }
@@ -2250,3 +2252,49 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .run-tail { margin: 0; }
 .sb .run-tail li { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
 @media (max-width: 760px) { .sb .run-buttons { margin-left: 0; } }
+.sb .settings-check { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--text); cursor: pointer; }
+.sb .settings-check input { margin-top: 2px; }
+.sb .settings-check span { display: grid; gap: 2px; }
+.sb .settings-check small { font-size: 11px; color: var(--muted); }
+.sb .run-panel.result.ok { border-color: color-mix(in oklab, var(--ok) 45%, var(--line)); }
+.sb .run-head .mark.ok { color: var(--ok); }
+.sb .run-panel.held.failed .run-head .mark { color: var(--err); }
+.sb .looks2d-will { margin: 0; padding: 10px 12px; border-left: 3px solid var(--cyan); background: var(--panel); border-radius: 0 6px 6px 0; font-size: 13px; color: var(--soft); }
+.sb .looks2d-will b { color: var(--text); font-weight: 600; }
+.sb .quiet.danger:hover { color: var(--err); border-color: color-mix(in oklab, var(--err) 50%, transparent); }
+.sb .choice-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .sb .choice-cards { grid-template-columns: minmax(0, 1fr); } }
+.sb .choice-cards button { display: grid; gap: 6px; align-content: start; text-align: left; font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); color: var(--muted); }
+.sb .choice-cards button:hover:not(:disabled) { border-color: color-mix(in oklab, var(--cyan) 50%, var(--line)); }
+.sb .choice-cards button[aria-checked="true"] { border-color: var(--cyan); background: var(--panel2); color: var(--soft); box-shadow: inset 3px 0 var(--cyan); }
+.sb .choice-cards button:disabled { opacity: .55; cursor: default; }
+.sb .choice-cards b { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--text); }
+.sb .choice-cards span { font-size: 12.5px; line-height: 1.45; }
+.sb .choice-cards small { font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+.sb .choice-cards .badge { font-size: 10px; }
+.sb .try-row { display: flex; align-items: stretch; gap: 10px; }
+.sb .try-row .try-ask { flex: 1; min-width: 0; font: inherit; font-size: 13.5px; color: var(--text); padding: 0 12px; background: var(--ground); border: 1px solid var(--line); border-radius: 8px; }
+.sb .try-row .try-ask:focus { outline: none; border-color: var(--cyan); }
+.sb .try-row .try-ask:disabled { opacity: .55; }
+.sb .try-buttons { display: flex; gap: 8px; flex: none; }
+.sb .try-buttons .go { white-space: nowrap; }
+@media (max-width: 760px) { .sb .try-row { flex-direction: column; align-items: stretch; } }
+.sb .icon-link { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); }
+.sb .icon-link:hover { color: var(--cyan); border-color: var(--cyan); }
+.sb .run-buttons { align-items: center; }
+.sb .icon-link svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sb .look-viewer { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px; background: rgba(8, 9, 11, .78); }
+.sb .look-viewer-box { display: grid; gap: 10px; width: min(1200px, 100%); max-height: 100%; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.sb .look-viewer-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.sb .look-viewer-head b { font-size: 15px; }
+.sb .look-viewer-head .hint { margin: 0; }
+.sb .look-viewer-head button { margin-left: auto; }
+.sb .look-viewer canvas { display: block; width: 100%; height: auto; max-height: calc(100vh - 230px); aspect-ratio: 16 / 9; object-fit: contain; border-radius: 8px; background: var(--ground); }
+.sb .look-viewer-bar { display: flex; align-items: center; gap: 10px; }
+.sb .look-viewer-bar input[type=range] { flex: 1; min-width: 0; }
+.sb .look-viewer-bar .mono { font-size: 12px; color: var(--muted); }
+.sb .look-viewer-box > .hint { margin: 0; }
+/* A try's card is as tall as what it holds: a short one beside a tall one does not stretch its collapsed sections. */
+.sb .looks2d-grid { align-items: start; }
+.sb .look2d { align-content: start; }
+.sb .look2d .ui-section { margin-block: 0; }

@@ -3,8 +3,9 @@
 // The run is in the API process (tools/look2d-job.ts), which keeps its record on disk: a paused, stopped or cut-off
 // run is carried on from what it saved. Shown wherever a look is drawn (Look & style, the 2D animatic).
 import { tr } from '../i18n/index.ts';
+import { andSpend } from '../agents/spend.ts';
 import { useEffect, useState } from 'react';
-import type { Look2DJob, Look2DLive, Look2DLogLine, Look2DPaused, ShotEngine } from './api.ts';
+import type { Look2DJob, Look2DLive, Look2DPaused, ShotEngine } from './api.ts';
 import type { Look2DRun } from './Look2D.tsx';
 import { took, usd } from './run-state.tsx';
 import { pad2, type StoryboardDoc } from './types.ts';
@@ -20,7 +21,6 @@ const STEP_DOES: Record<Phase, string> = {
 };
 const WHY: Record<Look2DPaused['why'], string> = { paused: 'Paused', stopped: 'Stopped', limit: 'Paused: usage limit', failed: 'Ended with scenes left', interrupted: 'Cut off' };
 const kilo = (n: number) => n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
-const clock = (at: number) => new Date(at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 const engineName = (engine: string) => engine === 'claude' ? 'Claude' : engine === 'codex' ? 'Codex' : engine === 'gemini' ? 'Gemini' : engine;
 
 /** What a run does, in a few words. */
@@ -68,13 +68,14 @@ function SceneChips({ doc, scenes, done, drawing, failed }: { doc: StoryboardDoc
   </ol>;
 }
 
-function RunLog({ log, open }: { log: Look2DLogLine[]; open?: boolean }) {
-  if (!log.length) return null;
-  const latest = log.at(-1)!;
-  return <details className="run-log" open={open}>
-    <summary><span className="hint">{tr('What happened')} · {log.length}</span><span className={`run-log-latest ${latest.tone ?? ''}`}>{latest.text}</span></summary>
-    <ol>{[...log].reverse().map((l, i) => <li key={`${l.at}-${i}`} className={l.tone ?? ''}><time className="mono">{clock(l.at)}</time><span>{l.text}</span></li>)}</ol>
-  </details>;
+/** Opens this storyboard's own Dev view (its Technical details tab): the run's log and each model call's input, thinking and output. */
+function DevLink() {
+  // The tab is the page's own control for it; outside a storyboard page there is only the Dev page for everything.
+  const open = () => { const tab = document.getElementById('workspace-tab-technical'); if (tab) tab.click(); else window.open('/dev.html', '_blank'); };
+  return <button type="button" className="icon-link" onClick={open} aria-label={tr('Details in this storyboard\'s Technical details tab')}
+    title={tr('Details for this storyboard (Technical details tab): what the run has done so far, and each model call\'s input, thinking and output')}>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2" /><path d="m6 8 2.5 2L6 12M10.5 12.5H14" /></svg>
+  </button>;
 }
 
 interface Props {
@@ -116,8 +117,9 @@ export function LookRunPanel({ doc, run, engine, look }: Props) {
         <i className="dot" aria-hidden="true" />
         <b>{runTitle(job.kind, job.name)}</b>
         <span className="badge">{job.pausing ? tr('Pausing…') : tr('Running')}</span>
-        <span className="mono run-meta" role="status">{Math.round(part * 100)}% · {took((now - job.started) / 1000)} · {engineName(job.engine)} {job.model}{job.cost ? ` · ≈ ${usd(job.cost)}` : ''}{job.repairs ? ` · ${job.repairs} ${tr('sent back to fix')}` : ''}</span>
+        <span className="mono run-meta" role="status">{Math.round(part * 100)}% · {took((now - job.started) / 1000)} · {engineName(job.engine)} {job.model}{andSpend(job.cost, job.usage)}{job.repairs ? ` · ${job.repairs} ${tr('sent back to fix')}` : ''}</span>
         <span className="run-buttons">
+          <DevLink />
           {job.resumable && <button className="quiet" disabled={!!job.pausing || !!asking} onClick={() => act('pause', run.pause)}
             title={tr('The scenes being drawn now finish and are saved; nothing new starts. Continue it whenever you like.')}>{job.pausing ? tr('Pausing…') : tr('Pause')}</button>}
           <button className="go stop" disabled={!!asking} onClick={() => act('stop', run.cancel)}
@@ -133,8 +135,6 @@ export function LookRunPanel({ doc, run, engine, look }: Props) {
       {job.pausing && <p className="hint" role="status">{job.drawing.length ? `${tr('Finishing')} ${job.drawing.map(sc).join(', ')}, ${tr('then it pauses. Nothing new is started.')}` : tr('It pauses when the call in hand ends.')}</p>}
       <SceneChips doc={doc} scenes={job.scenes} done={job.done} drawing={job.drawing} failed={failed} />
       {!!job.failed.length && <ul className="activity-failures">{job.failed.slice(0, 4).map(f => <li key={f.scene}><b>{sc(f.scene)}</b> {f.error}</li>)}</ul>}
-      <RunLog log={job.log} />
-      <p className="hint">{tr('It runs in the background: this page can be closed or reloaded.')} <a href={`/dev.html`} target="_blank" rel="noreferrer">{tr('See each model call\'s input, thinking and output on the Dev page')}</a></p>
       {error && <p className="error" role="alert">{error}</p>}
     </section>;
   }
@@ -148,7 +148,8 @@ export function LookRunPanel({ doc, run, engine, look }: Props) {
         <i className="mark" aria-hidden="true">Ⅱ</i>
         <b>{runTitle(paused.kind, paused.name)}</b>
         <span className="badge warn">{tr(WHY[paused.why])}</span>
-        <span className="mono run-meta">{paused.done.length}/{paused.scenes.length} {tr('scenes drawn')} · {leftLine} · {new Date(paused.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}{paused.cost ? ` · ≈ ${usd(paused.cost)}` : ''}</span>
+        <span className="mono run-meta">{paused.done.length}/{paused.scenes.length} {tr('scenes drawn')} · {leftLine} · {new Date(paused.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}{andSpend(paused.cost, paused.usage)}</span>
+        <span className="run-buttons"><DevLink /></span>
       </div>
       <Steps plan={paused.plan} phase={paused.phase} ended scenes={paused.scenes.length} done={paused.done.length} />
       <div className="activity-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(shareOf(paused.plan, paused.phase, paused.scenes.length, paused.done.length, 0) * 100)}><i style={{ width: `${shareOf(paused.plan, paused.phase, paused.scenes.length, paused.done.length, 0) * 100}%` }} /></div>
@@ -162,7 +163,6 @@ export function LookRunPanel({ doc, run, engine, look }: Props) {
           title={tr('Carries on with the engine chosen on this page now.')}>{tr('Continue with')} {engineName(other.engine)} {other.model}</button>}
         <button className="quiet" disabled={!!asking} onClick={() => act('discard', run.discard)} title={tr('Forgets this run. Everything it drew stays on the storyboard.')}>{tr('Dismiss')}</button>
       </div>
-      <RunLog log={paused.log} />
       {error && <p className="error" role="alert">{error}</p>}
     </section>;
   }

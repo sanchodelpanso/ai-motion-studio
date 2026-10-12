@@ -118,3 +118,44 @@ test('the job sends an unusable reply back once with what was wrong, then saves 
   assert.equal(board.title, TITLE);
   assert.equal(board.source, 'Written from a prompt on the storyboard page');
 });
+
+// A plan in the planner's form, `words` spoken words a scene: three scenes of 48 run 64.5 s as a plan is timed.
+const sized = (title: string, words: number) => ({
+  title, entities: [{ id: 'thing', name: 'Thing', means: 'what it is about' }],
+  chapters: [{ id: 'main', name: 'Main', title: 'Main' }], categories: { step: { label: 'Step', color: '#8E9AA6' } },
+  scenes: [1, 2, 3].map(i => ({
+    id: `s${i}`, title: `Scene ${i}`, short: `S${i}`, category: 'step', chapter: 'main',
+    purpose: 'Take one step.', assumes: [], establishes: ['One thing more.'], link: 'On to the next.',
+    narration: [`${Array.from({ length: words }, () => 'word').join(' ')}.`], beats: [{ says: 0, shows: 'It happens', attend: 'thing' }], type: [], sfx: [], keep: [],
+  })),
+});
+const LENGTH_IDS = ['zz-length-cut-to-fit', 'zz-length-never-fits'];
+after(() => Promise.all(LENGTH_IDS.flatMap(id => [path.join(STORYBOARDS_DIR, `${id}.json`), path.join(STORYBOARDS_DIR, 'revisions', `${id}.json`)]).map(f => rm(f, { force: true }))));
+
+test('the job sends a plan that runs past the length asked for back to be cut, and keeps the shortest when none fits', async () => {
+  const run = async (title: string, words: number[]) => {
+    const seen: ChatRequest[] = [];
+    const client: ChatClient = {
+      async chat(req) {
+        seen.push(req);
+        return { content: JSON.stringify(sized(title, words[seen.length - 1])), evalCount: 0, evalSeconds: 0, loadSeconds: 0, totalSeconds: 0 };
+      },
+    };
+    startBoardJob({ prompt: title, minutes: 1, engine: 'claude', model: 'sonnet', client });
+    for (let i = 0; i < 100 && boardJobStatus().job; i++) await new Promise(r => setTimeout(r, 20));
+    return { seen, done: boardJobStatus().last! };
+  };
+  // 94.5 s for the minute asked is sent back; 64.5 s is inside the 15% allowed and saved.
+  const cut = await run('ZZ Length cut to fit', [72, 48]);
+  assert.equal(cut.done.error, undefined);
+  assert.equal(cut.seen.length, 2);
+  assert.match(cut.seen[1].messages.at(-1)!.content, /runs 1:34 as it is timed, and the brief asks for 1:00: it is 35 seconds too long/);
+  assert.deepEqual([cut.done.name, cut.done.duration], [LENGTH_IDS[0], 64.5]);
+  assert.equal((await readStoryboard(LENGTH_IDS[0])).duration, 64.5);
+
+  // Never inside it: after the last try the shortest plan written is the one saved, not the last.
+  const never = await run('ZZ Length never fits', [72, 60, 66]);
+  assert.equal(never.done.error, undefined);
+  assert.equal(never.seen.length, 3);
+  assert.deepEqual([never.done.name, never.done.duration], [LENGTH_IDS[1], 79.5]);
+});

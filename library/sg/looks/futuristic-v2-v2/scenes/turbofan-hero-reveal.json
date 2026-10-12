@@ -1,0 +1,1529 @@
+{
+ "sg": 1,
+ "id": "turbofan-hero-reveal",
+ "title": "Turbofan hero reveal",
+ "look": "futuristic-v2-v2",
+ "duration": 6,
+ "transition": "cut",
+ "root": {
+  "id": "scene",
+  "children": [
+   {
+    "id": "camera",
+    "note": "a slow drift right and a slight push in",
+    "camera": {
+     "at": [
+      800,
+      450
+     ],
+     "zoom": 1
+    },
+    "anim": [
+     {
+      "keys": {
+       "camera.at": [
+        [
+         0,
+         [
+          800,
+          450
+         ]
+        ],
+        [
+         6,
+         [
+          820,
+          452
+         ],
+         "eio"
+        ]
+       ],
+       "camera.zoom": [
+        [
+         0,
+         1
+        ],
+        [
+         6,
+         1.05,
+         "eio"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "construction",
+    "note": "faint construction lines running past the engine",
+    "layer": 0,
+    "children": [
+     {
+      "use": "ink",
+      "props": {
+       "x0": 90,
+       "y0": 440,
+       "x1": 1510,
+       "y1": 440,
+       "p": "eout(seg(t,0,1.2))",
+       "lw": 0.8,
+       "over": 0,
+       "a": 0.3,
+       "seed": 1
+      }
+     },
+     {
+      "use": "ink",
+      "props": {
+       "x0": 300,
+       "y0": 208,
+       "x1": 1180,
+       "y1": 208,
+       "p": "eout(seg(t,0,1.2))",
+       "lw": 0.8,
+       "over": 0,
+       "a": 0.28,
+       "seed": 2
+      }
+     },
+     {
+      "use": "ink",
+      "props": {
+       "x0": 300,
+       "y0": 672,
+       "x1": 1180,
+       "y1": 672,
+       "p": "eout(seg(t,0,1.2))",
+       "lw": 0.8,
+       "over": 0,
+       "a": 0.28,
+       "seed": 3
+      }
+     },
+     {
+      "use": "ink",
+      "props": {
+       "x0": 520,
+       "y0": 60,
+       "x1": 520,
+       "y1": 845,
+       "p": "eout(seg(t,0,1.2))",
+       "lw": 0.8,
+       "over": 0,
+       "a": 0.3,
+       "seed": 4
+      }
+     },
+     {
+      "use": "ink",
+      "props": {
+       "x0": 1130,
+       "y0": 70,
+       "x1": 1130,
+       "y1": 800,
+       "p": "eout(seg(t,0,1.2))",
+       "lw": 0.8,
+       "over": 0,
+       "a": 0.25,
+       "seed": 5
+      }
+     },
+     {
+      "use": "ink",
+      "props": {
+       "x0": 1335,
+       "y0": 300,
+       "x1": 1335,
+       "y1": 800,
+       "p": "eout(seg(t,0,1.2))",
+       "lw": 0.8,
+       "over": 0,
+       "a": 0.25,
+       "seed": 6
+      }
+     },
+     {
+      "use": "ink",
+      "props": {
+       "x0": 470,
+       "y0": 90,
+       "x1": 1250,
+       "y1": 290,
+       "p": "eout(seg(t,0,1.2))",
+       "lw": 0.7,
+       "over": 0,
+       "a": 0.18,
+       "seed": 7
+      }
+     }
+    ]
+   },
+   {
+    "id": "front-view",
+    "note": "orthographic front view in bare ink, its blades turning with the fan, labelled VIEW A",
+    "layer": 1,
+    "children": [
+     {
+      "use": "ink",
+      "props": {
+       "x0": 102,
+       "y0": 752,
+       "x1": 278,
+       "y1": 752,
+       "p": "seg(t,.3,1.5)",
+       "lw": 0.7,
+       "over": 0,
+       "a": 0.35,
+       "seed": 8
+      }
+     },
+     {
+      "use": "ink",
+      "props": {
+       "x0": 190,
+       "y0": 666,
+       "x1": 190,
+       "y1": 838,
+       "p": "seg(t,.3,1.5)",
+       "lw": 0.7,
+       "over": 0,
+       "a": 0.35,
+       "seed": 9
+      }
+     },
+     {
+      "use": "ink-ellipse",
+      "props": {
+       "cx": 190,
+       "cy": 752,
+       "rx": 62,
+       "ry": 62,
+       "len": 395,
+       "p": "seg(t,.3,1.5)",
+       "lw": 2.6
+      }
+     },
+     {
+      "use": "ink-ellipse",
+      "props": {
+       "cx": 190,
+       "cy": 752,
+       "rx": 51,
+       "ry": 51,
+       "len": 325,
+       "p": "seg(t,.5,1.6)",
+       "lw": 1.2
+      }
+     },
+     {
+      "use": "ink-ellipse",
+      "props": {
+       "cx": 190,
+       "cy": 752,
+       "rx": 13,
+       "ry": 13,
+       "from": 0,
+       "to": 6.2832,
+       "len": 85,
+       "p": "seg(t,.9,1.4)",
+       "lw": 1.6
+      }
+     },
+     {
+      "repeat": {
+       "count": 16,
+       "as": "i"
+      },
+      "use": "ink",
+      "props": {
+       "x0": "190+cos((t<3?0:(t<4.2?5*(t-3)*(t-3)/2.4:5*(t-3.6)))+i*PI/8)*15",
+       "y0": "752+sin((t<3?0:(t<4.2?5*(t-3)*(t-3)/2.4:5*(t-3.6)))+i*PI/8)*15",
+       "x1": "190+cos((t<3?0:(t<4.2?5*(t-3)*(t-3)/2.4:5*(t-3.6)))+i*PI/8+.3)*49",
+       "y1": "752+sin((t<3?0:(t<4.2?5*(t-3)*(t-3)/2.4:5*(t-3.6)))+i*PI/8+.3)*49",
+       "p": "seg(t,.8+i*.03,1.3+i*.03)",
+       "lw": 0.9,
+       "over": 0,
+       "seed": "30+i"
+      }
+     },
+     {
+      "at": [
+       268,
+       810
+      ],
+      "use": "hand",
+      "props": {
+       "text": "VIEW A",
+       "size": 20,
+       "p": "seg(t,1,1.6)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "pylon",
+    "note": "the pylon: paper wash and light hatching, then bare ink outline and two ribs",
+    "layer": 2,
+    "children": [
+     {
+      "shape": {
+       "kind": "path",
+       "d": [
+        [
+         "M",
+         790,
+         199
+        ],
+        [
+         "L",
+         1050,
+         232
+        ],
+        [
+         "L",
+         1082,
+         118
+        ],
+        [
+         "L",
+         868,
+         96
+        ],
+        [
+         "Z"
+        ]
+       ]
+      },
+      "style": {
+       "fill": "bg2",
+       "alpha": "seg(t,1.5,2.2)"
+      }
+     },
+     {
+      "shape": {
+       "kind": "path",
+       "d": [
+        [
+         "M",
+         790,
+         199
+        ],
+        [
+         "L",
+         1050,
+         232
+        ],
+        [
+         "L",
+         1082,
+         118
+        ],
+        [
+         "L",
+         868,
+         96
+        ],
+        [
+         "Z"
+        ]
+       ]
+      },
+      "style": {
+       "fill": {
+        "pattern": "hatch",
+        "col": "ink",
+        "gap": 8,
+        "lw": 1.2,
+        "angle": 0.6
+       },
+       "alpha": "seg(t,1.5,2.2)*.28"
+      }
+     },
+     {
+      "if": "t>0.7",
+      "shape": {
+       "kind": "path",
+       "d": [
+        [
+         "M",
+         790,
+         199
+        ],
+        [
+         "L",
+         1050,
+         232
+        ],
+        [
+         "L",
+         1082,
+         118
+        ],
+        [
+         "L",
+         868,
+         96
+        ],
+        [
+         "Z"
+        ]
+       ]
+      },
+      "style": {
+       "stroke": "ink",
+       "width": 2.4,
+       "cap": "round",
+       "join": "round",
+       "dash": [
+        "820*seg(t,.7,1.4)",
+        1650
+       ]
+      }
+     },
+     {
+      "if": "t>0.7",
+      "nudge": [
+       1.2,
+       -0.96
+      ],
+      "shape": {
+       "kind": "path",
+       "d": [
+        [
+         "M",
+         790,
+         199
+        ],
+        [
+         "L",
+         1050,
+         232
+        ],
+        [
+         "L",
+         1082,
+         118
+        ],
+        [
+         "L",
+         868,
+         96
+        ],
+        [
+         "Z"
+        ]
+       ]
+      },
+      "style": {
+       "stroke": "ink",
+       "width": 0.96,
+       "cap": "round",
+       "join": "round",
+       "dash": [
+        "820*seg(t,.7,1.4)",
+        1650
+       ],
+       "alpha": 0.6
+      }
+     },
+     {
+      "use": "ink",
+      "props": {
+       "x0": 900,
+       "y0": 104,
+       "x1": 860,
+       "y1": 210,
+       "p": "seg(t,1.1,1.5)",
+       "lw": 0.8,
+       "over": 0,
+       "a": 0.7,
+       "seed": 11
+      }
+     },
+     {
+      "use": "ink",
+      "props": {
+       "x0": 990,
+       "y0": 112,
+       "x1": 960,
+       "y1": 222,
+       "p": "seg(t,1.15,1.55)",
+       "lw": 0.8,
+       "over": 0,
+       "a": 0.7,
+       "seed": 12
+      }
+     }
+    ]
+   },
+   {
+    "id": "core",
+    "note": "core cowl and nozzle plug: grey marker wiped on left to right, hatched undersides, then ink",
+    "layer": 3,
+    "children": [
+     {
+      "mask": true,
+      "shape": {
+       "kind": "path",
+       "d": [
+        [
+         "R",
+         -300,
+         -300,
+         "400+1150*eout(seg(t,1.5,2.5))+300",
+         1500,
+         0
+        ]
+       ]
+      },
+      "children": [
+       {
+        "mask": true,
+        "shape": {
+         "kind": "path",
+         "d": [
+          [
+           "M",
+           1090,
+           328
+          ],
+          [
+           "L",
+           1335,
+           380
+          ],
+          [
+           "E",
+           1335,
+           440,
+           22,
+           60,
+           0,
+           -1.5708,
+           1.5708
+          ],
+          [
+           "L",
+           1090,
+           550
+          ],
+          [
+           "Z"
+          ]
+         ]
+        },
+        "children": [
+         {
+          "at": [
+           1090,
+           328
+          ],
+          "use": "marker-rect",
+          "props": {
+           "w": 270,
+           "h": 222,
+           "col": "mech",
+           "seed": 7,
+           "band": 40
+          }
+         },
+         {
+          "at": [
+           1080,
+           468
+          ],
+          "use": "hatch-rect",
+          "props": {
+           "w": 300,
+           "h": 100,
+           "gap": 6,
+           "a": 0.5
+          }
+         }
+        ]
+       },
+       {
+        "mask": true,
+        "shape": {
+         "kind": "path",
+         "d": [
+          [
+           "M",
+           1335,
+           390
+          ],
+          [
+           "Q",
+           1405,
+           410,
+           1448,
+           446
+          ],
+          [
+           "Q",
+           1405,
+           482,
+           1335,
+           494
+          ],
+          [
+           "Z"
+          ]
+         ]
+        },
+        "children": [
+         {
+          "at": [
+           1335,
+           390
+          ],
+          "use": "marker-rect",
+          "props": {
+           "w": 115,
+           "h": 105,
+           "col": "mech",
+           "seed": 8,
+           "band": 30,
+           "a": 0.55
+          }
+         },
+         {
+          "at": [
+           1330,
+           448
+          ],
+          "use": "hatch-rect",
+          "props": {
+           "w": 130,
+           "h": 60,
+           "gap": 5,
+           "a": 0.55
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "use": "ink-quad",
+      "props": {
+       "ax": 1090,
+       "ay": 328,
+       "qx": 1212.5,
+       "qy": 354,
+       "bx": 1335,
+       "by": 380,
+       "len": 260,
+       "p": "seg(t,.8,1.5)",
+       "lw": 2.8
+      }
+     },
+     {
+      "use": "ink-quad",
+      "props": {
+       "ax": 1090,
+       "ay": 550,
+       "qx": 1212.5,
+       "qy": 525,
+       "bx": 1335,
+       "by": 500,
+       "len": 260,
+       "p": "seg(t,.8,1.5)",
+       "lw": 3.2
+      }
+     },
+     {
+      "use": "ink-ellipse",
+      "props": {
+       "cx": 1335,
+       "cy": 440,
+       "rx": 22,
+       "ry": 60,
+       "len": 270,
+       "p": "seg(t,1,1.6)",
+       "lw": 2.2
+      }
+     },
+     {
+      "if": "t>1.1",
+      "shape": {
+       "kind": "path",
+       "d": [
+        [
+         "M",
+         1335,
+         390
+        ],
+        [
+         "Q",
+         1405,
+         410,
+         1448,
+         446
+        ],
+        [
+         "Q",
+         1405,
+         482,
+         1335,
+         494
+        ],
+        [
+         "Z"
+        ]
+       ]
+      },
+      "style": {
+       "stroke": "ink",
+       "width": 2.4,
+       "cap": "round",
+       "join": "round",
+       "dash": [
+        "330*seg(t,1.1,1.6)",
+        670
+       ]
+      }
+     },
+     {
+      "if": "t>1.1",
+      "nudge": [
+       1.2,
+       -0.96
+      ],
+      "shape": {
+       "kind": "path",
+       "d": [
+        [
+         "M",
+         1335,
+         390
+        ],
+        [
+         "Q",
+         1405,
+         410,
+         1448,
+         446
+        ],
+        [
+         "Q",
+         1405,
+         482,
+         1335,
+         494
+        ],
+        [
+         "Z"
+        ]
+       ]
+      },
+      "style": {
+       "stroke": "ink",
+       "width": 0.96,
+       "cap": "round",
+       "join": "round",
+       "dash": [
+        "330*seg(t,1.1,1.6)",
+        670
+       ],
+       "alpha": 0.6
+      }
+     },
+     {
+      "use": "ink",
+      "props": {
+       "x0": 1250,
+       "y0": 362,
+       "x1": 1250,
+       "y1": 518,
+       "p": "seg(t,1.2,1.6)",
+       "lw": 0.8,
+       "over": 0,
+       "a": 0.7,
+       "seed": 13
+      }
+     }
+    ]
+   },
+   {
+    "id": "nacelle-fill",
+    "note": "nacelle cowling in yellow marker wiped on, a bare-paper highlight, a darker hatched underside wiping after, and the red stripe streaking on",
+    "layer": 4,
+    "mask": true,
+    "shape": {
+     "kind": "path",
+     "d": [
+      [
+       "R",
+       -300,
+       -300,
+       "400+1150*eout(seg(t,1.5,2.5))+300",
+       1500,
+       0
+      ]
+     ]
+    },
+    "children": [
+     {
+      "mask": true,
+      "shape": {
+       "kind": "path",
+       "d": [
+        [
+         "M",
+         520,
+         208
+        ],
+        [
+         "Q",
+         800,
+         192,
+         1130,
+         262
+        ],
+        [
+         "E",
+         1130,
+         436,
+         40,
+         174,
+         0,
+         -1.5708,
+         1.5708
+        ],
+        [
+         "Q",
+         820,
+         702,
+         520,
+         672
+        ],
+        [
+         "E",
+         520,
+         440,
+         100,
+         232,
+         0,
+         1.5708,
+         4.7124
+        ],
+        [
+         "Z"
+        ]
+       ]
+      },
+      "children": [
+       {
+        "at": [
+         420,
+         192
+        ],
+        "use": "marker-rect",
+        "props": {
+         "w": 760,
+         "h": 510,
+         "col": "hero",
+         "seed": 2
+        }
+       },
+       {
+        "shape": {
+         "kind": "path",
+         "d": [
+          [
+           "M",
+           520,
+           222
+          ],
+          [
+           "Q",
+           822.4,
+           202.56,
+           1183.12,
+           283.43
+          ],
+          [
+           "L",
+           1183.12,
+           297.11
+          ],
+          [
+           "Q",
+           822.4,
+           218.4,
+           520,
+           240
+          ],
+          [
+           "Z"
+          ]
+         ]
+        },
+        "style": {
+         "fill": "bg2",
+         "alpha": 0.55
+        }
+       },
+       {
+        "mask": true,
+        "shape": {
+         "kind": "path",
+         "d": [
+          [
+           "R",
+           -300,
+           -300,
+           "400+1150*eout(seg(t,1.9,2.8))+300",
+           1500,
+           0
+          ]
+         ]
+        },
+        "children": [
+         {
+          "mask": true,
+          "shape": {
+           "kind": "path",
+           "d": [
+            [
+             "M",
+             520,
+             550
+            ],
+            [
+             "Q",
+             844,
+             601.84,
+             1179.66,
+             511.38
+            ],
+            [
+             "L",
+             1179.66,
+             624.5
+            ],
+            [
+             "Q",
+             844,
+             734.4,
+             520,
+             702
+            ],
+            [
+             "Z"
+            ]
+           ]
+          },
+          "children": [
+           {
+            "at": [
+             420,
+             540
+            ],
+            "use": "marker-rect",
+            "props": {
+             "w": 780,
+             "h": 200,
+             "col": "heroDark",
+             "seed": 5,
+             "band": 40
+            }
+           }
+          ]
+         },
+         {
+          "shape": {
+           "kind": "path",
+           "d": [
+            [
+             "M",
+             520,
+             624
+            ],
+            [
+             "Q",
+             844,
+             663.96,
+             1179.66,
+             561.62
+            ],
+            [
+             "L",
+             1179.66,
+             624.5
+            ],
+            [
+             "Q",
+             844,
+             734.4,
+             520,
+             702
+            ],
+            [
+             "Z"
+            ]
+           ]
+          },
+          "style": {
+           "fill": {
+            "pattern": "hatch",
+            "col": "ink",
+            "gap": 6,
+            "lw": 1.2,
+            "angle": 0.2
+           },
+           "alpha": 0.45
+          }
+         }
+        ]
+       },
+       {
+        "mask": true,
+        "shape": {
+         "kind": "path",
+         "d": [
+          [
+           "R",
+           -300,
+           -300,
+           "420+820*expo(seg(t,2,2.5))+300",
+           1500,
+           0
+          ]
+         ]
+        },
+        "children": [
+         {
+          "mask": true,
+          "shape": {
+           "kind": "path",
+           "d": [
+            [
+             "M",
+             520,
+             288
+            ],
+            [
+             "Q",
+             822.4,
+             261,
+             1183.12,
+             334.31
+            ],
+            [
+             "L",
+             1183.12,
+             359.83
+            ],
+            [
+             "Q",
+             822.4,
+             289.76,
+             520,
+             320
+            ],
+            [
+             "Z"
+            ]
+           ]
+          },
+          "children": [
+           {
+            "at": [
+             500,
+             260
+            ],
+            "use": "marker-rect",
+            "props": {
+             "w": 700,
+             "h": 120,
+             "col": "key",
+             "seed": 9,
+             "band": 28
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nacelle-lines",
+    "note": "nacelle line work: top, heavy bottom and exhaust rim, four panel seams, two latches and a rivet row",
+    "layer": 5,
+    "children": [
+     {
+      "use": "ink-quad",
+      "props": {
+       "ax": 520,
+       "ay": 208,
+       "qx": 800,
+       "qy": 192,
+       "bx": 1130,
+       "by": 262,
+       "len": 640,
+       "p": "seg(t,.2,.9)",
+       "lw": 2.8
+      }
+     },
+     {
+      "use": "ink-quad",
+      "props": {
+       "ax": 520,
+       "ay": 672,
+       "qx": 820,
+       "qy": 702,
+       "bx": 1130,
+       "by": 610,
+       "len": 640,
+       "p": "seg(t,.3,1)",
+       "lw": 3.8
+      }
+     },
+     {
+      "use": "ink-ellipse",
+      "props": {
+       "cx": 1130,
+       "cy": 436,
+       "rx": 40,
+       "ry": 174,
+       "from": -1.5708,
+       "to": 1.5708,
+       "len": 400,
+       "p": "seg(t,.6,1.2)",
+       "lw": 3.2
+      }
+     },
+     {
+      "use": "ink-quad",
+      "props": {
+       "ax": 645.62,
+       "ay": 205.12,
+       "qx": 619.05,
+       "qy": 442.21,
+       "bx": 652.48,
+       "by": 679.3,
+       "len": 500,
+       "p": "seg(t,1,1.5)",
+       "lw": 0.9,
+       "a": 0.85
+      }
+     },
+     {
+      "use": "ink-quad",
+      "props": {
+       "ax": 782.13,
+       "ay": 211.02,
+       "qx": 757.08,
+       "qy": 442.66,
+       "bx": 792.03,
+       "by": 674.3,
+       "len": 500,
+       "p": "seg(t,1.08,1.58)",
+       "lw": 0.9,
+       "a": 0.85
+      }
+     },
+     {
+      "use": "ink-quad",
+      "props": {
+       "ax": 923.92,
+       "ay": 226.01,
+       "qx": 898.27,
+       "qy": 441.2,
+       "bx": 932.62,
+       "by": 656.39,
+       "len": 500,
+       "p": "seg(t,1.16,1.66)",
+       "lw": 0.9,
+       "a": 0.85
+      }
+     },
+     {
+      "use": "ink-quad",
+      "props": {
+       "ax": 1051.52,
+       "ay": 246.44,
+       "qx": 1023.63,
+       "qy": 438.38,
+       "bx": 1055.74,
+       "by": 630.32,
+       "len": 500,
+       "p": "seg(t,1.24,1.74)",
+       "lw": 0.9,
+       "a": 0.85
+      }
+     },
+     {
+      "at": [
+       860,
+       640
+      ],
+      "use": "ink-box",
+      "props": {
+       "w": 34,
+       "h": 12,
+       "p": "seg(t,1.3,1.7)",
+       "lw": 1,
+       "seed": 70
+      }
+     },
+     {
+      "at": [
+       990,
+       622
+      ],
+      "use": "ink-box",
+      "props": {
+       "w": 34,
+       "h": 12,
+       "p": "seg(t,1.4,1.8)",
+       "lw": 1,
+       "seed": 71
+      }
+     },
+     {
+      "repeat": {
+       "count": 14,
+       "as": "i"
+      },
+      "at": [
+       "520+560*(.1+i*.062)+50*(.1+i*.062)*(.1+i*.062)",
+       "260-32*(.1+i*.062)+86*(.1+i*.062)*(.1+i*.062)"
+      ],
+      "shape": {
+       "kind": "circle",
+       "r": 1.4
+      },
+      "style": {
+       "fill": "ink",
+       "alpha": "seg(t,1.4,1.8)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "inlet",
+    "note": "the inlet: hatched depth, the fan fading in and spinning up from 3 s with smear, darkening cross-hatch, and the fan's ink ellipse",
+    "layer": 6,
+    "children": [
+     {
+      "mask": true,
+      "shape": {
+       "kind": "path",
+       "d": [
+        [
+         "E",
+         520,
+         440,
+         82,
+         200,
+         0,
+         0,
+         6.2832
+        ]
+       ]
+      },
+      "children": [
+       {
+        "at": [
+         438,
+         240
+        ],
+        "use": "hatch-rect",
+        "props": {
+         "w": 164,
+         "h": 400,
+         "ell": 1,
+         "gap": 6,
+         "angle": 0.3,
+         "a": ".35*seg(t,1.5,2)"
+        }
+       },
+       {
+        "at": [
+         438,
+         240
+        ],
+        "use": "hatch-rect",
+        "props": {
+         "w": 164,
+         "h": 400,
+         "ell": 1,
+         "gap": 4.5,
+         "cross": 1,
+         "angle": -0.4,
+         "a": ".7*eio(seg(t,3,3.8))"
+        }
+       },
+       {
+        "if": "t>1.7",
+        "at": [
+         540,
+         420
+        ],
+        "opacity": "seg(t,1.7,2.4)",
+        "use": "fan",
+        "props": {
+         "r": 172,
+         "sx": 0.42,
+         "n": 18,
+         "rot": "t<3?0:(t<4.2?5*(t-3)*(t-3)/2.4:5*(t-3.6))",
+         "blur": "t<3?0:clamp((t-3)/1.2,0,1)*.5"
+        }
+       },
+       {
+        "at": [
+         400,
+         470
+        ],
+        "use": "hatch-rect",
+        "props": {
+         "w": 220,
+         "h": 200,
+         "gap": 5,
+         "angle": 0.5,
+         "a": ".45*eio(seg(t,3,3.8))"
+        }
+       }
+      ]
+     },
+     {
+      "use": "ink-ellipse",
+      "props": {
+       "cx": 540,
+       "cy": 420,
+       "rx": 72,
+       "ry": 172,
+       "len": 800,
+       "p": "seg(t,.5,1.3)",
+       "lw": 1.4,
+       "a": "1-seg(t,1.7,2.4)*.5"
+      }
+     }
+    ]
+   },
+   {
+    "id": "inlet-lip",
+    "note": "the inlet lip ring in yellow marker with a dark lower pass and a paper glint, then its two heavy ink ellipses",
+    "layer": 7,
+    "children": [
+     {
+      "mask": true,
+      "shape": {
+       "kind": "path",
+       "d": [
+        [
+         "R",
+         -300,
+         -300,
+         "400+1150*eout(seg(t,1.5,2.5))+300",
+         1500,
+         0
+        ]
+       ]
+      },
+      "children": [
+       {
+        "mask": true,
+        "shape": {
+         "kind": "path",
+         "d": [
+          [
+           "E",
+           520,
+           440,
+           100,
+           232,
+           0,
+           0,
+           6.2832
+          ],
+          [
+           "M",
+           602,
+           440
+          ],
+          [
+           "E",
+           520,
+           440,
+           82,
+           200,
+           0,
+           0,
+           6.2832
+          ]
+         ]
+        },
+        "style": {
+         "rule": "evenodd"
+        },
+        "children": [
+         {
+          "at": [
+           420,
+           208
+          ],
+          "use": "marker-rect",
+          "props": {
+           "w": 200,
+           "h": 464,
+           "col": "hero",
+           "seed": 3,
+           "band": 34
+          }
+         },
+         {
+          "at": [
+           400,
+           565
+          ],
+          "use": "marker-rect",
+          "props": {
+           "w": 230,
+           "h": 120,
+           "col": "heroDark",
+           "seed": 6,
+           "band": 30
+          }
+         },
+         {
+          "at": [
+           400,
+           330
+          ],
+          "shape": {
+           "kind": "rect",
+           "w": 70,
+           "h": 70,
+           "align": "top-left"
+          },
+          "style": {
+           "fill": "bg2",
+           "alpha": 0.5
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "use": "ink-ellipse",
+      "props": {
+       "cx": 520,
+       "cy": 440,
+       "rx": 100,
+       "ry": 232,
+       "len": 1100,
+       "p": "seg(t,.1,1.1)",
+       "lw": 3.6
+      }
+     },
+     {
+      "use": "ink-ellipse",
+      "props": {
+       "cx": 520,
+       "cy": 440,
+       "rx": 82,
+       "ry": 200,
+       "len": 950,
+       "p": "seg(t,.4,1.3)",
+       "lw": 2
+      }
+     }
+    ]
+   },
+   {
+    "id": "dims",
+    "note": "overall length 3120 and height 2380 dimension lines",
+    "layer": 8,
+    "children": [
+     {
+      "use": "dim-line",
+      "props": {
+       "ax": 420,
+       "ay": 790,
+       "bx": 1448,
+       "by": 790,
+       "label": "3120",
+       "p": "eout(seg(t,3.3,4.2))",
+       "ext": 115,
+       "seed": 21
+      }
+     },
+     {
+      "use": "dim-line",
+      "props": {
+       "ax": 290,
+       "ay": 208,
+       "bx": 290,
+       "by": 672,
+       "label": "2380",
+       "p": "eout(seg(t,3.5,4.4))",
+       "ext": 125,
+       "upright": 1,
+       "off": 44,
+       "seed": 25
+      }
+     }
+    ]
+   },
+   {
+    "id": "callout-fan",
+    "note": "HIGH-BYPASS FAN leader callout",
+    "layer": 9,
+    "use": "callout",
+    "props": {
+     "ax": 505,
+     "ay": 330,
+     "tx": 340,
+     "ty": 108,
+     "text": "HIGH-BYPASS FAN",
+     "t0": 4.4,
+     "size": 46,
+     "align": "left",
+     "seed": 41
+    }
+   },
+   {
+    "id": "callout-core",
+    "note": "HOT CORE leader callout",
+    "layer": 9,
+    "use": "callout",
+    "props": {
+     "ax": 1225,
+     "ay": 357,
+     "tx": 1290,
+     "ty": 240,
+     "text": "HOT CORE",
+     "t0": 4.65,
+     "size": 30,
+     "align": "left",
+     "seed": 42
+    }
+   },
+   {
+    "id": "callout-nozzle",
+    "note": "NOZZLE leader callout",
+    "layer": 9,
+    "use": "callout",
+    "props": {
+     "ax": 1405,
+     "ay": 456,
+     "tx": 1310,
+     "ty": 622,
+     "text": "NOZZLE",
+     "t0": 4.9,
+     "size": 30,
+     "align": "left",
+     "seed": 43
+    }
+   }
+  ]
+ }
+}

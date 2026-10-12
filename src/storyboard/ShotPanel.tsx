@@ -1,4 +1,5 @@
 import { tr } from '../i18n/index.ts';
+import { andSpend } from '../agents/spend.ts';
 import { useEffect, useState } from 'react';
 import type { Compiled } from '../engine/index.ts';
 import { BLOCKING_AT, shotApi, type BlenderShotStatus, type ShotEngine } from './api.ts';
@@ -130,7 +131,7 @@ export default function ShotPanel({ doc, index, compiled, onPatch, onRefresh, on
 
       {busyHere && <RunLog run={run} />}
       {!busyHere && lastHere && (lastHere.ok
-        ? <p className="said">{lastHere.summary || tr('Finished.')} <span className="hint">{took(lastHere.seconds)}{lastHere.cost !== undefined ? ` · ${usd(lastHere.cost)}` : ''}{lastHere.written ? '' : ` · the ${lastHere.target === 'blender' ? 'shot' : 'scene'} was not changed`}{lastHere.rendering ? tr(' · rendering a draft') : ''}</span></p>
+        ? <p className="said">{lastHere.summary || tr('Finished.')} <span className="hint">{took(lastHere.seconds)}{andSpend(lastHere.cost)}{lastHere.written ? '' : ` · the ${lastHere.target === 'blender' ? 'shot' : 'scene'} was not changed`}{lastHere.rendering ? tr(' · rendering a draft') : ''}</span></p>
         : <p className="error">{lastHere.error}</p>)}
 
       {blender && <BlenderShot doc={doc} index={index} hasScene={!!compiled} refreshKey={`${job?.id}:${last?.id}`} busy={!!busyHere} onPatch={onPatch} onSeek={onSeek} onStatus={setBlend} />}
@@ -147,7 +148,7 @@ export default function ShotPanel({ doc, index, compiled, onPatch, onRefresh, on
           <summary>{tr('Runs (')}{shot.runs.length})</summary>
           <ol>{shot.runs.map(r => (
             <li key={r.at}>
-              <div className="when">{new Date(r.at).toLocaleString()} · {r.target === 'blender' ? tr('Blender · ') : ''}{ENGINE_LABEL[r.engine as ShotEngine] ?? r.engine} {r.model} · {took(r.seconds)}{r.cost !== undefined ? ` · ${usd(r.cost)}` : ''}{r.fresh ? tr(' · from scratch') : ''}</div>
+              <div className="when">{new Date(r.at).toLocaleString()} · {r.target === 'blender' ? tr('Blender · ') : ''}{ENGINE_LABEL[r.engine as ShotEngine] ?? r.engine} {r.model} · {took(r.seconds)}{andSpend(r.cost)}{r.fresh ? tr(' · from scratch') : ''}</div>
               {r.direction && <div>“{r.direction}”</div>}
               {r.ok ? <div>{r.summary}</div> : <div className="run-error">{r.error}</div>}
             </li>

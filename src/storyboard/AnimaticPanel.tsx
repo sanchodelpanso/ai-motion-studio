@@ -1,4 +1,5 @@
 import { tr } from '../i18n/index.ts';
+import { andSpend } from '../agents/spend.ts';
 import { Disclosure, Help, useUIState } from './ui-state.tsx';
 // The 2D animatic as a sketch: a plain mock of every scene, planned by a cheap model as objects and timed steps and
 // compiled into canvas code (src/storyboard/mock-plan.ts), to review the explanation by. Nothing is
@@ -140,7 +141,7 @@ export default function AnimaticPanel({ doc, index, run, onRefresh, onWatch, sco
         </div>}
         <div className="actions">
           {scope === 'sequence' && job && <span className="hint" role="status">{progress} {tr('· Claude')} {job.model} · {took((now - job.started) / 1000)}</span>}
-          {scope === 'sequence' && !job && last?.ok && <span className="hint">{tr('Sketched')} {last.drawn} {tr('scene')}{last.drawn === 1 ? '' : 's'} {tr('in')} {took(last.seconds)}{last.cost ? ` · ≈ ${usd(last.cost)} at API prices` : ''}{last.failed.length ? ` · ${last.failed.length} could not be sketched: ${last.failed.map(f => name(f.scene)).join(', ')}` : ''}.</span>}
+          {scope === 'sequence' && !job && last?.ok && <span className="hint">{tr('Sketched')} {last.drawn} {tr('scene')}{last.drawn === 1 ? '' : 's'} {tr('in')} {took(last.seconds)}{andSpend(last.cost)}{last.failed.length ? ` · ${last.failed.length} could not be sketched: ${last.failed.map(f => name(f.scene)).join(', ')}` : ''}.</span>}
         </div>
         {error && <p className="error">{error}</p>}
         {scope === 'sequence' && !job && last && !last.ok && <p className="error">{last.error}{last.failed.length ? ` ${last.failed.map(f => `${name(f.scene)}: ${f.error}`).join(' ')}` : ''}</p>}

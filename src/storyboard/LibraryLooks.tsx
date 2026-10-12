@@ -3,7 +3,9 @@
 // the storyboard, and its 3D layers into a sequence not built yet.
 import { tr } from '../i18n/index.ts';
 import { useEffect, useRef, useState } from 'react';
+import DeckLook from '../looks/DeckLook.tsx';
 import { currentVersion, libraryApi, showcaseDoc, type LibraryLook, type LibraryLookSummary } from '../looks/library.ts';
+import { useEngine } from './engine.tsx';
 import { drawSketch, FRAME_H, FRAME_W } from './sketches/index.ts';
 import type { StoryboardDoc } from './types.ts';
 
@@ -33,6 +35,7 @@ export default function LibraryLooks({ doc, onRefresh, onUsed }: { doc: Storyboa
   const [said, setSaid] = useState('');
   useEffect(() => { libraryApi.list().then(setLooks).catch(e => setError((e as Error).message)); }, []);
   const using = doc.look?.library;
+  const choice = useEngine({ tools: false });
 
   const use = async (l: LibraryLookSummary) => {
     const words = doc.look?.notes.trim();
@@ -48,7 +51,13 @@ export default function LibraryLooks({ doc, onRefresh, onUsed }: { doc: Storyboa
     finally { setBusy(''); }
   };
 
-  if (looks && !looks.length) return <p className="hint">{tr('No looks in the library yet.')} <a href="/looks.html">{tr('Make one')}</a>{tr(': describe it, see it on ten applications in 2D and 3D, and use it here.')}</p>;
+  /** A look read from the deck is this storyboard's as soon as it is written. */
+  const deckLook = <DeckLook presentation={doc.brief?.presentation} choice={choice} disabled={!!busy} then={tr('It becomes this storyboard\'s look.')} onMade={async made => {
+    const list = await libraryApi.list(), l = list.find(x => x.id === made.id);
+    setLooks(list);
+    if (l) await use(l);
+  }} />;
+  if (looks && !looks.length) return <div className="library-looks"><p className="hint">{tr('No looks in the library yet.')} <a href="/looks.html">{tr('Make one')}</a>{tr(': describe it, see it on ten applications in 2D and 3D, and use it here.')}</p>{deckLook}</div>;
   return (
     <div className="library-looks">
       <div className="field-label">{tr('From the look library')}<span><a href="/looks.html">{tr('Open the library')}</a></span></div>
@@ -70,6 +79,7 @@ export default function LibraryLooks({ doc, onRefresh, onUsed }: { doc: Storyboa
           </div>
         ))}
       </div>
+      {deckLook}
       {said && <p className="hint">{said}</p>}
       {error && <p className="error">{error}</p>}
     </div>

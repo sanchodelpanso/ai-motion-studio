@@ -3,6 +3,8 @@
 /* Sticky beside the open look and scrolled on its own: every look has a 16:9 preview, so the list is taller than the screen. */
 .sb.looks .looks-list { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 92px); overflow-y: auto; overscroll-behavior: contain; }
 .sb.looks .looks-new { display: flex; gap: 6px; margin-bottom: 8px; }
+.sb.looks .looks-list .deck-look .actions { flex-direction: column; align-items: stretch; gap: 6px; }
+.sb.looks .looks-list .deck-look .hint { flex: none; font-size: 12px; }
 .sb.looks .looks-new input { flex: 1; min-width: 0; }
 .sb.looks .looks-item { display: grid; gap: 4px; text-align: left; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); font: inherit; }
 .sb.looks .looks-item.on { border-color: var(--cyan); box-shadow: inset 3px 0 var(--cyan); }
@@ -64,7 +66,7 @@
 .sb.looks .looks-add { display: flex; flex-direction: column; gap: 8px; }
 .sb.looks .looks-add-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .sb.looks .looks-add-row > input { flex: 1; min-width: 200px; }
-.sb.looks .looks-add-row > select { max-width: 100%; }
+.sb.looks .looks-add-row > select, .sb.looks .looks-run .actions > select { max-width: 100%; }
 .sb.looks .looks-reasoning { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .sb.looks .looks-reasoning select { max-width: 150px; }
 .sb.looks .looks-export { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 13px; }

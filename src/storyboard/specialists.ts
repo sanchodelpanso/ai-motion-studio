@@ -12,8 +12,8 @@
 // accepts or rejects each, and the accepted ones are applied together by regenerating the plan (regenerate.ts),
 // kept only once the creator has seen it, so notes about the same scene never undo one another.
 import { applySceneEdit, sceneChanges, spokenSeconds, type EditResult, type SceneEdit } from './edit.ts';
-import { boardPrompt, normalizeScene, sceneForPrompt, type BoardRequest, type PlanningGuidance } from './generate.ts';
-import { beatsOf, durationOf, isPause, pad2, pauseSeconds, type Cue, type GuidanceStamp, type StoryboardDoc, type StoryScene } from './types.ts';
+import { boardPrompt, lengthCeiling, lengthOf, normalizeScene, sceneForPrompt, type BoardRequest, type PlanningGuidance } from './generate.ts';
+import { LENGTH_TOLERANCE, beatsOf, durationOf, isPause, pad2, pauseSeconds, spokenWords, type Cue, type GuidanceStamp, type StoryboardDoc, type StoryScene } from './types.ts';
 
 export type SpecialistKind = 'opening' | 'connections' | 'closing' | 'design' | 'narration' | 'visuals' | 'educator';
 export const SPECIALISTS: SpecialistKind[] = ['opening', 'connections', 'closing', 'design', 'narration', 'visuals', 'educator'];
@@ -26,7 +26,7 @@ export const SPECIALIST_SKILL: Record<SpecialistKind, string> = {
   narration: 'narration-review', visuals: 'visual-review', educator: 'educator-review',
 };
 /** Raised whenever the specialists' instructions change, so a review says which ones wrote it. */
-export const SPECIALIST_VERSION = 4;
+export const SPECIALIST_VERSION = 5;
 
 /** The specialists who write notes, in the order their notes are applied: how the video is built, then what it says, before how it is worded and shown. */
 export type NoteWriter = 'design' | 'educator' | 'narration' | 'visuals';
@@ -227,7 +227,7 @@ function sceneBlock(doc: StoryboardDoc, s: StoryScene, i: number): string {
   const lands = (c: Cue) => c[2] ? `with ${c[2].part}${c[2].at === 'end' ? ' (as it ends)' : ''}` : `at ${c[0].toFixed(1)} s`;
   const beats = beatsOf(s);
   return [
-    `## ${pad2(i + 1)} "${s.id}": ${s.title} (≈ ${Math.round(durationOf(s))} s)${chapter ? ` · chapter "${chapter.title}"` : ''}`,
+    `## ${pad2(i + 1)} "${s.id}": ${s.title} (≈ ${Math.round(durationOf(s))} s, ${spokenWords(s.narration)} words)${chapter ? ` · chapter "${chapter.title}"` : ''}`,
     s.purpose && `Purpose: ${s.purpose}`,
     s.assumes?.length && `Assumes: ${s.assumes.join('; ')}`,
     s.establishes?.length && `Establishes: ${s.establishes.join('; ')}`,
@@ -296,6 +296,21 @@ function timingBlock(doc: StoryboardDoc, voice?: VoiceTiming): string {
   return `TIMING (the voice-over is read by a text-to-speech voice at speed ${speed}, about ${round(rate)} words a second; the plan was timed at 2.4. "After it" is the time left in the scene once the voice stops, planned pauses included in the voice)\n${lines.join('\n')}${unmeasured}`;
 }
 
+/**
+ * Where the plan stands against the length its brief asks for, and what that leaves a fix to work with: every
+ * specialist's fix adds words unless it is told what they cost.
+ */
+function lengthBlock(doc: StoryboardDoc, kind: SpecialistKind): string {
+  if (!doc.brief) return '';
+  const { asked, words, over, tooLong } = lengthOf(doc, doc.brief.minutes), left = Math.floor(lengthCeiling(doc) - doc.duration);
+  const stands = `The brief asks for ${clock(asked)}; the plan runs ${clock(doc.duration)} as it is timed, with ${words} words of narration${over > 0 ? `: ${Math.round(over)} seconds over${tooLong ? ', which is too long' : ''}` : ''}.`;
+  if (!writesNotes(kind)) return `LENGTH\n${stands} ${left > 0
+    ? `Your edits together may add at most ${left} seconds, about ${Math.floor(left * words / Math.max(1, doc.duration))} words: put new words in place of ones the scene can lose before you add any.`
+    : 'Your edits may not make it longer: a rewrite or a bridge takes no more time than the words it replaces, so for every sentence you add, cut one.'} A proposal that takes the plan past that is not used.`;
+  return `LENGTH\n${stands} A fix that adds words, a pause or a scene says what it cuts to make the room, so the plan your notes lead to is no longer than this one${tooLong ? ' and, where a note can, shorter' : ''}.${kind === 'educator'
+    ? ` A plan more than ${Math.round((LENGTH_TOLERANCE - 1) * 100)}% over its length gets a "scope" note of severity "must" that names the scenes or sentences to cut and what the viewer loses with each.` : ''}`;
+}
+
 const NOTE_RULES = `- Notes only: you edit nothing. Each note has one fix; split unrelated fixes. No note that only praises or repeats another.
 - The creator reads every note: refer to a sentence by quoting its words, never by its part id ("m3", "p0f2ml4"), and to a scene by its title or id.
 - "scenes" are ids from the plan; leave the list empty only for a note about the whole plan.`;
@@ -360,6 +375,7 @@ export function specialistPrompt(kind: SpecialistKind, request: BoardRequest, do
       pictured && doc.production?.continuity?.length ? `CONTINUITY THE PLAN PROMISES\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
       ...plan,
       educator ? timingBlock(doc, voice) : '',
+      lengthBlock(doc, kind),
       notesTask(kind),
     ].filter(Boolean).join('\n\n');
   }
@@ -404,7 +420,7 @@ ${doc.scenes.length > 2
     : `- The only join ("${first.id}" → "${second?.id ?? ''}") belongs to the opening and closing specialists: rate it, and propose nothing.`}
 - A proposal edits one or both scenes of its join and nothing else, and no scene is edited by two proposals: where two joins in a row need the same scene, fix one of them from its other side.
 - Update the "link" of a scene whose ending you change, so it says what the words now say and whether the idea carries across the cut.`;
-  return [boardPrompt(request), entities, ...plan, task, EDITS_FORM].filter(Boolean).join('\n\n');
+  return [boardPrompt(request), entities, ...plan, lengthBlock(doc, kind), task, EDITS_FORM].filter(Boolean).join('\n\n');
 }
 
 const text = (v: unknown) => typeof v === 'string' ? v.trim() : '';
@@ -530,6 +546,9 @@ export function readSpecialistReply(kind: SpecialistKind, raw: unknown, doc: Sto
   }
   const given = Array.isArray(r.proposals) ? r.proposals as Record<string, unknown>[] : [];
   const edited = new Set<string>();
+  // Bridges are all kept together, so they share the room the length leaves; two openings or closings are alternatives.
+  const ceiling = lengthCeiling(doc);
+  let added = 0;
   // At most two alternative openings or closings: any more are left out rather than sent back.
   given.slice(0, own ? 2 : undefined).forEach((p, k) => {
     const where = `Proposal ${k + 1}`, problem = text(p?.problem);
@@ -562,7 +581,12 @@ export function readSpecialistReply(kind: SpecialistKind, raw: unknown, doc: Sto
     const applied = applyProposal(doc, { scenes, edits: out });
     if (!applied.doc) { errors.push(...applied.errors.map(e => `${where}: ${e}`)); return; }
     if (!sceneChanges(doc.scenes, applied.doc.scenes).length) return;
-    if (!own) ids.forEach(id => edited.add(id));
+    const longer = applied.doc.duration - doc.duration;
+    if (longer > 0.05 && doc.duration + added + longer > ceiling + 0.05) {
+      errors.push(`${where} makes the plan ${round(longer)} s longer, and the brief asks for ${clock(doc.brief!.minutes * 60)} (the plan runs ${clock(doc.duration)}${added ? `, ${round(added)} s more with your earlier proposals` : ''}): say it in no more time than the words it replaces, cutting a sentence for each one you add.`);
+      return;
+    }
+    if (!own) { added += Math.max(0, longer); ids.forEach(id => edited.add(id)); }
     review.proposals.push({
       id: `p${k + 1}`, scenes, ...(join && { join }), ...(text(p.approach) && { approach: text(p.approach) }),
       problem, evidence: lines(p.evidence), why: text(p.why), edits: out,

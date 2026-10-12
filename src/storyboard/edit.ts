@@ -4,7 +4,7 @@
 // whole video are worked out from them here, never edited on their own. A cue anchored to a narration part lands
 // with it: when the narration or the length changes, it moves with its part, and the part it lands with cannot be
 // deleted from under it.
-import { PART_ID, PAUSE_REASONS, anchoredTimes, durationOf, isPause, partSeconds, type Cue, type CueAnchor, type NarrationItem, type SceneChange, type StoryboardDoc, type StoryScene } from './types.ts';
+import { PART_ID, PAUSE_REASONS, anchoredTimes, durationOf, isPause, lengthLimit, partSeconds, timecode, type Cue, type CueAnchor, type NarrationItem, type SceneChange, type StoryboardDoc, type StoryScene } from './types.ts';
 
 /** What an edit may change in a scene. Left out, a field stays as it is. */
 export interface SceneEdit {
@@ -225,6 +225,8 @@ export function planProblems(doc: StoryboardDoc): string[] {
   (doc.brief?.misconceptions ?? []).forEach((m, i) => {
     if (!findings.some(f => f.kind === 'misconception' && f.misconception === i)) blockers.push(`No educator verdict yet on the misconception "${m}": run the educator review and record its misconceptions.`);
   });
+  const minutes = doc.brief?.minutes;
+  if (minutes && doc.duration > lengthLimit(minutes)) blockers.push(`The video runs ${timecode(doc.duration)} and the brief asks for ${timecode(minutes * 60)}: regenerate the plan with an instruction to cut it to length, or shorten its scenes.`);
   return blockers;
 }
 

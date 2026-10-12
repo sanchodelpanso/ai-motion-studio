@@ -1,5 +1,6 @@
 // What every page's top bar shares: the studio's name and its settings.
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { onShowDollars, setShowDollars, showDollars } from '../agents/spend.ts';
 import { LANGS, lang, setLang, tr, type Lang } from '../i18n/index.ts';
 import { providersApi, type ProviderStatus } from '../agents/providers.ts';
 import { ProviderAuthModal } from './ProviderAuthModal.tsx';
@@ -20,6 +21,8 @@ export function SettingsMenu() {
   const [providers, setProviders] = useState<Record<string, ProviderStatus>>({});
   const [loading, setLoading] = useState(false);
   const detailsRef = useRef<HTMLDetailsElement | null>(null);
+  const [dollars, setDollars] = useState(showDollars());
+  useEffect(() => onShowDollars(() => setDollars(showDollars())), []);
 
   const loadProviders = useCallback(async (fresh = false) => {
     setLoading(true);
@@ -73,6 +76,11 @@ export function SettingsMenu() {
             <select value={lang} onChange={e => setLang(e.target.value as Lang)}>
               {LANGS.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
             </select>
+          </label>
+
+          <label className="settings-check" title={tr('A CLI on a subscription reports what its calls would cost at API prices: an estimate, not money spent. Off, runs say the tokens they used and how much of the plan\'s limits is used.')}>
+            <input type="checkbox" checked={dollars} onChange={e => { setShowDollars(e.target.checked); location.reload(); }} />
+            <span>{tr('Show dollar estimates')}<small>{tr('At API prices. Off: tokens and the plan\'s limits.')}</small></span>
           </label>
 
           <div className="settings-divider" />

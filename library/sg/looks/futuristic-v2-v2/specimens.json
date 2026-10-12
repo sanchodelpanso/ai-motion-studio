@@ -1,0 +1,758 @@
+[
+ {
+  "name": "ink",
+  "label": "fully drawn",
+  "call": "ink(c, 300, 208, 1180, 208, { lw: 2.4, seed: 2 })",
+  "entity": {
+   "use": "ink",
+   "props": {
+    "x0": 300,
+    "y0": 208,
+    "x1": 1180,
+    "y1": 208,
+    "lw": 2.4,
+    "seed": 2
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "ink",
+  "label": "p = 0: nothing",
+  "call": "ink(c, 300, 208, 1180, 208, { p: 0, seed: 2 })",
+  "entity": {
+   "use": "ink",
+   "props": {
+    "x0": 300,
+    "y0": 208,
+    "x1": 1180,
+    "y1": 208,
+    "p": 0,
+    "seed": 2
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "ink",
+  "label": "midway",
+  "call": "ink(c, 300, 208, 1180, 208, { p: 0.5, seed: 2 })",
+  "entity": {
+   "use": "ink",
+   "props": {
+    "x0": 300,
+    "y0": 208,
+    "x1": 1180,
+    "y1": 208,
+    "p": 0.5,
+    "seed": 2
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "ink-line",
+  "label": "fully drawn",
+  "call": "ink(c, 100, 100, 600, 300, { over: 0, seed: 4 })",
+  "entity": {
+   "use": "ink-line",
+   "props": {
+    "ax": 100,
+    "ay": 100,
+    "bx": 600,
+    "by": 300,
+    "ux": 0.928,
+    "uy": 0.371,
+    "bw": 2
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "ink-line",
+  "label": "p = 0: nothing",
+  "call": "ink(c, 100, 100, 600, 300, { p: 0, over: 0, seed: 4 })",
+  "entity": {
+   "use": "ink-line",
+   "props": {
+    "ax": 100,
+    "ay": 100,
+    "bx": 600,
+    "by": 300,
+    "ux": 0.928,
+    "uy": 0.371,
+    "bw": 2,
+    "p": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "hand",
+  "label": "fully lettered",
+  "call": "hand(c, 'VIEW A', 268, 810, { size: 20, seed: 3 })",
+  "entity": {
+   "use": "hand",
+   "at": [
+    268,
+    810
+   ],
+   "props": {
+    "text": "VIEW A",
+    "size": 20
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "hand",
+  "label": "p = 0: nothing",
+  "call": "hand(c, 'VIEW A', 268, 810, { size: 20, p: 0, seed: 3 })",
+  "entity": {
+   "use": "hand",
+   "at": [
+    268,
+    810
+   ],
+   "props": {
+    "text": "VIEW A",
+    "size": 20,
+    "p": 0
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "hand",
+  "label": "midway, centred",
+  "call": "hand(c, 'SIDE', 1340, 814, { size: 26, align: 'center', p: 0.5, seed: 33 })",
+  "entity": {
+   "use": "hand",
+   "at": [
+    1340,
+    814
+   ],
+   "props": {
+    "text": "SIDE",
+    "size": 26,
+    "align": "center",
+    "p": 0.5
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "marker-tex",
+  "label": "streaks and tooth",
+  "call": "markerFill(c, P.hero, 420, 192, 760, 510, { seed: 2 }) (its streaks)",
+  "entity": {
+   "use": "marker-tex",
+   "at": [
+    420,
+    192
+   ],
+   "props": {
+    "w": 760,
+    "h": 510,
+    "seed": 2
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "marker-rect",
+  "label": "full hero marker",
+  "call": "c.beginPath(); c.rect(540, 180, 520, 180); markerFill(c, P.hero, 540, 180, 520, 180, { seed: 11 })",
+  "entity": {
+   "use": "marker-rect",
+   "at": [
+    540,
+    180
+   ],
+   "props": {
+    "w": 520,
+    "h": 180,
+    "col": "hero",
+    "seed": 11
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "marker-rect",
+  "label": "a = 0: nothing",
+  "call": "c.beginPath(); c.rect(540, 180, 520, 180); markerFill(c, P.hero, 540, 180, 520, 180, { a: 0, seed: 11 })",
+  "entity": {
+   "use": "marker-rect",
+   "at": [
+    540,
+    180
+   ],
+   "props": {
+    "w": 520,
+    "h": 180,
+    "col": "hero",
+    "a": 0,
+    "seed": 11
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "marker-rect",
+  "label": "half strength",
+  "call": "c.beginPath(); c.rect(540, 180, 520, 180); markerFill(c, P.heroDark, 540, 180, 520, 180, { a: 0.5, seed: 12, band: 30 })",
+  "entity": {
+   "use": "marker-rect",
+   "at": [
+    540,
+    180
+   ],
+   "props": {
+    "w": 520,
+    "h": 180,
+    "col": "heroDark",
+    "a": 0.5,
+    "seed": 12,
+    "band": 30
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "marker-rect",
+  "label": "ellipse (grey disc)",
+  "call": "c.beginPath(); c.arc(700, 450, 150, 0, Math.PI * 2); markerFill(c, P.mech, 550, 300, 300, 300, { seed: 4, band: 36 })",
+  "entity": {
+   "use": "marker-rect",
+   "at": [
+    550,
+    300
+   ],
+   "props": {
+    "w": 300,
+    "h": 300,
+    "col": "mech",
+    "seed": 4,
+    "band": 36,
+    "ell": 1
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "hatch-rect",
+  "label": "plain hatch",
+  "call": "c.beginPath(); c.rect(400, 470, 220, 200); hatch(c, { gap: 5, a: 0.45, angle: 0.5 })",
+  "entity": {
+   "use": "hatch-rect",
+   "at": [
+    400,
+    470
+   ],
+   "props": {
+    "w": 220,
+    "h": 200,
+    "gap": 5,
+    "a": 0.45,
+    "angle": 0.5
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "hatch-rect",
+  "label": "cross-hatched",
+  "call": "c.beginPath(); c.rect(790, 102, 20, 62); hatch(c, { cross: true, gap: 4, a: 0.6 })",
+  "entity": {
+   "use": "hatch-rect",
+   "at": [
+    790,
+    102
+   ],
+   "props": {
+    "w": 20,
+    "h": 62,
+    "gap": 4,
+    "cross": 1,
+    "a": 0.6
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "cast-shadow",
+  "label": "full band",
+  "call": "castShadow(c, 880, 672, 660, 36, { seed: 5 })",
+  "entity": {
+   "use": "cast-shadow",
+   "at": [
+    880,
+    672
+   ],
+   "props": {
+    "w": 660,
+    "h": 36,
+    "seed": 5
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "cast-shadow",
+  "label": "growing",
+  "call": "castShadow(c, 715, 672, 330, 36, { seed: 5 })",
+  "entity": {
+   "use": "cast-shadow",
+   "at": [
+    715,
+    672
+   ],
+   "props": {
+    "w": 330,
+    "h": 36,
+    "seed": 5
+   }
+  },
+  "t": 1.5
+ },
+ {
+  "name": "callout",
+  "label": "before t0: nothing",
+  "call": "callout(c, 505, 330, 340, 108, 'HIGH-BYPASS FAN', s, 4.4, { size: 46, align: 'left', seed: 41 })",
+  "entity": {
+   "use": "callout",
+   "props": {
+    "ax": 505,
+    "ay": 330,
+    "tx": 340,
+    "ty": 108,
+    "text": "HIGH-BYPASS FAN",
+    "t0": 4.4,
+    "size": 46,
+    "align": "left",
+    "seed": 41
+   }
+  },
+  "t": 4
+ },
+ {
+  "name": "callout",
+  "label": "midway: leader drawing, head popping",
+  "call": "callout(c, 505, 330, 340, 108, 'HIGH-BYPASS FAN', s, 4.4, { size: 46, align: 'left', seed: 41 })",
+  "entity": {
+   "use": "callout",
+   "props": {
+    "ax": 505,
+    "ay": 330,
+    "tx": 340,
+    "ty": 108,
+    "text": "HIGH-BYPASS FAN",
+    "t0": 4.4,
+    "size": 46,
+    "align": "left",
+    "seed": 41
+   }
+  },
+  "t": 4.9
+ },
+ {
+  "name": "callout",
+  "label": "fully written",
+  "call": "callout(c, 505, 330, 340, 108, 'HIGH-BYPASS FAN', s, 4.4, { size: 46, align: 'left', seed: 41 })",
+  "entity": {
+   "use": "callout",
+   "props": {
+    "ax": 505,
+    "ay": 330,
+    "tx": 340,
+    "ty": 108,
+    "text": "HIGH-BYPASS FAN",
+    "t0": 4.4,
+    "size": 46,
+    "align": "left",
+    "seed": 41
+   }
+  },
+  "t": 7
+ },
+ {
+  "name": "callout",
+  "label": "dot end, text to the left",
+  "call": "callout(c, 626, 692, 430, 560, 'BODY 356', s, 2.5, { size: 56, end: 'dot' })",
+  "entity": {
+   "use": "callout",
+   "props": {
+    "ax": 626,
+    "ay": 692,
+    "tx": 430,
+    "ty": 560,
+    "text": "BODY 356",
+    "t0": 2.5,
+    "size": 56,
+    "end": "dot"
+   }
+  },
+  "t": 5
+ },
+ {
+  "name": "dim-line",
+  "label": "p = 0: nothing",
+  "call": "dimLine(c, 420, 790, 1448, 790, '3120', 0, { ext: 115, seed: 21 })",
+  "entity": {
+   "use": "dim-line",
+   "props": {
+    "ax": 420,
+    "ay": 790,
+    "bx": 1448,
+    "by": 790,
+    "label": "3120",
+    "p": 0,
+    "ext": 115,
+    "seed": 21
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "dim-line",
+  "label": "midway",
+  "call": "dimLine(c, 420, 790, 1448, 790, '3120', 0.5, { ext: 115, seed: 21 })",
+  "entity": {
+   "use": "dim-line",
+   "props": {
+    "ax": 420,
+    "ay": 790,
+    "bx": 1448,
+    "by": 790,
+    "label": "3120",
+    "p": 0.5,
+    "ext": 115,
+    "seed": 21
+   }
+  },
+  "t": 3.7
+ },
+ {
+  "name": "dim-line",
+  "label": "fully drawn",
+  "call": "dimLine(c, 420, 790, 1448, 790, '3120', 1, { ext: 115, seed: 21 })",
+  "entity": {
+   "use": "dim-line",
+   "props": {
+    "ax": 420,
+    "ay": 790,
+    "bx": 1448,
+    "by": 790,
+    "label": "3120",
+    "p": 1,
+    "ext": 115,
+    "seed": 21
+   }
+  },
+  "t": 5
+ },
+ {
+  "name": "dim-line",
+  "label": "vertical, upright label",
+  "call": "dimLine(c, 290, 208, 290, 672, '2380', 1, { ext: 125, upright: true, off: 44, seed: 25 })",
+  "entity": {
+   "use": "dim-line",
+   "props": {
+    "ax": 290,
+    "ay": 208,
+    "bx": 290,
+    "by": 672,
+    "label": "2380",
+    "p": 1,
+    "ext": 125,
+    "upright": 1,
+    "off": 44,
+    "seed": 25
+   }
+  },
+  "t": 5
+ },
+ {
+  "name": "title-block",
+  "label": "before t0: nothing",
+  "call": "titleBlock(c, 1340, 772, 320, 118, 'SERVER HALL', [['SHEET', '02 / 10'], ['SCALE', '1 : 50']], s, 0.3, { size: 34 })",
+  "entity": {
+   "use": "title-block",
+   "at": [
+    1340,
+    772
+   ],
+   "props": {
+    "w": 320,
+    "h": 118,
+    "title": "SERVER HALL",
+    "n": 2,
+    "k0": "SHEET",
+    "v0": "02 / 10",
+    "k1": "SCALE",
+    "v1": "1 : 50",
+    "t0": 0.3,
+    "size": 34
+   }
+  },
+  "t": 0.2
+ },
+ {
+  "name": "title-block",
+  "label": "ruling in",
+  "call": "titleBlock(c, 1340, 772, 320, 118, 'SERVER HALL', [['SHEET', '02 / 10'], ['SCALE', '1 : 50']], s, 0.3, { size: 34 })",
+  "entity": {
+   "use": "title-block",
+   "at": [
+    1340,
+    772
+   ],
+   "props": {
+    "w": 320,
+    "h": 118,
+    "title": "SERVER HALL",
+    "n": 2,
+    "k0": "SHEET",
+    "v0": "02 / 10",
+    "k1": "SCALE",
+    "v1": "1 : 50",
+    "t0": 0.3,
+    "size": 34
+   }
+  },
+  "t": 0.8
+ },
+ {
+  "name": "title-block",
+  "label": "fully drawn",
+  "call": "titleBlock(c, 1340, 772, 320, 118, 'SERVER HALL', [['SHEET', '02 / 10'], ['SCALE', '1 : 50']], s, 0.3, { size: 34 })",
+  "entity": {
+   "use": "title-block",
+   "at": [
+    1340,
+    772
+   ],
+   "props": {
+    "w": 320,
+    "h": 118,
+    "title": "SERVER HALL",
+    "n": 2,
+    "k0": "SHEET",
+    "v0": "02 / 10",
+    "k1": "SCALE",
+    "v1": "1 : 50",
+    "t0": 0.3,
+    "size": 34
+   }
+  },
+  "t": 3
+ },
+ {
+  "name": "title-block",
+  "label": "title only",
+  "call": "titleBlock(c, 1390, 785, 240, 100, 'c. 80 AD', [], s, 5.0, { size: 50 })",
+  "entity": {
+   "use": "title-block",
+   "at": [
+    1390,
+    785
+   ],
+   "props": {
+    "w": 240,
+    "h": 100,
+    "title": "c. 80 AD",
+    "t0": 5,
+    "size": 50
+   }
+  },
+  "t": 7
+ },
+ {
+  "name": "ink-box",
+  "label": "bare line, fully drawn",
+  "call": "inkBox(c, 860, 640, 34, 12, { lw: 1, seed: 70 })",
+  "entity": {
+   "use": "ink-box",
+   "at": [
+    860,
+    640
+   ],
+   "props": {
+    "w": 34,
+    "h": 12,
+    "lw": 1,
+    "seed": 70
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "ink-box",
+  "label": "p = 0: nothing",
+  "call": "inkBox(c, 860, 640, 34, 12, { p: 0, lw: 1, seed: 70 })",
+  "entity": {
+   "use": "ink-box",
+   "at": [
+    860,
+    640
+   ],
+   "props": {
+    "w": 34,
+    "h": 12,
+    "p": 0,
+    "lw": 1,
+    "seed": 70
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "ink-box",
+  "label": "midway, hero fill",
+  "call": "inkBox(c, 800, 450, 300, 180, { p: 0.6, fill: P.hero, dark: P.heroDark, stripe: P.key, seams: 3, guides: true, seed: 5 })",
+  "entity": {
+   "use": "ink-box",
+   "at": [
+    800,
+    450
+   ],
+   "props": {
+    "w": 300,
+    "h": 180,
+    "p": 0.6,
+    "fill": "hero",
+    "dark": "heroDark",
+    "stripe": "key",
+    "seams": 3,
+    "guides": 1,
+    "seed": 5
+   }
+  },
+  "t": 1
+ },
+ {
+  "name": "ink-box",
+  "label": "hero fill, full",
+  "call": "inkBox(c, 800, 450, 300, 180, { fill: P.hero, dark: P.heroDark, stripe: P.key, seams: 3, guides: true, seed: 5 })",
+  "entity": {
+   "use": "ink-box",
+   "at": [
+    800,
+    450
+   ],
+   "props": {
+    "w": 300,
+    "h": 180,
+    "fill": "hero",
+    "dark": "heroDark",
+    "stripe": "key",
+    "seams": 3,
+    "guides": 1,
+    "seed": 5
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "ink-box",
+  "label": "sc = 0: nothing",
+  "call": "inkBox(c, 392, 202, 22, 22, { sc: 0, rot: Math.PI / 4, lw: 1.8, paper: true, seed: 80 })",
+  "entity": {
+   "use": "ink-box",
+   "at": [
+    392,
+    202
+   ],
+   "props": {
+    "w": 22,
+    "h": 22,
+    "sc": 0,
+    "rot": 0.7854,
+    "lw": 1.8,
+    "paper": 1,
+    "seed": 80
+   }
+  },
+  "t": 0
+ },
+ {
+  "name": "ink-box",
+  "label": "paper gate tower, hatched, turned",
+  "call": "inkBox(c, 753, 160, 30, 44, { lw: 2.4, paper: true, hatch: true, rot: 0.3, seed: 99 })",
+  "entity": {
+   "use": "ink-box",
+   "at": [
+    753,
+    160
+   ],
+   "props": {
+    "w": 30,
+    "h": 44,
+    "lw": 2.4,
+    "paper": 1,
+    "hatch": 1,
+    "rot": 0.3,
+    "seed": 99
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "fan",
+  "label": "at rest",
+  "call": "fan(c, 540, 420, 172, 0, { sx: 0.42, n: 18, blur: 0 })",
+  "entity": {
+   "use": "fan",
+   "at": [
+    540,
+    420
+   ],
+   "props": {
+    "r": 172,
+    "rot": 0,
+    "sx": 0.42,
+    "n": 18,
+    "blur": 0
+   }
+  },
+  "t": 2
+ },
+ {
+  "name": "fan",
+  "label": "spinning with smear",
+  "call": "fan(c, 540, 420, 172, 4.2, { sx: 0.42, n: 18, blur: 0.5 })",
+  "entity": {
+   "use": "fan",
+   "at": [
+    540,
+    420
+   ],
+   "props": {
+    "r": 172,
+    "rot": 4.2,
+    "sx": 0.42,
+    "n": 18,
+    "blur": 0.5
+   }
+  },
+  "t": 5
+ },
+ {
+  "name": "fan",
+  "label": "sc = 0: nothing",
+  "call": "fan(c, 540, 420, 172, 0, { sc: 0 })",
+  "entity": {
+   "use": "fan",
+   "at": [
+    540,
+    420
+   ],
+   "props": {
+    "r": 172,
+    "sc": 0
+   }
+  },
+  "t": 0
+ }
+]

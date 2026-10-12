@@ -4,6 +4,7 @@
 // Continuity's rules open in a modal, the look chip opens the Look panel, Build the Build panel (drawing the whole video
 // and connecting its cuts) and Codex review its panel; what made the look is in Technical details.
 import { tr } from '../i18n/index.ts';
+import { andSpend, spendLine } from '../agents/spend.ts';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { codeHash } from '../look-renderer/renders.ts';
 import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
@@ -41,7 +42,7 @@ function useNow(running: unknown) {
 /** What the last run on the look did, or why it failed, in a line. */
 function lastLine(doc: StoryboardDoc, last: NonNullable<Look2DRun['last']>) {
   const failed = last.failed.length ? ` ${last.failed.map(f => `SC ${pad2(doc.scenes.findIndex(s => s.id === f.scene) + 1)}: ${f.error}`).join(' ')}` : '';
-  return `${last.ok ? `${last.kind === 'connect' ? 'Connected' : 'Drew'} ${last.drawn} scene${last.drawn === 1 ? '' : 's'} in ${took(last.seconds)}${last.cost ? ` · ≈ ${usd(last.cost)} at API prices` : ''}.` : last.error}${failed}`;
+  return `${last.ok ? `${last.kind === 'connect' ? 'Connected' : 'Drew'} ${last.drawn} scene${last.drawn === 1 ? '' : 's'} in ${took(last.seconds)}${andSpend(last.cost, last.usage)}.` : last.error}${failed}`;
 }
 
 /** The engine every run here uses, from the top bar. */
@@ -169,8 +170,8 @@ export function AnimaticTechnical({ n, doc }: { n: number; doc: StoryboardDoc })
       <Cell label="Look" tip="The look the 2D animatic is produced in"><Chips items={[`${look.name}${look.library ? ` ${look.library.version}` : ''}`, sourceOf(look)]} /></Cell>
       <Cell label="Last run" tip="The engine and model of the look's last run, and when it ran"><Chips items={[by(look.engine, look.model), when(look.at)]} /></Cell>
       <Cell label="Visual director" tip="The engine and model that wrote the look's direction, and when" empty="No direction">{d ? <Chips items={[by(d.engine, d.model), when(d.at)]} /> : undefined}</Cell>
-      <Cell label="Cost" tip="What the look's runs and its direction reported, as estimates at API prices" empty="Not reported">
-        {look.cost || d?.cost ? <Chips items={[...(look.cost ? [`${tr('Runs')} ≈ ${usd(look.cost)}`] : []), ...(d?.cost ? [`${tr('Direction')} ≈ ${usd(d.cost)}`] : [])]} /> : undefined}
+      <Cell label="Usage" tip="What the look's runs used: tokens and the plan's limits, or dollar estimates at API prices when those are turned on in Settings" empty="Not reported">
+        {spendLine(look.cost, look.usage) || spendLine(d?.cost) ? <Chips items={[...(spendLine(look.cost, look.usage) ? [`${tr('Runs')} ${spendLine(look.cost, look.usage)}`] : []), ...(spendLine(d?.cost) ? [`${tr('Direction')} ${spendLine(d?.cost)}`] : [])]} /> : undefined}
       </Cell>
     </div>
   </Section>;

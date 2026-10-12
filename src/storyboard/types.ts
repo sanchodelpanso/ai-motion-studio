@@ -285,8 +285,9 @@ export interface Look2D {
   at: number;
   engine: string;
   model: string;
-  /** What the runs on it reported, in USD: estimates at API prices. */
+  /** What the runs on it reported, in USD: estimates at API prices. And the tokens they used. */
   cost?: number;
+  usage?: import('../agents/spend.ts').Spend;
   /** Scenes the last run could not draw, and why. */
   failed?: { scene: string; error: string }[];
 }
@@ -940,6 +941,14 @@ export interface NarrationPart {
 
 /** Narration is spoken at about this many words a second, the estimate a plan is timed by until the voice is measured. */
 export const WORDS_PER_SECOND = 2.4;
+/** Ukrainian and Russian words are longer, so a voice says fewer of them a second (Silero mykyta, measured on a real board). */
+export const CYRILLIC_WORDS_PER_SECOND = 2;
+/** The rate a sentence is timed at, by the script it is written in. */
+export const wordsPerSecond = (text: string) => /[а-яіїєґ]/i.test(text) ? CYRILLIC_WORDS_PER_SECOND : WORDS_PER_SECOND;
+/** How far past the length its brief asks for a plan may run: a small overshoot is fine, more is sent back to be cut. */
+export const LENGTH_TOLERANCE = 1.15;
+/** The most seconds a plan asked to run `minutes` may run. */
+export const lengthLimit = (minutes: number) => minutes * 60 * LENGTH_TOLERANCE;
 /** How many words a pause without seconds stands in for, about three seconds. */
 export const PAUSE_WEIGHT = 7.5;
 /** Where one sentence ends and the next begins. */
@@ -949,8 +958,8 @@ export const isPause = (n: NarrationItem): n is StoryPause => 'pause' in n;
 export const partText = (n: NarrationItem) => isPause(n) ? n.pause : n.say;
 const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
 export const pauseSeconds = (p: StoryPause) => p.seconds ?? (p.weight ?? PAUSE_WEIGHT) / WORDS_PER_SECOND;
-/** How long a part takes, by the estimate: its words at WORDS_PER_SECOND, or the pause's seconds. */
-export const partSeconds = (n: NarrationItem) => isPause(n) ? pauseSeconds(n) : words(n.say) / ((n as SpokenPart).speed || 1) / WORDS_PER_SECOND;
+/** How long a part takes, by the estimate: its words at the rate of its language, or the pause's seconds. */
+export const partSeconds = (n: NarrationItem) => isPause(n) ? pauseSeconds(n) : words(n.say) / ((n as SpokenPart).speed || 1) / wordsPerSecond(n.say);
 /** The narration read through, a pause as [what happens in it]. */
 export const narrationLine = (narration: NarrationItem[]) => narration.map(n => isPause(n) ? `[${n.pause}]` : n.say).join(' ');
 export const spokenWords = (narration: NarrationItem[]) => narration.reduce((n, item) => n + (isPause(item) ? 0 : words(item.say)), 0);

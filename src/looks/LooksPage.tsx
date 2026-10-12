@@ -3,6 +3,9 @@
 // look, and iterate: every round is a version, kept to compare and to go back to. A storyboard takes a version
 // as its guide.
 import { Brand, SettingsMenu } from '../storyboard/AppChrome.tsx';
+import DeckLook, { readPptx } from './DeckLook.tsx';
+import { pictureList } from '../storyboard/slide-pictures.ts';
+import { andSpend } from '../agents/spend.ts';
 import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import RefStrip from '../storyboard/RefStrip.tsx';
@@ -20,8 +23,8 @@ import { FRAME_H, FRAME_W, drawSketch } from '../storyboard/sketches/index.ts';
 import { FAMILY_LABEL, type StoryboardDoc } from '../storyboard/types.ts';
 import { missingSkills, styleCard } from '../storyboard/animatic.ts';
 import {
-  MIX_LOOKS, SHOWCASE_SIZE, currentVersion, isDraft, libraryApi, showcaseBoard, showcaseDoc,
-  type LibraryLook, type LibraryLookSummary, type LookApplication, type LookJobDone, type LookJobStatus, type LookVersion,
+  DECK_APPLICATIONS, MIX_LOOKS, SHOWCASE_SIZE, currentVersion, isDraft, libraryApi, showcaseBoard, showcaseDoc,
+  type LibraryLook, type LibraryLookSummary, type LookApplication, type LookDeck, type LookJobDone, type LookJobStatus, type LookVersion,
 } from './library.ts';
 
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -135,6 +138,8 @@ function AppCard({ app, draft, kept, onKeep, onChange, onRemove }: {
 }
 
 const OWN = '__own';
+/** The showcase plan's source: a presentation, attached or the one the version was planned from. */
+const DECK = '__deck';
 
 type AddAsk = { domain: string; perspective?: string; ask?: string; app?: LookApplication; suggest?: boolean; reasoning?: 'compact' };
 const ADD_REASONING_KEY = 'cs-motion.looks.add-reasoning';
@@ -343,6 +348,13 @@ export default function LooksPage() {
   const [keep, setKeep] = useState<string[]>([]);
   const [playing, setPlaying] = useState(() => store.get(PLAY_KEY, true));
   const [topics, setTopics] = useState(() => store.get(TOPICS_KEY, false));
+  /** The one subject or video the showcase is proposed from; none spreads it over many. */
+  const [from, setFrom] = useState('');
+  const [fromOwn, setFromOwn] = useState('');
+  /** A presentation attached here to take the applications from; it goes with the look it was attached for. */
+  const [attached, setAttached] = useState<LookDeck | null>(null);
+  const [attaching, setAttaching] = useState(false);
+  const deckInput = useRef<HTMLInputElement>(null);
   const [now, setNow] = useState(Date.now());
 
   useEffect(() => { store.set(PLAY_KEY, playing); }, [playing]);
@@ -373,6 +385,7 @@ export default function LooksPage() {
     // The look picked before stays on screen only until this one arrives, never in its place.
     setLook(l => l?.id === id ? l : null);
     setError('');
+    setAttached(null);
     loadLook();
     const url = new URL(location.href);
     if (id) url.searchParams.set('look', id); else url.searchParams.delete('look');
@@ -409,11 +422,18 @@ export default function LooksPage() {
   }, [job?.id]);
 
   const v = look?.versions.find(x => x.id === versionId) ?? (look ? currentVersion(look) : undefined);
+  // A version made or planned from a presentation is proposed from it, with nothing attached again, unless another
+  // source is picked. Its deck can arrive after the version does (a look being read from one): it is picked then.
+  useEffect(() => { setFrom(f => v?.deck ? DECK : f === DECK && !attached ? '' : f); }, [look?.id, v?.id, v?.deck?.filename]);
   const doc = useMemo(() => look && v ? showcaseDoc(look, v) : null, [look, v]);
   const draft = !!v && isDraft(v);
   const busy = !!job;
   const missing = v?.sketch ? v.applications.filter(a => !v.sketch!.scenes[a.id]) : [];
   const run = { engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) };
+  const fromDomain = from === OWN ? fromOwn.trim() : from === DECK ? '' : from;
+  /** The presentation the applications come from: one attached here, else the one this version was planned from. */
+  const deck = attached ?? v?.deck;
+  const deckName = deck?.filename.replace(/\.pptx$/i, '') ?? '';
 
   const act = async (work: () => Promise<unknown>) => {
     setError('');
@@ -452,7 +472,15 @@ export default function LooksPage() {
     setLook(l);
     setVersionId(l.versions[0].id);
   });
-  const propose = () => v && begin(libraryApi.propose(id, { ...run, version: v.id, ask, keep: keep.filter(k => v.applications.some(a => a.id === k)), topics }));
+  const propose = () => v && begin(libraryApi.propose(id, { ...run, version: v.id, ask, keep: keep.filter(k => v.applications.some(a => a.id === k)), ...(from === DECK ? deck && { deck } : fromDomain ? { domain: fromDomain } : { topics }) }));
+  const attachDeck = (file: File) => act(async () => {
+    setAttaching(true);
+    try {
+      const p = await readPptx(file);
+      setAttached({ filename: p.filename, text: p.summaryText, slides: p.slideCount, pictures: pictureList(p) });
+      setFrom(DECK);
+    } finally { setAttaching(false); }
+  });
   const sketch = () => v && begin(libraryApi.sketch(id, { ...run, version: v.id }).then(j => { setVersionId(j.version); return j; }));
   const redraw = () => v && confirm(`Redraw ${v.id} in 2D from scratch with ${choice.model}, as a new version? ${v.id} keeps its drawing.`)
     && begin(libraryApi.sketch(id, { ...run, version: v.id, rebuild: true }).then(j => { setVersionId(j.version); return j; }));
@@ -513,6 +541,7 @@ export default function LooksPage() {
               <button className="quiet" onClick={stopMixing}>{tr('Cancel')}</button>
             </div>
           </div> : <button type="button" className="quiet looks-mix-start" onClick={() => setMixing(id ? [id] : [])}>{tr('Mix looks into a new one…')}</button>}
+          {!mixing && <DeckLook choice={choice} then={tr('It opens here.')} onMade={async made => { await loadList(); setId(made.id); }} />}
           <ExportLibrary />
           {looks?.map(l => (
             <button key={l.id} type="button" className={`looks-item${mixing ? (mixing.includes(l.id) ? ' picked' : '') : l.id === id ? ' on' : ''}`}
@@ -563,9 +592,9 @@ export default function LooksPage() {
                   ? <RefStrip refs={v.refs} onChange={refs => edit({ refs })} label={tr('Look pictures')} max={8} />
                   : <div className="refs">{v.refs.map(r => <a key={r} className="ref" href={`/scenes/${r}`} target="_blank" rel="noreferrer"><img src={`/scenes/${r}`} alt="" /></a>)}</div>}
                 {!draft && <div className="actions"><button className="quiet" onClick={branch} disabled={busy}>{tr('Change the words or pictures (new version)')}</button></div>}
-                {job?.kind === 'mix' && <div className="actions"><span className="hint" role="status">{tr('Mixing: writing its words and parts')} ({job.phase}) · {took((now - job.started) / 1000)}</span>
+                {(job?.kind === 'mix' || job?.kind === 'deck') && <div className="actions"><span className="hint" role="status">{job.kind === 'mix' ? tr('Mixing: writing its words and parts') : tr('Reading the presentation\'s pictures: writing its words and parts')} ({job.phase}) · {took((now - job.started) / 1000)}</span>
                   <button className="quiet" onClick={() => act(() => libraryApi.cancel(id))}>{tr('Stop')}</button></div>}
-                {!job && lastHere?.kind === 'mix' && <p className={lastHere.ok ? 'hint' : 'error'}>{lastHere.ok ? `${tr('Mixed in')} ${took(lastHere.seconds)}${lastHere.cost ? ` · ≈ ${usd(lastHere.cost)} at API prices` : ''}. ${tr('Next: propose its showcase.')}` : lastHere.error}</p>}
+                {!job && (lastHere?.kind === 'mix' || lastHere?.kind === 'deck') && <p className={lastHere.ok ? 'hint' : 'error'}>{lastHere.ok ? `${lastHere.kind === 'mix' ? tr('Mixed in') : tr('Read from the presentation in')} ${took(lastHere.seconds)}${andSpend(lastHere.cost)}. ${v.applications.length ? tr('Next: draw it in 2D, or change its showcase first.') : tr('Next: propose its showcase.')}` : lastHere.error}</p>}
                 <Spec v={v} />
               </section>
 
@@ -584,16 +613,37 @@ export default function LooksPage() {
                           onRemove={() => edit({ applications: v.applications.filter((_, k) => k !== i) })} />
                       ))}
                     </div>
-                  ) : <p className="hint">{tr('Propose the showcase: ten applications of the look, each from a different')} {topics ? tr('one of this quarter\'s videos') : tr('subject')} {tr('and seen a different way (isometric, flat front-on, top-down, close-up, wide, cutaway…).')}</p>}
+                  ) : <p className="hint">{from === DECK
+                    ? tr('Propose the showcase: {n} applications of the look, all from the presentation’s content, each a different idea from it seen a different way (isometric, flat front-on, top-down, close-up, wide, cutaway…).', { n: DECK_APPLICATIONS })
+                    : fromDomain
+                    ? tr('Propose the showcase: ten applications of the look, all from {domain}, each seen a different way (isometric, flat front-on, top-down, close-up, wide, cutaway…).', { domain: fromDomain })
+                    : <>{tr('Propose the showcase: ten applications of the look, each from a different')} {topics ? tr('one of this quarter\'s videos') : tr('subject')} {tr('and seen a different way (isometric, flat front-on, top-down, close-up, wide, cutaway…).')}</>}</p>}
                   {v.applications.length > 0 && <AddApp v={v} draft busy={busy} ready={choice.ready} job={job} last={lastHere} now={now} onAdd={addApp} />}
                   <div className="looks-run">
                     <input value={ask} onChange={e => setAsk(e.target.value)} disabled={busy} placeholder={tr('Optional: what the applications should explore, e.g. more data graphics; one dark scene; a character.')} aria-label={tr('What the applications should explore')} />
                     <div className="actions">
-                      <label className="check" title={`Take every application from the ${TOPICS.length} videos planned this quarter (CS, dev, AI: src/looks/topics.ts), never from maths, biology and the other general subjects.`}>
+                      <select aria-label={tr('Where the applications come from')} value={from} disabled={busy || attaching}
+                        onChange={e => { setFrom(e.target.value); if (e.target.value === DECK && !deck) deckInput.current?.click(); }}
+                        title={tr('Take every application from one subject or video, from a presentation, or spread them over many.')}>
+                        <option value="">{tr('A different subject each')}</option>
+                        <option value={DECK}>{deck ? tr('From the presentation “{name}”', { name: deckName }) : tr('From a PowerPoint presentation…')}</option>
+                        <optgroup label={tr('Subjects')}>{DOMAINS.map(d => <option key={d} value={d}>{d}</option>)}</optgroup>
+                        <optgroup label={tr('This quarter\'s videos')}>{TOPICS.map(t => <option key={t} value={t}>{t}</option>)}</optgroup>
+                        <option value={OWN}>{tr('Other…')}</option>
+                      </select>
+                      {from === OWN && <input value={fromOwn} onChange={e => setFromOwn(e.target.value)} disabled={busy} placeholder={tr('The domain, e.g. astronomy')} aria-label={tr('Your own domain')} />}
+                      {from === DECK && <>
+                        <button type="button" className="quiet" disabled={busy || attaching} onClick={() => deckInput.current?.click()}>
+                          {attaching ? tr('Reading the presentation…') : deck ? tr('Another .pptx…') : tr('Attach a .pptx…')}</button>
+                        {deck && !attaching && <span className="hint">{[deck.slides && tr('{n} slides', { n: deck.slides }), !attached && deck.pictures?.length && tr('{n} of its pictures kept', { n: deck.pictures.length }), deck.topic, !attached && tr('kept with this look: nothing to attach')].filter(Boolean).join(' · ')}</span>}
+                      </>}
+                      <input ref={deckInput} type="file" hidden accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                        onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; if (file) attachDeck(file); }} />
+                      {!from && <label className="check" title={`Take every application from the ${TOPICS.length} videos planned this quarter (CS, dev, AI: src/looks/topics.ts), never from maths, biology and the other general subjects.`}>
                         <input type="checkbox" checked={topics} disabled={busy} onChange={e => setTopics(e.target.checked)} /> {tr('Quarter\'s topics only')}
-                      </label>
-                      <button className={v.applications.length ? 'quiet' : 'go'} disabled={busy || !choice.ready || (!v.notes.trim() && !v.refs.length)} onClick={propose}
-                        title={!v.notes.trim() && !v.refs.length ? tr('Describe the look in words or pictures first') : undefined}>{v.applications.length ? `Propose again${keep.length ? ` (keeping ${keep.length})` : ''}` : tr('Propose the showcase')}</button>
+                      </label>}
+                      <button className={v.applications.length ? 'quiet' : 'go'} disabled={busy || attaching || !choice.ready || (!v.notes.trim() && !v.refs.length) || (from === OWN && !fromDomain) || (from === DECK && !deck)} onClick={propose}
+                        title={!v.notes.trim() && !v.refs.length ? tr('Describe the look in words or pictures first') : from === OWN && !fromDomain ? tr('Name the subject first') : from === DECK && !deck ? tr('Attach a .pptx first') : from === DECK ? tr('{n} applications from the presentation, planned around any you keep', { n: DECK_APPLICATIONS }) : undefined}>{v.applications.length ? `Propose again${keep.length ? ` (keeping ${keep.length})` : ''}` : tr('Propose the showcase')}</button>
                       {job?.kind === 'propose' && <span className="hint">{tr('Planning (')}{job.phase}) · {took((now - job.started) / 1000)}</span>}
                     </div>
                   </div>
@@ -667,7 +717,7 @@ export default function LooksPage() {
                           </>}
                       {job?.kind === 'teach' && <span className="hint">{tr('Teaching the style')} ({job.phase}) · {job.version} · {took((now - job.started) / 1000)}</span>}
                       {job?.kind === 'sketch' && <span className="hint">{job.phase === 'style' ? tr('Writing the style') : `Drawing ${job.done.length + job.failed.length} of ${job.todo.length}${job.todo.length < v.applications.length ? ` (the rest kept)` : ''}`} · {job.version} · {took((now - job.started) / 1000)}</span>}
-                      {!job && lastHere && <span className={lastHere.ok ? 'hint' : 'error'}>{lastHere.ok ? `Done in ${took(lastHere.seconds)}` : lastHere.error}{lastHere.cost ? ` · ${usd(lastHere.cost)}` : ''}</span>}
+                      {!job && lastHere && <span className={lastHere.ok ? 'hint' : 'error'}>{lastHere.ok ? `Done in ${took(lastHere.seconds)}` : lastHere.error}{andSpend(lastHere.cost)}</span>}
                     </div>
                   </div>
                 </section>

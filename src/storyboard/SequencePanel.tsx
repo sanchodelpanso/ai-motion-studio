@@ -2,6 +2,7 @@
 // camera move carries from one shot into the next. One run builds or revises all of it (or the shots picked),
 // and a render cuts it into each scene's take, which the storyboard, the cards and the video export play.
 import { tr } from '../i18n/index.ts';
+import { andSpend } from '../agents/spend.ts';
 import { isClaude } from '../agents/engines.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MAX_SEQUENCE_FRAMES, TAKE_PRESETS, blenderShotApi, sequenceApi, sequenceBudget, shotApi, type SequenceStatus, type ShotEngine, type ShotVersion, type TakeDone, type TakeJob } from './api.ts';
@@ -326,7 +327,7 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
 
         {busy && <RunLog run={run} />}
         {!busy && lastHere && (lastHere.ok
-          ? <p className="said">{lastHere.summary || tr('Finished.')} <span className="hint">{took(lastHere.seconds)}{lastHere.cost !== undefined ? ` · ${usd(lastHere.cost)}` : ''}{lastHere.written ? '' : tr(' · the sequence was not changed')}{lastHere.rendering ? tr(' · rendering a draft, shot by shot') : ''}</span></p>
+          ? <p className="said">{lastHere.summary || tr('Finished.')} <span className="hint">{took(lastHere.seconds)}{andSpend(lastHere.cost)}{lastHere.written ? '' : tr(' · the sequence was not changed')}{lastHere.rendering ? tr(' · rendering a draft, shot by shot') : ''}</span></p>
           : <p className="error">{lastHere.error}</p>)}
 
         <div className="takes">
@@ -396,7 +397,7 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
             <summary>{tr('Runs (')}{runs.length})</summary>
             <ol>{runs.map(r => (
               <li key={r.at}>
-                <div className="when">{new Date(r.at).toLocaleString()} · {ENGINE_LABEL[r.engine as ShotEngine] ?? r.engine} {r.model} · {scope(r.shots)}{r.notes?.length ? ` · notes ${r.notes.map(id => notes.find(n => n.id === id)?.n ?? '?').join(', ')}` : ''} · {took(r.seconds)}{r.cost !== undefined ? ` · ${usd(r.cost)}` : ''}{r.fresh ? tr(' · from scratch') : ''}</div>
+                <div className="when">{new Date(r.at).toLocaleString()} · {ENGINE_LABEL[r.engine as ShotEngine] ?? r.engine} {r.model} · {scope(r.shots)}{r.notes?.length ? ` · notes ${r.notes.map(id => notes.find(n => n.id === id)?.n ?? '?').join(', ')}` : ''} · {took(r.seconds)}{andSpend(r.cost)}{r.fresh ? tr(' · from scratch') : ''}</div>
                 {r.direction && <div>“{r.direction}”</div>}
                 {r.ok ? <div>{r.summary}</div> : <div className="run-error">{r.error}</div>}
               </li>
