@@ -1,6 +1,6 @@
 **Editor — a timeline for the final cut**
 
-Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–3 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
+Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–4 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
 
 The review revision:
 
@@ -424,6 +424,7 @@ Each step ends usable and keeps unedited boards byte-identical in playback.
    - Loudness uses libebur128's derivation of the BS.1770 filter for any sample rate; a full-scale 1 kHz tone reads −3.01 LUFS at 24, 44.1 and 48 kHz.
    - _Found on the way:_ a voice run saved unanchored cues as `[time, text, null]`, after which the storyboard could not be opened. Fixed where it was written (`applyMeasuredVoice`), and boards already saved that way are repaired when read.
 4. **Read-only timeline:** zoomable ruler, Scenes, Voice (waveform, pauses, words), Beats and Notes lanes, playhead sync and click-to-seek.
+   _Done:_ `src/editor/EditorTimeline.tsx` with the arithmetic in `src/editor/timeline-math.ts`. Lanes: Scenes, Cues (beats and on-screen type), Voice (waveform, pauses shaded and timed, the layout's breaths, written pauses and cuts between clips, words when zoomed in, sentences not yet spoken), Music, Effects and Notes. Zoom with ⌘/Ctrl-scroll or pinch around the pointer, the slider, `+`/`−` around the playhead, `Z` to fit and `⇧Z` for the scene; ←/→ step a frame, ⇧←/→ a second, ↑/↓ go to the cuts. The view follows the playhead while playing, and each board's zoom and scroll are remembered.
 5. **`ProgramPlayer`** with the look-ahead scheduler replaces `VoicePlayer`/`SoundPlayer` in Review and Editor. Bus faders.
 6. **Voice editing:** clip gain, nudge, trim, fades, takes, pause lengths with micro-fades, undo/redo, persistence via `EditOp` patches, and commit back to the scenes.
 7. **Scene length and condense:** the solver, scene clocks for every renderer, part-of-scene ranges, and "Fit to length".

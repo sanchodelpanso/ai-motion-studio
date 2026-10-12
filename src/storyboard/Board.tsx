@@ -31,7 +31,9 @@ import SoundPanel from './SoundPanel.tsx';
 import { ObjectsPanel } from './ObjectsPanel.tsx';
 import { shotSceneStatuses, soundSceneStatuses, voiceSceneStatuses } from './scene-status.ts';
 import { resolveProgram } from '../editor/program.ts';
-import { CutSummary, EditorTimeline } from '../editor/EditorTimeline.tsx';
+import { EditorTimeline } from '../editor/EditorTimeline.tsx';
+import { CutSummary } from '../editor/Inspector.tsx';
+import { editPoints, frameTimecode, nextEditPoint, stepFrames } from '../editor/timeline-math.ts';
 import { useAnalysis } from '../editor/useAnalysis.ts';
 import { VoicePlayer, useVoiceStatus } from './voice-state.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
@@ -175,6 +177,8 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const playhead = useRef<HTMLDivElement>(null);
   const editorPlayhead = useRef<HTMLDivElement>(null);
+  const editorClock = useRef<HTMLSpanElement>(null);
+  const editorFollow = useRef<((t: number, playing: boolean) => void) | null>(null);
 
   const compiled = useMemo(() => doc.scenes.map((_, i) => {
     const scene = shots[shotName(doc, i)];
@@ -233,6 +237,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   }, [doc.id]);
 
   const seek = useCallback((t: number) => { T.current = clamp(t, 0, live.current.doc.duration - 0.001); invalidate(); }, [invalidate]);
+  const currentTime = useCallback(() => T.current, []);
 
   useEffect(() => {
     const sketch = sketchCanvas.current!.getContext('2d')!, overlay = guideCanvas.current!.getContext('2d')!;
@@ -307,6 +312,8 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
         else { overlay.setTransform(1, 0, 0, 1, 0, 0); overlay.clearRect(0, 0, overlay.canvas.width, overlay.canvas.height); }
         playhead.current!.style.left = `${T.current / d.duration * 100}%`;
         if (editorPlayhead.current) editorPlayhead.current.style.left = `${T.current / d.duration * 100}%`;
+        if (editorClock.current) editorClock.current.textContent = frameTimecode(T.current, true);
+        editorFollow.current?.(T.current, L.playing);
         setIndex(i); setSecond(Math.floor(T.current));
         L.dirty = false;
       }
@@ -332,8 +339,17 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!PLAYER_WORKSPACES.has(workspace) || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.target !== document.body && !(e.target instanceof HTMLElement && e.target.classList.contains('player'))) return;
+      if (e.target !== document.body && !(e.target instanceof HTMLElement && (e.target.classList.contains('player') || e.target.closest('.editor-timeline')))) return;
       if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+      else if (workspace === 'editor' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        // The Editor steps by frames, or by seconds with Shift; ↑ and ↓ go to the cuts between scenes.
+        e.preventDefault();
+        const by = e.key === 'ArrowRight' ? 1 : -1;
+        seek(e.shiftKey ? T.current + by : stepFrames(T.current, by));
+      } else if (workspace === 'editor' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+        e.preventDefault();
+        seek(nextEditPoint(editPoints(live.current.doc), T.current, e.key === 'ArrowDown' ? 1 : -1));
+      } else if (workspace === 'editor' && (e.key === 'Home' || e.key === 'End')) { e.preventDefault(); seek(e.key === 'Home' ? 0 : live.current.doc.duration); }
       else if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'f' || e.key === 'F') toggleFull();
@@ -573,7 +589,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
         </div>
 
       </section>
-      {workspace === 'editor' && <EditorTimeline doc={doc} program={program} index={index} onSeek={seek} playhead={editorPlayhead} />}
+      {workspace === 'editor' && <EditorTimeline doc={doc} program={program} analysis={analysis} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} follow={editorFollow} time={currentTime} />}
       <section className="review-timeline" aria-label={tr('Timeline')} hidden={workspace === 'editor'}>
         <div className="chapters" aria-label={tr('Chapters')}>
           {doc.chapters.map((h, k) => {
