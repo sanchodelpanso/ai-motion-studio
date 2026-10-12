@@ -4,6 +4,7 @@ import { Fragment, type CSSProperties, type PointerEvent as ReactPointerEvent, t
 import { tr } from '../i18n/index.ts';
 import { EDIT_BUSES, pad2, timecode, timecodeTenths, type StoryboardDoc } from '../storyboard/types.ts';
 import type { Program } from './program.ts';
+import { summariseVoice, type BoardAnalysis } from './analysis.ts';
 
 const at = (t: number, duration: number): CSSProperties => ({ left: `${t / duration * 100}%` });
 const span = (start: number, end: number, duration: number): CSSProperties => ({ left: `${start / duration * 100}%`, width: `${Math.max(0, end - start) / duration * 100}%` });
@@ -57,7 +58,7 @@ export function EditorTimeline({ doc, program, index, onSeek, playhead }: {
 }
 
 /** What the Inspector shows with nothing selected: the cut as a whole. */
-export function CutSummary({ program }: { program: Program }) {
+export function CutSummary({ program, analysis, analysisError }: { program: Program; analysis: BoardAnalysis | null; analysisError: string }) {
   const voiced = program.voice.reduce((n, v) => n + v.srcOut - v.srcIn, 0);
   return <div className="cut-summary">
     <p className="hint">{program.edited ? tr('This cut has edits.') : tr('This cut is unedited: it plays exactly as the storyboard lays it out.')}</p>
@@ -70,5 +71,30 @@ export function CutSummary({ program }: { program: Program }) {
     </dl>
     <div className="field-label">{tr('Levels')}</div>
     <dl>{EDIT_BUSES.map(b => <Fragment key={b}><dt>{tr(b[0].toUpperCase() + b.slice(1))}</dt><dd>{formatDb(program.buses[b])}</dd></Fragment>)}</dl>
+    <AnalysisSummary program={program} analysis={analysis} error={analysisError} />
   </div>;
+}
+
+/** What the audio analysis found in the voice that plays: its pauses, its words and how loud it is. */
+function AnalysisSummary({ program, analysis, error }: { program: Program; analysis: BoardAnalysis | null; error: string }) {
+  const failed = analysis ? Object.entries(analysis.errors) : [];
+  const v = analysis && summariseVoice(program.voice.map(p => p.clip), analysis);
+  const signed = (n: number) => `${n < 0 ? '−' : ''}${Math.abs(n).toFixed(1)}`;
+  const lufs = (n: number | null) => n === null ? '—' : `${signed(n)} LUFS`;
+  return <>
+    <div className="field-label">{tr('Audio analysis')}{analysis && <span>{analysis.total} {analysis.total === 1 ? tr('file') : tr('files')}</span>}</div>
+    {error ? <p className="error">{error}</p>
+      : !analysis ? <p className="hint">{tr('Reading the audio…')}</p>
+      : analysis.pending ? <div className="analysis-progress" role="status">
+          <progress max={analysis.total} value={analysis.total - analysis.pending} />
+          <span className="hint">{tr('Analysing the audio:')} {analysis.total - analysis.pending} {tr('of')} {analysis.total}</span>
+        </div>
+      : !v?.analysed ? <p className="hint">{tr('No voice that plays in the cut to analyse yet.')}</p>
+      : <dl>
+          <dt>{tr('Pauses')}</dt><dd>{v.phrase} {tr('phrase')} · {v.word} {tr('between words')}</dd>
+          <dt>{tr('Words')}</dt><dd>{v.words} · {v.exact === v.words ? tr('timed by ElevenLabs') : v.exact ? `${v.exact} ${tr('timed')}, ${v.words - v.exact} ${tr('estimated')}` : tr('estimated')}</dd>
+          <dt>{tr('Loudness')}</dt><dd title={tr('Integrated loudness of the voice, and its quietest and loudest clip')}>{lufs(v.lufs)}{v.quietest !== null && v.loudest !== null && v.loudest - v.quietest >= 0.1 ? ` · ${signed(v.quietest)} … ${signed(v.loudest)}` : ''}</dd>
+        </dl>}
+    {!!failed.length && <p className="error" title={failed.map(([k, m]) => `${k}: ${m}`).join('\n')}>{failed.length} {failed.length === 1 ? tr('file could not be read') : tr('files could not be read')}.</p>}
+  </>;
 }

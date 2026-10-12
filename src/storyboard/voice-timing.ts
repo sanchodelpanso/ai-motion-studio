@@ -80,7 +80,8 @@ export function applyMeasuredVoice(doc: StoryboardDoc, clips: SpokenClip[]): Sto
         if (source > points.at(-1)![0] && source < durationOf(was)) points.push([source, next.start]);
       } });
       points.push([durationOf(was), d]);
-      const follow = (cues?: Cue[]) => cues && anchoredTimes(scene, cues.map(c => [milliseconds(mapTime(c[0], points)), c[1], c[2]])).sort((a, b) => a[0] - b[0]);
+      // An unanchored cue stays [time, text]: an undefined third element would be saved as null, which no board accepts.
+      const follow = (cues?: Cue[]) => cues && anchoredTimes(scene, cues.map((c): Cue => c[2] ? [milliseconds(mapTime(c[0], points)), c[1], c[2]] : [milliseconds(mapTime(c[0], points)), c[1]])).sort((a, b) => a[0] - b[0]);
       scene = { ...scene, beats: follow(was.beats), type: follow(was.type), sfx: follow(was.sfx) };
       // Keep a separate clock for each existing drawing. A newly generated drawing already uses the new timing.
       const codes = [doc.animatic?.scenes[was.id], ...(doc.looks2d ?? []).map(l => l.scenes[was.id]?.code)].filter((c): c is string => !!c);

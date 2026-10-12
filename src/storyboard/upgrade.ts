@@ -9,6 +9,17 @@ import { SENTENCE_BREAK, beatsOf, partAt, type Cue, type NarrationItem, type Sto
 
 type LegacyItem = string | { id?: unknown; pause?: unknown; say?: unknown; [k: string]: unknown };
 
+/**
+ * Cues saved as [time, text, null] lose the null: a voice run once wrote an unanchored cue that way, and a board
+ * holding one could not be read. The content hashes do not see anchors, so nothing drawn for the scene goes stale.
+ */
+function withoutNullAnchors(s: StoryScene): StoryScene {
+  const broken = (c: unknown) => Array.isArray(c) && c.length > 2 && c[2] === null;
+  const fix = (cues?: Cue[]) => cues?.some(broken) ? cues.map(c => broken(c) ? [c[0], c[1]] as Cue : c) : cues;
+  const beats = fix(s.beats), type = fix(s.type), sfx = fix(s.sfx);
+  return beats === s.beats && type === s.type && sfx === s.sfx ? s : { ...s, ...(beats && { beats }), ...(type && { type }), ...(sfx && { sfx }) };
+}
+
 const needsIds = (narration: LegacyItem[]) => narration.some(n => typeof n === 'string' || !n || typeof n !== 'object' || typeof n.id !== 'string');
 
 /** A scene with ids on its narration and anchors on its cues; the same scene when it already has them. */
@@ -48,13 +59,15 @@ export function upgradeStoryboard(raw: unknown): unknown {
   const legacyVoice = d.voice && (d.voice as { engine?: string }).engine === 'macos';
   const voice = legacyVoice ? { ...d.voice, engine: 'silero' as const, voice: 'mykyta' } : d.voice;
   const moved = new Map<string, { from: string; to: string }>();
+  let repaired = false;
   const scenes = d.scenes.map(s => {
     if (!s || typeof s !== 'object') return s;
-    const next = upgradeScene(s);
-    if (next !== s) moved.set(s.id, { from: legacyContentHash(s), to: contentHash(next) });
+    const whole = withoutNullAnchors(s), next = upgradeScene(whole);
+    if (whole !== s) repaired = true;
+    if (next !== whole) moved.set(s.id, { from: legacyContentHash(s), to: contentHash(next) });
     return next;
   });
-  if (!moved.size && !legacyVoice) return raw;
+  if (!moved.size && !legacyVoice && !repaired) return raw;
   const rehash = (id: string, hash: string) => { const m = moved.get(id); return m && m.from === hash ? m.to : hash; };
   return {
     ...d,

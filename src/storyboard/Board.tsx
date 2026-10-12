@@ -32,6 +32,7 @@ import { ObjectsPanel } from './ObjectsPanel.tsx';
 import { shotSceneStatuses, soundSceneStatuses, voiceSceneStatuses } from './scene-status.ts';
 import { resolveProgram } from '../editor/program.ts';
 import { CutSummary, EditorTimeline } from '../editor/EditorTimeline.tsx';
+import { useAnalysis } from '../editor/useAnalysis.ts';
 import { VoicePlayer, useVoiceStatus } from './voice-state.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
 import { contentHash } from './mock-plan.ts';
@@ -187,6 +188,8 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
   const soundStatuses = useMemo(() => soundSceneStatuses(doc, sound.status?.manifest), [doc, sound.status?.manifest]);
   // The cut as it plays, resolved from the board, its audio and the creator's edits.
   const program = useMemo(() => resolveProgram(doc, { voice: voice.status?.manifest, sound: sound.status?.manifest }), [doc, voice.status?.manifest, sound.status?.manifest]);
+  // What the audio holds (waveform, pauses, words, loudness), worked out on the server once the Editor is opened.
+  const { analysis, error: analysisError } = useAnalysis(doc.id, `${program.versions.voice}|${program.versions.sound}|${(doc.edit?.music ?? []).map(m => m.asset).join(',')}`, workspace === 'editor');
   const cued = doc.scenes.filter(x => x.sfx?.length).length;
   const soundSummary = cued ? `${soundStatuses.filter(x => x.tone === 'ready').length} ${tr('of')} ${cued} ${tr('scenes with cues ready')}` : tr('No sound cues planned');
 
@@ -468,7 +471,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
         {workspace === 'review' && <SceneStrip doc={doc} index={index} onSelect={goTo} statuses={lookStatuses ?? sketchStatuses} />}
         {workspace === 'editor' && <ViewToolbar helpLabel={tr('About the Editor workspace')}
           help={tr('The cut as it plays: every scene, voice clip, music cue and sound effect at its place on the timeline, under the same player as Review. Click or drag on the timeline to move the playhead. The Inspector, on the right, shows the levels and what is selected.')}
-          lead={<span className="hint">{program.edited ? tr('Edited cut') : tr('Unedited cut')} · {timecodeTenths(program.duration)}</span>}>
+          lead={<span className="hint">{program.edited ? tr('Edited cut') : tr('Unedited cut')} · {timecodeTenths(program.duration)}{analysis?.pending ? ` · ${tr('analysing the audio')} ${analysis.total - analysis.pending}/${analysis.total}` : ''}</span>}>
           <PanelToggle panel="editor-inspector" open={inspectorOpen} onToggle={() => setInspectorOpen(open => !open)} label={tr('Inspector')} icon={INSPECTOR_ICON} />
         </ViewToolbar>}
         {/* Review and the Editor share one player: one renderer, one clock. Each adds its own timeline under it. */}
@@ -603,7 +606,7 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       </div>
 
       {workspace === 'editor' && <SidePanel id="editor-inspector" kicker={tr('Editor')} title={tr('Inspector')} open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>
-        <CutSummary program={program} />
+        <CutSummary program={program} analysis={analysis} analysisError={analysisError} />
       </SidePanel>}
 
       <div id="workspace-panel-plan" role="tabpanel" aria-labelledby="workspace-tab-plan" hidden={workspace !== 'plan'}>
