@@ -8,7 +8,8 @@ import { Disclosure, Help, useUIState } from './ui-state.tsx';
 // back. Its look is chosen in Look & style; the 3D shots and the whole video in Blender are built from its frames.
 import { useEffect, useState } from 'react';
 import { animaticApi, mockApi, type MockStatus } from './api.ts';
-import { contentHash, layoutProblems } from './mock-plan.ts';
+import { layoutProblems } from './mock-plan.ts';
+import { changedSinceDrawn } from './staleness.ts';
 import { took, usd } from './run-state.tsx';
 import { durationOf, pad2, type StoryboardDoc } from './types.ts';
 
@@ -54,7 +55,7 @@ export function sketchSceneStatuses(doc: StoryboardDoc, run: Pick<SketchRun, 'jo
     const plan = doc.mockPlan?.scenes[scene.id];
     const overlaps = doc.animatic?.compiled && plan ? layoutProblems(plan.plan, durationOf(scene)) : [];
     const drawn = !!doc.animatic?.scenes[scene.id];
-    const stale = !!doc.animatic?.compiled && (plan?.hash !== contentHash(scene) || !drawn);
+    const stale = !!doc.animatic?.compiled && (!drawn || changedSinceDrawn(scene, plan?.hash, doc.animatic.scenes[scene.id]));
     const state = run.job?.drawing.includes(scene.id) ? 'drawing' : failed.has(scene.id) ? 'failed' : stale && plan ? 'stale' : drawn ? 'ready' : 'empty';
     const label = state === 'drawing' ? 'Sketching' : state === 'failed' ? 'Failed' : state === 'stale' ? 'Needs update' : state === 'ready' ? 'Ready' : doc.sketch ? 'Hand-drawn' : 'Text only';
     return { label: `${label}${plan?.hand ? ' · Edited' : ''}${overlaps.length ? ' · Overlap' : ''}`, tone: state === 'failed' ? 'error' : stale || overlaps.length ? 'warning' : state === 'ready' ? 'ready' : 'muted', detail: [label, failed.get(scene.id), ...overlaps].filter(Boolean).join(' · ') };
@@ -92,7 +93,7 @@ export default function AnimaticPanel({ doc, index, run, onRefresh, onWatch, sco
   const drawn = doc.scenes.filter(s => a?.scenes[s.id]).length;
   // What overlaps in each scene's plan, checked as the scene plays (the same check a sketch is sent back for).
   const crowded = new Map(sketched ? doc.scenes.flatMap(s => { const p = plans[s.id]; const found = p ? layoutProblems(p.plan, durationOf(s)) : []; return found.length ? [[s.id, found] as const] : []; }) : []);
-  const stale = sketched ? doc.scenes.filter(s => plans[s.id]?.hash !== contentHash(s) || !a?.scenes[s.id]) : [];
+  const stale = sketched ? doc.scenes.filter(s => !a?.scenes[s.id] || changedSinceDrawn(s, plans[s.id]?.hash, a.scenes[s.id])) : [];
   const failed = new Map((job?.failed ?? last?.failed ?? []).map(f => [f.scene, f.error]));
   const name = (id: string) => `SC ${pad2(doc.scenes.findIndex(s => s.id === id) + 1)}`;
 

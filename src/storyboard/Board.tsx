@@ -1,6 +1,6 @@
 import { DevMonitor } from './DevMonitor.tsx';
 import { tr } from '../i18n/index.ts';
-import { voiceTrackMatches } from './voice-timing.ts';
+import { shotClock, takeClock, visualTime, voiceTrackMatches } from './voice-timing.ts';
 import AnimaticReview, { type ReviewSummary } from './AnimaticReview.tsx';
 import { Disclosure, readUI, writeUI, useUIState } from './ui-state.tsx';
 import { planProblems } from './edit.ts';
@@ -38,7 +38,7 @@ import { useVoiceStatus } from './voice-state.ts';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
 import { useCut } from '../editor/useCut.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
-import { contentHash } from './mock-plan.ts';
+import { changedSinceDrawn } from './staleness.ts';
 import { activeTake, chapterEnd, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 
 /** What the frame shows: the 2D animatic, the 3D shot, or both split by a wipe. */
@@ -290,12 +290,15 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       const show3d = wants3d && !!c && !take;
       const video = takeVideo.current!;
       if (take) {
-        // The video keeps its own clock while it plays and is pulled back when it drifts; paused, it seeks.
+        // The video keeps its own clock while it plays and is pulled back when it drifts; paused, it seeks. A take
+        // rendered before the scene was retimed plays through the scene's clock: at its rate, and held where it holds.
         const src = takeUrl(L.names[i], take, 'preview.mp4');
         if (video.dataset.src !== src) { video.dataset.src = src; video.src = src; }
-        const at = Math.min(local, (take.frames - 0.5) / take.fps);
-        video.playbackRate = L.speed;
-        if (L.playing) {
+        const code = takeClock(take), end = (take.frames - 0.5) / take.fps, timeOf = (t: number) => Math.min(visualTime(s, code, t).seconds, end);
+        const at = timeOf(local), rate = (timeOf(local + 0.1) - at) / 0.1;
+        video.playbackRate = Math.min(4, Math.max(0.25, L.speed * (rate || 1)));
+        if (L.playing && rate < 0.05) { if (!video.paused) video.pause(); if (Math.abs(video.currentTime - at) > 0.5 / take.fps) video.currentTime = at; }
+        else if (L.playing) {
           if (video.paused) video.play().catch(() => undefined);
           if (Math.abs(video.currentTime - at) > 0.2) video.currentTime = at;
         } else {
@@ -306,7 +309,8 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       if (show3d && c) {
         const fresh = c !== loaded;
         if (fresh) { renderer.load(c); loaded = c; }
-        renderer.apply(sample(c, Math.min(local, c.duration)), { sceneCamera: true });
+        // A 3D shot built before the scene was retimed plays through the scene's clock.
+        renderer.apply(sample(c, Math.min(visualTime(s, shotClock(s), local).seconds, c.duration)), { sceneCamera: true });
         renderer.render();
         // Model files load in the background: draw again when they have arrived.
         if (fresh) renderer.whenLoaded().then(() => { live.current.dirty = true; wake.current(); });
@@ -466,7 +470,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const planWarning = !!problems.length && <p className="hint warn-text plan-warning">{tr('The plan has')} {problems.length} {tr(problems.length === 1 ? 'open problem' : 'open problems')}{tr(': what is produced now may have to follow later fixes. See the Plan tab.')}</p>;
   const openPlan = () => { setPlanView('overview'); openWorkspace('plan'); };
   const mj = sketch.job, ml = sketch.last, sketched = doc.mockPlan?.scenes[s.id];
-  const outdated = !!doc.animatic?.compiled && !!sketched && sketched.hash !== contentHash(s);
+  const outdated = !!doc.animatic?.compiled && !!sketched && changedSinceDrawn(s, sketched.hash, doc.animatic.scenes[s.id]);
   const mockTag = mj?.drawing.includes(s.id) ? 'BEING SKETCHED NOW'
     : doc.animatic?.scenes[s.id] ? outdated ? 'SKETCH OUT OF DATE · THE SCENE CHANGED' : ''
     : mj ? `SKETCHING · ${mj.done.length} OF ${mj.scenes.length}`
@@ -640,7 +644,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       {workspace === 'editor' && <SidePanel id="editor-inspector" kicker={tr('Editor')} title={tr('Inspector')} open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>
         {cut.selected
           ? <SelectionInspector board={doc.id} doc={cut.doc} program={program} voice={cut.voice} selected={cut.selected} onEdit={cut.editCut} onSelect={selectInCut} error={cut.error} />
-          : <CutSummary program={program} analysis={analysis} analysisError={analysisError} onEdit={cut.editCut} error={cut.error} />}
+          : <CutSummary doc={cut.doc} voice={cut.voice} program={program} analysis={analysis} analysisError={analysisError} onEdit={cut.editCut} error={cut.error} />}
       </SidePanel>}
 
       <div id="workspace-panel-plan" role="tabpanel" aria-labelledby="workspace-tab-plan" hidden={workspace !== 'plan'}>

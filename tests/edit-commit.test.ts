@@ -97,3 +97,17 @@ test('picking an ElevenLabs take copies it in from the cache and lays the cut ou
   assert.equal(doc.scenes[0].end, 4.23);
   await assert.rejects(commitCut('commit-take', d => ({ ...d, edit: applyEditOps(d.edit, [{ op: 'clip', clip: clip.id, set: { take: 4 } }]) })), /no longer kept/);
 });
+
+test('a scene given a length is committed condensed: its pauses shortened, and the track mixed at that length', async () => {
+  const { dir } = await board('commit-fit');
+  // 3.73 s naturally: tail 0.35 → 0.12 and breath 0.18 → 0.08 give 0.33; the rest comes from the 0.4 s pauses.
+  const { doc, voice } = await commitCut('commit-fit', d => ({ ...d, edit: applyEditOps(d.edit, [{ op: 'scene', scene: 'one', set: { duration: 3 } }]) }));
+  assert.equal(doc.scenes[0].end, 3);
+  assert.ok(voiceTrackMatches(doc, voice));
+  assert.ok(voice!.clips[1].start < 1.5, 'the second sentence comes sooner');
+  const track = decodeWav(await readFile(path.join(dir, voice!.track!))).samples;
+  assert.ok(Math.abs(track.length / RATE - 3) < 0.01);
+  // Each clip's pause went from 0.4 s to 0.2 s: speech, 0.2 s of silence, speech.
+  assert.ok(rms(track, 0.62, 0.78) < 1e-3);
+  assert.ok(rms(track, 0.82, 1.3) > 0.3);
+});

@@ -4,10 +4,10 @@
 import type { VoiceManifest } from '../voice/api.ts';
 import { sameVoice } from '../voice/engines.ts';
 import { speakable } from '../voice/script.ts';
-import { contentHash } from './mock-plan.ts';
+import { changedSinceDrawn } from './staleness.ts';
 import { boardVoiceScript, voiceSource } from './narration.ts';
-import { beatsOf, durationOf, isPause, pad2, pauseSeconds, timecodeTenths, type Cue, type Look2D, type StoryboardDoc, type StoryScene, type VoiceSettings } from './types.ts';
-import { codeKey, mapTime, timingSignature, voiceTrackMatches } from './voice-timing.ts';
+import { durationOf, isPause, pad2, pauseSeconds, timecodeTenths, type StoryboardDoc, type VoiceSettings } from './types.ts';
+import { timingSignature, voiceTrackMatches } from './voice-timing.ts';
 
 export type CheckArea = 'visuals' | 'opening' | 'ending' | 'sync' | 'pauses';
 export type Tone = 'ok' | 'warn' | 'fail' | 'info';
@@ -43,18 +43,6 @@ const OPENING_SILENCE = 1.2, ENDING_TAIL = [0.8, 5] as const, END_HOLD = 1.5;
 const plural = (n: number, what: string) => `${n} ${what}${n === 1 ? '' : 's'}`;
 const sc = (doc: StoryboardDoc, i: number) => `SC ${pad2(i + 1)} ${doc.scenes[i].short || doc.scenes[i].title}`;
 
-/**
- * The scene as its drawing was made for: the voice re-times a scene after it is drawn (its length and cue times),
- * and the drawing's clock follows. Undo that to tell re-timing, which the drawing already handles, from an edit.
- */
-function editedSinceDrawn(scene: StoryScene, drawn: Look2D['scenes'][string]): boolean {
-  if (drawn.hash === contentHash(scene)) return false;
-  const clock = scene.visualClocks?.find(c => c.code === codeKey(drawn.code));
-  if (!clock) return true;
-  const back = clock.points.map(([a, b]) => [b, a] as [number, number]);
-  const undo = (cues?: Cue[]) => cues?.map((c): Cue => [Math.round(mapTime(c[0], back) * 1000) / 1000, c[1], c[2]]);
-  return contentHash({ ...scene, end: scene.start + clock.duration, beats: undo(beatsOf(scene)), type: undo(scene.type) }) !== drawn.hash;
-}
 
 export function finalReview(doc: StoryboardDoc, manifest: VoiceManifest | null): AreaReport[] {
   const clips = [...(manifest?.clips ?? [])].sort((a, b) => a.start - b.start);
@@ -65,7 +53,7 @@ export function finalReview(doc: StoryboardDoc, manifest: VoiceManifest | null):
   if (!look) visuals.push({ tone: 'fail', text: 'No 2D look is produced yet.', why: 'The video would export as the grey mock.', fix: { kind: 'open', workspace: 'animatic', label: 'Produce it in 2D animatic' } });
   else {
     const missing = doc.scenes.flatMap((s, i) => look.scenes[s.id]?.code ? [] : [i]);
-    const edited = doc.scenes.flatMap((s, i) => look.scenes[s.id]?.code && editedSinceDrawn(s, look.scenes[s.id]) ? [i] : []);
+    const edited = doc.scenes.flatMap((s, i) => look.scenes[s.id]?.code && changedSinceDrawn(s, look.scenes[s.id].hash, look.scenes[s.id].code) ? [i] : []);
     const failed = (look.failed ?? []).flatMap(f => { const i = doc.scenes.findIndex(s => s.id === f.scene); return i >= 0 && !look.scenes[f.scene]?.code ? [i] : []; });
     const loose = doc.scenes.flatMap((s, i) => i && look.scenes[s.id]?.code && look.scenes[doc.scenes[i - 1].id]?.code && !look.scenes[s.id].connected ? [i] : []);
     const ids = (is: number[]) => is.map(i => doc.scenes[i].id);

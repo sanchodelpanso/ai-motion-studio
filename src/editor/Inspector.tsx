@@ -1,10 +1,12 @@
 // The Editor's Inspector, on the right: with nothing selected, the cut as a whole (its levels, and what the audio
 // analysis found in the voice); otherwise whatever is selected on the timeline: a sentence, a pause inside one, or a
 // silence of the layout.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
-import { DEFAULT_DUCK, EDIT_BUSES, isPause, pad2, pauseSeconds, timecodeTenths, type EditBus, type StoryboardDoc } from '../storyboard/types.ts';
+import { DEFAULT_DUCK, EDIT_BUSES, isPause, pad2, partText, pauseSeconds, timecode, timecodeTenths, type EditBus, type StoryboardDoc, type StoryScene } from '../storyboard/types.ts';
+import { voiceSource } from '../storyboard/narration.ts';
 import { voiceApi, type VoiceManifest } from '../voice/api.ts';
+import { TIERS, fitToLength, sceneRoom, solveScene, type CondensePlan, type Tier } from './condense.ts';
 import type { Program } from './program.ts';
 import { summariseVoice, type BoardAnalysis } from './analysis.ts';
 import { editApi, type Takes } from './api.ts';
@@ -42,7 +44,9 @@ const BUS_NAMES: Record<EditBus, string> = { voice: 'Voice', music: 'Music', eff
 export const formatDb = (db: number) => db === -Infinity ? '−∞ dB' : `${db > 0 ? '+' : db < 0 ? '−' : ''}${Math.abs(db).toFixed(1)} dB`;
 
 /** What the Inspector shows with nothing selected: the cut as a whole. */
-export function CutSummary({ program, analysis, analysisError, onEdit, error }: { program: Program; analysis: BoardAnalysis | null; analysisError: string; onEdit: EditCut; error: string }) {
+export function CutSummary({ doc, voice, program, analysis, analysisError, onEdit, error }: {
+  doc: StoryboardDoc; voice: VoiceManifest | null; program: Program; analysis: BoardAnalysis | null; analysisError: string; onEdit: EditCut; error: string;
+}) {
   const voiced = program.voice.reduce((n, v) => n + v.srcOut - v.srcIn, 0);
   return <div className="cut-summary">
     <p className="hint">{program.edited ? tr('This cut has edits.') : tr('This cut is unedited: it plays exactly as the storyboard lays it out.')}</p>
@@ -59,9 +63,41 @@ export function CutSummary({ program, analysis, analysisError, onEdit, error }: 
     <label className="check"><input type="checkbox" checked={program.duck.on} onChange={e => onEdit([{ op: 'duck', duck: { ...DEFAULT_DUCK, ...program.duck, on: e.target.checked } }])} />{tr('Lower the music while the voice speaks')}</label>
     {program.duck.on && <Fader label={tr('Lowered by')} value={program.duck.amount} min={-30} max={0} reset={DEFAULT_DUCK.amount} format={formatDb}
       onChange={(amount, preview) => onEdit([{ op: 'duck', duck: { ...program.duck, amount } }], preview)} />}
+    {voiceSource(doc) === 'narration' && !!voice && <FitWhole doc={doc} voice={voice} duration={program.duration} onEdit={onEdit} />}
     {error && <p className="error" role="alert">{error}</p>}
     <AnalysisSummary program={program} analysis={analysis} error={analysisError} />
   </div>;
+}
+
+/** "m:ss", "m:ss.s" or seconds, as seconds; null when it is none of them. */
+export function parseClock(text: string): number | null {
+  const m = /^\s*(?:(\d+):)?(\d+(?:[.,]\d+)?)\s*$/.exec(text);
+  if (!m) return null;
+  const t = Number(m[1] ?? 0) * 60 + Number(m[2].replace(',', '.'));
+  return Number.isFinite(t) && t > 0 ? t : null;
+}
+
+/** Fit the whole video to a length: each voiced scene condensed or lengthened by its share (ED-07). */
+function FitWhole({ doc, voice, duration, onEdit }: { doc: StoryboardDoc; voice: VoiceManifest; duration: number; onEdit: EditCut }) {
+  const [value, setValue] = useState(''), [note, setNote] = useState('');
+  const clips = useMemo(() => new Map(voice.clips.map(c => [c.id, c])), [voice]);
+  const fit = () => {
+    const target = parseClock(value);
+    if (!target) { setNote(tr('Write the length as m:ss, for example 1:30.')); return; }
+    const { lengths, missing } = fitToLength(doc, clips, target);
+    const ops = Object.entries(lengths).filter(([id, d]) => { const s = doc.scenes.find(x => x.id === id)!; return Math.abs(s.end - s.start - d) > 5e-4 || doc.edit?.scenes?.[id]?.duration !== undefined; })
+      .map(([scene, d]): EditOp => ({ op: 'scene', scene, set: { duration: d } }));
+    setNote(missing > 0.01 ? `${tr('The pauses go only so far: the video can be')} ${timecodeTenths(target + missing)} ${tr('at the shortest without faster speech or cutting a sentence.')}` : '');
+    if (ops.length) onEdit(ops);
+  };
+  return <>
+    <div className="field-label">{tr('Fit the whole video')}<span>{tr('now')} {timecode(duration)}</span></div>
+    <form className="fit-row" onSubmit={e => { e.preventDefault(); fit(); }}>
+      <input type="text" inputMode="decimal" value={value} placeholder={timecode(duration)} aria-label={tr('Length to fit the video to, as m:ss')} onChange={e => setValue(e.target.value)} />
+      <button type="submit" disabled={!value.trim()}>{tr('Fit')}</button>
+    </form>
+    <p className="hint">{note || tr('Each scene gives or takes time from its pauses, the most where there is most room.')}</p>
+  </>;
 }
 
 /** What the audio analysis found in the voice that plays: its pauses, its words and how loud it is. */
@@ -99,7 +135,8 @@ export function SelectionInspector({ board, doc, program, voice, selected, onEdi
 }) {
   return <div className="cut-summary">
     <button type="button" className="quiet back" onClick={() => onSelect(null)}>← {tr('The whole cut')}</button>
-    {selected.kind === 'clip' ? <ClipInspector board={board} doc={doc} program={program} voice={voice} clip={selected.clip} onEdit={onEdit} onSelect={onSelect} />
+    {selected.kind === 'scene' ? <SceneInspector doc={doc} voice={voice} scene={selected.scene} onEdit={onEdit} />
+      : selected.kind === 'clip' ? <ClipInspector board={board} doc={doc} program={program} voice={voice} clip={selected.clip} onEdit={onEdit} onSelect={onSelect} />
       : selected.kind === 'gap' ? <GapInspector program={program} clip={selected.clip} anchor={selected.anchor} onEdit={onEdit} />
       : <SilenceInspector doc={doc} scene={selected.scene} silenceKey={selected.key} onEdit={onEdit} />}
     {error && <p className="error" role="alert">{error}</p>}
@@ -184,5 +221,73 @@ function SilenceInspector({ doc, scene, silenceKey, onEdit }: { doc: StoryboardD
       onChange={(seconds, preview) => onEdit([{ op: 'sceneGap', scene, key: silenceKey, seconds }], preview)} />
     <p className="hint">{tr('What follows moves with it. A scene is never shorter than 2 s. [ and ] change it by 50 ms (10 ms with Shift).')}</p>
     <button type="button" className="quiet" disabled={!g.edited} onClick={() => onEdit([{ op: 'sceneGap', scene, key: silenceKey, seconds: null }])}>{tr('Back to the layout\'s length')}</button>
+  </>;
+}
+
+const secs = (n: number) => `${n.toFixed(2)} s`;
+const signedSecs = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(2)} s`;
+const TIER_NAMES: Record<Tier, string> = { pause: 'Written pauses', tail: 'Ending', breath: 'Breaths', phrase: 'Pauses in sentences', word: 'Gaps between words' };
+
+/** Where a fitted length took its time from (or gave it to), and what it could not find. */
+function PlanSummary({ plan }: { plan: CondensePlan }) {
+  const tiers = TIERS.filter(t => plan.tiers[t]);
+  return <>
+    {tiers.length ? <ul className="plan-list">{tiers.map(t => <li key={t}><span>{tr(TIER_NAMES[t])}</span><span>{signedSecs(plan.tiers[t]!.seconds)} · {plan.tiers[t]!.count}</span></li>)}</ul>
+      : <p className="hint">{tr('Nothing to change: it is already this long.')}</p>}
+    {plan.missing > 0.001 && <p className="hint warn">{secs(plan.missing)} {tr('more would need faster speech or a sentence cut: every pause is at its shortest.')}</p>}
+  </>;
+}
+
+const itemLabel = (scene: StoryScene, id: string) => { const n = scene.narration.find(x => x.id === id); if (!n) return id; const t = partText(n); return isPause(n) ? `[${t}]` : t.split(/\s+/).slice(0, 5).join(' ') + (t.split(/\s+/).length > 5 ? '…' : ''); };
+
+function SceneInspector({ doc, voice, scene, onEdit }: { doc: StoryboardDoc; voice: VoiceManifest | null; scene: string; onEdit: EditCut }) {
+  const s = doc.scenes.find(x => x.id === scene), i = s ? doc.scenes.indexOf(s) : -1;
+  const clips = useMemo(() => new Map((voice?.clips ?? []).map(c => [c.id, c])), [voice]);
+  if (!s) return <p className="hint">{tr('This scene is not in the cut any more.')}</p>;
+  const asked = doc.edit?.scenes?.[scene] ?? {}, voiced = voiceSource(doc) === 'narration' && !!s.voiceTiming;
+  const length = s.end - s.start;
+  return <>
+    <div className="field-label">{tr('Scene')}<span>{pad2(i + 1)} · {timecodeTenths(s.start)} · {secs(length)}</span></div>
+    <p className="said">{s.title}</p>
+    {!voiced ? <p className="hint">{tr('Its length follows its voice-over. Generate the voice for this scene to change it here.')}</p>
+      : <SceneLength doc={doc} scene={s} clips={clips} asked={asked} onEdit={onEdit} />}
+    <button type="button" className="quiet" disabled={!doc.edit?.scenes?.[scene]} onClick={() => onEdit([{ op: 'scene', scene, reset: true }])}>{tr('Undo every change to this scene')}</button>
+  </>;
+}
+
+function SceneLength({ doc, scene: s, clips, asked, onEdit }: { doc: StoryboardDoc; scene: StoryScene; clips: Map<string, NonNullable<VoiceManifest>['clips'][number]>; asked: NonNullable<NonNullable<StoryboardDoc['edit']>['scenes']>[string]; onEdit: EditCut }) {
+  const room = sceneRoom(doc, s, clips), natural = Math.max(2, room.natural), solution = solveScene(doc, s, clips), scene = s.id;
+  const length = +(s.end - s.start).toFixed(3), shortest = Math.max(0.5, +(room.natural - room.room).toFixed(2));
+  return <>
+    <Fader label={tr('Length')} value={length} min={Math.min(shortest, length)} max={Math.max(+(natural * 2 + 5).toFixed(1), length)} step={0.05} reset={natural} format={secs}
+      onChange={(v, preview) => onEdit([{ op: 'scene', scene, set: { duration: Math.abs(v - natural) < 1e-6 ? null : v } }], preview)} />
+    <p className="hint">{asked.duration !== undefined ? `${tr('Its voice takes')} ${secs(natural)}; ${tr('as short as')} ${secs(shortest)} ${tr('with every pause at its shortest. Double-click the fader to go back.')}` : `${tr('As its voice takes it; as short as')} ${secs(shortest)} ${tr('with every pause at its shortest.')}`}</p>
+    {solution.plan && <PlanSummary plan={solution.plan} />}
+    <div className="field-label">{tr('When it is longer')}</div>
+    <div className="choice-row" role="radiogroup" aria-label={tr('When it is longer')}>
+      {([['hold', 'Hold at beats'], ['stretch', 'Slow evenly']] as const).map(([v, label]) => <label key={v} className="check">
+        <input type="radio" name={`fill-${scene}`} checked={(asked.fill ?? 'hold') === v} onChange={() => onEdit([{ op: 'scene', scene, set: { fill: v === 'hold' ? null : 'stretch' } }])} />{tr(label)}</label>)}
+    </div>
+    <RangeEditor scene={s} asked={asked} plans={solution.ranges} onEdit={onEdit} />
+  </>;
+}
+
+/** Parts of a scene given a length of their own, from one item of its narration to another. */
+function RangeEditor({ scene: s, asked, plans, onEdit }: { scene: StoryScene; asked: NonNullable<NonNullable<StoryboardDoc['edit']>['scenes']>[string]; plans: { from: string; to: string; plan: CondensePlan }[]; onEdit: EditCut }) {
+  const items = s.narration, [from, setFrom] = useState(items[0]?.id ?? ''), [to, setTo] = useState(items.at(-1)?.id ?? ''), [value, setValue] = useState('');
+  const ranges = asked.ranges ?? [], scene = s.id;
+  const valid = items.findIndex(n => n.id === from) <= items.findIndex(n => n.id === to) && (parseClock(value) ?? 0) > 0;
+  const set = (next: typeof ranges) => onEdit([{ op: 'scene', scene, set: { ranges: next.length ? next : null } }]);
+  return <>
+    <div className="field-label">{tr('Part of the scene')}<span>{tr('its pauses fit it to a length')}</span></div>
+    {!!ranges.length && <ul className="plan-list">{ranges.map(r => { const p = plans.find(x => x.from === r.from && x.to === r.to)?.plan; return <li key={`${r.from}-${r.to}`}>
+      <span title={`${itemLabel(s, r.from)} → ${itemLabel(s, r.to)}`}>{itemLabel(s, r.from)} → {itemLabel(s, r.to)}</span>
+      <span>{secs(r.length)}{p && p.missing > 0.001 ? ` (+${p.missing.toFixed(2)})` : ''} <button type="button" className="quiet" aria-label={tr('Remove')} onClick={() => set(ranges.filter(x => x !== r))}>×</button></span></li>; })}</ul>}
+    <form className="range-row" onSubmit={e => { e.preventDefault(); if (valid) { set([...ranges.filter(r => r.from !== from || r.to !== to), { from, to, length: parseClock(value)! }]); setValue(''); } }}>
+      <select aria-label={tr('From')} value={from} onChange={e => setFrom(e.target.value)}>{items.map(n => <option key={n.id} value={n.id}>{itemLabel(s, n.id)}</option>)}</select>
+      <select aria-label={tr('To')} value={to} onChange={e => setTo(e.target.value)}>{items.map(n => <option key={n.id} value={n.id}>{itemLabel(s, n.id)}</option>)}</select>
+      <input type="text" inputMode="decimal" placeholder="s" aria-label={tr('Its length in seconds')} value={value} onChange={e => setValue(e.target.value)} />
+      <button type="submit" disabled={!valid}>{tr('Set')}</button>
+    </form>
   </>;
 }

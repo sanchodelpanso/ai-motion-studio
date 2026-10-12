@@ -5,7 +5,8 @@
 import type { MockDone, MockJob, MockRequest, ShotEngine } from '../src/storyboard/api.ts';
 import { transitionOf } from '../src/storyboard/animatic.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
-import { MOCK_STYLE, MOCK_SYSTEM, checkMockScene, compileMockScene, contentHash, mockPrompt, mockRepairPrompt, staleScenes, type MockScene } from '../src/storyboard/mock-plan.ts';
+import { MOCK_STYLE, MOCK_SYSTEM, checkMockScene, compileMockScene, contentHash, mockPrompt, mockRepairPrompt, type MockScene } from '../src/storyboard/mock-plan.ts';
+import { staleScenes } from '../src/storyboard/staleness.ts';
 import { beatsOf, durationOf, type Animatic, type MockPlanEntry, type StoryboardDoc } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';

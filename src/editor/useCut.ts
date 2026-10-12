@@ -10,8 +10,9 @@ import { layoutCut } from './layout.ts';
 import { applyEditOps, type EditOp } from './ops.ts';
 import { resolveProgram } from './program.ts';
 
-/** What is selected on the timeline: a voice clip, a pause inside one (by its anchor), or a silence of the layout. */
+/** What is selected on the timeline: a scene, a voice clip, a pause inside one (by its anchor), or a silence of the layout. */
 export type Selection =
+  | { kind: 'scene'; scene: string }
   | { kind: 'clip'; clip: string }
   | { kind: 'gap'; clip: string; anchor: string }
   | { kind: 'silence'; scene: string; key: string };

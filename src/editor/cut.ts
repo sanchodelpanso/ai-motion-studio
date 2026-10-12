@@ -7,8 +7,11 @@ import { durationOf, isPause, type ClipEdit, type StoryboardDoc } from '../story
 
 /** Part of a clip's file, [srcIn, srcOut), played `at` seconds after the clip starts. */
 export interface ClipPiece { srcIn: number; srcOut: number; at: number }
-/** A pause inside a clip as it plays: `at` seconds after the clip starts, `length` long; `natural` as it was spoken. */
-export interface ClipGap { anchor: string; kind: 'word' | 'phrase'; at: number; length: number; natural: number; edited: boolean }
+/**
+ * A pause inside a clip as it plays: `at` seconds after the clip starts, `length` long; `natural` as it was spoken.
+ * `edited` when set by hand; `fitted` when the scene's length set it (src/editor/condense.ts).
+ */
+export interface ClipGap { anchor: string; kind: 'word' | 'phrase'; at: number; length: number; natural: number; edited: boolean; fitted?: boolean }
 export interface ClipCut {
   pieces: ClipPiece[];
   gaps: ClipGap[];

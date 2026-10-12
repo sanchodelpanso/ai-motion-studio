@@ -325,6 +325,9 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
       } else if (selected.kind === 'silence') {
         const g = silences.find(x => x.scene === selected.scene && x.key === selected.key);
         if (g || reset) op = { op: 'sceneGap', scene: selected.scene, key: selected.key, seconds: reset ? null : ms3(clamp((g ? g.end - g.start : 0) + by * step, 0, 60)) };
+      } else if (selected.kind === 'scene') {
+        const s = program.scenes.find(x => x.scene === selected.scene);
+        if (s && live.current.doc.scenes.find(x => x.id === selected.scene)?.voiceTiming) op = { op: 'scene', scene: selected.scene, set: { duration: reset ? null : ms3(Math.max(0.5, s.end - s.start + by * step)) } };
       } else if (reset) op = { op: 'clip', clip: selected.clip, reset: true };
       if (!op) return;
       e.preventDefault();
@@ -365,10 +368,18 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
           onPointerDown={e => { if (e.button !== 0) return; e.currentTarget.setPointerCapture(e.pointerId); onSeek(timeAt(e)); }}
           onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) onSeek(timeAt(e)); }}>
           <div className="editor-row" style={{ top: TOP.scenes, height: 30 }}>
-            {program.scenes.map((s, i) => { const scene = doc.scenes[i]; return <div key={s.scene} className={`editor-item scene${i === index ? ' on' : ''}`} style={{ ...span(s.start, s.end), '--cat': doc.categories[scene.category]?.color } as CSSProperties}
-              title={`${pad2(i + 1)} ${scene.title} · ${timecodeTenths(s.start)}–${timecodeTenths(s.end)} · ${(s.end - s.start).toFixed(2)} s (${tr('double-click to zoom to it')})`} onDoubleClick={() => zoomToSpan(s.start, s.end)}>
-              <span className="editor-label"><span className="n">{pad2(i + 1)}</span> {scene.short || scene.title}</span>
-            </div>; })}
+            {program.scenes.map((s, i) => {
+              const scene = doc.scenes[i], on = selected?.kind === 'scene' && selected.scene === s.scene, asked = doc.edit?.scenes?.[s.scene]?.duration;
+              // A voiced scene's end can be dragged to give it a length: its voice is condensed or lengthened to fit.
+              const voiced = laidOut && !!scene.voiceTiming;
+              return <div key={s.scene} className={`editor-item scene${i === index ? ' on' : ''}${on ? ' selected' : ''}${asked !== undefined ? ' fitted' : ''}`} style={{ ...span(s.start, s.end), '--cat': doc.categories[scene.category]?.color } as CSSProperties}
+                title={`${pad2(i + 1)} ${scene.title} · ${timecodeTenths(s.start)}–${timecodeTenths(s.end)} · ${(s.end - s.start).toFixed(2)} s${asked !== undefined ? ` (${tr('length set')})` : ''}\n${voiced ? tr('Drag its end to change its length; double-click to zoom to it.') : tr('Double-click to zoom to it.')}`}
+                onPointerDown={() => onSelect({ kind: 'scene', scene: s.scene })} onDoubleClick={() => zoomToSpan(s.start, s.end)}>
+                <span className="editor-label"><span className="n">{pad2(i + 1)}</span> {scene.short || scene.title}{asked !== undefined && <span className="n"> ↔</span>}</span>
+                {voiced && <i className="editor-handle out" title={tr('Drag to change the scene\'s length')}
+                  onPointerDown={e => drag(e, { kind: 'scene', scene: s.scene }, dt => [{ op: 'scene', scene: s.scene, set: { duration: ms3(Math.max(0.5, s.end - s.start + dt)) } }])} />}
+              </div>;
+            })}
           </div>
           <div className="editor-row" style={{ top: TOP.beats, height: 20 }}>
             {doc.scenes.flatMap(s => [

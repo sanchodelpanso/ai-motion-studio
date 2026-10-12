@@ -1,6 +1,6 @@
 **Editor — a timeline for the final cut**
 
-Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–6 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
+Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–7 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
 
 The review revision:
 
@@ -438,8 +438,13 @@ Each step ends usable and keeps unedited boards byte-identical in playback.
    - The voice plays **clip by clip** where it still lines up: a reworded sentence drops out with its scene until it is spoken again, rather than silencing the whole voice-over.
    - The manifest's `built` now moves only when clip files change; `mixed` marks a track mixed again from the cut, so editing never makes the page fetch and decode every clip again.
    - In the Editor the Inspector sits beside the timeline on wide screens rather than over it.
-   - _Left for step 7_, as planned: a scene retimed by an edit (as by a voice run) still shows its drawing as out of date; Final review already tells retiming from editing, and that check is to be shared.
+   - _Left for step 7_, as planned: a scene retimed by an edit (as by a voice run) still shows its drawing as out of date; Final review already tells retiming from editing, and that check is to be shared. (Done in step 7.)
 7. **Scene length and condense:** the solver, scene clocks for every renderer, part-of-scene ranges, and "Fit to length".
+   _Done:_ `src/editor/condense.ts` solves a scene given a length (and parts of it given one) from its silences, tier by tier to the ED-07 floors, in proportion within a tier; longer adds to the written pauses, then the breaths, then the tail. Its result is never stored: `applyMeasuredVoice` and `resolveProgram` both solve it again, so the layout, the player and the track agree and a re-spoken voice is fitted again. A voiced scene's end is dragged on the Scenes lane (or `[`/`]` with it selected); its Inspector shows the length, how short its pauses allow, where the time came from and what is missing, "hold at beats" or "slow evenly", and the parts of the scene given a length. The whole cut's Inspector fits the video to a length, each scene giving in proportion to its room. _As built:_
+   - Silences set by hand are kept as they are; the solver works with the rest. A scene asked to be shorter than its floors allow is as short as they allow, and says by how much it missed; one asked to be longer always reaches it (the picture holds at the end). The 2 s minimum applies only to a scene without a length asked of it.
+   - **One clock per picture**: besides 2D drawings, the scene's CS Motion 3D shot (by the run that built it) and each Blender take (by when it was rendered) get a clock when the scene is retimed after them, so they play through it in Review; a take plays at the clock's rate and holds where it holds. "Slow evenly" makes those clocks linear instead of holding before beats.
+   - **Retimed is not edited**: `src/storyboard/staleness.ts` undoes a picture's clock before comparing the scene with what it was made for. The Review tag, the sketch and 2D panels, the looks and the 2D job's list of scenes to draw all use it (Final review already did), so a scene fitted to a length, or retimed by the voice, no longer asks for its drawings to be made again. Legacy beats read from `visuals` are not undone, since the layout never moved them.
+   - Part-of-scene ranges are held by narration items (from, to), not by times, so they survive the voice being spoken again.
 8. **Node mixdown + export** from the Program at 48 kHz stereo. Remove the ffmpeg mix graph and the `kokoro.py` mix step. Retime subtitles. Add the draft-voice check to Final review.
 9. **Music sections:** library, cues, fades, crossfades, analytic ducking, generate-for-section. Effects lane gain and offset.
 10. **AI assist:** the deterministic tools first, then "Sync with AI" proposals.

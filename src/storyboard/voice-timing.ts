@@ -1,5 +1,6 @@
 import { sameVoice } from '../voice/engines.ts';
 import { BREATH, LEAD, TAIL, cutClip } from '../editor/cut.ts';
+import { solveScene, withSolved } from '../editor/condense.ts';
 import type { SpokenClip, VoiceManifest } from '../voice/api.ts';
 import { speakable } from '../voice/script.ts';
 import { boardVoiceScript, narrationClipId, voiceSource } from './narration.ts';
@@ -10,7 +11,11 @@ export interface MeasuredTiming {
   duration: number;
   parts: { id: string; start: number; end: number }[];
 }
-export interface VisualClock { code: string; duration: number; points: [number, number][] }
+/**
+ * How a picture made for an earlier timing of its scene plays in the current one: [scene time it was made for, scene
+ * time now] points. Longer stretches hold before the next beat, unless the scene is set to slow evenly (`stretch`).
+ */
+export interface VisualClock { code: string; duration: number; points: [number, number][]; fill?: 'stretch' }
 export const timingSignature = (scene: StoryScene) => JSON.stringify(scene.narration);
 export const milliseconds = (n: number) => Math.round(n * 1000) / 1000;
 export function codeKey(code: string) {
@@ -30,13 +35,21 @@ export function mapTime(t: number, points: [number, number][]): number {
   return points.at(-1)![1];
 }
 
+/**
+ * What else a scene's picture is made of, besides its drawings, by identity: its CS Motion 3D shot (by the run that
+ * built it) and each Blender take (by when it was rendered). Each gets a clock when the scene is retimed after it.
+ */
+export const shotClock = (scene: StoryScene) => { const run = [...(scene.shot?.runs ?? [])].reverse().find(r => r.ok); return scene.shot?.scene && run ? `shot:${run.at}` : ''; };
+export const takeClock = (take: { id?: string; quality: string; at: number }) => `take:${take.id ?? take.quality}@${take.at}`;
+const pictureCodes = (scene: StoryScene) => [shotClock(scene), ...(scene.shot?.blender?.takes ?? []).map(takeClock)].filter(Boolean);
+
 export function visualTime(scene: StoryScene, code: string, seconds: number) {
-  const clock = scene.visualClocks?.find(c => c.code === codeKey(code));
+  const clock = code ? scene.visualClocks?.find(c => c.code === codeKey(code)) : undefined;
   if (!clock) return { seconds, duration: durationOf(scene) };
-  // Longer speech adds a hold before the next beat; it does not slow every gesture.
-  // Shorter speech compresses legacy artwork between its cues. New drawings need no remapping.
+  // Longer speech adds a hold before the next beat; it does not slow every gesture (unless the scene is set to slow
+  // evenly). Shorter speech compresses legacy artwork between its cues. New drawings need no remapping.
   let sampled = mapTime(seconds, clock.points.map(([a, b]) => [b, a]));
-  for (let i = 1; i < clock.points.length; i++) {
+  for (let i = 1; i < clock.points.length && clock.fill !== 'stretch'; i++) {
     const [a, start] = clock.points[i - 1], [b, end] = clock.points[i];
     if (seconds < start || seconds >= end || end - start <= b - a) continue;
     const tail = Math.min(0.25, (b - a) / 4), elapsed = seconds - start;
@@ -67,8 +80,10 @@ export function applyMeasuredVoice(doc: StoryboardDoc, clips: SpokenClip[], { se
     const complete = was.narration.every(n => isPause(n) || clipMatches(doc, was, n.id, byId.get(narrationClipId(was.id, n.id)), { settings }));
     let scene = was;
     if (complete && was.narration.length) {
-      const gaps = doc.edit?.scenes?.[was.id]?.gaps ?? {};
-      const spoken = (id: string) => { const clip = byId.get(id)!; return cutClip(clip.seconds, doc.edit?.clips?.[id], clip.silences).length; };
+      // A scene given a length (or parts of it given one) is condensed or lengthened to it (src/editor/condense.ts).
+      const asked = doc.edit?.scenes?.[was.id], solved = asked?.duration !== undefined || asked?.ranges?.length ? solveScene(doc, was, byId) : null;
+      const gaps = solved?.gaps ?? asked?.gaps ?? {};
+      const spoken = (id: string) => { const clip = byId.get(id)!; return cutClip(clip.seconds, withSolved(doc.edit?.clips?.[id], solved?.clips[id]), clip.silences).length; };
       let at = milliseconds(gaps.lead ?? LEAD);
       const parts = was.narration.map((n, i) => {
         const start = at;
@@ -78,7 +93,10 @@ export function applyMeasuredVoice(doc: StoryboardDoc, clips: SpokenClip[], { se
         if (!isPause(n) && was.narration[i + 1] && !isPause(was.narration[i + 1])) at = milliseconds(at + (gaps[`breath:${n.id}`] ?? BREATH));
         return { id: n.id, start, end };
       });
-      const d = milliseconds(Math.max(2, at + (isPause(was.narration.at(-1)!) ? 0 : gaps.tail ?? TAIL)));
+      // A scene is at least 2 s long, unless a length is asked of it: then it is that long, or as short as the
+      // floors allow. (Lengthened, it always reaches it: the picture holds at the end.)
+      const natural = at + (isPause(was.narration.at(-1)!) ? 0 : gaps.tail ?? TAIL), target = asked?.duration;
+      const d = milliseconds(target === undefined ? Math.max(2, natural) : Math.abs(natural - target) < 0.005 ? target : Math.max(natural, target));
       scene = { ...was, end: was.start + d, voiceTiming: { signature: timingSignature(was), duration: d, parts } };
       const oldParts = narrationParts(was), newParts = new Map(parts.map(p => [p.id, p]));
       const points: [number, number][] = [[0, 0]];
@@ -92,10 +110,11 @@ export function applyMeasuredVoice(doc: StoryboardDoc, clips: SpokenClip[], { se
       const follow = (cues?: Cue[]) => cues && anchoredTimes(scene, cues.map((c): Cue => c[2] ? [milliseconds(mapTime(c[0], points)), c[1], c[2]] : [milliseconds(mapTime(c[0], points)), c[1]])).sort((a, b) => a[0] - b[0]);
       scene = { ...scene, beats: follow(was.beats), type: follow(was.type), sfx: follow(was.sfx) };
       // Keep a separate clock for each existing drawing. A newly generated drawing already uses the new timing.
-      const codes = [doc.animatic?.scenes[was.id], ...(doc.looks2d ?? []).map(l => l.scenes[was.id]?.code)].filter((c): c is string => !!c);
+      const codes = [doc.animatic?.scenes[was.id], ...(doc.looks2d ?? []).map(l => l.scenes[was.id]?.code), ...pictureCodes(was)].filter((c): c is string => !!c);
+      const fill = asked?.fill === 'stretch' ? { fill: 'stretch' as const } : {};
       scene.visualClocks = [...new Set(codes)].map(code => {
         const key = codeKey(code), old = was.visualClocks?.find(c => c.code === key);
-        return { code: key, duration: old?.duration ?? durationOf(was), points: old ? old.points.map(([a, b]) => [a, milliseconds(mapTime(b, points))]) : points };
+        return { code: key, duration: old?.duration ?? durationOf(was), points: old ? old.points.map(([a, b]) => [a, milliseconds(mapTime(b, points))]) : points, ...fill };
       });
       if (scene.beats?.length) scene.visuals = scene.beats.map(([t, text]) => `${t.toFixed(1)}s ${text}`);
     }

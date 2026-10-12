@@ -7,7 +7,8 @@ import type { VoiceManifest } from '../voice/api.ts';
 import { DEFAULT_DUCK, EDIT_BUSES, durationOf, type DuckSettings, type EditBus, type StoryboardDoc } from '../storyboard/types.ts';
 import { matchingClips } from '../storyboard/voice-timing.ts';
 import { voiceSource } from '../storyboard/narration.ts';
-import { cutClip, type ClipGap } from './cut.ts';
+import { clipParts, cutClip, type ClipGap } from './cut.ts';
+import { solveScenes, withSolved, type SceneSolution } from './condense.ts';
 import { MICRO_FADE } from './envelope.ts';
 
 /** A scene's place in the cut, and its clock: [timeline seconds into the scene, source seconds] points. */
@@ -65,11 +66,16 @@ export function resolveProgram(doc: StoryboardDoc, sources: ProgramSources = {})
   // place, so a trimmed start leaves silence before it.
   const laidOut = voiceSource(doc) === 'narration';
   const clips: VoiceClipPlacement[] = [];
+  // Scenes given a length have pauses inside their clips condensed or lengthened by the solver, as the layout has them.
+  const solved = laidOut && voice ? solveScenes(doc, new Map(voice.clips.map(c => [c.id, c]))) : new Map<string, SceneSolution>();
   const voicePieces = spoken.flatMap((clip): VoicePiece[] => {
-    const e = edit?.clips?.[clip.id] ?? {};
-    const cut = cutClip(clip.seconds, e, clip.silences), start = clip.start + (e.offset ?? 0) + (laidOut ? 0 : Math.min(e.trimIn ?? 0, clip.seconds));
+    const e = edit?.clips?.[clip.id] ?? {}, fitted = solved.get(clipParts(clip.id).scene)?.clips[clip.id];
+    const cut = cutClip(clip.seconds, withSolved(e, fitted), clip.silences), start = clip.start + (e.offset ?? 0) + (laidOut ? 0 : Math.min(e.trimIn ?? 0, clip.seconds));
     if (cut.length <= 0) return [];
-    clips.push({ clip: clip.id, file: clip.file, start: ms(start), length: ms(cut.length), seconds: clip.seconds, gaps: cut.gaps, unmatched: cut.unmatched });
+    // Which pauses were set by hand, and which by fitting the scene to its length.
+    const hand = fitted ? new Set(cutClip(clip.seconds, e, clip.silences).gaps.filter(g => g.edited).map(g => g.anchor)) : null;
+    const gaps = hand ? cut.gaps.map(g => g.edited && !hand.has(g.anchor) ? { ...g, edited: false, fitted: true } : g) : cut.gaps;
+    clips.push({ clip: clip.id, file: clip.file, start: ms(start), length: ms(cut.length), seconds: clip.seconds, gaps, unmatched: cut.unmatched });
     const last = cut.pieces.length - 1;
     return cut.pieces.map((p, k) => ({
       clip: clip.id, file: clip.file, start: ms(start + p.at), srcIn: p.srcIn, srcOut: p.srcOut, gain: e.gain ?? 0,

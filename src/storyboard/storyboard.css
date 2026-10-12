@@ -2414,3 +2414,20 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .cut-summary .takes button { padding: 0 6px; height: 24px; }
 /* On a wide screen the Editor makes room for its Inspector rather than being covered by it: the timeline stays whole. */
 @media (min-width: 1180px) { .sb .workspace-content.editor-docked { padding-right: 530px; } }
+/* Scene lengths: the scene's end handle, a scene given a length, and the Inspector's plan, fit and ranges. */
+.sb .editor-item.scene.selected { box-shadow: inset 0 0 0 1.5px var(--cyan); }
+.sb .editor-item.scene.fitted { background-image: repeating-linear-gradient(90deg, transparent 0 7px, color-mix(in oklab, var(--cyan) 10%, transparent) 7px 8px); }
+.sb .editor-item.scene .editor-handle.out:hover, .sb .editor-item.scene.selected .editor-handle.out { background: color-mix(in oklab, var(--cyan) 40%, transparent); }
+.sb .cut-summary .plan-list { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 3px; font-size: 12.5px; }
+.sb .cut-summary .plan-list li { display: flex; justify-content: space-between; gap: 10px; min-width: 0; }
+.sb .cut-summary .plan-list li > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); }
+.sb .cut-summary .plan-list li > span:last-child { font: 12px var(--mono); color: var(--text); white-space: nowrap; }
+.sb .cut-summary .plan-list button { height: 20px; padding: 0 5px; }
+.sb .cut-summary .fit-row, .sb .cut-summary .range-row { display: flex; gap: 6px; align-items: center; margin: 4px 0 6px; }
+.sb .cut-summary .fit-row input { width: 90px; }
+.sb .cut-summary .range-row select { min-width: 0; flex: 1 1 0; }
+.sb .cut-summary .range-row input { width: 52px; }
+.sb .cut-summary .choice-row { display: flex; gap: 14px; margin: 2px 0 8px; }
+/* The Inspector's content never grows past its panel: long names in its menus are cut, not widening it. */
+.sb .cut-summary { min-width: 0; }
+.sb .cut-summary select { max-width: 100%; text-overflow: ellipsis; }
