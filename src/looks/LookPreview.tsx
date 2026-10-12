@@ -67,11 +67,14 @@ function Drawn2D({ look, playing }: { look: LibraryLookSummary; playing: boolean
   return <canvas ref={canvas} width={FRAME_W / 4} height={FRAME_H / 4} className="look-loop" />;
 }
 
-/** Moving, the 3D loop over the 2D drawing; still, a 3D still over a 2D frame. */
+/** Moving, the 3D loop over the 2D drawing; still, a 3D still over a 2D frame. A 3D file that fails shows the next. */
 export default function LookPreview({ look, playing }: { look: LibraryLookSummary; playing: boolean }) {
   const moving = playing && !reduced();
-  if (look.loops.length && moving) return <video className="look-loop" src={`/${look.loops[0]}`} autoPlay loop muted playsInline />;
-  if (look.drawn && (moving || !look.stills.length)) return <Drawn2D look={look} playing={playing} />;
-  if (look.stills.length) return <img className="look-loop" src={`/${look.stills[0]}`} alt="" />;
+  const [failed, setFailed] = useState<string[]>([]);
+  const fail = (file: string) => () => setFailed(f => [...f, file]);
+  const loop = look.loops.find(f => !failed.includes(f)), still = look.stills.find(f => !failed.includes(f));
+  if (loop && moving) return <video key={loop} className="look-loop" src={`/${loop}`} autoPlay loop muted playsInline onError={fail(loop)} />;
+  if (look.drawn && (moving || !still)) return <Drawn2D look={look} playing={playing} />;
+  if (still) return <img key={still} className="look-loop" src={`/${still}`} alt="" onError={fail(still)} />;
   return <span className="look-loop empty-loop">{tr('Not drawn yet')}</span>;
 }

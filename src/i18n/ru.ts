@@ -1,6 +1,8 @@
 // Russian interface text, keyed by the English text the components show (src/i18n/index.ts).
 // A key missing here shows in English.
 export const RU: Record<string, string> = {
+  "All looks": "Все стили",
+  "Mix with other looks…": "Смешать с другими стилями…",
   "Nothing running": "Ничего не запущено",
   "Status": "Статус",
   "failed": "ошибка",

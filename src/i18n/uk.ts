@@ -1,6 +1,8 @@
 // Ukrainian interface text, keyed by the English text the components show (src/i18n/index.ts).
 // A key missing here falls back to English.
 export const UK: Record<string, string> = {
+  "All looks": "Усі стилі",
+  "Mix with other looks…": "Змішати з іншими стилями…",
   "Nothing running": "Нічого не запущено",
   "Status": "Статус",
   "failed": "помилка",

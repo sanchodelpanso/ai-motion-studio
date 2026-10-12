@@ -1,5 +1,6 @@
 // The look library on disk: library/looks/<id>.json, one file per look with all its versions. Reference pictures
 // stay in scenes/refs/ where every board's are, so a version's pictures go to a board as they are.
+import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { LIBRARY_LOOK_ID, LOOK_VERSION_ID, type LibraryLook, type LibraryLookSummary, type LookVersion } from '../src/looks/library.ts';
@@ -26,6 +27,12 @@ export async function readLibraryLooks(): Promise<LibraryLook[]> {
   return (await Promise.all(names.map(f => readLibraryLook(f.slice(0, -5)).catch(() => null)))).filter((l): l is LibraryLook => !!l);
 }
 
+/**
+ * The renders a version names that are on disk. Renders are not checked in, so a look can arrive without its 3D
+ * files: previewing those would show nothing, where its 2D drawing can show instead.
+ */
+const onDisk = (files: string[]) => files.filter(f => existsSync(path.join(DATA_ROOT, f)));
+
 export async function listLibraryLooks(): Promise<LibraryLookSummary[]> {
   const names = (await readdir(LIBRARY_DIR).catch(() => [] as string[])).filter(f => f.endsWith('.json'));
   const looks = await Promise.all(names.map(f => readLibraryLook(f.slice(0, -5)).catch(() => null)));
@@ -34,7 +41,7 @@ export async function listLibraryLooks(): Promise<LibraryLookSummary[]> {
     const built = shown?.blender?.ok ? shown : l.versions.find(v => v.blender?.ok);
     return {
       id: l.id, name: l.name, at: l.at, versions: l.versions.length, ...(l.current && { current: l.current }), refs: shown?.refs.slice(0, 4) ?? [],
-      version: shown?.id ?? 'v1', stills: Object.values(built?.blender?.stills ?? {}).slice(0, 4), loops: Object.values(built?.blender?.loops ?? {}).slice(0, 4),
+      version: shown?.id ?? 'v1', stills: onDisk(Object.values(built?.blender?.stills ?? {})).slice(0, 4), loops: onDisk(Object.values(built?.blender?.loops ?? {})).slice(0, 4),
       drawn: Object.keys(shown?.sketch?.scenes ?? {}).length, ...(shown?.sketch && { drawnAt: shown.sketch.at }),
     };
   });
