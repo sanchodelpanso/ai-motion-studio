@@ -1,19 +1,25 @@
-import { voiceTrackMatches } from '../src/storyboard/voice-timing.ts';
 // A storyboard video: the page renders and encodes the frames (H.264, Annex B) and streams them here in order;
-// ffmpeg then copies that stream into an MP4 with the voice-over and its subtitles. Files go to renders/video/.
+// ffmpeg then copies that stream into an MP4 with the cut's sound, mixed in Node from the same Program the page plays
+// (tools/mixdown.ts), and the voice-over's subtitles. Files go to renders/video/.
 import { spawn } from 'node:child_process';
 import { createWriteStream, existsSync, type WriteStream } from 'node:fs';
 import { mkdir, mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import type { IncomingMessage } from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { trackVersion, type VideoFile, type VideoRequest } from '../src/voice/api.ts';
+import type { VideoFile, VideoRequest } from '../src/voice/api.ts';
 import { boardVoiceScript } from '../src/storyboard/narration.ts';
+import { voiceTrackMatches } from '../src/storyboard/voice-timing.ts';
+import { wordsOnTimeline } from '../src/editor/program.ts';
 import { subtitleCues, toSrt } from '../src/voice/subtitles.ts';
+import { analyseBoard } from './audio-analysis.ts';
+import { currentProgram } from './cut-program.ts';
+import { mixProgram } from './mixdown.ts';
 import { RENDERS_DIR } from './scene-store.ts';
 import { readStoryboard } from './storyboard-store.ts';
-import { boardVoiceDir, readVoiceManifest } from './voice.ts';
-import { currentSoundFiles, readSoundManifest } from './sound.ts';
+import { boardSoundDir } from './sound.ts';
+import { boardVoiceDir } from './voice.ts';
+import { encodeWavFloat } from './wav.ts';
 
 export const VIDEO_DIR = path.join(RENDERS_DIR, 'video');
 const FFMPEG = () => process.env.FFMPEG_PATH || 'ffmpeg';
@@ -31,8 +37,8 @@ interface Session {
   bytes: number;
   touched: number;
   boardVersion: string;
-  voiceBuilt?: number;
-  soundBuilt?: number;
+  /** The cut it was started on (cut-program.ts): its sound must not change before the video is finished. */
+  programKey?: string;
 }
 
 const sessions = new Map<string, Session>();
@@ -60,26 +66,22 @@ export async function startVideo(request: VideoRequest): Promise<{ id: string }>
   if (!Number.isInteger(fps) || fps < 12 || fps > 60) throw fail(400, 'Frames per second must be 12 to 60.');
   const doc = await readStoryboard(request.board);
   if (!(from >= 0 && to > from && to <= doc.duration + 0.001)) throw fail(400, `The range must lie within the storyboard's ${doc.duration} s.`);
-  let voiceBuilt: number | undefined;
-  if (request.volume !== undefined || request.subtitles) {
-    if (request.volume !== undefined && !(request.volume >= 0 && request.volume <= 2)) throw fail(400, 'The voice-over volume must be 0 to 2.');
-    const manifest = await readVoiceManifest(boardVoiceDir(request.board));
-    if (!voiceTrackMatches(doc, manifest, { settings: false })) throw fail(400, 'Generate the current narration before exporting with voice-over.');
-    voiceBuilt = manifest ? trackVersion(manifest) : undefined;
-  }
-  let soundBuilt: number | undefined;
-  if (request.music || request.effects) {
-    const manifest = await readSoundManifest(request.board), sounds = currentSoundFiles(doc, manifest);
-    if (request.music && !sounds.music) throw fail(400, 'Add background music in the Sound workspace before exporting with it.');
-    if (request.effects && !sounds.effects.some(effect => effect.at >= from && effect.at < to)) throw fail(400, 'Generate or upload sound effects in this export range before exporting with them.');
-    soundBuilt = manifest?.built;
+  // Sound and subtitles come from the cut as it plays now; it must not change while the frames are made.
+  let programKey: string | undefined;
+  if (request.volume !== undefined && !(request.volume >= 0 && request.volume <= 2)) throw fail(400, 'The voice-over volume must be 0 to 2.');
+  if (request.volume !== undefined || request.subtitles || request.music || request.effects) {
+    const cut = await currentProgram(request.board, doc);
+    if ((request.volume !== undefined || request.subtitles) && !voiceTrackMatches(doc, cut.voice, { settings: false })) throw fail(400, 'Generate the current narration before exporting with voice-over.');
+    if (request.music && !cut.program.music.length) throw fail(400, 'Add background music in the Sound workspace before exporting with it.');
+    if (request.effects && !cut.program.effects.some(e => e.start >= from && e.start < to)) throw fail(400, 'Generate or upload sound effects in this export range before exporting with them.');
+    programKey = cut.key;
   }
   const missing = await ffmpegMissing();
   if (missing) throw fail(503, missing);
   const dir = await mkdtemp(path.join(os.tmpdir(), 'cs-motion-video-'));
   const video = path.join(dir, 'video.h264');
   const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-  sessions.set(id, { id, request, dir, video, stream: createWriteStream(video), bytes: 0, touched: Date.now(), boardVersion: JSON.stringify(doc), voiceBuilt, soundBuilt });
+  sessions.set(id, { id, request, dir, video, stream: createWriteStream(video), bytes: 0, touched: Date.now(), boardVersion: JSON.stringify(doc), programKey });
   return { id };
 }
 
@@ -125,51 +127,43 @@ export async function finishVideo(id: string): Promise<VideoFile> {
     const inputs = ['-r', String(r.fps), '-f', 'h264', '-i', s.video];
     const maps = ['-map', '0:v:0'];
     const codecs = ['-c:v', 'copy'];
-    const filters: string[] = [], audio: string[] = [];
-    let inputIndex = 1;
-    const voiceDir = boardVoiceDir(r.board);
-    const manifest = await readVoiceManifest(voiceDir);
-    const currentDoc = await readStoryboard(r.board);
-    if ((r.volume !== undefined || r.subtitles) && (!voiceTrackMatches(currentDoc, manifest, { settings: false }) || (manifest ? trackVersion(manifest) : undefined) !== s.voiceBuilt || JSON.stringify(currentDoc) !== s.boardVersion)) throw fail(409, 'The voice-over no longer matches this edit. Regenerate it before exporting.');
-    if (r.volume !== undefined && manifest?.track) {
-      inputs.push('-ss', r.from.toFixed(3), '-t', duration.toFixed(3), '-i', path.join(voiceDir, manifest.track));
-      filters.push(`[${inputIndex}:a]volume=${r.volume}[voice]`); audio.push('[voice]'); inputIndex++;
-    }
-    const soundManifest = await readSoundManifest(r.board), sounds = currentSoundFiles(currentDoc, soundManifest);
-    if ((r.music || r.effects) && (soundManifest?.built !== s.soundBuilt || JSON.stringify(currentDoc) !== s.boardVersion)) throw fail(409, 'The soundtrack changed during export. Start the export again.');
-    if (r.music && sounds.music && soundManifest) {
-      inputs.push('-stream_loop', '-1', '-ss', r.from.toFixed(3), '-t', duration.toFixed(3), '-i', sounds.music.path);
-      filters.push(`[${inputIndex}:a]volume=${soundManifest.musicVolume}[music]`); audio.push('[music]'); inputIndex++;
-    }
-    if (r.effects && soundManifest) {
-      for (const effect of sounds.effects.filter(e => e.at >= r.from && e.at < r.to)) {
-        inputs.push('-i', effect.path);
-        const delay = Math.round((effect.at - r.from) * 1000), label = `fx${inputIndex}`;
-        filters.push(`[${inputIndex}:a]volume=${soundManifest.effectsVolume},adelay=${delay}:all=1[${label}]`); audio.push(`[${label}]`); inputIndex++;
-      }
-    }
-    if (audio.length) {
-      filters.push(`${audio.join('')}amix=inputs=${audio.length}:duration=longest:dropout_transition=0,atrim=0:${duration.toFixed(3)}[sound]`);
-      maps.push('-map', '[sound]');
-      codecs.push('-c:a', 'aac', '-b:a', '192k');
-    }
     let srt: string | undefined;
-    if (r.subtitles && manifest?.clips.length) {
-      // The subtitles show the script as written ("1016"), not as it was spoken ("one thousand sixteen").
-      const doc = await readStoryboard(r.board);
-      let written = new Map<string, string>();
-      try { written = new Map(boardVoiceScript(doc).clips.map(c => [c.id, c.text])); } catch { /* the spoken text will do */ }
-      const cues = subtitleCues(manifest.clips.map(c => ({ start: c.start, seconds: c.seconds, text: written.get(c.id) ?? c.text })), r.from, r.to);
-      if (cues.length) {
-        srt = `${name}.srt`;
-        await writeFile(path.join(VIDEO_DIR, srt), toSrt(cues));
-        inputs.push('-i', path.join(VIDEO_DIR, srt));
-        maps.push('-map', `${inputIndex}:s:0`);
+    let inputIndex = 1;
+    if (s.programKey) {
+      const cut = await currentProgram(r.board);
+      if (cut.key !== s.programKey || JSON.stringify(cut.doc) !== s.boardVersion) throw fail(409, 'The cut changed during export. Start the export again.');
+      // One mix of the whole cut, every bus asked for at its level, which ffmpeg only encodes.
+      if (r.volume !== undefined || r.music || r.effects) {
+        const mix = await mixProgram(cut.program, { voice: boardVoiceDir(r.board), sound: boardSoundDir(r.board) },
+          { from: r.from, to: r.to, on: { voice: r.volume !== undefined, music: !!r.music, effects: !!r.effects }, voiceLevel: r.volume ?? 1 });
+        const file = path.join(s.dir, 'mix.wav');
+        await writeFile(file, encodeWavFloat(mix));
+        inputs.push('-i', file);
+        maps.push('-map', `${inputIndex}:a:0`);
+        codecs.push('-c:a', 'aac', '-b:a', '192k');
         inputIndex++;
-        codecs.push('-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng');
+      }
+      if (r.subtitles && cut.program.clips.length) {
+        // The subtitles show the script as written ("1016"), not as it was spoken ("one thousand sixteen"), each line
+        // timed by its words where the analysis has them, as the cut plays them.
+        let written = new Map<string, string>();
+        try { written = new Map(boardVoiceScript(cut.doc).clips.map(c => [c.id, c.text])); } catch { /* the spoken text will do */ }
+        const analysis = await analyseBoard(r.board).catch(() => null), spoken = new Map(cut.voice?.clips.map(c => [c.id, c.text]));
+        const cues = subtitleCues(cut.program.clips.map(c => {
+          const text = written.get(c.clip) ?? spoken.get(c.clip) ?? '', words = analysis?.clips[c.clip]?.words;
+          return { start: c.start, seconds: c.length, text, words: words && text.split(/\s+/).filter(Boolean).length === words.length ? wordsOnTimeline(cut.program, c.clip, words) : null };
+        }), r.from, r.to);
+        if (cues.length) {
+          srt = `${name}.srt`;
+          await writeFile(path.join(VIDEO_DIR, srt), toSrt(cues));
+          inputs.push('-i', path.join(VIDEO_DIR, srt));
+          maps.push('-map', `${inputIndex}:s:0`);
+          inputIndex++;
+          codecs.push('-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng');
+        }
       }
     }
-    await ffmpeg(['-y', '-hide_banner', '-loglevel', 'error', ...inputs, ...(filters.length ? ['-filter_complex', filters.join(';')] : []), ...maps, ...codecs, '-t', duration.toFixed(3), '-movflags', '+faststart', out]);
+    await ffmpeg(['-y', '-hide_banner', '-loglevel', 'error', ...inputs, ...maps, ...codecs, '-t', duration.toFixed(3), '-movflags', '+faststart', out]);
     const info = await stat(out);
     return { name: `${name}.mp4`, url: `/api/video/file/${encodeURIComponent(`${name}.mp4`)}`, bytes: info.size, created: info.mtimeMs, ...(srt && { subtitles: `/api/video/file/${encodeURIComponent(srt)}` }) };
   } finally {

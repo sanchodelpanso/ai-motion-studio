@@ -105,3 +105,15 @@ export function resolveProgram(doc: StoryboardDoc, sources: ProgramSources = {})
   };
 }
 
+
+/**
+ * A clip's words (times in its file) where they are heard on the timeline, through the pieces it plays as; null when
+ * any of them is not heard (trimmed off), so a caller falls back to spreading the text over the clip.
+ */
+export function wordsOnTimeline(program: Pick<Program, 'voice'>, clip: string, words: { start: number; end: number }[]): { start: number; end: number }[] | null {
+  const pieces = program.voice.filter(v => v.clip === clip);
+  const at = (t: number) => { const p = pieces.find(v => t >= v.srcIn - 1e-6 && t <= v.srcOut + 1e-6); return p ? p.start + Math.min(Math.max(t, p.srcIn), p.srcOut) - p.srcIn : null; };
+  const out: { start: number; end: number }[] = [];
+  for (const w of words) { const a = at(w.start), b = at(w.end); if (a === null || b === null) return null; out.push({ start: a, end: Math.max(a, b) }); }
+  return out;
+}

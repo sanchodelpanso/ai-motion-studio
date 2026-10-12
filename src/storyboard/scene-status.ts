@@ -39,7 +39,7 @@ export function soundSceneStatuses(doc: StoryboardDoc, manifest: SoundManifest |
   return doc.scenes.map(scene => {
     const cues = scene.sfx ?? [];
     if (!cues.length) return { label: tr('No cues'), detail: tr('no sound effects planned'), tone: 'muted' };
-    const made = cues.filter((cue, i) => { const e = effects.get(effectId(scene.id, i)); return e && e.text === cue[1] && Math.abs(e.at - (scene.start + cue[0])) < 0.001; }).length;
+    const made = cues.filter((cue, i) => effects.get(effectId(scene.id, i))?.text === cue[1]).length;
     return { label: made === cues.length ? tr('Ready') : made ? tr('Partly made') : tr('Not made'), detail: `${made} ${tr('of')} ${cues.length} ${tr('effects made')}`,
       tone: made === cues.length ? 'ready' : made ? 'warning' : 'muted' };
   });

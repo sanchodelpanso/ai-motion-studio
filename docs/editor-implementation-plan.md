@@ -1,6 +1,6 @@
 **Editor — a timeline for the final cut**
 
-Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–7 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
+Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–8 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
 
 The review revision:
 
@@ -446,6 +446,11 @@ Each step ends usable and keeps unedited boards byte-identical in playback.
    - **Retimed is not edited**: `src/storyboard/staleness.ts` undoes a picture's clock before comparing the scene with what it was made for. The Review tag, the sketch and 2D panels, the looks and the 2D job's list of scenes to draw all use it (Final review already did), so a scene fitted to a length, or retimed by the voice, no longer asks for its drawings to be made again. Legacy beats read from `visuals` are not undone, since the layout never moved them.
    - Part-of-scene ranges are held by narration items (from, to), not by times, so they survive the voice being spoken again.
 8. **Node mixdown + export** from the Program at 48 kHz stereo. Remove the ffmpeg mix graph and the `kokoro.py` mix step. Retime subtitles. Add the draft-voice check to Final review.
+   _Done:_ `tools/mixdown.ts` mixes the Program at 48 kHz stereo (every source resampled once by ffmpeg's SoX resampler), with the envelopes the page uses, the bus and master levels, and a look-ahead limiter at −1 dBFS. The export (`tools/video-export.ts`) muxes that one mix; the `volume/adelay/amix` graph is gone. The voice track of every engine is summed in TypeScript, and `kokoro.py` no longer mixes. Subtitles are timed from the cut as it plays (by the words where the analysis has them). Final review warns of a draft voice and reads each line's length as the cut plays it. _As built:_
+   - **Parity** (`tests/mix-parity.spec.ts`): the page's player renders a cut offline (an `OfflineAudioContext` given to `ProgramPlayer`) and the mixdown mixes it in Node; over 10 ms windows they agree to hundredths of a decibel.
+   - A mono source plays in both channels at its full level, as Web Audio upmixes it; ffmpeg's own upmix is 3 dB down, so the mixdown copies mono itself.
+   - The export checks the cut by a hash of its resolved Program (`tools/cut-program.ts`), taken when it starts, rather than by the voice and sound versions (ED-12).
+   - A sound effect now belongs to its cue while the cue says the same thing, and plays where the cue is now: retiming a scene used to drop its effects until they were made again.
 9. **Music sections:** library, cues, fades, crossfades, analytic ducking, generate-for-section. Effects lane gain and offset.
 10. **AI assist:** the deterministic tools first, then "Sync with AI" proposals.
 11. **Polish:** the full keyboard map (including `Alt`-drag to slip without ripple), markers, snapping guides, meters, performance on 10-minute boards, a History view of edit ops, and optional MLX Whisper alignment for local draft voices.

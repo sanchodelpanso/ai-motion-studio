@@ -67,3 +67,14 @@ export function mixClips(parts: { pcm: Pcm; start: number }[], seconds: number):
   }
   return { rate, samples: out };
 }
+
+/** Two channels as a 32-bit float WAV: the export's mix, kept at full precision until it is encoded. */
+export function encodeWavFloat({ rate, left, right }: { rate: number; left: Float32Array; right: Float32Array }): Buffer {
+  const frames = left.length, data = frames * 8, out = Buffer.alloc(44 + data);
+  out.write('RIFF', 0); out.writeUInt32LE(36 + data, 4); out.write('WAVE', 8);
+  out.write('fmt ', 12); out.writeUInt32LE(16, 16); out.writeUInt16LE(3, 20); out.writeUInt16LE(2, 22);
+  out.writeUInt32LE(rate, 24); out.writeUInt32LE(rate * 8, 28); out.writeUInt16LE(8, 32); out.writeUInt16LE(32, 34);
+  out.write('data', 36); out.writeUInt32LE(data, 40);
+  for (let i = 0; i < frames; i++) { out.writeFloatLE(left[i], 44 + i * 8); out.writeFloatLE(right[i], 48 + i * 8); }
+  return out;
+}

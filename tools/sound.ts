@@ -151,12 +151,3 @@ export async function uploadSound(doc: StoryboardDoc, kind: 'music' | 'effect', 
   return save(doc.id, { ...old, built, effects: [...old.effects.filter(e => e.id !== id), effect].sort((a, b) => a.at - b.at) });
 }
 
-/** Audio assets which still belong to cues in this cut, as safe absolute paths for ffmpeg. */
-export function currentSoundFiles(doc: StoryboardDoc, manifest: SoundManifest | null) {
-  const effects = (manifest?.effects ?? []).flatMap(effect => {
-    const scene = doc.scenes.find(s => s.id === effect.scene), cue = scene?.sfx?.[effect.cue];
-    return scene && cue && cue[1] === effect.text && Math.abs(scene.start + cue[0] - effect.at) < 0.001
-      ? [{ ...effect, path: path.join(boardSoundDir(doc.id), effect.file) }] : [];
-  });
-  return { music: manifest?.music ? { ...manifest.music, path: path.join(boardSoundDir(doc.id), manifest.music.file) } : undefined, effects };
-}

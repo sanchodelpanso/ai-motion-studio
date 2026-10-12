@@ -5,6 +5,7 @@ import type { VoiceManifest } from '../voice/api.ts';
 import { sameVoice } from '../voice/engines.ts';
 import { speakable } from '../voice/script.ts';
 import { changedSinceDrawn } from './staleness.ts';
+import { resolveProgram } from '../editor/program.ts';
 import { boardVoiceScript, voiceSource } from './narration.ts';
 import { durationOf, isPause, pad2, pauseSeconds, timecodeTenths, type StoryboardDoc, type VoiceSettings } from './types.ts';
 import { timingSignature, voiceTrackMatches } from './voice-timing.ts';
@@ -40,12 +41,15 @@ export const LONG_SILENCE = 2.5;
 export const LONG_TALK = 45;
 const OPENING_SILENCE = 1.2, ENDING_TAIL = [0.8, 5] as const, END_HOLD = 1.5;
 
+const ENGINE_NAMES: Record<string, string> = { kokoro: 'Kokoro', qwen: 'Qwen', silero: 'Silero', elevenlabs: 'ElevenLabs' };
 const plural = (n: number, what: string) => `${n} ${what}${n === 1 ? '' : 's'}`;
 const sc = (doc: StoryboardDoc, i: number) => `SC ${pad2(i + 1)} ${doc.scenes[i].short || doc.scenes[i].title}`;
 
 
 export function finalReview(doc: StoryboardDoc, manifest: VoiceManifest | null): AreaReport[] {
-  const clips = [...(manifest?.clips ?? [])].sort((a, b) => a.start - b.start);
+  // Each line where the cut plays it and for as long as it plays (the Editor may have trimmed or condensed it).
+  const played = new Map(manifest ? resolveProgram(doc, { voice: manifest }).clips.map(c => [c.clip, c]) : []);
+  const clips = [...(manifest?.clips ?? [])].map(c => { const p = played.get(c.id); return p ? { ...c, start: p.start, seconds: p.length } : c; }).sort((a, b) => a.start - b.start);
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
   const ok = (text: string): Finding => ({ tone: 'ok', text });
 
@@ -132,6 +136,11 @@ export function finalReview(doc: StoryboardDoc, manifest: VoiceManifest | null):
     if (overruns.length) sync.push({ tone: 'fail', text: `${plural(overruns.length, 'line')} run into the next.`, at: overruns[0].start,
       why: 'Two lines are heard over each other. Re-timing gives each line the room its audio needs.', fix: { kind: 'speak', only: [], label: 'Re-time to the audio', cost: 'no model call' } });
     if (!sync.length) sync.push(ok(`${plural(clips.length, 'line')} in sync with the picture.`));
+    // The local engines are for drafting the cut; the video goes out in the production voice (ED-16).
+    const drafts = manifest.clips.filter(c => c.engine !== 'elevenlabs');
+    if (drafts.length) sync.push({ tone: 'warn', text: drafts.length === manifest.clips.length ? `The voice is a draft voice (${ENGINE_NAMES[drafts[0].engine ?? 'kokoro']}).` : `${plural(drafts.length, 'line')} spoken in a draft voice.`,
+      why: 'Kokoro, Qwen and Silero are for drafting the cut. Switch to ElevenLabs before the final export: the cut, its pauses, lengths and levels carry over to the new voice.',
+      fix: { kind: 'open', workspace: 'voice', label: 'Switch to ElevenLabs in Voice-over' } });
   }
 
   const pauses: Finding[] = [];

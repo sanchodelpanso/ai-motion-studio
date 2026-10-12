@@ -163,11 +163,9 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
       out: path.join(staging, track), seconds: script.runtime ?? Math.max(0, ...parts.map(c => c.start + known.get(c.id)!.seconds)),
       parts: parts.map(c => ({ path: path.join(generated.has(c.id) ? staging : run.out, clipFile(c.id)), start: c.start })),
     };
-    // A production machine may have no Python voice environment: ElevenLabs clips are summed here (ED-16).
-    if (engine === 'elevenlabs') {
-      const pcms = await Promise.all(mix.parts.map(async p => ({ pcm: decodeWav(await readFile(p.path)), start: p.start })));
-      await writeFile(mix.out, encodeWav(mixClips(pcms, mix.seconds)));
-    } else await speak({ voice, speed, clips: [], mix }, run.signal, () => undefined);
+    // Summed here for every engine, so building the track needs no Python voice environment (ED-09, ED-16).
+    const pcms = await Promise.all(mix.parts.map(async p => ({ pcm: decodeWav(await readFile(p.path)), start: p.start })));
+    await writeFile(mix.out, encodeWav(mixClips(pcms, mix.seconds)));
     if (run.signal?.aborted) throw new Error('Stopped.');
     await timed?.commit();
     for (const c of clips) {
@@ -189,7 +187,7 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
   } finally { await rm(staging, { recursive: true, force: true }); }
 }
 
-type VoiceEvent = { event: 'ready' } | { event: 'clip'; id: string; seconds: number; speed: number } | { event: 'mix'; seconds: number };
+type VoiceEvent = { event: 'ready' } | { event: 'clip'; id: string; seconds: number; speed: number };
 
 function speak(job: object, signal: AbortSignal | undefined, onEvent: (e: VoiceEvent) => void) {
   return new Promise<void>((resolve, reject) => {

@@ -70,7 +70,7 @@ export default function SoundPanel({ doc, index, status, statusError, onRefresh,
         <div className="sound-title"><div><span className="kicker">{tr('Scene')} {pad2(index + 1)} · {timecode(scene.start)}</span><h3>{tr('Sound effects')}</h3></div><span className="badge">{scene.sfx?.length ?? 0} {tr('cues')}</span></div>
         {!scene.sfx?.length ? <p className="hint">{tr('This scene has no sound cues. Add them in Review → Edit under “Sound cues”, then return here to make the audio.')}</p> : <ol className="sound-cues">
           {scene.sfx.map((cue, cueIndex) => {
-            const id = effectId(scene.id, cueIndex), made = effects.get(id), current = made && made.text === cue[1] && Math.abs(made.at - (scene.start + cue[0])) < 0.001;
+            const id = effectId(scene.id, cueIndex), made = effects.get(id), current = made && made.text === cue[1];
             const prompt = prompts[id] ?? made?.prompt ?? cue[1];
             return <li key={id} className={!current && made ? 'stale' : undefined}>
               <button className="tc-btn" onClick={() => onSeek(scene.start + cue[0])}>{timecode(scene.start + cue[0])}</button>

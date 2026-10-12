@@ -52,13 +52,15 @@ const post = (body: unknown) => ({ method: 'POST', headers: { 'Content-Type': 'a
 export const soundUrl = (board: string, file: string, built?: number) => `/api/sound/${enc(board)}/${file.split('/').map(enc).join('/')}${built ? `?v=${built}` : ''}`;
 export const effectId = (scene: string, cue: number) => `${scene}-${cue}`;
 
-/** Generated effects which still describe the cue at the same point in the current cut. */
+/** Generated effects which still describe their cue in the current cut, each at the time its cue is now. */
 export function currentSoundEffects(doc: StoryboardDoc, manifest?: SoundManifest | null): CurrentSoundEffect[] {
   if (!manifest) return [];
   return manifest.effects.flatMap(effect => {
     const scene = doc.scenes.find(s => s.id === effect.scene), cue = scene?.sfx?.[effect.cue];
-    if (!scene || !cue || cue[1] !== effect.text || Math.abs(scene.start + cue[0] - effect.at) > 0.001) return [];
-    return [{ ...effect, url: soundUrl(doc.id, effect.file, effect.built) }];
+    // The effect belongs to its cue while the cue says the same; it plays wherever the cue is now (a retimed scene
+    // moves its cues, and the sound with them).
+    if (!scene || !cue || cue[1] !== effect.text) return [];
+    return [{ ...effect, at: Math.round((scene.start + cue[0]) * 1000) / 1000, url: soundUrl(doc.id, effect.file, effect.built) }];
   });
 }
 

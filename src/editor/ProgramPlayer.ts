@@ -47,6 +47,8 @@ const layoutKey = (pieces: ScheduledPiece[]) => JSON.stringify(pieces.map(({ gai
 interface Sounding { key: string; source: AudioBufferSourceNode; level: GainNode; fade: GainNode }
 
 export class ProgramPlayer {
+  /** `context` makes the audio context: the page's own by default, or an offline one to render the cut to a buffer. */
+  constructor(private readonly context0: () => AudioContext = () => new AudioContext()) {}
   private ctx: AudioContext | null = null;
   private out: { master: GainNode; voice: GainNode; music: GainNode; duck: GainNode; effects: GainNode } | null = null;
   private program: Program | null = null;
@@ -76,7 +78,7 @@ export class ProgramPlayer {
 
   private context() {
     if (!this.ctx) {
-      const ctx = this.ctx = new AudioContext();
+      const ctx = this.ctx = this.context0();
       const gain = () => ctx.createGain();
       const out = this.out = { master: gain(), voice: gain(), music: gain(), duck: gain(), effects: gain() };
       out.master.connect(ctx.destination);
@@ -110,6 +112,20 @@ export class ProgramPlayer {
     // The same pieces: only their levels may have changed.
     if (this.ctx) for (const s of this.sounding) if (levels.has(s.key)) s.level.gain.setTargetAtTime(fromDb(levels.get(s.key)!), this.ctx.currentTime, 0.01);
     if (ducking !== this.ducking) { this.ducking = ducking; this.spans = voiceSpans(program); this.reduck(); }
+  }
+
+  /** Once every file of the cut is fetched and decoded. */
+  async ready() { while (this.fetching.size) await Promise.all([...this.fetching.values()]); }
+
+  /**
+   * The whole cut scheduled at once from its start, on an offline context, to render it to a buffer (a test compares
+   * that with the export's mixdown). It starts 30 ms into the buffer, as playing does.
+   */
+  scheduleAll() {
+    if (!this.program) return;
+    this.context();
+    this.restart(0, 1);
+    for (let t = 0; t < this.program.duration; t += LOOKAHEAD) this.schedule(t);
   }
 
   /** Whether the cut has any of this bus to play. */
@@ -252,7 +268,7 @@ export class ProgramPlayer {
 
   dispose() {
     this.stop();
-    this.ctx?.close().catch(() => undefined);
+    this.ctx?.close?.().catch(() => undefined);
     this.ctx = null;
     this.out = null;
     this.buffers.clear();
