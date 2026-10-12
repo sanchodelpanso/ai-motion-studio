@@ -8,8 +8,8 @@ import { lookActivity } from './look-library-job.ts';
 // picks its run back up from here. A dev server starts it on its first API request and passes those requests on
 // to it (tools/vite-api.ts).
 //
-// It takes changed code by stopping once nothing is going on (no run, no request in flight, nothing posted for a
-// while), to be started again by the next request: an edit never cuts a run off.
+// It takes changed code by stopping a moment after the change, whatever is going on (a run going then is cut off,
+// as the creator asked: new code over a run finished on old code), to be started again by the next request.
 import { watch } from 'node:fs';
 import http, { type IncomingMessage, type ServerResponse } from 'node:http';
 import path from 'node:path';
@@ -36,8 +36,8 @@ import { webglApi } from './vite-webgl.ts';
 import { soundApi } from './vite-sound.ts';
 import { editApi } from './vite-edit.ts';
 
-/** After a change to the code, nothing posted for this long: a page in the middle of something (an export's clips) has finished it. */
-const QUIET_MS = 30_000;
+/** After a change to the code, this long for the rest of a burst of saves (a pull, a refactor) to land. */
+const SETTLE_MS = 1_000;
 /** Nothing asked for this long: it stops, and the next request starts it again. */
 const IDLE_MS = 30 * 60_000;
 
@@ -61,7 +61,7 @@ process.on('unhandledRejection', e => console.error('Unhandled rejection:', e));
 const routes = routesOf([storyboardApi(), looksApi(), blenderShotsApi(), claudeApi(), codexApi(), geminiApi(), providersApi(), voiceApi(), soundApi(), editApi(), videoApi(), webglApi(), distillApi(), sgApi()]);
 enableModelMonitor();
 const started = Date.now();
-let inFlight = 0, lastPost = 0, lastRequest = started, stale: string | undefined;
+let inFlight = 0, lastRequest = started, stale: string | undefined;
 
 const reply = (res: ServerResponse, status: number, body: unknown) => {
   if (res.headersSent) return void res.end();
@@ -103,7 +103,6 @@ const server = http.createServer((req, res) => {
   }, () => listJobHistory(new URL(url, 'http://localhost').searchParams.get('board')));
   inFlight++;
   lastRequest = Date.now();
-  if (req.method !== 'GET' && req.method !== 'HEAD') lastPost = lastRequest;
   res.once('close', () => { inFlight--; });
   if (!apiRoute(url)) return reply(res, 404, { error: 'Not a route of the API process.' });
   let k = 0;
@@ -129,12 +128,13 @@ server.listen(API_PORT, '127.0.0.1', () => {
   ensureMlxServer().then(console.log, e => console.warn(`MLX server did not start: ${(e as Error).message}`));
 });
 
-// Changed code waits for whatever is going on to end.
+// Changed code restarts it straight away, even in the middle of a run.
 for (const dir of ['tools', 'src']) {
   watch(path.join(ROOT, dir), { recursive: true }, (_, file) => {
     if (stale || !file || !/\.tsx?$/.test(file)) return;
     stale = `${dir}/${file}`;
-    console.log(`${stale} changed: the API process restarts with it ${busy() ? 'once the run going now ends' : 'when nothing is going on'}.`);
+    console.log(`${stale} changed: the API process restarts with it${busy() ? ', cutting off the run going now' : ''}.`);
+    setTimeout(() => stop(`Stopping to take the change to ${stale}: the next request starts it again.`), SETTLE_MS).unref();
   });
 }
 
@@ -148,7 +148,5 @@ const stop = (why: string) => {
 };
 setInterval(() => {
   if (busy() || inFlight > 0) return;
-  const now = Date.now();
-  if (stale && now - lastPost > QUIET_MS) stop(`Stopping to take the change to ${stale}: the next request starts it again.`);
-  else if (now - lastRequest > IDLE_MS) stop('Nothing asked for 30 minutes: stopping until the next request.');
+  if (Date.now() - lastRequest > IDLE_MS) stop('Nothing asked for 30 minutes: stopping until the next request.');
 }, 1000).unref();
