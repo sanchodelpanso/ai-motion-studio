@@ -383,6 +383,7 @@ THE CANVAS
 - A scene is drawn by function draw(c, s, d): c is the CanvasRenderingContext2D, s the seconds into the scene (0 ≤ s ≤ d), d the scene's length in seconds.
 - draw is called for any s in any order (the timeline is scrubbed back and forth, and frames are exported out of order), so it is a pure function of s: no state kept between calls, no Date, no Math.random (use hash(a, b)), no timers, no promises, no DOM, no images, no fetch, no getImageData. Textures come from the kit's texture() and grain().
 - The background and the scene's transition in are drawn for you before draw runs, and draw runs inside c.save()/c.restore(). Do not clear the canvas or repaint the whole backdrop unless the scene's world changes.
+- The transition in comes from the storyboard and is drawn for you over the scene's first 0.3–0.6 s: cut; fade (up from the deep colour); dissolve (the previous scene's last frame mixes into this one); slide (this scene pushes the previous one out to the left); whip (a fast push with speed lines); wipe (left to right), clock (a clock wipe from 12 o'clock) and iris (a circle opening from the centre), each uncovering this scene over the previous scene's last frame; punch (a zoom in with a flash). Draw the scene's own opening state from s = 0 and let the transition join it to the scene before: never draw the previous scene yourself.
 - Fonts: only FD(size, weight) (the display face) and FM(size, weight) (the mono face). The style picks the faces in LOOK, from those the page has: "Archivo Variable" (a grotesque, 100–900 and widths), "DM Sans Variable" (a geometric sans), "Source Serif 4 Variable" (a text serif, italic too), "Roboto Condensed" (700 only), "JetBrains Mono" and "DM Mono" (400 and 500). End a stack with a generic family (sans-serif, serif, monospace).
 - Every c.save() has its c.restore(). Radii are never negative. Colours come from P; a key P lacks is undefined and draws nothing.
 - Keep a frame under a few thousand drawing calls.
@@ -397,7 +398,7 @@ Time and numbers
 - land(s, t, k = .2): a squash that rings out after a landing at t: pass it as sq
 - shake(s, t, amp = 14, d = .3): an offset that shakes after an impact at t
 - count(s, t0, t1, from, to): a whole number ticking from → to between t0 and t1
-- spring(s, t, o): 0 before t, then a physical spring toward 1, which overshoots and settles when it is bouncy. o is a preset ('smooth' never overshoots, 'snappy' barely, 'bouncy', 'heavy' slow with weight) or {damping = 10, stiffness = 100, mass = 1, dur, from = 0, to = 1, clamp}; with dur it is fitted to land exactly at t + dur, so it has settled before the next beat or a hold. Drive a scale, a position or a progress with it: lerp(x0, x1, spring(s, 3, 'snappy'))
+- spring(s, t, o): 0 before t, then a physical spring toward 1, which overshoots and settles when it is bouncy. o is a preset ('smooth' never overshoots, 'snappy' barely, 'bouncy', 'heavy' slow with weight) or {damping = 10, stiffness = 100, mass = 1, dur, from = 0, to = 1, clamp}; with dur it is fitted to land exactly at t + dur, so it has settled before the next beat or a hold. Drive a scale, a position or a progress with it: box(c, x, y, w, h, {sc: spring(s, 2, 'bouncy')}), lerp(x0, x1, spring(s, 3, {preset: 'snappy', dur: .5}))
 - measureSpring(o): the seconds the spring o takes to settle (ignoring dur)
 - hash(a, b): a stable pseudo-random number 0–1 for integers a, b
 Type
@@ -809,6 +810,16 @@ export interface ConnectPromptInput {
   revisedBefore?: boolean;
 }
 
+/** What a transition that shows the scene before means for carrying things over the cut. */
+const JOINED: Partial<Record<Transition, string>> = {
+  dissolve: 'While it runs, the last frame of the scene before mixes into this one: what starts where it was blends with itself, and what is new fades in over the old.',
+  wipe: 'While it runs, the last frame of the scene before stays where this one has not been uncovered yet: what starts where it was continues across the edge.',
+  clock: 'While it runs, the last frame of the scene before stays where this one has not been uncovered yet: what starts where it was continues across the edge.',
+  iris: 'While it runs, the last frame of the scene before stays outside the opening circle: what starts where it was continues across the edge.',
+  slide: 'It pushes the last frame of the scene before out to the left as this scene comes in from the right: the cut is a move to a new place, so nothing has to start where it was, and anything that does would show twice while it slides.',
+  whip: 'It pushes the last frame of the scene before out to the left as this scene comes in from the right: the cut is a move to a new place, so nothing has to start where it was, and anything that does would show twice while it moves.',
+};
+
 /**
  * Connecting a scene to the one before it, once both are drawn in the look: the pictures attached are the last
  * frame of the scene before and the first frame of this one. Only the opening changes.
@@ -824,7 +835,7 @@ export function connectPrompt({ doc, index, style, code, before, pictures = true
     `## What to change
 - Anything both scenes show (the same object, label or row of cells) starts this scene where the scene before left it: the same place, size, colour and state. Where it moves on, it moves from there.
 - What the scene before shows and this one does not leaves at the cut or within the opening; what is new enters as this scene's beats say.
-- Keep the transition into this scene (${transitionOf(s)}, drawn for you) and every beat at its time. Change only the opening, without delaying a cue or animating over a hold. The accepted plan below wins if either drawing contradicts it; do not carry a mistake forward for continuity.`,
+- Keep the transition into this scene (${transitionOf(s)}, drawn for you) and every beat at its time.${JOINED[transitionOf(s)] ? ` ${JOINED[transitionOf(s)]}` : ''} Change only the opening, without delaying a cue or animating over a hold. The accepted plan below wins if either drawing contradicts it; do not carry a mistake forward for continuity.`,
     `## Accepted scene constraints
 Narration: ${narrationLine(s.narration)}
 Beats: ${JSON.stringify(beatsOf(s))}

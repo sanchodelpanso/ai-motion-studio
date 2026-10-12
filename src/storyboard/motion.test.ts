@@ -138,3 +138,21 @@ test('camera notes name the transition in', () => {
   assert.equal(tr('Iris in'), 'iris');
   assert.equal(tr('Punch in'), 'punch');
 });
+
+test('the canvas drawers are told about springs and what each transition shows', async () => {
+  const { ANIMATIC_SYSTEM } = await import('./animatic.ts');
+  for (const name of ['spring(s, t, o)', 'measureSpring(o)']) assert.ok(ANIMATIC_SYSTEM.includes(name), `the kit reference lists ${name}`);
+  for (const tr of ['dissolve', 'slide', 'whip', 'wipe', 'clock', 'iris', 'punch', 'fade']) assert.match(ANIMATIC_SYSTEM, new RegExp(`\\b${tr} \\(`), `the kit reference says what ${tr} looks like`);
+  assert.match(ANIMATIC_SYSTEM, /never draw the previous scene yourself/);
+});
+
+test('connecting a cut says what its transition already shows of the scene before', async () => {
+  const { connectPrompt } = await import('./animatic.ts');
+  const { readFileSync } = await import('node:fs');
+  const board = JSON.parse(readFileSync(new URL('../../storyboards/arrays.json', import.meta.url), 'utf8'));
+  const withTr = (transition: string) => ({ ...board, scenes: board.scenes.map((s: StoryScene, i: number) => i === 1 ? { ...s, camera: { ...s.camera, transition } } : s) });
+  const prompt = (transition: string) => connectPrompt({ doc: withTr(transition), index: 1, style: '', code: '', before: '' });
+  assert.match(prompt('Slide in'), /nothing has to start where it was/);
+  assert.match(prompt('Cross-dissolve'), /mixes into this one/);
+  assert.doesNotMatch(prompt('Cut'), /last frame of the scene before (mixes|stays|out)/);
+});
