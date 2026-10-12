@@ -629,6 +629,11 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .library-strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
 .sb .deck-look { display: flex; flex-direction: column; gap: 6px; }
 .sb .deck-look .hint { flex: 1 1 260px; margin: 0; }
+/* A look written for a storyboard from its plan, with the colours and style the creator asks for. */
+.sb .board-look { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+.sb .board-look .field-label { flex-direction: column; align-items: flex-start; gap: 2px; margin: 0; }
+.sb .board-look textarea { min-height: 0; font-size: 13px; }
+.sb .board-look .hint { flex: 1 1 260px; margin: 0; }
 .sb .library-look { flex: 0 0 300px; display: flex; flex-direction: column; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .sb .library-look.on { border-color: var(--cyan); }
 .sb .library-previews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; min-height: 52px; }

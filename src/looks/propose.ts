@@ -2,7 +2,8 @@
 // as a spec, and plans ten applications of it, each a moment of an explainer from another subject, seen another
 // way, so the look is tried on everything a video might show before any video uses it.
 import { SPEC_SHAPE } from '../storyboard/look-spec.ts';
-import { DECK_APPLICATIONS, MAX_DECK_TEXT, SHOWCASE_SIZE, type LibraryLook, type LookApplication } from './library.ts';
+import { beatsOf, durationOf, pad2, timecode, type StoryboardDoc } from '../storyboard/types.ts';
+import { BOARD_APPLICATIONS, DECK_APPLICATIONS, MAX_DECK_TEXT, SHOWCASE_SIZE, type LibraryLook, type LookApplication } from './library.ts';
 import { TOPICS } from './topics.ts';
 
 /** The ways of seeing a showcase spreads over: no two applications share one while there are unused ones. */
@@ -68,9 +69,11 @@ export const compactReasoning = `
 PRIVATE REASONING STYLE
 Reason fully, but keep the private reasoning as terse working notes rather than prose for a reader. Do not address anyone, narrate the process, restate the request, or explain obvious checks. Record only constraints, decisions, comparisons that could change the decision, and concrete problems and corrections. Do not skip validation or reduce care. Then return the requested JSON.`;
 
-/** Where the applications come from: any subject, only the videos planned this quarter, the one the director picked, or a presentation. */
-const spread = (topics: boolean, domain: string, deck: boolean) => deck
+/** Where the applications come from: any subject, only the videos planned this quarter, the one the director picked, a presentation, or a storyboard. */
+const spread = (topics: boolean, domain: string, deck: boolean, board: boolean) => deck
   ? `- Every application is a moment of the presentation below, taken from its content: a different idea from a different slide or part of its argument each (a thing, a mechanism, a process over time, a comparison, a number), spread over the whole deck rather than its opening slides. What a slide lists, an application shows happening. Words on screen are in the deck's own language; everything else you write is in English.`
+  : board
+  ? `- Every application is a moment of the video planned in the storyboard below, taken from its scenes: a different scene each, spread over the whole video from its opening to its close, keeping what the scene must keep true (counts, order, values, the words that must read). Words on screen are in the video's own language; everything else you write is in English.`
   : domain
   ? TOPICS.includes(domain)
     ? `- Every application is a different moment of one of the studio's videos, "${domain}": another object, mechanism or step of it each, spread over the whole video from its opening idea to its last, never two takes on one moment.`
@@ -80,13 +83,13 @@ const spread = (topics: boolean, domain: string, deck: boolean) => deck
 ${TOPICS.map(t => `  - ${t}`).join('\n')}`
   : `- Every application comes from a different subject. Spread over: ${DOMAINS.join('; ')}. One or two may come from the subject the look was made for, if the words say.`;
 
-export const proposeSystem = (topics = false, domain = '', deck = false) => `You are the art director of a studio that makes short educational explainer videos. Before an art direction is used on any video, you plan its showcase: ${SHOWCASE_SIZE} applications of it, each one moment of an explainer, that together show what the look does to anything a video might need to show.
+export const proposeSystem = (topics = false, domain = '', deck = false, board = false) => `You are the art director of a studio that makes short educational explainer videos. Before an art direction is used on any video, you plan its showcase: ${SHOWCASE_SIZE} applications of it, each one moment of an explainer, that together show what the look does to anything a video might need to show.
 
 An application is a 3 to 8 second moment with a clear subject and a little motion: what is on screen, how it is seen, what happens in it, and at most a few words on screen. It is drawn in the look as a short 2D animation first, and later built in 3D, so it is concrete and buildable: name the objects, the layout and the moves.
 
 THE SPREAD
 - Every application is seen a different way. Use these, one each, before repeating any: ${PERSPECTIVES.join('; ')}.
-${spread(topics, domain, deck)}
+${spread(topics, domain, deck, board)}
 - Mix what is shown: objects, diagrams, a process over time, data, type, a character, a place. Include at least one dense scene and one sparse one, one with type as the hero, and one that moves the camera.
 - Each application tests something about the look: how it draws glass or metal, small type, a crowd of similar parts, a dark scene, a big empty space, a gradient of meaning in colour.
 
@@ -97,7 +100,7 @@ Reply with JSON only:
 {
   ${SPEC_SHAPE.replace(/\n/g, '\n  ')},${deck ? `\n  "topic": "what the presentation is about, in two to five words",` : ''}
   "applications": [
-    {"title": "two to five words", "perspective": "one of the ways of seeing above", "domain": "${deck ? 'the topic above' : domain ? 'the one the director picked, as named' : topics ? 'the video it comes from, its title as listed' : 'the subject'}", "brief": "what is on screen, how it is laid out and how it moves, in one or two sentences", "d": <seconds, 3 to 8>, "beats": [[<seconds>, "what happens then"], …3 or 4], "type": [[<seconds>, "AT MOST FOUR WORDS"]]}
+    {"title": "two to five words", "perspective": "one of the ways of seeing above", "domain": "${deck ? 'the topic above' : board ? 'the video\'s title' : domain ? 'the one the director picked, as named' : topics ? 'the video it comes from, its title as listed' : 'the subject'}", "brief": "what is on screen, how it is laid out and how it moves, in one or two sentences", "d": <seconds, 3 to 8>, "beats": [[<seconds>, "what happens then"], …3 or 4], "type": [[<seconds>, "AT MOST FOUR WORDS"]]}
   ]
 }`;
 
@@ -121,10 +124,13 @@ export interface ProposeRequest {
    * are attached after the look's, and whether the look's own pictures are slides of it too (a look read from it).
    */
   deck?: { filename: string; text: string; topic?: string; pictures: number; shared?: boolean };
+  /** Take every application from this storyboard's scenes. */
+  board?: StoryboardDoc;
 }
 
-/** How many applications a proposal plans: the showcase filled up, or from a presentation, a few more. */
-export const proposeCount = (kept: number, deck: boolean) => Math.max(0, deck ? Math.min(DECK_APPLICATIONS, SHOWCASE_SIZE - kept) : SHOWCASE_SIZE - kept);
+/** How many applications a proposal plans: the showcase filled up, or from a presentation or a storyboard, a few more. */
+export const proposeCount = (kept: number, from?: 'deck' | 'board') =>
+  Math.max(0, from ? Math.min(from === 'deck' ? DECK_APPLICATIONS : BOARD_APPLICATIONS, SHOWCASE_SIZE - kept) : SHOWCASE_SIZE - kept);
 
 /** A presentation's content for a model: its words, as much as one call reads, and its pictures as content, not look. */
 function deckContent(d: NonNullable<ProposeRequest['deck']>, after: number): string {
@@ -138,16 +144,17 @@ function deckContent(d: NonNullable<ProposeRequest['deck']>, after: number): str
 }
 
 export function proposePrompt(r: ProposeRequest): string {
-  const keep = r.keep ?? [], want = proposeCount(keep.length, !!r.deck), domain = r.deck ? undefined : r.domain?.trim();
+  const keep = r.keep ?? [], want = proposeCount(keep.length, r.deck ? 'deck' : r.board ? 'board' : undefined), domain = r.deck || r.board ? undefined : r.domain?.trim();
   const look = r.deck?.pictures && r.pictures ? `The first ${r.pictures === 1 ? 'picture' : `${r.pictures} pictures`} attached ${r.pictures === 1 ? 'is' : 'are'}` : r.pictures === 1 ? 'The picture attached is' : `The ${r.pictures} pictures attached are`;
   return [
     `# The look: ${r.name}`,
     r.notes.trim() ? `## The art direction\n${r.notes.trim()}` : '## The art direction\nNone written: the pictures are the look.',
     r.pictures ? `## Its pictures\n${look} the look: take the palette, medium, line, texture, light and type from ${r.pictures === 1 ? 'it' : 'them'}.` : '',
     r.deck ? deckContent(r.deck, r.pictures) : '',
-    keep.length ? `## Applications kept\nThe director keeps these: plan the others around them, seen other ways and ${domain || r.deck ? 'showing other ideas' : `from other ${r.topics ? 'videos' : 'subjects'}`}.\n${keep.map(a => `- ${a.title} (${a.perspective}, ${a.domain}): ${a.brief}`).join('\n')}` : '',
-    r.index && !r.deck ? unseen(r.index, !!r.topics, want, keep, domain) : '',
-    `## Asked for\n${want} application${want === 1 ? '' : 's'}${keep.length ? ' (not repeating the kept ones)' : ''}, and the spec.${r.deck ? ` Every one is a moment of the presentation's content.${r.deck.topic ? ` Its topic is "${r.deck.topic}": give it as the topic.` : ''}` : ''}${domain ? ` Every one comes from ${TOPICS.includes(domain) ? `the studio's video "${domain}"` : `the subject: ${domain}`}.` : ''}${r.ask?.trim() ? ` The director wants them to explore: ${r.ask.trim()}` : ''}`,
+    r.board ? `# The storyboard\n\n${boardPlan(r.board)}` : '',
+    keep.length ? `## Applications kept\nThe director keeps these: plan the others around them, seen other ways and ${r.board ? 'from other scenes' : domain || r.deck ? 'showing other ideas' : `from other ${r.topics ? 'videos' : 'subjects'}`}.\n${keep.map(a => `- ${a.title} (${a.perspective}, ${a.domain}): ${a.brief}`).join('\n')}` : '',
+    r.index && !r.deck && !r.board ? unseen(r.index, !!r.topics, want, keep, domain) : '',
+    `## Asked for\n${want} application${want === 1 ? '' : 's'}${keep.length ? ' (not repeating the kept ones)' : ''}, and the spec.${r.deck ? ` Every one is a moment of the presentation's content.${r.deck.topic ? ` Its topic is "${r.deck.topic}": give it as the topic.` : ''}` : ''}${r.board ? ' Every one is a moment of one of the video\'s scenes.' : ''}${domain ? ` Every one comes from ${TOPICS.includes(domain) ? `the studio's video "${domain}"` : `the subject: ${domain}`}.` : ''}${r.ask?.trim() ? ` The director wants them to explore: ${r.ask.trim()}` : ''}`,
   ].filter(Boolean).join('\n\n');
 }
 
@@ -271,5 +278,85 @@ export function deckPrompt(r: { filename: string; pictures: number; text?: strin
     `## Its pictures\n${r.pictures === 1 ? 'The picture attached is one of its slides\' pictures' : `The ${r.pictures} pictures attached are pictures from its slides, in slide order`}: a whole slide where the deck was made of pictures, an illustration or a diagram where it was not. They become the look's own pictures, which everyone who draws in it is shown.`,
     text ? `## Its content\nThe deck's words, slide by slide. Where a slide's content is in its picture, read it there.\n\n${text.length > MAX_DECK_TEXT ? `${text.slice(0, MAX_DECK_TEXT)}\n…` : text}` : '## Its content\nNo words could be read from its slides: its content is in its pictures.',
     `## Asked for\nThe look's name, the deck's topic, the notes, the spec, and ${DECK_APPLICATIONS} applications taken from the deck's content.`,
+  ].join('\n\n');
+}
+
+/** Scenes of a storyboard its plan is read with: a longer video is read at this many, spread over it. */
+const PLAN_SCENES = 40;
+
+const clip = (text: string | undefined, max: number) => {
+  const t = (text ?? '').replace(/\s+/g, ' ').trim();
+  return t.length > max ? `${t.slice(0, max - 1)}…` : t;
+};
+
+/** A storyboard's plan as an art director reads it: what it explains and to whom, the things it talks about, its scenes, and what its colours mean. */
+export function boardPlan(doc: StoryboardDoc): string {
+  const b = doc.brief, n = doc.scenes.length;
+  const picked = n <= PLAN_SCENES ? doc.scenes.map((_, i) => i) : Array.from({ length: PLAN_SCENES }, (_, k) => Math.round(k * (n - 1) / (PLAN_SCENES - 1)));
+  const scene = (i: number) => {
+    const s = doc.scenes[i], beats = beatsOf(s).slice(0, 3).map(([, w]) => clip(w, 100));
+    return [
+      `- ${pad2(i + 1)} ${clip(s.title, 60)}${s.hero ? ' (hero shot)' : ''}, ${Math.round(durationOf(s))} s`,
+      s.purpose && clip(s.purpose, 160),
+      beats.length ? `happens: ${beats.join('; ')}` : s.visuals[0] && `shows: ${clip(s.visuals[0], 200)}`,
+      s.onScreen.length > 0 && `on screen: ${s.onScreen.slice(0, 3).map(w => `"${clip(w, 40)}"`).join(', ')}`,
+      s.keep?.length && `keeps: ${s.keep.slice(0, 2).map(k => clip(k, 120)).join('; ')}`,
+    ].filter(Boolean).join(' · ');
+  };
+  return [
+    `## The video: ${doc.title}${doc.kicker ? ` · ${doc.kicker}` : ''}`,
+    doc.lede ? clip(doc.lede, 600) : '',
+    b ? [
+      `It explains: ${clip(b.topic, 400)}`,
+      `For: ${clip(b.audience.name, 120)}${b.audience.notes ? ` (${clip(b.audience.notes, 300)})` : ''}`,
+      b.objective ? `Afterwards the viewer can: ${clip(b.objective, 300)}` : '',
+      b.language ? `Its language: ${b.language}` : '',
+    ].filter(Boolean).join('\n') : '',
+    `${timecode(doc.duration)} long, ${n} scenes${doc.chapters.length ? ` in ${doc.chapters.length} chapters: ${doc.chapters.map(c => clip(c.title, 60)).join(' · ')}` : ''}.`,
+    doc.entities?.length ? `## What it talks about\n${doc.entities.slice(0, 24).map(e => `- ${clip(e.name, 60)}: ${clip(e.means, 160)}${e.states?.length ? ` (${e.states.slice(0, 5).join(' → ')})` : ''}`).join('\n')}` : '',
+    `## Its scenes${picked.length < n ? ` (${picked.length} of the ${n}, spread over the whole video)` : ''}\n${picked.map(scene).join('\n')}`,
+    doc.legend.length ? `## Colour language (colour means something; keep every meaning)\n${doc.legend.map(l => `- ${l.color} ${clip(l.label, 120)}`).join('\n')}` : '',
+    doc.production?.continuity?.length ? `## Continuity rules\n${doc.production.continuity.slice(0, 12).map(c => `- ${clip(c, 200)}`).join('\n')}` : '',
+  ].filter(Boolean).join('\n\n');
+}
+
+/** Making a look for a storyboard from its plan: its art direction, parts and first applications written for that video, as the creator asks. */
+export const boardSystem = `You are the art director of a studio that makes short educational explainer videos. You make a new look for the studio's library for one video, from its storyboard: what it explains and to whom, the things it talks about, its scenes, and what its colours mean. The look is made for this video first: it suits its subject, its tone and its audience, and every one of its scenes can be drawn in it clearly.
+
+A look is an art direction: words, sometimes pictures, its parts written as a spec, and a showcase of applications that show it at work. This one has no pictures yet: its words and spec are all that anyone who draws in it reads, so they say everything.
+
+THE LOOK
+- The creator's preferences come first. Where they name colours, the palette is built on them, as hex; where they name a medium, a style, a mood or another look, that is this look. Fill in what they leave open and never contradict them. With none given, the choice is yours: pick what serves this video and its audience best, not the safest default.
+- It suits what the scenes show: machines with insides, data moving between parts, numbers and comparisons, people, places, processes over time. Small labels and numbers stay readable in it.
+- Keep every meaning of the colour language. Where the palette replaces the plan's colours, give each meaning its own colour from the new palette and say which in the notes; if the look has fewer colours than meanings, say how each meaning is shown (a fill, an outline, a pattern, a density).
+- Name it for the look, in two or three words, not for the video's subject.
+- The notes describe it as one art direction a single illustrator could draw every scene of the video in: medium, ground, palette with hex colours and what each is for, how objects and people are drawn, light and shadow, texture, line, composition, type, and how it moves.
+- The signatures are what anyone would name first about a frame of it; the avoid list is what would make a frame look like another look.
+
+THE SHOWCASE
+A look is first seen on its showcase. Plan ${BOARD_APPLICATIONS} applications of it from this video's own scenes, so it is shown on the very video it was made for. An application is a 3 to 8 second moment of an explainer with a clear subject and a little motion: what is on screen, how it is seen, what happens in it, and at most a few words on screen. It is drawn in the look as a short 2D animation first, and later built in 3D, so it is concrete and buildable: name the objects, the layout and the moves.
+- Each takes a different scene, spread over the whole video from its opening to its close; favour the hero shots and the scenes that test the look most.
+- Each keeps what its scene must keep true: counts, order, values, the words that must read.
+- Each is seen a different way, from: ${PERSPECTIVES.join('; ')}.
+- Between them they try the look out: one dense scene and one sparse one, one with type as the hero, one with its subject drawn large.
+- Words on screen are in the video's own language; everything else you write is in English.
+
+Reply with JSON only:
+{
+  "name": "two or three words",
+  "notes": "the art direction, 100 to 180 words",
+  ${SPEC_SHAPE.replace(/\n/g, '\n  ')},
+  "applications": [
+    {"title": "two to five words", "perspective": "one of the ways of seeing above", "brief": "what is on screen, how it is laid out and how it moves, in one or two sentences", "d": <seconds, 3 to 8>, "beats": [[<seconds>, "what happens then"], …3 or 4], "type": [[<seconds>, "AT MOST FOUR WORDS"]]}
+  ]
+}`;
+
+export function boardPrompt(r: { doc: StoryboardDoc; prefs?: string }): string {
+  const prefs = r.prefs?.trim();
+  return [
+    `# A look for the video "${r.doc.title}"`,
+    boardPlan(r.doc),
+    prefs ? `## The creator's preferences\nWhat the creator wants of its colours and style, in their words:\n${prefs}` : '## The creator\'s preferences\nNone given: the colours and the style are yours to choose for this video.',
+    `## Asked for\nThe look's name, the notes, the spec, and ${BOARD_APPLICATIONS} applications taken from the video's scenes.`,
   ].join('\n\n');
 }

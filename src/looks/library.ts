@@ -20,6 +20,10 @@ export const DECK_LOOK_PICTURES = 6;
 export const DECK_APPLICATIONS = 5;
 /** A deck's words as a look keeps them and a run reads them. */
 export const MAX_DECK_TEXT = 16_000;
+/** A look made from a storyboard's plan starts with this many applications, each a moment of its scenes; a showcase proposed from a storyboard plans this many. */
+export const BOARD_APPLICATIONS = 5;
+/** The creator's words on the colours and style they want in a look made from a storyboard. */
+export const MAX_LOOK_PREFS = 1000;
 
 /** The presentation a version's applications are taken from: its words and pictures, kept with the version to propose from again. */
 export interface LookDeck {
@@ -35,6 +39,13 @@ export interface LookDeck {
   /** What it is about, in a few words: the subject every application from it carries. */
   topic?: string;
 }
+/** The storyboard a look was made from: the video it was made for, and what the creator asked of its colours and style. */
+export interface LookBoard {
+  id: string;
+  title: string;
+  prefs?: string;
+}
+
 export const MAX_LOOK_NOTES = 3000;
 export const MAX_FEEDBACK = 2000;
 
@@ -110,6 +121,8 @@ export interface LookVersion {
   applications: LookApplication[];
   /** The presentation its applications were taken from, if they were. */
   deck?: LookDeck;
+  /** The storyboard the look was made from, if it was: its showcase is proposed from that video's scenes by default. */
+  board?: LookBoard;
   /** Drawn: from then on the version is kept as it is, and a change makes a new one. */
   sketch?: LookSketch;
   /** Built in 3D. */
@@ -222,12 +235,12 @@ export const specOf = (raw: unknown) => normalizeSpec((raw as { spec?: unknown }
 
 // ---- what the page asks the dev server ----
 
-/** A run on a look: mixing it from others, reading it from a presentation, proposing its applications, adding one, or drawing its showcase. */
+/** A run on a look: mixing it from others, reading it from a presentation, writing it for a storyboard, proposing its applications, adding one, or drawing its showcase. */
 export interface LookJob {
   id: string;
   look: string;
   version: string;
-  kind: 'mix' | 'deck' | 'propose' | 'add' | 'sketch' | 'teach';
+  kind: 'mix' | 'deck' | 'board' | 'propose' | 'add' | 'sketch' | 'teach';
   engine: string;
   model: string;
   started: number;
@@ -277,6 +290,12 @@ export const libraryApi = {
    * slides' words) written by a run. A run that fails or is stopped takes the look back.
    */
   fromDeck: (b: LookRunRequest & { filename: string; pictures: string[]; text?: string; slides?: number }) => { const { filename, pictures, text, slides, ...run } = b; return fetch('/api/library/looks', post({ ...run, deck: { filename, pictures, ...(text && { text }), ...(slides && { slides }) } })).then(r => json<{ look: LibraryLook; job: LookJob }>(r)); },
+  /**
+   * A new look made for a storyboard from its plan (its subject, audience, scenes and colour language), steered by
+   * the creator's words on colours and style (prefs): made at once, its name, words, parts and first applications
+   * (moments of the storyboard's scenes) written by a run. A run that fails or is stopped takes the look back.
+   */
+  fromBoard: (b: LookRunRequest & { board: string; prefs?: string }) => { const { board, prefs, ...run } = b; return fetch('/api/library/looks', post({ ...run, board: { id: board, ...(prefs?.trim() && { prefs: prefs.trim() }) } })).then(r => json<{ look: LibraryLook; job: LookJob }>(r)); },
   rename: (id: string, name: string) => fetch(`${base(id)}/rename`, post({ name })).then(r => json<LibraryLook>(r)),
   remove: (id: string) => fetch(`${base(id)}/delete`, post({})).then(r => json<{ ok: boolean }>(r)),
   /** Change a draft version in place. */
@@ -285,8 +304,11 @@ export const libraryApi = {
   branch: (id: string, from: string) => fetch(`${base(id)}/branch`, post({ from })).then(r => json<LibraryLook>(r)),
   setCurrent: (id: string, version: string) => fetch(`${base(id)}/current`, post({ version })).then(r => json<LibraryLook>(r)),
   removeVersion: (id: string, version: string) => fetch(`${base(id)}/version-delete`, post({ version })).then(r => json<LibraryLook>(r)),
-  /** With deck, every application is a moment of that presentation (pictures: its slides' pictures, as it keeps them). */
-  propose: (id: string, b: LookRunRequest & { version: string; ask?: string; keep?: string[]; topics?: boolean; domain?: string; deck?: LookDeck }) => fetch(`${base(id)}/propose`, post(b)).then(r => json<LookJob>(r)),
+  /**
+   * With deck, every application is a moment of that presentation (pictures: its slides' pictures, as it keeps them);
+   * with board, a moment of that storyboard's scenes.
+   */
+  propose: (id: string, b: LookRunRequest & { version: string; ask?: string; keep?: string[]; topics?: boolean; domain?: string; deck?: LookDeck; board?: string }) => fetch(`${base(id)}/propose`, post(b)).then(r => json<LookJob>(r)),
   /**
    * Plan one more application from a domain. On a draft it is added in place; on a drawn version, to the next
    * version made from it, which then draws just that one (the version it lands in is returned). With app, that
