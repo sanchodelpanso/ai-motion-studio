@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
-import { applyEditOps, type EditOp } from '../src/editor/ops.ts';
+import { applyEditOps, describeOp, type EditOp } from '../src/editor/ops.ts';
+import type { EditStep } from '../src/editor/api.ts';
 import { layoutCut } from '../src/editor/layout.ts';
 import { applyMeasuredVoice } from '../src/storyboard/voice-timing.ts';
 import { narrationScript } from '../src/storyboard/narration.ts';
@@ -10,6 +11,9 @@ import type { SpokenClip, VoiceManifest } from '../src/voice/api.ts';
 // The Editor's timeline on a storyboard from the repository: zoom, the view it remembers, the keys that move the
 // playhead, and the Inspector's levels. Nothing is written: the board is only read, and edits are answered here.
 const BOARD = 'why-arr-3-is-instant-but-finding-42-is-n';
+// Time enough under a full parallel run: a test cut short while an edit is in flight can let it through to the server,
+// which would write it to the board.
+test.describe.configure({ timeout: 90_000 });
 
 async function openEditor(page: Page) {
   const errors: string[] = [];
@@ -175,6 +179,14 @@ test('pauses and sentences are edited on the timeline, heard while dragged, save
   await expect.poll(() => sent.length).toBe(6);
   await expect.poll(length).toBe(before);
   await expect(page.getByRole('button', { name: 'Redo', exact: true })).toBeEnabled();
+  // Dragged down to nothing, a pause stays on the page while it is held, so its drag ends and is saved: at 0 ms.
+  const whole = (await pause.boundingBox())!;
+  await page.mouse.move(whole.x + whole.width - 1, whole.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(whole.x - 40, whole.y + 20, { steps: 6 });
+  await page.mouse.up();
+  await expect.poll(() => sent.length).toBe(7);
+  expect(sent[6]).toEqual([{ op: 'gap', clip: clips[0].id, anchor: 'phrase:1@0.70', keep: 0 }]);
   expect(errors).toEqual([]);
 });
 
@@ -267,5 +279,97 @@ test('a proposal from the AI is looked at on the timeline, kept in part as one s
   await expect.poll(() => sent.length).toBe(2);
   expect(sent[1]).toEqual([{ op: 'set', edit: null }]);
   await expect.poll(length).toBe(before);
+  expect(errors).toEqual([]);
+});
+
+test('markers are set with M, named and stepped to; the History lists the steps saved and goes back to one', async ({ page, request }) => {
+  let doc = await (await request.get(`/api/storyboards/${BOARD}`)).json() as StoryboardDoc;
+  const sent: EditOp[][] = [], steps: EditStep[] = [];
+  await page.route(`**/api/edit/ops/${BOARD}`, async r => {
+    const { ops } = r.request().postDataJSON() as { ops: EditOp[] };
+    sent.push(ops);
+    const before = doc.edit ?? null;
+    doc = { ...doc, edit: applyEditOps(doc.edit, ops) };
+    steps.unshift({ at: Date.now(), edits: ops.length, what: ops.map(describeOp), before, after: doc.edit ?? null });
+    await r.fulfill({ json: { doc, voice: null } });
+  });
+  await page.route(`**/api/edit/history/${BOARD}`, r => r.fulfill({ json: { steps } }));
+  const errors = await openEditor(page);
+  const clock = page.locator('.editor-clock');
+  await page.locator('.editor-viewport').click({ position: { x: 5, y: 10 } });
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Shift+ArrowRight');
+  await expect(clock).toHaveText('0:01:00');
+  await page.keyboard.press('m');
+  await expect.poll(() => sent.length).toBe(1);
+  const id = (sent[0][0] as { marker: { id: string } }).marker.id;
+  expect(sent[0]).toEqual([{ op: 'marker', marker: { id, t: 1 } }]);
+  const marker = page.locator('.editor-marker');
+  await expect(marker).toHaveCount(1);
+  // A marker changes nothing that plays: the cut is still unedited, with no ducking written in.
+  await page.getByRole('button', { name: 'Inspector' }).click();
+  await expect(page.locator('.cut-summary > .hint').first()).toHaveText('This cut is unedited: it plays exactly as the storyboard lays it out.');
+  // ↓ stops at it on the way to the first cut.
+  await page.locator('.editor-viewport').click({ position: { x: 5, y: 10 } });
+  await page.keyboard.press('Home');
+  await page.keyboard.press('ArrowDown');
+  await expect(clock).toHaveText('0:01:00');
+  await page.keyboard.press('ArrowDown');
+  await expect(clock).toHaveText('0:10:15');
+  // Selected, it is named in the Inspector.
+  await marker.click();
+  const name = page.getByRole('textbox', { name: 'Marker name' });
+  await name.fill('The turn');
+  await name.press('Enter');
+  await expect.poll(() => sent.length).toBe(2);
+  expect(sent[1]).toEqual([{ op: 'marker', marker: { id, t: 1, text: 'The turn' } }]);
+  // The History of the whole cut: the newest step is where the cut is now; going back is a step of its own.
+  await page.getByRole('button', { name: /The whole cut/ }).click();
+  const history = page.getByRole('list', { name: 'Steps saved, newest first' }).getByRole('listitem');
+  await expect(history).toHaveCount(2);
+  await expect(history.first()).toContainText('Marker at 1.0 s: The turn');
+  await expect(history.first()).toContainText('now');
+  await history.nth(1).getByRole('button', { name: 'Go back' }).click();
+  await expect.poll(() => sent.length).toBe(3);
+  expect(sent[2]).toEqual([{ op: 'set', edit: { version: 1, markers: [{ id, t: 1 }] } }]);
+  await expect(history).toHaveCount(3);
+  await expect(history.first()).toContainText('The cut as it was at another step');
+  expect(errors).toEqual([]);
+});
+
+test('I and O mark a range that ⇧Z zooms to; J K L shuttle; N turns snapping off and it stays off', async ({ page }) => {
+  const errors = await openEditor(page);
+  const clock = page.locator('.editor-clock');
+  await page.locator('.editor-viewport').click({ position: { x: 5, y: 10 } });
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Shift+ArrowRight');
+  await page.keyboard.press('i');
+  for (let i = 0; i < 4; i++) await page.keyboard.press('Shift+ArrowRight');
+  await page.keyboard.press('o');
+  await expect(page.locator('.editor-range')).toHaveAttribute('title', /^Range 0:01\.0–0:05\.0 \(4\.00 s\)/);
+  await page.keyboard.press('Shift+Z');
+  const pps = await page.locator('.editor-content').evaluate((c: HTMLElement) => c.offsetWidth / Number(c.dataset.duration));
+  const width = await page.locator('.editor-viewport').evaluate(v => v.clientWidth);
+  expect(Math.abs(pps * 4 - width) / width).toBeLessThan(0.15);
+  await page.keyboard.press('x');
+  await expect(page.locator('.editor-range')).toHaveCount(0);
+  // L plays, again twice as fast; K stops; J plays backwards.
+  await page.keyboard.press('l');
+  await page.keyboard.press('l');
+  await expect(clock).toContainText('· 2×');
+  await page.keyboard.press('k');
+  await expect(clock).not.toContainText('×');
+  const at = await clock.innerText();
+  await page.keyboard.press('j');
+  await expect(clock).toContainText('· −1×');
+  await expect.poll(() => clock.innerText()).not.toBe(`${at} · −1×`);
+  await page.keyboard.press('k');
+  const snap = page.getByRole('button', { name: 'Snap' });
+  await expect(snap).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('n');
+  await expect(snap).toHaveAttribute('aria-pressed', 'false');
+  await page.reload();
+  await page.locator('#workspace-tab-editor').click();
+  await expect(page.getByRole('button', { name: 'Snap' })).toHaveAttribute('aria-pressed', 'false');
   expect(errors).toEqual([]);
 });

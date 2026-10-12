@@ -775,7 +775,10 @@ export interface StoryEdit {
   music?: MusicCue[];
   /** By sound effect id (<scene>-<cue>). */
   effects?: Record<string, EffectEdit>;
+  /** Points marked on the timeline (M), to find again and to step between; they change nothing that plays. */
+  markers?: EditMarker[];
 }
+export interface EditMarker { id: string; t: number; text?: string }
 export type EditBus = 'voice' | 'music' | 'effects' | 'master';
 export const EDIT_BUSES: EditBus[] = ['voice', 'music', 'effects', 'master'];
 export interface DuckSettings {
@@ -884,6 +887,10 @@ export function editErrors(raw: unknown): string[] {
   }
   if (e.effects !== undefined && !(record(e.effects) && Object.values(e.effects).every(f => record(f) && optionalNumber(f.gain, -60, 12) && optionalNumber(f.offset, -30, 30) && (f.mute === undefined || typeof f.mute === 'boolean')))) {
     errors.push('edit.effects must map effect ids to {gain?, offset?, mute?}.');
+  }
+  if (e.markers !== undefined && !(Array.isArray(e.markers) && e.markers.every(m => record(m) && typeof m.id === 'string' && finite(m.t) && (m.t as number) >= 0 && (m.text === undefined || (typeof m.text === 'string' && m.text.length <= 200)))
+    && new Set(e.markers.map(m => m.id)).size === e.markers.length)) {
+    errors.push('edit.markers must be {id, t, text?} with each id once.');
   }
   return errors;
 }

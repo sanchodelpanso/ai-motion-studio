@@ -50,6 +50,8 @@ const ms = (n: number) => Math.round(n * 1000) / 1000;
 
 export function resolveProgram(doc: StoryboardDoc, sources: ProgramSources = {}): Program {
   const edit = doc.edit, voice = sources.voice, sound = sources.sound;
+  // Markers alone change nothing that plays: such a cut is still unedited.
+  const cutEdited = !!edit && Object.keys(edit).some(k => k !== 'version' && k !== 'markers');
   const levelsBefore: Record<EditBus, number> = {
     voice: 0, master: 0,
     music: toDb(sound?.musicVolume ?? MUSIC_VOLUME), effects: toDb(sound?.effectsVolume ?? EFFECTS_VOLUME),
@@ -108,8 +110,8 @@ export function resolveProgram(doc: StoryboardDoc, sources: ProgramSources = {})
 
   return {
     duration: doc.duration, scenes, voice: voicePieces, clips, music, effects, buses, levelsBefore,
-    duck: edit?.duck ?? { ...DEFAULT_DUCK, on: !!edit },
-    edited: !!edit,
+    duck: edit?.duck ?? { ...DEFAULT_DUCK, on: cutEdited },
+    edited: cutEdited,
     versions: { voice: voice?.built, sound: sound?.built },
   };
 }

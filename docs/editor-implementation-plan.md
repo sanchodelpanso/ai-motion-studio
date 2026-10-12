@@ -1,6 +1,6 @@
 **Editor — a timeline for the final cut**
 
-Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **Build steps 1–10 are done** (ED-14); the rest is planned. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
+Status: **Implementation plan, 12 October 2026; revised the same day after the creator's review.** Checked against `main` at `a0ae734`. **All eleven build steps are done** (ED-14); what was left out is noted under each step. Section IDs (ED-xx) are stable so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in ED-14.
 
 The review revision:
 
@@ -462,6 +462,10 @@ Each step ends usable and keeps unedited boards byte-identical in playback.
    - The model may change only timing and levels: pauses, silences, scene lengths and their fill, sentence levels and fades, buses, ducking, music cues and effects. Never words, beats or pictures.
    - _Not done:_ "Snap beats to words". An anchored beat lands with its sentence (`CueAnchor`); landing on one of its words needs a word in the anchor, a change to the storyboard's cues rather than to the cut.
 11. **Polish:** the full keyboard map (including `Alt`-drag to slip without ripple), markers, snapping guides, meters, performance on 10-minute boards, a History view of edit ops, and optional MLX Whisper alignment for local draft voices.
+   _Done:_ the timeline makes elements only of what is near the view, and none of a pause too narrow to grab (the canvas still draws everything), so a 10-minute board of 60 scenes and 180 sentences drags as lightly as a short one; a drag is laid out and resolved in about 7 ms. A dragged edge snaps to the scene cuts, beats, cues, effects, the playhead and, zoomed in to words, the words, with a guide line where it lands (N or Snap turns snapping off; Shift drags freely). J, K and L shuttle: each press of L or J plays twice as fast, up to 4×, and J plays backwards, silently. M sets a marker at the playhead; ↑ and ↓ stop at it, it is dragged along the ruler and named in its Inspector. I and O mark a range (X clears it) that ⇧Z zooms to. `,` and `.` nudge whatever is selected by a frame. A meter beside the clock shows the master's peak as the cut plays, red above −1 dBFS; the toolbar's key hint lists every key. The History, at the foot of the cut's Inspector, lists the steps saved from the Editor in a few words (`tools/edit-history.ts`, `storyboards/revisions/<board>.edits.json`, the newest 100) and goes back to any of them, as a step of its own that undo takes back. _As built:_
+   - Markers are kept in the edit layer (`StoryEdit.markers`) but change nothing that plays: a cut with only markers is still unedited, and a layer they begin has no ducking written in.
+   - The History is the Editor's own log beside the plan's revision log, not entries in it. The plan's log numbers the revisions of what the plan says, which the reviews refer to; a drag is not one of them. Each step keeps the edit layer it left; the layer it was made on is written only where the cut changed elsewhere in between.
+   - _Not done:_ MLX Whisper alignment for the local draft voices. Their words are still placed by estimate (ElevenLabs times them exactly). Pauses are found in the audio either way, so condensing does not depend on it.
 
 ---
 

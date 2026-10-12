@@ -50,9 +50,9 @@ export function columnPeaks(pairs: Int8Array, bucket: number, rate: number, from
   return [lo / 127, hi / 127];
 }
 
-/** The moments ↑ and ↓ go to: the cuts between scenes, and the start and end of the video. */
+/** The moments ↑ and ↓ go to: the cuts between scenes, the markers, and the start and end of the video. */
 export function editPoints(doc: StoryboardDoc): number[] {
-  return [...new Set([0, ...doc.scenes.map(s => s.start), doc.duration])].sort((a, b) => a - b);
+  return [...new Set([0, ...doc.scenes.map(s => s.start), ...(doc.edit?.markers ?? []).map(m => m.t).filter(t => t <= doc.duration), doc.duration])].sort((a, b) => a - b);
 }
 export const nextEditPoint = (points: number[], t: number, direction: 1 | -1) =>
   direction > 0 ? points.find(p => p > t + 1e-3) ?? points[points.length - 1] : [...points].reverse().find(p => p < t - 1e-3) ?? points[0];

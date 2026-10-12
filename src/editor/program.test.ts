@@ -65,6 +65,10 @@ test('unedited music loops from the start under the whole video at the manifest\
   const { doc } = voiced(), p = resolveProgram(doc, { sound: { ...sound, musicVolume: 0.4, effectsVolume: 1.2 } });
   assert.deepEqual(p.music, [{ cue: 'music', file: 'music/bed.mp3', start: 0, end: doc.duration, srcIn: 0, loop: true, gain: 0, fadeIn: 0, fadeOut: 0, duck: true }]);
   assert.ok(Math.abs(p.buses.music - toDb(0.4)) < 1e-12 && Math.abs(p.buses.effects - toDb(1.2)) < 1e-12);
+  // Markers change nothing that plays: a cut with only markers is still unedited, with no ducking.
+  const marked = resolveProgram({ ...doc, edit: { version: 1, markers: [{ id: 'm', t: 3 }] } }, { sound });
+  assert.equal(marked.edited, false);
+  assert.equal(marked.duck.on, false);
 });
 
 test('edits move, trim, fade and level clips, set buses and turn ducking on', () => {

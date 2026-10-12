@@ -139,8 +139,9 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const [index, setIndex] = useState(() => sceneAt(doc, T.current));
   const [second, setSecond] = useState(0);
   const [playing, setPlaying] = useState(false);
-  // Loop, speed and guides go to the editor tab still to come; until then review plays at normal speed, straight on.
-  const loop: boolean = false, speed: number = 1, guides: boolean = false;
+  // Review plays at normal speed, straight on; the Editor shuttles with J, K and L (backwards too, silently).
+  const loop: boolean = false, guides: boolean = false;
+  const [speed, setSpeed] = useState(1);
   const [view, setView] = useState<View>(() => { try { return (localStorage.getItem(VIEW_KEY) as View) || 'sketch'; } catch { return 'sketch'; } });
   const [wipe, setWipe] = useUIState(doc.id, 'wipe', 0.5, v => Number.isFinite(v) && v >= 0.02 && v <= 0.98);
   const [notes, setNotes] = useState(doc.look?.notes ?? '');
@@ -182,6 +183,8 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const editorPlayhead = useRef<HTMLDivElement>(null);
   const editorClock = useRef<HTMLSpanElement>(null);
   const editorFollow = useRef<((t: number, playing: boolean) => void) | null>(null);
+  const editorMeter = useRef<HTMLElement>(null);
+  const meterLevel = useRef(0);
 
   const compiled = useMemo(() => doc.scenes.map((_, i) => {
     const scene = shots[shotName(doc, i)];
@@ -281,6 +284,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         T.current = heard === null ? T.current + dt * L.speed : Math.max(T.current, heard);
         if (L.loop) { if (T.current >= s.end) T.current = s.start + ((T.current - s.end) % durationOf(s)); }
         else if (T.current >= d.duration) { T.current = d.duration - 0.001; setPlaying(false); }
+        else if (T.current <= 0 && L.speed < 0) { T.current = 0; setPlaying(false); setSpeed(1); }
         L.dirty = true;
       }
       audio.current!.sync(T.current, L.playing, L.speed);
@@ -297,8 +301,9 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         if (video.dataset.src !== src) { video.dataset.src = src; video.src = src; }
         const code = takeClock(take), end = (take.frames - 0.5) / take.fps, timeOf = (t: number) => Math.min(visualTime(s, code, t).seconds, end);
         const at = timeOf(local), rate = (timeOf(local + 0.1) - at) / 0.1;
-        video.playbackRate = Math.min(4, Math.max(0.25, L.speed * (rate || 1)));
-        if (L.playing && rate < 0.05) { if (!video.paused) video.pause(); if (Math.abs(video.currentTime - at) > 0.5 / take.fps) video.currentTime = at; }
+        video.playbackRate = Math.min(4, Math.max(0.25, Math.abs(L.speed) * (rate || 1)));
+        // Held by its clock, or played backwards (a video cannot be): it is moved frame by frame instead.
+        if (L.playing && (rate < 0.05 || L.speed < 0)) { if (!video.paused) video.pause(); if (Math.abs(video.currentTime - at) > 0.5 / take.fps) video.currentTime = at; }
         else if (L.playing) {
           if (video.paused) video.play().catch(() => undefined);
           if (Math.abs(video.currentTime - at) > 0.2) video.currentTime = at;
@@ -328,8 +333,17 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         else { overlay.setTransform(1, 0, 0, 1, 0, 0); overlay.clearRect(0, 0, overlay.canvas.width, overlay.canvas.height); }
         playhead.current!.style.left = `${T.current / d.duration * 100}%`;
         if (editorPlayhead.current) editorPlayhead.current.style.left = `${T.current / d.duration * 100}%`;
-        if (editorClock.current) editorClock.current.textContent = frameTimecode(T.current, true);
+        if (editorClock.current) editorClock.current.textContent = `${frameTimecode(T.current, true)}${L.speed !== 1 ? ` · ${L.speed < 0 ? '−' : ''}${Math.abs(L.speed)}×` : ''}`;
         editorFollow.current?.(T.current, L.playing);
+        // The level meter: the loudest of the last moment, falling back slowly; red past −1 dBFS.
+        if (editorMeter.current) {
+          const p = Math.max(L.playing ? audio.current!.peak() : 0, meterLevel.current * 0.85), db = p > 0 ? 20 * Math.log10(p) : -Infinity;
+          meterLevel.current = p;
+          editorMeter.current.style.setProperty('--level', `${Math.max(0, Math.min(1, (db + 48) / 48)) * 100}%`);
+          editorMeter.current.classList.toggle('hot', db > -1);
+          editorMeter.current.title = Number.isFinite(db) ? `${db.toFixed(1)} dBFS` : tr('Silent');
+          editorMeter.current.setAttribute('aria-valuenow', String(Number.isFinite(db) ? Math.max(-48, Math.round(db)) : -48));
+        }
         setIndex(i); setSecond(Math.floor(T.current));
         L.dirty = false;
       }
@@ -349,8 +363,18 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const togglePlay = useCallback(() => {
     audio.current!.unlock();
     if (!live.current.playing && T.current >= live.current.doc.duration - 0.01) seek(0);
+    setSpeed(1);
     setPlaying(p => !p);
   }, [seek]);
+  /** J, K and L, as in Final Cut: L plays (again: twice as fast, up to 4×), J plays backwards the same way, K stops. */
+  const shuttle = useCallback((key: 'j' | 'k' | 'l') => {
+    audio.current!.unlock();
+    const { playing, speed } = live.current;
+    if (key === 'k') { setPlaying(false); setSpeed(1); return; }
+    const dir = key === 'l' ? 1 : -1;
+    setSpeed(playing && Math.sign(speed) === dir ? dir * Math.min(4, Math.abs(speed) * 2) : dir);
+    setPlaying(true);
+  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!PLAYER_WORKSPACES.has(workspace) || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -365,13 +389,14 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         e.preventDefault();
         seek(nextEditPoint(editPoints(live.current.doc), T.current, e.key === 'ArrowDown' ? 1 : -1));
       } else if (workspace === 'editor' && (e.key === 'Home' || e.key === 'End')) { e.preventDefault(); seek(e.key === 'Home' ? 0 : live.current.doc.duration); }
+      else if (workspace === 'editor' && (e.key === 'j' || e.key === 'k' || e.key === 'l')) { e.preventDefault(); shuttle(e.key); }
       else if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'f' || e.key === 'F') toggleFull();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [workspace, step, togglePlay]);
+  }, [workspace, step, togglePlay, shuttle]);
 
   // Fullscreen takes the review: the frame, its controls and the scene timeline, so it can still be played and scrubbed.
   const stage = useRef<HTMLDivElement>(null);
@@ -609,7 +634,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         </div>
 
       </section>
-      {workspace === 'editor' && <EditorTimeline doc={cut.doc} program={program} analysis={analysis} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} follow={editorFollow} time={currentTime}
+      {workspace === 'editor' && <EditorTimeline doc={cut.doc} program={program} analysis={analysis} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
         selected={cut.selected} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft} />}
       <section className="review-timeline" aria-label={tr('Timeline')} hidden={workspace === 'editor'}>
         <div className="chapters" aria-label={tr('Chapters')}>
@@ -646,7 +671,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         {cut.proposal && <ProposalPanel proposal={cut.proposal} on={cut.proposalOn} onTick={cut.tick} onAccept={cut.accept} onReject={cut.reject} />}
         {cut.selected
           ? <SelectionInspector board={doc.id} doc={cut.doc} program={program} voice={cut.voice} sound={sound.status} selected={cut.selected} onEdit={cut.editCut} onSelect={selectInCut} error={cut.error} />
-          : <CutSummary board={doc.id} doc={cut.doc} voice={cut.voice} sound={sound.status} program={program} analysis={analysis} analysisError={analysisError} time={currentTime}
+          : <CutSummary board={doc.id} doc={cut.doc} saved={doc.edit} voice={cut.voice} sound={sound.status} program={program} analysis={analysis} analysisError={analysisError} time={currentTime}
             onEdit={cut.editCut} onSelect={selectInCut} onSound={sound.refresh} onPropose={cut.propose} error={cut.error} />}
       </SidePanel>}
 

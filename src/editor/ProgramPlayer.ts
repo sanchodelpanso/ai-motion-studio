@@ -69,6 +69,8 @@ export class ProgramPlayer {
   /** When the audio clock last moved, to tell a stalled output from a running one. */
   private moved = { ctx: -1, at: 0 };
   private on: Record<Bus, boolean> = { voice: true, music: true, effects: true };
+  private analyser: AnalyserNode | null = null;
+  private samples = new Float32Array(2048);
 
   /** Call from a click: browsers only let audio start from a user gesture. */
   unlock() {
@@ -82,6 +84,8 @@ export class ProgramPlayer {
       const gain = () => ctx.createGain();
       const out = this.out = { master: gain(), voice: gain(), music: gain(), duck: gain(), effects: gain() };
       out.master.connect(ctx.destination);
+      // The meter reads what leaves the master.
+      if ('createAnalyser' in ctx) { this.analyser = ctx.createAnalyser(); this.analyser.fftSize = 2048; out.master.connect(this.analyser); }
       out.voice.connect(out.master); out.music.connect(out.master); out.effects.connect(out.master);
       out.duck.connect(out.music);
       this.levels();
@@ -126,6 +130,15 @@ export class ProgramPlayer {
     this.context();
     this.restart(0, 1);
     for (let t = 0; t < this.program.duration; t += LOOKAHEAD) this.schedule(t);
+  }
+
+  /** The loudest sample heard just now (0…1, above 1 when it clips), for the level meter. */
+  peak(): number {
+    if (!this.analyser || !this.anchor) return 0;
+    this.analyser.getFloatTimeDomainData(this.samples);
+    let p = 0;
+    for (const v of this.samples) { const a = v < 0 ? -v : v; if (a > p) p = a; }
+    return p;
   }
 
   /** Whether the cut has any of this bus to play. */

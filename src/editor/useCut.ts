@@ -18,7 +18,8 @@ export type Selection =
   | { kind: 'gap'; clip: string; anchor: string }
   | { kind: 'silence'; scene: string; key: string }
   | { kind: 'music'; cue: string }
-  | { kind: 'effect'; id: string };
+  | { kind: 'effect'; id: string }
+  | { kind: 'marker'; id: string };
 
 const withEdit = (doc: StoryboardDoc, edit: StoryEdit | undefined): StoryboardDoc => { const { edit: _, ...rest } = doc; return edit ? { ...rest, edit } : rest; };
 const HISTORY = 100;

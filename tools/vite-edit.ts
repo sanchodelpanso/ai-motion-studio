@@ -10,6 +10,8 @@ import { clipTakes, starTake, takeFiles } from './voice-eleven.ts';
 import { applyEditOps, type EditOp } from '../src/editor/ops.ts';
 import { ENGINE_IDS, type EngineId } from '../src/agents/engines.ts';
 import { proposeEdits } from './edit-assist.ts';
+import { readEditHistory, recordEdit } from './edit-history.ts';
+import type { StoryEdit } from '../src/storyboard/types.ts';
 import { existsSync } from 'node:fs';
 
 const reply = (res: ServerResponse, status: number, body: unknown) => {
@@ -39,6 +41,7 @@ async function elevenClip(board: string, id: string) {
  *   GET /api/edit/takes/<board>/<clip>       the takes of an ElevenLabs sentence kept in the cache.
  *   GET /api/edit/takes/<board>/<clip>/<n>   one of them, to listen to.
  *   POST /api/edit/takes/<board>/<clip>      {take, starred} keeps a take for good, or lets it go.
+ *   GET /api/edit/history/<board>            the steps saved from the Editor, newest first (tools/edit-history.ts).
  *   POST /api/edit/propose/<board>           {ask, engine, model?, effort?} edits a model proposes for the ask
  *                                            (tools/edit-assist.ts), checked; nothing is saved.
  */
@@ -64,12 +67,25 @@ export function editApi(): Plugin {
             const body = JSON.parse(await readBody(req)) as { ops?: unknown };
             if (!Array.isArray(body.ops) || !body.ops.length || body.ops.length > 500) return reply(res, 400, { error: 'Send the edits as {ops: [...]}, at most 500 at a time.' });
             const ops = body.ops as EditOp[];
-            return reply(res, 200, await commitCut(board, doc => {
+            // The layer the step was made on, as the commit last saw it, for the history.
+            let before: StoryEdit | undefined;
+            const saved = await commitCut(board, doc => {
               let edit;
+              before = doc.edit;
               try { edit = applyEditOps(doc.edit, ops); } catch (e) { throw Object.assign(e as Error, { status: 400 }); }
               const { edit: _, ...rest } = doc;
               return edit ? { ...rest, edit } : rest;
-            }, { voice: touchesVoice(ops) }));
+            }, { voice: touchesVoice(ops) });
+            if (JSON.stringify(before ?? null) !== JSON.stringify(saved.doc.edit ?? null)) {
+              await recordEdit(board, ops, before, saved.doc.edit).catch(e => console.error(`[edit] history of ${board}: ${(e as Error).message}`));
+            }
+            return reply(res, 200, saved);
+          }
+          const history = /^\/api\/edit\/history\/([^/]+)$/.exec(url);
+          if (history && req.method === 'GET') {
+            const board = decodeURIComponent(history[1]);
+            if (!BOARD.test(board)) return reply(res, 400, { error: 'Say which storyboard.' });
+            return reply(res, 200, { steps: (await readEditHistory(board)).reverse() });
           }
           const propose = /^\/api\/edit\/propose\/([^/]+)$/.exec(url);
           if (propose && req.method === 'POST') {

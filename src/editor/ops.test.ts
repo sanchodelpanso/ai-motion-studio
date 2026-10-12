@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyEditOps } from './ops.ts';
+import { applyEditOps, describeOp } from './ops.ts';
 import { duckGain, fadeAt, voiceSpans } from './envelope.ts';
 import { piecesDue, playablePieces } from './ProgramPlayer.ts';
 import { DEFAULT_DUCK, type StoryEdit } from '../storyboard/types.ts';
@@ -24,6 +24,30 @@ test('the first edit starts the layer with ducking written in; fields merge, and
   // Undo and redo set the whole layer; null removes it.
   assert.deepEqual(applyEditOps(f, [{ op: 'set', edit: a }]), a);
   assert.equal(applyEditOps(f, [{ op: 'set', edit: null }]), undefined);
+});
+
+test('markers: a layer begun by one has no ducking written in; kept in time order, named or not', () => {
+  const a = applyEditOps(undefined, [{ op: 'marker', marker: { id: 'm2', t: 8 } }, { op: 'marker', marker: { id: 'm1', t: 3, text: '  The turn  ' } }])!;
+  assert.deepEqual(a, { version: 1, markers: [{ id: 'm1', t: 3, text: 'The turn' }, { id: 'm2', t: 8 }] });
+  const b = applyEditOps(a, [{ op: 'marker', marker: { id: 'm1', t: 9, text: ' ', extra: 1 } as never }])!;
+  assert.deepEqual(b.markers, [{ id: 'm2', t: 8 }, { id: 'm1', t: 9 }], 'moved past the other, its name cleared, nothing else kept');
+  assert.deepEqual(applyEditOps(b, [{ op: 'markerRemove', id: 'm1' }, { op: 'markerRemove', id: 'm2' }]), { version: 1 });
+  assert.throws(() => applyEditOps(b, [{ op: 'marker', marker: { id: 'm3', t: -1 } }]), /edit.markers/);
+  assert.throws(() => applyEditOps(b, [{ op: 'marker', marker: { id: 'a b', t: 1 } }]), /needs an id/);
+  assert.equal(applyEditOps(b, [{ op: 'bus', bus: 'voice', db: -1 }])!.duck, undefined, 'a later edit adds no ducking to a layer already begun');
+});
+
+test('each edit reads in a few words in the history', () => {
+  assert.equal(describeOp({ op: 'bus', bus: 'music', db: -4.25 }), 'Music level −4.3 dB');
+  assert.equal(describeOp({ op: 'gap', clip: 'a__m1', anchor: 'phrase:1@0.75', keep: 0.35 }), 'Pause to 350 ms');
+  assert.equal(describeOp({ op: 'gap', clip: 'a__m1', anchor: 'phrase:1@0.75', keep: null }), 'Pause as spoken');
+  assert.equal(describeOp({ op: 'clip', clip: 'a__m1', set: { gain: 2, fadeIn: 0.1 } }), 'Sentence m1: gain, fadeIn');
+  assert.equal(describeOp({ op: 'scene', scene: 'a', set: { duration: 4.5 } }), 'Scene a to 4.50 s');
+  assert.equal(describeOp({ op: 'scene', scene: 'a', set: { duration: null } }), 'Scene a at its natural length');
+  assert.equal(describeOp({ op: 'sceneGap', scene: 'a', key: 'breath:m1', seconds: 0.25 }), 'The breath of a to 0.25 s');
+  assert.equal(describeOp({ op: 'music', cue: { id: 'c', asset: 'music/bed.mp3', start: 0, end: 12, anchor: { from: { chapter: 'c1' } } } }), 'Music bed.mp3 over its section');
+  assert.equal(describeOp({ op: 'marker', marker: { id: 'm', t: 12.34, text: 'Turn' } }), 'Marker at 12.3 s: Turn');
+  assert.equal(describeOp({ op: 'set', edit: null }), 'Every edit undone');
 });
 
 test('edits that name nothing sensible, or would make an invalid layer, are refused', () => {

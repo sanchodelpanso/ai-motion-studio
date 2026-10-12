@@ -3,7 +3,7 @@
 // silence of the layout.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
-import { DEFAULT_DUCK, EDIT_BUSES, isPause, pad2, partText, pauseSeconds, timecode, timecodeTenths, type EditBus, type StoryboardDoc, type StoryScene } from '../storyboard/types.ts';
+import { DEFAULT_DUCK, EDIT_BUSES, isPause, pad2, partText, pauseSeconds, timecode, timecodeTenths, type EditBus, type StoryboardDoc, type StoryEdit, type StoryScene } from '../storyboard/types.ts';
 import { voiceSource } from '../storyboard/narration.ts';
 import { voiceApi, type VoiceManifest } from '../voice/api.ts';
 import { TIERS, fitToLength, sceneRoom, solveScene, type CondensePlan, type Tier } from './condense.ts';
@@ -15,6 +15,7 @@ import type { EditOp } from './ops.ts';
 import type { Selection } from './useCut.ts';
 import { EffectInspector, MusicInspector, MusicSection } from './MusicInspector.tsx';
 import { AssistSection } from './AssistPanel.tsx';
+import { HistorySection } from './HistorySection.tsx';
 import type { Proposal } from './assist.ts';
 import type { SoundStatus } from '../sound/api.ts';
 
@@ -24,8 +25,8 @@ import { Fader, formatDb, type EditCut } from './controls.tsx';
 const BUS_NAMES: Record<EditBus, string> = { voice: 'Voice', music: 'Music', effects: 'Effects', master: 'Master' };
 
 /** What the Inspector shows with nothing selected: the cut as a whole. */
-export function CutSummary({ board, doc, voice, sound, program, analysis, analysisError, time, onEdit, onSelect, onSound, onPropose, error }: {
-  board: string; doc: StoryboardDoc; voice: VoiceManifest | null; sound: SoundStatus | null; program: Program; analysis: BoardAnalysis | null; analysisError: string;
+export function CutSummary({ board, doc, saved, voice, sound, program, analysis, analysisError, time, onEdit, onSelect, onSound, onPropose, error }: {
+  board: string; doc: StoryboardDoc; saved: StoryEdit | undefined; voice: VoiceManifest | null; sound: SoundStatus | null; program: Program; analysis: BoardAnalysis | null; analysisError: string;
   time(): number; onEdit: EditCut; onSelect(selection: Selection | null): void; onSound(): Promise<unknown>; onPropose(p: Proposal): void; error: string;
 }) {
   const voiced = program.voice.reduce((n, v) => n + v.srcOut - v.srcIn, 0);
@@ -49,6 +50,7 @@ export function CutSummary({ board, doc, voice, sound, program, analysis, analys
     <MusicSection board={board} doc={doc} program={program} sound={sound} time={time} onEdit={onEdit} onSelect={onSelect} onSound={onSound} />
     {error && <p className="error" role="alert">{error}</p>}
     <AnalysisSummary program={program} analysis={analysis} error={analysisError} />
+    <HistorySection board={board} saved={saved} onEdit={onEdit} />
   </div>;
 }
 
@@ -118,7 +120,8 @@ export function SelectionInspector({ board, doc, program, voice, sound, selected
 }) {
   return <div className="cut-summary">
     <button type="button" className="quiet back" onClick={() => onSelect(null)}>← {tr('The whole cut')}</button>
-    {selected.kind === 'music' ? <MusicInspector board={board} doc={doc} program={program} library={sound?.manifest?.library ?? []} cue={selected.cue} onEdit={onEdit} />
+    {selected.kind === 'marker' ? <MarkerInspector doc={doc} id={selected.id} onEdit={onEdit} onSelect={onSelect} />
+      : selected.kind === 'music' ? <MusicInspector board={board} doc={doc} program={program} library={sound?.manifest?.library ?? []} cue={selected.cue} onEdit={onEdit} />
       : selected.kind === 'effect' ? <EffectInspector board={board} doc={doc} program={program} effects={sound?.manifest?.effects ?? []} id={selected.id} onEdit={onEdit} />
       : selected.kind === 'scene' ? <SceneInspector doc={doc} voice={voice} scene={selected.scene} onEdit={onEdit} />
       : selected.kind === 'clip' ? <ClipInspector board={board} doc={doc} program={program} voice={voice} clip={selected.clip} onEdit={onEdit} onSelect={onSelect} />
@@ -274,5 +277,18 @@ function RangeEditor({ scene: s, asked, plans, onEdit }: { scene: StoryScene; as
       <input type="text" inputMode="decimal" placeholder="s" aria-label={tr('Its length in seconds')} value={value} onChange={e => setValue(e.target.value)} />
       <button type="submit" disabled={!valid}>{tr('Set')}</button>
     </form>
+  </>;
+}
+
+function MarkerInspector({ doc, id, onEdit, onSelect }: { doc: StoryboardDoc; id: string; onEdit: EditCut; onSelect(selection: Selection | null): void }) {
+  const m = doc.edit?.markers?.find(x => x.id === id), [text, setText] = useState(m?.text ?? '');
+  useEffect(() => setText(m?.text ?? ''), [m?.text]);
+  if (!m) return <p className="hint">{tr('This marker is not on the timeline any more.')}</p>;
+  const save = () => { if (text.trim() !== (m.text ?? '')) onEdit([{ op: 'marker', marker: { ...m, text: text.trim() } }]); };
+  return <>
+    <div className="field-label">{tr('Marker')}<span>{timecodeTenths(m.t)}</span></div>
+    <input type="text" value={text} maxLength={200} placeholder={tr('What is here')} aria-label={tr('Marker name')} onChange={e => setText(e.target.value)} onBlur={save} onKeyDown={e => { if (e.key === 'Enter') save(); }} />
+    <p className="hint">{tr('↑ and ↓ stop at markers. Drag it along the ruler, or nudge it with , and .')}</p>
+    <button type="button" className="quiet" onClick={() => { onEdit([{ op: 'markerRemove', id }]); onSelect(null); }}>{tr('Take the marker away')}</button>
   </>;
 }

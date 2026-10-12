@@ -43,7 +43,7 @@ test('a waveform column takes the quietest and loudest bucket it covers', () => 
   assert.equal(columnPeaks(pairs, 100, 1000, -1, -0.5), null);
 });
 
-test('↑ and ↓ go to the cuts between scenes and to the ends of the video', async () => {
+test('↑ and ↓ go to the cuts between scenes, the markers and the ends of the video', async () => {
   const base = JSON.parse(await readFile(new URL('../../storyboards/what-actually-happens-when-you-buy-a-sto.json', import.meta.url), 'utf8')) as StoryboardDoc;
   const doc = { ...base, scenes: [{ ...base.scenes[0], id: 'a' }, { ...base.scenes[0], id: 'b' }] } as StoryboardDoc;
   const points = editPoints({ ...doc, duration: 9, scenes: [{ ...doc.scenes[0], start: 0, end: 4.5 }, { ...doc.scenes[1], start: 4.5, end: 9 }] });
@@ -52,4 +52,8 @@ test('↑ and ↓ go to the cuts between scenes and to the ends of the video', a
   assert.equal(nextEditPoint(points, 4.5, 1), 9);
   assert.equal(nextEditPoint(points, 4.5, -1), 0);
   assert.equal(nextEditPoint(points, 9, 1), 9);
+  // Markers are stops too; one past the end (left by a shorter cut) is not.
+  const marked = editPoints({ ...doc, duration: 9, scenes: [{ ...doc.scenes[0], start: 0, end: 4.5 }, { ...doc.scenes[1], start: 4.5, end: 9 }],
+    edit: { version: 1, markers: [{ id: 'm1', t: 2 }, { id: 'm2', t: 4.5 }, { id: 'm3', t: 12 }] } });
+  assert.deepEqual(marked, [0, 2, 4.5, 9]);
 });

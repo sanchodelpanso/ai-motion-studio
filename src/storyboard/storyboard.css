@@ -2464,3 +2464,20 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .proposal-list { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 4px; max-height: 40vh; overflow: auto; font-size: 12.5px; }
 .sb .proposal-list .check { align-items: flex-start; }
 .sb .proposal details ul { margin: 6px 0; padding-left: 16px; font: 11.5px var(--mono); }
+/* Markers and the range on the ruler; the snap guide while dragging. */
+.sb .editor-marker { position: absolute; top: 1px; width: 0; height: 0; margin-left: -6px; border: 6px solid transparent; border-top: 9px solid var(--amber); z-index: 3; cursor: grab; touch-action: none; }
+.sb .editor-marker.selected { border-top-color: var(--cyan); }
+.sb .editor-range { position: absolute; top: 0; height: 24px; background: color-mix(in oklab, var(--cyan) 16%, transparent); border-left: 1px solid var(--cyan); border-right: 1px solid var(--cyan); pointer-events: auto; }
+.sb .editor-guide { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: var(--amber); z-index: 3; pointer-events: none; }
+/* The level meter beside the clock. */
+.sb .editor-meter { position: relative; display: inline-block; width: 56px; height: 6px; border-radius: 3px; background: color-mix(in oklab, var(--muted) 22%, transparent); overflow: hidden; }
+.sb .editor-meter i { position: absolute; inset: 0 auto 0 0; width: var(--level, 0%); background: linear-gradient(90deg, var(--ok) 0 70%, var(--amber) 85%, var(--amber)); }
+.sb .editor-meter.hot i { background: #e5484d; }
+/* The history of the cut, newest first. */
+.sb .cut-summary .edit-history { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 2px; }
+.sb .cut-summary .edit-history li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 26px; padding: 0 4px; border-radius: 6px; font-size: 12.5px; }
+.sb .cut-summary .edit-history li.here { background: color-mix(in oklab, var(--cyan) 10%, transparent); }
+.sb .cut-summary .edit-history .when { font: 11px var(--mono); color: var(--muted); }
+.sb .cut-summary .edit-history .what { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.sb .cut-summary .edit-history .now { font-size: 11.5px; color: var(--cyan); padding: 0 6px; }
+.sb .cut-summary .edit-history button { padding: 0 6px; font-size: 12px; }

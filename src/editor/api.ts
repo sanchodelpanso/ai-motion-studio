@@ -1,5 +1,5 @@
 // The page's side of /api/edit (tools/vite-edit.ts).
-import type { StoryboardDoc } from '../storyboard/types.ts';
+import type { StoryboardDoc, StoryEdit } from '../storyboard/types.ts';
 import type { VoiceManifest } from '../voice/api.ts';
 import type { BoardAnalysis } from './analysis.ts';
 import type { EditOp } from './ops.ts';
@@ -7,6 +7,8 @@ import type { Proposal } from './assist.ts';
 
 /** The board and its voice-over as an edit left them. */
 export interface CutSaved { doc: StoryboardDoc; voice: VoiceManifest | null }
+/** A step saved from the Editor: when, how many edits it made and the first of them in a few words, and the edit layer before and after it. */
+export interface EditStep { at: number; edits: number; what: string[]; before: StoryEdit | null; after: StoryEdit | null }
 /** The takes of an ElevenLabs sentence kept in the cache, and the one playing. */
 export interface Takes { takes: { take: number; seconds: number; made: number; starred: boolean }[]; current: number }
 const path = (board: string, clip: string) => `/api/edit/takes/${encodeURIComponent(board)}/${encodeURIComponent(clip)}`;
@@ -24,6 +26,8 @@ export const editApi = {
   takes: (board: string, clip: string) => fetch(path(board, clip)).then(r => json<Takes>(r)),
   star: (board: string, clip: string, take: number, starred: boolean) => fetch(path(board, clip), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ take, starred }) }).then(r => json<Takes>(r)),
   takeUrl: (board: string, clip: string, take: number) => `${path(board, clip)}/${take}`,
+  /** The steps saved from the Editor, newest first, each with the edit layer before and after it. */
+  history: (board: string) => fetch(`/api/edit/history/${encodeURIComponent(board)}`).then(r => json<{ steps: EditStep[] }>(r)),
   /** Edits a model proposes for the ask, checked; nothing is saved until they are accepted. */
   propose: (board: string, ask: string, choice: { engine: string; model?: string; effort?: string }) => fetch(`/api/edit/propose/${encodeURIComponent(board)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ask, ...choice }) }).then(r => json<Proposal>(r)),
 };

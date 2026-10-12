@@ -17,6 +17,7 @@ process.env.CS_MOTION_DATA = data;
 const { commitCut, touchesVoice, takeOf } = await import('../tools/edit-commit.ts');
 const { decodeWav, encodeWav } = await import('../tools/wav.ts');
 const { takeFiles } = await import('../tools/voice-eleven.ts');
+const { readEditHistory, recordEdit } = await import('../tools/edit-history.ts');
 
 const RATE = 24000;
 const tone = (seconds: number) => Float32Array.from({ length: Math.round(RATE * seconds) }, (_, i) => 0.5 * Math.sin(2 * Math.PI * 220 * i / RATE));
@@ -110,4 +111,23 @@ test('a scene given a length is committed condensed: its pauses shortened, and t
   // Each clip's pause went from 0.4 s to 0.2 s: speech, 0.2 s of silence, speech.
   assert.ok(rms(track, 0.62, 0.78) < 1e-3);
   assert.ok(rms(track, 0.82, 1.3) > 0.3);
+});
+
+test('every step saved from the Editor is kept, each layer once on disk, the newest hundred', async () => {
+  const a = applyEditOps(undefined, [{ op: 'bus', bus: 'voice', db: -2 }]), b = applyEditOps(a, [{ op: 'gap', clip: 'one__m1', anchor: 'phrase:1@0.80', keep: 0.2 }]);
+  await recordEdit('history-test', [{ op: 'bus', bus: 'voice', db: -2 }], undefined, a);
+  await recordEdit('history-test', [{ op: 'gap', clip: 'one__m1', anchor: 'phrase:1@0.80', keep: 0.2 }], a, b);
+  // Changed elsewhere between steps (the plan regenerated): that step keeps what it was made on.
+  await recordEdit('history-test', [{ op: 'set', edit: null }], a, undefined);
+  const steps = await readEditHistory('history-test');
+  assert.deepEqual(steps.map(s => [s.what, s.edits, s.before, s.after]), [
+    [['Voice level −2.0 dB'], 1, null, a], [['Pause to 200 ms'], 1, a, b], [['Every edit undone'], 1, a, null],
+  ]);
+  const file = JSON.parse(await readFile(path.join(data, 'storyboards', 'revisions', 'history-test.edits.json'), 'utf8')) as { steps: object[] };
+  assert.deepEqual(file.steps.map(s => 'before' in s), [true, false, true], 'a layer is written twice only where the cut changed between steps');
+  await Promise.all(Array.from({ length: 105 }, (_, i) => recordEdit('history-test', [{ op: 'bus', bus: 'music', db: -i / 10 }], undefined, undefined)));
+  const kept = await readEditHistory('history-test');
+  assert.equal(kept.length, 100);
+  assert.equal(kept.at(-1)!.what[0], 'Music level −10.4 dB', 'one write at a time: none is lost, the oldest go');
+  await assert.rejects(readEditHistory('../escape'), /Invalid storyboard name/);
 });
