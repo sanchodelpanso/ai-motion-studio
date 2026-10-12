@@ -112,7 +112,7 @@ export const nextVersionId = (look: LibraryLook) => `v${look.versions.reduce((n,
 export function branchVersion(look: LibraryLook, from: LookVersion, o: { ask?: string; notes?: Record<string, string>; keepSketch?: boolean } = {}): { look: LibraryLook; version: LookVersion } {
   const version: LookVersion = {
     id: nextVersionId(look), at: Date.now(), from: from.id, ...(o.ask?.trim() && { ask: o.ask.trim() }),
-    notes: from.notes, refs: [...from.refs], ...(from.spec && { spec: from.spec }), ...(from.deck && { deck: from.deck }),
+    notes: from.notes, refs: [...from.refs], ...(from.spec && { spec: from.spec }), ...(from.deck && { deck: from.deck }), ...(from.board && { board: from.board }),
     applications: from.applications.map(({ note: _, ...a }) => ({ ...a, ...(o.notes?.[a.id]?.trim() && { note: o.notes[a.id].trim() }) })),
     // A change made in 3D leaves the 2D drawing as it was.
     ...(o.keepSketch && from.sketch && { sketch: from.sketch }),

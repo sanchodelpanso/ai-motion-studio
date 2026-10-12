@@ -1,8 +1,10 @@
 // The look library from a storyboard: every look with a preview (its 3D stills, else its 2D drawings, else its
 // pictures), and the one this storyboard took. Using a look copies a version's words, pictures and parts into
-// the storyboard, and its 3D layers into a sequence not built yet.
+// the storyboard, and its 3D layers into a sequence not built yet. A new look can be read from the deck, or written
+// for this video from its plan, in the colours and style the creator asks for.
 import { tr } from '../i18n/index.ts';
 import { useEffect, useRef, useState } from 'react';
+import BoardLook from '../looks/BoardLook.tsx';
 import DeckLook from '../looks/DeckLook.tsx';
 import { currentVersion, libraryApi, showcaseDoc, type LibraryLook, type LibraryLookSummary } from '../looks/library.ts';
 import { useEngine } from './engine.tsx';
@@ -51,13 +53,15 @@ export default function LibraryLooks({ doc, onRefresh, onUsed }: { doc: Storyboa
     finally { setBusy(''); }
   };
 
-  /** A look read from the deck is this storyboard's as soon as it is written. */
-  const deckLook = <DeckLook presentation={doc.brief?.presentation} choice={choice} disabled={!!busy} then={tr('It becomes this storyboard\'s look.')} onMade={async made => {
-    const list = await libraryApi.list(), l = list.find(x => x.id === made.id);
+  /** A look read from the deck, or written from this storyboard's plan, is this storyboard's as soon as it is written. */
+  const made = async (look: LibraryLook) => {
+    const list = await libraryApi.list(), l = list.find(x => x.id === look.id);
     setLooks(list);
     if (l) await use(l);
-  }} />;
-  if (looks && !looks.length) return <div className="library-looks"><p className="hint">{tr('No looks in the library yet.')} <a href="/looks.html">{tr('Make one')}</a>{tr(': describe it, see it on ten applications in 2D and 3D, and use it here.')}</p>{deckLook}</div>;
+  };
+  const deckLook = <DeckLook presentation={doc.brief?.presentation} choice={choice} disabled={!!busy} then={tr('It becomes this storyboard\'s look.')} onMade={made} />;
+  const boardLook = <BoardLook key={doc.id} board={{ id: doc.id, title: doc.title }} choice={choice} disabled={!!busy} then={tr('It becomes this storyboard\'s look.')} onMade={made} />;
+  if (looks && !looks.length) return <div className="library-looks"><p className="hint">{tr('No looks in the library yet.')} <a href="/looks.html">{tr('Make one')}</a>{tr(': describe it, see it on ten applications in 2D and 3D, and use it here.')}</p>{deckLook}{boardLook}</div>;
   return (
     <div className="library-looks">
       <div className="field-label">{tr('From the look library')}<span><a href="/looks.html">{tr('Open the library')}</a></span></div>
@@ -80,6 +84,7 @@ export default function LibraryLooks({ doc, onRefresh, onUsed }: { doc: Storyboa
         ))}
       </div>
       {deckLook}
+      {boardLook}
       {said && <p className="hint">{said}</p>}
       {error && <p className="error">{error}</p>}
     </div>
