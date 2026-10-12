@@ -7,7 +7,7 @@ import { EngineNote, useEngine } from './engine.tsx';
 import { finalReview, worst, type Finding } from './final-review.ts';
 import { cutFrames, framesFor, type Look2DRun } from './Look2D.tsx';
 import { newPartId, pad2, timecodeTenths, type StoryboardDoc, type StoryboardPatch } from './types.ts';
-import type { Workspace } from './Navigation.tsx';
+import { ViewToolbar, type Workspace } from './Navigation.tsx';
 
 const LABEL = { ok: 'Ready', warn: 'Check', fail: 'Fix', info: '' } as const;
 
@@ -63,12 +63,14 @@ export default function FinalReview({ doc, manifest, look2d, voiceBusy, onPatch,
   };
 
   return <section aria-labelledby="final-h" className="final-review">
-    <div className="sec-head"><h2 className="sec" id="final-h">{tr('Final review')}</h2>
-      <p>{tr('The whole cut as it would export: the produced look, the opening, the ending, the voice against the picture and the pauses.')} {open ? `${open} thing${open === 1 ? '' : 's'} to look at` : tr('Nothing flagged')}{tr(': each says what it means and has a button that fixes it. Watch a moment first with its timecode.')}</p></div>
-    <div className="actions">
-      <button className="go" onClick={() => onWatch(0)}>{tr('Watch the opening')}</button>
-      <button onClick={() => onWatch(Math.max(0, doc.duration - 20))}>{tr('Watch the last 20 s')}</button>
-    </div>
+    <h2 className="visually-hidden" id="final-h">{tr('Final review')}</h2>
+    <ViewToolbar helpLabel={tr('About the Final review workspace')}
+      help={`${tr('The whole cut as it would export: the produced look, the opening, the ending, the voice against the picture and the pauses.')} ${tr('Each finding says what it means and has a button that fixes it. Watch a moment first with its timecode.')}`}
+      lead={<span className={`final-summary ${open ? 'fix' : 'ready'}`} role="status">{open ? `${open} ${tr(open === 1 ? 'thing to look at' : 'things to look at')}` : tr('Nothing flagged')}</span>}>
+      <button type="button" className="panel-toggle" onClick={() => onWatch(0)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5Z" /></svg>{tr('Watch the opening')}</button>
+      <button type="button" className="panel-toggle" onClick={() => onWatch(Math.max(0, doc.duration - 20))}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5Z" /></svg>{tr('Watch the last 20 s')}</button>
+    </ViewToolbar>
+
     {needsModel && <EngineNote choice={choice} />}
     {drawing && <p role="status" className="hint">{tr('Drawing in')} {look?.name}: {look2d.job!.done.length} {tr('of')} {look2d.job!.scenes.length} {tr('done.')}</p>}
     {voiceBusy && <p role="status" className="hint">{tr('The voice-over is being laid out…')}</p>}

@@ -95,7 +95,7 @@ export default function TagExplorer({ doc }: { doc: StoryboardDoc }) {
   };
 
   return <section className="tag-explorer" aria-labelledby="tag-explorer-h">
-    <div className="sec-head"><h2 className="sec" id="tag-explorer-h">Tag Explorer</h2><p>Generate search phrases from the whole video, then rank each one with your channel’s TubeBuddy score.</p></div>
+    <h2 className="visually-hidden" id="tag-explorer-h">Tag Explorer</h2>
 
     <div className="tag-setup">
       <div className="tag-card">

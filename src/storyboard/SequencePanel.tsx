@@ -203,10 +203,7 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
 
   return (
     <section aria-labelledby="seq-h">
-      <div className="sec-head">
-        <h2 className="sec" id="seq-h">{tr('Whole video in Blender')}</h2>
-        <p>{tr('Every scene a shot of one .blend, on one timeline: one world, shared materials, cameras that cut or travel from shot to shot.')}</p>
-      </div>
+      <h2 className="visually-hidden" id="seq-h">{tr('Whole video in Blender')}</h2>
       <div className="shot sequence">
         <div className="shot-head">
           <h3>{tr('Sequence')} {built ? <span className="badge solid">{tr('Built')}</span> : <span className="badge">{begun ? tr('Started') : tr('Not built')}</span>}</h3>

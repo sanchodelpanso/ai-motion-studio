@@ -62,13 +62,14 @@ function ObjectCard({ g, name, prefab, uses, doc, children }: { g: GraphLook; na
   </div>;
 }
 
-export function ObjectsPanel({ doc, onRefresh }: { doc: StoryboardDoc; onRefresh(): void }) {
+export function ObjectsPanel({ doc, onRefresh, onOpenLook }: { doc: StoryboardDoc; onRefresh(): void; onOpenLook?(): void }) {
   const graphs = (doc.looks2d ?? []).filter(l => l.graph);
   const [pick, setPick] = useState(() => graphs.find(l => l.id === doc.look2d)?.id ?? graphs[0]?.id ?? '');
   const look = graphs.find(l => l.id === pick) ?? graphs[0];
   const [busy, setBusy] = useState(''), [error, setError] = useState(''), [note, setNote] = useState('');
   const uses = useMemo(() => look ? usesOf(doc, look) : new Map<string, number[]>(), [doc, look]);
-  if (!look?.graph) return <div className="empty"><h2>{tr('No objects yet')}</h2><p>{tr('Objects are what a scene graph look draws with. Try or produce this video in a look drawn as a scene graph (Look & style), and the look\'s objects, and any made for this video, are shown here.')}</p></div>;
+  if (!look?.graph) return <div className="workspace-empty"><h2>{tr('No objects yet')}</h2><p>{tr('Objects are what a scene graph look draws with. Try or produce this video in a look drawn as a scene graph (Look & style), and the look\'s objects, and any made for this video, are shown here.')}</p>
+    {onOpenLook && <button type="button" className="go" onClick={onOpenLook}>{tr('Open Look & style')}</button>}</div>;
   const g = look.graph, own = Object.entries(g.objects), theirs = Object.entries(g.theme.prefabs), kit = Object.entries(g.kit.prefabs);
   const promote = async (name: string) => {
     if (!confirm(`Move "${name}" to the global look ${g.from}? Every video drawn in that look from now on can use it. This storyboard keeps its own copy.`)) return;
