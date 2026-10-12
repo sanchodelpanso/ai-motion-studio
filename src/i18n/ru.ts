@@ -1717,4 +1717,7 @@ export const RU: Record<string, string> = {
   "From the look": "Из стиля",
   "From the shared kit": "Из общего набора",
   "effects and marks every look shares": "эффекты и пометки, общие для всех стилей",
+  "Motion blur": "Размытие движения",
+  "8 samples a frame: about 8× as long to export": "8 выборок на кадр: экспорт идёт примерно в 8 раз дольше",
+  "Blur what moves, as a film camera does (Blender renders keep their own)": "Размывать то, что движется, как это делает кинокамера (у рендеров Blender своё)",
 };

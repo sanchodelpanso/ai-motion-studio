@@ -376,7 +376,7 @@ export const STAGE_LIMITS = { ambient: 4, keyLight: 4, shadowStrength: 2, exposu
 
 export const ASPECTS: Record<string, [number, number]> = { '16:9': [1280, 720], '9:16': [720, 1280], '1:1': [960, 960], '4:3': [1024, 768] };
 
-export const EASES = ['linear', 'inQuad', 'outQuad', 'inOutQuad', 'inCubic', 'outCubic', 'inOutCubic', 'inOutSine', 'outBack', 'inOutBack', 'outBounce', 'outElastic'] as const;
+export const EASES = ['linear', 'inQuad', 'outQuad', 'inOutQuad', 'inCubic', 'outCubic', 'inOutCubic', 'inOutSine', 'outBack', 'inOutBack', 'outBounce', 'outElastic', 'springSmooth', 'springSnappy', 'springBouncy'] as const;
 export type EaseName = typeof EASES[number];
 
 export type ParamKind = 'props' | 'number' | 'string' | 'color' | 'vec3' | 'vec3|id' | 'number|vec3' | 'enum' | 'boolean';

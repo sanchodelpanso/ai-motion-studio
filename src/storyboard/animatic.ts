@@ -6,7 +6,7 @@
 import type { Direction } from './direction.ts';
 import { beatsOf, durationOf, narrationLine, pad2, timecode, type Cue, type LookFamily, type LookSpec, type Staging, type StoryboardDoc, type StoryScene } from './types.ts';
 
-export type Transition = 'cut' | 'fade' | 'punch' | 'whip' | 'iris' | 'wipe';
+export type Transition = 'cut' | 'fade' | 'dissolve' | 'slide' | 'clock' | 'punch' | 'whip' | 'iris' | 'wipe';
 
 /** The colours every style's palette has, which the kit draws with. */
 export const PALETTE_KEYS = ['bg', 'bg2', 'ink', 'ind', 'muted', 'dim', 'shadow', 'deep', 'accent', 'warn'] as const;
@@ -16,10 +16,14 @@ export function transitionOf(scene: StoryScene): Transition {
   // "No black, no title card" is not a fade, and how a scene ends ("fade out at the end") is not how it opens.
   const t = scene.camera.transition.toLowerCase().replace(/\b(no|not|without|never)\s+[a-z-]+/g, '').replace(/\b(fades?|dissolves?)\s+(out|to black)\b[^,;.]*/g, '');
   if (/iris|circle/.test(t)) return 'iris';
+  if (/clock/.test(t)) return 'clock';
   if (/wipe/.test(t)) return 'wipe';
   if (/whip|swish|swipe/.test(t)) return 'whip';
+  if (/slide/.test(t)) return 'slide';
   if (/punch|zoom|smash|push/.test(t)) return 'punch';
-  if (/fade|dissolve|black/.test(t)) return 'fade';
+  // A dissolve mixes the two shots; a fade goes through the dark between them.
+  if (/dissolve|cross-?fade|\bmix/.test(t)) return 'dissolve';
+  if (/fade|black/.test(t)) return 'fade';
   return 'cut';
 }
 
@@ -42,6 +46,40 @@ const fade = (s, t, d = .3) => 1 - seg(s, t, t + d);
 const land = (s, t, k = .2) => s < t ? 0 : k * Math.exp(-(s - t) * 9) * Math.cos((s - t) * 24);
 const shake = (s, t, amp = 14, d = .3) => s < t || s > t + d ? 0 : amp * (1 - (s - t) / d) * Math.sin((s - t) * 70);
 const count = (s, t0, t1, from, to) => Math.round(lerp(from, to, eio(seg(s, t0, t1))));
+// A physical spring (src/engine/spring.ts has the same formulas). Declared as functions, so a style's own
+// function of the same name replaces them instead of failing to compile.
+const __SPRINGS = { smooth: { damping: 200 }, snappy: { damping: 20, stiffness: 200 }, bouncy: { damping: 8 }, heavy: { damping: 15, stiffness: 80, mass: 2 } };
+function __spr(o) {
+  const q = o && typeof o === 'object' ? o : {}, b = __SPRINGS[typeof o === 'string' ? o : q.preset] || {};
+  const pos = (v, f) => typeof v === 'number' && v > 0 && isFinite(v) ? v : f;
+  return { c: pos(q.damping, pos(b.damping, 10)), k: pos(q.stiffness, pos(b.stiffness, 100)), m: pos(q.mass, pos(b.mass, 1)), dur: pos(q.dur, 0), from: typeof q.from === 'number' ? q.from : 0, to: typeof q.to === 'number' ? q.to : 1, clamp: !!(q.clamp || q.overshootClamping) };
+}
+function __springX(e, q) {
+  if (!(e > 0)) return 0;
+  const w0 = Math.sqrt(q.k / q.m), z = q.c / (2 * Math.sqrt(q.k * q.m));
+  if (z < 1) { const w1 = w0 * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w0 * e) * (Math.cos(w1 * e) + z * w0 / w1 * Math.sin(w1 * e)); }
+  return 1 - Math.exp(-w0 * e) * (1 + w0 * e);
+}
+const __settled = new Map();
+function measureSpring(o) {
+  const q = __spr(o), key = q.c + '|' + q.k + '|' + q.m;
+  if (__settled.has(key)) return __settled.get(key);
+  const w0 = Math.sqrt(q.k / q.m), z = q.c / (2 * Math.sqrt(q.k * q.m)), dt = 1 / 240;
+  const end = Math.min(60, z < 1 ? Math.log(1 / (.005 * Math.sqrt(1 - z * z))) / (z * w0) : 60);
+  let last = 0;
+  for (let e = dt; e <= end; e += dt) { if (Math.abs(1 - __springX(e, q)) >= .005) last = e; else if (z >= 1) break; }
+  const r = Math.round((last + dt) * 1000) / 1000;
+  __settled.set(key, r);
+  return r;
+}
+function spring(s, t, o) {
+  const q = __spr(o);
+  if (!(s > t)) return q.from;
+  let e = s - t;
+  if (q.dur) { if (e >= q.dur) return q.to; e *= measureSpring(o) / q.dur; }
+  const x = __springX(e, q);
+  return lerp(q.from, q.to, q.clamp ? Math.min(1, x) : x);
+}
 function hash(a, b = 0) { let n = Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263); n = Math.imul(n ^ (n >>> 13), 1274126177); n ^= n >>> 16; return (n >>> 0) / 4294967296; }
 // Inspect: a drawn part and where it lands, as fractions of the canvas, through every transform in effect.
 function __node(c, type, x, y, w, h, label) {
@@ -120,9 +158,11 @@ function typeOn(c, text, x, y, s, t0, o = {}) {
   const tw = c.measureText(text).width;
   __node(c, 'text', align === 'center' ? x - tw / 2 : align === 'right' ? x - tw : x, y - size * .6, tw, size * 1.2, text);
   c.fillText(shown, x, y);
-  if (caret && (n < text.length || Math.floor(s * 2) % 2 === 0)) {
+  // The caret leads the typing, then fades once the line is typed: a hold stays still, so it never blinks.
+  const ca = n < text.length ? 1 : fade(s, t0 + text.length / cps, .3);
+  if (caret && ca > 0) {
     const w = c.measureText(shown).width, at = align === 'left' ? x + w + 4 : align === 'right' ? x + 4 : x + w / 2 + 4;
-    c.fillRect(at, y - size * .5, size * .08 + 2, size);
+    c.globalAlpha *= ca; c.fillRect(at, y - size * .5, size * .08 + 2, size);
   }
   c.restore();
 }
@@ -252,27 +292,49 @@ function grain(c, s, o = {}) {
   c.save(); c.globalAlpha *= Math.min(1, amount); c.globalCompositeOperation = mode; c.fillStyle = texture('grain', { col, size, density });
   c.translate(-dx, -dy); c.fillRect(dx, dy, W, H); c.restore();
 }
-function __frame(c, s, d, tr, draw) {
-  const p = seg(s, 0, .32);
+// A scene opens on its transition. Given the previous scene's last frame (prev, an image of the whole frame), a
+// wipe, iris, clock, whip, slide or dissolve shows it where this scene has not arrived yet; without it, the deep
+// colour is under the scene.
+function __frame(c, s, d, tr, draw, prev) {
+  const p = seg(s, 0, tr === 'fade' ? .6 : tr === 'dissolve' || tr === 'slide' || tr === 'clock' ? .5 : .32), on = p < 1;
+  const join = on && !!prev && (tr === 'iris' || tr === 'wipe' || tr === 'clock' || tr === 'whip' || tr === 'slide' || tr === 'dissolve');
+  const ri = lerp(0, 960, eout(p)), xw = W * eout(p), sweep = eio(p) * Math.PI * 2;
+  const ox = !on ? 0 : tr === 'whip' ? (1 - expo(p)) * (join ? W : 760) : tr === 'slide' ? (1 - eio(p)) * W : 0;
   c.fillStyle = P.deep; c.fillRect(0, 0, W, H);
   c.save();
-  if (p < 1 && tr === 'iris') { c.beginPath(); c.arc(W / 2, H / 2, lerp(0, 960, eout(p)), 0, Math.PI * 2); c.clip(); }
-  if (p < 1 && tr === 'wipe') { c.beginPath(); c.rect(0, 0, W * eout(p), H); c.clip(); }
-  if (p < 1 && tr === 'whip') c.translate((1 - expo(p)) * 760, 0);
-  if (p < 1 && tr === 'punch') { const z = lerp(1.25, 1, eout(p)); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); }
+  if (on && !join && tr === 'iris') { c.beginPath(); c.arc(W / 2, H / 2, ri, 0, Math.PI * 2); c.clip(); }
+  if (on && !join && tr === 'wipe') { c.beginPath(); c.rect(0, 0, xw, H); c.clip(); }
+  if (on && !join && tr === 'clock') { c.beginPath(); c.moveTo(W / 2, H / 2); c.arc(W / 2, H / 2, 1000, -Math.PI / 2, -Math.PI / 2 + sweep); c.closePath(); c.clip(); }
+  if (ox) c.translate(ox, 0);
+  if (on && tr === 'punch') { const z = lerp(1.25, 1, eout(p)); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); }
   c.save(); background(c, s); c.restore();
   c.save(); draw(c, s, d); c.restore();
   c.restore();
-  if (p < 1 && tr === 'whip') { c.save(); c.globalAlpha = (1 - p) * .7; c.strokeStyle = P.ink; c.lineCap = 'round'; for (let k = 0; k < 14; k++) { const y = hash(k, 9) * H, l = 200 + hash(k, 8) * 500, x = hash(k, 7) * W; c.lineWidth = 3 + hash(k, 6) * 6; c.beginPath(); c.moveTo(x, y); c.lineTo(x + l, y); c.stroke(); } c.restore(); }
-  if (p < 1 && tr === 'punch') flash(c, .3 * (1 - p));
-  if (p < 1 && tr === 'iris') { c.save(); c.strokeStyle = P.accent; c.lineWidth = 14 * (1 - p) + 2; c.beginPath(); c.arc(W / 2, H / 2, lerp(0, 960, eout(p)), 0, Math.PI * 2); c.stroke(); c.restore(); }
-  if (tr === 'fade') { const a = 1 - seg(s, 0, .6); if (a > 0) { c.save(); c.globalAlpha = a; c.fillStyle = P.deep; c.fillRect(0, 0, W, H); c.restore(); } }
-  if (typeof overlay === 'function') { c.save(); overlay(c, s); c.restore(); }
+  const fin = () => { if (typeof overlay === 'function') { c.save(); overlay(c, s); c.restore(); } };
+  // The previous frame already has its finish, so this scene's goes on first and the previous frame over it.
+  if (join) {
+    fin();
+    c.save(); c.beginPath();
+    if (tr === 'iris') { c.rect(0, 0, W, H); c.moveTo(W / 2 + ri, H / 2); c.arc(W / 2, H / 2, ri, 0, Math.PI * 2); c.clip('evenodd'); }
+    if (tr === 'wipe') { c.rect(xw, 0, W - xw, H); c.clip(); }
+    if (tr === 'clock') { c.moveTo(W / 2, H / 2); c.arc(W / 2, H / 2, 1000, -Math.PI / 2 + sweep, Math.PI * 1.5); c.closePath(); c.clip(); }
+    if (tr === 'whip' || tr === 'slide') c.translate(ox - W, 0);
+    if (tr === 'dissolve') c.globalAlpha = 1 - eio(p);
+    c.drawImage(prev, 0, 0, W, H);
+    c.restore();
+  }
+  if (on && tr === 'whip') { c.save(); c.globalAlpha = (1 - p) * .7; c.strokeStyle = P.ink; c.lineCap = 'round'; for (let k = 0; k < 14; k++) { const y = hash(k, 9) * H, l = 200 + hash(k, 8) * 500, x = hash(k, 7) * W; c.lineWidth = 3 + hash(k, 6) * 6; c.beginPath(); c.moveTo(x, y); c.lineTo(x + l, y); c.stroke(); } c.restore(); }
+  if (on && tr === 'punch') flash(c, .3 * (1 - p));
+  if (on && tr === 'iris') { c.save(); c.strokeStyle = P.accent; c.lineWidth = 14 * (1 - p) + 2; c.beginPath(); c.arc(W / 2, H / 2, ri, 0, Math.PI * 2); c.stroke(); c.restore(); }
+  // Through the deep colour: a fade, and a dissolve with no previous scene to mix with.
+  if ((tr === 'fade' || tr === 'dissolve') && !join) { const a = 1 - p; if (a > 0) { c.save(); c.globalAlpha = a; c.fillStyle = P.deep; c.fillRect(0, 0, W, H); c.restore(); } }
+  if (!join) fin();
 }`;
 
 /** What compiling a scene gives: the scene with its background and transition, and its parts on their own. */
 export interface AnimaticScene {
-  frame(c: CanvasRenderingContext2D, s: number, d: number): void;
+  /** `prev`, the previous scene's last frame, shows through the transition in; without it the deep colour does. */
+  frame(c: CanvasRenderingContext2D, s: number, d: number, prev?: CanvasImageSource | null): void;
   draw(c: CanvasRenderingContext2D, s: number, d: number): void;
   background(c: CanvasRenderingContext2D, s: number): void;
   palette: Record<string, unknown>;
@@ -289,7 +351,7 @@ export function animaticSource(style: string, code: string, transition: Transiti
   const mid = '\nconst __draw = (function () {\n';
   const source = `${head}${style}${mid}${code}\n;return typeof draw === 'function' ? draw : null;\n})();\n`
     + `if (!__draw) throw new Error('The scene defines no function draw(c, s, d).');\n`
-    + `return { draw: __draw, background: background, palette: P, frame: function (c, s, d) { __frame(c, s, d, ${JSON.stringify(transition)}, __draw); } };`;
+    + `return { draw: __draw, background: background, palette: P, frame: function (c, s, d, prev) { __frame(c, s, d, ${JSON.stringify(transition)}, __draw, prev); } };`;
   const styleLine = lineCount(head);
   // `mid` starts by ending the style's last line.
   return { source, styleLine, codeLine: styleLine + lineCount(style) + lineCount(mid) - 2 };
@@ -335,11 +397,13 @@ Time and numbers
 - land(s, t, k = .2): a squash that rings out after a landing at t: pass it as sq
 - shake(s, t, amp = 14, d = .3): an offset that shakes after an impact at t
 - count(s, t0, t1, from, to): a whole number ticking from → to between t0 and t1
+- spring(s, t, o): 0 before t, then a physical spring toward 1, which overshoots and settles when it is bouncy. o is a preset ('smooth' never overshoots, 'snappy' barely, 'bouncy', 'heavy' slow with weight) or {damping = 10, stiffness = 100, mass = 1, dur, from = 0, to = 1, clamp}; with dur it is fitted to land exactly at t + dur, so it has settled before the next beat or a hold. Drive a scale, a position or a progress with it: lerp(x0, x1, spring(s, 3, 'snappy'))
+- measureSpring(o): the seconds the spring o takes to settle (ignoring dur)
 - hash(a, b): a stable pseudo-random number 0–1 for integers a, b
 Type
 - FD(size, weight = 800), FM(size, weight = 600): font strings for c.font
 - kin(c, text, x, y, s, t0, {size = 64, col = P.ink, align = 'center', hl = [], hlCol = P.accent, out = Infinity, stagger = .07, plate = false}): kinetic type whose words pop in one by one from t0; the words at the indexes in hl sit on a coloured plate; it leaves at out
-- typeOn(c, text, x, y, s, t0, {size = 34, col = P.ink, cps = 28, mono = true, align = 'left', caret = true}): typed out at cps characters a second
+- typeOn(c, text, x, y, s, t0, {size = 34, col = P.ink, cps = 28, mono = true, align = 'left', caret = true}): typed out at cps characters a second behind a caret, which fades once the line is typed
 - pill(c, text, x, y, sc, {fill = P.ink, txt = P.ind, size = 30, rot = 0, font = FM, align = 'center', a = 1}): a label on a rounded pill, scaled by sc (0 hides it)
 Shapes
 - rr(c, x, y, w, h, r): a rounded-rectangle path from its top-left corner x, y (unlike box, which is centred), then c.fill() or c.stroke()
@@ -367,7 +431,7 @@ Each video has style code, written once, that every scene shares: the palette P 
 
 HOW A SCENE MOVES
 - Time every beat to the storyboard: a beat at 3.0 s starts at s = 3. Type cues appear at their times, in their exact words and letter case. Do not impose a word count or uppercase style.
-- Animate only a planned change. Use transitions that make that change legible in the chosen look; pop, overshoot, squash and camera moves are optional tools, never defaults or extra beats.
+- Animate only a planned change. Use transitions that make that change legible in the chosen look; pop, spring, overshoot, squash and camera moves are optional tools, never defaults or extra beats.
 - Keep the eye on the relevant thing. After an event settles, leave the scene still until the next planned event. Preserve every requested hold and enough visible context to follow the explanation.
 - A hold includes the whole frame: no drifting background, pulsing marker, animated texture, blinking caret or camera motion. Shared background and overlay functions use a static finish (e.g. grain with a fixed time), so they cannot animate over a scene's hold.
 - Make labels readable and keep them apart. Use the storyboard's text without shortening, rewriting or changing its case. Captions are handled separately.

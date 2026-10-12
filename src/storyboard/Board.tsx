@@ -285,7 +285,9 @@ export default function Board({ doc, shots, onPatch, onRefresh }: Props) {
       {
         // Inspect lists what the paused frame drew; the list changes only when the frame does.
         const inspecting = L.selectArea && !L.playing, tree: FrameNode[] | undefined = inspecting ? [] : undefined;
-        if ((!show3d && !take) || view === 'compare') drawSketch(sketch, (view === 'look' || view === 'compare') && L.lookDoc ? L.lookDoc : d, i, f, false, tree);
+        // A scene's transition in shows the scene before it, when that one is in 2D here too.
+        const joined = i > 0 && (!wants3d || view === 'compare' || (!L.takes[i - 1] && !L.compiled[i - 1]));
+        if ((!show3d && !take) || view === 'compare') drawSketch(sketch, (view === 'look' || view === 'compare') && L.lookDoc ? L.lookDoc : d, i, f, false, tree, joined);
         const treeKey = inspecting ? `${i}:${f}:${view}:${L.lookDoc === null}` : '';
         if (tree && treeKey !== L.treeKey) setFrameObjects(tree);
         L.treeKey = treeKey;

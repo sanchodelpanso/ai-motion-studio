@@ -55,7 +55,7 @@ says its colour, blur and opacity; the prefab says its footprint offset).
 Every helper becomes a **prefab**: parameters, anchors, and a subtree of primitives and other prefabs. Values are
 numbers or **expressions** over the parameters and the scene time `t`: `"r*0.24*0.62"`, `"eout(seg(p,0.85,1))"`,
 `"0.5+0.5*sin(t*5)"`. Expressions are a small safe language (arithmetic, comparisons, `min max clamp lerp seg ein
-eout eio bout sin cos abs floor fract hash`), not code. `repeat: {count, as}` instantiates a child per index (rack
+eout eio bout spring smooth snappy bouncy sin cos abs floor fract hash`), not code. `repeat: {count, as}` instantiates a child per index (rack
 units, slots, bands, packets); `if` shows a child conditionally. A prefab can be animated by its parameters
 (`keys` on `props.p`), and exposes **anchors** (`pedestal.top`) others move to or stand on.
 

@@ -68,7 +68,8 @@ export function sceneReference(): string {
     }
     out.push('');
   }
-  out.push('## Eases', '', EASES.map(e => `\`${e}\``).join(', '), '');
+  out.push('## Eases', '', EASES.map(e => `\`${e}\``).join(', '), '',
+    'The `spring…` eases are a physical spring fitted to the step\'s duration, settling exactly as it ends: `springSmooth` never overshoots, `springSnappy` overshoots a little, `springBouncy` bounces.', '');
   out.push('## Default palette', '', '| role | hex |', '|---|---|', ...Object.entries(PALETTE).map(([k, v]) => `| ${k} | \`${v}\` |`), '');
   return out.join('\n');
 }
