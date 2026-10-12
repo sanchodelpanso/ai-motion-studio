@@ -1,6 +1,10 @@
 // Ukrainian interface text, keyed by the English text the components show (src/i18n/index.ts).
 // A key missing here falls back to English.
 export const UK: Record<string, string> = {
+  "Accept all {n}": "Прийняти всі {n}",
+  "Accept all {n} open notes": "Прийняти всі відкриті нотатки ({n})",
+  "Accepting…": "Приймаю…",
+  "Accept every note no one has decided on yet, from the latest review of each reviewer": "Прийняти всі ще не вирішені нотатки з останнього огляду кожного рецензента",
   "All looks": "Усі стилі",
   "Mix with other looks…": "Змішати з іншими стилями…",
   "Nothing running": "Нічого не запущено",

@@ -1,6 +1,10 @@
 // Russian interface text, keyed by the English text the components show (src/i18n/index.ts).
 // A key missing here shows in English.
 export const RU: Record<string, string> = {
+  "Accept all {n}": "Принять все {n}",
+  "Accept all {n} open notes": "Принять все открытые заметки ({n})",
+  "Accepting…": "Принимаю…",
+  "Accept every note no one has decided on yet, from the latest review of each reviewer": "Принять все ещё не решённые заметки из последнего обзора каждого рецензента",
   "All looks": "Все стили",
   "Mix with other looks…": "Смешать с другими стилями…",
   "Nothing running": "Ничего не запущено",

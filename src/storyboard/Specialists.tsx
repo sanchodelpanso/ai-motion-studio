@@ -168,9 +168,9 @@ function Note({ n, also, name, onSeek, busy, onDecide }: {
 }
 
 /** A note writer's review: the craft checked area by area, the educator's word on each misconception, and the notes. */
-function NotesReview({ doc, review, writer, also, name, onSeek, busy, onDecide, onRecord }: {
+function NotesReview({ doc, review, writer, also, name, onSeek, busy, onDecide, onRecord, onAcceptAll, accepting }: {
   doc: StoryboardDoc; review: SpecialistReview; writer: NoteWriter; also: ReturnType<typeof alsoRaised>; name(id: string): string; onSeek(id: string): void; busy: boolean;
-  onDecide(n: ReviewNote, decision: 'accept' | 'reject' | 'reopen'): void; onRecord(): void;
+  onDecide(n: ReviewNote, decision: 'accept' | 'reject' | 'reopen'): void; onRecord(): void; onAcceptAll(): void; accepting: boolean;
 }) {
   const findings = doc.review?.findings ?? [], misconceptions = doc.brief?.misconceptions ?? [];
   const unrecorded = (review.misconceptions ?? []).filter(m => !findings.some(f => f.kind === 'misconception' && f.misconception === m.misconception));
@@ -194,6 +194,11 @@ function NotesReview({ doc, review, writer, also, name, onSeek, busy, onDecide, 
         <span className="hint">{tr('Accepting the plan needs a finding on each misconception.')}</span>
       </div>
     </>}
+    {notes.filter(noteOpen).length > 1 && (
+      <div className="actions">
+        <button className="quiet" disabled={busy} onClick={onAcceptAll}>{accepting ? tr('Accepting…') : tr('Accept all {n}', { n: notes.filter(noteOpen).length })}</button>
+      </div>
+    )}
     {notes.map(n => <Note key={n.id} n={n} also={also.get(`${review.id}/${n.id}`)} name={name} onSeek={onSeek} busy={busy} onDecide={d => onDecide(n, d)} />)}
     {!notes.length && <p className="hint">{tr(NO_NOTES[writer])}</p>}
   </>;
@@ -328,12 +333,20 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
     setBusy(key); setError('');
     try { await work(); if (refresh) onRefresh(); } catch (e) { setError((e as Error).message); } finally { await load(); setBusy(''); }
   };
+  /** Every open note of these reviews accepted, one after another: each accept writes the board. */
+  const acceptAll = (key: string, reviews: SpecialistReview[]) => {
+    const open = reviews.flatMap(r => (r.notes ?? []).filter(noteOpen).map(n => [r, n] as const));
+    return act(key, async () => { for (const [r, n] of open) await planApi.decideNote(doc.id, r.id, n.id, 'accept'); }, open.some(([, n]) => n.kind === 'factual'));
+  };
   const engine = () => ({ engine: choice.engine as typeof ENGINES[number], model: choice.model, ...(choice.effort && { effort: choice.effort }) });
 
   const latest = (kind: SpecialistKind) => status?.reviews.find(r => r.kind === kind);
   const also = alsoRaised(status?.reviews ?? []);
   const waiting = SPECIALISTS.reduce((n, k) => n + (latest(k)?.proposals.filter(p => !p.kept && !p.discarded && baseHolds(doc, p)).length ?? 0)
     + (latest(k)?.notes?.filter(noteOpen).length ?? 0), 0);
+
+  const noteReviews = SPECIALISTS.filter(writesNotes).flatMap(k => latest(k) ?? []);
+  const openNotes = noteReviews.reduce((n, r) => n + (r.notes?.filter(noteOpen).length ?? 0), 0);
 
   useEffect(() => { onStatus?.({ running: running.length + (regenerating ? 1 : 0), waiting }); }, [running.length, regenerating, waiting]);
 
@@ -347,6 +360,8 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
       <div className="actions">
         <button className="go" disabled={!usable || running.length === SPECIALISTS.length} onClick={() => run()}>{status?.reviews.length ? tr('Review with all seven again') : tr('Review with all seven')}</button>
         <span className="hint">{usable ? `${ENGINE_LABEL[choice.engine]} ${choice.model}; each reads the whole plan, a few minutes.` : tr('Specialists run on Claude or Codex.')}</span>
+        {openNotes > 0 && <button className="quiet" disabled={!!busy} onClick={() => acceptAll('accept-all', noteReviews)}
+          title={tr('Accept every note no one has decided on yet, from the latest review of each reviewer')}>{busy === 'accept-all' ? tr('Accepting…') : tr('Accept all {n} open notes', { n: openNotes })}</button>}
       </div>
 
       {SPECIALISTS.map(kind => {
@@ -369,7 +384,8 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
             {!review && !running.includes(kind) && !fail && <p className="hint">{tr('Not reviewed yet.')}</p>}
             {review && writesNotes(kind) && <NotesReview doc={doc} review={review} writer={kind} also={also} name={name} onSeek={seek} busy={!!busy}
               onDecide={(n, decision) => act(`${review.id}/${n.id}`, () => planApi.decideNote(doc.id, review.id, n.id, decision), n.kind === 'factual')}
-              onRecord={() => act(review.id, () => planApi.recordMisconceptions(doc.id, review.id), true)} />}
+              onRecord={() => act(review.id, () => planApi.recordMisconceptions(doc.id, review.id), true)}
+              onAcceptAll={() => acceptAll(`${review.id}/all`, [review])} accepting={busy === `${review.id}/all`} />}
             {review && writesNotes(kind) && review.revision !== revision && <p className="hint">{tr('It read revision')} {review.revision}{tr('; the plan is at')} {revision}{tr('. Review again to judge the plan as it is now.')}</p>}
             {review && writesNotes(kind) && !!earlier.length && <p className="hint">{tr('Earlier:')} {earlier.map(r => `${when(r.at)} (${r.verdict ? `${r.verdict}, ` : ''}${r.notes?.filter(n => n.applied).length ?? 0} of ${r.notes?.length ?? 0} applied)`).join(' · ')}</p>}
             {review && !writesNotes(kind) && <>

@@ -1,0 +1,6098 @@
+{
+  "board": "every-ai-model-explained",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1791826653090,
+      "author": "plan",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "not-a-model",
+          "title": "This is not an AI model",
+          "short": "Not a model",
+          "start": 0,
+          "end": 14.5,
+          "category": "frame",
+          "chapter": "open",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Fade up from black"
+          },
+          "narration": [
+            {
+              "id": "pz3srvf",
+              "say": "This is not an AI model."
+            },
+            {
+              "id": "pn94yqe",
+              "say": "It's an app: a chat box, a history, a few buttons."
+            },
+            {
+              "id": "pozn8tm",
+              "say": "The model is the engine underneath."
+            },
+            {
+              "id": "p4k0bz7",
+              "say": "ChatGPT is the car."
+            },
+            {
+              "id": "pe5ph1n",
+              "say": "GPT is the engine."
+            }
+          ],
+          "visuals": [
+            "0.0s After a brief glimpse of the complete map, one chat box is held alone",
+            "2.8s The chat box's parts are labelled: chat box, history, buttons",
+            "8.0s The app opens to reveal a model inside, labelled engine",
+            "12.6s The car is labelled ChatGPT and its engine GPT"
+          ],
+          "motion": [],
+          "onScreen": [
+            "ChatGPT: app · GPT: model"
+          ],
+          "composition": "",
+          "purpose": "Correct the misconception that ChatGPT is the model by separating the app from the engine",
+          "assumes": [
+            "the viewer has typed into a chatbot such as ChatGPT"
+          ],
+          "establishes": [
+            "an app is the product; the model is the engine inside it",
+            "ChatGPT is the app, GPT is the model"
+          ],
+          "link": "If GPT is only the engine, the same engine can sit in other cars, and the next scene shows one.",
+          "keep": [
+            "The complete map is seen once, briefly, before the chat box",
+            "App and model are shown as two separate things, the model inside the app",
+            "ChatGPT is labelled as the app and GPT as the model"
+          ],
+          "thumb": 0.6206896551724138,
+          "beats": [
+            [
+              0,
+              "After a brief glimpse of the complete map, one chat box is held alone",
+              {
+                "part": "pz3srvf",
+                "attend": "app"
+              }
+            ],
+            [
+              2.8,
+              "The chat box's parts are labelled: chat box, history, buttons",
+              {
+                "part": "pn94yqe",
+                "attend": "app"
+              }
+            ],
+            [
+              8,
+              "The app opens to reveal a model inside, labelled engine",
+              {
+                "part": "pozn8tm",
+                "attend": "model"
+              }
+            ],
+            [
+              12.6,
+              "The car is labelled ChatGPT and its engine GPT",
+              {
+                "part": "p4k0bz7",
+                "at": "end",
+                "attend": "model"
+              }
+            ]
+          ],
+          "type": [
+            [
+              10.8,
+              "ChatGPT: app · GPT: model",
+              {
+                "part": "p4k0bz7"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "one-engine",
+          "title": "One engine, many cars",
+          "short": "Many cars",
+          "start": 14.5,
+          "end": 29.5,
+          "category": "frame",
+          "chapter": "open",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ptc89mx",
+              "say": "One engine can power many cars."
+            },
+            {
+              "id": "pyg6z9z",
+              "say": "OpenAI's GPT engines also run inside Microsoft's Copilot."
+            },
+            {
+              "id": "pps2iwg",
+              "say": "So every name is either an engine or a product built on one, and some companies make both."
+            }
+          ],
+          "visuals": [
+            "0.0s One model connected to two apps",
+            "2.8s The second app is labelled Copilot, fed by the same GPT model as ChatGPT",
+            "14.5s Names sort into two groups, engines and products, with a few makers sitting in both"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Engines · Products"
+          ],
+          "composition": "",
+          "purpose": "Show that one model can power several apps, so names divide into engines and products",
+          "assumes": [
+            "an app is built around a model"
+          ],
+          "establishes": [
+            "one model can power many apps",
+            "every AI name is an engine, a product, or a maker of both"
+          ],
+          "link": "With names split that way there are still dozens of them, and the next scene asks how they relate.",
+          "keep": [
+            "One GPT model connects to both ChatGPT and Copilot",
+            "The two groups, engines and products, are told apart"
+          ],
+          "thumb": 0.2533333333333333,
+          "beats": [
+            [
+              0,
+              "One model connected to two apps",
+              {
+                "part": "ptc89mx",
+                "attend": "model"
+              }
+            ],
+            [
+              2.8,
+              "The second app is labelled Copilot, fed by the same GPT model as ChatGPT",
+              {
+                "part": "pyg6z9z",
+                "attend": "app"
+              }
+            ],
+            [
+              14.5,
+              "Names sort into two groups, engines and products, with a few makers sitting in both",
+              {
+                "part": "pps2iwg",
+                "at": "end",
+                "attend": "model"
+              }
+            ]
+          ],
+          "type": [
+            [
+              6.6,
+              "Engines · Products",
+              {
+                "part": "pps2iwg"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "the-question",
+          "title": "So many names",
+          "short": "The question",
+          "start": 29.5,
+          "end": 58.5,
+          "category": "frame",
+          "chapter": "open",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p5e4nue",
+              "say": "There are dozens of these names, and they all seem to do the same thing."
+            },
+            {
+              "id": "pigmawo",
+              "say": "How are they related, and which one should you reach for?"
+            },
+            {
+              "id": "p72hj3x",
+              "say": "Pick wrong and you get a weaker answer, or send private files somewhere you didn't mean to."
+            },
+            {
+              "id": "pjs6rvg",
+              "say": "By the end, you'll place each one on one map, and know which job it fits."
+            },
+            {
+              "id": "phkkqel",
+              "pause": "the out-of-scope card is held over the empty map",
+              "reason": "read",
+              "seconds": 3
+            }
+          ],
+          "visuals": [
+            "0.0s Many model and app names crowd together, unsorted",
+            "6.6s The two-part question is held over the crowd of names",
+            "11.4s A private file heads toward the wrong destination",
+            "18.8s The map appears empty, with the names waiting at its edge",
+            "25.8s A card lists what this film leaves out"
+          ],
+          "motion": [],
+          "onScreen": [
+            "How are they related? Which should you reach for?",
+            "Not covered: coding agents · apps that run models on your laptop · apps that bundle many models"
+          ],
+          "composition": "",
+          "purpose": "Ask the question the video answers and say why it matters",
+          "assumes": [
+            "names are engines or products"
+          ],
+          "establishes": [
+            "the question: how are the models related, and which should you reach for",
+            "the map will hold every name by the end"
+          ],
+          "link": "To relate the engines we first need to know what every one of them does, which the primer shows.",
+          "keep": [
+            "The map is empty: no territory filled yet",
+            "The out-of-scope card stays readable for its whole pause"
+          ],
+          "thumb": 0.42758620689655175,
+          "beats": [
+            [
+              0,
+              "Many model and app names crowd together, unsorted",
+              {
+                "part": "p5e4nue",
+                "attend": "app"
+              }
+            ],
+            [
+              6.6,
+              "The two-part question is held over the crowd of names",
+              {
+                "part": "pigmawo",
+                "attend": "app"
+              }
+            ],
+            [
+              11.4,
+              "A private file heads toward the wrong destination",
+              {
+                "part": "p72hj3x",
+                "attend": "app"
+              }
+            ],
+            [
+              18.8,
+              "The map appears empty, with the names waiting at its edge",
+              {
+                "part": "pjs6rvg",
+                "attend": "map"
+              }
+            ],
+            [
+              25.8,
+              "A card lists what this film leaves out",
+              {
+                "part": "phkkqel",
+                "attend": "map"
+              }
+            ]
+          ],
+          "type": [
+            [
+              6.6,
+              "How are they related? Which should you reach for?",
+              {
+                "part": "pigmawo"
+              }
+            ],
+            [
+              25.8,
+              "Not covered: coding agents · apps that run models on your laptop · apps that bundle many models",
+              {
+                "part": "phkkqel"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tokens",
+          "title": "Text becomes tokens",
+          "short": "Tokens",
+          "start": 58.5,
+          "end": 75,
+          "category": "concept",
+          "chapter": "primer",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p4weftc",
+              "say": "Every text model here does the same basic job."
+            },
+            {
+              "id": "phi7vfo",
+              "say": "First, it cuts your text into tokens: whole words, or pieces of words."
+            },
+            {
+              "id": "phr7uzm",
+              "say": "In English, a token is about four characters, roughly three quarters of a word."
+            }
+          ],
+          "visuals": [
+            "0.0s The sentence 'The capital of France is' enters a model",
+            "4.1s The sentence splits into five tokens: The | capital | of | France | is",
+            "10.1s A ruler compares one token with four characters and three quarters of a word"
+          ],
+          "motion": [],
+          "onScreen": [
+            "1 token ≈ 4 characters ≈ ¾ word (English, average) · Source: OpenAI help center"
+          ],
+          "composition": "",
+          "purpose": "Introduce tokens with the running example",
+          "assumes": [
+            "a model is the engine inside an app"
+          ],
+          "establishes": [
+            "models cut text into tokens",
+            "in English a token is about 4 characters, roughly 3/4 of a word"
+          ],
+          "link": "Once the text is tokens, the model's one job is to guess the next one.",
+          "keep": [
+            "'The capital of France is' splits into five separate tokens",
+            "The rule of thumb is readable with its source line"
+          ],
+          "thumb": 0.3090909090909091,
+          "beats": [
+            [
+              0,
+              "The sentence 'The capital of France is' enters a model",
+              {
+                "part": "p4weftc",
+                "attend": "model"
+              }
+            ],
+            [
+              4.1,
+              "The sentence splits into five tokens: The | capital | of | France | is",
+              {
+                "part": "phi7vfo",
+                "attend": "token"
+              }
+            ],
+            [
+              10.1,
+              "A ruler compares one token with four characters and three quarters of a word",
+              {
+                "part": "phr7uzm",
+                "attend": "token"
+              }
+            ]
+          ],
+          "type": [
+            [
+              10.1,
+              "1 token ≈ 4 characters ≈ ¾ word (English, average) · Source: OpenAI help center",
+              {
+                "part": "phr7uzm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "next-token",
+          "title": "Predict the next token",
+          "short": "Predict",
+          "start": 75,
+          "end": 93.5,
+          "category": "concept",
+          "chapter": "primer",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p0k7hqn",
+              "say": "Then it predicts the next token."
+            },
+            {
+              "id": "pbojgyb",
+              "say": "Given 'The capital of France is', it scores every token it knows, and 'Paris' comes out on top."
+            },
+            {
+              "id": "psia9o5",
+              "say": "It adds that token and predicts again, one token at a time, until the answer is done."
+            }
+          ],
+          "visuals": [
+            "0.0s An empty slot after the five tokens",
+            "2.7s Candidate next tokens with score bars; 'Paris' has the longest",
+            "18.0s 'Paris' joins the sentence and a new empty slot opens"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show next-token prediction as a worked loop",
+          "assumes": [
+            "text is split into tokens"
+          ],
+          "establishes": [
+            "a model scores possible next tokens and picks a likely one",
+            "it repeats, one token at a time"
+          ],
+          "link": "The scores have to come from somewhere, and the next scene shows where: training.",
+          "keep": [
+            "'Paris' scores highest among several candidates",
+            "The chosen token is added before the next prediction starts"
+          ],
+          "thumb": 0.2,
+          "beats": [
+            [
+              0,
+              "An empty slot after the five tokens",
+              {
+                "part": "p0k7hqn",
+                "attend": "token"
+              }
+            ],
+            [
+              2.7,
+              "Candidate next tokens with score bars; 'Paris' has the longest",
+              {
+                "part": "pbojgyb",
+                "attend": "token"
+              }
+            ],
+            [
+              18,
+              "'Paris' joins the sentence and a new empty slot opens",
+              {
+                "part": "psia9o5",
+                "at": "end",
+                "attend": "token"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "weights",
+          "title": "Training sets the weights",
+          "short": "Weights",
+          "start": 93.5,
+          "end": 111.5,
+          "category": "concept",
+          "chapter": "primer",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p5yl3lu",
+              "say": "The scores come from training."
+            },
+            {
+              "id": "p69ic6y",
+              "say": "The model reads a huge amount of text and adjusts billions of internal numbers, called weights, until its predictions get good."
+            },
+            {
+              "id": "pyk9vzc",
+              "say": "Those weights are the valuable part, and later they decide who owns what."
+            }
+          ],
+          "visuals": [
+            "0.0s Text flows into the model",
+            "2.3s The weights inside the model shift, and the score bar for 'Paris' grows as they do",
+            "17.5s The weights are set apart from the rest of the model as the thing of value"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Weights"
+          ],
+          "composition": "",
+          "purpose": "Introduce weights, the term ownership later depends on",
+          "assumes": [
+            "a model predicts the next token from scores"
+          ],
+          "establishes": [
+            "training adjusts billions of numbers called weights",
+            "the weights are the valuable part of a model"
+          ],
+          "link": "A raw predictor is not yet a chatbot; the next scene adds what turns it into one.",
+          "keep": [
+            "The weights are shown inside the model",
+            "Training changing the weights is what makes the 'Paris' score rise"
+          ],
+          "thumb": 0.18333333333333332,
+          "beats": [
+            [
+              0,
+              "Text flows into the model",
+              {
+                "part": "p5yl3lu",
+                "attend": "model"
+              }
+            ],
+            [
+              2.3,
+              "The weights inside the model shift, and the score bar for 'Paris' grows as they do",
+              {
+                "part": "p69ic6y",
+                "attend": "weights"
+              }
+            ],
+            [
+              17.5,
+              "The weights are set apart from the rest of the model as the thing of value",
+              {
+                "part": "pyk9vzc",
+                "at": "end",
+                "attend": "weights"
+              }
+            ]
+          ],
+          "type": [
+            [
+              2.3,
+              "Weights",
+              {
+                "part": "p69ic6y"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "chat-on-top",
+          "title": "From predictor to chatbot",
+          "short": "Chatbot",
+          "start": 111.5,
+          "end": 132.5,
+          "category": "concept",
+          "chapter": "primer",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pqaduu2",
+              "say": "A chatbot is this predictor trained further to follow instructions."
+            },
+            {
+              "id": "pgev4qa",
+              "say": "The app wraps it with your history, file uploads and search."
+            },
+            {
+              "id": "p0u4q7b",
+              "say": "And almost every text model you'll meet shares one underlying design; where it came from is the end of this story."
+            },
+            {
+              "id": "p0hyzk5",
+              "pause": "a faint line settles beneath the empty map, unnamed",
+              "reason": "transition",
+              "seconds": 2
+            }
+          ],
+          "visuals": [
+            "0.0s The predictor is relabelled chat model after instruction training",
+            "4.5s App layers form around it: history, uploads, search",
+            "9.4s A faint amber line appears beneath the empty map, with no label",
+            "18.8s The faint line holds under the map"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Connect the predictor to the chat app and plant the root line without naming it",
+          "assumes": [
+            "weights come from training",
+            "an app is built around a model"
+          ],
+          "establishes": [
+            "a chatbot is a predictor trained to follow instructions, wrapped in an app",
+            "almost every text model shares one design, whose origin comes later"
+          ],
+          "link": "With the shared job in place, the map can fill, starting with the lab most people met first.",
+          "keep": [
+            "App features sit around the model, not inside it",
+            "The root line is faint and carries no label or date"
+          ],
+          "thumb": 0.49523809523809526,
+          "beats": [
+            [
+              0,
+              "The predictor is relabelled chat model after instruction training",
+              {
+                "part": "pqaduu2",
+                "attend": "model"
+              }
+            ],
+            [
+              4.5,
+              "App layers form around it: history, uploads, search",
+              {
+                "part": "pgev4qa",
+                "attend": "app"
+              }
+            ],
+            [
+              9.4,
+              "A faint amber line appears beneath the empty map, with no label",
+              {
+                "part": "p0u4q7b",
+                "attend": "root-line"
+              }
+            ],
+            [
+              18.8,
+              "The faint line holds under the map",
+              {
+                "part": "p0hyzk5",
+                "attend": "root-line"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              9.4,
+              "Soft root-line tone, the first time the ear hears it",
+              {
+                "part": "p0u4q7b"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "chatgpt-origin",
+          "title": "ChatGPT: the one everyone met",
+          "short": "ChatGPT",
+          "start": 132.5,
+          "end": 151,
+          "category": "model",
+          "chapter": "big-three",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pilfdtm",
+              "say": "ChatGPT comes from OpenAI, a San Francisco lab founded in 2015."
+            },
+            {
+              "id": "p4esc81",
+              "say": "It launched in November 2022, and for most people it was the first AI they talked to."
+            },
+            {
+              "id": "pss8gd1",
+              "say": "Its question: what if anyone could just chat with one of these engines?"
+            }
+          ],
+          "visuals": [
+            "0.0s OpenAI's territory appears on the map, over the faint root line",
+            "5.0s A launch marker for ChatGPT, November 2022",
+            "18.0s OpenAI's question is held over its territory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "OpenAI · founded 2015",
+            "ChatGPT · Nov 2022"
+          ],
+          "composition": "",
+          "purpose": "Place OpenAI on the map and state the question ChatGPT answered",
+          "assumes": [
+            "a chatbot is a predictor wrapped in an app"
+          ],
+          "establishes": [
+            "ChatGPT is OpenAI's app, launched November 2022",
+            "its question: can anyone just chat with a model?"
+          ],
+          "link": "The engine inside has a name whose letters matter later, so the next scene spells it out.",
+          "keep": [
+            "OpenAI's territory is the first one filled",
+            "The root line still runs faint beneath it"
+          ],
+          "thumb": 0.32432432432432434,
+          "beats": [
+            [
+              0,
+              "OpenAI's territory appears on the map, over the faint root line",
+              {
+                "part": "pilfdtm",
+                "attend": "map"
+              }
+            ],
+            [
+              5,
+              "A launch marker for ChatGPT, November 2022",
+              {
+                "part": "p4esc81",
+                "attend": "app"
+              }
+            ],
+            [
+              18,
+              "OpenAI's question is held over its territory",
+              {
+                "part": "pss8gd1",
+                "at": "end",
+                "attend": "app"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Map move",
+              {
+                "part": "pilfdtm"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "OpenAI · founded 2015",
+              {
+                "part": "pilfdtm"
+              }
+            ],
+            [
+              5,
+              "ChatGPT · Nov 2022",
+              {
+                "part": "p4esc81"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "gpt-letters",
+          "title": "What GPT stands for",
+          "short": "GPT",
+          "start": 151,
+          "end": 166.5,
+          "category": "model",
+          "chapter": "big-three",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p09707c",
+              "say": "Its engine is GPT: Generative Pre-trained Transformer."
+            },
+            {
+              "id": "p8jdnak",
+              "say": "Generative, because it writes."
+            },
+            {
+              "id": "proryet",
+              "say": "Pre-trained, because it read huge amounts of text before learning any task."
+            },
+            {
+              "id": "p18ifnh",
+              "say": "Transformer is the shared design."
+            },
+            {
+              "id": "pa4gm94",
+              "say": "Hold on to that word."
+            }
+          ],
+          "visuals": [
+            "0.0s G, P and T expand into their three words",
+            "3.3s 'Generative' and 'Pre-trained' light in turn",
+            "10.8s 'Transformer' takes the amber accent, and the root line brightens slightly"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Generative · Pre-trained · Transformer"
+          ],
+          "composition": "",
+          "purpose": "Plant the word Transformer through GPT's name",
+          "assumes": [
+            "GPT is the engine inside ChatGPT",
+            "models are trained on text"
+          ],
+          "establishes": [
+            "GPT means Generative Pre-trained Transformer",
+            "Transformer is the shared design"
+          ],
+          "link": "The letters are fixed but the numbers after them change, and those numbers confuse people.",
+          "keep": [
+            "All three words of GPT are readable",
+            "Only 'Transformer' takes amber, linking it to the root line"
+          ],
+          "thumb": 0.27741935483870966,
+          "beats": [
+            [
+              0,
+              "G, P and T expand into their three words",
+              {
+                "part": "p09707c",
+                "attend": "model"
+              }
+            ],
+            [
+              3.3,
+              "'Generative' and 'Pre-trained' light in turn",
+              {
+                "part": "p8jdnak",
+                "attend": "model"
+              }
+            ],
+            [
+              10.8,
+              "'Transformer' takes the amber accent, and the root line brightens slightly",
+              {
+                "part": "p18ifnh",
+                "attend": "root-line"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Generative · Pre-trained · Transformer",
+              {
+                "part": "p09707c"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "version-myth",
+          "title": "Bigger number, newer model?",
+          "short": "Versions",
+          "start": 166.5,
+          "end": 192.5,
+          "category": "myth",
+          "chapter": "big-three",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pv37o3l",
+              "say": "The version names trip people up, because most of us assume a bigger number means newer."
+            },
+            {
+              "id": "pmj9chj",
+              "say": "Which came out first: GPT-4.5, or GPT-4.1?"
+            },
+            {
+              "id": "pidw3pe",
+              "pause": "GPT-4.5 and GPT-4.1 held side by side, no dates shown",
+              "reason": "predict",
+              "seconds": 3
+            },
+            {
+              "id": "p3x278k",
+              "say": "GPT-4.5, in February 2025."
+            },
+            {
+              "id": "pqf46at",
+              "say": "GPT-4.1 followed in April."
+            },
+            {
+              "id": "pc25b74",
+              "say": "A version name is a label, not a measurement, so judge a model by what it does, not its number."
+            }
+          ],
+          "visuals": [
+            "0.0s A number line where bigger means newer, marked with a question",
+            "7.1s GPT-4.5 and GPT-4.1 side by side with no dates",
+            "10.3s The two names held unchanged",
+            "13.5s Dates appear beneath them: 4.5 in February 2025, 4.1 in April 2025, so the order runs against the numbers",
+            "25.5s The names turn into plain tags; the rule is shown"
+          ],
+          "motion": [],
+          "onScreen": [
+            "GPT-4.5: Feb 2025 · GPT-4.1: Apr 2025 · Source: OpenAI release notes",
+            "A name is a label, not a measurement"
+          ],
+          "composition": "",
+          "purpose": "Correct the belief that version numbers sort models by date or quality",
+          "assumes": [
+            "GPT models carry version numbers"
+          ],
+          "establishes": [
+            "version names are labels, not measurements",
+            "GPT-4.5 came out before GPT-4.1"
+          ],
+          "link": "So judge a model by what it does, and the model card shows that for ChatGPT next.",
+          "keep": [
+            "No dates are visible until the answer sentence",
+            "GPT-4.5 is shown as released before GPT-4.1",
+            "Both names stay side by side for the comparison"
+          ],
+          "thumb": 0.4346153846153846,
+          "beats": [
+            [
+              0,
+              "A number line where bigger means newer, marked with a question",
+              {
+                "part": "pv37o3l",
+                "attend": "model"
+              }
+            ],
+            [
+              7.1,
+              "GPT-4.5 and GPT-4.1 side by side with no dates",
+              {
+                "part": "pmj9chj",
+                "attend": "model"
+              }
+            ],
+            [
+              10.3,
+              "The two names held unchanged",
+              {
+                "part": "pidw3pe",
+                "attend": "model"
+              }
+            ],
+            [
+              13.5,
+              "Dates appear beneath them: 4.5 in February 2025, 4.1 in April 2025, so the order runs against the numbers",
+              {
+                "part": "p3x278k",
+                "attend": "model"
+              }
+            ],
+            [
+              25.5,
+              "The names turn into plain tags; the rule is shown",
+              {
+                "part": "pc25b74",
+                "at": "end",
+                "attend": "model"
+              }
+            ]
+          ],
+          "type": [
+            [
+              13.5,
+              "GPT-4.5: Feb 2025 · GPT-4.1: Apr 2025 · Source: OpenAI release notes",
+              {
+                "part": "p3x278k"
+              }
+            ],
+            [
+              17.1,
+              "A name is a label, not a measurement",
+              {
+                "part": "pc25b74"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "chatgpt-card",
+          "title": "The model card: ChatGPT",
+          "short": "Card",
+          "start": 192.5,
+          "end": 223,
+          "category": "model",
+          "chapter": "big-three",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pqdiilk",
+              "say": "Every model in this film gets the same five-line card."
+            },
+            {
+              "id": "p5nq7r0",
+              "say": "Maker: OpenAI."
+            },
+            {
+              "id": "p266ce7",
+              "say": "Rented, not owned: you can't download its flagship; you reach it through an app, or a paid connection for developers."
+            },
+            {
+              "id": "pv0xygp",
+              "say": "Strength: the broadest all-rounder, with chat, images, voice and search in one app."
+            },
+            {
+              "id": "phon3bz",
+              "say": "Catch: the model lineup changes so often that its own users lose track."
+            },
+            {
+              "id": "pll8ir4",
+              "say": "Best for: your default, when you don't know where to start."
+            }
+          ],
+          "visuals": [
+            "0.0s A blank card with five field names",
+            "4.4s Maker filled: OpenAI",
+            "5.3s Rented filled; the weights stay locked in OpenAI's territory, reached only through the app",
+            "14.1s Strength filled",
+            "19.9s Catch filled",
+            "30.0s Best for filled; the finished card docks on OpenAI's territory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Maker · Rented or owned · Strength · Catch · Best for",
+            "ChatGPT · OpenAI · Rented · All-rounder · Lineup changes often · Your default"
+          ],
+          "composition": "",
+          "purpose": "Introduce the five-line model card and introduce 'rented'",
+          "assumes": [
+            "weights are the valuable part of a model",
+            "ChatGPT is OpenAI's app on GPT"
+          ],
+          "establishes": [
+            "the five-line card used for every model",
+            "a rented model cannot be downloaded; you reach it through an app or a paid connection",
+            "ChatGPT: the broad default"
+          ],
+          "link": "ChatGPT is the default; the next lab began with people who left OpenAI to do it differently.",
+          "keep": [
+            "All five field names stay readable in the same order",
+            "The weights stay with the maker in the rented case",
+            "This layout is the one every later card repeats"
+          ],
+          "thumb": 0.49508196721311476,
+          "beats": [
+            [
+              0,
+              "A blank card with five field names",
+              {
+                "part": "pqdiilk",
+                "attend": "model-card"
+              }
+            ],
+            [
+              4.4,
+              "Maker filled: OpenAI",
+              {
+                "part": "p5nq7r0",
+                "attend": "model-card"
+              }
+            ],
+            [
+              5.3,
+              "Rented filled; the weights stay locked in OpenAI's territory, reached only through the app",
+              {
+                "part": "p266ce7",
+                "attend": "weights"
+              }
+            ],
+            [
+              14.1,
+              "Strength filled",
+              {
+                "part": "pv0xygp",
+                "attend": "model-card"
+              }
+            ],
+            [
+              19.9,
+              "Catch filled",
+              {
+                "part": "phon3bz",
+                "attend": "model-card"
+              }
+            ],
+            [
+              30,
+              "Best for filled; the finished card docks on OpenAI's territory",
+              {
+                "part": "pll8ir4",
+                "at": "end",
+                "attend": "model-card"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Card reveal",
+              {
+                "part": "pqdiilk"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Maker · Rented or owned · Strength · Catch · Best for",
+              {
+                "part": "pqdiilk"
+              }
+            ],
+            [
+              25.6,
+              "ChatGPT · OpenAI · Rented · All-rounder · Lineup changes often · Your default",
+              {
+                "part": "pll8ir4"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "claude-origin",
+          "title": "Claude: the breakaway lab",
+          "short": "Claude",
+          "start": 223,
+          "end": 238.5,
+          "category": "model",
+          "chapter": "big-three",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "puc96mc",
+              "say": "In 2021, a group of OpenAI researchers left to start Anthropic, led by the siblings Dario and Daniela Amodei."
+            },
+            {
+              "id": "pkkzpi1",
+              "say": "Their question: what if safety came first, in a model built for long, careful work?"
+            }
+          ],
+          "visuals": [
+            "0.0s A path leaves OpenAI's territory and founds Anthropic's",
+            "15.0s Anthropic's question is held over its territory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Anthropic · founded 2021"
+          ],
+          "composition": "",
+          "purpose": "Place Anthropic and its question",
+          "assumes": [
+            "OpenAI makes GPT and ChatGPT"
+          ],
+          "establishes": [
+            "Anthropic was founded in 2021 by former OpenAI researchers",
+            "its question: safety first, built for long careful work"
+          ],
+          "link": "Putting safety first needed a method, and the next scene shows Anthropic's.",
+          "keep": [
+            "Anthropic's territory is shown as coming out of OpenAI's",
+            "The root line runs faint beneath both"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "A path leaves OpenAI's territory and founds Anthropic's",
+              {
+                "part": "puc96mc",
+                "attend": "map"
+              }
+            ],
+            [
+              15,
+              "Anthropic's question is held over its territory",
+              {
+                "part": "pkkzpi1",
+                "at": "end",
+                "attend": "map"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Map move",
+              {
+                "part": "puc96mc"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Anthropic · founded 2021",
+              {
+                "part": "puc96mc"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "constitution",
+          "title": "A written rulebook",
+          "short": "Rulebook",
+          "start": 238.5,
+          "end": 253.5,
+          "category": "model",
+          "chapter": "big-three",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pv9t6y9",
+              "say": "Their signature method gives the model a written rulebook, which they call a constitution."
+            },
+            {
+              "id": "pvpue79",
+              "say": "The model judges its own draft answers against those principles, and training rewards the drafts that follow them."
+            }
+          ],
+          "visuals": [
+            "0.0s A rulebook labelled constitution",
+            "14.5s Two draft answers checked against the rulebook; the one that follows it is kept and the other set aside"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Constitution"
+          ],
+          "composition": "",
+          "purpose": "Show constitutional training as one image",
+          "assumes": [
+            "training adjusts a model's weights"
+          ],
+          "establishes": [
+            "Claude is trained against a written set of principles, a constitution"
+          ],
+          "link": "That method shapes what Claude is good at, which its card records next.",
+          "keep": [
+            "The rulebook is a written document the drafts are checked against",
+            "The draft that follows the principles is the one training keeps"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "A rulebook labelled constitution",
+              {
+                "part": "pv9t6y9",
+                "attend": "model"
+              }
+            ],
+            [
+              14.5,
+              "Two draft answers checked against the rulebook; the one that follows it is kept and the other set aside",
+              {
+                "part": "pvpue79",
+                "at": "end",
+                "attend": "model"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Constitution",
+              {
+                "part": "pv9t6y9"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "claude-card",
+          "title": "The model card: Claude",
+          "short": "Card",
+          "start": 253.5,
+          "end": 270.5,
+          "category": "model",
+          "chapter": "big-three",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pxljwsu",
+              "say": "Maker: Anthropic."
+            },
+            {
+              "id": "pclvi9w",
+              "say": "Rented."
+            },
+            {
+              "id": "pva3jft",
+              "say": "Strength: writing and code; many programmers and writers pick it on purpose."
+            },
+            {
+              "id": "pd5nwxt",
+              "say": "Catch: it doesn't generate images, and it has fewer extras than ChatGPT."
+            },
+            {
+              "id": "p1vv6b9",
+              "say": "Best for: long, careful work like reports, contracts and code."
+            }
+          ],
+          "visuals": [
+            "0.0s Card: maker and rented filled",
+            "1.4s Strength filled",
+            "6.9s Catch filled",
+            "16.5s Best for filled; the card docks on Anthropic's territory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Claude · Anthropic · Rented · Writing and code · No image generation · Long, careful work"
+          ],
+          "composition": "",
+          "purpose": "Fill Claude's card fairly",
+          "assumes": [
+            "the five-line card",
+            "rented means it cannot be downloaded"
+          ],
+          "establishes": [
+            "Claude: writing and code, chosen on purpose; no image generation"
+          ],
+          "link": "The third of the big three comes from the company with the strangest history here.",
+          "keep": [
+            "Same layout and field order as ChatGPT's card",
+            "ChatGPT's card stays docked on the map for comparison"
+          ],
+          "thumb": 0.4647058823529412,
+          "beats": [
+            [
+              0,
+              "Card: maker and rented filled",
+              {
+                "part": "pxljwsu",
+                "attend": "model-card"
+              }
+            ],
+            [
+              1.4,
+              "Strength filled",
+              {
+                "part": "pva3jft",
+                "attend": "model-card"
+              }
+            ],
+            [
+              6.9,
+              "Catch filled",
+              {
+                "part": "pd5nwxt",
+                "attend": "model-card"
+              }
+            ],
+            [
+              16.5,
+              "Best for filled; the card docks on Anthropic's territory",
+              {
+                "part": "p1vv6b9",
+                "at": "end",
+                "attend": "model-card"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Card reveal",
+              {
+                "part": "pxljwsu"
+              }
+            ]
+          ],
+          "type": [
+            [
+              12.4,
+              "Claude · Anthropic · Rented · Writing and code · No image generation · Long, careful work",
+              {
+                "part": "p1vv6b9"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "gemini-origin",
+          "title": "Gemini: catching up",
+          "short": "Gemini",
+          "start": 270.5,
+          "end": 293.5,
+          "category": "model",
+          "chapter": "big-three",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "puaqkgv",
+              "say": "Gemini comes from Google DeepMind, Google's AI lab."
+            },
+            {
+              "id": "pdx7zsm",
+              "say": "Google has an odd history here, which we'll come back to at the end."
+            },
+            {
+              "id": "pai369e",
+              "say": "For now: OpenAI shipped the hit chatbot first, and Google had to catch up."
+            },
+            {
+              "id": "p901rjy",
+              "say": "Gemini's question: what if a model could draw on everything Google runs, from Search to YouTube?"
+            }
+          ],
+          "visuals": [
+            "0.0s Google's territory appears",
+            "3.5s A small sealed marker on Google's territory, left closed",
+            "9.7s A timeline: ChatGPT arrives first, Gemini after",
+            "22.5s Google's services gather around Gemini"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Google DeepMind"
+          ],
+          "composition": "",
+          "purpose": "Place Google and set up the later irony without revealing it",
+          "assumes": [
+            "ChatGPT launched in November 2022"
+          ],
+          "establishes": [
+            "Gemini comes from Google DeepMind",
+            "OpenAI shipped first; Google caught up",
+            "its question: a model that draws on everything Google runs"
+          ],
+          "link": "Drawing on Google's services means handling more than text, which the next scene shows.",
+          "keep": [
+            "Nothing yet links Google to the root line's origin",
+            "ChatGPT is shown arriving before Gemini"
+          ],
+          "thumb": 0.4652173913043478,
+          "beats": [
+            [
+              0,
+              "Google's territory appears",
+              {
+                "part": "puaqkgv",
+                "attend": "map"
+              }
+            ],
+            [
+              3.5,
+              "A small sealed marker on Google's territory, left closed",
+              {
+                "part": "pdx7zsm",
+                "attend": "map"
+              }
+            ],
+            [
+              9.7,
+              "A timeline: ChatGPT arrives first, Gemini after",
+              {
+                "part": "pai369e",
+                "attend": "app"
+              }
+            ],
+            [
+              22.5,
+              "Google's services gather around Gemini",
+              {
+                "part": "p901rjy",
+                "at": "end",
+                "attend": "model"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Map move",
+              {
+                "part": "puaqkgv"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Google DeepMind",
+              {
+                "part": "puaqkgv"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "gemini-senses",
+          "title": "Text, images, audio, video",
+          "short": "Many inputs",
+          "start": 293.5,
+          "end": 314,
+          "category": "model",
+          "chapter": "big-three",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p0tqyao",
+              "say": "Gemini was built from the start to take in text, images, audio and video together."
+            },
+            {
+              "id": "puqkw8t",
+              "say": "So you can hand it an hour of video and ask what happened forty minutes in."
+            },
+            {
+              "id": "pk35gwy",
+              "say": "It can also read very long material at once; how long, we'll measure soon."
+            }
+          ],
+          "visuals": [
+            "0.0s Four kinds of input flow into one model",
+            "6.8s An hour-long video timeline with minute forty marked",
+            "20.0s A tall stack of pages enters, its length left unmeasured"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show Gemini's signature: many kinds of input and very long material",
+          "assumes": [
+            "models take in tokens"
+          ],
+          "establishes": [
+            "Gemini takes text, images, audio and video together",
+            "it can read very long material, to be measured later"
+          ],
+          "link": "Those strengths go on Gemini's card, with their catch.",
+          "keep": [
+            "All four input kinds go into the same model",
+            "Minute forty is marked on the hour-long timeline"
+          ],
+          "thumb": 0.3804878048780488,
+          "beats": [
+            [
+              0,
+              "Four kinds of input flow into one model",
+              {
+                "part": "p0tqyao",
+                "attend": "model"
+              }
+            ],
+            [
+              6.8,
+              "An hour-long video timeline with minute forty marked",
+              {
+                "part": "puqkw8t",
+                "attend": "model"
+              }
+            ],
+            [
+              20,
+              "A tall stack of pages enters, its length left unmeasured",
+              {
+                "part": "pk35gwy",
+                "at": "end",
+                "attend": "model"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "gemini-card",
+          "title": "The model card: Gemini",
+          "short": "Card",
+          "start": 314,
+          "end": 331,
+          "category": "model",
+          "chapter": "big-three",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "peamhvp",
+              "say": "Maker: Google."
+            },
+            {
+              "id": "pdzvygc",
+              "say": "Rented."
+            },
+            {
+              "id": "pw4hw9e",
+              "say": "Strength: video, very long inputs, and your own Google files."
+            },
+            {
+              "id": "px55prb",
+              "say": "Catch: much of what makes it special assumes you already live in Google's apps."
+            },
+            {
+              "id": "pw25jn6",
+              "say": "Best for: anything long, visual, or already in Google's world."
+            }
+          ],
+          "visuals": [
+            "0.0s Card: maker and rented filled",
+            "1.4s Strength filled",
+            "6.0s Catch filled",
+            "16.5s Best for filled; card docks on Google's territory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Gemini · Google · Rented · Video, long inputs · Tied to Google's apps · Long or visual work"
+          ],
+          "composition": "",
+          "purpose": "Fill Gemini's card fairly",
+          "assumes": [
+            "the five-line card"
+          ],
+          "establishes": [
+            "Gemini: video, long inputs, Google files; best inside Google's world"
+          ],
+          "link": "With all three cards placed, the next scene steps back to compare them.",
+          "keep": [
+            "Same layout and field order as the earlier cards",
+            "All three cards readable side by side by the end"
+          ],
+          "thumb": 0.4117647058823529,
+          "beats": [
+            [
+              0,
+              "Card: maker and rented filled",
+              {
+                "part": "peamhvp",
+                "attend": "model-card"
+              }
+            ],
+            [
+              1.4,
+              "Strength filled",
+              {
+                "part": "pw4hw9e",
+                "attend": "model-card"
+              }
+            ],
+            [
+              6,
+              "Catch filled",
+              {
+                "part": "px55prb",
+                "attend": "model-card"
+              }
+            ],
+            [
+              16.5,
+              "Best for filled; card docks on Google's territory",
+              {
+                "part": "pw25jn6",
+                "at": "end",
+                "attend": "model-card"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Card reveal",
+              {
+                "part": "peamhvp"
+              }
+            ]
+          ],
+          "type": [
+            [
+              12.4,
+              "Gemini · Google · Rented · Video, long inputs · Tied to Google's apps · Long or visual work",
+              {
+                "part": "pw25jn6"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "big-three",
+          "title": "The big three, placed",
+          "short": "Big three",
+          "start": 331,
+          "end": 347.5,
+          "category": "model",
+          "chapter": "big-three",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pz4ad8g",
+              "say": "That's the big three: the default, the careful professional, and Google's comeback."
+            },
+            {
+              "id": "pjw04x5",
+              "say": "Three makers, three engines, all rented."
+            },
+            {
+              "id": "pam548k",
+              "say": "The next two take other routes: one borrows an engine, and one builds for a very different crowd."
+            }
+          ],
+          "visuals": [
+            "0.0s Three territories with their docked cards",
+            "5.5s All three take the rented colour",
+            "16.0s Two unfilled places wait at the map's edge"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Reassemble the first chapter and turn to the next",
+          "assumes": [
+            "the three cards"
+          ],
+          "establishes": [
+            "three makers, three engines, all rented"
+          ],
+          "link": "The next two names take other routes: Copilot borrows an engine, Grok builds for a different crowd.",
+          "keep": [
+            "OpenAI, Anthropic and Google each hold a card",
+            "All three are marked rented"
+          ],
+          "thumb": 0.3939393939393939,
+          "beats": [
+            [
+              0,
+              "Three territories with their docked cards",
+              {
+                "part": "pz4ad8g",
+                "attend": "map"
+              }
+            ],
+            [
+              5.5,
+              "All three take the rented colour",
+              {
+                "part": "pjw04x5",
+                "attend": "weights"
+              }
+            ],
+            [
+              16,
+              "Two unfilled places wait at the map's edge",
+              {
+                "part": "pam548k",
+                "at": "end",
+                "attend": "map"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "copilot-engine",
+          "title": "Copilot: same engine, new car",
+          "short": "Copilot",
+          "start": 347.5,
+          "end": 359.5,
+          "category": "model",
+          "chapter": "distributors",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pszkpfh",
+              "say": "Copilot is Microsoft's assistant, and Microsoft is OpenAI's biggest backer."
+            },
+            {
+              "id": "paidfn3",
+              "say": "So Copilot largely runs on OpenAI's GPT models: a different car around the same engine."
+            }
+          ],
+          "visuals": [
+            "0.0s Microsoft's territory appears, linked to OpenAI's by backing",
+            "11.5s Copilot opens to show a GPT model inside, matching the one in ChatGPT"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Microsoft"
+          ],
+          "composition": "",
+          "purpose": "Show Copilot as an app around OpenAI's engine",
+          "assumes": [
+            "one model can power many apps"
+          ],
+          "establishes": [
+            "Microsoft backs OpenAI",
+            "Copilot largely runs on GPT models"
+          ],
+          "link": "If the engine is OpenAI's, what Microsoft adds must be something else, and the next scene names it.",
+          "keep": [
+            "Copilot and ChatGPT shown with the same GPT engine inside",
+            "The Microsoft–OpenAI link reads as backing, not ownership"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "Microsoft's territory appears, linked to OpenAI's by backing",
+              {
+                "part": "pszkpfh",
+                "attend": "map"
+              }
+            ],
+            [
+              11.5,
+              "Copilot opens to show a GPT model inside, matching the one in ChatGPT",
+              {
+                "part": "paidfn3",
+                "at": "end",
+                "attend": "model"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Map move",
+              {
+                "part": "pszkpfh"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Microsoft",
+              {
+                "part": "pszkpfh"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "placement-intent",
+          "title": "Bumped into or chosen",
+          "short": "Placement",
+          "start": 359.5,
+          "end": 379,
+          "category": "model",
+          "chapter": "distributors",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p53njs0",
+              "say": "What Microsoft adds is placement: Copilot sits inside Windows, Office and Edge."
+            },
+            {
+              "id": "p3auhez",
+              "say": "Most people don't go looking for Copilot; they bump into it."
+            },
+            {
+              "id": "pjt4axq",
+              "say": "Claude is the reverse: people choose it on purpose."
+            },
+            {
+              "id": "pd7pmil",
+              "say": "So a big user count doesn't always mean people prefer it."
+            }
+          ],
+          "visuals": [
+            "0.0s Copilot appears inside Windows, Office and Edge",
+            "5.4s A user's path runs into Copilot along the way",
+            "10.4s Another user's path heads straight for Claude",
+            "19.0s The two paths compared: placement and intent"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Placement · Intent"
+          ],
+          "composition": "",
+          "purpose": "Introduce placement versus intent as a lens on usage",
+          "assumes": [
+            "Copilot runs on GPT models",
+            "people choose Claude on purpose (from Claude's card)"
+          ],
+          "establishes": [
+            "Copilot spreads by placement; Claude by intent",
+            "a big user count does not prove preference"
+          ],
+          "link": "Placement is Copilot's strength, and its card records it alongside its catch.",
+          "keep": [
+            "The two paths, bumping into versus choosing, are told apart",
+            "Both paths stay in view for the comparison"
+          ],
+          "thumb": 0.5846153846153846,
+          "beats": [
+            [
+              0,
+              "Copilot appears inside Windows, Office and Edge",
+              {
+                "part": "p53njs0",
+                "attend": "app"
+              }
+            ],
+            [
+              5.4,
+              "A user's path runs into Copilot along the way",
+              {
+                "part": "p3auhez",
+                "attend": "app"
+              }
+            ],
+            [
+              10.4,
+              "Another user's path heads straight for Claude",
+              {
+                "part": "pjt4axq",
+                "attend": "app"
+              }
+            ],
+            [
+              19,
+              "The two paths compared: placement and intent",
+              {
+                "part": "pd7pmil",
+                "at": "end",
+                "attend": "app"
+              }
+            ]
+          ],
+          "type": [
+            [
+              14.5,
+              "Placement · Intent",
+              {
+                "part": "pd7pmil"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "copilot-card",
+          "title": "The model card: Copilot",
+          "short": "Card",
+          "start": 379,
+          "end": 398,
+          "category": "model",
+          "chapter": "distributors",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pg91ji1",
+              "say": "Maker: Microsoft, mostly with OpenAI's engines."
+            },
+            {
+              "id": "pbgw014",
+              "say": "Rented."
+            },
+            {
+              "id": "pls146n",
+              "say": "Strength: it can work across your work email, files and meetings."
+            },
+            {
+              "id": "pdjcvpv",
+              "say": "Catch: 'Copilot' names several different products, so two people saying it may mean different things."
+            },
+            {
+              "id": "prgozg3",
+              "say": "Best for: work that already lives in Microsoft's tools."
+            }
+          ],
+          "visuals": [
+            "0.0s Card: maker, engine source and rented filled",
+            "3.2s Strength filled",
+            "8.1s Catch filled; several products share the one name",
+            "18.5s Best for filled; card docks on Microsoft's territory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Copilot · Microsoft · Rented · Your work files · One name, many products · Microsoft-based work"
+          ],
+          "composition": "",
+          "purpose": "Fill Copilot's card",
+          "assumes": [
+            "the five-line card"
+          ],
+          "establishes": [
+            "Copilot: works across your work files; the name covers several products"
+          ],
+          "link": "Copilot borrows an engine to go everywhere; Grok builds its own to go somewhere else entirely.",
+          "keep": [
+            "Same layout and field order as earlier cards",
+            "The card says the engine is mostly OpenAI's"
+          ],
+          "thumb": 0.4789473684210526,
+          "beats": [
+            [
+              0,
+              "Card: maker, engine source and rented filled",
+              {
+                "part": "pg91ji1",
+                "attend": "model-card"
+              }
+            ],
+            [
+              3.2,
+              "Strength filled",
+              {
+                "part": "pls146n",
+                "attend": "model-card"
+              }
+            ],
+            [
+              8.1,
+              "Catch filled; several products share the one name",
+              {
+                "part": "pdjcvpv",
+                "attend": "model-card"
+              }
+            ],
+            [
+              18.5,
+              "Best for filled; card docks on Microsoft's territory",
+              {
+                "part": "prgozg3",
+                "at": "end",
+                "attend": "model-card"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Card reveal",
+              {
+                "part": "pg91ji1"
+              }
+            ]
+          ],
+          "type": [
+            [
+              14.9,
+              "Copilot · Microsoft · Rented · Your work files · One name, many products · Microsoft-based work",
+              {
+                "part": "prgozg3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "grok-origin",
+          "title": "Grok: the live feed",
+          "short": "Grok",
+          "start": 398,
+          "end": 418.5,
+          "category": "model",
+          "chapter": "distributors",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p04m02g",
+              "say": "Grok comes from xAI, Elon Musk's AI company, and it lives inside X."
+            },
+            {
+              "id": "pts8aq0",
+              "say": "Its question: what if a chatbot read the live feed and filtered less?"
+            },
+            {
+              "id": "p7padp6",
+              "say": "It pulls in posts from X as they happen, and xAI pitched it as answering questions other chatbots refuse."
+            }
+          ],
+          "visuals": [
+            "0.0s xAI's territory appears beside X",
+            "5.9s Grok's question is held",
+            "20.0s Live posts stream into Grok; its filter is visibly looser than the others'"
+          ],
+          "motion": [],
+          "onScreen": [
+            "xAI · Grok"
+          ],
+          "composition": "",
+          "purpose": "Place xAI and Grok's question",
+          "assumes": [
+            "a chatbot can be wrapped with search and extras"
+          ],
+          "establishes": [
+            "Grok is xAI's model, built into X, reading live posts",
+            "it was pitched as filtering less"
+          ],
+          "link": "Filtering less is a choice with consequences, and the next scene states them.",
+          "keep": [
+            "Live posts flow into Grok as they happen",
+            "Grok's filter is shown looser than the other models'"
+          ],
+          "thumb": 0.33658536585365856,
+          "beats": [
+            [
+              0,
+              "xAI's territory appears beside X",
+              {
+                "part": "p04m02g",
+                "attend": "map"
+              }
+            ],
+            [
+              5.9,
+              "Grok's question is held",
+              {
+                "part": "pts8aq0",
+                "attend": "model"
+              }
+            ],
+            [
+              20,
+              "Live posts stream into Grok; its filter is visibly looser than the others'",
+              {
+                "part": "p7padp6",
+                "at": "end",
+                "attend": "model"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Map move",
+              {
+                "part": "p04m02g"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "xAI · Grok",
+              {
+                "part": "p04m02g"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "grok-failures",
+          "title": "The cost of looser filters",
+          "short": "Failures",
+          "start": 418.5,
+          "end": 441,
+          "category": "story",
+          "chapter": "distributors",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "prnsm7h",
+              "say": "Looser filters have a cost, and it showed."
+            },
+            {
+              "id": "pv070t5",
+              "say": "In July 2025, after an update, Grok posted antisemitic replies on X, including praise for Hitler; xAI apologised."
+            },
+            {
+              "id": "p0m6gfx",
+              "say": "In early 2026, its image editing was used to make sexualised pictures of real people without consent, and regulators in several countries opened investigations."
+            }
+          ],
+          "visuals": [
+            "0.0s The loose filter held",
+            "3.6s A dated record line: July 2025, with xAI's apology",
+            "22.0s A second dated record line: early 2026, with the investigations"
+          ],
+          "motion": [],
+          "onScreen": [
+            "July 2025 · Source and as-of line",
+            "Early 2026 · Source and as-of line"
+          ],
+          "composition": "",
+          "purpose": "State Grok's safety failures plainly and fairly",
+          "assumes": [
+            "Grok filters less by design"
+          ],
+          "establishes": [
+            "July 2025: antisemitic replies; xAI apologised",
+            "early 2026: non-consensual sexualised image edits; regulators investigated"
+          ],
+          "link": "Those failures belong on Grok's card as its catch.",
+          "keep": [
+            "Each incident is stated as dated text; no offensive post or image is reproduced",
+            "Both incidents carry a source line"
+          ],
+          "thumb": 0.20444444444444443,
+          "beats": [
+            [
+              0,
+              "The loose filter held",
+              {
+                "part": "prnsm7h",
+                "attend": "model"
+              }
+            ],
+            [
+              3.6,
+              "A dated record line: July 2025, with xAI's apology",
+              {
+                "part": "pv070t5",
+                "attend": "model"
+              }
+            ],
+            [
+              22,
+              "A second dated record line: early 2026, with the investigations",
+              {
+                "part": "p0m6gfx",
+                "at": "end",
+                "attend": "model"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3.6,
+              "July 2025 · Source and as-of line",
+              {
+                "part": "pv070t5"
+              }
+            ],
+            [
+              11.7,
+              "Early 2026 · Source and as-of line",
+              {
+                "part": "p0m6gfx"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "grok-card",
+          "title": "The model card: Grok",
+          "short": "Card",
+          "start": 441,
+          "end": 458.5,
+          "category": "model",
+          "chapter": "distributors",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pl0cju4",
+              "say": "Maker: xAI."
+            },
+            {
+              "id": "p32g55d",
+              "say": "Rented, though xAI has released some older Grok weights."
+            },
+            {
+              "id": "pgd7xgy",
+              "say": "Strength: what people on X are saying right now."
+            },
+            {
+              "id": "pfz77zz",
+              "say": "Catch: the safety record you just heard."
+            },
+            {
+              "id": "pvpycls",
+              "say": "Best for: live reactions and trending topics, checked against other sources."
+            }
+          ],
+          "visuals": [
+            "0.0s Card: maker and rented filled, with a note on older released weights",
+            "5.1s Strength filled",
+            "9.2s Catch filled",
+            "17.0s Best for filled; card docks on xAI's territory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Grok · xAI · Rented · Live X posts · Safety record · Trending topics, checked"
+          ],
+          "composition": "",
+          "purpose": "Fill Grok's card with a strength and the catch",
+          "assumes": [
+            "the five-line card",
+            "Grok's safety record"
+          ],
+          "establishes": [
+            "Grok: live reaction on X; check it elsewhere"
+          ],
+          "link": "Before more labs, two ideas from under the hood explain how the newest models behave.",
+          "keep": [
+            "Same layout and field order as earlier cards",
+            "Five territories now filled, all on the rented side"
+          ],
+          "thumb": 0.5828571428571429,
+          "beats": [
+            [
+              0,
+              "Card: maker and rented filled, with a note on older released weights",
+              {
+                "part": "pl0cju4",
+                "attend": "model-card"
+              }
+            ],
+            [
+              5.1,
+              "Strength filled",
+              {
+                "part": "pgd7xgy",
+                "attend": "model-card"
+              }
+            ],
+            [
+              9.2,
+              "Catch filled",
+              {
+                "part": "pfz77zz",
+                "attend": "model-card"
+              }
+            ],
+            [
+              17,
+              "Best for filled; card docks on xAI's territory",
+              {
+                "part": "pvpycls",
+                "at": "end",
+                "attend": "model-card"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Card reveal",
+              {
+                "part": "pl0cju4"
+              }
+            ]
+          ],
+          "type": [
+            [
+              12.4,
+              "Grok · xAI · Rented · Live X posts · Safety record · Trending topics, checked",
+              {
+                "part": "pvpycls"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "context-window",
+          "title": "The context window",
+          "short": "Context",
+          "start": 458.5,
+          "end": 483.5,
+          "category": "concept",
+          "chapter": "interlude-thinking",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p9mbas6",
+              "say": "Two ideas from under the hood explain the newest models."
+            },
+            {
+              "id": "pyiu4r3",
+              "say": "First, the context window: how many tokens a model can consider at once."
+            },
+            {
+              "id": "p54giy1",
+              "say": "Your question, your files, the chat so far and the answer being written all have to fit inside it."
+            },
+            {
+              "id": "p094qwt",
+              "say": "When a chat outgrows the window, something has to go, usually the oldest part."
+            }
+          ],
+          "visuals": [
+            "0.0s Change to the under-the-hood night view",
+            "4.5s A window frame over a stream of tokens, with a fixed size",
+            "10.3s Question, files, chat history and answer all sit inside the frame",
+            "24.5s The stream grows; the oldest tokens slide out of the frame"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Context window"
+          ],
+          "composition": "",
+          "purpose": "Introduce the context window",
+          "assumes": [
+            "models work on tokens"
+          ],
+          "establishes": [
+            "a context window is how many tokens a model can consider at once",
+            "everything in a chat, including the answer, must fit"
+          ],
+          "link": "The next question is how big the window gets.",
+          "keep": [
+            "Question, files, chat so far and answer share one window",
+            "When it overflows, the oldest part is what leaves"
+          ],
+          "thumb": 0.452,
+          "beats": [
+            [
+              0,
+              "Change to the under-the-hood night view",
+              {
+                "part": "p9mbas6",
+                "attend": "model"
+              }
+            ],
+            [
+              4.5,
+              "A window frame over a stream of tokens, with a fixed size",
+              {
+                "part": "pyiu4r3",
+                "attend": "context-window"
+              }
+            ],
+            [
+              10.3,
+              "Question, files, chat history and answer all sit inside the frame",
+              {
+                "part": "p54giy1",
+                "attend": "context-window"
+              }
+            ],
+            [
+              24.5,
+              "The stream grows; the oldest tokens slide out of the frame",
+              {
+                "part": "p094qwt",
+                "at": "end",
+                "attend": "context-window"
+              }
+            ]
+          ],
+          "type": [
+            [
+              4.5,
+              "Context window",
+              {
+                "part": "pyiu4r3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "million-tokens",
+          "title": "A million tokens",
+          "short": "Million",
+          "start": 483.5,
+          "end": 496,
+          "category": "concept",
+          "chapter": "interlude-thinking",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p6awf9v",
+              "say": "Some models now take a million tokens."
+            },
+            {
+              "id": "pa7mg1m",
+              "say": "At three quarters of a word per token, that's about 750,000 words, roughly eight novels."
+            },
+            {
+              "id": "pdcid0r",
+              "pause": "the conversion held on screen",
+              "reason": "read",
+              "seconds": 2
+            }
+          ],
+          "visuals": [
+            "0.0s The window's counter reads 1,000,000 tokens",
+            "3.3s The counter converts to 750,000 words, then to a row of eight novels",
+            "10.3s The arithmetic held"
+          ],
+          "motion": [],
+          "onScreen": [
+            "1,000,000 tokens × ¾ ≈ 750,000 words"
+          ],
+          "composition": "",
+          "purpose": "Make a million tokens concrete with the token rule",
+          "assumes": [
+            "1 token ≈ 3/4 of a word",
+            "context windows have a size"
+          ],
+          "establishes": [
+            "a million tokens is about 750,000 words, roughly eight novels"
+          ],
+          "link": "A big window lets a model read more; the second idea is about letting it think longer.",
+          "keep": [
+            "The conversion is shown as arithmetic using the ¾ rule",
+            "Eight novels are the comparison"
+          ],
+          "thumb": 0.344,
+          "beats": [
+            [
+              0,
+              "The window's counter reads 1,000,000 tokens",
+              {
+                "part": "p6awf9v",
+                "attend": "context-window"
+              }
+            ],
+            [
+              3.3,
+              "The counter converts to 750,000 words, then to a row of eight novels",
+              {
+                "part": "pa7mg1m",
+                "attend": "context-window"
+              }
+            ],
+            [
+              10.3,
+              "The arithmetic held",
+              {
+                "part": "pdcid0r",
+                "attend": "context-window"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3.3,
+              "1,000,000 tokens × ¾ ≈ 750,000 words",
+              {
+                "part": "pa7mg1m"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "thinking-models",
+          "title": "Thinking before answering",
+          "short": "Thinking",
+          "start": 496,
+          "end": 524,
+          "category": "concept",
+          "chapter": "interlude-thinking",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p1xo7nw",
+              "say": "Second, thinking models."
+            },
+            {
+              "id": "pq2tfa1",
+              "say": "A regular model starts its answer with the very first token it writes."
+            },
+            {
+              "id": "pccs9xl",
+              "say": "A thinking model first writes out working steps, often hidden from you, then answers."
+            },
+            {
+              "id": "pupknou",
+              "say": "Those extra tokens cost time and money, but they help most on maths, code and multi-step problems."
+            },
+            {
+              "id": "pyqvs5a",
+              "say": "That's the pause you see before some answers; most big labs now have a thinking model."
+            }
+          ],
+          "visuals": [
+            "0.0s Two models side by side, given the same question",
+            "1.3s The regular model's answer tokens begin at once",
+            "7.1s The thinking model writes dimmed working steps first, then its answer",
+            "13.3s The extra tokens are counted against a time and cost meter",
+            "27.5s A chat app shows its 'thinking' wait before the reply"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Thinking steps"
+          ],
+          "composition": "",
+          "purpose": "Introduce thinking models as extra tokens before the answer",
+          "assumes": [
+            "models write one token at a time"
+          ],
+          "establishes": [
+            "thinking models write working steps before answering",
+            "those tokens cost time and money and help on hard problems"
+          ],
+          "link": "Every model met so far, thinking or not, is rented, and the map's main border is about exactly that.",
+          "keep": [
+            "Regular and thinking model answer the same question side by side",
+            "The thinking steps come before the answer and are visibly extra tokens"
+          ],
+          "thumb": 0.28928571428571426,
+          "beats": [
+            [
+              0,
+              "Two models side by side, given the same question",
+              {
+                "part": "p1xo7nw",
+                "attend": "model"
+              }
+            ],
+            [
+              1.3,
+              "The regular model's answer tokens begin at once",
+              {
+                "part": "pq2tfa1",
+                "attend": "token"
+              }
+            ],
+            [
+              7.1,
+              "The thinking model writes dimmed working steps first, then its answer",
+              {
+                "part": "pccs9xl",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              13.3,
+              "The extra tokens are counted against a time and cost meter",
+              {
+                "part": "pupknou",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              27.5,
+              "A chat app shows its 'thinking' wait before the reply",
+              {
+                "part": "pyqvs5a",
+                "at": "end",
+                "attend": "app"
+              }
+            ]
+          ],
+          "type": [
+            [
+              7.1,
+              "Thinking steps",
+              {
+                "part": "pccs9xl"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "rented-owned",
+          "title": "Rented versus owned",
+          "short": "Border",
+          "start": 524,
+          "end": 548,
+          "category": "concept",
+          "chapter": "owned",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pai6zap",
+              "say": "Back to the map, and its main border."
+            },
+            {
+              "id": "puxofrx",
+              "say": "Every flagship so far is rented: the weights stay on the maker's computers, and your text travels to them."
+            },
+            {
+              "id": "pyztzm6",
+              "say": "An open-weight model is the other side: you download the weights and run them yourself, even with the internet unplugged."
+            },
+            {
+              "id": "pb7g8f5",
+              "say": "Then your text never leaves your machine."
+            }
+          ],
+          "visuals": [
+            "0.0s Back on the paper map; a border appears, rented on one side, open-weight on the other",
+            "3.6s Rented: text travels out to locked weights at the maker and an answer comes back",
+            "12.0s Open-weight: the weights download to a machine, and its internet cable is unplugged",
+            "23.5s Text stays inside that machine"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Rented · Open-weight"
+          ],
+          "composition": "",
+          "purpose": "Introduce the map's main border: rented versus open-weight",
+          "assumes": [
+            "weights are the valuable part of a model",
+            "rented models can't be downloaded"
+          ],
+          "establishes": [
+            "open-weight models can be downloaded and run offline",
+            "with an owned model, your text never leaves your machine"
+          ],
+          "link": "One company made owning a strong model normal, and the next scene introduces it.",
+          "keep": [
+            "The border divides rented from open-weight",
+            "Text travels to the maker when rented and stays local when owned",
+            "Both cases stay in view for comparison"
+          ],
+          "thumb": 0.5416666666666666,
+          "beats": [
+            [
+              0,
+              "Back on the paper map; a border appears, rented on one side, open-weight on the other",
+              {
+                "part": "pai6zap",
+                "attend": "map"
+              }
+            ],
+            [
+              3.6,
+              "Rented: text travels out to locked weights at the maker and an answer comes back",
+              {
+                "part": "puxofrx",
+                "attend": "weights"
+              }
+            ],
+            [
+              12,
+              "Open-weight: the weights download to a machine, and its internet cable is unplugged",
+              {
+                "part": "pyztzm6",
+                "attend": "weights"
+              }
+            ],
+            [
+              23.5,
+              "Text stays inside that machine",
+              {
+                "part": "pb7g8f5",
+                "at": "end",
+                "attend": "weights"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Map move",
+              {
+                "part": "pai6zap"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Rented · Open-weight",
+              {
+                "part": "pai6zap"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "llama-origin",
+          "title": "Llama: owning the engine",
+          "short": "Llama",
+          "start": 548,
+          "end": 563.5,
+          "category": "model",
+          "chapter": "owned",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "psh0fzj",
+              "say": "Meta, the company behind Facebook, Instagram and WhatsApp, made this mainstream with Llama, its open-weight family, starting in 2023."
+            },
+            {
+              "id": "psdwgsv",
+              "say": "Its question: what if anyone could build on a strong model without paying per message?"
+            }
+          ],
+          "visuals": [
+            "0.0s Meta's territory appears on the open-weight side",
+            "15.0s Llama's weights copied out to many machines"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Meta · Llama · since 2023"
+          ],
+          "composition": "",
+          "purpose": "Place Meta's Llama on the open-weight side",
+          "assumes": [
+            "what open-weight means"
+          ],
+          "establishes": [
+            "Meta has released Llama weights since 2023",
+            "its question: build on a strong model without paying per message"
+          ],
+          "link": "The word 'open' invites two wrong assumptions, which the next scene corrects.",
+          "keep": [
+            "Meta's territory sits on the open-weight side of the border",
+            "The root line runs faint beneath it"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "Meta's territory appears on the open-weight side",
+              {
+                "part": "psh0fzj",
+                "attend": "map"
+              }
+            ],
+            [
+              15,
+              "Llama's weights copied out to many machines",
+              {
+                "part": "psdwgsv",
+                "at": "end",
+                "attend": "weights"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Map move",
+              {
+                "part": "psh0fzj"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Meta · Llama · since 2023",
+              {
+                "part": "psh0fzj"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "open-myth",
+          "title": "Open isn't open source, or free",
+          "short": "Open?",
+          "start": 563.5,
+          "end": 596,
+          "category": "myth",
+          "chapter": "owned",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pimti9f",
+              "say": "Many people hear 'open' and assume open source, or free."
+            },
+            {
+              "id": "pvtl2o6",
+              "say": "Neither is quite right."
+            },
+            {
+              "id": "pk45bw1",
+              "say": "Meta releases the trained weights, not the text they learned from, and under its own license."
+            },
+            {
+              "id": "pidt3rs",
+              "say": "That license has conditions: companies with over 700 million monthly users need Meta's separate permission, and some uses are banned."
+            },
+            {
+              "id": "pcga4by",
+              "say": "So Llama is open-weight, not open source by the official definition."
+            },
+            {
+              "id": "p5tg4pt",
+              "say": "And free to download isn't free to run: big models need serious hardware."
+            }
+          ],
+          "visuals": [
+            "0.0s The equation: open = open source = free",
+            "4.4s Both equals signs are struck through",
+            "6.1s What ships: the weights and the license; what doesn't: the training text",
+            "13.2s The license opens to show its conditions, with the 700 million threshold",
+            "22.0s The label settles as open-weight, set apart from open source",
+            "32.0s A large hardware rack is needed to run the downloaded weights"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Over 700 million monthly users: separate permission · Source: Llama license",
+            "Open-weight ≠ open source"
+          ],
+          "composition": "",
+          "purpose": "Correct the belief that open-weight means open source or free",
+          "assumes": [
+            "open-weight models can be downloaded"
+          ],
+          "establishes": [
+            "Llama ships weights under Meta's own license, not the training text",
+            "the license has conditions, so it is open-weight, not open source",
+            "running a big model needs serious hardware"
+          ],
+          "link": "With what 'owned' really means pinned down, Llama's card can be filled.",
+          "keep": [
+            "The mistaken equation is shown before it is corrected",
+            "What ships (weights, license) is told apart from what doesn't (training text)",
+            "The 700 million threshold is readable"
+          ],
+          "thumb": 0.4369230769230769,
+          "beats": [
+            [
+              0,
+              "The equation: open = open source = free",
+              {
+                "part": "pimti9f",
+                "attend": "license"
+              }
+            ],
+            [
+              4.4,
+              "Both equals signs are struck through",
+              {
+                "part": "pvtl2o6",
+                "attend": "license"
+              }
+            ],
+            [
+              6.1,
+              "What ships: the weights and the license; what doesn't: the training text",
+              {
+                "part": "pk45bw1",
+                "attend": "weights"
+              }
+            ],
+            [
+              13.2,
+              "The license opens to show its conditions, with the 700 million threshold",
+              {
+                "part": "pidt3rs",
+                "attend": "license"
+              }
+            ],
+            [
+              22,
+              "The label settles as open-weight, set apart from open source",
+              {
+                "part": "pcga4by",
+                "attend": "license"
+              }
+            ],
+            [
+              32,
+              "A large hardware rack is needed to run the downloaded weights",
+              {
+                "part": "p5tg4pt",
+                "at": "end",
+                "attend": "weights"
+              }
+            ]
+          ],
+          "type": [
+            [
+              13.2,
+              "Over 700 million monthly users: separate permission · Source: Llama license",
+              {
+                "part": "pidt3rs"
+              }
+            ],
+            [
+              22,
+              "Open-weight ≠ open source",
+              {
+                "part": "pcga4by"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "llama-card",
+          "title": "The model card: Llama",
+          "short": "Card",
+          "start": 596,
+          "end": 614.5,
+          "category": "model",
+          "chapter": "owned",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pryjwu8",
+              "say": "Maker: Meta."
+            },
+            {
+              "id": "pnbegfn",
+              "say": "Owned, within the license."
+            },
+            {
+              "id": "pcnsgab",
+              "say": "Strength: many sizes, and a huge number of projects built on it."
+            },
+            {
+              "id": "p0u8t7d",
+              "say": "Catch: on most public tests, its best models trail the top rented ones."
+            },
+            {
+              "id": "pfzycbo",
+              "say": "Best for: building your own product, or keeping data in-house."
+            }
+          ],
+          "visuals": [
+            "0.0s Card: maker filled; owned, with the license attached",
+            "2.7s Strength filled",
+            "8.1s Catch filled",
+            "18.0s Best for filled; card docks on Meta's territory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Llama · Meta · Owned (license) · Many sizes · Trails top rented · Your own product"
+          ],
+          "composition": "",
+          "purpose": "Fill Llama's card",
+          "assumes": [
+            "the five-line card",
+            "the Llama license"
+          ],
+          "establishes": [
+            "Llama: owned within the license; trails top rented models on most tests"
+          ],
+          "link": "Owning answers who holds the weights; the next lab answers whose law they fall under.",
+          "keep": [
+            "Same layout as earlier cards, now with 'owned'",
+            "Owned is qualified by the license"
+          ],
+          "thumb": 0.49189189189189186,
+          "beats": [
+            [
+              0,
+              "Card: maker filled; owned, with the license attached",
+              {
+                "part": "pryjwu8",
+                "attend": "model-card"
+              }
+            ],
+            [
+              2.7,
+              "Strength filled",
+              {
+                "part": "pcnsgab",
+                "attend": "model-card"
+              }
+            ],
+            [
+              8.1,
+              "Catch filled",
+              {
+                "part": "p0u8t7d",
+                "attend": "model-card"
+              }
+            ],
+            [
+              18,
+              "Best for filled; card docks on Meta's territory",
+              {
+                "part": "pfzycbo",
+                "at": "end",
+                "attend": "model-card"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Card reveal",
+              {
+                "part": "pryjwu8"
+              }
+            ]
+          ],
+          "type": [
+            [
+              14,
+              "Llama · Meta · Owned (license) · Many sizes · Trails top rented · Your own product",
+              {
+                "part": "pfzycbo"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "mistral-origin",
+          "title": "Mistral: jurisdiction as product",
+          "short": "Mistral",
+          "start": 614.5,
+          "end": 638,
+          "category": "model",
+          "chapter": "owned",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p2scxs2",
+              "say": "Mistral is Europe's answer, founded in Paris in 2023 by researchers from Google DeepMind and Meta."
+            },
+            {
+              "id": "px3ckqi",
+              "say": "Its question: what if your AI answered to European law?"
+            },
+            {
+              "id": "pucm555",
+              "say": "For European governments and companies, that's the selling point: jurisdiction is the product."
+            },
+            {
+              "id": "pb9luz0",
+              "say": "Some Mistral models use a true open-source license, Apache 2.0; others are rented only."
+            }
+          ],
+          "visuals": [
+            "0.0s Mistral's territory appears",
+            "7.1s A label of European law forms around its territory",
+            "11.5s European governments and companies connect to it",
+            "23.0s Mistral's territory straddles the border: some models open, some rented"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Mistral · Paris · 2023",
+            "Apache 2.0"
+          ],
+          "composition": "",
+          "purpose": "Place Mistral and its question",
+          "assumes": [
+            "open-weight versus rented"
+          ],
+          "establishes": [
+            "Mistral is a Paris lab founded in 2023",
+            "its pitch is European law",
+            "some models use Apache 2.0, others are rented only"
+          ],
+          "link": "Mistral sits on both sides of the border, which its card shows.",
+          "keep": [
+            "Mistral's territory straddles the rented and open-weight border",
+            "Apache 2.0 is readable"
+          ],
+          "thumb": 0.5319148936170213,
+          "beats": [
+            [
+              0,
+              "Mistral's territory appears",
+              {
+                "part": "p2scxs2",
+                "attend": "map"
+              }
+            ],
+            [
+              7.1,
+              "A label of European law forms around its territory",
+              {
+                "part": "px3ckqi",
+                "attend": "map"
+              }
+            ],
+            [
+              11.5,
+              "European governments and companies connect to it",
+              {
+                "part": "pucm555",
+                "attend": "map"
+              }
+            ],
+            [
+              23,
+              "Mistral's territory straddles the border: some models open, some rented",
+              {
+                "part": "pb9luz0",
+                "at": "end",
+                "attend": "map"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Map move",
+              {
+                "part": "p2scxs2"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Mistral · Paris · 2023",
+              {
+                "part": "p2scxs2"
+              }
+            ],
+            [
+              17.3,
+              "Apache 2.0",
+              {
+                "part": "pb9luz0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "mistral-card",
+          "title": "The model card: Mistral",
+          "short": "Card",
+          "start": 638,
+          "end": 658.5,
+          "category": "model",
+          "chapter": "owned",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ptxs3vy",
+              "say": "Maker: Mistral."
+            },
+            {
+              "id": "ppz75uq",
+              "say": "Owned or rented, depending on the model."
+            },
+            {
+              "id": "pytig0l",
+              "say": "Strength: European control, and small models that run on modest hardware."
+            },
+            {
+              "id": "pedqyu9",
+              "say": "Catch: a smaller lab, with less money and computing power than the American giants."
+            },
+            {
+              "id": "pb6uq1a",
+              "say": "Best for: European organisations that need to know where their data sits."
+            }
+          ],
+          "visuals": [
+            "0.0s Card: maker filled; owned or rented, by model",
+            "4.0s Strength filled",
+            "8.9s Catch filled",
+            "20.0s Best for filled; card docks"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Mistral · Mistral · Owned or rented · European control · Smaller lab · European organisations"
+          ],
+          "composition": "",
+          "purpose": "Fill Mistral's card",
+          "assumes": [
+            "the five-line card"
+          ],
+          "establishes": [
+            "Mistral: European control, small models; a smaller lab"
+          ],
+          "link": "One Mistral release used a trick that changed what big models cost, and the next interlude draws it.",
+          "keep": [
+            "Same layout and field order as earlier cards"
+          ],
+          "thumb": 0.4829268292682927,
+          "beats": [
+            [
+              0,
+              "Card: maker filled; owned or rented, by model",
+              {
+                "part": "ptxs3vy",
+                "attend": "model-card"
+              }
+            ],
+            [
+              4,
+              "Strength filled",
+              {
+                "part": "pytig0l",
+                "attend": "model-card"
+              }
+            ],
+            [
+              8.9,
+              "Catch filled",
+              {
+                "part": "pedqyu9",
+                "attend": "model-card"
+              }
+            ],
+            [
+              20,
+              "Best for filled; card docks",
+              {
+                "part": "pb6uq1a",
+                "at": "end",
+                "attend": "model-card"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Card reveal",
+              {
+                "part": "ptxs3vy"
+              }
+            ]
+          ],
+          "type": [
+            [
+              15.2,
+              "Mistral · Mistral · Owned or rented · European control · Smaller lab · European organisations",
+              {
+                "part": "pb6uq1a"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "dense-models",
+          "title": "Every weight, every token",
+          "short": "Dense",
+          "start": 658.5,
+          "end": 677.5,
+          "category": "concept",
+          "chapter": "interlude-moe",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p09eyle",
+              "say": "One Mistral model, Mixtral, from December 2023, used a trick that would soon shake the industry: Mixture of Experts."
+            },
+            {
+              "id": "py3360l",
+              "say": "In an ordinary model, every weight works on every token, so a model twice the size costs about twice as much per token."
+            }
+          ],
+          "visuals": [
+            "0.0s Mixtral's name, then the change to the night view",
+            "18.5s One token passes through and every weight lights; a model twice the size lights twice as much"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Mixture of Experts"
+          ],
+          "composition": "",
+          "purpose": "Show the cost problem in an ordinary model",
+          "assumes": [
+            "models have weights",
+            "models process tokens"
+          ],
+          "establishes": [
+            "in an ordinary model every weight works on every token",
+            "twice the size costs about twice as much per token"
+          ],
+          "link": "Mixture of Experts breaks that link, as the next scene draws.",
+          "keep": [
+            "Every weight lights for every token in the ordinary model",
+            "Doubling the size doubles the work per token"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "Mixtral's name, then the change to the night view",
+              {
+                "part": "p09eyle",
+                "attend": "model"
+              }
+            ],
+            [
+              18.5,
+              "One token passes through and every weight lights; a model twice the size lights twice as much",
+              {
+                "part": "py3360l",
+                "at": "end",
+                "attend": "weights"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Mixture of Experts",
+              {
+                "part": "p09eyle"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "experts",
+          "title": "A few experts per token",
+          "short": "Experts",
+          "start": 677.5,
+          "end": 698.5,
+          "category": "concept",
+          "chapter": "interlude-moe",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "potdzy0",
+              "say": "A Mixture of Experts model splits its weights into many smaller sub-networks, called experts."
+            },
+            {
+              "id": "pukbvpd",
+              "say": "For each token, a small gate picks just a few experts."
+            },
+            {
+              "id": "pthrhr5",
+              "say": "The rest sit idle."
+            },
+            {
+              "id": "p0xbgih",
+              "say": "Despite the name, the experts aren't subject specialists like law or maths; training decides what each one handles."
+            }
+          ],
+          "visuals": [
+            "0.0s The model divides into many experts",
+            "6.3s A token reaches the gate, which lights a few experts; the rest stay dim",
+            "20.5s Subject labels like law and maths are tried on the experts and fall away"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Experts",
+            "Gate"
+          ],
+          "composition": "",
+          "purpose": "Introduce experts and the gate",
+          "assumes": [
+            "in an ordinary model every weight works on every token"
+          ],
+          "establishes": [
+            "MoE splits weights into experts",
+            "a gate picks a few experts per token",
+            "experts are not subject specialists"
+          ],
+          "link": "The next scene puts real numbers on how few.",
+          "keep": [
+            "Only a few experts light per token; the rest stay dim",
+            "Experts end with no subject labels"
+          ],
+          "thumb": 0.3476190476190476,
+          "beats": [
+            [
+              0,
+              "The model divides into many experts",
+              {
+                "part": "potdzy0",
+                "attend": "expert"
+              }
+            ],
+            [
+              6.3,
+              "A token reaches the gate, which lights a few experts; the rest stay dim",
+              {
+                "part": "pukbvpd",
+                "attend": "gate"
+              }
+            ],
+            [
+              20.5,
+              "Subject labels like law and maths are tried on the experts and fall away",
+              {
+                "part": "p0xbgih",
+                "at": "end",
+                "attend": "expert"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Experts",
+              {
+                "part": "potdzy0"
+              }
+            ],
+            [
+              6.3,
+              "Gate",
+              {
+                "part": "pukbvpd"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "moe-predict",
+          "title": "671 billion, but how many at once?",
+          "short": "MoE numbers",
+          "start": 698.5,
+          "end": 723.5,
+          "category": "concept",
+          "chapter": "interlude-moe",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pi7m5ss",
+              "say": "DeepSeek V3, which we'll meet next, has 671 billion weights in total."
+            },
+            {
+              "id": "pwgc8gz",
+              "say": "How many of them work on any one token?"
+            },
+            {
+              "id": "psg5kkk",
+              "pause": "the 671 billion block held whole, every expert dim",
+              "reason": "predict",
+              "seconds": 3
+            },
+            {
+              "id": "pvuncum",
+              "say": "Just 37 billion: about one in eighteen."
+            },
+            {
+              "id": "p1w0yv6",
+              "say": "It still needs room to hold all 671 billion, but the computing per token is closer to a 37 billion model's."
+            }
+          ],
+          "visuals": [
+            "0.0s One large block labelled 671 billion weights",
+            "5.3s A token waits at the gate",
+            "9.3s The block held, all experts dim",
+            "12.5s 37 billion light as a slice of the whole",
+            "24.5s Two measures told apart: memory holds all 671 billion, work per token uses 37 billion"
+          ],
+          "motion": [],
+          "onScreen": [
+            "671B weights in total · 37B active per token · Source: DeepSeek-V3 Technical Report"
+          ],
+          "composition": "",
+          "purpose": "Have the viewer predict the active share, then reveal it",
+          "assumes": [
+            "a gate picks a few experts per token"
+          ],
+          "establishes": [
+            "DeepSeek V3: 671 billion weights, 37 billion per token, about one in eighteen",
+            "memory still holds all of them; work per token is far smaller"
+          ],
+          "link": "DeepSeek V3 is the model behind the next story, about what it cost to make.",
+          "keep": [
+            "Nothing shows the active number until the answer sentence",
+            "37 of 671 billion is shown as a part of the whole",
+            "Memory needed and work per token are told apart"
+          ],
+          "thumb": 0.41200000000000003,
+          "beats": [
+            [
+              0,
+              "One large block labelled 671 billion weights",
+              {
+                "part": "pi7m5ss",
+                "attend": "weights"
+              }
+            ],
+            [
+              5.3,
+              "A token waits at the gate",
+              {
+                "part": "pwgc8gz",
+                "attend": "gate"
+              }
+            ],
+            [
+              9.3,
+              "The block held, all experts dim",
+              {
+                "part": "psg5kkk",
+                "attend": "expert"
+              }
+            ],
+            [
+              12.5,
+              "37 billion light as a slice of the whole",
+              {
+                "part": "pvuncum",
+                "attend": "expert"
+              }
+            ],
+            [
+              24.5,
+              "Two measures told apart: memory holds all 671 billion, work per token uses 37 billion",
+              {
+                "part": "p1w0yv6",
+                "at": "end",
+                "attend": "expert"
+              }
+            ]
+          ],
+          "type": [
+            [
+              12.5,
+              "671B weights in total · 37B active per token · Source: DeepSeek-V3 Technical Report",
+              {
+                "part": "pvuncum"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "deepseek-origin",
+          "title": "DeepSeek: the budget question",
+          "short": "DeepSeek",
+          "start": 723.5,
+          "end": 746.5,
+          "category": "model",
+          "chapter": "efficiency",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pjgurc6",
+              "say": "DeepSeek is a Chinese lab in Hangzhou, funded by the hedge fund High-Flyer."
+            },
+            {
+              "id": "pf9bgc6",
+              "say": "Its question: what if a top model didn't need a top budget?"
+            },
+            {
+              "id": "pyxdgd2",
+              "say": "In January 2025 it released R1, a thinking model with open weights that, by DeepSeek's own report, rivalled OpenAI's thinking model on many maths and coding tests."
+            }
+          ],
+          "visuals": [
+            "0.0s DeepSeek's territory appears on the open-weight side",
+            "5.8s DeepSeek's question is held",
+            "22.5s R1 marked as thinking and open-weight, next to OpenAI's thinking model"
+          ],
+          "motion": [],
+          "onScreen": [
+            "R1 · Jan 2025 · Source: DeepSeek"
+          ],
+          "composition": "",
+          "purpose": "Place DeepSeek and R1",
+          "assumes": [
+            "thinking models",
+            "open-weight models"
+          ],
+          "establishes": [
+            "DeepSeek is a Hangzhou lab backed by High-Flyer",
+            "R1 (January 2025) is an open-weight thinking model that rivalled OpenAI's on many tests, by DeepSeek's report"
+          ],
+          "link": "Then DeepSeek published a cost figure, which the next scene shows.",
+          "keep": [
+            "DeepSeek sits on the open-weight side",
+            "The comparison is labelled as DeepSeek's own report"
+          ],
+          "thumb": 0.2956521739130435,
+          "beats": [
+            [
+              0,
+              "DeepSeek's territory appears on the open-weight side",
+              {
+                "part": "pjgurc6",
+                "attend": "map"
+              }
+            ],
+            [
+              5.8,
+              "DeepSeek's question is held",
+              {
+                "part": "pf9bgc6",
+                "attend": "map"
+              }
+            ],
+            [
+              22.5,
+              "R1 marked as thinking and open-weight, next to OpenAI's thinking model",
+              {
+                "part": "pyxdgd2",
+                "at": "end",
+                "attend": "model"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Map move",
+              {
+                "part": "pjgurc6"
+              }
+            ]
+          ],
+          "type": [
+            [
+              11.1,
+              "R1 · Jan 2025 · Source: DeepSeek",
+              {
+                "part": "pyxdgd2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "cost-claim",
+          "title": "5.6 million dollars",
+          "short": "Cost",
+          "start": 746.5,
+          "end": 757,
+          "category": "story",
+          "chapter": "efficiency",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pfeezlm",
+              "say": "Then came a number: about 5.6 million dollars to train."
+            },
+            {
+              "id": "pxra438",
+              "say": "OpenAI's boss had said training GPT-4 cost more than 100 million dollars."
+            }
+          ],
+          "visuals": [
+            "0.0s A small bar: about 5.6 million dollars",
+            "10.0s A much taller bar beside it: more than 100 million dollars"
+          ],
+          "motion": [],
+          "onScreen": [
+            "≈ $5.6M · Source: DeepSeek-V3 Technical Report",
+            "> $100M · Source: Sam Altman, 2023"
+          ],
+          "composition": "",
+          "purpose": "Show the headline cost figure against a known comparison",
+          "assumes": [
+            "DeepSeek V3 and R1"
+          ],
+          "establishes": [
+            "DeepSeek reported about 5.6 million dollars to train",
+            "OpenAI's boss had said GPT-4 cost more than 100 million"
+          ],
+          "link": "A figure that low raised a question about the company that sells the chips.",
+          "keep": [
+            "Both bars share one scale",
+            "Both figures carry source lines"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "A small bar: about 5.6 million dollars",
+              {
+                "part": "pfeezlm",
+                "attend": "training-run"
+              }
+            ],
+            [
+              10,
+              "A much taller bar beside it: more than 100 million dollars",
+              {
+                "part": "pxra438",
+                "at": "end",
+                "attend": "training-run"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "≈ $5.6M · Source: DeepSeek-V3 Technical Report",
+              {
+                "part": "pfeezlm"
+              }
+            ],
+            [
+              4.8,
+              "> $100M · Source: Sam Altman, 2023",
+              {
+                "part": "pxra438"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nvidia-drop",
+          "title": "The Nvidia day",
+          "short": "Nvidia",
+          "start": 757,
+          "end": 782,
+          "category": "story",
+          "chapter": "efficiency",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pkk3yg9",
+              "say": "Nvidia sells most of the chips these models are trained on."
+            },
+            {
+              "id": "pkvryhh",
+              "say": "If strong models suddenly need far fewer chips, what happens to Nvidia's value?"
+            },
+            {
+              "id": "pkryt1h",
+              "pause": "Nvidia's market value bar held unchanged",
+              "reason": "predict",
+              "seconds": 3
+            },
+            {
+              "id": "prmp7c1",
+              "say": "On 27 January 2025, Nvidia lost about 590 billion dollars of market value in one day: then the largest one-day loss for any US company."
+            }
+          ],
+          "visuals": [
+            "0.0s Nvidia's chips sit beneath many territories on the map",
+            "4.9s Nvidia's market value bar",
+            "10.7s The bar held unchanged",
+            "24.5s The bar drops by about 590 billion dollars, dated"
+          ],
+          "motion": [],
+          "onScreen": [
+            "27 Jan 2025 · −$590B in one day · Source and as-of line"
+          ],
+          "composition": "",
+          "purpose": "Have the viewer predict the market reaction, then show it",
+          "assumes": [
+            "stock values can fall sharply in a day",
+            "the low reported training cost"
+          ],
+          "establishes": [
+            "on 27 January 2025 Nvidia lost about 590 billion dollars in a day, then a record for a US company"
+          ],
+          "link": "The reaction rested on the 5.6 million figure, so the next scene checks what it covered.",
+          "keep": [
+            "The drop is hidden until the answer sentence",
+            "The date and about 590 billion dollars are readable"
+          ],
+          "thumb": 0.46799999999999997,
+          "beats": [
+            [
+              0,
+              "Nvidia's chips sit beneath many territories on the map",
+              {
+                "part": "pkk3yg9",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              4.9,
+              "Nvidia's market value bar",
+              {
+                "part": "pkvryhh",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              10.7,
+              "The bar held unchanged",
+              {
+                "part": "pkryt1h",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              24.5,
+              "The bar drops by about 590 billion dollars, dated",
+              {
+                "part": "prmp7c1",
+                "at": "end",
+                "attend": "nvidia-value"
+              }
+            ]
+          ],
+          "type": [
+            [
+              13.9,
+              "27 Jan 2025 · −$590B in one day · Source and as-of line",
+              {
+                "part": "prmp7c1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "cost-caveat",
+          "title": "What the 5.6 million covered",
+          "short": "Caveat",
+          "start": 782,
+          "end": 810,
+          "category": "story",
+          "chapter": "efficiency",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pvzbj9b",
+              "say": "Now look closely at that 5.6 million."
+            },
+            {
+              "id": "po3om0z",
+              "say": "DeepSeek's report says it covers only the final training run of V3, the base R1 was built on: 2.788 million chip-hours, priced at two dollars an hour."
+            },
+            {
+              "id": "prd6d63",
+              "say": "It leaves out the research and experiments before that run."
+            },
+            {
+              "id": "pzd9yhy",
+              "say": "So the efficiency was real, partly thanks to Mixture of Experts, but the headline was never the whole bill."
+            }
+          ],
+          "visuals": [
+            "0.0s The 5.6 million bar enlarges",
+            "3.1s The bar is labelled final run of V3: 2.788 million chip-hours × 2 dollars",
+            "15.1s Blocks for research and experiments appear outside the bar, with no number",
+            "27.5s The bar sits as one part of a larger, unmeasured bill; a small expert mark links back to the interlude"
+          ],
+          "motion": [],
+          "onScreen": [
+            "2.788M H800 chip-hours × $2 ≈ $5.6M · Source: DeepSeek-V3 Technical Report"
+          ],
+          "composition": "",
+          "purpose": "Give the honest caveat on the cost figure",
+          "assumes": [
+            "the 5.6 million figure",
+            "Mixture of Experts makes work per token small"
+          ],
+          "establishes": [
+            "the figure is only V3's final training run: 2.788 million chip-hours at two dollars an hour",
+            "it excludes earlier research and experiments"
+          ],
+          "link": "With the cost understood, DeepSeek's card can be filled.",
+          "keep": [
+            "The final run is one part of a larger effort",
+            "The arithmetic 2.788 million × 2 dollars ≈ 5.6 million is readable",
+            "The unmeasured parts carry no number"
+          ],
+          "thumb": 0.5750000000000001,
+          "beats": [
+            [
+              0,
+              "The 5.6 million bar enlarges",
+              {
+                "part": "pvzbj9b",
+                "attend": "training-run"
+              }
+            ],
+            [
+              3.1,
+              "The bar is labelled final run of V3: 2.788 million chip-hours × 2 dollars",
+              {
+                "part": "po3om0z",
+                "attend": "training-run"
+              }
+            ],
+            [
+              15.1,
+              "Blocks for research and experiments appear outside the bar, with no number",
+              {
+                "part": "prd6d63",
+                "attend": "training-run"
+              }
+            ],
+            [
+              27.5,
+              "The bar sits as one part of a larger, unmeasured bill; a small expert mark links back to the interlude",
+              {
+                "part": "pzd9yhy",
+                "at": "end",
+                "attend": "training-run"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3.1,
+              "2.788M H800 chip-hours × $2 ≈ $5.6M · Source: DeepSeek-V3 Technical Report",
+              {
+                "part": "po3om0z"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "deepseek-card",
+          "title": "The model card: DeepSeek",
+          "short": "Card",
+          "start": 810,
+          "end": 834,
+          "category": "model",
+          "chapter": "efficiency",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pkel9wj",
+              "say": "Maker: DeepSeek."
+            },
+            {
+              "id": "pz7e9i2",
+              "say": "Owned: the weights are free to download under a permissive license."
+            },
+            {
+              "id": "po0ndfl",
+              "say": "Strength: strong reasoning at a low price."
+            },
+            {
+              "id": "ps4v796",
+              "say": "Catch: its own app follows Chinese content rules, avoiding topics like Tiananmen Square, and by its own privacy policy stores your data in China."
+            },
+            {
+              "id": "pgte04p",
+              "say": "Best for: cheap reasoning, ideally run on your own hardware."
+            }
+          ],
+          "visuals": [
+            "0.0s Card: maker filled; owned",
+            "5.8s Strength filled",
+            "8.9s Catch filled",
+            "23.5s Best for filled; card docks on DeepSeek's territory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "DeepSeek · DeepSeek · Owned · Cheap reasoning · Content rules, data in China · Run it yourself"
+          ],
+          "composition": "",
+          "purpose": "Fill DeepSeek's card fairly",
+          "assumes": [
+            "the five-line card"
+          ],
+          "establishes": [
+            "DeepSeek: owned, strong cheap reasoning; its app follows Chinese content rules and stores data in China"
+          ],
+          "link": "DeepSeek was not the only Chinese lab to answer with open weights.",
+          "keep": [
+            "Same layout and field order as earlier cards",
+            "The catch names the app, not the downloaded weights"
+          ],
+          "thumb": 0.41250000000000003,
+          "beats": [
+            [
+              0,
+              "Card: maker filled; owned",
+              {
+                "part": "pkel9wj",
+                "attend": "model-card"
+              }
+            ],
+            [
+              5.8,
+              "Strength filled",
+              {
+                "part": "po0ndfl",
+                "attend": "model-card"
+              }
+            ],
+            [
+              8.9,
+              "Catch filled",
+              {
+                "part": "ps4v796",
+                "attend": "model-card"
+              }
+            ],
+            [
+              23.5,
+              "Best for filled; card docks on DeepSeek's territory",
+              {
+                "part": "pgte04p",
+                "at": "end",
+                "attend": "model-card"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Card reveal",
+              {
+                "part": "pkel9wj"
+              }
+            ]
+          ],
+          "type": [
+            [
+              19.6,
+              "DeepSeek · DeepSeek · Owned · Cheap reasoning · Content rules, data in China · Run it yourself",
+              {
+                "part": "pgte04p"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "chinese-wave",
+          "title": "The Chinese wave",
+          "short": "Qwen Kimi GLM",
+          "start": 834,
+          "end": 860,
+          "category": "model",
+          "chapter": "efficiency",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pg280yr",
+              "say": "DeepSeek wasn't alone; three more Chinese labs answered with open weights."
+            },
+            {
+              "id": "p6a6i8v",
+              "say": "Alibaba's Qwen comes as dozens of models, big and small, and has become one of the most popular bases for other people's models."
+            },
+            {
+              "id": "p0iee62",
+              "say": "Moonshot AI's Kimi made its name on very long documents."
+            },
+            {
+              "id": "pzzm679",
+              "say": "Zhipu's GLM grew out of Tsinghua University, and is aimed at coding and tool use."
+            }
+          ],
+          "visuals": [
+            "0.0s Three territories appear on the open-weight side",
+            "4.8s Qwen mini card; other projects branch from it",
+            "15.0s Kimi mini card; a long document stack",
+            "25.5s GLM mini card"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Qwen · Alibaba",
+            "Kimi · Moonshot AI",
+            "GLM · Zhipu"
+          ],
+          "composition": "",
+          "purpose": "Give Qwen, Kimi and GLM real coverage with mini cards",
+          "assumes": [
+            "open-weight models",
+            "DeepSeek's story"
+          ],
+          "establishes": [
+            "Qwen (Alibaba), Kimi (Moonshot AI), GLM (Zhipu) all publish open weights"
+          ],
+          "link": "What these labs share, and why they give weights away, comes next.",
+          "keep": [
+            "All three sit on the open-weight side",
+            "Each has a mini card with the same field order"
+          ],
+          "thumb": 0.6153846153846154,
+          "beats": [
+            [
+              0,
+              "Three territories appear on the open-weight side",
+              {
+                "part": "pg280yr",
+                "attend": "map"
+              }
+            ],
+            [
+              4.8,
+              "Qwen mini card; other projects branch from it",
+              {
+                "part": "p6a6i8v",
+                "attend": "model-card"
+              }
+            ],
+            [
+              15,
+              "Kimi mini card; a long document stack",
+              {
+                "part": "p0iee62",
+                "attend": "model-card"
+              }
+            ],
+            [
+              25.5,
+              "GLM mini card",
+              {
+                "part": "pzzm679",
+                "at": "end",
+                "attend": "model-card"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Map move",
+              {
+                "part": "pg280yr"
+              }
+            ]
+          ],
+          "type": [
+            [
+              4.8,
+              "Qwen · Alibaba",
+              {
+                "part": "p6a6i8v"
+              }
+            ],
+            [
+              15,
+              "Kimi · Moonshot AI",
+              {
+                "part": "p0iee62"
+              }
+            ],
+            [
+              19.4,
+              "GLM · Zhipu",
+              {
+                "part": "pzzm679"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "openness",
+          "title": "Openness as strategy",
+          "short": "Openness",
+          "start": 860,
+          "end": 878,
+          "category": "model",
+          "chapter": "efficiency",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pcps6vu",
+              "say": "Many of these models use Mixture of Experts, and all share DeepSeek's catch: hosted in China, they follow Chinese content rules."
+            },
+            {
+              "id": "pkeghf3",
+              "say": "The lesson: openness itself became a way to compete."
+            },
+            {
+              "id": "pp7mkeb",
+              "say": "But none of these models knows what happened this morning."
+            }
+          ],
+          "visuals": [
+            "0.0s Expert marks appear on several Chinese territories; the shared catch is added to each mini card",
+            "9.5s The open-weight side of the map now visibly fuller",
+            "17.5s A clock reading this morning, outside every territory"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Draw the shared catch and lesson, and set up the next blind spot",
+          "assumes": [
+            "the Chinese labs' mini cards",
+            "Mixture of Experts"
+          ],
+          "establishes": [
+            "many use Mixture of Experts; hosted versions follow Chinese content rules",
+            "openness became a way to compete"
+          ],
+          "link": "Owned or rented, these models share a blind spot about recent events, which answer engines exist to fix.",
+          "keep": [
+            "The open-weight side is now well filled",
+            "The shared catch appears on all three mini cards"
+          ],
+          "thumb": 0.5833333333333334,
+          "beats": [
+            [
+              0,
+              "Expert marks appear on several Chinese territories; the shared catch is added to each mini card",
+              {
+                "part": "pcps6vu",
+                "attend": "expert"
+              }
+            ],
+            [
+              9.5,
+              "The open-weight side of the map now visibly fuller",
+              {
+                "part": "pkeghf3",
+                "attend": "map"
+              }
+            ],
+            [
+              17.5,
+              "A clock reading this morning, outside every territory",
+              {
+                "part": "pp7mkeb",
+                "at": "end",
+                "attend": "model"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "training-cutoff",
+          "title": "The blind spot",
+          "short": "Cutoff",
+          "start": 878,
+          "end": 892.5,
+          "category": "concept",
+          "chapter": "answers",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pfh7qyg",
+              "say": "Every model so far has the same blind spot: it only knows what was in its training text."
+            },
+            {
+              "id": "po1fy4w",
+              "say": "Ask about last week, and it may guess, or confidently make something up."
+            }
+          ],
+          "visuals": [
+            "0.0s A model's knowledge ends at a cutoff line",
+            "14.0s A question about last week falls past the line; the answer is flagged as made up"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Introduce why models alone miss recent events",
+          "assumes": [
+            "models learn from training text"
+          ],
+          "establishes": [
+            "a model only knows its training text and may make things up about recent events"
+          ],
+          "link": "Perplexity was built around fixing that blind spot.",
+          "keep": [
+            "The question lands past the cutoff line",
+            "The made-up answer is marked as such"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "A model's knowledge ends at a cutoff line",
+              {
+                "part": "pfh7qyg",
+                "attend": "model"
+              }
+            ],
+            [
+              14,
+              "A question about last week falls past the line; the answer is flagged as made up",
+              {
+                "part": "po1fy4w",
+                "at": "end",
+                "attend": "model"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "retrieval",
+          "title": "Search first, then answer",
+          "short": "Retrieval",
+          "start": 892.5,
+          "end": 911,
+          "category": "concept",
+          "chapter": "answers",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pw79kyg",
+              "say": "Perplexity's question: what if every answer came with its sources?"
+            },
+            {
+              "id": "p0nq5xu",
+              "say": "It searches the web first, pulls the best pages into the model's context window, then writes the answer from them."
+            },
+            {
+              "id": "pje6yng",
+              "say": "Claims carry numbered links back to the pages they came from."
+            }
+          ],
+          "visuals": [
+            "0.0s Perplexity's territory appears",
+            "4.5s Web pages are fetched and placed inside the context window before any answer is written",
+            "18.0s The answer's claims carry numbered links to their pages"
+          ],
+          "motion": [],
+          "onScreen": [
+            "[1] [2] [3]"
+          ],
+          "composition": "",
+          "purpose": "Show retrieval feeding the context window",
+          "assumes": [
+            "the context window",
+            "the training blind spot"
+          ],
+          "establishes": [
+            "an answer engine fetches pages into the context window and cites them"
+          ],
+          "link": "So Perplexity is a different kind of product from a chatbot, as the next scene says.",
+          "keep": [
+            "Pages enter the context window before the answer is written",
+            "Each numbered link points to a specific page"
+          ],
+          "thumb": 0.2972972972972973,
+          "beats": [
+            [
+              0,
+              "Perplexity's territory appears",
+              {
+                "part": "pw79kyg",
+                "attend": "map"
+              }
+            ],
+            [
+              4.5,
+              "Web pages are fetched and placed inside the context window before any answer is written",
+              {
+                "part": "p0nq5xu",
+                "attend": "sources"
+              }
+            ],
+            [
+              18,
+              "The answer's claims carry numbered links to their pages",
+              {
+                "part": "pje6yng",
+                "at": "end",
+                "attend": "sources"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Map move",
+              {
+                "part": "pw79kyg"
+              }
+            ]
+          ],
+          "type": [
+            [
+              13.5,
+              "[1] [2] [3]",
+              {
+                "part": "pje6yng"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "answer-engine",
+          "title": "An answer engine, not a new model",
+          "short": "Answer engine",
+          "start": 911,
+          "end": 926.5,
+          "category": "model",
+          "chapter": "answers",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pe5gxhm",
+              "say": "So Perplexity is an answer engine: a search product built around models, including some from OpenAI and Anthropic."
+            },
+            {
+              "id": "pest8j3",
+              "say": "The search step is the difference, and ChatGPT, Gemini and Claude now offer search modes too."
+            }
+          ],
+          "visuals": [
+            "0.0s Perplexity opens to show several models inside, from other labs",
+            "15.0s The search step is highlighted; search toggles appear in three chat apps"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Answer engine"
+          ],
+          "composition": "",
+          "purpose": "Place Perplexity as a product around models and show search spreading",
+          "assumes": [
+            "app versus model",
+            "retrieval"
+          ],
+          "establishes": [
+            "Perplexity is a search product around models, including OpenAI's and Anthropic's",
+            "chat apps now offer search modes too"
+          ],
+          "link": "Perplexity's card records what the search step is good for and its limit.",
+          "keep": [
+            "Perplexity contains models from other labs",
+            "The search step is what is highlighted as the difference"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "Perplexity opens to show several models inside, from other labs",
+              {
+                "part": "pe5gxhm",
+                "attend": "app"
+              }
+            ],
+            [
+              15,
+              "The search step is highlighted; search toggles appear in three chat apps",
+              {
+                "part": "pest8j3",
+                "at": "end",
+                "attend": "sources"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Answer engine",
+              {
+                "part": "pe5gxhm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "perplexity-card",
+          "title": "The model card: Perplexity",
+          "short": "Card",
+          "start": 926.5,
+          "end": 942,
+          "category": "model",
+          "chapter": "answers",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p819kvb",
+              "say": "Maker: Perplexity."
+            },
+            {
+              "id": "pzg50i4",
+              "say": "Rented."
+            },
+            {
+              "id": "p4555z5",
+              "say": "Strength: current facts with sources you can check."
+            },
+            {
+              "id": "pmvh6yb",
+              "say": "Catch: a link shows where to check, not that the summary got it right."
+            },
+            {
+              "id": "p0z6pdl",
+              "say": "Best for: research where being up to date matters."
+            }
+          ],
+          "visuals": [
+            "0.0s Card: maker and rented filled",
+            "1.4s Strength filled",
+            "5.0s Catch filled",
+            "15.0s Best for filled; card docks"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Perplexity · Perplexity · Rented · Sourced, current facts · Check the source · Up-to-date research"
+          ],
+          "composition": "",
+          "purpose": "Fill Perplexity's card",
+          "assumes": [
+            "the five-line card"
+          ],
+          "establishes": [
+            "Perplexity: current sourced facts; a citation is not proof"
+          ],
+          "link": "Everything so far writes text; the same race runs in pictures and sound.",
+          "keep": [
+            "Same layout and field order as earlier cards"
+          ],
+          "thumb": 0.3870967741935484,
+          "beats": [
+            [
+              0,
+              "Card: maker and rented filled",
+              {
+                "part": "p819kvb",
+                "attend": "model-card"
+              }
+            ],
+            [
+              1.4,
+              "Strength filled",
+              {
+                "part": "p4555z5",
+                "attend": "model-card"
+              }
+            ],
+            [
+              5,
+              "Catch filled",
+              {
+                "part": "pmvh6yb",
+                "attend": "model-card"
+              }
+            ],
+            [
+              15,
+              "Best for filled; card docks",
+              {
+                "part": "p0z6pdl",
+                "at": "end",
+                "attend": "model-card"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Card reveal",
+              {
+                "part": "p819kvb"
+              }
+            ]
+          ],
+          "type": [
+            [
+              11.4,
+              "Perplexity · Perplexity · Rented · Sourced, current facts · Check the source · Up-to-date research",
+              {
+                "part": "p0z6pdl"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "beyond-text",
+          "title": "Beyond text",
+          "short": "Beyond",
+          "start": 942,
+          "end": 958,
+          "category": "concept",
+          "chapter": "beyond",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pgghumq",
+              "say": "Everything so far writes text."
+            },
+            {
+              "id": "pmq3xez",
+              "say": "The same race is running for pictures, video, voices and music."
+            },
+            {
+              "id": "pikoael",
+              "say": "Most image and video generators work differently: they start from random noise and clean it up, step by step."
+            }
+          ],
+          "visuals": [
+            "0.0s Four new regions open at the map's edge: images, video, voice, music",
+            "15.5s Random noise clears in steps into a finished picture"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show how image and video generators differ from text prediction",
+          "assumes": [
+            "text models predict tokens"
+          ],
+          "establishes": [
+            "most image and video generators start from noise and clean it up step by step"
+          ],
+          "link": "With that difference in mind, a quick look at the leaders in each kind.",
+          "keep": [
+            "The noise-to-picture steps are shown in order",
+            "The four regions are told apart"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "Four new regions open at the map's edge: images, video, voice, music",
+              {
+                "part": "pgghumq",
+                "attend": "map"
+              }
+            ],
+            [
+              15.5,
+              "Random noise clears in steps into a finished picture",
+              {
+                "part": "pikoael",
+                "at": "end",
+                "attend": "generated-image"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "montage",
+          "title": "One for each sense",
+          "short": "Montage",
+          "start": 958,
+          "end": 980,
+          "category": "model",
+          "chapter": "beyond",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pmvy0ae",
+              "say": "For images, Midjourney set the look, and ChatGPT and Gemini now draw too."
+            },
+            {
+              "id": "pbk4dqx",
+              "say": "For video, Google's Veo turns a sentence into a shot, with sound."
+            },
+            {
+              "id": "pea1baq",
+              "say": "For voice, ElevenLabs reads text aloud in natural voices."
+            },
+            {
+              "id": "pvetgbw",
+              "say": "For music, Suno writes whole songs, vocals included."
+            },
+            {
+              "id": "pqog6q0",
+              "pause": "one signature result per category plays",
+              "reason": "observe",
+              "seconds": 3
+            }
+          ],
+          "visuals": [
+            "0.0s One striking image",
+            "5.8s One short video shot with sound",
+            "11.2s A voice waveform reading a line",
+            "15.2s A song's waveform with lyrics",
+            "18.8s All four results held together"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Images · Midjourney",
+            "Video · Veo",
+            "Voice · ElevenLabs",
+            "Music · Suno"
+          ],
+          "composition": "",
+          "purpose": "Name one leader per category with one signature result",
+          "assumes": [
+            "generators make images, video, voice and music"
+          ],
+          "establishes": [
+            "leaders: Midjourney, Veo, ElevenLabs, Suno"
+          ],
+          "link": "Different as they look, these share a building block with the chatbots, which leads back to the root line.",
+          "keep": [
+            "One result per category, each labelled with its maker",
+            "Tool names come from the render-day data file"
+          ],
+          "thumb": 0.5545454545454546,
+          "beats": [
+            [
+              0,
+              "One striking image",
+              {
+                "part": "pmvy0ae",
+                "attend": "generated-image"
+              }
+            ],
+            [
+              5.8,
+              "One short video shot with sound",
+              {
+                "part": "pbk4dqx",
+                "attend": "generated-image"
+              }
+            ],
+            [
+              11.2,
+              "A voice waveform reading a line",
+              {
+                "part": "pea1baq",
+                "attend": "generated-image"
+              }
+            ],
+            [
+              15.2,
+              "A song's waveform with lyrics",
+              {
+                "part": "pvetgbw",
+                "attend": "generated-image"
+              }
+            ],
+            [
+              18.8,
+              "All four results held together",
+              {
+                "part": "pqog6q0",
+                "attend": "map"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Images · Midjourney",
+              {
+                "part": "pmvy0ae"
+              }
+            ],
+            [
+              5.8,
+              "Video · Veo",
+              {
+                "part": "pbk4dqx"
+              }
+            ],
+            [
+              11.2,
+              "Voice · ElevenLabs",
+              {
+                "part": "pea1baq"
+              }
+            ],
+            [
+              15.2,
+              "Music · Suno",
+              {
+                "part": "pvetgbw"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "shared-block",
+          "title": "The same building block",
+          "short": "Shared",
+          "start": 980,
+          "end": 993.5,
+          "category": "payoff",
+          "chapter": "beyond",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pdda35d",
+              "say": "Even here, many of the newest generators use the same building block as the chatbots inside."
+            },
+            {
+              "id": "pn5wglb",
+              "say": "That block is the line that's been running under this map all along."
+            }
+          ],
+          "visuals": [
+            "0.0s Inside a generator, one block takes the amber accent",
+            "13.0s The faint root line beneath the map is drawn toward that block"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Connect generators back to the root line",
+          "assumes": [
+            "the faint root line"
+          ],
+          "establishes": [
+            "many new generators use the same building block as the chatbots"
+          ],
+          "link": "That shared block is what the whole map has in common, which the reveal now shows.",
+          "keep": [
+            "The root line is still unnamed",
+            "The amber block is the same colour as the root line"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "Inside a generator, one block takes the amber accent",
+              {
+                "part": "pdda35d",
+                "attend": "root-line"
+              }
+            ],
+            [
+              13,
+              "The faint root line beneath the map is drawn toward that block",
+              {
+                "part": "pn5wglb",
+                "at": "end",
+                "attend": "root-line"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "map-complete",
+          "title": "The whole map",
+          "short": "Whole map",
+          "start": 993.5,
+          "end": 1011,
+          "category": "payoff",
+          "chapter": "reveal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p2qoqmw",
+              "say": "Here's everything, on one map."
+            },
+            {
+              "id": "pe2pv90",
+              "say": "Rented territory on one side, open-weight on the other, though OpenAI and Google also publish some smaller open-weight models."
+            },
+            {
+              "id": "p3ykhvq",
+              "say": "So what do all of them share?"
+            },
+            {
+              "id": "p0cq2w8",
+              "pause": "the complete map held, root line still faint",
+              "reason": "predict",
+              "seconds": 3
+            }
+          ],
+          "visuals": [
+            "0.0s Pull back: the complete map with every territory and card",
+            "2.3s The border highlighted; small open-weight outposts appear on OpenAI's and Google's territories",
+            "11.0s The question held over the map",
+            "14.2s The complete map held; the root line stays faint"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Reassemble the whole and ask what it shares",
+          "assumes": [
+            "every territory and card"
+          ],
+          "establishes": [
+            "the map is complete, rented on one side, open-weight on the other",
+            "OpenAI and Google also publish smaller open-weight models"
+          ],
+          "link": "The answer to what they share is a single paper, named next.",
+          "keep": [
+            "Every territory from the video is in view",
+            "The root line stays faint and unnamed until the next scene",
+            "The rented and open-weight sides are told apart"
+          ],
+          "thumb": 0.6857142857142857,
+          "beats": [
+            [
+              0,
+              "Pull back: the complete map with every territory and card",
+              {
+                "part": "p2qoqmw",
+                "attend": "map"
+              }
+            ],
+            [
+              2.3,
+              "The border highlighted; small open-weight outposts appear on OpenAI's and Google's territories",
+              {
+                "part": "pe2pv90",
+                "attend": "map"
+              }
+            ],
+            [
+              11,
+              "The question held over the map",
+              {
+                "part": "p3ykhvq",
+                "attend": "map"
+              }
+            ],
+            [
+              14.2,
+              "The complete map held; the root line stays faint",
+              {
+                "part": "p0cq2w8",
+                "attend": "map"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "Map move",
+              {
+                "part": "p2qoqmw"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "root-ignites",
+          "title": "Attention Is All You Need",
+          "short": "The paper",
+          "start": 1011,
+          "end": 1032.5,
+          "category": "payoff",
+          "chapter": "reveal",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p14v4r1",
+              "say": "In 2017, eight researchers at Google published a paper called 'Attention Is All You Need'."
+            },
+            {
+              "id": "ptp9gji",
+              "say": "It introduced the Transformer: the T in GPT, and the design under Claude, Gemini, Llama, DeepSeek, Qwen and almost everything on this map."
+            },
+            {
+              "id": "plv1aa6",
+              "pause": "the root line lights and joins every territory",
+              "reason": "observe",
+              "seconds": 4
+            }
+          ],
+          "visuals": [
+            "0.0s The paper's title and 2017 date appear at the root's origin, on Google's territory, with eight author marks",
+            "6.8s The amber root line begins to light from the paper outward",
+            "17.2s The lit root line reaches and joins every territory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Attention Is All You Need · 2017 · Vaswani et al.",
+            "Transformer"
+          ],
+          "composition": "",
+          "purpose": "Name the root: the 2017 Transformer paper",
+          "assumes": [
+            "the T in GPT is Transformer",
+            "the faint root line"
+          ],
+          "establishes": [
+            "eight Google researchers published 'Attention Is All You Need' in 2017",
+            "it introduced the Transformer, under almost every model on the map"
+          ],
+          "link": "The paper's title names its key idea, attention, which the next scene shows on the running example.",
+          "keep": [
+            "The paper sits on Google's territory",
+            "Eight authors are counted",
+            "Every territory ends up joined by the lit root line"
+          ],
+          "thumb": 0.36279069767441857,
+          "beats": [
+            [
+              0,
+              "The paper's title and 2017 date appear at the root's origin, on Google's territory, with eight author marks",
+              {
+                "part": "p14v4r1",
+                "attend": "root-line"
+              }
+            ],
+            [
+              6.8,
+              "The amber root line begins to light from the paper outward",
+              {
+                "part": "ptp9gji",
+                "attend": "root-line"
+              }
+            ],
+            [
+              17.2,
+              "The lit root line reaches and joins every territory",
+              {
+                "part": "plv1aa6",
+                "attend": "root-line"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              6.8,
+              "Root-line tone, now full, under the building score",
+              {
+                "part": "ptp9gji"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Attention Is All You Need · 2017 · Vaswani et al.",
+              {
+                "part": "p14v4r1"
+              }
+            ],
+            [
+              6.8,
+              "Transformer",
+              {
+                "part": "ptp9gji"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "attention",
+          "title": "What attention does",
+          "short": "Attention",
+          "start": 1032.5,
+          "end": 1059,
+          "category": "concept",
+          "chapter": "reveal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pv1cdki",
+              "say": "Its key idea is attention."
+            },
+            {
+              "id": "peh10ml",
+              "say": "For every token, the model weighs every earlier token and decides which ones matter most."
+            },
+            {
+              "id": "psii7re",
+              "say": "To continue 'The capital of France is', 'capital' and 'France' matter most, and 'Paris' follows."
+            },
+            {
+              "id": "pfli84d",
+              "say": "And in training, it handles all the tokens at once, not one by one, so it could learn from far more text across many chips."
+            }
+          ],
+          "visuals": [
+            "0.0s The night view returns with the five tokens",
+            "2.2s Links of varying strength run from the next slot back to each earlier token",
+            "8.8s The links to 'capital' and 'France' are strongest; 'Paris' fills the slot",
+            "26.0s Many sentences processed side by side across many chips at once"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Attention"
+          ],
+          "composition": "",
+          "purpose": "Show attention on the running example and why it scaled",
+          "assumes": [
+            "next-token prediction",
+            "the running example"
+          ],
+          "establishes": [
+            "attention weighs earlier tokens by how much they matter",
+            "in training the Transformer handles all tokens at once, so it could train on far more text"
+          ],
+          "link": "That design is the shared root, and the next scene says what each lab did with it.",
+          "keep": [
+            "Links run only back to earlier tokens",
+            "'capital' and 'France' carry the strongest links",
+            "The running example matches the primer exactly"
+          ],
+          "thumb": 0.369811320754717,
+          "beats": [
+            [
+              0,
+              "The night view returns with the five tokens",
+              {
+                "part": "pv1cdki",
+                "attend": "token"
+              }
+            ],
+            [
+              2.2,
+              "Links of varying strength run from the next slot back to each earlier token",
+              {
+                "part": "peh10ml",
+                "attend": "token"
+              }
+            ],
+            [
+              8.8,
+              "The links to 'capital' and 'France' are strongest; 'Paris' fills the slot",
+              {
+                "part": "psii7re",
+                "attend": "token"
+              }
+            ],
+            [
+              26,
+              "Many sentences processed side by side across many chips at once",
+              {
+                "part": "pfli84d",
+                "at": "end",
+                "attend": "token"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Attention",
+              {
+                "part": "pv1cdki"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "one-design",
+          "title": "One design, many answers",
+          "short": "Relatives",
+          "start": 1059,
+          "end": 1076,
+          "category": "payoff",
+          "chapter": "reveal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ptzb0qo",
+              "say": "That's Google's odd history: it invented the design, and OpenAI built the hit chatbot on top of it."
+            },
+            {
+              "id": "pkw9915",
+              "say": "Every lab on this map took that same design and asked a different question about the model before it."
+            }
+          ],
+          "visuals": [
+            "0.0s The sealed marker on Google's territory opens onto the paper; the lit line runs to OpenAI's territory",
+            "16.5s Each territory's question appears along the lit line, in the order met"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Resolve Google's odd history and state how the models relate",
+          "assumes": [
+            "the Transformer came from Google",
+            "OpenAI shipped ChatGPT first"
+          ],
+          "establishes": [
+            "Google invented the design and OpenAI built the hit chatbot on it",
+            "every lab answered a different question about the model before"
+          ],
+          "link": "Knowing how they relate, the last question is which one to reach for.",
+          "keep": [
+            "The line runs from Google's paper to OpenAI",
+            "Every lab's question is readable along the lit line"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "The sealed marker on Google's territory opens onto the paper; the lit line runs to OpenAI's territory",
+              {
+                "part": "ptzb0qo",
+                "attend": "root-line"
+              }
+            ],
+            [
+              16.5,
+              "Each territory's question appears along the lit line, in the order met",
+              {
+                "part": "pkw9915",
+                "at": "end",
+                "attend": "root-line"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "router-own",
+          "title": "First question: own it?",
+          "short": "Own",
+          "start": 1076,
+          "end": 1095,
+          "category": "apply",
+          "chapter": "router",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pnbqwns",
+              "say": "So which should you reach for?"
+            },
+            {
+              "id": "pc6q1kp",
+              "say": "Ask three questions in order."
+            },
+            {
+              "id": "peb4ghl",
+              "say": "One: must it run on your own machines, or must your data stay in-house?"
+            },
+            {
+              "id": "pf1onv6",
+              "say": "Then own it: an open-weight model like Llama, Mistral, DeepSeek or Qwen, once you've read the license."
+            }
+          ],
+          "visuals": [
+            "0.0s The router starts empty, with three questions in order",
+            "5.0s The first question lights",
+            "18.5s Its yes branch leads to the open-weight side, with a license mark"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Own it?"
+          ],
+          "composition": "",
+          "purpose": "Start the router with the ownership branch",
+          "assumes": [
+            "rented versus open-weight",
+            "the Llama license"
+          ],
+          "establishes": [
+            "if it must run on your machines or data must stay in, use an open-weight model and read the license"
+          ],
+          "link": "If you don't need to own it, the next question is whether you need fresh sources.",
+          "keep": [
+            "The three questions are in a fixed order",
+            "The own branch points to open-weight models with a license mark"
+          ],
+          "thumb": 0.3157894736842105,
+          "beats": [
+            [
+              0,
+              "The router starts empty, with three questions in order",
+              {
+                "part": "pnbqwns",
+                "attend": "router"
+              }
+            ],
+            [
+              5,
+              "The first question lights",
+              {
+                "part": "peb4ghl",
+                "attend": "router"
+              }
+            ],
+            [
+              18.5,
+              "Its yes branch leads to the open-weight side, with a license mark",
+              {
+                "part": "pf1onv6",
+                "at": "end",
+                "attend": "router"
+              }
+            ]
+          ],
+          "type": [
+            [
+              5,
+              "Own it?",
+              {
+                "part": "peb4ghl"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "router-search",
+          "title": "Second question: search?",
+          "short": "Search",
+          "start": 1095,
+          "end": 1105,
+          "category": "apply",
+          "chapter": "router",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pvgt17v",
+              "say": "Two: do you need current facts with sources?"
+            },
+            {
+              "id": "pye02vh",
+              "say": "Then search: Perplexity, or your chatbot's search mode, and click the sources."
+            }
+          ],
+          "visuals": [
+            "0.0s The second question lights",
+            "9.5s Its yes branch leads to Perplexity and to search modes"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Search?"
+          ],
+          "composition": "",
+          "purpose": "Add the search branch",
+          "assumes": [
+            "retrieval and citations"
+          ],
+          "establishes": [
+            "for current facts with sources, use an answer engine or a search mode"
+          ],
+          "link": "If you need neither, you're here to chat, and the task picks the engine.",
+          "keep": [
+            "The own branch stays in view while search is added"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "The second question lights",
+              {
+                "part": "pvgt17v",
+                "attend": "router"
+              }
+            ],
+            [
+              9.5,
+              "Its yes branch leads to Perplexity and to search modes",
+              {
+                "part": "pye02vh",
+                "at": "end",
+                "attend": "router"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Search?",
+              {
+                "part": "pvgt17v"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "router-chat",
+          "title": "Third: chat, by task",
+          "short": "Chat",
+          "start": 1105,
+          "end": 1139,
+          "category": "apply",
+          "chapter": "router",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pi3d3un",
+              "say": "Three: otherwise, you're here to chat, and the task picks the engine."
+            },
+            {
+              "id": "pq4zq8i",
+              "say": "Long documents, careful writing or code: Claude."
+            },
+            {
+              "id": "p1w61he",
+              "say": "Video, very long inputs, or your Google files: Gemini."
+            },
+            {
+              "id": "pj1qrt7",
+              "say": "Work already in Word, Outlook or Teams: Copilot."
+            },
+            {
+              "id": "py3k593",
+              "say": "What X is saying right now: Grok, checked elsewhere."
+            },
+            {
+              "id": "p4zlgzl",
+              "say": "Still not sure: ChatGPT, the all-rounder."
+            },
+            {
+              "id": "pob5hj7",
+              "say": "And for hard maths or multi-step problems, switch on a thinking model, in whichever family you use."
+            },
+            {
+              "id": "p3za3co",
+              "pause": "the complete router held",
+              "reason": "read",
+              "seconds": 4
+            }
+          ],
+          "visuals": [
+            "0.0s The chat branch opens",
+            "5.3s Claude leaf added",
+            "8.3s Gemini leaf added",
+            "12.3s Copilot leaf added",
+            "15.8s Grok leaf added",
+            "19.7s ChatGPT leaf added",
+            "22.3s A thinking-model switch spans every leaf",
+            "29.8s The complete router held"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Chat?"
+          ],
+          "composition": "",
+          "purpose": "Complete the router and hold it for the screenshot",
+          "assumes": [
+            "each model card's best-for line",
+            "thinking models"
+          ],
+          "establishes": [
+            "the chat branch by task",
+            "use a thinking model for hard multi-step problems"
+          ],
+          "link": "Now the viewer tests the whole idea on a chatbot they've never seen.",
+          "keep": [
+            "Each leaf matches the best-for line on that model's card",
+            "All three branches readable at once during the hold",
+            "The router uses family names only, no version numbers"
+          ],
+          "thumb": 0.49411764705882355,
+          "beats": [
+            [
+              0,
+              "The chat branch opens",
+              {
+                "part": "pi3d3un",
+                "attend": "router"
+              }
+            ],
+            [
+              5.3,
+              "Claude leaf added",
+              {
+                "part": "pq4zq8i",
+                "attend": "router"
+              }
+            ],
+            [
+              8.3,
+              "Gemini leaf added",
+              {
+                "part": "p1w61he",
+                "attend": "router"
+              }
+            ],
+            [
+              12.3,
+              "Copilot leaf added",
+              {
+                "part": "pj1qrt7",
+                "attend": "router"
+              }
+            ],
+            [
+              15.8,
+              "Grok leaf added",
+              {
+                "part": "py3k593",
+                "attend": "router"
+              }
+            ],
+            [
+              19.7,
+              "ChatGPT leaf added",
+              {
+                "part": "p4zlgzl",
+                "attend": "router"
+              }
+            ],
+            [
+              22.3,
+              "A thinking-model switch spans every leaf",
+              {
+                "part": "pob5hj7",
+                "attend": "router"
+              }
+            ],
+            [
+              29.8,
+              "The complete router held",
+              {
+                "part": "p3za3co",
+                "attend": "router"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Chat?",
+              {
+                "part": "pi3d3un"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "changed-case",
+          "title": "Built on Llama",
+          "short": "Your turn",
+          "start": 1139,
+          "end": 1179,
+          "category": "apply",
+          "chapter": "router",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pau74k7",
+              "say": "Now one you work out yourself."
+            },
+            {
+              "id": "pve05o5",
+              "say": "Tomorrow a new chatbot launches, and its website says: built on Llama."
+            },
+            {
+              "id": "pnl5gvd",
+              "say": "Before you try it, what do you already know?"
+            },
+            {
+              "id": "pz2rrj2",
+              "pause": "the new chatbot's blank model card held",
+              "reason": "predict",
+              "seconds": 5
+            },
+            {
+              "id": "p3j47nz",
+              "say": "It's a new car, not a new engine: the engine is Meta's."
+            },
+            {
+              "id": "pqegkzj",
+              "say": "Because Llama is open-weight, the company can run it on its own computers, but only under Meta's license."
+            },
+            {
+              "id": "pw46h9y",
+              "say": "It won't know today's news unless the app adds a search step."
+            },
+            {
+              "id": "ptfj3gg",
+              "say": "And underneath, it's a Transformer, predicting one token at a time."
+            }
+          ],
+          "visuals": [
+            "0.0s A new, unnamed app appears off the map",
+            "2.6s Its website line: built on Llama",
+            "7.8s A blank model card beside it",
+            "11.7s The blank card held",
+            "17.0s The app opens to show Meta's Llama engine",
+            "22.2s Weights on the company's own computers, license attached",
+            "30.0s A cutoff line, with an optional search step drawn dotted",
+            "39.5s The lit root line reaches the new chatbot"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Built on Llama"
+          ],
+          "composition": "",
+          "purpose": "The changed case: apply the spine to a new chatbot not shown before",
+          "assumes": [
+            "app versus model",
+            "open-weight and the Llama license",
+            "the training blind spot and retrieval",
+            "the Transformer"
+          ],
+          "establishes": [
+            "the viewer can place an unseen product from one line of information"
+          ],
+          "link": "That reasoning is the answer to the opening question, which the close states.",
+          "keep": [
+            "The card stays blank until the first answer sentence",
+            "Each answer adds one line to the new chatbot's card",
+            "The search step is shown as optional, not present"
+          ],
+          "thumb": 0.45,
+          "beats": [
+            [
+              0,
+              "A new, unnamed app appears off the map",
+              {
+                "part": "pau74k7",
+                "attend": "new-chatbot"
+              }
+            ],
+            [
+              2.6,
+              "Its website line: built on Llama",
+              {
+                "part": "pve05o5",
+                "attend": "new-chatbot"
+              }
+            ],
+            [
+              7.8,
+              "A blank model card beside it",
+              {
+                "part": "pnl5gvd",
+                "attend": "model-card"
+              }
+            ],
+            [
+              11.7,
+              "The blank card held",
+              {
+                "part": "pz2rrj2",
+                "attend": "model-card"
+              }
+            ],
+            [
+              17,
+              "The app opens to show Meta's Llama engine",
+              {
+                "part": "p3j47nz",
+                "attend": "model"
+              }
+            ],
+            [
+              22.2,
+              "Weights on the company's own computers, license attached",
+              {
+                "part": "pqegkzj",
+                "attend": "license"
+              }
+            ],
+            [
+              30,
+              "A cutoff line, with an optional search step drawn dotted",
+              {
+                "part": "pw46h9y",
+                "attend": "sources"
+              }
+            ],
+            [
+              39.5,
+              "The lit root line reaches the new chatbot",
+              {
+                "part": "ptfj3gg",
+                "at": "end",
+                "attend": "root-line"
+              }
+            ]
+          ],
+          "type": [
+            [
+              2.6,
+              "Built on Llama",
+              {
+                "part": "pve05o5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "close",
+          "title": "The answer",
+          "short": "Answer",
+          "start": 1179,
+          "end": 1202.5,
+          "category": "frame",
+          "chapter": "out",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pnbu3bp",
+              "say": "So, how are all these models related?"
+            },
+            {
+              "id": "pn7tkwo",
+              "say": "They're relatives: one 2017 Google design, built on by different labs, each answering a question about the model before."
+            },
+            {
+              "id": "psz7z9n",
+              "say": "And which should you reach for?"
+            },
+            {
+              "id": "pn4japb",
+              "say": "Decide whether you need to own it, search with it or chat with it, then let the task pick the engine."
+            }
+          ],
+          "visuals": [
+            "0.0s The complete map with the lit root line",
+            "3.1s The root line pulses once from the paper through every territory",
+            "14.2s The router appears over the map: own, search, chat"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Restate the opening question and answer it over the whole picture",
+          "assumes": [
+            "the whole map, the root line and the router"
+          ],
+          "establishes": [
+            "the models are relatives of one 2017 design",
+            "choose by own, search or chat, then by task"
+          ],
+          "link": "The film ends by handing the router question to the viewer.",
+          "keep": [
+            "The whole map, the lit root line and the router are in view together",
+            "No new name or fact appears"
+          ],
+          "thumb": 0.17446808510638295,
+          "beats": [
+            [
+              0,
+              "The complete map with the lit root line",
+              {
+                "part": "pnbu3bp",
+                "attend": "map"
+              }
+            ],
+            [
+              3.1,
+              "The root line pulses once from the paper through every territory",
+              {
+                "part": "pn7tkwo",
+                "attend": "root-line"
+              }
+            ],
+            [
+              14.2,
+              "The router appears over the map: own, search, chat",
+              {
+                "part": "psz7z9n",
+                "at": "end",
+                "attend": "router"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "end-card",
+          "title": "Your turn",
+          "short": "End",
+          "start": 1202.5,
+          "end": 1209,
+          "category": "frame",
+          "chapter": "out",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ppi8pe7",
+              "say": "Which one do you reach for first?"
+            },
+            {
+              "id": "pe8fnbx",
+              "say": "Tell us in the comments."
+            }
+          ],
+          "visuals": [
+            "3.8s End card with the router image and the prompt"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Which model do you route to first?"
+          ],
+          "composition": "",
+          "purpose": "Close with the discussion prompt",
+          "assumes": [
+            "the router"
+          ],
+          "establishes": [
+            "the viewer's own routing choice as the discussion prompt"
+          ],
+          "link": "End of film.",
+          "keep": [
+            "The router image is readable on the end card"
+          ],
+          "thumb": 0.7384615384615384,
+          "beats": [
+            [
+              3.8,
+              "End card with the router image and the prompt",
+              {
+                "part": "ppi8pe7",
+                "at": "end",
+                "attend": "router"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Which model do you route to first?",
+              {
+                "part": "ppi8pe7"
+              }
+            ]
+          ]
+        }
+      ],
+      "guidance": {
+        "prompt": 6,
+        "hash": "a310c2821f40",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "at": 1791826653084,
+        "cost": 1.6843879999999998
+      }
+    }
+  ]
+}
