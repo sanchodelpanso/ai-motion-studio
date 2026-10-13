@@ -1953,4 +1953,10 @@ export const RU: Record<string, string> = {
   "Compare on the test card": "Сравнение на тестовой карточке",
   "looks · hover a row to play it in every look": "стилей · наведите на строку, чтобы воспроизвести её во всех стилях",
   "Not drawn in this look": "Не нарисовано в этом стиле",
+  "3D features": "3D-функции",
+  "Off: only the 2D workflow shows. Nothing is deleted.": "Выключено: показывается только 2D. Ничего не удаляется.",
+  "Off: the 3D sequence, 3D look tests, Blender showcases, 3D views and exports and the WebGL renderer are hidden, and using a library look no longer copies its 3D files into the video. Nothing made in 3D is deleted.": "Выключено: 3D-секвенция, 3D-тесты стиля, витрины в Blender, 3D-виды и экспорт, а также рендерер WebGL скрыты, и стиль из библиотеки больше не копирует свои 3D-файлы в видео. Ничего сделанного в 3D не удаляется.",
+  "The look the video is produced in. Choose or write one, try it in 2D on this video's scenes, then produce it in the 2D animatic tab. The mock stays as it is: it is the blocking.": "Стиль, в котором делается видео. Выберите или напишите его, попробуйте в 2D на сценах этого видео, затем сделайте видео во вкладке 2D-аниматика. Макет остаётся как есть: это раскладка.",
+  "Rendered frame by frame on this computer's GPU, then saved as an MP4.": "Рендерится кадр за кадром на GPU этого компьютера и сохраняется в MP4.",
+  "Write one from a description of the video, or import a storyboard JSON file: the plan for a video, scene by scene, with timing, narration, camera, visuals and motion.": "Напишите её по описанию видео или импортируйте JSON-файл раскадровки: план видео сцена за сценой, с таймингом, текстом, камерой, визуалом и движением.",
 };

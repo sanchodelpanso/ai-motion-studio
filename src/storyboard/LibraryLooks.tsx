@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import BoardLook from '../looks/BoardLook.tsx';
 import DeckLook from '../looks/DeckLook.tsx';
 import { currentVersion, libraryApi, showcaseDoc, type LibraryLook, type LibraryLookSummary } from '../looks/library.ts';
+import { show3d } from './features.ts';
 import { useEngine } from './engine.tsx';
 import { drawSketch, FRAME_H, FRAME_W } from './sketches/index.ts';
 import type { StoryboardDoc } from './types.ts';
@@ -75,7 +76,7 @@ export default function LibraryLooks({ doc, onRefresh, onUsed }: { doc: Storyboa
             </a>
             <div className="library-meta">
               <strong>{l.name}</strong>
-              <span className="hint">{l.version}{l.stills.length ? ' · 3D' : l.drawn ? ' · 2D' : ''}{using?.look === l.id ? ` · in use (${using.version})` : ''}</span>
+              <span className="hint">{l.version}{l.stills.length && show3d() ? ' · 3D' : l.drawn ? ' · 2D' : ''}{using?.look === l.id ? ` · in use (${using.version})` : ''}</span>
             </div>
             <button type="button" className={using?.look === l.id && using.version === l.version ? 'quiet' : 'go'} disabled={!!busy} onClick={() => use(l)}>
               {busy === l.id ? tr('Using…') : using?.look === l.id && using.version === l.version ? tr('Use again') : tr('Use this look')}

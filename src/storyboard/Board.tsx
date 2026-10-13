@@ -11,7 +11,8 @@ import { SceneRenderer } from '../render/SceneRenderer.ts';
 import { trackVersion, voiceUrl } from '../voice/api.ts';
 import { useSoundStatus, type SoundKind } from '../sound/state.ts';
 import { Cell, Chips, Section } from './Sections.tsx';
-import { PanelToggle, SceneStrip, SidePanel, ViewToolbar, WorkspaceRail, WORKSPACES, type Workspace } from './Navigation.tsx';
+import { PanelToggle, SceneStrip, SidePanel, ViewToolbar, WorkspaceRail, WORKSPACES, shownWorkspaces, type Workspace } from './Navigation.tsx';
+import { show3d } from './features.ts';
 import AnimaticPanel, { sketchSceneStatuses, useSketch } from './AnimaticPanel.tsx';
 import { Look2DTries, lookSceneStatuses, useLook2D } from './Look2D.tsx';
 import { AnimaticScene, AnimaticTechnical, BUILD_ICON, BuildPanel, ChooseLook, LookChip, LookPanel, SceneBuildPanel, SceneComments, scenesLeft, VisualLanguagePanel } from './Animatic2D.tsx';
@@ -45,6 +46,8 @@ import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } fro
 import { changedSinceDrawn } from './staleness.ts';
 import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 
+/** The 3D features, on unless turned off in Settings (which reloads the page). */
+const ON_3D = show3d();
 /** What the frame shows: the 2D animatic, the 3D shot, or both split by a wipe. */
 type View = 'sketch' | 'look' | '3d' | 'compare';
 const VIEW_KEY = 'cs-motion.storyboard.view';
@@ -58,12 +61,13 @@ const SEQUENCE_VIEWS = [
   { id: 'blender', label: tr('Whole video in Blender') },
 ] as const;
 type SequenceView = typeof SEQUENCE_VIEWS[number]['id'];
-const LOOK_VIEWS = [
+const ALL_LOOK_VIEWS = [
   { id: 'direction', label: tr('Art direction') },
   { id: '2d', label: tr('In 2D') },
   { id: '3d', label: tr('In 3D') },
 ] as const;
-type LookView = typeof LOOK_VIEWS[number]['id'];
+type LookView = typeof ALL_LOOK_VIEWS[number]['id'];
+const LOOK_VIEWS = ALL_LOOK_VIEWS.filter(v => ON_3D || v.id !== '3d');
 /** Icons for the side panels the workspaces open from their toolbars. */
 /** The Editor is where the video is watched and cut: View plays and scrubs it, Edit changes the cut. */
 type EditorMode = 'view' | 'edit';
@@ -77,12 +81,13 @@ const TRACKS_KEY = 'cs-motion.storyboard.tracks';
 /** The audio tracks the preview can play, each on or off. */
 type AudioTrack = 'voice' | SoundKind;
 const AUDIO_TRACKS: { id: AudioTrack; label: string }[] = [{ id: 'voice', label: tr('Voice-over') }, { id: 'music', label: tr('Music') }, { id: 'effects', label: tr('Effects') }];
-const VIEWS: { id: View; label: string; title: string }[] = [
+const ALL_VIEWS: { id: View; label: string; title: string }[] = [
   { id: 'sketch', label: tr('Sketch'), title: 'The sketch: the mock every look is drawn from' },
   { id: 'look', label: '2D', title: 'The 2D in the look it is produced in; scenes not drawn in it yet play their sketch' },
   { id: '3d', label: '3D', title: 'The built 3D shot, where there is one' },
   { id: 'compare', label: tr('Compare'), title: '2D on the left, 3D on the right: drag the divider' },
 ];
+const VIEWS = ALL_VIEWS.filter(v => ON_3D || (v.id !== '3d' && v.id !== 'compare'));
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 /** Which audio tracks the preview plays: a dropdown of checkboxes, one to a track. */
@@ -131,7 +136,7 @@ interface Props {
 }
 
 export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Props) {
-  const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', 'editor', v => WORKSPACES.some(w => w.id === v));
+  const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', 'editor', v => shownWorkspaces().some(w => w.id === v));
   /** The Editor plays the video (View) or changes its cut (Edit); the choice is remembered on this computer. */
   const [editorMode, setEditorMode] = useUIState<EditorMode>('', 'editor.mode', 'view', v => EDITOR_MODES.some(m => m.id === v));
   const editing = workspace === 'editor' && editorMode === 'edit';
@@ -168,7 +173,11 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   // It plays at normal speed, straight on, until J, K and L shuttle it (backwards too, silently).
   const loop: boolean = false, guides: boolean = false;
   const [speed, setSpeed] = useState(1);
-  const [view, setView] = useState<View>(() => { try { return (localStorage.getItem(VIEW_KEY) as View) || 'sketch'; } catch { return 'sketch'; } });
+  const [view, setView] = useState<View>(() => {
+    let kept: View;
+    try { kept = (localStorage.getItem(VIEW_KEY) as View) || 'sketch'; } catch { kept = 'sketch'; }
+    return VIEWS.some(v => v.id === kept) ? kept : 'look';
+  });
   const [wipe, setWipe] = useUIState(doc.id, 'wipe', 0.5, v => Number.isFinite(v) && v >= 0.02 && v <= 0.98);
   const [notes, setNotes] = useState(doc.look?.notes ?? '');
   const [notesFocused, setNotesFocused] = useState(false);
@@ -514,7 +523,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const readyOf = (list?: { tone: string }[]) => list?.filter(x => x.tone === 'ready').length ?? 0;
   const progress: { label: string; done: number; open: Workspace }[] = [
     ...(lookStatuses ? [{ label: tr('2D'), done: readyOf(lookStatuses), open: 'animatic' as const }] : []),
-    ...(builtCount ? [{ label: tr('3D'), done: builtCount, open: 'sequence' as const }] : []),
+    ...(builtCount && ON_3D ? [{ label: tr('3D'), done: builtCount, open: 'sequence' as const }] : []),
   ];
   if (!progress.length) progress.push({ label: tr('Sketch'), done: readyOf(sketchStatuses), open: 'sketch' });
   const backlog = doc.scenes.flatMap((scene, i) => (scene.shot?.gaps ?? []).map(gap => ({ i, gap })));
@@ -758,7 +767,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       </SidePanel>}
       </div>
 
-      <div id="workspace-panel-sequence" role="tabpanel" aria-labelledby="workspace-tab-sequence" hidden={workspace !== 'sequence'}>
+      {ON_3D && <div id="workspace-panel-sequence" role="tabpanel" aria-labelledby="workspace-tab-sequence" hidden={workspace !== 'sequence'}>
       <ViewToolbar<SequenceView> tabs={{ id: 'sequence-view', label: tr('3D sequence views'), items: SEQUENCE_VIEWS, value: sequenceView, onChange: setSequenceView }}
         helpLabel={tr('About the 3D sequence workspace')}
         help={tr('Selected scene builds one scene as a 3D shot, as a CS Motion scene or in Blender, and renders it. Whole video in Blender puts every scene in one .blend, on one timeline: one world, shared materials, cameras that cut or travel from shot to shot.')} />
@@ -770,7 +779,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       <div id="sequence-view-panel-blender" role="tabpanel" aria-labelledby="sequence-view-tab-blender" hidden={sequenceView !== 'blender'}>
         <SequencePanel doc={doc} index={index} onPatch={onPatch} onRefresh={onRefresh} onSeek={goTo} onSeekTime={seekTo} selectedNote={selectedNote} onSelectNote={setSelectedNote} />
       </div>
-      </div>
+      </div>}
 
       <div id="workspace-panel-voice" role="tabpanel" aria-labelledby="workspace-tab-voice" hidden={workspace !== 'voice'}>
       <ViewToolbar helpLabel={tr('About the Voice-over workspace')}
@@ -834,7 +843,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
 
       <div id="workspace-panel-export" role="tabpanel" aria-labelledby="workspace-tab-export" hidden={workspace !== 'export'}>
       <ViewToolbar helpLabel={tr('About the Export workspace')}
-        help={tr('Rendered frame by frame on this computer\'s GPU, then saved as an MP4. Pick 2D or 3D below: each has its own export, progress and history.')} />
+        help={ON_3D ? tr('Rendered frame by frame on this computer\'s GPU, then saved as an MP4. Pick 2D or 3D below: each has its own export, progress and history.') : tr('Rendered frame by frame on this computer\'s GPU, then saved as an MP4.')} />
       <ExportPanel doc={doc} compiled={compiled} index={index} voice={voice.status} sound={sound.status} />
       </div>
 
@@ -853,7 +862,8 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       <div id="workspace-panel-look" role="tabpanel" aria-labelledby="workspace-tab-look" hidden={workspace !== 'look'}>
       <ViewToolbar<LookView> tabs={{ id: 'look-view', label: tr('Look views'), items: LOOK_VIEWS, value: lookView, onChange: setLookView }}
         helpLabel={tr('About the Look & style workspace')}
-        help={tr('The look the video is produced in, in 2D or 3D. Choose or write one, try it in 2D on this video\'s scenes or in 3D as stills, then produce it: the 2D in the 2D animatic tab, the 3D under the player or in the 3D sequence tab. The mock stays as it is: it is the blocking of both.')} />
+        help={ON_3D ? tr('The look the video is produced in, in 2D or 3D. Choose or write one, try it in 2D on this video\'s scenes or in 3D as stills, then produce it: the 2D in the 2D animatic tab, the 3D under the player or in the 3D sequence tab. The mock stays as it is: it is the blocking of both.')
+          : tr('The look the video is produced in. Choose or write one, try it in 2D on this video\'s scenes, then produce it in the 2D animatic tab. The mock stays as it is: it is the blocking.')} />
       {planWarning}
       <section id="look-view-panel-direction" role="tabpanel" aria-labelledby="look-view-tab-direction" hidden={lookView !== 'direction'}>
         <LibraryLooks doc={doc} onRefresh={onRefresh} onUsed={setNotes} />
@@ -870,16 +880,16 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         </div>
         <div className="look-next">
           <button type="button" className="quiet" onClick={() => setLookView('2d')}>{tr('Try it in 2D')} →</button>
-          <button type="button" className="quiet" onClick={() => setLookView('3d')}>{tr('Test it in 3D')} →</button>
+          {ON_3D && <button type="button" className="quiet" onClick={() => setLookView('3d')}>{tr('Test it in 3D')} →</button>}
         </div>
       </section>
       <section id="look-view-panel-2d" role="tabpanel" aria-labelledby="look-view-tab-2d" hidden={lookView !== '2d'}>
         <Look2DTries doc={doc} index={index} run={look2d} onRefresh={onRefresh} onSeek={goTo} onUsed={setNotes} />
       </section>
-      <section id="look-view-panel-3d" role="tabpanel" aria-labelledby="look-view-tab-3d" hidden={lookView !== '3d'}>
+      {ON_3D && <section id="look-view-panel-3d" role="tabpanel" aria-labelledby="look-view-tab-3d" hidden={lookView !== '3d'}>
         <LookTestPanel doc={doc} artDirection={notes} playhead={() => T.current} onPatch={onPatch} onRefresh={onRefresh} onSeekTime={seekTo}
           onUseLook={look => { setNotes(look.notes); return onPatch({ look }); }} onNotes={setNotes} />
-      </section>
+      </section>}
       </div>
 
       <div id="workspace-panel-production" role="tabpanel" aria-labelledby="workspace-tab-production" hidden={workspace !== 'production'}>

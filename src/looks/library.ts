@@ -6,6 +6,7 @@
 // A version's showcase is drawn as a small storyboard of its own (showcaseDoc): the applications are its
 // scenes, so the 2D kit, its prompts, its sandbox check and its player draw a look exactly as they draw a video.
 import { normalizeSpec } from '../storyboard/look-spec.ts';
+import { show3d } from '../storyboard/features.ts';
 import type { ActivityStatus, ShotJob } from '../storyboard/api.ts';
 import type { Cue, LookSpec, RestyleLayer, StoryboardDoc, StoryScene } from '../storyboard/types.ts';
 
@@ -329,6 +330,7 @@ export const libraryApi = {
   build3d: (id: string, b: LookRunRequest & { version: string; blocking: Record<string, { at: number[]; frames: string[] }>; loops: string[]; layer?: RestyleLayer; ask?: string; notes?: Record<string, string>; renderOnly?: boolean; rebuild?: boolean; only?: string[] }) =>
     fetch(`${base(id)}/build3d`, post(b)).then(r => json<ShotJob & { version: string }>(r)),
   /** Make a version a storyboard's look: its words, pictures and parts, and its 3D layers for a sequence not built yet. */
-  apply: (id: string, b: { version: string; board: string }) => fetch(`${base(id)}/apply`, post(b)).then(r => json<{ ok: boolean; seeded: string[] }>(r)),
+  /** With the 3D features off, the storyboard takes the look's words and pictures only: no 3D layers are copied into its sequence. */
+  apply: (id: string, b: { version: string; board: string }) => fetch(`${base(id)}/apply`, post({ ...b, ...(!show3d() && { no3d: true }) })).then(r => json<{ ok: boolean; seeded: string[] }>(r)),
   cancel: (id: string) => fetch(`${base(id)}/cancel`, post({})).then(r => json<{ ok: boolean }>(r)),
 };

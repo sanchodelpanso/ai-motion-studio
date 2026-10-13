@@ -363,7 +363,8 @@ export function looksApi(): Plugin {
             });
             // A sequence not built yet starts from the look's 3D layers: its setup revises them instead of starting from nothing.
             const seeded: string[] = [], from = showcaseSource(look.id, v.id), to = sequenceSource(doc.id);
-            if (v.blender?.ok && !await srcHasWorld(to)) {
+            // Not with the 3D features turned off in the studio: nothing of 3D is written then.
+            if (v.blender?.ok && b.no3d !== true && !await srcHasWorld(to)) {
               await mkdir(to, { recursive: true });
               for (const f of SEEDED) {
                 if (await cp(path.join(from, f), path.join(to, f), { force: false, errorOnExist: false }).then(() => true, () => false)) seeded.push(f);

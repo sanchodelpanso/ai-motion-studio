@@ -8,6 +8,7 @@ import { andSpend, spendLine } from '../agents/spend.ts';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { codeHash } from '../look-renderer/renders.ts';
 import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
+import { show3d } from './features.ts';
 import { look2dApi, planApi } from './api.ts';
 import { Change } from './ChangeView.tsx';
 import { PanelToggle } from './Navigation.tsx';
@@ -529,7 +530,8 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
   const x = look.direction?.scenes[scene.id];
   const prev = index > 0 ? doc.scenes[index - 1] : undefined, prevX = prev && look.direction?.scenes[prev.id];
   const name = (id: string) => doc.entities?.find(e => e.id === id)?.name ?? id;
-  const webgl = renderer === 'webgl';
+  // The WebGL rerender is real 3D: off with the 3D features, the Canvas drawing only.
+  const webgl = renderer === 'webgl' && show3d();
   const open = (kind: typeof DIRECTION_ITEMS[number]['id']) => {
     if (aside?.kind === kind) { setAside(null); return; }
     setAside({ kind });
@@ -584,10 +586,10 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
           </div>}
           <span className="spacer" />
           {stale && <StaleBadge doc={doc} sceneId={scene.id} since={here.at} drawnFor={here.drawnFor} />}
-          <div className="seg-btns" role="radiogroup" aria-label={tr('Renderer')}>
+          {show3d() && <div className="seg-btns" role="radiogroup" aria-label={tr('Renderer')}>
             <button type="button" role="radio" aria-checked={!webgl} onClick={() => setRenderer('canvas')}>{tr('Canvas')}</button>
             <button type="button" role="radio" aria-checked={webgl} onClick={() => setRenderer('webgl')} title={tr('Experimental: the scene rerendered in real 3D beside its Canvas drawing; every rerender is kept')}>{tr('WebGL')}</button>
-          </div>
+          </div>}
         </div>
         {webgl ? <div className="stage-scroll"><WebglPreview doc={doc} look={look} scene={scene.id} busy={!!job} /></div>
           : <ScenePlayer doc={doc} index={index} look={look} voiceSrc={voiceSrc} onPatch={onPatch} onCommented={() => onComments(true)} seekTo={seek}
