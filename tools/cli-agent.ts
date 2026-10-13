@@ -17,7 +17,7 @@ import { tracked } from './provider-health.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
 import { codexBin } from './codex-cli.ts';
 import { GEMINI_DEFAULT_MODEL } from '../src/agents/gemini.ts';
-import { geminiArgs, geminiBin, geminiEnv, isAgyBin, writeGeminiWorkspace, type GeminiLine } from './gemini-cli.ts';
+import { followGeminiThinking, geminiArgs, geminiBin, geminiEnv, isAgyBin, writeGeminiWorkspace, type GeminiLine } from './gemini-cli.ts';
 import type { AgentProgress } from '../src/agents/agent-events.ts';
 import type { AgentEvent } from './mcp-agent.ts';
 import { SessionTrace, type TraceTarget } from './agent-trace.ts';
@@ -135,9 +135,10 @@ interface Spawned {
 
 /** Shared child-process plumbing: line-split stdout, forward aborts, fail with the CLI's last words; every line traced. */
 async function drive(bin: string, cwd: string, o: CliAgentOptions, started: number, env: NodeJS.ProcessEnv | undefined, build: (finish: (fn: () => void) => void, resolve: (r: CliAgentResult) => void, reject: (e: Error) => void) => Spawned) {
-  const engineOf = (b: string) => { const n = path.basename(b); return n.startsWith('codex') ? 'codex' : n.startsWith('gemini') ? 'gemini' : 'claude'; };
+  const engineOf = (b: string) => { const n = path.basename(b); return n.startsWith('codex') ? 'codex' : n.startsWith('gemini') || isAgyBin(b) ? 'gemini' : 'claude'; };
   const live = observeModel(engineOf(bin), o.model, { system: o.system, prompt: o.prompt, session: o.trace?.name });
   let streamedOutput = false;
+  let follower: ReturnType<typeof followGeminiThinking> | undefined;
   let stderr = '', trace: SessionTrace | null = null, opened: Promise<void> = Promise.resolve();
   const run = new Promise<CliAgentResult>((resolve, reject) => {
     let settled = false;
@@ -163,6 +164,8 @@ async function drive(bin: string, cwd: string, o: CliAgentOptions, started: numb
           if (delta?.thinking) { live.phase('thinking'); live.append('thinking', delta.thinking); }
           if (delta?.text) { streamedOutput = true; live.phase('answering'); live.append('output', delta.text); }
           if (delta?.partial_json) live.append('logs', delta.partial_json);
+          // Antigravity writes its thinking to the conversation's transcript, not the stream.
+          if (event.event === 'init' && event.conversation_id && !follower) follower = followGeminiThinking(event.conversation_id, text => { live.phase('thinking'); live.append('thinking', text); });
           if (event.item?.type === 'reasoning' && event.item.text) { live.phase('thinking'); live.append('thinking', `${event.item.text}\n`); }
           if (event.item && ['agent_message', 'assistant_message'].includes(event.item.type) && event.type === 'item.completed') { streamedOutput = true; live.phase('answering'); live.append('output', `${event.item.text ?? ''}\n`); }
           if (!delta) live.append('logs', `\n[${new Date().toISOString()}]\n${monitorText(event)}\n`);
@@ -192,8 +195,8 @@ async function drive(bin: string, cwd: string, o: CliAgentOptions, started: numb
     child.stdin.end(plan.stdin);
   });
   return run.then(
-    async r => { if (!streamedOutput) live?.append('output', r.text); live?.finish(r); await opened; await trace?.close({ ok: true, ...(r.cost !== undefined && { cost: r.cost }), ...(r.usage && { usage: r.usage }), calls: r.calls.length }); return r; },
-    async (e: Error) => { live?.finish(undefined, e); await opened; await trace?.close({ ok: false, error: e.message, stderr: stderr.slice(-1500) }); throw e; },
+    async r => { await follower?.stop(); if (!streamedOutput) live?.append('output', r.text); live?.finish(r); await opened; await trace?.close({ ok: true, ...(r.cost !== undefined && { cost: r.cost }), ...(r.usage && { usage: r.usage }), calls: r.calls.length }); return r; },
+    async (e: Error) => { await follower?.stop(); live?.finish(undefined, e); await opened; await trace?.close({ ok: false, error: e.message, stderr: stderr.slice(-1500) }); throw e; },
   );
 }
 
