@@ -43,7 +43,7 @@ import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
 import { useCut } from '../editor/useCut.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
 import { changedSinceDrawn } from './staleness.ts';
-import { activeTake, chapterEnd, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type StoryboardDoc, type StoryboardPatch } from './types.ts';
+import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 
 /** What the frame shows: the 2D animatic, the 3D shot, or both split by a wipe. */
 type View = 'sketch' | 'look' | '3d' | 'compare';
@@ -65,8 +65,12 @@ const LOOK_VIEWS = [
 ] as const;
 type LookView = typeof LOOK_VIEWS[number]['id'];
 /** Icons for the side panels the workspaces open from their toolbars. */
-/** The workspaces that show the shared player: Review, and the Editor under which the cut's timeline sits. */
-const PLAYER_WORKSPACES = new Set<Workspace>(['review', 'editor']);
+/** The Editor is where the video is watched and cut: View plays and scrubs it, Edit changes the cut. */
+type EditorMode = 'view' | 'edit';
+const EDITOR_MODES: { id: EditorMode; label: string; title: string }[] = [
+  { id: 'view', label: tr('View only'), title: tr('Watch and scrub the video: nothing on the timeline can be changed') },
+  { id: 'edit', label: tr('Edit'), title: tr('Change the cut: drag sentences, pauses, music and effects on the timeline, and set levels in the Inspector') },
+];
 const INSPECTOR_ICON = <><rect x="3" y="3.5" width="14" height="13" rx="2" /><path d="M12 3.5v13M14.2 7h.01M14.2 10h.01" /></>;
 const TIMING_ICON = <><circle cx="10" cy="11" r="6.25" /><path d="M10 7.5V11l2.4 1.6M8 2.5h4" /></>;
 const TRACKS_KEY = 'cs-motion.storyboard.tracks';
@@ -100,6 +104,19 @@ function TrackMenu({ tracks, on, onChange }: { tracks: { id: AudioTrack; label: 
     </div>
   </details>;
 }
+/** View or Edit, at the head of the Editor: a pair of radio buttons, ← and → move between them. */
+function ModeSwitch({ value, onChange }: { value: EditorMode; onChange(mode: EditorMode): void }) {
+  return <span className="editor-mode" role="radiogroup" aria-label={tr('Editor mode')}>
+    {EDITOR_MODES.map((m, k) => <button key={m.id} type="button" role="radio" aria-checked={value === m.id} tabIndex={value === m.id ? 0 : -1} title={m.title}
+      onClick={() => onChange(m.id)} onKeyDown={e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        const next = EDITOR_MODES[(k + 1) % EDITOR_MODES.length];
+        onChange(next.id);
+        (e.currentTarget.parentElement?.children[EDITOR_MODES.indexOf(next)] as HTMLElement | undefined)?.focus();
+      }}>{m.label}</button>)}
+  </span>;
+}
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const Play = ({ playing }: { playing: boolean }) => <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">{playing ? <path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor" /> : <path d="M4 2.5v11L13.5 8z" fill="currentColor" />}</svg>;
 
@@ -114,7 +131,10 @@ interface Props {
 }
 
 export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Props) {
-  const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', 'review', v => WORKSPACES.some(w => w.id === v));
+  const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', 'editor', v => WORKSPACES.some(w => w.id === v));
+  /** The Editor plays the video (View) or changes its cut (Edit); the choice is remembered on this computer. */
+  const [editorMode, setEditorMode] = useUIState<EditorMode>('', 'editor.mode', 'view', v => EDITOR_MODES.some(m => m.id === v));
+  const editing = workspace === 'editor' && editorMode === 'edit';
   const [planView, setPlanView] = useUIState<PlanView>(doc.id, 'plan-view', 'overview', v => PLAN_VIEWS.some(view => view.id === v));
   const [sequenceView, setSequenceView] = useUIState<SequenceView>(doc.id, 'sequence-view', 'scene', v => SEQUENCE_VIEWS.some(view => view.id === v));
   const [lookView, setLookView] = useUIState<LookView>(doc.id, 'look-view', 'direction', v => LOOK_VIEWS.some(view => view.id === v));
@@ -137,7 +157,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const workspaceTop = useRef<HTMLDivElement>(null);
   const openWorkspace = (next: Workspace) => {
     setWorkspace(next);
-    if (!PLAYER_WORKSPACES.has(next)) setPlaying(false);
+    if (next !== 'editor') setPlaying(false);
     const top = workspaceTop.current?.getBoundingClientRect().top ?? 0;
     if (top < 112) workspaceTop.current?.scrollIntoView({ block: 'start' });
   };
@@ -145,7 +165,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const [index, setIndex] = useState(() => sceneAt(doc, T.current));
   const [second, setSecond] = useState(0);
   const [playing, setPlaying] = useState(false);
-  // Review plays at normal speed, straight on; the Editor shuttles with J, K and L (backwards too, silently).
+  // It plays at normal speed, straight on, until J, K and L shuttle it (backwards too, silently).
   const loop: boolean = false, guides: boolean = false;
   const [speed, setSpeed] = useState(1);
   const [view, setView] = useState<View>(() => { try { return (localStorage.getItem(VIEW_KEY) as View) || 'sketch'; } catch { return 'sketch'; } });
@@ -184,8 +204,6 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const glCanvas = useRef<HTMLCanvasElement>(null);
   const takeVideo = useRef<HTMLVideoElement>(null);
   const guideCanvas = useRef<HTMLCanvasElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const playhead = useRef<HTMLDivElement>(null);
   const editorPlayhead = useRef<HTMLDivElement>(null);
   const editorClock = useRef<HTMLSpanElement>(null);
   const editorFollow = useRef<((t: number, playing: boolean) => void) | null>(null);
@@ -210,9 +228,11 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const program = cut.program;
   // Selecting something on the timeline shows it in the Inspector.
   const selectInCut = useCallback((selection: Parameters<typeof cut.select>[0]) => { cut.select(selection); if (selection) setInspectorOpen(true); }, [cut.select]);
-  // ⌘Z and ⇧⌘Z (Ctrl on other systems) undo and redo the Editor's edits.
+  /** Viewing lets go of what was selected and closes the Inspector: nothing can be changed. */
+  const setMode = (mode: EditorMode) => { setEditorMode(mode); if (mode === 'view') { cut.select(null); setInspectorOpen(false); } };
+  // ⌘Z and ⇧⌘Z (Ctrl on other systems) undo and redo the Editor's edits, while it edits.
   useEffect(() => {
-    if (workspace !== 'editor') return;
+    if (!editing) return;
     const onKey = (e: KeyboardEvent) => {
       if (!(e.metaKey || e.ctrlKey) || e.altKey || e.key.toLowerCase() !== 'z' && e.key.toLowerCase() !== 'y') return;
       if (e.target instanceof HTMLElement && (e.target.closest('input[type="text"], input[type="number"], textarea, select') || e.target.isContentEditable)) return;
@@ -221,7 +241,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [workspace, cut.undo, cut.redo]);
+  }, [editing, cut.undo, cut.redo]);
   const cued = doc.scenes.filter(x => x.sfx?.length).length;
   const soundSummary = cued ? `${soundStatuses.filter(x => x.tone === 'ready').length} ${tr('of')} ${cued} ${tr('scenes with cues ready')}` : tr('No sound cues planned');
 
@@ -342,7 +362,6 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
 
         if (L.guides) drawGuides(overlay, s);
         else { overlay.setTransform(1, 0, 0, 1, 0, 0); overlay.clearRect(0, 0, overlay.canvas.width, overlay.canvas.height); }
-        playhead.current!.style.left = `${T.current / d.duration * 100}%`;
         if (editorPlayhead.current) editorPlayhead.current.style.left = `${T.current / d.duration * 100}%`;
         if (editorClock.current) editorClock.current.textContent = `${frameTimecode(T.current, true)}${L.speed !== 1 ? ` · ${L.speed < 0 ? '−' : ''}${Math.abs(L.speed)}×` : ''}`;
         editorFollow.current?.(T.current, L.playing);
@@ -388,28 +407,29 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!PLAYER_WORKSPACES.has(workspace) || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (workspace !== 'editor' || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.target !== document.body && !(e.target instanceof HTMLElement && (e.target.classList.contains('player') || e.target.closest('.editor-timeline')))) return;
       if (e.key === ' ') { e.preventDefault(); togglePlay(); }
-      else if (workspace === 'editor' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
-        // The Editor steps by frames, or by seconds with Shift; ↑ and ↓ go to the cuts between scenes.
+      else if (editing && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        // Editing steps by frames, or by seconds with Shift; viewing steps from scene to scene.
         e.preventDefault();
         const by = e.key === 'ArrowRight' ? 1 : -1;
         seek(e.shiftKey ? T.current + by : stepFrames(T.current, by));
-      } else if (workspace === 'editor' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        // ↑ and ↓ go to the cuts between scenes and the markers.
         e.preventDefault();
         seek(nextEditPoint(editPoints(live.current.doc), T.current, e.key === 'ArrowDown' ? 1 : -1));
-      } else if (workspace === 'editor' && (e.key === 'Home' || e.key === 'End')) { e.preventDefault(); seek(e.key === 'Home' ? 0 : live.current.doc.duration); }
-      else if (workspace === 'editor' && (e.key === 'j' || e.key === 'k' || e.key === 'l')) { e.preventDefault(); shuttle(e.key); }
+      } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); seek(e.key === 'Home' ? 0 : live.current.doc.duration); }
+      else if (e.key === 'j' || e.key === 'k' || e.key === 'l') { e.preventDefault(); shuttle(e.key); }
       else if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'f' || e.key === 'F') toggleFull();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [workspace, step, togglePlay, shuttle]);
+  }, [workspace, editing, step, togglePlay, shuttle]);
 
-  // Fullscreen takes the review: the frame, its controls and the scene timeline, so it can still be played and scrubbed.
+  // Fullscreen takes the player: the frame, its controls and the timeline, so it can still be played and scrubbed.
   const stage = useRef<HTMLDivElement>(null);
   const [full, setFull] = useState(false);
   const toggleFull = () => {
@@ -422,9 +442,9 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
     return () => document.removeEventListener('fullscreenchange', change);
   }, []);
 
-  // Review fits the page: the frame takes the height the rest of the page leaves, at 16:9, so nothing scrolls.
+  // The player fits the page: the frame takes the height the rest of the page leaves, at 16:9, so nothing scrolls.
   useEffect(() => {
-    if (!PLAYER_WORKSPACES.has(workspace)) return;
+    if (workspace !== 'editor') return;
     const f = frame.current!, panel = f.closest<HTMLElement>('.review-workspace')!, wrap = f.closest<HTMLElement>('.wrap')!;
     const fit = () => {
       if (document.fullscreenElement) return;
@@ -439,20 +459,19 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
     addEventListener('resize', fit);
     document.addEventListener('fullscreenchange', fit);
     return () => { observer.disconnect(); removeEventListener('resize', fit); document.removeEventListener('fullscreenchange', fit); };
-  }, [workspace]);
+  }, [workspace, editing]);
 
   // Canvas text does not wait for the storyboard's faces: draw again once they have loaded.
   useEffect(() => {
     Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).catch(() => undefined).then(() => invalidate());
   }, [doc]);
 
-  const scrub = (e: ReactPointerEvent) => { const r = track.current!.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * doc.duration); };
   const dragWipe = (e: ReactPointerEvent) => { const r = frame.current!.getBoundingClientRect(); setWipe(clamp((e.clientX - r.left) / r.width, 0.02, 0.98)); };
   const seekTo = (t: number) => {
-    openWorkspace('review');
+    openWorkspace('editor');
     seek(t);
     const r = frame.current!.getBoundingClientRect();
-    if (workspace !== 'review' || r.top < 112 || r.bottom > innerHeight) workspaceTop.current?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+    if (workspace !== 'editor' || r.top < 112 || r.bottom > innerHeight) workspaceTop.current?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
   };
   const goTo = (i: number) => seekTo(doc.scenes[i].start);
   /** Make a scene the selected one without leaving the workspace: what a workspace acts on, not what the player shows. */
@@ -487,7 +506,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
     cancelArea(); setSelectedNote(id);
   };
 
-  const s = doc.scenes[index], cat = doc.categories[s.category], chapterIndex = doc.chapters.findIndex(c => c.id === s.chapter);
+  const s = doc.scenes[index];
   const shownView: View = view === 'look' && !lookDoc ? 'sketch' : view, wants3d = shownView === '3d' || shownView === 'compare', inLook = !!produced?.scenes[s.id];
   const c = compiled[index], take = takes[index], showTake = wants3d && !!take, show3d = wants3d && (!!c || !!take), dur = durationOf(s);
   const builtCount = compiled.filter((x, i) => x || takes[i]).length;
@@ -534,21 +553,23 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         </div>
       <WorkspaceRail value={workspace} onChange={openWorkspace} boardTitle={doc.title} detailsOpen={detailsOpen} />
       <div className="workspace-layout" ref={workspaceTop}>
-        <main className={`workspace-content${workspace === 'editor' && inspectorOpen ? ' editor-docked' : ''}`}>
-        {workspace === 'review' && <SceneStrip doc={doc} index={index} onSelect={goTo} statuses={lookStatuses ?? sketchStatuses} />}
+        <main className={`workspace-content${editing && inspectorOpen ? ' editor-docked' : ''}`}>
         {workspace === 'editor' && <ViewToolbar helpLabel={tr('About the Editor workspace')}
-          help={tr('The cut as it plays: every scene, voice clip, music cue and sound effect at its place on the timeline, under the same player as Review. Click or drag on the timeline to move the playhead. The Inspector, on the right, shows the levels and what is selected.')}
-          lead={<span className="hint">{program.edited ? tr('Edited cut') : tr('Unedited cut')} · {timecodeTenths(program.duration)}{analysis?.pending ? ` · ${tr('analysing the audio')} ${analysis.total - analysis.pending}/${analysis.total}` : ''}</span>}>
-          <span className="editor-history" role="group" aria-label={tr('History')}>
-            <button type="button" className="quiet" onClick={cut.undo} disabled={!cut.canUndo} title={tr('Undo (⌘Z)')} aria-label={tr('Undo')}>↶</button>
-            <button type="button" className="quiet" onClick={cut.redo} disabled={!cut.canRedo} title={tr('Redo (⇧⌘Z)')} aria-label={tr('Redo')}>↷</button>
-          </span>
-          {cut.saving && <span className="hint" role="status">{tr('Saving…')}</span>}
-          <PanelToggle panel="editor-inspector" open={inspectorOpen} onToggle={() => setInspectorOpen(open => !open)} label={tr('Inspector')} icon={INSPECTOR_ICON} />
+          help={tr('The video as it plays, and its cut: every scene, voice clip, music cue and sound effect at its place on the timeline. View plays and scrubs it, and steps from scene to scene with ← and →. Edit changes the cut: drag on the timeline, and the Inspector on the right shows the levels and what is selected.')}
+          lead={<><ModeSwitch value={editorMode} onChange={setMode} />
+            <span className="hint">{program.edited ? tr('Edited cut') : tr('Unedited cut')} · {timecodeTenths(program.duration)}{analysis?.pending ? ` · ${tr('analysing the audio')} ${analysis.total - analysis.pending}/${analysis.total}` : ''}</span></>}>
+          {editing && <>
+            <span className="editor-history" role="group" aria-label={tr('History')}>
+              <button type="button" className="quiet" onClick={cut.undo} disabled={!cut.canUndo} title={tr('Undo (⌘Z)')} aria-label={tr('Undo')}>↶</button>
+              <button type="button" className="quiet" onClick={cut.redo} disabled={!cut.canRedo} title={tr('Redo (⇧⌘Z)')} aria-label={tr('Redo')}>↷</button>
+            </span>
+            {cut.saving && <span className="hint" role="status">{tr('Saving…')}</span>}
+            <PanelToggle panel="editor-inspector" open={inspectorOpen} onToggle={() => setInspectorOpen(open => !open)} label={tr('Inspector')} icon={INSPECTOR_ICON} />
+          </>}
         </ViewToolbar>}
-        {/* Review and the Editor share one player: one renderer, one clock. Each adds its own timeline under it. */}
-        <div id={workspace === 'editor' ? 'workspace-panel-editor' : 'workspace-panel-review'} role="tabpanel" aria-labelledby={`workspace-tab-${workspace === 'editor' ? 'editor' : 'review'}`}
-          hidden={!PLAYER_WORKSPACES.has(workspace)} className={`review-workspace${workspace === 'editor' ? ' editor-workspace' : ''}`} ref={stage}>
+        {workspace === 'editor' && !editing && <SceneStrip doc={doc} index={index} onSelect={pick} statuses={lookStatuses ?? sketchStatuses} />}
+        {/* One player for the video: one renderer, one clock, with the cut's timeline under it. */}
+        <div id="workspace-panel-editor" role="tabpanel" aria-labelledby="workspace-tab-editor" hidden={workspace !== 'editor'} className="review-workspace editor-workspace" ref={stage}>
       <section className="stage">
         <div className="player" tabIndex={0} role="region" aria-label={tr('Scene preview')} onClick={e => { if (e.target instanceof HTMLCanvasElement) e.currentTarget.focus({ preventScroll: true }); }}>
           <div ref={frame} className={`frame${show3d ? ' show-3d' : ''}${showTake ? ' show-take' : ''}${view === 'compare' ? ' compare' : ''}`} style={{ '--wipe': `${wipe * 100}%` } as CSSProperties} data-inspect={selectArea || undefined}
@@ -646,39 +667,11 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
 
       </section>
       {workspace === 'editor' && <EditorTimeline doc={cut.doc} program={program} analysis={analysis} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
-        selected={cut.selected} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft} />}
-      <section className="review-timeline" aria-label={tr('Timeline')} hidden={workspace === 'editor'}>
-        <div className="chapters" aria-label={tr('Chapters')}>
-          {doc.chapters.map((h, k) => {
-            const start = chapterStart(doc, h.id), end = chapterEnd(doc, h.id);
-            return <button key={h.id} type="button" className={k === chapterIndex ? 'on' : ''} style={{ width: `${(end - start) / doc.duration * 100}%` }} title={`${timecode(start)} ${h.title}`} aria-label={`Chapter ${k + 1}: ${h.title}, ${timecode(start)}`} onClick={() => seek(start)}>{h.name}</button>;
-          })}
-        </div>
-        <div className="track" ref={track} role="slider" tabIndex={0} aria-label={tr('Timeline position')} aria-valuemin={0} aria-valuemax={doc.duration} aria-valuenow={second} aria-valuetext={`${timecode(second)}, scene ${index + 1}, ${s.title}`}
-          onPointerDown={e => { track.current!.setPointerCapture(e.pointerId); scrub(e); }}
-          onPointerMove={e => { if (track.current!.hasPointerCapture(e.pointerId)) scrub(e); }}
-          onKeyDown={e => {
-            const by = e.shiftKey ? 1 : 5;
-            if (e.key === 'ArrowRight') seek(T.current + by); else if (e.key === 'ArrowLeft') seek(T.current - by);
-            else if (e.key === 'Home') seek(0); else if (e.key === 'End') seek(doc.duration); else return;
-            e.preventDefault();
-          }}>
-          {doc.scenes.map((x, i) => (
-            <div key={x.id} className={`seg${x.hero ? ' hero' : ''}${x.new ? ' new' : ''}${i === index ? ' on' : ''}`} style={{ width: `${durationOf(x) / doc.duration * 100}%`, '--cat': doc.categories[x.category]?.color } as CSSProperties} title={`${pad2(i + 1)} ${x.title} · ${timecode(x.start)}–${timecode(x.end)}`}>
-              <span className="n">{pad2(i + 1)}</span><span className="st">{x.short}</span>
-              {(compiled[i] || takes[i]) && <span className="b3">3D</span>}
-            </div>
-          ))}
-          <div className="playhead" ref={playhead} />
-        </div>
-        <div className="ticks">
-          {Array.from({ length: Math.floor(doc.duration / 60) + 1 }, (_, k) => <span key={k} style={{ left: `${k * 60 / doc.duration * 100}%` }}>{timecode(k * 60)}</span>)}
-        </div>
-      </section>
+        readOnly={!editing} selected={editing ? cut.selected : null} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft} />}
 
       </div>
 
-      {workspace === 'editor' && <SidePanel id="editor-inspector" kicker={tr('Editor')} title={tr('Inspector')} open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>
+      {editing && <SidePanel id="editor-inspector" kicker={tr('Editor')} title={tr('Inspector')} open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>
         {cut.proposal && <ProposalPanel proposal={cut.proposal} on={cut.proposalOn} onTick={cut.tick} onAccept={cut.accept} onReject={cut.reject} />}
         {cut.selected
           ? <SelectionInspector board={doc.id} doc={cut.doc} program={program} voice={cut.voice} sound={sound.status} selected={cut.selected} onEdit={cut.editCut} onSelect={selectInCut} error={cut.error} />
@@ -854,7 +847,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       <div id="workspace-panel-assets" role="tabpanel" aria-labelledby="workspace-tab-assets" hidden={workspace !== 'assets'}>
       <ViewToolbar helpLabel={tr('About the Assets workspace')}
         help={tr('The real-world pictures the video shows and its look does not draw: company logos, photos of real people and places, screenshots. A model proposes them from the script, you accept the ones the video needs, and a model finds each picture among free sources and keeps it in the project. Logos end as SVGs or transparent PNGs; the 2D drawings show them with pic().')} />
-        {workspace === 'assets' && <AssetsPanel doc={doc} onRefresh={onRefresh} onDoc={onReplace} onScene={i => { pick(i); openWorkspace('review'); }} />}
+        {workspace === 'assets' && <AssetsPanel doc={doc} onRefresh={onRefresh} onDoc={onReplace} onScene={i => { pick(i); openWorkspace('editor'); }} />}
       </div>
 
       <div id="workspace-panel-look" role="tabpanel" aria-labelledby="workspace-tab-look" hidden={workspace !== 'look'}>

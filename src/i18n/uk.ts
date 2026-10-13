@@ -280,4 +280,12 @@ export const UK: Record<string, string> = {
   "Working…": "Працюю…",
   "of": "з",
   "SC": "СЦ",
+  // The Editor: viewing or editing.
+  "View only": "Лише перегляд",
+  "Editor mode": "Режим редактора",
+  "Editor": "Редактор",
+  "Chapters": "Розділи",
+  "Watch and scrub the video: nothing on the timeline can be changed": "Дивитися й перемотувати відео: на таймлайні нічого не можна змінити",
+  "Change the cut: drag sentences, pauses, music and effects on the timeline, and set levels in the Inspector": "Змінювати монтаж: перетягувати фрази, паузи, музику й ефекти на таймлайні та задавати рівні в Інспекторі",
+  "Click to go to its start.": "Натисніть, щоб перейти до її початку.",
 };

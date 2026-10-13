@@ -18,6 +18,7 @@ import { EDIT_FPS, clampZoom, columnPeaks, fitZoom, frameTimecode, maxZoom, rule
 /** The lanes, top to bottom, and how tall each is. The ruler is drawn; the others hold items. */
 const LANES = [
   { id: 'ruler', label: '', height: 24 },
+  { id: 'chapters', label: 'Chapters', height: 18 },
   { id: 'scenes', label: 'Scenes', height: 30 },
   { id: 'beats', label: 'Cues', height: 20 },
   { id: 'voice', label: 'Voice', height: 78 },
@@ -54,9 +55,11 @@ export function silenceBefore(doc: StoryboardDoc, silences: LayoutSilence[], cli
   return { scene: id, key, seconds: s ? s.end - s.start : 0 };
 }
 
-export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead, clock, meter, follow, time, selected, onSelect, onEdit, onCancelEdit }: {
+export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit }: {
   doc: StoryboardDoc; program: Program; analysis: BoardAnalysis | null; index: number;
   onSeek(t: number): void;
+  /** Only to watch: nothing is selected or dragged, and a click anywhere moves the playhead. */
+  readOnly?: boolean;
   selected: Selection | null;
   onSelect(selection: Selection | null): void;
   /** Edits from dragging a handle: previewed while it moves, saved when it is let go. */
@@ -105,8 +108,8 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
     });
   }, []);
   useEffect(() => () => cancelAnimationFrame(viewFrame.current), []);
-  const live = useRef({ zoom, doc, program, analysis, width, silences, selected });
-  live.current = { zoom, doc, program, analysis, width, silences, selected };
+  const live = useRef({ zoom, doc, program, analysis, width, silences, selected, readOnly });
+  live.current = { zoom, doc, program, analysis, width, silences, selected, readOnly };
 
   // ---- drawing, on demand ----
   const frame = useRef(0);
@@ -277,8 +280,8 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
         const t = time(), s = program.scenes.find(x => t >= x.start && t < x.end) ?? program.scenes.at(-1), r = rangeRef.current;
         if (r) zoomToSpan(r[0], r[1]); else if (s) zoomToSpan(s.start, s.end);
       }
-      else if (e.key === 'n') toggleSnap();
-      else if (e.key === 'm') onEdit([{ op: 'marker', marker: { id: `k${Date.now().toString(36)}`, t: ms3(time()) } }]);
+      else if (e.key === 'n' && !live.current.readOnly) toggleSnap();
+      else if (e.key === 'm' && !live.current.readOnly) onEdit([{ op: 'marker', marker: { id: `k${Date.now().toString(36)}`, t: ms3(time()) } }]);
       else if (e.key === 'i' || e.key === 'o') setRange(r => { const t = time(), [a, b] = r ?? [0, d]; const next: [number, number] = e.key === 'i' ? [t, Math.max(t, b)] : [Math.min(a, t), t]; return next[1] - next[0] < 1e-3 ? null : next; });
       else if (e.key === 'x') setRange(null);
       else return;
@@ -325,7 +328,8 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   // window, so it always ends.
   const [held, setHeld] = useState<Selection | null>(null);
   const drag = (e: ReactPointerEvent, select: Selection, ops: (dt: number, alt: boolean) => EditOp[] | null, edge: number | null = null) => {
-    if (e.button !== 0) return;
+    // Only watching, the press goes on to the timeline under it, which moves the playhead.
+    if (e.button !== 0 || readOnly) return;
     e.stopPropagation();
     e.preventDefault();
     const el = e.currentTarget as HTMLElement, id = e.pointerId, x0 = e.clientX, zoom = live.current.zoom, targets = snap && edge !== null ? snapTargets() : [];
@@ -391,8 +395,8 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || (e.target instanceof HTMLElement && (e.target.closest('input, textarea, select') || e.target.isContentEditable))) return;
-      const { selected, program, silences } = live.current;
-      if (!selected) return;
+      const { selected, program, silences, readOnly } = live.current;
+      if (!selected || readOnly) return;
       if (e.key === 'Escape') { onSelect(null); return; }
       // , and . nudge what is selected by a frame: a sentence (with what follows), a cue, an effect, a marker, or an end.
       const frame = e.key === ',' ? -1 / EDIT_FPS : e.key === '.' ? 1 / EDIT_FPS : 0;
@@ -440,6 +444,14 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   }, [onEdit, onSelect]);
 
   const pct = (t: number) => `${t / d * 100}%`;
+  /** An item's tooltip says how to change it only while editing; watching, items are not buttons. */
+  const how = (text: string) => readOnly ? '' : `\n${text}`;
+  const pressable = (on: boolean) => readOnly ? {} : { role: 'button', tabIndex: 0, 'aria-pressed': on };
+  /** Each chapter's stretch of the cut as it plays, from its first scene's start to its last scene's end. */
+  const chapters = useMemo(() => doc.chapters.flatMap(c => {
+    const at = program.scenes.filter((_, i) => doc.scenes[i]?.chapter === c.id);
+    return at.length ? [{ ...c, start: at[0].start, end: at[at.length - 1].end }] : [];
+  }), [doc, program]);
   // Only what is near the view is made into elements (a viewport's width either side), and no pause too narrow to
   // grab: a long board at a close zoom stays light. The canvas draws everything.
   const near = (start: number, end: number) => end >= view[0] && start <= view[1];
@@ -447,10 +459,10 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   const span = (start: number, end: number): CSSProperties => ({ left: pct(start), width: pct(Math.max(0, end - start)) });
   const unspoken = useMemo(() => voiceSource(doc) === 'narration' ? narrationScript(doc).clips.filter(c => !program.voice.some(v => v.clip === c.id)) : [], [doc, program]);
   const notes = doc.sequence?.notes ?? [];
-  const counts: Record<Lane, number | undefined> = { ruler: undefined, scenes: program.scenes.length, beats: doc.scenes.reduce((n, s) => n + beatsOf(s).length + (s.type?.length ?? 0), 0),
+  const counts: Record<Lane, number | undefined> = { ruler: undefined, chapters: chapters.length, scenes: program.scenes.length, beats: doc.scenes.reduce((n, s) => n + beatsOf(s).length + (s.type?.length ?? 0), 0),
     voice: new Set(program.voice.map(v => v.clip)).size, music: program.music.length, effects: program.effects.length, notes: notes.length };
 
-  return <section className="editor-timeline" aria-label={tr('Editor timeline')}>
+  return <section className={`editor-timeline${readOnly ? ' read-only' : ''}`} aria-label={tr('Editor timeline')}>
     <div className="editor-tools">
       <span className="editor-clock" ref={clock} title={tr('Playhead: minutes, seconds and frame')}>0:00:00</span>
       <span className="editor-meter" ref={meter} role="meter" aria-label={tr('Level')} aria-valuemin={-48} aria-valuemax={0}><i /></span>
@@ -462,9 +474,11 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
       </span>
       <button type="button" className="quiet" onClick={fitAll} title={tr('Fit the whole video (Z)')}>{tr('Fit')}</button>
       <button type="button" className="quiet" onClick={() => { const s = program.scenes[index]; if (s) zoomToSpan(s.start, s.end); }} title={tr('Zoom to the scene at the playhead (⇧Z)')}>{tr('Scene')}</button>
-      <button type="button" className="quiet" aria-pressed={snap} onClick={toggleSnap} title={tr('Snap edges to scenes, beats, words, cues and the playhead while dragging (N; hold Shift to drag freely)')}>{tr('Snap')}</button>
+      {!readOnly && <button type="button" className="quiet" aria-pressed={snap} onClick={toggleSnap} title={tr('Snap edges to scenes, beats, words, cues and the playhead while dragging (N; hold Shift to drag freely)')}>{tr('Snap')}</button>}
       <span className="hint editor-scale">{zoom >= 600 ? `${tr('1 frame')} = ${Math.round(zoom / 30)} px` : `${tr('1 s')} = ${zoom >= 10 ? Math.round(zoom) : zoom.toFixed(1)} px`}</span>
-      <span className="hint editor-keys" title={tr('Space play · J K L shuttle · ← → a frame (⇧ a second) · ↑ ↓ cuts and markers · M marker · I O range (X clears) · + − Z zoom · [ ] shorten or lengthen what is selected · , . nudge it a frame · Delete reset · ⌘Z undo · N snapping')}>{tr('⌘-scroll or pinch to zoom · ← → frames · ↑ ↓ cuts · hover for every key')}</span>
+      {readOnly
+        ? <span className="hint editor-keys" title={tr('Space play · J K L shuttle · ← → the scene before or after · ↑ ↓ cuts and markers · I O range (X clears) · + − Z zoom · F full screen')}>{tr('⌘-scroll or pinch to zoom · ← → scenes · ↑ ↓ cuts · hover for every key')}</span>
+        : <span className="hint editor-keys" title={tr('Space play · J K L shuttle · ← → a frame (⇧ a second) · ↑ ↓ cuts and markers · M marker · I O range (X clears) · + − Z zoom · [ ] shorten or lengthen what is selected · , . nudge it a frame · Delete reset · ⌘Z undo · N snapping')}>{tr('⌘-scroll or pinch to zoom · ← → frames · ↑ ↓ cuts · hover for every key')}</span>}
     </div>
     <div className="editor-stage" style={{ '--names': `${NAMES}px` } as CSSProperties}>
       <div className="editor-names" aria-hidden="true">
@@ -476,19 +490,26 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
           onPointerDown={e => { if (e.button !== 0) return; e.currentTarget.setPointerCapture(e.pointerId); onSeek(timeAt(e)); }}
           onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) onSeek(timeAt(e)); }}>
           {range && <div className="editor-range" style={span(range[0], range[1])} title={`${tr('Range')} ${timecodeTenths(range[0])}–${timecodeTenths(range[1])} (${(range[1] - range[0]).toFixed(2)} s) · ${tr('X clears it')}`} />}
-          {(doc.edit?.markers ?? []).map(m => <i key={m.id} className={`editor-marker${selected?.kind === 'marker' && selected.id === m.id ? ' selected' : ''}`} style={{ left: pct(m.t) }} role="button" tabIndex={-1}
-            aria-label={`${tr('Marker')} ${m.text ?? ''}`} title={`${m.text || tr('Marker')} · ${timecodeTenths(m.t)}\n${tr('Drag to move it; Delete takes it away.')}`}
+          {(doc.edit?.markers ?? []).map(m => <i key={m.id} className={`editor-marker${selected?.kind === 'marker' && selected.id === m.id ? ' selected' : ''}`} style={{ left: pct(m.t) }} role={readOnly ? undefined : 'button'} tabIndex={readOnly ? undefined : -1}
+            aria-label={`${tr('Marker')} ${m.text ?? ''}`} title={`${m.text || tr('Marker')} · ${timecodeTenths(m.t)}${how(tr('Drag to move it; Delete takes it away.'))}`}
             onPointerDown={e => drag(e, { kind: 'marker', id: m.id }, dt => [{ op: 'marker', marker: { ...m, t: ms3(clamp(m.t + dt, 0, d)) } }], m.t)} />)}
+          <div className="editor-row" style={{ top: TOP.chapters, height: 18 }}>
+            {chapters.map(c => <div key={c.id} className={`editor-item chapter${doc.scenes[index]?.chapter === c.id ? ' on' : ''}`} style={span(c.start, c.end)}
+              title={`${c.name}: ${c.title} · ${timecodeTenths(c.start)}\n${tr('Click to go to its start.')}`}
+              onPointerDown={e => { if (e.button !== 0) return; e.stopPropagation(); onSeek(c.start); }}>
+              <span className="editor-label"><span className="n">{c.name}</span> {c.title}</span>
+            </div>)}
+          </div>
           <div className="editor-row" style={{ top: TOP.scenes, height: 30 }}>
             {program.scenes.map((s, i) => {
               const scene = doc.scenes[i], on = selected?.kind === 'scene' && selected.scene === s.scene, asked = doc.edit?.scenes?.[s.scene]?.duration;
               // A voiced scene's end can be dragged to give it a length: its voice is condensed or lengthened to fit.
               const voiced = laidOut && !!scene.voiceTiming;
               return <div key={s.scene} className={`editor-item scene${i === index ? ' on' : ''}${on ? ' selected' : ''}${asked !== undefined ? ' fitted' : ''}`} style={{ ...span(s.start, s.end), '--cat': doc.categories[scene.category]?.color } as CSSProperties}
-                title={`${pad2(i + 1)} ${scene.title} · ${timecodeTenths(s.start)}–${timecodeTenths(s.end)} · ${(s.end - s.start).toFixed(2)} s${asked !== undefined ? ` (${tr('length set')})` : ''}\n${voiced ? tr('Drag its end to change its length; double-click to zoom to it.') : tr('Double-click to zoom to it.')}`}
-                onPointerDown={() => onSelect({ kind: 'scene', scene: s.scene })} onDoubleClick={() => zoomToSpan(s.start, s.end)}>
+                title={`${pad2(i + 1)} ${scene.title} · ${timecodeTenths(s.start)}–${timecodeTenths(s.end)} · ${(s.end - s.start).toFixed(2)} s${asked !== undefined ? ` (${tr('length set')})` : ''}\n${voiced && !readOnly ? tr('Drag its end to change its length; double-click to zoom to it.') : tr('Double-click to zoom to it.')}`}
+                onPointerDown={() => { if (!readOnly) onSelect({ kind: 'scene', scene: s.scene }); }} onDoubleClick={() => zoomToSpan(s.start, s.end)}>
                 <span className="editor-label"><span className="n">{pad2(i + 1)}</span> {scene.short || scene.title}{asked !== undefined && <span className="n"> ↔</span>}</span>
-                {voiced && <i className="editor-handle out" title={tr('Drag to change the scene\'s length')}
+                {voiced && !readOnly && <i className="editor-handle out" title={tr('Drag to change the scene\'s length')}
                   onPointerDown={e => drag(e, { kind: 'scene', scene: s.scene }, dt => [{ op: 'scene', scene: s.scene, set: { duration: ms3(Math.max(0.5, s.end - s.start + dt)) } }], s.end)} />}
               </div>;
             })}
@@ -503,24 +524,24 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
             {program.clips.filter(c => near(c.start, c.start + c.length) || [selected, held].some(x => x?.kind === 'clip' && x.clip === c.clip)).map(c => {
               const on = selected?.kind === 'clip' && selected.clip === c.clip, text = sentence(doc, c.clip);
               return <div key={c.clip} className={`editor-item clip${on ? ' selected' : ''}${doc.edit?.clips?.[c.clip] ? ' edited' : ''}`} style={span(c.start, c.start + c.length)}
-                role="button" tabIndex={0} aria-pressed={on} aria-label={`${tr('Sentence')}: ${text}`}
-                title={`${text} · ${timecodeTenths(c.start)} · ${c.length.toFixed(2)} s\n${laidOut ? tr('Drag to move it and what follows (Alt: it alone); drag its edges to trim.') : tr('Drag to move it; drag its edges to trim.')}`}
-                onPointerDown={e => dragClip(e, c, 'body')} onKeyDown={e => { if (e.key === 'Enter') onSelect({ kind: 'clip', clip: c.clip }); }}>
-                <i className="editor-handle in" onPointerDown={e => dragClip(e, c, 'in')} title={tr('Trim its start')} />
-                <i className="editor-handle out" onPointerDown={e => dragClip(e, c, 'out')} title={tr('Trim its end')} />
+                {...pressable(on)} aria-label={`${tr('Sentence')}: ${text}`}
+                title={`${text} · ${timecodeTenths(c.start)} · ${c.length.toFixed(2)} s${how(laidOut ? tr('Drag to move it and what follows (Alt: it alone); drag its edges to trim.') : tr('Drag to move it; drag its edges to trim.'))}`}
+                onPointerDown={e => dragClip(e, c, 'body')} onKeyDown={e => { if (e.key === 'Enter' && !readOnly) onSelect({ kind: 'clip', clip: c.clip }); }}>
+                {!readOnly && <><i className="editor-handle in" onPointerDown={e => dragClip(e, c, 'in')} title={tr('Trim its start')} />
+                  <i className="editor-handle out" onPointerDown={e => dragClip(e, c, 'out')} title={tr('Trim its end')} /></>}
               </div>;
             })}
             {program.clips.flatMap(c => c.gaps.filter(g => grabbable(c.start + g.at, c.start + g.at + g.length) || [selected, held].some(x => x?.kind === 'gap' && x.clip === c.clip && x.anchor === g.anchor)).map(g => {
               const on = selected?.kind === 'gap' && selected.clip === c.clip && selected.anchor === g.anchor;
               return <div key={`${c.clip}|${g.anchor}`} className={`editor-gap ${g.kind}${g.edited ? ' edited' : ''}${on ? ' selected' : ''}`} style={span(c.start + g.at, c.start + g.at + g.length)}
-                title={`${g.kind === 'phrase' ? tr('Pause') : tr('Gap between words')} · ${Math.round(g.length * 1000)} ms${g.edited ? ` (${tr('as spoken')} ${Math.round(g.natural * 1000)} ms)` : ''}\n${tr('Drag its end to change it; [ and ] when selected.')}`}
-                onPointerDown={e => dragGap(e, c, g)}><i className="editor-handle out" /></div>;
+                title={`${g.kind === 'phrase' ? tr('Pause') : tr('Gap between words')} · ${Math.round(g.length * 1000)} ms${g.edited ? ` (${tr('as spoken')} ${Math.round(g.natural * 1000)} ms)` : ''}${how(tr('Drag its end to change it; [ and ] when selected.'))}`}
+                onPointerDown={e => dragGap(e, c, g)}>{!readOnly && <i className="editor-handle out" />}</div>;
             }))}
             {silences.filter(g => grabbable(g.start, g.end) || [selected, held].some(x => x?.kind === 'silence' && x.scene === g.scene && x.key === g.key)).map(g => {
               const on = selected?.kind === 'silence' && selected.scene === g.scene && selected.key === g.key;
               return <div key={`${g.scene}|${g.key}`} className={`editor-gap layout ${g.kind}${g.edited ? ' edited' : ''}${on ? ' selected' : ''}`} style={span(g.start, g.end)}
-                title={`${tr(SILENCE_NAMES[g.kind])} · ${Math.round((g.end - g.start) * 1000)} ms\n${tr('Drag its end to change it; [ and ] when selected.')}`}
-                onPointerDown={e => dragSilence(e, g)}><i className="editor-handle out" /></div>;
+                title={`${tr(SILENCE_NAMES[g.kind])} · ${Math.round((g.end - g.start) * 1000)} ms${how(tr('Drag its end to change it; [ and ] when selected.'))}`}
+                onPointerDown={e => dragSilence(e, g)}>{!readOnly && <i className="editor-handle out" />}</div>;
             })}
             {unspoken.map(c => <div key={c.id} className="editor-item clip unspoken" style={span(c.start, c.start + (c.slot ?? 1))} title={`${tr('Not spoken for this cut yet')}: ${c.text}`} />)}
             {!program.voice.length && !unspoken.length && <span className="editor-lane-empty">{tr('No voice-over that matches the cut yet. Generate it in Voice-over.')}</span>}
@@ -528,14 +549,14 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
           <div className="editor-row" style={{ top: TOP.music, height: 44 }}>
             {program.music.length ? program.music.map(m => {
               const on = selected?.kind === 'music' && selected.cue === m.cue, c = musicCue(doc, program, m.cue);
-              return <div key={m.cue} className={`editor-item cue${on ? ' selected' : ''}`} style={span(m.start, m.end)} role="button" tabIndex={0} aria-pressed={on}
-                aria-label={`${tr('Music')}: ${m.file.split('/').pop()}`} title={`${m.file.split('/').pop()}${m.loop ? ` · ${tr('loops')}` : ''}${c?.anchor ? ` · ${tr('follows its section')}` : ''}\n${tr('Drag to move it; drag its ends to change them and its top corners to fade.')}`}
-                onKeyDown={e => { if (e.key === 'Enter') onSelect({ kind: 'music', cue: m.cue }); }}
+              return <div key={m.cue} className={`editor-item cue${on ? ' selected' : ''}`} style={span(m.start, m.end)} {...pressable(on)}
+                aria-label={`${tr('Music')}: ${m.file.split('/').pop()}`} title={`${m.file.split('/').pop()}${m.loop ? ` · ${tr('loops')}` : ''}${c?.anchor ? ` · ${tr('follows its section')}` : ''}${how(tr('Drag to move it; drag its ends to change them and its top corners to fade.'))}`}
+                onKeyDown={e => { if (e.key === 'Enter' && !readOnly) onSelect({ kind: 'music', cue: m.cue }); }}
                 onPointerDown={e => c && dragMusic(e, c, 'body')}>
                 {m.fadeIn > 0 && <i className="editor-fade in" style={{ width: pct(m.fadeIn * d / (m.end - m.start)) }} />}
                 {m.fadeOut > 0 && <i className="editor-fade out" style={{ width: pct(m.fadeOut * d / (m.end - m.start)) }} />}
                 <span className="editor-label">{m.file.split('/').pop()}{m.loop ? ' ↻' : ''}{c?.anchor ? ' ⚓' : ''}</span>
-                {c && <><i className="editor-handle in" title={tr('Its start')} onPointerDown={e => dragMusic(e, c, 'in')} />
+                {c && !readOnly && <><i className="editor-handle in" title={tr('Its start')} onPointerDown={e => dragMusic(e, c, 'in')} />
                   <i className="editor-handle out" title={tr('Its end')} onPointerDown={e => dragMusic(e, c, 'out')} />
                   <i className="editor-corner in" title={tr('Fade in')} onPointerDown={e => dragMusic(e, c, 'fadeIn')} />
                   <i className="editor-corner out" title={tr('Fade out')} onPointerDown={e => dragMusic(e, c, 'fadeOut')} /></>}
@@ -545,8 +566,8 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
           <div className="editor-row" style={{ top: TOP.effects, height: 32 }}>
             {program.effects.length ? program.effects.map(e => {
               const on = selected?.kind === 'effect' && selected.id === e.id;
-              return <i key={e.id} className={`editor-cue effect${on ? ' selected' : ''}`} style={{ left: pct(e.start) }} role="button" tabIndex={0} aria-pressed={on} aria-label={`${tr('Sound effect')} ${e.id}`}
-                title={`${e.id} · ${timecodeTenths(e.start)}\n${tr('Drag to move it.')}`} onKeyDown={k => { if (k.key === 'Enter') onSelect({ kind: 'effect', id: e.id }); }}
+              return <i key={e.id} className={`editor-cue effect${on ? ' selected' : ''}`} style={{ left: pct(e.start) }} {...pressable(on)} aria-label={`${tr('Sound effect')} ${e.id}`}
+                title={`${e.id} · ${timecodeTenths(e.start)}${how(tr('Drag to move it.'))}`} onKeyDown={k => { if (k.key === 'Enter' && !readOnly) onSelect({ kind: 'effect', id: e.id }); }}
                 onPointerDown={ev => { const offset = doc.edit?.effects?.[e.id]?.offset ?? 0; drag(ev, { kind: 'effect', id: e.id }, dt => [{ op: 'effect', id: e.id, set: { offset: ms3(clamp(offset + dt, -30, 30)) } }], e.start); }} />;
             }) : <span className="editor-lane-empty">{tr('No sound effects made yet.')}</span>}
           </div>

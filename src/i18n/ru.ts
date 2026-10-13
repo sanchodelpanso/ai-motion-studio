@@ -1876,4 +1876,10 @@ export const RU: Record<string, string> = {
   "Other": "Другое",
   "About the Assets workspace": "О разделе «Ассеты»",
   "The real-world pictures the video shows and its look does not draw: company logos, photos of real people and places, screenshots. A model proposes them from the script, you accept the ones the video needs, and a model finds each picture among free sources and keeps it in the project. Logos end as SVGs or transparent PNGs; the 2D drawings show them with pic().": "Реальные изображения, которые показывает видео и которые его стиль не рисует: логотипы компаний, фото реальных людей и мест, скриншоты. Модель предлагает их по сценарию, вы принимаете нужные, а модель находит каждое изображение в свободных источниках и сохраняет в проекте. Логотипы становятся SVG или прозрачными PNG; 2D-сцены показывают их через pic().",
+  // The Editor: viewing or editing.
+  "View only": "Только просмотр",
+  "Editor mode": "Режим редактора",
+  "Watch and scrub the video: nothing on the timeline can be changed": "Смотреть и перематывать видео: на таймлайне ничего нельзя изменить",
+  "Change the cut: drag sentences, pauses, music and effects on the timeline, and set levels in the Inspector": "Менять монтаж: перетаскивать фразы, паузы, музыку и эффекты на таймлайне и задавать уровни в Инспекторе",
+  "Click to go to its start.": "Нажмите, чтобы перейти к её началу.",
 };
