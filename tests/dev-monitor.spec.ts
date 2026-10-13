@@ -61,7 +61,7 @@ test('storyboard monitor subscribes only to its board and closes when leaving; t
   await page.getByRole('tab', { name: 'Technical details', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Live' })).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { streams: { url: string }[] }).streams.at(-1)?.url)).toBe('/api/dev/events?board=arrays');
-  await page.getByRole('tab', { name: 'Review', exact: true }).click();
+  await page.getByRole('tab', { name: 'Editor', exact: true }).click();
   expect(await page.evaluate(() => (window as unknown as { streams: { closed: boolean }[] }).streams.at(-1)?.closed)).toBe(true);
   await page.getByRole('link', { name: 'Dev', exact: true }).click();
   await expect(page).toHaveURL(/dev\.html$/);

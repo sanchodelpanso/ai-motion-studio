@@ -213,7 +213,7 @@ function LookViewer({ doc, look, index, drawn, chosen, onIndex, onClose }: { doc
         <span className="mono">{at.toFixed(1)} / {d.toFixed(1)} s</span>
         <button type="button" className="quiet" disabled={drawn.length < 2} onClick={() => go(1)} aria-label={tr('The next scene')}>›</button>
       </div>
-      {!chosen && <p className="hint">{tr('This is the try, played here. The storyboard\'s Review and 2D animatic tabs keep showing the video\'s look until you press Produce the whole video in this look on the try\'s card.')}</p>}
+      {!chosen && <p className="hint">{tr('This is the try, played here. The storyboard\'s Editor and 2D animatic tabs keep showing the video\'s look until you press Produce the whole video in this look on the try\'s card.')}</p>}
     </div>
   </div>;
 }
@@ -488,7 +488,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
                       title={tr('The video stops using this look: the 2D animatic goes back to the sketch mock. Nothing is deleted; this card and its drawn scenes stay, and you can choose it again.')}>{tr('Don\'t use it for the video')}</button>
                     : <>
                       <button className="go" disabled={!!job || (!l.style && !l.graph)} onClick={() => look2dApi.use(doc.id, l.id).then(onRefresh, e => setError((e as Error).message))}
-                        title={tr('Only switches the look: Review and the 2D animatic show the video in this look from now on. Nothing is drawn and no model is called. Scenes not drawn in it yet show their sketch mock. The look used now keeps its card here, and you can switch back the same way.')}>{tr('Use this look for the video')}</button>
+                        title={tr('Only switches the look: the Editor and the 2D animatic show the video in this look from now on. Nothing is drawn and no model is called. Scenes not drawn in it yet show their sketch mock. The look used now keeps its card here, and you can switch back the same way.')}>{tr('Use this look for the video')}</button>
                       {leftHere > 0 && <button className="quiet" disabled={!!job || (!l.style && !l.graph) || !choice.ready} onClick={() => use(l)}
                         title={tr('Switches to this look and draws every scene not drawn in it yet (a model call each), then connects the cuts. It can be paused and continued.')}>{tr('Use it and draw the')} {leftHere} {leftHere === 1 ? tr('scene left') : tr('scenes left')}</button>}
                     </>}
