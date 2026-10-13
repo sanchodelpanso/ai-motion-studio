@@ -143,3 +143,195 @@ test('a try directs only the scenes it draws, repairs errors only, and drawing m
   assert.deepEqual(extended.direction!.continuity, ['ink on paper']);
   assert.ok(extended.scenes[more]);
 });
+
+test('tries run side by side: another starts while one goes, any other run waits, and each stops on its own', async () => {
+  const fresh = await store.readStoryboard(BOARD), [first, second] = fresh.scenes.map(s => s.id);
+  const hung: ChatClient = { chat: req => new Promise((_, reject) => {
+    const stop = () => reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' }));
+    if (req.signal?.aborted) stop(); else req.signal?.addEventListener('abort', stop);
+  }) };
+  const doc = { ...fresh, look: { notes: 'Ink on paper.', refs: [] } };
+  const a = await job.startLook2DJob({ doc, scenes: [first], staging: 'free', engine: 'claude', model: 'fake', client: hung });
+  const b = await job.startLook2DJob({ doc, scenes: [second], staging: 'free', engine: 'gemini', model: 'fake', client: hung });
+  assert.ok(a.resumable, 'the run started alone can be paused and carried on');
+  assert.ok(!b.resumable, 'a try beside it is stopped, not paused');
+  const both = job.look2DJobStatus(BOARD);
+  assert.deepEqual(both.jobs.map(j => j.id), [a.id, b.id]);
+  assert.equal(both.job?.id, a.id);
+  await assert.rejects(job.startLook2DJob({ doc: fresh, look: lookId, produce: true, scenes: [first], engine: 'ollama', model: 'fake', client: hung }), /produced, fixed or connected|already being drawn/, 'producing waits for the tries');
+  await assert.rejects(job.startLook2DJob({ doc: fresh, look: a.look, scenes: [second], engine: 'ollama', model: 'fake', client: hung }), /being drawn already/, 'a look being drawn is not drawn twice at once');
+  // Drawing more scenes in another look goes beside the tries.
+  const c = await job.startLook2DJob({ doc: fresh, look: lookId, scenes: [first], engine: 'ollama', model: 'fake', client: hung });
+  assert.equal(c.kind, 'draw');
+  assert.ok(job.cancelLook2DJob(BOARD, c.id));
+  await until(() => job.look2DJobStatus(BOARD).jobs.length === 2);
+  assert.throws(() => job.pauseLook2DJob(BOARD), /side by side cannot be paused/, 'side by side, every run is stopped alike');
+
+  assert.ok(job.cancelLook2DJob(BOARD, b.id));
+  await until(() => job.look2DJobStatus(BOARD).jobs.length === 1);
+  assert.equal(job.look2DJobStatus(BOARD).jobs[0].id, a.id, 'stopping one leaves the other going');
+  assert.ok(job.cancelLook2DJob(BOARD));
+  await until(() => !job.look2DJobStatus(BOARD).jobs.length);
+  await job.discardLook2DRun(BOARD).catch(() => undefined);
+});
+
+test('a try makes helpers for its scenes\' things only, and drawing more adds the missing ones on top of the style', async () => {
+  const { thingsIn, DIRECTOR_SYSTEM } = await import('../src/storyboard/direction.ts');
+  const { beatsOf } = await import('../src/storyboard/types.ts');
+  const fresh = await store.readStoryboard(BOARD), [first, second] = fresh.scenes;
+  // Two things: one the first scene names, one no scene shows.
+  const doc = { ...fresh, entities: [{ id: 'widget', name: 'zzqx widget', means: 'a thing to draw' }, { id: 'gadget', name: 'yyqv gadget', means: 'unused' }],
+    scenes: fresh.scenes.map(s => s.id === first.id ? { ...s, title: `${s.title} with the zzqx widget` } : s) };
+  assert.deepEqual(thingsIn(doc, [first.id]), ['widget']);
+  assert.deepEqual(thingsIn(doc, [second.id]), []);
+
+  // A look whose style has helpers for nothing yet, directed for the first scene.
+  const base = fresh.looks2d!.find(l => l.id === lookId)!.style;
+  const shot = (s: typeof first) => ({ view: 'overview', why: 'sets it up', composition: 'centred', camera: 'holds', beats: beatsOf(s).map(() => 'shown'), opens: 'a sheet', closes: 'a sheet', hash: 'x' });
+  const id = 'partlook01';
+  await store.updateStoryboard(BOARD, b => ({ ...b!, looks2d: [...(b!.looks2d ?? []).filter(l => l.id !== id), {
+    id, name: 'Part look', notes: 'Ink.', refs: [], staging: 'free', style: base, made: [], scenes: {}, at: 0, engine: 'ollama', model: 'fake',
+    direction: { vocabulary: [{ entity: 'widget', depiction: 'a paper cube' }, { entity: 'gadget', depiction: 'a coin' }], continuity: [], scenes: { [first.id]: shot(first) }, engine: 'x', model: 'x', at: 0 },
+  }] }));
+  const asked: string[] = [];
+  const scripted: ChatClient = { chat: async (req: ChatRequest) => {
+    const prompt = String(req.messages.at(-1)!.content);
+    asked.push(prompt);
+    if (req.messages[0].content === DIRECTOR_SYSTEM) throw new Error('no direction is needed here');
+    return reply(`\`\`\`js\n${/Write only what is added/.test(prompt) ? 'function zzqxWidget(c, x, y, sc = 1, o = {}) { /* a paper cube */ }' : code}\n\`\`\``);
+  } };
+  const started = await job.startLook2DJob({ doc: { ...doc, looks2d: (await store.readStoryboard(BOARD)).looks2d }, look: id, scenes: [first.id], engine: 'ollama', model: 'fake', client: scripted });
+  assert.deepEqual(started.plan, ['style', 'scenes'], 'the missing helper is added before the scene is drawn');
+  await ended();
+  assert.equal(job.look2DJobStatus(BOARD).last?.ok, true, job.look2DJobStatus(BOARD).last?.error ?? '');
+  const addition = asked.find(p => /Write only what is added/.test(p))!;
+  assert.ok(addition, 'only an addition is asked for');
+  assert.match(addition, /## The style, defined already/);
+  assert.match(addition, /zzqx widget/i);
+  assert.doesNotMatch(addition, /yyqv gadget/i, 'no helper for a thing these scenes do not show');
+  const look = (await store.readStoryboard(BOARD)).looks2d!.find(l => l.id === id)!;
+  assert.ok(look.style.startsWith(base), 'the style there is kept as it was');
+  assert.match(look.style, /Added for this video: zzqx widget[\s\S]*function zzqxWidget/);
+  assert.deepEqual(look.made, ['widget']);
+  assert.ok(look.scenes[first.id]);
+});
+
+test('a call is sent again for the connection or a busy provider, never for a usage limit', () => {
+  assert.ok(job.transient("Claude CLI: API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)"));
+  assert.ok(job.transient('read ECONNRESET'));
+  assert.ok(job.transient('API Error: 529 Overloaded'));
+  assert.ok(!job.transient("Claude CLI: You've hit your session limit · resets 10:10pm"));
+  assert.ok(!job.transient('Unexpected token )'));
+});
+
+test('a library look\'s canvas try sets up in one call, and only the broken part of it is sent back', async () => {
+  const { writeFile, mkdir } = await import('node:fs/promises');
+  const { DIRECTOR_SYSTEM } = await import('../src/storyboard/direction.ts');
+  const { beatsOf } = await import('../src/storyboard/types.ts');
+  const fresh = await store.readStoryboard(BOARD), [first] = fresh.scenes;
+  const base = fresh.looks2d!.find(l => l.id === lookId)!.style;
+  // A library look whose showcase style is the fixture's.
+  await mkdir(path.join(data, 'library', 'looks'), { recursive: true });
+  await writeFile(path.join(data, 'library', 'looks', 'paper-test.json'), JSON.stringify({ id: 'paper-test', name: 'Paper Test', versions: [{ id: 'v1', notes: 'Ink on paper.', refs: [], applications: [], sketch: { style: base, scenes: {} } }] }));
+  const doc = { ...fresh, entities: [{ id: 'widget', name: 'zzqx widget', means: 'a thing' }, { id: 'gadget', name: 'yyqv gadget', means: 'unused' }],
+    scenes: fresh.scenes.map(s => s.id === first.id ? { ...s, title: `${s.title} with the zzqx widget` } : s) };
+  const asked: { system: string; prompt: string }[] = [];
+  const direction = { vocabulary: [{ entity: 'widget', depiction: 'a paper cube' }], continuity: ['ink on paper'],
+    scenes: { [first.id]: { view: 'overview', why: 'sets it up', composition: 'centred', camera: 'holds', beats: beatsOf(first).map(() => 'shown'), opens: 'a sheet', closes: 'a sheet' } } };
+  let setupCalls = 0;
+  const scripted: ChatClient = { chat: async (req: ChatRequest) => {
+    const prompt = String(req.messages.at(-1)!.content);
+    asked.push({ system: String(req.messages[0].content), prompt });
+    if (req.messages[0].content === DIRECTOR_SYSTEM) throw new Error('no separate direction call');
+    if (/# How to direct/.test(String(req.messages[1].content)) && !/Draw this scene|draw\(c, s, d\)/.test(prompt.slice(0, 200))) {
+      setupCalls++;
+      // First the direction reads but the code does not run; then only the code comes back.
+      if (setupCalls === 1) return reply(`\`\`\`json\n${JSON.stringify(direction)}\n\`\`\`\n\`\`\`js\nfunction zzqxWidget(c, x, y {\n\`\`\``);
+      return reply('```js\nfunction zzqxWidget(c, x, y, sc = 1, o = {}) { /* a paper cube */ }\n```');
+    }
+    return reply(`\`\`\`js\n${code}\n\`\`\``);
+  } };
+  const started = await job.startLook2DJob({ doc, scenes: [first.id], staging: 'free', source: { library: { look: 'paper-test', version: 'v1' } }, engine: 'ollama', model: 'fake', client: scripted });
+  assert.deepEqual(started.plan, ['setup', 'scenes'], 'no separate direction or style step');
+  await ended();
+  assert.equal(job.look2DJobStatus(BOARD).last?.ok, true, job.look2DJobStatus(BOARD).last?.error ?? '');
+  assert.equal(setupCalls, 2, 'the setup, then only its broken code sent back');
+  const setup = asked.find(a => /# How to direct/.test(a.prompt))!.prompt;
+  assert.match(setup, /## The style, defined already/);
+  assert.match(setup, /"widget"/);
+  assert.doesNotMatch(setup, /yyqv gadget/i, 'only the things the tried scene shows');
+  assert.match(asked.find(a => /Reply with only that block again/.test(a.prompt))!.prompt, /Unexpected|Expected|error/i);
+  const look = (await store.readStoryboard(BOARD)).looks2d!.find(l => l.id === started.look)!;
+  assert.ok(look.style.startsWith(base), 'the library look\'s own style is kept');
+  assert.match(look.style, /Added for this video: zzqx widget[\s\S]*function zzqxWidget/);
+  assert.deepEqual(look.made, ['widget']);
+  assert.deepEqual(Object.keys(look.direction!.scenes), [first.id]);
+  assert.deepEqual(look.direction!.vocabulary.map(v => v.entity), ['widget']);
+  assert.ok(look.scenes[first.id], 'the scene is drawn');
+});
+
+test('drawing more in a try asks the director only for the things not depicted yet, keeping the ones decided', async () => {
+  const { directorPrompt, readDirection } = await import('../src/storyboard/direction.ts');
+  const { beatsOf } = await import('../src/storyboard/types.ts');
+  const fresh = await store.readStoryboard(BOARD), [first, second] = fresh.scenes;
+  const doc = { ...fresh, entities: [{ id: 'widget', name: 'zzqx widget', means: 'a thing' }, { id: 'gadget', name: 'yyqv gadget', means: 'another' }] };
+  const shot = (s: typeof first) => ({ view: 'overview', why: 'w', composition: 'c', camera: 'k', beats: beatsOf(s).map(() => 'b'), opens: 'o', closes: 'x' });
+  const fixed = { vocabulary: [{ entity: 'widget', depiction: 'a paper cube' }], continuity: ['ink'], scenes: { [first.id]: { ...shot(first), hash: 'h' } }, engine: 'e', model: 'm', at: 0 };
+  const scope = { only: [second.id], fixed, things: ['widget', 'gadget'] };
+  const prompt = directorPrompt(doc, { name: 'L', notes: '', pictures: 0 }, scope);
+  assert.match(prompt, /Things to depict now[\s\S]*gadget/);
+  assert.match(prompt, /The vocabulary has "gadget", each once/);
+  assert.match(readDirection({ scenes: { [second.id]: shot(second) } }, doc, { engine: 'e', model: 'm', at: 0 }, scope).errors.join(), /no depiction of "gadget"/);
+  const read = readDirection({ vocabulary: [{ entity: 'gadget', depiction: 'a coin' }, { entity: 'widget', depiction: 'redone' }], scenes: { [second.id]: shot(second) } }, doc, { engine: 'e', model: 'm', at: 0 }, scope);
+  assert.deepEqual(read.errors, []);
+  assert.deepEqual(read.direction!.vocabulary, [{ entity: 'widget', depiction: 'a paper cube' }, { entity: 'gadget', depiction: 'a coin' }], 'what was decided stays as it was');
+});
+
+test('a direction answering the camera as keyframes is read, not sent back', async () => {
+  const { readDirection } = await import('../src/storyboard/direction.ts');
+  const { beatsOf } = await import('../src/storyboard/types.ts');
+  const fresh = await store.readStoryboard(BOARD), [first] = fresh.scenes, doc = { ...fresh, entities: [] };
+  const read = readDirection({ vocabulary: [], continuity: [], scenes: { [first.id]: { view: 'overview', why: 'w', composition: 'c', camera: [[0, 800, 500, 1.08], [4, 800, 480, 1]], beats: beatsOf(first).map(() => 'b'), opens: 'o', closes: 'x' } } },
+    doc, { engine: 'e', model: 'm', at: 0 }, { only: [first.id] });
+  assert.deepEqual(read.errors, []);
+  assert.equal(read.direction!.scenes[first.id].camera, '[[0,800,500,1.08],[4,800,480,1]]');
+});
+
+test('a try whose setup failed sets up again on the library look\'s style when carried on', async () => {
+  const fresh = await store.readStoryboard(BOARD), [first] = fresh.scenes;
+  const failed = { id: 'setupfail01', name: 'Paper Test', library: { look: 'paper-test', version: 'v1' }, notes: 'Ink on paper.', refs: [], staging: 'free' as const, style: '', scenes: {}, at: 0, engine: 'ollama', model: 'fake' };
+  await store.updateStoryboard(BOARD, b => ({ ...b!, looks2d: [...(b!.looks2d ?? []).filter(l => l.id !== failed.id), failed] }));
+  const hung: ChatClient = { chat: req => new Promise((_, reject) => {
+    const stop = () => reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' }));
+    if (req.signal?.aborted) stop(); else req.signal?.addEventListener('abort', stop);
+  }) };
+  const started = await job.startLook2DJob({ doc: await store.readStoryboard(BOARD), look: failed.id, scenes: [first.id], staging: 'free', engine: 'ollama', model: 'fake', client: hung,
+    resume: { kind: 'try', done: [], log: [] } });
+  assert.deepEqual(started.plan, ['setup', 'scenes'], 'not a direction and a whole new style');
+  job.cancelLook2DJob(BOARD);
+  await ended();
+  await job.discardLook2DRun(BOARD).catch(() => undefined);
+});
+
+test('each part of a run goes to its own model', async () => {
+  const { beatsOf } = await import('../src/storyboard/types.ts');
+  const fresh = await store.readStoryboard(BOARD), [, , third] = fresh.scenes;
+  const doc = { ...fresh, entities: [{ id: 'widget', name: 'zzqx widget', means: 'a thing' }], scenes: fresh.scenes.map(s => s.id === third.id ? { ...s, title: `${s.title} with the zzqx widget` } : s) };
+  const base = fresh.looks2d!.find(l => l.id === lookId)!.style, id = 'partmodels01';
+  const shot = { view: 'overview', why: 'w', composition: 'c', camera: 'k', beats: beatsOf(third).map(() => 'b'), opens: 'o', closes: 'x', hash: 'h' };
+  await store.updateStoryboard(BOARD, b => ({ ...b!, looks2d: [...(b!.looks2d ?? []).filter(l => l.id !== id), {
+    id, name: 'Parts', notes: '', refs: [], staging: 'free' as const, style: base, made: [], scenes: {}, at: 0, engine: 'ollama', model: 'fake',
+    direction: { vocabulary: [{ entity: 'widget', depiction: 'a cube' }], continuity: [], scenes: { [third.id]: shot }, engine: 'e', model: 'm', at: 0 } }] }));
+  const used: { model: string; addition: boolean }[] = [];
+  const scripted: ChatClient = { chat: async (req: ChatRequest) => {
+    const addition = /Write only what is added/.test(String(req.messages.at(-1)!.content));
+    used.push({ model: req.model, addition });
+    return reply(`\`\`\`js\n${addition ? 'function zzqxWidget(c, x, y, sc = 1, o = {}) {}' : code}\n\`\`\``);
+  } };
+  await job.startLook2DJob({ doc: { ...doc, looks2d: (await store.readStoryboard(BOARD)).looks2d }, look: id, scenes: [third.id], engine: 'ollama', model: 'fake', client: scripted,
+    models: { style: { engine: 'ollama', model: 'helpers-model' }, scenes: { engine: 'ollama', model: 'scenes-model' } } });
+  await ended();
+  assert.equal(job.look2DJobStatus(BOARD).last?.ok, true, job.look2DJobStatus(BOARD).last?.error ?? '');
+  assert.deepEqual(used.filter(u => u.addition).map(u => u.model), ['helpers-model']);
+  assert.deepEqual([...new Set(used.filter(u => !u.addition).map(u => u.model))], ['scenes-model']);
+});

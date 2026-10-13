@@ -11,8 +11,9 @@ import { took, usd } from './run-state.tsx';
 import { pad2, type StoryboardDoc } from './types.ts';
 
 type Phase = Look2DJob['phase'];
-const STEP: Record<Phase, string> = { direction: 'Direction', style: 'Style', objects: 'Objects', scenes: 'Scenes', connect: 'Cuts' };
+const STEP: Record<Phase, string> = { setup: 'Setup', direction: 'Direction', style: 'Style', objects: 'Objects', scenes: 'Scenes', connect: 'Cuts' };
 const STEP_DOES: Record<Phase, string> = {
+  setup: 'One model call decides how the look shows the things these scenes show and how the scenes are framed, and writes helpers for them on the look\'s own style.',
   direction: 'A director decides, from the explanation, how the look shows each thing and each scene. One model call.',
   style: 'The look is written as drawing code for this video. One model call.',
   objects: 'The things this video talks about are made as objects in the look, so every scene places the same ones. One model call.',
@@ -87,9 +88,17 @@ interface Props {
   look?: string;
 }
 
-/** The look run on this storyboard: going, or stopped with work left. Nothing when there is neither. */
+/** The look runs on this storyboard: each going (tries side by side), or the one stopped with work left. Nothing when there is neither. */
 export function LookRunPanel({ doc, run, engine, look }: Props) {
-  const { job, paused } = run;
+  const going = run.jobs.filter(j => !look || j.look === look);
+  // Side by side, every run is stopped alike: pausing (to carry on later) is for a run going alone.
+  const alone = run.jobs.length === 1;
+  if (going.length) return <>{going.map(job => <RunningPanel key={job.id} doc={doc} run={run} job={job} pausable={alone && job.resumable} />)}</>;
+  return <HeldPanel doc={doc} run={run} engine={engine} look={look} />;
+}
+
+/** One run going: its steps, what is in hand, and stopping it (pausing too, for the run that started alone). */
+function RunningPanel({ doc, run, job, pausable }: { doc: StoryboardDoc; run: Look2DRun; job: Look2DJob; pausable: boolean }) {
   const [now, setNow] = useState(Date.now());
   const [error, setError] = useState('');
   const [asking, setAsking] = useState('');
@@ -99,13 +108,11 @@ export function LookRunPanel({ doc, run, engine, look }: Props) {
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, [job?.id]);
-  useEffect(() => { setError(''); setAsking(''); }, [job?.id, paused?.id, paused?.at]);
   const act = async (name: string, work: () => Promise<unknown>) => {
     setError(''); setAsking(name);
     try { await work(); } catch (e) { setError((e as Error).message); } finally { setAsking(''); }
   };
-
-  if (job && (!look || job.look === look)) {
+  {
     const failed = job.failed.map(f => f.scene), part = shareOf(job.plan, job.phase, job.scenes.length, job.done.length, failed.length);
     const sc = (id: string) => `SC ${pad2(doc.scenes.findIndex(s => s.id === id) + 1)}`;
     // What is in hand: the phase's one call (direction, style, objects), or each scene being drawn.
@@ -120,10 +127,10 @@ export function LookRunPanel({ doc, run, engine, look }: Props) {
         <span className="mono run-meta" role="status">{Math.round(part * 100)}% · {took((now - job.started) / 1000)} · {engineName(job.engine)} {job.model}{andSpend(job.cost, job.usage)}{job.repairs ? ` · ${job.repairs} ${tr('sent back to fix')}` : ''}</span>
         <span className="run-buttons">
           <DevLink />
-          {job.resumable && <button className="quiet" disabled={!!job.pausing || !!asking} onClick={() => act('pause', run.pause)}
+          {pausable && <button className="quiet" disabled={!!job.pausing || !!asking} onClick={() => act('pause', run.pause)}
             title={tr('The scenes being drawn now finish and are saved; nothing new starts. Continue it whenever you like.')}>{job.pausing ? tr('Pausing…') : tr('Pause')}</button>}
-          <button className="go stop" disabled={!!asking} onClick={() => act('stop', run.cancel)}
-            title={job.resumable ? tr('Ends the calls in hand now: what they were drawing is lost, everything saved is kept. It can still be continued.') : tr('Ends it now. What was saved is kept.')}>{tr('Stop')}</button>
+          <button className="go stop" disabled={!!asking} onClick={() => act('stop', () => run.cancel(job.id))}
+            title={pausable ? tr('Ends the calls in hand now: what they were drawing is lost, everything saved is kept. It can still be continued.') : tr('Ends it now. What was saved is kept.')}>{tr('Stop')}</button>
         </span>
       </div>
       <Steps plan={job.plan} phase={job.phase} scenes={job.scenes.length} done={job.done.length} />
@@ -138,8 +145,19 @@ export function LookRunPanel({ doc, run, engine, look }: Props) {
       {error && <p className="error" role="alert">{error}</p>}
     </section>;
   }
+}
 
-  if (paused && !job && (!look || paused.look === look)) {
+/** The run that ended with work left: carried on, with its engine or the one chosen now, or dismissed. */
+function HeldPanel({ doc, run, engine, look }: Props) {
+  const { paused } = run;
+  const [error, setError] = useState('');
+  const [asking, setAsking] = useState('');
+  useEffect(() => { setError(''); setAsking(''); }, [paused?.id, paused?.at]);
+  const act = async (name: string, work: () => Promise<unknown>) => {
+    setError(''); setAsking(name);
+    try { await work(); } catch (e) { setError((e as Error).message); } finally { setAsking(''); }
+  };
+  if (paused && (!look || paused.look === look)) {
     const left = paused.scenes.filter(id => !paused.done.includes(id)).length, failed = paused.failed.map(f => f.scene);
     const other = engine && engine.ready && (engine.engine !== paused.engine || engine.model !== paused.model) ? engine : null;
     const leftLine = left ? `${left} ${left === 1 ? tr('scene left') : tr('scenes left')}` : paused.plan.includes('connect') ? tr('the cuts left to connect') : tr('nothing left to draw');

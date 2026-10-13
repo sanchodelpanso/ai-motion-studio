@@ -600,7 +600,8 @@ export interface VersionChoice { set: string; version: string; revision: number 
 export const look2dApi = {
   start: (name: string, request: Look2DRequest) => fetch(board(name, 'look2d'), send('POST', request)).then(r => json<Look2DJob>(r)),
   status: (name: string) => fetch(board(name, 'look2d/status')).then(r => json<Look2DStatus>(r)),
-  cancel: (name: string) => fetch(board(name, 'look2d/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  /** Stop one run by its id, or every run on the storyboard. */
+  cancel: (name: string, id?: string) => fetch(board(name, 'look2d/cancel'), send('POST', id ? { id } : {})).then(r => json<{ ok: boolean }>(r)),
   /** Pause the run: the calls in hand finish and are saved, nothing new starts. It can be continued. */
   pause: (name: string) => fetch(board(name, 'look2d/pause'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   /** Carry on the run that was paused, stopped or cut off, from what it saved; with another engine if one is given. */
@@ -716,6 +717,12 @@ export interface AnimaticStatus { job: AnimaticJob | null; last: AnimaticDone | 
  * Drawing the video in a look, in 2D: a new try in a library look or the art direction (`source`), more scenes of
  * one drawn already (`look`), or its scenes connected to the ones before them (`connect`).
  */
+/** The parts of a 2D look run that can each have a model of their own. */
+export const LOOK2D_PARTS = ['direction', 'style', 'scenes', 'connect'] as const;
+export type Look2DPart = typeof LOOK2D_PARTS[number];
+/** An engine, its model and (for Claude and Codex) its effort. */
+export interface EngineSpec { engine: ShotEngine; model: string; effort?: string }
+
 export interface Look2DRequest {
   /** A new try: a library look's version, or (left out) the storyboard's own art direction. */
   source?: { library?: { look: string; version: string } };
@@ -746,6 +753,11 @@ export interface Look2DRequest {
   graph?: boolean;
   /** A new try only: library looks to try after it, one after another, on the same scenes. */
   next?: { look: string; version: string }[];
+  /**
+   * A model for each part of the run: the direction, the style's helpers (or a scene graph's objects), the scenes,
+   * the cuts. A part left out runs on `engine` and `model`.
+   */
+  models?: Partial<Record<Look2DPart, EngineSpec>>;
   engine: ShotEngine;
   model: string;
   effort?: string;
@@ -757,12 +769,14 @@ export interface Look2DJob {
   /** The Look2D it draws, and its name. */
   look: string;
   name: string;
+  /** The library version it is drawn in, when it is a library look's. */
+  library?: { look: string; version: string };
   kind: 'try' | 'produce' | 'draw' | 'connect' | 'fix';
   engine: ShotEngine;
   model: string;
   started: number;
   /** Directing the video in the look, writing its style, drawing the scenes, then connecting cuts. */
-  phase: 'direction' | 'style' | 'objects' | 'scenes' | 'connect';
+  phase: 'setup' | 'direction' | 'style' | 'objects' | 'scenes' | 'connect';
   scenes: string[];
   drawing: string[];
   done: string[];
@@ -832,7 +846,8 @@ export interface Look2DDone {
   error?: string;
 }
 
-export interface Look2DStatus { job: Look2DJob | null; last: Look2DDone | null; paused?: Look2DPaused | null }
+/** `job` is the run started first; `jobs` every run going (tries run side by side). */
+export interface Look2DStatus { job: Look2DJob | null; jobs?: Look2DJob[]; last: Look2DDone | null; paused?: Look2DPaused | null }
 
 /** At most this many mock frames a scene is drawn from. */
 export const MAX_LOOK2D_FRAMES = 3;

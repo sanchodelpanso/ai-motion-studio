@@ -21,7 +21,6 @@ import ThumbnailPanel from './ThumbnailPanel.tsx';
 import TagExplorer from './TagExplorer.tsx';
 import FinalReview from './FinalReview.tsx';
 import LookTestPanel from './LookTestPanel.tsx';
-import LibraryLooks from './LibraryLooks.tsx';
 import PlanPanel from './PlanPanel.tsx';
 import SelectedScenePlan from './SelectedScenePlan.tsx';
 import Specialists from './Specialists.tsx';
@@ -62,7 +61,6 @@ const SEQUENCE_VIEWS = [
 ] as const;
 type SequenceView = typeof SEQUENCE_VIEWS[number]['id'];
 const ALL_LOOK_VIEWS = [
-  { id: 'direction', label: tr('Art direction') },
   { id: '2d', label: tr('In 2D') },
   { id: '3d', label: tr('In 3D') },
 ] as const;
@@ -142,7 +140,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const editing = workspace === 'editor' && editorMode === 'edit';
   const [planView, setPlanView] = useUIState<PlanView>(doc.id, 'plan-view', 'overview', v => PLAN_VIEWS.some(view => view.id === v));
   const [sequenceView, setSequenceView] = useUIState<SequenceView>(doc.id, 'sequence-view', 'scene', v => SEQUENCE_VIEWS.some(view => view.id === v));
-  const [lookView, setLookView] = useUIState<LookView>(doc.id, 'look-view', 'direction', v => LOOK_VIEWS.some(view => view.id === v));
+  const [lookView, setLookView] = useUIState<LookView>(doc.id, 'look-view', '2d', v => LOOK_VIEWS.some(view => view.id === v));
   /** The Editor's Inspector, on the right. */
   const [inspectorOpen, setInspectorOpen] = useState(false);
   /** Voice-over's side panel: the selected scene's per-sentence speed and pauses. */
@@ -160,6 +158,17 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const toggleAnimaticPanel = (panel: 'language' | 'look' | 'build' | 'scene' | 'comments' | 'review') => setAnimaticPanel(open => open === panel ? '' : panel);
   const [visualReview, setVisualReview] = useState<ReviewSummary>({ running: false, issues: 0, scenes: {} });
   const workspaceTop = useRef<HTMLDivElement>(null);
+  /**
+   * A try handed to the 2D animatic to produce the video in: chosen there (in the Look panel when the video has a look
+   * already), and the animatic opened. The video's own look just opens.
+   */
+  const useForVideo = (look: string) => {
+    if (look !== doc.look2d) {
+      writeUI(doc.id, 'produce-source', `try:${look}`);
+      if (doc.look2d) setAnimaticPanel('look');
+    }
+    openWorkspace('animatic');
+  };
   const openWorkspace = (next: Workspace) => {
     setWorkspace(next);
     if (next !== 'editor') setPlaying(false);
@@ -527,7 +536,6 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   ];
   if (!progress.length) progress.push({ label: tr('Sketch'), done: readyOf(sketchStatuses), open: 'sketch' });
   const backlog = doc.scenes.flatMap((scene, i) => (scene.shot?.gaps ?? []).map(gap => ({ i, gap })));
-  const saveNotes = () => { setNotesFocused(false); if (notes !== (doc.look?.notes ?? '')) onPatch({ look: { notes } }); };
   // A scene the sketch has not reached shows as a text card, and one edited since it was sketched shows its old
   // sketch: say which, and where to look.
   // Producing a plan with open problems is allowed, but said: the explanation may still change.
@@ -860,31 +868,15 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       </div>
 
       <div id="workspace-panel-look" role="tabpanel" aria-labelledby="workspace-tab-look" hidden={workspace !== 'look'}>
-      <ViewToolbar<LookView> tabs={{ id: 'look-view', label: tr('Look views'), items: LOOK_VIEWS, value: lookView, onChange: setLookView }}
+      <ViewToolbar<LookView> {...(LOOK_VIEWS.length > 1 && { tabs: { id: 'look-view', label: tr('Look views'), items: LOOK_VIEWS, value: lookView, onChange: setLookView } })}
         helpLabel={tr('About the Look & style workspace')}
-        help={ON_3D ? tr('The look the video is produced in, in 2D or 3D. Choose or write one, try it in 2D on this video\'s scenes or in 3D as stills, then produce it: the 2D in the 2D animatic tab, the 3D under the player or in the 3D sequence tab. The mock stays as it is: it is the blocking of both.')
+        // In 2D, the help is how trying looks goes; elsewhere, what the workspace is for.
+        help={lookView === '2d' ? tr('Three steps. 1: pick a look and a few scenes. 2: Try it: those scenes are drawn in the look, so you can judge it on this video. 3: when you like a try, produce the whole video in it. Tries are kept side by side below; nothing here changes the plan or the sketch mock, and the mock is not used: each look stages the scenes itself, from the plan.')
+          : ON_3D ? tr('The look the video is produced in, in 2D or 3D. Choose or write one, try it in 2D on this video\'s scenes or in 3D as stills, then produce it: the 2D in the 2D animatic tab, the 3D under the player or in the 3D sequence tab. The mock stays as it is: it is the blocking of both.')
           : tr('The look the video is produced in. Choose or write one, try it in 2D on this video\'s scenes, then produce it in the 2D animatic tab. The mock stays as it is: it is the blocking.')} />
       {planWarning}
-      <section id="look-view-panel-direction" role="tabpanel" aria-labelledby="look-view-tab-direction" hidden={lookView !== 'direction'}>
-        <LibraryLooks doc={doc} onRefresh={onRefresh} onUsed={setNotes} />
-        <div className="look">
-          <div>
-            <div className="field-label">{tr('Art direction')}{doc.look?.library && <span>{tr('From the library:')} {doc.look.library.name} {doc.look.library.version}</span>}</div>
-            <textarea value={notes} onChange={e => setNotes(e.target.value)} onFocus={() => setNotesFocused(true)} onBlur={saveNotes} aria-label={tr('Art direction for every shot')}
-              placeholder={tr('The look every shot shares: materials, lighting, lens and camera language, how things move, what to avoid. e.g. Matte, tactile clay-like volumes on a near-black stage; one soft key light; cyan light is the only glow; eased, weighty motion with small overshoot.')} />
-          </div>
-          <div>
-            <div className="field-label">{tr('Look references')}<span>{tr('Up to six pictures')}</span></div>
-            <RefStrip label={tr('Look references')} refs={doc.look?.refs ?? []} onChange={refs => onPatch({ look: { refs } })} />
-          </div>
-        </div>
-        <div className="look-next">
-          <button type="button" className="quiet" onClick={() => setLookView('2d')}>{tr('Try it in 2D')} →</button>
-          {ON_3D && <button type="button" className="quiet" onClick={() => setLookView('3d')}>{tr('Test it in 3D')} →</button>}
-        </div>
-      </section>
       <section id="look-view-panel-2d" role="tabpanel" aria-labelledby="look-view-tab-2d" hidden={lookView !== '2d'}>
-        <Look2DTries doc={doc} index={index} run={look2d} onRefresh={onRefresh} onSeek={goTo} onUsed={setNotes} />
+        <Look2DTries doc={doc} index={index} run={look2d} onRefresh={onRefresh} onSeek={goTo} onUseForVideo={useForVideo} />
       </section>
       {ON_3D && <section id="look-view-panel-3d" role="tabpanel" aria-labelledby="look-view-tab-3d" hidden={lookView !== '3d'}>
         <LookTestPanel doc={doc} artDirection={notes} playhead={() => T.current} onPatch={onPatch} onRefresh={onRefresh} onSeekTime={seekTo}

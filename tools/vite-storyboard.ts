@@ -4,7 +4,7 @@ import path from 'node:path';
 import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { VARIANT_COUNTS, MAX_ASK_CHARS, MAX_VARIANT_REFS } from '../src/storyboard/look-variants.ts';
-import { BLOCKING_AT, LOOK_PRESETS, MAX_ANIMATIC_FRAMES, MAX_BLOCKING_CHARS, MAX_KEY_FRAMES, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type AnimaticRequest, type BoardJobRequest, type BriefSuggestRequest, type HookSuggestRequest, type Look2DRequest, type LookTestRequest, type VariantsJobRequest, type SequenceRequest, type ShotEngine, type ShotRequest } from '../src/storyboard/api.ts';
+import { BLOCKING_AT, LOOK2D_PARTS, LOOK_PRESETS, MAX_ANIMATIC_FRAMES, MAX_BLOCKING_CHARS, MAX_KEY_FRAMES, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type AnimaticRequest, type BoardJobRequest, type BriefSuggestRequest, type HookSuggestRequest, type Look2DRequest, type LookTestRequest, type VariantsJobRequest, type SequenceRequest, type ShotEngine, type ShotRequest } from '../src/storyboard/api.ts';
 import { BOARD_MINUTES } from '../src/storyboard/generate.ts';
 import { animaticJobStatus, cancelAnimaticJob, restoreAnimatic, startAnimaticJob } from './animatic-job.ts';
 import { boardJobStatus, cancelBoardJob, startBoardJob } from './storyboard-job.ts';
@@ -330,7 +330,11 @@ export function storyboardApi(): Plugin {
             const name = decodeURIComponent(in2d[1]), what = in2d[2];
             if (what === 'status' && req.method === 'GET') return reply(res, 200, look2DJobStatus(name));
             if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
-            if (what === 'cancel') return reply(res, 200, { ok: cancelLook2DJob(name) });
+            if (what === 'cancel') {
+              // One run by its id (tries go side by side), or every run on the storyboard.
+              const { id } = JSON.parse((await readBody(req)) || '{}') as { id?: unknown };
+              return reply(res, 200, { ok: cancelLook2DJob(name, typeof id === 'string' ? id : undefined) });
+            }
             if (what === 'pause') return reply(res, 200, { ok: pauseLook2DJob(name) });
             if (what === 'discard') return reply(res, 200, { ok: await discardLook2DRun(name) });
             if (what === 'resume') {
@@ -361,6 +365,12 @@ export function storyboardApi(): Plugin {
             if (!Array.isArray(next) || next.length > MAX_LOOK_PICKS || !next.every(l => l && typeof l.look === 'string' && typeof l.version === 'string')) return reply(res, 400, { error: `next is at most ${MAX_LOOK_PICKS} library looks ({look, version}) to try after this one.` });
             if (next.length && (typeof body.look === 'string' || body.connect || body.produce)) return reply(res, 400, { error: 'Only a new try can have looks queued after it.' });
             if (body.produce && body.connect) return reply(res, 400, { error: 'Producing connects the cuts itself.' });
+            // A model for each part of the run, where one is given.
+            const models = body.models ?? {};
+            if (!models || typeof models !== 'object' || Array.isArray(models) || !Object.entries(models).every(([part, m]) => (LOOK2D_PARTS as readonly string[]).includes(part)
+              && !!m && ENGINES.includes(m.engine as ShotEngine) && typeof m.model === 'string' && !!m.model && (m.effort === undefined || typeof m.effort === 'string'))) {
+              return reply(res, 400, { error: `models maps ${LOOK2D_PARTS.join(', ')} to {engine, model, effort?}.` });
+            }
             const notes = body.notes ?? [];
             if (!Array.isArray(notes) || !notes.every(id => typeof id === 'string' && doc.sequence?.notes?.some(n => n.id === id))) return reply(res, 400, { error: 'notes must be ids of this storyboard\'s timeline notes.' });
             if (notes.length && (typeof body.look !== 'string' || body.produce || body.connect || next.length)) return reply(res, 400, { error: 'Notes are fixed in a look drawn already, on their own.' });
@@ -379,6 +389,7 @@ export function storyboardApi(): Plugin {
               ...(next.length && { next: next.map(l => ({ look: l.look, version: l.version })) }),
               ...(body.connect === true && { connect: true }),
               ...(body.produce === true && { produce: true }),
+              ...(Object.keys(models).length && { models: Object.fromEntries(Object.entries(models).map(([part, m]) => [part, { engine: m!.engine, model: m!.model, ...(m!.effort && { effort: m!.effort }) }])) }),
               ...(notes.length && { notes }),
               ...(body.staging && { staging: body.staging }),
               ...(typeof body.direction === 'string' && body.direction.trim() && { direction: body.direction }),

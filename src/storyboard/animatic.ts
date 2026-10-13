@@ -606,6 +606,35 @@ export function styleUseWarnings(style: string, code: string): string[] {
 export const subjectSection = (subjects: { count: number; key: string }, after: number) => `## The subject as its source shows it
 ${after ? `After the look's ${after === 1 ? 'picture' : `${after} pictures`}, the` : 'The'} ${subjects.count === 1 ? 'picture attached is a slide' : `${subjects.count} pictures attached are slides`} of the presentation this video was planned from (${subjects.key}). They show the things this video talks about as its audience knows them. Where one pictures a real thing (an organ, a cell, a device, a chart's shape), depict that thing so it matches the picture in silhouette, proportions and parts. Take only what the things are: none of the slides' style, colours, gradients, icons or layout. The look alone decides how it is drawn.`;
 
+/** The style there already, shown to whoever writes on top of it. */
+export const styleBaseSection = (base: string) => `## The style, defined already\nEvery scene runs on it. Its own helpers draw the subjects the look was shown on elsewhere: draw this video's things with its palette, LOOK, textures and manner (appear, emphasis and the like), not with its objects.\n\`\`\`js\n${base}\n\`\`\``;
+
+/** What an addition to a style holds: colour keys it lacks, and the helpers named (`helpers`: "One helper per thing above"). */
+export const additionRules = (helpers: string) => `- Object.assign(P, { … }) with a key per colour of the colour language the palette lacks, named by what it means (e.g. found, cost), in the look's colours. Leave it out when none is missing.
+${helpers ? `- ${helpers}, drawn in this look's hand with its palette, LOOK and helpers, positioned by its centre and scaled, with a one-line comment giving its arguments, e.g. function boat(c, x, y, sc = 1, o = {}). Scenes will call them.\n` : ''}Redefine nothing in the style (no const P, LOOK, background, overlay, or a helper of the same name) and none of the kit's names. No draw function.`;
+
+/**
+ * What a style there already (the try's, or the library look's own showcase style) lacks for this video: its colour
+ * language as palette keys, and a helper per thing the scenes drawn now show. Written on top of it, never again: the
+ * look's palette, LOOK, background, finish and manner are not paid for twice.
+ */
+export function styleAdditionPrompt({ doc, base, things, scenes, views, pictures, subjects }: {
+  doc: StoryboardDoc; base: string; things: string[]; scenes: string[]; views: Record<string, string>; pictures: number; subjects?: { count: number; key: string };
+}): string {
+  const look = doc.look?.notes.trim(), spec = doc.look?.spec;
+  return [
+    `# ${doc.title}${doc.kicker ? ` · ${doc.kicker}` : ''}`,
+    `## Art direction\n${look || 'The style below is the look.'}${spec ? `\n\nIts parts:\n${lookLines(spec, doc.legend).join('\n')}` : ''}`,
+    pictures ? `## Look references\nThe ${subjects?.count ? 'first ' : ''}${pictures === 1 ? 'picture attached is' : `${pictures} pictures attached are`} the look's references.` : '',
+    subjects?.count ? subjectSection(subjects, pictures) : '',
+    doc.legend.length ? `## Colour language (each colour means one thing in every scene)\n${doc.legend.map(l => `- ${l.label}`).join('\n')}` : '',
+    styleBaseSection(base),
+    things.length ? `## This video's things, and how this look depicts them\n${things.map(t => `- ${t}`).join('\n')}` : '',
+    `## The scenes drawn now\n${doc.scenes.flatMap((s, i) => scenes.includes(s.id) ? [`- ${pad2(i + 1)} ${s.title} (${durationOf(s)} s): ${s.purpose ?? s.visuals.slice(0, 2).join(' · ')}${views[s.id] ? ` · seen as: ${views[s.id]}` : ''}`] : []).join('\n')}`,
+    `## Write only what is added\nReply with one \`\`\`js block, nothing else, run after the style above:\n${additionRules(things.length ? 'One helper per thing above' : '')}`,
+  ].filter(Boolean).join('\n\n');
+}
+
 /** The style request: the video's subject, colour language, look and recurring things. */
 export function stylePrompt({ doc, direction, current, pictures, restyle, reference, depict, directed, subjects }: StylePromptInput): string {
   const look = doc.look?.notes.trim(), spec = doc.look?.spec, own = !!restyle && ownColours(doc);

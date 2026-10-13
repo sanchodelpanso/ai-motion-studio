@@ -13,14 +13,17 @@ import { look2dApi, planApi } from './api.ts';
 import { Change } from './ChangeView.tsx';
 import { PanelToggle } from './Navigation.tsx';
 import { EngineNote, useEngine } from './engine.tsx';
-import { cutFrames, framesFor, lookSceneStatuses, type Look2DRun } from './Look2D.tsx';
+import { cutFrames, framesFor, lookSceneStatuses, SceneLoop, type Look2DRun } from './Look2D.tsx';
+import { LookChoice, LookPickerModal, type LookPickItem } from './LookPicker.tsx';
+import LookPreview from '../looks/LookPreview.tsx';
 import { LookRunPanel } from './LookRun.tsx';
+import { ProduceModal } from './ProduceModal.tsx';
 import { contentParts } from './mock-plan.ts';
 import { changedSinceDrawn } from './staleness.ts';
 import { took, usd } from './run-state.tsx';
 import { Cell, Chips, Colored, Section, Tip } from './Sections.tsx';
 import { drawnInLook } from './sketches/index.ts';
-import StyleTiles, { StylePreview, type StyleOption } from './StyleTiles.tsx';
+import { StylePreview, type StyleOption } from './StyleTiles.tsx';
 import { transitionOf } from './animatic.ts';
 import { beatsOf, durationOf, earlierDrawings, noteWork, openNotes, pad2, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 import ScenePlayer, { noteArea, noteState, noteWords, sceneNotes } from './ScenePlayer.tsx';
@@ -66,44 +69,73 @@ function ProduceVideo({ doc, run, label = 'Visual style', excluding }: { doc: St
   const picks = doc.lookPicks ?? [], tries = doc.looks2d ?? [];
   const own = !!(doc.look?.notes.trim() || doc.look?.refs.length || doc.look?.spec);
   const [source, setSource] = useUIState(doc.id, 'produce-source', '');
+  const [picking, setPicking] = useState(false);
+  /** The plan seen before producing, with a model per step. */
+  const [planning, setPlanning] = useState(false);
   const loadLibrary = () => { setLoadingLibrary(true); setLibraryError(''); libraryApi.list().then(setLibrary).catch(e => setLibraryError((e as Error).message)).finally(() => setLoadingLibrary(false)); };
   useEffect(loadLibrary, []);
   // A look picked for the video first, then a look tried here, then its own art direction.
   const options: StyleOption[] = [
     ...picks.filter(p => library.some(l => l.id === p.look)).map(p => ({ value: `pick:${p.look}`, label: p.name, detail: `${p.version} · Picked for this video`, library: { id: p.look, version: p.version } })),
-    ...tries.filter(l => l.id !== doc.look2d).map(l => ({ value: `try:${l.id}`, label: l.name, detail: `${l.library?.version ?? 'Custom'} · Tried on ${Object.keys(l.scenes).length} scenes`, tried: l, refs: l.refs, spec: l.spec, ...(l.library && { library: { id: l.library.look, version: l.library.version } }) })),
-    ...(own ? [{ value: 'own', label: tr('Storyboard art direction'), detail: 'Your art direction and references', refs: doc.look!.refs, spec: doc.look!.spec, ...(doc.look?.library && { library: { id: doc.look.library.look, version: doc.look.library.version } }) }] : []),
+    ...tries.filter(l => l.id !== doc.look2d).map(l => ({ value: `try:${l.id}`, label: l.name, detail: `${l.library?.version ?? 'Custom'} · ${l.engine === 'claude' ? 'Claude' : l.engine === 'gemini' ? 'Gemini' : l.engine === 'codex' ? 'Codex' : l.engine} ${l.model} · ${Object.keys(l.scenes).length} ${Object.keys(l.scenes).length === 1 ? tr('scene') : tr('scenes')}`, tried: l, refs: l.refs, spec: l.spec, ...(l.library && { library: { id: l.library.look, version: l.library.version } }) })),
+    // An art direction taken from the library is that library look, offered below: only one of its own is offered here.
+    ...(own && !doc.look?.library ? [{ value: 'own', label: tr('Storyboard art direction'), detail: 'Your art direction and references', refs: doc.look!.refs, spec: doc.look!.spec, ...(doc.look?.library && { library: { id: doc.look.library.look, version: doc.look.library.version } }) }] : []),
     ...library.filter(l => !picks.some(p => p.look === l.id)).map(l => ({ value: `lib:${l.id}`, label: l.name, detail: `${l.version} · Library style`, library: { id: l.id, version: l.version } })),
   ];
   // Changing the look offers the others: not the library version, or the art direction, it is drawn in now.
   const same = (o: StyleOption) => !!excluding && (excluding.library ? o.library?.id === excluding.library.look && o.library.version === excluding.library.version : o.value === 'own');
   const offered = options.filter(o => !same(o));
   const chosen = offered.some(o => o.value === source) ? source : offered[0]?.value ?? '';
-  const go = async () => {
-    const [kind, id] = chosen.split(':') as [string, string | undefined];
-    const tried = kind === 'try' ? tries.find(l => l.id === id) : undefined;
-    const left = tried ? doc.scenes.filter(s => !tried.scenes[s.id] || changedSinceDrawn(s, tried.scenes[s.id].hash, tried.scenes[s.id].code)).length : doc.scenes.length;
-    if (!confirm(`Produce the whole video in 2D in this look? ${tried ? '' : 'It is directed and styled first, then '}${left} scene${left === 1 ? '' : 's'} ${tried ? 'are' : 'are then'} drawn (a model call each) and the cuts that carry something over connected.`)) return;
+  // Each look previews moving: a try plays its first scene drawn on this video, a library look its showcase.
+  const item = (o: StyleOption): LookPickItem => {
+    const at = o.tried ? doc.scenes.findIndex(s => o.tried!.scenes[s.id]) : -1, lib = o.library && library.find(l => l.id === o.library!.id);
+    return {
+      value: o.value, name: o.label, meta: o.detail,
+      preview: playing => o.tried && at >= 0 ? <SceneLoop doc={drawnInLook(doc, o.tried)} index={at} playing={playing} />
+        : lib ? <LookPreview look={lib} playing={playing} /> : <span className="look-loop"><StylePreview option={o} doc={doc} /></span>,
+    };
+  };
+  const of = (kind: string) => offered.filter(o => o.value.startsWith(`${kind}:`) || (kind === 'own' && o.value === 'own')).map(item);
+  // The look the video is in now leads the tries, marked so, and cannot be chosen: producing is switching to another.
+  const now = doc.looks2d?.find(l => l.id === doc.look2d);
+  const nowItem: LookPickItem[] = now ? [{ ...item({ value: `now:${now.id}`, label: now.name, detail: `${now.library?.version ?? 'Custom'} · ${doc.scenes.filter(s => now.scenes[s.id]).length}/${doc.scenes.length} ${tr('scenes drawn')}`, tried: now, refs: now.refs, ...(now.library && { library: { id: now.library.look, version: now.library.version } }) }),
+    badge: `● ${tr('In the video')}`, off: tr('The video is in this look already: choose another to switch to.') }] : [];
+  const sections = [
+    { title: tr('Tried on this storyboard'), items: [...nowItem, ...of('try')] },
+    { title: tr('Picked for this video'), items: of('pick') },
+    { title: tr('This storyboard'), items: of('own') },
+    { title: tr('All looks'), items: of('lib') },
+  ];
+  const shown = offered.find(o => o.value === chosen);
+  const [kind, id] = chosen.split(':') as [string, string | undefined];
+  const tried = kind === 'try' ? tries.find(l => l.id === id) : undefined;
+  const go = async (models: NonNullable<Parameters<Look2DRun['start']>[0]['models']>) => {
+    setPlanning(false);
     setError('');
     const pick = picks.find(p => p.look === id), lib = library.find(l => l.id === id);
     const source = kind === 'pick' && pick ? { library: { look: pick.look, version: pick.version } } : kind === 'lib' && lib ? { library: { look: lib.id, version: lib.version } } : undefined;
     const ids = doc.scenes.map(s => s.id);
     try {
-      await start({ produce: true, scenes: ids, ...engineOf(choice), ...(tried ? { look: tried.id, ...framesFor(doc, tried.staging, ids) } : source ? { source } : {}), ...(direction.trim() && { direction }) });
+      await start({ produce: true, scenes: ids, ...engineOf(choice), models, ...(tried ? { look: tried.id, ...framesFor(doc, tried.staging, ids) } : source ? { source } : {}), ...(direction.trim() && { direction }) });
     } catch (e) { setError((e as Error).message); }
   };
   return <div className="produce">
-    <div className="field-label"><Tip label={label} tip="Choose a tile to preview it. Production starts only when you press the button below." /></div>
+    <div className="field-label"><Tip label={label} tip="Click the preview to choose a look: tried on this storyboard, picked for this video, or any in the library. Production starts only when you press the button below." /></div>
     {loadingLibrary && <p className="hint" role="status">{tr('Loading visual styles…')}</p>}
     {libraryError && <p className="error" role="alert">{tr('Could not load the style library.')} <button className="quiet" onClick={loadLibrary}>{tr('Retry')}</button></p>}
-    <StyleTiles doc={doc} options={offered} value={chosen} onChange={setSource} disabled={!!job} />
+    {!!offered.length && <LookChoice items={shown ? [{ ...item(shown), badge: tr('Selected · not in the video yet') }] : []} label={label} empty={tr('No look selected: click to choose')} disabled={!!job} playing={!job} onOpen={() => setPicking(true)} />}
+    {planning && shown && <ProduceModal doc={doc} name={shown.label} {...(tried && { look: tried })} onProduce={go} onClose={() => setPlanning(false)} />}
+    {picking && <LookPickerModal title={tr('Choose the look to produce the video in')} hint={tr('A try keeps the scenes it drew: only the rest are drawn')}
+      sections={sections} chosen={[chosen]} chosenLabel={tr('Selected')} onToggle={setSource} onClose={() => setPicking(false)} />}
     {!loadingLibrary && !libraryError && !offered.length && <p className="hint">{tr('No styles available yet.')} <a href="/looks.html">{tr('Add a style to the library')}</a> {tr('or write an art direction in Look & style.')}</p>}
     <div className="field-label"><Tip label="What to ask of the whole video" tip="Optional. Read by the director and every scene drawn." /></div>
     <textarea rows={2} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} aria-label={tr('What to ask of the whole video')}
       placeholder={tr('Optional. e.g. Make RAM a real desk seen from above; keep the warehouse far in the background.')} />
     <EngineNote choice={choice} />
     <div className="actions">
-      <button className="go" disabled={!!job || !choice.ready || !chosen} onClick={go}>{tr('Produce the whole video in 2D')}</button>
+      <button className="go" disabled={!!job || !choice.ready || !chosen} onClick={() => setPlanning(true)}>{tr('Produce the whole video in')} {shown?.label ?? tr('2D')}…</button>
+      {tried && <button className="quiet" disabled={!!job} onClick={() => look2dApi.use(doc.id, tried.id).then(() => undefined, e => setError((e as Error).message))}
+        title={tr('Makes this try the video\'s look without drawing anything: its drawn scenes play in it, the rest as their sketch. Produce later to draw the rest.')}>{tr('Switch without drawing')}</button>}
     </div>
     {error && <p className="error">{error}</p>}
     <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />
@@ -154,11 +186,12 @@ export function LookPanel({ doc, run, onChoose }: { doc: StoryboardDoc; run: Loo
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
   if (!look) return null;
   return <div className="look-panel sections">
+    <div className="field-label">{tr('The video is in')}</div>
     <div className="look-panel-now">
-      <span className="look-chip-preview"><StylePreview option={referenceOf(look)} doc={doc} /></span>
+      <span className="look-chip-preview"><StylePreview option={referenceOf(look)} doc={doc} /><span className="look-badge">● {tr('In the video')}</span></span>
       <div><strong>{look.name}{look.library ? ` ${look.library.version}` : ''}</strong><span className="hint">{sourceOf(look)} · {stagingOf(look)}</span></div>
     </div>
-    <ProduceVideo doc={doc} run={run} label="Use another look" excluding={look} />
+    <ProduceVideo doc={doc} run={run} label="Switch to another look" excluding={look} />
     <div className="actions"><button className="quiet" onClick={onChoose}>{tr('Or try looks on a few scenes first, in Look & style')}</button></div>
   </div>;
 }
@@ -222,7 +255,8 @@ export function BuildPanel({ doc, run }: { doc: StoryboardDoc; run: Look2DRun })
   };
   const draw = (ids: string[]) => run2d({ look: look.id, scenes: ids, ...framesFor(doc, look.staging, ids), ...engine, ...(direction.trim() && { direction }) });
   /** The rest of the video in one run: every scene left, then the cuts. */
-  const buildRest = () => { const ids = doc.scenes.map(s => s.id); return run2d({ look: look.id, produce: true, scenes: ids, ...framesFor(doc, look.staging, ids), ...engine, ...(direction.trim() && { direction }) }); };
+  const [planning, setPlanning] = useState(false);
+  const buildRest = (models: NonNullable<Parameters<Look2DRun['start']>[0]['models']>) => { setPlanning(false); const ids = doc.scenes.map(s => s.id); return run2d({ look: look.id, produce: true, scenes: ids, models, ...framesFor(doc, look.staging, ids), ...engine, ...(direction.trim() && { direction }) }); };
   const connect = (ids: string[]) => run2d({ look: look.id, scenes: ids, connect: true, frames: cutFrames(doc, look, ids), ...engine });
   // The timeline's open notes, and what fixing each redraws: the scenes they lie in, the cuts they span.
   const notes = openNotes(doc).map(n => ({ n, ...noteWork(doc, n) }));
@@ -235,12 +269,13 @@ export function BuildPanel({ doc, run }: { doc: StoryboardDoc; run: Look2DRun })
     {job || run.paused ? <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />
       : last && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}</p>}
     {error && <p className="error">{error}</p>}
+    {planning && <ProduceModal doc={doc} name={`${look.name}${look.library ? ` ${look.library.version}` : ''}`} look={look} onProduce={buildRest} onClose={() => setPlanning(false)} />}
     <div className="points-grid one">
       <Cell label="The whole sequence" tip="Optional instructions, sent with every scene these buttons draw">
         <textarea rows={3} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} aria-label={tr('Instructions for the whole sequence')} placeholder={tr('Optional. e.g. Keep the same paper texture and slower entrances throughout.')} />
         <EngineNote choice={choice} />
         <div className="actions">
-          {remaining.length ? <button className="go" disabled={!!job || !choice.ready} onClick={buildRest}>{tr('Build the')} {remaining.length} {tr('scene')}{remaining.length === 1 ? '' : 's'} {tr('left, then the cuts')}</button>
+          {remaining.length ? <button className="go" disabled={!!job || !choice.ready} onClick={() => setPlanning(true)}>{tr('Build the')} {remaining.length} {tr('scene')}{remaining.length === 1 ? '' : 's'} {tr('left, then the cuts')}</button>
             : <span className="hint">{tr('Every scene is drawn and up to date.')}</span>}
           <button className="quiet" disabled={!!job || !choice.ready} onClick={() => { if (confirm(`Draw all ${doc.scenes.length} scenes in the look again? Each costs a model call; the drawings now can be put back scene by scene.`)) draw(doc.scenes.map(s => s.id)); }}>{tr('Draw every scene again')}</button>
           {!!connectable.length && <button className="quiet" disabled={!!job || !choice.ready} title={tr('Redraws scene openings so shared objects continue from the scene before')}
