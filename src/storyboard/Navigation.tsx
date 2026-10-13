@@ -4,7 +4,7 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
 
 export const WORKSPACES = [
-  { id: 'review', label: tr('Review') },
+  { id: 'editor', label: tr('Editor') },
   { id: 'plan', label: tr('Plan') },
   { id: 'sketch', label: tr('Sketch') },
   { id: 'animatic', label: tr('2D animatic') },
@@ -16,7 +16,6 @@ export const WORKSPACES = [
   { id: 'assets', label: tr('Assets') },
   { id: 'thumbnails', label: tr('Thumbnails') },
   { id: 'tags', label: 'Tag Explorer' },
-  { id: 'editor', label: tr('Editor') },
   { id: 'final', label: tr('Final review') },
   { id: 'export', label: tr('Export') },
   { id: 'production', label: tr('Production notes') },
@@ -26,7 +25,6 @@ export const WORKSPACES = [
 export type Workspace = typeof WORKSPACES[number]['id'];
 
 const WORKSPACE_ICONS: Record<Workspace, ReactNode> = {
-  review: <><rect x="3" y="4" width="18" height="14" rx="2" /><path d="m10 8 5 3-5 3ZM8 21h8" /></>,
   plan: <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V2h6v2M9 9h6M9 13h6M9 17h4" /></>,
   sketch: <><path d="m4 16-1 5 5-1L20 8l-4-4ZM13 7l4 4M3 21h18" /></>,
   animatic: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4m-7-7-4 3 4 3Z" /></>,

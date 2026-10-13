@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
 import { applyEditOps, describeOp, type EditOp } from '../src/editor/ops.ts';
 import type { EditStep } from '../src/editor/api.ts';
 import { layoutCut } from '../src/editor/layout.ts';
@@ -15,14 +15,41 @@ const BOARD = 'why-arr-3-is-instant-but-finding-42-is-n';
 // which would write it to the board.
 test.describe.configure({ timeout: 90_000 });
 
-async function openEditor(page: Page) {
+/** The Editor, viewing or editing (it opens viewing, the first time). */
+async function openEditor(page: Page, mode: 'View only' | 'Edit' = 'Edit') {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.addInitScript(() => { if (!sessionStorage.getItem('kept')) { localStorage.clear(); sessionStorage.setItem('kept', '1'); } });
   await page.goto(`/storyboard.html?board=${BOARD}`);
   await page.locator('#workspace-tab-editor').click();
+  await page.getByRole('radio', { name: mode, exact: true }).click();
   await expect(page.locator('.editor-viewport')).toBeVisible();
   return errors;
+}
+
+/**
+ * The board voiced with 1.5 s sentences, each with a 200 ms pause in it; the server's commit is answered here with
+ * the same layout (src/editor/layout.ts) the server uses. Returns the edits sent and the clips.
+ */
+async function voicedBoard(page: Page, request: APIRequestContext) {
+  const source = await (await request.get(`/api/storyboards/${BOARD}`)).json() as StoryboardDoc;
+  const unvoiced = { ...source, voice: { script: '', source: 'narration' as const, voice: 'af_heart', speed: 1 } };
+  const clips = narrationScript(unvoiced).clips.map((c): SpokenClip => ({ ...c, seconds: 1.5, speed: 1, voice: 'af_heart', engine: 'kokoro', model: 'mlx-community/Kokoro-82M-bf16', text: speakable(c.text), file: `clip-${c.id}.wav`,
+    silences: [{ anchor: 'phrase:1@0.70', kind: 'phrase', start: 0.6, end: 0.8 }] }));
+  let { doc, voice } = layoutCut(applyMeasuredVoice(unvoiced, clips), { script: source.title, model: 'test', track: 'full.wav', built: 1, clips }) as { doc: StoryboardDoc; voice: VoiceManifest };
+  const sent: EditOp[][] = [];
+  await page.route(`**/api/storyboards/${BOARD}`, r => r.request().method() === 'GET' ? r.fulfill({ json: doc }) : r.continue());
+  await page.route('**/api/voice/status*', r => r.fulfill({ json: { ready: true, problems: [], voices: ['af_heart'], job: null, last: null, manifest: voice } }));
+  await page.route(`**/api/edit/analysis/${BOARD}`, r => r.fulfill({ json: { clips: {}, music: {}, effects: {}, pending: 0, total: 0, errors: {} } }));
+  await page.route(`**/api/voice/${BOARD}/*`, r => r.fulfill({ status: 404, json: { error: 'none' } }));
+  await page.route(`**/api/edit/ops/${BOARD}`, async r => {
+    const { ops } = r.request().postDataJSON() as { ops: EditOp[] };
+    sent.push(ops);
+    const edit = applyEditOps(doc.edit, ops), { edit: _, ...rest } = doc;
+    ({ doc, voice } = layoutCut(edit ? { ...rest, edit } : rest, voice) as { doc: StoryboardDoc; voice: VoiceManifest });
+    await r.fulfill({ json: { doc, voice } });
+  });
+  return { sent, clips };
 }
 /** The time at a point of the timeline, from where it is scrolled to and how wide the whole video is drawn. */
 const timeAt = (page: Page, x: number) => page.evaluate(([px]) => {
@@ -115,25 +142,7 @@ test('a fader is heard while it moves and saved once, when it is let go; double-
 });
 
 test('pauses and sentences are edited on the timeline, heard while dragged, saved when let go, and undone', async ({ page, request }) => {
-  // A board voiced with 1.5 s sentences, each with a 200 ms pause in it; the server's commit is answered here with
-  // the same layout (src/editor/layout.ts) the server uses.
-  const source = await (await request.get(`/api/storyboards/${BOARD}`)).json() as StoryboardDoc;
-  const unvoiced = { ...source, voice: { script: '', source: 'narration' as const, voice: 'af_heart', speed: 1 } };
-  const clips = narrationScript(unvoiced).clips.map((c): SpokenClip => ({ ...c, seconds: 1.5, speed: 1, voice: 'af_heart', engine: 'kokoro', model: 'mlx-community/Kokoro-82M-bf16', text: speakable(c.text), file: `clip-${c.id}.wav`,
-    silences: [{ anchor: 'phrase:1@0.70', kind: 'phrase', start: 0.6, end: 0.8 }] }));
-  let { doc, voice } = layoutCut(applyMeasuredVoice(unvoiced, clips), { script: source.title, model: 'test', track: 'full.wav', built: 1, clips }) as { doc: StoryboardDoc; voice: VoiceManifest };
-  const sent: EditOp[][] = [];
-  await page.route(`**/api/storyboards/${BOARD}`, r => r.request().method() === 'GET' ? r.fulfill({ json: doc }) : r.continue());
-  await page.route('**/api/voice/status*', r => r.fulfill({ json: { ready: true, problems: [], voices: ['af_heart'], job: null, last: null, manifest: voice } }));
-  await page.route(`**/api/edit/analysis/${BOARD}`, r => r.fulfill({ json: { clips: {}, music: {}, effects: {}, pending: 0, total: 0, errors: {} } }));
-  await page.route(`**/api/voice/${BOARD}/*`, r => r.fulfill({ status: 404, json: { error: 'none' } }));
-  await page.route(`**/api/edit/ops/${BOARD}`, async r => {
-    const { ops } = r.request().postDataJSON() as { ops: EditOp[] };
-    sent.push(ops);
-    const edit = applyEditOps(doc.edit, ops), { edit: _, ...rest } = doc;
-    ({ doc, voice } = layoutCut(edit ? { ...rest, edit } : rest, voice) as { doc: StoryboardDoc; voice: VoiceManifest });
-    await r.fulfill({ json: { doc, voice } });
-  });
+  const { sent, clips } = await voicedBoard(page, request);
   const errors = await openEditor(page);
   const length = async () => Number(/· ([\d.]+) s/.exec(await page.locator('.editor-item.scene').first().getAttribute('title') ?? '')?.[1]);
   await page.locator('.editor-viewport').click({ position: { x: 5, y: 10 } });
@@ -371,5 +380,40 @@ test('I and O mark a range that ⇧Z zooms to; J K L shuttle; N turns snapping o
   await page.reload();
   await page.locator('#workspace-tab-editor').click();
   await expect(page.getByRole('button', { name: 'Snap' })).toHaveAttribute('aria-pressed', 'false');
+  expect(errors).toEqual([]);
+});
+
+test('viewing only plays and scrubs: nothing is selected or dragged; chapters and the arrows move the playhead', async ({ page, request }) => {
+  const { sent } = await voicedBoard(page, request);
+  const errors = await openEditor(page, 'View only');
+  await expect(page.getByRole('button', { name: 'Inspector' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Undo', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Snap' })).toHaveCount(0);
+  await expect(page.locator('.editor-timeline .editor-handle')).toHaveCount(0);
+  const here = page.locator('.scene-strip-here .n');
+  // A sentence pressed and dragged along scrubs: the playhead follows, nothing is selected and nothing is sent.
+  const clip = page.locator('.editor-item.clip').nth(3), cb = (await clip.boundingBox())!;
+  await page.mouse.move(cb.x + 2, cb.y + 8);
+  await page.mouse.down();
+  await page.mouse.move(cb.x + 2 + 60, cb.y + 8, { steps: 4 });
+  await page.mouse.up();
+  expect(await timeAt(page, cb.x + 62)).toBeGreaterThan(0);
+  await expect(page.locator('.editor-timeline .selected')).toHaveCount(0);
+  await expect(clip).not.toHaveAttribute('role', 'button');
+  // M adds no marker while viewing.
+  await page.keyboard.press('m');
+  await expect(page.locator('.editor-marker')).toHaveCount(0);
+  // A chapter goes to its first scene; → and ← go from scene to scene.
+  await page.locator('.editor-item.chapter').nth(1).click({ position: { x: 4, y: 6 } });
+  const first = await here.innerText();
+  await page.keyboard.press('ArrowRight');
+  await expect(here).toHaveText(String(Number(first) + 1).padStart(2, '0'));
+  await page.keyboard.press('ArrowLeft');
+  await expect(here).toHaveText(first);
+  expect(sent).toHaveLength(0);
+  // Edit gives the timeline its handles and the Inspector back.
+  await page.getByRole('radio', { name: 'Edit', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Inspector' })).toBeVisible();
+  await expect(page.locator('.editor-timeline .editor-handle').first()).toBeAttached();
   expect(errors).toEqual([]);
 });

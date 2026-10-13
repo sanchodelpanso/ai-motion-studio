@@ -501,17 +501,6 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .board-workspace:has(.review-workspace:not([hidden])) { padding-block-end: 16px; }
 .sb .controls { gap: 6px; }
 .sb .controls button, .sb .controls select { font-size: 12px; padding-inline: 9px; }
-.sb .review-timeline { order: 2; padding: 6px 10px 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin: 0; }
-.sb .review-timeline .chapters { height: 16px; margin-bottom: 2px; }
-.sb .review-timeline .chapters button { color: var(--muted); font-size: 9.5px; line-height: 16px; padding: 0 6px; }
-.sb .review-timeline .track { height: 26px; border-radius: 5px; }
-.sb .review-timeline .seg { flex-direction: row; justify-content: flex-start; align-items: center; gap: 6px; padding: 0 6px 2px; }
-.sb .review-timeline .seg::after { height: 2px; }
-.sb .review-timeline .seg .n { font-size: 10px; gap: 4px; }
-.sb .review-timeline .seg .st { font-size: 11px; min-width: 0; text-overflow: ellipsis; }
-.sb .review-timeline .seg .b3 { position: static; margin-left: auto; font-size: 8.5px; padding: 1px 2px; flex: none; }
-.sb .review-timeline .playhead::before { top: -2px; left: -4px; border-width: 5px; }
-.sb .review-timeline .ticks { height: 12px; margin-top: 2px; font-size: 9.5px; line-height: 12px; }
 .sb .workspace-content .sec-head p { max-width: 75ch; }
 .sb .board-actions { position: relative; }
 .sb .board-actions summary { list-style: none; cursor: pointer; }
@@ -1740,7 +1729,7 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .review-workspace:fullscreen { --fs-w: min(100%, calc((100dvh - 180px) * 16 / 9)); justify-content: center; gap: 10px; padding: 16px 24px; background: #000; }
 .sb .review-workspace:fullscreen .frame { width: var(--fs-w) !important; margin-inline: auto; }
 .sb .review-workspace:fullscreen .controls { width: var(--fs-w); margin-inline: auto; }
-.sb .review-workspace:fullscreen .review-timeline { width: 100%; box-sizing: border-box; }
+.sb .review-workspace:fullscreen .editor-timeline { width: 100%; box-sizing: border-box; }
 
 /* Objects: what a scene graph look draws with, each drawn in the look. */
 .sb .objects-panel { display: grid; gap: 22px; }
@@ -2572,6 +2561,20 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .editor-marker.selected { border-top-color: var(--cyan); }
 .sb .editor-range { position: absolute; top: 0; height: 24px; background: color-mix(in oklab, var(--cyan) 16%, transparent); border-left: 1px solid var(--cyan); border-right: 1px solid var(--cyan); pointer-events: auto; }
 .sb .editor-guide { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: var(--amber); z-index: 3; pointer-events: none; }
+/* View or Edit, at the head of the Editor; the chapters lane; and the timeline only to watch. */
+.sb .editor-mode { display: inline-flex; flex: none; padding: 3px; gap: 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+.sb .editor-mode button { min-height: 32px; padding: 5px 14px; border: 0; border-radius: 6px; background: none; color: var(--muted); font: 600 13px var(--display); cursor: pointer; }
+.sb .editor-mode button:hover { color: var(--text); }
+.sb .editor-mode button[aria-checked="true"] { color: var(--text); background: var(--panel2); box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.sb .editor-mode button:last-child[aria-checked="true"] { color: var(--cyan); }
+.sb .editor-mode button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.sb .editor-item.chapter { top: 1px; bottom: 1px; border-left: 1px solid var(--line); border-radius: 0; cursor: pointer; }
+.sb .editor-item.chapter:hover { background: color-mix(in oklab, var(--cyan) 8%, transparent); }
+.sb .editor-item.chapter .editor-label { font-size: 10.5px; color: var(--muted); }
+.sb .editor-item.chapter .n { font: 10px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
+.sb .editor-item.chapter.on .editor-label { color: var(--text); }
+.sb .editor-timeline.read-only :is(.editor-item.clip, .editor-item.cue, .editor-cue.effect, .editor-gap, .editor-marker) { cursor: inherit; }
+.sb .editor-timeline.read-only .editor-gap:hover { background: none; }
 /* The level meter beside the clock. */
 .sb .editor-meter { position: relative; display: inline-block; width: 56px; height: 6px; border-radius: 3px; background: color-mix(in oklab, var(--muted) 22%, transparent); overflow: hidden; }
 .sb .editor-meter i { position: absolute; inset: 0 auto 0 0; width: var(--level, 0%); background: linear-gradient(90deg, var(--ok) 0 70%, var(--amber) 85%, var(--amber)); }

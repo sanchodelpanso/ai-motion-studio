@@ -80,7 +80,7 @@ export default function SoundPanel({ doc, index, status, statusError, onRefresh,
 
       <div className="sound-block">
         <div className="sound-title"><div><span className="kicker">{tr('Scene')} {pad2(index + 1)} · {timecode(scene.start)}</span><h3>{tr('Sound effects')}</h3></div><span className="badge">{scene.sfx?.length ?? 0} {tr('cues')}</span></div>
-        {!scene.sfx?.length ? <p className="hint">{tr('This scene has no sound cues. Add them in Review → Edit under “Sound cues”, then return here to make the audio.')}</p> : <ol className="sound-cues">
+        {!scene.sfx?.length ? <p className="hint">{tr('This scene has no sound cues. Ask for them in a comment on the scene in Plan → Selected scene, then return here to make the audio.')}</p> : <ol className="sound-cues">
           {scene.sfx.map((cue, cueIndex) => {
             const id = effectId(scene.id, cueIndex), made = effects.get(id), current = made && made.text === cue[1];
             const prompt = prompts[id] ?? made?.prompt ?? cue[1];
