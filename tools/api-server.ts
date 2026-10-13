@@ -30,6 +30,7 @@ import { distillApi } from './vite-distill.ts';
 import { sgActivity, sgApi, sgEnded } from './vite-sg.ts';
 import { looksApi } from './vite-looks.ts';
 import { storyboardApi } from './vite-storyboard.ts';
+import { shareApi } from './vite-share.ts';
 import { videoApi } from './vite-video.ts';
 import { voiceApi } from './vite-voice.ts';
 import { webglApi } from './vite-webgl.ts';
@@ -58,7 +59,7 @@ for (const k of ['log', 'info', 'warn', 'error'] as const) {
 }
 process.on('unhandledRejection', e => console.error('Unhandled rejection:', e));
 
-const routes = routesOf([storyboardApi(), looksApi(), blenderShotsApi(), claudeApi(), codexApi(), geminiApi(), providersApi(), voiceApi(), soundApi(), editApi(), videoApi(), webglApi(), distillApi(), sgApi()]);
+const routes = routesOf([shareApi(), storyboardApi(), looksApi(), blenderShotsApi(), claudeApi(), codexApi(), geminiApi(), providersApi(), voiceApi(), soundApi(), editApi(), videoApi(), webglApi(), distillApi(), sgApi()]);
 enableModelMonitor();
 const started = Date.now();
 let inFlight = 0, lastRequest = started, stale: string | undefined;

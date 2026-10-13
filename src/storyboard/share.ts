@@ -1,0 +1,65 @@
+// Sharing a storyboard to review: invite links that open one storyboard to watch and to comment on its narration and
+// visuals (src/review/), the owner's own link for the whole studio through a tunnel, and the API both sides call
+// (tools/vite-share.ts). Who may reach what is decided by the server's gate (tools/share-gate.ts), not by the pages.
+import type { SoundManifest } from '../sound/api.ts';
+import type { VoiceManifest } from '../voice/api.ts';
+import type { Finding, StoryboardDoc } from './types.ts';
+
+export const MAX_GUEST_NAME = 60;
+export const MAX_INVITE_LABEL = 60;
+/** Where a guest's name is kept on their device: there are no accounts yet. */
+export const GUEST_NAME_KEY = 'cs-motion.guest.name';
+/** What guests comment on: what the viewer hears and what they see. */
+export const GUEST_SECTIONS = ['narration', 'visuals'] as const;
+export type GuestSection = typeof GUEST_SECTIONS[number];
+
+export interface InviteView {
+  id: string;
+  token: string;
+  board: string;
+  label?: string;
+  created: number;
+  revoked?: number;
+  opened?: number;
+  lastOpened?: number;
+  /** Comments and replies written with it. */
+  comments: number;
+}
+export interface ShareStatus { invites: InviteView[]; base?: string; ownerKey: string }
+export interface ShareMe { role: 'owner' | 'guest'; board: string; title: string; label?: string }
+/** What the review page plays and shows: the storyboard (with only its comments among its findings) and its audio. */
+export interface ShareView { doc: StoryboardDoc; voice: VoiceManifest | null; sound: SoundManifest | null }
+export interface ShareComment { board?: string; name: string; scene: string; section: GuestSection; item?: number; quote?: string; text: string }
+export interface ShareReply { board?: string; name: string; id: string; text: string }
+
+const trimSlash = (base: string) => base.replace(/\/+$/, '');
+export const inviteLink = (base: string, token: string) => `${trimSlash(base)}/invite/${token}`;
+export const ownerLink = (base: string, key: string) => `${trimSlash(base)}/owner/${key}`;
+/** Whether an address is this computer's own: links made from it open nowhere else. */
+export const isLocalAddress = (origin: string) => { try { return ['localhost', '127.0.0.1', '[::1]'].includes(new URL(origin).hostname); } catch { return true; } };
+
+/** The comments on the plan's scenes (findings anchored to a part of a scene): all a guest sees of the review. */
+export const commentsOf = (doc: Pick<StoryboardDoc, 'review'>): Finding[] => (doc.review?.findings ?? []).filter(f => !!f.anchor && !!f.scenes?.length);
+
+/** Who wrote a comment or reply, as a guest sees it: the guest's name, or the creator. */
+export const authorOf = (f: { by?: string }) => f.by ?? 'Creator';
+
+async function json<T>(res: Response): Promise<T> {
+  if (!res.ok) throw new Error((await res.json().catch(() => ({})) as { error?: string }).error ?? `${res.status} ${res.statusText}`);
+  return res.json() as Promise<T>;
+}
+const send = (body: unknown) => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+const q = (board?: string) => board ? `?board=${encodeURIComponent(board)}` : '';
+
+export const shareApi = {
+  /** The owner's: the board's invites, the address links are made with, and the owner's key. */
+  status: (board: string) => fetch(`/api/share/invites${q(board)}`).then(r => json<ShareStatus>(r)),
+  create: (board: string, label: string) => fetch('/api/share/invites', send({ board, label })).then(r => json<InviteView>(r)),
+  revoke: (id: string) => fetch('/api/share/revoke', send({ id })).then(r => json<{ ok: boolean }>(r)),
+  setBase: (base: string) => fetch('/api/share/base', send({ base })).then(r => json<{ base?: string }>(r)),
+  /** The review page's: who it is for, what it shows, and comments and replies (`board` only when the owner previews). */
+  me: (board?: string) => fetch(`/api/share/me${q(board)}`).then(r => json<ShareMe>(r)),
+  view: (board?: string) => fetch(`/api/share/view${q(board)}`).then(r => json<ShareView>(r)),
+  comment: (comment: ShareComment) => fetch('/api/share/comment', send(comment)).then(r => json<ShareView>(r)),
+  reply: (reply: ShareReply) => fetch('/api/share/reply', send(reply)).then(r => json<ShareView>(r)),
+};
