@@ -38,6 +38,7 @@ export default defineConfig(({ command }) => ({
   // this server; it goes first, and the scenes API answers every other /api/ path itself.
   plugins: [react(), apiProcess(), storyboardChanges(), dataFiles(), scenesApi()],
   server: {
+    allowedHosts: true,
     // Blender shots save their .blend and simulation caches as they are built: nothing the page imports.
     watch: { ignored: ['**/renders/**', '**/blender/shots/**'] },
     // Agents talk to a local Ollama through the dev server, so the browser needs no CORS setup.

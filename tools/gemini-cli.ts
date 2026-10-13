@@ -6,7 +6,7 @@ import { observedChat } from '../src/agents/telemetry.ts';
 // GEMINI_CLI_TRUST_WORKSPACE does for this child only.
 import { execFile, execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
-import { mkdir, mkdtemp, open, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, open, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { GEMINI_DEFAULT_MODEL, toGeminiTurn, type GeminiStatus, type GeminiStreamEvent, type GeminiTurn } from '../src/agents/gemini.ts';
@@ -73,9 +73,31 @@ const POLL_MS = 500;
  * to the conversation's transcript, PLANNER_RESPONSE lines with a `thinking` field. This follows that file from the
  * conversation id the stream starts with. `stop` reads what is left, so the last step's thinking is not lost.
  */
+const transcriptOf = (conversation: string) =>
+  path.join(getAppAuthDir('gemini'), '.gemini', 'antigravity-cli', 'brain', conversation, '.system_generated', 'logs', 'transcript_full.jsonl');
+
+/**
+ * The model's last answer, from the transcript. A reply cut off at the output limit is retried by the CLI itself, and
+ * when the retry answers in full the run still ends without SUCCESS; the stream then also holds the cut-off text. The
+ * last PLANNER_RESPONSE is the answer to keep, and only if no error came after it.
+ */
+export async function lastGeminiAnswer(conversation: string | undefined): Promise<string> {
+  if (!conversation || !CONVERSATION.test(conversation)) return '';
+  const text = await readFile(transcriptOf(conversation), 'utf8').catch(() => '');
+  let answer = '';
+  for (const line of text.split('\n')) {
+    try {
+      const step = JSON.parse(line) as { type?: string; content?: string };
+      if (step.type === 'PLANNER_RESPONSE') answer = step.content?.trim() ?? '';
+      else if (step.type === 'ERROR_MESSAGE') answer = '';
+    } catch { /* a line is only parsed whole */ }
+  }
+  return answer;
+}
+
 export function followGeminiThinking(conversation: string, onThinking: (text: string) => void) {
   if (!CONVERSATION.test(conversation)) return { stop: async () => {} };
-  const file = path.join(getAppAuthDir('gemini'), '.gemini', 'antigravity-cli', 'brain', conversation, '.system_generated', 'logs', 'transcript_full.jsonl');
+  const file = transcriptOf(conversation);
   let offset = 0, partial = '', reading: Promise<void> = Promise.resolve();
   const read = () => reading = reading.then(async () => {
     const handle = await open(file, 'r').catch(() => null);
@@ -207,7 +229,7 @@ export async function runGemini(turn: GeminiTurn, opts: {
   try {
     return await tracked('gemini', new Promise<Extract<GeminiStreamEvent, { type: 'done' }>>((resolve, reject) => {
       const child = spawn(geminiBin(), args, { cwd: dir, env: geminiEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
-      let buffer = '', stderr = '', content = '', settled = false, thinking = false, ended = false;
+      let buffer = '', stderr = '', content = '', settled = false, thinking = false, ended = false, conversation: string | undefined;
       const finish = (fn: () => void) => { if (!settled) { settled = true; fn(); } };
       const onAbort = () => { child.kill('SIGTERM'); finish(() => reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' }))); };
       if (opts.signal?.aborted) return onAbort();
@@ -218,6 +240,7 @@ export async function runGemini(turn: GeminiTurn, opts: {
 
         // Antigravity CLI ('agy') format
         if (e.event === 'init' && !thinking) { thinking = true; opts.onEvent?.({ type: 'thinking' }); }
+        if (e.event === 'init' && e.conversation_id) conversation = e.conversation_id;
         if (e.event === 'init' && e.conversation_id && opts.onThinking && !follower) follower = followGeminiThinking(e.conversation_id, opts.onThinking);
         if (e.event === 'step_update') {
           const su = e.step_update;
@@ -235,12 +258,19 @@ export async function runGemini(turn: GeminiTurn, opts: {
             ts: Date.now(), account: 'gemini', engine: 'gemini', model: opts.model, effort: '', job,
             input: u.input_tokens ?? 0, output: u.output_tokens ?? 0, cacheWrite: 0, cacheRead: u.cache_read_tokens ?? 0, cost: 0, seconds, ok,
           });
-          if (!ok) return finish(() => reject(new Error(`Antigravity CLI: ${r.error?.message || 'generation failed'}`)));
           if (r.response && !content) content = r.response;
-          const done = { type: 'done' as const, content, outputTokens: u.output_tokens ?? 0, totalSeconds: seconds };
           ended = true;
           // The transcript's last step lands about when the result does: read it before the run is reported done.
-          void (follower?.stop() ?? Promise.resolve()).then(() => { opts.onEvent?.(done); finish(() => resolve(done)); });
+          void (follower?.stop() ?? Promise.resolve()).then(async () => {
+            if (!ok) {
+              const answer = await lastGeminiAnswer(conversation);
+              if (!answer) return finish(() => reject(new Error(`Antigravity CLI: ${r.error?.message || `generation failed (${r.status ?? 'no status'})`}`)));
+              content = answer;
+            }
+            const done = { type: 'done' as const, content, outputTokens: u.output_tokens ?? 0, totalSeconds: seconds };
+            opts.onEvent?.(done);
+            finish(() => resolve(done));
+          });
           return;
         }
 
