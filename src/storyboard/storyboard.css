@@ -2603,3 +2603,24 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .hook-also .chip { display: flex; align-items: center; gap: 6px; }
 .sb .chip-x { padding: 0 4px; border: 0; background: none; color: var(--muted); font-size: 14px; line-height: 1; cursor: pointer; }
 .sb .chip-x:hover:not(:disabled) { color: var(--err); }
+
+/* Share: invite links to watch and comment (src/storyboard/SharePanel.tsx) */
+.sb .share-panel { position: fixed; top: 60px; right: 16px; z-index: 40; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 80px); overflow: auto; display: grid; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 18px 50px rgba(0, 0, 0, .45); font-size: 14px; }
+.sb .share-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.sb .share-head h2 { margin: 2px 0 0; font-size: 18px; line-height: 1.25; }
+.sb .share-kicker { margin: 0; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.sb .share-row { display: flex; align-items: flex-end; gap: 8px; }
+.sb .share-row > input { flex: 1; min-width: 0; }
+.sb .share-field { flex: 1; min-width: 0; display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.sb .share-panel input { font: 13px var(--display); color: var(--text); background: var(--ground); border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; }
+.sb .share-panel input:focus { border-color: var(--cyan); outline: none; }
+.sb .share-panel .quiet.danger { color: var(--err); }
+.sb .share-invites { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sb .share-invites li { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); }
+.sb .share-invites li.revoked { display: block; opacity: .7; }
+.sb .share-invite-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.sb .share-more > summary { cursor: pointer; font-size: 13px; color: var(--soft); }
+.sb .share-more[open] { display: grid; gap: 8px; }
+.sb .share-preview { justify-self: start; font-size: 13px; color: var(--cyan); }
+.sb .comment-by { color: var(--amber); font-weight: 600; }
+

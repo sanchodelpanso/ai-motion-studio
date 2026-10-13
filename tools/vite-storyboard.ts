@@ -432,7 +432,11 @@ export function storyboardApi(): Plugin {
               if (typeof body.scene !== 'string' || typeof body.note !== 'string' || !body.note.trim() || body.note.length > MAX_NOTE_CHARS) return reply(res, 400, { error: `Say which scene, and what to change in at most ${MAX_NOTE_CHARS} characters.` });
               return reply(res, 200, await during(name, 'Rewriting a scene from a note', () => rewriteScene(name, body.scene as string, body.note as string)));
             }
-            if (what === 'findings') return reply(res, 200, await changeFindings(name, body as FindingChange));
+            if (what === 'findings') {
+              // A guest's name is set by the share API alone (tools/vite-share.ts).
+              const { guest: _, ...change } = body as FindingChange;
+              return reply(res, 200, await changeFindings(name, change));
+            }
             if (what === 'prepare') return reply(res, 200, await during(name, 'Preparing the plan for review', () => prepareForReview(name)));
             if (what === 'specialists/run') {
               const kind = body.kind === undefined ? undefined : SPECIALISTS.find(k => k === body.kind);
