@@ -4,6 +4,7 @@ import { tr } from '../i18n/index.ts';
 import { andSpend } from '../agents/spend.ts';
 import { useEffect, useRef, useState } from 'react';
 import { thumbnailApi } from './api.ts';
+import { useAssetGeneration } from './asset-images.ts';
 import { EngineNote, store, useEngine } from './engine.tsx';
 import { MAX_THUMBNAIL_COUNT, MAX_THUMBNAIL_PROMPT, drawThumbnail, thumbnailLooks, type ThumbnailStatus } from './thumbnail.ts';
 import type { StoryboardDoc, Thumbnail } from './types.ts';
@@ -14,12 +15,14 @@ const when = (at: number) => new Date(at).toLocaleString(undefined, { dateStyle:
 function ThumbnailCard({ doc, thumb, onPrompt, onDeleted }: { doc: StoryboardDoc; thumb: Thumbnail; onPrompt(p: string): void; onDeleted(): void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [broken, setBroken] = useState(false);
+  // The video's pictures (pic()) arrive after the first paint: draw again when they do.
+  const assets = useAssetGeneration();
   useEffect(() => {
     // The look's faces may still be loading on first paint: draw again once they are.
     const draw = () => { if (canvas.current) setBroken(!drawThumbnail(canvas.current, thumb.style, thumb.code)); };
     draw();
     document.fonts?.ready.then(draw);
-  }, [thumb.style, thumb.code]);
+  }, [thumb.style, thumb.code, assets]);
   const download = () => {
     const a = document.createElement('a');
     a.href = canvas.current!.toDataURL('image/png');

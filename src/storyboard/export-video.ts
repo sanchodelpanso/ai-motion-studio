@@ -1,6 +1,7 @@
 // Renders a storyboard to video, frame by frame rather than in real time: each frame is the shot's Blender render
 // where it has one, its 3D scene where one is built, or else the 2D animatic, encoded to H.264 on the GPU with WebCodecs and streamed to the dev server, which
 // muxes it with the voice-over into an MP4. Nothing drops, and the tab can sit in the background meanwhile.
+import { loadAssetImages } from './asset-images.ts';
 import { sample, type Compiled } from '../engine/index.ts';
 import { SceneRenderer } from '../render/SceneRenderer.ts';
 import { videoApi, type VideoFile, type VideoRequest } from '../voice/api.ts';
@@ -142,6 +143,8 @@ export async function exportVideo(doc: StoryboardDoc, compiled: (Compiled | null
   const { width, height, fps, from, to, quality, shots3d, captions } = settings;
   const config = await encoderConfig(width, height, fps, Math.round(width * height * fps * BPP[quality]));
   await Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).catch(() => undefined);
+  // The pictures pic() draws (the video's logos and photos) must be in hand before the first frame.
+  await loadAssetImages(doc).catch(() => undefined);
   const { id, cues } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label,
     ...(settings.volume !== undefined && { volume: settings.volume }), music: settings.music, effects: settings.effects, ...(settings.review && { review: true }) });
   const lines = settings.review ? reviewLines(doc, from, to, cues) : [];

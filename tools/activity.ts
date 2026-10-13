@@ -3,6 +3,7 @@
 // its request (a scene rewritten from a note, a plan prepared for review) is counted here while it goes on.
 import type { Activity, ActivityStatus } from '../src/storyboard/api.ts';
 import { animaticJobStatus } from './animatic-job.ts';
+import { assetJobStatus } from './asset-job.ts';
 import { takeRenderStatus } from './blender-shot-render.ts';
 import { variantsJobStatus } from './look-variants-job.ts';
 import { look2DJobStatus } from './look2d-job.ts';
@@ -102,6 +103,15 @@ export function activityOf(board: string): ActivityStatus {
   if (take.last) add({ id: take.last.id, kind: 'render', board: take.last.board, title: take.last.sequence ? 'Rendering the whole video' : `Rendering a ${take.last.quality} take`,
     finished: take.last.finished, ok: take.last.ok, seconds: take.last.seconds, ...(take.last.error && { error: take.last.error }),
     ...(take.last.sequence && take.last.takes !== undefined && { summary: `${take.last.takes} shot${take.last.takes === 1 ? '' : 's'} rendered.` }) });
+
+  const as = assetJobStatus(board);
+  const asTitle = (kind: string, n: number) => kind === 'vector' ? 'Redrawing an asset as an SVG' : `Finding pictures for ${n} asset${n === 1 ? '' : 's'}`;
+  if (as.job) add({ id: as.job.id, kind: 'assets', board, title: asTitle(as.job.kind, as.job.assets.length), started: as.job.started,
+    phase: as.job.working.length ? `working on ${as.job.working.join(', ')}` : 'starting', progress: { done: as.job.done.length + as.job.failed.length, of: as.job.assets.length, unit: 'assets' },
+    ...(as.job.cost && { cost: as.job.cost }) });
+  if (as.last) add({ id: as.last.id, kind: 'assets', board, title: as.last.kind === 'vector' ? 'Redrawing an asset as an SVG' : 'Finding pictures for assets', finished: as.last.finished,
+    ok: as.last.ok, seconds: as.last.seconds, ...(as.last.cost && { cost: as.last.cost }), ...(as.last.error && { error: as.last.error }),
+    summary: as.last.kind === 'vector' ? (as.last.kept ? 'Redrawn as an SVG.' : 'Nothing kept.') : `${as.last.kept} found${as.last.missed ? `, ${as.last.missed} with nothing right` : ''}.` });
 
   const vo = voiceJobStatus();
   if (vo.job) add({ id: vo.job.id, kind: 'voice', board: vo.job.board, title: 'Speaking the voice-over', started: vo.job.started,

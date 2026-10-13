@@ -30,6 +30,8 @@ import ShotPanel from './ShotPanel.tsx';
 import VoicePanel from './VoicePanel.tsx';
 import SoundPanel from './SoundPanel.tsx';
 import { ObjectsPanel } from './ObjectsPanel.tsx';
+import AssetsPanel from './AssetsPanel.tsx';
+import { useAssetImages } from './asset-images.ts';
 import { shotSceneStatuses, soundSceneStatuses, voiceSceneStatuses } from './scene-status.ts';
 import { EditorTimeline } from '../editor/EditorTimeline.tsx';
 import { CutSummary, SelectionInspector } from '../editor/Inspector.tsx';
@@ -229,6 +231,9 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   // Frames are drawn on demand: a change marks the frame dirty and wakes the loop, which keeps running only
   // while the storyboard plays. A paused page costs nothing, 3D shot and finish included.
   const wake = useRef<() => void>(() => undefined);
+  // The video's assets, loaded for pic(): a frame drawn before one arrived is drawn again once it has.
+  const assetGeneration = useAssetImages(doc);
+  useEffect(() => { live.current.dirty = true; wake.current(); }, [assetGeneration]);
   const invalidate = useCallback(() => { live.current.dirty = true; wake.current(); }, []);
   useEffect(invalidate, [doc, lookDoc, compiled, takes, guides, view, playing, voiceOn, soundOn, invalidate]);
   useEffect(() => { try { localStorage.setItem(VIEW_KEY, view); } catch { /* a convenience */ } }, [view]);
@@ -844,6 +849,12 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       <ViewToolbar helpLabel={tr('About the Objects workspace')}
         help={tr('Objects are what a scene graph look draws with: the look\'s ready-made objects, plus objects made once for the things this video talks about. The same object is reused in every scene.')} />
         {workspace === 'objects' && <ObjectsPanel doc={doc} onRefresh={onRefresh} onOpenLook={() => { setLookView('2d'); openWorkspace('look'); }} />}
+      </div>
+
+      <div id="workspace-panel-assets" role="tabpanel" aria-labelledby="workspace-tab-assets" hidden={workspace !== 'assets'}>
+      <ViewToolbar helpLabel={tr('About the Assets workspace')}
+        help={tr('The real-world pictures the video shows and its look does not draw: company logos, photos of real people and places, screenshots. A model proposes them from the script, you accept the ones the video needs, and a model finds each picture among free sources and keeps it in the project. Logos end as SVGs or transparent PNGs; the 2D drawings show them with pic().')} />
+        {workspace === 'assets' && <AssetsPanel doc={doc} onRefresh={onRefresh} onDoc={onReplace} onScene={i => { pick(i); openWorkspace('review'); }} />}
       </div>
 
       <div id="workspace-panel-look" role="tabpanel" aria-labelledby="workspace-tab-look" hidden={workspace !== 'look'}>

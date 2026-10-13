@@ -1,6 +1,7 @@
 // A video thumbnail drawn from a prompt in one of the video's 2D looks: a still frame on the look's style, written
 // by the same model and kit as the scenes (src/storyboard/animatic.ts), so it reads as part of the video.
 import { animaticSource, type AnimaticScene } from './animatic.ts';
+import { assetSection } from './assets.ts';
 import type { Look2D, StoryboardDoc } from './types.ts';
 
 export const MAX_THUMBNAIL_PROMPT = 2000;
@@ -23,6 +24,7 @@ export function thumbnailPrompt({ doc, look, prompt, variant, of }: { doc: Story
     `## The look: ${look.name}\n${look.notes.trim() || 'Its style below is the look.'}`,
     `## Its style (defined before your code: P, LOOK, background, overlay and its helpers)\n\`\`\`js\n${look.style}\n\`\`\``,
     doc.legend.length ? `## Colour language\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}` : '',
+    assetSection(doc),
     `## Draw the video's thumbnail
 Not a scene: one still frame, the picture a viewer sees before clicking, in this look. What the creator wants:
 ${prompt.trim()}
