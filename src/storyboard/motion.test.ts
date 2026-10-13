@@ -183,6 +183,37 @@ test('the visual director chooses each scene\'s transition, within what the canv
   assert.deepEqual(readDirection(reply({ [second]: { transition: 'dissolve', carries: ['array'] } }), doc, meta).errors, [], 'a dissolve may carry things over');
 });
 
+test('a try directs only its scenes, and a later run extends the direction keeping what was decided', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { directorPrompt, readDirection } = await import('./direction.ts');
+  const { beatsOf } = await import('./types.ts');
+  const doc = { ...JSON.parse(readFileSync(new URL('../../storyboards/arrays.json', import.meta.url), 'utf8')), entities: [{ id: 'array', name: 'Array', means: 'a row of boxes' }] };
+  const ids: string[] = doc.scenes.map((s: StoryScene) => s.id), [first, second] = ids;
+  const shot = (s: StoryScene) => ({ view: 'overview', why: 'sets it up', composition: 'centred', camera: 'holds', beats: beatsOf(s).map(() => 'shown'), opens: `${s.id} opens`, closes: `${s.id} closes` });
+  const scenesOf = (only: string[]) => Object.fromEntries(doc.scenes.filter((s: StoryScene) => only.includes(s.id)).map((s: StoryScene) => [s.id, shot(s)]));
+  const meta = { engine: 'test', model: 'test', at: 0 }, look = { name: 'Look', notes: '', pictures: 0 };
+
+  const tryPrompt = directorPrompt(doc, look, { only: [second] });
+  assert.match(tryPrompt, new RegExp(`"scenes": \\{"${second}": \\{…\\}\\}`), 'the reply asks for the tried scene alone');
+  assert.match(tryPrompt, /"vocabulary"/, 'and the whole vocabulary: that is the look');
+  assert.match(tryPrompt, /not directed in this reply/);
+  const tried = readDirection({ vocabulary: [{ entity: 'array', depiction: 'paper tiles' }], continuity: ['left to right'], scenes: scenesOf([second]) }, doc, meta, { only: [second] });
+  assert.deepEqual(tried.errors, [], 'the scenes not asked for are not missing');
+  assert.deepEqual(Object.keys(tried.direction!.scenes), [second]);
+
+  const rest = ids.filter(id => id !== second), fixed = tried.direction!;
+  const extendPrompt = directorPrompt(doc, look, { only: rest, fixed });
+  assert.doesNotMatch(extendPrompt, /"vocabulary": \[/, 'extending asks for scenes only');
+  assert.match(extendPrompt, /Decided already[\s\S]*paper tiles/);
+  assert.match(extendPrompt, new RegExp(`directed already, kept as it is\\)\\nView: overview\\. Opens: ${second} opens`));
+  const extended = readDirection({ scenes: scenesOf(rest) }, doc, meta, { only: rest, fixed });
+  assert.deepEqual(extended.errors, []);
+  assert.deepEqual(Object.keys(extended.direction!.scenes).sort(), [...ids].sort());
+  assert.equal(extended.direction!.vocabulary[0].depiction, 'paper tiles', 'the depictions are kept');
+  assert.deepEqual(extended.direction!.continuity, ['left to right']);
+  assert.match(readDirection({ scenes: scenesOf(rest.filter(id => id !== first)) }, doc, meta, { only: rest, fixed }).errors.join(), new RegExp(`"${first}" is missing`));
+});
+
 test('a look staged anew plays each scene on its directed transition; the mock keeps the plan\'s', async () => {
   const { readFileSync } = await import('node:fs');
   const { drawnInLook } = await import('./sketches/index.ts');

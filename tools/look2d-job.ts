@@ -179,7 +179,9 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
 
   const staging = look.staging ?? 'keep';
   // What this run has to do, in order: the page shows it as steps. A try carried on keeps the style it wrote.
-  const needsDirection = staging === 'free' && !look.direction && kind !== 'connect';
+  // Directed only where it draws: a try directs its scenes (and the whole vocabulary), a later run the scenes it adds.
+  const undirected = staging === 'free' && kind !== 'connect' ? ids.filter(id => !look.direction?.scenes[id]) : [];
+  const needsDirection = undirected.length > 0;
   const needsStyle = !look.graph && ((kind === 'try' && !(input.resume && look.style)) || (kind === 'produce' && !look.style));
   const needsObjects = !!look.graph && (kind === 'try' || kind === 'produce') && !Object.keys(look.graph.objects).length && (needsDirection || !!look.direction);
   const plan: Look2DJob['phase'][] = [
@@ -268,14 +270,20 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     return { ...board, looks2d: [next, ...rest], ...(kind === 'produce' && { look2d: look.id }) };
   });
 
-  /** Ask for code until it runs: errors are always sent back, warnings while there are repairs left. */
+  // A try is for judging the look: code that runs is kept with its warnings (logged), and only errors are sent back.
+  // The warnings are worth a repair once the video is produced in it, not on a few scenes to compare looks by.
+  const rough = kind === 'try';
+  /** Ask for code until it runs: errors are always sent back, warnings while there are repairs left (none in a try). */
   const write = async (messages: ChatMessage[], check: (code: string) => CodeCheck, numPredict: number, key: string, label: string) => {
     for (let attempt = 0; ; attempt++) {
       const reply = await watched(key).chat({ model: input.model, messages, signal: current.controller.signal, temperature: 0.6, numCtx: 32_768, numPredict });
       current.cost += reply.cost ?? 0;
       const code = extractCode(reply.content);
       const { errors, warnings } = code ? check(code) : { errors: ['The reply has no code in it.'], warnings: [] };
-      if (!errors.length && (!warnings.length || attempt >= REPAIRS)) return code;
+      if (!errors.length && (!warnings.length || attempt >= REPAIRS || rough)) {
+        if (warnings.length) say(`${label}: kept with ${warnings.length} warning${warnings.length === 1 ? '' : 's'}${rough && attempt < REPAIRS ? ' (a try repairs errors only)' : ''} · ${warnings[0].slice(0, 140)}`, 'warn');
+        return code;
+      }
       if (attempt >= REPAIRS) throw new Error(errors.slice(0, 2).join(' '));
       current.repairs++;
       say(`${label}: sent back to fix (${attempt + 1} of ${REPAIRS}) · ${[...errors, ...warnings][0].slice(0, 160)}`, 'warn');
@@ -315,8 +323,10 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
   };
   const directVideo = async (refs: string[]): Promise<Direction> => {
     const spent = current.cost;
+    // Every scene still to direct, in one call: a try's, or (producing) all the rest at once.
+    const scope = { only: undirected, ...(look.direction && { fixed: look.direction }) };
     const subject = await subjectPictures(refs.length);
-    const prompt = directorPrompt(doc, { name: look.name, notes: look.notes, ...(look.spec && { spec: look.spec }), pictures: refs.length, examples: await examplesOf(), ...(subject.about && { subjects: subject.about }) });
+    const prompt = directorPrompt(doc, { name: look.name, notes: look.notes, ...(look.spec && { spec: look.spec }), pictures: refs.length, examples: await examplesOf(), ...(subject.about && { subjects: subject.about }) }, scope);
     const images = [...refs, ...subject.images];
     let messages: ChatMessage[] = [{ role: 'system', content: DIRECTOR_SYSTEM }, { role: 'user', content: prompt, ...(images.length && { images }) }];
     for (let attempt = 0; ; attempt++) {
@@ -324,8 +334,9 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
       current.cost += reply.cost ?? 0;
       let raw: unknown = null;
       try { raw = extractJson(reply.content); } catch { /* sent back below */ }
-      const read = raw ? readDirection(raw, doc, { engine: input.engine, model: input.model, at: Date.now() }) : { errors: ['The reply is not one JSON object.'] };
-      if ('direction' in read && read.direction) return { ...read.direction, ...(current.cost > spent && { cost: current.cost - spent }) };
+      const read = raw ? readDirection(raw, doc, { engine: input.engine, model: input.model, at: Date.now() }, scope) : { errors: ['The reply is not one JSON object.'] };
+      const total = (look.direction?.cost ?? 0) + current.cost - spent;
+      if ('direction' in read && read.direction) return { ...read.direction, ...(total > 0 && { cost: total }) };
       if (attempt >= REPAIRS) throw new Error(`The direction could not be written: ${read.errors.slice(0, 2).join(' ')}`);
       current.repairs++;
       say(`The direction: sent back to fix (${attempt + 1} of ${REPAIRS}) · ${read.errors[0].slice(0, 160)}`, 'warn');
@@ -337,13 +348,15 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     const system: ChatMessage = { role: 'system', content: ANIMATIC_SYSTEM };
     const refs = (await Promise.all(look.refs.map(readRef))).filter(r => r !== null).map(r => r.bytes.toString('base64'));
     // Staged anew, a look is drawn from its direction, written first when it has none.
-    if (staging === 'free' && !look.direction && kind !== 'connect') {
+    if (needsDirection) {
       enter('direction');
-      const made = await directVideo(refs);
+      const extending = !!look.direction, made = await directVideo(refs);
       look = { ...look, direction: made };
       await save(l => ({ ...l, direction: made }));
       delete current.live.direction;
-      say(`The direction is written: how the look shows ${made.vocabulary.length} thing${made.vocabulary.length === 1 ? '' : 's'}, and ${Object.keys(made.scenes).length} scenes.`, 'ok');
+      const left = doc.scenes.length - Object.keys(made.scenes).length, named = undirected.map(scn).join(', ');
+      say(extending ? `The direction is extended to ${named}, keeping how the look shows each thing.`
+        : `The direction is written: how the look shows ${made.vocabulary.length} thing${made.vocabulary.length === 1 ? '' : 's'}, and ${named}${left ? `; the other ${left} scene${left === 1 ? ' is' : 's are'} directed when drawn` : ''}.`, 'ok');
       checkpoint();
     }
     const shots = staging === 'free' ? look.direction?.scenes : undefined;
@@ -444,7 +457,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
         const brief = graphBrief(scenePrompt({ doc: lookDoc, index, style: '', direction: direction || undefined, styled: true, ...(shots?.[id] && { shots }) }));
         const drawn = await drawGraphScene({
           client: watched(id), model: input.model, signal: current.controller.signal, system: graphSystemPrompt, brief, g: graphNow!,
-          id, title: scene.title, duration: d, transition: transitionOf(scene, shots?.[id]), times: probeTimes(d, beatsOf(scene).map(([t]) => t)),
+          id, title: scene.title, duration: d, transition: transitionOf(scene, shots?.[id]), times: probeTimes(d, beatsOf(scene).map(([t]) => t)), ...(rough && { rough }),
           ...(kind === 'fix' && was && { current: JSON.parse(was.code) as SceneDoc, change: `What the creator said about this scene, watching the video:\n${reviseFor[id]!.join('\n')}` }),
         });
         current.cost += drawn.cost; current.repairs += drawn.repairs;

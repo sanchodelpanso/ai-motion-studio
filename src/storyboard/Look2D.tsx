@@ -252,6 +252,8 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
   // choice here; a try drawn that way earlier keeps it when more of its scenes are drawn.
   const staging: Staging = 'free';
   const [hovered, setHovered] = useState('');
+  /** The test card scene whose row plays, in every look side by side. */
+  const [comparing, setComparing] = useState('');
   /** The try's scene open large, in its own look. */
   const [viewing, setViewing] = useState<{ look: string; index: number } | null>(null);
   const [error, setError] = useState('');
@@ -368,7 +370,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
           </select>
         </label>
         <div className="vfield">
-          <span className="field-label">{tr('On these scenes')}<span>{scenes.length} {tr('picked · a scene costs a model call')}</span></span>
+          <span className="field-label">{tr('Test card')}<span>{scenes.length} {tr('scenes · every look is tried on these, so looks compare like for like · a scene costs a model call')}</span></span>
           <div className="seq-shots" role="group" aria-label={tr('Scenes to try the look on')}>
             {doc.scenes.map((s, i) => <button key={s.id} type="button" className={`chip${i === index ? ' here' : ''}`} aria-pressed={scenes.includes(s.id)} disabled={!!job}
               onClick={() => setScenes(all => all.includes(s.id) ? all.filter(x => x !== s.id) : [...all, s.id])}><span className="n">{pad2(i + 1)}</span>{s.short}</button>)}
@@ -435,7 +437,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
       </div>}
       {!job && !!source && <p className="looks2d-will" role="note"><b>{tr('Try it in 2D will')}:</b> {inGraph && !hasGraph
         ? tr('do nothing yet: this look needs its scene graph version first (above), or switch Drawn as to Canvas code.')
-        : [tr('write a direction (how the look shows each thing and frames each scene, decided from the plan)'), inGraph ? tr('make this video\'s objects in the look') : tr('write the look\'s style for this video'),
+        : [tr('write a direction for these scenes only (how the look shows each thing, and how it frames them; the rest are directed if you produce in it)'), inGraph ? tr('make this video\'s objects in the look') : tr('write the look\'s style for this video'),
           `${tr('draw')} ${scenes.length ? scenes.map(id => `SC ${pad2(doc.scenes.findIndex(x => x.id === id) + 1)}`).join(', ') : tr('no scene: pick some above')}`].filter(Boolean).join(' → ')
           + `. ${tr('About')} ${2 + scenes.length} ${tr('model calls, a few minutes each. It adds a card below; the video\'s current look is not changed.')}`}</p>}
       {!job && <div className="try-row">
@@ -493,6 +495,11 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
                         title={tr('Switches to this look and draws every scene not drawn in it yet (a model call each), then connects the cuts. It can be paused and continued.')}>{tr('Use it and draw the')} {leftHere} {leftHere === 1 ? tr('scene left') : tr('scenes left')}</button>}
                     </>}
                   {!l.scenes[scene.id] && <button className="quiet" disabled={!!job || !choice.ready || (!l.style && !l.graph)} onClick={() => go({ look: l.id, scenes: [scene.id], ...framesFor(doc, l.staging, [scene.id]) })}>{tr('Draw scene')} {pad2(index + 1)} {tr('too')}</button>}
+                  {(() => {
+                    const missing = scenes.filter(id => !l.scenes[id]);
+                    return missing.length > 0 && <button className="quiet" disabled={!!job || !choice.ready || (!l.style && !l.graph)} onClick={() => go({ look: l.id, scenes: missing, ...framesFor(doc, l.staging, missing) })}
+                      title={tr('Draws the test card scenes this look has not drawn yet (a model call each), so it compares with the other looks on the same scenes.')}>{tr('Draw the test card')} ({missing.length} {tr('left')})</button>;
+                  })()}
                   <button className="quiet danger" disabled={job?.look === l.id} onClick={() => remove(l)}
                     title={tr('Removes this card and its drawn scenes from this storyboard for good. The look in the library is not touched.')}>{tr('Delete this try')}</button>
                 </div>
@@ -502,6 +509,28 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUsed }: Trie
         </div>
       )}
       {!!tries.length && <p className="hint">{tr('Hover over a look to play its scenes; click one to watch it large, in that look.')}</p>}
+      {(() => {
+        // Side by side on the test card: one row per scene, one column per look that drew it.
+        const rows = scenes.filter(id => tries.filter(l => l.scenes[id]).length > 1);
+        if (!rows.length) return null;
+        const cols = tries.filter(l => rows.some(id => l.scenes[id]));
+        return <>
+          <div className="field-label">{tr('Compare on the test card')}<span>{cols.length} {tr('looks · hover a row to play it in every look')}</span></div>
+          <div className="looks2d-compare" style={{ gridTemplateColumns: `minmax(90px, 140px) repeat(${cols.length}, minmax(180px, 1fr))` }}>
+            <span />
+            {cols.map(l => <b key={l.id} className="looks2d-compare-head">{l.name}{l.library ? ` ${l.library.version}` : ''}</b>)}
+            {rows.map(id => {
+              const i = doc.scenes.findIndex(s => s.id === id);
+              return <div key={id} className="looks2d-compare-row" onMouseEnter={() => setComparing(id)} onMouseLeave={() => setComparing('')}>
+                <span className="hint"><span className="mono">SC {pad2(i + 1)}</span> {doc.scenes[i].short}</span>
+                {cols.map(l => l.scenes[id]
+                  ? <SceneLoop key={l.id} doc={drawnInLook(doc, l)} index={i} playing={comparing === id} onClick={() => setViewing({ look: l.id, index: i })} />
+                  : <span key={l.id} className="hint looks2d-compare-empty">{tr('Not drawn in this look')}</span>)}
+              </div>;
+            })}
+          </div>
+        </>;
+      })()}
       {(() => {
         const l = viewing && tries.find(t => t.id === viewing.look), drawn = l ? doc.scenes.flatMap((sc, i) => l.scenes[sc.id] ? [i] : []) : [];
         return l && viewing && drawn.includes(viewing.index)

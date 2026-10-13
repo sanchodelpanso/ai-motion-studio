@@ -101,3 +101,45 @@ test('an engine out of allowance pauses the run instead of failing its scenes, a
   assert.ok(await job.discardLook2DRun(BOARD));
   assert.equal(job.look2DJobStatus(BOARD).paused, null);
 });
+
+test('a try directs only the scenes it draws, repairs errors only, and drawing more extends the direction', async () => {
+  const { DIRECTOR_SYSTEM } = await import('../src/storyboard/direction.ts');
+  const { beatsOf } = await import('../src/storyboard/types.ts');
+  const fresh = await store.readStoryboard(BOARD), style = fresh.looks2d!.find(l => l.id === lookId)!.style;
+  const [tried, more] = fresh.scenes.map(s => s.id);
+  const asked: string[] = [];
+  let coded = 0;
+  const scripted: ChatClient = { chat: async (req: ChatRequest) => {
+    const prompt = String(req.messages.at(-1)!.content);
+    if (req.messages[0].content !== DIRECTOR_SYSTEM) return reply(`\`\`\`js\n${coded++ === 0 ? style : code}\n\`\`\``);
+    asked.push(prompt);
+    const only = fresh.scenes.filter(s => prompt.includes(`"scenes": {`) && new RegExp(`"scenes": \\{[^\\n]*"${s.id}": \\{…\\}`).test(prompt));
+    return reply(JSON.stringify({
+      vocabulary: (fresh.entities ?? []).map(e => ({ entity: e.id, depiction: 'ink' })), continuity: ['ink on paper'],
+      scenes: Object.fromEntries(only.map(s => [s.id, { view: 'overview', why: 'sets it up', composition: 'centred', camera: 'holds', beats: beatsOf(s).map(() => 'shown'), opens: 'a sheet', closes: 'a sheet' }])),
+    }));
+  } };
+  const doc = { ...fresh, look: { notes: 'Ink on paper.', refs: [] } };
+  const started = await job.startLook2DJob({ doc, scenes: [tried], staging: 'free', engine: 'ollama', model: 'fake', client: scripted });
+  assert.equal(started.kind, 'try');
+  assert.deepEqual(started.plan, ['direction', 'style', 'scenes']);
+  await ended();
+  assert.equal(job.look2DJobStatus(BOARD).last?.ok, true, job.look2DJobStatus(BOARD).last?.error ?? '');
+  assert.equal(asked.length, 1);
+  assert.match(asked[0], new RegExp(`"scenes": \\{"${tried}": \\{…\\}\\}`), 'the director is asked for the tried scene alone');
+  const look = (await store.readStoryboard(BOARD)).looks2d!.find(l => l.id === started.look)!;
+  assert.deepEqual(Object.keys(look.direction!.scenes), [tried]);
+  assert.ok(!job.look2DJobStatus(BOARD).last!.failed.length);
+  assert.equal(coded, 2, 'the style and the scene, each once: a try sends back no warnings');
+
+  // Drawing another scene in the look directs it, keeping what the try decided.
+  await job.startLook2DJob({ doc: await store.readStoryboard(BOARD), look: started.look, scenes: [more], engine: 'ollama', model: 'fake', client: scripted });
+  await ended();
+  assert.equal(asked.length, 2);
+  assert.match(asked[1], /Decided already/);
+  assert.match(asked[1], new RegExp(`"scenes": \\{"${more}": \\{…\\}\\}`));
+  const extended = (await store.readStoryboard(BOARD)).looks2d!.find(l => l.id === started.look)!;
+  assert.deepEqual(Object.keys(extended.direction!.scenes).sort(), [tried, more].sort());
+  assert.deepEqual(extended.direction!.continuity, ['ink on paper']);
+  assert.ok(extended.scenes[more]);
+});

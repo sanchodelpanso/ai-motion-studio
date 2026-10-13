@@ -87,6 +87,8 @@ export interface GraphDrawInput {
   /** Revising: the scene as drawn now, and what to change. */
   current?: SceneDoc; change?: string;
   repairs?: number;
+  /** Keep a scene that evaluates at every time asked, with its warnings: only errors are sent back (a try). */
+  rough?: boolean;
 }
 
 /** One scene as a scene graph, sent back with its problems until it evaluates cleanly (or the repairs run out). */
@@ -118,6 +120,7 @@ export async function drawGraphScene(o: GraphDrawInput): Promise<GraphDrawn> {
     }
     if (best) best.cost = cost;
     if (!problems.length && best) return best;
+    if (o.rough && doc && !problems.some(p => /^at \d/.test(p))) return { doc, prefabs: { ...added.prefabs }, materials: { ...added.materials }, cost, repairs, problems };
     if (attempt >= (o.repairs ?? 2)) {
       if (best && !best.problems.some(p => /^at \d/.test(p))) return best;
       throw new Error(problems.slice(0, 2).join(' '));

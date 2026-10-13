@@ -1944,4 +1944,13 @@ export const RU: Record<string, string> = {
   "Your full-access link": "Ссылка с полным доступом",
   "Copy your full-access link": "Скопировать ссылку с полным доступом",
   "Invite people to watch and comment": "Пригласить людей посмотреть и прокомментировать",
+  "Test card": "Тестовая карточка",
+  "scenes · every look is tried on these, so looks compare like for like · a scene costs a model call": "сцен · каждый стиль пробуется на них, чтобы сравнивать одно с одним · одна сцена — один вызов модели",
+  "write a direction for these scenes only (how the look shows each thing, and how it frames them; the rest are directed if you produce in it)": "написать режиссуру только для этих сцен (как стиль показывает каждую вещь и как их кадрирует; остальные получат режиссуру, если видео будет сделано в нём)",
+  "Draws the test card scenes this look has not drawn yet (a model call each), so it compares with the other looks on the same scenes.": "Рисует сцены тестовой карточки, которых в этом стиле ещё нет (один вызов модели на сцену), чтобы сравнивать его с другими стилями на тех же сценах.",
+  "Draw the test card": "Нарисовать тестовую карточку",
+  "left": "осталось",
+  "Compare on the test card": "Сравнение на тестовой карточке",
+  "looks · hover a row to play it in every look": "стилей · наведите на строку, чтобы воспроизвести её во всех стилях",
+  "Not drawn in this look": "Не нарисовано в этом стиле",
 };

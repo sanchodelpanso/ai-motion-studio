@@ -1064,6 +1064,12 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .look2d-scenes { display: flex; gap: 6px; overflow-x: auto; min-height: 60px; align-items: center; }
 .sb .look2d-scenes canvas.look-loop { width: 160px; height: 90px; flex: none; border-radius: 6px; background: var(--ground); cursor: pointer; }
 .sb .look2d-scenes canvas.look-loop:hover { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.sb .looks2d-compare { display: grid; gap: 8px; align-items: center; overflow-x: auto; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.sb .looks2d-compare-row { display: contents; }
+.sb .looks2d-compare-head { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .looks2d-compare canvas.look-loop { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--ground); cursor: pointer; }
+.sb .looks2d-compare canvas.look-loop:hover { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.sb .looks2d-compare-empty { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px dashed var(--line); border-radius: 6px; font-size: 12px; }
 .sb .look-production { margin-top: 14px; }
 .sb .look-production .shot { margin-top: 0; }
 .sb .look2d-depicts { margin: -4px 0 0; }

@@ -48,6 +48,12 @@ export interface Direction {
   cost?: number;
 }
 
+/**
+ * Which scenes a call directs. A try directs only the scenes it draws (with the whole vocabulary: that is the look);
+ * a later run directs the rest, keeping what was directed (`fixed`) as it is.
+ */
+export interface DirectionScope { only: string[]; fixed?: Direction }
+
 /** The look as the director reads it. */
 export interface DirectedLook {
   name: string; notes: string; spec?: LookSpec; pictures: number; examples?: LookApplication[];
@@ -78,10 +84,16 @@ Rules:
 Reply with one JSON object, nothing else.`;
 
 /** The director's request: the explanation, the look and the medium; never the sketch mock. */
-export function directorPrompt(doc: StoryboardDoc, look: DirectedLook): string {
-  const brief = doc.brief;
+export function directorPrompt(doc: StoryboardDoc, look: DirectedLook, scope?: DirectionScope): string {
+  const brief = doc.brief, fixed = scope?.fixed;
+  const asked = scope ? doc.scenes.filter(s => scope.only.includes(s.id)) : doc.scenes;
   const scene = (i: number) => {
-    const s = doc.scenes[i], beats = beatsOf(s);
+    const s = doc.scenes[i], beats = beatsOf(s), shot = fixed?.scenes[s.id];
+    // Outside the scope, a scene is context: a line, or the direction it was given, which its neighbours meet.
+    if (scope && !scope.only.includes(s.id)) return shot
+      ? `### ${pad2(i + 1)} "${s.id}": ${s.title} (directed already, kept as it is)
+View: ${shot.view}. Opens: ${shot.opens} Closes: ${shot.closes}${shot.carries?.length ? ` Carries over: ${shot.carries.join(', ')}.` : ''}`
+      : `### ${pad2(i + 1)} "${s.id}": ${s.title} (${durationOf(s)} s; not directed in this reply)${s.purpose ? `\nPurpose: ${s.purpose}` : ''}`;
     return [
       `### ${pad2(i + 1)} "${s.id}": ${s.title} (${durationOf(s)} s${s.hero ? ', hero shot' : ''})`,
       s.purpose && `Purpose: ${s.purpose}`,
@@ -105,33 +117,36 @@ export function directorPrompt(doc: StoryboardDoc, look: DirectedLook): string {
     `## The look: ${look.name}\n${[look.notes.trim(), look.spec ? lookLines(look.spec, doc.legend).join('\n') : ''].filter(Boolean).join('\n\n') || 'None written.'}${look.pictures ? `\nThe ${look.subjects ? 'first ' : ''}${look.pictures === 1 ? 'picture attached is its look reference' : `${look.pictures} pictures attached are its look references`}.` : ''}\nThis is how the look draws. Where it names objects of its own (props, stands, pipes, solids), they come from the subjects it was made for: at most ground and connectors here, never a stand-in for a thing of this video.`,
     look.examples?.length ? `## How this look has shown other subjects (its treatment, not its objects: this video's things are drawn as themselves)\n${look.examples.map(a => `- ${a.title} (${a.perspective}): ${a.brief}`).join('\n')}` : '',
     look.subjects?.count ? subjectSection(look.subjects, look.pictures) : '',
+    fixed ? `## Decided already (keep it: depict every thing this way)\n${vocabularyLines(doc, fixed).map(l => `- ${l}`).join('\n')}${fixed.continuity.length ? `\nContinuity:\n${fixed.continuity.map(c => `- ${c}`).join('\n')}` : ''}` : '',
     `## The scenes\n${doc.scenes.map((_, i) => scene(i)).join('\n\n')}`,
+    scope ? `## Direct only these scenes\n${asked.map(s => `"${s.id}"`).join(', ')}. ${fixed ? 'Their neighbours that are directed already stay as they are: open and close on what they close and open on.' : 'The others are directed later, from this reply: decide the vocabulary and continuity for the whole video.'}` : '',
     `## Reply
-{"vocabulary": [{"entity": "<entity id>", "depiction": "how the look draws it", "states": {"<state>": "how it shows"}}],
+{${fixed ? '' : `"vocabulary": [{"entity": "<entity id>", "depiction": "how the look draws it", "states": {"<state>": "how it shows"}}],
  "continuity": ["what holds across scenes in this look"],
- "scenes": {${doc.scenes.map(s => `"${s.id}": {…}`).join(', ')}}}
-Each scene: {"view", "why", "composition", "camera", "transition": one of ${TRANSITIONS.map(t => `"${t}"`).join(', ')}, "beats": [one line per beat above, in order: how it is staged], "carries": [entity ids continuing from the scene before], "opens", "closes"}. Every entity in the vocabulary once; every scene once.`,
+ `}"scenes": {${asked.map(s => `"${s.id}": {…}`).join(', ')}}}
+Each scene: {"view", "why", "composition", "camera", "transition": one of ${TRANSITIONS.map(t => `"${t}"`).join(', ')}, "beats": [one line per beat above, in order: how it is staged], "carries": [entity ids continuing from the scene before], "opens", "closes"}. ${fixed ? 'Every scene asked for once.' : `Every entity in the vocabulary once; every scene ${scope ? 'asked for ' : ''}once.`}`,
   ].filter(Boolean).join('\n\n');
 }
 
 const str = (v: unknown) => typeof v === 'string' && v.trim() ? v.trim() : '';
 
 /** A reply as a direction for `doc`, or what is wrong with it. */
-export function readDirection(raw: unknown, doc: StoryboardDoc, meta: Pick<Direction, 'engine' | 'model' | 'at'>): { direction?: Direction; errors: string[] } {
+/** With a scope, only its scenes are read; extending (`fixed`), they join the direction kept, with its vocabulary. */
+export function readDirection(raw: unknown, doc: StoryboardDoc, meta: Pick<Direction, 'engine' | 'model' | 'at'>, scope?: DirectionScope): { direction?: Direction; errors: string[] } {
   const errors: string[] = [];
   const r = raw && typeof raw === 'object' ? raw as Record<string, unknown> : {};
-  const ids = new Set(doc.entities?.map(e => e.id) ?? []);
-  const vocabulary: DirectedThing[] = (Array.isArray(r.vocabulary) ? r.vocabulary : []).flatMap((v: unknown) => {
+  const ids = new Set(doc.entities?.map(e => e.id) ?? []), fixed = scope?.fixed;
+  const vocabulary: DirectedThing[] = fixed ? fixed.vocabulary : (Array.isArray(r.vocabulary) ? r.vocabulary : []).flatMap((v: unknown) => {
     const o = v && typeof v === 'object' ? v as Record<string, unknown> : {}, entity = str(o.entity), depiction = str(o.depiction);
     if (!entity || !depiction) return [];
     const states = o.states && typeof o.states === 'object' ? Object.fromEntries(Object.entries(o.states as Record<string, unknown>).filter(([, x]) => str(x)).map(([k, x]) => [k, str(x)])) : {};
     return [{ entity, depiction, ...(Object.keys(states).length && { states }) }];
   });
-  const missing = [...ids].filter(id => !vocabulary.some(v => v.entity === id));
+  const missing = fixed ? [] : [...ids].filter(id => !vocabulary.some(v => v.entity === id));
   if (missing.length) errors.push(`The vocabulary has no depiction of ${missing.map(id => `"${id}"`).join(', ')}.`);
   const given = r.scenes && typeof r.scenes === 'object' ? r.scenes as Record<string, unknown> : {};
-  const scenes: Record<string, SceneDirection> = {};
-  doc.scenes.forEach(s => {
+  const scenes: Record<string, SceneDirection> = { ...fixed?.scenes };
+  doc.scenes.filter(s => !scope || scope.only.includes(s.id)).forEach(s => {
     const o = given[s.id] && typeof given[s.id] === 'object' ? given[s.id] as Record<string, unknown> : null;
     if (!o) return void errors.push(`Scene "${s.id}" is missing.`);
     const need = ['view', 'why', 'composition', 'camera', 'opens', 'closes'].filter(k => !str(o[k]));
@@ -145,7 +160,7 @@ export function readDirection(raw: unknown, doc: StoryboardDoc, meta: Pick<Direc
     scenes[s.id] = { view: str(o.view), why: str(o.why), composition: str(o.composition), camera: str(o.camera), ...(transition && { transition: transition as Transition }), beats, ...(carries.length && { carries }), opens: str(o.opens), closes: str(o.closes), hash: contentHash(s) };
   });
   if (errors.length) return { errors };
-  const continuity = Array.isArray(r.continuity) ? r.continuity.map(str).filter(Boolean) : [];
+  const continuity = fixed ? fixed.continuity : Array.isArray(r.continuity) ? r.continuity.map(str).filter(Boolean) : [];
   return { direction: { vocabulary, continuity, scenes, ...meta }, errors };
 }
 
