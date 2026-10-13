@@ -3,6 +3,7 @@ import { codeKey, visualTime } from '../voice-timing.ts';
 // from the animatic a model wrote for it (`animatic`, compiled here with the motion kit), else from the
 // hand-made one it names in `sketch`, else as text cards.
 import { graphScene, isGraphCode } from '../../sg/look.ts';
+import { assetGeneration } from '../asset-images.ts';
 import { animaticSource, transitionOf, type AnimaticScene } from '../animatic.ts';
 import { beatAt, beatsOf, durationOf, type Look2D, type StoryboardDoc, type StoryScene } from '../types.ts';
 import * as arrays from './arrays.ts';
@@ -137,7 +138,7 @@ const lastFrames = new Map<string, HTMLCanvasElement | OffscreenCanvas>();
  */
 function lastFrame(doc: StoryboardDoc, index: number, width: number): HTMLCanvasElement | OffscreenCanvas | null {
   const s = doc.scenes[index], code = doc.animatic?.scenes[s.id] ?? '';
-  const key = [width, index, s.id, durationOf(s), doc.sketch ?? '', codeKey(doc.animatic?.style ?? ''), codeKey(code), doc.animatic?.graph?.at ?? '', s.title].join('|');
+  const key = [width, index, s.id, durationOf(s), doc.sketch ?? '', codeKey(doc.animatic?.style ?? ''), codeKey(code), doc.animatic?.graph?.at ?? '', s.title, assetGeneration()].join('|');
   const hit = lastFrames.get(key);
   if (hit) return hit;
   const height = Math.round(width * FRAME_H / FRAME_W);

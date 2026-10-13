@@ -1,4 +1,5 @@
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
+import type { AssetChange, AssetFindRequest, AssetJob, AssetProposeRequest, AssetStatus, AssetVectorRequest } from './assets.ts';
 import type { Spend } from '../agents/spend.ts';
 import type { VisualReviewRun, VisualReviewStatus } from './animatic-review.ts';
 import type { TagGenerateRequest, TagGeneration, TagScore, TagScoreRequest } from './tag-explorer.ts';
@@ -102,7 +103,7 @@ export interface ShotDone {
 export interface ShotStatus { job: ShotJob | null; last: ShotDone | null }
 
 /** The kinds of work the API process does for a storyboard. */
-export type ActivityKind = 'board' | 'shot' | 'look-test' | 'sequence' | 'variants' | 'animatic' | 'sketch' | 'look2d' | 'render' | 'voice' | 'request' | 'rewrite';
+export type ActivityKind = 'board' | 'shot' | 'look-test' | 'sequence' | 'variants' | 'animatic' | 'sketch' | 'look2d' | 'render' | 'voice' | 'assets' | 'request' | 'rewrite';
 
 /** One piece of work going on in the API process, or how it last ended: what the page's status bar lists. */
 export interface Activity {
@@ -614,6 +615,21 @@ export const look2dApi = {
 };
 
 /** Thumbnails drawn from a prompt in one of the video's 2D looks. */
+/** The video's assets: proposed from the script, accepted by the creator, found by a model, finished as SVG or cut-out PNG. */
+export const assetsApi = {
+  propose: (name: string, request: AssetProposeRequest) => fetch(board(name, 'assets/propose'), send('POST', request)).then(r => json<{ doc: StoryboardDoc; added: number; cost?: number }>(r)),
+  change: (name: string, change: AssetChange) => fetch(board(name, 'assets/change'), send('POST', change)).then(r => json<StoryboardDoc>(r)),
+  find: (name: string, request: AssetFindRequest) => fetch(board(name, 'assets/find'), send('POST', request)).then(r => json<AssetJob>(r)),
+  vector: (name: string, request: AssetVectorRequest) => fetch(board(name, 'assets/vector'), send('POST', request)).then(r => json<AssetJob>(r)),
+  status: (name: string) => fetch(board(name, 'assets/status')).then(r => json<AssetStatus>(r)),
+  cancel: (name: string) => fetch(board(name, 'assets/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  pick: (name: string, asset: string, candidate: string) => fetch(board(name, 'assets/pick'), send('POST', { asset, candidate })).then(r => json<StoryboardDoc>(r)),
+  use: (name: string, asset: string, src: string) => fetch(board(name, 'assets/use'), send('POST', { asset, src })).then(r => json<StoryboardDoc>(r)),
+  /** A picture of the creator's (`upload`), or the one in use cut out of its background on this page (`transparent`). */
+  upload: (name: string, asset: string, picture: Blob, how: 'upload' | 'transparent') =>
+    fetch(board(name, `assets/file?asset=${encodeURIComponent(asset)}&how=${how}`), { method: 'POST', headers: { 'Content-Type': picture.type || 'application/octet-stream' }, body: picture }).then(r => json<StoryboardDoc>(r)),
+};
+
 export const thumbnailApi = {
   start: (name: string, request: ThumbnailRequest) => fetch(board(name, 'thumbnails'), send('POST', request)).then(r => json<ThumbnailJob>(r)),
   status: (name: string) => fetch(board(name, 'thumbnails/status')).then(r => json<ThumbnailStatus>(r)),

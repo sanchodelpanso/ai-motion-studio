@@ -3,6 +3,7 @@
 // transitions) is fixed here; the model writes the video's style on top of it (palette P, background(c, s) and
 // helpers for what recurs), then each scene as draw(c, s, d). The page compiles them with the kit
 // (sketches/index.ts) and the dev server checks them in a sandbox before they are saved (tools/animatic-check.ts).
+import { assetSection } from './assets.ts';
 import type { Direction } from './direction.ts';
 import { beatsOf, durationOf, narrationLine, pad2, timecode, type Cue, type LookFamily, type LookSpec, type Staging, type StoryboardDoc, type StoryScene } from './types.ts';
 
@@ -117,6 +118,24 @@ function box(c, x, y, w, h, o = {}) {
   c.fillStyle = fill; rr(c, -w / 2, -h / 2, w, h, R); c.fill(); __ink(c);
   if (outline) { c.strokeStyle = outline; c.lineWidth = lw; rr(c, -w / 2 - lw - 2, -h / 2 - lw - 2, w + 2 * lw + 4, h + 2 * lw + 4, R + lw); c.stroke(); }
   if (label != null && w > 10) { c.fillStyle = txt; c.font = font(fs || Math.min(w * .46, h * .5, 62)); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(label), 0, h * .03); }
+  c.restore();
+}
+// The video's own pictures (its assets: logos, photos), which the page loads before it draws: __ASSETS[id] is
+// {img, w, h, tint(col)}. Until one has loaded, and in the sandbox that checks the code, a labelled frame stands in.
+function pic(c, id, x, y, w, h, o = {}) {
+  const { a = 1, sc = 1, rot = 0, fit = 'contain', tint = null, r = 0 } = o;
+  if (a <= 0 || sc <= 0 || !(w > 0) || !(h > 0)) return;
+  const it = (globalThis.__ASSETS || {})[id];
+  c.save(); c.globalAlpha *= Math.min(1, a); c.translate(x, y); c.rotate(rot); c.scale(sc, sc);
+  __node(c, 'pic', -w / 2, -h / 2, w, h, id);
+  if (it && it.img) {
+    const k = fit === 'cover' ? Math.max(w / it.w, h / it.h) : Math.min(w / it.w, h / it.h), dw = it.w * k, dh = it.h * k;
+    if (fit === 'cover' || r > 0) { rr(c, -w / 2, -h / 2, w, h, r); c.clip(); }
+    c.drawImage(tint && it.tint ? it.tint(tint) : it.img, -dw / 2, -dh / 2, dw, dh);
+  } else {
+    c.setLineDash([10, 8]); c.strokeStyle = P.muted; c.lineWidth = 3; rr(c, -w / 2, -h / 2, w, h, Math.min(14, w / 4, h / 4)); c.stroke(); c.setLineDash([]);
+    c.fillStyle = P.muted; c.font = FM(Math.max(10, Math.min(22, w / 10))); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(id), 0, 0);
+  }
   c.restore();
 }
 function dot(c, x, y, r, o = {}) {
@@ -384,7 +403,7 @@ The look is the style's. While the video is blocked out, that is a plain schemat
 THE CANVAS
 - 1600 × 900, origin top left. Title safe is x 80–1520, y 45–855: keep type inside it.
 - A scene is drawn by function draw(c, s, d): c is the CanvasRenderingContext2D, s the seconds into the scene (0 ≤ s ≤ d), d the scene's length in seconds.
-- draw is called for any s in any order (the timeline is scrubbed back and forth, and frames are exported out of order), so it is a pure function of s: no state kept between calls, no Date, no Math.random (use hash(a, b)), no timers, no promises, no DOM, no images, no fetch, no getImageData. Textures come from the kit's texture() and grain().
+- draw is called for any s in any order (the timeline is scrubbed back and forth, and frames are exported out of order), so it is a pure function of s: no state kept between calls, no Date, no Math.random (use hash(a, b)), no timers, no promises, no DOM, no images of your own (the video's pictures are drawn with pic()), no fetch, no getImageData. Textures come from the kit's texture() and grain().
 - The background and the scene's transition in are drawn for you before draw runs, and draw runs inside c.save()/c.restore(). Do not clear the canvas or repaint the whole backdrop unless the scene's world changes.
 - The transition in comes from the storyboard and is drawn for you over the scene's first 0.3–0.6 s: cut; fade (up from the deep colour); dissolve (the previous scene's last frame mixes into this one); slide (this scene pushes the previous one out to the left); whip (a fast push with speed lines); wipe (left to right), clock (a clock wipe from 12 o'clock) and iris (a circle opening from the centre), each uncovering this scene over the previous scene's last frame; punch (a zoom in with a flash). Draw the scene's own opening state from s = 0 and let the transition join it to the scene before: never draw the previous scene yourself.
 - Fonts: only FD(size, weight) (the display face) and FM(size, weight) (the mono face). The style picks the faces in LOOK, from those the page has: "Archivo Variable" (a grotesque, 100–900 and widths), "DM Sans Variable" (a geometric sans), "Source Serif 4 Variable" (a text serif, italic too), "Roboto Condensed" (700 only), "JetBrains Mono" and "DM Mono" (400 and 500). End a stack with a generic family (sans-serif, serif, monospace).
@@ -420,6 +439,8 @@ Shapes
 - burst(c, x, y, s, t0, {col = P.ink, n = 10, r = 70}): rays bursting out at t0 for 0.4 s: an impact, a "found it"
 - streaks(c, x, y, dir, a, {len = 180, col = P.ink}): speed lines behind something moving in direction dir (1 right, -1 left)
 - qpt(x0, y0, x1, y1, h, p): [x, y], the point p of the way along an arc h pixels high: things that hop
+Pictures
+- pic(c, id, x, y, w, h, {a = 1, sc = 1, rot = 0, fit = 'contain', tint, r = 0}): one of the video's own pictures (a real logo or photo; the prompt lists them by id when the video has any), centred on x, y and fitted inside w × h without distorting it; fit 'cover' fills the box and crops, r rounds its corners, tint draws a one-colour logo in that colour (a P key), a and sc fade and scale it like box. Where the video has a picture of a logo or a face, show it with pic(): never trace it by hand.
 Frame
 - camera(c, s, [[t, x, y, zoom], …]): a 2D camera framing the point x, y at zoom, easing from key to key. Call it after c.save(), draw what it films, then c.restore() before type that stays put.
 - flash(c, a, col = '#fff'): a full-frame flash of opacity a
@@ -705,6 +726,7 @@ Closes on: ${shot.closes}${shot.carries?.length ? `\nCarries over from the scene
     `## Around it\n${prev ? `Before it: ${pad2(index)} ${prev.title}, closing on: ${shots[prev.id]?.closes ?? prev.visuals.at(-1) ?? ''}${prev.link ? `\nHow the idea carries on: ${prev.link}` : ''}` : 'It opens the video.'}\n${next ? `After it: ${pad2(index + 2)} ${next.title}, opening on: ${shots[next.id]?.opens ?? next.visuals[0] ?? ''}` : 'It ends the video: hold its last beat to the end.'}`,
     doc.legend.length ? `## Colour language${ownColours(doc) ? ' (each meaning has its key in P: draw it with that key, never a colour of its own)' : ''}\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}` : '',
     sceneLook(doc),
+    assetSection(doc, s.id),
     `## The video's style (loaded before your code: use its P, LOOK and helpers)\nIts "// Depicts:" lines say how this look draws each thing: draw every one of them with its helper.\n\`\`\`js\n${style}\n\`\`\``,
     refs ? `## Look references\nThe ${refs === 1 ? 'picture attached is a look reference' : `${refs} pictures attached are look references`}: draw so that this scene could sit beside ${refs === 1 ? 'it' : 'them'}.` : '',
     current ? `## The scene as drawn now\n\`\`\`js\n${current}\n\`\`\`\nRevise it for what is asked below: change what that is about, keep everything else as it is drawn.` : '',
@@ -735,6 +757,7 @@ ${s.focus ? `The eye lands at ${Math.round(s.focus[0] * 1600)}, ${Math.round(s.f
 Narration over it (not to put on screen): ${spoken}`.replace(/\n{2,}/g, '\n'),
     doc.legend.length ? `## Colour language${styled && ownColours(doc) ? ' (each meaning has its key in P: draw it with that key, never a colour of its own)' : ''}\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}` : '',
     `## Around it\n${prev ? `Before it: ${pad2(index)} ${prev.title}, ending on: ${prev.visuals.at(-1) ?? prev.composition}` : 'It opens the video.'}\n${next ? `After it: ${pad2(index + 2)} ${next.title} (${next.camera.transition}), opening on: ${next.visuals[0] ?? next.composition}` : 'It ends the video: hold its last beat to the end.'}`,
+    assetSection(doc, s.id),
     styled ? sceneLook(doc) : '## The mock\nDraw it as the style draws: plain and schematic, labelled shapes, colour only where the colour language puts it. What matters is what is on screen, where, and how it moves, every beat on time.',
     styled && styleCard(style) ? `## The style's helpers (call these; do not redraw what they draw)\n${styleCard(style)}${hasContract(style) ? '\n\nCompose the scene from them: appear() and vanish() for every entrance and exit, focus() where the eye must go, tag() for every label, flow() for whatever travels or links, and the look\'s own helpers for its things. Write your own drawing only for what no helper draws. Never call background() or overlay(): they are drawn for you.' : ''}` : '',
     `## The video's style (loaded before your code: use its P, LOOK and helpers)\n\`\`\`js\n${style}\n\`\`\``,

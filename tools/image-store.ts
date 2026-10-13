@@ -5,7 +5,7 @@ import path from 'node:path';
 import { IMAGE_SRC, type SceneDoc } from '../src/engine/index.ts';
 import { SCENES_DIR } from './scene-store.ts';
 
-/** Where pictures live inside scenes/: uploaded references, placed images, and the pictures meshes were built from. */
+/** Where pictures live inside scenes/: uploaded references, placed images, and the pictures meshes were built from (and assets/<board>/, listed below). */
 const FOLDERS = ['refs', 'images', 'models'];
 
 export interface ImageFile { src: string; width: number; height: number; bytes: number }
@@ -34,7 +34,9 @@ export function imageSize(b: Buffer): { width: number; height: number } | null {
 
 export async function listImages(): Promise<ImageFile[]> {
   const out: ImageFile[] = [];
-  for (const folder of FOLDERS) {
+  // A storyboard's assets (logos, photos) are in a folder of their own: assets/<board>/.
+  const boards = (await readdir(path.join(SCENES_DIR, 'assets'), { withFileTypes: true }).catch(() => [])).filter(d => d.isDirectory()).map(d => `assets/${d.name}`);
+  for (const folder of [...FOLDERS, ...boards.sort()]) {
     const files = await readdir(path.join(SCENES_DIR, folder)).catch(() => [] as string[]);
     for (const file of files.sort()) {
       const src = `${folder}/${file}`;

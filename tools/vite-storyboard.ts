@@ -12,7 +12,7 @@ import { removeStoryboard } from './storyboard-delete.ts';
 import { webglBusyUnder } from './webgl-job.ts';
 import { voiceJobStatus } from './voice.ts';
 import { readSceneEdit } from '../src/storyboard/edit.ts';
-import { LOOK_ID, MAX_LOOK_MOMENTS, MAX_LOOK_PICKS, MAX_NOTE_CHARS, NOTE_ID, briefErrors, checkStoryboard, durationOf, mergeStoryboard, openNotes, sameMoments, scenesIn, type LookRender, type LookVariant, type LookPick, type StoryboardDoc, type StoryboardPatch } from '../src/storyboard/types.ts';
+import { ASSET_ID, LOOK_ID, MAX_LOOK_MOMENTS, MAX_LOOK_PICKS, MAX_NOTE_CHARS, NOTE_ID, briefErrors, checkStoryboard, durationOf, mergeStoryboard, openNotes, sameMoments, scenesIn, type LookRender, type LookVariant, type LookPick, type StoryboardDoc, type StoryboardPatch } from '../src/storyboard/types.ts';
 import { listBriefs, listProfiles, saveProfile } from './learning.ts';
 import { hookErrors, suggestBrief, suggestErrors, suggestHooks } from './brief-suggest.ts';
 import { listLibraryLooks } from './look-library-store.ts';
@@ -21,6 +21,8 @@ import { activityOf, during } from './activity.ts';
 import { sgActivity, sgEnded } from './vite-sg.ts';
 import { cancelThumbnailJob, deleteThumbnail, startThumbnailJob, thumbnailJobStatus } from './thumbnail-job.ts';
 import { MAX_THUMBNAIL_COUNT, MAX_THUMBNAIL_PROMPT } from '../src/storyboard/thumbnail.ts';
+import { MAX_ASK_CHARS as MAX_ASSET_ASK, MAX_ASSET_BYTES, type AssetChange } from '../src/storyboard/assets.ts';
+import { assetJobStatus, cancelAssetJob, changeAssets, pickCandidate, proposeAssets, startAssetFind, startAssetVector, uploadAssetFile, useEarlierFile } from './asset-job.ts';
 import { cancelLook2DJob, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, restoreLook2DScene, resumeLook2DJob, startLook2DJob, useLook2D } from './look2d-job.ts';
 import { decideNote, discardSpecialistProposal, keepSpecialistProposal, proposalAsVersion, recordMisconceptions, specialistStatus, startSpecialists } from './specialist-review.ts';
 import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, startRegeneration } from './plan-regenerate.ts';
@@ -134,6 +136,13 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *                                            (paused, stopped, out of allowance, cut off); …/look2d/discard forgets it
  *   POST  /api/storyboards/<name>/thumbnails      {look, prompt, count, engine, model, effort?}: draw thumbnails in a 2D look
  *   GET   …/thumbnails/status, POST …/thumbnails/cancel, POST …/thumbnails/delete {id}
+ *   POST  /api/storyboards/<name>/assets/propose  {engine, model, effort?, ask?}: propose the real-world pictures the script needs
+ *   POST  …/assets/change  AssetChange {add?, change?, remove?}: add, accept, reject, edit or remove assets
+ *   POST  …/assets/find    AssetFindRequest {assets?, engine, model, effort?, vision, web?}: find pictures for accepted assets (202)
+ *   POST  …/assets/vector  {asset, engine, model, effort?}: redraw an asset's picture as an SVG (202)
+ *   GET   …/assets/status, POST …/assets/cancel: the find or redraw running, and how the last one ended
+ *   POST  …/assets/pick {asset, candidate} · …/assets/use {asset, src}: keep a search result, or an earlier file, instead
+ *   POST  …/assets/file?asset=<id>&how=upload|transparent  (a PNG, JPEG, WebP or SVG body): a picture of the creator's
  *   POST  /api/storyboards/<name>/look2d/use      {look}: produce the video in that 2D look ({} for none)
  *   POST  /api/storyboards/<name>/look2d/delete   {look}; …/look2d/restore {look, scene, index?}: put back one of a scene's
  *                                                 earlier drawings (0: the newest)
@@ -275,6 +284,44 @@ export function storyboardApi(): Plugin {
               look: body.look, prompt: body.prompt, count: count as number, engine: body.engine as ShotEngine, model: body.model,
               ...(typeof body.effort === 'string' && { effort: body.effort }),
             }));
+          }
+
+          // Assets: real-world pictures proposed from the script, found among free sources and kept with the project.
+          const assets = /^\/api\/storyboards\/([^/]+)\/assets(?:\/(status|propose|change|find|cancel|pick|use|file|vector))?$/.exec(url);
+          if (assets) {
+            const name = decodeURIComponent(assets[1]), what = assets[2];
+            if (what === 'status' && req.method === 'GET') return reply(res, 200, assetJobStatus(name));
+            if (req.method !== 'POST' || !what) return reply(res, 405, { error: 'Use POST.' });
+            if (what === 'cancel') return reply(res, 200, { ok: cancelAssetJob(name) });
+            if (what === 'file') {
+              const params = new URLSearchParams(query ?? ''), asset = params.get('asset') ?? '', how = params.get('how') ?? 'upload';
+              if (!ASSET_ID.test(asset)) return reply(res, 400, { error: 'Say which asset.' });
+              if (how !== 'upload' && how !== 'transparent') return reply(res, 400, { error: 'how is upload or transparent.' });
+              return reply(res, 200, await uploadAssetFile(name, asset, await readBinaryBody(req, MAX_ASSET_BYTES), how));
+            }
+            const body = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>;
+            if (what === 'change') return reply(res, 200, await changeAssets(name, body as AssetChange));
+            if (typeof body.asset !== 'string' && (what === 'pick' || what === 'use' || what === 'vector')) return reply(res, 400, { error: 'Say which asset.' });
+            if (what === 'pick') {
+              if (typeof body.candidate !== 'string') return reply(res, 400, { error: 'Say which picture.' });
+              return reply(res, 200, await pickCandidate(name, body.asset as string, body.candidate));
+            }
+            if (what === 'use') {
+              if (typeof body.src !== 'string') return reply(res, 400, { error: 'Say which file.' });
+              return reply(res, 200, await useEarlierFile(name, body.asset as string, body.src));
+            }
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude, codex or gemini.' });
+            if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
+            const engine = { engine: body.engine as ShotEngine, model: body.model, ...(typeof body.effort === 'string' && { effort: body.effort }) };
+            if (what === 'propose') {
+              if (body.ask !== undefined && (typeof body.ask !== 'string' || body.ask.length > MAX_ASSET_ASK)) return reply(res, 400, { error: `Say what to look for in at most ${MAX_ASSET_ASK} characters.` });
+              return reply(res, 200, await during(name, 'Proposing assets', () => proposeAssets(name, { ...engine, ...(typeof body.ask === 'string' && { ask: body.ask }) })));
+            }
+            if (what === 'find') {
+              if (body.assets !== undefined && !(Array.isArray(body.assets) && body.assets.every(a => typeof a === 'string'))) return reply(res, 400, { error: 'assets is a list of asset ids.' });
+              return reply(res, 202, await startAssetFind(name, { ...engine, vision: body.vision === true, web: body.web === true, ...(Array.isArray(body.assets) && { assets: body.assets as string[] }) }));
+            }
+            if (what === 'vector') return reply(res, 202, await startAssetVector(name, { ...engine, asset: body.asset as string }));
           }
 
           // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.
@@ -509,6 +556,7 @@ export function storyboardApi(): Plugin {
                 look2DJobStatus(name).job && 'It is being drawn in a look',
                 (await visualReviewStatus(name)).job && 'Its 2D animatics are being reviewed',
                 webglBusyUnder({ board: name }) && 'It is being rerendered with WebGL',
+                assetJobStatus(name).job && 'Pictures are being found for its assets',
               ].find(Boolean);
               if (busy) return reply(res, 409, { error: `${busy}. Stop that first, then delete it.` });
               return reply(res, 200, { removed: await removeStoryboard(name) });

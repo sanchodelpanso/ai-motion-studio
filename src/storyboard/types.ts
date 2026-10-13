@@ -224,7 +224,10 @@ export interface StoryboardDoc {
   /** The library look picked on New storyboard (MAX_LOOK_PICKS); storyboards from before kept up to STORED_LOOK_PICKS. */
   lookPicks?: LookPick[];
   /** Thumbnails drawn from a prompt in one of the 2D looks, newest first; only the creator deletes one. */
-  thumbnails?: Thumbnail[];  /** The creator's edits to the cut, made in the Editor: intents only, resolved into a Program (src/editor/program.ts). */
+  thumbnails?: Thumbnail[];
+  /** The real-world pictures the video shows (logos, photos), proposed from the script and found by a model (src/storyboard/assets.ts). */
+  assets?: StoryAsset[];
+  /** The creator's edits to the cut, made in the Editor: intents only, resolved into a Program (src/editor/program.ts). */
   edit?: StoryEdit;
   /** Other ways to tell stretches of the video, played one at a time in their place (src/storyboard/versions.ts). */
   versions?: VersionSet[];
@@ -278,6 +281,98 @@ export interface Thumbnail {
   engine: string;
   model: string;
   cost?: number;
+}
+
+/** What an asset is: a company's or product's logo, a photo of a real person, place or thing, a simple icon, a screenshot. */
+export const ASSET_KINDS = ['logo', 'photo', 'icon', 'screenshot', 'illustration', 'other'] as const;
+export type AssetKind = typeof ASSET_KINDS[number];
+/** The file an asset should end as: a vector, a picture with a transparent background, or a photo. */
+export const ASSET_FORMATS = ['svg', 'png', 'jpg'] as const;
+export type AssetFormat = typeof ASSET_FORMATS[number];
+export const ASSET_STATUSES = ['proposed', 'accepted', 'rejected'] as const;
+export type AssetStatus = typeof ASSET_STATUSES[number];
+/** Where a picture was found: Simple Icons' brand marks, Wikipedia's page images, Wikimedia Commons, Openverse, or the web. */
+export const ASSET_SOURCES = ['simpleicons', 'wikipedia', 'commons', 'openverse', 'web'] as const;
+export type AssetSource = typeof ASSET_SOURCES[number];
+export const ASSET_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
+/** An asset's file, relative to the project's data: kept with the storyboard's own pictures. */
+export const ASSET_SRC = /^scenes\/assets\/[a-z0-9][a-z0-9_-]{0,47}\/[a-z0-9][a-z0-9.-]{0,80}\.(svg|png|jpg|webp)$/;
+
+/** A picture found for an asset, not kept yet. */
+export interface AssetCandidate {
+  id: string;
+  source: AssetSource;
+  /** The file it would keep: an SVG as it is, a picture at most about 1600 px across. */
+  url: string;
+  /** A small raster of it (about 400 px) for the page and the model to look at; an SVG without one is read as markup. */
+  preview?: string;
+  title: string;
+  /** Where it is described: its author and licence. */
+  page?: string;
+  license?: string;
+  author?: string;
+  mime?: string;
+  width?: number;
+  height?: number;
+  /** A one-colour mark's brand colour (Simple Icons), filled in when it is kept. */
+  color?: string;
+}
+
+/** How a file came to be: found and chosen by a model, chosen by the creator, uploaded, cut out of its background, or redrawn as a vector. */
+export type AssetHow = 'found' | 'picked' | 'upload' | 'transparent' | 'vector';
+
+/** A file of an asset, in the project. */
+export interface AssetFile {
+  src: string;
+  mime: 'image/svg+xml' | 'image/png' | 'image/jpeg' | 'image/webp';
+  width: number;
+  height: number;
+  bytes: number;
+  how: AssetHow;
+  at: number;
+  /** A PNG or WebP that can be see-through (an alpha channel or a transparent colour); an SVG always is. */
+  transparent?: boolean;
+  /** Where the picture came from, for the credits: the source, its title, page, licence and author. */
+  credit?: Pick<AssetCandidate, 'source' | 'title' | 'page' | 'license' | 'author'>;
+  /** What the model said about it: why it chose this one, what it redrew. */
+  note?: string;
+  engine?: string;
+  model?: string;
+  cost?: number;
+}
+
+/**
+ * A real-world picture the video shows and its look does not draw: proposed from the script by a model (or added by
+ * the creator), accepted or rejected by the creator, then found among free sources and kept in the project.
+ */
+export interface StoryAsset {
+  id: string;
+  name: string;
+  kind: AssetKind;
+  /** Exactly what it must show: "OpenAI's current logo, the knot mark beside the wordmark". */
+  description: string;
+  /** The scenes it is meant for, by id. */
+  scenes: string[];
+  format: AssetFormat;
+  /** What to search for. */
+  query: string;
+  /** The company, product, person or place it is of, as its Wikipedia article is called. */
+  subject?: string;
+  /** The subject's own website, where its press kit or brand page is. */
+  website?: string;
+  /** Why the video needs it. */
+  why?: string;
+  status: AssetStatus;
+  by: 'model' | 'creator';
+  at: number;
+  /** Pictures the last search found, and when it ran. */
+  candidates?: AssetCandidate[];
+  searched?: number;
+  /** The file the video uses, and the ones it replaced (newest first). */
+  file?: AssetFile;
+  earlier?: AssetFile[];
+  /** What the last search or redraw said when it kept nothing: why nothing fit, what failed. */
+  note?: string;
 }
 
 /** A library look (and the version shown when it was picked) to try this video in. */
@@ -1342,6 +1437,14 @@ export function briefErrors(raw: unknown): string[] {
   return errors;
 }
 
+const isAssetFile = (f: Partial<AssetFile> | undefined) => !!f && typeof f.src === 'string' && ASSET_SRC.test(f.src) && typeof f.mime === 'string'
+  && typeof f.width === 'number' && typeof f.height === 'number' && typeof f.bytes === 'number' && typeof f.how === 'string' && typeof f.at === 'number';
+const isAsset = (a: Partial<StoryAsset>) => !!a && typeof a.id === 'string' && ASSET_ID.test(a.id) && text(a.name) && ASSET_KINDS.includes(a.kind as AssetKind)
+  && typeof a.description === 'string' && strings(a.scenes) && ASSET_FORMATS.includes(a.format as AssetFormat) && typeof a.query === 'string'
+  && ASSET_STATUSES.includes(a.status as AssetStatus) && (a.by === 'model' || a.by === 'creator') && typeof a.at === 'number'
+  && (a.file === undefined || isAssetFile(a.file)) && (a.earlier === undefined || (Array.isArray(a.earlier) && a.earlier.every(isAssetFile)))
+  && (a.candidates === undefined || (Array.isArray(a.candidates) && a.candidates.every(c => !!c && typeof c.id === 'string' && typeof c.url === 'string' && ASSET_SOURCES.includes(c.source))));
+
 const isFinding = (f: Partial<Finding>) => !!f && typeof f.id === 'string' && NOTE_ID.test(f.id) && FINDING_KINDS.includes(f.kind as FindingKind)
   && typeof f.text === 'string' && f.text.length <= MAX_NOTE_CHARS && typeof f.at === 'number'
   && (f.misconception === undefined || Number.isInteger(f.misconception)) && (f.scenes === undefined || strings(f.scenes))
@@ -1416,6 +1519,9 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
   if (d.thumbnails !== undefined && !(Array.isArray(d.thumbnails) && d.thumbnails.every(t => !!t && text(t.id) && typeof t.prompt === 'string' && typeof t.look === 'string'
     && typeof t.lookName === 'string' && typeof t.style === 'string' && typeof t.code === 'string' && typeof t.at === 'number' && typeof t.engine === 'string' && typeof t.model === 'string'))) {
     errors.push('thumbnails must be {id, prompt, look, lookName, style, code, at, engine, model}.');
+  }
+  if (d.assets !== undefined && !(Array.isArray(d.assets) && d.assets.every(isAsset) && new Set(d.assets.map(a => a.id)).size === d.assets.length)) {
+    errors.push('assets must be {id, name, kind, description, scenes, format, query, status, by, at, file?: {src: "scenes/assets/<board>/<file>", …}, …}, each id once.');
   }
   if (d.look2d !== undefined && !d.looks2d?.some(l => l.id === d.look2d)) errors.push('look2d must be the id of one of looks2d.');
   // Only the shape: a set whose stretch the plan has moved on from is still a board's, for the creator to remove.
@@ -1542,6 +1648,7 @@ export function carryProduction(next: StoryboardDoc, previous: StoryboardDoc | n
     ...((next.look2d ?? previous.look2d) && { look2d: next.look2d ?? previous.look2d }),
     ...((next.lookPicks ?? previous.lookPicks) && { lookPicks: next.lookPicks ?? previous.lookPicks }),
     ...((next.thumbnails ?? previous.thumbnails) && { thumbnails: next.thumbnails ?? previous.thumbnails }),
+    ...((next.assets ?? previous.assets) && { assets: next.assets ?? previous.assets }),
     ...((next.versions ?? previous.versions) && { versions: next.versions ?? previous.versions }),
     ...((next.entities ?? previous.entities) && { entities: next.entities ?? previous.entities }),
     ...((next.target ?? previous.target) && { target: next.target ?? previous.target }),
