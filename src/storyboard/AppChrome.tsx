@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { onShowDollars, setShowDollars, showDollars } from '../agents/spend.ts';
 import { LANGS, lang, setLang, tr, type Lang } from '../i18n/index.ts';
-import { providersApi, type ProviderStatus } from '../agents/providers.ts';
+import { providersApi, type ApiKeyStatus, type ProviderStatus } from '../agents/providers.ts';
 import { ProviderAuthModal } from './ProviderAuthModal.tsx';
 
 export const Brand = () => <div className="brand"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>Explanation Motion Studio</div>;
@@ -15,11 +15,47 @@ const PROVIDER_TITLES: Record<ProviderStatus['id'], string> = {
 
 const PROVIDER_ORDER: ProviderStatus['id'][] = ['claude', 'codex', 'gemini'];
 
-/** Settings that belong to this browser (or the desktop app): the interface language and AI providers. */
+/** One API key: saved on the server (outside the repository), shown here only as set or not and its last four characters. */
+function ApiKeyRow({ name, status, onSaved }: { name: string; status?: ApiKeyStatus; onSaved: (s: ApiKeyStatus) => void }) {
+  const [draft, setDraft] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const save = async (key: string) => {
+    if (!status) return;
+    setBusy(true); setError('');
+    try { onSaved(await providersApi.saveKey(status.id, key)); setDraft(''); }
+    catch (e) { setError((e as Error).message); }
+    finally { setBusy(false); }
+  };
+  const fromEnv = status?.source === 'env';
+  return (
+    <div className={`settings-provider-row settings-key-row ${status?.set ? 'ready' : 'missing'}`}>
+      <div className="settings-provider-info">
+        <span className="settings-provider-name">{name}</span>
+        <span className={`settings-provider-state-tag ${status?.set ? 'ready' : 'missing'}`}>
+          {!status ? tr('Checking…') : !status.set ? tr('Not set') : fromEnv ? `${tr('From environment')} · …${status.last4}` : `${tr('Saved')} · …${status.last4}`}
+        </span>
+      </div>
+      {!fromEnv && (
+        <form className="settings-key-form" onSubmit={e => { e.preventDefault(); if (draft.trim()) void save(draft); }}>
+          <input type="password" autoComplete="off" spellCheck={false} placeholder={status?.set ? tr('Replace key') : tr('Paste API key')}
+            value={draft} disabled={busy || !status} onChange={e => setDraft(e.target.value)} aria-label={`${name} ${tr('API key')}`} />
+          <button type="submit" className="settings-auth-btn primary" disabled={busy || !draft.trim()}>{tr('Save')}</button>
+          {status?.set && <button type="button" className="settings-auth-btn secondary" disabled={busy} onClick={() => void save('')}>{tr('Remove')}</button>}
+        </form>
+      )}
+      {fromEnv && <small className="settings-key-note">{tr('Set by')} {status.env}</small>}
+      {error && <small className="settings-key-error">{error}</small>}
+    </div>
+  );
+}
+
+/** Settings that belong to this browser (or the desktop app): the interface language, AI providers and API keys. */
 export function SettingsMenu() {
   const [authModal, setAuthModal] = useState<ProviderStatus['id'] | null>(null);
   const [providers, setProviders] = useState<Record<string, ProviderStatus>>({});
   const [loading, setLoading] = useState(false);
+  const [keys, setKeys] = useState<Record<string, ApiKeyStatus>>({});
   const detailsRef = useRef<HTMLDetailsElement | null>(null);
   const [dollars, setDollars] = useState(showDollars());
   useEffect(() => onShowDollars(() => setDollars(showDollars())), []);
@@ -38,9 +74,14 @@ export function SettingsMenu() {
     }
   }, []);
 
+  const loadKeys = useCallback(async () => {
+    try { setKeys(Object.fromEntries((await providersApi.keys()).map(k => [k.id, k]))); } catch { /* ignore network errors */ }
+  }, []);
+
   useEffect(() => {
     void loadProviders(false);
-  }, [loadProviders]);
+    void loadKeys();
+  }, [loadProviders, loadKeys]);
 
   const handleOpenAuth = (id: ProviderStatus['id']) => {
     if (detailsRef.current) detailsRef.current.open = false;
@@ -55,6 +96,7 @@ export function SettingsMenu() {
         onToggle={e => {
           if ((e.currentTarget as HTMLDetailsElement).open) {
             void loadProviders(true);
+            void loadKeys();
           }
         }}
         onBlur={e => {
@@ -131,6 +173,16 @@ export function SettingsMenu() {
               );
             })}
           </div>
+
+          <div className="settings-divider" />
+
+          <div className="settings-providers-header">
+            <span className="settings-section-title">{tr('API keys')}</span>
+          </div>
+          <div className="settings-providers-list">
+            <ApiKeyRow name="ElevenLabs" status={keys.elevenlabs} onSaved={k => setKeys(prev => ({ ...prev, [k.id]: k }))} />
+          </div>
+          <small className="settings-key-note">{tr('Stored on this computer in the app\'s data folder, never in the project.')}</small>
         </div>
       </details>
 

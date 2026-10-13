@@ -46,7 +46,10 @@ the aim: the aim is the shortest complete path to the idea, with the logic that 
 10. **Written for the voice.** A text-to-speech voice reads the narration. Symbols, code, abbreviations and odd
     possessives a voice may misread ("C++'s", "std::vector", "O(n)", "×", "e.g.") get the words to say instead.
     Numbers are written as a viewer would read them aloud. A sentence that only parses with the picture ("these
-    three here, and that one") gets its nouns back.
+    three here, and that one") gets its nouns back. And it is said, not read: the words of an on-screen card or
+    label are not read out field by field ("Maker: Google. Rented. Strength: …"); a sentence that leans on a colon
+    or a semicolon is usually two sentences, or one that says the relation. A pattern that repeats across the whole
+    video belongs to the story editor; the sentence in front of you is yours.
 
 Leave the rest to the others: facts and numbers to the educator; what each beat shows and when to the visuals
 specialist; the words either side of a cut to the connections specialist; what the opening's hook and the close's

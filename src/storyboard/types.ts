@@ -226,6 +226,43 @@ export interface StoryboardDoc {
   /** Thumbnails drawn from a prompt in one of the 2D looks, newest first; only the creator deletes one. */
   thumbnails?: Thumbnail[];  /** The creator's edits to the cut, made in the Editor: intents only, resolved into a Program (src/editor/program.ts). */
   edit?: StoryEdit;
+  /** Other ways to tell stretches of the video, played one at a time in their place (src/storyboard/versions.ts). */
+  versions?: VersionSet[];
+}
+
+/** Who wrote a version: the plan as it stood, a model from the creator's direction, or the opening or closing specialist. */
+export type VersionAuthor = 'plan' | 'versions' | 'opening' | 'closing';
+
+/** One way to tell a stretch of the video. */
+export interface SceneVersion {
+  id: string;
+  /** What the creator calls it: "As planned", "One ancestor". */
+  label: string;
+  /** What it tries, in a sentence: the direction it was written from. */
+  note?: string;
+  author: VersionAuthor;
+  /**
+   * Its scenes, in order. The version playing has its scenes in the board's, where they are edited, voiced and
+   * drawn; here they are as they were when another version last took their place.
+   */
+  scenes: StoryScene[];
+  at: number;
+  guidance?: GuidanceStamp;
+}
+
+/**
+ * Versions of one stretch of the video, side by side. One plays, its scenes in the board's in their place in the
+ * whole video; the others wait here under scene ids of their own, so each keeps its voice, sketch and drawings for
+ * when it plays again. The creator plays each in turn, then keeps one.
+ */
+export interface VersionSet {
+  id: string;
+  /** What the stretch is: "Opening", "Scenes 12–14". */
+  title: string;
+  /** The version playing now. */
+  active: string;
+  versions: SceneVersion[];
+  at: number;
 }
 
 /** A still 1600 × 900 frame drawn in a 2D look: the look's style as it was, and the frame's draw code on it. */
@@ -350,6 +387,8 @@ export interface AudienceProfile extends Omit<Audience, 'profile'> { id: string 
 export interface BriefFact { statement: string; source?: string; status: 'checked' | 'supplied' }
 
 export type HookMode = 'auto' | 'supplied' | 'none';
+/** The most other openings a brief asks to be written as versions of the plan's opening. */
+export const MAX_HOOK_ALTERNATIVES = 2;
 
 export interface PresentationSlide {
   number: number;
@@ -383,9 +422,18 @@ export interface ExplanationBrief {
   facts?: BriefFact[];
   /** Topics the plan must not cover. */
   leaveOut?: string[];
-  hook?: { mode: HookMode; text?: string };
+  /**
+   * How it opens: the planner's choice, none, or the creator's own lines. `alternatives`: other openings the creator
+   * picked to try too, written after the plan as versions of its opening (src/storyboard/versions.ts).
+   */
+  hook?: { mode: HookMode; text?: string; alternatives?: string[] };
   minutes: number;
   language?: string;
+  /**
+   * Check what can change on the web while planning and reviewing (on Claude): the planner, the versions, the
+   * regenerated plan and the educator search and read sources rather than rely on what they remember.
+   */
+  research?: boolean;
   /** PowerPoint presentation outline attached to guide the video plan. */
   presentation?: PresentationAttachment;
   /** A question the viewer should be able to answer afterwards. Never sent to the planner; shown at review. */
@@ -488,6 +536,19 @@ export interface MockPlanEntry {
   hand?: boolean;
   /** Things that still overlap without being meant to, after the plan was sent back once (layoutProblems). */
   issues?: string[];
+  /** What the check put right without asking: a label set smaller, a thing moved back onto the frame, a move dropped. */
+  fixed?: string[];
+}
+
+/** A scene the model gave up on: its last plan, if it sent one, and what was wrong, for the creator to fix by hand. */
+export interface MockDraft {
+  plan?: unknown;
+  errors: string[];
+  /** The scene content it was planned for (contentHash). */
+  hash: string;
+  at: number;
+  engine: string;
+  model: string;
 }
 
 export interface StoryMockPlan {
@@ -496,6 +557,8 @@ export interface StoryMockPlan {
   effort?: string;
   at: number;
   scenes: Record<string, MockPlanEntry>;
+  /** Scenes that could not be sketched, by id, until they are sketched or fixed by hand. */
+  drafts?: Record<string, MockDraft>;
   /** Human corrections survive subsequent model sketches. Stored atomically with the corrected plan. */
   corrections?: { scene: string; revision: number; at: number; before: MockScene; after: MockScene }[];
 }
@@ -1103,6 +1166,13 @@ export const MAX_BOARD_MINUTES = BOARD_MINUTES[BOARD_MINUTES.length - 1];
 export const LENGTH_TOLERANCE = 1.15;
 /** The most seconds a plan asked to run `minutes` may run. */
 export const lengthLimit = (minutes: number) => minutes * 60 * LENGTH_TOLERANCE;
+/**
+ * How far short of its length a plan may fall: a title that says "20 minutes" over a 17-minute video loses the
+ * viewer's trust as surely as one that runs long, so more is sent back to be filled.
+ */
+export const SHORT_TOLERANCE = 0.9;
+/** The fewest seconds a plan asked to run `minutes` may run. */
+export const lengthFloor = (minutes: number) => minutes * 60 * SHORT_TOLERANCE;
 /** How many words a pause without seconds stands in for, about three seconds. */
 export const PAUSE_WEIGHT = 7.5;
 /** Where one sentence ends and the next begins. */
@@ -1266,7 +1336,9 @@ export function briefErrors(raw: unknown): string[] {
     errors.push('Each fact is a statement, an optional source, and "checked" or "supplied".');
   }
   if (b.hook !== undefined && !(b.hook && ['auto', 'supplied', 'none'].includes(b.hook.mode) && short(b.hook.text) && (b.hook.mode !== 'supplied' || text(b.hook.text)))) errors.push('The hook is auto, none, or supplied with its text.');
+  if (b.hook?.alternatives !== undefined && !(Array.isArray(b.hook.alternatives) && b.hook.alternatives.length <= MAX_HOOK_ALTERNATIVES && b.hook.alternatives.every(h => text(h) && short(h)))) errors.push(`The hook's alternatives are at most ${MAX_HOOK_ALTERNATIVES} other openings, each in words.`);
   if (b.check !== undefined && !(b.check && text(b.check.question) && short(b.check.question) && short(b.check.reasoning))) errors.push('The check question needs its question.');
+  if (b.research !== undefined && typeof b.research !== 'boolean') errors.push('research is true or false.');
   return errors;
 }
 
@@ -1346,6 +1418,12 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     errors.push('thumbnails must be {id, prompt, look, lookName, style, code, at, engine, model}.');
   }
   if (d.look2d !== undefined && !d.looks2d?.some(l => l.id === d.look2d)) errors.push('look2d must be the id of one of looks2d.');
+  // Only the shape: a set whose stretch the plan has moved on from is still a board's, for the creator to remove.
+  if (d.versions !== undefined && !(Array.isArray(d.versions) && d.versions.every(v => !!v && text(v.id) && text(v.title) && typeof v.at === 'number'
+    && Array.isArray(v.versions) && v.versions.length > 0 && v.versions.some(x => x?.id === v.active)
+    && v.versions.every(x => !!x && text(x.id) && text(x.label) && Array.isArray(x.scenes) && x.scenes.length > 0 && x.scenes.every(s => !!s && text(s.id)))))) {
+    errors.push('versions must be sets of versions of a stretch ({id, title, active, at, versions: [{id, label, author, scenes, at}]}), the active one among them.');
+  }
   if (d.lookPicks !== undefined && !(Array.isArray(d.lookPicks) && d.lookPicks.length <= STORED_LOOK_PICKS && d.lookPicks.every(p => p && text(p.look) && text(p.version) && text(p.name))
     && new Set(d.lookPicks.map(p => p.look)).size === d.lookPicks.length)) errors.push(`lookPicks must be at most ${STORED_LOOK_PICKS} library looks ({look, version, name}), each once.`);
   if (d.entities !== undefined && !(Array.isArray(d.entities) && d.entities.every(e => e && typeof e.id === 'string' && SCENE_NAME.test(e.id) && text(e.name) && typeof e.means === 'string' && (e.states === undefined || strings(e.states)))
@@ -1464,6 +1542,7 @@ export function carryProduction(next: StoryboardDoc, previous: StoryboardDoc | n
     ...((next.look2d ?? previous.look2d) && { look2d: next.look2d ?? previous.look2d }),
     ...((next.lookPicks ?? previous.lookPicks) && { lookPicks: next.lookPicks ?? previous.lookPicks }),
     ...((next.thumbnails ?? previous.thumbnails) && { thumbnails: next.thumbnails ?? previous.thumbnails }),
+    ...((next.versions ?? previous.versions) && { versions: next.versions ?? previous.versions }),
     ...((next.entities ?? previous.entities) && { entities: next.entities ?? previous.entities }),
     ...((next.target ?? previous.target) && { target: next.target ?? previous.target }),
     scenes: next.scenes.map(s => s.shot || !shots.get(s.id) ? s : { ...s, shot: shots.get(s.id) }),

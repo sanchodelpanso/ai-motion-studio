@@ -11,11 +11,11 @@ import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type Dra
 import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
 import DeckLook from '../looks/DeckLook.tsx';
 import LookPreview from '../looks/LookPreview.tsx';
-import { boardApi, newBoardApi, type BoardDone, type BoardJob, type BriefPoints, type BriefSuggestion, type PresentationAttachment, type StoryboardSummary } from './api.ts';
+import { boardApi, newBoardApi, type BoardDone, type BoardJob, type BriefPoints, type BriefSuggestion, type HookSuggestion, type PresentationAttachment, type StoryboardSummary } from './api.ts';
 import { ENGINE_LABEL, EngineMenu, EngineNote, store, useEngine } from './engine.tsx';
 import { BOARD_MINUTES } from './generate.ts';
 import { took, usd } from './run-state.tsx';
-import { MAX_LOOK_PICKS, MAX_TOPIC_CHARS, pad2, pointsOf, type AudienceProfile, type ExplanationBrief, type HookMode, type ProductionTarget } from './types.ts';
+import { MAX_HOOK_ALTERNATIVES, MAX_LOOK_PICKS, MAX_TOPIC_CHARS, pad2, pointsOf, type AudienceProfile, type ExplanationBrief, type HookMode, type ProductionTarget } from './types.ts';
 import { fitSlidePictures, pictureCount } from './slide-pictures.ts';
 
 const DRAFT = 'cs-motion.storyboard.new-brief';
@@ -117,12 +117,16 @@ interface Draft {
   topic: string; minutes: number; language: string; target: '' | ProductionTarget;
   profile: string; audience: string; points: Points; buildsOn: string[];
   hook: HookMode; hookText: string; question: string; reasoning: string;
+  /** Other openings to try too: written after the plan as versions of its opening. */
+  hookAlternatives: string[];
+  /** Check changeable facts on the web while planning and reviewing. */
+  research: boolean;
   looks: { look: string; version: string }[];
   presentation?: PresentationAttachment;
 }
 const EMPTY: Draft = {
   topic: '', minutes: 3, language: 'English', target: '', profile: '', audience: '', points: emptyPoints(), buildsOn: [],
-  hook: 'auto', hookText: '', question: '', reasoning: '', looks: [], presentation: undefined,
+  hook: 'auto', hookText: '', question: '', reasoning: '', hookAlternatives: [], research: false, looks: [], presentation: undefined,
 };
 
 /** The draft kept in this browser; the dialog's topic carries over to a first one. */
@@ -146,7 +150,7 @@ function draftOf(b: ExplanationBrief, keep: Draft): Draft {
       misconceptions: of(b.misconceptions), leaveOut: of(b.leaveOut),
       facts: (b.facts ?? []).map(f => point(f.statement, { ...(f.source && { source: f.source }), checked: f.status === 'checked' })),
     },
-    hook: b.hook?.mode ?? 'auto', hookText: b.hook?.text ?? '', question: b.check?.question ?? '', reasoning: b.check?.reasoning ?? '',
+    hook: b.hook?.mode ?? 'auto', hookText: b.hook?.text ?? '', hookAlternatives: b.hook?.alternatives ?? [], research: !!b.research, question: b.check?.question ?? '', reasoning: b.check?.reasoning ?? '',
     presentation: b.presentation ?? keep.presentation,
   };
 }
@@ -165,15 +169,19 @@ function briefOf(d: Draft): ExplanationBrief {
     ...(t('misconceptions').length && { misconceptions: t('misconceptions') }),
     ...(facts.length && { facts }),
     ...(t('leaveOut').length && { leaveOut: t('leaveOut') }),
-    hook: { mode: d.hook, ...(d.hook === 'supplied' && { text: d.hookText.trim() }) },
+    hook: { mode: d.hook, ...(d.hook === 'supplied' && { text: d.hookText.trim() }), ...(alternativesOf(d).length && { alternatives: alternativesOf(d) }) },
     minutes: d.minutes,
+    ...(d.research && { research: true }),
     ...(d.language.trim() && { language: d.language.trim() }),
     ...(d.presentation && { presentation: d.presentation }),
     ...(d.question.trim() && { check: { question: d.question.trim(), ...(d.reasoning.trim() && { reasoning: d.reasoning.trim() }) } }),
   };
 }
 
-const HOOKS: { id: HookMode; label: string }[] = [{ id: 'auto', label: tr('If it helps') }, { id: 'supplied', label: tr('This one') }, { id: 'none', label: tr('None') }];
+const HOOKS: { id: HookMode; label: string }[] = [{ id: 'auto', label: tr('The planner writes one') }, { id: 'supplied', label: tr('This one') }, { id: 'none', label: tr('None') }];
+/** The other openings to try, as the brief sends them: written, not the one it opens with, each once, at most two. */
+const alternativesOf = (d: Draft) => [...new Set(d.hookAlternatives.map(h => h.trim()).filter(h => h && !(d.hook === 'supplied' && h === d.hookText.trim())))].slice(0, MAX_HOOK_ALTERNATIVES);
+const HOOK_KIND_LABEL: Record<string, string> = { mystery: 'Mystery', event: 'Real event', puzzle: 'Puzzle', demonstration: 'Shown happening', stakes: 'Stakes', contrast: 'Contrast' };
 
 interface ChipProps {
   p: Point;
@@ -357,6 +365,8 @@ export default function NewStoryboardPage() {
   const [dragging, setDragging] = useState<string | null>(null);
   const [suggesting, setSuggesting] = useState<number | null>(null);
   const [suggested, setSuggested] = useState<BriefSuggestion | null>(null);
+  const [hooking, setHooking] = useState<number | null>(null);
+  const [hooks, setHooks] = useState<HookSuggestion | null>(null);
   const [now, setNow] = useState(Date.now());
   const [uploadingPpt, setUploadingPpt] = useState(false);
   const [pptDragging, setPptDragging] = useState(false);
@@ -381,10 +391,10 @@ export default function NewStoryboardPage() {
     boardApi.list().then(setBoards).catch(() => undefined);
   }, []);
   useEffect(() => {
-    if (!job && suggesting === null) return;
+    if (!job && suggesting === null && hooking === null) return;
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
-  }, [job?.id, suggesting]);
+  }, [job?.id, suggesting, hooking]);
 
   const set = (change: Partial<Draft>) => setDraft(d => ({ ...d, ...change }));
   // An edit to who it is for is no longer the profile as saved.
@@ -440,6 +450,24 @@ export default function NewStoryboardPage() {
     } catch (e) { setError((e as Error).message); }
     finally { setSuggesting(null); }
   };
+
+  // Ways to open the video, from the brief as it stands: the creator opens with one, and may try others as versions.
+  const suggestHooks = async () => {
+    setError(''); setHooking(Date.now());
+    try {
+      setHooks(await newBoardApi.hooks({
+        topic: draft.topic, minutes: draft.minutes, language: draft.language,
+        ...(draft.audience.trim() && { audience: draft.audience.trim() }),
+        about: textsOf(draft, 'about'), objective: textsOf(draft, 'objective'), misconceptions: textsOf(draft, 'misconceptions'),
+        facts: draft.points.facts.filter(p => p.text.trim()).map(p => ({ statement: p.text.trim(), ...(p.source && { source: p.source }) })),
+        ...(draft.presentation && { presentation: draft.presentation }),
+        engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }),
+      }));
+    } catch (e) { setError((e as Error).message); }
+    finally { setHooking(null); }
+  };
+  const openWith = (lines: string) => setDraft(d => ({ ...d, hook: 'supplied', hookText: lines, hookAlternatives: d.hookAlternatives.filter(h => h.trim() !== lines.trim()) }));
+  const tryToo = (lines: string, on: boolean) => setDraft(d => ({ ...d, hookAlternatives: on ? [...d.hookAlternatives, lines].slice(0, MAX_HOOK_ALTERNATIVES) : d.hookAlternatives.filter(h => h !== lines) }));
 
   const handlePptFile = async (file: File) => {
     if (!file) return;
@@ -506,7 +534,7 @@ export default function NewStoryboardPage() {
     if (!confirm('Clear the whole brief and start over?')) return;
     const p = profiles[0];
     setDraft({ ...EMPTY, ...(p && { profile: p.id, audience: p.name, points: profilePoints(p, emptyPoints()) }) });
-    setSuggested(null); setSaid(''); setError('');
+    setSuggested(null); setHooks(null); setSaid(''); setError('');
   };
 
   const busy = !!job;
@@ -744,12 +772,38 @@ export default function NewStoryboardPage() {
             <section className="new-sec" aria-labelledby="new-more">
               <div className="sec-head"><h2 className="sec" id="new-more"><span className="new-n">5</span>{tr('The rest')}</h2><p>{tr('Optional')}</p></div>
               <div className="vfield">
-                <span className="field-label">{tr('Hook')}</span>
-                <div className="seg-btns" role="radiogroup" aria-label={tr('Hook')}>
-                  {HOOKS.map(h => <button key={h.id} type="button" role="radio" aria-checked={draft.hook === h.id} disabled={busy} onClick={() => set({ hook: h.id })}>{h.label}</button>)}
+                <span className="field-label">{tr('Hook')}<span>{tr('How the first seconds give the viewer a reason to stay')}</span></span>
+                <div className="hook-row">
+                  <div className="seg-btns" role="radiogroup" aria-label={tr('Hook')}>
+                    {HOOKS.map(h => <button key={h.id} type="button" role="radio" aria-checked={draft.hook === h.id} disabled={busy} onClick={() => set({ hook: h.id })}>{h.label}</button>)}
+                  </div>
+                  <button type="button" className="quiet" disabled={busy || !topicReady || hooking !== null || !choice.ready} onClick={suggestHooks}
+                    title={topicReady ? tr('Three or four ways to open it, each a different kind, from the brief as it stands') : tr('Say what the video explains first')}>
+                    {hooking !== null ? `${tr('Suggesting hooks…')} ${took((now - hooking) / 1000)}` : `✦ ${tr('Suggest hooks')}`}</button>
                 </div>
-                {draft.hook === 'supplied' && <textarea rows={2} aria-label={tr('The hook')} value={draft.hookText} disabled={busy} onChange={e => set({ hookText: e.target.value })} placeholder={tr('The question or moment to open on')} />}
+                {draft.hook === 'supplied' && <textarea rows={3} aria-label={tr('The hook')} value={draft.hookText} disabled={busy} onChange={e => set({ hookText: e.target.value })} placeholder={tr('The question or moment to open on')} />}
+                {!!hooks?.hooks.length && <div className="hook-cards">{hooks.hooks.map(h => {
+                  const opening = draft.hook === 'supplied' && draft.hookText.trim() === h.lines.trim(), also = draft.hookAlternatives.includes(h.lines);
+                  return <article key={h.kind} className={`hook-card${opening ? ' on' : also ? ' also' : ''}`}>
+                    <p className="hook-card-head"><span className="hook-kind">{tr(HOOK_KIND_LABEL[h.kind] ?? h.kind)}</span> <b>{h.label}</b></p>
+                    <p className="hook-lines">“{h.lines}”</p>
+                    {h.payoff && <p className="hint">{tr('Pays off:')} {h.payoff}</p>}
+                    <div className="hook-card-actions">
+                      <button type="button" className="quiet" disabled={busy || opening} onClick={() => openWith(h.lines)}>{opening ? tr('Opens the video') : tr('Open with this')}</button>
+                      {!opening && <label className="check"><input type="checkbox" checked={also} disabled={busy || (!also && draft.hookAlternatives.length >= MAX_HOOK_ALTERNATIVES)} onChange={e => tryToo(h.lines, e.target.checked)} /> {tr('Also try it as a version')}</label>}
+                    </div>
+                  </article>;
+                })}</div>}
+                {!!alternativesOf(draft).length && <div className="hook-also">
+                  <p className="hint">{tr('Written after the plan as versions of its opening, to play in the whole video and keep one:')}</p>
+                  <ul className="chips">{alternativesOf(draft).map(h => <li key={h} className="chip"><span className="chip-text">{h.length > 90 ? `${h.slice(0, 90)}…` : h}</span>
+                    <button type="button" className="chip-x" aria-label={tr('Remove')} disabled={busy} onClick={() => tryToo(h, false)}>×</button></li>)}</ul>
+                </div>}
               </div>
+              <label className="check research-check" title={tr('The planner, the versions and the educator search and read sources for anything that can change or be disputed, instead of relying on what they remember. Slower, and a little more expensive.')}>
+                <input type="checkbox" checked={draft.research} disabled={busy || choice.engine !== 'claude'} onChange={e => set({ research: e.target.checked })} />
+                {tr('Check facts on the web while planning and reviewing')}{choice.engine !== 'claude' && <span className="hint"> {tr('(on Claude)')}</span>}
+              </label>
               {!!boards.length && (
                 <div className="vfield">
                   <span className="field-label">{tr('Builds on')}<span>{tr('Earlier videos whose objectives the viewer already has')}</span></span>

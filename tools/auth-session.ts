@@ -1,8 +1,7 @@
 import { spawn, type ChildProcess } from 'node:child_process';
-import path from 'node:path';
 import { claudeBin } from './claude-cli.ts';
 import { codexBin } from './codex-cli.ts';
-import { geminiBin } from './gemini-cli.ts';
+import { geminiBin, geminiEnv } from './gemini-cli.ts';
 import { ROOT } from './scene-store.ts';
 
 import { getAppAuthDir } from './cli-binaries.ts';
@@ -27,7 +26,15 @@ export interface AuthListener {
 // Strip ANSI codes from output so text is readable
 const stripAnsi = (str: string) => str.replace(/\x1b\[[0-9;]*[a-zA-Z]/g, '').replace(/\r/g, '');
 
-const URL_REGEX = /(https:\/\/[^\s'"\(\)\[\]<>]+)/;
+// The URL counts once whitespace follows it, so one split across output chunks is not cut short.
+const URL_REGEX = /(https:\/\/[^\s'"\(\)\[\]<>]+)\s/;
+
+// Antigravity's CLI offers a sign-in URL and a code prompt only when stdin is a terminal; on a pipe it just
+// says to run `agy` and exits, and with no arguments it opens its full-screen UI, which never draws over a
+// pipe. So it runs in print mode under a pseudo-terminal: it prints the URL, reads the pasted code, signs in,
+// answers the one-word prompt and exits 0. Python's pty module is the terminal; macOS `script` refuses a
+// non-terminal stdin.
+const PTY_WRAPPER = 'import pty, sys; sys.exit(pty.spawn(sys.argv[1:]) >> 8)';
 
 class AuthSession {
   private child: ChildProcess | null = null;
@@ -38,6 +45,8 @@ class AuthSession {
   private startedAt = Date.now();
   private exitCode: number | null = null;
   private listeners = new Set<AuthListener>();
+  /** A pseudo-terminal echoes typed input itself. */
+  private echoes = false;
 
   constructor(public readonly id: ProviderId) {}
 
@@ -83,17 +92,15 @@ class AuthSession {
       args = ['login'];
       env.CODEX_HOME = getAppAuthDir('codex');
     } else if (this.id === 'gemini') {
-      bin = geminiBin();
-      args = [];
-      const geminiDir = getAppAuthDir('gemini');
-      env.HOME = geminiDir;
+      Object.assign(env, geminiEnv());
+      const login = [geminiBin(), '-p', 'Reply with OK'];
       if (process.platform === 'win32') {
-        env.USERPROFILE = geminiDir;
-        env.APPDATA = geminiDir;
-        env.LOCALAPPDATA = geminiDir;
+        [bin, ...args] = login;
+      } else {
+        bin = 'python3';
+        args = ['-c', PTY_WRAPPER, ...login];
+        this.echoes = true;
       }
-      env.GEMINI_CLI_HOME = geminiDir;
-      env.AGY_CONFIG_DIR = path.join(geminiDir, '.gemini');
     }
 
     try {
@@ -114,7 +121,7 @@ class AuthSession {
       this.output = (this.output + text).slice(-80000); // keep last 80KB
 
       // Detect authorization URLs
-      const match = URL_REGEX.exec(text);
+      const match = URL_REGEX.exec(this.output);
       if (match && !this.authUrl) {
         this.authUrl = match[1];
       }
@@ -157,7 +164,7 @@ class AuthSession {
       throw new Error('Process is not accepting input.');
     }
     const clean = input.trim();
-    this.output += `> ${clean}\n`;
+    if (!this.echoes) this.output += `> ${clean}\n`;
     this.child.stdin.write(`${clean}\n`);
     this.status = 'running';
     this.notify();
@@ -184,7 +191,10 @@ export const getAuthSession = (id: ProviderId) => activeSessions.get(id);
 
 export function startAuthSession(id: ProviderId): AuthSessionState {
   const existing = activeSessions.get(id);
-  if (existing && existing.getState().status === 'running') {
+  // A sign-in still under way is joined, not replaced: replacing it starts the CLI again, which opens another
+  // browser window and throws away the code the user is about to paste.
+  const status = existing?.getState().status;
+  if (existing && (status === 'starting' || status === 'running' || status === 'waiting_input')) {
     return existing.getState();
   }
   if (existing) {

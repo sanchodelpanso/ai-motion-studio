@@ -1,8 +1,8 @@
 // Planning a new storyboard from a brief, one at a time, in the API process so it survives the page closing. The
 // chosen engine writes it as one JSON object from the planning instructions and the guidance in library/learning
 // (read fresh, and stamped on the board with a hash); it is normalized (src/storyboard/generate.ts), sent back once
-// or twice with what was wrong if it cannot be used or runs past the length asked for (the shortest plan written is
-// the one kept), and saved as storyboards/<id>.json under a name of its own,
+// or twice with what was wrong if it cannot be used, runs past the length asked for or falls well short of it (the
+// plan written closest to the length is the one kept), and saved as storyboards/<id>.json under a name of its own,
 // with the brief, an empty review and the first entry of its revision log. Its mock is sketched (mock-job.ts) only
 // when the creator asks, in the Sketch tab. The specialists (specialist-review.ts) review it only when the
 // creator asks, in the Plan tab.
@@ -23,6 +23,8 @@ import { listStoryboards, updateStoryboard } from './storyboard-store.ts';
 import { hold } from './busy.ts';
 import { slidePictureKey, slidePictures } from './slide-pictures.ts';
 import { adoptSources } from './board-sources.ts';
+import { startVersions } from './scene-versions.ts';
+import { openingStretch } from '../src/storyboard/versions.ts';
 
 /** Replies sent back with what was wrong before the run gives up. */
 const REPAIRS = 2;
@@ -79,8 +81,9 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
       ...(pictures.images.length && { images: pictures.images }),
     }];
     let cost = 0;
-    // The shortest plan that can be used: what is saved if none comes in at the length asked for.
-    let shortest: StoryboardDoc | null = null;
+    // The usable plan closest to the length asked for: what is saved if none comes in within it.
+    let closest: StoryboardDoc | null = null;
+    const offBy = (d: StoryboardDoc) => Math.abs(d.duration - input.minutes * 60);
     const save = async (planned: StoryboardDoc) => {
       const id = planned.id;
       // The deck's pictures become the board's own: copied from where they waited into its sources folder.
@@ -96,11 +99,21 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
       await startRevisions(id, doc.scenes, 'plan', doc.guidance);
       input.onSaved?.(id);
       finish({ ok: true, name: id, title: doc.title, scenes: doc.scenes.length, duration: doc.duration, ...(cost && { cost }) });
+      // The other openings the creator picked are written as versions of the plan's opening while the page opens it
+      // (by the engine that planned it: never behind a scripted client, which only answers the plan).
+      const others = brief?.hook?.alternatives ?? [];
+      if (others.length && !input.client) {
+        const open = openingStretch(doc);
+        startVersions(id, {
+          from: doc.scenes[open.from].id, to: doc.scenes[open.to].id, title: 'Opening',
+          directions: others.map(h => `Open with this instead, keeping close to its words, then hand over to the rest of the video as the opening does now: ${h}`),
+        }).catch(() => undefined);
+      }
     };
     for (let attempt = 1; attempt <= REPAIRS + 1; attempt++) {
       Object.assign(current, { attempt, phase: 'thinking', chars: 0, scenes: 0 });
       const reply = await client.chat({
-        model: input.model, messages, signal: current.controller.signal, temperature: 0.7,
+        model: input.model, messages, signal: current.controller.signal, temperature: 0.7, research: !!input.brief?.research,
         // A storyboard is long: leave room for it on a local model, and more for a longer video.
         numCtx: planTokens(input.minutes) + 8_768, numPredict: planTokens(input.minutes),
         onStatus: s => { current.phase = s; },
@@ -119,11 +132,12 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
         const id = freeBoardId(String((raw as { title?: unknown }).title ?? input.prompt), taken);
         const result = normalizeBoard(raw, id, input.look, input.target);
         if (result.doc) {
-          if (!shortest || result.doc.duration < shortest.duration) shortest = result.doc;
-          // A plan that runs past the length asked for is sent back to be cut, like one that cannot be used.
-          const long = lengthRepair(result.doc, input.minutes);
-          if (!long) return await save(result.doc);
-          repair = long;
+          if (!closest || offBy(result.doc) < offBy(closest)) closest = result.doc;
+          // A plan that runs past the length asked for is sent back to be cut, and one well short of it to be
+          // filled, like one that cannot be used.
+          const off = lengthRepair(result.doc, input.minutes);
+          if (!off) return await save(result.doc);
+          repair = off;
         } else {
           errors = result.errors;
           repair = repairPrompt(errors);
@@ -133,8 +147,8 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
         repair = repairPrompt(errors);
       }
       if (attempt > REPAIRS) {
-        // Still too long after the last try: a long plan the creator can cut is worth more than none.
-        if (shortest) return await save(shortest);
+        // Still off the length after the last try: a plan the creator can cut or fill is worth more than none.
+        if (closest) return await save(closest);
         throw new Error(`The storyboard could not be used: ${errors.slice(0, 3).join(' ')}`);
       }
       messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: repair });

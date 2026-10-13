@@ -4,7 +4,8 @@ import { observedChat } from '../src/agents/telemetry.ts';
 // reads its tool and server list from settings files, not flags, so the directory's .gemini/settings.json is
 // where both are set. The workspace has to be trusted for those settings to apply, which is what
 // GEMINI_CLI_TRUST_WORKSPACE does for this child only.
-import { execFile, spawn } from 'node:child_process';
+import { execFile, execFileSync, spawn } from 'node:child_process';
+import { existsSync, mkdirSync } from 'node:fs';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -20,8 +21,31 @@ const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
 /** A runaway agent loop ends here (the CLI exits 53). */
 const MAX_TURNS = 120;
 
+let keychainReady = false;
+/** macOS finds the login keychain under $HOME, and the CLI's HOME is the isolated directory, which has none: on every
+ *  token refresh the CLI tries to save to the keychain and the system shows "A keychain cannot be found to store
+ *  'antigravity'". So the directory gets its own passwordless keychain, unlocked once per process. It is made with
+ *  HOME pointed there too, so it never joins the user's own keychain search list. The CLI falls back to its token
+ *  file if any of this fails. */
+function ensureKeychain(home: string) {
+  if (keychainReady || process.platform !== 'darwin') return;
+  keychainReady = true;
+  const file = path.join(home, 'Library', 'Keychains', 'login.keychain-db');
+  const run = (...args: string[]) => execFileSync('/usr/bin/security', args, { env: { ...process.env, HOME: home }, stdio: 'ignore', timeout: 5_000 });
+  try {
+    if (!existsSync(file)) {
+      mkdirSync(path.dirname(file), { recursive: true });
+      run('create-keychain', '-p', '', file);
+      // No timeout and no lock on sleep: nothing is there to type the (empty) password.
+      run('set-keychain-settings', file);
+    }
+    run('unlock-keychain', '-p', '', file);
+  } catch { /* the CLI keeps its token in a file instead */ }
+}
+
 export function geminiEnv(extra: Record<string, string> = {}) {
   const geminiDir = getAppAuthDir('gemini');
+  ensureKeychain(geminiDir);
   const env: Record<string, string | undefined> = {
     ...process.env,
     HOME: geminiDir,

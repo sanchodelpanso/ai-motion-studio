@@ -38,7 +38,22 @@ export interface AuthSessionState {
   exitCode?: number | null;
 }
 
+/** An API key set in Settings or the server's environment. The key itself never reaches the page. */
+export interface ApiKeyStatus { id: 'elevenlabs'; set: boolean; source?: 'env' | 'settings'; env: string; last4?: string }
+
 export const providersApi = {
+  async keys(): Promise<ApiKeyStatus[]> {
+    const res = await fetch('/api/providers/keys');
+    if (!res.ok) throw new Error(`Key check failed (${res.status})`);
+    return res.json();
+  },
+  /** Saves the key on the server; an empty key removes it. */
+  async saveKey(id: ApiKeyStatus['id'], key: string): Promise<ApiKeyStatus> {
+    const res = await fetch('/api/providers/keys', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, key }) });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error ?? `Saving the key failed (${res.status})`);
+    return body;
+  },
   async status(fresh = false): Promise<ProviderStatus[]> {
     const res = await fetch(`/api/providers/status${fresh ? '?fresh=1' : ''}`);
     if (!res.ok) throw new Error(`Provider check failed (${res.status})`);

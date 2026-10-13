@@ -115,9 +115,12 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
   const say = (c: VoiceClip) => speakable(c.text, { numbers: run.numbers ?? true });
   const reusable = (c: VoiceClip, old?: SpokenClip) => old && !run.newTake?.includes(c.id) && old.text === say(c) && sameVoice(old, { engine, voice, instructions, model, eleven })
     && (Math.abs(old.speed - speed * (c.speed ?? 1)) < 0.001 || (!run.timing && run.fit !== undefined && old.speed >= speed * (c.speed ?? 1) && old.speed <= run.fit));
+  // A sentence not spoken in this run keeps its earlier audio while the words match, in whatever voice it was spoken:
+  // a section voiced anew joins the rest of the track instead of leaving it silent.
+  const asked = run.clips && new Set(run.clips.map(c => c.id));
   const known = new Map((previous?.clips ?? []).filter(c => {
     const current = run.script.clips.find(x => x.id === c.id);
-    return current && reusable(current, c);
+    return current && (reusable(current, c) || !!asked && !asked.has(c.id) && c.text === say(current));
   }).map(c => [c.id, c]));
   const clips = run.clips ?? run.script.clips;
   const staging = await mkdtemp(path.join(run.out, '.voice-'));

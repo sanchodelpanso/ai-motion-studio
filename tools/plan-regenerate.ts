@@ -103,7 +103,7 @@ export async function startRegeneration(board: string, run: RegenerateRun = {}):
     let cost = 0;
     try {
       for (let attempt = 0; ; attempt++) {
-        const reply = await client.chat({ model, messages, temperature: 0.4, numCtx: Math.max(131_072, 2 * planTokens(request.minutes) + 16_384), numPredict: Math.max(32_000, planTokens(request.minutes)) });
+        const reply = await client.chat({ model, messages, temperature: 0.4, numCtx: Math.max(131_072, 2 * planTokens(request.minutes) + 16_384), numPredict: Math.max(32_000, planTokens(request.minutes)), research: !!doc.brief?.research });
         cost += reply.cost ?? 0;
         let errors: string[];
         try {
@@ -155,11 +155,15 @@ export function keepRegeneration(board: string, id: string, revision: number) {
       if (r.revision !== now) throw fail(409, `The plan has changed since this was regenerated (from revision ${r.revision}; the plan is at ${now}). Regenerate it again.`);
       if (revision !== now) throw fail(409, `The plan is at revision ${now}, not ${revision} as this page shows it. Reload, look again, then keep it.`);
       before = doc;
+      // The plan is now written around the versions playing, and the others for a plan that is gone: keeping it keeps
+      // the ones playing and settles their sets.
+      const { versions: _settled, ...settled } = doc;
       const shots = new Map(doc.scenes.map(s => [s.id, s.shot]));
       const at = Date.now(), n = now + 1;
       return {
-        ...doc, ...r.plan,
+        ...settled, ...r.plan,
         scenes: r.plan.scenes.map(s => shots.get(s.id) ? { ...s, shot: shots.get(s.id) } : s),
+
         review: {
           findings: [], ...doc.review, revision: n,
           ...(doc.review && { findings: doc.review.findings.map(f => findings.has(f.id) && !f.resolved ? { ...f, resolved: { at, revision: n } } : f) }),

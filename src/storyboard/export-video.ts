@@ -5,7 +5,8 @@ import { sample, type Compiled } from '../engine/index.ts';
 import { SceneRenderer } from '../render/SceneRenderer.ts';
 import { videoApi, type VideoFile, type VideoRequest } from '../voice/api.ts';
 import { SKETCH_FONTS, drawSketch } from './sketches/index.ts';
-import { activeTake, durationOf, sceneAt, shotName, takeFrame, takeFrameUrl, type BlenderTake, type StoryboardDoc } from './types.ts';
+import { subtitleCues, type Cue as Line } from '../voice/subtitles.ts';
+import { activeTake, durationOf, isPause, pad2, sceneAt, shotName, takeFrame, takeFrameUrl, timecode, type BlenderTake, type StoryboardDoc } from './types.ts';
 
 export type VideoQuality = 'draft' | 'standard' | 'high';
 /** Bits per pixel per frame: flat animatic colours need little, 3D finish and grain more. */
@@ -19,6 +20,57 @@ export interface ExportSettings extends Omit<VideoRequest, 'board'> {
   captions: boolean;
   /** Blur what moves, as a film camera's shutter does: the 2D and the 3D scenes (a Blender render keeps its own). */
   motionBlur?: boolean;
+  /** A copy to review: the scene, its title and the time on every frame, and the narration burned in. */
+  review?: boolean;
+}
+
+/**
+ * The narration as lines for a review copy, from `from` (0): the voice-over's own cues when the export has them,
+ * or else each scene's script shared over the scene's time, which is what the voice-over will be timed to.
+ */
+function reviewLines(doc: StoryboardDoc, from: number, to: number, voiced?: Line[]): Line[] {
+  if (voiced?.length) return voiced;
+  return subtitleCues(doc.scenes.map(s => ({ start: s.start, seconds: durationOf(s), text: s.narration.flatMap(n => isPause(n) ? [] : [n.say]).join(' ') })), from, to);
+}
+
+/** Wrap `text` to lines no wider than `max` px in the context's font. */
+function wrap(c: CanvasRenderingContext2D, text: string, max: number): string[] {
+  const lines: string[] = [];
+  let line = '';
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    const next = line ? `${line} ${word}` : word;
+    if (line && c.measureText(next).width > max) { lines.push(line); line = word; } else line = next;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/** How much of a review frame the picture takes: the rest is the bands the review marks sit in, over nothing. */
+const REVIEW_SCALE = 0.8;
+
+/**
+ * A review frame: the picture whole, a little smaller, with what a reviewer refers to around it rather than over
+ * it: above, the scene's number and title and where in the video it is; below, the narration. So a note can say
+ * "SC 12 at 4:07" and be found again, and nothing in the picture is hidden.
+ */
+function drawReview(c: CanvasRenderingContext2D, picture: CanvasImageSource, doc: StoryboardDoc, i: number, t: number, line: string | undefined) {
+  const { width: w, height: h } = c.canvas, u = h / 1080, pw = w * REVIEW_SCALE, ph = h * REVIEW_SCALE, top = h * 0.075, pad = (w - pw) / 2;
+  const scene = doc.scenes[i];
+  c.save();
+  c.fillStyle = '#16171a'; c.fillRect(0, 0, w, h);
+  c.drawImage(picture, pad, top, pw, ph);
+  c.fillStyle = '#fff'; c.textBaseline = 'middle';
+  c.font = `600 ${30 * u}px Inter, system-ui, sans-serif`;
+  const title = scene.title.length > 70 ? `${scene.title.slice(0, 69)}…` : scene.title;
+  c.textAlign = 'left'; c.fillText(`SC ${pad2(i + 1)} · ${title}`, pad, top / 2);
+  c.textAlign = 'right'; c.fillText(`${timecode(t)} / ${timecode(doc.duration)}`, pad + pw, top / 2);
+  if (line) {
+    c.font = `500 ${32 * u}px Inter, system-ui, sans-serif`;
+    const lines = wrap(c, line, pw).slice(0, 2), lh = 42 * u, band = h - top - ph;
+    c.textAlign = 'center';
+    lines.forEach((l, k) => c.fillText(l, w / 2, top + ph + band / 2 + lh * (k - (lines.length - 1) / 2)));
+  }
+  c.restore();
 }
 
 /**
@@ -90,8 +142,11 @@ export async function exportVideo(doc: StoryboardDoc, compiled: (Compiled | null
   const { width, height, fps, from, to, quality, shots3d, captions } = settings;
   const config = await encoderConfig(width, height, fps, Math.round(width * height * fps * BPP[quality]));
   await Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).catch(() => undefined);
-  const { id } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label,
-    ...(settings.volume !== undefined && { volume: settings.volume }), music: settings.music, effects: settings.effects });
+  const { id, cues } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label,
+    ...(settings.volume !== undefined && { volume: settings.volume }), music: settings.music, effects: settings.effects, ...(settings.review && { review: true }) });
+  const lines = settings.review ? reviewLines(doc, from, to, cues) : [];
+  const reviewCanvas = Object.assign(document.createElement('canvas'), { width, height });
+  const reviewPainter = reviewCanvas.getContext('2d')!;
 
   const sketchCanvas = Object.assign(document.createElement('canvas'), { width, height });
   const sketch = sketchCanvas.getContext('2d')!;
@@ -172,7 +227,13 @@ export async function exportVideo(doc: StoryboardDoc, compiled: (Compiled | null
         blurPainter.globalAlpha = 1;
         source = blurCanvas;
       } else source = await render(i, local);
+      // The transition into the next scene holds the picture, never the review marks drawn over it.
       last = { scene: i, source };
+      if (settings.review) {
+        const at = n / fps;
+        drawReview(reviewPainter, source, doc, i, t, lines.find(l => at >= l.start && at < l.end)?.text);
+        source = reviewCanvas;
+      }
       const frame = new VideoFrame(source, { timestamp: Math.round(n * 1e6 / fps), duration: Math.round(1e6 / fps) });
       encoder.encode(frame, { keyFrame: n % (fps * 2) === 0 });
       frame.close();

@@ -10,6 +10,7 @@ import type { RewriteOrigin } from './types.ts';
 import type { Preparation } from './prepare.ts';
 import type { RegenerationStatus } from './regenerate.ts';
 import type { SpecialistKind, SpecialistRun, SpecialistStatus } from './specialists.ts';
+import type { VersionsRun, VersionsStatus } from './versions.ts';
 
 /** The Plan tab's review state: the specialists' reviews and the plans regenerated from accepted notes. */
 export type ReviewStatus = SpecialistStatus & RegenerationStatus;
@@ -451,6 +452,29 @@ export interface BriefSuggestRequest {
  */
 export interface BriefSuggestion extends BriefPoints { topic?: string; engine: string; model: string; seconds: number; cost?: number }
 
+/** Ways to open the video, suggested from the brief as it stands: the creator picks one, and may try others as versions. */
+export interface HookSuggestRequest {
+  topic: string;
+  audience?: string;
+  about?: string[];
+  objective?: string[];
+  facts?: { statement: string; source?: string }[];
+  misconceptions?: string[];
+  minutes: number;
+  language?: string;
+  presentation?: PresentationAttachment;
+  engine: ShotEngine;
+  model: string;
+  effort?: string;
+}
+
+/** The kinds of opening a suggestion can be, each a different way to give the viewer a reason to stay. */
+export const HOOK_KINDS = ['mystery', 'event', 'puzzle', 'demonstration', 'stakes', 'contrast'] as const;
+export type HookKind = typeof HOOK_KINDS[number];
+/** One opening: what kind it is, its name, the words it opens with, and where the video pays it off. */
+export interface SuggestedHook { kind: HookKind; label: string; lines: string; payoff: string }
+export interface HookSuggestion { hooks: SuggestedHook[]; engine: string; model: string; seconds: number; cost?: number }
+
 export interface BoardJob {
   id: string;
   prompt: string;
@@ -494,6 +518,8 @@ export const newBoardApi = {
   briefs: () => fetch('/api/storyboards-new/briefs').then(r => json<{ id: string; brief: ExplanationBrief }[]>(r)),
   /** Points for the brief from what the video explains, written by a fast model; nothing is saved. */
   suggest: (request: BriefSuggestRequest) => fetch('/api/storyboards-new/suggest', send('POST', request)).then(r => json<BriefSuggestion>(r)),
+  /** Three or four ways to open the video, each a different kind, from the brief as it stands. */
+  hooks: (request: HookSuggestRequest) => fetch('/api/storyboards-new/hooks', send('POST', request)).then(r => json<HookSuggestion>(r)),
   /** Parse a PowerPoint (.pptx) file sent either as raw binary file stream or base64 into a structured presentation attachment. */
   parsePresentation: (payload: { filename: string; file?: File | Blob; data?: string }) => {
     if (payload.file) {
@@ -543,6 +569,8 @@ export const planApi = {
   runSpecialists: (name: string, run: SpecialistRun) => fetch(board(name, 'specialists/run'), send('POST', run)).then(r => json<{ started: SpecialistKind[] }>(r)),
   keepSpecialist: (name: string, review: string, proposal: string) => fetch(board(name, 'specialists/keep'), send('POST', { review, proposal })).then(r => json<StoryboardDoc>(r)),
   discardSpecialist: (name: string, review: string, proposal: string) => fetch(board(name, 'specialists/discard'), send('POST', { review, proposal })).then(r => json<{ ok: boolean }>(r)),
+  /** Try an opening or closing rewrite as a version of its scene, to play in the whole video before keeping one. */
+  proposalAsVersion: (name: string, review: string, proposal: string) => fetch(board(name, 'specialists/version'), send('POST', { review, proposal })).then(r => json<StoryboardDoc>(r)),
   /** Accept an educator note to be applied when the plan is regenerated, reject it, or take either back. */
   decideNote: (name: string, review: string, note: string, decision: 'accept' | 'reject' | 'reopen') => fetch(board(name, 'specialists/note'), send('POST', { review, note, decision })).then(r => json<{ ok: boolean }>(r)),
   /** The educator's word on each misconception of the brief, recorded as review findings. */
@@ -550,7 +578,22 @@ export const planApi = {
   regenerate: (name: string, request: RegenerateRequest) => fetch(board(name, 'regenerate'), send('POST', request)).then(r => json<{ started: boolean }>(r)),
   keepRegeneration: (name: string, proposal: string, revision: number) => fetch(board(name, 'regenerate/keep'), send('POST', { proposal, revision })).then(r => json<StoryboardDoc>(r)),
   discardRegeneration: (name: string, proposal: string) => fetch(board(name, 'regenerate/discard'), send('POST', { proposal })).then(r => json<{ ok: boolean }>(r)),
+  /** Whether versions of a stretch are being written, how the last run ended, and what it added. */
+  versions: (name: string) => fetch(board(name, 'versions')).then(r => json<VersionsStatus>(r)),
+  /** Write one version of a stretch per direction (202): they wait beside it until one is played. */
+  writeVersions: (name: string, run: VersionsRun) => fetch(board(name, 'versions/write'), send('POST', run)).then(r => json<{ started: true; title: string }>(r)),
+  /** Play a version in its place in the whole video: one revision of the plan, refused once the plan has moved on. */
+  playVersion: (name: string, o: VersionChoice) => fetch(board(name, 'versions/play'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
+  /** Keep a version: it plays, and the others are dropped. */
+  keepVersion: (name: string, o: VersionChoice) => fetch(board(name, 'versions/keep'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
+  dropVersion: (name: string, o: VersionChoice) => fetch(board(name, 'versions/drop'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
+  renameVersion: (name: string, o: VersionChoice & { label: string }) => fetch(board(name, 'versions/rename'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
+  /** Remove a set of versions: the one playing stays as it is. */
+  removeVersions: (name: string, o: { set: string; revision: number }) => fetch(board(name, 'versions/remove'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
 };
+
+/** A version of a set, on the plan revision the page shows. */
+export interface VersionChoice { set: string; version: string; revision: number }
 
 /** The video in a look, in 2D: tries, more scenes, connecting them, and the look it is produced in. */
 export const look2dApi = {
@@ -786,6 +829,10 @@ export interface MockRequest {
   stale?: boolean;
   /** What to change, in the creator's words. */
   direction?: string;
+  /** The engine chosen in the top bar; left out, a cheap default (MOCK_ENGINE). */
+  engine?: ShotEngine;
+  model?: string;
+  effort?: string;
 }
 
 export interface MockJob {

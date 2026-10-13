@@ -3,7 +3,7 @@
 // for every plan by the job and added to the instructions here. The plan is the explanation, not the picture:
 // what must be understood, what is said, and what each beat shows, anchored to the words it lands with. Times
 // are worked out here from the narration (an estimate until the voice is measured), never asked of the model.
-import { BOARD_MINUTES, BOARD_NAME, CYRILLIC_WORDS_PER_SECOND, LENGTH_TOLERANCE, PAUSE_REASONS, SENTENCE_BREAK, WORDS_PER_SECOND, anchoredTimes, beatsOf, checkStoryboard, durationOf, isPause, lengthLimit, narrationLine, newPartId, partAt, pointsOf, partSeconds, pauseSeconds, spokenWords, timecode, type Cue, type CueAnchor, type Entity, type ExplanationBrief, type NarrationItem, type PauseReason, type PresentationAttachment, type ProductionTarget, type StoryboardDoc, type StoryScene } from './types.ts';
+import { BOARD_MINUTES, BOARD_NAME, CYRILLIC_WORDS_PER_SECOND, LENGTH_TOLERANCE, PAUSE_REASONS, SENTENCE_BREAK, SHORT_TOLERANCE, WORDS_PER_SECOND, anchoredTimes, beatsOf, checkStoryboard, durationOf, isPause, lengthFloor, lengthLimit, narrationLine, newPartId, partAt, pointsOf, partSeconds, pauseSeconds, spokenWords, timecode, type Cue, type CueAnchor, type Entity, type ExplanationBrief, type NarrationItem, type PauseReason, type PresentationAttachment, type ProductionTarget, type StoryboardDoc, type StoryScene } from './types.ts';
 
 export { BOARD_MINUTES, WORDS_PER_SECOND };
 
@@ -27,11 +27,15 @@ export interface BoardRequest {
 }
 
 /** Raised whenever the planning instructions change, so a board says which ones planned it. */
-export const PLANNING_VERSION = 6;
-/** Room to look at the start and end of a scene, on top of its narration, until the voice is measured. */
-const SCENE_PAD = 1.5;
+export const PLANNING_VERSION = 7;
+/**
+ * Room around a scene's narration until the voice is measured: about what the voice-over adds once it is (a breath
+ * between sentences and a tail at the end, src/editor/cut.ts), so a plan timed at the length asked for is still
+ * that long once it is voiced at the pace it was written for.
+ */
+const SCENE_PAD = 0.9;
 /** The share of a video that is narration: the rest is the room around each scene and its pauses. */
-const SPOKEN_SHARE = 0.85;
+const SPOKEN_SHARE = 0.92;
 /** The rate narration in the brief's language is timed at: wordsPerSecond, before there are words to look at. */
 const speechRate = (language?: string) => /ukr|україн|russian|русск|росій/i.test(language ?? '') ? CYRILLIC_WORDS_PER_SECOND : WORDS_PER_SECOND;
 
@@ -105,7 +109,9 @@ RULES
 - The length the request asks for is a limit on the whole plan: choose what fits it and leave the rest out, rather than cover everything briefly or run long.
 - Every scene has at least one spoken sentence: a hold sits inside a narrated scene, as a pause.
 - Narration is the script read aloud: no stage directions, no "In this video", no term before it is introduced.
+- Narration never reads out the words on screen: while a card, table or label fills, it says one natural sentence about what matters in it.
 - Every number, count and fact is correct, agrees with the brief's facts and with every other scene: work out the arithmetic before you write it.
+- Nothing is invented: no statistic, quote, motive or feeling the record does not hold. A fact the brief does not give is one you are certain of, said no more strongly than the evidence allows.
 - On-screen words are in ordinary case, except names and code.
 - "keep" lists, in two to five short lines, what any picture of the scene must keep true for the explanation to work: counts, order, values, the words that must be readable, what must stay in view, which states must be told apart, and a particular picture only when the explanation relies on it. Refer to entities by name. Everything else is the director's to choose.
 - "link" is a sentence the next scene can start from. Two scenes in a row never change topic without the narration saying how they connect.`;
@@ -134,8 +140,10 @@ export function boardPrompt(r: BoardRequest): string {
   const seconds = Math.round(r.minutes * 60), b = r.brief, rate = speechRate(b?.language);
   const pres = r.presentation ?? b?.presentation;
   const about = pointsOf(b?.audience.notes), objective = pointsOf(b?.objective);
-  const hook = !b?.hook || b.hook.mode === 'auto' ? 'Open with a hook only if it poses the question the video answers.'
-    : b.hook.mode === 'none' ? 'No hook: start with the idea itself.' : `Open with this: ${b.hook.text?.trim()}`;
+  const hook = !b?.hook || b.hook.mode === 'auto'
+    ? 'Open on the question the whole video answers, with something concrete and true the viewer recognises or did not expect (a surprising fact, a real event and its stakes, a puzzle, something shown happening) that the video pays off. Never open on a definition, a correction of terms, a greeting or a list of what is coming.'
+    : b.hook.mode === 'none' ? 'No attention-getter: start from something this audience recognises and say plainly what the video will let them do. Still never a definition or a correction of terms as the first sentence.'
+    : `Open with this: ${b.hook.text?.trim()}`;
   const isUk = b?.language?.trim() && /ukrainian|українськ|ukr/i.test(b.language.trim());
   const langPrompt = isUk
     ? 'LANGUAGE: Write all human-readable content in Ukrainian (Українська): the title, kicker, lede, chapter names, scene titles, scene purpose, narration, on-screen text in "type" cues, visual beat descriptions ("shows"), and "keep" rules.\nImportant: Keep all JSON keys, IDs (scene "id", entity "id", chapter "id"), and category keys in lowercase English ASCII letters with hyphens (e.g. "intro", "main-concept", "summary").'
@@ -152,7 +160,8 @@ export function boardPrompt(r: BoardRequest): string {
     b?.facts?.length && `FACTS (the plan agrees with every one; "supplied" ones are the creator's own, taken as given):\n${b.facts.map(f => `- ${f.statement}${f.source ? ` (${f.source})` : ''}${f.status === 'supplied' ? ' [supplied]' : ''}`).join('\n')}`,
     b?.leaveOut?.length && `LEAVE OUT (do not cover these):\n${listOf(b.leaveOut)}`,
     b && `HOOK: ${hook}`,
-    `LENGTH: ${r.minutes} minute${r.minutes === 1 ? '' : 's'} (${seconds} seconds) in total, which is about ${Math.round(seconds * rate * SPOKEN_SHARE)} words of narration over ${Math.max(3, Math.round(seconds / 20))} to ${Math.max(4, Math.round(seconds / 13))} scenes. The plan is timed from its words: narration at ${rate} words a second, each pause at its seconds, and ${SCENE_PAD} seconds more for each scene. The length is a limit, and it decides how much the video covers: when the material does not fit, cover less of it (fewer scenes, fewer facts, one example carried through) rather than run long. A fact of the brief or a slide of a presentation may be left out, never contradicted. A plan that runs more than ${Math.round((LENGTH_TOLERANCE - 1) * 100)}% over is sent back to be cut.`,
+    b?.research && `RESEARCH: you can search the web and read pages. Before you rely on a fact the brief does not supply that could have changed or that a viewer could dispute (who makes or runs what, partnerships, licences, dates, prices, records, "the biggest", "the first"), check it against a primary source or a reputable report, and leave out what you cannot confirm. Use what you find: the dates, numbers and turns of events the record holds make the drama, so tell them as the sources do. List in "openQuestions" each fact you checked with its source, and what is likely to change before the video is made.`,
+    `LENGTH: ${r.minutes} minute${r.minutes === 1 ? '' : 's'} (${seconds} seconds) in total, which is about ${Math.round(seconds * rate * SPOKEN_SHARE)} words of narration over ${Math.max(3, Math.round(seconds / 20))} to ${Math.max(4, Math.round(seconds / 13))} scenes. The plan is timed from its words: narration at ${rate} words a second, each pause at its seconds, and ${SCENE_PAD} seconds more for each scene. The length is a target both ways, and it decides how much the video covers: when the material does not fit, cover less of it (fewer scenes, fewer facts, one example carried through) rather than run long; when it falls short, give the brief's own sections the depth it asks for rather than stop early. A fact of the brief or a slide of a presentation may be left out, never contradicted. A plan that runs more than ${Math.round((LENGTH_TOLERANCE - 1) * 100)}% over is sent back to be cut, and one more than ${Math.round((1 - SHORT_TOLERANCE) * 100)}% short is sent back to be filled.`,
     langPrompt,
   ].filter(Boolean).join('\n\n');
 }
@@ -349,6 +358,39 @@ export function normalizeScene(raw: unknown, doc: StoryboardDoc, index: number):
 }
 
 /**
+ * Scenes a model wrote to stand in for a stretch of the plan (a version of it, src/storyboard/versions.ts), cleaned
+ * up as planned ones are: ids of their own that no scene in `taken` has, the board's chapters and categories (else
+ * the stretch's), and timed one after another from `start`.
+ */
+export function normalizeStretch(raw: unknown, doc: StoryboardDoc, o: { start: number; chapter: string; category: string; taken: Set<string> }): { scenes: StoryScene[]; errors: string[] } {
+  const rawScenes = Array.isArray(raw) ? raw.filter((s): s is Record<string, unknown> => !!s && typeof s === 'object' && !Array.isArray(s)) : [];
+  if (!rawScenes.length) return { scenes: [], errors: ['A version needs at least one scene.'] };
+  const entities = doc.entities?.length ? new Set(doc.entities.map(e => e.id)) : null, taken = new Set(o.taken), errors: string[] = [];
+  let start = o.start;
+  const scenes = rawScenes.map((s, i) => {
+    const base = slug(text(s.id) || text(s.title)) || `scene-${i + 1}`;
+    let id = base;
+    for (let n = 2; taken.has(id); n++) id = `${base.slice(0, 36)}-${n}`;
+    taken.add(id);
+    const category = slug(text(s.category)), chapter = slug(text(s.chapter));
+    const { scene, errors: wrong } = sceneFrom(s, i, {
+      id, start, entities,
+      category: doc.categories[category] ? category : o.category,
+      chapter: doc.chapters.some(c => c.id === chapter) ? chapter : o.chapter,
+    });
+    errors.push(...wrong);
+    const where = `Scene "${id}"`;
+    if (!scene.purpose) errors.push(`${where} needs a purpose.`);
+    if (!scene.establishes?.length) errors.push(`${where} needs at least one thing it establishes.`);
+    if (!scene.link) errors.push(`${where} needs a link to the next scene, or how the video closes.`);
+    if (!scene.beats?.length) errors.push(`${where} needs at least one beat.`);
+    start = scene.end;
+    return scene;
+  });
+  return { scenes, errors };
+}
+
+/**
  * What a model wrote, as a storyboard: defaults filled in, every reference resolved, narration given part ids,
  * and the timing worked out so scenes follow one another without gaps, each long enough to speak its narration.
  */
@@ -452,25 +494,37 @@ export const repairPrompt = (errors: string[]) =>
  */
 export const planTokens = (minutes: number) => Math.max(24_000, minutes * 3_000);
 
-/** How a plan's length stands against the length asked for: its seconds over, and the words its scenes and pauses leave room for. */
+/**
+ * How a plan's length stands against the length asked for: its seconds over (short when negative), whether it is
+ * past either bound, and the words its scenes and pauses leave room for.
+ */
 export function lengthOf(doc: Pick<StoryboardDoc, 'scenes' | 'duration'>, minutes: number) {
   const asked = minutes * 60, words = doc.scenes.reduce((n, s) => n + spokenWords(s.narration), 0);
   const spoken = doc.scenes.reduce((n, s) => n + s.narration.reduce((t, p) => t + (isPause(p) ? 0 : partSeconds(p)), 0), 0);
   // What the same scenes and pauses hold at the length asked for, at the rate these words are timed at.
   const room = Math.max(0, Math.floor((asked - (doc.duration - spoken)) * (spoken ? words / spoken : WORDS_PER_SECOND) / 10) * 10);
-  return { asked, words, room, over: doc.duration - asked, tooLong: doc.duration > lengthLimit(minutes) };
+  return { asked, words, room, over: doc.duration - asked, tooLong: doc.duration > lengthLimit(minutes), tooShort: doc.duration < lengthFloor(minutes) };
 }
 
 /** The most a plan may run once a fix is made to it: what its brief allows, or its own length when it is past that already. */
 export const lengthCeiling = (doc: Pick<StoryboardDoc, 'brief' | 'duration'>) => doc.brief ? Math.max(doc.duration, lengthLimit(doc.brief.minutes)) : Infinity;
 
-/** The turn after a plan that runs too long: how far over it is, where its time goes, and how to cut it. Null when it fits. */
+/**
+ * The turn after a plan that runs too long or falls too short: how far off it is, where its time goes, and how to
+ * cut it or fill it. Null when it fits.
+ */
 export function lengthRepair(doc: StoryboardDoc, minutes: number): string | null {
-  const { asked, words, room, over, tooLong } = lengthOf(doc, minutes);
-  if (!tooLong) return null;
+  const { asked, words, room, over, tooLong, tooShort } = lengthOf(doc, minutes);
+  if (!tooLong && !tooShort) return null;
+  const where = `Where its time goes:\n${doc.scenes.map(s => `- "${s.id}": ${Math.round(durationOf(s))} s · ${spokenWords(s.narration)} words`).join('\n')}`;
+  if (tooShort) return `That storyboard runs ${timecode(doc.duration)} as it is timed, and the brief asks for ${timecode(asked)}: it is ${Math.round(-over)} seconds short, and a video shorter than its promised length loses the viewer's trust. It has ${words} words of narration in ${doc.scenes.length} scenes; at the length asked for, these scenes and their pauses leave room for about ${room}.
+${where}
+
+Fill it to length with what the brief asks for, not with padding: give the sections the brief gives time to, or asks to be more than a mention, that time; carry the example a step further where the viewer needs it; add the segment or the step the objective is missing. Never a recap, a repeated point or a longer way of saying the same thing. What is added is as correct and connected as the rest: each scene starts from what the one before establishes, and its link says where it leads.
+
+Reply with the whole lengthened storyboard as one JSON object, nothing else.`;
   return `That storyboard runs ${timecode(doc.duration)} as it is timed, and the brief asks for ${timecode(asked)}: it is ${Math.round(over)} seconds too long. It has ${words} words of narration in ${doc.scenes.length} scenes; at the length asked for, these scenes and their pauses leave room for about ${room}.
-Where its time goes:
-${doc.scenes.map(s => `- "${s.id}": ${Math.round(durationOf(s))} s · ${spokenWords(s.narration)} words`).join('\n')}
+${where}
 
 Cut it to length by covering less, not by clipping every sentence a little: merge or drop the scenes the objective can do without, leave out a fact or an aside, say each thing once. What stays is still correct and connected: each scene starts from what the one before establishes, and its link says where it leads.
 

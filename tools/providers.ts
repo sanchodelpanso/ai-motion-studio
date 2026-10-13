@@ -81,9 +81,11 @@ async function codexProvider(): Promise<ProviderStatus> {
   return { ...base, state: seen ? 'limited' : 'ready', ...(s.version && { version: s.version }), ...(account && { account }), ...(seen && { detail: seen.message }) };
 }
 
-/** Gemini / Antigravity CLI sign-in: credentials file in app auth directory or API key / Vertex variable. */
+/** Gemini / Antigravity CLI sign-in: credentials file in app auth directory or API key / Vertex variable.
+ *  Antigravity's CLI keeps its token in .gemini/antigravity-cli; the older Gemini CLI used the other two files. */
 export function geminiSignedIn(env = process.env, home = getAppAuthDir('gemini')) {
   return !!(env.GEMINI_API_KEY || env.GOOGLE_API_KEY || env.GOOGLE_GENAI_USE_VERTEXAI || env.GOOGLE_GENAI_USE_GCA
+    || existsSync(path.join(home, '.gemini', 'antigravity-cli', 'antigravity-oauth-token'))
     || existsSync(path.join(home, '.gemini', 'oauth_creds.json'))
     || existsSync(path.join(home, '.gemini', 'google_accounts.json')));
 }

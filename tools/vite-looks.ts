@@ -65,7 +65,7 @@ const reply = (res: ServerResponse, status: number, body: unknown) => {
 };
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
-const ENGINES = ['claude', 'codex', 'ollama'];
+const ENGINES = ['claude', 'codex', 'gemini', 'ollama'];
 const PICTURE = /^data:image\/(png|jpeg);base64,/;
 const LAYERS: RestyleLayer[] = ['surface', 'form', 'motion'];
 /** The look's layers a storyboard's sequence starts from, when it takes a look built in 3D. */
@@ -81,7 +81,7 @@ const refsOf = (v: unknown) => {
   return v.slice(0, MAX_LOOK_REFS) as string[];
 };
 const runOf = (b: Record<string, unknown>): LookRunRequest => {
-  if (!ENGINES.includes(b.engine as string)) throw fail(400, 'Choose an engine: claude, codex or ollama.');
+  if (!ENGINES.includes(b.engine as string)) throw fail(400, 'Choose an engine: claude, codex, gemini or ollama.');
   if (typeof b.model !== 'string' || !b.model) throw fail(400, 'Choose a model.');
   if (b.reasoning !== undefined && b.reasoning !== 'compact') throw fail(400, 'Reasoning must be compact when provided.');
   return {

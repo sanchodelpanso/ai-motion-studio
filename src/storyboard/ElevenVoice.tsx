@@ -107,7 +107,7 @@ export function ElevenVoiceSettings({ saved, busy, onSave, onError }: {
         onChange={e => { const v = Math.max(0, Math.round(Number(e.target.value) || 0)); setThreshold(v); write(() => localStorage, THRESHOLD_KEY, v); }} />
       {tr('characters')}
     </label>
-    <p className="hint">{tr('Uses your ElevenLabs characters. Only changed sentences are spoken again, and every sentence spoken is kept, so going back costs nothing. The API key stays in the server environment.')}
+    <p className="hint">{tr('Uses your ElevenLabs characters. Only changed sentences are spoken again, and every sentence spoken is kept, so going back costs nothing. The API key is set in Settings (⚙).')}
       {sessionCharacters() > 0 && <> {tr('This session: up to')} {sessionCharacters().toLocaleString()} {tr('characters asked for.')}</>}</p>
   </>;
 }

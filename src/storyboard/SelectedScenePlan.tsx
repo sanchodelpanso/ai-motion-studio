@@ -4,6 +4,7 @@ import { trackVersion, voiceApi, voiceUrl, type VoiceStatus } from '../voice/api
 import { planApi } from './api.ts';
 import { boardBudget } from './ElevenVoice.tsx';
 import { narrationClipId } from './narration.ts';
+import SceneVersions from './SceneVersions.tsx';
 import { Cell, Chips, SectionHead } from './Sections.tsx';
 import { clipMatches } from './voice-timing.ts';
 import { durationOf, isPause, pad2, timecode, type CommentSection, type Finding, type FindingAnchor, type StoryboardDoc } from './types.ts';
@@ -17,6 +18,8 @@ interface Props {
   onVoiceRefresh(): Promise<unknown>;
   onRefresh(): void;
   onSeek(time: number): void;
+  /** Move the playhead without leaving the Plan workspace. */
+  onCue(time: number): void;
 }
 
 interface Target extends FindingAnchor { label: string }
@@ -81,7 +84,7 @@ function Thread({ finding, selected, busy, onSelect, onReply, onResolve, onApply
   </article>;
 }
 
-export default function SelectedScenePlan({ doc, index, active, voice, voiceError, onVoiceRefresh, onRefresh, onSeek }: Props) {
+export default function SelectedScenePlan({ doc, index, active, voice, voiceError, onVoiceRefresh, onRefresh, onSeek, onCue }: Props) {
   const scene = doc.scenes[index], revision = doc.review?.revision ?? 0;
   const [composer, setComposer] = useState<Target | null>(null);
   const [comment, setComment] = useState('');
@@ -200,6 +203,8 @@ export default function SelectedScenePlan({ doc, index, active, voice, voiceErro
         Comments <span>{openComments.length}</span>
       </button>
     </div>
+
+    <SceneVersions doc={doc} index={index} onRefresh={onRefresh} onSeek={onCue} />
 
     {stage && <div className="scene-work" role="status"><span className="scene-spinner" /> <b>{workingLabel}</b><span>{stage === 'Thinking' ? 'Writing the change…' : stage === 'Saving' ? 'Saving revision…' : 'Updating comments…'}</span></div>}
     {notice && <div className="scene-notice" role="status">{notice}</div>}

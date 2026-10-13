@@ -53,7 +53,7 @@ export default function SoundPanel({ doc, index, status, statusError, onRefresh,
           <textarea rows={3} value={musicPrompt} onChange={e => setMusicPrompt(e.target.value)} maxLength={4100} placeholder={tr('Warm minimal electronic underscore, restrained percussion, curious and precise…')} />
         </label>
         {provider === 'local' && <p className="hint">{tr('Runs locally with Stable Audio 3 Medium on Apple Silicon. Tracks longer than 6:20 use a loopable bed.')}</p>}
-        {provider === 'elevenlabs' && <p className="hint">{tr('Uses your ElevenLabs API credits. The API key stays in the server environment and is never sent to the browser.')}</p>}
+        {provider === 'elevenlabs' && <p className="hint">{tr('Uses your ElevenLabs API credits. Set the API key in Settings (⚙); it stays on the server and is never sent to the browser.')}</p>}
         <div className="actions">
           <button className="go" disabled={!selected?.ready || !!busy || !musicPrompt.trim()} onClick={() => work('music', () => soundApi.music(doc.id, musicPrompt.trim(), doc.duration, provider))}>{busy === 'music' ? tr('Generating music…') : manifest?.music ? tr('Generate another track') : tr('Generate music')}</button>
           <label className={`quiet file-button${busy ? ' disabled' : ''}`}>{tr('Upload audio…')}<input type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" disabled={!!busy} onChange={e => { const file = e.target.files?.[0]; if (file) work('music-upload', () => soundApi.upload(doc.id, 'music', file, { prompt: musicPrompt.trim() })); e.target.value = ''; }} /></label>

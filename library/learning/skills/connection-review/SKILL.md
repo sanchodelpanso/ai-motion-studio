@@ -66,10 +66,21 @@ how), but it decides what the director works from: the last beat of one scene, t
 - **Silent change of picture.** The second scene opens on a new view, level or example and the words carry on as
   if nothing changed.
 
+A join can also fail the other way:
+
+- **Signpost padding.** A sentence whose only job is to announce the move ("Now the map fills in", "Back to the
+  map", "Before the next labs, a step under the hood") where the next sentence already says where we are, or the
+  video's recurring move (a return to the map, a chapter card) carries it. Every one is time the viewer spends
+  being told what is about to happen instead of watching it. A plan where every turn is announced needs fewer
+  bridges, not more.
+
 ## When you write a bridge
 
-- Change as little as possible: reword the last sentence of the first scene, the first sentence of the second, or
-  add one bridging sentence (two at most). Keep every other part word for word, with its id.
+- Change as little as possible: reword the last sentence of the first scene or the first sentence of the second
+  before you add one; add a bridging sentence (two at most) only when no rewording carries the turn. Keep every
+  other part word for word, with its id.
+- A join the picture's recurring move carries, and whose first sentence already makes sense after the last, is
+  smooth: rate it so and propose nothing.
 - Put the bridge where it reads naturally: a closing line that points ahead belongs to the first scene; a line
   that starts from what was just settled belongs to the second.
 - A bridge says something: the reason for the turn, the question that is left, the consequence. Not filler.

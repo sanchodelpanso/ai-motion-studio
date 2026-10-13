@@ -1,8 +1,9 @@
 import { observedChat } from '../src/agents/telemetry.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
 import { tracked } from './provider-health.ts';
-// Runs the local Claude Code CLI (`claude -p`) as a plain text generator: no tools, no MCP servers,
-// no skills, no saved session, in an empty working directory so no project instructions are loaded.
+// Runs the local Claude Code CLI (`claude -p`) as a plain text generator: no tools (only web search and reading a
+// page, for a run asked to research), no MCP servers, no skills, no saved session, in an empty working directory so
+// no project instructions are loaded.
 import { execFile, spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import os from 'node:os';
@@ -56,7 +57,10 @@ export function claudeStatus(): Promise<ClaudeStatus> {
 /** Ask for the thinking as text (a summary of it): left out, `claude -p` streams thinking blocks with nothing in them. */
 export const THINKING_SHOWN = ['--thinking-display', 'summarized'];
 
-export function claudeArgs(turn: ClaudeTurn, model: string, effort: ClaudeEffort) {
+/** The tools a run that may research has: searching the web and reading a page, approved ahead (no one is there to ask). */
+export const RESEARCH_TOOLS = 'WebSearch,WebFetch';
+
+export function claudeArgs(turn: ClaudeTurn, model: string, effort: ClaudeEffort, research = false) {
   if (!MODEL.test(model)) throw new Error(`Invalid Claude model "${model}".`);
   if (!CLAUDE_EFFORTS.includes(effort)) throw new Error(`Invalid effort "${effort}".`);
   const budget = maxBudget();
@@ -65,7 +69,7 @@ export function claudeArgs(turn: ClaudeTurn, model: string, effort: ClaudeEffort
     // Without it a non-interactive run gets its thinking blocks empty: the Dev page shows what was thought.
     ...THINKING_SHOWN,
     '--model', model, '--effort', effort, '--system-prompt', turn.system,
-    '--tools', '', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence',
+    ...(research ? ['--tools', RESEARCH_TOOLS, '--allowedTools', RESEARCH_TOOLS] : ['--tools', '']), '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence',
     ...(budget ? ['--max-budget-usd', budget] : []),
   ];
 }
@@ -104,8 +108,8 @@ export async function probeLimits(): Promise<ClaudeLimits | null> {
 }
 
 /** Run one turn and report simplified events: text as it streams, a thinking marker, then the result. */
-export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort: ClaudeEffort; job?: string; signal?: AbortSignal; onEvent?(e: ClaudeStreamEvent): void; onThinking?(delta: string): void }): Promise<Done> {
-  const args = claudeArgs(turn, opts.model, opts.effort);
+export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort: ClaudeEffort; job?: string; signal?: AbortSignal; research?: boolean; onEvent?(e: ClaudeStreamEvent): void; onThinking?(delta: string): void }): Promise<Done> {
+  const args = claudeArgs(turn, opts.model, opts.effort, opts.research);
   const job = opts.job ?? process.env.CLAUDE_JOB ?? '';
   assertWithinLimits(job);
   await mkdir(WORKDIR, { recursive: true });
@@ -182,7 +186,7 @@ export class NodeClaudeClient implements ChatClient {
   private async chatUnobserved(req: ChatRequest): Promise<ChatResult> {
     let text = '', thinking = '';
     const done = await runClaude(toClaudeTurn(req.messages), {
-      model: req.model, effort: this.effort, signal: req.signal,
+      model: req.model, effort: this.effort, signal: req.signal, research: req.research,
       onThinking: delta => { thinking += delta; req.onThinking?.(delta, thinking); },
       onEvent: e => {
         if (e.type === 'thinking') req.onStatus?.('thinking');

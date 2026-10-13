@@ -4,7 +4,7 @@
 // whole video are worked out from them here, never edited on their own. A cue anchored to a narration part lands
 // with it: when the narration or the length changes, it moves with its part, and the part it lands with cannot be
 // deleted from under it.
-import { PART_ID, PAUSE_REASONS, anchoredTimes, durationOf, isPause, lengthLimit, partSeconds, timecode, type Cue, type CueAnchor, type NarrationItem, type SceneChange, type StoryboardDoc, type StoryScene } from './types.ts';
+import { PART_ID, PAUSE_REASONS, anchoredTimes, durationOf, isPause, lengthFloor, lengthLimit, partSeconds, spokenWords, timecode, type Cue, type CueAnchor, type NarrationItem, type SceneChange, type StoryboardDoc, type StoryScene } from './types.ts';
 
 /** What an edit may change in a scene. Left out, a field stays as it is. */
 export interface SceneEdit {
@@ -227,6 +227,27 @@ export function planProblems(doc: StoryboardDoc): string[] {
   });
   const minutes = doc.brief?.minutes;
   if (minutes && doc.duration > lengthLimit(minutes)) blockers.push(`The video runs ${timecode(doc.duration)} and the brief asks for ${timecode(minutes * 60)}: regenerate the plan with an instruction to cut it to length, or shorten its scenes.`);
+  if (minutes && doc.duration < lengthFloor(minutes)) blockers.push(shortOfLength(doc, minutes));
   return blockers;
+}
+
+/**
+ * What to do about a video well short of its length. Voiced faster than the pace the plan was written for, it is
+ * the voice: the speed that lands it on the length, while that is one a voice can take. Otherwise the plan is filled.
+ */
+function shortOfLength(doc: StoryboardDoc, minutes: number) {
+  const asked = minutes * 60, said = `The video runs ${timecode(doc.duration)} and the brief asks for ${timecode(asked)}`;
+  const fill = 'regenerate the plan with an instruction to fill it with what the brief asks for, or lengthen its scenes';
+  if (!doc.scenes.every(s => s.voiceTiming?.signature === JSON.stringify(s.narration))) return `${said}: ${fill}.`;
+  // The voice as measured, sentence by sentence, against the pace the same sentences were planned at.
+  let speech = 0, planned = 0, words = 0;
+  for (const s of doc.scenes) for (const p of s.voiceTiming!.parts) {
+    const part = s.narration.find(n => n.id === p.id);
+    if (!part || isPause(part)) continue;
+    speech += p.end - p.start; planned += partSeconds(part); words += spokenWords([part]);
+  }
+  const speed = (doc.voice?.speed ?? 1) * speech / Math.max(1, asked - (doc.duration - speech));
+  if (!speech || planned < speech * 1.05 || speed < 0.7) return `${said}: ${fill}.`;
+  return `${said}. The voice reads ${Math.round(words / speech * 60)} words a minute; the plan was written for ${Math.round(words / planned * 60)}. Spoken at speed ${speed.toFixed(2)} it would run about ${timecode(asked)}, or ${fill}.`;
 }
 

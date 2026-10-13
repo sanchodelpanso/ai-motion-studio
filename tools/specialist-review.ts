@@ -1,8 +1,8 @@
 // The specialists who review a plan (src/storyboard/specialists.ts): the opening, the connections between scenes,
-// the closing, the narration, the visuals and the educator. None runs until the creator asks, in the Plan tab, on
-// Claude or Codex. Each reads the plan as it is, with its craft read fresh. The opening, connections and closing
-// propose scene edits; nothing on the board changes until the creator keeps one, as one revision of the plan
-// (author "review"). The narration, visuals and educator write notes the creator accepts or rejects; accepted ones
+// the closing, the learning design, the story editor, the narration, the visuals and the educator. None runs until
+// the creator asks, in the Plan tab, on Claude or Codex. Each reads the plan as it is, with its craft read fresh.
+// The opening, connections and closing propose scene edits; nothing on the board changes until the creator keeps
+// one, as one revision of the plan (author "review"). The other five write notes the creator accepts or rejects; accepted ones
 // are applied by regenerating the plan (plan-regenerate.ts). Reviews are kept newest first in
 // renders/review/<board>/specialists.json: a review run again is added beside the last, never in its place.
 import { randomUUID } from 'node:crypto';
@@ -23,6 +23,7 @@ import { explainFailure } from './limits.ts';
 import { append, changeFindings, clientFor, readRevisions, serially, startRevisions } from './plan-review.ts';
 import { RENDERS_DIR } from './scene-store.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
+import { addVersions } from '../src/storyboard/versions.ts';
 import { boardVoiceDir, readVoiceManifest } from './voice.ts';
 
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
@@ -89,17 +90,20 @@ export function runSpecialist(board: string, kind: SpecialistKind, run: Speciali
     const request = doc.brief
       ? { prompt: doc.brief.topic, minutes: doc.brief.minutes, brief: doc.brief, earlier: await earlierVideos(doc.brief.buildsOn) }
       : { prompt: doc.title, minutes: Math.max(1, Math.round(doc.duration / 60)) };
-    // The educator judges pacing against the voice as it is read: measured where the voice-over matches the words.
+    // The educator and the story editor judge length against the voice as it is read: measured where the voice-over
+    // matches the words.
     let voice: VoiceTiming | undefined;
-    if (kind === 'educator') {
+    if (kind === 'educator' || kind === 'story') {
       const manifest = await readVoiceManifest(boardVoiceDir(board)).catch(() => null);
       voice = { speed: doc.voice?.speed ?? 1, measured: manifest ? measuredVoice(doc, manifest.clips) : {} };
     }
-    const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: specialistPrompt(kind, request, doc, voice) }];
+    // Facts are the educator's and drama the story editor's: they look things up when asked to, or when the brief does.
+    const research = (kind === 'educator' || kind === 'story') && engine === 'claude' && (run.research ?? !!doc.brief?.research);
+    const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: specialistPrompt(kind, request, doc, voice, research) }];
     let cost = 0;
     try {
       for (let attempt = 0; ; attempt++) {
-        const reply = await client.chat({ model, messages, temperature: 0.5, numCtx: 65_536, numPredict: 24_000 });
+        const reply = await client.chat({ model, messages, temperature: 0.5, numCtx: 65_536, numPredict: 24_000, research });
         cost += reply.cost ?? 0;
         let read: ReturnType<typeof readSpecialistReply> | null = null, errors: string[];
         try { read = readSpecialistReply(kind, extractJson(reply.content), doc); errors = read.errors; }
@@ -175,6 +179,30 @@ export function keepSpecialistProposal(board: string, reviewId: string, proposal
       scenes: p.scenes, changes: sceneChanges(was.scenes, saved.doc.scenes), guidance: review.guidance,
     });
     await mark(board, reviewId, proposalId, { kept: { at: Date.now(), revision: n } });
+    return saved.doc;
+  });
+}
+
+/**
+ * An opening or closing rewrite tried as a version of its scene (src/storyboard/versions.ts) rather than kept: it
+ * waits beside the scene as it is, to be played in its place in the whole video, and nothing in the plan changes.
+ */
+export function proposalAsVersion(board: string, reviewId: string, proposalId: string) {
+  return serially(board, async () => {
+    const { review, p } = await waiting(board, reviewId, proposalId);
+    if (review.kind !== 'opening' && review.kind !== 'closing') throw fail(400, 'Only the opening\'s and the closing\'s rewrites are tried as versions.');
+    const author = review.kind;
+    const saved = await updateStoryboard(board, doc => {
+      if (!doc) throw fail(404, `No storyboard "${board}".`);
+      if (!baseHolds(doc, p)) throw fail(409, 'The scene this proposal rewrites has changed since it was proposed. Run the review again.');
+      const result = applyProposal(doc, p);
+      if (!result.doc) throw fail(422, result.errors.join(' '));
+      const at = doc.scenes.findIndex(s => s.id === p.scenes[0]), scene = result.doc.scenes[at];
+      const added = addVersions(doc, at, at, [{ label: p.approach || `${SPECIALIST_LABEL[review.kind]} rewrite`, note: p.why || p.problem, author, scenes: [scene], guidance: review.guidance }], { now: Date.now() });
+      if (!added.doc) throw fail(409, added.error!);
+      return added.doc;
+    });
+    await mark(board, reviewId, proposalId, { discarded: Date.now() });
     return saved.doc;
   });
 }

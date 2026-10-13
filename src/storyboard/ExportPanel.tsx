@@ -44,8 +44,10 @@ interface Settings {
   range: 'all' | 'scene';
   /** Blur what moves, as a film camera does: several samples a frame, so slower to export. */
   motionBlur: boolean;
+  /** A copy to share for review: scene, title, time and narration drawn on every frame. */
+  review: boolean;
 }
-const DEFAULTS: Settings = { size: '1080p', fps: 30, quality: 'standard', look2d: true, captions: true, voice: true, subtitles: true, music: true, effects: true, range: 'all', motionBlur: false };
+const DEFAULTS: Settings = { size: '1080p', fps: 30, quality: 'standard', look2d: true, captions: true, voice: true, subtitles: true, music: true, effects: true, range: 'all', motionBlur: false, review: false };
 const KEY = 'cs-motion.storyboard.export';
 // The mode is not a setting: each section sends its own. Settings saved before the sections existed may still hold shots3d; it is ignored.
 const load = (): Settings => { try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { return DEFAULTS; } };
@@ -102,8 +104,9 @@ export default function ExportPanel({ doc, compiled, index, voice, sound }: Prop
       const named: Named = mode === '2d' ? '2d' : built === doc.scenes.length ? '3d' : 'mixed';
       const file = await exportVideo(flat, compiled, {
         width: size.width, height: size.height, fps: settings.fps, from, to, quality: settings.quality,
-        shots3d: mode === '3d', captions: settings.captions, subtitles: withVoice && settings.subtitles, motionBlur: settings.motionBlur,
-        label: `${settings.range === 'scene' ? `${doc.id}-${pad2(index + 1)}-${scene.id}` : doc.id}-${named}`,
+        shots3d: mode === '3d', captions: settings.captions, subtitles: withVoice && settings.subtitles, motionBlur: settings.motionBlur, review: settings.review,
+        // The mode stays last before the date: the file list reads it from there.
+        label: `${settings.range === 'scene' ? `${doc.id}-${pad2(index + 1)}-${scene.id}` : doc.id}${settings.review ? '-review' : ''}-${named}`,
         ...(withVoice && { volume: 1 }),
         music: withMusic, effects: withEffects,
       }, { signal: abort.signal, onProgress: progress => setRunning(r => r && { ...r, progress }) });
@@ -208,6 +211,11 @@ export default function ExportPanel({ doc, compiled, index, voice, sound }: Prop
           <div className="vfield">
             <span className="field-label">{tr('Motion blur')}<span>{tr('8 samples a frame: about 8× as long to export')}</span></span>
             <label className="check"><input type="checkbox" checked={settings.motionBlur} disabled={busy} onChange={e => set({ motionBlur: e.target.checked })} /> {tr('Blur what moves, as a film camera does (Blender renders keep their own)')}</label>
+          </div>
+          <div className="vfield">
+            <span className="field-label">{tr('Review copy')}<span>{tr('to share a draft')}</span></span>
+            <label className="check"><input type="checkbox" checked={settings.review} disabled={busy} onChange={e => set({ review: e.target.checked })} /> {tr('Scene number and title, the time, and the narration around a slightly smaller picture, so notes can say “SC 12 at 4:07” and nothing in the frame is covered')}</label>
+            {settings.review && produced && settings.look2d && <p className="hint">{tr('To share the sketch rather than the look, untick “The 2D in its look” under 2D video.')}</p>}
           </div>
           <div className="vfield">
             <span className="field-label">{tr('Range')}</span>

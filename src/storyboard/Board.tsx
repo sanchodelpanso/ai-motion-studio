@@ -4,6 +4,7 @@ import { shotClock, takeClock, visualTime, voiceTrackMatches } from './voice-tim
 import AnimaticReview, { type ReviewSummary } from './AnimaticReview.tsx';
 import { Disclosure, readUI, writeUI, useUIState } from './ui-state.tsx';
 import { planProblems } from './edit.ts';
+import { RegeneratePanel } from './Specialists.tsx';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { compile, sample, type Compiled, type SceneDoc } from '../engine/index.ts';
 import { SceneRenderer } from '../render/SceneRenderer.ts';
@@ -122,6 +123,9 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [specialistsOpen, setSpecialistsOpen] = useState(false);
   const [specialists, setSpecialists] = useState({ running: 0, waiting: 0 });
+  /** The Regenerate panel: what asks for the plan to be regenerated, and whether it is being. */
+  const [regenerateOpen, setRegenerateOpen] = useState(false);
+  const [regenerate, setRegenerate] = useState({ waiting: 0, running: false });
   /** The 2D animatic's side panel open, one at a time: its look, building it whole or the scene, or Codex's review. */
   const [animaticPanel, setAnimaticPanel] = useState<'' | 'language' | 'look' | 'build' | 'scene' | 'comments' | 'review'>('');
   /** A moment to show in the 2D scene player, asked from its comments (k makes the same moment asked again new). */
@@ -680,20 +684,25 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       <div id="workspace-panel-plan" role="tabpanel" aria-labelledby="workspace-tab-plan" hidden={workspace !== 'plan'}>
       <ViewToolbar<PlanView> tabs={{ id: 'plan-view', label: tr('Plan views'), items: PLAN_VIEWS, value: planView, onChange: setPlanView }} helpLabel={tr('About the Plan workspace')}
         help={tr('Storyboard overview contains the brief and its explanation. Specialist review, on the right, runs the reviewers and Regenerate the plan for changes across the storyboard. Selected scene contains the scene navigator, narration, visuals, and scene comments.')}>
-        {doc.brief && <PanelToggle panel="specialists-panel" open={specialistsOpen} onToggle={() => setSpecialistsOpen(open => !open)} label={tr('Specialist review')}
+        {doc.brief && <PanelToggle panel="specialists-panel" open={specialistsOpen} onToggle={() => { setRegenerateOpen(false); setSpecialistsOpen(open => !open); }} label={tr('Specialist review')}
           icon={<><circle cx="7" cy="7" r="2.6" /><path d="M2.5 16c.4-2.6 2.2-4.2 4.5-4.2s4.1 1.6 4.5 4.2" /><circle cx="14" cy="6" r="2.1" /><path d="M12.6 10.6c.5-.2.9-.3 1.4-.3 1.9 0 3.3 1.3 3.6 3.4" /></>}
           busy={!!specialists.running} busyTitle={tr('Reviewing…')} count={specialists.waiting} countTitle={tr('Waiting for you')} />}
+        {doc.brief && <PanelToggle panel="regenerate-panel" open={regenerateOpen} onToggle={() => { setSpecialistsOpen(false); setRegenerateOpen(open => !open); }} label={tr('Regenerate')}
+          icon={BUILD_ICON} busy={regenerate.running} busyTitle={tr('Regenerating…')} count={regenerate.waiting} countTitle={tr('Accepted notes, versions playing or a regenerated plan waiting')} />}
       </ViewToolbar>
       <div id="plan-view-panel-overview" role="tabpanel" aria-labelledby="plan-view-tab-overview" hidden={planView !== 'overview'}>
         {workspace === 'plan' && <PlanPanel doc={doc} onRefresh={onRefresh} onSeek={openPlanScene} />}
       </div>
       <div id="plan-view-panel-scene" role="tabpanel" aria-labelledby="plan-view-tab-scene" hidden={planView !== 'scene'}>
         {workspace === 'plan' && <SceneStrip doc={doc} index={index} onSelect={pick} />}
-        <SelectedScenePlan doc={doc} index={index} active={workspace === 'plan' && planView === 'scene'} voice={voice.status} voiceError={voice.error} onVoiceRefresh={voice.refresh} onRefresh={onRefresh} onSeek={seekTo} />
+        <SelectedScenePlan doc={doc} index={index} active={workspace === 'plan' && planView === 'scene'} voice={voice.status} voiceError={voice.error} onVoiceRefresh={voice.refresh} onRefresh={onRefresh} onSeek={seekTo} onCue={seek} />
       </div>
       {/* Kept mounted in the Plan workspace so running reviews keep being followed while the panel is closed. */}
       {workspace === 'plan' && doc.brief && <SidePanel id="specialists-panel" kicker={tr('Plan')} title={tr('Specialist review')} open={specialistsOpen} onClose={() => setSpecialistsOpen(false)} closeLabel={tr('Close specialist review')}>
         <Specialists doc={doc} onRefresh={onRefresh} onSeek={openPlanScene} onStatus={setSpecialists} />
+      </SidePanel>}
+      {workspace === 'plan' && doc.brief && <SidePanel id="regenerate-panel" kicker={tr('Plan')} title={tr('Regenerate the plan')} open={regenerateOpen} onClose={() => setRegenerateOpen(false)} closeLabel={tr('Close Regenerate')}>
+        <RegeneratePanel doc={doc} onRefresh={onRefresh} onStatus={(waiting, running) => setRegenerate({ waiting, running })} />
       </SidePanel>}
       </div>
 

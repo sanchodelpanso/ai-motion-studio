@@ -40,6 +40,8 @@ export interface ChatRequest {
   format?: object;
   /** Tools the model may call. Streaming is turned off while tools are in play, so calls arrive whole. */
   tools?: ToolSpec[];
+  /** The engine may search the web and read pages before it answers (Claude: WebSearch and WebFetch); others ignore it. */
+  research?: boolean;
   temperature?: number;
   numCtx?: number;
   numPredict?: number;

@@ -1,8 +1,10 @@
 import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
+import { KEY_IDS, keyStatus, saveApiKey } from './api-keys.ts';
 import { cancelAuthSession, getAuthSession, sendAuthSessionInput, startAuthSession, type ProviderId } from './auth-session.ts';
 import { PROVIDER_IDS, openLogin, providerStatuses } from './providers.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
+import { forgetElevenVoices } from './voice-eleven.ts';
 
 const reply = (res: ServerResponse, status: number, body: unknown) => {
   res.statusCode = status;
@@ -11,7 +13,7 @@ const reply = (res: ServerResponse, status: number, body: unknown) => {
 };
 const IDS = PROVIDER_IDS;
 
-/** /api/providers/status and /api/providers/login: the picker's sign-in and allowance state for each CLI. */
+/** /api/providers/status and /api/providers/login: the picker's sign-in and allowance state for each CLI; /api/providers/keys: API keys set in Settings. */
 export function providersApi(): Plugin {
   return {
     name: 'cs-motion-providers',
@@ -25,6 +27,22 @@ export function providersApi(): Plugin {
 
         if (pathname === '/api/providers/status' && req.method === 'GET') {
           return reply(res, 200, await providerStatuses(rawQuery.includes('fresh=1')));
+        }
+
+        // API keys: the page sends a key in and learns only whether one is set, never the key itself.
+        if (pathname === '/api/providers/keys' && req.method === 'GET') {
+          return reply(res, 200, KEY_IDS.map(keyStatus));
+        }
+
+        if (pathname === '/api/providers/keys' && req.method === 'POST') {
+          let body: { id?: unknown; key?: unknown };
+          try { body = JSON.parse(await readBody(req)); } catch (e) { return reply(res, 400, { error: (e as Error).message }); }
+          const id = KEY_IDS.find(i => i === body.id);
+          if (!id || typeof body.key !== 'string') return reply(res, 400, { error: `Send a key string for one of ${KEY_IDS.join(', ')}.` });
+          let status;
+          try { status = saveApiKey(id, body.key); } catch (e) { return reply(res, 400, { error: (e as Error).message }); }
+          if (id === 'elevenlabs') forgetElevenVoices();
+          return reply(res, 200, status);
         }
 
         if (pathname === '/api/providers/login' && req.method === 'POST') {

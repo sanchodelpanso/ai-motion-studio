@@ -56,7 +56,10 @@ export function regeneratePrompt(request: BoardRequest, doc: StoryboardDoc, note
   const name = (id: string) => `"${id}"`;
   // Notes add words one by one; the revision is where they have to fit the length together.
   const length = doc.brief && lengthOf(doc, doc.brief.minutes);
-  const fits = !length ? '' : `\n- Length: the brief asks for ${timecode(length.asked)} and the plan runs ${timecode(doc.duration)} as it is timed, with ${length.words} words of narration. The revised plan runs no longer than ${timecode(lengthCeiling(doc))}: where a note adds words, a pause or a scene, cut as much from what the objective can best do without${length.tooLong ? ', and where the notes allow, make it shorter' : ''}. A creator instruction about the length comes before this.`;
+  // A plan short of its length grows towards it: the notes that add what the viewer needs are its way there.
+  const fits = !length ? '' : length.tooShort
+    ? `\n- Length: the brief asks for ${timecode(length.asked)} and the plan runs ${timecode(doc.duration)} as it is timed, with ${length.words} words of narration: it is short of its length. The revised plan comes closer to ${timecode(length.asked)} and runs no longer than ${timecode(lengthCeiling(doc))}: keep what a note adds where the viewer needs it, and give the brief's own sections the time it asks for, never filler or a recap. A creator instruction about the length comes before this.`
+    : `\n- Length: the brief asks for ${timecode(length.asked)} and the plan runs ${timecode(doc.duration)} as it is timed, with ${length.words} words of narration. The revised plan runs no longer than ${timecode(lengthCeiling(doc))}: where a note adds words, a pause or a scene, cut as much from what the objective can best do without${length.tooLong ? ', and where the notes allow, make it shorter' : ''}. A creator instruction about the length comes before this.`;
   return [
     boardPrompt(request),
     `THE PLAN AS IT IS (in your own form; scene ids and narration part ids are kept from it)\n${JSON.stringify(planForPrompt(doc))}`,

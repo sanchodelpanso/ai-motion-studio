@@ -1,10 +1,12 @@
 // The specialists who review a plan once it is written, each when the creator asks. Three own a part of the video
 // and propose edits to it: the opening (a video that starts out of nowhere), the connections (a cut the words or
 // the picture do not carry the viewer across) and the closing (a video that stops instead of answering what it
-// asked). Four read the whole plan through one lens and write notes: the learning design (what the plan is built
-// on: a capability, a causal spine, a prediction, a changed case), the narration (the script as heard, with the
-// picture hidden), the visuals (what is seen at each sentence, against the words) and the educator (facts,
-// misconceptions, objectives, scope, pitch, structure, pacing against the voice, continuity of examples).
+// asked). Five read the whole plan through one lens and write notes: the learning design (what the plan is built
+// on: a capability, a causal spine, a prediction, a changed case), the story editor (whether a viewer stays and
+// trusts it: the hook, the arc and its payoff, a voice that sounds like a person, fairness, the brief's shape), the
+// narration (the script as heard, with the picture hidden), the visuals (what is seen at each sentence, against the
+// words) and the educator (facts, misconceptions, objectives, scope, pitch, structure, pacing against the voice,
+// continuity of examples).
 // Each reads the brief and the whole plan with its own craft (library/learning/skills/<SPECIALIST_SKILL>/SKILL.md,
 // read fresh by the job; drawn from Book.md, see each craft's `source`). A proposal remembers each scene it edits as
 // it was, and keeping it is refused once one of them has changed, so the proposers own parts no other proposer
@@ -13,24 +15,24 @@
 // kept only once the creator has seen it, so notes about the same scene never undo one another.
 import { applySceneEdit, sceneChanges, spokenSeconds, type EditResult, type SceneEdit } from './edit.ts';
 import { boardPrompt, lengthCeiling, lengthOf, normalizeScene, sceneForPrompt, type BoardRequest, type PlanningGuidance } from './generate.ts';
-import { LENGTH_TOLERANCE, beatsOf, durationOf, isPause, pad2, pauseSeconds, spokenWords, type Cue, type GuidanceStamp, type StoryboardDoc, type StoryScene } from './types.ts';
+import { LENGTH_TOLERANCE, SHORT_TOLERANCE, beatsOf, durationOf, isPause, pad2, pauseSeconds, spokenWords, type Cue, type GuidanceStamp, type StoryboardDoc, type StoryScene } from './types.ts';
 
-export type SpecialistKind = 'opening' | 'connections' | 'closing' | 'design' | 'narration' | 'visuals' | 'educator';
-export const SPECIALISTS: SpecialistKind[] = ['opening', 'connections', 'closing', 'design', 'narration', 'visuals', 'educator'];
+export type SpecialistKind = 'opening' | 'connections' | 'closing' | 'design' | 'story' | 'narration' | 'visuals' | 'educator';
+export const SPECIALISTS: SpecialistKind[] = ['opening', 'connections', 'closing', 'design', 'story', 'narration', 'visuals', 'educator'];
 export const SPECIALIST_LABEL: Record<SpecialistKind, string> = {
-  opening: 'Opening', connections: 'Connections', closing: 'Closing', design: 'Learning design', narration: 'Narration', visuals: 'Visuals', educator: 'Educator',
+  opening: 'Opening', connections: 'Connections', closing: 'Closing', design: 'Learning design', story: 'Story', narration: 'Narration', visuals: 'Visuals', educator: 'Educator',
 };
 /** Each specialist's craft: library/learning/skills/<this>/SKILL.md. */
 export const SPECIALIST_SKILL: Record<SpecialistKind, string> = {
   opening: 'opening-review', connections: 'connection-review', closing: 'closing-review', design: 'design-review',
-  narration: 'narration-review', visuals: 'visual-review', educator: 'educator-review',
+  story: 'story-review', narration: 'narration-review', visuals: 'visual-review', educator: 'educator-review',
 };
 /** Raised whenever the specialists' instructions change, so a review says which ones wrote it. */
-export const SPECIALIST_VERSION = 5;
+export const SPECIALIST_VERSION = 6;
 
 /** The specialists who write notes, in the order their notes are applied: how the video is built, then what it says, before how it is worded and shown. */
-export type NoteWriter = 'design' | 'educator' | 'narration' | 'visuals';
-export const NOTE_WRITERS: NoteWriter[] = ['design', 'educator', 'narration', 'visuals'];
+export type NoteWriter = 'design' | 'story' | 'educator' | 'narration' | 'visuals';
+export const NOTE_WRITERS: NoteWriter[] = ['design', 'story', 'educator', 'narration', 'visuals'];
 export const writesNotes = (kind: SpecialistKind): kind is NoteWriter => (NOTE_WRITERS as SpecialistKind[]).includes(kind);
 
 /** Whether the educator would send the plan to production: as it is, after fixes, or after rethinking its structure. */
@@ -41,6 +43,7 @@ export type EducatorVerdict = 'ready' | 'revise' | 'rethink';
  */
 export const NOTE_KINDS = {
   design: ['outcome', 'spine', 'whatif', 'parts', 'segment', 'prediction', 'example', 'whole', 'transfer', 'effort'],
+  story: ['hook', 'arc', 'payoff', 'monotony', 'tone', 'drama', 'balance', 'brief'],
   educator: ['factual', 'misconception', 'objective', 'scope', 'audience', 'structure', 'pacing', 'continuity'],
   narration: ['relation', 'cause', 'density', 'referent', 'term', 'claim', 'limit', 'question', 'aside', 'voice'],
   visuals: ['purpose', 'sync', 'attention', 'labels', 'persistence', 'build', 'layout', 'coding', 'motion', 'visual'],
@@ -178,7 +181,14 @@ export interface SpecialistStatus {
 }
 
 /** Run one specialist, or all. Left out, the engine is the one that planned the board (Claude when it was Ollama). */
-export interface SpecialistRun { kind?: SpecialistKind; engine?: Exclude<import('../agents/engines.ts').EngineId, 'ollama'>; model?: string; effort?: string }
+export interface SpecialistRun {
+  kind?: SpecialistKind;
+  engine?: Exclude<import('../agents/engines.ts').EngineId, 'ollama'>;
+  model?: string;
+  effort?: string;
+  /** The educator and the story editor search the web for what can change or be disputed (Claude). Left out, as the brief asks. */
+  research?: boolean;
+}
 
 const ROLE: Record<SpecialistKind, string> = {
   opening: `You are the opening specialist on a team that plans short explainer videos. A planner has written the whole plan; you review only its opening: the first scene, as a viewer meets it in the seconds after pressing play, and how it hands over to the second scene. Where it falls short, you rewrite the first scene.
@@ -193,6 +203,9 @@ You read the brief (who the viewer is, what they know, what the video must make 
   design: `You are the learning-design specialist on a team that plans short explainer videos: an instructional designer. A planner has written the whole plan; before anything is produced you judge what it is built on, not how it is told: what the viewer will be able to do afterwards, the chain of causes that carries the explanation, whether its parts are met before they interact, whether the viewer ever has to predict or apply anything, and whether the idea is used on a case other than the example.
 
 You do not edit the plan. You write notes: what in the plan's design leaves the viewer able to repeat the video but not use it, where, the plan's words that show it, and the structural change you would make. The creator accepts or rejects each note, and the accepted ones are later applied together in one revision. Facts, objectives and pacing are the educator's, wording the narration specialist's, what each beat shows the visuals specialist's, and the first scene, the cuts and the last scene the opening, connections and closing specialists'.`,
+  story: `You are the story editor on a team that plans explainer videos: the executive producer who watches the whole thing before anyone else does. A planner has written the whole plan, and the other specialists check it a sentence, a cut or a fact at a time; you judge what none of them can see from there. Would a viewer of this audience stay to the end, and leave telling someone about it? Is the opening a reason to stay? Does the video build and pay off what it promised? Does it sound like a person or like a template? Is it fair to everything it compares? Does it give the brief the video it asked for?
+
+You do not edit the plan. You write notes: what the viewer would feel (bored, lost, cheated, distrustful), where, the plan's words that show it, and the change you would make, written out in full where it is words. The creator accepts or rejects each note, and the accepted ones are later applied together in one revision. Facts and numbers are the educator's, each sentence's clarity the narration specialist's, what each beat shows the visuals specialist's, and how the plan is built to be learned from the learning designer's; but a whole-video pattern none of them owns (a template repeated, a reveal given away, a section the brief protected cut to a line, a voice that never changes) is yours.`,
   narration: `You are the narration specialist on a team that plans short explainer videos: its script editor. A planner has written the whole plan; before it is voiced you read its narration as the viewer will hear it, in order, with the picture hidden, and judge each sentence by whether it says what it means: the relation, the cause, the thing it is about, the name it uses.
 
 You do not edit the plan. You write notes: what a listener would miss, mishear or have to guess, where, the words that show it, and the words you would say instead. The creator accepts or rejects each note, and the accepted ones are later applied together in one revision. Facts and numbers are the educator's, what the picture shows is the visuals specialist's, and what the opening's hook, the bridges across cuts and the close do belong to the opening, connections and closing specialists; you judge the wording of every sentence, theirs included.`,
@@ -206,8 +219,9 @@ You do not edit the plan. You write notes: what is wrong or weak, where, the wor
 
 const WRITING_RULES = `WRITING RULES (the planner's; your words keep to them)
 - Narration is the script read aloud: short spoken sentences in plain words, one sentence to a string, numbers written as a viewer would read them. No stage directions, no "In this video", no term before it is introduced.
-- Every number and fact is correct and agrees with the brief's facts and with every other scene.
-- Keep the voice of the narration around your words: the same plain register and sentence length.
+- It is said, not read: no words on screen read out ("Maker: X. Strength: Y."), no sentence pattern repeated from segment to segment, few colons or semicolons, no runs of "So…" or "That's…" openers.
+- Every number and fact is correct and agrees with the brief's facts and with every other scene. Nothing is invented: no motive, feeling, quote or cause the record does not hold.
+- Keep the voice of the narration around your words: the same plain register, without copying a pattern it already overuses.
 - A beat lands with one narration part and shows something specific the words say; "attend" is the entity the eye goes to.`;
 
 /** A specialist's instructions: its role, the planner's writing rules, the evidence cards and its craft. */
@@ -282,18 +296,28 @@ export function measuredVoice(doc: StoryboardDoc, clips: { id: string; start: nu
   return out;
 }
 
-/** The educator's timing lines: each scene's length, its words and where the voice stops in it. */
+/** What a scene gains around its voice once it is voiced: the breaths between sentences and its tail (src/editor/cut.ts). */
+const VOICED_ROOM = 0.9;
+
+/**
+ * The educator's timing lines: each scene's length, its words and where the voice stops in it, then how long the
+ * whole video runs at this voice: the plan is retimed to the voice, so that, not the plan's estimate, is its length.
+ */
 function timingBlock(doc: StoryboardDoc, voice?: VoiceTiming): string {
   const speed = voice?.speed ?? 1, rate = VOICE_WORDS_PER_SECOND * speed, measured = voice?.measured ?? {};
+  let voiced = 0;
   const lines = doc.scenes.map((s, i) => {
     const said = s.narration.flatMap(n => isPause(n) ? [] : [n.say]).join(' '), n = words(said);
     const pauses = s.narration.reduce((t, x) => t + (isPause(x) ? pauseSeconds(x) : 0), 0), d = durationOf(s);
     const ends = measured[s.id] ?? n / rate + pauses, how = measured[s.id] !== undefined ? 'measured' : 'estimated';
+    voiced += measured[s.id] !== undefined ? d : ends + VOICED_ROOM;
     return `- ${pad2(i + 1)} "${s.id}": scene ${round(d)} s · ${n} words${pauses ? ` · pauses ${round(pauses)} s` : ''} · voice stops at ${round(ends)} s (${how}) · ${round(d - ends)} s after it`;
   });
   // An unvoiced plan's lengths are the planner's estimate at a slower rate: every scene would read as dead air.
-  const unmeasured = !Object.keys(measured).length ? '\nNo voice-over has been made for this plan yet: every scene length here is the planner\'s estimate, and the plan is timed again to the voice once it is spoken. Write no pacing note about the time after the voice; judge only whether each pause has a job and whether a scene carries too much or too little for its step.' : '';
-  return `TIMING (the voice-over is read by a text-to-speech voice at speed ${speed}, about ${round(rate)} words a second; the plan was timed at 2.4. "After it" is the time left in the scene once the voice stops, planned pauses included in the voice)\n${lines.join('\n')}${unmeasured}`;
+  const unmeasured = !Object.keys(measured).length ? '\nNo voice-over has been made for this plan yet: every scene length here is the planner\'s estimate, and the plan is timed again to the voice once it is spoken. Write no pacing note about the time after the voice in a scene; judge whether each pause has a job and whether a scene carries too much or too little for its step.' : '';
+  const asked = doc.brief ? doc.brief.minutes * 60 : 0;
+  const whole = `\nRetimed to this voice, the whole video runs about ${clock(voiced)}${asked ? `; the brief asks for ${clock(asked)}. More than ${Math.round((1 - SHORT_TOLERANCE) * 100)}% short or ${Math.round((LENGTH_TOLERANCE - 1) * 100)}% over is a "pacing" note of severity "must", voiced or not: what to add or cut, or the voice speed that would land it` : ''}.`;
+  return `TIMING (the voice-over is read by a text-to-speech voice at speed ${speed}, about ${round(rate)} words a second; the plan was timed at 2.4. "After it" is the time left in the scene once the voice stops, planned pauses included in the voice)\n${lines.join('\n')}${unmeasured}${whole}`;
 }
 
 /**
@@ -302,13 +326,16 @@ function timingBlock(doc: StoryboardDoc, voice?: VoiceTiming): string {
  */
 function lengthBlock(doc: StoryboardDoc, kind: SpecialistKind): string {
   if (!doc.brief) return '';
-  const { asked, words, over, tooLong } = lengthOf(doc, doc.brief.minutes), left = Math.floor(lengthCeiling(doc) - doc.duration);
-  const stands = `The brief asks for ${clock(asked)}; the plan runs ${clock(doc.duration)} as it is timed, with ${words} words of narration${over > 0 ? `: ${Math.round(over)} seconds over${tooLong ? ', which is too long' : ''}` : ''}.`;
+  const { asked, words, over, tooLong, tooShort } = lengthOf(doc, doc.brief.minutes), left = Math.floor(lengthCeiling(doc) - doc.duration);
+  const stands = `The brief asks for ${clock(asked)}; the plan runs ${clock(doc.duration)} as it is timed, with ${words} words of narration${over > 0 ? `: ${Math.round(over)} seconds over${tooLong ? ', which is too long' : ''}` : over < -1 ? `: ${Math.round(-over)} seconds short${tooShort ? ', which is too short' : ''}` : ''}.`;
   if (!writesNotes(kind)) return `LENGTH\n${stands} ${left > 0
-    ? `Your edits together may add at most ${left} seconds, about ${Math.floor(left * words / Math.max(1, doc.duration))} words: put new words in place of ones the scene can lose before you add any.`
+    ? `Your edits together may add at most ${left} seconds, about ${Math.floor(left * words / Math.max(1, doc.duration))} words: ${tooShort ? 'the plan is short of its length, so a rewrite or a bridge may add what the viewer needs, never filler' : 'put new words in place of ones the scene can lose before you add any'}.`
     : 'Your edits may not make it longer: a rewrite or a bridge takes no more time than the words it replaces, so for every sentence you add, cut one.'} A proposal that takes the plan past that is not used.`;
-  return `LENGTH\n${stands} A fix that adds words, a pause or a scene says what it cuts to make the room, so the plan your notes lead to is no longer than this one${tooLong ? ' and, where a note can, shorter' : ''}.${kind === 'educator'
-    ? ` A plan more than ${Math.round((LENGTH_TOLERANCE - 1) * 100)}% over its length gets a "scope" note of severity "must" that names the scenes or sentences to cut and what the viewer loses with each.` : ''}`;
+  const fits = tooShort
+    ? ' The plan is short of its length: a fix may add what the viewer needs, up to the length asked for, saying what it adds; never filler or a recap.'
+    : ` A fix that adds words, a pause or a scene says what it cuts to make the room, so the plan your notes lead to is no longer than this one${tooLong ? ' and, where a note can, shorter' : ''}.`;
+  return `LENGTH\n${stands}${fits}${kind === 'educator'
+    ? ` A plan more than ${Math.round((LENGTH_TOLERANCE - 1) * 100)}% over its length gets a "scope" note of severity "must" that names the scenes or sentences to cut and what the viewer loses with each; one more than ${Math.round((1 - SHORT_TOLERANCE) * 100)}% short gets one that names what to add, the brief's own sections first.` : ''}`;
 }
 
 const NOTE_RULES = `- Notes only: you edit nothing. Each note has one fix; split unrelated fixes. No note that only praises or repeats another.
@@ -329,6 +356,15 @@ Work out every number in the plan yourself before you judge it. Then reply with 
 }
 ${NOTE_RULES}
 - A fix that adds, drops, splits or moves a scene says so, and what the new scene teaches.`;
+  if (kind === 'story') return `WATCH THE WHOLE VIDEO AS ITS VIEWER
+Read the plan from the first sentence to the last as one sitting, with the brief beside you: where would this viewer lean in, where would they drift, what would they repeat to a friend, and what would make them distrust it? Then reply with one JSON object, nothing else:
+{
+  "summary": "three or four sentences: what a viewer of this audience would feel through it and take away, the strongest moment, and what most needs to change",
+  "checks": [{"check": "The opening is a reason to stay", "ok": true, "note": "…"}, … one per area of the craft, in its order],
+  "notes": [${note(`the plan's words, quoted exactly`, 'the change in full: the new words ready to read aloud, the scene to move or the time to give back, and what it costs in seconds')}]
+}
+${NOTE_RULES}
+- At most eight notes, the ones that most change whether a viewer stays and trusts the video. A pattern across the video is one note listing every scene it is in.`;
   if (kind === 'design') return `REVIEW HOW THE PLAN IS BUILT TO BE LEARNED FROM
 First write, from the plan alone, the capability it builds and its causal spine. Then reply with one JSON object, nothing else:
 {
@@ -359,13 +395,18 @@ ${NOTE_RULES}
 }
 
 /** The request: the brief as the planner read it, the entities, every scene, and what this specialist replies. */
-export function specialistPrompt(kind: SpecialistKind, request: BoardRequest, doc: StoryboardDoc, voice?: VoiceTiming): string {
+export function specialistPrompt(kind: SpecialistKind, given: BoardRequest, doc: StoryboardDoc, voice?: VoiceTiming, research = false): string {
   const brief = doc.brief;
+  // The brief as the planner read it, without its instruction to research: a reviewer that researches is told its own.
+  const request: BoardRequest = given.brief?.research ? { ...given, brief: { ...given.brief, research: undefined } } : given;
+  const looksUp = research && (kind === 'educator' || kind === 'story')
+    ? 'RESEARCH: you can search the web and read pages. Check each fact in the plan that the brief does not supply and that could have changed or that a viewer could dispute (who makes or runs what, partnerships, licences, dates, prices, records, the order things happened in), and every turn of the drama, against a primary source or a reputable report. A fact the sources contradict or cannot confirm is a note: quote the source and its link in the fix. Say in the checks what you looked up.'
+    : '';
   const entities = doc.entities?.length ? `THE ENTITIES\n${doc.entities.map(e => `- "${e.id}" ${e.name}: ${e.means}${e.states?.length ? ` (states: ${e.states.join(', ')})` : ''}`).join('\n')}` : '';
   const plan = [`THE PLAN: ${doc.title} (${clock(doc.duration)}, ${doc.scenes.length} scenes)${doc.lede ? `\n${doc.lede}` : ''}`, ...doc.scenes.map((s, i) => sceneBlock(doc, s, i))];
   if (writesNotes(kind)) {
     // The check question goes only to those who judge whether the plan lets a viewer answer it.
-    const educator = kind === 'educator', pictured = kind === 'educator' || kind === 'visuals';
+    const educator = kind === 'educator', story = kind === 'story', pictured = educator || story || kind === 'visuals';
     return [
       boardPrompt(request),
       educator && brief?.misconceptions?.length ? `THE MISCONCEPTIONS BY INDEX (report each one under this index)\n${brief.misconceptions.map((m, k) => `${k}. ${m}`).join('\n')}` : '',
@@ -373,9 +414,12 @@ export function specialistPrompt(kind: SpecialistKind, request: BoardRequest, do
       entities,
       pictured && doc.legend.length ? `THE COLOUR LEGEND\n${doc.legend.map(l => `- ${l.label}`).join('\n')}` : '',
       pictured && doc.production?.continuity?.length ? `CONTINUITY THE PLAN PROMISES\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
+      // The trades the planner says it made against the brief: the story editor and the educator judge them.
+      (educator || story) && doc.production?.openQuestions?.length ? `WHAT THE PLANNER LEFT OPEN (its own words)\n${doc.production.openQuestions.map(q => `- ${q}`).join('\n')}` : '',
       ...plan,
-      educator ? timingBlock(doc, voice) : '',
+      educator || story ? timingBlock(doc, voice) : '',
       lengthBlock(doc, kind),
+      looksUp,
       notesTask(kind),
     ].filter(Boolean).join('\n\n');
   }

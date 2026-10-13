@@ -1,6 +1,7 @@
 import type { ElevenSettings, VoiceEngine, VoiceIdentity } from './engines.ts';
 import type { NarrationItem } from '../storyboard/types.ts';
 import type { Silence } from '../editor/analysis.ts';
+import type { Cue } from './subtitles.ts';
 // The storyboard page's side of /api/voice (speaking the voice-over with Kokoro in the dev server) and
 // /api/video (muxing the frames the page encodes with that voice-over into an MP4).
 
@@ -84,6 +85,8 @@ export interface VideoRequest {
   subtitles: boolean;
   /** What the file is called, before the date is added. */
   label: string;
+  /** A review copy: the start answers with the voice-over's lines as cues, to burn into the picture. */
+  review?: boolean;
 }
 
 export interface VideoFile { name: string; url: string; bytes: number; created: number; subtitles?: string }
@@ -111,7 +114,7 @@ export const voiceApi = {
 };
 
 export const videoApi = {
-  start: (request: VideoRequest) => fetch('/api/video/start', send(request)).then(r => json<{ id: string }>(r)),
+  start: (request: VideoRequest) => fetch('/api/video/start', send(request)).then(r => json<{ id: string; cues?: Cue[] }>(r)),
   /** Append encoded H.264 (Annex B) to the session, in order. */
   chunk: (id: string, bytes: Uint8Array<ArrayBuffer>) => fetch(`/api/video/${id}/chunk`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: bytes }).then(r => json<{ bytes: number }>(r)),
   finish: (id: string) => fetch(`/api/video/${id}/finish`, { method: 'POST' }).then(r => json<VideoFile>(r)),

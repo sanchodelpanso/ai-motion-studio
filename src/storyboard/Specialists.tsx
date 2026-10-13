@@ -15,6 +15,7 @@ import { Change } from './ChangeView.tsx';
 import { sceneChanges } from './edit.ts';
 import { ENGINE_LABEL, EngineNote, useEngine, type EngineChoice } from './engine.tsx';
 import type { Regeneration } from './regenerate.ts';
+import { fitInstruction, playing, unfitted } from './versions.ts';
 import { usd } from './run-state.tsx';
 import { SPECIALISTS, SPECIALIST_LABEL, alsoRaised, applyProposal, baseHolds, noteOpen, readyNotes, writesNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type NoteWriter, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
 import { isPause, pad2, type NarrationItem, type StoryboardDoc, type StoryScene } from './types.ts';
@@ -31,6 +32,7 @@ const NOTE_KIND_LABEL: Record<ReviewNoteKind, string> = {
   structure: 'Structure', pacing: 'Pacing', continuity: 'Continuity',
   outcome: 'Outcome', spine: 'Causal spine', whatif: 'What-if', parts: 'Parts first', segment: 'Segment', prediction: 'Prediction',
   example: 'Example', whole: 'Whole', transfer: 'Transfer', effort: 'Effort',
+  hook: 'Hook', arc: 'Arc', payoff: 'Payoff', monotony: 'Monotony', tone: 'Tone', drama: 'Drama', balance: 'Balance', brief: 'Brief',
   relation: 'Relation', cause: 'Cause', density: 'Density', referent: 'Referent', term: 'Term', claim: 'Claim',
   limit: 'Model limit', question: 'Question', aside: 'Aside', voice: 'Voice',
   purpose: 'Purpose', sync: 'Sync', attention: 'Attention', labels: 'Labels', persistence: 'Persistence', build: 'Build',
@@ -38,6 +40,7 @@ const NOTE_KIND_LABEL: Record<ReviewNoteKind, string> = {
 };
 const NO_NOTES: Record<NoteWriter, string> = {
   design: 'No notes: the plan is built so a viewer can use the idea, not only repeat it.',
+  story: 'No notes: a viewer of this audience would stay to the end and trust it.',
   educator: 'No notes: the educator would send it to production as it is.',
   narration: 'No notes: every sentence says what it means.',
   visuals: 'No notes: at every sentence the picture shows what the words are about.',
@@ -76,15 +79,19 @@ function fieldLine(field: string, before: unknown, after: unknown): string {
   return `${field}: “${String(before ?? '—')}” → “${String(after ?? '—')}”`;
 }
 
-function Proposal({ doc, review, p, name, onSeek, busy, onKeep, onDiscard }: {
+function Proposal({ doc, review, p, name, onSeek, busy, onKeep, onDiscard, onVersion }: {
   doc: StoryboardDoc; review: SpecialistReview; p: SpecialistProposal; name(id: string): string; onSeek(id: string): void;
   busy: boolean; onKeep(): void; onDiscard(): void;
+  /** Opening and closing: try it as a version of its scene, to play in the whole video before keeping one. */
+  onVersion?(): void;
 }) {
   // Shown against the scenes it was proposed for, so a proposal reads the same once they have changed.
   const base: StoryboardDoc = { ...doc, scenes: doc.scenes.map(s => p.before[s.id] ?? s) };
-  const result = applyProposal(base, p), next = result.doc;
+  // A scene it edits can be gone from the plan (another version of its stretch is playing): nothing to show it against.
+  const gone = [...p.scenes, ...(p.join ?? [])].some(id => !base.scenes.some(s => s.id === id));
+  const result = gone ? { doc: undefined, errors: ['A scene it edits is not in the plan now: another version of it is playing.'], warnings: [] as string[] } : applyProposal(base, p), next = result.doc;
   const scene = (d: StoryboardDoc, id: string) => d.scenes.find(s => s.id === id) as StoryScene;
-  const stale = !p.kept && !p.discarded && !baseHolds(doc, p);
+  const stale = !p.kept && !p.discarded && (gone || !baseHolds(doc, p));
   let before: Line[] = [], after: Line[] = [];
   if (next && review.kind === 'opening') {
     const first = p.scenes[0], second = base.scenes[base.scenes.findIndex(s => s.id === first) + 1];
@@ -127,6 +134,7 @@ function Proposal({ doc, review, p, name, onSeek, busy, onKeep, onDiscard }: {
       {!p.kept && !p.discarded && (
         <div className="actions">
           <button className="go" disabled={busy || stale || !next} onClick={onKeep}>{tr('Keep it')}</button>
+          {onVersion && <button className="quiet" disabled={busy || stale || !next} onClick={onVersion} title={tr('It waits beside the scene as it is: play either in the whole video, then keep one')}>{tr('Try it as a version')}</button>}
           <button className="quiet" disabled={busy} onClick={onDiscard}>{tr('Discard')}</button>
           {stale && <span className="hint">{tr('Run the review again to propose for the scene as it is now.')}</span>}
         </div>
@@ -242,7 +250,7 @@ function RegenerationView({ doc, r, busy, onKeep, onDiscard }: { doc: Storyboard
         <div className="actions">
           <button className="go" disabled={busy || stale} onClick={onKeep}>{tr('Keep it as revision')} {revision + 1}</button>
           <button className="quiet" disabled={busy} onClick={onDiscard}>{tr('Discard')}</button>
-          <span className="hint">{stale ? tr('The plan changed since: regenerate it again.') : tr('Keeping it replaces the plan; scenes it changes are sketched and drawn again; acceptance has to be given again.')}</span>
+          <span className="hint">{stale ? tr('The plan changed since: regenerate it again.') : doc.versions?.length ? tr('Keeping it replaces the plan and keeps the versions playing (the others were written for the plan before); scenes it changes are sketched and drawn again; acceptance has to be given again.') : tr('Keeping it replaces the plan; scenes it changes are sketched and drawn again; acceptance has to be given again.')}</span>
         </div>
       )}
     </div>
@@ -250,11 +258,14 @@ function RegenerationView({ doc, r, busy, onKeep, onDiscard }: { doc: Storyboard
 }
 
 /** Regenerating the plan from the accepted notes, and the plans regenerated so far. */
-function Regenerate({ doc, status, choice, busy, onRun, onKeep, onDiscard }: {
+function Regenerate({ doc, status, choice, busy, onRun, onKeep, onDiscard, initial = '' }: {
   doc: StoryboardDoc; status: ReviewStatus; choice: EngineChoice; busy: boolean;
   onRun(extra: string): void; onKeep(r: Regeneration): void; onDiscard(r: Regeneration): void;
+  /** What to ask when nothing is written yet: the plan to follow from a version now playing. */
+  initial?: string;
 }) {
-  const [extra, setExtra] = useState('');
+  const [extra, setExtra] = useState(initial);
+  useEffect(() => { if (initial) setExtra(e => e.trim() ? e : initial); }, [initial]);
   const count = readyNotes(status.reviews).reduce((n, ready) => n + ready.notes.length, 0);
   const latest = status.regenerations[0], earlier = status.regenerations.slice(latest && !latest.kept && !latest.discarded ? 1 : 0);
   const fail = status.regenerateFailed;
@@ -285,6 +296,44 @@ function Regenerate({ doc, status, choice, busy, onRun, onKeep, onDiscard }: {
   );
 }
 
+/**
+ * The Plan toolbar's Regenerate panel: the accepted notes not applied yet, a version playing that the rest of the plan
+ * was not written around (its instruction written in), and the regenerated plans to keep or discard.
+ */
+export function RegeneratePanel({ doc, onRefresh, onStatus }: { doc: StoryboardDoc; onRefresh(): void; onStatus?(waiting: number, running: boolean): void }) {
+  const revision = doc.review?.revision ?? 0;
+  const [status, setStatus] = useState<ReviewStatus | null>(null);
+  const [busy, setBusy] = useState('');
+  const [error, setError] = useState('');
+  const choice = useEngine({ tools: false });
+  const load = useCallback(() => planApi.specialists(doc.id).then(setStatus).catch(e => setError((e as Error).message)), [doc.id]);
+  useEffect(() => { load(); }, [load, revision]);
+  useEffect(() => {
+    if (!status?.regenerating) return;
+    const t = setInterval(load, 4000);
+    return () => clearInterval(t);
+  }, [status?.regenerating, load]);
+  const notes = status ? readyNotes(status.reviews).reduce((n, ready) => n + ready.notes.length, 0) : 0, sets = unfitted(doc);
+  const pending = status?.regenerations[0] && !status.regenerations[0].kept && !status.regenerations[0].discarded ? 1 : 0;
+  useEffect(() => { onStatus?.(notes + sets.length + pending, !!status?.regenerating); }, [notes, sets.length, pending, status?.regenerating]);
+  const engine = () => ({ engine: choice.engine as typeof ENGINES[number], model: choice.model, ...(choice.effort && { effort: choice.effort }) });
+  const act = async (key: string, work: () => Promise<unknown>, refresh = false) => {
+    setBusy(key); setError('');
+    try { await work(); if (refresh) onRefresh(); await load(); } catch (e) { setError((e as Error).message); await load(); } finally { setBusy(''); }
+  };
+  return <div className="specialists">
+    {!!sets.length && <p className="hint changed">{sets.map(set => `${set.title} now plays “${playing(set).label}”`).join(' · ')}{tr(': the rest of the plan was written around another version. Regenerate it so later scenes follow from it (the instruction is written in below).')}</p>}
+    {notes > 0 && <p className="hint changed">{tr('{n} accepted notes are not in the plan yet: they change nothing, the voice-over included, until the plan is regenerated from them and the result is kept.', { n: notes })}</p>}
+    {!sets.length && !notes && !pending && <p className="hint">{tr('Nothing asks for it: no accepted notes waiting, and every version playing is one the plan was written around.')}</p>}
+    <EngineNote choice={choice} engines={ENGINES} />
+    {status && <Regenerate doc={doc} status={status} choice={choice} busy={!!busy} initial={fitInstruction(doc)}
+      onRun={extra => act('regenerate', () => planApi.regenerate(doc.id, { ...engine(), ...(extra.trim() && { extra }) }))}
+      onKeep={r => act(r.id, () => planApi.keepRegeneration(doc.id, r.id, revision), true)}
+      onDiscard={r => act(r.id, () => planApi.discardRegeneration(doc.id, r.id))} />}
+    {error && <p className="error" role="alert">{error}</p>}
+  </div>;
+}
+
 interface Props {
   doc: StoryboardDoc;
   onRefresh(): void;
@@ -299,6 +348,8 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const choice = useEngine({ tools: false });
+  // The educator and the story editor may check facts on the web: as the brief asks, or for this run.
+  const [research, setResearch] = useState(!!doc.brief?.research);
 
   const load = useCallback(() => planApi.specialists(doc.id).then(setStatus).catch(e => setError((e as Error).message)), [doc.id]);
   useEffect(() => { load(); }, [load, revision]);
@@ -316,9 +367,14 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
   const run = async (kind?: SpecialistKind) => {
     setError('');
     try {
-      await planApi.runSpecialists(doc.id, { ...(kind && { kind }), engine: choice.engine as typeof ENGINES[number], model: choice.model, ...(choice.effort && { effort: choice.effort }) });
+      await planApi.runSpecialists(doc.id, { ...(kind && { kind }), engine: choice.engine as typeof ENGINES[number], model: choice.model, ...(choice.effort && { effort: choice.effort }), ...(research && choice.engine === 'claude' && { research: true }) });
       await load();
     } catch (e) { setError((e as Error).message); }
+  };
+  const tryAsVersion = async (review: SpecialistReview, p: SpecialistProposal) => {
+    setBusy(`${review.id}/${p.id}`); setError('');
+    try { await planApi.proposalAsVersion(doc.id, review.id, p.id); onRefresh(); await load(); }
+    catch (e) { setError((e as Error).message); await load(); } finally { setBusy(''); }
   };
   const settle = async (review: SpecialistReview, p: SpecialistProposal, keep: boolean) => {
     setBusy(`${review.id}/${p.id}`); setError('');
@@ -347,6 +403,8 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
 
   const noteReviews = SPECIALISTS.filter(writesNotes).flatMap(k => latest(k) ?? []);
   const openNotes = noteReviews.reduce((n, r) => n + (r.notes?.filter(noteOpen).length ?? 0), 0);
+  // Accepted is not applied: until the plan is regenerated from them, accepted notes change nothing, voice included.
+  const unapplied = status ? readyNotes(status.reviews).reduce((n, ready) => n + ready.notes.length, 0) : 0;
 
   useEffect(() => { onStatus?.({ running: running.length + (regenerating ? 1 : 0), waiting }); }, [running.length, regenerating, waiting]);
 
@@ -355,14 +413,17 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
       <div className="specialists-state">
         <span className="state">{running.length ? `${running.map(k => SPECIALIST_LABEL[k]).join(' and ')} reviewing…` : waiting ? `${waiting} waiting for you` : status?.reviews.length ? tr('Nothing waiting') : tr('Not reviewed yet')}</span>
       </div>
-      <p className="hint">{tr('Seven reviewers, each run only when you ask. Three own a part of the video and propose the smallest edit, kept only when you keep it, as one revision: the opening (the first scene), the connections (each cut between scenes) and the closing (the last scene). Four read the whole plan, each through one lens, and write notes with a fix: the learning design (what the viewer will be able to do, and what in the plan builds it), the narration (the words, as heard), the visuals (what is seen at each sentence) and the educator (facts, misconceptions, objectives, scope and pacing). Accept the notes you agree with, then regenerate the plan from them and keep the result once you have seen it. Their craft is in library/learning/skills.')}</p>
+      <p className="hint">{tr('Eight reviewers, each run only when you ask. Three own a part of the video and propose the smallest edit, kept only when you keep it, as one revision: the opening (the first scene), the connections (each cut between scenes) and the closing (the last scene). Five read the whole plan, each through one lens, and write notes with a fix: the learning design (what the viewer will be able to do, and what in the plan builds it), the story editor (whether a viewer stays and trusts it: the hook, the build and its payoff, a voice that sounds like a person, fairness, the brief\'s shape), the narration (the words, as heard), the visuals (what is seen at each sentence) and the educator (facts, misconceptions, objectives, scope and pacing). Accept the notes you agree with, then regenerate the plan from them and keep the result once you have seen it: accepted notes change nothing until then. Their craft is in library/learning/skills.')}</p>
       <EngineNote choice={choice} engines={ENGINES} />
       <div className="actions">
-        <button className="go" disabled={!usable || running.length === SPECIALISTS.length} onClick={() => run()}>{status?.reviews.length ? tr('Review with all seven again') : tr('Review with all seven')}</button>
+        <button className="go" disabled={!usable || running.length === SPECIALISTS.length} onClick={() => run()}>{status?.reviews.length ? tr('Review with all eight again') : tr('Review with all eight')}</button>
         <span className="hint">{usable ? `${ENGINE_LABEL[choice.engine]} ${choice.model}; each reads the whole plan, a few minutes.` : tr('Specialists run on Claude or Codex.')}</span>
+        {choice.engine === 'claude' && <label className="check" title={tr('The educator and the story editor search and read sources for every fact that can change or be disputed, and cite them in their notes. Slower, and a little more expensive.')}>
+          <input type="checkbox" checked={research} onChange={e => setResearch(e.target.checked)} /> {tr('Check facts on the web')}</label>}
         {openNotes > 0 && <button className="quiet" disabled={!!busy} onClick={() => acceptAll('accept-all', noteReviews)}
           title={tr('Accept every note no one has decided on yet, from the latest review of each reviewer')}>{busy === 'accept-all' ? tr('Accepting…') : tr('Accept all {n} open notes', { n: openNotes })}</button>}
       </div>
+      {unapplied > 0 && <p className="hint changed">{tr('{n} accepted notes are not in the plan yet: they change nothing, the voice-over included, until the plan is regenerated from them (Regenerate the plan, below) and the result is kept.', { n: unapplied })}</p>}
 
       {SPECIALISTS.map(kind => {
         const review = latest(kind), earlier = status?.reviews.filter(r => r.kind === kind).slice(1) ?? [], fail = status?.failed[kind];
@@ -404,7 +465,8 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
               )}
               {review.proposals.map(p => (
                 <Proposal key={p.id} doc={doc} review={review} p={p} name={name} onSeek={seek} busy={!!busy}
-                  onKeep={() => settle(review, p, true)} onDiscard={() => settle(review, p, false)} />
+                  onKeep={() => settle(review, p, true)} onDiscard={() => settle(review, p, false)}
+                  {...((review.kind === 'opening' || review.kind === 'closing') && { onVersion: () => tryAsVersion(review, p) })} />
               ))}
               {!review.proposals.length && <p className="hint">{tr('No changes proposed.')}</p>}
               {!!review.unusable?.length && <details><summary className="hint">{review.unusable.length} {tr('thing')}{review.unusable.length === 1 ? '' : 's'} {tr('it proposed could not be used')}</summary><ul className="hint">{review.unusable.map(u => <li key={u}>{u}</li>)}</ul></details>}

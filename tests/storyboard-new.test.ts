@@ -119,7 +119,7 @@ test('the job sends an unusable reply back once with what was wrong, then saves 
   assert.equal(board.source, 'Written from a prompt on the storyboard page');
 });
 
-// A plan in the planner's form, `words` spoken words a scene: three scenes of 48 run 64.5 s as a plan is timed.
+// A plan in the planner's form, `words` spoken words a scene: three scenes of 48 run 63 s as a plan is timed.
 const sized = (title: string, words: number) => ({
   title, entities: [{ id: 'thing', name: 'Thing', means: 'what it is about' }],
   chapters: [{ id: 'main', name: 'Main', title: 'Main' }], categories: { step: { label: 'Step', color: '#8E9AA6' } },
@@ -129,10 +129,10 @@ const sized = (title: string, words: number) => ({
     narration: [`${Array.from({ length: words }, () => 'word').join(' ')}.`], beats: [{ says: 0, shows: 'It happens', attend: 'thing' }], type: [], sfx: [], keep: [],
   })),
 });
-const LENGTH_IDS = ['zz-length-cut-to-fit', 'zz-length-never-fits'];
+const LENGTH_IDS = ['zz-length-cut-to-fit', 'zz-length-never-fits', 'zz-length-closest'];
 after(() => Promise.all(LENGTH_IDS.flatMap(id => [path.join(STORYBOARDS_DIR, `${id}.json`), path.join(STORYBOARDS_DIR, 'revisions', `${id}.json`)]).map(f => rm(f, { force: true }))));
 
-test('the job sends a plan that runs past the length asked for back to be cut, and keeps the shortest when none fits', async () => {
+test('the job sends a plan off the length asked for back to be cut or filled, and keeps the closest when none fits', async () => {
   const run = async (title: string, words: number[]) => {
     const seen: ChatRequest[] = [];
     const client: ChatClient = {
@@ -145,17 +145,24 @@ test('the job sends a plan that runs past the length asked for back to be cut, a
     for (let i = 0; i < 100 && boardJobStatus().job; i++) await new Promise(r => setTimeout(r, 20));
     return { seen, done: boardJobStatus().last! };
   };
-  // 94.5 s for the minute asked is sent back; 64.5 s is inside the 15% allowed and saved.
+  // 93 s for the minute asked is sent back; 63 s is inside the 15% over and 10% short allowed, and saved.
   const cut = await run('ZZ Length cut to fit', [72, 48]);
   assert.equal(cut.done.error, undefined);
   assert.equal(cut.seen.length, 2);
-  assert.match(cut.seen[1].messages.at(-1)!.content, /runs 1:34 as it is timed, and the brief asks for 1:00: it is 35 seconds too long/);
-  assert.deepEqual([cut.done.name, cut.done.duration], [LENGTH_IDS[0], 64.5]);
-  assert.equal((await readStoryboard(LENGTH_IDS[0])).duration, 64.5);
+  assert.match(cut.seen[1].messages.at(-1)!.content, /runs 1:33 as it is timed, and the brief asks for 1:00: it is 33 seconds too long/);
+  assert.deepEqual([cut.done.name, cut.done.duration], [LENGTH_IDS[0], 63]);
+  assert.equal((await readStoryboard(LENGTH_IDS[0])).duration, 63);
 
-  // Never inside it: after the last try the shortest plan written is the one saved, not the last.
+  // Never inside it: after the last try the plan written closest to the length is the one saved, not the last.
   const never = await run('ZZ Length never fits', [72, 60, 66]);
   assert.equal(never.done.error, undefined);
   assert.equal(never.seen.length, 3);
-  assert.deepEqual([never.done.name, never.done.duration], [LENGTH_IDS[1], 79.5]);
+  assert.deepEqual([never.done.name, never.done.duration], [LENGTH_IDS[1], 78]);
+
+  // Short counts too: 15 s is sent back to be filled, and of 15, 93 and 33 s the closest to a minute is kept,
+  // not the shortest.
+  const closest = await run('ZZ Length closest', [10, 72, 24]);
+  // The turns share one message list: the reply to the first plan is its fourth message.
+  assert.match(closest.seen[1].messages[3].content, /runs 0:15 as it is timed, and the brief asks for 1:00: it is 45 seconds short/);
+  assert.deepEqual([closest.done.name, closest.done.duration], [LENGTH_IDS[2], 33]);
 });

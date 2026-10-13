@@ -11,7 +11,7 @@ import type { VideoFile, VideoRequest } from '../src/voice/api.ts';
 import { boardVoiceScript } from '../src/storyboard/narration.ts';
 import { voiceTrackMatches } from '../src/storyboard/voice-timing.ts';
 import { wordsOnTimeline } from '../src/editor/program.ts';
-import { subtitleCues, toSrt } from '../src/voice/subtitles.ts';
+import { subtitleCues, toSrt, type Cue } from '../src/voice/subtitles.ts';
 import { analyseBoard } from './audio-analysis.ts';
 import { currentProgram } from './cut-program.ts';
 import { mixProgram } from './mixdown.ts';
@@ -58,7 +58,21 @@ export function ffmpegMissing(): Promise<string | null> {
   });
 }
 
-export async function startVideo(request: VideoRequest): Promise<{ id: string }> {
+/**
+ * The voice-over's lines as subtitles, from `from` (0) to `to`: the script as written ("1016"), not as it was spoken
+ * ("one thousand sixteen"), each line timed by its words where the analysis has them, as the cut plays them.
+ */
+async function scriptCues(board: string, cut: Awaited<ReturnType<typeof currentProgram>>, from: number, to: number): Promise<Cue[]> {
+  let written = new Map<string, string>();
+  try { written = new Map(boardVoiceScript(cut.doc).clips.map(c => [c.id, c.text])); } catch { /* the spoken text will do */ }
+  const analysis = await analyseBoard(board).catch(() => null), spoken = new Map(cut.voice?.clips.map(c => [c.id, c.text]));
+  return subtitleCues(cut.program.clips.map(c => {
+    const text = written.get(c.clip) ?? spoken.get(c.clip) ?? '', words = analysis?.clips[c.clip]?.words;
+    return { start: c.start, seconds: c.length, text, words: words && text.split(/\s+/).filter(Boolean).length === words.length ? wordsOnTimeline(cut.program, c.clip, words) : null };
+  }), from, to);
+}
+
+export async function startVideo(request: VideoRequest): Promise<{ id: string; cues?: Cue[] }> {
   for (const s of sessions.values()) if (Date.now() - s.touched > IDLE_MS) await drop(s);
   if (sessions.size) throw fail(409, 'A video is already being exported. Wait for it or cancel it.');
   const { width, height, fps, from, to } = request;
@@ -76,13 +90,19 @@ export async function startVideo(request: VideoRequest): Promise<{ id: string }>
     if (request.effects && !cut.program.effects.some(e => e.start >= from && e.start < to)) throw fail(400, 'Generate or upload sound effects in this export range before exporting with them.');
     programKey = cut.key;
   }
+  // A review copy burns the narration into the picture: timed as the voice-over speaks it, when it is current.
+  let cues: Cue[] | undefined;
+  if (request.review) {
+    const cut = await currentProgram(request.board, doc).catch(() => null);
+    if (cut && cut.program.clips.length && voiceTrackMatches(doc, cut.voice, { settings: false })) cues = await scriptCues(request.board, cut, from, to);
+  }
   const missing = await ffmpegMissing();
   if (missing) throw fail(503, missing);
   const dir = await mkdtemp(path.join(os.tmpdir(), 'cs-motion-video-'));
   const video = path.join(dir, 'video.h264');
   const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
   sessions.set(id, { id, request, dir, video, stream: createWriteStream(video), bytes: 0, touched: Date.now(), boardVersion: JSON.stringify(doc), programKey });
-  return { id };
+  return { id, ...(cues && { cues }) };
 }
 
 function session(id: string) {
@@ -144,15 +164,7 @@ export async function finishVideo(id: string): Promise<VideoFile> {
         inputIndex++;
       }
       if (r.subtitles && cut.program.clips.length) {
-        // The subtitles show the script as written ("1016"), not as it was spoken ("one thousand sixteen"), each line
-        // timed by its words where the analysis has them, as the cut plays them.
-        let written = new Map<string, string>();
-        try { written = new Map(boardVoiceScript(cut.doc).clips.map(c => [c.id, c.text])); } catch { /* the spoken text will do */ }
-        const analysis = await analyseBoard(r.board).catch(() => null), spoken = new Map(cut.voice?.clips.map(c => [c.id, c.text]));
-        const cues = subtitleCues(cut.program.clips.map(c => {
-          const text = written.get(c.clip) ?? spoken.get(c.clip) ?? '', words = analysis?.clips[c.clip]?.words;
-          return { start: c.start, seconds: c.length, text, words: words && text.split(/\s+/).filter(Boolean).length === words.length ? wordsOnTimeline(cut.program, c.clip, words) : null };
-        }), r.from, r.to);
+        const cues = await scriptCues(r.board, cut, r.from, r.to);
         if (cues.length) {
           srt = `${name}.srt`;
           await writeFile(path.join(VIDEO_DIR, srt), toSrt(cues));

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { providersApi, type AuthSessionState, type ProviderStatus } from '../agents/providers.ts';
 import { tr } from '../i18n/index.ts';
 
@@ -24,6 +25,11 @@ export function ProviderAuthModal({
   const [showManual, setShowManual] = useState(false);
   const terminalRef = useRef<HTMLPreElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  // Callers pass a fresh onSuccess each render; keeping it out of the effect's dependencies stops a re-render
+  // (a status refresh when the tab regains focus) from starting another sign-in, which opens another browser
+  // window, which refocuses the tab, and so on.
+  const onSuccessRef = useRef(onSuccess);
+  onSuccessRef.current = onSuccess;
 
   // Auto-scroll terminal output to bottom
   useEffect(() => {
@@ -37,6 +43,8 @@ export function ProviderAuthModal({
     let cancelled = false;
     let sse: EventSource | null = null;
     let pollTimer: NodeJS.Timeout | null = null;
+    let succeeded = false;
+    const succeed = () => { if (!succeeded) { succeeded = true; onSuccessRef.current?.(); } };
 
     providersApi.startAuth(id).then(
       init => {
@@ -52,7 +60,7 @@ export function ProviderAuthModal({
               const state = JSON.parse(e.data) as AuthSessionState;
               setSession(state);
               if (state.status === 'done') {
-                onSuccess?.();
+                succeed();
               }
             } catch { /* ignore parse error */ }
           };
@@ -71,7 +79,7 @@ export function ProviderAuthModal({
                 if (s && !cancelled) {
                   setSession(s);
                   if (s.status === 'done') {
-                    onSuccess?.();
+                    succeed();
                     if (pollTimer) clearInterval(pollTimer);
                   }
                 }
@@ -85,7 +93,7 @@ export function ProviderAuthModal({
             if (s && !cancelled) {
               setSession(s);
               if (s.status === 'done') {
-                onSuccess?.();
+                succeed();
                 if (pollTimer) clearInterval(pollTimer);
               }
             }
@@ -108,7 +116,7 @@ export function ProviderAuthModal({
       if (sse) sse.close();
       if (pollTimer) clearInterval(pollTimer);
     };
-  }, [id, onSuccess]);
+  }, [id]);
 
   // Focus input automatically when prompt asks for input
   useEffect(() => {
@@ -147,7 +155,9 @@ export function ProviderAuthModal({
   const isDone = session?.status === 'done';
   const isError = session?.status === 'error';
 
-  return (
+  // Portalled to <body>: the sign-in buttons sit inside the top bar's menus, whose styles would otherwise
+  // make the fixed backdrop position against them instead of the window.
+  return createPortal(
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal provider-auth-modal" onClick={e => e.stopPropagation()}>
         <header className="auth-header">
@@ -260,6 +270,7 @@ export function ProviderAuthModal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

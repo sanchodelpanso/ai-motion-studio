@@ -56,7 +56,8 @@ export interface MockScene { objects: MockObject[]; steps: MockStep[] }
 
 const W = 1600, H = 900;
 const ID = /^[a-z][a-z0-9_-]{0,31}$/;
-const MAX_OBJECTS = 40, MAX_STEPS = 120, MAX_TEXT = 80, MAX_CELLS = 40;
+// Text is as long as a type cue can be: a label too wide for the frame is set smaller rather than refused.
+const MAX_OBJECTS = 40, MAX_STEPS = 120, MAX_TEXT = 160, MAX_CELLS = 40;
 const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const pair = (v: unknown): v is [number, number] => Array.isArray(v) && v.length === 2 && v.every(finite);
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -132,6 +133,8 @@ export interface MockCheck {
   warnings: string[];
   /** What to send back once and keep as issues if it stays: overlaps, things that do not say what they stand for. */
   layout: string[];
+  /** What was put right without asking: a label set smaller, a thing moved back onto the frame, a move dropped. */
+  fixed: string[];
 }
 
 /** A thing on the frame at some moment, as the box it takes up: a shape, or words. */
@@ -237,11 +240,41 @@ export function layoutProblems(plan: MockScene, d: number): string[] {
   return [...found.values()].slice(0, 6);
 }
 
+/**
+ * Puts right, in place, what a model cannot see when it places type: a label (or a number) too wide for title safe is
+ * set smaller, the longest words it is ever set to included, and a thing that runs a little off the frame is moved
+ * back into title safe. Each fix is said in `fixed`. What is bigger than the frame stays, to be refused.
+ */
+function fitToFrame(objects: MockObject[], steps: unknown[], fixed: string[]) {
+  const safeW = W - 160, safeH = H - 90;
+  for (const o of objects) {
+    if (o.kind !== 'label' && o.kind !== 'number') continue;
+    const sets = steps.flatMap(st => Array.isArray(st) && st[1] === 'set' && st[2] === o.id && st[3] && typeof st[3] === 'object' ? [(st[3] as Record<string, unknown>).text ?? (st[3] as Record<string, unknown>).value] : []);
+    const longest = Math.max(...[o.kind === 'number' ? o.value : o.text, ...sets].map(v => typeof v === 'string' || finite(v) ? String(v).length : 0), 1);
+    const size = o.font ?? (o.kind === 'number' ? 64 : 40);
+    if (longest * size * 0.58 <= safeW) continue;
+    const font = Math.max(14, Math.floor(safeW / (longest * 0.58)));
+    if (font >= size) continue;
+    o.font = font;
+    fixed.push(`${o.id} was set at ${font} px, not ${size} px, to fit its ${longest} characters on the frame.`);
+  }
+  for (const o of objects) {
+    if (o.kind === 'arrow' || !pair(o.at)) continue;
+    const b = bounds(o);
+    if (!b || (b[0] >= 0 && b[1] >= 0 && b[2] <= W && b[3] <= H) || b[2] - b[0] > safeW || b[3] - b[1] > safeH) continue;
+    // Shift it the least that brings it into title safe, keeping its size.
+    const dx = b[0] < 80 ? 80 - b[0] : b[2] > W - 80 ? W - 80 - b[2] : 0, dy = b[1] < 45 ? 45 - b[1] : b[3] > H - 45 ? H - 45 - b[3] : 0;
+    const was = o.at;
+    o.at = [r1(was[0] + dx), r1(was[1] + dy)];
+    fixed.push(`${o.id} ran off the frame and was moved from [${was.join(', ')}] to [${o.at.join(', ')}].`);
+  }
+}
+
 /** A model's plan for scene `scene`, checked: what stops it being drawn, and what is merely off. */
 export function checkMockScene(raw: unknown, scene: StoryScene, legend: StoryboardDoc['legend']): MockCheck {
-  const errors: string[] = [], warnings: string[] = [], d = durationOf(scene);
+  const errors: string[] = [], warnings: string[] = [], fixed: string[] = [], d = durationOf(scene);
   const r = raw as Partial<MockScene>;
-  if (!r || typeof r !== 'object' || !Array.isArray(r.objects) || !Array.isArray(r.steps)) return { errors: ['A scene is {"objects": [...], "steps": [...]}.'], warnings, layout: [] };
+  if (!r || typeof r !== 'object' || !Array.isArray(r.objects) || !Array.isArray(r.steps)) return { errors: ['A scene is {"objects": [...], "steps": [...]}.'], warnings, layout: [], fixed: [] };
   if (!r.objects.length || r.objects.length > MAX_OBJECTS) errors.push(`Give 1 to ${MAX_OBJECTS} objects.`);
   if (r.steps.length > MAX_STEPS) errors.push(`Give at most ${MAX_STEPS} steps.`);
   const seen = new Set<string>();
@@ -260,15 +293,17 @@ export function checkMockScene(raw: unknown, scene: StoryScene, legend: Storyboa
     if (o.tone !== undefined && (typeof o.tone !== 'string' || !toneColour(o.tone, legend))) errors.push(`${at}.tone "${o.tone}" is not a meaning of the colour language (${tonesHint(legend)}).`);
     if (o.kind === 'cells' && !(Array.isArray(o.items) && o.items.length && o.items.length <= MAX_CELLS && o.items.every(v => typeof v === 'string' && v.length <= 16))) errors.push(`${at}.items must be 1 to ${MAX_CELLS} cell values, each text of at most 16 characters.`);
     if (o.kind === 'cells' && o.columns !== undefined && !(Number.isInteger(o.columns) && o.columns > 0)) errors.push(`${at}.columns must be a whole number.`);
-    if ((o.kind === 'box' || o.kind === 'label') && !(typeof o.text === 'string' && o.text.trim())) errors.push(`${at} needs its text.`);
+    // A box without words is a plain shape: a bar, or a line drawn as a thin one.
+    if (o.kind === 'label' && !(typeof o.text === 'string' && o.text.trim())) errors.push(`${at} needs its text: a shape without words is a box.`);
     if (o.kind === 'number' && !finite(o.value)) errors.push(`${at}.value must be a number.`);
     if (o.kind === 'icon' && !MOCK_ICONS.includes(o.icon as MockIcon)) errors.push(`${at}.icon must be one of ${MOCK_ICONS.join(', ')}.`);
     if (o.kind === 'plot' && !(Array.isArray(o.points) && o.points.length >= 2 && o.points.length <= 60 && o.points.every(p => pair(p) && p.every(v => v >= 0 && v <= 1)))) errors.push(`${at}.points must be 2 to 60 [x, y] pairs, each from 0 to 1.`);
     if (o.means !== undefined && (typeof o.means !== 'string' || o.means.length > MAX_TEXT)) errors.push(`${at}.means is what it stands for, in at most ${MAX_TEXT} characters.`);
     if (o.on !== undefined && (typeof o.on !== 'string' || o.on === o.id)) errors.push(`${at}.on names another object it sits on.`);
-    objects.push(o as MockObject);
+    objects.push({ ...o } as MockObject);
   });
   const plan: MockScene = { objects, steps: [] };
+  fitToFrame(objects, Array.isArray(r.steps) ? r.steps : [], fixed);
   for (const o of objects) {
     if (o.on !== undefined && !objects.some(x => x.id === o.on)) errors.push(`${o.id}.on: there is no object "${o.on}".`);
     if (o.kind === 'arrow') {
@@ -297,7 +332,8 @@ export function checkMockScene(raw: unknown, scene: StoryScene, legend: Storyboa
     if (target.pointer && verb !== 'hide') return void errors.push(`${label}: the pointer is only hidden; point it with "point" at an object or a cell.`);
     if ((verb === 'show' || verb === 'move' || verb === 'count') && target.cell !== undefined) return void errors.push(`${label}: ${verb} takes a whole object, not a cell.`);
     if (verb === 'move' && !(pair(a.to) && a.to[0] >= 0 && a.to[0] <= W && a.to[1] >= 0 && a.to[1] <= H)) errors.push(`${label}: move needs {"to": [x, y]} on the frame.`);
-    if (verb === 'move' && target.object?.kind === 'arrow') errors.push(`${label}: an arrow follows its ends; move them instead.`);
+    // An arrow follows its ends: moving it means nothing, so the step is dropped.
+    if (verb === 'move' && target.object?.kind === 'arrow') return void fixed.push(`${label} was dropped: an arrow follows its ends; move them instead.`);
     if (verb === 'set' && !((typeof a.text === 'string' && a.text.length <= MAX_TEXT) || finite(a.value))) errors.push(`${label}: set needs {"text": "…"} or {"value": n}.`);
     if (verb === 'count' && !(target.object?.kind === 'number' && finite(a.to))) errors.push(`${label}: count needs a number object and {"to": n}.`);
     if (verb === 'highlight' && a.tone !== undefined && !(typeof a.tone === 'string' && toneColour(a.tone, legend))) errors.push(`${label}: tone "${String(a.tone)}" is not a meaning of the colour language (${tonesHint(legend)}).`);
@@ -312,9 +348,9 @@ export function checkMockScene(raw: unknown, scene: StoryScene, legend: Storyboa
   if (never.length) warnings.push(`Never shown, so never seen: ${never.join(', ')}.`);
   const missed = beatsOf(scene).filter(([t]) => !plan.steps.some(s => Math.abs(s[0] - t) <= 1.2)).map(([t, what]) => `${t.toFixed(1)} s ${what}`);
   if (missed.length) warnings.push(`No step lands on these beats: ${missed.slice(0, 4).join('; ')}.`);
-  if (errors.length) return { errors, warnings, layout: [] };
+  if (errors.length) return { errors, warnings, layout: [], fixed };
   const unsaid = objects.filter(o => o.kind !== 'arrow' && !o.means?.trim()).map(o => o.id);
-  return { plan, errors, warnings, layout: [...(unsaid.length ? [`Say what each thing stands for, in "means": ${unsaid.join(', ')}.`] : []), ...layoutProblems(plan, d)] };
+  return { plan, errors, warnings, fixed, layout: [...(unsaid.length ? [`Say what each thing stands for, in "means": ${unsaid.join(', ')}.`] : []), ...layoutProblems(plan, d)] };
 }
 
 /** The style every sketched scene is drawn in: plain greys, the colour language the only colour. */
@@ -510,11 +546,11 @@ THE FRAME
 - Leave room: things should not overlap unless one sits inside another (cells inside a group).
 
 OBJECTS (each has an id: lowercase letters, digits, - and _, and "means": what it stands for in the explanation, in a few words, such as "the array's six values" or "the index being read". A look produced later depicts each thing its own way from this.)
-- box: {"id", "kind": "box", "means", "at": [x, y], "text", "size"?: [w, h]}: a labelled box (default about 104 high, as wide as its text).
+- box: {"id", "kind": "box", "means", "at": [x, y], "text"?, "size"?: [w, h]}: a labelled box (default about 104 high, as wide as its text). Without "text" it is a plain shape: a line or a bar is a thin box, such as "size": [1200, 6].
 - cells: {"id", "kind": "cells", "means", "at": [x, y], "items": ["7", "3", …], "index"?: true, "columns"?: n, "size"?: [w, h] of one cell}: a row (or grid) of cells; "index" numbers them from 0 underneath. Each cell is a target of its own: "cells.0", "cells.1", …
 - label: {"id", "kind": "label", "means", "at": [x, y], "text", "font"?: px}: words on their own: a name, a formula, a key term.
 - number: {"id", "kind": "number", "means", "at": [x, y], "value", "font"?: px}: a number that can count.
-- arrow: {"id", "kind": "arrow", "from": "id or cells.n", "to": "id or cells.n", "text"?}: drawn between two things, and follows them when they move.
+- arrow: {"id", "kind": "arrow", "from": "id or cells.n", "to": "id or cells.n", "text"?}: drawn between two things, and follows them when they move. Never move an arrow: move its ends.
 - group: {"id", "kind": "group", "means", "at": [x, y], "size": [w, h], "text"?}: a dashed frame around things that belong together, titled.
 - icon: {"id", "kind": "icon", "means", "at": [x, y], "icon": one of ${MOCK_ICONS.join(', ')}, "text"?: caption, "size"?: [w, h]}.
 - plot: {"id", "kind": "plot", "means", "at": [x, y], "size": [w, h], "points": [[x, y], …] from 0 to 1, "line"?: true, "text"?: caption}.
@@ -530,6 +566,7 @@ STEPS: [seconds into the scene, verb, target, {arguments}?], in time order
 - count: {"to": n, "dur"?: seconds}: counts a number to n.
 
 LAYOUT
+- Type is about 0.58 × its font size wide per character: 40 characters at 40 px is about 930 px. Set a long label smaller ("font") so it fits title safe; never shorten the words of a type cue.
 - Every label, number and sign has clear space of its own, and so does every shape: nothing overlaps anything else unless it is meant to sit on it. Then say so on the thing that sits: "on": "<id of what it sits on>" (a badge on a box, a value on a plot). Things inside a group need no "on".
 - Space is checked as the scene plays, at every moment things have settled. Something passing through (a request that flies into a box and on, or fades as it arrives) is motion, not an overlap; something that stays where another thing is, is. Overlaps are sent back.
 

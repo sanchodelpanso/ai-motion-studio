@@ -1,7 +1,7 @@
 // The production voice: ElevenLabs text to speech with character timings (docs/editor-implementation-plan.md, ED-16).
 // One request per sentence, the neighbouring sentences sent along so the intonation joins up. Every sentence spoken
 // is kept in a content-addressed cache, so the same words, voice, settings and take never cost characters twice.
-// The API key stays in this process (ELEVENLABS_API_KEY), as for music and effects in tools/sound.ts.
+// The API key stays in this process (Settings, or ELEVENLABS_API_KEY; tools/api-keys.ts), as for music and effects in tools/sound.ts.
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
@@ -10,10 +10,11 @@ import path from 'node:path';
 import { ELEVEN_SPEED, elevenKey, type ElevenSettings } from '../src/voice/engines.ts';
 import { shiftAlignment, type CharacterAlignment } from '../src/voice/alignment.ts';
 import type { ElevenQuota, ElevenVoice } from '../src/voice/api.ts';
+import { apiKey } from './api-keys.ts';
 import { decodeWav, encodeWav, fromPcm16, trimEdges } from './wav.ts';
 
 const API = 'https://api.elevenlabs.io';
-export const elevenProblems = () => process.env.ELEVENLABS_API_KEY ? [] : [{ message: 'Set ELEVENLABS_API_KEY in the server environment to voice with ElevenLabs.' }];
+export const elevenProblems = () => apiKey('elevenlabs') ? [] : [{ message: 'Add your ElevenLabs API key in Settings (⚙) to voice with ElevenLabs.' }];
 
 // Swappable for tests: the network, and the wait between retries.
 let http: (url: string, init: RequestInit) => Promise<Response> = (url, init) => fetch(url, init);
@@ -24,7 +25,7 @@ const fail = (status: number, message: string) => Object.assign(new Error(messag
 
 /** One API call. A 429 or a server error is tried again, up to four times, waiting longer each time. */
 async function call(pathname: string, init: RequestInit = {}, signal?: AbortSignal): Promise<Response> {
-  const key = process.env.ELEVENLABS_API_KEY;
+  const key = apiKey('elevenlabs');
   if (!key) throw fail(503, elevenProblems()[0].message);
   for (let attempt = 0; ; attempt++) {
     if (signal?.aborted) throw Object.assign(new Error('Stopped.'), { name: 'AbortError' });
@@ -41,12 +42,25 @@ async function call(pathname: string, init: RequestInit = {}, signal?: AbortSign
   }
 }
 
+/** ": <message>" from an ElevenLabs error body ({ detail: { message } } or { detail: "…" }), or the raw text cut short. */
+export async function elevenDetail(response: Response): Promise<string> {
+  const text = await response.text().catch(() => '');
+  if (!text) return '.';
+  try {
+    const { detail } = JSON.parse(text) as { detail?: string | { message?: string } };
+    const message = typeof detail === 'string' ? detail : detail?.message;
+    if (message) return `: ${message}${response.status === 401 || /api.key/i.test(message) ? ' Check the key in Settings (⚙).' : ''}`;
+  } catch { /* not JSON */ }
+  return `: ${text.slice(0, 400)}`;
+}
+
 async function failure(response: Response, what: string): Promise<never> {
-  const detail = await response.text().catch(() => '');
-  throw fail(response.status, `ElevenLabs ${what} failed (${response.status})${detail ? `: ${detail.slice(0, 400)}` : '.'}`);
+  throw fail(response.status, `ElevenLabs ${what} failed (${response.status})${await elevenDetail(response)}`);
 }
 
 let voicesCache: { at: number; voices: ElevenVoice[] } | null = null;
+/** A new key may be a different account: its voices are listed afresh. */
+export const forgetElevenVoices = () => { voicesCache = null; };
 /** The account's voices, newest list at most ten minutes old. */
 export async function elevenVoices(): Promise<ElevenVoice[]> {
   if (voicesCache && Date.now() - voicesCache.at < 600_000) return voicesCache.voices;

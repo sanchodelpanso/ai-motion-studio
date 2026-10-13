@@ -4,7 +4,7 @@ import path from 'node:path';
 import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { VARIANT_COUNTS, MAX_ASK_CHARS, MAX_VARIANT_REFS } from '../src/storyboard/look-variants.ts';
-import { BLOCKING_AT, LOOK_PRESETS, MAX_ANIMATIC_FRAMES, MAX_BLOCKING_CHARS, MAX_KEY_FRAMES, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type AnimaticRequest, type BoardJobRequest, type BriefSuggestRequest, type Look2DRequest, type LookTestRequest, type VariantsJobRequest, type SequenceRequest, type ShotEngine, type ShotRequest } from '../src/storyboard/api.ts';
+import { BLOCKING_AT, LOOK_PRESETS, MAX_ANIMATIC_FRAMES, MAX_BLOCKING_CHARS, MAX_KEY_FRAMES, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type AnimaticRequest, type BoardJobRequest, type BriefSuggestRequest, type HookSuggestRequest, type Look2DRequest, type LookTestRequest, type VariantsJobRequest, type SequenceRequest, type ShotEngine, type ShotRequest } from '../src/storyboard/api.ts';
 import { BOARD_MINUTES } from '../src/storyboard/generate.ts';
 import { animaticJobStatus, cancelAnimaticJob, restoreAnimatic, startAnimaticJob } from './animatic-job.ts';
 import { boardJobStatus, cancelBoardJob, startBoardJob } from './storyboard-job.ts';
@@ -14,7 +14,7 @@ import { voiceJobStatus } from './voice.ts';
 import { readSceneEdit } from '../src/storyboard/edit.ts';
 import { LOOK_ID, MAX_LOOK_MOMENTS, MAX_LOOK_PICKS, MAX_NOTE_CHARS, NOTE_ID, briefErrors, checkStoryboard, durationOf, mergeStoryboard, openNotes, sameMoments, scenesIn, type LookRender, type LookVariant, type LookPick, type StoryboardDoc, type StoryboardPatch } from '../src/storyboard/types.ts';
 import { listBriefs, listProfiles, saveProfile } from './learning.ts';
-import { suggestBrief, suggestErrors } from './brief-suggest.ts';
+import { hookErrors, suggestBrief, suggestErrors, suggestHooks } from './brief-suggest.ts';
 import { listLibraryLooks } from './look-library-store.ts';
 import { cancelMockJob, mockJobStatus, saveMockScene, startMockJob } from './mock-job.ts';
 import { activityOf, during } from './activity.ts';
@@ -22,8 +22,9 @@ import { sgActivity, sgEnded } from './vite-sg.ts';
 import { cancelThumbnailJob, deleteThumbnail, startThumbnailJob, thumbnailJobStatus } from './thumbnail-job.ts';
 import { MAX_THUMBNAIL_COUNT, MAX_THUMBNAIL_PROMPT } from '../src/storyboard/thumbnail.ts';
 import { cancelLook2DJob, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, restoreLook2DScene, resumeLook2DJob, startLook2DJob, useLook2D } from './look2d-job.ts';
-import { decideNote, discardSpecialistProposal, keepSpecialistProposal, recordMisconceptions, specialistStatus, startSpecialists } from './specialist-review.ts';
+import { decideNote, discardSpecialistProposal, keepSpecialistProposal, proposalAsVersion, recordMisconceptions, specialistStatus, startSpecialists } from './specialist-review.ts';
 import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, startRegeneration } from './plan-regenerate.ts';
+import { dropVersionOn, keepVersionOn, playVersionOn, removeVersionsOn, renameVersionOn, startVersions, versionsStatus } from './scene-versions.ts';
 import { SPECIALISTS } from '../src/storyboard/specialists.ts';
 import { acceptPreparation, changeFindings, discardPreparation, editPlan, importCut, prepareForReview, readPreparationProposal, readRevisions, rewriteScene, type FindingChange } from './plan-review.ts';
 import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
@@ -96,6 +97,7 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   GET   /api/storyboards-new/profiles  the audience profiles; POST {name, knows, newTo, notes?} saves one
  *   GET   /api/storyboards-new/briefs    the example briefs the form can start from
  *   POST  /api/storyboards-new/suggest   BriefSuggestRequest: new points for the brief from what the video explains
+ *   POST  /api/storyboards-new/hooks     HookSuggestRequest: three or four ways to open the video, each a different kind
  *   POST  /api/storyboards/<name>/tags/generate   generate 100 relevant YouTube tags with the selected AI model
  *   POST  /api/storyboards/<name>/tags/score      score one tag through TubeBuddy (server-throttled)
  *   POST  /api/storyboards/<name>/edit   {revision, scene, edit, author?, note?}: change one scene of a planned board
@@ -110,11 +112,18 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *                                                   regenerated from review notes, newest first
  *   POST  /api/storyboards/<name>/specialists/run   SpecialistRun: start one specialist or all (202; the page polls)
  *   POST  /api/storyboards/<name>/specialists/keep  {review, proposal}: keep a proposal as one revision · …/discard: drop it
+ *                                                   · …/version: try an opening or closing rewrite as a version of its scene
  *   POST  /api/storyboards/<name>/specialists/note  {review, note, decision: accept|reject|reopen}: a review note
  *   POST  /api/storyboards/<name>/specialists/misconceptions  {review}: the educator's word on each misconception, as findings
  *   POST  /api/storyboards/<name>/regenerate        {engine?, model?, effort?, extra?}: regenerate the plan from the
  *                                                   accepted notes (202; saved as a proposal) · …/regenerate/keep
  *                                                   {proposal, revision}: keep it as one revision · …/regenerate/discard {proposal}
+ *   GET   /api/storyboards/<name>/versions          whether versions of a stretch are being written, and how the last run ended
+ *   POST  /api/storyboards/<name>/versions/write    VersionsRun {from, to, directions, title?, engine?, model?, effort?}:
+ *                                                   write one version of the stretch per direction (202; the page polls)
+ *   POST  /api/storyboards/<name>/versions/play     {set, version, revision}: play a version in its place (a revision)
+ *                                                   · …/keep the same: keep it, drop the others · …/drop {set, version,
+ *                                                   revision}: drop one that waits · …/rename {…, label} · …/remove {set, revision}
  *   POST  /api/storyboards/<name>/sketch     MockRequest: sketch the mock (all, some or the stale scenes)
  *   GET   /api/storyboards/<name>/sketch/status, POST …/sketch/cancel
  *   POST  /api/storyboards/<name>/sketch/plan  {scene, plan}: a scene's mock plan fixed by hand
@@ -187,6 +196,11 @@ export function storyboardApi(): Plugin {
             const body = JSON.parse(await readBody(req)) as BriefSuggestRequest, wrong = suggestErrors(body);
             if (wrong.length) return reply(res, 400, { error: wrong.join(' ') });
             return reply(res, 200, await suggestBrief(body));
+          }
+          if (url === '/api/storyboards-new/hooks' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as HookSuggestRequest, wrong = hookErrors(body);
+            if (wrong.length) return reply(res, 400, { error: wrong.join(' ') });
+            return reply(res, 200, await suggestHooks(body));
           }
           if (url.startsWith('/api/storyboards-new/presentation/picture') && req.method === 'POST') {
             // The page's scaled copy of a picture of the deck just attached, in place of the original.
@@ -325,7 +339,7 @@ export function storyboardApi(): Plugin {
           }
 
           // Reviewing a planned storyboard, and its sketch mock.
-          const sub = /^\/api\/storyboards\/([^/]+)\/(visual-review|visual-review\/cancel|edit|rewrite|revisions|activity|findings|accept|prepare|prepare\/accept|prepare\/discard|specialists|specialists\/run|specialists\/keep|specialists\/discard|specialists\/note|specialists\/misconceptions|regenerate|regenerate\/keep|regenerate\/discard|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
+          const sub = /^\/api\/storyboards\/([^/]+)\/(visual-review|visual-review\/cancel|edit|rewrite|revisions|activity|findings|accept|prepare|prepare\/accept|prepare\/discard|specialists|specialists\/run|specialists\/keep|specialists\/discard|specialists\/version|specialists\/note|specialists\/misconceptions|regenerate|regenerate\/keep|regenerate\/discard|versions|versions\/write|versions\/play|versions\/keep|versions\/drop|versions\/rename|versions\/remove|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
           if (sub) {
             const name = decodeURIComponent(sub[1]), what = sub[2];
             if (what === 'visual-review' && req.method === 'GET') return reply(res, 200, await visualReviewStatus(name));
@@ -338,6 +352,7 @@ export function storyboardApi(): Plugin {
             }
             if (what === 'prepare' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, { proposal: await readPreparationProposal(name) }); }
             if (what === 'specialists' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, { ...await specialistStatus(name), ...await regenerationStatus(name) }); }
+            if (what === 'versions' && req.method === 'GET') { storyboardPath(name); return reply(res, 200, versionsStatus(name)); }
             if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
             if (what === 'visual-review/cancel') return reply(res, 200, cancelVisualReview(name));
             if (what === 'sketch/cancel') return reply(res, 200, { ok: cancelMockJob(name) });
@@ -347,7 +362,10 @@ export function storyboardApi(): Plugin {
               const doc = await readStoryboard(name), scenes = body.scenes ?? [];
               if (!Array.isArray(scenes) || !scenes.every(id => typeof id === 'string' && doc.scenes.some(s => s.id === id))) return reply(res, 400, { error: 'scenes must be scene ids of this storyboard.' });
               if (body.direction !== undefined && (typeof body.direction !== 'string' || body.direction.length > 4000)) return reply(res, 400, { error: 'Say what to change in at most 4000 characters.' });
-              return reply(res, 202, startMockJob({ doc, ...(scenes.length && { scenes: scenes as string[] }), ...(body.stale === true && { stale: true }), ...(typeof body.direction === 'string' && body.direction.trim() && { direction: body.direction }) }));
+              // The engine chosen in the top bar; left out, the cheap default sketches.
+              if (body.engine !== undefined && (!ENGINES.includes(body.engine as ShotEngine) || typeof body.model !== 'string' || !body.model)) return reply(res, 400, { error: 'Choose an engine (ollama, claude, codex or gemini) and a model.' });
+              const engine = body.engine === undefined ? {} : { engine: body.engine as ShotEngine, model: body.model as string, ...(typeof body.effort === 'string' && body.effort && { effort: body.effort }) };
+              return reply(res, 202, startMockJob({ doc, ...engine, ...(scenes.length && { scenes: scenes as string[] }), ...(body.stale === true && { stale: true }), ...(typeof body.direction === 'string' && body.direction.trim() && { direction: body.direction }) }));
             }
             if (what === 'sketch/plan') {
               if (typeof body.scene !== 'string' || !Number.isInteger(body.revision) || typeof body.at !== 'number' || !Number.isFinite(body.at) || typeof body.hash !== 'string') return reply(res, 400, { error: 'A mock fix needs scene, revision, at and hash from the plan being edited.' });
@@ -375,7 +393,8 @@ export function storyboardApi(): Plugin {
               if ((body.kind !== undefined && !kind) || (body.engine !== undefined && !engine)) return reply(res, 400, { error: `Run ${SPECIALISTS.join(' or ')}, on claude or codex.` });
               if ([body.model, body.effort].some(v => v !== undefined && typeof v !== 'string')) return reply(res, 400, { error: 'model and effort are strings.' });
               storyboardPath(name);
-              return reply(res, 202, { started: startSpecialists(name, { ...(kind && { kind }), ...(engine && { engine }), ...(typeof body.model === 'string' && { model: body.model }), ...(typeof body.effort === 'string' && { effort: body.effort }) }) });
+              if (body.research !== undefined && typeof body.research !== 'boolean') return reply(res, 400, { error: 'research is true or false.' });
+              return reply(res, 202, { started: startSpecialists(name, { ...(kind && { kind }), ...(engine && { engine }), ...(typeof body.model === 'string' && { model: body.model }), ...(typeof body.effort === 'string' && { effort: body.effort }), ...(typeof body.research === 'boolean' && { research: body.research }) }) });
             }
             if (what === 'specialists/note') {
               const decision = (['accept', 'reject', 'reopen'] as const).find(d => d === body.decision);
@@ -395,6 +414,27 @@ export function storyboardApi(): Plugin {
               await startRegeneration(name, { ...(engine && { engine }), ...(typeof body.model === 'string' && { model: body.model }), ...(typeof body.effort === 'string' && { effort: body.effort }), ...(typeof body.extra === 'string' && { extra: body.extra }) });
               return reply(res, 202, { started: true });
             }
+            if (what === 'versions/write') {
+              const engine = body.engine === undefined ? undefined : (['claude', 'codex', 'gemini'] as const).find(e => e === body.engine);
+              if (body.engine !== undefined && !engine) return reply(res, 400, { error: 'Write versions on claude, codex or gemini.' });
+              if (typeof body.from !== 'string' || typeof body.to !== 'string' || !Array.isArray(body.directions)) return reply(res, 400, { error: 'Say the stretch by its first and last scene (from, to), and a direction for each version.' });
+              if ([body.model, body.effort, body.title].some(v => v !== undefined && typeof v !== 'string')) return reply(res, 400, { error: 'model, effort and title are strings.' });
+              return reply(res, 202, await startVersions(name, {
+                from: body.from, to: body.to, directions: body.directions as string[],
+                ...(typeof body.title === 'string' && { title: body.title }), ...(engine && { engine }),
+                ...(typeof body.model === 'string' && { model: body.model }), ...(typeof body.effort === 'string' && { effort: body.effort }),
+              }));
+            }
+            if (what === 'versions/play' || what === 'versions/keep' || what === 'versions/drop' || what === 'versions/rename' || what === 'versions/remove') {
+              if (typeof body.set !== 'string' || !Number.isInteger(body.revision) || (what !== 'versions/remove' && typeof body.version !== 'string')) return reply(res, 400, { error: 'Say which versions (set) and version, and the revision you saw them at.' });
+              const o = { set: body.set, version: body.version as string, revision: body.revision as number };
+              if (what === 'versions/play') return reply(res, 200, await playVersionOn(name, o));
+              if (what === 'versions/keep') return reply(res, 200, await keepVersionOn(name, o));
+              if (what === 'versions/drop') return reply(res, 200, await dropVersionOn(name, o));
+              if (what === 'versions/remove') return reply(res, 200, await removeVersionsOn(name, o));
+              if (typeof body.label !== 'string') return reply(res, 400, { error: 'Give the version its new name.' });
+              return reply(res, 200, await renameVersionOn(name, { ...o, label: body.label }));
+            }
             if (what === 'regenerate/keep') {
               if (typeof body.proposal !== 'string' || !Number.isInteger(body.revision)) return reply(res, 400, { error: 'Say which regenerated plan, and the revision you reviewed it at.' });
               return reply(res, 200, await keepRegeneration(name, body.proposal, body.revision as number));
@@ -403,9 +443,10 @@ export function storyboardApi(): Plugin {
               if (typeof body.proposal !== 'string') return reply(res, 400, { error: 'Say which regenerated plan.' });
               await discardRegeneration(name, body.proposal); return reply(res, 200, { ok: true });
             }
-            if (what === 'specialists/keep' || what === 'specialists/discard') {
+            if (what === 'specialists/keep' || what === 'specialists/discard' || what === 'specialists/version') {
               if (typeof body.review !== 'string' || typeof body.proposal !== 'string') return reply(res, 400, { error: 'Say which review and proposal.' });
               if (what === 'specialists/keep') return reply(res, 200, await keepSpecialistProposal(name, body.review, body.proposal));
+              if (what === 'specialists/version') return reply(res, 200, await proposalAsVersion(name, body.review, body.proposal));
               await discardSpecialistProposal(name, body.review, body.proposal); return reply(res, 200, { ok: true });
             }
             if (what === 'prepare/discard') {

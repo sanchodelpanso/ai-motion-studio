@@ -7,7 +7,7 @@ import { transitionOf } from '../src/storyboard/animatic.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { MOCK_STYLE, MOCK_SYSTEM, checkMockScene, compileMockScene, contentHash, mockPrompt, mockRepairPrompt, type MockScene } from '../src/storyboard/mock-plan.ts';
 import { staleScenes } from '../src/storyboard/staleness.ts';
-import { beatsOf, durationOf, type Animatic, type MockPlanEntry, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { beatsOf, durationOf, type Animatic, type MockDraft, type MockPlanEntry, type StoryboardDoc } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';
 import type { ClaudeEffort } from '../src/agents/claude.ts';
@@ -20,7 +20,7 @@ import { NodeGeminiClient } from './gemini-cli.ts';
 import { explainFailure } from './limits.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 
-/** What sketches by default: fast and cheap, since a scene is sketched again whenever the creator asks. */
+/** What sketches when the page names no engine: fast and cheap, since a scene is sketched again whenever the creator asks. */
 export const MOCK_ENGINE = { engine: 'claude' as ShotEngine, model: 'sonnet', effort: 'low' };
 /** Replies sent back with what was wrong before a scene is given up on. */
 const REPAIRS = 1;
@@ -29,8 +29,10 @@ const PER_CALL = 6, AT_ONCE = 2;
 
 interface Live extends MockJob { controller: AbortController; cost: number }
 
-/** A scene's sketch: its plan, the code compiled from it, and what in it still overlaps. */
-interface Sketched { plan: MockScene; code: string; issues: string[] }
+/** A scene's sketch: its plan, the code compiled from it, what in it still overlaps, and what was put right without asking. */
+interface Sketched { plan: MockScene; code: string; issues: string[]; fixed: string[] }
+/** A scene that could not be sketched: the model's last plan for it (when it sent one) and what was wrong. */
+interface Failed { raw?: unknown; errors: string[] }
 
 const jobs = new Map<string, Live>();
 const lasts = new Map<string, MockDone>();
@@ -93,9 +95,29 @@ export function startMockJob(input: MockJobInput): MockJob {
       scenes: { ...base?.scenes, ...Object.fromEntries(Object.entries(done).map(([id, d]) => [id, d.code])) },
       ...(keep ? { previous: strip(now!) } : base?.previous && { previous: base.previous }),
     };
-    const entries: Record<string, MockPlanEntry> = Object.fromEntries(Object.entries(done).map(([id, d]) => [id, { plan: d.plan, hash: contentHash(doc.scenes.find(s => s.id === id)!), at, ...(d.issues.length && { issues: d.issues }) }]));
-    return { ...board, animatic, mockPlan: { ...board.mockPlan, engine, model, effort, at, scenes: { ...board.mockPlan?.scenes, ...entries } } };
+    const entries: Record<string, MockPlanEntry> = Object.fromEntries(Object.entries(done).map(([id, d]) => [id, { plan: d.plan, hash: contentHash(doc.scenes.find(s => s.id === id)!), at, ...(d.issues.length && { issues: d.issues }), ...(d.fixed.length && { fixed: d.fixed }) }]));
+    const drafts = Object.fromEntries(Object.entries(board.mockPlan?.drafts ?? {}).filter(([id]) => !(id in done)));
+    return { ...board, animatic, mockPlan: { ...board.mockPlan, engine, model, effort, at, scenes: { ...board.mockPlan?.scenes, ...entries }, ...(Object.keys(drafts).length ? { drafts } : { drafts: undefined }) } };
   }).then(() => input.onSaved?.(doc.id));
+
+  /**
+   * Scenes given up on keep the model's last plan and what was wrong with it, so the creator can fix it by hand
+   * in the plan editor rather than start again. The sketch it had before, if any, stays as it was.
+   */
+  const keepDrafts = (failed: Record<string, Failed>) => updateStoryboard(doc.id, board => {
+    if (!board) throw new Error(`The storyboard "${doc.id}" is gone.`);
+    const at = Date.now();
+    const drafts: Record<string, MockDraft> = Object.fromEntries(Object.entries(failed).map(([id, f]) => [id, {
+      ...(f.raw !== undefined && { plan: f.raw }), errors: f.errors.slice(0, 12), hash: contentHash(doc.scenes.find(s => s.id === id)!), at, engine, model,
+    }]));
+    const mockPlan = board.mockPlan ?? { engine, model, effort, at, scenes: {} };
+    return { ...board, mockPlan: { ...mockPlan, drafts: { ...mockPlan.drafts, ...drafts } } };
+  }).then(() => input.onSaved?.(doc.id));
+
+  const giveUp = async (failed: Record<string, Failed>) => {
+    for (const [id, f] of Object.entries(failed)) current.failed.push({ scene: id, error: f.errors.slice(0, 4).join(' ') });
+    await keepDrafts(failed);
+  };
 
   /**
    * One call's scenes: planned, checked, compiled and saved. The ones that fail are sent back once, and so are the
@@ -106,7 +128,7 @@ export function startMockJob(input: MockJobInput): MockJob {
     try {
       let messages: ChatMessage[] = [{ role: 'system', content: MOCK_SYSTEM }, { role: 'user', content: mockPrompt(doc, chunk, direction) }];
       let todo = chunk;
-      const crowded: Record<string, Sketched> = {};
+      const crowded: Record<string, Sketched> = {}, last: Record<string, unknown> = {};
       for (let attempt = 0; ; attempt++) {
         const reply = await client.chat({ model, messages, signal: current.controller.signal, temperature: 0.4, numCtx: 32_768, numPredict: 16_000 });
         current.cost += reply.cost ?? 0;
@@ -120,13 +142,14 @@ export function startMockJob(input: MockJobInput): MockJob {
           if (problems[id]) continue;
           const scene = doc.scenes.find(s => s.id === id)!;
           if (!(id in planned)) { problems[id] = ['It is missing from the reply.']; continue; }
+          last[id] = planned[id];
           const check = checkMockScene(planned[id], scene, doc.legend);
           if (!check.plan) { problems[id] = check.errors; continue; }
           const code = compileMockScene(check.plan, doc.legend), d = durationOf(scene);
           // The compiler's code always runs; this catches a plan it draws wrongly before anyone sees it.
           const run = checkAnimaticCode(MOCK_STYLE, code, transitionOf(scene), d, probeTimes(d, beatsOf(scene).map(([t]) => t)));
           if (run.errors.length) { problems[id] = run.errors.map(e => `Drawing it failed: ${e}`); continue; }
-          const made = { plan: check.plan, code, issues: check.layout };
+          const made = { plan: check.plan, code, issues: check.layout, fixed: check.fixed };
           // Overlaps go back while there is a repair left; the plan is kept in case the repair is worse.
           if (check.layout.length && attempt < REPAIRS) { problems[id] = check.layout; crowded[id] = made; continue; }
           ok[id] = made;
@@ -135,7 +158,7 @@ export function startMockJob(input: MockJobInput): MockJob {
         if (attempt >= REPAIRS) for (const id of left) if (crowded[id]) { ok[id] = crowded[id]; delete problems[id]; }
         if (Object.keys(ok).length) { await save(ok); current.done.push(...Object.keys(ok)); }
         if (!Object.keys(problems).length) return;
-        if (attempt >= REPAIRS) { for (const id of Object.keys(problems)) current.failed.push({ scene: id, error: problems[id].slice(0, 2).join(' ') }); return; }
+        if (attempt >= REPAIRS) return void await giveUp(Object.fromEntries(Object.keys(problems).map(id => [id, { raw: last[id], errors: problems[id] }])));
         current.repairs++;
         messages = [...messages, { role: 'assistant', content: reply.content }, { role: 'user', content: mockRepairPrompt(Object.fromEntries(left.map(id => [id, problems[id]]))) }];
         todo = left;
@@ -149,7 +172,14 @@ export function startMockJob(input: MockJobInput): MockJob {
     const chunks: string[][] = [];
     for (let i = 0; i < ids.length; i += PER_CALL) chunks.push(ids.slice(i, i + PER_CALL));
     await Promise.all(Array.from({ length: Math.min(AT_ONCE, chunks.length) }, async () => {
-      for (let chunk = chunks.shift(); chunk; chunk = chunks.shift()) await sketch(chunk);
+      for (let chunk = chunks.shift(); chunk; chunk = chunks.shift()) {
+        // A call that fails (a limit, a timeout, the CLI) loses its own scenes, not the run: the others carry on.
+        try { await sketch(chunk); } catch (e) {
+          if (current.controller.signal.aborted) throw e;
+          const lost = chunk.filter(id => !current.done.includes(id) && !current.failed.some(f => f.scene === id));
+          await giveUp(Object.fromEntries(lost.map(id => [id, { errors: [explainFailure((e as Error).message)] }]))).catch(() => undefined);
+        }
+      }
     }));
     finish(current.done.length || !ids.length ? { ok: true } : { ok: false, error: 'No scene could be sketched.' });
   })().catch(e => finish({ ok: false, error: current.controller.signal.aborted ? 'Stopped.' : explainFailure((e as Error).message) })));
@@ -164,23 +194,27 @@ export async function saveMockScene(board: string, sceneId: string, raw: unknown
   if (!sketchable(doc)) throw fail(409, 'This board\'s animatic was drawn in code or in its look: sketch the whole board first.');
   const check = checkMockScene(raw, scene, doc.legend);
   if (!check.plan) throw fail(422, check.errors.slice(0, 6).join(' '));
-  const plan = check.plan, code = compileMockScene(plan, doc.legend), d = durationOf(scene), issues = check.layout;
+  const plan = check.plan, code = compileMockScene(plan, doc.legend), d = durationOf(scene), issues = check.layout, fixed = check.fixed;
   const run = checkAnimaticCode(MOCK_STYLE, code, transitionOf(scene), d, probeTimes(d, beatsOf(scene).map(([t]) => t)));
   if (run.errors.length) throw fail(422, `Drawing it failed: ${run.errors[0]}`);
   const saved = await updateStoryboard(board, now => {
     if (!now) throw fail(404, `No storyboard "${board}".`);
+    // A scene with no sketch yet (one the model gave up on) is given its first plan by hand: `at` is 0 then.
     const currentScene = now.scenes.find(s => s.id === sceneId), before = now.mockPlan?.scenes[sceneId];
-    if (jobs.has(board) || !sketchable(now) || !currentScene || !before || (now.review?.revision ?? 0) !== expected.revision
-      || before.at !== expected.at || before.hash !== expected.hash || contentHash(currentScene) !== expected.hash
+    if (jobs.has(board) || !sketchable(now) || !currentScene || (now.review?.revision ?? 0) !== expected.revision
+      || (before ? before.at !== expected.at || before.hash !== expected.hash : expected.at !== 0) || contentHash(currentScene) !== expected.hash
       || JSON.stringify(doc.legend) !== JSON.stringify(now.legend)) throw fail(409, 'The scene or its sketch changed. Reload the mock plan before saving your fix.');
-    if (JSON.stringify(before.plan) === JSON.stringify(plan)) return now;
-    const at = Math.max(Date.now(), before.at + 1), a = now.animatic!;
+    if (before && JSON.stringify(before.plan) === JSON.stringify(plan)) return now;
+    const at = Math.max(Date.now(), (before?.at ?? 0) + 1);
+    const a: Animatic = now.animatic ?? { style: MOCK_STYLE, kind: 'mock', compiled: true, look: '', at, engine: 'hand', model: 'hand', scenes: {} };
+    const mockPlan = now.mockPlan ?? { engine: 'hand', model: 'hand', at, scenes: {} };
+    const { [sceneId]: _, ...drafts } = mockPlan.drafts ?? {};
     // A hand fix is kept even when things in it still overlap: they show as its issues.
-    const entry: MockPlanEntry = { plan, hash: expected.hash, at, hand: true, ...(issues.length && { issues }) };
+    const entry: MockPlanEntry = { plan, hash: expected.hash, at, hand: true, ...(issues.length && { issues }), ...(fixed.length && { fixed }) };
     return {
       ...now, animatic: { ...a, scenes: { ...a.scenes, [sceneId]: code } },
-      mockPlan: { ...now.mockPlan!, at, scenes: { ...now.mockPlan!.scenes, [sceneId]: entry },
-        corrections: [...(now.mockPlan?.corrections ?? []), { scene: sceneId, revision: expected.revision, at, before: before.plan, after: plan }] },
+      mockPlan: { ...mockPlan, at, scenes: { ...mockPlan.scenes, [sceneId]: entry }, drafts: Object.keys(drafts).length ? drafts : undefined,
+        corrections: [...(mockPlan.corrections ?? []), ...(before ? [{ scene: sceneId, revision: expected.revision, at, before: before.plan, after: plan }] : [])] },
     };
   });
   return saved.doc;

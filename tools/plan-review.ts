@@ -87,7 +87,7 @@ export function editPlan(board: string, o: { parent: number; scene: string; edit
       if (!origin || origin.board !== board || origin.scene !== o.scene || origin.revision !== o.parent) throw fail(409, 'This rewrite belongs to a different board, scene or revision. Request a new rewrite.');
       const g = origin.guidance;
       if (typeof origin.note !== 'string' || !origin.note.trim() || origin.note.length > MAX_NOTE_CHARS || !g
-        || typeof g.hash !== 'string' || !['claude', 'codex', 'ollama'].includes(g.engine) || typeof g.model !== 'string'
+        || typeof g.hash !== 'string' || !['claude', 'codex', 'gemini', 'ollama'].includes(g.engine) || typeof g.model !== 'string'
         || typeof g.at !== 'number' || !Number.isFinite(g.at) || (g.effort !== undefined && typeof g.effort !== 'string')) throw fail(400, 'The rewrite is missing its guidance or original note.');
       const snapshot = await readGuidanceSnapshot(g.hash);
       if (!snapshot || snapshot.prompt !== g.prompt || JSON.stringify(snapshot.cards) !== JSON.stringify(g.cards)) throw fail(400, 'The rewrite guidance snapshot is missing or does not match.');
@@ -173,7 +173,7 @@ export function rewriteScene(board: string, sceneId: string, note: string): Prom
     let cost = 0;
     try {
       for (let attempt = 0; ; attempt++) {
-        const reply = await client.chat({ model, messages, temperature: 0.7, numCtx: planTokens(request.minutes) + 8_768, numPredict: 8_000 });
+        const reply = await client.chat({ model, messages, temperature: 0.7, numCtx: planTokens(request.minutes) + 8_768, numPredict: 8_000, research: !!doc.brief?.research });
         cost += reply.cost ?? 0;
         let errors: string[];
         try {

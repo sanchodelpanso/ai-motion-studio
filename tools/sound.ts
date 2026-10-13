@@ -5,6 +5,8 @@ import path from 'node:path';
 import type { SoundAsset, SoundEffectAsset, SoundManifest } from '../src/sound/api.ts';
 import type { SoundProvider } from '../src/sound/api.ts';
 import type { StoryboardDoc } from '../src/storyboard/types.ts';
+import { apiKey } from './api-keys.ts';
+import { elevenDetail } from './voice-eleven.ts';
 import { RENDERS_DIR, ROOT } from './scene-store.ts';
 
 export const MUSIC_MODEL = 'Stable Audio 3 Medium';
@@ -65,12 +67,11 @@ function stableAudio(prompt: string, kind: 'music' | 'sfx', seconds: number, out
 }
 
 async function eleven(pathname: string, body: unknown): Promise<Buffer> {
-  const key = process.env.ELEVENLABS_API_KEY;
-  if (!key) throw Object.assign(new Error('Set ELEVENLABS_API_KEY before using the ElevenLabs provider.'), { status: 503 });
+  const key = apiKey('elevenlabs');
+  if (!key) throw Object.assign(new Error('Add your ElevenLabs API key in Settings (⚙) before using the ElevenLabs provider.'), { status: 503 });
   const response = await fetch(`https://api.elevenlabs.io${pathname}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'xi-api-key': key }, body: JSON.stringify(body) });
   if (!response.ok) {
-    const detail = await response.text().catch(() => '');
-    throw Object.assign(new Error(`ElevenLabs generation failed (${response.status})${detail ? `: ${detail.slice(0, 500)}` : '.'}`), { status: response.status });
+    throw Object.assign(new Error(`ElevenLabs generation failed (${response.status})${await elevenDetail(response)}`), { status: response.status });
   }
   return Buffer.from(await response.arrayBuffer());
 }

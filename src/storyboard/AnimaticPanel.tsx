@@ -8,7 +8,8 @@ import { Disclosure, Help, useUIState } from './ui-state.tsx';
 // back. Its look is chosen in Look & style; the 3D shots and the whole video in Blender are built from its frames.
 import { useEffect, useState } from 'react';
 import { animaticApi, mockApi, type MockStatus } from './api.ts';
-import { layoutProblems } from './mock-plan.ts';
+import { ENGINE_LABEL, EngineNote, useEngine } from './engine.tsx';
+import { contentHash, layoutProblems } from './mock-plan.ts';
 import { changedSinceDrawn } from './staleness.ts';
 import { took, usd } from './run-state.tsx';
 import { durationOf, pad2, type StoryboardDoc } from './types.ts';
@@ -50,7 +51,9 @@ export function useSketch(board: string, revision: number) {
 export type SketchRun = ReturnType<typeof useSketch>;
 
 export function sketchSceneStatuses(doc: StoryboardDoc, run: Pick<SketchRun, 'job' | 'last'>) {
-  const failed = new Map((run.job?.failed ?? run.last?.failed ?? []).map(f => [f.scene, f.error]));
+  // What the run says, or else the drafts kept on the board: a scene given up on stays failed through a restart.
+  const kept = Object.entries(doc.mockPlan?.drafts ?? {}).filter(([id]) => !doc.mockPlan?.scenes[id]).map(([scene, d]) => ({ scene, error: d.errors.slice(0, 2).join(' ') }));
+  const failed = new Map((run.job?.failed ?? run.last?.failed ?? kept).map(f => [f.scene, f.error]));
   return doc.scenes.map(scene => {
     const plan = doc.mockPlan?.scenes[scene.id];
     const overlaps = doc.animatic?.compiled && plan ? layoutProblems(plan.plan, durationOf(scene)) : [];
@@ -81,7 +84,12 @@ export default function AnimaticPanel({ doc, index, run, onRefresh, onWatch, sco
   const a = doc.animatic, scene = doc.scenes[index], plans = doc.mockPlan?.scenes ?? {};
   const sketch = !a?.style || !!a.compiled, sketched = !!a?.compiled;
   const plan = plans[scene.id];
-  const [text, setText] = useUIState(doc.id, `plan-draft.${scene.id}.${plan?.at ?? 0}`, plan ? JSON.stringify(plan.plan, null, 1) : '');
+  // A scene the model gave up on keeps its last plan and what was wrong, to be fixed here by hand.
+  const draft = plan ? undefined : doc.mockPlan?.drafts?.[scene.id];
+  const startText = plan ? JSON.stringify(plan.plan, null, 1) : JSON.stringify(draft?.plan ?? { objects: [], steps: [] }, null, 1);
+  const [text, setText] = useUIState(doc.id, `plan-draft.${scene.id}.${plan?.at ?? draft?.at ?? 0}`, startText);
+  const choice = useEngine({ tools: false });
+  const engine = { engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) };
   const [planError, setPlanError] = useState('');
   useEffect(() => { setPlanError(''); }, [scene.id, plan?.at]);
   useEffect(() => {
@@ -99,7 +107,7 @@ export default function AnimaticPanel({ doc, index, run, onRefresh, onWatch, sco
 
   const draw = async (request: Parameters<typeof start>[0]) => {
     setError('');
-    try { await start({ ...request, ...(direction.trim() && { direction }) }); } catch (e) { setError((e as Error).message); }
+    try { await start({ ...request, ...engine, ...(direction.trim() && { direction }) }); } catch (e) { setError((e as Error).message); }
   };
   const restore = async () => {
     if (!a?.previous) return;
@@ -111,12 +119,13 @@ export default function AnimaticPanel({ doc, index, run, onRefresh, onWatch, sco
     setPlanError('');
     let parsed: unknown;
     try { parsed = JSON.parse(text); } catch (e) { setPlanError(`Not JSON: ${(e as Error).message}`); return; }
-    if (!plan) return;
-    try { await mockApi.savePlan(doc.id, scene.id, parsed, { revision: doc.review?.revision ?? 0, at: plan.at, hash: plan.hash }); onRefresh(); } catch (e) { setPlanError((e as Error).message); }
+    // A first plan by hand has nothing to replace: it is checked against the scene as it is now.
+    const expected = plan ? { at: plan.at, hash: plan.hash } : { at: 0, hash: contentHash(scene) };
+    try { await mockApi.savePlan(doc.id, scene.id, parsed, { revision: doc.review?.revision ?? 0, ...expected }); onRefresh(); } catch (e) { setPlanError((e as Error).message); }
   };
 
   const progress = job && `Sketching · ${job.done.length} of ${job.scenes.length} done${job.drawing.length ? ` · now ${job.drawing.map(name).join(', ')}` : ''}${job.failed.length ? ` · ${job.failed.length} failed` : ''}${job.repairs ? ` · ${job.repairs} sent back` : ''}`;
-  const engineLine = sketched ? `Sketched by ${a.engine === 'claude' ? 'Claude' : a.engine} ${a.model} · ${when(a.at)}` : a?.style ? (a.kind === 'look' ? 'Produced in its look' : 'Drawn in code (an older mock)') : doc.sketch ? 'Hand-drawn animatic' : 'Not sketched yet';
+  const engineLine = sketched ? `Sketched by ${ENGINE_LABEL[a.engine as keyof typeof ENGINE_LABEL] ?? a.engine} ${a.model} · ${when(a.at)}` : a?.style ? (a.kind === 'look' ? 'Produced in its look' : 'Drawn in code (an older mock)') : doc.sketch ? 'Hand-drawn animatic' : 'Not sketched yet';
 
   return (
     <div className="sketch-controls">
@@ -131,17 +140,18 @@ export default function AnimaticPanel({ doc, index, run, onRefresh, onWatch, sco
         {scope === 'sequence' || sketched ? <>
           <div className="field-label"><span>{tr('Direction')}<Help label={scope === 'sequence' ? tr('sketch direction') : tr('scene sketch direction')}>{tr('Describe changes to layout or timing. These instructions apply only to')} {scope === 'sequence' ? tr('the whole sequence') : tr('this scene')}{tr('; the storyboard is included automatically.')}</Help></span><span>{tr('Optional · saved as a draft')}</span></div>
           <textarea aria-label={scope === 'sequence' ? tr('Sketch direction') : tr('Scene sketch direction')} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} rows={2} placeholder={tr('e.g. Keep the formula on screen from 6 s to the end.')} />
+          <EngineNote choice={choice} quiet={scope === 'scene'} />
           <div className="actions">
-            {job ? <button className="go stop" onClick={cancel}>{tr('Stop')}</button> : <button className="go" onClick={() => draw(scope === 'scene' ? { scenes: [scene.id] } : {})}>{scope === 'scene' ? `Sketch scene ${pad2(index + 1)} again` : sketched ? tr('Sketch every scene again') : tr('Generate sketch')}</button>}
+            {job ? <button className="go stop" onClick={cancel}>{tr('Stop')}</button> : <button className="go" disabled={!choice.ready} onClick={() => draw(scope === 'scene' ? { scenes: [scene.id] } : {})}>{scope === 'scene' ? `Sketch scene ${pad2(index + 1)} again` : sketched ? tr('Sketch every scene again') : tr('Generate sketch')}</button>}
           </div>
         </> : <p className="hint">{tr('Generate the sequence sketch first to redraw an individual scene.')}</p>}
         {scope === 'sequence' && <div className="actions">
-          {!job && sketched && !!stale.length && <button className="quiet" onClick={() => draw({ stale: true })}>{tr('Sketch the')} {stale.length} {stale.every(s => plans[s.id]) ? tr('changed') : stale.some(s => plans[s.id]) ? tr('missing or changed') : tr('missing')} {tr('scene')}{stale.length === 1 ? '' : 's'}</button>}
-          {!job && !!crowded.size && <button className="quiet" onClick={() => draw({ scenes: [...crowded.keys()] })} title={tr('Sketched again with what overlaps sent back to be fixed')}>{tr('Sketch the')} {crowded.size} {tr('scene')}{crowded.size === 1 ? '' : 's'} {tr('with overlaps again')}</button>}
+          {!job && sketched && !!stale.length && <button className="quiet" disabled={!choice.ready} onClick={() => draw({ stale: true })}>{tr('Sketch the')} {stale.length} {stale.every(s => plans[s.id]) ? tr('changed') : stale.some(s => plans[s.id]) ? tr('missing or changed') : tr('missing')} {tr('scene')}{stale.length === 1 ? '' : 's'}</button>}
+          {!job && !!crowded.size && <button className="quiet" disabled={!choice.ready} onClick={() => draw({ scenes: [...crowded.keys()] })} title={tr('Sketched again with what overlaps sent back to be fixed')}>{tr('Sketch the')} {crowded.size} {tr('scene')}{crowded.size === 1 ? '' : 's'} {tr('with overlaps again')}</button>}
           {!job && a?.previous && <button className="quiet" onClick={restore} title={`Drawn ${when(a.previous.at)} by ${a.previous.model}`}>{tr('Restore previous sketch')}</button>}
         </div>}
         <div className="actions">
-          {scope === 'sequence' && job && <span className="hint" role="status">{progress} {tr('· Claude')} {job.model} · {took((now - job.started) / 1000)}</span>}
+          {scope === 'sequence' && job && <span className="hint" role="status">{progress} · {ENGINE_LABEL[job.engine]} {job.model} · {took((now - job.started) / 1000)}</span>}
           {scope === 'sequence' && !job && last?.ok && <span className="hint">{tr('Sketched')} {last.drawn} {tr('scene')}{last.drawn === 1 ? '' : 's'} {tr('in')} {took(last.seconds)}{andSpend(last.cost)}{last.failed.length ? ` · ${last.failed.length} could not be sketched: ${last.failed.map(f => name(f.scene)).join(', ')}` : ''}.</span>}
         </div>
         {error && <p className="error">{error}</p>}
@@ -149,21 +159,25 @@ export default function AnimaticPanel({ doc, index, run, onRefresh, onWatch, sco
         {scope === 'sequence' && !job && !!last?.failed.length && last.ok && <p className="hint">{last.failed.map(f => `${name(f.scene)}: ${f.error}`).join(' · ')}</p>}
 
         {scope === 'scene' && <>
-        {failed.has(scene.id) && <p className="error">{failed.get(scene.id)}</p>}
+        {failed.has(scene.id) ? <p className="error">{failed.get(scene.id)}</p> : draft && <p className="error">{tr('Could not be sketched:')} {draft.errors.slice(0, 2).join(' ')}</p>}
         {sketched && (
           <Disclosure board={doc.id} name="mock-plan" title={tr('Advanced: layout & timing')} description={tr('Edit the objects and timed steps as JSON.')} className="mock-plan">
-            {plan
-              ? <>
-                <p className="hint">{tr('This plan defines the objects and timed steps used to draw this scene. Fix a label, a position or a time here; a fix by hand stays until the scene itself changes, when the scene is sketched again.')}</p>
-                {crowded.has(scene.id) && <ul className="blockers">{crowded.get(scene.id)!.map(p => <li key={p}>{p}</li>)}</ul>}
-                <textarea className="code" rows={14} value={text} onChange={e => setText(e.target.value)} spellCheck={false} aria-label={`Mock plan of scene ${pad2(index + 1)}`} />
-                <div className="actions">
-                  <button className="quiet" onClick={savePlan} disabled={!!job || text === JSON.stringify(plan.plan, null, 1)}>{tr('Save the plan')}</button>
-                  <button className="quiet" onClick={() => { setText(JSON.stringify(plan.plan, null, 1)); setPlanError(''); }} disabled={text === JSON.stringify(plan.plan, null, 1)}>{tr('Undo changes')}</button>
-                </div>
-                {planError && <p className="error">{planError}</p>}
-              </>
-              : <p className="hint">{tr('This scene has no mock plan yet: sketch it first.')}</p>}
+            <>
+              {plan
+                ? <p className="hint">{tr('This plan defines the objects and timed steps used to draw this scene. Fix a label, a position or a time here; a fix by hand stays until the scene itself changes, when the scene is sketched again.')}</p>
+                : draft
+                  ? <p className="hint">{tr('The model could not sketch this scene. Its last plan is below with what was wrong: fix it here and save, sketch the scene again with a direction, or change the scene in the storyboard.')}</p>
+                  : <p className="hint">{tr('This scene has no mock plan yet: sketch it, or write one here.')}</p>}
+              {draft && <ul className="blockers">{draft.errors.map(p => <li key={p}>{p}</li>)}</ul>}
+              {crowded.has(scene.id) && <ul className="blockers">{crowded.get(scene.id)!.map(p => <li key={p}>{p}</li>)}</ul>}
+              {!!plan?.fixed?.length && <><p className="hint">{tr('Put right without asking:')}</p><ul className="hint">{plan.fixed.map(p => <li key={p}>{p}</li>)}</ul></>}
+              <textarea className="code" rows={14} value={text} onChange={e => setText(e.target.value)} spellCheck={false} aria-label={`Mock plan of scene ${pad2(index + 1)}`} />
+              <div className="actions">
+                <button className="quiet" onClick={savePlan} disabled={!!job || (!!plan && text === startText)}>{tr('Save the plan')}</button>
+                <button className="quiet" onClick={() => { setText(startText); setPlanError(''); }} disabled={text === startText}>{tr('Undo changes')}</button>
+              </div>
+              {planError && <p className="error">{planError}</p>}
+            </>
           </Disclosure>
         )}
         </>}

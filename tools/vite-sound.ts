@@ -4,6 +4,7 @@ import path from 'node:path';
 import type { Plugin } from 'vite';
 import type { SoundProvider } from '../src/sound/api.ts';
 import { during } from './activity.ts';
+import { apiKey } from './api-keys.ts';
 import { hold } from './busy.ts';
 import { boardSoundDir, EFFECTS_MODEL, ELEVEN_EFFECTS_MODEL, ELEVEN_MUSIC_MODEL, generateEffect, generateMusic, MUSIC_MODEL, readSoundManifest, removeSound, saveSoundSettings, soundProblems, uploadSound, useMusic } from './sound.ts';
 import { serveFile } from './serve-file.ts';
@@ -32,7 +33,7 @@ export function soundApi(): Plugin {
         if (url === '/api/sound/status' && req.method === 'GET') {
           const board = new URLSearchParams(query).get('board') ?? '';
           if (!BOARD.test(board)) return reply(res, 400, { error: 'Say which storyboard.' });
-          const localProblems = soundProblems(), elevenProblem = process.env.ELEVENLABS_API_KEY ? undefined : 'Set ELEVENLABS_API_KEY in the environment.';
+          const localProblems = soundProblems(), elevenProblem = apiKey('elevenlabs') ? undefined : 'Add your ElevenLabs API key in Settings (⚙).';
           const ready = !localProblems.length || !elevenProblem;
           return reply(res, 200, {
             ready, ...(!ready && { problem: 'Set up a local or ElevenLabs generator. Uploads work without either.' }), musicModel: MUSIC_MODEL, effectsModel: EFFECTS_MODEL,

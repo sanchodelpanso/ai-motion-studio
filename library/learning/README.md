@@ -11,6 +11,7 @@ library/learning/skills/explanation-planning/    # the earlier planning procedur
 library/learning/skills/opening-review/          # the opening specialist's craft (SKILL.md)
 library/learning/skills/connection-review/       # the connections specialist's craft (SKILL.md)
 library/learning/skills/closing-review/          # the closing specialist's craft (SKILL.md)
+library/learning/skills/story-review/            # the story editor's craft (SKILL.md)
 library/learning/skills/design-review/           # the learning-design specialist's craft (SKILL.md)
 library/learning/skills/narration-review/        # the narration specialist's craft (SKILL.md)
 library/learning/skills/visual-review/           # the visuals specialist's craft (SKILL.md)
@@ -46,7 +47,7 @@ or set it `deferred`) before relying on plans written with it.
 
 ## Specialists
 
-Once a plan is written, seven specialists can review it (src/storyboard/specialists.ts, tools/specialist-review.ts),
+Once a plan is written, eight specialists can review it (src/storyboard/specialists.ts, tools/specialist-review.ts),
 each only when the creator asks, side by side, on the engine that planned it (Claude or Codex; either can be chosen
 when run again from the Plan tab). They split the work so that their output never collides.
 
@@ -64,14 +65,20 @@ Three own a part of the video and propose edits to it. Keeping a proposal is one
   question, show the whole idea at once, sum up relations rather than topics, use the idea once more on a changed
   case, and claim no more than the video taught? It proposes up to two alternative rewrites of the last scene.
 
-Four read the whole plan, each through one lens, and write notes with a fix. The creator accepts or rejects each;
+Five read the whole plan, each through one lens, and write notes with a fix. The creator accepts or rejects each;
 the accepted ones, from the newest review of each, are applied together by regenerating the plan, so two notes
-about the same scene never undo each other:
+about the same scene never undo each other. Accepting a note changes nothing by itself: until the plan is
+regenerated from it and the result kept, the plan, and any voice-over made from it, are as they were:
 
 - **Learning design** judges what the plan is built on, not how it is told: a capability rather than a topic, a
   causal spine that survives a what-if, parts met before they interact, a moment where the viewer predicts before
   being told, examples that show their reasoning, and the idea used on a changed case. Its fixes are structural:
   a scene to add, split or move.
+- **Story** watches the whole video as its viewer, in one sitting: whether the opening is a reason to stay, whether
+  it builds and pays off what it promised without giving the payoff away, whether it sounds like a person or a
+  template (a sentence pattern repeated across segments, an on-screen card read out), whether its drama is on the
+  record, whether every subject compared gets the same standard, and whether it is the video the brief asked for
+  (its sections' time, its devices, its length). It reads the planner's open questions, the trades it says it made.
 - **Narration** listens to the script with the picture hidden: relations rather than lists, causes stated and none
   invented, one new thing at a time, which thing "it" is, one name per thing, claims at the strength the model
   supports, the model's limits where they matter, questions that wait, asides, words for the voice.
@@ -80,7 +87,11 @@ about the same scene never undo each other:
   come before the whole; layout and colour mean one thing; only what must change moves. It says what must be seen,
   never how it is drawn: that is the visual director's.
 - **Educator** checks facts and numbers, the brief's misconceptions, the objectives and the check question, scope,
-  pitch, structure, pacing against the voice, and continuity of examples.
+  pitch, structure, pacing against the voice (the whole video's length retimed to the voice, short as well as long),
+  and continuity of examples.
+
+The educator and the story editor can check facts on the web (Claude): when the brief asks for research, or when the
+creator ticks it for a run. The planner, regenerated plans and versions research when the brief asks.
 
 Each specialist gets the active evidence cards and its own `SKILL.md`, read fresh and snapshotted like the
 planning guidance. The closing, learning-design, narration and visuals crafts, and what the opening and connections crafts gained

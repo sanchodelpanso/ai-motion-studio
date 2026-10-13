@@ -14,11 +14,15 @@ just pressed play and knows only what the brief says they know.
 
 1. **Starts where the viewer already stands.** The first sentence is something this audience recognises: a
    situation they have been in, something they have seen a program do, a concrete observation, a number that
-   surprises them. Never a definition, a new term, or a sentence that only makes sense once the video is done.
+   surprises them. Never a definition, a new term, a correction of terms ("This is not X"), or a sentence that only
+   makes sense once the video is done. A correction can come early, but as a tool for the question, not as the
+   reason to watch.
 2. **Asks the question the video answers, early.** Within the first two or three sentences the viewer can say in
    their own words what they are about to find out. A question, a puzzle or a contrast ("item 3 and item 900,000
    take the same time — how?") beats a promise ("today we will learn about arrays"). Ask it in words the close can
-   answer in: the closing specialist checks that the video comes back to it.
+   answer in: the closing specialist checks that the video comes back to it. A question settled ten seconds later
+   holds nobody for twenty minutes: the strongest one is usually the one the climax answers, asked without giving
+   away its answer.
 3. **Makes it matter to this audience.** One sentence on why they should care: what it lets them do, what goes
    wrong without it, where they will meet it. Specific to the audience in the brief, not "this is important".
 4. **Is concrete, with the video's own example.** A particular example, value or scene the beats can show, and
@@ -43,7 +47,7 @@ just pressed play and knows only what the brief says they know.
 
 - A supplied hook is used, in its spirit and close to its words.
 - Hook "none" means no attention-getter: the opening still starts from what the viewer knows and states plainly
-  what they will understand, in a sentence or two.
+  what they will understand, in a sentence or two; still never a definition or a correction of terms first.
 - Hook "auto" leaves the choice to you, within the rules above.
 
 ## When you rewrite
@@ -53,6 +57,9 @@ just pressed play and knows only what the brief says they know.
   beat shows something concrete that is being said).
 - Keep what the first scene establishes, unless the opening was establishing too much: a definition that belongs
   in a later scene can go if a later scene already introduces it.
-- Two alternatives are better than one when there are two good ways in (a question from the viewer's own
-  experience, or a surprising contrast). Each must stand on its own; the creator keeps one.
+- Two alternatives are better than one when there are two good ways in (a mystery the climax answers, a real event
+  and its stakes, a puzzle the viewer can try, something shown happening). Each must stand on its own; the creator
+  can play each one in the whole video before keeping one.
+- Only true facts, from the brief or ones you are certain of. A hook built on a number gives the number as the
+  record has it, with its caveat if the video later qualifies it.
 - When the opening already does all of this, say so and propose nothing.

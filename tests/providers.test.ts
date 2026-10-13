@@ -17,6 +17,10 @@ test('Gemini counts as signed in with a credentials file, an API key or Vertex, 
     await mkdir(path.join(home, '.gemini'));
     await writeFile(path.join(home, '.gemini', 'GEMINI.md'), 'notes only');
     assert.equal(geminiSignedIn({}, home), false, 'a GEMINI.md is not a sign-in');
+    await mkdir(path.join(home, '.gemini', 'antigravity-cli'));
+    await writeFile(path.join(home, '.gemini', 'antigravity-cli', 'antigravity-oauth-token'), 'token');
+    assert.equal(geminiSignedIn({}, home), true, "Antigravity's CLI keeps its token here");
+    await rm(path.join(home, '.gemini', 'antigravity-cli'), { recursive: true });
     await writeFile(path.join(home, '.gemini', 'oauth_creds.json'), '{}');
     assert.equal(geminiSignedIn({}, home), true);
   } finally { await rm(home, { recursive: true, force: true }); }

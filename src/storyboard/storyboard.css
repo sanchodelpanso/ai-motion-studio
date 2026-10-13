@@ -539,6 +539,13 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .settings-auth-btn:hover { border-color: var(--cyan); color: var(--text); }
 .sb .settings-auth-btn.primary { background: var(--cyan); border-color: var(--cyan); color: var(--ground); font-weight: 600; }
 .sb .settings-auth-btn.primary:hover { background: #7adfeb; }
+.sb .settings-auth-btn:disabled { opacity: .5; cursor: default; }
+.sb .settings-key-row { flex-wrap: wrap; }
+.sb .settings-key-form { display: flex; gap: 6px; flex: 1 1 100%; }
+.sb .settings-key-form input { flex: 1; min-width: 0; font: inherit; font-size: 12px; padding: 4px 8px; border-radius: 5px; border: 1px solid var(--line); background: var(--ground); color: var(--text); }
+.sb .settings-key-note { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; }
+.sb .settings-key-row .settings-key-note { flex: 1 1 100%; margin-top: 0; }
+.sb .settings-key-error { flex: 1 1 100%; font-size: 11px; color: var(--err); }
 /* What runs for the storyboard: a status in the top bar, its panel, and notes in the corner. */
 .sb .activity { position: relative; min-width: 0; }
 .sb .activity summary { list-style: none; cursor: pointer; }
@@ -1003,6 +1010,29 @@ body.sb-body #root { height: auto; min-height: 100%; }
 @keyframes scene-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .sb .scene-spinner { animation: none; border-color: var(--cyan); } }
 .sb .scene-revision { margin: -7px 2px 0; color: var(--faint); font: 10.5px var(--mono); text-align: right; }
+
+/* Versions of the stretch a scene is in: each a card to play in its place, the one playing marked. */
+.sb .scene-versions { display: grid; gap: 8px; margin: 12px 0 14px; }
+.sb .scene-versions .text-action { justify-self: start; padding: 0; border: 0; background: none; color: var(--cyan); font: inherit; font-size: 12.5px; cursor: pointer; }
+.sb .scene-versions .text-action:disabled { opacity: .45; cursor: default; }
+.sb .versions-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sb .versions-head p { margin: 0; font-size: 13px; }
+.sb .versions-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.sb .version-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sb .version-list li { display: grid; align-content: start; gap: 5px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); }
+.sb .version-list li.on { border-color: color-mix(in oklab, var(--cyan) 55%, var(--line)); background: color-mix(in oklab, var(--cyan) 8%, var(--panel2)); }
+.sb .version-pick { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 2px 9px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.sb .version-pick:disabled { cursor: default; opacity: 1; }
+.sb .version-letter { grid-row: span 2; color: var(--cyan); font: 600 13px var(--mono); }
+.sb .version-label { font-size: 14px; font-weight: 600; }
+.sb .version-meta { color: var(--muted); font: 10.5px var(--mono); letter-spacing: .02em; }
+.sb .version-note { margin: 0; color: var(--soft); font-size: 12.5px; }
+.sb .version-compose { display: grid; gap: 8px; padding: 12px; border: 1px solid color-mix(in oklab, var(--cyan) 45%, var(--line)); border-radius: 8px; background: var(--panel); }
+.sb .version-compose textarea { box-sizing: border-box; width: 100%; resize: vertical; }
+.sb .version-compose .scene-subtle { margin: 0; }
+.sb .version-reach { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.sb .version-reach label { display: inline-flex; align-items: center; gap: 6px; }
+.sb .version-reach select { max-width: 240px; }
 
 @media (max-width: 620px) {
   .sb .scene-review-head, .sb .scene-block > header { display: grid; }
@@ -2490,3 +2520,19 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .cut-summary .edit-history .what { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
 .sb .cut-summary .edit-history .now { font-size: 11.5px; color: var(--cyan); padding: 0 6px; }
 .sb .cut-summary .edit-history button { padding: 0 6px; font-size: 12px; }
+
+/* New storyboard: ways to open the video, suggested from the brief; one opens it, up to two more are tried as versions. */
+.sb .hook-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sb .hook-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin-top: 8px; }
+.sb .hook-card { display: grid; align-content: start; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); }
+.sb .hook-card.on { border-color: color-mix(in oklab, var(--cyan) 55%, var(--line)); background: color-mix(in oklab, var(--cyan) 8%, var(--panel2)); }
+.sb .hook-card.also { border-color: color-mix(in oklab, var(--amber) 45%, var(--line)); }
+.sb .hook-card p { margin: 0; }
+.sb .hook-card-head { font-size: 13.5px; }
+.sb .hook-kind { color: var(--cyan); font: 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.sb .hook-lines { color: var(--soft); font-size: 13px; line-height: 1.45; }
+.sb .hook-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.sb .hook-also { display: grid; gap: 4px; margin-top: 8px; }
+.sb .hook-also .chip { display: flex; align-items: center; gap: 6px; }
+.sb .chip-x { padding: 0 4px; border: 0; background: none; color: var(--muted); font-size: 14px; line-height: 1; cursor: pointer; }
+.sb .chip-x:hover:not(:disabled) { color: var(--err); }
