@@ -7,6 +7,7 @@ import { boardApi, type StoryboardSummary } from './api.ts';
 import { ActivityButton, ActivityNotes, useActivity } from './Activity.tsx';
 import Board from './Board.tsx';
 import { EngineMenu } from './engine.tsx';
+import ShareButton from './SharePanel.tsx';
 import { useBoardJob } from './NewStoryboard.tsx';
 import { checkStoryboard, shotName, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 import { upgradeStoryboard } from './upgrade.ts';
@@ -121,6 +122,7 @@ export default function StoryboardPage() {
           </select>
         )}
         {name && <ActivityButton state={activity} doc={doc} />}
+        {doc && <ShareButton key={doc.id} doc={doc} />}
         <a className="btn" href="/new-storyboard.html" title={tr('Write a new storyboard from a description of the video')}>{tr('New storyboard')}</a>
         <details className="board-actions" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }} onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus(); } }}>
           <summary className="btn" aria-label={tr('Board actions')}>{tr('Board actions ▾')}</summary>

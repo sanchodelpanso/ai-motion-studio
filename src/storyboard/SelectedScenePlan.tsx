@@ -7,7 +7,7 @@ import { narrationClipId } from './narration.ts';
 import SceneVersions from './SceneVersions.tsx';
 import { Cell, Chips, SectionHead } from './Sections.tsx';
 import { clipMatches } from './voice-timing.ts';
-import { durationOf, isPause, pad2, timecode, type CommentSection, type Finding, type FindingAnchor, type StoryboardDoc } from './types.ts';
+import { COMMENT_SECTION_LABELS, durationOf, isPause, pad2, timecode, visualLine, type CommentSection, type Finding, type FindingAnchor, type StoryboardDoc } from './types.ts';
 
 interface Props {
   doc: StoryboardDoc;
@@ -25,14 +25,7 @@ interface Props {
 interface Target extends FindingAnchor { label: string }
 type WorkStage = 'Thinking' | 'Saving' | 'Finishing';
 
-const sectionLabel: Record<CommentSection, string> = {
-  scene: 'Scene', role: 'Role in the explanation', narration: 'Narration', visuals: 'What viewers see', onScreen: 'On-screen text', keep: 'Must preserve',
-};
-
-function visualLine(value: string) {
-  const match = /^\s*(\d+(?:\.\d+)?)\s*s?\s+(.+)$/.exec(value);
-  return match ? { at: Number(match[1]), text: match[2] } : { text: value };
-}
+const sectionLabel = COMMENT_SECTION_LABELS;
 
 const targetOf = (section: CommentSection, quote?: string, item?: number): Target => ({ section, ...(item !== undefined && { item }), ...(quote?.trim() && { quote: quote.trim() }), label: item === undefined ? sectionLabel[section] : `${sectionLabel[section]} · ${pad2(item + 1)}` });
 
@@ -66,11 +59,11 @@ function Thread({ finding, selected, busy, onSelect, onReply, onResolve, onApply
   return <article className={`scene-comment${open ? '' : ' resolved'}`}>
     <label className="comment-select">
       {open && <input type="checkbox" checked={selected} disabled={busy} onChange={onSelect} aria-label={`Select comment: ${finding.text}`} />}
-      <span>{finding.anchor ? sectionLabel[finding.anchor.section] : 'Scene'}</span>
+      <span>{finding.by && <b className="comment-by" title="Written through an invite link">{finding.by} · </b>}{finding.anchor ? sectionLabel[finding.anchor.section] : 'Scene'}</span>
     </label>
     {finding.anchor?.quote && <blockquote>{finding.anchor.quote}</blockquote>}
     <p className="comment-text">{finding.text}</p>
-    {!!finding.replies?.length && <div className="comment-replies">{finding.replies.map(r => <p key={r.id}>{r.text}</p>)}</div>}
+    {!!finding.replies?.length && <div className="comment-replies">{finding.replies.map(r => <p key={r.id}>{r.by && <b className="comment-by">{r.by}: </b>}{r.text}</p>)}</div>}
     {open ? <>
       <div className="comment-actions">
         <button className="quiet" disabled={busy} onClick={onApply}>Apply</button>

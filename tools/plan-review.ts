@@ -302,6 +302,8 @@ export function discardPreparation(board: string, proposalId: string) {
 export interface FindingChange {
   add?: { kind: FindingKind; text: string; misconception?: number; addressed?: boolean; scenes?: string[]; anchor?: FindingAnchor };
   reply?: { id: string; text: string };
+  /** Written by a guest through an invite (tools/vite-share.ts): their name and the invite, kept on what is added. */
+  guest?: { by: string; invite?: string };
   resolve?: { id: string; why?: string };
   reopen?: string;
   remove?: string;
@@ -327,13 +329,14 @@ export function changeFindings(board: string, change: FindingChange): Promise<St
         ...(a.kind === 'misconception' && { misconception: a.misconception, addressed: a.addressed !== false }),
         ...(a.scenes?.length && { scenes: a.scenes }),
         ...(a.anchor && { anchor: { ...a.anchor, ...(a.anchor.quote?.trim() && { quote: a.anchor.quote.trim() }) } }),
+        ...(change.guest && { by: change.guest.by, ...(change.guest.invite && { invite: change.guest.invite }) }),
       }];
     }
     const find = (id: unknown) => { if (!findings.some(f => f.id === id)) throw fail(404, 'That finding is gone. Reload the page.'); return id as string; };
     if (change.reply) {
       const id = find(change.reply.id), text = typeof change.reply.text === 'string' ? change.reply.text.trim() : '';
       if (!text || text.length > MAX_NOTE_CHARS) throw fail(400, `A reply needs text in at most ${MAX_NOTE_CHARS} characters.`);
-      findings = findings.map(f => f.id === id ? { ...f, replies: [...(f.replies ?? []), { id: randomUUID(), text, at: Date.now() }] } : f);
+      findings = findings.map(f => f.id === id ? { ...f, replies: [...(f.replies ?? []), { id: randomUUID(), text, at: Date.now(), ...(change.guest && { by: change.guest.by, ...(change.guest.invite && { invite: change.guest.invite }) }) }] } : f);
     }
     if (change.resolve) {
       const id = find(change.resolve.id), why = typeof change.resolve.why === 'string' ? change.resolve.why.trim().slice(0, MAX_NOTE_CHARS) : '';

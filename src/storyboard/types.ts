@@ -564,6 +564,15 @@ export type FindingKind = 'factual' | 'misconception' | 'note';
 export const FINDING_KINDS: FindingKind[] = ['factual', 'misconception', 'note'];
 
 export type CommentSection = 'scene' | 'role' | 'narration' | 'visuals' | 'onScreen' | 'keep';
+/** What each part of a scene a comment can be about is called. */
+export const COMMENT_SECTION_LABELS: Record<CommentSection, string> = {
+  scene: 'Scene', role: 'Role in the explanation', narration: 'Narration', visuals: 'What viewers see', onScreen: 'On-screen text', keep: 'Must preserve',
+};
+/** A line of a scene's visuals, with the seconds into the scene it starts with when it has them ("3.5 s A logo appears"). */
+export function visualLine(value: string): { at?: number; text: string } {
+  const match = /^\s*(\d+(?:\.\d+)?)\s*s?\s+(.+)$/.exec(value);
+  return match ? { at: Number(match[1]), text: match[2] } : { text: value };
+}
 export interface FindingAnchor {
   section: CommentSection;
   /** The item in a list section. Narration without an item anchors to the whole passage. */
@@ -571,7 +580,8 @@ export interface FindingAnchor {
   /** The text the creator selected or commented on, kept even when the scene later changes. */
   quote?: string;
 }
-export interface FindingReply { id: string; text: string; at: number }
+/** A reply; `by` and `invite` name a guest who wrote it through an invite link (the creator's own have neither). */
+export interface FindingReply { id: string; text: string; at: number; by?: string; invite?: string }
 
 /** Something the creator noticed reviewing the plan. An open factual finding blocks acceptance. */
 export interface Finding {
@@ -587,6 +597,9 @@ export interface Finding {
   anchor?: FindingAnchor;
   replies?: FindingReply[];
   at: number;
+  /** A comment a guest wrote through an invite link: the name they gave, and the invite's id. */
+  by?: string;
+  invite?: string;
   /** Settled: by the revision that fixed it, or with why no change was needed. */
   resolved?: { at: number; revision?: number; why?: string };
 }
