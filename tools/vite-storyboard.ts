@@ -39,8 +39,8 @@ import { cancelVariantsJob, startVariantsJob, variantsJobStatus } from './look-v
 import { runningShotJob, startLookBatch, startLookJob, startSequenceJob, startShotJob, cancelShotJob, shotJobStatus, type LookJobInput } from './shot-job.ts';
 import { listStoryboards, readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
 import { previewOf } from '../src/storyboard/board-preview.ts';
-import type { ObjectsRequest } from '../src/storyboard/canvas-objects.ts';
-import { cancelObjectsJob, objectsJobStatus, readObjects, startObjectsJob, syncObjects } from './objects-job.ts';
+import type { ObjectsRequest, ReviseRequest } from '../src/storyboard/canvas-objects.ts';
+import { cancelObjectsJob, keepObject, objectsJobStatus, putBackObject, readObjects, reviseObject, startObjectsJob, syncObjects } from './objects-job.ts';
 import { parsePptx } from './pptx.ts';
 import { draftSources, scaleDraftSource } from './board-sources.ts';
 
@@ -333,7 +333,7 @@ export function storyboardApi(): Plugin {
           }
 
           // Objects lifted out of a canvas look's scenes into the look library (objects-job.ts), and copied back in.
-          const objs = /^\/api\/storyboards\/([^/]+)\/objects\/(extract|status|cancel|library|sync)$/.exec(url);
+          const objs = /^\/api\/storyboards\/([^/]+)\/objects\/(extract|status|cancel|library|sync|revise|keep|put-back)$/.exec(url);
           if (objs) {
             const name = decodeURIComponent(objs[1]), what = objs[2];
             storyboardPath(name);
@@ -347,6 +347,19 @@ export function storyboardApi(): Plugin {
             const body = JSON.parse((await readBody(req)) || '{}') as Partial<ObjectsRequest> & { names?: unknown };
             if (typeof body.look !== 'string') return reply(res, 400, { error: 'Say which look.' });
             if (what === 'sync') return reply(res, 200, await syncObjects(name, body.look, Array.isArray(body.names) ? body.names.map(String) : undefined));
+            const o = body as Partial<ReviseRequest> & { code?: unknown };
+            if (what === 'keep' || what === 'put-back' || what === 'revise') {
+              if (typeof o.name !== 'string' || !o.name) return reply(res, 400, { error: 'Say which object.' });
+              if (what === 'put-back') return reply(res, 200, await putBackObject(name, body.look, o.name));
+              if (what === 'keep') {
+                if (typeof o.code !== 'string') return reply(res, 400, { error: 'Send the code to keep.' });
+                return reply(res, 200, await keepObject(name, body.look, { name: o.name, code: o.code, note: typeof o.note === 'string' ? o.note.slice(0, MAX_NOTE_CHARS) : '' }));
+              }
+              if (typeof o.note !== 'string' || !o.note.trim() || o.note.length > MAX_NOTE_CHARS) return reply(res, 400, { error: `Say what to change, in at most ${MAX_NOTE_CHARS} characters.` });
+              if (!ENGINES.includes(o.engine as ShotEngine) || typeof o.model !== 'string' || !o.model) return reply(res, 400, { error: 'Choose an engine and a model.' });
+              const picture = typeof o.picture === 'string' && o.picture.length <= 4_000_000 ? o.picture : undefined;
+              return reply(res, 200, await during(name, `Revising the object ${o.name}`, () => reviseObject(name, { look: body.look!, name: o.name!, note: o.note!, engine: o.engine as ShotEngine, model: o.model!, ...(typeof o.effort === 'string' && { effort: o.effort }), ...(picture && { picture }) })));
+            }
             if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude, codex or gemini.' });
             if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
             if (!Array.isArray(body.scenes) || !body.scenes.every(x => typeof x === 'string')) return reply(res, 400, { error: 'scenes is a list of scene ids.' });

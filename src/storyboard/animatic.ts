@@ -4,6 +4,7 @@
 // helpers for what recurs), then each scene as draw(c, s, d). The page compiles them with the kit
 // (sketches/index.ts) and the dev server checks them in a sandbox before they are saved (tools/animatic-check.ts).
 import { assetSection } from './assets.ts';
+import { objectsSection } from './canvas-objects.ts';
 import type { Direction } from './direction.ts';
 import { beatsOf, durationOf, narrationLine, pad2, timecode, type Cue, type LookFamily, type LookSpec, type Staging, type StoryboardDoc, type StoryScene } from './types.ts';
 
@@ -788,6 +789,7 @@ Closes on: ${shot.closes}${shot.carries?.length ? `\nCarries over from the scene
     sceneLook(doc),
     assetSection(doc, s.id),
     `## The video's style (loaded before your code: use its P, LOOK and helpers)\nIts "// Depicts:" lines say how this look draws each thing: draw every one of them with its helper.\n\`\`\`js\n${style}\n\`\`\``,
+    objectsSection(style),
     refs ? `## Look references\nThe ${refs === 1 ? 'picture attached is a look reference' : `${refs} pictures attached are look references`}: draw so that this scene could sit beside ${refs === 1 ? 'it' : 'them'}.` : '',
     current ? `## The scene as drawn now\n\`\`\`js\n${current}\n\`\`\`\nRevise it for what is asked below: change what that is about, keep everything else as it is drawn.` : '',
     direction?.trim() ? `## ${current ? 'What to change' : 'Also change'}\n${direction.trim()}` : '',
@@ -821,6 +823,7 @@ Narration over it (not to put on screen): ${spoken}`.replace(/\n{2,}/g, '\n'),
     styled ? sceneLook(doc) : '## The mock\nDraw it as the style draws: plain and schematic, labelled shapes, colour only where the colour language puts it. What matters is what is on screen, where, and how it moves, every beat on time.',
     styled && styleCard(style) ? `## The style's helpers (call these; do not redraw what they draw)\n${styleCard(style)}${hasContract(style) ? '\n\nCompose the scene from them: appear() and vanish() for every entrance and exit, focus() where the eye must go, tag() for every label, flow() for whatever travels or links, and the look\'s own helpers for its things. Write your own drawing only for what no helper draws. Never call background() or overlay(): they are drawn for you.' : ''}` : '',
     `## The video's style (loaded before your code: use its P, LOOK and helpers)\n\`\`\`js\n${style}\n\`\`\``,
+    styled ? objectsSection(style) : '',
     frames?.length && !(plan && stage === 'free') ? `## The scene as it is drawn now\n${frames.length === 1 ? 'The first picture attached is' : `The first ${frames.length} pictures attached are`} this scene as it is drawn now, at s = ${frames.map(t => t.toFixed(1)).join(', ')}${muted ? ', with most of their colour taken out: the colours are the look\'s, not theirs' : ''}. Redraw it in the style and look above and keep its blocking: what is where in the frame, what appears, moves and leaves when, the framing and the type on screen. Change how things are drawn, not where or when.` : '',
     plan && stage === 'free' ? `## What the scene must show
 ${frames?.length ? `The first ${frames.length === 1 ? 'picture attached is' : `${frames.length} pictures attached are`} its mock at s = ${frames.map(t => t.toFixed(1)).join(', ')}: a plain schematic, for review.` : 'Its mock is a plain schematic, for review.'} Its plan, with what each thing stands for ("means"):

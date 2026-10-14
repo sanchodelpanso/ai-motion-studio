@@ -112,6 +112,52 @@ test('a rerun rewrites a scene that still draws a library object by hand, and sk
   assert.equal(look.scenes[b].at, 2, 'scene b is as it was');
 });
 
+test('an object revised from a note is proposed, checked against the scenes that call it, kept, and put back', async () => {
+  const doc = await store.readStoryboard(BOARD), [a] = doc.scenes.map(s => s.id);
+  const BIGGER = CRATE.replace('80 * sc, 80 * sc', '120 * sc, 120 * sc');
+  const asked: { prompt: string; images?: string[] }[] = [];
+  let first = true;
+  const client: ChatClient = { chat: async (req: ChatRequest) => {
+    const m = req.messages.at(-1)!;
+    asked.push({ prompt: String(m.content), images: m.images });
+    // First a version that breaks the scene calling it (it reads a variable that is not there): sent back.
+    if (first) { first = false; return reply(`\`\`\`js\nfunction crate(c, x, y, sc = 1, o = {}) { c.fillRect(x, y, missing, 1); }\n\`\`\``); }
+    return reply(`\`\`\`js\n${BIGGER}\n\`\`\``);
+  } };
+  const picture = 'data:image/png;base64,iVBORw0KGgo=';
+  const proposal = await job.reviseObject(BOARD, { look: LOOK, name: 'crate', note: 'Make it bigger.', engine: 'claude', model: 'fake', picture }, client);
+  assert.equal(proposal.code, BIGGER);
+  assert.equal(proposal.params, 'crate(c, x, y, sc = 1, o = {})');
+  assert.match(asked[0].prompt, /Make it bigger\.[\s\S]*Keep its name and its parameters/);
+  assert.match(asked[0].prompt, /crate\(c, 400, 300\)/, 'how scenes call it is shown');
+  assert.deepEqual(asked[0].images, ['iVBORw0KGgo='], 'it sees the object as drawn now');
+  assert.match(asked[1].prompt, /On its own|now fails/);
+  let look = (await store.readStoryboard(BOARD)).looks2d!.find(l => l.id === LOOK)!;
+  assert.doesNotMatch(look.style, /120 \* sc/, 'nothing changes before it is kept');
+
+  look = (await job.keepObject(BOARD, LOOK, proposal)).looks2d!.find(l => l.id === LOOK)!;
+  assert.match(look.style, /120 \* sc/, 'kept: the board takes it');
+  const lib = JSON.parse(await readFile(path.join(data, 'library', 'objects', 'object-test.json'), 'utf8'));
+  const crate = lib.objects.find((o: CanvasObject) => o.name === 'crate');
+  assert.equal(crate.code, BIGGER);
+  assert.equal(crate.note, 'Make it bigger.');
+  assert.equal(crate.earlier[0].code, CRATE, 'the version before is kept');
+  await assert.rejects(job.keepObject(BOARD, LOOK, { name: 'crate', code: 'function crate(c) { nope(); }', note: '' }), /On its own|fails/, 'a version that breaks is refused when kept too');
+
+  look = (await job.putBackObject(BOARD, LOOK, 'crate')).looks2d!.find(l => l.id === LOOK)!;
+  assert.doesNotMatch(look.style, /120 \* sc/);
+  assert.match(look.style, /80 \* sc/);
+  void a;
+});
+
+test('a scene writer is told to draw with the look\'s library objects', async () => {
+  const { scenePrompt } = await import('../src/storyboard/animatic.ts');
+  const doc = await store.readStoryboard(BOARD), look = doc.looks2d!.find(l => l.id === LOOK)!;
+  const prompt = scenePrompt({ doc, index: 0, style: look.style, styled: true });
+  assert.match(prompt, /## The look's library objects[\s\S]*never draw it by hand[\s\S]*- crate\(c, x, y, sc = 1, o = \{\}\): a square crate/);
+  assert.doesNotMatch(scenePrompt({ doc, index: 0, style: 'const P = {};', styled: true }), /library objects/, 'no objects, no section');
+});
+
 test('a look not from the library, or a scene graph look, is refused', async () => {
   const doc = await store.readStoryboard(BOARD), mine = doc.looks2d!.find(l => !l.library && !l.graph);
   if (mine) await assert.rejects(job.startObjectsJob(BOARD, { look: mine.id, scenes: [doc.scenes[0].id], engine: 'ollama', model: 'fake' }), /did not come from one/);

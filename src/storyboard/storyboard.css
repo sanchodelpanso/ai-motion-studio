@@ -2777,3 +2777,7 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .objects-scenes { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .sb .objects-scenes .check { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .sb .objects-run .log li.ok { color: var(--ok); } .sb .objects-run .log li.warn { color: var(--amber); } .sb .objects-run .log li.error { color: var(--err); }
+.sb .object-card.revising { grid-column: 1 / -1; }
+.sb .object-reviser { display: grid; gap: 10px; }
+.sb .object-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.sb .object-compare canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--ground); }

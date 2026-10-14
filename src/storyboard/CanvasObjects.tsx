@@ -3,26 +3,33 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
 import { boardApi, objectsApi } from './api.ts';
-import { callsOf, specimenCode, type CanvasObject, type ObjectLibrary, type ObjectsStatus } from './canvas-objects.ts';
+import { callsOf, specimenCode, withObjects, type CanvasObject, type ObjectLibrary, type ObjectProposal, type ObjectsStatus } from './canvas-objects.ts';
 import { EngineNote, useEngine } from './engine.tsx';
 import { SKETCH_FONTS } from './sketches/index.ts';
 import { compileThumbnail } from './thumbnail.ts';
 import { pad2, type Look2D, type StoryboardDoc } from './types.ts';
 import { useUIState } from './ui-state.tsx';
 
-/** One object on its own, with its defaults, on the board look's style. */
+/** An object drawn on its own, with its defaults, on a style: a 1600 × 900 frame, or why it does not draw. */
+async function drawSpecimen(style: string, name: string): Promise<HTMLCanvasElement | string> {
+  await Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).catch(() => undefined);
+  const scene = compileThumbnail(style, specimenCode(name));
+  if (!scene) return tr('It does not compile on this look\'s style.');
+  const full = document.createElement('canvas');
+  full.width = 1600; full.height = 900;
+  try { scene.frame(full.getContext('2d')!, 1, 1); return full; } catch (e) { return (e as Error).message; }
+}
+
 function Specimen({ style, name }: { style: string; name: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [failed, setFailed] = useState('');
   useEffect(() => {
     let alive = true;
-    Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).catch(() => undefined).then(() => {
-      const cv = ref.current, c = cv?.getContext('2d'), scene = compileThumbnail(style, specimenCode(name));
+    drawSpecimen(style, name).then(drawn => {
+      const cv = ref.current, c = cv?.getContext('2d');
       if (!alive || !cv || !c) return;
-      if (!scene) { setFailed(tr('It does not compile on this look\'s style.')); return; }
-      const full = document.createElement('canvas');
-      full.width = 1600; full.height = 900;
-      try { scene.frame(full.getContext('2d')!, 1, 1); c.drawImage(full, 0, 0, cv.width, cv.height); setFailed(''); } catch (e) { setFailed((e as Error).message); }
+      if (typeof drawn === 'string') { setFailed(drawn); return; }
+      c.clearRect(0, 0, cv.width, cv.height); c.drawImage(drawn, 0, 0, cv.width, cv.height); setFailed('');
     });
     return () => { alive = false; };
   }, [style, name]);
@@ -32,12 +39,66 @@ function Specimen({ style, name }: { style: string; name: string }) {
   </div>;
 }
 
+/**
+ * Revising one object from a note: the model sees it drawn and how scenes call it, and proposes a version that every
+ * scene calling it still runs with. It shows beside the one now; kept, it goes to the library and this board.
+ */
+function ObjectReviser({ doc, look, object, onBoard, onReplace, onClose }: { doc: StoryboardDoc; look: Look2D; object: CanvasObject; onBoard: CanvasObject[]; onReplace(doc: StoryboardDoc): void; onClose(): void }) {
+  const choice = useEngine({ tools: false });
+  const [note, setNote] = useUIState(doc.id, `object-note.${look.id}.${object.name}`, '');
+  const [proposal, setProposal] = useState<ObjectProposal | null>(null);
+  const [busy, setBusy] = useState(''), [error, setError] = useState('');
+  const act = async (what: string, work: () => Promise<void>) => {
+    setBusy(what); setError('');
+    try { await work(); } catch (e) { setError((e as Error).message); } finally { setBusy(''); }
+  };
+  const revise = () => act('revise', async () => {
+    const drawn = await drawSpecimen(look.style, object.name);
+    let picture: string | undefined;
+    if (typeof drawn !== 'string') { const small = document.createElement('canvas'); small.width = 800; small.height = 450; small.getContext('2d')!.drawImage(drawn, 0, 0, 800, 450); picture = small.toDataURL('image/png'); }
+    setProposal(await objectsApi.revise(doc.id, { look: look.id, name: object.name, note, engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }), ...(picture && { picture }) }));
+  });
+  const keep = () => act('keep', async () => { onReplace(await objectsApi.keep(doc.id, look.id, proposal!)); setNote(''); setProposal(null); onClose(); });
+  const putBack = () => act('put-back', async () => {
+    if (!confirm(tr('Put back the version of {name} before this one? Every scene calling it changes.', { name: object.name }))) return;
+    onReplace(await objectsApi.putBack(doc.id, look.id, object.name)); onClose();
+  });
+  const proposed = proposal && withObjects(look.style, onBoard.map(o => o.name === proposal.name ? { ...o, code: proposal.code, params: proposal.params } : o));
+  const uses = callsOf(doc, look, object.name);
+  return <div className="object-reviser" role="group" aria-label={`${tr('Revise')} ${object.name}`}>
+    {proposal && proposed ? <>
+      <div className="object-compare">
+        <div><p className="field-label">{tr('Now')}</p><Specimen style={look.style} name={object.name} /></div>
+        <div><p className="field-label">{tr('Revised')}</p><Specimen style={proposed} name={object.name} /></div>
+      </div>
+      <p className="hint">{tr('Kept, it changes every scene that calls it')}{uses.length ? `: ${uses.map(i => `SC ${pad2(i + 1)}`).join(', ')}` : ''}. {tr('Each was checked to still run with it.')}</p>
+      <div className="actions">
+        <button type="button" className="go" disabled={!!busy} onClick={keep}>{busy === 'keep' ? tr('Keeping…') : tr('Keep it')}</button>
+        <button type="button" className="quiet" disabled={!!busy} onClick={revise}>{busy === 'revise' ? tr('Revising…') : tr('Try again')}</button>
+        <button type="button" className="quiet" disabled={!!busy} onClick={() => setProposal(null)}>{tr('Discard')}</button>
+      </div>
+    </> : <>
+      <textarea rows={3} value={note} onChange={e => setNote(e.target.value)} disabled={!!busy} aria-label={tr('What to change in {name}', { name: object.name })}
+        placeholder={tr('e.g. Thicker outline, hatch the grille diagonally, and give it an option for the label colour.')} />
+      <EngineNote choice={choice} />
+      <div className="actions">
+        <button type="button" className="go" disabled={!!busy || !note.trim() || !choice.ready} onClick={revise}>{busy === 'revise' ? tr('Revising…') : tr('Revise')}</button>
+        {!!object.earlier?.length && <button type="button" className="quiet" disabled={!!busy} onClick={putBack} title={object.earlier[0].note ? `${tr('Before')}: ${object.earlier[0].note}` : undefined}>{tr('Put back the version before')}</button>}
+        <button type="button" className="quiet" disabled={!!busy} onClick={onClose}>{tr('Close')}</button>
+      </div>
+    </>}
+    {error && <p className="error" role="alert">{error}</p>}
+  </div>;
+}
+
 export function CanvasObjects({ doc, look, onReplace }: { doc: StoryboardDoc; look: Look2D; onReplace(doc: StoryboardDoc): void }) {
   const choice = useEngine({ tools: false });
   const lib = look.library?.look;
   const [library, setLibrary] = useState<ObjectLibrary | null>(null);
   const [status, setStatus] = useState<ObjectsStatus | null>(null);
   const [error, setError] = useState('');
+  /** The object being revised, one at a time. */
+  const [revising, setRevising] = useState('');
   const drawn = doc.scenes.filter(s => look.scenes[s.id]?.code.trim());
   const [picked, setPicked] = useUIState<string[]>(doc.id, `objects.pick.${look.id}`, [], v => Array.isArray(v));
   const chosen = drawn.filter(s => picked.includes(s.id)).map(s => s.id);
@@ -79,11 +140,16 @@ export function CanvasObjects({ doc, look, onReplace }: { doc: StoryboardDoc; lo
   const last = status?.last;
   const card = (o: CanvasObject, action?: React.ReactNode) => {
     const uses = callsOf(doc, look, o.name);
+    if (revising === o.name && here.has(o.name)) return <div key={o.name} className="look2d object-card revising">
+      <div className="look2d-head"><strong className="mono">{o.name}</strong></div>
+      <ObjectReviser doc={doc} look={look} object={o} onBoard={onBoard} onReplace={d => { onReplace(d); loadLibrary(); }} onClose={() => setRevising('')} />
+    </div>;
     return <div key={o.name} className="look2d object-card">
       {here.has(o.name) ? <Specimen style={look.style} name={o.name} /> : <div className="object-specimen"><p className="hint">{tr('Copy it to this storyboard to see it drawn in its look.')}</p></div>}
       <div className="look2d-head"><strong className="mono">{o.name}</strong>{action}</div>
       <p className="hint">{o.means}</p>
       <p className="hint mono">{o.params}</p>
+      {o.note && <p className="hint">{tr('Last revised')}: “{o.note}”</p>}
       <p className="hint">{uses.length ? `${tr('Called in')} ${uses.map(i => `SC ${pad2(i + 1)}`).join(', ')}` : tr('Not called in a scene yet')}{o.from.board !== doc.id ? ` · ${tr('from')} ${o.from.board}` : ''}</p>
     </div>;
   };
@@ -116,7 +182,7 @@ export function CanvasObjects({ doc, look, onReplace }: { doc: StoryboardDoc; lo
 
     <section className="objects-section">
       <div className="field-label">{tr('On this storyboard')}<span>{onBoard.length} · {tr('copied from the library into the look\'s style')}</span></div>
-      {onBoard.length ? <div className="looks2d-grid">{onBoard.map(o => card(o))}</div>
+      {onBoard.length ? <div className="looks2d-grid">{onBoard.map(o => card(o, <button type="button" className="quiet" disabled={!!job || (!!revising && revising !== o.name)} onClick={() => setRevising(o.name)}>{tr('Revise')}</button>))}</div>
         : <p className="hint">{tr('None yet: lift objects out of scenes, or copy them from the library below.')}</p>}
       {!!onBoard.length && <div className="actions"><button type="button" className="quiet" onClick={() => bringIn([])} title={tr('Copy them from the library again, with any change made there')}>{tr('Update from the library')}</button></div>}
     </section>

@@ -1,5 +1,5 @@
 import type { BoardPreview } from './board-preview.ts';
-import type { ObjectLibrary, ObjectsJob, ObjectsRequest, ObjectsStatus } from './canvas-objects.ts';
+import type { ObjectLibrary, ObjectProposal, ObjectsJob, ObjectsRequest, ObjectsStatus, ReviseRequest } from './canvas-objects.ts';
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
 import type { AssetChange, AssetFindRequest, AssetJob, AssetProposeRequest, AssetStatus, AssetVectorRequest } from './assets.ts';
 import type { Spend } from '../agents/spend.ts';
@@ -173,6 +173,10 @@ export const objectsApi = {
   library: (board: string, libraryLook: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/library?look=${encodeURIComponent(libraryLook)}`).then(r => json<ObjectLibrary>(r)),
   extract: (board: string, request: ObjectsRequest) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/extract`, send('POST', request)).then(r => json<ObjectsJob>(r)),
   cancel: (board: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/cancel`, send('POST', {})).then(r => json<{ ok: boolean }>(r)),
+  /** One object revised from a note: proposed, not kept. */
+  revise: (board: string, request: ReviseRequest) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/revise`, send('POST', request)).then(r => json<ObjectProposal>(r)),
+  keep: (board: string, look: string, p: Pick<ObjectProposal, 'name' | 'code' | 'note'>) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/keep`, send('POST', { look, ...p })).then(r => json<StoryboardDoc>(r)),
+  putBack: (board: string, look: string, name: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/put-back`, send('POST', { look, name })).then(r => json<StoryboardDoc>(r)),
   sync: (board: string, look: string, names?: string[]) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/sync`, send('POST', { look, ...(names && { names }) })).then(r => json<StoryboardDoc>(r)),
 };
 

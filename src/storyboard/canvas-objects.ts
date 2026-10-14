@@ -18,7 +18,14 @@ export interface CanvasObject {
   /** The board, look and scenes it was lifted from, and when. */
   from: { board: string; look: string; scenes: string[] };
   at: number;
+  /** What the last revision was asked, and the versions before it, newest first. */
+  note?: string;
+  earlier?: { code: string; params: string; at: number; note?: string }[];
 }
+
+/** An object as a revision would leave it, for the creator to look at before it is kept. */
+export interface ObjectProposal { name: string; code: string; params: string; note: string; cost?: number }
+export interface ReviseRequest { look: string; name: string; note: string; engine: ShotEngine; model: string; effort?: string; /** A PNG data URL of how it draws now. */ picture?: string }
 
 /** library/objects/<library look>.json */
 export interface ObjectLibrary { look: string; objects: CanvasObject[] }
@@ -54,7 +61,22 @@ export function withoutObjects(style: string): string {
 export function withObjects(style: string, objects: CanvasObject[]): string {
   const base = withoutObjects(style);
   if (!objects.length) return base;
-  return `${base}\n\n${BEGIN}\n${objects.map(o => `// ${o.params}: ${o.means}\n${o.code.trim()}`).join('\n\n')}\n${END}\n`;
+  return `${base}\n\n${BEGIN}\n${objects.map(o => `// ${o.params.replace(/\s+/g, ' ')}: ${o.means.replace(/\s+/g, ' ')}\n${o.code.trim()}`).join('\n\n')}\n${END}\n`;
+}
+
+/** The objects a style carries in its block, as each is introduced there: its call and what it is. */
+export function objectsIn(style: string): { name: string; params: string; means: string }[] {
+  const a = style.indexOf(BEGIN), b = style.indexOf(END, a);
+  if (a < 0 || b < 0) return [];
+  return [...style.slice(a, b).matchAll(/^\/\/ (([A-Za-z]\w*)\(.*?\)): (.*)\nfunction /gm)].map(m => ({ name: m[2], params: m[1], means: m[3] }));
+}
+
+/** What a scene writer is told about them: draw each of these things with its object. */
+export function objectsSection(style: string): string {
+  const list = objectsIn(style);
+  return list.length ? `## The look's library objects (defined in the style)
+These things have an object in the look's library. Wherever the scene shows one of them, draw it by calling its object, with its options for what differs (labels, colours, progress); never draw it by hand or with a function of your own. Draw by hand only what no object here draws, and what connects them.
+${list.map(o => `- ${o.params}: ${o.means}`).join('\n')}` : '';
 }
 
 /** A style written anew (restyled, or put back) keeps the board's objects. */
@@ -141,4 +163,32 @@ export function readFound(raw: unknown, taken: Set<string>, scenes: string[], ex
     found.push({ object: { name, code: code.trim(), means: String(x.means ?? '').trim().slice(0, 300) || name, params: String(x.params ?? '').trim().slice(0, 200) || `${name}(c, x, y, sc = 1, o = {})` }, scenes: in_ });
   }
   return { found, reused, dropped };
+}
+
+/** The call a function declaration makes, as its params line: `name(c, x, y, sc = 1, o = {})`. */
+export const paramsOf = (code: string, name: string) => {
+  const m = new RegExp(`function\\s+${name}\\s*\\(`).exec(code);
+  if (!m) return `${name}(c, x, y, sc = 1, o = {})`;
+  let depth = 0, i = m.index + m[0].length - 1;
+  for (; i < code.length; i++) { if (code[i] === '(') depth++; else if (code[i] === ')' && --depth === 0) break; }
+  return `${name}${code.slice(m.index + m[0].length - 1, i + 1).replace(/\s+/g, ' ')}`;
+};
+
+/** One object revised from the creator's note, every call to it still working. */
+export function revisePrompt(o: { lookName: string; notes: string; styleNames: string[]; object: CanvasObject; calls: string[]; note: string; picture: boolean }): string {
+  return [
+    `# The look: ${o.lookName}\n${o.notes.trim()}`,
+    `## Names the kit and the look's style define (call them as you need)\n${o.styleNames.join(', ')}`,
+    `## The object: ${o.object.params}\n${o.object.means}\n\`\`\`js\n${o.object.code}\n\`\`\``,
+    o.picture ? '## How it draws now\nThe picture attached is the object drawn on its own, with its defaults, centred in a 1600 × 900 frame.' : '',
+    o.calls.length ? `## How scenes call it (each must keep working and keep its meaning)\n${o.calls.map(c => `- \`${c}\``).join('\n')}` : '',
+    `## What the creator asks
+${o.note.trim()}
+
+Revise the object for that, and nothing else: keep how it draws otherwise, in this look.
+- Keep its name and its parameters. New options go in o, each with a default that draws as it does now.
+- It stays centred on x, y at scale sc; \`${o.object.name}(c, 800, 470)\` alone draws it finished.
+- It uses only the kit, the style's P, LOOK and helpers; any helper of its own goes inside it.
+Reply with one \`\`\`js block holding the one function declaration, nothing else.`,
+  ].filter(Boolean).join('\n\n');
 }
