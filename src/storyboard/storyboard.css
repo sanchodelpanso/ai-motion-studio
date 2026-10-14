@@ -1817,6 +1817,38 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .object-card .object-specimen canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--ground); }
 .sb .object-card .look2d-head .quiet, .sb .object-card .look2d-head .badge { margin-left: auto; }
 
+/* Objects review: the candidates as boxes on the scene, where their code draws. */
+.sb .object-review { display: grid; gap: 10px; }
+.sb .object-review-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.sb .review-tabs { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.sb .review-tabs button { height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--soft); font-size: 12px; font-family: var(--mono); cursor: pointer; }
+.sb .review-tabs button.on { border-color: var(--cyan); color: var(--text); }
+.sb .review-frame { position: relative; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--ground); touch-action: none; user-select: none; }
+.sb .review-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sb .review-box { position: absolute; box-sizing: border-box; border: 2px dashed var(--amber); background: #f2a33c1f; cursor: move; }
+.sb .review-box.approved { border: 2px solid var(--ok); background: #7cc79d26; }
+.sb .review-box.discarded { border: 1px dashed var(--ghost); background: none; opacity: .5; pointer-events: none; }
+.sb .review-box.discarded.selected { pointer-events: auto; }
+.sb .review-box.selected { box-shadow: 0 0 0 2px var(--cyan); z-index: 2; }
+.sb .review-tag { position: absolute; left: -2px; bottom: 100%; padding: 1px 6px; border-radius: 4px 4px 0 0; background: #000c; color: var(--text); font: 11px var(--mono); white-space: nowrap; pointer-events: none; }
+.sb .review-box .handle { position: absolute; width: 12px; height: 12px; background: var(--cyan); border: 2px solid var(--ground); border-radius: 3px; box-sizing: border-box; }
+.sb .review-box .handle.nw { left: -7px; top: -7px; cursor: nwse-resize; }
+.sb .review-box .handle.ne { right: -7px; top: -7px; cursor: nesw-resize; }
+.sb .review-box .handle.sw { left: -7px; bottom: -7px; cursor: nesw-resize; }
+.sb .review-box .handle.se { right: -7px; bottom: -7px; cursor: nwse-resize; }
+.sb .review-call { position: absolute; box-sizing: border-box; border: 1px dotted #fff9; pointer-events: none; }
+.sb .review-call span { position: absolute; right: 0; top: 0; padding: 0 4px; background: #0008; color: #fffc; font: 9px var(--mono); }
+.sb .review-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 960px; }
+.sb .review-row { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); cursor: pointer; }
+.sb .review-row.approved { border-color: var(--ok); }
+.sb .review-row.discarded { opacity: .55; }
+.sb .review-row.selected { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.sb .review-status { display: inline-flex; gap: 6px; }
+.sb .review-what { display: grid; gap: 2px; min-width: 0; }
+.sb .review-what .hint { margin: 0; }
+.sb .review-what .warn { color: var(--amber); }
+.sb .review-name { width: 14em; max-width: 100%; }
+
 /* In-UI Provider Authentication Modal */
 .modal.provider-auth-modal {
   width: min(680px, 94vw);

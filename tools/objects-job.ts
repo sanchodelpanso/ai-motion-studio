@@ -1,9 +1,13 @@
-// Lifting the objects out of a canvas 2D look's scenes into the look library (src/storyboard/canvas-objects.ts), in the
-// API process so it carries on when the page closes. First a model reads the scenes picked and writes the things they
-// draw as library functions, each checked in the sandbox on its own; they are saved to the library and copied into the
-// board look's style. Then each scene is rewritten to call them, checked, and saved, its previous code kept to put
-// back. A scene that cannot be rewritten keeps its code, which still runs.
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+// Lifting the objects out of a canvas 2D look's scenes into the look library (src/storyboard/canvas-objects.ts), in two
+// steps with the creator between them, in the API process so it carries on when the page closes.
+// Analyze: a model reads the scenes picked and names the things they draw, and the code that draws each (a function, or
+// lines). Nothing is written to the library. The candidates are kept in renders/objects-review/ for the page, which runs
+// the scenes to measure where each draws, and for the creator, who approves, discards or moves each.
+// Extract: only the approved candidates. A model writes each as a library function from the code that draws it, checked
+// in the sandbox on its own; they are saved to the library and copied into the board look's style. Then each scene is
+// rewritten to call them, checked, and saved, its previous code kept to put back. A scene that cannot be rewritten keeps
+// its code, which still runs.
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';
@@ -11,8 +15,8 @@ import type { ClaudeEffort } from '../src/agents/claude.ts';
 import type { CodexEffort } from '../src/agents/codex.ts';
 import { ANIMATIC_KIT, extractCode, repairCodePrompt, transitionOf } from '../src/storyboard/animatic.ts';
 import {
-  MAX_OBJECT_CODE, OBJECTS_SYSTEM, definedIn, findPrompt, paramsOf, readFound, revisePrompt, rewritePrompt, specimenCode, withObjects, withoutObjects,
-  type CanvasObject, type ObjectProposal, type ReviseRequest, type Found, type ObjectLibrary, type Reused, type ObjectsDone, type ObjectsJob, type ObjectsRequest,
+  MAX_OBJECT_CODE, OBJECTS_SYSTEM, analyzePrompt, definedIn, isObjectName, paramsOf, pieceOf, placementProblem, readCandidates, readFound, revisePrompt, rewritePrompt, specimenCode, withObjects, withoutObjects, writePrompt,
+  type Bounds, type Candidate, type CandidatePatch, type CanvasObject, type ExtractRequest, type Found, type ObjectLibrary, type ObjectProposal, type ObjectReview, type ObjectsDone, type ObjectsJob, type ObjectsRequest, type ReviseRequest, type WriteItem,
 } from '../src/storyboard/canvas-objects.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { beatsOf, durationOf, earlierDrawings, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
@@ -24,13 +28,13 @@ import { NodeCodexClient } from './codex-cli.ts';
 import { NodeGeminiClient } from './gemini-cli.ts';
 import { explainFailure } from './limits.ts';
 import { look2DJobStatus } from './look2d-job.ts';
-import { DATA_ROOT } from './scene-store.ts';
-import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
+import { DATA_ROOT, RENDERS_DIR } from './scene-store.ts';
+import { readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
 
 export const OBJECTS_DIR = path.join(DATA_ROOT, 'library', 'objects');
 /** Replies sent back with what failed before a piece is given up on. */
 const REPAIRS = 2;
-/** Scene code read in one find call, in characters: about 40k tokens. */
+/** Scene code read in one call, in characters: about 40k tokens. */
 const FIND_BATCH = 150_000;
 const AT_ONCE = 3;
 const LOG_LINES = 60;
@@ -85,6 +89,71 @@ export async function syncObjects(board: string, lookId: string, names?: string[
   })).doc;
 }
 
+// The review: the candidates of the last analysis of a look, until they are extracted. One file per board and look,
+// written whole, one write at a time.
+const REVIEWS_DIR = path.join(RENDERS_DIR, 'objects-review');
+const reviewFile = (board: string, look: string) => {
+  storyboardPath(board);
+  if (!/^[\w-]{1,80}$/.test(look)) throw fail(400, `Invalid look "${look}".`);
+  return path.join(REVIEWS_DIR, board, `${look}.json`);
+};
+export async function readReview(board: string, look: string): Promise<ObjectReview | null> {
+  try { return JSON.parse(await readFile(reviewFile(board, look), 'utf8')) as ObjectReview; }
+  catch (e) { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null; throw e; }
+}
+let reviewing: Promise<unknown> = Promise.resolve();
+function changeReview(board: string, look: string, change: (was: ObjectReview | null) => ObjectReview | null): Promise<ObjectReview | null> {
+  const run = reviewing.then(async () => {
+    const file = reviewFile(board, look), next = change(await readReview(board, look));
+    await mkdir(path.dirname(file), { recursive: true });
+    if (next) { const tmp = `${file}.${process.pid}.tmp`; await writeFile(tmp, `${JSON.stringify(next, null, 2)}\n`); await rename(tmp, file); }
+    else await rm(file, { force: true });
+    return next;
+  });
+  reviewing = run.catch(() => undefined);
+  return run;
+}
+export const clearReview = (board: string, look: string) => changeReview(board, look, () => null).then(() => undefined);
+
+const STATUSES = ['proposed', 'approved', 'discarded'];
+const isBounds = (v: unknown): v is Bounds => Array.isArray(v) && v.length === 4 && v.every(n => typeof n === 'number' && Number.isFinite(n) && n >= -0.01 && n <= 1.01);
+
+/** What the page changed of the candidates: their status, where their code is, and where it draws. Checked against the scenes as they are. */
+export async function patchReview(board: string, lookId: string, patches: CandidatePatch[]): Promise<ObjectReview> {
+  const doc = await readStoryboard(board), look = doc.looks2d?.find(l => l.id === lookId);
+  if (!look) throw fail(404, 'That look is gone from this storyboard. Reload the page.');
+  // A name is an object of the library already (then the candidate is that object), or a new one the kit and style do not use.
+  const inLibrary = new Set((await readObjects(look.library?.look ?? '')).objects.map(o => o.name)), used = new Set([...definedIn(ANIMATIC_KIT), ...definedIn(look.style)]);
+  const next = await changeReview(board, lookId, was => {
+    if (!was) throw fail(404, 'There is nothing to review: analyze the scenes first.');
+    return { ...was, candidates: was.candidates.map(c => {
+      const p = patches.find(x => x?.id === c.id);
+      if (!p) return c;
+      const out: Candidate = { ...c };
+      if (p.name !== undefined) {
+        if (!isObjectName(String(p.name))) throw fail(400, `"${p.name}" is not a camelCase name.`);
+        if (inLibrary.has(p.name)) { out.name = p.name; out.reuse = p.name; }
+        else if (used.has(p.name)) throw fail(400, `"${p.name}" is a name the kit or the look's style has taken.`);
+        else { out.name = p.name; delete out.reuse; }
+      }
+      if (p.status !== undefined) { if (!STATUSES.includes(p.status)) throw fail(400, `Unknown status "${p.status}".`); out.status = p.status; }
+      if (p.at !== undefined) {
+        const bad = placementProblem(p.at, look.scenes[c.scene]?.code ?? '', look.style);
+        if (bad) throw fail(400, `${c.name}: ${bad}`);
+        out.at = p.at.fn !== undefined ? { fn: p.at.fn } : { lines: [p.at.lines![0], p.at.lines![1]] };
+      }
+      if (p.bounds !== undefined) {
+        const entries = Object.entries(p.bounds ?? {});
+        if (entries.length > 12 || !entries.every(([t, b]) => Number.isFinite(Number(t)) && isBounds(b))) throw fail(400, `${c.name}: bounds are x, y, width, height as fractions of the frame, by time.`);
+        if (entries.length) out.bounds = Object.fromEntries(entries.map(([t, b]) => [t, b.map(n => Math.round(n * 1e5) / 1e5) as Bounds])); else delete out.bounds;
+      }
+      if (p.problem !== undefined) { if (p.problem) out.problem = String(p.problem).slice(0, 200); else delete out.problem; }
+      return out;
+    }) };
+  });
+  return next!;
+}
+
 interface Live extends ObjectsJob { controller: AbortController }
 const jobs = new Map<string, Live>();
 const lasts = new Map<string, ObjectsDone>();
@@ -103,18 +172,24 @@ export function cancelObjectsJob(board: string) {
 /** Whether objects are being lifted out of this look: a 2D run waits for it. */
 export const objectsBusy = (board: string, look: string) => jobs.get(board)?.look === look;
 
-/** `client` stands in for the engine in tests. */
-export async function startObjectsJob(board: string, input: ObjectsRequest, client: ChatClient = clientFor(input.engine, input.effort)): Promise<ObjectsJob> {
+type LookOf = NonNullable<StoryboardDoc['looks2d']>[number];
+/** What a run is given: the board as it was read, its look, and the means to log, ask the model and stop. */
+interface Run { doc: StoryboardDoc; look: LookOf; libraryLook: string; current: Live; signal: AbortSignal; say(text: string, tone?: 'ok' | 'warn' | 'error'): void; chat(messages: ChatMessage[], numPredict: number): Promise<string> }
+
+/** The look a run is for, checked: a canvas look drawn from a library look, not being drawn right now. */
+async function lookFor(board: string, lookId: string) {
   if (jobs.has(board)) throw fail(409, 'Objects are already being lifted out of this storyboard. Wait for it or stop it.');
-  const doc = await readStoryboard(board), look = doc.looks2d?.find(l => l.id === input.look);
+  const doc = await readStoryboard(board), look = doc.looks2d?.find(l => l.id === lookId);
   if (!look) throw fail(404, 'That look is gone from this storyboard. Reload the page.');
   if (look.graph) throw fail(409, 'A scene graph look keeps its objects already: see them in Objects.');
   if (!look.library) throw fail(409, 'Objects go to the look library under the library look this one came from; this look did not come from one.');
   if (look2DJobStatus(board).jobs.some(j => j.look === look.id)) throw fail(409, 'That look is being drawn. Wait for it, or stop it, first.');
-  const scenes = doc.scenes.filter(s => input.scenes.includes(s.id) && look.scenes[s.id]?.code.trim()).map(s => s.id);
-  if (!scenes.length) throw fail(400, 'Pick scenes drawn in this look.');
-  const libraryLook = look.library.look;
-  const current: Live = { id: newId(), board, look: look.id, started: Date.now(), phase: 'find', scenes, found: [], done: [], failed: [], log: [], controller: new AbortController() };
+  return { doc, look, libraryLook: look.library.look };
+}
+
+/** Start a run: it is the board's one until it ends, and its outcome is kept as the last. */
+function launch(kind: 'analyze' | 'extract', board: string, { doc, look, libraryLook }: Awaited<ReturnType<typeof lookFor>>, scenes: string[], input: ObjectsRequest | ExtractRequest, client: ChatClient, what: string, work: (r: Run) => Promise<void>): ObjectsJob {
+  const current: Live = { id: newId(), board, look: look.id, started: Date.now(), kind, phase: kind === 'analyze' ? 'analyze' : 'write', scenes, found: [], done: [], failed: [], log: [], controller: new AbortController() };
   jobs.set(board, current);
   lasts.delete(board);
   const signal = current.controller.signal;
@@ -125,58 +200,136 @@ export async function startObjectsJob(board: string, input: ObjectsRequest, clie
     return reply.content;
   };
   const finish = (done: Pick<ObjectsDone, 'ok' | 'error'>) => {
-    lasts.set(board, { id: current.id, board, found: current.found, done: current.done, failed: current.failed, finished: Date.now(), seconds: (Date.now() - current.started) / 1000, ...(current.cost && { cost: current.cost }), ...done });
+    lasts.set(board, { id: current.id, board, kind, found: current.found, done: current.done, failed: current.failed, finished: Date.now(), seconds: (Date.now() - current.started) / 1000, ...(current.cost && { cost: current.cost }), ...done });
     jobs.delete(board);
   };
+  hold(during(board, what, () => work({ doc, look, libraryLook, current, signal, say, chat }))
+    .then(() => finish({ ok: true }))
+    .catch(e => finish({ ok: false, error: signal.aborted ? 'Stopped.' : explainFailure((e as Error).message) })));
+  return publicJob(current);
+}
 
-  const run = async () => {
-    // Phase one: what the scenes draw, as library functions, a batch of scenes a call.
-    const lib = await readObjects(libraryLook);
-    const base = look.style, styleNames = [...new Set([...definedIn(ANIMATIC_KIT), ...definedIn(base)])];
-    const taken = new Set([...styleNames, ...lib.objects.map(o => o.name)]);
-    const batches: string[][] = [];
-    for (const id of scenes) {
-      const last = batches.at(-1), size = (b: string[]) => b.reduce((n, s) => n + look.scenes[s].code.length, 0);
-      if (last && size(last) + look.scenes[id].code.length <= FIND_BATCH) last.push(id); else batches.push([id]);
-    }
-    const kept: CanvasObject[] = [], uses = new Map<string, Set<string>>();
-    // Library objects that scenes still draw themselves (a scene a run before could not rewrite, say).
-    const reused = new Map<string, Set<string>>(), existing = new Set(lib.objects.map(o => o.name));
-    // A scene with its own function of that name draws it itself, whatever it calls.
-    const calls = (code: string, name: string) => new RegExp(`(^|[^\\w.$])${name}\\s*\\(`).test(code) && !new RegExp(`function\\s+${name}\\s*\\(`).test(code);
-    const scn = (id: string) => `SC ${String(doc.scenes.findIndex(s => s.id === id) + 1).padStart(2, '0')}`;
+/** Scenes in groups whose code is read in one call. */
+function batched(ids: string[], size: (id: string) => number): string[][] {
+  const batches: string[][] = [];
+  for (const id of ids) {
+    const last = batches.at(-1);
+    if (last && last.reduce((n, s) => n + size(s), 0) + size(id) <= FIND_BATCH) last.push(id); else batches.push([id]);
+  }
+  return batches;
+}
+
+/**
+ * Step one: a model names the things these scenes draw and the code that draws each. Written nowhere but the review,
+ * for the page to measure and the creator to go through. `client` stands in for the engine in tests.
+ */
+export async function startAnalyzeJob(board: string, input: ObjectsRequest, client: ChatClient = clientFor(input.engine, input.effort)): Promise<ObjectsJob> {
+  const ready = await lookFor(board, input.look), { doc, look, libraryLook } = ready;
+  const scenes = doc.scenes.filter(s => input.scenes.includes(s.id) && look.scenes[s.id]?.code.trim()).map(s => s.id);
+  if (!scenes.length) throw fail(400, 'Pick scenes drawn in this look.');
+  return launch('analyze', board, ready, scenes, input, client, `Reading ${scenes.length} scene${scenes.length === 1 ? '' : 's'} for objects`, async ({ current, say, chat, signal }) => {
+    const lib = await readObjects(libraryLook), base = look.style, styleNames = [...new Set([...definedIn(ANIMATIC_KIT), ...definedIn(base)])];
+    const taken = new Set([...styleNames, ...lib.objects.map(o => o.name)]), inLibrary = new Set(lib.objects.map(o => o.name));
+    const sources = Object.fromEntries(scenes.map(id => [id, { code: look.scenes[id].code, style: base }]));
+    const batches = batched(scenes, id => look.scenes[id].code.length), named: Candidate[] = [];
     for (const [k, batch] of batches.entries()) {
       say(`Reading ${batch.length} scene${batch.length === 1 ? '' : 's'} for objects${batches.length > 1 ? ` (part ${k + 1} of ${batches.length})` : ''}…`);
-      let messages: ChatMessage[] = [{ role: 'system', content: OBJECTS_SYSTEM }, { role: 'user', content: findPrompt({
-        lookName: look.name, notes: look.notes, styleNames, library: lib.objects, found: kept,
+      let messages: ChatMessage[] = [{ role: 'system', content: OBJECTS_SYSTEM }, { role: 'user', content: analyzePrompt({
+        lookName: look.name, notes: look.notes, styleNames, library: lib.objects,
         entities: (doc.entities ?? []).map(e => ({ id: e.id, name: e.name, means: e.means })),
-        scenes: batch.map(id => ({ id, title: doc.scenes.find(s => s.id === id)!.title, code: look.scenes[id].code })),
+        scenes: batch.map(id => ({ id, title: doc.scenes.find(s => s.id === id)!.title, code: look.scenes[id].code, style: base })),
       }) }];
       for (let attempt = 0; ; attempt++) {
-        const content = await chat(messages, 32_000);
-        let found: Found[] = [], again: Reused[] = [], problems: string[] = [];
-        try { ({ found, reused: again, dropped: problems } = readFound(extractJson(content), new Set([...taken, ...kept.map(o => o.name)]), batch, existing)); }
-        catch (e) { problems = [`The reply is not JSON: ${(e as Error).message}`]; }
-        // Each one must compile on the style with the others and draw on its own with its defaults.
-        const good: Found[] = [];
-        for (const f of found) {
-          const style = withObjects(base, [...lib.objects, ...kept, ...good.map(g => ({ ...g.object, from: { board, look: look.id, scenes: g.scenes }, at: 0 })), { ...f.object, from: { board, look: look.id, scenes: [] }, at: 0 }]);
-          const { errors } = checkAnimaticCode(style, specimenCode(f.object.name), 'cut', 1, [0, 1]);
-          if (errors.length) problems.push(`${f.object.name} does not draw on its own: ${errors.slice(0, 2).join(' ')}`); else good.push(f);
+        const content = await chat(messages, 16_000);
+        let read: ReturnType<typeof readCandidates>, broken = '';
+        try { read = readCandidates(extractJson(content), { scenes: Object.fromEntries(batch.map(id => [id, sources[id]])), taken, library: inLibrary }); if (/no "candidates" list/.test(read.dropped[0] ?? '')) broken = read.dropped[0]; }
+        catch (e) { read = { candidates: [], dropped: [] }; broken = `The reply is not JSON: ${(e as Error).message}`; }
+        if (!broken || attempt >= REPAIRS) {
+          named.push(...read.candidates);
+          if (read.candidates.length) say(`Named ${[...new Set(read.candidates.map(c => c.name))].join(', ')}.`, 'ok');
+          if (broken) say(`Left out: ${broken}`, 'warn');
+          else if (read.dropped.length) say(`Left out: ${read.dropped.slice(0, 3).join(' ')}`, 'warn');
+          break;
         }
-        for (const g of good) { kept.push({ ...g.object, from: { board, look: look.id, scenes: g.scenes }, at: Date.now() }); uses.set(g.object.name, new Set(g.scenes)); }
-        if (good.length) say(`Found ${good.map(g => g.object.name).join(', ')}.`, 'ok');
-        // Checked before any call: a scene that already calls the object has nothing to rewrite for it.
-        for (const r of again) for (const id of r.scenes) if (!calls(look.scenes[id].code, r.name)) reused.set(r.name, new Set([...(reused.get(r.name) ?? []), id]));
-        const broken = problems.filter(p => / does not draw on its own|not JSON|no "objects"/.test(p));
-        if (!broken.length || attempt >= REPAIRS) { if (broken.length) say(`Left out: ${broken.slice(0, 3).join(' ')}`, 'warn'); break; }
-        messages = [...messages, { role: 'assistant', content }, { role: 'user', content: `These could not be used:\n${broken.map(p => `- ${p}`).join('\n')}\n\nReply with the whole JSON object again: the objects kept as they were, the broken ones fixed or left out.` }];
-        kept.splice(kept.length - good.length, good.length);
+        messages = [...messages, { role: 'assistant', content }, { role: 'user', content: `That could not be used: ${broken}\n\nReply with the whole JSON object again.` }];
       }
       if (signal.aborted) throw new Error('Stopped.');
     }
+    const candidates = named.map((c, i) => ({ ...c, id: `c${i + 1}` }));
+    await changeReview(board, look.id, () => ({ board, look: look.id, run: current.id, at: Date.now(), scenes, sceneAt: Object.fromEntries(scenes.map(id => [id, look.scenes[id].at])), candidates }));
+    current.found = [...new Set(candidates.map(c => c.name))];
+    say(candidates.length ? `${candidates.length} candidate${candidates.length === 1 ? '' : 's'} to review: nothing is written to the library until you approve them.` : 'No object worth lifting out was found.', candidates.length ? 'ok' : 'warn');
+  });
+}
+
+/**
+ * Step two: the approved candidates become library objects, and the scenes that draw them call them. A candidate that
+ * is an object the library has already costs no object, only the rewrite of its scene.
+ */
+export async function startExtractJob(board: string, input: ExtractRequest, client: ChatClient = clientFor(input.engine, input.effort)): Promise<ObjectsJob> {
+  const ready = await lookFor(board, input.look), { doc, look, libraryLook } = ready;
+  const review = await readReview(board, look.id);
+  if (!review) throw fail(409, 'Analyze the scenes first, and approve what to lift out.');
+  const approved = review.candidates.filter(c => c.status === 'approved');
+  if (!approved.length) throw fail(400, 'Approve at least one object.');
+  // What was read of a scene that has been drawn again since no longer says where its code is.
+  const stale = new Set(approved.filter(c => !look.scenes[c.scene] || look.scenes[c.scene].at !== review.sceneAt[c.scene]).map(c => c.scene));
+  const use = approved.filter(c => !stale.has(c.scene) && !placementProblem(c.at, look.scenes[c.scene].code, look.style));
+  if (!use.length) throw fail(409, 'The scenes were drawn again since they were read: analyze them again.');
+  const scenes = doc.scenes.filter(s => use.some(c => c.scene === s.id)).map(s => s.id);
+  return launch('extract', board, ready, scenes, input, client, `Lifting ${[...new Set(use.map(c => c.name))].length} objects out of ${scenes.length} scene${scenes.length === 1 ? '' : 's'} into the library`, async ({ current, say, chat, signal }) => {
+    const lib = await readObjects(libraryLook);
+    const base = look.style, styleNames = [...new Set([...definedIn(ANIMATIC_KIT), ...definedIn(base)])];
+    const taken = new Set([...styleNames, ...lib.objects.map(o => o.name)]), existing = new Set(lib.objects.map(o => o.name));
+    const scn = (id: string) => `SC ${String(doc.scenes.findIndex(s => s.id === id) + 1).padStart(2, '0')}`;
+    // A scene with its own function of that name draws it itself, whatever it calls.
+    const calls = (code: string, name: string) => new RegExp(`(^|[^\\w.$])${name}\\s*\\(`).test(code) && !new RegExp(`function\\s+${name}\\s*\\(`).test(code);
+    for (const id of stale) say(`${scn(id)} was drawn again since it was read: its candidates are left in the review.`, 'warn');
+
+    // Library objects the scenes still draw by hand, and objects still to write.
+    const reused = new Map<string, Set<string>>(), items = new Map<string, WriteItem>(), uses = new Map<string, Set<string>>();
+    for (const c of use) {
+      const code = look.scenes[c.scene].code;
+      if (existing.has(c.name)) { if (!calls(code, c.name)) reused.set(c.name, new Set([...(reused.get(c.name) ?? []), c.scene])); continue; }
+      const item = items.get(c.name) ?? { name: c.name, means: c.means, pieces: [] };
+      item.pieces.push(pieceOf(c, doc.scenes.find(s => s.id === c.scene)!.title, code, base));
+      items.set(c.name, item);
+      uses.set(c.name, new Set([...(uses.get(c.name) ?? []), c.scene]));
+    }
     if (reused.size) say(`Still drawn by hand: ${[...reused].map(([n, ids]) => `${n} in ${[...ids].map(scn).join(', ')}`).join('; ')}.`);
-    if (!kept.length && !reused.size) { say('No object worth lifting out was found, and every scene calls the ones the library has.', 'warn'); return; }
+
+    // Phase one: the approved objects, written as library functions, a batch of them a call.
+    const kept: CanvasObject[] = [];
+    const sizeOf = (it: WriteItem) => it.pieces.reduce((n, p) => n + p.code.length + (p.sceneCode?.length ?? 0), 0);
+    const groups: WriteItem[][] = [];
+    for (const it of items.values()) { const last = groups.at(-1); if (last && last.reduce((n, x) => n + sizeOf(x), 0) + sizeOf(it) <= FIND_BATCH) last.push(it); else groups.push([it]); }
+    for (const [k, group] of groups.entries()) {
+      say(`Writing ${group.map(g => g.name).join(', ')}${groups.length > 1 ? ` (part ${k + 1} of ${groups.length})` : ''}…`);
+      const wanted = new Set(group.map(g => g.name));
+      let messages: ChatMessage[] = [{ role: 'system', content: OBJECTS_SYSTEM }, { role: 'user', content: writePrompt({ lookName: look.name, notes: look.notes, styleNames, library: lib.objects, written: kept, items: group }) }];
+      for (let attempt = 0; ; attempt++) {
+        const content = await chat(messages, 32_000);
+        let found: Found[] = [], problems: string[] = [];
+        try { ({ found, dropped: problems } = readFound(extractJson(content), new Set([...taken, ...kept.map(o => o.name)]), new Set([...wanted].filter(n => !kept.some(o => o.name === n))))); }
+        catch (e) { problems = [`The reply is not JSON: ${(e as Error).message}`]; }
+        // Each one must compile on the style with the others and draw on its own with its defaults.
+        const good: CanvasObject[] = [];
+        for (const f of found) {
+          const object: CanvasObject = { ...f.object, from: { board, look: look.id, scenes: [...(uses.get(f.object.name) ?? [])] }, at: Date.now() };
+          const style = withObjects(base, [...lib.objects, ...kept, ...good, object]);
+          const { errors } = checkAnimaticCode(style, specimenCode(f.object.name), 'cut', 1, [0, 1]);
+          if (errors.length) problems.push(`${f.object.name} does not draw on its own: ${errors.slice(0, 2).join(' ')}`); else good.push(object);
+        }
+        kept.push(...good);
+        if (good.length) say(`Wrote ${good.map(g => g.name).join(', ')}.`, 'ok');
+        const missing = [...wanted].filter(n => !kept.some(o => o.name === n));
+        const broken = problems.filter(p => / does not draw on its own|not JSON|no "objects"/.test(p));
+        if (!missing.length || attempt >= REPAIRS) { if (missing.length) say(`Not written: ${missing.join(', ')}${broken.length ? `. ${broken.slice(0, 3).join(' ')}` : ''}`, 'warn'); break; }
+        messages = [...messages, { role: 'assistant', content }, { role: 'user', content: `These could not be used:\n${(broken.length ? broken : missing.map(n => `${n} is missing from the reply.`)).map(p => `- ${p}`).join('\n')}\n\nReply with the JSON object again holding only the objects not written yet, fixed.` }];
+      }
+      if (signal.aborted) throw new Error('Stopped.');
+    }
+    if (!kept.length && !reused.size) { say('Nothing could be written, so nothing changed. The candidates stay in the review.', 'warn'); return; }
 
     // Saved to the library, and copied into this look's style beside what it has.
     if (kept.length) {
@@ -238,13 +391,12 @@ export async function startObjectsJob(board: string, input: ObjectsRequest, clie
         }
       }
     }));
-    if (signal.aborted) throw new Error('Stopped.');
-  };
 
-  hold(during(board, `Lifting objects out of ${scenes.length} scene${scenes.length === 1 ? '' : 's'} into the library`, run)
-    .then(() => finish({ ok: true }))
-    .catch(e => finish({ ok: false, error: signal.aborted ? 'Stopped.' : explainFailure((e as Error).message) })));
-  return publicJob(current);
+    // What was lifted is no longer a candidate; what was not (a scene that kept its code, an object not written) stays.
+    const lifted = (c: Candidate) => (kept.some(o => o.name === c.name) || reused.get(c.name)?.has(c.scene)) && current.done.includes(c.scene);
+    await changeReview(board, look.id, was => was && { ...was, candidates: was.candidates.filter(c => !(c.status === 'approved' && use.some(u => u.id === c.id) && lifted(c))) });
+    if (signal.aborted) throw new Error('Stopped.');
+  });
 }
 
 // Revising one object from the creator's note: proposed first, kept or dropped by the creator. A version kept goes to

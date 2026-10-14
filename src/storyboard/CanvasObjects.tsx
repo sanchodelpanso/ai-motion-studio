@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
 import { boardApi, objectsApi } from './api.ts';
-import { callsOf, specimenCode, withObjects, type CanvasObject, type ObjectLibrary, type ObjectProposal, type ObjectsStatus } from './canvas-objects.ts';
+import { callsOf, specimenCode, withObjects, type CanvasObject, type ObjectLibrary, type ObjectProposal, type ObjectReview as Review, type ObjectsStatus } from './canvas-objects.ts';
 import { EngineNote, useEngine } from './engine.tsx';
+import { ObjectReview } from './ObjectReview.tsx';
 import { SKETCH_FONTS } from './sketches/index.ts';
 import { compileThumbnail } from './thumbnail.ts';
 import { pad2, type Look2D, type StoryboardDoc } from './types.ts';
@@ -96,6 +97,8 @@ export function CanvasObjects({ doc, look, onReplace }: { doc: StoryboardDoc; lo
   const lib = look.library?.look;
   const [library, setLibrary] = useState<ObjectLibrary | null>(null);
   const [status, setStatus] = useState<ObjectsStatus | null>(null);
+  /** The candidates of the last analysis, until they are extracted. */
+  const [review, setReview] = useState<Review | null>(null);
   const [error, setError] = useState('');
   /** The object being revised, one at a time. */
   const [revising, setRevising] = useState('');
@@ -104,7 +107,9 @@ export function CanvasObjects({ doc, look, onReplace }: { doc: StoryboardDoc; lo
   const chosen = drawn.filter(s => picked.includes(s.id)).map(s => s.id);
 
   const loadLibrary = useCallback(() => { if (lib) objectsApi.library(doc.id, lib).then(setLibrary, e => setError((e as Error).message)); }, [doc.id, lib]);
+  const loadReview = useCallback(() => { objectsApi.review(doc.id, look.id).then(setReview, e => setError((e as Error).message)); }, [doc.id, look.id]);
   useEffect(() => { loadLibrary(); }, [loadLibrary]);
+  useEffect(() => { setReview(null); loadReview(); }, [loadReview]);
   // Followed while a run goes; when it ends, the board and the library are read again.
   const job = status?.job, going = useRef(false);
   useEffect(() => {
@@ -113,7 +118,7 @@ export function CanvasObjects({ doc, look, onReplace }: { doc: StoryboardDoc; lo
       try {
         const s = await objectsApi.status(doc.id);
         if (!alive) return;
-        if (going.current && !s.job) { loadLibrary(); boardApi.read(doc.id).then(onReplace, () => undefined); }
+        if (going.current && !s.job) { loadLibrary(); loadReview(); boardApi.read(doc.id).then(onReplace, () => undefined); }
         going.current = !!s.job;
         setStatus(s);
         timer = setTimeout(tick, s.job ? 1500 : 6000);
@@ -127,10 +132,20 @@ export function CanvasObjects({ doc, look, onReplace }: { doc: StoryboardDoc; lo
 
   const objects = library?.objects ?? [], here = new Set(look.objects ?? []);
   const onBoard = objects.filter(o => here.has(o.name)), elsewhere = objects.filter(o => !here.has(o.name));
-  const run = async () => {
+  const start = async (what: 'analyze' | 'extract') => {
     setError('');
-    try { going.current = true; setStatus({ job: await objectsApi.extract(doc.id, { look: look.id, scenes: chosen, engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) }), last: null }); }
-    catch (e) { setError((e as Error).message); }
+    const request = { look: look.id, engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) };
+    try { going.current = true; setStatus({ job: await (what === 'analyze' ? objectsApi.analyze(doc.id, { ...request, scenes: chosen }) : objectsApi.extract(doc.id, request)), last: null }); }
+    catch (e) { going.current = false; setError((e as Error).message); }
+  };
+  const approved = review?.candidates.filter(c => c.status === 'approved') ?? [];
+  const analyze = () => {
+    if (review?.candidates.length && !confirm(tr('Name the objects again? The {n} candidates being reviewed, and what you decided about them, are replaced.', { n: review.candidates.length }))) return;
+    start('analyze');
+  };
+  const clear = async () => {
+    if (!confirm(tr('Throw away the candidates being reviewed? Nothing has been written to the library.'))) return;
+    try { await objectsApi.clearReview(doc.id, look.id); setReview(null); } catch (e) { setError((e as Error).message); }
   };
   const bringIn = async (names?: string[]) => {
     setError('');
@@ -157,8 +172,8 @@ export function CanvasObjects({ doc, look, onReplace }: { doc: StoryboardDoc; lo
   return <div className="objects-panel">
     {error && <p className="error" role="alert">{error}</p>}
     <section className="objects-section objects-extract">
-      <div className="field-label">{tr('Lift objects out of scenes')}<span>{tr('into the library look {look}', { look: lib })}</span></div>
-      <p className="hint">{tr('A model reads the scenes picked, writes the things they draw (a hand, a rack, an envelope) as objects in the library, then rewrites each scene to call them. Each rewrite is checked before it is kept; the code it replaces is kept to put back.')}</p>
+      <div className="field-label">{tr('Find objects in scenes')}<span>{tr('for the library look {look}', { look: lib })}</span></div>
+      <p className="hint">{tr('A model reads the scenes picked and names the things they draw (a hand, a rack, an envelope) and the code that draws each. Nothing is written yet: the studio runs the scenes to see where each one draws, and you approve, discard or adjust each below.')}</p>
       <div className="objects-scenes" role="group" aria-label={tr('Scenes to read')}>
         <label className="check"><input type="checkbox" checked={chosen.length === drawn.length && drawn.length > 0} disabled={!!job}
           onChange={e => setPicked(e.target.checked ? drawn.map(s => s.id) : [])} />{tr('All drawn scenes')} ({drawn.length})</label>
@@ -169,16 +184,27 @@ export function CanvasObjects({ doc, look, onReplace }: { doc: StoryboardDoc; lo
       <div className="actions">
         {job
           ? <button type="button" className="go stop" onClick={() => objectsApi.cancel(doc.id).catch(e => setError((e as Error).message))}>{tr('Stop')}</button>
-          : <button type="button" className="go" disabled={!chosen.length || !choice.ready} onClick={run}>{tr('Lift objects out of {n} scenes', { n: chosen.length })}</button>}
+          : <button type="button" className="go" disabled={!chosen.length || !choice.ready} onClick={analyze}>{tr('Name the objects in {n} scenes', { n: chosen.length })}</button>}
       </div>
       {job && <div className="objects-run" role="status">
-        <p className="run-line">{job.phase === 'find' ? tr('Reading the scenes for objects…') : `${tr('Rewriting scenes to call them')} · ${job.done.length + job.failed.length} / ${job.scenes.length}`}</p>
+        <p className="run-line">{job.phase === 'analyze' ? tr('Reading the scenes for objects…') : job.phase === 'write' ? tr('Writing the approved objects…') : `${tr('Rewriting scenes to call them')} · ${job.done.length + job.failed.length} / ${job.scenes.length}`}</p>
         <ul className="log">{job.log.slice(-8).map((l, i) => <li key={i} className={l.tone ?? ''}>{l.text}</li>)}</ul>
       </div>}
       {!job && last && <p className={last.ok ? 'run-line' : 'run-line error'}>
-        {last.ok ? `${tr('Found')} ${last.found.length ? last.found.join(', ') : tr('nothing new')}; ${last.done.length} ${tr('scenes rewritten')}${last.failed.length ? `, ${last.failed.length} ${tr('kept their code')} (${last.failed.map(f => scn(f.scene)).join(', ')})` : ''}.` : last.error}
+        {!last.ok ? last.error : last.kind === 'analyze' ? `${tr('Named')} ${last.found.length ? last.found.join(', ') : tr('nothing')}.`
+          : `${tr('Wrote')} ${last.found.length ? last.found.join(', ') : tr('nothing new')}; ${last.done.length} ${tr('scenes rewritten')}${last.failed.length ? `, ${last.failed.length} ${tr('kept their code')} (${last.failed.map(f => scn(f.scene)).join(', ')})` : ''}.`}
       </p>}
     </section>
+
+    {review && <section className="objects-section">
+      <div className="field-label">{tr('Review')}<span>{review.candidates.length} {tr('candidates')} · {tr('nothing is in the library until you lift the approved ones')}</span></div>
+      <ObjectReview doc={doc} look={look} review={review} onReview={setReview} locked={!!job} />
+      <div className="actions">
+        <button type="button" className="go" disabled={!!job || !approved.length || !choice.ready} onClick={() => start('extract')}>{tr('Lift {n} approved out of the scenes', { n: approved.length })}</button>
+        <button type="button" className="quiet" disabled={!!job} onClick={clear}>{tr('Throw away the candidates')}</button>
+      </div>
+      <p className="hint">{tr('A model writes each approved one as a library object, then rewrites each scene to call them. Each rewrite is checked before it is kept; the code it replaces is kept to put back. The ones not approved stay here.')}</p>
+    </section>}
 
     <section className="objects-section">
       <div className="field-label">{tr('On this storyboard')}<span>{onBoard.length} · {tr('copied from the library into the look\'s style')}</span></div>

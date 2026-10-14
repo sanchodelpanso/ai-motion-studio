@@ -26340,6 +26340,135 @@
             ]
           },
           "at": 1791962425031
+        },
+        "experts": {
+          "code": "function draw(c, s, d) {\n  const cx = W / 2,\n        cy = H / 2,\n        ringR = 200,\n        EXPERTS = 16;\n\n  /* ---------- background elements carried over ---------- */\n  // Model (cut‑away view) – stays on screen for the whole scene\n  model(c, cx - 340, cy, 1, { state: 'inside', access: 'rented' });\n  // Weights (still in the rented colour) – stays on screen for the whole scene\n  weights(c, cx + 340, cy, 1, { state: 'rented' });\n\n  /* ---------- which experts are lit at the current moment ---------- */\n  let lit = [];\n  if (s >= 5.8 && s < 9.3) {               // first token has arrived\n    lit = [2, 9];                         // arbitrary pair for token 1\n  } else if (s >= 9.3) {                  // second token has arrived (first token goes dim)\n    lit = [5, 12];                        // arbitrary pair for token 2\n  }\n\n  /* ---------- draw the ring of expert cylinders ---------- */\n  for (let i = 0; i < EXPERTS; i++) {\n    const ang = (i / EXPERTS) * Math.PI * 2;\n    const ex = cx + ringR * Math.cos(ang);\n    const ey = cy + ringR * Math.sin(ang);\n    const st = lit.includes(i + 1) ? 'active' : 'idle';\n    expert(c, ex, ey, 1, { state: st, index: i + 1 });\n  }\n\n  /* ---------- draw the rotary gate at the centre ---------- */\n  const gateState = s >= 5.8 ? 'choosing' : 'idle';\n  gate(c, cx, cy, 1, { state: gateState, activeIndices: lit });\n\n  /* ---------- token 1 animation (first token) ---------- */\n  if (s >= 5.8 && s < 8.5) {\n    const start = { x: cx - 300, y: cy };\n    const travelP = eio(seg(s, 5.8, 6.2));\n    const arcP = eio(seg(s, 6.2, 8.5));\n\n    // travel from left edge to the gate\n    if (travelP < 1) {\n      const tx = lerp(start.x, cx, travelP);\n      const ty = lerp(start.y, cy, travelP);\n      mpill(c, '', tx, ty, 0.6, { fill: P.token, txt: P.ind });\n    }\n\n    // after reaching the gate, arc to the two lit experts\n    if (travelP >= 1) {\n      lit.forEach(idx => {\n        const a = ((idx - 1) / EXPERTS) * Math.PI * 2;\n        const ex = cx + ringR * Math.cos(a);\n        const ey = cy + ringR * Math.sin(a);\n        flow(c, cx, cy, ex, ey, arcP, { col: P.token, bend: 0 });\n      });\n      // show the token sitting in the gate\n      node(c, cx, cy, 8, { fill: P.token, guide: false, seed: 99 });\n    }\n  }\n\n  /* ---------- token 2 animation (second token) ---------- */\n  if (s >= 9.3 && s < 12) {\n    const start = { x: cx - 300, y: cy };\n    const travelP = eio(seg(s, 9.3, 9.7));\n    const arcP = eio(seg(s, 9.7, 12));\n\n    // travel from left edge to the gate\n    if (travelP < 1) {\n      const tx = lerp(start.x, cx, travelP);\n      const ty = lerp(start.y, cy, travelP);\n      mpill(c, '', tx, ty, 0.6, { fill: P.token, txt: P.ind });\n    }\n\n    // after reaching the gate, arc to the new pair of lit experts\n    if (travelP >= 1) {\n      lit.forEach(idx => {\n        const a = ((idx - 1) / EXPERTS) * Math.PI * 2;\n        const ex = cx + ringR * Math.cos(a);\n        const ey = cy + ringR * Math.sin(a);\n        flow(c, cx, cy, ex, ey, arcP, { col: P.token, bend: 0 });\n      });\n      node(c, cx, cy, 8, { fill: P.token, guide: false, seed: 99 });\n    }\n  }\n\n  /* ---------- subject labels (LAW / MATHS) that fall away ---------- */\n  if (s >= 17.6 && s < 18) {\n    const labelIndices = [1, 4]; // two arbitrary experts to label\n    labelIndices.forEach((idx, i) => {\n      const a = ((idx - 1) / EXPERTS) * Math.PI * 2;\n      const ex = cx + ringR * Math.cos(a);\n      const ey = cy + ringR * Math.sin(a);\n      const lx = ex + Math.cos(a) * 30;\n      const ly = ey + Math.sin(a) * 30;\n      const txt = i === 0 ? 'LAW' : 'MATHS';\n      mpill(c, txt, lx, ly, 0.6, { fill: P.partner, txt: P.ind });\n    });\n  }\n\n  /* ---------- kinetic type on screen ---------- */\n  // “Experts” appears at the very start of the scene\n  kin(c, 'Experts', cx, cy - 260, s, 0, {\n    size: 64,\n    col: P.ink,\n    align: 'center',\n    out: Infinity\n  });\n\n  // “Gate” appears when the gate first lights up\n  kin(c, 'Gate', cx, cy - 260, s, 5.8, {\n    size: 64,\n    col: P.ink,\n    align: 'center',\n    out: Infinity\n  });\n}",
+          "hash": "8a287108",
+          "drawnFor": {
+            "title": "A few experts per token",
+            "narration": [
+              "A Mixture of Experts model splits its weights into many smaller sub-networks, called experts.",
+              "For each token, a small gate picks just a few experts.",
+              "The rest sit idle.",
+              "Despite the name, the experts aren't subject specialists like law or maths; training decides what each one handles."
+            ],
+            "beats": [
+              [
+                0,
+                "The model divides into many experts"
+              ],
+              [
+                5.813,
+                "A token reaches the gate, which lights a few experts; the rest stay dim"
+              ],
+              [
+                9.312,
+                "A second token reaches the gate and lights a different few experts, while the first token's experts go dim"
+              ],
+              [
+                17.612,
+                "Subject labels like law and maths are tried on the experts and fall away"
+              ]
+            ],
+            "type": [
+              [
+                0,
+                "Experts"
+              ],
+              [
+                5.813,
+                "Gate"
+              ]
+            ],
+            "onScreen": [
+              "Experts",
+              "Gate"
+            ],
+            "duration": 17.96199999999999,
+            "composition": "",
+            "focus": null,
+            "keep": [
+              "Only a few experts light per token; the rest stay dim",
+              "Different tokens light different experts",
+              "Experts end with no subject labels"
+            ]
+          },
+          "at": 1791983138683,
+          "run": "mv84hembkph9"
+        },
+        "moe-predict": {
+          "code": "function draw(c, s, d) {\n  // ───────── CONSTANTS & LAYOUT ─────────\n  const CX = W / 2, CY = H / 2;\n  const BLOCK_W = 1100, BLOCK_H = 720;\n  const DONUT_R = 260, DONUT_LW = 48;\n  const GATE_R = 110;\n  const EXPERT_R = 42, EXPERT_ORBIT = 220;\n  const NUM_EXPERTS = 16;\n\n  const INITIAL_LIT = [1, 5];\n  const ACTIVE_AT_23 = [1, 5, 9];\n\n  // ───────── CAMERA PULL BACK (0–1.2s) ─────────\n  const camProg = clamp(seg(s, 0, 1.2));\n  const camEased = eout(camProg);\n  const camZoom = lerp(0.38, 1, camEased);\n  const camX = CX, camY = CY;\n\n  c.save();\n  c.translate(camX, camY);\n  c.scale(camZoom, camZoom);\n  c.translate(-camX, -camY);\n\n  // ───────── WEIGHTS MODULE (carried over, open-weight = owned/sage) ─────────\n  // Positioned at bottom center, the foundation\n  const weightsApp = appear(s, 0, 0.5);\n  weights(c, CX, CY + 280, weightsApp.sc * 0.7, {\n    state: 'owned',\n    label: 'WEIGHTS',\n    sc: weightsApp.sc,\n    a: weightsApp.a,\n    seed: 10\n  });\n\n  // ───────── MODEL ENGINE (carried over, bolted to weights) ─────────\n  // Sits on top of weights module\n  const modelApp = appear(s, 0.1, 0.5);\n  model(c, CX, CY - 60, modelApp.sc * 0.6, {\n    state: 'alone',\n    access: 'owned',\n    label: 'DEEPSEEK V3',\n    sc: modelApp.sc,\n    a: modelApp.a,\n    seed: 20,\n    t: 0 // static crank angle\n  });\n\n  // ───────── MAIN BLOCK CARD (the 671B container) ─────────\n  // Large rounded block behind everything, with donut track\n  const blockApp = appear(s, 0.3, 0.5);\n  card(c, CX, CY - 40, BLOCK_W, BLOCK_H, {\n    sc: blockApp.sc,\n    a: blockApp.a,\n    seed: 1,\n    fill: null,\n    edge: true\n  });\n\n  // Block title tag\n  const titleApp = appear(s, 0.6, 0.4);\n  nameTag(c, '671 BILLION WEIGHTS', CX, CY - BLOCK_H / 2 + 50, titleApp.sc, {\n    size: 36,\n    fill: P.bg2,\n    seed: 2,\n    a: titleApp.a\n  });\n\n  // Source line under title\n  const srcApp = appear(s, 1.0, 0.4);\n  letter(c, 'SOURCE: DEEPSEEK-V3 TECHNICAL REPORT', CX, CY - BLOCK_H / 2 + 100, {\n    size: 18,\n    col: P.muted,\n    align: 'center',\n    a: srcApp.a\n  });\n\n  // ───────── DONUT TRACK (empty ring around experts) ─────────\n  const donutProg = (() => {\n    if (s < 23.1) return 0;\n    if (s < 24.5) return clamp(seg(s, 23.1, 24.5));\n    return 1;\n  })();\n  const donutActiveFrac = 37 / 671;\n\n  // Draw donut background track (always visible as empty)\n  donut(c, CX, CY - 40, DONUT_R, [\n    [1, P.face]\n  ], {\n    sc: blockApp.sc,\n    lw: DONUT_LW,\n    p: 1,\n    guide: true,\n    rot: -Math.PI / 2,\n    seed: 10\n  });\n\n  // Active segment fills at 23.1s\n  if (s >= 23.1) {\n    const fillProg = clamp(seg(s, 23.1, 24.5));\n    donut(c, CX, CY - 40, DONUT_R, [\n      [donutActiveFrac * fillProg, P.focus],\n      [1 - donutActiveFrac * fillProg, 'transparent']\n    ], {\n      sc: blockApp.sc,\n      lw: DONUT_LW,\n      p: 1,\n      guide: false,\n      rot: -Math.PI / 2,\n      seed: 11\n    });\n  }\n\n  // ───────── EXPERTS IN RADIAL ARRAY (inside donut) ─────────\n  let allLightProg = 0, allDimProg = 0, fewLightProg = 0;\n  if (s >= 5.7) allLightProg = clamp(seg(s, 5.7, 6.7));\n  if (s >= 7.7) allDimProg = clamp(seg(s, 7.7, 9.7));\n  if (s >= 23.1) fewLightProg = clamp(seg(s, 23.1, 24.5));\n\n  for (let i = 0; i < NUM_EXPERTS; i++) {\n    const ang = (i / NUM_EXPERTS) * Math.PI * 2 - Math.PI / 2;\n    const ex = CX + Math.cos(ang) * EXPERT_ORBIT;\n    const ey = CY - 40 + Math.sin(ang) * EXPERT_ORBIT;\n    const idx = i + 1;\n\n    let state = 'idle';\n    let appA = blockApp.a;\n    const initiallyLit = INITIAL_LIT.includes(idx);\n\n    if (s < 5.7) {\n      state = initiallyLit ? 'active' : 'idle';\n    } else if (s < 7.7) {\n      const litProg = allLightProg;\n      state = litProg > 0.5 ? 'active' : 'idle';\n      appA = blockApp.a * (0.5 + 0.5 * litProg);\n    } else if (s < 23.1) {\n      const dimProg = 1 - allDimProg;\n      state = initiallyLit ? 'active' : 'idle';\n      if (initiallyLit) appA = blockApp.a * dimProg;\n    } else {\n      const isActive = ACTIVE_AT_23.includes(idx);\n      state = isActive ? 'active' : 'idle';\n      if (isActive) appA = blockApp.a * (0.5 + 0.5 * fewLightProg);\n      else appA = blockApp.a * (1 - fewLightProg * 0.5);\n    }\n\n    expert(c, ex, ey, blockApp.sc * 0.9, {\n      state,\n      index: idx,\n      sc: 1,\n      a: appA,\n      seed: 100 + i\n    });\n  }\n\n  // ───────── GATE AT CENTER ─────────\n  const gateApp = appear(s, 0.4, 0.4);\n  gate(c, CX, CY - 40, gateApp.sc, {\n    state: s >= 10.8 ? 'choosing' : 'idle',\n    activeIndices: [2, 5],\n    sc: gateApp.sc,\n    a: gateApp.a * blockApp.a,\n    seed: 200\n  });\n\n  // ───────── TOKEN PILL AT GATE (from 10.8s) ─────────\n  if (s >= 10.8) {\n    const tokenProg = clamp(seg(s, 10.8, 11.3));\n    const tokenApp = { sc: pop(s, 10.8, 0.35), a: tokenProg };\n    mpill(c, 'TOKEN', CX - 180, CY - 100, tokenApp.sc * 0.8, {\n      fill: P.token,\n      txt: P.ind,\n      size: 24,\n      seed: 300,\n      a: tokenApp.a\n    });\n  }\n\n  // ───────── THREE CHOICE PILLS (from 10.8s) ─────────\n  const choices = ['ALL', 'ABOUT HALF', 'A SMALL SLICE'];\n  const choiceX = CX + BLOCK_W / 2 + 80;\n  const choiceStartY = CY - 160;\n  const choiceGap = 90;\n\n  if (s >= 10.8) {\n    choices.forEach((txt, i) => {\n      const delay = 10.8 + i * 0.15;\n      const chProg = clamp(seg(s, delay, delay + 0.3));\n      const chApp = { sc: pop(s, delay, 0.3), a: chProg };\n      const y = choiceStartY + i * choiceGap;\n\n      let fill = P.ink;\n      let txtCol = P.ind;\n      let struck = false;\n\n      if (i === 0 && s >= 18.7) {\n        struck = true;\n        fill = P.warn;\n      }\n      if (i === 2 && s >= 23.1) {\n        fill = P.focus;\n        txtCol = P.ind;\n      }\n\n      mpill(c, txt, choiceX, y, chApp.sc, {\n        fill,\n        txt: txtCol,\n        size: 22,\n        seed: 400 + i,\n        a: chApp.a\n      });\n\n      if (struck && s >= 19.0) {\n        const strikeProg = clamp(seg(s, 18.7, 19.2));\n        c.save();\n        c.globalAlpha = strikeProg;\n        c.strokeStyle = P.warn;\n        c.lineWidth = 4;\n        c.lineCap = 'round';\n        c.beginPath();\n        const pw = c.measureText(txt.toUpperCase()).width + 44;\n        c.moveTo(choiceX - pw / 2, y + 2);\n        c.lineTo(choiceX + pw / 2, y + 2);\n        c.stroke();\n        c.restore();\n      }\n    });\n  }\n\n  // ───────── SOURCE LINE AT 23.1s ─────────\n  if (s >= 23.1) {\n    const srcProg = clamp(seg(s, 23.1, 24.0));\n    letter(c, '671B WEIGHTS IN TOTAL · 37B ACTIVE PER TOKEN · SOURCE: DEEPSEEK-V3 TECHNICAL REPORT',\n      CX, CY + BLOCK_H / 2 - 100, {\n        size: 24,\n        col: P.ink,\n        align: 'center',\n        a: srcProg\n      });\n  }\n\n  // ───────── TWO MEASURE BARS AT 34.4s ─────────\n  if (s >= 34.4) {\n    const barProg = clamp(seg(s, 34.4, 35.0));\n    const barY = CY + BLOCK_H / 2 + 20;\n    const barW = BLOCK_W * 0.8;\n    const barH = 36;\n    const barX = CX - barW / 2;\n\n    // Memory bar (full grey)\n    c.save();\n    c.globalAlpha = barProg;\n    c.fillStyle = P.face;\n    rr(c, barX, barY, barW, barH, 10); c.fill();\n    c.strokeStyle = P.ink; c.lineWidth = 2; rr(c, barX, barY, barW, barH, 10); c.stroke();\n    markerFill(c, () => rr(c, barX, barY, barW, barH, 10), barX, barY, barW, barH, P.muted, { seed: 500, band: 12 });\n    letter(c, 'MEMORY: ALL 671B', CX, barY + barH / 2 + 1, { size: 22, col: P.ink, align: 'center' });\n    c.restore();\n\n    // Work per token bar (short coral)\n    const workX = barX;\n    const workW = barW * (37 / 671);\n    c.save();\n    c.globalAlpha = barProg;\n    c.fillStyle = P.face;\n    rr(c, workX, barY + 60, barW, barH, 10); c.fill();\n    c.strokeStyle = P.ink; c.lineWidth = 2; rr(c, workX, barY + 60, barW, barH, 10); c.stroke();\n    markerFill(c, () => rr(c, workX, barY + 60, workW, barH, 10), workX, barY + 60, workW, barH, P.focus, { seed: 501, band: 12 });\n    letter(c, 'WORK PER TOKEN: 37B', CX, barY + 60 + barH / 2 + 1, { size: 22, col: P.ink, align: 'center' });\n    c.restore();\n  }\n\n  c.restore(); // camera\n}",
+          "hash": "277cf71d",
+          "drawnFor": {
+            "title": "671 billion, but how many at once?",
+            "narration": [
+              "To see how few, take DeepSeek V3: 671 billion weights in total.",
+              "In an ordinary model, all 671 billion would work on every token.",
+              "With a gate choosing a few experts, is it all of them, about half, or a small slice?",
+              "[the 671 billion block held whole, every expert dim, the three choices beside it]",
+              "Not all of them, so not the cost of a 671 billion model.",
+              "Just 37 billion: about one in eighteen.",
+              "It still needs room to hold all 671 billion, but the computing per token is closer to a 37 billion model's."
+            ],
+            "beats": [
+              [
+                0,
+                "One large block labelled 671 billion weights"
+              ],
+              [
+                5.743,
+                "Every weight in the block lights at once, as in the ordinary model, then dims"
+              ],
+              [
+                10.847,
+                "A token waits at the gate, with three choices beside it: all, about half, a small slice"
+              ],
+              [
+                15.677,
+                "The block held, all experts dim"
+              ],
+              [
+                18.677,
+                "The 'all' choice is struck; the full block does not light"
+              ],
+              [
+                23.09,
+                "37 billion light as a slice of the whole"
+              ],
+              [
+                34.398,
+                "Two measures told apart: memory holds all 671 billion, work per token uses 37 billion"
+              ]
+            ],
+            "type": [
+              [
+                23.09,
+                "671B weights in total · 37B active per token · Source: DeepSeek-V3 Technical Report"
+              ]
+            ],
+            "onScreen": [
+              "671B weights in total · 37B active per token · Source: DeepSeek-V3 Technical Report"
+            ],
+            "duration": 34.74800000000005,
+            "composition": "",
+            "focus": null,
+            "keep": [
+              "Nothing shows the active number until the answer sentence",
+              "The likely wrong answer, all of them, is struck before 37 billion appears",
+              "37 of 671 billion is shown as a part of the whole",
+              "Memory needed and work per token are told apart"
+            ]
+          },
+          "at": 1791983442282,
+          "run": "mv84jnh6vkth",
+          "earlier": [
+            {
+              "code": "function draw(c, s, d) {\n  // Camera pulls back at beat 0\n  c.save();\n  camera(c, s, [[0, 0, 1.2], [2, 0, 1]]);\n\n  // --- Main Block ---\n  const blockW = 800, blockH = 600;\n  const blockX = 0, blockY = 0;\n  \n  // Slab shadow\n  markerFill(c, () => rr(c, blockX - blockW / 2 - 10, blockY - blockH / 2 + 12, blockW, blockH, LOOK.r), \n             blockX - blockW / 2 - 10, blockY - blockH / 2 + 12, blockW, blockH, P.slab, { seed: 1, angle: 0 });\n  \n  // Main card\n  card(c, blockX, blockY, blockW, blockH, { seed: 2, chrome: true });\n  \n  // We use weights() to represent the \"Weights\" aspect of the block as per style\n  // Since the block is the hero, we place the weights module inside it\n  weights(c, blockX, blockY, 1.5, { state: 'rented', label: '', seed: 4 });\n\n  // Donut track (empty by default)\n  const donutR = 180;\n  const donutSegs = [];\n  \n  // Beat 5.7: Ordinary model (all light)\n  const flashP = seg(s, 5.7, 6.7);\n  \n  // Beat 23.1: Reveal 37B active (1/18th slice)\n  const sliceSize = 1 / 18;\n  \n  if (s >= 23.1) {\n    donutSegs.push([sliceSize, P.accent]);\n    donutSegs.push([1 - sliceSize, P.inactive]);\n  } else if (s >= 5.7 && s < 6.7) {\n    donutSegs.push([1, P.accent]);\n  } else {\n    donutSegs.push([1, P.inactive]);\n  }\n\n  donut(c, blockX, blockY, donutR, donutSegs, { sc: 1, guide: true });\n\n  // Gate in center\n  gate(c, blockX, blockY, 1, { \n    state: s >= 10.8 ? 'choosing' : 'idle', \n    activeIndices: [1, 3], \n    seed: 3 \n  });\n\n  // Experts around the ring\n  const expertCount = 16;\n  for (let i = 0; i < expertCount; i++) {\n    const ang = (i / expertCount) * Math.PI * 2 - Math.PI / 2;\n    const exX = blockX + Math.cos(ang) * (donutR * 1.4);\n    const exY = blockY + Math.sin(ang) * (donutR * 1.4);\n    \n    let state = 'idle';\n    if (s >= 5.7 && s < 6.7) state = 'active';\n    if (s >= 23.1 && i < 2) state = 'active'; // a few experts light\n    \n    expert(c, exX, exY, 0.6, { state, index: i + 1, seed: 10 + i });\n  }\n\n  // Block Label\n  nameTag(c, '671 BILLION WEIGHTS', blockX, blockY - blockH / 2 + 60, 1, { seed: 5 });\n  letter(c, 'SOURCE: DEEPSEEK-V3 TECHNICAL REPORT', blockX, blockY - blockH / 2 + 90, { size: 16, align: 'center', a: 1 });\n\n  // --- Choice Pills (Right Side) ---\n  const pillX = blockW / 2 + 150;\n  const pillY = 0;\n  const choiceYGap = 80;\n  const choices = ['ALL', 'ABOUT HALF', 'A SMALL SLICE'];\n  \n  if (s >= 10.8) {\n    const p = appear(s, 10.8);\n    choices.forEach((txt, i) => {\n      const py = pillY - choices.length / 2 * choiceYGap / 2 + i * choiceYGap;\n      const isStruck = (txt === 'ALL' && s >= 18.7);\n      \n      mpill(c, txt, pillX, py, p.sc, { \n        fill: P.bg2, \n        txt: P.ink, \n        seed: 20 + i, \n        a: p.a \n      });\n      \n      if (isStruck) {\n        const strikeP = seg(s, 18.7, 19.2);\n        sline(c, pillX - 60, py - 10, pillX + 60, py + 10, { \n          col: P.warn, \n          lw: 6, \n          p: strikeP, \n          seed: 50 + i \n        });\n      }\n    });\n  }\n\n  // --- Reveal Text (23.1s) ---\n  if (s >= 23.1) {\n    const p = appear(s, 23.1);\n    letter(c, '671B weights in total · 37B active per token · Source: DeepSeek-V3 Technical Report', \n           blockX, blockY + blockH / 2 - 80, { size: 24, align: 'center', a: p.a });\n  }\n\n  // --- Measure Bars (34.4s) ---\n  if (s >= 34.4) {\n    const p = appear(s, 34.4);\n    const barY = blockY + blockH / 2 - 30;\n    const barW = 600;\n    const barH = 30;\n    \n    // Memory Bar\n    const memX = blockX - barW / 2;\n    markerFill(c, () => rr(c, memX, barY - 40, barW, barH, 8), memX, barY - 40, barW, barH, P.dim, { seed: 60 });\n    sline(c, memX, barY - 40, memX + barW, barY - 40, { lw: 3, seed: 61 });\n    sline(c, memX, barY - 10, memX + barW, barY - 10, { lw: 3, seed: 62 });\n    letter(c, 'MEMORY: ALL 671B', memX, barY - 25, { size: 20, align: 'left', a: p.a });\n    \n    // Work Bar\n    const workX = memX;\n    const activeW = barW * (37 / 671);\n    markerFill(c, () => rr(c, workX, barY, activeW, barH, 8), workX, barY, activeW, barH, P.accent, { seed: 63 });\n    sline(c, workX, barY, workX + barW, barY, { lw: 3, seed: 64 });\n    sline(c, workX, barY + barH, workX + barW, barY + barH, { lw: 3, seed: 65 });\n    letter(c, 'WORK PER TOKEN: 37B', workX, barY + barH / 2 + 12, { size: 20, align: 'left', a: p.a });\n  }\n\n  c.restore();\n}",
+              "at": 1791983212288,
+              "hash": "277cf71d",
+              "run": "mv84iy5odlgh"
+            }
+          ]
         }
       },
       "at": 1791908954049,
@@ -27593,10 +27722,10 @@
       },
       "failed": [],
       "usage": {
-        "tokens": 4372929,
+        "tokens": 4391665,
         "cached": 209484,
-        "output": 1985391,
-        "calls": 66,
+        "output": 2004127,
+        "calls": 72,
         "session": 0.98,
         "week": 0.09
       },

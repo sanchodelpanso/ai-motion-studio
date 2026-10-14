@@ -1,5 +1,5 @@
 import type { BoardPreview } from './board-preview.ts';
-import type { ObjectLibrary, ObjectProposal, ObjectsJob, ObjectsRequest, ObjectsStatus, ReviseRequest } from './canvas-objects.ts';
+import type { CandidatePatch, ExtractRequest, ObjectLibrary, ObjectProposal, ObjectReview, ObjectsJob, ObjectsRequest, ObjectsStatus, ReviseRequest } from './canvas-objects.ts';
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
 import type { AssetChange, AssetFindRequest, AssetJob, AssetProposeRequest, AssetStatus, AssetVectorRequest } from './assets.ts';
 import type { Spend } from '../agents/spend.ts';
@@ -171,7 +171,15 @@ export const boardApi = {
 export const objectsApi = {
   status: (board: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/status`).then(r => json<ObjectsStatus>(r)),
   library: (board: string, libraryLook: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/library?look=${encodeURIComponent(libraryLook)}`).then(r => json<ObjectLibrary>(r)),
-  extract: (board: string, request: ObjectsRequest) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/extract`, send('POST', request)).then(r => json<ObjectsJob>(r)),
+  /** Step one: a model names the objects the scenes draw and the code that draws each. */
+  analyze: (board: string, request: ObjectsRequest) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/analyze`, send('POST', request)).then(r => json<ObjectsJob>(r)),
+  /** Step two: the approved candidates become library objects, and the scenes call them. */
+  extract: (board: string, request: ExtractRequest) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/extract`, send('POST', request)).then(r => json<ObjectsJob>(r)),
+  /** The candidates of the last analysis of a look, null when there are none. */
+  review: (board: string, look: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review?look=${encodeURIComponent(look)}`).then(r => json<{ review: ObjectReview | null }>(r)).then(r => r.review),
+  /** The creator's review and the page's measure of the candidates; the review as it is now. */
+  patchReview: (board: string, look: string, candidates: CandidatePatch[]) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review`, send('POST', { look, candidates })).then(r => json<{ review: ObjectReview }>(r)).then(r => r.review),
+  clearReview: (board: string, look: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review`, send('POST', { look, clear: true })).then(r => json<unknown>(r)),
   cancel: (board: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/cancel`, send('POST', {})).then(r => json<{ ok: boolean }>(r)),
   /** One object revised from a note: proposed, not kept. */
   revise: (board: string, request: ReviseRequest) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/revise`, send('POST', request)).then(r => json<ObjectProposal>(r)),

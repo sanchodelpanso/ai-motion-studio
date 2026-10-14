@@ -30,21 +30,67 @@ export interface ReviseRequest { look: string; name: string; note: string; engin
 /** library/objects/<library look>.json */
 export interface ObjectLibrary { look: string; objects: CanvasObject[] }
 
+/** Reading scenes for the objects they draw: what a model names, before the creator reviews it. */
 export interface ObjectsRequest { look: string; scenes: string[]; engine: ShotEngine; model: string; effort?: string }
+/** Writing the approved candidates as library objects and rewriting scenes to call them. */
+export interface ExtractRequest { look: string; engine: ShotEngine; model: string; effort?: string }
+
+/** Where a candidate's code is: a function (all its calls), or lines of its scene (1-based, inclusive). */
+export interface Placement { fn?: string; lines?: [number, number] }
+/** x, y, width, height as fractions of the canvas. */
+export type Bounds = [number, number, number, number];
+
+/**
+ * A thing a scene draws that a model named, before it is a library object: what it is, and the code that draws it.
+ * The page runs the scene to measure where that code draws (`bounds`, per time looked at); the creator approves it,
+ * discards it, or moves its box, which snaps to the drawing call that fits it.
+ */
+export interface Candidate {
+  id: string;
+  name: string;
+  means: string;
+  scene: string;
+  at: Placement;
+  /** An existing library object this is: approving it rewrites the scene to call that object, and writes nothing. */
+  reuse?: string;
+  status: 'proposed' | 'approved' | 'discarded';
+  /** Where it draws at each time looked at, as seconds into the scene ("1.2"): filled by the page. */
+  bounds?: Record<string, Bounds>;
+  /** Why it cannot be placed on the frame (it draws nothing, its lines do not mark): it can still be approved. */
+  problem?: string;
+}
+
+/** The candidates of one analysis of a canvas look's scenes, kept until they are extracted: renders/objects-review/. */
+export interface ObjectReview {
+  board: string; look: string;
+  /** The run that named them. */
+  run: string;
+  at: number;
+  scenes: string[];
+  /** When each scene was drawn, as the analysis read it: a scene drawn since has stale lines and boxes. */
+  sceneAt: Record<string, number>;
+  candidates: Candidate[];
+}
+/** What the page changes of a candidate. */
+export interface CandidatePatch { id: string; name?: string; status?: Candidate['status']; at?: Placement; bounds?: Record<string, Bounds>; problem?: string | null }
+
 export interface ObjectsJob {
   id: string; board: string; look: string; started: number;
-  phase: 'find' | 'rewrite';
+  kind: 'analyze' | 'extract';
+  phase: 'analyze' | 'write' | 'rewrite';
   scenes: string[];
-  /** Objects found so far (new to the library) and scenes rewritten to call them. */
+  /** Candidates named (analyze); objects written so far (extract), and scenes rewritten to call them. */
   found: string[]; done: string[]; failed: { scene: string; error: string }[];
   log: { at: number; text: string; tone?: 'ok' | 'warn' | 'error' }[];
   cost?: number;
 }
-export interface ObjectsDone { id: string; board: string; ok: boolean; error?: string; found: string[]; done: string[]; failed: { scene: string; error: string }[]; finished: number; seconds: number; cost?: number }
+export interface ObjectsDone { id: string; board: string; kind: 'analyze' | 'extract'; ok: boolean; error?: string; found: string[]; done: string[]; failed: { scene: string; error: string }[]; finished: number; seconds: number; cost?: number }
 export interface ObjectsStatus { job: ObjectsJob | null; last: ObjectsDone | null }
 
 export const MAX_OBJECT_CODE = 20_000;
 const NAME = /^[a-z][A-Za-z0-9]{1,39}$/;
+/** Whether this can be the name of an object: camelCase, as a function is named. */
+export const isObjectName = (name: string) => NAME.test(name);
 
 const BEGIN = '// ── Library objects: kept in step with the look library by the studio; change them there ──';
 const END = '// ── End of library objects ──';
@@ -99,32 +145,117 @@ export const specimenCode = (name: string) => `function draw(c, s, d) { ${name}(
 
 export const OBJECTS_SYSTEM = `You maintain the object library of a 2D motion-design look drawn with the HTML Canvas 2D API. Scenes of explainer videos were written in this look as JavaScript, each a draw(c, s, d) function on the look's style (its palette P, LOOK and helpers). Many draw the same kinds of things inline. Your job is to lift those things out into reusable functions, and to rewrite scenes to call them so each scene still draws exactly the same picture at every moment.`;
 
-/** Phase one: the objects in these scenes, written as library functions. */
-export function findPrompt(o: { lookName: string; notes: string; styleNames: string[]; library: CanvasObject[]; found: CanvasObject[]; entities: { id: string; name: string; means?: string }[]; scenes: { id: string; title: string; code: string }[] }): string {
-  const known = [...o.library, ...o.found];
+/** The function names a piece of code declares (a function expression's own name too). */
+export const functionNames = (code: string) => [...new Set([...code.matchAll(/\bfunction\s*\*?\s+([A-Za-z_$][\w$]*)\s*\(/g)].map(m => m[1]))];
+const NOT_AN_OBJECT = new Set(['draw', 'background', 'overlay']);
+/** Functions a candidate can point at: the scene's own and its style's. */
+export const placeable = (code: string, style: string) => [...new Set([...functionNames(code), ...functionNames(style)])].filter(n => !NOT_AN_OBJECT.has(n) && !n.startsWith('__'));
+/** The lines of code, each with its number, as a model is told to name them. */
+export const numbered = (code: string) => { const lines = code.split('\n'), w = String(lines.length).length; return lines.map((l, i) => `${String(i + 1).padStart(w)}  ${l}`).join('\n'); };
+
+/** Why a placement cannot be used on this scene (null: it can). */
+export function placementProblem(at: Placement | undefined, code: string, style: string): string | null {
+  if (!at || (!at.fn === !at.lines)) return 'It names a function or lines of the scene, one of them.';
+  if (at.fn !== undefined) return typeof at.fn === 'string' && placeable(code, style).includes(at.fn) ? null : `No function ${at.fn} in the scene or its style.`;
+  const [from, to] = at.lines!, n = code.split('\n').length;
+  return Array.isArray(at.lines) && [from, to].every(v => Number.isInteger(v)) && from >= 1 && from <= to && to <= n && to - from < 400 ? null : `Lines ${from}–${to} are not lines of the scene (it has ${n}).`;
+}
+
+/** First step: the objects in these scenes, named, with the code that draws each. Nothing is written yet. */
+export function analyzePrompt(o: { lookName: string; notes: string; styleNames: string[]; library: CanvasObject[]; entities: { id: string; name: string; means?: string }[]; scenes: { id: string; title: string; code: string; style: string }[] }): string {
+  return [
+    `# The look: ${o.lookName}\n${o.notes.trim()}`,
+    `## Names already defined by the kit and the look's style (never reuse these names for an object)\n${o.styleNames.join(', ')}`,
+    o.library.length ? `## Objects already in the library\n${o.library.map(k => `- ${k.params}: ${k.means}`).join('\n')}` : '',
+    o.entities.length ? `## The things this video is about\n${o.entities.map(e => `- ${e.name}${e.means ? `: ${e.means}` : ''}`).join('\n')}` : '',
+    `## Scenes (each line numbered)\n${o.scenes.map(s => `### ${s.id} · ${s.title}\nFunctions it can name: ${placeable(s.code, s.style).join(', ') || 'none'}\n\`\`\`js\n${numbered(s.code)}\n\`\`\``).join('\n\n')}`,
+    `## Name the objects
+An object is a recognisable thing a scene draws: a hand, a server rack, an envelope, a page stack, a chip, a logo card, a chart frame. Not a motion, timing or layout helper, and not a one-off composition. List each that is drawn in two scenes or more, or is clearly reusable in other videos in this look. Fewer, solid ones beat many thin ones.
+
+Do not write any code and never give positions or sizes: the studio runs the scene and measures where the code you point at draws. For each, say where its code is:
+- {"fn": "hand"}: a function (listed under the scene) whose calls draw the whole thing and nothing else. Prefer this.
+- {"lines": [from, to]}: whole statements of the scene, by the line numbers shown, when no function draws it alone.
+A thing drawn in several scenes is one candidate for each scene, with the same name. A camelCase name of what it is, not used above. If an object of the library already draws it, set "reuse" to that object's name.
+
+Reply with one JSON object, nothing else:
+{"candidates": [{"name": "pageStack", "means": "a stack of paper pages, slightly fanned", "scene": "<scene id>", "at": {"fn": "pages"}, "reuse": "<library object, only if one draws it>"}]}
+{"candidates": []} when there is nothing to name.`,
+  ].filter(Boolean).join('\n\n');
+}
+
+/** The candidates in an analysis reply, checked; with why each one that is not usable was dropped. */
+export function readCandidates(raw: unknown, o: { scenes: Record<string, { code: string; style: string }>; taken: Set<string>; library: Set<string> }): { candidates: Candidate[]; dropped: string[] } {
+  const list = (raw as { candidates?: unknown })?.candidates;
+  if (!Array.isArray(list)) return { candidates: [], dropped: ['The reply has no "candidates" list.'] };
+  const candidates: Candidate[] = [], dropped: string[] = [];
+  for (const x of list as Record<string, unknown>[]) {
+    const scene = String(x?.scene ?? ''), reuse = typeof x?.reuse === 'string' && o.library.has(x.reuse) ? x.reuse : o.library.has(String(x?.name)) ? String(x.name) : undefined;
+    const name = reuse ?? String(x?.name ?? '');
+    if (!NAME.test(name)) { dropped.push(`"${name}" is not a camelCase name.`); continue; }
+    if (!reuse && o.taken.has(name)) { dropped.push(`"${name}" is a name taken already.`); continue; }
+    const src = o.scenes[scene];
+    if (!src) { dropped.push(`${name}: no scene ${scene}.`); continue; }
+    const at = x.at as Placement | undefined;
+    const bad = placementProblem(at, src.code, src.style);
+    if (bad) { dropped.push(`${name}: ${bad}`); continue; }
+    const place: Placement = at!.fn !== undefined ? { fn: at!.fn } : { lines: [at!.lines![0], at!.lines![1]] };
+    if (candidates.some(c => c.scene === scene && c.name === name && JSON.stringify(c.at) === JSON.stringify(place))) continue;
+    candidates.push({ id: `c${candidates.length + 1}`, name, means: String(x.means ?? '').trim().slice(0, 300) || name, scene, at: place, ...(reuse && { reuse }), status: 'proposed' });
+  }
+  return { candidates, dropped };
+}
+
+/** A function's source, from `function name(` to its closing brace; empty when it is not there. */
+export function functionSource(code: string, name: string): string {
+  const m = new RegExp(`\\bfunction\\s*\\*?\\s+${name}\\s*\\(`).exec(code);
+  if (!m) return '';
+  let i = m.index + m[0].length, depth = 1;
+  for (; i < code.length && depth; i++) { if (code[i] === '(') depth++; else if (code[i] === ')') depth--; }
+  i = code.indexOf('{', i);
+  if (i < 0) return '';
+  for (depth = 0; i < code.length; i++) {
+    const ch = code[i];
+    if (ch === '"' || ch === "'" || ch === '`') { for (i++; i < code.length && code[i] !== ch; i++) if (code[i] === '\\') i++; }
+    else if (ch === '/' && code[i + 1] === '/') { while (i < code.length && code[i] !== '\n') i++; }
+    else if (ch === '/' && code[i + 1] === '*') { i = code.indexOf('*/', i + 2); if (i < 0) return ''; i++; }
+    else if (ch === '{') depth++;
+    else if (ch === '}' && --depth === 0) return code.slice(m.index, i + 1);
+  }
+  return '';
+}
+
+/** The code a candidate points at, and how the scene calls it: what a model is shown to write it as an object. */
+export interface Piece { scene: string; title: string; at: Placement; code: string; calls: string[]; sceneCode?: string }
+export function pieceOf(c: Pick<Candidate, 'scene' | 'at'>, title: string, sceneCode: string, style: string): Piece {
+  if (c.at.fn) {
+    const fn = c.at.fn, own = functionSource(sceneCode, fn), calls = sceneCode.split('\n').filter(l => new RegExp(`(^|[^\\w.$])${fn}\\s*\\(`).test(l) && !new RegExp(`function\\s+${fn}\\s*\\(`).test(l)).map(l => l.trim().slice(0, 200));
+    return { scene: c.scene, title, at: c.at, code: own || functionSource(style, fn), calls: [...new Set(calls)].slice(0, 6) };
+  }
+  const [from, to] = c.at.lines!;
+  return { scene: c.scene, title, at: c.at, code: sceneCode.split('\n').slice(from - 1, to).join('\n'), calls: [], sceneCode };
+}
+
+/** An object to write: the approved candidates of one name, and the code that draws it in each scene. */
+export interface WriteItem { name: string; means: string; pieces: Piece[] }
+
+/** Second step: the approved candidates, written as library functions from the code that draws them. */
+export function writePrompt(o: { lookName: string; notes: string; styleNames: string[]; library: CanvasObject[]; written: CanvasObject[]; items: WriteItem[] }): string {
+  const known = [...o.library, ...o.written];
   return [
     `# The look: ${o.lookName}\n${o.notes.trim()}`,
     `## Names already defined by the kit and the look's style (call them; never reuse these names)\n${o.styleNames.join(', ')}`,
-    known.length ? `## Objects already in the library (reuse them; never write one twice)\n${known.map(k => `- ${k.params}: ${k.means}`).join('\n')}` : '',
-    o.entities.length ? `## The things this video is about\n${o.entities.map(e => `- ${e.name}${e.means ? `: ${e.means}` : ''}`).join('\n')}` : '',
-    `## Scenes\n${o.scenes.map(s => `### ${s.id} · ${s.title}\n\`\`\`js\n${s.code}\n\`\`\``).join('\n\n')}`,
-    `## Find the objects
-An object is a recognisable thing a scene draws: a hand, a server rack, an envelope, a page stack, a chip, a logo card, a chart frame. Not a motion, timing or layout helper, and not a one-off composition.
-
-For each object worth keeping (one drawn in two scenes or more, or clearly reusable in other videos in this look), write it as a library function:
-- One top-level \`function name(c, x, y, sc = 1, o = {})\` declaration, centred on x, y at scale sc; options in o (colours from P, a progress 0..1 for anything it animates, labels). Any helper it needs goes inside it.
+    known.length ? `## Objects already in the library (call them; never write one twice)\n${known.map(k => `- ${k.params}: ${k.means}`).join('\n')}` : '',
+    `## The objects the creator approved
+${o.items.map(it => `### ${it.name}: ${it.means}\n${it.pieces.map(p => `${p.scene} · ${p.title}: drawn by ${p.at.fn ? `function ${p.at.fn}` : `lines ${p.at.lines![0]}–${p.at.lines![1]} of the scene`}\n\`\`\`js\n${p.code}\n\`\`\`${p.calls.length ? `\nCalled as:\n${p.calls.map(c => `- \`${c}\``).join('\n')}` : ''}${p.sceneCode ? `\nThe whole scene, for what those lines read:\n\`\`\`js\n${p.sceneCode}\n\`\`\`` : ''}`).join('\n\n')}`).join('\n\n')}`,
+    `## Write the objects
+Write each object above as a library function:
+- One top-level \`function name(c, x, y, sc = 1, o = {})\` declaration with the name above, centred on x, y at scale sc; options in o (colours from P, a progress 0..1 for anything it animates, labels). Any helper it needs goes inside it.
 - It never reads the scene's s, d or variables: what it needs is a parameter, with a default, so \`name(c, 800, 470)\` alone draws it finished.
 - It uses only the kit, the style's P, LOOK and helpers, and other objects listed above.
-- It draws the thing exactly as the scenes draw it now, in this look.
-- A camelCase name of what it is, not used above.
-Leave out things only one scene draws once unless they are plainly reusable. Fewer, solid objects beat many thin ones.
-
-A scene may still draw, inline, a thing an object already in the library draws. Do not write that object again: list it under "reused", with the scenes that still draw it themselves instead of calling it. A scene that already calls it is not listed.
+- It draws the thing exactly as the scenes draw it now, in this look. Where the scenes draw it with different options, the options cover each.
 
 Reply with one JSON object, nothing else:
-{"objects": [{"name": "pageStack", "means": "a stack of paper pages, slightly fanned", "params": "pageStack(c, x, y, sc = 1, o = {})", "scenes": ["<scene id>", "…"], "code": "function pageStack(c, x, y, sc = 1, o = {}) { … }"}],
- "reused": [{"name": "<an object already in the library>", "scenes": ["<scene id>", "…"]}]}
-"scenes" lists every scene above that draws it. {"objects": [], "reused": []} when there is nothing to lift or reuse.`,
+{"objects": [{"name": "pageStack", "means": "a stack of paper pages, slightly fanned", "params": "pageStack(c, x, y, sc = 1, o = {})", "code": "function pageStack(c, x, y, sc = 1, o = {}) { … }"}]}`,
   ].filter(Boolean).join('\n\n');
 }
 
@@ -140,29 +271,22 @@ Reply with one \`\`\`js block that defines function draw(c, s, d), nothing else.
   ].join('\n\n');
 }
 
-/** The objects in a find reply, checked; with why each one that is not usable was dropped. */
-export interface Found { object: Omit<CanvasObject, 'from' | 'at'>; scenes: string[] }
-/** An object already in the library that these scenes still draw themselves. */
-export interface Reused { name: string; scenes: string[] }
-export function readFound(raw: unknown, taken: Set<string>, scenes: string[], existing: Set<string> = new Set()): { found: Found[]; reused: Reused[]; dropped: string[] } {
+/** An object a model wrote, checked. */
+export interface Found { object: Omit<CanvasObject, 'from' | 'at'> }
+/** The objects in a write reply, checked; with why each one that is not usable was dropped. */
+export function readFound(raw: unknown, taken: Set<string>, wanted: Set<string>): { found: Found[]; dropped: string[] } {
   const list = (raw as { objects?: unknown })?.objects;
   const found: Found[] = [], dropped: string[] = [];
-  const more = (raw as { reused?: unknown })?.reused;
-  const reused: Reused[] = (Array.isArray(more) ? more as Record<string, unknown>[] : []).flatMap(x => {
-    const name = String(x?.name ?? ''), in_ = Array.isArray(x?.scenes) ? (x.scenes as unknown[]).map(String).filter(s => scenes.includes(s)) : [];
-    return existing.has(name) && in_.length ? [{ name, scenes: in_ }] : [];
-  });
-  if (!Array.isArray(list)) return { found, reused, dropped: ['The reply has no "objects" list.'] };
+  if (!Array.isArray(list)) return { found, dropped: ['The reply has no "objects" list.'] };
   for (const x of list as Record<string, unknown>[]) {
     const name = String(x?.name ?? ''), code = String(x?.code ?? '');
-    if (!NAME.test(name)) { dropped.push(`"${name}" is not a camelCase name.`); continue; }
+    if (!wanted.has(name)) { dropped.push(`"${name}" is not one of the approved objects.`); continue; }
     if (taken.has(name)) { dropped.push(`"${name}" is a name taken already.`); continue; }
     if (!new RegExp(`^\\s*function\\s+${name}\\s*\\(`).test(code) || code.length > MAX_OBJECT_CODE) { dropped.push(`"${name}" is not one function declaration named so.`); continue; }
-    const in_ = Array.isArray(x.scenes) ? (x.scenes as unknown[]).map(String).filter(s => scenes.includes(s)) : [];
     taken.add(name);
-    found.push({ object: { name, code: code.trim(), means: String(x.means ?? '').trim().slice(0, 300) || name, params: String(x.params ?? '').trim().slice(0, 200) || `${name}(c, x, y, sc = 1, o = {})` }, scenes: in_ });
+    found.push({ object: { name, code: code.trim(), means: String(x.means ?? '').trim().slice(0, 300) || name, params: String(x.params ?? '').trim().slice(0, 200) || `${name}(c, x, y, sc = 1, o = {})` } });
   }
-  return { found, reused, dropped };
+  return { found, dropped };
 }
 
 /** The call a function declaration makes, as its params line: `name(c, x, y, sc = 1, o = {})`. */
