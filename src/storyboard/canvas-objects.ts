@@ -97,9 +97,12 @@ For each object worth keeping (one drawn in two scenes or more, or clearly reusa
 - A camelCase name of what it is, not used above.
 Leave out things only one scene draws once unless they are plainly reusable. Fewer, solid objects beat many thin ones.
 
+A scene may still draw, inline, a thing an object already in the library draws. Do not write that object again: list it under "reused", with the scenes that still draw it themselves instead of calling it. A scene that already calls it is not listed.
+
 Reply with one JSON object, nothing else:
-{"objects": [{"name": "pageStack", "means": "a stack of paper pages, slightly fanned", "params": "pageStack(c, x, y, sc = 1, o = {})", "scenes": ["<scene id>", "…"], "code": "function pageStack(c, x, y, sc = 1, o = {}) { … }"}]}
-"scenes" lists every scene above that draws it. {"objects": []} when there is nothing worth lifting.`,
+{"objects": [{"name": "pageStack", "means": "a stack of paper pages, slightly fanned", "params": "pageStack(c, x, y, sc = 1, o = {})", "scenes": ["<scene id>", "…"], "code": "function pageStack(c, x, y, sc = 1, o = {}) { … }"}],
+ "reused": [{"name": "<an object already in the library>", "scenes": ["<scene id>", "…"]}]}
+"scenes" lists every scene above that draws it. {"objects": [], "reused": []} when there is nothing to lift or reuse.`,
   ].filter(Boolean).join('\n\n');
 }
 
@@ -117,10 +120,17 @@ Reply with one \`\`\`js block that defines function draw(c, s, d), nothing else.
 
 /** The objects in a find reply, checked; with why each one that is not usable was dropped. */
 export interface Found { object: Omit<CanvasObject, 'from' | 'at'>; scenes: string[] }
-export function readFound(raw: unknown, taken: Set<string>, scenes: string[]): { found: Found[]; dropped: string[] } {
+/** An object already in the library that these scenes still draw themselves. */
+export interface Reused { name: string; scenes: string[] }
+export function readFound(raw: unknown, taken: Set<string>, scenes: string[], existing: Set<string> = new Set()): { found: Found[]; reused: Reused[]; dropped: string[] } {
   const list = (raw as { objects?: unknown })?.objects;
   const found: Found[] = [], dropped: string[] = [];
-  if (!Array.isArray(list)) return { found, dropped: ['The reply has no "objects" list.'] };
+  const more = (raw as { reused?: unknown })?.reused;
+  const reused: Reused[] = (Array.isArray(more) ? more as Record<string, unknown>[] : []).flatMap(x => {
+    const name = String(x?.name ?? ''), in_ = Array.isArray(x?.scenes) ? (x.scenes as unknown[]).map(String).filter(s => scenes.includes(s)) : [];
+    return existing.has(name) && in_.length ? [{ name, scenes: in_ }] : [];
+  });
+  if (!Array.isArray(list)) return { found, reused, dropped: ['The reply has no "objects" list.'] };
   for (const x of list as Record<string, unknown>[]) {
     const name = String(x?.name ?? ''), code = String(x?.code ?? '');
     if (!NAME.test(name)) { dropped.push(`"${name}" is not a camelCase name.`); continue; }
@@ -130,5 +140,5 @@ export function readFound(raw: unknown, taken: Set<string>, scenes: string[]): {
     taken.add(name);
     found.push({ object: { name, code: code.trim(), means: String(x.means ?? '').trim().slice(0, 300) || name, params: String(x.params ?? '').trim().slice(0, 200) || `${name}(c, x, y, sc = 1, o = {})` }, scenes: in_ });
   }
-  return { found, dropped };
+  return { found, reused, dropped };
 }

@@ -12,7 +12,7 @@ import type { CodexEffort } from '../src/agents/codex.ts';
 import { ANIMATIC_KIT, extractCode, repairCodePrompt, transitionOf } from '../src/storyboard/animatic.ts';
 import {
   OBJECTS_SYSTEM, definedIn, findPrompt, readFound, rewritePrompt, specimenCode, withObjects,
-  type CanvasObject, type Found, type ObjectLibrary, type ObjectsDone, type ObjectsJob, type ObjectsRequest,
+  type CanvasObject, type Found, type ObjectLibrary, type Reused, type ObjectsDone, type ObjectsJob, type ObjectsRequest,
 } from '../src/storyboard/canvas-objects.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { beatsOf, durationOf, earlierDrawings, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
@@ -140,6 +140,10 @@ export async function startObjectsJob(board: string, input: ObjectsRequest, clie
       if (last && size(last) + look.scenes[id].code.length <= FIND_BATCH) last.push(id); else batches.push([id]);
     }
     const kept: CanvasObject[] = [], uses = new Map<string, Set<string>>();
+    // Library objects that scenes still draw themselves (a scene a run before could not rewrite, say).
+    const reused = new Map<string, Set<string>>(), existing = new Set(lib.objects.map(o => o.name));
+    // A scene with its own function of that name draws it itself, whatever it calls.
+    const calls = (code: string, name: string) => new RegExp(`(^|[^\\w.$])${name}\\s*\\(`).test(code) && !new RegExp(`function\\s+${name}\\s*\\(`).test(code);
     const scn = (id: string) => `SC ${String(doc.scenes.findIndex(s => s.id === id) + 1).padStart(2, '0')}`;
     for (const [k, batch] of batches.entries()) {
       say(`Reading ${batch.length} scene${batch.length === 1 ? '' : 's'} for objects${batches.length > 1 ? ` (part ${k + 1} of ${batches.length})` : ''}…`);
@@ -150,8 +154,8 @@ export async function startObjectsJob(board: string, input: ObjectsRequest, clie
       }) }];
       for (let attempt = 0; ; attempt++) {
         const content = await chat(messages, 32_000);
-        let found: Found[] = [], problems: string[] = [];
-        try { ({ found, dropped: problems } = readFound(extractJson(content), new Set([...taken, ...kept.map(o => o.name)]), batch)); }
+        let found: Found[] = [], again: Reused[] = [], problems: string[] = [];
+        try { ({ found, reused: again, dropped: problems } = readFound(extractJson(content), new Set([...taken, ...kept.map(o => o.name)]), batch, existing)); }
         catch (e) { problems = [`The reply is not JSON: ${(e as Error).message}`]; }
         // Each one must compile on the style with the others and draw on its own with its defaults.
         const good: Found[] = [];
@@ -162,6 +166,8 @@ export async function startObjectsJob(board: string, input: ObjectsRequest, clie
         }
         for (const g of good) { kept.push({ ...g.object, from: { board, look: look.id, scenes: g.scenes }, at: Date.now() }); uses.set(g.object.name, new Set(g.scenes)); }
         if (good.length) say(`Found ${good.map(g => g.object.name).join(', ')}.`, 'ok');
+        // Checked before any call: a scene that already calls the object has nothing to rewrite for it.
+        for (const r of again) for (const id of r.scenes) if (!calls(look.scenes[id].code, r.name)) reused.set(r.name, new Set([...(reused.get(r.name) ?? []), id]));
         const broken = problems.filter(p => / does not draw on its own|not JSON|no "objects"/.test(p));
         if (!broken.length || attempt >= REPAIRS) { if (broken.length) say(`Left out: ${broken.slice(0, 3).join(' ')}`, 'warn'); break; }
         messages = [...messages, { role: 'assistant', content }, { role: 'user', content: `These could not be used:\n${broken.map(p => `- ${p}`).join('\n')}\n\nReply with the whole JSON object again: the objects kept as they were, the broken ones fixed or left out.` }];
@@ -169,24 +175,27 @@ export async function startObjectsJob(board: string, input: ObjectsRequest, clie
       }
       if (signal.aborted) throw new Error('Stopped.');
     }
-    if (!kept.length) { say('No object worth lifting out was found.', 'warn'); return; }
+    if (reused.size) say(`Still drawn by hand: ${[...reused].map(([n, ids]) => `${n} in ${[...ids].map(scn).join(', ')}`).join('; ')}.`);
+    if (!kept.length && !reused.size) { say('No object worth lifting out was found, and every scene calls the ones the library has.', 'warn'); return; }
 
     // Saved to the library, and copied into this look's style beside what it has.
-    await addObjects(libraryLook, kept);
-    current.found = kept.map(o => o.name);
-    const synced = await syncObjects(board, look.id, kept.map(o => o.name));
+    if (kept.length) {
+      await addObjects(libraryLook, kept);
+      current.found = kept.map(o => o.name);
+      say(`${kept.length} object${kept.length === 1 ? '' : 's'} saved to the library look ${libraryLook}.`, 'ok');
+    }
+    const synced = await syncObjects(board, look.id, [...kept.map(o => o.name), ...reused.keys()]);
     const style = synced.looks2d!.find(l => l.id === look.id)!.style;
-    say(`${kept.length} object${kept.length === 1 ? '' : 's'} saved to the library look ${libraryLook}.`, 'ok');
 
     // Phase two: each scene that draws one, rewritten to call it.
     current.phase = 'rewrite';
     const all = [...lib.objects, ...kept];
-    const todo = scenes.filter(id => kept.some(o => uses.get(o.name)?.has(id)));
+    const todo = scenes.filter(id => kept.some(o => uses.get(o.name)?.has(id)) || [...reused.values()].some(ids => ids.has(id)));
     for (const id of scenes.filter(s => !todo.includes(s))) say(`${scn(id)} draws none of them: left as it is.`);
     const queue = [...todo];
     const one = async (id: string) => {
       const index = doc.scenes.findIndex(s => s.id === id), scene = doc.scenes[index], was = look.scenes[id], d = durationOf(scene);
-      const objects = all.filter(o => uses.get(o.name)?.has(id) || (!kept.includes(o) && new RegExp(`\\b${o.name}\\b`).test(was.code)));
+      const objects = all.filter(o => uses.get(o.name)?.has(id) || reused.get(o.name)?.has(id) || (!kept.includes(o) && new RegExp(`\\b${o.name}\\b`).test(was.code)));
       const transition = transitionOf(scene, look.staging === 'free' ? look.direction?.scenes[id] : undefined);
       let messages: ChatMessage[] = [{ role: 'system', content: OBJECTS_SYSTEM }, { role: 'user', content: rewritePrompt({ title: scene.title, code: was.code, objects }) }];
       for (let attempt = 0; ; attempt++) {

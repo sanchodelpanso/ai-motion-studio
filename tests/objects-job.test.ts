@@ -86,6 +86,32 @@ test('objects found in the scenes go to the library and the look; each scene cal
   assert.match(plain.looks2d!.find(l => l.id === LOOK)!.style, /function crate/, 'syncing keeps what the look has');
 });
 
+test('a rerun rewrites a scene that still draws a library object by hand, and skips one that calls it', async () => {
+  const doc = await store.readStoryboard(BOARD), [a, b] = doc.scenes.map(s => s.id);
+  // As if the first run could not rewrite scene a, and b was rewritten.
+  await store.updateStoryboard(BOARD, d => ({ ...d!, looks2d: d!.looks2d!.map(l => l.id !== LOOK ? l : { ...l, scenes: { ...l.scenes, [a]: { code: OLD, hash: 'h', at: 2 }, [b]: { code: NEW, hash: 'h', at: 2 } } }) }));
+  let rewrites = 0;
+  const client: ChatClient = { chat: async (req: ChatRequest) => {
+    const prompt = String(req.messages.at(-1)!.content);
+    if (/Find the objects/.test(prompt)) {
+      assert.match(prompt, /crate\(c, x, y, sc = 1, o = \{\}\): a square crate/, 'the library is listed to reuse');
+      return reply(JSON.stringify({ objects: [], reused: [{ name: 'crate', scenes: [a, b] }, { name: 'notInLibrary', scenes: [a] }] }));
+    }
+    rewrites++;
+    return reply(`\`\`\`js\n${NEW}\n\`\`\``);
+  } };
+  await job.startObjectsJob(BOARD, { look: LOOK, scenes: [a, b], engine: 'ollama', model: 'fake' }, client);
+  await until(() => !job.objectsJobStatus(BOARD).job);
+  const last = job.objectsJobStatus(BOARD).last!;
+  assert.equal(last.ok, true, last.error ?? '');
+  assert.deepEqual(last.found, [], 'nothing new went to the library');
+  assert.deepEqual(last.done, [a]);
+  assert.equal(rewrites, 1, 'the scene that already calls it costs no call');
+  const look = (await store.readStoryboard(BOARD)).looks2d!.find(l => l.id === LOOK)!;
+  assert.equal(look.scenes[a].code, NEW);
+  assert.equal(look.scenes[b].at, 2, 'scene b is as it was');
+});
+
 test('a look not from the library, or a scene graph look, is refused', async () => {
   const doc = await store.readStoryboard(BOARD), mine = doc.looks2d!.find(l => !l.library && !l.graph);
   if (mine) await assert.rejects(job.startObjectsJob(BOARD, { look: mine.id, scenes: [doc.scenes[0].id], engine: 'ollama', model: 'fake' }), /did not come from one/);
