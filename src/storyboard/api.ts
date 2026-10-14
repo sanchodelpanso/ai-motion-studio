@@ -1,4 +1,5 @@
 import type { BoardPreview } from './board-preview.ts';
+import type { ObjectLibrary, ObjectsJob, ObjectsRequest, ObjectsStatus } from './canvas-objects.ts';
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
 import type { AssetChange, AssetFindRequest, AssetJob, AssetProposeRequest, AssetStatus, AssetVectorRequest } from './assets.ts';
 import type { Spend } from '../agents/spend.ts';
@@ -166,6 +167,15 @@ export const boardApi = {
 };
 
 /** AI tag ideas and TubeBuddy scores. Neither results nor credentials are written to the storyboard. */
+/** Objects lifted out of a canvas look's scenes into the look library, and copied into a board look. */
+export const objectsApi = {
+  status: (board: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/status`).then(r => json<ObjectsStatus>(r)),
+  library: (board: string, libraryLook: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/library?look=${encodeURIComponent(libraryLook)}`).then(r => json<ObjectLibrary>(r)),
+  extract: (board: string, request: ObjectsRequest) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/extract`, send('POST', request)).then(r => json<ObjectsJob>(r)),
+  cancel: (board: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/cancel`, send('POST', {})).then(r => json<{ ok: boolean }>(r)),
+  sync: (board: string, look: string, names?: string[]) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/sync`, send('POST', { look, ...(names && { names }) })).then(r => json<StoryboardDoc>(r)),
+};
+
 export const tagExplorerApi = {
   generate: (name: string, request: TagGenerateRequest) => fetch(`/api/storyboards/${encodeURIComponent(name)}/tags/generate`, send('POST', request)).then(r => json<TagGeneration>(r)),
   score: (name: string, request: TagScoreRequest, signal?: AbortSignal) => fetch(`/api/storyboards/${encodeURIComponent(name)}/tags/score`, { ...send('POST', request), signal }).then(r => json<TagScore>(r)),

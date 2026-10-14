@@ -422,6 +422,8 @@ export interface Look2D {
    */
   graph?: GraphLook;
   scenes: Record<string, Look2DScene>;
+  /** Library objects (src/storyboard/canvas-objects.ts) copied into the end of its style, by name. */
+  objects?: string[];
   at: number;
   engine: string;
   model: string;

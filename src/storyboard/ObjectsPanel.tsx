@@ -1,4 +1,4 @@
-// Objects: what the video's scene graph look draws with. The objects made for this video (prefabs its scenes added),
+// Objects: what the video's look draws with. A canvas look's are in CanvasObjects.tsx; a scene graph look's are here. The objects made for this video (prefabs its scenes added),
 // the look's own and the shared kit's, each drawn in the look, with the scenes that use it. Everything here is the
 // storyboard's own copy; an object worth keeping for other videos is moved to the global look from here.
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -8,6 +8,7 @@ import { evaluate } from '../sg/evaluate.ts';
 import { boardTheme, isGraphCode } from '../sg/look.ts';
 import { measureIn, paintFrame } from '../sg/paint.ts';
 import type { Entity, Prefab, SceneDoc } from '../sg/types.ts';
+import { CanvasObjects } from './CanvasObjects.tsx';
 import { pad2, type GraphLook, type Look2D, type StoryboardDoc } from './types.ts';
 
 /** Which scenes use each prefab, by scene index, read from the scenes drawn in the look. */
@@ -62,12 +63,16 @@ function ObjectCard({ g, name, prefab, uses, doc, children }: { g: GraphLook; na
   </div>;
 }
 
-export function ObjectsPanel({ doc, onRefresh, onOpenLook }: { doc: StoryboardDoc; onRefresh(): void; onOpenLook?(): void }) {
-  const graphs = (doc.looks2d ?? []).filter(l => l.graph);
-  const [pick, setPick] = useState(() => graphs.find(l => l.id === doc.look2d)?.id ?? graphs[0]?.id ?? '');
-  const look = graphs.find(l => l.id === pick) ?? graphs[0];
+export function ObjectsPanel({ doc, onRefresh, onReplace, onOpenLook }: { doc: StoryboardDoc; onRefresh(): void; onReplace(doc: StoryboardDoc): void; onOpenLook?(): void }) {
+  // Every 2D look: a scene graph look's objects are its prefabs, a canvas look's are the library's (CanvasObjects).
+  const looks = (doc.looks2d ?? []).filter(l => l.graph || Object.keys(l.scenes).length);
+  const [pick, setPick] = useState(() => looks.find(l => l.id === doc.look2d)?.id ?? looks[0]?.id ?? '');
+  const look = looks.find(l => l.id === pick) ?? looks[0];
   const [busy, setBusy] = useState(''), [error, setError] = useState(''), [note, setNote] = useState('');
-  const uses = useMemo(() => look ? usesOf(doc, look) : new Map<string, number[]>(), [doc, look]);
+  const uses = useMemo(() => look?.graph ? usesOf(doc, look) : new Map<string, number[]>(), [doc, look]);
+  const picker = looks.length > 1 && <div className="view-toolbar"><label className="vfield"><span className="field-label">{tr('Look')}</span>
+    <select value={look!.id} onChange={e => setPick(e.target.value)}>{looks.map(l => <option key={l.id} value={l.id}>{l.name}{l.library ? ` ${l.library.version}` : ''}{l.graph ? '' : tr(' · canvas')}{l.id === doc.look2d ? tr(' · produced in it') : ''}</option>)}</select></label></div>;
+  if (look && !look.graph) return <div className="objects-panel">{picker}<CanvasObjects key={look.id} doc={doc} look={look} onReplace={onReplace} /></div>;
   if (!look?.graph) return <div className="workspace-empty"><h2>{tr('No objects yet')}</h2><p>{tr('Objects are what a scene graph look draws with. Try or produce this video in a look drawn as a scene graph (Look & style), and the look\'s objects, and any made for this video, are shown here.')}</p>
     {onOpenLook && <button type="button" className="go" onClick={onOpenLook}>{tr('Open Look & style')}</button>}</div>;
   const g = look.graph, own = Object.entries(g.objects), theirs = Object.entries(g.theme.prefabs), kit = Object.entries(g.kit.prefabs);
@@ -78,12 +83,7 @@ export function ObjectsPanel({ doc, onRefresh, onOpenLook }: { doc: StoryboardDo
     catch (e) { setError((e as Error).message); } finally { setBusy(''); }
   };
   return <div className="objects-panel">
-    <div className="view-toolbar">
-      {graphs.length > 1
-        ? <label className="vfield"><span className="field-label">{tr('Look')}</span>
-          <select value={look.id} onChange={e => setPick(e.target.value)}>{graphs.map(l => <option key={l.id} value={l.id}>{l.name}{l.library ? ` ${l.library.version}` : ''}{l.id === doc.look2d ? tr(' · produced in it') : ''}</option>)}</select></label>
-        : <p className="hint">{look.name}{look.library ? ` ${look.library.version}` : ''} · {tr('scene graph, copied from the look library {when}', { when: new Date(g.at).toLocaleDateString() })}</p>}
-    </div>
+    {picker || <div className="view-toolbar"><p className="hint">{look.name}{look.library ? ` ${look.library.version}` : ''} · {tr('scene graph, copied from the look library {when}', { when: new Date(g.at).toLocaleDateString() })}</p></div>}
     {error && <p className="error" role="alert">{error}</p>}
     {note && <p className="hint" role="status">{note}</p>}
 

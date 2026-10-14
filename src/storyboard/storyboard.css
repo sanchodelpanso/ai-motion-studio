@@ -2774,3 +2774,6 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .board-card-text { padding-right: 44px; }
 .sb .wrap .board-actions-menu a.btn { color: var(--text); }
 .sb .topbar > .activity, .sb .topbar > .share-menu { flex: none; }
+.sb .objects-scenes { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.sb .objects-scenes .check { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sb .objects-run .log li.ok { color: var(--ok); } .sb .objects-run .log li.warn { color: var(--amber); } .sb .objects-run .log li.error { color: var(--err); }

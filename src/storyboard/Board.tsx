@@ -864,7 +864,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       <div id="workspace-panel-objects" role="tabpanel" aria-labelledby="workspace-tab-objects" hidden={workspace !== 'objects'}>
       <ViewToolbar helpLabel={tr('About the Objects workspace')}
         help={tr('Objects are what a scene graph look draws with: the look\'s ready-made objects, plus objects made once for the things this video talks about. The same object is reused in every scene.')} />
-        {workspace === 'objects' && <ObjectsPanel doc={doc} onRefresh={onRefresh} onOpenLook={() => { setLookView('2d'); openWorkspace('look'); }} />}
+        {workspace === 'objects' && <ObjectsPanel doc={doc} onRefresh={onRefresh} onReplace={onReplace} onOpenLook={() => { setLookView('2d'); openWorkspace('look'); }} />}
       </div>
 
       <div id="workspace-panel-assets" role="tabpanel" aria-labelledby="workspace-tab-assets" hidden={workspace !== 'assets'}>

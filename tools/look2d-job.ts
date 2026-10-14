@@ -17,6 +17,7 @@ import { setupPrompt, splitSetupReply } from '../src/storyboard/setup.ts';
 import { DIRECTOR_SYSTEM, directionRepairPrompt, directorPrompt, readDirection, thingsIn, vocabularyLines, type Direction } from '../src/storyboard/direction.ts';
 import { addSpend, mergeSpend, type Spend } from '../src/agents/spend.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
+import { keepObjects } from '../src/storyboard/canvas-objects.ts';
 import { contentHash, contentParts } from '../src/storyboard/mock-plan.ts';
 import { changedSinceDrawn } from '../src/storyboard/staleness.ts';
 import { beatsOf, durationOf, earlierDrawings, noteWork, openNotes, pad2, scenesPointedTo, type Entity, type Look2D, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
@@ -554,7 +555,8 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
       }
       const made = style, covered = shots && d ? [...new Set([...(look.made ?? []), ...missing])] : undefined;
       look = { ...look, style: made, ...(covered && { made: covered }) };
-      await save(l => ({ ...l, style: made, ...(covered && { made: covered }), at: Date.now(), engine: input.engine, model: input.model, failed: [] }));
+      // A style written anew keeps the library objects the board copied into the old one.
+      await save(l => ({ ...l, style: keepObjects(l, made), ...(covered && { made: covered }), at: Date.now(), engine: input.engine, model: input.model, failed: [] }));
       delete current.live.style;
       say(base ? `${had ? 'The style is kept' : 'The look\'s own style is kept'}, with helpers added for ${missing.length} thing${missing.length === 1 ? '' : 's'}.` : 'The style is written.', 'ok');
       checkpoint();
@@ -842,7 +844,7 @@ export async function restoreLook2DStyle(board: string, id: string, index = 0): 
       if (l.id !== id) return l;
       const earlier = l.earlierStyles ?? [], back = earlier[index];
       if (!back) throw fail(404, 'There is no such earlier style to put back.');
-      return { ...l, style: back.style, earlierStyles: [{ style: l.style, at: Date.now(), thing: back.thing, change: `Put back: the style from before “${back.change.slice(0, 120)}”.` }, ...earlier.filter((_, k) => k !== index)].slice(0, 8) };
+      return { ...l, style: keepObjects(l, back.style), earlierStyles: [{ style: l.style, at: Date.now(), thing: back.thing, change: `Put back: the style from before “${back.change.slice(0, 120)}”.` }, ...earlier.filter((_, k) => k !== index)].slice(0, 8) };
     });
     return { ...doc, looks2d };
   })).doc;

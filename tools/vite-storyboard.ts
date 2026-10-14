@@ -39,6 +39,8 @@ import { cancelVariantsJob, startVariantsJob, variantsJobStatus } from './look-v
 import { runningShotJob, startLookBatch, startLookJob, startSequenceJob, startShotJob, cancelShotJob, shotJobStatus, type LookJobInput } from './shot-job.ts';
 import { listStoryboards, readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
 import { previewOf } from '../src/storyboard/board-preview.ts';
+import type { ObjectsRequest } from '../src/storyboard/canvas-objects.ts';
+import { cancelObjectsJob, objectsJobStatus, readObjects, startObjectsJob, syncObjects } from './objects-job.ts';
 import { parsePptx } from './pptx.ts';
 import { draftSources, scaleDraftSource } from './board-sources.ts';
 
@@ -328,6 +330,27 @@ export function storyboardApi(): Plugin {
               return reply(res, 202, await startAssetFind(name, { ...engine, vision: body.vision === true, web: body.web === true, ...(Array.isArray(body.assets) && { assets: body.assets as string[] }) }));
             }
             if (what === 'vector') return reply(res, 202, await startAssetVector(name, { ...engine, asset: body.asset as string }));
+          }
+
+          // Objects lifted out of a canvas look's scenes into the look library (objects-job.ts), and copied back in.
+          const objs = /^\/api\/storyboards\/([^/]+)\/objects\/(extract|status|cancel|library|sync)$/.exec(url);
+          if (objs) {
+            const name = decodeURIComponent(objs[1]), what = objs[2];
+            storyboardPath(name);
+            if (what === 'status' && req.method === 'GET') return reply(res, 200, objectsJobStatus(name));
+            if (what === 'library' && req.method === 'GET') {
+              const look = new URLSearchParams(query ?? '').get('look') ?? '';
+              return reply(res, 200, await readObjects(look));
+            }
+            if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+            if (what === 'cancel') return reply(res, 200, { ok: cancelObjectsJob(name) });
+            const body = JSON.parse((await readBody(req)) || '{}') as Partial<ObjectsRequest> & { names?: unknown };
+            if (typeof body.look !== 'string') return reply(res, 400, { error: 'Say which look.' });
+            if (what === 'sync') return reply(res, 200, await syncObjects(name, body.look, Array.isArray(body.names) ? body.names.map(String) : undefined));
+            if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude, codex or gemini.' });
+            if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
+            if (!Array.isArray(body.scenes) || !body.scenes.every(x => typeof x === 'string')) return reply(res, 400, { error: 'scenes is a list of scene ids.' });
+            return reply(res, 200, await startObjectsJob(name, { look: body.look, scenes: body.scenes, engine: body.engine as ShotEngine, model: body.model, ...(typeof body.effort === 'string' && { effort: body.effort }) }));
           }
 
           // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.

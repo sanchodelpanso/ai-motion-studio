@@ -1,0 +1,93 @@
+// Lifting objects out of a canvas look's scenes: what a model finds is checked on its own and sent back when it does
+// not draw, saved to the library and copied into the look's style; each scene is rewritten to call it, with its old
+// code kept to put back. The block in the style survives a style written anew.
+import assert from 'node:assert/strict';
+import { after, before, test } from 'node:test';
+import { cp, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import type { ChatClient, ChatRequest, ChatResult } from '../src/agents/ollama.ts';
+import { keepObjects, withObjects, withoutObjects, type CanvasObject } from '../src/storyboard/canvas-objects.ts';
+import { beforeItsRun, earlierDrawings } from '../src/storyboard/types.ts';
+
+const BOARD = 'why-arr-3-is-instant-but-finding-42-is-n', LOOK = 'objtest01';
+let data: string, job: typeof import('../tools/objects-job.ts'), store: typeof import('../tools/storyboard-store.ts');
+const OLD = `function draw(c, s, d) {\n  function crate(x, y) { c.fillStyle = P.ink; c.fillRect(x - 40, y - 40, 80, 80); }\n  crate(400, 300);\n  crate(900, 500 + s);\n}`;
+const NEW = `function draw(c, s, d) {\n  crate(c, 400, 300);\n  crate(c, 900, 500 + s);\n}`;
+const CRATE = 'function crate(c, x, y, sc = 1, o = {}) { c.fillStyle = o.color || P.ink; c.fillRect(x - 40 * sc, y - 40 * sc, 80 * sc, 80 * sc); }';
+
+before(async () => {
+  data = await mkdtemp(path.join(os.tmpdir(), 'objects-'));
+  await mkdir(path.join(data, 'storyboards'), { recursive: true });
+  await cp(path.join(import.meta.dirname, '..', 'storyboards', `${BOARD}.json`), path.join(data, 'storyboards', `${BOARD}.json`));
+  process.env.CS_MOTION_DATA = data;
+  job = await import('../tools/objects-job.ts');
+  store = await import('../tools/storyboard-store.ts');
+  const doc = await store.readStoryboard(BOARD), base = doc.looks2d![0], [a, b] = doc.scenes.map(s => s.id);
+  await store.updateStoryboard(BOARD, d => ({ ...d!, looks2d: [...d!.looks2d!, { ...base, id: LOOK, name: 'Object test', library: { look: 'object-test', version: 'v1' },
+    scenes: { [a]: { code: OLD, hash: 'h', at: 1 }, [b]: { code: base.scenes[Object.keys(base.scenes)[0]].code, hash: 'h', at: 1 } } }] }));
+});
+after(() => rm(data, { recursive: true, force: true }));
+
+const reply = (content: string): ChatResult => ({ content, evalCount: 1, evalSeconds: 0, loadSeconds: 0, totalSeconds: 0, cost: 0.01 });
+const until = async (what: () => unknown) => { for (let k = 0; k < 3000 && !what(); k++) await new Promise(r => setTimeout(r, 10)); assert.ok(what(), 'waited too long'); };
+
+test('the style keeps one block of library objects, and a style written anew keeps it', () => {
+  const o: CanvasObject = { name: 'crate', means: 'a crate', params: 'crate(c, x, y)', code: CRATE, from: { board: 'b', look: 'l', scenes: [] }, at: 0 };
+  const style = withObjects('const P = {};', [o]);
+  assert.match(style, /Library objects[\s\S]*function crate[\s\S]*End of library objects/);
+  assert.equal(withObjects(style, [o]), style, 'written again, not twice');
+  assert.equal(withoutObjects(style), 'const P = {};');
+  assert.match(keepObjects({ style, objects: ['crate'] }, 'const P = { ink: 1 };'), /^const P = \{ ink: 1 \};\n\n\/\/ ── Library objects[\s\S]*function crate/);
+  assert.equal(keepObjects({ style: 'x', objects: undefined }, 'y'), 'y');
+});
+
+test('objects found in the scenes go to the library and the look; each scene calls them, its old code kept', async () => {
+  const doc = await store.readStoryboard(BOARD), [a, b] = doc.scenes.map(s => s.id);
+  let finds = 0;
+  const asked: string[] = [];
+  const client: ChatClient = { chat: async (req: ChatRequest) => {
+    const prompt = String(req.messages.at(-1)!.content);
+    asked.push(prompt);
+    if (/Find the objects|could not be used/.test(prompt)) {
+      // First a broken one beside the good one: it is sent back, then left out.
+      return reply(JSON.stringify({ objects: [
+        { name: 'crate', means: 'a square crate', params: 'crate(c, x, y, sc = 1, o = {})', scenes: [a], code: CRATE },
+        ...(finds++ === 0 ? [{ name: 'brokenThing', means: 'x', params: 'brokenThing(c, x, y)', scenes: [a], code: 'function brokenThing(c, x, y) { nope(); }' }] : []),
+      ] }));
+    }
+    return reply(`\`\`\`js\n${NEW}\n\`\`\``);
+  } };
+  const started = await job.startObjectsJob(BOARD, { look: LOOK, scenes: [a, b], engine: 'ollama', model: 'fake' }, client);
+  assert.equal(started.phase, 'find');
+  await until(() => !job.objectsJobStatus(BOARD).job);
+  const last = job.objectsJobStatus(BOARD).last!;
+  assert.equal(last.ok, true, last.error ?? '');
+  assert.deepEqual(last.found, ['crate']);
+  assert.equal(finds, 2, 'the broken object was sent back once');
+  assert.match(asked[1], /brokenThing does not draw on its own/);
+
+  const lib = JSON.parse(await readFile(path.join(data, 'library', 'objects', 'object-test.json'), 'utf8'));
+  assert.deepEqual(lib.objects.map((o: CanvasObject) => o.name), ['crate']);
+  assert.deepEqual(lib.objects[0].from, { board: BOARD, look: LOOK, scenes: [a] });
+
+  const look = (await store.readStoryboard(BOARD)).looks2d!.find(l => l.id === LOOK)!;
+  assert.deepEqual(look.objects, ['crate']);
+  assert.match(look.style, /Library objects[\s\S]*function crate\(c, x, y/);
+  assert.equal(look.scenes[a].code, NEW, 'the scene calls the object');
+  assert.equal(earlierDrawings(look.scenes[a])[0].code, OLD, 'its old code is kept to put back');
+  assert.equal(beforeItsRun(look.scenes[a]), 0);
+  assert.deepEqual(last.done, [a], 'a scene that draws none of them is left as it is');
+  assert.ok(!look.scenes[b].earlier);
+  assert.match(asked.find(p => /Rewrite it to call the objects/.test(p))!, /crate\(c, x, y, sc = 1, o = \{\}\)/);
+
+  // Taken out of the board's style, the library still has it; copied in again, the block is back as it was.
+  const plain = await job.syncObjects(BOARD, LOOK, []);
+  assert.match(plain.looks2d!.find(l => l.id === LOOK)!.style, /function crate/, 'syncing keeps what the look has');
+});
+
+test('a look not from the library, or a scene graph look, is refused', async () => {
+  const doc = await store.readStoryboard(BOARD), mine = doc.looks2d!.find(l => !l.library && !l.graph);
+  if (mine) await assert.rejects(job.startObjectsJob(BOARD, { look: mine.id, scenes: [doc.scenes[0].id], engine: 'ollama', model: 'fake' }), /did not come from one/);
+  await assert.rejects(job.startObjectsJob(BOARD, { look: LOOK, scenes: [], engine: 'ollama', model: 'fake' }), /Pick scenes drawn/);
+});
