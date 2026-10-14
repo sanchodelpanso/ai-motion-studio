@@ -1356,6 +1356,7 @@ export const RU: Record<string, string> = {
   "Earlier drawing of scene": "Прежняя отрисовка сцены",
   "back": "назад",
   "Put it back": "Вернуть",
+  "Put back the previous drawing": "Вернуть предыдущий рисунок",
   "No visual direction has been written for this scene yet.": "Для этой сцены ещё нет визуальной режиссуры.",
   "Choose a tile to preview it. Production starts only when you press the button below.": "Выберите плитку для предпросмотра. Производство начнётся, только когда вы нажмёте кнопку ниже.",
   "Optional. Read by the director and every scene drawn.": "Необязательно. Это читают режиссёр и каждая рисуемая сцена.",

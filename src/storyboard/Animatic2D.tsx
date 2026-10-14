@@ -21,7 +21,7 @@ import { Cell, Chips, Colored, Section, Tip } from './Sections.tsx';
 import { drawnInLook } from './sketches/index.ts';
 import StyleTiles, { StylePreview, type StyleOption } from './StyleTiles.tsx';
 import { transitionOf } from './animatic.ts';
-import { beatsOf, durationOf, earlierDrawings, noteWork, openNotes, pad2, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch } from './types.ts';
+import { beatsOf, beforeItsRun, durationOf, earlierDrawings, noteWork, openNotes, pad2, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 import ScenePlayer, { noteArea, noteState, noteWords, sceneNotes } from './ScenePlayer.tsx';
 import { useUIState } from './ui-state.tsx';
 import WebglPanel from './WebglPanel.tsx';
@@ -452,6 +452,8 @@ interface SceneProps {
   /** The scene's Build panel: open, and opening or closing it. */
   building: boolean;
   onBuild(): void;
+  /** The board as the server saved it, after a drawing was put back. */
+  onReplace(doc: StoryboardDoc): void;
 }
 
 /** The visual direction of a scene, a button each by its player; its content opens beside the video. */
@@ -503,10 +505,12 @@ function StaleBadge({ doc, sceneId, since, drawnFor }: { doc: StoryboardDoc; sce
 }
 
 /** Selected scene: one scene in the look, its visual direction around its player; building it and its comments are side panels. */
-export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild }: SceneProps) {
+export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace }: SceneProps) {
   const choice = useEngine({ tools: false });
   const { job, start } = run;
   const [error, setError] = useState('');
+  /** A drawing being put back: a second click waits for it, or it would put back from the board before it. */
+  const [puttingBack, setPuttingBack] = useState(false);
   const scene = doc.scenes[index];
   /** What the preview renders with: the Canvas drawing, or (experimental) its WebGL rerender beside it. */
   const [renderer, setRenderer] = useUIState<'canvas' | 'webgl'>(doc.id, 'animatic-preview-renderer', 'canvas', v => v === 'canvas' || v === 'webgl');
@@ -525,6 +529,12 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
   const notes = sceneNotes(doc, index), openCount = notes.filter(n => !n.done).length, declinedCount = notes.filter(n => noteState(n) === 'declined').length;
   const style = { '--cat': doc.categories[scene.category]?.color } as CSSProperties;
   const here = look.scenes[scene.id], stale = !!here && changedSinceDrawn(scene, here.hash, here.code);
+  // One click undoes the run that drew this drawing; a second puts that run's drawing back.
+  const undo = here ? beforeItsRun(here) : -1, undoTo = here && undo >= 0 ? earlierDrawings(here)[undo] : undefined;
+  const putBack = async () => {
+    setError(''); setPuttingBack(true);
+    try { onReplace(await look2dApi.restore(doc.id, look.id, scene.id, undo)); } catch (e) { setError((e as Error).message); } finally { setPuttingBack(false); }
+  };
   const failed = (job?.look === look.id ? job.failed : look.failed ?? []).find(f => f.scene === scene.id)?.error;
   const x = look.direction?.scenes[scene.id];
   const prev = index > 0 ? doc.scenes[index - 1] : undefined, prevX = prev && look.direction?.scenes[prev.id];
@@ -569,6 +579,10 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
         <PanelToggle panel="scene-comments-panel" open={commenting} onToggle={() => onComments()} label={tr('Comments')}
           icon={<path d="M4.25 3.75h11.5a1.5 1.5 0 0 1 1.5 1.5v7.25a1.5 1.5 0 0 1-1.5 1.5H9l-4.25 3v-3H4.25a1.5 1.5 0 0 1-1.5-1.5V5.25a1.5 1.5 0 0 1 1.5-1.5Z" />}
           count={openCount} countTitle={declinedCount ? `${declinedCount} ${tr('not applied')}` : tr('Open comments')} />
+        {undoTo && <button type="button" className="toolbar-icon action" disabled={!!job || puttingBack} onClick={putBack} aria-label={tr('Put back the previous drawing')}
+          title={`${tr('Put back the previous drawing')}${undoTo.at ? ` · ${when(undoTo.at)}` : ''}. ${tr('The drawing now is kept with the earlier ones, to put back in turn')}`}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 4 8l3.5 3.5" /><path d="M4 8h8.5a4.5 4.5 0 0 1 0 9H9" /></svg>
+        </button>}
         <PanelToggle panel="scene-build-panel" open={building} onToggle={onBuild} label={`${tr('Build scene')} ${pad2(index + 1)}`} icon={BUILD_ICON}
           busy={!!job?.drawing.includes(scene.id)} busyTitle={tr('Building…')} />
       </div>

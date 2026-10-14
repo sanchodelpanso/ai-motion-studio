@@ -813,6 +813,8 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .stage-aside .field-label { margin: 6px 0 0; }
 .sb .stage-scroll { flex: 1; min-height: 0; overflow: auto; }
 .sb .toolbar-icon.warn { color: var(--amber); border-color: color-mix(in oklab, var(--amber) 45%, var(--line)); cursor: pointer; }
+.sb .toolbar-icon.action { cursor: pointer; }
+.sb .toolbar-icon.action:disabled { opacity: .45; cursor: default; color: var(--soft); border-color: var(--line); }
 .sb .stale-badge .look-chip-tip { width: 320px; }
 .sb .stale-change { display: grid; gap: 4px; }
 .sb .visual-language { display: grid; gap: 12px; }

@@ -143,3 +143,31 @@ test('a try directs only the scenes it draws, repairs errors only, and drawing m
   assert.deepEqual(extended.direction!.continuity, ['ink on paper']);
   assert.ok(extended.scenes[more]);
 });
+
+test('each drawing knows its run, so putting back undoes the last run on a scene and a second time redoes it', async () => {
+  const { beforeItsRun, earlierDrawings } = await import('../src/storyboard/types.ts');
+  // Two drawings by one run (drawn, then connected) are one step back: the one before is a different run's.
+  assert.equal(beforeItsRun({ code: 'c', hash: 'h', at: 3, run: 'b', earlier: [{ code: 'd', at: 2, run: 'b' }, { code: 'a', at: 1, run: 'a' }] }), 1);
+  assert.equal(beforeItsRun({ code: 'c', hash: 'h', at: 3, run: 'b', earlier: [{ code: 'd', at: 2, run: 'b' }] }), -1, 'nothing from before the run');
+  assert.equal(beforeItsRun({ code: 'c', hash: 'h', at: 3, earlier: [{ code: 'd', at: 2 }] }), 0, 'drawings from before runs were recorded go back one at a time');
+  assert.equal(beforeItsRun({ code: 'c', hash: 'h', at: 3, run: 'b', earlier: [{ code: 'd', at: 2 }] }), 0);
+
+  const board = await store.readStoryboard(BOARD), look = board.looks2d!.find(l => l.id !== lookId && l.scenes[board.scenes[1].id])!;
+  const scene = board.scenes[1].id, drawn = look.scenes[scene];
+  assert.ok(drawn.run, 'a run stamps the drawings it saves');
+  const connected = `${code}\n// connected`;
+  await job.startLook2DJob({ doc: board, look: look.id, scenes: [scene], connect: true, engine: 'ollama', model: 'fake', client: { chat: async () => reply(`\`\`\`js\n${connected}\n\`\`\``) } });
+  await ended();
+  assert.equal(job.look2DJobStatus(BOARD).last?.ok, true, job.look2DJobStatus(BOARD).last?.error ?? '');
+  const after = (await store.readStoryboard(BOARD)).looks2d!.find(l => l.id === look.id)!.scenes[scene];
+  assert.equal(after.code, connected);
+  assert.notEqual(after.run, drawn.run);
+  assert.equal(earlierDrawings(after)[0].run, drawn.run, 'the drawing it replaced keeps its run');
+
+  const undone = (await job.restoreLook2DScene(BOARD, look.id, scene, beforeItsRun(after))).looks2d!.find(l => l.id === look.id)!.scenes[scene];
+  assert.equal(undone.code, drawn.code);
+  assert.equal(undone.run, drawn.run);
+  assert.equal(earlierDrawings(undone)[0].run, after.run);
+  const redone = (await job.restoreLook2DScene(BOARD, look.id, scene, beforeItsRun(undone))).looks2d!.find(l => l.id === look.id)!.scenes[scene];
+  assert.equal(redone.code, connected, 'a second click puts the last run back');
+});

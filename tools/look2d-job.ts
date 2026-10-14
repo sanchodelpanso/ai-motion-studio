@@ -401,7 +401,8 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
         const was = l.scenes[id];
         // The drawing it replaces is kept, with every one before it.
         const next: Look2DScene = {
-          code, hash: contentHash(scene), drawnFor: contentParts(scene), at: Date.now(), ...(was && { earlier: [{ code: was.code, at: was.at, hash: was.hash }, ...earlierDrawings(was)] }),
+          code, hash: contentHash(scene), drawnFor: contentParts(scene), at: Date.now(), run: current.id,
+          ...(was && { earlier: [{ code: was.code, at: was.at, hash: was.hash, ...(was.run && { run: was.run }) }, ...earlierDrawings(was)] }),
           ...((connected || (was?.connected && !changedSinceDrawn(scene, was.hash, was.code))) && { connected: true }),
         };
         return { ...l, scenes: { ...l.scenes, [id]: next } };
@@ -650,10 +651,10 @@ export async function restoreLook2DScene(board: string, id: string, scene: strin
       if (l.id !== id) return l;
       const earlier = s ? earlierDrawings(s) : [], back = earlier[index];
       if (!s || !back) throw fail(404, 'There is no such earlier drawing of that scene to put back.');
-      const { connected: _, previous: __, ...was } = s;
+      const { connected: _, previous: __, run: ___, ...was } = s;
       const next: Look2DScene = {
-        ...was, code: back.code, at: back.at || s.at, hash: back.hash ?? s.hash,
-        earlier: [{ code: s.code, at: s.at, hash: s.hash }, ...earlier.filter((_, k) => k !== index)],
+        ...was, code: back.code, at: back.at || s.at, hash: back.hash ?? s.hash, ...(back.run && { run: back.run }),
+        earlier: [{ code: s.code, at: s.at, hash: s.hash, ...(s.run && { run: s.run }) }, ...earlier.filter((_, k) => k !== index)],
       };
       return { ...l, scenes: { ...l.scenes, [scene]: next } };
     });

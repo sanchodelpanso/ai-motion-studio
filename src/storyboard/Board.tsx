@@ -736,7 +736,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         <SceneStrip doc={doc} index={index} onSelect={pick} statuses={lookStatuses} />
         <AnimaticScene doc={doc} index={index} run={look2d} voiceSrc={trackUrl} onPatch={onPatch} seekTo={playerSeek}
           commenting={animaticPanel === 'comments'} onComments={open => open ? setAnimaticPanel('comments') : toggleAnimaticPanel('comments')}
-          review={visualReview.scenes[s.id]} onOpenReview={() => setAnimaticPanel('review')} building={animaticPanel === 'scene'} onBuild={() => toggleAnimaticPanel('scene')} />
+          review={visualReview.scenes[s.id]} onOpenReview={() => setAnimaticPanel('review')} building={animaticPanel === 'scene'} onBuild={() => toggleAnimaticPanel('scene')} onReplace={onReplace} />
       </div> : <ChooseLook doc={doc} run={look2d} onChoose={() => openWorkspace('look')} />)}
       {workspace === 'animatic' && !!doc.look2d && <SidePanel id="visual-language-panel" kicker={tr('2D animatic')} title={tr('Visual language')} open={animaticPanel === 'language'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close')}>
         <VisualLanguagePanel doc={doc} index={index} />

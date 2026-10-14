@@ -455,13 +455,21 @@ export interface Look2DScene {
   earlier?: Look2DEarlier[];
   /** Boards from before every drawing was kept: the one before the last run (earlier replaces it on the next run). */
   previous?: string;
+  /** The run that drew it: a run that draws a scene and then connects it leaves two drawings. Older drawings have none. */
+  run?: string;
 }
 
 /** A scene's drawing in a look from before a later run, kept to put back. */
-export interface Look2DEarlier { code: string; at: number; hash?: string }
+export interface Look2DEarlier { code: string; at: number; hash?: string; run?: string }
 
 /** A scene's earlier drawings in a look, newest first. */
 export const earlierDrawings = (s: Look2DScene): Look2DEarlier[] => s.earlier ?? (s.previous ? [{ code: s.previous, at: 0 }] : []);
+
+/**
+ * Which earlier drawing undoes the run that drew this one: the newest a different run drew (a drawing from before
+ * runs were recorded counts as its own). -1 when the scene had no drawing before that run.
+ */
+export const beforeItsRun = (s: Look2DScene): number => earlierDrawings(s).findIndex(e => !s.run || e.run !== s.run);
 
 /** Who a video is for: a profile from library/learning/audiences, adjusted for the video. */
 export interface Audience {
