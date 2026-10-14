@@ -5,7 +5,7 @@
 // their place. The planning runs in the API process, so it carries on if the page is closed or reloaded; the page
 // follows it and opens the storyboard when it is saved. Its mock is sketched only when the creator asks, in the Sketch tab.
 import { show3d } from './features.ts';
-import { Brand, SettingsMenu } from './AppChrome.tsx';
+import { SettingsMenu, TopBar } from './AppChrome.tsx';
 import { andSpend } from '../agents/spend.ts';
 import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent } from 'react';
@@ -237,8 +237,7 @@ function Chip({ p, section, disabled, target, dragged, onDrag, onOver, onChange,
       <button type="button" className="chip-text" disabled={disabled} onClick={edit} title={tr('Edit')}>
         {p.text}{section === 'facts' && p.source && <span className="chip-source"> · {p.source}</span>}
       </button>
-      <details className="chip-move" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }}
-        onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus(); } }}>
+      <details className="dropdown chip-move">
         <summary className="chip-icon" aria-label={tr('Move to another section')} title={tr('Move to another section')}>⇄</summary>
         <div className="chip-menu">
           {ALL.filter(s => s !== section).map(s => <button key={s} type="button" disabled={disabled} onClick={() => onMove(s)}>{SECTIONS[s].label}</button>)}
@@ -558,20 +557,16 @@ export default function NewStoryboardPage() {
 
   return (
     <div className="sb new-page">
-      <header className="topbar">
-        <Brand />
-        <nav className="gen-nav" aria-label={tr('Sections')}>
-          <a href="/storyboard.html">{tr('Storyboard')}</a>
-          <a href="/looks.html">{tr('Looks')}</a>
-          {show3d() && <a href="/look-lab.html">{tr('Look lab')}</a>}
-          <a href="/scene2d-studio.html">{tr('Scene 2D')}</a>
-          <a href="/dev.html">Dev</a>
+      <TopBar section="storyboards">
+        <nav className="crumbs" aria-label={tr('Where you are')}>
+          <a href="/storyboard.html">{tr('Storyboards')}</a>
+          <span aria-hidden="true">/</span>
+          <span className="crumb-here" aria-current="page">{tr('New storyboard')}</span>
         </nav>
         <div className="spacer" />
         <EngineMenu />
         <SettingsMenu />
-        <a className="btn" href="/storyboard.html">{tr('Back to the storyboards')}</a>
-      </header>
+      </TopBar>
 
       <div className="wrap new-wrap">
         <header className="new-head">

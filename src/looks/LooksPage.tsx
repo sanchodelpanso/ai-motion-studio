@@ -2,7 +2,7 @@
 // applications of it planned (each from another subject, seen another way), see them drawn as 2D loops in the
 // look, and iterate: every round is a version, kept to compare and to go back to. A storyboard takes a version
 // as its guide.
-import { Brand, SettingsMenu } from '../storyboard/AppChrome.tsx';
+import { SettingsMenu, TopBar } from '../storyboard/AppChrome.tsx';
 import BoardLook from './BoardLook.tsx';
 import DeckLook, { readPptx } from './DeckLook.tsx';
 import { pictureList } from '../storyboard/slide-pictures.ts';
@@ -533,20 +533,12 @@ export default function LooksPage() {
 
   return (
     <div className="sb looks">
-      <header className="topbar">
-        <Brand />
-        <nav className="gen-nav" aria-label={tr('Sections')}>
-          <a href="/storyboard.html">{tr('Storyboard')}</a>
-          <a href="/looks.html" aria-current="page">{tr('Looks')}</a>
-          {show3d() && <a href="/look-lab.html">{tr('Look lab')}</a>}
-          <a href="/scene2d-studio.html">{tr('Scene 2D')}</a>
-          <a href="/dev.html">Dev</a>
-        </nav>
-        <ActivityButton state={activity} doc={null} scope={tr('the look library')} />
+      <TopBar section="looks">
         <div className="spacer" />
         <EngineMenu />
         <SettingsMenu />
-      </header>
+        <ActivityButton state={activity} doc={null} scope={tr('the look library')} />
+      </TopBar>
 
       <div className="looks-page">
         {library ? (

@@ -1,15 +1,22 @@
 // Storyboards live in storyboards/<id>.json: the plan for a video, imported from a storyboard artifact, plus
 // the production state of each scene's 3D shot. The page, the shot runs and anyone editing the file by hand
 // all go through the same file, so every change is a read-modify-write, one at a time.
-import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rename, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { previewKey, previewOf } from '../src/storyboard/board-preview.ts';
 import { BOARD_NAME, checkStoryboard, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
 import { DATA_ROOT } from './scene-store.ts';
 
 export const STORYBOARDS_DIR = path.join(DATA_ROOT, 'storyboards');
 
-export interface StoryboardSummary { name: string; title: string; scenes: number; shots: number; error?: string }
+export interface StoryboardSummary {
+  name: string; title: string; scenes: number; shots: number; error?: string;
+  /** When its file last changed; how long the video runs, in seconds; what it is about in a line. */
+  updated?: number; duration?: number; kicker?: string;
+  /** The key of its preview picture (src/storyboard/board-preview.ts), when it has one to draw. */
+  preview?: string;
+}
 
 export function storyboardPath(name: string) {
   if (!BOARD_NAME.test(name)) throw Object.assign(new Error(`Invalid storyboard name "${name}".`), { status: 400 });
@@ -21,8 +28,14 @@ export async function listStoryboards(): Promise<StoryboardSummary[]> {
   const out = await Promise.all(files.map(async file => {
     const name = file.replace(/\.json$/, '');
     try {
-      const doc = JSON.parse(await readFile(path.join(STORYBOARDS_DIR, file), 'utf8')) as StoryboardDoc;
-      return { name, title: String(doc.title ?? name), scenes: doc.scenes?.length ?? 0, shots: doc.scenes?.filter(s => s.shot?.scene).length ?? 0 };
+      const full = path.join(STORYBOARDS_DIR, file), [text, info] = await Promise.all([readFile(full, 'utf8'), stat(full)]);
+      const doc = JSON.parse(text) as StoryboardDoc;
+      let preview: string | undefined;
+      try { const p = previewOf(doc); if (p) preview = previewKey(p); } catch { /* A board too old to have one shows without. */ }
+      return {
+        name, title: String(doc.title ?? name), scenes: doc.scenes?.length ?? 0, shots: doc.scenes?.filter(s => s.shot?.scene).length ?? 0,
+        updated: info.mtimeMs, ...(typeof doc.duration === 'number' && { duration: doc.duration }), ...(typeof doc.kicker === 'string' && doc.kicker && { kicker: doc.kicker }), ...(preview && { preview }),
+      };
     } catch (e) { return { name, title: name, scenes: 0, shots: 0, error: (e as Error).message }; }
   }));
   return out.filter(s => BOARD_NAME.test(s.name)).sort((a, b) => a.name.localeCompare(b.name));

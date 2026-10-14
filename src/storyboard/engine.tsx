@@ -328,7 +328,7 @@ const describe = (c: EngineChoice) => `${ENGINE_LABEL[c.engine]} · ${c.model ||
 export function EngineMenu() {
   const choice = useEngine({ tools: false });
   return (
-    <details className="engine-menu">
+    <details className="dropdown engine-menu">
       <summary title={tr('The engine every run uses')}>{describe(choice)}</summary>
       <div className="engine-menu-panel"><EnginePicker choice={choice} /></div>
     </details>

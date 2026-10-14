@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { spendLine } from '../agents/spend.ts';
 import type { ModelRun, ModelRunSummary } from '../agents/telemetry.ts';
-import { show3d } from './features.ts';
 import type { Activity } from './api.ts';
-import { Brand, SettingsMenu } from './AppChrome.tsx';
+import { SettingsMenu, TopBar } from './AppChrome.tsx';
 import { DistillPanel, EvalComparePanel } from './DistillPanel.tsx';
 import './dev-monitor.css';
 
@@ -153,7 +152,5 @@ export function DevMonitor({ board }: { board?: string }) {
 }
 
 export default function DevPage() {
-  return <div className="sb"><header className="topbar"><Brand /><nav className="gen-nav" aria-label="Sections">
-    <a href="/storyboard.html">Storyboard</a><a href="/looks.html">Looks</a>{show3d() && <a href="/look-lab.html">Look lab</a>}<a href="/scene2d-studio.html">Scene 2D</a><a href="/dev.html" aria-current="page">Dev</a>
-  </nav><div className="spacer" /><SettingsMenu /></header><main className="wrap"><h1>Dev</h1><DevMonitor /><EvalComparePanel /><DistillPanel /></main></div>;
+  return <div className="sb"><TopBar section="dev"><div className="spacer" /><SettingsMenu /></TopBar><main className="wrap"><h1>Dev</h1><DevMonitor /><EvalComparePanel /><DistillPanel /></main></div>;
 }

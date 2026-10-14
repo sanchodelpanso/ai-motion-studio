@@ -176,9 +176,7 @@ export function ActivityButton({ state, doc, scope = 'this storyboard' }: { stat
   const label = first
     ? `${first.title}${typeof part === 'number' ? ` · ${Math.round(part * 100)}%` : first.started ? ` · ${took((now - first.started) / 1000)}` : ''}${running.length > 1 ? ` +${running.length - 1}` : ''}`
     : flag ? `${latest.title}: ${flag === 'error' ? tr('failed') : latest.paused ? tr('paused') : `${latest.failed!.length} ${tr('failed')}`}` : status ? tr('Nothing running') : tr('Status');
-  return <details className="activity" open={open} onToggle={e => setOpen(e.currentTarget.open)}
-    onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
-    onKeyDown={e => { if (e.key === 'Escape') { setOpen(false); e.currentTarget.querySelector('summary')?.focus(); } }}>
+  return <details className="dropdown activity" open={open} onToggle={e => setOpen(e.currentTarget.open)}>
     <summary className={`btn activity-pill${first ? ' busy' : ''}${flag ? ` ${flag}` : ''}`} title={`${tr('What is running for')} ${scope}${tr(', and how the last runs ended')}`}>
       <i className="dot" aria-hidden="true" /><span className="activity-label">{label}</span>
     </summary>

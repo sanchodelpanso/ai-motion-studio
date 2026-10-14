@@ -200,13 +200,13 @@ function stopStudio() {
   else child.kill('SIGTERM');
 }
 
-const LOADING = `data:text/html;charset=utf-8,${encodeURIComponent(`<!doctype html><html><head><meta charset="utf-8"><title>Explanation Motion Studio</title>
+const LOADING = `data:text/html;charset=utf-8,${encodeURIComponent(`<!doctype html><html><head><meta charset="utf-8"><title>AI Motion Studio</title>
 <style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#252b29;color:#f3a86f;font:15px system-ui,sans-serif}
 @media (prefers-color-scheme: light){body{background:#f6f3ee;color:#4d3a2a}}</style></head><body>Starting the studio…</body></html>`)}`;
 
 function openWindow() {
   const win = new BrowserWindow({
-    width: 1600, height: 1000, minWidth: 900, minHeight: 600, title: 'Explanation Motion Studio', backgroundColor: '#252b29', show: false,
+    width: 1600, height: 1000, minWidth: 900, minHeight: 600, title: 'AI Motion Studio', backgroundColor: '#252b29', show: false,
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false },
   });
   win.once('ready-to-show', () => win.show());

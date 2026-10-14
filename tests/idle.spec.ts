@@ -47,7 +47,7 @@ test('a paused storyboard draws nothing, 3D shot and finish included, and draws 
   await countDraws(page);
   await page.route('**/api/scenes', async route => route.fulfill({ json: [...await (await route.fetch()).json(), { name: SHOT, title: 'x', updated: 0, objects: 2, steps: 1 }] }));
   await page.route(`**/api/scenes/${SHOT}`, route => route.fulfill({ json: SCENE }));
-  await page.goto('/storyboard.html');
+  await page.goto('/storyboard.html?board=arrays');
   await page.getByRole('button', { name: /Scene 3: Direct access/ }).click();
   await page.getByRole('radio', { name: 'Compare' }).click();
   await expect(page.locator('.frame')).toHaveClass(/show-3d/);

@@ -38,6 +38,7 @@ import { serveFile } from './serve-file.ts';
 import { cancelVariantsJob, startVariantsJob, variantsJobStatus } from './look-variants-job.ts';
 import { runningShotJob, startLookBatch, startLookJob, startSequenceJob, startShotJob, cancelShotJob, shotJobStatus, type LookJobInput } from './shot-job.ts';
 import { listStoryboards, readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
+import { previewOf } from '../src/storyboard/board-preview.ts';
 import { parsePptx } from './pptx.ts';
 import { draftSources, scaleDraftSource } from './board-sources.ts';
 
@@ -167,6 +168,8 @@ export function storyboardApi(): Plugin {
         if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });
         try {
           if (url === '/api/storyboards' && req.method === 'GET') return reply(res, 200, await listStoryboards());
+          const preview = /^\/api\/storyboards\/([^/]+)\/preview$/.exec(url);
+          if (preview && req.method === 'GET') return reply(res, 200, previewOf(await readStoryboard(decodeURIComponent(preview[1]))));
           if (url === '/api/storyboards-new/status' && req.method === 'GET') return reply(res, 200, boardJobStatus());
           if (url === '/api/storyboards-new/cancel' && req.method === 'POST') return reply(res, 200, { ok: cancelBoardJob() });
           if (url === '/api/storyboards-new/start' && req.method === 'POST') {

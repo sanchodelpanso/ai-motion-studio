@@ -24,7 +24,7 @@ async function withShot(page: Page) {
 test('the storyboard plays scene by scene, with its notes and narration', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
-  await page.goto('/storyboard.html');
+  await page.goto('/storyboard.html?board=arrays');
   await expect(page.getByRole('heading', { level: 1, name: 'Arrays Storyboard' })).toBeVisible();
   await expect(page.locator('.seg')).toHaveCount(20);
   await expect(page.locator('.card')).toHaveCount(20);
@@ -67,7 +67,7 @@ test('a built shot plays in 3D, compares against the sketch, and a run sends the
   });
   await page.route('**/api/claude/status', route => route.fulfill({ json: { available: true, version: '2.1.300' } }));
 
-  await page.goto('/storyboard.html');
+  await page.goto('/storyboard.html?board=arrays');
   await page.getByRole('button', { name: /Scene 3: Direct access.*built in 3D/ }).click();
   await expect(page.locator('.seg.on .b3')).toHaveText('3D');
   const shot = page.getByRole('region', { name: '3D shot' });

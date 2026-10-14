@@ -1,3 +1,4 @@
+import type { BoardPreview } from './board-preview.ts';
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
 import type { AssetChange, AssetFindRequest, AssetJob, AssetProposeRequest, AssetStatus, AssetVectorRequest } from './assets.ts';
 import type { Spend } from '../agents/spend.ts';
@@ -21,7 +22,8 @@ export type { PresentationAttachment, PresentationSlide };
 
 export type ShotEngine = import('../agents/engines.ts').EngineId;
 
-export interface StoryboardSummary { name: string; title: string; scenes: number; shots: number; error?: string }
+import type { StoryboardSummary } from '../../tools/storyboard-store.ts';
+export type { StoryboardSummary };
 
 /** Fractions of a scene at which its blocking frames are drawn for the agent. */
 export const BLOCKING_AT = [0.1, 0.38, 0.66, 0.94];
@@ -151,6 +153,8 @@ const send = (method: string, body: unknown) => ({ method, headers: { 'Content-T
 
 export const boardApi = {
   list: () => fetch('/api/storyboards').then(r => json<StoryboardSummary[]>(r)),
+  /** The still its card shows (board-preview.ts), or null. */
+  preview: (name: string) => fetch(`/api/storyboards/${encodeURIComponent(name)}/preview`).then(r => json<BoardPreview | null>(r)),
   read: (name: string) => fetch(`/api/storyboards/${encodeURIComponent(name)}`).then(r => json<StoryboardDoc>(r)),
   /** Replace a storyboard with a newer cut; the look and each surviving scene's shot carry over. */
   import: (doc: StoryboardDoc) => fetch(`/api/storyboards/${encodeURIComponent(doc.id)}`, send('PUT', doc)).then(r => json<StoryboardDoc>(r)),

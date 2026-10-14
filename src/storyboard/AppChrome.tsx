@@ -1,12 +1,32 @@
-// What every page's top bar shares: the studio's name and its settings.
-import { useCallback, useEffect, useRef, useState } from 'react';
+// What every page's top bar shares: the burger menu of the studio's sections, its name, and its settings.
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { onShowDollars, setShowDollars, showDollars } from '../agents/spend.ts';
 import { setShow3d, show3d } from './features.ts';
 import { LANGS, lang, setLang, tr, type Lang } from '../i18n/index.ts';
 import { providersApi, type ApiKeyStatus, type ProviderStatus } from '../agents/providers.ts';
 import { ProviderAuthModal } from './ProviderAuthModal.tsx';
+import { APP_ICON, APP_NAME, sections, type Section } from './nav.ts';
 
-export const Brand = () => <div className="brand"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>Explanation Motion Studio</div>;
+
+/** The studio's icon and name; it goes to the storyboards. */
+export const Brand = () => <a className="brand" href="/storyboard.html" title={tr('All storyboards')}><img className="brand-icon" src={APP_ICON} alt="" />{APP_NAME}</a>;
+
+/** The burger menu: the studio's sections, the one this page is marked. */
+export function AppMenu({ current }: { current?: Section }) {
+  return <details className="dropdown app-menu">
+    <summary className="app-menu-btn" aria-label={tr('Menu')} title={tr('Menu')}>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" /></svg>
+    </summary>
+    <nav className="app-menu-panel" aria-label={tr('Sections')}>
+      {sections().map(s => <a key={s.id} href={s.href} aria-current={s.id === current ? 'page' : undefined}>{tr(s.label)}</a>)}
+    </nav>
+  </details>;
+}
+
+/** Every page's top bar: the burger menu and the brand first, then what the page puts there. */
+export function TopBar({ section, children }: { section?: Section; children?: ReactNode }) {
+  return <header className="topbar"><AppMenu current={section} /><Brand />{children}</header>;
+}
 
 const PROVIDER_TITLES: Record<ProviderStatus['id'], string> = {
   claude: 'Claude',
@@ -93,22 +113,11 @@ export function SettingsMenu() {
     <>
       <details
         ref={detailsRef}
-        className="board-actions settings-menu"
+        className="dropdown board-actions settings-menu"
         onToggle={e => {
           if ((e.currentTarget as HTMLDetailsElement).open) {
             void loadProviders(true);
             void loadKeys();
-          }
-        }}
-        onBlur={e => {
-          if (!authModal && !e.currentTarget.contains(e.relatedTarget)) {
-            e.currentTarget.open = false;
-          }
-        }}
-        onKeyDown={e => {
-          if (e.key === 'Escape') {
-            e.currentTarget.open = false;
-            e.currentTarget.querySelector('summary')?.focus();
           }
         }}
       >

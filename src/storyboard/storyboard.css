@@ -2715,3 +2715,62 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .share-preview { justify-self: start; font-size: 13px; color: var(--cyan); }
 .sb .comment-by { color: var(--amber); font-weight: 600; }
 
+
+/* The top bar every page shares: the burger menu of sections, the brand, where you are, then the page's own. */
+.sb .topbar .brand { color: var(--text); text-decoration: none; }
+.brand-icon { width: 26px; height: 26px; flex: none; margin: -4px 0; }
+.sb .app-menu { position: relative; flex: none; }
+.sb .app-menu summary { list-style: none; }
+.sb .app-menu summary::-webkit-details-marker { display: none; }
+.sb .app-menu-btn, .sb .topbar-icon { width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--soft); cursor: pointer; }
+.sb .app-menu-btn:hover, .sb .topbar-icon:hover, .sb .app-menu[open] .app-menu-btn, .sb .topbar-icon[aria-expanded="true"] { color: var(--text); background: var(--panel2); border-color: var(--line); }
+.sb .app-menu-btn:focus-visible, .sb .topbar-icon:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.sb .app-menu-btn svg, .sb .topbar-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sb .app-menu-panel { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; min-width: 200px; display: grid; gap: 2px; padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 36px #0007; }
+.sb .app-menu-panel a { padding: 8px 12px; border-radius: 7px; color: var(--soft); text-decoration: none; font-size: 14px; }
+.sb .app-menu-panel a:hover, .sb .app-menu-panel a:focus-visible { color: var(--text); background: var(--panel2); outline: none; }
+.sb .app-menu-panel a[aria-current="page"] { color: var(--text); background: var(--panel2); box-shadow: inset 2px 0 var(--cyan); }
+.sb .crumbs { display: flex; align-items: center; gap: 8px; min-width: 0; padding-left: 12px; border-left: 1px solid var(--line); color: var(--faint); }
+.sb .crumbs a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+.sb .crumbs a:hover { color: var(--text); }
+.sb .crumb-here { color: var(--text); font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .share-menu { position: relative; display: inline-flex; }
+@media (max-width: 760px) {
+  .sb .crumbs > a, .sb .crumbs > span[aria-hidden] { display: none; }
+  .sb .crumbs { padding-left: 8px; }
+}
+
+/* The storyboards: a grid of cards, the ones opened lately first. */
+.sb .boards-page { display: grid; gap: 28px; }
+.sb .boards-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.sb .boards-head h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); }
+.sb .boards-head .go { text-decoration: none; color: var(--ground); }
+.sb .boards-search { height: 36px; min-width: 0; width: min(320px, 100%); padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); color: var(--text); font: 14px var(--display); }
+.sb .boards-section { display: grid; gap: 14px; }
+.sb .boards-section h2 { margin: 0; font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.sb .boards-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.sb .boards-grid.recent { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.sb .board-card { position: relative; display: grid; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; transition: border-color .15s, transform .15s; }
+.sb .board-card:hover, .sb .board-card:focus-within { border-color: color-mix(in oklab, var(--cyan) 45%, var(--line)); }
+.sb .board-card:hover { transform: translateY(-1px); }
+.sb .wrap a.board-card-link { display: grid; color: inherit; text-decoration: none; }
+.sb .board-card-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; border-radius: 12px; }
+.sb .board-card-picture { aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--panel2), var(--ground)); border-bottom: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+.sb .board-card-picture img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sb .board-card-blank { font: 760 52px var(--display); font-stretch: 118%; color: var(--faint); }
+.sb .board-card-text { display: grid; gap: 4px; padding: 12px 14px 14px; min-width: 0; }
+.sb .board-card-text strong { font-size: 15px; line-height: 1.3; padding-right: 30px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sb .board-card-kicker { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .board-card-meta { font: 12px var(--mono); color: var(--muted); }
+.sb .board-card-tab { font-size: 12px; color: var(--cyan); }
+.sb .board-card-menu { position: absolute; right: 8px; bottom: 10px; }
+.sb .board-card-text strong { padding-right: 0; }
+.sb .board-card-menu summary { list-style: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 7px; color: var(--muted); cursor: pointer; }
+.sb .board-card-menu summary::-webkit-details-marker { display: none; }
+.sb .board-card-menu summary:hover, .sb .board-card-menu[open] summary { color: var(--text); background: var(--panel2); }
+.sb .board-card-menu summary svg { width: 18px; height: 18px; fill: currentColor; }
+.sb .board-card-menu .board-actions-menu { position: absolute; top: auto; bottom: calc(100% + 6px); right: 0; z-index: 30; width: 210px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px; box-shadow: 0 10px 30px #0006; display: grid; gap: 4px; }
+.sb .board-card-menu .board-actions-menu .btn { text-align: left; width: 100%; box-sizing: border-box; display: block; text-decoration: none; }
+.sb .board-card-text { padding-right: 44px; }
+.sb .wrap .board-actions-menu a.btn { color: var(--text); }
+.sb .topbar > .activity, .sb .topbar > .share-menu { flex: none; }

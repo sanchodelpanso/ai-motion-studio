@@ -92,14 +92,8 @@ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 /** Which audio tracks the preview plays: a dropdown of checkboxes, one to a track. */
 function TrackMenu({ tracks, on, onChange }: { tracks: { id: AudioTrack; label: string; has: boolean; why: string }[]; on: AudioTrack[]; onChange(next: AudioTrack[]): void }) {
-  const menu = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    const away = (e: PointerEvent) => { if (menu.current?.open && !menu.current.contains(e.target as Node)) menu.current.open = false; };
-    document.addEventListener('pointerdown', away);
-    return () => document.removeEventListener('pointerdown', away);
-  }, []);
   const playing = tracks.filter(t => t.has && on.includes(t.id));
-  return <details className="track-menu" ref={menu} onKeyDown={e => { if (e.key === 'Escape' && menu.current) menu.current.open = false; }}>
+  return <details className="dropdown track-menu">
     <summary title={tr('Audio tracks to play with the preview')}>{tr('Audio')}: {playing.length ? playing.map(t => t.label).join(', ') : tr('off')}</summary>
     <div className="track-menu-list" role="group" aria-label={tr('Audio tracks to play')}>
       {tracks.map(t => <label key={t.id} className={t.has ? '' : 'off'} title={t.why}>
@@ -137,6 +131,13 @@ interface Props {
 
 export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Props) {
   const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', 'editor', v => shownWorkspaces().some(w => w.id === v));
+  // The address says the tab too, so a reload, Back or a copied link opens the board where it was.
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (url.searchParams.get('tab') === workspace) return;
+    url.searchParams.set('tab', workspace);
+    history.replaceState(history.state, '', url);
+  }, [workspace]);
   /** The Editor plays the video (View) or changes its cut (Edit); the choice is remembered on this computer. */
   const [editorMode, setEditorMode] = useUIState<EditorMode>('', 'editor.mode', 'view', v => EDITOR_MODES.some(m => m.id === v));
   const editing = workspace === 'editor' && editorMode === 'edit';

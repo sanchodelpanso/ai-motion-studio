@@ -7,6 +7,7 @@ import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/source-serif-4';
 import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
+import { topBarStartHtml } from '../storyboard/nav.ts';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
@@ -245,14 +246,7 @@ function mountUi() {
   root.innerHTML = `
     <div class="sb lab">
       <header class="topbar">
-        <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Explanation Motion Studio</div>
-        <nav class="gen-nav" aria-label="Sections">
-          <a href="/storyboard.html">Storyboard</a>
-          <a href="/looks.html">Looks</a>
-          <a href="/look-lab.html" aria-current="page">Look lab</a>
-          <a href="/scene2d-studio.html">Scene 2D</a>
-          <a href="/dev.html">Dev</a>
-        </nav>
+        ${topBarStartHtml('look-lab')}
         <div class="spacer"></div>
         <span class="lab-env" title="${esc(env.webgl)}">${esc(env.webgl)} · three r${esc(String(env.three))} · ${env.samples}× MSAA</span>
       </header>
