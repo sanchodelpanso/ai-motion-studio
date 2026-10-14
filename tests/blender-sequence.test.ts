@@ -137,14 +137,14 @@ function scripted(turns: { content?: string; toolCalls?: ToolCall[] }[]): ChatCl
 test('edit notes are added numbered, changed, reopened and deleted, and a range of the video is frames of the timeline', () => {
   const at = (id: string) => doc.scenes.findIndex(s => s.id === id), count = doc.scenes[at('count-from-0')], shots = sequenceShots(doc);
   let next = mergeStoryboard(doc, { notes: { add: [
-    { id: 'noteaaaa', start: count.start + 2, end: count.start + 5, text: 'Slower push-in.', at: 1 },
+    { id: 'noteaaaa', start: count.start + 2, end: count.start + 5, text: 'Slower push-in.', image: 'refs/look-ref-1.png', at: 1 },
     { id: 'notebbbb', start: count.end - 1, end: count.end + 2, text: 'Carry the shelf across the cut.', at: 2 },
   ] } });
-  assert.deepEqual(next.sequence?.notes?.map(n => [n.id, n.n]), [['noteaaaa', 1], ['notebbbb', 2]]);
+  assert.deepEqual(next.sequence?.notes?.map(n => [n.id, n.n, n.image]), [['noteaaaa', 1, 'refs/look-ref-1.png'], ['notebbbb', 2, undefined]]);
   assert.deepEqual(checkStoryboard(next).errors, []);
-  next = mergeStoryboard(next, { notes: { change: { noteaaaa: { text: 'Much slower push-in.', done: { at: 5 } } }, remove: ['notebbbb'] } });
+  next = mergeStoryboard(next, { notes: { change: { noteaaaa: { text: 'Much slower push-in.', image: 'refs/look-ref-2.png', done: { at: 5 } } }, remove: ['notebbbb'] } });
   next = mergeStoryboard(next, { notes: { add: [{ id: 'notecccc', start: 1, end: 2, text: 'Title earlier.', at: 6 }] } });
-  assert.deepEqual(next.sequence?.notes?.map(n => [n.n, n.text, !!n.done]), [[1, 'Much slower push-in.', true], [3, 'Title earlier.', false]], 'a number is never used again');
+  assert.deepEqual(next.sequence?.notes?.map(n => [n.n, n.text, n.image, !!n.done]), [[1, 'Much slower push-in.', 'refs/look-ref-2.png', true], [3, 'Title earlier.', undefined, false]], 'a number is never used again');
   assert.deepEqual(openNotes(next).map(n => n.n), [3]);
   next = mergeStoryboard(next, { notes: { change: { noteaaaa: { done: null } } } });
   assert.equal(next.sequence?.notes?.[0].done, undefined, 'reopened');

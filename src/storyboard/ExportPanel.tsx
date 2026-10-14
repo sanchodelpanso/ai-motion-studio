@@ -6,6 +6,7 @@ import { videoApi, type VideoFile, type VoiceStatus } from '../voice/api.ts';
 import { currentSoundEffects, type SoundStatus } from '../sound/api.ts';
 import { exportVideo, type ExportProgress, type VideoQuality } from './export-video.ts';
 import { drawnInLook } from './sketches/index.ts';
+import { show3d } from './features.ts';
 import { activeTake, pad2, shotName, takeUrl, timecode, type StoryboardDoc } from './types.ts';
 
 const SIZES = [
@@ -240,7 +241,7 @@ export default function ExportPanel({ doc, compiled, index, voice, sound }: Prop
           {exportButton('2d', false)}
         </div>
 
-        <div className="export-mode" id="export-3d">
+        {show3d() && <div className="export-mode" id="export-3d">
           <h3>{SECTION['3d'].title}</h3>
           <p className="hint">{SECTION['3d'].about}</p>
           <p className="hint"><strong>{built} {tr('of')} {doc.scenes.length} {tr('scenes built in 3D.')}</strong>{' '}
@@ -260,7 +261,7 @@ export default function ExportPanel({ doc, compiled, index, voice, sound }: Prop
               ))}</ul>
             ) : <p className="hint">{tr('No scene has a Blender render yet. Render a scene in its Build tab, or the whole sequence in 3D sequence.')}</p>}
           </div>
-        </div>
+        </div>}
 
         {!!files.filter(f => !modeTag(f.name)).length && (
           <details className="runs">

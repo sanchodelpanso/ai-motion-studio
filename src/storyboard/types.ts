@@ -409,6 +409,13 @@ export interface Look2D {
   direction?: Direction;
   /** JavaScript: P, LOOK, background, overlay and the helpers, in the look. The mock's scenes run on it too. */
   style: string;
+  /** Styles it had before a thing was drawn anew in it, newest first: what each changed, to put one back. */
+  earlierStyles?: { style: string; at: number; thing: string; change: string }[];
+  /**
+   * The things (entity ids) the style has helpers for, when it was written for only some: a try's are its scenes'
+   * things, and drawing more scenes adds the rest on top. Left out: the style has every thing it needs.
+   */
+  made?: string[];
   /**
    * Drawn as scene graphs (src/sg/) instead of canvas code: the board's own copy of the library look's graph theme,
    * and the objects made for this video. Its scenes' code is each a SceneDoc as JSON; style is empty.
@@ -894,6 +901,8 @@ export interface EditNote {
   start: number;
   end: number;
   text: string;
+  /** Attached reference picture (path under refs/ or URL). */
+  image?: string;
   /** When it was written (epoch ms). */
   at: number;
   /** Addressed: by a run (its `at`) and what that run said it changed, or marked done by hand. */
@@ -1195,6 +1204,24 @@ export function noteWork(doc: StoryboardDoc, note: Pick<EditNote, 'start' | 'end
   return { revise, cuts };
 }
 
+const COUNTS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+/**
+ * Other scenes a note points to, from the scene at `index` it lies in: by number ("SC 03", "scene 3"), or by where they
+ * are ("the previous scene", "the scene before", "2 scenes before", "the next scene"). In the order they are named.
+ */
+export function scenesPointedTo(doc: StoryboardDoc, index: number, text: string): number[] {
+  const found: number[] = [], add = (i: number) => { if (i >= 0 && i < doc.scenes.length && i !== index && !found.includes(i)) found.push(i); };
+  const t = text.toLowerCase();
+  for (const m of t.matchAll(/\b(?:sc|scene|shot)\s*#?\s*0*(\d{1,3})\b/g)) add(Number(m[1]) - 1);
+  for (const m of t.matchAll(/\b(\d|one|two|three|four|five|six)\s+scenes?\s+(before|back|earlier|ago|after|later|ahead)\b/g)) {
+    const n = COUNTS[m[1]] ?? Number(m[1]);
+    add(/before|back|earlier|ago/.test(m[2]) ? index - n : index + n);
+  }
+  if (/\b(prev|previous|last|prior)\s+scene\b|\bscene\s+before\b|\bone\s+before\b/.test(t)) add(index - 1);
+  if (/\bnext\s+scene\b|\bscene\s+after\b|\bfollowing\s+scene\b/.test(t)) add(index + 1);
+  return found;
+}
+
 /**
  * What a run said about each note it was given: its "Note 3: …" lines, as models write them ("- Note 3:",
  * "**Note 3**:", "Note 3 —").
@@ -1410,6 +1437,7 @@ export const MAX_NOTE_CHARS = 2000;
 const isNote = (n: Partial<EditNote>) => !!n && typeof n.id === 'string' && NOTE_ID.test(n.id) && Number.isInteger(n.n) && n.n! > 0
   && typeof n.start === 'number' && typeof n.end === 'number' && n.start >= 0 && n.end > n.start
   && typeof n.text === 'string' && n.text.length <= MAX_NOTE_CHARS && typeof n.at === 'number'
+  && (n.image === undefined || typeof n.image === 'string')
   && (n.done === undefined || (!!n.done && typeof n.done.at === 'number'));
 const text = (v: unknown) => typeof v === 'string' && v.trim().length > 0;
 export const isSpec = (v: unknown): v is LookSpec => {
@@ -1475,7 +1503,7 @@ const isReview = (r: Partial<BoardReview>) => !!r && Number.isInteger(r.revision
   && (r.accepted === undefined || (!!r.accepted && typeof r.accepted.at === 'number' && Number.isInteger(r.accepted.revision)));
 const isLook2D = (l: Partial<Look2D>) => !!l && typeof l.id === 'string' && LOOK_ID.test(l.id) && text(l.name) && typeof l.notes === 'string' && strings(l.refs)
   && (l.staging === undefined || l.staging === 'free' || l.staging === 'keep')
-  && typeof l.style === 'string' && (l.graph === undefined || (!!l.graph && typeof l.graph.from === 'string' && !!l.graph.theme && !!l.graph.kit && !!l.graph.objects)) && typeof l.at === 'number' && typeof l.engine === 'string' && typeof l.model === 'string' && (l.spec === undefined || isSpec(l.spec))
+  && typeof l.style === 'string' && (l.made === undefined || strings(l.made)) && (l.graph === undefined || (!!l.graph && typeof l.graph.from === 'string' && !!l.graph.theme && !!l.graph.kit && !!l.graph.objects)) && typeof l.at === 'number' && typeof l.engine === 'string' && typeof l.model === 'string' && (l.spec === undefined || isSpec(l.spec))
   && !!l.scenes && typeof l.scenes === 'object' && !Array.isArray(l.scenes) && Object.values(l.scenes).every(s => !!s && typeof s.code === 'string' && typeof s.hash === 'string' && typeof s.at === 'number');
 const isMockPlan = (m: Partial<StoryMockPlan>) => !!m && typeof m.at === 'number' && typeof m.engine === 'string' && typeof m.model === 'string'
   && !!m.scenes && typeof m.scenes === 'object' && !Array.isArray(m.scenes)
@@ -1605,8 +1633,8 @@ export interface StoryboardPatch {
   narration?: Record<string, NarrationItem[]>;
   /** Edit notes on the video: new ones (numbered as they are added), changes by id, and ids to delete. */
   notes?: {
-    add?: Pick<EditNote, 'id' | 'start' | 'end' | 'text' | 'at'>[];
-    change?: Record<string, { text?: string; done?: EditNote['done'] | null }>;
+    add?: (Pick<EditNote, 'id' | 'start' | 'end' | 'text' | 'at'> & { image?: string })[];
+    change?: Record<string, { text?: string; image?: string | null; done?: EditNote['done'] | null }>;
     remove?: string[];
   };
 }
@@ -1634,13 +1662,26 @@ function withLook(look: StoryLook | undefined, patch: NonNullable<StoryboardPatc
 function mergeNotes(sequence: BlenderSequence, patch: NonNullable<StoryboardPatch['notes']>): BlenderSequence {
   const notes = sequence.notes ?? [];
   let next = notes.reduce((max, n) => Math.max(max, n.n), sequence.lastNote ?? 0);
-  const added: EditNote[] = (patch.add ?? []).filter(a => !notes.some(n => n.id === a.id)).map(a => ({ id: a.id, n: ++next, start: a.start, end: a.end, text: a.text, at: a.at }));
+  const added: EditNote[] = (patch.add ?? []).filter(a => !notes.some(n => n.id === a.id)).map(a => ({
+    id: a.id,
+    n: ++next,
+    start: a.start,
+    end: a.end,
+    text: a.text,
+    ...(a.image && { image: a.image }),
+    at: a.at,
+  }));
   const gone = new Set(patch.remove ?? []);
   const merged = [...notes, ...added].filter(n => !gone.has(n.id)).map(n => {
     const change = patch.change?.[n.id];
     if (!change) return n;
     const { done: _, ...open } = n;
-    return { ...(change.done === null ? open : n), ...(change.text !== undefined && { text: change.text }), ...(change.done && { done: change.done }) };
+    return {
+      ...(change.done === null ? open : n),
+      ...(change.text !== undefined && { text: change.text }),
+      ...(change.image !== undefined && { image: change.image || undefined }),
+      ...(change.done && { done: change.done }),
+    };
   });
   return { ...sequence, notes: merged, ...(next && { lastNote: next }) };
 }

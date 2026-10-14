@@ -606,6 +606,66 @@ export function styleUseWarnings(style: string, code: string): string[] {
 export const subjectSection = (subjects: { count: number; key: string }, after: number) => `## The subject as its source shows it
 ${after ? `After the look's ${after === 1 ? 'picture' : `${after} pictures`}, the` : 'The'} ${subjects.count === 1 ? 'picture attached is a slide' : `${subjects.count} pictures attached are slides`} of the presentation this video was planned from (${subjects.key}). They show the things this video talks about as its audience knows them. Where one pictures a real thing (an organ, a cell, a device, a chart's shape), depict that thing so it matches the picture in silhouette, proportions and parts. Take only what the things are: none of the slides' style, colours, gradients, icons or layout. The look alone decides how it is drawn.`;
 
+/** The style there already, shown to whoever writes on top of it. */
+export const styleBaseSection = (base: string) => `## The style, defined already\nEvery scene runs on it. Its own helpers draw the subjects the look was shown on elsewhere: draw this video's things with its palette, LOOK, textures and manner (appear, emphasis and the like), not with its objects.\n\`\`\`js\n${base}\n\`\`\``;
+
+/** What an addition to a style holds: colour keys it lacks, and the helpers named (`helpers`: "One helper per thing above"). */
+export const additionRules = (helpers: string) => `- Object.assign(P, { … }) with a key per colour of the colour language the palette lacks, named by what it means (e.g. found, cost), in the look's colours. Leave it out when none is missing.
+${helpers ? `- ${helpers}, drawn in this look's hand with its palette, LOOK and helpers, positioned by its centre and scaled, with a one-line comment giving its arguments, e.g. function boat(c, x, y, sc = 1, o = {}). Scenes will call them.\n` : ''}Redefine nothing in the style (no const P, LOOK, background, overlay, or a helper of the same name) and none of the kit's names. No draw function.`;
+
+/**
+ * What a style there already (the try's, or the library look's own showcase style) lacks for this video: its colour
+ * language as palette keys, and a helper per thing the scenes drawn now show. Written on top of it, never again: the
+ * look's palette, LOOK, background, finish and manner are not paid for twice.
+ */
+export function styleAdditionPrompt({ doc, base, things, scenes, views, pictures, subjects }: {
+  doc: StoryboardDoc; base: string; things: string[]; scenes: string[]; views: Record<string, string>; pictures: number; subjects?: { count: number; key: string };
+}): string {
+  const look = doc.look?.notes.trim(), spec = doc.look?.spec;
+  return [
+    `# ${doc.title}${doc.kicker ? ` · ${doc.kicker}` : ''}`,
+    `## Art direction\n${look || 'The style below is the look.'}${spec ? `\n\nIts parts:\n${lookLines(spec, doc.legend).join('\n')}` : ''}`,
+    pictures ? `## Look references\nThe ${subjects?.count ? 'first ' : ''}${pictures === 1 ? 'picture attached is' : `${pictures} pictures attached are`} the look's references.` : '',
+    subjects?.count ? subjectSection(subjects, pictures) : '',
+    doc.legend.length ? `## Colour language (each colour means one thing in every scene)\n${doc.legend.map(l => `- ${l.label}`).join('\n')}` : '',
+    styleBaseSection(base),
+    things.length ? `## This video's things, and how this look depicts them\n${things.map(t => `- ${t}`).join('\n')}` : '',
+    `## The scenes drawn now\n${doc.scenes.flatMap((s, i) => scenes.includes(s.id) ? [`- ${pad2(i + 1)} ${s.title} (${durationOf(s)} s): ${s.purpose ?? s.visuals.slice(0, 2).join(' · ')}${views[s.id] ? ` · seen as: ${views[s.id]}` : ''}`] : []).join('\n')}`,
+    `## Write only what is added\nReply with one \`\`\`js block, nothing else, run after the style above:\n${additionRules(things.length ? 'One helper per thing above' : '')}`,
+  ].filter(Boolean).join('\n\n');
+}
+
+/**
+ * Changing how the look draws one thing, for every scene at once: its helper in the style rewritten from what the
+ * creator asked, a scene's own drawing of it or a picture. Every scene that calls the helper is drawn by the new one,
+ * so its name, arguments and states stay as they are.
+ */
+export function restylePrompt({ doc, style, thing, helper, depiction, states, change, from, calls, pictures }: {
+  doc: StoryboardDoc; style: string; thing: string; helper: string; depiction?: string; states?: Record<string, string>;
+  change: string; from?: { label: string; code: string }; calls: string[]; pictures: number;
+}): string {
+  return [
+    `# ${doc.title}${doc.kicker ? ` · ${doc.kicker}` : ''}`,
+    `## The look's style\nEvery scene of the video runs on it. It draws ${thing} with ${helper}(), and every scene that shows ${thing} calls it.\n\`\`\`js\n${style}\n\`\`\``,
+    `## How the look draws ${thing} now\n${depiction ?? `As ${helper}() above draws it.`}${states && Object.keys(states).length ? `\nIts states:\n${Object.entries(states).map(([k, v]) => `- ${k}: ${v}`).join('\n')}` : ''}`,
+    `## What the creator wants changed, in every scene\n${change.trim()}`,
+    from ? `## ${from.label}, as drawn\nThe creator points to how this scene draws ${thing}. Take that drawing (its parts, proportions, detail and how it moves) into ${helper}(), so every scene draws ${thing} like this:\n\`\`\`js\n${from.code}\n\`\`\`` : '',
+    pictures ? `## Reference\nThe ${pictures === 1 ? 'picture attached shows' : `${pictures} pictures attached show`} what the creator means: draw ${thing} like it, in the look's own palette, line and texture.` : '',
+    calls.length ? `## How the scenes call it\nEvery one of these calls must still work and still draw ${thing} in the state, place and size it asks for:\n${calls.map(c => `- ${c}`).join('\n')}` : '',
+    `## Write it
+Reply with one \`\`\`js block, nothing else:
+- First line: \`// Depicts: ${thing} as <how the look draws it now, in one line>\`.
+- Then the whole new ${helper}(), with the same name and arguments: (c, x, y, sc = 1, o = {}) as it has now, every option and state it takes still taken. Draw around (x, y) at the same overall size, so no scene's layout moves.
+- Where it moves (dials turning, pistons, flow), take the scene's time as an option \`t\` (seconds), and draw a still frame when it is left out, so scenes that do not pass it still draw.
+- Any function or constant it needs of its own goes in the same block, with a name the style does not use yet, starting with ${helper}. Change nothing else in the style.
+- Use the style's P, LOOK and its drawing helpers (sline, markerFill, letter and the rest), so it sits in the look.`,
+  ].filter(Boolean).join('\n\n');
+}
+
+/** A scene that draws a thing its own way, brought onto the style's helper for it: everything else kept as drawn. */
+export const convergeChange = ({ thing, helper, functions }: { thing: string; helper: string; functions: string[] }) =>
+  `This scene draws ${thing} with code of its own${functions.length ? ` (most likely in ${functions.slice(0, 6).map(f => `${f}()`).join(', ')})` : ''} instead of the style's ${helper}(), which the look draws ${thing} with in every scene. Draw ${thing} with ${helper}() instead: in the same place, at the same size, in the same state and at the same moments, passing the scene's time as \`t\` where ${helper}() takes it. Remove the scene's own drawing of ${thing}, and any function only it used. Keep everything else exactly as it is drawn.`;
+
 /** The style request: the video's subject, colour language, look and recurring things. */
 export function stylePrompt({ doc, direction, current, pictures, restyle, reference, depict, directed, subjects }: StylePromptInput): string {
   const look = doc.look?.notes.trim(), spec = doc.look?.spec, own = !!restyle && ownColours(doc);

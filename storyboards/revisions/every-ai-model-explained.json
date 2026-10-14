@@ -30371,6 +30371,421 @@
           "after": 1205.517
         }
       ]
+    },
+    {
+      "n": 27,
+      "parent": 26,
+      "at": 1791965358953,
+      "author": "creator",
+      "note": "Moved beat 03 from as it ends “It adds that token and predicts again, one toke…” to land with “It adds that token and predicts again, one toke…”.",
+      "scenes": [
+        "next-token"
+      ],
+      "changes": [
+        {
+          "scene": "next-token",
+          "field": "visuals",
+          "before": [
+            "0.0s An empty slot after the five tokens",
+            "1.9s Candidate next tokens with score bars; 'Paris' has the longest",
+            "13.2s 'Paris' joins the sentence and a new empty slot opens"
+          ],
+          "after": [
+            "0.0s An empty slot after the five tokens",
+            "1.9s Candidate next tokens with score bars; 'Paris' has the longest",
+            "8.3s 'Paris' joins the sentence and a new empty slot opens"
+          ]
+        },
+        {
+          "scene": "next-token",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "An empty slot after the five tokens",
+              {
+                "part": "p0k7hqn",
+                "attend": "token"
+              }
+            ],
+            [
+              1.931,
+              "Candidate next tokens with score bars; 'Paris' has the longest",
+              {
+                "part": "pbojgyb",
+                "attend": "token"
+              }
+            ],
+            [
+              13.178,
+              "'Paris' joins the sentence and a new empty slot opens",
+              {
+                "part": "psia9o5",
+                "at": "end",
+                "attend": "token"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "An empty slot after the five tokens",
+              {
+                "part": "p0k7hqn",
+                "attend": "token"
+              }
+            ],
+            [
+              1.9,
+              "Candidate next tokens with score bars; 'Paris' has the longest",
+              {
+                "part": "pbojgyb",
+                "attend": "token"
+              }
+            ],
+            [
+              8.3,
+              "'Paris' joins the sentence and a new empty slot opens",
+              {
+                "part": "psia9o5",
+                "attend": "token"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "parent": 27,
+      "at": 1791965644139,
+      "author": "creator",
+      "note": "Moved beat 03 from with “It adds that token and predicts again, one toke…” to land as it ends “It adds that token and predicts again, one toke…”.",
+      "scenes": [
+        "next-token"
+      ],
+      "changes": [
+        {
+          "scene": "next-token",
+          "field": "visuals",
+          "before": [
+            "0.0s An empty slot after the five tokens",
+            "1.9s Candidate next tokens with score bars; 'Paris' has the longest",
+            "8.3s 'Paris' joins the sentence and a new empty slot opens"
+          ],
+          "after": [
+            "0.0s An empty slot after the five tokens",
+            "1.9s Candidate next tokens with score bars; 'Paris' has the longest",
+            "13.2s 'Paris' joins the sentence and a new empty slot opens"
+          ]
+        },
+        {
+          "scene": "next-token",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "An empty slot after the five tokens",
+              {
+                "part": "p0k7hqn",
+                "attend": "token"
+              }
+            ],
+            [
+              1.9,
+              "Candidate next tokens with score bars; 'Paris' has the longest",
+              {
+                "part": "pbojgyb",
+                "attend": "token"
+              }
+            ],
+            [
+              8.3,
+              "'Paris' joins the sentence and a new empty slot opens",
+              {
+                "part": "psia9o5",
+                "attend": "token"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "An empty slot after the five tokens",
+              {
+                "part": "p0k7hqn",
+                "attend": "token"
+              }
+            ],
+            [
+              1.9,
+              "Candidate next tokens with score bars; 'Paris' has the longest",
+              {
+                "part": "pbojgyb",
+                "attend": "token"
+              }
+            ],
+            [
+              13.2,
+              "'Paris' joins the sentence and a new empty slot opens",
+              {
+                "part": "psia9o5",
+                "at": "end",
+                "attend": "token"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "parent": 28,
+      "at": 1791965649077,
+      "author": "creator",
+      "note": "Moved beat 03 from as it ends “It adds that token and predicts again, one toke…” to land with “It adds that token and predicts again, one toke…”.",
+      "scenes": [
+        "next-token"
+      ],
+      "changes": [
+        {
+          "scene": "next-token",
+          "field": "visuals",
+          "before": [
+            "0.0s An empty slot after the five tokens",
+            "1.9s Candidate next tokens with score bars; 'Paris' has the longest",
+            "13.2s 'Paris' joins the sentence and a new empty slot opens"
+          ],
+          "after": [
+            "0.0s An empty slot after the five tokens",
+            "1.9s Candidate next tokens with score bars; 'Paris' has the longest",
+            "8.3s 'Paris' joins the sentence and a new empty slot opens"
+          ]
+        },
+        {
+          "scene": "next-token",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "An empty slot after the five tokens",
+              {
+                "part": "p0k7hqn",
+                "attend": "token"
+              }
+            ],
+            [
+              1.9,
+              "Candidate next tokens with score bars; 'Paris' has the longest",
+              {
+                "part": "pbojgyb",
+                "attend": "token"
+              }
+            ],
+            [
+              13.2,
+              "'Paris' joins the sentence and a new empty slot opens",
+              {
+                "part": "psia9o5",
+                "at": "end",
+                "attend": "token"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "An empty slot after the five tokens",
+              {
+                "part": "p0k7hqn",
+                "attend": "token"
+              }
+            ],
+            [
+              1.9,
+              "Candidate next tokens with score bars; 'Paris' has the longest",
+              {
+                "part": "pbojgyb",
+                "attend": "token"
+              }
+            ],
+            [
+              8.3,
+              "'Paris' joins the sentence and a new empty slot opens",
+              {
+                "part": "psia9o5",
+                "attend": "token"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "parent": 29,
+      "at": 1791965727085,
+      "author": "creator",
+      "note": "Moved beat 03 from with “It adds that token and predicts again, one toke…” to land as it ends “It adds that token and predicts again, one toke…”.",
+      "scenes": [
+        "next-token"
+      ],
+      "changes": [
+        {
+          "scene": "next-token",
+          "field": "visuals",
+          "before": [
+            "0.0s An empty slot after the five tokens",
+            "1.9s Candidate next tokens with score bars; 'Paris' has the longest",
+            "8.3s 'Paris' joins the sentence and a new empty slot opens"
+          ],
+          "after": [
+            "0.0s An empty slot after the five tokens",
+            "1.9s Candidate next tokens with score bars; 'Paris' has the longest",
+            "13.2s 'Paris' joins the sentence and a new empty slot opens"
+          ]
+        },
+        {
+          "scene": "next-token",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "An empty slot after the five tokens",
+              {
+                "part": "p0k7hqn",
+                "attend": "token"
+              }
+            ],
+            [
+              1.9,
+              "Candidate next tokens with score bars; 'Paris' has the longest",
+              {
+                "part": "pbojgyb",
+                "attend": "token"
+              }
+            ],
+            [
+              8.3,
+              "'Paris' joins the sentence and a new empty slot opens",
+              {
+                "part": "psia9o5",
+                "attend": "token"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "An empty slot after the five tokens",
+              {
+                "part": "p0k7hqn",
+                "attend": "token"
+              }
+            ],
+            [
+              1.9,
+              "Candidate next tokens with score bars; 'Paris' has the longest",
+              {
+                "part": "pbojgyb",
+                "attend": "token"
+              }
+            ],
+            [
+              13.2,
+              "'Paris' joins the sentence and a new empty slot opens",
+              {
+                "part": "psia9o5",
+                "at": "end",
+                "attend": "token"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "parent": 30,
+      "at": 1791965802965,
+      "author": "creator",
+      "note": "paris joins sentecne an we show next tokens to predict so we show to user full loop",
+      "scenes": [
+        "next-token"
+      ],
+      "changes": [
+        {
+          "scene": "next-token",
+          "field": "visuals",
+          "before": [
+            "0.0s An empty slot after the five tokens",
+            "1.9s Candidate next tokens with score bars; 'Paris' has the longest",
+            "13.2s 'Paris' joins the sentence and a new empty slot opens"
+          ],
+          "after": [
+            "0.0s An empty slot after the five tokens",
+            "1.9s Candidate next tokens with score bars; 'Paris' has the longest",
+            "8.3s 'Paris' joins the sentence and a new empty slot opens"
+          ]
+        },
+        {
+          "scene": "next-token",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "An empty slot after the five tokens",
+              {
+                "part": "p0k7hqn",
+                "attend": "token"
+              }
+            ],
+            [
+              1.9,
+              "Candidate next tokens with score bars; 'Paris' has the longest",
+              {
+                "part": "pbojgyb",
+                "attend": "token"
+              }
+            ],
+            [
+              13.2,
+              "'Paris' joins the sentence and a new empty slot opens",
+              {
+                "part": "psia9o5",
+                "at": "end",
+                "attend": "token"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "An empty slot after the five tokens",
+              {
+                "part": "p0k7hqn",
+                "attend": "token"
+              }
+            ],
+            [
+              1.9,
+              "Candidate next tokens with score bars; 'Paris' has the longest",
+              {
+                "part": "pbojgyb",
+                "attend": "token"
+              }
+            ],
+            [
+              8.3,
+              "'Paris' joins the sentence and a new empty slot opens",
+              {
+                "part": "psia9o5",
+                "attend": "token"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

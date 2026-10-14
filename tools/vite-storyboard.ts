@@ -4,7 +4,7 @@ import path from 'node:path';
 import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { VARIANT_COUNTS, MAX_ASK_CHARS, MAX_VARIANT_REFS } from '../src/storyboard/look-variants.ts';
-import { BLOCKING_AT, LOOK_PRESETS, MAX_ANIMATIC_FRAMES, MAX_BLOCKING_CHARS, MAX_KEY_FRAMES, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type AnimaticRequest, type BoardJobRequest, type BriefSuggestRequest, type HookSuggestRequest, type Look2DRequest, type LookTestRequest, type VariantsJobRequest, type SequenceRequest, type ShotEngine, type ShotRequest } from '../src/storyboard/api.ts';
+import { BLOCKING_AT, LOOK2D_PARTS, LOOK_PRESETS, MAX_ANIMATIC_FRAMES, MAX_BLOCKING_CHARS, MAX_KEY_FRAMES, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type AnimaticRequest, type BoardJobRequest, type BriefSuggestRequest, type HookSuggestRequest, type Look2DRequest, type LookTestRequest, type VariantsJobRequest, type SequenceRequest, type ShotEngine, type ShotRequest } from '../src/storyboard/api.ts';
 import { BOARD_MINUTES } from '../src/storyboard/generate.ts';
 import { animaticJobStatus, cancelAnimaticJob, restoreAnimatic, startAnimaticJob } from './animatic-job.ts';
 import { boardJobStatus, cancelBoardJob, startBoardJob } from './storyboard-job.ts';
@@ -23,7 +23,7 @@ import { cancelThumbnailJob, deleteThumbnail, startThumbnailJob, thumbnailJobSta
 import { MAX_THUMBNAIL_COUNT, MAX_THUMBNAIL_PROMPT } from '../src/storyboard/thumbnail.ts';
 import { MAX_ASK_CHARS as MAX_ASSET_ASK, MAX_ASSET_BYTES, type AssetChange } from '../src/storyboard/assets.ts';
 import { assetJobStatus, cancelAssetJob, changeAssets, pickCandidate, proposeAssets, startAssetFind, startAssetVector, uploadAssetFile, useEarlierFile } from './asset-job.ts';
-import { cancelLook2DJob, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, restoreLook2DScene, resumeLook2DJob, startLook2DJob, useLook2D } from './look2d-job.ts';
+import { cancelLook2DJob, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D } from './look2d-job.ts';
 import { decideNote, discardSpecialistProposal, keepSpecialistProposal, proposalAsVersion, recordMisconceptions, specialistStatus, startSpecialists } from './specialist-review.ts';
 import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, startRegeneration } from './plan-regenerate.ts';
 import { dropVersionOn, keepVersionOn, playVersionOn, removeVersionsOn, renameVersionOn, startVersions, versionsStatus } from './scene-versions.ts';
@@ -51,12 +51,14 @@ function checkNotes(notes: NonNullable<StoryboardPatch['notes']>, doc: Storyboar
     if (!a || typeof a.id !== 'string' || !NOTE_ID.test(a.id)) throw bad('A new note needs an id of 4 to 24 lowercase letters and digits.');
     if (typeof a.start !== 'number' || typeof a.end !== 'number' || !(a.start >= 0 && a.end > a.start && a.end <= doc.duration + 0.5)) throw bad(`A note's range must lie inside the video (0–${doc.duration} s), its end after its start.`);
     if (typeof a.text !== 'string' || !a.text.trim() || a.text.length > MAX_NOTE_CHARS) throw bad(`Say what to change, in at most ${MAX_NOTE_CHARS} characters.`);
+    if (a.image !== undefined && typeof a.image !== 'string') throw bad('A note image must be a string path or URL.');
     if (typeof a.at !== 'number') throw bad('A new note needs the time it was written.');
   }
   const unknown = [...Object.keys(notes.change ?? {}), ...(notes.remove ?? [])].filter(id => !ids.has(id));
   if (unknown.length) throw Object.assign(new Error(`No note ${unknown.map(id => `"${id}"`).join(', ')} in "${doc.id}".`), { status: 404 });
   for (const c of Object.values(notes.change ?? {})) {
     if (c.text !== undefined && (typeof c.text !== 'string' || !c.text.trim() || c.text.length > MAX_NOTE_CHARS)) throw bad(`A note says what to change, in at most ${MAX_NOTE_CHARS} characters.`);
+    if (c.image !== undefined && c.image !== null && typeof c.image !== 'string') throw bad('A note image must be a string path or URL.');
   }
 }
 
@@ -146,6 +148,7 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   POST  /api/storyboards/<name>/look2d/use      {look}: produce the video in that 2D look ({} for none)
  *   POST  /api/storyboards/<name>/look2d/delete   {look}; …/look2d/restore {look, scene, index?}: put back one of a scene's
  *                                                 earlier drawings (0: the newest)
+ *   POST  /api/storyboards/<name>/look2d/restore-style {look, index?}: put back one of the look's earlier styles
  *   POST  /api/animatics/start           AnimaticRequest: draw a storyboard's 2D animatic, some of its scenes again, or redo its look
  *   GET   /api/animatics/<board>/status  the animatic being drawn, and the last result
  *   POST  /api/animatics/cancel          {board}
@@ -325,12 +328,16 @@ export function storyboardApi(): Plugin {
           }
 
           // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.
-          const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|delete|restore))?$/.exec(url);
+          const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|delete|restore-style|restore))?$/.exec(url);
           if (in2d) {
             const name = decodeURIComponent(in2d[1]), what = in2d[2];
             if (what === 'status' && req.method === 'GET') return reply(res, 200, look2DJobStatus(name));
             if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
-            if (what === 'cancel') return reply(res, 200, { ok: cancelLook2DJob(name) });
+            if (what === 'cancel') {
+              // One run by its id (tries go side by side), or every run on the storyboard.
+              const { id } = JSON.parse((await readBody(req)) || '{}') as { id?: unknown };
+              return reply(res, 200, { ok: cancelLook2DJob(name, typeof id === 'string' ? id : undefined) });
+            }
             if (what === 'pause') return reply(res, 200, { ok: pauseLook2DJob(name) });
             if (what === 'discard') return reply(res, 200, { ok: await discardLook2DRun(name) });
             if (what === 'resume') {
@@ -344,6 +351,10 @@ export function storyboardApi(): Plugin {
             if (what === 'use') return reply(res, 200, await useLook2D(name, typeof body.look === 'string' ? body.look : null));
             if (typeof body.look !== 'string' && what) return reply(res, 400, { error: 'Say which look.' });
             if (what === 'delete') return reply(res, 200, await deleteLook2D(name, body.look!));
+            if (what === 'restore-style') {
+              const index = (body as { index?: unknown }).index;
+              return reply(res, 200, await restoreLook2DStyle(name, body.look!, Number.isInteger(index) && (index as number) >= 0 ? index as number : 0));
+            }
             if (what === 'restore') {
               if (typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which scene.' });
               const index = (body as { index?: unknown }).index;
@@ -351,8 +362,14 @@ export function storyboardApi(): Plugin {
             }
             if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude, codex or gemini.' });
             if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
-            const doc = await readStoryboard(name), scenes = body.scenes ?? [];
-            if (!Array.isArray(scenes) || !scenes.length || !scenes.every(id => typeof id === 'string' && doc.scenes.some(s => s.id === id))) return reply(res, 400, { error: 'scenes must be scene ids of this storyboard.' });
+            const doc = await readStoryboard(name), scenes = body.scenes ?? [], restyle = body.restyle;
+            if (restyle !== undefined && !(restyle && typeof restyle.thing === 'string' && typeof restyle.change === 'string' && restyle.change.trim() && restyle.change.length <= 4000
+              && (restyle.from === undefined || (typeof restyle.from === 'string' && doc.scenes.some(s => s.id === restyle.from)))
+              && (restyle.image === undefined || (typeof restyle.image === 'string' && restyle.image.length <= 500)))) {
+              return reply(res, 400, { error: 'restyle is {thing, change (at most 4000 characters), from?: a scene id, image?: a reference path}.' });
+            }
+            if (restyle && (typeof body.look !== 'string' || body.produce || body.connect || body.notes?.length || body.next?.length)) return reply(res, 400, { error: 'A thing is changed in a look drawn already, on its own.' });
+            if (!Array.isArray(scenes) || (!scenes.length && !restyle) || !scenes.every(id => typeof id === 'string' && doc.scenes.some(s => s.id === id))) return reply(res, 400, { error: 'scenes must be scene ids of this storyboard.' });
             if (body.direction !== undefined && (typeof body.direction !== 'string' || body.direction.length > 4000)) return reply(res, 400, { error: 'Say what to change in at most 4000 characters.' });
             if (body.staging !== undefined && body.staging !== 'free' && body.staging !== 'keep') return reply(res, 400, { error: 'staging is "free" or "keep".' });
             const lib = body.source?.library;
@@ -361,6 +378,12 @@ export function storyboardApi(): Plugin {
             if (!Array.isArray(next) || next.length > MAX_LOOK_PICKS || !next.every(l => l && typeof l.look === 'string' && typeof l.version === 'string')) return reply(res, 400, { error: `next is at most ${MAX_LOOK_PICKS} library looks ({look, version}) to try after this one.` });
             if (next.length && (typeof body.look === 'string' || body.connect || body.produce)) return reply(res, 400, { error: 'Only a new try can have looks queued after it.' });
             if (body.produce && body.connect) return reply(res, 400, { error: 'Producing connects the cuts itself.' });
+            // A model for each part of the run, where one is given.
+            const models = body.models ?? {};
+            if (!models || typeof models !== 'object' || Array.isArray(models) || !Object.entries(models).every(([part, m]) => (LOOK2D_PARTS as readonly string[]).includes(part)
+              && !!m && ENGINES.includes(m.engine as ShotEngine) && typeof m.model === 'string' && !!m.model && (m.effort === undefined || typeof m.effort === 'string'))) {
+              return reply(res, 400, { error: `models maps ${LOOK2D_PARTS.join(', ')} to {engine, model, effort?}.` });
+            }
             const notes = body.notes ?? [];
             if (!Array.isArray(notes) || !notes.every(id => typeof id === 'string' && doc.sequence?.notes?.some(n => n.id === id))) return reply(res, 400, { error: 'notes must be ids of this storyboard\'s timeline notes.' });
             if (notes.length && (typeof body.look !== 'string' || body.produce || body.connect || next.length)) return reply(res, 400, { error: 'Notes are fixed in a look drawn already, on their own.' });
@@ -379,7 +402,9 @@ export function storyboardApi(): Plugin {
               ...(next.length && { next: next.map(l => ({ look: l.look, version: l.version })) }),
               ...(body.connect === true && { connect: true }),
               ...(body.produce === true && { produce: true }),
+              ...(Object.keys(models).length && { models: Object.fromEntries(Object.entries(models).map(([part, m]) => [part, { engine: m!.engine, model: m!.model, ...(m!.effort && { effort: m!.effort }) }])) }),
               ...(notes.length && { notes }),
+              ...(restyle && { restyle: { thing: restyle.thing, change: restyle.change.trim(), ...(restyle.from && { from: restyle.from }), ...(restyle.image && { image: restyle.image }) } }),
               ...(body.staging && { staging: body.staging }),
               ...(typeof body.direction === 'string' && body.direction.trim() && { direction: body.direction }),
             }));

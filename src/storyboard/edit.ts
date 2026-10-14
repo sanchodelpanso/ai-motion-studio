@@ -4,7 +4,7 @@
 // whole video are worked out from them here, never edited on their own. A cue anchored to a narration part lands
 // with it: when the narration or the length changes, it moves with its part, and the part it lands with cannot be
 // deleted from under it.
-import { PART_ID, PAUSE_REASONS, anchoredTimes, durationOf, isPause, lengthFloor, lengthLimit, partSeconds, spokenWords, timecode, type Cue, type CueAnchor, type NarrationItem, type SceneChange, type StoryboardDoc, type StoryScene } from './types.ts';
+import { PART_ID, PAUSE_REASONS, anchoredTimes, beatsOf, durationOf, isPause, partText, lengthFloor, lengthLimit, partSeconds, spokenWords, timecode, type Cue, type CueAnchor, type NarrationItem, type SceneChange, type StoryboardDoc, type StoryScene } from './types.ts';
 
 /** What an edit may change in a scene. Left out, a field stays as it is. */
 export interface SceneEdit {
@@ -33,6 +33,51 @@ const round = (n: number) => Math.round(n * 10) / 10;
 
 /** A beat as the visuals list writes it: "3.0s The right half slides away". */
 export const visualsOf = (beats: Cue[]) => beats.map(([t, what]) => `${t.toFixed(1)}s ${what}`);
+
+/** What a cue lands with, in words: the opening words of its part, as the part starts or as it ends. */
+export function landingWords(scene: StoryScene, anchor: Pick<CueAnchor, 'part' | 'at'> | undefined, t?: number): string {
+  if (!anchor) return t === undefined ? 'at its own time' : `at ${t.toFixed(1)} s`;
+  const part = scene.narration.find(n => n.id === anchor.part), words = part ? partText(part) : anchor.part;
+  return `${anchor.at === 'end' ? 'as it ends' : 'with'} “${words.length > 48 ? `${words.slice(0, 47)}…` : words}”`;
+}
+
+/**
+ * The scene's beats with beat `k` landing with another part, the part's start or end: where the eye goes kept, its
+ * time worked out as the plan times anchored cues (the beats landing the same way spaced across the part with it).
+ */
+export function beatsWith(scene: StoryScene, k: number, anchor: Pick<CueAnchor, 'part' | 'at'>): Cue[] {
+  const beats = beatsOf(scene), was = beats[k][2];
+  const a: CueAnchor = { part: anchor.part, ...(anchor.at === 'end' && { at: 'end' as const }), ...(was?.attend && { attend: was.attend }) };
+  const moved = beats.map((c, j): Cue => j === k ? [c[0], c[1], a] : c), timed = anchoredTimes(scene, moved);
+  const same = (c: Cue) => !!c[2] && !c[2].inferred && c[2].part === a.part && (c[2].at ?? 'start') === (a.at ?? 'start');
+  return moved.map((c, j) => same(c) ? timed[j] : c);
+}
+
+/** A place a beat can be moved to: a part's start or end, and the beat's time there (seconds into the scene). */
+export interface BeatSpot { at: number; anchor: Pick<CueAnchor, 'part' | 'at'> }
+/** Beat `k` of a scene, asked to land at `spot`. */
+export interface BeatMove { scene: string; k: number; spot: BeatSpot }
+
+/**
+ * Where beat `k` can be moved: the start and end of each narration part, between the beats before and after it
+ * (beats keep their order), and not where it lands now. Where one part ends as the next starts, the beat lands with
+ * the next.
+ */
+export function beatSpots(scene: StoryScene, k: number): BeatSpot[] {
+  const beats = beatsOf(scene);
+  if (!beats[k]) return [];
+  const lo = beats[k - 1]?.[0] ?? 0, hi = beats[k + 1]?.[0] ?? durationOf(scene), here = beats[k][2];
+  const out: BeatSpot[] = [];
+  for (const n of scene.narration) for (const at of ['start', 'end'] as const) {
+    if (here && !here.inferred && here.part === n.id && (here.at ?? 'start') === at) continue;
+    const anchor = { part: n.id, ...(at === 'end' && { at }) }, t = beatsWith(scene, k, anchor)[k][0];
+    if (t < lo || t > hi) continue;
+    const same = out.findIndex(s => Math.abs(s.at - t) < 0.05);
+    if (same < 0) out.push({ at: t, anchor });
+    else if (at === 'start') out[same] = { at: t, anchor };
+  }
+  return out;
+}
 
 /** The scenes laid end to end from their lengths, and the video's length. */
 export function retime(scenes: StoryScene[]): { scenes: StoryScene[]; duration: number } {

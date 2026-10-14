@@ -4,6 +4,7 @@
 // the facts in from the description: its points come in marked as suggestions beside the creator's own, never in
 // their place. The planning runs in the API process, so it carries on if the page is closed or reloaded; the page
 // follows it and opens the storyboard when it is saved. Its mock is sketched only when the creator asks, in the Sketch tab.
+import { show3d } from './features.ts';
 import { Brand, SettingsMenu } from './AppChrome.tsx';
 import { andSpend } from '../agents/spend.ts';
 import { tr } from '../i18n/index.ts';
@@ -346,7 +347,7 @@ function LookPicks({ picked, disabled, fresh, onChange }: { picked: Draft['looks
               {on && <span className="look-pick-n">✓</span>}
             </span>
             <span className="look-pick-name">{l.name}</span>
-            <span className="look-pick-meta">{l.version}{l.drawn ? ' · 2D' : ''}{l.stills.length ? ' · 3D' : ''}</span>
+            <span className="look-pick-meta">{l.version}{l.drawn ? ' · 2D' : ''}{l.stills.length && show3d() ? ' · 3D' : ''}</span>
           </button>
         );
       })}
@@ -562,7 +563,7 @@ export default function NewStoryboardPage() {
         <nav className="gen-nav" aria-label={tr('Sections')}>
           <a href="/storyboard.html">{tr('Storyboard')}</a>
           <a href="/looks.html">{tr('Looks')}</a>
-          <a href="/look-lab.html">{tr('Look lab')}</a>
+          {show3d() && <a href="/look-lab.html">{tr('Look lab')}</a>}
           <a href="/scene2d-studio.html">{tr('Scene 2D')}</a>
           <a href="/dev.html">Dev</a>
         </nav>
@@ -762,7 +763,7 @@ export default function NewStoryboardPage() {
               <div className="vfield">
                 <span className="field-label">{tr('Produce in')}<span>{tr('Optional · decides what the visual direction can do; the plan is the same either way')}</span></span>
                 <div className="seg-btns" role="radiogroup" aria-label={tr('Produce in')}>
-                  {([['', 'Decide later'], ['canvas', 'Canvas 2D'], ['blender', 'Blender 3D']] as const).map(([v, label]) => (
+                  {([['', 'Decide later'], ['canvas', 'Canvas 2D'], ['blender', 'Blender 3D']] as const).filter(([v]) => show3d() || v !== 'blender').map(([v, label]) => (
                     <button key={v} type="button" role="radio" aria-checked={draft.target === v} disabled={busy} onClick={() => set({ target: v })}>{label}</button>
                   ))}
                 </div>

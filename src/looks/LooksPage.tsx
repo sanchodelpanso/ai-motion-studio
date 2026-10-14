@@ -12,6 +12,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import RefStrip from '../storyboard/RefStrip.tsx';
 import LookPreview from './LookPreview.tsx';
 import Showcase3D from './Showcase3D.tsx';
+import { show3d } from '../storyboard/features.ts';
 import WebglPanel from '../storyboard/WebglPanel.tsx';
 import { codeHash } from '../look-renderer/renders.ts';
 import { TOPICS } from './topics.ts';
@@ -537,7 +538,7 @@ export default function LooksPage() {
         <nav className="gen-nav" aria-label={tr('Sections')}>
           <a href="/storyboard.html">{tr('Storyboard')}</a>
           <a href="/looks.html" aria-current="page">{tr('Looks')}</a>
-          <a href="/look-lab.html">{tr('Look lab')}</a>
+          {show3d() && <a href="/look-lab.html">{tr('Look lab')}</a>}
           <a href="/scene2d-studio.html">{tr('Scene 2D')}</a>
           <a href="/dev.html">Dev</a>
         </nav>
@@ -550,7 +551,7 @@ export default function LooksPage() {
       <div className="looks-page">
         {library ? (
           <main className="looks-library" aria-labelledby="looks-library-h">
-            <Building3D onRun={j => setBuilding3d(j?.board ?? null)} onDone={loadList} />
+            {show3d() && <Building3D onRun={j => setBuilding3d(j?.board ?? null)} onDone={loadList} />}
             {error && <p className="error" role="alert">{error}</p>}
             <div className="looks-intro">
               <h1 id="looks-library-h">{tr('Look library')}</h1>
@@ -767,9 +768,9 @@ export default function LooksPage() {
                 </section>
               )}
 
-              {v.sketch && <WebglSection look={look} v={v} doc={doc} busy={busy} />}
+              {v.sketch && show3d() && <WebglSection look={look} v={v} doc={doc} busy={busy} />}
 
-              {v.applications.length > 0 && <Showcase3D key={look.id} look={look} v={v} doc={doc} busy2d={busy} onChanged={() => { loadLook(); loadList(); }} onVersion={setVersionId} onRun={j => setBuilding3d(j?.board ?? null)} />}
+              {v.applications.length > 0 && show3d() && <Showcase3D key={look.id} look={look} v={v} doc={doc} busy2d={busy} onChanged={() => { loadLook(); loadList(); }} onVersion={setVersionId} onRun={j => setBuilding3d(j?.board ?? null)} />}
             </>
           )}
         </main>

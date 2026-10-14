@@ -7,10 +7,20 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { drawSketch, drawnInLook, SKETCH_FONTS, type FrameNode } from './sketches/index.ts';
 import { durationOf, type EditNote, type Look2D, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 import { useUIState } from './ui-state.tsx';
+import { api } from './scenes-api.ts';
 
 type Box = [number, number, number, number];
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const seconds = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
+
+/** Resolves an image path or URL for rendering in <img> */
+export function noteImageUrl(src: string): string {
+  if (!src) return '';
+  if (src.startsWith('http://') || src.startsWith('https://') || src.startsWith('data:') || src.startsWith('/')) {
+    return src;
+  }
+  return `/scenes/${src}`;
+}
 
 /** A comment's area, read back from its text: [x, y, w, h] as fractions of the frame. */
 export function noteArea(text: string): Box | null {
@@ -60,6 +70,10 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
   const [marquee, setMarquee] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const [writing, setWriting] = useState(false);
   const [text, setText] = useState('');
+  const [attachedImage, setAttachedImage] = useState<string | null>(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const [imageError, setImageError] = useState('');
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [objects, setObjects] = useState<FrameNode[]>([]);
   const [fonts, setFonts] = useState(0);
   const [full, setFull] = useState(false);
@@ -73,7 +87,14 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
     document.addEventListener('fullscreenchange', change);
     return () => document.removeEventListener('fullscreenchange', change);
   }, []);
-  const cancelArea = () => { setMarquee(null); setWriting(false); setText(''); };
+  const cancelArea = () => {
+    setMarquee(null);
+    setWriting(false);
+    setText('');
+    setAttachedImage(null);
+    setUploadingImage(false);
+    setImageError('');
+  };
   // Another scene starts from its beginning, with nothing selected.
   useEffect(() => { time.current = 0; setT(0); cancelArea(); }, [s.id]);
 
@@ -123,16 +144,56 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
   useEffect(() => { if (seekTo && seekTo.at < s.end && seekTo.at >= s.start - 0.01) { setPlaying(false); seek(seekTo.at - s.start); } }, [seekTo?.k]);
   const seek = (sec: number) => { time.current = Math.max(0, Math.min(d - 0.01, sec)); setT(time.current); syncAudio(playing); if (!playing) draw(time.current); };
   const comment = (on: boolean) => { setCommenting(on); cancelArea(); if (on) setPlaying(false); };
+  const uploadImageFile = async (file: File) => {
+    if (!file.type.startsWith('image/')) {
+      setImageError(tr('Use a PNG, JPEG, WebP or GIF image.'));
+      return;
+    }
+    setUploadingImage(true);
+    setImageError('');
+    try {
+      const ext = file.name && file.name.includes('.') ? '' : `.${file.type.split('/')[1] || 'png'}`;
+      const safeFile = ext ? new File([file], `${file.name || 'image'}${ext}`, { type: file.type }) : file;
+      const res = await api.uploadReference(safeFile);
+      setAttachedImage(res.path);
+    } catch (e) {
+      setImageError((e as Error).message || tr('Failed to upload image.'));
+    } finally {
+      setUploadingImage(false);
+    }
+  };
+
+  const handlePaste = async (e: React.ClipboardEvent) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      if (item.type.startsWith('image/')) {
+        e.preventDefault();
+        const file = item.getAsFile();
+        if (file) {
+          if (!writing && commenting) {
+            setMarquee({ x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.9 });
+            setWriting(true);
+          }
+          await uploadImageFile(file);
+        }
+        return;
+      }
+    }
+  };
+
   const area: Box | null = marquee ? [Math.min(marquee.x0, marquee.x1), Math.min(marquee.y0, marquee.y1), Math.abs(marquee.x1 - marquee.x0), Math.abs(marquee.y1 - marquee.y0)] : null;
   const covered = area ? objects.filter(o => overlaps(o.bounds, area)) : [];
   const save = async () => {
-    if (!area || !text.trim()) return;
+    if (!area || (!text.trim() && !attachedImage)) return;
     const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, r2 = (v: number) => Math.round(v * 100) / 100;
     const [x, y, w, h] = area.map(v => Math.round(v * 100));
     const parts = covered.map(o => o.label ? `${o.type} "${o.label}"` : o.type).slice(0, 12);
-    const words = `${text.trim()}\n[Area: x ${x}–${x + w}%, y ${y}–${y + h}% of the frame${parts.length ? `; covers ${parts.join(', ')}` : ''}]`;
+    const content = text.trim() || tr('See attached image');
+    const words = `${content}\n[Area: x ${x}–${x + w}%, y ${y}–${y + h}% of the frame${parts.length ? `; covers ${parts.join(', ')}` : ''}]`;
     const at = s.start + time.current;
-    await onPatch({ notes: { add: [{ id, start: r2(at), end: r2(Math.min(s.end, at + 1)), text: words, at: Date.now() }] } });
+    await onPatch({ notes: { add: [{ id, start: r2(at), end: r2(Math.min(s.end, at + 1)), text: words, ...(attachedImage && { image: attachedImage }), at: Date.now() }] } });
     cancelArea();
     setCommenting(false);
     onCommented?.(id);
@@ -148,7 +209,7 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
 
   return <div className={`player scene-player${full ? ' full' : ''}`} ref={player} tabIndex={0} role="region" aria-label={tr('Scene player')}
     onKeyDown={e => { if (e.key === ' ' && e.target === e.currentTarget) { e.preventDefault(); setPlaying(p => !p); } }}>
-    <div className="frame-fit"><div className="frame" data-inspect={commenting || undefined}
+    <div className="frame-fit"><div className="frame" data-inspect={commenting || undefined} onPaste={commenting ? handlePaste : undefined}
       onPointerDown={e => {
         if (!commenting || writing) return;
         e.preventDefault();
@@ -178,16 +239,51 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
       {here.map(({ n, a }) => <div key={n.id} className={`note-area ${noteState(n)}`} style={boxStyle(a)}><span>{tr('Note')} {n.n}</span></div>)}
       {commenting && !marquee && <div className="frame-tag sides">{tr('Drag over the frame to select an area')}</div>}
       {commenting && area && <div className="inspect-marquee" style={boxStyle(area)} />}
-      {writing && area && <div className="inspect-dialog" role="dialog" aria-label={tr('Comment on this area')} onPointerDown={e => e.stopPropagation()} onClick={e => e.stopPropagation()}>
+      {writing && area && <div className="inspect-dialog" role="dialog" aria-label={tr('Comment on this area')}
+        onPointerDown={e => e.stopPropagation()}
+        onClick={e => e.stopPropagation()}
+        onPaste={handlePaste}
+        onDragOver={e => e.preventDefault()}
+        onDrop={e => {
+          e.preventDefault();
+          const file = e.dataTransfer.files?.[0];
+          if (file && file.type.startsWith('image/')) void uploadImageFile(file);
+        }}>
         <h3>{tr('Comment on this area')}</h3>
         <p className="hint">{tr('At')} {seconds(time.current)} {tr('of this scene')}{covered.length ? ` · ${tr('covers')} ${covered.map(o => o.label || o.type).slice(0, 6).join(', ')}` : ''}</p>
         <textarea autoFocus placeholder={tr('e.g. make the box red')} value={text} onChange={e => setText(e.target.value)} onKeyDown={e => {
           if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void save(); }
           if (e.key === 'Escape') cancelArea();
         }} />
+        <div className="comment-attach-area">
+          {uploadingImage ? (
+            <div className="comment-attach-loading"><span className="scene-spinner" /> {tr('Uploading image…')}</div>
+          ) : attachedImage ? (
+            <div className="comment-attached-preview">
+              <a href={noteImageUrl(attachedImage)} target="_blank" rel="noreferrer" title={tr('Open full image')}>
+                <img src={noteImageUrl(attachedImage)} alt={tr('Attached reference')} />
+              </a>
+              <button type="button" className="comment-remove-attach" aria-label={tr('Remove image')} title={tr('Remove image')} onClick={() => setAttachedImage(null)}>×</button>
+            </div>
+          ) : (
+            <div className="comment-attach-bar">
+              <button type="button" className="quiet comment-attach-btn" onClick={() => fileInputRef.current?.click()} title={tr('Attach image from computer (or paste with Cmd+V / Ctrl+V)')}>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 12V4a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1zM3 2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm4.5 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm5.5 4.5l-3.5-4.5-2.5 3-1.5-1.5L4 12h9z"/></svg>
+                {tr('Attach image')}
+              </button>
+              <span className="comment-attach-tip">{tr('or paste (Ctrl/Cmd+V)')}</span>
+            </div>
+          )}
+          <input ref={fileInputRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden onChange={e => {
+            const f = e.target.files?.[0];
+            if (f) void uploadImageFile(f);
+            e.target.value = '';
+          }} />
+          {imageError && <p className="error comment-attach-error">{imageError}</p>}
+        </div>
         <div className="inspect-actions">
           <button className="quiet" onClick={cancelArea}>{tr('Cancel')}</button>
-          <button className="go" disabled={!text.trim()} onClick={save}>{tr('Add comment')}</button>
+          <button className="go" disabled={(!text.trim() && !attachedImage) || uploadingImage} onClick={save}>{tr('Add comment')}</button>
         </div>
       </div>}
     </div></div>

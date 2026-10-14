@@ -2,6 +2,7 @@ import { tr } from '../i18n/index.ts';
 import { useUIState } from './ui-state.tsx';
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
+import { show3d } from './features.ts';
 
 export const WORKSPACES = [
   { id: 'editor', label: tr('Editor') },
@@ -23,6 +24,8 @@ export const WORKSPACES = [
   { id: 'technical', label: tr('Technical details') },
 ] as const;
 export type Workspace = typeof WORKSPACES[number]['id'];
+/** The workspaces that show: the 3D sequence only with the 3D features on. */
+export const shownWorkspaces = () => WORKSPACES.filter(w => show3d() || w.id !== 'sequence');
 
 const WORKSPACE_ICONS: Record<Workspace, ReactNode> = {
   plan: <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V2h6v2M9 9h6M9 13h6M9 17h4" /></>,
@@ -51,6 +54,7 @@ export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen }: { va
     const rect = button.getBoundingClientRect();
     setTip({ ...item, top: Math.min(window.innerHeight - 24, Math.max(76, rect.top + rect.height / 2)), left: rect.right + 12 });
   };
+  const items = shownWorkspaces();
   return <div className="workspace-rail">
     <div className="workspace-rail-board">
       <button type="button" className="storyboard-details-toggle" aria-label={tr('About this storyboard')} aria-haspopup="dialog" aria-expanded={detailsOpen}
@@ -63,25 +67,25 @@ export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen }: { va
     </div>
     <div className="workspace-rail-tabs" role="tablist" aria-label={tr('Storyboard workspaces')} aria-orientation="vertical" onScroll={e => {
       const focused = document.activeElement;
-      const item = WORKSPACES.find(w => focused?.id === `workspace-tab-${w.id}`);
+      const item = items.find(w => focused?.id === `workspace-tab-${w.id}`);
       if (item && focused instanceof HTMLButtonElement && e.currentTarget.contains(focused)) showTip(focused, item);
       else setTip(null);
     }}>
-      {WORKSPACES.map((item, index) => <button key={item.id} type="button" role="tab" id={`workspace-tab-${item.id}`}
+      {items.map((item, index) => <button key={item.id} type="button" role="tab" id={`workspace-tab-${item.id}`}
         aria-label={item.label} aria-selected={value === item.id} aria-controls={`workspace-panel-${item.id}`}
         aria-describedby={tip?.id === item.id ? 'workspace-rail-tooltip' : undefined} tabIndex={value === item.id ? 0 : -1}
         onMouseEnter={e => showTip(e.currentTarget, item)} onMouseLeave={() => setTip(null)}
         onFocus={e => showTip(e.currentTarget, item)} onBlur={() => setTip(null)}
         onClick={() => onChange(item.id)} onKeyDown={e => {
           if (e.key === 'Escape') { setTip(null); return; }
-          const next = e.key === 'ArrowDown' ? (index + 1) % WORKSPACES.length
-            : e.key === 'ArrowUp' ? (index + WORKSPACES.length - 1) % WORKSPACES.length
-              : e.key === 'Home' ? 0 : e.key === 'End' ? WORKSPACES.length - 1 : -1;
+          const next = e.key === 'ArrowDown' ? (index + 1) % items.length
+            : e.key === 'ArrowUp' ? (index + items.length - 1) % items.length
+              : e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : -1;
           if (next < 0) return;
           e.preventDefault();
-          onChange(WORKSPACES[next].id);
-          document.getElementById(`workspace-tab-${WORKSPACES[next].id}`)?.focus({ preventScroll: true });
-          document.getElementById(`workspace-tab-${WORKSPACES[next].id}`)?.scrollIntoView({ block: 'nearest' });
+          onChange(items[next].id);
+          document.getElementById(`workspace-tab-${items[next].id}`)?.focus({ preventScroll: true });
+          document.getElementById(`workspace-tab-${items[next].id}`)?.scrollIntoView({ block: 'nearest' });
         }}>
         <svg viewBox="0 0 24 24" aria-hidden="true">{WORKSPACE_ICONS[item.id]}</svg>
       </button>)}

@@ -1,6 +1,7 @@
 // What every page's top bar shares: the studio's name and its settings.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { onShowDollars, setShowDollars, showDollars } from '../agents/spend.ts';
+import { setShow3d, show3d } from './features.ts';
 import { LANGS, lang, setLang, tr, type Lang } from '../i18n/index.ts';
 import { providersApi, type ApiKeyStatus, type ProviderStatus } from '../agents/providers.ts';
 import { ProviderAuthModal } from './ProviderAuthModal.tsx';
@@ -123,6 +124,11 @@ export function SettingsMenu() {
           <label className="settings-check" title={tr('A CLI on a subscription reports what its calls would cost at API prices: an estimate, not money spent. Off, runs say the tokens they used and how much of the plan\'s limits is used.')}>
             <input type="checkbox" checked={dollars} onChange={e => { setShowDollars(e.target.checked); location.reload(); }} />
             <span>{tr('Show dollar estimates')}<small>{tr('At API prices. Off: tokens and the plan\'s limits.')}</small></span>
+          </label>
+
+          <label className="settings-check" title={tr('Off: the 3D sequence, 3D look tests, Blender showcases, 3D views and exports and the WebGL renderer are hidden, and using a library look no longer copies its 3D files into the video. Nothing made in 3D is deleted.')}>
+            <input type="checkbox" checked={show3d()} onChange={e => { setShow3d(e.target.checked); location.reload(); }} />
+            <span>{tr('3D features')}<small>{tr('Off: only the 2D workflow shows. Nothing is deleted.')}</small></span>
           </label>
 
           <div className="settings-divider" />

@@ -1,3 +1,4 @@
+import { show3d } from './features.ts';
 import { Brand, SettingsMenu } from './AppChrome.tsx';
 import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -109,7 +110,7 @@ export default function StoryboardPage() {
         <nav className="gen-nav" aria-label={tr('Sections')}>
           <a href="/storyboard.html" aria-current="page">{tr('Storyboard')}</a>
           <a href="/looks.html">{tr('Looks')}</a>
-          <a href="/look-lab.html">{tr('Look lab')}</a>
+          {show3d() && <a href="/look-lab.html">{tr('Look lab')}</a>}
           <a href="/scene2d-studio.html">{tr('Scene 2D')}</a>
           <a href="/dev.html">Dev</a>
         </nav>
@@ -141,7 +142,8 @@ export default function StoryboardPage() {
         : boards && !boards.length && (
           <div className="wrap"><div className="empty">
             <h1>{tr('No storyboard yet')}</h1>
-            <p>{tr('Write one from a description of the video, or import a storyboard JSON file: the plan for a video, scene by scene, with timing, narration, camera, visuals and motion. Each scene can then be built as a 3D shot.')}</p>
+            <p>{show3d() ? tr('Write one from a description of the video, or import a storyboard JSON file: the plan for a video, scene by scene, with timing, narration, camera, visuals and motion. Each scene can then be built as a 3D shot.')
+              : tr('Write one from a description of the video, or import a storyboard JSON file: the plan for a video, scene by scene, with timing, narration, camera, visuals and motion.')}</p>
             <div className="actions" style={{ justifyContent: 'center' }}>
               <a className="go" href="/new-storyboard.html">{tr('New storyboard')}</a>
               <button className="quiet" onClick={() => file.current?.click()}>{tr('Import storyboard…')}</button>

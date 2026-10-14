@@ -1,5 +1,6 @@
 // The Scene 2D page: the looks library rewritten as scene graphs (src/sg/), each scene beside its raw canvas
 // original, with its review, its versions and what each conversion recorded.
+import { show3d } from '../storyboard/features.ts';
 import { useEffect, useState } from 'react';
 import { tr } from '../i18n/index.ts';
 import { Brand, SettingsMenu } from '../storyboard/AppChrome.tsx';
@@ -25,7 +26,7 @@ export default function Scene2DPage() {
       <nav className="gen-nav" aria-label={tr('Sections')}>
         <a href="/storyboard.html">{tr('Storyboard')}</a>
         <a href="/looks.html">{tr('Looks')}</a>
-        <a href="/look-lab.html">{tr('Look lab')}</a>
+        {show3d() && <a href="/look-lab.html">{tr('Look lab')}</a>}
         <a href="/scene2d-studio.html" aria-current="page">{tr('Scene 2D')}</a>
         <a href="/dev.html">Dev</a>
       </nav>
