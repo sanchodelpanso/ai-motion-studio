@@ -47,8 +47,8 @@ const FPS = 20;
 export function runLine(doc: StoryboardDoc, job: NonNullable<Look2DStatus['job']>, named = true): string {
   const sc = (id: string) => `SC ${pad2(doc.scenes.findIndex(s => s.id === id) + 1)}`, inLook = named ? ` in ${job.name}` : '';
   const counts = `${job.done.length} of ${job.scenes.length}${job.drawing.length ? ` · now ${job.drawing.map(sc).join(', ')}` : ''}${job.failed.length ? ` · ${job.failed.length} failed` : ''}`;
-  const now = job.phase === 'direction' ? `Directing the video${inLook}…` : job.phase === 'style' ? `Writing the style${inLook}…` : job.phase === 'objects' ? `Making the video's objects${inLook}…`
-    : job.phase === 'connect' ? `Connecting cuts${inLook}${job.drawing.length ? ` · now ${job.drawing.map(sc).join(', ')}` : ''}` : `${job.kind === 'connect' ? 'Connecting' : 'Drawing'}${inLook} · ${counts}`;
+  const now = job.phase === 'direction' ? `Directing the video${inLook}…` : job.phase === 'style' ? job.kind === 'restyle' ? `Redrawing a thing in the style${inLook}…` : `Writing the style${inLook}…` : job.phase === 'objects' ? `Making the video's objects${inLook}…`
+    : job.phase === 'connect' ? `Connecting cuts${inLook}${job.drawing.length ? ` · now ${job.drawing.map(sc).join(', ')}` : ''}` : `${job.kind === 'connect' ? 'Connecting' : job.kind === 'restyle' ? 'Bringing scenes onto the style' : 'Drawing'}${inLook} · ${counts}`;
   return `${now}${job.queued ? ` · then ${job.queued} more look${job.queued === 1 ? '' : 's'}` : ''}`;
 }
 

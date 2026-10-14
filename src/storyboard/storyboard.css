@@ -1336,10 +1336,32 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .inspect-item { font-size: 12px; margin-bottom: 4px; padding: 4px; border-radius: 4px; }
 .inspect-item.on { background: var(--panel); }
 .inspect-type { color: var(--cyan); font-family: var(--mono); }
-.inspect-dialog { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 320px; z-index: 30; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .5); cursor: default; }
+.inspect-dialog { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 340px; max-width: calc(100vw - 32px); z-index: 30; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .5); cursor: default; }
 .inspect-dialog h3 { margin: 0 0 8px; font-size: 14px; }
-.inspect-dialog textarea { width: 100%; min-height: 80px; margin: 8px 0 12px; font-size: 13px; }
+.inspect-dialog textarea { width: 100%; min-height: 80px; margin: 8px 0 6px; font-size: 13px; }
 .inspect-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* Comment image attachment & previews */
+.comment-attach-area { margin: 6px 0 10px; display: grid; gap: 6px; }
+.comment-attach-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.comment-attach-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 4px 8px; border-radius: 6px; border: 1px dashed var(--line); color: var(--muted); cursor: pointer; background: transparent; }
+.comment-attach-btn:hover { border-color: var(--cyan); color: var(--text); }
+.comment-attach-tip { font-size: 11.5px; color: var(--muted); font-style: italic; }
+.comment-attach-loading { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--cyan); }
+.comment-attached-preview { position: relative; width: 88px; height: 56px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: #000; display: inline-block; }
+.comment-attached-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.comment-remove-attach { position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: rgba(0, 0, 0, 0.75); color: #fff; font-size: 13px; line-height: 1; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.comment-remove-attach:hover { background: var(--err, #e5484d); }
+.comment-attach-error { margin: 2px 0 0; font-size: 11.5px; color: var(--err, #e5484d); }
+
+/* Note card image preview & editing */
+.sb .note-image-preview { margin-top: 4px; border-radius: 6px; overflow: hidden; max-width: 100%; border: 1px solid var(--line); background: var(--ground, #000); display: inline-block; }
+.sb .note-image-preview img { display: block; max-width: 100%; max-height: 140px; object-fit: contain; }
+.sb .note-edit-box { display: grid; gap: 6px; }
+.sb .note-edit-box textarea { width: 100%; font-size: 13px; }
+.sb .note-composer { border-color: var(--cyan); background: var(--panel); margin-bottom: 12px; }
+.sb .composer-toggle-btn { margin-bottom: 6px; border: 1px dashed var(--line); border-radius: 6px; padding: 6px 12px; font-size: 13px; width: 100%; text-align: center; }
+.sb .composer-toggle-btn:hover { border-color: var(--cyan); color: var(--text); }
 
 /* Voice timing: each sentence's speed and each pause's length, and the voiced clips against their slots. */
 .voice-parts { display: grid; gap: 12px; margin-top: 16px; }
@@ -2514,6 +2536,24 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .editor-cue { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
 .sb .editor-cue.beat { transform: rotate(45deg); border: 1.5px solid var(--cyan); background: var(--ground); }
 .sb .editor-cue.beat.anchored { background: var(--cyan); }
+.sb .editor-cue.beat.movable { cursor: grab; touch-action: none; }
+.sb .editor-cue.beat.held { cursor: grabbing; z-index: 4; box-shadow: 0 0 0 3px color-mix(in oklab, var(--cyan) 35%, transparent); }
+.sb .editor-beat-tip { position: absolute; bottom: 100%; transform: translateX(-50%); z-index: 5; padding: 3px 7px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); color: var(--text); font: 11.5px var(--display); white-space: nowrap; pointer-events: none; }
+.sb .beat-move { width: min(520px, calc(100vw - 32px)); }
+.sb .beat-move-what { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 13.5px; }
+.sb .beat-move-what dt { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); padding-top: 2px; }
+.sb .beat-move-what dd { margin: 0; color: var(--soft); }
+.sb .beat-move-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.sb .entity-change { float: right; padding: 0 6px; font-size: 11.5px; text-transform: none; letter-spacing: 0; }
+.sb .restyle { width: min(640px, calc(100vw - 32px)); }
+.sb .restyle-sources { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.sb .restyle-sources select { width: 100%; }
+.sb .restyle-image { display: flex; align-items: center; gap: 8px; }
+.sb .restyle-image img { max-width: 120px; max-height: 68px; border-radius: 6px; border: 1px solid var(--line); }
+.sb .restyle-own { display: grid; gap: 4px; margin: 6px 0 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.sb .restyle-own .check { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.sb .earlier-styles { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sb .earlier-styles li { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; font-size: 13px; }
 .sb .editor-cue.type { width: 3px; height: 13px; margin: -6.5px 0 0 -1.5px; border-radius: 1px; background: #b79cf2; }
 .sb .editor-cue.effect { top: 4px; bottom: 4px; width: 2px; height: auto; margin: 0 0 0 -1px; border-radius: 1px; background: var(--ok); }
 .sb .editor-playhead { position: absolute; top: 0; bottom: 0; left: 0; z-index: 2; width: 2px; margin-left: -1px; background: var(--cyan); pointer-events: none; }

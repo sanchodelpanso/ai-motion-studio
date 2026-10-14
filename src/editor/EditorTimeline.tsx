@@ -4,7 +4,8 @@
 // when something changes; scenes, cues, clips and notes are elements over it, each with its name for a tooltip.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject, type PointerEvent as ReactPointerEvent, type Ref } from 'react';
 import { tr } from '../i18n/index.ts';
-import { beatsOf, isPause, pad2, timecodeTenths, type MusicCue, type StoryboardDoc } from '../storyboard/types.ts';
+import { beatsOf, isPause, pad2, timecodeTenths, type MusicCue, type StoryboardDoc, type StoryScene } from '../storyboard/types.ts';
+import { beatSpots, landingWords, type BeatMove, type BeatSpot } from '../storyboard/edit.ts';
 import { narrationScript, voiceSource } from '../storyboard/narration.ts';
 import { readUI, writeUI } from '../storyboard/ui-state.tsx';
 import { sectionSpan, wordsOnTimeline, type Program, type VoiceClipPlacement } from './program.ts';
@@ -55,7 +56,7 @@ export function silenceBefore(doc: StoryboardDoc, silences: LayoutSilence[], cli
   return { scene: id, key, seconds: s ? s.end - s.start : 0 };
 }
 
-export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit }: {
+export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat }: {
   doc: StoryboardDoc; program: Program; analysis: BoardAnalysis | null; index: number;
   onSeek(t: number): void;
   /** Only to watch: nothing is selected or dragged, and a click anywhere moves the playhead. */
@@ -65,6 +66,8 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   /** Edits from dragging a handle: previewed while it moves, saved when it is let go. */
   onEdit: EditCut;
   onCancelEdit(): void;
+  /** A beat dragged to land with another part of the narration, asked when it is let go: a change to the plan, not the cut. */
+  onMoveBeat?(move: BeatMove): void;
   /** Moved by the player's loop, as are the clock readout and the scroll that follows the playhead. */
   playhead: Ref<HTMLDivElement>;
   clock: Ref<HTMLSpanElement>;
@@ -358,6 +361,36 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   };
 
+  /** Dragging a beat: it snaps from one part's start or end to another's, between the beats either side of it, and
+   *  is only asked for when let go. A click alone moves the playhead to it. */
+  const [beatDrag, setBeatDrag] = useState<{ scene: string; k: number; spot: BeatSpot | null } | null>(null);
+  const dragBeat = (e: ReactPointerEvent, s: StoryScene, k: number) => {
+    if (e.button !== 0 || readOnly || !onMoveBeat) return;
+    e.stopPropagation();
+    e.preventDefault();
+    const el = e.currentTarget as HTMLElement, id = e.pointerId, x0 = e.clientX, zoom = live.current.zoom;
+    const from = beatsOf(s)[k][0], spots = beatSpots(s, k);
+    el.setPointerCapture(id);
+    let moved = false, spot: BeatSpot | null = null;
+    const at = (ev: PointerEvent) => {
+      const t = from + (ev.clientX - x0) / zoom;
+      // Where it lands now is a spot too: dragged back there, nothing moves.
+      spot = spots.reduce<BeatSpot | null>((b, x) => Math.abs(x.at - t) < Math.abs((b?.at ?? from) - t) ? x : b, null);
+      setBeatDrag({ scene: s.id, k, spot });
+      setGuide(spot ? s.start + spot.at : null);
+    };
+    const move = (ev: PointerEvent) => { if (ev.pointerId !== id) return; if (Math.abs(ev.clientX - x0) > 3) moved = true; if (moved) at(ev); };
+    const up = (ev: PointerEvent) => {
+      if (ev.pointerId !== id) return;
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      setBeatDrag(null);
+      setGuide(null);
+      if (!moved) onSeek(s.start + from);
+      else if (spot && ev.type === 'pointerup') onMoveBeat({ scene: s.id, k, spot });
+    };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  };
+
   const laidOut = voiceSource(doc) === 'narration';
   /** Dragging a sentence: along the timeline it lengthens or shortens the silence before it, and everything after moves
    *  with it; with Alt (or on a script's voice-over) it slips alone. Its edges trim it. */
@@ -516,7 +549,14 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
           </div>
           <div className="editor-row" style={{ top: TOP.beats, height: 20 }}>
             {doc.scenes.flatMap(s => [
-              ...beatsOf(s).map((c, k) => <i key={`${s.id}-b${k}`} className={`editor-cue beat${c[2] ? ' anchored' : ''}`} style={{ left: pct(s.start + c[0]) }} title={`${timecodeTenths(s.start + c[0])} · ${c[1]}${c[2] ? ` · ${tr('lands with its sentence')}` : ''}`} />),
+              ...beatsOf(s).map((c, k) => {
+                const held = beatDrag?.scene === s.id && beatDrag.k === k ? beatDrag : null, at = s.start + (held?.spot?.at ?? c[0]);
+                const movable = !readOnly && !!onMoveBeat;
+                return [<i key={`${s.id}-b${k}`} className={`editor-cue beat${c[2] ? ' anchored' : ''}${movable ? ' movable' : ''}${held ? ' held' : ''}`} style={{ left: pct(at) }}
+                  title={`${timecodeTenths(s.start + c[0])} · ${c[1]}${c[2] ? ` · ${tr('lands with its sentence')}` : ''}${movable ? how(tr('Drag to land it with another sentence.')) : ''}`}
+                  onPointerDown={movable ? e => dragBeat(e, s, k) : undefined} />,
+                  held && <span key={`${s.id}-b${k}-tip`} className="editor-beat-tip" style={{ left: pct(at) }}>{held.spot ? `${landingWords(s, held.spot.anchor)} · ${timecodeTenths(at)}` : tr('Where it is now')}</span>];
+              }).flat().filter(Boolean),
               ...(s.type ?? []).map((c, k) => <i key={`${s.id}-t${k}`} className="editor-cue type" style={{ left: pct(s.start + c[0]) }} title={`${timecodeTenths(s.start + c[0])} · ${tr('On screen')}: ${c[1]}`} />),
             ])}
           </div>

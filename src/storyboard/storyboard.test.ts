@@ -6,7 +6,9 @@ import { draw } from './sketches/arrays.ts';
 import { draw as drawMotion } from './sketches/arrays-motion.ts';
 import { boardVoiceScript, narrationClipId, narrationScript, narrationText, parseNarrationText, voiceSource } from './narration.ts';
 import { formatClips, parseVoiceScript } from '../voice/script.ts';
-import { carryProduction, checkStoryboard, mergeStoryboard, isPause, narrationParts, parseGaps, sceneAt, shotName, wordCount, type StoryboardDoc } from './types.ts';
+import { beatSpots, beatsWith, landingWords } from './edit.ts';
+import { callsHelper, helperOf, spliceHelper, topFunctions } from './look-helpers.ts';
+import { carryProduction, checkStoryboard, mergeStoryboard, isPause, narrationParts, parseGaps, sceneAt, scenesPointedTo, shotName, wordCount, type StoryboardDoc } from './types.ts';
 
 // The plan alone: the file also records the shots built from it, which these tests must not depend on.
 const stored = JSON.parse(readFileSync(new URL('../../storyboards/arrays.json', import.meta.url), 'utf8')) as StoryboardDoc;
@@ -394,4 +396,44 @@ test('a specialist\'s fix or a regenerated plan may not take the plan past the l
   assert.match(planProblems(over).join(' '), /The video runs 1:33 and the brief asks for 1:00/);
   assert.deepEqual(planProblems({ ...plan, brief: briefFor(1.5) }), []);
   assert.match(planProblems({ ...plan, brief: briefFor(2) }).join(' '), /The video runs 1:33 and the brief asks for 2:00: regenerate the plan with an instruction to fill it/);
+});
+
+test('a beat dragged on the timeline lands with another part\'s start or end, between its neighbours, its eye kept', () => {
+  const scene = {
+    ...arrays.scenes[0],
+    narration: [{ id: 'pa1', say: 'One two three four.' }, { id: 'pb2', say: 'Five six seven eight.' }, { id: 'pc3', say: 'Nine ten eleven twelve.' }],
+    voiceTiming: undefined, start: 0, end: 12,
+    beats: [[0, 'First', { part: 'pa1', attend: 'x' }], [4, 'Second', { part: 'pb2' }], [12, 'Third', { part: 'pc3', at: 'end', attend: 'y' }]],
+  } as StoryboardDoc['scenes'][number];
+  const spots = beatSpots(scene, 2);
+  // Not where it lands now, and never before the beat before it.
+  assert.ok(spots.every(s => s.at >= 4 && !(s.anchor.part === 'pc3' && s.anchor.at === 'end')));
+  const toStart = spots.find(s => s.anchor.part === 'pc3' && s.anchor.at !== 'end')!;
+  assert.equal(toStart.at, 8);
+  const beats = beatsWith(scene, 2, toStart.anchor);
+  assert.deepEqual(beats[2], [8, 'Third', { part: 'pc3', attend: 'y' }]);
+  assert.deepEqual(beats.slice(0, 2), scene.beats!.slice(0, 2));
+  assert.equal(landingWords(scene, toStart.anchor), 'with “Nine ten eleven twelve.”');
+});
+
+test('a note points to other scenes by number or by where they are, never to its own', () => {
+  const doc = { ...arrays, scenes: arrays.scenes.slice(0, 8) };
+  assert.deepEqual(scenesPointedTo(doc, 3, 'use machine from prev scene'), [2]);
+  assert.deepEqual(scenesPointedTo(doc, 3, 'like SC 02 and scene 7, not SC 04'), [1, 6]);
+  assert.deepEqual(scenesPointedTo(doc, 5, 'as two scenes before, then the next scene'), [3, 6]);
+  assert.deepEqual(scenesPointedTo(doc, 0, 'the scene before'), []);
+});
+
+test('the look\'s helper for a thing is found by its name, and a rewrite of it is spliced in place of it alone', () => {
+  const style = '// Depicts: Model card as a card\n// Depicts: Training cost as a bar\nconst P = { a: \'}\' };\nfunction modelCard(c, x, y) {\n  const s = `${"{"}`; // }\n  return s;\n}\nfunction trainingCost(c) { /* { */ }\nfunction letter(c) {}\n';
+  assert.deepEqual(topFunctions(style).map(f => f.name), ['modelCard', 'trainingCost', 'letter']);
+  assert.equal(helperOf(style, { id: 'model-card', name: 'Model card' }), 'modelCard');
+  assert.equal(helperOf(style, { id: 'training-run', name: 'Training cost' }), 'trainingCost');
+  assert.equal(helperOf(style, { id: 'router', name: 'The router' }), undefined);
+  const next = spliceHelper(style, 'modelCard', 'Model card', '// Depicts: Model card as a tall card\nfunction modelCard(c, x, y) { modelCardEdge(c); }\nfunction modelCardEdge(c) {}');
+  assert.deepEqual(next.errors, []);
+  assert.ok(next.style!.startsWith('// Depicts: Model card as a tall card\n// Depicts: Training cost as a bar'));
+  assert.deepEqual(topFunctions(next.style!).map(f => f.name), ['modelCard', 'modelCardEdge', 'trainingCost', 'letter']);
+  assert.match(spliceHelper(style, 'modelCard', 'Model card', 'function modelCard() {}\nfunction letter() {}').errors[0], /redeclares letter\(\)/);
+  assert.ok(callsHelper('x(); modelCard(c, 1, 2)', 'modelCard') && !callsHelper('function modelCard(c) {}', 'modelCard') && !callsHelper('o.modelCard(c)', 'modelCard'));
 });

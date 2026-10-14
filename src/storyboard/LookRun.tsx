@@ -26,7 +26,7 @@ const engineName = (engine: string) => engine === 'claude' ? 'Claude' : engine =
 
 /** What a run does, in a few words. */
 export function runTitle(kind: Look2DJob['kind'], name: string) {
-  return `${kind === 'try' ? tr('Trying') : kind === 'produce' ? tr('Producing the video in') : kind === 'fix' ? tr('Fixing notes in') : kind === 'connect' ? tr('Connecting cuts in') : tr('Drawing scenes in')} “${name}”`;
+  return `${kind === 'try' ? tr('Trying') : kind === 'produce' ? tr('Producing the video in') : kind === 'fix' ? tr('Fixing notes in') : kind === 'connect' ? tr('Connecting cuts in') : kind === 'restyle' ? tr('Changing a thing in') : tr('Drawing scenes in')} “${name}”`;
 }
 
 /** What a model call in hand is doing: "thinking · 2.1k chars · try 2 · 48s". */

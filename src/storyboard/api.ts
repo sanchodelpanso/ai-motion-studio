@@ -613,6 +613,8 @@ export const look2dApi = {
   remove: (name: string, look: string) => fetch(board(name, 'look2d/delete'), send('POST', { look })).then(r => json<StoryboardDoc>(r)),
   /** Put back one of a scene's earlier drawings (0: the one before the last run on it). */
   restore: (name: string, look: string, scene: string, index = 0) => fetch(board(name, 'look2d/restore'), send('POST', { look, scene, index })).then(r => json<StoryboardDoc>(r)),
+  /** Put back one of the look's earlier styles (0: the one before the last thing drawn anew in it). */
+  restoreStyle: (name: string, look: string, index = 0) => fetch(board(name, 'look2d/restore-style'), send('POST', { look, index })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** Thumbnails drawn from a prompt in one of the video's 2D looks. */
@@ -744,6 +746,12 @@ export interface Look2DRequest {
    */
   notes?: string[];
   /**
+   * Change how the look draws one thing in every scene: its helper in the style rewritten from `change`, a scene's own
+   * drawing of it (`from`, a scene id) and a picture (`image`, a path under refs/). Then each of `scenes` that draws
+   * the thing its own way is brought onto the helper. In a look drawn already, on its own.
+   */
+  restyle?: { thing: string; change: string; from?: string; image?: string };
+  /**
    * Per scene id, the mock as drawn now at a few seconds into the scene; to connect a scene, the last frame of the
    * scene before it and its own first frame. JPEG or PNG data URLs.
    */
@@ -771,7 +779,7 @@ export interface Look2DJob {
   name: string;
   /** The library version it is drawn in, when it is a library look's. */
   library?: { look: string; version: string };
-  kind: 'try' | 'produce' | 'draw' | 'connect' | 'fix';
+  kind: 'try' | 'produce' | 'draw' | 'connect' | 'fix' | 'restyle';
   engine: ShotEngine;
   model: string;
   started: number;

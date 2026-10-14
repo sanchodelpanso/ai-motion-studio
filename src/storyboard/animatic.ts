@@ -635,6 +635,37 @@ export function styleAdditionPrompt({ doc, base, things, scenes, views, pictures
   ].filter(Boolean).join('\n\n');
 }
 
+/**
+ * Changing how the look draws one thing, for every scene at once: its helper in the style rewritten from what the
+ * creator asked, a scene's own drawing of it or a picture. Every scene that calls the helper is drawn by the new one,
+ * so its name, arguments and states stay as they are.
+ */
+export function restylePrompt({ doc, style, thing, helper, depiction, states, change, from, calls, pictures }: {
+  doc: StoryboardDoc; style: string; thing: string; helper: string; depiction?: string; states?: Record<string, string>;
+  change: string; from?: { label: string; code: string }; calls: string[]; pictures: number;
+}): string {
+  return [
+    `# ${doc.title}${doc.kicker ? ` · ${doc.kicker}` : ''}`,
+    `## The look's style\nEvery scene of the video runs on it. It draws ${thing} with ${helper}(), and every scene that shows ${thing} calls it.\n\`\`\`js\n${style}\n\`\`\``,
+    `## How the look draws ${thing} now\n${depiction ?? `As ${helper}() above draws it.`}${states && Object.keys(states).length ? `\nIts states:\n${Object.entries(states).map(([k, v]) => `- ${k}: ${v}`).join('\n')}` : ''}`,
+    `## What the creator wants changed, in every scene\n${change.trim()}`,
+    from ? `## ${from.label}, as drawn\nThe creator points to how this scene draws ${thing}. Take that drawing (its parts, proportions, detail and how it moves) into ${helper}(), so every scene draws ${thing} like this:\n\`\`\`js\n${from.code}\n\`\`\`` : '',
+    pictures ? `## Reference\nThe ${pictures === 1 ? 'picture attached shows' : `${pictures} pictures attached show`} what the creator means: draw ${thing} like it, in the look's own palette, line and texture.` : '',
+    calls.length ? `## How the scenes call it\nEvery one of these calls must still work and still draw ${thing} in the state, place and size it asks for:\n${calls.map(c => `- ${c}`).join('\n')}` : '',
+    `## Write it
+Reply with one \`\`\`js block, nothing else:
+- First line: \`// Depicts: ${thing} as <how the look draws it now, in one line>\`.
+- Then the whole new ${helper}(), with the same name and arguments: (c, x, y, sc = 1, o = {}) as it has now, every option and state it takes still taken. Draw around (x, y) at the same overall size, so no scene's layout moves.
+- Where it moves (dials turning, pistons, flow), take the scene's time as an option \`t\` (seconds), and draw a still frame when it is left out, so scenes that do not pass it still draw.
+- Any function or constant it needs of its own goes in the same block, with a name the style does not use yet, starting with ${helper}. Change nothing else in the style.
+- Use the style's P, LOOK and its drawing helpers (sline, markerFill, letter and the rest), so it sits in the look.`,
+  ].filter(Boolean).join('\n\n');
+}
+
+/** A scene that draws a thing its own way, brought onto the style's helper for it: everything else kept as drawn. */
+export const convergeChange = ({ thing, helper, functions }: { thing: string; helper: string; functions: string[] }) =>
+  `This scene draws ${thing} with code of its own${functions.length ? ` (most likely in ${functions.slice(0, 6).map(f => `${f}()`).join(', ')})` : ''} instead of the style's ${helper}(), which the look draws ${thing} with in every scene. Draw ${thing} with ${helper}() instead: in the same place, at the same size, in the same state and at the same moments, passing the scene's time as \`t\` where ${helper}() takes it. Remove the scene's own drawing of ${thing}, and any function only it used. Keep everything else exactly as it is drawn.`;
+
 /** The style request: the video's subject, colour language, look and recurring things. */
 export function stylePrompt({ doc, direction, current, pictures, restyle, reference, depict, directed, subjects }: StylePromptInput): string {
   const look = doc.look?.notes.trim(), spec = doc.look?.spec, own = !!restyle && ownColours(doc);

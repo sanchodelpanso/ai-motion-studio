@@ -335,3 +335,43 @@ test('each part of a run goes to its own model', async () => {
   assert.deepEqual(used.filter(u => u.addition).map(u => u.model), ['helpers-model']);
   assert.deepEqual([...new Set(used.filter(u => !u.addition).map(u => u.model))], ['scenes-model']);
 });
+
+test('changing a thing in the look rewrites its helper once, checked on every scene that calls it, then brings the scenes asked for onto it', async () => {
+  const OLD = 'function gadget(c, x, y, sc = 1, o = {}) {\n  c.fillRect(x, y, 10 * sc, 10 * sc);\n}';
+  await store.updateStoryboard(BOARD, d => ({
+    ...d!, entities: [...(d!.entities ?? []), { id: 'gadget', name: 'Gadget', means: 'a test thing' }],
+    looks2d: d!.looks2d!.map(l => l.id !== lookId ? l : {
+      ...l, style: `// Depicts: Gadget as a square\n${l.style}\n\n${OLD}\n`,
+      scenes: { ...l.scenes, 'memory-layout': { ...l.scenes['memory-layout'], code: l.scenes['memory-layout'].code.replace('function draw(c, s, d) {', 'function draw(c, s, d) {\n  gadget(c, 40, 40, 1, { state: \'on\' });') } },
+    }),
+  }));
+  const fresh = await store.readStoryboard(BOARD), was = fresh.looks2d!.find(l => l.id === lookId)!;
+  const own = was.scenes['two-lookups'].code;
+  const prompts: string[] = [];
+  const replies = [
+    // First a helper that breaks the scene calling it: sent back with what failed.
+    '```js\n// Depicts: Gadget as a round dial\nfunction gadget(c, x, y, sc = 1, o = {}) {\n  missingHelper(c);\n}\n```',
+    '```js\n// Depicts: Gadget as a round dial\nfunction gadget(c, x, y, sc = 1, o = {}) {\n  c.beginPath(); c.arc(x, y, 5 * sc, 0, Math.PI * 2); c.stroke();\n}\n```',
+    `\`\`\`js\n${own.replace('function draw(c, s, d) {', 'function draw(c, s, d) {\n  gadget(c, 60, 60);')}\n\`\`\``,
+  ];
+  const fake: ChatClient = { chat: async (req: ChatRequest) => { prompts.push(String(req.messages.at(-1)!.content)); return reply(replies.shift()!); } };
+  const started = await job.startLook2DJob({ doc: fresh, look: lookId, scenes: ['two-lookups'], restyle: { thing: 'gadget', change: 'Make it a round dial.' }, engine: 'ollama', model: 'fake', client: fake });
+  assert.equal(started.kind, 'restyle');
+  assert.deepEqual(started.plan, ['style', 'scenes']);
+  await ended();
+  assert.equal(job.look2DJobStatus(BOARD).last?.ok, true);
+  assert.match(prompts[0], /What the creator wants changed, in every scene\nMake it a round dial\./);
+  assert.match(prompts[0], /gadget\(c, 40, 40, 1, \{ state: 'on' \}\)/, 'the calls the scenes make are shown');
+  assert.match(prompts[1], /missingHelper/, 'the broken helper was sent back with what failed');
+  assert.match(prompts[2], /with code of its own[\s\S]*instead of the style's gadget\(\)/);
+  const look = (await store.readStoryboard(BOARD)).looks2d!.find(l => l.id === lookId)!;
+  assert.ok(look.style.includes('c.arc(x, y, 5 * sc') && !look.style.includes(OLD), 'the helper is replaced in place');
+  assert.ok(look.style.includes('// Depicts: Gadget as a round dial') && !look.style.includes('Gadget as a square'));
+  assert.equal(look.earlierStyles?.[0].style, was.style, 'the style it replaced is kept');
+  assert.equal(look.scenes['memory-layout'].code, was.scenes['memory-layout'].code, 'a scene calling the helper is not redrawn');
+  assert.match(look.scenes['two-lookups'].code, /gadget\(c, 60, 60\)/);
+
+  const back = (await job.restoreLook2DStyle(BOARD, lookId, 0)).looks2d!.find(l => l.id === lookId)!;
+  assert.equal(back.style, was.style);
+  assert.equal(back.earlierStyles?.[0].style, look.style, 'the style put back from is kept in turn');
+});
