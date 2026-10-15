@@ -1,5 +1,5 @@
 import type { BoardPreview } from './board-preview.ts';
-import type { CandidatePatch, ExtractRequest, ObjectLibrary, ObjectProposal, ObjectReview, ObjectsJob, ObjectsRequest, ObjectsStatus, ReviseRequest } from './canvas-objects.ts';
+import type { CandidatePatch, ExtractRequest, HelpersRequest, ObjectLibrary, ObjectProposal, ObjectReview, ObjectsJob, ObjectsRequest, ObjectsStatus, ReviseRequest } from './canvas-objects.ts';
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
 import type { AssetChange, AssetFindRequest, AssetJob, AssetProposeRequest, AssetStatus, AssetVectorRequest } from './assets.ts';
 import type { Spend } from '../agents/spend.ts';
@@ -179,6 +179,12 @@ export const objectsApi = {
   review: (board: string, look: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review?look=${encodeURIComponent(look)}`).then(r => json<{ review: ObjectReview | null }>(r)).then(r => r.review),
   /** The creator's review and the page's measure of the candidates; the review as it is now. */
   patchReview: (board: string, look: string, candidates: CandidatePatch[]) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review`, send('POST', { look, candidates })).then(r => json<{ review: ObjectReview }>(r)).then(r => r.review),
+  /** Delete things' helpers from the look's style (with what only they used). */
+  removeThings: (board: string, look: string, things: string[]) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/things-remove`, send('POST', { look, things })).then(r => json<StoryboardDoc>(r)),
+  /** Write things' helpers from their depictions: a run, followed through status. */
+  writeThings: (board: string, request: HelpersRequest) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/things-write`, send('POST', request)).then(r => json<ObjectsJob>(r)),
+  /** Merge candidates into the first: pieces of one thing in its scene, the same object in others. */
+  mergeCandidates: (board: string, look: string, into: string, from: string[]) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review`, send('POST', { look, merge: { into, from } })).then(r => json<{ review: ObjectReview }>(r)).then(r => r.review),
   clearReview: (board: string, look: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review`, send('POST', { look, clear: true })).then(r => json<unknown>(r)),
   cancel: (board: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/cancel`, send('POST', {})).then(r => json<{ ok: boolean }>(r)),
   /** One object revised from a note: proposed, not kept. */
@@ -641,6 +647,9 @@ export const look2dApi = {
   restore: (name: string, look: string, scene: string, index = 0) => fetch(board(name, 'look2d/restore'), send('POST', { look, scene, index })).then(r => json<StoryboardDoc>(r)),
   /** Put back one of the look's earlier styles (0: the one before the last thing drawn anew in it). */
   restoreStyle: (name: string, look: string, index = 0) => fetch(board(name, 'look2d/restore-style'), send('POST', { look, index })).then(r => json<StoryboardDoc>(r)),
+  /** Clear scenes from the look, to be drawn from scratch: their drawings are set aside, to put back. */
+  clear: (name: string, look: string, scenes: string[]) => fetch(board(name, 'look2d/clear'), send('POST', { look, scenes })).then(r => json<StoryboardDoc>(r)),
+  putBackCleared: (name: string, look: string, scene: string) => fetch(board(name, 'look2d/put-back-cleared'), send('POST', { look, scene })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** Thumbnails drawn from a prompt in one of the video's 2D looks. */
@@ -777,6 +786,21 @@ export interface Look2DRequest {
    * the thing its own way is brought onto the helper. In a look drawn already, on its own.
    */
   restyle?: { thing: string; change: string; from?: string; image?: string };
+  /**
+   * Stage `scenes` anew in a look drawn already: the visual director writes their direction again (with `note`, and
+   * the rest of the direction kept as it is), then they are drawn from it and the cuts carrying something over are
+   * connected. The staging a drawing was drawn from goes with it, to put back together.
+   */
+  restage?: {
+    note?: string;
+    /** Of `scenes`, the ones to draw once staged anew; the rest keep their drawing until drawn again. Left out, all of them. */
+    draw?: string[];
+    /**
+     * Change only what `note` asks: the director is shown each scene's staging as it is and keeps the rest of it, and a
+     * scene drawn already is revised from its code rather than drawn from scratch.
+     */
+    revise?: boolean;
+  };
   /**
    * Per scene id, the mock as drawn now at a few seconds into the scene; to connect a scene, the last frame of the
    * scene before it and its own first frame. JPEG or PNG data URLs.

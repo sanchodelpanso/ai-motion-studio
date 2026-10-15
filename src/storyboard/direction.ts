@@ -60,6 +60,10 @@ export interface DirectionScope {
    * every thing of the video.
    */
   things?: string[];
+  /** What the creator asks of the scenes being staged anew. */
+  note?: string;
+  /** Per scene staged anew, its staging as it is: kept except where the note asks for a change. */
+  before?: Record<string, SceneDirection>;
 }
 
 /** The look as the director reads it. */
@@ -127,6 +131,7 @@ View: ${shot.view}. Opens: ${shot.opens} Closes: ${shot.closes}${shot.carries?.l
       beats.length && `Beats:\n${beats.map(([t, what, a], k) => `  ${k}. ${t.toFixed(1)} s ${what}${a?.attend ? ` (eye on: ${a.attend})` : ''}`).join('\n')}`,
       s.type?.length && `Words on screen:\n${s.type.map(([t, what]) => `  - ${t.toFixed(1)} s "${what}"`).join('\n')}`,
       s.keep?.length && `Must keep:\n${s.keep.map(k => `  - ${k}`).join('\n')}`,
+      scope?.before?.[s.id] && `Staged as it is (keep it, changing only what the creator asks):\n${JSON.stringify((({ hash: _, ...x }) => x)(scope.before[s.id]))}`,
     ].filter(Boolean).join('\n');
   };
   return [
@@ -143,6 +148,7 @@ View: ${shot.view}. Opens: ${shot.opens} Closes: ${shot.closes}${shot.carries?.l
     look.subjects?.count ? subjectSection(look.subjects, look.pictures) : '',
     fixed ? `## Decided already (keep it: depict every thing this way)\n${vocabularyLines(doc, fixed).map(l => `- ${l}`).join('\n')}${fixed.continuity.length ? `\nContinuity:\n${fixed.continuity.map(c => `- ${c}`).join('\n')}` : ''}` : '',
     `## The scenes\n${doc.scenes.map((_, i) => scene(i)).join('\n\n')}`,
+    scope?.note?.trim() ? `## What the creator asks of these scenes\n${scope.note.trim()}\nStage them to do this. It never changes the narration, the beats, their times or the words on screen. A thing decided already keeps its depiction: where the note asks to show it otherwise, choose the view, framing and staging that serve the note within that depiction (a close-up on the part that matters, say).` : '',
     scope ? `## Direct only these scenes\n${asked.map(s => `"${s.id}"`).join(', ')}. ${fixed ? 'Their neighbours that are directed already stay as they are: open and close on what they close and open on.' : 'The others are directed later, from this reply: decide the continuity for the whole video; the other things are depicted when their scenes are.'}` : '',
     scope?.reply === false ? '' : `## Reply\n${directionReplySchema(doc, scope)}`,
   ].filter(Boolean).join('\n\n');

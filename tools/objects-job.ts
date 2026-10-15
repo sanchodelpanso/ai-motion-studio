@@ -13,10 +13,10 @@ import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';
 import type { ClaudeEffort } from '../src/agents/claude.ts';
 import type { CodexEffort } from '../src/agents/codex.ts';
-import { ANIMATIC_KIT, extractCode, repairCodePrompt, transitionOf } from '../src/storyboard/animatic.ts';
+import { ANIMATIC_KIT, extractCode, transitionOf } from '../src/storyboard/animatic.ts';
 import {
-  MAX_OBJECT_CODE, OBJECTS_SYSTEM, analyzePrompt, definedIn, isObjectName, paramsOf, pieceOf, placementProblem, readCandidates, readFound, revisePrompt, rewritePrompt, specimenCode, withObjects, withoutObjects, writePrompt,
-  type Bounds, type Candidate, type CandidatePatch, type CanvasObject, type ExtractRequest, type Found, type ObjectLibrary, type ObjectProposal, type ObjectReview, type ObjectsDone, type ObjectsJob, type ObjectsRequest, type ReviseRequest, type WriteItem,
+  MAX_OBJECT_CODE, OBJECTS_SYSTEM, analyzePrompt, objectCodeProblem, functionSource, stylePrompt, topLevel, videoHelpers, applyEdits, rewriteRepairPrompt, definedIn, paramsOf, pieceOf, placementProblem, readCandidates, readFound, revisePrompt, rewritePrompt, specimenCode, withObjects, withoutObjects, writePrompt,
+  type Bounds, type Candidate, type CandidatePatch, type HelpersRequest, type Placement, type CanvasObject, type ExtractRequest, type Found, type ObjectLibrary, type ObjectProposal, type ObjectReview, type ObjectsDone, type ObjectsJob, type ObjectsRequest, type ReviseRequest, type WriteItem,
 } from '../src/storyboard/canvas-objects.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { beatsOf, durationOf, earlierDrawings, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
@@ -30,6 +30,10 @@ import { explainFailure } from './limits.ts';
 import { look2DJobStatus } from './look2d-job.ts';
 import { DATA_ROOT, RENDERS_DIR } from './scene-store.ts';
 import { readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
+import { readLibraryLook, versionOf } from './look-library-store.ts';
+import { callsHelper } from '../src/storyboard/look-helpers.ts';
+import { helperNameFor, helperPrompt, lookThings, placeHelper, removeHelpers, stateSpecimen, statePrompt, thingSpecimen } from '../src/storyboard/look-things.ts';
+import { callLines } from '../src/storyboard/look-helpers.ts';
 
 export const OBJECTS_DIR = path.join(DATA_ROOT, 'library', 'objects');
 /** Replies sent back with what failed before a piece is given up on. */
@@ -44,7 +48,7 @@ const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slic
 const LOOK_NAME = /^[a-z0-9][a-z0-9-]{0,80}$/;
 
 function clientFor(engine: ObjectsRequest['engine'], effort?: string): ChatClient {
-  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
+  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, false);
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, false);
   if (engine === 'gemini') return new NodeGeminiClient(false);
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
@@ -116,35 +120,29 @@ function changeReview(board: string, look: string, change: (was: ObjectReview | 
 export const clearReview = (board: string, look: string) => changeReview(board, look, () => null).then(() => undefined);
 
 const STATUSES = ['proposed', 'approved', 'discarded'];
-const isBounds = (v: unknown): v is Bounds => Array.isArray(v) && v.length === 4 && v.every(n => typeof n === 'number' && Number.isFinite(n) && n >= -0.01 && n <= 1.01);
+const isBounds = (v: unknown): v is Bounds => Array.isArray(v) && v.length === 4 && v.every(n => typeof n === 'number' && Number.isFinite(n) && n >= -1.01 && n <= 2.01);
 
 /** What the page changed of the candidates: their status, where their code is, and where it draws. Checked against the scenes as they are. */
 export async function patchReview(board: string, lookId: string, patches: CandidatePatch[]): Promise<ObjectReview> {
   const doc = await readStoryboard(board), look = doc.looks2d?.find(l => l.id === lookId);
   if (!look) throw fail(404, 'That look is gone from this storyboard. Reload the page.');
-  // A name is an object of the library already (then the candidate is that object), or a new one the kit and style do not use.
-  const inLibrary = new Set((await readObjects(look.library?.look ?? '')).objects.map(o => o.name)), used = new Set([...definedIn(ANIMATIC_KIT), ...definedIn(look.style)]);
   const next = await changeReview(board, lookId, was => {
     if (!was) throw fail(404, 'There is nothing to review: analyze the scenes first.');
     return { ...was, candidates: was.candidates.map(c => {
       const p = patches.find(x => x?.id === c.id);
       if (!p) return c;
       const out: Candidate = { ...c };
-      if (p.name !== undefined) {
-        if (!isObjectName(String(p.name))) throw fail(400, `"${p.name}" is not a camelCase name.`);
-        if (inLibrary.has(p.name)) { out.name = p.name; out.reuse = p.name; }
-        else if (used.has(p.name)) throw fail(400, `"${p.name}" is a name the kit or the look's style has taken.`);
-        else { out.name = p.name; delete out.reuse; }
-      }
       if (p.status !== undefined) { if (!STATUSES.includes(p.status)) throw fail(400, `Unknown status "${p.status}".`); out.status = p.status; }
       if (p.at !== undefined) {
         const bad = placementProblem(p.at, look.scenes[c.scene]?.code ?? '', look.style);
         if (bad) throw fail(400, `${c.name}: ${bad}`);
         out.at = p.at.fn !== undefined ? { fn: p.at.fn } : { lines: [p.at.lines![0], p.at.lines![1]] };
+        // Moved onto one drawing call, it is that call alone.
+        delete out.also;
       }
       if (p.bounds !== undefined) {
         const entries = Object.entries(p.bounds ?? {});
-        if (entries.length > 12 || !entries.every(([t, b]) => Number.isFinite(Number(t)) && isBounds(b))) throw fail(400, `${c.name}: bounds are x, y, width, height as fractions of the frame, by time.`);
+        if (entries.length > 12 || !entries.every(([t, b]) => Number.isFinite(Number(t)) && isBounds(b))) throw fail(400, `${c.name}: bounds are x, y, width, height as fractions of the frame (a frame beyond each edge at most), by time.`);
         if (entries.length) out.bounds = Object.fromEntries(entries.map(([t, b]) => [t, b.map(n => Math.round(n * 1e5) / 1e5) as Bounds])); else delete out.bounds;
       }
       if (p.problem !== undefined) { if (p.problem) out.problem = String(p.problem).slice(0, 200); else delete out.problem; }
@@ -152,6 +150,53 @@ export async function patchReview(board: string, lookId: string, patches: Candid
     }) };
   });
   return next!;
+}
+
+/**
+ * Merge candidates into one. In the same scene, its code takes theirs as pieces of the same thing and its boxes cover
+ * theirs; in another scene, theirs takes its name and meaning, so they are written as one object.
+ */
+export async function mergeCandidates(board: string, lookId: string, into: string, from: string[]): Promise<ObjectReview> {
+  const next = await changeReview(board, lookId, was => {
+    if (!was) throw fail(404, 'There is nothing to review: analyze the scenes first.');
+    const target = was.candidates.find(c => c.id === into), others = was.candidates.filter(c => from.includes(c.id) && c.id !== into);
+    if (!target || !others.length) throw fail(400, 'Pick the candidates to merge: two at least.');
+    const same = (a: Placement, b: Placement) => JSON.stringify(a) === JSON.stringify(b);
+    const merged: Candidate = { ...target };
+    for (const o of others.filter(o => o.scene === target.scene)) {
+      const parts = [...(merged.also ?? [])];
+      for (const p of [o.at, ...(o.also ?? [])]) if (!same(p, merged.at) && !parts.some(q => same(p, q))) parts.push(p);
+      if (parts.length) merged.also = parts;
+      const times = new Set([...Object.keys(merged.bounds ?? {}), ...Object.keys(o.bounds ?? {})]);
+      const bounds = Object.fromEntries([...times].map(t => {
+        const a = merged.bounds?.[t], b = o.bounds?.[t];
+        if (!a || !b) return [t, (a ?? b)!];
+        const x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]);
+        return [t, [x, y, Math.max(a[0] + a[2], b[0] + b[2]) - x, Math.max(a[1] + a[3], b[1] + b[3]) - y] as Bounds];
+      }));
+      if (times.size) { merged.bounds = bounds; delete merged.problem; }
+      if (o.status === 'approved') merged.status = 'approved';
+    }
+    return { ...was, candidates: was.candidates.flatMap(c => c.id === into ? [merged]
+      : !others.includes(c) ? [c]
+      : c.scene === target.scene ? []
+      : [(({ reuse: _, ...rest }) => ({ ...rest, name: target.name, means: target.means, ...(target.reuse && { reuse: target.reuse }) }))(c)]) };
+  });
+  return next!;
+}
+
+/** The effort a scene rewrite runs at: a step below the one chosen for writing the objects. */
+export const rewriteEffort = (effort = 'medium') => effort === 'high' || effort === 'xhigh' ? 'medium' : 'low';
+
+/**
+ * What every board drawn in a library look has in its style: the top-level names of that look version's style. The
+ * rest of a board's style was written for its video. Empty when the version has no style to read.
+ */
+async function baseNames(library: { look: string; version: string }): Promise<Set<string>> {
+  try {
+    const v = versionOf(await readLibraryLook(library.look), library.version) as { sketch?: { style?: string } };
+    return new Set(topLevel(v.sketch?.style ?? '').map(t => t.name));
+  } catch { return new Set(); }
 }
 
 interface Live extends ObjectsJob { controller: AbortController }
@@ -174,7 +219,7 @@ export const objectsBusy = (board: string, look: string) => jobs.get(board)?.loo
 
 type LookOf = NonNullable<StoryboardDoc['looks2d']>[number];
 /** What a run is given: the board as it was read, its look, and the means to log, ask the model and stop. */
-interface Run { doc: StoryboardDoc; look: LookOf; libraryLook: string; current: Live; signal: AbortSignal; say(text: string, tone?: 'ok' | 'warn' | 'error'): void; chat(messages: ChatMessage[], numPredict: number): Promise<string> }
+interface Run { doc: StoryboardDoc; look: LookOf; libraryLook: string; current: Live; signal: AbortSignal; say(text: string, tone?: 'ok' | 'warn' | 'error'): void; chat(messages: ChatMessage[], numPredict: number, step?: 'think' | 'edit'): Promise<string> }
 
 /** The look a run is for, checked: a canvas look drawn from a library look, not being drawn right now. */
 async function lookFor(board: string, lookId: string) {
@@ -188,14 +233,14 @@ async function lookFor(board: string, lookId: string) {
 }
 
 /** Start a run: it is the board's one until it ends, and its outcome is kept as the last. */
-function launch(kind: 'analyze' | 'extract', board: string, { doc, look, libraryLook }: Awaited<ReturnType<typeof lookFor>>, scenes: string[], input: ObjectsRequest | ExtractRequest, client: ChatClient, what: string, work: (r: Run) => Promise<void>): ObjectsJob {
+function launch(kind: 'analyze' | 'extract' | 'helpers', board: string, { doc, look, libraryLook }: Awaited<ReturnType<typeof lookFor>>, scenes: string[], input: ObjectsRequest | ExtractRequest, client: ChatClient, what: string, work: (r: Run) => Promise<void>, rewriter: ChatClient = client): ObjectsJob {
   const current: Live = { id: newId(), board, look: look.id, started: Date.now(), kind, phase: kind === 'analyze' ? 'analyze' : 'write', scenes, found: [], done: [], failed: [], log: [], controller: new AbortController() };
   jobs.set(board, current);
   lasts.delete(board);
   const signal = current.controller.signal;
   const say = (text: string, tone?: 'ok' | 'warn' | 'error') => { current.log = [...current.log, { at: Date.now(), text, ...(tone && { tone }) }].slice(-LOG_LINES); };
-  const chat = async (messages: ChatMessage[], numPredict: number) => {
-    const reply = await client.chat({ model: input.model, messages, signal, temperature: 0.2, numCtx: 131_072, numPredict });
+  const chat = async (messages: ChatMessage[], numPredict: number, step: 'think' | 'edit' = 'think') => {
+    const reply = await (step === 'edit' ? rewriter : client).chat({ model: input.model, messages, signal, temperature: 0.2, numCtx: 131_072, numPredict });
     current.cost = (current.cost ?? 0) + (reply.cost ?? 0);
     return reply.content;
   };
@@ -225,19 +270,21 @@ function batched(ids: string[], size: (id: string) => number): string[][] {
  */
 export async function startAnalyzeJob(board: string, input: ObjectsRequest, client: ChatClient = clientFor(input.engine, input.effort)): Promise<ObjectsJob> {
   const ready = await lookFor(board, input.look), { doc, look, libraryLook } = ready;
+  if (input.from === 'style') return analyzeStyle(board, ready, input, client);
   const scenes = doc.scenes.filter(s => input.scenes.includes(s.id) && look.scenes[s.id]?.code.trim()).map(s => s.id);
   if (!scenes.length) throw fail(400, 'Pick scenes drawn in this look.');
   return launch('analyze', board, ready, scenes, input, client, `Reading ${scenes.length} scene${scenes.length === 1 ? '' : 's'} for objects`, async ({ current, say, chat, signal }) => {
     const lib = await readObjects(libraryLook), base = look.style, styleNames = [...new Set([...definedIn(ANIMATIC_KIT), ...definedIn(base)])];
     const taken = new Set([...styleNames, ...lib.objects.map(o => o.name)]), inLibrary = new Set(lib.objects.map(o => o.name));
     const sources = Object.fromEntries(scenes.map(id => [id, { code: look.scenes[id].code, style: base }]));
+    const own = await baseNames(look.library!);
     const batches = batched(scenes, id => look.scenes[id].code.length), named: Candidate[] = [];
     for (const [k, batch] of batches.entries()) {
       say(`Reading ${batch.length} scene${batch.length === 1 ? '' : 's'} for objects${batches.length > 1 ? ` (part ${k + 1} of ${batches.length})` : ''}…`);
       let messages: ChatMessage[] = [{ role: 'system', content: OBJECTS_SYSTEM }, { role: 'user', content: analyzePrompt({
         lookName: look.name, notes: look.notes, styleNames, library: lib.objects,
         entities: (doc.entities ?? []).map(e => ({ id: e.id, name: e.name, means: e.means })),
-        scenes: batch.map(id => ({ id, title: doc.scenes.find(s => s.id === id)!.title, code: look.scenes[id].code, style: base })),
+        scenes: batch.map(id => ({ id, title: doc.scenes.find(s => s.id === id)!.title, code: look.scenes[id].code, style: base, helpers: videoHelpers(look.scenes[id].code, base, own) })),
       }) }];
       for (let attempt = 0; ; attempt++) {
         const content = await chat(messages, 16_000);
@@ -263,10 +310,55 @@ export async function startAnalyzeJob(board: string, input: ObjectsRequest, clie
 }
 
 /**
+ * Step one, from the style: the helpers written into the board's style for this video (not the look's base style,
+ * not library objects) that scenes call, read for the things they draw. Each candidate is shown in the first scene
+ * that calls its helper; extracted, the helper hands its calls to the object, and no scene is rewritten.
+ */
+async function analyzeStyle(board: string, ready: Awaited<ReturnType<typeof lookFor>>, input: ObjectsRequest, client: ChatClient): Promise<ObjectsJob> {
+  const { doc, look, libraryLook } = ready;
+  const own = await baseNames(look.library!), drawn = doc.scenes.filter(s => look.scenes[s.id]?.code.trim()).map(s => s.id);
+  const callers = (name: string) => drawn.filter(id => new RegExp(`(^|[^\\w.$])${name}\\s*\\(`).test(look.scenes[id].code));
+  const helpers = videoHelpers(drawn.map(id => look.scenes[id].code).join('\n'), look.style, own, 4000).map(h => ({ ...h, callers: callers(h.name) })).filter(h => h.callers.length);
+  if (!helpers.length) throw fail(400, 'The style has no helpers of its own that the scenes call: nothing to read.');
+  const scenes = drawn.filter(id => helpers.some(h => h.callers.includes(id)));
+  return launch('analyze', board, ready, scenes, input, client, `Reading the style's ${helpers.length} own helpers for objects`, async ({ current, say, chat }) => {
+    const lib = await readObjects(libraryLook), styleNames = [...new Set([...definedIn(ANIMATIC_KIT), ...definedIn(look.style)])];
+    const taken = new Set([...styleNames, ...lib.objects.map(o => o.name)]), inLibrary = new Set(lib.objects.map(o => o.name));
+    say(`Reading the ${helpers.length} helpers written into the style for this video…`);
+    let messages: ChatMessage[] = [{ role: 'system', content: OBJECTS_SYSTEM }, { role: 'user', content: stylePrompt({
+      lookName: look.name, notes: look.notes, styleNames, library: lib.objects,
+      entities: (doc.entities ?? []).map(e => ({ id: e.id, name: e.name, means: e.means })),
+      helpers: helpers.map(h => ({ name: h.name, code: h.code, scenes: h.callers.length })),
+    }) }];
+    let named: Candidate[] = [];
+    for (let attempt = 0; ; attempt++) {
+      const content = await chat(messages, 16_000);
+      let broken = '', list: Record<string, unknown>[] = [];
+      try { const raw = (extractJson(content) as { candidates?: unknown })?.candidates; if (Array.isArray(raw)) list = raw as Record<string, unknown>[]; else broken = 'The reply has no "candidates" list.'; }
+      catch (e) { broken = `The reply is not JSON: ${(e as Error).message}`; }
+      if (!broken || attempt >= REPAIRS) {
+        // Each in the first scene that calls its helper, pointing at it.
+        const read = readCandidates({ candidates: list.map(x => ({ ...x, scene: helpers.find(h => h.name === x.helper)?.callers[0] ?? '', at: { fn: String(x.helper ?? '') } })) },
+          { scenes: Object.fromEntries(scenes.map(id => [id, { code: look.scenes[id].code, style: look.style }])), taken, library: inLibrary });
+        named = read.candidates;
+        if (named.length) say(`Named ${named.map(c => `${c.name} (${c.at.fn})`).join(', ')}.`, 'ok');
+        if (broken || read.dropped.length) say(`Left out: ${broken || read.dropped.slice(0, 3).join(' ')}`, 'warn');
+        break;
+      }
+      messages = [...messages, { role: 'assistant', content }, { role: 'user', content: `That could not be used: ${broken}\n\nReply with the whole JSON object again.` }];
+    }
+    const candidates = named.map((c, i) => ({ ...c, id: `c${i + 1}` }));
+    await changeReview(board, look.id, () => ({ board, look: look.id, run: current.id, at: Date.now(), scenes, sceneAt: Object.fromEntries(scenes.map(id => [id, look.scenes[id].at])), candidates }));
+    current.found = [...new Set(candidates.map(c => c.name))];
+    say(candidates.length ? `${candidates.length} object${candidates.length === 1 ? '' : 's'} in the style to review: nothing is written to the library until you approve them.` : 'No helper of the style draws an object.', candidates.length ? 'ok' : 'warn');
+  });
+}
+
+/**
  * Step two: the approved candidates become library objects, and the scenes that draw them call them. A candidate that
  * is an object the library has already costs no object, only the rewrite of its scene.
  */
-export async function startExtractJob(board: string, input: ExtractRequest, client: ChatClient = clientFor(input.engine, input.effort)): Promise<ObjectsJob> {
+export async function startExtractJob(board: string, input: ExtractRequest, client?: ChatClient): Promise<ObjectsJob> {
   const ready = await lookFor(board, input.look), { doc, look, libraryLook } = ready;
   const review = await readReview(board, look.id);
   if (!review) throw fail(409, 'Analyze the scenes first, and approve what to lift out.');
@@ -274,26 +366,34 @@ export async function startExtractJob(board: string, input: ExtractRequest, clie
   if (!approved.length) throw fail(400, 'Approve at least one object.');
   // What was read of a scene that has been drawn again since no longer says where its code is.
   const stale = new Set(approved.filter(c => !look.scenes[c.scene] || look.scenes[c.scene].at !== review.sceneAt[c.scene]).map(c => c.scene));
-  const use = approved.filter(c => !stale.has(c.scene) && !placementProblem(c.at, look.scenes[c.scene].code, look.style));
+  const use = approved.filter(c => !stale.has(c.scene) && [c.at, ...(c.also ?? [])].every(p => !placementProblem(p, look.scenes[c.scene].code, look.style)));
   if (!use.length) throw fail(409, 'The scenes were drawn again since they were read: analyze them again.');
   const scenes = doc.scenes.filter(s => use.some(c => c.scene === s.id)).map(s => s.id);
-  return launch('extract', board, ready, scenes, input, client, `Lifting ${[...new Set(use.map(c => c.name))].length} objects out of ${scenes.length} scene${scenes.length === 1 ? '' : 's'} into the library`, async ({ current, say, chat, signal }) => {
+  // Writing the objects takes the effort chosen; rewriting scenes to call them is mechanical, and runs a step lower.
+  const writer = client ?? clientFor(input.engine, input.effort), rewriter = client ?? clientFor(input.engine, rewriteEffort(input.effort));
+  return launch('extract', board, ready, scenes, input, writer, `Lifting ${[...new Set(use.map(c => c.name))].length} objects out of ${scenes.length} scene${scenes.length === 1 ? '' : 's'} into the library`, async ({ current, say, chat, signal }) => {
     const lib = await readObjects(libraryLook);
     const base = look.style, styleNames = [...new Set([...definedIn(ANIMATIC_KIT), ...definedIn(base)])];
     const taken = new Set([...styleNames, ...lib.objects.map(o => o.name)]), existing = new Set(lib.objects.map(o => o.name));
     const scn = (id: string) => `SC ${String(doc.scenes.findIndex(s => s.id === id) + 1).padStart(2, '0')}`;
+    const own = await baseNames(look.library!);
     // A scene with its own function of that name draws it itself, whatever it calls.
     const calls = (code: string, name: string) => new RegExp(`(^|[^\\w.$])${name}\\s*\\(`).test(code) && !new RegExp(`function\\s+${name}\\s*\\(`).test(code);
     for (const id of stale) say(`${scn(id)} was drawn again since it was read: its candidates are left in the review.`, 'warn');
 
     // Library objects the scenes still draw by hand, and objects still to write.
     const reused = new Map<string, Set<string>>(), items = new Map<string, WriteItem>(), uses = new Map<string, Set<string>>();
+    // A candidate that is a helper of the style: the helper will hand its calls to the object, no scene is rewritten.
+    const plain = withoutObjects(base), hands = new Map<string, string>(), handScenes = new Map<string, string[]>();
+    const drawnCalling = (name: string) => doc.scenes.filter(s => look.scenes[s.id]?.code.trim() && calls(look.scenes[s.id].code, name)).map(s => s.id);
     for (const c of use) {
       const code = look.scenes[c.scene].code;
       if (existing.has(c.name)) { if (!calls(code, c.name)) reused.set(c.name, new Set([...(reused.get(c.name) ?? []), c.scene])); continue; }
       const item = items.get(c.name) ?? { name: c.name, means: c.means, pieces: [] };
-      item.pieces.push(pieceOf(c, doc.scenes.find(s => s.id === c.scene)!.title, code, base));
+      const helper = c.at.fn && !c.also?.length && !functionSource(code, c.at.fn) && functionSource(plain, c.at.fn) ? c.at.fn : undefined;
+      for (const at of [c.at, ...(c.also ?? [])]) item.pieces.push({ ...pieceOf({ scene: c.scene, at }, doc.scenes.find(s => s.id === c.scene)!.title, code, base, own), ...(helper && { hands: paramsOf(plain, helper) }) });
       items.set(c.name, item);
+      if (helper) { hands.set(c.name, helper); handScenes.set(c.name, drawnCalling(helper)); continue; }
       uses.set(c.name, new Set([...(uses.get(c.name) ?? []), c.scene]));
     }
     if (reused.size) say(`Still drawn by hand: ${[...reused].map(([n, ids]) => `${n} in ${[...ids].map(scn).join(', ')}`).join('; ')}.`);
@@ -315,7 +415,7 @@ export async function startExtractJob(board: string, input: ExtractRequest, clie
         // Each one must compile on the style with the others and draw on its own with its defaults.
         const good: CanvasObject[] = [];
         for (const f of found) {
-          const object: CanvasObject = { ...f.object, from: { board, look: look.id, scenes: [...(uses.get(f.object.name) ?? [])] }, at: Date.now() };
+          const object: CanvasObject = { ...f.object, from: { board, look: look.id, scenes: [...(uses.get(f.object.name) ?? handScenes.get(f.object.name) ?? [])] }, at: Date.now() };
           const style = withObjects(base, [...lib.objects, ...kept, ...good, object]);
           const { errors } = checkAnimaticCode(style, specimenCode(f.object.name), 'cut', 1, [0, 1]);
           if (errors.length) problems.push(`${f.object.name} does not draw on its own: ${errors.slice(0, 2).join(' ')}`); else good.push(object);
@@ -338,13 +438,41 @@ export async function startExtractJob(board: string, input: ExtractRequest, clie
       say(`${kept.length} object${kept.length === 1 ? '' : 's'} saved to the library look ${libraryLook}.`, 'ok');
     }
     const synced = await syncObjects(board, look.id, [...kept.map(o => o.name), ...reused.keys()]);
-    const style = synced.looks2d!.find(l => l.id === look.id)!.style;
+    let style = synced.looks2d!.find(l => l.id === look.id)!.style;
+
+    // Each helper of the style written as an object hands its calls to it: kept only if every scene calling it still runs.
+    const handed: string[] = [], before = style;
+    for (const o of kept) {
+      const helper = hands.get(o.name), src = helper && functionSource(withoutObjects(style), helper);
+      if (!helper || !src) continue;
+      const next = style.replace(src, `function ${helper}(...a) { return ${o.name}(...a); } // handed to the library object ${o.name}`);
+      const callers = handScenes.get(o.name) ?? [];
+      const problems = callers.flatMap(id => {
+        const sc = doc.scenes.find(s => s.id === id)!, d = durationOf(sc), transition = transitionOf(sc, look.staging === 'free' ? look.direction?.scenes[id] : undefined);
+        return checkAnimaticCode(next, look.scenes[id].code, transition, d, probeTimes(d, beatsOf(sc).map(([t]) => t))).errors.slice(0, 1).map(e => `${scn(id)}: ${e}`);
+      });
+      if (problems.length) { say(`${helper}() keeps its own drawing: with ${o.name} in its place, ${problems[0].slice(0, 200)}`, 'warn'); continue; }
+      style = next; handed.push(o.name);
+      say(`${helper}() now draws with ${o.name}: the ${callers.length} scene${callers.length === 1 ? '' : 's'} calling it still run, unchanged.`, 'ok');
+    }
+    if (style !== before) {
+      let moved = false;
+      await updateStoryboard(board, b => {
+        if (!b) throw new Error(`The storyboard "${board}" is gone.`);
+        return { ...b, looks2d: b.looks2d!.map(l => {
+          if (l.id !== look.id) return l;
+          if (l.style !== before) { moved = true; return l; }
+          return { ...l, style, earlierStyles: [{ style: before, at: Date.now(), thing: 'objects', change: `Handed ${handed.map(n => `${hands.get(n)}() to ${n}`).join(', ')} in the library` }, ...(l.earlierStyles ?? [])].slice(0, 8) };
+        }) };
+      });
+      if (moved) { say('The style changed meanwhile: its helpers keep their own drawing.', 'warn'); handed.length = 0; style = before; }
+    }
 
     // Phase two: each scene that draws one, rewritten to call it.
     current.phase = 'rewrite';
     const all = [...lib.objects, ...kept];
     const todo = scenes.filter(id => kept.some(o => uses.get(o.name)?.has(id)) || [...reused.values()].some(ids => ids.has(id)));
-    for (const id of scenes.filter(s => !todo.includes(s))) say(`${scn(id)} draws none of them: left as it is.`);
+    for (const id of scenes.filter(s => !todo.includes(s) && !use.some(c => c.scene === s && hands.has(c.name)))) say(`${scn(id)} draws none of them: left as it is.`);
     const queue = [...todo];
     const one = async (id: string) => {
       const index = doc.scenes.findIndex(s => s.id === id), scene = doc.scenes[index], was = look.scenes[id], d = durationOf(scene);
@@ -352,9 +480,25 @@ export async function startExtractJob(board: string, input: ExtractRequest, clie
       const transition = transitionOf(scene, look.staging === 'free' ? look.direction?.scenes[id] : undefined);
       let messages: ChatMessage[] = [{ role: 'system', content: OBJECTS_SYSTEM }, { role: 'user', content: rewritePrompt({ title: scene.title, code: was.code, objects }) }];
       for (let attempt = 0; ; attempt++) {
-        const content = await chat(messages, Math.max(12_000, Math.ceil(was.code.length / 2)));
-        const code = extractCode(content);
-        const { errors, warnings } = code ? checkAnimaticCode(style, code, transition, d, probeTimes(d, beatsOf(scene).map(([t]) => t))) : { errors: ['The reply has no code in it.'], warnings: [] };
+        const content = await chat(messages, 16_000, 'edit');
+        // The model found no object reproduces the scene's drawing: the scene keeps its code, and says why.
+        const none = /^\s*(?:`{3}\w*\s*)?NO CHANGES\b[\s:.-]*([\s\S]*)/i.exec(content);
+        if (none) throw new Error(`Left as it is: no object draws it as the scene does. ${none[1].trim().split('\n')[0].slice(0, 300)}`);
+        // Edits to the scene as it was; a reply that is the whole scene is taken as it is.
+        const edited = applyEdits(was.code, content);
+        if (edited?.problems.length) {
+          if (attempt >= REPAIRS) throw new Error(edited.problems.slice(0, 2).join(' '));
+          messages = [...messages, { role: 'assistant', content }, { role: 'user', content: rewriteRepairPrompt(edited.problems) }];
+          continue;
+        }
+        // No edits, and not a whole scene either: what came back was neither, so it is told the format again.
+        if (!edited && !/\bfunction\s+draw\s*\(/.test(extractCode(content))) {
+          if (attempt >= REPAIRS) throw new Error(`The reply had no edit blocks in it (it began: ${JSON.stringify(content.trim().slice(0, 120))}).`);
+          messages = [...messages, { role: 'assistant', content }, { role: 'user', content: rewriteRepairPrompt(['The reply has no edit blocks in it. Write each change as <<<<<<< SEARCH, the lines, =======, the new lines, >>>>>>> REPLACE.']) }];
+          continue;
+        }
+        const code = edited ? edited.code : extractCode(content);
+        const { errors, warnings } = code && code !== was.code ? checkAnimaticCode(style, code, transition, d, probeTimes(d, beatsOf(scene).map(([t]) => t))) : { errors: [code ? 'The edits change nothing.' : 'The reply has no edits in it.'], warnings: [] };
         if (!errors.length && (!warnings.length || attempt >= REPAIRS)) {
           const called = objects.filter(o => new RegExp(`(^|[^\\w.$])${o.name}\\s*\\(`).test(code));
           if (!called.length) { say(`${scn(id)}: the rewrite calls no object, so the scene is left as it was.`, 'warn'); return; }
@@ -377,7 +521,7 @@ export async function startExtractJob(board: string, input: ExtractRequest, clie
           return;
         }
         if (attempt >= REPAIRS) throw new Error(errors.slice(0, 2).join(' '));
-        messages = [...messages, { role: 'assistant', content }, { role: 'user', content: repairCodePrompt([...errors, ...warnings]) }];
+        messages = [...messages, { role: 'assistant', content }, { role: 'user', content: rewriteRepairPrompt([`With them applied, the scene failed when it was run: ${[...errors, ...warnings].slice(0, 6).join(' ')}`]) }];
       }
     };
     await Promise.all(Array.from({ length: AT_ONCE }, async () => {
@@ -393,9 +537,164 @@ export async function startExtractJob(board: string, input: ExtractRequest, clie
     }));
 
     // What was lifted is no longer a candidate; what was not (a scene that kept its code, an object not written) stays.
-    const lifted = (c: Candidate) => (kept.some(o => o.name === c.name) || reused.get(c.name)?.has(c.scene)) && current.done.includes(c.scene);
+    const lifted = (c: Candidate) => handed.includes(c.name) || ((kept.some(o => o.name === c.name) || reused.get(c.name)?.has(c.scene)) && current.done.includes(c.scene));
     await changeReview(board, look.id, was => was && { ...was, candidates: was.candidates.filter(c => !(c.status === 'approved' && use.some(u => u.id === c.id) && lifted(c))) });
     if (signal.aborted) throw new Error('Stopped.');
+  }, rewriter);
+}
+
+// A look's things, each drawn by a helper in the style: deleted when it is not good enough, and written (again) from
+// how the look depicts the thing, with no scene to draw it in. Each change keeps the style before it to put back.
+
+/** Delete things' helpers from the style, with what only they used; a thing a drawn scene calls is refused. */
+export async function removeThings(board: string, lookId: string, entities: string[]): Promise<StoryboardDoc> {
+  const { doc, look, libraryLook } = await lookFor(board, lookId);
+  const things = lookThings(doc, look), gone = things.filter(t => entities.includes(t.entity) && t.helper);
+  if (!gone.length) throw fail(400, 'None of those things has a helper to delete.');
+  const drawn = doc.scenes.flatMap((s, i) => look.scenes[s.id] ? [{ i, code: look.scenes[s.id].code }] : []);
+  const calling = gone.flatMap(t => drawn.filter(x => callsHelper(x.code, t.helper!)).map(x => `${t.name} in SC ${String(x.i + 1).padStart(2, '0')}`));
+  if (calling.length) throw fail(409, `Drawn scenes still call it: ${calling.slice(0, 6).join(', ')}. Clear those scenes first, or keep it.`);
+  const cut = removeHelpers(look.style, gone.map(t => t.helper!), { scenes: drawn.map(x => x.code), helpers: things.flatMap(t => t.helper ? [t.helper] : []), base: await baseNames(look.library!) });
+  const objects = (look.objects ?? []).filter(n => !cut.objects.includes(n));
+  const lib = (await readObjects(libraryLook)).objects.filter(o => objects.includes(o.name));
+  const style = withObjects(cut.style, lib);
+  return (await updateStoryboard(board, d => {
+    if (!d) throw fail(404, `No storyboard "${board}".`);
+    return { ...d, looks2d: d.looks2d!.map(l => {
+      if (l.id !== look.id) return l;
+      if (l.style !== look.style) throw fail(409, 'The style changed meanwhile. Reload the page and try again.');
+      return { ...l, style, objects: objects.length ? objects : undefined,
+        earlierStyles: [{ style: look.style, at: Date.now(), thing: gone.map(t => t.entity).join(','), change: `Deleted the helper${gone.length === 1 ? '' : 's'} of ${gone.map(t => t.name).join(', ')}` }, ...(l.earlierStyles ?? [])].slice(0, 8) };
+    }) };
+  })).doc;
+}
+
+/**
+ * Write things' helpers from how the look depicts them: the missing ones, or with `again` those named anew. Each is
+ * checked to draw on its own on the style (and every drawn scene calling it to still run) before it goes in.
+ */
+export async function startHelpersJob(board: string, input: HelpersRequest, client: ChatClient = clientFor(input.engine, input.effort)): Promise<ObjectsJob> {
+  const ready = await lookFor(board, input.look), { doc, look } = ready;
+  if (input.state) return addState(board, ready, input, client);
+  const things = lookThings(doc, look), todo = things.filter(t => input.things.includes(t.entity) && (input.again || !t.helper));
+  if (!todo.length) throw fail(400, input.again ? 'Pick things to write again.' : 'Those things have helpers already: delete one first, or write it again.');
+  return launch('helpers', board, ready, todo.map(t => t.entity), input, client, `Writing ${todo.length} of the look's things`, async ({ current, say, chat, signal }) => {
+    const drawn = doc.scenes.filter(s => look.scenes[s.id]);
+    const queue = [...todo];
+    const one = async (thing: (typeof todo)[number]) => {
+      const now = (await readStoryboard(board)).looks2d!.find(l => l.id === look.id)!;
+      const helper = thing.helper ?? helperNameFor(now.style, thing);
+      say(`Writing ${thing.name} as ${helper}()…`);
+      let messages: ChatMessage[] = [{ role: 'system', content: OBJECTS_SYSTEM }, { role: 'user', content: helperPrompt({
+        title: doc.title, style: withoutObjects(now.style), thing, helper, again: !!thing.helper,
+        others: things.filter(t => t.entity !== thing.entity && t.helper).map(t => `${t.name}: ${t.helper}()`),
+      }) }];
+      for (let attempt = 0; ; attempt++) {
+        const content = await chat(messages, 24_000);
+        const placed = placeHelper(now.style, helper, thing.name, extractCode(content));
+        const problems = placed.style ? [
+          ...checkAnimaticCode(placed.style, thingSpecimen(helper), 'cut', 2, [0, 1, 2]).errors.map(e => `On its own: ${e}`),
+          ...drawn.filter(s => callsHelper(look.scenes[s.id].code, helper)).flatMap(s => {
+            const d = durationOf(s), transition = transitionOf(s, look.staging === 'free' ? look.direction?.scenes[s.id] : undefined);
+            return checkAnimaticCode(placed.style!, look.scenes[s.id].code, transition, d, probeTimes(d, beatsOf(s).map(([t]) => t))).errors.slice(0, 1).map(e => `${s.title} calls it and now fails: ${e}`);
+          }),
+        ] : placed.errors;
+        if (!problems.length) {
+          await updateStoryboard(board, d => {
+            if (!d) throw new Error(`The storyboard "${board}" is gone.`);
+            return { ...d, looks2d: d.looks2d!.map(l => {
+              if (l.id !== look.id) return l;
+              // Placed again on the style as it is now: another thing may have gone in meanwhile.
+              const again = placeHelper(l.style, helper, thing.name, extractCode(content));
+              if (!again.style) throw new Error(again.errors.join(' '));
+              return { ...l, style: again.style, earlierStyles: [{ style: l.style, at: Date.now(), thing: thing.entity, change: `${thing.helper ? 'Wrote anew' : 'Wrote'} ${helper}(), drawing ${thing.name}` }, ...(l.earlierStyles ?? [])].slice(0, 8) };
+            }) };
+          });
+          current.found.push(helper); current.done.push(thing.entity);
+          say(`${thing.name}: ${helper}() written · ${current.done.length} of ${todo.length}.`, 'ok');
+          return;
+        }
+        if (attempt >= REPAIRS) throw new Error(problems.slice(0, 2).join(' '));
+        messages = [...messages, { role: 'assistant', content }, { role: 'user', content: `That could not be used:\n${problems.slice(0, 6).map(p => `- ${p}`).join('\n')}\n\nReply with the whole corrected block: the Depicts line and the helper.` }];
+      }
+    };
+    // One at a time: each is written on the style with the ones before it in.
+    for (let t = queue.shift(); t; t = queue.shift()) {
+      if (signal.aborted) throw new Error('Stopped.');
+      try { await one(t); } catch (e) {
+        if (signal.aborted) throw new Error('Stopped.');
+        const error = explainFailure((e as Error).message);
+        current.failed.push({ scene: t.entity, error });
+        say(`${t.name} could not be written: ${error.slice(0, 200)}`, 'error');
+      }
+    }
+  });
+}
+
+/**
+ * Add a state to one thing: its function (the library object its helper hands to, or the helper) gets the state as
+ * edits, every state it has keeping its code, checked to draw in the new state and in every scene calling it. The
+ * state joins the thing's in the look's vocabulary, so scenes are told of it; a scene shows it by asking for it.
+ */
+async function addState(board: string, ready: Awaited<ReturnType<typeof lookFor>>, input: HelpersRequest, client: ChatClient): Promise<ObjectsJob> {
+  const { doc, look, libraryLook } = ready, state = input.state!;
+  const name = state.name.trim().slice(0, 60), means = state.means.trim().slice(0, 2000);
+  if (!name || !means) throw fail(400, 'Name the state and say how it looks.');
+  const thing = lookThings(doc, look).find(t => t.entity === input.things[0]);
+  if (!thing?.helper) throw fail(409, 'That thing has no helper in the style to add a state to: write it first.');
+  if (thing.states[name]) throw fail(409, `${thing.name} has a state "${name}" already.`);
+  return launch('helpers', board, ready, [thing.entity], input, client, `Adding the state "${name}" to ${thing.name}`, async ({ current, say, chat }) => {
+    // Lifted to the library: the object is what draws it, and is what changes (for every video in the look).
+    const lib = await readObjects(libraryLook), object = thing.handsTo ? lib.objects.find(o => o.name === thing.handsTo) : undefined;
+    if (thing.handsTo && !object) throw new Error(`${thing.helper}() hands its calls to ${thing.handsTo}, which the library does not have.`);
+    const fn = object?.name ?? thing.helper!, code = object?.code ?? functionSource(withoutObjects(look.style), fn);
+    const drawn = doc.scenes.filter(s => look.scenes[s.id]);
+    const calls = [...new Set(drawn.flatMap(s => callLines(look.scenes[s.id].code, thing.helper!, 2)))].slice(0, 8);
+    say(`Adding "${name}" to ${thing.name}, in ${fn}()${object ? ' (the library object)' : ''}…`);
+    let messages: ChatMessage[] = [{ role: 'system', content: OBJECTS_SYSTEM }, { role: 'user', content: statePrompt({ thing, fn, code, state: { name, means }, calls }) }];
+    for (let attempt = 0; ; attempt++) {
+      const content = await chat(messages, 16_000, 'think');
+      const edited = applyEdits(code, content);
+      const next = edited ? edited.code : extractCode(content);
+      let problems = edited?.problems ?? [];
+      if (!problems.length && !new RegExp(`^\\s*function\\s+${fn}\\s*\\(`).test(next)) problems = [`The reply has no edits to ${fn}(), nor the whole function.`];
+      if (!problems.length && object) { const bad = objectCodeProblem(next, fn); if (bad) problems = [bad]; }
+      // The style with it, so the new state draws on its own and every drawn scene calling the thing still runs.
+      const style = problems.length ? '' : object
+        ? withObjects(look.style, lib.objects.filter(o => look.objects?.includes(o.name)).map(o => o.name === fn ? { ...o, code: next } : o))
+        : placeHelper(look.style, fn, thing.name, next).style ?? '';
+      if (!problems.length && !style) problems = ['It could not be put in the style.'];
+      if (!problems.length) problems = [
+        ...checkAnimaticCode(style, stateSpecimen(thing.helper!, name), 'cut', 2, [0, 1, 2]).errors.map(e => `In "${name}": ${e}`),
+        ...drawn.filter(s => callsHelper(look.scenes[s.id].code, thing.helper!)).flatMap(s => {
+          const d = durationOf(s), transition = transitionOf(s, look.staging === 'free' ? look.direction?.scenes[s.id] : undefined);
+          return checkAnimaticCode(style, look.scenes[s.id].code, transition, d, probeTimes(d, beatsOf(s).map(([t]) => t))).errors.slice(0, 1).map(e => `${s.title} calls it and now fails: ${e}`);
+        }),
+      ];
+      // Kept in the library: what it checks again (on its own, in every scene calling it) is sent back like the rest.
+      if (!problems.length && object) {
+        try { await keepObject(board, look.id, { name: fn, code: next, note: `Added the state "${name}": ${means.slice(0, 200)}` }); }
+        catch (e) { problems = [(e as Error).message]; }
+      }
+      if (!problems.length) {
+        await updateStoryboard(board, d => {
+          if (!d) throw new Error(`The storyboard "${board}" is gone.`);
+          return { ...d, looks2d: d.looks2d!.map(l => {
+            if (l.id !== look.id) return l;
+            const direction = l.direction && { ...l.direction, vocabulary: l.direction.vocabulary.map(v => v.entity === thing.entity ? { ...v, states: { ...(v.states ?? {}), [name]: means } } : v) };
+            if (object) return { ...l, ...(direction && { direction }) };
+            const placed = placeHelper(l.style, fn, thing.name, next);
+            if (!placed.style) throw new Error(placed.errors.join(' '));
+            return { ...l, style: placed.style, ...(direction && { direction }), earlierStyles: [{ style: l.style, at: Date.now(), thing: thing.entity, change: `Added the state "${name}" to ${thing.name}` }, ...(l.earlierStyles ?? [])].slice(0, 8) };
+          }) };
+        });
+        current.found.push(fn); current.done.push(thing.entity);
+        say(`${thing.name} has the state "${name}" now${object ? `, in the library object ${fn}` : ''}. A scene shows it by asking for it: apply its comment again.`, 'ok');
+        return;
+      }
+      if (attempt >= REPAIRS) throw new Error(problems.slice(0, 2).join(' '));
+      messages = [...messages, { role: 'assistant', content }, { role: 'user', content: `That could not be used:\n${problems.slice(0, 6).map(p => `- ${p}`).join('\n')}\n\nReply with all the edits again, fixed, against the function as it was first shown.` }];
+    }
   });
 }
 
@@ -456,7 +755,8 @@ export async function reviseObject(board: string, input: ReviseRequest, client: 
 /** Keep a version of an object, checked again: the library's version joins its earlier ones, and this board takes it. */
 export async function keepObject(board: string, lookId: string, p: Pick<ObjectProposal, 'name' | 'code' | 'note'>): Promise<StoryboardDoc> {
   const code = p.code.trim(), params = paramsOf(code, p.name);
-  if (!new RegExp(`^\\s*function\\s+${p.name}\\s*\\(`).test(code) || code.length > MAX_OBJECT_CODE) throw fail(400, `Keep one function declaration named ${p.name}.`);
+  const bad = objectCodeProblem(code, p.name);
+  if (bad) throw fail(400, bad);
   const { doc, look, had, style } = await styleWith(board, lookId, { name: p.name, code, params });
   const problems = objectProblems(doc, look, style, p.name);
   if (problems.length) throw fail(422, problems.slice(0, 3).join(' '));

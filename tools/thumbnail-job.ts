@@ -28,7 +28,7 @@ const fail = (status: number, message: string) => Object.assign(new Error(messag
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 function clientFor(engine: ThumbnailRequest['engine'], effort?: string): ChatClient {
-  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
+  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, false);
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, false);
   if (engine === 'gemini') return new NodeGeminiClient(false);
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');

@@ -72,7 +72,7 @@ export function ObjectsPanel({ doc, onRefresh, onReplace, onOpenLook }: { doc: S
   const uses = useMemo(() => look?.graph ? usesOf(doc, look) : new Map<string, number[]>(), [doc, look]);
   const picker = looks.length > 1 && <div className="view-toolbar"><label className="vfield"><span className="field-label">{tr('Look')}</span>
     <select value={look!.id} onChange={e => setPick(e.target.value)}>{looks.map(l => <option key={l.id} value={l.id}>{l.name}{l.library ? ` ${l.library.version}` : ''}{l.graph ? '' : tr(' · canvas')}{l.id === doc.look2d ? tr(' · produced in it') : ''}</option>)}</select></label></div>;
-  if (look && !look.graph) return <div className="objects-panel">{picker}<CanvasObjects key={look.id} doc={doc} look={look} onReplace={onReplace} /></div>;
+  if (look && !look.graph) return <CanvasObjects key={look.id} doc={doc} look={look} onReplace={onReplace} picker={picker} />;
   if (!look?.graph) return <div className="workspace-empty"><h2>{tr('No objects yet')}</h2><p>{tr('Objects are what a scene graph look draws with. Try or produce this video in a look drawn as a scene graph (Look & style), and the look\'s objects, and any made for this video, are shown here.')}</p>
     {onOpenLook && <button type="button" className="go" onClick={onOpenLook}>{tr('Open Look & style')}</button>}</div>;
   const g = look.graph, own = Object.entries(g.objects), theirs = Object.entries(g.theme.prefabs), kit = Object.entries(g.kit.prefabs);

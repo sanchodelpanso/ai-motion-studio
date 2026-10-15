@@ -172,6 +172,32 @@ test('each drawing knows its run, so putting back undoes the last run on a scene
   assert.equal(redone.code, connected, 'a second click puts the last run back');
 });
 
+test('a scene cleared from the look is left to draw from scratch; its drawing is put back, or kept with the earlier ones once drawn again', async () => {
+  const { earlierDrawings } = await import('../src/storyboard/types.ts');
+  const board = await store.readStoryboard(BOARD), look = board.looks2d!.find(l => l.id !== lookId && l.scenes[board.scenes[1].id])!;
+  const scene = board.scenes[1].id, was = look.scenes[scene];
+  let l = (await job.clearLook2DScenes(BOARD, look.id, [scene])).looks2d!.find(x => x.id === look.id)!;
+  assert.equal(l.scenes[scene], undefined, 'no longer drawn in the look');
+  assert.equal(l.cleared![scene].code, was.code, 'its drawing is set aside');
+  await assert.rejects(job.clearLook2DScenes(BOARD, look.id, [scene]), /None of those scenes is drawn/);
+  l = (await job.putBackClearedScene(BOARD, look.id, scene)).looks2d!.find(x => x.id === look.id)!;
+  assert.equal(l.scenes[scene].code, was.code, 'put back as it was');
+  assert.equal(l.cleared, undefined);
+
+  await job.clearLook2DScenes(BOARD, look.id, [scene]);
+  const fresh = `${code}\n// drawn from scratch`;
+  const asked: string[] = [];
+  await job.startLook2DJob({ doc: await store.readStoryboard(BOARD), look: look.id, scenes: [scene], engine: 'ollama', model: 'fake', client: { chat: async (req: ChatRequest) => { asked.push(String(req.messages.at(-1)!.content)); return reply(`\`\`\`js\n${fresh}\n\`\`\``); } } });
+  await ended();
+  assert.equal(job.look2DJobStatus(BOARD).last?.ok, true, job.look2DJobStatus(BOARD).last?.error ?? '');
+  assert.ok(!asked.some(p => p.includes(was.code.slice(0, 200))), 'the cleared code is not shown to the model');
+  l = (await store.readStoryboard(BOARD)).looks2d!.find(x => x.id === look.id)!;
+  assert.equal(l.scenes[scene].code, fresh);
+  assert.equal(earlierDrawings(l.scenes[scene])[0].code, was.code, 'the cleared drawing joins the earlier ones');
+  assert.equal(l.cleared, undefined, 'and is cleared no more');
+  await assert.rejects(job.putBackClearedScene(BOARD, look.id, scene), /no cleared drawing/);
+});
+
 test('tries run side by side: another starts while one goes, any other run waits, and each stops on its own', async () => {
   const fresh = await store.readStoryboard(BOARD), [first, second] = fresh.scenes.map(s => s.id);
   const hung: ChatClient = { chat: req => new Promise((_, reject) => {
@@ -402,4 +428,95 @@ test('changing a thing in the look rewrites its helper once, checked on every sc
   const back = (await job.restoreLook2DStyle(BOARD, lookId, 0)).looks2d!.find(l => l.id === lookId)!;
   assert.equal(back.style, was.style);
   assert.equal(back.earlierStyles?.[0].style, look.style, 'the style put back from is kept in turn');
+});
+
+test('re-staging directs the scenes again with the note, keeping the rest, and putting back brings the old staging back with its drawing', async () => {
+  const { DIRECTOR_SYSTEM } = await import('../src/storyboard/direction.ts');
+  const { beatsOf, earlierDrawings } = await import('../src/storyboard/types.ts');
+  const fresh = await store.readStoryboard(BOARD), style = fresh.looks2d!.find(l => l.id === lookId)!.style;
+  const [first, second] = fresh.scenes.map(s => s.id);
+  const asked: string[] = [];
+  let view = 'overview', coded = 0;
+  const scripted: ChatClient = { chat: async (req: ChatRequest) => {
+    const prompt = String(req.messages.at(-1)!.content);
+    if (req.messages[0].content !== DIRECTOR_SYSTEM) return reply(`\`\`\`js\n${coded++ === 0 ? style : `${code}\n// ${view}`}\n\`\`\``);
+    asked.push(prompt);
+    const only = fresh.scenes.filter(s => new RegExp(`"scenes": \\{[^\\n]*"${s.id}": \\{…\\}`).test(prompt));
+    return reply(JSON.stringify({
+      vocabulary: (fresh.entities ?? []).map(e => ({ entity: e.id, depiction: 'ink' })), continuity: ['ink on paper'],
+      scenes: Object.fromEntries(only.map(s => [s.id, { view, why: 'w', composition: 'c', camera: 'holds', beats: beatsOf(s).map(() => `${view} beat`), opens: 'o', closes: 'c' }])),
+    }));
+  } };
+  const tried = await job.startLook2DJob({ doc: { ...fresh, look: { notes: 'Ink.', refs: [] } }, scenes: [first, second], staging: 'free', engine: 'ollama', model: 'fake', client: scripted });
+  await ended();
+  const id = tried.look, lookOf = async () => (await store.readStoryboard(BOARD)).looks2d!.find(l => l.id === id)!;
+  const old = await lookOf();
+
+  view = 'close-up';
+  const run = await job.startLook2DJob({ doc: await store.readStoryboard(BOARD), look: id, scenes: [second], restage: { note: 'Show the chat window, no car.' }, engine: 'ollama', model: 'fake', client: scripted });
+  assert.equal(run.kind, 'draw');
+  assert.deepEqual(run.plan, ['direction', 'scenes', 'connect']);
+  await ended();
+  assert.equal(job.look2DJobStatus(BOARD).last?.ok, true, job.look2DJobStatus(BOARD).last?.error ?? '');
+  const prompt = asked.at(-1)!;
+  assert.match(prompt, /What the creator asks of these scenes\nShow the chat window, no car\./);
+  assert.match(prompt, new RegExp(`"scenes": \\{"${second}": \\{…\\}\\}`), 'only the scene re-staged is directed');
+  const restaged = await lookOf();
+  assert.equal(restaged.direction!.scenes[second].view, 'close-up');
+  assert.deepEqual(restaged.direction!.scenes[first], old.direction!.scenes[first], 'the other scene keeps its staging');
+  assert.match(restaged.scenes[second].code, /close-up/);
+  assert.equal(earlierDrawings(restaged.scenes[second])[0].shot?.view, 'overview', 'the drawing replaced keeps the staging it was drawn from');
+
+  const back = (await job.restoreLook2DScene(BOARD, id, second, 0)).looks2d!.find(l => l.id === id)!;
+  assert.equal(back.direction!.scenes[second].view, 'overview');
+  assert.equal(back.scenes[second].code, old.scenes[second].code);
+  assert.equal(earlierDrawings(back.scenes[second])[0].shot?.view, 'close-up');
+  const again = (await job.restoreLook2DScene(BOARD, id, second, 0)).looks2d!.find(l => l.id === id)!;
+  assert.equal(again.direction!.scenes[second].view, 'close-up', 'a second put back redoes it, staging and all');
+
+  await assert.rejects(job.startLook2DJob({ doc: await store.readStoryboard(BOARD), scenes: [second], restage: {}, engine: 'ollama', model: 'fake', client: scripted }), /drawn already/);
+});
+
+test('re-staging to revise shows the director each scene\'s staging as it is, and revises a drawn scene from its code', async () => {
+  const { DIRECTOR_SYSTEM } = await import('../src/storyboard/direction.ts');
+  const { beatsOf } = await import('../src/storyboard/types.ts');
+  const board = await store.readStoryboard(BOARD), look = board.looks2d!.find(l => l.direction && Object.keys(l.scenes).some(id => l.direction!.scenes[id]))!;
+  const id = Object.keys(look.scenes).find(s => look.direction!.scenes[s])!, scene = board.scenes.find(s => s.id === id)!;
+  const prompts: string[] = [];
+  const scripted: ChatClient = { chat: async (req: ChatRequest) => {
+    const prompt = String(req.messages.at(-1)!.content);
+    prompts.push(prompt);
+    if (req.messages[0].content !== DIRECTOR_SYSTEM) return reply(`\`\`\`js\n${code}\n// on paper\n\`\`\``);
+    return reply(JSON.stringify({ scenes: { [id]: { ...look.direction!.scenes[id], beats: beatsOf(scene).map(() => 'on paper') } } }));
+  } };
+  await job.startLook2DJob({ doc: board, look: look.id, scenes: [id], restage: { note: 'No night mode.', revise: true }, engine: 'ollama', model: 'fake', client: scripted });
+  await ended();
+  assert.equal(job.look2DJobStatus(BOARD).last?.ok, true, job.look2DJobStatus(BOARD).last?.error ?? '');
+  assert.match(prompts[0], /Staged as it is \(keep it, changing only what the creator asks\)/);
+  assert.ok(prompts[1].includes(look.scenes[id].code), 'the drawing is revised from its code');
+  assert.match(prompts[1], /No night mode\.\nChange only what this asks/);
+});
+
+test('re-staging connects the cuts its new direction carries something across, into the scenes it drew', async () => {
+  const { DIRECTOR_SYSTEM } = await import('../src/storyboard/direction.ts');
+  const { beatsOf } = await import('../src/storyboard/types.ts');
+  const fresh = await store.readStoryboard(BOARD), style = fresh.looks2d!.find(l => l.id === lookId)!.style;
+  const [a, b] = fresh.scenes.map(s => s.id);
+  let coded = 0, connects = 0;
+  const scripted: ChatClient = { chat: async (req: ChatRequest) => {
+    const prompt = String(req.messages.at(-1)!.content);
+    if (req.messages[0].content !== DIRECTOR_SYSTEM) { if (/scene before/i.test(prompt) && /Change only the opening/.test(prompt)) connects++; return reply(`\`\`\`js\n${coded++ === 0 ? style : code}\n\`\`\``); }
+    const only = fresh.scenes.filter(s => new RegExp(`"scenes": \\{[^\\n]*"${s.id}": \\{…\\}`).test(prompt));
+    return reply(JSON.stringify({
+      vocabulary: (fresh.entities ?? []).map(e => ({ entity: e.id, depiction: 'ink' })), continuity: ['ink'],
+      scenes: Object.fromEntries(only.map((s, k) => [s.id, { view: 'v', why: 'w', composition: 'c', camera: 'holds', beats: beatsOf(s).map(() => 'x'), opens: 'o', closes: 'c', ...(s.id === b && { carries: [fresh.entities![0].id] }) }])),
+    }));
+  } };
+  const tried = await job.startLook2DJob({ doc: { ...fresh, look: { notes: 'Ink.', refs: [] } }, scenes: [a, b], staging: 'free', engine: 'ollama', model: 'fake', client: scripted });
+  await ended();
+  connects = 0;
+  await job.startLook2DJob({ doc: await store.readStoryboard(BOARD), look: tried.look, scenes: [a, b], restage: { note: 'n', revise: true }, engine: 'ollama', model: 'fake', client: scripted });
+  await ended();
+  assert.equal(job.look2DJobStatus(BOARD).last?.ok, true, job.look2DJobStatus(BOARD).last?.error ?? '');
+  assert.equal(connects, 1, 'the cut into the second scene is connected');
 });

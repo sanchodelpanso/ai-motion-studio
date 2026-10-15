@@ -38,7 +38,7 @@ const publicJob = ({ controller: _, cost: __, ...j }: Live): AnimaticJob => ({ .
 const strip = ({ previous: _, ...a }: Animatic): Omit<Animatic, 'previous'> => a;
 
 function clientFor(engine: ShotEngine, effort?: string): ChatClient {
-  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
+  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, false);
   // Code comes back in a fenced block, not as JSON.
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, false);
   if (engine === 'gemini') return new NodeGeminiClient(false);

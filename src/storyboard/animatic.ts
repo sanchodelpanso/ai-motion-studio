@@ -33,6 +33,17 @@ export function transitionOf(scene: StoryScene, shot?: { transition?: Transition
 }
 
 /**
+ * How a thing's helper animates itself, so every scene animates it the same way: its entrance, its change from one
+ * state to another, and its own motion. The scene says when (from its beats); the helper says how.
+ */
+export const HELPER_MOTION = `- o.in, 0..1 (default 1): its entrance, the way this look brings a thing in (say a fineliner outline drawing on, then the marker fill flooding in); at 0 nothing is drawn, at 1 it is whole.
+- o.from and o.k, 0..1 (default 1): its change from state o.from to o.state, the way this thing changes (clamps closing, a gauge filling, a colour washing over); at k = 0 it is drawn as o.from, at 1 as o.state.
+- o.t, seconds: its own continuous motion (dials turning, flow, a pulse); with o.t left out it is still, so a scene holds it still by not passing it.`;
+
+/** What a scene is told about the helpers' own animation: drive it from the beats, never animate the thing itself. */
+const DRIVE_HELPERS = 'Where a helper takes o.in (its entrance, 0..1), o.from with o.k (its change from one state to o.state, 0..1) or o.t (its own motion), drive those from the scene\'s time instead of animating the thing yourself, so it enters and changes the way it does in every scene: { in: seg(s, 1.2, 1.8) }, { from: \'idle\', state: \'active\', k: seg(s, 4, 4.6) }, { t: s }. Leave o.t out over a hold, so it is still.';
+
+/**
  * The motion kit, as JavaScript every animatic is compiled with. No backticks in it: it is a template string.
  * It draws with the style's palette P and calls the style's background(c, s).
  */
@@ -463,6 +474,16 @@ HOW A SCENE MOVES
 - Make labels readable and keep them apart. Use the storyboard's text without shortening, rewriting or changing its case. Captions are handled separately.
 - The last beat holds to the end of the scene; it never goes blank before d.
 
+HOW THE CODE IS ORGANISED (so each thing it draws can be found, reused in other scenes and lifted into the look's library)
+- Every recognisable thing (a device, an engine, a document, a card, a chart, a character, a logo plate) is drawn by one function, never inline in draw(): the style's helper or library object for it when there is one (its "// Depicts:" line or the library objects section names it), otherwise a top-level function of the scene's own.
+- A thing of the scene's own is \`function <name>(c, x, y, sc = 1, o = {})\`, preceded by one line \`// Draws: <the thing, in a few words>\`. Its name is a camelCase name of what it is (engineBlock, invoiceCard), never of where or when it is (leftPart, s4Thing), and none the style, the library or the kit uses. It draws centred on x, y at scale sc.
+- It reads nothing of the scene: not s, d, nor the scene's variables. What differs between its uses (labels, colours from P, its state, a value) comes in through o, each with a default, so \`name(c, 800, 450)\` alone draws it whole. The tables and small functions only it uses go inside it.
+- It animates itself as the style's helpers do, each option defaulting to whole and still; the scene drives them from its beats:
+${HELPER_MOTION.replace(/^/gm, '  ')}
+- draw(c, s, d) composes: where each thing is and when (positions, the camera, the beats' timing), what connects things (arrows, leader lines, flows) and the type. It draws no thing itself.
+- Several of a thing are several calls of its function, with different options, never copies of its code.
+- The scene's top-level constants are for layout and timing, named for what they are (ENGINE_X, SPLIT_AT); a thing's own numbers belong inside its function.
+
 AN EXAMPLE of implementing events and a hold (d = 12; at 0 show a client and a server; at 3 a request travels to the server, settling at 4; hold until 12). The example demonstrates the API, not a required composition or storytelling pattern:
 \`\`\`js
 function draw(c, s, d) {
@@ -657,7 +678,8 @@ export function restylePrompt({ doc, style, thing, helper, depiction, states, ch
 Reply with one \`\`\`js block, nothing else:
 - First line: \`// Depicts: ${thing} as <how the look draws it now, in one line>\`.
 - Then the whole new ${helper}(), with the same name and arguments: (c, x, y, sc = 1, o = {}) as it has now, every option and state it takes still taken. Draw around (x, y) at the same overall size, so no scene's layout moves.
-- Where it moves (dials turning, pistons, flow), take the scene's time as an option \`t\` (seconds), and draw a still frame when it is left out, so scenes that do not pass it still draw.
+- It animates itself through these options, each with a default that draws it whole and still, so scenes that do not pass them still draw (keep any it takes already):
+${HELPER_MOTION}
 - Any function or constant it needs of its own goes in the same block, with a name the style does not use yet, starting with ${helper}. Change nothing else in the style.
 - Use the style's P, LOOK and its drawing helpers (sline, markerFill, letter and the rest), so it sits in the look.`,
   ].filter(Boolean).join('\n\n');
@@ -788,7 +810,7 @@ Closes on: ${shot.closes}${shot.carries?.length ? `\nCarries over from the scene
     doc.legend.length ? `## Colour language${ownColours(doc) ? ' (each meaning has its key in P: draw it with that key, never a colour of its own)' : ''}\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}` : '',
     sceneLook(doc),
     assetSection(doc, s.id),
-    `## The video's style (loaded before your code: use its P, LOOK and helpers)\nIts "// Depicts:" lines say how this look draws each thing: draw every one of them with its helper.\n\`\`\`js\n${style}\n\`\`\``,
+    `## The video's style (loaded before your code: use its P, LOOK and helpers)\nIts "// Depicts:" lines say how this look draws each thing: draw every one of them with its helper. ${DRIVE_HELPERS}\n\`\`\`js\n${style}\n\`\`\``,
     objectsSection(style),
     refs ? `## Look references\nThe ${refs === 1 ? 'picture attached is a look reference' : `${refs} pictures attached are look references`}: draw so that this scene could sit beside ${refs === 1 ? 'it' : 'them'}.` : '',
     current ? `## The scene as drawn now\n\`\`\`js\n${current}\n\`\`\`\nRevise it for what is asked below: change what that is about, keep everything else as it is drawn.` : '',
@@ -822,7 +844,7 @@ Narration over it (not to put on screen): ${spoken}`.replace(/\n{2,}/g, '\n'),
     assetSection(doc, s.id),
     styled ? sceneLook(doc) : '## The mock\nDraw it as the style draws: plain and schematic, labelled shapes, colour only where the colour language puts it. What matters is what is on screen, where, and how it moves, every beat on time.',
     styled && styleCard(style) ? `## The style's helpers (call these; do not redraw what they draw)\n${styleCard(style)}${hasContract(style) ? '\n\nCompose the scene from them: appear() and vanish() for every entrance and exit, focus() where the eye must go, tag() for every label, flow() for whatever travels or links, and the look\'s own helpers for its things. Write your own drawing only for what no helper draws. Never call background() or overlay(): they are drawn for you.' : ''}` : '',
-    `## The video's style (loaded before your code: use its P, LOOK and helpers)\n\`\`\`js\n${style}\n\`\`\``,
+    `## The video's style (loaded before your code: use its P, LOOK and helpers)\n${DRIVE_HELPERS}\n\`\`\`js\n${style}\n\`\`\``,
     styled ? objectsSection(style) : '',
     frames?.length && !(plan && stage === 'free') ? `## The scene as it is drawn now\n${frames.length === 1 ? 'The first picture attached is' : `The first ${frames.length} pictures attached are`} this scene as it is drawn now, at s = ${frames.map(t => t.toFixed(1)).join(', ')}${muted ? ', with most of their colour taken out: the colours are the look\'s, not theirs' : ''}. Redraw it in the style and look above and keep its blocking: what is where in the frame, what appears, moves and leaves when, the framing and the type on screen. Change how things are drawn, not where or when.` : '',
     plan && stage === 'free' ? `## What the scene must show

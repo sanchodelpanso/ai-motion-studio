@@ -1,6 +1,6 @@
 import { tr } from '../i18n/index.ts';
 import { useUIState } from './ui-state.tsx';
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useLayoutEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
 import { show3d } from './features.ts';
 
@@ -146,10 +146,25 @@ export function PanelToggle({ panel, open, onToggle, icon, label, busy, busyTitl
  * A panel on the right, over the workspace: what it belongs to, its name and a close button, then its content.
  * Hidden rather than unmounted when closed, so work it follows keeps being followed.
  */
-export function SidePanel({ id, kicker, title, open, onClose, closeLabel, children }: {
-  id: string; kicker: string; title: string; open: boolean; onClose(): void; closeLabel: string; children: ReactNode;
+export function SidePanel({ id, kicker, title, open, onClose, closeLabel, anchored, children }: {
+  id: string; kicker: string; title: string; open: boolean; onClose(): void; closeLabel: string;
+  /** Opens as a popover just below the button that toggles it, as tall as its content, rather than down the right edge. */
+  anchored?: boolean;
+  children: ReactNode;
 }) {
-  return <aside id={id} className="scene-comments tool-panel" aria-labelledby={`${id}-h`} hidden={!open}>
+  const [at, setAt] = useState<CSSProperties>();
+  useLayoutEffect(() => {
+    if (!anchored || !open) return;
+    const place = () => {
+      const r = document.querySelector(`[aria-controls="${id}"]`)?.getBoundingClientRect();
+      setAt(r && r.width ? { top: r.bottom + 6, right: Math.max(8, window.innerWidth - r.right) } : undefined);
+    };
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, true);
+    return () => { window.removeEventListener('resize', place); window.removeEventListener('scroll', place, true); };
+  }, [anchored, open, id]);
+  return <aside id={id} className={`scene-comments tool-panel${anchored ? ' popover' : ''}`} style={anchored ? at : undefined} aria-labelledby={`${id}-h`} hidden={!open}>
     <div className="comments-head"><div><p className="scene-block-label">{kicker}</p><h3 id={`${id}-h`}>{title}</h3></div>
       <button className="comments-close" aria-label={closeLabel} title={closeLabel} onClick={onClose}>×</button></div>
     {children}

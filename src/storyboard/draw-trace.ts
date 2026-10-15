@@ -9,7 +9,7 @@ import { compileThumbnail } from './thumbnail.ts';
 /** x, y, width, height as fractions of the canvas, as FrameNode.bounds. */
 export type Box = [number, number, number, number];
 /** One call of a function, or one stretch of lines, and what was painted while it ran. */
-export interface Span { id: string; name: string; call: number; bounds: Box; parent: string | null }
+export interface Span { id: string; name: string; call: number; bounds: Box; parent: string | null; /** The most opaque it painted, 0..1: under 1 it is fading. */ alpha: number }
 /** Something to measure: a function's every call (`fn`), or lines of the scene's code (`lines`, 1-based, inclusive). Its spans are named `id`. */
 export interface Target { id: string; fn?: string; lines?: [number, number] }
 
@@ -36,13 +36,26 @@ export interface Tracer {
  * Path points are taken through the transform in effect as each is added; a stroke is widened by half its line;
  * text is measured; what a clip cuts off is not counted; a draw with globalAlpha 0 paints nothing.
  */
-export function traceContext(c: CanvasRenderingContext2D): Tracer {
-  const W = c.canvas.width || TRACE_W, H = c.canvas.height || TRACE_H;
+const PAINTS = new Set(['fill', 'stroke', 'fillRect', 'strokeRect', 'clearRect', 'fillText', 'strokeText', 'drawImage', 'putImageData']);
+
+export interface TraceView {
+  /** Where the frame is on the canvas, in its pixels (the whole canvas by default): bounds are fractions of it. */
+  area?: { x: number; y: number; w: number; h: number };
+  /** Spans by name whose painting is left out: they are still measured. */
+  hide?: Set<string>;
+  /** Only what these spans paint is painted: the thing on its own. */
+  solo?: Set<string>;
+}
+
+export function traceContext(c: CanvasRenderingContext2D, view: TraceView = {}): Tracer {
+  const A = view.area ?? { x: 0, y: 0, w: c.canvas.width || TRACE_W, h: c.canvas.height || TRACE_H }, W = A.w, H = A.h;
   let path: [number, number][] = [];
   let clip: Rect | null = null;
   const saved: (Rect | null)[] = [];
-  const recs = new Map<string, { id: string; name: string; call: number; box: Rect | null; parent: string | null }>();
-  const stack: { id: string; box: Rect | null }[] = [];
+  const recs = new Map<string, { id: string; name: string; call: number; box: Rect | null; parent: string | null; alpha: number }>();
+  const stack: { id: string; name: string; box: Rect | null; alpha: number }[] = [];
+  // Whether what is painted now is left out of the picture (it is measured all the same).
+  const silent = () => (!!view.hide?.size && stack.some(s => view.hide!.has(s.name))) || (!!view.solo && !stack.some(s => view.solo!.has(s.name)));
 
   const at = (x: number, y: number): [number, number] => {
     const m = c.getTransform();
@@ -55,7 +68,7 @@ export function traceContext(c: CanvasRenderingContext2D): Tracer {
     if (!(c.globalAlpha > 0) || !stack.length) return;
     const clipped = clip ? meet(r, clip) : r;
     if (clipped[2] < clipped[0] || clipped[3] < clipped[1]) return;
-    for (const s of stack) s.box = joined(s.box, clipped);
+    for (const s of stack) { s.box = joined(s.box, clipped); s.alpha = Math.max(s.alpha, Math.min(1, c.globalAlpha)); }
   };
   const pad = (r: Rect, k: number): Rect => [r[0] - k, r[1] - k, r[2] + k, r[3] + k];
   const area = (pts: [number, number][]) => pts.length ? hull(pts.map(p => p[0]), pts.map(p => p[1])) : null;
@@ -111,7 +124,7 @@ export function traceContext(c: CanvasRenderingContext2D): Tracer {
       const v = Reflect.get(target, prop);
       if (typeof v !== 'function') return v;
       const op = typeof prop === 'string' ? ops[prop] : undefined;
-      return (...args: unknown[]) => { op?.(...args); return v.apply(target, args); };
+      return (...args: unknown[]) => { op?.(...args); return op && PAINTS.has(prop as string) && silent() ? undefined : v.apply(target, args); };
     },
     set(target, prop, value) { return Reflect.set(target, prop, value); },
   });
@@ -120,7 +133,7 @@ export function traceContext(c: CanvasRenderingContext2D): Tracer {
     ctx,
     open(id, name = id, call = 1) {
       let r = recs.get(id);
-      if (!r) { r = { id, name, call, box: null, parent: stack.at(-1)?.id ?? null }; recs.set(id, r); }
+      if (!r) { r = { id, name, call, box: null, parent: stack.at(-1)?.id ?? null, alpha: 0 }; recs.set(id, r); }
       stack.push(r);
     },
     close(id) {
@@ -131,9 +144,10 @@ export function traceContext(c: CanvasRenderingContext2D): Tracer {
       const kept = new Map<string, Span>();
       for (const r of recs.values()) {
         if (!r.box) continue;
-        const b = meet(r.box, [0, 0, W, H]);
+        // Kept to a frame's width beyond each edge: a camera can carry a thing partly out of the frame.
+        const b = meet(r.box, [A.x - W, A.y - H, A.x + 2 * W, A.y + 2 * H]);
         if (!(b[2] > b[0] && b[3] > b[1])) continue;
-        kept.set(r.id, { id: r.id, name: r.name, call: r.call, bounds: [b[0] / W, b[1] / H, (b[2] - b[0]) / W, (b[3] - b[1]) / H], parent: r.parent });
+        kept.set(r.id, { id: r.id, name: r.name, call: r.call, bounds: [(b[0] - A.x) / W, (b[1] - A.y) / H, (b[2] - b[0]) / W, (b[3] - b[1]) / H], parent: r.parent, alpha: r.alpha });
       }
       // A span's parent is the nearest one above it that painted something.
       for (const s of kept.values()) { let p = s.parent; while (p && !kept.has(p)) p = recs.get(p)?.parent ?? null; s.parent = p; }
@@ -186,6 +200,8 @@ export function instrument(code: string, targets: Target[]): string | null {
 export interface TraceOptions {
   /** The context to draw on, in place of an offscreen canvas (tests). */
   ctx?: CanvasRenderingContext2D;
+  /** Only the targets are spans, not every function the scene and its style define: lighter, for many frames. */
+  only?: boolean;
 }
 
 /**
@@ -193,7 +209,7 @@ export interface TraceOptions {
  * defines wrapped, and the targets marked: the spans of what each call painted. Throws what stops it.
  */
 export function traceFrame(style: string, code: string, s: number, d: number, targets: Target[] = [], opts: TraceOptions = {}): { spans: Span[] } {
-  const fns = [...allCalls(code, style), ...targets.flatMap(t => t.fn ? [t.fn] : [])];
+  const fns = [...(opts.only ? [] : allCalls(code, style)), ...targets.flatMap(t => t.fn ? [t.fn] : [])];
   const wraps: Target[] = [...new Set(fns)].map(fn => ({ id: fn, fn }));
   const wrapped = instrument(code, [...wraps, ...targets.filter(t => t.lines)]);
   if (wrapped === null) throw new Error('The scene has no function draw(c, s, d) to measure.');
@@ -205,24 +221,98 @@ export function traceFrame(style: string, code: string, s: number, d: number, ta
     canvas.width = TRACE_W; canvas.height = TRACE_H;
     base = canvas.getContext('2d')!;
   }
-  const tracer = traceContext(base), counts = new Map<string, number>();
+  const tracer = traceContext(base);
+  withSpans(tracer.open, tracer.close, () => scene.draw(tracer.ctx, s, d));
+  return { spans: tracer.spans() };
+}
+
+/** Run with the globals instrumented code calls: a span opened and closed by id, and functions wrapped in one per call. */
+function withSpans(open: (id: string, name?: string, call?: number) => void, close: (id: string) => void, run: () => void) {
+  const counts = new Map<string, number>();
   const g = globalThis as Record<string, unknown>, before = { o: g.__open, c: g.__close, w: g.__wrap };
-  g.__open = tracer.open;
-  g.__close = tracer.close;
+  g.__open = open;
+  g.__close = close;
   // Wrapped from the function as written, so a scene drawn again (its compiled form is kept) is not wrapped twice.
   g.__wrap = (name: string, fn: ((...a: unknown[]) => unknown) & { __orig?: (...a: unknown[]) => unknown }) => {
     const orig = fn.__orig ?? fn;
     const wrapper = function (this: unknown, ...args: unknown[]) {
       const call = (counts.get(name) ?? 0) + 1, id = `${name}#${call}`;
       counts.set(name, call);
-      tracer.open(id, name, call);
-      try { return orig.apply(this, args); } finally { tracer.close(id); }
+      open(id, name, call);
+      try { return orig.apply(this, args); } finally { close(id); }
     };
     return Object.assign(wrapper, { __orig: orig });
   };
-  try { scene.draw(tracer.ctx, s, d); }
+  try { run(); }
   finally { g.__open = before.o; g.__close = before.c; g.__wrap = before.w; }
-  return { spans: tracer.spans() };
+}
+
+
+/**
+ * Draw the whole frame (background and transition too) as it is, except what the targets draw: while one of them
+ * runs nothing is painted, so the frame shows the scene without those things. False when it could not be marked so.
+ */
+export function drawWithout(c: CanvasRenderingContext2D, style: string, code: string, s: number, d: number, targets: Target[]): boolean {
+  const src = instrument(code, targets), scene = src === null ? null : compileThumbnail(style, src);
+  if (!scene) return false;
+  let muted = 0;
+  const ctx = new Proxy(c, {
+    get(target, prop) {
+      const v = Reflect.get(target, prop);
+      if (typeof v !== 'function') return v;
+      return (...args: unknown[]) => muted > 0 && typeof prop === 'string' && PAINTS.has(prop) ? undefined : v.apply(target, args);
+    },
+    set(target, prop, value) { return Reflect.set(target, prop, value); },
+  });
+  const open: string[] = [];
+  withSpans(id => { open.push(id); muted++; }, id => { const i = open.lastIndexOf(id); if (i >= 0) { muted -= open.length - i; open.length = i; } }, () => scene.frame(ctx, s, d));
+  return true;
+}
+
+/**
+ * Draw the whole frame (background and transition too) and measure it in the same pass: every target is a span with
+ * the box of what it painted. Hidden targets are measured but not painted; solo paints only them. Null when the
+ * targets cannot be marked in the code.
+ */
+export function drawTraced(c: CanvasRenderingContext2D, style: string, code: string, s: number, d: number, targets: Target[], view: TraceView = {}): Span[] | null {
+  const src = instrument(code, targets), scene = src === null ? null : compileThumbnail(style, src);
+  if (!scene) return null;
+  const tracer = traceContext(c, view);
+  withSpans(tracer.open, tracer.close, () => scene.frame(tracer.ctx, s, d));
+  return tracer.spans();
+}
+
+/** When a thing is on screen in a scene: first seen, first whole (inside the frame, grown and opaque), last seen. */
+export interface Appearance { first: number; full: number | null; last: number }
+
+/**
+ * Where in the scene each named function's drawing appears, from frames every `step` seconds: whole is its box inside
+ * the frame at nine tenths of its largest, painted fully opaque. Run in slices (a frame each) so a page stays live.
+ */
+export function* appearances(style: string, code: string, d: number, names: string[], step = Math.max(.1, d / 300), opts: TraceOptions = {}): Generator<number, Record<string, Appearance>> {
+  const seen: Record<string, { t: number; box: Box; alpha: number }[]> = Object.fromEntries(names.map(n => [n, []]));
+  for (let t = 0; t <= d + 1e-6; t += step) {
+    const at = Math.min(d, Math.round(t * 100) / 100);
+    try {
+      const { spans } = traceFrame(style, code, at, d, names.map(n => ({ id: n, fn: n })), { ...opts, only: true });
+      for (const n of names) {
+        const mine = spans.filter(x => x.name === n);
+        const box = mine.reduce<Box | null>((u, x) => unionBox(u, x.bounds), null);
+        if (box) seen[n].push({ t: at, box, alpha: Math.max(...mine.map(x => x.alpha)) });
+      }
+    } catch { /* a frame that does not draw: nothing seen in it */ }
+    yield at;
+  }
+  const out: Record<string, Appearance> = {};
+  for (const n of names) {
+    const v = seen[n];
+    if (!v.length) continue;
+    const inside = (b: Box) => b[0] >= -.002 && b[1] >= -.002 && b[0] + b[2] <= 1.002 && b[1] + b[3] <= 1.002;
+    const most = Math.max(...v.filter(x => inside(x.box)).map(x => x.box[2] * x.box[3]), 0);
+    const full = v.find(x => inside(x.box) && x.alpha >= .95 && x.box[2] * x.box[3] >= most * .9);
+    out[n] = { first: v[0].t, full: full ? full.t : null, last: v.at(-1)!.t };
+  }
+  return out;
 }
 
 // ── Boxes ──
@@ -263,6 +353,8 @@ export function snapTo(box: Box, spans: Span[], min = .25): Snap | null {
 // ── Candidates ──
 
 export interface Measured { bounds: Record<string, Box>; problem?: string }
+/** What a candidate whose code runs but paints nothing in its scene is told: it is not on the frame at all. */
+export const DRAWS_NOTHING = 'It draws nothing at the moments looked at.';
 
 /** The moments a scene is looked at: through its middle, and its last beat. */
 export const sampleTimes = (d: number): number[] => [...new Set([d * .3, d * .6, Math.max(0, d - .05)].map(t => Math.round(t * 100) / 100))];
@@ -270,24 +362,34 @@ export const sampleTimes = (d: number): number[] => [...new Set([d * .3, d * .6,
 /** The id a candidate's lines are marked with (a function is marked by its name). */
 export const lineSpan = (id: string) => `lines:${id}`;
 
+/** A candidate's code: where it points, and the pieces merged into it. */
+export interface Placed { id: string; at: Placement; also?: Placement[] }
+export const partsOf = (c: Placed): Placement[] => [c.at, ...(c.also ?? [])];
+/** The span a candidate's k-th piece of lines is marked with. */
+export const partSpan = (id: string, k: number) => lineSpan(k ? `${id}.${k}` : id);
+/** What to mark to find, or to mute, everything a candidate's code draws. */
+export const targetsOf = (c: Placed): Target[] => partsOf(c).map((p, k) => p.fn ? { id: p.fn, fn: p.fn } : { id: partSpan(c.id, k), lines: p.lines });
+
 /**
- * Where each candidate draws, at each of these times: run the scene with its function wrapped or its lines marked.
- * A candidate that cannot be placed says why instead of having boxes.
+ * Where each candidate draws, at each of these times: run the scene with its functions wrapped or its lines marked,
+ * all its pieces together. A candidate that cannot be placed says why instead of having boxes.
  */
-export function measureCandidates(style: string, code: string, d: number, candidates: { id: string; at: Placement }[], times: number[], opts: TraceOptions = {}): Record<string, Measured> {
+export function measureCandidates(style: string, code: string, d: number, candidates: Placed[], times: number[], opts: TraceOptions = {}): Record<string, Measured> {
   const out: Record<string, Measured> = Object.fromEntries(candidates.map(c => [c.id, { bounds: {} } as Measured]));
   const known = new Set(allCalls(code, style));
-  const lined: Target[] = [];
+  const lined: { target: Target; of: string }[] = [];
   for (const c of candidates) {
-    if (c.at.fn && !known.has(c.at.fn)) out[c.id].problem = `No function named ${c.at.fn} to measure.`;
-    if (c.at.lines) lined.push({ id: lineSpan(c.id), lines: c.at.lines });
+    for (const [k, p] of partsOf(c).entries()) {
+      if (p.fn && !known.has(p.fn)) out[c.id].problem = `No function named ${p.fn} to measure.`;
+      if (p.lines) lined.push({ target: { id: partSpan(c.id, k), lines: p.lines }, of: c.id });
+    }
   }
   // The lines that, marked, still compile: all together first, else each on its own.
   const compiles = (ts: Target[]) => { const src = instrument(code, ts); return src !== null && !!compileThumbnail(style, src); };
-  let marks = lined;
-  if (lined.length && !compiles(lined)) {
-    marks = lined.filter(t => compiles([t]));
-    for (const t of lined) if (!marks.includes(t)) out[t.id.slice('lines:'.length)].problem = 'Its lines cannot be marked: the code does not compile with them cut out.';
+  let marks = lined.map(l => l.target);
+  if (marks.length && !compiles(marks)) {
+    marks = lined.filter(l => compiles([l.target])).map(l => l.target);
+    for (const l of lined) if (!marks.includes(l.target)) out[l.of].problem = 'Its lines cannot be marked: the code does not compile with them cut out.';
     if (marks.length > 1 && !compiles(marks)) marks = [];
   }
   for (const t of times) {
@@ -297,10 +399,10 @@ export function measureCandidates(style: string, code: string, d: number, candid
       return out;
     }
     for (const c of candidates) {
-      const box = c.at.fn ? boxOfName(spans, c.at.fn) : boxOfName(spans, lineSpan(c.id));
+      const box = partsOf(c).map((p, k) => boxOfName(spans, p.fn ?? partSpan(c.id, k))).reduce<Box | null>((u, b) => b ? unionBox(u, b) : u, null);
       if (box) out[c.id].bounds[String(t)] = box;
     }
   }
-  for (const c of candidates) if (!out[c.id].problem && !Object.keys(out[c.id].bounds).length) out[c.id].problem = 'It draws nothing at the moments looked at.';
+  for (const c of candidates) if (!out[c.id].problem && !Object.keys(out[c.id].bounds).length) out[c.id].problem = DRAWS_NOTHING;
   return out;
 }

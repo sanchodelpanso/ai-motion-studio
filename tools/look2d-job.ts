@@ -128,7 +128,7 @@ const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slic
 const picture = (dataUrl: string) => dataUrl.replace(/^data:image\/\w+;base64,/, '');
 
 function clientFor(engine: ShotEngine, effort?: string): ChatClient {
-  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
+  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, false);
   // Code comes back in a fenced block, not as JSON.
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, false);
   if (engine === 'gemini') return new NodeGeminiClient(false);
@@ -186,6 +186,10 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
   }
   if ((kind === 'draw' || kind === 'connect' || kind === 'fix' || kind === 'restyle') && !look.style && !look.graph) throw fail(409, 'This look has no style yet: try it first.');
   if (kind === 'connect' && look.graph) throw fail(400, 'Connecting cuts is not there yet for a scene graph look: each scene opens on its own transition.');
+  // Staged anew: its scenes are directed again before they are drawn. Carried on, the staging is written already.
+  if (input.restage && kind !== 'draw') throw fail(400, 'Scenes are staged anew in a look drawn already, on their own.');
+  if (input.restage && (look.staging === 'keep' || !look.direction)) throw fail(400, 'This look keeps the mock\'s layout: it has no staging to write again.');
+  const restaging = !!input.restage && !input.resume;
   // Fixing notes touches only what they are about: per scene, the notes to revise it for, and the notes on its cut in.
   const fixing = kind === 'fix' ? openNotes(doc).filter(n => input.notes!.includes(n.id)).map(n => ({ note: n, ...noteWork(doc, n) })) : [];
   const reviseFor: Record<string, string[]> = {}, cutFor: Record<string, string[]> = {};
@@ -235,16 +239,20 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
   // things written on top of the look's own style.
   const setup = kind === 'try' && staging === 'free' && !look.graph && !look.direction && !look.style && !!reference;
   // Directed only where it draws: a try directs its scenes (and their things), a later run the scenes it adds.
-  const undirected = staging === 'free' && kind !== 'connect' && kind !== 'restyle' && !setup ? ids.filter(id => !look.direction?.scenes[id]) : [];
+  const undirected = restaging ? ids : staging === 'free' && kind !== 'connect' && kind !== 'restyle' && !setup ? ids.filter(id => !look.direction?.scenes[id]) : [];
   const needsDirection = undirected.length > 0;
+  // Staged anew, only the scenes asked for are drawn now; the others wait with their new staging.
+  if (restaging && input.restage!.draw) ids = ids.filter(id => input.restage!.draw!.includes(id));
   // A style written for some things only gets helpers for the rest when scenes that show them are drawn.
-  const extendStyle = !look.graph && !!look.style && !!look.made && (kind === 'draw' || kind === 'produce') && thingsIn(doc, ids, look.direction).some(t => !look.made!.includes(t));
+  // A thing the style has no helper for: one it did not make, and with no "// Depicts:" line (a style made elsewhere says so for its own).
+  const unmade = (style: string, t: string) => !look.made?.includes(t) && !depictsLine(style, doc.entities?.find(e => e.id === t)?.name ?? t);
+  const extendStyle = !look.graph && !!look.style && (kind === 'draw' || kind === 'produce') && thingsIn(doc, ids, look.direction).some(t => unmade(look.style, t));
   const needsStyle = !setup && !look.graph && ((kind === 'try' && !(input.resume && look.style)) || (kind === 'produce' && !look.style) || extendStyle);
   const needsObjects = !!look.graph && (kind === 'try' || kind === 'produce') && !Object.keys(look.graph.objects).length && (needsDirection || !!look.direction);
   const plan: Look2DJob['phase'][] = [
     ...(setup ? ['setup' as const] : []), ...(needsDirection ? ['direction' as const] : []), ...(needsStyle || kind === 'restyle' ? ['style' as const] : []), ...(needsObjects ? ['objects' as const] : []),
     ...(kind !== 'connect' && !(kind === 'restyle' && !ids.length) ? ['scenes' as const] : []),
-    ...(kind === 'connect' || (kind === 'fix' && !look.graph && Object.keys(cutFor).length) || (kind === 'produce' && !look.graph && staging === 'free') ? ['connect' as const] : []),
+    ...(kind === 'connect' || (kind === 'fix' && !look.graph && Object.keys(cutFor).length) || ((kind === 'produce' || restaging) && !look.graph && staging === 'free') ? ['connect' as const] : []),
   ];
   // Carried on, it shows the scenes drawn before it stopped as done, and draws the rest.
   const before = input.resume ? doc.scenes.filter(s => input.resume!.done.includes(s.id) && !ids.includes(s.id) && look.scenes[s.id]).map(s => s.id) : [];
@@ -418,7 +426,10 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
   const directVideo = async (refs: string[]): Promise<Direction> => {
     const spent = current.cost;
     // Every scene still to direct, in one call: a try's, or (producing) all the rest at once.
-    const scope = { only: undirected, ...(look.direction && { fixed: look.direction }), things: thingsIn(doc, undirected, look.direction) };
+    // Staged anew, its scenes leave the direction kept, so the director writes them again from the plan and the note.
+    const fixed = look.direction && (restaging ? { ...look.direction, scenes: Object.fromEntries(Object.entries(look.direction.scenes).filter(([id]) => !undirected.includes(id))) } : look.direction);
+    const before = restaging && input.restage!.revise && look.direction ? Object.fromEntries(undirected.flatMap(id => look.direction!.scenes[id] ? [[id, look.direction!.scenes[id]]] : [])) : undefined;
+    const scope = { only: undirected, ...(fixed && { fixed }), things: thingsIn(doc, undirected, fixed), ...(input.restage?.note?.trim() && { note: input.restage.note }), ...(before && { before }) };
     const subject = await subjectPictures(refs.length);
     const prompt = directorPrompt(doc, { name: look.name, notes: look.notes, ...(look.spec && { spec: look.spec }), pictures: refs.length, examples: await examplesOf(), ...(subject.about && { subjects: subject.about }) }, scope);
     const images = [...refs, ...subject.images];
@@ -482,10 +493,12 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
       enter('direction');
       const extending = !!look.direction, made = await directVideo(refs);
       look = { ...look, direction: made };
-      await save(l => ({ ...l, direction: made }));
+      // A drawing staged anew keeps the staging it was drawn from until it is drawn again, to put back together.
+      await save(l => ({ ...l, direction: made, ...(restaging && { scenes: Object.fromEntries(Object.entries(l.scenes).map(([id, sc]) =>
+        [id, undirected.includes(id) && l.direction?.scenes[id] && !sc.shot ? { ...sc, shot: l.direction.scenes[id] } : sc])) }) }));
       delete current.live.direction;
       const left = doc.scenes.length - Object.keys(made.scenes).length, named = undirected.map(scn).join(', ');
-      say(extending ? `The direction is extended to ${named}, keeping how the look shows each thing.`
+      say(restaging ? `${named} ${undirected.length === 1 ? 'is' : 'are'} staged anew, keeping how the look shows each thing decided already.` : extending ? `The direction is extended to ${named}, keeping how the look shows each thing.`
         : `The direction is written: how the look shows ${made.vocabulary.length} thing${made.vocabulary.length === 1 ? '' : 's'}, and ${named}${left ? `; the other ${left} scene${left === 1 ? ' is' : 's are'} directed when drawn` : ''}.`, 'ok');
       checkpoint();
     }
@@ -534,7 +547,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
       enter('style');
       const d = look.direction, had = look.style;
       // Helpers for the things the scenes drawn here show, and only those not made already.
-      const things = d && shots ? thingsIn(doc, ids, d) : [], missing = look.made ? things.filter(t => !look.made!.includes(t)) : things;
+      const things = d && shots ? thingsIn(doc, ids, d) : [], missing = look.style ? things.filter(t => unmade(look.style, t)) : things;
       const depicted = d ? vocabularyLines(doc, { ...d, vocabulary: d.vocabulary.filter(v => missing.includes(v.entity)) }) : [];
       // Staged anew, the style draws the video's things: it sees the subject's own pictures, as the director did.
       const subject = d && shots ? await subjectPictures(refs.length) : { images: [], about: undefined };
@@ -546,7 +559,9 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
         const prompt = styleAdditionPrompt({ doc: lookDoc, base, things: depicted, scenes: ids, views, pictures: refs.length, ...(subject.about && { subjects: subject.about }) });
         const added = await write([system, { role: 'user', content: prompt, ...(images.length && { images }) }], code => checkStyle(`${base}\n\n${code}`), 8_000, 'style', look.style ? 'The added helpers' : 'The style');
         const names = missing.map(t => doc.entities?.find(e => e.id === t)?.name ?? t);
-        style = `${base}\n\n// ── Added for this video${names.length ? `: ${names.join(', ')}` : ''} ──\n${added}`;
+        // Every thing added says how the look depicts it, as the style's own things do: scenes draw a "// Depicts:" thing with its helper.
+        const depicts = missing.flatMap((t, k) => depictsLine(added, names[k]) ? [] : [`// Depicts: ${names[k]} as ${(d?.vocabulary.find(v => v.entity === t)?.depiction ?? names[k]).replace(/\s+/g, ' ')}`]);
+        style = `${base}\n\n// ── Added for this video${names.length ? `: ${names.join(', ')}` : ''} ──\n${[...depicts, added].join('\n')}`;
       } else {
         // The sketch's own style is sent only to keep the mock's layout: staged anew, nothing of the mock is.
         const directed = shots && d ? { vocabulary: depicted, views: Object.fromEntries(Object.entries(d.scenes).map(([id, x]) => [id, x.view])) } : undefined;
@@ -580,11 +595,13 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     const keep = async (id: string, code: string, connected: boolean) => {
       const scene = doc.scenes.find(s => s.id === id)!;
       await save(l => {
-        const was = l.scenes[id];
+        // A scene cleared to be drawn from scratch: its drawing joins the earlier ones, and it is cleared no more.
+        const was = l.scenes[id] ?? l.cleared?.[id];
+        if (l.cleared?.[id]) { const { [id]: _, ...rest } = l.cleared; l = { ...l, cleared: Object.keys(rest).length ? rest : undefined }; }
         // The drawing it replaces is kept, with every one before it.
         const next: Look2DScene = {
           code, hash: contentHash(scene), drawnFor: contentParts(scene), at: Date.now(), run: current.id,
-          ...(was && { earlier: [{ code: was.code, at: was.at, hash: was.hash, ...(was.run && { run: was.run }) }, ...earlierDrawings(was)] }),
+          ...(was && { earlier: [{ code: was.code, at: was.at, hash: was.hash, ...(was.run && { run: was.run }), ...(was.shot && { shot: was.shot }) }, ...earlierDrawings(was)] }),
           ...((connected || (was?.connected && !changedSinceDrawn(scene, was.hash, was.code))) && { connected: true }),
         };
         return { ...l, scenes: { ...l.scenes, [id]: next } };
@@ -685,7 +702,10 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
           const shown = staging === 'keep' ? input.frames?.[id] : undefined;
           const fix = kind === 'fix' ? `What the creator said about this scene, watching the video. It wins over the defaults above, the colour language and this scene's Must keep: where a note contradicts a Must keep line, follow the note and change only what it asks. It never changes the beats, their times or the words on screen. A thing the style has a helper for (its "// Depicts:" lines) is drawn with that helper here as in every scene, never with a drawing of this scene's own, even where a note or another scene draws it otherwise: change it through the helper's options (state, label, size). If a note asks to change how such a thing itself looks, beyond what its helper's options do, that is a change to the look, not to this scene: decline it with \`// Declined note <n>: This changes how the look draws <thing>: apply it to the look.\` If you still cannot make a note's change, keep the code otherwise as it is and put a first line \`// Declined note <n>: <one plain sentence why>\`, one such line per note you declined:\n${reviseFor[id].join('\n')}${direction ? `\n\n${direction}` : ''}${pointed(id)}`
             : restyle ? `${convergeChange({ thing: restyle.entity.name, helper: restyle.helper, functions: topFunctions(codes[id].code).map(f => f.name).filter(n => n !== 'draw') })}${direction ? `\n\n${direction}` : ''}` : '';
-          const prompt = fix ? scenePrompt({ doc: lookDoc, index, style, direction: fix, styled: true, refs: Math.min(SCENE_REFS, refs.length), current: codes[id].code, ...(directed && { shots }) }) : scenePrompt({
+          // Staged anew to change only what the note asks: a drawn scene is revised from its code to its new staging.
+          const revise = restaging && input.restage!.revise && codes[id] ? `The creator asked for this change, and the scene's staging above was revised for it:\n${input.restage!.note?.trim() || 'Follow the staging above.'}\nChange only what this asks; keep everything else as it is drawn: what is where, every beat at its time, the camera and the type.` : '';
+          const prompt = revise ? scenePrompt({ doc: lookDoc, index, style, direction: revise, styled: true, refs: Math.min(SCENE_REFS, refs.length), current: codes[id].code, ...(directed && { shots }) })
+            : fix ? scenePrompt({ doc: lookDoc, index, style, direction: fix, styled: true, refs: Math.min(SCENE_REFS, refs.length), current: codes[id].code, ...(directed && { shots }) }) : scenePrompt({
             doc: lookDoc, index, style, direction: direction || undefined, styled: true, refs: Math.min(SCENE_REFS, refs.length),
             ...(directed && { shots }), ...(plan && { plan: JSON.stringify(plan), stage: staging }), ...(mock && { current: mock, keepBlocking: true }),
             ...(shown?.frames.length && { frames: shown.at.slice(0, shown.frames.length) }),
@@ -708,9 +728,10 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
       checkpoint();
       // Producing ends on the cuts the direction carries something across, where either side was just drawn or
       // they were never connected: from the code and the boundaries, as no frames are drawn in this process.
-      if (kind === 'produce' && shots && !look.graph) {
+      // Staged anew, the cuts into and out of the scenes staged carry over what their new direction says.
+      if ((kind === 'produce' || restaging) && shots && !look.graph) {
         const cuts = doc.scenes.flatMap((s, i) => i > 0 && shots[s.id]?.carries?.length && codes[s.id] && codes[doc.scenes[i - 1].id]
-          && (ids.includes(s.id) || ids.includes(doc.scenes[i - 1].id) || !codes[s.id].connected) ? [s.id] : []);
+          && (ids.includes(s.id) || (ids.includes(doc.scenes[i - 1].id) && !(restaging && undirected.includes(s.id))) || (kind === 'produce' && !codes[s.id].connected)) ? [s.id] : []);
         if (cuts.length) { enter('connect'); await connectAll(cuts, false); }
       }
       if (kind === 'fix') {
@@ -850,6 +871,49 @@ export async function restoreLook2DStyle(board: string, id: string, index = 0): 
   })).doc;
 }
 
+/**
+ * Clear scenes from a look, to draw them from scratch: each drawing (with every one before it) is set aside, and the
+ * scene counts as left to draw. Nothing is lost: drawn again, it is kept with the earlier drawings; until then, put back.
+ */
+export async function clearLook2DScenes(board: string, id: string, scenes: string[]): Promise<StoryboardDoc> {
+  if (onBoard(board).some(j => j.look === id)) throw fail(409, 'That look is being drawn. Stop it first.');
+  return (await updateStoryboard(board, doc => {
+    if (!doc) throw fail(404, `No storyboard "${board}".`);
+    const looks2d = (doc.looks2d ?? []).map(l => {
+      if (l.id !== id) return l;
+      if (l.graph) throw fail(409, 'A scene graph look is redrawn scene by scene, not cleared.');
+      const gone = scenes.filter(s => l.scenes[s]);
+      if (!gone.length) throw fail(400, 'None of those scenes is drawn in this look.');
+      const cleared = { ...(l.cleared ?? {}) }, kept = { ...l.scenes };
+      for (const s of gone) {
+        const now = kept[s], before = cleared[s];
+        // Cleared twice without a drawing between: the one cleared before joins this one's earlier drawings.
+        cleared[s] = before ? { ...now, earlier: [...earlierDrawings(now), { code: before.code, at: before.at, hash: before.hash, ...(before.run && { run: before.run }) }, ...earlierDrawings(before)] } : now;
+        delete kept[s];
+      }
+      return { ...l, scenes: kept, cleared };
+    });
+    return { ...doc, looks2d };
+  })).doc;
+}
+
+/** Put a cleared scene's drawing back in its look, as it was. */
+export async function putBackClearedScene(board: string, id: string, scene: string): Promise<StoryboardDoc> {
+  if (onBoard(board).some(j => j.look === id)) throw fail(409, 'That look is being drawn. Stop it first.');
+  return (await updateStoryboard(board, doc => {
+    if (!doc) throw fail(404, `No storyboard "${board}".`);
+    const looks2d = (doc.looks2d ?? []).map(l => {
+      if (l.id !== id) return l;
+      const was = l.cleared?.[scene];
+      if (!was) throw fail(404, 'That scene has no cleared drawing to put back.');
+      if (l.scenes[scene]) throw fail(409, 'That scene has been drawn again since: its cleared drawing is with its earlier ones, to put back from there.');
+      const { [scene]: _, ...rest } = l.cleared!;
+      return { ...l, scenes: { ...l.scenes, [scene]: was }, cleared: Object.keys(rest).length ? rest : undefined };
+    });
+    return { ...doc, looks2d };
+  })).doc;
+}
+
 export async function restoreLook2DScene(board: string, id: string, scene: string, index = 0): Promise<StoryboardDoc> {
   if (onBoard(board).some(j => j.look === id)) throw fail(409, 'That look is being drawn. Stop it first.');
   return (await updateStoryboard(board, doc => {
@@ -859,12 +923,15 @@ export async function restoreLook2DScene(board: string, id: string, scene: strin
       if (l.id !== id) return l;
       const earlier = s ? earlierDrawings(s) : [], back = earlier[index];
       if (!s || !back) throw fail(404, 'There is no such earlier drawing of that scene to put back.');
-      const { connected: _, previous: __, run: ___, ...was } = s;
+      const { connected: _, previous: __, run: ___, shot: ____, ...was } = s;
+      // A drawing from before the scene was staged anew brings its staging back, and the staging now goes with the drawing now.
+      const staged = back.shot && l.direction ? l.direction.scenes[scene] : undefined, shot = s.shot ?? staged;
       const next: Look2DScene = {
         ...was, code: back.code, at: back.at || s.at, hash: back.hash ?? s.hash, ...(back.run && { run: back.run }),
-        earlier: [{ code: s.code, at: s.at, hash: s.hash, ...(s.run && { run: s.run }) }, ...earlier.filter((_, k) => k !== index)],
+        earlier: [{ code: s.code, at: s.at, hash: s.hash, ...(s.run && { run: s.run }), ...(shot && { shot }) }, ...earlier.filter((_, k) => k !== index)],
       };
-      return { ...l, scenes: { ...l.scenes, [scene]: next } };
+      const direction = back.shot && l.direction ? { ...l.direction, scenes: { ...l.direction.scenes, [scene]: back.shot } } : l.direction;
+      return { ...l, scenes: { ...l.scenes, [scene]: next }, ...(direction && { direction }) };
     });
     return { ...doc, looks2d };
   })).doc;

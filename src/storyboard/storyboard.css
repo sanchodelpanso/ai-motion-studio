@@ -803,6 +803,11 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .aside-lead { margin: 0; font-size: 15px; font-weight: 600; color: var(--text); }
 .sb .aside-text { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--soft); }
 .sb .stage-aside .field-label { margin: 6px 0 0; }
+.sb .beat-plan-list { margin: 0; padding: 0 0 0 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.55; color: var(--soft); }
+.sb .beat-plan-list li.lands { color: var(--text); }
+.sb .beat-plan-list li small { display: block; font-size: 11.5px; color: var(--muted, var(--soft)); }
+.sb .beat-plan-list li.note-done { opacity: .6; }
+.sb .beat-plan-comment { width: 100%; box-sizing: border-box; resize: vertical; font: inherit; font-size: 13.5px; }
 .sb .stage-scroll { flex: 1; min-height: 0; overflow: auto; }
 .sb .toolbar-icon.warn { color: var(--amber); border-color: color-mix(in oklab, var(--amber) 45%, var(--line)); cursor: pointer; }
 .sb .toolbar-icon.action { cursor: pointer; }
@@ -960,6 +965,24 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .preserve-mark { color: var(--cat, var(--cyan)); font-size: 8px; padding-top: 6px; }
 
 .sb .scene-comments { position: fixed; z-index: 18; top: 62px; right: 18px; bottom: 18px; width: min(390px, calc(100vw - 36px)); box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 16px; border: 1px solid #3A4149; border-radius: 11px; background: color-mix(in oklab, var(--panel) 96%, transparent); box-shadow: 0 20px 70px rgba(0,0,0,.55); backdrop-filter: blur(12px); overflow: auto; }
+/* A tool panel opened as a popover under its button: as tall as its content, and compact. */
+.sb .scene-comments.popover { bottom: auto; max-height: calc(100vh - 80px); width: min(430px, calc(100vw - 16px)); gap: 8px; padding: 10px 12px 12px; }
+.sb .popover .comments-head { align-items: center; padding-bottom: 6px; }
+.sb .popover .comments-head .scene-block-label { display: none; }
+.sb .popover .comments-head h3 { margin: 0; font-size: 13.5px; }
+.sb .popover .comments-close { width: 24px; height: 24px; font-size: 18px; }
+.sb .popover .build-panel { gap: 8px; }
+.sb .popover .build-panel > .hint { margin: 0; font-size: 11.5px; }
+.sb .popover .points { padding: 8px 10px; }
+.sb .popover .points .field-label { margin-bottom: 6px; }
+.sb .popover .build-panel .points .actions { margin-top: 6px; }
+.sb .popover .engine-note { margin: 4px 0 0; font-size: 11px; }
+/* Every section after the first is one line: its name, what it is, its button. */
+.sb .popover .points-grid > .points + .points { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.sb .popover .points + .points > .field-label { flex: 1 1 auto; margin: 0; }
+.sb .popover .points + .points > :is(.chips, .actions, .brief-empty) { margin: 0; }
+.sb .popover .points + .points > select { flex: 1 1 150px; width: auto; }
+.sb .popover .points + .points .brief-empty { padding: 3px 8px; font-size: 11.5px; }
 .sb .comments-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .sb .comments-head-actions { display: flex; align-items: center; gap: 8px; }
 .sb .comments-head-actions > span { font: 11px var(--mono); color: var(--muted); }
@@ -1823,13 +1846,74 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .review-tabs { display: inline-flex; gap: 4px; flex-wrap: wrap; }
 .sb .review-tabs button { height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--soft); font-size: 12px; font-family: var(--mono); cursor: pointer; }
 .sb .review-tabs button.on { border-color: var(--cyan); color: var(--text); }
-.sb .review-frame { position: relative; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--ground); touch-action: none; user-select: none; }
+/* The Objects screen of a canvas look: the review fills the viewport, as the 2D animatic does; nothing scrolls but the list. */
+.sb .board-workspace:has(#workspace-panel-objects:not([hidden]) .objects-fit) { padding-bottom: 12px; }
+.sb .objects-fit { height: var(--fit-h, calc(100dvh - 150px)); display: flex; flex-direction: column; gap: 8px; }
+/* Its help button sits at the end of the toolbar's row, not on a row of its own. */
+.sb #workspace-panel-objects:has(.objects-fit) { position: relative; }
+.sb #workspace-panel-objects:has(.objects-fit) > .view-toolbar { position: absolute; top: 16px; right: 0; margin: 0; padding: 0; z-index: 3; }
+.sb #workspace-panel-objects:has(.objects-fit) .objects-fit { padding-top: 16px; }
+.sb .objects-toolbar { padding-right: 44px; }
+.sb .objects-toolbar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sb .objects-toolbar .view-toolbar { margin: 0; padding: 0; border: 0; }
+.sb .objects-toolbar .vfield { display: inline-flex; align-items: center; gap: 8px; }
+.sb .objects-toolbar .quiet.on { border-color: var(--cyan); color: var(--text); }
+.sb .objects-toolbar-status { flex: 1 1 200px; min-width: 0; }
+.sb .objects-toolbar-status .run-line { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb .objects-fit > .error { flex: none; margin: 0; }
+.sb .objects-empty { flex: 1; }
+.sb .objects-cards { display: grid; gap: 12px; }
+.sb .objects-fit .object-review { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.sb .objects-fit .object-review > * { flex: none; }
+.sb .review-main { flex: 1 1 auto !important; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); gap: 12px; }
+.sb .review-stage { min-height: 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 4px; }
+/* The frame as large as its box allows at 16:9. */
+.sb .review-fitbox { min-height: 0; container-type: size; display: grid; place-items: end center; }
+.sb .review-fitbox .review-frame { width: min(100cqw, 100cqh * 16 / 9); }
+.sb .review-note { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb .review-side { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
+.sb .review-side-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.sb .review-side-foot .quiet { padding: 4px 10px; font-size: 12px; }
+.sb .review-side-foot button.link { font: 11.5px var(--mono); color: var(--muted); padding: 0; background: none; border: 0; cursor: pointer; text-decoration: underline dotted; }
+.sb .review-side-foot .hint, .sb .review-side-foot .error { margin: 0; }
+@media (max-width: 1000px) {
+  .sb .objects-fit { height: auto; }
+  .sb .review-main { grid-template-columns: 1fr; }
+  .sb .review-fitbox { container-type: inline-size; }
+  .sb .review-fitbox .review-frame { width: 100%; }
+}
+.sb .review-frame { position: relative; isolation: isolate; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--ground); touch-action: none; user-select: none; }
+.sb .review-frame:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .sb .review-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sb .review-world { position: absolute; inset: 0; transform-origin: 0 0; --z: 1; }
+/* Zoomed, the boxes' lines, tags and handles stay their size on screen. */
+.sb .review-frame.free .review-box { border: none; box-shadow: inset 0 0 0 calc(2px / var(--z)) var(--amber); }
+.sb .review-frame.free .review-box.approved { box-shadow: inset 0 0 0 calc(2px / var(--z)) var(--ok); }
+.sb .review-frame.free .review-box.discarded, .sb .review-frame.free .review-box.hidden { box-shadow: inset 0 0 0 calc(1px / var(--z)) var(--ghost); }
+.sb .review-frame.free .review-box.selected { box-shadow: inset 0 0 0 calc(2px / var(--z)) var(--cyan); }
+.sb .review-frame.free .review-tag { transform: scale(calc(1 / var(--z))); transform-origin: 0 100%; }
+.sb .review-frame.free .review-box .handle { transform: scale(calc(1 / var(--z))); }
+.sb .review-frame.free .review-call { border: none; box-shadow: inset 0 0 0 calc(1px / var(--z)) #fff9; }
+.sb .review-frame.free .review-call span { transform: scale(calc(1 / var(--z))); transform-origin: 100% 0; }
+.sb .review-cam { position: absolute; inset: 0; }
+.sb .review-frame.free { cursor: grab; background: repeating-conic-gradient(#1a1d21 0 25%, #15181b 0 50%) 0 0 / 24px 24px; }
+.sb .review-frame.free:active { cursor: grabbing; }
 .sb .review-box { position: absolute; box-sizing: border-box; border: 2px dashed var(--amber); background: #f2a33c1f; cursor: move; }
 .sb .review-box.approved { border: 2px solid var(--ok); background: #7cc79d26; }
 .sb .review-box.discarded { border: 1px dashed var(--ghost); background: none; opacity: .5; pointer-events: none; }
 .sb .review-box.discarded.selected { pointer-events: auto; }
 .sb .review-box.selected { box-shadow: 0 0 0 2px var(--cyan); z-index: 2; }
+.sb .review-box.picked { outline: 2px dashed var(--cyan); outline-offset: 2px; }
+.sb .review-frame.free .review-box.picked { outline: none; box-shadow: inset 0 0 0 calc(2px / var(--z)) var(--cyan); }
+.sb .review-row.picked { outline: 2px dashed var(--cyan); outline-offset: 1px; }
+/* Shift-click picks a row to merge; it does not select text. */
+.sb .review-row { user-select: none; }
+/* A library object the scene calls: reviewed on the frame, not moved. */
+.sb .review-box.lib { border: 2px solid #b18cff; background: #b18cff14; cursor: pointer; }
+.sb .review-box.lib .review-tag { background: #3a2a5c; }
+.sb .review-frame.free .review-box.lib { border: none; box-shadow: inset 0 0 0 calc(2px / var(--z)) #b18cff; }
+.sb .review-row.lib { border-color: #4b3a75; }
+.sb .review-group { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 6px 2px 0; }
 .sb .review-tag { position: absolute; left: -2px; bottom: 100%; padding: 1px 6px; border-radius: 4px 4px 0 0; background: #000c; color: var(--text); font: 11px var(--mono); white-space: nowrap; pointer-events: none; }
 .sb .review-box .handle { position: absolute; width: 12px; height: 12px; background: var(--cyan); border: 2px solid var(--ground); border-radius: 3px; box-sizing: border-box; }
 .sb .review-box .handle.nw { left: -7px; top: -7px; cursor: nwse-resize; }
@@ -1838,16 +1922,16 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .review-box .handle.se { right: -7px; bottom: -7px; cursor: nwse-resize; }
 .sb .review-call { position: absolute; box-sizing: border-box; border: 1px dotted #fff9; pointer-events: none; }
 .sb .review-call span { position: absolute; right: 0; top: 0; padding: 0 4px; background: #0008; color: #fffc; font: 9px var(--mono); }
-.sb .review-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 960px; }
-.sb .review-row { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); cursor: pointer; }
+.sb .review-list { list-style: none; margin: 0; padding: 0 4px 0 0; display: grid; gap: 6px; align-content: start; min-height: 0; overflow-y: auto; }
+.sb .review-row { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); cursor: pointer; }
 .sb .review-row.approved { border-color: var(--ok); }
 .sb .review-row.discarded { opacity: .55; }
 .sb .review-row.selected { outline: 2px solid var(--cyan); outline-offset: 1px; }
-.sb .review-status { display: inline-flex; gap: 6px; }
+.sb .review-status { display: inline-flex; gap: 6px; flex-wrap: wrap; order: 2; }
+.sb .review-box.hidden { background: none; border-style: dotted; opacity: .7; }
 .sb .review-what { display: grid; gap: 2px; min-width: 0; }
 .sb .review-what .hint { margin: 0; }
 .sb .review-what .warn { color: var(--amber); }
-.sb .review-name { width: 14em; max-width: 100%; }
 
 /* In-UI Provider Authentication Modal */
 .modal.provider-auth-modal {
@@ -2813,3 +2897,47 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .object-reviser { display: grid; gap: 10px; }
 .sb .object-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .sb .object-compare canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--ground); }
+.sb .review-box.lib.hidden { border-style: dotted; background: none; opacity: .7; }
+
+/* The objects player: its controls under the frame, a ◆ over the scrubber where each library object first shows whole. */
+.sb .review-controls { margin-top: 0; flex-wrap: nowrap; }
+.sb .review-scrub { height: auto; min-height: 36px; box-sizing: content-box; }
+.sb .review-mark { z-index: 1; position: absolute; width: 16px; height: 14px; margin-left: -8px; padding: 0 !important; border: 0 !important; background: none !important; color: #b18cff !important; font-size: 15px; line-height: 14px; cursor: pointer; justify-content: center; }
+.sb .review-mark:hover, .sb .review-mark.on { color: #fff !important; text-shadow: 0 0 6px #b18cff; }
+/* The library objects of the scene, two to a row; the one being edited takes their place. */
+.sb .lib-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sb .lib-card { position: relative; display: grid; gap: 2px; padding: 6px; border: 1px solid #4b3a75; border-radius: 8px; background: var(--panel); cursor: pointer; user-select: none; min-width: 0; }
+.sb .lib-card.selected { outline: 2px solid #b18cff; outline-offset: 1px; }
+.sb .lib-card.hidden { opacity: .55; }
+.sb .lib-card .object-solo canvas, .sb .lib-card .object-specimen canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 4px; background: var(--ground); }
+.sb .lib-card .object-specimen .hint { margin: 0; font-size: 10px; }
+.sb .lib-card-name { font-size: 11.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .lib-card-at { font-size: 10.5px; color: var(--muted); }
+.sb .lib-card-tools { position: absolute; top: 10px; right: 10px; display: flex; gap: 4px; }
+.sb .lib-card-tools .icon { width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in oklab, var(--panel) 85%, transparent); color: var(--soft); cursor: pointer; }
+.sb .lib-card-tools .icon[aria-pressed="true"] { color: var(--amber); border-color: var(--amber); }
+.sb .object-editor { display: grid; gap: 8px; align-content: start; overflow-y: auto; min-height: 0; }
+.sb .object-editor-head { display: flex; align-items: center; gap: 10px; }
+.sb .object-editor .hint { margin: 0; }
+.sb .object-solo canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--ground); }
+
+/* All of a look's things, each drawn on its own; one looked at in detail beside them. */
+.sb .things-view { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.sb .things-bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sb .things-bar .hint, .sb .things-bar .error { margin: 0; }
+.sb .things-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.sb .things-grid { min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; align-content: start; padding-right: 4px; }
+.sb .thing-card { display: grid; gap: 3px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); cursor: pointer; min-width: 0; }
+.sb .thing-card:hover { border-color: #4b3a75; }
+.sb .thing-card.selected { outline: 2px solid #b18cff; outline-offset: 1px; }
+.sb .thing-card.missing { border-style: dashed; }
+.sb .thing-card .hint { margin: 0; font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; }
+.sb .thing-card .object-solo canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 5px; background: var(--ground); }
+.sb .thing-card .object-solo .hint { font-size: 11px; }
+.sb .thing-missing { aspect-ratio: 16 / 9; display: grid; place-items: center; border: 1px dashed var(--ghost); border-radius: 5px; color: var(--muted); font: 12px var(--mono); }
+.sb .thing-missing.big { font-size: 14px; }
+.sb .thing-detail { width: min(460px, 38vw); min-height: 0; overflow-y: auto; display: grid; gap: 8px; align-content: start; padding: 12px; border: 1px solid #4b3a75; border-radius: 10px; background: var(--panel); }
+.sb .thing-detail p { margin: 0; }
+.sb .thing-states { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; color: var(--soft); }
+.sb .quiet.danger { color: var(--err); }
+

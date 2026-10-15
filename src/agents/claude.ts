@@ -56,9 +56,10 @@ export function imageMediaType(base64: string) {
 
 /**
  * The CLI takes one user turn, so a repair conversation (request, reply, problems) is folded into
- * one message that quotes the previous reply.
+ * one message that quotes the previous reply. `json`: the reply is a JSON object, as every generator asks; a caller
+ * whose prompts ask for code or prose (and say so themselves) says false, so the system prompt does not contradict them.
  */
-export function toClaudeTurn(messages: ChatMessage[]): ClaudeTurn {
+export function toClaudeTurn(messages: ChatMessage[], json = true): ClaudeTurn {
   const system = messages.filter(m => m.role === 'system').map(m => m.content).join('\n\n');
   const turns = messages.filter(m => m.role !== 'system');
   const images = turns.flatMap(m => m.images ?? []);
@@ -68,7 +69,7 @@ export function toClaudeTurn(messages: ChatMessage[]): ClaudeTurn {
     parts.push(m.role === 'assistant' ? `Your previous reply was:\n${m.content}` : m.content);
   }
   return {
-    system: `${system}\n\nReply with the JSON object only: no explanation before or after it.`,
+    system: json ? `${system}\n\nReply with the JSON object only: no explanation before or after it.` : system,
     content: [
       ...images.map(data => ({ type: 'image' as const, source: { type: 'base64' as const, media_type: imageMediaType(data), data } })),
       { type: 'text', text: parts.join('\n\n') },

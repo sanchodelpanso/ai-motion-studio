@@ -768,12 +768,12 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         <LookPanel doc={doc} run={look2d} onChoose={() => { setAnimaticPanel(''); openWorkspace('look'); }} />
       </SidePanel>}
       {workspace === 'animatic' && !!doc.look2d && <SidePanel id="build-panel" kicker={tr('2D animatic')} title={tr('Build')} open={animaticPanel === 'build'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Build')}>
-        <BuildPanel doc={doc} run={look2d} />
+        <BuildPanel doc={doc} run={look2d} onRefresh={onRefresh} />
       </SidePanel>}
       {workspace === 'animatic' && !!doc.look2d && <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
         <SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onSeek={n => setPlayerSeek(p => ({ at: n.start, k: (p?.k ?? 0) + 1 }))} />
       </SidePanel>}
-      {workspace === 'animatic' && !!doc.look2d && <SidePanel id="scene-build-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Build scene')} ${pad2(index + 1)}`} open={animaticPanel === 'scene'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Build')}>
+      {workspace === 'animatic' && !!doc.look2d && <SidePanel id="scene-build-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Build scene')} ${pad2(index + 1)}`} open={animaticPanel === 'scene'} anchored onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Build')}>
         <SceneBuildPanel doc={doc} index={index} run={look2d} onRefresh={onRefresh} />
       </SidePanel>}
       {workspace === 'animatic' && !!doc.look2d && <SidePanel id="codex-review-panel" kicker={tr('2D animatic')} title={tr('Codex review')} open={animaticPanel === 'review'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Codex review')}>

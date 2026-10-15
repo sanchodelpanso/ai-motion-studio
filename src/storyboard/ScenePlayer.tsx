@@ -64,7 +64,8 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
   const canvas = useRef<HTMLCanvasElement>(null), player = useRef<HTMLDivElement>(null), audio = useRef<HTMLAudioElement | null>(null);
   const time = useRef(0);
   const [t, setT] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  // Paused until asked: a scene opened or picked waits on its first frame.
+  const [playing, setPlaying] = useState(false);
   const [voiceOn, setVoiceOn] = useUIState(doc.id, 'scene-player-voice', true);
   const [commenting, setCommenting] = useState(false);
   const [marquee, setMarquee] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);

@@ -177,7 +177,8 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
 
 /** ChatClient for Node scripts (storyboard and look jobs); the browser uses ClaudeCliClient through the dev server. */
 export class NodeClaudeClient implements ChatClient {
-  constructor(private effort: ClaudeEffort = 'medium') {}
+  /** `json`: as toClaudeTurn's; false for jobs whose prompts ask for code (a scene, a style, edits) in their own words. */
+  constructor(private effort: ClaudeEffort = 'medium', private json = true) {}
 
   chat(req: ChatRequest): Promise<ChatResult> {
     return observedChat('claude', req, request => this.chatUnobserved(request));
@@ -185,7 +186,7 @@ export class NodeClaudeClient implements ChatClient {
 
   private async chatUnobserved(req: ChatRequest): Promise<ChatResult> {
     let text = '', thinking = '';
-    const done = await runClaude(toClaudeTurn(req.messages), {
+    const done = await runClaude(toClaudeTurn(req.messages, this.json), {
       model: req.model, effort: this.effort, signal: req.signal, research: req.research,
       onThinking: delta => { thinking += delta; req.onThinking?.(delta, thinking); },
       onEvent: e => {

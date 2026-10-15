@@ -23,7 +23,7 @@ import { cancelThumbnailJob, deleteThumbnail, startThumbnailJob, thumbnailJobSta
 import { MAX_THUMBNAIL_COUNT, MAX_THUMBNAIL_PROMPT } from '../src/storyboard/thumbnail.ts';
 import { MAX_ASK_CHARS as MAX_ASSET_ASK, MAX_ASSET_BYTES, type AssetChange } from '../src/storyboard/assets.ts';
 import { assetJobStatus, cancelAssetJob, changeAssets, pickCandidate, proposeAssets, startAssetFind, startAssetVector, uploadAssetFile, useEarlierFile } from './asset-job.ts';
-import { cancelLook2DJob, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D } from './look2d-job.ts';
+import { cancelLook2DJob, clearLook2DScenes, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D } from './look2d-job.ts';
 import { decideNote, discardSpecialistProposal, keepSpecialistProposal, proposalAsVersion, recordMisconceptions, specialistStatus, startSpecialists } from './specialist-review.ts';
 import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, startRegeneration } from './plan-regenerate.ts';
 import { dropVersionOn, keepVersionOn, playVersionOn, removeVersionsOn, renameVersionOn, startVersions, versionsStatus } from './scene-versions.ts';
@@ -40,7 +40,7 @@ import { runningShotJob, startLookBatch, startLookJob, startSequenceJob, startSh
 import { listStoryboards, readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
 import { previewOf } from '../src/storyboard/board-preview.ts';
 import type { CandidatePatch, ObjectsRequest, ReviseRequest } from '../src/storyboard/canvas-objects.ts';
-import { cancelObjectsJob, clearReview, keepObject, objectsJobStatus, patchReview, putBackObject, readObjects, readReview, reviseObject, startAnalyzeJob, startExtractJob, syncObjects } from './objects-job.ts';
+import { cancelObjectsJob, clearReview, keepObject, mergeCandidates, removeThings, startHelpersJob, objectsJobStatus, patchReview, putBackObject, readObjects, readReview, reviseObject, startAnalyzeJob, startExtractJob, syncObjects } from './objects-job.ts';
 import { parsePptx } from './pptx.ts';
 import { draftSources, scaleDraftSource } from './board-sources.ts';
 
@@ -333,7 +333,7 @@ export function storyboardApi(): Plugin {
           }
 
           // Objects lifted out of a canvas look's scenes into the look library (objects-job.ts), and copied back in.
-          const objs = /^\/api\/storyboards\/([^/]+)\/objects\/(analyze|extract|review|status|cancel|library|sync|revise|keep|put-back)$/.exec(url);
+          const objs = /^\/api\/storyboards\/([^/]+)\/objects\/(analyze|extract|review|status|cancel|library|sync|revise|keep|put-back|things-remove|things-write)$/.exec(url);
           if (objs) {
             const name = decodeURIComponent(objs[1]), what = objs[2];
             storyboardPath(name);
@@ -347,9 +347,24 @@ export function storyboardApi(): Plugin {
             if (what === 'cancel') return reply(res, 200, { ok: cancelObjectsJob(name) });
             const body = JSON.parse((await readBody(req)) || '{}') as Partial<ObjectsRequest> & { names?: unknown; candidates?: unknown; clear?: unknown };
             if (typeof body.look !== 'string') return reply(res, 400, { error: 'Say which look.' });
+            // The look's things: a helper deleted, or written from its depiction.
+            const things = (body as { things?: unknown }).things;
+            if (what === 'things-remove' || what === 'things-write') {
+              if (!Array.isArray(things) || !things.length || !things.every(x => typeof x === 'string')) return reply(res, 400, { error: 'things is a list of entity ids.' });
+              if (what === 'things-remove') return reply(res, 200, await removeThings(name, body.look, things as string[]));
+              if (!ENGINES.includes(body.engine as ShotEngine) || typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose an engine and a model.' });
+              const st = (body as { state?: { name?: unknown; means?: unknown } }).state;
+              if (st !== undefined && !(st && typeof st.name === 'string' && typeof st.means === 'string')) return reply(res, 400, { error: 'state is {name, means}.' });
+              return reply(res, 200, await startHelpersJob(name, { look: body.look, things: things as string[], again: (body as { again?: unknown }).again === true, ...(st && { state: { name: st.name as string, means: st.means as string } }), engine: body.engine as ShotEngine, model: body.model, ...(typeof body.effort === 'string' && { effort: body.effort }) }));
+            }
             // The creator's review of the candidates, and the page's measure of where each draws.
             if (what === 'review') {
               if (body.clear === true) { await clearReview(name, body.look); return reply(res, 200, { review: null }); }
+              const merge = (body as { merge?: { into?: unknown; from?: unknown } }).merge;
+              if (merge) {
+                if (typeof merge.into !== 'string' || !Array.isArray(merge.from) || !merge.from.every(x => typeof x === 'string')) return reply(res, 400, { error: 'merge is {into, from: [candidate ids]}.' });
+                return reply(res, 200, { review: await mergeCandidates(name, body.look, merge.into, merge.from as string[]) });
+              }
               if (!Array.isArray(body.candidates) || body.candidates.length > 200 || !body.candidates.every(c => c && typeof c === 'object' && typeof (c as CandidatePatch).id === 'string')) return reply(res, 400, { error: 'candidates is a list of changes, each with an id.' });
               return reply(res, 200, { review: await patchReview(name, body.look, body.candidates as CandidatePatch[]) });
             }
@@ -372,11 +387,11 @@ export function storyboardApi(): Plugin {
             const effort = typeof body.effort === 'string' ? { effort: body.effort } : {};
             if (what === 'extract') return reply(res, 200, await startExtractJob(name, { look: body.look, engine: body.engine as ShotEngine, model: body.model, ...effort }));
             if (!Array.isArray(body.scenes) || !body.scenes.every(x => typeof x === 'string')) return reply(res, 400, { error: 'scenes is a list of scene ids.' });
-            return reply(res, 200, await startAnalyzeJob(name, { look: body.look, scenes: body.scenes, engine: body.engine as ShotEngine, model: body.model, ...effort }));
+            return reply(res, 200, await startAnalyzeJob(name, { look: body.look, scenes: body.scenes, engine: body.engine as ShotEngine, model: body.model, ...effort, ...(body.from === 'style' && { from: 'style' as const }) }));
           }
 
           // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.
-          const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|delete|restore-style|restore))?$/.exec(url);
+          const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|delete|restore-style|restore|clear|put-back-cleared))?$/.exec(url);
           if (in2d) {
             const name = decodeURIComponent(in2d[1]), what = in2d[2];
             if (what === 'status' && req.method === 'GET') return reply(res, 200, look2DJobStatus(name));
@@ -403,6 +418,15 @@ export function storyboardApi(): Plugin {
               const index = (body as { index?: unknown }).index;
               return reply(res, 200, await restoreLook2DStyle(name, body.look!, Number.isInteger(index) && (index as number) >= 0 ? index as number : 0));
             }
+            if (what === 'clear') {
+              const ids = (body as { scenes?: unknown }).scenes;
+              if (!Array.isArray(ids) || !ids.length || !ids.every(x => typeof x === 'string')) return reply(res, 400, { error: 'scenes is a list of scene ids.' });
+              return reply(res, 200, await clearLook2DScenes(name, body.look!, ids as string[]));
+            }
+            if (what === 'put-back-cleared') {
+              if (typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which scene.' });
+              return reply(res, 200, await putBackClearedScene(name, body.look!, body.scene));
+            }
             if (what === 'restore') {
               if (typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which scene.' });
               const index = (body as { index?: unknown }).index;
@@ -426,6 +450,9 @@ export function storyboardApi(): Plugin {
             if (!Array.isArray(next) || next.length > MAX_LOOK_PICKS || !next.every(l => l && typeof l.look === 'string' && typeof l.version === 'string')) return reply(res, 400, { error: `next is at most ${MAX_LOOK_PICKS} library looks ({look, version}) to try after this one.` });
             if (next.length && (typeof body.look === 'string' || body.connect || body.produce)) return reply(res, 400, { error: 'Only a new try can have looks queued after it.' });
             if (body.produce && body.connect) return reply(res, 400, { error: 'Producing connects the cuts itself.' });
+            const restage = body.restage;
+            if (restage !== undefined && !(restage && typeof restage === 'object' && (restage.note === undefined || (typeof restage.note === 'string' && restage.note.length <= 4000)) && (restage.draw === undefined || (Array.isArray(restage.draw) && restage.draw.every((id: unknown) => typeof id === 'string' && scenes.includes(id)))) && (restage.revise === undefined || typeof restage.revise === 'boolean'))) return reply(res, 400, { error: 'restage is {note?: at most 4000 characters, draw?: some of the scenes}.' });
+            if (restage && (typeof body.look !== 'string' || body.produce || body.connect || body.notes?.length || restyle || next.length)) return reply(res, 400, { error: 'Scenes are staged anew in a look drawn already, on their own.' });
             // A model for each part of the run, where one is given.
             const models = body.models ?? {};
             if (!models || typeof models !== 'object' || Array.isArray(models) || !Object.entries(models).every(([part, m]) => (LOOK2D_PARTS as readonly string[]).includes(part)
@@ -454,6 +481,7 @@ export function storyboardApi(): Plugin {
               ...(notes.length && { notes }),
               ...(restyle && { restyle: { thing: restyle.thing, change: restyle.change.trim(), ...(restyle.from && { from: restyle.from }), ...(restyle.image && { image: restyle.image }) } }),
               ...(body.staging && { staging: body.staging }),
+              ...(restage && { restage: { ...(restage.note?.trim() && { note: restage.note.trim() }), ...(restage.draw && { draw: restage.draw }), ...(restage.revise && { revise: true }) } }),
               ...(typeof body.direction === 'string' && body.direction.trim() && { direction: body.direction }),
             }));
           }

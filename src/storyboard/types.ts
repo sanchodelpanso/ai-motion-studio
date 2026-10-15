@@ -3,7 +3,7 @@ import { MAX_DELIVERY_CHARS, VOICE_ENGINES, validVoice, type ElevenSettings, typ
 // scenes can be built as a 3D shot, which is an ordinary CS Motion scene file in scenes/. The storyboard file
 // (storyboards/<id>.json) holds the plan and, per scene, the production state of its shot.
 import type { MeasuredTiming, VisualClock } from './voice-timing.ts';
-import type { Direction } from './direction.ts';
+import type { Direction, SceneDirection } from './direction.ts';
 import type { MockScene } from './mock-plan.ts';
 
 /** Why the narration holds: the viewer reads, predicts, compares, watches a change, or moves to a new idea. */
@@ -422,6 +422,11 @@ export interface Look2D {
    */
   graph?: GraphLook;
   scenes: Record<string, Look2DScene>;
+  /**
+   * Scenes cleared from the look to be drawn from scratch, with the drawing each had (and every one before it): they
+   * count as left to draw; drawn again, it joins their earlier drawings; until then it can be put back.
+   */
+  cleared?: Record<string, Look2DScene>;
   /** Library objects (src/storyboard/canvas-objects.ts) copied into the end of its style, by name. */
   objects?: string[];
   at: number;
@@ -466,10 +471,16 @@ export interface Look2DScene {
   previous?: string;
   /** The run that drew it: a run that draws a scene and then connects it leaves two drawings. Older drawings have none. */
   run?: string;
+  /** The staging it was drawn from, once the scene was staged anew and before it is drawn again: put back with it. */
+  shot?: SceneDirection;
 }
 
 /** A scene's drawing in a look from before a later run, kept to put back. */
-export interface Look2DEarlier { code: string; at: number; hash?: string; run?: string }
+export interface Look2DEarlier {
+  code: string; at: number; hash?: string; run?: string;
+  /** The staging it was drawn from, where the scene has been staged anew since: putting it back puts that back too. */
+  shot?: SceneDirection;
+}
 
 /** A scene's earlier drawings in a look, newest first. */
 export const earlierDrawings = (s: Look2DScene): Look2DEarlier[] => s.earlier ?? (s.previous ? [{ code: s.previous, at: 0 }] : []);

@@ -26,7 +26,8 @@ import { drawnInLook } from './sketches/index.ts';
 import { StylePreview, type StyleOption } from './StyleTiles.tsx';
 import { transitionOf } from './animatic.ts';
 import { RestyleDialog, type RestyleAsk } from './RestyleDialog.tsx';
-import { beatsOf, beforeItsRun, durationOf, earlierDrawings, noteWork, openNotes, pad2, scenesPointedTo, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch } from './types.ts';
+import { AddStateDialog } from './LookThings.tsx';
+import { beatsOf, beforeItsRun, durationOf, earlierDrawings, isPause, noteWork, openNotes, pad2, scenesPointedTo, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 import ScenePlayer, { noteArea, noteImageUrl, noteState, noteWords, sceneNotes } from './ScenePlayer.tsx';
 import { useUIState } from './ui-state.tsx';
 import { api } from './scenes-api.ts';
@@ -236,16 +237,24 @@ export function scenesLeft(doc: StoryboardDoc) {
  * The Build side panel: draw the scenes left, or every scene again, in the look and connect the cuts, with
  * instructions for the whole sequence; and fix the timeline's open notes in 2D. One run at a time, stopped here.
  */
-export function BuildPanel({ doc, run }: { doc: StoryboardDoc; run: Look2DRun }) {
+export function BuildPanel({ doc, run, onRefresh }: { doc: StoryboardDoc; run: Look2DRun; onRefresh(): void }) {
   const choice = useEngine({ tools: false });
   const { job, last, start, cancel } = run;
   const [direction, setDirection] = useUIState(doc.id, 'look-production-direction', '');
   const [error, setError] = useState('');
+  /** Scenes picked to clear, to be drawn from scratch. */
+  const [clearing, setClearing] = useState<string[]>([]);
   const now = useNow(job?.id);
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
   if (!look) return null;
 
   const remaining = scenesLeft(doc);
+  const drawnHere = doc.scenes.filter(s => look.scenes[s.id]).map(s => s.id), toClear = clearing.filter(id => drawnHere.includes(id));
+  const clear = async () => {
+    if (!confirm(tr('Clear {n} scenes from the look? They count as left to draw, and the next build draws them from scratch. Their drawings are kept: drawn again, each joins the scene\'s earlier drawings; until then it can be put back.', { n: toClear.length }))) return;
+    setError('');
+    try { await look2dApi.clear(doc.id, look.id, toClear); setClearing([]); onRefresh(); } catch (e) { setError((e as Error).message); }
+  };
   // A scene connects to the one before it once both are drawn in the look.
   const connectable = doc.scenes.flatMap((s, i) => i > 0 && look.scenes[s.id] && look.scenes[doc.scenes[i - 1].id] ? [s.id] : []);
   const unconnected = connectable.filter(id => !look.scenes[id].connected);
@@ -274,7 +283,7 @@ export function BuildPanel({ doc, run }: { doc: StoryboardDoc; run: Look2DRun })
     {planning && <ProduceModal doc={doc} name={`${look.name}${look.library ? ` ${look.library.version}` : ''}`} look={look} onProduce={buildRest} onClose={() => setPlanning(false)} />}
     <div className="points-grid one">
       <Cell label="The whole sequence" tip="Optional instructions, sent with every scene these buttons draw">
-        <textarea rows={3} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} aria-label={tr('Instructions for the whole sequence')} placeholder={tr('Optional. e.g. Keep the same paper texture and slower entrances throughout.')} />
+        <textarea rows={2} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} aria-label={tr('Instructions for the whole sequence')} placeholder={tr('Optional. e.g. Keep the same paper texture and slower entrances throughout.')} />
         <EngineNote choice={choice} />
         <div className="actions">
           {remaining.length ? <button className="go" disabled={!!job || !choice.ready} onClick={() => setPlanning(true)}>{tr('Build the')} {remaining.length} {tr('scene')}{remaining.length === 1 ? '' : 's'} {tr('left, then the cuts')}</button>
@@ -284,6 +293,19 @@ export function BuildPanel({ doc, run }: { doc: StoryboardDoc; run: Look2DRun })
             onClick={() => connect(unconnected.length ? unconnected : connectable)}>{unconnected.length ? `Connect the scenes (${unconnected.length} cuts)` : tr('Connect every cut again')}</button>}
         </div>
       </Cell>
+      {!look.graph && <Cell label="Start over" tip="Clear scenes whose drawing is not worth revising: they count as left to draw, and the next build draws them from scratch, from the plan, the style and the art direction, not from their code. Each drawing is kept to put back." empty="No scene is drawn yet">
+        {drawnHere.length ? <>
+          <div className="objects-scenes" role="group" aria-label={tr('Scenes to clear')}>
+            <label className="check"><input type="checkbox" checked={toClear.length === drawnHere.length} disabled={!!job} onChange={e => setClearing(e.target.checked ? drawnHere : [])} />{tr('Every drawn scene')} ({drawnHere.length})</label>
+            {drawnHere.map(id => <label key={id} className="check" title={doc.scenes.find(s => s.id === id)!.title}><input type="checkbox" checked={toClear.includes(id)} disabled={!!job}
+              onChange={e => setClearing(e.target.checked ? [...toClear, id] : toClear.filter(x => x !== id))} />{sc(id)}</label>)}
+          </div>
+          <div className="actions">
+            <button className="quiet" disabled={!!job || !toClear.length} onClick={clear}>{toClear.length ? `${tr('Clear')} ${toClear.length} ${tr('scene')}${toClear.length === 1 ? '' : 's'}` : tr('Pick scenes to clear')}</button>
+            {!!Object.keys(look.cleared ?? {}).length && <span className="hint">{Object.keys(look.cleared!).length} {tr('cleared, waiting to be drawn')}</span>}
+          </div>
+        </> : undefined}
+      </Cell>}
       <Cell label="Timeline notes" tip="Edit notes marked on the 3D sequence timeline. Fixing them in 2D redraws only the scenes and cuts they touch, and marks each addressed there; reopen it there if it still is not right." empty="No open notes">
         {notes.length ? <>
           <Chips label="Timeline notes" items={notes.map(({ n, revise, cuts }) => <>
@@ -347,6 +369,8 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
   /** The earlier drawing picked to put back, for the scene it was picked on. */
   const [putBack, setPutBack] = useUIState(doc.id, `look-restore.${doc.look2d}.${scene.id}`, 0, v => Number.isInteger(v) && v >= 0);
   const [direction, setDirection] = useUIState(doc.id, `look-scene-direction.${doc.look2d}.${scene.id}`, '');
+  const [restageNote, setRestageNote] = useUIState(doc.id, `look-scene-restage.${doc.look2d}.${scene.id}`, '');
+  const [restageTo, setRestageTo] = useUIState<'scene' | 'chapter' | 'end'>(doc.id, 'look-restage-to', 'scene', v => v === 'scene' || v === 'chapter' || v === 'end');
   const [error, setError] = useState('');
   const now = useNow(job?.id);
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
@@ -363,6 +387,19 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
   const draw = () => run2d(() => start({ look: look.id, scenes: [scene.id], ...framesFor(doc, look.staging, [scene.id]), ...engineOf(choice), ...(direction.trim() && { direction }) }));
   const connect = () => run2d(() => start({ look: look.id, scenes: [scene.id], connect: true, frames: cutFrames(doc, look, [scene.id]), ...engineOf(choice) }));
   const restore = () => run2d(async () => { await look2dApi.restore(doc.id, look.id, scene.id, back); setPutBack(0); onRefresh(); });
+  const cleared = look.cleared?.[scene.id];
+  const clear = () => run2d(async () => {
+    if (!confirm(tr('Clear scene {n} from the look? It counts as left to draw, and drawing it draws it from scratch. Its drawing is kept to put back.', { n: pad2(index + 1) }))) return;
+    await look2dApi.clear(doc.id, look.id, [scene.id]); onRefresh();
+  });
+  const unclear = () => run2d(async () => { await look2dApi.putBackCleared(doc.id, look.id, scene.id); onRefresh(); });
+  // Staged anew: this scene, or it and every scene after it to the end of its chapter or of the video.
+  const after = doc.scenes.slice(index), chapterEnd = after.findIndex(s => s.chapter !== scene.chapter);
+  const restageIds = (restageTo === 'end' ? after : restageTo === 'chapter' ? after.slice(0, chapterEnd < 0 ? after.length : chapterEnd) : [scene]).map(s => s.id);
+  const restage = () => run2d(() => {
+    if (restageIds.length > 1 && !confirm(tr('Stage {n} scenes anew and draw them again? Each drawing replaced is kept to put back, with the staging it was drawn from.', { n: restageIds.length }))) return Promise.resolve();
+    return start({ look: look.id, scenes: restageIds, restage: { ...(restageNote.trim() && { note: restageNote }) }, ...engineOf(choice) });
+  });
 
   return <div className="build-panel sections">
     <p className="hint">{tr('Only this scene changes; a drawing replaced is kept to put back.')}</p>
@@ -371,10 +408,19 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
     {error && <p className="error">{error}</p>}
     <div className="points-grid one">
       <Cell label="Redraw" tip="Draw this scene again in the look. Optional instructions for this scene only; each scene keeps its own draft.">
-        <textarea rows={3} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} aria-label={tr('What to ask of this scene')} placeholder={tr('Optional. e.g. Hold the formula on its paper card for longer.')} />
+        <textarea rows={2} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} aria-label={tr('What to ask of this scene')} placeholder={tr('Optional. e.g. Hold the formula on its paper card for longer.')} />
         <EngineNote choice={choice} />
         <div className="actions"><button className="go" disabled={!!job || !choice.ready} onClick={draw}>{here ? `${tr('Draw scene')} ${pad2(index + 1)} ${tr('again')}` : `${tr('Draw scene')} ${pad2(index + 1)} ${tr('in the look')}`}</button></div>
       </Cell>
+      {look.direction && look.staging !== 'keep' && <Cell label="Re-stage" tip="The visual director writes the staging again (view, composition, camera, each beat) from the plan as it is now and your note, then the scenes are drawn from it. How the look shows each thing stays; a thing new to the plan is given its own depiction. The staging replaced goes back with its drawing.">
+        <textarea rows={3} value={restageNote} onChange={e => setRestageNote(e.target.value)} disabled={!!job} aria-label={tr('What to stage differently')} placeholder={tr('Optional. e.g. Show the chat interface itself, close up: no car body.')} />
+        <div className="seg-btns" role="radiogroup" aria-label={tr('Scenes to re-stage')}>
+          {([['scene', 'This scene'], ['chapter', 'To chapter end'], ['end', 'To the end']] as const).map(([v, label]) =>
+            <button key={v} type="button" role="radio" aria-checked={restageTo === v} disabled={!!job} onClick={() => setRestageTo(v)}>{tr(label)}</button>)}
+        </div>
+        <EngineNote choice={choice} />
+        <div className="actions"><button className="go" disabled={!!job || !choice.ready} onClick={restage}>{restageIds.length === 1 ? `${tr('Re-stage scene')} ${pad2(index + 1)}` : `${tr('Re-stage')} ${restageIds.length} ${tr('scenes')}`}</button></div>
+      </Cell>}
       <Cell label={index ? `${tr('Cut from scene')} ${pad2(index)}` : tr('Opening')} tip="Redraws the start of this scene so shared objects continue from the scene before. Both scenes must be drawn first; a model call."
         empty={index ? 'Draw this scene and the one before to connect them.' : 'The first scene has no cut before it.'}>
         {here && before ? <>
@@ -382,6 +428,11 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
           <div className="actions"><button className="quiet" disabled={!!job || !choice.ready} onClick={connect}>{here.connected ? tr('Connect it again') : `${tr('Connect to scene')} ${pad2(index)}`}</button></div>
         </> : undefined}
       </Cell>
+      {!look.graph && (here || cleared) && <Cell label="Start over" tip="Clear this scene's drawing when it is not worth revising: the scene counts as left to draw, and drawing it draws it from scratch, from the plan, the style and the art direction, not from its code. The drawing is kept to put back.">
+        {here ? <div className="actions"><button className="quiet" disabled={!!job} onClick={clear}>{`${tr('Clear scene')} ${pad2(index + 1)}`}</button></div>
+          : <><Chips items={[`${tr('Cleared')}${cleared!.at ? ` · ${tr('its drawing from')} ${when(cleared!.at)}` : ''}`]} />
+            <div className="actions"><button className="quiet" disabled={!!job} onClick={unclear}>{tr('Put the cleared drawing back')}</button></div></>}
+      </Cell>}
       <Cell label="Earlier drawings" tip="Every drawing this scene had in the look, newest first. Putting one back keeps the drawing now with the others." empty="None yet">
         {earlier.length ? <>
           {earlier.length > 1 ? <select aria-label={`${tr('Earlier drawing of scene')} ${pad2(index + 1)}`} value={back} disabled={!!job} onChange={e => setPutBack(Number(e.target.value))}>
@@ -420,6 +471,8 @@ export function SceneComments({ doc, index, run, onPatch, onSeek }: {
 
   const [error, setError] = useState('');
   const [restyle, setRestyle] = useState<RestyleAsk | null>(null);
+  /** A thing to show another way only where a scene asks for it: a new state of it. */
+  const [addState, setAddState] = useState<{ thing: string; means: string } | null>(null);
   const now = useNow(job?.id);
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
   if (!look) return null;
@@ -656,7 +709,10 @@ export function SceneComments({ doc, index, run, onPatch, onSeek }: {
         {state === 'declined' && <div className="note-declined" role="note">
           <b>{tr('Why it was not applied')}</b>
           <p>{n.declined!.reason}</p>
-          {lookChange(n) && <button type="button" className="go" disabled={!!job} onClick={() => setRestyle(lookChange(n))}>{tr('Apply to the look…')}</button>}
+          {lookChange(n) && <div className="actions">
+            <button type="button" className="go" disabled={!!job} onClick={() => setRestyle(lookChange(n))} title={tr('Change how the look draws it, in every scene')}>{tr('Apply to the look…')}</button>
+            <button type="button" className="quiet" disabled={!!job} onClick={() => setAddState({ thing: lookChange(n)!.thing, means: n.text })} title={tr('Show it this way only where a scene asks for it: a new state, every other scene unchanged')}>{tr('Add as a new state…')}</button>
+          </div>}
           <p className="scene-subtle">{tr('A comment is followed over what the scene must keep, but never changes its beats, their times or the words on screen. Reword it to work with them, or change the scene in the Plan tab first, then apply it again.')}</p>
           {!!scene.keep?.length && <details><summary>{tr('This scene must keep')} ({scene.keep.length})</summary><ul>{scene.keep.map((k, i) => <li key={i}><Colored text={k} /></li>)}</ul></details>}
         </div>}
@@ -679,6 +735,7 @@ export function SceneComments({ doc, index, run, onPatch, onSeek }: {
     </div>}
     <EngineNote choice={choice} />
     {restyle && <RestyleDialog doc={doc} look={look} run={run} ask={restyle} onClose={() => setRestyle(null)} />}
+    {addState && <AddStateDialog doc={doc} look={look} thing={addState.thing} means={addState.means} onClose={() => setAddState(null)} />}
   </div>;
 }
 
@@ -752,6 +809,71 @@ function StaleBadge({ doc, sceneId, since, drawnFor }: { doc: StoryboardDoc; sce
   </span>;
 }
 
+/**
+ * One beat as the plan has it, to read and comment on in the animatic's side panel: what happens, the narration it
+ * lands with, where the eye goes, the type and sounds in its stretch, and what the scene must keep; then how the
+ * visual director staged it. A comment is an edit note over the beat's stretch (to the next beat), the same notes the
+ * Comments panel lists and Apply in 2D follows.
+ */
+function BeatPlan({ doc, index, beat, staging, building, onBuild, onPatch, onComments }: {
+  doc: StoryboardDoc; index: number; beat: number; staging?: string; building: boolean; onBuild(): void;
+  onPatch(patch: StoryboardPatch): unknown; onComments(open?: boolean): void;
+}) {
+  const scene = doc.scenes[index], beats = beatsOf(scene), cue = beats[beat];
+  const [text, setText] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  if (!cue) return null;
+  const [from, label, anchor] = cue, to = beats[beat + 1]?.[0] ?? durationOf(scene);
+  const inside = ([t]: [number, ...unknown[]]) => t >= from - 0.01 && t < to - 0.01;
+  const name = (id: string) => doc.entities?.find(e => e.id === id)?.name ?? id;
+  // Narration: the parts spoken in this stretch, or only the one the beat lands with when the voice is not measured.
+  const timed = scene.voiceTiming?.parts.filter(p => p.start < to - 0.01 && p.end > from + 0.01).map(p => p.id);
+  const spoken = scene.narration.filter(n => timed?.length ? timed.includes(n.id) : n.id === anchor?.part);
+  const typed = (scene.type ?? []).filter(inside), sounds = (scene.sfx ?? []).filter(inside);
+  const notes = sceneNotes(doc, index).filter(n => n.start < scene.start + to - 0.01 && n.end > scene.start + from + 0.01);
+  const r2 = (v: number) => Math.round(v * 100) / 100;
+  const add = async () => {
+    if (!text.trim()) return;
+    setSaving(true); setError('');
+    try {
+      const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+      await onPatch({ notes: { add: [{ id, start: r2(scene.start + from), end: r2(scene.start + to), text: text.trim(), at: Date.now() }] } });
+      setText(''); onComments(true);
+    } catch (e) { setError((e as Error).message); } finally { setSaving(false); }
+  };
+  return <>
+    <p className="scene-block-label">{tr('Beat')} {pad2(beat + 1)} · {from.toFixed(1)}–{to.toFixed(1)} s</p>
+    <h3>{label}</h3>
+    {!!spoken.length && <><div className="field-label"><Tip label="Narration" tip="What is said while this beat is on screen; the part it lands with is marked" /></div>
+      <ul className="beat-plan-list">{spoken.map(n => <li key={n.id} className={n.id === anchor?.part ? 'lands' : undefined}>
+        {isPause(n) ? <em>{tr('Pause')}{n.seconds ? ` · ${n.seconds} s` : ''}: {n.pause}</em> : n.say}
+        {n.id === anchor?.part && <small>{anchor.at === 'end' ? tr('the beat lands as this ends') : tr('the beat lands as this starts')}</small>}
+      </li>)}</ul></>}
+    {anchor?.attend && <><div className="field-label"><Tip label="The eye goes to" tip="The thing in the frame this beat puts attention on" /></div><p className="aside-text">{name(anchor.attend)}</p></>}
+    {!!typed.length && <><div className="field-label"><Tip label="On-screen text" tip="Words that appear in this stretch" /></div>
+      <ul className="beat-plan-list">{typed.map(([t, words], i) => <li key={i}>{words}<small>{t.toFixed(1)} s</small></li>)}</ul></>}
+    {!!sounds.length && <><div className="field-label"><Tip label="Sound" tip="Sound cues in this stretch" /></div>
+      <ul className="beat-plan-list">{sounds.map(([t, what], i) => <li key={i}>{what}<small>{t.toFixed(1)} s</small></li>)}</ul></>}
+    {scene.purpose && <><div className="field-label"><Tip label="What the scene is for" tip="What the scene does for the argument" /></div><p className="aside-text">{scene.purpose}</p></>}
+    {!!scene.keep?.length && <><div className="field-label"><Tip label="Must preserve" tip="What any picture of this scene must keep true; a comment never changes it" /></div>
+      <ul className="beat-plan-list">{scene.keep.map((k, i) => <li key={i}><Colored text={k} /></li>)}</ul></>}
+    <div className="field-label"><Tip label="How it is staged" tip="What the visual director has happen on screen at this beat" /></div>
+    {staging ? <p className="aside-text"><Colored text={staging} /></p> : <p className="brief-empty">{tr('No staging written for this beat.')}</p>}
+    <div className="field-label"><Tip label="Comment on this beat" tip="What you want changed here. It is an edit note over this beat's stretch; apply it in 2D from Comments." /></div>
+    {!!notes.length && <ul className="beat-plan-list">{notes.map(n => <li key={n.id} className={`note-${noteState(n)}`}>{noteWords(n.text)}
+      <small>{tr('Note')} {n.n} · {noteState(n) === 'done' ? tr('applied') : noteState(n) === 'declined' ? tr('not applied') : tr('open')}</small></li>)}</ul>}
+    <textarea className="beat-plan-comment" rows={3} value={text} placeholder={tr('What should change in this beat?')} onChange={e => setText(e.target.value)}
+      onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) void add(); }} />
+    {error && <p className="error" role="alert">{error}</p>}
+    <div className="actions">
+      <button type="button" className="go" disabled={!text.trim() || saving} onClick={() => void add()}>{tr('Add comment')}</button>
+      {!!notes.length && <button type="button" className="quiet" onClick={() => onComments(true)}>{tr('Open comments')}</button>}
+      {staging && <button type="button" className="link" onClick={() => { if (!building) onBuild(); }} title={tr('Write this scene’s staging again from a note, in Build scene')}>{tr('Stage it differently…')}</button>}
+    </div>
+  </>;
+}
+
 /** Selected scene: one scene in the look, its visual direction around its player; building it and its comments are side panels. */
 export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace }: SceneProps) {
   const choice = useEngine({ tools: false });
@@ -798,12 +920,7 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
   const item = aside && aside.kind !== 'beat' ? DIRECTION_ITEMS.find(i => i.id === aside.kind) : undefined;
 
   const asideBody = !aside ? null : aside.kind === 'beat'
-    ? <>
-      <p className="scene-block-label">{tr('Beat')} {pad2(aside.beat + 1)} · {beats[aside.beat]?.[0].toFixed(1)} s</p>
-      <h3>{beats[aside.beat]?.[1]}</h3>
-      <div className="field-label"><Tip label="How it is staged" tip="What the visual director has happen on screen at this beat" /></div>
-      {x?.beats[aside.beat] ? <p className="aside-text"><Colored text={x.beats[aside.beat]} /></p> : <p className="brief-empty">{tr('No staging written for this beat.')}</p>}
-    </>
+    ? <BeatPlan key={`${scene.id}-${aside.beat}`} doc={doc} index={index} beat={aside.beat} staging={x?.beats[aside.beat]} building={building} onBuild={onBuild} onPatch={onPatch} onComments={onComments} />
     : !x ? <p className="brief-empty">{tr('No visual direction has been written for this scene yet.')}</p>
     : aside.kind === 'view' ? <><p className="aside-lead">{x.view}</p><p className="aside-text"><Colored text={x.why} /></p></>
     : aside.kind === 'composition' ? <p className="aside-text"><Colored text={x.composition} /></p>

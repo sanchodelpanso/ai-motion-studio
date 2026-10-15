@@ -1,7 +1,7 @@
 // Where a scene's code draws, measured on a stub context that keeps a transform (the page has a real canvas).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { allCalls, boxOfName, instrument, iou, measureCandidates, sampleTimes, snapTo, traceContext, traceFrame, type Box } from './draw-trace.ts';
+import { allCalls, appearances, boxOfName, drawTraced, drawWithout, instrument, iou, measureCandidates, sampleTimes, snapTo, traceContext, traceFrame, type Box } from './draw-trace.ts';
 
 /** A 1600 × 900 canvas context that does nothing but keep its transform, state stack and the properties a scene sets. */
 function stub() {
@@ -98,6 +98,9 @@ test('a function a scene calls from its style is measured by name, all its calls
   assert.deepEqual(Object.keys(got.b.bounds), ['0.6', '1.2', '1.95']);
   near(got.w.bounds['1.2'], px(720, 470, 160, 40));
   assert.deepEqual(allCalls(CAR, STYLE), ['wheel', 'car', 'badge']);
+  // Merged: a function and lines of the scene, measured as one box.
+  const merged = measureCandidates(STYLE, CAR, 2, [{ id: 'm', at: { fn: 'badge' }, also: [{ fn: 'wheel' }] }], [1.2], { ctx: stub() });
+  near(merged.m.bounds['1.2'], px(90, 90, 790, 420));
 });
 
 test('instrument keeps the line numbers of the code', () => {
@@ -132,4 +135,39 @@ test('the context passes drawing through to the one under it', () => {
   assert.deepEqual(calls, ['1,2,3,4']);
   assert.equal((c as unknown as { fillStyle: string }).fillStyle, 'red');
   assert.equal(t.spans().length, 1);
+});
+
+test('a frame drawn without a target paints everything but what that code draws', () => {
+  const painted: string[] = [], c = stub() as unknown as Record<string, unknown>;
+  c.fillRect = (x: number, y: number) => { painted.push(`${x},${y}`); };
+  const ctx = c as unknown as CanvasRenderingContext2D;
+  assert.ok(drawWithout(ctx, STYLE, CAR, 1, 2, [{ id: 'car', fn: 'car' }]));
+  assert.deepEqual(painted.filter(p => p !== '0,0'), ['90,90'], 'the car and the wheels it draws are left out; the badge is drawn');
+  painted.length = 0;
+  assert.ok(drawWithout(ctx, STYLE, CAR, 1, 2, [{ id: 'lines:x', lines: [5, 5] }]));
+  assert.deepEqual(painted.filter(p => p !== '0,0'), ['700,410'], 'the line that draws the badge is left out');
+});
+
+test('a thing first shows whole once it is inside the frame, grown and opaque', () => {
+  // A part that slides in from off the left (until s = 1), grows (until 2) and fades in (until 3).
+  const code = `function draw(c, s, d) {
+  function part() { const k = Math.min(1, s / 2) || .01; c.globalAlpha = Math.min(1, s / 3) || .01; c.fillRect(Math.min(400, -200 + s * 600), 100, 100 * k, 100 * k); c.globalAlpha = 1; }
+  part();
+}`;
+  const run = appearances(STYLE, code, 4, ['part'], .5, { ctx: stub() });
+  let r = run.next();
+  while (!r.done) r = run.next();
+  assert.deepEqual(r.value.part, { first: 0, full: 3, last: 4 });
+});
+
+test('a frame drawn and measured in one pass: hidden things are measured, not painted; solo paints only them', () => {
+  const painted: string[] = [], c = stub() as unknown as Record<string, unknown>;
+  c.fillRect = (x: number, y: number) => { painted.push(`${x},${y}`); };
+  const ctx = c as unknown as CanvasRenderingContext2D;
+  const spans = drawTraced(ctx, STYLE, CAR, 1, 2, [{ id: 'car', fn: 'car' }, { id: 'badge', fn: 'badge' }], { hide: new Set(['car']) })!;
+  near(boxOfName(spans, 'car')!, px(700, 410, 200, 100));
+  assert.ok(!painted.includes('700,410') && painted.includes('90,90'), 'the car is measured but not painted');
+  painted.length = 0;
+  drawTraced(ctx, STYLE, CAR, 1, 2, [{ id: 'car', fn: 'car' }], { solo: new Set(['car']) });
+  assert.deepEqual(painted, ['700,410'], 'only the car, not the badge nor the background');
 });

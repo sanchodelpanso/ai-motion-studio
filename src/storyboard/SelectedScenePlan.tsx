@@ -6,6 +6,7 @@ import { boardBudget } from './ElevenVoice.tsx';
 import { narrationClipId } from './narration.ts';
 import SceneVersions from './SceneVersions.tsx';
 import { Cell, Chips, SectionHead } from './Sections.tsx';
+import { chapterText, sceneText } from './plan-text.ts';
 import { clipMatches } from './voice-timing.ts';
 import { COMMENT_SECTION_LABELS, durationOf, isPause, pad2, timecode, visualLine, type CommentSection, type Finding, type FindingAnchor, type StoryboardDoc } from './types.ts';
 
@@ -35,6 +36,19 @@ function ActionIcon({ kind, disabled, onClick }: { kind: 'comment' | 'edit'; dis
     {kind === 'comment'
       ? <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.25 3.75h11.5a1.5 1.5 0 0 1 1.5 1.5v7.25a1.5 1.5 0 0 1-1.5 1.5H9l-4.25 3v-3H4.25a1.5 1.5 0 0 1-1.5-1.5V5.25a1.5 1.5 0 0 1 1.5-1.5Z" /></svg>
       : <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 13.75-.75 3 3-.75 9.4-9.4-2.25-2.25L4 13.75Zm8.35-8.35 2.25 2.25" /></svg>}
+  </button>;
+}
+
+/** Copies text made on click to the clipboard, and says so for a moment. */
+function CopyButton({ label, tip, text }: { label: string; tip: string; text(): string }) {
+  const [state, setState] = useState<'' | 'done' | 'failed'>('');
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text()); setState('done'); } catch { setState('failed'); }
+    setTimeout(() => setState(''), 1800);
+  };
+  return <button type="button" className="comment-count copy-plan" title={tip} onClick={() => void copy()}>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9.5" height="9.5" rx="1.5" /><path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H7" /></svg>
+    {state === 'done' ? 'Copied' : state === 'failed' ? 'Could not copy' : label}
   </button>;
 }
 
@@ -191,10 +205,14 @@ export default function SelectedScenePlan({ doc, index, active, voice, voiceErro
     <div className="scene-review-head">
       <div><p className="scene-eyebrow">Scene {pad2(index + 1)} · {doc.categories[scene.category]?.label}</p><h2>{scene.title}</h2>
         <p className="scene-meta">{chapter >= 0 ? `Chapter ${chapter + 1} · ${doc.chapters[chapter].title} · ` : ''}{timecode(scene.start)}–{timecode(scene.end)} · {duration.toFixed(1)} s</p></div>
-      <button className="comment-count" aria-expanded={commentsOpen} onClick={() => setCommentsOpen(open => !open)}>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.25 3.75h11.5a1.5 1.5 0 0 1 1.5 1.5v7.25a1.5 1.5 0 0 1-1.5 1.5H9l-4.25 3v-3H4.25a1.5 1.5 0 0 1-1.5-1.5V5.25a1.5 1.5 0 0 1 1.5-1.5Z" /></svg>
-        Comments <span>{openComments.length}</span>
-      </button>
+      <div className="scene-head-status">
+        <CopyButton label="Copy scene" tip="Copy this scene's plan to the clipboard: role, narration, what viewers see, on-screen text, must preserve and open comments" text={() => sceneText(doc, index, 1)} />
+        {chapter >= 0 && <CopyButton label="Copy chapter" tip={`Copy every scene of chapter ${chapter + 1}, ${doc.chapters[chapter].title}, to the clipboard`} text={() => chapterText(doc, scene.chapter)} />}
+        <button className="comment-count" aria-expanded={commentsOpen} onClick={() => setCommentsOpen(open => !open)}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.25 3.75h11.5a1.5 1.5 0 0 1 1.5 1.5v7.25a1.5 1.5 0 0 1-1.5 1.5H9l-4.25 3v-3H4.25a1.5 1.5 0 0 1-1.5-1.5V5.25a1.5 1.5 0 0 1 1.5-1.5Z" /></svg>
+          Comments <span>{openComments.length}</span>
+        </button>
+      </div>
     </div>
 
     <SceneVersions doc={doc} index={index} onRefresh={onRefresh} onSeek={onCue} />

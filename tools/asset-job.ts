@@ -34,7 +34,7 @@ const MAX_SHOWN_BYTES = 4_000_000;
 const AT_ONCE = 3;
 
 function clientFor(engine: EngineId, effort: string | undefined, json: boolean): ChatClient {
-  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
+  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, json);
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, json);
   if (engine === 'gemini') return new NodeGeminiClient(json);
   return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');

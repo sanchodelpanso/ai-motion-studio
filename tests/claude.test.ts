@@ -110,3 +110,10 @@ test('claudeCommand returns the resolved CLI binary', () => {
   assert.equal(claudeCommand().bin, process.env.CLAUDE_BIN);
   assert.equal(claudeCommand().prefix.length, 0);
 });
+
+test('a turn whose prompts ask for code carries no JSON instruction in its system prompt', async () => {
+  const { toClaudeTurn } = await import('../src/agents/claude.ts');
+  const messages = [{ role: 'system' as const, content: 'Write code.' }, { role: 'user' as const, content: 'A scene, in one js block.' }];
+  assert.match(toClaudeTurn(messages).system, /Reply with the JSON object only/, 'by default, as every generator asks');
+  assert.equal(toClaudeTurn(messages, false).system, 'Write code.');
+});
