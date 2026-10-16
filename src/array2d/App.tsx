@@ -1,4 +1,5 @@
 import { tr } from '../i18n/index.ts';
+import { ArrowUpRight } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import Stage from './Stage';
 import Icon from './Icon';
@@ -217,7 +218,7 @@ export default function App() {
           <label className="theme-control" title={tr('Color theme')}><Icon name={preference === 'system' ? 'monitor' : preference === 'dark' ? 'moon' : 'sun'} size={16} /><span className="sr-only">{tr('Color theme')}</span><select aria-label={tr('Color theme')} value={preference} onChange={e => setPreference(e.target.value as ThemePreference)}><option value="system">{tr('System')}</option><option value="light">{tr('Light')}</option><option value="dark">{tr('Dark')}</option></select></label>
           <button className="icon-button" onClick={() => importRef.current?.click()} aria-label={tr('Import project')} title={tr('Import project JSON')}><Icon name="upload" /></button>
           <button className="icon-button" onClick={exportProject} aria-label={tr('Export project')} title={tr('Export project JSON')}><Icon name="download" /></button>
-          <button ref={presentButton} className="primary-button" onClick={() => { setPresenting(true); requestAnimationFrame(() => stageContainer.current?.focus()); }}><Icon name="play" size={15} />{tr('Present')}<span className="present-key" aria-hidden="true">↗</span></button>
+          <button ref={presentButton} className="primary-button" onClick={() => { setPresenting(true); requestAnimationFrame(() => stageContainer.current?.focus()); }}><Icon name="play" size={15} />{tr('Present')}<span className="present-key" aria-hidden="true"><ArrowUpRight className="glyph" /></span></button>
         </div>
         <input ref={importRef} type="file" accept="application/json,.json" onChange={importProject} className="sr-only" tabIndex={-1} />
       </header>
@@ -233,7 +234,7 @@ export default function App() {
               <div className="scene-card-copy"><span className="scene-number">{tr('SCENE')} {String(i + 1).padStart(2, '0')}</span><strong>{s.name}</strong><span className="scene-duration">{project.scenes[i].duration}s <span>· {['Analogy', 'Position', 'Memory', 'Read', 'Search', 'Write'][i]}</span></span></div>
             </button>)}
           </nav>
-          <div className="storyboard-footer"><span className="tiny-spark" aria-hidden="true">↗</span><p>{tr('A small sequence.')}<br /><strong>{tr('A bigger understanding.')}</strong></p></div>
+          <div className="storyboard-footer"><span className="tiny-spark" aria-hidden="true"><ArrowUpRight className="glyph" /></span><p>{tr('A small sequence.')}<br /><strong>{tr('A bigger understanding.')}</strong></p></div>
         </aside>
 
         <main className="main-panel">

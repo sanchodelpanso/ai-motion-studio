@@ -1,4 +1,5 @@
 import { useId, useState, type ReactNode } from 'react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { Cell, Chips, Section } from './Sections.tsx';
 import { pointsOf, type ExplanationBrief } from './types.ts';
@@ -23,7 +24,7 @@ function OriginalBrief({ text }: { text: string }) {
     {long && !expanded && <p className="brief-preview">{preview}</p>}
     <div id={id} className="brief-original-text" hidden={long && !expanded}>{text}</div>
     {long && <button type="button" className="brief-expand" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(!expanded)}>
-      <span aria-hidden="true">{expanded ? '▾' : '▸'}</span>{tr(expanded ? 'Collapse brief' : 'Read full brief')}
+      {expanded ? <ChevronDown className="glyph" /> : <ChevronRight className="glyph" />}{tr(expanded ? 'Collapse brief' : 'Read full brief')}
     </button>}
   </div>;
 }

@@ -2,6 +2,7 @@
 // analysis found in the voice); otherwise whatever is selected on the timeline: a sentence, a pause inside one, or a
 // silence of the layout.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Play, Star, X } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { DEFAULT_DUCK, EDIT_BUSES, isPause, pad2, partText, pauseSeconds, timecode, timecodeTenths, type EditBus, type StoryboardDoc, type StoryEdit, type StoryScene } from '../storyboard/types.ts';
 import { voiceSource } from '../storyboard/narration.ts';
@@ -174,10 +175,10 @@ function TakeList({ board, clip, text, playing, built, onEdit }: { board: string
   return <>
     <div className="field-label">{tr('Takes')}<span>{tr('the last 5 are kept, and the starred ones')}</span></div>
     {takes && <ul className="takes">{takes.takes.map(t => <li key={t.take} className={t.take === playing ? 'on' : undefined}>
-      <button type="button" className="quiet" aria-label={`${tr('Listen to take')} ${t.take + 1}`} onClick={() => listen(t.take)}>▶</button>
+      <button type="button" className="quiet" aria-label={`${tr('Listen to take')} ${t.take + 1}`} onClick={() => listen(t.take)}><Play className="glyph filled" /></button>
       <span>{tr('Take')} {t.take + 1} · {t.seconds.toFixed(2)} s{t.take === playing ? ` · ${tr('plays')}` : ''}</span>
       <button type="button" className="quiet" aria-pressed={t.starred} title={t.starred ? tr('Starred: kept for good') : tr('Star to keep it for good')}
-        onClick={() => editApi.star(board, clip, t.take, !t.starred).then(setTakes, e => setError((e as Error).message))}>{t.starred ? '★' : '☆'}</button>
+        onClick={() => editApi.star(board, clip, t.take, !t.starred).then(setTakes, e => setError((e as Error).message))}><Star className={t.starred ? 'glyph filled' : 'glyph'} /></button>
       {t.take !== playing && <button type="button" className="quiet" onClick={() => onEdit([{ op: 'clip', clip, set: { take: t.take } }])}>{tr('Use')}</button>}
     </li>)}</ul>}
     <button type="button" className="quiet" disabled={asked} onClick={again} title={`${text.length} ${tr('ElevenLabs characters')}`}>{tr('Speak it again')} · {text.length} {tr('characters')}</button>
@@ -270,7 +271,7 @@ function RangeEditor({ scene: s, asked, plans, onEdit }: { scene: StoryScene; as
     <div className="field-label">{tr('Part of the scene')}<span>{tr('its pauses fit it to a length')}</span></div>
     {!!ranges.length && <ul className="plan-list">{ranges.map(r => { const p = plans.find(x => x.from === r.from && x.to === r.to)?.plan; return <li key={`${r.from}-${r.to}`}>
       <span title={`${itemLabel(s, r.from)} → ${itemLabel(s, r.to)}`}>{itemLabel(s, r.from)} → {itemLabel(s, r.to)}</span>
-      <span>{secs(r.length)}{p && p.missing > 0.001 ? ` (+${p.missing.toFixed(2)})` : ''} <button type="button" className="quiet" aria-label={tr('Remove')} onClick={() => set(ranges.filter(x => x !== r))}>×</button></span></li>; })}</ul>}
+      <span>{secs(r.length)}{p && p.missing > 0.001 ? ` (+${p.missing.toFixed(2)})` : ''} <button type="button" className="quiet" aria-label={tr('Remove')} onClick={() => set(ranges.filter(x => x !== r))}><X className="glyph" /></button></span></li>; })}</ul>}
     <form className="range-row" onSubmit={e => { e.preventDefault(); if (valid) { set([...ranges.filter(r => r.from !== from || r.to !== to), { from, to, length: parseClock(value)! }]); setValue(''); } }}>
       <select aria-label={tr('From')} value={from} onChange={e => setFrom(e.target.value)}>{items.map(n => <option key={n.id} value={n.id}>{itemLabel(s, n.id)}</option>)}</select>
       <select aria-label={tr('To')} value={to} onChange={e => setTo(e.target.value)}>{items.map(n => <option key={n.id} value={n.id}>{itemLabel(s, n.id)}</option>)}</select>

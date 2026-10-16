@@ -3,6 +3,7 @@
 // drawing has to follow it, so the move is also left as a timeline note at the beat's new moment, and "Move and update
 // scene" fixes that note in the 2D look at once: the scene revised from its code as drawn, the rest of it kept.
 import { useEffect, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { planApi } from '../storyboard/api.ts';
 import { beatsWith, landingWords, type BeatMove } from '../storyboard/edit.ts';
@@ -63,7 +64,7 @@ export function BeatMoveDialog({ doc, move, run, onClose, onSaved, onPatch }: {
   return <dialog ref={dialog} className="sb-modal beat-move" aria-labelledby="beat-move-h" onClose={onClose} onClick={e => { if (e.target === e.currentTarget && !saving) onClose(); }}>
     <div className="sb-modal-head">
       <div><p className="scene-block-label">{tr('Move beat')} {pad2(move.k + 1)} · SC {pad2(index + 1)} {scene.title}</p><h2 id="beat-move-h">{beat[1]}</h2></div>
-      <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} disabled={saving} onClick={onClose}>×</button>
+      <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} disabled={saving} onClick={onClose}><X className="glyph" /></button>
     </div>
     <dl className="beat-move-what">
       <dt>{tr('Now')}</dt><dd>{from} · {beat[0].toFixed(1)} s {tr('into the scene')}</dd>

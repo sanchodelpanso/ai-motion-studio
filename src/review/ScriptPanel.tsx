@@ -3,6 +3,7 @@
 // wrote each comment and reply. Comments are the plan's own (findings anchored to a part of a scene), so the creator
 // reads and applies them in the Plan tab.
 import { useState } from 'react';
+import { ChevronLeft, ChevronRight, MessageSquare } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { authorOf, type GuestSection } from '../storyboard/share.ts';
 import { COMMENT_SECTION_LABELS, isPause, pad2, timecode, visualLine, type Finding, type StoryboardDoc } from '../storyboard/types.ts';
@@ -10,7 +11,7 @@ import { COMMENT_SECTION_LABELS, isPause, pad2, timecode, visualLine, type Findi
 export interface Target { scene: string; section: GuestSection; item: number; quote: string }
 
 const when = (at: number) => new Date(at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-const CommentIcon = () => <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.25 3.75h11.5a1.5 1.5 0 0 1 1.5 1.5v7.25a1.5 1.5 0 0 1-1.5 1.5H9l-4.25 3v-3H4.25a1.5 1.5 0 0 1-1.5-1.5V5.25a1.5 1.5 0 0 1 1.5-1.5Z" /></svg>;
+const CommentIcon = () => <MessageSquare />;
 
 function Thread({ doc, finding: f, showScene, busy, onReply, onOpen }: { doc: StoryboardDoc; finding: Finding; showScene: boolean; busy: boolean; onReply(text: string): Promise<boolean>; onOpen(): void }) {
   const [reply, setReply] = useState('');
@@ -59,9 +60,9 @@ export default function ScriptPanel({ doc, index, comments, busy, error, onStep,
 
   return <aside className="review-script" aria-label={tr('Script and comments')}>
     <div className="review-scene-head">
-      <button type="button" className="quiet" disabled={index === 0} aria-label={tr('Previous scene')} onClick={() => onStep(-1)}>‹</button>
+      <button type="button" className="quiet" disabled={index === 0} aria-label={tr('Previous scene')} onClick={() => onStep(-1)}><ChevronLeft className="glyph" /></button>
       <div><p className="review-kicker">{tr('Scene')} {pad2(index + 1)} · {timecode(scene.start)}–{timecode(scene.end)}</p><h2>{scene.title}</h2></div>
-      <button type="button" className="quiet" disabled={index === doc.scenes.length - 1} aria-label={tr('Next scene')} onClick={() => onStep(1)}>›</button>
+      <button type="button" className="quiet" disabled={index === doc.scenes.length - 1} aria-label={tr('Next scene')} onClick={() => onStep(1)}><ChevronRight className="glyph" /></button>
     </div>
 
     <section className="review-part" aria-labelledby="review-narration-h">

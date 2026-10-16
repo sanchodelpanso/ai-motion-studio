@@ -2,6 +2,7 @@
 // with its model and effort. The choice is remembered, and each engine is checked once so the picker can say
 // which are usable before a run fails on one.
 import { tr } from '../i18n/index.ts';
+import { RefreshCw } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { CLAUDE_EFFORTS, CLAUDE_MODELS, cliAtLeast } from '../agents/claude.ts';
 import { ENGINE_IDS, isClaude } from '../agents/engines.ts';
@@ -273,7 +274,7 @@ export function EnginePicker({ choice, disabled, engines = ENGINE_IDS }: { choic
               🔑 {tr('Auth')}
             </button>
           )}
-          <button type="button" className="eng-refresh" onClick={p.refresh} title={tr('Check the providers again')} aria-label={tr('Check the providers again')}>↻</button>
+          <button type="button" className="eng-refresh" onClick={p.refresh} title={tr('Check the providers again')} aria-label={tr('Check the providers again')}><RefreshCw className="glyph" /></button>
         </div>
       </div>
 

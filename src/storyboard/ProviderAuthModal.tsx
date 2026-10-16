@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { providersApi, type AuthSessionState, type ProviderStatus } from '../agents/providers.ts';
 import { tr } from '../i18n/index.ts';
@@ -171,7 +172,7 @@ export function ProviderAuthModal({
                 : tr('In progress…')}
             </div>
           </div>
-          <button type="button" className="icon-button" aria-label={tr('Close')} onClick={onClose}>✕</button>
+          <button type="button" className="icon-button" aria-label={tr('Close')} onClick={onClose}><X className="glyph" /></button>
         </header>
 
         <div className="auth-body">

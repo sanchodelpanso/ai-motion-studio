@@ -13,6 +13,9 @@
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; }
 body { background: var(--bg); overflow: hidden; }
+/* An app, not a page: text is not selectable, but where it is typed and the plan's text, which is read and copied. */
+body { -webkit-user-select: none; user-select: none; }
+input, textarea, [contenteditable]:not([contenteditable="false"]), #workspace-panel-plan { -webkit-user-select: text; user-select: text; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
 button:disabled { cursor: default; opacity: .4; }
@@ -26,6 +29,11 @@ input[type="range"] { accent-color: var(--accent); padding: 0; border: 0; backgr
 .muted { color: var(--muted); }
 svg { width: 16px; height: 16px; fill: currentColor; stroke: currentColor; stroke-width: 0; }
 svg path[fill="none"] { stroke-width: 1.6; }
+/* Icons come from lucide-react: outlined at the studio's stroke weight, sized by where they sit. `filled` marks a solid one (play, pause). */
+svg.lucide { fill: none; stroke-width: 1.6; flex: none; }
+svg.lucide.filled, .sb svg.lucide.filled { fill: currentColor; }
+/* One standing in for a text mark (×, ✓, ‹): as big as the text around it. */
+svg.lucide.glyph { width: 1em; height: 1em; vertical-align: -0.125em; }
 
 .studio {
   display: grid; height: 100vh; position: relative;

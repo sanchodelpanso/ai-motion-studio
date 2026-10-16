@@ -7,6 +7,7 @@
 // the same way (several on one set of stills, built once), and the one the director likes is applied to the Art
 // direction field.
 import { tr } from '../i18n/index.ts';
+import { Check, X } from 'lucide-react';
 import { andSpend } from '../agents/spend.ts';
 import { isClaude } from '../agents/engines.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -85,7 +86,7 @@ function ReviewView({ review: r }: { review: LookReview }) {
         <span className={`badge${r.verdict === 'match' ? ' solid' : ''}`}>{r.verdict === 'match' ? tr('Matches the references') : r.verdict === 'close' ? tr('Close') : tr('Another look')}</span>
         {r.passes > 0 && <span className="hint">{tr('after')} {r.passes} {tr('fix pass')}{r.passes === 1 ? '' : tr('es')}{r.first !== undefined ? `, from ${r.first}/10` : ''}</span>}
       </div>
-      {!!r.traits.length && <ul className="traits">{r.traits.map(t => <li key={t.trait} className={t.pass ? 'pass' : 'fail'}><span aria-label={t.pass ? tr('has it') : tr('missing')}>{t.pass ? '✓' : '✗'}</span> {t.trait}{t.seen && <span className="hint"> — {t.seen}</span>}</li>)}</ul>}
+      {!!r.traits.length && <ul className="traits">{r.traits.map(t => <li key={t.trait} className={t.pass ? 'pass' : 'fail'}><span aria-label={t.pass ? tr('has it') : tr('missing')}>{t.pass ? <Check className="glyph" /> : <X className="glyph" />}</span> {t.trait}{t.seen && <span className="hint"> — {t.seen}</span>}</li>)}</ul>}
       {m && (
         <p className="hint metrics">
           {tr('Background')} <span className="swatch" style={{ background: m.paper.still }} title={m.paper.still} /> {tr('against')} <span className="swatch" style={{ background: m.paper.ref }} title={m.paper.ref} /> ΔE {m.paper.delta}
@@ -261,7 +262,7 @@ export default function LookTestPanel({ doc, artDirection, playhead, onPatch, on
             <div className="look-moment" key={`${m.scene}:${m.t}`}>
               <button type="button" className="thumb" onClick={() => onSeekTime(at(m))} title={tr('Show this moment in the player')}><Sketch doc={doc} moment={m} /></button>
               <span className="mono">{pad2(i + 1)} {doc.scenes[i].short} · {m.t.toFixed(1)} s</span>
-              <button type="button" className="remove" aria-label={`Remove frame ${k + 1}`} onClick={() => setMoments(moments.filter((_, j) => j !== k))} disabled={busy}>×</button>
+              <button type="button" className="remove" aria-label={`Remove frame ${k + 1}`} onClick={() => setMoments(moments.filter((_, j) => j !== k))} disabled={busy}><X className="glyph" /></button>
             </div>
           );
         })}

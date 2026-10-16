@@ -16,7 +16,8 @@ export const sections = (): { id: Section; href: string; label: string }[] => [
   { id: 'dev', href: '/dev.html', label: 'Dev' },
 ];
 
-export const BURGER_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" /></svg>';
+/** lucide's `menu` icon as markup, for the page without React. */
+export const BURGER_ICON = '<svg class="lucide lucide-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16" /></svg>';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 

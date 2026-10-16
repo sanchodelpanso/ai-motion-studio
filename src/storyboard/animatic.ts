@@ -569,6 +569,17 @@ export interface StylePromptInput {
   subjects?: { count: number; key: string };
 }
 
+/**
+ * A style as a prompt shows it: a composed style with each other look's closure folded to one line (its code draws,
+ * but a scene never calls into it), so a model reads the things look's style and the roles handed over, not every
+ * look's whole style. Any other style as it is.
+ */
+export function promptStyle(style: string): string {
+  if (!style.includes('\n// ---- Combined by role ----\n')) return style;
+  return style.replace(/^(\/\/ (.+), in a closure of its own: .*\n)?const (__look\d+) = \(function \(\) \{\n[\s\S]*?\n\}\)\(\);$/gm,
+    (_, __, name: string | undefined, id: string) => `const ${id} = (function () { /* ${name ?? 'another look'}'s own kit and style, folded here: reach it only through the helpers below */ })();`);
+}
+
 /** What the mock looks like: plain enough that it reads as blocking, not as a look. */
 const MOCK_LOOK = `## This is the mock
 The video's look is chosen later. This animatic is the mock: it shows what is on screen, where, and how it moves, and the finished 2D and the 3D shots are built from it. Keep it plain and schematic:
@@ -629,7 +640,7 @@ export const subjectSection = (subjects: { count: number; key: string }, after: 
 ${after ? `After the look's ${after === 1 ? 'picture' : `${after} pictures`}, the` : 'The'} ${subjects.count === 1 ? 'picture attached is a slide' : `${subjects.count} pictures attached are slides`} of the presentation this video was planned from (${subjects.key}). They show the things this video talks about as its audience knows them. Where one pictures a real thing (an organ, a cell, a device, a chart's shape), depict that thing so it matches the picture in silhouette, proportions and parts. Take only what the things are: none of the slides' style, colours, gradients, icons or layout. The look alone decides how it is drawn.`;
 
 /** The style there already, shown to whoever writes on top of it. */
-export const styleBaseSection = (base: string) => `## The style, defined already\nEvery scene runs on it. Its own helpers draw the subjects the look was shown on elsewhere: draw this video's things with its palette, LOOK, textures and manner (appear, emphasis and the like), not with its objects.\n\`\`\`js\n${base}\n\`\`\``;
+export const styleBaseSection = (base: string) => `## The style, defined already\nEvery scene runs on it. Its own helpers draw the subjects the look was shown on elsewhere: draw this video's things with its palette, LOOK, textures and manner (appear, emphasis and the like), not with its objects.\n\`\`\`js\n${promptStyle(base)}\n\`\`\``;
 
 /** What an addition to a style holds: colour keys it lacks, and the helpers named (`helpers`: "One helper per thing above"). */
 export const additionRules = (helpers: string) => `- Object.assign(P, { … }) with a key per colour of the colour language the palette lacks, named by what it means (e.g. found, cost), in the look's colours. Leave it out when none is missing.
@@ -668,7 +679,7 @@ export function restylePrompt({ doc, style, thing, helper, depiction, states, ch
 }): string {
   return [
     `# ${doc.title}${doc.kicker ? ` · ${doc.kicker}` : ''}`,
-    `## The look's style\nEvery scene of the video runs on it. It draws ${thing} with ${helper}(), and every scene that shows ${thing} calls it.\n\`\`\`js\n${style}\n\`\`\``,
+    `## The look's style\nEvery scene of the video runs on it. It draws ${thing} with ${helper}(), and every scene that shows ${thing} calls it.\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
     `## How the look draws ${thing} now\n${depiction ?? `As ${helper}() above draws it.`}${states && Object.keys(states).length ? `\nIts states:\n${Object.entries(states).map(([k, v]) => `- ${k}: ${v}`).join('\n')}` : ''}`,
     `## What the creator wants changed, in every scene\n${change.trim()}`,
     from ? `## ${from.label}, as drawn\nThe creator points to how this scene draws ${thing}. Take that drawing (its parts, proportions, detail and how it moves) into ${helper}(), so every scene draws ${thing} like this:\n\`\`\`js\n${from.code}\n\`\`\`` : '',
@@ -714,8 +725,8 @@ Decide here, once, how this look depicts each, so a viewer reads it at once: a t
     `## The scenes\n${directed
       ? doc.scenes.map((s, i) => `- ${pad2(i + 1)} ${s.title} (${durationOf(s)} s): ${s.purpose ?? s.visuals.slice(0, 2).join(' · ')}${directed.views[s.id] ? ` · seen as: ${directed.views[s.id]}` : ''}`).join('\n')
       : doc.scenes.map(sceneLine).join('\n')}`,
-    current && restyle ? `## The style it has now\n\`\`\`js\n${current}\n\`\`\`\nRedo its look in the art direction above: the palette, the background, LOOK, overlay and how every helper draws. The scenes call this style as it is and ${restyle === 'style' ? 'are not redrawn' : 'keep running on it until each is revised in it'}: keep every key of P and every helper's name and arguments (add more if the look needs them), and change what they draw.`
-      : current ? `## The style it has now\n\`\`\`js\n${current}\n\`\`\`\nRewrite it as asked below. Keep the helpers' names and arguments where you can, so the scenes keep working.` : '',
+    current && restyle ? `## The style it has now\n\`\`\`js\n${promptStyle(current)}\n\`\`\`\nRedo its look in the art direction above: the palette, the background, LOOK, overlay and how every helper draws. The scenes call this style as it is and ${restyle === 'style' ? 'are not redrawn' : 'keep running on it until each is revised in it'}: keep every key of P and every helper's name and arguments (add more if the look needs them), and change what they draw.`
+      : current ? `## The style it has now\n\`\`\`js\n${promptStyle(current)}\n\`\`\`\nRewrite it as asked below. Keep the helpers' names and arguments where you can, so the scenes keep working.` : '',
     direction?.trim() ? `## ${restyle ? 'Also change' : 'What to change'}\n${direction.trim()}` : '',
     `## Write the style
 Reply with one \`\`\`js block, nothing else, that defines:
@@ -810,7 +821,7 @@ Closes on: ${shot.closes}${shot.carries?.length ? `\nCarries over from the scene
     doc.legend.length ? `## Colour language${ownColours(doc) ? ' (each meaning has its key in P: draw it with that key, never a colour of its own)' : ''}\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}` : '',
     sceneLook(doc),
     assetSection(doc, s.id),
-    `## The video's style (loaded before your code: use its P, LOOK and helpers)\nIts "// Depicts:" lines say how this look draws each thing: draw every one of them with its helper. ${DRIVE_HELPERS}\n\`\`\`js\n${style}\n\`\`\``,
+    `## The video's style (loaded before your code: use its P, LOOK and helpers)\nIts "// Depicts:" lines say how this look draws each thing: draw every one of them with its helper. ${DRIVE_HELPERS}\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
     objectsSection(style),
     refs ? `## Look references\nThe ${refs === 1 ? 'picture attached is a look reference' : `${refs} pictures attached are look references`}: draw so that this scene could sit beside ${refs === 1 ? 'it' : 'them'}.` : '',
     current ? `## The scene as drawn now\n\`\`\`js\n${current}\n\`\`\`\nRevise it for what is asked below: change what that is about, keep everything else as it is drawn.` : '',
@@ -844,7 +855,7 @@ Narration over it (not to put on screen): ${spoken}`.replace(/\n{2,}/g, '\n'),
     assetSection(doc, s.id),
     styled ? sceneLook(doc) : '## The mock\nDraw it as the style draws: plain and schematic, labelled shapes, colour only where the colour language puts it. What matters is what is on screen, where, and how it moves, every beat on time.',
     styled && styleCard(style) ? `## The style's helpers (call these; do not redraw what they draw)\n${styleCard(style)}${hasContract(style) ? '\n\nCompose the scene from them: appear() and vanish() for every entrance and exit, focus() where the eye must go, tag() for every label, flow() for whatever travels or links, and the look\'s own helpers for its things. Write your own drawing only for what no helper draws. Never call background() or overlay(): they are drawn for you.' : ''}` : '',
-    `## The video's style (loaded before your code: use its P, LOOK and helpers)\n${DRIVE_HELPERS}\n\`\`\`js\n${style}\n\`\`\``,
+    `## The video's style (loaded before your code: use its P, LOOK and helpers)\n${DRIVE_HELPERS}\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
     styled ? objectsSection(style) : '',
     frames?.length && !(plan && stage === 'free') ? `## The scene as it is drawn now\n${frames.length === 1 ? 'The first picture attached is' : `The first ${frames.length} pictures attached are`} this scene as it is drawn now, at s = ${frames.map(t => t.toFixed(1)).join(', ')}${muted ? ', with most of their colour taken out: the colours are the look\'s, not theirs' : ''}. Redraw it in the style and look above and keep its blocking: what is where in the frame, what appears, moves and leaves when, the framing and the type on screen. Change how things are drawn, not where or when.` : '',
     plan && stage === 'free' ? `## What the scene must show
@@ -882,7 +893,7 @@ export function teachStylePrompt({ name, notes, style, examples }: { name: strin
   return [
     `# Teach the style of "${name}"`,
     notes.trim() ? `## Its art direction\n${notes.trim()}` : '',
-    `## The style\n\`\`\`js\n${style}\n\`\`\``,
+    `## The style\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
     `## Scenes drawn in it\nFinished and approved. They show this look's manner: how it brings things on, points the eye, labels and links things, and lays out a frame.\n\n${examples.map(e => `### ${e.title}${e.note ? ` (${e.note})` : ''}\n\`\`\`js\n${e.code}\n\`\`\``).join('\n\n')}`,
     `## Extend it
 Other artists, some far less experienced, will now draw new scenes in this look from the style alone. Keep every line of it working: every key of P, LOOK, background, overlay and every helper, with its name, arguments and drawing unchanged. The scenes above call them and must draw exactly as they do now. Add:
@@ -919,6 +930,26 @@ export interface ConnectPromptInput {
   note?: string;
   /** The scene before was revised in this run, so its picture may be from before that. */
   revisedBefore?: boolean;
+  /** The scene before plays in another look than this scene (sceneLooks): the cut is a move from that look into this one. */
+  across?: { name: string; notes: string; spec?: LookSpec; closes?: string };
+}
+
+/** The transition a connect between two looks chose, from its reply's first line: "// Transition: wipe". */
+export function chosenTransition(code: string): Transition | undefined {
+  const t = /^\s*\/\/\s*Transition:\s*([a-z]+)/i.exec(code)?.[1]?.toLowerCase();
+  return (TRANSITIONS as readonly string[]).includes(t ?? '') ? t as Transition : undefined;
+}
+
+/** What connecting asks when the scene before is in another look: the opening is the move from that look into this one. */
+function acrossSection(index: number, a: NonNullable<ConnectPromptInput['across']>, now: Transition): string {
+  const notes = a.notes.trim(), clip = notes.length > 1200 ? `${notes.slice(0, 1199)}…` : notes;
+  return `## The cut is between two looks
+Scene ${pad2(index)} plays in another of this video's looks, "${a.name}"${clip ? `:\n${clip}` : '.'}${a.spec?.signatures.length ? `\nWhat makes it that look: ${a.spec.signatures.join('; ')}.` : ''}${a.closes ? `\nIt closes on: ${a.closes}` : ''}
+This scene is in the look of the style below, and its code runs on that style only: the other look's helpers do not exist here. Its code is shown so you know what is where at the cut, not to call.
+Design this scene's opening as the move from that look into this one, so the change of look reads as intended, never as a jump:
+- Over the first 0.6 to 1.5 s, carry the viewer across: what both scenes show (an object, a label, a shape, the place the eye is) starts where and as big as it was at the end of scene ${pad2(index)}, redrawn in this look's own hand, then carries on; this look's ground and medium arrive as a move that suits both (ink or paint spreading from that thing, a sheet sliding over, a wipe along a line scene ${pad2(index)} ends on, a push through the old frame).
+- Then the scene carries on as planned, every beat at its time; the move takes nothing from the first beat.
+- Choose the transition drawn for you at this cut (now ${now}), on the first line of your reply: \`// Transition: <one of ${TRANSITIONS.join(', ')}>\`. Dissolve, wipe, clock and iris show scene ${pad2(index)}'s last frame, in its own look, under this scene while they run (the first picture attached is that frame); cut, fade and punch show none of it; slide and whip push it away. Pick the one your opening is built on.`;
 }
 
 /** What a transition that shows the scene before means for carrying things over the cut. */
@@ -935,13 +966,14 @@ const JOINED: Partial<Record<Transition, string>> = {
  * Connecting a scene to the one before it, once both are drawn in the look: the pictures attached are the last
  * frame of the scene before and the first frame of this one. Only the opening changes.
  */
-export function connectPrompt({ doc, index, style, code, before, pictures = true, shots, note, revisedBefore }: ConnectPromptInput): string {
+export function connectPrompt({ doc, index, style, code, before, pictures = true, shots, note, revisedBefore, across }: ConnectPromptInput): string {
   const s = doc.scenes[index], prev = doc.scenes[index - 1], closes = shots?.[prev.id]?.closes, opens = shots?.[s.id]?.opens, tr = transitionOf(s, shots?.[s.id]);
   return [
     `# Connecting scene ${pad2(index + 1)} (${s.title}) to scene ${pad2(index)} (${prev.title})`,
     `Each scene was drawn on its own. ${pictures ? `The two pictures attached are the last frame of scene ${pad2(index)} and the first frame of scene ${pad2(index + 1)} as drawn now.` : `Read both scenes' code below for where everything is at the end of scene ${pad2(index)} and at the start of scene ${pad2(index + 1)}.`} Make the cut between them read as one video.`,
     pictures && revisedBefore ? `Scene ${pad2(index)} was just revised: its picture may be from before that, and its code below is current.` : '',
     note?.trim() ? `## What the creator said about this cut, watching the video\n${note.trim()}\nThis is why it is being connected again: make what the note is about read as one smooth move.` : '',
+    across ? acrossSection(index, across, tr) : '',
     closes || opens ? `## Where the cut lands\n${closes ? `Scene ${pad2(index)} closes on: ${closes}\n` : ''}${opens ? `Scene ${pad2(index + 1)} was directed to open on: ${opens}\n` : ''}${prev.link ? `How the idea carries on: ${prev.link}\n` : ''}Start this scene on the frame scene ${pad2(index)} ends on: the same framing (zoom and pan), the same projection (isometric stays isometric, flat stays flat), everything both show in the same place, size and state. Where its directed opening differs (closer, another projection, another arrangement), get there by moving the camera or the things over the first second or two, as part of this scene, never by jumping at the cut.` : '',
     `## What to change
 - Anything both scenes show (the same object, label or row of cells) starts this scene where the scene before left it: the same place, size, colour and state. Where it moves on, it moves from there.
@@ -953,10 +985,10 @@ Beats: ${JSON.stringify(beatsOf(s))}
 Exact text cues: ${JSON.stringify(s.type ?? [])}
 Must keep: ${JSON.stringify(s.keep ?? [])}
 Preserve counts, order, values and letter case. Keep the last beat visible through ${durationOf(s)} seconds. No new event, decorative motion or sound hit.`,
-    `## The scene before, as drawn\n\`\`\`js\n${before}\n\`\`\``,
+    `## The scene before, as drawn${across ? ` in ${across.name} (on that look's own style, not loaded here)` : ''}\n\`\`\`js\n${before}\n\`\`\``,
     `## This scene, as drawn\n\`\`\`js\n${code}\n\`\`\``,
     doc.production?.continuity?.length ? `## Continuity rules\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
-    `## The video's style (loaded before your code)\n\`\`\`js\n${style}\n\`\`\``,
-    'Reply with one ```js block, nothing else: this scene\'s whole code, connected.',
+    `## The video's style (loaded before your code)\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
+    across ? 'Reply with one ```js block, nothing else: its first line `// Transition: …`, then this scene\'s whole code, connected.' : 'Reply with one ```js block, nothing else: this scene\'s whole code, connected.',
   ].filter(Boolean).join('\n\n');
 }

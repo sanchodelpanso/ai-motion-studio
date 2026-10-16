@@ -1,6 +1,7 @@
 // The review page's player: the whole video as the 2D draws it (in its look, when it has one), with its voice-over,
 // music and effects as the cut lays them out, and a timeline of its chapters and scenes to scrub. It only plays.
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import { Maximize, Pause, Play, SkipBack, SkipForward } from 'lucide-react';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
 import { resolveProgram } from '../editor/program.ts';
 import { tr } from '../i18n/index.ts';
@@ -8,8 +9,6 @@ import { useAssetImages } from '../storyboard/asset-images.ts';
 import type { ShareView } from '../storyboard/share.ts';
 import { drawSketch, drawnInLook, SKETCH_FONTS } from '../storyboard/sketches/index.ts';
 import { chapterEnd, chapterStart, durationOf, pad2, sceneAt, timecode } from '../storyboard/types.ts';
-
-const Icon = ({ d }: { d: string }) => <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d={d} fill="currentColor" /></svg>;
 
 export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene }: {
   view: ShareView;
@@ -23,7 +22,7 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene 
 }) {
   const { doc } = view;
   const produced = doc.looks2d?.find(l => l.id === doc.look2d);
-  const lookDoc = useMemo(() => produced ? drawnInLook(doc, produced) : null, [doc, produced]);
+  const lookDoc = useMemo(() => produced ? drawnInLook(doc, produced, { video: true }) : null, [doc, produced]);
   const [inLook, setInLook] = useState(true);
   const shown = inLook && lookDoc ? lookDoc : doc;
   const program = useMemo(() => resolveProgram(doc, { voice: view.voice, sound: view.sound }), [doc, view.voice, view.sound]);
@@ -116,9 +115,9 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene 
       <span className="review-tag">{tr('SC')} {pad2(index + 1)} · {s.short || s.title}</span>
     </div>
     <div className="review-controls">
-      <button type="button" className="icon" aria-label={tr('Previous scene')} title={tr('Previous scene (←)')} onClick={() => step(-1)}><Icon d="M3 3h2v10H3zM13 3v10L6 8z" /></button>
-      <button type="button" className="primary" aria-label={playing ? tr('Pause') : tr('Play')} onClick={toggle}><Icon d={playing ? 'M4 2.5h3v11H4zM9 2.5h3v11H9z' : 'M4 2.5v11L13.5 8z'} /></button>
-      <button type="button" className="icon" aria-label={tr('Next scene')} title={tr('Next scene (→)')} onClick={() => step(1)}><Icon d="M11 3h2v10h-2zM3 3v10l7-5z" /></button>
+      <button type="button" className="icon" aria-label={tr('Previous scene')} title={tr('Previous scene (←)')} onClick={() => step(-1)}><SkipBack className="filled" /></button>
+      <button type="button" className="primary" aria-label={playing ? tr('Pause') : tr('Play')} onClick={toggle}>{playing ? <Pause className="filled" /> : <Play className="filled" />}</button>
+      <button type="button" className="icon" aria-label={tr('Next scene')} title={tr('Next scene (→)')} onClick={() => step(1)}><SkipForward className="filled" /></button>
       <span className="tc">{timecode(second)} / {timecode(shown.duration)}</span>
       <span className="spacer" />
       {lookDoc && <span className="review-views" role="radiogroup" aria-label={tr('Frame shows')}>
@@ -127,7 +126,7 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene 
       </span>}
       <button type="button" className="quiet" aria-pressed={sound} disabled={!heard} title={heard ? '' : tr('No voice-over or sound yet')} onClick={() => { audio.current!.unlock(); setSound(v => !v); }}>{sound && heard ? tr('Sound on') : tr('Sound off')}</button>
       <button type="button" className="icon" aria-label={tr('Full screen')} onClick={() => frame.current?.requestFullscreen().catch(() => undefined)}>
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" /></svg>
+        <Maximize />
       </button>
     </div>
     <div className="review-timeline-box">

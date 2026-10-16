@@ -8,6 +8,7 @@
 // has changed since. Notes are accepted or rejected one by one; the creator then regenerates the plan from the
 // accepted ones and keeps the result, or not, once they have seen what it changes.
 import { tr } from '../i18n/index.ts';
+import { Check, X } from 'lucide-react';
 import { andSpend } from '../agents/spend.ts';
 import { useCallback, useEffect, useState } from 'react';
 import { planApi, type ReviewStatus } from './api.ts';
@@ -186,13 +187,13 @@ function NotesReview({ doc, review, writer, also, name, onSeek, busy, onDecide, 
   return <>
     <p>{review.summary}</p>
     {!!review.checks?.length && (
-      <ul className="checks">{review.checks.map(c => <li key={c.check} className={c.ok ? 'ok' : 'no'}>{c.ok ? '✓' : '✗'} {c.check}{c.note && <span className="hint"> · {c.note}</span>}</li>)}</ul>
+      <ul className="checks">{review.checks.map(c => <li key={c.check} className={c.ok ? 'ok' : 'no'}>{c.ok ? <Check className="glyph" /> : <X className="glyph" />} {c.check}{c.note && <span className="hint"> · {c.note}</span>}</li>)}</ul>
     )}
     {!!review.misconceptions?.length && <>
       <div className="field-label">{tr('Misconceptions')}<span>{review.misconceptions.filter(m => m.addressed).length} {tr('of')} {review.misconceptions.length} {tr('addressed')}</span></div>
       <ul className="checks">{review.misconceptions.map(m => (
         <li key={m.misconception} className={m.addressed ? 'ok' : 'no'}>
-          {m.addressed ? '✓' : '✗'} {misconceptions[m.misconception] ?? `Misconception ${m.misconception + 1}`}
+          {m.addressed ? <Check className="glyph" /> : <X className="glyph" />} {misconceptions[m.misconception] ?? `Misconception ${m.misconception + 1}`}
           {!!m.scenes.length && <> · {m.scenes.map((id, k) => <span key={id}>{k ? ', ' : ''}<button className="link" onClick={() => onSeek(id)}>{name(id)}</button></span>)}</>}
           {m.note && <span className="hint"> · {m.note}</span>}
         </li>
@@ -234,7 +235,7 @@ function RegenerationView({ doc, r, busy, onKeep, onDiscard }: { doc: Storyboard
         {state && <span>{state}</span>}
       </div>
       <ul className="checks">{r.notes.map((n, k) => (
-        <li key={`${n.review}/${n.note}`} className={r.applied[k]?.done ? 'ok' : 'no'}>{r.applied[k]?.done ? '✓' : '✗'} {n.problem}{r.applied[k]?.how && <span className="hint"> · {r.applied[k].how}</span>}</li>
+        <li key={`${n.review}/${n.note}`} className={r.applied[k]?.done ? 'ok' : 'no'}>{r.applied[k]?.done ? <Check className="glyph" /> : <X className="glyph" />} {n.problem}{r.applied[k]?.how && <span className="hint"> · {r.applied[k].how}</span>}</li>
       ))}</ul>
       {r.extra && <p className="hint">{tr('Your instructions: “')}{r.extra}”</p>}
       <p>
@@ -453,7 +454,7 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
               <p>{review.summary}</p>
               {review.revision !== revision && <p className="hint">{tr('It read revision')} {review.revision}{tr('; the plan is at')} {revision}{tr('. A proposal whose scenes changed since cannot be kept.')}</p>}
               {!!review.checks?.length && (
-                <ul className="checks">{review.checks.map(c => <li key={c.check} className={c.ok ? 'ok' : 'no'}>{c.ok ? '✓' : '✗'} {c.check}{c.note && <span className="hint"> · {c.note}</span>}</li>)}</ul>
+                <ul className="checks">{review.checks.map(c => <li key={c.check} className={c.ok ? 'ok' : 'no'}>{c.ok ? <Check className="glyph" /> : <X className="glyph" />} {c.check}{c.note && <span className="hint"> · {c.note}</span>}</li>)}</ul>
               )}
               {!!rough.length && (
                 <ul className="joins">{rough.map(j => (

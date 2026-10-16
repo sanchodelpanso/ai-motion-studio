@@ -2,6 +2,7 @@
 // drawing of it to take, or a picture. The run rewrites the thing's helper in the style (every scene that calls it
 // draws it so from then on), then brings the scenes ticked here, which draw the thing their own way, onto the helper.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { useEngine } from './engine.tsx';
 import { helperOf, helperUse } from './look-helpers.ts';
@@ -51,7 +52,7 @@ export function RestyleDialog({ doc, look, run, ask, onClose }: { doc: Storyboar
   return <dialog ref={dialog} className="sb-modal restyle" aria-labelledby="restyle-h" onClose={onClose} onClick={e => { if (e.target === e.currentTarget && !busy) onClose(); }}>
     <div className="sb-modal-head">
       <div><p className="scene-block-label">{tr('Change in the look')} · {look.name}{helper ? ` · ${helper}()` : ''}</p><h2 id="restyle-h">{tr('How the look draws')} {entity?.name ?? ask.thing}</h2></div>
-      <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} disabled={!!busy} onClick={onClose}>×</button>
+      <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} disabled={!!busy} onClick={onClose}><X className="glyph" /></button>
     </div>
     {depiction && <p className="scene-subtle">{tr('Now')}: {depiction}</p>}
     <label>

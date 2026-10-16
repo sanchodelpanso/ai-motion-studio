@@ -1,24 +1,28 @@
 import { DevMonitor } from './DevMonitor.tsx';
+import { BookOpen, History, Maximize, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, SearchCheck, SkipBack, SkipForward, Timer, Undo2, Users, X } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { shotClock, takeClock, visualTime, voiceTrackMatches } from './voice-timing.ts';
 import AnimaticReview, { type ReviewSummary } from './AnimaticReview.tsx';
 import { Disclosure, readUI, writeUI, useUIState } from './ui-state.tsx';
 import { planProblems } from './edit.ts';
 import { RegeneratePanel } from './Specialists.tsx';
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { compile, sample, type Compiled, type SceneDoc } from '../engine/index.ts';
 import { SceneRenderer } from '../render/SceneRenderer.ts';
 import { trackVersion, voiceUrl } from '../voice/api.ts';
 import { useSoundStatus, type SoundKind } from '../sound/state.ts';
 import { Cell, Chips, Section } from './Sections.tsx';
-import { PanelToggle, SceneStrip, SidePanel, ViewToolbar, WorkspaceRail, WORKSPACES, shownWorkspaces, type Workspace } from './Navigation.tsx';
+import { HelpButton, PanelToggle, SceneStrip, SidePanel, ViewToolbar, WorkspaceRail, WORKSPACES, shownWorkspaces, type Workspace } from './Navigation.tsx';
 import { show3d } from './features.ts';
 import AnimaticPanel, { sketchSceneStatuses, useSketch } from './AnimaticPanel.tsx';
+import StillsPanel, { stillAt, stillsSceneStatuses, useStills } from './StillsPanel.tsx';
+import { stillsApi } from './api.ts';
 import { Look2DTries, lookSceneStatuses, useLook2D } from './Look2D.tsx';
 import { AnimaticScene, AnimaticTechnical, BUILD_ICON, BuildPanel, ChooseLook, LookChip, LookPanel, SceneBuildPanel, SceneComments, scenesLeft, VisualLanguagePanel } from './Animatic2D.tsx';
 import ExportPanel from './ExportPanel.tsx';
 import ThumbnailPanel from './ThumbnailPanel.tsx';
 import TagExplorer from './TagExplorer.tsx';
+import { ChapterDraftDialog } from './ChapterDraft.tsx';
 import FinalReview from './FinalReview.tsx';
 import LookTestPanel from './LookTestPanel.tsx';
 import PlanPanel from './PlanPanel.tsx';
@@ -45,7 +49,8 @@ import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
 import { useCut } from '../editor/useCut.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
 import { changedSinceDrawn } from './staleness.ts';
-import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type StoryboardDoc, type StoryboardPatch } from './types.ts';
+import { typing } from './ScenePlayer.tsx';
+import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
 
 /** The 3D features, on unless turned off in Settings (which reloads the page). */
 const ON_3D = show3d();
@@ -75,8 +80,8 @@ const EDITOR_MODES: { id: EditorMode; label: string; title: string }[] = [
   { id: 'view', label: tr('View only'), title: tr('Watch and scrub the video: nothing on the timeline can be changed') },
   { id: 'edit', label: tr('Edit'), title: tr('Change the cut: drag sentences, pauses, music and effects on the timeline, and set levels in the Inspector') },
 ];
-const INSPECTOR_ICON = <><rect x="3" y="3.5" width="14" height="13" rx="2" /><path d="M12 3.5v13M14.2 7h.01M14.2 10h.01" /></>;
-const TIMING_ICON = <><circle cx="10" cy="11" r="6.25" /><path d="M10 7.5V11l2.4 1.6M8 2.5h4" /></>;
+const INSPECTOR_ICON = <PanelRight />;
+const TIMING_ICON = <Timer />;
 const TRACKS_KEY = 'cs-motion.storyboard.tracks';
 /** The audio tracks the preview can play, each on or off. */
 type AudioTrack = 'voice' | SoundKind;
@@ -117,7 +122,7 @@ function ModeSwitch({ value, onChange }: { value: EditorMode; onChange(mode: Edi
   </span>;
 }
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const Play = ({ playing }: { playing: boolean }) => <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">{playing ? <path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor" /> : <path d="M4 2.5v11L13.5 8z" fill="currentColor" />}</svg>;
+const Play = ({ playing }: { playing: boolean }) => playing ? <Pause className="filled" /> : <PlayIcon className="filled" />;
 
 interface Props {
   doc: StoryboardDoc;
@@ -148,6 +153,8 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const [inspectorOpen, setInspectorOpen] = useState(false);
   /** A beat let go on the Editor's timeline somewhere else, waiting to be confirmed. */
   const [beatMove, setBeatMove] = useState<BeatMove | null>(null);
+  /** The chapter being drawn freestyle, from the icon on its name in the 2D animatic's scene strip. */
+  const [freestyle, setFreestyle] = useState<string | null>(null);
   /** Voice-over's side panel: the selected scene's per-sentence speed and pauses. */
   const [timingOpen, setTimingOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -182,6 +189,26 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   };
   const T = useRef(readUI(doc.id, 'playhead', doc.start ?? 0, v => Number.isFinite(v) && v >= 0 && v < doc.duration));
   const [index, setIndex] = useState(() => sceneAt(doc, T.current));
+  /**
+   * The 2D animatic fills the window below where it starts, whatever sits above it, so the player gets every pixel of
+   * height there is: measured when it shows, when the window resizes and when what is above it changes size.
+   */
+  const animaticFit = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = animaticFit.current;
+    if (!el || workspace !== 'animatic') return;
+    // Narrow windows stack the player and its panels and scroll (the stylesheet's height: auto): left alone there.
+    const fit = () => {
+      if (window.innerWidth <= 1000) { el.style.height = ''; return; }
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      el.style.height = `${Math.max(560, window.innerHeight - top - 16)}px`;
+    };
+    fit();
+    const above = new ResizeObserver(fit);
+    for (let n: Element | null = el; n && n !== document.body; n = n.parentElement) if (n.previousElementSibling) above.observe(n.previousElementSibling);
+    window.addEventListener('resize', fit);
+    return () => { above.disconnect(); window.removeEventListener('resize', fit); };
+  }, [workspace, doc.id]);
   const [second, setSecond] = useState(0);
   const [playing, setPlaying] = useState(false);
   // It plays at normal speed, straight on, until J, K and L shuttle it (backwards too, silently).
@@ -207,7 +234,12 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const voice = useVoiceStatus(doc.id);
   const sound = useSoundStatus(doc.id);
   const sketch = useSketch(doc.id, doc.review?.revision ?? 0);
-  const sketchStatuses = useMemo(() => sketchSceneStatuses(doc, sketch), [doc, sketch.job, sketch.last]);
+  const stills = useStills(doc.id, doc.review?.revision ?? 0);
+  // The sketch is the animated mock or stills in the look, one per beat: the creator picks which to work with.
+  const [sketchMode, setSketchMode] = useUIState<'mock' | 'images'>(doc.id, 'sketch-mode', 'mock', v => v === 'mock' || v === 'images');
+  const mockStatuses = useMemo(() => sketchSceneStatuses(doc, sketch), [doc, sketch.job, sketch.last]);
+  const imageStatuses = useMemo(() => stillsSceneStatuses(doc, stills), [doc, stills.job, stills.last]);
+  const sketchStatuses = sketchMode === 'images' ? imageStatuses : mockStatuses;
   const look2d = useLook2D(doc.id, doc.looks2d);
   const lookStatuses = useMemo(() => lookSceneStatuses(doc, look2d), [doc, look2d.job]);
   const [selectArea, setSelectArea] = useState(false);
@@ -218,7 +250,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const [hoverObject, setHoverObject] = useState<FrameNode | null>(null);
   // The 2D in the look it is produced in, drawn over the mock: what the Look view plays.
   const produced = doc.looks2d?.find(l => l.id === doc.look2d);
-  const lookDoc = useMemo(() => produced ? drawnInLook(doc, produced) : null, [doc, produced]);
+  const lookDoc = useMemo(() => produced ? drawnInLook(doc, produced, { video: true }) : null, [doc, produced]);
   // One player for the whole cut: voice, music and effects, as the Program lays them out.
   const audio = useRef<ProgramPlayer | null>(null);
   audio.current ??= new ProgramPlayer();
@@ -265,8 +297,6 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [editing, cut.undo, cut.redo]);
-  const cued = doc.scenes.filter(x => x.sfx?.length).length;
-  const soundSummary = cued ? `${soundStatuses.filter(x => x.tone === 'ready').length} ${tr('of')} ${cued} ${tr('scenes with cues ready')}` : tr('No sound cues planned');
 
   // The loop reads the latest of everything through this, so it never has to restart.
   const live = useRef({ doc, lookDoc, compiled, takes, names, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea, treeKey: '', dirty: true });
@@ -431,9 +461,10 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (workspace !== 'editor' || e.metaKey || e.ctrlKey || e.altKey) return;
+      // Space plays and pauses wherever the focus is, but where text is typed; the other keys only from the player.
+      if (e.key === ' ') { if (!typing(e.target)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) togglePlay(); } return; }
       if (e.target !== document.body && !(e.target instanceof HTMLElement && (e.target.classList.contains('player') || e.target.closest('.editor-timeline')))) return;
-      if (e.key === ' ') { e.preventDefault(); togglePlay(); }
-      else if (editing && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      if (editing && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
         // Editing steps by frames, or by seconds with Shift; viewing steps from scene to scene.
         e.preventDefault();
         const by = e.key === 'ArrowRight' ? 1 : -1;
@@ -448,8 +479,8 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       else if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'f' || e.key === 'F') toggleFull();
     };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
   }, [workspace, editing, step, togglePlay, shuttle]);
 
   // Fullscreen takes the player: the frame, its controls and the timeline, so it can still be played and scrubbed.
@@ -530,6 +561,8 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   };
 
   const s = doc.scenes[index];
+  // Images mode shows the scene's still for the beat at the playhead over the sketch; a scene without one plays its mock.
+  const still = sketchMode === 'images' && (view === 'sketch' || (view === 'look' && !lookDoc)) ? stillAt(doc, s, T.current - s.start) : undefined;
   const shownView: View = view === 'look' && !lookDoc ? 'sketch' : view, wants3d = shownView === '3d' || shownView === 'compare', inLook = !!produced?.scenes[s.id];
   const c = compiled[index], take = takes[index], showTake = wants3d && !!take, show3d = wants3d && (!!c || !!take), dur = durationOf(s);
   const builtCount = compiled.filter((x, i) => x || takes[i]).length;
@@ -559,12 +592,24 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
     <div className="wrap board-workspace">
       <header className="board-context">
         <h1>{WORKSPACES.find(w => w.id === workspace)?.label}</h1>
-        <div className="board-summary" aria-label={tr('Storyboard summary')}><span title={doc.brief ? tr('Actual runtime, then the length asked for in the brief') : undefined}>{timecode(doc.duration)} {tr('runtime')}{doc.brief && <span className="board-target"> / {doc.brief.minutes} {tr('min requested')}</span>}</span>{doc.brief && <span>{doc.brief.language ?? tr('English')}</span>}<span>{doc.scenes.length} {tr('scenes')}</span>{doc.brief && <button type="button" className={`ready${problems.length ? '' : ' done'}`} onClick={openPlan}
+        <div className="board-summary" aria-label={tr('Storyboard summary')}><span title={doc.brief ? tr('Actual runtime, then the length asked for in the brief') : undefined}>{timecode(doc.duration)} {tr('runtime')}{doc.brief && <span className="board-target"> / {doc.brief.minutes} {tr('min requested')}</span>}</span>{doc.brief && <span>{doc.brief.language ?? tr('English')}</span>}{!progress.length && <span>{doc.scenes.length} {tr('scenes')}</span>}{doc.brief && <button type="button" className={`ready${problems.length ? '' : ' done'}`} onClick={openPlan}
           title={problems.length ? problems.join('\n') : tr('No open problems in the plan')}>{problems.length ? `${tr('Plan')} · ${problems.length} ${tr('open')}` : tr('Plan ready')}</button>}{progress.map(p => <button key={p.label} type="button" className={`ready${p.done === doc.scenes.length ? ' done' : ''}`} onClick={() => openWorkspace(p.open)}
           title={`${p.done} of ${doc.scenes.length} scenes ready in ${p.label}`}>{p.label} {p.done}/{doc.scenes.length}</button>)}</div>
+        {/* The 2D animatic's panels, as icons in this row: one row for where the video stands and what to open. */}
+        {workspace === 'animatic' && <div className="board-context-actions view-toolbar-actions">
+        {!!doc.looks2d?.find(l => l.id === doc.look2d)?.direction && <PanelToggle iconOnly panel="visual-language-panel" open={animaticPanel === 'language'} onToggle={() => toggleAnimaticPanel('language')} label={tr('Visual language')}
+          icon={<BookOpen />} />}
+        <LookChip iconOnly doc={doc} open={animaticPanel === 'look'} onToggle={() => toggleAnimaticPanel('look')} />
+        {!!doc.look2d && <PanelToggle iconOnly panel="build-panel" open={animaticPanel === 'build'} onToggle={() => toggleAnimaticPanel('build')} label={tr('Build')}
+          icon={BUILD_ICON} busy={!!look2d.job} busyTitle={tr('Building…')} count={scenesLeft(doc).length + scenesLeft(doc, { own: true }).length} countTitle={tr('Scenes left to draw')} />}
+        {!!doc.look2d && <PanelToggle iconOnly panel="codex-review-panel" open={animaticPanel === 'review'} onToggle={() => toggleAnimaticPanel('review')} label={tr('Review')}
+          icon={<SearchCheck />}
+          busy={visualReview.running} busyTitle={tr('Reviewing…')} count={visualReview.issues} countTitle={tr('Issues in the latest reviews')} />}
+          <HelpButton label={tr('About the 2D animatic workspace')} help={tr('2D animatic shows one scene at a time: the scene navigator, the scene in its look with its visual direction around the player, and its beats under it. On the right: Visual language holds the continuity rules and how things are depicted; the look chip shows the look\'s library reference and changes the look; Build draws the scenes left and connects the cuts; Review has an art director and an educator check drawn scenes: how they look, and how clearly they explain.')} />
+        </div>}
       </header>
         <div id="storyboard-details" popover="auto" role="dialog" className="storyboard-details" aria-labelledby="brief-h" onToggle={e => setDetailsOpen(e.newState === 'open')}>
-          <div className="side-panel-head"><h2 id="brief-h">{tr('About this storyboard')}</h2><button type="button" className="quiet" aria-label={tr('Close storyboard details')} popoverTarget="storyboard-details" popoverTargetAction="hide">✕</button></div>
+          <div className="side-panel-head"><h2 id="brief-h">{tr('About this storyboard')}</h2><button type="button" className="quiet" aria-label={tr('Close storyboard details')} popoverTarget="storyboard-details" popoverTargetAction="hide"><X className="glyph" /></button></div>
           <div className="side-panel-body">
             <h3>{doc.title}</h3>
             {doc.kicker && <p className="kicker">{doc.kicker}</p>}
@@ -582,8 +627,8 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
             <span className="hint">{program.edited ? tr('Edited cut') : tr('Unedited cut')} · {timecodeTenths(program.duration)}{analysis?.pending ? ` · ${tr('analysing the audio')} ${analysis.total - analysis.pending}/${analysis.total}` : ''}</span></>}>
           {editing && <>
             <span className="editor-history" role="group" aria-label={tr('History')}>
-              <button type="button" className="quiet" onClick={cut.undo} disabled={!cut.canUndo} title={tr('Undo (⌘Z)')} aria-label={tr('Undo')}>↶</button>
-              <button type="button" className="quiet" onClick={cut.redo} disabled={!cut.canRedo} title={tr('Redo (⇧⌘Z)')} aria-label={tr('Redo')}>↷</button>
+              <button type="button" className="quiet" onClick={cut.undo} disabled={!cut.canUndo} title={tr('Undo (⌘Z)')} aria-label={tr('Undo')}><Undo2 className="glyph" /></button>
+              <button type="button" className="quiet" onClick={cut.redo} disabled={!cut.canRedo} title={tr('Redo (⇧⌘Z)')} aria-label={tr('Redo')}><Redo2 className="glyph" /></button>
             </span>
             {cut.saving && <span className="hint" role="status">{tr('Saving…')}</span>}
             <PanelToggle panel="editor-inspector" open={inspectorOpen} onToggle={() => setInspectorOpen(open => !open)} label={tr('Inspector')} icon={INSPECTOR_ICON} />
@@ -623,6 +668,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
             <canvas ref={sketchCanvas} className="sketch" aria-label={tr('Animatic preview of the current scene')} />
             <canvas ref={glCanvas} className="gl" aria-label={tr('3D shot of the current scene')} />
             <video ref={takeVideo} className="take" muted playsInline preload="auto" aria-label={tr('Blender render of the current scene')} onSeeked={invalidate} onLoadedData={invalidate} />
+            {still && <img className="still" src={stillsApi.url(doc.id, still.file)} alt={`${tr('Still of scene')} ${pad2(index + 1)}`} />}
             <canvas ref={guideCanvas} className="guides" aria-hidden="true" />
             <div className="wipe" role="slider" tabIndex={0} aria-label={tr('Compare divider')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(wipe * 100)}
               onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); dragWipe(e); }}
@@ -631,7 +677,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
             <div className="frame-tag">{tr('SC')} {pad2(index + 1)} · {s.short.toUpperCase()}{shownView === '3d' && showTake ? ` · BLENDER ${take.quality.toUpperCase()}` : shownView === '3d' && show3d ? ' · 3D' : shownView === 'look' ? (inLook ? ' · 2D' : tr(' · SKETCH')) : shownView === 'sketch' || !show3d ? tr(' · SKETCH') : ''}</div>
             {wants3d && !show3d && <div className="frame-tag right">{tr('No 3D shot yet')}</div>}
             {shownView === 'look' && !inLook && <div className="frame-tag right">{tr('Not drawn in the look yet')}</div>}
-            {!show3d && mockTag && <div className={`frame-tag sides${(ml && !ml.ok && !mj) || outdated ? ' warn' : ''}`} role="status">{mockTag}</div>}
+            {!show3d && !still && mockTag && <div className={`frame-tag sides${(ml && !ml.ok && !mj) || outdated ? ' warn' : ''}`} role="status">{mockTag}</div>}
             {show3d && !showTake && c && Math.abs(c.duration - dur) > 0.5 && <div className="frame-tag right warn">{tr('3D runs')} {c.duration.toFixed(1)} {tr('s of')} {dur} s</div>}
             {show3d && view === 'compare' && <><div className="frame-tag sides">2D</div><div className="frame-tag sides right">3D</div></>}
 
@@ -666,9 +712,9 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
             )}
           </div>
           <div className="controls">
-            <button className="icon" disabled={index === 0 && second === 0} title={tr('Previous scene (←)')} aria-label={tr('Previous scene')} onClick={() => step(-1)}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM13 3v10L6 8z" fill="currentColor" /></svg></button>
+            <button className="icon" disabled={index === 0 && second === 0} title={tr('Previous scene (←)')} aria-label={tr('Previous scene')} onClick={() => step(-1)}><SkipBack className="filled" /></button>
             <button className="primary" aria-label={playing ? tr('Pause') : tr('Play')} onClick={togglePlay}><Play playing={playing} /></button>
-            <button className="icon" disabled={index === doc.scenes.length - 1} title={tr('Next scene (→)')} aria-label={tr('Next scene')} onClick={() => step(1)}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM3 3v10l7-5z" fill="currentColor" /></svg></button>
+            <button className="icon" disabled={index === doc.scenes.length - 1} title={tr('Next scene (→)')} aria-label={tr('Next scene')} onClick={() => step(1)}><SkipForward className="filled" /></button>
             <span className="tc">{timecode(second)} / {timecode(doc.duration)}</span>
             <span className="spacer" />
             <span className="views" role="radiogroup" aria-label={tr('Frame shows')}>
@@ -679,9 +725,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
               return { ...t, has, why: has ? '' : t.id === 'voice' ? tr('Generate it in Voice-over') : tr('Add it in Sound') };
             })} on={tracksOn} onChange={next => { audio.current!.unlock(); setTracksOn(next); }} />
             <button className="icon" aria-pressed={full} title={full ? tr('Exit full screen (F)') : tr('Full screen (F)')} aria-label={full ? tr('Exit full screen') : tr('Full screen')} onClick={toggleFull}>
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">{full
-                ? <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" />
-                : <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" />}</svg>
+              {full ? <Minimize /> : <Maximize />}
             </button>
           </div>
 
@@ -706,7 +750,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       <ViewToolbar<PlanView> tabs={{ id: 'plan-view', label: tr('Plan views'), items: PLAN_VIEWS, value: planView, onChange: setPlanView }} helpLabel={tr('About the Plan workspace')}
         help={tr('Storyboard overview contains the brief and its explanation. Specialist review, on the right, runs the reviewers and Regenerate the plan for changes across the storyboard. Selected scene contains the scene navigator, narration, visuals, and scene comments.')}>
         {doc.brief && <PanelToggle panel="specialists-panel" open={specialistsOpen} onToggle={() => { setRegenerateOpen(false); setSpecialistsOpen(open => !open); }} label={tr('Specialist review')}
-          icon={<><circle cx="7" cy="7" r="2.6" /><path d="M2.5 16c.4-2.6 2.2-4.2 4.5-4.2s4.1 1.6 4.5 4.2" /><circle cx="14" cy="6" r="2.1" /><path d="M12.6 10.6c.5-.2.9-.3 1.4-.3 1.9 0 3.3 1.3 3.6 3.4" /></>}
+          icon={<Users />}
           busy={!!specialists.running} busyTitle={tr('Reviewing…')} count={specialists.waiting} countTitle={tr('Waiting for you')} />}
         {doc.brief && <PanelToggle panel="regenerate-panel" open={regenerateOpen} onToggle={() => { setSpecialistsOpen(false); setRegenerateOpen(open => !open); }} label={tr('Regenerate')}
           icon={BUILD_ICON} busy={regenerate.running} busyTitle={tr('Regenerating…')} count={regenerate.waiting} countTitle={tr('Accepted notes, versions playing or a regenerated plan waiting')} />}
@@ -729,37 +773,46 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
 
       <div id="workspace-panel-sketch" role="tabpanel" aria-labelledby="workspace-tab-sketch" hidden={workspace !== 'sketch'}>
       <ViewToolbar helpLabel={tr('About the Sketch workspace')}
-        help={tr('Review layout and timing in a simple 2D draft. Produce the styled version in 2D animatic.')} />
+        help={tr('Review layout and timing in a simple 2D draft: an animated mock, or stills in the look drawn on this Mac, one per beat. Produce the styled version in 2D animatic.')} />
+      <div className="views sketch-mode"><span>{tr('Sketch as')}</span>
+        <span className="seg" role="radiogroup" aria-label={tr('Sketch as')}>
+          <button role="radio" aria-checked={sketchMode === 'mock'} onClick={() => setSketchMode('mock')}>{tr('Animated mock')}</button>
+          <button role="radio" aria-checked={sketchMode === 'images'} onClick={() => { setSketchMode('images'); setView('sketch'); }}>{tr('Images')}</button>
+        </span>
+      </div>
       {workspace === 'sketch' && <SceneStrip doc={doc} index={index} onSelect={pick} statuses={sketchStatuses} />}
         <Disclosure board={doc.id} name="sketch-sequence" title={tr('Whole sequence')} defaultOpen className="animatic-scope sequence-scope">
           <div role="region" aria-label={tr('Whole sequence')}>
-          <AnimaticPanel scope="sequence" doc={doc} index={index} run={sketch} onRefresh={onRefresh} onWatch={() => { setView('sketch'); goTo(index); }} />
+          {sketchMode === 'images' ? <StillsPanel scope="sequence" doc={doc} index={index} run={stills} shown={lookDoc ?? doc} inLook={Object.keys(produced?.scenes ?? {}).filter(id => doc.scenes.some(s => s.id === id))} />
+            : <AnimaticPanel scope="sequence" doc={doc} index={index} run={sketch} onRefresh={onRefresh} onWatch={() => { setView('sketch'); goTo(index); }} />}
           </div>
         </Disclosure>
         <Disclosure board={doc.id} name="sketch-scene" title={`${tr('Selected scene')} · ${pad2(index + 1)} ${s.title}`} defaultOpen className="animatic-scope selected-scope">
           <div role="region" aria-label={tr('Selected scene')}>
-          <AnimaticPanel scope="scene" doc={doc} index={index} run={sketch} onRefresh={onRefresh} onWatch={() => { setView('sketch'); goTo(index); }} />
+          {sketchMode === 'images' ? <StillsPanel scope="scene" doc={doc} index={index} run={stills} shown={lookDoc ?? doc} inLook={Object.keys(produced?.scenes ?? {}).filter(id => doc.scenes.some(s => s.id === id))} />
+            : <AnimaticPanel scope="scene" doc={doc} index={index} run={sketch} onRefresh={onRefresh} onWatch={() => { setView('sketch'); goTo(index); }} />}
           </div>
         </Disclosure>
       </div>
 
       <div id="workspace-panel-animatic" role="tabpanel" aria-labelledby="workspace-tab-animatic" hidden={workspace !== 'animatic'}>
-      <ViewToolbar helpLabel={tr('About the 2D animatic workspace')}
-        help={tr('2D animatic shows one scene at a time: the scene navigator, the scene in its look with its visual direction around the player, and its beats under it. On the right: Visual language holds the continuity rules and how things are depicted; the look chip shows the look\'s library reference and changes the look; Build draws the scenes left and connects the cuts; Codex review checks drawn scenes against their narration.')}>
-        {!!doc.looks2d?.find(l => l.id === doc.look2d)?.direction && <PanelToggle panel="visual-language-panel" open={animaticPanel === 'language'} onToggle={() => toggleAnimaticPanel('language')} label={tr('Visual language')}
-          icon={<><path d="M3 4.5h5.5a2 2 0 0 1 2 2V16a1.6 1.6 0 0 0-1.6-1.6H3ZM17 4.5h-5a2 2 0 0 0-2 2V16a1.6 1.6 0 0 1 1.6-1.6H17Z" /></>} />}
-        <LookChip doc={doc} open={animaticPanel === 'look'} onToggle={() => toggleAnimaticPanel('look')} />
-        {!!doc.look2d && <PanelToggle panel="build-panel" open={animaticPanel === 'build'} onToggle={() => toggleAnimaticPanel('build')} label={tr('Build')}
-          icon={BUILD_ICON} busy={!!look2d.job} busyTitle={tr('Building…')} count={scenesLeft(doc).length} countTitle={tr('Scenes left to draw')} />}
-        {!!doc.look2d && <PanelToggle panel="codex-review-panel" open={animaticPanel === 'review'} onToggle={() => toggleAnimaticPanel('review')} label={tr('Codex review')}
-          icon={<><circle cx="8.5" cy="8.5" r="5.25" /><path d="m12.4 12.4 4.6 4.6M6.4 8.6l1.5 1.5 2.9-3" /></>}
-          busy={visualReview.running} busyTitle={tr('Reviewing…')} count={visualReview.issues} countTitle={tr('Issues in the latest reviews')} />}
-      </ViewToolbar>
-      {workspace === 'animatic' && (doc.looks2d?.some(l => l.id === doc.look2d) ? <div className="animatic-fit">
-        <SceneStrip doc={doc} index={index} onSelect={pick} statuses={lookStatuses} />
+      {workspace === 'animatic' && (doc.looks2d?.some(l => l.id === doc.look2d) ? <div className="animatic-fit" ref={animaticFit}>
+        <SceneStrip doc={doc} index={index} onSelect={pick} statuses={lookStatuses}
+          chapterAction={{ label: tr('Draw the chapter freestyle'), onClick: setFreestyle }}
+          marks={doc.scenes.map(x => hasOwnLook(doc, x.id) ? `${tr('In its own look')}: ${sceneLookOf(doc, x.id)!.name}` : undefined)} />
+        {freestyle && <ChapterDraftDialog doc={doc} chapter={freestyle} look={sceneLookOf(doc, doc.scenes.find(x => x.chapter === freestyle)?.id ?? s.id)} onClose={() => setFreestyle(null)} />}
         <AnimaticScene doc={doc} index={index} run={look2d} voiceSrc={trackUrl} onPatch={onPatch} seekTo={playerSeek}
           commenting={animaticPanel === 'comments'} onComments={open => open ? setAnimaticPanel('comments') : toggleAnimaticPanel('comments')}
-          review={visualReview.scenes[s.id]} onOpenReview={() => setAnimaticPanel('review')} building={animaticPanel === 'scene'} onBuild={() => toggleAnimaticPanel('scene')} onReplace={onReplace} />
+          review={visualReview.scenes[s.id]} onOpenReview={() => setAnimaticPanel('review')} building={animaticPanel === 'scene'} onBuild={() => toggleAnimaticPanel('scene')} onReplace={onReplace}
+          onSelect={pick}
+          onCloseDock={() => setAnimaticPanel(p => p === 'comments' || p === 'scene' ? '' : p)} dock={<>
+          <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
+            <SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onSeek={n => setPlayerSeek(p => ({ at: n.start, k: (p?.k ?? 0) + 1 }))} />
+          </SidePanel>
+          <SidePanel id="scene-build-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Build scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'scene'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Build')}>
+            <SceneBuildPanel doc={doc} index={index} run={look2d} onRefresh={onRefresh} />
+          </SidePanel>
+          </>} />
       </div> : <ChooseLook doc={doc} run={look2d} onChoose={() => openWorkspace('look')} />)}
       {workspace === 'animatic' && !!doc.look2d && <SidePanel id="visual-language-panel" kicker={tr('2D animatic')} title={tr('Visual language')} open={animaticPanel === 'language'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close')}>
         <VisualLanguagePanel doc={doc} index={index} run={look2d} onReplace={onReplace} />
@@ -770,13 +823,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       {workspace === 'animatic' && !!doc.look2d && <SidePanel id="build-panel" kicker={tr('2D animatic')} title={tr('Build')} open={animaticPanel === 'build'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Build')}>
         <BuildPanel doc={doc} run={look2d} onRefresh={onRefresh} />
       </SidePanel>}
-      {workspace === 'animatic' && !!doc.look2d && <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
-        <SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onSeek={n => setPlayerSeek(p => ({ at: n.start, k: (p?.k ?? 0) + 1 }))} />
-      </SidePanel>}
-      {workspace === 'animatic' && !!doc.look2d && <SidePanel id="scene-build-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Build scene')} ${pad2(index + 1)}`} open={animaticPanel === 'scene'} anchored onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Build')}>
-        <SceneBuildPanel doc={doc} index={index} run={look2d} onRefresh={onRefresh} />
-      </SidePanel>}
-      {workspace === 'animatic' && !!doc.look2d && <SidePanel id="codex-review-panel" kicker={tr('2D animatic')} title={tr('Codex review')} open={animaticPanel === 'review'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Codex review')}>
+      {workspace === 'animatic' && !!doc.look2d && <SidePanel id="codex-review-panel" kicker={tr('2D animatic')} title={tr('Specialist review')} open={animaticPanel === 'review'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close the review')}>
         <AnimaticReview doc={doc} index={index} onSeek={t => { setView('look'); seekTo(t); }} onOpenScene={openAnimaticScene} onStatus={setVisualReview} />
       </SidePanel>}
       </div>
@@ -834,7 +881,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       <div id="workspace-panel-sound" role="tabpanel" aria-labelledby="workspace-tab-sound" hidden={workspace !== 'sound'}>
       <ViewToolbar helpLabel={tr('About the Sound workspace')}
         help={tr('Add an instrumental background score and generate or upload the timed effects planned in each scene. Both preview with the storyboard and can be mixed into exported video.')} />
-      {workspace === 'sound' && <SceneStrip doc={doc} index={index} onSelect={pick} statuses={soundStatuses} summary={soundSummary} />}
+      {workspace === 'sound' && <SceneStrip doc={doc} index={index} onSelect={pick} statuses={soundStatuses} />}
       <SoundPanel doc={doc} index={index} status={sound.status} statusError={sound.error} onRefresh={sound.refresh} onSeek={seekTo} />
       </div>
 
@@ -921,7 +968,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         </ViewToolbar>
         <div className="technical-plan">
           <div className="technical-plan-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3" /></svg>
+            <History />
           </div>
           <div>
             <h3>{tr('Every change to the storyboard, and a way back')}</h3>
@@ -952,3 +999,4 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
     </div>
   );
 }
+

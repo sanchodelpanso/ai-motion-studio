@@ -1,4 +1,5 @@
 import { tr } from '../i18n/index.ts';
+import { Check, ChevronLeft, ChevronRight, Trash2, X } from 'lucide-react';
 import { andSpend } from '../agents/spend.ts';
 import { Disclosure, Help } from './ui-state.tsx';
 // The video in a look, in 2D: trying looks on its own scenes (Look & style), and what producing it in the one chosen
@@ -15,12 +16,13 @@ import { graphId, sgLooksApi, type GraphLooks } from '../sg/api.ts';
 import { look2dApi, MAX_LOOK2D_FRAMES, type Look2DRequest, type Look2DStatus } from './api.ts';
 import { EngineNote, store, useEngine } from './engine.tsx';
 import { LookRunPanel } from './LookRun.tsx';
+import { ComposeLooks } from './ComposeLooks.tsx';
 import { contentHash } from './mock-plan.ts';
 import { changedSinceDrawn } from './staleness.ts';
 import { took, usd } from './run-state.tsx';
-import { FRAME_H, FRAME_W, SKETCH_FONTS, blockingFrames, drawSketch, drawnInLook } from './sketches/index.ts';
+import { FRAME_H, FRAME_W, SKETCH_FONTS, blockingFrames, drawSketch, drawnInLook, videoInLook } from './sketches/index.ts';
 import { transitionOf } from './animatic.ts';
-import { defaultMoments, durationOf, earlierDrawings, keyMoments, pad2, type Look2D, type Staging, type StoryboardDoc } from './types.ts';
+import { defaultMoments, durationOf, earlierDrawings, keyMoments, pad2, sceneLookOf, type Look2D, type Staging, type StoryboardDoc } from './types.ts';
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -57,7 +59,8 @@ export const framesFor = (doc: StoryboardDoc, staging: Staging | undefined, ids:
 
 /** Each scene to connect, seen at the cut: the last frame of the scene before, and its own first moment. */
 export function cutFrames(doc: StoryboardDoc, look: Look2D, ids: string[]): NonNullable<Look2DRequest['frames']> {
-  const shown = drawnInLook(doc, look);
+  // As the video plays: the scene before in its own look, so a cut between two looks is seen as it is.
+  const shown = videoInLook(doc) ?? drawnInLook(doc, look);
   return Object.fromEntries(ids.map(id => {
     const i = doc.scenes.findIndex(s => s.id === id), d = durationOf(doc.scenes[i]), into = Math.min(0.6, d / 2) / d;
     return [id, { at: [0, Math.round(into * d * 100) / 100], frames: [...blockingFrames(shown, i - 1, [0.995], 640, 'image/jpeg'), ...blockingFrames(shown, i, [into], 640, 'image/jpeg')] }];
@@ -229,9 +232,9 @@ function LookViewer({ doc, look, index, drawn, chosen, busy, onIndex, onClose, o
         <span className={`badge${chosen ? ' solid' : ''}`}>{chosen ? tr('The video\'s 2D look') : tr('Try: not the video\'s look')}</span>
         <span className="hint">SC {pad2(index + 1)} · {scene.title} · {where + 1} {tr('of')} {drawn.length} {tr('drawn in this look')}</span>
         {versions > 1 && <span className="look-viewer-versions" role="group" aria-label={tr('Versions of this scene')}>
-          <button type="button" className="quiet" disabled={back >= versions - 1} onClick={() => setBack(b => b + 1)} aria-label={tr('The version before')}>‹</button>
+          <button type="button" className="quiet" disabled={back >= versions - 1} onClick={() => setBack(b => b + 1)} aria-label={tr('The version before')}><ChevronLeft className="glyph" /></button>
           <span className="mono">{tr('Version')} {versions - back} {tr('of')} {versions}</span>
-          <button type="button" className="quiet" disabled={back === 0} onClick={() => setBack(b => b - 1)} aria-label={tr('The version after')}>›</button>
+          <button type="button" className="quiet" disabled={back === 0} onClick={() => setBack(b => b - 1)} aria-label={tr('The version after')}><ChevronRight className="glyph" /></button>
           {back > 0 && <button type="button" className="go" disabled={busy} onClick={keep}
             title={tr('Makes this version the scene\'s drawing; the one now joins the earlier versions.')}>{tr('Keep this version')}</button>}
         </span>}
@@ -240,11 +243,11 @@ function LookViewer({ doc, look, index, drawn, chosen, busy, onIndex, onClose, o
       {error && <p className="error">{error}</p>}
       <canvas ref={canvas} width={FRAME_W} height={FRAME_H} />
       <div className="look-viewer-bar">
-        <button type="button" className="quiet" disabled={drawn.length < 2} onClick={() => go(-1)} aria-label={tr('The scene before')}>‹</button>
+        <button type="button" className="quiet" disabled={drawn.length < 2} onClick={() => go(-1)} aria-label={tr('The scene before')}><ChevronLeft className="glyph" /></button>
         <button type="button" className="quiet" onClick={() => setPlaying(v => !v)}>{playing ? tr('Pause') : tr('Play')}</button>
         <input type="range" min={0} max={d} step={0.05} value={at} aria-label={tr('Time in the scene')} onChange={e => { time.current = Number(e.target.value); setAt(time.current); setPlaying(false); }} />
         <span className="mono">{at.toFixed(1)} / {d.toFixed(1)} s</span>
-        <button type="button" className="quiet" disabled={drawn.length < 2} onClick={() => go(1)} aria-label={tr('The next scene')}>›</button>
+        <button type="button" className="quiet" disabled={drawn.length < 2} onClick={() => go(1)} aria-label={tr('The next scene')}><ChevronRight className="glyph" /></button>
       </div>
       {!chosen && <p className="hint">{tr('This is the try, played here. The storyboard\'s Editor and 2D animatic tabs keep showing the video\'s look until you press Produce the whole video in this look on the try\'s card.')}</p>}
     </div>
@@ -457,7 +460,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUseForVideo 
             <span className="run-buttons"><button className="go stop" onClick={stopRewrite} title={tr('Stops it now. A theme already written is kept, and the rewrite continues from it next time.')}>{tr('Stop')}</button></span>
           </div>
           <ol className="run-steps">
-            <li className={rewriting.stage === 'scene' ? 'done' : 'now'}><i aria-hidden="true">{rewriting.stage === 'scene' ? '✓' : 1}</i><span>{tr('Theme')}</span></li>
+            <li className={rewriting.stage === 'scene' ? 'done' : 'now'}><i aria-hidden="true">{rewriting.stage === 'scene' ? <Check className="glyph" /> : 1}</i><span>{tr('Theme')}</span></li>
             <li className={rewriting.stage === 'scene' ? 'now' : 'waiting'}><i aria-hidden="true">2</i><span>{tr('Example scene')}</span></li>
           </ol>
           <p className="hint">{rewriting.stage === 'scene' ? tr('The look\'s theme is written. One of its showcase scenes is now redrawn as a scene graph, checked and repaired: the worked example every scene of a video follows.') : tr('The look\'s style is being rewritten as a theme: its palette, materials and objects as data.')} {tr('This is done once for the look, and saved in the look library for every video; it does not draw this video\'s scenes yet. Each step is one call to write, then calls to repair what a check finds: up to 7 for the theme and 6 for the scene, about 3 minutes each. Your picked scenes are drawn after it, with Try it in 2D.')} <a href="/dev.html" target="_blank" rel="noreferrer">{tr('See each call\'s input, thinking and output on the Dev page')}</a></p>
@@ -465,7 +468,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUseForVideo 
         </section>}
         {asGraph && hasGraph && <section className="run-panel result ok" aria-label={tr('This look\'s scene graph version')}>
           <div className="run-head">
-            <i className="mark ok" aria-hidden="true">✓</i><b>{tr('Scene graph version ready')}</b>
+            <i className="mark ok" aria-hidden="true"><Check className="glyph" /></i><b>{tr('Scene graph version ready')}</b>
             <span className="mono run-meta">{[graphAbout && `${graphAbout.objects.length} ${tr('objects')}`, graphAbout && `${graphAbout.scenes.length} ${graphAbout.scenes.length === 1 ? tr('example scene') : tr('example scenes')}`,
               rewriteEnded?.ended && `${tr('rewritten')} ${when(rewriteEnded.ended)}, ${tr('took')} ${took((rewriteEnded.ended - Date.parse(rewriteEnded.started)) / 1000)}`].filter(Boolean).join(' · ')}</span>
           </div>
@@ -477,7 +480,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUseForVideo 
           {!pickTry && <p className="hint"><b>{tr('Next')}:</b> {tr('press Try it in 2D below. It copies this version to the storyboard and draws the scenes you picked.')}</p>}
         </section>}
         {asGraph && !hasGraph && !rewriting && rewriteEnded && !rewriteEnded.stopped && <section className="run-panel held failed" aria-label={tr('The last rewrite of this look')}>
-          <div className="run-head"><i className="mark" aria-hidden="true">✗</i><b>{tr('The rewrite did not finish')}</b>
+          <div className="run-head"><i className="mark" aria-hidden="true"><X className="glyph" /></i><b>{tr('The rewrite did not finish')}</b>
             <span className="mono run-meta">{rewriteEnded.ended ? when(rewriteEnded.ended) : ''} · {rewriteEnded.stage === 'scene' ? tr('the theme is written; the example scene is not') : tr('the theme was not written')}</span></div>
           {!!rewriteEnded.tail.length && <ol className="run-tail">{rewriteEnded.tail.map((line, i) => <li key={i} className="mono">{line}</li>)}</ol>}
           <p className="hint">{tr('Press the button above to run it again: what was written is kept.')}</p>
@@ -552,7 +555,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUseForVideo 
                   })()}
                   <button className="icon danger look2d-delete" disabled={drawingLook(l.id)} onClick={() => remove(l)} aria-label={`${tr('Delete this try')}: ${l.name}`}
                     title={tr('Delete this try: its drawn scenes go from this storyboard for good. The look in the library is not touched.')}>
-                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4M6.5 6.5v4.5M9.5 6.5v4.5" /></svg>
+                    <Trash2 />
                   </button>
                 </div>
               </div>
@@ -561,6 +564,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUseForVideo 
         </div>
       )}
       {!!tries.length && <p className="hint">{tr('Hover over a look to play its scenes; click one to watch it large, in that look.')}</p>}
+      <ComposeLooks doc={doc} busy={drawingLook} onMade={() => onRefresh()} />
       {(() => {
         // Side by side on the test card: one row per scene, one column per look that drew it.
         const rows = scenes.filter(id => tries.filter(l => l.scenes[id]).length > 1);
@@ -601,16 +605,17 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUseForVideo 
 
 /** Each scene in the 2D look the video is produced in: drawing, failed, changed since drawn, ready or still its mock. */
 export function lookSceneStatuses(doc: StoryboardDoc, run: Pick<Look2DRun, 'job'>) {
-  const look = doc.looks2d?.find(l => l.id === doc.look2d);
-  if (!look) return undefined;
-  const job = run.job?.look === look.id ? run.job : null;
-  const failed = new Map((job ? job.failed : look.failed ?? []).map(f => [f.scene, f.error]));
+  if (!doc.looks2d?.some(l => l.id === doc.look2d)) return undefined;
   return doc.scenes.map(s => {
+    // A scene in a look of its own is that look's: its drawing, its run and its failures.
+    const look = sceneLookOf(doc, s.id)!, own = look.id !== doc.look2d;
+    const job = run.job?.look === look.id ? run.job : null;
+    const failed = new Map((job ? job.failed : look.failed ?? []).map(f => [f.scene, f.error]));
     const drawn = look.scenes[s.id], stale = !!drawn && changedSinceDrawn(s, drawn.hash, drawn.code);
     const state = job?.drawing.includes(s.id) ? 'drawing' : failed.has(s.id) ? 'failed' : stale ? 'stale' : drawn ? 'ready' : 'empty';
     const label = state === 'drawing' ? tr('Drawing') : state === 'failed' ? tr('Failed') : state === 'stale' ? tr('Needs update') : state === 'ready' ? tr('Ready') : tr('Not drawn');
     const detail = state === 'drawing' ? 'being drawn' : state === 'failed' ? `could not be drawn: ${failed.get(s.id)}` : state === 'stale' ? 'changed since it was drawn in the look'
-      : drawn ? `in the look${drawn.connected ? ', connected to the scene before' : ''}` : 'not in the look yet: plays its mock';
+      : drawn ? `in ${own ? look.name : 'the look'}${drawn.connected ? ', connected to the scene before' : ''}` : own ? `not drawn in ${look.name} yet: plays as the video's look has it` : 'not in the look yet: plays its mock';
     return { label: `${label}${drawn?.connected ? tr(' · Connected') : ''}`, detail, tone: state === 'drawing' ? 'rendering' : state === 'failed' ? 'error' : state === 'stale' ? 'warning' : state === 'ready' ? 'ready' : 'muted' };
   });
 }

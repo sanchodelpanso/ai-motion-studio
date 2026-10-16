@@ -16,7 +16,8 @@ import './storyboard.css';
 import DevPage from './DevMonitor.tsx';
 import StoryboardPage from './Storyboard.tsx';
 import NewStoryboardPage from './NewStoryboard.tsx';
+import { RefAutocomplete } from '../looks/RefUI.tsx';
 
 // new-storyboard.html is the brief for a new storyboard, on the storyboard page's faces and styles.
 const Page = document.body.dataset.page === 'dev' ? DevPage : document.body.dataset.page === 'new' ? NewStoryboardPage : StoryboardPage;
-loadFonts().then(() => createRoot(document.getElementById('root')!).render(<Page />));
+loadFonts().then(() => createRoot(document.getElementById('root')!).render(<><Page /><RefAutocomplete /></>));

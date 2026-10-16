@@ -16,7 +16,12 @@ let observe: ((engine: string, model: string, input: unknown) => ModelObserver) 
 export function setModelObserver(next: typeof observe) { observe = next; }
 export function observeModel(engine: string, model: string, input: unknown) { return observe?.(engine, model, input); }
 
+let expand: ((req: ChatRequest) => Promise<ChatRequest>) | undefined;
+/** Installed only in the API process: what a request is turned into before any engine reads it (the look library's @references). */
+export function setRequestExpander(next: typeof expand) { expand = next; }
+
 export async function observedChat(engine: string, req: ChatRequest, run: (req: ChatRequest) => Promise<ChatResult>): Promise<ChatResult> {
+  if (expand) req = await expand(req);
   const live = observeModel(engine, req.model, { messages: req.messages, tools: req.tools, format: req.format, temperature: req.temperature, numCtx: req.numCtx, numPredict: req.numPredict, think: req.think, reasoningEffort: req.reasoningEffort });
   if (!live) return run(req);
   let wrote = false, thought = false;

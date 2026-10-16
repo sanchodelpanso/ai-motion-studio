@@ -5,6 +5,7 @@
 // their place. The planning runs in the API process, so it carries on if the page is closed or reloaded; the page
 // follows it and opens the storyboard when it is saved. Its mock is sketched only when the creator asks, in the Sketch tab.
 import { show3d } from './features.ts';
+import { ArrowLeftRight, Check, Sparkles, X } from 'lucide-react';
 import { SettingsMenu, TopBar } from './AppChrome.tsx';
 import { andSpend } from '../agents/spend.ts';
 import { tr } from '../i18n/index.ts';
@@ -231,19 +232,19 @@ function Chip({ p, section, disabled, target, dragged, onDrag, onOver, onChange,
       onDragOver={() => onOver(p.id)}>
       {section === 'facts' && (
         <button type="button" className="chip-check" aria-pressed={!!p.checked} disabled={disabled} onClick={() => onChange({ checked: !p.checked })}
-          title={p.checked ? tr('You checked this fact. Click if you have not.') : tr('Taken as supplied. Click once you have checked it.')}>✓</button>
+          title={p.checked ? tr('You checked this fact. Click if you have not.') : tr('Taken as supplied. Click once you have checked it.')}><Check className="glyph" /></button>
       )}
-      {p.ai && <span className="chip-ai" aria-label={tr('Suggested')}>✦</span>}
+      {p.ai && <span className="chip-ai" aria-label={tr('Suggested')}><Sparkles className="glyph" /></span>}
       <button type="button" className="chip-text" disabled={disabled} onClick={edit} title={tr('Edit')}>
         {p.text}{section === 'facts' && p.source && <span className="chip-source"> · {p.source}</span>}
       </button>
       <details className="dropdown chip-move">
-        <summary className="chip-icon" aria-label={tr('Move to another section')} title={tr('Move to another section')}>⇄</summary>
+        <summary className="chip-icon" aria-label={tr('Move to another section')} title={tr('Move to another section')}><ArrowLeftRight className="glyph" /></summary>
         <div className="chip-menu">
           {ALL.filter(s => s !== section).map(s => <button key={s} type="button" disabled={disabled} onClick={() => onMove(s)}>{SECTIONS[s].label}</button>)}
         </div>
       </details>
-      <button type="button" className="chip-icon" disabled={disabled} onClick={onRemove} aria-label={tr('Remove')} title={tr('Remove')}>×</button>
+      <button type="button" className="chip-icon" disabled={disabled} onClick={onRemove} aria-label={tr('Remove')} title={tr('Remove')}><X className="glyph" /></button>
     </li>
   );
 }
@@ -343,7 +344,7 @@ function LookPicks({ picked, disabled, fresh, onChange }: { picked: Draft['looks
             onMouseEnter={() => setHovered(l.id)} onMouseLeave={() => setHovered('')} onFocus={() => setHovered(l.id)} onBlur={() => setHovered('')}>
             <span className="look-pick-frame">
               <LookPreview look={l} playing={hovered === l.id} />
-              {on && <span className="look-pick-n">✓</span>}
+              {on && <span className="look-pick-n"><Check className="glyph" /></span>}
             </span>
             <span className="look-pick-name">{l.name}</span>
             <span className="look-pick-meta">{l.version}{l.drawn ? ' · 2D' : ''}{l.stills.length && show3d() ? ' · 3D' : ''}</span>
@@ -793,7 +794,7 @@ export default function NewStoryboardPage() {
                 {!!alternativesOf(draft).length && <div className="hook-also">
                   <p className="hint">{tr('Written after the plan as versions of its opening, to play in the whole video and keep one:')}</p>
                   <ul className="chips">{alternativesOf(draft).map(h => <li key={h} className="chip"><span className="chip-text">{h.length > 90 ? `${h.slice(0, 90)}…` : h}</span>
-                    <button type="button" className="chip-x" aria-label={tr('Remove')} disabled={busy} onClick={() => tryToo(h, false)}>×</button></li>)}</ul>
+                    <button type="button" className="chip-x" aria-label={tr('Remove')} disabled={busy} onClick={() => tryToo(h, false)}><X className="glyph" /></button></li>)}</ul>
                 </div>}
               </div>
               <label className="check research-check" title={tr('The planner, the versions and the educator search and read sources for anything that can change or be disputed, instead of relying on what they remember. Slower, and a little more expensive.')}>
@@ -847,7 +848,7 @@ export default function NewStoryboardPage() {
               <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--text)' }}>
                 📊 {draft.presentation.filename} ({draft.presentation.slideCount} {tr('slides extracted')})
               </h3>
-              <button type="button" className="chip-icon" onClick={() => setShowSlidesModal(false)} title={tr('Close')}>×</button>
+              <button type="button" className="chip-icon" onClick={() => setShowSlidesModal(false)} title={tr('Close')}><X className="glyph" /></button>
             </div>
             <div className="slides-modal-body">
               {draft.presentation.slides.map(slide => (

@@ -1,0 +1,185 @@
+{
+  "id": "line-marker-wireframe",
+  "name": "Coral Hairline Plates",
+  "at": 1792191628740,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1792191628740,
+      "notes": "Mix: Line × Marker Wireframe.\n\nFrom Line comes the craft: hairline vector drawing in true isometric, with soft filleted product-like objects sitting small and centred on pale rounded cards and monospace labels in the card corners. From Marker Wireframe comes the colour language and the shadow: coral for the focus, apricot for its partner and mint only for success, plus a hard flat grey slab offset under anything that floats. The result is a quiet design-manual plate. Uniform 1px mid-grey hairlines sit on near-white faces over #F4F4F3 paper with no texture and no tonal shading. One part per plate takes a flat coral fill, and apricot marks the part it acts on. Each lifted tile casts an unblurred cool-grey slab down and to the left. The camera is fixed isometric, and density comes from repeated identical parts. Type is small grey monospace in the corners, with an occasional short callout on a hairline leader.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "generative-pre-trained-transformer",
+          "title": "Generative, Pre-trained, Transformer",
+          "perspective": "typography-led title card",
+          "domain": "Every AI Model, Explained",
+          "brief": "On bare paper with wide empty space, a small GPT badge splits as G, P and T slide apart into three monospace words lying flat on a long isometric card. Each word lights in turn: a coral cursor emits violet token chips beside 'Generative', a stack of identical document tiles forms under 'Pre-trained', and 'Transformer' gets a single amber underline as the thing to notice.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The GPT badge, small and centred on empty paper; the letters slide apart and unfold into three words"
+            ],
+            [
+              2,
+              "'Generative' lights: a coral cursor types a short stream of violet token chips to its right"
+            ],
+            [
+              4,
+              "'Pre-trained' lights: dozens of identical hairline document tiles stack beneath it, each casting its slab"
+            ],
+            [
+              5.5,
+              "'Transformer' gets an amber hairline underline; all three words hold, readable"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "GPT"
+            ],
+            [
+              1.5,
+              "Generative"
+            ]
+          ]
+        },
+        {
+          "id": "the-names-will-change",
+          "title": "The names will change",
+          "perspective": "wide establishing shot",
+          "domain": "Every AI Model, Explained",
+          "brief": "The complete isometric map is held small in the centre of the plate: slate-blue rented tiles on one side of the hairline border, sage open-weight tiles on the other, with the lit amber root line running under all of them. Tiny lab labels fade out, the three router nodes above brighten, and the discussion prompt holds in monospace beneath.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The whole map, still: every territory tile, the border and the lit amber root line, with name labels in tiny grey monospace"
+            ],
+            [
+              1.5,
+              "The name labels fade from the tiles; the tiles and root line stay"
+            ],
+            [
+              3,
+              "Three small router cards above the map (own, search, chat) lift onto slabs, and the one in focus turns coral in turn"
+            ],
+            [
+              4.5,
+              "The prompt settles under the map and everything holds"
+            ]
+          ],
+          "type": [
+            [
+              3,
+              "Own · Search · Chat"
+            ],
+            [
+              4.5,
+              "Which model do you"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "flat",
+        "medium": "Vector design-manual plate: hairline isometric line drawing of soft, filleted, product-like objects on pale rounded cards, with flat fills and hard offset slab shadows, animated as clean 2D motion graphics",
+        "palette": {
+          "paper": "#F4F4F3",
+          "inks": [
+            {
+              "color": "#FBFBFA",
+              "role": "near-white faces of every object, card and tile"
+            },
+            {
+              "color": "#9C9D9F",
+              "role": "the uniform 1px hairline for all outlines, leaders and dashed ghost outlines"
+            },
+            {
+              "color": "#7B7D82",
+              "role": "small monospace labels and corner captions"
+            },
+            {
+              "color": "#C8CDD4",
+              "role": "the hard cool-grey slab shadow under anything that floats"
+            },
+            {
+              "color": "#F0735E",
+              "role": "coral: the one part per plate that acts or is in focus"
+            },
+            {
+              "color": "#F5B387",
+              "role": "apricot: the part the coral part acts on"
+            },
+            {
+              "color": "#8ED6B4",
+              "role": "mint: success only, such as a correct result locking in"
+            },
+            {
+              "color": "#D9A441",
+              "role": "amber: the root line and the one thing to notice, shown as a 2px line or ring, never as a coral-style fill"
+            }
+          ],
+          "limit": 12
+        },
+        "texture": "none: clean vector at every scale, no grain, no paper tooth, no halftone",
+        "shading": "No tonal shading at all. Every face is flat near-white or one flat meaning fill, and form reads only from hairline edges and filleted corners. Isometric top, left and right faces share the same value.",
+        "shadows": "One hard, unblurred, flat cool-grey (#C8CDD4) slab, the exact silhouette of the lifted object, offset down and to the left by a fixed distance. Its length shows the lift height. No ambient occlusion and no soft edges.",
+        "line": "Uniform 1px mid-grey (#9C9D9F) hairline on every edge, inner and outer, with no weight variation. Corners are filleted with a small radius. Leaders are straight hairlines ending in a 3px dot. Hidden or 'before' states are drawn as dashed hairlines.",
+        "camera": {
+          "projection": "isometric",
+          "note": "Fixed true isometric (30°) for objects and maps, with no rotation. Moves are orthographic push-ins and pans only. Flat front-on is allowed for charts and type cards. Subjects sit small and centred, with generous margins on all sides."
+        },
+        "composition": "One quiet subject, small and centred on a pale rounded card or on bare paper, with wide negative space around it. Density comes only from grids and rows of identical repeated parts, never from varied clutter. Everything aligns to an isometric grid.",
+        "type": "Small grey monospace (an IBM Plex Mono-like face) in lowercase or small caps, set in card corners as plate labels. Short callouts sit at the end of hairline leaders. Hero type is the same monospace, set larger and lying flat on an isometric card, still grey and with no decoration. Source and as-of lines are the smallest size, under any number.",
+        "signatures": [
+          "Every edge is the same 1px mid-grey hairline on near-white faces, with no tonal shading anywhere",
+          "Exactly one part in the frame carries a flat coral fill, and the part it acts on is apricot",
+          "Every lifted tile casts an unblurred cool-grey slab shadow offset down and to the left",
+          "Tiny grey monospace labels sit in card corners, with short callouts on straight hairline leaders",
+          "Objects are small, soft-filleted and centred on rounded pale cards, and dense areas are grids of identical parts"
+        ],
+        "avoid": [
+          "gradients, soft or blurred shadows, glows or ambient occlusion",
+          "varying line weight, thick toon outlines or hand-drawn wobble",
+          "perspective lenses, dutch angles or orbiting cameras",
+          "more than one coral part in a frame, or coral used as decoration",
+          "textured paper, grain, halftone or noise",
+          "saturated full-bleed backgrounds or busy, varied clutter",
+          "realistic materials such as reflections, specular highlights or photographic glass"
+        ],
+        "meanings": [
+          {
+            "label": "#D9A441 Amber: the root line from the 2017 Transformer paper, and the one thing to notice",
+            "treatment": "A 2px amber line running along the paper under the territory tiles: faint at 30% while unnamed, then full once lit. The one thing to notice gets an amber hairline ring or underline, never a fill, so it never competes with coral."
+          },
+          {
+            "label": "#5B7A99 Slate blue: rented models, which stay on the maker's computers",
+            "treatment": "A flat slate-blue fill on the top face of rented territory tiles and on 'rented' pills. The sides stay near-white with hairlines."
+          },
+          {
+            "label": "#6E9E7A Sage green: open-weight models you can download and run yourself",
+            "treatment": "A flat sage fill on the top face of open-weight territory tiles and on 'owned' pills. In this look, open-weight is never mint, because mint means success."
+          },
+          {
+            "label": "#8C7BB8 Violet: tokens",
+            "treatment": "Tokens are small rounded violet chips with a white monospace word, lifted on their own slab shadows. On night-mode ground they stay the same violet."
+          }
+        ]
+      },
+      "sketch": {
+        "style": "/* RECIPE — Coral Hairline Plates\n * One quiet subject, small and centred (about a third of the frame wide), on bare #F4F4F3 paper or a pale isometric card, with wide empty margins.\n * Keep 1 to 3 things in the frame. Density comes only from rows and grids of identical parts (tileGrid, docStack), never from varied clutter.\n * A beat runs appear → act → focus → hold. Hairlines draw on over about 0.7 s, then the flat face fills in. One part acts, then the frame stays still.\n * Change of state: a part lifts (its slab shadow grows) or takes its meaning fill (coral acts, apricot is acted on, mint is success only).\n * \"Before\" states are dashed hairline ghosts.\n * Comparison: two identical grids on either side of a hairline. They differ only in face tint and in their small corner labels.\n * Quantity: repeat one identical part (tiles, chips, sheets) and never scale it up. Values are small grey mono text on a hairline leader.\n * The eye goes to one place: a 2px amber ring or underline (focus, or flatType's underline). There is never more than one coral part in a frame.\n * Never use gradients, blur, glow, grain, line-weight variation, perspective, rotation, or an orbiting camera. Moves are flat push-ins or pans only.\n * Type is grey monospace in card corners, or set larger and lying flat on an isometric card. Its case is not changed.\n */\n\nconst P = {\n  bg: '#F4F4F3',      // paper\n  bg2: '#FBFBFA',     // raised surface: the near-white face\n  ink: '#9C9D9F',     // the hairline: the main colour of shapes\n  ind: '#FBFBFA',     // type on a coloured fill\n  muted: '#7B7D82',   // labels and captions\n  dim: '#D6D7D8',     // inactive: a tint of the hairline\n  shadow: '#C8CDD4',  // the hard cool-grey slab\n  deep: '#E8E8E6',    // the frame behind transitions: a tint of the paper\n  accent: '#F0735E',  // coral\n  warn: '#D9A441',    // amber: the thing to notice\n  // colour language\n  face: '#FBFBFA',    // near-white faces of every object, card and tile\n  line: '#9C9D9F',    // the uniform 1px hairline, leaders and dashed ghosts\n  label: '#7B7D82',   // small monospace labels and corner captions\n  slab: '#C8CDD4',    // the hard slab shadow under anything that floats\n  focus: '#F0735E',   // coral: the one part per plate that acts or is in focus\n  partner: '#F5B387', // apricot: the part the coral part acts on (token chips)\n  success: '#8ED6B4', // mint: success only\n  notice: '#D9A441',  // amber: the root line and the one thing to notice (2px line or ring only)\n  rented: '#E2E6EB',  // rented tiles: a cool tint of the slab grey\n  open: '#FBFBFA'     // open-weight tiles: plain near-white faces\n};\n\nconst LOOK = {\n  shadow: [-8, 8],\n  r: 6,\n  line: { col: '#9C9D9F', lw: 1 },\n  font: \"'DM Mono', 'JetBrains Mono', monospace\",\n  weight: 400,\n  mono: \"'DM Mono', 'JetBrains Mono', monospace\"\n};\n\nfunction background(c, s) {\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n}\n// No overlay: this look is clean vector with no finish over the frame.\n\n/* ---------- isometric utilities ---------- */\nconst ISO_C = 0.8660254, ISO_S = 0.5;\n\n// isoPt(x, y, sc, u, v, z) -> [sx, sy]: the screen point of iso coords (u to the lower right, v to the lower left, z up), about origin x, y.\nfunction isoPt(x, y, sc, u, v, z = 0) {\n  return [x + (u - v) * ISO_C * sc, y + (u + v) * ISO_S * sc - z * sc];\n}\n\n// roundPoly(c, pts, r): a closed polygon path whose corners are filleted at r px (clamped so a short edge never overflows).\nfunction roundPoly(c, pts, r) {\n  const n = pts.length;\n  c.beginPath();\n  for (let i = 0; i < n; i++) {\n    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n];\n    const ax = p0[0] - p1[0], ay = p0[1] - p1[1], bx = p2[0] - p1[0], by = p2[1] - p1[1];\n    const l1 = Math.hypot(ax, ay) || 1, l2 = Math.hypot(bx, by) || 1;\n    const th = Math.acos(clamp((ax * bx + ay * by) / (l1 * l2), -1, 1));\n    const rad = Math.max(0, Math.min(r, Math.min(l1, l2) / 2 * Math.tan(th / 2)));\n    if (i === 0) c.moveTo((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2);\n    c.arcTo(p1[0], p1[1], p2[0], p2[1], rad);\n  }\n  c.closePath();\n}\n\n/* ---------- helpers ---------- */\n\n// isoSlab(c, x, y, sc, o): a soft filleted iso box whose base centre is at x, y.\n// o: w, dp, h (units), lift, fill, top, dash, in (draw-on 0..1), a, r, shadow, part ('shadow' | 'body').\n// Its top face sits at z = lift + h.\nfunction isoSlab(c, x, y, sc = 1, o = {}) {\n  const pin = clamp(o.in ?? 1); if (pin <= 0) return;\n  const w = o.w ?? 120, dp = o.dp ?? 120, h = o.h ?? 14, lift = o.lift ?? 0;\n  const base = c.globalAlpha, A = o.a ?? 1;\n  const z0 = lift, z1 = lift + h;\n  const q = (u, v, z) => isoPt(x, y, sc, u, v, z);\n  const At = q(-w / 2, -dp / 2, z1), Bt = q(w / 2, -dp / 2, z1), Ct = q(w / 2, dp / 2, z1), Dt = q(-w / 2, dp / 2, z1);\n  const Bb = q(w / 2, -dp / 2, z0), Cb = q(w / 2, dp / 2, z0), Db = q(-w / 2, dp / 2, z0);\n  const sil = [At, Bt, Bb, Cb, Db, Dt];\n  const r = (o.r ?? 3) * sc;\n  const fillA = A * seg(pin, 0.45, 1);\n  const lineP = seg(pin, 0, 0.7);\n  c.save();\n  c.lineJoin = 'round'; c.lineCap = 'round';\n  if (o.dash) {\n    if (o.part === 'shadow') { c.restore(); return; }\n    c.globalAlpha = base * A * pin;\n    c.strokeStyle = P.line; c.lineWidth = 1; c.setLineDash([4, 4]);\n    roundPoly(c, sil, r); c.stroke();\n    c.beginPath(); c.moveTo(Ct[0], Ct[1]); c.lineTo(Dt[0], Dt[1]);\n    c.moveTo(Ct[0], Ct[1]); c.lineTo(Bt[0], Bt[1]);\n    c.moveTo(Ct[0], Ct[1]); c.lineTo(Cb[0], Cb[1]); c.stroke();\n    c.restore(); return;\n  }\n  const wantShadow = o.shadow === true || (o.shadow !== false && lift > 0);\n  if (wantShadow && o.part !== 'body' && fillA > 0) {\n    const k = (lift * 0.75 + (o.shadow === true && lift <= 0 ? 6 : 0)) * sc;\n    c.globalAlpha = base * fillA;\n    c.fillStyle = P.slab;\n    roundPoly(c, sil.map(p => [p[0] - k, p[1] + k]), r);\n    c.fill();\n  }\n  if (o.part === 'shadow') { c.restore(); return; }\n  if (fillA > 0) {\n    c.globalAlpha = base * fillA;\n    c.fillStyle = o.fill ?? P.face;\n    roundPoly(c, sil, r); c.fill();\n    if (o.top) { c.fillStyle = o.top; roundPoly(c, [At, Bt, Ct, Dt], r); c.fill(); }\n  }\n  if (lineP > 0) {\n    c.globalAlpha = base * A * clamp(pin * 3);\n    c.strokeStyle = P.line; c.lineWidth = 1;\n    let per = 0;\n    for (let i = 0; i < sil.length; i++) { const a = sil[i], b = sil[(i + 1) % sil.length]; per += Math.hypot(b[0] - a[0], b[1] - a[1]); }\n    if (lineP < 1) c.setLineDash([per * lineP, per + 2]);\n    roundPoly(c, sil, r); c.stroke();\n    c.setLineDash([]);\n    c.beginPath();\n    [Dt, Bt, Cb].forEach(e => {\n      c.moveTo(Ct[0], Ct[1]);\n      c.lineTo(lerp(Ct[0], e[0], lineP), lerp(Ct[1], e[1], lineP));\n    });\n    c.stroke();\n  }\n  c.restore();\n}\n\n// isoCard(c, x, y, sc, o): a long pale isometric card floating on its slab.\n// o: w, dp, lift, in, a, label (flat in the top-left corner), label2 (flat in the bottom-right corner), fill.\nfunction isoCard(c, x, y, sc = 1, o = {}) {\n  const pin = clamp(o.in ?? 1); if (pin <= 0) return;\n  const w = o.w ?? 560, dp = o.dp ?? 150, h = 6, lift = o.lift ?? 10, A = o.a ?? 1;\n  isoSlab(c, x, y, sc, { w, dp, h, lift, in: pin, a: A, r: 8, fill: o.fill });\n  const la = A * seg(pin, 0.6, 1), z = lift + h, pad = 16;\n  if (o.label) { const p = isoPt(x, y, sc, -w / 2 + pad, -dp / 2 + pad, z); flatType(c, o.label, p[0], p[1], sc, { size: 12, align: 'left', a: la }); }\n  if (o.label2) { const p = isoPt(x, y, sc, w / 2 - pad, dp / 2 - pad, z); flatType(c, o.label2, p[0], p[1], sc, { size: 12, align: 'right', a: la }); }\n}\n\n// flatType(c, text, x, y, sc, o): monospace type lying flat on the iso top plane, running along u.\n// o: size, col, a, in, align ('center' | 'left' | 'right'), weight, underline (0..1: a 2px amber iso underline draws on).\nfunction flatType(c, text, x, y, sc = 1, o = {}) {\n  const A = (o.a ?? 1) * clamp(o.in ?? 1); if (A <= 0 || !text || sc <= 0) return;\n  const size = (o.size ?? 40) * sc, align = o.align ?? 'center';\n  c.save();\n  c.globalAlpha *= A;\n  c.translate(x, y);\n  c.transform(ISO_C, ISO_S, -ISO_C, ISO_S, 0, 0);\n  c.font = FM(size, o.weight ?? 400);\n  c.fillStyle = o.col ?? P.label;\n  c.textAlign = align; c.textBaseline = 'middle';\n  c.fillText(text, 0, 0);\n  const tw = c.measureText(text).width;\n  c.restore();\n  const ul = clamp(o.underline ?? 0);\n  if (ul > 0) {\n    const lx0 = align === 'left' ? 0 : align === 'right' ? -tw : -tw / 2;\n    const lx1 = lx0 + tw * eio(ul), ly = size * 0.72;\n    const m = (lx, ly2) => [x + (lx - ly2) * ISO_C, y + (lx + ly2) * ISO_S];\n    const a = m(lx0, ly), b = m(lx1, ly);\n    c.save();\n    c.globalAlpha *= (o.a ?? 1);\n    c.strokeStyle = P.notice; c.lineWidth = 2; c.lineCap = 'round';\n    c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();\n    c.restore();\n  }\n}\n\n// tokenChip(c, x, y, sc, o): a small floating apricot token tile. o: lift, in, a, fill.\nfunction tokenChip(c, x, y, sc = 1, o = {}) {\n  isoSlab(c, x, y, sc, { w: 22, dp: 22, h: 7, lift: o.lift ?? 10, in: o.in ?? 1, a: o.a ?? 1, r: 3, fill: o.fill ?? P.partner });\n}\n\n// cursorBlock(c, x, y, sc, o): the upright coral text cursor, standing slightly lifted. o: lift, in, a, fill.\nfunction cursorBlock(c, x, y, sc = 1, o = {}) {\n  isoSlab(c, x, y, sc, { w: 12, dp: 12, h: 42, lift: o.lift ?? 8, in: o.in ?? 1, a: o.a ?? 1, r: 3, fill: o.fill ?? P.focus });\n}\n\n// docTile(c, x, y, sc, o): one thin document sheet with hairline text rows on its top face.\n// o: lift, in, a, shadow, part, fill.\nfunction docTile(c, x, y, sc = 1, o = {}) {\n  const pin = clamp(o.in ?? 1); if (pin <= 0) return;\n  const w = 84, dp = 64, h = 4, lift = o.lift ?? 10, A = o.a ?? 1;\n  isoSlab(c, x, y, sc, { w, dp, h, lift, in: pin, a: A, r: 3, shadow: o.shadow, part: o.part, fill: o.fill });\n  if (o.part === 'shadow') return;\n  const la = A * seg(pin, 0.6, 1); if (la <= 0) return;\n  const fr = [0.9, 0.72, 0.84, 0.5], pad = 12, z = lift + h, step = (dp - 2 * pad) / 3;\n  c.save();\n  c.globalAlpha *= la;\n  c.strokeStyle = P.line; c.lineWidth = 1; c.lineCap = 'round';\n  c.beginPath();\n  for (let k = 0; k < 4; k++) {\n    const v = -dp / 2 + pad + k * step;\n    const a = isoPt(x, y, sc, -w / 2 + pad, v, z), b = isoPt(x, y, sc, -w / 2 + pad + (w - 2 * pad) * fr[k], v, z);\n    c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]);\n  }\n  c.stroke();\n  c.restore();\n}\n\n// docStack(c, x, y, sc, o): a stack of n identical document sheets settling one by one.\n// o: n, in (0..1 over the whole stack), gap (z per sheet), lift.\nfunction docStack(c, x, y, sc = 1, o = {}) {\n  const n = o.n ?? 6, pin = clamp(o.in ?? 1), gap = o.gap ?? 7, lift = o.lift ?? 10;\n  if (pin <= 0) return;\n  for (let i = 0; i < n; i++) {\n    const pi = clamp(pin * n - i); if (pi <= 0) break;\n    const e = eout(pi);\n    docTile(c, x, y, sc, { lift: lift + i * gap + (1 - e) * 26, in: pi, a: e, shadow: i === 0 ? undefined : false });\n  }\n}\n\n// gptBadge(c, x, y, sc, o) -> [{x, y, u}]: the GPT badge. As o.split goes 0 to 1, G, P and T slide apart along u and the badge fades.\n// o.grow (a number or a per-word array, 0..1) types out each word from its initial.\n// o: words, size, gap, underline (a per-word array 0..1), zBadge, zCard, in, a, col.\n// It returns each word's current centre on screen.\nfunction gptBadge(c, x, y, sc = 1, o = {}) {\n  const words = o.words ?? ['Generative', 'Pre-trained', 'Transformer'];\n  const A = (o.a ?? 1) * clamp(o.in ?? 1);\n  if (A <= 0) return [];\n  const split = eio(clamp(o.split ?? 0));\n  const size = o.size ?? 34, cw = size * 0.6, gapU = o.gap ?? 70;\n  const grow = i => clamp(Array.isArray(o.grow) ? (o.grow[i] ?? 0) : (o.grow ?? 0));\n  const ul = i => Array.isArray(o.underline) ? (o.underline[i] ?? 0) : 0;\n  const lens = words.map(w => w.length * cw);\n  const total = lens.reduce((p, q) => p + q, 0) + gapU * (words.length - 1);\n  let acc = -total / 2;\n  const finals = lens.map(L => { const u = acc; acc += L + gapU; return u; });\n  const z = lerp(o.zBadge ?? 24, o.zCard ?? 16, split);\n  c.save();\n  c.globalAlpha *= A;\n  const badgeA = 1 - seg(split, 0, 0.5);\n  if (badgeA > 0) isoSlab(c, x, y, sc, { w: cw * 3 + 60, dp: size + 34, h: 10, lift: 14, a: badgeA, in: clamp(o.in ?? 1), r: 6 });\n  const out = [];\n  words.forEach((w, i) => {\n    const u = lerp((i - 1.5) * cw, finals[i], split);\n    const nch = 1 + Math.round((w.length - 1) * grow(i));\n    const pt = isoPt(x, y, sc, u, 0, z);\n    flatType(c, w.slice(0, nch), pt[0], pt[1], sc, { size, align: 'left', col: o.col ?? P.label, underline: ul(i) });\n    const mid = isoPt(x, y, sc, u + lens[i] / 2, 0, z);\n    out.push({ x: mid[0], y: mid[1], u: u + lens[i] / 2 });\n  });\n  c.restore();\n  return out;\n}\n\n// tileGrid(c, x, y, sc, o): a cols × rows grid of identical floating iso tiles. All the slabs are drawn first, then the tiles.\n// o: cols, rows, size, gap, h, lift, fill, fills (a per-tile array), in (staggered 0..1), a, labels (a per-tile array), labelA.\nfunction tileGrid(c, x, y, sc = 1, o = {}) {\n  const pin = clamp(o.in ?? 1); if (pin <= 0) return;\n  const cols = o.cols ?? 4, rows = o.rows ?? 3, sz = o.size ?? 44, gap = o.gap ?? 12;\n  const h = o.h ?? 8, lift = o.lift ?? 8, A = o.a ?? 1, n = cols * rows;\n  const W0 = cols * sz + (cols - 1) * gap, D0 = rows * sz + (rows - 1) * gap;\n  const cells = [];\n  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {\n    const k = j * cols + i;\n    cells.push({ k, u: -W0 / 2 + sz / 2 + i * (sz + gap), v: -D0 / 2 + sz / 2 + j * (sz + gap), ti: clamp((pin - (k / n) * 0.6) / 0.4) });\n  }\n  cells.sort((a, b) => (a.u + a.v) - (b.u + b.v));\n  ['shadow', 'body'].forEach(part => cells.forEach(cl => {\n    if (cl.ti <= 0) return;\n    const p = isoPt(x, y, sc, cl.u, cl.v, 0);\n    isoSlab(c, p[0], p[1], sc, { w: sz, dp: sz, h, lift, in: cl.ti, a: A, r: 4, part, fill: (o.fills && o.fills[cl.k]) || o.fill || P.face });\n  }));\n  const la = (o.labelA ?? 1) * A;\n  if (o.labels && la > 0) cells.forEach(cl => {\n    const t = o.labels[cl.k]; if (!t || cl.ti <= 0) return;\n    const p = isoPt(x, y, sc, cl.u, cl.v, lift + h);\n    flatType(c, t, p[0], p[1], sc, { size: 9, a: la * seg(cl.ti, 0.6, 1) });\n  });\n}\n\n// routerNode(c, x, y, sc, o): a small floating router node. As o.lit goes 0 to 1 it brightens from a faint resting tile to a full lifted tile with its slab.\n// o: lit, in, fill, label (a tiny caption beneath).\nfunction routerNode(c, x, y, sc = 1, o = {}) {\n  const lit = clamp(o.lit ?? 1), pin = clamp(o.in ?? 1);\n  if (pin <= 0) return;\n  isoSlab(c, x, y, sc, { w: 30, dp: 30, h: 12, lift: lerp(4, 20, lit), a: lerp(0.4, 1, lit), in: pin, r: 5, fill: o.fill, shadow: lit > 0.02 ? undefined : false });\n  if (o.label) tag(c, o.label, x, y + 26 * sc, { size: 11, a: lerp(0.5, 1, lit) * pin });\n}\n\n/* ---------- how this look composes and moves ---------- */\n\n// appear(s, t, d): the hairline draws on (p), then the face settles in (a), with a barely-there scale.\nfunction appear(s, t, d = 0.7) {\n  const x = seg(s, t, t + d);\n  return { a: eout(clamp(x * 1.6)), sc: lerp(0.97, 1, eout(x)), p: eio(x) };\n}\n\n// vanish(s, t, d): a quiet fade-out with a slight settle, the line undrawing.\nfunction vanish(s, t, d = 0.5) {\n  const x = seg(s, t, t + d);\n  return { a: 1 - ein(x), sc: lerp(1, 0.97, ein(x)), p: 1 - eio(x) };\n}\n\n// focus(c, x, y, w, h, p): the one thing to notice: a 2px amber filleted ring drawing on round the thing's box.\nfunction focus(c, x, y, w, h, p) {\n  if (p <= 0) return;\n  const pad = 10;\n  trace(c, x - w / 2 - pad, y - h / 2 - pad, w + pad * 2, h + pad * 2, 8, eio(clamp(p)), P.notice, 2);\n}\n\n// tag(c, text, x, y, o): small grey mono label. o: size, col, align, a, sc, weight; to: [x, y] draws a straight hairline leader ending in a 3px dot; p: leader draw-on.\nfunction tag(c, text, x, y, o = {}) {\n  const sc = o.sc ?? 1, A = o.a ?? 1;\n  if (sc <= 0 || A <= 0 || !text) return;\n  const size = (o.size ?? 14) * sc;\n  c.save();\n  c.globalAlpha *= A;\n  c.font = FM(size, o.weight ?? 400);\n  c.fillStyle = o.col ?? P.label;\n  c.textAlign = o.align ?? 'center'; c.textBaseline = 'middle';\n  c.fillText(text, x, y);\n  if (o.to) {\n    const tw = c.measureText(text).width;\n    const cx = o.align === 'left' ? x + tw / 2 : o.align === 'right' ? x - tw / 2 : x;\n    const dx = o.to[0] - cx, dy = o.to[1] - y, L = Math.hypot(dx, dy) || 1;\n    const hw = tw / 2 + 8, hh = size / 2 + 6;\n    const k = Math.min(hw / Math.max(Math.abs(dx), 1e-3), hh / Math.max(Math.abs(dy), 1e-3), 1) * L;\n    const sx = cx + dx / L * Math.min(k, L), sy = y + dy / L * Math.min(k, L);\n    const pr = clamp(o.p ?? 1), ex = lerp(sx, o.to[0], pr), ey = lerp(sy, o.to[1], pr);\n    c.strokeStyle = P.line; c.lineWidth = 1; c.lineCap = 'round';\n    c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.stroke();\n    c.fillStyle = P.line;\n    c.beginPath(); c.arc(ex, ey, 3, 0, Math.PI * 2); c.fill();\n  }\n  c.restore();\n}\n\n// flow(c, x0, y0, x1, y1, p, o): a hairline link drawing on from one thing to another with a 3px dot at its tip.\n// o: root (a 2px amber root line), dash (a ghost or 'before' path), packet (an apricot chip rides the tip), bend, head, a.\nfunction flow(c, x0, y0, x1, y1, p, o = {}) {\n  const pr = clamp(p); if (pr <= 0) return;\n  const bend = o.bend ?? 0;\n  const mx = (x0 + x1) / 2 - (y1 - y0) * bend, my = (y0 + y1) / 2 + (x1 - x0) * bend;\n  const at = t => [(1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * x1, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y1];\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n  c.strokeStyle = o.root ? P.notice : (o.col ?? P.line);\n  c.lineWidth = o.root ? 2 : 1;\n  c.lineCap = 'round'; c.lineJoin = 'round';\n  if (o.dash) c.setLineDash([4, 4]);\n  c.beginPath(); c.moveTo(x0, y0);\n  const N = bend ? 24 : 1;\n  for (let i = 1; i <= N; i++) { const q = at(pr * i / N); c.lineTo(q[0], q[1]); }\n  c.stroke();\n  c.setLineDash([]);\n  const tip = at(pr);\n  if (o.packet && pr < 1) tokenChip(c, tip[0], tip[1], 0.7, { lift: 6 });\n  else if (o.head !== false && !o.root) {\n    c.fillStyle = P.line;\n    c.beginPath(); c.arc(tip[0], tip[1], 3, 0, Math.PI * 2); c.fill();\n  }\n  c.restore();\n}",
+        "scenes": {
+          "generative-pre-trained-transformer": "// Scene 01: Generative, Pre-trained, Transformer\n\nconst CX = 800, CY = 450;            // the plate's centre\nconst WORD_SIZE = 34;                // gptBadge's word size\nconst WORD_GAP = 70;                 // gptBadge's gap between words (iso units)\nconst CARD_Z = 16;                   // the words' resting height once unfolded\nconst CHIP_ROW_V = -62;              // token row: upper-right of 'Generative'\nconst DOC_ROW_V = 80;                // document stacks: beneath 'Pre-trained'\nconst WORDS = ['Generative', 'Pre-trained', 'Transformer'];\n\nconst BADGE_AT = 0, BADGE_DUR = 0.6;\nconst SPLIT = [0.6, 1.3];\nconst GROW = [1.0, 1.5];             // 'Generative' fully spelled by 1.5\nconst GEN_AT = 2.0, PRE_AT = 4.0, TRANS_AT = 5.5;\nconst N_CHIPS = 6;\n\n// Draws: a coral text cursor typing a row of apricot token chips along u\nfunction tokenStream(c, x, y, sc = 1, o = {}) {\n  const pin = clamp(o.in ?? 1); if (pin <= 0) return;\n  const A = o.a ?? 1;\n  const n = o.n ?? 6, step = 30, typed = clamp(o.typed ?? n, 0, n);\n  for (let k = 0; k < n; k++) {\n    const ck = clamp(typed - k);\n    if (ck <= 0) break;\n    const p = isoPt(x, y, sc, 11 + k * step, 0, 0);\n    tokenChip(c, p[0], p[1], sc, { in: ck, a: A, lift: 10 + (1 - eout(ck)) * 6 });\n  }\n  const cp = isoPt(x, y, sc, 8 + typed * step, 0, 0);\n  cursorBlock(c, cp[0], cp[1], sc, { in: pin, a: A });\n}\n\n// Draws: a row of identical document stacks, the pre-training corpus\nfunction corpusStacks(c, x, y, sc = 1, o = {}) {\n  const pin = clamp(o.in ?? 1); if (pin <= 0) return;\n  const stacks = o.stacks ?? 4, n = o.n ?? 9, spacing = 58, tsc = 0.55;\n  for (let j = 0; j < stacks; j++) {\n    const u = (j - (stacks - 1) / 2) * spacing;\n    const p = isoPt(x, y, sc, u, 0, 0);\n    const sj = clamp((pin - j * 0.12) / 0.64);\n    docStack(c, p[0], p[1], sc * tsc, { n, in: sj, gap: 4, lift: 10 });\n  }\n}\n\nfunction draw(c, s, d) {\n  // the words' final layout, mirrored from gptBadge\n  const cw = WORD_SIZE * 0.6;\n  const lens = WORDS.map(w => w.length * cw);\n  const total = lens.reduce((a, b) => a + b, 0) + WORD_GAP * (WORDS.length - 1);\n  let acc = -total / 2;\n  const finals = lens.map(L => { const u = acc; acc += L + WORD_GAP; return u; });\n\n  // lighting: which words read dark (lit) and which recede\n  const dimG = seg(s, PRE_AT, PRE_AT + 0.4) * (1 - seg(s, TRANS_AT, TRANS_AT + 0.4));\n  const dimP = seg(s, GEN_AT, GEN_AT + 0.4) * (1 - seg(s, PRE_AT, PRE_AT + 0.4));\n  const dimT = seg(s, GEN_AT, GEN_AT + 0.4) * (1 - seg(s, TRANS_AT, TRANS_AT + 0.4));\n  const lit = [1 - eio(dimG), 1 - eio(dimP), 1 - eio(dimT)];\n\n  // Generative: the cursor appears and types a short token stream\n  if (s >= GEN_AT) {\n    const ap = appear(s, GEN_AT, 0.5);\n    let typed = 0;\n    for (let k = 0; k < N_CHIPS; k++) {\n      const t = GEN_AT + 0.4 + k * 0.22;\n      typed += appear(s, t, 0.16).p;\n    }\n    const p = isoPt(CX, CY, 1, finals[0] + 10, CHIP_ROW_V, 0);\n    tokenStream(c, p[0], p[1], ap.sc, { n: N_CHIPS, typed, in: ap.p, a: ap.a });\n  }\n\n  // the GPT badge appears, then unfolds into its three words\n  const badge = appear(s, BADGE_AT, BADGE_DUR);\n  const split = seg(s, SPLIT[0], SPLIT[1]);\n  const grow = eout(seg(s, GROW[0], GROW[1]));\n  const ul = appear(s, TRANS_AT, 0.7).p;\n  const anyDim = s >= GEN_AT;\n  gptBadge(c, CX, CY, badge.sc, {\n    words: WORDS, size: WORD_SIZE, gap: WORD_GAP, zCard: CARD_Z,\n    in: badge.p, a: badge.a,\n    split, grow, underline: [0, 0, ul],\n    col: anyDim ? P.ink : P.label\n  });\n  // lit words read in the darker label grey over the receded hairline grey\n  if (anyDim) {\n    WORDS.forEach((w, i) => {\n      if (lit[i] <= 0) return;\n      const pt = isoPt(CX, CY, 1, finals[i], 0, CARD_Z);\n      flatType(c, w, pt[0], pt[1], 1, { size: WORD_SIZE, align: 'left', col: P.label, a: lit[i] });\n    });\n  }\n\n  // Pre-trained: dozens of identical document sheets stack beneath it\n  if (s >= PRE_AT) {\n    const ap = appear(s, PRE_AT + 0.1, 1.2);\n    const p = isoPt(CX, CY, 1, finals[1] + lens[1] / 2, DOC_ROW_V, 0);\n    c.save();\n    c.globalAlpha *= ap.a;\n    corpusStacks(c, p[0], p[1], ap.sc, { stacks: 4, n: 9, in: ap.p });\n    c.restore();\n  }\n}",
+          "the-names-will-change": "// Scene 02 — The names will change\nconst MAP_X = 800, MAP_Y = 450, MAP_SC = 1.25;\nconst ROUTER_Y = 175, ROUTER_SC = 1.6, ROUTER_DX = 170;\nconst CAPTION_Y = 228;\nconst PROMPT_Y = 722;\nconst LABELS_OUT = 1.5, ROUTERS_IN = 3.0, PROMPT_IN = 4.5;\n\n// Draws: the territory map of model tiles on its bordered card, with the lit amber root line and tiny name labels\nfunction territoryMap(c, x, y, sc = 1, o = {}) {\n  const pin = clamp(o.in ?? 1); if (pin <= 0) return;\n  const labelA = o.labelA ?? 1;\n  const cols = 6, rows = 4, size = 44, gap = 12, h = 8, lift = 8;\n  const W0 = cols * size + (cols - 1) * gap, D0 = rows * size + (rows - 1) * gap;\n  const names = [\n    'gpt', 'claude', 'gemini', 'llama', 'mistral', 'qwen',\n    'phi', 'grok', 'dbrx', 'yi', 'olmo', 'gemma',\n    'falcon', 'jamba', 'command', 'deepseek', 'pi', 'palm',\n    'bloom', 't5', 'bert', 'opus', 'sonar', 'kimi'\n  ];\n  const rentedSet = { gpt: 1, claude: 1, gemini: 1, grok: 1, command: 1, pi: 1, palm: 1, opus: 1, sonar: 1, jamba: 1 };\n  const fills = names.map(n => rentedSet[n] ? P.rented : P.open);\n\n  // the border: a low pale card the territory sits on\n  isoSlab(c, x, y, sc, { w: W0 + 44, dp: D0 + 44, h: 4, lift: 0, in: pin, r: 8, shadow: false });\n\n  // the territory tiles\n  tileGrid(c, x, y, sc, { cols, rows, size, gap, h, lift, fills, in: pin, labels: names, labelA });\n\n  // the lit amber root line, running through the gap between the middle rows\n  const zTop = lift + h;\n  const a = isoPt(x, y, sc, -W0 / 2 - 14, 0, zTop), b = isoPt(x, y, sc, W0 / 2 + 14, 0, zTop);\n  flow(c, a[0], a[1], b[0], b[1], seg(pin, 0.5, 1), { root: true });\n}\n\nfunction draw(c, s, d) {\n  // the map: whole and still from the cut; its name labels fade at 1.5 s\n  const labelA = 1 - eio(seg(s, LABELS_OUT, LABELS_OUT + 0.6));\n  territoryMap(c, MAP_X, MAP_Y, MAP_SC, { labelA });\n\n  // three router cards above the map lift onto slabs, the one in focus turning coral in turn\n  const xs = [MAP_X - ROUTER_DX, MAP_X, MAP_X + ROUTER_DX];\n  const coralIdx = s < 3.3 ? -1 : s < 3.7 ? 0 : s < 4.1 ? 1 : 2;\n  xs.forEach((rx, i) => {\n    const t0 = ROUTERS_IN + i * 0.1;\n    const ap = appear(s, t0, 0.5);\n    if (ap.a <= 0) return;\n    const lit = eout(seg(s, t0 + 0.1, t0 + 0.6));\n    c.save();\n    c.globalAlpha *= ap.a;\n    routerNode(c, rx, ROUTER_Y, ROUTER_SC * ap.sc, {\n      in: seg(s, t0, t0 + 0.5),\n      lit,\n      fill: i === coralIdx ? P.focus : P.face\n    });\n    c.restore();\n  });\n\n  // type at 3.0 s: Own · Search · Chat, each word under its router\n  const capA = eout(seg(s, ROUTERS_IN, ROUTERS_IN + 0.4));\n  if (capA > 0) {\n    const words = ['Own', '·', 'Search', '·', 'Chat'];\n    const wx = [xs[0], (xs[0] + xs[1]) / 2, xs[1], (xs[1] + xs[2]) / 2, xs[2]];\n    words.forEach((w, i) => tag(c, w, wx[i], CAPTION_Y, { size: 15, a: capA }));\n  }\n\n  // the prompt settles under the map at 4.5 s, then everything holds\n  const pp = appear(s, PROMPT_IN, 0.7);\n  if (pp.a > 0) {\n    const dy = lerp(10, 0, eout(seg(s, PROMPT_IN, PROMPT_IN + 0.7)));\n    flatType(c, 'Which model do you', MAP_X, PROMPT_Y + dy, 1, { size: 30, a: pp.a });\n  }\n}"
+        },
+        "at": 1792191937769,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.2869304000000001
+      }
+    }
+  ]
+}

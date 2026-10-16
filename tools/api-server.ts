@@ -16,6 +16,8 @@ import path from 'node:path';
 import type { Plugin } from 'vite';
 import { API_HEALTH, API_PORT, apiRoute, type ApiHealth } from './api-process.ts';
 import { enableModelMonitor, streamModels } from './dev-monitor.ts';
+import { setRequestExpander } from '../src/agents/telemetry.ts';
+import { expandLookRefs } from './look-refs.ts';
 import { readModelHistory } from './model-history.ts';
 import { listJobHistory, noteFinished } from './job-history.ts';
 import { busy } from './busy.ts';
@@ -61,6 +63,8 @@ process.on('unhandledRejection', e => console.error('Unhandled rejection:', e));
 
 const routes = routesOf([shareApi(), storyboardApi(), looksApi(), blenderShotsApi(), claudeApi(), codexApi(), geminiApi(), providersApi(), voiceApi(), soundApi(), editApi(), videoApi(), webglApi(), distillApi(), sgApi()]);
 enableModelMonitor();
+// @references to the look library in any prompt are resolved before the request reaches an engine.
+setRequestExpander(expandLookRefs);
 const started = Date.now();
 let inFlight = 0, lastRequest = started, stale: string | undefined;
 

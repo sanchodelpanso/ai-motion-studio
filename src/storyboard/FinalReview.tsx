@@ -1,6 +1,7 @@
 // The last pass before export: what the finished cut gets wrong, what that means for the viewer, and the one action
 // that fixes each. Timecodes and scene chips jump to the moment in the player.
 import { tr } from '../i18n/index.ts';
+import { Play } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { voiceApi, type VoiceManifest } from '../voice/api.ts';
 import { boardBudget } from './ElevenVoice.tsx';
@@ -72,8 +73,8 @@ export default function FinalReview({ doc, manifest, look2d, voiceBusy, onPatch,
     <ViewToolbar helpLabel={tr('About the Final review workspace')}
       help={`${tr('The whole cut as it would export: the produced look, the opening, the ending, the voice against the picture and the pauses.')} ${tr('Each finding says what it means and has a button that fixes it. Watch a moment first with its timecode.')}`}
       lead={<span className={`final-summary ${open ? 'fix' : 'ready'}`} role="status">{open ? `${open} ${tr(open === 1 ? 'thing to look at' : 'things to look at')}` : tr('Nothing flagged')}</span>}>
-      <button type="button" className="panel-toggle" onClick={() => onWatch(0)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5Z" /></svg>{tr('Watch the opening')}</button>
-      <button type="button" className="panel-toggle" onClick={() => onWatch(Math.max(0, doc.duration - 20))}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5Z" /></svg>{tr('Watch the last 20 s')}</button>
+      <button type="button" className="panel-toggle" onClick={() => onWatch(0)}><Play />{tr('Watch the opening')}</button>
+      <button type="button" className="panel-toggle" onClick={() => onWatch(Math.max(0, doc.duration - 20))}><Play />{tr('Watch the last 20 s')}</button>
     </ViewToolbar>
 
     {needsModel && <EngineNote choice={choice} />}

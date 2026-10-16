@@ -5,7 +5,7 @@ import { codeKey, visualTime } from '../voice-timing.ts';
 import { graphScene, isGraphCode } from '../../sg/look.ts';
 import { assetGeneration } from '../asset-images.ts';
 import { animaticSource, transitionOf, type AnimaticScene } from '../animatic.ts';
-import { beatAt, beatsOf, durationOf, type Look2D, type StoryboardDoc, type StoryScene } from '../types.ts';
+import { beatAt, beatsOf, durationOf, sceneLookOf, type Look2D, type StoryboardDoc, type StoryScene } from '../types.ts';
 import * as arrays from './arrays.ts';
 import * as arraysMotion from './arrays-motion.ts';
 
@@ -100,8 +100,10 @@ function animaticScene(doc: StoryboardDoc, index: number): AnimaticScene | null 
     }
     return compiled.get(key)!;
   }
-  if (!code || !doc.animatic?.style) return null;
-  const { source } = animaticSource(doc.animatic.style, code, transitionOf(s));
+  // A scene in a look of its own runs on that look's style.
+  const style = doc.animatic?.styles?.[s.id]?.style ?? doc.animatic?.style;
+  if (!code || !style) return null;
+  const { source } = animaticSource(style, code, transitionOf(s));
   if (!compiled.has(source)) {
     let made: AnimaticScene | null = null;
     // Code a model wrote for this storyboard, checked in a sandbox before it was saved.
@@ -116,14 +118,31 @@ function animaticScene(doc: StoryboardDoc, index: number): AnimaticScene | null 
  * The storyboard as it draws in a 2D look: the look's style, the scenes drawn in it, and the mock's scenes for the
  * rest, which run on the look's style until they are drawn in it.
  */
-export function drawnInLook(doc: StoryboardDoc, look: Look2D): StoryboardDoc {
+export function drawnInLook(doc: StoryboardDoc, look: Look2D, o: { video?: boolean } = {}): StoryboardDoc {
   const mock = doc.animatic, scenes = { ...mock?.scenes, ...Object.fromEntries(Object.entries(look.scenes).map(([id, s]) => [id, s.code])) };
+  // As the video plays it: a scene in a look of its own (sceneLooks) is that look's drawing, on that look's style,
+  // once drawn in it; until then it plays as the video's look has it.
+  const styles: Record<string, { look: string; style: string }> = {}, owners: Record<string, Look2D> = {};
+  if (o.video && look.id === doc.look2d) for (const s of doc.scenes) {
+    const own = sceneLookOf(doc, s.id), drawn = own && own.id !== look.id ? own.scenes[s.id] : undefined;
+    if (!own || !drawn) continue;
+    scenes[s.id] = drawn.code;
+    styles[s.id] = { look: own.id, style: own.style };
+    owners[s.id] = own;
+  }
   // Staged anew, each scene opens on the transition its visual direction chose, where it chose one.
-  const shots = look.staging === 'free' ? look.direction?.scenes : undefined;
-  const directed = shots ? { scenes: doc.scenes.map(s => shots[s.id]?.transition ? { ...s, camera: { ...s.camera, transition: shots[s.id].transition! } } : s) } : {};
+  const shotOf = (id: string) => { const l = owners[id] ?? look; return l.staging === 'free' ? l.direction?.scenes[id] : undefined; };
+  const directed = doc.scenes.some(s => shotOf(s.id)?.transition) ? { scenes: doc.scenes.map(s => shotOf(s.id)?.transition ? { ...s, camera: { ...s.camera, transition: shotOf(s.id)!.transition! } } : s) } : {};
+  const own = Object.keys(styles).length ? { styles } : {};
   // A scene graph look has no style: the scenes it has not drawn yet run on the mock's own.
-  if (look.graph) return { ...doc, ...directed, animatic: { style: mock?.style ?? '', scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model, graph: look.graph } };
-  return { ...doc, ...directed, animatic: { style: look.style, scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model } };
+  if (look.graph) return { ...doc, ...directed, animatic: { style: mock?.style ?? '', scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model, graph: look.graph, ...own } };
+  return { ...doc, ...directed, animatic: { style: look.style, scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model, ...own } };
+}
+
+/** The video as it plays in 2D: in the look it is produced in, each scene with a look of its own in that look. */
+export function videoInLook(doc: StoryboardDoc): StoryboardDoc | null {
+  const look = doc.looks2d?.find(l => l.id === doc.look2d);
+  return look ? drawnInLook(doc, look, { video: true }) : null;
 }
 
 /** A part a generated scene drew, for Inspect: bounds are [x, y, w, h] as fractions of the frame. */
@@ -138,7 +157,7 @@ const lastFrames = new Map<string, HTMLCanvasElement | OffscreenCanvas>();
  */
 function lastFrame(doc: StoryboardDoc, index: number, width: number): HTMLCanvasElement | OffscreenCanvas | null {
   const s = doc.scenes[index], code = doc.animatic?.scenes[s.id] ?? '';
-  const key = [width, index, s.id, durationOf(s), doc.sketch ?? '', codeKey(doc.animatic?.style ?? ''), codeKey(code), doc.animatic?.graph?.at ?? '', s.title, assetGeneration()].join('|');
+  const key = [width, index, s.id, durationOf(s), doc.sketch ?? '', codeKey(doc.animatic?.styles?.[s.id]?.style ?? doc.animatic?.style ?? ''), codeKey(code), doc.animatic?.graph?.at ?? '', s.title, assetGeneration()].join('|');
   const hit = lastFrames.get(key);
   if (hit) return hit;
   const height = Math.round(width * FRAME_H / FRAME_W);

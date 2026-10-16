@@ -2,6 +2,7 @@
 // gets back to where they were in one click. Making, importing and deleting storyboards happen here; a board opens
 // on the tab it was last on.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Ellipsis } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { SettingsMenu, TopBar } from './AppChrome.tsx';
 import { boardApi, type StoryboardSummary } from './api.ts';
@@ -102,7 +103,7 @@ function BoardCard({ board, opened, onDelete }: { board: StoryboardSummary; open
     </a>
     <details className="dropdown board-card-menu">
       <summary aria-label={`${tr('Actions for')} ${board.title}`} title={tr('More')}>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="10" r="1.4" /><circle cx="10" cy="10" r="1.4" /><circle cx="15.5" cy="10" r="1.4" /></svg>
+        <Ellipsis />
       </summary>
       <div className="board-actions-menu">
         <a className="btn" href={boardUrl(board.name)}>{tr('Open')}</a>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { Copy, MessageSquare, Pencil, Sparkles, X } from 'lucide-react';
 import { engineOf } from '../voice/engines.ts';
 import { trackVersion, voiceApi, voiceUrl, type VoiceStatus } from '../voice/api.ts';
 import { planApi } from './api.ts';
@@ -33,9 +34,7 @@ const targetOf = (section: CommentSection, quote?: string, item?: number): Targe
 function ActionIcon({ kind, disabled, onClick }: { kind: 'comment' | 'edit'; disabled?: boolean; onClick(): void }) {
   const label = kind === 'comment' ? 'Comment' : 'Edit';
   return <button type="button" className="scene-icon-action" disabled={disabled} onClick={onClick} aria-label={label} data-tooltip={label}>
-    {kind === 'comment'
-      ? <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.25 3.75h11.5a1.5 1.5 0 0 1 1.5 1.5v7.25a1.5 1.5 0 0 1-1.5 1.5H9l-4.25 3v-3H4.25a1.5 1.5 0 0 1-1.5-1.5V5.25a1.5 1.5 0 0 1 1.5-1.5Z" /></svg>
-      : <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 13.75-.75 3 3-.75 9.4-9.4-2.25-2.25L4 13.75Zm8.35-8.35 2.25 2.25" /></svg>}
+    {kind === 'comment' ? <MessageSquare /> : <Pencil />}
   </button>;
 }
 
@@ -47,7 +46,7 @@ function CopyButton({ label, tip, text }: { label: string; tip: string; text(): 
     setTimeout(() => setState(''), 1800);
   };
   return <button type="button" className="comment-count copy-plan" title={tip} onClick={() => void copy()}>
-    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9.5" height="9.5" rx="1.5" /><path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H7" /></svg>
+    <Copy />
     {state === 'done' ? 'Copied' : state === 'failed' ? 'Could not copy' : label}
   </button>;
 }
@@ -209,7 +208,7 @@ export default function SelectedScenePlan({ doc, index, active, voice, voiceErro
         <CopyButton label="Copy scene" tip="Copy this scene's plan to the clipboard: role, narration, what viewers see, on-screen text, must preserve and open comments" text={() => sceneText(doc, index, 1)} />
         {chapter >= 0 && <CopyButton label="Copy chapter" tip={`Copy every scene of chapter ${chapter + 1}, ${doc.chapters[chapter].title}, to the clipboard`} text={() => chapterText(doc, scene.chapter)} />}
         <button className="comment-count" aria-expanded={commentsOpen} onClick={() => setCommentsOpen(open => !open)}>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.25 3.75h11.5a1.5 1.5 0 0 1 1.5 1.5v7.25a1.5 1.5 0 0 1-1.5 1.5H9l-4.25 3v-3H4.25a1.5 1.5 0 0 1-1.5-1.5V5.25a1.5 1.5 0 0 1 1.5-1.5Z" /></svg>
+          <MessageSquare />
           Comments <span>{openComments.length}</span>
         </button>
       </div>
@@ -275,7 +274,7 @@ export default function SelectedScenePlan({ doc, index, active, voice, voiceErro
       </main>
 
       {commentsOpen && <aside className="scene-comments" aria-label="Scene comments">
-        <div className="comments-head"><div><p className="scene-block-label">Comments</p><h3>Scene {pad2(index + 1)}</h3></div><div className="comments-head-actions"><span>{openComments.length} open</span><button className="comments-close" aria-label="Close comments" title="Close comments" onClick={() => setCommentsOpen(false)}>×</button></div></div>
+        <div className="comments-head"><div><p className="scene-block-label">Comments</p><h3>Scene {pad2(index + 1)}</h3></div><div className="comments-head-actions"><span>{openComments.length} open</span><button className="comments-close" aria-label="Close comments" title="Close comments" onClick={() => setCommentsOpen(false)}><X className="glyph" /></button></div></div>
 
         {composer && <div className="comment-compose">
           <p><b>Comment on {composer.label}</b></p>{composer.quote && <blockquote>{composer.quote}</blockquote>}
@@ -290,7 +289,7 @@ export default function SelectedScenePlan({ doc, index, active, voice, voiceErro
           <div className="comment-actions"><button className="quiet" disabled={busy} onClick={() => setChange(null)}>Cancel</button><button className="go" disabled={busy || !instruction.trim()} onClick={runChange}>Apply change</button></div>
         </div>}
 
-        {!composer && !change && !comments.length && <div className="comments-empty"><span>✦</span><p>Select text or use Comment beside any section to start a thread.</p></div>}
+        {!composer && !change && !comments.length && <div className="comments-empty"><span><Sparkles className="glyph" /></span><p>Select text or use Comment beside any section to start a thread.</p></div>}
         <div className="comment-list">{comments.map(f => <Thread key={f.id} finding={f} selected={selected.has(f.id)} busy={busy}
           onSelect={() => setSelected(old => { const next = new Set(old); if (next.has(f.id)) next.delete(f.id); else next.add(f.id); return next; })}
           onReply={text => findingChange({ reply: { id: f.id, text } })}

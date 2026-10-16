@@ -43,6 +43,7 @@ import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { cp, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { listRefs } from './look-refs.ts';
 import { MAX_FEEDBACK, MAX_LOOK_NOTES, MAX_LOOK_PREFS, MAX_LOOK_REFS, MAX_LOOPS, MIX_LOOKS, isDraft, normalizeApplications, normalizeDeck, type LibraryLook, type LookRunRequest } from '../src/looks/library.ts';
 import { MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type ShotEngine } from '../src/storyboard/api.ts';
 import type { RestyleLayer } from '../src/storyboard/types.ts';
@@ -132,6 +133,7 @@ export function looksApi(): Plugin {
             return reply(res, err.status ?? (err instanceof SyntaxError ? 400 : 500), { error: err.message });
           }
         }
+        if (url === '/api/library/refs' && req.method === 'GET') return reply(res, 200, await listRefs());
         if (url === '/api/library/jobs' && req.method === 'GET') return reply(res, 200, lookActivity(new Map((await listLibraryLooks()).map(l => [l.id, l.name]))));
         if (!url.startsWith('/api/library/looks')) return next();
         if (!sameOrigin(req)) return reply(res, 403, { error: 'Cross-site requests are not allowed.' });

@@ -14,5 +14,6 @@ import '../app.css';
 import '../storyboard/storyboard.css';
 import './looks.css';
 import LooksPage from './LooksPage.tsx';
+import { RefAutocomplete } from './RefUI.tsx';
 
-loadFonts().then(() => createRoot(document.getElementById('root')!).render(<LooksPage />));
+loadFonts().then(() => createRoot(document.getElementById('root')!).render(<><LooksPage /><RefAutocomplete /></>));

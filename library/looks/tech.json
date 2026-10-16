@@ -1,0 +1,349 @@
+{
+  "id": "tech",
+  "name": "Tech",
+  "at": 1792090515886,
+  "versions": [
+    {
+      "id": "v2",
+      "at": 1792092061761,
+      "from": "v1",
+      "ask": "Isometric style, when flat 2d then still use semi 3d shapes",
+      "notes": "",
+      "refs": [
+        "refs/0de4a047c0e305e475e2e34a9bad40c8-1792090563716.jpg"
+      ],
+      "spec": {
+        "family": "flat",
+        "medium": "Isometric technical line illustration for a product site: crisp vector outlines over pale, near-monochrome fills, like a warm-toned engineering drawing turned into a soft UI hero",
+        "palette": {
+          "paper": "#F7F2EC",
+          "inks": [
+            {
+              "color": "#2B1A10",
+              "role": "Line ink, headline type, dark slots and primary buttons; the paper colour in night-mode scenes"
+            },
+            {
+              "color": "#F1E8DC",
+              "role": "Object top faces and card fills, one step off the paper"
+            },
+            {
+              "color": "#E4D8C8",
+              "role": "Side faces, base plates, hatched trays and the bands below dashed shadows"
+            },
+            {
+              "color": "#FFFFFF",
+              "role": "Brightest top faces, glass highlights and the conveyor strip"
+            },
+            {
+              "color": "#8A7A6C",
+              "role": "Small body type, dashed footprints and source and as-of lines"
+            },
+            {
+              "color": "#E8622A",
+              "role": "The look's single hot accent on the active part; in this video amber #D9A441 takes its slot for the one thing to notice"
+            }
+          ],
+          "limit": 6
+        },
+        "texture": "No grain. The only texture is drawn: fine diagonal hatching and dot fields on base plates and trays at about 3 px pitch at 1080p, plus a faint top-to-bottom wash on the paper.",
+        "shading": "Flat fills with three tones per object: top face lightest, left face a step darker, right face darker again. Glass is a lighter inset with one thin parallel highlight line. There are no gradients on objects.",
+        "shadows": "No cast shadow. Each object sits on a dashed outline of its footprint, offset down-right in #8A7A6C, sometimes over a hatched plate. Edges are hard.",
+        "line": "A single-weight 1.5 px dark brown #2B1A10 outline on every edge, with rounded corners and joins. Details are drawn as line: screw heads as circles with a cross, vents as rows of rounded slots. The look has no sketchiness.",
+        "camera": {
+          "projection": "isometric",
+          "note": "True 30° isometric seen from high and to the side. Objects march along a diagonal strip from upper left to lower right. Type sits flat, front-on, in the left third and is never projected onto the diorama."
+        },
+        "composition": "Airy. One hero object about a third of the frame sits right of centre, with small satellite objects spaced evenly along a diagonal path. Large plain paper areas are left empty, and the left third is kept for a type block.",
+        "type": "Light-weight neo-grotesk display (Inter Display / Neue Haas Grotesk style), large, sentence case, tight leading, dark brown. Small regular grotesk for sublines and source lines in #8A7A6C. Labels sit flat on screen, left-aligned, never in the diorama.",
+        "signatures": [
+          "Every object is an isometric rounded box outlined in one even dark-brown line, with no colour fill beyond paper-near beiges",
+          "A dashed footprint outline under each object instead of a cast shadow",
+          "Exactly one element carries a saturated accent fill while everything else stays cream",
+          "Hardware detailing drawn in line: corner screws, inset glass lids, vent slots, toggles on a small control panel",
+          "A pale diagonal conveyor strip linking objects across the frame, with a large flat headline beside it"
+        ],
+        "avoid": [
+          "Perspective cameras or vanishing points in diorama shots",
+          "Drop shadows, glows, gradients on objects or glossy 3D rendering",
+          "More than one saturated colour per frame beyond the video's meaning colours",
+          "Black outlines, varying line weight or hand-drawn wobble",
+          "Busy textured backgrounds, photographs or characters drawn as full figures with faces"
+        ],
+        "meanings": [
+          {
+            "label": "Amber",
+            "treatment": "#D9A441 replaces the look's orange as the single accent: a solid amber strip along the conveyor's edge for the root line, and an amber fill on the one top face or tile that matters. Faint root line = dashed amber outline only; lit = solid f"
+          },
+          {
+            "label": "Slate blue",
+            "treatment": "#5B7A99 as a flat top-face tint on rented territories and boxes, with a small padlock drawn in line on the lid"
+          },
+          {
+            "label": "Sage green",
+            "treatment": "#6E9E7A as a flat top-face tint on open-weight territories and boxes, with a download-arrow slot drawn in line"
+          },
+          {
+            "label": "Violet",
+            "treatment": "#8C7BB8 fill on token tiles: small isometric chips with a word in white small type, riding the conveyor strip"
+          }
+        ]
+      },
+      "applications": [
+        {
+          "id": "generative-pre-trained-transformer",
+          "title": "Generative, Pre-trained, Transformer",
+          "perspective": "typography-led title card",
+          "domain": "Every AI Model, Explained",
+          "brief": "A sparse card that is almost all paper. The camera pushes in on a small GPT badge until its letters fill the frame, then G, P and T slide apart into three large light-weight words on one line. Each word gets its own beat: violet token chips stream after Generative, and a thin stack of document cards rises under Pre-trained. This tests a big empty space and type as the hero.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Camera pushes into a small GPT badge in the middle of empty cream paper"
+            ],
+            [
+              2,
+              "G, P and T slide apart and grow into three full words"
+            ],
+            [
+              4,
+              "Generative underlines; violet token chips type out after it"
+            ],
+            [
+              6,
+              "Pre-trained underlines over a rising stack of thin document cards; Transformer stays plain"
+            ]
+          ],
+          "type": [
+            [
+              2,
+              "Generative"
+            ],
+            [
+              2.3,
+              "Pre-trained"
+            ]
+          ]
+        },
+        {
+          "id": "the-gate-picks-experts",
+          "title": "The Gate Picks Experts",
+          "perspective": "top-down plan",
+          "domain": "Every AI Model, Explained",
+          "brief": "Night mode: dark brown paper with cream lines. Seen straight down on a grid of 64 identical rounded expert cells with a gate block at the left edge. A violet token chip enters the gate and lights only two cells, then a second token lights a different two while the first pair dims. This tests a dark scene and a crowd of similar parts.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Dim grid of 64 cream-outlined expert cells, gate block at the left"
+            ],
+            [
+              1.5,
+              "First violet token reaches the gate; two cells fill amber, the other 62 stay dim"
+            ],
+            [
+              4,
+              "First pair fades back to outline; second token arrives"
+            ],
+            [
+              5,
+              "Gate lights a different pair of cells; the rest stay dim"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "Experts"
+            ],
+            [
+              1.5,
+              "Gate"
+            ]
+          ]
+        }
+      ],
+      "sketch": {
+        "style": "/* RECIPE: warm isometric engineering drawing, calm product-hero pace\n   1. Paper first. About 60% of every frame is empty #F7F2EC. The left third holds a flat, left-aligned type block. The hero sits right of centre at about a third of the frame.\n   2. Use one hero plus 3–6 small satellites, spaced evenly along a pale diagonal strip (upper left → lower right) or set in a regular grid.\n   3. Every object has volume. In isometric shots it is a true-30° box. In flat or plan views it is a rounded slab with a visible thickness band below its top face, never a bare rectangle. Each object has three flat tones (top lightest, then left, then right), one even 1.5 px brown line, and a dashed footprint offset down-right in place of a shadow.\n   4. A beat runs appear → act → focus → hold. Appear: the line draws on and the fills settle in (~0.6 s). Act: one part changes (~0.5 s). Focus: thin corner brackets draw on (~0.4 s). Then hold still.\n   5. A change of state is a fill crossfade on the active part only: cream → amber (P.notice). Everything else stays cream. A dimmed part eases back to cream.\n   6. A comparison is two identical objects on the same strip, differing only in the accent. A quantity is a row or grid of identical units, never a bigger object.\n   7. Type is light grotesk in sentence case with tight leading, flat on screen and left-aligned. Notes are small and in #8A7A6C. Type is never projected onto the diorama.\n   8. Night mode swaps the paper to #2B1A10 and the lines to cream. The same rules apply.\n   9. Never use perspective, gradients on objects, glows, drop shadows, wobble, grain, or more than one saturated colour.\n*/\n\nconst P = {\n  bg: '#F7F2EC', bg2: '#F1E8DC', ink: '#2B1A10', ind: '#F7F2EC',\n  muted: '#8A7A6C', dim: '#E4D8C8', shadow: '#E4D8C8', deep: '#2B1A10',\n  accent: '#D9A441', warn: '#B98A34',\n  // colour language\n  line: '#2B1A10',    // line ink, headline type, dark slots, buttons; paper at night\n  top: '#F1E8DC',     // object top faces, card fills\n  side: '#E4D8C8',    // side faces, base plates, hatched trays\n  bright: '#FFFFFF',  // brightest tops, glass highlights, conveyor strip\n  note: '#8A7A6C',    // small type, dashed footprints, source lines\n  notice: '#D9A441',  // the one thing to notice (takes the hot accent's slot)\n  // tints the look needs\n  rightFace: '#D6C8B6', noticeLeft: '#C9963A', noticeRight: '#B98A34',\n  // night-mode tints of the line ink\n  nightTop: '#4A3528', nightSide: '#3A281C', nightFace: '#33231A', nightDash: '#7A6656'\n};\n\nconst LOOK = {\n  shadow: false, r: 10,\n  line: { col: '#2B1A10', lw: 1.5 },\n  font: \"'Archivo Variable', sans-serif\", weight: 300,\n  mono: \"'DM Mono', monospace\"\n};\n\n// ---------- the world ----------\nfunction background(c, s) {\n  c.fillStyle = P.bg; c.fillRect(0, 0, W, H);\n  const g = c.createLinearGradient(0, 0, 0, H);          // faint, static paper wash, top to bottom\n  g.addColorStop(0, 'rgba(241,232,220,0.55)');\n  g.addColorStop(1, 'rgba(255,255,255,0.35)');\n  c.fillStyle = g; c.fillRect(0, 0, W, H);\n}\n\n// nightPaper(c): repaints the frame as night mode (dark brown paper); call it first in a night scene\nfunction nightPaper(c) {\n  c.fillStyle = P.line; c.fillRect(0, 0, W, H);\n  const g = c.createLinearGradient(0, 0, 0, H);\n  g.addColorStop(0, 'rgba(74,53,40,0.45)'); g.addColorStop(1, 'rgba(43,26,16,0)');\n  c.fillStyle = g; c.fillRect(0, 0, W, H);\n}\n\n// ---------- internal tools ----------\nfunction _ink(o) {   // the tones for day or night\n  return o.night\n    ? { line: P.top, top: P.nightTop, left: P.nightSide, right: P.nightFace, dash: P.nightDash, txt: P.top, sub: P.nightDash, plate: P.nightFace }\n    : { line: P.line, top: P.top, left: P.side, right: P.rightFace, dash: P.note, txt: P.line, sub: P.note, plate: P.side };\n}\nfunction _mix(a, b, t) {   // hex blend, for fill crossfades\n  t = clamp(t); if (t <= 0) return a; if (t >= 1) return b;\n  const pa = parseInt(a.slice(1, 7), 16), pb = parseInt(b.slice(1, 7), 16);\n  const ch = sh => Math.round(lerp((pa >> sh) & 255, (pb >> sh) & 255, t));\n  return 'rgb(' + ch(16) + ',' + ch(8) + ',' + ch(0) + ')';\n}\nfunction _iso(u, v, z) { return [(u - v) * 0.866, (u + v) * 0.5 - z]; }\nfunction _poly(c, pts) { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); }\nfunction _len(pts) { let L = 0; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; L += Math.hypot(b[0] - a[0], b[1] - a[1]); } return L; }\nfunction _stroke(c, col, lw, p, L) {   // a stroke that draws on as p goes 0→1\n  c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = 'round'; c.lineCap = 'round';\n  if (p < 1) c.setLineDash([Math.max(0.01, L * p), L + 1]);\n  c.stroke(); c.setLineDash([]);\n}\nfunction _fillA(p) { return clamp((p - 0.35) / 0.65); }   // fills settle after the line\n\n// _slab: a semi-3D rounded slab for flat / plan views: dashed footprint, thickness band, top face.\n// x,y is the centre of the top face; w,h its size; dep the band's thickness; o.top/o.band fills; o.line; o.p draw-on; o.foot\nfunction _slab(c, x, y, w, h, r, dep, o) {\n  const p = o.p ?? 1, fa = _fillA(p), k = o.k;\n  r = Math.max(0, Math.min(r, w / 2, h / 2));\n  if (o.foot !== false) {\n    c.globalAlpha = p; rr(c, x - w / 2 + dep * .8 + 4, y - h / 2 + dep + 6, w, h, r);\n    c.setLineDash([5, 5]); c.strokeStyle = k.dash; c.lineWidth = 1.5; c.stroke(); c.setLineDash([]);\n  }\n  // thickness band: the same rounded shape, dropped by dep\n  c.globalAlpha = fa; rr(c, x - w / 2, y - h / 2 + dep, w, h, r); c.fillStyle = o.band ?? k.left; c.fill();\n  c.globalAlpha = 1; rr(c, x - w / 2, y - h / 2 + dep, w, h, r); _stroke(c, o.line ?? k.line, 1.5, p, 2 * (w + h));\n  c.globalAlpha = fa; c.fillStyle = o.band ?? k.left; c.fillRect(x - w / 2 + .75, y, w - 1.5, dep);\n  c.globalAlpha = 1;\n  if (dep > 2) {\n    c.beginPath(); c.moveTo(x - w / 2, y); c.lineTo(x - w / 2, y + dep); c.moveTo(x + w / 2, y); c.lineTo(x + w / 2, y + dep);\n    _stroke(c, o.line ?? k.line, 1.5, p, 2 * dep);\n  }\n  // top face\n  c.globalAlpha = fa; rr(c, x - w / 2, y - h / 2, w, h, r); c.fillStyle = o.top ?? k.top; c.fill();\n  c.globalAlpha = 1; rr(c, x - w / 2, y - h / 2, w, h, r); _stroke(c, o.line ?? k.line, 1.5, p, 2 * (w + h));\n  return fa;\n}\n\n// screw(c, x, y, r, o): a screw head, a circle with a cross; o.night\nfunction screw(c, x, y, r = 6, o = {}) {\n  const k = _ink(o);\n  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);\n  c.fillStyle = o.night ? P.nightTop : P.bright; c.fill();\n  c.strokeStyle = k.line; c.lineWidth = 1.5; c.stroke();\n  c.beginPath(); c.moveTo(x - r * .55, y); c.lineTo(x + r * .55, y); c.moveTo(x, y - r * .55); c.lineTo(x, y + r * .55); c.stroke();\n}\n\n// ---------- recurring objects ----------\n// Depicts: an isometric box (any device or chip) on a dashed footprint\n// isoBox(c, x, y, sc, o): x,y the centre of its footprint; o.w, o.l, o.h sizes in px; o.top, o.leftFill, o.rightFill face fills; o.bright; o.in 0..1 draw-on; o.foot (true) dashed footprint; o.plate hatched base plate; o.lid glass inset; o.screws; o.label; o.night\nfunction isoBox(c, x, y, sc = 1, o = {}) {\n  const p = o.in ?? 1; if (p <= 0) return;\n  const w = o.w ?? 160, l = o.l ?? 160, h = o.h ?? 50, k = _ink(o), fa = _fillA(p);\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  const P3 = _iso, hw = w / 2, hl = l / 2;\n  if (o.plate) {\n    const m = 26, pt = 8;\n    const pl = [P3(-hw - m, -hl - m, 0), P3(hw + m, -hl - m, 0), P3(hw + m, hl + m, 0), P3(-hw - m, hl + m, 0)];\n    const pf = [P3(-hw - m, hl + m, 0), P3(hw + m, hl + m, 0), P3(hw + m, hl + m, -pt), P3(-hw - m, hl + m, -pt)];\n    const pr = [P3(hw + m, -hl - m, 0), P3(hw + m, hl + m, 0), P3(hw + m, hl + m, -pt), P3(hw + m, -hl - m, -pt)];\n    c.globalAlpha = fa;\n    _poly(c, pf); c.fillStyle = k.left; c.fill(); _poly(c, pr); c.fillStyle = k.right; c.fill();\n    _poly(c, pl); c.fillStyle = k.plate; c.fill();\n    c.fillStyle = texture('hatch', { col: k.dash, gap: 4, lw: 1, angle: 45 }); c.fill();\n    c.globalAlpha = 1;\n    [pf, pr, pl].forEach(f => { _poly(c, f); _stroke(c, k.line, 1.5, p, _len(f)); });\n  }\n  if (o.foot !== false && !o.plate) {\n    const f = [P3(-hw - 6, -hl - 6, 0), P3(hw + 10, -hl - 6, 0), P3(hw + 10, hl + 10, 0), P3(-hw - 6, hl + 10, 0)]\n      .map(q => [q[0] + 8, q[1] + 6]);\n    c.globalAlpha = p; _poly(c, f); c.setLineDash([5, 5]); c.strokeStyle = k.dash; c.lineWidth = 1.5; c.stroke(); c.setLineDash([]); c.globalAlpha = 1;\n  }\n  const A = P3(-hw, -hl, h), B = P3(hw, -hl, h), C = P3(hw, hl, h), D = P3(-hw, hl, h);\n  const Cb = P3(hw, hl, 0), Bb = P3(hw, -hl, 0), Db = P3(-hw, hl, 0);\n  const left = [D, C, Cb, Db], right = [C, B, Bb, Cb], top = [A, B, C, D];\n  c.globalAlpha = fa;\n  _poly(c, left); c.fillStyle = o.leftFill ?? k.left; c.fill();\n  _poly(c, right); c.fillStyle = o.rightFill ?? k.right; c.fill();\n  _poly(c, top); c.fillStyle = o.top ?? (o.bright ? P.bright : k.top); c.fill();\n  c.globalAlpha = 1;\n  [left, right, top].forEach(f => { _poly(c, f); _stroke(c, k.line, 1.5, p, _len(f)); });\n  if (o.lid && fa > 0) {\n    const i = Math.min(w, l) * 0.18, dz = 4;\n    const g = [P3(-hw + i, -hl + i, h - dz), P3(hw - i, -hl + i, h - dz), P3(hw - i, hl - i, h - dz), P3(-hw + i, hl - i, h - dz)];\n    const rim = [P3(-hw + i, -hl + i, h), P3(hw - i, -hl + i, h), P3(hw - i, hl - i, h), P3(-hw + i, hl - i, h)];\n    c.globalAlpha = fa; _poly(c, rim); c.fillStyle = k.left; c.fill(); c.strokeStyle = k.line; c.lineWidth = 1.5; c.stroke();\n    _poly(c, g); c.fillStyle = o.night ? P.nightFace : P.bright; c.fill(); c.stroke();\n    const a = P3(-hw + i + 10, -hl + i + 7, h - dz), b = P3(hw - i - 7, -hl + i + 7, h - dz);\n    c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();\n    c.globalAlpha = 1;\n  }\n  if (o.screws && fa > 0) {\n    const j = 14; c.globalAlpha = fa;\n    [[-hw + j, -hl + j], [hw - j, -hl + j], [hw - j, hl - j], [-hw + j, hl - j]].forEach(q => { const t = P3(q[0], q[1], h); screw(c, t[0], t[1], 5, o); });\n    c.globalAlpha = 1;\n  }\n  if (o.label && fa > 0) {\n    const t = P3(0, 0, h); c.globalAlpha = fa;\n    c.fillStyle = o.labelCol ?? k.txt; c.font = FM(o.labelSize ?? 16, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText(o.label, t[0], t[1]); c.globalAlpha = 1;\n  }\n  c.restore();\n}\n\n// Depicts: a token chip, small, cream when idle and amber when lit\n// tokenChip(c, x, y, sc, o): o.in; o.lit 0..1 (default 1) cream→amber crossfade; o.flat a semi-3D slab for plan views; o.label; o.night\nfunction tokenChip(c, x, y, sc = 1, o = {}) {\n  const lit = clamp(o.lit ?? 1), p = o.in ?? 1; if (p <= 0) return;\n  const k = _ink(o);\n  if (!o.flat) {\n    isoBox(c, x, y, sc, { w: 44, l: 44, h: 14, in: p, night: o.night,\n      top: _mix(k.top, P.notice, lit), leftFill: _mix(k.left, P.noticeLeft, lit), rightFill: _mix(k.right, P.noticeRight, lit),\n      label: o.label, labelCol: lit > .5 ? P.line : k.txt, labelSize: 12 });\n    return;\n  }\n  const s = 40 * sc;\n  c.save();\n  const fa = _slab(c, x, y, s, s, 8 * sc, 6 * sc, { p, k,\n    top: _mix(k.top, P.notice, lit), band: _mix(k.left, P.noticeRight, lit) });\n  if (o.label && fa > 0) {\n    c.globalAlpha = fa; c.fillStyle = lit > .5 ? P.line : k.txt; c.font = FM(12 * sc, 500);\n    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.label, x, y + 1);\n  }\n  c.restore();\n}\n\n// Depicts: a thin isometric document card with text lines\n// docCard(c, x, y, sc, o): o.in; o.lines (4); o.foot; o.night\nfunction docCard(c, x, y, sc = 1, o = {}) {\n  const p = o.in ?? 1; if (p <= 0) return;\n  isoBox(c, x, y, sc, { w: 120, l: 160, h: 6, in: p, bright: true, night: o.night, foot: o.foot });\n  if (_fillA(p) <= 0) return;\n  const k = _ink(o), n = o.lines ?? 4;\n  c.save(); c.translate(x, y); c.scale(sc, sc); c.globalAlpha = _fillA(p);\n  c.strokeStyle = k.dash; c.lineWidth = 1.5; c.lineCap = 'round';\n  for (let i = 0; i < n; i++) {\n    const v = -50 + i * 26, a = _iso(-40, v, 6), b = _iso(i === n - 1 ? 10 : 40, v, 6);\n    c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();\n  }\n  c.restore();\n}\n\n// Depicts: a front-on card or badge (e.g. the GPT badge) as a semi-3D slab with light type on its top face\n// flatCard(c, x, y, sc, o): o.w 260, o.h 140, o.depth 12, o.text, o.size, o.in, o.fill, o.screws, o.night\nfunction flatCard(c, x, y, sc = 1, o = {}) {\n  const p = o.in ?? 1; if (p <= 0) return;\n  const k = _ink(o), w = (o.w ?? 260) * sc, h = (o.h ?? 140) * sc, dep = (o.depth ?? 12) * sc;\n  c.save();\n  const fa = _slab(c, x, y - dep / 2, w, h, 14 * sc, dep, { p, k, top: o.fill ?? k.top });\n  if (fa > 0 && o.screws) {\n    c.globalAlpha = fa; const j = 16 * sc;\n    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(q => screw(c, x + q[0] * (w / 2 - j), y - dep / 2 + q[1] * (h / 2 - j), 4.5 * sc, o));\n  }\n  if (o.text && fa > 0) {\n    c.globalAlpha = fa; c.fillStyle = k.txt; c.font = FD((o.size ?? 64) * sc, 300);\n    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.text, x, y - dep / 2 + 2 * sc);\n  }\n  c.restore();\n}\n\n// Depicts: one expert cell seen from above: a rounded semi-3D slab with a vent slot\n// expertCell(c, x, y, sc, o): o.size 64; o.lit 0..1 (crossfades night tone → amber and back); o.in; o.night (default true)\nfunction expertCell(c, x, y, sc = 1, o = {}) {\n  const p = o.in ?? 1; if (p <= 0) return;\n  const night = o.night ?? true, k = _ink({ night }), s = (o.size ?? 64) * sc, lit = clamp(o.lit ?? 0), dep = 6 * sc;\n  c.save();\n  const fa = _slab(c, x, y - dep / 2, s, s, 10 * sc, dep, { p, k,\n    top: _mix(k.top, P.notice, lit), band: _mix(k.left, P.noticeRight, lit) });\n  c.globalAlpha = fa;\n  c.strokeStyle = lit > .5 ? P.line : k.line; c.lineWidth = 1.5;\n  rr(c, x - s * .25, y - dep / 2 + s * .14, s * .5, s * .12, s * .06); c.stroke();\n  c.restore();\n}\n\n// Depicts: the gate block seen from above: a tall rounded semi-3D slab with vent slots, an intake slot and corner screws\n// gateBlock(c, x, y, sc, o): o.w 120, o.h 520; o.in; o.lit 0..1 the intake slot fills amber; o.label; o.night (default true)\nfunction gateBlock(c, x, y, sc = 1, o = {}) {\n  const p = o.in ?? 1; if (p <= 0) return;\n  const night = o.night ?? true, k = _ink({ night }), w = (o.w ?? 120) * sc, h = (o.h ?? 520) * sc, dep = 14 * sc;\n  const cy = y - dep / 2;\n  c.save();\n  const fa = _slab(c, x, cy, w, h, 14 * sc, dep, { p, k });\n  if (fa > 0) {\n    c.globalAlpha = fa; c.strokeStyle = k.line; c.lineWidth = 1.5;\n    for (let i = 0; i < 6; i++) { rr(c, x - w * .3, cy - h * .3 + i * 18 * sc, w * .6, 8 * sc, 4 * sc); c.stroke(); }\n    const sw = w * .5, sh = 40 * sc, sy = cy + h * .12;\n    rr(c, x - sw / 2, sy, sw, sh, 8 * sc); c.fillStyle = P.line; c.fill(); c.stroke();\n    const lit = clamp(o.lit ?? 0);\n    if (lit > 0) { c.globalAlpha = fa * lit; rr(c, x - sw / 2 + 4 * sc, sy + 4 * sc, sw - 8 * sc, sh - 8 * sc, 6 * sc); c.fillStyle = P.notice; c.fill(); c.globalAlpha = fa; }\n    const j = 16 * sc;\n    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(q => screw(c, x + q[0] * (w / 2 - j), cy + q[1] * (h / 2 - j), 5 * sc, { night }));\n    if (o.label) { c.fillStyle = k.txt; c.font = FM(15 * sc, 500); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.label, x, cy + h * .36); }\n  }\n  c.restore();\n}\n\n// Depicts: the pale diagonal conveyor strip linking objects, a flat white band with a thin edge thickness\n// conveyor(c, x0, y0, x1, y1, o): o.w strip width 120; o.in draw-on; o.night\nfunction conveyor(c, x0, y0, x1, y1, o = {}) {\n  const p = o.in ?? 1; if (p <= 0) return;\n  const k = _ink(o), w = o.w ?? 120, a = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0) * eio(p);\n  c.save(); c.translate(x0, y0); c.rotate(a);\n  c.fillStyle = o.night ? P.nightFace : P.bright; c.fillRect(0, -w / 2, L, w);\n  c.strokeStyle = k.line; c.lineWidth = 1.5; c.lineCap = 'round';\n  c.beginPath(); c.moveTo(0, -w / 2); c.lineTo(L, -w / 2); c.moveTo(0, w / 2); c.lineTo(L, w / 2); c.stroke();\n  c.strokeStyle = k.dash; c.setLineDash([5, 5]);\n  c.beginPath(); c.moveTo(0, w / 2 + 6); c.lineTo(L, w / 2 + 6); c.stroke(); c.setLineDash([]);\n  c.restore();\n}\n\n// Depicts: the flat, left-aligned headline block (light display type, tight leading, optional note line below)\n// headline(c, text, x, y, o): o.size 72, o.sub small note line, o.a, o.col, o.weight, o.night, o.align\nfunction headline(c, text, x, y, o = {}) {\n  const k = _ink(o), size = o.size ?? 72, lines = String(text).split('\\n');\n  c.save(); c.globalAlpha = o.a ?? 1;\n  c.fillStyle = o.col ?? k.txt; c.font = FD(size, o.weight ?? 300); c.textAlign = o.align ?? 'left'; c.textBaseline = 'alphabetic';\n  lines.forEach((ln, i) => c.fillText(ln, x, y + i * size * 1.02));\n  if (o.sub) { c.fillStyle = k.sub; c.font = FD(Math.max(18, Math.round(size * .28)), 400); c.fillText(o.sub, x, y + (lines.length - 1) * size * 1.02 + size * .62); }\n  c.restore();\n}\n\n// ---------- how this look composes and moves ----------\n// appear: the line draws on first and the fills settle in after it; scale barely moves (no pop)\nfunction appear(s, t, d = .6) {\n  const q = seg(s, t, t + d);\n  return { a: eout(clamp(q * 1.6)), sc: lerp(.985, 1, eout(q)), p: eio(q) };\n}\nfunction vanish(s, t, d = .5) {\n  const q = seg(s, t, t + d);\n  return { a: 1 - ein(q), sc: lerp(1, .985, ein(q)), p: 1 - eio(q) };\n}\n\n// focus(c, x, y, w, h, p, o): thin corner brackets drawing on round a thing; o.col, o.night\nfunction focus(c, x, y, w, h, p, o = {}) {\n  if (p <= 0) return;\n  const col = o.col ?? (o.night ? P.top : P.line), m = 14, L = Math.min(w, h) * .22 * eout(clamp(p));\n  const x0 = x - w / 2 - m, x1 = x + w / 2 + m, y0 = y - h / 2 - m, y1 = y + h / 2 + m;\n  c.save(); c.strokeStyle = col; c.lineWidth = 1.5; c.lineCap = 'round'; c.lineJoin = 'round';\n  [[x0, y0, 1, 1], [x1, y0, -1, 1], [x1, y1, -1, -1], [x0, y1, 1, -1]].forEach(([cx, cy, sx, sy]) => {\n    c.beginPath(); c.moveTo(cx, cy + sy * L); c.lineTo(cx, cy); c.lineTo(cx + sx * L, cy); c.stroke();\n  });\n  c.restore();\n}\n\n// tag(c, text, x, y, o): a small grotesk label in note brown, flat; o.to = [x,y] draws a thin leader ending in a small ring; o.sc, o.a, o.col, o.night, o.size\nfunction tag(c, text, x, y, o = {}) {\n  const sc = o.sc ?? 1, a = o.a ?? 1; if (sc <= 0 || a <= 0) return;\n  const k = _ink(o), size = (o.size ?? 22) * sc;\n  c.save(); c.globalAlpha = a; c.font = FD(size, 400);\n  const tw = c.measureText(text).width;\n  if (o.to) {\n    const [tx, ty] = o.to, ex = tx < x ? x - tw / 2 - 12 : x + tw / 2 + 12;\n    c.strokeStyle = k.sub; c.lineWidth = 1.5; c.lineCap = 'round';\n    c.beginPath(); c.moveTo(ex, y); c.lineTo(tx, ty); c.stroke();\n    c.beginPath(); c.arc(tx, ty, 4, 0, Math.PI * 2); c.fillStyle = o.night ? P.line : P.bg; c.fill(); c.stroke();\n  }\n  c.fillStyle = o.col ?? k.sub; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, x, y);\n  c.restore();\n}\n\n// flow(c, x0, y0, x1, y1, p, o): a dashed path drawing on, with a small amber semi-3D packet riding its head; o.packet (true), o.col, o.night, o.bend\nfunction flow(c, x0, y0, x1, y1, p, o = {}) {\n  if (p <= 0) return;\n  const k = _ink(o), q = clamp(p), bend = o.bend ?? 0;\n  const mx = (x0 + x1) / 2 - (y1 - y0) * bend, my = (y0 + y1) / 2 + (x1 - x0) * bend;\n  const pt = t => [(1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * x1, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y1];\n  c.save(); c.strokeStyle = o.col ?? k.dash; c.lineWidth = 1.5; c.lineCap = 'round'; c.setLineDash([5, 6]);\n  c.beginPath(); c.moveTo(x0, y0);\n  for (let i = 1; i <= 24; i++) { const v = pt(q * i / 24); c.lineTo(v[0], v[1]); }\n  c.stroke(); c.setLineDash([]);\n  if (o.packet !== false && q < 1) {\n    const [hx, hy] = pt(q);\n    rr(c, hx - 9, hy - 6, 18, 18, 5); c.fillStyle = P.noticeRight; c.fill(); c.strokeStyle = P.line; c.lineWidth = 1.5; c.stroke();\n    rr(c, hx - 9, hy - 10, 18, 18, 5); c.fillStyle = P.notice; c.fill(); c.stroke();\n  }\n  c.restore();\n}",
+        "scenes": {
+          "generative-pre-trained-transformer": "// Scene 01: Generative, Pre-trained, Transformer\nconst WORD_X = 470;\nconst BADGE_X = 800, BADGE_Y = 450;\nconst WORDS = [\n  { text: 'Generative', t: 2.0, y: 330 },\n  { text: 'Pre-trained', t: 2.3, y: 470 },\n  { text: 'Transformer', t: 2.6, y: 610 }\n];\nconst WORD_SIZE = 96;\nconst CHIP_TIMES = [4.35, 4.6, 4.85, 5.1, 5.35];\nconst CHIP_STEP = 82;\nconst DOC_TIMES = [6.15, 6.35, 6.55, 6.75, 6.95];\nconst UNDER_DROP = 22;\n\nfunction draw(c, s, d) {\n  // the push into the badge (0–2 s)\n  const zoom = lerp(1, 1.4, eio(seg(s, 0, 2)));\n  const badgeIn = s < 2 ? 1 : vanish(s, 2, .45).p;\n  flatCard(c, BADGE_X, BADGE_Y, zoom, { w: 260, h: 140, depth: 12, in: badgeIn, screws: true });\n\n  // letter positions inside the badge (on its top face)\n  const startSize = 64 * zoom;\n  const dep = 12 * zoom;\n  c.save();\n  c.font = FD(startSize, 300);\n  const gptW = c.measureText('GPT').width;\n  const startX = ['', 'G', 'GP'].map(pre => BADGE_X - gptW / 2 + c.measureText(pre).width);\n  c.restore();\n  const startBase = BADGE_Y - dep / 2 + 2 + startSize * 0.35;\n\n  // the three letters slide apart and grow into words (flat, front-on type)\n  const ends = [];\n  WORDS.forEach((wd, i) => {\n    const p = eio(seg(s, wd.t, wd.t + .6));\n    const size = lerp(startSize, WORD_SIZE, p);\n    const x = lerp(startX[i], WORD_X, p), y = lerp(startBase, wd.y, p);\n    const letter = wd.text[0], rest = wd.text.slice(1);\n    c.save();\n    c.font = FD(size, 300); c.textAlign = 'left'; c.textBaseline = 'alphabetic';\n    c.fillStyle = P.line;\n    c.fillText(letter, x, y);\n    const ra = eout(seg(s, wd.t + .45, wd.t + .85));\n    if (ra > 0) { c.globalAlpha = ra; c.fillText(rest, x + c.measureText(letter).width, y); }\n    c.font = FD(WORD_SIZE, 300);\n    ends.push(WORD_X + c.measureText(wd.text).width);\n    c.restore();\n  });\n\n  // 4.0 Generative underlines, token chips type out after it\n  const w0 = ends[0] - WORD_X;\n  underline(c, WORD_X + w0 / 2, WORDS[0].y + UNDER_DROP, 1, { w: w0, in: eio(seg(s, 4, 4.5)) });\n  CHIP_TIMES.forEach((t, i) => {\n    const a = appear(s, t, .4);\n    if (a.p <= 0) return;\n    const last = i === CHIP_TIMES.length - 1;\n    tokenChip(c, ends[0] + 80 + i * CHIP_STEP, WORDS[0].y - 34, a.sc,\n      { in: a.p, lit: last ? eio(seg(s, t + .3, t + .8)) : 0 });\n  });\n\n  // 6.0 Pre-trained underlines over a rising stack of thin document cards; Transformer stays plain\n  const w1 = ends[1] - WORD_X;\n  underline(c, WORD_X + w1 / 2, WORDS[1].y + UNDER_DROP, 1, { w: w1, in: eio(seg(s, 6, 6.5)) });\n  const docX = ends[1] + 130, docBase = WORDS[1].y - 8;\n  DOC_TIMES.forEach((t, i) => {\n    const a = appear(s, t, .45);\n    if (a.p <= 0) return;\n    const rise = (1 - eout(seg(s, t, t + .45))) * 16;\n    docCard(c, docX, docBase - i * 11 + rise, .55, { in: a.p, foot: i === 0 });\n  });\n}\n\n// Draws: a thin semi-3D underline bar (a rounded slab with a thickness band and dashed footprint), growing left to right\nfunction underline(c, x, y, sc = 1, o = {}) {\n  const p = clamp(o.in ?? 1); if (p <= 0) return;\n  const W0 = (o.w ?? 400) * sc, h = 8 * sc, dep = 5 * sc;\n  const w = Math.max(10 * sc, W0 * p);\n  const x0 = x - W0 / 2, y0 = y - h / 2;\n  const r = h / 2;\n  c.save();\n  c.lineWidth = 1.5; c.lineJoin = 'round'; c.lineCap = 'round';\n  // dashed footprint, offset down-right\n  rr(c, x0 + 5, y0 + dep + 5, w, h, r);\n  c.setLineDash([5, 5]); c.strokeStyle = P.note; c.stroke(); c.setLineDash([]);\n  // thickness band\n  rr(c, x0, y0 + dep, w, h, r);\n  c.fillStyle = P.side; c.fill(); c.strokeStyle = P.line; c.stroke();\n  c.fillStyle = P.side; c.fillRect(x0 + .75, y0 + h / 2, w - 1.5, dep);\n  c.beginPath();\n  c.moveTo(x0 + .75, y0 + h / 2); c.lineTo(x0 + .75, y0 + h / 2 + dep);\n  c.moveTo(x0 + w - .75, y0 + h / 2); c.lineTo(x0 + w - .75, y0 + h / 2 + dep);\n  c.stroke();\n  // top face\n  rr(c, x0, y0, w, h, r);\n  c.fillStyle = P.top; c.fill(); c.strokeStyle = P.line; c.stroke();\n  c.restore();\n}",
+          "the-gate-picks-experts": "// Layout\nconst GRID_X = 1050, GRID_Y = 450, CELL = 64, PITCH = 76, N = 8;\nconst GATE_X = 560, GATE_Y = 450, GATE_W = 120, GATE_H = 520;\nconst INTAKE_Y = GATE_Y + GATE_H * .12 + 20;   // centre of the gate's intake slot\nconst TOKEN_X0 = 170;\nconst STRIP_X0 = 110, STRIP_W = 64;            // the short feed strip the tokens ride in on\nconst PAIR_A = [[2, 5], [5, 1]];   // [row, col]\nconst PAIR_B = [[0, 3], [6, 6]];\n\n// Timing\nconst T_EXPERTS = 0.5, T_GATE = 1.5, T_SWAP = 4.0, T_PAIR_B = 5.0;\n\nfunction cellPos(row, col) {\n  return [GRID_X + (col - 3.5) * PITCH, GRID_Y + (row - 3.5) * PITCH];\n}\n\nfunction draw(c, s, d) {\n  nightPaper(c);\n\n  // feed strip into the gate's intake, laid with the gate\n  const gIn = appear(s, 0, .6).p;\n  conveyor(c, STRIP_X0, INTAKE_Y, GATE_X - GATE_W / 2, INTAKE_Y, { w: STRIP_W, in: gIn, night: true });\n\n  // gate block: a semi-3D slab seen from above, intake slot lights amber when a token arrives\n  const gateLit = Math.max(\n    eio(seg(s, T_GATE, T_GATE + .5)) * (1 - eio(seg(s, T_SWAP - .3, T_SWAP))),\n    eio(seg(s, T_SWAP, T_SWAP + .4))\n  );\n  gateBlock(c, GATE_X, GATE_Y, 1, { w: GATE_W, h: GATE_H, in: gIn, lit: gateLit, night: true });\n\n  // lit levels for the two pairs: a fill crossfade on the chosen cells only\n  const litA = eio(seg(s, T_GATE, T_GATE + .5)) * (1 - eio(seg(s, T_SWAP, T_SWAP + .5)));\n  const litB = eio(seg(s, T_PAIR_B, T_PAIR_B + .5));\n  const isIn = (pair, r, k) => pair.some(q => q[0] === r && q[1] === k);\n\n  // routes from the gate to the chosen experts\n  const gx1 = GATE_X + GATE_W / 2;\n  const routeA = eio(seg(s, T_GATE, T_GATE + .5)), routeAa = 1 - eio(seg(s, T_SWAP, T_SWAP + .5));\n  const routeB = eio(seg(s, T_PAIR_B, T_PAIR_B + .5));\n  if (routeAa > 0 && routeA > 0) {\n    c.save(); c.globalAlpha = routeAa;\n    PAIR_A.forEach(([r, k]) => { const [x, y] = cellPos(r, k); flow(c, gx1, INTAKE_Y, x - CELL / 2, y, routeA, { packet: false, night: true }); });\n    c.restore();\n  }\n  PAIR_B.forEach(([r, k]) => { const [x, y] = cellPos(r, k); flow(c, gx1, INTAKE_Y, x - CELL / 2, y, routeB, { packet: false, night: true }); });\n\n  // the 64 expert cells: identical semi-3D slabs in a regular grid\n  for (let r = 0; r < N; r++) {\n    for (let k = 0; k < N; k++) {\n      const [x, y] = cellPos(r, k);\n      const t0 = k * .05 + r * .02;\n      const lit = isIn(PAIR_A, r, k) ? litA : isIn(PAIR_B, r, k) ? litB : 0;\n      expertCell(c, x, y, 1, { size: CELL, in: appear(s, t0, .5).p, lit, night: true });\n    }\n  }\n\n  // focus brackets on the active pair\n  const fA = seg(s, T_GATE + .5, T_GATE + .9) * (1 - seg(s, T_SWAP, T_SWAP + .3));\n  PAIR_A.forEach(([r, k]) => { const [x, y] = cellPos(r, k); focus(c, x, y, CELL, CELL, fA, { night: true }); });\n  const fB = seg(s, T_PAIR_B + .5, T_PAIR_B + .9);\n  PAIR_B.forEach(([r, k]) => { const [x, y] = cellPos(r, k); focus(c, x, y, CELL, CELL, fB, { night: true }); });\n\n  // tokens riding the strip into the gate\n  const tokenAt = (t0, t1) => {\n    if (s < t0 - .3 || s > t1 + .3) return;\n    const x = lerp(TOKEN_X0, GATE_X - GATE_W / 2 + 10, eio(seg(s, t0, t1)));\n    c.save(); c.globalAlpha = vanish(s, t1, .3).a;\n    tokenChip(c, x, INTAKE_Y, 1, { flat: true, lit: 0, night: true, in: appear(s, t0 - .3, .3).p });\n    c.restore();\n  };\n  tokenAt(0.9, T_GATE);\n  tokenAt(T_SWAP - .6, T_SWAP);\n\n  // labels, flat on screen\n  tag(c, 'Experts', GRID_X, 108, { night: true, size: 26, a: appear(s, T_EXPERTS, .4).a });\n  tag(c, 'Gate', GATE_X, 160, { night: true, size: 26, a: appear(s, T_GATE, .4).a });\n}"
+        },
+        "at": 1792092061763,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 0.7408104
+      }
+    },
+    {
+      "id": "v1",
+      "at": 1792090515886,
+      "notes": "",
+      "refs": [
+        "refs/0de4a047c0e305e475e2e34a9bad40c8-1792090563716.jpg"
+      ],
+      "applications": [
+        {
+          "id": "generative-pre-trained-transformer",
+          "title": "Generative, Pre-trained, Transformer",
+          "perspective": "typography-led title card",
+          "domain": "Every AI Model, Explained",
+          "brief": "A sparse card that is almost all paper. The camera pushes in on a small GPT badge until its letters fill the frame, then G, P and T slide apart into three large light-weight words on one line. Each word gets its own beat: violet token chips stream after Generative, and a thin stack of document cards rises under Pre-trained. This tests a big empty space and type as the hero.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Camera pushes into a small GPT badge in the middle of empty cream paper"
+            ],
+            [
+              2,
+              "G, P and T slide apart and grow into three full words"
+            ],
+            [
+              4,
+              "Generative underlines; violet token chips type out after it"
+            ],
+            [
+              6,
+              "Pre-trained underlines over a rising stack of thin document cards; Transformer stays plain"
+            ]
+          ],
+          "type": [
+            [
+              2,
+              "Generative"
+            ],
+            [
+              2.3,
+              "Pre-trained"
+            ]
+          ]
+        },
+        {
+          "id": "the-gate-picks-experts",
+          "title": "The Gate Picks Experts",
+          "perspective": "top-down plan",
+          "domain": "Every AI Model, Explained",
+          "brief": "Night mode: dark brown paper with cream lines. Seen straight down on a grid of 64 identical rounded expert cells with a gate block at the left edge. A violet token chip enters the gate and lights only two cells, then a second token lights a different two while the first pair dims. This tests a dark scene and a crowd of similar parts.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Dim grid of 64 cream-outlined expert cells, gate block at the left"
+            ],
+            [
+              1.5,
+              "First violet token reaches the gate; two cells fill amber, the other 62 stay dim"
+            ],
+            [
+              4,
+              "First pair fades back to outline; second token arrives"
+            ],
+            [
+              5,
+              "Gate lights a different pair of cells; the rest stay dim"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "Experts"
+            ],
+            [
+              1.5,
+              "Gate"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "flat",
+        "medium": "Isometric technical line illustration for a product site: crisp vector outlines over pale, near-monochrome fills, like a warm-toned engineering drawing turned into a soft UI hero",
+        "palette": {
+          "paper": "#F7F2EC",
+          "inks": [
+            {
+              "color": "#2B1A10",
+              "role": "Line ink, headline type, dark slots and primary buttons; the paper colour in night-mode scenes"
+            },
+            {
+              "color": "#F1E8DC",
+              "role": "Object top faces and card fills, one step off the paper"
+            },
+            {
+              "color": "#E4D8C8",
+              "role": "Side faces, base plates, hatched trays and the bands below dashed shadows"
+            },
+            {
+              "color": "#FFFFFF",
+              "role": "Brightest top faces, glass highlights and the conveyor strip"
+            },
+            {
+              "color": "#8A7A6C",
+              "role": "Small body type, dashed footprints and source and as-of lines"
+            },
+            {
+              "color": "#E8622A",
+              "role": "The look's single hot accent on the active part; in this video amber #D9A441 takes its slot for the one thing to notice"
+            }
+          ],
+          "limit": 6
+        },
+        "texture": "No grain. The only texture is drawn: fine diagonal hatching and dot fields on base plates and trays at about 3 px pitch at 1080p, plus a faint top-to-bottom wash on the paper.",
+        "shading": "Flat fills with three tones per object: top face lightest, left face a step darker, right face darker again. Glass is a lighter inset with one thin parallel highlight line. There are no gradients on objects.",
+        "shadows": "No cast shadow. Each object sits on a dashed outline of its footprint, offset down-right in #8A7A6C, sometimes over a hatched plate. Edges are hard.",
+        "line": "A single-weight 1.5 px dark brown #2B1A10 outline on every edge, with rounded corners and joins. Details are drawn as line: screw heads as circles with a cross, vents as rows of rounded slots. The look has no sketchiness.",
+        "camera": {
+          "projection": "isometric",
+          "note": "True 30° isometric seen from high and to the side. Objects march along a diagonal strip from upper left to lower right. Type sits flat, front-on, in the left third and is never projected onto the diorama."
+        },
+        "composition": "Airy. One hero object about a third of the frame sits right of centre, with small satellite objects spaced evenly along a diagonal path. Large plain paper areas are left empty, and the left third is kept for a type block.",
+        "type": "Light-weight neo-grotesk display (Inter Display / Neue Haas Grotesk style), large, sentence case, tight leading, dark brown. Small regular grotesk for sublines and source lines in #8A7A6C. Labels sit flat on screen, left-aligned, never in the diorama.",
+        "signatures": [
+          "Every object is an isometric rounded box outlined in one even dark-brown line, with no colour fill beyond paper-near beiges",
+          "A dashed footprint outline under each object instead of a cast shadow",
+          "Exactly one element carries a saturated accent fill while everything else stays cream",
+          "Hardware detailing drawn in line: corner screws, inset glass lids, vent slots, toggles on a small control panel",
+          "A pale diagonal conveyor strip linking objects across the frame, with a large flat headline beside it"
+        ],
+        "avoid": [
+          "Perspective cameras or vanishing points in diorama shots",
+          "Drop shadows, glows, gradients on objects or glossy 3D rendering",
+          "More than one saturated colour per frame beyond the video's meaning colours",
+          "Black outlines, varying line weight or hand-drawn wobble",
+          "Busy textured backgrounds, photographs or characters drawn as full figures with faces"
+        ],
+        "meanings": [
+          {
+            "label": "Amber",
+            "treatment": "#D9A441 replaces the look's orange as the single accent: a solid amber strip along the conveyor's edge for the root line, and an amber fill on the one top face or tile that matters. Faint root line = dashed amber outline only; lit = solid f"
+          },
+          {
+            "label": "Slate blue",
+            "treatment": "#5B7A99 as a flat top-face tint on rented territories and boxes, with a small padlock drawn in line on the lid"
+          },
+          {
+            "label": "Sage green",
+            "treatment": "#6E9E7A as a flat top-face tint on open-weight territories and boxes, with a download-arrow slot drawn in line"
+          },
+          {
+            "label": "Violet",
+            "treatment": "#8C7BB8 fill on token tiles: small isometric chips with a word in white small type, riding the conveyor strip"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "/* RECIPE — warm isometric engineering drawing, product-hero calm\n   1. Paper first: about 60% of every frame is empty #F7F2EC. The left third is kept for a flat type block; the hero sits right of centre at about a third of the frame.\n   2. At most one hero plus 3–6 small satellites, evenly spaced along a pale diagonal strip (upper left → lower right) or set out in a regular grid.\n   3. Every object is a true-30° isometric box (or a top-down card in plan views): three flat tones (top lightest), one even 1.5 px brown line, and a dashed footprint offset down-right instead of a shadow.\n   4. A beat runs appear (line draws on, then fills settle in, ~0.6 s) → act (one part changes, ~0.5 s) → focus (thin corner brackets, ~0.4 s) → hold still.\n   5. A change of state is a fill change on the active part only: cream → amber (P.notice). Everything else stays cream; a dimmed thing goes back to cream.\n   6. A comparison is two identical objects side by side on the same strip, with only the accent differing. A quantity is a row or grid of identical units, never a bigger object.\n   7. Type is light grotesk, sentence case, flat on screen and left-aligned; small notes are in #8A7A6C. Type is never projected onto the diorama.\n   8. Night mode swaps the paper to #2B1A10 and the lines to cream; the same rules apply.\n   9. Never: perspective, gradients on objects, glows, drop shadows, wobble, more than one saturated colour.\n*/\n\nconst P = {\n  bg: '#F7F2EC', bg2: '#F1E8DC', ink: '#2B1A10', ind: '#F7F2EC',\n  muted: '#8A7A6C', dim: '#E4D8C8', shadow: '#E4D8C8', deep: '#2B1A10',\n  accent: '#D9A441', warn: '#B98A34',\n  // colour language\n  line: '#2B1A10',    // line ink, headline type, dark slots, buttons; paper at night\n  top: '#F1E8DC',     // object top faces, card fills\n  side: '#E4D8C8',    // side faces, base plates, hatched trays\n  bright: '#FFFFFF',  // brightest tops, glass highlights, conveyor strip\n  note: '#8A7A6C',    // small type, dashed footprints, source lines\n  notice: '#D9A441',  // the one thing to notice (takes the hot accent's slot)\n  // night-mode tints of the line ink\n  nightTop: '#3A271B', nightSide: '#33221700', nightFace: '#331F14', nightDash: '#6E5A4A'\n};\n\nconst LOOK = {\n  shadow: false, r: 10,\n  line: { col: '#2B1A10', lw: 1.5 },\n  font: \"'Archivo Variable', sans-serif\", weight: 300,\n  mono: \"'DM Mono', monospace\"\n};\n\n// ---------- the world ----------\nfunction background(c, s) {\n  c.fillStyle = P.bg; c.fillRect(0, 0, W, H);\n  const g = c.createLinearGradient(0, 0, 0, H);          // faint paper wash, top to bottom\n  g.addColorStop(0, 'rgba(241,232,220,0.55)');\n  g.addColorStop(1, 'rgba(255,255,255,0.35)');\n  c.fillStyle = g; c.fillRect(0, 0, W, H);\n}\n\n// nightPaper(c): repaints the frame as night mode (dark brown paper); call first in a night scene\nfunction nightPaper(c) {\n  c.fillStyle = P.line; c.fillRect(0, 0, W, H);\n  const g = c.createLinearGradient(0, 0, 0, H);\n  g.addColorStop(0, 'rgba(58,39,27,0.6)'); g.addColorStop(1, 'rgba(43,26,16,0)');\n  c.fillStyle = g; c.fillRect(0, 0, W, H);\n}\n\n// ---------- internal tools ----------\nfunction _ink(o) {   // the tones for day or night\n  return o.night\n    ? { line: P.top, top: P.nightTop, left: P.nightFace, right: P.line, dash: P.nightDash, txt: P.top, sub: P.muted }\n    : { line: P.line, top: P.top, left: P.side, right: '#D6C8B6', dash: P.note, txt: P.line, sub: P.note };\n}\nfunction _iso(u, v, z) { return [(u - v) * 0.866, (u + v) * 0.5 - z]; }\nfunction _poly(c, pts) { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); }\nfunction _len(pts) { let L = 0; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; L += Math.hypot(b[0] - a[0], b[1] - a[1]); } return L; }\nfunction _stroke(c, col, lw, p, L) {   // a stroke that draws on as p goes 0→1\n  c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = 'round'; c.lineCap = 'round';\n  if (p < 1) c.setLineDash([Math.max(0.01, L * p), L + 1]);\n  c.stroke(); c.setLineDash([]);\n}\nfunction _fillA(p) { return clamp((p - 0.35) / 0.65); }   // fills settle after the line\n\n// screw(c, x, y, r, o): a screw head, a circle with a cross; o.night\nfunction screw(c, x, y, r = 6, o = {}) {\n  const k = _ink(o);\n  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);\n  c.fillStyle = o.night ? P.nightTop : P.bright; c.fill();\n  c.strokeStyle = k.line; c.lineWidth = 1.5; c.stroke();\n  c.beginPath(); c.moveTo(x - r * .55, y); c.lineTo(x + r * .55, y); c.moveTo(x, y - r * .55); c.lineTo(x, y + r * .55); c.stroke();\n}\n\n// ---------- recurring objects ----------\n// Depicts: an isometric rounded box (any device or chip) with a dashed footprint\n// isoBox(c, x, y, sc, o): x,y the centre of its footprint; o.w, o.l, o.h sizes in px; o.top fill of the top face; o.in 0..1 draw-on; o.foot (true) dashed footprint; o.plate hatched base plate; o.lid glass inset; o.screws; o.night\nfunction isoBox(c, x, y, sc = 1, o = {}) {\n  const p = o.in ?? 1; if (p <= 0) return;\n  const w = o.w ?? 160, l = o.l ?? 160, h = o.h ?? 50, k = _ink(o), fa = _fillA(p);\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  const P3 = (u, v, z) => _iso(u, v, z);\n  const hw = w / 2, hl = l / 2;\n  if (o.plate) {\n    const m = 26, pl = [P3(-hw - m, -hl - m, 0), P3(hw + m, -hl - m, 0), P3(hw + m, hl + m, 0), P3(-hw - m, hl + m, 0)];\n    c.globalAlpha = fa; _poly(c, pl); c.fillStyle = o.night ? P.nightFace : P.side; c.fill();\n    c.fillStyle = texture('hatch', { col: k.dash, gap: 5, lw: 1, angle: 45 }); c.fill();\n    c.globalAlpha = 1; _poly(c, pl); _stroke(c, k.line, 1.5, p, _len(pl));\n  }\n  if (o.foot !== false) {\n    const f = [P3(-hw - 6, -hl - 6, 0), P3(hw + 10, -hl - 6, 0), P3(hw + 10, hl + 10, 0), P3(-hw - 6, hl + 10, 0)]\n      .map(q => [q[0] + 8, q[1] + 6]);\n    c.globalAlpha = p; _poly(c, f); c.setLineDash([5, 5]); c.strokeStyle = k.dash; c.lineWidth = 1.5; c.stroke(); c.setLineDash([]); c.globalAlpha = 1;\n  }\n  const A = P3(-hw, -hl, h), B = P3(hw, -hl, h), C = P3(hw, hl, h), D = P3(-hw, hl, h);\n  const Cb = P3(hw, hl, 0), Bb = P3(hw, -hl, 0), Db = P3(-hw, hl, 0);\n  const left = [D, C, Cb, Db], right = [C, B, Bb, Cb], top = [A, B, C, D];\n  c.globalAlpha = fa;\n  _poly(c, left); c.fillStyle = o.leftFill ?? k.left; c.fill();\n  _poly(c, right); c.fillStyle = o.rightFill ?? k.right; c.fill();\n  _poly(c, top); c.fillStyle = o.top ?? (o.bright ? P.bright : k.top); c.fill();\n  c.globalAlpha = 1;\n  [left, right, top].forEach(f => { _poly(c, f); _stroke(c, k.line, 1.5, p, _len(f)); });\n  if (o.lid && fa > 0) {\n    const i = Math.min(w, l) * 0.18;\n    const g = [P3(-hw + i, -hl + i, h), P3(hw - i, -hl + i, h), P3(hw - i, hl - i, h), P3(-hw + i, hl - i, h)];\n    c.globalAlpha = fa; _poly(c, g); c.fillStyle = o.night ? P.nightFace : P.bright; c.fill();\n    c.strokeStyle = k.line; c.lineWidth = 1.5; c.stroke();\n    const a = P3(-hw + i + 10, -hl + i + 6, h), b = P3(hw - i - 6, -hl + i + 6, h);\n    c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();\n    c.globalAlpha = 1;\n  }\n  if (o.screws && fa > 0) {\n    const j = 14; c.globalAlpha = fa;\n    [[-hw + j, -hl + j], [hw - j, -hl + j], [hw - j, hl - j], [-hw + j, hl - j]].forEach(q => { const t = P3(q[0], q[1], h); screw(c, t[0], t[1], 5, o); });\n    c.globalAlpha = 1;\n  }\n  if (o.label && fa > 0) {\n    const t = P3(0, 0, h); c.globalAlpha = fa;\n    c.fillStyle = o.labelCol ?? k.txt; c.font = FM(o.labelSize ?? 16, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText(o.label, t[0], t[1]); c.globalAlpha = 1;\n  }\n  c.restore();\n}\n\n// Depicts: a token chip, small and amber when lit\n// tokenChip(c, x, y, sc, o): o.in; o.lit 0..1 (default 1) cream→amber; o.flat a top-down chip for plan views; o.label; o.night\nfunction tokenChip(c, x, y, sc = 1, o = {}) {\n  const lit = o.lit ?? 1, p = o.in ?? 1; if (p <= 0) return;\n  if (!o.flat) {\n    isoBox(c, x, y, sc, { w: 44, l: 44, h: 14, in: p, night: o.night, top: lit > .5 ? P.notice : undefined,\n      rightFill: lit > .5 ? P.warn : undefined, leftFill: lit > .5 ? '#E3B866' : undefined, label: o.label, labelSize: 12 });\n    return;\n  }\n  const k = _ink(o), s = 40 * sc;\n  c.save(); c.globalAlpha = _fillA(p);\n  rr(c, x - s / 2 + 5, y - s / 2 + 5, s, s, 8 * sc); c.setLineDash([4, 4]); c.strokeStyle = k.dash; c.lineWidth = 1.5; c.stroke(); c.setLineDash([]);\n  rr(c, x - s / 2, y - s / 2, s, s, 8 * sc); c.fillStyle = lit > .5 ? P.notice : k.top; c.fill();\n  c.globalAlpha = 1; rr(c, x - s / 2, y - s / 2, s, s, 8 * sc); _stroke(c, k.line, 1.5, p, 4 * s);\n  if (o.label) { c.fillStyle = P.line; c.font = FM(12 * sc, 500); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.label, x, y + 1); }\n  c.restore();\n}\n\n// Depicts: a thin isometric document card with text lines\n// docCard(c, x, y, sc, o): o.in; o.lines (4); o.night\nfunction docCard(c, x, y, sc = 1, o = {}) {\n  const p = o.in ?? 1; if (p <= 0) return;\n  isoBox(c, x, y, sc, { w: 120, l: 160, h: 6, in: p, bright: true, night: o.night, foot: o.foot });\n  if (_fillA(p) <= 0) return;\n  const k = _ink(o), n = o.lines ?? 4;\n  c.save(); c.translate(x, y); c.scale(sc, sc); c.globalAlpha = _fillA(p);\n  c.strokeStyle = k.dash; c.lineWidth = 1.5; c.lineCap = 'round';\n  for (let i = 0; i < n; i++) {\n    const v = -50 + i * 26, a = _iso(-40, v, 6), b = _iso(i === n - 1 ? 10 : 40, v, 6);\n    c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();\n  }\n  c.restore();\n}\n\n// Depicts: a flat front-on card or badge (e.g. the GPT badge) with light type\n// flatCard(c, x, y, sc, o): o.w 260, o.h 140, o.text, o.size, o.in, o.fill, o.night\nfunction flatCard(c, x, y, sc = 1, o = {}) {\n  const p = o.in ?? 1; if (p <= 0) return;\n  const k = _ink(o), w = (o.w ?? 260) * sc, h = (o.h ?? 140) * sc, r = 14 * sc, fa = _fillA(p);\n  c.save();\n  c.globalAlpha = p; rr(c, x - w / 2 + 10 * sc, y - h / 2 + 8 * sc, w, h, r);\n  c.setLineDash([5, 5]); c.strokeStyle = k.dash; c.lineWidth = 1.5; c.stroke(); c.setLineDash([]);\n  c.globalAlpha = fa; rr(c, x - w / 2, y - h / 2, w, h, r); c.fillStyle = o.fill ?? k.top; c.fill();\n  c.globalAlpha = 1; rr(c, x - w / 2, y - h / 2, w, h, r); _stroke(c, k.line, 1.5, p, 2 * (w + h));\n  if (o.text && fa > 0) {\n    c.globalAlpha = fa; c.fillStyle = k.txt; c.font = FD((o.size ?? 64) * sc, 300);\n    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.text, x, y + 2 * sc);\n  }\n  c.restore();\n}\n\n// Depicts: one expert cell seen straight down (rounded square with a vent slot)\n// expertCell(c, x, y, sc, o): o.size 64; o.lit 0..1 (lit amber, fades back to night tone); o.in; o.night (default true)\nfunction expertCell(c, x, y, sc = 1, o = {}) {\n  const p = o.in ?? 1; if (p <= 0) return;\n  const night = o.night ?? true, k = _ink({ night }), s = (o.size ?? 64) * sc, r = 10 * sc, lit = clamp(o.lit ?? 0);\n  c.save();\n  c.globalAlpha = _fillA(p); rr(c, x - s / 2, y - s / 2, s, s, r); c.fillStyle = k.top; c.fill();\n  if (lit > 0) { c.globalAlpha = _fillA(p) * lit; c.fillStyle = P.notice; c.fill(); }\n  c.globalAlpha = 1; rr(c, x - s / 2, y - s / 2, s, s, r);\n  _stroke(c, lit > .5 ? P.line : k.line, 1.5, p, 4 * s);\n  c.globalAlpha = _fillA(p);\n  rr(c, x - s * .25, y + s * .14, s * .5, s * .12, s * .06); c.strokeStyle = lit > .5 ? P.line : k.line; c.lineWidth = 1.5; c.stroke();\n  c.restore();\n}\n\n// Depicts: the gate block seen straight down: a long rounded block with vent slots and corner screws\n// gateBlock(c, x, y, sc, o): o.w 120, o.h 520; o.in; o.lit 0..1 the intake slot glows amber; o.label; o.night (default true)\nfunction gateBlock(c, x, y, sc = 1, o = {}) {\n  const p = o.in ?? 1; if (p <= 0) return;\n  const night = o.night ?? true, k = _ink({ night }), w = (o.w ?? 120) * sc, h = (o.h ?? 520) * sc, fa = _fillA(p);\n  c.save();\n  c.globalAlpha = p; rr(c, x - w / 2 + 10 * sc, y - h / 2 + 8 * sc, w, h, 14 * sc);\n  c.setLineDash([5, 5]); c.strokeStyle = k.dash; c.lineWidth = 1.5; c.stroke(); c.setLineDash([]);\n  c.globalAlpha = fa; rr(c, x - w / 2, y - h / 2, w, h, 14 * sc); c.fillStyle = k.top; c.fill();\n  c.globalAlpha = 1; rr(c, x - w / 2, y - h / 2, w, h, 14 * sc); _stroke(c, k.line, 1.5, p, 2 * (w + h));\n  if (fa > 0) {\n    c.globalAlpha = fa; c.strokeStyle = k.line; c.lineWidth = 1.5;\n    for (let i = 0; i < 6; i++) { rr(c, x - w * .3, y - h * .3 + i * 18 * sc, w * .6, 8 * sc, 4 * sc); c.stroke(); }\n    const sw = w * .5, sh = 40 * sc;\n    rr(c, x - sw / 2, y + h * .12, sw, sh, 8 * sc); c.fillStyle = P.line; c.fill(); c.stroke();\n    if ((o.lit ?? 0) > 0) { c.globalAlpha = fa * clamp(o.lit); rr(c, x - sw / 2 + 4 * sc, y + h * .12 + 4 * sc, sw - 8 * sc, sh - 8 * sc, 6 * sc); c.fillStyle = P.notice; c.fill(); c.globalAlpha = fa; }\n    const j = 16 * sc;\n    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(q => screw(c, x + q[0] * (w / 2 - j), y + q[1] * (h / 2 - j), 5 * sc, { night }));\n    if (o.label) { c.fillStyle = k.txt; c.font = FM(15 * sc, 500); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.label, x, y + h * .36); }\n  }\n  c.restore();\n}\n\n// Depicts: the pale diagonal conveyor strip linking objects\n// conveyor(c, x0, y0, x1, y1, o): o.w strip width 120; o.in draw-on; o.night\nfunction conveyor(c, x0, y0, x1, y1, o = {}) {\n  const p = o.in ?? 1; if (p <= 0) return;\n  const k = _ink(o), w = o.w ?? 120, a = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0) * eio(p);\n  c.save(); c.translate(x0, y0); c.rotate(a);\n  c.fillStyle = o.night ? P.nightFace : P.bright; c.fillRect(0, -w / 2, L, w);\n  c.strokeStyle = k.line; c.lineWidth = 1.5;\n  c.beginPath(); c.moveTo(0, -w / 2); c.lineTo(L, -w / 2); c.moveTo(0, w / 2); c.lineTo(L, w / 2); c.stroke();\n  c.restore();\n}\n\n// Depicts: the flat, left-aligned headline block (light display type with an optional note line below)\n// headline(c, text, x, y, o): o.size 72, o.sub small note line, o.a, o.night, o.align\nfunction headline(c, text, x, y, o = {}) {\n  const k = _ink(o), size = o.size ?? 72;\n  c.save(); c.globalAlpha = o.a ?? 1;\n  c.fillStyle = o.col ?? k.txt; c.font = FD(size, o.weight ?? 300); c.textAlign = o.align ?? 'left'; c.textBaseline = 'alphabetic';\n  String(text).split('\\n').forEach((ln, i) => c.fillText(ln, x, y + i * size * 1.05));\n  if (o.sub) { c.fillStyle = k.sub; c.font = FD(Math.round(size * .3), 400); c.fillText(o.sub, x, y + (String(text).split('\\n').length) * size * 1.05 + size * .1); }\n  c.restore();\n}\n\n// ---------- how this look composes and moves ----------\nfunction appear(s, t, d = .6) {\n  const q = seg(s, t, t + d);\n  return { a: eout(clamp(q * 1.6)), sc: lerp(.97, 1, eout(q)), p: eio(q) };\n}\nfunction vanish(s, t, d = .5) {\n  const q = seg(s, t, t + d);\n  return { a: 1 - ein(q), sc: lerp(1, .98, ein(q)), p: 1 - eio(q) };\n}\n\n// focus(c, x, y, w, h, p, o): thin corner brackets drawing on round a thing; o.col, o.night\nfunction focus(c, x, y, w, h, p, o = {}) {\n  if (p <= 0) return;\n  const col = o.col ?? (o.night ? P.top : P.line), m = 14, L = Math.min(w, h) * .22 * eout(p);\n  const x0 = x - w / 2 - m, x1 = x + w / 2 + m, y0 = y - h / 2 - m, y1 = y + h / 2 + m;\n  c.save(); c.strokeStyle = col; c.lineWidth = 1.5; c.lineCap = 'round'; c.lineJoin = 'round';\n  [[x0, y0, 1, 1], [x1, y0, -1, 1], [x1, y1, -1, -1], [x0, y1, 1, -1]].forEach(([cx, cy, sx, sy]) => {\n    c.beginPath(); c.moveTo(cx, cy + sy * L); c.lineTo(cx, cy); c.lineTo(cx + sx * L, cy); c.stroke();\n  });\n  c.restore();\n}\n\n// tag(c, text, x, y, o): a small grotesk label in note brown, flat; o.to = [x,y] draws a thin leader ending in a small ring; o.sc, o.a, o.night, o.size\nfunction tag(c, text, x, y, o = {}) {\n  const sc = o.sc ?? 1, a = o.a ?? 1; if (sc <= 0 || a <= 0) return;\n  const k = _ink(o), size = (o.size ?? 22) * sc;\n  c.save(); c.globalAlpha = a; c.font = FD(size, 400);\n  const tw = c.measureText(text).width;\n  if (o.to) {\n    const [tx, ty] = o.to, ex = tx < x ? x - tw / 2 - 12 : x + tw / 2 + 12;\n    c.strokeStyle = k.sub; c.lineWidth = 1.5; c.lineCap = 'round';\n    c.beginPath(); c.moveTo(ex, y); c.lineTo(tx, ty); c.stroke();\n    c.beginPath(); c.arc(tx, ty, 4, 0, Math.PI * 2); c.fillStyle = o.night ? P.line : P.bg; c.fill(); c.stroke();\n  }\n  c.fillStyle = o.col ?? k.sub; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, x, y);\n  c.restore();\n}\n\n// flow(c, x0, y0, x1, y1, p, o): a dashed brown path drawing on, with an amber packet riding its head; o.packet (true), o.col, o.night, o.bend\nfunction flow(c, x0, y0, x1, y1, p, o = {}) {\n  if (p <= 0) return;\n  const k = _ink(o), q = clamp(p), bend = o.bend ?? 0;\n  const mx = (x0 + x1) / 2 - (y1 - y0) * bend, my = (y0 + y1) / 2 + (x1 - x0) * bend;\n  const pt = t => [(1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * x1, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y1];\n  c.save(); c.strokeStyle = o.col ?? k.dash; c.lineWidth = 1.5; c.lineCap = 'round'; c.setLineDash([5, 6]);\n  c.beginPath(); c.moveTo(x0, y0);\n  for (let i = 1; i <= 24; i++) { const v = pt(q * i / 24); c.lineTo(v[0], v[1]); }\n  c.stroke(); c.setLineDash([]);\n  if (o.packet !== false && q < 1) {\n    const [hx, hy] = pt(q);\n    rr(c, hx - 9, hy - 9, 18, 18, 5); c.fillStyle = P.notice; c.fill(); c.strokeStyle = P.line; c.stroke();\n  }\n  c.restore();\n}",
+        "scenes": {
+          "generative-pre-trained-transformer": "// Scene 01: Generative, Pre-trained, Transformer\nconst WORD_X = 470;\nconst BADGE_X = 800, BADGE_Y = 450;\nconst WORDS = [\n  { text: 'Generative', t: 2.0, y: 330 },\n  { text: 'Pre-trained', t: 2.3, y: 470 },\n  { text: 'Transformer', t: 2.6, y: 610 }\n];\nconst WORD_SIZE = 96;\nconst CHIP_TIMES = [4.35, 4.6, 4.85, 5.1, 5.35];\nconst CHIP_STEP = 82;\nconst DOC_TIMES = [6.15, 6.35, 6.55, 6.75, 6.95];\n\nfunction draw(c, s, d) {\n  // the push into the badge (0–2 s)\n  const zoom = lerp(1, 1.4, eio(seg(s, 0, 2)));\n  const badgeIn = s < 2 ? 1 : vanish(s, 2, .45).p;\n  flatCard(c, BADGE_X, BADGE_Y, zoom, { w: 260, h: 140, in: badgeIn });\n\n  // letter positions inside the badge\n  const startSize = 64 * zoom;\n  c.save();\n  c.font = FD(startSize, 300);\n  const gptW = c.measureText('GPT').width;\n  const startX = ['', 'G', 'GP'].map(pre => BADGE_X - gptW / 2 + c.measureText(pre).width);\n  c.restore();\n  const startBase = BADGE_Y + 2 + startSize * 0.35;\n\n  // the three letters slide apart and grow into words\n  const ends = [];\n  WORDS.forEach((wd, i) => {\n    const p = eio(seg(s, wd.t, wd.t + .6));\n    const size = lerp(startSize, WORD_SIZE, p);\n    const x = lerp(startX[i], WORD_X, p), y = lerp(startBase, wd.y, p);\n    const letter = wd.text[0], rest = wd.text.slice(1);\n    c.save();\n    c.font = FD(size, 300); c.textAlign = 'left'; c.textBaseline = 'alphabetic';\n    c.fillStyle = P.line;\n    c.fillText(letter, x, y);\n    const ra = eout(seg(s, wd.t + .45, wd.t + .85));\n    if (ra > 0) { c.globalAlpha = ra; c.fillText(rest, x + c.measureText(letter).width, y); }\n    c.font = FD(WORD_SIZE, 300);\n    ends.push(WORD_X + c.measureText(wd.text).width);\n    c.restore();\n  });\n\n  // 4.0 Generative underlines, token chips type out after it\n  underline(c, WORD_X, WORDS[0].y + 18, ends[0] - WORD_X, eio(seg(s, 4, 4.5)));\n  CHIP_TIMES.forEach((t, i) => {\n    const a = appear(s, t, .4);\n    if (a.p <= 0) return;\n    const last = i === CHIP_TIMES.length - 1;\n    tokenChip(c, ends[0] + 80 + i * CHIP_STEP, WORDS[0].y - 34, a.sc,\n      { in: a.p, lit: last && s >= t + .3 ? 1 : 0 });\n  });\n\n  // 6.0 Pre-trained underlines over a rising stack of thin document cards\n  underline(c, WORD_X, WORDS[1].y + 18, ends[1] - WORD_X, eio(seg(s, 6, 6.5)));\n  const docX = ends[1] + 130, docBase = WORDS[1].y - 8;\n  DOC_TIMES.forEach((t, i) => {\n    const a = appear(s, t, .45);\n    if (a.p <= 0) return;\n    const rise = (1 - eout(seg(s, t, t + .45))) * 16;\n    docCard(c, docX, docBase - i * 11 + rise, .55, { in: a.p, foot: i === 0 });\n  });\n}\n\n// Draws: a thin dark underline bar drawing on left to right\nfunction underline(c, x, y, w, p) {\n  if (p <= 0) return;\n  c.save();\n  rr(c, x, y, Math.max(4, w * p), 4, 2);\n  c.fillStyle = P.line; c.fill();\n  c.restore();\n}",
+          "the-gate-picks-experts": "// Layout\nconst GRID_X = 1050, GRID_Y = 450, CELL = 64, PITCH = 76, N = 8;\nconst GATE_X = 560, GATE_Y = 450, GATE_W = 120, GATE_H = 520;\nconst INTAKE_Y = GATE_Y + GATE_H * .12 + 20;   // centre of the gate's intake slot\nconst TOKEN_X0 = 170;\nconst PAIR_A = [[2, 5], [5, 1]];   // [row, col]\nconst PAIR_B = [[0, 3], [6, 6]];\n\n// Timing\nconst T_EXPERTS = 0.5, T_GATE = 1.5, T_SWAP = 4.0, T_PAIR_B = 5.0;\n\nfunction cellPos(row, col) {\n  return [GRID_X + (col - 3.5) * PITCH, GRID_Y + (row - 3.5) * PITCH];\n}\n\nfunction draw(c, s, d) {\n  nightPaper(c);\n\n  // gate block\n  const gIn = appear(s, 0, .6).p;\n  const gateLit = Math.max(\n    seg(s, T_GATE, T_GATE + .5) * (1 - seg(s, T_SWAP - .3, T_SWAP)),\n    seg(s, T_SWAP, T_SWAP + .4)\n  );\n  gateBlock(c, GATE_X, GATE_Y, 1, { w: GATE_W, h: GATE_H, in: gIn, lit: gateLit, night: true });\n\n  // lit levels for the two pairs\n  const litA = eio(seg(s, T_GATE, T_GATE + .5)) * (1 - eio(seg(s, T_SWAP, T_SWAP + .5)));\n  const litB = eio(seg(s, T_PAIR_B, T_PAIR_B + .5));\n  const isIn = (pair, r, k) => pair.some(q => q[0] === r && q[1] === k);\n\n  // routes from the gate to the chosen experts\n  const routeA = seg(s, T_GATE, T_GATE + .5), routeAa = 1 - seg(s, T_SWAP, T_SWAP + .5);\n  const routeB = seg(s, T_PAIR_B, T_PAIR_B + .5);\n  const gx1 = GATE_X + GATE_W / 2;\n  if (routeAa > 0) {\n    c.save(); c.globalAlpha = routeAa;\n    PAIR_A.forEach(([r, k]) => { const [x, y] = cellPos(r, k); flow(c, gx1, INTAKE_Y, x - CELL / 2, y, eio(routeA), { packet: false, night: true }); });\n    c.restore();\n  }\n  PAIR_B.forEach(([r, k]) => { const [x, y] = cellPos(r, k); flow(c, gx1, INTAKE_Y, x - CELL / 2, y, eio(routeB), { packet: false, night: true }); });\n\n  // the 64 expert cells\n  for (let r = 0; r < N; r++) {\n    for (let k = 0; k < N; k++) {\n      const [x, y] = cellPos(r, k);\n      const t0 = k * .05 + r * .02;\n      const lit = isIn(PAIR_A, r, k) ? litA : isIn(PAIR_B, r, k) ? litB : 0;\n      expertCell(c, x, y, 1, { size: CELL, in: appear(s, t0, .5).p, lit, night: true });\n    }\n  }\n\n  // focus brackets on the active pair\n  const fA = seg(s, T_GATE + .5, T_GATE + .9) * (1 - seg(s, T_SWAP, T_SWAP + .3));\n  PAIR_A.forEach(([r, k]) => { const [x, y] = cellPos(r, k); focus(c, x, y, CELL, CELL, fA, { night: true }); });\n  const fB = seg(s, T_PAIR_B + .5, T_PAIR_B + .9);\n  PAIR_B.forEach(([r, k]) => { const [x, y] = cellPos(r, k); focus(c, x, y, CELL, CELL, fB, { night: true }); });\n\n  // tokens travelling to the gate\n  const tokenAt = (t0, t1) => {\n    if (s < t0 - .3 || s > t1 + .3) return;\n    const x = lerp(TOKEN_X0, GATE_X - GATE_W / 2 + 10, eio(seg(s, t0, t1)));\n    c.save(); c.globalAlpha = 1 - seg(s, t1, t1 + .3);\n    tokenChip(c, x, INTAKE_Y, 1, { flat: true, lit: 0, night: true, in: appear(s, t0 - .3, .3).p });\n    c.restore();\n  };\n  tokenAt(0.9, T_GATE);\n  tokenAt(T_SWAP - .6, T_SWAP);\n\n  // labels\n  tag(c, 'Experts', GRID_X, 108, { night: true, size: 26, a: appear(s, T_EXPERTS, .4).a });\n  tag(c, 'Gate', GATE_X, 160, { night: true, size: 26, a: appear(s, T_GATE, .4).a });\n}"
+        },
+        "at": 1792091660892,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 0.7165736
+      }
+    }
+  ]
+}

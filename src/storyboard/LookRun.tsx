@@ -3,6 +3,7 @@
 // The run is in the API process (tools/look2d-job.ts), which keeps its record on disk: a paused, stopped or cut-off
 // run is carried on from what it saved. Shown wherever a look is drawn (Look & style, the 2D animatic).
 import { tr } from '../i18n/index.ts';
+import { Check, Pause, SquareTerminal } from 'lucide-react';
 import { andSpend } from '../agents/spend.ts';
 import { useEffect, useState } from 'react';
 import type { Look2DJob, Look2DLive, Look2DPaused, ShotEngine } from './api.ts';
@@ -50,7 +51,7 @@ function Steps({ plan, phase, ended, scenes, done }: { plan: Phase[]; phase: Pha
     {plan.map((p, i) => {
       const state = i < at ? 'done' : i === at ? (ended ? 'held' : 'now') : 'waiting';
       return <li key={p} className={state} title={STEP_DOES[p]} aria-current={state === 'now' ? 'step' : undefined}>
-        <i aria-hidden="true">{state === 'done' ? '✓' : i + 1}</i>
+        <i aria-hidden="true">{state === 'done' ? <Check className="glyph" /> : i + 1}</i>
         <span>{tr(STEP[p])}{p === 'scenes' && scenes ? ` ${done}/${scenes}` : ''}</span>
       </li>;
     })}
@@ -75,7 +76,7 @@ function DevLink() {
   const open = () => { const tab = document.getElementById('workspace-tab-technical'); if (tab) tab.click(); else window.open('/dev.html', '_blank'); };
   return <button type="button" className="icon-link" onClick={open} aria-label={tr('Details in this storyboard\'s Technical details tab')}
     title={tr('Details for this storyboard (Technical details tab): what the run has done so far, and each model call\'s input, thinking and output')}>
-    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2" /><path d="m6 8 2.5 2L6 12M10.5 12.5H14" /></svg>
+    <SquareTerminal />
   </button>;
 }
 
@@ -163,7 +164,7 @@ function HeldPanel({ doc, run, engine, look }: Props) {
     const leftLine = left ? `${left} ${left === 1 ? tr('scene left') : tr('scenes left')}` : paused.plan.includes('connect') ? tr('the cuts left to connect') : tr('nothing left to draw');
     return <section className={`run-panel held ${paused.why}`} aria-label={tr('A run waiting to be continued')}>
       <div className="run-head">
-        <i className="mark" aria-hidden="true">Ⅱ</i>
+        <i className="mark" aria-hidden="true"><Pause className="glyph" /></i>
         <b>{runTitle(paused.kind, paused.name)}</b>
         <span className="badge warn">{tr(WHY[paused.why])}</span>
         <span className="mono run-meta">{paused.done.length}/{paused.scenes.length} {tr('scenes drawn')} · {leftLine} · {new Date(paused.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}{andSpend(paused.cost, paused.usage)}</span>

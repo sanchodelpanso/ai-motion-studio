@@ -221,10 +221,17 @@ export interface StoryboardDoc {
   looks2d?: Look2D[];
   /** The one of them the video is produced in (a Look2D id): the 2D in its look, scene by scene. */
   look2d?: string;
+  /**
+   * Scenes produced in another of the 2D looks than look2d, by scene id: each is drawn, connected, played and
+   * exported in its own look (sceneLookOf), and a cut between two looks is connected as a move from one into the other.
+   */
+  sceneLooks?: Record<string, string>;
   /** The library look picked on New storyboard (MAX_LOOK_PICKS); storyboards from before kept up to STORED_LOOK_PICKS. */
   lookPicks?: LookPick[];
   /** Thumbnails drawn from a prompt in one of the 2D looks, newest first; only the creator deletes one. */
   thumbnails?: Thumbnail[];
+  /** The sketch as still pictures in its look, one per beat, drawn by a local image model (tools/stills-job.ts). */
+  stills?: StoryStills;
   /** The real-world pictures the video shows (logos, photos), proposed from the script and found by a model (src/storyboard/assets.ts). */
   assets?: StoryAsset[];
   /** The creator's edits to the cut, made in the Editor: intents only, resolved into a Program (src/editor/program.ts). */
@@ -429,6 +436,13 @@ export interface Look2D {
   cleared?: Record<string, Look2DScene>;
   /** Library objects (src/storyboard/canvas-objects.ts) copied into the end of its style, by name. */
   objects?: string[];
+  /**
+   * Scenes that depict things their own way (a staging picked from an exploration): the style's helpers are not
+   * required of them, so a redraw does not pull them back to the video's depictions.
+   */
+  freeScenes?: string[];
+  /** Combined from other 2D looks of the board, one per role (src/storyboard/look-compose.ts): which played which, and when. */
+  composed?: { roles: Record<'ground' | 'things' | 'type' | 'motion', string>; at: number };
   at: number;
   engine: string;
   model: string;
@@ -717,6 +731,8 @@ export interface Animatic {
   compiled?: boolean;
   /** Drawn in a scene graph look: its scenes that are graphs (JSON) draw with this; the rest run on `style`. */
   graph?: GraphLook;
+  /** Scenes drawn in a look of their own (sceneLooks), by scene id: their code is in `scenes`, and runs on this style. */
+  styles?: Record<string, { look: string; style: string }>;
   /** The art direction it was drawn in (lookStamp), to tell when that has changed since; empty for the mock. */
   look?: string;
   /** What the last run on it was asked to change. */
@@ -727,6 +743,18 @@ export interface Animatic {
   /** The animatic as it was before the last run, to go back to. */
   previous?: Omit<Animatic, 'previous'>;
 }
+
+/**
+ * A still of one beat: from `t` seconds into its scene until the next one. `prompt` is its brief, what it shows;
+ * `options` are the variations drawn of it, `file` the one picked (files under renders/stills/<board>/).
+ */
+export interface StillFrame { t: number; file: string; prompt: string; options?: string[] }
+/**
+ * A scene's stills, and what they were drawn from (contentHash of the scene), to tell when it changed since; the
+ * direction they explored, and who wrote their briefs ('plan': from the plan's words, without a model).
+ */
+export interface SceneStills { frames: StillFrame[]; hash: string; at: number; model: string; direction?: string; writer?: string }
+export interface StoryStills { model: string; at: number; scenes: Record<string, SceneStills> }
 
 /**
  * How a look is rendered, which decides the recipes, the engine and the words every run is given:
@@ -1582,6 +1610,10 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     && typeof t.lookName === 'string' && typeof t.style === 'string' && typeof t.code === 'string' && typeof t.at === 'number' && typeof t.engine === 'string' && typeof t.model === 'string'))) {
     errors.push('thumbnails must be {id, prompt, look, lookName, style, code, at, engine, model}.');
   }
+  if (d.stills !== undefined && !(d.stills && typeof d.stills.model === 'string' && typeof d.stills.at === 'number' && d.stills.scenes && typeof d.stills.scenes === 'object'
+    && Object.values(d.stills.scenes).every(v => !!v && typeof v.hash === 'string' && Array.isArray(v.frames) && v.frames.every(f => typeof f?.t === 'number' && typeof f.file === 'string')))) {
+    errors.push('stills must be {model, at, scenes: {<scene id>: {frames: [{t, file, prompt}], hash, at, model}}}.');
+  }
   if (d.assets !== undefined && !(Array.isArray(d.assets) && d.assets.every(isAsset) && new Set(d.assets.map(a => a.id)).size === d.assets.length)) {
     errors.push('assets must be {id, name, kind, description, scenes, format, query, status, by, at, file?: {src: "scenes/assets/<board>/<file>", …}, …}, each id once.');
   }
@@ -1597,6 +1629,7 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
   if (d.entities !== undefined && !(Array.isArray(d.entities) && d.entities.every(e => e && typeof e.id === 'string' && SCENE_NAME.test(e.id) && text(e.name) && typeof e.means === 'string' && (e.states === undefined || strings(e.states)))
     && new Set(d.entities.map(e => e.id)).size === d.entities.length)) errors.push('entities must be {id, name, means, states?}, each id once.');
   if (d.target !== undefined && d.target !== 'canvas' && d.target !== 'blender') errors.push('target must be "canvas" or "blender".');
+  if (d.sceneLooks !== undefined && !(!!d.sceneLooks && typeof d.sceneLooks === 'object' && !Array.isArray(d.sceneLooks) && Object.values(d.sceneLooks).every(v => typeof v === 'string' && LOOK_ID.test(v)))) errors.push('sceneLooks must map scene ids to 2D look ids.');
   if (errors.length) return { errors };
   const ids = new Set<string>();
   d.scenes!.forEach((s, i) => {
@@ -1721,8 +1754,10 @@ export function carryProduction(next: StoryboardDoc, previous: StoryboardDoc | n
     ...((next.mockPlan ?? previous.mockPlan) && { mockPlan: next.mockPlan ?? previous.mockPlan }),
     ...((next.looks2d ?? previous.looks2d) && { looks2d: next.looks2d ?? previous.looks2d }),
     ...((next.look2d ?? previous.look2d) && { look2d: next.look2d ?? previous.look2d }),
+    ...((next.sceneLooks ?? previous.sceneLooks) && { sceneLooks: next.sceneLooks ?? previous.sceneLooks }),
     ...((next.lookPicks ?? previous.lookPicks) && { lookPicks: next.lookPicks ?? previous.lookPicks }),
     ...((next.thumbnails ?? previous.thumbnails) && { thumbnails: next.thumbnails ?? previous.thumbnails }),
+    ...((next.stills ?? previous.stills) && { stills: next.stills ?? previous.stills }),
     ...((next.assets ?? previous.assets) && { assets: next.assets ?? previous.assets }),
     ...((next.versions ?? previous.versions) && { versions: next.versions ?? previous.versions }),
     ...((next.entities ?? previous.entities) && { entities: next.entities ?? previous.entities }),
@@ -1730,3 +1765,20 @@ export function carryProduction(next: StoryboardDoc, previous: StoryboardDoc | n
     scenes: next.scenes.map(s => s.shot || !shots.get(s.id) ? s : { ...s, shot: shots.get(s.id) }),
   };
 }
+
+/**
+ * The 2D look a scene of the video is produced in: its own (sceneLooks) where that is a canvas look still on the
+ * board and not the video's look, else the video's (look2d). Undefined with no look produced.
+ */
+export function sceneLookOf(doc: Pick<StoryboardDoc, 'look2d' | 'looks2d' | 'sceneLooks'>, sceneId: string): Look2D | undefined {
+  const own = doc.sceneLooks?.[sceneId], main = doc.looks2d?.find(l => l.id === doc.look2d);
+  if (!main) return undefined;
+  const other = own && own !== main.id ? doc.looks2d?.find(l => l.id === own && !l.graph && !!l.style.trim()) : undefined;
+  return other ?? main;
+}
+
+/** Whether a scene is produced in a look of its own, not the video's. */
+export const hasOwnLook = (doc: Pick<StoryboardDoc, 'look2d' | 'looks2d' | 'sceneLooks'>, sceneId: string) => {
+  const l = sceneLookOf(doc, sceneId);
+  return !!l && l.id !== doc.look2d;
+};

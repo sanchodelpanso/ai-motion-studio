@@ -41,7 +41,7 @@ const publicJob = ({ controller: _, cost: __, ...j }: Live): MockJob => ({ ...j,
 const strip = ({ previous: _, ...a }: Animatic): Omit<Animatic, 'previous'> => a;
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
-function clientFor(engine: ShotEngine, effort?: string): ChatClient {
+export function clientFor(engine: ShotEngine, effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'low') as ClaudeEffort);
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'low') as CodexEffort);
   if (engine === 'gemini') return new NodeGeminiClient();

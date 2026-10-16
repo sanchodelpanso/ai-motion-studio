@@ -466,19 +466,26 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .workspace-layout { padding-top: 16px; scroll-margin-top: 112px; }
 .sb .workspace-content { min-width: 0; }
 .sb .workspace-content > [role="tabpanel"] > section { margin-top: 0; }
-.sb .scene-strip { margin-bottom: 14px; padding: 4px 8px 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
-.sb .scene-strip.closed { padding-bottom: 4px; }
-.sb .scene-strip-head { display: flex; align-items: center; gap: 12px; height: 26px; }
-.sb .scene-strip-toggle { all: unset; cursor: pointer; display: inline-flex; align-items: baseline; gap: 8px; flex: 1; min-width: 0; font-size: 12px; white-space: nowrap; overflow: hidden; }
-.sb .scene-strip-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
-.sb .scene-strip-toggle strong { font-size: 12.5px; font-weight: 650; }
-.sb .scene-strip-toggle .chev { display: inline-block; color: var(--muted); transition: transform .15s; }
-.sb .scene-strip-toggle[aria-expanded="true"] .chev { transform: rotate(90deg); }
-.sb .scene-strip-here { font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sb .scene-strip-here .n { font: 11px var(--mono); color: var(--cyan); }
-.sb .scene-strip-step { display: inline-flex; gap: 2px; }
-.sb .scene-strip-step button { min-width: 24px; height: 22px; padding: 0 6px; line-height: 1; }
-.sb .scene-strip-chips { gap: 4px; margin-top: 2px; }
+.sb .scene-strip { margin-bottom: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.sb .scene-strip-view { position: relative; margin: 2px -8px 0; padding: 0 8px; overflow-x: clip; overflow-y: visible; touch-action: pan-y; user-select: none; }
+.sb .scene-strip-view::before, .sb .scene-strip-view::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 2; width: 36px; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.sb .scene-strip-view::before { left: 0; background: linear-gradient(to right, var(--panel), transparent); }
+.sb .scene-strip-view::after { right: 0; background: linear-gradient(to left, var(--panel), transparent); }
+.sb .scene-strip-view.more-left::before, .sb .scene-strip-view.more-right::after { opacity: 1; }
+.sb .scene-strip-chips { flex-wrap: nowrap; width: max-content; gap: 6px; will-change: transform; }
+.sb .scene-strip-chips.glide { transition: transform .32s cubic-bezier(.2, .7, .2, 1); }
+/* A chapter: its name over its scenes, set off from the next by a rule */
+.sb .scene-chapter { display: grid; gap: 3px; padding: 3px 5px 4px; border-radius: 7px; background: color-mix(in oklab, var(--ground) 45%, transparent); box-shadow: inset 0 0 0 1px var(--line); }
+.sb .scene-chapter-name { width: 0; min-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 3px; font-size: 10.5px; color: var(--muted); letter-spacing: .02em; }
+.sb .scene-chapter-name .n { font: 10px var(--mono); color: var(--faint); }
+.sb .scene-chapter:has(.chip[aria-pressed="true"]) { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cyan) 40%, var(--line)); }
+.sb .scene-chapter:has(.chip[aria-pressed="true"]) .scene-chapter-name { color: var(--text); }
+.sb .scene-chapter-chips { display: flex; gap: 4px; }
+.sb .scene-chapter-head { display: flex; align-items: center; gap: 2px; width: 0; min-width: 100%; }
+.sb .scene-chapter-head .scene-chapter-name { flex: 1; width: auto; min-width: 0; }
+.sb .scene-chapter-action { flex: none; display: grid; place-items: center; width: 16px; height: 16px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--faint); cursor: pointer; }
+.sb .scene-chapter-action .glyph { width: 11px; height: 11px; }
+.sb .scene-chapter-action:hover, .sb .scene-chapter-action:focus-visible { color: var(--cyan); background: color-mix(in oklab, var(--cyan) 12%, transparent); }
 .sb .scene-strip .chip { align-items: center; height: 26px; box-sizing: border-box; padding: 0 9px 2px; font-size: 12px; line-height: 1; white-space: nowrap; }
 .sb .scene-strip .chip-tip { display: none; position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; width: max-content; max-width: min(320px, 70vw); padding: 8px 10px; background: var(--panel2); border: 1px solid var(--line); border-radius: 7px; box-shadow: 0 8px 24px #0008; color: var(--text); font: 400 12px/1.45 var(--display); white-space: normal; text-align: left; pointer-events: none; }
 .sb .scene-strip .chip[data-tip="left"] .chip-tip { left: auto; right: 0; }
@@ -786,7 +793,18 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .direction-tool:hover { color: var(--text); border-color: #3A4047; }
 .sb .direction-tool[aria-pressed="true"] { color: var(--cyan); border-color: color-mix(in oklab, var(--cyan) 55%, var(--line)); background: color-mix(in oklab, var(--cyan) 8%, var(--panel)); }
 .sb .stage-main > .scene-player { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.sb .frame-fit { flex: 1; min-height: 160px; container-type: size; }
+.sb .frame-row { flex: 1; min-height: 160px; display: flex; gap: 14px; }
+.sb .stage-aside.dock-panel { width: auto; z-index: auto; }
+.sb .frame-row > .stage-aside { flex: none; width: var(--aside-w, 340px); }
+.sb .dock-panel[hidden] { display: none; }
+/* The edge of the panel beside the player, dragged to make it wider or narrower: it sits in the gap before it. */
+.sb .aside-resize { position: relative; z-index: 1; flex: none; width: 14px; margin: 0 -14px 0 -14px; cursor: col-resize; touch-action: none; }
+.sb .aside-resize::after { content: ""; position: absolute; top: 12px; bottom: 12px; left: 6px; width: 2px; border-radius: 1px; background: transparent; transition: background .12s; }
+.sb .aside-resize:hover::after, body.resizing-x .sb .aside-resize::after { background: var(--cyan); }
+body.resizing-x { cursor: col-resize; }
+body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
+.sb .scene-player.full .frame-row > :not(.frame-fit) { display: none; }
+.sb .frame-fit { flex: 1; min-width: 0; min-height: 160px; container-type: size; }
 .sb .frame-fit .frame { width: min(100cqw, calc(100cqh * 16 / 9)); }
 .sb .scene-player .controls { flex: none; margin-top: 8px; }
 .sb .beat-lane { flex: none; display: flex; gap: 3px; margin-top: 8px; }
@@ -2941,3 +2959,187 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .thing-states { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; color: var(--soft); }
 .sb .quiet.danger { color: var(--err); }
 
+
+/* The sketch as stills: the beat's picture over the mock, and the selected scene's stills side by side. */
+.sb .frame img.still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.sb .views.sketch-mode { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.sb .views.sketch-mode > span { font-size: 12px; color: var(--muted, var(--text)); opacity: .8; }
+.sb .views.sketch-mode .seg { display: inline-flex; flex-direction: row; flex-wrap: nowrap; }
+.sb .views.sketch-mode button { width: auto; display: inline-flex; align-items: center; font: inherit; font-size: 13px; color: var(--text); background: var(--panel2); border: 1px solid var(--line); height: 34px; padding: 0 14px; cursor: pointer; border-radius: 0; margin-left: -1px; }
+.sb .views.sketch-mode button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.sb .views.sketch-mode button:last-child { border-radius: 0 6px 6px 0; }
+.sb .views.sketch-mode button[aria-checked="true"] { position: relative; z-index: 1; border-color: var(--cyan); color: var(--cyan); }
+.sb .still-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.sb .still-strip figure { margin: 0; }
+.sb .still-strip img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
+.sb .still-strip figcaption { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+.sb .still-beats { display: grid; gap: 16px; }
+.sb .still-beat { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sb .still-option { padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; }
+.sb .still-option.on { border-color: var(--cyan); }
+.sb .still-option img { border-radius: 4px; }
+
+/* Look & style: combining the video's 2D looks by role */
+.sb .compose-looks-start { margin: 8px 0; }
+.sb .compose-looks { display: grid; gap: 10px; margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.sb .compose-looks-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+
+/* The look library's @references: copying one, and completing one as it is typed in a prompt */
+.copy-ref { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 2px 6px; border: 1px solid transparent; border-radius: 5px; background: none; color: var(--muted, #8a8f98); font-size: 11px; cursor: pointer; justify-self: start; }
+.copy-ref .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.copy-ref:hover, .copy-ref:focus-visible { border-color: var(--line, #333); color: var(--text, #eee); }
+.copy-ref.copied { color: var(--cyan, #4dd0e1); }
+.ref-complete { position: fixed; z-index: 1000; margin: 0; padding: 4px; list-style: none; width: 410px; max-width: calc(100vw - 16px); background: var(--panel, #16181c); border: 1px solid var(--line, #333); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); font: 12px var(--display, sans-serif); }
+.ref-complete li { display: grid; gap: 1px; padding: 5px 8px; border-radius: 5px; cursor: pointer; }
+.ref-complete li .mono { color: var(--text, #eee); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ref-complete li[aria-selected="true"], .ref-complete li[role="option"]:hover { background: color-mix(in oklab, var(--cyan, #4dd0e1) 18%, transparent); }
+.ref-complete .ref-complete-hint { cursor: default; color: var(--muted, #8a8f98); font-size: 11px; border-top: 1px solid var(--line, #333); border-radius: 0; margin-top: 2px; }
+
+/* The specialists' checklists in a scene's review: how it looks, how clearly it explains */
+.sb .review-checks { display: grid; gap: 10px; }
+.sb .review-area { display: grid; gap: 4px; }
+.sb .review-check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sb .review-check-list li { display: grid; grid-template-columns: 16px 1fr; gap: 6px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.sb .review-check-list li b { color: var(--text); font-weight: 600; margin-right: 4px; }
+.sb .review-check-mark { font-weight: 700; text-align: center; }
+.sb .review-check-list li.ok .review-check-mark { color: var(--green, #5fbf7f); }
+.sb .review-check-list li.failed .review-check-mark { color: var(--amber, #e0a03a); }
+.sb .review-check-list li.failed { color: var(--text); }
+
+/* A chapter drawn freestyle: the form, and its takes played side by side */
+.sb .sb-modal.chapter-draft { width: min(1320px, calc(100vw - 32px)); }
+.sb .draft-form { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr; gap: 10px; }
+.sb .draft-form select, .sb .draft-form input { width: 100%; }
+@media (max-width: 720px) { .sb .draft-form { grid-template-columns: 1fr 1fr; } }
+.sb .draft-takes { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 14px; }
+.sb .draft-takes.n1 { grid-template-columns: 1fr; }
+.sb .draft-player { display: grid; gap: 6px; }
+.sb .draft-player canvas { width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; cursor: pointer; background: var(--ground); }
+.sb .draft-controls { display: flex; gap: 8px; align-items: center; }
+.sb .draft-controls input[type=range] { flex: 1; }
+.sb .draft-marks { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; }
+.sb .draft-marks li.on button { font-weight: 700; }
+.sb .draft-brief { white-space: pre-wrap; }
+.sb .draft-looks { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); max-height: 260px; overflow-y: auto; padding: 2px; }
+.sb .draft-looks .look-pick-name, .sb .draft-looks .look-pick-meta { font-size: 11.5px; }
+
+/* The explorer: ideas for a thing's picture or a scene's staging, side by side */
+.sb .sb-modal.explore { width: min(1180px, calc(100vw - 32px)); }
+.sb .explore textarea { width: 100%; }
+.sb .explore-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.sb .explore-option { display: grid; gap: 6px; align-content: start; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); }
+.sb .explore-option.picked { border-color: var(--cyan); }
+.sb .explore-option h3 { margin: 4px 0 0; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.sb .explore-option .aside-text, .sb .explore-option .scene-subtle { margin: 0; font-size: 12.5px; line-height: 1.45; }
+.sb .explore-narration { display: grid; gap: 4px; padding: 8px; border-radius: 6px; font-size: 12px; background: color-mix(in oklab, var(--amber, #e0a03a) 12%, transparent); border: 1px solid color-mix(in oklab, var(--amber, #e0a03a) 40%, transparent); }
+.sb .explore-narration p { margin: 0; }
+.sb .explore-earlier { display: grid; gap: 4px; max-width: 520px; }
+.sb .explore-redraw { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.sb .explore-others { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
+.sb .explore-others ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sb .explore-others li { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; }
+/* An idea's preview fills its card's width at 16:9, and a card never grows past its column. */
+.sb .explore-option { min-width: 0; }
+.sb .explore-option canvas, .sb .explore-option .look-loop { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--ground); }
+
+/* The scene selector's look switch, and the mark on a scene in a look of its own */
+.sb .scene-look-switch { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; min-width: 0; }
+.sb .scene-look-switch .field-label { margin: 0; }
+.sb .scene-look-switch select { height: 26px; max-width: 240px; font-size: 12px; }
+.sb .scene-strip-chips .chip-mark { margin-left: 4px; font-size: 8px; color: var(--cyan); vertical-align: middle; }
+
+/* Beside the player: the looks a scene can be drawn in, as small tiles of it in each */
+.sb .scene-stage.with-rail { grid-template-columns: 84px minmax(0, 1fr); }
+.sb .scene-stage.with-rail.with-aside { grid-template-columns: 84px minmax(0, 1fr) var(--aside-w, 340px); }
+/* No rail (one look only): the player takes its column. */
+.sb .scene-stage.with-rail:not(:has(> .look-rail)) { grid-template-columns: minmax(0, 1fr); }
+.sb .scene-stage.with-rail.with-aside:not(:has(> .look-rail)) { grid-template-columns: minmax(0, 1fr) var(--aside-w, 340px); }
+.sb .look-rail { flex: none; width: 84px; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 2px 2px 8px; }
+.sb .look-rail > .field-label { margin: 0; align-self: center; }
+.sb .look-rail-tile { position: relative; display: grid; justify-items: center; gap: 3px; width: 76px; padding: 4px; border: 1px solid transparent; border-radius: 9px; background: none; color: var(--muted); cursor: pointer; }
+.sb .look-rail-tile canvas { width: 64px; height: 64px; border-radius: 6px; background: var(--ground); box-shadow: 0 0 0 1px var(--line); }
+.sb .look-rail-tile canvas.elsewhere { opacity: .5; }
+.sb .look-rail-tile:hover:not(:disabled) { border-color: var(--line); color: var(--text); }
+.sb .look-rail-tile.on { border-color: var(--cyan); color: var(--text); }
+.sb .look-rail-tile.on canvas { box-shadow: 0 0 0 2px var(--cyan); }
+.sb .look-rail-tile:disabled { cursor: default; }
+.sb .look-rail-name { width: 100%; font-size: 10.5px; line-height: 1.2; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .look-rail-item { position: relative; }
+/* Drawing the scene again in the look it plays in: a round button on its tile's corner */
+.sb .look-rail-redraw-at { position: absolute; top: 0; right: 0; z-index: 3; }
+.sb .look-rail-redraw { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--soft); cursor: pointer; box-shadow: 0 2px 8px #0006; }
+.sb .look-rail-redraw svg { width: 13px; height: 13px; }
+.sb .look-rail-redraw:hover:not(:disabled) { color: var(--cyan); border-color: var(--cyan); }
+.sb .look-rail-redraw:disabled { cursor: default; opacity: .6; }
+.sb .look-rail-redraw.on { color: var(--cyan); border-color: var(--cyan); }
+.sb .look-rail-menu { position: fixed; z-index: 40; width: 260px; display: grid; gap: 4px; padding: 10px; border: 1px solid #3A4149; border-radius: 10px; background: var(--panel2, var(--panel)); box-shadow: 0 14px 40px #0009; }
+.sb .look-rail-menu .field-label { margin: 0 0 4px; }
+.sb .look-rail-menu .hint { margin: 4px 0 0; font-size: 11px; }
+.sb .look-rail-menu button { display: grid; gap: 2px; padding: 8px 10px; text-align: left; font: inherit; color: var(--text); background: var(--ground); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
+.sb .look-rail-menu button:hover, .sb .look-rail-menu button:focus-visible { border-color: var(--cyan); }
+.sb .look-rail-menu button b { font-size: 12.5px; font-weight: 600; }
+.sb .look-rail-menu button span { font-size: 11.5px; line-height: 1.35; color: var(--soft); }
+.sb .look-rail-redraw.going { opacity: 1; color: var(--cyan); border-color: var(--cyan); }
+.sb .look-rail-redraw.going svg { animation: scene-spin 1s linear infinite; }
+.sb .look-rail-badge.going { display: inline-flex; align-items: center; gap: 4px; color: var(--cyan); }
+.sb .look-rail-badge .scene-spinner { width: 8px; height: 8px; }
+.sb .look-rail-pending { cursor: default; color: var(--soft); }
+.sb .look-rail-pending .look-rail-plus { border-style: solid; border-color: color-mix(in oklab, var(--cyan) 50%, var(--line)); }
+.sb .look-rail-plus { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 6px; border: 1px dashed var(--line); color: var(--muted); box-sizing: border-box; }
+.sb .look-rail-plus svg { width: 20px; height: 20px; }
+.sb .look-rail-add:hover:not(:disabled) .look-rail-plus, .sb .look-rail-add.on .look-rail-plus { border-color: var(--cyan); color: var(--cyan); }
+.sb .look-rail-add.on .look-rail-plus { border-style: solid; }
+/* Trying a library look on one scene, in the panel beside the player */
+.sb .try-look { display: grid; gap: 10px; min-width: 0; }
+.sb .try-look .hint { margin: 0; }
+.sb .try-look-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.sb .try-look-grid .look-pick:disabled { opacity: .55; cursor: not-allowed; }
+.sb .look-rail-badge { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); padding: 0 4px; border-radius: 4px; font-size: 9px; line-height: 14px; background: color-mix(in oklab, var(--panel) 85%, transparent); color: var(--muted); white-space: nowrap; }
+@media (max-width: 1000px) {
+  .sb .scene-stage.with-rail, .sb .scene-stage.with-rail.with-aside { grid-template-columns: minmax(0, 1fr); }
+  .sb .frame-row { flex-direction: column; }
+  .sb .frame-row > .stage-aside { width: auto; }
+  .sb .aside-resize { display: none; }
+  .sb .look-rail { width: auto; flex-direction: row; overflow-x: auto; overflow-y: hidden; }
+}
+
+/* The visual direction's items, in a dropdown beside Build scene */
+.sb .direction-menu { position: relative; }
+.sb .direction-menu > summary { list-style: none; cursor: pointer; }
+.sb .direction-menu > summary::-webkit-details-marker { display: none; }
+.sb .direction-menu > summary .chev { font-size: 10px; opacity: .7; }
+.sb .direction-menu > summary svg.chev { width: 11px; height: 11px; }
+.sb .direction-menu[open] > summary { color: var(--text); border-color: #3A4047; }
+.sb .direction-menu-panel { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; display: grid; gap: 2px; min-width: 200px; padding: 6px; border: 1px solid #3A4149; border-radius: 10px; background: var(--panel); box-shadow: 0 14px 40px rgba(0,0,0,.5); }
+.sb .direction-menu-panel .direction-tool { width: 100%; justify-content: flex-start; border-color: transparent; background: none; }
+.sb .direction-menu-panel .direction-tool:hover { background: color-mix(in oklab, var(--text) 6%, transparent); }
+.sb .direction-menu-panel .direction-tool .sec-count { margin-left: auto; }
+.sb .scene-more > summary { padding: 0 10px; }
+.sb .scene-more .direction-menu-panel { min-width: 230px; }
+.sb .scene-more .menu-check { width: 14px; color: var(--cyan); }
+.sb .scene-more .direction-tool .badge { margin-left: auto; }
+/* The status pill as a button when it opens what changed. */
+.sb button.status-pill:hover { filter: brightness(1.15); }
+
+/* The scene header's buttons as icons: their name as a tooltip below */
+.sb .head-icon { position: relative; justify-content: center; min-width: 34px; padding: 0 9px; gap: 4px; }
+.sb .head-icon[data-tooltip]::after { content: attr(data-tooltip); position: absolute; z-index: 25; top: calc(100% + 7px); left: 50%; transform: translateX(-50%) translateY(-2px); width: max-content; max-width: 260px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #090B0D; color: var(--text); font: 12px var(--display); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s, transform .12s; }
+.sb .head-icon[data-tooltip]:hover::after, .sb .head-icon[data-tooltip]:focus-visible::after { opacity: 1; transform: translateX(-50%); }
+.sb details[open] > .head-icon[data-tooltip]::after { display: none; }
+.sb .scene-head-status > :last-child .head-icon::after, .sb .scene-head-status > .head-icon:last-child::after { left: auto; right: 0; transform: translateY(-2px); }
+.sb .scene-head-status > .head-icon:last-child:hover::after { transform: none; }
+
+/* The 2D animatic's panels, as icons at the end of the workspace's header row */
+.sb .board-context .board-summary { margin-left: auto; }
+.sb .board-context-actions { display: flex; align-items: center; gap: 6px; padding-left: 14px; border-left: 1px solid var(--line); }
+.sb .board-context-actions .panel-toggle { height: 32px; }
+.sb .board-context-actions .look-chip-tip { z-index: 30; }
+
+/* The 2D animatic's scene header on one line: number and title, then where it sits, then its buttons */
+.sb .stage-layout .scene-review-head.one-line { align-items: center; gap: 14px; padding: 0 2px 8px; }
+.sb .scene-head-line { display: flex; align-items: baseline; gap: 12px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+.sb .stage-layout .scene-head-line h2 { margin: 0; font-size: 17px; line-height: 1.3; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+.sb .scene-head-n { font-family: var(--mono); font-size: 13px; font-weight: 500; margin-right: 2px; }
+.sb .scene-head-line .scene-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 10 auto; }
+.sb .scene-review-head.one-line .scene-head-status { flex: none; }
+@media (max-width: 1044px) { .sb .scene-review-head.one-line { display: flex; } }

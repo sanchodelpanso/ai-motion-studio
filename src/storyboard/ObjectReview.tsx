@@ -3,6 +3,7 @@
 // each first shows whole. The candidates a model named are boxes too: the creator approves one, discards it, or moves
 // or resizes its box, which snaps to the drawing call that fits it best; no model is asked.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Diamond, Eye, EyeOff, Pause, Pencil, Play, ZoomIn, ZoomOut } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { useAssetImages } from './asset-images.ts';
 import { objectsApi } from './api.ts';
@@ -329,8 +330,8 @@ export function ObjectReview({ doc, look, review, onReview, locked, library, onR
       <span className="review-tabs" role="group" aria-label={tr('View')}>
         <button type="button" className={free ? 'on' : ''} aria-pressed={free} title={tr('Draw beyond the frame too, and zoom and move about: for a thing the camera carries partly out of it')} onClick={() => { setFree(!free); setView(FIT); }}>{tr('Free view')}</button>
         {free && <>
-          <button type="button" aria-label={tr('Zoom out')} onClick={() => setView(v => zoomed(v, 1 / 1.4, .5, .5))}>−</button>
-          <button type="button" aria-label={tr('Zoom in')} onClick={() => setView(v => zoomed(v, 1.4, .5, .5))}>+</button>
+          <button type="button" aria-label={tr('Zoom out')} onClick={() => setView(v => zoomed(v, 1 / 1.4, .5, .5))}><ZoomOut /></button>
+          <button type="button" aria-label={tr('Zoom in')} onClick={() => setView(v => zoomed(v, 1.4, .5, .5))}><ZoomIn /></button>
           <button type="button" onClick={() => setView(FIT)}>{tr('Fit frame')}</button>
           <button type="button" onClick={() => setView({ z: 1, x: 0, y: 0 })}>{tr('All')}</button>
         </>}
@@ -392,10 +393,10 @@ export function ObjectReview({ doc, look, review, onReview, locked, library, onR
         <span className="lib-card-tools">
           <button type="button" className="icon" aria-pressed={hidden.includes(key)} title={hidden.includes(key) ? tr('Show it on the frame') : tr('Draw the scene without it, to see what is under it')} aria-label={hidden.includes(key) ? tr('Show') : tr('Hide')}
             onClick={e => { e.stopPropagation(); toggleHidden(key); }}>
-            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z" /><circle cx="8" cy="8" r="2" />{hidden.includes(key) && <path d="m2.5 13.5 11-11" />}</svg>
+            {hidden.includes(key) ? <EyeOff /> : <Eye />}
           </button>
           <button type="button" className="icon" title={tr('Edit {name}', { name: o.name })} aria-label={tr('Edit {name}', { name: o.name })} onClick={e => { e.stopPropagation(); setPlaying(false); setSelected(key); setEditing(o.name); }}>
-            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d="M10.5 2.5l3 3-8 8H2.5v-3z" /></svg>
+            <Pencil />
           </button>
         </span>
       </div>; })}</li>}
@@ -440,13 +441,13 @@ function Timeline({ d, t, playing, onPlay, onSeek, marks, onMark, scanning }: { 
   const tall = Math.max(0, ...rows) + 1;
   return <div className="controls review-controls">
     <button className="primary" aria-label={playing ? tr('Pause') : tr('Play')} onClick={onPlay}>
-      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="currentColor">{playing ? <path d="M3 2h3v10H3zM8 2h3v10H8z" /> : <path d="M3 1.5v11l9-5.5z" />}</svg>
+      {playing ? <Pause className="filled" /> : <Play className="filled" />}
     </button>
     <span className="tc">{clock(t)} / {clock(d)}</span>
     <div className="scene-scrub review-scrub" style={{ paddingTop: marks.length ? tall * 14 : 0 }}>
       <input type="range" min={0} max={d} step={0.01} value={t} aria-label={tr('Time in this scene')} onChange={e => onSeek(Number(e.target.value))} />
       {sorted.map((m, k) => <button key={m.name} type="button" className={`review-mark${m.on ? ' on' : ''}`} style={{ left: `${(m.at / d) * 100}%`, bottom: 24 + rows[k] * 14 }}
-        title={`◆ ${m.name} · ${clock(m.at)}`} aria-label={`${m.name} ${tr('first shows whole at')} ${clock(m.at)}`} onClick={() => onMark(m.name)}>◆</button>)}
+        title={`◆ ${m.name} · ${clock(m.at)}`} aria-label={`${m.name} ${tr('first shows whole at')} ${clock(m.at)}`} onClick={() => onMark(m.name)}><Diamond className="glyph filled" /></button>)}
     </div>
     {scanning && <span className="hint">{tr('Finding where each object shows…')}</span>}
   </div>;

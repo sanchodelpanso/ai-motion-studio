@@ -9,10 +9,10 @@
 //
 // Built to electron/app/main.cjs (npm run app:main); packaged with electron-builder (npm run dist:mac, dist:win).
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { cpSync, createWriteStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, createWriteStream, existsSync, mkdirSync, readFileSync, watch, writeFileSync, type FSWatcher } from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
-import { app, BrowserWindow, dialog, Menu, shell, type MenuItemConstructorOptions } from 'electron';
+import { app, BrowserWindow, dialog, Menu, Notification, shell, type MenuItemConstructorOptions } from 'electron';
 
 /** What the scenes API says it is (tools/vite-scenes.ts). */
 const APP_ID = 'cs-motion-studio';
@@ -200,6 +200,53 @@ function stopStudio() {
   else child.kill('SIGTERM');
 }
 
+/** An ended job as the API process writes it down (Activity in src/storyboard/api.ts). */
+interface EndedJob { id: string; kind: string; board?: string; title: string; finished?: number; ok?: boolean; error?: string; summary?: string; seconds?: number }
+
+let jobWatch: FSWatcher | undefined;
+
+const took = (s?: number) => s === undefined ? '' : s < 90 ? ` in ${Math.round(s)}s` : ` in ${Math.round(s / 60)} min`;
+
+/**
+ * A system notification as each job ends. The API process writes every ended job to renders/job-history.json
+ * (tools/job-history.ts), so the app follows that file rather than the API process, which restarts on code changes.
+ * Jobs already there when the app starts are not announced.
+ */
+function notifyEndedJobs(work: string) {
+  const dir = path.join(work, 'renders'), file = path.join(dir, 'job-history.json');
+  const key = (j: EndedJob) => `${j.kind}:${j.id}:${j.finished}`;
+  const read = (): EndedJob[] => { try { const all = JSON.parse(readFileSync(file, 'utf8')) as unknown; return Array.isArray(all) ? all as EndedJob[] : []; } catch { return []; } };
+  const seen = new Set(read().map(key)), since = Date.now();
+  let timer: NodeJS.Timeout | undefined;
+  const check = () => {
+    for (const j of read().reverse()) {
+      if (seen.has(key(j))) continue;
+      seen.add(key(j));
+      if (!j.finished || j.finished < since || !Notification.isSupported()) continue;
+      const n = new Notification({
+        title: `${j.ok ? 'Done' : 'Failed'}: ${j.title}`,
+        subtitle: j.board,
+        body: (j.ok ? j.summary ?? 'It finished' : j.error ?? 'It did not finish.').slice(0, 240) + (j.ok ? took(j.seconds) : ''),
+      });
+      n.on('click', () => {
+        const win = BrowserWindow.getAllWindows()[0] ?? openWindow();
+        if (win.isMinimized()) win.restore();
+        win.show();
+        win.focus();
+        app.focus({ steal: true });
+      });
+      n.show();
+    }
+  };
+  mkdirSync(dir, { recursive: true });
+  // The file is replaced by a rename, so the folder is watched.
+  jobWatch = watch(dir, (_, name) => {
+    if (name !== 'job-history.json') return;
+    clearTimeout(timer);
+    timer = setTimeout(check, 300);
+  });
+}
+
 const LOADING = `data:text/html;charset=utf-8,${encodeURIComponent(`<!doctype html><html><head><meta charset="utf-8"><title>AI Motion Studio</title>
 <style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#252b29;color:#f3a86f;font:15px system-ui,sans-serif}
 @media (prefers-color-scheme: light){body{background:#f6f3ee;color:#4d3a2a}}</style></head><body>Starting the studio…</body></html>`)}`;
@@ -273,6 +320,7 @@ async function start() {
   try {
     if (paths.data) seedData(paths.data);
     studioUrl = await startStudio(paths);
+    notifyEndedJobs(paths.data ?? paths.code);
     await win.loadURL(`${studioUrl}${FIRST_PAGE}`);
   } catch (e) {
     dialog.showErrorBox('The studio did not start', (e as Error).message);
@@ -291,6 +339,6 @@ if (!app.requestSingleInstanceLock()) {
   });
   app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
   app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) openWindow(); });
-  app.on('before-quit', () => { quitting = true; stopStudio(); });
+  app.on('before-quit', () => { quitting = true; jobWatch?.close(); stopStudio(); });
   void app.whenReady().then(start);
 }

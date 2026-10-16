@@ -3,6 +3,7 @@
 // chooses the look to try with it, the 2D animatic the look to produce the video in. Each caller says how a look
 // previews: a try plays its drawing on this video, a library look its showcase.
 import { tr } from '../i18n/index.ts';
+import { Check } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -80,7 +81,7 @@ export function LookPickerModal({ title, hint, sections, chosen, several = false
                 <span className="look-pick-frame">
                   {item.preview(hovered === key)}
                   {(item.badge || (on && chosenLabel)) && <span className={`look-badge${item.badge ? '' : ' chosen'}`}>{item.badge ?? chosenLabel}</span>}
-                  {on && <span className="look-pick-n">✓</span>}
+                  {on && <span className="look-pick-n"><Check className="glyph" /></span>}
                 </span>
                 <span className="look-pick-name">{item.name}</span>
                 <span className="look-pick-meta">{item.meta || ' '}</span>

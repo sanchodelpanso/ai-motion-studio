@@ -17,13 +17,16 @@ import { listBriefs, listProfiles, saveProfile } from './learning.ts';
 import { hookErrors, suggestBrief, suggestErrors, suggestHooks } from './brief-suggest.ts';
 import { listLibraryLooks } from './look-library-store.ts';
 import { cancelMockJob, mockJobStatus, saveMockScene, startMockJob } from './mock-job.ts';
+import { cancelStillsJob, pickStill, saveGuide, startStillsJob, stillFile, stillsJobStatus } from './stills-job.ts';
 import { activityOf, during } from './activity.ts';
 import { sgActivity, sgEnded } from './vite-sg.ts';
 import { cancelThumbnailJob, deleteThumbnail, startThumbnailJob, thumbnailJobStatus } from './thumbnail-job.ts';
 import { MAX_THUMBNAIL_COUNT, MAX_THUMBNAIL_PROMPT } from '../src/storyboard/thumbnail.ts';
 import { MAX_ASK_CHARS as MAX_ASSET_ASK, MAX_ASSET_BYTES, type AssetChange } from '../src/storyboard/assets.ts';
 import { assetJobStatus, cancelAssetJob, changeAssets, pickCandidate, proposeAssets, startAssetFind, startAssetVector, uploadAssetFile, useEarlierFile } from './asset-job.ts';
-import { cancelLook2DJob, clearLook2DScenes, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D } from './look2d-job.ts';
+import { cancelExplore, exploreStatus, pickExploreOption, startExplore } from './explore-job.ts';
+import { cancelChapterDraft, chapterDraftStatus, deleteChapterDraft, startChapterDraft } from './chapter-draft-job.ts';
+import { cancelLook2DJob, clearLook2DScenes, composeLook2D, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D } from './look2d-job.ts';
 import { decideNote, discardSpecialistProposal, keepSpecialistProposal, proposalAsVersion, recordMisconceptions, specialistStatus, startSpecialists } from './specialist-review.ts';
 import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, startRegeneration } from './plan-regenerate.ts';
 import { dropVersionOn, keepVersionOn, playVersionOn, removeVersionsOn, renameVersionOn, startVersions, versionsStatus } from './scene-versions.ts';
@@ -134,6 +137,8 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   POST  /api/storyboards/<name>/sketch     MockRequest: sketch the mock (all, some or the stale scenes)
  *   GET   /api/storyboards/<name>/sketch/status, POST …/sketch/cancel
  *   POST  /api/storyboards/<name>/sketch/plan  {scene, plan}: a scene's mock plan fixed by hand
+ *   POST  /api/storyboards/<name>/stills     StillsRequest: draw the sketch as stills in its look with a local image model
+ *   GET   /api/storyboards/<name>/stills/status, POST …/stills/cancel, GET …/stills/file/<file>.png
  *   POST  /api/storyboards/<name>/look2d     Look2DRequest: try a look in 2D, draw more scenes in one, or connect them
  *   GET   /api/storyboards/<name>/look2d/status, POST …/look2d/cancel
  *   POST  /api/storyboards/<name>/look2d/pause    the calls in hand finish, nothing new starts; …/look2d/resume
@@ -149,6 +154,12 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   POST  …/assets/pick {asset, candidate} · …/assets/use {asset, src}: keep a search result, or an earlier file, instead
  *   POST  …/assets/file?asset=<id>&how=upload|transparent  (a PNG, JPEG, WebP or SVG body): a picture of the creator's
  *   POST  /api/storyboards/<name>/look2d/use      {look}: produce the video in that 2D look ({} for none)
+ *   GET   /api/storyboards/<name>/explore         the exploration running and those kept; POST ExploreRequest starts one,
+ *                                                 …/explore/pick {exploration, option} uses one, …/explore/cancel stops it
+ *   GET   /api/storyboards/<name>/chapter-drafts  the chapter draft running and those kept; POST ChapterDraftRequest starts one,
+ *                                                 …/chapter-drafts/cancel stops it, …/chapter-drafts/delete {draft} removes one
+ *   POST  /api/storyboards/<name>/look2d/scene-look {scene, look}: draw, play and export a scene in another 2D look (null: the video's)
+ *   POST  /api/storyboards/<name>/look2d/compose  {roles: {ground, things, type, motion}}: combine 2D looks by role into a new one
  *   POST  /api/storyboards/<name>/look2d/delete   {look}; …/look2d/restore {look, scene, index?}: put back one of a scene's
  *                                                 earlier drawings (0: the newest)
  *   POST  /api/storyboards/<name>/look2d/restore-style {look, index?}: put back one of the look's earlier styles
@@ -390,8 +401,36 @@ export function storyboardApi(): Plugin {
             return reply(res, 200, await startAnalyzeJob(name, { look: body.look, scenes: body.scenes, engine: body.engine as ShotEngine, model: body.model, ...effort, ...(body.from === 'style' && { from: 'style' as const }) }));
           }
 
+          // Exploring a thing's depiction or a scene's staging in a 2D look: ideas drawn side by side, one picked.
+          const explore = /^\/api\/storyboards\/([^/]+)\/explore(?:\/(cancel|pick))?$/.exec(url);
+          if (explore) {
+            const name = decodeURIComponent(explore[1]), what = explore[2];
+            if (!what && req.method === 'GET') return reply(res, 200, await exploreStatus(name));
+            if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+            if (what === 'cancel') return reply(res, 200, cancelExplore(name));
+            const body = JSON.parse((await readBody(req)) || '{}') as { exploration?: unknown; option?: unknown };
+            if (what === 'pick') {
+              if (typeof body.exploration !== 'string' || typeof body.option !== 'string') return reply(res, 400, { error: '{exploration, option}: the ids of an exploration and one of its options.' });
+              return reply(res, 200, await pickExploreOption(name, body.exploration, body.option));
+            }
+            return reply(res, 202, await startExplore(name, body));
+          }
+          // A chapter drawn freestyle from a brief and a look, for exploring ideas: drafts kept beside the storyboard.
+          const drafts = /^\/api\/storyboards\/([^/]+)\/chapter-drafts(?:\/(cancel|delete))?$/.exec(url);
+          if (drafts) {
+            const name = decodeURIComponent(drafts[1]), what = drafts[2];
+            if (!what && req.method === 'GET') return reply(res, 200, await chapterDraftStatus(name));
+            if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+            if (what === 'cancel') return reply(res, 200, cancelChapterDraft(name));
+            const body = JSON.parse((await readBody(req)) || '{}') as { draft?: unknown };
+            if (what === 'delete') {
+              if (typeof body.draft !== 'string') return reply(res, 400, { error: '{draft}: the id of a chapter draft.' });
+              return reply(res, 200, await deleteChapterDraft(name, body.draft));
+            }
+            return reply(res, 202, await startChapterDraft(name, body));
+          }
           // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.
-          const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|delete|restore-style|restore|clear|put-back-cleared))?$/.exec(url);
+          const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|compose|scene-look|delete|restore-style|restore|clear|put-back-cleared))?$/.exec(url);
           if (in2d) {
             const name = decodeURIComponent(in2d[1]), what = in2d[2];
             if (what === 'status' && req.method === 'GET') return reply(res, 200, look2DJobStatus(name));
@@ -412,6 +451,16 @@ export function storyboardApi(): Plugin {
             }
             const body = JSON.parse(await readBody(req)) as Partial<Look2DRequest> & { scene?: unknown };
             if (what === 'use') return reply(res, 200, await useLook2D(name, typeof body.look === 'string' ? body.look : null));
+            if (what === 'scene-look') {
+              const { scene, look } = body as { scene?: unknown; look?: unknown };
+              if (typeof scene !== 'string' || (look !== null && look !== undefined && typeof look !== 'string')) return reply(res, 400, { error: '{scene, look}: a scene id, and a 2D look id or null for the video\'s look.' });
+              return reply(res, 200, await setSceneLook(name, scene, (look as string | null | undefined) ?? null));
+            }
+            if (what === 'compose') {
+              const roles = (body as { roles?: unknown }).roles;
+              if (!roles || typeof roles !== 'object' || Array.isArray(roles) || !Object.values(roles).every(v => typeof v === 'string')) return reply(res, 400, { error: 'roles is {ground, things, type, motion}: a 2D look of this storyboard for each.' });
+              return reply(res, 200, await composeLook2D(name, roles as Record<string, string>));
+            }
             if (typeof body.look !== 'string' && what) return reply(res, 400, { error: 'Say which look.' });
             if (what === 'delete') return reply(res, 200, await deleteLook2D(name, body.look!));
             if (what === 'restore-style') {
@@ -450,6 +499,10 @@ export function storyboardApi(): Plugin {
             if (!Array.isArray(next) || next.length > MAX_LOOK_PICKS || !next.every(l => l && typeof l.look === 'string' && typeof l.version === 'string')) return reply(res, 400, { error: `next is at most ${MAX_LOOK_PICKS} library looks ({look, version}) to try after this one.` });
             if (next.length && (typeof body.look === 'string' || body.connect || body.produce)) return reply(res, 400, { error: 'Only a new try can have looks queued after it.' });
             if (body.produce && body.connect) return reply(res, 400, { error: 'Producing connects the cuts itself.' });
+            if (body.quick !== undefined && (body.quick !== true || !(lib || typeof body.look === 'string') || body.graph === true || body.produce || body.connect || body.notes?.length || body.restage || body.restyle))
+              return reply(res, 400, { error: 'quick is a new try of a library look, or a redraw in a look drawn already, drawn as canvas code.' });
+            if (body.forScene !== undefined && (typeof body.forScene !== 'string' || !scenes.includes(body.forScene) || !lib || typeof body.look === 'string' || next.length || body.produce))
+              return reply(res, 400, { error: 'forScene is a new try of a library look, made for one of the scenes it draws.' });
             const restage = body.restage;
             if (restage !== undefined && !(restage && typeof restage === 'object' && (restage.note === undefined || (typeof restage.note === 'string' && restage.note.length <= 4000)) && (restage.draw === undefined || (Array.isArray(restage.draw) && restage.draw.every((id: unknown) => typeof id === 'string' && scenes.includes(id)))) && (restage.revise === undefined || typeof restage.revise === 'boolean'))) return reply(res, 400, { error: 'restage is {note?: at most 4000 characters, draw?: some of the scenes}.' });
             if (restage && (typeof body.look !== 'string' || body.produce || body.connect || body.notes?.length || restyle || next.length)) return reply(res, 400, { error: 'Scenes are staged anew in a look drawn already, on their own.' });
@@ -481,9 +534,45 @@ export function storyboardApi(): Plugin {
               ...(notes.length && { notes }),
               ...(restyle && { restyle: { thing: restyle.thing, change: restyle.change.trim(), ...(restyle.from && { from: restyle.from }), ...(restyle.image && { image: restyle.image }) } }),
               ...(body.staging && { staging: body.staging }),
+              ...(typeof body.forScene === 'string' && { forScene: body.forScene }),
+              ...(body.quick === true && { quick: true }),
               ...(restage && { restage: { ...(restage.note?.trim() && { note: restage.note.trim() }), ...(restage.draw && { draw: restage.draw }), ...(restage.revise && { revise: true }) } }),
               ...(typeof body.direction === 'string' && body.direction.trim() && { direction: body.direction }),
             }));
+          }
+
+          // The sketch as stills, drawn by a local image model.
+          const stills = /^\/api\/storyboards\/([^/]+)\/stills(?:\/(status|cancel|guide|pick|file\/([^/]+)))?$/.exec(url);
+          if (stills) {
+            const name = decodeURIComponent(stills[1]), what = stills[2] ?? '';
+            if (stills[3] && (req.method === 'GET' || req.method === 'HEAD')) {
+              const full = await stillFile(name, decodeURIComponent(stills[3]));
+              if (!existsSync(full)) return reply(res, 404, { error: 'No such still.' });
+              return await serveFile(req, res, full, 'image/png');
+            }
+            if (what === 'status' && req.method === 'GET') return reply(res, 200, stillsJobStatus(name));
+            if (what === 'guide' && req.method === 'POST') {
+              const file = new URLSearchParams(query ?? '').get('name') ?? '';
+              await saveGuide(name, file, await readBinaryBody(req, 8 * 1024 * 1024));
+              return reply(res, 200, { ok: true });
+            }
+            if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+            if (what === 'cancel') return reply(res, 200, { ok: cancelStillsJob(name) });
+            const body = JSON.parse(await readBody(req)) as Record<string, unknown>, doc = await readStoryboard(name), scenes = body.scenes ?? [];
+            if (what === 'pick') {
+              if (typeof body.scene !== 'string' || !Number.isInteger(body.k) || typeof body.file !== 'string') return reply(res, 400, { error: 'A pick is {scene, k, file}.' });
+              return reply(res, 200, await pickStill(name, body.scene, body.k as number, body.file));
+            }
+            if (typeof body.model !== 'string') return reply(res, 400, { error: 'Choose an image model.' });
+            const w = body.writer as { engine?: unknown; model?: unknown; effort?: unknown } | undefined, f = body.frame as { k?: unknown; brief?: unknown } | undefined;
+            if (w !== undefined && (!ENGINES.includes(w?.engine as ShotEngine) || typeof w.model !== 'string' || !w.model)) return reply(res, 400, { error: 'The brief writer is {engine, model, effort?}.' });
+            if (f !== undefined && (!Number.isInteger(f?.k) || typeof f.brief !== 'string' || f.brief.length > 4000)) return reply(res, 400, { error: 'One beat again is {k, brief}.' });
+            if (body.direction !== undefined && (typeof body.direction !== 'string' || body.direction.length > 4000)) return reply(res, 400, { error: 'Say what to explore in at most 4000 characters.' });
+            if (!Array.isArray(scenes) || !scenes.every(id => typeof id === 'string' && doc.scenes.some(s => s.id === id))) return reply(res, 400, { error: 'scenes must be scene ids of this storyboard.' });
+            return reply(res, 202, startStillsJob({ doc, model: body.model as never, ...(scenes.length && { scenes: scenes as string[] }), ...(body.stale === true && { stale: true }), ...(body.match === false && { match: false }),
+              ...(w && { writer: { engine: w.engine as ShotEngine, model: w.model as string, ...(typeof w.effort === 'string' && w.effort && { effort: w.effort }) } }),
+              ...(typeof body.variants === 'number' && { variants: body.variants }), ...(typeof body.direction === 'string' && body.direction.trim() && { direction: body.direction }),
+              ...(f && { frame: { k: f.k as number, brief: f.brief as string } }) }));
           }
 
           // Reviewing a planned storyboard, and its sketch mock.
@@ -658,6 +747,7 @@ export function storyboardApi(): Plugin {
                 variantsJobStatus().job?.board === name && 'Art directions are being written for it',
                 animaticJobStatus(name).job && 'Its 2D animatic is being drawn',
                 mockJobStatus(name).job && 'Its sketch is being drawn',
+                stillsJobStatus(name).job && 'Its stills are being drawn',
                 look2DJobStatus(name).job && 'It is being drawn in a look',
                 (await visualReviewStatus(name)).job && 'Its 2D animatics are being reviewed',
                 webglBusyUnder({ board: name }) && 'It is being rerendered with WebGL',

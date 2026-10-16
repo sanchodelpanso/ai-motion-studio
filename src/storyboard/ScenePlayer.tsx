@@ -3,8 +3,9 @@
 // timeline, Build's "Fix in 2D" and the 3D sequence read), its area and the objects in it written into its text as
 // the Review page writes them; the scene's comments show as marks on the scrubber and, at their moment, their areas.
 import { tr } from '../i18n/index.ts';
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { drawSketch, drawnInLook, SKETCH_FONTS, type FrameNode } from './sketches/index.ts';
+import { ImagePlus, Maximize, Minimize, Pause, Play, SquareDashed, Volume2, VolumeX, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { drawSketch, drawnInLook, videoInLook, SKETCH_FONTS, type FrameNode } from './sketches/index.ts';
 import { durationOf, type EditNote, type Look2D, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 import { useUIState } from './ui-state.tsx';
 import { api } from './scenes-api.ts';
@@ -40,7 +41,7 @@ export const noteState = (n: EditNote) => n.done ? 'done' : n.declined ? 'declin
 const boxStyle = ([x, y, w, h]: Box): CSSProperties => ({ left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` });
 const overlaps = ([ax, ay, aw, ah]: Box, [bx, by, bw, bh]: Box) => ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah;
 
-export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCommented, seekTo, onRender, rendering, renderBlocked, beats, selectedBeat, onBeat }: {
+export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCommented, seekTo, onRender, rendering, renderBlocked, beats, selectedBeat, onBeat, rail, aside, onEnd }: {
   doc: StoryboardDoc; index: number; look: Look2D;
   /** The voice-over track, when it matches the narration: the scene's part of it plays with the scene. */
   voiceSrc: string | null;
@@ -55,14 +56,23 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
   rendering: boolean;
   /** Why it cannot be drawn now (another run, or no engine). */
   renderBlocked?: string;
+  /** Shown beside the frame only, so the controls and beats below keep the player's full width; hidden in full screen, but kept mounted. */
+  rail?: ReactNode;
+  /** A panel on the frame's other side, likewise above the controls and beats. */
+  aside?: ReactNode;
   /** The scene's beats, a lane under the controls: each from its time to the next one's; clicked, paused on it. */
   beats?: { at: number; label: string }[];
   selectedBeat?: number;
   onBeat?(k: number): void;
+  /** At the scene's end while playing: true when the next scene is taken up, which this player goes on playing; false
+   *  pauses it on the last frame. Left out, the scene loops. */
+  onEnd?(): boolean;
 }) {
   const s = doc.scenes[index], d = durationOf(s);
   const canvas = useRef<HTMLCanvasElement>(null), player = useRef<HTMLDivElement>(null), audio = useRef<HTMLAudioElement | null>(null);
   const time = useRef(0);
+  const ended = useRef(onEnd);
+  ended.current = onEnd;
   const [t, setT] = useState(0);
   // Paused until asked: a scene opened or picked waits on its first frame.
   const [playing, setPlaying] = useState(false);
@@ -78,7 +88,8 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
   const [objects, setObjects] = useState<FrameNode[]>([]);
   const [fonts, setFonts] = useState(0);
   const [full, setFull] = useState(false);
-  const shown = useMemo(() => drawnInLook(doc, look), [doc, look]);
+  // As the video plays it, so the cut in from a scene in another look shows that look.
+  const shown = useMemo(() => videoInLook(doc) ?? drawnInLook(doc, look), [doc, look]);
   const drawn = !!look.scenes[s.id];
   const notes = sceneNotes(doc, index).filter(n => !n.done);
 
@@ -98,6 +109,8 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
   };
   // Another scene starts from its beginning, with nothing selected.
   useEffect(() => { time.current = 0; setT(0); cancelArea(); }, [s.id]);
+  // A scene not drawn has nothing to play.
+  useEffect(() => { if (!drawn) setPlaying(false); }, [drawn]);
 
   // The voice-over: the whole track, kept at the scene's moment while it plays.
   useEffect(() => {
@@ -132,7 +145,14 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
     const tick = (now: number) => {
       time.current += (now - last) / 1000;
       last = now;
-      if (time.current >= d) { time.current %= d; syncAudio(true); }
+      if (time.current >= d) {
+        if (ended.current) {
+          // On into the next scene, which starts this player again from its beginning; or the video's end.
+          if (!ended.current()) { time.current = d - 0.01; draw(time.current); setT(time.current); setPlaying(false); }
+          return;
+        }
+        time.current %= d; syncAudio(true);
+      }
       draw(time.current);
       setT(time.current);
       frame = requestAnimationFrame(tick);
@@ -203,14 +223,27 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
     const r = e.currentTarget.getBoundingClientRect();
     return { x: clamp((e.clientX - r.left) / r.width), y: clamp((e.clientY - r.top) / r.height) };
   };
+  // Space plays and pauses the player in view wherever the focus is, but where text is typed: before a focused button
+  // can take it as a click.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== ' ' || e.metaKey || e.ctrlKey || e.altKey || !drawn) return;
+      if (typing(e.target) || !player.current?.checkVisibility()) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (!e.repeat) setPlaying(p => !p);
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [drawn]);
   const beatAt = beats ? beats.reduce((k, b, i) => b.at <= t + 0.01 ? i : k, -1) : -1;
   // Comments whose moment this is: their areas, marked by how they stand.
   const now = s.start + t;
   const here = notes.flatMap(n => { const a = noteArea(n.text); return a && now >= n.start - 0.3 && now <= n.end + 0.3 ? [{ n, a }] : []; });
 
-  return <div className={`player scene-player${full ? ' full' : ''}`} ref={player} tabIndex={0} role="region" aria-label={tr('Scene player')}
-    onKeyDown={e => { if (e.key === ' ' && e.target === e.currentTarget) { e.preventDefault(); setPlaying(p => !p); } }}>
-    <div className="frame-fit"><div className="frame" data-inspect={commenting || undefined} onPaste={commenting ? handlePaste : undefined}
+  return <div className={`player scene-player${full ? ' full' : ''}`} ref={player} role="region" aria-label={tr('Scene player')}
+>
+    <div className="frame-row">{rail}<div className="frame-fit"><div className="frame" data-inspect={commenting || undefined} onPaste={commenting ? handlePaste : undefined}
       onPointerDown={e => {
         if (!commenting || writing) return;
         e.preventDefault();
@@ -264,12 +297,12 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
               <a href={noteImageUrl(attachedImage)} target="_blank" rel="noreferrer" title={tr('Open full image')}>
                 <img src={noteImageUrl(attachedImage)} alt={tr('Attached reference')} />
               </a>
-              <button type="button" className="comment-remove-attach" aria-label={tr('Remove image')} title={tr('Remove image')} onClick={() => setAttachedImage(null)}>×</button>
+              <button type="button" className="comment-remove-attach" aria-label={tr('Remove image')} title={tr('Remove image')} onClick={() => setAttachedImage(null)}><X className="glyph" /></button>
             </div>
           ) : (
             <div className="comment-attach-bar">
               <button type="button" className="quiet comment-attach-btn" onClick={() => fileInputRef.current?.click()} title={tr('Attach image from computer (or paste with Cmd+V / Ctrl+V)')}>
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 12V4a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1zM3 2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm4.5 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm5.5 4.5l-3.5-4.5-2.5 3-1.5-1.5L4 12h9z"/></svg>
+                <ImagePlus />
                 {tr('Attach image')}
               </button>
               <span className="comment-attach-tip">{tr('or paste (Ctrl/Cmd+V)')}</span>
@@ -287,10 +320,10 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
           <button className="go" disabled={(!text.trim() && !attachedImage) || uploadingImage} onClick={save}>{tr('Add comment')}</button>
         </div>
       </div>}
-    </div></div>
+    </div></div>{aside}</div>
     <div className="controls">
       <button className="primary" disabled={!drawn} aria-label={playing ? tr('Pause') : tr('Play')} onClick={() => setPlaying(p => !p)}>
-        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="currentColor">{playing ? <path d="M3 2h3v10H3zM8 2h3v10H8z" /> : <path d="M3 1.5v11l9-5.5z" />}</svg>
+        {playing ? <Pause className="filled" /> : <Play className="filled" />}
       </button>
       <span className="tc">{seconds(t)} / {seconds(d)}</span>
       <div className="scene-scrub">
@@ -300,14 +333,14 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
       </div>
       <button className="icon" aria-pressed={voiceOn && !!voiceSrc} disabled={!voiceSrc} onClick={() => setVoiceOn(!voiceOn)}
         title={voiceSrc ? tr('Voice-over') : tr('No voice-over that matches the narration: generate it in Voice-over')} aria-label={tr('Voice-over')}>
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d="M2 6h2.5L8 3v10L4.5 10H2Z" />{voiceOn && voiceSrc ? <path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9" /> : <path d="m10.5 6 4 4m0-4-4 4" />}</svg>
+        {voiceOn && voiceSrc ? <Volume2 /> : <VolumeX />}
       </button>
       <button className="icon" aria-pressed={commenting} disabled={!drawn} onClick={() => comment(!commenting)} title={tr('Comment on an area of the frame')} aria-label={tr('Comment on an area')}>
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 1.6"><rect x="2" y="2.5" width="12" height="9" rx="1" /></svg>
+        <SquareDashed />
       </button>
       <button className="icon" aria-pressed={full} title={full ? tr('Exit full screen') : tr('Full screen')} aria-label={full ? tr('Exit full screen') : tr('Full screen')}
         onClick={() => { if (document.fullscreenElement) void document.exitFullscreen(); else void player.current?.requestFullscreen(); }}>
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">{full ? <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" /> : <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" />}</svg>
+        {full ? <Minimize /> : <Maximize />}
       </button>
     </div>
     {!!beats?.length && drawn && <div className="beat-lane" role="group" aria-label={tr('Beats')}>
@@ -321,3 +354,7 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
     </div>}
   </div>;
 }
+
+/** Where a key types rather than commands: a text field, a select or editable text (not a slider or a checkbox). */
+export const typing = (target: EventTarget | null) => target instanceof HTMLElement
+  && (!!target.closest('textarea, select, input:not([type="range"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="color"], [type="file"])') || target.isContentEditable);

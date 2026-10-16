@@ -3,6 +3,7 @@
 // Each scene version is reviewed here: accepted, or sent back with a note (a revision, a new version beside it).
 // The bar is the same style, motion and quality by eye, not equal pixels (docs/scene-graph.md).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { Cell, Section } from '../storyboard/Sections.tsx';
 import { animaticSource, transitionOf } from '../storyboard/animatic.ts';
@@ -200,9 +201,9 @@ export function RewritePanel() {
       </div>
       <div className="s2-scrub">
         <button type="button" className="btn" onClick={() => setPlaying(p => !p)}>{playing ? tr('Pause') : tr('Play')}</button>
-        <button type="button" className="btn" aria-label={tr('Back a tenth of a second')} onClick={() => { setPlaying(false); setT(x => Math.max(0, x - 0.1)); }}>‹</button>
+        <button type="button" className="btn" aria-label={tr('Back a tenth of a second')} onClick={() => { setPlaying(false); setT(x => Math.max(0, x - 0.1)); }}><ChevronLeft className="glyph" /></button>
         <input type="range" min={0} max={duration} step={0.01} value={t} aria-label={tr('Time')} onChange={e => { setPlaying(false); setT(Number(e.target.value)); }} />
-        <button type="button" className="btn" aria-label={tr('On a tenth of a second')} onClick={() => { setPlaying(false); setT(x => Math.min(duration, x + 0.1)); }}>›</button>
+        <button type="button" className="btn" aria-label={tr('On a tenth of a second')} onClick={() => { setPlaying(false); setT(x => Math.min(duration, x + 0.1)); }}><ChevronRight className="glyph" /></button>
       </div>
       {error && <p className="error">{error}</p>}
       {warnings.length > 0 && <ul className="s2-warnings">{warnings.slice(0, 8).map((w, i) => <li key={i}>{w}</li>)}</ul>}

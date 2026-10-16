@@ -7,7 +7,7 @@ import { currentSoundEffects, type SoundStatus } from '../sound/api.ts';
 import { exportVideo, type ExportProgress, type VideoQuality } from './export-video.ts';
 import { drawnInLook } from './sketches/index.ts';
 import { show3d } from './features.ts';
-import { activeTake, pad2, shotName, takeUrl, timecode, type StoryboardDoc } from './types.ts';
+import { activeTake, pad2, shotName, takeUrl, timecode, type StoryboardDoc, sceneLookOf } from './types.ts';
 
 const SIZES = [
   { id: '720p', width: 1280, height: 720 },
@@ -101,7 +101,7 @@ export default function ExportPanel({ doc, compiled, index, voice, sound }: Prop
     setRunning({ mode, progress: null });
     try {
       // The 2D comes from the look the video is produced in, when it has one and it is wanted.
-      const flat = settings.look2d && produced ? drawnInLook(doc, produced) : doc;
+      const flat = settings.look2d && produced ? drawnInLook(doc, produced, { video: true }) : doc;
       const named: Named = mode === '2d' ? '2d' : built === doc.scenes.length ? '3d' : 'mixed';
       const file = await exportVideo(flat, compiled, {
         width: size.width, height: size.height, fps: settings.fps, from, to, quality: settings.quality,
@@ -183,7 +183,7 @@ export default function ExportPanel({ doc, compiled, index, voice, sound }: Prop
   };
 
   const lookCheck = produced && (
-    <label className="check"><input type="checkbox" checked={settings.look2d} disabled={busy} onChange={e => set({ look2d: e.target.checked })} /> {tr('The 2D in its look,')} {produced.name} ({Object.keys(produced.scenes).filter(id => doc.scenes.some(x => x.id === id)).length} {tr('of')} {doc.scenes.length} {tr('scenes drawn in it; the mock elsewhere)')}</label>
+    <label className="check"><input type="checkbox" checked={settings.look2d} disabled={busy} onChange={e => set({ look2d: e.target.checked })} /> {tr('The 2D in its look,')} {produced.name} ({doc.scenes.filter(x => sceneLookOf(doc, x.id)?.scenes[x.id]).length} {tr('of')} {doc.scenes.length} {tr('scenes drawn in it; the mock elsewhere)')}</label>
   );
 
   return (

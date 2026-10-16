@@ -3,6 +3,7 @@
 // look, and iterate: every round is a version, kept to compare and to go back to. A storyboard takes a version
 // as its guide.
 import { SettingsMenu, TopBar } from '../storyboard/AppChrome.tsx';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import BoardLook from './BoardLook.tsx';
 import DeckLook, { readPptx } from './DeckLook.tsx';
 import { pictureList } from '../storyboard/slide-pictures.ts';
@@ -16,6 +17,8 @@ import { show3d } from '../storyboard/features.ts';
 import WebglPanel from '../storyboard/WebglPanel.tsx';
 import { codeHash } from '../look-renderer/renders.ts';
 import { TOPICS } from './topics.ts';
+import { CopyRef } from './RefUI.tsx';
+import { refText } from './refs.ts';
 import { DOMAINS, PERSPECTIVES } from './propose.ts';
 import { exportLibrary, type LibraryExportProgress, type LibraryExportResult } from './export-library.ts';
 import { EngineMenu, EngineNote, store, useEngine } from '../storyboard/engine.tsx';
@@ -100,9 +103,9 @@ function AppDetail({ doc, apps, index, onIndex, onClose }: { doc: StoryboardDoc;
           <strong>{a.title}</strong>
           <span className="hint">{a.perspective} · {a.domain} · {index + 1} / {apps.length}</span>
           <div className="spacer" />
-          <button type="button" className="icon-btn" aria-label={tr('Previous')} onClick={() => onIndex((index - 1 + apps.length) % apps.length)}>‹</button>
-          <button type="button" className="icon-btn" aria-label={tr('Next')} onClick={() => onIndex((index + 1) % apps.length)}>›</button>
-          <button type="button" className="icon-btn" aria-label={tr('Close')} onClick={onClose}>×</button>
+          <button type="button" className="icon-btn" aria-label={tr('Previous')} onClick={() => onIndex((index - 1 + apps.length) % apps.length)}><ChevronLeft className="glyph" /></button>
+          <button type="button" className="icon-btn" aria-label={tr('Next')} onClick={() => onIndex((index + 1) % apps.length)}><ChevronRight className="glyph" /></button>
+          <button type="button" className="icon-btn" aria-label={tr('Close')} onClick={onClose}><X className="glyph" /></button>
         </div>
         <canvas ref={canvas} width={FRAME_W} height={FRAME_H} className="look-detail-canvas" onClick={() => setPlaying(p => !p)} />
         <div className="look-detail-controls">
@@ -118,8 +121,9 @@ function AppDetail({ doc, apps, index, onIndex, onClose }: { doc: StoryboardDoc;
 }
 
 /** An application as planned: editable while its version is a draft. */
-function AppCard({ app, draft, kept, onKeep, onChange, onRemove }: {
-  app: LookApplication; draft: boolean; kept?: boolean; onKeep?(on: boolean): void; onChange(app: LookApplication): void; onRemove(): void;
+function AppCard({ app, at, draft, kept, onKeep, onChange, onRemove }: {
+  /** Its @reference, once it is saved in a version. */
+  app: LookApplication; at?: string; draft: boolean; kept?: boolean; onKeep?(on: boolean): void; onChange(app: LookApplication): void; onRemove(): void;
 }) {
   const field = (key: 'title' | 'perspective' | 'domain' | 'brief', label: string, rows = 0) => draft
     ? rows
@@ -130,11 +134,12 @@ function AppCard({ app, draft, kept, onKeep, onChange, onRemove }: {
     <div className="look-app plan">
       <div className="look-app-head">
         {field('title', 'Title')}
-        {draft && <button type="button" className="icon-btn" aria-label={`Remove ${app.title}`} onClick={onRemove}>×</button>}
+        {draft && <button type="button" className="icon-btn" aria-label={`Remove ${app.title}`} onClick={onRemove}><X className="glyph" /></button>}
       </div>
       <div className="look-app-tags">{field('perspective', 'Perspective')}<span aria-hidden="true">·</span>{field('domain', 'Subject')}</div>
       {field('brief', 'What it shows', 3)}
       <div className="hint">{app.d} s · {app.beats.map(([t, w]) => `${t}s ${w}`).join(' · ')}</div>
+      {at && <CopyRef value={at} label={app.title} />}
       {draft && onKeep && <label className="check"><input type="checkbox" checked={!!kept} onChange={e => onKeep(e.target.checked)} /> {tr('Keep when proposing again')}</label>}
     </div>
   );
@@ -592,6 +597,7 @@ export default function LooksPage() {
                 <button type="button" className="quiet looks-back" onClick={() => setId('')}>← {tr('All looks')}</button>
                 <input className="looks-title" defaultValue={look.name} key={look.id} aria-label={tr('Look name')}
                   onBlur={e => { const name = e.target.value.trim(); if (name && name !== look.name) act(async () => { setLook(await libraryApi.rename(look.id, name)); loadList(); }); }} />
+                <CopyRef value={refText(look.id, v.id)} label={`${look.name} ${v.id}`} />
                 <button type="button" className="quiet" onClick={() => setMixing([look.id])} title={tr('Mix looks into a new one…')}>{tr('Mix with other looks…')}</button>
                 <button type="button" className="quiet" onClick={removeLook} disabled={busy}>{tr('Delete look')}</button>
               </div>
@@ -638,7 +644,7 @@ export default function LooksPage() {
                   {v.applications.length ? (
                     <div className="looks-grid">
                       {v.applications.map((a, i) => (
-                        <AppCard key={`${v.id}-${a.id}`} app={a} draft={!busy} kept={keep.includes(a.id)}
+                        <AppCard key={`${v.id}-${a.id}`} app={a} at={refText(look.id, v.id, a.id)} draft={!busy} kept={keep.includes(a.id)}
                           onKeep={on => setKeep(k => on ? [...k, a.id] : k.filter(x => x !== a.id))}
                           onChange={next => edit({ applications: v.applications.map((x, k) => k === i ? next : x) })}
                           onRemove={() => edit({ applications: v.applications.filter((_, k) => k !== i) })} />
@@ -714,6 +720,7 @@ export default function LooksPage() {
                           <figcaption>
                             <strong>{a.title}</strong>
                             <span className="hint">{a.perspective} · {a.domain}</span>
+                            <CopyRef value={refText(look.id, v.id, a.id)} label={a.title} />
                             {a.note && <span className="hint">{tr('Asked: “')}{a.note}”</span>}
                             <input aria-label={`Note on ${a.title} for the next version`} placeholder={tr('Note for the next version')} value={notes[a.id] ?? ''} disabled={busy}
                               onChange={e => setNotes(n => ({ ...n, [a.id]: e.target.value }))} />

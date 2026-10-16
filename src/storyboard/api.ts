@@ -1,3 +1,4 @@
+import type { ImageModelId } from './image-models.ts';
 import type { BoardPreview } from './board-preview.ts';
 import type { CandidatePatch, ExtractRequest, HelpersRequest, ObjectLibrary, ObjectProposal, ObjectReview, ObjectsJob, ObjectsRequest, ObjectsStatus, ReviseRequest } from './canvas-objects.ts';
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
@@ -106,7 +107,7 @@ export interface ShotDone {
 export interface ShotStatus { job: ShotJob | null; last: ShotDone | null }
 
 /** The kinds of work the API process does for a storyboard. */
-export type ActivityKind = 'board' | 'shot' | 'look-test' | 'sequence' | 'variants' | 'animatic' | 'sketch' | 'look2d' | 'render' | 'voice' | 'assets' | 'request' | 'rewrite';
+export type ActivityKind = 'board' | 'shot' | 'look-test' | 'sequence' | 'variants' | 'animatic' | 'sketch' | 'stills' | 'look2d' | 'render' | 'voice' | 'assets' | 'request' | 'rewrite';
 
 /** One piece of work going on in the API process, or how it last ended: what the page's status bar lists. */
 export interface Activity {
@@ -641,6 +642,10 @@ export const look2dApi = {
   /** Forget the run that was paused: what it drew is kept. */
   discard: (name: string) => fetch(board(name, 'look2d/discard'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   /** Produce the video in this look from now on; null for none. */
+  /** Draw, play and export a scene in another of the board's 2D looks; null puts it back in the video's look. */
+  sceneLook: (name: string, scene: string, look: string | null) => fetch(board(name, 'look2d/scene-look'), send('POST', { scene, look })).then(r => json<StoryboardDoc>(r)),
+  /** Combine the board's 2D looks by role into a new one: no model call; the things look's scenes run on it as they are. */
+  compose: (name: string, roles: Record<'ground' | 'things' | 'type' | 'motion', string>) => fetch(board(name, 'look2d/compose'), send('POST', { roles })).then(r => json<{ doc: StoryboardDoc; look: string; carried: number; failed: { scene: string; error: string }[] }>(r)),
   use: (name: string, look: string | null) => fetch(board(name, 'look2d/use'), send('POST', look ? { look } : {})).then(r => json<StoryboardDoc>(r)),
   remove: (name: string, look: string) => fetch(board(name, 'look2d/delete'), send('POST', { look })).then(r => json<StoryboardDoc>(r)),
   /** Put back one of a scene's earlier drawings (0: the one before the last run on it). */
@@ -682,6 +687,36 @@ export const mockApi = {
   cancel: (name: string) => fetch(board(name, 'sketch/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   /** Save a scene's mock plan fixed by hand: checked and compiled, or refused with what is wrong. */
   savePlan: (name: string, scene: string, plan: unknown, expected: { revision: number; at: number; hash: string }) => fetch(board(name, 'sketch/plan'), send('POST', { scene, plan, ...expected })).then(r => json<StoryboardDoc>(r)),
+};
+
+/** The sketch as stills: every scene, some, or the ones changed since, in a local image model. */
+export interface StillsRequest {
+  model: ImageModelId;
+  scenes?: string[];
+  stale?: boolean;
+  /** Match the look's reference pictures and the board's first frame (the default, for models that take pictures). */
+  match?: boolean;
+  /** Who writes each beat's brief from the plan; left out, the plan's own words are the brief. */
+  writer?: { engine: ShotEngine; model: string; effort?: string };
+  /** Variations drawn of each beat (1 to 4), to pick from. */
+  variants?: number;
+  /** An idea to explore, given to the brief writer for every scene drawn. */
+  direction?: string;
+  /** Draw one beat of the one scene in `scenes` again, from this brief (as rewritten by the creator). */
+  frame?: { k: number; brief: string };
+}
+export interface StillsJob { id: string; board: string; model: string; started: number; phase: string; cost: number; scenes: string[]; drawing: string[]; done: string[]; failed: AnimaticFailure[]; frames: number; drawn: number }
+export interface StillsDone { id: string; board: string; model: string; scenes: string[]; cost?: number; finished: number; seconds: number; ok: boolean; drawn: number; failed: AnimaticFailure[]; error?: string }
+/** `available`: the local image models; `gemini`: whether a Gemini key is set; `agy`: whether the Antigravity CLI is installed. */
+export interface StillsStatus { job: StillsJob | null; last: StillsDone | null; available: { ok: boolean; why?: string }; gemini?: boolean; agy?: boolean }
+export const stillsApi = {
+  start: (name: string, request: StillsRequest) => fetch(board(name, 'stills'), send('POST', request)).then(r => json<StillsJob>(r)),
+  status: (name: string) => fetch(board(name, 'stills/status')).then(r => json<StillsStatus>(r)),
+  cancel: (name: string) => fetch(board(name, 'stills/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  /** Pick which variation of a beat the scene shows. */
+  pick: (name: string, scene: string, k: number, file: string) => fetch(board(name, 'stills/pick'), send('POST', { scene, k, file })).then(r => json<StoryboardDoc>(r)),
+  guide: (name: string, file: string, jpeg: Blob) => fetch(`${board(name, 'stills/guide')}?name=${encodeURIComponent(file)}`, { method: 'POST', body: jpeg, headers: { 'Content-Type': 'image/jpeg' } }).then(r => json<{ ok: boolean }>(r)),
+  url: (name: string, file: string) => `/api/storyboards/${encodeURIComponent(name)}/stills/file/${encodeURIComponent(file)}`,
 };
 
 /** Drawing a storyboard's 2D animatic in the dev server: the style and every scene, or some scenes again. */
@@ -767,6 +802,14 @@ export interface Look2DRequest {
   look?: string;
   /** A new try: staged anew in the look (the default), or in the mock's own layout. */
   staging?: 'free' | 'keep';
+  /**
+   * A quick try of a library look, as the look library draws an example: the scenes are drawn in one call each, straight on
+   * the look's own showcase style, from their plan; no visual direction and no helpers for this video's things yet (they
+   * come when more scenes are drawn in it). With `look`, a redraw in that look the same way: one call per scene.
+   */
+  quick?: boolean;
+  /** A new try made for one scene of the video: from its first save, that scene is drawn, played and exported in it (sceneLooks). */
+  forScene?: string;
   scenes: string[];
   connect?: boolean;
   /**
@@ -961,9 +1004,25 @@ export const animaticApi = {
   restore: (board: string) => fetch('/api/animatics/restore', send('POST', { board })).then(r => json<StoryboardDoc>(r)),
 };
 
-/** A Codex review of rendered 2D scenes, saved separately from the drawings. */
+/** The specialists' review of rendered 2D scenes (how they look, how clearly they explain), on any engine, saved separately from the drawings. */
 export const visualReviewApi = {
   status: (name: string) => fetch(board(name, 'visual-review')).then(r => json<VisualReviewStatus>(r)),
   start: (name: string, request: VisualReviewRun) => fetch(board(name, 'visual-review'), send('POST', request)).then(r => json<{ started: boolean }>(r)),
   cancel: (name: string) => fetch(board(name, 'visual-review/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
+};
+
+/** Exploring a thing's depiction or a scene's staging in a 2D look: ideas drawn side by side, one picked (src/storyboard/explore.ts). */
+export const exploreApi = {
+  status: (name: string) => fetch(board(name, 'explore')).then(r => json<import('./explore.ts').ExploreStatus>(r)),
+  start: (name: string, request: import('./explore.ts').ExploreRequest) => fetch(board(name, 'explore'), send('POST', request)).then(r => json<import('./explore.ts').ExploreJob>(r)),
+  pick: (name: string, exploration: string, option: string) => fetch(board(name, 'explore/pick'), send('POST', { exploration, option })).then(r => json<{ doc: StoryboardDoc; redraw: string[] }>(r)),
+  cancel: (name: string) => fetch(board(name, 'explore/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
+};
+
+/** A chapter drawn freestyle from a brief and a look, for exploring ideas (src/storyboard/chapter-draft.ts). */
+export const chapterDraftApi = {
+  status: (name: string) => fetch(board(name, 'chapter-drafts')).then(r => json<import('./chapter-draft.ts').ChapterDraftStatus>(r)),
+  start: (name: string, request: import('./chapter-draft.ts').ChapterDraftRequest) => fetch(board(name, 'chapter-drafts'), send('POST', request)).then(r => json<import('./chapter-draft.ts').ChapterDraftJob>(r)),
+  cancel: (name: string) => fetch(board(name, 'chapter-drafts/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
+  remove: (name: string, draft: string) => fetch(board(name, 'chapter-drafts/delete'), send('POST', { draft })).then(r => json<{ ok: boolean }>(r)),
 };

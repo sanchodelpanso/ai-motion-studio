@@ -2,6 +2,7 @@
 // and visuals (src/review/), who each was for, how often it was opened and how much was written with it, and revoking
 // one. Links are made with the address the studio is reached from outside (a tunnel's), which the owner sets here.
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Share2, X } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { useMenu } from './menus.ts';
 import { MAX_INVITE_LABEL, inviteLink, isLocalAddress, ownerLink, shareApi, type InviteView, type ShareStatus } from './share.ts';
@@ -45,7 +46,7 @@ function SharePanel({ doc, onClose }: { doc: StoryboardDoc; onClose(): void }) {
   return <div className="share-panel" role="dialog" aria-labelledby="share-h">
     <div className="share-head">
       <div><p className="share-kicker">{tr('Share')}</p><h2 id="share-h">{doc.title}</h2></div>
-      <button type="button" className="comments-close" aria-label={tr('Close')} onClick={onClose}>×</button>
+      <button type="button" className="comments-close" aria-label={tr('Close')} onClick={onClose}><X className="glyph" /></button>
     </div>
     <p className="hint">{tr('Anyone with an invite link can watch this storyboard and comment on its narration and visuals. They cannot edit it, run anything or export.')}</p>
 
@@ -96,7 +97,7 @@ export default function ShareButton({ doc }: { doc: StoryboardDoc }) {
   return <span className="share-menu" ref={root}>
     <button type="button" className="topbar-icon" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(o => !o)}
       aria-label={tr('Share')} title={`${tr('Share')}: ${tr('Invite people to watch and comment')}`}>
-      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="14.5" cy="4.75" r="2.25" /><circle cx="5.5" cy="10" r="2.25" /><circle cx="14.5" cy="15.25" r="2.25" /><path d="m7.45 8.85 5.1-2.95M7.45 11.15l5.1 2.95" /></svg>
+      <Share2 />
     </button>
     {open && <SharePanel doc={doc} onClose={() => setOpen(false)} />}
   </span>;

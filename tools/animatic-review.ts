@@ -1,11 +1,17 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { CODEX_EFFORTS } from '../src/agents/codex.ts';
+import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
+import { OllamaClient } from '../src/agents/ollama.ts';
+import type { ClaudeEffort } from '../src/agents/claude.ts';
+import type { CodexEffort } from '../src/agents/codex.ts';
+import type { ShotEngine } from '../src/storyboard/api.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { durationOf } from '../src/storyboard/types.ts';
 import { readVisualReview, visualReviewPrompt, visualSource, type VisualReview, type VisualReviewJob, type VisualReviewRun } from '../src/storyboard/animatic-review.ts';
+import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
+import { NodeGeminiClient } from './gemini-cli.ts';
 import { readStoryboard, storyboardPath } from './storyboard-store.ts';
 import { RENDERS_DIR } from './scene-store.ts';
 import { hold } from './busy.ts';
@@ -14,6 +20,16 @@ import { during } from './activity.ts';
 const jobs = new Map<string, { job: VisualReviewJob; abort: AbortController }>();
 const lasts = new Map<string, VisualReviewJob>();
 const bad = (message: string, status = 400) => Object.assign(new Error(message), { status });
+const ENGINES: ShotEngine[] = ['claude', 'codex', 'gemini', 'ollama'];
+const ENGINE_NAME: Record<ShotEngine, string> = { claude: 'Claude', codex: 'Codex', gemini: 'Gemini', ollama: 'Ollama' };
+
+/** The reviewer: any engine, reading the frames as pictures and answering in JSON. */
+function clientFor(engine: ShotEngine, effort?: string): ChatClient {
+  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
+  if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort);
+  if (engine === 'gemini') return new NodeGeminiClient();
+  return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
+}
 function file(board: string) { storyboardPath(board); return path.join(RENDERS_DIR, 'review', board, 'animatic-reviews.json'); }
 export async function readVisualReviews(board: string): Promise<VisualReview[]> {
   try { return JSON.parse(await readFile(file(board), 'utf8')); }
@@ -27,13 +43,16 @@ export function cancelVisualReview(board: string) { jobs.get(board)?.abort.abort
 export async function startVisualReview(board: string, raw: unknown) {
   if (jobs.has(board)) throw bad('A visual review is already running for this storyboard.', 409);
   const input = raw as VisualReviewRun;
-  if (!input || typeof input.look !== 'string' || typeof input.model !== 'string' || !input.model || input.model.length > 80 || !CODEX_EFFORTS.includes(input.effort)
-    || !Array.isArray(input.scenes) || !input.scenes.length || input.scenes.length > 100) throw bad('Choose a look, Codex model, effort and rendered scenes.');
+  if (!input || typeof input.look !== 'string' || !ENGINES.includes(input.engine) || typeof input.model !== 'string' || !input.model || input.model.length > 80
+    || (input.effort !== undefined && (typeof input.effort !== 'string' || input.effort.length > 20))
+    || !Array.isArray(input.scenes) || !input.scenes.length || input.scenes.length > 100) throw bad('Choose a look, an engine and model, and rendered scenes.');
   const doc = await readStoryboard(board), seen = new Set<string>();
   const sources = input.scenes.map(s => {
     if (!s || typeof s.id !== 'string' || seen.has(s.id)) throw bad('Scene ids must be unique.');
     seen.add(s.id);
-    const source = visualSource(doc, input.look, s.id), duration = durationOf(source.scene);
+    // Each scene in the look it is drawn in: its own, or the video's.
+    if (s.look !== undefined && typeof s.look !== 'string') throw bad('A scene\'s look is a 2D look id.');
+    const source = visualSource(doc, s.look ?? input.look, s.id), duration = durationOf(source.scene);
     if (s.hash !== source.hash) throw bad('The drawing or plan changed. Refresh before reviewing it.', 409);
     if (!Array.isArray(s.at) || !Array.isArray(s.frames) || s.at.length !== s.frames.length || s.at.length < 2 || s.at.length > 12
       || s.at.some(t => !Number.isFinite(t) || t < 0 || t >= duration)
@@ -42,21 +61,29 @@ export async function startVisualReview(board: string, raw: unknown) {
   });
   if (jobs.has(board)) throw bad('A visual review is already running for this storyboard.', 409);
   const abort = new AbortController();
-  const job: VisualReviewJob = { look: input.look, started: Date.now(), total: sources.length, done: 0, phase: 'Starting', updated: Date.now(), failed: [] };
+  const job: VisualReviewJob = { look: input.look, started: Date.now(), total: sources.length, done: 0, phase: 'Starting', updated: Date.now(), failed: [], engine: input.engine, model: input.model };
   jobs.set(board, { job, abort });
-  hold(during(board, 'Codex reviewing 2D animatics', async () => {
-    const client = new NodeCodexClient(input.effort);
+  hold(during(board, `${ENGINE_NAME[input.engine]} reviewing 2D animatics`, async () => {
+    const client = clientFor(input.engine, input.effort);
     for (const [i, source] of sources.entries()) {
       if (abort.signal.aborted) break;
       job.scene = source.scene.id; job.phase = 'Reviewing frames'; job.updated = Date.now();
       const timeout = setTimeout(() => abort.abort(), 15 * 60_000);
       try {
         const sample = input.scenes[i];
-        const reply = await client.chat({ model: input.model, signal: abort.signal, messages: [{ role: 'user', content: visualReviewPrompt(source, sample.at), images: sample.frames.map(f => f.slice(f.indexOf(',') + 1)) }],
+        const ask = (messages: ChatMessage[]) => client.chat({ model: input.model, signal: abort.signal, messages,
           onStatus: phase => { job.phase = phase === 'thinking' ? 'Thinking' : 'Writing review'; job.updated = Date.now(); },
           onToken: () => { job.updated = Date.now(); },
         });
-        const review: VisualReview = { ...readVisualReview(extractJson(reply.content), durationOf(source.scene)), id: randomUUID(), scene: source.scene.id, look: input.look, hash: source.hash, at: Date.now(), model: input.model, moments: sample.at };
+        const first: ChatMessage = { role: 'user', content: visualReviewPrompt(source, sample.at, doc), images: sample.frames.map(f => f.slice(f.indexOf(',') + 1)) };
+        let reply = await ask([first]), read: ReturnType<typeof readVisualReview>;
+        try { read = readVisualReview(extractJson(reply.content), durationOf(source.scene)); } catch (e) {
+          // A reply that cannot be used is sent back once, with why.
+          job.phase = 'Fixing its reply'; job.updated = Date.now();
+          reply = await ask([first, { role: 'assistant', content: reply.content }, { role: 'user', content: `That reply could not be used: ${(e as Error).message} Reply again with the whole JSON object, every check included, nothing else.` }]);
+          read = readVisualReview(extractJson(reply.content), durationOf(source.scene));
+        }
+        const review: VisualReview = { ...read, id: randomUUID(), scene: source.scene.id, look: sample.look ?? input.look, hash: source.hash, at: Date.now(), engine: input.engine, model: input.model, moments: sample.at };
         const target = file(board), tmp = `${target}.${process.pid}.tmp`;
         await mkdir(path.dirname(target), { recursive: true });
         await writeFile(tmp, JSON.stringify([review, ...await readVisualReviews(board)], null, 2) + '\n');

@@ -3,6 +3,7 @@
 // ruler, waveforms, pauses and words) is painted on a canvas behind the lanes, for the visible stretch only and only
 // when something changes; scenes, cues, clips and notes are elements over it, each with its name for a tooltip.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject, type PointerEvent as ReactPointerEvent, type Ref } from 'react';
+import { ZoomIn, ZoomOut } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { beatsOf, isPause, pad2, timecodeTenths, type MusicCue, type StoryboardDoc, type StoryScene } from '../storyboard/types.ts';
 import { beatSpots, landingWords, type BeatMove, type BeatSpot } from '../storyboard/edit.ts';
@@ -500,10 +501,10 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
       <span className="editor-clock" ref={clock} title={tr('Playhead: minutes, seconds and frame')}>0:00:00</span>
       <span className="editor-meter" ref={meter} role="meter" aria-label={tr('Level')} aria-valuemin={-48} aria-valuemax={0}><i /></span>
       <span className="editor-zoom" role="group" aria-label={tr('Zoom')}>
-        <button type="button" className="quiet" aria-label={tr('Zoom out (−)')} title={tr('Zoom out (−)')} onClick={() => zoomTo(zoom / 2)} disabled={zoom <= fit * 1.0001}>−</button>
+        <button type="button" className="quiet" aria-label={tr('Zoom out (−)')} title={tr('Zoom out (−)')} onClick={() => zoomTo(zoom / 2)} disabled={zoom <= fit * 1.0001}><ZoomOut className="glyph" /></button>
         <input type="range" min={0} max={1} step={0.001} value={sliderFromZoom(zoom, fit)} aria-label={tr('Timeline zoom')} aria-valuetext={`${Math.round(zoom)} px a second`}
           onChange={e => zoomTo(zoomFromSlider(Number(e.target.value), fit))} />
-        <button type="button" className="quiet" aria-label={tr('Zoom in (+)')} title={tr('Zoom in (+)')} onClick={() => zoomTo(zoom * 2)} disabled={zoom >= Math.max(maxZoom(), fit) * 0.9999}>+</button>
+        <button type="button" className="quiet" aria-label={tr('Zoom in (+)')} title={tr('Zoom in (+)')} onClick={() => zoomTo(zoom * 2)} disabled={zoom >= Math.max(maxZoom(), fit) * 0.9999}><ZoomIn className="glyph" /></button>
       </span>
       <button type="button" className="quiet" onClick={fitAll} title={tr('Fit the whole video (Z)')}>{tr('Fit')}</button>
       <button type="button" className="quiet" onClick={() => { const s = program.scenes[index]; if (s) zoomToSpan(s.start, s.end); }} title={tr('Zoom to the scene at the playhead (⇧Z)')}>{tr('Scene')}</button>

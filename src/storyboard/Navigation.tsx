@@ -1,8 +1,8 @@
 import { tr } from '../i18n/index.ts';
-import { useUIState } from './ui-state.tsx';
-import { useLayoutEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { createElement, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
 import { show3d } from './features.ts';
+import { AudioLines, Box, ClipboardList, Code, Diamond, Sparkles, Download, Film, History, Image as ImageIcon, Images, Info, Mic, NotebookPen, Palette, PanelsTopLeft, PenLine, Scissors, Shapes, ShieldCheck, Tag, X, type LucideIcon } from 'lucide-react';
 
 export const WORKSPACES = [
   { id: 'editor', label: tr('Editor') },
@@ -27,24 +27,24 @@ export type Workspace = typeof WORKSPACES[number]['id'];
 /** The workspaces that show: the 3D sequence only with the 3D features on. */
 export const shownWorkspaces = () => WORKSPACES.filter(w => show3d() || w.id !== 'sequence');
 
-const WORKSPACE_ICONS: Record<Workspace, ReactNode> = {
-  plan: <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V2h6v2M9 9h6M9 13h6M9 17h4" /></>,
-  sketch: <><path d="m4 16-1 5 5-1L20 8l-4-4ZM13 7l4 4M3 21h18" /></>,
-  animatic: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4m-7-7-4 3 4 3Z" /></>,
-  sequence: <path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5M12 12v10" />,
-  voice: <><rect x="9" y="2" width="6" height="13" rx="3" /><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" /></>,
-  sound: <path d="M3 10v4M7 6v12M12 3v18M17 6v12M21 10v4" />,
-  look: <><path d="M21 12a9 9 0 1 0-9 9h1a2 2 0 0 0 1-3.7 1.8 1.8 0 0 1 1-3.3h4a2 2 0 0 0 2-2Z" /><circle cx="7" cy="10" r=".8" /><circle cx="10" cy="6.5" r=".8" /><circle cx="15" cy="7" r=".8" /></>,
-  objects: <><path d="m12 2 8.5 4.9v9.8L12 21.6l-8.5-4.9V6.9Z" /><path d="m3.5 6.9 8.5 4.9 8.5-4.9M12 11.8v9.8" /></>,
-  assets: <><rect x="3" y="7" width="14" height="14" rx="2" /><path d="M7 3h12a2 2 0 0 1 2 2v12M3 17l4-4 3 3 3-4 4 5" /></>,
-  thumbnails: <><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8" cy="9" r="1.5" /><path d="m3 17 5-5 4 4 4-5 5 6" /></>,
-  tags: <><path d="M3 3h8l10 10-8 8L3 11Z" /><circle cx="7.5" cy="7.5" r="1" /></>,
-  editor: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M3 14.5h18M8 4v5M14 9v5.5M10.5 14.5V20" /></>,
-  final: <><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6Zm-4 10 3 3 5-6" /></>,
-  export: <path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5" />,
-  production: <><path d="M5 3h14v13l-5 5H5Zm9 18v-5h5M8 7h8M8 11h8" /></>,
-  history: <><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3" /></>,
-  technical: <><path d="m8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18" /></>,
+const WORKSPACE_ICONS: Record<Workspace, LucideIcon> = {
+  plan: ClipboardList,
+  sketch: PenLine,
+  animatic: Film,
+  sequence: Box,
+  voice: Mic,
+  sound: AudioLines,
+  look: Palette,
+  objects: Shapes,
+  assets: Images,
+  thumbnails: ImageIcon,
+  tags: Tag,
+  editor: Scissors,
+  final: ShieldCheck,
+  export: Download,
+  production: NotebookPen,
+  history: History,
+  technical: Code,
 };
 
 /** Compact workspace tabs; the separate tooltip stays outside the scrolling rail. */
@@ -62,7 +62,7 @@ export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen }: { va
         onMouseEnter={e => showTip(e.currentTarget, { id: 'board', label: boardTitle })} onMouseLeave={() => setTip(null)}
         onFocus={e => showTip(e.currentTarget, { id: 'board', label: boardTitle })} onBlur={() => setTip(null)}
         onClick={() => setTip(null)} onKeyDown={e => { if (e.key === 'Escape') setTip(null); }}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M3 9h18M9 9v12M13 13h4M13 17h4" /></svg>
+        <PanelsTopLeft />
       </button>
     </div>
     <div className="workspace-rail-tabs" role="tablist" aria-label={tr('Storyboard workspaces')} aria-orientation="vertical" onScroll={e => {
@@ -71,44 +71,27 @@ export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen }: { va
       if (item && focused instanceof HTMLButtonElement && e.currentTarget.contains(focused)) showTip(focused, item);
       else setTip(null);
     }}>
-      {items.map((item, index) => <button key={item.id} type="button" role="tab" id={`workspace-tab-${item.id}`}
+      {items.map(item => <button key={item.id} type="button" role="tab" id={`workspace-tab-${item.id}`}
         aria-label={item.label} aria-selected={value === item.id} aria-controls={`workspace-panel-${item.id}`}
-        aria-describedby={tip?.id === item.id ? 'workspace-rail-tooltip' : undefined} tabIndex={value === item.id ? 0 : -1}
+        aria-describedby={tip?.id === item.id ? 'workspace-rail-tooltip' : undefined}
         onMouseEnter={e => showTip(e.currentTarget, item)} onMouseLeave={() => setTip(null)}
         onFocus={e => showTip(e.currentTarget, item)} onBlur={() => setTip(null)}
-        onClick={() => onChange(item.id)} onKeyDown={e => {
-          if (e.key === 'Escape') { setTip(null); return; }
-          const next = e.key === 'ArrowDown' ? (index + 1) % items.length
-            : e.key === 'ArrowUp' ? (index + items.length - 1) % items.length
-              : e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : -1;
-          if (next < 0) return;
-          e.preventDefault();
-          onChange(items[next].id);
-          document.getElementById(`workspace-tab-${items[next].id}`)?.focus({ preventScroll: true });
-          document.getElementById(`workspace-tab-${items[next].id}`)?.scrollIntoView({ block: 'nearest' });
-        }}>
-        <svg viewBox="0 0 24 24" aria-hidden="true">{WORKSPACE_ICONS[item.id]}</svg>
+        onClick={() => onChange(item.id)} onKeyDown={e => { if (e.key === 'Escape') setTip(null); }}>
+        {createElement(WORKSPACE_ICONS[item.id])}
       </button>)}
     </div>
     {tip && !detailsOpen && <span id="workspace-rail-tooltip" role="tooltip" className="workspace-rail-tooltip" style={{ top: tip.top, left: tip.left }}>{tip.label}</span>}
   </div>;
 }
 
-/** Roving focus keeps a tab set to one stop in the keyboard's Tab order. */
+/** A set of tabs: a click opens one. */
 export function Tabs<T extends string>({ id, label, items, value, onChange }: {
   id: string; label: string; items: readonly { id: T; label: string }[]; value: T; onChange(value: T): void;
 }) {
   return <div className="workspace-tabs" role="tablist" aria-label={label}>
-    {items.map((item, index) => <button key={item.id} id={`${id}-tab-${item.id}`} role="tab"
-      aria-selected={value === item.id} aria-controls={`${id}-panel-${item.id}`} tabIndex={value === item.id ? 0 : -1}
-      onClick={() => onChange(item.id)} onKeyDown={e => {
-        const next = e.key === 'ArrowRight' ? (index + 1) % items.length : e.key === 'ArrowLeft' ? (index + items.length - 1) % items.length
-          : e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : -1;
-        if (next < 0) return;
-        e.preventDefault();
-        onChange(items[next].id);
-        document.getElementById(`${id}-tab-${items[next].id}`)?.focus();
-      }}>{item.label}</button>)}
+    {items.map(item => <button key={item.id} id={`${id}-tab-${item.id}`} role="tab"
+      aria-selected={value === item.id} aria-controls={`${id}-panel-${item.id}`}
+      onClick={() => onChange(item.id)}>{item.label}</button>)}
   </div>;
 }
 
@@ -123,21 +106,27 @@ export function ViewToolbar<T extends string>({ tabs, lead, help, helpLabel, chi
     {tabs ? <Tabs<T> {...tabs} /> : lead ? <div className="view-toolbar-lead">{lead}</div> : <span />}
     <div className="view-toolbar-actions">
       {children}
-      <button type="button" className="view-help" aria-label={helpLabel} data-tooltip={help}>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" /><path d="M10 9.25v4M10 6.5h.01" /></svg>
-      </button>
+      <HelpButton label={helpLabel} help={help} />
     </div>
   </div>;
 }
 
+/** A workspace's ⓘ: what it is and what its buttons do, on hover. */
+export function HelpButton({ label, help }: { label: string; help: string }) {
+  return <button type="button" className="view-help" aria-label={label} data-tooltip={help}><Info /></button>;
+}
+
 /** Opens a side panel: its icon and name, then a pulse while it works or a count waiting in it. */
-export function PanelToggle({ panel, open, onToggle, icon, label, busy, busyTitle, count, countTitle }: {
+export function PanelToggle({ panel, open, onToggle, icon, label, busy, busyTitle, count, countTitle, iconOnly }: {
   panel: string; open: boolean; onToggle(): void; icon: ReactNode; label: string;
   busy?: boolean; busyTitle?: string; count?: number; countTitle?: string;
+  /** Just its icon, its label as its tooltip (and its name for screen readers). */
+  iconOnly?: boolean;
 }) {
-  return <button type="button" className="panel-toggle" aria-expanded={open} aria-controls={panel} onClick={onToggle}>
-    <svg viewBox="0 0 20 20" aria-hidden="true">{icon}</svg>
-    {label}
+  return <button type="button" className={`panel-toggle${iconOnly ? ' head-icon' : ''}`} aria-expanded={open} aria-controls={panel} onClick={onToggle}
+    {...(iconOnly && { 'aria-label': label, 'data-tooltip': label })}>
+    {icon}
+    {!iconOnly && label}
     {busy ? <span className="panel-toggle-busy" title={busyTitle} /> : count ? <span className="panel-toggle-count" title={countTitle}>{count}</span> : null}
   </button>;
 }
@@ -146,10 +135,12 @@ export function PanelToggle({ panel, open, onToggle, icon, label, busy, busyTitl
  * A panel on the right, over the workspace: what it belongs to, its name and a close button, then its content.
  * Hidden rather than unmounted when closed, so work it follows keeps being followed.
  */
-export function SidePanel({ id, kicker, title, open, onClose, closeLabel, anchored, children }: {
+export function SidePanel({ id, kicker, title, open, onClose, closeLabel, anchored, docked, children }: {
   id: string; kicker: string; title: string; open: boolean; onClose(): void; closeLabel: string;
   /** Opens as a popover just below the button that toggles it, as tall as its content, rather than down the right edge. */
   anchored?: boolean;
+  /** Sits in the layout beside what it is about (the player), rather than over the workspace. */
+  docked?: boolean;
   children: ReactNode;
 }) {
   const [at, setAt] = useState<CSSProperties>();
@@ -157,23 +148,29 @@ export function SidePanel({ id, kicker, title, open, onClose, closeLabel, anchor
     if (!anchored || !open) return;
     const place = () => {
       const r = document.querySelector(`[aria-controls="${id}"]`)?.getBoundingClientRect();
-      setAt(r && r.width ? { top: r.bottom + 6, right: Math.max(8, window.innerWidth - r.right) } : undefined);
+      if (!r || !r.width) return setAt(undefined);
+      // As tall as its content, never past the bottom of the window, scrolling inside; with little room left below its
+      // button, it opens from the top of the window instead.
+      const top = window.innerHeight - r.bottom - 18 < 480 ? 62 : r.bottom + 6;
+      setAt({ top, right: Math.max(8, window.innerWidth - r.right), maxHeight: window.innerHeight - top - 12 });
     };
     place();
     window.addEventListener('resize', place);
     window.addEventListener('scroll', place, true);
     return () => { window.removeEventListener('resize', place); window.removeEventListener('scroll', place, true); };
   }, [anchored, open, id]);
-  return <aside id={id} className={`scene-comments tool-panel${anchored ? ' popover' : ''}`} style={anchored ? at : undefined} aria-labelledby={`${id}-h`} hidden={!open}>
-    <div className="comments-head"><div><p className="scene-block-label">{kicker}</p><h3 id={`${id}-h`}>{title}</h3></div>
-      <button className="comments-close" aria-label={closeLabel} title={closeLabel} onClick={onClose}>×</button></div>
+  return <aside id={id} className={docked ? 'stage-aside dock-panel tool-panel' : `scene-comments tool-panel${anchored ? ' popover' : ''}`} style={anchored ? at : undefined} aria-labelledby={`${id}-h`} hidden={!open}>
+    {docked ? <div className="stage-aside-head"><p className="field-label" id={`${id}-h`}>{title}</p>
+      <button type="button" className="comments-close" aria-label={closeLabel} title={closeLabel} onClick={onClose}><X className="glyph" /></button></div>
+    : <div className="comments-head"><div><p className="scene-block-label">{kicker}</p><h3 id={`${id}-h`}>{title}</h3></div>
+      <button className="comments-close" aria-label={closeLabel} title={closeLabel} onClick={onClose}><X className="glyph" /></button></div>}
     {children}
   </aside>;
 }
 
 /** A chip in the right half of the strip opens its tooltip leftwards, so it stays on screen. */
 function flipTip(e: { currentTarget: HTMLElement }) {
-  const chip = e.currentTarget, strip = chip.parentElement!.getBoundingClientRect(), r = chip.getBoundingClientRect();
+  const chip = e.currentTarget, strip = chip.closest('.scene-strip')!.getBoundingClientRect(), r = chip.getBoundingClientRect();
   chip.dataset.tip = r.left + r.width / 2 > strip.left + strip.width / 2 ? 'left' : 'right';
 }
 
@@ -181,48 +178,114 @@ export type SceneStatus = { label: string; detail: string; tone: string };
 
 /**
  * The scenes as a strip of chips above the workspace, each with what it says about the scene in this workspace
- * and a coloured line for its tone. Collapsed, it keeps the scene in hand and steps to its neighbours.
+ * and a coloured line for its tone. The chips run in one row by chapter.
  */
-export function SceneStrip({ doc, index, onSelect, statuses, summary }: {
+export function SceneStrip({ doc, index, onSelect, statuses, marks, chapterAction }: {
   doc: StoryboardDoc; index: number; onSelect(index: number): void;
   /** What each scene is in this workspace; left out, a chip says its time and length. */
   statuses?: SceneStatus[];
-  summary?: string;
+  /** Per scene, a short mark on its chip and why (a scene in a look of its own); none where left out. */
+  marks?: (string | undefined)[];
+  /** A small icon on each chapter's name, and what it does: drawing the chapter freestyle, in the 2D animatic. */
+  chapterAction?: { label: string; onClick(chapter: string): void };
 }) {
-  const [open, setOpen] = useUIState(doc.id, 'section.scene-strip', true);
-  const s = doc.scenes[index];
-  const ready = statuses?.filter(x => x.tone === 'ready').length ?? 0;
-  const left = statuses ? statuses.length - ready : 0;
-  const line = summary ?? (statuses ? `${ready} ${tr('of')} ${doc.scenes.length} ${tr('ready')}${left ? ` · ${left} ${tr('to do')}` : ''}` : `${doc.scenes.length} ${tr('scenes')}`);
-  return <nav className={`scene-strip${open ? '' : ' closed'}`} aria-label={tr('Scenes')}>
-    <div className="scene-strip-head">
-      <button type="button" className="scene-strip-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span aria-hidden="true" className="chev">›</span>
-        <strong>{tr('Scenes')}</strong>
-        <span className="hint">{line}</span>
-      </button>
-      <span className="scene-strip-here"><span className="n">{pad2(index + 1)}</span> {s.short || s.title}</span>
-      <span className="scene-strip-step">
-        <button type="button" className="quiet" disabled={index === 0} aria-label={tr('Previous scene')} onClick={() => onSelect(index - 1)}>‹</button>
-        <button type="button" className="quiet" disabled={index === doc.scenes.length - 1} aria-label={tr('Next scene')} onClick={() => onSelect(index + 1)}>›</button>
-      </span>
+  // The chips run in one row, by chapter, moved sideways under a clipped view: by the wheel, by dragging, and to
+  // put the scene in hand in the middle. No scrollbar, so the tooltips below the chips are not clipped.
+  const groups: { chapter?: StoryboardDoc['chapters'][number]; n: number; first: number; scenes: number[] }[] = [];
+  doc.scenes.forEach((scene, i) => {
+    const last = groups.at(-1);
+    if (last && doc.scenes[last.first].chapter === scene.chapter) last.scenes.push(i);
+    else {
+      const at = doc.chapters.findIndex(c => c.id === scene.chapter);
+      groups.push({ chapter: doc.chapters[at], n: at + 1, first: i, scenes: [i] });
+    }
+  });
+  const view = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null);
+  const [x, setX] = useState(0);
+  const [room, setRoom] = useState(0);
+  // Eased only when it moves to a scene; the wheel and a drag move it as the hand does.
+  const [glide, setGlide] = useState(false);
+  const dragged = useRef(false);
+  const clampX = (v: number) => Math.min(0, Math.max(-room, v));
+  useLayoutEffect(() => {
+    const measure = () => setRoom(Math.max(0, (track.current?.scrollWidth ?? 0) - (view.current?.clientWidth ?? 0)));
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (view.current) ro.observe(view.current);
+    if (track.current) ro.observe(track.current);
+    return () => ro.disconnect();
+  }, []);
+  useEffect(() => setX(v => Math.min(0, Math.max(-room, v))), [room]);
+  // The scene in hand, in the middle of the row.
+  useLayoutEffect(() => {
+    const chip = track.current?.querySelectorAll<HTMLElement>('.chip')[index], t = track.current, v = view.current;
+    if (!chip || !t || !v) return;
+    const at = chip.getBoundingClientRect().left - t.getBoundingClientRect().left + chip.offsetWidth / 2;
+    setGlide(true);
+    setX(Math.min(0, Math.max(-room, v.clientWidth / 2 - at)));
+  }, [index, room]);
+  useEffect(() => {
+    const v = view.current;
+    if (!v) return;
+    const wheel = (e: WheelEvent) => {
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (!d || !room) return;
+      e.preventDefault();
+      setGlide(false);
+      setX(x => Math.min(0, Math.max(-room, x - d)));
+    };
+    v.addEventListener('wheel', wheel, { passive: false });
+    return () => v.removeEventListener('wheel', wheel);
+  }, [room]);
+  const grab = (e: ReactPointerEvent) => {
+    if (e.button !== 0 || !room) return;
+    const from = e.clientX, start = x;
+    dragged.current = false;
+    const move = (m: PointerEvent) => {
+      if (!dragged.current && Math.abs(m.clientX - from) < 4) return;
+      if (!dragged.current) { dragged.current = true; setGlide(false); }
+      setX(clampX(start + m.clientX - from));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      // The click that ends a drag is swallowed; the next one is not.
+      setTimeout(() => { dragged.current = false; });
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return <nav className="scene-strip" aria-label={tr('Scenes')}>
+    <div className={`scene-strip-view${x < 0 ? ' more-left' : ''}${x > -room ? ' more-right' : ''}`} ref={view}
+      onPointerDown={grab} onClickCapture={e => { if (dragged.current) { e.stopPropagation(); e.preventDefault(); } }}>
+      <div className={`seq-shots scene-strip-chips${glide ? ' glide' : ''}`} ref={track} role="group" aria-label={tr('Scenes')} style={{ transform: `translateX(${x}px)` }}>
+        {groups.map(g => <div key={`${g.first}-${g.chapter?.id ?? ''}`} className="scene-chapter" role="group" aria-label={g.chapter ? `${tr('Chapter')} ${g.n}: ${g.chapter.title}` : undefined}>
+          {g.chapter && <span className="scene-chapter-head">
+            <span className="scene-chapter-name" title={g.chapter.title}><span className="n">{g.n}</span> {g.chapter.name}</span>
+            {chapterAction && <button type="button" className="scene-chapter-action" title={`${chapterAction.label}: ${g.chapter.title}`} aria-label={`${chapterAction.label}: ${g.chapter.title}`}
+              onClick={() => chapterAction.onClick(g.chapter!.id)}><Sparkles className="glyph" /></button>}
+          </span>}
+          <div className="scene-chapter-chips">
+            {g.scenes.map(i => {
+              const scene = doc.scenes[i];
+              const st = statuses?.[i];
+              const more = st?.detail.split(' · ').filter(x => x && !st.label.split(' · ').includes(x)) ?? [];
+              return <button key={scene.id} type="button" className={`chip${st ? ` ${st.tone}` : ''}`} aria-pressed={i === index}
+                aria-describedby={`scene-tip-${scene.id}`} style={{ '--cat': doc.categories[scene.category]?.color } as CSSProperties}
+                onMouseEnter={flipTip} onFocus={flipTip} onClick={() => onSelect(i)}>
+                <span className="n">{pad2(i + 1)}</span>{scene.short || scene.title}{marks?.[i] && <span className="chip-mark" aria-hidden="true"><Diamond className="glyph filled" /></span>}
+                <span className="chip-tip" role="tooltip" id={`scene-tip-${scene.id}`}>
+                  <strong>{pad2(i + 1)} {scene.title}</strong>
+                  {marks?.[i] && <span>{marks[i]}</span>}
+                  {st && <span className={`chip-status ${st.tone}`}>{st.label}</span>}
+                  {more.map(x => <span key={x}>{x}</span>)}
+                  <span className="when">{timecode(scene.start)}–{timecode(scene.end)} · {durationOf(scene).toFixed(1)}s{scene.hero ? tr(' · Hero') : ''}</span>
+                </span>
+              </button>;
+            })}
+          </div>
+        </div>)}
+      </div>
     </div>
-    {open && <div className="seq-shots scene-strip-chips" role="group" aria-label={tr('Scenes')}>
-      {doc.scenes.map((scene, i) => {
-        const st = statuses?.[i];
-        const more = st?.detail.split(' · ').filter(x => x && !st.label.split(' · ').includes(x)) ?? [];
-        return <button key={scene.id} type="button" className={`chip${st ? ` ${st.tone}` : ''}`} aria-pressed={i === index}
-          aria-describedby={`scene-tip-${scene.id}`} style={{ '--cat': doc.categories[scene.category]?.color } as CSSProperties}
-          onMouseEnter={flipTip} onFocus={flipTip} onClick={() => onSelect(i)}>
-          <span className="n">{pad2(i + 1)}</span>{scene.short || scene.title}
-          <span className="chip-tip" role="tooltip" id={`scene-tip-${scene.id}`}>
-            <strong>{pad2(i + 1)} {scene.title}</strong>
-            {st && <span className={`chip-status ${st.tone}`}>{st.label}</span>}
-            {more.map(x => <span key={x}>{x}</span>)}
-            <span className="when">{timecode(scene.start)}–{timecode(scene.end)} · {durationOf(scene).toFixed(1)}s{scene.hero ? tr(' · Hero') : ''}</span>
-          </span>
-        </button>;
-      })}
-    </div>}
   </nav>;
 }

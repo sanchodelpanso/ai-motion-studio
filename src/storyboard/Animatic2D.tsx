@@ -2,14 +2,15 @@
 // scene in the look, its visual direction and how the things it shows are depicted, laid out like the Plan's
 // (Sections.tsx); building the scene (redraw, cut, earlier drawings) is its own side panel (SceneBuildPanel). Before there is a look, choosing one (ChooseLook). In the toolbar,
 // Continuity's rules open in a modal, the look chip opens the Look panel, Build the Build panel (drawing the whole video
-// and connecting its cuts) and Codex review its panel; what made the look is in Technical details.
+// and connecting its cuts) and the specialist review its panel; what made the look is in Technical details.
 import { tr } from '../i18n/index.ts';
+import { ArrowRightToLine, Camera, Check, ChevronDown, Ellipsis, Eye, Hammer, ImagePlus, LayoutPanelLeft, MessageSquare, Palette, Plus, RefreshCw, SkipBack, SkipForward, TriangleAlert, Undo2, X } from 'lucide-react';
 import { andSpend, spendLine } from '../agents/spend.ts';
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { codeHash } from '../look-renderer/renders.ts';
 import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
 import { show3d } from './features.ts';
-import { look2dApi, planApi } from './api.ts';
+import { exploreApi, look2dApi, planApi } from './api.ts';
 import { Change } from './ChangeView.tsx';
 import { PanelToggle } from './Navigation.tsx';
 import { EngineNote, useEngine } from './engine.tsx';
@@ -22,19 +23,22 @@ import { contentParts } from './mock-plan.ts';
 import { changedSinceDrawn } from './staleness.ts';
 import { took, usd } from './run-state.tsx';
 import { Cell, Chips, Colored, Section, Tip } from './Sections.tsx';
-import { drawnInLook } from './sketches/index.ts';
+import { FRAME_H, FRAME_W, SKETCH_FONTS, drawSketch, drawnInLook } from './sketches/index.ts';
 import { StylePreview, type StyleOption } from './StyleTiles.tsx';
 import { transitionOf } from './animatic.ts';
 import { RestyleDialog, type RestyleAsk } from './RestyleDialog.tsx';
+import { ExploreDialog, type ExploreAsk } from './Explore.tsx';
+import type { Exploration } from './explore.ts';
+import { callsHelper, helperOf, shownThings } from './look-helpers.ts';
 import { AddStateDialog } from './LookThings.tsx';
-import { beatsOf, beforeItsRun, durationOf, earlierDrawings, isPause, noteWork, openNotes, pad2, scenesPointedTo, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch } from './types.ts';
+import { beatsOf, beforeItsRun, durationOf, earlierDrawings, isPause, noteWork, openNotes, pad2, scenesPointedTo, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
 import ScenePlayer, { noteArea, noteImageUrl, noteState, noteWords, sceneNotes } from './ScenePlayer.tsx';
 import { useUIState } from './ui-state.tsx';
 import { api } from './scenes-api.ts';
 import WebglPanel from './WebglPanel.tsx';
 
 /** The hammer on both Build buttons: the whole sequence's in the toolbar, a scene's in its header. */
-export const BUILD_ICON = <><path d="m11.6 3.4 5 5-2.1 2.1-5-5Z" /><path d="m9.6 7.4 3 3-7.1 7.1a1.5 1.5 0 0 1-2.1 0l-.9-.9a1.5 1.5 0 0 1 0-2.1Z" /></>;
+export const BUILD_ICON = <Hammer />;
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
 /** Now, ticking each second while a run is on, for its elapsed time. */
@@ -166,14 +170,16 @@ const stagingOf = (look: Look2D) => look.staging === 'free' ? tr('Staged anew in
  * The look the 2D is produced in, beside the workspace's other panels: hovered, it shows the look's reference from the
  * library; clicked, it opens the Look panel to change it.
  */
-export function LookChip({ doc, open, onToggle }: { doc: StoryboardDoc; open: boolean; onToggle(): void }) {
+/** The look the 2D is produced in, opening the Look panel; `iconOnly`, just its icon, its card on hover saying which. */
+export function LookChip({ doc, open, onToggle, iconOnly }: { doc: StoryboardDoc; open: boolean; onToggle(): void; iconOnly?: boolean }) {
   const [seen, setSeen] = useState(false);
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
   if (!look) return null;
   return <span className="look-chip" onMouseEnter={() => setSeen(true)} onFocus={() => setSeen(true)}>
-    <button type="button" className="panel-toggle" aria-expanded={open} aria-controls="look-panel" aria-describedby="look-chip-tip" onClick={onToggle}>
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.5 10a7.5 7.5 0 1 0-7.5 7.5h.8a1.6 1.6 0 0 0 .9-3 1.4 1.4 0 0 1 .9-2.6h3.3a1.6 1.6 0 0 0 1.6-1.6Z" /><circle cx="6.2" cy="9" r=".7" /><circle cx="8.6" cy="5.9" r=".7" /><circle cx="12.4" cy="6.3" r=".7" /></svg>
-      {look.name}{look.library ? ` ${look.library.version}` : ''}
+    <button type="button" className={`panel-toggle${iconOnly ? ' head-icon' : ''}`} aria-expanded={open} aria-controls="look-panel" aria-describedby="look-chip-tip" onClick={onToggle}
+      {...(iconOnly && { 'aria-label': `${tr('Look')}: ${look.name}${look.library ? ` ${look.library.version}` : ''}` })}>
+      <Palette />
+      {!iconOnly && `${look.name}${look.library ? ` ${look.library.version}` : ''}`}
     </button>
     <span className="look-chip-tip" role="tooltip" id="look-chip-tip">
       {seen && <span className="look-chip-preview"><StylePreview option={referenceOf(look)} doc={doc} /></span>}
@@ -227,10 +233,18 @@ export function ChooseLook({ doc, run, onChoose }: { doc: StoryboardDoc; run: Lo
   </div>;
 }
 
-/** The scenes left to draw in the look the 2D is produced in: never drawn in it, or changed since. */
-export function scenesLeft(doc: StoryboardDoc) {
+/**
+ * The scenes left to draw in the look the 2D is produced in: never drawn in it, or changed since. A scene in a look of
+ * its own is not that look's to draw: it is drawn from its Build scene panel (`own` lists those left in theirs).
+ */
+export function scenesLeft(doc: StoryboardDoc, o: { own?: boolean } = {}) {
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
-  return look ? doc.scenes.filter(s => !look.scenes[s.id] || changedSinceDrawn(s, look.scenes[s.id].hash, look.scenes[s.id].code)).map(s => s.id) : [];
+  if (!look) return [];
+  return doc.scenes.filter(s => {
+    if (hasOwnLook(doc, s.id) !== !!o.own) return false;
+    const l = sceneLookOf(doc, s.id)!, d = l.scenes[s.id];
+    return !d || changedSinceDrawn(s, d.hash, d.code);
+  }).map(s => s.id);
 }
 
 /**
@@ -248,15 +262,18 @@ export function BuildPanel({ doc, run, onRefresh }: { doc: StoryboardDoc; run: L
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
   if (!look) return null;
 
-  const remaining = scenesLeft(doc);
-  const drawnHere = doc.scenes.filter(s => look.scenes[s.id]).map(s => s.id), toClear = clearing.filter(id => drawnHere.includes(id));
+  const remaining = scenesLeft(doc), ownLeft = scenesLeft(doc, { own: true });
+  // The scenes this look draws: every scene but those in a look of their own.
+  const mine = doc.scenes.filter(s => !hasOwnLook(doc, s.id)).map(s => s.id);
+  const drawnHere = mine.filter(id => look.scenes[id]), toClear = clearing.filter(id => drawnHere.includes(id));
   const clear = async () => {
     if (!confirm(tr('Clear {n} scenes from the look? They count as left to draw, and the next build draws them from scratch. Their drawings are kept: drawn again, each joins the scene\'s earlier drawings; until then it can be put back.', { n: toClear.length }))) return;
     setError('');
     try { await look2dApi.clear(doc.id, look.id, toClear); setClearing([]); onRefresh(); } catch (e) { setError((e as Error).message); }
   };
-  // A scene connects to the one before it once both are drawn in the look.
-  const connectable = doc.scenes.flatMap((s, i) => i > 0 && look.scenes[s.id] && look.scenes[doc.scenes[i - 1].id] ? [s.id] : []);
+  // A scene connects to the one before it once both are drawn, each in its own look: a scene of this look after one
+  // in another look is connected as a move from that look into this one.
+  const connectable = doc.scenes.flatMap((s, i) => i > 0 && mine.includes(s.id) && look.scenes[s.id] && sceneLookOf(doc, doc.scenes[i - 1].id)?.scenes[doc.scenes[i - 1].id] ? [s.id] : []);
   const unconnected = connectable.filter(id => !look.scenes[id].connected);
   const sc = (id: string) => `SC ${pad2(doc.scenes.findIndex(s => s.id === id) + 1)}`;
   const engine = engineOf(choice);
@@ -288,10 +305,11 @@ export function BuildPanel({ doc, run, onRefresh }: { doc: StoryboardDoc; run: L
         <div className="actions">
           {remaining.length ? <button className="go" disabled={!!job || !choice.ready} onClick={() => setPlanning(true)}>{tr('Build the')} {remaining.length} {tr('scene')}{remaining.length === 1 ? '' : 's'} {tr('left, then the cuts')}</button>
             : <span className="hint">{tr('Every scene is drawn and up to date.')}</span>}
-          <button className="quiet" disabled={!!job || !choice.ready} onClick={() => { if (confirm(`Draw all ${doc.scenes.length} scenes in the look again? Each costs a model call; the drawings now can be put back scene by scene.`)) draw(doc.scenes.map(s => s.id)); }}>{tr('Draw every scene again')}</button>
+          <button className="quiet" disabled={!!job || !choice.ready} onClick={() => { if (confirm(`Draw all ${mine.length} scenes in the look again? Each costs a model call; the drawings now can be put back scene by scene.`)) draw(mine); }}>{tr('Draw every scene again')}</button>
           {!!connectable.length && <button className="quiet" disabled={!!job || !choice.ready} title={tr('Redraws scene openings so shared objects continue from the scene before')}
             onClick={() => connect(unconnected.length ? unconnected : connectable)}>{unconnected.length ? `Connect the scenes (${unconnected.length} cuts)` : tr('Connect every cut again')}</button>}
         </div>
+        {doc.scenes.length > mine.length && <p className="hint">{doc.scenes.length - mine.length} {tr('scenes are in a look of their own: draw and connect them from their Build scene panel.')}{ownLeft.length ? ` ${ownLeft.map(sc).join(', ')} ${tr('still to draw in theirs.')}` : ''}</p>}
       </Cell>
       {!look.graph && <Cell label="Start over" tip="Clear scenes whose drawing is not worth revising: they count as left to draw, and the next build draws them from scratch, from the plan, the style and the art direction, not from their code. Each drawing is kept to put back." empty="No scene is drawn yet">
         {drawnHere.length ? <>
@@ -326,7 +344,7 @@ export function BuildPanel({ doc, run, onRefresh }: { doc: StoryboardDoc; run: L
  * How the look draws the things a scene shows: those its beats put the eye on and those carried over from the scene
  * before, each with when it is in focus. The director writes them once for the whole video; every scene reuses them.
  */
-function Depictions({ n, doc, look, index, onChange }: { n?: number; doc: StoryboardDoc; look: Look2D; index: number; onChange?(thing: string): void }) {
+function Depictions({ n, doc, look, index, onChange, onExplore }: { n?: number; doc: StoryboardDoc; look: Look2D; index: number; onChange?(thing: string): void; onExplore?(thing: string): void }) {
   const [all, setAll] = useUIState(doc.id, 'animatic-depictions-all', false);
   const d = look.direction;
   if (!d) return null;
@@ -345,7 +363,8 @@ function Depictions({ n, doc, look, index, onChange }: { n?: number; doc: Storyb
       {shown.map(v => {
         const at = focus(v.entity);
         return <li key={v.entity} className="entity-cell">
-          <div className="field-label">{name(v.entity)}{onChange && <button type="button" className="quiet entity-change" onClick={() => onChange(v.entity)}>{tr('Change in the look…')}</button>}</div>
+          <div className="field-label">{name(v.entity)}{onChange && <button type="button" className="quiet entity-change" onClick={() => onChange(v.entity)}>{tr('Change in the look…')}</button>}
+            {onExplore && <button type="button" className="quiet entity-change" onClick={() => onExplore(v.entity)} title={tr('See a few genuinely different ways to picture it, drawn side by side, before changing it')}>{tr('Explore…')}</button>}</div>
           <Chips items={[<Colored text={v.depiction} />]} />
           {!!v.states && !!Object.keys(v.states).length && <Chips label="States" items={Object.entries(v.states).map(([state, how]) => <><span className="state-name">{state}</span> <Colored text={how} /></>)} />}
           {(!!at.length || carried.has(v.entity)) && <div className="entity-scenes">
@@ -367,17 +386,34 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
   const { job, last, start, cancel } = run;
   const scene = doc.scenes[index];
   /** The earlier drawing picked to put back, for the scene it was picked on. */
-  const [putBack, setPutBack] = useUIState(doc.id, `look-restore.${doc.look2d}.${scene.id}`, 0, v => Number.isInteger(v) && v >= 0);
-  const [direction, setDirection] = useUIState(doc.id, `look-scene-direction.${doc.look2d}.${scene.id}`, '');
-  const [restageNote, setRestageNote] = useUIState(doc.id, `look-scene-restage.${doc.look2d}.${scene.id}`, '');
+  // The look this scene is drawn in: its own, else the video's.
+  const sceneLook = sceneLookOf(doc, scene.id)?.id ?? doc.look2d;
+  const [putBack, setPutBack] = useUIState(doc.id, `look-restore.${sceneLook}.${scene.id}`, 0, v => Number.isInteger(v) && v >= 0);
+  const [direction, setDirection] = useUIState(doc.id, `look-scene-direction.${sceneLook}.${scene.id}`, '');
+  const [restageNote, setRestageNote] = useUIState(doc.id, `look-scene-restage.${sceneLook}.${scene.id}`, '');
   const [restageTo, setRestageTo] = useUIState<'scene' | 'chapter' | 'end'>(doc.id, 'look-restage-to', 'scene', v => v === 'scene' || v === 'chapter' || v === 'end');
   const [error, setError] = useState('');
   const now = useNow(job?.id);
-  const look = doc.looks2d?.find(l => l.id === doc.look2d);
-  if (!look) return null;
+  const [explore, setExplore] = useState<ExploreAsk | null>(null);
+  /** This scene's explorations, so ideas drawn while the dialog was closed are not lost from sight. */
+  const [explored, setExplored] = useState<Exploration[]>([]);
+  useEffect(() => {
+    if (explore) return;
+    let live = true;
+    exploreApi.status(doc.id).then(s => { if (live) setExplored(s.explorations.filter(e => e.kind === 'scene' && e.scene === scene.id)); }).catch(() => undefined);
+    return () => { live = false; };
+  }, [doc.id, scene.id, explore, job?.id]);
+  const main = doc.looks2d?.find(l => l.id === doc.look2d), look = sceneLookOf(doc, scene.id);
+  if (!main || !look) return null;
 
   const here = look.scenes[scene.id];
-  const before = index > 0 ? look.scenes[doc.scenes[index - 1].id] : undefined;
+  // The scene before as the video plays it: drawn in its own look, which may be another.
+  const prevLook = index > 0 ? sceneLookOf(doc, doc.scenes[index - 1].id) : undefined;
+  const before = index > 0 ? prevLook?.scenes[doc.scenes[index - 1].id] : undefined, across = !!prevLook && prevLook.id !== look.id;
+  // Looks a scene can be drawn in on its own: the board's canvas looks.
+  const choices = (doc.looks2d ?? []).filter(l => !l.graph && !!l.style.trim() || l.id === main.id);
+  // A library look new to the video is tried from the + on the look rail beside the player.
+  const setLook = (value: string) => run2d(async () => { await look2dApi.sceneLook(doc.id, scene.id, value === main.id ? null : value); onRefresh(); });
   const earlier = here ? earlierDrawings(here) : [];
   const back = Math.min(putBack, Math.max(0, earlier.length - 1));
   const run2d = async (work: () => Promise<unknown>) => {
@@ -407,6 +443,23 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
       : last && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}</p>}
     {error && <p className="error">{error}</p>}
     <div className="points-grid one">
+      {choices.length > 1 && <Cell label="Look" tip="The look this scene is drawn, played and exported in. Another of this video's 2D looks makes it a scene in a look of its own; a look from the library is tried on this scene with the + beside the player. Connecting it to the scenes around it makes each cut a move from one look into the other.">
+        <select aria-label={`${tr('Look of scene')} ${pad2(index + 1)}`} value={look.id} disabled={!!job} onChange={e => setLook(e.target.value)}>
+          <optgroup label={tr('This video\'s looks')}>
+            {choices.map(l => <option key={l.id} value={l.id}>{l.name}{l.library ? ` ${l.library.version}` : ''}{l.id === main.id ? tr(' (the video\'s look)') : ''}{l.scenes[scene.id] ? '' : tr(' · not drawn yet')}</option>)}
+          </optgroup>
+        </select>
+        {look.id !== main.id && <p className="hint">{here ? tr('Drawn in its own look.') : tr('Not drawn in this look yet: it plays as the video\'s look has it until you draw it below.')}</p>}
+      </Cell>}
+      {!look.graph && <Cell label="Explore" tip="A few genuinely different ways to stage this scene, each free to picture its things its own way, drawn side by side. Using one makes it the scene's drawing; the rest of the video is unchanged.">
+        {look.freeScenes?.includes(scene.id) && <Chips items={[tr('Pictures its things its own way')]} />}
+        {(() => {
+          const last = explored.find(e => e.look === look.id), ready = last ? last.options.filter(o => o.code).length : 0;
+          return last && ready > 0 && !last.picked && <p className="hint">{ready} {tr('ideas from')} {when(last.at)} {tr('are waiting: open them to compare and use one.')}</p>;
+        })()}
+        <div className="actions"><button className={explored.some(e => e.look === look.id && !e.picked && e.options.some(o => o.code)) ? 'go' : 'quiet'} disabled={!!job} onClick={() => setExplore({ kind: 'scene', scene: scene.id })}>
+          {explored.some(e => e.look === look.id) ? tr('Open explorations…') : tr('Explore stagings…')}</button></div>
+      </Cell>}
       <Cell label="Redraw" tip="Draw this scene again in the look. Optional instructions for this scene only; each scene keeps its own draft.">
         <textarea rows={2} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} aria-label={tr('What to ask of this scene')} placeholder={tr('Optional. e.g. Hold the formula on its paper card for longer.')} />
         <EngineNote choice={choice} />
@@ -421,10 +474,10 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
         <EngineNote choice={choice} />
         <div className="actions"><button className="go" disabled={!!job || !choice.ready} onClick={restage}>{restageIds.length === 1 ? `${tr('Re-stage scene')} ${pad2(index + 1)}` : `${tr('Re-stage')} ${restageIds.length} ${tr('scenes')}`}</button></div>
       </Cell>}
-      <Cell label={index ? `${tr('Cut from scene')} ${pad2(index)}` : tr('Opening')} tip="Redraws the start of this scene so shared objects continue from the scene before. Both scenes must be drawn first; a model call."
+      <Cell label={index ? `${tr('Cut from scene')} ${pad2(index)}` : tr('Opening')} tip="Redraws the start of this scene so shared objects continue from the scene before. Both scenes must be drawn first; a model call. When the scene before is in another look, its opening becomes a move from that look into this one."
         empty={index ? 'Draw this scene and the one before to connect them.' : 'The first scene has no cut before it.'}>
         {here && before ? <>
-          <Chips items={[here.connected ? tr('Connected') : tr('Not connected')]} />
+          <Chips items={[here.connected ? tr('Connected') : tr('Not connected'), ...(across ? [`${prevLook!.name} → ${look.name}`] : [])]} />
           <div className="actions"><button className="quiet" disabled={!!job || !choice.ready} onClick={connect}>{here.connected ? tr('Connect it again') : `${tr('Connect to scene')} ${pad2(index)}`}</button></div>
         </> : undefined}
       </Cell>
@@ -442,6 +495,7 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
         </> : undefined}
       </Cell>
     </div>
+    {explore && <ExploreDialog doc={doc} look={look} run={run} ask={explore} onClose={() => setExplore(null)} onPicked={() => onRefresh()} />}
   </div>;
 }
 
@@ -623,12 +677,12 @@ export function SceneComments({ doc, index, run, onPatch, onSeek }: {
               <a href={noteImageUrl(newImage)} target="_blank" rel="noreferrer" title={tr('Open full image')}>
                 <img src={noteImageUrl(newImage)} alt={tr('Attached reference')} />
               </a>
-              <button type="button" className="comment-remove-attach" aria-label={tr('Remove image')} title={tr('Remove image')} onClick={() => setNewImage(null)}>×</button>
+              <button type="button" className="comment-remove-attach" aria-label={tr('Remove image')} title={tr('Remove image')} onClick={() => setNewImage(null)}><X className="glyph" /></button>
             </div>
           ) : (
             <div className="comment-attach-bar">
               <button type="button" className="quiet comment-attach-btn" onClick={() => newFileInputRef.current?.click()} title={tr('Attach image from computer (or paste with Cmd+V / Ctrl+V)')}>
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 12V4a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1zM3 2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm4.5 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm5.5 4.5l-3.5-4.5-2.5 3-1.5-1.5L4 12h9z"/></svg>
+                <ImagePlus />
                 {tr('Attach image')}
               </button>
               <span className="comment-attach-tip">{tr('or paste (Ctrl/Cmd+V)')}</span>
@@ -674,12 +728,12 @@ export function SceneComments({ doc, index, run, onPatch, onSeek }: {
                   <a href={noteImageUrl(editing.image)} target="_blank" rel="noreferrer" title={tr('Open full image')}>
                     <img src={noteImageUrl(editing.image)} alt={tr('Attached reference')} />
                   </a>
-                  <button type="button" className="comment-remove-attach" aria-label={tr('Remove image')} title={tr('Remove image')} onClick={() => setEditing(prev => prev ? ({ ...prev, image: null }) : null)}>×</button>
+                  <button type="button" className="comment-remove-attach" aria-label={tr('Remove image')} title={tr('Remove image')} onClick={() => setEditing(prev => prev ? ({ ...prev, image: null }) : null)}><X className="glyph" /></button>
                 </div>
               ) : (
                 <div className="comment-attach-bar">
                   <button type="button" className="quiet comment-attach-btn" onClick={() => editFileInputRef.current?.click()} title={tr('Attach image from computer (or paste with Cmd+V / Ctrl+V)')}>
-                    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 12V4a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1zM3 2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm4.5 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm5.5 4.5l-3.5-4.5-2.5 3-1.5-1.5L4 12h9z"/></svg>
+                    <ImagePlus />
                     {tr('Attach image')}
                   </button>
                   <span className="comment-attach-tip">{tr('or paste (Ctrl/Cmd+V)')}</span>
@@ -759,25 +813,34 @@ interface SceneProps {
   onBuild(): void;
   /** The board as the server saved it, after a drawing was put back. */
   onReplace(doc: StoryboardDoc): void;
+  /** The scene's Comments and Build panels, docked beside the player, and closing whichever is open. */
+  dock?: ReactNode;
+  onCloseDock?(): void;
+  /** Taking up another scene, for the player to play on into the next one drawn. */
+  onSelect?(index: number): void;
 }
 
 /** The visual direction of a scene, a button each by its player; its content opens beside the video. */
 const DIRECTION_ITEMS = [
-  { id: 'view', label: 'View', tip: 'The kind of view, and why it serves the scene\'s purpose', icon: <><path d="M1.5 10S4.5 4.5 10 4.5 18.5 10 18.5 10 15.5 15.5 10 15.5 1.5 10 1.5 10Z" /><circle cx="10" cy="10" r="2.5" /></> },
-  { id: 'composition', label: 'Composition', tip: 'Where things sit in the frame', icon: <><rect x="3" y="3" width="14" height="14" rx="1.5" /><path d="M3 8h14M8 8v9" /></> },
-  { id: 'camera', label: 'Camera', tip: 'How the camera holds, pushes in, pulls out or pans', icon: <><path d="M3 6.5h3l1.5-2h5l1.5 2h3v9H3Z" /><circle cx="10" cy="11" r="2.8" /></> },
-  { id: 'opens', label: 'Opens on', tip: 'What is on screen as the scene starts; plays from its start', icon: <path d="M5 4v12M15 4 8 10l7 6Z" /> },
-  { id: 'closes', label: 'Closes on', tip: 'What is on screen as the scene ends; shows its last moment', icon: <path d="M15 4v12M5 4l7 6-7 6Z" /> },
-  { id: 'carries', label: 'Carries over', tip: 'What continues across the cut from the scene before, in the same place and state', icon: <path d="M2.5 10h10M9 6.5l3.5 3.5L9 13.5M16.5 4v12" /> },
+  { id: 'view', label: 'View', tip: 'The kind of view, and why it serves the scene\'s purpose', icon: Eye },
+  { id: 'composition', label: 'Composition', tip: 'Where things sit in the frame', icon: LayoutPanelLeft },
+  { id: 'camera', label: 'Camera', tip: 'How the camera holds, pushes in, pulls out or pans', icon: Camera },
+  { id: 'opens', label: 'Opens on', tip: 'What is on screen as the scene starts; plays from its start', icon: SkipBack },
+  { id: 'closes', label: 'Closes on', tip: 'What is on screen as the scene ends; shows its last moment', icon: SkipForward },
+  { id: 'carries', label: 'Carries over', tip: 'What continues across the cut from the scene before, in the same place and state', icon: ArrowRightToLine },
 ] as const;
-type Aside = { kind: typeof DIRECTION_ITEMS[number]['id'] } | { kind: 'beat'; beat: number };
+type Aside = { kind: typeof DIRECTION_ITEMS[number]['id'] } | { kind: 'beat'; beat: number } | { kind: 'try' };
 
 /**
  * A drawing older than its scene: an icon whose tooltip says which of the scene's fields changed since it was drawn,
  * with the changes themselves, before and after, a click away. A drawing that kept what it was drawn for is compared
  * with the scene now; an older one has only the revision log, which does not log retiming by the voice-over.
  */
-function StaleBadge({ doc, sceneId, since, drawnFor }: { doc: StoryboardDoc; sceneId: string; since: number; drawnFor?: Record<string, unknown> }) {
+/**
+ * A drawing changed in the plan since: what changed on hover, all of it on click. With `label`, it is the scene's status
+ * pill itself (as the header shows it); without, a warning icon.
+ */
+function StaleBadge({ doc, sceneId, since, drawnFor, label, tone }: { doc: StoryboardDoc; sceneId: string; since: number; drawnFor?: Record<string, unknown>; label?: string; tone?: string }) {
   const [log, setLog] = useState<RevisionLog | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const revision = doc.review?.revision ?? 0;
@@ -790,9 +853,11 @@ function StaleBadge({ doc, sceneId, since, drawnFor }: { doc: StoryboardDoc; sce
   const fields = [...new Set(changes.map(x => x.c.field))];
   const close = () => dialog.current?.close();
   return <span className="look-chip stale-badge">
-    <button type="button" className="toolbar-icon warn" aria-label={tr('Changed since it was drawn')} aria-describedby="stale-tip" onClick={() => dialog.current?.showModal()}>
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18 17H2Z" /><path d="M10 8v4M10 14.5h.01" /></svg>
-    </button>
+    {label
+      ? <button type="button" className={`status-pill ${tone ?? 'warning'}`} aria-describedby="stale-tip" onClick={() => dialog.current?.showModal()}>{label}</button>
+      : <button type="button" className="toolbar-icon warn" aria-label={tr('Changed since it was drawn')} aria-describedby="stale-tip" onClick={() => dialog.current?.showModal()}>
+        <TriangleAlert />
+      </button>}
     <span className="look-chip-tip" role="tooltip" id="stale-tip">
       <strong>{tr('Changed since it was drawn')}</strong>
       <span>{fields.length ? `${tr('Since it was drawn, the scene’s')} ${fields.join(', ')} ${tr('changed')}.` : tr('The scene changed after this drawing, but this drawing is older than the record of what changed: the revision log has nothing, and retiming by the voice-over is not logged.')} {tr('Redraw it with Build scene.')}</span>
@@ -801,7 +866,7 @@ function StaleBadge({ doc, sceneId, since, drawnFor }: { doc: StoryboardDoc; sce
     <dialog ref={dialog} className="sb-modal" aria-labelledby="stale-h" onClick={e => { if (e.target === e.currentTarget) close(); }}>
       <div className="sb-modal-head">
         <div><p className="scene-block-label">{tr('Changed since it was drawn')} · {when(since)}</p><h2 id="stale-h">{fields.length ? fields.join(', ') : tr('What changed')}</h2></div>
-        <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} onClick={close}>×</button>
+        <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} onClick={close}><X className="glyph" /></button>
       </div>
       {changes.length ? changes.map(({ r, c }, i) => <div key={i} className="stale-change">{r && <p className="scene-subtle">r{r.n} · {when(r.at)}{r.note ? ` · “${r.note}”` : ''}</p>}<Change c={c} scene={tr('This scene')} /></div>)
         : <p className="brief-empty">{tr('This drawing is older than the record of what changed: the revision log has nothing on this scene since, and retiming by the voice-over is not logged. Drawings made from now on keep what they were drawn for, so this shows exactly what changed.')}</p>}
@@ -875,7 +940,7 @@ function BeatPlan({ doc, index, beat, staging, building, onBuild, onPatch, onCom
 }
 
 /** Selected scene: one scene in the look, its visual direction around its player; building it and its comments are side panels. */
-export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace }: SceneProps) {
+export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace, dock, onCloseDock, onSelect }: SceneProps) {
   const choice = useEngine({ tools: false });
   const { job, start } = run;
   const [error, setError] = useState('');
@@ -885,10 +950,39 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
   /** What the preview renders with: the Canvas drawing, or (experimental) its WebGL rerender beside it. */
   const [renderer, setRenderer] = useUIState<'canvas' | 'webgl'>(doc.id, 'animatic-preview-renderer', 'canvas', v => v === 'canvas' || v === 'webgl');
   const [aside, setAside] = useState<Aside | null>(null);
+  // One panel beside the player at a time: a beat or direction item, or the docked Comments or Build.
+  const docked = commenting || building;
+  useEffect(() => { if (docked) setAside(null); }, [docked]);
+  useEffect(() => { if (aside) onCloseDock?.(); }, [aside]);
+  /** Every panel beside the player is as wide as the last one was dragged to. */
+  const [dockWidth, setDockWidth] = useUIState(doc.id, 'stage-aside-width', 340, v => typeof v === 'number' && v >= 260);
+  const [dragWidth, setDragWidth] = useState<number | null>(null);
+  const resize = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const from = e.clientX, start = dockWidth, most = Math.max(320, (e.currentTarget.parentElement?.clientWidth ?? 1200) * 0.6);
+    let w = start;
+    const move = (m: PointerEvent) => { w = Math.round(Math.min(most, Math.max(260, start + from - m.clientX))); setDragWidth(w); };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      document.body.classList.remove('resizing-x');
+      setDragWidth(null);
+      setDockWidth(w);
+    };
+    document.body.classList.add('resizing-x');
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  /** The visual direction's items, in a dropdown beside Build scene. */
+  const directionMenu = useRef<HTMLDetailsElement>(null);
+  /** The scene's other options (the experimental WebGL preview), in a menu of their own. */
+  const moreMenu = useRef<HTMLDetailsElement>(null);
   const [seek, setSeek] = useState<{ at: number; k: number } | null>(null);
   useEffect(() => { if (seekTo) setSeek(seekTo); }, [seekTo?.k]);
   const jump = (at: number) => setSeek(p => ({ at, k: (p?.k ?? 0) + 1 + (seekTo?.k ?? 0) }));
-  const look = doc.looks2d?.find(l => l.id === doc.look2d);
+  // The scene's own look where it has one: its drawing, runs and direction are that look's.
+  const look = sceneLookOf(doc, scene.id);
   const status = look ? lookSceneStatuses(doc, run)?.[index] : undefined;
   const chapter = doc.chapters.findIndex(c => c.id === scene.chapter);
   const beats = beatsOf(scene);
@@ -896,6 +990,12 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
   useEffect(() => { setAside(a => a?.kind === 'beat' ? null : a); }, [scene.id]);
 
   if (!look) return null;
+  /** The scene drawn again in the look it plays in, from the rail: the drawing replaced is kept to put back. */
+  /** Quick: one call, straight on the look's style; else staged by the director first where it has no staging. */
+  const redraw = async (quick: boolean) => {
+    setError('');
+    try { await start({ look: look.id, scenes: [scene.id], ...framesFor(doc, look.staging, [scene.id]), ...engineOf(choice), ...(quick && { quick: true }) }); } catch (e) { setError((e as Error).message); }
+  };
   const notes = sceneNotes(doc, index), openCount = notes.filter(n => !n.done).length, declinedCount = notes.filter(n => noteState(n) === 'declined').length;
   const style = { '--cat': doc.categories[scene.category]?.color } as CSSProperties;
   const here = look.scenes[scene.id], stale = !!here && changedSinceDrawn(scene, here.hash, here.code);
@@ -906,8 +1006,12 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
     try { onReplace(await look2dApi.restore(doc.id, look.id, scene.id, undo)); } catch (e) { setError((e as Error).message); } finally { setPuttingBack(false); }
   };
   const failed = (job?.look === look.id ? job.failed : look.failed ?? []).find(f => f.scene === scene.id)?.error;
-  const x = look.direction?.scenes[scene.id];
-  const prev = index > 0 ? doc.scenes[index - 1] : undefined, prevX = prev && look.direction?.scenes[prev.id];
+  // The scene's staging: its own look's, else (a look tried quickly, with no direction) the video's look's, so the
+  // direction tools over the player stay.
+  const main = doc.looks2d?.find(l => l.id === doc.look2d);
+  const directionOf = (id: string) => sceneLookOf(doc, id)?.direction?.scenes[id] ?? main?.direction?.scenes[id];
+  const x = directionOf(scene.id);
+  const prev = index > 0 ? doc.scenes[index - 1] : undefined, prevX = prev && directionOf(prev.id);
   const name = (id: string) => doc.entities?.find(e => e.id === id)?.name ?? id;
   // The WebGL rerender is real 3D: off with the 3D features, the Canvas drawing only.
   const webgl = renderer === 'webgl' && show3d();
@@ -917,9 +1021,10 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
     if (kind === 'opens' || kind === 'carries') jump(scene.start);
     if (kind === 'closes') jump(scene.end - 0.05);
   };
-  const item = aside && aside.kind !== 'beat' ? DIRECTION_ITEMS.find(i => i.id === aside.kind) : undefined;
+  const item = aside && aside.kind !== 'beat' && aside.kind !== 'try' ? DIRECTION_ITEMS.find(i => i.id === aside.kind) : undefined;
 
-  const asideBody = !aside ? null : aside.kind === 'beat'
+  const asideBody = !aside ? null : aside.kind === 'try' ? <TryLookPanel doc={doc} index={index} run={run} />
+    : aside.kind === 'beat'
     ? <BeatPlan key={`${scene.id}-${aside.beat}`} doc={doc} index={index} beat={aside.beat} staging={x?.beats[aside.beat]} building={building} onBuild={onBuild} onPatch={onPatch} onComments={onComments} />
     : !x ? <p className="brief-empty">{tr('No visual direction has been written for this scene yet.')}</p>
     : aside.kind === 'view' ? <><p className="aside-lead">{x.view}</p><p className="aside-text"><Colored text={x.why} /></p></>
@@ -934,44 +1039,86 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
       <div className="field-label"><Tip label="This scene opens on" tip="This scene's first frame, playing in the player" /></div><p className="aside-text"><Colored text={x.opens} /></p>
     </>;
 
+  const asideName = aside?.kind === 'try' ? tr('Try a look on this scene') : item ? tr(item.label) : tr('Beat');
+  const asidePanel = aside && <aside className="stage-aside" aria-label={asideName}>
+    <div className="stage-aside-head">
+      <p className="field-label">{item ? <Tip label={item.label} tip={item.tip} /> : asideName}</p>
+      <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} onClick={() => setAside(null)}><X className="glyph" /></button>
+    </div>
+    {asideBody}
+  </aside>;
   return <div className="scene-review sections animatic-scene stage-layout" style={style}>
-    <div className="scene-review-head">
-      <div><p className="scene-eyebrow">{tr('Scene')} {pad2(index + 1)} · {doc.categories[scene.category]?.label}</p><h2>{scene.title}</h2>
-        <p className="scene-meta">{chapter >= 0 ? `${tr('Chapter')} ${chapter + 1} · ${doc.chapters[chapter].title} · ` : ''}{timecode(scene.start)}–{timecode(scene.end)} · {durationOf(scene).toFixed(1)} s</p></div>
+    <div className="scene-review-head one-line">
+      {/* One line, so the player gets the height: the scene's number and title, then where it sits and how long it runs. */}
+      {(() => {
+        const meta = [doc.categories[scene.category]?.label, chapter >= 0 ? `${tr('Chapter')} ${chapter + 1} · ${doc.chapters[chapter].title}` : '', `${timecode(scene.start)}–${timecode(scene.end)}`, `${durationOf(scene).toFixed(1)} s`].filter(Boolean).join(' · ');
+        return <div className="scene-head-line" title={`${tr('Scene')} ${pad2(index + 1)} · ${scene.title}\n${meta}`}>
+          <h2><span className="scene-head-n" style={{ color: 'var(--cat, var(--cyan))' }}>{pad2(index + 1)}</span> {scene.title}</h2>
+          <span className="scene-meta">{meta}</span>
+        </div>;
+      })()}
       <div className="scene-head-status">
-        {status && <span className={`status-pill ${status.tone}`} title={status.label}>{status.label}</span>}
+        {/* Changed since drawn: the status pill says so, and shows what changed. */}
+        {status && (stale
+          ? <StaleBadge doc={doc} sceneId={scene.id} since={here.at} drawnFor={here.drawnFor} label={status.label} tone={status.tone} />
+          : <span className={`status-pill ${status.tone}`} title={status.label}>{status.label}</span>)}
         {review && <button type="button" className={`status-pill ${review.stale ? 'muted' : review.issues ? 'warning' : 'ready'}`} onClick={onOpenReview}
-          title={tr('Open Codex review')}>{tr('Codex')} · {review.stale ? tr('out of date') : review.issues ? `${review.issues} ${review.issues === 1 ? tr('issue') : tr('issues')}` : tr('no issues')}</button>}
-        <PanelToggle panel="scene-comments-panel" open={commenting} onToggle={() => onComments()} label={tr('Comments')}
-          icon={<path d="M4.25 3.75h11.5a1.5 1.5 0 0 1 1.5 1.5v7.25a1.5 1.5 0 0 1-1.5 1.5H9l-4.25 3v-3H4.25a1.5 1.5 0 0 1-1.5-1.5V5.25a1.5 1.5 0 0 1 1.5-1.5Z" />}
+          title={tr('Open the review')}>{tr('Review')} · {review.stale ? tr('out of date') : review.issues ? `${review.issues} ${review.issues === 1 ? tr('issue') : tr('issues')}` : tr('no issues')}</button>}
+        {x && !webgl && <details className="dropdown direction-menu" ref={directionMenu}>
+          <summary className="panel-toggle head-icon" aria-label={item ? `${tr('Direction')}: ${tr(item.label)}` : tr('Direction')} data-tooltip={item ? `${tr('Direction')}: ${tr(item.label)}` : tr('Direction')}>
+            <Eye />
+            <ChevronDown className="chev" />
+          </summary>
+          <div className="direction-menu-panel" role="menu" aria-label={tr('Visual direction')}>
+            {DIRECTION_ITEMS.map(i => <button key={i.id} type="button" role="menuitemradio" className="direction-tool" aria-checked={aside?.kind === i.id} aria-pressed={aside?.kind === i.id} title={tr(i.tip)}
+              onClick={() => { open(i.id); directionMenu.current?.removeAttribute('open'); }}>
+              <i.icon />{tr(i.label)}{i.id === 'carries' && !!x.carries?.length && <span className="sec-count">{x.carries.length}</span>}
+            </button>)}
+          </div>
+        </details>}
+        {show3d() && <details className="dropdown direction-menu scene-more" ref={moreMenu}>
+          <summary className="panel-toggle head-icon" aria-label={tr('More')} data-tooltip={webgl ? tr('More · WebGL preview on') : tr('More')}>
+            <Ellipsis />
+            {webgl && <span className="badge">{tr('WebGL')}</span>}
+          </summary>
+          <div className="direction-menu-panel" role="menu" aria-label={tr('More')}>
+            <button type="button" role="menuitemcheckbox" className="direction-tool" aria-checked={webgl} aria-pressed={webgl}
+              title={tr('Experimental: the scene rerendered in real 3D beside its Canvas drawing; every rerender is kept')}
+              onClick={() => { setRenderer(webgl ? 'canvas' : 'webgl'); moreMenu.current?.removeAttribute('open'); }}>
+              <span className="menu-check" aria-hidden="true">{webgl && <Check />}</span>{tr('WebGL preview')} <span className="badge">{tr('Experimental')}</span>
+            </button>
+          </div>
+        </details>}
+        <PanelToggle iconOnly panel="scene-comments-panel" open={commenting} onToggle={() => onComments()} label={tr('Comments')}
+          icon={<MessageSquare />}
           count={openCount} countTitle={declinedCount ? `${declinedCount} ${tr('not applied')}` : tr('Open comments')} />
         {undoTo && <button type="button" className="toolbar-icon action" disabled={!!job || puttingBack} onClick={putBack} aria-label={tr('Put back the previous drawing')}
           title={`${tr('Put back the previous drawing')}${undoTo.at ? ` · ${when(undoTo.at)}` : ''}. ${tr('The drawing now is kept with the earlier ones, to put back in turn')}`}>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 4 8l3.5 3.5" /><path d="M4 8h8.5a4.5 4.5 0 0 1 0 9H9" /></svg>
+          <Undo2 />
         </button>}
-        <PanelToggle panel="scene-build-panel" open={building} onToggle={onBuild} label={`${tr('Build scene')} ${pad2(index + 1)}`} icon={BUILD_ICON}
+        <PanelToggle iconOnly panel="scene-build-panel" open={building} onToggle={onBuild} label={`${tr('Build scene')} ${pad2(index + 1)}`} icon={BUILD_ICON}
           busy={!!job?.drawing.includes(scene.id)} busyTitle={tr('Building…')} />
       </div>
     </div>
 
-    <div className={`scene-stage${aside ? ' with-aside' : ''}`}>
+    <div className={`scene-stage with-rail${(aside || docked) && webgl ? ' with-aside' : ''}`} style={{ '--aside-w': `${dragWidth ?? dockWidth}px` } as CSSProperties}>
+      {webgl && <LookRail doc={doc} index={index} jobs={run.jobs} onReplace={onReplace} trying={aside?.kind === 'try'} onTry={() => setAside(a => a?.kind === 'try' ? null : { kind: 'try' })}
+              drawing={run.jobs.some(j => j.look === look.id && j.scenes.includes(scene.id) && !j.done.includes(scene.id))}
+              redrawBlocked={run.jobs.some(j => j.look === look.id) ? tr('This look is being drawn already: wait for it') : run.jobs.some(j => j.kind !== 'try' && j.kind !== 'draw') ? tr('Another 2D run is going: wait for it') : !choice.ready ? tr('Pick an engine in the top bar') : undefined} onRedraw={redraw} />}
       <div className="stage-main">
-        <div className="stage-tools">
-          {x && !webgl && <div className="direction-tools" role="toolbar" aria-label={tr('Visual direction')}>
-            {DIRECTION_ITEMS.map(i => <button key={i.id} type="button" className="direction-tool" aria-pressed={aside?.kind === i.id} title={tr(i.tip)} onClick={() => open(i.id)}>
-              <svg viewBox="0 0 20 20" aria-hidden="true">{i.icon}</svg>{tr(i.label)}{i.id === 'carries' && !!x.carries?.length && <span className="sec-count">{x.carries.length}</span>}
-            </button>)}
-          </div>}
-          <span className="spacer" />
-          {stale && <StaleBadge doc={doc} sceneId={scene.id} since={here.at} drawnFor={here.drawnFor} />}
-          {show3d() && <div className="seg-btns" role="radiogroup" aria-label={tr('Renderer')}>
-            <button type="button" role="radio" aria-checked={!webgl} onClick={() => setRenderer('canvas')}>{tr('Canvas')}</button>
-            <button type="button" role="radio" aria-checked={webgl} onClick={() => setRenderer('webgl')} title={tr('Experimental: the scene rerendered in real 3D beside its Canvas drawing; every rerender is kept')}>{tr('WebGL')}</button>
-          </div>}
-        </div>
         {webgl ? <div className="stage-scroll"><WebglPreview doc={doc} look={look} scene={scene.id} busy={!!job} /></div>
           : <ScenePlayer doc={doc} index={index} look={look} voiceSrc={voiceSrc} onPatch={onPatch} onCommented={() => onComments(true)} seekTo={seek}
             beats={beats.map(([at, label]) => ({ at, label }))} selectedBeat={aside?.kind === 'beat' ? aside.beat : undefined} onBeat={k => setAside({ kind: 'beat', beat: k })}
+            rail={<LookRail doc={doc} index={index} jobs={run.jobs} onReplace={onReplace} trying={aside?.kind === 'try'} onTry={() => setAside(a => a?.kind === 'try' ? null : { kind: 'try' })}
+              drawing={run.jobs.some(j => j.look === look.id && j.scenes.includes(scene.id) && !j.done.includes(scene.id))}
+              redrawBlocked={run.jobs.some(j => j.look === look.id) ? tr('This look is being drawn already: wait for it') : run.jobs.some(j => j.kind !== 'try' && j.kind !== 'draw') ? tr('Another 2D run is going: wait for it') : !choice.ready ? tr('Pick an engine in the top bar') : undefined} onRedraw={redraw} />} aside={<>{(aside || docked) && <div className="aside-resize" role="separator" aria-orientation="vertical" aria-label={tr('Resize the panel')} title={tr('Drag to resize')} onPointerDown={resize} />}{asidePanel}{dock}</>}
+            onEnd={() => {
+              // On into the next scene drawn, past the ones not drawn yet; the video's end stops it.
+              const next = doc.scenes.findIndex((x, i) => i > index && !!sceneLookOf(doc, x.id)?.scenes[x.id]);
+              if (next < 0 || !onSelect) return false;
+              onSelect(next);
+              return true;
+            }}
             rendering={!!job && job.look === look.id && job.scenes.includes(scene.id) && !job.done.includes(scene.id)}
             renderBlocked={job ? tr('Another 2D run is going: wait for it') : !choice.ready ? tr('Pick an engine in the top bar') : undefined}
             onRender={async () => {
@@ -982,21 +1129,194 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
         {failed && <p className="error">{failed}</p>}
         {!!declinedCount && <p className="note-declined-line" role="status"><b>{declinedCount} {declinedCount === 1 ? tr('comment was not applied') : tr('comments were not applied')}</b> {tr('— the last 2D run said why.')} <button type="button" className="link" onClick={() => onComments(true)}>{tr('See why')}</button></p>}
       </div>
-      {aside && <aside className="stage-aside" aria-label={item ? tr(item.label) : tr('Beat')}>
-        <div className="stage-aside-head">
-          <p className="field-label">{item ? <Tip label={item.label} tip={item.tip} /> : tr('Beat')}</p>
-          <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} onClick={() => setAside(null)}>×</button>
-        </div>
-        {asideBody}
-      </aside>}
+      {webgl && asidePanel}
+      {webgl && dock}
     </div>
   </div>;
+}
+
+/** A tile's side, in CSS pixels; it is drawn at twice that. */
+const TILE = 64;
+
+/**
+ * One look's tile: the scene at its card moment in that look, cropped square; a look that has not drawn the scene
+ * shows a scene it has drawn, dimmed, so its look still reads.
+ */
+function LookTile({ doc, look, index }: { doc: StoryboardDoc; look: Look2D; index: number }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const here = doc.scenes[index], drawnAt = look.scenes[here.id] ? index : doc.scenes.findIndex(s => look.scenes[s.id]);
+  const shown = useMemo(() => drawnAt >= 0 ? drawnInLook(doc, look) : null, [doc, look, drawnAt]);
+  const code = drawnAt >= 0 ? look.scenes[doc.scenes[drawnAt].id]?.code : '';
+  useEffect(() => {
+    const el = canvas.current, c = el?.getContext('2d');
+    if (!el || !c) return;
+    let live = true;
+    const paint = () => {
+      if (!live) return;
+      const side = TILE * 2;
+      c.clearRect(0, 0, side, side);
+      if (!shown || drawnAt < 0) return;
+      // The 16:9 frame at the tile's height, its middle kept.
+      const w = Math.round(side * FRAME_W / FRAME_H), off = document.createElement('canvas');
+      off.width = w; off.height = side;
+      const o = off.getContext('2d');
+      if (!o) return;
+      try { drawSketch(o, shown, drawnAt, doc.scenes[drawnAt].thumb ?? 0.7); } catch { return; }
+      c.drawImage(off, (w - side) / 2, 0, side, side, 0, 0, side, side);
+    };
+    // Drawn again once the faces have loaded, so its type is the look's.
+    paint();
+    Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).then(paint, () => undefined);
+    return () => { live = false; };
+  }, [shown, drawnAt, code]);
+  return <canvas ref={canvas} width={TILE * 2} height={TILE * 2} className={drawnAt === index ? '' : 'elsewhere'} aria-hidden="true" />;
+}
+
+/**
+ * Beside the player: the looks this scene can be drawn in, as small tiles of it in each. Clicking one plays the scene in
+ * that look at once; one that has not drawn it plays it as the video's look has it until it is drawn there (Build scene).
+ */
+function LookRail({ doc, index, jobs, onReplace, trying, onTry, drawing, redrawBlocked, onRedraw }: {
+  doc: StoryboardDoc; index: number; onReplace(doc: StoryboardDoc): void;
+  /** The 2D runs going: the looks they draw this scene in are marked, and every look stays clickable. */
+  jobs: Look2DRun['jobs'];
+  /** The panel to try a library look on this scene: open, and opening or closing it. */
+  trying: boolean; onTry(): void;
+  /** Drawing the scene again in the look it plays in: going now, why it cannot now, and starting it, quick or in full. */
+  drawing: boolean; redrawBlocked?: string; onRedraw(quick: boolean): void;
+}) {
+  const [saving, setSaving] = useState('');
+  /** The redraw menu, open where it shows: beside the rail, which scrolls and so would clip it. */
+  const [menu, setMenu] = useState<{ top: number; left: number } | null>(null);
+  const menuAt = useRef<HTMLDivElement>(null);
+  // The redraw menu closes on a click elsewhere or Escape.
+  useEffect(() => {
+    if (!menu) return;
+    const away = (e: PointerEvent) => { if (!menuAt.current?.contains(e.target as Node)) setMenu(null); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(null); };
+    const close = () => setMenu(null);
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    window.addEventListener('resize', close);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); window.removeEventListener('resize', close); };
+  }, [menu]);
+  const [error, setError] = useState('');
+  const scene = doc.scenes[index], main = doc.looks2d?.find(l => l.id === doc.look2d);
+  const now = sceneLookOf(doc, scene.id) ?? main;
+  // The look a run is drawing this scene in now, and a new try made for it that is not on the board yet.
+  const drawingIn = jobs.filter(j => j.scenes.includes(scene.id) && !j.done.includes(scene.id) && !j.failed.some(f => f.scene === scene.id));
+  const pending = drawingIn.filter(j => !(doc.looks2d ?? []).some(l => l.id === j.look));
+  // Only the looks that have drawn this scene or are drawing it, and the video's look (to go back to) and the one in
+  // use, the video's first.
+  const looks = (doc.looks2d ?? []).filter(l => l.id === main?.id || l.id === now?.id || drawingIn.some(j => j.look === l.id) || (!l.graph && !!l.style.trim() && !!l.scenes[scene.id]))
+    .sort((a, b) => (a.id === main?.id ? -1 : b.id === main?.id ? 1 : 0));
+  if (!main || !now) return null;
+  const pick = async (l: Look2D) => {
+    if (l.id === now.id) return;
+    setError(''); setSaving(l.id);
+    try { onReplace(await look2dApi.sceneLook(doc.id, scene.id, l.id === main.id ? null : l.id)); }
+    catch (e) { setError((e as Error).message); } finally { setSaving(''); }
+  };
+  return <nav className="look-rail" aria-label={`${tr('Look of scene')} ${pad2(index + 1)}`}>
+    <span className="field-label">{tr('Look')}</span>
+    {looks.map(l => {
+      const drawn = !!l.scenes[scene.id], name = `${l.name}${l.library ? ` ${l.library.version}` : ''}`;
+      return <div key={l.id} className="look-rail-item"><button type="button" className={`look-rail-tile${l.id === now.id ? ' on' : ''}${drawn ? '' : ' undrawn'}`} aria-pressed={l.id === now.id}
+        disabled={!!saving} onClick={() => pick(l)}
+        title={`${name}${l.id === main.id ? tr(' (the video\'s look)') : ''}${drawn ? '' : ` · ${tr('not drawn in this scene yet: it plays as the video\'s look has it until you draw it in Build scene')}`}`}>
+        <LookTile doc={doc} look={l} index={index} />
+        <span className="look-rail-name">{l.id === main.id ? '★ ' : ''}{l.name}</span>
+        {drawingIn.some(j => j.look === l.id) ? <span className="look-rail-badge going"><span className="scene-spinner" /> {tr('drawing')}</span>
+          : !drawn && <span className="look-rail-badge">{tr('not drawn')}</span>}
+        {saving === l.id && <span className="look-rail-badge">…</span>}
+      </button>
+      {l.id === now.id && <div className="look-rail-redraw-at" ref={menuAt}>
+        <button type="button" className={`look-rail-redraw${drawing ? ' going' : ''}${menu ? ' on' : ''}`} disabled={!!redrawBlocked || drawing}
+          onClick={e => { const r = e.currentTarget.getBoundingClientRect(); setMenu(m => m ? null : { top: Math.min(r.top, window.innerHeight - 220), left: r.right + 8 }); }}
+          aria-expanded={!!menu} aria-haspopup="menu" title={drawing ? tr('Drawing…') : redrawBlocked ?? `${drawn ? tr('Draw this scene again in') : tr('Draw this scene in')} ${name}`}
+          aria-label={`${drawn ? tr('Draw this scene again in') : tr('Draw this scene in')} ${name}`}><RefreshCw className="glyph" /></button>
+        {menu && <div className="look-rail-menu" style={menu} role="menu" aria-label={`${drawn ? tr('Draw this scene again in') : tr('Draw this scene in')} ${name}`}>
+          <p className="field-label">{drawn ? tr('Draw this scene again in') : tr('Draw this scene in')} {name}</p>
+          <button type="button" role="menuitem" onClick={() => { setMenu(null); onRedraw(true); }}>
+            <b>{tr('Quick')}</b><span>{tr('One call, straight on the look\'s style, from the plan.')}</span></button>
+          <button type="button" role="menuitem" onClick={() => { setMenu(null); onRedraw(false); }}>
+            <b>{tr('With the director')}</b><span>{l.direction?.scenes[scene.id] ? tr('Drawn from the staging the director wrote for it; helpers added for things the style does not draw yet.') : tr('The director stages it first, helpers are added for things the style does not draw yet, then it is drawn: about three calls.')}</span></button>
+          <p className="hint">{tr('The drawing now is kept to put back.')}</p>
+        </div>}
+      </div>}
+      </div>;
+    })}
+    {pending.map(j => <div key={j.id} className="look-rail-tile look-rail-pending" role="status" title={`${j.name}: ${tr('drawing this scene')}`}>
+      <span className="look-rail-plus"><span className="scene-spinner" /></span>
+      <span className="look-rail-name">{j.name}</span>
+    </div>)}
+    <button type="button" className={`look-rail-tile look-rail-add${trying ? ' on' : ''}`} aria-pressed={trying} aria-controls="try-look"
+      title={tr('Try a look from the library on this scene')} aria-label={tr('Try a look from the library on this scene')} onClick={onTry}>
+      <span className="look-rail-plus"><Plus className="glyph" /></span>
+      <span className="look-rail-name">{tr('Try a look')}</span>
+    </button>
+    {error && <p className="error">{error}</p>}
+  </nav>;
+}
+
+/**
+ * The library's looks this video has not drawn in, as a grid: one clicked is tried on this scene alone, quickly (one
+ * call, as the look library draws an example) unless asked in full. The scene plays in it once drawn.
+ */
+function TryLookPanel({ doc, index, run }: { doc: StoryboardDoc; index: number; run: Look2DRun }) {
+  const choice = useEngine({ tools: false });
+  const { jobs, start } = run;
+  const scene = doc.scenes[index];
+  const [library, setLibrary] = useState<LibraryLookSummary[] | null>(null);
+  const [error, setError] = useState('');
+  const [hovered, setHovered] = useState('');
+  const [fullTry, setFullTry] = useUIState(doc.id, 'scene-look-full-try', false);
+  useEffect(() => { libraryApi.list().then(setLibrary).catch(e => setError((e as Error).message)); }, []);
+  // Library looks the video has no canvas card of yet, at the version the library shows.
+  const untried = (library ?? []).filter(l => !(doc.looks2d ?? []).some(t => t.library?.look === l.id && t.library.version === l.version && !t.graph));
+  const tryLook = async (lib: LibraryLookSummary) => {
+    // Quick unless the look has no 2D showcase to draw on, or a full try is asked for.
+    const quick = !fullTry && lib.drawn > 0;
+    if (!confirm(quick
+      ? tr('Quick try of “{name}” {version} on scene {n}: one model call on {engine}, drawing this scene straight on the look\'s own style, as the look library draws an example. The scene plays in it once drawn; everything else stays in the video\'s look.', { name: lib.name, version: lib.version, n: pad2(index + 1), engine: `${choice.engine} ${choice.model}` })
+      : tr('Try “{name}” {version} on scene {n} in full: the visual director stages it and the look gets helpers for this video\'s things, then the scene is drawn (about two model calls, on {engine}). The scene plays in it once drawn; everything else stays in the video\'s look.', { name: lib.name, version: lib.version, n: pad2(index + 1), engine: `${choice.engine} ${choice.model}` }))) return;
+    setError('');
+    try { await start({ scenes: [scene.id], staging: 'free', source: { library: { look: lib.id, version: lib.version } }, forScene: scene.id, ...(quick && { quick: true }), ...engineOf(choice) }); }
+    catch (e) { setError((e as Error).message); }
+  };
+  return <div className="try-look" id="try-look">
+    <p className="hint">{tr('Click a look to draw scene {n} in it. Only this scene changes; the rest stays in the video\'s look.', { n: pad2(index + 1) })}</p>
+    {jobs.some(j => j.scenes.includes(scene.id)) && <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />}
+    {error && <p className="error" role="alert">{error}</p>}
+    {!choice.ready && <p className="hint">{tr('Pick an engine in the top bar to try a library look on this scene.')}</p>}
+    <label className="check" title={tr('Off: a library look is tried quickly, one call, straight on its own style, as the look library draws an example. On: the visual director stages the scene and the look gets helpers for this video\'s things first; slower, and more consistent once more scenes use the look.')}>
+      <input type="checkbox" checked={fullTry} onChange={e => setFullTry(e.target.checked)} /> {tr('Full try (director + helpers)')}
+    </label>
+    {!library && !error && <p className="hint" role="status">{tr('Loading visual styles…')}</p>}
+    {library && !untried.length && <p className="brief-empty">{tr('Every look in the library is in this video already.')}</p>}
+    <div className="try-look-grid" role="list">
+      {untried.map(l => <button key={l.id} type="button" role="listitem" className="look-pick" disabled={!choice.ready || jobs.some(j => j.library?.look === l.id && j.library.version === l.version)} onClick={() => tryLook(l)}
+        title={`${l.name} ${l.version}`} onMouseEnter={() => setHovered(l.id)} onMouseLeave={() => setHovered('')} onFocus={() => setHovered(l.id)} onBlur={() => setHovered('')}>
+        <span className="look-pick-frame"><LookPreview look={l} playing={hovered === l.id} /></span>
+        <span className="look-pick-name">{l.name}</span>
+        <span className="look-pick-meta">{l.version}{l.drawn ? '' : ` · ${tr('full try')}`}</span>
+      </button>)}
+    </div>
+  </div>;
+}
+
+/** The scene an exploration of a thing draws its ideas on: this one if it shows the thing, else the first that does. */
+function sampleScene(doc: StoryboardDoc, look: Look2D, thing: string, index: number): string {
+  const e = doc.entities?.find(x => x.id === thing), helper = e && helperOf(look.style, e);
+  const shows = (id: string) => shownThings(doc, look, id).includes(thing) || (!!helper && !!look.scenes[id] && callsHelper(look.scenes[id].code, helper));
+  return shows(doc.scenes[index].id) ? doc.scenes[index].id : doc.scenes.find(s => shows(s.id))?.id ?? doc.scenes[index].id;
 }
 
 /** The look's read-only language, in a side panel: what holds across every scene, and how the things this scene shows are drawn. */
 export function VisualLanguagePanel({ doc, index, run, onReplace }: { doc: StoryboardDoc; index: number; run: Look2DRun; onReplace(doc: StoryboardDoc): void }) {
   const look = doc.looks2d?.find(l => l.id === doc.look2d), d = look?.direction;
   const [restyle, setRestyle] = useState<RestyleAsk | null>(null);
+  const [explore, setExplore] = useState<ExploreAsk | null>(null);
   const [error, setError] = useState('');
   if (!look || !d) return <p className="brief-empty">{tr('This look has no visual direction: its scenes keep the mock’s layout.')}</p>;
   const name = (id: string) => doc.entities?.find(e => e.id === id)?.name ?? id;
@@ -1010,7 +1330,8 @@ export function VisualLanguagePanel({ doc, index, run, onReplace }: { doc: Story
       {d.continuity.length ? <ol className="continuity-rules">{d.continuity.map((rule, i) => <li key={i}><span className="moment-index">{pad2(i + 1)}</span><span><Colored text={rule} /></span></li>)}</ol>
         : <p className="brief-empty">{tr('Not specified')}</p>}
     </Section>
-    <Depictions doc={doc} look={look} index={index} onChange={look.graph ? undefined : thing => setRestyle({ thing })} />
+    <Depictions doc={doc} look={look} index={index} onChange={look.graph ? undefined : thing => setRestyle({ thing })}
+      onExplore={look.graph ? undefined : thing => setExplore({ kind: 'thing', thing, scene: sampleScene(doc, look, thing, index) })} />
     {!!look.earlierStyles?.length && <Section title="Earlier styles" count={look.earlierStyles.length} tip="The style as it was before each thing was drawn anew in it, newest first. Putting one back changes every scene that calls its helpers; the style it replaces is kept here in turn.">
       <ol className="earlier-styles">{look.earlierStyles.map((e, k) => <li key={`${e.at}-${k}`}>
         <span><b>{name(e.thing)}</b> · {when(e.at)}<br /><span className="scene-subtle">{tr('Before')}: {e.change}</span></span>
@@ -1019,5 +1340,6 @@ export function VisualLanguagePanel({ doc, index, run, onReplace }: { doc: Story
       {error && <p className="error">{error}</p>}
     </Section>}
     {restyle && <RestyleDialog doc={doc} look={look} run={run} ask={restyle} onClose={() => setRestyle(null)} />}
+    {explore && <ExploreDialog doc={doc} look={look} run={run} ask={explore} onClose={() => setExplore(null)} onPicked={onReplace} />}
   </div>;
 }

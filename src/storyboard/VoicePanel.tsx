@@ -1,4 +1,5 @@
 import { tr } from '../i18n/index.ts';
+import { Play, RefreshCw, Square } from 'lucide-react';
 import { DEFAULT_ELEVEN, DEFAULT_VOICES, ELEVEN_SPEED, MAX_DELIVERY_CHARS, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, engineOf, previewTextOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
 import { ElevenVoiceSettings, approveCharacters } from './ElevenVoice.tsx';
 import VoiceSection from './VoiceSection.tsx';
@@ -337,7 +338,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
               const slot = clip.slot ?? spoken?.seconds ?? 1;
               return (
                 <tr key={clip.id} className={`${over ? 'over' : ''}${stale ? ' stale' : ''}`}>
-                  <td>{spoken && <button className="icon-btn" aria-label={playing === clip.id ? `Stop clip ${clip.id}` : `Play clip ${clip.id}`} onClick={() => play(spoken)}>{playing === clip.id ? '■' : '▶'}</button>}</td>
+                  <td>{spoken && <button className="icon-btn" aria-label={playing === clip.id ? `Stop clip ${clip.id}` : `Play clip ${clip.id}`} onClick={() => play(spoken)}>{playing === clip.id ? <Square className="glyph filled" /> : <Play className="glyph filled" />}</button>}</td>
                   <td className="mono">{clip.id}</td>
                   <td><button className="tc-btn" onClick={() => onSeek(clip.start)} title={tr('Go to this moment')}>{formatTimecode(clip.start)}</button></td>
                   <td className="title" title={clip.text}>{clip.title}</td>
@@ -347,7 +348,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
                   </td>
                   <td className="mono">{spoken ? `${wordsPerMinute(clip.text, spoken.seconds)} wpm${spoken.speed !== saved.speed ? ` · ${spoken.speed}×` : ''}` : ''}</td>
                   <td className="state">{stale ? (spoken ? tr('changed') : tr('not spoken')) : over ? `+${(spoken!.seconds - clip.slot!).toFixed(1)} s` : ''}
-                    {!job && spoken && <button className="icon-btn" aria-label={`Speak clip ${clip.id} again`} title={engine === 'elevenlabs' ? tr('Speak again as a new take; earlier takes are kept') : tr('Speak again')} disabled={busy || !engineStatus?.ready} onClick={() => engine === 'elevenlabs' ? generate([clip.id], [clip.id]) : generate([clip.id])}>↻</button>}
+                    {!job && spoken && <button className="icon-btn" aria-label={`Speak clip ${clip.id} again`} title={engine === 'elevenlabs' ? tr('Speak again as a new take; earlier takes are kept') : tr('Speak again')} disabled={busy || !engineStatus?.ready} onClick={() => engine === 'elevenlabs' ? generate([clip.id], [clip.id]) : generate([clip.id])}><RefreshCw className="glyph" /></button>}
                   </td>
                 </tr>
               );

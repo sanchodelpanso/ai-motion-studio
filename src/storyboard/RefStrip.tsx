@@ -1,4 +1,5 @@
 import { tr } from '../i18n/index.ts';
+import { X } from 'lucide-react';
 import { useRef, useState, type ClipboardEvent, type DragEvent } from 'react';
 import { api } from './scenes-api.ts';
 
@@ -35,7 +36,7 @@ export default function RefStrip({ refs, onChange, label, max = 6 }: { refs: str
         {refs.map(ref => (
           <figure className="ref" key={ref} style={{ margin: 0 }}>
             <a href={`/scenes/${ref}`} target="_blank" rel="noreferrer"><img src={`/scenes/${ref}`} alt="" /></a>
-            <button type="button" aria-label={`Remove ${ref.replace(/^refs\//, '')}`} onClick={() => onChange(refs.filter(r => r !== ref))}>×</button>
+            <button type="button" aria-label={`Remove ${ref.replace(/^refs\//, '')}`} onClick={() => onChange(refs.filter(r => r !== ref))}><X className="glyph" /></button>
           </figure>
         ))}
         {refs.length < max && (

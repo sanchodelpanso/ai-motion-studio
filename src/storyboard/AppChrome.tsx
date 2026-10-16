@@ -1,5 +1,6 @@
 // What every page's top bar shares: the burger menu of the studio's sections, its name, and its settings.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Menu, Settings } from 'lucide-react';
 import { onShowDollars, setShowDollars, showDollars } from '../agents/spend.ts';
 import { setShow3d, show3d } from './features.ts';
 import { LANGS, lang, setLang, tr, type Lang } from '../i18n/index.ts';
@@ -15,7 +16,7 @@ export const Brand = () => <a className="brand" href="/storyboard.html" title={t
 export function AppMenu({ current }: { current?: Section }) {
   return <details className="dropdown app-menu">
     <summary className="app-menu-btn" aria-label={tr('Menu')} title={tr('Menu')}>
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" /></svg>
+      <Menu />
     </summary>
     <nav className="app-menu-panel" aria-label={tr('Sections')}>
       {sections().map(s => <a key={s.id} href={s.href} aria-current={s.id === current ? 'page' : undefined}>{tr(s.label)}</a>)}
@@ -121,7 +122,7 @@ export function SettingsMenu() {
           }
         }}
       >
-        <summary className="btn" aria-label={tr('Settings')} title={tr('Settings')}>⚙</summary>
+        <summary className="btn" aria-label={tr('Settings')} title={tr('Settings')}><Settings className="glyph" /></summary>
         <div className="board-actions-menu">
           <label className="settings-field">
             <span>{tr('Interface language')}</span>
@@ -196,6 +197,7 @@ export function SettingsMenu() {
           </div>
           <div className="settings-providers-list">
             <ApiKeyRow name="ElevenLabs" status={keys.elevenlabs} onSaved={k => setKeys(prev => ({ ...prev, [k.id]: k }))} />
+            <ApiKeyRow name="Gemini (images)" status={keys.gemini} onSaved={k => setKeys(prev => ({ ...prev, [k.id]: k }))} />
           </div>
           <small className="settings-key-note">{tr('Stored on this computer in the app\'s data folder, never in the project.')}</small>
         </div>

@@ -3,6 +3,7 @@
 // beside its Canvas drawing at the same moment, with the camera free to orbit. Rerendering adds a record every time:
 // the Canvas drawing and the rerenders before stay as they are, and only the creator deletes one.
 import { tr } from '../i18n/index.ts';
+import { X } from 'lucide-react';
 import { andSpend } from '../agents/spend.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LookRenderer } from '../look-renderer/LookRenderer.ts';
@@ -238,7 +239,7 @@ export default function WebglPanel({ source, doc, drawn, hashes, current, label,
                 <button type="button" onClick={() => setRenderId(r.id)} aria-pressed={r.id === shown?.id} disabled={scope === 'sequence'}>
                   <b>#{r.n}</b> {when(r.at)} · {r.model} · {state}{s && hashes[id] && s.hash !== hashes[id] ? tr(' · drawing changed since') : ''}
                 </button>
-                {scope !== 'scene' && <button type="button" className="icon-btn" aria-label={`Delete rerender #${r.n}`} title={`Delete rerender #${r.n}`} disabled={r.state === 'running' && job?.render === r.id} onClick={() => remove(r)}>×</button>}
+                {scope !== 'scene' && <button type="button" className="icon-btn" aria-label={`Delete rerender #${r.n}`} title={`Delete rerender #${r.n}`} disabled={r.state === 'running' && job?.render === r.id} onClick={() => remove(r)}><X className="glyph" /></button>}
               </span>
             );
           })}

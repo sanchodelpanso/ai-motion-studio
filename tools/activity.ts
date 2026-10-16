@@ -8,6 +8,8 @@ import { takeRenderStatus } from './blender-shot-render.ts';
 import { variantsJobStatus } from './look-variants-job.ts';
 import { look2DJobStatus } from './look2d-job.ts';
 import { mockJobStatus } from './mock-job.ts';
+import { stillsJobStatus } from './stills-job.ts';
+import { IMAGE_MODELS } from '../src/storyboard/image-models.ts';
 import { shotJobStatus } from './shot-job.ts';
 import { boardJobStatus } from './storyboard-job.ts';
 import { voiceJobStatus } from './voice.ts';
@@ -71,6 +73,13 @@ export function activityOf(board: string): ActivityStatus {
   if (an.last) add({ id: an.last.id, kind: 'animatic', board, title: anTitle(an.last.relook), finished: an.last.finished, ok: an.last.ok, seconds: an.last.seconds,
     failed: an.last.failed, ...(an.last.cost && { cost: an.last.cost }), ...(an.last.error && { error: an.last.error }), summary: `${an.last.drawn} scene${an.last.drawn === 1 ? '' : 's'} drawn.` });
 
+  // The sketch as stills, drawn by a local image model.
+  const st = stillsJobStatus(board), stLabel = (id: string) => IMAGE_MODELS.find(m => m.id === id)?.label ?? id;
+  if (st.job) add({ id: st.job.id, kind: 'stills', board, title: `Drawing stills · ${stLabel(st.job.model)}`, started: st.job.started,
+    phase: st.job.phase === 'drawing' && !st.job.drawn ? 'loading the image model' : st.job.phase, scenes: st.job.scenes, done: st.job.done, drawing: st.job.drawing, failed: st.job.failed,
+    progress: { done: st.job.drawn, of: st.job.frames, unit: 'frames' } });
+  if (st.last) add({ id: st.last.id, kind: 'stills', board, title: `Drawing stills · ${stLabel(st.last.model)}`, finished: st.last.finished, ok: st.last.ok, seconds: st.last.seconds,
+    scenes: st.last.scenes, failed: st.last.failed, ...(st.last.cost && { cost: st.last.cost }), ...(st.last.error && { error: st.last.error }), summary: `${st.last.drawn} scene${st.last.drawn === 1 ? '' : 's'} drawn as stills.` });
   const mk = mockJobStatus(board);
   if (mk.job) add({ id: mk.job.id, kind: 'sketch', board, title: 'Sketching the mock', started: mk.job.started,
     phase: `planning${mk.job.repairs ? ` · ${mk.job.repairs} sent back to fix` : ''}`, scenes: mk.job.scenes, done: mk.job.done, drawing: mk.job.drawing, failed: mk.job.failed });
