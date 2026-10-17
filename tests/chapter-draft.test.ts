@@ -7,8 +7,8 @@ import { cp, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import type { ChatClient, ChatRequest } from '../src/agents/ollama.ts';
-import { chapterBrief, chapterDrawPrompt, chapterSystem, readDraftCode, readOutline } from '../src/storyboard/chapter-draft.ts';
-import { narrationLine, type Look2D, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { chapterBrief, chapterDrawPrompt, chapterSystem, chapterTakes, readDraftCode, readOutline, type ChapterDraft } from '../src/storyboard/chapter-draft.ts';
+import { chapterEnd, chapterStart, durationOf, narrationLine, sceneLookOf, type Look2D, type StoryboardDoc } from '../src/storyboard/types.ts';
 
 const BOARD = 'every-ai-model-explained', LIB = { library: 'marker-wireframe', version: 'v1' };
 let data: string, job: typeof import('../tools/chapter-draft-job.ts'), store: typeof import('../tools/storyboard-store.ts');
@@ -93,4 +93,47 @@ test('several takes start from different concepts, each drawn on its own', async
   assert.ok(!(await job.chapterDraftStatus(BOARD)).drafts.some(x => x.id === d.id));
   await assert.rejects(job.startChapterDraft(BOARD, { chapter, look: { library: 'no-such-look', version: 'v1' }, brief: 'x', length: 20, takes: 1, engine: 'claude', model: 'fake' }, client), /gone from the library/);
   await assert.rejects(job.startChapterDraft(BOARD, { chapter, look: LIB, brief: '', length: 20, takes: 1, engine: 'claude', model: 'fake' }, client), /brief/);
+});
+
+test('a drawn take plays in its chapter\'s scenes not drawn yet (Auto), over all of them (Draft), or in none (Scenes)', () => {
+  // The chapter with its first scene drawn in the video's look and the rest not drawn yet.
+  const scenes = doc.scenes.filter(s => s.chapter === chapter), ids = scenes.map(s => s.id), drawn = ids.slice(0, 1);
+  assert.ok(ids.length > 1);
+  const only = { [ids[0]]: look.scenes[ids[0]] ?? { code: 'function draw(c, s, d) {}', hash: 'x', at: 1 } };
+  const board: StoryboardDoc = { ...doc, sceneLooks: {}, looks2d: doc.looks2d!.map(l => l.id === look.id ? { ...l, scenes: only } : l) };
+  const take = (id: string, code?: string) => ({ id, title: id, concept: '', marks: [], ...(code && { code }) });
+  const draft = (id: string, at: number, takes: ReturnType<typeof take>[]): ChapterDraft =>
+    ({ id, chapter, look: { ...LIB, name: 'Marker Wireframe' }, style: look.style, brief: 'b', length: 40, takes, at, engine: 'claude', model: 'fake' });
+  // The newest draft first, as they are kept; a take that was not drawn is never played.
+  const drafts = [draft('new', 2, [take('blank'), take('newest', 'function draw(c, s, d) { c.push([s, d]); }')]), draft('old', 1, [take('older', 'function draw(c, s, d) {}')])];
+
+  const auto = chapterTakes(board, drafts, {}), t = auto.byChapter[chapter];
+  assert.equal(t.mode, 'auto');
+  assert.equal(t.take.id, 'newest');
+  assert.deepEqual(t.playing, ids.filter(id => !drawn.includes(id)));
+  assert.deepEqual(Object.keys(auto.byScene).sort(), [...t.playing].sort());
+  for (const id of t.playing) assert.equal(sceneLookOf(auto.doc, id)?.id, t.look.id, 'it plays in the take\'s look');
+  for (const id of drawn) assert.equal(sceneLookOf(auto.doc, id)?.id, sceneLookOf(board, id)?.id, 'a drawn scene plays its drawing');
+  assert.ok(!board.looks2d!.some(l => l.id === t.look.id) && board.sceneLooks?.[t.playing[0]] !== t.look.id, 'the storyboard itself is not changed');
+
+  const all = chapterTakes(board, drafts, { [chapter]: { mode: 'draft', draft: 'old', take: 'older' } });
+  assert.deepEqual(all.byChapter[chapter].playing, ids);
+  assert.equal(all.byChapter[chapter].take.id, 'older');
+  // Within the chapter the take draws its own transitions: every scene after the first cuts.
+  assert.deepEqual(all.doc.scenes.filter(s => s.chapter === chapter).slice(1).map(s => s.camera.transition), ids.slice(1).map(() => 'cut'));
+  const off = chapterTakes(board, drafts, { [chapter]: { mode: 'scenes' } });
+  assert.deepEqual(off.byChapter[chapter].playing, []);
+  assert.equal(off.doc, board);
+  assert.equal(chapterTakes(board, [draft('none', 1, [take('blank')])], {}).byChapter[chapter], undefined, 'no take drawn: nothing to play');
+
+  // Each scene plays its stretch of the take, stretched to the chapter's length on the storyboard.
+  const from = chapterStart(board, chapter), rate = 40 / (chapterEnd(board, chapter) - from);
+  for (const s of scenes) {
+    const draw = new Function(`${t.look.scenes[s.id].code}\nreturn draw;`)() as (c: unknown, s: number, d: number) => void;
+    const calls: number[][] = [];
+    draw(calls, 0, durationOf(s));
+    draw(calls, durationOf(s), durationOf(s));
+    assert.ok(Math.abs(calls[0][0] - (s.start - from) * rate) < 1e-6 && calls[0][1] === 40);
+    assert.ok(Math.abs(calls[1][0] - Math.min(40, (s.end - from) * rate)) < 1e-6);
+  }
 });

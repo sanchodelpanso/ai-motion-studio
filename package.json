@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "app": "npm run app:main && node electron/run.mjs",
+    "app:frozen": "npm run app:main && node scripts/app-frozen.mjs",
     "app:main": "esbuild electron/main.ts --bundle --platform=node --format=cjs --target=node22 --external:electron --outfile=electron/app/main.cjs",
     "dist:mac": "npm run app:main && node scripts/stage-app.mjs mac arm64 && node scripts/stage-app.mjs mac x64 && electron-builder --mac",
     "dist:win": "npm run app:main && node scripts/stage-app.mjs win x64 && electron-builder --win",

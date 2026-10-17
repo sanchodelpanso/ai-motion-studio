@@ -2,14 +2,14 @@
 // creator says what the chapter must make clear and picks a look of the library, as the library defines it; the agent invents the scenes, the motion and the
 // transitions, as one continuous animation. Each take plays here, scrubbable, with the scenes it chose as marks.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pause, Play, X } from 'lucide-react';
+import { Clapperboard, Pause, Play, X } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { andSpend } from '../agents/spend.ts';
 import { chapterDraftApi } from './api.ts';
 import { EngineNote, useEngine } from './engine.tsx';
-import { DRAFT_LENGTH, DRAFT_SCENE, MAX_DRAFT_BRIEF, MAX_DRAFT_TAKES, chapterBrief, chapterLength, type ChapterDraft, type ChapterDraftStatus, type DraftTake } from './chapter-draft.ts';
+import { CHAPTER_PLAY_MODES, DRAFT_LENGTH, DRAFT_SCENE, MAX_DRAFT_BRIEF, MAX_DRAFT_TAKES, chapterBrief, chapterLength, type ChapterDraft, type ChapterDraftStatus, type ChapterPlay, type ChapterPlayMode, type ChapterTake, type DraftTake } from './chapter-draft.ts';
 import { FRAME_H, FRAME_W, SKETCH_FONTS, drawSketch, drawnInLook } from './sketches/index.ts';
-import { timecode, type Look2D, type StoryboardDoc, type StoryScene } from './types.ts';
+import { chapterEnd, chapterStart, timecode, type Look2D, type StoryboardDoc, type StoryScene } from './types.ts';
 import { useUIState } from './ui-state.tsx';
 import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
 import LookPreview from '../looks/LookPreview.tsx';
@@ -198,6 +198,61 @@ function DraftView({ doc, draft, drawing, onDelete }: { doc: StoryboardDoc; draf
         {t.code && <div className="actions"><button type="button" className="quiet" onClick={() => navigator.clipboard?.writeText(t.code!).catch(() => undefined)}>{tr('Copy code')}</button></div>}
       </article>)}
       {!draft.takes.length && drawing && <p className="hint">{tr('Thinking up the concepts…')}</p>}
+    </div>
+  </>;
+}
+
+/**
+ * On a chapter's name in the 2D animatic's strip, once a take of it is drawn: whether the chapter's scenes play it,
+ * and how they do (Auto, Draft, Scenes) and which take, in a popover under it.
+ */
+export function ChapterTakeSwitch({ doc, take, takes, onPlay, onOpen }: {
+  doc: StoryboardDoc; take: ChapterTake;
+  /** The chapter's drawn takes, newest draft first. */
+  takes: { draft: ChapterDraft; take: DraftTake }[];
+  onPlay(play: ChapterPlay): void;
+  /** Open the chapter's drafts. */
+  onOpen(): void;
+}) {
+  const menu = useRef<HTMLDivElement>(null);
+  const id = `chapter-take-${take.chapter}`, n = take.playing.length;
+  const span = chapterEnd(doc, take.chapter) - chapterStart(doc, take.chapter);
+  const undrawn = take.total - take.drawn.length;
+  const modes: Record<ChapterPlayMode, [string, string]> = {
+    auto: [tr('Auto'), take.drawn.length
+      ? tr('In the {n} scenes not drawn in their look yet; the {m} drawn play their drawing.', { n: undrawn, m: take.drawn.length })
+      : tr('In every scene, as none is drawn in its look yet. A scene drawn later plays its drawing.')],
+    draft: [tr('Draft'), tr('Over every scene of the chapter, drawn or not.')],
+    scenes: [tr('Scenes'), tr('Never: each scene plays its own drawing, or nothing until it is drawn.')],
+  };
+  const state = n === 0 ? tr('not playing') : n === take.total ? tr('playing in every scene') : tr('playing in {n} of {m} scenes', { n, m: take.total });
+  const label = `${tr('Chapter draft')}: ${state}`;
+  // The popover is in the top layer, out of the strip's moving row: it opens under the button, kept on screen.
+  const place = (e: { currentTarget: HTMLElement }) => {
+    const r = e.currentTarget.getBoundingClientRect(), el = menu.current;
+    if (!el) return;
+    el.style.top = `${Math.round(r.bottom + 6)}px`;
+    el.style.left = `${Math.round(Math.max(8, Math.min(r.left, window.innerWidth - 308)))}px`;
+  };
+  const choose = (change: Partial<ChapterPlay>) => onPlay({ mode: take.mode, draft: take.draft.id, take: take.take.id, ...change });
+  return <>
+    <button type="button" className={`scene-chapter-take${n ? ' on' : ''}`} popoverTarget={id} onClick={place} title={label} aria-label={label}>
+      <Clapperboard className="glyph" /><span>{tr('Draft')}</span>{n > 0 && n < take.total && <span className="count">{n}/{take.total}</span>}
+    </button>
+    <div id={id} ref={menu} popover="auto" role="dialog" aria-label={tr('Chapter draft')} className="chapter-take-menu" onPointerDown={e => e.stopPropagation()}>
+      <p className="field-label">{tr('Chapter draft')} <span>{state}</span></p>
+      {takes.length > 1
+        ? <select value={`${take.draft.id}/${take.take.id}`} aria-label={tr('Take')} onChange={e => { const [draft, t] = e.target.value.split('/'); choose({ draft, take: t }); }}>
+          {takes.map(t => <option key={`${t.draft.id}/${t.take.id}`} value={`${t.draft.id}/${t.take.id}`}>{t.take.title} · {t.draft.look.name} · {new Date(t.draft.at).toLocaleString()}</option>)}
+        </select>
+        : <p className="chapter-take-title"><b>{take.take.title}</b></p>}
+      <p className="scene-subtle">{take.draft.look.name} {take.draft.look.version} · {take.draft.length} s{Math.abs(take.draft.length - span) >= 1 ? ` · ${tr('played over the chapter\'s {s} s', { s: span.toFixed(1) })}` : ''}</p>
+      <div className="chapter-take-modes" role="radiogroup" aria-label={tr('Plays')}>
+        {CHAPTER_PLAY_MODES.map(m => <button key={m} type="button" role="radio" aria-checked={take.mode === m} onClick={() => choose({ mode: m })}>
+          <b>{modes[m][0]}</b><span>{modes[m][1]}</span>
+        </button>)}
+      </div>
+      <button type="button" className="link" onClick={() => { menu.current?.hidePopover(); onOpen(); }}>{tr('Open the chapter\'s drafts…')}</button>
     </div>
   </>;
 }

@@ -7,6 +7,8 @@ body.sb-body #root { height: auto; min-height: 100%; }
   --ground: #111316; --panel: #181B1F; --panel2: #1F2328; --line: #2A2F35;
   --text: #E6E8EB; --soft: #C4C9CF; --muted: #8C939C; --faint: #5E656E;
   --cyan: #52D4E4; --amber: #F2A33C; --other: #3E3A4C; --ghost: #5B6169; --err: #ff8f7a; --ok: #7cc79d;
+  /* A chapter draft's take, playing in the 2D animatic in place of its scenes' drawings. */
+  --take: #B79CF2;
   --display: "Archivo Variable", Archivo, "Helvetica Neue", Arial, sans-serif;
   --serif: "Source Serif 4 Variable", Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -3153,3 +3155,33 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .scene-head-line .scene-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 10 auto; }
 .sb .scene-review-head.one-line .scene-head-status { flex: none; }
 @media (max-width: 1044px) { .sb .scene-review-head.one-line { display: flex; } }
+
+/* A chapter draft's take: its pill on the chapter's name in the strip, the popover to switch it, and where it plays. */
+.sb .scene-chapter-take { flex: none; display: inline-flex; align-items: center; gap: 3px; height: 16px; padding: 0 5px 0 4px; border: 1px solid color-mix(in oklab, var(--take) 35%, var(--line)); border-radius: 999px; background: none; color: var(--muted); font: 600 9.5px var(--display); letter-spacing: .03em; text-transform: uppercase; cursor: pointer; }
+.sb .scene-chapter-take .glyph { width: 10px; height: 10px; }
+.sb .scene-chapter-take .count { font: 9px var(--mono); color: inherit; opacity: .8; }
+.sb .scene-chapter-take.on { color: var(--take); border-color: var(--take); background: color-mix(in oklab, var(--take) 14%, transparent); }
+.sb .scene-chapter-take:hover, .sb .scene-chapter-take:focus-visible { color: var(--text); border-color: var(--take); }
+.sb .scene-chapter:has(.scene-chapter-take.on) { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--take) 40%, var(--line)); }
+.sb .chapter-take-menu { position: fixed; inset: auto; margin: 0; width: 300px; box-sizing: border-box; display: grid; gap: 6px; padding: 10px; border: 1px solid #3A4149; border-radius: 10px; background: var(--panel2, var(--panel)); color: var(--text); box-shadow: 0 14px 40px #0009; font: 400 12px/1.4 var(--display); }
+.sb .chapter-take-menu:not(:popover-open) { display: none; }
+.sb .chapter-take-menu .field-label { display: flex; justify-content: space-between; gap: 8px; margin: 0; }
+.sb .chapter-take-menu .field-label span { color: var(--take); text-transform: none; letter-spacing: 0; }
+.sb .chapter-take-menu p { margin: 0; }
+.sb .chapter-take-menu select { width: 100%; }
+.sb .chapter-take-title b { font-size: 13px; font-weight: 600; }
+.sb .chapter-take-modes { display: grid; gap: 4px; }
+.sb .chapter-take-modes button { display: grid; gap: 2px; padding: 7px 10px; text-align: left; font: inherit; color: var(--text); background: var(--ground); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
+.sb .chapter-take-modes button:hover, .sb .chapter-take-modes button:focus-visible { border-color: color-mix(in oklab, var(--take) 60%, var(--line)); }
+.sb .chapter-take-modes button[aria-checked="true"] { border-color: var(--take); background: color-mix(in oklab, var(--take) 10%, var(--ground)); }
+.sb .chapter-take-modes button b { font-size: 12.5px; font-weight: 600; }
+.sb .chapter-take-modes button[aria-checked="true"] b { color: var(--take); }
+.sb .chapter-take-modes button span { font-size: 11.5px; line-height: 1.35; color: var(--soft); }
+.sb .chapter-take-menu > .link { justify-self: start; }
+.sb .scene-strip .chip.take::after { background: var(--take); }
+.sb .scene-strip .chip-tip .chip-status.take { color: var(--take); }
+.sb .status-pill.take { color: var(--take); border-color: color-mix(in oklab, var(--take) 45%, var(--line)); }
+.sb .look-rail-take.on { border-color: var(--take); }
+.sb .look-rail-take.on canvas { box-shadow: 0 0 0 2px var(--take); }
+.sb .chapter-take-menu > .link { padding: 2px 0; border: 0; background: none; font: inherit; color: var(--cyan); cursor: pointer; }
+.sb .chapter-take-menu > .link:hover { text-decoration: underline; }

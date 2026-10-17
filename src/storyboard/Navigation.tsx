@@ -180,14 +180,16 @@ export type SceneStatus = { label: string; detail: string; tone: string };
  * The scenes as a strip of chips above the workspace, each with what it says about the scene in this workspace
  * and a coloured line for its tone. The chips run in one row by chapter.
  */
-export function SceneStrip({ doc, index, onSelect, statuses, marks, chapterAction }: {
+export function SceneStrip({ doc, index, onSelect, statuses, marks, chapterAction, chapterTools }: {
   doc: StoryboardDoc; index: number; onSelect(index: number): void;
-  /** What each scene is in this workspace; left out, a chip says its time and length. */
-  statuses?: SceneStatus[];
+  /** What each scene is in this workspace; left out (for all or for one), a chip says its time and length. */
+  statuses?: (SceneStatus | undefined)[];
   /** Per scene, a short mark on its chip and why (a scene in a look of its own); none where left out. */
   marks?: (string | undefined)[];
   /** A small icon on each chapter's name, and what it does: drawing the chapter freestyle, in the 2D animatic. */
   chapterAction?: { label: string; onClick(chapter: string): void };
+  /** More on a chapter's name, before that icon: the chapter's draft and how it plays, in the 2D animatic. */
+  chapterTools?(chapter: string): ReactNode;
 }) {
   // The chips run in one row, by chapter, moved sideways under a clipped view: by the wheel, by dragging, and to
   // put the scene in hand in the middle. No scrollbar, so the tooltips below the chips are not clipped.
@@ -262,6 +264,7 @@ export function SceneStrip({ doc, index, onSelect, statuses, marks, chapterActio
         {groups.map(g => <div key={`${g.first}-${g.chapter?.id ?? ''}`} className="scene-chapter" role="group" aria-label={g.chapter ? `${tr('Chapter')} ${g.n}: ${g.chapter.title}` : undefined}>
           {g.chapter && <span className="scene-chapter-head">
             <span className="scene-chapter-name" title={g.chapter.title}><span className="n">{g.n}</span> {g.chapter.name}</span>
+            {chapterTools?.(g.chapter.id)}
             {chapterAction && <button type="button" className="scene-chapter-action" title={`${chapterAction.label}: ${g.chapter.title}`} aria-label={`${chapterAction.label}: ${g.chapter.title}`}
               onClick={() => chapterAction.onClick(g.chapter!.id)}><Sparkles className="glyph" /></button>}
           </span>}

@@ -16,14 +16,15 @@ import { HelpButton, PanelToggle, SceneStrip, SidePanel, ViewToolbar, WorkspaceR
 import { show3d } from './features.ts';
 import AnimaticPanel, { sketchSceneStatuses, useSketch } from './AnimaticPanel.tsx';
 import StillsPanel, { stillAt, stillsSceneStatuses, useStills } from './StillsPanel.tsx';
-import { boardApi, stillsApi } from './api.ts';
+import { boardApi, chapterDraftApi, stillsApi } from './api.ts';
 import TitleEditor from './TitleEditor.tsx';
 import { Look2DTries, lookSceneStatuses, useLook2D } from './Look2D.tsx';
 import { AnimaticScene, AnimaticTechnical, BUILD_ICON, BuildPanel, LookChip, LookPanel, NoVideoLook, SceneBuildPanel, SceneComments, scenesLeft, VisualLanguagePanel } from './Animatic2D.tsx';
 import ExportPanel from './ExportPanel.tsx';
 import ThumbnailPanel from './ThumbnailPanel.tsx';
 import TagExplorer from './TagExplorer.tsx';
-import { ChapterDraftDialog } from './ChapterDraft.tsx';
+import { ChapterDraftDialog, ChapterTakeSwitch } from './ChapterDraft.tsx';
+import { chapterTakes, drawnTakes, type ChapterDraft, type ChapterPlay } from './chapter-draft.ts';
 import FinalReview from './FinalReview.tsx';
 import LookTestPanel from './LookTestPanel.tsx';
 import PlanPanel from './PlanPanel.tsx';
@@ -52,6 +53,8 @@ import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } fro
 import { changedSinceDrawn } from './staleness.ts';
 import { typing } from './ScenePlayer.tsx';
 import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
+
+const NO_DRAFTS: ChapterDraft[] = [];
 
 /** The 3D features, on unless turned off in Settings (which reloads the page). */
 const ON_3D = show3d();
@@ -245,6 +248,28 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const sketchStatuses = sketchMode === 'images' ? imageStatuses : mockStatuses;
   const look2d = useLook2D(doc.id, doc.looks2d);
   const lookStatuses = useMemo(() => lookSceneStatuses(doc, look2d), [doc, look2d.job]);
+  // A chapter drawn freestyle plays its take in the 2D animatic: in its scenes not drawn in their look yet (Auto), or
+  // as the creator switched it on the chapter's name. The takes are kept beside the storyboard, which does not change.
+  const [drafts, setDrafts] = useState<{ board: string; list: ChapterDraft[]; drawing: boolean }>({ board: doc.id, list: [], drawing: false });
+  const loadDrafts = useCallback(() => {
+    chapterDraftApi.status(doc.id).then(st => setDrafts({ board: doc.id, list: st.drafts, drawing: !!st.job }), () => undefined);
+  }, [doc.id]);
+  // Read on opening the 2D animatic and when the drafts dialog closes, and every few seconds while a chapter is drawn.
+  useEffect(() => { if (workspace === 'animatic' && !freestyle) loadDrafts(); }, [workspace, freestyle, loadDrafts]);
+  useEffect(() => {
+    if (!drafts.drawing || workspace !== 'animatic') return;
+    const timer = setInterval(loadDrafts, 4000);
+    return () => clearInterval(timer);
+  }, [drafts.drawing, workspace, loadDrafts]);
+  const draftList = drafts.board === doc.id ? drafts.list : NO_DRAFTS;
+  const [chapterPlays, setChapterPlays] = useUIState<Record<string, ChapterPlay>>(doc.id, 'chapter-takes', {}, v => !!v && !Array.isArray(v));
+  const drafted = useMemo(() => chapterTakes(doc, draftList, chapterPlays), [doc, draftList, chapterPlays]);
+  const playChapter = (chapter: string, play: ChapterPlay) => setChapterPlays(p => ({ ...p, [chapter]: play }));
+  // The strip says which scenes play a take, over what their look says of them.
+  const animaticStatuses = useMemo(() => !Object.keys(drafted.byScene).length ? lookStatuses : doc.scenes.map((x, i) => {
+    const t = drafted.byScene[x.id];
+    return t ? { label: tr('Chapter draft'), detail: `plays its stretch of the chapter's draft “${t.take.title}”${t.drawn.includes(x.id) ? ', over its drawing' : ''}`, tone: 'take' } : lookStatuses?.[i];
+  }), [doc, lookStatuses, drafted]);
   const [selectArea, setSelectArea] = useState(false);
   const [marquee, setMarquee] = useState<{ x0: number, y0: number, x1: number, y1: number } | null>(null);
   const [showAreaDialog, setShowAreaDialog] = useState(false);
@@ -802,14 +827,16 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       <div id="workspace-panel-animatic" role="tabpanel" aria-labelledby="workspace-tab-animatic" hidden={workspace !== 'animatic'}>
       {workspace === 'animatic' && <div className="animatic-fit" ref={animaticFit}>
         {!produced && <NoVideoLook onOpen={() => setAnimaticPanel('look')} />}
-        <SceneStrip doc={doc} index={index} onSelect={pick} statuses={lookStatuses}
+        <SceneStrip doc={doc} index={index} onSelect={pick} statuses={animaticStatuses}
           chapterAction={{ label: tr('Draw the chapter freestyle'), onClick: setFreestyle }}
+          chapterTools={chapter => drafted.byChapter[chapter] && <ChapterTakeSwitch doc={doc} take={drafted.byChapter[chapter]} takes={drawnTakes(draftList, chapter)}
+            onPlay={play => playChapter(chapter, play)} onOpen={() => setFreestyle(chapter)} />}
           marks={doc.scenes.map(x => hasOwnLook(doc, x.id) ? `${tr('In its own look')}: ${sceneLookOf(doc, x.id)!.name}` : undefined)} />
         {freestyle && <ChapterDraftDialog doc={doc} chapter={freestyle} look={sceneLookOf(doc, doc.scenes.find(x => x.chapter === freestyle)?.id ?? s.id)} onClose={() => setFreestyle(null)} />}
         <AnimaticScene doc={doc} index={index} run={look2d} voiceSrc={trackUrl} onPatch={onPatch} seekTo={playerSeek}
           commenting={animaticPanel === 'comments'} onComments={open => open ? setAnimaticPanel('comments') : toggleAnimaticPanel('comments')}
           review={visualReview.scenes[s.id]} onOpenReview={() => setAnimaticPanel('review')} building={animaticPanel === 'scene'} onBuild={() => toggleAnimaticPanel('scene')} onReplace={onReplace}
-          onSelect={pick}
+          onSelect={pick} takes={drafted} onTake={playChapter}
           onCloseDock={() => setAnimaticPanel(p => p === 'comments' || p === 'scene' ? '' : p)} dock={<>
           <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
             <SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onSeek={n => setPlayerSeek(p => ({ at: n.start, k: (p?.k ?? 0) + 1 }))} />

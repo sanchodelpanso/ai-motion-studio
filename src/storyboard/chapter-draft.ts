@@ -5,7 +5,7 @@
 // the takes differ. Drafts are kept beside the storyboard (tools/chapter-draft-job.ts) and change nothing on it.
 import { ANIMATIC_SYSTEM, styleCard } from './animatic.ts';
 import { objectsSection } from './canvas-objects.ts';
-import { chapterEnd, chapterStart, type Look2D, type StoryboardDoc } from './types.ts';
+import { chapterEnd, chapterStart, sceneLookOf, type Look2D, type StoryboardDoc } from './types.ts';
 import type { ShotEngine } from './api.ts';
 
 export const MAX_DRAFT_BRIEF = 4000;
@@ -188,4 +188,80 @@ export function readDraftCode(reply: string): string {
   if (blocks.length) return blocks.sort((a, b) => b.length - a.length)[0].trim();
   const open = /```(?:js|javascript)[^\n]*\n([\s\S]*)$/.exec(reply);
   return (open ? open[1] : reply).trim();
+}
+
+/**
+ * How a chapter with a drawn take plays in the 2D animatic: Auto plays the take in its scenes not drawn in their look
+ * yet, so the video has a picture there until they are; Draft plays it over every scene of the chapter; Scenes never.
+ */
+export type ChapterPlayMode = 'auto' | 'draft' | 'scenes';
+export const CHAPTER_PLAY_MODES: readonly ChapterPlayMode[] = ['auto', 'draft', 'scenes'];
+/** The creator's choice for a chapter: how it plays, and the take it plays (left out: the newest drawn). */
+export interface ChapterPlay { mode: ChapterPlayMode; draft?: string; take?: string }
+
+/** A chapter's take, as the 2D animatic plays it over the chapter's scenes. */
+export interface ChapterTake {
+  chapter: string;
+  draft: ChapterDraft;
+  take: DraftTake;
+  mode: ChapterPlayMode;
+  /** The chapter's scenes playing it now, and those drawn in their own look (which Auto leaves to it), by id. */
+  playing: string[];
+  drawn: string[];
+  total: number;
+  /** The take as a 2D look over every scene of the chapter, each its stretch of the take: what plays and what tiles show. */
+  look: Look2D;
+}
+
+export interface ChapterTakes {
+  /** The storyboard as the 2D animatic plays it, with the scenes playing a take in it. Shown only: never saved. */
+  doc: StoryboardDoc;
+  byChapter: Record<string, ChapterTake>;
+  byScene: Record<string, ChapterTake>;
+}
+
+/** The drawn takes of a chapter, newest draft first. */
+export const drawnTakes = (drafts: ChapterDraft[], chapter: string) =>
+  drafts.filter(d => d.chapter === chapter).flatMap(draft => draft.takes.filter(t => t.code).map(take => ({ draft, take })));
+
+/**
+ * A scene's stretch of a take: the take's draw(c, s, d) over the chapter, called at the chapter's moment this scene's
+ * s is. `rate` stretches the take to the chapter's length on the storyboard, so it keeps time with the voice-over.
+ */
+export function takeSceneCode(code: string, from: number, rate: number, length: number): string {
+  return `const __take = (function () {\n${code}\n;return draw;\n})();\n`
+    + `function draw(c, s, d) { __take(c, Math.min(${length}, ${from} + s * ${rate}), ${length}); }`;
+}
+
+/** Every chapter with a drawn take, playing it where its choice (Auto when none) says, and the storyboard as it then plays. */
+export function chapterTakes(doc: StoryboardDoc, drafts: ChapterDraft[], plays: Record<string, ChapterPlay>): ChapterTakes {
+  const byChapter: Record<string, ChapterTake> = {}, byScene: Record<string, ChapterTake> = {};
+  for (const { id: chapter } of doc.chapters) {
+    const takes = drawnTakes(drafts, chapter);
+    if (!takes.length) continue;
+    const play = plays[chapter], mode = play?.mode && CHAPTER_PLAY_MODES.includes(play.mode) ? play.mode : 'auto';
+    const { draft, take } = takes.find(t => t.draft.id === play?.draft && t.take.id === play?.take) ?? takes[0];
+    const scenes = scenesOf(doc, chapter), from = chapterStart(doc, chapter);
+    const rate = draft.length / Math.max(0.1, chapterEnd(doc, chapter) - from);
+    const drawn = scenes.filter(s => !!sceneLookOf(doc, s.id)?.scenes[s.id]).map(s => s.id);
+    const playing = scenes.map(s => s.id).filter(id => mode === 'draft' || (mode === 'auto' && !drawn.includes(id)));
+    const look: Look2D = {
+      id: `take-${draft.id}-${take.id}`, name: draft.look.name, library: { look: draft.look.library, version: draft.look.version },
+      notes: '', refs: [], staging: 'keep', style: draft.style, at: draft.at, engine: draft.engine, model: draft.model,
+      scenes: Object.fromEntries(scenes.map(s => [s.id, { code: takeSceneCode(take.code!, (s.start - from) * rate, rate, draft.length), hash: 'take', at: draft.at }])),
+    };
+    byChapter[chapter] = { chapter, draft, take, mode, playing, drawn, total: scenes.length, look };
+    for (const id of playing) byScene[id] = byChapter[chapter];
+  }
+  if (!Object.keys(byScene).length) return { doc, byChapter, byScene };
+  // Each scene plays its take's look; within a run of scenes playing one take, the take draws its own transitions.
+  const looks = [...new Map(Object.values(byScene).map(t => [t.look.id, t.look])).values()];
+  const scenes = doc.scenes.map((s, i) => {
+    const t = byScene[s.id], prev = i > 0 ? byScene[doc.scenes[i - 1].id] : undefined;
+    return t && prev === t ? { ...s, camera: { ...s.camera, transition: 'cut' } } : s;
+  });
+  return {
+    doc: { ...doc, scenes, looks2d: [...(doc.looks2d ?? []), ...looks], sceneLooks: { ...doc.sceneLooks, ...Object.fromEntries(Object.entries(byScene).map(([id, t]) => [id, t.look.id])) } },
+    byChapter, byScene,
+  };
 }
