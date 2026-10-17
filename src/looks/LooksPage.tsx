@@ -15,6 +15,7 @@ import LookPreview from './LookPreview.tsx';
 import Showcase3D from './Showcase3D.tsx';
 import { show3d } from '../storyboard/features.ts';
 import WebglPanel from '../storyboard/WebglPanel.tsx';
+import MachinesSection from './MachinesSection.tsx';
 import { codeHash } from '../look-renderer/renders.ts';
 import { TOPICS } from './topics.ts';
 import { CopyRef } from './RefUI.tsx';
@@ -587,6 +588,7 @@ export default function LooksPage() {
               ))}
             </div>
             {looks && !looks.length && <p className="hint">{tr('No looks yet. Name one above to start: describe it in words and pictures, and its showcase is planned and drawn from them.')}</p>}
+            <MachinesSection choice={choice} />
           </main>
         ) : (
         <main className="looks-main">

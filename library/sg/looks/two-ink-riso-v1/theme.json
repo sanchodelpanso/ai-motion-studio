@@ -87,6 +87,530 @@
       ]
     }
   },
+  "tones": {
+    "lo": {
+      "top": "dim",
+      "left": {
+        "pattern": "halftone",
+        "col": "ink",
+        "gap": 6,
+        "density": 0.5
+      },
+      "right": "ink",
+      "front": {
+        "pattern": "halftone",
+        "col": "ink",
+        "gap": 6,
+        "density": 0.5
+      },
+      "side": {
+        "pattern": "halftone",
+        "col": "ink",
+        "gap": 6,
+        "density": 0.5
+      },
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              -1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              -1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 2.5
+        },
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 1.6
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "stroke": "ink",
+          "width": 1.6
+        }
+      ],
+      "topStroke": "ink",
+      "topWidth": 2.5,
+      "outline": {
+        "stroke": "ink",
+        "width": 2.5
+      }
+    },
+    "mid": {
+      "top": "bg",
+      "left": {
+        "pattern": "halftone",
+        "col": "screen",
+        "gap": 7,
+        "density": 0.5
+      },
+      "right": "ink",
+      "front": {
+        "pattern": "halftone",
+        "col": "screen",
+        "gap": 7,
+        "density": 0.5
+      },
+      "side": {
+        "pattern": "halftone",
+        "col": "screen",
+        "gap": 7,
+        "density": 0.5
+      },
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              -1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              -1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 2.5
+        },
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 1.6
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "stroke": "ink",
+          "width": 1.6
+        }
+      ],
+      "topStroke": "ink",
+      "topWidth": 2.5,
+      "outline": {
+        "stroke": "ink",
+        "width": 2.5
+      }
+    },
+    "hi": {
+      "top": "bg",
+      "left": "bg2",
+      "right": {
+        "pattern": "halftone",
+        "col": "screen",
+        "gap": 6,
+        "density": 0.55
+      },
+      "front": "bg2",
+      "side": "bg2",
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              -1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              -1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 2.5
+        },
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 1.6
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "stroke": "ink",
+          "width": 1.6
+        }
+      ],
+      "topStroke": "ink",
+      "topWidth": 2.5,
+      "outline": {
+        "stroke": "ink",
+        "width": 2.5
+      }
+    },
+    "lit": {
+      "top": "accent",
+      "left": {
+        "pattern": "halftone",
+        "col": "accent",
+        "gap": 6,
+        "density": 0.5
+      },
+      "right": "over",
+      "front": {
+        "pattern": "halftone",
+        "col": "accent",
+        "gap": 6,
+        "density": 0.5
+      },
+      "side": {
+        "pattern": "halftone",
+        "col": "accent",
+        "gap": 6,
+        "density": 0.5
+      },
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              -1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              -1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 2.5
+        },
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 1.6
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "stroke": "ink",
+          "width": 1.6
+        }
+      ],
+      "topStroke": "ink",
+      "topWidth": 2.5,
+      "outline": {
+        "stroke": "ink",
+        "width": 2.5
+      }
+    },
+    "faint": {
+      "top": "bg2",
+      "left": "dim",
+      "right": "screen",
+      "front": "dim",
+      "side": "dim",
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              -1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              -1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 1.6
+        },
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "ink",
+          "width": 1.2
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "stroke": "ink",
+          "width": 1.2
+        }
+      ],
+      "topStroke": "ink",
+      "topWidth": 1.6,
+      "outline": {
+        "stroke": "ink",
+        "width": 2.5
+      }
+    },
+    "cavity": {
+      "top": "ink",
+      "left": "ink",
+      "right": "ink",
+      "front": "ink",
+      "side": "ink"
+    }
+  },
   "background": [
     {
       "note": "warm cream stock",

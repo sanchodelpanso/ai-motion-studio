@@ -1,0 +1,788 @@
+{
+  "id": "penil-drawing-v1",
+  "name": "Penil Drawing",
+  "source": {
+    "look": "penil-drawing",
+    "version": "v1"
+  },
+  "note": "Written by hand from the look's style (library/looks/penil-drawing.json, v1) for the machine spike (docs/machine-plan.md, M-14): its palette, faces laid in with pencil hatching over the paper, light from the upper left, a graphite outline that wanders, paper fibres and specks, a boiling grain.",
+  "palette": {
+    "bg": "#ECEAE5",
+    "bg2": "#F2E4CF",
+    "ink": "#2B2724",
+    "ind": "#F2E4CF",
+    "muted": "#857D74",
+    "dim": "#CCC5B9",
+    "shadow": "#BDB6AB",
+    "deep": "#1F1D1B",
+    "accent": "#E06A3E",
+    "warn": "#B9482B",
+    "line": "#2B2724",
+    "hero": "#E06A3E",
+    "rust": "#B9482B",
+    "putty": "#DDD7CB",
+    "chip": "#1F1D1B",
+    "cream": "#F2E4CF",
+    "heroLit": "#EC8D68",
+    "puttyDark": "#C2B9AA",
+    "dusk": "#5A534C"
+  },
+  "fonts": {
+    "display": "'Roboto Condensed', 'Archivo Variable', sans-serif",
+    "mono": "'JetBrains Mono', 'DM Mono', monospace",
+    "weight": 700
+  },
+  "camera": {
+    "projection": "orbit",
+    "yaw": 28,
+    "pitch": 16
+  },
+  "materials": {},
+  "tones": {
+    "lo": {
+      "top": [
+        "puttyDark",
+        {
+          "pattern": "hatch",
+          "col": "muted",
+          "gap": 6,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.61
+        },
+        {
+          "pattern": "grain",
+          "col": "cream",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.3
+        }
+      ],
+      "left": [
+        "puttyDark",
+        {
+          "pattern": "hatch",
+          "col": "muted",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.54
+        },
+        {
+          "pattern": "hatch",
+          "col": "cream",
+          "gap": 7,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.47
+        },
+        {
+          "pattern": "grain",
+          "col": "cream",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.25
+        }
+      ],
+      "right": [
+        "puttyDark",
+        {
+          "pattern": "hatch",
+          "col": "line",
+          "gap": 3.5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.68
+        },
+        {
+          "pattern": "hatch",
+          "col": "muted",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -38,
+          "alpha": 0.47
+        }
+      ],
+      "front": [
+        "puttyDark",
+        {
+          "pattern": "hatch",
+          "col": "muted",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.54
+        },
+        {
+          "pattern": "grain",
+          "col": "cream",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.25
+        }
+      ],
+      "side": [
+        "puttyDark",
+        {
+          "pattern": "hatch",
+          "col": "line",
+          "gap": 4,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.61
+        }
+      ],
+      "outline": {
+        "stroke": "line",
+        "width": 2.2
+      },
+      "topStroke": "line",
+      "topWidth": 2.2
+    },
+    "mid": {
+      "top": [
+        "putty",
+        {
+          "pattern": "hatch",
+          "col": "puttyDark",
+          "gap": 6,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.61
+        },
+        {
+          "pattern": "grain",
+          "col": "cream",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.3
+        }
+      ],
+      "left": [
+        "putty",
+        {
+          "pattern": "hatch",
+          "col": "puttyDark",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.54
+        },
+        {
+          "pattern": "hatch",
+          "col": "cream",
+          "gap": 7,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.47
+        },
+        {
+          "pattern": "grain",
+          "col": "cream",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.25
+        }
+      ],
+      "right": [
+        "putty",
+        {
+          "pattern": "hatch",
+          "col": "muted",
+          "gap": 3.5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.68
+        },
+        {
+          "pattern": "hatch",
+          "col": "puttyDark",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -38,
+          "alpha": 0.47
+        }
+      ],
+      "front": [
+        "putty",
+        {
+          "pattern": "hatch",
+          "col": "puttyDark",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.54
+        },
+        {
+          "pattern": "grain",
+          "col": "cream",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.25
+        }
+      ],
+      "side": [
+        "putty",
+        {
+          "pattern": "hatch",
+          "col": "muted",
+          "gap": 4,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.61
+        }
+      ],
+      "outline": {
+        "stroke": "line",
+        "width": 2.2
+      },
+      "topStroke": "line",
+      "topWidth": 2.2
+    },
+    "hi": {
+      "top": [
+        "cream",
+        {
+          "pattern": "hatch",
+          "col": "putty",
+          "gap": 6,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.61
+        },
+        {
+          "pattern": "grain",
+          "col": "bg",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.3
+        }
+      ],
+      "left": [
+        "cream",
+        {
+          "pattern": "hatch",
+          "col": "puttyDark",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.54
+        },
+        {
+          "pattern": "hatch",
+          "col": "bg",
+          "gap": 7,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.47
+        },
+        {
+          "pattern": "grain",
+          "col": "bg",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.25
+        }
+      ],
+      "right": [
+        "cream",
+        {
+          "pattern": "hatch",
+          "col": "puttyDark",
+          "gap": 3.5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.68
+        },
+        {
+          "pattern": "hatch",
+          "col": "puttyDark",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -38,
+          "alpha": 0.47
+        }
+      ],
+      "front": [
+        "cream",
+        {
+          "pattern": "hatch",
+          "col": "puttyDark",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.54
+        },
+        {
+          "pattern": "grain",
+          "col": "bg",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.25
+        }
+      ],
+      "side": [
+        "cream",
+        {
+          "pattern": "hatch",
+          "col": "puttyDark",
+          "gap": 4,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.61
+        }
+      ],
+      "outline": {
+        "stroke": "line",
+        "width": 2.2
+      },
+      "topStroke": "line",
+      "topWidth": 2.2
+    },
+    "lit": {
+      "top": [
+        "hero",
+        {
+          "pattern": "hatch",
+          "col": "heroLit",
+          "gap": 6,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.61
+        },
+        {
+          "pattern": "grain",
+          "col": "heroLit",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.3
+        }
+      ],
+      "left": [
+        "hero",
+        {
+          "pattern": "hatch",
+          "col": "rust",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.54
+        },
+        {
+          "pattern": "hatch",
+          "col": "heroLit",
+          "gap": 7,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.47
+        },
+        {
+          "pattern": "grain",
+          "col": "heroLit",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.25
+        }
+      ],
+      "right": [
+        "hero",
+        {
+          "pattern": "hatch",
+          "col": "rust",
+          "gap": 3.5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.68
+        },
+        {
+          "pattern": "hatch",
+          "col": "rust",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -38,
+          "alpha": 0.47
+        }
+      ],
+      "front": [
+        "hero",
+        {
+          "pattern": "hatch",
+          "col": "rust",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.54
+        },
+        {
+          "pattern": "grain",
+          "col": "heroLit",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.25
+        }
+      ],
+      "side": [
+        "hero",
+        {
+          "pattern": "hatch",
+          "col": "rust",
+          "gap": 4,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.61
+        }
+      ],
+      "outline": {
+        "stroke": "line",
+        "width": 2.2
+      },
+      "topStroke": "line",
+      "topWidth": 2.2
+    },
+    "faint": {
+      "top": [
+        "bg2",
+        {
+          "pattern": "hatch",
+          "col": "dim",
+          "gap": 6,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.61
+        },
+        {
+          "pattern": "grain",
+          "col": "bg",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.3
+        }
+      ],
+      "left": [
+        "bg2",
+        {
+          "pattern": "hatch",
+          "col": "dim",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.54
+        },
+        {
+          "pattern": "hatch",
+          "col": "bg",
+          "gap": 7,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.47
+        },
+        {
+          "pattern": "grain",
+          "col": "bg",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.25
+        }
+      ],
+      "right": [
+        "bg2",
+        {
+          "pattern": "hatch",
+          "col": "puttyDark",
+          "gap": 3.5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.68
+        },
+        {
+          "pattern": "hatch",
+          "col": "dim",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -38,
+          "alpha": 0.47
+        }
+      ],
+      "front": [
+        "bg2",
+        {
+          "pattern": "hatch",
+          "col": "dim",
+          "gap": 5,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.54
+        },
+        {
+          "pattern": "grain",
+          "col": "bg",
+          "size": 2,
+          "density": 0.22,
+          "alpha": 0.25
+        }
+      ],
+      "side": [
+        "bg2",
+        {
+          "pattern": "hatch",
+          "col": "puttyDark",
+          "gap": 4,
+          "lw": 1.4,
+          "angle": -20,
+          "alpha": 0.61
+        }
+      ],
+      "outline": {
+        "stroke": "line",
+        "width": 2.2
+      },
+      "topStroke": "line",
+      "topWidth": 2.2
+    },
+    "cavity": {
+      "top": [
+        "line"
+      ],
+      "left": [
+        "deep"
+      ],
+      "right": [
+        "deep"
+      ],
+      "front": [
+        "deep"
+      ],
+      "side": [
+        "deep"
+      ],
+      "outline": {
+        "stroke": "line",
+        "width": 2.2
+      }
+    }
+  },
+  "line": {
+    "wobble": 1.1,
+    "step": 26
+  },
+  "shadows": {
+    "cast": {
+      "color": "line",
+      "blur": 7,
+      "alpha": 0.18
+    }
+  },
+  "background": [
+    {
+      "note": "the paper",
+      "shape": {
+        "kind": "rect",
+        "w": 1600,
+        "h": 900,
+        "align": "top-left"
+      },
+      "style": {
+        "fill": "bg"
+      }
+    },
+    {
+      "note": "paper tooth",
+      "shape": {
+        "kind": "rect",
+        "w": 1600,
+        "h": 900,
+        "align": "top-left"
+      },
+      "style": {
+        "fill": {
+          "pattern": "grain",
+          "col": "line",
+          "size": 2,
+          "density": 0.12
+        },
+        "alpha": 0.06
+      }
+    },
+    {
+      "note": "faint paper fibres",
+      "repeat": {
+        "count": 70,
+        "as": "i"
+      },
+      "shape": {
+        "kind": "path",
+        "d": [
+          [
+            "M",
+            "hash(i,1)*1600",
+            "hash(i,2)*900"
+          ],
+          [
+            "Q",
+            "hash(i,1)*1600 + cos(hash(i,4)*PI)*(12 + hash(i,3)*40)*0.5 + (hash(i,5) - 0.5)*14",
+            "hash(i,2)*900 + sin(hash(i,4)*PI)*(12 + hash(i,3)*40)*0.5 + (hash(i,6) - 0.5)*14",
+            "hash(i,1)*1600 + cos(hash(i,4)*PI)*(12 + hash(i,3)*40)",
+            "hash(i,2)*900 + sin(hash(i,4)*PI)*(12 + hash(i,3)*40)"
+          ]
+        ]
+      },
+      "style": {
+        "stroke": "muted",
+        "width": 1,
+        "alpha": 0.1,
+        "cap": "round"
+      }
+    },
+    {
+      "note": "scattered graphite specks",
+      "repeat": {
+        "count": 36,
+        "as": "i"
+      },
+      "at": [
+        "hash(i,11)*1600",
+        "hash(i,12)*900"
+      ],
+      "shape": {
+        "kind": "circle",
+        "r": "0.6 + hash(i,13)*1.3"
+      },
+      "style": {
+        "fill": "line",
+        "alpha": 0.5
+      }
+    },
+    {
+      "note": "a few specks that boil, like film on paper",
+      "repeat": {
+        "count": 6,
+        "as": "i"
+      },
+      "at": [
+        "hash(floor(t*8), i*3)*1600",
+        "hash(floor(t*8), i*3 + 1)*900"
+      ],
+      "shape": {
+        "kind": "circle",
+        "r": "0.7 + hash(floor(t*8), i*3 + 2)"
+      },
+      "style": {
+        "fill": "line",
+        "alpha": 0.3
+      }
+    }
+  ],
+  "overlay": [
+    {
+      "note": "graphite grain, multiplied",
+      "use": "grain",
+      "props": {
+        "amount": 0.06,
+        "col": "line",
+        "size": 1.5,
+        "density": 0.3,
+        "boil": 8,
+        "mode": "multiply"
+      }
+    },
+    {
+      "note": "cream specks, screened",
+      "use": "grain",
+      "props": {
+        "amount": 0.05,
+        "col": "cream",
+        "size": 2,
+        "density": 0.2,
+        "boil": 8,
+        "mode": "screen"
+      }
+    }
+  ],
+  "backdrop": "#2B2724",
+  "radius": 14,
+  "kit": {
+    "shadow": false,
+    "line": {
+      "color": "#2B2724",
+      "width": 2.4
+    }
+  },
+  "prefabs": {
+    "callout": {
+      "note": "A pencilled callout: a dotted graphite leader drawn from the heading at (tx, ty) to the object at (ax, ay), an orange dot popping on the object, and the heading in heavy condensed graphite caps. All in absolute frame pixels; put the entity at the origin. p 0 → 1 draws it in.",
+      "params": {
+        "ax": 0,
+        "ay": 0,
+        "tx": 200,
+        "ty": 100,
+        "head": "HEAD",
+        "size": 40,
+        "p": 1
+      },
+      "children": [
+        {
+          "note": "leader",
+          "shape": {
+            "kind": "line",
+            "points": [
+              [
+                "tx + 8",
+                "ty + size*0.5"
+              ],
+              [
+                "ax",
+                "ay"
+              ]
+            ],
+            "progress": "eio(seg(p, 0, 0.8))"
+          },
+          "style": {
+            "stroke": "line",
+            "width": 1.8,
+            "dash": [
+              2,
+              6
+            ],
+            "cap": "round"
+          }
+        },
+        {
+          "note": "dot on the object",
+          "at": [
+            "ax",
+            "ay"
+          ],
+          "scale": "bout(seg(p, 0.7, 1))",
+          "shape": {
+            "kind": "circle",
+            "r": 6
+          },
+          "style": {
+            "fill": "hero",
+            "stroke": "line",
+            "width": 1.6
+          }
+        },
+        {
+          "note": "heading",
+          "at": [
+            "tx",
+            "ty"
+          ],
+          "opacity": "seg(p, 0.2, 0.7)",
+          "shape": {
+            "kind": "text",
+            "text": "=head",
+            "size": "size",
+            "weight": 800,
+            "align": "right",
+            "baseline": "middle"
+          },
+          "style": {
+            "fill": "line"
+          }
+        }
+      ]
+    }
+  }
+}

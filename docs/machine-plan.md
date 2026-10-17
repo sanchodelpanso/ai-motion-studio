@@ -1,8 +1,112 @@
 **Machines: explaining a thing by building it as a working machine**
 
-Status: **Design proposal, 17 October 2026. Nothing is implemented.** Checked against the working tree at `2320669`, with its uncommitted changes. Prompted by [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy), a Claude skill that "explains an idea by building it as a real, working object". 2D only, on the scene graph path (`src/sg/`). 3D and Blender are out of scope.
+Status: **Paused on 17 October 2026, at the phase 2 gate.** Phase 0, phase 1, M-14 and phase 2 are built (Progress, below). Prompted by [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy), a Claude skill that "explains an idea by building it as a real, working object". 2D only, on the scene graph path (`src/sg/`). 3D and Blender are out of scope.
 
 Plans carry no engineering time estimates. Section IDs are stable, so comments can refer to them.
+
+**Resume here**
+
+- **Where it stands.**
+  - **The token engine.** It is hand-built in the machine format and plays the Engine chapter of the spike board in four looks, with a camera that turns.
+  - **The authoring run.** It builds machines from a line. Its first, the relay lamp board for Mixture of Experts, is at v2 and passes every check. Total cost: $4.80.
+  - **Nothing is committed.** The machine work sits beside other uncommitted work in the tree; it shares none of its files.
+- **Open decisions** (the creator's):
+  1. The phase 2 gate: keep the lamp board v2 as the run's first machine, or ask more of it?
+  2. Which next step:
+     - stage the video's three Mixture of Experts scenes (`dense-cost`, `moe`, `eighteen-tiles`) with the lamp board on the spike board, as the Engine chapter was staged (recommended: it shows whether a machine the run built holds up on screen);
+     - phase 3: the director and production placing machines themselves;
+     - a detail round in the run, for richer parts.
+- **Known gaps:**
+  - the `lathe` and `tube` shapes;
+  - the line-end and crowding checks;
+  - cylinders turning about x and y;
+  - the theme converter writing tones (re-running it drops the hand-added tones and outlines, and the pencil theme is hand-written);
+  - a WebGL backend for the orbit camera;
+  - the Machines page counting parts without their pieces ("28 parts" beside the audit's 59).
+- **See it.**
+  - The machines: the Looks page (`/looks.html`), Machines, at the bottom.
+  - The Engine chapter: `/storyboard.html?board=every-ai-model-explained-2-machine`, the 2D view, scenes 03–07. To change the look, choose a "· token engine" look in the 2D tab and press **Switch without drawing**.
+  - Pictures: `renders/machines/<id>/<version>/` and `renders/machine-spike/<look>/`.
+- **Rebuild the spike.** Run these in order, the last two with `node --import tsx`:
+  - `scripts/machine-spike/token-engine.mjs`
+  - `engine-scenes.mjs`
+  - `board.ts`
+  - `sheets.ts`
+- **Run a machine** from the terminal: `node --import tsx tools/machine/run.ts <id> invent|truth|build [--note "…"]`.
+- **Tests:** `tests/sg-machine.test.ts`, `tests/machine.test.ts` and `tests/machine-run.test.ts` (21 tests).
+- **Mind:**
+  - An edit under `tools/` or `src/` restarts the API. A machine run survives it; the app's own runs do not.
+  - The numbers in machines are illustrative (M-00).
+
+**Progress, 17 October 2026 (later the same day): phase 1 and M-14 are built, and the chapter plays in four looks with a camera that turns. The phase 0 gate is still the creator's.**
+
+- **Watch it.** Open the board *Every AI Model, Explained V2 · machine spike* (`storyboards/every-ai-model-explained-2-machine.json`) and play the Engine chapter (scenes 03–07) in the **2D** view. The original board is untouched.
+  - **Four looks.** The chapter is on the board in four scene graph looks, each with the same machine and scenes: *Two-Ink Riso*, *White/Blue Isomentrics*, *Futuristic V2* and *Penil Drawing · token engine*. Only the callout differs, because each look draws its own.
+  - **Switching.** In the 2D tab, choose one of these looks and press **Switch without drawing**. A scene graph look cannot be one scene's own look (`sceneLookOf`), so the switch is the whole video's. Scenes outside the chapter play as their sketch.
+  - **The camera turns (M-14).** Scene 03 opens front-on on the app, flat as an app's tile, and turns to isometric as it opens. Scene 04 turns front-on to the cutter, so the strip reads as a line of text, then back to isometric for the paragraph. Scene 06 turns front-on to the wall of dials while it trains, then back to isometric and up as the weights lift out. Scene 07 ends wide on the three apps, turning slowly about them as a lens's perspective comes in.
+  - **Sheets.** Every scene at its beats, per look, is in `renders/machine-spike/<look>/`.
+- **Rebuild it.** The sources are in `scripts/machine-spike/`. Run them in this order; the last two run with `node --import tsx`.
+  - `token-engine.mjs` writes the machine in the format (`library/machines/token-engine.json`).
+  - `engine-scenes.mjs` writes the scenes for every look.
+  - `board.ts` compiles the machine and puts it and the scenes on the spike board. It keeps whichever look the video is in.
+  - `sheets.ts` draws the sheets through the dev server.
+- **Phase 2: the authoring run** (built the same day; its gate is a run the creator keeps).
+  - **The run** (`tools/machine/run.ts`) is a process of its own, so it carries on through the API's restarts. Its state is in `renders/machines/<id>/run.json`; its pictures are in `renders/machines/<id>/<version>/`.
+  - **invent** writes the model of what happens (checked by running its tests; a model that fails goes back) and three machines to choose from, then waits for the creator's pick.
+  - **build** writes the machine picked. The audit and the scene graph check it, the model repairs what they find with patches, and then it is drawn plainly from several cameras and looked at. This repeats until it passes, or the rounds or the cap (default $8) run out. The machine is then drawn in three looks.
+  - **A note** on a built machine makes its next version from a patch, and the version before stays as it was.
+  - **Every call is one system prompt and one message.** The system prompt is the guide and the token engine as a worked example (`tools/machine/prompts.ts`), cached across calls. The message is the machine as it is now and what to do, with only that round's picture.
+  - **The API** (`tools/vite-machines.ts`, under `/api/library/machines`) creates, picks, revises, stops and deletes. **The Machines section** on the Looks page (`src/looks/MachinesSection.tsx`) shows each machine's run, its proposals to pick from, its pictures, its audit and its parts, and takes a note.
+  - **The gate run.** The idea: "Mixture of Experts: a small gate switches on only a few expert blocks of weights for each token…", for the video's scenes `dense-cost`, `moe` and `eighteen-tiles`.
+    - invent proposed three machines: a relay lamp board, a pipe organ and a press line. The creator picked the lamp board.
+    - Its first model failed its tests, and a repair made it worse. The fixes: a reply that fails more is not taken, a model nested a level down is read, and a model-only step (`truth`) writes it again with the proposals standing. That step passed first time, for $0.22.
+    - **The build:** $2.34 in 6 calls. The first draft had 65 parts with many findings, and one repair made it pass every check. The look round then changed it, and four repairs did not bring it back to zero, so it was saved with one drawing-order finding (two tiles, seen from behind at a low angle). Since then, the run keeps the last version that passed when later rounds end worse.
+    - **What it made:** a recognisable lamp board in all three looks. It has a card reader (the gate), a wall of 18 lamp tiles, a row of relays, and a meter cabinet with the tile count and an ammeter. The dense test lights the whole wall, and the doubled wall lights twice as much. It is plainer than the hand-built token engine, it sits small in the frame, and its "all 18 / half / just one" readout floats at the top of the frame rather than on the machine.
+    - **v2 from a note** ("make the lamp wall bigger, the centre of attention; put the all 18 / half 9 / just one readout on the meter cabinet, not floating above the machine; make the card reader a clear gate in front of the wall"): $1.54 in 6 calls.
+      - The patch's first check found one budget problem, and one repair made it pass.
+      - The first look broke it (30 overlaps), and two repairs brought it back to passing. A second look changed it again, and it still passed.
+      - Every part of the note landed: the wall dominates, the readout is three plates on the cabinet (the "just one" plate lights), and the gate stands in front of the wall. v1 is kept as it was.
+    - **In all, $4.80:** $0.70 invent, $0.22 model, $2.34 build, $1.54 revise. Whether this passes the gate is the creator's call.
+  - **Tests** (`tests/machine-run.test.ts`) use a scripted model. invent sends a failing model back and waits for a pick; build repairs what the audit finds and saves; a note makes the next version; patches replace, add and remove.
+- **Phase 1: format, compiler, audit** (`src/machine/`).
+  - **The format** (`types.ts`) as built differs from the M-04 sketch in a few ways:
+    - A part has `pieces`, drawn with it and moving with it: a column's token, a panel's dials, a hopper's mouth.
+    - A part has a `face` for a mark or a word that lies on it, and `litAs` to light several parts as one.
+    - A machine has an `enclosure` (the app's housing, drawn over the parts) and `displays` (readouts that face the camera).
+    - The truth is the scene graph's own model, with its sources and tests.
+  - **The compiler** (`compile.ts`) makes a prefab whose parts are a sorted group. Each tone becomes a material, lit when the instance's `lit` names the part. Marks get `facing`, words get `lay`, and `explode` moves each part along its way out.
+  - **The audit** (`audit.ts`) runs the compiled machine through the scene graph. It checks the machine at rest and at the end of every truth test, from 24 camera angles (eight yaws at three pitches). It checks the budget, the map, mounts, overlaps, drawing order (a ray from the camera decides which of two overlapping solids is in front) and truth.
+  - **What the audit caught.** The token engine passes. Getting there, the audit found real faults:
+    - tokens sinking into the bed as they fell off the conveyor;
+    - conveyor tokens overlapping, because their eased motion bunched them;
+    - finished tokens kept as invisible geometry;
+    - two flaws in the first sorting rule (below).
+  - **Not done yet:** the `lathe` and `tube` shapes (the token engine needs neither), the line-end and crowding checks, and the theme converter writing tones. Phase 2's authoring run and phase 3's director and production card are also still to come.
+- **M-14: the camera that turns** (`src/sg/`).
+  - **The pieces as built:**
+    - an `orbit` projection with yaw, pitch, a field of view and a target, all animatable;
+    - `turn` on solids;
+    - boxes painted from any angle by the way each face points, with a material `outline`;
+    - `sort`ed groups and `facing` marks;
+    - text `lay`ed in a face's plane.
+  - **How the sort works.** It compares solids, not whole parts. Where two solids' boxes are apart along an axis, the camera's side of the gap is in front. Where axes disagree, the two cannot overlap on the frame. `on` is only a tie-break for solids touching all round.
+  - **What the audit showed about the first sort.** It treated `on` as a hard rule, which drew a blade hanging between two posts over the front post. And one box round a whole part (a cartridge with a hopper overhanging it) was too coarse to separate it from what stands in front.
+  - **Tests.** `tests/sg-machine.test.ts` covers the camera, turns, sorting (including the case where middles fail), faces, laid text and layered paints. `tests/machine.test.ts` covers the compiler, and the audit passing the token engine and catching each fault it is for.
+- **Looks.**
+  - The riso, white-blue and futuristic themes have `tones` with an `outline`. Without the outline, a look's ink line was lost from any angle but isometric.
+  - **The pencil look** (`library/sg/looks/penil-drawing-v1/theme.json`) is written by hand from the look's own style. Its faces are laid in with pencil hatching over the paper (layered face paints), lit from the upper left, with a graphite outline that wanders (the theme's `line`: a wobble every 26 px). It adds the paper's fibres and specks, a boiling grain, and its own pencilled callout.
+  - Re-running the theme converter would drop the tones.
+- **Numbers.** The engine's numbers are illustrative: "Paris" clearly first among the candidates (50.4%), "." and "," nearly tied after it, and billions of weights. The token splits and the raw and chat answers are the script's. (A first pass measured them on a local open model and labelled the cartridge with its name; that was dropped, see M-00.)
+- **Found by the spike.**
+  - **Scene graph.** An `if` whose expression gives text counts as false, because `num` turns a string into 0; compare with `!= ''`.
+  - **App.** The player's "not sketched yet" badge sits at the bottom left, because the spike board has no sketch mock for these scenes. Captions are kept above it.
+- **Test suite.** 381 of 388 pass. The 7 failures come from other work, not from this change:
+  - the v1 board's Editor edits;
+  - planning-prompt word counts and plan validation;
+  - the art-direction prompt;
+  - two `look2d-run` tests that fail by timing: a temp-folder race, and a pause test that passes on a rerun with no change.
+
+  The spike board passes the stored-storyboard check.
 
 **M-00 · Decisions**
 
@@ -14,6 +118,7 @@ The creator decided these on 17 October 2026:
 - **Looks.** Only looks with a scene graph version. The spike uses three: `two-ink-riso-v1` (already a look tried on this board), `white-blue-isomentrics-v1` (isometric) and `futuristic-v2-v2` (technical ink).
 - **Who chooses.** Only the creator puts a machine in a video. The visual director never proposes one.
 - **Size.** 30–60 parts. A repeat (12 slugs, 48 dials) counts as one part.
+- **Numbers are illustrative** (decided later the same day). The videos teach; they are not proof. A machine's numbers must be plausible, agree with the script, and stay the same from scene to scene. They are not measured: no model or tool is run to find them, and the machine is not labelled with where a number came from.
 
 **M-01 · The question, and the short answer**
 
@@ -194,7 +299,7 @@ The thresholds start from anatomy's, scaled to the 1600 × 900 frame. The report
 
 The run is `tools/machine-job.ts`, with the same job shape as the look runs (`LookJob`: phases, todo, done, failed, cost and cancel). Each step is checked before the next one starts.
 
-1. **Truth.** Write the facts, vars, inputs, `step` and tests. The sources are the storyboard's narration and on-screen numbers, which must agree; the creator's note; real tools run once (a tokenizer, a small open model) when the facts are their outputs; and the web, only when asked. Run the tests in the sandbox, and repair until they pass. This step is text only, so it is cheap.
+1. **Truth.** Write the facts, vars, inputs, `step` and tests from the storyboard's narration and on-screen numbers and the creator's note. The numbers are illustrative: plausible, in agreement with the script, and nothing is measured (M-00). Run the tests in the sandbox, and repair until they pass. This step is text only, so it is cheap.
 2. **Invent.** Propose three machines, each with its `maps` table and a sentence on its silhouette. The rules come from anatomy: a real object that could be built, no boxes or arrows, and never a copy of a reference. **The creator picks one**, or asks for three more. This step decides whether the result is good, so it is a human choice, and it costs cents.
 3. **Parts list.** Ids, groups, tones, mounts and meanings, 30–60 parts. The mounts and maps are checked before any geometry is written.
 4. **Geometry.** Shapes and positions. They are compiled, drawn at rest in a neutral monochrome theme (the default tone ramp), audited, and repaired with patches until the audit passes, as `tools/sg/format.ts` patches scenes. The run looks at the sheet every round.
@@ -333,3 +438,20 @@ The mapping does the explaining. "The scores come from training" is the same col
 | `next-token` | The slot opens, the columns rise with the real scores, and the picker drops "Paris" in. The loop runs twice more. | Pans along the tray to the columns. |
 | `weights` | Documents go into the hopper, the chips light, the dials turn and "Paris" climbs. The cartridge then lifts out. Starts from `untrained`. | Tilts down to the chips, then up to the cartridge. |
 | `raw-to-chat` | The leaky-tap prompt gives the raw output, Q&A cards go in, and the same prompt is answered. Three housings with different tools stand on the amber line, the same engine in each. | Pulls back to wide. |
+
+**M-14 · A camera that turns: the director in 3D**
+
+Decided 17 October 2026: the director can turn the camera and the solids, so a scene can go from front-on 2D to isometric, to a plan view or to perspective, with no clear break. This is what the board's brief asks for.
+
+- **In the format, not in a renderer.** The director and the production card write the camera in the scene graph. The Canvas renderer draws it now; the WebGL renderer can draw the same scenes later (`docs/scene-graph.md`). Neither the director nor a scene names the renderer.
+- **The camera.** `projection: 'orbit'` with `yaw` and `pitch` in degrees, `fov` (0 is orthographic; above 0 is perspective) and `target`, the point it turns about. All four can be animated, like `at` and `zoom`.
+  - Yaw 45 and pitch 35.26 is exactly the looks' isometric view, so isometric scenes carry on unchanged and can turn from there.
+  - Yaw 0 and pitch 0 is front-on, flat 2D. Pitch 90 is a plan view.
+  - `ground` placements keep meaning the isometric frame pixel, so a layout does not slide as the camera turns.
+- **Solids turn.** An entity's `turn` (degrees about x, y and z) turns its box and its children in 3D. Cylinders turn about z only for now.
+- **Faces decide their paint.** Under an orbit camera, a box paints the faces turned toward the camera. Each takes the look's top, light-side or dark-side paint by the way it points. So a look's shading holds at any angle, lit from the upper left of the frame as the looks are. A material's `outline` strokes the visible faces.
+- **Parts sort every frame.** A group with `sort` draws its children back to front for the current camera. A child's `on` (the part it stands on) always draws first. The machine's parts list gives that order.
+- **Words and dials stay on their faces.** An entity's `facing` (its face's normal) hides it when that face turns away. A text's `lay` (the direction it runs) draws it in the face's own plane.
+- **What can turn.** Only solids: machines, boxes, cylinders and world-space polygons. Captions, tags and screen graphics keep facing the camera. Most converted look prefabs are flat drawings of solids; they stay drawings until they are rebuilt as solids.
+- **The audit** (M-07) checks the drawing order across a sweep of camera angles, not only at the default view.
+- **Pulled forward from phase 4 with it:** a line manner for sketched looks (`Theme.line`: wobble along every stroke) and layered face paints. Together they draw the machine in a pencil look ("Penil Drawing").

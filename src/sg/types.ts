@@ -11,7 +11,7 @@ export type Point = Num[] | { ground: [Num, Num]; z?: Num } | string;
 /** A paint: a colour (#hex, rgb()), a palette key ("side"), "mix(a,b,k)", "=param", a gradient or a pattern. */
 export type Paint = string | Gradient | Pattern;
 /** The kit's textures as a fill: halftone dots, hatching or grain, tiled; `offset` shifts the tiling (a grain that boils). */
-export interface Pattern { pattern: 'halftone' | 'hatch' | 'grain'; col?: string; size?: Num; gap?: Num; density?: Num; lw?: Num; angle?: Num; offset?: [Num, Num] }
+export interface Pattern { pattern: 'halftone' | 'hatch' | 'grain'; col?: string; size?: Num; gap?: Num; density?: Num; lw?: Num; angle?: Num; offset?: [Num, Num]; /** Printed at this opacity (a layer of a face's paints). */ alpha?: Num }
 /**
  * A linear gradient. Its ends are in the shape's own unit frame: a box face's [s, t] (0..1 along its first edge and
  * up), otherwise the shape's bounds ([0, 0] top left, [1, 1] bottom right). `axis` keeps only x or y of the ends,
@@ -92,8 +92,14 @@ export interface Kit { prefabs: Record<string, Prefab> }
 export interface Clip { targets: string[]; at?: Num; stagger?: Num; anim: Anim[] }
 
 export interface CameraDef {
-  /** flat: frame pixels; iso: the looks' isometric; perspective: a lens at `eye` looking along +y, z up. */
-  projection?: 'flat' | 'iso' | 'perspective';
+  /**
+   * flat: frame pixels; iso: the looks' isometric; perspective: a lens at `eye` looking along +y, z up; orbit: a
+   * camera turning about `target` by `yaw` and `pitch` (yaw 45, pitch 35.26 is the isometric view exactly; yaw 0,
+   * pitch 0 is front-on; pitch 90 a plan), orthographic at fov 0 and in perspective above it.
+   */
+  projection?: 'flat' | 'iso' | 'perspective' | 'orbit';
+  /** Orbit: degrees about z (0: looking along +y), degrees down from level, the lens's vertical field of view in degrees (0: orthographic), and the world point it turns about (a ground pixel of the isometric frame, or [x, y, z]). */
+  yaw?: Num; pitch?: Num; fov?: Num; target?: Point;
   /** Perspective: where the eye is [x, y, z], its focal length in frame pixels, and the frame point straight ahead. */
   eye?: Num[]; focal?: Num; center?: [Num, Num];
   /** The frame point looked at, and the zoom (the kit's camera keys). */
@@ -126,6 +132,7 @@ export interface Entity {
   space?: 'world' | 'plane' | 'screen';
   /** Draw order before depth: higher draws later. Only an entity at the top of the scene (or the background) sorts. */
   layer?: Num;
+  /** Its material: a theme material, a machine's tone ("tone:hi"), or "=expr" naming one ("=lit=='cutter' ? 'tone:lit' : 'tone:mid'"). */
   material?: string;
   style?: Style;
   shadow?: ShadowSpec | false;
@@ -136,7 +143,44 @@ export interface Entity {
   if?: Num;
   /** One copy per index; `as` names the index in the copies' expressions. */
   repeat?: { count: Num; as: string };
+  /** Turned in 3D, degrees about x, y and z: its box and its children's places (world space; a cylinder turns about z only). */
+  turn?: Num[];
+  /** Its children draw back to front for the camera of each frame, each after the sibling it stands `on`. */
+  sort?: boolean;
+  /** The sibling it stands on, in a sorted group: drawn after it whatever the camera. */
+  on?: string;
+  /** The normal of the face it lies on (local): hidden while that face is turned away from the camera. */
+  facing?: Num[];
+  /** A text laid in its face's plane, running this way (local); its up is lay × facing. */
+  lay?: Num[];
+  /** A machine's inputs over the scene, [seconds, input, args]: what its model is run with (model.ts). */
+  drive?: Drive;
+  /** The named state of its model it starts the scene in (a state of the prefab's model). */
+  start?: string;
   children?: Entity[];
+}
+
+/** [seconds, input, args]: a machine's input at a time, as a cue is. */
+export type Drive = [number, string, Record<string, unknown>?][];
+
+/**
+ * A machine's model (docs/machine-plan.md): its state, run ahead of time over the scene from the inputs an instance
+ * is driven with, so a frame stays a pure function of t. The prefab's expressions read the state as `m` and the
+ * facts as `facts`.
+ */
+export interface PrefabModel {
+  /** Each var at t = 0: a number, a list of numbers, or text. */
+  init: Record<string, unknown>;
+  /** Named states a scene can start in, as vars set over init ("untrained"). */
+  states?: Record<string, Record<string, unknown>>;
+  /** `function step(s, ev, t, dt, facts, rand)`: the state a step on, given a copy of the last (s) and the events of the step. */
+  step: string;
+  /** The real numbers and outputs it is built on. */
+  facts?: Record<string, unknown>;
+  /** Vars that jump rather than glide between steps (an index, a count). */
+  held?: string[];
+  /** Steps a second (60). */
+  rate?: number;
 }
 
 export interface Prefab {
@@ -145,16 +189,28 @@ export interface Prefab {
   params: Record<string, unknown>;
   /** Named points in the prefab's own space, others move to and stand on ("pedestal.top"). */
   anchors?: Record<string, Num[]>;
+  /** A machine: its parts read the model's state, run from the instance's `drive`. */
+  model?: PrefabModel;
   children: Entity[];
 }
 
+/** The tone a part of a machine is drawn in, from the base (darkest) to the subject (brightest), and the one lit part. */
+export type Tone = 'lo' | 'mid' | 'hi' | 'lit' | 'faint' | 'cavity';
+
+/** A face's paint, or several printed one over another (a base colour, then hatching and grain). */
+export type FacePaint = Paint | Paint[];
 export interface Material {
-  /** Box faces: in iso, left (toward the viewer's left) and right; in perspective, front (facing the eye) and side. */
-  top?: Paint; left?: Paint; right?: Paint; front?: Paint;
-  side?: Paint;
+  /**
+   * Box faces: in iso, left (toward the viewer's left) and right; in perspective, front (facing the eye) and side.
+   * Under an orbit camera each visible face takes top, left (lit side), right (shaded side) or front by the way it points.
+   */
+  top?: FacePaint; left?: FacePaint; right?: FacePaint; front?: FacePaint;
+  side?: FacePaint;
+  /** A line round every visible face of a box, at any angle (the iso `edges` are drawn only in iso). */
+  outline?: { stroke: Paint; width: Num; alpha?: Num };
   /** Strokes along a box's edges, in unit coordinates: x and y from −1 to 1, z from 0 (ground) to 1 (top). */
   edges?: { points: number[][]; stroke: Paint; width: Num; alpha?: Num }[];
-  /** For a cylinder's top. */
+  /** A cylinder's line: round its top, and round its side. */
   topStroke?: Paint; topWidth?: Num;
 }
 
@@ -165,6 +221,8 @@ export interface Theme {
   fonts: { display: string; mono: string; weight?: number };
   camera: CameraDef;
   materials: Record<string, Material>;
+  /** How a machine's tones are drawn in this look (material "tone:mid"); a tone left out is mixed from the palette. */
+  tones?: Partial<Record<Tone, Material>>;
   shadows: Record<string, { color: string; blur: number; alpha: number }>;
   /** Drawn first in every frame, under the camera's reach (screen space unless said). */
   background: Entity[];
@@ -177,6 +235,8 @@ export interface Theme {
   /** How the shared kit's prefabs draw in this look: a flat drop shadow under plates and marks (true: straight down),
    *  and a line around them. In every prefab's expressions as kitShadow (0/1), kitShadowDx, kitShadowDy, kitR. */
   kit?: { shadow?: boolean | [number, number]; line?: { color: string; width: number } };
+  /** How the look's strokes are drawn: a hand-drawn wobble (frame pixels) every `step` pixels along them. */
+  line?: { wobble?: number; step?: number };
   prefabs: Record<string, Prefab>;
   /** The look's own scenes this theme was rewritten from, by app id. */
   source?: { look: string; version: string };

@@ -331,6 +331,300 @@
       }
     }
   },
+  "tones": {
+    "lo": {
+      "top": "tint",
+      "left": "shade2",
+      "right": "side",
+      "front": "shade2",
+      "side": "shade2",
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "#FFFFFF",
+          "width": 1.5,
+          "alpha": 0.9
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "stroke": "lit",
+          "width": 1,
+          "alpha": 0.9
+        }
+      ],
+      "outline": {
+        "stroke": "#FFFFFF",
+        "width": 1.4,
+        "alpha": 0.85
+      }
+    },
+    "mid": {
+      "top": "top",
+      "left": "face",
+      "right": "lit",
+      "front": "face",
+      "side": "face",
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "#FFFFFF",
+          "width": 1.5,
+          "alpha": 0.9
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "stroke": "lit",
+          "width": 1,
+          "alpha": 0.9
+        }
+      ],
+      "outline": {
+        "stroke": "#FFFFFF",
+        "width": 1.4,
+        "alpha": 0.85
+      }
+    },
+    "hi": {
+      "top": "top",
+      "left": "bg2",
+      "right": "shade2",
+      "front": "bg2",
+      "side": "bg2",
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "#FFFFFF",
+          "width": 1.5,
+          "alpha": 0.9
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "stroke": "lit",
+          "width": 1,
+          "alpha": 0.9
+        }
+      ],
+      "outline": {
+        "stroke": "#FFFFFF",
+        "width": 1.4,
+        "alpha": 0.85
+      }
+    },
+    "lit": {
+      "top": "top",
+      "left": "lit",
+      "right": {
+        "stops": [
+          [
+            0,
+            "side"
+          ],
+          [
+            1,
+            "dark"
+          ]
+        ],
+        "from": [
+          1,
+          1
+        ],
+        "to": [
+          0,
+          0
+        ],
+        "axis": "y"
+      },
+      "front": "lit",
+      "side": "side",
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "#FFFFFF",
+          "width": 1.5,
+          "alpha": 0.9
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "stroke": "lit",
+          "width": 1,
+          "alpha": 0.9
+        }
+      ],
+      "outline": {
+        "stroke": "#FFFFFF",
+        "width": 1.4,
+        "alpha": 0.85
+      }
+    },
+    "faint": {
+      "top": "grid",
+      "left": "dim",
+      "right": "shade2",
+      "front": "dim",
+      "side": "dim",
+      "edges": [
+        {
+          "points": [
+            [
+              -1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "stroke": "#FFFFFF",
+          "width": 1.5,
+          "alpha": 0.9
+        },
+        {
+          "points": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "stroke": "lit",
+          "width": 1,
+          "alpha": 0.9
+        }
+      ],
+      "outline": {
+        "stroke": "#FFFFFF",
+        "width": 1.4,
+        "alpha": 0.85
+      }
+    },
+    "cavity": {
+      "top": "dark",
+      "left": "side",
+      "right": "dark",
+      "front": "side",
+      "side": "side"
+    }
+  },
   "background": [
     {
       "note": "the paper",

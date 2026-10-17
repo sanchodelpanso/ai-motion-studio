@@ -1,6 +1,7 @@
 // Expressions: the small safe language a prefab's values and a scene's procedural motion are written in —
 // "r*0.24*0.62", "eout(seg(p,0.85,1))", "0.5+0.5*sin(t*5)", "from[0]". Arithmetic, comparisons, &&, ||, a ? b : c,
-// indexing (a[0], a.x), and a fixed set of functions. No assignment, no access to anything but the scope.
+// indexing (a[0], a.x; m.slot: a field of a machine's state), and a fixed set of functions. No assignment, no access
+// to anything but the scope.
 // Each distinct source is compiled once to a closure.
 
 import { SPRING_PRESETS, springAt, springConfig, springEase, springSettle } from '../engine/spring.ts';
@@ -106,7 +107,11 @@ export function compile(src: string): Node {
     let v = primary();
     for (;;) {
       if (peek() === '[') { next(); const k = ternary(); expect(']'); const o = v; v = s => { const a = o(s); return Array.isArray(a) ? a[n(k(s))] : undefined; }; continue; }
-      if (peek() === '.') { next(); const name = next(), idx = { x: 0, y: 1, z: 2 }[name]; const o = v; v = s => { const a = o(s); return Array.isArray(a) && idx !== undefined ? a[idx] : undefined; }; continue; }
+      if (peek() === '.') {
+        next(); const name = next(), idx = { x: 0, y: 1, z: 2 }[name]; const o = v;
+        v = s => { const a = o(s); return Array.isArray(a) ? (idx !== undefined ? a[idx] : undefined) : a && typeof a === 'object' && Object.hasOwn(a, name) ? (a as Record<string, Value>)[name] : undefined; };
+        continue;
+      }
       return v;
     }
   }

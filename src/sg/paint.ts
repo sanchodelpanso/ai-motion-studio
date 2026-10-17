@@ -3,7 +3,7 @@
 // Every shape's geometry is its entity's projected local points; paints, gradients, patterns, shadows, edges and
 // masks come resolved from the evaluator.
 import { ease, hash, setMeasure } from './expr.ts';
-import { evaluate, projection, type Block, type Frame, type Item, type Projection, type RPaint, type V2, type V3 } from './evaluate.ts';
+import { evaluate, mulMV, projection, type Block, type Frame, type Item, type Projection, type RFacePaint, type RMaterial, type RPaint, type V2, type V3 } from './evaluate.ts';
 import type { Kit, SceneDoc, Theme, Transition } from './types.ts';
 
 const W = 1600, H = 900;
@@ -86,13 +86,49 @@ const ellipsePts = (x: number, y: number, rx: number, ry: number): V2[] => Array
 
 interface Ctx { c: CanvasRenderingContext2D; proj: Projection; theme: Theme; t: number }
 
-/** A local point of the item, on the frame. */
+/** A local point of the item in the world (turned with it, when it is turned), and on the frame. */
+const worldOf = (it: Item, l: V3): V3 => {
+  const s: V3 = [it.scale[0] * l[0], it.scale[1] * l[1], it.scale[2] * l[2]], t = it.basis ? mulMV(it.basis, s) : s;
+  return [it.world[0] + t[0], it.world[1] + t[1], it.world[2] + t[2]];
+};
 const at = (it: Item, proj: Projection) => (l: V3): V2 => {
-  const s = proj.toScreen([it.world[0] + it.scale[0] * l[0], it.world[1] + it.scale[1] * l[1], it.world[2] + it.scale[2] * l[2]]);
+  const s = proj.toScreen(worldOf(it, l));
   return [s[0] + it.nudge[0], s[1] + it.nudge[1]];
 };
-const worldOf = (it: Item, l: V3): V3 => [it.world[0] + it.scale[0] * l[0], it.world[1] + it.scale[1] * l[1], it.world[2] + it.scale[2] * l[2]];
 const n = (v: unknown, d = 0) => (typeof v === 'number' ? v : d);
+
+/** A number for an item's hand-drawn wobble: the same for the same item, frame after frame. */
+const seedOf = (id: string) => { let h = 7; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0; return h; };
+/**
+ * A hand-drawn stroke along points as the current path (the look's `line`): broken every `step` pixels, each break
+ * nudged by up to `wob` pixels, and smoothed through the breaks, as a pencil line wanders.
+ */
+function wobblePath(c: CanvasRenderingContext2D, pts: V2[], closed: boolean, wob: number, step: number, seed: number) {
+  const out: V2[] = [];
+  for (let i = 0; i < (closed ? pts.length : pts.length - 1); i++) {
+    const p = pts[i], q = pts[(i + 1) % pts.length], k = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / step));
+    for (let j = 0; j < k; j++) out.push([p[0] + (q[0] - p[0]) * j / k, p[1] + (q[1] - p[1]) * j / k]);
+  }
+  if (!closed) out.push([...pts[pts.length - 1]] as V2);
+  out.forEach((p, i) => { p[0] += (hash(seed, i * 2) - 0.5) * 2 * wob; p[1] += (hash(seed, i * 2 + 1) - 0.5) * 2 * wob; });
+  const mid = (a: V2, b: V2): V2 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  c.beginPath();
+  if (out.length < 2) return;
+  if (closed) {
+    const s0 = mid(out[out.length - 1], out[0]);
+    c.moveTo(s0[0], s0[1]);
+    out.forEach((p, i) => { const q = mid(p, out[(i + 1) % out.length]); c.quadraticCurveTo(p[0], p[1], q[0], q[1]); });
+    c.closePath();
+  } else {
+    c.moveTo(out[0][0], out[0][1]);
+    for (let i = 1; i < out.length - 1; i++) { const q = mid(out[i], out[i + 1]); c.quadraticCurveTo(out[i][0], out[i][1], q[0], q[1]); }
+    c.lineTo(out[out.length - 1][0], out[out.length - 1][1]);
+  }
+}
+/** The look's wobble, when it draws its lines by hand. */
+const wobbleOf = (x: Ctx) => (x.theme.line?.wobble ?? 0) > 0 ? { wob: x.theme.line!.wobble!, step: x.theme.line!.step ?? 26 } : null;
+/** Points round an ellipse arc, from angle a0 to a1 (y down). */
+const arcPts = (cx: number, cy: number, rx: number, ry: number, a0: number, a1: number, k = 12): V2[] => Array.from({ length: k + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / k; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
 
 /**
  * The outline of a 2D shape (rect, circle, ground or flat ellipse, poly, path) as the current path, and its unit
@@ -161,10 +197,10 @@ function castShadow(x: Ctx, it: Item, footprint: V2[]) {
   const { c } = x;
   c.save(); c.filter = `blur(${sh.blur}px)`; c.globalAlpha *= sh.alpha; c.fillStyle = sh.color; poly(c, h); c.fill(); c.restore();
 }
-function strokeAndFill(x: Ctx, it: Item, frame: UnitFrame, fill = true) {
+function strokeAndFill(x: Ctx, it: Item, frame: UnitFrame, fill = true, stroke = true) {
   const { c } = x, s = it.style;
   if (fill && s.fill !== undefined) { c.fillStyle = fillStyle(c, s.fill, frame)!; c.fill(s.rule ?? 'nonzero'); }
-  if (s.stroke !== undefined) {
+  if (stroke && s.stroke !== undefined) {
     // A fill's soft shadow is enough; the stroke over it casts none of its own.
     if (fill && s.fill !== undefined && s.shadow) c.shadowColor = 'transparent';
     c.strokeStyle = fillStyle(c, s.stroke, frame)!; c.lineWidth = (s.width ?? 1) * it.scale[0];
@@ -172,11 +208,62 @@ function strokeAndFill(x: Ctx, it: Item, frame: UnitFrame, fill = true) {
   }
 }
 
+/**
+ * Fills the current path as a solid's face: its paints one over another (a base, then hatching and grain), each
+ * pattern at its own opacity; a face that starts with a pattern is printed on the look's paper, not on air.
+ */
+function fillFace(x: Ctx, p: RFacePaint, frame: UnitFrame) {
+  const { c } = x, layers = Array.isArray(p) ? p : [p];
+  layers.forEach((l, i) => {
+    const pat = typeof l === 'object' && 'pattern' in l;
+    if (pat && i === 0) { c.fillStyle = x.theme.palette.bg ?? '#ffffff'; c.fill(); }
+    c.save();
+    if (pat && l.alpha !== undefined) c.globalAlpha *= l.alpha;
+    c.fillStyle = fillStyle(c, l, frame)!; c.fill();
+    c.restore();
+  });
+}
+
+/** A box's six faces: outward normal, and corners from the bottom edge up (a top's from its −y edge), in unit coordinates. */
+const FACES: { n: V3; q: V3[] }[] = [
+  { n: [1, 0, 0], q: [[1, -1, 0], [1, 1, 0], [1, 1, 1], [1, -1, 1]] },
+  { n: [-1, 0, 0], q: [[-1, 1, 0], [-1, -1, 0], [-1, -1, 1], [-1, 1, 1]] },
+  { n: [0, 1, 0], q: [[1, 1, 0], [-1, 1, 0], [-1, 1, 1], [1, 1, 1]] },
+  { n: [0, -1, 0], q: [[-1, -1, 0], [1, -1, 0], [1, -1, 1], [-1, -1, 1]] },
+  { n: [0, 0, 1], q: [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]] },
+  { n: [0, 0, -1], q: [[-1, 1, 0], [1, 1, 0], [1, -1, 0], [-1, -1, 0]] },
+];
+/**
+ * A box from any angle (an orbit camera, or a turned box): the faces turned toward the camera, each painted by the way
+ * it points — its top, its lit side (toward the frame's left, where the looks' light comes from), its shaded side, or
+ * front-on — then the material's outline round each.
+ */
+function solidBox(x: Ctx, it: Item, hw: number, hd: number, h: number, m: RMaterial) {
+  const { c, proj } = x, P = at(it, proj), seen: V2[][] = [];
+  const unit = (q: V2[]): UnitFrame => (u, v) => [q[0][0] + u * (q[1][0] - q[0][0]) + v * (q[3][0] - q[0][0]), q[0][1] + u * (q[1][1] - q[0][1]) + v * (q[3][1] - q[0][1])];
+  for (const f of FACES) {
+    const nw = it.basis ? mulMV(it.basis, f.n) : f.n;
+    if (!proj.faces(worldOf(it, [f.n[0] * hw, f.n[1] * hd, f.n[2] > 0 ? h : f.n[2] < 0 ? 0 : h / 2]), nw)) continue;
+    const q = f.q.map(([u, v, w]) => P([u * hw, v * hd, w * h]));
+    const side = nw[0] * proj.right[0] + nw[1] * proj.right[1] + nw[2] * proj.right[2];
+    const paint = nw[2] > 0.6 ? m.top : nw[2] < -0.6 ? m.right ?? m.side : side < -0.3 ? m.left : side > 0.3 ? m.right ?? m.side : m.front ?? m.left;
+    if (paint !== undefined) { poly(c, q); fillFace(x, paint, unit(q)); }
+    seen.push(q);
+  }
+  const o = m.outline;
+  if (!o) return;
+  const wob = wobbleOf(x), seed = seedOf(it.id);
+  c.save(); c.globalAlpha *= o.alpha; c.strokeStyle = fillStyle(c, o.stroke, boxFrame(0, 0, 1, 1)) as string; c.lineWidth = o.width * it.scale[0]; c.lineJoin = 'round'; c.lineCap = 'round';
+  seen.forEach((q, i) => { if (wob) wobblePath(c, q, true, wob.wob, wob.step, seed + i * 97); else poly(c, q); c.stroke(); });
+  c.restore();
+}
+
 function box(x: Ctx, it: Item) {
   const { c, proj } = x, P = at(it, proj), sh = it.shape, sx = it.scale[0], hw = n(sh.w) / 2, hd = n(sh.d) / 2, h = n(sh.h), m = it.material ?? {};
   castShadow(x, it, [P([-hw, -hd, 0]), P([hw, -hd, 0]), P([hw, hd, 0]), P([-hw, hd, 0])]);
   const face = (q: V2[]): UnitFrame => (u, v) => [q[0][0] + u * (q[1][0] - q[0][0]) + v * (q[3][0] - q[0][0]), q[0][1] + u * (q[1][1] - q[0][1]) + v * (q[3][1] - q[0][1])];
   const T = [P([-hw, -hd, h]), P([hw, -hd, h]), P([hw, hd, h]), P([-hw, hd, h])];
+  if (proj.kind === 'orbit' || it.basis) { solidBox(x, it, hw, hd, h, m); return; }
   if (proj.kind === 'perspective') {
     // Whichever faces turn toward the eye: the front (−y), the sides, the top. Each face's corners run
     // counter-clockwise seen from outside, so on the frame (y down) a face toward the eye has negative area.
@@ -190,12 +277,12 @@ function box(x: Ctx, it: Item) {
       const q = corners.map(P);
       const area = q.reduce((a, v, i) => { const w = q[(i + 1) % q.length]; return a + (v[0] * w[1] - w[0] * v[1]); }, 0);
       if (area >= 0 || p === undefined) continue;
-      poly(c, q); c.fillStyle = fillStyle(c, p, face(q))!; c.fill();
+      poly(c, q); fillFace(x, p, face(q));
     }
   } else {
     const L = [P([-hw, hd, 0]), P([hw, hd, 0]), P([hw, hd, h]), P([-hw, hd, h])];
     const R = [P([hw, hd, 0]), P([hw, -hd, 0]), P([hw, -hd, h]), P([hw, hd, h])];
-    for (const [q, p] of [[L, m.left], [R, m.right], [T, m.top]] as const) if (p !== undefined) { poly(c, q); c.fillStyle = fillStyle(c, p, face(q))!; c.fill(); }
+    for (const [q, p] of [[L, m.left], [R, m.right], [T, m.top]] as const) if (p !== undefined) { poly(c, q); fillFace(x, p, face(q)); }
   }
   for (const e of m.edges ?? []) {
     c.save(); c.globalAlpha *= e.alpha; c.strokeStyle = fillStyle(c, e.stroke, face(T))! as string; c.lineWidth = e.width * sx;
@@ -209,12 +296,22 @@ function cylinder(x: Ctx, it: Item) {
   castShadow(x, it, ellipsePts(bx, by, rbx, rby));
   c.beginPath(); c.moveTo(tx - rtx, ty); c.lineTo(bx - rbx, by); c.ellipse(bx, by, rbx, rby, 0, Math.PI, 0, true); c.lineTo(tx + rtx, ty); c.ellipse(tx, ty, rtx, rty, 0, 0, Math.PI, false); c.closePath();
   const side = m.side ?? it.style.fill;
-  if (side !== undefined) { c.fillStyle = fillStyle(c, side, boxFrame(Math.min(bx - rbx, tx - rtx), ty - rty, Math.max(bx + rbx, tx + rtx), by + rby))!; c.fill(); }
+  if (side !== undefined) fillFace(x, side, boxFrame(Math.min(bx - rbx, tx - rtx), ty - rty, Math.max(bx + rbx, tx + rtx), by + rby));
+  // An inked look outlines the side too, in its top's line (by hand, in a look that draws its lines by hand).
+  const wob = wobbleOf(x), seed = seedOf(it.id);
+  if (m.topStroke !== undefined) {
+    c.strokeStyle = fillStyle(c, m.topStroke, boxFrame(bx - rbx, ty, bx + rbx, by))!; c.lineWidth = (m.topWidth ?? 1) * sx; c.lineJoin = 'round';
+    if (wob) wobblePath(c, [[tx - rtx, ty], [bx - rbx, by], ...arcPts(bx, by, rbx, rby, Math.PI, 0).slice(1, -1), [bx + rbx, by], [tx + rtx, ty], ...arcPts(tx, ty, rtx, rty, 0, Math.PI).slice(1, -1)], true, wob.wob, wob.step, seed);
+    c.stroke();
+  }
   if (m.top !== undefined || sh.top) {
     c.beginPath(); c.ellipse(tx, ty, rtx, rty, 0, 0, Math.PI * 2);
     const f = boxFrame(tx - rtx, ty - rty, tx + rtx, ty + rty);
-    if (m.top !== undefined) { c.fillStyle = fillStyle(c, m.top, f)!; c.fill(); }
-    if (m.topStroke !== undefined) { c.strokeStyle = fillStyle(c, m.topStroke, f)!; c.lineWidth = (m.topWidth ?? 1) * sx; c.stroke(); }
+    if (m.top !== undefined) fillFace(x, m.top, f);
+    if (m.topStroke !== undefined) {
+      if (wob) wobblePath(c, arcPts(tx, ty, rtx, rty, 0, Math.PI * 2, 16).slice(0, -1), true, wob.wob, wob.step, seed + 1);
+      c.strokeStyle = fillStyle(c, m.topStroke, f)!; c.lineWidth = (m.topWidth ?? 1) * sx; c.stroke();
+    }
   }
 }
 
@@ -226,7 +323,7 @@ function paintItem(x: Ctx, it: Item) {
   if (s.shadow) { c.shadowColor = s.shadow.color; c.shadowBlur = s.shadow.blur; c.shadowOffsetX = s.shadow.dx; c.shadowOffsetY = s.shadow.dy; }
   // A frame-space shape sizes itself by the x scale; a different y scale (a squash, a stretch) stretches it about its
   // origin, as the original code's c.scale(sx, sy) did. Lines and curves have their points scaled already.
-  const flat2d = ['rect', 'circle', 'path', 'text'].includes(sh.kind) || (sh.kind === 'ellipse' && (sh.plane === 'screen' || it.space !== 'world')) || (sh.kind === 'poly' && it.space !== 'world');
+  const flat2d = !it.plane && (['rect', 'circle', 'path', 'text'].includes(sh.kind) || (sh.kind === 'ellipse' && (sh.plane === 'screen' || it.space !== 'world')) || (sh.kind === 'poly' && it.space !== 'world'));
   // Turned in the frame about its origin: shapes that face the camera, and everything in a flat look (lines and
   // curves have their points turned already; a box or a ground shape in a projected look turns with its place only).
   if (it.rot && sh.kind !== 'line' && sh.kind !== 'curve' && (flat2d || it.space !== 'world' || proj.kind === 'flat')) { c.translate(it.origin[0], it.origin[1]); c.rotate(it.rot); c.translate(-it.origin[0], -it.origin[1]); }
@@ -238,7 +335,13 @@ function paintItem(x: Ctx, it: Item) {
       const frame = outline(x, it);
       if (!frame) break;
       if (sh.kind === 'ellipse' && it.shadow) { const [a, b] = [frame(0, 0), frame(1, 1)]; castShadow(x, it, ellipsePts((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (b[0] - a[0]) / 2, (b[1] - a[1]) / 2)); outline(x, it); }
-      strokeAndFill(x, it, frame);
+      const wob = sh.kind === 'poly' && s.stroke !== undefined ? wobbleOf(x) : null;
+      if (!wob) { strokeAndFill(x, it, frame); break; }
+      // A look that draws by hand: the fill exact, its line wandering round it.
+      strokeAndFill(x, it, frame, true, false);
+      const P = at(it, proj), pts = (sh.points as number[][]).map(p => (p.length >= 3 && it.space === 'world' ? P([p[0], p[1], p[2]]) : [it.origin[0] + p[0] * sx, it.origin[1] + p[1] * sx] as V2));
+      wobblePath(c, pts, true, wob.wob, wob.step, seedOf(it.id));
+      strokeAndFill(x, it, frame, false);
       break;
     }
     case 'curve': {
@@ -267,7 +370,11 @@ function paintItem(x: Ctx, it: Item) {
         for (let i = 0; i < lens.length && left > 0; i++) { const f = Math.min(1, left / (lens[i] || 1)); cut.push([lerp(pts[i][0], pts[i + 1][0], f), lerp(pts[i][1], pts[i + 1][1], f)]); left -= lens[i]; }
         pts = cut;
       }
-      const frame = boxFrame(...bounds(pts)), path = (o: V2) => { c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(p[0] + o[0], p[1] + o[1]) : c.moveTo(p[0] + o[0], p[1] + o[1]))); };
+      const wob = wobbleOf(x), seed = seedOf(it.id);
+      const frame = boxFrame(...bounds(pts)), path = (o: V2) => {
+        if (wob) { wobblePath(c, pts.map(p => [p[0] + o[0], p[1] + o[1]] as V2), false, wob.wob, wob.step, seed); return; }
+        c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(p[0] + o[0], p[1] + o[1]) : c.moveTo(p[0] + o[0], p[1] + o[1])));
+      };
       c.lineCap = s.cap ?? 'butt'; c.lineJoin = s.join ?? 'round';
       if (it.layers?.length) for (const l of it.layers) {
         c.save(); c.globalAlpha *= l.alpha; c.strokeStyle = fillStyle(c, l.stroke, frame)!; c.lineWidth = l.width * sx; c.setLineDash(l.dash ?? []);
@@ -295,7 +402,10 @@ function font(x: Ctx, size: number, weight?: number, mono = false) {
 /** Text; with `words`, the kit's kinetic type; with `type`, the kit's typeOn. A stroke outlines the letters. */
 function text(x: Ctx, it: Item) {
   // Text scales with its entity, as every other shape does (a chip popping in grows its words with its plate).
-  const { c, t } = x, sh = it.shape, s = it.style, size = n(sh.size, 32) * it.scale[0], str = String(sh.text ?? ''), [ox, oy] = it.origin;
+  // Laid in a face's plane: drawn in the face's own frame (its run and its down), at its size in that frame.
+  const { c, t } = x, sh = it.shape, s = it.style, size = n(sh.size, 32) * (it.plane ? 1 : it.scale[0]), str = String(sh.text ?? '');
+  let [ox, oy] = it.origin;
+  if (it.plane) { c.translate(ox, oy); c.transform(it.plane[0], it.plane[1], it.plane[2], it.plane[3], 0, 0); ox = 0; oy = 0; }
   if (size < 0.5) return;
   c.font = font(x, size, sh.weight as number | undefined, sh.font === 'mono');
   if (sh.spacing !== undefined && 'letterSpacing' in c) (c as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${n(sh.spacing) * it.scale[0]}px`;
@@ -378,7 +488,7 @@ export function measureIn(theme: Theme) {
  * kit's do (src/storyboard/animatic.ts, __frame).
  */
 export function paintFrame(c: CanvasRenderingContext2D, frame: Frame, doc: SceneDoc, theme: Theme, prev?: CanvasImageSource | null) {
-  const x: Ctx = { c, proj: projection(theme.camera, frame.camera), theme, t: frame.t }, s = frame.t, tr: Transition = doc.transition ?? 'cut';
+  const x: Ctx = { c, proj: projection(frame.view, frame.camera), theme, t: frame.t }, s = frame.t, tr: Transition = doc.transition ?? 'cut';
   const p = seg(s, 0, tr === 'fade' ? 0.6 : tr === 'dissolve' || tr === 'slide' || tr === 'clock' ? 0.5 : 0.32), on = p < 1;
   const join = on && !!prev && (tr === 'iris' || tr === 'wipe' || tr === 'clock' || tr === 'whip' || tr === 'slide' || tr === 'dissolve');
   const ri = lerp(0, 960, ease('eout', p)), xw = W * ease('eout', p), sweep = ease('eio', p) * Math.PI * 2;

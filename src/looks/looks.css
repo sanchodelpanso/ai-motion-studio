@@ -97,3 +97,32 @@
 .sb .look-skill { margin: 4px 0 14px; padding: 10px 12px; border: 1px solid var(--line, #8884); border-radius: 8px; }
 .sb .look-skill summary { cursor: pointer; font-weight: 600; }
 .sb .look-skill pre { margin: 8px 0 0; white-space: pre-wrap; font-size: 12px; line-height: 1.5; max-height: 420px; overflow: auto; }
+
+/* Machines (src/looks/MachinesSection.tsx): ideas explained by working objects, under the looks. */
+.sb.looks .machines { display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px solid var(--line); }
+.sb.looks .machines .looks-intro h2 { font-size: 28px; margin: 4px 0 8px; }
+.sb.looks .machine-new { display: grid; gap: 8px; max-width: 760px; }
+.sb.looks .machine-new textarea { font-size: 14px; }
+.sb.looks .machine-for { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sb.looks .machine-for input { flex: 1 1 200px; min-width: 0; }
+.sb.looks .machine-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--panel2); }
+.sb.looks .machine-thumb.empty { display: grid; place-items: center; color: var(--muted); font-size: 13px; }
+.sb.looks .machine-detail { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.sb.looks .machine-detail h3 { margin: 0; font: 700 22px var(--display); }
+.sb.looks .machine-request { margin: 0; max-width: 80ch; color: var(--soft); }
+.sb.looks .machine-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; }
+.sb.looks .machine-card { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.sb.looks .machine-card.picked { border-color: var(--amber); }
+.sb.looks .machine-card h4 { margin: 0; font-size: 16px; }
+.sb.looks .machine-card p { margin: 0; color: var(--soft); font-size: 13.5px; }
+.sb.looks .machine-card ul, .sb.looks .machine-audit ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--soft); }
+.sb.looks .machine-card .go { margin-top: auto; align-self: flex-start; }
+.sb.looks .machine-sheet { margin: 0; display: grid; gap: 4px; }
+.sb.looks .machine-sheet img { width: 100%; max-width: 1400px; border-radius: 8px; border: 1px solid var(--line); }
+.sb.looks .machine-sheet figcaption { color: var(--muted); font-size: 12.5px; }
+.sb.looks .machine-parts table { border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+.sb.looks .machine-parts th, .sb.looks .machine-parts td { text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.sb.looks .machine-revise { display: grid; gap: 8px; max-width: 760px; }
+.sb.looks .machine-revise .go { justify-self: start; }
+.sb.looks .machine-log pre { margin: 6px 0 0; max-height: 220px; overflow: auto; font: 12px var(--mono); white-space: pre-wrap; }
+.sb.looks .machine-delete { align-self: flex-start; }

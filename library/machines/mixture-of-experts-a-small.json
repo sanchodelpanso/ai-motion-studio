@@ -1,0 +1,5483 @@
+{
+ "id": "mixture-of-experts-a-small",
+ "name": "The relay lamp board",
+ "at": 1792256826746,
+ "versions": [
+  {
+   "id": "v1",
+   "at": 1792256826746,
+   "explains": "Mixture of Experts: the weights are split into many expert blocks, and a small gate switches on only a few of them for each token while the rest stay idle. All the weights stay in memory, but each token costs about the work of a small model.",
+   "request": "Mixture of Experts: a small gate switches on only a few expert blocks of weights for each token and leaves the rest idle, so a huge model costs about the work of a small one.",
+   "maps": [
+    {
+     "concept": "Weights",
+     "part": "panel",
+     "how": "The back panel of lamp tiles. At first it is one solid slab that lights all at once."
+    },
+    {
+     "concept": "Standard model",
+     "part": "busbar",
+     "how": "A bar across every relay: it drops on each card, so every card lights the whole panel."
+    },
+    {
+     "concept": "Expert",
+     "part": "tile",
+     "how": "One lamp tile with its own relay. The panel divides into eighteen of them."
+    },
+    {
+     "concept": "Gate",
+     "part": "reader",
+     "how": "The small card reader at the front. It closes only the relays its card calls for."
+    },
+    {
+     "concept": "Token",
+     "part": "card",
+     "how": "A punched card carrying the token text, fed into the reader."
+    },
+    {
+     "concept": "Training decides",
+     "part": "holes",
+     "how": "The hole pattern, a miniature of the grid, was punched by training, not by subject."
+    },
+    {
+     "concept": "Idle experts",
+     "part": "tile",
+     "how": "Tiles whose relays stay open remain dark."
+    },
+    {
+     "concept": "Subject guesses",
+     "part": "subject-tag",
+     "how": "Paper tags 'Law?' and 'Maths?' stuck on tiles; they peel and drop."
+    },
+    {
+     "concept": "671 billion weights",
+     "part": "rating-plate",
+     "how": "A plate on the panel: 18 equal tiles, 671B."
+    },
+    {
+     "concept": "Memory",
+     "part": "rackgauge",
+     "how": "A miniature grid that counts the tiles mounted on the panel: all 18."
+    },
+    {
+     "concept": "Work per token",
+     "part": "ammeter",
+     "how": "The current drawn per card: one tile’s worth with experts, the whole panel without."
+    }
+   ],
+   "params": {
+    "lit": "",
+    "explode": 0
+   },
+   "ports": {
+    "reader": [
+     -360,
+     90,
+     140
+    ],
+    "card": [
+     -360,
+     92,
+     200
+    ],
+    "panel": [
+     -40,
+     -100,
+     300
+    ],
+    "tiles": [
+     -40,
+     -88,
+     200
+    ],
+    "busbar": [
+     -47,
+     -55,
+     112
+    ],
+    "relays": [
+     -47,
+     -55,
+     80
+    ],
+    "plate": [
+     -40,
+     -96,
+     118
+    ],
+    "meters": [
+     310,
+     -84,
+     220
+    ],
+    "rackgauge": [
+     310,
+     -84,
+     280
+    ],
+    "ammeter": [
+     310,
+     -84,
+     160
+    ],
+    "tags": [
+     -77,
+     -85,
+     210
+    ],
+    "choices": [
+     -300,
+     -100,
+     330
+    ]
+   },
+   "parts": [
+    {
+     "id": "foot",
+     "group": "base",
+     "tone": "lo",
+     "on": "ground",
+     "repeat": {
+      "count": 4,
+      "as": "i"
+     },
+     "at": [
+      "i % 2 ? 430 : -430",
+      "i < 2 ? -130 : 130",
+      0
+     ],
+     "shape": {
+      "kind": "cylinder",
+      "r": 15,
+      "h": 14,
+      "top": true
+     }
+    },
+    {
+     "id": "bed",
+     "note": "the low desk console",
+     "group": "base",
+     "tone": "lo",
+     "on": "foot",
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 900,
+      "d": 300,
+      "h": 46
+     },
+     "pieces": []
+    },
+    {
+     "id": "badge",
+     "group": "structure",
+     "tone": "hi",
+     "on": "bed",
+     "at": [
+      60,
+      152,
+      22
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 300,
+      "d": 4,
+      "h": 30
+     },
+     "pieces": [
+      {
+       "id": "badge-text",
+       "group": "structure",
+       "face": "+y",
+       "at": [
+        0,
+        2.4,
+        15
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "RELAY LAMP BOARD",
+        "size": 18,
+        "weight": 800,
+        "font": "display",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      }
+     ]
+    },
+    {
+     "id": "panel",
+     "group": "structure",
+     "tone": "mid",
+     "means": "the weights",
+     "on": "bed",
+     "at": [
+      -40,
+      -115,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 480,
+      "d": 30,
+      "h": "m.size > 18 ? 354 : 214"
+     },
+     "pieces": [
+      {
+       "id": "panel-back",
+       "group": "structure",
+       "face": "-y",
+       "at": [
+        0,
+        -15.6,
+        "m.size > 18 ? 210 : 140"
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "WEIGHTS",
+        "size": 44,
+        "weight": 800,
+        "font": "display",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      },
+      {
+       "id": "rating-plate",
+       "group": "controls",
+       "means": "671 billion weights in 18 equal tiles",
+       "face": "+y",
+       "shape": {
+        "kind": "poly",
+        "points": [
+         [
+          -150,
+          15.4,
+          46
+         ],
+         [
+          150,
+          15.4,
+          46
+         ],
+         [
+          150,
+          15.4,
+          70
+         ],
+         [
+          -150,
+          15.4,
+          70
+         ]
+        ]
+       },
+       "style": {
+        "fill": "bg2",
+        "stroke": "ink",
+        "width": 1.4
+       },
+       "pieces": [
+        {
+         "id": "rating-text",
+         "group": "controls",
+         "face": "+y",
+         "at": [
+          0,
+          15.6,
+          58
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "=str(m.size) + ' EQUAL TILES · ' + str(m.memory) + 'B'",
+          "size": 13,
+          "weight": 700,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "ink"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "brace",
+     "note": "struts behind the panel",
+     "group": "structure",
+     "tone": "mid",
+     "on": "bed",
+     "repeat": {
+      "count": 2,
+      "as": "i"
+     },
+     "at": [
+      "i ? 170 : -250",
+      -140,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 14,
+      "d": 20,
+      "h": 180
+     }
+    },
+    {
+     "id": "cornice",
+     "group": "structure",
+     "tone": "mid",
+     "on": "panel",
+     "at": [
+      -40,
+      -115,
+      "60 + (m.size > 18 ? 354 : 214)"
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 500,
+      "d": 40,
+      "h": 10
+     }
+    },
+    {
+     "id": "tile",
+     "group": "subject",
+     "tone": "=m.glow[i] > 0.5 ? 'lit' : 'mid'",
+     "means": "one expert, a block of weights with its own relay, dark while that relay stays open",
+     "on": "panel",
+     "repeat": {
+      "count": 36,
+      "as": "i"
+     },
+     "if": "i < m.size",
+     "at": [
+      "-225 + (i % 6)*74",
+      -94,
+      "(i < 18 ? 226 - floor(i/6)*44 : 370 - floor((i - 18)/6)*44) - (1 - m.split)"
+     ],
+     "shape": {
+      "kind": "box",
+      "w": "66 + 4*(1 - m.split)",
+      "d": 12,
+      "h": "38 + 2*(1 - m.split)"
+     },
+     "pieces": [
+      {
+       "id": "lamp",
+       "group": "subject",
+       "face": "+y",
+       "opacity": "m.glow[i]",
+       "shape": {
+        "kind": "poly",
+        "points": [
+         [
+          "-33 - 2*(1 - m.split) + 5*m.split",
+          6.4,
+          "5*m.split"
+         ],
+         [
+          "33 + 2*(1 - m.split) - 5*m.split",
+          6.4,
+          "5*m.split"
+         ],
+         [
+          "33 + 2*(1 - m.split) - 5*m.split",
+          6.4,
+          "38 + 2*(1 - m.split) - 5*m.split"
+         ],
+         [
+          "-33 - 2*(1 - m.split) + 5*m.split",
+          6.4,
+          "38 + 2*(1 - m.split) - 5*m.split"
+         ]
+        ]
+       },
+       "style": {
+        "fill": "accent"
+       }
+      },
+      {
+       "id": "bezel",
+       "group": "subject",
+       "face": "+y",
+       "opacity": "m.split",
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          -29,
+          6.5,
+          3
+         ],
+         [
+          29,
+          6.5,
+          3
+         ],
+         [
+          29,
+          6.5,
+          35
+         ],
+         [
+          -29,
+          6.5,
+          35
+         ],
+         [
+          -29,
+          6.5,
+          3
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "ink",
+        "width": 1.4
+       }
+      },
+      {
+       "id": "subject-tag",
+       "group": "subject",
+       "means": "a subject guess stuck on an expert",
+       "face": "+y",
+       "repeat": {
+        "count": 2,
+        "as": "k"
+       },
+       "if": "m.tagTile[k] == i && t >= m.tagAt[k] && t < m.tagOff[k] + 0.55",
+       "opacity": "seg(t, m.tagAt[k], m.tagAt[k] + 0.2)*(1 - seg(t, m.tagOff[k] + 0.3, m.tagOff[k] + 0.55))",
+       "at": [
+        0,
+        0,
+        "(1 - m.split) - 70*ein(seg(t, m.tagOff[k] + 0.15, m.tagOff[k] + 0.55))"
+       ],
+       "shape": {
+        "kind": "poly",
+        "points": [
+         [
+          -29,
+          6.6,
+          8
+         ],
+         [
+          29,
+          6.6,
+          8
+         ],
+         [
+          29,
+          6.6,
+          30
+         ],
+         [
+          -29,
+          6.6,
+          30
+         ]
+        ]
+       },
+       "style": {
+        "fill": "bg2",
+        "stroke": "ink",
+        "width": 1.2
+       },
+       "pieces": [
+        {
+         "id": "subject-tag-text",
+         "group": "subject",
+         "face": "+y",
+         "at": [
+          0,
+          6.8,
+          19
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "=m.tagTxt[k]",
+          "size": 13,
+          "weight": 700,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "ink"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "duct2",
+     "note": "cable duct along the foot of the panel",
+     "group": "structure",
+     "tone": "mid",
+     "on": "bed",
+     "at": [
+      -85,
+      -83,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 530,
+      "d": 14,
+      "h": 8
+     }
+    },
+    {
+     "id": "duct1",
+     "note": "cable duct from the reader to the relays",
+     "group": "structure",
+     "tone": "mid",
+     "on": "bed",
+     "at": [
+      -360,
+      -15,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 20,
+      "d": 150,
+      "h": 8
+     }
+    },
+    {
+     "id": "socket",
+     "group": "structure",
+     "tone": "mid",
+     "on": "bed",
+     "at": [
+      -45,
+      -55,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 470,
+      "d": 30,
+      "h": 4
+     }
+    },
+    {
+     "id": "relay",
+     "note": "one per tile, grouped three to a column under its tiles",
+     "group": "mechanism",
+     "tone": "=m.glow[i] > 0.5 ? 'hi' : 'mid'",
+     "on": "socket",
+     "repeat": {
+      "count": 18,
+      "as": "i"
+     },
+     "at": [
+      "-225 + (i % 6)*74 + (floor(i/6) - 1)*22",
+      -55,
+      64
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 16,
+      "d": 22,
+      "h": 16
+     },
+     "pieces": [
+      {
+       "id": "armature",
+       "group": "mechanism",
+       "face": "+z",
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          -6,
+          0,
+          16.5
+         ],
+         [
+          6,
+          0,
+          "16.5 + 7*(1 - m.glow[i])"
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "=m.glow[i] > 0.5 ? 'accent' : 'ink'",
+        "width": 2.2,
+        "cap": "round"
+       }
+      }
+     ]
+    },
+    {
+     "id": "buspost",
+     "group": "structure",
+     "tone": "mid",
+     "on": "bed",
+     "repeat": {
+      "count": 2,
+      "as": "i"
+     },
+     "at": [
+      "i ? 205 : -300",
+      -55,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 14,
+      "d": 14,
+      "h": 64
+     }
+    },
+    {
+     "id": "cap",
+     "group": "structure",
+     "tone": "hi",
+     "on": "buspost",
+     "repeat": {
+      "count": 2,
+      "as": "i"
+     },
+     "at": [
+      "i ? 205 : -300",
+      -55,
+      124
+     ],
+     "shape": {
+      "kind": "cylinder",
+      "r": 9,
+      "h": 8,
+      "top": true
+     }
+    },
+    {
+     "id": "busbar",
+     "note": "spans between the posts, raised over the relays; in dense mode it drops on every relay with each card",
+     "group": "mechanism",
+     "tone": "=m.mode == 'dense' ? 'hi' : 'faint'",
+     "means": "the standard model: every relay thrown at once",
+     "on": "buspost",
+     "at": [
+      -47.5,
+      -55,
+      "80.5 + 28*(1 - (m.mode == 'dense' ? m.glow[0] : 0))"
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 491,
+      "d": 10,
+      "h": 8
+     }
+    },
+    {
+     "id": "reader",
+     "group": "mechanism",
+     "tone": "=t >= m.fireAt && t < m.fireAt + 0.3 ? 'lit' : 'mid'",
+     "means": "the gate",
+     "on": "bed",
+     "at": [
+      -360,
+      90,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 120,
+      "d": 60,
+      "h": 40
+     },
+     "pieces": [
+      {
+       "id": "slot",
+       "group": "mechanism",
+       "face": "+z",
+       "shape": {
+        "kind": "poly",
+        "points": [
+         [
+          -54,
+          -3,
+          40.4
+         ],
+         [
+          54,
+          -3,
+          40.4
+         ],
+         [
+          54,
+          3,
+          40.4
+         ],
+         [
+          -54,
+          3,
+          40.4
+         ]
+        ]
+       },
+       "style": {
+        "fill": "ink"
+       }
+      },
+      {
+       "id": "reader-label",
+       "group": "mechanism",
+       "face": "+y",
+       "at": [
+        -25,
+        30.4,
+        22
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "GATE",
+        "size": 16,
+        "weight": 800,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      }
+     ]
+    },
+    {
+     "id": "jaw",
+     "note": "card guides either side of the slot",
+     "group": "structure",
+     "tone": "mid",
+     "on": "reader",
+     "repeat": {
+      "count": 2,
+      "as": "i"
+     },
+     "at": [
+      -360,
+      "i ? 96 : 84",
+      100
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 110,
+      "d": 6,
+      "h": 10
+     }
+    },
+    {
+     "id": "pilot",
+     "group": "controls",
+     "tone": "=t >= m.fireAt && t < m.fireAt + 1.4 ? 'hi' : 'faint'",
+     "on": "reader",
+     "at": [
+      -400,
+      110,
+      100
+     ],
+     "shape": {
+      "kind": "cylinder",
+      "r": 6,
+      "h": 6,
+      "top": true
+     }
+    },
+    {
+     "id": "counter",
+     "group": "controls",
+     "tone": "hi",
+     "on": "reader",
+     "at": [
+      -330,
+      123,
+      68
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 50,
+      "d": 6,
+      "h": 22
+     },
+     "pieces": [
+      {
+       "id": "counter-text",
+       "group": "controls",
+       "face": "+y",
+       "at": [
+        0,
+        3.4,
+        11
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "=str(m.tokNo)",
+        "size": 14,
+        "weight": 700,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      }
+     ]
+    },
+    {
+     "id": "card",
+     "note": "drops into the slot, is read at the gate, and rises out when its lamps go dark",
+     "group": "subject",
+     "tone": "hi",
+     "means": "a token",
+     "on": "reader",
+     "through": [
+      "reader"
+     ],
+     "repeat": {
+      "count": 6,
+      "as": "j"
+     },
+     "if": "t >= m.tokAt[j] && t < m.tokGate[j] + 1.7",
+     "opacity": "seg(t, m.tokAt[j], m.tokAt[j] + 0.15)*(1 - seg(t, m.tokGate[j] + 1.5, m.tokGate[j] + 1.7))",
+     "at": [
+      -360,
+      90,
+      "98 - 36*eio(seg(t, m.tokAt[j], m.tokGate[j])) + 36*eio(seg(t, m.tokGate[j] + 1.4, m.tokGate[j] + 1.7))"
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 100,
+      "d": 3,
+      "h": 110
+     },
+     "pieces": [
+      {
+       "id": "card-text",
+       "group": "subject",
+       "face": "+y",
+       "at": [
+        0,
+        1.8,
+        66
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "=m.tokTxt[j]",
+        "size": 22,
+        "weight": 800,
+        "font": "display",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      }
+     ]
+    },
+    {
+     "id": "holes",
+     "note": "a miniature of the grid: a punched hole for each tile the card calls for",
+     "group": "subject",
+     "tone": "faint",
+     "means": "the pattern training punched",
+     "on": "card",
+     "repeat": {
+      "count": 6,
+      "as": "j"
+     },
+     "if": "t >= m.tokAt[j] && t < m.tokGate[j] + 1.7",
+     "opacity": "seg(t, m.tokAt[j], m.tokAt[j] + 0.15)*(1 - seg(t, m.tokGate[j] + 1.5, m.tokGate[j] + 1.7))",
+     "at": [
+      -360,
+      92,
+      "178 - 36*eio(seg(t, m.tokAt[j], m.tokGate[j])) + 36*eio(seg(t, m.tokGate[j] + 1.4, m.tokGate[j] + 1.7))"
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 84,
+      "d": 1,
+      "h": 24
+     },
+     "pieces": [
+      {
+       "id": "hole",
+       "group": "subject",
+       "face": "+y",
+       "repeat": {
+        "count": 18,
+        "as": "h"
+       },
+       "at": [
+        "-32.5 + (h % 6)*13",
+        0.7,
+        "17 - floor(h/6)*7"
+       ],
+       "shape": {
+        "kind": "poly",
+        "points": [
+         [
+          -3.5,
+          0,
+          0
+         ],
+         [
+          3.5,
+          0,
+          0
+         ],
+         [
+          3.5,
+          0,
+          4.5
+         ],
+         [
+          -3.5,
+          0,
+          4.5
+         ]
+        ]
+       },
+       "style": {
+        "fill": "=(m.route[0] == h || m.route[1] == h) && t >= m.tokGate[j] ? 'ink' : 'bg2'",
+        "stroke": "muted",
+        "width": 0.8
+       }
+      }
+     ]
+    },
+    {
+     "id": "cheek",
+     "note": "the right cheek that carries the meters",
+     "group": "structure",
+     "tone": "mid",
+     "on": "bed",
+     "at": [
+      310,
+      -115,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 190,
+      "d": 30,
+      "h": 280
+     }
+    },
+    {
+     "id": "visor",
+     "group": "structure",
+     "tone": "mid",
+     "on": "cheek",
+     "at": [
+      310,
+      -110,
+      340
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 200,
+      "d": 50,
+      "h": 8
+     }
+    },
+    {
+     "id": "rackgauge",
+     "group": "controls",
+     "tone": "hi",
+     "means": "memory: every tile mounted",
+     "on": "cheek",
+     "at": [
+      310,
+      -92,
+      222
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 160,
+      "d": 16,
+      "h": 110
+     },
+     "pieces": [
+      {
+       "id": "rack-slot",
+       "group": "controls",
+       "face": "+y",
+       "repeat": {
+        "count": 36,
+        "as": "q"
+       },
+       "at": [
+        "-66 + (q % 6)*17",
+        8.4,
+        "q < 18 ? 20 + (2 - floor(q/6))*12 : 56 + (5 - floor(q/6))*12"
+       ],
+       "shape": {
+        "kind": "poly",
+        "points": [
+         [
+          -6.5,
+          0,
+          0
+         ],
+         [
+          6.5,
+          0,
+          0
+         ],
+         [
+          6.5,
+          0,
+          9
+         ],
+         [
+          -6.5,
+          0,
+          9
+         ]
+        ]
+       },
+       "style": {
+        "fill": "=q < m.size ? 'ink' : 'bg'",
+        "stroke": "muted",
+        "width": 0.8
+       }
+      },
+      {
+       "id": "rack-label",
+       "group": "controls",
+       "face": "+y",
+       "at": [
+        52,
+        8.6,
+        96
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "MEMORY",
+        "size": 10,
+        "weight": 700,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "muted"
+       }
+      },
+      {
+       "id": "rack-count",
+       "group": "controls",
+       "face": "+y",
+       "at": [
+        52,
+        8.6,
+        70
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "=str(m.size)",
+        "size": 26,
+        "weight": 800,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      },
+      {
+       "id": "rack-b",
+       "group": "controls",
+       "face": "+y",
+       "at": [
+        52,
+        8.6,
+        28
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "=str(m.memory) + 'B'",
+        "size": 14,
+        "weight": 800,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ammeter",
+     "group": "controls",
+     "tone": "hi",
+     "means": "work per token: the current one card draws",
+     "on": "cheek",
+     "at": [
+      310,
+      -92,
+      100
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 160,
+      "d": 16,
+      "h": 110
+     },
+     "pieces": [
+      {
+       "id": "arc",
+       "group": "controls",
+       "face": "+y",
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          -52,
+          8.4,
+          32
+         ],
+         [
+          -45,
+          8.4,
+          58
+         ],
+         [
+          -26,
+          8.4,
+          77
+         ],
+         [
+          0,
+          8.4,
+          84
+         ],
+         [
+          26,
+          8.4,
+          77
+         ],
+         [
+          45,
+          8.4,
+          58
+         ],
+         [
+          52,
+          8.4,
+          32
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "ink",
+        "width": 1.6
+       }
+      },
+      {
+       "id": "tick",
+       "group": "controls",
+       "face": "+y",
+       "repeat": {
+        "count": 5,
+        "as": "k"
+       },
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          "52*cos(PI*(1 - k/4))",
+          8.4,
+          "32 + 52*sin(PI*(1 - k/4))"
+         ],
+         [
+          "44*cos(PI*(1 - k/4))",
+          8.4,
+          "32 + 44*sin(PI*(1 - k/4))"
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "ink",
+        "width": 1.4
+       }
+      },
+      {
+       "id": "needle",
+       "group": "controls",
+       "face": "+y",
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          0,
+          8.6,
+          32
+         ],
+         [
+          "46*cos(PI*(1 - clamp(m.draw/1342, 0, 1)))",
+          8.6,
+          "32 + 46*sin(PI*(1 - clamp(m.draw/1342, 0, 1)))"
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "accent",
+        "width": 2.6,
+        "cap": "round"
+       }
+      },
+      {
+       "id": "amm-label",
+       "group": "controls",
+       "face": "+y",
+       "at": [
+        -40,
+        8.6,
+        98
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "WORK",
+        "size": 10,
+        "weight": 700,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "muted"
+       }
+      },
+      {
+       "id": "amm-lit",
+       "group": "controls",
+       "face": "+y",
+       "at": [
+        42,
+        8.6,
+        98
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "=str(m.nLit) + ' LIT'",
+        "size": 10,
+        "weight": 700,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "muted"
+       }
+      },
+      {
+       "id": "amm-read",
+       "group": "controls",
+       "face": "+y",
+       "at": [
+        0,
+        8.6,
+        16
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "=fixed(m.work, m.work < 100 ? 1 : 0) + 'B'",
+        "size": 14,
+        "weight": 800,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      }
+     ]
+    },
+    {
+     "id": "supply",
+     "note": "the power supply the ammeter measures",
+     "group": "mechanism",
+     "tone": "mid",
+     "on": "bed",
+     "at": [
+      360,
+      60,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 100,
+      "d": 60,
+      "h": 30
+     },
+     "pieces": [
+      {
+       "id": "supply-cable",
+       "group": "mechanism",
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          -30,
+          -30,
+          20
+         ],
+         [
+          -50,
+          -100,
+          30
+         ],
+         [
+          -50,
+          -158,
+          40
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "ink",
+        "width": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "selector",
+     "group": "controls",
+     "tone": "mid",
+     "on": "bed",
+     "at": [
+      250,
+      100,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 70,
+      "d": 50,
+      "h": 12
+     },
+     "pieces": [
+      {
+       "id": "sel-dense",
+       "group": "controls",
+       "face": "+z",
+       "at": [
+        -18,
+        18,
+        12.4
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "DENSE",
+        "size": 8,
+        "weight": 700,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "=m.mode == 'dense' ? 'ink' : 'muted'"
+       }
+      },
+      {
+       "id": "sel-moe",
+       "group": "controls",
+       "face": "+z",
+       "at": [
+        20,
+        18,
+        12.4
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "MoE",
+        "size": 8,
+        "weight": 700,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "=m.mode == 'moe' ? 'ink' : 'muted'"
+       }
+      }
+     ]
+    },
+    {
+     "id": "knob",
+     "group": "controls",
+     "tone": "hi",
+     "on": "selector",
+     "at": [
+      250,
+      100,
+      72
+     ],
+     "shape": {
+      "kind": "cylinder",
+      "r": 12,
+      "h": 12,
+      "top": true
+     },
+     "pieces": [
+      {
+       "id": "knob-pointer",
+       "group": "controls",
+       "face": "+z",
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          0,
+          0,
+          12.5
+         ],
+         [
+          "m.mode == 'dense' ? -9 : 9",
+          9,
+          12.5
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "ink",
+        "width": 2.4,
+        "cap": "round"
+       }
+      }
+     ]
+    }
+   ],
+   "truth": {
+    "model": {
+     "init": {
+      "mode": "dense",
+      "k": 18,
+      "size": 18,
+      "seq": 0,
+      "tokNo": 0,
+      "tokTxt": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "tokAt": [
+       99,
+       99,
+       99,
+       99,
+       99,
+       99
+      ],
+      "tokGate": [
+       99,
+       99,
+       99,
+       99,
+       99,
+       99
+      ],
+      "pend": [],
+      "on": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "glow": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "uses": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "nLit": 0,
+      "work": 0,
+      "memory": 671,
+      "draw": 0,
+      "fireAt": -9,
+      "offAt": -9,
+      "route": [
+       -1,
+       -1
+      ],
+      "split": 0,
+      "splitTo": 0,
+      "splitRate": 0,
+      "tagTxt": [
+       "",
+       ""
+      ],
+      "tagTile": [
+       0,
+       0
+      ],
+      "tagAt": [
+       99,
+       99
+      ],
+      "tagOff": [
+       99,
+       99
+      ],
+      "choicesAt": 99,
+      "choice": -1,
+      "choiceAt": 99,
+      "measAt": 99
+     },
+     "step": "function step(s, ev, t, dt, f, rand) {\n  const N = 36, B = f.total / f.tiles;\n  const zeros = () => { const z = []; for (let i = 0; i < N; i++) z.push(0); return z; };\n  // The gate's choice for this token: every tile in a dense block, else the experts training taught it to pick.\n  const pick = () => {\n    if (s.mode === 'dense' || s.k >= s.size) { const all = []; for (let i = 0; i < s.size; i++) all.push(i); return all; }\n    const L = s.k === 1 ? f.route1 : s.k === 2 ? f.route2 : null;\n    if (L) return L[s.seq % L.length].slice();\n    const r = [];\n    while (r.length < s.k) { const c = Math.floor(rand() * s.size); if (r.indexOf(c) < 0) r.push(c); }\n    return r;\n  };\n  for (const e of ev) {\n    const a = e.args || {};\n    if (e.name === 'mode') { s.mode = a.mode ?? 'moe'; s.k = s.mode === 'dense' ? s.size : (a.k ?? 2); s.seq = 0; }\n    if (e.name === 'size') { s.size = a.tiles ?? 18; if (s.mode === 'dense') s.k = s.size; s.memory = s.size * B; }\n    if (e.name === 'split') { s.splitTo = a.to ?? 1; s.splitRate = 1 / (a.dur ?? 1.2); }\n    if (e.name === 'token') {\n      const j = s.tokNo % 6;\n      s.tokTxt[j] = a.text ?? f.words[s.tokNo % f.words.length]; s.tokAt[j] = t; s.tokGate[j] = t + f.travel;\n      s.tokNo += 1; s.pend.push([t + f.travel, j]);\n    }\n    if (e.name === 'tag') { const q = a.slot ?? (s.tagAt[0] > 90 ? 0 : 1); s.tagTxt[q] = a.text ?? 'Law?'; s.tagTile[q] = a.tile ?? 0; s.tagAt[q] = t; s.tagOff[q] = 99; }\n    if (e.name === 'untag') { for (let q = 0; q < 2; q++) if (s.tagAt[q] <= t && s.tagOff[q] > 90) s.tagOff[q] = t; }\n    if (e.name === 'choices') { s.choicesAt = t; s.choice = -1; s.choiceAt = 99; }\n    if (e.name === 'choose') { s.choice = a.k ?? f.answer; s.choiceAt = t; }\n    if (e.name === 'unchoices') { s.choicesAt = 99; s.choice = -1; s.choiceAt = 99; }\n    if (e.name === 'measure') { s.measAt = t; }\n    if (e.name === 'unmeasure') { s.measAt = 99; }\n    if (e.name === 'dark') { s.on = zeros(); s.nLit = 0; s.work = 0; s.pend = []; s.route = [-1, -1]; }\n  }\n  // A token reaches the gate: the gate switches on its experts and only those; the rest stay idle.\n  while (s.pend.length && t >= s.pend[0][0] - 1e-6) {\n    s.pend.shift();\n    const r = pick();\n    s.on = zeros();\n    for (const c of r) { s.on[c] = 1; s.uses[c] += 1; }\n    s.nLit = r.length; s.work = s.nLit * B; s.fireAt = t; s.offAt = t + f.hold;\n    s.route = [r.length <= 2 ? r[0] : -1, r.length === 2 ? r[1] : -1];\n    s.seq += 1;\n  }\n  // The token has passed: every tile goes dark again until the next one.\n  if (s.nLit && t >= s.offAt) { s.on = zeros(); s.nLit = 0; s.route = [-1, -1]; }\n  const g = Math.min(1, dt * 12);\n  for (let i = 0; i < N; i++) { s.glow[i] += (s.on[i] - s.glow[i]) * g; if (Math.abs(s.on[i] - s.glow[i]) < 1e-4) s.glow[i] = s.on[i]; }\n  if (s.splitRate > 0) s.split = s.splitTo > s.split ? Math.min(s.splitTo, s.split + s.splitRate * dt) : Math.max(s.splitTo, s.split - s.splitRate * dt);\n  const want = s.nLit * B;\n  s.draw += (want - s.draw) * Math.min(1, dt * 8);\n  if (Math.abs(want - s.draw) < 0.01) s.draw = want;\n  return s;\n}",
+     "facts": {
+      "total": 671,
+      "tiles": 18,
+      "unit": "billion weights",
+      "active": 37,
+      "activeShown": "about 37 billion",
+      "model": "DeepSeek V3",
+      "travel": 0.7,
+      "hold": 1.4,
+      "words": [
+       "The",
+       "cat",
+       "sat",
+       "on",
+       "the",
+       "mat"
+      ],
+      "route2": [
+       [
+        3,
+        11
+       ],
+       [
+        7,
+        14
+       ],
+       [
+        0,
+        16
+       ],
+       [
+        5,
+        9
+       ],
+       [
+        1,
+        12
+       ],
+       [
+        8,
+        15
+       ]
+      ],
+      "route1": [
+       [
+        10
+       ],
+       [
+        4
+       ],
+       [
+        13
+       ],
+       [
+        1
+       ],
+       [
+        16
+       ],
+       [
+        7
+       ]
+      ],
+      "choiceLabel": [
+       "All 18",
+       "Half",
+       "Just one"
+      ],
+      "choiceTiles": [
+       18,
+       9,
+       1
+      ],
+      "answer": 2,
+      "rule": "Memory holds every expert; work per token is only the experts the gate switches on"
+     },
+     "held": [
+      "mode",
+      "k",
+      "size",
+      "seq",
+      "tokNo",
+      "tokTxt",
+      "tokAt",
+      "tokGate",
+      "pend",
+      "on",
+      "uses",
+      "nLit",
+      "work",
+      "memory",
+      "fireAt",
+      "offAt",
+      "route",
+      "splitTo",
+      "splitRate",
+      "tagTxt",
+      "tagTile",
+      "tagAt",
+      "tagOff",
+      "choicesAt",
+      "choice",
+      "choiceAt",
+      "measAt"
+     ],
+     "states": {
+      "dense": {},
+      "double": {
+       "size": 36,
+       "k": 36,
+       "memory": 1342
+      },
+      "experts": {
+       "mode": "moe",
+       "k": 2,
+       "split": 1,
+       "splitTo": 1
+      },
+      "oneTile": {
+       "mode": "moe",
+       "k": 1,
+       "split": 1,
+       "splitTo": 1
+      }
+     },
+     "rate": 60
+    },
+    "sources": {},
+    "tests": [
+     {
+      "name": "dense: one token lights the whole block",
+      "drive": [
+       [
+        0,
+        "token",
+        {
+         "text": "The"
+        }
+       ]
+      ],
+      "duration": 2,
+      "expect": [
+       {
+        "t": 1,
+        "v": "nLit",
+        "value": 18
+       },
+       {
+        "t": 1,
+        "v": "work",
+        "value": 671,
+        "tol": 0.01
+       },
+       {
+        "t": 1,
+        "v": "on.0",
+        "value": 1
+       },
+       {
+        "t": 1,
+        "v": "on.17",
+        "value": 1
+       },
+       {
+        "t": 1.9,
+        "v": "glow.17",
+        "value": 1,
+        "tol": 0.01
+       }
+      ]
+     },
+     {
+      "name": "a block twice the size does twice the work",
+      "start": "double",
+      "drive": [
+       [
+        0,
+        "token",
+        {
+         "text": "The"
+        }
+       ]
+      ],
+      "duration": 2,
+      "expect": [
+       {
+        "t": 1,
+        "v": "nLit",
+        "value": 36
+       },
+       {
+        "t": 1,
+        "v": "work",
+        "value": 1342,
+        "tol": 0.01
+       },
+       {
+        "t": 1.9,
+        "v": "draw",
+        "value": 1342,
+        "tol": 0.5
+       }
+      ]
+     },
+     {
+      "name": "each token lights two experts, different ones each time",
+      "start": "experts",
+      "drive": [
+       [
+        0,
+        "token",
+        {
+         "text": "The"
+        }
+       ],
+       [
+        2.5,
+        "token",
+        {
+         "text": "cat"
+        }
+       ]
+      ],
+      "duration": 4,
+      "expect": [
+       {
+        "t": 1,
+        "v": "nLit",
+        "value": 2
+       },
+       {
+        "t": 1,
+        "v": "on.3",
+        "value": 1
+       },
+       {
+        "t": 1,
+        "v": "on.11",
+        "value": 1
+       },
+       {
+        "t": 1,
+        "v": "on.7",
+        "value": 0
+       },
+       {
+        "t": 3.4,
+        "v": "on.7",
+        "value": 1
+       },
+       {
+        "t": 3.4,
+        "v": "on.14",
+        "value": 1
+       },
+       {
+        "t": 3.4,
+        "v": "on.3",
+        "value": 0
+       },
+       {
+        "t": 3.4,
+        "v": "glow.3",
+        "value": 0,
+        "tol": 0.01
+       },
+       {
+        "t": 3.4,
+        "v": "glow.0",
+        "value": 0
+       }
+      ]
+     },
+     {
+      "name": "the block splits and the gate starts choosing",
+      "drive": [
+       [
+        0,
+        "mode",
+        {
+         "mode": "moe",
+         "k": 2
+        }
+       ],
+       [
+        0,
+        "split",
+        {
+         "dur": 1
+        }
+       ],
+       [
+        0.2,
+        "token"
+       ]
+      ],
+      "duration": 2.5,
+      "expect": [
+       {
+        "t": 1.5,
+        "v": "split",
+        "value": 1,
+        "tol": 0.001
+       },
+       {
+        "t": 1.5,
+        "v": "nLit",
+        "value": 2
+       },
+       {
+        "t": 1.5,
+        "v": "work",
+        "value": 74.56,
+        "tol": 0.01
+       }
+      ]
+     },
+     {
+      "name": "one tile in eighteen: memory for all, work for one",
+      "start": "oneTile",
+      "drive": [
+       [
+        0,
+        "token",
+        {
+         "text": "The"
+        }
+       ],
+       [
+        0,
+        "measure"
+       ]
+      ],
+      "duration": 2,
+      "expect": [
+       {
+        "t": 1,
+        "v": "nLit",
+        "value": 1
+       },
+       {
+        "t": 1,
+        "v": "on.10",
+        "value": 1
+       },
+       {
+        "t": 1,
+        "v": "on.4",
+        "value": 0
+       },
+       {
+        "t": 1,
+        "v": "work",
+        "value": 37.28,
+        "tol": 0.01
+       },
+       {
+        "t": 1,
+        "v": "memory",
+        "value": 671,
+        "tol": 0.01
+       }
+      ]
+     },
+     {
+      "name": "every tile stays dim through the pause",
+      "start": "oneTile",
+      "drive": [
+       [
+        0,
+        "token"
+       ]
+      ],
+      "duration": 5,
+      "expect": [
+       {
+        "t": 3,
+        "v": "nLit",
+        "value": 0
+       },
+       {
+        "t": 4.9,
+        "v": "glow.10",
+        "value": 0,
+        "tol": 0.01
+       },
+       {
+        "t": 4.9,
+        "v": "draw",
+        "value": 0,
+        "tol": 0.01
+       }
+      ]
+     },
+     {
+      "name": "subject labels stick, then fall away",
+      "start": "experts",
+      "drive": [
+       [
+        0,
+        "tag",
+        {
+         "text": "Law?",
+         "tile": 3
+        }
+       ],
+       [
+        0.5,
+        "tag",
+        {
+         "text": "Maths?",
+         "tile": 11
+        }
+       ],
+       [
+        2,
+        "untag"
+       ]
+      ],
+      "duration": 3,
+      "expect": [
+       {
+        "t": 1,
+        "v": "tagTile.1",
+        "value": 11
+       },
+       {
+        "t": 1,
+        "v": "tagOff.0",
+        "value": 99
+       },
+       {
+        "t": 2.5,
+        "v": "tagOff.0",
+        "value": 2,
+        "tol": 0.02
+       },
+       {
+        "t": 2.5,
+        "v": "tagOff.1",
+        "value": 2,
+        "tol": 0.02
+       }
+      ]
+     },
+     {
+      "name": "the answer is just one tile",
+      "start": "oneTile",
+      "drive": [
+       [
+        0,
+        "choices"
+       ],
+       [
+        3,
+        "choose",
+        {
+         "k": 2
+        }
+       ]
+      ],
+      "duration": 4,
+      "expect": [
+       {
+        "t": 1,
+        "v": "choice",
+        "value": -1
+       },
+       {
+        "t": 3.5,
+        "v": "choice",
+        "value": 2
+       },
+       {
+        "t": 3.5,
+        "v": "nLit",
+        "value": 0
+       }
+      ]
+     }
+    ],
+    "inputs": {
+     "mode": {
+      "means": "How the weights work: dense (every weight on every token) or a mixture of experts whose gate switches on k experts per token",
+      "args": {
+       "mode": "'dense' or 'moe'",
+       "k": "experts per token in moe (2 in the explainer, 1 for the one-tile-in-eighteen view)"
+      }
+     },
+     "size": {
+      "means": "How many tiles of weights the block holds; 36 is the block twice the size",
+      "args": {
+       "tiles": "18 or 36"
+      }
+     },
+     "split": {
+      "means": "The solid block divides into separate expert tiles (to 1) or closes back into one block (to 0)",
+      "args": {
+       "to": "0 or 1",
+       "dur": "seconds"
+      }
+     },
+     "token": {
+      "means": "A token arrives, reaches the gate after 0.7 s, lights its experts (or the whole dense block) for 1.4 s, then everything goes dark",
+      "args": {
+       "text": "the token shown on it (defaults through The cat sat on the mat)"
+      }
+     },
+     "tag": {
+      "means": "A subject label ('Law?', 'Maths?') sticks to an expert tile",
+      "args": {
+       "text": "label",
+       "tile": "expert index 0–17",
+       "slot": "0 or 1, optional"
+      }
+     },
+     "untag": {
+      "means": "The subject labels fall off: training, not subjects, decides what each expert handles",
+      "args": {}
+     },
+     "choices": {
+      "means": "Three guesses beside the dim grid: all 18, half, just one",
+      "args": {}
+     },
+     "choose": {
+      "means": "The right guess is picked",
+      "args": {
+       "k": "index into the choices; 2 is just one"
+      }
+     },
+     "unchoices": {
+      "means": "The guesses go away",
+      "args": {}
+     },
+     "measure": {
+      "means": "Shows the two measures side by side: memory holds every tile, work per token is the lit tiles",
+      "args": {}
+     },
+     "unmeasure": {
+      "means": "Hides the two measures",
+      "args": {}
+     },
+     "dark": {
+      "means": "Turns every tile off and drops any token on its way",
+      "args": {}
+     }
+    }
+   },
+   "board": "every-ai-model-explained-2",
+   "scenes": [
+    "dense-cost",
+    "moe",
+    "eighteen-tiles"
+   ],
+   "proposals": [
+    {
+     "id": "lampboard",
+     "name": "The relay lamp board",
+     "silhouette": "A low desk console with a slotted card reader at its front edge and, standing behind it, a tall back panel of square lamp tiles in a 6×3 grid, with two meters, a rack gauge and an ammeter, on the right cheek. A card for each token slides into the reader, its punched holes close a couple of relays, and just those lamp tiles glow while the rest stay dark; a big bus bar can instead throw every relay at once.",
+     "maps": [
+      {
+       "concept": "Weights",
+       "part": "panel",
+       "how": "The back panel of lamp tiles; at first one solid lit slab."
+      },
+      {
+       "concept": "Standard model",
+       "part": "busbar",
+       "how": "A bar across every relay: each card lights the whole panel."
+      },
+      {
+       "concept": "Expert",
+       "part": "tile",
+       "how": "One lamp tile with its own relay; the panel divides into them."
+      },
+      {
+       "concept": "Gate",
+       "part": "reader",
+       "how": "The small card reader in front: it closes only the relays its card calls for."
+      },
+      {
+       "concept": "Token",
+       "part": "card",
+       "how": "A punched card carrying the token text, fed into the reader."
+      },
+      {
+       "concept": "Training decides",
+       "part": "holes",
+       "how": "The hole pattern was punched by training, not by subject."
+      },
+      {
+       "concept": "Idle experts",
+       "part": "tile",
+       "how": "Tiles whose relays stay open remain dark."
+      },
+      {
+       "concept": "Subject guesses",
+       "part": "tag",
+       "how": "Paper tags 'Law?' and 'Maths?' stuck on tiles, which peel and drop."
+      },
+      {
+       "concept": "671 billion weights",
+       "part": "plate",
+       "how": "A plate on the panel: 18 equal tiles, 671B."
+      },
+      {
+       "concept": "Memory",
+       "part": "rackgauge",
+       "how": "Counts tiles mounted on the panel: all 18."
+      },
+      {
+       "concept": "Work per token",
+       "part": "ammeter",
+       "how": "Current drawn per card: one tile’s worth."
+      }
+     ]
+    },
+    {
+     "id": "organ",
+     "name": "The pipe organ",
+     "silhouette": "A tall pipe rack of equal pipes standing on a long wind chest, a small keydesk and pallet box at the front, and a hinged bellows at one end that rises and sinks. Pressing a key (a token) opens pallets under just two pipes, which sound and shimmer, the bellows dips by the air they took, and the rest of the rack stands silent.",
+     "maps": [
+      {
+       "concept": "Weights",
+       "part": "rack",
+       "how": "All the pipes standing on the chest."
+      },
+      {
+       "concept": "Standard model",
+       "part": "fullstop",
+       "how": "The 'full organ' stop: every pipe speaks on every key and the bellows drains fast."
+      },
+      {
+       "concept": "Expert",
+       "part": "pipe",
+       "how": "One pipe; the rack is cut into equal pipes."
+      },
+      {
+       "concept": "Gate",
+       "part": "palletbox",
+       "how": "The small box under the key that opens a pallet under only a few pipes."
+      },
+      {
+       "concept": "Token",
+       "part": "key",
+       "how": "A key pressed with the token text on its face."
+      },
+      {
+       "concept": "Training decides",
+       "part": "tracker",
+       "how": "Tracker linkage set by training links each key to its pipes."
+      },
+      {
+       "concept": "Idle experts",
+       "part": "pipe",
+       "how": "Pipes whose pallets stay shut are silent."
+      },
+      {
+       "concept": "Subject guesses",
+       "part": "tag",
+       "how": "Name cards 'Law?' and 'Maths?' hung on pipes slide off."
+      },
+      {
+       "concept": "671 billion weights",
+       "part": "nameboard",
+       "how": "The nameboard over the rack: 18 pipes, 671B."
+      },
+      {
+       "concept": "Memory",
+       "part": "chest",
+       "how": "The length of wind chest needed to hold every pipe."
+      },
+      {
+       "concept": "Work per token",
+       "part": "bellows",
+       "how": "How far the bellows sinks per key: one pipe’s air."
+      }
+     ]
+    },
+    {
+     "id": "pressline",
+     "name": "The press line",
+     "silhouette": "A long factory conveyor running the length of the machine, flanked by two rows of identical stamping presses on a shared drive shaft, with a small pegged selector drum at the entrance and a flywheel and floor plan at the far end. A blank (the token) rides in, the drum drops the clutch levers of a couple of presses, and only those rams stamp as it passes while the others stand still.",
+     "maps": [
+      {
+       "concept": "Weights",
+       "part": "presses",
+       "how": "Every press on the floor, at first one long solid gang press."
+      },
+      {
+       "concept": "Standard model",
+       "part": "gangpress",
+       "how": "A single press bar over the whole line that stamps every blank everywhere."
+      },
+      {
+       "concept": "Expert",
+       "part": "press",
+       "how": "One press with its own clutch."
+      },
+      {
+       "concept": "Gate",
+       "part": "selector",
+       "how": "The pegged drum at the entrance that engages only a few clutches."
+      },
+      {
+       "concept": "Token",
+       "part": "blank",
+       "how": "A metal blank with the token stamped on it, riding the belt."
+      },
+      {
+       "concept": "Training decides",
+       "part": "peg",
+       "how": "Pegs set by training, not by subject."
+      },
+      {
+       "concept": "Idle experts",
+       "part": "press",
+       "how": "Disengaged presses stand still as the blank passes."
+      },
+      {
+       "concept": "Subject guesses",
+       "part": "tag",
+       "how": "Signs 'Law?' and 'Maths?' hung on presses fall to the floor."
+      },
+      {
+       "concept": "671 billion weights",
+       "part": "sign",
+       "how": "A sign over the line: 18 presses, 671B."
+      },
+      {
+       "concept": "Memory",
+       "part": "floorplan",
+       "how": "Floor space the line takes: all 18 presses."
+      },
+      {
+       "concept": "Work per token",
+       "part": "flywheel",
+       "how": "Energy the flywheel gives up per blank: one press stroke."
+      }
+     ]
+    }
+   ],
+   "engine": "claude",
+   "model": "claude-opus-5-5",
+   "cost": 3.2712861999999996,
+   "problems": [],
+   "picked": "lampboard",
+   "displays": [
+    {
+     "id": "choices",
+     "note": "three guesses beside the dim grid; the right one rings",
+     "at": [
+      -300,
+      -100,
+      330
+     ],
+     "if": "t >= m.choicesAt",
+     "opacity": "seg(t, m.choicesAt, m.choicesAt + 0.3)",
+     "children": [
+      {
+       "space": "plane",
+       "at": [
+        -120,
+        0
+       ],
+       "children": [
+        {
+         "at": [
+          0,
+          -160
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "EACH CARD LIGHTS…",
+          "size": 15,
+          "weight": 700,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "muted"
+         }
+        },
+        {
+         "at": [
+          0,
+          -120
+         ],
+         "shape": {
+          "kind": "rect",
+          "w": 190,
+          "h": 38,
+          "r": 4
+         },
+         "style": {
+          "fill": "bg2",
+          "stroke": "=m.choice == 0 && t >= m.choiceAt ? 'accent' : 'ink'",
+          "width": 2.5
+         }
+        },
+        {
+         "at": [
+          0,
+          -120
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "ALL 18",
+          "size": 18,
+          "weight": 800,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "ink"
+         }
+        },
+        {
+         "at": [
+          0,
+          -72
+         ],
+         "shape": {
+          "kind": "rect",
+          "w": 190,
+          "h": 38,
+          "r": 4
+         },
+         "style": {
+          "fill": "bg2",
+          "stroke": "=m.choice == 1 && t >= m.choiceAt ? 'accent' : 'ink'",
+          "width": 2.5
+         }
+        },
+        {
+         "at": [
+          0,
+          -72
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "HALF · 9",
+          "size": 18,
+          "weight": 800,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "ink"
+         }
+        },
+        {
+         "at": [
+          0,
+          -24
+         ],
+         "shape": {
+          "kind": "rect",
+          "w": 190,
+          "h": 38,
+          "r": 4
+         },
+         "style": {
+          "fill": "bg2",
+          "stroke": "=m.choice == 2 && t >= m.choiceAt ? 'accent' : 'ink'",
+          "width": 2.5
+         }
+        },
+        {
+         "at": [
+          0,
+          -24
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "=m.choice == 2 && t >= m.choiceAt ? 'JUST ONE ✓' : 'JUST ONE'",
+          "size": 18,
+          "weight": 800,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "=m.choice == 2 && t >= m.choiceAt ? 'accent' : 'ink'"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "measure",
+     "note": "the two measures side by side over the meters: memory holds every tile, work is the lit ones",
+     "at": [
+      310,
+      -92,
+      350
+     ],
+     "if": "t >= m.measAt",
+     "opacity": "seg(t, m.measAt, m.measAt + 0.3)",
+     "children": [
+      {
+       "space": "plane",
+       "at": [
+        0,
+        -20
+       ],
+       "children": [
+        {
+         "at": [
+          -100,
+          -56
+         ],
+         "shape": {
+          "kind": "rect",
+          "w": 190,
+          "h": 96,
+          "r": 4
+         },
+         "style": {
+          "fill": "bg2",
+          "stroke": "ink",
+          "width": 2
+         }
+        },
+        {
+         "at": [
+          -100,
+          -88
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "MEMORY",
+          "size": 13,
+          "weight": 700,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "muted"
+         }
+        },
+        {
+         "at": [
+          -100,
+          -58
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "=str(m.size) + ' tiles'",
+          "size": 22,
+          "weight": 800,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "ink"
+         }
+        },
+        {
+         "at": [
+          -100,
+          -28
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "=str(m.memory) + 'B weights'",
+          "size": 14,
+          "weight": 600,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "muted"
+         }
+        },
+        {
+         "at": [
+          100,
+          -56
+         ],
+         "shape": {
+          "kind": "rect",
+          "w": 190,
+          "h": 96,
+          "r": 4
+         },
+         "style": {
+          "fill": "bg2",
+          "stroke": "accent",
+          "width": 2.5
+         }
+        },
+        {
+         "at": [
+          100,
+          -88
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "WORK / TOKEN",
+          "size": 13,
+          "weight": 700,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "muted"
+         }
+        },
+        {
+         "at": [
+          100,
+          -58
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "=str(m.mode == 'moe' ? m.k : m.size) + ((m.mode == 'moe' ? m.k : m.size) == 1 ? ' tile' : ' tiles')",
+          "size": 22,
+          "weight": 800,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "ink"
+         }
+        },
+        {
+         "at": [
+          100,
+          -28
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "=fixed(m.work, m.work < 100 ? 1 : 0) + 'B weights'",
+          "size": 14,
+          "weight": 600,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "muted"
+         }
+        },
+        {
+         "shape": {
+          "kind": "line",
+          "points": [
+           [
+            0,
+            0
+           ],
+           [
+            0,
+            20
+           ]
+          ]
+         },
+         "style": {
+          "stroke": "ink",
+          "width": 2
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sheets": {
+    "review": "renders/machines/mixture-of-experts-a-small/v1/review.jpg",
+    "skins": "renders/machines/mixture-of-experts-a-small/v1/skins.jpg"
+   },
+   "audit": {
+    "at": 1792258194416,
+    "ok": false,
+    "parts": 55,
+    "views": 24,
+    "moments": [
+     "rest",
+     "dense: one token lights the whole block",
+     "a block twice the size does twice the work",
+     "each token lights two experts, different ones each time",
+     "the block splits and the gate starts choosing",
+     "one tile in eighteen: memory for all, work for one",
+     "every tile stays dim through the pause",
+     "subject labels stick, then fall away",
+     "the answer is just one tile"
+    ],
+    "findings": [
+     {
+      "check": "order",
+      "parts": [
+       "tile",
+       "tile"
+      ],
+      "detail": "tile is in front of tile but drawn before it.",
+      "seen": [
+       "each token lights two experts, different ones each time @ yaw 135, pitch 20",
+       "each token lights two experts, different ones each time @ yaw 225, pitch 20",
+       "the block splits and the gate starts choosing @ yaw 135, pitch 20",
+       "the block splits and the gate starts choosing @ yaw 225, pitch 20",
+       "one tile in eighteen: memory for all, work for one @ yaw 135, pitch 20",
+       "one tile in eighteen: memory for all, work for one @ yaw 225, pitch 20"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "v2",
+   "at": 1792259425498,
+   "explains": "Mixture of Experts: the weights are split into many expert blocks, and a small gate switches on only a few of them for each token while the rest stay idle. All the weights stay in memory, but each token costs about the work of a small model.",
+   "request": "Mixture of Experts: a small gate switches on only a few expert blocks of weights for each token and leaves the rest idle, so a huge model costs about the work of a small one.",
+   "maps": [
+    {
+     "concept": "Weights",
+     "part": "panel",
+     "how": "The big back wall of lamp tiles. At first it is one solid slab that lights all at once."
+    },
+    {
+     "concept": "Standard model",
+     "part": "busbar",
+     "how": "A bar across every relay: it drops on each card, so every card lights the whole wall."
+    },
+    {
+     "concept": "Expert",
+     "part": "tile",
+     "how": "One lamp tile with its own relay. The wall divides into eighteen of them."
+    },
+    {
+     "concept": "Gate",
+     "part": "reader",
+     "how": "A gate standing in front of the wall. The card passes under it, and it closes only the relays its card calls for."
+    },
+    {
+     "concept": "Token",
+     "part": "card",
+     "how": "A punched card carrying the token text, fed along a track through the gate toward the wall."
+    },
+    {
+     "concept": "Training decides",
+     "part": "holes",
+     "how": "The hole pattern, a miniature of the grid, was punched by training, not by subject."
+    },
+    {
+     "concept": "Idle experts",
+     "part": "tile",
+     "how": "Tiles whose relays stay open remain dark."
+    },
+    {
+     "concept": "Subject guesses",
+     "part": "subject-tag",
+     "how": "Paper tags 'Law?' and 'Maths?' stuck on tiles; they peel and drop."
+    },
+    {
+     "concept": "671 billion weights",
+     "part": "rating-plate",
+     "how": "A plate on the wall: 18 equal tiles, 671B."
+    },
+    {
+     "concept": "Memory",
+     "part": "rackgauge",
+     "how": "A miniature grid that counts the tiles mounted on the wall: all 18."
+    },
+    {
+     "concept": "Work per token",
+     "part": "ammeter",
+     "how": "The current drawn per card: one tile’s worth with experts, the whole wall without."
+    }
+   ],
+   "params": {
+    "lit": "",
+    "explode": 0
+   },
+   "ports": {
+    "reader": [
+     -150,
+     40,
+     148
+    ],
+    "card": [
+     -150,
+     40,
+     100
+    ],
+    "panel": [
+     -150,
+     -100,
+     316
+    ],
+    "tiles": [
+     -150,
+     -88,
+     230
+    ],
+    "busbar": [
+     -150,
+     -55,
+     112
+    ],
+    "relays": [
+     -150,
+     -55,
+     80
+    ],
+    "plate": [
+     43,
+     -96,
+     128
+    ],
+    "meters": [
+     250,
+     -84,
+     220
+    ],
+    "rackgauge": [
+     250,
+     -84,
+     280
+    ],
+    "ammeter": [
+     250,
+     -84,
+     160
+    ],
+    "tags": [
+     -195,
+     -85,
+     229
+    ],
+    "choices": [
+     388,
+     -78,
+     262
+    ]
+   },
+   "parts": [
+    {
+     "id": "foot",
+     "group": "base",
+     "tone": "lo",
+     "on": "ground",
+     "repeat": {
+      "count": 4,
+      "as": "i"
+     },
+     "at": [
+      "i % 2 ? 430 : -430",
+      "i < 2 ? -130 : 130",
+      0
+     ],
+     "shape": {
+      "kind": "cylinder",
+      "r": 15,
+      "h": 14,
+      "top": true
+     }
+    },
+    {
+     "id": "bed",
+     "note": "the low desk console",
+     "group": "base",
+     "tone": "lo",
+     "on": "foot",
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 900,
+      "d": 300,
+      "h": 46
+     },
+     "pieces": []
+    },
+    {
+     "id": "badge",
+     "group": "structure",
+     "tone": "hi",
+     "on": "bed",
+     "at": [
+      60,
+      152,
+      22
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 300,
+      "d": 4,
+      "h": 30
+     },
+     "pieces": [
+      {
+       "id": "badge-text",
+       "group": "structure",
+       "face": "+y",
+       "at": [
+        0,
+        2.4,
+        15
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "RELAY LAMP BOARD",
+        "size": 18,
+        "weight": 800,
+        "font": "display",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      }
+     ]
+    },
+    {
+     "id": "panel",
+     "group": "structure",
+     "tone": "mid",
+     "means": "the weights",
+     "on": "bed",
+     "at": [
+      -150,
+      -115,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 560,
+      "d": 30,
+      "h": 256
+     },
+     "pieces": [
+      {
+       "id": "panel-back",
+       "group": "structure",
+       "face": "-y",
+       "at": [
+        0,
+        -15.6,
+        130
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "WEIGHTS",
+        "size": 44,
+        "weight": 800,
+        "font": "display",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      },
+      {
+       "id": "rating-plate",
+       "group": "controls",
+       "means": "671 billion weights in 18 equal tiles",
+       "face": "+y",
+       "shape": {
+        "kind": "poly",
+        "points": [
+         [
+          114,
+          15.4,
+          112
+         ],
+         [
+          272,
+          15.4,
+          112
+         ],
+         [
+          272,
+          15.4,
+          144
+         ],
+         [
+          114,
+          15.4,
+          144
+         ]
+        ]
+       },
+       "style": {
+        "fill": "bg2",
+        "stroke": "ink",
+        "width": 1.4
+       },
+       "pieces": [
+        {
+         "id": "rating-text",
+         "group": "controls",
+         "face": "+y",
+         "at": [
+          193,
+          15.6,
+          128
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "=str(m.size) + ' TILES · ' + str(m.memory) + 'B'",
+          "size": 15,
+          "weight": 800,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "ink"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cornice",
+     "group": "structure",
+     "tone": "mid",
+     "on": "panel",
+     "at": [
+      -150,
+      -116,
+      316
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 580,
+      "d": 28,
+      "h": 10
+     }
+    },
+    {
+     "id": "tile",
+     "group": "subject",
+     "tone": "=m.glow[i] > 0.5 ? 'lit' : 'mid'",
+     "means": "one expert, a block of weights with its own relay, dark while that relay stays open",
+     "on": "panel",
+     "repeat": {
+      "count": 36,
+      "as": "i"
+     },
+     "if": "i < m.size",
+     "at": [
+      "-375 + (i % 6)*90",
+      -94,
+      "(m.size > 18 ? (i < 18 ? 206 - floor(i/6)*27 : 287 - floor((i - 18)/6)*27) : 260 - floor(i/6)*54) - (m.size > 18 ? 2 : 4)*(1 - m.split)"
+     ],
+     "shape": {
+      "kind": "box",
+      "w": "82 + 8*(1 - m.split)",
+      "d": 12,
+      "h": "m.size > 18 ? 23 + 4*(1 - m.split) : 46 + 8*(1 - m.split)"
+     },
+     "pieces": [
+      {
+       "id": "lamp",
+       "group": "subject",
+       "face": "+y",
+       "opacity": "m.glow[i]",
+       "shape": {
+        "kind": "poly",
+        "points": [
+         [
+          "-41 - 4*(1 - m.split) + 6*m.split",
+          6.4,
+          "(m.size > 18 ? 3 : 6)*m.split"
+         ],
+         [
+          "41 + 4*(1 - m.split) - 6*m.split",
+          6.4,
+          "(m.size > 18 ? 3 : 6)*m.split"
+         ],
+         [
+          "41 + 4*(1 - m.split) - 6*m.split",
+          6.4,
+          "(m.size > 18 ? 23 + 4*(1 - m.split) : 46 + 8*(1 - m.split)) - (m.size > 18 ? 3 : 6)*m.split"
+         ],
+         [
+          "-41 - 4*(1 - m.split) + 6*m.split",
+          6.4,
+          "(m.size > 18 ? 23 + 4*(1 - m.split) : 46 + 8*(1 - m.split)) - (m.size > 18 ? 3 : 6)*m.split"
+         ]
+        ]
+       },
+       "style": {
+        "fill": "accent"
+       }
+      },
+      {
+       "id": "bezel",
+       "group": "subject",
+       "face": "+y",
+       "opacity": "m.split",
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          -37,
+          6.5,
+          "m.size > 18 ? 2.5 : 4"
+         ],
+         [
+          37,
+          6.5,
+          "m.size > 18 ? 2.5 : 4"
+         ],
+         [
+          37,
+          6.5,
+          "m.size > 18 ? 20.5 : 42"
+         ],
+         [
+          -37,
+          6.5,
+          "m.size > 18 ? 20.5 : 42"
+         ],
+         [
+          -37,
+          6.5,
+          "m.size > 18 ? 2.5 : 4"
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "ink",
+        "width": 1.4
+       }
+      },
+      {
+       "id": "subject-tag",
+       "group": "subject",
+       "means": "a subject guess stuck on an expert",
+       "face": "+y",
+       "repeat": {
+        "count": 2,
+        "as": "k"
+       },
+       "if": "m.tagTile[k] == i && t >= m.tagAt[k] && t < m.tagOff[k] + 0.55",
+       "opacity": "seg(t, m.tagAt[k], m.tagAt[k] + 0.2)*(1 - seg(t, m.tagOff[k] + 0.3, m.tagOff[k] + 0.55))",
+       "at": [
+        0,
+        0,
+        "(m.size > 18 ? 2 : 4)*(1 - m.split) - 70*ein(seg(t, m.tagOff[k] + 0.15, m.tagOff[k] + 0.55))"
+       ],
+       "shape": {
+        "kind": "poly",
+        "points": [
+         [
+          -35,
+          6.6,
+          10
+         ],
+         [
+          35,
+          6.6,
+          10
+         ],
+         [
+          35,
+          6.6,
+          36
+         ],
+         [
+          -35,
+          6.6,
+          36
+         ]
+        ]
+       },
+       "style": {
+        "fill": "bg2",
+        "stroke": "ink",
+        "width": 1.2
+       },
+       "pieces": [
+        {
+         "id": "subject-tag-text",
+         "group": "subject",
+         "face": "+y",
+         "at": [
+          0,
+          6.8,
+          23
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "=m.tagTxt[k]",
+          "size": 15,
+          "weight": 700,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "ink"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "duct2",
+     "note": "cable duct along the foot of the panel",
+     "group": "structure",
+     "tone": "mid",
+     "on": "bed",
+     "at": [
+      -150,
+      -83,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 560,
+      "d": 14,
+      "h": 8
+     }
+    },
+    {
+     "id": "socket",
+     "group": "structure",
+     "tone": "mid",
+     "on": "bed",
+     "at": [
+      -150,
+      -55,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 530,
+      "d": 30,
+      "h": 4
+     }
+    },
+    {
+     "id": "relay",
+     "note": "one per tile, grouped under its column: three a column for 18 tiles, six for 36",
+     "group": "mechanism",
+     "tone": "=m.glow[i] > 0.5 ? 'hi' : 'mid'",
+     "on": "socket",
+     "repeat": {
+      "count": 36,
+      "as": "i"
+     },
+     "if": "i < m.size",
+     "at": [
+      "-375 + (i % 6)*90 + (floor(i/6) - (m.size > 18 ? 2.5 : 1))*(m.size > 18 ? 13 : 26)",
+      -55,
+      64
+     ],
+     "shape": {
+      "kind": "box",
+      "w": "m.size > 18 ? 10 : 16",
+      "d": 22,
+      "h": 16
+     },
+     "pieces": [
+      {
+       "id": "armature",
+       "group": "mechanism",
+       "face": "+z",
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          "m.size > 18 ? -4 : -6",
+          0,
+          16.5
+         ],
+         [
+          "m.size > 18 ? 4 : 6",
+          0,
+          "16.5 + 7*(1 - m.glow[i])"
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "=m.glow[i] > 0.5 ? 'accent' : 'ink'",
+        "width": 2.2,
+        "cap": "round"
+       }
+      }
+     ]
+    },
+    {
+     "id": "buspost",
+     "group": "structure",
+     "tone": "mid",
+     "on": "bed",
+     "repeat": {
+      "count": 2,
+      "as": "i"
+     },
+     "at": [
+      "i ? 125 : -425",
+      -55,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 14,
+      "d": 14,
+      "h": 64
+     }
+    },
+    {
+     "id": "cap",
+     "group": "structure",
+     "tone": "hi",
+     "on": "buspost",
+     "repeat": {
+      "count": 2,
+      "as": "i"
+     },
+     "at": [
+      "i ? 125 : -425",
+      -55,
+      124
+     ],
+     "shape": {
+      "kind": "cylinder",
+      "r": 9,
+      "h": 8,
+      "top": true
+     }
+    },
+    {
+     "id": "busbar",
+     "note": "spans between the posts, raised over the relays; in dense mode it drops on every relay with each card",
+     "group": "mechanism",
+     "tone": "=m.mode == 'dense' ? 'hi' : 'faint'",
+     "means": "the standard model: every relay thrown at once",
+     "on": "buspost",
+     "at": [
+      -150,
+      -55,
+      "80.5 + 28*(1 - (m.mode == 'dense' ? m.glow[0] : 0))"
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 536,
+      "d": 10,
+      "h": 8
+     }
+    },
+    {
+     "id": "reader",
+     "note": "the lintel of the gate the card passes under",
+     "group": "mechanism",
+     "tone": "=t >= m.fireAt && t < m.fireAt + 0.3 ? 'lit' : 'mid'",
+     "means": "the gate",
+     "on": "jaw",
+     "at": [
+      -150,
+      40,
+      130
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 132,
+      "d": 30,
+      "h": 18
+     },
+     "pieces": [
+      {
+       "id": "reader-label",
+       "group": "mechanism",
+       "face": "+y",
+       "at": [
+        0,
+        15.4,
+        9
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "GATE",
+        "size": 13,
+        "weight": 800,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      },
+      {
+       "id": "reader-back",
+       "group": "mechanism",
+       "face": "-y",
+       "at": [
+        0,
+        -15.4,
+        9
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "GATE",
+        "size": 13,
+        "weight": 800,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      }
+     ]
+    },
+    {
+     "id": "jaw",
+     "note": "the gate’s two jambs, either side of the card’s path",
+     "group": "structure",
+     "tone": "mid",
+     "on": "bed",
+     "repeat": {
+      "count": 2,
+      "as": "i"
+     },
+     "at": [
+      "i ? -91 : -209",
+      40,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 14,
+      "d": 30,
+      "h": 70
+     }
+    },
+    {
+     "id": "pilot",
+     "group": "controls",
+     "tone": "=t >= m.fireAt && t < m.fireAt + 1.4 ? 'hi' : 'faint'",
+     "on": "counter",
+     "at": [
+      -46,
+      40,
+      118
+     ],
+     "shape": {
+      "kind": "cylinder",
+      "r": 6,
+      "h": 6,
+      "top": true
+     }
+    },
+    {
+     "id": "counter",
+     "note": "hangs on the right jamb",
+     "group": "controls",
+     "tone": "hi",
+     "on": "jaw",
+     "at": [
+      -59,
+      40,
+      96
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 50,
+      "d": 12,
+      "h": 22
+     },
+     "pieces": [
+      {
+       "id": "counter-text",
+       "group": "controls",
+       "face": "+y",
+       "at": [
+        0,
+        6.4,
+        11
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "=str(m.tokNo)",
+        "size": 14,
+        "weight": 700,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      }
+     ]
+    },
+    {
+     "id": "card",
+     "note": "slides along the track into the gate, is read there, then feeds on toward the wall as its lamps go dark",
+     "group": "subject",
+     "tone": "hi",
+     "means": "a token",
+     "on": "track",
+     "repeat": {
+      "count": 6,
+      "as": "j"
+     },
+     "if": "t >= m.tokAt[j] && t < m.tokGate[j] + 1.7",
+     "opacity": "seg(t, m.tokAt[j], m.tokAt[j] + 0.15)*(1 - seg(t, m.tokGate[j] + 1.5, m.tokGate[j] + 1.7))",
+     "at": [
+      -150,
+      "135 - 95*eio(seg(t, m.tokAt[j], m.tokGate[j])) - 55*eio(seg(t, m.tokGate[j] + 1.4, m.tokGate[j] + 1.7))",
+      66
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 90,
+      "d": 3,
+      "h": 60
+     },
+     "pieces": [
+      {
+       "id": "card-text",
+       "group": "subject",
+       "face": "+y",
+       "at": [
+        0,
+        1.8,
+        15
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "=m.tokTxt[j]",
+        "size": 16,
+        "weight": 800,
+        "font": "display",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      }
+     ]
+    },
+    {
+     "id": "holes",
+     "note": "a miniature of the grid: a punched hole for each tile the card calls for",
+     "group": "subject",
+     "tone": "faint",
+     "means": "the pattern training punched",
+     "on": "card",
+     "repeat": {
+      "count": 6,
+      "as": "j"
+     },
+     "if": "t >= m.tokAt[j] && t < m.tokGate[j] + 1.7",
+     "opacity": "seg(t, m.tokAt[j], m.tokAt[j] + 0.15)*(1 - seg(t, m.tokGate[j] + 1.5, m.tokGate[j] + 1.7))",
+     "at": [
+      -150,
+      "137 - 95*eio(seg(t, m.tokAt[j], m.tokGate[j])) - 55*eio(seg(t, m.tokGate[j] + 1.4, m.tokGate[j] + 1.7))",
+      96
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 84,
+      "d": 1,
+      "h": 24
+     },
+     "pieces": [
+      {
+       "id": "hole",
+       "group": "subject",
+       "face": "+y",
+       "repeat": {
+        "count": 18,
+        "as": "h"
+       },
+       "at": [
+        "-32.5 + (h % 6)*13",
+        0.7,
+        "17 - floor(h/6)*7"
+       ],
+       "shape": {
+        "kind": "poly",
+        "points": [
+         [
+          -3.5,
+          0,
+          0
+         ],
+         [
+          3.5,
+          0,
+          0
+         ],
+         [
+          3.5,
+          0,
+          4.5
+         ],
+         [
+          -3.5,
+          0,
+          4.5
+         ]
+        ]
+       },
+       "style": {
+        "fill": "=(m.route[0] == h || m.route[1] == h) && t >= m.tokGate[j] ? 'ink' : 'bg2'",
+        "stroke": "muted",
+        "width": 0.8
+       }
+      }
+     ]
+    },
+    {
+     "id": "cheek",
+     "note": "the meter cabinet: the meters on the left, the card question on the right",
+     "group": "structure",
+     "tone": "mid",
+     "on": "bed",
+     "at": [
+      300,
+      -115,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 280,
+      "d": 30,
+      "h": 280
+     }
+    },
+    {
+     "id": "visor",
+     "group": "structure",
+     "tone": "mid",
+     "on": "cheek",
+     "at": [
+      300,
+      -110,
+      340
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 290,
+      "d": 50,
+      "h": 8
+     }
+    },
+    {
+     "id": "rackgauge",
+     "group": "controls",
+     "tone": "hi",
+     "means": "memory: every tile mounted",
+     "on": "cheek",
+     "at": [
+      250,
+      -92,
+      222
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 160,
+      "d": 16,
+      "h": 110
+     },
+     "pieces": [
+      {
+       "id": "rack-slot",
+       "group": "controls",
+       "face": "+y",
+       "repeat": {
+        "count": 36,
+        "as": "q"
+       },
+       "at": [
+        "-66 + (q % 6)*17",
+        8.4,
+        "q < 18 ? 20 + (2 - floor(q/6))*12 : 56 + (5 - floor(q/6))*12"
+       ],
+       "shape": {
+        "kind": "poly",
+        "points": [
+         [
+          -6.5,
+          0,
+          0
+         ],
+         [
+          6.5,
+          0,
+          0
+         ],
+         [
+          6.5,
+          0,
+          9
+         ],
+         [
+          -6.5,
+          0,
+          9
+         ]
+        ]
+       },
+       "style": {
+        "fill": "=q < m.size ? 'ink' : 'bg'",
+        "stroke": "muted",
+        "width": 0.8
+       }
+      },
+      {
+       "id": "rack-label",
+       "group": "controls",
+       "face": "+y",
+       "at": [
+        52,
+        8.6,
+        96
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "MEMORY",
+        "size": 10,
+        "weight": 700,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "muted"
+       }
+      },
+      {
+       "id": "rack-count",
+       "group": "controls",
+       "face": "+y",
+       "at": [
+        52,
+        8.6,
+        70
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "=str(m.size)",
+        "size": 26,
+        "weight": 800,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      },
+      {
+       "id": "rack-b",
+       "group": "controls",
+       "face": "+y",
+       "at": [
+        52,
+        8.6,
+        28
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "=str(m.memory) + 'B'",
+        "size": 14,
+        "weight": 800,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ammeter",
+     "group": "controls",
+     "tone": "hi",
+     "means": "work per token: the current one card draws",
+     "on": "cheek",
+     "at": [
+      250,
+      -92,
+      100
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 160,
+      "d": 16,
+      "h": 110
+     },
+     "pieces": [
+      {
+       "id": "arc",
+       "group": "controls",
+       "face": "+y",
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          -52,
+          8.4,
+          32
+         ],
+         [
+          -45,
+          8.4,
+          58
+         ],
+         [
+          -26,
+          8.4,
+          77
+         ],
+         [
+          0,
+          8.4,
+          84
+         ],
+         [
+          26,
+          8.4,
+          77
+         ],
+         [
+          45,
+          8.4,
+          58
+         ],
+         [
+          52,
+          8.4,
+          32
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "ink",
+        "width": 1.6
+       }
+      },
+      {
+       "id": "tick",
+       "group": "controls",
+       "face": "+y",
+       "repeat": {
+        "count": 5,
+        "as": "k"
+       },
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          "52*cos(PI*(1 - k/4))",
+          8.4,
+          "32 + 52*sin(PI*(1 - k/4))"
+         ],
+         [
+          "44*cos(PI*(1 - k/4))",
+          8.4,
+          "32 + 44*sin(PI*(1 - k/4))"
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "ink",
+        "width": 1.4
+       }
+      },
+      {
+       "id": "needle",
+       "group": "controls",
+       "face": "+y",
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          0,
+          8.6,
+          32
+         ],
+         [
+          "46*cos(PI*(1 - clamp(m.draw/1342, 0, 1)))",
+          8.6,
+          "32 + 46*sin(PI*(1 - clamp(m.draw/1342, 0, 1)))"
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "accent",
+        "width": 2.6,
+        "cap": "round"
+       }
+      },
+      {
+       "id": "amm-label",
+       "group": "controls",
+       "face": "+y",
+       "at": [
+        -40,
+        8.6,
+        98
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "WORK",
+        "size": 10,
+        "weight": 700,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "muted"
+       }
+      },
+      {
+       "id": "amm-lit",
+       "group": "controls",
+       "face": "+y",
+       "at": [
+        42,
+        8.6,
+        98
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "=str(m.nLit) + ' LIT'",
+        "size": 10,
+        "weight": 700,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "muted"
+       }
+      },
+      {
+       "id": "amm-read",
+       "group": "controls",
+       "face": "+y",
+       "at": [
+        0,
+        8.6,
+        16
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "=fixed(m.work, m.work < 100 ? 1 : 0) + 'B'",
+        "size": 14,
+        "weight": 800,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      }
+     ]
+    },
+    {
+     "id": "supply",
+     "note": "the power supply the ammeter measures",
+     "group": "mechanism",
+     "tone": "mid",
+     "on": "bed",
+     "at": [
+      360,
+      60,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 100,
+      "d": 60,
+      "h": 30
+     },
+     "pieces": [
+      {
+       "id": "supply-cable",
+       "group": "mechanism",
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          -30,
+          -30,
+          20
+         ],
+         [
+          -50,
+          -100,
+          30
+         ],
+         [
+          -50,
+          -158,
+          40
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "ink",
+        "width": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "selector",
+     "group": "controls",
+     "tone": "mid",
+     "on": "bed",
+     "at": [
+      250,
+      100,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 70,
+      "d": 50,
+      "h": 12
+     },
+     "pieces": [
+      {
+       "id": "sel-dense",
+       "group": "controls",
+       "face": "+z",
+       "at": [
+        -18,
+        18,
+        12.4
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "DENSE",
+        "size": 8,
+        "weight": 700,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "=m.mode == 'dense' ? 'ink' : 'muted'"
+       }
+      },
+      {
+       "id": "sel-moe",
+       "group": "controls",
+       "face": "+z",
+       "at": [
+        20,
+        18,
+        12.4
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "MoE",
+        "size": 8,
+        "weight": 700,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "=m.mode == 'moe' ? 'ink' : 'muted'"
+       }
+      }
+     ]
+    },
+    {
+     "id": "knob",
+     "group": "controls",
+     "tone": "hi",
+     "on": "selector",
+     "at": [
+      250,
+      100,
+      72
+     ],
+     "shape": {
+      "kind": "cylinder",
+      "r": 12,
+      "h": 12,
+      "top": true
+     },
+     "pieces": [
+      {
+       "id": "knob-pointer",
+       "group": "controls",
+       "face": "+z",
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          0,
+          0,
+          12.5
+         ],
+         [
+          "m.mode == 'dense' ? -9 : 9",
+          9,
+          12.5
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "ink",
+        "width": 2.4,
+        "cap": "round"
+       }
+      }
+     ]
+    },
+    {
+     "id": "track",
+     "note": "the guide the card slides along, under the gate and on toward the wall",
+     "group": "structure",
+     "tone": "mid",
+     "on": "bed",
+     "at": [
+      -150,
+      64,
+      60
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 20,
+      "d": 168,
+      "h": 6
+     },
+     "pieces": [
+      {
+       "id": "track-arrow",
+       "group": "structure",
+       "face": "+z",
+       "repeat": {
+        "count": 2,
+        "as": "a"
+       },
+       "shape": {
+        "kind": "line",
+        "points": [
+         [
+          -6,
+          "-58 + a*14",
+          6.4
+         ],
+         [
+          0,
+          "-70 + a*14",
+          6.4
+         ],
+         [
+          6,
+          "-58 + a*14",
+          6.4
+         ]
+        ]
+       },
+       "style": {
+        "stroke": "muted",
+        "width": 1.6,
+        "cap": "round"
+       }
+      }
+     ]
+    },
+    {
+     "id": "quiz",
+     "note": "the card question, built into the meter cabinet; its words light when it is asked",
+     "group": "controls",
+     "tone": "hi",
+     "on": "cheek",
+     "at": [
+      388,
+      -92,
+      192
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 96,
+      "d": 16,
+      "h": 140
+     },
+     "pieces": [
+      {
+       "id": "quiz-head",
+       "group": "controls",
+       "face": "+y",
+       "if": "t >= m.choicesAt",
+       "opacity": "seg(t, m.choicesAt, m.choicesAt + 0.3)",
+       "at": [
+        0,
+        8.4,
+        122
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "EACH CARD LIGHTS…",
+        "size": 8.5,
+        "weight": 700,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "muted"
+       }
+      }
+     ]
+    },
+    {
+     "id": "choice",
+     "note": "one answer button; the right one lights",
+     "group": "controls",
+     "tone": "=m.choice == k && t >= m.choiceAt ? 'lit' : 'mid'",
+     "on": "quiz",
+     "repeat": {
+      "count": 3,
+      "as": "k"
+     },
+     "at": [
+      388,
+      -81,
+      "264 - k*34"
+     ],
+     "shape": {
+      "kind": "box",
+      "w": 82,
+      "d": 6,
+      "h": 26
+     },
+     "pieces": [
+      {
+       "id": "choice-text",
+       "group": "controls",
+       "face": "+y",
+       "if": "t >= m.choicesAt",
+       "opacity": "seg(t, m.choicesAt, m.choicesAt + 0.3)",
+       "at": [
+        0,
+        3.4,
+        13
+       ],
+       "shape": {
+        "kind": "text",
+        "text": "=(k == 0 ? 'ALL 18' : k == 1 ? 'HALF · 9' : 'JUST ONE') + (m.choice == k && t >= m.choiceAt ? ' ✓' : '')",
+        "size": 11,
+        "weight": 800,
+        "font": "mono",
+        "align": "center",
+        "baseline": "middle"
+       },
+       "style": {
+        "fill": "ink"
+       }
+      }
+     ]
+    }
+   ],
+   "truth": {
+    "model": {
+     "init": {
+      "mode": "dense",
+      "k": 18,
+      "size": 18,
+      "seq": 0,
+      "tokNo": 0,
+      "tokTxt": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "tokAt": [
+       99,
+       99,
+       99,
+       99,
+       99,
+       99
+      ],
+      "tokGate": [
+       99,
+       99,
+       99,
+       99,
+       99,
+       99
+      ],
+      "pend": [],
+      "on": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "glow": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "uses": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "nLit": 0,
+      "work": 0,
+      "memory": 671,
+      "draw": 0,
+      "fireAt": -9,
+      "offAt": -9,
+      "route": [
+       -1,
+       -1
+      ],
+      "split": 0,
+      "splitTo": 0,
+      "splitRate": 0,
+      "tagTxt": [
+       "",
+       ""
+      ],
+      "tagTile": [
+       0,
+       0
+      ],
+      "tagAt": [
+       99,
+       99
+      ],
+      "tagOff": [
+       99,
+       99
+      ],
+      "choicesAt": 99,
+      "choice": -1,
+      "choiceAt": 99,
+      "measAt": 99
+     },
+     "step": "function step(s, ev, t, dt, f, rand) {\n  const N = 36, B = f.total / f.tiles;\n  const zeros = () => { const z = []; for (let i = 0; i < N; i++) z.push(0); return z; };\n  // The gate's choice for this token: every tile in a dense block, else the experts training taught it to pick.\n  const pick = () => {\n    if (s.mode === 'dense' || s.k >= s.size) { const all = []; for (let i = 0; i < s.size; i++) all.push(i); return all; }\n    const L = s.k === 1 ? f.route1 : s.k === 2 ? f.route2 : null;\n    if (L) return L[s.seq % L.length].slice();\n    const r = [];\n    while (r.length < s.k) { const c = Math.floor(rand() * s.size); if (r.indexOf(c) < 0) r.push(c); }\n    return r;\n  };\n  for (const e of ev) {\n    const a = e.args || {};\n    if (e.name === 'mode') { s.mode = a.mode ?? 'moe'; s.k = s.mode === 'dense' ? s.size : (a.k ?? 2); s.seq = 0; }\n    if (e.name === 'size') { s.size = a.tiles ?? 18; if (s.mode === 'dense') s.k = s.size; s.memory = s.size * B; }\n    if (e.name === 'split') { s.splitTo = a.to ?? 1; s.splitRate = 1 / (a.dur ?? 1.2); }\n    if (e.name === 'token') {\n      const j = s.tokNo % 6;\n      s.tokTxt[j] = a.text ?? f.words[s.tokNo % f.words.length]; s.tokAt[j] = t; s.tokGate[j] = t + f.travel;\n      s.tokNo += 1; s.pend.push([t + f.travel, j]);\n    }\n    if (e.name === 'tag') { const q = a.slot ?? (s.tagAt[0] > 90 ? 0 : 1); s.tagTxt[q] = a.text ?? 'Law?'; s.tagTile[q] = a.tile ?? 0; s.tagAt[q] = t; s.tagOff[q] = 99; }\n    if (e.name === 'untag') { for (let q = 0; q < 2; q++) if (s.tagAt[q] <= t && s.tagOff[q] > 90) s.tagOff[q] = t; }\n    if (e.name === 'choices') { s.choicesAt = t; s.choice = -1; s.choiceAt = 99; }\n    if (e.name === 'choose') { s.choice = a.k ?? f.answer; s.choiceAt = t; }\n    if (e.name === 'unchoices') { s.choicesAt = 99; s.choice = -1; s.choiceAt = 99; }\n    if (e.name === 'measure') { s.measAt = t; }\n    if (e.name === 'unmeasure') { s.measAt = 99; }\n    if (e.name === 'dark') { s.on = zeros(); s.nLit = 0; s.work = 0; s.pend = []; s.route = [-1, -1]; }\n  }\n  // A token reaches the gate: the gate switches on its experts and only those; the rest stay idle.\n  while (s.pend.length && t >= s.pend[0][0] - 1e-6) {\n    s.pend.shift();\n    const r = pick();\n    s.on = zeros();\n    for (const c of r) { s.on[c] = 1; s.uses[c] += 1; }\n    s.nLit = r.length; s.work = s.nLit * B; s.fireAt = t; s.offAt = t + f.hold;\n    s.route = [r.length <= 2 ? r[0] : -1, r.length === 2 ? r[1] : -1];\n    s.seq += 1;\n  }\n  // The token has passed: every tile goes dark again until the next one.\n  if (s.nLit && t >= s.offAt) { s.on = zeros(); s.nLit = 0; s.route = [-1, -1]; }\n  const g = Math.min(1, dt * 12);\n  for (let i = 0; i < N; i++) { s.glow[i] += (s.on[i] - s.glow[i]) * g; if (Math.abs(s.on[i] - s.glow[i]) < 1e-4) s.glow[i] = s.on[i]; }\n  if (s.splitRate > 0) s.split = s.splitTo > s.split ? Math.min(s.splitTo, s.split + s.splitRate * dt) : Math.max(s.splitTo, s.split - s.splitRate * dt);\n  const want = s.nLit * B;\n  s.draw += (want - s.draw) * Math.min(1, dt * 8);\n  if (Math.abs(want - s.draw) < 0.01) s.draw = want;\n  return s;\n}",
+     "facts": {
+      "total": 671,
+      "tiles": 18,
+      "unit": "billion weights",
+      "active": 37,
+      "activeShown": "about 37 billion",
+      "model": "DeepSeek V3",
+      "travel": 0.7,
+      "hold": 1.4,
+      "words": [
+       "The",
+       "cat",
+       "sat",
+       "on",
+       "the",
+       "mat"
+      ],
+      "route2": [
+       [
+        3,
+        11
+       ],
+       [
+        7,
+        14
+       ],
+       [
+        0,
+        16
+       ],
+       [
+        5,
+        9
+       ],
+       [
+        1,
+        12
+       ],
+       [
+        8,
+        15
+       ]
+      ],
+      "route1": [
+       [
+        10
+       ],
+       [
+        4
+       ],
+       [
+        13
+       ],
+       [
+        1
+       ],
+       [
+        16
+       ],
+       [
+        7
+       ]
+      ],
+      "choiceLabel": [
+       "All 18",
+       "Half",
+       "Just one"
+      ],
+      "choiceTiles": [
+       18,
+       9,
+       1
+      ],
+      "answer": 2,
+      "rule": "Memory holds every expert; work per token is only the experts the gate switches on"
+     },
+     "held": [
+      "mode",
+      "k",
+      "size",
+      "seq",
+      "tokNo",
+      "tokTxt",
+      "tokAt",
+      "tokGate",
+      "pend",
+      "on",
+      "uses",
+      "nLit",
+      "work",
+      "memory",
+      "fireAt",
+      "offAt",
+      "route",
+      "splitTo",
+      "splitRate",
+      "tagTxt",
+      "tagTile",
+      "tagAt",
+      "tagOff",
+      "choicesAt",
+      "choice",
+      "choiceAt",
+      "measAt"
+     ],
+     "states": {
+      "dense": {},
+      "double": {
+       "size": 36,
+       "k": 36,
+       "memory": 1342
+      },
+      "experts": {
+       "mode": "moe",
+       "k": 2,
+       "split": 1,
+       "splitTo": 1
+      },
+      "oneTile": {
+       "mode": "moe",
+       "k": 1,
+       "split": 1,
+       "splitTo": 1
+      }
+     },
+     "rate": 60
+    },
+    "sources": {},
+    "tests": [
+     {
+      "name": "dense: one token lights the whole block",
+      "drive": [
+       [
+        0,
+        "token",
+        {
+         "text": "The"
+        }
+       ]
+      ],
+      "duration": 2,
+      "expect": [
+       {
+        "t": 1,
+        "v": "nLit",
+        "value": 18
+       },
+       {
+        "t": 1,
+        "v": "work",
+        "value": 671,
+        "tol": 0.01
+       },
+       {
+        "t": 1,
+        "v": "on.0",
+        "value": 1
+       },
+       {
+        "t": 1,
+        "v": "on.17",
+        "value": 1
+       },
+       {
+        "t": 1.9,
+        "v": "glow.17",
+        "value": 1,
+        "tol": 0.01
+       }
+      ]
+     },
+     {
+      "name": "a block twice the size does twice the work",
+      "start": "double",
+      "drive": [
+       [
+        0,
+        "token",
+        {
+         "text": "The"
+        }
+       ]
+      ],
+      "duration": 2,
+      "expect": [
+       {
+        "t": 1,
+        "v": "nLit",
+        "value": 36
+       },
+       {
+        "t": 1,
+        "v": "work",
+        "value": 1342,
+        "tol": 0.01
+       },
+       {
+        "t": 1.9,
+        "v": "draw",
+        "value": 1342,
+        "tol": 0.5
+       }
+      ]
+     },
+     {
+      "name": "each token lights two experts, different ones each time",
+      "start": "experts",
+      "drive": [
+       [
+        0,
+        "token",
+        {
+         "text": "The"
+        }
+       ],
+       [
+        2.5,
+        "token",
+        {
+         "text": "cat"
+        }
+       ]
+      ],
+      "duration": 4,
+      "expect": [
+       {
+        "t": 1,
+        "v": "nLit",
+        "value": 2
+       },
+       {
+        "t": 1,
+        "v": "on.3",
+        "value": 1
+       },
+       {
+        "t": 1,
+        "v": "on.11",
+        "value": 1
+       },
+       {
+        "t": 1,
+        "v": "on.7",
+        "value": 0
+       },
+       {
+        "t": 3.4,
+        "v": "on.7",
+        "value": 1
+       },
+       {
+        "t": 3.4,
+        "v": "on.14",
+        "value": 1
+       },
+       {
+        "t": 3.4,
+        "v": "on.3",
+        "value": 0
+       },
+       {
+        "t": 3.4,
+        "v": "glow.3",
+        "value": 0,
+        "tol": 0.01
+       },
+       {
+        "t": 3.4,
+        "v": "glow.0",
+        "value": 0
+       }
+      ]
+     },
+     {
+      "name": "the block splits and the gate starts choosing",
+      "drive": [
+       [
+        0,
+        "mode",
+        {
+         "mode": "moe",
+         "k": 2
+        }
+       ],
+       [
+        0,
+        "split",
+        {
+         "dur": 1
+        }
+       ],
+       [
+        0.2,
+        "token"
+       ]
+      ],
+      "duration": 2.5,
+      "expect": [
+       {
+        "t": 1.5,
+        "v": "split",
+        "value": 1,
+        "tol": 0.001
+       },
+       {
+        "t": 1.5,
+        "v": "nLit",
+        "value": 2
+       },
+       {
+        "t": 1.5,
+        "v": "work",
+        "value": 74.56,
+        "tol": 0.01
+       }
+      ]
+     },
+     {
+      "name": "one tile in eighteen: memory for all, work for one",
+      "start": "oneTile",
+      "drive": [
+       [
+        0,
+        "token",
+        {
+         "text": "The"
+        }
+       ],
+       [
+        0,
+        "measure"
+       ]
+      ],
+      "duration": 2,
+      "expect": [
+       {
+        "t": 1,
+        "v": "nLit",
+        "value": 1
+       },
+       {
+        "t": 1,
+        "v": "on.10",
+        "value": 1
+       },
+       {
+        "t": 1,
+        "v": "on.4",
+        "value": 0
+       },
+       {
+        "t": 1,
+        "v": "work",
+        "value": 37.28,
+        "tol": 0.01
+       },
+       {
+        "t": 1,
+        "v": "memory",
+        "value": 671,
+        "tol": 0.01
+       }
+      ]
+     },
+     {
+      "name": "every tile stays dim through the pause",
+      "start": "oneTile",
+      "drive": [
+       [
+        0,
+        "token"
+       ]
+      ],
+      "duration": 5,
+      "expect": [
+       {
+        "t": 3,
+        "v": "nLit",
+        "value": 0
+       },
+       {
+        "t": 4.9,
+        "v": "glow.10",
+        "value": 0,
+        "tol": 0.01
+       },
+       {
+        "t": 4.9,
+        "v": "draw",
+        "value": 0,
+        "tol": 0.01
+       }
+      ]
+     },
+     {
+      "name": "subject labels stick, then fall away",
+      "start": "experts",
+      "drive": [
+       [
+        0,
+        "tag",
+        {
+         "text": "Law?",
+         "tile": 3
+        }
+       ],
+       [
+        0.5,
+        "tag",
+        {
+         "text": "Maths?",
+         "tile": 11
+        }
+       ],
+       [
+        2,
+        "untag"
+       ]
+      ],
+      "duration": 3,
+      "expect": [
+       {
+        "t": 1,
+        "v": "tagTile.1",
+        "value": 11
+       },
+       {
+        "t": 1,
+        "v": "tagOff.0",
+        "value": 99
+       },
+       {
+        "t": 2.5,
+        "v": "tagOff.0",
+        "value": 2,
+        "tol": 0.02
+       },
+       {
+        "t": 2.5,
+        "v": "tagOff.1",
+        "value": 2,
+        "tol": 0.02
+       }
+      ]
+     },
+     {
+      "name": "the answer is just one tile",
+      "start": "oneTile",
+      "drive": [
+       [
+        0,
+        "choices"
+       ],
+       [
+        3,
+        "choose",
+        {
+         "k": 2
+        }
+       ]
+      ],
+      "duration": 4,
+      "expect": [
+       {
+        "t": 1,
+        "v": "choice",
+        "value": -1
+       },
+       {
+        "t": 3.5,
+        "v": "choice",
+        "value": 2
+       },
+       {
+        "t": 3.5,
+        "v": "nLit",
+        "value": 0
+       }
+      ]
+     }
+    ],
+    "inputs": {
+     "mode": {
+      "means": "How the weights work: dense (every weight on every token) or a mixture of experts whose gate switches on k experts per token",
+      "args": {
+       "mode": "'dense' or 'moe'",
+       "k": "experts per token in moe (2 in the explainer, 1 for the one-tile-in-eighteen view)"
+      }
+     },
+     "size": {
+      "means": "How many tiles of weights the block holds; 36 is the block twice the size",
+      "args": {
+       "tiles": "18 or 36"
+      }
+     },
+     "split": {
+      "means": "The solid block divides into separate expert tiles (to 1) or closes back into one block (to 0)",
+      "args": {
+       "to": "0 or 1",
+       "dur": "seconds"
+      }
+     },
+     "token": {
+      "means": "A token arrives, reaches the gate after 0.7 s, lights its experts (or the whole dense block) for 1.4 s, then everything goes dark",
+      "args": {
+       "text": "the token shown on it (defaults through The cat sat on the mat)"
+      }
+     },
+     "tag": {
+      "means": "A subject label ('Law?', 'Maths?') sticks to an expert tile",
+      "args": {
+       "text": "label",
+       "tile": "expert index 0–17",
+       "slot": "0 or 1, optional"
+      }
+     },
+     "untag": {
+      "means": "The subject labels fall off: training, not subjects, decides what each expert handles",
+      "args": {}
+     },
+     "choices": {
+      "means": "Three guesses beside the dim grid: all 18, half, just one",
+      "args": {}
+     },
+     "choose": {
+      "means": "The right guess is picked",
+      "args": {
+       "k": "index into the choices; 2 is just one"
+      }
+     },
+     "unchoices": {
+      "means": "The guesses go away",
+      "args": {}
+     },
+     "measure": {
+      "means": "Shows the two measures side by side: memory holds every tile, work per token is the lit tiles",
+      "args": {}
+     },
+     "unmeasure": {
+      "means": "Hides the two measures",
+      "args": {}
+     },
+     "dark": {
+      "means": "Turns every tile off and drops any token on its way",
+      "args": {}
+     }
+    }
+   },
+   "board": "every-ai-model-explained-2",
+   "scenes": [
+    "dense-cost",
+    "moe",
+    "eighteen-tiles"
+   ],
+   "proposals": [
+    {
+     "id": "lampboard",
+     "name": "The relay lamp board",
+     "silhouette": "A low desk console with a slotted card reader at its front edge and, standing behind it, a tall back panel of square lamp tiles in a 6×3 grid, with two meters, a rack gauge and an ammeter, on the right cheek. A card for each token slides into the reader, its punched holes close a couple of relays, and just those lamp tiles glow while the rest stay dark; a big bus bar can instead throw every relay at once.",
+     "maps": [
+      {
+       "concept": "Weights",
+       "part": "panel",
+       "how": "The back panel of lamp tiles; at first one solid lit slab."
+      },
+      {
+       "concept": "Standard model",
+       "part": "busbar",
+       "how": "A bar across every relay: each card lights the whole panel."
+      },
+      {
+       "concept": "Expert",
+       "part": "tile",
+       "how": "One lamp tile with its own relay; the panel divides into them."
+      },
+      {
+       "concept": "Gate",
+       "part": "reader",
+       "how": "The small card reader in front: it closes only the relays its card calls for."
+      },
+      {
+       "concept": "Token",
+       "part": "card",
+       "how": "A punched card carrying the token text, fed into the reader."
+      },
+      {
+       "concept": "Training decides",
+       "part": "holes",
+       "how": "The hole pattern was punched by training, not by subject."
+      },
+      {
+       "concept": "Idle experts",
+       "part": "tile",
+       "how": "Tiles whose relays stay open remain dark."
+      },
+      {
+       "concept": "Subject guesses",
+       "part": "tag",
+       "how": "Paper tags 'Law?' and 'Maths?' stuck on tiles, which peel and drop."
+      },
+      {
+       "concept": "671 billion weights",
+       "part": "plate",
+       "how": "A plate on the panel: 18 equal tiles, 671B."
+      },
+      {
+       "concept": "Memory",
+       "part": "rackgauge",
+       "how": "Counts tiles mounted on the panel: all 18."
+      },
+      {
+       "concept": "Work per token",
+       "part": "ammeter",
+       "how": "Current drawn per card: one tile’s worth."
+      }
+     ]
+    },
+    {
+     "id": "organ",
+     "name": "The pipe organ",
+     "silhouette": "A tall pipe rack of equal pipes standing on a long wind chest, a small keydesk and pallet box at the front, and a hinged bellows at one end that rises and sinks. Pressing a key (a token) opens pallets under just two pipes, which sound and shimmer, the bellows dips by the air they took, and the rest of the rack stands silent.",
+     "maps": [
+      {
+       "concept": "Weights",
+       "part": "rack",
+       "how": "All the pipes standing on the chest."
+      },
+      {
+       "concept": "Standard model",
+       "part": "fullstop",
+       "how": "The 'full organ' stop: every pipe speaks on every key and the bellows drains fast."
+      },
+      {
+       "concept": "Expert",
+       "part": "pipe",
+       "how": "One pipe; the rack is cut into equal pipes."
+      },
+      {
+       "concept": "Gate",
+       "part": "palletbox",
+       "how": "The small box under the key that opens a pallet under only a few pipes."
+      },
+      {
+       "concept": "Token",
+       "part": "key",
+       "how": "A key pressed with the token text on its face."
+      },
+      {
+       "concept": "Training decides",
+       "part": "tracker",
+       "how": "Tracker linkage set by training links each key to its pipes."
+      },
+      {
+       "concept": "Idle experts",
+       "part": "pipe",
+       "how": "Pipes whose pallets stay shut are silent."
+      },
+      {
+       "concept": "Subject guesses",
+       "part": "tag",
+       "how": "Name cards 'Law?' and 'Maths?' hung on pipes slide off."
+      },
+      {
+       "concept": "671 billion weights",
+       "part": "nameboard",
+       "how": "The nameboard over the rack: 18 pipes, 671B."
+      },
+      {
+       "concept": "Memory",
+       "part": "chest",
+       "how": "The length of wind chest needed to hold every pipe."
+      },
+      {
+       "concept": "Work per token",
+       "part": "bellows",
+       "how": "How far the bellows sinks per key: one pipe’s air."
+      }
+     ]
+    },
+    {
+     "id": "pressline",
+     "name": "The press line",
+     "silhouette": "A long factory conveyor running the length of the machine, flanked by two rows of identical stamping presses on a shared drive shaft, with a small pegged selector drum at the entrance and a flywheel and floor plan at the far end. A blank (the token) rides in, the drum drops the clutch levers of a couple of presses, and only those rams stamp as it passes while the others stand still.",
+     "maps": [
+      {
+       "concept": "Weights",
+       "part": "presses",
+       "how": "Every press on the floor, at first one long solid gang press."
+      },
+      {
+       "concept": "Standard model",
+       "part": "gangpress",
+       "how": "A single press bar over the whole line that stamps every blank everywhere."
+      },
+      {
+       "concept": "Expert",
+       "part": "press",
+       "how": "One press with its own clutch."
+      },
+      {
+       "concept": "Gate",
+       "part": "selector",
+       "how": "The pegged drum at the entrance that engages only a few clutches."
+      },
+      {
+       "concept": "Token",
+       "part": "blank",
+       "how": "A metal blank with the token stamped on it, riding the belt."
+      },
+      {
+       "concept": "Training decides",
+       "part": "peg",
+       "how": "Pegs set by training, not by subject."
+      },
+      {
+       "concept": "Idle experts",
+       "part": "press",
+       "how": "Disengaged presses stand still as the blank passes."
+      },
+      {
+       "concept": "Subject guesses",
+       "part": "tag",
+       "how": "Signs 'Law?' and 'Maths?' hung on presses fall to the floor."
+      },
+      {
+       "concept": "671 billion weights",
+       "part": "sign",
+       "how": "A sign over the line: 18 presses, 671B."
+      },
+      {
+       "concept": "Memory",
+       "part": "floorplan",
+       "how": "Floor space the line takes: all 18 presses."
+      },
+      {
+       "concept": "Work per token",
+       "part": "flywheel",
+       "how": "Energy the flywheel gives up per blank: one press stroke."
+      }
+     ]
+    }
+   ],
+   "engine": "claude",
+   "model": "claude-opus-5-5",
+   "cost": 4.813777,
+   "problems": [],
+   "picked": "lampboard",
+   "displays": [
+    {
+     "id": "measure",
+     "note": "the two measures side by side over the meters: memory holds every tile, work is the lit ones",
+     "at": [
+      250,
+      -92,
+      350
+     ],
+     "if": "t >= m.measAt",
+     "opacity": "seg(t, m.measAt, m.measAt + 0.3)",
+     "children": [
+      {
+       "space": "plane",
+       "at": [
+        0,
+        -20
+       ],
+       "children": [
+        {
+         "at": [
+          -100,
+          -56
+         ],
+         "shape": {
+          "kind": "rect",
+          "w": 190,
+          "h": 96,
+          "r": 4
+         },
+         "style": {
+          "fill": "bg2",
+          "stroke": "ink",
+          "width": 2
+         }
+        },
+        {
+         "at": [
+          -100,
+          -88
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "MEMORY",
+          "size": 13,
+          "weight": 700,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "muted"
+         }
+        },
+        {
+         "at": [
+          -100,
+          -58
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "=str(m.size) + ' tiles'",
+          "size": 22,
+          "weight": 800,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "ink"
+         }
+        },
+        {
+         "at": [
+          -100,
+          -28
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "=str(m.memory) + 'B weights'",
+          "size": 14,
+          "weight": 600,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "muted"
+         }
+        },
+        {
+         "at": [
+          100,
+          -56
+         ],
+         "shape": {
+          "kind": "rect",
+          "w": 190,
+          "h": 96,
+          "r": 4
+         },
+         "style": {
+          "fill": "bg2",
+          "stroke": "accent",
+          "width": 2.5
+         }
+        },
+        {
+         "at": [
+          100,
+          -88
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "WORK / TOKEN",
+          "size": 13,
+          "weight": 700,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "muted"
+         }
+        },
+        {
+         "at": [
+          100,
+          -58
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "=str(m.mode == 'moe' ? m.k : m.size) + ((m.mode == 'moe' ? m.k : m.size) == 1 ? ' tile' : ' tiles')",
+          "size": 22,
+          "weight": 800,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "ink"
+         }
+        },
+        {
+         "at": [
+          100,
+          -28
+         ],
+         "shape": {
+          "kind": "text",
+          "text": "=fixed(m.work, m.work < 100 ? 1 : 0) + 'B weights'",
+          "size": 14,
+          "weight": 600,
+          "font": "mono",
+          "align": "center",
+          "baseline": "middle"
+         },
+         "style": {
+          "fill": "muted"
+         }
+        },
+        {
+         "shape": {
+          "kind": "line",
+          "points": [
+           [
+            0,
+            0
+           ],
+           [
+            0,
+            20
+           ]
+          ]
+         },
+         "style": {
+          "stroke": "ink",
+          "width": 2
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sheets": {
+    "review": "renders/machines/mixture-of-experts-a-small/v2/review.jpg",
+    "skins": "renders/machines/mixture-of-experts-a-small/v2/skins.jpg"
+   },
+   "audit": {
+    "at": 1792259614499,
+    "ok": true,
+    "parts": 59,
+    "views": 24,
+    "moments": [
+     "rest",
+     "dense: one token lights the whole block",
+     "a block twice the size does twice the work",
+     "each token lights two experts, different ones each time",
+     "the block splits and the gate starts choosing",
+     "one tile in eighteen: memory for all, work for one",
+     "every tile stays dim through the pause",
+     "subject labels stick, then fall away",
+     "the answer is just one tile"
+    ],
+    "findings": []
+   },
+   "from": "v1",
+   "note": "Make the lamp wall bigger, the centre of attention. Put the ALL 18 / HALF 9 / JUST ONE readout on the meter cabinet, not floating above the machine. Make the card reader a clear gate standing in front of the wall, the card feeding toward the tiles it lights."
+  }
+ ],
+ "current": "v2"
+}
