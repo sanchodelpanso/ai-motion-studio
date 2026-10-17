@@ -8,7 +8,7 @@ import type { CodexEffort } from '../src/agents/codex.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { durationOf } from '../src/storyboard/types.ts';
-import { readVisualReview, visualReviewPrompt, visualSource, type VisualReview, type VisualReviewJob, type VisualReviewRun } from '../src/storyboard/animatic-review.ts';
+import { coldReadPrompt, readColdRead, readVisualReview, visualReviewPrompt, visualSource, type VisualReview, type VisualReviewJob, type VisualReviewRun } from '../src/storyboard/animatic-review.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { NodeGeminiClient } from './gemini-cli.ts';
@@ -23,7 +23,7 @@ const bad = (message: string, status = 400) => Object.assign(new Error(message),
 const ENGINES: ShotEngine[] = ['claude', 'codex', 'gemini', 'ollama'];
 const ENGINE_NAME: Record<ShotEngine, string> = { claude: 'Claude', codex: 'Codex', gemini: 'Gemini', ollama: 'Ollama' };
 
-/** The reviewer: any engine, reading the frames as pictures and answering in JSON. */
+/** The reviewer: any engine, reading the frames as pictures and answering in JSON, in one conversation per scene. */
 function clientFor(engine: ShotEngine, effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
   if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort);
@@ -67,23 +67,30 @@ export async function startVisualReview(board: string, raw: unknown) {
     const client = clientFor(input.engine, input.effort);
     for (const [i, source] of sources.entries()) {
       if (abort.signal.aborted) break;
-      job.scene = source.scene.id; job.phase = 'Reviewing frames'; job.updated = Date.now();
+      job.scene = source.scene.id; job.phase = 'Watching cold'; job.updated = Date.now();
       const timeout = setTimeout(() => abort.abort(), 15 * 60_000);
       try {
-        const sample = input.scenes[i];
+        const sample = input.scenes[i], duration = durationOf(source.scene);
         const ask = (messages: ChatMessage[]) => client.chat({ model: input.model, signal: abort.signal, messages,
           onStatus: phase => { job.phase = phase === 'thinking' ? 'Thinking' : 'Writing review'; job.updated = Date.now(); },
           onToken: () => { job.updated = Date.now(); },
         });
-        const first: ChatMessage = { role: 'user', content: visualReviewPrompt(source, sample.at, doc), images: sample.frames.map(f => f.slice(f.indexOf(',') + 1)) };
-        let reply = await ask([first]), read: ReturnType<typeof readVisualReview>;
-        try { read = readVisualReview(extractJson(reply.content), durationOf(source.scene)); } catch (e) {
-          // A reply that cannot be used is sent back once, with why.
-          job.phase = 'Fixing its reply'; job.updated = Date.now();
-          reply = await ask([first, { role: 'assistant', content: reply.content }, { role: 'user', content: `That reply could not be used: ${(e as Error).message} Reply again with the whole JSON object, every check included, nothing else.` }]);
-          read = readVisualReview(extractJson(reply.content), durationOf(source.scene));
-        }
-        const review: VisualReview = { ...read, id: randomUUID(), scene: source.scene.id, look: sample.look ?? input.look, hash: source.hash, at: Date.now(), engine: input.engine, model: input.model, moments: sample.at };
+        /** Ask, and send a reply that cannot be used back once, with why. */
+        const answer = async <T>(messages: ChatMessage[], read: (raw: unknown) => T, again: string): Promise<T> => {
+          const reply = await ask(messages);
+          try { return read(extractJson(reply.content)); } catch (e) {
+            job.phase = 'Fixing its reply'; job.updated = Date.now();
+            const retry = await ask([...messages, { role: 'assistant', content: reply.content }, { role: 'user', content: `That reply could not be used: ${(e as Error).message} ${again}` }]);
+            return read(extractJson(retry.content));
+          }
+        };
+        // The cold read first, from what a viewer gets alone; then the reveal, with the cold read as evidence.
+        const watch: ChatMessage = { role: 'user', content: coldReadPrompt(source, sample.at, doc), images: sample.frames.map(f => f.slice(f.indexOf(',') + 1)) };
+        const cold = await answer([watch], raw => readColdRead(raw, duration), 'Reply again with the whole JSON object, nothing else.');
+        job.phase = 'Reviewing'; job.updated = Date.now();
+        const read = await answer([watch, { role: 'assistant', content: JSON.stringify(cold) }, { role: 'user', content: visualReviewPrompt(source, sample.at, doc) }],
+          raw => readVisualReview(raw, duration), 'Reply again with the whole JSON object, every check included, nothing else.');
+        const review: VisualReview = { ...read, cold, id: randomUUID(), scene: source.scene.id, look: sample.look ?? input.look, hash: source.hash, at: Date.now(), engine: input.engine, model: input.model, moments: sample.at };
         const target = file(board), tmp = `${target}.${process.pid}.tmp`;
         await mkdir(path.dirname(target), { recursive: true });
         await writeFile(tmp, JSON.stringify([review, ...await readVisualReviews(board)], null, 2) + '\n');

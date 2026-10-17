@@ -39,7 +39,7 @@ function ActionIcon({ kind, disabled, onClick }: { kind: 'comment' | 'edit'; dis
 }
 
 /** Copies text made on click to the clipboard, and says so for a moment. */
-function CopyButton({ label, tip, text }: { label: string; tip: string; text(): string }) {
+export function CopyButton({ label, tip, text }: { label: string; tip: string; text(): string }) {
   const [state, setState] = useState<'' | 'done' | 'failed'>('');
   const copy = async () => {
     try { await navigator.clipboard.writeText(text()); setState('done'); } catch { setState('failed'); }

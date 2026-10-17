@@ -1,0 +1,4924 @@
+{
+  "board": "every-ai-model-explained-2",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1792242075739,
+      "author": "plan",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "nvidia-drop",
+          "title": "The day Nvidia lost 590 billion dollars",
+          "short": "The drop",
+          "start": 0,
+          "end": 23.5,
+          "category": "hook",
+          "chapter": "shock-day",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Fade up from black"
+          },
+          "narration": [
+            {
+              "id": "pw9daua",
+              "say": "On the 27th of January 2025, Nvidia lost about 590 billion dollars of market value in a single day."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "p7813al",
+              "say": "No company had ever lost that much on the US stock market in one day."
+            },
+            {
+              "id": "p5hm7m4",
+              "say": "The trigger was a free AI model from a Chinese lab most people had never heard of."
+            }
+          ],
+          "visuals": [
+            "0.0s Nvidia's market value stands tall, then drops, dated 27 January 2025",
+            "8.2s The value after is held beside the value before, the gap labelled",
+            "16.2s One small territory lights up on its own, with no name"
+          ],
+          "motion": [],
+          "onScreen": [
+            "27 Jan 2025",
+            "Nvidia −$590B in one day · Source: market close data"
+          ],
+          "composition": "",
+          "purpose": "Open on a real event with stakes that the video goes on to explain",
+          "assumes": [
+            "a company's market value can rise or fall sharply in a day"
+          ],
+          "establishes": [
+            "on 27 January 2025 Nvidia lost about 590 billion dollars of market value in one day",
+            "the trigger was a free model from a little-known Chinese lab"
+          ],
+          "link": "Why a free model would hurt a chip maker is the question the next scene asks.",
+          "keep": [
+            "Nvidia's value before stays visible beside the value after",
+            "The date and −$590B are readable",
+            "The lab's territory is lit but carries no name",
+            "No other territory is shown yet"
+          ],
+          "thumb": 0.3914893617021276,
+          "beats": [
+            [
+              0,
+              "Nvidia's market value stands tall, then drops, dated 27 January 2025",
+              {
+                "part": "pw9daua",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              8.2,
+              "The value after is held beside the value before, the gap labelled",
+              {
+                "part": "pu7vstf",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              16.2,
+              "One small territory lights up on its own, with no name",
+              {
+                "part": "p5hm7m4",
+                "attend": "deepseek"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "27 Jan 2025",
+              {
+                "part": "pw9daua"
+              }
+            ],
+            [
+              8.2,
+              "Nvidia −$590B in one day · Source: market close data",
+              {
+                "part": "pu7vstf"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "the-question",
+          "title": "How does a free model shake a chip maker?",
+          "short": "Question",
+          "start": 23.5,
+          "end": 47,
+          "category": "hook",
+          "chapter": "shock-day",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pdtarlw",
+              "say": "Nvidia makes the chips that train most of the world's AI."
+            },
+            {
+              "id": "pg9jvcz",
+              "say": "So how could one free model knock that much off it?"
+            },
+            {
+              "id": "psv1tzd",
+              "say": "Answering that takes a map of who makes which model and how they're all related."
+            },
+            {
+              "id": "pjw33yp",
+              "say": "By the end, you'll read any AI name you meet and know which one fits a job."
+            }
+          ],
+          "visuals": [
+            "0.0s AI chips connect beneath Nvidia's dropped value",
+            "4.8s The dropped value and the lit, unnamed territory held together as the question",
+            "9.6s The map appears around them: empty territory outlines, a faint line running beneath"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Pose the question the video answers and state what the viewer will be able to do",
+          "assumes": [
+            "Nvidia's one-day drop"
+          ],
+          "establishes": [
+            "Nvidia's chips train most AI",
+            "answering the question needs a map of makers and how they relate"
+          ],
+          "link": "Reading any name on that map starts with one rule: the app is not the model.",
+          "keep": [
+            "The dropped value and the lit territory are both in view while the question is asked",
+            "Territories are empty, unnamed outlines",
+            "The line beneath is faint and unexplained"
+          ],
+          "thumb": 0.24680851063829787,
+          "beats": [
+            [
+              0,
+              "AI chips connect beneath Nvidia's dropped value",
+              {
+                "part": "pdtarlw",
+                "attend": "chips"
+              }
+            ],
+            [
+              4.8,
+              "The dropped value and the lit, unnamed territory held together as the question",
+              {
+                "part": "pg9jvcz",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              9.6,
+              "The map appears around them: empty territory outlines, a faint line running beneath",
+              {
+                "part": "psv1tzd",
+                "attend": "map"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "app-not-model",
+          "title": "The car and the engine",
+          "short": "App ≠ model",
+          "start": 47,
+          "end": 75.5,
+          "category": "myth",
+          "chapter": "engine",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "piq8fwg",
+              "say": "Most people would say ChatGPT is the AI."
+            },
+            {
+              "id": "p0ay9ez",
+              "say": "Open it up, though, and there's a model inside doing the work, called GPT."
+            },
+            {
+              "id": "p4bglrf",
+              "say": "The app is the car, and the model is the engine."
+            },
+            {
+              "id": "pljit3v",
+              "say": "One engine can power several cars, and Microsoft's Copilot runs largely on GPT too."
+            },
+            {
+              "id": "px61ogf",
+              "say": "The names don't help, because Claude and Gemini each use one name for both the app and the model."
+            }
+          ],
+          "visuals": [
+            "0.0s The ChatGPT app, labelled as 'the AI?'",
+            "3.5s The app opens: a model labelled GPT sits inside",
+            "9.5s The app becomes a car, the model its engine",
+            "14.3s A Copilot car joins, drawing on the same GPT engine",
+            "28.0s Claude and Gemini open to show engines with the same name as the outside; the cars then fall away, leaving the model"
+          ],
+          "motion": [],
+          "onScreen": [
+            "ChatGPT (app) → GPT (model)",
+            "Claude: app & model · Gemini: app & model"
+          ],
+          "composition": "",
+          "purpose": "Correct the belief that ChatGPT is the model by showing the model inside the app",
+          "assumes": [
+            "the viewer has typed into a chatbot such as ChatGPT"
+          ],
+          "establishes": [
+            "an app is the product, the model is the engine inside it",
+            "ChatGPT is the app, GPT the model",
+            "one model can power several apps",
+            "Claude and Gemini use one name for both app and model"
+          ],
+          "link": "With the engine named, the next scene looks at the job every engine does.",
+          "keep": [
+            "ChatGPT and Copilot visibly share one GPT model",
+            "App and model are labelled apart",
+            "Claude and Gemini show the same name outside and inside",
+            "The car picture ends in this scene"
+          ],
+          "thumb": 0.3684210526315789,
+          "beats": [
+            [
+              0,
+              "The ChatGPT app, labelled as 'the AI?'",
+              {
+                "part": "piq8fwg",
+                "attend": "app"
+              }
+            ],
+            [
+              3.5,
+              "The app opens: a model labelled GPT sits inside",
+              {
+                "part": "p0ay9ez",
+                "attend": "model"
+              }
+            ],
+            [
+              9.5,
+              "The app becomes a car, the model its engine",
+              {
+                "part": "p4bglrf",
+                "attend": "model"
+              }
+            ],
+            [
+              14.3,
+              "A Copilot car joins, drawing on the same GPT engine",
+              {
+                "part": "pljit3v",
+                "attend": "model"
+              }
+            ],
+            [
+              28,
+              "Claude and Gemini open to show engines with the same name as the outside; the cars then fall away, leaving the model",
+              {
+                "part": "px61ogf",
+                "at": "end",
+                "attend": "app"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3.5,
+              "ChatGPT (app) → GPT (model)",
+              {
+                "part": "p0ay9ez"
+              }
+            ],
+            [
+              20.3,
+              "Claude: app & model · Gemini: app & model",
+              {
+                "part": "px61ogf"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "tokens",
+          "title": "Text becomes tokens",
+          "short": "Tokens",
+          "start": 75.5,
+          "end": 91.5,
+          "category": "mechanism",
+          "chapter": "engine",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pjz81b1",
+              "say": "Every engine does the same basic job."
+            },
+            {
+              "id": "pm213ng",
+              "say": "First it cuts your text into tokens, which are whole words or pieces of words."
+            },
+            {
+              "id": "pbp3cz4",
+              "say": "In English, a token averages about four characters, roughly three quarters of a word."
+            }
+          ],
+          "visuals": [
+            "0.0s The sentence 'The capital of France is' reaches the model",
+            "3.1s The sentence is cut into five whole-word tokens",
+            "9.8s 'tokenization' splits into 'token' and 'ization'",
+            "9.8s A short paragraph is cut into tokens beside the average rule"
+          ],
+          "motion": [],
+          "onScreen": [
+            "1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
+          ],
+          "composition": "",
+          "purpose": "Introduce tokens with the running example",
+          "assumes": [
+            "the model is the engine that processes text"
+          ],
+          "establishes": [
+            "models cut text into tokens, whole words or pieces of words",
+            "in English a token averages about four characters, about three quarters of a word"
+          ],
+          "link": "With the text in tokens, the model's one job is to guess the next one.",
+          "keep": [
+            "'The capital of France is' becomes exactly five tokens",
+            "'tokenization' splits into two pieces",
+            "The ¾-word rule is readable; it returns in the Gemini scenes"
+          ],
+          "thumb": 0.675,
+          "beats": [
+            [
+              0,
+              "The sentence 'The capital of France is' reaches the model",
+              {
+                "part": "pjz81b1",
+                "attend": "token"
+              }
+            ],
+            [
+              3.1,
+              "The sentence is cut into five whole-word tokens",
+              {
+                "part": "pm213ng",
+                "attend": "token"
+              }
+            ],
+            [
+              9.8,
+              "'tokenization' splits into 'token' and 'ization'",
+              {
+                "part": "pm213ng",
+                "at": "end",
+                "attend": "token"
+              }
+            ],
+            [
+              9.8,
+              "A short paragraph is cut into tokens beside the average rule",
+              {
+                "part": "pbp3cz4",
+                "attend": "token"
+              }
+            ]
+          ],
+          "type": [
+            [
+              9.8,
+              "1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI",
+              {
+                "part": "pbp3cz4"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "next-token",
+          "title": "Predict the next token",
+          "short": "Predict",
+          "start": 91.5,
+          "end": 109,
+          "category": "mechanism",
+          "chapter": "engine",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "phq135z",
+              "say": "Then it predicts the next token."
+            },
+            {
+              "id": "p90lqyv",
+              "say": "Given 'The capital of France is', it scores every token it knows, and 'Paris' comes out on top."
+            },
+            {
+              "id": "p4vfjut",
+              "say": "It adds 'Paris' and predicts again, one token at a time, until the answer is done."
+            }
+          ],
+          "visuals": [
+            "0.0s An empty slot opens after the five tokens",
+            "2.6s Candidates appear with scores; 'Paris' has the highest",
+            "10.5s 'Paris' fills the slot, then further slots open and fill one after another"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show next-token prediction as a loop",
+          "assumes": [
+            "text is cut into tokens"
+          ],
+          "establishes": [
+            "a model scores every possible next token and picks a likely one",
+            "it adds that token and predicts again, one at a time"
+          ],
+          "link": "Those scores have to come from somewhere, which is training.",
+          "keep": [
+            "'Paris' scores highest among the candidates",
+            "Each token is added before the next is predicted",
+            "The five original tokens stay in view"
+          ],
+          "thumb": 0.2057142857142857,
+          "beats": [
+            [
+              0,
+              "An empty slot opens after the five tokens",
+              {
+                "part": "phq135z",
+                "attend": "token"
+              }
+            ],
+            [
+              2.6,
+              "Candidates appear with scores; 'Paris' has the highest",
+              {
+                "part": "p90lqyv",
+                "attend": "token"
+              }
+            ],
+            [
+              10.5,
+              "'Paris' fills the slot, then further slots open and fill one after another",
+              {
+                "part": "p4vfjut",
+                "attend": "token"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "weights",
+          "title": "Training sets the weights",
+          "short": "Weights",
+          "start": 109,
+          "end": 125.5,
+          "category": "mechanism",
+          "chapter": "engine",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pdxz6k0",
+              "say": "Those scores come from training."
+            },
+            {
+              "id": "pzcddt3",
+              "say": "On thousands of AI chips, the model reads huge amounts of text and tunes billions of internal numbers, called weights, until its guesses get good."
+            },
+            {
+              "id": "pnhurnq",
+              "say": "Whoever holds the weights can run the model."
+            }
+          ],
+          "visuals": [
+            "0.0s Documents flow into the model while chips work beneath",
+            "2.2s The weights shift as they are tuned, and 'Paris' climbs to the top score",
+            "13.0s The trained weights lift out as one distinct object"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Weights: billions of internal numbers"
+          ],
+          "composition": "",
+          "purpose": "Introduce weights as the asset that separates rented from owned, tied to chips",
+          "assumes": [
+            "a model predicts the next token from scores"
+          ],
+          "establishes": [
+            "training on thousands of chips tunes billions of numbers called weights",
+            "whoever holds the weights can run the model"
+          ],
+          "link": "A trained model only continues text; the next scene shows what turns it into a chatbot.",
+          "keep": [
+            "Chips are visible during training",
+            "Tuning the weights is what raises the 'Paris' score",
+            "The weights become one object, the one later locked in vaults or downloaded"
+          ],
+          "thumb": 0.19393939393939394,
+          "beats": [
+            [
+              0,
+              "Documents flow into the model while chips work beneath",
+              {
+                "part": "pdxz6k0",
+                "attend": "chips"
+              }
+            ],
+            [
+              2.2,
+              "The weights shift as they are tuned, and 'Paris' climbs to the top score",
+              {
+                "part": "pzcddt3",
+                "attend": "weights"
+              }
+            ],
+            [
+              13,
+              "The trained weights lift out as one distinct object",
+              {
+                "part": "pnhurnq",
+                "attend": "weights"
+              }
+            ]
+          ],
+          "type": [
+            [
+              2.2,
+              "Weights: billions of internal numbers",
+              {
+                "part": "pzcddt3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "raw-to-chat",
+          "title": "From raw model to chatbot",
+          "short": "Chatbot",
+          "start": 125.5,
+          "end": 143.5,
+          "category": "mechanism",
+          "chapter": "engine",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p9gy2e8",
+              "say": "Fresh from that training, a model only continues text."
+            },
+            {
+              "id": "p3missa",
+              "say": "Extra training on examples of helpful answers turns it into a chat model."
+            },
+            {
+              "id": "pmfgqnd",
+              "say": "Apps wrap that chat model in tools like web search, but the models inside almost all share one design."
+            }
+          ],
+          "visuals": [
+            "0.0s 'How do I fix a leaky tap?' goes in; out comes 'How do I fix a leaky pipe? How do I unblock a drain?'",
+            "4.0s Question-and-answer pairs feed in; the same prompt now returns 'Turn off the water supply first.'",
+            "9.7s Three apps with different tools outside; inside each, the same core sits on the amber line"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Raw model → chat model"
+          ],
+          "composition": "",
+          "purpose": "Show extra training making a chat model, and apps wrapping it in tools",
+          "assumes": [
+            "a model continues text by predicting tokens",
+            "an app sits around a model"
+          ],
+          "establishes": [
+            "a raw model only continues text",
+            "extra training on helpful answers makes a chat model",
+            "apps add tools on the outside, but the models inside share one design"
+          ],
+          "link": "Where that shared design came from is the next scene.",
+          "keep": [
+            "Both outputs to the same prompt are readable, raw beside chat",
+            "The three apps differ only outside; their cores match",
+            "The cores rest on the amber line"
+          ],
+          "thumb": 0.2777777777777778,
+          "beats": [
+            [
+              0,
+              "'How do I fix a leaky tap?' goes in; out comes 'How do I fix a leaky pipe? How do I unblock a drain?'",
+              {
+                "part": "p9gy2e8",
+                "attend": "model"
+              }
+            ],
+            [
+              4,
+              "Question-and-answer pairs feed in; the same prompt now returns 'Turn off the water supply first.'",
+              {
+                "part": "p3missa",
+                "attend": "model"
+              }
+            ],
+            [
+              9.7,
+              "Three apps with different tools outside; inside each, the same core sits on the amber line",
+              {
+                "part": "pmfgqnd",
+                "attend": "transformer-root"
+              }
+            ]
+          ],
+          "type": [
+            [
+              4,
+              "Raw model → chat model",
+              {
+                "part": "p3missa"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "transformer",
+          "title": "2017: the Transformer",
+          "short": "2017",
+          "start": 143.5,
+          "end": 162.5,
+          "category": "mechanism",
+          "chapter": "rented",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p56a2f0",
+              "say": "That design comes from a 2017 Google paper with eight authors, called 'Attention Is All You Need'."
+            },
+            {
+              "id": "p9ck7k1",
+              "say": "It introduced the Transformer."
+            },
+            {
+              "id": "p0y8piz",
+              "say": "Its key trick, attention, lets the model weigh which earlier words matter, so after 'is' it leans hardest on 'capital' and 'France'."
+            }
+          ],
+          "visuals": [
+            "0.0s The 2017 paper is planted as the source of the amber line",
+            "7.5s The paper is named the Transformer",
+            "9.3s Attention lines reach back from the empty slot to every token, strongest to 'capital' and 'France'"
+          ],
+          "motion": [],
+          "onScreen": [
+            "2017 · 'Attention Is All You Need' · Vaswani et al., Google",
+            "The Transformer"
+          ],
+          "composition": "",
+          "purpose": "Anchor the map at the 2017 Google paper and show what attention does",
+          "assumes": [
+            "the models inside apps share one design"
+          ],
+          "establishes": [
+            "a 2017 Google paper, 'Attention Is All You Need', introduced the Transformer",
+            "attention lets the model weigh which earlier words matter"
+          ],
+          "link": "Google had the idea, but the next scene shows who turned it into a hit first.",
+          "keep": [
+            "The amber line visibly starts at the 2017 paper",
+            "Attention is strongest on 'capital' and 'France'",
+            "The same France example as before"
+          ],
+          "thumb": 0.4473684210526316,
+          "beats": [
+            [
+              0,
+              "The 2017 paper is planted as the source of the amber line",
+              {
+                "part": "p56a2f0",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              7.5,
+              "The paper is named the Transformer",
+              {
+                "part": "p9ck7k1",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              9.3,
+              "Attention lines reach back from the empty slot to every token, strongest to 'capital' and 'France'",
+              {
+                "part": "p0y8piz",
+                "attend": "token"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "2017 · 'Attention Is All You Need' · Vaswani et al., Google",
+              {
+                "part": "p56a2f0"
+              }
+            ],
+            [
+              7.5,
+              "The Transformer",
+              {
+                "part": "p9ck7k1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "openai-first",
+          "title": "Google's idea, OpenAI's hit",
+          "short": "OpenAI",
+          "start": 162.5,
+          "end": 184,
+          "category": "territory",
+          "chapter": "rented",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "peilnbu",
+              "say": "Google invented the Transformer, but OpenAI, a San Francisco lab founded in 2015, built the hit chatbot on it first."
+            },
+            {
+              "id": "po7ldsl",
+              "say": "Its engine, GPT, is short for Generative Pre-trained Transformer."
+            },
+            {
+              "id": "pox5aa3",
+              "say": "In November 2022, OpenAI launched ChatGPT on a simple question."
+            },
+            {
+              "id": "pqs6upm",
+              "say": "What if anyone could just chat with one of these models?"
+            }
+          ],
+          "visuals": [
+            "0.0s The amber line grows from the 2017 paper into OpenAI's new territory",
+            "8.6s GPT expands into its three words; Transformer joins the amber line",
+            "12.5s ChatGPT appears on OpenAI's territory, dated November 2022",
+            "16.8s OpenAI's question is stamped on its territory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "OpenAI · founded 2015",
+            "Generative · Pre-trained · Transformer",
+            "Anyone can chat? · Nov 2022"
+          ],
+          "composition": "",
+          "purpose": "Place OpenAI on the map, decode GPT and give ChatGPT's question",
+          "assumes": [
+            "the Transformer came from Google in 2017"
+          ],
+          "establishes": [
+            "OpenAI, founded in 2015 in San Francisco, built the hit chatbot first",
+            "GPT stands for Generative Pre-trained Transformer",
+            "ChatGPT launched in November 2022 asking what if anyone could chat with a model"
+          ],
+          "link": "Next, where GPT's weights live, which puts OpenAI on one side of the map.",
+          "keep": [
+            "OpenAI's territory grows out of the line from Google's paper",
+            "The T in GPT is tied to the amber line",
+            "The question is stamped on OpenAI's territory"
+          ],
+          "thumb": 0.627906976744186,
+          "beats": [
+            [
+              0,
+              "The amber line grows from the 2017 paper into OpenAI's new territory",
+              {
+                "part": "peilnbu",
+                "attend": "territory"
+              }
+            ],
+            [
+              8.6,
+              "GPT expands into its three words; Transformer joins the amber line",
+              {
+                "part": "po7ldsl",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              12.5,
+              "ChatGPT appears on OpenAI's territory, dated November 2022",
+              {
+                "part": "pox5aa3",
+                "attend": "app"
+              }
+            ],
+            [
+              16.8,
+              "OpenAI's question is stamped on its territory",
+              {
+                "part": "pqs6upm",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "OpenAI · founded 2015",
+              {
+                "part": "peilnbu"
+              }
+            ],
+            [
+              8.6,
+              "Generative · Pre-trained · Transformer",
+              {
+                "part": "po7ldsl"
+              }
+            ],
+            [
+              16.8,
+              "Anyone can chat? · Nov 2022",
+              {
+                "part": "pqs6upm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "rented",
+          "title": "What rented means",
+          "short": "Rented",
+          "start": 184,
+          "end": 198,
+          "category": "mechanism",
+          "chapter": "rented",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pujgv3a",
+              "say": "OpenAI's flagship models sit on the rented side of the map."
+            },
+            {
+              "id": "pohcinc",
+              "say": "The weights stay on OpenAI's computers, and your text travels out to them through the app or a paid developer connection."
+            }
+          ],
+          "visuals": [
+            "0.0s OpenAI's territory is marked as rented",
+            "4.8s The weights lock in a vault on OpenAI's territory; a user's text travels in and the answer travels back"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Rented",
+            "Weights stay with the maker"
+          ],
+          "composition": "",
+          "purpose": "Establish the rented vault: weights stay with the maker, your text travels out",
+          "assumes": [
+            "weights are what runs a model"
+          ],
+          "establishes": [
+            "on the rented side the weights stay on the maker's computers",
+            "your text travels to them through an app or a paid developer connection"
+          ],
+          "link": "With OpenAI placed, its territory gets a strength and a catch.",
+          "keep": [
+            "The weights are in the vault, never with the user",
+            "Text goes out to the maker and the answer comes back",
+            "It is the same weights object as in training"
+          ],
+          "thumb": 0.41428571428571426,
+          "beats": [
+            [
+              0,
+              "OpenAI's territory is marked as rented",
+              {
+                "part": "pujgv3a",
+                "attend": "territory"
+              }
+            ],
+            [
+              4.8,
+              "The weights lock in a vault on OpenAI's territory; a user's text travels in and the answer travels back",
+              {
+                "part": "pohcinc",
+                "attend": "rented-vault"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Rented",
+              {
+                "part": "pujgv3a"
+              }
+            ],
+            [
+              4.8,
+              "Weights stay with the maker",
+              {
+                "part": "pohcinc"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "chatgpt-badges",
+          "title": "ChatGPT's strength and catch",
+          "short": "ChatGPT",
+          "start": 198,
+          "end": 212,
+          "category": "territory",
+          "chapter": "rented",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pf1lkoz",
+              "say": "ChatGPT's strength is range, with chat, images, voice and search in one place, an easy default."
+            },
+            {
+              "id": "plnd4w4",
+              "say": "Its catch is a model menu that changes so often even regular users lose track."
+            }
+          ],
+          "visuals": [
+            "0.0s A strength badge with chat, image, voice and search marks stamps on OpenAI's territory",
+            "7.2s A catch badge stamps beside it as a menu flicks through several model names"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Strength: all-rounder",
+            "Catch: confusing lineup"
+          ],
+          "composition": "",
+          "purpose": "Stamp ChatGPT's strength and catch on OpenAI's territory",
+          "assumes": [
+            "ChatGPT is OpenAI's app"
+          ],
+          "establishes": [
+            "strength: the broadest all-rounder",
+            "catch: a fast-changing model lineup"
+          ],
+          "link": "That lineup's numbers set up a common mistake, tested next.",
+          "keep": [
+            "Both badges sit on OpenAI's territory",
+            "The menu shows several different model names"
+          ],
+          "thumb": 0.5857142857142856,
+          "beats": [
+            [
+              0,
+              "A strength badge with chat, image, voice and search marks stamps on OpenAI's territory",
+              {
+                "part": "pf1lkoz",
+                "attend": "territory"
+              }
+            ],
+            [
+              7.2,
+              "A catch badge stamps beside it as a menu flicks through several model names",
+              {
+                "part": "plnd4w4",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Strength: all-rounder",
+              {
+                "part": "pf1lkoz"
+              }
+            ],
+            [
+              7.2,
+              "Catch: confusing lineup",
+              {
+                "part": "plnd4w4"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "version-myth",
+          "title": "Bigger number, newer model?",
+          "short": "Versions",
+          "start": 212,
+          "end": 235.5,
+          "category": "myth",
+          "chapter": "rented",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pwaegj6",
+              "say": "Those menus trip people up, because a bigger number sounds newer."
+            },
+            {
+              "id": "paduji8",
+              "say": "Which came out first, GPT four point five or GPT four point one?"
+            },
+            {
+              "id": "p0mam4b",
+              "pause": "GPT-4.5 and GPT-4.1 side by side, empty date slots beneath",
+              "reason": "predict",
+              "seconds": 3
+            },
+            {
+              "id": "plln42f",
+              "say": "Four point five came first, in February 2025."
+            },
+            {
+              "id": "pnf14bu",
+              "say": "Four point one followed in April."
+            },
+            {
+              "id": "p7koo77",
+              "say": "A version number is a name, not a measurement."
+            }
+          ],
+          "visuals": [
+            "0.0s A row GPT-1, 2, 3, 4 suggests bigger means newer",
+            "4.8s GPT-4.5 and GPT-4.1 side by side, each with an empty date slot",
+            "13.5s February 2025 fills GPT-4.5's slot",
+            "17.0s April 2025 fills GPT-4.1's slot",
+            "19.6s The bigger-is-newer row breaks; the badges become plain name tags"
+          ],
+          "motion": [],
+          "onScreen": [
+            "GPT-4.5 · Feb 2025",
+            "GPT-4.1 · Apr 2025 · Source: OpenAI"
+          ],
+          "composition": "",
+          "purpose": "Correct the belief that a bigger version number means a newer model",
+          "assumes": [
+            "GPT models carry version numbers"
+          ],
+          "establishes": [
+            "GPT-4.5 came out in February 2025, before GPT-4.1 in April 2025",
+            "a version number is a name, not a measurement"
+          ],
+          "link": "Some of OpenAI's own staff left to build a rival, the next territory.",
+          "keep": [
+            "Date slots stay empty until after the pause",
+            "The two tags stay side by side so their dates can be compared",
+            "4.5 is dated earlier than 4.1"
+          ],
+          "thumb": 0.6170212765957447,
+          "beats": [
+            [
+              0,
+              "A row GPT-1, 2, 3, 4 suggests bigger means newer",
+              {
+                "part": "pwaegj6",
+                "attend": "version-tag"
+              }
+            ],
+            [
+              4.8,
+              "GPT-4.5 and GPT-4.1 side by side, each with an empty date slot",
+              {
+                "part": "paduji8",
+                "attend": "version-tag"
+              }
+            ],
+            [
+              13.5,
+              "February 2025 fills GPT-4.5's slot",
+              {
+                "part": "plln42f",
+                "attend": "version-tag"
+              }
+            ],
+            [
+              17,
+              "April 2025 fills GPT-4.1's slot",
+              {
+                "part": "pnf14bu",
+                "attend": "version-tag"
+              }
+            ],
+            [
+              19.6,
+              "The bigger-is-newer row breaks; the badges become plain name tags",
+              {
+                "part": "p7koo77",
+                "attend": "version-tag"
+              }
+            ]
+          ],
+          "type": [
+            [
+              13.5,
+              "GPT-4.5 · Feb 2025",
+              {
+                "part": "plln42f"
+              }
+            ],
+            [
+              17,
+              "GPT-4.1 · Apr 2025 · Source: OpenAI",
+              {
+                "part": "pnf14bu"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "anthropic",
+          "title": "Anthropic and Claude",
+          "short": "Anthropic",
+          "start": 235.5,
+          "end": 254.5,
+          "category": "territory",
+          "chapter": "rented",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p44tbfq",
+              "say": "In 2021, former OpenAI staff led by the siblings Dario and Daniela Amodei started Anthropic."
+            },
+            {
+              "id": "p8ng82m",
+              "say": "They asked what if safety came first, in a model built for long, careful work?"
+            },
+            {
+              "id": "pzolh3r",
+              "say": "Their model and app are both called Claude, and its weights are rented too."
+            }
+          ],
+          "visuals": [
+            "0.0s A path leads from OpenAI to Anthropic's new territory; the amber line branches beneath it",
+            "6.5s Anthropic's question is stamped on its territory",
+            "13.0s A rented vault locks onto Anthropic's territory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Anthropic · founded 2021",
+            "Safety first, careful work?",
+            "Claude · rented"
+          ],
+          "composition": "",
+          "purpose": "Place Anthropic on the rented side with its founding and question",
+          "assumes": [
+            "OpenAI's territory and the rented vault"
+          ],
+          "establishes": [
+            "in 2021 former OpenAI staff led by Dario and Daniela Amodei founded Anthropic",
+            "its question: what if safety came first, in a model built for careful work",
+            "Claude is both app and model, and rented"
+          ],
+          "link": "Claude's territory gets its strength and catch next.",
+          "keep": [
+            "The founders' path from OpenAI is distinct from the amber line under both",
+            "Anthropic's vault matches OpenAI's"
+          ],
+          "thumb": 0.39473684210526316,
+          "beats": [
+            [
+              0,
+              "A path leads from OpenAI to Anthropic's new territory; the amber line branches beneath it",
+              {
+                "part": "p44tbfq",
+                "attend": "territory"
+              }
+            ],
+            [
+              6.5,
+              "Anthropic's question is stamped on its territory",
+              {
+                "part": "p8ng82m",
+                "attend": "territory"
+              }
+            ],
+            [
+              13,
+              "A rented vault locks onto Anthropic's territory",
+              {
+                "part": "pzolh3r",
+                "attend": "rented-vault"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Anthropic · founded 2021",
+              {
+                "part": "p44tbfq"
+              }
+            ],
+            [
+              6.5,
+              "Safety first, careful work?",
+              {
+                "part": "p8ng82m"
+              }
+            ],
+            [
+              13,
+              "Claude · rented",
+              {
+                "part": "pzolh3r"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "claude-badges",
+          "title": "Claude's strength and catch",
+          "short": "Claude",
+          "start": 254.5,
+          "end": 266,
+          "category": "territory",
+          "chapter": "rented",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p39o0d5",
+              "say": "Claude's strength is careful writing and code, and many writers and programmers choose it on purpose."
+            },
+            {
+              "id": "poteakp",
+              "say": "Its catch is fewer extras, and no image generation."
+            }
+          ],
+          "visuals": [
+            "0.0s A strength badge with document and code marks stamps on Anthropic's territory",
+            "7.4s A catch badge with a crossed-out picture frame stamps beside it"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Strength: writing & code",
+            "Catch: no image generation"
+          ],
+          "composition": "",
+          "purpose": "Stamp Claude's strength and catch",
+          "assumes": [
+            "Claude is Anthropic's model"
+          ],
+          "establishes": [
+            "strength: careful writing and code",
+            "catch: fewer extras, no image generation"
+          ],
+          "link": "Then back to the company that invented the design, and how it answered.",
+          "keep": [
+            "Both badges sit on Anthropic's territory"
+          ],
+          "thumb": 0.7304347826086957,
+          "beats": [
+            [
+              0,
+              "A strength badge with document and code marks stamps on Anthropic's territory",
+              {
+                "part": "p39o0d5",
+                "attend": "territory"
+              }
+            ],
+            [
+              7.4,
+              "A catch badge with a crossed-out picture frame stamps beside it",
+              {
+                "part": "poteakp",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Strength: writing & code",
+              {
+                "part": "p39o0d5"
+              }
+            ],
+            [
+              7.4,
+              "Catch: no image generation",
+              {
+                "part": "poteakp"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "gemini",
+          "title": "Google answers with Gemini",
+          "short": "Gemini",
+          "start": 266,
+          "end": 284.5,
+          "category": "territory",
+          "chapter": "rented",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "py2ldm3",
+              "say": "Google had invented the Transformer and watched a rival ship the hit chatbot."
+            },
+            {
+              "id": "p0eibgi",
+              "say": "Google DeepMind answered with Gemini, asking what if one model took in text, images, audio and video, wired into everything Google runs?"
+            },
+            {
+              "id": "pzmxt4a",
+              "say": "Its flagship weights are rented as well."
+            }
+          ],
+          "visuals": [
+            "0.0s Google DeepMind's territory joins directly to the 2017 paper; ChatGPT's November 2022 date sits ahead of it",
+            "5.7s Text, images, audio and video flow together into one Gemini model as its question is stamped",
+            "15.4s A rented vault locks onto Google's territory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Text, images, audio, video together?",
+            "Gemini · rented"
+          ],
+          "composition": "",
+          "purpose": "Place Google DeepMind beside the 2017 paper and give Gemini's question",
+          "assumes": [
+            "Google invented the Transformer; OpenAI shipped the hit chatbot first"
+          ],
+          "establishes": [
+            "Google DeepMind built Gemini to take in text, images, audio and video together, wired into Google's services",
+            "Gemini's flagship weights are rented"
+          ],
+          "link": "Taking in whole videos needs room, which the next scene names.",
+          "keep": [
+            "Google's territory connects directly to the 2017 paper",
+            "All four kinds of input enter one model"
+          ],
+          "thumb": 0.3621621621621622,
+          "beats": [
+            [
+              0,
+              "Google DeepMind's territory joins directly to the 2017 paper; ChatGPT's November 2022 date sits ahead of it",
+              {
+                "part": "py2ldm3",
+                "attend": "territory"
+              }
+            ],
+            [
+              5.7,
+              "Text, images, audio and video flow together into one Gemini model as its question is stamped",
+              {
+                "part": "p0eibgi",
+                "attend": "model"
+              }
+            ],
+            [
+              15.4,
+              "A rented vault locks onto Google's territory",
+              {
+                "part": "pzmxt4a",
+                "attend": "rented-vault"
+              }
+            ]
+          ],
+          "type": [
+            [
+              5.7,
+              "Text, images, audio, video together?",
+              {
+                "part": "p0eibgi"
+              }
+            ],
+            [
+              15.4,
+              "Gemini · rented",
+              {
+                "part": "pzmxt4a"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "context-window",
+          "title": "The context window",
+          "short": "Window",
+          "start": 284.5,
+          "end": 306,
+          "category": "mechanism",
+          "chapter": "rented",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "psld4oy",
+              "say": "Taking in whole videos needs a big context window, the model's working memory."
+            },
+            {
+              "id": "pm27b7p",
+              "say": "It's the most tokens the model can hold in view at once."
+            },
+            {
+              "id": "pow6bek",
+              "say": "Your question, your files, the chat so far and the reply all share that space."
+            },
+            {
+              "id": "pbenys2",
+              "say": "When a chat outgrows it, the oldest tokens drop out."
+            }
+          ],
+          "visuals": [
+            "0.0s A frame opens over a stream of tokens on Google's territory",
+            "5.6s The frame's edge is marked as its limit",
+            "10.8s Question, files, chat history and reply pack inside the one frame",
+            "17.2s New tokens enter as the oldest slide out the far edge"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Context window"
+          ],
+          "composition": "",
+          "purpose": "Introduce the context window as working memory",
+          "assumes": [
+            "text is measured in tokens"
+          ],
+          "establishes": [
+            "the context window is the most tokens a model can hold at once",
+            "question, files, chat so far and reply all share it",
+            "when a chat outgrows it, the oldest tokens drop out"
+          ],
+          "link": "Gemini's window gets its size next, and the viewer converts it.",
+          "keep": [
+            "Question, files, chat history and reply share one frame",
+            "The oldest tokens leave as new ones arrive"
+          ],
+          "thumb": 0.5488372093023256,
+          "beats": [
+            [
+              0,
+              "A frame opens over a stream of tokens on Google's territory",
+              {
+                "part": "psld4oy",
+                "attend": "context-window"
+              }
+            ],
+            [
+              5.6,
+              "The frame's edge is marked as its limit",
+              {
+                "part": "pm27b7p",
+                "attend": "context-window"
+              }
+            ],
+            [
+              10.8,
+              "Question, files, chat history and reply pack inside the one frame",
+              {
+                "part": "pow6bek",
+                "attend": "context-window"
+              }
+            ],
+            [
+              17.2,
+              "New tokens enter as the oldest slide out the far edge",
+              {
+                "part": "pbenys2",
+                "attend": "context-window"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Context window",
+              {
+                "part": "psld4oy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "million-tokens",
+          "title": "A million tokens",
+          "short": "1M tokens",
+          "start": 306,
+          "end": 319.5,
+          "category": "numbers",
+          "chapter": "rented",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p1bzkxf",
+              "say": "Gemini's window holds about a million tokens."
+            },
+            {
+              "id": "p1c54mv",
+              "say": "With the rule from earlier, how many words is that?"
+            },
+            {
+              "id": "ph9yz8y",
+              "pause": "the window at 1,000,000 tokens and the ¾ rule, with no word count shown",
+              "reason": "predict",
+              "seconds": 2
+            },
+            {
+              "id": "ptce6w0",
+              "say": "About 750,000 words, roughly eight full-length novels at once."
+            }
+          ],
+          "visuals": [
+            "0.0s Gemini's window grows as its counter reaches 1,000,000 tokens",
+            "3.1s The ¾ rule from the tokens scene returns beside the counter",
+            "9.6s The count converts to about 750,000 words, then eight novels fill the window"
+          ],
+          "motion": [],
+          "onScreen": [
+            "1,000,000 tokens",
+            "× ¾ ≈ 750,000 words ≈ 8 novels"
+          ],
+          "composition": "",
+          "purpose": "Have the viewer convert Gemini's window with the token rule",
+          "assumes": [
+            "one token is about three quarters of a word",
+            "the context window"
+          ],
+          "establishes": [
+            "Gemini holds about a million tokens, about 750,000 words, roughly eight novels"
+          ],
+          "link": "That size is Gemini's strength, stamped next with its catch.",
+          "keep": [
+            "The word count and novels stay hidden until after the pause",
+            "The rule is the same one shown in the tokens scene",
+            "Eight novels fit inside the window"
+          ],
+          "thumb": 0.3037037037037037,
+          "beats": [
+            [
+              0,
+              "Gemini's window grows as its counter reaches 1,000,000 tokens",
+              {
+                "part": "p1bzkxf",
+                "attend": "context-window"
+              }
+            ],
+            [
+              3.1,
+              "The ¾ rule from the tokens scene returns beside the counter",
+              {
+                "part": "p1c54mv",
+                "attend": "token"
+              }
+            ],
+            [
+              9.6,
+              "The count converts to about 750,000 words, then eight novels fill the window",
+              {
+                "part": "ptce6w0",
+                "attend": "context-window"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "1,000,000 tokens",
+              {
+                "part": "p1bzkxf"
+              }
+            ],
+            [
+              9.6,
+              "× ¾ ≈ 750,000 words ≈ 8 novels",
+              {
+                "part": "ptce6w0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "gemini-badges",
+          "title": "Gemini's strength and catch",
+          "short": "Gemini",
+          "start": 319.5,
+          "end": 331,
+          "category": "territory",
+          "chapter": "rented",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pmh2rhq",
+              "say": "That's Gemini's strength, video and huge inputs alongside your Google files."
+            },
+            {
+              "id": "pxk63qp",
+              "say": "Its catch is that the best of it assumes you already live in Google's apps."
+            }
+          ],
+          "visuals": [
+            "0.0s A strength badge stamps on Google's territory",
+            "11.0s A catch badge stamps beside it; then OpenAI, Anthropic and Google show together, each with its vault"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Strength: video & huge inputs",
+            "Catch: tied to Google's apps"
+          ],
+          "composition": "",
+          "purpose": "Stamp Gemini's strength and catch and show the three rented giants together",
+          "assumes": [
+            "Gemini's million-token window"
+          ],
+          "establishes": [
+            "strength: video, huge inputs and Google files",
+            "catch: assumes you live in Google's apps"
+          ],
+          "link": "Google built into its own apps; Microsoft reached people's apps by borrowing an engine.",
+          "keep": [
+            "At the end, all three territories and their vaults are in view"
+          ],
+          "thumb": 0.95,
+          "beats": [
+            [
+              0,
+              "A strength badge stamps on Google's territory",
+              {
+                "part": "pmh2rhq",
+                "attend": "territory"
+              }
+            ],
+            [
+              11,
+              "A catch badge stamps beside it; then OpenAI, Anthropic and Google show together, each with its vault",
+              {
+                "part": "pxk63qp",
+                "at": "end",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Strength: video & huge inputs",
+              {
+                "part": "pmh2rhq"
+              }
+            ],
+            [
+              4.9,
+              "Catch: tied to Google's apps",
+              {
+                "part": "pxk63qp"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "copilot",
+          "title": "Copilot: placement",
+          "short": "Copilot",
+          "start": 331,
+          "end": 349,
+          "category": "territory",
+          "chapter": "contrarians",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ppfhaxs",
+              "say": "Microsoft took another route, investing billions in OpenAI, so Copilot runs largely on GPT."
+            },
+            {
+              "id": "p631p9x",
+              "say": "What Microsoft adds is placement, inside Windows, Word, Outlook and Edge."
+            },
+            {
+              "id": "p0hzdeo",
+              "say": "People bump into Copilot where they already work, while they usually seek Claude out on purpose."
+            }
+          ],
+          "visuals": [
+            "0.0s Microsoft's territory beside OpenAI, linked by investment; a line runs from OpenAI's vault into Copilot",
+            "6.1s Windows, Word, Outlook and Edge gather around Copilot",
+            "11.0s Wandering paths to office work run into Copilot; straight paths head to Claude"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Microsoft Copilot · runs largely on GPT",
+            "Placement vs intent"
+          ],
+          "composition": "",
+          "purpose": "Place Microsoft and teach placement against intent",
+          "assumes": [
+            "Copilot runs on GPT",
+            "people choose Claude for its writing"
+          ],
+          "establishes": [
+            "Microsoft invested billions in OpenAI and Copilot runs largely on GPT",
+            "Microsoft's addition is placement in Windows, Word, Outlook and Edge",
+            "people bump into Copilot, while they usually seek Claude out"
+          ],
+          "link": "Placement gives Copilot both its strength and its catch.",
+          "keep": [
+            "Copilot's engine comes from OpenAI's vault",
+            "The two kinds of path are clearly different and labelled"
+          ],
+          "thumb": 0.39444444444444443,
+          "beats": [
+            [
+              0,
+              "Microsoft's territory beside OpenAI, linked by investment; a line runs from OpenAI's vault into Copilot",
+              {
+                "part": "ppfhaxs",
+                "attend": "rented-vault"
+              }
+            ],
+            [
+              6.1,
+              "Windows, Word, Outlook and Edge gather around Copilot",
+              {
+                "part": "p631p9x",
+                "attend": "app"
+              }
+            ],
+            [
+              11,
+              "Wandering paths to office work run into Copilot; straight paths head to Claude",
+              {
+                "part": "p0hzdeo",
+                "attend": "app"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Microsoft Copilot · runs largely on GPT",
+              {
+                "part": "ppfhaxs"
+              }
+            ],
+            [
+              11,
+              "Placement vs intent",
+              {
+                "part": "p0hzdeo"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "copilot-badges",
+          "title": "Copilot's strength and catch",
+          "short": "Copilot",
+          "start": 349,
+          "end": 363,
+          "category": "territory",
+          "chapter": "contrarians",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p3zgc4q",
+              "say": "Copilot's strength is working across your company's emails, files and meetings."
+            },
+            {
+              "id": "pksjkh5",
+              "say": "Its catch is a name Microsoft puts on so many products that two people saying it may mean different tools."
+            }
+          ],
+          "visuals": [
+            "0.0s A strength badge stamps on Microsoft's territory",
+            "5.0s A catch badge with one name spread over many products stamps beside it"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Strength: your Office files",
+            "Catch: one name, many products"
+          ],
+          "composition": "",
+          "purpose": "Stamp Copilot's strength and catch",
+          "assumes": [
+            "Copilot sits inside Office apps"
+          ],
+          "establishes": [
+            "strength: works across your Office emails, files and meetings",
+            "catch: one name on many products"
+          ],
+          "link": "Where Copilot sits inside the office, the next chatbot sits inside a social network and filters less.",
+          "keep": [
+            "Both badges sit on Microsoft's territory"
+          ],
+          "thumb": 0.42857142857142855,
+          "beats": [
+            [
+              0,
+              "A strength badge stamps on Microsoft's territory",
+              {
+                "part": "p3zgc4q",
+                "attend": "territory"
+              }
+            ],
+            [
+              5,
+              "A catch badge with one name spread over many products stamps beside it",
+              {
+                "part": "pksjkh5",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Strength: your Office files",
+              {
+                "part": "p3zgc4q"
+              }
+            ],
+            [
+              5,
+              "Catch: one name, many products",
+              {
+                "part": "pksjkh5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "grok",
+          "title": "Grok: live feed, fewer filters",
+          "short": "Grok",
+          "start": 363,
+          "end": 377.5,
+          "category": "territory",
+          "chapter": "contrarians",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pl54r6s",
+              "say": "Grok, from Elon Musk's xAI, is the contrarian."
+            },
+            {
+              "id": "pb253u0",
+              "say": "Built into X, it asked what if a chatbot read the live feed and filtered far less?"
+            },
+            {
+              "id": "pgzl8ax",
+              "say": "Underneath, it still runs on the 2017 design."
+            }
+          ],
+          "visuals": [
+            "0.0s xAI's territory beside X, with a rented vault and a small mark for older weights released",
+            "3.5s Live posts stream into Grok through a wide-open filter gate as its question is stamped",
+            "11.0s The amber line runs beneath xAI"
+          ],
+          "motion": [],
+          "onScreen": [
+            "xAI · Grok · rented (some older weights released)",
+            "Live feed, fewer filters?"
+          ],
+          "composition": "",
+          "purpose": "Place xAI and Grok and state its question",
+          "assumes": [
+            "mainstream chatbots have safety filters"
+          ],
+          "establishes": [
+            "Grok comes from Elon Musk's xAI and is built into X",
+            "its question: read the live feed and filter far less",
+            "it still runs on the 2017 design"
+          ],
+          "link": "Filtering less has a record, stated next with dates.",
+          "keep": [
+            "The amber line runs under xAI",
+            "The filter gate is visibly open"
+          ],
+          "thumb": 0.3103448275862069,
+          "beats": [
+            [
+              0,
+              "xAI's territory beside X, with a rented vault and a small mark for older weights released",
+              {
+                "part": "pl54r6s",
+                "attend": "territory"
+              }
+            ],
+            [
+              3.5,
+              "Live posts stream into Grok through a wide-open filter gate as its question is stamped",
+              {
+                "part": "pb253u0",
+                "attend": "model"
+              }
+            ],
+            [
+              11,
+              "The amber line runs beneath xAI",
+              {
+                "part": "pgzl8ax",
+                "attend": "transformer-root"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "xAI · Grok · rented (some older weights released)",
+              {
+                "part": "pl54r6s"
+              }
+            ],
+            [
+              3.5,
+              "Live feed, fewer filters?",
+              {
+                "part": "pb253u0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "grok-record",
+          "title": "The cost of looser filters",
+          "short": "Record",
+          "start": 377.5,
+          "end": 398,
+          "category": "numbers",
+          "chapter": "contrarians",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pet6qg6",
+              "say": "Filtering less has a documented cost."
+            },
+            {
+              "id": "patr1ds",
+              "say": "In July 2025, after an update, Grok posted antisemitic replies including praise for Hitler, and xAI apologised."
+            },
+            {
+              "id": "pzcg9r4",
+              "say": "In early 2026, its image editing was used to make sexualised pictures of real people without consent, and regulators in several countries opened investigations."
+            }
+          ],
+          "visuals": [
+            "0.0s Two record lines open beside Grok's filter gate",
+            "2.6s The July 2025 record stamps with its source",
+            "10.0s The early 2026 record stamps with its source"
+          ],
+          "motion": [],
+          "onScreen": [
+            "July 2025 · antisemitic replies · xAI apologised · Source: xAI, news reports",
+            "Early 2026 · non-consensual image edits · regulator investigations · Source: regulators, news reports"
+          ],
+          "composition": "",
+          "purpose": "State Grok's documented failures plainly, with dates and sources",
+          "assumes": [
+            "Grok filters less by design"
+          ],
+          "establishes": [
+            "July 2025: antisemitic replies including praise for Hitler; xAI apologised",
+            "early 2026: image editing used for non-consensual sexualised images of real people; regulators in several countries investigated"
+          ],
+          "link": "That record shapes Grok's strength and catch.",
+          "keep": [
+            "Shown as dated, sourced text only",
+            "No offensive posts or images appear"
+          ],
+          "thumb": 0.175609756097561,
+          "beats": [
+            [
+              0,
+              "Two record lines open beside Grok's filter gate",
+              {
+                "part": "pet6qg6",
+                "attend": "territory"
+              }
+            ],
+            [
+              2.6,
+              "The July 2025 record stamps with its source",
+              {
+                "part": "patr1ds",
+                "attend": "territory"
+              }
+            ],
+            [
+              10,
+              "The early 2026 record stamps with its source",
+              {
+                "part": "pzcg9r4",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "type": [
+            [
+              2.6,
+              "July 2025 · antisemitic replies · xAI apologised · Source: xAI, news reports",
+              {
+                "part": "patr1ds"
+              }
+            ],
+            [
+              10,
+              "Early 2026 · non-consensual image edits · regulator investigations · Source: regulators, news reports",
+              {
+                "part": "pzcg9r4"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "grok-badges",
+          "title": "Grok's strength and catch",
+          "short": "Grok",
+          "start": 398,
+          "end": 409,
+          "category": "territory",
+          "chapter": "contrarians",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pa5wvny",
+              "say": "Grok's strength is what people on X are saying right now."
+            },
+            {
+              "id": "pxylfr5",
+              "say": "Its catch is that record, so check what it tells you somewhere else."
+            }
+          ],
+          "visuals": [
+            "0.0s A strength badge stamps on xAI's territory",
+            "5.0s A catch badge stamps beside it"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Strength: live X posts",
+            "Catch: safety record · verify elsewhere"
+          ],
+          "composition": "",
+          "purpose": "Stamp Grok's strength and catch",
+          "assumes": [
+            "Grok's record"
+          ],
+          "establishes": [
+            "strength: live X posts",
+            "catch: its safety and accuracy record"
+          ],
+          "link": "Every flagship so far is rented; next, the border that splits the map.",
+          "keep": [
+            "Both badges sit on xAI's territory"
+          ],
+          "thumb": 0.5454545454545454,
+          "beats": [
+            [
+              0,
+              "A strength badge stamps on xAI's territory",
+              {
+                "part": "pa5wvny",
+                "attend": "territory"
+              }
+            ],
+            [
+              5,
+              "A catch badge stamps beside it",
+              {
+                "part": "pxylfr5",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Strength: live X posts",
+              {
+                "part": "pa5wvny"
+              }
+            ],
+            [
+              5,
+              "Catch: safety record · verify elsewhere",
+              {
+                "part": "pxylfr5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "border",
+          "title": "Rented versus owned",
+          "short": "Border",
+          "start": 409,
+          "end": 432,
+          "category": "mechanism",
+          "chapter": "border",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pimxxdt",
+              "say": "Every flagship so far keeps its weights locked away, and that's where the map's main border runs."
+            },
+            {
+              "id": "p6ekqwq",
+              "say": "On the rented side, your text travels out to the maker."
+            },
+            {
+              "id": "p427e1y",
+              "say": "On the owned side, you download the weights onto your own hardware, so your text can stay in the building."
+            },
+            {
+              "id": "prrh95o",
+              "say": "These are called open-weight models."
+            }
+          ],
+          "visuals": [
+            "0.0s The border draws through the map; every territory so far lies on one side",
+            "7.4s A document travels from a user out into a maker's vault",
+            "12.2s Weights download onto the user's own machine; its internet line is cut and the documents stay inside",
+            "20.8s The owned side is labelled open-weight"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Rented",
+            "Open-weight (owned)"
+          ],
+          "composition": "",
+          "purpose": "Draw the map's main border and contrast where the data goes on each side",
+          "assumes": [
+            "holding the weights lets you run the model",
+            "the difference between a web service and software on your own computer"
+          ],
+          "establishes": [
+            "rented: weights stay with the maker and your text travels out",
+            "owned: you download the weights and your text can stay in the building",
+            "owned models are called open-weight"
+          ],
+          "link": "One tech giant made the owned side mainstream: Meta.",
+          "keep": [
+            "Both data flows stay in view together for comparison",
+            "Every territory placed so far is on the rented side",
+            "The weights are the same object as before"
+          ],
+          "thumb": 0.5739130434782609,
+          "beats": [
+            [
+              0,
+              "The border draws through the map; every territory so far lies on one side",
+              {
+                "part": "pimxxdt",
+                "attend": "border"
+              }
+            ],
+            [
+              7.4,
+              "A document travels from a user out into a maker's vault",
+              {
+                "part": "p6ekqwq",
+                "attend": "rented-vault"
+              }
+            ],
+            [
+              12.2,
+              "Weights download onto the user's own machine; its internet line is cut and the documents stay inside",
+              {
+                "part": "p427e1y",
+                "attend": "owned-machine"
+              }
+            ],
+            [
+              20.8,
+              "The owned side is labelled open-weight",
+              {
+                "part": "prrh95o",
+                "attend": "border"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Rented",
+              {
+                "part": "pimxxdt"
+              }
+            ],
+            [
+              20.8,
+              "Open-weight (owned)",
+              {
+                "part": "prrh95o"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "llama",
+          "title": "Meta's Llama",
+          "short": "Llama",
+          "start": 432,
+          "end": 444.5,
+          "category": "territory",
+          "chapter": "border",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pox1l47",
+              "say": "Meta made owning a model mainstream from 2023 with Llama."
+            },
+            {
+              "id": "pp019ym",
+              "say": "It asked what if anyone could download a strong model and build on it, without paying per request?"
+            }
+          ],
+          "visuals": [
+            "0.0s Meta's territory draws on the owned side as the amber line crosses the border beneath it",
+            "4.5s Its question is stamped as copies of the weights go out to many developers"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Meta · Llama · since 2023",
+            "Build without paying per request?"
+          ],
+          "composition": "",
+          "purpose": "Place Meta as the first owned territory and state its question",
+          "assumes": [
+            "what open-weight means"
+          ],
+          "establishes": [
+            "Meta made open-weight models mainstream from 2023 with Llama",
+            "its question: download a strong model and build on it without paying per request"
+          ],
+          "link": "Downloadable weights bring two assumptions about the word 'open', tested next.",
+          "keep": [
+            "Meta sits on the owned side",
+            "The amber line runs beneath it"
+          ],
+          "thumb": 0.44,
+          "beats": [
+            [
+              0,
+              "Meta's territory draws on the owned side as the amber line crosses the border beneath it",
+              {
+                "part": "pox1l47",
+                "attend": "territory"
+              }
+            ],
+            [
+              4.5,
+              "Its question is stamped as copies of the weights go out to many developers",
+              {
+                "part": "pp019ym",
+                "attend": "weights"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Meta · Llama · since 2023",
+              {
+                "part": "pox1l47"
+              }
+            ],
+            [
+              4.5,
+              "Build without paying per request?",
+              {
+                "part": "pp019ym"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "open-myth",
+          "title": "Open isn't open source",
+          "short": "Open?",
+          "start": 444.5,
+          "end": 468,
+          "category": "myth",
+          "chapter": "border",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pnkxunf",
+              "say": "Hearing 'open', most people assume open source, and free."
+            },
+            {
+              "id": "piy3xrs",
+              "say": "Neither is quite right."
+            },
+            {
+              "id": "pe9nqvu",
+              "say": "Meta ships the trained weights, but not the text they learned from."
+            },
+            {
+              "id": "p8hh6p6",
+              "say": "And its license has strings, since companies with over 700 million monthly users need Meta's permission."
+            },
+            {
+              "id": "prp6pc6",
+              "say": "Open source would allow any use, so Llama is open-weight, not open source."
+            }
+          ],
+          "visuals": [
+            "0.0s 'Open = open source = free' appears",
+            "3.9s Both equals signs are struck through",
+            "5.7s A box from Meta opens: the weights inside, the training text marked not included",
+            "10.9s A license card with the 700 million rule sits in the box",
+            "17.8s Open-weight separates from open source, which allows any use"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Training text: not included",
+            "Over 700M monthly users: needs Meta's permission · Source: Llama license",
+            "Open-weight ≠ open source"
+          ],
+          "composition": "",
+          "purpose": "Correct the belief that open-weight means open source",
+          "assumes": [
+            "Llama's weights can be downloaded"
+          ],
+          "establishes": [
+            "Meta ships trained weights, not training text",
+            "Llama's license needs Meta's permission above 700 million monthly users",
+            "open source allows any use, so Llama is open-weight, not open source"
+          ],
+          "link": "The second assumption, that open means free, is next.",
+          "keep": [
+            "What ships (weights, license) and what doesn't (training text) are told apart",
+            "The 700 million rule is readable"
+          ],
+          "thumb": 0.2851063829787234,
+          "beats": [
+            [
+              0,
+              "'Open = open source = free' appears",
+              {
+                "part": "pnkxunf",
+                "attend": "license"
+              }
+            ],
+            [
+              3.9,
+              "Both equals signs are struck through",
+              {
+                "part": "piy3xrs",
+                "attend": "license"
+              }
+            ],
+            [
+              5.7,
+              "A box from Meta opens: the weights inside, the training text marked not included",
+              {
+                "part": "pe9nqvu",
+                "attend": "weights"
+              }
+            ],
+            [
+              10.9,
+              "A license card with the 700 million rule sits in the box",
+              {
+                "part": "p8hh6p6",
+                "attend": "license"
+              }
+            ],
+            [
+              17.8,
+              "Open-weight separates from open source, which allows any use",
+              {
+                "part": "prp6pc6",
+                "attend": "license"
+              }
+            ]
+          ],
+          "type": [
+            [
+              5.7,
+              "Training text: not included",
+              {
+                "part": "pe9nqvu"
+              }
+            ],
+            [
+              10.9,
+              "Over 700M monthly users: needs Meta's permission · Source: Llama license",
+              {
+                "part": "p8hh6p6"
+              }
+            ],
+            [
+              17.8,
+              "Open-weight ≠ open source",
+              {
+                "part": "prp6pc6"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "free-to-run",
+          "title": "Free to download, not to run",
+          "short": "Not free",
+          "start": 468,
+          "end": 489.5,
+          "category": "myth",
+          "chapter": "border",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pqe2l76",
+              "say": "Free to download isn't free to run, since the biggest Llama models need many expensive server chips."
+            },
+            {
+              "id": "p2s2xkr",
+              "say": "Llama's strength is choice, with sizes from small to huge and a vast community of builders."
+            },
+            {
+              "id": "ptpj3uy",
+              "say": "Its catch is that license, and a gap behind the best rented models on the hardest tests."
+            }
+          ],
+          "visuals": [
+            "0.0s The biggest downloaded model fails on a laptop, then runs on a server rack beside a cost meter",
+            "7.3s A strength badge with nested model sizes stamps on Meta's territory",
+            "14.2s A catch badge stamps beside it"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Free to download ≠ free to run",
+            "Strength: many sizes, big community",
+            "Catch: license, trails top rented models"
+          ],
+          "composition": "",
+          "purpose": "Correct the belief that open means free, and stamp Llama's strength and catch",
+          "assumes": [
+            "Llama is open-weight"
+          ],
+          "establishes": [
+            "the biggest Llama models need many expensive server chips",
+            "strength: many sizes and a big community",
+            "catch: the license and a gap behind the best rented models"
+          ],
+          "link": "Weights are one kind of control; the next lab sells another.",
+          "keep": [
+            "The biggest model fails on the laptop and runs on the server rack",
+            "The server rack stays in mind for comparison with Mistral's laptop"
+          ],
+          "thumb": 0.386046511627907,
+          "beats": [
+            [
+              0,
+              "The biggest downloaded model fails on a laptop, then runs on a server rack beside a cost meter",
+              {
+                "part": "pqe2l76",
+                "attend": "owned-machine"
+              }
+            ],
+            [
+              7.3,
+              "A strength badge with nested model sizes stamps on Meta's territory",
+              {
+                "part": "p2s2xkr",
+                "attend": "territory"
+              }
+            ],
+            [
+              14.2,
+              "A catch badge stamps beside it",
+              {
+                "part": "ptpj3uy",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Free to download ≠ free to run",
+              {
+                "part": "pqe2l76"
+              }
+            ],
+            [
+              7.3,
+              "Strength: many sizes, big community",
+              {
+                "part": "p2s2xkr"
+              }
+            ],
+            [
+              14.2,
+              "Catch: license, trails top rented models",
+              {
+                "part": "ptpj3uy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "mistral",
+          "title": "Mistral: European law",
+          "short": "Mistral",
+          "start": 489.5,
+          "end": 506,
+          "category": "territory",
+          "chapter": "border",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p45kmeo",
+              "say": "Holding the weights is one kind of control, and where the company sits is another."
+            },
+            {
+              "id": "puu2uun",
+              "say": "Mistral, founded in Paris in 2023 by researchers from Google DeepMind and Meta, asked what if your AI answered to European law?"
+            }
+          ],
+          "visuals": [
+            "0.0s A vault and a downloaded block of weights side by side, then a location marker",
+            "6.7s Mistral's territory draws across the border, half on each side, its question stamped"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Mistral · Paris, 2023 · European law?"
+          ],
+          "composition": "",
+          "purpose": "Place Mistral across the border and give its question",
+          "assumes": [
+            "the rented and owned sides"
+          ],
+          "establishes": [
+            "Mistral was founded in Paris in 2023 by researchers from Google DeepMind and Meta",
+            "its question: what if your AI answered to European law"
+          ],
+          "link": "Sitting across the border means two kinds of model, shown next.",
+          "keep": [
+            "Mistral's territory straddles the border",
+            "The amber line runs beneath it"
+          ],
+          "thumb": 0.4666666666666667,
+          "beats": [
+            [
+              0,
+              "A vault and a downloaded block of weights side by side, then a location marker",
+              {
+                "part": "p45kmeo",
+                "attend": "border"
+              }
+            ],
+            [
+              6.7,
+              "Mistral's territory draws across the border, half on each side, its question stamped",
+              {
+                "part": "puu2uun",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "type": [
+            [
+              6.7,
+              "Mistral · Paris, 2023 · European law?",
+              {
+                "part": "puu2uun"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "mistral-border",
+          "title": "Mistral on both sides",
+          "short": "Both sides",
+          "start": 506,
+          "end": 527.5,
+          "category": "territory",
+          "chapter": "border",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pbu7t4m",
+              "say": "Mistral straddles the border, renting some top models while releasing others under Apache 2.0, a true open-source license."
+            },
+            {
+              "id": "pf86f2c",
+              "say": "The smallest of those run on a single laptop."
+            },
+            {
+              "id": "p3mfs3a",
+              "say": "Its strength is European control and compact models."
+            },
+            {
+              "id": "p2o5k8d",
+              "say": "Its catch is scale, with far less computing power than the US or Chinese giants."
+            }
+          ],
+          "visuals": [
+            "0.0s A vault on Mistral's rented half; an Apache 2.0 stamp on weights on its owned half",
+            "7.7s Compact Mistral weights run on one laptop",
+            "11.6s A strength badge stamps on Mistral's territory",
+            "15.1s A catch badge stamps beside it"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Apache 2.0: true open source",
+            "Strength: EU control, compact models",
+            "Catch: smaller lab, less compute"
+          ],
+          "composition": "",
+          "purpose": "Show Mistral's rented and true open-source models, with its strength and catch",
+          "assumes": [
+            "the difference between a custom license and open source"
+          ],
+          "establishes": [
+            "some top Mistral models are rented, others ship under Apache 2.0, a true open-source license",
+            "the smallest run on a single laptop",
+            "strength: European control and compact models; catch: a smaller lab"
+          ],
+          "link": "Now back to the lit territory from the start, which needed two breakthroughs.",
+          "keep": [
+            "Both halves of Mistral are visible",
+            "The laptop running Mistral contrasts with Llama's server rack"
+          ],
+          "thumb": 0.586046511627907,
+          "beats": [
+            [
+              0,
+              "A vault on Mistral's rented half; an Apache 2.0 stamp on weights on its owned half",
+              {
+                "part": "pbu7t4m",
+                "attend": "license"
+              }
+            ],
+            [
+              7.7,
+              "Compact Mistral weights run on one laptop",
+              {
+                "part": "pf86f2c",
+                "attend": "owned-machine"
+              }
+            ],
+            [
+              11.6,
+              "A strength badge stamps on Mistral's territory",
+              {
+                "part": "p3mfs3a",
+                "attend": "territory"
+              }
+            ],
+            [
+              15.1,
+              "A catch badge stamps beside it",
+              {
+                "part": "p2o5k8d",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Apache 2.0: true open source",
+              {
+                "part": "pbu7t4m"
+              }
+            ],
+            [
+              11.6,
+              "Strength: EU control, compact models",
+              {
+                "part": "p3mfs3a"
+              }
+            ],
+            [
+              15.1,
+              "Catch: smaller lab, less compute",
+              {
+                "part": "p2o5k8d"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "thinking",
+          "title": "Breakthrough 1: models that think first",
+          "short": "Thinking",
+          "start": 527.5,
+          "end": 554,
+          "category": "mechanism",
+          "chapter": "breakthroughs",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ppipq25",
+              "say": "Now back to that Chinese lab, whose model combined two breakthroughs."
+            },
+            {
+              "id": "pmddxau",
+              "say": "The first is models that pause to think."
+            },
+            {
+              "id": "p6tk35r",
+              "say": "A regular model starts its answer with the very first token."
+            },
+            {
+              "id": "pomzgbx",
+              "say": "A thinking model, like OpenAI's o-series, first writes out working steps in tokens and checks them."
+            },
+            {
+              "id": "phiqwcw",
+              "say": "Those extra tokens cost time, but make it much better at maths, code and logic."
+            }
+          ],
+          "visuals": [
+            "0.0s The unnamed lit territory glows again",
+            "4.8s Two models receive the same multi-step question",
+            "8.3s The regular model answers at once and falls into the question's trap",
+            "13.0s The thinking model writes dimmed working steps, revises one, then gives the right answer",
+            "20.0s A token count beside the thinking model reads much higher"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Regular model",
+            "Thinking model"
+          ],
+          "composition": "",
+          "purpose": "Explain thinking models as extra tokens written before the answer",
+          "assumes": [
+            "models write one token at a time"
+          ],
+          "establishes": [
+            "a regular model starts its answer at the first token",
+            "a thinking model writes working steps in tokens and checks them first",
+            "extra tokens cost time but help on maths, code and logic"
+          ],
+          "link": "Thinking uses more tokens, so the second breakthrough is about cost.",
+          "keep": [
+            "Both models get the same question",
+            "The working steps are shown as extra tokens before the answer",
+            "The lab's territory stays unnamed"
+          ],
+          "thumb": 0.3509433962264151,
+          "beats": [
+            [
+              0,
+              "The unnamed lit territory glows again",
+              {
+                "part": "ppipq25",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              4.8,
+              "Two models receive the same multi-step question",
+              {
+                "part": "pmddxau",
+                "attend": "model"
+              }
+            ],
+            [
+              8.3,
+              "The regular model answers at once and falls into the question's trap",
+              {
+                "part": "p6tk35r",
+                "attend": "model"
+              }
+            ],
+            [
+              13,
+              "The thinking model writes dimmed working steps, revises one, then gives the right answer",
+              {
+                "part": "pomzgbx",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              20,
+              "A token count beside the thinking model reads much higher",
+              {
+                "part": "phiqwcw",
+                "attend": "thinking-steps"
+              }
+            ]
+          ],
+          "type": [
+            [
+              8.3,
+              "Regular model",
+              {
+                "part": "p6tk35r"
+              }
+            ],
+            [
+              13,
+              "Thinking model",
+              {
+                "part": "pomzgbx"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "dense-cost",
+          "title": "Breakthrough 2: the cost problem",
+          "short": "Cost",
+          "start": 554,
+          "end": 566,
+          "category": "mechanism",
+          "chapter": "breakthroughs",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pv8yosv",
+              "say": "The second breakthrough is about cost."
+            },
+            {
+              "id": "pem3j60",
+              "say": "In a standard model, every weight works on every token, so twice the weights means about twice the work per token."
+            }
+          ],
+          "visuals": [
+            "0.0s A solid block of weights",
+            "2.7s Every part of the block lights for each passing token; a block twice the size lights twice as much"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Standard model"
+          ],
+          "composition": "",
+          "purpose": "Show why a standard model's cost grows with its size",
+          "assumes": [
+            "bigger models have more weights"
+          ],
+          "establishes": [
+            "in a standard model every weight works on every token",
+            "twice the weights means about twice the work per token"
+          ],
+          "link": "Mixture of Experts breaks that rule, next.",
+          "keep": [
+            "The whole block lights on every token"
+          ],
+          "thumb": 0.30833333333333335,
+          "beats": [
+            [
+              0,
+              "A solid block of weights",
+              {
+                "part": "pv8yosv",
+                "attend": "weights"
+              }
+            ],
+            [
+              2.7,
+              "Every part of the block lights for each passing token; a block twice the size lights twice as much",
+              {
+                "part": "pem3j60",
+                "attend": "weights"
+              }
+            ]
+          ],
+          "type": [
+            [
+              2.7,
+              "Standard model",
+              {
+                "part": "pem3j60"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "moe",
+          "title": "Mixture of Experts",
+          "short": "Experts",
+          "start": 566,
+          "end": 585.5,
+          "category": "mechanism",
+          "chapter": "breakthroughs",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pimm7ph",
+              "say": "A Mixture of Experts model splits its weights into many blocks, called experts."
+            },
+            {
+              "id": "p03l60s",
+              "say": "For each token, a small gate switches on only a few experts and leaves the rest idle."
+            },
+            {
+              "id": "pgz7p0x",
+              "say": "And experts aren't subjects like law or maths, because training decides what each one handles."
+            }
+          ],
+          "visuals": [
+            "0.0s The block divides into tiles labelled experts, with a gate in front",
+            "5.6s One token lights two experts; the next token lights two different ones; the rest stay dim",
+            "13.0s Labels 'Law?' and 'Maths?' stick to tiles, then fall off"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Experts",
+            "Gate"
+          ],
+          "composition": "",
+          "purpose": "Introduce Mixture of Experts and correct the idea that experts are subjects",
+          "assumes": [
+            "in a standard model every weight works on every token"
+          ],
+          "establishes": [
+            "a Mixture of Experts model splits weights into experts",
+            "a gate switches on a few experts per token",
+            "training, not people, decides what each expert handles"
+          ],
+          "link": "Both breakthroughs meet in the lit territory, which gets its name next.",
+          "keep": [
+            "Different tokens light different experts while the rest stay dim",
+            "Subject labels appear, then fall away"
+          ],
+          "thumb": 0.3384615384615384,
+          "beats": [
+            [
+              0,
+              "The block divides into tiles labelled experts, with a gate in front",
+              {
+                "part": "pimm7ph",
+                "attend": "experts"
+              }
+            ],
+            [
+              5.6,
+              "One token lights two experts; the next token lights two different ones; the rest stay dim",
+              {
+                "part": "p03l60s",
+                "attend": "experts"
+              }
+            ],
+            [
+              13,
+              "Labels 'Law?' and 'Maths?' stick to tiles, then fall off",
+              {
+                "part": "pgz7p0x",
+                "attend": "experts"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Experts",
+              {
+                "part": "pimm7ph"
+              }
+            ],
+            [
+              5.6,
+              "Gate",
+              {
+                "part": "p03l60s"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "deepseek-named",
+          "title": "The lit territory named",
+          "short": "DeepSeek",
+          "start": 585.5,
+          "end": 601,
+          "category": "territory",
+          "chapter": "breakthroughs",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ptke1zd",
+              "say": "Now that glowing territory from the start gets its name."
+            },
+            {
+              "id": "phib3b1",
+              "say": "It's DeepSeek, a lab in Hangzhou backed by the hedge fund High-Flyer."
+            },
+            {
+              "id": "paryg2b",
+              "say": "Its question was what if a top model didn't need a top budget?"
+            }
+          ],
+          "visuals": [
+            "0.0s The territory that lit up in the first scene, on the owned side",
+            "4.4s Its name is stamped and the amber line connects beneath it",
+            "9.7s Its question is stamped, aimed back toward the rented giants"
+          ],
+          "motion": [],
+          "onScreen": [
+            "DeepSeek · Hangzhou · backed by High-Flyer",
+            "Top model, small budget?"
+          ],
+          "composition": "",
+          "purpose": "Name the territory planted in the first scene and give its question",
+          "assumes": [
+            "the unnamed lit territory from the first scene"
+          ],
+          "establishes": [
+            "the lab is DeepSeek, in Hangzhou, backed by the hedge fund High-Flyer",
+            "its question: a top model without a top budget"
+          ],
+          "link": "Its base model shows Mixture of Experts with real numbers.",
+          "keep": [
+            "It is visibly the same territory that lit up in the first scene",
+            "It sits on the owned side"
+          ],
+          "thumb": 0.34838709677419355,
+          "beats": [
+            [
+              0,
+              "The territory that lit up in the first scene, on the owned side",
+              {
+                "part": "ptke1zd",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              4.4,
+              "Its name is stamped and the amber line connects beneath it",
+              {
+                "part": "phib3b1",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              9.7,
+              "Its question is stamped, aimed back toward the rented giants",
+              {
+                "part": "paryg2b",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "type": [
+            [
+              4.4,
+              "DeepSeek · Hangzhou · backed by High-Flyer",
+              {
+                "part": "phib3b1"
+              }
+            ],
+            [
+              9.7,
+              "Top model, small budget?",
+              {
+                "part": "paryg2b"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "eighteen-tiles",
+          "title": "One tile in eighteen",
+          "short": "1 in 18",
+          "start": 601,
+          "end": 627,
+          "category": "numbers",
+          "chapter": "breakthroughs",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pseaa3k",
+              "say": "Its base model, DeepSeek V3, holds 671 billion weights, split into experts."
+            },
+            {
+              "id": "p1e93d5",
+              "say": "Cut them into eighteen equal tiles, and ask how many fire on each token."
+            },
+            {
+              "id": "p828pg6",
+              "pause": "18 dim tiles beside three choices: all 18, half, just one",
+              "reason": "predict",
+              "seconds": 2.5
+            },
+            {
+              "id": "pnsh7gh",
+              "say": "Just one tile, about 37 billion weights."
+            },
+            {
+              "id": "pu8p58j",
+              "say": "You still need memory for all 671 billion, but each token costs about as much work as a 37 billion model."
+            }
+          ],
+          "visuals": [
+            "0.0s A grid of 18 equal tiles labelled 671 billion weights",
+            "5.2s Three choices beside the dim grid: all 18, half, just one",
+            "13.9s A token passes the gate and exactly one tile lights green; 17 stay dim",
+            "16.9s Two measures side by side: memory holds all 18 tiles, work per token is one tile"
+          ],
+          "motion": [],
+          "onScreen": [
+            "DeepSeek V3 · 671B weights",
+            "All 18? · Half? · Just 1?",
+            "37B active per token · Source: DeepSeek-V3 technical report",
+            "Memory: 671B · Work per token: 37B"
+          ],
+          "composition": "",
+          "purpose": "Make DeepSeek V3's ratio of active to total weights visible and predictable",
+          "assumes": [
+            "a gate switches on a few experts per token"
+          ],
+          "establishes": [
+            "DeepSeek V3 holds 671 billion weights",
+            "about 37 billion, one eighteenth, work on each token",
+            "memory must hold all 671 billion; the work per token is that of a 37 billion model"
+          ],
+          "link": "On top of that efficient base, DeepSeek built a thinking model.",
+          "keep": [
+            "Exactly 18 equal tiles, exactly one lit",
+            "Every tile stays dim through the pause",
+            "Memory and work per token are shown as two separate measures"
+          ],
+          "thumb": 0.573076923076923,
+          "beats": [
+            [
+              0,
+              "A grid of 18 equal tiles labelled 671 billion weights",
+              {
+                "part": "pseaa3k",
+                "attend": "experts"
+              }
+            ],
+            [
+              5.2,
+              "Three choices beside the dim grid: all 18, half, just one",
+              {
+                "part": "p1e93d5",
+                "attend": "experts"
+              }
+            ],
+            [
+              13.9,
+              "A token passes the gate and exactly one tile lights green; 17 stay dim",
+              {
+                "part": "pnsh7gh",
+                "attend": "experts"
+              }
+            ],
+            [
+              16.9,
+              "Two measures side by side: memory holds all 18 tiles, work per token is one tile",
+              {
+                "part": "pu8p58j",
+                "attend": "weights"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "DeepSeek V3 · 671B weights",
+              {
+                "part": "pseaa3k"
+              }
+            ],
+            [
+              5.2,
+              "All 18? · Half? · Just 1?",
+              {
+                "part": "p1e93d5"
+              }
+            ],
+            [
+              13.9,
+              "37B active per token · Source: DeepSeek-V3 technical report",
+              {
+                "part": "pnsh7gh"
+              }
+            ],
+            [
+              16.9,
+              "Memory: 671B · Work per token: 37B",
+              {
+                "part": "pu8p58j"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "r1",
+          "title": "DeepSeek R1",
+          "short": "R1",
+          "start": 627,
+          "end": 641,
+          "category": "territory",
+          "chapter": "breakthroughs",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "przynpn",
+              "say": "In January 2025, DeepSeek built a thinking model on V3, called R1."
+            },
+            {
+              "id": "p1xjthj",
+              "say": "On maths and coding tests it rivalled OpenAI's o1, and its weights came out under the open-source MIT license."
+            }
+          ],
+          "visuals": [
+            "0.0s The 18-tile V3 joins the working-steps module to form R1 on DeepSeek's territory",
+            "5.4s R1 beside o1 on maths and coding; an MIT license stamp on R1's weights"
+          ],
+          "motion": [],
+          "onScreen": [
+            "DeepSeek R1 · Jan 2025",
+            "Open weights · MIT license · Source: DeepSeek-R1 report"
+          ],
+          "composition": "",
+          "purpose": "Combine both breakthroughs into R1",
+          "assumes": [
+            "thinking models",
+            "DeepSeek V3's Mixture of Experts design"
+          ],
+          "establishes": [
+            "in January 2025 DeepSeek built the thinking model R1 on V3",
+            "R1 rivalled OpenAI's o1 on maths and coding tests, with weights under the MIT license"
+          ],
+          "link": "Then came the number that moved the market.",
+          "keep": [
+            "R1 is shown built from V3 plus thinking steps",
+            "R1 sits on the owned side"
+          ],
+          "thumb": 0.4571428571428572,
+          "beats": [
+            [
+              0,
+              "The 18-tile V3 joins the working-steps module to form R1 on DeepSeek's territory",
+              {
+                "part": "przynpn",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              5.4,
+              "R1 beside o1 on maths and coding; an MIT license stamp on R1's weights",
+              {
+                "part": "p1xjthj",
+                "attend": "license"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "DeepSeek R1 · Jan 2025",
+              {
+                "part": "przynpn"
+              }
+            ],
+            [
+              5.4,
+              "Open weights · MIT license · Source: DeepSeek-R1 report",
+              {
+                "part": "p1xjthj"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "why-nvidia",
+          "title": "5.6 million and the Nvidia drop",
+          "short": "$5.6M",
+          "start": 641,
+          "end": 665,
+          "category": "numbers",
+          "chapter": "breakthroughs",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pljp54i",
+              "say": "The number everyone quoted came from DeepSeek's V3 report, about 5.6 million dollars of chip time."
+            },
+            {
+              "id": "p9lts9o",
+              "say": "OpenAI's chief executive had said training GPT-4 cost more than 100 million."
+            },
+            {
+              "id": "pny37d8",
+              "say": "Nvidia sells the chips those training runs use, so investors worried top models would need far fewer of them."
+            },
+            {
+              "id": "pbsvuhg",
+              "say": "That worry drove Nvidia's 590 billion dollar day."
+            }
+          ],
+          "visuals": [
+            "0.0s A small bar for DeepSeek V3",
+            "7.0s A towering bar for GPT-4 on the same scale",
+            "12.2s Chips beneath the territories link back to Nvidia",
+            "20.5s Nvidia's value from the first scene drops again"
+          ],
+          "motion": [],
+          "onScreen": [
+            "DeepSeek V3: ≈ $5.6M · Source: DeepSeek-V3 technical report",
+            "GPT-4: > $100M · Source: Sam Altman, 2023",
+            "27 Jan 2025 · Nvidia −$590B"
+          ],
+          "composition": "",
+          "purpose": "Connect the reported training cost to Nvidia's drop",
+          "assumes": [
+            "Nvidia's one-day drop",
+            "Nvidia sells the chips that train AI"
+          ],
+          "establishes": [
+            "DeepSeek reported about 5.6 million dollars of chip time to train V3",
+            "OpenAI's chief executive said GPT-4 cost over 100 million",
+            "investors worried top models would need far fewer chips"
+          ],
+          "link": "Next, what the small bar actually measured.",
+          "keep": [
+            "Both bars share one scale",
+            "The small bar is labelled V3, not R1",
+            "It is the same Nvidia value as in the first scene"
+          ],
+          "thumb": 0.5499999999999999,
+          "beats": [
+            [
+              0,
+              "A small bar for DeepSeek V3",
+              {
+                "part": "pljp54i",
+                "attend": "cost-bars"
+              }
+            ],
+            [
+              7,
+              "A towering bar for GPT-4 on the same scale",
+              {
+                "part": "p9lts9o",
+                "attend": "cost-bars"
+              }
+            ],
+            [
+              12.2,
+              "Chips beneath the territories link back to Nvidia",
+              {
+                "part": "pny37d8",
+                "attend": "chips"
+              }
+            ],
+            [
+              20.5,
+              "Nvidia's value from the first scene drops again",
+              {
+                "part": "pbsvuhg",
+                "attend": "nvidia-value"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "DeepSeek V3: ≈ $5.6M · Source: DeepSeek-V3 technical report",
+              {
+                "part": "pljp54i"
+              }
+            ],
+            [
+              7,
+              "GPT-4: > $100M · Source: Sam Altman, 2023",
+              {
+                "part": "p9lts9o"
+              }
+            ],
+            [
+              20.5,
+              "27 Jan 2025 · Nvidia −$590B",
+              {
+                "part": "pbsvuhg"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "receipt",
+          "title": "What the 5.6 million covered",
+          "short": "Receipt",
+          "start": 665,
+          "end": 690.5,
+          "category": "myth",
+          "chapter": "breakthroughs",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pxjkqys",
+              "say": "But those two bars weren't a fair match."
+            },
+            {
+              "id": "p8yytzq",
+              "say": "DeepSeek's own report says the 5.6 million covered only V3's final training run, 2.788 million chip-hours at two dollars an hour."
+            },
+            {
+              "id": "pj7b3dh",
+              "say": "It left out earlier research, failed experiments, the hardware, and the training that made R1."
+            },
+            {
+              "id": "p8wlhxk",
+              "say": "The efficiency was real, but that figure was the final lap, not the whole race."
+            }
+          ],
+          "visuals": [
+            "0.0s The two bars held side by side",
+            "3.5s The small bar opens to its arithmetic",
+            "12.5s Larger outlined blocks with no amounts surround it: research, failed experiments, hardware, R1 training",
+            "19.0s The small bar is labelled final run only"
+          ],
+          "motion": [],
+          "onScreen": [
+            "2.788M H800 chip-hours × $2/hr ≈ $5.6M · Source: DeepSeek-V3 technical report",
+            "Final run only"
+          ],
+          "composition": "",
+          "purpose": "Show what the headline figure measured and what it left out",
+          "assumes": [
+            "the 5.6 million and 100 million bars"
+          ],
+          "establishes": [
+            "5.6 million covered only V3's final run: 2.788 million chip-hours at two dollars an hour",
+            "it excluded earlier research, failed experiments, hardware and R1's training"
+          ],
+          "link": "With the cost understood, DeepSeek's territory gets its strength and catch.",
+          "keep": [
+            "The excluded costs have no invented dollar sizes",
+            "The arithmetic is readable"
+          ],
+          "thumb": 0.5294117647058824,
+          "beats": [
+            [
+              0,
+              "The two bars held side by side",
+              {
+                "part": "pxjkqys",
+                "attend": "cost-bars"
+              }
+            ],
+            [
+              3.5,
+              "The small bar opens to its arithmetic",
+              {
+                "part": "p8yytzq",
+                "attend": "cost-bars"
+              }
+            ],
+            [
+              12.5,
+              "Larger outlined blocks with no amounts surround it: research, failed experiments, hardware, R1 training",
+              {
+                "part": "pj7b3dh",
+                "attend": "cost-bars"
+              }
+            ],
+            [
+              19,
+              "The small bar is labelled final run only",
+              {
+                "part": "p8wlhxk",
+                "attend": "cost-bars"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3.5,
+              "2.788M H800 chip-hours × $2/hr ≈ $5.6M · Source: DeepSeek-V3 technical report",
+              {
+                "part": "p8yytzq"
+              }
+            ],
+            [
+              19,
+              "Final run only",
+              {
+                "part": "p8wlhxk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "deepseek-badges",
+          "title": "DeepSeek's strength and catch",
+          "short": "DeepSeek",
+          "start": 690.5,
+          "end": 707,
+          "category": "territory",
+          "chapter": "breakthroughs",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p3hnrm8",
+              "say": "DeepSeek's strength is top-tier reasoning at low cost."
+            },
+            {
+              "id": "p2hp55n",
+              "say": "Its catch is DeepSeek's own app, which follows Chinese content rules and stores chats in China."
+            },
+            {
+              "id": "pwyjekp",
+              "say": "Because the weights are open, you can run them with a host you trust."
+            }
+          ],
+          "visuals": [
+            "0.0s A strength badge stamps on DeepSeek's territory",
+            "3.5s A catch badge attaches to DeepSeek's app",
+            "10.4s The weights move apart from the app to a trusted host"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Strength: cheap top-tier reasoning",
+            "Catch: the app (data in China, content rules)",
+            "Weights: run where you trust"
+          ],
+          "composition": "",
+          "purpose": "Stamp DeepSeek's strength and catch, separating the app from the weights",
+          "assumes": [
+            "R1's weights are open"
+          ],
+          "establishes": [
+            "strength: top reasoning at low cost",
+            "catch: DeepSeek's own app follows Chinese content rules and stores chats in China",
+            "the open weights can run with a host you trust"
+          ],
+          "link": "Three more Chinese labs joined DeepSeek on the owned side.",
+          "keep": [
+            "The app's catch and the downloadable weights are shown apart"
+          ],
+          "thumb": 0.2727272727272727,
+          "beats": [
+            [
+              0,
+              "A strength badge stamps on DeepSeek's territory",
+              {
+                "part": "p3hnrm8",
+                "attend": "territory"
+              }
+            ],
+            [
+              3.5,
+              "A catch badge attaches to DeepSeek's app",
+              {
+                "part": "p2hp55n",
+                "attend": "app"
+              }
+            ],
+            [
+              10.4,
+              "The weights move apart from the app to a trusted host",
+              {
+                "part": "pwyjekp",
+                "attend": "weights"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Strength: cheap top-tier reasoning",
+              {
+                "part": "p3hnrm8"
+              }
+            ],
+            [
+              3.5,
+              "Catch: the app (data in China, content rules)",
+              {
+                "part": "p2hp55n"
+              }
+            ],
+            [
+              10.4,
+              "Weights: run where you trust",
+              {
+                "part": "pwyjekp"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "chinese-wave",
+          "title": "Qwen, Kimi, GLM",
+          "short": "China wave",
+          "start": 707,
+          "end": 728,
+          "category": "territory",
+          "chapter": "breakthroughs",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pvk3d2x",
+              "say": "DeepSeek wasn't alone on the owned side."
+            },
+            {
+              "id": "p2uj6wd",
+              "say": "Alibaba's Qwen comes in dozens of sizes and is among the most popular bases for builders."
+            },
+            {
+              "id": "pt8vfv0",
+              "say": "Moonshot AI's Kimi is known for long documents, and Zhipu's GLM for coding and tool use."
+            },
+            {
+              "id": "pa68x9q",
+              "say": "Their own hosted apps follow the same Chinese rules."
+            }
+          ],
+          "visuals": [
+            "0.0s Three new territories light beside DeepSeek as the amber line branches into each",
+            "3.1s Qwen's mark stamps on its territory",
+            "10.1s Kimi's and GLM's marks stamp on theirs",
+            "17.1s One shared badge on the three apps"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Qwen (Alibaba): many sizes",
+            "Kimi (Moonshot AI): long documents · GLM (Zhipu): coding & tools",
+            "Hosted apps: Chinese content & data rules"
+          ],
+          "composition": "",
+          "purpose": "Place the other major Chinese open-weight families",
+          "assumes": [
+            "DeepSeek's open weights"
+          ],
+          "establishes": [
+            "Alibaba's Qwen: many sizes, a popular base",
+            "Moonshot AI's Kimi: long documents",
+            "Zhipu's GLM: coding and tool use",
+            "their hosted apps follow Chinese rules"
+          ],
+          "link": "Rented or owned, every model on the map shares one limit, shown next.",
+          "keep": [
+            "All three sit on the owned side on the amber line"
+          ],
+          "thumb": 0.5285714285714286,
+          "beats": [
+            [
+              0,
+              "Three new territories light beside DeepSeek as the amber line branches into each",
+              {
+                "part": "pvk3d2x",
+                "attend": "territory"
+              }
+            ],
+            [
+              3.1,
+              "Qwen's mark stamps on its territory",
+              {
+                "part": "p2uj6wd",
+                "attend": "territory"
+              }
+            ],
+            [
+              10.1,
+              "Kimi's and GLM's marks stamp on theirs",
+              {
+                "part": "pt8vfv0",
+                "attend": "territory"
+              }
+            ],
+            [
+              17.1,
+              "One shared badge on the three apps",
+              {
+                "part": "pa68x9q",
+                "attend": "app"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3.1,
+              "Qwen (Alibaba): many sizes",
+              {
+                "part": "p2uj6wd"
+              }
+            ],
+            [
+              10.1,
+              "Kimi (Moonshot AI): long documents · GLM (Zhipu): coding & tools",
+              {
+                "part": "pt8vfv0"
+              }
+            ],
+            [
+              17.1,
+              "Hosted apps: Chinese content & data rules",
+              {
+                "part": "pa68x9q"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "blind-spot",
+          "title": "The blind spot",
+          "short": "Cutoff",
+          "start": 728,
+          "end": 743.5,
+          "category": "mechanism",
+          "chapter": "beyond",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pvatqds",
+              "say": "Rented or owned, every model shares one blind spot, because its knowledge stops where its training data ended."
+            },
+            {
+              "id": "pqu1obu",
+              "say": "Ask a bare model about this morning's news and it may guess, or confidently make something up."
+            }
+          ],
+          "visuals": [
+            "0.0s A bare model behind a wall marked training cutoff",
+            "8.0s A question about today's news bounces off the wall and comes back tagged as a guess"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Training cutoff"
+          ],
+          "composition": "",
+          "purpose": "Show that a bare model knows nothing after its training ended",
+          "assumes": [
+            "models learn from their training text"
+          ],
+          "establishes": [
+            "a model's knowledge stops where its training data ended",
+            "asked about recent news, it may guess or make things up"
+          ],
+          "link": "An answer engine gets around that wall, next.",
+          "keep": [
+            "The wall stands between the model and today"
+          ],
+          "thumb": 0.5806451612903226,
+          "beats": [
+            [
+              0,
+              "A bare model behind a wall marked training cutoff",
+              {
+                "part": "pvatqds",
+                "attend": "model"
+              }
+            ],
+            [
+              8,
+              "A question about today's news bounces off the wall and comes back tagged as a guess",
+              {
+                "part": "pqu1obu",
+                "attend": "model"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Training cutoff",
+              {
+                "part": "pvatqds"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "perplexity",
+          "title": "Perplexity: search first",
+          "short": "Perplexity",
+          "start": 743.5,
+          "end": 773.5,
+          "category": "territory",
+          "chapter": "beyond",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "po4o8q2",
+              "say": "Perplexity was built around that gap, as an answer engine running models from OpenAI, Anthropic and others."
+            },
+            {
+              "id": "pg2xeps",
+              "say": "It searches the web first, drops the best pages into the model's context window, and answers with numbered sources."
+            },
+            {
+              "id": "prb2xmb",
+              "say": "ChatGPT, Claude and Gemini now offer search modes that work the same way."
+            },
+            {
+              "id": "pqhcjjn",
+              "say": "Its strength is current facts you can check, but a link shows where to check, not that the summary is right."
+            }
+          ],
+          "visuals": [
+            "0.0s Perplexity's territory draws across the cutoff wall, linked to models from OpenAI and Anthropic",
+            "7.3s Web pages enter the context window, then a cited answer is written",
+            "15.4s Search switches light inside ChatGPT, Claude and Gemini",
+            "21.0s Strength and catch badges stamp on Perplexity's territory"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Perplexity: answer engine",
+            "[1] [2] [3]",
+            "Strength: sourced current facts · Catch: check the link"
+          ],
+          "composition": "",
+          "purpose": "Show how an answer engine searches into the context window, with its strength and catch",
+          "assumes": [
+            "the context window",
+            "the training cutoff"
+          ],
+          "establishes": [
+            "Perplexity is an answer engine running models from OpenAI, Anthropic and others",
+            "it searches first, puts pages in the context window and cites them",
+            "major chatbots now have search modes",
+            "strength: sourced current facts; catch: a link is not a guarantee"
+          ],
+          "link": "Everything so far writes text; the next scene goes beyond it.",
+          "keep": [
+            "Pages enter the context window before the answer is written",
+            "It is the same context window as in Gemini's scenes"
+          ],
+          "thumb": 0.5466666666666666,
+          "beats": [
+            [
+              0,
+              "Perplexity's territory draws across the cutoff wall, linked to models from OpenAI and Anthropic",
+              {
+                "part": "po4o8q2",
+                "attend": "territory"
+              }
+            ],
+            [
+              7.3,
+              "Web pages enter the context window, then a cited answer is written",
+              {
+                "part": "pg2xeps",
+                "attend": "context-window"
+              }
+            ],
+            [
+              15.4,
+              "Search switches light inside ChatGPT, Claude and Gemini",
+              {
+                "part": "prb2xmb",
+                "attend": "app"
+              }
+            ],
+            [
+              21,
+              "Strength and catch badges stamp on Perplexity's territory",
+              {
+                "part": "pqhcjjn",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Perplexity: answer engine",
+              {
+                "part": "po4o8q2"
+              }
+            ],
+            [
+              7.3,
+              "[1] [2] [3]",
+              {
+                "part": "pg2xeps"
+              }
+            ],
+            [
+              21,
+              "Strength: sourced current facts · Catch: check the link",
+              {
+                "part": "pqhcjjn"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "beyond-text",
+          "title": "Images, video, voice, music",
+          "short": "Media",
+          "start": 773.5,
+          "end": 809.5,
+          "category": "territory",
+          "chapter": "beyond",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p12epmz",
+              "say": "The same race runs beyond text, in images, video, voice and music."
+            },
+            {
+              "id": "peigyvt",
+              "say": "Most image and video generators start from random noise and clean it up step by step, which is called diffusion."
+            },
+            {
+              "id": "phxxesn",
+              "say": "Midjourney set the bar for images, and Google's Veo makes video with its own sound."
+            },
+            {
+              "id": "pn1838x",
+              "pause": "a Veo clip plays with its own sound, narrator silent",
+              "reason": "observe",
+              "seconds": 2.5
+            },
+            {
+              "id": "pgafmy0",
+              "say": "ElevenLabs turns text into natural speech, and Suno writes whole songs, vocals included."
+            },
+            {
+              "id": "pi915nz",
+              "pause": "a Suno song excerpt plays, then fades under",
+              "reason": "observe",
+              "seconds": 3
+            },
+            {
+              "id": "pfa8l0t",
+              "say": "Many of the newest combine diffusion with that same 2017 Transformer."
+            }
+          ],
+          "visuals": [
+            "0.0s Four regions draw: images, video, voice, music",
+            "5.1s A frame of noise clears in steps into a picture",
+            "13.7s Midjourney marks the images region; a Veo clip begins in the video region",
+            "20.1s The Veo clip plays",
+            "22.7s A speech waveform in the voice region, then a song waveform in the music region",
+            "31.3s The amber line branches into all four regions"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Diffusion: noise refined step by step",
+            "Images: Midjourney · Video: Google Veo",
+            "Voice: ElevenLabs · Music: Suno"
+          ],
+          "composition": "",
+          "purpose": "Place the media regions, show diffusion and tie them to the Transformer",
+          "assumes": [
+            "text models predict one token at a time"
+          ],
+          "establishes": [
+            "most image and video generators refine noise step by step, called diffusion",
+            "leaders: Midjourney, Google Veo, ElevenLabs, Suno",
+            "many of the newest generators combine diffusion with the Transformer"
+          ],
+          "link": "With the last regions placed, the whole map can be read at once.",
+          "keep": [
+            "Narration is silent during both clips",
+            "The noise clears in visible steps",
+            "The amber line reaches all four regions"
+          ],
+          "thumb": 0.5861111111111111,
+          "beats": [
+            [
+              0,
+              "Four regions draw: images, video, voice, music",
+              {
+                "part": "p12epmz",
+                "attend": "map"
+              }
+            ],
+            [
+              5.1,
+              "A frame of noise clears in steps into a picture",
+              {
+                "part": "peigyvt",
+                "attend": "model"
+              }
+            ],
+            [
+              13.7,
+              "Midjourney marks the images region; a Veo clip begins in the video region",
+              {
+                "part": "phxxesn",
+                "attend": "territory"
+              }
+            ],
+            [
+              20.1,
+              "The Veo clip plays",
+              {
+                "part": "pn1838x",
+                "attend": "territory"
+              }
+            ],
+            [
+              22.7,
+              "A speech waveform in the voice region, then a song waveform in the music region",
+              {
+                "part": "pgafmy0",
+                "attend": "territory"
+              }
+            ],
+            [
+              31.3,
+              "The amber line branches into all four regions",
+              {
+                "part": "pfa8l0t",
+                "attend": "transformer-root"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              20.1,
+              "The Veo clip's own generated sound",
+              {
+                "part": "pn1838x"
+              }
+            ],
+            [
+              28.2,
+              "Suno song excerpt with vocals, fading under at the end",
+              {
+                "part": "pi915nz"
+              }
+            ]
+          ],
+          "type": [
+            [
+              5.1,
+              "Diffusion: noise refined step by step",
+              {
+                "part": "peigyvt"
+              }
+            ],
+            [
+              13.7,
+              "Images: Midjourney · Video: Google Veo",
+              {
+                "part": "phxxesn"
+              }
+            ],
+            [
+              22.7,
+              "Voice: ElevenLabs · Music: Suno",
+              {
+                "part": "pgafmy0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "whole-map",
+          "title": "The whole map",
+          "short": "Map",
+          "start": 809.5,
+          "end": 833.5,
+          "category": "payoff",
+          "chapter": "router",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pj77j1f",
+              "say": "Put it all together, and that's the whole map."
+            },
+            {
+              "id": "pzzxu4t",
+              "say": "Rented flagships on one side, models you can own on the other, with open-weight outposts like Google's Gemma and OpenAI's gpt-oss near the border."
+            },
+            {
+              "id": "pmfn3j8",
+              "say": "Underneath runs one 2017 invention, with each lab asking a different question of the models before it."
+            },
+            {
+              "id": "pmcguig",
+              "pause": "the complete map held, the amber line glowing under every territory",
+              "reason": "observe",
+              "seconds": 2.5
+            }
+          ],
+          "visuals": [
+            "0.0s Every territory in view at once on both sides of the border",
+            "3.9s Outposts light near the border: Gemma by Google, gpt-oss by OpenAI, older Grok weights by xAI",
+            "14.1s The amber line pulses from the 2017 paper through each territory, lighting each question in turn",
+            "21.4s The complete map holds still"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Outposts: Gemma · gpt-oss · older Grok weights",
+            "2017 · Attention Is All You Need"
+          ],
+          "composition": "",
+          "purpose": "Reassemble the whole map with one root under every territory",
+          "assumes": [
+            "every territory placed so far"
+          ],
+          "establishes": [
+            "rented flagships and owned models on two sides of one border",
+            "small open-weight outposts from big rented makers, such as Gemma and gpt-oss",
+            "one 2017 invention under every lab, each asking a different question"
+          ],
+          "link": "Reading the map is half the job; choosing from it takes three questions.",
+          "keep": [
+            "Every territory placed in the video is visible",
+            "The rented and owned sides are told apart",
+            "The amber line connects every territory to the 2017 paper"
+          ],
+          "thumb": 0.6291666666666667,
+          "beats": [
+            [
+              0,
+              "Every territory in view at once on both sides of the border",
+              {
+                "part": "pj77j1f",
+                "attend": "map"
+              }
+            ],
+            [
+              3.9,
+              "Outposts light near the border: Gemma by Google, gpt-oss by OpenAI, older Grok weights by xAI",
+              {
+                "part": "pzzxu4t",
+                "attend": "territory"
+              }
+            ],
+            [
+              14.1,
+              "The amber line pulses from the 2017 paper through each territory, lighting each question in turn",
+              {
+                "part": "pmfn3j8",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              21.4,
+              "The complete map holds still",
+              {
+                "part": "pmcguig",
+                "attend": "map"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3.9,
+              "Outposts: Gemma · gpt-oss · older Grok weights",
+              {
+                "part": "pzzxu4t"
+              }
+            ],
+            [
+              14.1,
+              "2017 · Attention Is All You Need",
+              {
+                "part": "pmfn3j8"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "router-q1",
+          "title": "Question 1: must you own it?",
+          "short": "Own it?",
+          "start": 833.5,
+          "end": 868,
+          "category": "apply",
+          "chapter": "router",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pgfsij4",
+              "say": "To pick one for a job, ask three questions in order."
+            },
+            {
+              "id": "pkhyosr",
+              "say": "A law firm wants 300 pages of confidential contracts summarised, and the files must never leave its computers."
+            },
+            {
+              "id": "pqzh0p7",
+              "say": "Claude is the contract specialist, so is Claude the answer?"
+            },
+            {
+              "id": "p7bht6e",
+              "pause": "Claude held beside the unlit first gate, contracts waiting",
+              "reason": "predict",
+              "seconds": 2
+            },
+            {
+              "id": "pksusfw",
+              "say": "No, because the first question is whether your data must stay in-house, and rented Claude would send it out."
+            },
+            {
+              "id": "pzab9q4",
+              "say": "The firm needs an open-weight model like Llama, Mistral, DeepSeek or Qwen on its own hardware, license checked."
+            }
+          ],
+          "visuals": [
+            "0.0s The router appears with three numbered gates: own it, search, chat by task",
+            "4.7s A stack of confidential contracts marked must stay in-house",
+            "12.4s Claude, marked for contracts, waits beside gate 1",
+            "18.7s Gate 1 lights yes; the path to rented Claude is blocked",
+            "26.8s The contracts route to the own-it branch and its open-weight families"
+          ],
+          "motion": [],
+          "onScreen": [
+            "1. Own it? · 2. Search? · 3. Chat by task?",
+            "Own it: Llama · Mistral · DeepSeek · Qwen (check license)"
+          ],
+          "composition": "",
+          "purpose": "Introduce the three ordered questions and show why owning comes first",
+          "assumes": [
+            "Claude is strong at contracts",
+            "rented models send your text to the maker"
+          ],
+          "establishes": [
+            "ask three questions in order: own it, search, chat by task",
+            "if data must stay in-house, rented models are ruled out before task strength matters"
+          ],
+          "link": "If the data can travel, the next two questions decide.",
+          "keep": [
+            "Gate 1 stays unlit and the own-it branch hidden until after the pause",
+            "The gates keep their order: own, search, chat",
+            "Blocked Claude stays visible beside the gate"
+          ],
+          "thumb": 0.3884057971014493,
+          "beats": [
+            [
+              0,
+              "The router appears with three numbered gates: own it, search, chat by task",
+              {
+                "part": "pgfsij4",
+                "attend": "router"
+              }
+            ],
+            [
+              4.7,
+              "A stack of confidential contracts marked must stay in-house",
+              {
+                "part": "pkhyosr",
+                "attend": "router"
+              }
+            ],
+            [
+              12.4,
+              "Claude, marked for contracts, waits beside gate 1",
+              {
+                "part": "pqzh0p7",
+                "attend": "router"
+              }
+            ],
+            [
+              18.7,
+              "Gate 1 lights yes; the path to rented Claude is blocked",
+              {
+                "part": "pksusfw",
+                "attend": "router"
+              }
+            ],
+            [
+              26.8,
+              "The contracts route to the own-it branch and its open-weight families",
+              {
+                "part": "pzab9q4",
+                "attend": "router"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "1. Own it? · 2. Search? · 3. Chat by task?",
+              {
+                "part": "pgfsij4"
+              }
+            ],
+            [
+              26.8,
+              "Own it: Llama · Mistral · DeepSeek · Qwen (check license)",
+              {
+                "part": "pzab9q4"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "router-q2-q3",
+          "title": "Questions 2 and 3",
+          "short": "Search, chat",
+          "start": 868,
+          "end": 902.5,
+          "category": "apply",
+          "chapter": "router",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pxia9rm",
+              "say": "If the data can travel, ask whether you need current facts with sources."
+            },
+            {
+              "id": "piplkqe",
+              "say": "If so, use an answer engine or a search mode, and click the links."
+            },
+            {
+              "id": "p9axt0s",
+              "say": "Otherwise you're here to chat, and the task picks the model."
+            },
+            {
+              "id": "prvyv4o",
+              "say": "Claude for careful writing and code, Gemini for video and huge files, Copilot inside Office, Grok for live posts on X, ChatGPT for the rest."
+            },
+            {
+              "id": "przq6vk",
+              "say": "When the logic gets hard, switch on a thinking model."
+            },
+            {
+              "id": "pwx4l49",
+              "pause": "the complete router held still for reading and screenshots",
+              "reason": "read",
+              "seconds": 3
+            }
+          ],
+          "visuals": [
+            "0.0s Gate 2 lights",
+            "5.6s Gate 2 leads to Perplexity and chatbot search modes",
+            "11.6s Gate 3 opens into task rows",
+            "16.3s Five task rows fill, each pointing to one chat model",
+            "27.1s A thinking-model switch spans all five rows",
+            "31.4s The full router holds still"
+          ],
+          "motion": [],
+          "onScreen": [
+            "2. Search: Perplexity · chatbot search modes",
+            "Writing, code → Claude · Video, huge files → Gemini · Office → Copilot · Live X → Grok (verify) · Everything else → ChatGPT",
+            "Hard logic → thinking model"
+          ],
+          "composition": "",
+          "purpose": "Complete the router with search and task choices, and hold it",
+          "assumes": [
+            "each maker's strength",
+            "search modes and answer engines",
+            "thinking models"
+          ],
+          "establishes": [
+            "need current, sourced facts: answer engine or search mode",
+            "otherwise the task picks the chat model",
+            "hard logic: switch on a thinking model"
+          ],
+          "link": "A case the video hasn't shown tests the router and the border together.",
+          "keep": [
+            "Family names only, no version numbers",
+            "The gate order stays own, search, chat",
+            "The full router is still during the hold"
+          ],
+          "thumb": 0.5014492753623189,
+          "beats": [
+            [
+              0,
+              "Gate 2 lights",
+              {
+                "part": "pxia9rm",
+                "attend": "router"
+              }
+            ],
+            [
+              5.6,
+              "Gate 2 leads to Perplexity and chatbot search modes",
+              {
+                "part": "piplkqe",
+                "attend": "router"
+              }
+            ],
+            [
+              11.6,
+              "Gate 3 opens into task rows",
+              {
+                "part": "p9axt0s",
+                "attend": "router"
+              }
+            ],
+            [
+              16.3,
+              "Five task rows fill, each pointing to one chat model",
+              {
+                "part": "prvyv4o",
+                "attend": "router"
+              }
+            ],
+            [
+              27.1,
+              "A thinking-model switch spans all five rows",
+              {
+                "part": "przq6vk",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              31.4,
+              "The full router holds still",
+              {
+                "part": "pwx4l49",
+                "attend": "router"
+              }
+            ]
+          ],
+          "type": [
+            [
+              5.6,
+              "2. Search: Perplexity · chatbot search modes",
+              {
+                "part": "piplkqe"
+              }
+            ],
+            [
+              16.3,
+              "Writing, code → Claude · Video, huge files → Gemini · Office → Copilot · Live X → Grok (verify) · Everything else → ChatGPT",
+              {
+                "part": "prvyv4o"
+              }
+            ],
+            [
+              27.1,
+              "Hard logic → thinking model",
+              {
+                "part": "przq6vk"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "built-on-llama",
+          "title": "Test: 'Built on Llama'",
+          "short": "Test",
+          "start": 902.5,
+          "end": 931.5,
+          "category": "apply",
+          "chapter": "router",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p1gurou",
+              "say": "Now a case we haven't seen."
+            },
+            {
+              "id": "prnwt6i",
+              "say": "A startup launches a chatbot, and its website says 'Built on Llama'."
+            },
+            {
+              "id": "pgqzrcv",
+              "say": "Llama is open-weight, so do your chats stay private?"
+            },
+            {
+              "id": "p73vlbo",
+              "pause": "the startup's page held, with where the weights run still hidden",
+              "reason": "predict",
+              "seconds": 3
+            },
+            {
+              "id": "p8zzuw1",
+              "say": "Not because of Llama, since the startup runs the weights on its servers and your text travels there."
+            },
+            {
+              "id": "puhbrk6",
+              "say": "It's a new app on Meta's engine, owned by the startup but rented to you."
+            }
+          ],
+          "visuals": [
+            "2.6s A startup's page: 'AcmeChat: built on Llama'",
+            "7.8s An open-weight label on Llama",
+            "14.8s The page turns see-through: Llama's weights on the startup's servers, the user's text travelling out to them",
+            "22.5s Labels split app from model, and owned-by-startup from rented-to-you"
+          ],
+          "motion": [],
+          "onScreen": [
+            "AcmeChat: built on Llama",
+            "App: AcmeChat · Model: Meta's Llama · Owned by the startup, rented to you"
+          ],
+          "composition": "",
+          "purpose": "Have the viewer apply app versus model and rented versus owned to a case not shown before",
+          "assumes": [
+            "app versus model",
+            "open-weight weights can run on anyone's servers",
+            "rented means your text travels to whoever runs the weights"
+          ],
+          "establishes": [
+            "a chatbot 'built on Llama' is a new app on Meta's model",
+            "to its users it is rented, because the startup runs the weights"
+          ],
+          "link": "With the border and the router in hand, the close returns to the opening question.",
+          "keep": [
+            "Where the weights run stays hidden until after the pause",
+            "The user's text visibly travels out to the startup",
+            "App and model are labelled apart"
+          ],
+          "thumb": 0.5448275862068965,
+          "beats": [
+            [
+              2.6,
+              "A startup's page: 'AcmeChat: built on Llama'",
+              {
+                "part": "prnwt6i",
+                "attend": "app"
+              }
+            ],
+            [
+              7.8,
+              "An open-weight label on Llama",
+              {
+                "part": "pgqzrcv",
+                "attend": "weights"
+              }
+            ],
+            [
+              14.8,
+              "The page turns see-through: Llama's weights on the startup's servers, the user's text travelling out to them",
+              {
+                "part": "p8zzuw1",
+                "attend": "weights"
+              }
+            ],
+            [
+              22.5,
+              "Labels split app from model, and owned-by-startup from rented-to-you",
+              {
+                "part": "puhbrk6",
+                "attend": "app"
+              }
+            ]
+          ],
+          "type": [
+            [
+              2.6,
+              "AcmeChat: built on Llama",
+              {
+                "part": "prnwt6i"
+              }
+            ],
+            [
+              22.5,
+              "App: AcmeChat · Model: Meta's Llama · Owned by the startup, rented to you",
+              {
+                "part": "puhbrk6"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "close",
+          "title": "The names will change",
+          "short": "Close",
+          "start": 931.5,
+          "end": 956.5,
+          "category": "payoff",
+          "chapter": "router",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p4owbfr",
+              "say": "So how did one free model knock 590 billion dollars off Nvidia?"
+            },
+            {
+              "id": "ppfe1if",
+              "say": "Thinking and Mixture of Experts let an open-weight model rival the best on a bill that looked tiny, so investors doubted how many chips AI would need."
+            },
+            {
+              "id": "py4xeu8",
+              "say": "The names on this map will keep changing, but the three questions won't."
+            },
+            {
+              "id": "pcpxcdw",
+              "pause": "the complete map, the lit amber line and the three questions held with the discussion prompt",
+              "reason": "read",
+              "seconds": 2.5
+            }
+          ],
+          "visuals": [
+            "0.0s Nvidia's dropped value and DeepSeek's territory together on the map",
+            "5.2s On DeepSeek's territory, the thinking steps and the one lit tile glow, linked to the chips beneath",
+            "16.8s The three questions sit over the complete map, the amber line lit beneath",
+            "22.4s Final frame holds with the discussion prompt"
+          ],
+          "motion": [],
+          "onScreen": [
+            "1. Own it? · 2. Search? · 3. Chat by task?",
+            "Which model do you route to first?"
+          ],
+          "composition": "",
+          "purpose": "Answer the opening question with the cause built, and end on the map and the questions",
+          "assumes": [
+            "thinking models and Mixture of Experts",
+            "the reported training cost",
+            "the three questions"
+          ],
+          "establishes": [
+            "the opening question answered: cheap-looking open-weight reasoning made investors doubt chip demand",
+            "names change; the three questions last"
+          ],
+          "link": "The video ends on the whole map with the three questions.",
+          "keep": [
+            "The complete map, the lit amber line and the three questions are in view together at the end",
+            "The discussion prompt is on screen only, never spoken"
+          ],
+          "thumb": 0.7120000000000001,
+          "beats": [
+            [
+              0,
+              "Nvidia's dropped value and DeepSeek's territory together on the map",
+              {
+                "part": "p4owbfr",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              5.2,
+              "On DeepSeek's territory, the thinking steps and the one lit tile glow, linked to the chips beneath",
+              {
+                "part": "ppfe1if",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              16.8,
+              "The three questions sit over the complete map, the amber line lit beneath",
+              {
+                "part": "py4xeu8",
+                "attend": "router"
+              }
+            ],
+            [
+              22.4,
+              "Final frame holds with the discussion prompt",
+              {
+                "part": "pcpxcdw",
+                "attend": "map"
+              }
+            ]
+          ],
+          "type": [
+            [
+              16.8,
+              "1. Own it? · 2. Search? · 3. Chat by task?",
+              {
+                "part": "py4xeu8"
+              }
+            ],
+            [
+              22.4,
+              "Which model do you route to first?",
+              {
+                "part": "pcpxcdw"
+              }
+            ]
+          ]
+        }
+      ],
+      "guidance": {
+        "prompt": 7,
+        "hash": "b247f4dda690",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "at": 1792242075737,
+        "cost": 2.011028
+      }
+    }
+  ]
+}

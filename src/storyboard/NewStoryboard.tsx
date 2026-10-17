@@ -4,6 +4,7 @@
 // the facts in from the description: its points come in marked as suggestions beside the creator's own, never in
 // their place. The planning runs in the API process, so it carries on if the page is closed or reloaded; the page
 // follows it and opens the storyboard when it is saved. Its mock is sketched only when the creator asks, in the Sketch tab.
+import { isMarkdownFile, parseMarkdown } from './markdown-source.ts';
 import { show3d } from './features.ts';
 import { ArrowLeftRight, Check, Sparkles, X } from 'lucide-react';
 import { SettingsMenu, TopBar } from './AppChrome.tsx';
@@ -472,8 +473,20 @@ export default function NewStoryboardPage() {
 
   const handlePptFile = async (file: File) => {
     if (!file) return;
+    if (isMarkdownFile(file.name)) {
+      setPptError('');
+      try {
+        const presentation = parseMarkdown(await file.text(), file.name);
+        set({
+          presentation,
+          ...(draft.topic.trim().length < 8 && presentation.slides[0]?.title && { topic: presentation.slides[0].title }),
+        });
+        setSaid(`Attached document “${presentation.filename}” (${presentation.slideCount} section${presentation.slideCount === 1 ? '' : 's'}): the planner reads it whole.`);
+      } catch (e) { setPptError((e as Error).message); }
+      return;
+    }
     if (!/\.pptx$/i.test(file.name)) {
-      setPptError(tr('Please attach a modern PowerPoint presentation in .pptx format.'));
+      setPptError(tr('Please attach a PowerPoint presentation (.pptx) or a Markdown document (.md).'));
       return;
     }
     const MAX_PPTX_BYTES = 150 * 1024 * 1024; // 150 MB
@@ -513,7 +526,7 @@ export default function NewStoryboardPage() {
   const fillFromPresentation = () => {
     if (!draft.presentation) return;
     const p = draft.presentation;
-    const title = p.slides[0]?.title ?? p.filename.replace(/\.pptx$/i, '');
+    const title = p.slides[0]?.title ?? p.filename.replace(/\.(pptx|md|markdown)$/i, '');
     const overview = p.slides.slice(1, 5).map(s => s.title).filter(Boolean);
     const newTopic = draft.topic.trim().length >= 8 ? draft.topic : `${title}: ${overview.join(', ')}`;
     const slideBullets = p.slides.flatMap(s => s.bullets).filter(b => b.length > 8 && b.length < 140);
@@ -525,7 +538,7 @@ export default function NewStoryboardPage() {
       facts: [...cur.facts, ...factsToAdd.filter(f => !cur.facts.some(x => x.text === f.text))],
     }));
     set({ topic: newTopic });
-    setSaid(tr('Filled brief points from presentation slides.'));
+    setSaid(p.kind === 'markdown' ? tr('Filled brief points from the document.') : tr('Filled brief points from presentation slides.'));
   };
   const suggestions = ALL.reduce((n, s) => n + draft.points[s].filter(p => p.ai).length, 0);
   const settle = (keep: boolean) => setPoints(all => Object.fromEntries(ALL.map(s => [s, !all[s].some(p => p.ai) ? all[s] : keep ? all[s].map(({ ai: _, ...p }) => p) : all[s].filter(p => !p.ai)])) as Points);
@@ -595,7 +608,7 @@ export default function NewStoryboardPage() {
 
               {/* PowerPoint Presentation Attachment Area */}
               <div className="vfield">
-                <span className="field-label">{tr('PowerPoint presentation')}</span>
+                <span className="field-label">{tr('Source: presentation or document')}</span>
                 {!draft.presentation ? (
                   <div
                     className={`ppt-dropzone${pptDragging ? ' dragging' : ''}`}
@@ -605,7 +618,7 @@ export default function NewStoryboardPage() {
                     <input
                       type="file"
                       ref={fileInputRef}
-                      accept=".pptx"
+                      accept=".pptx,.md,.markdown"
                       style={{ display: 'none' }}
                       onChange={e => { const f = e.target.files?.[0]; if (f) void handlePptFile(f); }}
                     />
@@ -614,20 +627,20 @@ export default function NewStoryboardPage() {
                       className="btn-ppt-upload"
                       disabled={busy || uploadingPpt}
                       onClick={() => fileInputRef.current?.click()}>
-                      {uploadingPpt ? tr('Reading PowerPoint…') : tr('📊 Attach PowerPoint presentation (.pptx)')}
+                      {uploadingPpt ? tr('Reading PowerPoint…') : tr('📊 Attach PowerPoint (.pptx) or Markdown (.md)')}
                     </button>
-                    <span className="hint">{tr('Drop a .pptx slide deck here to base the video plan on its slides.')}</span>
+                    <span className="hint">{tr('Drop a .pptx slide deck or a .md document here to base the video plan on it.')}</span>
                     {pptError && <span className="error">{pptError}</span>}
                   </div>
                 ) : (
                   <div className="ppt-attached-card">
                     <div className="ppt-icon-col">
-                      <span className="ppt-badge">PPTX</span>
+                      <span className="ppt-badge">{draft.presentation.kind === 'markdown' ? 'MD' : 'PPTX'}</span>
                     </div>
                     <div className="ppt-info-col">
                       <div className="ppt-filename">{draft.presentation.filename}</div>
                       <div className="ppt-meta">
-                        {draft.presentation.slideCount} {tr('slides extracted')}
+                        {draft.presentation.slideCount} {draft.presentation.kind === 'markdown' ? tr('sections') : tr('slides extracted')}
                         {draft.presentation.slides[0]?.title && ` · “${draft.presentation.slides[0].title}”`}
                       </div>
                     </div>
@@ -638,7 +651,7 @@ export default function NewStoryboardPage() {
                         disabled={busy}
                         onClick={() => setShowSlidesModal(true)}
                         title={tr('Preview presentation slides')}>
-                        {tr('View slides')}
+                        {draft.presentation.kind === 'markdown' ? tr('View sections') : tr('View slides')}
                       </button>
                       <button
                         type="button"
@@ -646,7 +659,7 @@ export default function NewStoryboardPage() {
                         disabled={busy}
                         onClick={fillFromPresentation}
                         title={tr('Populate topic and points from slides')}>
-                        ✦ {tr('Use slides for brief')}
+                        ✦ {draft.presentation.kind === 'markdown' ? tr('Use document for brief') : tr('Use slides for brief')}
                       </button>
                       <button
                         type="button"
@@ -846,7 +859,7 @@ export default function NewStoryboardPage() {
           <div className="slides-modal" onClick={e => e.stopPropagation()}>
             <div className="slides-modal-head">
               <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--text)' }}>
-                📊 {draft.presentation.filename} ({draft.presentation.slideCount} {tr('slides extracted')})
+                📊 {draft.presentation.filename} ({draft.presentation.slideCount} {draft.presentation.kind === 'markdown' ? tr('sections') : tr('slides extracted')})
               </h3>
               <button type="button" className="chip-icon" onClick={() => setShowSlidesModal(false)} title={tr('Close')}><X className="glyph" /></button>
             </div>
@@ -866,6 +879,9 @@ export default function NewStoryboardPage() {
                     <ul className="slide-item-bullets">
                       {slide.bullets.map((b, idx) => <li key={idx}>{b}</li>)}
                     </ul>
+                  )}
+                  {draft.presentation!.kind === 'markdown' && !slide.bullets.length && slide.text && (
+                    <div className="slide-item-notes">{slide.text.length > 600 ? `${slide.text.slice(0, 600)}…` : slide.text}</div>
                   )}
                   {slide.notes && (
                     <div className="slide-item-notes">

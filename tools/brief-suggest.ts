@@ -2,6 +2,7 @@
 // is new to them, about them), the objective and the facts the plan must agree with. The creator's own points are
 // sent along and stay theirs: only new points come back, and the page adds them as suggestions to keep or drop.
 // Nothing is saved here; the brief is still the creator's to plan from.
+import { sourceHeading } from '../src/storyboard/markdown-source.ts';
 import { HOOK_KINDS, type BriefPoints, type BriefSuggestRequest, type BriefSuggestion, type HookSuggestRequest, type HookSuggestion, type SuggestedHook } from '../src/storyboard/api.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { MAX_BOARD_MINUTES, MAX_BRIEF_CHARS, MAX_TOPIC_CHARS } from '../src/storyboard/types.ts';
@@ -53,7 +54,7 @@ export function userPrompt(r: BriefSuggestRequest, earlier: { title: string; obj
   return [
     fromDeck(r) ? `WHAT THE VIDEO EXPLAINS: not described yet. ${TOPIC_TASK}` : `WHAT THE VIDEO EXPLAINS: ${r.topic.trim()}`,
     pictures && `THE PRESENTATION'S PICTURES: the ${pictures.count} pictures attached are its slides' pictures (${pictures.key}). Where a slide's words are few, its content is in its picture: read it there.`,
-    r.presentation && `ATTACHED POWERPOINT PRESENTATION ("${r.presentation.filename}", ${r.presentation.slideCount} slides):\n${r.presentation.summaryText}\n\nUse this presentation to formulate relevant audience points, prerequisites, new concepts, objective, and facts.`,
+    r.presentation && `${sourceHeading(r.presentation)}:\n${r.presentation.summaryText}\n\nUse this presentation to formulate relevant audience points, prerequisites, new concepts, objective, and facts.`,
     `AUDIENCE: ${r.audience?.trim() || 'not named: infer it from the description'}`,
     `LENGTH: ${r.minutes} minute${r.minutes === 1 ? '' : 's'}`,
     langPrompt,
@@ -190,7 +191,7 @@ export function hookPrompt(r: HookSuggestRequest) {
   const list = (items?: string[]) => items?.filter(x => x.trim()).slice(0, HOOK_POINTS).map(x => `- ${x.trim()}`).join('\n');
   return [
     `WHAT THE VIDEO EXPLAINS: ${r.topic.trim()}`,
-    r.presentation && `ATTACHED POWERPOINT PRESENTATION ("${r.presentation.filename}", ${r.presentation.slideCount} slides):\n${r.presentation.summaryText}`,
+    r.presentation && `${sourceHeading(r.presentation)}:\n${r.presentation.summaryText}`,
     `AUDIENCE: ${r.audience?.trim() || 'not named: infer it from the description'}${list(r.about) ? `\nAbout them:\n${list(r.about)}` : ''}`,
     list(r.objective) && `OBJECTIVE (what the viewer can do afterwards):\n${list(r.objective)}`,
     list(r.misconceptions) && `WHAT THEY GET WRONG:\n${list(r.misconceptions)}`,

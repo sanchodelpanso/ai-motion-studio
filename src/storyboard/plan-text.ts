@@ -1,4 +1,4 @@
-// A scene's plan, and a chapter's, as plain Markdown text to copy: what the Plan tab's selected scene shows, in the
+// A scene's plan, a chapter's, and the whole plan's, as plain Markdown text to copy: what the Plan tab's selected scene shows, in the
 // order it shows it (role, narration, what viewers see, on-screen text, must preserve), with the scene's open comments.
 import { COMMENT_SECTION_LABELS, durationOf, isPause, pad2, timecode, visualLine, type StoryboardDoc } from './types.ts';
 
@@ -41,4 +41,24 @@ export function chapterText(doc: StoryboardDoc, chapterId: string): string {
   const first = doc.scenes[indices[0]], end = doc.scenes[indices[indices.length - 1]].end;
   return [`# Chapter ${at + 1} · ${c.title}`, `${indices.length} scene${indices.length === 1 ? '' : 's'} · ${timecode(first.start)}–${timecode(end)} · ${(end - first.start).toFixed(1)} s`,
     ...indices.map(i => sceneText(doc, i, 2))].join('\n\n');
+}
+
+/** The whole plan as Markdown: the brief it was planned from, then every chapter's scenes in order. */
+export function planText(doc: StoryboardDoc): string {
+  const b = doc.brief, end = doc.scenes.at(-1)?.end ?? 0;
+  const out = [`# ${doc.title}`, `${doc.scenes.length} scene${doc.scenes.length === 1 ? '' : 's'} · ${timecode(0)}–${timecode(end)} · ${end.toFixed(1)} s`];
+  if (doc.lede) out.push(doc.lede);
+  if (b) out.push(['## Brief', `**Topic:** ${b.topic}`, `**Audience:** ${b.audience.name}${b.audience.notes ? ` (${b.audience.notes})` : ''}`,
+    b.objective && `**Afterwards the viewer can:** ${b.objective}`,
+    b.buildsOn?.length && `**Builds on:**\n${list(b.buildsOn)}`,
+    b.misconceptions?.length && `**Misconceptions:**\n${list(b.misconceptions)}`,
+    b.leaveOut?.length && `**Leave out:**\n${list(b.leaveOut)}`,
+    `**Length:** ${b.minutes} min`].filter(Boolean).join('\n\n'));
+  // Chapters in the order their scenes play; a scene with no chapter stands on its own.
+  const done = new Set<string>();
+  doc.scenes.forEach((s, i) => {
+    if (doc.chapters.some(c => c.id === s.chapter)) { if (!done.has(s.chapter)) { done.add(s.chapter); out.push(chapterText(doc, s.chapter).replace(/^(#+) /gm, '#$1 ')); } }
+    else out.push(sceneText(doc, i, 2));
+  });
+  return out.join('\n\n');
 }

@@ -7,6 +7,8 @@ import { planProblems } from './edit.ts';
 import Explanation from './Explanation.tsx';
 import PlanBrief from './PlanBrief.tsx';
 import { Change } from './ChangeView.tsx';
+import { planText } from './plan-text.ts';
+import { CopyButton } from './SelectedScenePlan.tsx';
 import { pad2, type StoryboardDoc } from './types.ts';
 
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -39,6 +41,7 @@ export default function PlanPanel({ doc, onRefresh, onSeek }: Props) {
     <section aria-labelledby="plan-h" className="plan">
       <div className="sec-head">
         <h2 className="sec" id="plan-h">{tr('Storyboard overview')}</h2>
+        {!!doc.scenes.length && <CopyButton label="Copy plan" tip="Copy the whole plan to the clipboard: the brief, then every chapter's scenes with their role, narration, what viewers see, on-screen text, must preserve and open comments" text={() => planText(doc)} />}
       </div>
       {!b && <p className="hint">{tr('This storyboard was not planned from a brief. Its scenes can still be edited by hand, and each edit is kept below.')}</p>}
 

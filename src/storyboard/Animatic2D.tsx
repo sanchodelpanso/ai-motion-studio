@@ -174,7 +174,10 @@ const stagingOf = (look: Look2D) => look.staging === 'free' ? tr('Staged anew in
 export function LookChip({ doc, open, onToggle, iconOnly }: { doc: StoryboardDoc; open: boolean; onToggle(): void; iconOnly?: boolean }) {
   const [seen, setSeen] = useState(false);
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
-  if (!look) return null;
+  if (!look) return <button type="button" className={`panel-toggle${iconOnly ? ' head-icon' : ''}`} aria-expanded={open} aria-controls="look-panel" onClick={onToggle}
+    title={tr('Choose a look for the whole video')} {...(iconOnly && { 'aria-label': tr('Choose a look for the whole video') })}>
+    <Palette />{!iconOnly && tr('No look yet')}
+  </button>;
   return <span className="look-chip" onMouseEnter={() => setSeen(true)} onFocus={() => setSeen(true)}>
     <button type="button" className={`panel-toggle${iconOnly ? ' head-icon' : ''}`} aria-expanded={open} aria-controls="look-panel" aria-describedby="look-chip-tip" onClick={onToggle}
       {...(iconOnly && { 'aria-label': `${tr('Look')}: ${look.name}${look.library ? ` ${look.library.version}` : ''}` })}>
@@ -193,7 +196,11 @@ export function LookChip({ doc, open, onToggle, iconOnly }: { doc: StoryboardDoc
 /** The Look side panel: the look the 2D is produced in, and producing the whole video in another one. */
 export function LookPanel({ doc, run, onChoose }: { doc: StoryboardDoc; run: Look2DRun; onChoose(): void }) {
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
-  if (!look) return null;
+  if (!look) return <div className="look-panel sections">
+    <p className="hint">{tr('Choose a look to draw every scene and connect its cuts. Its director stages, frames and composes every scene from the plan. Scenes tried in a look of their own keep it.')}</p>
+    <ProduceVideo doc={doc} run={run} />
+    <div className="actions"><button className="quiet" onClick={onChoose}>{tr('Or try looks on a few scenes first, in Look & style')}</button></div>
+  </div>;
   return <div className="look-panel sections">
     <div className="field-label">{tr('The video is in')}</div>
     <div className="look-panel-now">
@@ -222,15 +229,12 @@ export function AnimaticTechnical({ n, doc }: { n: number; doc: StoryboardDoc })
   </Section>;
 }
 
-/** Before the 2D has a look: choosing one to produce the whole video in, or trying a few first in Look & style. */
-export function ChooseLook({ doc, run, onChoose }: { doc: StoryboardDoc; run: Look2DRun; onChoose(): void }) {
-  return <div className="new-main sections animatic-overview">
-    <Section n={1} title="Look" tip="Choose a look to draw every scene and connect its cuts. Its director stages, frames and composes every scene from the plan."
-      aside={<span className="sec-meta">{tr('No 2D look yet')}</span>}>
-      <ProduceVideo doc={doc} run={run} />
-      <div className="actions"><button className="quiet" onClick={onChoose}>{tr('Or try looks on a few scenes first, in Look & style')}</button></div>
-    </Section>
-  </div>;
+/** Before the 2D has a look: a line over the workspace, as scenes can be tried in looks of their own meanwhile. */
+export function NoVideoLook({ onOpen }: { onOpen(): void }) {
+  return <p className="no-video-look hint" role="status">
+    <span>{tr('The video has no look yet. Try looks on a scene or its chapter with + beside the player; only those scenes change.')}</span>
+    <button type="button" className="quiet" onClick={onOpen}>{tr('Choose a look for the whole video…')}</button>
+  </p>;
 }
 
 /**
@@ -404,16 +408,16 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
     return () => { live = false; };
   }, [doc.id, scene.id, explore, job?.id]);
   const main = doc.looks2d?.find(l => l.id === doc.look2d), look = sceneLookOf(doc, scene.id);
-  if (!main || !look) return null;
+  if (!look) return <p className="brief-empty">{tr('This scene has no look yet: try one on it with + beside the player.')}</p>;
 
   const here = look.scenes[scene.id];
   // The scene before as the video plays it: drawn in its own look, which may be another.
   const prevLook = index > 0 ? sceneLookOf(doc, doc.scenes[index - 1].id) : undefined;
   const before = index > 0 ? prevLook?.scenes[doc.scenes[index - 1].id] : undefined, across = !!prevLook && prevLook.id !== look.id;
   // Looks a scene can be drawn in on its own: the board's canvas looks.
-  const choices = (doc.looks2d ?? []).filter(l => !l.graph && !!l.style.trim() || l.id === main.id);
+  const choices = (doc.looks2d ?? []).filter(l => !l.graph && !!l.style.trim() || l.id === main?.id);
   // A library look new to the video is tried from the + on the look rail beside the player.
-  const setLook = (value: string) => run2d(async () => { await look2dApi.sceneLook(doc.id, scene.id, value === main.id ? null : value); onRefresh(); });
+  const setLook = (value: string) => run2d(async () => { await look2dApi.sceneLook(doc.id, scene.id, value === main?.id ? null : value); onRefresh(); });
   const earlier = here ? earlierDrawings(here) : [];
   const back = Math.min(putBack, Math.max(0, earlier.length - 1));
   const run2d = async (work: () => Promise<unknown>) => {
@@ -446,10 +450,10 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
       {choices.length > 1 && <Cell label="Look" tip="The look this scene is drawn, played and exported in. Another of this video's 2D looks makes it a scene in a look of its own; a look from the library is tried on this scene with the + beside the player. Connecting it to the scenes around it makes each cut a move from one look into the other.">
         <select aria-label={`${tr('Look of scene')} ${pad2(index + 1)}`} value={look.id} disabled={!!job} onChange={e => setLook(e.target.value)}>
           <optgroup label={tr('This video\'s looks')}>
-            {choices.map(l => <option key={l.id} value={l.id}>{l.name}{l.library ? ` ${l.library.version}` : ''}{l.id === main.id ? tr(' (the video\'s look)') : ''}{l.scenes[scene.id] ? '' : tr(' · not drawn yet')}</option>)}
+            {choices.map(l => <option key={l.id} value={l.id}>{l.name}{l.library ? ` ${l.library.version}` : ''}{l.id === main?.id ? tr(' (the video\'s look)') : ''}{l.scenes[scene.id] ? '' : tr(' · not drawn yet')}</option>)}
           </optgroup>
         </select>
-        {look.id !== main.id && <p className="hint">{here ? tr('Drawn in its own look.') : tr('Not drawn in this look yet: it plays as the video\'s look has it until you draw it below.')}</p>}
+        {look.id !== main?.id && <p className="hint">{here ? tr('Drawn in its own look.') : tr('Not drawn in this look yet: it plays as the video\'s look has it until you draw it below.')}</p>}
       </Cell>}
       {!look.graph && <Cell label="Explore" tip="A few genuinely different ways to stage this scene, each free to picture its things its own way, drawn side by side. Using one makes it the scene's drawing; the rest of the video is unchanged.">
         {look.freeScenes?.includes(scene.id) && <Chips items={[tr('Pictures its things its own way')]} />}
@@ -989,7 +993,7 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
   // A beat open beside the video belongs to its scene: another scene closes it.
   useEffect(() => { setAside(a => a?.kind === 'beat' ? null : a); }, [scene.id]);
 
-  if (!look) return null;
+  if (!look) return <NoLookScene doc={doc} index={index} run={run} onReplace={onReplace} />;
   /** The scene drawn again in the look it plays in, from the rail: the drawing replaced is kept to put back. */
   /** Quick: one call, straight on the look's style; else staged by the director first where it has no staging. */
   const redraw = async (quick: boolean) => {
@@ -1023,7 +1027,7 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
   };
   const item = aside && aside.kind !== 'beat' && aside.kind !== 'try' ? DIRECTION_ITEMS.find(i => i.id === aside.kind) : undefined;
 
-  const asideBody = !aside ? null : aside.kind === 'try' ? <TryLookPanel doc={doc} index={index} run={run} />
+  const asideBody = !aside ? null : aside.kind === 'try' ? <TryLookPanel doc={doc} index={index} run={run} onReplace={onReplace} />
     : aside.kind === 'beat'
     ? <BeatPlan key={`${scene.id}-${aside.beat}`} doc={doc} index={index} beat={aside.beat} staging={x?.beats[aside.beat]} building={building} onBuild={onBuild} onPatch={onPatch} onComments={onComments} />
     : !x ? <p className="brief-empty">{tr('No visual direction has been written for this scene yet.')}</p>
@@ -1135,6 +1139,43 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
   </div>;
 }
 
+/**
+ * A scene with no look to play in, before the video has one: its title, and an empty frame beside the look rail, from
+ * whose + a look is tried on it or on its chapter.
+ */
+function NoLookScene({ doc, index, run, onReplace }: { doc: StoryboardDoc; index: number; run: Look2DRun; onReplace(doc: StoryboardDoc): void }) {
+  const [trying, setTrying] = useState(true);
+  const scene = doc.scenes[index], chapter = doc.chapters.findIndex(c => c.id === scene.chapter);
+  const meta = [doc.categories[scene.category]?.label, chapter >= 0 ? `${tr('Chapter')} ${chapter + 1} · ${doc.chapters[chapter].title}` : '', `${timecode(scene.start)}–${timecode(scene.end)}`, `${durationOf(scene).toFixed(1)} s`].filter(Boolean).join(' · ');
+  const drawing = run.jobs.some(j => j.scenes.includes(scene.id) && !j.done.includes(scene.id) && !j.failed.some(f => f.scene === scene.id));
+  return <div className="scene-review sections animatic-scene stage-layout" style={{ '--cat': doc.categories[scene.category]?.color } as CSSProperties}>
+    <div className="scene-review-head one-line">
+      <div className="scene-head-line" title={`${tr('Scene')} ${pad2(index + 1)} · ${scene.title}\n${meta}`}>
+        <h2><span className="scene-head-n" style={{ color: 'var(--cat, var(--cyan))' }}>{pad2(index + 1)}</span> {scene.title}</h2>
+        <span className="scene-meta">{meta}</span>
+      </div>
+    </div>
+    <div className="scene-stage with-rail">
+      <div className="stage-main"><div className="player scene-player"><div className="frame-row">
+        <LookRail doc={doc} index={index} jobs={run.jobs} onReplace={onReplace} trying={trying} onTry={() => setTrying(t => !t)} drawing={false} onRedraw={() => undefined} />
+        <div className="frame-fit"><div className="frame"><div className="frame-render">
+          {drawing ? <p role="status"><span className="scene-spinner" /> {tr('Drawing scene')} {pad2(index + 1)}…</p> : <>
+            <p>{tr('No look on this scene yet.')}</p>
+            {!trying && <button type="button" className="go" onClick={() => setTrying(true)}>{tr('Try a look…')}</button>}
+          </>}
+        </div></div></div>
+        {trying && <aside className="stage-aside" aria-label={tr('Try a look on this scene')}>
+          <div className="stage-aside-head">
+            <p className="field-label">{tr('Try a look on this scene')}</p>
+            <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} onClick={() => setTrying(false)}><X className="glyph" /></button>
+          </div>
+          <TryLookPanel doc={doc} index={index} run={run} onReplace={onReplace} />
+        </aside>}
+      </div></div></div>
+    </div>
+  </div>;
+}
+
 /** A tile's side, in CSS pixels; it is drawn at twice that. */
 const TILE = 64;
 
@@ -1210,27 +1251,26 @@ function LookRail({ doc, index, jobs, onReplace, trying, onTry, drawing, redrawB
   // use, the video's first.
   const looks = (doc.looks2d ?? []).filter(l => l.id === main?.id || l.id === now?.id || drawingIn.some(j => j.look === l.id) || (!l.graph && !!l.style.trim() && !!l.scenes[scene.id]))
     .sort((a, b) => (a.id === main?.id ? -1 : b.id === main?.id ? 1 : 0));
-  if (!main || !now) return null;
   const pick = async (l: Look2D) => {
-    if (l.id === now.id) return;
+    if (l.id === now?.id) return;
     setError(''); setSaving(l.id);
-    try { onReplace(await look2dApi.sceneLook(doc.id, scene.id, l.id === main.id ? null : l.id)); }
+    try { onReplace(await look2dApi.sceneLook(doc.id, scene.id, l.id === main?.id ? null : l.id)); }
     catch (e) { setError((e as Error).message); } finally { setSaving(''); }
   };
   return <nav className="look-rail" aria-label={`${tr('Look of scene')} ${pad2(index + 1)}`}>
     <span className="field-label">{tr('Look')}</span>
     {looks.map(l => {
       const drawn = !!l.scenes[scene.id], name = `${l.name}${l.library ? ` ${l.library.version}` : ''}`;
-      return <div key={l.id} className="look-rail-item"><button type="button" className={`look-rail-tile${l.id === now.id ? ' on' : ''}${drawn ? '' : ' undrawn'}`} aria-pressed={l.id === now.id}
+      return <div key={l.id} className="look-rail-item"><button type="button" className={`look-rail-tile${l.id === now?.id ? ' on' : ''}${drawn ? '' : ' undrawn'}`} aria-pressed={l.id === now?.id}
         disabled={!!saving} onClick={() => pick(l)}
-        title={`${name}${l.id === main.id ? tr(' (the video\'s look)') : ''}${drawn ? '' : ` · ${tr('not drawn in this scene yet: it plays as the video\'s look has it until you draw it in Build scene')}`}`}>
+        title={`${name}${l.id === main?.id ? tr(' (the video\'s look)') : ''}${drawn ? '' : ` · ${tr('not drawn in this scene yet: it plays as the video\'s look has it until you draw it in Build scene')}`}`}>
         <LookTile doc={doc} look={l} index={index} />
-        <span className="look-rail-name">{l.id === main.id ? '★ ' : ''}{l.name}</span>
+        <span className="look-rail-name">{l.id === main?.id ? '★ ' : ''}{l.name}</span>
         {drawingIn.some(j => j.look === l.id) ? <span className="look-rail-badge going"><span className="scene-spinner" /> {tr('drawing')}</span>
           : !drawn && <span className="look-rail-badge">{tr('not drawn')}</span>}
         {saving === l.id && <span className="look-rail-badge">…</span>}
       </button>
-      {l.id === now.id && <div className="look-rail-redraw-at" ref={menuAt}>
+      {l.id === now?.id && <div className="look-rail-redraw-at" ref={menuAt}>
         <button type="button" className={`look-rail-redraw${drawing ? ' going' : ''}${menu ? ' on' : ''}`} disabled={!!redrawBlocked || drawing}
           onClick={e => { const r = e.currentTarget.getBoundingClientRect(); setMenu(m => m ? null : { top: Math.min(r.top, window.innerHeight - 220), left: r.right + 8 }); }}
           aria-expanded={!!menu} aria-haspopup="menu" title={drawing ? tr('Drawing…') : redrawBlocked ?? `${drawn ? tr('Draw this scene again in') : tr('Draw this scene in')} ${name}`}
@@ -1260,10 +1300,11 @@ function LookRail({ doc, index, jobs, onReplace, trying, onTry, drawing, redrawB
 }
 
 /**
- * The library's looks this video has not drawn in, as a grid: one clicked is tried on this scene alone, quickly (one
- * call, as the look library draws an example) unless asked in full. The scene plays in it once drawn.
+ * Looks to try on this scene, or on its whole chapter: the library's looks this video has not drawn in, tried quickly
+ * (one call a scene, as the look library draws an example) unless asked in full; and the canvas looks tried on this
+ * video already, drawn on these scenes too. The scenes play in the look once drawn; the rest of the video is unchanged.
  */
-function TryLookPanel({ doc, index, run }: { doc: StoryboardDoc; index: number; run: Look2DRun }) {
+function TryLookPanel({ doc, index, run, onReplace }: { doc: StoryboardDoc; index: number; run: Look2DRun; onReplace(doc: StoryboardDoc): void }) {
   const choice = useEngine({ tools: false });
   const { jobs, start } = run;
   const scene = doc.scenes[index];
@@ -1271,24 +1312,60 @@ function TryLookPanel({ doc, index, run }: { doc: StoryboardDoc; index: number; 
   const [error, setError] = useState('');
   const [hovered, setHovered] = useState('');
   const [fullTry, setFullTry] = useUIState(doc.id, 'scene-look-full-try', false);
+  const [scope, setScope] = useUIState<'scene' | 'chapter'>(doc.id, 'scene-look-try-scope', 'scene', v => v === 'scene' || v === 'chapter');
   useEffect(() => { libraryApi.list().then(setLibrary).catch(e => setError((e as Error).message)); }, []);
+  const chapter = doc.chapters.findIndex(c => c.id === scene.chapter);
+  const ids = scope === 'chapter' && chapter >= 0 ? doc.scenes.filter(s => s.chapter === scene.chapter).map(s => s.id) : [scene.id];
+  const which = ids.length > 1 ? tr('the {n} scenes of chapter {c}', { n: ids.length, c: chapter + 1 }) : `${tr('scene')} ${pad2(index + 1)}`;
+  const rest = doc.look2d ? tr('everything else stays in the video\'s look.') : tr('nothing else changes.');
   // Library looks the video has no canvas card of yet, at the version the library shows.
   const untried = (library ?? []).filter(l => !(doc.looks2d ?? []).some(t => t.library?.look === l.id && t.library.version === l.version && !t.graph));
+  // Canvas looks on this video already, but not the one these scenes play in: drawn on them too.
+  const own = sceneLookOf(doc, scene.id);
+  const tried = (doc.looks2d ?? []).filter(l => !l.graph && !!l.style.trim() && l.id !== doc.look2d && l.id !== own?.id);
   const tryLook = async (lib: LibraryLookSummary) => {
     // Quick unless the look has no 2D showcase to draw on, or a full try is asked for.
     const quick = !fullTry && lib.drawn > 0;
     if (!confirm(quick
-      ? tr('Quick try of “{name}” {version} on scene {n}: one model call on {engine}, drawing this scene straight on the look\'s own style, as the look library draws an example. The scene plays in it once drawn; everything else stays in the video\'s look.', { name: lib.name, version: lib.version, n: pad2(index + 1), engine: `${choice.engine} ${choice.model}` })
-      : tr('Try “{name}” {version} on scene {n} in full: the visual director stages it and the look gets helpers for this video\'s things, then the scene is drawn (about two model calls, on {engine}). The scene plays in it once drawn; everything else stays in the video\'s look.', { name: lib.name, version: lib.version, n: pad2(index + 1), engine: `${choice.engine} ${choice.model}` }))) return;
+      ? tr('Quick try of “{name}” {version} on {which}: one model call a scene on {engine}, drawing straight on the look\'s own style, as the look library draws an example. They play in it once drawn; {rest}', { name: lib.name, version: lib.version, which, engine: `${choice.engine} ${choice.model}`, rest })
+      : tr('Try “{name}” {version} on {which} in full: the visual director stages them and the look gets helpers for this video\'s things, then they are drawn (a few model calls, on {engine}). They play in it once drawn; {rest}', { name: lib.name, version: lib.version, which, engine: `${choice.engine} ${choice.model}`, rest }))) return;
     setError('');
-    try { await start({ scenes: [scene.id], staging: 'free', source: { library: { look: lib.id, version: lib.version } }, forScene: scene.id, ...(quick && { quick: true }), ...engineOf(choice) }); }
+    try { await start({ scenes: ids, staging: 'free', source: { library: { look: lib.id, version: lib.version } }, forScene: scene.id, ...(quick && { quick: true }), ...engineOf(choice) }); }
     catch (e) { setError((e as Error).message); }
   };
+  /** A look tried here already, on these scenes: they play in it now, and the ones it has not drawn are drawn quickly. */
+  const useTried = async (l: Look2D) => {
+    const todo = ids.filter(id => !l.scenes[id]);
+    if (todo.length && !confirm(tr('Draw {which} in “{name}”? {n} not drawn in it yet: one model call each on {engine}, straight on its style. {rest}', { which, name: l.name, n: todo.length, engine: `${choice.engine} ${choice.model}`, rest }))) return;
+    setError('');
+    try {
+      let next = doc;
+      for (const id of ids) next = await look2dApi.sceneLook(doc.id, id, l.id);
+      onReplace(next);
+      if (todo.length) await start({ look: l.id, scenes: todo, ...framesFor(doc, l.staging, todo), ...engineOf(choice), quick: true });
+    } catch (e) { setError((e as Error).message); }
+  };
   return <div className="try-look" id="try-look">
-    <p className="hint">{tr('Click a look to draw scene {n} in it. Only this scene changes; the rest stays in the video\'s look.', { n: pad2(index + 1) })}</p>
-    {jobs.some(j => j.scenes.includes(scene.id)) && <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />}
+    {chapter >= 0 && <div className="seg-btns" role="radiogroup" aria-label={tr('Try the look on')}>
+      {([['scene', `${tr('Scene')} ${pad2(index + 1)}`], ['chapter', `${tr('Chapter')} ${chapter + 1}`]] as const).map(([v, label]) =>
+        <button key={v} type="button" role="radio" aria-checked={scope === v} onClick={() => setScope(v)}>{label}</button>)}
+    </div>}
+    <p className="hint">{tr('Click a look to draw {which} in it. Only those scenes change; {rest}', { which, rest })}</p>
+    {jobs.some(j => ids.some(id => j.scenes.includes(id))) && <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />}
     {error && <p className="error" role="alert">{error}</p>}
     {!choice.ready && <p className="hint">{tr('Pick an engine in the top bar to try a library look on this scene.')}</p>}
+    {!!tried.length && <>
+      <p className="field-label">{tr('Tried on this video')}</p>
+      <div className="try-look-grid" role="list">
+        {tried.map(l => <button key={l.id} type="button" role="listitem" className="look-pick" disabled={!choice.ready || jobs.some(j => j.look === l.id)} onClick={() => useTried(l)}
+          title={`${l.name}${l.library ? ` ${l.library.version}` : ''}`}>
+          <span className="look-pick-frame"><LookTile doc={doc} look={l} index={index} /></span>
+          <span className="look-pick-name">{l.name}</span>
+          <span className="look-pick-meta">{ids.filter(id => l.scenes[id]).length}/{ids.length} {tr('drawn')}</span>
+        </button>)}
+      </div>
+      <p className="field-label">{tr('From the library')}</p>
+    </>}
     <label className="check" title={tr('Off: a library look is tried quickly, one call, straight on its own style, as the look library draws an example. On: the visual director stages the scene and the look gets helpers for this video\'s things first; slower, and more consistent once more scenes use the look.')}>
       <input type="checkbox" checked={fullTry} onChange={e => setFullTry(e.target.checked)} /> {tr('Full try (director + helpers)')}
     </label>

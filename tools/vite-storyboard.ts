@@ -12,7 +12,7 @@ import { removeStoryboard } from './storyboard-delete.ts';
 import { webglBusyUnder } from './webgl-job.ts';
 import { voiceJobStatus } from './voice.ts';
 import { readSceneEdit } from '../src/storyboard/edit.ts';
-import { ASSET_ID, LOOK_ID, MAX_LOOK_MOMENTS, MAX_LOOK_PICKS, MAX_NOTE_CHARS, NOTE_ID, briefErrors, checkStoryboard, durationOf, mergeStoryboard, openNotes, sameMoments, scenesIn, type LookRender, type LookVariant, type LookPick, type StoryboardDoc, type StoryboardPatch } from '../src/storyboard/types.ts';
+import { ASSET_ID, LOOK_ID, MAX_BOARD_TITLE, MAX_LOOK_MOMENTS, MAX_LOOK_PICKS, MAX_NOTE_CHARS, NOTE_ID, briefErrors, checkStoryboard, durationOf, mergeStoryboard, openNotes, sameMoments, scenesIn, type LookRender, type LookVariant, type LookPick, type StoryboardDoc, type StoryboardPatch } from '../src/storyboard/types.ts';
 import { listBriefs, listProfiles, saveProfile } from './learning.ts';
 import { hookErrors, suggestBrief, suggestErrors, suggestHooks } from './brief-suggest.ts';
 import { listLibraryLooks } from './look-library-store.ts';
@@ -502,7 +502,7 @@ export function storyboardApi(): Plugin {
             if (body.quick !== undefined && (body.quick !== true || !(lib || typeof body.look === 'string') || body.graph === true || body.produce || body.connect || body.notes?.length || body.restage || body.restyle))
               return reply(res, 400, { error: 'quick is a new try of a library look, or a redraw in a look drawn already, drawn as canvas code.' });
             if (body.forScene !== undefined && (typeof body.forScene !== 'string' || !scenes.includes(body.forScene) || !lib || typeof body.look === 'string' || next.length || body.produce))
-              return reply(res, 400, { error: 'forScene is a new try of a library look, made for one of the scenes it draws.' });
+              return reply(res, 400, { error: 'forScene is a new try of a library look, made for the scenes it draws (one of them named).' });
             const restage = body.restage;
             if (restage !== undefined && !(restage && typeof restage === 'object' && (restage.note === undefined || (typeof restage.note === 'string' && restage.note.length <= 4000)) && (restage.draw === undefined || (Array.isArray(restage.draw) && restage.draw.every((id: unknown) => typeof id === 'string' && scenes.includes(id)))) && (restage.revise === undefined || typeof restage.revise === 'boolean'))) return reply(res, 400, { error: 'restage is {note?: at most 4000 characters, draw?: some of the scenes}.' });
             if (restage && (typeof body.look !== 'string' || body.produce || body.connect || body.notes?.length || restyle || next.length)) return reply(res, 400, { error: 'Scenes are staged anew in a look drawn already, on their own.' });
@@ -770,7 +770,9 @@ export function storyboardApi(): Plugin {
                 if (unknown.length) throw Object.assign(new Error(`No scene ${unknown.map(id => `"${id}"`).join(', ')} in "${name}".`), { status: 400 });
                 if (patch.narration && doc.brief) throw Object.assign(new Error('A planned storyboard\'s narration is changed in Edit scene, where every change is kept in its revision log.'), { status: 409 });
                 if (patch.notes) checkNotes(patch.notes, doc);
-                return mergeStoryboard(doc, { ...(patch.look && { look: patch.look }), ...(patch.voice && { voice: patch.voice }), ...(patch.shots && { shots: patch.shots }), ...(patch.narration && { narration: patch.narration }), ...(patch.notes && { notes: patch.notes }) });
+                if (patch.title !== undefined && (typeof patch.title !== 'string' || !patch.title.trim() || patch.title.trim().length > MAX_BOARD_TITLE))
+                  throw Object.assign(new Error(`A title is 1 to ${MAX_BOARD_TITLE} characters.`), { status: 400 });
+                return mergeStoryboard(doc, { ...(patch.title !== undefined && { title: patch.title }), ...(patch.look && { look: patch.look }), ...(patch.voice && { voice: patch.voice }), ...(patch.shots && { shots: patch.shots }), ...(patch.narration && { narration: patch.narration }), ...(patch.notes && { notes: patch.notes }) });
               });
               return reply(res, 200, saved.doc);
             }

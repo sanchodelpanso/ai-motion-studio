@@ -12,6 +12,21 @@ export interface ReviewSummary { running: boolean; issues: number; scenes: Recor
 
 const ENGINE_NAME: Record<string, string> = { claude: 'Claude', codex: 'Codex', gemini: 'Gemini', ollama: 'Ollama' };
 
+/** What the first-time viewer took from the scene, before being told what it was for. */
+function ColdRead({ review, onSeek }: { review: VisualReview; onSeek(at: number): void }) {
+  const c = review.cold;
+  if (!c) return null;
+  return <div className="review-area review-cold">
+    <p className="field-label">{tr('A first-time viewer\'s read')}<span>{tr('before being told what the scene is for')}</span></p>
+    <p><b>{tr('Took away:')}</b> {c.understood}</p>
+    <p><b>{tr('The problem, as they saw it:')}</b> {c.problem}</p>
+    {!!c.questions.length && <><p><b>{tr('Left wondering:')}</b></p><ul>{c.questions.map((q, k) => <li key={k}>{q}</li>)}</ul></>}
+    {!!c.lost.length && <><p><b>{tr('Got lost:')}</b></p><ul>{c.lost.map((l, k) => <li key={k}>
+      <button type="button" className="moment-time" title={tr('Watch this moment in the player')} onClick={() => onSeek(l.at)}>{l.at.toFixed(1)} s</button> {l.why}
+    </li>)}</ul></>}
+  </div>;
+}
+
 /** One specialist's checklist from a review: each check passed or not, with what was seen. */
 function Checks({ review }: { review: VisualReview }) {
   if (!review.checks?.length) return null;
@@ -101,7 +116,7 @@ export default function AnimaticReview({ doc, index, onSeek, onOpenScene, onStat
   const last = status?.last?.look === look.id ? status.last : null;
   const here = lookOf(scene.id);
   return <div className="visual-review sections">
-    <p className="hint">{tr('Two specialists review each drawn scene: an art director on how it looks in its look, and an educator on whether it explains its point clearly to this audience, at the moment it is said. They read eight sampled frames and the drawing code; they do not watch continuous motion or listen to audio. Reviews suggest fixes without changing your drawings.')}</p>
+    <p className="hint">{tr('Each drawn scene is first watched cold: a first-time viewer of this audience sees eight sampled frames with the timed narration, and nothing of the plan, and says what it told them, what problem it posed and where they got lost. Then, told what the scene was for, an art director judges how it looks and an educator judges the gap. They see frames, not continuous motion, and read the narration rather than hear it. Reviews suggest fixes without changing your drawings.')}</p>
     <EngineNote choice={choice} />
     {choice.engine === 'ollama' && <p className="hint">{tr('The frames are pictures: an Ollama model reviews them only if it reads images.')}</p>}
     <div className="actions">
@@ -123,6 +138,7 @@ export default function AnimaticReview({ doc, index, onSeek, onOpenScene, onStat
           <span className={`status-pill ${stale ? 'muted' : r.issues.length ? 'warning' : 'ready'}`}>{stale ? tr('Out of date') : r.issues.length ? `${r.issues.length} ${r.issues.length === 1 ? tr('issue') : tr('issues')}` : tr('No issues')}</span></summary>
         <p className="hint">{ENGINE_NAME[r.engine ?? 'codex'] ?? r.engine} · {r.model} · {new Date(r.at).toLocaleString()}{own.id !== look.id ? ` · ${tr('in')} ${own.name}` : ''}{stale && tr(' · The drawing or plan changed; review this scene again.')}</p>
         <p className="review-summary">{r.summary}</p>
+        <ColdRead review={r} onSeek={at => onSeek(s.start + Math.min(at, durationOf(s) - .01))} />
         <Checks review={r} />
         {!!r.issues.length && <ul className="chips">{r.issues.map((issue, k) => <li key={k} className={`chip issue ${issue.severity}`}>
           <button type="button" className="moment-time" title={tr('Watch this moment in the player')} onClick={() => onSeek(s.start + Math.min(issue.at, durationOf(s) - .01))}>{issue.at.toFixed(1)} s</button>

@@ -16,9 +16,10 @@ import { HelpButton, PanelToggle, SceneStrip, SidePanel, ViewToolbar, WorkspaceR
 import { show3d } from './features.ts';
 import AnimaticPanel, { sketchSceneStatuses, useSketch } from './AnimaticPanel.tsx';
 import StillsPanel, { stillAt, stillsSceneStatuses, useStills } from './StillsPanel.tsx';
-import { stillsApi } from './api.ts';
+import { boardApi, stillsApi } from './api.ts';
+import TitleEditor from './TitleEditor.tsx';
 import { Look2DTries, lookSceneStatuses, useLook2D } from './Look2D.tsx';
-import { AnimaticScene, AnimaticTechnical, BUILD_ICON, BuildPanel, ChooseLook, LookChip, LookPanel, SceneBuildPanel, SceneComments, scenesLeft, VisualLanguagePanel } from './Animatic2D.tsx';
+import { AnimaticScene, AnimaticTechnical, BUILD_ICON, BuildPanel, LookChip, LookPanel, NoVideoLook, SceneBuildPanel, SceneComments, scenesLeft, VisualLanguagePanel } from './Animatic2D.tsx';
 import ExportPanel from './ExportPanel.tsx';
 import ThumbnailPanel from './ThumbnailPanel.tsx';
 import TagExplorer from './TagExplorer.tsx';
@@ -136,6 +137,8 @@ interface Props {
 
 export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Props) {
   const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', 'editor', v => shownWorkspaces().some(w => w.id === v));
+  /** The title being edited, in About this storyboard. */
+  const [renaming, setRenaming] = useState(false);
   // The address says the tab too, so a reload, Back or a copied link opens the board where it was.
   useEffect(() => {
     const url = new URL(location.href);
@@ -611,7 +614,8 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         <div id="storyboard-details" popover="auto" role="dialog" className="storyboard-details" aria-labelledby="brief-h" onToggle={e => setDetailsOpen(e.newState === 'open')}>
           <div className="side-panel-head"><h2 id="brief-h">{tr('About this storyboard')}</h2><button type="button" className="quiet" aria-label={tr('Close storyboard details')} popoverTarget="storyboard-details" popoverTargetAction="hide"><X className="glyph" /></button></div>
           <div className="side-panel-body">
-            <h3>{doc.title}</h3>
+            {renaming ? <TitleEditor value={doc.title} onSave={async title => onReplace(await boardApi.patch(doc.id, { title }))} onDone={() => setRenaming(false)} />
+              : <div className="board-title-row"><h3>{doc.title}</h3><button type="button" className="quiet" onClick={() => setRenaming(true)}>{tr('Rename…')}</button></div>}
             {doc.kicker && <p className="kicker">{doc.kicker}</p>}
             {doc.lede && <p className="lede">{doc.lede}</p>}
             <div className="meta"><span title={doc.brief ? tr('Actual runtime, then the length asked for in the brief') : undefined}>{timecode(doc.duration)} {tr('runtime')}{doc.brief && <span className="board-target"> / {doc.brief.minutes} {tr('min requested')}</span>}</span>{doc.brief && <span>{doc.brief.language ?? tr('English')}</span>}<span>{doc.scenes.length} {tr('scenes')}</span><span>{doc.chapters.length} {tr('chapters')}</span><span>~{Math.round(wordCount(doc) / 10) * 10} {tr('words of VO')}</span><span>{tr('16:9 frame')}</span></div>
@@ -796,7 +800,8 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       </div>
 
       <div id="workspace-panel-animatic" role="tabpanel" aria-labelledby="workspace-tab-animatic" hidden={workspace !== 'animatic'}>
-      {workspace === 'animatic' && (doc.looks2d?.some(l => l.id === doc.look2d) ? <div className="animatic-fit" ref={animaticFit}>
+      {workspace === 'animatic' && <div className="animatic-fit" ref={animaticFit}>
+        {!produced && <NoVideoLook onOpen={() => setAnimaticPanel('look')} />}
         <SceneStrip doc={doc} index={index} onSelect={pick} statuses={lookStatuses}
           chapterAction={{ label: tr('Draw the chapter freestyle'), onClick: setFreestyle }}
           marks={doc.scenes.map(x => hasOwnLook(doc, x.id) ? `${tr('In its own look')}: ${sceneLookOf(doc, x.id)!.name}` : undefined)} />
@@ -813,11 +818,11 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
             <SceneBuildPanel doc={doc} index={index} run={look2d} onRefresh={onRefresh} />
           </SidePanel>
           </>} />
-      </div> : <ChooseLook doc={doc} run={look2d} onChoose={() => openWorkspace('look')} />)}
+      </div>}
       {workspace === 'animatic' && !!doc.look2d && <SidePanel id="visual-language-panel" kicker={tr('2D animatic')} title={tr('Visual language')} open={animaticPanel === 'language'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close')}>
         <VisualLanguagePanel doc={doc} index={index} run={look2d} onReplace={onReplace} />
       </SidePanel>}
-      {workspace === 'animatic' && !!doc.look2d && <SidePanel id="look-panel" kicker={tr('2D animatic')} title={tr('Look')} open={animaticPanel === 'look'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close the look panel')}>
+      {workspace === 'animatic' && <SidePanel id="look-panel" kicker={tr('2D animatic')} title={tr('Look')} open={animaticPanel === 'look'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close the look panel')}>
         <LookPanel doc={doc} run={look2d} onChoose={() => { setAnimaticPanel(''); openWorkspace('look'); }} />
       </SidePanel>}
       {workspace === 'animatic' && !!doc.look2d && <SidePanel id="build-panel" kicker={tr('2D animatic')} title={tr('Build')} open={animaticPanel === 'build'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Build')}>

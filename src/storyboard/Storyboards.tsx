@@ -1,6 +1,7 @@
 // The storyboards page: every storyboard as a card with a picture of it, the ones opened lately first, so the creator
 // gets back to where they were in one click. Making, importing and deleting storyboards happen here; a board opens
 // on the tab it was last on.
+import TitleEditor from './TitleEditor.tsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Ellipsis } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
@@ -83,7 +84,8 @@ function Preview({ board }: { board: StoryboardSummary }) {
 /** The tab a board opens on: the one it was left on, on this computer. */
 const lastTab = (name: string) => WORKSPACES.find(w => w.id === readUI<string>(name, 'workspace', ''))?.label;
 
-function BoardCard({ board, opened, onDelete }: { board: StoryboardSummary; opened?: number; onDelete(): void }) {
+function BoardCard({ board, opened, onDelete, onRename }: { board: StoryboardSummary; opened?: number; onDelete(): void; onRename(title: string): Promise<unknown> }) {
+  const [renaming, setRenaming] = useState(false);
   const tab = opened ? lastTab(board.name) : undefined;
   const meta = [
     `${board.scenes} ${board.scenes === 1 ? tr('scene') : tr('scenes')}`,
@@ -91,16 +93,20 @@ function BoardCard({ board, opened, onDelete }: { board: StoryboardSummary; open
     opened ? `${tr('opened')} ${ago(opened)}` : board.updated ? `${tr('edited')} ${ago(board.updated)}` : '',
   ].filter(Boolean).join(' · ');
   return <li className="board-card">
-    <a className="board-card-link" href={boardUrl(board.name)}>
+    {(() => {
+      const content = <>
       <Preview board={board} />
       <span className="board-card-text">
-        <strong>{board.title}</strong>
+        {renaming ? <TitleEditor value={board.title} onSave={onRename} onDone={() => setRenaming(false)} /> : <strong>{board.title}</strong>}
         {board.kicker && <span className="board-card-kicker">{board.kicker}</span>}
         <span className="board-card-meta">{meta}</span>
         {tab && <span className="board-card-tab">{tr('Opens in')} {tab}</span>}
         {board.error && <span className="error">{board.error}</span>}
       </span>
-    </a>
+      </>;
+      // Being renamed, the card is no link: a click in its title field must not open the storyboard.
+      return renaming ? <div className="board-card-link">{content}</div> : <a className="board-card-link" href={boardUrl(board.name)}>{content}</a>;
+    })()}
     <details className="dropdown board-card-menu">
       <summary aria-label={`${tr('Actions for')} ${board.title}`} title={tr('More')}>
         <Ellipsis />
@@ -108,6 +114,7 @@ function BoardCard({ board, opened, onDelete }: { board: StoryboardSummary; open
       <div className="board-actions-menu">
         <a className="btn" href={boardUrl(board.name)}>{tr('Open')}</a>
         <a className="btn" href={boardUrl(board.name)} target="_blank" rel="noreferrer">{tr('Open in a new tab')}</a>
+        <button type="button" className="btn" onClick={e => { (e.currentTarget.closest('details') as HTMLDetailsElement).open = false; setRenaming(true); }}>{tr('Rename…')}</button>
         <button type="button" className="btn danger" onClick={e => { (e.currentTarget.closest('details') as HTMLDetailsElement).open = false; onDelete(); }}>{tr('Delete storyboard…')}</button>
       </div>
     </details>
@@ -152,6 +159,7 @@ export default function StoryboardsPage() {
       .sort((a, b) => (b.updated ?? 0) - (a.updated ?? 0) || a.title.localeCompare(b.title));
   }, [boards, query]);
 
+  const rename = async (b: StoryboardSummary, title: string) => { await boardApi.patch(b.name, { title }); await load(); };
   const remove = async (b: StoryboardSummary) => {
     setError('');
     try {
@@ -199,11 +207,11 @@ export default function StoryboardsPage() {
         : <>
           {!query && !!recent.length && <section className="boards-section" aria-labelledby="recent-h">
             <h2 id="recent-h">{tr('Recent')}</h2>
-            <ul className="boards-grid recent">{recent.map(r => <BoardCard key={r.board.name} board={r.board} opened={r.at} onDelete={() => remove(r.board)} />)}</ul>
+            <ul className="boards-grid recent">{recent.map(r => <BoardCard key={r.board.name} board={r.board} opened={r.at} onDelete={() => remove(r.board)} onRename={title => rename(r.board, title)} />)}</ul>
           </section>}
           <section className="boards-section" aria-labelledby="all-h">
             <h2 id="all-h">{query ? `${tr('Found')} ${shown.length}` : `${tr('All storyboards')} · ${boards.length}`}</h2>
-            {shown.length ? <ul className="boards-grid">{shown.map(b => <BoardCard key={b.name} board={b} onDelete={() => remove(b)} />)}</ul>
+            {shown.length ? <ul className="boards-grid">{shown.map(b => <BoardCard key={b.name} board={b} onDelete={() => remove(b)} onRename={title => rename(b, title)} />)}</ul>
               : <p className="hint">{tr('No storyboard matches.')}</p>}
           </section>
         </>}

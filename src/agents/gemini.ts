@@ -8,8 +8,11 @@ export interface GeminiModel { id: string; label: string; note: string }
 /** Which models a sign-in may use depends on the plan, so "default" lets the CLI choose and is the safe pick. */
 export const GEMINI_MODELS: readonly GeminiModel[] = [
   { id: GEMINI_DEFAULT_MODEL, label: 'Gemini default', note: 'the CLI chooses' },
+  { id: 'gemini-4-argon-high', label: 'Gemini 4 Argon (High)', note: 'newest, most capable reasoning' },
+  { id: 'gemini-4-argon-medium', label: 'Gemini 4 Argon (Medium)', note: 'newest, balanced' },
+  { id: 'gemini-4-argon-low', label: 'Gemini 4 Argon (Low)', note: 'newest, quickest' },
   { id: 'gemini-3.1-pro-high', label: 'Gemini 3.1 Pro (High)', note: 'most capable reasoning' },
-  { id: 'gemini-3.8-flash-high', label: 'Gemini 3.8 Flash (High)', note: 'newest, fast reasoning' },
+  { id: 'gemini-3.8-flash-high', label: 'Gemini 3.8 Flash (High)', note: 'fast reasoning' },
   { id: 'gemini-3.7-flash-high', label: 'Gemini 3.7 Flash (High)', note: 'balanced, fast' },
   { id: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro', note: 'stable, strong' },
   { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', note: 'fast, cheap' },

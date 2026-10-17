@@ -1,10 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { REVIEW_AREAS, REVIEW_CHECKS, readVisualReview, reviewMoments, visualReviewPrompt, visualSource } from '../src/storyboard/animatic-review.ts';
+import { REVIEW_AREAS, REVIEW_CHECKS, coldReadPrompt, readColdRead, readVisualReview, reviewMoments, visualReviewPrompt, visualSource } from '../src/storyboard/animatic-review.ts';
 import type { StoryboardDoc } from '../src/storyboard/types.ts';
 
 /** Every specialist's check, passed, as a reply gives them. */
 const checks = REVIEW_AREAS.flatMap(area => REVIEW_CHECKS[area].map(c => ({ area, check: c.check, ok: true, note: 'Seen at 0 s.' })));
+/** A first-time viewer's cold read, as a reply gives it. */
+const cold = { understood: 'Someone buys shares.', problem: 'How many to buy.', questions: ['Why ten?'], lost: [{ at: 4, why: 'The chart is not mentioned.' }] };
 
 const doc = {
   scenes: [{ id: 'one', title: 'One', start: 0, end: 10, narration: [{ id: 'm1', say: 'Buy ten shares.' }] }],
@@ -24,18 +26,33 @@ test('visual reviews are invalidated by drawing, style, narration or direction c
   assert.throws(() => visualSource(doc, 'ink1', 'missing'), /no rendered/);
 });
 
-test('sample times stay inside the scene and the prompt discloses review limitations', () => {
+test('sample times stay inside the scene; the cold read is blind to the plan and the reveal judges against it', () => {
   const moments = reviewMoments(10);
   assert.equal(moments.length, 8);
   assert.ok(moments.every(t => t >= 0 && t < 10));
-  const prompt = visualReviewPrompt(visualSource(doc, 'ink1', 'one'), moments);
+  const plan = { ...doc, scenes: [{ ...doc.scenes[0], purpose: 'Show why buying in bulk saves money.' }] } as StoryboardDoc;
+  const source = visualSource(plan, 'ink1', 'one');
+  // The viewer hears the narration at its seconds, and sees nothing of the plan, the direction or the code.
+  const watch = coldReadPrompt(source, moments, plan);
+  assert.match(watch, /0\.0–10\.0 s: "Buy ten shares\."/);
+  assert.match(watch, /first scene/);
+  for (const hidden of [/bulk saves money/, /function draw/, /Clear type/]) assert.doesNotMatch(watch, hidden);
+  const prompt = visualReviewPrompt(source, moments, plan);
   assert.match(prompt, /Do not claim to have watched continuous motion or heard audio/);
-  assert.match(prompt, /Buy ten shares/);
-  assert.match(prompt, /function draw/);
-  // Two specialists, each with a checklist: how it looks, and how clearly it explains.
+  assert.match(prompt, /bulk saves money/);
+  assert.match(prompt, /Clear type/);
+  assert.match(prompt, /not against a plan/);
   assert.match(prompt, /THE ART DIRECTOR judges how it looks/);
-  assert.match(prompt, /THE EDUCATOR judges how clearly it explains/);
+  assert.match(prompt, /THE EDUCATOR judges what the viewer gets/);
   for (const area of REVIEW_AREAS) for (const c of REVIEW_CHECKS[area]) assert.ok(prompt.includes(`- ${c.check}: `), c.check);
+});
+
+test('a cold read needs what the viewer took away and the problem; stray moments are dropped', () => {
+  assert.deepEqual(readColdRead(cold, 10), cold);
+  assert.deepEqual(readColdRead({ ...cold, lost: [{ at: 12, why: 'Late.' }, { at: 2, why: '' }] }, 10).lost, []);
+  assert.throws(() => readColdRead({ ...cold, understood: ' ' }, 10), /understood/);
+  assert.throws(() => readColdRead({ understood: 'Something.' }, 10), /problem/);
+  assert.throws(() => readColdRead(null, 10));
 });
 
 test('review results reject malformed issues and timestamps instead of presenting them as findings', () => {
@@ -74,7 +91,7 @@ test('a background review saves findings, preserves the storyboard, and rejects 
   let received = 0;
   t.mock.method(NodeCodexClient.prototype, 'chat', async (request: { messages: { images?: string[] }[] }) => {
     received += request.messages[0].images?.length ?? 0;
-    return { content: JSON.stringify({ summary: 'No evidenced issues.', issues: [], checks }) };
+    return { content: JSON.stringify(request.messages.length === 1 ? cold : { summary: 'No evidenced issues.', issues: [], checks }) };
   });
   const current = await readStoryboard(board);
   const sample = { id, hash: visualSource(current, 'ink1', id).hash, at: [0, 1], frames: ['data:image/png;base64,AAAA', 'data:image/png;base64,AAAA'] };
@@ -86,7 +103,9 @@ test('a background review saves findings, preserves the storyboard, and rejects 
   assert.equal(status.job, null);
   assert.equal(status.last?.done, 1);
   assert.equal(status.reviews[0]?.scene, id);
-  assert.equal(received, 2);
+  // Both passes see the frames: the cold read, then the reveal.
+  assert.equal(received, 4);
+  assert.deepEqual(status.reviews[0]?.cold, cold);
   assert.equal(status.reviews[0]?.engine, 'codex');
   assert.equal(await readFile(file, 'utf8'), original);
 
@@ -94,13 +113,13 @@ test('a background review saves findings, preserves the storyboard, and rejects 
   const asked: string[] = [];
   t.mock.method(NodeClaudeClient.prototype, 'chat', async (req: { messages: { role: string; content: string }[] }) => {
     asked.push(req.messages.at(-1)!.content);
-    return { content: JSON.stringify(asked.length === 1 ? { summary: 'Fine.', issues: [] } : { summary: 'Fine, checked.', issues: [], checks }) };
+    return { content: JSON.stringify(asked.length === 1 ? cold : asked.length === 2 ? { summary: 'Fine.', issues: [] } : { summary: 'Fine, checked.', issues: [], checks }) };
   });
   await startVisualReview(board, { ...request, engine: 'claude', model: 'opus' });
   for (let i = 0; (await visualReviewStatus(board)).job && i < 100; i++) await new Promise(r => setTimeout(r, 10));
   status = await visualReviewStatus(board);
-  assert.equal(asked.length, 2);
-  assert.match(asked[1], /could not be used: The checks need/);
+  assert.equal(asked.length, 3);
+  assert.match(asked[2], /could not be used: The checks need/);
   assert.equal(status.reviews[0].engine, 'claude');
   assert.equal(status.reviews[0].summary, 'Fine, checked.');
   await assert.rejects(startVisualReview(board, { ...request, engine: 'gpt' }), /engine and model/);

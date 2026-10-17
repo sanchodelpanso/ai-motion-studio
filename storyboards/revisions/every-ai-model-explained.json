@@ -38108,6 +38108,3441 @@
           ]
         }
       ]
+    },
+    {
+      "n": 39,
+      "parent": 38,
+      "at": 1792193429103,
+      "author": "creator",
+      "note": "Played version “Harness around the engine” of Scene 06.",
+      "scenes": [
+        "wrapped-model",
+        "chat-on-top"
+      ],
+      "changes": [
+        {
+          "scene": "wrapped-model",
+          "field": "scene",
+          "before": null,
+          "after": {
+            "id": "wrapped-model",
+            "title": "The model inside the harness",
+            "short": "Harness",
+            "category": "concept",
+            "chapter": "primer",
+            "camera": {
+              "shot": "",
+              "angle": "",
+              "move": "",
+              "transition": "Fade up from black"
+            },
+            "narration": [
+              {
+                "id": "prsjvyv",
+                "say": "Fresh from its first training, a model only continues text."
+              },
+              {
+                "id": "pbc1zvw",
+                "say": "A chatbot's model gets extra training on questions answered well."
+              },
+              {
+                "id": "pw7o5t8",
+                "say": "The app then wraps it in a harness: tools that feed it your material and act on its requests."
+              },
+              {
+                "id": "plx86gz",
+                "say": "Harnesses vary from app to app, but the models inside mostly share one design."
+              }
+            ],
+            "visuals": [
+              "0.0s The prompt 'How do I fix a leaky tap?' goes into the model on its own, and it carries on with more questions of the same kind: 'How do I fix a leaky pipe? How do I unblock a drain?'",
+              "4.3s Pairs of example questions and good answers feed into the model, and it changes from model to chat model. The same prompt now gets a direct answer: 'Turn off the water supply under the sink first.'",
+              "8.7s The chat app forms around the chat model as a harness of six tools: History, Files and Connectors carry material in, and Search, Run scripts and Skills act on what the model writes. The chat model stays in the middle, and every tool sits outside it.",
+              "16.9s One request makes the round trip: the chat model writes a search request as text, the harness runs the search, and the results come back to the chat model as text",
+              "16.9s Two more chat apps appear beside the first, each with a different set of tools. Opened up, the models inside all have the same inner shape.",
+              "22.5s A faint line runs beneath the models of all three apps and joins them, with no label and no date"
+            ],
+            "motion": [],
+            "onScreen": [
+              "How do I fix a leaky tap?",
+              "Chat model",
+              "Harness",
+              "History · Files · Connectors · Search · Run scripts · Skills"
+            ],
+            "composition": "",
+            "purpose": "Show that a chatbot is a model trained further to answer, wrapped by its app in a harness of tools, and plant the root line under the models without naming it",
+            "assumes": [
+              "a model predicts the next token, one token at a time",
+              "weights come from training, and whoever holds them can run the model",
+              "an app is built around a model"
+            ],
+            "establishes": [
+              "a chatbot is a predictor trained to follow instructions, wrapped in an app",
+              "the app's harness feeds the model your material and carries out what the model asks for, such as a search",
+              "harnesses vary from app to app, but almost every text model inside shares one design, whose origin comes later"
+            ],
+            "link": "If the models inside mostly share one design, what sets them apart is who made them and why, so the map can now fill in lab by lab.",
+            "keep": [
+              "The raw model only continues the question, and only the chat model answers it: both outputs are readable",
+              "All six harness tools sit outside the chat model, which only ever takes in and writes text",
+              "The search round trip reads in order: the model's request, the harness runs it, the results come back",
+              "The three chat apps have different tools, but the models inside them look alike",
+              "The root line is faint, joins the models, and carries no label, date or name"
+            ],
+            "thumb": 0.7782608695652173,
+            "beats": [
+              [
+                0,
+                "The prompt 'How do I fix a leaky tap?' goes into the model on its own, and it carries on with more questions of the same kind: 'How do I fix a leaky pipe? How do I unblock a drain?'",
+                {
+                  "part": "prsjvyv",
+                  "attend": "model"
+                }
+              ],
+              [
+                4.3,
+                "Pairs of example questions and good answers feed into the model, and it changes from model to chat model. The same prompt now gets a direct answer: 'Turn off the water supply under the sink first.'",
+                {
+                  "part": "pbc1zvw",
+                  "attend": "model"
+                }
+              ],
+              [
+                8.7,
+                "The chat app forms around the chat model as a harness of six tools: History, Files and Connectors carry material in, and Search, Run scripts and Skills act on what the model writes. The chat model stays in the middle, and every tool sits outside it.",
+                {
+                  "part": "pw7o5t8",
+                  "attend": "chat-app"
+                }
+              ],
+              [
+                16.9,
+                "One request makes the round trip: the chat model writes a search request as text, the harness runs the search, and the results come back to the chat model as text",
+                {
+                  "part": "pw7o5t8",
+                  "at": "end",
+                  "attend": "chat-app"
+                }
+              ],
+              [
+                16.9,
+                "Two more chat apps appear beside the first, each with a different set of tools. Opened up, the models inside all have the same inner shape.",
+                {
+                  "part": "plx86gz",
+                  "attend": "model"
+                }
+              ],
+              [
+                22.5,
+                "A faint line runs beneath the models of all three apps and joins them, with no label and no date",
+                {
+                  "part": "plx86gz",
+                  "at": "end",
+                  "attend": "root-line"
+                }
+              ]
+            ],
+            "sfx": [
+              [
+                16.9,
+                "Soft root-line tone, the first time the ear hears it",
+                {
+                  "part": "plx86gz"
+                }
+              ]
+            ],
+            "type": [
+              [
+                0,
+                "How do I fix a leaky tap?",
+                {
+                  "part": "prsjvyv"
+                }
+              ],
+              [
+                4.3,
+                "Chat model",
+                {
+                  "part": "pbc1zvw"
+                }
+              ],
+              [
+                8.7,
+                "Harness",
+                {
+                  "part": "pw7o5t8"
+                }
+              ],
+              [
+                12.8,
+                "History · Files · Connectors · Search · Run scripts · Skills",
+                {
+                  "part": "pw7o5t8"
+                }
+              ]
+            ],
+            "duration": 23
+          }
+        },
+        {
+          "scene": "chat-on-top",
+          "field": "scene",
+          "before": {
+            "id": "chat-on-top",
+            "title": "From predictor to chatbot",
+            "short": "Chatbot",
+            "category": "concept",
+            "chapter": "primer",
+            "camera": {
+              "shot": "",
+              "angle": "",
+              "move": "",
+              "transition": "Cut"
+            },
+            "narration": [
+              {
+                "id": "pqaduu2",
+                "say": "A chatbot is this predictor trained further to follow instructions."
+              },
+              {
+                "id": "pgev4qa",
+                "say": "The app wraps it with your history, file uploads and search."
+              },
+              {
+                "id": "p0u4q7b",
+                "say": "And almost every text model you'll meet shares one underlying design; where it came from is the end of this story."
+              },
+              {
+                "id": "p0hyzk5",
+                "pause": "a faint line settles beneath the empty map, unnamed",
+                "reason": "transition",
+                "seconds": 2
+              }
+            ],
+            "visuals": [
+              "0.0s Continuing from scene 05's purple tokens, a prompt is typed: 'How do I fix a leaky faucet?'. The raw MODEL just autocompletes more forum questions: 'How do I fix a leaky pipe? How do I fix a door?'",
+              "1.8s INSTRUCTION TRAINING stamps over the model as a pair of dialogue cards (user ask → helpful answer) feeds in; its label flips MODEL → CHAT MODEL and the output snaps into a direct, helpful answer",
+              "3.9s A clean floating app window frames the conversation. Outside the CHAT MODEL box, three tool badges snap onto the window frame: History (left sidebar), File uploads (paperclip), Search (magnifier), each feeding the prompt bar by a thin line",
+              "7.4s A faint amber filament glows through the base of the CHAT MODEL box, like the strand powering it; the camera zooms out to the blank map grid and the line extends across the whole canvas, unlabelled",
+              "14.1s The faint amber line holds silently across the empty map"
+            ],
+            "motion": [],
+            "onScreen": [
+              "How do I fix a leaky faucet?",
+              "INSTRUCTION TRAINING",
+              "CHAT MODEL"
+            ],
+            "composition": "",
+            "purpose": "Connect the predictor to the chat app and plant the root line without naming it",
+            "assumes": [
+              "weights come from training",
+              "an app is built around a model"
+            ],
+            "establishes": [
+              "a chatbot is a predictor trained to follow instructions, wrapped in an app",
+              "almost every text model shares one design, whose origin comes later"
+            ],
+            "link": "With the shared job in place, the map can fill, starting with the lab most people met first.",
+            "keep": [
+              "The chat app's extras (History, File uploads, Search) sit around the AI model on the window frame, not inside it",
+              "The root line is faint and carries no label or date",
+              "Scene 05's purple tokens carry straight into the opening",
+              "The raw model autocompletes questions; only the chat model answers"
+            ],
+            "thumb": 0.49523809523809526,
+            "beats": [
+              [
+                0,
+                "Continuing from scene 05's purple tokens, a prompt is typed: 'How do I fix a leaky faucet?'. The raw MODEL just autocompletes more forum questions: 'How do I fix a leaky pipe? How do I fix a door?'",
+                {
+                  "part": "pqaduu2",
+                  "attend": "model"
+                }
+              ],
+              [
+                1.8,
+                "INSTRUCTION TRAINING stamps over the model as a pair of dialogue cards (user ask → helpful answer) feeds in; its label flips MODEL → CHAT MODEL and the output snaps into a direct, helpful answer",
+                {
+                  "part": "pqaduu2",
+                  "attend": "model"
+                }
+              ],
+              [
+                3.9,
+                "A clean floating app window frames the conversation. Outside the CHAT MODEL box, three tool badges snap onto the window frame: History (left sidebar), File uploads (paperclip), Search (magnifier), each feeding the prompt bar by a thin line",
+                {
+                  "part": "pgev4qa",
+                  "attend": "chat-app"
+                }
+              ],
+              [
+                7.4,
+                "A faint amber filament glows through the base of the CHAT MODEL box, like the strand powering it; the camera zooms out to the blank map grid and the line extends across the whole canvas, unlabelled",
+                {
+                  "part": "p0u4q7b",
+                  "attend": "root-line"
+                }
+              ],
+              [
+                14.1,
+                "The faint amber line holds silently across the empty map",
+                {
+                  "part": "p0hyzk5",
+                  "attend": "root-line"
+                }
+              ]
+            ],
+            "sfx": [
+              [
+                7.395,
+                "Soft root-line tone, the first time the ear hears it",
+                {
+                  "part": "p0u4q7b"
+                }
+              ]
+            ],
+            "voiceTiming": {
+              "signature": "[{\"id\":\"pqaduu2\",\"say\":\"A chatbot is this predictor trained further to follow instructions.\"},{\"id\":\"pgev4qa\",\"say\":\"The app wraps it with your history, file uploads and search.\"},{\"id\":\"p0u4q7b\",\"say\":\"And almost every text model you'll meet shares one underlying design; where it came from is the end of this story.\"},{\"id\":\"p0hyzk5\",\"pause\":\"a faint line settles beneath the empty map, unnamed\",\"reason\":\"transition\",\"seconds\":2}]",
+              "duration": 16.134,
+              "parts": [
+                {
+                  "id": "pqaduu2",
+                  "start": 0,
+                  "end": 3.744
+                },
+                {
+                  "id": "pgev4qa",
+                  "start": 3.924,
+                  "end": 7.215
+                },
+                {
+                  "id": "p0u4q7b",
+                  "start": 7.395,
+                  "end": 14.134
+                },
+                {
+                  "id": "p0hyzk5",
+                  "start": 14.134,
+                  "end": 16.134
+                }
+              ]
+            },
+            "visualClocks": [
+              {
+                "code": "sjzl9",
+                "duration": 19.499999999999986,
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4.2,
+                    3.924
+                  ],
+                  [
+                    8.8,
+                    7.395
+                  ],
+                  [
+                    17.5,
+                    14.134
+                  ],
+                  [
+                    19.499999999999986,
+                    16.134
+                  ]
+                ]
+              },
+              {
+                "code": "5avnd9",
+                "duration": 19.499999999999986,
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4.2,
+                    3.924
+                  ],
+                  [
+                    8.8,
+                    7.395
+                  ],
+                  [
+                    17.5,
+                    14.134
+                  ],
+                  [
+                    19.499999999999986,
+                    16.134
+                  ]
+                ]
+              },
+              {
+                "code": "1av8lq3",
+                "duration": 19.499999999999986,
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4.2,
+                    3.924
+                  ],
+                  [
+                    8.8,
+                    7.395
+                  ],
+                  [
+                    17.5,
+                    14.134
+                  ],
+                  [
+                    19.499999999999986,
+                    16.134
+                  ]
+                ]
+              }
+            ],
+            "type": [
+              [
+                0,
+                "How do I fix a leaky faucet?",
+                {
+                  "part": "pqaduu2"
+                }
+              ],
+              [
+                1.8,
+                "INSTRUCTION TRAINING",
+                {
+                  "part": "pqaduu2"
+                }
+              ],
+              [
+                2.6,
+                "CHAT MODEL",
+                {
+                  "part": "pqaduu2"
+                }
+              ]
+            ],
+            "duration": 16.1
+          },
+          "after": null
+        },
+        {
+          "scene": "$board",
+          "field": "scene order",
+          "before": [
+            "hook-nvidia-day",
+            "car-and-engine-2",
+            "tokens",
+            "next-token",
+            "weights",
+            "chat-on-top",
+            "chatgpt-origin",
+            "gpt-letters",
+            "version-myth",
+            "chatgpt-card",
+            "claude-origin",
+            "claude-card",
+            "gemini-origin",
+            "gemini-senses",
+            "gemini-card",
+            "big-three",
+            "copilot-engine",
+            "placement-intent",
+            "copilot-card",
+            "grok-origin",
+            "grok-failures",
+            "grok-card",
+            "context-window",
+            "million-tokens",
+            "thinking-models",
+            "rented-owned",
+            "llama-origin",
+            "open-myth",
+            "llama-card",
+            "mistral-origin",
+            "mistral-card",
+            "dense-models",
+            "experts",
+            "moe-predict",
+            "deepseek-origin",
+            "cost-claim",
+            "nvidia-drop",
+            "cost-caveat",
+            "deepseek-card",
+            "chinese-wave",
+            "openness",
+            "training-cutoff",
+            "retrieval",
+            "answer-engine",
+            "perplexity-card",
+            "beyond-text",
+            "montage",
+            "shared-block",
+            "map-complete",
+            "root-ignites",
+            "attention",
+            "one-design",
+            "router-own",
+            "router-search",
+            "router-chat",
+            "changed-case",
+            "close",
+            "end-card"
+          ],
+          "after": [
+            "hook-nvidia-day",
+            "car-and-engine-2",
+            "tokens",
+            "next-token",
+            "weights",
+            "wrapped-model",
+            "chatgpt-origin",
+            "gpt-letters",
+            "version-myth",
+            "chatgpt-card",
+            "claude-origin",
+            "claude-card",
+            "gemini-origin",
+            "gemini-senses",
+            "gemini-card",
+            "big-three",
+            "copilot-engine",
+            "placement-intent",
+            "copilot-card",
+            "grok-origin",
+            "grok-failures",
+            "grok-card",
+            "context-window",
+            "million-tokens",
+            "thinking-models",
+            "rented-owned",
+            "llama-origin",
+            "open-myth",
+            "llama-card",
+            "mistral-origin",
+            "mistral-card",
+            "dense-models",
+            "experts",
+            "moe-predict",
+            "deepseek-origin",
+            "cost-claim",
+            "nvidia-drop",
+            "cost-caveat",
+            "deepseek-card",
+            "chinese-wave",
+            "openness",
+            "training-cutoff",
+            "retrieval",
+            "answer-engine",
+            "perplexity-card",
+            "beyond-text",
+            "montage",
+            "shared-block",
+            "map-complete",
+            "root-ignites",
+            "attention",
+            "one-design",
+            "router-own",
+            "router-search",
+            "router-chat",
+            "changed-case",
+            "close",
+            "end-card"
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "timeline",
+          "before": [
+            [
+              "hook-nvidia-day",
+              0,
+              38.568
+            ],
+            [
+              "car-and-engine-2",
+              38.568,
+              66.602
+            ],
+            [
+              "tokens",
+              66.602,
+              82.045
+            ],
+            [
+              "next-token",
+              82.045,
+              95.043
+            ],
+            [
+              "weights",
+              95.043,
+              108.926
+            ],
+            [
+              "chat-on-top",
+              108.926,
+              125.06
+            ],
+            [
+              "chatgpt-origin",
+              125.06,
+              145.05
+            ],
+            [
+              "gpt-letters",
+              145.05,
+              159.066
+            ],
+            [
+              "version-myth",
+              159.066,
+              184.985
+            ],
+            [
+              "chatgpt-card",
+              184.985,
+              212.382
+            ],
+            [
+              "claude-origin",
+              212.382,
+              228.485
+            ],
+            [
+              "claude-card",
+              228.485,
+              245.992
+            ],
+            [
+              "gemini-origin",
+              245.992,
+              268.031
+            ],
+            [
+              "gemini-senses",
+              268.031,
+              276.319
+            ],
+            [
+              "gemini-card",
+              276.319,
+              290.892
+            ],
+            [
+              "big-three",
+              290.892,
+              303.761
+            ],
+            [
+              "copilot-engine",
+              303.761,
+              315.535
+            ],
+            [
+              "placement-intent",
+              315.535,
+              331.548
+            ],
+            [
+              "copilot-card",
+              331.548,
+              349.106
+            ],
+            [
+              "grok-origin",
+              349.106,
+              365.509
+            ],
+            [
+              "grok-failures",
+              365.509,
+              389.412
+            ],
+            [
+              "grok-card",
+              389.412,
+              404.384
+            ],
+            [
+              "context-window",
+              404.384,
+              425.731
+            ],
+            [
+              "million-tokens",
+              425.731,
+              435.747
+            ],
+            [
+              "thinking-models",
+              435.747,
+              456.873
+            ],
+            [
+              "rented-owned",
+              456.873,
+              475.874
+            ],
+            [
+              "llama-origin",
+              475.874,
+              489.545
+            ],
+            [
+              "open-myth",
+              489.545,
+              519.772
+            ],
+            [
+              "llama-card",
+              519.772,
+              535.159
+            ],
+            [
+              "mistral-origin",
+              535.159,
+              563.793
+            ],
+            [
+              "mistral-card",
+              563.793,
+              582.32
+            ],
+            [
+              "dense-models",
+              582.32,
+              599.594
+            ],
+            [
+              "experts",
+              599.594,
+              617.066
+            ],
+            [
+              "moe-predict",
+              617.066,
+              651.16
+            ],
+            [
+              "deepseek-origin",
+              651.16,
+              680.924
+            ],
+            [
+              "cost-claim",
+              680.924,
+              695.505
+            ],
+            [
+              "nvidia-drop",
+              695.505,
+              709.941
+            ],
+            [
+              "cost-caveat",
+              709.941,
+              735.65
+            ],
+            [
+              "deepseek-card",
+              735.65,
+              755.885
+            ],
+            [
+              "chinese-wave",
+              755.885,
+              778.159
+            ],
+            [
+              "openness",
+              778.159,
+              794.076
+            ],
+            [
+              "training-cutoff",
+              794.076,
+              804.338
+            ],
+            [
+              "retrieval",
+              804.338,
+              822.564
+            ],
+            [
+              "answer-engine",
+              822.564,
+              836.265
+            ],
+            [
+              "perplexity-card",
+              836.265,
+              848.22
+            ],
+            [
+              "beyond-text",
+              848.22,
+              861.206
+            ],
+            [
+              "montage",
+              861.206,
+              877.561
+            ],
+            [
+              "shared-block",
+              877.561,
+              886.718
+            ],
+            [
+              "map-complete",
+              886.718,
+              900.671
+            ],
+            [
+              "root-ignites",
+              900.671,
+              920.275
+            ],
+            [
+              "attention",
+              920.275,
+              942.871
+            ],
+            [
+              "one-design",
+              942.871,
+              959.293
+            ],
+            [
+              "router-own",
+              959.293,
+              997.33
+            ],
+            [
+              "router-search",
+              997.33,
+              1004.314
+            ],
+            [
+              "router-chat",
+              1004.314,
+              1034.409
+            ],
+            [
+              "changed-case",
+              1034.409,
+              1067.449
+            ],
+            [
+              "close",
+              1067.449,
+              1085.734
+            ],
+            [
+              "end-card",
+              1085.734,
+              1091.314
+            ]
+          ],
+          "after": [
+            [
+              "hook-nvidia-day",
+              0,
+              38.568
+            ],
+            [
+              "car-and-engine-2",
+              38.568,
+              66.602
+            ],
+            [
+              "tokens",
+              66.602,
+              82.045
+            ],
+            [
+              "next-token",
+              82.045,
+              95.043
+            ],
+            [
+              "weights",
+              95.043,
+              108.926
+            ],
+            [
+              "wrapped-model",
+              108.926,
+              131.926
+            ],
+            [
+              "chatgpt-origin",
+              131.926,
+              151.916
+            ],
+            [
+              "gpt-letters",
+              151.916,
+              165.932
+            ],
+            [
+              "version-myth",
+              165.932,
+              191.851
+            ],
+            [
+              "chatgpt-card",
+              191.851,
+              219.248
+            ],
+            [
+              "claude-origin",
+              219.248,
+              235.351
+            ],
+            [
+              "claude-card",
+              235.351,
+              252.858
+            ],
+            [
+              "gemini-origin",
+              252.858,
+              274.897
+            ],
+            [
+              "gemini-senses",
+              274.897,
+              283.185
+            ],
+            [
+              "gemini-card",
+              283.185,
+              297.758
+            ],
+            [
+              "big-three",
+              297.758,
+              310.627
+            ],
+            [
+              "copilot-engine",
+              310.627,
+              322.401
+            ],
+            [
+              "placement-intent",
+              322.401,
+              338.414
+            ],
+            [
+              "copilot-card",
+              338.414,
+              355.972
+            ],
+            [
+              "grok-origin",
+              355.972,
+              372.375
+            ],
+            [
+              "grok-failures",
+              372.375,
+              396.278
+            ],
+            [
+              "grok-card",
+              396.278,
+              411.25
+            ],
+            [
+              "context-window",
+              411.25,
+              432.597
+            ],
+            [
+              "million-tokens",
+              432.597,
+              442.613
+            ],
+            [
+              "thinking-models",
+              442.613,
+              463.739
+            ],
+            [
+              "rented-owned",
+              463.739,
+              482.74
+            ],
+            [
+              "llama-origin",
+              482.74,
+              496.411
+            ],
+            [
+              "open-myth",
+              496.411,
+              526.638
+            ],
+            [
+              "llama-card",
+              526.638,
+              542.025
+            ],
+            [
+              "mistral-origin",
+              542.025,
+              570.659
+            ],
+            [
+              "mistral-card",
+              570.659,
+              589.186
+            ],
+            [
+              "dense-models",
+              589.186,
+              606.46
+            ],
+            [
+              "experts",
+              606.46,
+              623.932
+            ],
+            [
+              "moe-predict",
+              623.932,
+              658.026
+            ],
+            [
+              "deepseek-origin",
+              658.026,
+              687.79
+            ],
+            [
+              "cost-claim",
+              687.79,
+              702.371
+            ],
+            [
+              "nvidia-drop",
+              702.371,
+              716.807
+            ],
+            [
+              "cost-caveat",
+              716.807,
+              742.516
+            ],
+            [
+              "deepseek-card",
+              742.516,
+              762.751
+            ],
+            [
+              "chinese-wave",
+              762.751,
+              785.025
+            ],
+            [
+              "openness",
+              785.025,
+              800.942
+            ],
+            [
+              "training-cutoff",
+              800.942,
+              811.204
+            ],
+            [
+              "retrieval",
+              811.204,
+              829.43
+            ],
+            [
+              "answer-engine",
+              829.43,
+              843.131
+            ],
+            [
+              "perplexity-card",
+              843.131,
+              855.086
+            ],
+            [
+              "beyond-text",
+              855.086,
+              868.072
+            ],
+            [
+              "montage",
+              868.072,
+              884.427
+            ],
+            [
+              "shared-block",
+              884.427,
+              893.584
+            ],
+            [
+              "map-complete",
+              893.584,
+              907.537
+            ],
+            [
+              "root-ignites",
+              907.537,
+              927.141
+            ],
+            [
+              "attention",
+              927.141,
+              949.737
+            ],
+            [
+              "one-design",
+              949.737,
+              966.159
+            ],
+            [
+              "router-own",
+              966.159,
+              1004.196
+            ],
+            [
+              "router-search",
+              1004.196,
+              1011.18
+            ],
+            [
+              "router-chat",
+              1011.18,
+              1041.275
+            ],
+            [
+              "changed-case",
+              1041.275,
+              1074.315
+            ],
+            [
+              "close",
+              1074.315,
+              1092.6
+            ],
+            [
+              "end-card",
+              1092.6,
+              1098.18
+            ]
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "duration",
+          "before": 1091.314,
+          "after": 1098.18
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "parent": 39,
+      "at": 1792193432798,
+      "author": "creator",
+      "note": "Played version “As planned” of Scene 06.",
+      "scenes": [
+        "chat-on-top",
+        "wrapped-model"
+      ],
+      "changes": [
+        {
+          "scene": "chat-on-top",
+          "field": "scene",
+          "before": null,
+          "after": {
+            "id": "chat-on-top",
+            "title": "From predictor to chatbot",
+            "short": "Chatbot",
+            "category": "concept",
+            "chapter": "primer",
+            "camera": {
+              "shot": "",
+              "angle": "",
+              "move": "",
+              "transition": "Cut"
+            },
+            "narration": [
+              {
+                "id": "pqaduu2",
+                "say": "A chatbot is this predictor trained further to follow instructions."
+              },
+              {
+                "id": "pgev4qa",
+                "say": "The app wraps it with your history, file uploads and search."
+              },
+              {
+                "id": "p0u4q7b",
+                "say": "And almost every text model you'll meet shares one underlying design; where it came from is the end of this story."
+              },
+              {
+                "id": "p0hyzk5",
+                "pause": "a faint line settles beneath the empty map, unnamed",
+                "reason": "transition",
+                "seconds": 2
+              }
+            ],
+            "visuals": [
+              "0.0s Continuing from scene 05's purple tokens, a prompt is typed: 'How do I fix a leaky faucet?'. The raw MODEL just autocompletes more forum questions: 'How do I fix a leaky pipe? How do I fix a door?'",
+              "1.8s INSTRUCTION TRAINING stamps over the model as a pair of dialogue cards (user ask → helpful answer) feeds in; its label flips MODEL → CHAT MODEL and the output snaps into a direct, helpful answer",
+              "3.9s A clean floating app window frames the conversation. Outside the CHAT MODEL box, three tool badges snap onto the window frame: History (left sidebar), File uploads (paperclip), Search (magnifier), each feeding the prompt bar by a thin line",
+              "7.4s A faint amber filament glows through the base of the CHAT MODEL box, like the strand powering it; the camera zooms out to the blank map grid and the line extends across the whole canvas, unlabelled",
+              "14.1s The faint amber line holds silently across the empty map"
+            ],
+            "motion": [],
+            "onScreen": [
+              "How do I fix a leaky faucet?",
+              "INSTRUCTION TRAINING",
+              "CHAT MODEL"
+            ],
+            "composition": "",
+            "purpose": "Connect the predictor to the chat app and plant the root line without naming it",
+            "assumes": [
+              "weights come from training",
+              "an app is built around a model"
+            ],
+            "establishes": [
+              "a chatbot is a predictor trained to follow instructions, wrapped in an app",
+              "almost every text model shares one design, whose origin comes later"
+            ],
+            "link": "With the shared job in place, the map can fill, starting with the lab most people met first.",
+            "keep": [
+              "The chat app's extras (History, File uploads, Search) sit around the AI model on the window frame, not inside it",
+              "The root line is faint and carries no label or date",
+              "Scene 05's purple tokens carry straight into the opening",
+              "The raw model autocompletes questions; only the chat model answers"
+            ],
+            "thumb": 0.49523809523809526,
+            "beats": [
+              [
+                0,
+                "Continuing from scene 05's purple tokens, a prompt is typed: 'How do I fix a leaky faucet?'. The raw MODEL just autocompletes more forum questions: 'How do I fix a leaky pipe? How do I fix a door?'",
+                {
+                  "part": "pqaduu2",
+                  "attend": "model"
+                }
+              ],
+              [
+                1.8,
+                "INSTRUCTION TRAINING stamps over the model as a pair of dialogue cards (user ask → helpful answer) feeds in; its label flips MODEL → CHAT MODEL and the output snaps into a direct, helpful answer",
+                {
+                  "part": "pqaduu2",
+                  "attend": "model"
+                }
+              ],
+              [
+                3.9,
+                "A clean floating app window frames the conversation. Outside the CHAT MODEL box, three tool badges snap onto the window frame: History (left sidebar), File uploads (paperclip), Search (magnifier), each feeding the prompt bar by a thin line",
+                {
+                  "part": "pgev4qa",
+                  "attend": "chat-app"
+                }
+              ],
+              [
+                7.4,
+                "A faint amber filament glows through the base of the CHAT MODEL box, like the strand powering it; the camera zooms out to the blank map grid and the line extends across the whole canvas, unlabelled",
+                {
+                  "part": "p0u4q7b",
+                  "attend": "root-line"
+                }
+              ],
+              [
+                14.1,
+                "The faint amber line holds silently across the empty map",
+                {
+                  "part": "p0hyzk5",
+                  "attend": "root-line"
+                }
+              ]
+            ],
+            "sfx": [
+              [
+                7.395,
+                "Soft root-line tone, the first time the ear hears it",
+                {
+                  "part": "p0u4q7b"
+                }
+              ]
+            ],
+            "voiceTiming": {
+              "signature": "[{\"id\":\"pqaduu2\",\"say\":\"A chatbot is this predictor trained further to follow instructions.\"},{\"id\":\"pgev4qa\",\"say\":\"The app wraps it with your history, file uploads and search.\"},{\"id\":\"p0u4q7b\",\"say\":\"And almost every text model you'll meet shares one underlying design; where it came from is the end of this story.\"},{\"id\":\"p0hyzk5\",\"pause\":\"a faint line settles beneath the empty map, unnamed\",\"reason\":\"transition\",\"seconds\":2}]",
+              "duration": 16.134,
+              "parts": [
+                {
+                  "id": "pqaduu2",
+                  "start": 0,
+                  "end": 3.744
+                },
+                {
+                  "id": "pgev4qa",
+                  "start": 3.924,
+                  "end": 7.215
+                },
+                {
+                  "id": "p0u4q7b",
+                  "start": 7.395,
+                  "end": 14.134
+                },
+                {
+                  "id": "p0hyzk5",
+                  "start": 14.134,
+                  "end": 16.134
+                }
+              ]
+            },
+            "visualClocks": [
+              {
+                "code": "sjzl9",
+                "duration": 19.499999999999986,
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4.2,
+                    3.924
+                  ],
+                  [
+                    8.8,
+                    7.395
+                  ],
+                  [
+                    17.5,
+                    14.134
+                  ],
+                  [
+                    19.499999999999986,
+                    16.134
+                  ]
+                ]
+              },
+              {
+                "code": "5avnd9",
+                "duration": 19.499999999999986,
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4.2,
+                    3.924
+                  ],
+                  [
+                    8.8,
+                    7.395
+                  ],
+                  [
+                    17.5,
+                    14.134
+                  ],
+                  [
+                    19.499999999999986,
+                    16.134
+                  ]
+                ]
+              },
+              {
+                "code": "1av8lq3",
+                "duration": 19.499999999999986,
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4.2,
+                    3.924
+                  ],
+                  [
+                    8.8,
+                    7.395
+                  ],
+                  [
+                    17.5,
+                    14.134
+                  ],
+                  [
+                    19.499999999999986,
+                    16.134
+                  ]
+                ]
+              }
+            ],
+            "type": [
+              [
+                0,
+                "How do I fix a leaky faucet?",
+                {
+                  "part": "pqaduu2"
+                }
+              ],
+              [
+                1.8,
+                "INSTRUCTION TRAINING",
+                {
+                  "part": "pqaduu2"
+                }
+              ],
+              [
+                2.6,
+                "CHAT MODEL",
+                {
+                  "part": "pqaduu2"
+                }
+              ]
+            ],
+            "duration": 16.1
+          }
+        },
+        {
+          "scene": "wrapped-model",
+          "field": "scene",
+          "before": {
+            "id": "wrapped-model",
+            "title": "The model inside the harness",
+            "short": "Harness",
+            "category": "concept",
+            "chapter": "primer",
+            "camera": {
+              "shot": "",
+              "angle": "",
+              "move": "",
+              "transition": "Fade up from black"
+            },
+            "narration": [
+              {
+                "id": "prsjvyv",
+                "say": "Fresh from its first training, a model only continues text."
+              },
+              {
+                "id": "pbc1zvw",
+                "say": "A chatbot's model gets extra training on questions answered well."
+              },
+              {
+                "id": "pw7o5t8",
+                "say": "The app then wraps it in a harness: tools that feed it your material and act on its requests."
+              },
+              {
+                "id": "plx86gz",
+                "say": "Harnesses vary from app to app, but the models inside mostly share one design."
+              }
+            ],
+            "visuals": [
+              "0.0s The prompt 'How do I fix a leaky tap?' goes into the model on its own, and it carries on with more questions of the same kind: 'How do I fix a leaky pipe? How do I unblock a drain?'",
+              "4.3s Pairs of example questions and good answers feed into the model, and it changes from model to chat model. The same prompt now gets a direct answer: 'Turn off the water supply under the sink first.'",
+              "8.7s The chat app forms around the chat model as a harness of six tools: History, Files and Connectors carry material in, and Search, Run scripts and Skills act on what the model writes. The chat model stays in the middle, and every tool sits outside it.",
+              "16.9s One request makes the round trip: the chat model writes a search request as text, the harness runs the search, and the results come back to the chat model as text",
+              "16.9s Two more chat apps appear beside the first, each with a different set of tools. Opened up, the models inside all have the same inner shape.",
+              "22.5s A faint line runs beneath the models of all three apps and joins them, with no label and no date"
+            ],
+            "motion": [],
+            "onScreen": [
+              "How do I fix a leaky tap?",
+              "Chat model",
+              "Harness",
+              "History · Files · Connectors · Search · Run scripts · Skills"
+            ],
+            "composition": "",
+            "purpose": "Show that a chatbot is a model trained further to answer, wrapped by its app in a harness of tools, and plant the root line under the models without naming it",
+            "assumes": [
+              "a model predicts the next token, one token at a time",
+              "weights come from training, and whoever holds them can run the model",
+              "an app is built around a model"
+            ],
+            "establishes": [
+              "a chatbot is a predictor trained to follow instructions, wrapped in an app",
+              "the app's harness feeds the model your material and carries out what the model asks for, such as a search",
+              "harnesses vary from app to app, but almost every text model inside shares one design, whose origin comes later"
+            ],
+            "link": "If the models inside mostly share one design, what sets them apart is who made them and why, so the map can now fill in lab by lab.",
+            "keep": [
+              "The raw model only continues the question, and only the chat model answers it: both outputs are readable",
+              "All six harness tools sit outside the chat model, which only ever takes in and writes text",
+              "The search round trip reads in order: the model's request, the harness runs it, the results come back",
+              "The three chat apps have different tools, but the models inside them look alike",
+              "The root line is faint, joins the models, and carries no label, date or name"
+            ],
+            "thumb": 0.7782608695652173,
+            "beats": [
+              [
+                0,
+                "The prompt 'How do I fix a leaky tap?' goes into the model on its own, and it carries on with more questions of the same kind: 'How do I fix a leaky pipe? How do I unblock a drain?'",
+                {
+                  "part": "prsjvyv",
+                  "attend": "model"
+                }
+              ],
+              [
+                4.3,
+                "Pairs of example questions and good answers feed into the model, and it changes from model to chat model. The same prompt now gets a direct answer: 'Turn off the water supply under the sink first.'",
+                {
+                  "part": "pbc1zvw",
+                  "attend": "model"
+                }
+              ],
+              [
+                8.7,
+                "The chat app forms around the chat model as a harness of six tools: History, Files and Connectors carry material in, and Search, Run scripts and Skills act on what the model writes. The chat model stays in the middle, and every tool sits outside it.",
+                {
+                  "part": "pw7o5t8",
+                  "attend": "chat-app"
+                }
+              ],
+              [
+                16.9,
+                "One request makes the round trip: the chat model writes a search request as text, the harness runs the search, and the results come back to the chat model as text",
+                {
+                  "part": "pw7o5t8",
+                  "at": "end",
+                  "attend": "chat-app"
+                }
+              ],
+              [
+                16.9,
+                "Two more chat apps appear beside the first, each with a different set of tools. Opened up, the models inside all have the same inner shape.",
+                {
+                  "part": "plx86gz",
+                  "attend": "model"
+                }
+              ],
+              [
+                22.5,
+                "A faint line runs beneath the models of all three apps and joins them, with no label and no date",
+                {
+                  "part": "plx86gz",
+                  "at": "end",
+                  "attend": "root-line"
+                }
+              ]
+            ],
+            "sfx": [
+              [
+                16.9,
+                "Soft root-line tone, the first time the ear hears it",
+                {
+                  "part": "plx86gz"
+                }
+              ]
+            ],
+            "type": [
+              [
+                0,
+                "How do I fix a leaky tap?",
+                {
+                  "part": "prsjvyv"
+                }
+              ],
+              [
+                4.3,
+                "Chat model",
+                {
+                  "part": "pbc1zvw"
+                }
+              ],
+              [
+                8.7,
+                "Harness",
+                {
+                  "part": "pw7o5t8"
+                }
+              ],
+              [
+                12.8,
+                "History · Files · Connectors · Search · Run scripts · Skills",
+                {
+                  "part": "pw7o5t8"
+                }
+              ]
+            ],
+            "duration": 23
+          },
+          "after": null
+        },
+        {
+          "scene": "$board",
+          "field": "scene order",
+          "before": [
+            "hook-nvidia-day",
+            "car-and-engine-2",
+            "tokens",
+            "next-token",
+            "weights",
+            "wrapped-model",
+            "chatgpt-origin",
+            "gpt-letters",
+            "version-myth",
+            "chatgpt-card",
+            "claude-origin",
+            "claude-card",
+            "gemini-origin",
+            "gemini-senses",
+            "gemini-card",
+            "big-three",
+            "copilot-engine",
+            "placement-intent",
+            "copilot-card",
+            "grok-origin",
+            "grok-failures",
+            "grok-card",
+            "context-window",
+            "million-tokens",
+            "thinking-models",
+            "rented-owned",
+            "llama-origin",
+            "open-myth",
+            "llama-card",
+            "mistral-origin",
+            "mistral-card",
+            "dense-models",
+            "experts",
+            "moe-predict",
+            "deepseek-origin",
+            "cost-claim",
+            "nvidia-drop",
+            "cost-caveat",
+            "deepseek-card",
+            "chinese-wave",
+            "openness",
+            "training-cutoff",
+            "retrieval",
+            "answer-engine",
+            "perplexity-card",
+            "beyond-text",
+            "montage",
+            "shared-block",
+            "map-complete",
+            "root-ignites",
+            "attention",
+            "one-design",
+            "router-own",
+            "router-search",
+            "router-chat",
+            "changed-case",
+            "close",
+            "end-card"
+          ],
+          "after": [
+            "hook-nvidia-day",
+            "car-and-engine-2",
+            "tokens",
+            "next-token",
+            "weights",
+            "chat-on-top",
+            "chatgpt-origin",
+            "gpt-letters",
+            "version-myth",
+            "chatgpt-card",
+            "claude-origin",
+            "claude-card",
+            "gemini-origin",
+            "gemini-senses",
+            "gemini-card",
+            "big-three",
+            "copilot-engine",
+            "placement-intent",
+            "copilot-card",
+            "grok-origin",
+            "grok-failures",
+            "grok-card",
+            "context-window",
+            "million-tokens",
+            "thinking-models",
+            "rented-owned",
+            "llama-origin",
+            "open-myth",
+            "llama-card",
+            "mistral-origin",
+            "mistral-card",
+            "dense-models",
+            "experts",
+            "moe-predict",
+            "deepseek-origin",
+            "cost-claim",
+            "nvidia-drop",
+            "cost-caveat",
+            "deepseek-card",
+            "chinese-wave",
+            "openness",
+            "training-cutoff",
+            "retrieval",
+            "answer-engine",
+            "perplexity-card",
+            "beyond-text",
+            "montage",
+            "shared-block",
+            "map-complete",
+            "root-ignites",
+            "attention",
+            "one-design",
+            "router-own",
+            "router-search",
+            "router-chat",
+            "changed-case",
+            "close",
+            "end-card"
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "timeline",
+          "before": [
+            [
+              "hook-nvidia-day",
+              0,
+              38.568
+            ],
+            [
+              "car-and-engine-2",
+              38.568,
+              66.602
+            ],
+            [
+              "tokens",
+              66.602,
+              82.045
+            ],
+            [
+              "next-token",
+              82.045,
+              95.043
+            ],
+            [
+              "weights",
+              95.043,
+              108.926
+            ],
+            [
+              "wrapped-model",
+              108.926,
+              131.926
+            ],
+            [
+              "chatgpt-origin",
+              131.926,
+              151.916
+            ],
+            [
+              "gpt-letters",
+              151.916,
+              165.932
+            ],
+            [
+              "version-myth",
+              165.932,
+              191.851
+            ],
+            [
+              "chatgpt-card",
+              191.851,
+              219.248
+            ],
+            [
+              "claude-origin",
+              219.248,
+              235.351
+            ],
+            [
+              "claude-card",
+              235.351,
+              252.858
+            ],
+            [
+              "gemini-origin",
+              252.858,
+              274.897
+            ],
+            [
+              "gemini-senses",
+              274.897,
+              283.185
+            ],
+            [
+              "gemini-card",
+              283.185,
+              297.758
+            ],
+            [
+              "big-three",
+              297.758,
+              310.627
+            ],
+            [
+              "copilot-engine",
+              310.627,
+              322.401
+            ],
+            [
+              "placement-intent",
+              322.401,
+              338.414
+            ],
+            [
+              "copilot-card",
+              338.414,
+              355.972
+            ],
+            [
+              "grok-origin",
+              355.972,
+              372.375
+            ],
+            [
+              "grok-failures",
+              372.375,
+              396.278
+            ],
+            [
+              "grok-card",
+              396.278,
+              411.25
+            ],
+            [
+              "context-window",
+              411.25,
+              432.597
+            ],
+            [
+              "million-tokens",
+              432.597,
+              442.613
+            ],
+            [
+              "thinking-models",
+              442.613,
+              463.739
+            ],
+            [
+              "rented-owned",
+              463.739,
+              482.74
+            ],
+            [
+              "llama-origin",
+              482.74,
+              496.411
+            ],
+            [
+              "open-myth",
+              496.411,
+              526.638
+            ],
+            [
+              "llama-card",
+              526.638,
+              542.025
+            ],
+            [
+              "mistral-origin",
+              542.025,
+              570.659
+            ],
+            [
+              "mistral-card",
+              570.659,
+              589.186
+            ],
+            [
+              "dense-models",
+              589.186,
+              606.46
+            ],
+            [
+              "experts",
+              606.46,
+              623.932
+            ],
+            [
+              "moe-predict",
+              623.932,
+              658.026
+            ],
+            [
+              "deepseek-origin",
+              658.026,
+              687.79
+            ],
+            [
+              "cost-claim",
+              687.79,
+              702.371
+            ],
+            [
+              "nvidia-drop",
+              702.371,
+              716.807
+            ],
+            [
+              "cost-caveat",
+              716.807,
+              742.516
+            ],
+            [
+              "deepseek-card",
+              742.516,
+              762.751
+            ],
+            [
+              "chinese-wave",
+              762.751,
+              785.025
+            ],
+            [
+              "openness",
+              785.025,
+              800.942
+            ],
+            [
+              "training-cutoff",
+              800.942,
+              811.204
+            ],
+            [
+              "retrieval",
+              811.204,
+              829.43
+            ],
+            [
+              "answer-engine",
+              829.43,
+              843.131
+            ],
+            [
+              "perplexity-card",
+              843.131,
+              855.086
+            ],
+            [
+              "beyond-text",
+              855.086,
+              868.072
+            ],
+            [
+              "montage",
+              868.072,
+              884.427
+            ],
+            [
+              "shared-block",
+              884.427,
+              893.584
+            ],
+            [
+              "map-complete",
+              893.584,
+              907.537
+            ],
+            [
+              "root-ignites",
+              907.537,
+              927.141
+            ],
+            [
+              "attention",
+              927.141,
+              949.737
+            ],
+            [
+              "one-design",
+              949.737,
+              966.159
+            ],
+            [
+              "router-own",
+              966.159,
+              1004.196
+            ],
+            [
+              "router-search",
+              1004.196,
+              1011.18
+            ],
+            [
+              "router-chat",
+              1011.18,
+              1041.275
+            ],
+            [
+              "changed-case",
+              1041.275,
+              1074.315
+            ],
+            [
+              "close",
+              1074.315,
+              1092.6
+            ],
+            [
+              "end-card",
+              1092.6,
+              1098.18
+            ]
+          ],
+          "after": [
+            [
+              "hook-nvidia-day",
+              0,
+              38.568
+            ],
+            [
+              "car-and-engine-2",
+              38.568,
+              66.602
+            ],
+            [
+              "tokens",
+              66.602,
+              82.045
+            ],
+            [
+              "next-token",
+              82.045,
+              95.043
+            ],
+            [
+              "weights",
+              95.043,
+              108.926
+            ],
+            [
+              "chat-on-top",
+              108.926,
+              125.06
+            ],
+            [
+              "chatgpt-origin",
+              125.06,
+              145.05
+            ],
+            [
+              "gpt-letters",
+              145.05,
+              159.066
+            ],
+            [
+              "version-myth",
+              159.066,
+              184.985
+            ],
+            [
+              "chatgpt-card",
+              184.985,
+              212.382
+            ],
+            [
+              "claude-origin",
+              212.382,
+              228.485
+            ],
+            [
+              "claude-card",
+              228.485,
+              245.992
+            ],
+            [
+              "gemini-origin",
+              245.992,
+              268.031
+            ],
+            [
+              "gemini-senses",
+              268.031,
+              276.319
+            ],
+            [
+              "gemini-card",
+              276.319,
+              290.892
+            ],
+            [
+              "big-three",
+              290.892,
+              303.761
+            ],
+            [
+              "copilot-engine",
+              303.761,
+              315.535
+            ],
+            [
+              "placement-intent",
+              315.535,
+              331.548
+            ],
+            [
+              "copilot-card",
+              331.548,
+              349.106
+            ],
+            [
+              "grok-origin",
+              349.106,
+              365.509
+            ],
+            [
+              "grok-failures",
+              365.509,
+              389.412
+            ],
+            [
+              "grok-card",
+              389.412,
+              404.384
+            ],
+            [
+              "context-window",
+              404.384,
+              425.731
+            ],
+            [
+              "million-tokens",
+              425.731,
+              435.747
+            ],
+            [
+              "thinking-models",
+              435.747,
+              456.873
+            ],
+            [
+              "rented-owned",
+              456.873,
+              475.874
+            ],
+            [
+              "llama-origin",
+              475.874,
+              489.545
+            ],
+            [
+              "open-myth",
+              489.545,
+              519.772
+            ],
+            [
+              "llama-card",
+              519.772,
+              535.159
+            ],
+            [
+              "mistral-origin",
+              535.159,
+              563.793
+            ],
+            [
+              "mistral-card",
+              563.793,
+              582.32
+            ],
+            [
+              "dense-models",
+              582.32,
+              599.594
+            ],
+            [
+              "experts",
+              599.594,
+              617.066
+            ],
+            [
+              "moe-predict",
+              617.066,
+              651.16
+            ],
+            [
+              "deepseek-origin",
+              651.16,
+              680.924
+            ],
+            [
+              "cost-claim",
+              680.924,
+              695.505
+            ],
+            [
+              "nvidia-drop",
+              695.505,
+              709.941
+            ],
+            [
+              "cost-caveat",
+              709.941,
+              735.65
+            ],
+            [
+              "deepseek-card",
+              735.65,
+              755.885
+            ],
+            [
+              "chinese-wave",
+              755.885,
+              778.159
+            ],
+            [
+              "openness",
+              778.159,
+              794.076
+            ],
+            [
+              "training-cutoff",
+              794.076,
+              804.338
+            ],
+            [
+              "retrieval",
+              804.338,
+              822.564
+            ],
+            [
+              "answer-engine",
+              822.564,
+              836.265
+            ],
+            [
+              "perplexity-card",
+              836.265,
+              848.22
+            ],
+            [
+              "beyond-text",
+              848.22,
+              861.206
+            ],
+            [
+              "montage",
+              861.206,
+              877.561
+            ],
+            [
+              "shared-block",
+              877.561,
+              886.718
+            ],
+            [
+              "map-complete",
+              886.718,
+              900.671
+            ],
+            [
+              "root-ignites",
+              900.671,
+              920.275
+            ],
+            [
+              "attention",
+              920.275,
+              942.871
+            ],
+            [
+              "one-design",
+              942.871,
+              959.293
+            ],
+            [
+              "router-own",
+              959.293,
+              997.33
+            ],
+            [
+              "router-search",
+              997.33,
+              1004.314
+            ],
+            [
+              "router-chat",
+              1004.314,
+              1034.409
+            ],
+            [
+              "changed-case",
+              1034.409,
+              1067.449
+            ],
+            [
+              "close",
+              1067.449,
+              1085.734
+            ],
+            [
+              "end-card",
+              1085.734,
+              1091.314
+            ]
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "duration",
+          "before": 1098.18,
+          "after": 1091.314
+        }
+      ]
+    },
+    {
+      "n": 41,
+      "parent": 40,
+      "at": 1792193434135,
+      "author": "creator",
+      "note": "Played version “Harness around the engine” of Scene 06.",
+      "scenes": [
+        "wrapped-model",
+        "chat-on-top"
+      ],
+      "changes": [
+        {
+          "scene": "wrapped-model",
+          "field": "scene",
+          "before": null,
+          "after": {
+            "id": "wrapped-model",
+            "title": "The model inside the harness",
+            "short": "Harness",
+            "category": "concept",
+            "chapter": "primer",
+            "camera": {
+              "shot": "",
+              "angle": "",
+              "move": "",
+              "transition": "Fade up from black"
+            },
+            "narration": [
+              {
+                "id": "prsjvyv",
+                "say": "Fresh from its first training, a model only continues text."
+              },
+              {
+                "id": "pbc1zvw",
+                "say": "A chatbot's model gets extra training on questions answered well."
+              },
+              {
+                "id": "pw7o5t8",
+                "say": "The app then wraps it in a harness: tools that feed it your material and act on its requests."
+              },
+              {
+                "id": "plx86gz",
+                "say": "Harnesses vary from app to app, but the models inside mostly share one design."
+              }
+            ],
+            "visuals": [
+              "0.0s The prompt 'How do I fix a leaky tap?' goes into the model on its own, and it carries on with more questions of the same kind: 'How do I fix a leaky pipe? How do I unblock a drain?'",
+              "4.3s Pairs of example questions and good answers feed into the model, and it changes from model to chat model. The same prompt now gets a direct answer: 'Turn off the water supply under the sink first.'",
+              "8.7s The chat app forms around the chat model as a harness of six tools: History, Files and Connectors carry material in, and Search, Run scripts and Skills act on what the model writes. The chat model stays in the middle, and every tool sits outside it.",
+              "16.9s One request makes the round trip: the chat model writes a search request as text, the harness runs the search, and the results come back to the chat model as text",
+              "16.9s Two more chat apps appear beside the first, each with a different set of tools. Opened up, the models inside all have the same inner shape.",
+              "22.5s A faint line runs beneath the models of all three apps and joins them, with no label and no date"
+            ],
+            "motion": [],
+            "onScreen": [
+              "How do I fix a leaky tap?",
+              "Chat model",
+              "Harness",
+              "History · Files · Connectors · Search · Run scripts · Skills"
+            ],
+            "composition": "",
+            "purpose": "Show that a chatbot is a model trained further to answer, wrapped by its app in a harness of tools, and plant the root line under the models without naming it",
+            "assumes": [
+              "a model predicts the next token, one token at a time",
+              "weights come from training, and whoever holds them can run the model",
+              "an app is built around a model"
+            ],
+            "establishes": [
+              "a chatbot is a predictor trained to follow instructions, wrapped in an app",
+              "the app's harness feeds the model your material and carries out what the model asks for, such as a search",
+              "harnesses vary from app to app, but almost every text model inside shares one design, whose origin comes later"
+            ],
+            "link": "If the models inside mostly share one design, what sets them apart is who made them and why, so the map can now fill in lab by lab.",
+            "keep": [
+              "The raw model only continues the question, and only the chat model answers it: both outputs are readable",
+              "All six harness tools sit outside the chat model, which only ever takes in and writes text",
+              "The search round trip reads in order: the model's request, the harness runs it, the results come back",
+              "The three chat apps have different tools, but the models inside them look alike",
+              "The root line is faint, joins the models, and carries no label, date or name"
+            ],
+            "thumb": 0.7782608695652173,
+            "beats": [
+              [
+                0,
+                "The prompt 'How do I fix a leaky tap?' goes into the model on its own, and it carries on with more questions of the same kind: 'How do I fix a leaky pipe? How do I unblock a drain?'",
+                {
+                  "part": "prsjvyv",
+                  "attend": "model"
+                }
+              ],
+              [
+                4.3,
+                "Pairs of example questions and good answers feed into the model, and it changes from model to chat model. The same prompt now gets a direct answer: 'Turn off the water supply under the sink first.'",
+                {
+                  "part": "pbc1zvw",
+                  "attend": "model"
+                }
+              ],
+              [
+                8.7,
+                "The chat app forms around the chat model as a harness of six tools: History, Files and Connectors carry material in, and Search, Run scripts and Skills act on what the model writes. The chat model stays in the middle, and every tool sits outside it.",
+                {
+                  "part": "pw7o5t8",
+                  "attend": "chat-app"
+                }
+              ],
+              [
+                16.9,
+                "One request makes the round trip: the chat model writes a search request as text, the harness runs the search, and the results come back to the chat model as text",
+                {
+                  "part": "pw7o5t8",
+                  "at": "end",
+                  "attend": "chat-app"
+                }
+              ],
+              [
+                16.9,
+                "Two more chat apps appear beside the first, each with a different set of tools. Opened up, the models inside all have the same inner shape.",
+                {
+                  "part": "plx86gz",
+                  "attend": "model"
+                }
+              ],
+              [
+                22.5,
+                "A faint line runs beneath the models of all three apps and joins them, with no label and no date",
+                {
+                  "part": "plx86gz",
+                  "at": "end",
+                  "attend": "root-line"
+                }
+              ]
+            ],
+            "sfx": [
+              [
+                16.9,
+                "Soft root-line tone, the first time the ear hears it",
+                {
+                  "part": "plx86gz"
+                }
+              ]
+            ],
+            "type": [
+              [
+                0,
+                "How do I fix a leaky tap?",
+                {
+                  "part": "prsjvyv"
+                }
+              ],
+              [
+                4.3,
+                "Chat model",
+                {
+                  "part": "pbc1zvw"
+                }
+              ],
+              [
+                8.7,
+                "Harness",
+                {
+                  "part": "pw7o5t8"
+                }
+              ],
+              [
+                12.8,
+                "History · Files · Connectors · Search · Run scripts · Skills",
+                {
+                  "part": "pw7o5t8"
+                }
+              ]
+            ],
+            "duration": 23
+          }
+        },
+        {
+          "scene": "chat-on-top",
+          "field": "scene",
+          "before": {
+            "id": "chat-on-top",
+            "title": "From predictor to chatbot",
+            "short": "Chatbot",
+            "category": "concept",
+            "chapter": "primer",
+            "camera": {
+              "shot": "",
+              "angle": "",
+              "move": "",
+              "transition": "Cut"
+            },
+            "narration": [
+              {
+                "id": "pqaduu2",
+                "say": "A chatbot is this predictor trained further to follow instructions."
+              },
+              {
+                "id": "pgev4qa",
+                "say": "The app wraps it with your history, file uploads and search."
+              },
+              {
+                "id": "p0u4q7b",
+                "say": "And almost every text model you'll meet shares one underlying design; where it came from is the end of this story."
+              },
+              {
+                "id": "p0hyzk5",
+                "pause": "a faint line settles beneath the empty map, unnamed",
+                "reason": "transition",
+                "seconds": 2
+              }
+            ],
+            "visuals": [
+              "0.0s Continuing from scene 05's purple tokens, a prompt is typed: 'How do I fix a leaky faucet?'. The raw MODEL just autocompletes more forum questions: 'How do I fix a leaky pipe? How do I fix a door?'",
+              "1.8s INSTRUCTION TRAINING stamps over the model as a pair of dialogue cards (user ask → helpful answer) feeds in; its label flips MODEL → CHAT MODEL and the output snaps into a direct, helpful answer",
+              "3.9s A clean floating app window frames the conversation. Outside the CHAT MODEL box, three tool badges snap onto the window frame: History (left sidebar), File uploads (paperclip), Search (magnifier), each feeding the prompt bar by a thin line",
+              "7.4s A faint amber filament glows through the base of the CHAT MODEL box, like the strand powering it; the camera zooms out to the blank map grid and the line extends across the whole canvas, unlabelled",
+              "14.1s The faint amber line holds silently across the empty map"
+            ],
+            "motion": [],
+            "onScreen": [
+              "How do I fix a leaky faucet?",
+              "INSTRUCTION TRAINING",
+              "CHAT MODEL"
+            ],
+            "composition": "",
+            "purpose": "Connect the predictor to the chat app and plant the root line without naming it",
+            "assumes": [
+              "weights come from training",
+              "an app is built around a model"
+            ],
+            "establishes": [
+              "a chatbot is a predictor trained to follow instructions, wrapped in an app",
+              "almost every text model shares one design, whose origin comes later"
+            ],
+            "link": "With the shared job in place, the map can fill, starting with the lab most people met first.",
+            "keep": [
+              "The chat app's extras (History, File uploads, Search) sit around the AI model on the window frame, not inside it",
+              "The root line is faint and carries no label or date",
+              "Scene 05's purple tokens carry straight into the opening",
+              "The raw model autocompletes questions; only the chat model answers"
+            ],
+            "thumb": 0.49523809523809526,
+            "beats": [
+              [
+                0,
+                "Continuing from scene 05's purple tokens, a prompt is typed: 'How do I fix a leaky faucet?'. The raw MODEL just autocompletes more forum questions: 'How do I fix a leaky pipe? How do I fix a door?'",
+                {
+                  "part": "pqaduu2",
+                  "attend": "model"
+                }
+              ],
+              [
+                1.8,
+                "INSTRUCTION TRAINING stamps over the model as a pair of dialogue cards (user ask → helpful answer) feeds in; its label flips MODEL → CHAT MODEL and the output snaps into a direct, helpful answer",
+                {
+                  "part": "pqaduu2",
+                  "attend": "model"
+                }
+              ],
+              [
+                3.9,
+                "A clean floating app window frames the conversation. Outside the CHAT MODEL box, three tool badges snap onto the window frame: History (left sidebar), File uploads (paperclip), Search (magnifier), each feeding the prompt bar by a thin line",
+                {
+                  "part": "pgev4qa",
+                  "attend": "chat-app"
+                }
+              ],
+              [
+                7.4,
+                "A faint amber filament glows through the base of the CHAT MODEL box, like the strand powering it; the camera zooms out to the blank map grid and the line extends across the whole canvas, unlabelled",
+                {
+                  "part": "p0u4q7b",
+                  "attend": "root-line"
+                }
+              ],
+              [
+                14.1,
+                "The faint amber line holds silently across the empty map",
+                {
+                  "part": "p0hyzk5",
+                  "attend": "root-line"
+                }
+              ]
+            ],
+            "sfx": [
+              [
+                7.395,
+                "Soft root-line tone, the first time the ear hears it",
+                {
+                  "part": "p0u4q7b"
+                }
+              ]
+            ],
+            "voiceTiming": {
+              "signature": "[{\"id\":\"pqaduu2\",\"say\":\"A chatbot is this predictor trained further to follow instructions.\"},{\"id\":\"pgev4qa\",\"say\":\"The app wraps it with your history, file uploads and search.\"},{\"id\":\"p0u4q7b\",\"say\":\"And almost every text model you'll meet shares one underlying design; where it came from is the end of this story.\"},{\"id\":\"p0hyzk5\",\"pause\":\"a faint line settles beneath the empty map, unnamed\",\"reason\":\"transition\",\"seconds\":2}]",
+              "duration": 16.134,
+              "parts": [
+                {
+                  "id": "pqaduu2",
+                  "start": 0,
+                  "end": 3.744
+                },
+                {
+                  "id": "pgev4qa",
+                  "start": 3.924,
+                  "end": 7.215
+                },
+                {
+                  "id": "p0u4q7b",
+                  "start": 7.395,
+                  "end": 14.134
+                },
+                {
+                  "id": "p0hyzk5",
+                  "start": 14.134,
+                  "end": 16.134
+                }
+              ]
+            },
+            "visualClocks": [
+              {
+                "code": "sjzl9",
+                "duration": 19.499999999999986,
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4.2,
+                    3.924
+                  ],
+                  [
+                    8.8,
+                    7.395
+                  ],
+                  [
+                    17.5,
+                    14.134
+                  ],
+                  [
+                    19.499999999999986,
+                    16.134
+                  ]
+                ]
+              },
+              {
+                "code": "5avnd9",
+                "duration": 19.499999999999986,
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4.2,
+                    3.924
+                  ],
+                  [
+                    8.8,
+                    7.395
+                  ],
+                  [
+                    17.5,
+                    14.134
+                  ],
+                  [
+                    19.499999999999986,
+                    16.134
+                  ]
+                ]
+              },
+              {
+                "code": "1av8lq3",
+                "duration": 19.499999999999986,
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4.2,
+                    3.924
+                  ],
+                  [
+                    8.8,
+                    7.395
+                  ],
+                  [
+                    17.5,
+                    14.134
+                  ],
+                  [
+                    19.499999999999986,
+                    16.134
+                  ]
+                ]
+              }
+            ],
+            "type": [
+              [
+                0,
+                "How do I fix a leaky faucet?",
+                {
+                  "part": "pqaduu2"
+                }
+              ],
+              [
+                1.8,
+                "INSTRUCTION TRAINING",
+                {
+                  "part": "pqaduu2"
+                }
+              ],
+              [
+                2.6,
+                "CHAT MODEL",
+                {
+                  "part": "pqaduu2"
+                }
+              ]
+            ],
+            "duration": 16.1
+          },
+          "after": null
+        },
+        {
+          "scene": "$board",
+          "field": "scene order",
+          "before": [
+            "hook-nvidia-day",
+            "car-and-engine-2",
+            "tokens",
+            "next-token",
+            "weights",
+            "chat-on-top",
+            "chatgpt-origin",
+            "gpt-letters",
+            "version-myth",
+            "chatgpt-card",
+            "claude-origin",
+            "claude-card",
+            "gemini-origin",
+            "gemini-senses",
+            "gemini-card",
+            "big-three",
+            "copilot-engine",
+            "placement-intent",
+            "copilot-card",
+            "grok-origin",
+            "grok-failures",
+            "grok-card",
+            "context-window",
+            "million-tokens",
+            "thinking-models",
+            "rented-owned",
+            "llama-origin",
+            "open-myth",
+            "llama-card",
+            "mistral-origin",
+            "mistral-card",
+            "dense-models",
+            "experts",
+            "moe-predict",
+            "deepseek-origin",
+            "cost-claim",
+            "nvidia-drop",
+            "cost-caveat",
+            "deepseek-card",
+            "chinese-wave",
+            "openness",
+            "training-cutoff",
+            "retrieval",
+            "answer-engine",
+            "perplexity-card",
+            "beyond-text",
+            "montage",
+            "shared-block",
+            "map-complete",
+            "root-ignites",
+            "attention",
+            "one-design",
+            "router-own",
+            "router-search",
+            "router-chat",
+            "changed-case",
+            "close",
+            "end-card"
+          ],
+          "after": [
+            "hook-nvidia-day",
+            "car-and-engine-2",
+            "tokens",
+            "next-token",
+            "weights",
+            "wrapped-model",
+            "chatgpt-origin",
+            "gpt-letters",
+            "version-myth",
+            "chatgpt-card",
+            "claude-origin",
+            "claude-card",
+            "gemini-origin",
+            "gemini-senses",
+            "gemini-card",
+            "big-three",
+            "copilot-engine",
+            "placement-intent",
+            "copilot-card",
+            "grok-origin",
+            "grok-failures",
+            "grok-card",
+            "context-window",
+            "million-tokens",
+            "thinking-models",
+            "rented-owned",
+            "llama-origin",
+            "open-myth",
+            "llama-card",
+            "mistral-origin",
+            "mistral-card",
+            "dense-models",
+            "experts",
+            "moe-predict",
+            "deepseek-origin",
+            "cost-claim",
+            "nvidia-drop",
+            "cost-caveat",
+            "deepseek-card",
+            "chinese-wave",
+            "openness",
+            "training-cutoff",
+            "retrieval",
+            "answer-engine",
+            "perplexity-card",
+            "beyond-text",
+            "montage",
+            "shared-block",
+            "map-complete",
+            "root-ignites",
+            "attention",
+            "one-design",
+            "router-own",
+            "router-search",
+            "router-chat",
+            "changed-case",
+            "close",
+            "end-card"
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "timeline",
+          "before": [
+            [
+              "hook-nvidia-day",
+              0,
+              38.568
+            ],
+            [
+              "car-and-engine-2",
+              38.568,
+              66.602
+            ],
+            [
+              "tokens",
+              66.602,
+              82.045
+            ],
+            [
+              "next-token",
+              82.045,
+              95.043
+            ],
+            [
+              "weights",
+              95.043,
+              108.926
+            ],
+            [
+              "chat-on-top",
+              108.926,
+              125.06
+            ],
+            [
+              "chatgpt-origin",
+              125.06,
+              145.05
+            ],
+            [
+              "gpt-letters",
+              145.05,
+              159.066
+            ],
+            [
+              "version-myth",
+              159.066,
+              184.985
+            ],
+            [
+              "chatgpt-card",
+              184.985,
+              212.382
+            ],
+            [
+              "claude-origin",
+              212.382,
+              228.485
+            ],
+            [
+              "claude-card",
+              228.485,
+              245.992
+            ],
+            [
+              "gemini-origin",
+              245.992,
+              268.031
+            ],
+            [
+              "gemini-senses",
+              268.031,
+              276.319
+            ],
+            [
+              "gemini-card",
+              276.319,
+              290.892
+            ],
+            [
+              "big-three",
+              290.892,
+              303.761
+            ],
+            [
+              "copilot-engine",
+              303.761,
+              315.535
+            ],
+            [
+              "placement-intent",
+              315.535,
+              331.548
+            ],
+            [
+              "copilot-card",
+              331.548,
+              349.106
+            ],
+            [
+              "grok-origin",
+              349.106,
+              365.509
+            ],
+            [
+              "grok-failures",
+              365.509,
+              389.412
+            ],
+            [
+              "grok-card",
+              389.412,
+              404.384
+            ],
+            [
+              "context-window",
+              404.384,
+              425.731
+            ],
+            [
+              "million-tokens",
+              425.731,
+              435.747
+            ],
+            [
+              "thinking-models",
+              435.747,
+              456.873
+            ],
+            [
+              "rented-owned",
+              456.873,
+              475.874
+            ],
+            [
+              "llama-origin",
+              475.874,
+              489.545
+            ],
+            [
+              "open-myth",
+              489.545,
+              519.772
+            ],
+            [
+              "llama-card",
+              519.772,
+              535.159
+            ],
+            [
+              "mistral-origin",
+              535.159,
+              563.793
+            ],
+            [
+              "mistral-card",
+              563.793,
+              582.32
+            ],
+            [
+              "dense-models",
+              582.32,
+              599.594
+            ],
+            [
+              "experts",
+              599.594,
+              617.066
+            ],
+            [
+              "moe-predict",
+              617.066,
+              651.16
+            ],
+            [
+              "deepseek-origin",
+              651.16,
+              680.924
+            ],
+            [
+              "cost-claim",
+              680.924,
+              695.505
+            ],
+            [
+              "nvidia-drop",
+              695.505,
+              709.941
+            ],
+            [
+              "cost-caveat",
+              709.941,
+              735.65
+            ],
+            [
+              "deepseek-card",
+              735.65,
+              755.885
+            ],
+            [
+              "chinese-wave",
+              755.885,
+              778.159
+            ],
+            [
+              "openness",
+              778.159,
+              794.076
+            ],
+            [
+              "training-cutoff",
+              794.076,
+              804.338
+            ],
+            [
+              "retrieval",
+              804.338,
+              822.564
+            ],
+            [
+              "answer-engine",
+              822.564,
+              836.265
+            ],
+            [
+              "perplexity-card",
+              836.265,
+              848.22
+            ],
+            [
+              "beyond-text",
+              848.22,
+              861.206
+            ],
+            [
+              "montage",
+              861.206,
+              877.561
+            ],
+            [
+              "shared-block",
+              877.561,
+              886.718
+            ],
+            [
+              "map-complete",
+              886.718,
+              900.671
+            ],
+            [
+              "root-ignites",
+              900.671,
+              920.275
+            ],
+            [
+              "attention",
+              920.275,
+              942.871
+            ],
+            [
+              "one-design",
+              942.871,
+              959.293
+            ],
+            [
+              "router-own",
+              959.293,
+              997.33
+            ],
+            [
+              "router-search",
+              997.33,
+              1004.314
+            ],
+            [
+              "router-chat",
+              1004.314,
+              1034.409
+            ],
+            [
+              "changed-case",
+              1034.409,
+              1067.449
+            ],
+            [
+              "close",
+              1067.449,
+              1085.734
+            ],
+            [
+              "end-card",
+              1085.734,
+              1091.314
+            ]
+          ],
+          "after": [
+            [
+              "hook-nvidia-day",
+              0,
+              38.568
+            ],
+            [
+              "car-and-engine-2",
+              38.568,
+              66.602
+            ],
+            [
+              "tokens",
+              66.602,
+              82.045
+            ],
+            [
+              "next-token",
+              82.045,
+              95.043
+            ],
+            [
+              "weights",
+              95.043,
+              108.926
+            ],
+            [
+              "wrapped-model",
+              108.926,
+              131.926
+            ],
+            [
+              "chatgpt-origin",
+              131.926,
+              151.916
+            ],
+            [
+              "gpt-letters",
+              151.916,
+              165.932
+            ],
+            [
+              "version-myth",
+              165.932,
+              191.851
+            ],
+            [
+              "chatgpt-card",
+              191.851,
+              219.248
+            ],
+            [
+              "claude-origin",
+              219.248,
+              235.351
+            ],
+            [
+              "claude-card",
+              235.351,
+              252.858
+            ],
+            [
+              "gemini-origin",
+              252.858,
+              274.897
+            ],
+            [
+              "gemini-senses",
+              274.897,
+              283.185
+            ],
+            [
+              "gemini-card",
+              283.185,
+              297.758
+            ],
+            [
+              "big-three",
+              297.758,
+              310.627
+            ],
+            [
+              "copilot-engine",
+              310.627,
+              322.401
+            ],
+            [
+              "placement-intent",
+              322.401,
+              338.414
+            ],
+            [
+              "copilot-card",
+              338.414,
+              355.972
+            ],
+            [
+              "grok-origin",
+              355.972,
+              372.375
+            ],
+            [
+              "grok-failures",
+              372.375,
+              396.278
+            ],
+            [
+              "grok-card",
+              396.278,
+              411.25
+            ],
+            [
+              "context-window",
+              411.25,
+              432.597
+            ],
+            [
+              "million-tokens",
+              432.597,
+              442.613
+            ],
+            [
+              "thinking-models",
+              442.613,
+              463.739
+            ],
+            [
+              "rented-owned",
+              463.739,
+              482.74
+            ],
+            [
+              "llama-origin",
+              482.74,
+              496.411
+            ],
+            [
+              "open-myth",
+              496.411,
+              526.638
+            ],
+            [
+              "llama-card",
+              526.638,
+              542.025
+            ],
+            [
+              "mistral-origin",
+              542.025,
+              570.659
+            ],
+            [
+              "mistral-card",
+              570.659,
+              589.186
+            ],
+            [
+              "dense-models",
+              589.186,
+              606.46
+            ],
+            [
+              "experts",
+              606.46,
+              623.932
+            ],
+            [
+              "moe-predict",
+              623.932,
+              658.026
+            ],
+            [
+              "deepseek-origin",
+              658.026,
+              687.79
+            ],
+            [
+              "cost-claim",
+              687.79,
+              702.371
+            ],
+            [
+              "nvidia-drop",
+              702.371,
+              716.807
+            ],
+            [
+              "cost-caveat",
+              716.807,
+              742.516
+            ],
+            [
+              "deepseek-card",
+              742.516,
+              762.751
+            ],
+            [
+              "chinese-wave",
+              762.751,
+              785.025
+            ],
+            [
+              "openness",
+              785.025,
+              800.942
+            ],
+            [
+              "training-cutoff",
+              800.942,
+              811.204
+            ],
+            [
+              "retrieval",
+              811.204,
+              829.43
+            ],
+            [
+              "answer-engine",
+              829.43,
+              843.131
+            ],
+            [
+              "perplexity-card",
+              843.131,
+              855.086
+            ],
+            [
+              "beyond-text",
+              855.086,
+              868.072
+            ],
+            [
+              "montage",
+              868.072,
+              884.427
+            ],
+            [
+              "shared-block",
+              884.427,
+              893.584
+            ],
+            [
+              "map-complete",
+              893.584,
+              907.537
+            ],
+            [
+              "root-ignites",
+              907.537,
+              927.141
+            ],
+            [
+              "attention",
+              927.141,
+              949.737
+            ],
+            [
+              "one-design",
+              949.737,
+              966.159
+            ],
+            [
+              "router-own",
+              966.159,
+              1004.196
+            ],
+            [
+              "router-search",
+              1004.196,
+              1011.18
+            ],
+            [
+              "router-chat",
+              1011.18,
+              1041.275
+            ],
+            [
+              "changed-case",
+              1041.275,
+              1074.315
+            ],
+            [
+              "close",
+              1074.315,
+              1092.6
+            ],
+            [
+              "end-card",
+              1092.6,
+              1098.18
+            ]
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "duration",
+          "before": 1091.314,
+          "after": 1098.18
+        }
+      ]
     }
   ]
 }

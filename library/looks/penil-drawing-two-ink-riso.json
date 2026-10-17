@@ -1,0 +1,288 @@
+{
+  "id": "penil-drawing-two-ink-riso",
+  "name": "Two-Pencil Schematic",
+  "at": 1792243388307,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1792243388307,
+      "notes": "Mix: Penil Drawing × Two-Ink Riso.\n\nFrom Penil Drawing comes the craft: colored pencil on paper with directional strokes in every fill, a thin wobbly closed outline, chunky rounded-box objects and dot-eyed mascots, hatched contact smudges and monospace labels on rounded chips. From Two-Ink Riso comes the palette, ground and diagram vocabulary: warm cream stock, only blue and vermilion, a purple-brown where blue is layered over vermilion, exactly one vermilion live thing, pedestals, ruled pipes with square nodes, dotted leaders and bold blue headings. One illustrator draws it with two pencils, blue for everything and vermilion for what matters. Tone comes from pencil pressure and stroke density, not halftone. Light falls from the upper-left in world space. The camera may turn between front elevation, three-quarter, high isometric and top-down plan, and objects rotate as rigid pencil-drawn boxes whose strokes stay on their faces.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "the-590-billion-drop",
+          "title": "The 590 billion drop",
+          "perspective": "chart or data graphic",
+          "domain": "Every AI Model, Explained V2",
+          "brief": "In front elevation on open cream, a tall blue-hatched rounded bar for Nvidia's value stands on a ruled baseline. It drops, leaving its old height as a wobbly ghost outline beside it, and a dotted bracket labels the gap. Far right, a tiny empty territory outline fills with vermilion strokes, unnamed.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The tall Nvidia bar stands on its pedestal with a date chip"
+            ],
+            [
+              1.8,
+              "The bar drops in one pencil-jolt while its old height stays beside it as a ghost outline"
+            ],
+            [
+              3.6,
+              "A dotted blue bracket spans the gap between before and after"
+            ],
+            [
+              5.4,
+              "A small unnamed territory outline at the far right lights in vermilion, the only live thing"
+            ]
+          ],
+          "type": [
+            [
+              0.4,
+              "27 Jan 2025"
+            ],
+            [
+              3.6,
+              "Nvidia −$590B"
+            ]
+          ]
+        },
+        {
+          "id": "app-cut-open",
+          "title": "App cut open",
+          "perspective": "cutaway or cross-section",
+          "domain": "Every AI Model, Explained V2",
+          "brief": "Two chunky rounded-box cars sit side by side on pedestals in three-quarter view, labelled ChatGPT and Copilot. Their bonnets slice away in cross-section to show the engine blocks. The engines are cross-hatched metal, and the windscreens are sparse diagonal strokes over bare paper. A ruled pipe joins both engines to one GPT block, which is the vermilion live thing.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "The ChatGPT car sits closed, with a chip asking whether it is the AI"
+            ],
+            [
+              2,
+              "Its bonnet lifts away as a section, and the hatched metal engine block is revealed inside"
+            ],
+            [
+              4,
+              "The Copilot car beside it opens the same way"
+            ],
+            [
+              5.5,
+              "A ruled pipe with square nodes runs from both engines to one shared GPT block, which lights vermilion"
+            ]
+          ],
+          "type": [
+            [
+              0.3,
+              "the AI?"
+            ],
+            [
+              2.2,
+              "ChatGPT (app)"
+            ]
+          ]
+        },
+        {
+          "id": "typography-open-isn-t-open",
+          "title": "Typography: open isn't open",
+          "perspective": "typography-led title card",
+          "domain": "Every AI Model, Explained V2",
+          "brief": "The camera faces the cream map flat-on in front elevation, with almost nothing on it. A huge bold blue pencil heading is drawn letter by letter, and its letter fills show stroke direction. A vermilion pencil strikes through each equals sign. The line redraws as the correction, and a small monospace chip below notes what does not ship.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "The heading 'Open = open source' writes on in bold blue strokes across a wide empty field"
+            ],
+            [
+              1.8,
+              "A vermilion pencil scratches through each equals sign in two quick strokes"
+            ],
+            [
+              3,
+              "The heading rewrites with a not-equal sign, the purple-brown overprint lingering where the strikes crossed"
+            ],
+            [
+              4.6,
+              "A small monospace chip slides in below on a dotted leader"
+            ]
+          ],
+          "type": [
+            [
+              0.2,
+              "Open = open source"
+            ],
+            [
+              3,
+              "Open-weight ≠ open source"
+            ]
+          ]
+        },
+        {
+          "id": "one-tile-in-eighteen",
+          "title": "One tile in eighteen",
+          "perspective": "top-down plan",
+          "domain": "Every AI Model, Explained V2",
+          "brief": "Seen straight down in plan, a 3 by 6 grid of exactly 18 equal rounded tiles sits in light blue hatch, all dim, with a gate bar at the left edge. A vermilion token chip slides through the gate, and exactly one tile fills with green pencil while the other 17 stay dim.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "The 18-tile grid sits dim in plan, with a heading chip above it"
+            ],
+            [
+              2,
+              "Three monospace choice chips rest beside the grid, and every tile stays dim"
+            ],
+            [
+              4.5,
+              "A vermilion token chip slides along a ruled pipe and through the gate"
+            ],
+            [
+              5.8,
+              "Exactly one tile fills with green strokes, the 17 others stay blue-hatched, and the stat chip writes on"
+            ]
+          ],
+          "type": [
+            [
+              0.3,
+              "671B weights"
+            ],
+            [
+              2,
+              "All 18? Half? One?"
+            ]
+          ]
+        },
+        {
+          "id": "the-whole-map",
+          "title": "The whole map",
+          "perspective": "wide establishing shot",
+          "domain": "Every AI Model, Explained V2",
+          "brief": "The camera pulls back from top-down plan and tilts up into high isometric with a slow 30° turn, revealing every territory at once on the full map. Rented territories are on one side in slate-blue hatch with their vaults, and owned territories are on the other in terracotta hatch. Mistral straddles the ruled border, and small outposts sit along it. An amber pulse runs from the 2017 paper on its ped",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "In plan, the 2017 paper sits on its pedestal at the root of the amber line"
+            ],
+            [
+              2,
+              "The camera rises and turns into high isometric, revealing every rented and owned territory on both sides of the border"
+            ],
+            [
+              4.5,
+              "Three small outposts light near the border, for Gemma, gpt-oss and older Grok weights"
+            ],
+            [
+              6,
+              "An amber pulse travels from the paper through each territory, and each territory's question chip lifts in turn"
+            ]
+          ],
+          "type": [
+            [
+              0.4,
+              "2017 · the Transformer"
+            ],
+            [
+              4.5,
+              "Outposts: Gemma · gpt-oss"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "print",
+        "medium": "Colored-pencil schematic on warm cream stock, drawn mainly with two pencils: blue for everything and vermilion for the one thing that matters. Where the strokes overlap they read as a riso-style overprint. Four more pencils are used only for the video's colour language.",
+        "palette": {
+          "paper": "#F2E8D5",
+          "inks": [
+            {
+              "color": "#2F4F9E",
+              "role": "Blue pencil: all outlines, base fills, bold headings, monospace labels, pipes, leaders and smudges"
+            },
+            {
+              "color": "#E4502F",
+              "role": "Vermilion pencil: exactly one live thing per frame (the dropping value, the lit territory, the token passing a gate, the"
+            },
+            {
+              "color": "#5A3B4C",
+              "role": "Purple-brown overprint where blue strokes cross vermilion strokes, used for depth and darkest shadows"
+            },
+            {
+              "color": "#D9A441",
+              "role": "Amber pencil, reserved for the 2017 Transformer root line"
+            },
+            {
+              "color": "#5FA36A",
+              "role": "Green pencil, reserved for weights"
+            },
+            {
+              "color": "#5B7FA6",
+              "role": "Light-pressure blue hatch that reads as slate blue, reserved for rented territory fills"
+            },
+            {
+              "color": "#C9714F",
+              "role": "Light-pressure vermilion hatch that reads as terracotta, reserved for owned territory fills"
+            }
+          ],
+          "limit": 7
+        },
+        "texture": "Coarse paper tooth that shows white through every pencil fill, at roughly a 2–3 px grain at 1080p. Strokes are visible 1–2 px lines. There is no halftone and no digital noise.",
+        "shading": "Tone comes from pencil pressure and stroke density only. The light is in world space from the upper-left. Lit faces get sparse light strokes. Faces turned away get denser strokes and a second cross-hatch layer, and the darkest planes go to purple-brown. Stroke direction is fixed to each face, so it turns with the object when the camera rotates.",
+        "shadows": "Each object has a small hatched contact smudge in blue pencil, offset to the lower right. The smudge is short and diagonal with a soft, scribbled edge. There are no cast shadow shapes and no blur.",
+        "line": "A thin, slightly wobbly, closed blue outline (about 1.5 px) surrounds every object, overshooting a little at the corners. Pipes are ruled double lines with square nodes. Leaders are dotted blue lines ending in a small dot.",
+        "camera": {
+          "projection": "isometric",
+          "note": "The default is high isometric over one continuous map canvas. The camera may glide between front elevation, three-quarter, high isometric and top-down plan without a cut. Objects turn as rigid pencil-drawn boxes, and they are framed with generous cream margins."
+        },
+        "composition": "One map canvas with clustered islands of chunky rounded-box objects on low pedestals, linked by ruled pipes. Wide cream negative space surrounds each cluster. The one vermilion live thing sits near a third line, with blue labels hung off dotted leaders.",
+        "type": "Headings use a bold, rounded, geometric sans in solid blue pencil, with visible stroke fill inside the letters. Labels use a monospace face in blue pencil on rounded cream chips with a wobbly blue outline. All type sits flat on the map plane, or flat to camera in front elevation.",
+        "signatures": [
+          "Every fill is made of visible directional pencil strokes with paper tooth showing through, and the stroke direction is locked to each face. There are no flat fills and no halftone.",
+          "Every object has a thin, wobbly, closed blue outline that overshoots slightly at the corners.",
+          "There is exactly one vermilion live thing in the frame, and where it overlaps blue the colour turns purple-brown.",
+          "The diagram vocabulary is chunky rounded boxes on pedestals, ruled double-line pipes with square nodes, dotted leaders, and monospace labels on rounded chips.",
+          "The ground is warm cream stock, and each object has a short hatched blue contact smudge to its lower right."
+        ],
+        "avoid": [
+          "Halftone dots, riso grain or digital noise standing in for tone",
+          "Flat vector fills, gradients or soft airbrush shading",
+          "Black outlines or thick uniform strokes",
+          "More than one vermilion element in a frame",
+          "Any colour outside the palette, and colour-language pencils used for anything except their meaning",
+          "Glossy 3D rendering, specular highlights or photographic texture",
+          "Pure white paper or cool grey grounds"
+        ],
+        "meanings": [
+          {
+            "label": "Amber: the 2017 Transformer line under every territory",
+            "treatment": "A single ruled amber double line drawn in firm pencil beneath the territories, branching with square amber nodes where it reaches each territory. When it pulses, the amber stroke density travels along it."
+          },
+          {
+            "label": "Green: weights, the trained numbers that run a model",
+            "treatment": "A chunky rounded slab or tile hatched in green pencil. It is always the same weights object, so it reads as one recurring thing. In a vault it sits behind a blue grille. On owned hardware it sits uncovered."
+          },
+          {
+            "label": "Slate blue: the rented side, where weights stay with the maker",
+            "treatment": "Rented territories get a light-pressure blue hatch laid in one direction, reading as #5B7FA6, and a rounded vault box drawn in denser blue."
+          },
+          {
+            "label": "Terracotta: the owned side, where weights can be downloaded",
+            "treatment": "Owned territories get a light-pressure vermilion hatch at a cross angle, reading as #C9714F. It is kept faint so it never competes with the one full-pressure vermilion live thing."
+          }
+        ]
+      },
+      "sketch": {
+        "style": "/* RECIPE\n - One cream map with wide margins. The main subject sits on a third line at about 35–45% of frame height. Keep 2–5 chunky objects in a cluster and never more than about 8 in view.\n - Everything is drawn in blue pencil. Exactly one thing per frame is vermilion (P.live); where it meets blue it reads P.over. Colour-language pencils appear only for their meaning.\n - A beat runs appear → act → focus → hold. In appear (about 0.6 s) the outline draws on and the strokes lay in. In act (0.6–1.2 s, eio) one change happens. In focus (about 0.5 s) a blue scribble ring or a chip on a dotted leader draws on. Then everything holds still.\n - A change of state is strokes laying in or rubbing out (o.fill / o.p). An old state stays behind as a faint dashed ghost outline. Never tween colours and never pop or bounce.\n - A comparison is twin objects at the same scale on matching pedestals, in one view, on one ruled baseline.\n - A quantity is a count of discrete pencil tiles, or a bar height against a ruled baseline with a dotted bracket. Numbers go on mono chips.\n - The camera is mapView / o.yaw, o.el: front 0/0, three-quarter -32/22, iso -45/35, plan 0/90. Glide it only on a planned beat.\n - Never use halftone, flat fills, gradients, blur shadows, black or thick lines, a second vermilion thing, or motion during a hold.\n*/\n\nconst P = {\n  bg: '#F2E8D5', bg2: '#F8F1E3', ink: '#2F4F9E', ind: '#F2E8D5',\n  muted: '#7D8CB4', dim: '#B8BAC4', shadow: '#CBC9CA', deep: '#5A3B4C',\n  accent: '#E4502F', warn: '#5A3B4C', tooth: '#FBF6EC',\n  pencil: '#2F4F9E', live: '#E4502F', over: '#5A3B4C', root: '#D9A441',\n  weight: '#5FA36A', rented: '#5B7FA6', owned: '#C9714F'\n};\n\nconst LOOK = {\n  shadow: false, r: 18, line: { col: '#2F4F9E', lw: 1.6 },\n  font: \"'DM Sans Variable', sans-serif\", weight: 800, mono: \"'JetBrains Mono', monospace\"\n};\n\nconst VIEW = { front: [0, 0], three: [-32, 22], iso: [-45, 35], plan: [0, 90] };\n\nfunction background(c, s) {\n  c.fillStyle = P.bg; c.fillRect(0, 0, W, H);\n  c.save();\n  c.globalAlpha = .45; c.fillStyle = texture('grain', { col: P.shadow, size: 2, density: .16 }); c.fillRect(0, 0, W, H);\n  c.globalAlpha = .6; c.fillStyle = texture('grain', { col: P.tooth, size: 3, density: .12 }); c.fillRect(0, 0, W, H);\n  c.globalAlpha = .05; c.strokeStyle = P.ink; c.lineWidth = 1; c.beginPath();\n  for (let i = 0; i < 60; i++) {\n    const x = hash(i, 1) * W, y = hash(i, 2) * H, l = 8 + hash(i, 3) * 20, a = hash(i, 4) * Math.PI;\n    c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l);\n  }\n  c.stroke();\n  c.restore();\n}\n\nfunction overlay(c, s) {\n  c.save();\n  c.globalAlpha = .5; c.fillStyle = texture('grain', { col: P.tooth, size: 2, density: .15 }); c.fillRect(0, 0, W, H);\n  c.restore();\n}\n\n/* ---------- pencil core ---------- */\nfunction _path(c, pts) {\n  c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);\n  for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);\n  c.closePath();\n}\nfunction _len(pts) { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; }\nfunction _along(pts, dist) {\n  const out = [pts[0]]; let acc = 0;\n  for (let i = 1; i < pts.length; i++) {\n    const [ax, ay] = pts[i - 1], [bx, by] = pts[i], l = Math.hypot(bx - ax, by - ay);\n    if (acc + l >= dist) { const f = l ? (dist - acc) / l : 0, q = [ax + (bx - ax) * f, ay + (by - ay) * f]; out.push(q); return { pts: out, at: q, i }; }\n    acc += l; out.push(pts[i]);\n  }\n  return { pts: out, at: pts[pts.length - 1], i: pts.length };\n}\nfunction _round(pts, r) {\n  if (!r || r <= 0) return pts;\n  const out = [], n = pts.length;\n  for (let i = 0; i < n; i++) {\n    const [px, py] = pts[(i - 1 + n) % n], [x, y] = pts[i], [nx, ny] = pts[(i + 1) % n];\n    const l1 = Math.hypot(px - x, py - y) || 1, l2 = Math.hypot(nx - x, ny - y) || 1;\n    const r1 = Math.min(r, l1 / 2), r2 = Math.min(r, l2 / 2);\n    const ax = x + (px - x) / l1 * r1, ay = y + (py - y) / l1 * r1, bx = x + (nx - x) / l2 * r2, by = y + (ny - y) / l2 * r2;\n    for (let k = 0; k <= 4; k++) { const t = k / 4, u = 1 - t; out.push([u * u * ax + 2 * u * t * x + t * t * bx, u * u * ay + 2 * u * t * y + t * t * by]); }\n  }\n  return out;\n}\n// directional pencil strokes across a clipped region; p sweeps them in\nfunction _hatch(c, cx, cy, R, ang, gap, col, a = 1, o = {}) {\n  const seed = o.seed ?? 1, p = clamp(o.p ?? 1), lw = o.lw ?? 1.5;\n  const n = Math.ceil(2 * R / gap) + 1, lim = Math.ceil(n * p);\n  if (lim <= 0 || a <= 0) return;\n  c.save(); c.globalAlpha *= a; c.strokeStyle = col; c.lineCap = 'round';\n  for (let pass = 0; pass < 2; pass++) {\n    c.lineWidth = pass ? lw * .65 : lw;\n    if (pass) c.globalAlpha *= .6;\n    c.beginPath();\n    for (let i = pass; i < lim; i += 2) {\n      const da = ang + (hash(i, seed + 11) - .5) * .07, ca = Math.cos(da), sa = Math.sin(da);\n      const off = -R + i * gap + (hash(i, seed) - .5) * gap * .55;\n      const t0 = -R * (.9 + .1 * hash(i, seed + 2)), t1 = R * (.9 + .1 * hash(i, seed + 3));\n      const px = cx - sa * off, py = cy + ca * off;\n      c.moveTo(px + ca * t0, py + sa * t0); c.lineTo(px + ca * t1, py + sa * t1);\n    }\n    c.stroke();\n  }\n  c.restore();\n}\n// thin wobbly closed blue outline that overshoots where it closes\nfunction _wob(c, pts, o = {}) {\n  const p = clamp(o.p ?? 1); if (p <= 0 || pts.length < 2) return;\n  const seed = o.seed ?? 1, amp = o.amp ?? .9, n = pts.length, m = o.open ? n - 1 : n, L = [];\n  let k = seed * 31;\n  for (let i = 0; i < m; i++) {\n    const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % n], st = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 14));\n    for (let j = 0; j < st; j++, k++) { const t = j / st; L.push([ax + (bx - ax) * t + (hash(k, 1) - .5) * 2 * amp, ay + (by - ay) * t + (hash(k, 2) - .5) * 2 * amp]); }\n  }\n  if (o.open) L.push(pts[n - 1]);\n  else { L.push([L[0][0] + .8, L[0][1] - .6]); for (let j = 1; j < Math.min(3, L.length - 1); j++) L.push([L[j][0] + 1.2 * j, L[j][1] - .9 * j]); }\n  const sub = _along(L, _len(L) * p).pts;\n  c.save(); c.globalAlpha *= o.a ?? 1; c.strokeStyle = o.col || LOOK.line.col; c.lineJoin = 'round'; c.lineCap = 'round';\n  if (o.dash) c.setLineDash([7, 6]);\n  for (let pass = 0; pass < 2; pass++) {\n    const dx = pass ? .9 : 0, dy = pass ? .6 : 0;\n    c.lineWidth = pass ? .9 : (o.lw ?? LOOK.line.lw);\n    if (pass) c.globalAlpha *= .4;\n    c.beginPath(); c.moveTo(sub[0][0] + dx, sub[0][1] + dy);\n    for (let i = 1; i < sub.length; i++) c.lineTo(sub[i][0] + dx, sub[i][1] + dy);\n    c.stroke();\n  }\n  c.restore();\n}\n// short hatched blue contact smudge; x,y = its centre on the contact line, w its width\nfunction _smudge(c, x, y, w, o = {}) {\n  const n = Math.max(4, Math.round(w / 6)), seed = o.seed ?? 5;\n  c.save(); c.globalAlpha *= o.a ?? .5; c.strokeStyle = P.ink; c.lineWidth = 1.2; c.lineCap = 'round'; c.beginPath();\n  for (let i = 0; i < n; i++) {\n    const u = i / (n - 1), prof = Math.sin(u * Math.PI), l = (5 + 9 * prof) * (.7 + .6 * hash(i, seed));\n    const px = x - w * .45 + u * w * .95 + (hash(i, seed + 9) - .5) * 3, py = y + 5 + u * 3 + (hash(i, seed + 8) - .5) * 2;\n    c.moveTo(px - l * .55, py + l * .35); c.lineTo(px + l * .55, py - l * .35);\n  }\n  c.stroke(); c.restore();\n}\n// monospace label on a rounded cream chip with a wobbly blue outline\nfunction _chip(c, text, x, y, o = {}) {\n  const size = o.size ?? 22, sc = o.sc ?? 1; if (sc <= 0) return;\n  c.save(); c.translate(x, y); c.scale(sc, sc); c.font = FM(size, 500);\n  const tw = c.measureText(text).width, w = tw + size * 1.2, h = size * 1.75;\n  const pts = _round([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], h * .42);\n  _path(c, pts); c.fillStyle = o.fill || P.bg2; c.fill();\n  _wob(c, pts, { col: o.line || P.ink, seed: o.seed ?? (text.length * 7 + 3) });\n  c.fillStyle = o.col || P.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 0, size * .05);\n  c.restore();\n}\n\n/* ---------- camera on the map ---------- */\n// mapView(x, y, sc, yaw, el): one map's camera; returns {pt(X,Y,Z) → [sx,sy], vis(nx,ny,nz) > 0 when a face is seen}; el 0 front elevation, 90 plan; world origin lands on x,y\nfunction mapView(x, y, sc = 1, yaw = -45, el = 35) {\n  const r = Math.PI / 180, cy = Math.cos(yaw * r), sy = Math.sin(yaw * r), ce = Math.cos(el * r), se = Math.sin(el * r);\n  return {\n    pt: (X, Y, Z = 0) => { const xr = X * cy - Y * sy, yr = X * sy + Y * cy; return [x + xr * sc, y - (yr * se + Z * ce) * sc]; },\n    vis: (nx, ny, nz) => -(nx * sy + ny * cy) * ce + nz * se,\n    sc, yaw, el\n  };\n}\n\n/* ---------- recurring things ---------- */\n// block(c, x, y, sc, o): rigid rounded pencil box, x,y = screen point of world origin; o.w,o.d,o.h size, o.X,o.Y,o.Z place, o.yaw,o.el or o.view, o.density pressure, o.cross, o.glass ['+X',…] bare-paper faces, o.open 0..1 lid slices away (o.inner(view) draws the inside), o.door, o.col, o.p, o.fill, o.a, o.r, o.seed, o.smudge; returns {top, base, view}\nfunction block(c, x, y, sc = 1, o = {}) {\n  const V = o.view || mapView(x, y, sc, o.yaw ?? -45, o.el ?? 35);\n  const w = o.w ?? 120, dp = o.d ?? 120, h = o.h ?? 80, X = o.X ?? 0, Y = o.Y ?? 0, Z = o.Z ?? 0;\n  const res = { top: V.pt(X, Y, Z + h), base: V.pt(X, Y, Z), view: V };\n  const a = o.a ?? 1, p = clamp(o.p ?? 1), fill = clamp(o.fill ?? p);\n  if (a <= 0 || p <= 0) return res;\n  const x0 = X - w / 2, x1 = X + w / 2, y0 = Y - dp / 2, y1 = Y + dp / 2, z0 = Z, z1 = Z + h;\n  const col = o.col || P.ink, base = o.density ?? .3, seed = o.seed ?? 7, open = clamp(o.open ?? 0);\n  const F = {\n    top: [[0, 0, 1], [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], [1, .5, 0]],\n    bot: [[0, 0, -1], [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], [1, .5, 0]],\n    '-Y': [[0, -1, 0], [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], [1, 0, .8]],\n    '+Y': [[0, 1, 0], [[x1, y1, z0], [x0, y1, z0], [x0, y1, z1], [x1, y1, z1]], [-1, 0, .8]],\n    '-X': [[-1, 0, 0], [[x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1]], [0, -1, .8]],\n    '+X': [[1, 0, 0], [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], [0, 1, .8]]\n  };\n  const face = (name, inner) => {\n    const [n, q, dv] = F[name], nn = inner ? n.map(v => -v) : n;\n    const pts = _round(q.map(v => V.pt(v[0], v[1], v[2])), (o.r ?? 10) * V.sc);\n    const light = nn[0] * -.55 + nn[1] * -.45 + nn[2] * .7;\n    const k = clamp(base + (.7 - light) * .6 + (inner ? .25 : 0));\n    const xs = pts.map(v => v[0]), ys = pts.map(v => v[1]);\n    const mnx = Math.min(...xs), mxx = Math.max(...xs), mny = Math.min(...ys), mxy = Math.max(...ys);\n    const cx = (mnx + mxx) / 2, cy = (mny + mxy) / 2, R = Math.hypot(mxx - mnx, mxy - mny) / 2 + 4;\n    const o0 = V.pt(0, 0, 0), o1 = V.pt(dv[0] * 10, dv[1] * 10, dv[2] * 10), ang = Math.atan2(o1[1] - o0[1], o1[0] - o0[0]);\n    c.save(); _path(c, pts); c.fillStyle = P.bg; c.fill(); c.clip();\n    if (!inner && o.glass && o.glass.includes(name)) _hatch(c, cx, cy, R, ang, 15, col, .45, { seed, p: fill });\n    else {\n      const gap = lerp(10, 3.4, k);\n      _hatch(c, cx, cy, R, ang, gap, col, lerp(.45, .95, k), { seed, p: fill });\n      if (k > .6 || o.cross) _hatch(c, cx, cy, R, ang + 1.15, gap * 1.5, col, .55, { seed: seed + 3, p: fill });\n      if (k > .88) _hatch(c, cx, cy, R, ang - .5, gap * 1.8, P.over, .6, { seed: seed + 6, p: fill });\n    }\n    c.restore();\n    _wob(c, pts, { col: o.line || P.ink, seed: seed + name.length * 3, p });\n  };\n  c.save(); c.globalAlpha *= a;\n  if (o.smudge !== false) {\n    const bs = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(v => V.pt(v[0], v[1], z0));\n    const xs = bs.map(v => v[0]), mn = Math.min(...xs), mx = Math.max(...xs), my = Math.max(...bs.map(v => v[1]));\n    _smudge(c, (mn + mx) / 2 + (mx - mn) * .14, my, (mx - mn) * .8, { seed, a: .5 * p });\n  }\n  const sides = ['-Y', '+Y', '-X', '+X'];\n  if (open > 0) {\n    face('bot', true);\n    sides.filter(f => V.vis(...F[f][0]) < -.02).forEach(f => face(f, true));\n    if (o.inner) o.inner(V);\n  }\n  sides.filter(f => V.vis(...F[f][0]) > .02).forEach(f => face(f));\n  if (V.vis(0, 0, 1) > .02 && open < 1) {\n    c.save(); c.globalAlpha *= 1 - open; c.translate(0, -open * h * .8 * V.sc); face('top'); c.restore();\n  }\n  if (o.door && V.vis(0, -1, 0) > .05) {\n    const dr = Math.min(w, h) * .28, ring = (r2) => { const q = []; for (let i = 0; i < 18; i++) { const t = i / 18 * Math.PI * 2; q.push(V.pt(X + Math.cos(t) * r2, y0, Z + h / 2 + Math.sin(t) * r2)); } return q; };\n    _wob(c, ring(dr), { seed: seed + 40, p, lw: 2 });\n    _wob(c, ring(dr * .55), { seed: seed + 41, p });\n    const hc = V.pt(X, y0, Z + h / 2), ha = V.pt(X + dr * .45, y0, Z + h / 2), hb = V.pt(X, y0, Z + h / 2 + dr * .45);\n    c.strokeStyle = P.ink; c.lineWidth = 1.6; c.beginPath();\n    c.moveTo(2 * hc[0] - ha[0], 2 * hc[1] - ha[1]); c.lineTo(ha[0], ha[1]); c.moveTo(2 * hc[0] - hb[0], 2 * hc[1] - hb[1]); c.lineTo(hb[0], hb[1]); c.stroke();\n  }\n  c.restore();\n  return res;\n}\n\n// pedestal(c, x, y, sc, o): low plinth under a thing (block defaults); o.w,o.d,o.h, o.yaw,o.el or o.view, o.p,o.a; returns the screen point of its top centre\nfunction pedestal(c, x, y, sc = 1, o = {}) {\n  return block(c, x, y, sc, { w: 200, d: 200, h: 24, density: .12, r: 6, seed: 21, ...o }).top;\n}\n\n// slab(c, x, y, w, h, o): flat rounded pencil box centred on x,y (front elevation or plan); o.col, o.density 0..1, o.angle, o.p outline, o.fill strokes, o.ghost faint dashed outline only, o.cross, o.outline false, o.smudge false, o.clear (see-through), o.label, o.fs, o.r, o.a, o.sc, o.seed\nfunction slab(c, x, y, w, h, o = {}) {\n  const a = o.a ?? 1, p = clamp(o.p ?? 1), sc = o.sc ?? 1, fill = clamp(o.fill ?? p);\n  if (a <= 0 || p <= 0 || sc <= 0 || w <= 0 || h <= 0) return;\n  const seed = o.seed ?? 3, dens = o.density ?? .45, ang = o.angle ?? -.95, col = o.col || P.ink;\n  c.save(); c.globalAlpha *= a; c.translate(x, y); c.scale(sc, sc);\n  const pts = _round([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], Math.max(0, Math.min(o.r ?? LOOK.r, w / 2, h / 2)));\n  if (!o.ghost && o.smudge !== false) _smudge(c, w * .12, h / 2, Math.min(w * .85, 260), { seed, a: .5 * p });\n  if (!o.ghost && !o.clear) { _path(c, pts); c.fillStyle = P.bg; c.fill(); }\n  if (!o.ghost && fill > 0) {\n    const gap = lerp(9, 3.4, dens), R = Math.hypot(w, h) / 2 + 4;\n    c.save(); _path(c, pts); c.clip();\n    _hatch(c, 0, 0, R, ang, gap, col, lerp(.5, .95, dens), { seed, p: fill });\n    if (o.cross || dens > .72) _hatch(c, 0, 0, R, ang + 1.15, gap * 1.5, col, .5, { seed: seed + 5, p: fill });\n    c.restore();\n  }\n  if (o.outline !== false) _wob(c, pts, { seed, p, dash: o.ghost, a: o.ghost ? .55 : 1 });\n  if (o.label) _chip(c, o.label, 0, 0, { size: o.fs ?? 22, seed });\n  c.restore();\n}\n\n// territory(c, x, y, sc, o): a map island lying on the ground plane around world o.X,o.Y; o.size radius, o.sx,o.sy stretch, o.kind 'empty'|'rented'|'owned'|'live', o.fill 0..1 strokes laid in, o.p outline draw-on, o.seed shape, o.yaw,o.el or o.view, o.a\nfunction territory(c, x, y, sc = 1, o = {}) {\n  const a = o.a ?? 1, p = clamp(o.p ?? 1), fill = clamp(o.fill ?? p);\n  if (a <= 0 || p <= 0) return;\n  const V = o.view || mapView(x, y, sc, o.yaw ?? -45, o.el ?? 35), R = o.size ?? 120, seed = o.seed ?? 3, N = 18, X0 = o.X ?? 0, Y0 = o.Y ?? 0;\n  const rad = i => .74 + .34 * hash(((i % N) + N) % N, seed);\n  const pts = [];\n  for (let i = 0; i < N; i++) {\n    const t = i / N * Math.PI * 2, r = R * (rad(i - 1) + 2 * rad(i) + rad(i + 1)) / 4;\n    pts.push(V.pt(X0 + Math.cos(t) * r * (o.sx ?? 1), Y0 + Math.sin(t) * r * (o.sy ?? 1), 0));\n  }\n  const col = { rented: P.rented, owned: P.owned, live: P.live }[o.kind];\n  c.save(); c.globalAlpha *= a;\n  if (col && fill > 0) {\n    const xs = pts.map(v => v[0]), ys = pts.map(v => v[1]);\n    const mnx = Math.min(...xs), mxx = Math.max(...xs), mny = Math.min(...ys), mxy = Math.max(...ys);\n    const o0 = V.pt(0, 0, 0), o1 = V.pt(10, 4, 0), ang = Math.atan2(o1[1] - o0[1], o1[0] - o0[0]);\n    const cx = (mnx + mxx) / 2, cy = (mny + mxy) / 2, R2 = Math.hypot(mxx - mnx, mxy - mny) / 2 + 4, live = o.kind === 'live';\n    c.save(); _path(c, pts); c.clip();\n    _hatch(c, cx, cy, R2, ang, live ? 4.2 : 6.5, col, live ? .9 : .75, { seed, p: fill });\n    if (live) _hatch(c, cx, cy, R2, ang + 1.1, 7, col, .45, { seed: seed + 4, p: fill });\n    c.restore();\n  }\n  _wob(c, pts, { seed, p });\n  c.restore();\n}\n\n// car(c, x, y, sc, o): chunky rounded-box car, x,y = screen point under its centre; o.yaw,o.el view (three-quarter), o.cut 0..1 bonnet slices away to show the engine, o.engineCol, o.p, o.a, o.seed; returns {engine: screen point on top of the engine}\nfunction car(c, x, y, sc = 1, o = {}) {\n  const V = mapView(x, y, sc, o.yaw ?? -32, o.el ?? 22), sd = o.seed ?? 31, cut = clamp(o.cut ?? 0);\n  const res = { engine: V.pt(70, 0, 73), view: V };\n  const a = o.a ?? 1, p = clamp(o.p ?? 1); if (a <= 0 || p <= 0) return res;\n  c.save(); c.globalAlpha *= a;\n  const fp = [[-130, -62], [130, -62], [130, 62], [-130, 62]].map(v => V.pt(v[0], v[1], 0));\n  const fx = fp.map(v => v[0]), mn = Math.min(...fx), mx = Math.max(...fx), my = Math.max(...fp.map(v => v[1]));\n  _smudge(c, (mn + mx) / 2 + (mx - mn) * .14, my, (mx - mn) * .8, { seed: sd, a: .5 * p });\n  const wheel = (X, Y) => {\n    const pts = []; for (let i = 0; i < 16; i++) { const t = i / 16 * Math.PI * 2; pts.push(V.pt(X + Math.cos(t) * 19, Y, 19 + Math.sin(t) * 19)); }\n    const [cx, cy] = V.pt(X, Y, 19);\n    c.save(); _path(c, pts); c.fillStyle = P.bg; c.fill(); c.clip();\n    _hatch(c, cx, cy, 24 * V.sc, .6, 3.6, P.ink, .9, { seed: sd + X, p });\n    _hatch(c, cx, cy, 24 * V.sc, -.4, 6, P.over, .6, { seed: sd + X + 1, p });\n    c.restore(); _wob(c, pts, { seed: sd + X + 2, p });\n  };\n  const near = V.vis(0, -1, 0) > 0 ? -56 : 56;\n  const com = { view: V, smudge: false, p, seed: sd };\n  const rear = () => block(c, 0, 0, 1, { ...com, X: -50, w: 140, d: 120, h: 50, Z: 14, density: .3, r: 12 });\n  const cabin = () => block(c, 0, 0, 1, { ...com, seed: sd + 2, X: -45, w: 110, d: 108, h: 46, Z: 64, density: .2, r: 14, glass: ['+X', '-X', '-Y', '+Y'] });\n  const bonnet = () => block(c, 0, 0, 1, {\n    ...com, seed: sd + 4, X: 70, w: 100, d: 120, h: 42, Z: 14, density: .3, r: 10, open: cut,\n    inner: Vv => {\n      block(c, 0, 0, 1, { view: Vv, X: 70, Z: 14, w: 66, d: 78, h: 52, density: .55, cross: true, col: o.engineCol || P.ink, smudge: false, seed: sd + 9, p, r: 6 });\n      for (let i = -1; i <= 1; i++) block(c, 0, 0, 1, { view: Vv, X: 70 + i * 18, Z: 66, w: 8, d: 60, h: 7, density: .6, cross: true, col: o.engineCol || P.ink, smudge: false, seed: sd + 12 + i, p, r: 2 });\n    }\n  });\n  wheel(-80, -near); wheel(80, -near);\n  if (V.vis(1, 0, 0) > 0) { rear(); cabin(); bonnet(); } else { bonnet(); rear(); cabin(); }\n  wheel(-80, near); wheel(80, near);\n  c.restore();\n  return res;\n}\n\n// tileGrid(c, x, y, sc, o): plan-view grid of equal rounded tiles centred on x,y in light blue hatch; o.cols=6, o.rows=3, o.tile, o.gap, o.lit index of the one green tile, o.k 0..1 its green fill, o.gate bar at the left edge, o.p draw-on, o.a; returns {at(i) → [x,y], gateX}\nfunction tileGrid(c, x, y, sc = 1, o = {}) {\n  const cols = o.cols ?? 6, rows = o.rows ?? 3, t = o.tile ?? 104, g = o.gap ?? 20, p = clamp(o.p ?? 1), a = o.a ?? 1;\n  const gw = cols * t + (cols - 1) * g, gh = rows * t + (rows - 1) * g;\n  const at = i => [x + (-gw / 2 + t / 2 + (i % cols) * (t + g)) * sc, y + (-gh / 2 + t / 2 + Math.floor(i / cols) * (t + g)) * sc];\n  const gateX = x - (gw / 2 + 50) * sc;\n  if (a > 0 && p > 0) {\n    c.save(); c.globalAlpha *= a;\n    if (o.gate) slab(c, gateX, y, 22 * sc, (gh + 50) * sc, { density: .65, r: 6, seed: 47, p });\n    const n = rows * cols;\n    for (let i = 0; i < n; i++) {\n      const [tx, ty] = at(i), pi = clamp(p * 1.6 - i / n * .6);\n      slab(c, tx, ty, t * sc, t * sc, { col: P.muted, density: .06, angle: -.8, seed: 50 + i, p: pi });\n      if (i === o.lit && (o.k ?? 0) > 0) slab(c, tx, ty, t * sc, t * sc, { col: P.weight, density: .6, angle: .7, fill: o.k, seed: 90, outline: false, smudge: false, clear: true });\n    }\n    c.restore();\n  }\n  return { at, gateX };\n}\n\n// token(c, x, y, sc, o): the vermilion token chip with a mono label written over it in overprint; o.label ('token'), o.p, o.a\nfunction token(c, x, y, sc = 1, o = {}) {\n  const a = o.a ?? 1, p = clamp(o.p ?? 1), label = o.label ?? 'token';\n  if (a <= 0 || p <= 0 || sc <= 0) return;\n  c.save(); c.font = FM(22 * sc, 600);\n  const w = c.measureText(label).width + 44 * sc, h = 46 * sc;\n  slab(c, x, y, w, h, { col: P.live, density: .62, r: h / 2, seed: 77, p, a });\n  c.globalAlpha *= a * clamp(p * 2 - 1); c.fillStyle = P.over; c.textAlign = 'center'; c.textBaseline = 'middle';\n  c.fillText(label, x, y + 1);\n  c.restore();\n}\n\n// heading(c, text, x, y, o): bold blue pencil heading with stroke-filled letters, drawn letter by letter; o.size, o.p 0..1 of the letters, o.col, o.align, o.a; returns {left, width, at(i) → [centre x, width] of letter i}\nfunction heading(c, text, x, y, o = {}) {\n  const size = o.size ?? 110, p = clamp(o.p ?? 1), col = o.col || P.ink, a = o.a ?? 1;\n  c.save(); c.font = FD(size, o.weight ?? 800); c.textAlign = 'left'; c.textBaseline = 'middle';\n  const total = c.measureText(text).width;\n  const left = o.align === 'left' ? x : o.align === 'right' ? x - total : x - total / 2;\n  const lx = [], lw = [];\n  for (let i = 0; i < text.length; i++) { lx.push(left + c.measureText(text.slice(0, i)).width); lw.push(c.measureText(text[i]).width); }\n  const f1 = texture('hatch', { col, gap: 4, lw: 2.2, angle: 0 }), f2 = texture('hatch', { col, gap: 6, lw: 1.3, angle: 1.2 });\n  const base = c.globalAlpha, shown = p * text.length;\n  for (let i = 0; i < text.length; i++) {\n    const v = clamp(shown - i); if (v <= 0) break;\n    if (text[i] === ' ') continue;\n    c.globalAlpha = base * a * v; c.fillStyle = f1; c.fillText(text[i], lx[i], y);\n    c.globalAlpha = base * a * v * .7; c.fillStyle = f2; c.fillText(text[i], lx[i], y);\n    c.globalAlpha = base * a * v; c.strokeStyle = col; c.lineWidth = 1.4; c.lineJoin = 'round'; c.strokeText(text[i], lx[i] + .6, y + .4);\n  }\n  c.restore();\n  return { left, width: total, at: i => [lx[i] + lw[i] / 2, lw[i]] };\n}\n\n// bracket(c, x, y0, y1, o): dotted blue measuring bracket from y0 to y1 at x with a chip label; o.label, o.side ±1 (label side), o.size, o.p draw-on, o.a\nfunction bracket(c, x, y0, y1, o = {}) {\n  const p = clamp(o.p ?? 1), a = o.a ?? 1, side = o.side ?? 1, size = o.size ?? 22;\n  if (p <= 0 || a <= 0) return;\n  c.save(); c.globalAlpha *= a; c.strokeStyle = P.ink; c.lineWidth = 2.6; c.lineCap = 'round'; c.setLineDash([.1, 7]);\n  const ye = lerp(y0, y1, p);\n  c.beginPath(); c.moveTo(x - side * 18, y0); c.lineTo(x, y0); c.lineTo(x, ye); if (p >= 1) c.lineTo(x - side * 18, y1); c.stroke();\n  c.setLineDash([]); c.fillStyle = P.ink;\n  c.beginPath(); c.arc(x - side * 18, y0, 3.4, 0, Math.PI * 2); if (p >= 1) c.arc(x - side * 18, y1, 3.4, 0, Math.PI * 2); c.fill();\n  if (o.label && p > .6) {\n    c.font = FM(size, 500); const cw = c.measureText(o.label).width + size * 1.2;\n    c.globalAlpha *= clamp((p - .6) / .4);\n    _chip(c, o.label, x + side * (cw / 2 + 18), (y0 + y1) / 2, { size });\n  }\n  c.restore();\n}\n\n/* ---------- how this look moves and points ---------- */\nfunction appear(s, t, d = .6) {\n  const q = seg(s, t, t + d);\n  return { a: clamp(q * 3), sc: 1, p: eio(q) };\n}\nfunction vanish(s, t, d = .5) {\n  const q = eio(seg(s, t, t + d));\n  return { a: 1 - q, sc: 1, p: 1 - q };\n}\nfunction focus(c, x, y, w, h, p) {\n  p = clamp(p); if (p <= 0) return;\n  const rx = w / 2 + 20, ry = h / 2 + 16, N = 64, m = Math.max(2, Math.ceil(N * 1.12 * p)), pts = [];\n  for (let i = 0; i <= m; i++) {\n    const t = i / N, ang = -2.4 + t * Math.PI * 2, g = 1 + .05 * t + .02 * Math.sin(ang * 3);\n    pts.push([x + Math.cos(ang) * rx * g, y + Math.sin(ang) * ry * g]);\n  }\n  _wob(c, pts, { open: true, lw: 2.2, amp: .6, seed: 13 });\n}\nfunction tag(c, text, x, y, o = {}) {\n  const a = o.a ?? 1, sc = o.sc ?? 1, p = clamp(o.p ?? 1), size = o.size ?? 22;\n  if (a <= 0 || sc <= 0) return;\n  c.save(); c.globalAlpha *= a; c.font = FM(size, 500);\n  const cw = (c.measureText(text).width + size * 1.2) * sc, ch = size * 1.75 * sc;\n  if (o.to && p > 0) {\n    const [tx, ty] = o.to, dx = tx - x, dy = ty - y;\n    const k = Math.min(Math.abs(cw / 2 / (dx || 1e-6)), Math.abs(ch / 2 / (dy || 1e-6)));\n    if (k < 1) {\n      const sx = x + dx * (k + .02), sy = y + dy * (k + .02), ex = lerp(sx, tx, p), ey = lerp(sy, ty, p);\n      c.strokeStyle = P.ink; c.lineWidth = 2.4; c.lineCap = 'round'; c.setLineDash([.1, 7]);\n      c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.stroke(); c.setLineDash([]);\n      if (p >= 1) { c.fillStyle = P.ink; c.beginPath(); c.arc(tx, ty, 3.8, 0, Math.PI * 2); c.fill(); }\n    }\n  }\n  _chip(c, text, x, y, { size, sc });\n  c.restore();\n}\n// ruled double-line pipe with square nodes; o.via [[x,y],…] or o.elbow route, o.col pipe pencil, o.packet 0..1 position of a travelling packet (o.packetCol, default the live vermilion), o.pulse colours a stretch of the channel instead, o.a\nfunction flow(c, x0, y0, x1, y1, p, o = {}) {\n  p = clamp(p); if (p <= 0) return;\n  const mx = (x0 + x1) / 2;\n  const pts = o.via ? [[x0, y0], ...o.via, [x1, y1]] : o.elbow ? [[x0, y0], [mx, y0], [mx, y1], [x1, y1]] : [[x0, y0], [x1, y1]];\n  const total = _len(pts), part = _along(pts, total * p), col = o.col || P.ink, pc = o.packetCol || P.live;\n  c.save(); c.globalAlpha *= o.a ?? 1; c.lineJoin = 'miter'; c.lineCap = 'butt';\n  const stroke = (q, cl, lw) => { c.beginPath(); c.moveTo(q[0][0], q[0][1]); for (let i = 1; i < q.length; i++) c.lineTo(q[i][0], q[i][1]); c.strokeStyle = cl; c.lineWidth = lw; c.stroke(); };\n  stroke(part.pts, col, 9); stroke(part.pts, P.bg, 5);\n  if (o.packet != null && o.pulse) {\n    const a0 = _along(pts, total * clamp(o.packet - .06)).pts.length, s0 = total * clamp(o.packet - .07), s1 = total * clamp(o.packet + .07);\n    const win = _along(pts, s1).pts.filter((q, i, arr) => _len(arr.slice(0, i + 1)) >= s0 - .5);\n    if (win.length > 1 && a0 >= 0) stroke(win, pc, 5);\n  }\n  const node = (q) => { c.fillStyle = P.bg2; c.fillRect(q[0] - 6, q[1] - 6, 12, 12); c.strokeStyle = col; c.lineWidth = 1.6; c.strokeRect(q[0] - 6, q[1] - 6, 12, 12); };\n  node(pts[0]);\n  for (let i = 1; i < pts.length - 1; i++) if (i < part.i) node(pts[i]);\n  if (p >= 1) node(pts[pts.length - 1]);\n  if (o.packet != null && !o.pulse) {\n    const q = _along(pts, total * clamp(o.packet)).at, r = 11;\n    c.fillStyle = P.bg; c.fillRect(q[0] - r, q[1] - r, r * 2, r * 2);\n    c.fillStyle = texture('hatch', { col: pc, gap: 3, lw: 1.6 }); c.fillRect(q[0] - r, q[1] - r, r * 2, r * 2);\n    _wob(c, [[q[0] - r, q[1] - r], [q[0] + r, q[1] - r], [q[0] + r, q[1] + r], [q[0] - r, q[1] + r]], { seed: 19 });\n  }\n  c.restore();\n}",
+        "scenes": {
+          "the-590-billion-drop": "// ---------- layout and timing ----------\nconst BAR_X = 760;          // centre of the Nvidia bar\nconst BASE_Y = 700;         // ruled baseline the bar stands on (pedestal top)\nconst H_BEFORE = 520;       // bar height before the drop\nconst H_AFTER = 432;        // bar height after the drop (about −17 %)\nconst DATE_AT = 0.4;\nconst DROP_AT = 1.8, DROP_LEN = 0.45;\nconst BRACKET_AT = 3.6;\nconst LIVE_AT = 5.4;\nconst BRACKET_X = BAR_X + 85 + 28;\nconst TERR_X = 1370, TERR_Y = 520;\n\n// Draws: a ruled chart baseline with small end ticks\nfunction chartBaseline(c, x, y, sc = 1, o = {}) {\n  const p = clamp(o.in ?? 1); if (p <= 0) return;\n  const half = (o.half ?? 230) * sc;\n  _wob(c, [[x - half, y], [x + half, y]], { open: true, seed: 61, p, lw: 1.6 });\n  _wob(c, [[x - half, y + 4 * sc], [x + half, y + 4 * sc]], { open: true, seed: 62, p, lw: 1, a: .6 });\n  if (p >= 1) {\n    _wob(c, [[x - half, y - 7 * sc], [x - half, y + 9 * sc]], { open: true, seed: 63 });\n    _wob(c, [[x + half, y - 7 * sc], [x + half, y + 9 * sc]], { open: true, seed: 64 });\n  }\n}\n\n// Draws: a market-cap bar standing on its baseline, leaving a dashed ghost of its earlier height\nfunction marketCapBar(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1); if (inn <= 0) return;\n  const w = 170 * sc;\n  const h0 = (o.from ?? 520) * sc, h1 = (o.state ?? 432) * sc, k = clamp(o.k ?? 1);\n  const h = lerp(h0, h1, k);\n  if (k > 0 && o.ghost !== false) {\n    slab(c, x, y - h0 / 2, w, h0, { ghost: true, seed: 9, p: clamp(k * 2.5), r: 14 });\n  }\n  slab(c, x, y - h / 2, w, h, { density: .5, angle: -.95, seed: 41, smudge: false, p: inn, r: 14 });\n}\n\nfunction draw(c, s, d) {\n  // pedestal in front elevation under the bar\n  const front = mapView(BAR_X, BASE_Y + 24, 1, 0, 0);\n  pedestal(c, BAR_X, BASE_Y + 24, 1, { view: front, w: 260, d: 100, h: 24 });\n\n  // ruled baseline\n  chartBaseline(c, BAR_X, BASE_Y, 1, { half: 230 });\n\n  // the bar: stands tall, then drops in one jolt at 1.8 s, old height left as a ghost\n  const k = expo(seg(s, DROP_AT, DROP_AT + DROP_LEN));\n  marketCapBar(c, BAR_X, BASE_Y, 1, { from: H_BEFORE, state: H_AFTER, k });\n\n  // date chip\n  if (s >= DATE_AT) {\n    tag(c, '27 Jan 2025', BAR_X, BASE_Y + 82, { a: appear(s, DATE_AT, .4).a, size: 24 });\n  }\n\n  // dotted bracket across the gap, with its label\n  if (s >= BRACKET_AT) {\n    const y0 = BASE_Y - H_BEFORE, y1 = BASE_Y - H_AFTER;\n    bracket(c, BRACKET_X, y0, y1, { p: eio(seg(s, BRACKET_AT, BRACKET_AT + .5)), side: 1 });\n    c.save(); c.font = FM(26, 500);\n    const tw = c.measureText('Nvidia −$590B').width + 26 * 1.2;\n    c.restore();\n    tag(c, 'Nvidia −$590B', BRACKET_X + 24 + tw / 2, (y0 + y1) / 2, { a: appear(s, BRACKET_AT, .4).a, size: 26 });\n  }\n\n  // small unnamed territory at the far right: outline from the start, lights vermilion at 5.4 s\n  const lit = s >= LIVE_AT;\n  territory(c, TERR_X, TERR_Y, 1, {\n    size: 62, sx: 1.2, sy: 1, seed: 8,\n    kind: lit ? 'live' : 'empty',\n    fill: lit ? eio(seg(s, LIVE_AT, LIVE_AT + .6)) : 0\n  });\n}",
+          "app-cut-open": "// Scene 02 — App cut open\nconst SC = 1.3;\nconst CAR_YAW = -32, CAR_EL = 22;\nconst GROUND = 560;\nconst CHAT_X = 520, COPILOT_X = 1080;\nconst GPT_X = 800, GPT_Y = 215;\nconst RUN_Y = 330;\nconst ASK_AT = 0.3, CHAT_OPEN = 2.0, NAME_AT = 2.2, COPILOT_OPEN = 4.0, LINK_AT = 5.5;\n\n// Draws: a ruled pencil baseline that twin objects stand on\nfunction groundRule(c, x, y, sc = 1, o = {}) {\n  const p = clamp(o.in ?? 1); if (p <= 0) return;\n  const w = (o.w ?? 1000) * sc;\n  _wob(c, [[x - w / 2, y], [x + w / 2, y]], { open: true, p, seed: o.seed ?? 29, a: o.a ?? .7, lw: 1.4 });\n}\n\n// Draws: the shared GPT model block, its strokes laying in as it lights\nfunction modelBlock(c, x, y, sc = 1, o = {}) {\n  const V = mapView(x, y, sc, o.yaw ?? -32, o.el ?? 22);\n  const w = 150, dp = 110, h = 70;\n  const ports = [V.pt(-35, -dp / 2, 0), V.pt(35, -dp / 2, 0)];\n  const p = clamp(o.in ?? 1);\n  if (p > 0) {\n    block(c, 0, 0, 1, {\n      view: V, w, d: dp, h, col: o.col || P.live, density: .45, r: 12, seed: 83,\n      p, a: o.a ?? 1, fill: clamp(o.k ?? 1)\n    });\n  }\n  return { ports };\n}\n\nfunction draw(c, s, d) {\n  // twin cars on matching pedestals, one ruled baseline\n  groundRule(c, 800, GROUND + 80, 1, { w: 1080 });\n  const view = { yaw: CAR_YAW, el: CAR_EL, w: 310, d: 170, h: 20 };\n  const topA = pedestal(c, CHAT_X, GROUND, SC, { ...view, seed: 21 });\n  const topB = pedestal(c, COPILOT_X, GROUND, SC, { ...view, seed: 23 });\n\n  const chat = car(c, topA[0], topA[1], SC, {\n    yaw: CAR_YAW, el: CAR_EL, seed: 31, cut: eio(seg(s, CHAT_OPEN, CHAT_OPEN + 1))\n  });\n  const copilot = car(c, topB[0], topB[1], SC, {\n    yaw: CAR_YAW, el: CAR_EL, seed: 61, cut: eio(seg(s, COPILOT_OPEN, COPILOT_OPEN + 1))\n  });\n\n  // 0.3 s — the question, on a dotted leader to the ChatGPT bonnet\n  const ask = appear(s, ASK_AT);\n  if (s >= ASK_AT) {\n    const target = [chat.engine[0], chat.engine[1] + 20];\n    tag(c, 'the AI?', 770, 400, { a: ask.a, p: ask.p, to: target });\n  }\n\n  // 2.2 s — the car is the app\n  const name = appear(s, NAME_AT);\n  if (s >= NAME_AT) tag(c, 'ChatGPT (app)', CHAT_X, 705, { a: name.a });\n\n  // 5.5 s — both engines piped to one shared GPT block, which lights vermilion\n  const link = appear(s, LINK_AT);\n  const lightK = seg(s, LINK_AT + .4, LINK_AT + 1.0);\n  const model = modelBlock(c, GPT_X, GPT_Y, SC, {\n    yaw: CAR_YAW, el: CAR_EL, in: s >= LINK_AT ? link.p : 0, a: link.a, k: lightK\n  });\n  if (s >= LINK_AT) {\n    const pp = eio(seg(s, LINK_AT, LINK_AT + .7));\n    const [L, R] = model.ports;\n    const [ax, ay] = chat.engine, [bx, by] = copilot.engine;\n    flow(c, ax, ay, L[0], L[1], pp, { via: [[ax, RUN_Y], [L[0], RUN_Y]] });\n    flow(c, bx, by, R[0], R[1], pp, { via: [[bx, RUN_Y], [R[0], RUN_Y]] });\n  }\n}"
+        },
+        "at": 1792243939654,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": []
+      }
+    }
+  ]
+}

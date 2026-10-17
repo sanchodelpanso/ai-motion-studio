@@ -26,6 +26,15 @@ test('a scene with a look of its own is that look\'s; any other is the video\'s'
   assert.equal(sceneLookOf({ ...doc, looks2d: doc.looks2d!.map(l => l.id === other.id ? graph : l) }, scene)?.id, main.id);
 });
 
+test('before the video has a look, a scene tried in one plays in it, and the others have none', () => {
+  const { look2d: _, ...none } = doc;
+  assert.equal(sceneLookOf(none, scene)?.id, other.id);
+  assert.ok(hasOwnLook(none, scene));
+  const rest = doc.scenes.find(s => s.id !== scene)!.id;
+  assert.equal(sceneLookOf(none, rest), undefined);
+  assert.equal(sceneLookOf({ ...none, sceneLooks: { [scene]: 'gonegone' } }, scene), undefined);
+});
+
 test('the video plays it in its own look; the look\'s own card does not', () => {
   const video = videoInLook(doc)!;
   assert.equal(video.animatic!.scenes[scene], other.scenes[scene].code);

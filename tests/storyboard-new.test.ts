@@ -166,3 +166,19 @@ test('the job sends a plan off the length asked for back to be cut or filled, an
   assert.match(closest.seen[1].messages[3].content, /runs 0:15 as it is timed, and the brief asks for 1:00: it is 45 seconds short/);
   assert.deepEqual([closest.done.name, closest.done.duration], [LENGTH_IDS[2], 33]);
 });
+
+test('a Markdown document attaches as a source: a section per heading, the document whole for the planner', async () => {
+  const { parseMarkdown, sourceHeading } = await import('../src/storyboard/markdown-source.ts');
+  const md = '---\ntitle: x\n---\nIntro line.\n\n# Hash *tables*\nFind a value in one step.\n- Keys hash to [buckets](http://x)\n- Collisions chain\n\n```\n# not a heading\n```\n## Cost\n1. Lookups are O(1) on average\n';
+  const p = parseMarkdown(md, 'hashing.md');
+  assert.equal(p.kind, 'markdown');
+  assert.deepEqual(p.slides.map(s => s.title), ['hashing', 'Hash tables', 'Cost']);
+  assert.deepEqual(p.slides[1].bullets, ['Keys hash to buckets', 'Collisions chain']);
+  assert.match(p.slides[1].text, /# not a heading/);
+  assert.deepEqual(p.slides[2].bullets, ['Lookups are O(1) on average']);
+  assert.doesNotMatch(p.summaryText, /title: x/);
+  assert.match(p.summaryText, /Find a value in one step/);
+  assert.equal(sourceHeading(p), 'ATTACHED MARKDOWN DOCUMENT ("hashing.md", 3 sections)');
+  assert.match(sourceHeading({ ...p, kind: undefined }), /POWERPOINT/);
+  assert.throws(() => parseMarkdown('  \n', 'empty.md'), /empty/);
+});

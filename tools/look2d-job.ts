@@ -383,10 +383,11 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     const all = board.looks2d ?? [], was = all.find(l => l.id === look.id);
     if (!was && kind !== 'try' && !(kind === 'produce' && !input.look)) throw new Error('This look was deleted while it was being drawn.');
     const next = change(was ?? look), rest = all.filter(l => l.id !== look.id);
-    // A try made for one scene becomes that scene's own look from its first save, while the video has a look of its own.
-    const forScene = !was && kind === 'try' && input.forScene && board.look2d && board.look2d !== look.id && board.scenes.some(s => s.id === input.forScene) ? input.forScene : undefined;
+    // A try made for a scene (or its chapter) becomes the look of the scenes it draws from its first save, whether or
+    // not the video has a look yet.
+    const forScenes = !was && kind === 'try' && input.forScene && board.look2d !== look.id ? input.scenes.filter(id => board.scenes.some(s => s.id === id)) : [];
     // Producing makes it the look the video is produced in from its first save.
-    return { ...board, looks2d: [next, ...rest], ...(kind === 'produce' && { look2d: look.id }), ...(forScene && { sceneLooks: { ...board.sceneLooks, [forScene]: look.id } }) };
+    return { ...board, looks2d: [next, ...rest], ...(kind === 'produce' && { look2d: look.id }), ...(forScenes.length && { sceneLooks: { ...board.sceneLooks, ...Object.fromEntries(forScenes.map(id => [id, look.id])) } }) };
   });
 
   // A try is for judging the look: code that runs is kept with its warnings (logged), and only errors are sent back.
@@ -914,7 +915,6 @@ export async function setSceneLook(board: string, scene: string, id: string | nu
   return (await updateStoryboard(board, doc => {
     if (!doc) throw fail(404, `No storyboard "${board}".`);
     if (!doc.scenes.some(s => s.id === scene)) throw fail(404, 'That scene is gone from this storyboard. Reload the page.');
-    if (!doc.look2d) throw fail(400, 'Choose the look the video is produced in first.');
     if (id && id !== doc.look2d) {
       const l = doc.looks2d?.find(x => x.id === id);
       if (!l) throw fail(404, 'That look is gone from this storyboard. Reload the page.');

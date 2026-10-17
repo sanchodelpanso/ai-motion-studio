@@ -605,10 +605,13 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUseForVideo 
 
 /** Each scene in the 2D look the video is produced in: drawing, failed, changed since drawn, ready or still its mock. */
 export function lookSceneStatuses(doc: StoryboardDoc, run: Pick<Look2DRun, 'job'>) {
-  if (!doc.looks2d?.some(l => l.id === doc.look2d)) return undefined;
+  // Before the video has a look, only the scenes tried in a look of their own have one.
+  if (!doc.looks2d?.some(l => l.id === doc.look2d) && !doc.scenes.some(s => sceneLookOf(doc, s.id))) return undefined;
   return doc.scenes.map(s => {
     // A scene in a look of its own is that look's: its drawing, its run and its failures.
-    const look = sceneLookOf(doc, s.id)!, own = look.id !== doc.look2d;
+    const look = sceneLookOf(doc, s.id);
+    if (!look) return { label: tr('No look'), detail: 'no look yet: try one on it with + beside the player', tone: 'muted' };
+    const own = look.id !== doc.look2d;
     const job = run.job?.look === look.id ? run.job : null;
     const failed = new Map((job ? job.failed : look.failed ?? []).map(f => [f.scene, f.error]));
     const drawn = look.scenes[s.id], stale = !!drawn && changedSinceDrawn(s, drawn.hash, drawn.code);

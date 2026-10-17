@@ -540,6 +540,8 @@ export interface PresentationSlide {
 }
 
 export interface PresentationAttachment {
+  /** A Markdown document attached in a deck's place (src/storyboard/markdown-source.ts); a .pptx deck when left out. */
+  kind?: 'markdown';
   filename: string;
   slideCount: number;
   slides: PresentationSlide[];
@@ -1669,7 +1671,12 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
 }
 
 /** A change the page makes to a storyboard: the look, the voice-over, and per scene its shot's fields and narration. */
+/** The longest a storyboard's title may be. */
+export const MAX_BOARD_TITLE = 200;
+
 export interface StoryboardPatch {
+  /** The storyboard's new title; its id (and so its files) stays. */
+  title?: string;
   /** The look's fields to change; a spec or kit of null removes it. */
   look?: Partial<Pick<StoryLook, 'notes' | 'refs'>> & { spec?: LookSpec | null; kit?: StoryLook['kit'] | null };
   /** Replaces the voice settings whole; `fit` left out means no retakes. */
@@ -1694,7 +1701,7 @@ export function mergeStoryboard(doc: StoryboardDoc, patch: StoryboardPatch): Sto
     const loose = (cues?: Cue[]) => cues?.map((c): Cue => c[2] && narration && !narration.some(n => n.id === c[2]!.part) ? [c[0], c[1]] : c);
     return { ...s, ...(narration && { narration, ...(s.beats && { beats: loose(s.beats) }), ...(s.type && { type: loose(s.type) }), ...(s.sfx && { sfx: loose(s.sfx) }) }), ...(change && { shot: { ...s.shot, ...change } }) };
   });
-  return { ...doc, ...(look && { look }), ...(patch.voice && { voice: patch.voice }), ...(patch.notes && { sequence: mergeNotes(doc.sequence ?? {}, patch.notes) }), scenes };
+  return { ...doc, ...(patch.title?.trim() && { title: patch.title.trim() }), ...(look && { look }), ...(patch.voice && { voice: patch.voice }), ...(patch.notes && { sequence: mergeNotes(doc.sequence ?? {}, patch.notes) }), scenes };
 }
 
 function withLook(look: StoryLook | undefined, patch: NonNullable<StoryboardPatch['look']>): StoryLook {
@@ -1772,8 +1779,8 @@ export function carryProduction(next: StoryboardDoc, previous: StoryboardDoc | n
  */
 export function sceneLookOf(doc: Pick<StoryboardDoc, 'look2d' | 'looks2d' | 'sceneLooks'>, sceneId: string): Look2D | undefined {
   const own = doc.sceneLooks?.[sceneId], main = doc.looks2d?.find(l => l.id === doc.look2d);
-  if (!main) return undefined;
-  const other = own && own !== main.id ? doc.looks2d?.find(l => l.id === own && !l.graph && !!l.style.trim()) : undefined;
+  // Before the video has a look, a scene can still be in one of its own: a look tried on it, or on its chapter.
+  const other = own && own !== main?.id ? doc.looks2d?.find(l => l.id === own && !l.graph && !!l.style.trim()) : undefined;
   return other ?? main;
 }
 
