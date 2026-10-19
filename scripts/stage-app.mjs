@@ -1,11 +1,15 @@
 // Lays out what the desktop app ships, for one platform: electron/stage/<os>-<arch>/
 //   studio/  the code the studio runs (tools, src, mcp, pages) with node_modules installed for that platform
 //   seed/    the look library, copied into the user's data folder on first launch; no storyboards, no renders of them
-// electron-builder takes both as resources (package.json "build.extraResources").
+//   bin/     the agents' CLIs (claude, codex, agy) and, on a Mac, static ffmpeg and ffprobe
+//   voice/   Kokoro's Python, weights and English voices (Mac, Apple Silicon only)
+//   browsers/ Playwright's headless Chromium, for rendering without Google Chrome (when staging for this machine)
+// electron-builder takes them as resources (package.json "build.extraResources").
 //
 //   node scripts/stage-app.mjs mac arm64 | mac x64 | win x64
 import { execFileSync } from 'node:child_process';
-import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { builtinModules } from 'node:module';
+import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,12 +23,24 @@ if (!NPM_OS || !['arm64', 'x64'].includes(arch)) {
 
 const out = path.join(ROOT, 'electron', 'stage', `${os}-${arch}`);
 const studio = path.join(out, 'studio'), seed = path.join(out, 'seed'), binOut = path.join(out, 'bin');
+const voiceOut = path.join(out, 'voice'), browsersOut = path.join(out, 'browsers');
 
 /** The code and pages. Tests come along with their folders; nothing reads them. */
 const CODE = ['tools', 'src', 'mcp', 'public', 'library/skills', 'vite.config.ts', 'tsconfig.json', 'package-lock.json',
   'dev.html', 'index.html', 'storyboard.html', 'new-storyboard.html', 'looks.html', 'look-lab.html', 'render.html', 'array-2d.html'];
-/** The look library and what it shows, plus the scenes and meshes the 3D tools start from. */
+/** The look library and what it shows, plus the scenes the 3D tools start from. */
 const SEED = ['library/looks', 'library/learning', 'renders/library', 'blender/looks', 'scenes'];
+/**
+ * Of scenes/, not what belongs to storyboards (none ship): their logos and photos (assets/) and the pictures given as
+ * references (refs/), except those the shipped looks name. Nor the 3D meshes: the app is 2D only (electron/main.ts).
+ */
+const lookRefs = new Set(readdirSync(path.join(ROOT, 'library', 'looks')).filter(f => f.endsWith('.json'))
+  .flatMap(f => readFileSync(path.join(ROOT, 'library', 'looks', f), 'utf8').match(/refs\/[\w.-]+\.(png|jpe?g|webp)/g) ?? []));
+const seedOnly = src => {
+  const rel = path.relative(path.join(ROOT, 'scenes'), src).split(path.sep).join('/');
+  if (/^(assets|models)(\/|$)/.test(rel)) return false;
+  return !/^refs\/./.test(rel) || lookRefs.has(rel);
+};
 /** Needed to run, though only developing lists them as devDependencies. */
 const RUNTIME_DEV = ['vite', '@vitejs/plugin-react', 'tsx', '@modelcontextprotocol/client', 'playwright'];
 
@@ -36,7 +52,7 @@ mkdirSync(seed, { recursive: true });
 mkdirSync(binOut, { recursive: true });
 
 for (const p of CODE) cpSync(path.join(ROOT, p), path.join(studio, p), { recursive: true, filter: s => !skip(s) });
-for (const p of SEED) if (existsSync(path.join(ROOT, p))) cpSync(path.join(ROOT, p), path.join(seed, p), { recursive: true, filter: s => !skip(s) });
+for (const p of SEED) if (existsSync(path.join(ROOT, p))) cpSync(path.join(ROOT, p), path.join(seed, p), { recursive: true, filter: s => !skip(s) && seedOnly(s) });
 
 // Stage bundled CLI binaries (claude, codex, agy) so users do not need to install anything else
 const BINS = ['claude', 'codex', 'agy'];
@@ -67,7 +83,103 @@ console.log(`Installing the studio's packages for ${NPM_OS}-${arch}…`);
 execFileSync(process.platform === 'win32' ? 'npm.cmd' : 'npm',
   ['install', '--omit=dev', '--no-audit', '--no-fund', `--os=${NPM_OS}`, `--cpu=${arch}`],
   { cwd: studio, stdio: 'inherit', shell: process.platform === 'win32' });
-// Playwright's browsers are not shipped: the renderer uses the installed Chrome.
 rmSync(path.join(studio, 'package-lock.json'), { force: true });
+
+// A package the code imports but package.json does not list resolves in the checkout when something else brings it
+// in (json5 came with electron-builder), and is missing in the app: the API process then does not start.
+const listed = dir => readdirSync(dir, { recursive: true, withFileTypes: true })
+  .filter(f => f.isFile() && /\.(ts|tsx|mjs|js)$/.test(f.name) && !/\.test\.tsx?$/.test(f.name))
+  .map(f => path.join(f.parentPath, f.name));
+const unresolved = new Set();
+for (const file of ['tools', 'src', 'mcp'].flatMap(d => listed(path.join(studio, d)))) {
+  const text = readFileSync(file, 'utf8');
+  for (const [, spec] of text.matchAll(/^\s*(?:import|export)(?!\s+type\s)[^'"\n;]*?from\s*['"]([^'"]+)['"]|^\s*import\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/gm).map(m => [m[0], m[1] ?? m[2] ?? m[3]])) {
+    if (/^[./]|^node:|^virtual:|^\/@/.test(spec) || builtinModules.includes(spec.split('/')[0])) continue;
+    const name = spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0];
+    if (!existsSync(path.join(studio, 'node_modules', name))) unresolved.add(`${name} (${path.relative(studio, file)})`);
+  }
+}
+if (unresolved.size) throw new Error(`Imported but not installed; add to package.json dependencies:\n  ${[...unresolved].join('\n  ')}`);
+
+const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { stdio: 'inherit', ...opts });
+/** Downloads kept between stagings, beside the stages. */
+const CACHE = path.join(ROOT, 'electron', 'stage', '.cache');
+mkdirSync(voiceOut, { recursive: true });
+mkdirSync(browsersOut, { recursive: true });
+
+// ffmpeg and ffprobe built statically (Homebrew's link to its own libraries): export, mixdown and audio reading need them.
+if (os === 'mac') {
+  const dir = path.join(CACHE, `ffmpeg-${arch}`);
+  for (const tool of ['ffmpeg', 'ffprobe']) {
+    if (!existsSync(path.join(dir, tool))) {
+      console.log(`Downloading a static ${tool} for ${arch}…`);
+      mkdirSync(dir, { recursive: true });
+      const zip = path.join(dir, `${tool}.zip`);
+      run('curl', ['-fsSL', '-o', zip, `https://ffmpeg.martin-riedl.de/redirect/latest/macos/${arch === 'x64' ? 'amd64' : arch}/release/${tool}.zip`]);
+      run('ditto', ['-x', '-k', zip, dir]);
+      rmSync(zip);
+    }
+    cpSync(path.join(dir, tool), path.join(binOut, tool));
+    chmodSync(path.join(binOut, tool), 0o755);
+  }
+  if (arch === process.arch) {
+    const encoders = execFileSync(path.join(binOut, 'ffmpeg'), ['-hide_banner', '-encoders'], { encoding: 'utf8' });
+    const missing = ['libx264', 'libwebp_anim', 'h264_videotoolbox', 'aac'].filter(e => !encoders.includes(` ${e} `));
+    if (missing.length) throw new Error(`The staged ffmpeg has no ${missing.join(', ')}.`);
+  }
+}
+
+// Kokoro, the one local voice the app ships: Apple Silicon only (MLX), small enough for a 16 GB Mac. Qwen3-TTS and
+// Silero stay out, and torch with them. A python-build-standalone Python (uv's) runs from wherever the app is put.
+if (os === 'mac' && arch === 'arm64') {
+  const uv = process.env.UV_BIN || 'uv';
+  run(uv, ['python', 'install', '3.12']);
+  const found = execFileSync(uv, ['python', 'find', '--managed-python', '3.12'], { encoding: 'utf8' }).trim();
+  const python = path.join(voiceOut, 'python'), py = path.join(python, 'bin', 'python3');
+  console.log(`Staging Kokoro's Python from ${path.dirname(path.dirname(realpathSync(found)))}…`);
+  // Its links are relative (python3 -> python3.12); resolved, they would lead back to uv's copy and install into it.
+  cpSync(path.dirname(path.dirname(realpathSync(found))), python, { recursive: true, verbatimSymlinks: true });
+  const prefix = execFileSync(py, ['-I', '-c', 'import sys; print(sys.prefix)'], { encoding: 'utf8' }).trim();
+  if (realpathSync(prefix) !== realpathSync(python)) throw new Error(`The staged Python runs from ${prefix}, not ${python}.`);
+  run(uv, ['pip', 'install', '-q', '--python', py, '--break-system-packages', '--no-deps', '-r', path.join(ROOT, 'tools', 'voice', 'requirements-app.txt')]);
+
+  // Weights and the English voices, laid out as a Hugging Face cache the runner reads offline. Kokoro's own voice
+  // pack lists the voices (tools/voice.ts listVoices); mlx-audio speaks with prince-canuma's copies of them.
+  const hfCache = path.join(CACHE, 'hf'), hub = path.join(voiceOut, 'hf', 'hub');
+  const VOICES = 'voices/[ab][fm]_*.safetensors';
+  const REPOS = [
+    { repo: 'mlx-community/Kokoro-82M-bf16', rev: 'a71e4d38b236d968966a2002c4c895dbd12b1c3c', include: ['config.json', 'kokoro-v1_0.safetensors', VOICES] },
+    { repo: 'prince-canuma/Kokoro-82M', rev: 'e02c9eada7ce7416798af36b190a8a2dd2ecd566', include: [VOICES] },
+  ];
+  for (const { repo, rev, include } of REPOS) {
+    console.log(`Downloading ${repo}…`);
+    run(path.join(python, 'bin', 'hf'), ['download', repo, '--revision', rev, ...include.flatMap(i => ['--include', i])],
+      { env: { ...process.env, HF_HOME: hfCache }, stdio: ['ignore', 'ignore', 'inherit'] });
+    const name = `models--${repo.replace('/', '--')}`;
+    cpSync(path.join(hfCache, 'hub', name, 'snapshots', rev), path.join(hub, name, 'snapshots', rev), { recursive: true, dereference: true });
+    mkdirSync(path.join(hub, name, 'refs'), { recursive: true });
+    writeFileSync(path.join(hub, name, 'refs', 'main'), rev);
+  }
+
+  // Installed with the pinned set but never imported speaking English offline (scipy, transformers and their kin), or
+  // only used to download (hf-xet, pip). The check below speaks with what is left.
+  run(uv, ['pip', 'uninstall', '-q', '--python', py, '--break-system-packages', 'scipy', 'transformers', 'tokenizers', 'safetensors', 'hf-xet', 'pip']);
+
+  console.log('Checking that Kokoro speaks from the staged folder…');
+  const wav = path.join(CACHE, 'kokoro-check.wav');
+  rmSync(wav, { force: true });
+  execFileSync(py, ['-I', path.join(ROOT, 'tools', 'voice', 'kokoro.py')], {
+    input: JSON.stringify({ model: REPOS[0].repo, voice: 'af_heart', speed: 1, lang: 'a', clips: [{ id: 'check', text: 'The voice is ready.', out: wav }] }),
+    env: { PATH: '/usr/bin:/bin', HOME: process.env.HOME, HF_HOME: path.join(voiceOut, 'hf'), HF_HUB_OFFLINE: '1' }, stdio: ['pipe', 'ignore', 'inherit'],
+  });
+  if (!existsSync(wav)) throw new Error('Kokoro did not speak from the staged folder.');
+}
+
+// Playwright's headless Chromium (only the host's own can be fetched): rendering falls back to it without Chrome.
+if (NPM_OS === process.platform && arch === process.arch) {
+  console.log('Installing headless Chromium for rendering…');
+  run(process.execPath, [path.join(studio, 'node_modules', 'playwright', 'cli.js'), 'install', 'chromium-headless-shell'],
+    { env: { ...process.env, PLAYWRIGHT_BROWSERS_PATH: browsersOut } });
+}
 
 console.log(`Staged ${path.relative(ROOT, out)}`);

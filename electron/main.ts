@@ -102,6 +102,17 @@ function configureBundledBinaries() {
   if (existing.length > 0) {
     process.env.PATH = `${existing.join(path.delimiter)}${path.delimiter}${process.env.PATH || ''}`;
   }
+  if (!app.isPackaged) return;
+  // The packaged app is 2D only for now: the 3D features need Blender installed and are not ready (src/storyboard/features.ts).
+  process.env.VITE_CS_MOTION_NO_3D = '1';
+  // Kokoro's Python, weights and voices (scripts/stage-app.mjs, Apple Silicon only), the one local voice shipped.
+  const voice = path.join(process.resourcesPath, 'voice'), python = path.join(voice, 'python', 'bin', 'python3');
+  if (existsSync(python)) {
+    Object.assign(process.env, { VOICE_TTS_PYTHON: python, VOICE_TTS_HF_HOME: path.join(voice, 'hf'), VOICE_TTS_ENGINES: 'kokoro', CS_MOTION_PYTHON: python });
+  }
+  // Playwright's headless Chromium, for rendering where Google Chrome is not installed.
+  const browsers = path.join(process.resourcesPath, 'browsers');
+  if (existsSync(browsers)) process.env.PLAYWRIGHT_BROWSERS_PATH = browsers;
 }
 
 /**

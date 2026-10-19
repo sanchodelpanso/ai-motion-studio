@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Menu, Settings } from 'lucide-react';
 import { onShowDollars, setShowDollars, showDollars } from '../agents/spend.ts';
-import { setShow3d, show3d } from './features.ts';
+import { locked3d, setShow3d, show3d } from './features.ts';
 import { LANGS, lang, setLang, tr, type Lang } from '../i18n/index.ts';
 import { providersApi, type ApiKeyStatus, type ProviderStatus } from '../agents/providers.ts';
 import { ProviderAuthModal } from './ProviderAuthModal.tsx';
@@ -137,10 +137,10 @@ export function SettingsMenu() {
             <span>{tr('Show dollar estimates')}<small>{tr('At API prices. Off: tokens and the plan\'s limits.')}</small></span>
           </label>
 
-          <label className="settings-check" title={tr('Off: the 3D sequence, 3D look tests, Blender showcases, 3D views and exports and the WebGL renderer are hidden, and using a library look no longer copies its 3D files into the video. Nothing made in 3D is deleted.')}>
+          {!locked3d && <label className="settings-check" title={tr('Off: the 3D sequence, 3D look tests, Blender showcases, 3D views and exports and the WebGL renderer are hidden, and using a library look no longer copies its 3D files into the video. Nothing made in 3D is deleted.')}>
             <input type="checkbox" checked={show3d()} onChange={e => { setShow3d(e.target.checked); location.reload(); }} />
             <span>{tr('3D features')}<small>{tr('Off: only the 2D workflow shows. Nothing is deleted.')}</small></span>
-          </label>
+          </label>}
 
           <div className="settings-divider" />
 

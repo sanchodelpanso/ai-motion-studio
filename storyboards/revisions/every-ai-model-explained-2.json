@@ -6844,6 +6844,343 @@
           ]
         }
       ]
+    },
+    {
+      "n": 24,
+      "parent": 23,
+      "at": 1792412830778,
+      "author": "creator",
+      "note": "From the chat: Creator: chapter 'engine' in scene 3's 3D (isometric) staging.",
+      "scenes": [
+        "tokens"
+      ],
+      "changes": [
+        {
+          "scene": "tokens",
+          "field": "composition",
+          "before": "",
+          "after": "The whole chapter lives on scene 3's isometric workshop floor as one continuous 3D set."
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "parent": 24,
+      "at": 1792412844154,
+      "author": "creator",
+      "note": "From the chat: Creator: build chapter 'engine' in scene 3's 3D isometric staging, flowing on from scene 3, with scene 3's model kept.",
+      "scenes": [
+        "tokens"
+      ],
+      "changes": [
+        {
+          "scene": "tokens",
+          "field": "visuals",
+          "before": [
+            "0.0s The sentence 'The capital of France is' reaches the model",
+            "2.1s The sentence is cut into five whole-word tokens",
+            "9.4s 'tokenization' splits into 'token' and 'ization'",
+            "9.6s A short paragraph is cut into tokens beside the average rule"
+          ],
+          "after": [
+            "0.0s Opens on scene 3's last frame. ChatGPT handset and Copilot laptop fold down and slide out; the camera glides in on the GPT isoStack, which settles left of centre. 'The capital of France is' slides along the floor toward its top slab as one long soft slab",
+            "2.1s A thin ink blade cuts the slab into five whole-word token blocks (The, capital, of, France, is): small white iso blocks, word on the top face, a small grey number on the front. They part, then the row slides up to the stack's top slab",
+            "9.4s A 'tokenization' block arrives in front and the blade splits it into 'token' and 'ization'",
+            "9.6s Beside it a paragraph lies on the floor as rows of tiny token blocks, with an upright card: 1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
+          ]
+        },
+        {
+          "scene": "tokens",
+          "field": "composition",
+          "before": "The whole chapter lives on scene 3's isometric workshop floor as one continuous 3D set.",
+          "after": "The whole chapter 'What a model actually does' lives on scene 3's isometric workshop floor (the faint grid from workshopGrid at full tilt) as one continuous 3D set, overriding the look's flat front-on rule for these scenes. No cut from scene 3: the camera stays in the same 30° isometric view and only glides and zooms (0.8–1.4 s moves, still between them), never flattening to front-on. Everything is a solid object on the floor: tokens are small thick blocks, cards stand upright or lie flat, labels are pills with hairline leaders. The model is always scene 3's GPT model, engineCard in its 'isoStack' state (white node-network top slab, thin weights layer, black base with the GPT pill), never the flat dot card, and it anchors every frame. Chapter label top-left as in scene 3 ('04 · TOKENS'); no prompt bar. Palette, type, hairlines and soft shadows stay the look's."
+        },
+        {
+          "scene": "tokens",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The sentence 'The capital of France is' reaches the model",
+              {
+                "part": "pjz81b1",
+                "attend": "token"
+              }
+            ],
+            [
+              2.062,
+              "The sentence is cut into five whole-word tokens",
+              {
+                "part": "pm213ng",
+                "attend": "token"
+              }
+            ],
+            [
+              9.417,
+              "'tokenization' splits into 'token' and 'ization'",
+              {
+                "part": "pm213ng",
+                "at": "end",
+                "attend": "token"
+              }
+            ],
+            [
+              9.597,
+              "A short paragraph is cut into tokens beside the average rule",
+              {
+                "part": "pbp3cz4",
+                "attend": "token"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opens on scene 3's last frame. ChatGPT handset and Copilot laptop fold down and slide out; the camera glides in on the GPT isoStack, which settles left of centre. 'The capital of France is' slides along the floor toward its top slab as one long soft slab"
+            ],
+            [
+              2.1,
+              "A thin ink blade cuts the slab into five whole-word token blocks (The, capital, of, France, is): small white iso blocks, word on the top face, a small grey number on the front. They part, then the row slides up to the stack's top slab"
+            ],
+            [
+              9.4,
+              "A 'tokenization' block arrives in front and the blade splits it into 'token' and 'ization'"
+            ],
+            [
+              9.6,
+              "Beside it a paragraph lies on the floor as rows of tiny token blocks, with an upright card: 1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "parent": 25,
+      "at": 1792412848260,
+      "author": "creator",
+      "note": "From the chat: Creator: chapter 'engine' in scene 3's 3D isometric staging, with scene 3's model kept across it.",
+      "scenes": [
+        "next-token"
+      ],
+      "changes": [
+        {
+          "scene": "next-token",
+          "field": "visuals",
+          "before": [
+            "0.0s An empty slot opens after the five tokens",
+            "3.6s Candidates appear with scores; 'Paris' has the highest",
+            "8.8s 'Paris' fills the slot, then further slots open and fill one after another"
+          ],
+          "after": [
+            "0.0s Same iso floor: the five token blocks lie in a row leading out of the GPT isoStack; the camera glides so the row runs diagonally, and an empty dashed slot footprint opens at its end",
+            "3.6s Candidate blocks rise from the top slab, each on an iso bar column as tall as its score (Paris, Lyon, a, the, located); 'Paris' has by far the tallest, which turns solid black and is ringed",
+            "8.8s 'Paris' drops into the slot as a solid black block; a hairline arrow carries the row back into the top slab, a new slot opens and fills ('.'), then another, one at a time"
+          ]
+        },
+        {
+          "scene": "next-token",
+          "field": "composition",
+          "before": "",
+          "after": "Part of the chapter's one isometric 3D set on scene 3's workshop grid (overrides the look's flat rule here); continuous from scene 4, the camera only glides and zooms in the same 30° view, still between moves. The GPT model is scene 3's engineCard 'isoStack', never the flat dot card. Tokens are small thick white blocks with mono words on their top faces; scores are isometric bar columns standing on the floor, black for the winner, soft grey for the rest. Chapter label top-left ('05 · NEXT TOKEN'); no prompt bar."
+        },
+        {
+          "scene": "next-token",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "An empty slot opens after the five tokens",
+              {
+                "part": "phq135z",
+                "attend": "token"
+              }
+            ],
+            [
+              3.604,
+              "Candidates appear with scores; 'Paris' has the highest",
+              {
+                "part": "p90lqyv",
+                "attend": "token"
+              }
+            ],
+            [
+              8.81,
+              "'Paris' fills the slot, then further slots open and fill one after another",
+              {
+                "part": "p4vfjut",
+                "attend": "token"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Same iso floor: the five token blocks lie in a row leading out of the GPT isoStack; the camera glides so the row runs diagonally, and an empty dashed slot footprint opens at its end"
+            ],
+            [
+              3.6,
+              "Candidate blocks rise from the top slab, each on an iso bar column as tall as its score (Paris, Lyon, a, the, located); 'Paris' has by far the tallest, which turns solid black and is ringed"
+            ],
+            [
+              8.8,
+              "'Paris' drops into the slot as a solid black block; a hairline arrow carries the row back into the top slab, a new slot opens and fills ('.'), then another, one at a time"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "parent": 26,
+      "at": 1792412852761,
+      "author": "creator",
+      "note": "From the chat: Creator: chapter 'engine' in scene 3's 3D isometric staging, with scene 3's model kept across it.",
+      "scenes": [
+        "weights"
+      ],
+      "changes": [
+        {
+          "scene": "weights",
+          "field": "visuals",
+          "before": [
+            "0.0s Documents flow into the model while chips work beneath",
+            "1.6s The weights shift as they are tuned, and 'Paris' climbs to the top score",
+            "12.9s The trained weights lift out as one distinct object"
+          ],
+          "after": [
+            "0.0s The camera pulls back: the GPT isoStack sits on a row of thick iso Nvidia chip blocks, dies filling ink in sequence with hairline traces up into its base; stacks of document sheets slide in from the left into its top slab",
+            "1.6s The stack's thin middle layer (the weights) is ringed and its links darken and lighten as they tune; beside it scene 5's score columns return and 'Paris' climbs to the top. Pill with a leader: Weights: billions of internal numbers",
+            "12.9s The chips go quiet; the middle weights layer slides out sideways as one thick slab, lifts on its own shadow and stays beside the stack with a 'weights .bin' pill"
+          ]
+        },
+        {
+          "scene": "weights",
+          "field": "composition",
+          "before": "",
+          "after": "Part of the chapter's one isometric 3D set on scene 3's workshop grid (overrides the look's flat rule here); continuous from scene 5 in the same 30° view: one pull-back at the start, a short glide to the weights at 12.9 s, still between. The model is scene 3's engineCard 'isoStack'; its middle layer IS the weights, so they lift out of it as the object later locked in vaults or downloaded. Chips are the look's chip package drawn as thick isometric blocks on the floor; documents are thin stacked sheet blocks. Chapter label top-left ('06 · WEIGHTS'); no prompt bar."
+        },
+        {
+          "scene": "weights",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Documents flow into the model while chips work beneath",
+              {
+                "part": "pdxz6k0",
+                "attend": "chips"
+              }
+            ],
+            [
+              1.609,
+              "The weights shift as they are tuned, and 'Paris' climbs to the top score",
+              {
+                "part": "pzcddt3",
+                "attend": "weights"
+              }
+            ],
+            [
+              12.915,
+              "The trained weights lift out as one distinct object",
+              {
+                "part": "pnhurnq",
+                "attend": "weights"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The camera pulls back: the GPT isoStack sits on a row of thick iso Nvidia chip blocks, dies filling ink in sequence with hairline traces up into its base; stacks of document sheets slide in from the left into its top slab"
+            ],
+            [
+              1.6,
+              "The stack's thin middle layer (the weights) is ringed and its links darken and lighten as they tune; beside it scene 5's score columns return and 'Paris' climbs to the top. Pill with a leader: Weights: billions of internal numbers"
+            ],
+            [
+              12.9,
+              "The chips go quiet; the middle weights layer slides out sideways as one thick slab, lifts on its own shadow and stays beside the stack with a 'weights .bin' pill"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "parent": 27,
+      "at": 1792412857442,
+      "author": "creator",
+      "note": "From the chat: Creator: chapter 'engine' in scene 3's 3D isometric staging, with scene 3's model kept across it.",
+      "scenes": [
+        "raw-to-chat"
+      ],
+      "changes": [
+        {
+          "scene": "raw-to-chat",
+          "field": "visuals",
+          "before": [
+            "0.0s 'How do I fix a leaky tap?' goes in; out comes 'How do I fix a leaky pipe? How do I unblock a drain?'",
+            "7.3s Question-and-answer pairs feed in; the same prompt now returns 'Turn off the water supply first.'",
+            "11.3s Three apps with different tools outside; inside each, the same core sits on the amber line"
+          ],
+          "after": [
+            "0.0s The weights slab slides back into the stack, now labelled 'raw'. An upright prompt card 'How do I fix a leaky tap?' goes in; out come two grey cards: 'How do I fix a leaky pipe?' 'How do I unblock a drain?'",
+            "7.3s Q&A card pairs slide into the top slab; a small chat-bubble block sets on top of the stack. The same prompt returns an ink card: 'Turn off the water supply first.' The raw output stays beside it as a hairline outline. Raw model → chat model",
+            "11.3s Pull-out: three apps in scene 3's exploded iso style (ChatGPT handset, Claude laptop, Gemini tablet), different tool chips outside (search, files, images), the same isoStack core in each bay, all three cores on one thin amber floor line"
+          ]
+        },
+        {
+          "scene": "raw-to-chat",
+          "field": "composition",
+          "before": "",
+          "after": "Part of the chapter's one isometric 3D set on scene 3's workshop grid (overrides the look's flat rule here); continuous from scene 6 in the same 30° view, still while the cards play, then one slow pull-out at 11.3 s. The model is scene 3's engineCard 'isoStack' in every app; the apps reuse scene 3's appWindow 'isoBlocks' (handset) and 'isoLaptop' with the model in the floor bay, and differ only outside. Prompt and answer cards stand upright on the floor. The amber line runs off frame left and is the only colour. Chapter label top-left ('07 · RAW TO CHAT'); no prompt bar."
+        },
+        {
+          "scene": "raw-to-chat",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "'How do I fix a leaky tap?' goes in; out comes 'How do I fix a leaky pipe? How do I unblock a drain?'",
+              {
+                "part": "p9gy2e8",
+                "attend": "model"
+              }
+            ],
+            [
+              7.275,
+              "Question-and-answer pairs feed in; the same prompt now returns 'Turn off the water supply first.'",
+              {
+                "part": "p3missa",
+                "attend": "model"
+              }
+            ],
+            [
+              11.256,
+              "Three apps with different tools outside; inside each, the same core sits on the amber line",
+              {
+                "part": "pmfgqnd",
+                "attend": "transformer-root"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The weights slab slides back into the stack, now labelled 'raw'. An upright prompt card 'How do I fix a leaky tap?' goes in; out come two grey cards: 'How do I fix a leaky pipe?' 'How do I unblock a drain?'"
+            ],
+            [
+              7.3,
+              "Q&A card pairs slide into the top slab; a small chat-bubble block sets on top of the stack. The same prompt returns an ink card: 'Turn off the water supply first.' The raw output stays beside it as a hairline outline. Raw model → chat model"
+            ],
+            [
+              11.3,
+              "Pull-out: three apps in scene 3's exploded iso style (ChatGPT handset, Claude laptop, Gemini tablet), different tool chips outside (search, files, images), the same isoStack core in each bay, all three cores on one thin amber floor line"
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

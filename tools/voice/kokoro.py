@@ -17,7 +17,35 @@ import subprocess
 import wave
 
 import numpy as np
-from mlx_audio.tts.utils import load_model
+
+
+def short_espeak_data():
+    """espeak-ng keeps its data path in a 160-byte buffer and silently falls back to a path that does not exist. Inside
+    the desktop app the path depends on where the app was put, so a long one is copied to a short folder once. A link
+    does not do: espeak-ng resolves it before it measures."""
+    try:
+        import espeakng_loader
+        from importlib.metadata import version
+    except ImportError:
+        return
+    data = espeakng_loader.get_data_path()
+    if len(data) < 120:
+        return
+    short = os.path.join(os.path.expanduser("~"), ".cache", f"ems-espeak-{version('espeakng-loader')}", "espeak-ng-data")
+    if len(short) >= 120:
+        short = os.path.join("/tmp", f"ems-espeak-{os.getuid()}-{version('espeakng-loader')}", "espeak-ng-data")
+    if not os.path.isfile(os.path.join(short, "phontab")):
+        staging = f"{short}.{os.getpid()}"
+        shutil.copytree(data, staging, copy_function=shutil.copyfile)
+        # The app's own copy can be read-only, and a folder is only renamed when it can be written.
+        os.chmod(staging, 0o755)
+        shutil.rmtree(short, ignore_errors=True)
+        os.rename(staging, short)
+    espeakng_loader.get_data_path = lambda: short
+
+
+short_espeak_data()
+from mlx_audio.tts.utils import load_model  # noqa: E402
 
 
 def emit(**event):

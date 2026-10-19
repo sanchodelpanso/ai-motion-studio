@@ -639,16 +639,16 @@
         }
       ],
       "visuals": [
-        "0.0s The sentence 'The capital of France is' reaches the model",
-        "2.1s The sentence is cut into five whole-word tokens",
-        "9.4s 'tokenization' splits into 'token' and 'ization'",
-        "9.6s A short paragraph is cut into tokens beside the average rule"
+        "0.0s Opens on scene 3's last frame. ChatGPT handset and Copilot laptop fold down and slide out; the camera glides in on the GPT isoStack, which settles left of centre. 'The capital of France is' slides along the floor toward its top slab as one long soft slab",
+        "2.1s A thin ink blade cuts the slab into five whole-word token blocks (The, capital, of, France, is): small white iso blocks, word on the top face, a small grey number on the front. They part, then the row slides up to the stack's top slab",
+        "9.4s A 'tokenization' block arrives in front and the blade splits it into 'token' and 'ization'",
+        "9.6s Beside it a paragraph lies on the floor as rows of tiny token blocks, with an upright card: 1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
       ],
       "motion": [],
       "onScreen": [
         "1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
       ],
-      "composition": "",
+      "composition": "The whole chapter 'What a model actually does' lives on scene 3's isometric workshop floor (the faint grid from workshopGrid at full tilt) as one continuous 3D set, overriding the look's flat front-on rule for these scenes. No cut from scene 3: the camera stays in the same 30° isometric view and only glides and zooms (0.8–1.4 s moves, still between them), never flattening to front-on. Everything is a solid object on the floor: tokens are small thick blocks, cards stand upright or lie flat, labels are pills with hairline leaders. The model is always scene 3's GPT model, engineCard in its 'isoStack' state (white node-network top slab, thin weights layer, black base with the GPT pill), never the flat dot card, and it anchors every frame. Chapter label top-left as in scene 3 ('04 · TOKENS'); no prompt bar. Palette, type, hairlines and soft shadows stay the look's.",
       "purpose": "Introduce tokens with the running example",
       "assumes": [
         "the model is the engine that processes text"
@@ -667,36 +667,19 @@
       "beats": [
         [
           0,
-          "The sentence 'The capital of France is' reaches the model",
-          {
-            "part": "pjz81b1",
-            "attend": "token"
-          }
+          "Opens on scene 3's last frame. ChatGPT handset and Copilot laptop fold down and slide out; the camera glides in on the GPT isoStack, which settles left of centre. 'The capital of France is' slides along the floor toward its top slab as one long soft slab"
         ],
         [
-          2.062,
-          "The sentence is cut into five whole-word tokens",
-          {
-            "part": "pm213ng",
-            "attend": "token"
-          }
+          2.1,
+          "A thin ink blade cuts the slab into five whole-word token blocks (The, capital, of, France, is): small white iso blocks, word on the top face, a small grey number on the front. They part, then the row slides up to the stack's top slab"
         ],
         [
-          9.417,
-          "'tokenization' splits into 'token' and 'ization'",
-          {
-            "part": "pm213ng",
-            "at": "end",
-            "attend": "token"
-          }
+          9.4,
+          "A 'tokenization' block arrives in front and the blade splits it into 'token' and 'ization'"
         ],
         [
-          9.597,
-          "A short paragraph is cut into tokens beside the average rule",
-          {
-            "part": "pbp3cz4",
-            "attend": "token"
-          }
+          9.6,
+          "Beside it a paragraph lies on the floor as rows of tiny token blocks, with an upright card: 1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
         ]
       ],
       "type": [
@@ -805,13 +788,13 @@
         }
       ],
       "visuals": [
-        "0.0s An empty slot opens after the five tokens",
-        "3.6s Candidates appear with scores; 'Paris' has the highest",
-        "8.8s 'Paris' fills the slot, then further slots open and fill one after another"
+        "0.0s Same iso floor: the five token blocks lie in a row leading out of the GPT isoStack; the camera glides so the row runs diagonally, and an empty dashed slot footprint opens at its end",
+        "3.6s Candidate blocks rise from the top slab, each on an iso bar column as tall as its score (Paris, Lyon, a, the, located); 'Paris' has by far the tallest, which turns solid black and is ringed",
+        "8.8s 'Paris' drops into the slot as a solid black block; a hairline arrow carries the row back into the top slab, a new slot opens and fills ('.'), then another, one at a time"
       ],
       "motion": [],
       "onScreen": [],
-      "composition": "",
+      "composition": "Part of the chapter's one isometric 3D set on scene 3's workshop grid (overrides the look's flat rule here); continuous from scene 4, the camera only glides and zooms in the same 30° view, still between moves. The GPT model is scene 3's engineCard 'isoStack', never the flat dot card. Tokens are small thick white blocks with mono words on their top faces; scores are isometric bar columns standing on the floor, black for the winner, soft grey for the rest. Chapter label top-left ('05 · NEXT TOKEN'); no prompt bar.",
       "purpose": "Show next-token prediction as a loop",
       "assumes": [
         "text is cut into tokens"
@@ -830,27 +813,15 @@
       "beats": [
         [
           0,
-          "An empty slot opens after the five tokens",
-          {
-            "part": "phq135z",
-            "attend": "token"
-          }
+          "Same iso floor: the five token blocks lie in a row leading out of the GPT isoStack; the camera glides so the row runs diagonally, and an empty dashed slot footprint opens at its end"
         ],
         [
-          3.604,
-          "Candidates appear with scores; 'Paris' has the highest",
-          {
-            "part": "p90lqyv",
-            "attend": "token"
-          }
+          3.6,
+          "Candidate blocks rise from the top slab, each on an iso bar column as tall as its score (Paris, Lyon, a, the, located); 'Paris' has by far the tallest, which turns solid black and is ringed"
         ],
         [
-          8.81,
-          "'Paris' fills the slot, then further slots open and fill one after another",
-          {
-            "part": "p4vfjut",
-            "attend": "token"
-          }
+          8.8,
+          "'Paris' drops into the slot as a solid black block; a hairline arrow carries the row back into the top slab, a new slot opens and fills ('.'), then another, one at a time"
         ]
       ],
       "voiceTiming": {
@@ -928,15 +899,15 @@
         }
       ],
       "visuals": [
-        "0.0s Documents flow into the model while chips work beneath",
-        "1.6s The weights shift as they are tuned, and 'Paris' climbs to the top score",
-        "12.9s The trained weights lift out as one distinct object"
+        "0.0s The camera pulls back: the GPT isoStack sits on a row of thick iso Nvidia chip blocks, dies filling ink in sequence with hairline traces up into its base; stacks of document sheets slide in from the left into its top slab",
+        "1.6s The stack's thin middle layer (the weights) is ringed and its links darken and lighten as they tune; beside it scene 5's score columns return and 'Paris' climbs to the top. Pill with a leader: Weights: billions of internal numbers",
+        "12.9s The chips go quiet; the middle weights layer slides out sideways as one thick slab, lifts on its own shadow and stays beside the stack with a 'weights .bin' pill"
       ],
       "motion": [],
       "onScreen": [
         "Weights: billions of internal numbers"
       ],
-      "composition": "",
+      "composition": "Part of the chapter's one isometric 3D set on scene 3's workshop grid (overrides the look's flat rule here); continuous from scene 5 in the same 30° view: one pull-back at the start, a short glide to the weights at 12.9 s, still between. The model is scene 3's engineCard 'isoStack'; its middle layer IS the weights, so they lift out of it as the object later locked in vaults or downloaded. Chips are the look's chip package drawn as thick isometric blocks on the floor; documents are thin stacked sheet blocks. Chapter label top-left ('06 · WEIGHTS'); no prompt bar.",
       "purpose": "Introduce weights as the asset that separates rented from owned, tied to chips",
       "assumes": [
         "a model predicts the next token from scores"
@@ -955,27 +926,15 @@
       "beats": [
         [
           0,
-          "Documents flow into the model while chips work beneath",
-          {
-            "part": "pdxz6k0",
-            "attend": "chips"
-          }
+          "The camera pulls back: the GPT isoStack sits on a row of thick iso Nvidia chip blocks, dies filling ink in sequence with hairline traces up into its base; stacks of document sheets slide in from the left into its top slab"
         ],
         [
-          1.609,
-          "The weights shift as they are tuned, and 'Paris' climbs to the top score",
-          {
-            "part": "pzcddt3",
-            "attend": "weights"
-          }
+          1.6,
+          "The stack's thin middle layer (the weights) is ringed and its links darken and lighten as they tune; beside it scene 5's score columns return and 'Paris' climbs to the top. Pill with a leader: Weights: billions of internal numbers"
         ],
         [
-          12.915,
-          "The trained weights lift out as one distinct object",
-          {
-            "part": "pnhurnq",
-            "attend": "weights"
-          }
+          12.9,
+          "The chips go quiet; the middle weights layer slides out sideways as one thick slab, lifts on its own shadow and stays beside the stack with a 'weights .bin' pill"
         ]
       ],
       "type": [
@@ -1039,15 +998,15 @@
         }
       ],
       "visuals": [
-        "0.0s 'How do I fix a leaky tap?' goes in; out comes 'How do I fix a leaky pipe? How do I unblock a drain?'",
-        "7.3s Question-and-answer pairs feed in; the same prompt now returns 'Turn off the water supply first.'",
-        "11.3s Three apps with different tools outside; inside each, the same core sits on the amber line"
+        "0.0s The weights slab slides back into the stack, now labelled 'raw'. An upright prompt card 'How do I fix a leaky tap?' goes in; out come two grey cards: 'How do I fix a leaky pipe?' 'How do I unblock a drain?'",
+        "7.3s Q&A card pairs slide into the top slab; a small chat-bubble block sets on top of the stack. The same prompt returns an ink card: 'Turn off the water supply first.' The raw output stays beside it as a hairline outline. Raw model → chat model",
+        "11.3s Pull-out: three apps in scene 3's exploded iso style (ChatGPT handset, Claude laptop, Gemini tablet), different tool chips outside (search, files, images), the same isoStack core in each bay, all three cores on one thin amber floor line"
       ],
       "motion": [],
       "onScreen": [
         "Raw model → chat model"
       ],
-      "composition": "",
+      "composition": "Part of the chapter's one isometric 3D set on scene 3's workshop grid (overrides the look's flat rule here); continuous from scene 6 in the same 30° view, still while the cards play, then one slow pull-out at 11.3 s. The model is scene 3's engineCard 'isoStack' in every app; the apps reuse scene 3's appWindow 'isoBlocks' (handset) and 'isoLaptop' with the model in the floor bay, and differ only outside. Prompt and answer cards stand upright on the floor. The amber line runs off frame left and is the only colour. Chapter label top-left ('07 · RAW TO CHAT'); no prompt bar.",
       "purpose": "Show extra training making a chat model, and apps wrapping it in tools",
       "assumes": [
         "a model continues text by predicting tokens",
@@ -1068,27 +1027,15 @@
       "beats": [
         [
           0,
-          "'How do I fix a leaky tap?' goes in; out comes 'How do I fix a leaky pipe? How do I unblock a drain?'",
-          {
-            "part": "p9gy2e8",
-            "attend": "model"
-          }
+          "The weights slab slides back into the stack, now labelled 'raw'. An upright prompt card 'How do I fix a leaky tap?' goes in; out come two grey cards: 'How do I fix a leaky pipe?' 'How do I unblock a drain?'"
         ],
         [
-          7.275,
-          "Question-and-answer pairs feed in; the same prompt now returns 'Turn off the water supply first.'",
-          {
-            "part": "p3missa",
-            "attend": "model"
-          }
+          7.3,
+          "Q&A card pairs slide into the top slab; a small chat-bubble block sets on top of the stack. The same prompt returns an ink card: 'Turn off the water supply first.' The raw output stays beside it as a hairline outline. Raw model → chat model"
         ],
         [
-          11.256,
-          "Three apps with different tools outside; inside each, the same core sits on the amber line",
-          {
-            "part": "pmfgqnd",
-            "attend": "transformer-root"
-          }
+          11.3,
+          "Pull-out: three apps in scene 3's exploded iso style (ChatGPT handset, Claude laptop, Gemini tablet), different tool chips outside (search, files, images), the same isoStack core in each bay, all three cores on one thin amber floor line"
         ]
       ],
       "type": [
@@ -7283,7 +7230,7 @@
         }
       }
     ],
-    "revision": 23
+    "revision": 28
   },
   "guidance": {
     "prompt": 7,
@@ -7716,44 +7663,44 @@
           "connected": true
         },
         "tokens": {
-          "code": "// ── Scene 04 · Text becomes tokens ──\n\nconst CAM_KEYS = [[0, 1150, 550, .8], [1.2, 2700, 560, .9]];\n\n// scene 03's closing layout (map units), faded out as the camera leaves it\nconst OLD_APP_Y = 520, CHATGPT_X = 450, COPILOT_X = 1500, SHARED_X = 1900, APP_SC = .85;\n\n// the model glides with the pan to the head of the token row\nconst GPT_FROM = [1050, 520], GPT_TO = [2100, 300], GPT_HALF_W = 160;\n\n// token row\nconst ROW_Y = 300, ROW_LEFT = 2340, STRIP_SC = 1.25, STRIP_GAP = 40, STRIP_SIZE = 30, ENTER_X = 3900;\nconst WORDS = ['The', 'capital', 'of', 'France', 'is'];\n\n// the two cards beneath\nconst CARDS_Y = 638, SPLIT_X = 2217, RULE_X = 2989;\n\n// beats\nconst PAN_END = 1.2, OLD_OUT = .7;\nconst ARRIVE_A = .4, ARRIVE_B = 1.8;\nconst SPLIT_A = 2.5, SPLIT_B = 3.3;\nconst WORDCARD_IN = 6.9, WORDCUT_A = 7.5, WORDCUT_B = 8.6;\nconst RULE_IN = 7.0, RULE_ROWS_A = 7.6, RULE_ROWS_B = 8.8;\n\n// Draws: a side card for the apps whose app and model share one name\nfunction sharedNameCard(c, x, y, sc = 1, o = {}) {\n  const names = o.names ?? ['Claude', 'Gemini'];\n  const note = o.note ?? ['app and model', 'share one name'];\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, 300, 300, {\n    in: o.in, a: o.a, r: 24,\n    draw: (c, w, h) => {\n      c.textAlign = 'left'; c.textBaseline = 'middle';\n      names.forEach((n, i) => {\n        c.fillStyle = P.ink; c.font = FD(32, 700);\n        c.fillText(n, -w / 2 + 32, -h / 2 + 62 + i * 46);\n      });\n      c.strokeStyle = P.hair; c.lineWidth = 1.25;\n      c.beginPath(); c.moveTo(-w / 2 + 32, -h / 2 + 150); c.lineTo(w / 2 - 32, -h / 2 + 150); c.stroke();\n      note.forEach((n, i) => {\n        c.fillStyle = P.muted; c.font = FM(16, 400);\n        c.fillText(n, -w / 2 + 32, -h / 2 + 186 + i * 28);\n      });\n    }\n  });\n  c.restore();\n}\n\n// Draws: a word card where a dashed ink cut splits one word into two tokens\nfunction wordSplitCard(c, x, y, sc = 1, o = {}) {\n  const word = o.word ?? 'tokenization', at = o.at ?? 5;\n  const st = o.state ?? 'split', fr = o.from ?? st, k = clamp(o.k ?? 1);\n  const q = st === 'split' ? (fr === 'split' ? 1 : k) : (fr === 'split' ? 1 - k : 0);\n  const fall = eio(seg(q, 0, .4)), part = eio(seg(q, .45, 1));\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, o.w ?? 500, o.h ?? 340, {\n    in: o.in, a: o.a,\n    draw: (c) => {\n      const size = 36;\n      c.font = FM(size, 500);\n      const tw = c.measureText(word).width;\n      const left = word.slice(0, at), right = word.slice(at);\n      const tl = c.measureText(left).width, tr = c.measureText(right).width;\n      const pad = size * .475;\n      const cutX = -tw / 2 + tl;\n      const sep = part * (pad + 18);\n      if (part < 1) token(c, word, 0, 0, { size, w: tw + size * .95, a: 1 - clamp(part * 3) });\n      if (part > 0) {\n        token(c, left, cutX - tl / 2 - sep, 0, { size, a: clamp(part * 3) });\n        token(c, right, cutX + tr / 2 + sep, 0, { size, a: clamp(part * 3) });\n      }\n      if (fall > 0) {\n        c.save();\n        c.strokeStyle = P.ink; c.lineWidth = 1.5; c.lineCap = 'round'; c.setLineDash([6, 6]);\n        c.beginPath(); c.moveTo(cutX, -72); c.lineTo(cutX, lerp(-72, 72, fall)); c.stroke();\n        c.restore();\n      }\n    }\n  });\n  c.restore();\n}\n\n// Draws: the average-length rule card, a paragraph cut into tiny tokens beside the rule\nfunction tokenRuleCard(c, x, y, sc = 1, o = {}) {\n  const rule = o.rule ?? ['1 token ≈ 4 characters', '≈ ¾ word'];\n  const note = o.note ?? '(English average)';\n  const source = o.source ?? 'Source: OpenAI';\n  const st = o.state ?? 'tokens', fr = o.from ?? st, kk = clamp(o.k ?? 1);\n  const q = st === 'tokens' ? (fr === 'tokens' ? 1 : kk) : (fr === 'tokens' ? 1 - kk : 0);\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, o.w ?? 889, o.h ?? 340, {\n    in: o.in, a: o.a,\n    draw: (c, w, h) => {\n      // paragraph: grey rows that outline into tiny token pills\n      const PX = -w / 2 + 44, PW = 320, ROWS = 6, PITCH = 38, PY = -((ROWS - 1) * PITCH) / 2;\n      for (let i = 0; i < ROWS; i++) {\n        const rowW = i === ROWS - 1 ? PW * .55 : PW * (.86 + .14 * hash(i, 31));\n        const ry = PY + i * PITCH;\n        const rq = clamp((q - i * .09) / .5);\n        if (rq < 1) {\n          c.save(); c.globalAlpha *= 1 - rq;\n          c.fillStyle = P.dim; rr(c, PX, ry - 5, rowW, 10, 5); c.fill();\n          c.restore();\n        }\n        if (rq > 0) {\n          const pills = [];\n          let px = PX, j = 0;\n          while (px < PX + rowW) {\n            let pw = 22 + 34 * hash(i, j + 3);\n            if (px + pw > PX + rowW) pw = PX + rowW - px;\n            if (pw < 16) break;\n            pills.push([px, pw]);\n            px += pw + 6; j++;\n          }\n          pills.forEach(([bx, bw], n) => {\n            const pa = clamp(rq * pills.length - n);\n            if (pa <= 0) return;\n            c.save(); c.globalAlpha *= pa;\n            rr(c, bx, ry - 9, bw, 18, 9);\n            c.fillStyle = P.card; c.fill();\n            c.strokeStyle = P.ink; c.lineWidth = 1.25; c.stroke();\n            c.restore();\n          });\n        }\n      }\n      // divider\n      c.strokeStyle = P.hair; c.lineWidth = 1.25;\n      c.beginPath(); c.moveTo(-w / 2 + 400, -h / 2 + 40); c.lineTo(-w / 2 + 400, h / 2 - 40); c.stroke();\n      // the rule\n      const TX = -w / 2 + 440, avail = w / 2 - 44 - TX;\n      let size = 34;\n      c.font = FD(size, 700);\n      const widest = () => Math.max(...rule.map(t => c.measureText(t).width));\n      while (widest() > avail && size > 20) { size -= 1; c.font = FD(size, 700); }\n      c.fillStyle = P.ink; c.textAlign = 'left'; c.textBaseline = 'middle';\n      rule.forEach((t, i) => c.fillText(t, TX, -80 + i * size * 1.3));\n      c.font = FD(24, 400);\n      c.fillText(note, TX, -80 + rule.length * size * 1.3 + 6);\n      c.fillStyle = P.muted; c.font = FM(18, 400);\n      c.fillText(source, TX, h / 2 - 52);\n    }\n  });\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const glide = eio(seg(s, 0, PAN_END));\n  const oldA = 1 - eio(seg(s, 0, OLD_OUT));\n\n  // layout of the sentence and its tokens\n  c.font = FM(STRIP_SIZE, 500);\n  const th = STRIP_SIZE * 1.75;\n  const ws = WORDS.map(t => Math.max(th * 1.1, c.measureText(t).width + STRIP_SIZE * .95));\n  const wordsW = ws.reduce((p, q) => p + q, 0) + STRIP_GAP * (WORDS.length - 1);\n  c.font = FD(STRIP_SIZE * .93, 400);\n  const pillW = c.measureText(WORDS.join(' ')).width + 64;\n  const touchX = GPT_TO[0] + GPT_HALF_W + STRIP_SC * pillW / 2;\n  const rowX = ROW_LEFT + STRIP_SC * wordsW / 2;\n\n  const arrive = eout(seg(s, ARRIVE_A, ARRIVE_B));\n  const split = seg(s, SPLIT_A, SPLIT_B);\n  const stripX = split > 0 ? lerp(touchX, rowX, eio(split)) : lerp(ENTER_X, touchX, arrive);\n\n  c.save();\n  camera(c, s, CAM_KEYS);\n\n  // scene 03's apps, left behind by the pan\n  if (oldA > 0) {\n    c.save(); c.globalAlpha *= oldA;\n    const appHalf = 210 * APP_SC;\n    flow(c, GPT_FROM[0] - GPT_HALF_W, GPT_FROM[1], CHATGPT_X + appHalf, OLD_APP_Y, 1, { bend: 0, packet: false });\n    flow(c, GPT_FROM[0] + GPT_HALF_W, GPT_FROM[1], COPILOT_X - appHalf, OLD_APP_Y, 1, { bend: 0, packet: false });\n    appWindow(c, CHATGPT_X, OLD_APP_Y, APP_SC, { name: 'ChatGPT', state: 'open', model: 'GPT' });\n    appWindow(c, COPILOT_X, OLD_APP_Y, APP_SC, { name: 'Copilot', state: 'open', model: 'GPT' });\n    sharedNameCard(c, SHARED_X, OLD_APP_Y, 1);\n    c.restore();\n  }\n\n  // the model at the head of the row\n  engineCard(c, lerp(GPT_FROM[0], GPT_TO[0], glide), lerp(GPT_FROM[1], GPT_TO[1], glide), 1, { name: 'GPT' });\n\n  // the sentence arrives, then cuts into five tokens\n  if (s >= ARRIVE_A) {\n    tokenStrip(c, stripX, ROW_Y, STRIP_SC, {\n      words: WORDS, state: 'tokens', from: 'text', k: split, gap: STRIP_GAP, size: STRIP_SIZE\n    });\n  }\n\n  // a word that splits into pieces\n  wordSplitCard(c, SPLIT_X, CARDS_Y, 1, {\n    in: seg(s, WORDCARD_IN, WORDCARD_IN + .6),\n    from: 'whole', state: 'split', k: seg(s, WORDCUT_A, WORDCUT_B)\n  });\n\n  // the average rule\n  tokenRuleCard(c, RULE_X, CARDS_Y, 1, {\n    in: seg(s, RULE_IN, RULE_IN + .6),\n    from: 'text', state: 'tokens', k: seg(s, RULE_ROWS_A, RULE_ROWS_B)\n  });\n\n  c.restore();\n}",
-          "hash": "5927f742",
+          "code": "// Scene 04 · Text becomes tokens: Prompt Paper, flat front-on, laid out as the still\n\nconst TOP_Y = 222;\nconst FIELD_X = 434;\nconst TOK_LEFT = 810;\nconst TOK_SIZE = 30;\nconst TOK_GAP = 14;\nconst WORDS = ['The', 'capital', 'of', 'France', 'is'];\nconst SPLIT_CARD = { x: 510, y: 510, w: 620, h: 300 };\nconst RULE_CARD = { x: 1140, y: 510, w: 520, h: 300 };\n\n// Draws: the \"your text\" input field, a soft grey pill holding the typed sentence\nfunction sentenceField(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1), a = (o.a ?? 1) * clamp(inn * 1.6);\n  if (inn <= 0 || a <= 0 || sc <= 0) return;\n  const w = o.w ?? 468, h = o.h ?? 60, text = o.text ?? 'The capital of France is';\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y + (1 - eout(inn)) * 12);\n  c.scale(sc, sc);\n  c.fillStyle = P.soft;\n  rr(c, -w / 2, -h / 2, w, h, h / 2); c.fill();\n  c.fillStyle = P.ink; c.font = FD(28, 400);\n  c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText(text, -w / 2 + 32, 1);\n  c.restore();\n}\n\n// Draws: the cutting blade, a thin dashed ink cut line drawing on top to bottom\nfunction cutMark(c, x, y, sc = 1, o = {}) {\n  const p = clamp(o.in ?? 1), a = o.a ?? 1, h = o.h ?? 72;\n  if (p <= 0 || a <= 0 || sc <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.translate(x, y); c.scale(sc, sc);\n  c.strokeStyle = P.ink; c.lineWidth = 1.5; c.lineCap = 'round';\n  c.setLineDash([4, 4]);\n  c.beginPath(); c.moveTo(0, -h / 2); c.lineTo(0, -h / 2 + h * p); c.stroke();\n  c.setLineDash([]);\n  c.restore();\n}\n\n// Draws: the \"one word, two pieces\" card: a word, the cut through it, and its two token pieces\nfunction splitWordCard(c, x, y, sc = 1, o = {}) {\n  const word = o.word ?? 'tokenization', head = o.head ?? 'token', tail = o.tail ?? 'ization';\n  const cut = clamp(o.cut ?? 1), pieces = o.pieces ?? 2, cnt = clamp(o.count ?? 1);\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, o.w ?? 620, o.h ?? 300, {\n    in: o.in, a: o.a, r: 24, caption: o.caption ?? 'ONE WORD, TWO PIECES',\n    draw: (c, w, h) => {\n      const lx = -w / 2 + 36, wy = -45;\n      c.fillStyle = P.ink; c.font = FD(40, 700);\n      c.textAlign = 'left'; c.textBaseline = 'middle';\n      c.fillText(word, lx, wy);\n      const cx = lx + c.measureText(head).width;\n      cutMark(c, cx, wy, 1, { in: eio(cut), h: 56 });\n      c.font = FM(30, 500);\n      const w1 = Math.max(30 * 1.75 * 1.1, c.measureText(head).width + 30 * .95);\n      const w2 = Math.max(30 * 1.75 * 1.1, c.measureText(tail).width + 30 * .95);\n      const ty = 56;\n      const q1 = clamp(pieces), q2 = clamp(pieces - 1);\n      if (q1 > 0) token(c, head, lx + w1 / 2, ty + (1 - eout(q1)) * 12, { size: 30, w: w1, a: clamp(q1 * 1.6) });\n      if (q2 > 0) token(c, tail, lx + w1 + 13 + w2 / 2, ty + (1 - eout(q2)) * 12, { size: 30, w: w2, a: clamp(q2 * 1.6) });\n      if (cnt > 0) {\n        c.save(); c.globalAlpha *= eout(cnt);\n        c.fillStyle = P.muted; c.font = FM(16, 400);\n        c.textAlign = 'left'; c.textBaseline = 'middle';\n        c.fillText(o.countLabel ?? '2 tokens', 90, ty + 4);\n        c.restore();\n      }\n    }\n  });\n  c.restore();\n}\n\n// Draws: the average-rule card: 1 token ≈ 4 characters ≈ ¾ word, with four character tiles\nfunction tokenRuleCard(c, x, y, sc = 1, o = {}) {\n  const steps = o.steps ?? 4;\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, o.w ?? 520, o.h ?? 300, {\n    in: o.in, a: o.a, r: 24, caption: o.caption ?? 'THE AVERAGE RULE',\n    draw: (c, w, h) => {\n      const lx = -w / 2 + 36;\n      const part = (i, fn) => {\n        const q = clamp(steps - i);\n        if (q <= 0) return;\n        c.save(); c.globalAlpha *= eout(clamp(q * 1.6));\n        c.translate(0, (1 - eout(q)) * 8);\n        fn(q);\n        c.restore();\n      };\n      c.textAlign = 'left'; c.textBaseline = 'middle';\n      part(0, () => {\n        c.fillStyle = P.ink; c.font = FD(36, 700);\n        c.fillText('1 token', lx, -43);\n      });\n      part(1, (q) => {\n        c.fillStyle = P.ink; c.font = FD(30, 400);\n        c.fillText('≈ 4 characters', lx, 16);\n        ['a', 'b', 'c', 'd'].forEach((ch, i) => {\n          const ta = clamp(q * 1.6 - i * .15);\n          if (ta <= 0) return;\n          const tx = 77 + i * 42, ty = -40;\n          c.save(); c.globalAlpha *= ta;\n          c.fillStyle = P.card; rr(c, tx - 17, ty - 20, 34, 40, 8); c.fill();\n          c.strokeStyle = P.ink; c.lineWidth = 1.5; c.stroke();\n          c.fillStyle = P.ink; c.font = FD(20, 500);\n          c.textAlign = 'center'; c.fillText(ch, tx, ty + 1);\n          c.restore();\n        });\n      });\n      part(2, () => {\n        c.fillStyle = P.ink; c.font = FD(30, 400);\n        c.fillText('≈ ¾ word', lx, 68);\n      });\n      part(3, () => {\n        c.fillStyle = P.muted; c.font = FM(15, 400);\n        c.fillText('(English average) · Source: OpenAI', lx, 121);\n      });\n    }\n  });\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  chrome(c, s, { chapter: '02 · WHAT A MODEL ACTUALLY DOES', prompt: 'What does the model actually read?', t0: -5 });\n\n  // captions over the top row\n  c.save();\n  c.font = FM(15, 500); c.fillStyle = P.muted;\n  c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.globalAlpha = eout(seg(s, 0, .5));\n  c.fillText('YOUR TEXT', 200, 170);\n  c.globalAlpha = eout(seg(s, .6, 1.1));\n  c.fillText('TOKENS', TOK_LEFT, 170);\n  c.restore();\n\n  // your text, and the arrow toward the tokens\n  sentenceField(c, FIELD_X, TOP_Y, 1, { in: seg(s, 0, .6) });\n  arrow(c, 700, TOP_Y, 780, TOP_Y, eio(seg(s, .6, 1.2)), { col: P.ink, lw: 1.5 });\n\n  // the row's layout, left edge on TOK_LEFT\n  c.save();\n  c.font = FM(TOK_SIZE, 500);\n  const ws = WORDS.map(t => Math.max(TOK_SIZE * 1.75 * 1.1, c.measureText(t).width + TOK_SIZE * .95));\n  c.restore();\n  const wordsW = ws.reduce((p, q) => p + q, 0) + TOK_GAP * (WORDS.length - 1);\n  const rowX = TOK_LEFT + wordsW / 2;\n\n  // 2.1: the sentence slides in as one slab, the blade cuts it, the five tokens part\n  if (s >= 2.1) {\n    const slide = seg(s, 2.1, 2.6), part = seg(s, 3.5, 4.2);\n    if (part <= 0) {\n      tokenStrip(c, lerp(rowX - 60, rowX, eout(slide)), TOP_Y, 1, { state: 'text', size: TOK_SIZE, gap: TOK_GAP, a: eout(clamp(slide * 1.6)) });\n    } else {\n      tokenStrip(c, rowX, TOP_Y, 1, { from: 'text', state: 'tokens', k: part, size: TOK_SIZE, gap: TOK_GAP });\n    }\n    // cut lines at the word gaps of the slab\n    c.save();\n    c.font = FD(TOK_SIZE * .93, 400);\n    const textW = c.measureText(WORDS.join(' ')).width, sp = c.measureText(' ').width;\n    const gaps = [0, 1, 2, 3].map(i => rowX - textW / 2 + c.measureText(WORDS.slice(0, i + 1).join(' ')).width + sp / 2);\n    c.restore();\n    gaps.forEach((gx, i) => {\n      cutMark(c, gx, TOP_Y, 1, { in: eio(seg(s, 2.6 + i * .18, 2.85 + i * .18)), a: 1 - seg(s, 3.5, 3.9), h: 72 });\n    });\n  }\n\n  // the count of tokens\n  const capA = eout(seg(s, 4.2, 4.7));\n  if (capA > 0) {\n    c.save();\n    c.globalAlpha *= capA;\n    c.fillStyle = P.muted; c.font = FM(16, 400);\n    c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillText('5 whole-word tokens', TOK_LEFT, 284);\n    c.restore();\n  }\n\n  // 9.4: 'tokenization' arrives and splits into two pieces\n  splitWordCard(c, SPLIT_CARD.x, SPLIT_CARD.y, 1, {\n    w: SPLIT_CARD.w, h: SPLIT_CARD.h,\n    in: seg(s, 9.4, 10.0),\n    cut: seg(s, 10.0, 10.35),\n    pieces: seg(s, 10.35, 10.75) + seg(s, 10.55, 10.95),\n    count: seg(s, 11.0, 11.4)\n  });\n\n  // 9.6: the average rule\n  tokenRuleCard(c, RULE_CARD.x, RULE_CARD.y, 1, {\n    w: RULE_CARD.w, h: RULE_CARD.h,\n    in: seg(s, 9.6, 10.2),\n    steps: seg(s, 9.9, 10.3) + seg(s, 10.3, 10.7) + seg(s, 10.8, 11.2) + seg(s, 11.2, 11.6)\n  });\n}",
+          "hash": "91ab0f7f",
           "drawnFor": {
             "title": "Text becomes tokens",
             "narration": [
-              "Every engine does the same basic job.",
-              "First it cuts your text into tokens, which are whole words or pieces of words.",
-              "In English, a token averages about four characters, roughly three quarters of a word."
+              "So what does the engine actually do?",
+              "It only works with numbers, so first it chops your text into tokens, words or pieces of words, each turned into a number.",
+              "A token is about three quarters of an English word."
             ],
             "beats": [
               [
                 0,
-                "The sentence 'The capital of France is' reaches the model"
+                "Opens on scene 3's last frame. ChatGPT handset and Copilot laptop fold down and slide out; the camera glides in on the GPT isoStack, which settles left of centre. 'The capital of France is' slides along the floor toward its top slab as one long soft slab"
               ],
               [
-                2.466,
-                "The sentence is cut into five whole-word tokens"
+                2.1,
+                "A thin ink blade cuts the slab into five whole-word token blocks (The, capital, of, France, is): small white iso blocks, word on the top face, a small grey number on the front. They part, then the row slides up to the stack's top slab"
               ],
               [
-                6.853,
-                "'tokenization' splits into 'token' and 'ization'"
+                9.4,
+                "A 'tokenization' block arrives in front and the blade splits it into 'token' and 'ization'"
               ],
               [
-                7.033,
-                "A short paragraph is cut into tokens beside the average rule"
+                9.6,
+                "Beside it a paragraph lies on the floor as rows of tiny token blocks, with an upright card: 1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
               ]
             ],
             "type": [
               [
-                7.033,
+                9.597,
                 "1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
               ]
             ],
             "onScreen": [
               "1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
             ],
-            "duration": 12.509,
-            "composition": "",
+            "duration": 12.745000000000005,
+            "composition": "The whole chapter 'What a model actually does' lives on scene 3's isometric workshop floor (the faint grid from workshopGrid at full tilt) as one continuous 3D set, overriding the look's flat front-on rule for these scenes. No cut from scene 3: the camera stays in the same 30° isometric view and only glides and zooms (0.8–1.4 s moves, still between them), never flattening to front-on. Everything is a solid object on the floor: tokens are small thick blocks, cards stand upright or lie flat, labels are pills with hairline leaders. The model is always scene 3's GPT model, engineCard in its 'isoStack' state (white node-network top slab, thin weights layer, black base with the GPT pill), never the flat dot card, and it anchors every frame. Chapter label top-left as in scene 3 ('04 · TOKENS'); no prompt bar. Palette, type, hairlines and soft shadows stay the look's.",
             "focus": null,
             "keep": [
               "'The capital of France is' becomes exactly five tokens",
@@ -7761,37 +7708,45 @@
               "The ¾-word rule is readable; it returns in the Gemini scenes"
             ]
           },
-          "at": 1792284385074,
-          "run": "mvd2mganzjls"
+          "at": 1792413000310,
+          "run": "mvf8cini5mzy",
+          "earlier": [
+            {
+              "code": "// ── Scene 04 · Text becomes tokens ──\n\nconst CAM_KEYS = [[0, 1150, 550, .8], [1.2, 2700, 560, .9]];\n\n// scene 03's closing layout (map units), faded out as the camera leaves it\nconst OLD_APP_Y = 520, CHATGPT_X = 450, COPILOT_X = 1500, SHARED_X = 1900, APP_SC = .85;\n\n// the model glides with the pan to the head of the token row\nconst GPT_FROM = [1050, 520], GPT_TO = [2100, 300], GPT_HALF_W = 160;\n\n// token row\nconst ROW_Y = 300, ROW_LEFT = 2340, STRIP_SC = 1.25, STRIP_GAP = 40, STRIP_SIZE = 30, ENTER_X = 3900;\nconst WORDS = ['The', 'capital', 'of', 'France', 'is'];\n\n// the two cards beneath\nconst CARDS_Y = 638, SPLIT_X = 2217, RULE_X = 2989;\n\n// beats\nconst PAN_END = 1.2, OLD_OUT = .7;\nconst ARRIVE_A = .4, ARRIVE_B = 1.8;\nconst SPLIT_A = 2.5, SPLIT_B = 3.3;\nconst WORDCARD_IN = 6.9, WORDCUT_A = 7.5, WORDCUT_B = 8.6;\nconst RULE_IN = 7.0, RULE_ROWS_A = 7.6, RULE_ROWS_B = 8.8;\n\n// Draws: a side card for the apps whose app and model share one name\nfunction sharedNameCard(c, x, y, sc = 1, o = {}) {\n  const names = o.names ?? ['Claude', 'Gemini'];\n  const note = o.note ?? ['app and model', 'share one name'];\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, 300, 300, {\n    in: o.in, a: o.a, r: 24,\n    draw: (c, w, h) => {\n      c.textAlign = 'left'; c.textBaseline = 'middle';\n      names.forEach((n, i) => {\n        c.fillStyle = P.ink; c.font = FD(32, 700);\n        c.fillText(n, -w / 2 + 32, -h / 2 + 62 + i * 46);\n      });\n      c.strokeStyle = P.hair; c.lineWidth = 1.25;\n      c.beginPath(); c.moveTo(-w / 2 + 32, -h / 2 + 150); c.lineTo(w / 2 - 32, -h / 2 + 150); c.stroke();\n      note.forEach((n, i) => {\n        c.fillStyle = P.muted; c.font = FM(16, 400);\n        c.fillText(n, -w / 2 + 32, -h / 2 + 186 + i * 28);\n      });\n    }\n  });\n  c.restore();\n}\n\n// Draws: a word card where a dashed ink cut splits one word into two tokens\nfunction wordSplitCard(c, x, y, sc = 1, o = {}) {\n  const word = o.word ?? 'tokenization', at = o.at ?? 5;\n  const st = o.state ?? 'split', fr = o.from ?? st, k = clamp(o.k ?? 1);\n  const q = st === 'split' ? (fr === 'split' ? 1 : k) : (fr === 'split' ? 1 - k : 0);\n  const fall = eio(seg(q, 0, .4)), part = eio(seg(q, .45, 1));\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, o.w ?? 500, o.h ?? 340, {\n    in: o.in, a: o.a,\n    draw: (c) => {\n      const size = 36;\n      c.font = FM(size, 500);\n      const tw = c.measureText(word).width;\n      const left = word.slice(0, at), right = word.slice(at);\n      const tl = c.measureText(left).width, tr = c.measureText(right).width;\n      const pad = size * .475;\n      const cutX = -tw / 2 + tl;\n      const sep = part * (pad + 18);\n      if (part < 1) token(c, word, 0, 0, { size, w: tw + size * .95, a: 1 - clamp(part * 3) });\n      if (part > 0) {\n        token(c, left, cutX - tl / 2 - sep, 0, { size, a: clamp(part * 3) });\n        token(c, right, cutX + tr / 2 + sep, 0, { size, a: clamp(part * 3) });\n      }\n      if (fall > 0) {\n        c.save();\n        c.strokeStyle = P.ink; c.lineWidth = 1.5; c.lineCap = 'round'; c.setLineDash([6, 6]);\n        c.beginPath(); c.moveTo(cutX, -72); c.lineTo(cutX, lerp(-72, 72, fall)); c.stroke();\n        c.restore();\n      }\n    }\n  });\n  c.restore();\n}\n\n// Draws: the average-length rule card, a paragraph cut into tiny tokens beside the rule\nfunction tokenRuleCard(c, x, y, sc = 1, o = {}) {\n  const rule = o.rule ?? ['1 token ≈ 4 characters', '≈ ¾ word'];\n  const note = o.note ?? '(English average)';\n  const source = o.source ?? 'Source: OpenAI';\n  const st = o.state ?? 'tokens', fr = o.from ?? st, kk = clamp(o.k ?? 1);\n  const q = st === 'tokens' ? (fr === 'tokens' ? 1 : kk) : (fr === 'tokens' ? 1 - kk : 0);\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, o.w ?? 889, o.h ?? 340, {\n    in: o.in, a: o.a,\n    draw: (c, w, h) => {\n      // paragraph: grey rows that outline into tiny token pills\n      const PX = -w / 2 + 44, PW = 320, ROWS = 6, PITCH = 38, PY = -((ROWS - 1) * PITCH) / 2;\n      for (let i = 0; i < ROWS; i++) {\n        const rowW = i === ROWS - 1 ? PW * .55 : PW * (.86 + .14 * hash(i, 31));\n        const ry = PY + i * PITCH;\n        const rq = clamp((q - i * .09) / .5);\n        if (rq < 1) {\n          c.save(); c.globalAlpha *= 1 - rq;\n          c.fillStyle = P.dim; rr(c, PX, ry - 5, rowW, 10, 5); c.fill();\n          c.restore();\n        }\n        if (rq > 0) {\n          const pills = [];\n          let px = PX, j = 0;\n          while (px < PX + rowW) {\n            let pw = 22 + 34 * hash(i, j + 3);\n            if (px + pw > PX + rowW) pw = PX + rowW - px;\n            if (pw < 16) break;\n            pills.push([px, pw]);\n            px += pw + 6; j++;\n          }\n          pills.forEach(([bx, bw], n) => {\n            const pa = clamp(rq * pills.length - n);\n            if (pa <= 0) return;\n            c.save(); c.globalAlpha *= pa;\n            rr(c, bx, ry - 9, bw, 18, 9);\n            c.fillStyle = P.card; c.fill();\n            c.strokeStyle = P.ink; c.lineWidth = 1.25; c.stroke();\n            c.restore();\n          });\n        }\n      }\n      // divider\n      c.strokeStyle = P.hair; c.lineWidth = 1.25;\n      c.beginPath(); c.moveTo(-w / 2 + 400, -h / 2 + 40); c.lineTo(-w / 2 + 400, h / 2 - 40); c.stroke();\n      // the rule\n      const TX = -w / 2 + 440, avail = w / 2 - 44 - TX;\n      let size = 34;\n      c.font = FD(size, 700);\n      const widest = () => Math.max(...rule.map(t => c.measureText(t).width));\n      while (widest() > avail && size > 20) { size -= 1; c.font = FD(size, 700); }\n      c.fillStyle = P.ink; c.textAlign = 'left'; c.textBaseline = 'middle';\n      rule.forEach((t, i) => c.fillText(t, TX, -80 + i * size * 1.3));\n      c.font = FD(24, 400);\n      c.fillText(note, TX, -80 + rule.length * size * 1.3 + 6);\n      c.fillStyle = P.muted; c.font = FM(18, 400);\n      c.fillText(source, TX, h / 2 - 52);\n    }\n  });\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const glide = eio(seg(s, 0, PAN_END));\n  const oldA = 1 - eio(seg(s, 0, OLD_OUT));\n\n  // layout of the sentence and its tokens\n  c.font = FM(STRIP_SIZE, 500);\n  const th = STRIP_SIZE * 1.75;\n  const ws = WORDS.map(t => Math.max(th * 1.1, c.measureText(t).width + STRIP_SIZE * .95));\n  const wordsW = ws.reduce((p, q) => p + q, 0) + STRIP_GAP * (WORDS.length - 1);\n  c.font = FD(STRIP_SIZE * .93, 400);\n  const pillW = c.measureText(WORDS.join(' ')).width + 64;\n  const touchX = GPT_TO[0] + GPT_HALF_W + STRIP_SC * pillW / 2;\n  const rowX = ROW_LEFT + STRIP_SC * wordsW / 2;\n\n  const arrive = eout(seg(s, ARRIVE_A, ARRIVE_B));\n  const split = seg(s, SPLIT_A, SPLIT_B);\n  const stripX = split > 0 ? lerp(touchX, rowX, eio(split)) : lerp(ENTER_X, touchX, arrive);\n\n  c.save();\n  camera(c, s, CAM_KEYS);\n\n  // scene 03's apps, left behind by the pan\n  if (oldA > 0) {\n    c.save(); c.globalAlpha *= oldA;\n    const appHalf = 210 * APP_SC;\n    flow(c, GPT_FROM[0] - GPT_HALF_W, GPT_FROM[1], CHATGPT_X + appHalf, OLD_APP_Y, 1, { bend: 0, packet: false });\n    flow(c, GPT_FROM[0] + GPT_HALF_W, GPT_FROM[1], COPILOT_X - appHalf, OLD_APP_Y, 1, { bend: 0, packet: false });\n    appWindow(c, CHATGPT_X, OLD_APP_Y, APP_SC, { name: 'ChatGPT', state: 'open', model: 'GPT' });\n    appWindow(c, COPILOT_X, OLD_APP_Y, APP_SC, { name: 'Copilot', state: 'open', model: 'GPT' });\n    sharedNameCard(c, SHARED_X, OLD_APP_Y, 1);\n    c.restore();\n  }\n\n  // the model at the head of the row\n  engineCard(c, lerp(GPT_FROM[0], GPT_TO[0], glide), lerp(GPT_FROM[1], GPT_TO[1], glide), 1, { name: 'GPT' });\n\n  // the sentence arrives, then cuts into five tokens\n  if (s >= ARRIVE_A) {\n    tokenStrip(c, stripX, ROW_Y, STRIP_SC, {\n      words: WORDS, state: 'tokens', from: 'text', k: split, gap: STRIP_GAP, size: STRIP_SIZE\n    });\n  }\n\n  // a word that splits into pieces\n  wordSplitCard(c, SPLIT_X, CARDS_Y, 1, {\n    in: seg(s, WORDCARD_IN, WORDCARD_IN + .6),\n    from: 'whole', state: 'split', k: seg(s, WORDCUT_A, WORDCUT_B)\n  });\n\n  // the average rule\n  tokenRuleCard(c, RULE_X, CARDS_Y, 1, {\n    in: seg(s, RULE_IN, RULE_IN + .6),\n    from: 'text', state: 'tokens', k: seg(s, RULE_ROWS_A, RULE_ROWS_B)\n  });\n\n  c.restore();\n}",
+              "at": 1792284385074,
+              "hash": "5927f742",
+              "run": "mvd2mganzjls"
+            }
+          ]
         },
         "next-token": {
-          "code": "// ── Scene 05 · Predict the next token ──\n\nconst ROW_Y = 380;            // the token row\nconst TOKENS_X0 = 2570;       // left edge of 'The'\nconst TOKEN_GAP = 14;\nconst GPT_X = 2350;\nconst SPLIT_X = 2380, RULE_X = 2820, LOWER_Y = 740;\nconst SCORE_Y = 720, SCORE_W = 600;\nconst PARIS_ROW_DY = -144;    // the top row's offset inside the score card\nconst ROW_PILL_LEFT = 40;     // row pills start this far inside the score card\nconst SCORES = [1, .26, .19, .13, .08];\nconst RESORT = [.14, .22, .3, .1, .17];\n\n// the row's layout: token centres and widths, measured in the token face\nfunction rowLayout(c) {\n  c.save();\n  c.font = FM(30, 500);\n  const mw = 30 * 1.75 * 1.1;\n  const wid = (t) => Math.max(mw, c.measureText(t).width + 30 * .95);\n  const words = ['The', 'capital', 'of', 'France', 'is'];\n  const ws = words.map(wid);\n  const xs = [];\n  let x = TOKENS_X0;\n  ws.forEach((w) => { xs.push(x + w / 2); x += w + TOKEN_GAP; });\n  const slotW = [wid('Paris'), wid('.'), mw];\n  const slots = [];\n  slotW.forEach((w) => { slots.push({ x: x + w / 2, w }); x += w + TOKEN_GAP; });\n  c.font = FM(24, 500);\n  const pw24 = Math.max(24 * 1.75 * 1.1, c.measureText('Paris').width + 24 * .95);\n  c.restore();\n  return { words, ws, xs, slots, pw24 };\n}\n\n// Draws: the tokenization split card, one word cut into two token pieces\nfunction tokenSplitCard(c, x, y, sc = 1, o = {}) {\n  const word = o.word ?? 'tokenization', parts = o.parts ?? ['token', 'ization'];\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, 380, 220, {\n    in: o.in, a: o.a,\n    draw: (c, w, h) => {\n      c.fillStyle = P.muted; c.font = FM(20, 400); c.textAlign = 'center'; c.textBaseline = 'middle';\n      c.fillText(word, 0, -h / 2 + 46);\n      c.strokeStyle = P.hair; c.lineWidth = 1.25;\n      c.beginPath(); c.moveTo(-w / 2 + 32, -h / 2 + 80); c.lineTo(w / 2 - 32, -h / 2 + 80); c.stroke();\n      c.font = FM(26, 500);\n      const mw = 26 * 1.75 * 1.1;\n      const pw = parts.map(t => Math.max(mw, c.measureText(t).width + 26 * .95));\n      const GAP = 34, total = pw[0] + pw[1] + GAP, ty = 40;\n      const x0 = -total / 2 + pw[0] / 2, x1 = total / 2 - pw[1] / 2;\n      token(c, parts[0], x0, ty, { size: 26, w: pw[0] });\n      token(c, parts[1], x1, ty, { size: 26, w: pw[1] });\n      const mx = -total / 2 + pw[0] + GAP / 2;\n      c.strokeStyle = P.ink; c.lineWidth = 2; c.lineCap = 'round';\n      c.beginPath(); c.moveTo(mx, ty - 26); c.lineTo(mx, ty + 26); c.stroke();\n    }\n  });\n  c.restore();\n}\n\n// Draws: the rule-of-thumb card, 1 token ≈ 4 characters ≈ ¾ word\nfunction ruleCard(c, x, y, sc = 1, o = {}) {\n  const lines = o.lines ?? ['1 token', '≈ 4 characters', '≈ ¾ word'];\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, 380, 220, {\n    in: o.in, a: o.a,\n    draw: (c, w, h) => {\n      c.textAlign = 'left'; c.textBaseline = 'middle';\n      c.fillStyle = P.ink; c.font = FD(40, 700);\n      c.fillText(lines[0], -w / 2 + 36, -48);\n      c.font = FD(26, 400);\n      c.fillText(lines[1], -w / 2 + 36, 14);\n      c.fillText(lines[2], -w / 2 + 36, 58);\n    }\n  });\n  c.restore();\n}\n\n// Draws: the score card, candidate next tokens each with a score bar\nfunction scoreCard(c, x, y, sc = 1, o = {}) {\n  const rows = o.rows ?? ['Paris', 'a', 'the', 'Lyon', 'located'];\n  const to = o.scores ?? [1, .26, .19, .13, .08];\n  const fr = o.from ?? to;\n  const k = eio(clamp(o.k ?? 1));\n  const grow = clamp(o.grow ?? 1);\n  let top = 0;\n  to.forEach((v, i) => { if (v > to[top]) top = i; });\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, 600, 400, {\n    in: o.in, a: o.a,\n    draw: (c, w, h) => {\n      const bx = -w / 2 + 200, maxL = w - 240;\n      c.font = FM(24, 500);\n      const mw = 24 * 1.75 * 1.1;\n      rows.forEach((label, i) => {\n        const ry = -h / 2 + 56 + i * 72;\n        const pw = Math.max(mw, c.measureText(label).width + 24 * .95);\n        token(c, label, -w / 2 + 40 + pw / 2, ry, { size: 24, w: pw });\n        c.font = FM(24, 500);\n        const gi = eout(clamp(grow * 1.4 - i * .1));\n        const len = Math.max(0, maxL * lerp(fr[i], to[i], k) * gi);\n        if (len <= 0) return;\n        const bh = 14, r = Math.min(7, len / 2);\n        c.fillStyle = P.dim; rr(c, bx, ry - bh / 2, len, bh, r); c.fill();\n        if (i === top) {\n          c.save(); c.globalAlpha *= k;\n          c.fillStyle = P.ink; rr(c, bx, ry - bh / 2, len, bh, r); c.fill();\n          c.restore();\n        }\n      });\n    }\n  });\n  c.restore();\n}\n\n// Draws: the end-of-answer token, a white pill holding a small ink stop square\nfunction stopToken(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1);\n  if (inn <= 0 || sc <= 0) return;\n  const w = o.w ?? 58, h = 30 * 1.75;\n  c.save();\n  c.globalAlpha *= clamp(inn * 2);\n  c.translate(x, y); c.scale(sc * lerp(.7, 1, eout(inn)), sc * lerp(.7, 1, eout(inn)));\n  c.fillStyle = P.card; rr(c, -w / 2, -h / 2, w, h, 12); c.fill();\n  c.strokeStyle = P.ink; c.lineWidth = 1.75; c.stroke();\n  c.fillStyle = P.ink; rr(c, -9, -9, 18, 18, 3); c.fill();\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const L = rowLayout(c);\n  const [slotP, slotDot, slotStop] = L.slots;\n  const cardX = slotP.x - ROW_PILL_LEFT - L.pw24 / 2 + SCORE_W / 2;\n  const parisRowX = slotP.x, parisRowY = SCORE_Y + PARIS_ROW_DY;\n\n  c.save();\n  camera(c, s, [[0, 2700, 560, .9], [.2, 2700, 560, .9], [1.5, 3130, 560, .75]]);\n\n  // carried over from scene 04: the model, the five tokens, the two cards below\n  tokenSplitCard(c, SPLIT_X, LOWER_Y);\n  ruleCard(c, RULE_X, LOWER_Y);\n  engineCard(c, GPT_X, ROW_Y, 1, { name: 'GPT' });\n  L.words.forEach((t, i) => token(c, t, L.xs[i], ROW_Y, { size: 30, w: L.ws[i] }));\n\n  // 0.0 the empty slot opens after 'is'\n  const liftP = seg(s, 7.5, 8.3);\n  const o1 = seg(s, 0, .45);\n  token(c, '', slotP.x, ROW_Y, { kind: 'slot', size: 30, w: slotP.w, sc: lerp(.7, 1, eout(o1)), a: clamp(o1 * 1.6) * (1 - seg(liftP, .85, 1)) });\n\n  // 1.7 the score card rises, bars grow; Paris longest\n  const resort = eio(seg(s, 9.0, 9.6)) * (1 - eio(seg(s, 10.2, 10.8)));\n  scoreCard(c, cardX, SCORE_Y, 1, {\n    in: seg(s, 1.7, 2.3), grow: seg(s, 2.1, 3.0),\n    scores: SCORES, from: RESORT, k: 1 - resort\n  });\n  // eye on the winning row\n  const fp = seg(s, 3.0, 3.6);\n  if (fp > 0) {\n    c.save(); c.globalAlpha *= 1 - seg(s, 7.4, 7.8);\n    focus(c, cardX, parisRowY, SCORE_W - 48, 56, fp, { gap: 0, r: 28 });\n    c.restore();\n  }\n\n  // 7.5 'Paris' lifts from the top row into the slot as a solid ink token\n  if (liftP > 0) {\n    const e = eio(liftP);\n    const px = lerp(parisRowX, slotP.x, e);\n    const py = lerp(parisRowY, ROW_Y, e) - 40 * Math.sin(Math.PI * e);\n    const sc = lerp(.8, 1, e), kk = seg(liftP, .2, .7);\n    token(c, 'Paris', px, py, { size: 30, w: slotP.w, sc, a: 1 - kk });\n    token(c, 'Paris', px, py, { kind: 'ink', size: 30, w: slotP.w, sc, a: kk });\n  }\n\n  // 8.6 a new slot opens; bars re-sort; '.' fills it\n  const dotP = seg(s, 9.6, 10.2);\n  const o2 = seg(s, 8.6, 9.0);\n  token(c, '', slotDot.x, ROW_Y, { kind: 'slot', size: 30, w: slotDot.w, sc: lerp(.7, 1, eout(o2)), a: clamp(o2 * 1.6) * (1 - seg(dotP, .8, 1)) });\n  if (dotP > 0) token(c, '.', slotDot.x, ROW_Y - 90 * (1 - eout(dotP)), { kind: 'ink', size: 30, w: slotDot.w, a: clamp(dotP * 3) });\n\n  // 10.8 one more slot fills with the stop square\n  const stopP = seg(s, 11.2, 11.6);\n  const o3 = seg(s, 10.8, 11.15);\n  token(c, '', slotStop.x, ROW_Y, { kind: 'slot', size: 30, w: slotStop.w, sc: lerp(.7, 1, eout(o3)), a: clamp(o3 * 1.6) * (1 - seg(stopP, .6, 1)) });\n  stopToken(c, slotStop.x, ROW_Y, 1, { in: stopP, w: slotStop.w });\n\n  c.restore();\n\n  chrome(c, s, { flat: true });\n}",
-          "hash": "a63ddb87",
+          "code": "// Scene 05: Predict the next token. A flat Prompt Paper frame, laid out like the still:\n// the running sentence as tokens across the top, the model's score card below, and the prompt in the bar.\n\nconst ROW_X = 636, ROW_Y = 196;        // centre of the token row (The … slot 4)\nconst CARD_X = 800, CARD_Y = 490;      // the score card\nconst WIN_Y = CARD_Y - 65;             // Paris row inside the card\nconst BAR_END_X = 980;                 // the end of Paris's bar\nconst PARIS_SLOT_X = ROW_X + 153;      // the first slot, where Paris lands\n\n// Draws: the running sentence as a row of word tokens, with dashed slots waiting at its end\nfunction sentenceRow(c, x, y, sc = 1, o = {}) {\n  const WORDS = [['The', -415, 84], ['capital', -289, 146], ['of', -171, 68], ['France', -60, 130], ['is', 50, 68]];\n  const SLOTS = [[153, 110], [256, 72], [338, 72], [420, 72]];\n  const next = o.next ?? ['Paris', '.', '', ''];\n  const open = o.open ?? [1, 1, 1, 1];\n  const fill = o.fill ?? [1, 1, 0, 0];\n  const settle = o.settle ?? [1, 0, 0, 0];\n  const SIZE = 28;\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  for (const [w, dx, tw] of WORDS) token(c, w, dx, 0, { size: SIZE, w: tw });\n  SLOTS.forEach(([dx, sw], i) => {\n    const op = clamp(open[i] ?? 0);\n    if (op <= 0) return;\n    const f = clamp(fill[i] ?? 0), txt = next[i] ?? '';\n    const landed = txt ? clamp(f * 2 - 1) : 0;\n    token(c, '', dx, 0, { kind: 'slot', size: SIZE, w: sw, a: eout(op) * (1 - landed), sc: lerp(.9, 1, eout(op)) });\n    if (f > 0 && txt) {\n      const yy = -70 * (1 - eout(f)), a = clamp(f * 3), st = clamp(settle[i] ?? 0);\n      if (st > 0) token(c, txt, dx, yy, { kind: 'outline', size: SIZE, w: sw, a: a * st });\n      if (st < 1) token(c, txt, dx, yy, { kind: 'ink', size: SIZE, w: sw, a: a * (1 - st) });\n    }\n  });\n  const la = o.labelA ?? 1;\n  if (la > 0) {\n    const at = clamp(o.nextAt ?? 0, 0, SLOTS.length - 1);\n    const i0 = Math.floor(at), i1 = Math.min(SLOTS.length - 1, i0 + 1);\n    const lx = lerp(SLOTS[i0][0], SLOTS[i1][0], at - i0);\n    c.globalAlpha *= la;\n    c.fillStyle = P.ink; c.font = FM(14, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText('next', lx, -45);\n  }\n  c.restore();\n}\n\n// Draws: the model's score card, each candidate token with a bar and a percentage\nfunction scoreCard(c, x, y, sc = 1, o = {}) {\n  const rows = o.rows ?? [['Paris', 82], ['a', 5], ['the', 4], ['Lyon', 2], ['located', 1]];\n  const grow = clamp(o.grow ?? 1);\n  const v = stateMix(o, 'picked', 'scored');\n  c.save();\n  c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, 878, 378, {\n    in: o.in, caption: 'SCORES FOR EVERY TOKEN IT KNOWS', divider: 70,\n    draw: (c, w, h) => {\n      c.fillStyle = P.muted; c.font = FM(15, 400); c.textAlign = 'right'; c.textBaseline = 'middle';\n      c.fillText('top 5 of ~100,000', w / 2 - 38, -h / 2 + 42);\n      const TX = -220, TW = 480, n = rows.length, st = .12;\n      rows.forEach(([word, pct], i) => {\n        const ry = -65 + i * 52;\n        const q = clamp((grow - i * st) / (1 - st * (n - 1)));\n        c.fillStyle = P.soft; rr(c, TX, ry - 15, TW, 30, 8); c.fill();\n        if (q <= 0) return;\n        const a = clamp(q * 2), win = i === 0 ? v : 0;\n        c.save(); c.globalAlpha *= a;\n        const bw = TW * pct / 100 * eout(q);\n        if (bw > .5) {\n          const r = Math.min(8, bw / 2);\n          c.fillStyle = P.dim; rr(c, TX, ry - 15, bw, 30, r); c.fill();\n          if (win > 0) { c.save(); c.globalAlpha *= win; c.fillStyle = P.ink; rr(c, TX, ry - 15, bw, 30, r); c.fill(); c.restore(); }\n        }\n        const label = (col, wt, al, txt, xx, font) => {\n          if (al <= 0) return;\n          c.save(); c.globalAlpha *= al; c.fillStyle = col; c.font = font(wt); c.textAlign = 'right'; c.textBaseline = 'middle';\n          c.fillText(txt, xx, ry + 1); c.restore();\n        };\n        const num = Math.round(pct * eout(q)) + '%';\n        label(P.muted, 400, 1 - win, word, -251, (wt) => FM(26, wt));\n        label(P.ink, 500, win, word, -251, (wt) => FM(26, wt));\n        label(P.muted, 500, 1 - win, num, 390, (wt) => FM(24, wt));\n        label(P.ink, 500, win, num, 390, (wt) => FM(24, wt));\n        c.restore();\n      });\n    }\n  });\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  chrome(c, s, { chapter: '05 · NEXT TOKEN', prompt: 'The capital of France is', t0: -10 });\n\n  // the score card: present from the start, candidates rise at 3.6, Paris wins and is ringed\n  scoreCard(c, CARD_X, CARD_Y, 1, {\n    in: seg(s, .2, .8),\n    grow: seg(s, 3.6, 5.0),\n    from: 'scored', state: 'picked', k: seg(s, 5.2, 5.8)\n  });\n  focus(c, 835, WIN_Y, 740, 40, seg(s, 5.9, 6.5), { r: 14 });\n\n  // Paris travels from its bar up into the slot\n  flow(c, BAR_END_X, WIN_Y - 12, PARIS_SLOT_X, ROW_Y + 34, eio(seg(s, 8.8, 9.3)), { bend: .35 });\n\n  // the row: one slot opens; Paris lands; the row feeds back; '.' lands; another slot waits\n  const nextAt = eio(seg(s, 10.2, 10.6)) + eio(seg(s, 11.6, 12.0));\n  sentenceRow(c, ROW_X, ROW_Y, 1, {\n    open: [seg(s, .3, .9), seg(s, 10.2, 10.6), seg(s, 11.6, 12.0), 0],\n    fill: [seg(s, 9.1, 9.7), seg(s, 10.7, 11.3), 0, 0],\n    settle: [seg(s, 10.7, 11.1), 0, 0, 0],\n    nextAt,\n    labelA: appear(s, .5).a\n  });\n\n  // the longer sentence goes back into the model before the next guess\n  const ul = eio(seg(s, 9.9, 10.3));\n  if (ul > 0) {\n    c.save();\n    c.strokeStyle = P.ink; c.lineWidth = 1.25; c.lineCap = 'round';\n    c.beginPath(); c.moveTo(180, 240); c.lineTo(lerp(180, 850, ul), 240); c.stroke();\n    c.restore();\n  }\n  flow(c, 515, 240, 515, 296, eio(seg(s, 10.1, 10.5)), { bend: 0, solid: true, head: true, lw: 1.25 });\n\n  // 'one token at a time →' under the waiting slots\n  const ta = appear(s, .6).a;\n  if (ta > 0) {\n    c.save(); c.globalAlpha *= ta;\n    c.fillStyle = P.muted; c.font = FM(15, 400); c.textAlign = 'right'; c.textBaseline = 'middle';\n    c.fillText('one token at a time →', 1092, 253);\n    c.restore();\n  }\n}",
+          "hash": "6d9a527b",
           "drawnFor": {
             "title": "Predict the next token",
             "narration": [
-              "Then it predicts the next token.",
-              "Given 'The capital of France is', it scores every token it knows, and 'Paris' comes out on top.",
-              "It adds 'Paris' and predicts again, one token at a time, until the answer is done."
+              "Then it does one thing, over and over: guess the next token.",
+              "Given 'The capital of France is', it scores every token it knows, and 'Paris' wins.",
+              "It doesn't look the answer up anywhere. It adds 'Paris', and guesses again."
             ],
             "beats": [
               [
                 0,
-                "An empty slot opens after the five tokens"
+                "Same iso floor: the five token blocks lie in a row leading out of the GPT isoStack; the camera glides so the row runs diagonally, and an empty dashed slot footprint opens at its end"
               ],
               [
-                1.726,
-                "Candidates appear with scores; 'Paris' has the highest"
+                3.6,
+                "Candidate blocks rise from the top slab, each on an iso bar column as tall as its score (Paris, Lyon, a, the, located); 'Paris' has by far the tallest, which turns solid black and is ringed"
               ],
               [
-                7.529,
-                "'Paris' fills the slot, then further slots open and fill one after another"
+                8.8,
+                "'Paris' drops into the slot as a solid black block; a hairline arrow carries the row back into the top slab, a new slot opens and fills ('.'), then another, one at a time"
               ]
             ],
             "type": [],
             "onScreen": [],
-            "duration": 12.718999999999994,
-            "composition": "",
+            "duration": 13.161000000000001,
+            "composition": "Part of the chapter's one isometric 3D set on scene 3's workshop grid (overrides the look's flat rule here); continuous from scene 4, the camera only glides and zooms in the same 30° view, still between moves. The GPT model is scene 3's engineCard 'isoStack', never the flat dot card. Tokens are small thick white blocks with mono words on their top faces; scores are isometric bar columns standing on the floor, black for the winner, soft grey for the rest. Chapter label top-left ('05 · NEXT TOKEN'); no prompt bar.",
             "focus": null,
             "keep": [
               "'Paris' scores highest among the candidates",
@@ -7799,8 +7754,106 @@
               "The five original tokens stay in view"
             ]
           },
-          "at": 1792284428183,
-          "run": "mvd2mganzjls"
+          "at": 1792412987735,
+          "run": "mvf8cini5mzy",
+          "earlier": [
+            {
+              "code": "// ── Scene 05 · Predict the next token ──\n\nconst ROW_Y = 380;            // the token row\nconst TOKENS_X0 = 2570;       // left edge of 'The'\nconst TOKEN_GAP = 14;\nconst GPT_X = 2350;\nconst SPLIT_X = 2380, RULE_X = 2820, LOWER_Y = 740;\nconst SCORE_Y = 720, SCORE_W = 600;\nconst PARIS_ROW_DY = -144;    // the top row's offset inside the score card\nconst ROW_PILL_LEFT = 40;     // row pills start this far inside the score card\nconst SCORES = [1, .26, .19, .13, .08];\nconst RESORT = [.14, .22, .3, .1, .17];\n\n// the row's layout: token centres and widths, measured in the token face\nfunction rowLayout(c) {\n  c.save();\n  c.font = FM(30, 500);\n  const mw = 30 * 1.75 * 1.1;\n  const wid = (t) => Math.max(mw, c.measureText(t).width + 30 * .95);\n  const words = ['The', 'capital', 'of', 'France', 'is'];\n  const ws = words.map(wid);\n  const xs = [];\n  let x = TOKENS_X0;\n  ws.forEach((w) => { xs.push(x + w / 2); x += w + TOKEN_GAP; });\n  const slotW = [wid('Paris'), wid('.'), mw];\n  const slots = [];\n  slotW.forEach((w) => { slots.push({ x: x + w / 2, w }); x += w + TOKEN_GAP; });\n  c.font = FM(24, 500);\n  const pw24 = Math.max(24 * 1.75 * 1.1, c.measureText('Paris').width + 24 * .95);\n  c.restore();\n  return { words, ws, xs, slots, pw24 };\n}\n\n// Draws: the tokenization split card, one word cut into two token pieces\nfunction tokenSplitCard(c, x, y, sc = 1, o = {}) {\n  const word = o.word ?? 'tokenization', parts = o.parts ?? ['token', 'ization'];\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, 380, 220, {\n    in: o.in, a: o.a,\n    draw: (c, w, h) => {\n      c.fillStyle = P.muted; c.font = FM(20, 400); c.textAlign = 'center'; c.textBaseline = 'middle';\n      c.fillText(word, 0, -h / 2 + 46);\n      c.strokeStyle = P.hair; c.lineWidth = 1.25;\n      c.beginPath(); c.moveTo(-w / 2 + 32, -h / 2 + 80); c.lineTo(w / 2 - 32, -h / 2 + 80); c.stroke();\n      c.font = FM(26, 500);\n      const mw = 26 * 1.75 * 1.1;\n      const pw = parts.map(t => Math.max(mw, c.measureText(t).width + 26 * .95));\n      const GAP = 34, total = pw[0] + pw[1] + GAP, ty = 40;\n      const x0 = -total / 2 + pw[0] / 2, x1 = total / 2 - pw[1] / 2;\n      token(c, parts[0], x0, ty, { size: 26, w: pw[0] });\n      token(c, parts[1], x1, ty, { size: 26, w: pw[1] });\n      const mx = -total / 2 + pw[0] + GAP / 2;\n      c.strokeStyle = P.ink; c.lineWidth = 2; c.lineCap = 'round';\n      c.beginPath(); c.moveTo(mx, ty - 26); c.lineTo(mx, ty + 26); c.stroke();\n    }\n  });\n  c.restore();\n}\n\n// Draws: the rule-of-thumb card, 1 token ≈ 4 characters ≈ ¾ word\nfunction ruleCard(c, x, y, sc = 1, o = {}) {\n  const lines = o.lines ?? ['1 token', '≈ 4 characters', '≈ ¾ word'];\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, 380, 220, {\n    in: o.in, a: o.a,\n    draw: (c, w, h) => {\n      c.textAlign = 'left'; c.textBaseline = 'middle';\n      c.fillStyle = P.ink; c.font = FD(40, 700);\n      c.fillText(lines[0], -w / 2 + 36, -48);\n      c.font = FD(26, 400);\n      c.fillText(lines[1], -w / 2 + 36, 14);\n      c.fillText(lines[2], -w / 2 + 36, 58);\n    }\n  });\n  c.restore();\n}\n\n// Draws: the score card, candidate next tokens each with a score bar\nfunction scoreCard(c, x, y, sc = 1, o = {}) {\n  const rows = o.rows ?? ['Paris', 'a', 'the', 'Lyon', 'located'];\n  const to = o.scores ?? [1, .26, .19, .13, .08];\n  const fr = o.from ?? to;\n  const k = eio(clamp(o.k ?? 1));\n  const grow = clamp(o.grow ?? 1);\n  let top = 0;\n  to.forEach((v, i) => { if (v > to[top]) top = i; });\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, 600, 400, {\n    in: o.in, a: o.a,\n    draw: (c, w, h) => {\n      const bx = -w / 2 + 200, maxL = w - 240;\n      c.font = FM(24, 500);\n      const mw = 24 * 1.75 * 1.1;\n      rows.forEach((label, i) => {\n        const ry = -h / 2 + 56 + i * 72;\n        const pw = Math.max(mw, c.measureText(label).width + 24 * .95);\n        token(c, label, -w / 2 + 40 + pw / 2, ry, { size: 24, w: pw });\n        c.font = FM(24, 500);\n        const gi = eout(clamp(grow * 1.4 - i * .1));\n        const len = Math.max(0, maxL * lerp(fr[i], to[i], k) * gi);\n        if (len <= 0) return;\n        const bh = 14, r = Math.min(7, len / 2);\n        c.fillStyle = P.dim; rr(c, bx, ry - bh / 2, len, bh, r); c.fill();\n        if (i === top) {\n          c.save(); c.globalAlpha *= k;\n          c.fillStyle = P.ink; rr(c, bx, ry - bh / 2, len, bh, r); c.fill();\n          c.restore();\n        }\n      });\n    }\n  });\n  c.restore();\n}\n\n// Draws: the end-of-answer token, a white pill holding a small ink stop square\nfunction stopToken(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1);\n  if (inn <= 0 || sc <= 0) return;\n  const w = o.w ?? 58, h = 30 * 1.75;\n  c.save();\n  c.globalAlpha *= clamp(inn * 2);\n  c.translate(x, y); c.scale(sc * lerp(.7, 1, eout(inn)), sc * lerp(.7, 1, eout(inn)));\n  c.fillStyle = P.card; rr(c, -w / 2, -h / 2, w, h, 12); c.fill();\n  c.strokeStyle = P.ink; c.lineWidth = 1.75; c.stroke();\n  c.fillStyle = P.ink; rr(c, -9, -9, 18, 18, 3); c.fill();\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const L = rowLayout(c);\n  const [slotP, slotDot, slotStop] = L.slots;\n  const cardX = slotP.x - ROW_PILL_LEFT - L.pw24 / 2 + SCORE_W / 2;\n  const parisRowX = slotP.x, parisRowY = SCORE_Y + PARIS_ROW_DY;\n\n  c.save();\n  camera(c, s, [[0, 2700, 560, .9], [.2, 2700, 560, .9], [1.5, 3130, 560, .75]]);\n\n  // carried over from scene 04: the model, the five tokens, the two cards below\n  tokenSplitCard(c, SPLIT_X, LOWER_Y);\n  ruleCard(c, RULE_X, LOWER_Y);\n  engineCard(c, GPT_X, ROW_Y, 1, { name: 'GPT' });\n  L.words.forEach((t, i) => token(c, t, L.xs[i], ROW_Y, { size: 30, w: L.ws[i] }));\n\n  // 0.0 the empty slot opens after 'is'\n  const liftP = seg(s, 7.5, 8.3);\n  const o1 = seg(s, 0, .45);\n  token(c, '', slotP.x, ROW_Y, { kind: 'slot', size: 30, w: slotP.w, sc: lerp(.7, 1, eout(o1)), a: clamp(o1 * 1.6) * (1 - seg(liftP, .85, 1)) });\n\n  // 1.7 the score card rises, bars grow; Paris longest\n  const resort = eio(seg(s, 9.0, 9.6)) * (1 - eio(seg(s, 10.2, 10.8)));\n  scoreCard(c, cardX, SCORE_Y, 1, {\n    in: seg(s, 1.7, 2.3), grow: seg(s, 2.1, 3.0),\n    scores: SCORES, from: RESORT, k: 1 - resort\n  });\n  // eye on the winning row\n  const fp = seg(s, 3.0, 3.6);\n  if (fp > 0) {\n    c.save(); c.globalAlpha *= 1 - seg(s, 7.4, 7.8);\n    focus(c, cardX, parisRowY, SCORE_W - 48, 56, fp, { gap: 0, r: 28 });\n    c.restore();\n  }\n\n  // 7.5 'Paris' lifts from the top row into the slot as a solid ink token\n  if (liftP > 0) {\n    const e = eio(liftP);\n    const px = lerp(parisRowX, slotP.x, e);\n    const py = lerp(parisRowY, ROW_Y, e) - 40 * Math.sin(Math.PI * e);\n    const sc = lerp(.8, 1, e), kk = seg(liftP, .2, .7);\n    token(c, 'Paris', px, py, { size: 30, w: slotP.w, sc, a: 1 - kk });\n    token(c, 'Paris', px, py, { kind: 'ink', size: 30, w: slotP.w, sc, a: kk });\n  }\n\n  // 8.6 a new slot opens; bars re-sort; '.' fills it\n  const dotP = seg(s, 9.6, 10.2);\n  const o2 = seg(s, 8.6, 9.0);\n  token(c, '', slotDot.x, ROW_Y, { kind: 'slot', size: 30, w: slotDot.w, sc: lerp(.7, 1, eout(o2)), a: clamp(o2 * 1.6) * (1 - seg(dotP, .8, 1)) });\n  if (dotP > 0) token(c, '.', slotDot.x, ROW_Y - 90 * (1 - eout(dotP)), { kind: 'ink', size: 30, w: slotDot.w, a: clamp(dotP * 3) });\n\n  // 10.8 one more slot fills with the stop square\n  const stopP = seg(s, 11.2, 11.6);\n  const o3 = seg(s, 10.8, 11.15);\n  token(c, '', slotStop.x, ROW_Y, { kind: 'slot', size: 30, w: slotStop.w, sc: lerp(.7, 1, eout(o3)), a: clamp(o3 * 1.6) * (1 - seg(stopP, .6, 1)) });\n  stopToken(c, slotStop.x, ROW_Y, 1, { in: stopP, w: slotStop.w });\n\n  c.restore();\n\n  chrome(c, s, { flat: true });\n}",
+              "at": 1792284428183,
+              "hash": "a63ddb87",
+              "run": "mvd2mganzjls"
+            }
+          ]
+        },
+        "weights": {
+          "code": "// ── Scene 06 · Training sets the weights ──\n\nconst CARD_X = 710, CARD_Y = 380;           // the model card with its grid of numbers\nconst GRID_X = 714, GRID_Y = 401, GRID_W = 488, GRID_H = 278;\nconst PILE_X = 233, PILE_Y = 377;           // the pile of text sheets\nconst SCORE_X = 1260, SCORE_Y = 255;        // next-token scores card\nconst CHIPS_X = 707, CHIPS_Y = 655;         // the row of AI chips\nconst SLAB_X = 1250, SLAB_Y = 505;          // where the weights come to rest\nconst PILL_X = 1265, PILL_Y = 684;          // the weights pill\nconst T_RING = 1.6, T_TUNE_END = 12.9, T_OUT = 12.9;\n\n// Draws: a pile of text sheets, staggered on a diagonal\nfunction documentPile(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1), n = o.n ?? 5;\n  if (inn <= 0 || sc <= 0) return;\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  for (let i = 0; i < n; i++) {\n    const q = clamp(inn * 1.8 - i * .2);\n    if (q <= 0) continue;\n    const sx = -28 + 14 * i - 140 * (1 - eout(q)), sy = -92 + 46 * i;\n    card(c, sx, sy, 170, 120, {\n      in: q, r: 12, a: o.a,\n      draw: (c, w, h) => {\n        c.fillStyle = P.dim;\n        const rows = [.86, .62, .9, .5];\n        rows.forEach((k, j) => {\n          if (j > 2 && i < n - 1) return;\n          rr(c, -w / 2 + 20, -h / 2 + 26 + j * 20, (w - 40) * k * (.85 + .15 * hash(i, j)), 5, 2.5); c.fill();\n        });\n      }\n    });\n  }\n  c.restore();\n}\n\n// Draws: the model as a card holding a grid of tuned numbers (its weights)\nfunction weightGridCard(c, x, y, sc = 1, o = {}) {\n  const t = o.t ?? 0, out = clamp(o.out ?? 0), metaA = clamp(o.metaA ?? 1);\n  if (sc <= 0) return;\n  const cellVal = (i) => {\n    const f = t * .8 + hash(i, 7) * 4, n = Math.floor(f);\n    const h0 = hash(i, n + 13) * 2 - 1, h1 = hash(i, n + 14) * 2 - 1;\n    return lerp(h0, h1, eio(f - n));\n  };\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, 560, 420, {\n    in: o.in, a: o.a, caption: 'MODEL', divider: true,\n    draw: (c, w, h) => {\n      if (metaA > 0) {\n        c.save(); c.globalAlpha *= metaA;\n        c.fillStyle = P.ink; c.font = FM(15, 500); c.textAlign = 'right'; c.textBaseline = 'middle';\n        c.fillText(o.meta ?? 'training…', w / 2 - 32, -h / 2 + 42);\n        c.restore();\n      }\n      const ga = 1 - .82 * eio(clamp(out * 2.5));\n      c.save(); c.globalAlpha *= ga;\n      for (let r = 0; r < 6; r++) for (let j = 0; j < 8; j++) {\n        const i = r * 8 + j, v = cellVal(i);\n        const cx = -213 + 62 * j, cy = -99 + 48 * r;\n        const dk = clamp((Math.abs(v) - .72) / .08);\n        c.fillStyle = P.soft; rr(c, cx - 27, cy - 19, 54, 38, 8); c.fill();\n        let txt = v.toFixed(2); if (txt === '-0.00') txt = '0.00';\n        c.font = FM(15, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n        if (dk < 1) { c.save(); c.globalAlpha *= 1 - dk; c.fillStyle = P.muted; c.fillText(txt, cx, cy + 1); c.restore(); }\n        if (dk > 0) {\n          c.save(); c.globalAlpha *= dk;\n          c.fillStyle = P.ink; rr(c, cx - 27, cy - 19, 54, 38, 8); c.fill();\n          c.fillStyle = P.ind; c.fillText(txt, cx, cy + 1);\n          c.restore();\n        }\n      }\n      c.restore();\n      const ba = eio(clamp(out * 2.5));\n      if (ba > 0) {\n        c.save(); c.globalAlpha *= ba;\n        c.strokeStyle = P.muted; c.lineWidth = 1.25; c.setLineDash([6, 6]);\n        rr(c, -248, -127, 504, 296, 14); c.stroke(); c.setLineDash([]);\n        c.restore();\n      }\n      c.fillStyle = P.muted; c.font = FM(15, 400); c.textAlign = 'left'; c.textBaseline = 'middle';\n      c.fillText('↻ tuned until the guesses get good', -246, 183);\n    }\n  });\n  c.restore();\n}\n\n// Draws: the next-token score card, two candidates as bars\nfunction nextTokenScores(c, x, y, sc = 1, o = {}) {\n  if (sc <= 0) return;\n  const e = eio(clamp(o.k ?? 1));\n  const paris = .12 + .70 * e, lyon = .55 - .50 * e;\n  const sw = eio(seg(e, .30, .42));\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, 440, 170, {\n    in: o.in, a: o.a, caption: \"NEXT AFTER 'FRANCE IS'\",\n    draw: (c, w, h) => {\n      const row = (label, ry, val, top) => {\n        c.fillStyle = P.soft; rr(c, -100, ry - 10, 230, 20, 10); c.fill();\n        const bw = Math.max(20, 230 * val);\n        c.fillStyle = P.dim; rr(c, -100, ry - 10, bw, 20, 10); c.fill();\n        if (top > 0) { c.save(); c.globalAlpha *= top; c.fillStyle = P.ink; rr(c, -100, ry - 10, bw, 20, 10); c.fill(); c.restore(); }\n        c.textAlign = 'left'; c.textBaseline = 'middle';\n        c.font = FM(22, 400); c.save(); c.globalAlpha *= 1 - top; c.fillStyle = P.muted; c.fillText(label, -192, ry + 1); c.restore();\n        c.font = FM(22, 500); c.save(); c.globalAlpha *= top; c.fillStyle = P.ink; c.fillText(label, -192, ry + 1); c.restore();\n      };\n      row('Lyon', lerp(-4, 40, sw), lyon, 1 - sw);\n      const py = lerp(40, -4, sw);\n      row('Paris', py, paris, sw);\n      const aa = clamp((e - .42) * 5);\n      if (aa > 0) {\n        c.save(); c.globalAlpha *= aa;\n        c.strokeStyle = P.ink; c.lineWidth = 2; c.lineCap = 'round'; c.lineJoin = 'round';\n        c.beginPath(); c.moveTo(167, py + 8); c.lineTo(167, py - 8);\n        c.moveTo(161, py - 2); c.lineTo(167, py - 8); c.lineTo(173, py - 2); c.stroke();\n        c.restore();\n      }\n    }\n  });\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  const tune = clamp(s, T_RING, T_TUNE_END) - T_RING;\n  const outK = seg(s, T_OUT, T_OUT + 1.2);\n  const quiet = seg(s, T_OUT, T_OUT + .5);\n\n  c.save();\n  camera(c, s, [[0, 760, 430, 1.06], [1.3, 800, 450, 1], [T_OUT, 800, 450, 1], [T_OUT + 1.1, 820, 450, 1.02]]);\n\n  // chips beneath the model, traces running up into it\n  if (s < T_OUT) chipRow(c, CHIPS_X, CHIPS_Y, 1, { n: 7, gap: 74, trace: 50, state: 'training', from: 'idle', k: seg(s, .2, .9), t: s });\n  else chipRow(c, CHIPS_X, CHIPS_Y, 1, { n: 7, gap: 74, trace: 50, state: 'idle', from: 'training', k: quiet });\n  c.save();\n  c.fillStyle = P.muted; c.font = FM(15, 400); c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText('thousands of AI chips', 460, 703);\n  c.restore();\n\n  // huge amounts of text slide in from the left\n  c.save();\n  c.globalAlpha *= clamp(seg(s, 0, .5) * 1.6);\n  c.fillStyle = P.muted; c.font = FM(14, 500); c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText('HUGE AMOUNTS OF TEXT', 120, 195);\n  c.restore();\n  documentPile(c, PILE_X, PILE_Y, 1, { in: seg(s, 0, 1.4) });\n  flow(c, 340, 380, 410, 380, eio(seg(s, .8, 1.4)), { solid: true, head: true, bend: 0, packet: false, lw: 1.5 });\n\n  // the model and its numbers\n  weightGridCard(c, CARD_X, CARD_Y, 1, { t: tune, out: outK, metaA: 1 - seg(s, T_OUT, T_OUT + .4) });\n\n  // the weights ringed while they tune\n  const ringA = 1 - seg(s, T_OUT, T_OUT + .4);\n  if (ringA > 0) {\n    c.save(); c.globalAlpha *= ringA;\n    focus(c, GRID_X, GRID_Y, GRID_W, GRID_H, seg(s, T_RING, T_RING + .6), { r: 12 });\n    c.restore();\n  }\n\n  // scores return; Paris climbs as the weights tune\n  if (s >= T_RING) nextTokenScores(c, SCORE_X, SCORE_Y, 1, { in: seg(s, T_RING, T_RING + .6), k: seg(s, 2.2, 12.0) });\n\n  // pill with its leader to the weights\n  if (s >= T_RING) {\n    const ap = appear(s, T_RING, .6);\n    const lp = eio(seg(s, 1.9, 2.5)), la = ap.a * (1 - seg(s, T_OUT, T_OUT + .4));\n    if (la > 0 && lp > 0) {\n      const tx = 966, ty = 470;\n      c.save(); c.globalAlpha *= la;\n      c.strokeStyle = P.ink; c.lineWidth = 1.25; c.lineCap = 'round';\n      c.beginPath(); c.moveTo(PILL_X, PILL_Y); c.lineTo(lerp(PILL_X, tx, lp), lerp(PILL_Y, ty, lp)); c.stroke();\n      if (lp >= 1) { c.fillStyle = P.ink; c.beginPath(); c.arc(tx, ty, 3.5, 0, Math.PI * 2); c.fill(); }\n      c.restore();\n    }\n    tag(c, 'Weights: billions of internal numbers', PILL_X, PILL_Y, { a: ap.a, sc: ap.sc, bold: true, size: 20 });\n  }\n\n  // the weights lift out as one object and stay beside the model\n  if (s >= T_OUT) {\n    const k = eio(outK);\n    const cp = eio(seg(s, T_OUT + 1.0, T_OUT + 1.6));\n    if (cp > 0) {\n      c.save();\n      c.strokeStyle = P.ink; c.lineWidth = 1.5; c.lineCap = 'round';\n      c.setLineDash([190 * cp, 400]);\n      c.beginPath(); c.moveTo(1000, 430);\n      c.bezierCurveTo(1060, 440, 1050, 505, SLAB_X - 142, SLAB_Y);\n      c.stroke(); c.setLineDash([]);\n      c.restore();\n    }\n    weightsStack(c, lerp(GRID_X, SLAB_X, k), lerp(GRID_Y, SLAB_Y, k), lerp(1.7, 1, k), {\n      state: 'trained', w: 280, h: 170, a: clamp(outK * 6),\n      up: 24 * Math.sin(Math.PI * k), lift: lerp(1, 2, k)\n    });\n  }\n\n  c.restore();\n\n  chrome(c, s, { chapter: '06 · WEIGHTS', prompt: 'Where do those scores come from?', t0: -10 });\n}",
+          "hash": "c25a6072",
+          "drawnFor": {
+            "title": "Training sets the weights",
+            "narration": [
+              "Nobody wrote those scores.",
+              "Training made them: on thousands of chips, mostly Nvidia's, the model reads mountains of text and nudges billions of internal numbers, its weights, until the guesses come out right.",
+              "Whoever holds the weights can run the model."
+            ],
+            "beats": [
+              [
+                0,
+                "The camera pulls back: the GPT isoStack sits on a row of thick iso Nvidia chip blocks, dies filling ink in sequence with hairline traces up into its base; stacks of document sheets slide in from the left into its top slab"
+              ],
+              [
+                1.6,
+                "The stack's thin middle layer (the weights) is ringed and its links darken and lighten as they tune; beside it scene 5's score columns return and 'Paris' climbs to the top. Pill with a leader: Weights: billions of internal numbers"
+              ],
+              [
+                12.9,
+                "The chips go quiet; the middle weights layer slides out sideways as one thick slab, lifts on its own shadow and stays beside the stack with a 'weights .bin' pill"
+              ]
+            ],
+            "type": [
+              [
+                1.609,
+                "Weights: billions of internal numbers"
+              ]
+            ],
+            "onScreen": [
+              "Weights: billions of internal numbers"
+            ],
+            "duration": 15.426999999999992,
+            "composition": "Part of the chapter's one isometric 3D set on scene 3's workshop grid (overrides the look's flat rule here); continuous from scene 5 in the same 30° view: one pull-back at the start, a short glide to the weights at 12.9 s, still between. The model is scene 3's engineCard 'isoStack'; its middle layer IS the weights, so they lift out of it as the object later locked in vaults or downloaded. Chips are the look's chip package drawn as thick isometric blocks on the floor; documents are thin stacked sheet blocks. Chapter label top-left ('06 · WEIGHTS'); no prompt bar.",
+            "focus": null,
+            "keep": [
+              "Chips are visible during training",
+              "Tuning the weights is what raises the 'Paris' score",
+              "The weights become one object, the one later locked in vaults or downloaded"
+            ]
+          },
+          "at": 1792413048827,
+          "run": "mvf8cini5mzy"
+        },
+        "raw-to-chat": {
+          "code": "// ── Scene 07 · From raw model to chatbot ──\n\n// layout\nconst RAW_X = 380, CHAT_X = 1225, PANEL_Y = 265;\nconst QA_X = [790, 796, 802], QA_Y = [210, 268, 326];\nconst APP_X = [410, 810, 1210], APP_Y = 550;\nconst FLOOR_Y = 650, FLOOR_X0 = 120, FLOOR_X1 = 1480;\nconst PROMPT = 'How do I fix a leaky tap?';\n\n// Draws: a model's chat panel, a prompt bubble and the replies it returns\nfunction modelPanel(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1);\n  if (inn <= 0 || sc <= 0) return;\n  const bubble = (c, text, bx, by, w, kind, k) => {\n    k = clamp(k ?? 1);\n    const a = eout(clamp(k * 1.6));\n    if (a <= 0) return;\n    const dy = (1 - eout(k)) * 8;\n    c.save();\n    c.globalAlpha *= a;\n    rr(c, bx, by - 22 + dy, w, 44, 22);\n    if (kind === 'prompt') { c.fillStyle = P.soft; c.fill(); }\n    else {\n      c.fillStyle = P.card; c.fill();\n      c.strokeStyle = kind === 'ink' ? P.ink : P.dim;\n      c.lineWidth = kind === 'ink' ? 1.5 : 1.25;\n      c.stroke();\n    }\n    c.fillStyle = kind === 'grey' ? P.muted : P.ink;\n    c.font = FD(19, 400); c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillText(text, bx + 20, by + dy + 1);\n    c.restore();\n  };\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, 520, 250, {\n    in: inn, r: 24, caption: o.caption,\n    draw: (c, w, h) => {\n      if (o.meta) {\n        c.fillStyle = P.muted; c.font = FM(14, 400); c.textAlign = 'right'; c.textBaseline = 'middle';\n        c.fillText(o.meta, w / 2 - 28, -h / 2 + 42);\n      }\n      if (o.prompt) {\n        c.font = FD(19, 400);\n        const pw = c.measureText(o.prompt).width + 40;\n        bubble(c, o.prompt, w / 2 - 28 - pw, -37, pw, 'prompt', o.promptK);\n      }\n      (o.replies ?? []).forEach((r, i) => {\n        bubble(c, r.text, -w / 2 + 28, 23 + i * 54, r.w ?? 290, r.kind ?? 'grey', r.k);\n      });\n      if (o.flag) {\n        const fk = clamp(o.flagK ?? 1);\n        chip(c, o.flag, 155, 77, { kind: 'shock', size: 15, mono: true, bold: true, w: 148, a: eout(clamp(fk * 1.6)), sc: lerp(1.06, 1, eout(fk)) });\n      }\n      if (o.typing) {\n        const tk = clamp(o.typingK ?? 1);\n        c.save(); c.globalAlpha *= eout(tk);\n        c.fillStyle = P.ink;\n        for (let i = 0; i < o.typing; i++) { c.beginPath(); c.arc(-w / 2 + 44 + i * 14, 75, 4, 0, Math.PI * 2); c.fill(); }\n        c.restore();\n      }\n    }\n  });\n  c.restore();\n}\n\n// Draws: one Q&A training example, a small ink-outlined card with a question and an answer\nfunction qaCard(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1);\n  if (inn <= 0 || sc <= 0) return;\n  c.save(); c.translate(x - (1 - eout(inn)) * 40, y); c.scale(sc, sc);\n  card(c, 0, 0, 200, 46, {\n    in: inn, r: 14, stroke: P.ink, lw: 1.5, lift: .5,\n    draw: (c) => {\n      c.fillStyle = P.ink; c.font = FM(15, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n      c.fillText('Q', -76, 1);\n      c.fillText('A', 12, 1);\n      c.fillStyle = P.dim;\n      rr(c, -55, -7, 50, 4, 2); c.fill();\n      rr(c, 32, -9, 52, 4, 2); c.fill();\n      rr(c, 32, 3, 36, 4, 2); c.fill();\n    }\n  });\n  c.restore();\n}\n\n// Draws: an app card with its own tool chips outside and the shared black model core in its bay\nfunction appBay(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1);\n  if (inn <= 0 || sc <= 0) return;\n  const tools = o.tools ?? ['search', 'files'];\n  c.save(); c.translate(x, y); c.scale(sc, sc);\n  card(c, 0, 0, 300, 140, {\n    in: inn, r: 22,\n    draw: (c, w, h) => {\n      c.fillStyle = P.ink; c.font = FD(19, 700); c.textAlign = 'left'; c.textBaseline = 'middle';\n      c.fillText(o.name ?? 'App', -w / 2 + 24, -39);\n      c.font = FM(13, 400);\n      let rx = w / 2 - 24;\n      for (let i = tools.length - 1; i >= 0; i--) {\n        const pw = c.measureText(tools[i]).width + 24;\n        rr(c, rx - pw, -52, pw, 26, 13);\n        c.fillStyle = P.card; c.fill();\n        c.strokeStyle = P.dim; c.lineWidth = 1.25; c.stroke();\n        c.fillStyle = P.muted; c.textAlign = 'center';\n        c.fillText(tools[i], rx - pw / 2, -38);\n        rx -= pw + 8;\n      }\n      // the model core, identical in every app\n      c.fillStyle = P.ink; rr(c, -70, -4, 140, 52, 10); c.fill();\n      c.fillStyle = P.ind; c.font = FD(19, 700); c.textAlign = 'center';\n      c.fillText(o.core ?? 'core', 0, 23);\n    }\n  });\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  c.save();\n  camera(c, s, [[0, 800, 360, 1.08], [11.3, 800, 360, 1.08], [12.6, 800, 450, 1]]);\n\n  // 0.0 raw model: the prompt goes in, more questions come out\n  modelPanel(c, RAW_X, PANEL_Y, 1, {\n    caption: 'RAW MODEL', meta: 'only continues text',\n    in: seg(s, 0, .6),\n    prompt: PROMPT, promptK: seg(s, 1.6, 2.2),\n    replies: [\n      { text: 'How do I fix a leaky pipe?', k: seg(s, 3.4, 4.0) },\n      { text: 'How do I unblock a drain?', k: seg(s, 4.4, 5.0) }\n    ],\n    flag: 'no answer', flagK: seg(s, 5.6, 6.1)\n  });\n\n  // 7.3 extra training on example conversations\n  if (s >= 7.3) {\n    const ca = appear(s, 7.3);\n    c.save(); c.globalAlpha *= ca.a;\n    c.fillStyle = P.muted; c.font = FM(14, 500); c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillText('+ EXTRA TRAINING', 690, 160);\n    c.restore();\n  }\n  QA_X.forEach((qx, i) => qaCard(c, qx, QA_Y[i], 1, { in: seg(s, 7.3 + i * .3, 7.9 + i * .3) }));\n  if (s >= 8.3) arrow(c, 906, 265, 950, 265, eio(seg(s, 8.3, 8.8)), { col: P.muted, lw: 1.5 });\n\n  // the chat model answers the same prompt\n  modelPanel(c, CHAT_X, PANEL_Y, 1, {\n    caption: 'CHAT MODEL',\n    in: seg(s, 8.6, 9.2),\n    prompt: PROMPT, promptK: seg(s, 9.2, 9.7),\n    replies: [{ text: 'Turn off the water supply first.', kind: 'ink', w: 340, k: seg(s, 9.9, 10.5) }],\n    typing: 2, typingK: seg(s, 10.5, 10.9)\n  });\n\n  if (s >= 7.3) {\n    const la = appear(s, 7.3);\n    c.save(); c.globalAlpha *= la.a;\n    c.fillStyle = P.ink; c.font = FM(20, 500); c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText('Raw model → chat model', 800, 433 + (1 - la.p) * 8);\n    c.restore();\n  }\n\n  // 11.3 pull-out: three apps, one core, all on the 2017 line\n  rootLine(c, FLOOR_X0, FLOOR_Y, FLOOR_X1, FLOOR_Y, eio(seg(s, 11.6, 12.8)), { lw: 2.5 });\n  APP_X.forEach((ax, i) => {\n    appBay(c, ax, APP_Y, 1, {\n      in: seg(s, 12.0 + i * .25, 12.6 + i * .25),\n      name: ['App A', 'App B', 'App C'][i],\n      tools: [['search', 'files'], ['code', 'images'], ['voice', 'search']][i]\n    });\n    const st = eio(seg(s, 13.0 + i * .15, 13.4 + i * .15));\n    if (st > 0) {\n      c.save();\n      c.strokeStyle = P.root; c.lineWidth = 2; c.lineCap = 'round';\n      c.beginPath(); c.moveTo(ax, APP_Y + 48); c.lineTo(ax, lerp(APP_Y + 48, FLOOR_Y, st)); c.stroke();\n      c.fillStyle = P.root; c.globalAlpha *= clamp(st * 3 - 2);\n      c.beginPath(); c.arc(ax, FLOOR_Y, 5, 0, Math.PI * 2); c.fill();\n      c.restore();\n    }\n  });\n  if (s >= 13.4) {\n    c.save(); c.globalAlpha *= appear(s, 13.4).a;\n    c.fillStyle = P.root; c.font = FM(16, 500); c.textAlign = 'left'; c.textBaseline = 'middle';\n    c.fillText('2017 · one design', FLOOR_X0, 675);\n    c.restore();\n  }\n\n  c.restore();\n\n  chrome(c, s, { chapter: '07 · RAW TO CHAT', prompt: PROMPT, t0: -2 });\n}",
+          "hash": "94549a41",
+          "drawnFor": {
+            "title": "From raw model to chatbot",
+            "narration": [
+              "Fresh from training, it won't even answer you. Ask how to fix a leaky tap, and it just carries on the page with more questions.",
+              "More training on example conversations turns it into a chatbot.",
+              "And inside almost every chatbot sits one design, from a single 2017 paper."
+            ],
+            "beats": [
+              [
+                0,
+                "The weights slab slides back into the stack, now labelled 'raw'. An upright prompt card 'How do I fix a leaky tap?' goes in; out come two grey cards: 'How do I fix a leaky pipe?' 'How do I unblock a drain?'"
+              ],
+              [
+                7.3,
+                "Q&A card pairs slide into the top slab; a small chat-bubble block sets on top of the stack. The same prompt returns an ink card: 'Turn off the water supply first.' The raw output stays beside it as a hairline outline. Raw model → chat model"
+              ],
+              [
+                11.3,
+                "Pull-out: three apps in scene 3's exploded iso style (ChatGPT handset, Claude laptop, Gemini tablet), different tool chips outside (search, files, images), the same isoStack core in each bay, all three cores on one thin amber floor line"
+              ]
+            ],
+            "type": [
+              [
+                7.275,
+                "Raw model → chat model"
+              ]
+            ],
+            "onScreen": [
+              "Raw model → chat model"
+            ],
+            "duration": 17.23100000000001,
+            "composition": "Part of the chapter's one isometric 3D set on scene 3's workshop grid (overrides the look's flat rule here); continuous from scene 6 in the same 30° view, still while the cards play, then one slow pull-out at 11.3 s. The model is scene 3's engineCard 'isoStack' in every app; the apps reuse scene 3's appWindow 'isoBlocks' (handset) and 'isoLaptop' with the model in the floor bay, and differ only outside. Prompt and answer cards stand upright on the floor. The amber line runs off frame left and is the only colour. Chapter label top-left ('07 · RAW TO CHAT'); no prompt bar.",
+            "focus": null,
+            "keep": [
+              "Both outputs to the same prompt are readable, raw beside chat",
+              "The three apps differ only outside; their cores match",
+              "The cores rest on the amber line"
+            ]
+          },
+          "at": 1792413093598,
+          "run": "mvf8cini5mzy"
         }
       },
       "at": 1792283968410,
@@ -8946,14 +8999,14 @@
         "router"
       ],
       "failed": [],
-      "cost": 39.894508800000004,
+      "cost": 44.483957600000004,
       "usage": {
-        "tokens": 3891179,
-        "cached": 191664,
-        "output": 855038,
-        "calls": 50,
-        "session": 0.12,
-        "week": 0.82
+        "tokens": 4392568,
+        "cached": 196988,
+        "output": 906696,
+        "calls": 54,
+        "session": 0.99,
+        "week": 0.91
       },
       "fromStills": true,
       "earlierStyles": [

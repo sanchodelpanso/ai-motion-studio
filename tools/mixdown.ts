@@ -50,6 +50,11 @@ export const MASTER_RATE = 48000;
 const CEILING = 10 ** (-1 / 20);
 export interface Stereo { rate: number; left: Float32Array; right: Float32Array }
 
+let resampler: Promise<string> | undefined;
+/** The SoX resampler, or ffmpeg's own with a long filter where it is built without it (the desktop app's static one). */
+const resamplerOf = () => resampler ??= run(process.env.FFMPEG_PATH || 'ffmpeg', ['-hide_banner', '-buildconf'])
+  .then(b => b.toString().includes('libsoxr') ? 'resampler=soxr' : 'resampler=swr:filter_size=64:cutoff=0.97', () => 'resampler=soxr');
+
 /**
  * A source at the master rate in stereo (a mono one in both channels, as the page's player hears it), resampled once
  * with ffmpeg's SoX resampler; a WAV is read here when ffmpeg cannot be run.
@@ -58,7 +63,7 @@ export async function decodeMaster(file: string): Promise<Stereo> {
   try {
     // A mono source goes to both channels at its full level, as Web Audio plays it (ffmpeg's own upmix is 3 dB down).
     const mono = (await run(process.env.FFPROBE_PATH || 'ffprobe', ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=channels', '-of', 'csv=p=0', file])).toString().trim() === '1';
-    const bytes = await run(process.env.FFMPEG_PATH || 'ffmpeg', ['-v', 'error', '-i', file, '-af', `aresample=${MASTER_RATE}:resampler=soxr${mono ? ',pan=stereo|c0=c0|c1=c0' : ''}`, '-ac', '2', '-f', 'f32le', 'pipe:1']);
+    const bytes = await run(process.env.FFMPEG_PATH || 'ffmpeg', ['-v', 'error', '-i', file, '-af', `aresample=${MASTER_RATE}:${await resamplerOf()}${mono ? ',pan=stereo|c0=c0|c1=c0' : ''}`, '-ac', '2', '-f', 'f32le', 'pipe:1']);
     const frames = bytes.length >> 3, left = new Float32Array(frames), right = new Float32Array(frames);
     for (let i = 0; i < frames; i++) { left[i] = bytes.readFloatLE(i * 8); right[i] = bytes.readFloatLE(i * 8 + 4); }
     return { rate: MASTER_RATE, left, right };

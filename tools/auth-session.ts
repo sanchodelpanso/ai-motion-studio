@@ -97,7 +97,8 @@ class AuthSession {
       if (process.platform === 'win32') {
         [bin, ...args] = login;
       } else {
-        bin = 'python3';
+        // A Mac without the command line tools has only a stub python3 that offers to install them; the app ships one.
+        bin = process.env.CS_MOTION_PYTHON || 'python3';
         args = ['-c', PTY_WRAPPER, ...login];
         this.echoes = true;
       }

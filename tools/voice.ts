@@ -22,7 +22,9 @@ export const voicePython = () => process.env.VOICE_TTS_PYTHON
 export const VOICE_MODEL = VOICE_MODELS.kokoro;
 export const DEFAULT_VOICE = 'af_heart';
 const RUNNER = path.join(ROOT, 'tools', 'voice', 'kokoro.py');
-const HUB = path.join(process.env.HF_HOME ? path.join(process.env.HF_HOME, 'hub') : path.join(os.homedir(), '.cache', 'huggingface', 'hub'));
+/** The desktop app's own weights (VOICE_TTS_HF_HOME), read offline, or the Hugging Face cache setup-voice.sh fills. */
+const HF_HOME = process.env.VOICE_TTS_HF_HOME || process.env.HF_HOME;
+const HUB = HF_HOME ? path.join(HF_HOME, 'hub') : path.join(os.homedir(), '.cache', 'huggingface', 'hub');
 
 /** A storyboard's voice-over: renders/voice/<board>/, with the track named after the board. */
 export const boardVoiceDir = (board: string) => path.join(RENDERS_DIR, 'voice', board);
@@ -47,6 +49,9 @@ export const englishVoices = () => listVoices().filter(v => /^[ab][fm]_/.test(v)
 export function voiceProblems(engine: VoiceEngine = 'kokoro'): { message: string; fix?: string }[] {
   // ElevenLabs runs in the cloud: it needs its key, not a Mac or a Python environment.
   if (engine === 'elevenlabs') return elevenProblems();
+  // The desktop app ships one local engine (VOICE_TTS_ENGINES); the others need more memory than it is built for.
+  const shipped = process.env.VOICE_TTS_ENGINES?.split(',');
+  if (shipped && !shipped.includes(engine)) return [{ message: `This build of the app speaks with ${shipped.map(e => e[0].toUpperCase() + e.slice(1)).join(', ')} only.` }];
   const setup = engine === 'qwen' ? 'npm run voice:setup:qwen' : engine === 'silero' ? 'npm run voice:setup:silero' : 'npm run voice:setup';
   if (process.platform !== 'darwin' || process.arch !== 'arm64') return [{ message: 'Local voice generation needs a Mac with Apple Silicon.' }];
   if (!existsSync(voicePython())) return [{ message: `The voice environment is not installed at ${voiceDir()}. Set VOICE_TTS_DIR if it is somewhere else.`, fix: setup }];
@@ -195,7 +200,7 @@ type VoiceEvent = { event: 'ready' } | { event: 'clip'; id: string; seconds: num
 
 function speak(job: object, signal: AbortSignal | undefined, onEvent: (e: VoiceEvent) => void) {
   return new Promise<void>((resolve, reject) => {
-    const child = spawn(voicePython(), [RUNNER], { env: { ...process.env, PYTHONUNBUFFERED: '1', TOKENIZERS_PARALLELISM: 'false' }, stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(voicePython(), [RUNNER], { env: { ...process.env, PYTHONUNBUFFERED: '1', TOKENIZERS_PARALLELISM: 'false', ...(process.env.VOICE_TTS_HF_HOME && { HF_HOME: process.env.VOICE_TTS_HF_HOME, HF_HUB_OFFLINE: '1' }) }, stdio: ['pipe', 'pipe', 'pipe'] });
     const tail: string[] = [];
     let settled = false, buffer = '';
     const finish = (fn: () => void) => { if (!settled) { settled = true; process.off('exit', kill); signal?.removeEventListener('abort', onAbort); fn(); } };
